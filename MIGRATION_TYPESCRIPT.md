@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Les six PR Château, Scénario en ligne, Création hébergée, Créatures, Commandant et Avis construction sont prêtes sur le candidat Rang et Accordéons.
+P06. Les PR Sélecteur hébergé et Fiche de créature sont réassemblées sur le candidat Château et Scénario en ligne.
 
 P06. Téléchargements à Recrutement est bloqué sur le tir perforant du jeu classique. Rang, Amélioration et Accordéons est repris séparément sur Château publié.
 

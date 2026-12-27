@@ -718,6 +718,6 @@ Le [contrôle 52086431030](https://github.com/pikipiki/heroes3-goonks-and-magic/
 
 Le lot 187 à 191 et 198 est repris sur le SHA Pages cdf722202 dans qualify/p06-creature-accordions-independent-20261227, à partir de 484a6122e. Son inventaire, ses six mesures à 100 % et ses 45 tests ciblés passent. Les preuves natives sont rejouées sur le paquet compilé de cette reprise. Les suites exactes doivent passer avant le contrôle complet. La [PR 204](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/204) sauvegarde aussi le total de recrutement mobile après les 64 captures identiques et les deux scénarios natifs.
 
-## Château et Scénario en ligne réassemblés
+## Sélecteur et Fiche de créature réassemblés
 
-Les PR 192 à 197 sont prêtes sur c608179e1 pendant la [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52089824376). La reprise conserve les imports de type groupés et la capture stabilisée de la PR 198. Elle passe 121 tests ciblés, les quatre mesures à 100  0u nouveau contrôle, quatre tests de liaison native, deux projets stricts et le contrôle de génération. Le lot devra être repris sur la révision Pages confirmée avant les suites exactes et son contrôle complet.
+Les PR 180, 199 et 200 sont prêtes sur 64ef5ee62. Le contrôle ciblé sur cet arbre a exécuté 179 tests avec quatre mesures à 100 % pour chacun des trois fichiers mesurés. Les quatre contrôles des preuves natives, deux projets stricts, la génération des modules et l’inventaire passent. Le lot attend un parent Pages confirmé. La vérification complète reste à lancer après les suites exactes.

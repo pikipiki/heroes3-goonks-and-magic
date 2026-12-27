@@ -1,9 +1,13 @@
 import { useState } from 'react'
+import { RecruitNarrative } from '../../components/creature/RecruitNarrative/RecruitNarrative'
+import { CreatureSheetHeading } from '../../components/creature/CreatureSheetHeading/CreatureSheetHeading'
 import { CreatureDetailTabs } from '../../components/creature/CreatureDetailTabs/CreatureDetailTabs'
 import { Box } from '../../ui/components.mjs'
 import { renderScreen } from '../../ui/runtime.mjs'
 
 import type { ReactElement } from 'react'
+import type { RecruitNarrativeProps } from '../../components/creature/RecruitNarrative/RecruitNarrative.types'
+import type { CreatureSheetHeadingProps } from '../../components/creature/CreatureSheetHeading/CreatureSheetHeading.types'
 import type {
   CreatureDetailTab,
   CreatureDetailTabsProps,
@@ -41,4 +45,18 @@ export function showCreatureDetailTabs(
   props: CreatureDetailTabsProps,
 ): void {
   renderScreen(host, <CreatureDetailNavigation {...props} />)
+}
+
+export function showCreatureSheetHeading(
+  host: Element,
+  props: CreatureSheetHeadingProps,
+): void {
+  renderScreen(host, <CreatureSheetHeading {...props} />)
+}
+
+export function showRecruitNarrative(
+  host: Element,
+  props: RecruitNarrativeProps,
+): void {
+  renderScreen(host, <RecruitNarrative {...props} />)
 }

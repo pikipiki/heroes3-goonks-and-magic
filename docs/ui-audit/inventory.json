@@ -529,7 +529,7 @@
     },
     {
       "id": "recruitment-families",
-      "source": "web/recruitment-families.mjs",
+      "source": "src/pages/RecruitmentHallPage/RecruitmentHallPage.tsx",
       "kind": "screen",
       "variants": [
         "Familles de créatures",
