@@ -67,3 +67,4 @@ export {RadarChart} from '@mui/x-charts/RadarChart';
 export {VerticalTabs} from './vertical-tabs.mjs';
 export {SplitButton} from './split-button.mjs';
 export {default as SvgIcon} from '@mui/material/SvgIcon';
+export {default as useMediaQuery} from '@mui/material/useMediaQuery';

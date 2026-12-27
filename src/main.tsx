@@ -294,6 +294,7 @@ export {
   showTownBuildingContent,
   showTownBuildingDetail,
   showTownBuildingList,
+  showTownBuildingListFrame,
 } from './pages/TownBuildingPresentation/mountTownBuildingPresentation'
 
 export {

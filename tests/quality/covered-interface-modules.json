@@ -195,6 +195,7 @@
   "src/components/town/TownBuildingPrice/TownBuildingPrice.tsx",
   "src/components/town/TownBuildingProject/TownBuildingProject.tsx",
   "src/components/town/TownBuildingProjectSteps/TownBuildingProjectSteps.tsx",
+  "src/components/town/TownBuildingTabs/TownBuildingTabs.tsx",
   "src/components/town/TownBuildingTile/TownBuildingTile.tsx",
   "src/containers/battle/BattleResultContainer/BattleResultContainer.tsx",
   "src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.tsx",

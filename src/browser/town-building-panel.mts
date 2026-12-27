@@ -1,7 +1,7 @@
 import { buildingDock } from './town-building-dock.mjs'
 import { buildingProject, buildingSideInfo } from './town-building-detail.mjs'
 import { buildingDetailContent } from './town-building-detail-content.mjs'
-import { buildingListMarkup } from './town-building-list.mjs'
+import { buildingListFrame } from './town-building-list.mjs'
 import { buildingListContent } from './town-building-list-content.mjs'
 import {
   buildingCards,
@@ -10,17 +10,14 @@ import {
   visibleBuildings,
 } from './town-building-model.mjs'
 import { required } from './required-value.mjs'
-import {
-  renderMarkup,
-  useActionDock,
-  useScreenControls,
-} from './ui/material-components.mjs'
+import { useActionDock, useScreenControls } from './ui/material-components.mjs'
 import {
   disposeMaterialRoot,
   showTownBuildingContent,
   showTownBuildingDetail,
   showTownBuildingDock,
   showTownBuildingList,
+  showTownBuildingListFrame,
 } from './ui/mui-runtime.mjs'
 
 import type { TownBuildingDockProps } from '../components/town/TownBuildingDock/TownBuildingDock.types.js'
@@ -267,8 +264,7 @@ export function createBuildingPanel(
     if (building) {
       projectHost = mountProject(panel, parts, state, building, creatureName)
     } else {
-      const markup = buildingListMarkup(view, cards)
-      renderMarkup(panel, markup, { stable: true })
+      showTownBuildingListFrame(panel, buildingListFrame(view, cards))
     }
 
     removeDock()

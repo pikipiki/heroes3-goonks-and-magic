@@ -132,7 +132,7 @@ function createCommands(options, view, getSession) {
     showTab(state, tab) {
       view.tab = tab
       view.lockedOpen = false
-      const chosen = '[data-building-tab][aria-pressed=true]'
+      const chosen = '[data-building-tab][aria-selected=true]'
       showFromTop(getSession(), state, chosen)
     },
     showBuilding(state, buildingId) {

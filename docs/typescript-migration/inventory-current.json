@@ -8260,6 +8260,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/town/TownBuildingTabs/TownBuildingTabs.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingTabs/TownBuildingTabs.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingTabs/TownBuildingTabs.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/TownBuildingTabs/TownBuildingTabs.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/town/TownBuildingTile/TownBuildingTile.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
     "owner": "test-fixtures",

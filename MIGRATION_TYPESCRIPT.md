@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les onglets et le filtre de la liste des bâtiments sont vérifiés. La chaîne de préparation descend à 12 écritures HTML réparties dans neuf fichiers.
+
 P06. Les prix de construction et d’amélioration sont préparés avec les étapes de construction et le total de recrutement mobile.
 
 P06. Rang et Accordéons est en [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52089824376). La correction de la liste de caractéristiques est vérifiée et sauvegardée. Château reste la version publique.

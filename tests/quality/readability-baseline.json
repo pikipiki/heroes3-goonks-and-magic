@@ -582,7 +582,6 @@
   "src/browser/town-building-layout.mts goonk/simpleReturns": 1,
   "src/browser/town-building-layout.mts goonk/namedSteps": 1,
   "src/browser/town-building-layout.mts goonk/explicitPredicates": 1,
-  "src/browser/town-building-list.mts goonk/outerFunctions": 1,
   "src/browser/town-building-menu.mts goonk/typesInOwnFile": 1,
   "src/browser/town-building-menu.mts goonk/plainReturnedObjects": 4,
   "src/browser/town-building-model.mts goonk/typesInOwnFile": 9,
