@@ -274,6 +274,7 @@ it('configures create-room options, handles busy states and sends invite searche
       { id: 'u2', name: 'Charlie', invited: false },
       { id: 'u3', name: 'Dana', invited: true },
       { id: 'unknown', invited: false },
+      { id: '', name: 'Bram', invited: false },
     ],
   })
   await player.press('Invite players')
@@ -307,6 +308,7 @@ it('configures create-room options, handles busy states and sends invite searche
   expect(searchField()).toBe(search)
   expect(playerInvitations()).toContainEqual(['Charlie · Sending…', true])
   expect(playerInvitations()).toContainEqual(['Dana · Invited', true])
+  expect(player.button('Bram').getAttribute('data-room-id')).toBeNull()
 
   await player.press('Back to room')
 

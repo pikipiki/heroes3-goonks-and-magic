@@ -29,11 +29,28 @@ export function onlineUnconfirmedMessage(choosingScenario, translate) {
 export function onlineRoomButton(
   label,
   action,
-  { primary = false, disabled = false, id: roomId } = {},
+  { primary = false, disabled = false } = {},
 ) {
-  return `<button type="button"${roomId ? ` data-room-id="${escapeUI(roomId)}"` : ''} data-room-action="${action}"${disabled ? ' disabled' : ''}${primary ? ' class="primary"' : ''}>${escapeUI(label)}</button>`
+  return `<button type="button" data-room-action="${action}"${disabled ? ' disabled' : ''}${primary ? ' class="primary"' : ''}>${escapeUI(label)}</button>`
 }
-export function onlineInviteMarkup(state, query, requested, translate) {
+function candidateInvitation(player, pending) {
+  const language = getLanguage()
+  const name = player.name ?? ''
+  const progress = pending
+    ? readMessage('onlineRoom.inviteSending', language)
+    : ''
+  const status = player.invited
+    ? readMessage('onlineRoom.invited', language)
+    : progress
+  const label = status ? `${player.name} · ${status}` : name
+  const disabled = Boolean(player.invited) || pending
+  const identifier = player.id
+  if (!identifier) {
+    return { name, label, disabled }
+  }
+  return { name, label, disabled, identifier }
+}
+export function onlineInviteCandidates(state, query, requested) {
   const search = query.trim().toLocaleLowerCase()
   const candidates = (state.onlineInviteCandidates || []).filter(
     (player) =>
@@ -43,19 +60,10 @@ export function onlineInviteMarkup(state, query, requested, translate) {
         .includes(search),
   )
   const currentTime = Date.now()
-  return {
-    hasMatches: candidates.length > 0,
-    content: candidates
-      .map((player) => {
-        const pending = (requested.get(player.id) || 0) > currentTime
-        const progress = pending ? translate('Sending…', 'Envoi…') : ''
-        const status = player.invited
-          ? translate('Invited', 'Invité')
-          : progress
-        return `<div data-invite-name="${escapeUI(player.name)}">${onlineRoomButton(status ? `${player.name} · ${status}` : player.name, 'send-invite', { id: player.id, disabled: player.invited || pending })}</div>`
-      })
-      .join(''),
-  }
+  return candidates.map((player) => {
+    const pending = (requested.get(player.id) || 0) > currentTime
+    return candidateInvitation(player, pending)
+  })
 }
 function roomAction(room, invited) {
   const language = getLanguage()

@@ -1,54 +1,57 @@
 import { createLobbyPanel, elementIn } from './online-lobby-panel.mjs'
 import { translate, viewOf } from './online-lobby-state.mjs'
 import {
-  onlineInviteMarkup,
-  onlineRoomButton,
+  onlineInviteCandidates,
   onlineRoomEntry,
   onlineRoomTitle,
 } from './online-room-entry.mjs'
 import { roomMarkup, startMarkup } from './online-room-markup.mjs'
 import { createScenarioList } from './online-scenario-list.mjs'
+import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
-import { showOnlineRoomAction, showOnlineRoomEntry } from './ui/mui-runtime.mjs'
+import {
+  readMessage,
+  showOnlineInviteCandidates,
+  showOnlineInviteSearch,
+  showOnlineRoomAction,
+  showOnlineRoomEntry,
+} from './ui/mui-runtime.mjs'
 import { useScreenComponents } from './ui/material-components.mjs'
 const entryViews = new Set(['browser', 'create', 'preview'])
 const nestedViews = new Set(['invite', 'scenario'])
-const backToRoom = (disabled = false) =>
-  onlineRoomButton(translate('Back to room', 'Retour au salon'), 'room', {
-    disabled,
-  })
+function backToRoom(disabled = false) {
+  const language = getLanguage()
+  const label = readMessage('onlineRoom.backToRoom', language)
+  return { label, action: 'room', disabled }
+}
 function filterPlayers({ view, session }) {
   const { body } = view.parts
   const search = elementIn(body, '[data-online-player-search]')
-  const { hasMatches, content } = onlineInviteMarkup(
+  const candidates = onlineInviteCandidates(
     session.state,
     search.value,
     session.requested,
-    translate,
   )
-  view.write(elementIn(body, '[data-online-players]'), content)
+  const list = elementIn(body, '[data-online-players]')
+  view.paint(list, { candidates }, showOnlineInviteCandidates)
   view.updateNotice(
     required(search.closest('section'), 'online invitation section'),
     'players',
-    hasMatches
+    candidates.length
       ? ''
-      : translate(
-          'No matching players online.',
-          'Aucun joueur en ligne ne correspond.',
-        ),
+      : readMessage('onlineRoom.noMatchingPlayers', getLanguage()),
   )
 }
 function renderInvite(context) {
   const { view } = context
   const { body, footer } = view.parts
-  if (!body.querySelector('[data-online-player-search]'))
-    view.write(
-      body,
-      `<section><label>${translate('Find a player', 'Chercher un joueur')}<input type="search" data-online-player-search autocomplete="off"></label>
-          <div class="online-list" data-online-players></div></section>`,
-    )
+  const language = getLanguage()
+  if (!body.querySelector('[data-online-player-search]')) {
+    const searchLabel = readMessage('onlineRoom.findPlayer', language)
+    view.paint(body, searchLabel, showOnlineInviteSearch)
+  }
   filterPlayers(context)
-  view.write(footer, backToRoom())
+  view.paint(footer, backToRoom(), showOnlineRoomAction)
 }
 function renderBody(context, name) {
   const { view, session, scenarios } = context
@@ -61,7 +64,7 @@ function renderBody(context, name) {
   } else if (name === 'invite') renderInvite(context)
   else if (name === 'scenario') {
     scenarios.render(body)
-    view.write(footer, backToRoom(Boolean(sending)))
+    view.paint(footer, backToRoom(Boolean(sending)), showOnlineRoomAction)
   } else {
     view.write(body, roomMarkup(state))
     view.write(footer, startMarkup(state, sending, pendingScenario))

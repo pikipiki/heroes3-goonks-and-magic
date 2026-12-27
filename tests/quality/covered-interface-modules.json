@@ -136,6 +136,7 @@
   "src/components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.tsx",
   "src/components/online/HostedMapRowCaption/HostedMapRowCaption.tsx",
   "src/components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.tsx",
+  "src/components/online/OnlineInviteCandidates/OnlineInviteCandidates.tsx",
   "src/components/online/OnlineLobbyNotice/OnlineLobbyNotice.tsx",
   "src/components/online/OnlineRoomEntry/OnlineRoomEntry.tsx",
   "src/components/online/OnlineScenarioRow/OnlineScenarioRow.tsx",

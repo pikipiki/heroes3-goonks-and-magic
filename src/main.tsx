@@ -324,6 +324,8 @@ export { paintTroopActions } from './pages/TroopActionsPresentation/mountTroopAc
 
 export { showOnlineScenarioRows } from './pages/OnlineScenarios/mountOnlineScenarios'
 export {
+  showOnlineInviteCandidates,
+  showOnlineInviteSearch,
   showOnlineRoomAction,
   showOnlineRoomEntry,
 } from './pages/OnlineRooms/mountOnlineRooms'

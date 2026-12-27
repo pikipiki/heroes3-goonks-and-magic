@@ -121,6 +121,16 @@ export declare function showOnlineScenarioRows(
   preview: PreviewScenario,
 ): void
 
+export declare function showOnlineInviteCandidates(
+  host: Element,
+  props: import('../../components/online/OnlineInviteCandidates/OnlineInviteCandidates.types.js').OnlineInviteCandidatesProps,
+): void
+
+export declare function showOnlineInviteSearch(
+  host: Element,
+  label: string,
+): void
+
 export declare function showOnlineRoomEntry(
   host: Element,
   props: OnlineRoomEntryProps,

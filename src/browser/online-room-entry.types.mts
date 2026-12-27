@@ -13,7 +13,7 @@ export interface OnlineRoom {
   readonly limit: number
 }
 
-interface OnlinePlayer {
+export interface OnlinePlayer {
   readonly id: string
   readonly name?: string
   readonly invited?: boolean
@@ -48,5 +48,4 @@ export interface EntryPresentation {
 export interface RoomButton {
   readonly primary?: boolean | undefined
   readonly disabled?: boolean | undefined
-  readonly id?: string | undefined
 }

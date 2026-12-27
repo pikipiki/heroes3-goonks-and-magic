@@ -6,15 +6,17 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Les écrans d’accueil, de création et d’aperçu des salons passent par leurs composants React. Pages sert 67ce4e2e9 et le prochain lot a passé ses suites exactes.
+P06. Les invitations des salons passent par le rendu TypeScript. Les tests de recherche, d’envoi et de retour ainsi que les comparaisons ciblées passent.
 
-P06. Les panneaux Description et Expérience sont préparés. Leurs 64 captures sont identiques et la chaîne descend à neuf écritures HTML restantes.
+P06. Château, Scénario en ligne et Créatures est en ligne sur 67ce4e2e9 et [vérifié sur Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52101405882). Le lot Sélecteur et Fiche reste ouvert. Téléchargements et Recrutement est repris sur ce parent public.
 
-P06. Les chiffres, le prix et le conseil de recrutement sont préparés sans écriture HTML. Les 35 tests ciblés passent et la chaîne compte 11 écritures restantes.
+P06. Château et Scénario en ligne a passé 105 tâches et 922 modules couverts. Le commit 67ce4e2e9 attend [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52098914460) et Safari iPhone.
 
-P06. Les onglets et le filtre de la liste des bâtiments sont vérifiés. La chaîne de préparation descend à 12 écritures HTML réparties dans neuf fichiers.
+P06. Château et Scénario en ligne est de nouveau en [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52096672837). La mesure de couverture manquante est corrigée et les suites exactes passent.
 
-P06. Les prix de construction et d’amélioration sont préparés avec les étapes de construction et le total de recrutement mobile.
+P06. Point de reprise avant publication de Château et Scénario. Le contrôle unique se poursuit et les deux prochains lots sont sauvegardés.
+
+P06. Château et Scénario en ligne poursuit sa [qualification corrigée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52093875538). Les mesures de Rang sont complétées et le lot qui suit est préparé.
 
 P06. Rang et Accordéons est en [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52089824376). La correction de la liste de caractéristiques est vérifiée et sauvegardée. Château reste la version publique.
 
@@ -372,7 +374,7 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | Porte unique vers le moteur en ligne. Schémas Zod ajoutés écran par écran |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | Terminée pour l’essentiel. Restent `mobile`, `mobile-viewport` et `troop-deployment` |
 | P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | En cours avec P06. `src/ui` reste à supprimer |
-| P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | En cours. 53 écritures de HTML en texte dans 27 fichiers sur Pages (cdf722202). La branche autonome préparée atteint 35 écritures dans 18 fichiers. La branche de préparation qui inclut Dialogue et Lobby et la PR 200 atteint 16 écritures dans 10 fichiers. Voir le [dernier relais](docs/typescript-migration/lots/P06-2026-12-26-ARMEE-TROUPES-CODE.md) |
+| P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | En cours. 47 écritures de HTML en texte dans 24 fichiers sur Pages (67ce4e2e9). La branche autonome préparée atteint 35 écritures dans 18 fichiers. La branche de préparation qui inclut Dialogue et Lobby et la PR 200 atteint 16 écritures dans 10 fichiers. Voir le [dernier relais](docs/typescript-migration/lots/P06-2026-12-26-ARMEE-TROUPES-CODE.md) |
 | P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | À faire |
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | Commencée : 17 modules dans `src/scripts` |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | À faire |

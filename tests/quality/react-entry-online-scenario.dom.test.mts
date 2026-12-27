@@ -3,6 +3,8 @@ import { screen } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 import {
+  showOnlineInviteCandidates,
+  showOnlineInviteSearch,
   showOnlineRoomAction,
   showOnlineRoomEntry,
 } from '../../src/pages/OnlineRooms/mountOnlineRooms'
@@ -76,4 +78,23 @@ it('mounts a room preview and its confirmation through the shared entry points',
 
   expect(screen.getByRole('button', { name: 'Join room' })).toBeDisabled()
   expect(screen.queryByRole('status')).not.toBeInTheDocument()
+})
+
+it('mounts the invitation search and candidate commands', () => {
+  showOnlineInviteSearch(catalogue, 'Find a player')
+
+  expect(
+    screen.getByRole('searchbox', { name: 'Find a player' }),
+  ).toHaveAttribute('data-online-player-search')
+
+  showOnlineInviteCandidates(catalogue, {
+    candidates: [
+      { name: 'Aria', label: 'Aria', identifier: 'aria', disabled: false },
+    ],
+  })
+
+  expect(screen.getByRole('button', { name: 'Aria' })).toHaveAttribute(
+    'data-room-action',
+    'send-invite',
+  )
 })

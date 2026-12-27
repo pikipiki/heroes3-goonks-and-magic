@@ -341,7 +341,6 @@
   "src/browser/online-lobby-panel.mts func-style": 1,
   "src/browser/online-lobby-panel.mts goonk/namedFunctions": 10,
   "src/browser/online-lobby-state.mts func-style": 2,
-  "src/browser/online-lobby-view.mts func-style": 1,
   "src/browser/online-lobby-view.mts goonk/namedFunctions": 4,
   "src/browser/online-lobby.mts func-style": 3,
   "src/browser/online-lobby.mts id-length": 1,
