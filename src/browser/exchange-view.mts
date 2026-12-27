@@ -13,6 +13,7 @@ import type { ExchangeSession } from './exchange-data.mjs'
 import { exchangeMarkup } from './exchange-sheet-markup.mjs'
 import type { DrawnExchange, ExchangeScreen } from './exchange-slot-markup.mjs'
 import { translate } from './exchange-slot-markup.mjs'
+import { mountExchangeSummary } from './exchange-summary-view.mjs'
 import type { PortraitArea } from './hero-sheet-data.mjs'
 import { required } from './required-value.mjs'
 import {
@@ -280,6 +281,7 @@ export function createExchangeView({
       const focused = focusedSelector(panel)
       disposeActions()
       renderMarkup(panel, exchangeMarkup(drawn))
+      mountExchangeSummary(panel, drawn)
       actionsMenu = openActions(panel, drawn, onButton)
       restorePosition(panel, position)
       const previous = focused

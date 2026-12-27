@@ -219,6 +219,7 @@
   "filters.reset": "Réinitialiser",
   "filters.size": "Taille",
   "filters.title": "Filtres",
+  "exchange.finishWithoutUnits": "Terminer sans ces troupes : ",
   "forge.alreadyOwned": "Ce héros possède déjà cette machine de guerre.",
   "forge.buy": "Acheter",
   "forge.buyMachine": "Acheter une machine de guerre",

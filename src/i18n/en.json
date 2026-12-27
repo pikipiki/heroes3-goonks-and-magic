@@ -219,6 +219,7 @@
   "filters.reset": "Reset",
   "filters.size": "Size",
   "filters.title": "Filters",
+  "exchange.finishWithoutUnits": "Finish without these units: ",
   "forge.alreadyOwned": "This hero already owns this war machine.",
   "forge.buy": "Buy",
   "forge.buyMachine": "Buy war machine",

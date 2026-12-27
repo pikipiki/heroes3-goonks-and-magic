@@ -1,5 +1,7 @@
 export { readMessage } from '../../i18n/messages'
 
+import type { ExchangeSummaryView } from '../exchange-summary-view.types.mjs'
+
 import type { AdventureLoadingMessageProps } from '../../components/loading/AdventureLoadingMessage/AdventureLoadingMessage.types.js'
 import type { TroopEquipmentCurrentProps } from '../../components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent.types.js'
 import type { CommanderTreeViewProps } from '../../components/hero/CommanderTreeView/CommanderTreeView.types.js'
@@ -253,4 +255,9 @@ export declare function showCreatureRankPreview(
 export declare function showCreatureAdviceContent(
   host: Element,
   props: CreatureAdviceContentProps,
+): void
+
+export declare function showExchangeSummary(
+  host: Element,
+  props: ExchangeSummaryView,
 ): void

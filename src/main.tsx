@@ -273,3 +273,5 @@ export function showCreatureAdviceContent(
 ): void {
   renderScreen(host, <CreatureAdviceContent {...props} />)
 }
+
+export { showExchangeSummary } from './pages/ExchangePresentation/mountExchangeSummary'
