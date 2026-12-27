@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. La [preuve native du comparateur](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52123618509) atteint 100 % aux quatre mesures. Le registre lie cette preuve à l’empreinte exacte du comparateur. Le candidat doit repasser le précontrôle et la qualification complète avant publication.
+
 P06. Rang et Accordéons renouvelle la preuve native du comparateur modifié pour le précontrôle. Le contrat ciblé vérifie huit captures du format court et conserve les contrats de la matrice complète.
 
 P06. Le précontrôle Rang et Accordéons passe en 4 min 27 s. La qualification détecte que le test de suppression d’étape doit pointer sur le nouveau script commun. La correction ajoute les contrats GitHub au précontrôle.

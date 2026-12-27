@@ -838,3 +838,5 @@ Le précontrôle 52117658460 passe les six tâches en 4 min 27 s. Dans la qualif
 P06. Rang et Accordéons renouvelle la preuve native du comparateur modifié pour le précontrôle. Le contrat ciblé vérifie huit captures du format court et conserve les contrats de la matrice complète.
 
 Le contrôle 52121164931 refuse l’ancienne mesure, dont l’empreinte correspond à la version précédente du comparateur. La tâche de mesure native est rejouée seule avec le contrat qui exerce la sélection courte. Fusion et publication attendent la qualification de la preuve renouvelée.
+
+P06. La [preuve native du comparateur](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52123618509) atteint 100 % aux quatre mesures. Le registre lie cette preuve à l’empreinte exacte du comparateur. Le candidat doit repasser le précontrôle et la qualification complète avant publication.
