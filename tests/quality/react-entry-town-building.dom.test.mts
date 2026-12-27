@@ -60,23 +60,35 @@ it('mounts the construction and back buttons through the shared entry point', ()
 })
 
 it('mounts construction details with and without a project', () => {
-  showTownBuildingContent(buildings, null)
+  const availability = 'Ready to build'
+  const side = { availability, dockCost: false, price: null, completion: null }
 
-  expect(screen.getByRole('article')).toBeTruthy()
+  showTownBuildingContent(buildings, null, side)
+
+  expect(screen.getAllByRole('article')).toHaveLength(2)
+  expect(screen.getByText(availability)).toBeTruthy()
   expect(screen.queryByRole('tablist')).toBeNull()
 
-  showTownBuildingContent(buildings, {
-    label: 'Construction dependencies',
-    goalLabel: 'Goal',
-    goalName: 'Fort',
-    expanded: true,
-    steps: {
-      label: 'Construction steps',
-      activeId: 1,
-      steps: [{ id: 1, label: 'Town Hall', completed: true }],
+  showTownBuildingContent(
+    buildings,
+    {
+      label: 'Construction dependencies',
+      goalLabel: 'Goal',
+      goalName: 'Fort',
+      expanded: true,
+      steps: {
+        label: 'Construction steps',
+        activeId: 1,
+        steps: [{ id: 1, label: 'Town Hall', completed: true }],
+      },
+      onExpanded: vi.fn(),
     },
-    onExpanded: vi.fn(),
-  })
+    {
+      ...side,
+      price: { kind: 'construction', label: 'Construction cost', rows: [] },
+      completion: { label: 'Creature unlocked', creatureName: 'Pikeman' },
+    },
+  )
 
   expect(
     screen.getByRole('tablist', { name: 'Construction steps' }),
@@ -84,5 +96,7 @@ it('mounts construction details with and without a project', () => {
   expect(
     screen.getByRole('tab', { name: 'Town Hall', selected: true }),
   ).toBeTruthy()
-  expect(screen.getByRole('article')).toBeTruthy()
+  expect(screen.getAllByRole('article')).toHaveLength(2)
+  expect(screen.getByText('Construction cost')).toBeTruthy()
+  expect(screen.getByText('Pikeman', { exact: false })).toBeTruthy()
 })

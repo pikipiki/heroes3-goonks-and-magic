@@ -192,6 +192,7 @@
   "src/components/town/TownBuildingList/TownBuildingList.tsx",
   "src/components/town/TownBuildingNotice/TownBuildingNotice.tsx",
   "src/components/town/TownBuildingPrerequisite/TownBuildingPrerequisite.tsx",
+  "src/components/town/TownBuildingPrice/TownBuildingPrice.tsx",
   "src/components/town/TownBuildingProject/TownBuildingProject.tsx",
   "src/components/town/TownBuildingProjectSteps/TownBuildingProjectSteps.tsx",
   "src/components/town/TownBuildingTile/TownBuildingTile.tsx",

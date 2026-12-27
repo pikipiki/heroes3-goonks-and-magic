@@ -435,7 +435,6 @@
   "src/browser/town-building-artwork.mts id-length": 6,
   "src/browser/town-building-artwork.mts goonk/namedFunctions": 5,
   "src/browser/town-building-commands.mts id-length": 1,
-  "src/browser/town-building-detail.mts func-style": 1,
   "src/browser/town-building-layout.mts id-length": 3,
   "src/browser/town-building-layout.mts func-style": 3,
   "src/browser/town-building-layout.mts id-denylist": 23,

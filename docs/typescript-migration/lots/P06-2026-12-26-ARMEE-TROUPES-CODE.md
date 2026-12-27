@@ -718,8 +718,20 @@ Le [contrôle 52086431030](https://github.com/pikipiki/heroes3-goonks-and-magic/
 
 Le lot 187 à 191 et 198 est repris sur le SHA Pages cdf722202 dans qualify/p06-creature-accordions-independent-20261227, à partir de 484a6122e. Son inventaire, ses six mesures à 100 % et ses 45 tests ciblés passent. Les preuves natives sont rejouées sur le paquet compilé de cette reprise. Les suites exactes doivent passer avant le contrôle complet. La [PR 204](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/204) sauvegarde aussi le total de recrutement mobile après les 64 captures identiques et les deux scénarios natifs.
 
-## Étapes des projets de construction préparées
+## Contrôle de Rang, suites suivantes et construction
 
-La branche prepare/p06-town-project-steps-20261227 monte les étapes et la surface du panneau avec MUI. Les boutons conservent les attributs natifs. L'essai Chromium et WebKit valide les 26 étapes, les dix factions, le défilement, la sélection et les commandes. Les 32 captures en français et anglais sont identiques après restauration de la surface Paper du panneau. Quatre sources de présentation atteignent 100 % avec 17 tests ciblés. Les six tests Node du total mobile, les types, les modules générés, l'inventaire et les références de lint passent.
+Le candidat indépendant c608179e1 suit la [qualification 52089824376](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52089824376). Les suites locales exactes ont passé 981 tests et 55 sauts déjà présents. Le parcours du tir perforant passe sur WebKit et en français sur le paquet local c608179e1 configuré comme la CI. Le réessai du paquet 781573062 s'arrête pendant la construction faute de place dans la copie temporaire. Cette copie a été libérée. La cause des 67 points de dégâts au lieu de 64 reste ouverte pour 781573062.
 
-La première réponse DeepSeek pour les étapes a importé jest-dom par un chemin indisponible et a cherché des rôles navigation et button. Le second envoi passe. Le modèle de demande rappelle que le démarrage des tests React installe déjà jest-dom et que MUI expose Stepper et StepButton en tablist et tab. L'inventaire de cette branche inclut aussi le composant de la PR 204.
+Storybook a détecté une jauge hors d'une définition. La correction ac67ce623 passe quatre essais Storybook, deux fichiers à 100 % et les 32 comparaisons du dépôt. Les suites exactes de la correction sont en cours. Attendre la conclusion de 52089824376 avant un nouveau contrôle GitHub. Les lots 192 à 197 et 180, 199, 200 sont sauvegardés sur 64ef5ee62 et 06ced7435. Ils passent respectivement 121 et 179 essais ciblés.
+
+La [PR 205](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/205) sauvegarde les étapes de construction et inclut le relevé de couverture de la PR 204. Les règles ajoutées à la demande DeepSeek portent sur le démarrage de jest-dom, les rôles tablist et tab pour Stepper et StepButton, les imports nommés documentés et le type explicite des tableaux vides hors d'une propriété contextualisée.
+
+Le registre confirme 353 envois et 4,607681736 $ dépensés, sans réservation en attente et sans alerte. Les plafonds restent 1 000 envois et 10 $. Le checkout de départ est toujours sur quality/hero-artifact-card-20261225 avec les 86 entrées locales.
+
+## Prix de construction et d’amélioration préparés
+
+La branche prepare/p06-town-building-price-20261227 monte les prix et les avis avec les composants MUI. Le lien aux commandes, la disponibilité, les icônes, les montants, la désactivation du bouton et la confirmation de déblocage ont été conservés. Le rendu HTML de la liste de bâtiments reste à traiter.
+
+Les quatre seuils de couverture du composant et du montage atteignent 100 %. Sept tests ciblés et six essais Storybook passent sur les deux navigateurs. Les 32 captures du panneau de dépendances et les 16 captures des améliorations actives ou désactivées sont identiques. Les types stricts, le relevé des composants et les références de lint ont été vérifiés.
+
+La première réponse DeepSeek a utilisé un import par défaut pour un export nommé et des tableaux vides implicitement any. La première correction a réparé la compilation. Les trois tests cherchaient ensuite le nom seul alors que le coût affiche quantité et nom. La deuxième correction passe. Les contrats d’import et les requêtes accessibles des composants réutilisés sont précisés dans les demandes suivantes. Le prix rejoint les PR 204 et 205 pour une qualification complète lorsque leur parent sera publié.

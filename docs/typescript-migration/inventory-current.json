@@ -8212,6 +8212,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/town/TownBuildingPrice/TownBuildingPrice.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingPrice/TownBuildingPrice.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/town/TownBuildingPrice/TownBuildingPrice.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/town/TownBuildingPrice/TownBuildingPrice.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/town/TownBuildingProject/TownBuildingProject.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
     "owner": "test-fixtures",

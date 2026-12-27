@@ -1,6 +1,5 @@
-import { getLanguage } from './locale-state.mjs'
 import { buildingDock } from './town-building-dock.mjs'
-import { buildingProject, sideMarkup } from './town-building-detail.mjs'
+import { buildingProject, buildingSideInfo } from './town-building-detail.mjs'
 import { buildingDetailContent } from './town-building-detail-content.mjs'
 import { buildingListMarkup } from './town-building-list.mjs'
 import { buildingListContent } from './town-building-list-content.mjs'
@@ -18,8 +17,6 @@ import {
 } from './ui/material-components.mjs'
 import {
   disposeMaterialRoot,
-  readMessage,
-  showBuildingCompletion,
   showTownBuildingContent,
   showTownBuildingDetail,
   showTownBuildingDock,
@@ -40,31 +37,17 @@ function completedCreature({ unlockRoute }, building) {
   }
   return undefined
 }
-function mountCompletion(panel, creatureName) {
-  if (creatureName === undefined) {
-    return
-  }
-  const side = required(
-    panel.querySelector('.building-side-info'),
-    'building side',
-  )
-  const host = document.createElement('div')
-  const label = readMessage('buildingCompletion.label', getLanguage())
-  side.append(host)
-  showBuildingCompletion(host, { label, creatureName })
-}
-function buildingMarkup(artwork, state, building) {
-  const side = sideMarkup(artwork, state, building)
-  return `<div class="building-content"></div>${side}`
-}
-function mountProject(panel, { body, view }, state, building) {
-  const host = required(
-    panel.querySelector('.building-content'),
-    'building content',
-  )
+function mountProject(
+  panel,
+  { artwork, body, view },
+  state,
+  building,
+  creatureName,
+) {
   const project = buildingProject(view, state, building, isWide(body))
-  showTownBuildingContent(host, project)
-  return host
+  const side = buildingSideInfo(artwork, state, building, creatureName)
+  showTownBuildingContent(panel, project, side)
+  return panel
 }
 function canGoBack(view, completed) {
   const { unlockRoute, project, selected } = view
@@ -186,14 +169,12 @@ export function createBuildingPanel(parts, press) {
     events = new AbortController()
     const { signal } = events
     const creatureName = completedCreature(view, building)
-    const markup = building
-      ? buildingMarkup(artwork, state, building)
-      : buildingListMarkup(view, cards)
-    renderMarkup(panel, markup, { stable: !building })
     if (building) {
-      projectHost = mountProject(panel, parts, state, building)
+      projectHost = mountProject(panel, parts, state, building, creatureName)
+    } else {
+      const markup = buildingListMarkup(view, cards)
+      renderMarkup(panel, markup, { stable: true })
     }
-    mountCompletion(panel, creatureName)
     removeDock()
     const sheet = sheetOf(body)
     if (sheet)
