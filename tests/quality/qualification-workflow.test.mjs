@@ -51,7 +51,7 @@ it('holds long qualification jobs until suites passes', () => {
     const definition = workflowJob(qualification, job)
 
     expect(definition).toMatch(
-      /^ {4}needs:\s*\[[^\n]+, suites, browser-plan\]$/mu,
+      /^ {4}needs:\s*\[[^\n]+, suites, browser-plan(?:, visual-reference)?\]$/mu,
     )
     expect(definition).toContain(
       "!cancelled() && needs.suites.result == 'success'",

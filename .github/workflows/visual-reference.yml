@@ -1,0 +1,40 @@
+name: Build the shared Pages visual reference
+on:
+  workflow_call:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - id: checkout_reference_tool
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          sparse-checkout: tests/quality/visual-reference.sh
+          sparse-checkout-cone-mode: false
+      - if: steps.checkout_reference_tool.outcome == 'failure'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        with:
+          persist-credentials: false
+          sparse-checkout: tests/quality/visual-reference.sh
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - name: Build the last successful Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tests/quality/visual-reference.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: shared-pages-visual-reference
+          path: ${{ runner.temp }}/goonk-visual-reference-artifact
+          if-no-files-found: error
+          retention-days: 8
