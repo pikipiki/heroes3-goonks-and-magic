@@ -691,3 +691,11 @@ Les PR 179, 181 et 182 sont intégrées sur cdf7222029a79194fa290072b0c5f2831466
 Le prochain lot critique réunit les PR 166, 168 et 183 à 186. Les 49 tests couvrent les six modules à 100 % et les preuves de reprise du téléchargement et des liaisons natives sont sauvegardées. Il sera repris sur cdf7222029a79194fa290072b0c5f2831466c953 avant de rejouer les suites exactes et le contrôle complet.
 
 La suite est sauvegardée dans prepare/p06-creature-accordions-independent-20261227 (187 à 191), prepare/p06-hosted-scenario-independent-20261227 (192 à 197), prepare/p06-creature-description-independent-20261227 (180, 199, 200) et prepare/p06-dialogue-independent-20261227 (173 à 178). Le lot de huit PR non critiques est sauvegardé séparément dans prepare/p08-noncritical-20261227. Aucun de ces lots en préparation n’est publié.
+
+## Qualification de Téléchargements, Filtres, Équipement et Recrutement
+
+Le candidat cadeef8f7 contient les six PR 166, 168 et 183 à 186 sur cdf722202 publié. Les suites locales exactes passent avec 981 tests réussis, 55 sauts déjà présents, quatre projets stricts et les contrôles de publication. Les premières exécutions s’arrêtaient dans la copie de préparation sur la réinstallation automatique de pnpm, puis sur trois planches de portraits absentes. Les dépendances du parent et les trois planches identiques ont été remises dans cette copie. La configuration d’origine et les tests restent identiques. La [qualification 52083647182](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52083647182) est la seule active, suivie par la commande 26626.
+
+Château, Suppression et Actions de troupe est sur Pages cdf722202. Les PR 179, 181 et 182 sont closes. Safari iPhone local ouvre Nouvelle aventure au premier appui et le menu au premier appui dans les deux orientations. La vérification GitHub iPhone 52082495532 se poursuit séparément.
+
+Les prochains lots autonomes sont sauvegardés. La nouvelle ossature mobile a un brouillon testé localement avec 17 tests et 32 captures identiques. Les preuves natives d’embuscade et de bannières doivent être renouvelées car elles lient l’ancien fichier web/mobile.mjs. Le jeu exact de ce brouillon est empaqueté et les parcours sont rejoués dans /private/tmp/goonk-p06-mobile-shell-native-proof. Aucun changement de preuve native par simple remplacement d’empreinte.
