@@ -571,3 +571,13 @@ Le parent de préparation est b5cf676b3, après les accordéons. Avant publicati
 Le lot Rang, Amélioration, Portraits et Commandant révèle deux échecs au premier essai élargi. Les doubles de portraits remplacent volontairement leur rendu et doivent aussi laisser accessibles les autres exports. Les deux fichiers utilisent un double partiel. Les huit tests passent avec leurs assertions antérieures.
 
 Conserver cette correction dans le lot 187, 188, 190 et 191 avant les suites locales exactes. La publication attend les groupes déjà engagés.
+
+## Avis de créature débloquée en construction
+
+L’avis de construction se monte en React dans les informations latérales du bâtiment. Le parcours de retour au recrutement et l’attente de l’acquittement du moteur conservent leurs états. Un trajet enregistré avec le seul identifiant du bâtiment affiche aussi l’avis.
+
+Les 32 tests ciblés passent. Le panneau natif, le composant et son montage sont couverts à 100 % aux quatre mesures. Les huit captures après confirmation de la construction sont identiques dans Chromium et WebKit, en français et anglais, en portrait et paysage.
+
+DeepSeek a préparé le composant au premier envoi de 0,012506700 USD. Un contrôle préalable avait refusé un budget de sortie qui différait de celui validé par le circuit, avant envoi. Le modèle garde 12 288 jetons en sortie au premier essai et 20 480 pour une correction. Codex a relié l’état du moteur et vérifié la compatibilité des anciens trajets.
+
+Intégrer après les prochains écrans critiques, rejouer les suites exactes sur le parent Pages et vérifier la publication Safari iPhone avant clôture.

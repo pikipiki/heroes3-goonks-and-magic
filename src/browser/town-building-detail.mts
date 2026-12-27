@@ -89,14 +89,13 @@ export function sideMarkup(
   artwork: BuildingArtwork,
   state: ConstructionState,
   building: ConstructionBuilding,
-  completed: string,
 ): string {
   const dockCost = !building.built && !nextBuildingPrerequisite(state, building)
   const price = building.built
     ? improvementMarkup(artwork, state, building)
     : `<div class="building-price" aria-label="${costLabel()}"><small>${costLabel()}</small>${artwork.cost(state, building)}</div>`
 
-  return `<article class="building-side-info" data-dock-cost="${dockCost}"><p class="building-availability">${escapeUI(availability(state, building))}</p>${price}${completed}</article>`
+  return `<article class="building-side-info" data-dock-cost="${dockCost}"><p class="building-availability">${escapeUI(availability(state, building))}</p>${price}</article>`
 }
 
 function effectsMarkup(building: BuildingCard) {

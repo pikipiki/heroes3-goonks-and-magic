@@ -604,7 +604,7 @@
   "src/browser/town-building-panel.mts goonk/typesInOwnFile": 4,
   "src/browser/town-building-panel.mts goonk/namedConditions": 2,
   "src/browser/town-building-panel.mts goonk/plainReturnedObjects": 6,
-  "src/browser/town-building-panel.mts no-implicit-coercion": 4,
+  "src/browser/town-building-panel.mts no-implicit-coercion": 3,
   "src/browser/town-building-session.mts goonk/typesInOwnFile": 1,
   "src/browser/town-building-session.mts goonk/plainReturnedObjects": 3,
   "src/browser/town-building-session.mts goonk/namedConditions": 1,
