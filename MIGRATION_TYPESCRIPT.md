@@ -6,7 +6,15 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Armée 137, 138, 139 et 141 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52033878985) sur `657ec5fe`. Pages et Safari doivent confirmer le nouveau commit de publication.
+P06. Bâtiments avec la couverture des illustrations prépare la qualification des PR 160, 161 et 162 à partir de `aa2196a6c`. Le dernier déploiement Pages reste la référence du contrôle.
+
+P06. Relais au seuil des 10 %. Le contrôle Bâtiments 52039180160 signale une couverture incomplète du module des illustrations. Les projections suivantes sont sauvegardées. Armée 1a2e0b1f8 reste en ligne et vérifiée sur iPhone.
+
+P06. Safari iPhone GitHub confirme Armée 1a2e0b1f8. Bâtiments 52039180160 tourne sur 65819e5d8. Les six PR Présentations et Échange sont assemblées et passent 397 essais ciblés. Dialogue et les trois brouillons de bibliothèque, lobby et équipement sont sauvegardés.
+
+P06. Armée 137, 138, 139 et 141 est en ligne sur 1a2e0b1f8. Les neuf tâches Pages passent et Safari iPhone ouvre le menu au premier appui dans les deux orientations. Il reste 68 écritures HTML dans 35 fichiers sur la version publique. Le prochain contrôle porte sur Bâtiments 160 à 162.
+
+P06. Armée 137, 138, 139 et 141 passe 104 tâches avec 874 modules à 100 %. Le commit 1a2e0b1f8 attend Pages et Safari. Le brouillon 173 pour la fiche Commandant réemploie trois composants DeepSeek.
 
 P06. Armée 657ec5fe8 est en qualification sur 52033878985. Le brouillon 172 complète le groupe Échange et contrôles. La vague Dialogue accepte ses quatre modules, dont trois au premier essai. Le registre est à 219 envois et 2,468932992 USD.
 
