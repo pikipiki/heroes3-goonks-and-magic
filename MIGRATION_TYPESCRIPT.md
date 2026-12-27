@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Dialogue et Lobby passe 103 tâches. Une capture WebKit instable bloque la première qualification. La seconde capture est identique à Pages. Les suites sont rejouées avant une reprise au même SHA.
+
 P06. Présentations et Échange est en ligne et essayé sur iPhone. Dialogue et Lobby 4054e6af5 est en qualification sur 52072606849.
 
 P06. Les dix tâches Pages de Présentations et Échange passent sur e065bd8e0. Safari iPhone est en cours. Les suites locales de Dialogue et Lobby 4054e6af5 passent.
