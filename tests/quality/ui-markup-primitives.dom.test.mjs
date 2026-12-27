@@ -241,6 +241,9 @@ it('renders commander skill, split button and vertical tabs markup', () => {
   ).toContain('selected')
 
   expect(verticalTabsMarkup()).toContain('data-ui-tabs-vertical')
+  expect(verticalTabsMarkup({ horizontal: true })).not.toContain(
+    'data-ui-tabs-vertical',
+  )
   expect(
     verticalTabsMarkup({
       className: 'tabs',

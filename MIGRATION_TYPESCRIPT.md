@@ -6,23 +6,27 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P04. L’adaptateur mobile appelle le calcul DeepSeek validé pour le côté de l’encoche. La pile de géométrie réunit 47 tests ciblés et six modules à 100 % aux quatre mesures.
+P04. La géométrie mobile est recomposée sur la version poussée pour le dernier lot P06. Les 44 tests et les cinq modules à 100 % sont vérifiés en préparation. Le précontrôle exact démarre pendant Pages P06.
 
-P04. Les noms de la fixture de réemploi Pages suivent le contrôle de structure des tests TypeScript.
+P06. Dernières écritures HTML de P06 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170706385) sur `cb5150a9`. Pages et Safari doivent confirmer le nouveau commit de publication.
 
-P04. Pages peut réemployer les contrôles authentifiés lorsque les deux mesures répétées ont été reprises du précontrôle et que le rapprochement exact a réussi. Le changement est validé sur les réponses GitHub des deux qualifications P06, et la règle couvre ses 100 branches.
+P06. La [variante finale](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170706385) passe 101 tâches en 22 min 33 s sur `cb5150a92`. Deux mesures sont reprises du précontrôle. Le lot est prêt à publier après [Safari Échange](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170641402).
 
-P04. Les neuf suites ciblées passent 44 tests et couvrent intégralement les cinq modules de géométrie. Le précontrôle associe la carte, le combat et la fiche d’armée aux parcours natifs de reprise sur Chromium et WebKit.
+P06. Les six PR Échange sont [en ligne sur Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52157790401) à `df81fecca`. Les dix tâches Pages passent. [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170641402) vérifie la version exacte. La [qualification de la variante de réemploi](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170706385) tourne simultanément.
 
-P04. Les suites préparent une archive moteur commune pour les parcours GitHub. Les tâches vérifient son identifiant Git. Si nécessaire, elles retentent le téléchargement Git une seule fois après trois minutes maximum. Les 23 tests de contrat CI et un transfert tronqué simulé passent.
+P06. Le [précontrôle de la variante de réemploi](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52167190073) passe en 6 min 12 s sur `cb5150a92`. Pages Échange termine les parcours moteur. La variante peut être qualifiée pendant Safari Échange et publiée seulement si ses preuves sont réunies à temps.
 
-P04. Le calcul des dimensions après rotation est extrait et typé. Les 16 tests des trois suites de viewport maintiennent les quatre mesures à 100 % sur le module ajouté. La qualification de la pile reste à lancer après P06.
+P06. Pages Échange termine les parcours moteur. Une [variante sans répétition des mesures déjà rapprochées](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52165410706) passe son précontrôle. Elle est admissible uniquement si sa qualification exacte sur Pages Échange réussit avant Safari Échange.
 
-P04. Les gestes mobiles, l’orientation physique et les mesures de viewport sont regroupés sur une branche de préparation issue du dernier candidat P06. Les preuves isolées restent consignées. La prochaine étape est de valider la composition après la publication de P06.
+P06. La [qualification finale](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52159748847) est verte à la deuxième tentative sur `e10a813c4`. Elle passe 101 tâches et reprend les deux mesures exactes du précontrôle. Les 978 modules distincts atteignent 100 % aux quatre mesures. Attendre Pages et Safari Échange avant le dernier push.
 
-P06. Les PR 174, 214 à 217 et 219 éliminent les écritures de HTML en texte dans les sources applicatives suivies. La préparation passe 941 essais et couvre intégralement 32 modules. Les 64 comparaisons locales sont identiques. Reprendre ce lot sur la publication Écrans en ligne et Échange, puis exécuter le précontrôle et la qualification complète avant Pages et Safari iPhone.
+P06. Les suites et le rapprochement de la qualification finale sont verts. Les deux parcours du groupe Taverne et Armée passent leur [rejeu isolé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52161084920) après le téléchargement interrompu. La relance officielle du seul groupe attend la fin de la [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52159748847).
 
-P06. Écrans en ligne et Échange passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52153491505) sur `01fa0ed2`. Pages et Safari doivent confirmer le nouveau commit de publication.
+P06. Les 14 tâches du [dernier précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52158839949) passent en 7 min 28 s, avec les quatre fragments et le rapprochement. La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52159748847) tourne sur `e10a813c4`. Sa référence est la qualification acceptée d’Échange.
+
+P06. Le rapprochement du premier précontrôle final signale la disposition horizontale des onglets. La mesure ciblée corrigée passe cinq tests et 100 % aux quatre mesures. Le [précontrôle exact corrigé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52158839949) tourne sur `e10a813c4`.
+
+P06. [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52154084727) a validé Présentations, dont les neuf PR sont closes. Échange est poussé sur `df81fecca` et [Pages vérifie ce commit](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52157790401). Le [précontrôle du dernier lot](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52157822864) tourne sur `cdac03cd0` pendant Pages.
 
 P06. Les 101 tâches de la [qualification Échange](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52153491505) passent en 19 min 52 s. Les deux tâches de mesure répétées sont ignorées après réutilisation des rapports exacts du précontrôle. Attendre Safari Présentations avant le push.
 
@@ -358,11 +362,11 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 26 décembre 2026. Groupe de cinq PR P06 qualifié. |
-| Phase en cours | P06, écrans en React TypeScript et MUI. P02 à P04 sont en ligne. P05 avance avec les écrans. |
-| Lot en cours | Offres des ruines du Bâtisseur, découpage des comparaisons hébergées et reprise du menu Safari. |
-| Responsable actif | Codex sur le checkout isolé de qualification. |
-| Prochaine action | Publier ce commit et vérifier GitHub Pages avant de clore le groupe. |
+| Mise à jour | 27 décembre 2026. Échange est en ligne et Safari tourne. |
+| Phase en cours | P06. Le dernier lot attend la qualification complète, Pages et Safari iPhone. |
+| Lot en cours | Les PR 174, 214 à 217 et 219 éliminent les écritures applicatives de HTML en texte. |
+| Responsable actif | Codex, avec les branches de préparation isolées. |
+| Prochaine action | Publier la variante qualifiée après Safari Échange. Lancer le précontrôle P04 pendant Pages et le comparatif DeepSeek dès la dernière publication Pages. |
 | Lot préparé | Accessibilité Storybook. Les PR [68](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/68) à [73](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/73) couvrent les 23 composants et activent les stories de pages. [Qualification en cours](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51817038644). Trois pages supplémentaires sur `quality/accessibility-entry-pages-20261225`. |
 | Lot des stories de pages | Les 23 pages sont couvertes par les PR [73](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/73) et [75](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/75) à [83](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/83). Le lint complet passe et la [qualification des 46 stories](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51818471270) vérifie `7e2d294a`. Les règles ESLint d’accessibilité suivent par petites PR. |
 | Règles d’accessibilité | Alternative d’image dans la [PR 84](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/84), prévention du clic seul dans la [PR 85](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/85), nom des boutons à icône dans la [PR 86](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/86). Leur qualification complète est lancée depuis la pile des 46 stories. |
@@ -370,7 +374,7 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 | Autres lots préparés | Les 46 stories, les trois règles et les corrections axe sont [en qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51822281675). Le guidage du combat est dans la [PR 74](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/74), les directions MUI dans la [PR 90](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/90), les dépendances et la normalisation des codes en ligne dans les PR [89](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/89) et [91](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/91). |
 | Dernier relais | [P06 Armée, troupes et code](docs/typescript-migration/lots/P06-2026-12-26-ARMEE-TROUPES-CODE.md) |
 | Porte avant migration | G0 à G5 ont une [preuve commune](docs/typescript-migration/lots/PORTES-validation-commune-2026-12-23.md) sur `aabf4236`. Une régression rouvre la porte concernée. |
-| Preuve de couverture | 822 modules à 100 % sur les quatre mesures dans le [contrôle complet Accessibilité](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51837304570) de `fecc264a`. |
+| Preuve de couverture | Le dernier candidat a passé les quatre fragments et le rapprochement du [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52158839949). |
 | Inventaire | [Base historique](docs/typescript-migration/inventory-baseline.csv) à `af811174`, 1 500 entrées. Au bilan, 2 060 MJS/JSX suivis, dont 560 ajoutés. Qualifier les tests, outils, prototypes et générés avant de chiffrer le portage |
 | Backend | B00 qualifié à `ea25acd`, 101 tests et quatre mesures à 100 % sous Node 22 ([CI du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47697132125)). Vérifier à nouveau son SHA avant B01 |
 
@@ -458,7 +462,7 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | Porte unique vers le moteur en ligne. Schémas Zod ajoutés écran par écran |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | Terminée pour l’essentiel. Restent `mobile`, `mobile-viewport` et `troop-deployment` |
 | P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | En cours avec P06. `src/ui` reste à supprimer |
-| P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | En cours. 36 écritures de HTML en texte dans 18 fichiers sur Pages (038527172). La chaîne de préparation après la PR 213 conserve huit écritures dans cinq fichiers. Voir le [dernier relais](docs/typescript-migration/lots/P06-2026-12-26-ARMEE-TROUPES-CODE.md) |
+| P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | En cours. La référence du dernier candidat contient zéro écriture applicative de HTML en texte. La [qualification finale](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52159748847) est verte. Pages et Safari restent à valider. |
 | P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | À faire |
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | Commencée : 17 modules dans `src/scripts` |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | À faire |
