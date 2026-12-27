@@ -453,8 +453,6 @@
   "src/browser/hosted-match-create.mts @typescript-eslint/explicit-function-return-type": 12,
   "src/browser/hosted-match-create.mts goonk/writtenWords": 11,
   "src/browser/hosted-match-create.mts curly": 23,
-  "src/browser/hosted-match-form.mts goonk/groupedTypeImports": 2,
-  "src/browser/hosted-match-form.mts goonk/constantNames": 1,
   "src/browser/hosted-match-form.mts @typescript-eslint/explicit-function-return-type": 8,
   "src/browser/hosted-match-form.mts curly": 3,
   "src/browser/hosted-match-request.mts goonk/constantNames": 5,

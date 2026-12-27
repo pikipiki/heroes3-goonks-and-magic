@@ -1,28 +1,131 @@
 import { required } from './required-value.mjs'
-import { createUIElement, renderMarkup } from './ui/material-components.mjs'
-const formMarkup = `
-    <div class="hosted-match-settings" data-create-form>
-      <label><span></span><select data-create-players></select><small data-player-help></small></label>
-      <button type="button" class="hosted-scenario-choice" data-create-map data-native-click aria-haspopup="dialog" aria-controls="hosted-map-picker">
-        <img src="./web/h3-theme/adventure-map.svg" alt="">
-        <span><strong data-create-map-name></strong><small data-create-map-details></small><span data-create-map-label></span></span>
-      </button>
-      <label data-create-timer-field><span></span><select data-create-timer aria-describedby="hosted-timer-help"></select><small id="hosted-timer-help"></small></label>
-      <label class="online-cheats-option"><input type="checkbox" data-create-cheats><span data-create-cheats-label></span></label>
-      <div class="hosted-match-settings" data-create-roster>
-        <strong></strong><small data-create-roster-count aria-live="polite"></small>
-        <div data-create-castles></div>
-      </div>
-      <button type="button" class="primary" data-create-match="submit"></button>
-    </div>
-    <div class="hosted-match-settings" data-create-codes></div><p data-create-status role="status"></p>
-    <dialog id="hosted-map-picker" class="lobby-picker" data-kind="map" aria-labelledby="hosted-map-title">
-      <header><h2 id="hosted-map-title" tabindex="-1" autofocus></h2><button type="button" data-picker-close data-native-click>✕</button></header>
-      <div class="lobby-picker-content">
-        <label class="lobby-picker-search"><span></span><input type="search"></label>
-        <div class="lobby-picker-grid" role="group" aria-labelledby="hosted-map-title"></div>
-      </div>
-    </dialog>`
+import { createUIElement } from './ui/material-components.mjs'
+import { renderMaterialNodes } from './ui/mui-runtime.mjs'
+const MAP_PICKER_ID = 'hosted-map-picker'
+const MAP_TITLE_ID = 'hosted-map-title'
+const TIMER_HELP_ID = 'hosted-timer-help'
+const SCENARIO_PREVIEW = './web/h3-theme/adventure-map.svg'
+function createMapTrigger() {
+  const button = document.createElement('button')
+  button.type = 'button'
+  button.className = 'hosted-scenario-choice'
+  button.dataset['createMap'] = ''
+  button.dataset['nativeClick'] = ''
+  button.setAttribute('aria-haspopup', 'dialog')
+  button.setAttribute('aria-controls', MAP_PICKER_ID)
+  const preview = document.createElement('img')
+  preview.setAttribute('src', SCENARIO_PREVIEW)
+  preview.alt = ''
+  const label = document.createElement('span')
+  const name = document.createElement('strong')
+  name.dataset['createMapName'] = ''
+  const details = document.createElement('small')
+  details.dataset['createMapDetails'] = ''
+  const action = document.createElement('span')
+  action.dataset['createMapLabel'] = ''
+  label.append(name, details, action)
+  button.append(preview, label)
+  return button
+}
+function createMapPicker() {
+  const picker = document.createElement('dialog')
+  picker.id = MAP_PICKER_ID
+  picker.className = 'lobby-picker'
+  picker.dataset['kind'] = 'map'
+  picker.setAttribute('aria-labelledby', MAP_TITLE_ID)
+  const heading = document.createElement('h2')
+  heading.id = MAP_TITLE_ID
+  heading.tabIndex = -1
+  heading.setAttribute('autofocus', '')
+  const close = document.createElement('button')
+  close.type = 'button'
+  close.dataset['pickerClose'] = ''
+  close.dataset['nativeClick'] = ''
+  close.textContent = '✕'
+  const header = document.createElement('header')
+  header.append(heading, close)
+  const input = document.createElement('input')
+  input.type = 'search'
+  const search = document.createElement('label')
+  search.className = 'lobby-picker-search'
+  search.append(document.createElement('span'), input)
+  const grid = document.createElement('div')
+  grid.className = 'lobby-picker-grid'
+  grid.setAttribute('role', 'group')
+  grid.setAttribute('aria-labelledby', MAP_TITLE_ID)
+  const content = document.createElement('div')
+  content.className = 'lobby-picker-content'
+  content.append(search, grid)
+  picker.append(header, content)
+  return picker
+}
+function createPlayersField() {
+  const players = document.createElement('select')
+  players.dataset['createPlayers'] = ''
+  const help = document.createElement('small')
+  help.dataset['playerHelp'] = ''
+  const label = document.createElement('label')
+  label.append(document.createElement('span'), players, help)
+  return label
+}
+function createTimerField() {
+  const timer = document.createElement('select')
+  timer.dataset['createTimer'] = ''
+  timer.setAttribute('aria-describedby', TIMER_HELP_ID)
+  const help = document.createElement('small')
+  help.id = TIMER_HELP_ID
+  const label = document.createElement('label')
+  label.dataset['createTimerField'] = ''
+  label.append(document.createElement('span'), timer, help)
+  return label
+}
+function createCheatsField() {
+  const label = document.createElement('label')
+  label.className = 'online-cheats-option'
+  const checkbox = document.createElement('input')
+  checkbox.type = 'checkbox'
+  checkbox.dataset['createCheats'] = ''
+  const copy = document.createElement('span')
+  copy.dataset['createCheatsLabel'] = ''
+  label.append(checkbox, copy)
+  return label
+}
+function createRoster() {
+  const roster = document.createElement('div')
+  roster.className = 'hosted-match-settings'
+  roster.dataset['createRoster'] = ''
+  const count = document.createElement('small')
+  count.dataset['createRosterCount'] = ''
+  count.setAttribute('aria-live', 'polite')
+  const castles = document.createElement('div')
+  castles.dataset['createCastles'] = ''
+  roster.append(document.createElement('strong'), count, castles)
+  return roster
+}
+function createMatchSettings() {
+  const form = document.createElement('div')
+  form.className = 'hosted-match-settings'
+  form.dataset['createForm'] = ''
+  const submit = document.createElement('button')
+  submit.type = 'button'
+  submit.className = 'primary'
+  submit.dataset['createMatch'] = 'submit'
+  form.append(
+    createPlayersField(),
+    createMapTrigger(),
+    createTimerField(),
+    createCheatsField(),
+    createRoster(),
+    submit,
+  )
+  const codes = document.createElement('div')
+  codes.className = 'hosted-match-settings'
+  codes.dataset['createCodes'] = ''
+  const status = document.createElement('p')
+  status.dataset['createStatus'] = ''
+  status.setAttribute('role', 'status')
+  return [form, codes, status, createMapPicker()]
+}
 export const elementIn = (parent, selector) =>
   required(parent.querySelector(selector), `hosted ${selector}`)
 export function createStatusSlot() {
@@ -33,7 +136,8 @@ export function createStatusSlot() {
 export function mountForm() {
   const section = document.createElement('section')
   section.className = 'hosted-match-settings'
-  renderMarkup(section, formMarkup)
+  const contents = createMatchSettings()
+  renderMaterialNodes(section, contents)
   const timer = elementIn(section, '[data-create-timer]')
   const roster = elementIn(section, '[data-create-roster]')
   return {
@@ -139,10 +243,11 @@ export function createLoader(section) {
       if (!section.isConnected) return
       if (!loader.parentNode) {
         section.prepend(loader)
-        renderMarkup(
-          loader,
-          '<p class="hosted-match-loading hosted-create-loading" data-create-loading role="status"></p>',
-        )
+        const notice = document.createElement('p')
+        notice.className = 'hosted-match-loading hosted-create-loading'
+        notice.dataset['createLoading'] = ''
+        notice.setAttribute('role', 'status')
+        loader.append(notice)
       }
       const notice = required(loader.firstElementChild, 'hosted loading notice')
       if (notice.textContent !== message) notice.textContent = message

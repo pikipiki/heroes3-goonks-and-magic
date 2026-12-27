@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Le formulaire de création hébergée construit ses contrôles à partir de nœuds MUI. Les 83 tests ciblés et les 16 comparaisons visuelles passent.
+
 P06. Les brouillons créature et héros sont assemblés, passent leurs types et 43 tests ciblés. Ils restent prêts pour leur prochain parent Pages.
 
 P06. Les empreintes natives des accordéons sont vérifiées après les parcours réels d’embuscade et de bannières.

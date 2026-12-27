@@ -565,3 +565,11 @@ Les parcours réels d’embuscade et de bannières ont rejoué les mêmes fichie
 Le groupe assemble le détail de rang, les choix d'amélioration, les portraits des cases d'armée et l'icône du commandant. Il reprend les brouillons 187, 188, 190 et le brouillon de l'icône. Les 43 tests ciblés d'assemblage, les projets TypeScript stricts, la portée et les règles de code passent. Les preuves individuelles restent disponibles dans les fiches de chacun des préparatifs. Les empreintes natives des portraits et des accordéons correspondent aux fichiers exacts du groupe.
 
 Le parent de préparation est b5cf676b3, après les accordéons. Avant publication, reporter sur le SHA Pages réellement déployé, répéter les preuves natives affectées, rejouer les suites GitHub et attendre la qualification unique. Sur cette projection, le seuil historique de HTML en texte contient encore 24 écritures. Les lots Bâtiments, Présentations et Échange et Dialogue et Lobby ont la priorité de publication.
+
+## Formulaire de création hébergée
+
+Le formulaire conserve le contrat natif des sélecteurs, du dialogue de cartes, de la case de triche et du bouton de création. Le rendu MUI partagé reçoit des nœuds typés. L’état de chargement utilise un élément de statut natif.
+
+Les 83 tests ciblés passent et le module atteint 100 % aux quatre mesures. Les 16 captures de création en chargement et prête sont identiques dans Chromium et WebKit, en français et anglais, en portrait et paysage. Le parcours de la matrice dédiée est utilisé sur les deux versions.
+
+Intégrer au groupe critique de création hébergée avec les changements de château et de scénario. Le contrôle complet et Safari iPhone restent à faire après assemblage sur le parent Pages.
