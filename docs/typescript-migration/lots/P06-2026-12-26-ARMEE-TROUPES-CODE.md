@@ -922,3 +922,7 @@ P06. Préparation du groupe non critique 173, 178, 204 à 209 et 218. Les prése
 La composition garde les exports et contrôles du parent. Les tests de montage de la fiche de créature vérifient le passage de la description à l’expérience et retour au recrutement. Les écrans visés par le précontrôle sont la construction, l’équipement de troupe, le recrutement et la fiche des créatures. Le contrôle moteur rejoue la construction et le recrutement Adibou. La preuve du contrôle local est liée au fichier exact.
 
 La matrice courte passe sur l’accueil des services, la construction et l’équipement de troupe. Chromium trouvait 62 pixels différents sur le libellé anglais de l’onglet de construction à 320 pixels. Le libellé et l’espace avant le compteur sont rendus dans le même nœud texte, comme sur le parent. Les huit captures de cet écran passent à la relance. Les seuils restent ceux du projet.
+
+## Ordre des traductions après recomposition
+
+P06. Les catalogues français et anglais des présentations sont de nouveau triés après leur recomposition. Le contrat de traduction passe et rejoint le précontrôle du lot. Le fragment de couverture 4 du [contrôle 52140823157](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52140823157/job/161230717734) a relevé un ordre divergent. La composition conserve les mêmes clés et valeurs dans chaque langue, vérifiées par comparaison structurée des deux états. Le test ciblé passe ses deux cas. Rejouer le fragment puis les contrôles exacts du candidat corrigé.

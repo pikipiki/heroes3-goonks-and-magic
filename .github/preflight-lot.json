@@ -74,6 +74,7 @@
       "src/components/town/TownBuildingProject/TownBuildingProject.test.tsx",
       "src/components/town/TownBuildingProjectSteps/TownBuildingProjectSteps.test.tsx",
       "src/components/town/TownBuildingTabs/TownBuildingTabs.test.tsx",
+      "src/i18n/messages.test.ts",
       "tests/quality/campaign-names.dom.test.mjs",
       "tests/quality/cave-builder-entrypoints.dom.test.mts",
       "tests/quality/commander-and-town-layout.test.mjs",

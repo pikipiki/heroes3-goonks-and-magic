@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les catalogues français et anglais des présentations sont de nouveau triés après leur recomposition. Le contrat de traduction passe et rejoint le précontrôle du lot.
+
 P06. Préparation du groupe non critique 173, 178, 204 à 209 et 218. Les présentations du commandant, du recrutement, de la construction, des créatures et des offres d’équipement passent 728 essais et 35 modules à 100 %. La comparaison ciblée des 72 écrans passe après la correction du libellé de construction. Le garde du disque passe 18 essais et dispose d’une preuve GitHub à 100 %. Recomposer sur le commit publié de l’ossature mobile et du combat, puis lancer le précontrôle propre au groupe.
 
 P06. Ossature mobile et Combat passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52131462654) sur `ea9c06bd`. Pages et Safari doivent confirmer le nouveau commit de publication.
