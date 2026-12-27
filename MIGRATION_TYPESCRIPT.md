@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Créatures reste en ligne et passe Safari sur `2fd50da38`. Rang et Accordéons a renouvelé à 100 % la preuve native du comparateur après un échec du rapprochement. Le [précontrôle du candidat corrigé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52123956763) tourne. Le lot critique Ossature mobile et Combat (PR 201, 202 et 203) est prêt à reprendre sur la publication de Rang. L’essai des anciens tests reste suspendu jusqu’à la fin de P06.
+
 P06. Créatures est vérifié sur Pages et Safari iPhone au commit `2fd50da38`. Le précontrôle Rang et Accordéons passe sur `0fc38aa6f` après correction du contrat de suites. Le fragment de qualification en échec passe seul avec 826 essais. Attendre la fin du contrôle complet en cours avant de lancer celui du commit corrigé.
 
 P09. Les 14 conversions déjà validées restent sauvegardées sur `eb33f4ee6`. La file reprend après P06 avec 20 anciens tests ou scripts à convertir par ajout de types stricts, sans `any` ni cast. Reporter leurs défauts de style dans les références du linter sous le nouveau nom, à total constant ou décroissant pour chaque règle. Les nouveaux fichiers et le code du jeu gardent toutes les règles. Comparer le code une fois les types retirés, hors chemins d’import, et vérifier le même nombre de tests réussis. Mettre de côté tout fichier exigeant un changement de code. À partir de 15 réussites sur 20, poursuivre par lots de 50, huit envois à la fois. Appliquer les corrections automatiques de style dans des lots séparés après la conversion.
