@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P04. Le [précontrôle exact](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52177880900) passe en 6 min 51 s sur `bb0a3b507` après validation isolée des suites et du rapprochement. P05 et P07 ont des compositions sauvegardées sur des branches distinctes.
+
 P06. Les dix tâches [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) sont vertes sur `a24e59a99`. Il reste [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176956828) avant de fermer les six PR. Le [comparatif DeepSeek](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52177149372) est relancé après correction des droits GitHub. Le premier lancement s’est arrêté avant le premier appel.
 
 P06. Les PR 174, 214 à 217 et 219 sont fusionnées sur `a24e59a99`. [GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) vérifie cette révision. Safari Échange est vert. Le précontrôle P04 tourne sur `ff2ce2d95`. Safari final et le comparatif DeepSeek sont programmés après la réussite de Pages.

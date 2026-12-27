@@ -1078,3 +1078,13 @@ Le [comparatif à blanc](https://github.com/pikipiki/heroes-goonk-budget-ledger/
 Le [premier lancement comparatif](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52176977258) échoue sur HTTP 403 pendant la lecture des preuves. La tâche d'appel est ignorée. La [relance](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52177149372) lit la preuve Pages par l'API publique et limite la clé GitHub à la preuve privée du test à blanc. Elle garde le même identifiant de comparaison, les dix modules et le plafond de 5 USD.
 
 P04. Les [suites isolées](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176747741) rejouent les deux corrections de structure. La [couverture isolée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52177022428) vérifie que le test d'encoche est compté comme actif. Le rapprochement de périmètre passe sur le Mac. Les longs contrôles restent sur GitHub.
+
+## Précontrôle P04 et préparations parallèles du 27 décembre à 23 h 07
+
+Les [suites isolées](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176747741) et la [couverture isolée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52177022428) sont vertes. Le [précontrôle exact P04](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52177880900) passe en 6 min 51 s sur `bb0a3b507`. Il vérifie les suites, le cycle de vie, les comparaisons gameplay, les parcours moteur liés, la couverture ciblée, les quatre parties complètes et le rapprochement. Lancer la qualification complète sur le même SHA.
+
+P05. `60736646d` applique le libellé littéral dans le sélecteur MUI. La construction et 18 tests passent. Les deux modules sont à 100 % aux quatre mesures. La branche est `prepare/p05-select-composition-20261227`.
+
+P07. `93ce7b1a9` rassemble le démarrage hébergé, ses traductions et les deux modules DeepSeek relus sur la dernière publication P06. Les types et 26 tests passent. Les trois modules sont à 100 % aux quatre mesures. La branche est `prepare/p07-hosting-on-final-p06-20261227`.
+
+Le comparatif paie ses premiers appels dans les trois variantes. À 23 h 07, chacun a quatre réservations dont trois réglées. La somme réglée conservatrice est de 0,064727772 USD. Les trois appels en cours restent compris dans le plafond de 5 USD. Attendre les verdicts vérifiés des 30 essais pour choisir le circuit. Safari P06 continue sur `a24e59a99`.
