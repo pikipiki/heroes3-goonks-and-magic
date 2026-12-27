@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Rang et Accordéons passe Safari iPhone local sur `9d47e5ff8`, avec un appui par orientation et le passage au jour 2. Le [second essai GitHub](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52129748446/attempts/2) reste en cours. La publication mobile et la fermeture des six PR Rang attendent ce résultat GitHub.
+
 P06. Ossature mobile et Combat est qualifié sur `ea9c06bd2`. Les [106 tâches passent](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52131462654/attempts/2) après relance du parcours classique et du rapprochement. Le commit de publication attend la confirmation Safari sur Rang et Accordéons.
 
 P06. Safari Rang affiche la carte et « End turn », puis le pilote Web Inspector cesse de répondre. Le [second essai iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52129748446/attempts/2) tourne sur la révision Pages intacte. Le [précontrôle indépendant des neuf présentations](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52134365452) est lancé sur `67143cf8d`. La prochaine publication attend une preuve Safari réussie sur Rang.
