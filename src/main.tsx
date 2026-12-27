@@ -334,7 +334,11 @@ export * from './pages/hosted-presentation.mjs'
 export { paintTroopActions } from './pages/TroopActionsPresentation/mountTroopActions'
 
 export { showOnlineScenarioRows } from './pages/OnlineScenarios/mountOnlineScenarios'
-export { showCreatureDetailTabs } from './pages/CreatureDetail/mountCreatureDetailTabs'
+export {
+  showCreatureDetailTabs,
+  showCreatureSheetHeading,
+  showRecruitNarrative,
+} from './pages/CreatureDetail/mountCreatureDetailTabs'
 export {
   showBuildingCompletion,
   showTownBuildingDock,

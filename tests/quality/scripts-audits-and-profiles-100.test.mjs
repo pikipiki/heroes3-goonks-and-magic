@@ -42,7 +42,8 @@ it('covers audit-ui-components happy path and all validation failure guards', as
         'comp-a': ['CompA', 'src/ui/game/comp-a.jsx'],
       },
     }))
-    vi.doMock('node:fs', () => ({
+    vi.doMock('node:fs', async (importOriginal) => ({
+      ...(await importOriginal()),
       default: {
         readFileSync: (file) => {
           const text = String(file)
@@ -78,9 +79,7 @@ it('covers audit-ui-components happy path and all validation failure guards', as
     return writes
   }
 
-  const output = await runAudit()
-
-  expect(output).toHaveLength(2)
+  expect(await runAudit()).toHaveLength(2)
   expect(logSpy).toHaveBeenCalled()
 
   await expect(

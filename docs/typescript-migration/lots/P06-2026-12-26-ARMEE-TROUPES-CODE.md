@@ -785,3 +785,7 @@ P09 est sauvegardé à eb33f4ee6 avec les sept règles associées aux refus du q
 ## Publication Téléchargements, Filtres, Équipement et Recrutement
 
 La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52105804920) passe sur `e0ddb02247a6acd14d232ddc6d8a896ce52f2d8f`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+
+## Candidat Créatures après Téléchargements
+
+La correction 2e60e15cd est reprise sur 038527172. Les 48 captures ciblées comparées à Château et Scénario et les 29 tests de la correction passent sur sa préparation. Le candidat assemblé doit refaire les suites exactes, puis la qualification GitHub contre le dernier Pages réussi. La sélection des créatures et les PR 180, 199 et 200 gardent leur périmètre et leurs seuils.
