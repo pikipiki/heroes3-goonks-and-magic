@@ -1,57 +1,56 @@
+import { describeCreaturePortrait } from './creature-portraits.mjs'
 import { getLanguage } from './locale-state.mjs'
-const entities = {
-  '&': '&amp;',
-  '<': '&lt;',
-  '>': '&gt;',
-  '"': '&quot;',
-  "'": '&#39;',
-}
-const escapeText = (value) =>
-  String(value ?? '').replace(/[&<>"']/g, (char) => String(entities[char]))
+import { readMessage } from './ui/mui-runtime.mjs'
 export function canInspectBattle(state) {
-  return (
-    state.mode === 'battle' &&
-    state.manualControl !== false &&
-    !state.autoCombat &&
-    !!(state.canAct || state.canEndTactics)
-  )
+  const remainsManual = state.manualControl !== false && !state.autoCombat
+  const canAct = Boolean(state.canAct || state.canEndTactics)
+  return state.mode === 'battle' && remainsManual && canAct
 }
 export function inspectionUnits(state) {
-  return (state.battleUnits || []).filter(
-    (unit) =>
-      Number.isInteger(unit.stackId) &&
-      Number(unit.stackId) >= 0 &&
-      Number(unit.count) > 0,
+  return (state.battleUnits ?? []).filter(isInspectableStack)
+}
+function isInspectableStack(unit) {
+  const validStack = Number.isInteger(unit.stackId) && Number(unit.stackId) >= 0
+  return validStack && Number(unit.count) > 0
+}
+function withoutPortraitSource() {
+  return undefined
+}
+function inspectionEntry(unit, language, portraitSource) {
+  const currentHealth = unit.currentHealth ?? unit.health ?? 0
+  const maximumHealth = unit.maximumHealth ?? unit.health ?? 0
+  const healthUnit = readMessage('battleInspection.health', language)
+  const summary = `× ${unit.count} · ${currentHealth}/${maximumHealth} ${healthUnit}`
+  const artwork = describeCreaturePortrait(unit, portraitSource(unit))
+  const stackId = Number(unit.stackId)
+  const name = String(unit.name ?? '')
+  return { stackId, name, summary, artwork }
+}
+function inspectionGroup(units, enemy, language, portraitSource) {
+  const titleKey = enemy
+    ? 'battleInspection.enemies'
+    : 'battleInspection.allies'
+  const title = readMessage(titleKey, language)
+  const roster = units.filter((unit) => Boolean(unit.enemy) === enemy)
+  const entries = roster.map((unit) =>
+    inspectionEntry(unit, language, portraitSource),
   )
+  return { title, entries }
 }
-function rosterEntry(unit, portrait, french, ready) {
-  const health = `${unit.currentHealth ?? unit.health ?? 0}/${unit.maximumHealth ?? unit.health ?? 0} ${french ? 'PV' : 'HP'}`
-  return `<button type="button" data-inspect-stack="${unit.stackId}" ${ready ? '' : 'disabled'}>${portrait(unit)}<strong>${escapeText(unit.name)}</strong><span>× ${unit.count} · ${health}</span><small>${french ? 'Voir la fiche' : 'View details'}</small></button>`
-}
-const readyHelp = (french) =>
-  french
-    ? 'Choisis une créature pour ouvrir sa fiche. Cette action ne déplace aucune troupe et ne lance ni attaque ni sort.'
-    : 'Choose a creature to open its details. Inspection does not move a unit, attack or cast a spell.'
-const waitingHelp = (french) =>
-  french
-    ? 'Les fiches seront disponibles lorsque tu pourras jouer.'
-    : 'Details are available when you can act.'
-function rosterTitle(enemy, french) {
-  if (enemy) return french ? 'Ennemis' : 'Enemies'
-  return french ? 'Alliés' : 'Allies'
-}
-export function battleInspectionMarkup(state, portrait = () => '') {
-  const french = getLanguage() === 'fr'
+export function describeBattleInspection(
+  state,
+  portraitSource = withoutPortraitSource,
+) {
+  const language = getLanguage()
   const units = inspectionUnits(state)
-  const ready = canInspectBattle(state)
-  const help = ready ? readyHelp(french) : waitingHelp(french)
-  const groups = [false, true].map((enemy) => {
-    const title = rosterTitle(enemy, french)
-    const roster = units
-      .filter((unit) => !!unit.enemy === enemy)
-      .map((unit) => rosterEntry(unit, portrait, french, ready))
-      .join('')
-    return `<section class="battle-inspection-group"><h3>${title}</h3><div class="battle-inspection-roster">${roster}</div></section>`
-  })
-  return `<p class="battle-inspection-help">${help}</p>${groups.join('')}`
+  const canInspect = canInspectBattle(state)
+  const helpKey = canInspect
+    ? 'battleInspection.readyHelp'
+    : 'battleInspection.waitingHelp'
+  const helpText = readMessage(helpKey, language)
+  const inspectLabel = readMessage('battleInspection.details', language)
+  const groups = [false, true].map((enemy) =>
+    inspectionGroup(units, enemy, language, portraitSource),
+  )
+  return { helpText, inspectLabel, canInspect, groups }
 }

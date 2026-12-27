@@ -557,8 +557,6 @@
   "src/browser/battle-guidance.mts goonk/simpleReturns": 2,
   "src/browser/battle-guidance.mts goonk/typesInOwnFile": 1,
   "src/browser/battle-guidance.mts no-implicit-coercion": 1,
-  "src/browser/battle-inspection.mts goonk/typesInOwnFile": 1,
-  "src/browser/battle-inspection.mts no-implicit-coercion": 2,
   "src/browser/battle-instruction.mts goonk/explicitPredicates": 2,
   "src/browser/battle-instruction.mts goonk/typesInOwnFile": 1,
   "src/browser/battle-marks.mts goonk/simpleReturns": 1,

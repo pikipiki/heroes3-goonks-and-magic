@@ -42,6 +42,8 @@ import {
   setClickHandler,
 } from './ui/material-components.mjs'
 import { clearRenderedNodes } from './ui/render.mjs'
+import { readMessage, showBattleInspectionSheet } from './ui/mui-runtime.mjs'
+import { createMobileShell } from './mobile-shell.mjs'
 import { createBattlePanel } from './battle-panel.mjs'
 import { isSelectedUnit } from './battle-shown-unit.mjs'
 import { chooseTarget, targetPickerMarkup } from './battle-target-picker.mjs'
@@ -49,7 +51,7 @@ import { warmTownActionIcons } from './town-action-icons.mjs'
 import {
   canInspectBattle,
   inspectionUnits,
-  battleInspectionMarkup,
+  describeBattleInspection,
 } from './battle-inspection.mjs'
 import { mapTwoClicks } from './map-click-preferences.mjs'
 import { createCaveBuilder } from './cave-builder.mjs'
@@ -111,6 +113,7 @@ import {
   creaturePortrait,
   createCreaturePortraitArtworkNode,
   createCreaturePortraitNode,
+  paintCreaturePortrait,
   paintCreaturePortraits,
 } from './creature-portraits.mjs'
 import { createMobileSpellbook } from './spellbook.mjs'
@@ -179,14 +182,7 @@ function mount() {
   void warmTownActionIcons()
   if (!window.goonkMobileActive) return
   document.documentElement.classList.add('goonk-mobile')
-  const root = document.createElement('section')
-  root.id = 'mobile-app'
-  root.dataset.mode = 'menu'
-  root.setAttribute('aria-label', 'Heroes Goonk tactile')
-  renderMarkup(
-    root,
-    `<header class="mobile-top"><span class="mobile-brand">GOONK</span><div class="mobile-title">Préparation de l’aventure</div><div class="mobile-resources"></div><div class="battle-team-actions" role="group" aria-label="Commandes de l’équipe"><button data-ui="battle-auto" aria-pressed="false" aria-label="Activer l’autocombat">▶</button><button data-ui="battle-retreat">Retraite</button></div><button class="hero-mobile-switch" data-ui="hero-mobile">Vue mobile</button></header><main class="mobile-play"><canvas id="mobile-scene" aria-label="Scène de jeu tactile"></canvas><div class="scene-tools"><button data-ui="zoom-out" aria-label="Dézoomer">−</button><button data-ui="zoom-in" aria-label="Zoomer">+</button><button data-ui="center" class="map-center" aria-label="Recentrer sur le héros">◎ Héros</button><button data-ui="center-town" class="map-castle" aria-label="Recentrer sur le château">♜ Château</button></div><section class="mobile-recruit-amount"><label><span data-recruit-quantity-label>Quantité</span><input id="recruit-number" aria-label="Quantité à recruter" type="number" min="0" step="1"></label><input id="recruit-range" aria-label="Ajuster le recrutement" type="range" min="0" step="1"><p class="recruit-summary"></p></section><canvas id="mobile-overview" width="192" height="130" aria-label="Vue d’ensemble du champ de bataille"></canvas><p class="scene-hint" aria-live="polite"></p><div class="mobile-menu"></div></main><section class="battle-panel"><div class="battle-panel-card"><button type="button" class="battle-unit-inspect" data-ui="battle-inspect-current" aria-label="Creature details"><canvas id="battle-creature-detail" width="128" height="128" aria-label="Créature sélectionnée"></canvas><span aria-hidden="true">ⓘ</span></button><div class="battle-unit-info"><h2 class="battle-turn"></h2><div class="battle-unit-sub"></div></div><div class="battle-unit-stats"></div></div><p class="battle-selection" aria-live="polite"></p></section><nav class="mobile-nav" aria-label="Actions du jeu"></nav><section class="mobile-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"><header class="sheet-head"><h2 id="sheet-title"></h2><button data-ui="close-sheet" aria-label="Fermer le panneau">✕</button></header><div class="sheet-body"></div></section><div class="toast-mobile" role="status"></div>`,
-  )
+  const root = createMobileShell('fr')
   document.body.append(root)
   const sheet = root.querySelector('.mobile-sheet'),
     body = sheet.querySelector('.sheet-body'),
@@ -1179,9 +1175,7 @@ function mount() {
     if (!refresh)
       openSheet(
         'battle-inspection',
-        getLanguage() === 'fr'
-          ? 'Inspecter les créatures'
-          : 'Inspect creatures',
+        readMessage('battleInspection.title', getLanguage()),
       )
     const key = JSON.stringify([
       getLanguage(),
@@ -1190,7 +1184,8 @@ function mount() {
     ])
     if (body._inspectionKey !== key || !refresh) {
       body._inspectionKey = key
-      renderMarkup(body, battleInspectionMarkup(state, portrait))
+      const view = describeBattleInspection(state, portraitSource)
+      showBattleInspectionSheet(body, view, paintCreaturePortrait)
     }
   }
   window.addEventListener('goonk-battle-loss-preference', () => {

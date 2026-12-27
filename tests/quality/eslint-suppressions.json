@@ -1678,7 +1678,7 @@
   },
   "tests/battle-inspection.test.mjs": {
     "id-length": {
-      "count": 2
+      "count": 1
     }
   },
   "tests/battle-losses.test.mjs": {

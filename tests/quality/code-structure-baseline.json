@@ -55,7 +55,6 @@
   "src/browser/battle-floor.mts id-length": 2,
   "src/browser/battle-guidance.mts func-style": 3,
   "src/browser/battle-guidance.mts id-length": 3,
-  "src/browser/battle-inspection.mts func-style": 3,
   "src/browser/battle-instruction.mts func-style": 3,
   "src/browser/battle-marks.mts id-length": 1,
   "src/browser/battle-panel.mts goonk/namedFunctions": 2,

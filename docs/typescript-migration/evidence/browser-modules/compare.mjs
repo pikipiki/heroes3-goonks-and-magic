@@ -184,11 +184,15 @@ const shape = (module) =>
   )
 
 async function compare(name) {
-  const { default: cases, prepare } = await import(`./cases/${name}.mjs`)
+  const {
+    default: cases,
+    prepare,
+    projectModule = (module) => module,
+  } = await import(`./cases/${name}.mjs`)
   await prepare?.()
   const [before, after] = [
-    await load('before', name),
-    await load('after', name),
+    projectModule(await load('before', name)),
+    projectModule(await load('after', name)),
   ]
   const differences = shape(before) === shape(after) ? [] : ['exports']
   const players = [

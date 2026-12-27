@@ -1,3 +1,4 @@
+import type { BattleInspectionView } from '../battle-inspection.types.mjs'
 import type { RecruitNarrativeProps } from '../../components/creature/RecruitNarrative/RecruitNarrative.types.js'
 import type { CreatureSheetHeadingProps } from '../../components/creature/CreatureSheetHeading/CreatureSheetHeading.types.js'
 import type { CreatureDetailTabsProps } from '../../components/creature/CreatureDetailTabs/CreatureDetailTabs.types.js'
@@ -103,4 +104,10 @@ export declare function showCreatureUpgrades(
 export declare function showCommanderDockArt(
   host: Element,
   props: CommanderDockArtProps,
+): void
+
+export declare function showBattleInspectionSheet(
+  host: Element,
+  view: BattleInspectionView,
+  paintCanvas: (canvas: HTMLCanvasElement) => void,
 ): void

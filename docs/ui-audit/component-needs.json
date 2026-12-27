@@ -981,18 +981,10 @@
         "details",
         "result"
       ],
-      "sourceSHA256": "e03a3fd21ca7a5cc245b3250630d4581c57976fec006010a12f5d7584f06d6c7",
+      "sourceSHA256": "edd72beaca991acd06950108078fe2e56383c528aaf7551b82fe23199325f1a5",
       "evidence": [
         {
-          "line": 182,
-          "excerpt": "const root = document.createElement('section')"
-        },
-        {
-          "line": 188,
-          "excerpt": "`<header class=\"mobile-top\"><span class=\"mobile-brand\">GOONK</span><div class=\"mobile-title\">Préparation de l’aventure</div><div class=\"mobile-resources\"></div><div class=\"battle-t"
-        },
-        {
-          "line": 197,
+          "line": 193,
           "excerpt": "const viewportFrame = document.createElement('div')"
         }
       ],
@@ -2867,23 +2859,19 @@
         "card",
         "stats"
       ],
-      "sourceSHA256": "a2538f41d9d172295fe24add5e82c46cf10925eb7366129418554c09508579cf",
+      "sourceSHA256": "825f52288557f0f918c4621e0c93c516bb350d981a8366c029409079936fb97b",
       "evidence": [
         {
-          "line": 11,
+          "line": 4,
           "excerpt": "export function canInspectBattle(state) {"
         },
         {
-          "line": 19,
+          "line": 9,
           "excerpt": "export function inspectionUnits(state) {"
         },
         {
-          "line": 29,
-          "excerpt": "return `<button type=\"button\" data-inspect-stack=\"${unit.stackId}\" ${ready ? '' : 'disabled'}>${portrait(unit)}<strong>${escapeText(unit.name)}</strong><span>× ${unit.count} · ${he"
-        },
-        {
-          "line": 43,
-          "excerpt": "export function battleInspectionMarkup(state, portrait = () => '') {"
+          "line": 40,
+          "excerpt": "export function describeBattleInspection("
         }
       ],
       "review": "source-reviewed"

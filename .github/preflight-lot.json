@@ -1,101 +1,49 @@
 {
   "storybook": [
-    "src/components/creature/CreatureRankBonuses/CreatureRankBonuses.stories.tsx",
-    "src/components/creature/CreatureRankDetails/CreatureRankDetails.stories.tsx",
-    "src/components/creature/CreatureUpgradeButton/CreatureUpgradeButton.stories.tsx",
-    "src/components/creature/CreatureUpgrades/CreatureUpgrades.stories.tsx",
-    "src/components/hero/CommanderDockArt/CommanderDockArt.stories.tsx"
+    "src/components/battle/BattleInspectionSheet/BattleInspectionSheet.stories.tsx"
   ],
-  "lifecycle": ["material-menu-lifecycle", "material-dialog-adoption"],
+  "lifecycle": [
+    "shell-accessibility",
+    "material-dialog-adoption"
+  ],
   "coverage": {
     "modules": [
-      "generated/web/army-panel.mjs",
-      "generated/web/army-slot.mjs",
-      "generated/web/creature-portraits.mjs",
-      "generated/web/creature-rank-model.mjs",
-      "generated/web/creature-rank-preview.mjs",
-      "generated/web/creature-view-layout.mjs",
-      "generated/web/creature-view-render.mjs",
-      "generated/web/hero-equipment-view.mjs",
-      "generated/web/hosted-saved-actions.mjs",
-      "generated/web/ui/accordion.mjs",
-      "src/components/creature/CreatureRankBonuses/CreatureRankBonuses.tsx",
-      "src/components/creature/CreatureRankDetails/CreatureRankDetails.tsx",
-      "src/components/creature/CreatureUpgradeButton/CreatureUpgradeButton.tsx",
-      "src/components/creature/CreatureUpgrades/CreatureUpgrades.tsx",
-      "src/components/hero/CommanderDockArt/CommanderDockArt.tsx",
-      "src/pages/CommanderSummary/mountCommanderDockArt.tsx",
-      "src/pages/CreatureRankPreview/mountCreatureRankPreview.tsx",
-      "src/pages/CreatureUpgrades/mountCreatureUpgrades.tsx"
+      "generated/web/battle-inspection.mjs",
+      "generated/web/mobile-shell.mjs",
+      "src/components/battle/BattleInspectionSheet/BattleInspectionSheet.tsx",
+      "src/pages/BattleInspectionPresentation/mountBattleInspectionSheet.tsx"
     ],
     "tests": [
-      "src/components/creature/CreatureRankBonuses/CreatureRankBonuses.test.tsx",
-      "src/components/creature/CreatureRankDetails/CreatureRankDetails.test.tsx",
-      "src/components/creature/CreatureUpgradeButton/CreatureUpgradeButton.test.tsx",
-      "src/components/creature/CreatureUpgrades/CreatureUpgrades.test.tsx",
-      "src/components/hero/CommanderDockArt/CommanderDockArt.test.tsx",
-      "tests/quality/army-mount-contract.dom.test.mts",
-      "tests/quality/army-panel-moves.dom.test.mjs",
-      "tests/quality/army-panel-refresh.dom.test.mjs",
-      "tests/quality/army-sheet.dom.test.mjs",
-      "tests/quality/battle-result.dom.test.mjs",
-      "tests/quality/creature-detail-active-tab.dom.test.mjs",
-      "tests/quality/creature-portrait-events.dom.test.mjs",
-      "tests/quality/creature-presentation-advice.dom.test.mjs",
-      "tests/quality/creature-presentation-count.dom.test.mjs",
-      "tests/quality/creature-presentation-details.dom.test.mjs",
-      "tests/quality/creature-presentation-paint.dom.test.mjs",
-      "tests/quality/creature-presentation-recruit.dom.test.mjs",
-      "tests/quality/creature-rank-preview-controls.dom.test.mjs",
-      "tests/quality/creature-rank-preview.dom.test.mjs",
-      "tests/quality/creature-rank-tab-selection.test.mts",
-      "tests/quality/hero-equipment-army-owner.dom.test.mjs",
-      "tests/quality/hero-equipment-army-permissions.dom.test.mjs",
-      "tests/quality/hero-equipment-army-selection.dom.test.mjs",
-      "tests/quality/hero-equipment-army.dom.test.mjs",
-      "tests/quality/hero-equipment-artefact-permissions.dom.test.mjs",
-      "tests/quality/hero-equipment-classic-wog.dom.test.mjs",
-      "tests/quality/hero-equipment-command-guards.dom.test.mjs",
-      "tests/quality/hero-equipment-edges.dom.test.mjs",
-      "tests/quality/hero-equipment-empty-army.dom.test.mjs",
-      "tests/quality/hero-equipment-henchman-transition.dom.test.mjs",
-      "tests/quality/hero-equipment-split-permissions.dom.test.mjs",
-      "tests/quality/hero-equipment-state-retention.dom.test.mjs",
-      "tests/quality/hero-equipment-tabs.dom.test.mjs",
-      "tests/quality/hero-equipment-variants.dom.test.mjs",
-      "tests/quality/hero-war-machines.dom.test.mts",
-      "tests/quality/hosted-turn-notifications-alerts.dom.test.mjs",
-      "tests/quality/hosted-turn-notifications-delete-retry.dom.test.mjs",
-      "tests/quality/hosted-turn-notifications-edges.dom.test.mjs",
-      "tests/quality/hosted-turn-notifications-empty-answers.dom.test.mjs",
-      "tests/quality/hosted-turn-notifications-invitations.dom.test.mjs",
-      "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
-      "tests/quality/hosted-turn-notifications-late-creation.dom.test.mjs",
-      "tests/quality/hosted-turn-notifications-late-socket.dom.test.mjs",
-      "tests/quality/hosted-turn-notifications-limits.dom.test.mjs",
-      "tests/quality/hosted-turn-notifications-permissions.dom.test.mjs",
-      "tests/quality/hosted-turn-notifications-presence.dom.test.mjs",
-      "tests/quality/hosted-turn-notifications-recovery.dom.test.mjs",
-      "tests/quality/hosted-turn-notifications-scenario.dom.test.mjs",
-      "tests/quality/hosted-turn-notifications-seat-flows.dom.test.mjs",
-      "tests/quality/hosted-turn-notifications-startup.dom.test.mjs",
-      "tests/quality/hosted-turn-notifications-views.dom.test.mjs",
-      "tests/quality/progression-and-portraits.dom.test.mjs",
-      "tests/quality/react-entry-adventure.dom.test.mts",
-      "tests/quality/react-entry-commander-dock.dom.test.mts",
-      "tests/quality/react-entry-creature-upgrades.dom.test.mts",
-      "tests/quality/react-entry-purchase.dom.test.mts",
-      "tests/quality/saved-games.dom.test.mts",
-      "tests/quality/transitions-and-recruits.test.mjs",
-      "tests/quality/ui-markup-primitives.dom.test.mjs",
-      "tests/quality/ui-widgets.dom.test.mjs"
+      "src/components/battle/BattleInspectionSheet/BattleInspectionSheet.test.tsx",
+      "tests/quality/battle-presentation.test.mjs",
+      "tests/quality/mobile-battle-and-gestures.dom.test.mjs",
+      "tests/quality/mobile-battle-command-guards.dom.test.mjs",
+      "tests/quality/mobile-battle-long-press.dom.test.mjs",
+      "tests/quality/mobile-battle-tactics-picker.dom.test.mjs",
+      "tests/quality/mobile-mounted-shell.dom.test.mjs",
+      "tests/quality/mobile-shell.dom.test.mts",
+      "tests/quality/react-entry-battle-inspection.dom.test.mts"
     ]
   },
   "visual": [
     {
+      "suite": "battle-inspection",
+      "screens": [
+        "battle-inspection-ready",
+        "battle-inspection-waiting",
+        "battle-inspection-illegal-spell-target",
+        "battle-inspection-wall-target"
+      ]
+    },
+    {
       "suite": "gameplay",
-      "screens": ["commander", "creature", "creature-upgrades", "hero-army"]
+      "screens": [
+        "home",
+        "map"
+      ]
     }
   ],
-  "engine": ["army upgrades on chromium"]
+  "engine": [
+    "battle target selection on chromium"
+  ]
 }

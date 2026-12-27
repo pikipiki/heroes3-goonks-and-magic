@@ -18,7 +18,17 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - id: checkout_attempt_1
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          sparse-checkout: work/browser-tests/iphone-simulator.mjs
+          sparse-checkout-cone-mode: false
+      - if: steps.checkout_attempt_1.outcome == 'failure'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        timeout-minutes: 3
         with:
           persist-credentials: false
           sparse-checkout: work/browser-tests/iphone-simulator.mjs
@@ -39,8 +49,20 @@ jobs:
           xcrun simctl bootstatus "$udid" -b
       - name: Play the published game in Safari
         run: |
-          appium --port 4723 --log-level error:debug --log "$RUNNER_TEMP/appium.log" &
-          until curl -s http://127.0.0.1:4723/status > /dev/null; do :; done
+          appium_log="$RUNNER_TEMP/appium.log"
+          appium --port 4723 --log-level error:debug --log "$appium_log" &
+          appium_pid=$!
+          trap 'kill "$appium_pid" 2>/dev/null || true' EXIT
+          ready_deadline=$((SECONDS + 120))
+          until curl --fail --silent --connect-timeout 2 --max-time 3 http://127.0.0.1:4723/status |
+                jq -e '.value.ready == true' >/dev/null; do
+            if ! kill -0 "$appium_pid" 2>/dev/null || (( SECONDS >= ready_deadline )); then
+              echo "Appium did not become ready within the startup deadline." >&2
+              if [ -f "$appium_log" ]; then tail -80 "$appium_log" >&2; fi
+              exit 1
+            fi
+            sleep 2
+          done
           node work/browser-tests/iphone-simulator.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()

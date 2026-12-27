@@ -342,3 +342,5 @@ export {
   showBuildingCompletion,
   showTownBuildingDock,
 } from './pages/ConstructionPresentation/mountBuildingCompletion'
+
+export { showBattleInspectionSheet } from './pages/BattleInspectionPresentation/mountBattleInspectionSheet'

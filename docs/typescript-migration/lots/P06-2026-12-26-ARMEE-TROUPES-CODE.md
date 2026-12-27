@@ -831,3 +831,9 @@ Le premier précontrôle termine en échec. Storybook, le parcours moteur et les
 Le précontrôle de cycle de vie cible les parcours de menu et d’adoption du dialogue qui concernent Rang et Accordéons. L’exécution complète garde tous ses parcours. Une sélection inconnue échoue.
 
 Le précontrôle 52117658460 passe les six tâches en 4 min 27 s. Dans la qualification 52118263420, le quatrième fragment de couverture échoue sur le témoin qui supprime une étape de GitHub. Il supprimait encore la ligne directe de pnpm test, alors que le script commun exécute la commande. Le test vise maintenant l’étape qui appelle le script commun. Le précontrôle des suites exécute aussi ce contrat et les contrats de workflow et de comparaison.
+
+## Préparation de l’ossature mobile et de l’inspection en combat
+
+P06. Le lot critique suivant réunit les PR 201, 202 et 203 pour l’ossature mobile, le démarrage du simulateur iPhone et l’inspection en combat. Le contrôle ciblé passe 31 essais et quatre modules à 100 %. Les suites Node passent avec 981 réussites et les 55 cas historiquement ignorés. Recomposer sur le commit publié de Rang et Accordéons, puis lancer le précontrôle GitHub.
+
+Le contrat de disposition vérifie toujours la place du panneau de combat après la scène native. La preuve lit maintenant le constructeur de la structure. Les captures ciblent l’accueil, la carte et les quatre états d’inspection. Le précontrôle couvre aussi le parcours moteur de ciblage et le cycle de vie de l’ossature. Les preuves exactes Linux et Safari restent à obtenir.

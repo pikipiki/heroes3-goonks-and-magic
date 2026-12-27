@@ -2334,6 +2334,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/mobile-shell.mjs": {
+    "evidence": "src/browser/mobile-shell.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/mobile-tavern.mjs": {
     "evidence": "src/browser/mobile-tavern.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -4867,6 +4872,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/mobile-shell.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-shell.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/mobile-tavern.mts": {
     "control": "emitted",
     "evidence": "tests/quality/mobile-tavern.dom.test.mts",
@@ -5818,6 +5829,22 @@
   "src/browser/wog-options.mts": {
     "control": "emitted",
     "evidence": "tests/quality/wog-options.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/battle/BattleInspectionSheet/BattleInspectionSheet.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/battle/BattleInspectionSheet/BattleInspectionSheet.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/battle/BattleInspectionSheet/BattleInspectionSheet.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/battle/BattleInspectionSheet/BattleInspectionSheet.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -8602,6 +8629,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/pages/BattleInspectionPresentation/mountBattleInspectionSheet.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-battle-inspection.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/pages/BattleResultPage/BattleResultPage.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -11357,6 +11390,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/mobile-shell.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/mobile-spell-targeting.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -11718,6 +11756,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/preflight-workflow.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/press-edges.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -11728,11 +11771,6 @@
     "evidence": "tests/quality/readability.mts (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
-  },
-  "tests/quality/preflight-workflow.test.mts": {
-    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
-    "owner": "quality",
-    "role": "active_test"
   },
   "tests/quality/progression-and-portraits.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
@@ -11848,6 +11886,11 @@
     "role": "active_test"
   },
   "tests/quality/react-entry-asset-loading.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/react-entry-battle-inspection.dom.test.mts": {
     "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
     "owner": "quality",
     "role": "active_test"
