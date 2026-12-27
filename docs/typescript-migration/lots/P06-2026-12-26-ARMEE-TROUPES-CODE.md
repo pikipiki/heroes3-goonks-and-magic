@@ -489,3 +489,10 @@ La fabrique assemble les nœuds avec la même frontière MUI et les cinq sélect
 Le panneau d’équipement conserve ses commandes et son cycle de vie. Le montage passe par les éléments natifs fournis au rendu commun et retire une écriture HTML de texte. Les 46 tests ciblés passent et les deux modules mesurés atteignent 100 % aux quatre mesures. Les 96 captures Chromium et WebKit sont identiques dans les orientations et langues couvertes, sur une référence 6fdc56bd7 construite une seule fois. La construction de référence a évité le blocage de la première tentative de lecture des fichiers au fil des écrans.
 
 Préparer ce changement avec Téléchargements et Filtres après le prochain parent Pages. Réconcilier la preuve de transfert réel, qui reste en attente côté référence. Les tests et les seuils restent identiques.
+
+
+## Boutons de recrutement montés depuis des nœuds natifs
+
+Le module des boutons du recrutement conserve l’élément interactif de la bibliothèque, l’icône décorative, les libellés, les classes et la commande liée au clic. Le rendu prend maintenant les nœuds construits par le module sans HTML de texte. Deux fichiers de source, dont la déclaration de types, accompagnent le fichier navigateur généré. Le brouillon doit suivre le parent Équipement déjà vérifié.
+
+Les 18 tests ciblés passent avec 100 % aux quatre mesures. Les 64 captures du recrutement sur la carte et en ville sont identiques en français et anglais dans Chromium et Safari. Le premier essai DeepSeek s’est arrêté à sa limite de sortie. La correction est validée par TypeScript strict, ESLint et les tests. Les conditions des appelants natifs ont été conservées à la relecture.

@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les boutons du recrutement retirent une écriture HTML de texte. Les 18 tests ciblés, la couverture à 100 % et les 64 captures identiques passent.
+
 P06. La coque d’équipement des troupes passe 46 tests et les 96 captures Chromium et Safari. Le lot partagé Téléchargements, Filtres et Équipement peut être préparé.
 
 P06. Les filtres de carte montent leurs nœuds avec la bibliothèque commune, en conservant les sélecteurs natifs.

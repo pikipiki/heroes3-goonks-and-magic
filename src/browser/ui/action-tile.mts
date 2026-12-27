@@ -1,28 +1,22 @@
-import { createMaterialElement } from './mui-runtime.mjs'
-import { renderMarkup } from './render.mjs'
-import { escapeUI } from './primitives.mjs'
+import { createUIElement } from './material-components.mjs'
+import { renderExistingChildren } from './render.mjs'
+import type { ActionTile, ActionTileOptions } from './action-tile.types.mjs'
 
-export interface ActionTileOptions {
-  readonly className?: string
-  readonly cellClassName?: string
-  readonly captionClassName?: string
-  readonly iconSrc?: string
-  readonly label?: string
-  readonly disabled?: boolean
-  readonly withCell?: boolean
-  readonly onClick?: (event: MouseEvent) => void
-}
-
-export interface ActionTile {
-  readonly root: HTMLElement
-  readonly button: HTMLButtonElement
-}
+export type { ActionTile, ActionTileOptions } from './action-tile.types.mjs'
 
 if (typeof document !== 'undefined') {
   const link = document.createElement('link')
   link.rel = 'stylesheet'
   link.href = new URL('./action-tile.css', import.meta.url).href
   document.head.append(link)
+}
+
+function joinClassNames(baseClassName: string, extraClassName: string): string {
+  if (!extraClassName) {
+    return baseClassName
+  }
+
+  return `${baseClassName} ${extraClassName}`
 }
 
 export function createActionTile({
@@ -35,26 +29,34 @@ export function createActionTile({
   withCell = false,
   onClick,
 }: ActionTileOptions = {}): ActionTile {
-  const button = createMaterialElement('button')
+  const button = createUIElement('button')
   button.type = 'button'
-  button.className = ['ui-action-tile', className].filter(Boolean).join(' ')
+  button.className = joinClassNames('ui-action-tile', className)
   button.disabled = Boolean(disabled)
-  const icon = iconSrc
-    ? `<img src="${escapeUI(iconSrc)}" alt="" aria-hidden="true">`
-    : ''
-  renderMarkup(button, `${icon}<span>${escapeUI(label)}</span>`)
-  if (onClick) button.addEventListener('click', onClick)
+  if (iconSrc) {
+    const icon = document.createElement('img')
+    icon.src = iconSrc
+    icon.alt = ''
+    icon.setAttribute('aria-hidden', 'true')
+    button.append(icon)
+  }
 
-  if (!withCell) return { root: button, button }
+  const textSpan = document.createElement('span')
+  textSpan.textContent = label
+  button.append(textSpan)
+  renderExistingChildren(button)
+  if (onClick) {
+    button.addEventListener('click', onClick)
+  }
+
+  if (!withCell) {
+    return { root: button, button }
+  }
 
   const cell = document.createElement('div')
-  cell.className = ['ui-action-tile-cell', cellClassName]
-    .filter(Boolean)
-    .join(' ')
+  cell.className = joinClassNames('ui-action-tile-cell', cellClassName)
   const caption = document.createElement('span')
-  caption.className = ['ui-action-tile-caption', captionClassName]
-    .filter(Boolean)
-    .join(' ')
+  caption.className = joinClassNames('ui-action-tile-caption', captionClassName)
   caption.setAttribute('aria-hidden', 'true')
   caption.textContent = '\u00a0'
   cell.append(button, caption)
