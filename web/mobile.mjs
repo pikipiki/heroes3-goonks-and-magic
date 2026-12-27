@@ -48,6 +48,22 @@ import {
 } from './ui/mui-runtime.mjs'
 import { createMobileShell } from './mobile-shell.mjs'
 import { createBattlePanel } from './battle-panel.mjs'
+import { battleSelectionAttachment } from './battle-selection-attachment.mjs'
+import {
+  battleQuickPressDeadline,
+  isBattleQuickPressAllowed,
+} from './battle-quick-press.mjs'
+import { recruitmentInputState } from './recruitment-input-state.mjs'
+import { describeMapTap } from './map-tap-plan.mjs'
+import { battleCameraButton } from './battle-camera-button.mjs'
+import {
+  parseBattleTargetValue,
+  resolveBattleTargetSide,
+} from './battle-target-input.mjs'
+import {
+  battleInspectionKey,
+  shouldRefreshBattleInspection,
+} from './battle-inspection-refresh.mjs'
 import { isSelectedUnit } from './battle-shown-unit.mjs'
 import { chooseTarget, targetPickerNodes } from './battle-target-picker.mjs'
 import { warmTownActionIcons } from './town-action-icons.mjs'
@@ -267,10 +283,13 @@ function mount() {
   menuMount.show()
   navMount.show()
   const syncBattleSelection = () => {
-    const landscape = rootSize.width > rootSize.height
-    if (landscape) {
-      if (!battleSelection.isConnected) battlePanel.append(battleSelection)
-    } else if (battleSelection.isConnected) battleSelection.remove()
+    const attachment = battleSelectionAttachment(
+      rootSize.width,
+      rootSize.height,
+      battleSelection.isConnected,
+    )
+    if (attachment === 'append') battlePanel.append(battleSelection)
+    if (attachment === 'remove') battleSelection.remove()
   }
   const weeklyRecruits = createWeeklyRecruits(body)
   const home = createHomeScreen({
@@ -797,11 +816,14 @@ function mount() {
   }
 
   function updateRecruitAmount() {
+    const inputState = recruitmentInputState(
+      state.recruitMaximum,
+      state.recruitAmount,
+    )
     for (const input of amountBox.querySelectorAll('input')) {
-      input.max = state.recruitMaximum || 0
-      input.disabled = !(state.recruitMaximum > 0)
-      if (document.activeElement !== input)
-        input.value = state.recruitAmount || 0
+      input.max = inputState.maximum
+      input.disabled = inputState.disabled
+      if (document.activeElement !== input) input.value = inputState.value
     }
     const summary = amountBox.querySelector('.recruit-summary')
     const language = getLanguage()
@@ -1011,26 +1033,21 @@ function mount() {
       battleViewButton = control
       battleTeamActions.before(control)
     }
-    const french = getLanguage() === 'fr',
-      portrait = rootSize.width < rootSize.height
-    const text = portrait
-      ? verticalActive()
-        ? french
-          ? 'Vue classique'
-          : 'Classic view'
-        : french
-          ? 'Vue verticale'
-          : 'Vertical view'
-      : nativeBattleClose(scene.clientWidth, scene.clientHeight, battleView)
-        ? french
-          ? 'Vue entière'
-          : 'Full view'
-        : french
-          ? 'Rapprocher'
-          : 'Zoom in'
+    const portrait = rootSize.width < rootSize.height
+    const vertical = portrait && verticalActive()
+    const closer =
+      !portrait &&
+      nativeBattleClose(scene.clientWidth, scene.clientHeight, battleView)
+    const cameraButton = battleCameraButton(
+      portrait,
+      vertical,
+      closer,
+      battleView,
+    )
+    const text = readMessage(cameraButton.labelKey, getLanguage())
     if (battleViewButton.textContent !== text)
       battleViewButton.textContent = text
-    const pressed = String(portrait ? verticalActive() : battleView === 'whole')
+    const pressed = String(cameraButton.pressed)
     if (battleViewButton.getAttribute('aria-pressed') !== pressed)
       battleViewButton.setAttribute('aria-pressed', pressed)
   }
@@ -1156,7 +1173,7 @@ function mount() {
     pointer(selectedPoint, 0)
   }
   function showBattleTargets(side) {
-    battleTab = state.tacticsMode ? 'allies' : side
+    battleTab = resolveBattleTargetSide(state.tacticsMode, side)
     battleMove = false
     selectedPoint = null
     battleTargetPicker = true
@@ -1172,9 +1189,10 @@ function mount() {
   }
   nav.addEventListener('change', (event) => {
     const select = event.target.closest('[data-target-select]')
-    if (!select || !select.value) return
-    const [column, row] = select.value.split(',').map(Number)
-    previewBattleTarget({ x: column, y: row })
+    if (!select) return
+    const target = parseBattleTargetValue(select.value)
+    if (!target) return
+    previewBattleTarget(target)
     controls()
   })
   function showBattleInspection(refresh = false) {
@@ -1183,12 +1201,12 @@ function mount() {
         'battle-inspection',
         readMessage('battleInspection.title', getLanguage()),
       )
-    const key = JSON.stringify([
+    const key = battleInspectionKey(
       getLanguage(),
       canInspectBattle(state),
       inspectionUnits(state),
-    ])
-    if (body._inspectionKey !== key || !refresh) {
+    )
+    if (shouldRefreshBattleInspection(body._inspectionKey, key, refresh)) {
       body._inspectionKey = key
       const view = describeBattleInspection(state, portraitSource)
       showBattleInspectionSheet(body, view, paintCreaturePortrait)
@@ -1375,7 +1393,7 @@ function mount() {
     if (state.mode === 'map') selectedPoint = null
   })
   function quickBattleOrder(point, hex, action, time) {
-    quickOrderUntil = time + 600
+    quickOrderUntil = battleQuickPressDeadline(time)
     director.confirm(state, point)
     selectedPoint = null
     controls()
@@ -1383,7 +1401,10 @@ function mount() {
   }
   function selectBattlePoint(point) {
     const time = Date.now()
-    if (spellRecovery.pending || time < quickOrderUntil) return
+    if (
+      !isBattleQuickPressAllowed(spellRecovery.pending, time, quickOrderUntil)
+    )
+      return
     const choice = chooseBattlePoint({
       state,
       capabilities: battleCapabilities(effectiveBattle()),
@@ -1447,20 +1468,21 @@ function mount() {
   }
   function tapMap(point) {
     if (!state.turn) return
-    const twoClicks = mapTwoClicks(),
-      confirm =
-        twoClicks &&
-        selectedPoint &&
-        Math.hypot(selectedPoint.x - point.x, selectedPoint.y - point.y) < 16
+    const plan = describeMapTap(
+      mapTwoClicks(),
+      selectedPoint,
+      point,
+      state.hasPath,
+    )
     selectedPoint = point
     heroMove.forget()
-    if (confirm && state.hasPath) {
+    if (plan.move) {
       selectedPoint = null
       command(orderCodes.moveHero)
       return
     }
-    if (!twoClicks || confirm) heroMove.begin({ heroId: state.heroId })
-    if (!confirm) pointer(point, 4)
+    if (plan.beginMovement) heroMove.begin({ heroId: state.heroId })
+    if (plan.preview) pointer(point, 4)
   }
   function tapScene(local, held) {
     const point =

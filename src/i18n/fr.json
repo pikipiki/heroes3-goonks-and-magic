@@ -35,6 +35,8 @@
   "autosave.start": "Sauvegarde automatique : toutes les 10 secondes",
   "autosave.waiting": "Sauvegarde automatique : cycle 10 s · en attente d’un état enregistrable",
   "battle.lastSpell": "Dernier sort",
+  "battleCamera.fullView": "Vue entière",
+  "battleCamera.zoomIn": "Rapprocher",
   "battleInspection.allies": "Alliés",
   "battleInspection.details": "Voir la fiche",
   "battleInspection.enemies": "Ennemis",

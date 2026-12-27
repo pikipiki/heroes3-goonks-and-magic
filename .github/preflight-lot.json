@@ -1,33 +1,29 @@
 {
   "storybook": [],
   "lifecycle": [
-    "shell-accessibility",
     "battle-view-labels"
   ],
   "coverage": {
     "modules": [
-      "generated/web/mobile-motion.mjs",
-      "generated/web/mobile-notch-side.mjs",
-      "generated/web/mobile-orientation.mjs",
-      "generated/web/mobile-viewport-conditions.mjs",
-      "generated/web/mobile-viewport-sizing.mjs",
-      "tests/quality/qualification/reuse-rules.mjs",
-      "web/mobile-viewport.mjs"
+      "generated/web/battle-camera-button.mjs",
+      "generated/web/battle-inspection-refresh.mjs",
+      "generated/web/battle-quick-press.mjs",
+      "generated/web/battle-selection-attachment.mjs",
+      "generated/web/battle-target-input.mjs",
+      "generated/web/map-tap-plan.mjs",
+      "generated/web/recruitment-input-state.mjs"
     ],
     "tests": [
-      "tests/quality/fullscreen-gesture.dom.test.mjs",
+      "src/i18n/messages.test.ts",
+      "tests/quality/battle-camera-button.test.mts",
+      "tests/quality/battle-inspection-refresh.test.mts",
+      "tests/quality/battle-quick-press.test.mts",
+      "tests/quality/battle-selection-attachment.test.mts",
+      "tests/quality/battle-target-input.test.mts",
+      "tests/quality/map-tap-plan.test.mts",
       "tests/quality/mobile-battle-and-gestures.dom.test.mjs",
       "tests/quality/mobile-map-gesture-owner.dom.test.mjs",
-      "tests/quality/mobile-map-pinch-release.dom.test.mjs",
-      "tests/quality/mobile-notch-side.test.mts",
-      "tests/quality/mobile-orientation.test.mts",
-      "tests/quality/mobile-viewport-compatibility.dom.test.mjs",
-      "tests/quality/mobile-viewport-edges.dom.test.mjs",
-      "tests/quality/mobile-viewport.dom.test.mjs",
-      "tests/quality/mobile-visibility-recovery.dom.test.mjs",
-      "tests/quality/preflight-workflow.test.mts",
-      "tests/quality/qualification-browser-proof.test.mts",
-      "tests/quality/qualification-rules.test.mjs"
+      "tests/quality/recruitment-input-state.test.mts"
     ]
   },
   "visual": [
@@ -35,13 +31,16 @@
       "suite": "gameplay",
       "screens": [
         "map",
+        "recruit",
         "battle",
-        "hero-army"
+        "battle-camera",
+        "battle-inspection"
       ]
     }
   ],
   "engine": [
-    "persistent installation and session recovery on chromium",
-    "persistent installation and session recovery on webkit"
+    "map overview on chromium",
+    "the same shared battle in WebKit",
+    "paid recruits, tavern, market and loan"
   ]
 }
