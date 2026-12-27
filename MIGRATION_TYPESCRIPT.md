@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. La capture de déploiement remet le volet au début après une sélection. Le même écran est obtenu après un défilement reproduit dans Chromium et WebKit.
+
 P06. Dialogue, Bibliothèque, Lobby et Équipement passe 2 012 tests DOM et React avec 100 % sur les douze cibles mesurées. Le parent est e065bd8e0.
 
 P06. Les 105 tâches de Présentations et Échange passent sur d34b2427c. Le commit e065bd8e0 est sur main et attend Pages. Dialogue et Lobby est assemblé sur ce commit.

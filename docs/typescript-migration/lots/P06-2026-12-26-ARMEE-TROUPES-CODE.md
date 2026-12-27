@@ -613,3 +613,9 @@ Le registre authentifié compte 342 envois et 4,497224292 USD cumulés, aucune r
 Les PR 173 à 178 sont assemblées sur le commit de publication Présentations et Échange e065bd8e0. Les 2 012 tests DOM et React passent. Les douze cibles modifiées mesurées chez les composants, les montages et le rendu atteignent 100 % sur les quatre mesures. Le registre de portée et les règles d’écriture sont cohérents.
 
 Rejouer les suites GitHub localement sur ce commit. Après Pages et Safari iPhone du parent, lancer le seul contrôle complet de ce groupe.
+
+## Stabilisation de la capture de déploiement prêt
+
+La première image WebKit du contrôle 52072606849 présentait un défilement du volet de gauche après la sélection de la direction. La seconde image et la référence Pages étaient identiques. Le comparateur remet maintenant ce volet à son début dans le scénario de déploiement prêt. Le scénario vérifie toujours la sélection et la disponibilité de la confirmation.
+
+Le test de reproduction fait défiler le volet de 160 pixels en paysage mobile. Les quatre essais dans Chromium et WebKit, français et anglais, retrouvent la position zéro et la même capture que leur première prise. Les tests et les tolérances de comparaison sont conservés. Le changement est prêt sur une branche distincte du contrôle de reprise déjà lancé sur 4054e6af5.
