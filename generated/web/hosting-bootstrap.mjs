@@ -1,11 +1,13 @@
+import { hostedGameLocation } from './hosted-game-location.mjs'
+import {
+  createIsolationSessionKey,
+  readHostingRetryState,
+} from './hosting-retry-state.mjs'
 const STATUS_SELECTOR = '#hosting-status'
 const RETRY_CONTAINER = '.spinner-content'
 const RETRY_BUTTON = 'hosting-retry'
-const RETRY_KEY_PREFIX = 'heroes-goonk.isolation.'
 const WORKER_URL = './coi-serviceworker.js'
 const WORKER_SCOPE = './'
-const GAME_URL = './game.html'
-const MAXIMUM_RETRIES = 2
 const INSTALL_LIMIT_MS = 120_000
 const SECURE_CONTEXT_REQUIRED = 'Ouvre ce site en HTTPS pour lancer le jeu.'
 const WORKER_REQUIRED =
@@ -17,14 +19,11 @@ const INSTALL_EXPIRED =
   'Le premier lancement prend trop de temps. Recharge la page.'
 const RETRY_LABEL = 'Réessayer'
 const STATUS = document.querySelector(STATUS_SELECTOR)
-const RETRY_KEY = RETRY_KEY_PREFIX + location.pathname
+const RETRY_KEY = createIsolationSessionKey(location.pathname)
 function showStatus(message) {
   if (STATUS) {
     STATUS.textContent = message
   }
-}
-function retryCount() {
-  return Number(sessionStorage.getItem(RETRY_KEY) || 0)
 }
 function retryStartup() {
   sessionStorage.removeItem(RETRY_KEY)
@@ -32,9 +31,8 @@ function retryStartup() {
 }
 function openGame() {
   sessionStorage.removeItem(RETRY_KEY)
-  const game = new URL(GAME_URL, location.href)
-  game.search = location.search
-  game.hash = location.hash
+  const currentPage = new URL(location.href)
+  const game = hostedGameLocation(currentPage)
   location.replace(game)
 }
 async function waitForController(worker) {
@@ -55,7 +53,10 @@ function installDeadline(signal) {
   })
 }
 async function enableIsolation(worker) {
-  if (retryCount() >= MAXIMUM_RETRIES) {
+  const initialAttempt = readHostingRetryState(
+    sessionStorage.getItem(RETRY_KEY),
+  )
+  if (initialAttempt.blocked) {
     throw Error(RETRIES_EXHAUSTED)
   }
   showStatus(INSTALLING)
@@ -65,7 +66,8 @@ async function enableIsolation(worker) {
   })
   const limit = AbortSignal.timeout(INSTALL_LIMIT_MS)
   await Promise.race([waitForController(worker), installDeadline(limit)])
-  sessionStorage.setItem(RETRY_KEY, String(retryCount() + 1))
+  const latestAttempt = readHostingRetryState(sessionStorage.getItem(RETRY_KEY))
+  sessionStorage.setItem(RETRY_KEY, latestAttempt.nextStoredValue)
   location.reload()
 }
 async function showRetry(error) {

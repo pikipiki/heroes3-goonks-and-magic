@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P07. La composition de l’entrée hébergée relie les deux modules validés pour la destination et le compteur de nouvelle tentative. Les neuf tests ciblés passent. Le parcours hébergé et la qualification restent à vérifier après P05.
+
 | État | Sujet | Preuve ou prochaine action |
 | --- | --- | --- |
 | Validé et publié | Prérequis G0 à G5 sur `aabf4236`. P02 autorisée selon le journal du 24 décembre à 00 h 08. | [Publication Pages verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51444512493) et [journal de progression](docs/typescript-migration/progress.log). |
@@ -74,7 +76,7 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 | Responsable actif | Codex sur `quality/hosting-boot-catalog-20261225`. |
 | Prochaine action | Soumettre la correction DeepSeek de la PR 118 avec le contrat et les témoins de la [PR 131](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/131). Qualifier ensuite le démarrage empaqueté en FR et EN puis rejouer le témoin G2 après publication. |
 | Lots préparés | Les 46 stories, les trois règles et les corrections axe sont [en qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51822281675). Le guidage du combat est dans la [PR 74](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/74), les directions MUI dans la [PR 90](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/90), les dépendances et la normalisation des codes en ligne dans les PR [89](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/89) et [91](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/91). |
-| Dernier relais | [Relais du 25 décembre 2026](docs/typescript-migration/lots/RELAIS-2026-12-25.md) |
+| Dernier relais | [Composition du démarrage hébergé](docs/typescript-migration/lots/P06-2026-12-26-ARMEE-TROUPES-CODE.md) |
 | Porte avant migration | G0 à G5 ont une [preuve commune](docs/typescript-migration/lots/PORTES-validation-commune-2026-12-23.md) sur `aabf4236`. Une régression rouvre la porte concernée. |
 | Preuve de couverture | 818 modules à 100 % sur les quatre mesures dans le [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51815494006/attempts/2) de `d25b18dc`. |
 | Inventaire | [Base historique](docs/typescript-migration/inventory-baseline.csv) à `af811174`, 1 500 entrées. Au bilan, 2 060 MJS/JSX suivis, dont 560 ajoutés. Qualifier les tests, outils, prototypes et générés avant de chiffrer le portage |

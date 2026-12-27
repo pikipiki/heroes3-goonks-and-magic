@@ -1,4 +1,10 @@
 [
+  "generated/web/blacksmith.mjs",
+  "generated/web/hill-fort-choice.mjs",
+  "generated/web/hosted-game-location.mjs",
+  "generated/web/hosting-retry-state.mjs",
+  "generated/web/native-area.mjs",
+  "generated/web/resource-prices.mjs",
   "src/components/battle/LossRow/LossRow.tsx",
   "src/components/battle/ResultSide/ResultSide.tsx",
   "src/components/campaign/BonusChoices/BonusChoices.tsx",
@@ -212,9 +218,5 @@
   "src/utils/thievesGuildView.ts",
   "src/utils/townTile.ts",
   "src/utils/weeklyRecruitsView.ts",
-  "src/utils/wogRuleChoices.ts",
-  "generated/web/blacksmith.mjs",
-  "generated/web/hill-fort-choice.mjs",
-  "generated/web/native-area.mjs",
-  "generated/web/resource-prices.mjs"
+  "src/utils/wogRuleChoices.ts"
 ]
