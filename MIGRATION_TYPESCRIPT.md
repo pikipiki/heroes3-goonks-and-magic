@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les contrats natifs source127 et Bannières passent avec l’empreinte de la feuille de composition Échange vérifiée.
+
 P06. La feuille de composition applique le trait d’échange d’un pixel dans les deux préparations successives. Les deux parcours donnent 24 captures exactes chacun. Toutes les captures du dernier lot correspondent à un rendu antérieur observé.
 
 P06. Le lot Écrans en ligne et Échange stabilise l’indicateur horizontal WebKit. Les 159 tests ciblés passent et deux passages du parcours de fermeture et réouverture donnent chacun 24 captures identiques.
