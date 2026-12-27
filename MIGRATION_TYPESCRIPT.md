@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+Le précontrôle de couverture lance ses fragments même lorsque les suites complètes du workflow appelé sont ignorées. La vérification GitHub isolée doit confirmer les quatre mesures et leur rapprochement.
+
 Le téléchargement des dépendances de navigateur est borné à deux tentatives de 75 secondes. Le scénario de relance vérifie que la copie récupérée passe encore le contrôle des paquets signés.
 
 P06. Le précontrôle complet de couverture est prêt sur la branche Écrans en ligne et Échange. Il lance les quatre fragments et le rapprochement avant la qualification, puis réutilise les mesures du même SHA. Gameplay et les parcours moteur du plan passent dans les tâches dédiées. En parallèle, le pilote P09 de 20 tests reprend en isolation sur GitHub.

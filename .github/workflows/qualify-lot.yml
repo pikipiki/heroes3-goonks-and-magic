@@ -109,7 +109,7 @@ jobs:
           path: ${{ runner.temp }}/candidate
           if-no-files-found: error
   measure:
-    if: needs.coverage-plan.outputs.candidate-reused != 'true'
+    if: ${{ !cancelled() && needs.coverage-plan.result == 'success' && needs.coverage-plan.outputs.candidate-reused != 'true' }}
     name: Measure ${{ matrix.revision }} sources, shard ${{ matrix.shard }}
     needs: coverage-plan
     strategy:
@@ -189,6 +189,7 @@ jobs:
   measure-assembled:
     name: Assemble ${{ matrix.revision }} coverage
     needs: [coverage-plan, measure]
+    if: ${{ !cancelled() && needs.coverage-plan.result == 'success' && needs.measure.result == 'success' }}
     strategy:
       fail-fast: false
       matrix:

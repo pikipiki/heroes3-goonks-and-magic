@@ -44,6 +44,12 @@ it('runs all four coverage parts and checks the declared gameplay and engine jou
   expect(plan).toContain('candidate/measured-sha.txt')
   expect(reconcile).toContain('needs: [coverage-plan, measure-assembled]')
   expect(reconcile).toContain("needs.measure-assembled.result == 'success'")
+  expect(workflowJob(qualification, 'measure')).toContain(
+    "!cancelled() && needs.coverage-plan.result == 'success'",
+  )
+  expect(workflowJob(qualification, 'measure-assembled')).toContain(
+    "needs.measure.result == 'success'",
+  )
   expect(runner).toContain('gameplay|visual) run_visual')
   expect(runner).toContain('engine-journeys.sh --parts')
   expect(runner).toContain('export PACKAGED_CHECKS=')
