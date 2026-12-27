@@ -754,6 +754,6 @@ Le [contrôle 52093875538](https://github.com/pikipiki/heroes3-goonks-and-magic/
 
 Les deux réessais locaux WebKit du tir perforant français ont réussi sur le paquet exact de 781573062. Ils gardent les assertions et l’origine d’essai de la CI. Le réessai distant du lot reste nécessaire. La liste de bâtiments se poursuit séparément. Le test du filtre passe le premier choix et se bloque au second, avant la publication du lot. Les onglets DeepSeek ont passé le contrôle automatique sur une correction. Le registre confirme 356 envois et 4,647460908 USD cumulés, aucune réservation en attente et aucune alerte. Les plafonds restent 1 000 envois et 10 USD.
 
-## Publication Château, Scénario en ligne et Créatures
+## Sélecteur et Fiche de créature repris sur Château et Scénario
 
-La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52096672837) passe sur `efb2d61931812c9cb3dea0c0696c11dcd7cec4f0`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+Le lot critique 180, 199 et 200 reprend le delta exact entre 8a41d796 et 690fb6fea sur 67ce4e2e9. Le lot précédent a passé les 105 tâches de qualification sur efb2d6193 et la preuve de 922 modules a été publiée avec le commit sur main. Le suivi Pages en cours est 52098914460. Les 179 essais ciblés, les huit essais Storybook et les quatre tests des liaisons natives sont sauvegardés. La reprise conserve la correction de couverture de prise de salon du parent. Vérifier les dépendances et lancer les suites exactes dès confirmation du parent, puis la qualification unique.

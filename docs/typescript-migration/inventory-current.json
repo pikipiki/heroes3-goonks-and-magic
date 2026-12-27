@@ -5988,6 +5988,38 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/creature/CreatureSheetHeading/CreatureSheetHeading.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureSheetHeading/CreatureSheetHeading.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/creature/CreatureSheetHeading/CreatureSheetHeading.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/creature/CreatureSheetHeading/CreatureSheetHeading.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/creature/RecruitNarrative/RecruitNarrative.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/creature/RecruitNarrative/RecruitNarrative.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/creature/RecruitNarrative/RecruitNarrative.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/creature/RecruitNarrative/RecruitNarrative.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/creature/RecruitStockSummary/RecruitStockSummary.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
     "owner": "test-fixtures",
@@ -11651,6 +11683,11 @@
     "role": "active_test"
   },
   "tests/quality/react-entry-hosted-delete.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/react-entry-hosted-map.dom.test.mts": {
     "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
     "owner": "quality",
     "role": "active_test"

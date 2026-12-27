@@ -5,7 +5,10 @@ import { createElement } from 'react'
 import { expect, it, vi } from 'vitest'
 
 import { readMessage } from '../../src/i18n/messages'
-import { showCreatureDetailTabs } from '../../src/pages/CreatureDetail/mountCreatureDetailTabs'
+import {
+  showCreatureDetailTabs,
+  showCreatureSheetHeading,
+} from '../../src/pages/CreatureDetail/mountCreatureDetailTabs'
 import { disposeMaterialRoot } from '../../src/ui/runtime.mjs'
 
 const SHEET_LABEL = readMessage('creatureDetail.sheet', 'en')
@@ -47,3 +50,27 @@ it(
   'keeps the mounted tabs and the selected state in sync',
   changesMountedSelection,
 )
+
+it('replaces the title through its React owner during a recruitment change', () => {
+  render(createElement('h2'))
+
+  const title = screen.getByRole('heading', { level: 2 })
+  const firstName = readMessage('creaturePortrait.fallback', 'en')
+  const nextName = readMessage('creaturePortrait.fallback', 'fr')
+
+  act(() => {
+    showCreatureSheetHeading(title, { name: firstName })
+  })
+
+  expect(title).toHaveTextContent(firstName)
+
+  act(() => {
+    showCreatureSheetHeading(title, { name: nextName })
+  })
+
+  expect(title).toHaveTextContent(nextName)
+
+  act(() => {
+    disposeMaterialRoot(title, false)
+  })
+})

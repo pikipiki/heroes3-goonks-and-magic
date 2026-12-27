@@ -11,7 +11,7 @@ import {
   createFeatured,
   createUpgrades,
   descriptionPanel,
-  headerMarkup,
+  createCreatureHeader,
   inspectionDescription,
   purchaseDetails,
 } from './creature-view-layout.mjs'
@@ -20,7 +20,6 @@ import { getLanguage } from './locale-state.mjs'
 import { bindPress } from './mobile-press.mjs'
 import {
   detachUIPanel,
-  renderMarkup,
   useCreatureOverview,
 } from './ui/material-components.mjs'
 
@@ -70,6 +69,7 @@ export function closeView(session: ViewSession) {
   }
 
   session.canvases = []
+  disposeMaterialRoot(session.panel, false)
   session.panel.replaceChildren()
   session.signature = ''
 }
@@ -138,7 +138,8 @@ export function renderView(
   session.signature = signature
   detachAmount(session)
   const pictures = keepPictures(session.canvases)
-  renderMarkup(panel, headerMarkup(state, unit))
+  const header = createCreatureHeader(state, unit)
+  panel.replaceChildren(header)
   if (mode === 'recruit') {
     const featured = createFeatured(unit, purchaseDetails(unit))
     panel.append(featured)

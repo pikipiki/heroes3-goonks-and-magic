@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P06. Château, Scénario en ligne et Créatures passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52096672837) sur `efb2d619`. Pages et Safari doivent confirmer le nouveau commit de publication.
+P06. Sélecteur et Fiche de créature est repris sur le commit Pages de Château et Scénario. Attendre la confirmation Pages et iPhone avant son contrôle complet.
 
 P06. Château et Scénario en ligne est de nouveau en [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52096672837). La mesure de couverture manquante est corrigée et les suites exactes passent.
 
