@@ -1070,3 +1070,7 @@ La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magi
 ## Préparation P07 du démarrage hébergé sur Pages P06
 
 Les PR 118 et 131 et les deux modules DeepSeek relus sont recomposés sur `a24e59a99`. Les traductions de démarrage, le script généré et les contrôles du paquet restent ensemble. La comparaison accepte le cas TypeScript et conserve les projections des autres cas. Les références du JavaScript historique et des commentaires diminuent. Le rapprochement du périmètre et les types passent. La construction MUI et les 26 tests ciblés passent. Le démarrage, la destination et l'état de reprise sont à 100 % aux quatre mesures. Vérifier la parité et les parcours du paquet sur GitHub après P04 et P05. Safari et le comparatif de P06 poursuivent leur exécution.
+
+## Parité et paquet du démarrage P07
+
+La comparaison a révélé que l'entrée publique à la racine ne trouvait pas ses deux dépendances. Le paquet les sert à côté d'elle et les ajoute au cache hors ligne. Le test du paquet importe réellement son entrée avec ces deux dépendances. Le comparateur copie les mêmes modules et conserve le cas sans dépendance de la version P06. Les six vérifications de parité passent sur `a24e59a99`. Le parcours hébergé Chromium et WebKit reste à qualifier sur GitHub.

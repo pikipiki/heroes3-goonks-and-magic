@@ -57,7 +57,14 @@ for(const name of moduleFiles.filter(name=>/\.(mjs|js)$/.test(name))){const file
 for(const name of moduleFiles.filter(name=>name.endsWith('.css'))){const file=path.join(dist,'web',name);fs.writeFileSync(file,versionStylesheetImports(fs.readFileSync(file,'utf8'),runtimeVersion));}
 html=versionScriptTags(versionModuleImports(html,runtimeVersion),runtimeVersion);
 const hostingBootstrap=findBrowserModuleFile(process.cwd(),'web/hosting-bootstrap.mjs');
-fs.copyFileSync(hostingBootstrap,path.join(dist,'hosting-bootstrap.mjs'));
+const hostingDirectory=path.dirname(hostingBootstrap);
+const hostingModules=['hosting-bootstrap.mjs'];
+if(hostingDirectory===path.resolve('generated/web')){
+ hostingModules.push('hosted-game-location.mjs','hosting-retry-state.mjs');
+}
+for(const name of hostingModules){
+ fs.copyFileSync(path.join(hostingDirectory,name),path.join(dist,name));
+}
 let index=inlineHostingBootScreen(fs.readFileSync('web/hosting-index.html','utf8'));let storagePage=fs.readFileSync('web/storage.html','utf8');
 index=versionScriptTags(versionModuleImports(index,runtimeVersion),runtimeVersion);storagePage=versionScriptTags(versionModuleImports(storagePage,runtimeVersion),runtimeVersion);
 const loadScript=url=>fs.readFileSync(path.join(dist,url.split('?')[0])),gameScripts=authorizeExternalScripts(html,loadScript),indexScripts=authorizeExternalScripts(index,loadScript);
@@ -70,7 +77,6 @@ fs.writeFileSync(path.join(dist,'_headers'),'/*\n  Cross-Origin-Opener-Policy: s
 console.log('Site statique créé dans '+dist+' — données Heroes III et mods hébergés.');
 
 fs.writeFileSync(path.join(dist,'index.html'),index);
-fs.copyFileSync(hostingBootstrap,path.join(dist,'hosting-bootstrap.mjs'));
 // Stamp HTML so a CDN-injected snippet cannot invalidate the whole cache install.
 const htmlVersions={};
 for(const file of ['index.html','game.html','storage.html']){
@@ -81,7 +87,7 @@ for(const file of ['index.html','game.html','storage.html']){
 }
 // Hash the final files, including integrity attributes and the generated manifest.
 const shellFiles=['index.html','game.html','storage.html','asset-manifest.json','engine-build.json',
- 'hosting-bootstrap.mjs','opfs-worker.js','mini-lz4.js','dialogs.js','dosvcmi.png',...Object.values(runtimeNames),
+ ...hostingModules,'opfs-worker.js','mini-lz4.js','dialogs.js','dosvcmi.png',...Object.values(runtimeNames),
  ...fs.readdirSync(path.join(dist,'web'),{recursive:true,withFileTypes:true})
    .filter(entry=>entry.isFile()&&entry.name!=='coi-serviceworker.js'&&!entry.name.endsWith('.html'))
    .map(entry=>path.relative(dist,path.join(entry.parentPath,entry.name)).split(path.sep).map(encodeURIComponent).join('/'))];

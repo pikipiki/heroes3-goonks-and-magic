@@ -1,4 +1,5 @@
 import '../dom-environment.mjs'
+import { existsSync } from 'node:fs'
 import { copyFile, mkdtemp, rm, symlink } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
@@ -21,6 +22,10 @@ const RETRY_KEY = `heroes-goonk.isolation.${HOSTED_ENTRY.pathname}`
 const HOSTING_PAGE_MARKUP = inlineHostingBootScreen(
   '<head></head><body></body>',
 )
+const BOOTSTRAP_MODULES = [
+  'hosted-game-location.mjs',
+  'hosting-retry-state.mjs',
+]
 const HOSTING_METADATA = 'meta[name^="goonk-hosting-messages-"]'
 const ISOLATED: Scenario = { secure: true, isolated: true, initialTries: '1' }
 const SETUP: Scenario = {
@@ -202,7 +207,17 @@ async function hosted(
 
   try {
     await copyFile(source, entry)
-    await symlink(dirname(source), join(scratch, 'web'), 'dir')
+    const servedDirectory = dirname(source)
+
+    for (const name of BOOTSTRAP_MODULES) {
+      const dependency = join(servedDirectory, name)
+
+      if (existsSync(dependency)) {
+        await copyFile(dependency, join(scratch, name))
+      }
+    }
+
+    await symlink(servedDirectory, join(scratch, 'web'), 'dir')
     await import(pathToFileURL(entry).href)
 
     return fixture.observe()

@@ -163,10 +163,22 @@ it('covers build-site guards, bundled base game, packs, and audit output paths',
 
   createSiteFixture(tmp, true, false)
   nodeFs.rmSync(path.join(tmp, 'web/hosting-bootstrap.mjs'))
+  const generatedBootstrap = [
+    "import { location } from './hosted-game-location.mjs'",
+    "import { retry } from './hosting-retry-state.mjs'",
+    'export const boot = location + retry',
+  ].join('\n')
+
+  writeTreeFile(tmp, 'generated/web/hosting-bootstrap.mjs', generatedBootstrap)
   writeTreeFile(
     tmp,
-    'generated/web/hosting-bootstrap.mjs',
-    'export const boot = 2;\n',
+    'generated/web/hosted-game-location.mjs',
+    'export const location = 1\n',
+  )
+  writeTreeFile(
+    tmp,
+    'generated/web/hosting-retry-state.mjs',
+    'export const retry = 1\n',
   )
 
   const auditOut = path.join(nodeOs.tmpdir(), `goonk-audit-${Date.now()}`)
@@ -178,9 +190,18 @@ it('covers build-site guards, bundled base game, packs, and audit output paths',
   })
 
   expect(nodeFs.existsSync(path.join(auditOut, '.nojekyll'))).toBe(true)
-  expect(
-    nodeFs.readFileSync(path.join(auditOut, 'hosting-bootstrap.mjs'), 'utf8'),
-  ).toBe('export const boot = 2;\n')
+  const installedBootstrap = path.join(auditOut, 'hosting-bootstrap.mjs')
+  const offlineShell = nodeFs.readFileSync(
+    path.join(auditOut, 'coi-serviceworker.js'),
+    'utf8',
+  )
+
+  expect(nodeFs.readFileSync(installedBootstrap, 'utf8')).toBe(
+    generatedBootstrap,
+  )
+  await expect(import(installedBootstrap)).resolves.toMatchObject({ boot: 2 })
+  expect(offlineShell).toContain('"hosted-game-location.mjs":')
+  expect(offlineShell).toContain('"hosting-retry-state.mjs":')
 
   const hostingHtml = nodeFs.readFileSync(
     path.join(auditOut, 'index.html'),

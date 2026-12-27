@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P07. Le paquet sert les deux dépendances à côté du démarrage hébergé et les inscrit au cache hors ligne. Les six vérifications de parité avec Pages P06 et le test de paquet passent.
+
 P07. Le démarrage hébergé est recomposé sur la dernière publication P06. Les types, 26 tests ciblés et les trois modules à 100 % passent. La branche séparée attend la qualification après P04 et P05.
 
 P06. Dernières écritures HTML de P06 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170706385) sur `cb5150a9`. Pages et Safari doivent confirmer le nouveau commit de publication.
