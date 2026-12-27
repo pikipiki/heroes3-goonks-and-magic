@@ -926,3 +926,9 @@ La matrice courte passe sur l’accueil des services, la construction et l’éq
 ## Ordre des traductions après recomposition
 
 P06. Les catalogues français et anglais des présentations sont de nouveau triés après leur recomposition. Le contrat de traduction passe et rejoint le précontrôle du lot. Le fragment de couverture 4 du [contrôle 52140823157](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52140823157/job/161230717734) a relevé un ordre divergent. La composition conserve les mêmes clés et valeurs dans chaque langue, vérifiées par comparaison structurée des deux états. Le test ciblé passe ses deux cas. Rejouer le fragment puis les contrôles exacts du candidat corrigé.
+
+## Relais P06 du 27 décembre à 18 h 36
+
+P06. Les présentations conservent la couverture du format de prix encore exporté et réduisent le checkout des comparaisons. Le fragment Compagnon et le parcours moteur hébergé passent dans le dernier contrôle GitHub. Le précontrôle de la correction devra confirmer les quatre mesures avant une nouvelle qualification. Le rapprochement de la qualification 52143614479 refuse uniquement le module `town-building-artwork`, présent dans deux inventaires. Le rapport du candidat montre quatre branches manquantes dans la sérialisation des prix. Le test ajouté passe pour un prix sans icônes, après chargement des icônes, et pour un prix vide. Le module rejoint le précontrôle. Gameplay 4/8 avait atteint deux fois trois minutes avant toute capture. Le même groupe est rejoué en local contre la référence Pages récupérée de la qualification. Les données de jeu restent dans les autres tâches. Aucun seuil, test existant ou source applicative modifié.
+
+Prochaine action, lancer le précontrôle exact de cette révision, puis la qualification quand le contrôle précédent est terminé. La publication attend encore le résultat Safari du lot précédent.

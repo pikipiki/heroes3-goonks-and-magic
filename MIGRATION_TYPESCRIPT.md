@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les présentations conservent la couverture du format de prix encore exporté et réduisent le checkout des comparaisons. Le fragment Compagnon et le parcours moteur hébergé passent dans le dernier contrôle GitHub. Le précontrôle de la correction devra confirmer les quatre mesures avant une nouvelle qualification.
+
 P06. Les catalogues français et anglais des présentations sont de nouveau triés après leur recomposition. Le contrat de traduction passe et rejoint le précontrôle du lot.
 
 P06. Préparation du groupe non critique 173, 178, 204 à 209 et 218. Les présentations du commandant, du recrutement, de la construction, des créatures et des offres d’équipement passent 728 essais et 35 modules à 100 %. La comparaison ciblée des 72 écrans passe après la correction du libellé de construction. Le garde du disque passe 18 essais et dispose d’une preuve GitHub à 100 %. Recomposer sur le commit publié de l’ossature mobile et du combat, puis lancer le précontrôle propre au groupe.

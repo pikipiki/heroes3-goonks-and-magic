@@ -77,6 +77,28 @@ it('uses a placeholder until the building image has loaded', async () => {
   )
 })
 
+it('renders compatibility costs with loaded icons and omits empty prices', async () => {
+  const town = sampleTownState()
+  const building = town.buildings[0]
+  const artwork = createBuildingArtwork((filename) => filename)
+  const pending = artwork.warm(town)
+
+  const before = artwork.cost(town, building)
+
+  expect(before).toContain('<span>5 Wood</span>')
+  expect(before).toContain('<span>5 Ore</span>')
+  expect(artwork.warm(town)).toBe(pending)
+
+  await Promise.all(pending.map(({ done }) => done))
+
+  const ready = artwork.cost(town, building)
+  const empty = artwork.cost(town, { cost: [] })
+
+  expect(ready).toContain('aria-label="5 Wood"')
+  expect(ready).toMatch(/src="[^"]*resource-wood\.png"/u)
+  expect(empty).toBe('')
+})
+
 it('computes prerequisite ordering and warms/caches town building art', async () => {
   const state = sampleTownState()
 

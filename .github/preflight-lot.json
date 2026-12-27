@@ -28,6 +28,7 @@
       "generated/web/creature-view-purchase.mjs",
       "generated/web/creature-view-render.mjs",
       "generated/web/recruitment-summary.mjs",
+      "generated/web/town-building-artwork.mjs",
       "generated/web/town-building-detail.mjs",
       "generated/web/town-building-list.mjs",
       "generated/web/town-building-panel.mjs",
