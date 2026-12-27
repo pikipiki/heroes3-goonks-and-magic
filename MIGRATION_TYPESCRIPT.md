@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. La [qualification finale](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52159748847) est verte à la deuxième tentative sur `e10a813c4`. Elle passe 101 tâches et reprend les deux mesures exactes du précontrôle. Les 978 modules distincts atteignent 100 % aux quatre mesures. Attendre Pages et Safari Échange avant le dernier push.
+
 P06. Les suites et le rapprochement de la qualification finale sont verts. Les deux parcours du groupe Taverne et Armée passent leur [rejeu isolé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52161084920) après le téléchargement interrompu. La relance officielle du seul groupe attend la fin de la [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52159748847).
 
 P06. Les 14 tâches du [dernier précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52158839949) passent en 7 min 28 s, avec les quatre fragments et le rapprochement. La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52159748847) tourne sur `e10a813c4`. Sa référence est la qualification acceptée d’Échange.
@@ -348,7 +350,7 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 27 décembre 2026. Le dernier précontrôle P06 passe. |
+| Mise à jour | 27 décembre 2026. La qualification finale P06 passe. |
 | Phase en cours | P06. Le dernier lot attend la qualification complète, Pages et Safari iPhone. |
 | Lot en cours | Les PR 174, 214 à 217 et 219 éliminent les écritures applicatives de HTML en texte. |
 | Responsable actif | Codex, avec les branches de préparation isolées. |
@@ -448,7 +450,7 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | Porte unique vers le moteur en ligne. Schémas Zod ajoutés écran par écran |
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | Terminée pour l’essentiel. Restent `mobile`, `mobile-viewport` et `troop-deployment` |
 | P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | En cours avec P06. `src/ui` reste à supprimer |
-| P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | En cours. La référence du dernier candidat contient zéro écriture applicative de HTML en texte. La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52159748847) tourne. |
+| P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | En cours. La référence du dernier candidat contient zéro écriture applicative de HTML en texte. La [qualification finale](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52159748847) est verte. Pages et Safari restent à valider. |
 | P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | À faire |
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | Commencée : 17 modules dans `src/scripts` |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | À faire |
