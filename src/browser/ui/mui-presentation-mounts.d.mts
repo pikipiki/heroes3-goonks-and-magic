@@ -1,5 +1,9 @@
 import type { CreatureUpgradesProps } from '../../components/creature/CreatureUpgrades/CreatureUpgrades.types.js'
 import type { CommanderDockArtProps } from '../../components/hero/CommanderDockArt/CommanderDockArt.types.js'
+import type {
+  OnlineScenarioRowView,
+  PreviewScenario,
+} from '../../components/online/OnlineScenarioRow/OnlineScenarioRow.types.js'
 import type { HostedMapRowCaptionProps } from '../../components/online/HostedMapRowCaption/HostedMapRowCaption.types.js'
 import type { ScenarioPickerEmptyNoticeProps } from '../../components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.types.js'
 import type { HostedMapLoadingNoticeProps } from '../../components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.types.js'
@@ -69,4 +73,10 @@ export declare function showCreatureUpgrades(
 export declare function showCommanderDockArt(
   host: Element,
   props: CommanderDockArtProps,
+): void
+
+export declare function showOnlineScenarioRows(
+  host: Element,
+  rows: readonly OnlineScenarioRowView[],
+  preview: PreviewScenario,
 ): void

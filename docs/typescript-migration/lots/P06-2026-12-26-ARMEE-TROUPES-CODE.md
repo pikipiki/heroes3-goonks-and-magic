@@ -571,3 +571,9 @@ Le parent de préparation est b5cf676b3, après les accordéons. Avant publicati
 Le lot Rang, Amélioration, Portraits et Commandant révèle deux échecs au premier essai élargi. Les doubles de portraits remplacent volontairement leur rendu et doivent aussi laisser accessibles les autres exports. Les deux fichiers utilisent un double partiel. Les huit tests passent avec leurs assertions antérieures.
 
 Conserver cette correction dans le lot 187, 188, 190 et 191 avant les suites locales exactes. La publication attend les groupes déjà engagés.
+
+## Château, Scénario et Création
+
+Les PR 192 à 194 sont assemblées sur bf0793377. Les 138 tests ciblés passent. Le sélecteur de château, le formulaire, le composant de scénario et son montage sont couverts à 100 % aux quatre mesures. Les deux projets TypeScript stricts et la réconciliation de la portée passent. Les preuves visuelles de chaque PR sont conservées sur leurs branches.
+
+Réappliquer les changements sur le parent Pages au moment de ce groupe critique. Rejouer les suites locales exactes, la qualification unique, la publication Pages et Safari iPhone.

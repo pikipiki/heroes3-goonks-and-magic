@@ -7288,6 +7288,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/online/OnlineScenarioRow/OnlineScenarioRow.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/online/OnlineScenarioRow/OnlineScenarioRow.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/online/OnlineScenarioRow/OnlineScenarioRow.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/online/OnlineScenarioRow/OnlineScenarioRow.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/online/PlayerNameField/PlayerNameField.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -8700,6 +8716,12 @@
   "src/pages/OnlineLoginPage/OnlineLoginPage.tsx": {
     "control": "vitest",
     "evidence": "src/pages/OnlineLoginPage/OnlineLoginPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/OnlineScenarios/mountOnlineScenarios.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-online-scenario.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11722,6 +11744,11 @@
     "role": "active_test"
   },
   "tests/quality/react-entry-online-lobby-notice.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/react-entry-online-scenario.dom.test.mts": {
     "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
     "owner": "quality",
     "role": "active_test"

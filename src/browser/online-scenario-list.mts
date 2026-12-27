@@ -4,7 +4,6 @@ import {
   type OnlineScenario,
   type OnlineSession,
 } from './online-lobby-state.mjs'
-import { onlineRoomButton } from './online-room-entry.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
 import { scenarioDetails } from './scenario-details.mjs'
@@ -14,28 +13,18 @@ import {
 } from './scenario-filters.mjs'
 import { showScenarioPreview } from './scenario-preview.mjs'
 import { isVisibleScenario, scenarioTitle } from './scenario-title.mjs'
-import { renderMarkup } from './ui/material-components.mjs'
+import {
+  disposeMaterialRoot,
+  showOnlineScenarioRows,
+} from './ui/mui-runtime.mjs'
+
+import type { OnlineScenarioRowView } from '../components/online/OnlineScenarioRow/OnlineScenarioRow.types.js'
 
 interface ScenarioRow extends ScenarioEntry {
   readonly map: OnlineScenario
 }
 
 type ScenarioFilters = ReturnType<typeof mountScenarioFilters<ScenarioRow>>
-
-function showSelectedPreview(
-  list: Element,
-  matches: readonly ScenarioRow[],
-  selected: number | undefined,
-) {
-  const index = matches.findIndex(({ map }) => map.index === selected)
-  const row = list.children[index]
-  if (!row || row.querySelector('img')) return
-
-  const image = document.createElement('img')
-  image.width = image.height = 80
-  row.prepend(image)
-  showScenarioPreview(image, matches[index]?.map.path)
-}
 
 const offeredScenarios = ({ state }: OnlineSession) =>
   (state.onlineScenarios || []).filter(isVisibleScenario).map((map) => ({
@@ -44,24 +33,47 @@ const offeredScenarios = ({ state }: OnlineSession) =>
     castleChoices: map.humanCastleChoices,
   }))
 
+function rowView(
+  session: OnlineSession,
+  map: OnlineScenario,
+  french: boolean,
+  previewSelected: boolean,
+): OnlineScenarioRowView {
+  const identifier = map.index
+  const name = scenarioTitle(map.name)
+  const details = scenarioDetails(map, french)
+  const selected = identifier === session.state.onlineScenarioIndex
+  const disabled = Boolean(session.sending)
+  const previewPath = map.path
+
+  return {
+    identifier,
+    name,
+    details,
+    selected,
+    disabled,
+    previewPath,
+    previewSelected,
+  }
+}
+
 export function createScenarioList(session: OnlineSession, view: LobbyPanel) {
   let filters: ScenarioFilters | undefined
 
-  function rowMarkup(map: OnlineScenario, french: boolean) {
-    return onlineRoomButton(scenarioTitle(map.name), 'choose-scenario', {
-      details: scenarioDetails(map, french),
-      id: String(map.index),
-      pressed: map.index === session.state.onlineScenarioIndex,
-      disabled: Boolean(session.sending),
-    })
-  }
+  let lastList: HTMLElement | undefined
+  let lastSignature: string | undefined
 
   function updateRows(list: HTMLElement, scenarios: readonly OnlineScenario[]) {
     const french = getLanguage() === 'fr'
-    const markup = scenarios.map((map) => rowMarkup(map, french)).join('')
-    if (markup === list.dataset.markup) return
+    const options = scenarios.map((map) => rowView(session, map, french, false))
+    const signature = JSON.stringify(options)
+    const unchanged = lastList === list && lastSignature === signature
+    if (unchanged) {
+      return
+    }
 
-    list.dataset.markup = markup
+    lastList = list
+    lastSignature = signature
     let stable = false
     const entries = scenarios.map((map) => ({
       name: scenarioTitle(map.name),
@@ -70,10 +82,18 @@ export function createScenarioList(session: OnlineSession, view: LobbyPanel) {
     required(filters, 'online scenario filters').update(entries, {
       french,
       show(matches) {
-        const rows = matches.map(({ map }) => rowMarkup(map, french)).join('')
-        renderMarkup(list, rows, { stable })
+        const selected = matches.findIndex(
+          ({ map }) => map.index === session.state.onlineScenarioIndex,
+        )
+        const rows = matches.map(({ map }, position) =>
+          rowView(session, map, french, position === selected),
+        )
+        if (!stable) {
+          disposeMaterialRoot(list, false)
+        }
+
+        showOnlineScenarioRows(list, rows, showScenarioPreview)
         stable = true
-        showSelectedPreview(list, matches, session.state.onlineScenarioIndex)
       },
     })
   }
@@ -81,6 +101,8 @@ export function createScenarioList(session: OnlineSession, view: LobbyPanel) {
   return {
     forget() {
       filters = undefined
+      lastList = undefined
+      lastSignature = undefined
     },
     render(body: HTMLElement) {
       if (!body.querySelector('[data-online-scenario-search]')) {
