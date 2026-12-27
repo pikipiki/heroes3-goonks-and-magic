@@ -853,3 +853,9 @@ La matrice courte passe sur l’accueil des services, la construction et l’éq
 P06. Préparation du groupe critique 176, 177 et 210 à 213. Les salons, les invitations, les parties enregistrées et l’échange passent 518 essais et 25 modules à 100 %. Les 32 comparaisons mobiles passent et les neuf stories ciblées passent dans Chromium et WebKit. Recomposer après la publication des présentations et du garde du disque.
 
 Le groupe inclut les deux dépendances de présentation du lobby. Les exportations des entrées publiques restent accessibles par le point d’entrée habituel. Le précontrôle sélectionne les parcours du salon entre navigateurs et de l’échange dans le vrai moteur. La qualification Linux de la composition sur le parent public reste nécessaire.
+
+## Dernières écritures HTML de P06
+
+P06. Les PR 174, 214 à 217 et 219 éliminent les écritures de HTML en texte dans les sources applicatives suivies. La préparation passe 941 essais et couvre intégralement 32 modules. Les 64 comparaisons locales sont identiques. Reprendre ce lot sur la publication Écrans en ligne et Échange, puis exécuter le précontrôle et la qualification complète avant Pages et Safari iPhone.
+
+La préparation part de `850975d85`. Les adaptateurs d’échange, de fiche de héros, de dialogue et d’actions commandent des nœuds MUI. Le test de compatibilité lit encore sa chaîne de conseil historique. La correction du portrait du commandant conserve la remise à zéro après disparition de l’icône native. Le comparateur a mesuré 48 captures gameplay et 16 captures de compagnons sans différence. Les assertions locales modifiées des accordéons et du sélecteur passent dans Chromium et WebKit. Le parcours local complet des accordéons rencontre le même arrêt historique au filtre sur la référence et le candidat. Maintenir le parcours complet en qualification.

@@ -13,7 +13,12 @@ function element(tag, markup, attributes = {}) {
   const node = library.createUIElement(tag)
   for (const [name, value] of Object.entries(attributes))
     node.setAttribute(name, value)
-  library.renderMarkup(node, markup)
+  const range = node.ownerDocument.createRange()
+  range.selectNodeContents(node)
+  library.renderPreparedNodes(
+    node,
+    range.createContextualFragment(markup).childNodes,
+  )
   return node
 }
 

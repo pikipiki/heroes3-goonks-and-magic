@@ -11,7 +11,7 @@ import * as native from '../../web/ui/components.mjs'
 import nativeSource from '../../web/ui/components.mjs?raw'
 import * as material from '../../web/ui/material-components.mjs'
 import materialSource from '../../web/ui/material-components.mjs?raw'
-import { renderMarkup } from '../../web/ui/render.mjs'
+import { renderPreparedNodes } from '../../web/ui/render.mjs'
 
 const facades = [
   ['src/ui/components.mjs', muiSource],
@@ -61,5 +61,5 @@ it('keeps the original and extended native entry points compatible', () => {
     expect(material[exportName]).toBe(adapter)
   }
 
-  expect(material.renderMarkup).toBe(renderMarkup)
+  expect(material.renderPreparedNodes).toBe(renderPreparedNodes)
 })

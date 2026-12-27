@@ -1784,6 +1784,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/exchange-control-nodes.mjs": {
+    "evidence": "src/browser/exchange-control-nodes.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/exchange-data.mjs": {
     "evidence": "src/browser/exchange-data.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -1806,6 +1811,11 @@
   },
   "generated/web/exchange-sheet-markup.mjs": {
     "evidence": "src/browser/exchange-sheet-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/exchange-side-source.mjs": {
+    "evidence": "src/browser/exchange-side-source.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -1914,6 +1924,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/hero-army-slot-source.mjs": {
+    "evidence": "src/browser/hero-army-slot-source.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/hero-army-view.mjs": {
     "evidence": "src/browser/hero-army-view.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -1951,6 +1966,11 @@
   },
   "generated/web/hero-sheet-data.mjs": {
     "evidence": "src/browser/hero-sheet-data.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hero-sheet-header-source.mjs": {
+    "evidence": "src/browser/hero-sheet-header-source.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4212,6 +4232,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/exchange-control-nodes.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/exchange-data.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hero-exchange.dom.test.mjs",
@@ -4237,6 +4263,12 @@
     "role": "active_source"
   },
   "src/browser/exchange-sheet-markup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/exchange-side-source.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hero-exchange.dom.test.mjs",
     "owner": "frontend",
@@ -4368,6 +4400,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/hero-army-slot-source.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/hero-army-view.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hero-equipment-tabs.dom.test.mjs",
@@ -4411,6 +4449,12 @@
     "role": "active_source"
   },
   "src/browser/hero-sheet-data.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-equipment-tabs.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-sheet-header-source.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hero-equipment-tabs.dom.test.mjs",
     "owner": "frontend",
@@ -6619,6 +6663,38 @@
     "control": "vitest",
     "evidence": "src/components/hero/HeroArmySlot/HeroArmySlot.test.tsx",
     "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/hero/HeroArtifactSetBonuses/HeroArtifactSetBonuses.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/components/hero/HeroArtifactSetBonuses/HeroArtifactSetBonuses.test.tsx": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/hero/HeroArtifactSetBonuses/HeroArtifactSetBonuses.tsx": {
+    "control": "vitest",
+    "evidence": "src/components/hero/HeroArtifactSetBonuses/HeroArtifactSetBonuses.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/hero/HeroCampaignEffects/HeroCampaignEffects.stories.tsx": {
+    "evidence": "Contrôles HeroCampaignEffects dans Storybook et Testing Library.",
+    "owner": "hero-ui",
+    "role": "active_test"
+  },
+  "src/components/hero/HeroCampaignEffects/HeroCampaignEffects.test.tsx": {
+    "evidence": "Contrôles HeroCampaignEffects dans Storybook et Testing Library.",
+    "owner": "hero-ui",
+    "role": "active_test"
+  },
+  "src/components/hero/HeroCampaignEffects/HeroCampaignEffects.tsx": {
+    "control": "vitest",
+    "evidence": "Contrôles HeroCampaignEffects et montage des effets de campagne dans la fiche du héros.",
+    "owner": "hero-ui",
     "role": "active_source"
   },
   "src/components/hero/HeroRosterScrollButton/HeroRosterScrollButton.stories.tsx": {
@@ -9125,6 +9201,24 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/pages/HeroSheet/hero-sheet-presentation.mts": {
+    "control": "facade",
+    "evidence": "Réexporte les montages contrôlés de la fiche du héros.",
+    "owner": "hero-ui",
+    "role": "active_source"
+  },
+  "src/pages/HeroSheet/mountHeroArtifactSetBonuses.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-hero-sheet-vitals.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/pages/HeroSheet/mountHeroCampaignEffects.tsx": {
+    "control": "vitest",
+    "evidence": "Contrôles HeroCampaignEffects et montage des effets de campagne dans la fiche du héros.",
+    "owner": "hero-ui",
+    "role": "active_source"
+  },
   "src/pages/HeroSheet/mountHeroSheetVitals.tsx": {
     "control": "vitest",
     "evidence": "tests/quality/react-entry-hero-sheet-vitals.dom.test.mts",
@@ -10236,6 +10330,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/battle-target-picker.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/battle-vertical-geometry.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -11112,7 +11211,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/hero-movement.test.mjs": {
+  "tests/quality/hero-movement.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -11980,6 +12079,11 @@
   "tests/quality/native-map-starts.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/native-material-fixtures.mts": {
+    "evidence": "Fixtures MUI et parcours navigateur après retrait du montage HTML applicatif.",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "tests/quality/nested-function-rules.mts": {
@@ -15301,6 +15405,11 @@
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
     "role": "removed"
+  },
+  "work/browser-tests/material-fixture-source.mts": {
+    "evidence": "Fixtures MUI et parcours navigateur après retrait du montage HTML applicatif.",
+    "owner": "test-fixtures",
+    "role": "active_test"
   },
   "work/browser-tests/material-matrix-routes.mjs": {
     "evidence": "work/browser-tests/map-rail-fit-e2e.mjs:4 (import); work/browser-tests/material-screen-matrix-e2e.mjs:6 (import); classification evidence, execution proof separate",

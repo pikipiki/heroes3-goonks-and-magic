@@ -3,13 +3,7 @@ import {
   disposeMaterialRoot,
   showHeroRosterScrollButton,
 } from './ui/mui-runtime.mjs'
-const entities = new Map([
-  ['&', '&amp;'],
-  ['<', '&lt;'],
-  ['>', '&gt;'],
-  ['"', '&quot;'],
-  ["'", '&#39;'],
-])
+import { createButtonSource } from './ui/render.mjs'
 const french = {
   locale: 'fr-FR',
   unit: 'M',
@@ -26,10 +20,6 @@ const english = {
 }
 const isFiniteNumber = (value) => Number.isFinite(value)
 const wholePoints = (value) => Math.max(0, Math.floor(value))
-const escapeText = (value) =>
-  String(value ?? '').replace(/[&<>"']/g, (character) =>
-    String(entities.get(character)),
-  )
 export function heroManaText(mana, limit, language = 'en') {
   if (!isFiniteNumber(mana)) return ''
   const label = language === 'fr' ? 'Magie' : 'Mana'
@@ -43,12 +33,27 @@ export function movementBand(hero) {
   if (points >= (limit > 0 ? limit * 0.5 : 1000)) return 'high'
   return points >= (limit > 0 ? limit * 0.2 : 400) ? 'medium' : 'low'
 }
-function heroMagicStatus(hero, language) {
+function magicStatus(hero, language) {
   const mana = heroManaText(hero.mana, hero.manaLimit, language)
   const noBook = hero.hasSpellbook === false
-  if (!mana && !noBook) return ''
-  const missing = language === 'fr' ? 'Sans grimoire' : 'No spellbook'
-  return `<span class="hero-magic-status">${mana ? `<span class="hero-mana">${mana}</span>` : ''}${noBook ? `<span class="hero-no-spellbook">${missing}</span>` : ''}</span>`
+  if (!mana && !noBook) {
+    return null
+  }
+  const status = document.createElement('span')
+  status.className = 'hero-magic-status'
+  if (mana) {
+    const points = document.createElement('span')
+    points.className = 'hero-mana'
+    points.textContent = mana
+    status.append(points)
+  }
+  if (noBook) {
+    const missing = document.createElement('span')
+    missing.className = 'hero-no-spellbook'
+    missing.textContent = language === 'fr' ? 'Sans grimoire' : 'No spellbook'
+    status.append(missing)
+  }
+  return status
 }
 function rosterOf(state) {
   if (state.heroes?.length) return state.heroes
@@ -67,23 +72,67 @@ const isSelected = (hero, state) =>
   Number.isInteger(hero.id) && Number.isInteger(state.heroId)
     ? hero.id === state.heroId
     : hero.name === state.heroName
-export function heroMovementSummary(state, language = 'en') {
+function rosterRow(hero, index, selected, disabled, language, text) {
+  const position = Number.isInteger(hero.index) ? hero.index : index
+  const points = isFiniteNumber(hero.movement)
+    ? wholePoints(hero.movement)
+    : null
+  const shown = points === null ? '—' : points.toLocaleString(text.locale)
+  const row = document.createElement('li')
+  row.dataset['heroRow'] = String(position)
+  row.dataset['movementBand'] = movementBand(hero)
+  row.className = 'hero-movement-item'
+  row.classList.toggle('is-active', selected)
+  row.classList.toggle('is-exhausted', points === 0)
+  const button = createButtonSource(disabled)
+  button.dataset['heroIndex'] = String(position)
+  button.setAttribute('aria-pressed', String(selected))
+  const name = document.createElement('strong')
+  name.setAttribute('translate', 'no')
+  name.textContent = String(hero.name ?? '')
+  const movement = document.createElement('span')
+  movement.textContent = `${shown} ${text.unit}`
+  button.append(name, movement)
+  const magic = magicStatus(hero, language)
+  if (magic) {
+    button.append(magic)
+  }
+  row.append(button)
+  return row
+}
+function scrollSlot(direction, label) {
+  const slot = document.createElement('span')
+  slot.className = 'hero-movement-summary__scroll-slot'
+  slot.dataset['heroScrollSlot'] = direction
+  slot.dataset['heroScrollLabel'] = label
+  return slot
+}
+export function heroMovementNode(state, language = 'en') {
   const heroes = rosterOf(state)
-  if (!heroes.length) return ''
+  if (!heroes.length) {
+    return null
+  }
   const text = language === 'fr' ? french : english
   const selected = heroes.findIndex((hero) => isSelected(hero, state))
   const solo = heroes.length <= 1
-  const disabled = !state.turn || solo ? 'disabled' : ''
-  const rows = heroes.map((hero, position) => {
-    const row = Number.isInteger(hero.index) ? hero.index : position
-    const active = position === selected
-    const points = isFiniteNumber(hero.movement)
-      ? wholePoints(hero.movement)
-      : null
-    const shown = points === null ? '—' : points.toLocaleString(text.locale)
-    return `<li data-hero-row="${row}" data-movement-band="${movementBand(hero)}" class="hero-movement-item${active ? ' is-active' : ''}${points === 0 ? ' is-exhausted' : ''}"><button data-hero-index="${row}" aria-pressed="${active}" ${disabled}><strong translate="no">${escapeText(hero.name)}</strong><span>${shown} ${text.unit}</span>${heroMagicStatus(hero, language)}</button></li>`
-  })
-  return `<section class="hero-movement-summary" data-ui="hero-movement" data-hero-solo="${solo}" aria-label="${text.label}"><span class="hero-movement-summary__scroll-slot" data-hero-scroll-slot="-1" data-hero-scroll-label="${text.previous}"></span><ul class="hero-movement-list">${rows.join('')}</ul><span class="hero-movement-summary__scroll-slot" data-hero-scroll-slot="1" data-hero-scroll-label="${text.next}"></span></section>`
+  const disabled = !state.turn || solo
+  const rows = heroes.map((hero, index) =>
+    rosterRow(hero, index, index === selected, disabled, language, text),
+  )
+  const list = document.createElement('ul')
+  list.className = 'hero-movement-list'
+  list.append(...rows)
+  const summary = document.createElement('section')
+  summary.className = 'hero-movement-summary'
+  summary.dataset['ui'] = 'hero-movement'
+  summary.dataset['heroSolo'] = String(solo)
+  summary.setAttribute('aria-label', text.label)
+  summary.append(
+    scrollSlot('-1', text.previous),
+    list,
+    scrollSlot('1', text.next),
+  )
+  return summary
 }
 function removeArrow(list, slot) {
   const focused = slot.contains(slot.ownerDocument.activeElement)

@@ -1,7 +1,29 @@
+import {JSDOM} from 'jsdom';
 import {it, expect, vi, afterEach} from 'vitest';
 import {createSpellScroll} from '../../web/spell-scroll.mjs';
-import {renderHenchmanSheet} from '../../web/henchman-sheet.mjs';
+import {henchmanSheetSource} from '../../web/henchman-sheet.mjs';
 import {localeSession} from '../../web/locale-state.mjs';
+
+function companionFixtureHtml(hero, options) {
+  const dom = new JSDOM();
+
+  vi.stubGlobal('document', dom.window.document);
+
+  try {
+    return henchmanSheetSource(hero, options)?.outerHTML ?? '';
+  } finally {
+    vi.unstubAllGlobals();
+    dom.window.close();
+  }
+}
+
+function companionFixturePortrait(unit) {
+  const portrait = document.createElement('i');
+
+  portrait.dataset.id = String(unit.id);
+
+  return portrait;
+}
 
 const defaultLanguage = localeSession.language;
 
@@ -87,17 +109,17 @@ it('collects paginated adventure spells and resolves native pages on cast', asyn
 });
 
 it('omits a missing companion section and describes an empty English slot', () => {
-  expect(renderHenchmanSheet({})).toBe('');
+  expect(companionFixtureHtml({})).toBe('');
 
   localeSession.language = 'en';
 
-  expect(renderHenchmanSheet({henchman: {}})).toContain('No companion selected.');
+  expect(companionFixtureHtml({henchman: {}})).toContain('No companion selected.');
 });
 
 it('renders henchman sheet states in FR and EN with escaping and banner controls', () => {
   localeSession.language = 'fr';
 
-  const emptyMarkup = renderHenchmanSheet({
+  const emptyMarkup = companionFixtureHtml({
     henchman: {
       unit: null,
       returnToArmy: false,
@@ -110,7 +132,7 @@ it('renders henchman sheet states in FR and EN with escaping and banner controls
   expect(emptyMarkup).toContain('A&amp;B');
   expect(emptyMarkup).toContain('25 %');
 
-  const fullFr = renderHenchmanSheet(
+  const fullFr = companionFixtureHtml(
     {
       picked: true,
       henchman: {
@@ -133,7 +155,7 @@ it('renders henchman sheet states in FR and EN with escaping and banner controls
         candidates: [{slot: 1, id: 8, name: null, available: false}],
       },
     },
-    {portrait: (unit) => `<i data-id="${unit.id}"></i>`, canAct: true},
+    {portrait: companionFixturePortrait, canAct: true},
   );
 
   expect(fullFr).toContain('&lt;Imp&gt;');
@@ -141,9 +163,13 @@ it('renders henchman sheet states in FR and EN with escaping and banner controls
   expect(fullFr).toContain('Donner la bannière portée');
   expect(fullFr).toContain('Attaque');
 
+  const unnamed = companionFixtureHtml({henchman: {unit: {id: 2}, level: 1}});
+
+  expect(unnamed).toMatch(/<h4> · Niveau 1<\/h4>/);
+
   localeSession.language = 'en';
 
-  const fullEn = renderHenchmanSheet(
+  const fullEn = companionFixtureHtml(
     {
       henchman: {
         unit: {id: 3, name: 'Elf', attack: 9, defense: 5, damageMin: 3, damageMax: 5, health: 15, speed: 6},
@@ -163,7 +189,7 @@ it('renders henchman sheet states in FR and EN with escaping and banner controls
   expect(fullEn).toContain('Equip banner');
   expect(fullEn).toContain('Replacing a living henchman returns it to your army.');
 
-  const deadTownEn = renderHenchmanSheet({
+  const deadTownEn = companionFixtureHtml({
     henchman: {
       unit: {id: 4, name: 'Orc', attack: 8, defense: 4, damageMin: 2, damageMax: 5, health: 15, speed: 4},
       level: 2,
@@ -196,21 +222,21 @@ it('enables valid actions for an available French companion and locks them durin
       {slot: 1, id: 9, name: 'Bubu', available: false},
     ],
   };
-  const markup = renderHenchmanSheet({henchman: state}, {canAct: true});
+  const markup = companionFixtureHtml({henchman: state}, {canAct: true});
 
   expect(markup).toContain('En vie');
-  expect(markup).toContain('&quot;rouge&quot; et l&#39;orc');
+  expect(markup).toContain('"rouge" et l\'orc');
   expect(markup).toContain('Style équipé : Vitalité');
   expect(markup).toMatch(/data-henchman-action="5"\s*>Remettre dans le sac/);
   expect(markup).toMatch(/data-henchman-slot="1" aria-pressed="false"\s*>Attaque/);
   expect(markup).toMatch(/data-henchman-creature="8"\s*>/);
-  expect(markup).toMatch(/data-henchman-creature="9" disabled>/);
-  expect(renderHenchmanSheet({henchman: state}, {canAct: true, pending: true}))
-    .toMatch(/data-henchman-action="5" disabled>/);
+  expect(markup).toMatch(/<button(?=[^>]*data-henchman-creature="9")(?=[^>]* disabled="")[^>]*>/);
+  expect(companionFixtureHtml({henchman: state}, {canAct: true, pending: true}))
+    .toMatch(/<button(?=[^>]*data-henchman-action="5")(?=[^>]* disabled="")[^>]*>/);
 
-  const noReturn = renderHenchmanSheet({henchman: {...state, canReturnBanner: false}}, {canAct: true});
+  const noReturn = companionFixtureHtml({henchman: {...state, canReturnBanner: false}}, {canAct: true});
 
-  expect(noReturn).toMatch(/data-henchman-action="5" disabled>/);
+  expect(noReturn).toMatch(/<button(?=[^>]*data-henchman-action="5")(?=[^>]* disabled="")[^>]*>/);
 });
 
 it('localizes resurrection, experience and banner restrictions according to the current language', () => {
@@ -228,15 +254,15 @@ it('localizes resurrection, experience and banner restrictions according to the 
 
   localeSession.language = 'fr';
 
-  const french = renderHenchmanSheet({henchman: state}, {canAct: true});
+  const french = companionFixtureHtml({henchman: state}, {canAct: true});
 
   expect(french).toContain('La résurrection se fait dans une ville');
   expect(french).toMatch(/data-henchman-action="2"\s*>Ressusciter/);
-  expect(french).toMatch(/data-henchman-action="3" disabled>Équiper la bannière/);
+  expect(french).toMatch(/<button(?=[^>]*data-henchman-action="3")(?=[^>]* disabled="")[^>]*>Équiper la bannière/);
 
   localeSession.language = 'en';
 
-  const english = renderHenchmanSheet(
+  const english = companionFixtureHtml(
     {picked: true, henchman: {...state, reviveAnywhere: true, bannerStyle: 0}},
     {canAct: true, pending: true},
   );
@@ -244,9 +270,9 @@ it('localizes resurrection, experience and banner restrictions according to the 
   expect(english).toContain('Stack experience');
   expect(english).toContain('Dismissing the henchman loses its banner');
   expect(english).toContain('You can resurrect your henchman here');
-  expect(english).toMatch(/data-henchman-action="6" disabled>Give held banner/);
+  expect(english).toMatch(/<button(?=[^>]*data-henchman-action="6")(?=[^>]* disabled="")[^>]*>Give held banner/);
 
-  const cannotResurrect = renderHenchmanSheet({henchman: {...state, canResurrect: false}}, {canAct: true});
+  const cannotResurrect = companionFixtureHtml({henchman: {...state, canResurrect: false}}, {canAct: true});
 
-  expect(cannotResurrect).toMatch(/data-henchman-action="2" disabled>Resurrect/);
+  expect(cannotResurrect).toMatch(/<button(?=[^>]*data-henchman-action="2")(?=[^>]* disabled="")[^>]*>Resurrect/);
 });

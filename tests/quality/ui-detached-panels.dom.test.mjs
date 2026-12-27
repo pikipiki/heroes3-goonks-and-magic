@@ -1,9 +1,9 @@
+import { mountPreparedFixture } from './native-material-fixtures.mts'
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
   createUIElement,
   detachUIPanel,
-  renderMarkup,
   useScreenComponents,
 } from '../../web/ui/material-components.mjs'
 
@@ -22,7 +22,7 @@ function mountPanel() {
 
   save.textContent = 'Save'
   save.addEventListener('click', onSave)
-  renderMarkup(dialog, '<h2>Choose a castle</h2><button>Close</button>')
+  mountPreparedFixture(dialog, '<h2>Choose a castle</h2><button>Close</button>')
   panel.append(save, dialog)
   useScreenComponents(dialog)
 

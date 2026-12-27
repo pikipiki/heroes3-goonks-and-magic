@@ -1,15 +1,27 @@
-import { expect, test } from 'vitest'
+import { afterAll, expect, test, vi } from 'vitest'
 import { battleCapabilities } from '../../web/battle-phase.mjs'
 import { wordingFor } from '../../web/scene-action.mjs'
-import { sceneActionsMarkup } from '../../web/scene-actions.mjs'
+import { sceneActionNodes } from '../../web/scene-actions.mjs'
+
+vi.hoisted(() => {
+  class NavigationFixtureImage {
+    decode() {
+      return Promise.resolve()
+    }
+  }
+
+  vi.stubGlobal('Image', NavigationFixtureImage)
+})
+
+afterAll(() => {
+  vi.unstubAllGlobals()
+})
 
 const point = { x: 100, y: 100 }
 const manual = { canAct: true, manualControl: true, round: 1 }
 
 function buttonsOf(state, options = {}, language = 'en') {
-  const host = document.createElement('div')
-
-  host.innerHTML = sceneActionsMarkup(
+  const buttons = sceneActionNodes(
     {
       state,
       capabilities: battleCapabilities(state),
@@ -25,7 +37,7 @@ function buttonsOf(state, options = {}, language = 'en') {
     language,
   )
 
-  return [...host.children].map((button) =>
+  return buttons.map((button) =>
     [
       button.dataset.ui,
       button.textContent.trim(),
@@ -62,6 +74,15 @@ test('offers the map orders that the hero can follow', () => {
   ])
 })
 
+test('keeps the confirmation, return and zoom controls for a generic screen', () => {
+  expect(buttonsOf({ mode: 'custom-dialog' })).toEqual([
+    'accept|✓ Confirm|on',
+    'back|↩ Back|on',
+    'zoom-in|＋ Zoom|on',
+    'zoom-out|− Zoom|on',
+  ])
+})
+
 test('shows the heroes before the map orders', () => {
   const host = document.createElement('div')
   const heroes = [{ id: 1, name: 'Orrin', movement: 100, movementLimit: 1500 }]
@@ -71,15 +92,15 @@ test('shows the heroes before the map orders', () => {
     onlineLobby: { active: false, classic: false },
   }
 
-  host.innerHTML = sceneActionsMarkup(view, 'en')
+  host.append(...sceneActionNodes(view, 'en'))
 
   expect(host.firstElementChild.textContent).toContain('Orrin')
   expect(
-    sceneActionsMarkup(
+    sceneActionNodes(
       { ...view, state: { ...view.state, dialogKind: 'blacksmith' } },
       'en',
     ),
-  ).toBe('')
+  ).toEqual([])
 })
 
 test('lists the town places and the workshop of the town', () => {

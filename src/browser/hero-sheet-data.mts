@@ -1,5 +1,5 @@
 import type { ArtifactSet } from './advanced-classes-details.mjs'
-import type { Henchman } from './henchman-sheet.mjs'
+import type { Henchman } from './henchman-sheet.types.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { required } from './required-value.mjs'
 import type { EquipmentData } from './troop-equipment-page.mjs'

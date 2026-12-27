@@ -1,9 +1,9 @@
+import { mountPreparedFixture } from './native-material-fixtures.mts'
 import { afterEach, expect, it } from 'vitest'
 import { screen, waitFor } from 'storybook/test'
 import {
   createPanelMount,
   installScreenComponents,
-  renderMarkup,
 } from '../../web/ui/material-components.mjs'
 import { useModalBoundary } from '../../web/ui/modal-boundary.mjs'
 
@@ -23,7 +23,7 @@ function mountedPanel() {
   const mount = createPanelMount(panel, container)
 
   container.append(following)
-  renderMarkup(panel, '<button type="button">Confirm</button>')
+  mountPreparedFixture(panel, '<button type="button">Confirm</button>')
 
   return { container, following, mount, panel }
 }

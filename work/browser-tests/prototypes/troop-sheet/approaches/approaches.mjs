@@ -1,6 +1,6 @@
 import {
   buttonMarkup,
-  renderMarkup,
+  renderPreparedNodes,
   useRadarChart,
 } from '/web/ui/material-components.mjs'
 import { localeSession } from '/web/locale-state.mjs'
@@ -37,6 +37,16 @@ let selectedRank = currentRank
 let chapter = 'profile'
 let storyOpen = false
 let disposeRadar
+
+function mountPrototypeFixture(host, markup, options) {
+  const range = host.ownerDocument.createRange()
+  range.selectNodeContents(host)
+  renderPreparedNodes(
+    host,
+    range.createContextualFragment(markup).childNodes,
+    options,
+  )
+}
 
 function bonusAt(rank, key) {
   return milestones.reduce(
@@ -143,10 +153,10 @@ function renderInner() {
   const comparePanel = root.querySelector('[data-compare-panel]')
   if (codexPanel) {
     codexPanel.setAttribute('aria-labelledby', `lab-chapter-${chapter}`)
-    renderMarkup(codexPanel, chapterMarkup(chapter, selectedRank))
+    mountPrototypeFixture(codexPanel, chapterMarkup(chapter, selectedRank))
   }
   if (comparePanel)
-    renderMarkup(comparePanel, compareMarkup(selectedRank, storyOpen))
+    mountPrototypeFixture(comparePanel, compareMarkup(selectedRank, storyOpen))
   const workspace = root.querySelector('[data-workspace]')
   for (const pane of [workspace, codexPanel, comparePanel]) {
     if (pane) pane.scrollTop = 0
@@ -158,7 +168,7 @@ function renderSheet() {
   releaseRadar()
   const panel = root.querySelector('#lab-sheet')
   panel.setAttribute('aria-labelledby', `lab-variant-${variant}`)
-  renderMarkup(panel, shellMarkup(variant, selectedRank, chapter))
+  mountPrototypeFixture(panel, shellMarkup(variant, selectedRank, chapter))
   const disclosure = root.querySelector('[data-portrait-ranks]')
   disclosure?.addEventListener('toggle', () => {
     if (disclosure.open) showRadar()
@@ -168,7 +178,7 @@ function renderSheet() {
 
 function closeSheet() {
   releaseRadar()
-  renderMarkup(
+  mountPrototypeFixture(
     root.querySelector('#lab-sheet'),
     `<div class="troop-approach__closed">${buttonMarkup({
       label: copy.open,
@@ -222,7 +232,7 @@ root.addEventListener('click', (event) => {
   }
 })
 
-renderMarkup(
+mountPrototypeFixture(
   root,
   `
   ${tabsMarkup(approaches, variant, 'variant', 'lab-sheet', text('Comparer les trois approches', 'Compare the three approaches'))}

@@ -1,7 +1,7 @@
 import { damageText, isSelectedUnit } from './battle-shown-unit.mjs'
 import { siegePickerTargets } from './battle-siege.mjs'
-import { escapeUI } from './ui/primitives.mjs'
-import { splitButtonMarkup } from './ui/split-button.mjs'
+import { sceneActionNode } from './scene-action.mjs'
+import { splitButtonNode } from './ui/split-button.mjs'
 const isWall = (target) => 'siege' in target
 const holds = (units, target) => units.some((unit) => unit === target)
 function targetBadge(target, guidance, french) {
@@ -45,25 +45,60 @@ function actionLabel(target, casting, french) {
   if (target.enemy) return french ? 'Attaquer' : 'Attack'
   return french ? 'Cibler' : 'Target'
 }
-function statsMarkup(target) {
-  if (isWall(target) || target.attack === undefined) return ''
+const TARGET_PORTRAIT_EDGE = 90
+function statsNode(target) {
+  if (isWall(target) || target.attack === undefined) {
+    return null
+  }
   const damage = damageText(target, '–')
-  return `<small class="target-split-stats">⚔️ ${target.attack} 🛡️ ${target.defense} 💥 ${damage} 💨 ${target.speed}</small>`
+  const stats = document.createElement('small')
+  stats.className = 'target-split-stats'
+  stats.textContent = `⚔️ ${target.attack} 🛡️ ${target.defense} 💥 ${damage} 💨 ${target.speed}`
+  return stats
 }
-function badgeMarkup(badge) {
-  if (!badge) return ''
-  const tone = badge.tone ? ` class="${badge.tone}"` : ''
-  return `<small${tone}>${badge.text}</small>`
+function targetPicture(target) {
+  if (isWall(target)) {
+    const icon = document.createElement('span')
+    icon.className = 'siege-target-icon'
+    icon.setAttribute('aria-hidden', 'true')
+    icon.textContent = '◎'
+    return icon
+  }
+  const picture = document.createElement('canvas')
+  picture.className = 'target-split-art'
+  picture.width = TARGET_PORTRAIT_EDGE
+  picture.height = TARGET_PORTRAIT_EDGE
+  picture.dataset['unitPreview'] = `${target.x},${target.y}`
+  picture.setAttribute('aria-hidden', 'true')
+  return picture
 }
-function confirmMarkup({ targets, picked, guidance, casting, french }) {
-  if (!picked) return `<span>${french ? 'Aucune cible' : 'No target'}</span>`
-  const wall = isWall(picked)
-  const picture = wall
-    ? '<span class="siege-target-icon" aria-hidden="true">◎</span>'
-    : `<canvas class="target-split-art" width="90" height="90" data-unit-preview="${picked.x},${picked.y}" aria-hidden="true"></canvas>`
-  const name = `${targets.indexOf(picked) + 1}. ${escapeUI(picked.name)} ${wall ? '' : `× ${picked.count}`}`
-  const badge = badgeMarkup(targetBadge(picked, guidance, french))
-  return `${picture}<span class="target-split-copy"><strong>${actionLabel(picked, casting, french)} · ${name}</strong>${statsMarkup(picked)}${badge}</span>`
+function confirmNodes({ targets, picked, guidance, casting, french }) {
+  const label = document.createElement('span')
+  if (!picked) {
+    label.textContent = french ? 'Aucune cible' : 'No target'
+    return [label]
+  }
+  const picture = targetPicture(picked)
+  label.className = 'target-split-copy'
+  const title = document.createElement('strong')
+  const amount = isWall(picked) ? '' : `× ${picked.count}`
+  const name = `${targets.indexOf(picked) + 1}. ${picked.name ?? ''} ${amount}`
+  title.textContent = `${actionLabel(picked, casting, french)} · ${name}`
+  label.append(title)
+  const stats = statsNode(picked)
+  if (stats) {
+    label.append(stats)
+  }
+  const badge = targetBadge(picked, guidance, french)
+  if (badge) {
+    const indicator = document.createElement('small')
+    if (badge.tone) {
+      indicator.className = badge.tone
+    }
+    indicator.textContent = badge.text
+    label.append(indicator)
+  }
+  return [picture, label]
 }
 function targetOptions({ targets, picked, guidance, french }) {
   const wall = french ? 'Rempart' : 'Wall'
@@ -78,21 +113,23 @@ function targetOptions({ targets, picked, guidance, french }) {
     }
   })
 }
-export function targetPickerMarkup(options) {
-  const { picked, guidance, french, button } = options
-  const tabs = [
-    button('Enemies', 'battle-enemies'),
-    button('Allies', 'battle-allies'),
-    button('Back', 'target-picker-back'),
-  ].join('')
-  const choice = splitButtonMarkup({
+export function targetPickerNodes(options) {
+  const { picked, guidance, french } = options
+  const header = document.createElement('div')
+  header.className = 'target-picker-head'
+  header.append(
+    sceneActionNode({ label: 'Enemies', action: 'battle-enemies' }),
+    sceneActionNode({ label: 'Allies', action: 'battle-allies' }),
+    sceneActionNode({ label: 'Back', action: 'target-picker-back' }),
+  )
+  const choice = splitButtonNode({
     className: 'target-picker-split',
-    confirmHtml: confirmMarkup(options),
-    confirmAttributes: 'data-ui="target-picker-confirm"',
-    selectAttributes: 'data-target-select',
+    confirmChildren: confirmNodes(options),
+    confirmAttributes: { 'data-ui': 'target-picker-confirm' },
+    selectMarker: 'data-target-select',
     menuLabel: french ? 'Choisir la cible' : 'Choose target',
     options: targetOptions(options),
     disabled: !picked || holds(guidance.invalidSpellTargets, picked),
   })
-  return `<div class="target-picker-head">${tabs}</div>${choice}`
+  return [header, choice]
 }

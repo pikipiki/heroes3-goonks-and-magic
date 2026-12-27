@@ -316,7 +316,6 @@ export * from './pages/HostedPresentations/mountHostedPresentations'
 export * from './pages/loading-presentation.mjs'
 
 export * from './pages/ExchangePresentation/mountExchangeSummary'
-export { showHeroSheetVitals } from './pages/HeroSheet/mountHeroSheetVitals'
 
 export {
   showBattleLastSpellLabel,
@@ -348,3 +347,5 @@ export {
 } from './pages/CommanderSummary/mountCommanderSummary'
 
 export { showTroopEquipmentOffer } from './pages/TroopEquipmentInventory/mountTroopEquipmentOffer'
+
+export * from './pages/HeroSheet/hero-sheet-presentation.mjs'

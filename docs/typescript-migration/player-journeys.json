@@ -1932,6 +1932,7 @@
         "web/hero-equipment-view.mjs",
         "web/hero-sheet-data.mjs",
         "web/hero-sheet-markup.mjs",
+        "web/hero-sheet-header-source.mjs",
         "web/hero-skills-markup.mjs",
         "web/hero-artifact-markup.mjs",
         "web/hero-army-actions.mjs",
@@ -2005,6 +2006,7 @@
         "web/army-transfer.mjs",
         "web/troop-actions.mjs",
         "web/hero-army-dock-state.mjs",
+        "web/hero-army-slot-source.mjs",
         "web/hero-equipment.mjs"
       ],
       "success": {
@@ -2077,6 +2079,8 @@
         "web/exchange-orders.mjs",
         "web/exchange-receipts.mjs",
         "web/exchange-sheet-markup.mjs",
+        "web/exchange-control-nodes.mjs",
+        "web/exchange-side-source.mjs",
         "web/exchange-slot-markup.mjs",
         "web/exchange-state.mjs",
         "web/exchange-summary-view.mjs",

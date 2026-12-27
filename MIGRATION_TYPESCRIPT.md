@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les PR 174, 214 à 217 et 219 éliminent les écritures de HTML en texte dans les sources applicatives suivies. La préparation passe 941 essais et couvre intégralement 32 modules. Les 64 comparaisons locales sont identiques. Reprendre ce lot sur la publication Écrans en ligne et Échange, puis exécuter le précontrôle et la qualification complète avant Pages et Safari iPhone.
+
 P06. Préparation du groupe critique 176, 177 et 210 à 213. Les salons, les invitations, les parties enregistrées et l’échange passent 518 essais et 25 modules à 100 %. Les 32 comparaisons mobiles passent et les neuf stories ciblées passent dans Chromium et WebKit. Recomposer après la publication des présentations et du garde du disque.
 
 P06. Préparation du groupe non critique 173, 178, 204 à 209 et 218. Les présentations du commandant, du recrutement, de la construction, des créatures et des offres d’équipement passent 728 essais et 35 modules à 100 %. La comparaison ciblée des 72 écrans passe après la correction du libellé de construction. Le garde du disque passe 18 essais et dispose d’une preuve GitHub à 100 %. Recomposer sur le commit publié de l’ossature mobile et du combat, puis lancer le précontrôle propre au groupe.

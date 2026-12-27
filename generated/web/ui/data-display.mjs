@@ -23,6 +23,12 @@ export function statGridMarkup(
 export function ratingMarkup({ value, max = 5, label = '' }) {
   return `<span data-ui-rating data-value="${escapeUI(value)}" data-max="${escapeUI(max)}" aria-label="${escapeUI(label || `${value}/${max}`)}"></span>`
 }
+export function createChipSource(label) {
+  const chip = document.createElement('span')
+  chip.setAttribute('data-ui-chip', '')
+  chip.textContent = label
+  return chip
+}
 export function chipMarkup({ label, tone = '' }) {
   return `<span data-ui-chip${tone ? ` data-ui-tone="${escapeUI(tone)}"` : ''}>${escapeUI(label)}</span>`
 }
@@ -104,6 +110,35 @@ export function creatureStatDisplayRows(unit, fields) {
     return { key: statKey, name, short, value: text }
   })
   return display
+}
+function creatureStatSource([, name, short, value]) {
+  const cell = document.createElement('div')
+  const label = document.createElement('dt')
+  const amount = document.createElement('dd')
+  amount.textContent = String(value)
+  if (short) {
+    const full = document.createElement('span')
+    full.className = 'ui-stat-full'
+    full.textContent = name
+    const abbreviation = document.createElement('abbr')
+    abbreviation.className = 'ui-stat-short'
+    abbreviation.title = name
+    abbreviation.textContent = short
+    label.append(full, abbreviation)
+  } else {
+    label.textContent = name
+  }
+  cell.append(label, amount)
+  return cell
+}
+export function compactCreatureStatsSource(unit) {
+  const list = document.createElement('dl')
+  list.className = 'creature-stats '
+  list.setAttribute('data-ui-creature-stats', '')
+  list.dataset['compact'] = 'true'
+  const rows = creatureStatRows(unit)
+  list.append(...rows.map(creatureStatSource))
+  return list
 }
 export function creatureStatsMarkup(
   unit,

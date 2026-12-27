@@ -1,8 +1,8 @@
 import { battleActions, tacticActions } from './battle-scene-actions.mjs'
-import { heroMovementSummary } from './hero-movement.mjs'
+import { heroMovementNode } from './hero-movement.mjs'
 import { canCloseTavern } from './native-dialog.mjs'
 import { onlineActions } from './online-scene-actions.mjs'
-import { backAction, sceneActionMarkup, zoomActions } from './scene-action.mjs'
+import { backAction, sceneActionNode, zoomActions } from './scene-action.mjs'
 import { townActionIcon } from './town-action-icons.mjs'
 import { townActions, townExitActions } from './town-scene-actions.mjs'
 const troopsPicture = './web/h3-theme/troops.svg'
@@ -162,11 +162,11 @@ function sceneActions(view) {
     ...extra,
   ]
 }
-export function sceneActionsMarkup(view, language) {
-  const buttons = sceneActions(view).map(sceneActionMarkup).join('')
-  const roster =
-    view.state.mode === 'map' && buttons
-      ? heroMovementSummary(view.state, language)
-      : ''
-  return roster + buttons
+export function sceneActionNodes(view, language) {
+  const buttons = sceneActions(view).map(sceneActionNode)
+  if (view.state.mode !== 'map' || !buttons.length) {
+    return buttons
+  }
+  const roster = heroMovementNode(view.state, language)
+  return roster ? [roster, ...buttons] : buttons
 }

@@ -1,9 +1,10 @@
+import { mountBrowserFixture } from './native-material-fixtures.mts'
 import { screen, within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
 import { createHomeScreen } from '../../generated/web/home-screen.mjs'
 import { setLanguage } from '../../generated/web/i18n.mjs'
-import { disposeMaterialRoot, renderMarkup } from '../../web/ui/mui-runtime.mjs'
+import { disposeMaterialRoot } from '../../web/ui/mui-runtime.mjs'
 import { setupUser } from './mobile-user-fixtures.mjs'
 import type { HomeScreen } from '../../src/browser/home-screen.types.mjs'
 
@@ -51,7 +52,7 @@ it('mounts once and gives the menu back to the other screens', async () => {
   expect(send).toHaveBeenCalledExactlyOnceWith(orderCodes.openNewGame, 0)
 
   menu.dataset['kind'] = 'lobby'
-  renderMarkup(menu, '<button data-ui="start">Lancer</button>')
+  mountBrowserFixture(menu, '<button data-ui="start">Lancer</button>')
 
   expect(view.getAllByRole('button')).toHaveLength(1)
 
@@ -65,7 +66,7 @@ it('mounts once and gives the menu back to the other screens', async () => {
 it('removes the header that another screen moved out of its place', () => {
   const home = openHome()
 
-  renderMarkup(
+  mountBrowserFixture(
     menu,
     '<div class="lobby-scroll"><header><h1>Ton aventure</h1></header></div>',
   )

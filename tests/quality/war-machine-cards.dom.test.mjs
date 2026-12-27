@@ -2,7 +2,7 @@ import { within } from 'storybook/test'
 import { expect, it } from 'vitest'
 
 import { localeSession } from '../../web/locale-state.mjs'
-import { warMachinesMarkup } from '../../web/war-machine-stats.mjs'
+import { warMachineSources } from '../../web/war-machine-stats.mjs'
 
 const machine = (panel, name) =>
   within(panel).getByRole('heading', { name }).closest('.war-machine-card')
@@ -16,23 +16,25 @@ const button = (panel, name) => within(panel).getByRole('button', { name })
 it('matches machine art to equipped slots and keeps the service action accessible', () => {
   const panel = document.createElement('div')
 
-  panel.innerHTML = warMachinesMarkup(
-    [
-      { name: 'Ballista', artifact: 4, active: true },
-      { name: 'Ammo Cart', artifact: 5, active: true },
-      { name: 'First Aid Tent', artifact: 6, active: true },
-      { name: 'Catapult', artifact: 3, active: false, fieldOnly: true },
-    ],
-    {
-      canChange: true,
-      equipped: [
-        { name: 'Ballista', slot: 13, icon: 31 },
-        { name: 'Ammo Cart', slot: 14 },
-        { name: 'First Aid Tent', slot: 12, icon: 33 },
-        { name: 'Catapult', slot: 16, icon: 34 },
-        { name: 'Ring', slot: 17, icon: 35 },
+  panel.append(
+    ...warMachineSources(
+      [
+        { name: 'Ballista', artifact: 4, active: true },
+        { name: 'Ammo Cart', artifact: 5, active: true },
+        { name: 'First Aid Tent', artifact: 6, active: true },
+        { name: 'Catapult', artifact: 3, active: false, fieldOnly: true },
       ],
-    },
+      {
+        canChange: true,
+        equipped: [
+          { name: 'Ballista', slot: 13, icon: 31 },
+          { name: 'Ammo Cart', slot: 14 },
+          { name: 'First Aid Tent', slot: 12, icon: 33 },
+          { name: 'Catapult', slot: 16, icon: 34 },
+          { name: 'Ring', slot: 17, icon: 35 },
+        ],
+      },
+    ),
   )
 
   const pictures = ['Ballista', 'Ammo Cart', 'First Aid Tent', 'Catapult'].map(
@@ -57,9 +59,9 @@ it('matches machine art to equipped slots and keeps the service action accessibl
 it('keeps service controls read-only when equipped slot data is absent', () => {
   const card = document.createElement('div')
 
-  card.innerHTML = warMachinesMarkup([
-    { name: 'Ballista', artifact: 4, active: true },
-  ])
+  card.append(
+    ...warMachineSources([{ name: 'Ballista', artifact: 4, active: true }]),
+  )
 
   expect(artwork(card, 'Ballista').tagName).not.toBe('CANVAS')
   expect(button(card, /Ballista/u).disabled).toBe(true)
@@ -72,7 +74,7 @@ it('offers a separate destruction action for a capturable machine', () => {
     { name: 'Catapult', artifact: 3, active: true },
   ]
 
-  card.innerHTML = warMachinesMarkup(machines, { canChange: true })
+  card.replaceChildren(...warMachineSources(machines, { canChange: true }))
 
   expect(button(card, 'Destroy war machine').disabled).toBe(false)
 
@@ -81,7 +83,7 @@ it('offers a separate destruction action for a capturable machine', () => {
   localeSession.language = 'fr'
 
   try {
-    card.innerHTML = warMachinesMarkup(machines)
+    card.replaceChildren(...warMachineSources(machines))
   } finally {
     localeSession.language = originalLanguage
   }

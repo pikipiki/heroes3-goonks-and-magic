@@ -1,7 +1,8 @@
+import { MATERIAL_FIXTURE_NODES } from './material-fixture-source.mts'
 import assert from 'node:assert/strict'
 import { forEachBrowser, openEngineBridge } from './engine-bridge-fixture.mjs'
 
-const sheet = `<style>#mobile-app{display:block;position:fixed;inset:0;container:goonk-viewport/size}.mobile-sheet{position:absolute;inset:0}</style><section id="mobile-app" data-mode="town"></section><script type="module">import{renderMarkup,useScreenComponents}from"/web/ui/material-components.mjs";const app=document.querySelector("#mobile-app");renderMarkup(app,'<section class="mobile-sheet"><header class="sheet-head"><button data-leading aria-label="Menu">☰</button><button data-ui="sheet-back">Back</button><h2>Window title</h2><button data-ui="close-sheet" aria-label="Close">✕</button></header><div class="sheet-body">Content</div></section>');useScreenComponents(app.querySelector(".mobile-sheet"));</script>`
+const sheet = `<style>#mobile-app{display:block;position:fixed;inset:0;container:goonk-viewport/size}.mobile-sheet{position:absolute;inset:0}</style><section id="mobile-app" data-mode="town"></section><script type="module">import{renderPreparedNodes,useScreenComponents}from"/web/ui/material-components.mjs";${MATERIAL_FIXTURE_NODES};const mountFixture=(host,fixture,options)=>renderPreparedNodes(host,materialFixtureNodes(host,fixture),options);const app=document.querySelector("#mobile-app");mountFixture(app,'<section class="mobile-sheet"><header class="sheet-head"><button data-leading aria-label="Menu">☰</button><button data-ui="sheet-back">Back</button><h2>Window title</h2><button data-ui="close-sheet" aria-label="Close">✕</button></header><div class="sheet-body">Content</div></section>');useScreenComponents(app.querySelector(".mobile-sheet"));</script>`
 
 async function checkHeader(page, size) {
   const button = (name) => page.getByRole('button', { name, exact: true })

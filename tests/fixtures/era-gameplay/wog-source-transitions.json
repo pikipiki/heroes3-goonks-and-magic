@@ -301,8 +301,9 @@
     ]
   },
   "web/mobile.mjs": {
-    "current": "ca72db639ead7ee85dcaea60a23de1c605f7bc4bf47094a912799a848677b35d",
+    "current": "656f17deb8befe85de789d7eaad15f5fb42f75a6d2aec9c518e9d7d2bcf6a464",
     "previous": [
+      "ca72db639ead7ee85dcaea60a23de1c605f7bc4bf47094a912799a848677b35d",
       "edd72beaca991acd06950108078fe2e56383c528aaf7551b82fe23199325f1a5",
       "e03a3fd21ca7a5cc245b3250630d4581c57976fec006010a12f5d7584f06d6c7",
       "b0c07b75bf72868e80913a9d01caf37af1d84e81c9fd45cbc14da42d0fe76444",
@@ -1013,8 +1014,9 @@
     ]
   },
   "src/ui/runtime.mjs": {
-    "current": "52fbd66faa6a8d1fd183ad4d222e5aa6bdf743d88bdd6b5d6d0e55b1b845602b",
+    "current": "5e33c5303193ab1ec62c34667574b379c2bd2478be31a0314dbdbb9acea64d83",
     "previous": [
+      "52fbd66faa6a8d1fd183ad4d222e5aa6bdf743d88bdd6b5d6d0e55b1b845602b",
       "94f357170cee67ebe12063fe21f1c550d8e4e7ef7f29007823d041659473c2f3",
       "e8f9f7a5293c1dd57f5924e64d9e9502b6e20ff795d8a9820cd882f3f5379d43",
       "a35527ec97e21e84844b49b05af134e741c5e01a7a9a682a1a53f9487a336d46",
@@ -1040,8 +1042,9 @@
     ]
   },
   "web/ui/material-components.mjs": {
-    "current": "b8c4a51cb4088034d9ce2db5945f59235315a7b10cd59dd3efec7ca63cf00750",
+    "current": "917d56a315181440f79eb9c84fcfffef18558dc9a0ef46a92b38f88b6637fbe8",
     "previous": [
+      "b8c4a51cb4088034d9ce2db5945f59235315a7b10cd59dd3efec7ca63cf00750",
       "c36c5b6c264e782761c7b1849403306647e894eeb928539997e505f94fba10cd",
       "6ea80563334c0fb725e10ddb3d906f5f957fb0bbd4e6e23ffbb60e36d4807628",
       "70d4201a09b31be90f264808288a905f7428096a1bbebc6969d2fffbb1bd7ee3"
@@ -1469,8 +1472,9 @@
     ]
   },
   "work/browser-tests/setup-accordions-e2e.mjs": {
-    "current": "b650adb9f3ad62b7f68a415f32967aef7774df80b0d5e11bf42b7b2a2ef4f8a1",
+    "current": "b7a48d1b566f916b4088ca107d1676707f07677d88aafe9fb0d9a2794ee141db",
     "previous": [
+      "b650adb9f3ad62b7f68a415f32967aef7774df80b0d5e11bf42b7b2a2ef4f8a1",
       "adeb863b0cd771ab16045a3d60c020e0dbc35503ae21003299f318921ee2896a"
     ]
   },
@@ -1717,8 +1721,9 @@
     ]
   },
   "src/ui/components.mjs": {
-    "current": "a4cc2e43465e6b29d13553a02f8d362e999da1296bdfcf4310436b0ca0f52498",
+    "current": "d7bfed8e9cbe4bcbde3d55a4d07463334974dca25431dbf83d9063a1f71de27a",
     "previous": [
+      "a4cc2e43465e6b29d13553a02f8d362e999da1296bdfcf4310436b0ca0f52498",
       "8dbe45befbd25f5705649097182a2b61a537db8a85031f9ddaf8295fe8d658cf",
       "03c0e83e005982bd853bedf1e55a58b8de5c47104c902552e731e421a3a01860",
       "915d684aa40a8e986dea046247746c40b57e19171737209cf6ca4fbb1389464f",

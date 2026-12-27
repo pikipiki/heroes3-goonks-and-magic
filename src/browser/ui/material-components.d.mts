@@ -1,3 +1,9 @@
+export { createChipSource } from './data-display.mjs'
+export {
+  createButtonSource,
+  createTonalButtonSource,
+  renderPreparedNodes,
+} from './render.mjs'
 export { renderMaterialNodes } from './mui-runtime.mjs'
 
 import type { RadarModel } from './radar-runtime.mjs'
@@ -64,11 +70,6 @@ export interface StatComparisonRow {
   }
 }
 
-export declare function renderMarkup(
-  target: Element,
-  markup: string,
-  options?: { readonly stable?: boolean },
-): void
 export declare function restoreMovedActions(root: Element): void
 export declare function detachUIPanel(panel: ChildNode, owner: Node): void
 export declare function createMaterialSelects(root: Element): MaterialSelects

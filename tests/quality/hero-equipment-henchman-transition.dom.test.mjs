@@ -83,3 +83,32 @@ it('blocks a duplicate banner order before the native command returns', async ()
 
   expect(command).toHaveBeenNthCalledWith(2, 112, 5, 6, -1, -1, 5)
 })
+
+it('shows skills with partial engine details after the companion leaves', async () => {
+  const { equipment, panel, tab } = mountEquipment('en')
+  const player = playerControls(panel)
+  const snapshot = stateWithHeldBanner(5, 'Orrin')
+  const current = {
+    ...snapshot,
+    heroWindow: {
+      ...snapshot.heroWindow,
+      picked: undefined,
+      henchman: undefined,
+      specialty: {
+        name: 'Ballista',
+        sourceProgression: { attackDefense: 5, damage: 10, healthPercent: 20 },
+      },
+      luck: { value: '+1' },
+      skills: [{ description: 'Unidentified secondary skill' }],
+    },
+  }
+
+  equipment.update(snapshot)
+  tab('henchman')
+  equipment.update(current)
+  await player.press('Skills')
+
+  expect(panel.textContent).toContain('Unidentified secondary skill')
+  expect(panel.textContent).toContain('Luck')
+  expect(player.findButton('Give held banner')).toBeNull()
+})

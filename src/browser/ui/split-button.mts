@@ -1,38 +1,56 @@
-import { escapeUI } from './primitives.mjs'
+import { createButtonSource } from './render.mjs'
 
-export interface SplitButtonOption {
-  readonly value?: unknown
-  readonly label?: unknown
-  readonly selected?: unknown
-  readonly disabled?: unknown
+import type {
+  SplitButtonOption,
+  SplitButtonOptions,
+} from './split-button.types.mjs'
+
+function splitOption(option: SplitButtonOption): HTMLOptionElement {
+  const choice = document.createElement('option')
+  choice.value = String(option.value ?? '')
+  choice.textContent = String(option.label ?? '')
+  choice.defaultSelected = Boolean(option.selected)
+  choice.disabled = Boolean(option.disabled)
+
+  return choice
 }
 
-export interface SplitButtonOptions {
-  readonly className?: string
-  readonly confirmHtml?: string
-  readonly confirmAttributes?: string
-  readonly selectAttributes?: string
-  readonly menuLabel?: string
-  readonly options?: readonly SplitButtonOption[]
-  readonly disabled?: boolean
+function applyAttributes(
+  element: Element,
+  attributes: Readonly<Record<string, string>>,
+): void {
+  for (const [name, value] of Object.entries(attributes)) {
+    element.setAttribute(name, value)
+  }
 }
 
-export function splitButtonMarkup({
+export function splitButtonNode({
   className = '',
-  confirmHtml = '',
-  confirmAttributes = '',
-  selectAttributes = '',
+  confirmChildren = [],
+  confirmAttributes = {},
+  selectMarker,
   menuLabel = 'Choose option',
   options = [],
   disabled = false,
-}: SplitButtonOptions = {}): string {
-  const classes = ['ui-split-button', className].filter(Boolean).join(' ')
-  const optionMarkup = options
-    .map(
-      (option) =>
-        `<option value="${escapeUI(option.value ?? '')}" ${option.selected ? 'selected' : ''} ${option.disabled ? 'disabled' : ''}>${escapeUI(option.label ?? '')}</option>`,
-    )
-    .join('')
+}: SplitButtonOptions = {}): HTMLDivElement {
+  const group = document.createElement('div')
+  group.className = className
+    ? `ui-split-button ${className}`
+    : 'ui-split-button'
+  group.setAttribute('data-ui-split-button', '')
+  group.dataset['menuLabel'] = menuLabel
+  const confirm = createButtonSource(disabled)
+  confirm.type = 'button'
+  confirm.className = 'primary'
+  applyAttributes(confirm, confirmAttributes)
+  confirm.append(...confirmChildren)
+  const select = document.createElement('select')
+  if (selectMarker !== undefined) {
+    select.setAttribute(selectMarker, '')
+  }
 
-  return `<div class="${escapeUI(classes)}" data-ui-split-button data-menu-label="${escapeUI(menuLabel)}"><button type="button" class="primary" ${confirmAttributes} ${disabled ? 'disabled' : ''}>${confirmHtml}</button><select ${selectAttributes}>${optionMarkup}</select></div>`
+  select.append(...options.map(splitOption))
+  group.append(confirm, select)
+
+  return group
 }

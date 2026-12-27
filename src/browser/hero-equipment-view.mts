@@ -1,3 +1,4 @@
+import { artifactBonusView } from './advanced-classes-details.mjs'
 import { heroIconAtlas } from './engine/engine-pictures.mjs'
 import { paintCreaturePortraits } from './creature-portraits.mjs'
 import { paintArtifactIcons } from './artifact-icons.mjs'
@@ -5,13 +6,21 @@ import { createArmyView, focusPart, partOf } from './hero-army-view.mjs'
 import {
   heroArmyOf,
   heroOf,
+  isFrench,
   listedArtifacts,
   selectedTroop,
 } from './hero-sheet-data.mjs'
-import { heroSheetMarkup, heroVitalsView } from './hero-sheet-markup.mjs'
+import { heroNativeSheetSource } from './hero-sheet-header-source.mjs'
+import { heroCampaignEffectsView } from './hero-skills-markup.mjs'
+import { heroVitalsView } from './hero-sheet-markup.mjs'
 import { required } from './required-value.mjs'
-import { renderMarkup } from './ui/material-components.mjs'
-import { showCommanderDockArt, showHeroSheetVitals } from './ui/mui-runtime.mjs'
+import { renderPreparedNodes } from './ui/material-components.mjs'
+import {
+  showCommanderDockArt,
+  showHeroArtifactSetBonuses,
+  showHeroCampaignEffects,
+  showHeroSheetVitals,
+} from './ui/mui-runtime.mjs'
 import { clearRenderedNodes } from './ui/render.mjs'
 
 import type { ArmyView } from './hero-army-view.mjs'
@@ -188,6 +197,38 @@ function settleHenchman(session: HeroSession) {
     session.henchmanPending = null
 }
 
+function showArtifactBonuses(grid: HTMLElement, session: HeroSession): void {
+  const bonuses = grid.querySelectorAll('[data-artifact-set-bonuses]')
+  heroOf(session).artifactSets?.forEach((artifactSet, index) => {
+    const host = required(bonuses[index], 'artifact set bonuses')
+    showHeroArtifactSetBonuses(host, artifactBonusView(artifactSet, isFrench()))
+  })
+}
+
+function showHeroInventory(
+  panel: HTMLElement,
+  session: HeroSession,
+  portrait: HeroPortrait,
+): HTMLElement {
+  const hero = heroOf(session)
+  const campaign =
+    session.tab === 'skills' ? heroCampaignEffectsView(hero) : null
+  const sources = heroNativeSheetSource(session, portrait, campaign !== null)
+  renderPreparedNodes(panel, sources)
+
+  const vitals = partOf(panel, '.hero-vitals')
+  showHeroSheetVitals(vitals, heroVitalsView(hero))
+  showCommanderArt(panel, session)
+
+  const grid = partOf(panel, '.hero-equipment-grid')
+  if (campaign) {
+    const host = partOf(grid, '[data-hero-campaign-effects]')
+    showHeroCampaignEffects(host, campaign)
+  }
+
+  return grid
+}
+
 export function createHeroView(options: ViewOptions) {
   const { mount, panel, portrait, session } = options
   const army = createArmyView(options)
@@ -207,8 +248,8 @@ export function createHeroView(options: ViewOptions) {
     saveScroll()
     const focus = readFocus(panel)
     chooseTab(panel, session)
-    const { tab } = session
-    const sameArmy = tab === 'army' && previous === 'army'
+    const { tab: activeTab } = session
+    const sameArmy = activeTab === 'army' && previous === 'army'
     if (sameArmy && army.drewAnotherHero()) {
       session.armySlot = null
       session.splitActive = false
@@ -223,18 +264,18 @@ export function createHeroView(options: ViewOptions) {
     }
 
     settleHenchman(session)
-    renderMarkup(panel, heroSheetMarkup(session, portrait))
-    const vitals = partOf(panel, '.hero-vitals')
-    showHeroSheetVitals(vitals, heroVitalsView(heroOf(session)))
-    showCommanderArt(panel, session)
-    const grid = partOf(panel, '.hero-equipment-grid')
-    if (tab === 'army') {
+    const grid = showHeroInventory(panel, session, portrait)
+    if (activeTab === 'sets') {
+      showArtifactBonuses(grid, session)
+    }
+
+    if (activeTab === 'army') {
       army.mountPanel(grid)
       army.mountDock(grid, unit)
       paintCreaturePortraits(panel)
     }
 
-    grid.scrollTop = scrollPositions.get(tab) ?? 0
+    grid.scrollTop = scrollPositions.get(activeTab) ?? 0
     partOf(panel, '.hero-bag-tabs').scrollLeft = tabsScroll
     restoreFocus(panel, focus)
   }
@@ -246,8 +287,8 @@ export function createHeroView(options: ViewOptions) {
         army.refreshDock(selectedTroop(session, heroArmyOf(session)))
     },
     forgetScroll() {
-      for (const tab of ['worn', 'backpack', 'skills', 'army'])
-        scrollPositions.set(tab, 0)
+      for (const inventoryTab of ['worn', 'backpack', 'skills', 'army'])
+        scrollPositions.set(inventoryTab, 0)
     },
     release() {
       session.destination = null

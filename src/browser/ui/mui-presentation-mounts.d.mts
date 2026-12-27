@@ -4,6 +4,8 @@ import type {
   CommanderSummaryName,
 } from '../../pages/CommanderSummary/mountCommanderSummary.types.js'
 import type { TroopEquipmentOfferCopyProps } from '../../components/hero/TroopEquipmentOfferCopy/TroopEquipmentOfferCopy.types.js'
+import type { HeroCampaignEffectsProps } from '../../components/hero/HeroCampaignEffects/HeroCampaignEffects.types.js'
+import type { HeroArtifactSetBonusesProps } from '../../components/hero/HeroArtifactSetBonuses/HeroArtifactSetBonuses.types.js'
 import type {
   OnlineRoomActionView,
   OnlineRoomEntryProps,
@@ -230,6 +232,11 @@ export declare function showExchangeToolbar(
   props: import('../../components/exchange/ExchangeToolbar/ExchangeToolbar.types.js').ExchangeToolbarProps,
 ): void
 
+export declare function showHeroArtifactSetBonuses(
+  host: Element,
+  props: HeroArtifactSetBonusesProps,
+): void
+
 export declare function showHeroSheetVitals(
   host: Element,
   props: import('../../components/hero/HeroSheetVitals/HeroSheetVitals.types.js').HeroSheetVitalsProps,
@@ -248,4 +255,9 @@ export declare function showHostedLibraryEmpty(
 export declare function showHostedLibraryStructure(
   host: Element,
   title: string,
+): void
+
+export declare function showHeroCampaignEffects(
+  host: Element,
+  props: HeroCampaignEffectsProps,
 ): void

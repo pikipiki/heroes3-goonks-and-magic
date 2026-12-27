@@ -1,4 +1,4 @@
-import { expect, it, vi } from 'vitest'
+import { afterAll, expect, it, vi } from 'vitest'
 import { screen } from 'storybook/test'
 import { createBattlePanel } from '../../web/battle-panel.mjs'
 import {
@@ -7,6 +7,21 @@ import {
   unitStats,
   unitSubtitle,
 } from '../../web/battle-shown-unit.mjs'
+
+vi.hoisted(() => {
+  vi.stubGlobal(
+    'Image',
+    class BattleFixtureImage {
+      decode() {
+        return Promise.resolve()
+      }
+    },
+  )
+})
+
+afterAll(() => {
+  vi.unstubAllGlobals()
+})
 
 const guard = { x: 100, y: 100, id: 1, stackId: 7, name: 'Guard' }
 const orc = { ...guard, x: 200, stackId: 8, name: 'Orc', enemy: true }

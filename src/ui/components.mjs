@@ -1,5 +1,4 @@
 // New screens import these real MUI components and share heroesTheme.
-// Existing native-bridge factories use renderMarkup through web/ui/components.
 export {default as Button} from '@mui/material/Button';
 export {default as IconButton} from '@mui/material/IconButton';
 export {default as Select} from './upward-select.mjs';

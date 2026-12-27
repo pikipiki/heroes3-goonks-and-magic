@@ -1,3 +1,4 @@
+import { MATERIAL_FIXTURE_NODES } from './material-fixture-source.mts'
 import assert from 'node:assert/strict'
 import {
   focusedElement,
@@ -7,9 +8,9 @@ import {
 } from './engine-bridge-fixture.mjs'
 
 const markup = `<style>body{margin:0}canvas{position:absolute;top:0;visibility:hidden}#mobile-app{position:relative;width:100vw;height:100vh}.native-pane{position:absolute;inset:16px;margin:0;width:auto;max-width:none;background:#302318;color:white}.native-pane[hidden]{display:none!important}</style><section id="mobile-app"></section><script type="module">
-import{renderMarkup,renderMaterialSelect,createMaterialDialogBoundary,createMaterialElement}from"/web/ui/mui-runtime.mjs";
+import{renderMaterialNodes,renderMaterialSelect,createMaterialDialogBoundary,createMaterialElement}from"/web/ui/mui-runtime.mjs";${MATERIAL_FIXTURE_NODES};const mountFixture=(host,fixture,options)=>renderMaterialNodes(host,materialFixtureNodes(host,fixture),options);
 import{createPopupMenu}from"/web/ui/material-components.mjs";
-renderMarkup(document.querySelector("#mobile-app"),\`<button id="launch">Open settings</button><dialog id="pane" class="native-pane" aria-hidden="true" aria-labelledby="pane-title" open hidden><h2 id="pane-title">Settings</h2><div id="select-host"></div><button id="menu-anchor">More actions</button><div id="menu-host"></div></dialog>\`);
+mountFixture(document.querySelector("#mobile-app"),\`<button id="launch">Open settings</button><dialog id="pane" class="native-pane" aria-hidden="true" aria-labelledby="pane-title" open hidden><h2 id="pane-title">Settings</h2><div id="select-host"></div><button id="menu-anchor">More actions</button><div id="menu-host"></div></dialog>\`);
 const pane=document.querySelector("#pane");
 let selected="a";
 const paint=()=>renderMaterialSelect(document.querySelector("#select-host"),{label:"Army filter",value:selected,options:[{value:"a",label:"All armies"},{value:"b",label:"Commanders"}],onChange:value=>{selected=value;reportEngineCall("change",[value]);paint();}});

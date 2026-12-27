@@ -38,10 +38,9 @@ import {
   useNavigation,
   placeMithrilAction,
   useKingdomChrome,
-  renderMarkup,
   setClickHandler,
 } from './ui/material-components.mjs'
-import { clearRenderedNodes } from './ui/render.mjs'
+import { clearRenderedNodes, renderPreparedNodes } from './ui/render.mjs'
 import {
   readMessage,
   showBattleInspectionSheet,
@@ -50,7 +49,7 @@ import {
 import { createMobileShell } from './mobile-shell.mjs'
 import { createBattlePanel } from './battle-panel.mjs'
 import { isSelectedUnit } from './battle-shown-unit.mjs'
-import { chooseTarget, targetPickerMarkup } from './battle-target-picker.mjs'
+import { chooseTarget, targetPickerNodes } from './battle-target-picker.mjs'
 import { warmTownActionIcons } from './town-action-icons.mjs'
 import {
   canInspectBattle,
@@ -75,8 +74,8 @@ import {
   paintTownPicture,
 } from './scene-overview.mjs'
 import { createBattleResult } from './battle-result.mjs'
-import { sceneActionMarkup, wordingFor } from './scene-action.mjs'
-import { sceneActionsMarkup } from './scene-actions.mjs'
+import { wordingFor } from './scene-action.mjs'
+import { sceneActionNodes } from './scene-actions.mjs'
 import { paintVerticalBattle, resetVerticalBattle } from './battle-vertical.mjs'
 import {
   standardizeBackButtons,
@@ -114,7 +113,6 @@ import { touchGeometry } from './touch-geometry.mjs'
 import { createLobbySetup } from './lobby-setup.mjs'
 import { getLanguage, translate } from './i18n.mjs'
 import {
-  creaturePortrait,
   createCreaturePortraitArtworkNode,
   createCreaturePortraitNode,
   paintCreaturePortrait,
@@ -299,7 +297,7 @@ function mount() {
     stats: unitStats,
     statsMount: unitStatsMount,
   })
-  let navHTML = '',
+  let navNodes = [],
     state = { mode: 'menu' },
     mode = '',
     zoom = 1,
@@ -558,12 +556,8 @@ function mount() {
   })
   const portraitSource = (unit) =>
     hasHDCreaturePortrait(unit) ? undefined : asset(unit?.icon)
-  const portrait = (unit) => {
-    const url = portraitSource(unit)
-    return url
-      ? `<img data-native-portrait="${Number(unit.id)}" src="${escape(url)}" alt="${escape(unit.name)}">`
-      : creaturePortrait(unit)
-  }
+  const portrait = (unit) =>
+    createCreaturePortraitArtworkNode(unit, portraitSource(unit))
   const heroExchange = createHeroExchange({
     root,
     command,
@@ -608,21 +602,20 @@ function mount() {
   function controls() {
     sceneControls.update(state)
     const french = getLanguage() === 'fr'
-    let html
+    let nodes
     if (state.mode === 'battle' && battleTargetPicker) {
       const guidance = battleGuidance(effectiveBattle()),
         choice = chooseTarget(state, guidance, battleTab, selectedPoint)
       if (choice.picked && !isSelectedUnit(choice.picked, selectedPoint))
         previewBattleTarget(choice.picked)
-      html = targetPickerMarkup({
+      nodes = targetPickerNodes({
         ...choice,
         guidance,
         casting: !!state.spellTargeting,
         french,
-        button: (label, action) => sceneActionMarkup({ action, label }),
       })
     } else {
-      html = sceneActionsMarkup(
+      nodes = sceneActionNodes(
         {
           state,
           capabilities: battleCapabilities(effectiveBattle()),
@@ -642,9 +635,12 @@ function mount() {
       rootSize.width > rootSize.height && rootSize.height < 600
         ? 'compact'
         : 'regular'
-    if (navHTML !== html || nav.dataset.uiLayout !== layout) {
-      renderMarkup(nav, html, { stable: true })
-      navHTML = html
+    const sameControls =
+      navNodes.length === nodes.length &&
+      nodes.every((node, index) => node.isEqualNode(navNodes[index]))
+    if (!sameControls || nav.dataset.uiLayout !== layout) {
+      renderPreparedNodes(nav, nodes, { stable: true })
+      navNodes = nodes
       nav.dataset.uiLayout = layout
       if (battleTargetPicker) {
         for (const button of nav.querySelectorAll('.target-picker-head button'))

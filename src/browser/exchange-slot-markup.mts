@@ -1,4 +1,4 @@
-import { adviceTriggerMarkup } from './creature-advice-dialog.mjs'
+import { adviceTriggerSource } from './creature-advice-dialog.mjs'
 import { adviseCreatureExchange } from './creature-exchange-advisor.mjs'
 import {
   heroAt,
@@ -6,32 +6,31 @@ import {
   selectedLimit,
   showsTroops,
 } from './exchange-data.mjs'
-import type {
-  ExchangeChoice,
-  ExchangeHero,
-  ExchangeItem,
-  ExchangeSession,
-} from './exchange-data.mjs'
-import { armySlotMarkup } from './hero-army-markup.mjs'
+import { armySlotSource } from './hero-army-slot-source.mjs'
 import { equipmentSlotNames } from './hero-artifact-markup.mjs'
-import { chipMarkup, escapeUI } from './ui/material-components.mjs'
+import { createButtonSource } from './ui/material-components.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
 
-export interface ExchangeScreen {
-  readonly session: ExchangeSession
-  readonly french: boolean
-  readonly portrait: (unit: ExchangeItem) => string
-}
+import type { MessageKey } from '../i18n/messages.js'
+import type { ExchangeItem } from './exchange-data.mjs'
+import type {
+  DrawnExchange,
+  ExchangeScreen,
+  SlotState,
+} from './exchange-inventory-source.types.mjs'
 
-export interface DrawnExchange extends ExchangeScreen {
-  readonly choice: ExchangeChoice
-}
+export type {
+  DrawnExchange,
+  ExchangeScreen,
+} from './exchange-inventory-source.types.mjs'
 
-interface SlotState {
-  readonly side: number
-  readonly compatible: boolean
-  readonly current: boolean
-  readonly disabled: boolean
-  readonly label: string
+const ARTIFACT_EDGE = 64
+
+export function labelOf(
+  screen: Pick<ExchangeScreen, 'french'>,
+  messageKey: MessageKey,
+): string {
+  return readMessage(messageKey, screen.french ? 'fr' : 'en')
 }
 
 export const translate = (
@@ -45,15 +44,14 @@ export const slotName = (
   { backpack, slot }: ExchangeItem,
 ): string =>
   backpack
-    ? translate(screen, 'Sac à dos', 'Backpack')
-    : equipmentSlotNames[slot] || translate(screen, 'Équipement', 'Equipment')
+    ? labelOf(screen, 'exchange.backpack')
+    : equipmentSlotNames[slot] || labelOf(screen, 'exchange.equipment')
 
 function emptyLabel(screen: ExchangeScreen, item: ExchangeItem) {
-  if (showsTroops(screen.session))
-    return translate(screen, 'Emplacement vide', 'Empty slot')
+  if (showsTroops(screen.session)) return labelOf(screen, 'exchange.emptySlot')
 
   return item.backpack
-    ? translate(screen, 'Déposer dans le sac', 'Place in backpack')
+    ? labelOf(screen, 'exchange.depositBackpack')
     : slotName(screen, item)
 }
 
@@ -81,166 +79,164 @@ function readSlot(
   }
 }
 
-function joinedMarkup(
-  screen: DrawnExchange,
-  slot: ExchangeItem,
-  { compatible, current, side }: SlotState,
-) {
-  const { lastJoiningName, pending } = screen.session
-  const name = escapeUI(lastJoiningName)
-  const joined = lastJoiningName
-    ? translate(
-        screen,
-        `${name} va rejoindre votre armée`,
-        `${name} will join your army`,
-      )
-    : translate(
-        screen,
-        'La troupe va rejoindre votre armée',
-        'Unit will join your army',
-      )
-
-  return `<button type="button" aria-label="${escapeUI(heroAt(screen.session, side).name)}, ${joined}" class="exchange-slot hero-army-slot exchange-joining-card exchange-joining-done${compatible ? ' can-receive can-target' : ''}" data-exchange-slot="${side}:${slot.slot}" aria-pressed="${current}"${pending ? ' disabled' : ''}>
-      <div class="exchange-joining-done-body">
-       <span class="exchange-joining-done-icon" aria-hidden="true">✓</span>
-       <div class="exchange-joining-done-text">
-        <strong>${joined}</strong>
-        <small>${translate(screen, 'Fermez (✕) pour continuer ou réorganisez vos troupes.', 'Close (✕) to continue or rearrange your army.')}</small>
-       </div>
-      </div>
-     </button>`
-}
-
-function troopMarkup(
+function inventorySlot(
   screen: DrawnExchange,
   slot: ExchangeItem,
   state: SlotState,
-) {
+  label: string,
+): HTMLButtonElement {
+  const button = createButtonSource(state.disabled)
+  button.type = 'button'
+  button.className = 'exchange-slot'
+  button.classList.toggle('can-receive', state.compatible)
+  button.dataset['exchangeSlot'] = `${state.side}:${slot.slot}`
+  button.setAttribute('aria-pressed', String(state.current))
+  button.setAttribute(
+    'aria-label',
+    `${heroAt(screen.session, state.side).name ?? ''}, ${label}`,
+  )
+
+  return button
+}
+
+function joinedNode(
+  screen: DrawnExchange,
+  slot: ExchangeItem,
+  state: SlotState,
+): HTMLButtonElement {
+  const { lastJoiningName, pending } = screen.session
+  const label = lastJoiningName
+    ? labelOf(screen, 'exchange.joiningDone').replace(
+        '{name}',
+        () => lastJoiningName,
+      )
+    : labelOf(screen, 'exchange.joiningDoneEmpty')
+  const button = inventorySlot(screen, slot, state, label)
+  button.disabled = Boolean(pending)
+  button.classList.add(
+    'hero-army-slot',
+    'exchange-joining-card',
+    'exchange-joining-done',
+  )
+  button.classList.toggle('can-target', state.compatible)
+  const contents = document.createElement('div')
+  contents.className = 'exchange-joining-done-body'
+  const icon = document.createElement('span')
+  icon.className = 'exchange-joining-done-icon'
+  icon.setAttribute('aria-hidden', 'true')
+  icon.textContent = '✓'
+  const detail = document.createElement('div')
+  detail.className = 'exchange-joining-done-text'
+  const heading = document.createElement('strong')
+  heading.textContent = label
+  const help = document.createElement('small')
+  help.textContent = labelOf(screen, 'exchange.joiningDoneHelp')
+  detail.append(heading, help)
+  contents.append(icon, detail)
+  button.append(contents)
+
+  return button
+}
+
+function troopNode(
+  screen: DrawnExchange,
+  slot: ExchangeItem,
+  state: SlotState,
+): HTMLElement {
   const { french, portrait, session } = screen
   const { compatible, current, disabled, label, side } = state
-  const joiningCard = session.joining && side === 0
-  const card = armySlotMarkup(slot.slot, slot.name ? slot : null, {
+  const joining = session.joining && side === 0
+  const slotMarker = `${side}:${slot.slot}`
+  const hero = heroAt(session, side)
+  const count = slot.name ? `, ${slot.count}` : ''
+  const ariaLabel = `${hero.name ?? ''}, ${label}${count}`
+  const extraClass = `exchange-slot${compatible ? ' can-receive' : ''}${joining ? ' exchange-joining-card' : ''}`
+  const namedUnit = slot.name ? { ...slot, name: slot.name } : null
+  const card = armySlotSource(slot.slot, namedUnit, {
     selected: current,
     target: compatible,
     disabled,
-    extraClass: `exchange-slot${compatible ? ' can-receive' : ''}${joiningCard ? ' exchange-joining-card' : ''}`,
-    attrs: `data-exchange-slot="${side}:${slot.slot}"`,
-    ariaLabel: `${escapeUI(heroAt(session, side).name)}, ${escapeUI(label)}${slot.name ? `, ${slot.count}` : ''}`,
+    extraClass,
+    slotMarker,
+    ariaLabel,
     portrait,
-    fr: french,
+    french,
   })
-  if (side !== 0 || !isTroop(slot)) return card
+  if (side !== 0 || !isTroop(slot)) {
+    return card
+  }
 
   const advice = adviseCreatureExchange(
     slot,
     heroAt(session, 1).roster,
     french ? 'fr' : 'en',
   )
-  if (!advice) return card
-
-  const attrs = `data-exchange-advice="${side}:${slot.slot}"`
-
-  return `<div class="exchange-slot-cell">${card}${adviceTriggerMarkup({ unit: slot, advice, attrs })}</div>`
-}
-
-function artifactMarkup(
-  screen: DrawnExchange,
-  slot: ExchangeItem,
-  { compatible, current, disabled, label, side }: SlotState,
-) {
-  const worn = !slot.backpack && slot.name
-
-  return `<button type="button" aria-label="${escapeUI(heroAt(screen.session, side).name)}, ${escapeUI(label)}" class="exchange-slot${compatible ? ' can-receive' : ''}" data-exchange-slot="${side}:${slot.slot}"
-    aria-pressed="${current}" ${disabled ? 'disabled' : ''}>
-    ${slot.name ? `<canvas width="64" height="64" data-artifact-icon="${slot.icon}" aria-hidden="true"></canvas>` : '<span aria-hidden="true">＋</span>'}
-    <span class="${worn ? 'ui-visually-hidden' : ''}"><strong>${escapeUI(label)}</strong>
-    ${worn ? `<small>${escapeUI(slotName(screen, slot))}</small>` : ''}</span>
-   </button>`
-}
-
-function slotMarkup(screen: DrawnExchange, slot: ExchangeItem, side: number) {
-  const { session } = screen
-  const state = readSlot(screen, slot, side)
-  if (!showsTroops(session)) return artifactMarkup(screen, slot, state)
-
-  return session.joining && side === 0 && !slot.name
-    ? joinedMarkup(screen, slot, state)
-    : troopMarkup(screen, slot, state)
-}
-
-function artifactGroup(
-  screen: DrawnExchange,
-  { slots }: ExchangeHero,
-  side: number,
-  backpack: boolean,
-) {
-  const label = backpack
-    ? translate(screen, 'Sac à dos', 'Backpack')
-    : translate(screen, 'Objets équipés', 'Equipped items')
-  const visible = slots.filter(
-    (slot) =>
-      slot.backpack === backpack &&
-      (slot.name || selectedLimit(screen.session, side, slot) > 0),
-  )
-  const content = visible.length
-    ? visible.map((slot) => slotMarkup(screen, slot, side)).join('')
-    : `<p class="exchange-empty">${translate(screen, 'Aucun objet', 'No items')}</p>`
-
-  return `<h4>${label}</h4>${content}`
-}
-
-function badgeMarkup(
-  screen: DrawnExchange,
-  { withdrawAllowed }: ExchangeHero,
-  side: number,
-  occupied: number,
-) {
-  const { session } = screen
-  if (!showsTroops(session)) return ''
-
-  if (session.joining && side === 0)
-    return occupied
-      ? ''
-      : chipMarkup({ label: translate(screen, 'Accueillie', 'Joined') })
-
-  if (session.joining) {
-    const full = occupied >= 7 ? translate(screen, ' pleins', ' full') : ''
-
-    return chipMarkup({ label: `${occupied}/7${full}` })
+  if (!advice) {
+    return card
   }
 
-  if (withdrawAllowed !== false) return ''
+  const cell = document.createElement('div')
+  cell.className = 'exchange-slot-cell'
+  cell.append(card, adviceTriggerSource({ unit: slot, advice }, slotMarker))
 
-  const label = translate(screen, 'Retrait verrouillé', 'Withdrawal locked')
-
-  return chipMarkup({ label })
+  return cell
 }
 
-export function sideMarkup(
-  screen: DrawnExchange,
-  hero: ExchangeHero,
-  side: number,
-): string {
-  const { session } = screen
-  const troops = showsTroops(session)
-  const pool = troops && session.joining && side === 0
-  const occupied = hero.roster.filter(isTroop)
-  const waiting = occupied.length ? occupied : hero.roster.slice(0, 1)
-  const roster = pool ? waiting : hero.roster
-  const face = hero.portrait?.w
-    ? `<canvas class="exchange-face" width="48" height="56" data-exchange-face="${side}" aria-hidden="true"></canvas>`
-    : ''
-  const title = pool
-    ? translate(screen, 'Créatures prêtes à rejoindre', 'Joining creatures')
-    : hero.name
-  const content = troops
-    ? `<div class="${pool ? 'exchange-joining-list' : 'exchange-troop-grid hero-army-slots'}">${roster.map((slot) => slotMarkup(screen, slot, side)).join('')}</div>`
-    : artifactGroup(screen, hero, side, false) +
-      artifactGroup(screen, hero, side, true)
+function artifactPicture(slot: ExchangeItem): HTMLElement {
+  if (slot.name) {
+    const canvas = document.createElement('canvas')
+    canvas.width = ARTIFACT_EDGE
+    canvas.height = ARTIFACT_EDGE
+    canvas.dataset['artifactIcon'] = String(slot.icon)
+    canvas.setAttribute('aria-hidden', 'true')
 
-  return `<section class="exchange-inventory${pool ? ' exchange-joining-pool' : ''}" aria-label="${escapeUI(hero.name)}">
-    <header>${face}
-    <h3>${escapeUI(title)}</h3>${badgeMarkup(screen, hero, side, occupied.length)}</header>
-    ${content}
-   </section>`
+    return canvas
+  }
+
+  const empty = document.createElement('span')
+  empty.setAttribute('aria-hidden', 'true')
+  empty.textContent = '＋'
+
+  return empty
+}
+
+function artifactNode(
+  screen: DrawnExchange,
+  slot: ExchangeItem,
+  state: SlotState,
+): HTMLButtonElement {
+  const worn = !slot.backpack && Boolean(slot.name)
+  const button = inventorySlot(screen, slot, state, state.label)
+  const detail = document.createElement('span')
+  detail.className = worn ? 'ui-visually-hidden' : ''
+  const heading = document.createElement('strong')
+  heading.textContent = state.label
+  detail.append(heading)
+  if (worn) {
+    const secondary = document.createElement('small')
+    secondary.textContent = slotName(screen, slot)
+    detail.append(secondary)
+  }
+
+  button.append(artifactPicture(slot), detail)
+
+  return button
+}
+
+export function slotNode(
+  screen: DrawnExchange,
+  slot: ExchangeItem,
+  side: number,
+): HTMLElement {
+  const { session } = screen
+  const state = readSlot(screen, slot, side)
+  if (!showsTroops(session)) {
+    return artifactNode(screen, slot, state)
+  }
+
+  const joined = session.joining && side === 0
+
+  return joined && !slot.name
+    ? joinedNode(screen, slot, state)
+    : troopNode(screen, slot, state)
 }

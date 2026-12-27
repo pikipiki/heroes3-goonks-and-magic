@@ -1,3 +1,4 @@
+import { mountMaterialFixture } from './native-material-fixtures.mts'
 import { screen, userEvent, waitFor, within } from 'storybook/test'
 import { act } from 'react'
 import { afterEach, expect, it, vi } from 'vitest'
@@ -6,7 +7,6 @@ import {
   createMaterialDialogBoundary,
   createMaterialField,
   disposeMaterialRoot,
-  renderMarkup,
   renderMaterialSelect,
   syncMaterialFields,
 } from '../../src/ui/runtime.mjs'
@@ -57,7 +57,7 @@ it('reports a new slider value through both native bridge events', () => {
   const host = document.createElement('div')
 
   document.body.append(host)
-  renderMarkup(
+  mountMaterialFixture(
     host,
     '<input type="range" min="0" max="10" value="4" aria-label="Volume">',
   )
@@ -134,7 +134,7 @@ it.each([
     const host = document.createElement('div')
 
     document.body.append(host)
-    renderMarkup(
+    mountMaterialFixture(
       host,
       `<button data-exchange-slot="0" ${attributes}>Pikemen</button><p id="instructions">Select a troop to transfer</p>`,
     )
@@ -182,7 +182,7 @@ it('keeps the original native listener after a stable button style and state upd
   const host = document.createElement('div')
 
   document.body.append(host)
-  renderMarkup(
+  mountMaterialFixture(
     host,
     '<button type="button" class="previous" disabled>Choose</button>',
   )
@@ -203,9 +203,13 @@ it('keeps the original native listener after a stable button style and state upd
 
   expect(onChoice).not.toHaveBeenCalled()
 
-  renderMarkup(host, '<button type="button" class="updated">Choose</button>', {
-    stable: true,
-  })
+  mountMaterialFixture(
+    host,
+    '<button type="button" class="updated">Choose</button>',
+    {
+      stable: true,
+    },
+  )
 
   expect(screen.getByRole('button', { name: 'Choose' })).toBe(button)
   expect(button.classList.contains('previous')).toBe(false)
