@@ -25,7 +25,7 @@ if (!base || !candidate)
 const available = readdirSync(join(import.meta.dirname, 'cases'), {
   recursive: true,
 })
-  .filter((name) => name.endsWith('.mjs'))
+  .filter((name) => /\.m[jt]s$/u.test(name))
   .map((name) => name.slice(0, -'.mjs'.length))
   .sort()
 const names = selection.length ? selection : available
@@ -184,12 +184,20 @@ const shape = (module) =>
   )
 
 async function compare(name) {
-  const { default: cases, prepare } = await import(`./cases/${name}.mjs`)
+  const directory = join(import.meta.dirname, 'cases')
+  const legacyCase = join(directory, `${name}.mjs`)
+  const caseFile = existsSync(legacyCase)
+    ? legacyCase
+    : join(directory, `${name}.mts`)
+  const {
+    default: cases,
+    prepare,
+    loadModule = true,
+  } = await import(pathToFileURL(caseFile).href)
   await prepare?.()
-  const [before, after] = [
-    await load('before', name),
-    await load('after', name),
-  ]
+  const [before, after] = loadModule
+    ? [await load('before', name), await load('after', name)]
+    : [{}, {}]
   const differences = shape(before) === shape(after) ? [] : ['exports']
   const players = [
     { module: before, address: addressOf('before', name) },
@@ -200,9 +208,11 @@ async function compare(name) {
   for (const { difference } of results)
     if (difference) differences.push(difference)
   const refused = results.filter((result) => result.refused).length
-  if (refused > 0 && refused === results.length)
+  if (!loadModule && refused > 0)
+    differences.push('A subprocess fixture failed')
+  if (loadModule && refused > 0 && refused === results.length)
     differences.push('Every check failed, so nothing was compared')
-  return { checked: results.length + 1, refused, differences }
+  return { checked: results.length + Number(loadModule), refused, differences }
 }
 
 async function report(name) {

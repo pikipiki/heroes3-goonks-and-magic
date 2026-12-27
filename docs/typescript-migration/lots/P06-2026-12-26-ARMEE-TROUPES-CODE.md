@@ -601,3 +601,9 @@ Les diffs du sélecteur de château, de Dialogue et Lobby et de la ligne de scé
 ## Publication Présentations et Échange
 
 La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52067853403) passe sur `d34b2427c1aaea572c4761a64f1adc6b54d2fc4f`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+
+## Lot non critique parallèle P05, P07 et P08
+
+Les PR 119, 120, 123, 124, 125, 126, 129 et 130 sont assemblées dans prepare/p08-noncritical-20261227, à partir de e065bd8e0. Le lot rassemble la vérification des façades, la façade publique, les trois scripts Node, leurs preuves de parité et l’action de reprise de la sauvegarde déjà sélectionnée. Les preuves du script média et la correction de reprise figurent déjà dans les branches cumulatives et n’ont été appliquées qu’une fois. L’import du test de propriété du rail utilise le module d’écran qui définit refreshScreenComponents.
+
+Les projets stricts navigateur, scripts et qualité passent. Les cinq fichiers ciblés passent 34 tests. La parité historique de la façade et des trois scripts passe 20 contrôles, et le rapprochement de l’inventaire passe. Les quatre sources comparées ont les mêmes octets sur la référence historique 3d60b36a8 et sur e065bd8e0. Les preuves sont dans /private/tmp/goonk-p08-noncritical-{targeted,parity,scope,staged}.log. La PR 131 dépend de l’entrée hébergée critique et sera reprise avec elle. Le lot non critique reste séparé, en attente de reprise sur Pages et du contrôle complet après P06.

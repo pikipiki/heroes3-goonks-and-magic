@@ -1,13 +1,71 @@
-import fs from 'node:fs';import path from 'node:path';import {sha256} from './era-bridge/campaigns/importer.mjs';
-import {mediaRoot,mediaManifest} from './era-bridge/campaigns/import-media.mjs';
-import {checkCampaignMovies} from './era-bridge/campaigns/convert-movies.mjs';
-export function publishCampaignMedia(dist){
- const manifest=JSON.parse(fs.readFileSync(mediaManifest,'utf8'));
- if(manifest.schemaVersion!==1||manifest.contract!=='source-campaign-media-v1')throw Error('Invalid campaign media manifest');
- for(const record of manifest.images){
-  if(!/^data\/(?:zvs\/cmp\.res\/)?[a-z0-9_]+\.bmp$/.test(record.path)||record.url!=='campaign-media/'+record.sha256+'.bmp')throw Error('Invalid campaign image path');
-  const bytes=fs.readFileSync(path.join(mediaRoot,record.path));if(bytes.length!==record.size||sha256(bytes)!==record.sha256)throw Error('Changed original campaign image');
-  const target=path.join(dist,'web',record.url);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,bytes);
- }
- for(const movie of checkCampaignMovies().movies){const target=path.join(dist,'web',movie.browser.url);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(path.join(mediaRoot,movie.browser.path),target);}
+import filesystem from 'node:fs'
+import path from 'node:path'
+import { checkCampaignMovies } from './era-bridge/campaigns/convert-movies.mjs'
+import {
+  mediaManifest,
+  mediaRoot,
+} from './era-bridge/campaigns/import-media.mjs'
+import { sha256 } from './era-bridge/campaigns/importer.mjs'
+const SCHEMA_VERSION = 1
+const MEDIA_CONTRACT = 'source-campaign-media-v1'
+const IMAGE_PATH = /^data\/(?:zvs\/cmp\.res\/)?[a-z0-9_]+\.bmp$/
+const MEDIA_DIRECTORY = 'campaign-media'
+const WEB_DIRECTORY = 'web'
+function isRecord(value) {
+  return typeof value === 'object' && value !== null
+}
+function invalidManifestError() {
+  return new Error('Invalid campaign media manifest')
+}
+function invalidImagePathError() {
+  return new Error('Invalid campaign image path')
+}
+function imageRecords(manifest) {
+  if (!isRecord(manifest)) {
+    throw invalidManifestError()
+  }
+  const { schemaVersion, contract, images } = manifest
+  const hasContract =
+    schemaVersion === SCHEMA_VERSION && contract === MEDIA_CONTRACT
+  if (!hasContract || !Array.isArray(images)) {
+    throw invalidManifestError()
+  }
+  return images
+}
+function publishImage(distro, record) {
+  if (!isRecord(record)) {
+    throw invalidImagePathError()
+  }
+  const {
+    path: inputPath,
+    url: outputUrl,
+    sha256: expectedDigest,
+    size: expectedSize,
+  } = record
+  if (typeof inputPath !== 'string' || typeof outputUrl !== 'string') {
+    throw invalidImagePathError()
+  }
+  const expectedUrl = `${MEDIA_DIRECTORY}/${String(expectedDigest)}.bmp`
+  if (!IMAGE_PATH.test(inputPath) || outputUrl !== expectedUrl) {
+    throw invalidImagePathError()
+  }
+  const bytes = filesystem.readFileSync(path.join(mediaRoot, inputPath))
+  if (bytes.length !== expectedSize || sha256(bytes) !== expectedDigest) {
+    throw new Error('Changed original campaign image')
+  }
+  const target = path.join(distro, WEB_DIRECTORY, outputUrl)
+  filesystem.mkdirSync(path.dirname(target), { recursive: true })
+  filesystem.writeFileSync(target, bytes)
+}
+export function publishCampaignMedia(distro) {
+  const manifest = JSON.parse(filesystem.readFileSync(mediaManifest, 'utf8'))
+  const images = imageRecords(manifest)
+  for (const record of images) {
+    publishImage(distro, record)
+  }
+  for (const { browser } of checkCampaignMovies().movies) {
+    const target = path.join(distro, WEB_DIRECTORY, browser.url)
+    filesystem.mkdirSync(path.dirname(target), { recursive: true })
+    filesystem.copyFileSync(path.join(mediaRoot, browser.path), target)
+  }
 }

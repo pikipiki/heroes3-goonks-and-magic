@@ -554,6 +554,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/scripts/check-migration-handover.mts": {
+    "evidence": "docs/typescript-migration/evidence/browser-modules/compare.mjs (read-only parity)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/scripts/check-ui-components.mjs": {
     "evidence": "docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md",
     "owner": "migration",
@@ -624,10 +629,20 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/scripts/install-ui-hook.mts": {
+    "evidence": "docs/typescript-migration/evidence/browser-modules/compare.mjs (read-only parity)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/scripts/mod-assets.mjs": {
     "evidence": "docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md",
     "owner": "migration",
     "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/scripts/publish-campaign-media.mts": {
+    "evidence": "docs/typescript-migration/evidence/browser-modules/compare.mjs (read-only parity)",
+    "owner": "test-fixtures",
+    "role": "active_test"
   },
   "docs/typescript-migration/evidence/browser-modules/cases/scripts/script-policy.mjs": {
     "evidence": "docs/typescript-migration/lots/G4-styles-masquants-2026-12-22.md",
@@ -803,6 +818,11 @@
     "evidence": "docs/typescript-migration/lots/P04-n-2026-12-24.md",
     "owner": "migration",
     "role": "historical_evidence"
+  },
+  "docs/typescript-migration/evidence/browser-modules/cases/ui/components.mts": {
+    "evidence": "docs/typescript-migration/evidence/browser-modules/compare.mjs (native UI facade identity)",
+    "owner": "test-fixtures",
+    "role": "active_test"
   },
   "docs/typescript-migration/evidence/browser-modules/cases/ui/contracts.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-y-2026-12-24.md",
@@ -2989,6 +3009,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/ui/components.mjs": {
+    "evidence": "src/browser/ui/components.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/ui/contracts.mjs": {
     "evidence": "src/browser/ui/contracts.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3186,10 +3211,9 @@
     "role": "active_tool"
   },
   "scripts/check-migration-handover.mjs": {
-    "control": "vitest",
-    "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174",
+    "evidence": "src/scripts/check-migration-handover.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "generated_reproducible"
   },
   "scripts/check-ui-components.mjs": {
     "evidence": "src/scripts/check-ui-components.mts (pnpm --dir tests/quality run build:browser)",
@@ -3277,6 +3301,11 @@
     "owner": "tooling",
     "role": "generated_reproducible"
   },
+  "scripts/install-ui-hook.mjs": {
+    "evidence": "src/scripts/install-ui-hook.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
+  },
   "scripts/mod-assets.mjs": {
     "evidence": "src/scripts/mod-assets.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "tooling",
@@ -3287,6 +3316,11 @@
     "evidence": "tests/quality/generated-web.test.mts",
     "owner": "quality",
     "role": "active_tool"
+  },
+  "scripts/publish-campaign-media.mjs": {
+    "evidence": "src/scripts/publish-campaign-media.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
   },
   "scripts/script-policy.mjs": {
     "evidence": "src/scripts/script-policy.mts (pnpm --dir tests/quality run build:browser)",
@@ -5645,6 +5679,12 @@
   "src/browser/ui/commander-skill.mts": {
     "control": "emitted",
     "evidence": "tests/quality/ui-markup-primitives.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/ui/components.mts": {
+    "control": "facade",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -8715,6 +8755,12 @@
     "owner": "tooling",
     "role": "active_tool"
   },
+  "src/scripts/check-migration-handover.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scripts-packaging-and-handover-100.test.mjs et preuve synthétique scripts/check-migration-handover",
+    "owner": "quality",
+    "role": "active_tool"
+  },
   "src/scripts/check-ui-components.mts": {
     "control": "emitted",
     "evidence": "tests/quality/scripts-wasm-and-ui-checks.test.mjs",
@@ -8811,9 +8857,21 @@
     "owner": "tooling",
     "role": "active_tool"
   },
+  "src/scripts/install-ui-hook.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scripts-packaging-and-handover-100.test.mjs et preuve synthétique scripts/install-ui-hook",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
   "src/scripts/mod-assets.mts": {
     "control": "emitted",
     "evidence": "tests/mod-assets.test.mjs",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "src/scripts/publish-campaign-media.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/scripts-media-and-focus-100.test.mjs et preuve synthétique scripts/publish-campaign-media",
     "owner": "tooling",
     "role": "active_tool"
   },
@@ -9435,6 +9493,12 @@
     "evidence": "tests/quality/browser-declarations.test.mjs (Vitest)",
     "owner": "test-fixtures",
     "role": "active_test"
+  },
+  "tests/quality/browser-facade.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/scope-reconcile-browser.test.mjs",
+    "owner": "quality",
+    "role": "active_tool"
   },
   "tests/quality/browser-module-paths.mts": {
     "control": "vitest",
@@ -13587,10 +13651,9 @@
     "role": "removed"
   },
   "web/ui/components.mjs": {
-    "control": "facade",
-    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "evidence": "Déplacé vers generated/web/ui/components.mjs, URL publique inchangée.",
     "owner": "frontend",
-    "role": "active_source"
+    "role": "removed"
   },
   "web/ui/contracts.mjs": {
     "evidence": "Déplacé vers generated/web/ui/contracts.mjs, URL publique inchangée.",

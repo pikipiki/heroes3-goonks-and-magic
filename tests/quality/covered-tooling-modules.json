@@ -79,6 +79,7 @@
   "tests/quality/.storybook/main.mjs",
   "tests/quality/baseline.mjs",
   "tests/quality/blank-lines.mts",
+  "tests/quality/browser-facade.mts",
   "tests/quality/browser-signals.mjs",
   "tests/quality/check-browser-signals.mjs",
   "tests/quality/check-concealment.mjs",

@@ -1464,11 +1464,6 @@
       "count": 4
     }
   },
-  "scripts/install-ui-hook.mjs": {
-    "id-length": {
-      "count": 1
-    }
-  },
   "scripts/localize-goonk.mjs": {
     "id-length": {
       "count": 6
@@ -1510,11 +1505,6 @@
   "scripts/prepare-web.mjs": {
     "id-length": {
       "count": 2
-    }
-  },
-  "scripts/publish-campaign-media.mjs": {
-    "id-length": {
-      "count": 1
     }
   },
   "scripts/serve-design-system.mjs": {

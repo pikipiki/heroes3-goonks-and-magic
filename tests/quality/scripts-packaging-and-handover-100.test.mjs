@@ -8,6 +8,8 @@ const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
 const temporaryDirs = []
 const originalArgv = process.argv
 const originalCwd = process.cwd()
+const hookPermissions = 0o755
+const permissionsMask = 0o777
 
 function makeTempDir(prefix) {
   const dir = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), prefix))
@@ -91,6 +93,12 @@ it('covers check-migration-handover missing entry, missing lot, and valid pass',
 
   expect(process.exitCode).toBe(1)
 
+  await runCheck((_cmd, args) =>
+    args[0] === 'diff' ? 'MIGRATION_TYPESCRIPT.md\0' : '# Migration\n',
+  )
+
+  expect(process.exitCode).toBe(1)
+
   await runCheck((_cmd, args) => {
     if (args[0] === 'diff') return 'MIGRATION_TYPESCRIPT.md\0'
 
@@ -122,7 +130,22 @@ it('covers check-migration-handover missing entry, missing lot, and valid pass',
   })
 
   expect(process.exitCode).toBeUndefined()
-  expect(stderrSpy).toHaveBeenCalledTimes(3)
+  expect(stderrSpy).toHaveBeenCalledTimes(4)
+
+  for (const failure of [
+    null,
+    'missing object',
+    {},
+    { message: 'git failed' },
+  ]) {
+    await runCheck(() => {
+      throw failure
+    })
+
+    expect(process.exitCode).toBe(1)
+  }
+
+  expect(stderrSpy).toHaveBeenLastCalledWith('git failed\n')
 })
 
 it('covers package-site and prepare-web in fresh and cached modes', async () => {
@@ -276,6 +299,13 @@ it('covers pack-game-data and install-ui-hook fresh, backup, reinstall, and conf
   expect(nodeFs.existsSync(path.join(hooksDir, 'pre-commit.before-ui'))).toBe(
     true,
   )
+  expect(
+    nodeFs.statSync(path.join(hooksDir, 'pre-commit')).mode & permissionsMask,
+  ).toBe(hookPermissions)
+  expect(
+    nodeFs.statSync(path.join(hooksDir, 'pre-commit.before-ui')).mode &
+      permissionsMask,
+  ).toBe(hookPermissions)
 
   nodeFs.writeFileSync(
     path.join(hooksDir, 'pre-commit'),
