@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Le dernier lot prévoit le ciblage de combat et la progression du héros sous Chromium et WebKit dans son précontrôle moteur. Les comparaisons Gameplay et Compagnon restent ciblées sur les écrans du lot.
+
 P06. Les suites Node du dernier lot passent 981 tests, avec les 55 cas conditionnels de l’environnement local. Douze suppressions ESLint devenues inutiles sont retirées. Types stricts, format, signaux et contrôles DOM passent sur la préparation.
 
 P06. Les neuf assertions historiques de la fiche du Compagnon et du déplacement du héros passent contre les nœuds natifs. Leur exécution fait toujours partie des suites Node.
