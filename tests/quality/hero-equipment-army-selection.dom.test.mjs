@@ -6,7 +6,6 @@ import {
   mountEquipment,
   pikemen,
 } from './hero-equipment-variant-fixtures.mjs'
-import { playerControls } from './mobile-user-fixtures.mjs'
 
 const single = { id: 2, name: 'Archer', count: 1 }
 
@@ -341,16 +340,17 @@ it('keeps creature inspection available when the turn ends during a selection', 
 })
 
 it.each([
-  ['en', 'Troop items', 'Troop equipment', 'Confirm equipment'],
+  ['en', 'More actions', 'Troop items', 'Troop equipment', 'Confirm equipment'],
   [
     'fr',
+    'Autres actions',
     'Objets de troupe',
     'Équipement des troupes',
     'Confirmer l’équipement',
   ],
 ])(
   'opens equipment for the selected troop and waits for the engine in %s',
-  async (language, openLabel, title, confirmLabel) => {
+  async (language, overflowLabel, openLabel, title, confirmLabel) => {
     const view = mountEquipment(language)
     const archer = { slot: 2, id: 2, name: 'Archer', count: 10 }
     const banner = { id: 13, name: 'Banner', backpackSlot: 22, allowed: true }
@@ -368,9 +368,10 @@ it.each([
     await openArmy()
     await press('Archer × 10')
 
-    const player = playerControls(document.body)
+    const origin = button(overflowLabel)
 
-    await player.choose(document.body, openLabel)
+    await userEvent.click(origin)
+    await userEvent.click(screen.getByRole('menuitem', { name: openLabel }))
 
     const equipment = screen.getByRole('dialog', { name: title })
     const inEquipment = within(equipment)
@@ -403,7 +404,7 @@ it.each([
     )
 
     expect(equipment.isConnected).toBe(false)
-    expect(document.activeElement.textContent).toBe(openLabel)
+    expect(document.activeElement).toBe(origin)
     expect(button('Archer × 10').getAttribute('aria-pressed')).toBe('true')
   },
 )

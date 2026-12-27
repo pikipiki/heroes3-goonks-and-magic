@@ -1,7 +1,17 @@
+const REACT_HERO_SHELL = '.hero-equipment-page[data-react-hero-shell]'
+
+export function isReactHeroShell(root: Element | null): boolean {
+  return root?.matches(REACT_HERO_SHELL) === true
+}
+
 export function useHeroSummary(
   root: Element,
   header: Element | null | undefined,
 ): void {
+  if (isReactHeroShell(root)) {
+    return
+  }
+
   const stats = root.querySelector('.hero-primary')
   if (!header || !stats) return
 
