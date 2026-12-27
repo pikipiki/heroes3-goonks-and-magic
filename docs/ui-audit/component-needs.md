@@ -99,7 +99,7 @@ Les effets de relief ajoutés aux icônes ont été abandonnés à la demande du
 | [mobile-tavern](../../web/mobile-tavern.mjs) | 4 | Structure adaptative, Recrutement d’un héros, Identité du héros, Ressources et coûts, Fiche de créature, Messages et progression |
 | [town-portrait](../../web/town-portrait.mjs) | 4 | Scène et zones interactives, Projet de construction, Bandeau du royaume, Actions et fermeture |
 | [town-recruitment](../../web/town-recruitment.mjs) | 1 | Scène et zones interactives, Liste de recrutement, Stock, prix et total, Ressources et coûts, Fiche de créature |
-| [recruitment-families](../../web/recruitment-families.mjs) | 3 | Structure adaptative, Liste de recrutement, Choix des évolutions, Animation de créature, Caractéristiques, Stock, prix et total, Fiche de créature, Ressources et coûts |
+| [recruitment-families](../../src/pages/RecruitmentHallPage/RecruitmentHallPage.tsx) | 3 | Structure adaptative, Liste de recrutement, Choix des évolutions, Animation de créature, Caractéristiques, Stock, prix et total, Fiche de créature, Ressources et coûts |
 | [weekly-recruits](../../web/weekly-recruits.mjs) | 1 | Liste de recrutement, Tableau accessible, Sélecteurs et menus, Bandeau du royaume, Ressources et coûts |
 | [storage-page](../../web/storage-page.mjs) | 5 | Structure adaptative, Occupation du stockage, Messages et progression, Actions et fermeture, Confirmation |
 | [session-recovery](../../web/session-recovery.mjs) | 4 | Structure adaptative, Sauvegardes et reprise, Messages et progression, Actions et fermeture |
