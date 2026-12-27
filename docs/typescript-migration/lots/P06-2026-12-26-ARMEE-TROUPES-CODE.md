@@ -1026,3 +1026,7 @@ P06. Le dernier lot prévoit le ciblage de combat et la progression du héros so
 ## Préparation de la fin de P04
 
 La pile de la géométrie mobile est projetée sur le candidat P06 `cdac03cd0`. Elle regroupe `12780f165`, `81c8ac2f8` et `3fafc4a01`. Les preuves ciblées sur leurs bases initiales sont déjà consignées. Reprendre après Pages P06, en vérifiant les gestes, l’orientation et le viewport. La frontière DOM de `mobile-viewport`, la logique de `mobile` et l’intégration du déploiement des troupes restent dans le périmètre P04.
+
+## Dimensions du viewport après rotation
+
+P04. Les dimensions alignées et le plafonnement de hauteur sont calculés dans `mobile-viewport-sizing`. L’adaptateur continue à lire les mêmes données et garde ses événements. Les 16 tests de rotation, de saisie et de compatibilité couvrent 23 lignes, 23 instructions, trois fonctions et 20 branches à 100 %. Les sorties sont régénérées. Vérifier la composition complète après P06.

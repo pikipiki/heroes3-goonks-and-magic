@@ -2,6 +2,7 @@ export { coalesceViewportResize, createMapPan } from './mobile-motion.mjs';
 
 import { isLandscapeOrientation } from './mobile-orientation.mjs';
 import { editingViewport, isStaleCssViewport } from './mobile-viewport-conditions.mjs';
+import { fitViewportOrientation } from './mobile-viewport-sizing.mjs';
 export { editingViewport, isLandscapeOrientation };
 
 const writeData=(node,name,value)=>{if(node.dataset[name]!==value)node.dataset[name]=value;};
@@ -34,19 +35,18 @@ export function anchorMobileViewport(root,win=window){
   const lh=layoutHeight||height;
   const editing=editingViewport(win);
   let isLandscape=isLandscapeOrientation(win,lw,lh);
-  const isPortrait=!isLandscape;
-  let finalWidth=width,finalHeight=height;
   // A correctly oriented visual viewport is the visible area (Safari toolbars
   // can make it shorter than innerHeight). Only repair inverted stale sizes.
-  if((isLandscape&&width<=height)||(isPortrait&&width>=height)){
-   const candidates=[[lw,lh],[win.innerWidth,win.innerHeight]];
-   const aligned=candidates.find(([w,h])=>w>0&&h>0&&(isLandscape?w>=h:h>=w));
-   [finalWidth,finalHeight]=aligned??[height,width];
-  }
   // Safari can retain a height from before rotation even when both sizes have
   // the same orientation. Bound it by an independently aligned layout size.
-  if(!zoomed)for(const [w,h] of [[win.innerWidth,win.innerHeight]])
-   if(w>0&&h>0&&Math.abs(w-finalWidth)<2&&(isLandscape?w>=h:h>=w))finalHeight=Math.min(finalHeight,h);
+  const fittedViewport=fitViewportOrientation({
+   layout:{width:lw,height:lh},
+   inner:{width:win.innerWidth,height:win.innerHeight},
+   visible:{width,height},
+   isLandscape,
+   zoomed,
+  });
+  let finalWidth=fittedViewport.width,finalHeight=fittedViewport.height;
   // Chrome iOS may keep orientation, clientWidth and even innerWidth from
   // portrait while CSS viewport units already describe the painted landscape.
   // Also treat its post-rotation scale below 1 as browser auto-scaling, not pinch.

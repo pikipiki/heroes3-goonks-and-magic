@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P04. Le calcul des dimensions après rotation est extrait et typé. Les 16 tests des trois suites de viewport maintiennent les quatre mesures à 100 % sur le module ajouté. La qualification de la pile reste à lancer après P06.
+
 P04. Les gestes mobiles, l’orientation physique et les mesures de viewport sont regroupés sur une branche de préparation issue du dernier candidat P06. Les preuves isolées restent consignées. La prochaine étape est de valider la composition après la publication de P06.
 
 P06. Les PR 174, 214 à 217 et 219 éliminent les écritures de HTML en texte dans les sources applicatives suivies. La préparation passe 941 essais et couvre intégralement 32 modules. Les 64 comparaisons locales sont identiques. Reprendre ce lot sur la publication Écrans en ligne et Échange, puis exécuter le précontrôle et la qualification complète avant Pages et Safari iPhone.
