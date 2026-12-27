@@ -60,6 +60,7 @@ it('keeps the status when the engine no longer lists the selected destination', 
   const detail = document.createElement('footer')
   const emptyArmy = { slots: [] }
   const emptyInventory = { slots: [], army: emptyArmy, roster: [] }
+
   session.heroes = [
     { ...emptyInventory, id: 21, name: 'Christian' },
     { ...emptyInventory, id: 24, name: 'Valeska' },
@@ -67,6 +68,7 @@ it('keeps the status when the engine no longer lists the selected destination', 
   session.source = { side: 0, slot: 1, id: 1 }
   session.destination = { side: 1, slot: 2, id: undefined }
   detail.className = 'exchange-detail'
+
   const choice = readChoice(session)
 
   renderMaterialNodes(summary, [detail])

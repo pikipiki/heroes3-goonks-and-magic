@@ -254,7 +254,7 @@
   "src/browser/exchange-orders.mts goonk/plainReturnedObjects": 2,
   "src/browser/exchange-receipts.mts goonk/typesInOwnFile": 3,
   "src/browser/exchange-receipts.mts goonk/plainReturnedObjects": 4,
-  "src/browser/exchange-sheet-markup.mts goonk/namedConditions": 5,
+  "src/browser/exchange-sheet-markup.mts goonk/namedConditions": 2,
   "src/browser/exchange-sheet-markup.mts goonk/simpleReturns": 1,
   "src/browser/exchange-sheet-markup.mts goonk/outerFunctions": 1,
   "src/browser/exchange-sheet-markup.mts no-implicit-coercion": 1,

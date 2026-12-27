@@ -107,6 +107,7 @@ it('leaves the next arrow usable when the arrows themselves hide a hero', () => 
 it('mounts a usable arrow when the native fixture omits its label', () => {
   contentWidth = 391
   paint()
+
   const slot = arrow('More heroes').parentElement
 
   contentWidth = 263

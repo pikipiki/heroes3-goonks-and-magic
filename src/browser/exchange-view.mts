@@ -9,12 +9,9 @@ import {
   readChoice,
   showsTroops,
 } from './exchange-data.mjs'
-import type { ExchangeSession } from './exchange-data.mjs'
 import { exchangeMarkup } from './exchange-sheet-markup.mjs'
-import type { DrawnExchange, ExchangeScreen } from './exchange-slot-markup.mjs'
 import { translate } from './exchange-slot-markup.mjs'
 import { mountExchangeSummary } from './exchange-summary-view.mjs'
-import type { PortraitArea } from './hero-sheet-data.mjs'
 import { required } from './required-value.mjs'
 import {
   clearRenderedNodes,
@@ -22,6 +19,10 @@ import {
   createUIElement,
   renderMarkup,
 } from './ui/material-components.mjs'
+
+import type { ExchangeSession } from './exchange-data.mjs'
+import type { DrawnExchange, ExchangeScreen } from './exchange-slot-markup.mjs'
+import type { PortraitArea } from './hero-sheet-data.mjs'
 
 interface ViewPosition {
   readonly scroll: number
