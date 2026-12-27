@@ -692,6 +692,18 @@ Le prochain lot critique réunit les PR 166, 168 et 183 à 186. Les 49 tests cou
 
 La suite est sauvegardée dans prepare/p06-creature-accordions-independent-20261227 (187 à 191), prepare/p06-hosted-scenario-independent-20261227 (192 à 197), prepare/p06-creature-description-independent-20261227 (180, 199, 200) et prepare/p06-dialogue-independent-20261227 (173 à 178). Le lot de huit PR non critiques est sauvegardé séparément dans prepare/p08-noncritical-20261227. Aucun de ces lots en préparation n’est publié.
 
-### Qualification Téléchargements
+## Qualification de Téléchargements, Filtres, Équipement et Recrutement
 
-Les six PR 166, 168 et 183 à 186 sont reprises sur le SHA Pages cdf7222029a79194fa290072b0c5f2831466c953. Le contenu du lot préparé 24315ed1e216cdab678fe2a5dd395503a01dfaed est identique. Les suites exactes et la qualification intégrale sont rejouées sur ce parent.
+Le candidat cadeef8f7 contient les six PR 166, 168 et 183 à 186 sur cdf722202 publié. Les suites locales exactes passent avec 981 tests réussis, 55 sauts déjà présents, quatre projets stricts et les contrôles de publication. Les premières exécutions s’arrêtaient dans la copie de préparation sur la réinstallation automatique de pnpm, puis sur trois planches de portraits absentes. Les dépendances du parent et les trois planches identiques ont été remises dans cette copie. La configuration d’origine et les tests restent identiques. La [qualification 52083647182](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52083647182) est la seule active, suivie par la commande 26626.
+
+Château, Suppression et Actions de troupe est sur Pages cdf722202. Les PR 179, 181 et 182 sont closes. Safari iPhone local ouvre Nouvelle aventure au premier appui et le menu au premier appui dans les deux orientations. La vérification GitHub iPhone 52082495532 se poursuit séparément.
+
+Les prochains lots autonomes sont sauvegardés. La nouvelle ossature mobile a un brouillon testé localement avec 17 tests et 32 captures identiques. Les preuves natives d’embuscade et de bannières doivent être renouvelées car elles lient l’ancien fichier web/mobile.mjs. Le jeu exact de ce brouillon est empaqueté et les parcours sont rejoués dans /private/tmp/goonk-p06-mobile-shell-native-proof. Aucun changement de preuve native par simple remplacement d’empreinte.
+
+### Confirmation iPhone GitHub
+
+Le [contrôle Safari GitHub 52082495532](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52082495532) confirme cdf722202 après la preuve locale. La qualification 52083647182 reste l’unique contrôle complet du lot suivant. Le démarrage Appium borné et le retry de checkout sont préparés dans la [PR 202](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/202), vérifiés avec trois scénarios locaux. L’ossature mobile de la [PR 201](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/201) a désormais ses deux preuves natives renouvelées sur le paquet exact.
+
+## Correction des exemples Storybook
+
+La qualification 52083647182 passe 104 tâches. Le seul échec concerne l’accessibilité de trois exemples Storybook, où une ligne de téléchargement et deux ressources sont affichées en dehors d’une liste. Les exemples reproduisent désormais leur conteneur de production. La construction Storybook et les six essais ciblés passent dans Chromium et WebKit. Les preuves sont dans /private/tmp/goonk-p06-downloads-recruitment-storybook-local/check.log. Les composants et leurs tests de jeu conservent leur comportement. Les suites exactes et une nouvelle qualification restent à vérifier sur cette révision.
