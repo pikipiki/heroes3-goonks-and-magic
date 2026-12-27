@@ -633,3 +633,5 @@ Les PR 166, 168 et 186 sont préparées après Téléchargements, Filtres et Éq
 Le calendrier lit son libellé de recrues dans les fichiers de traduction et conserve les mêmes libellés français et anglais. Le test du texte d’état vérifie toujours que la chaîne affichée est échappée.
 
 Après le déploiement du groupe précédent, réappliquer sur le parent Pages et vérifier les suites locales exactes, le contrôle complet unique, Pages et Safari iPhone avant de clore ces PR.
+
+Les références de lisibilité, de structure et d’écriture sont diminuées selon les écarts effectivement retirés dans ce lot. Le contrôle de publication local des règles, les vingt-six tests et les trois contrôles natifs passent sur le delta associé.

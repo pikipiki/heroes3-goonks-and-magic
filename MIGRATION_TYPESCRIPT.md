@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Les références d’écriture du lot de recrutement ont diminué selon les occurrences effectivement supprimées.
+
 P06. Les PR 166, 168 et 186 sont préparées après Téléchargements sur d3cc35d59. Les types stricts, la portée, 26 tests ciblés et les trois contrôles natifs passent.
 
 P06. Téléchargements, Filtres et Équipement est préparé sur 76846e145 et sa portée, ses types stricts et ses quinze tests de reprise passent.
