@@ -1062,3 +1062,11 @@ P04. L’intégration du calcul d’encoche est sauvegardée à `e01e4dee2`. Les
 ## Variante finale qualifiée du 27 décembre à 22 h 23
 
 La [qualification de la variante](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170706385) passe au premier essai sur `cb5150a92`. Elle passe 101 tâches en 22 min 33 s et reprend les deux mesures du précontrôle. Le rapprochement exact conserve les 978 modules distincts à 100 % aux quatre mesures. Les 18 derniers contrôles complets comptent neuf réussites, huit échecs et une annulation. Attendre la réussite de Safari Échange, publier la variante et ouvrir le précontrôle P04. Lancer le comparatif et Safari final dès la publication Pages du lot.
+
+## Reprise du 27 décembre à 22 h 49
+
+[Safari Échange](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170641402) passe sur `df81fecca`. Les six PR sont closes. La variante finale qualifiée est fusionnée sur `a24e59a99`. Le [workflow Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) reprend les preuves du paquet, du gameplay classique et des parcours moteur. La tâche qualité poursuit Storybook et les comparaisons. Safari final et le comparatif attendent le succès signé du même SHA.
+
+P04. L'adaptation du test navigateur passe les types et 17 tests ciblés. Le contrôle historique des commentaires valide 999 entrées et aucune addition. ESLint retire six suppressions périmées du viewport. Le [précontrôle exact](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176029586) tourne sur `ff2ce2d95`. La qualification est programmée après son succès et celui de Pages P06.
+
+Le [comparatif à blanc](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52159877480) a vérifié l'isolement OpenCode et les contrôles ciblés sans dépenser de jetons fournisseur. Après Pages, le registre limite le comparatif à 5 USD sur dix modules identiques, avec vérification des modèles renvoyés. Codex garde le contrôle des publications et de la sélection finale. Le compteur Codex par variante n'est pas exposé. Le checkout initial conserve ses 86 changements.
