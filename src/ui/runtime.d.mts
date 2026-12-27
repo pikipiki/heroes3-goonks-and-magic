@@ -1,3 +1,4 @@
+import type { ButtonProps } from '@mui/material/Button'
 import type { ReactElement } from 'react'
 
 export declare function renderScreen(host: Element, screen: ReactElement): void
@@ -7,3 +8,5 @@ export declare function disposeMaterialRoot(
   restore?: boolean,
 ): void
 export declare function updateScreen(update: () => void): void
+
+export declare function NativeActionButton(props: ButtonProps): ReactElement

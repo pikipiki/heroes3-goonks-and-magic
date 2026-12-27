@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. La confirmation de suppression hébergée passe en React avec les boutons MUI contrôlés par la commande existante. Les 48 captures et le parcours Safari en attente sont identiques à la référence.
+
 P06. Les textes du sélecteur de cartes hébergées passent en React. Les 14 essais, les quatre modules à 100 % et les seize captures à zéro pixel préparent le lot qui suit le choix de château.
 
 P06. Les textes des cartes de château et des choix sont montés en React. Les 22 tests ciblés, les reçus de commande et les 48 comparaisons locales passent.

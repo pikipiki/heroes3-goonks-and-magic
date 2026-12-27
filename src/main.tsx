@@ -316,3 +316,4 @@ export {
   showHostedMapNotice,
   showHostedMapRow,
 } from './pages/HostedMapPresentation/mountHostedMap'
+export { showHostedDeleteConfirmation } from './pages/HostedDeleteConfirmation/mountHostedDelete'

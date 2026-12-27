@@ -105,6 +105,10 @@ function NativeButton({component:Component,props:{disabled,...attributes},childr
  return tooltip?h(Tooltip,{title:tooltip,describeChild:true},button):button;
 }
 // Shared navigation primitives retain native game click commands.
+export function NativeActionButton({children,...props}) {
+ return h(NativeButton,{component:Button,props,children:[children]});
+}
+
 function NativeTabs({props,items}){
  const landscape=useMediaQuery('(orientation: landscape)'),vertical=props['data-ui-tabs-vertical']!==undefined||(props['data-ui-tabs-landscape']!==undefined&&landscape);
  const selected=Math.max(0,items.findIndex(item=>item.getAttribute('aria-pressed')==='true'));
