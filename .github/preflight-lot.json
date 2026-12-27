@@ -10,6 +10,7 @@
       "generated/web/mobile-orientation.mjs",
       "generated/web/mobile-viewport-conditions.mjs",
       "generated/web/mobile-viewport-sizing.mjs",
+      "tests/quality/qualification/reuse-rules.mjs",
       "web/mobile-viewport.mjs"
     ],
     "tests": [
@@ -21,7 +22,10 @@
       "tests/quality/mobile-viewport-compatibility.dom.test.mjs",
       "tests/quality/mobile-viewport-edges.dom.test.mjs",
       "tests/quality/mobile-viewport.dom.test.mjs",
-      "tests/quality/mobile-visibility-recovery.dom.test.mjs"
+      "tests/quality/mobile-visibility-recovery.dom.test.mjs",
+      "tests/quality/preflight-workflow.test.mts",
+      "tests/quality/qualification-browser-proof.test.mts",
+      "tests/quality/qualification-rules.test.mjs"
     ]
   },
   "visual": [

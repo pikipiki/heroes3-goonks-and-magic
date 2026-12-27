@@ -7,6 +7,15 @@ const evidenceStep =
 const documentation =
   /^(?:MIGRATION_TYPESCRIPT\.md|docs\/typescript-migration\/lots\/[\w.-]+)$/u
 const comparisonJob = 'Every screen was compared once'
+const repeatedCoverageJobs = new Set([
+  'Assemble ${{ matrix.revision }} coverage',
+  'Measure ${{ matrix.revision }} sources, shard ${{ matrix.shard }}',
+])
+const coverageGateJobs = [
+  'Require successful preflight on this commit',
+  'Select revisions for coverage',
+  'reconcile',
+]
 
 const sameMembers = (left, right) =>
   JSON.stringify([...new Set(left)].sort()) ===
@@ -63,8 +72,27 @@ export function runRefusals({ run, jobs, pin, repository }) {
   for (const owner of [run.repository, run.head_repository])
     if (owner?.full_name !== repository)
       refusals.push(`unexpected repository ${owner?.full_name}`)
-  for (const { name, conclusion } of jobs)
-    if (conclusion !== 'success') refusals.push(`${name}: ${conclusion}`)
+  const repeatedCoverage = jobs.filter(
+    ({ name, conclusion }) =>
+      repeatedCoverageJobs.has(name) && conclusion === 'skipped',
+  )
+  const repeatedNames = repeatedCoverage.map(({ name }) => name)
+  const expectedSkips =
+    repeatedCoverage.length === repeatedCoverageJobs.size &&
+    sameMembers(repeatedNames, repeatedCoverageJobs)
+  const provenCoverage = coverageGateJobs.every((name) =>
+    jobs.some((job) => job.name === name && job.conclusion === 'success'),
+  )
+  for (const { name, conclusion } of jobs) {
+    const alreadyMeasured =
+      expectedSkips &&
+      provenCoverage &&
+      conclusion === 'skipped' &&
+      repeatedCoverageJobs.has(name)
+    if (conclusion !== 'success' && !alreadyMeasured) {
+      refusals.push(`${name}: ${conclusion}`)
+    }
+  }
   if (!jobs.some(({ name }) => name === comparisonJob))
     refusals.push(`${comparisonJob}: missing`)
   return refusals

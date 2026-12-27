@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P04. Pages peut réemployer les contrôles authentifiés lorsque les deux mesures répétées ont été reprises du précontrôle et que le rapprochement exact a réussi. Le changement est validé sur les réponses GitHub des deux qualifications P06, et la règle couvre ses 100 branches.
+
 P04. Les neuf suites ciblées passent 44 tests et couvrent intégralement les cinq modules de géométrie. Le précontrôle associe la carte, le combat et la fiche d’armée aux parcours natifs de reprise sur Chromium et WebKit.
 
 P04. Les suites préparent une archive moteur commune pour les parcours GitHub. Les tâches vérifient son identifiant Git. Si nécessaire, elles retentent le téléchargement Git une seule fois après trois minutes maximum. Les 23 tests de contrat CI et un transfert tronqué simulé passent.

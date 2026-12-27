@@ -1038,3 +1038,7 @@ Le futur lot P04 traite l’échec réseau vu dans la qualification P06. Les sui
 ## Précontrôle préparé pour la géométrie mobile
 
 Les neuf suites ciblées passent 44 tests. Les cinq modules atteignent 298 instructions, 289 branches, 34 fonctions et 227 lignes à 100 %. Le plan préliminaire sélectionne les captures de carte, combat et fiche d’armée, les deux parcours de reprise du moteur et le cycle de vie de la coque et des libellés de combat. Les quatre fragments complets et le rapprochement restent dans le précontrôle. Reprendre ce plan sur la publication exacte du dernier lot P06.
+
+## Réemploi des mesures exactes dans la publication suivante
+
+La preuve Pages refusait tout état ignoré, y compris les deux tâches redondantes de mesure lorsque le précontrôle exact avait déjà produit ces rapports. Le garde vérifie désormais les deux seuls noms attendus, la réussite de la porte du précontrôle, de la sélection de couverture et du rapprochement. Les autres tâches ignorées restent refusées. Les 15 tests ciblés passent et la règle est couverte à 100 % aux quatre mesures. Les réponses GitHub des deux qualifications P06, y compris la relance de Taverne et Armée, passent la vérification. La qualification P04 reste à lancer sur le lot final P06.
