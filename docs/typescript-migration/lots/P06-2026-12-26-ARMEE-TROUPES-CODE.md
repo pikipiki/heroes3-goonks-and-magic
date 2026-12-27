@@ -1104,3 +1104,9 @@ Le [rejeu P04](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs
 ## Structure des tests de géométrie mobile
 
 Les [suites P04](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176029586/job/161342245567) passent TypeScript, les 981 tests Node et le contrôle des commentaires. Le lint signale une ligne vide dans la fixture d'orientation et un identifiant trop court dans le test de l'archive moteur. Les deux règles et les cinq tests ciblés passent après correction. Rejouer les suites seules puis relancer le précontrôle complet sur le même SHA. Pages P06 poursuit ses contrôles, puis déclenchera Safari et le comparatif.
+
+## Inventaire de l'encoche P04 et publication finale P06
+
+[Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) a publié P06 sur `a24e59a99`. Le comparatif et Safari final partent depuis cette preuve. La qualification P06 couvre 978 modules distincts à 100 %.
+
+Les quatre fragments du [précontrôle P04](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52176029586) passent et le rapprochement mesure les 989 entrées, dont 29 mesures natives authentifiées. Le seul défaut de périmètre est le classement manquant du test de l'encoche. Il rejoint l'inventaire comme test actif. Rejouer la couverture et le rapprochement, attendre le rejeu des suites et relancer le précontrôle exact.

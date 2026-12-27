@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06 est publié sur `a24e59a99`. P04 inscrit le test de l’encoche dans l’inventaire après quatre mesures complètes vertes. Le rapprochement est rejoué.
+
 P04. Les suites relancées valident les types et 981 tests Node. Deux erreurs de structure des tests sont corrigées localement. Le contrôle des suites sera rejoué seul avant le précontrôle exact.
 
 P04. Les suites indiquent une référence ESLint de trop après le découpage du viewport. La liste est réduite aux occurrences recensées sur cette source.
