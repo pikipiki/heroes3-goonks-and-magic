@@ -494,7 +494,7 @@
   "src/browser/troop-actions.mts func-style": 4,
   "src/browser/troop-actions.mts goonk/namedFunctions": 6,
   "src/browser/troop-actions.mts id-length": 1,
-  "src/browser/troop-equipment-page.mts id-denylist": 30,
+  "src/browser/troop-equipment-page.mts id-denylist": 25,
   "src/browser/troop-equipment-page.mts func-style": 1,
   "src/browser/troop-equipment-page.mts id-length": 1,
   "src/browser/troop-equipment.mts func-style": 2,

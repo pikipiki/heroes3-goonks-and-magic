@@ -523,3 +523,10 @@ Le plafond DeepSeek confirmé est de 1 000 envois et 10 USD, dépenses passées 
 La [qualification 52052115979](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52052115979) passe 100 tâches. La tranche Vitest refuse le module de synthèse Échange absent du catalogue des parcours, et deux listes de traductions mal ordonnées. Le catalogue rattache désormais le module au parcours Échange et les deux traductions conservent leurs 742 clés et valeurs triées. La même tranche Vitest passe localement avec 171 fichiers et 813 tests.
 
 Deux captures anglaises du Marché du même commit divergeaient de sept pixels dans le défilement des ressources. Le test de capture stabilise ce défilement après avoir vérifié l’échange confirmé. La comparaison de la référence et des deux répétitions à 320 pixels est identique dans Chromium et WebKit. Les seuils restent inchangés. L’échec de l’agrégat provenait de ce seul écran. Le parcours Hypnose est vert dans ce contrôle. Pages reste 1a2e0b1f8 jusqu’à qualification réussie du candidat corrigé.
+
+
+## Groupe Dialogue et Lobby reporté sur Présentations corrigé
+
+Le lot est reporté sur 14fca1e66 avec les 734 tests ciblés et les 737 tests de rendu de la projection initiale comme preuves. Les ajouts aux deux dictionnaires sont triés sur les clés du parent corrigé. Les onze tests du catalogue des parcours et des messages passent sur la nouvelle projection. Les trois changements protégés de web/mobile.mjs restent dans le groupe différé et son nouveau rapport moteur. Garder la branche b043eb749 comme archive du premier assemblage.
+
+Attendre la publication du parent candidat puis vérifier les suites exactes sur le véritable parent Pages avant une seule qualification.

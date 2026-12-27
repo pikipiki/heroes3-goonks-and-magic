@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Dialogue et Lobby est préparé sur le candidat corrigé 14fca1e66. Le catalogue des parcours et les deux traductions passent leurs tests. Attendre son parent Pages.
+
 P06. Présentations et Échange reprend sa qualification après correction du parcours Échange, de l’ordre des traductions et de la capture Marché. Les 813 tests de la tranche de couverture refusée passent.
 
 P06. Présentations et Échange est assemblé sur Pages 1a2e0b1f8. La couverture ciblée et les attestations natives sont réparées. Lancer la qualification des PR 167, 170 à 172 après les suites locales exactes. Le plafond confirmé de DeepSeek est de 1 000 envois et 10 USD.

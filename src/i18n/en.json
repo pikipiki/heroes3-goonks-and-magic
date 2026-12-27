@@ -134,6 +134,7 @@
   "cheats.spells": "All spells",
   "cheats.spellsHelp": "Gives your hero a spellbook, all spells and 999 mana.",
   "cheats.warning": "Using a cheat code marks this game as cheated.",
+  "commanderSummary.speedText": "➟ {value}",
   "commanderTree.abilities": "Abilities",
   "commanderTree.all": "All abilities",
   "commanderTree.attack": "Attack",

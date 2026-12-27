@@ -1,6 +1,10 @@
 export { readMessage } from '../../i18n/messages'
 export * from './mui-presentation-mounts.mjs'
 
+import type {
+  CommanderSummaryFact,
+  CommanderSummaryName,
+} from '../../pages/CommanderSummary/mountCommanderSummary.types.js'
 import type { ExchangeSummaryView } from '../exchange-summary-view.types.mjs'
 
 import type { BattleLastSpellLabelProps } from '../../components/battle/BattleLastSpellLabel/BattleLastSpellLabel.types.js'
@@ -38,6 +42,16 @@ import type { WeeklyRecruitsServices } from '../weekly-recruits.mjs'
 import type { HeroArmyDockSourceProps } from '../../components/hero/HeroArmyDock/HeroArmyDock.types'
 import type { HeroArmyPanelProps } from '../../components/hero/HeroArmyPanel/HeroArmyPanel.types'
 import type { ArmyUpgradePageProps } from '../../pages/ArmyUpgradePage/ArmyUpgradePage.types'
+
+export declare function showCommanderSummaryFacts(
+  host: Element,
+  facts: readonly CommanderSummaryFact[],
+): void
+
+export declare function showCommanderSummaryName(
+  host: Element,
+  summary: CommanderSummaryName,
+): void
 
 export declare function showBattleLastSpellLabel(
   host: Element,
@@ -286,3 +300,5 @@ export declare function showExchangeSummary(
   host: Element,
   props: ExchangeSummaryView,
 ): void
+
+export * from './screen-content-mounts.mjs'
