@@ -193,6 +193,8 @@
   "creatureAdvice.yourStack": "Your stack",
   "creaturePortrait.fallback": "Creature",
   "creatureRank.attributes": "5 attributes",
+  "creatureRank.changedAbilities": "Changed abilities",
+  "creatureRank.comparison": "Rank attributes",
   "creatureRank.current": "Current values",
   "creatureRank.detail": "Details",
   "creatureRank.passed": "Rank {rank} · already passed",

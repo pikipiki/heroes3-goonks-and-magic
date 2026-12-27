@@ -496,3 +496,11 @@ Préparer ce changement avec Téléchargements et Filtres après le prochain par
 Le module des boutons du recrutement conserve l’élément interactif de la bibliothèque, l’icône décorative, les libellés, les classes et la commande liée au clic. Le rendu prend maintenant les nœuds construits par le module sans HTML de texte. Deux fichiers de source, dont la déclaration de types, accompagnent le fichier navigateur généré. Le brouillon doit suivre le parent Équipement déjà vérifié.
 
 Les 18 tests ciblés passent avec 100 % aux quatre mesures. Les 64 captures du recrutement sur la carte et en ville sont identiques en français et anglais dans Chromium et Safari. Le premier essai DeepSeek s’est arrêté à sa limite de sortie. La correction est validée par TypeScript strict, ESLint et les tests. Les conditions des appelants natifs ont été conservées à la relecture.
+
+## Détails de rang et capacités des créatures
+
+Le tableau et les capacités de rang sont rendus avec les composants React et MUI, puis montés dans le panneau existant. Les textes accessibles sont repris dans les deux langues. Le contenu, la sélection au clavier et les mises à jour du graphique restent observables dans les tests existants. DeepSeek a livré le petit composant des capacités après une correction. Le modèle de demande indique maintenant la propriété component du Box MUI. Codex gère le tableau, le calcul, le branchement et les preuves.
+
+Les 24 tests ciblés couvrent les trois nouvelles entrées à 100 % aux quatre mesures. Sur 32 captures en français et anglais dans Chromium et WebKit, 30 sont identiques. Les deux autres présentent 8 et 12 pixels différents, par groupes de quatre pixels au plus. Les dimensions sont identiques. Les types stricts, la portée et le lint ciblé passent. Une entrée de HTML en texte disparaît du seuil historique. L'inventaire reprend également les modules déjà présents dans les lots Troupes, Château, Suppression et Téléchargement.
+
+Cette branche vient après les actions de recrutement 59156cc33. Reprendre le groupe critique de rang sur son parent Pages réel, rejouer les suites exactes puis l'inscrire à la qualification unique. Bâtiments 160 à 162 reste le seul contrôle complet en cours.

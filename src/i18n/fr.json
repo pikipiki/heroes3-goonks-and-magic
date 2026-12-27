@@ -193,6 +193,8 @@
   "creatureAdvice.yourStack": "Votre pile",
   "creaturePortrait.fallback": "Créature",
   "creatureRank.attributes": "5 forces",
+  "creatureRank.changedAbilities": "Capacités modifiées",
+  "creatureRank.comparison": "Caractéristiques du rang",
   "creatureRank.current": "Valeurs actuelles",
   "creatureRank.detail": "Détail",
   "creatureRank.passed": "Rang {rank} · déjà dépassé",

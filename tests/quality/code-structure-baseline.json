@@ -119,7 +119,7 @@
   "src/browser/creature-presentation.mts goonk/namedFunctions": 1,
   "src/browser/creature-preview-source.mts func-style": 1,
   "src/browser/creature-rank-model.mts goonk/namedFunctions": 7,
-  "src/browser/creature-rank-model.mts func-style": 6,
+  "src/browser/creature-rank-model.mts func-style": 5,
   "src/browser/creature-rank-model.mts id-denylist": 1,
   "src/browser/creature-rank-preview.mts id-length": 1,
   "src/browser/creature-recruit-advice.mts func-style": 1,
