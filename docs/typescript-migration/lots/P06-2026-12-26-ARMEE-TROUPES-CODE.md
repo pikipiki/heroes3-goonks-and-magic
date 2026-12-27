@@ -1058,3 +1058,7 @@ Les PR 176, 177 et 210 à 213 sont en ligne. [Pages](https://github.com/pikipiki
 [Safari Échange](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170641402) teste le SHA publié. La [qualification de la variante](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170706385) démarre sur `cb5150a92` après Pages Échange. Au vert de Safari, choisir la variante si sa qualification est verte. Sinon utiliser la qualification verte `e10a813c4`. Fermer alors les six PR Échange. Au push final, ouvrir le précontrôle P04. Après Pages final, démarrer Safari et le comparatif DeepSeek.
 
 P04. L’intégration du calcul d’encoche est sauvegardée à `e01e4dee2`. Les 47 tests ciblés couvrent six modules à 100 % aux quatre mesures. DeepSeek conserve neuf modules simples acceptés. La dernière vague compte trois réussites, zéro refus et sept tests verts. Le registre est à 406 envois et 5,179567464 USD conservateurs.
+
+## Variante finale qualifiée du 27 décembre à 22 h 23
+
+La [qualification de la variante](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170706385) passe au premier essai sur `cb5150a92`. Elle passe 101 tâches en 22 min 33 s et reprend les deux mesures du précontrôle. Le rapprochement exact conserve les 978 modules distincts à 100 % aux quatre mesures. Les 18 derniers contrôles complets comptent neuf réussites, huit échecs et une annulation. Attendre la réussite de Safari Échange, publier la variante et ouvrir le précontrôle P04. Lancer le comparatif et Safari final dès la publication Pages du lot.
