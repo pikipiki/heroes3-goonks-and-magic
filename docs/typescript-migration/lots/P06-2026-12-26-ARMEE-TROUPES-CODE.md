@@ -607,3 +607,9 @@ La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magi
 Les PR 179, 181 et 182 sont assemblées directement sur Pages e065bd8e0. Le groupe reprend seulement le petit adaptateur de rendu nécessaire au dialogue de suppression. Les deux TypeScript stricts, la portée, les règles d’écriture, les vingt-six tests ciblés et les trois contrôles natifs passent sur ce parent. Les écrans restés dans Dialogue et Lobby suivent leur propre qualification.
 
 Lancer les suites locales exactes sur le commit ci-dessus, puis son seul contrôle GitHub. Vérifier la révision Pages et Safari iPhone avant de clore les trois PR.
+
+## Téléchargements, Filtres et Équipement sur Château indépendant
+
+Les PR 183 à 185 sont reprises sur le candidat 5b292513f de Château. La fiche du shell d’équipement cite ses tests de comportement natif existants. La reprise conserve les références de texte et de couverture du parent. Les projets TypeScript stricts UI et navigateur passent, ainsi que 19 tests ciblés. Les trois modules du groupe mesurent 100 % aux quatre mesures. Les 12 captures Chromium du téléchargement, de l’interruption et de la reprise sont identiques au parent. Les reçus des deux fichiers, les requêtes de reprise et les progressions sont contrôlés aux quatre dimensions. Les preuves sont dans /private/tmp/goonk-p06-downloads-independent-transfer et /private/tmp/goonk-p06-downloads-independent-targeted.log.
+
+Château attend le résultat de 52077768737. Reprendre ce candidat Téléchargements au SHA réellement publié avant de rejouer les suites exactes et de lancer sa qualification.

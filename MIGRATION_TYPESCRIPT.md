@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P06. Téléchargements, Filtres et Équipement est repris sur le candidat Château. Les 19 tests ciblés et les 12 comparaisons Chromium du téléchargement interrompu et repris passent.
+
 P06. Château, Suppression et Actions de troupe passe ses contrôles ciblés indépendamment de Dialogue et Lobby, sur le parent Pages e065bd8e0.
 
 P06. Présentations et Échange passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52067853403) sur `d34b2427`. Pages et Safari doivent confirmer le nouveau commit de publication.

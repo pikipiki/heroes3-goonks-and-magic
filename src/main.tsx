@@ -327,7 +327,7 @@ export {
 
 export * from './pages/HostedPresentations/mountHostedPresentations'
 
-export * from './pages/TemporaryBootPresentation/mountTemporaryBootPresentation'
+export * from './pages/loading-presentation.mjs'
 
 export { showExchangeSummary } from './pages/ExchangePresentation/mountExchangeSummary'
 

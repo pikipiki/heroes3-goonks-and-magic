@@ -32,6 +32,7 @@ export const files = data.map(({ path, url, bytes }) => ({
   hash: digest(bytes),
   chunks: [{ offset: 0, size: bytes.length, hash: digest(bytes) }],
 }))
+const transferClockStep = 2000
 const mime = {
   '.mjs': 'text/javascript',
   '.js': 'text/javascript',
@@ -48,7 +49,15 @@ async function gameShell(source) {
   const tokens = await readFile(join(source, 'web/ui/tokens.css'), 'utf8')
   const boot = await readFile(join(source, 'web/boot-screen.css'), 'utf8')
   const runtime = `
-    <script>window.VCMI_WASM_URL = ${JSON.stringify('/' + engine.wasm)};</script>
+    <script>
+      window.VCMI_WASM_URL = ${JSON.stringify('/' + engine.wasm)};
+      let transferTime = 0;
+      function nextTransferTime() {
+        transferTime += ${transferClockStep};
+        return transferTime;
+      }
+      Object.defineProperty(performance, 'now', { value: nextTransferTime });
+    </script>
     <script type="module">
       import {opfsList,opfsRead} from '/opfs-worker.js'
       import '/web/install.mjs'
