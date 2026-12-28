@@ -3,7 +3,14 @@ import { once } from 'node:events'
 import { readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 
-const worker = readFileSync('web/coi-serviceworker.js', 'utf8')
+import {
+  bundleOfflineWorker,
+  stampOfflineWorker,
+} from '../../scripts/offline-worker-source.mjs'
+
+const worker = bundleOfflineWorker(
+  readFileSync('web/coi-serviceworker.js', 'utf8'),
+)
 const digest = (value) => createHash('sha256').update(value).digest('base64')
 
 export function workerFor(version, files, htmlVersions = {}) {
@@ -16,7 +23,7 @@ export function workerFor(version, files, htmlVersions = {}) {
     files: Object.fromEntries(entries),
     htmlVersions,
   }
-  return worker.replace('/* OFFLINE_RELEASE */ null', JSON.stringify(release))
+  return stampOfflineWorker(worker, release)
 }
 
 export function sendFile(response, name, { status = 200, body } = {}) {
