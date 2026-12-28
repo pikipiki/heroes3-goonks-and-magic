@@ -1,0 +1,73 @@
+name: Recheck source coverage shard 1
+on:
+  push:
+    branches: ['coverage-witness/**']
+permissions:
+  contents: read
+jobs:
+  measure:
+    name: Measure candidate sources, shard 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - id: checkout_attempt_2
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/**/*.gz
+            !/outputs/**/*.zip
+            !/outputs/**/*.png
+          sparse-checkout-cone-mode: false
+      - if: steps.checkout_attempt_2.outcome == 'failure'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/**/*.gz
+            !/outputs/**/*.zip
+            !/outputs/**/*.png
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - name: Select the measured revision
+        run: |
+          set -euo pipefail
+          if [ 'candidate' = previous ]; then
+            previous="$(sed -n 's/.*COVERAGE_EVIDENCE_SHA: \([0-9a-f]\{40\}\)$/\1/p' .github/workflows/pages.yml)"
+            git fetch origin "$previous" --no-tags --depth=1
+            git checkout --quiet "$previous"
+          fi
+          git rev-parse HEAD
+      - name: Fetch the engine archive selected by the measured revision
+        run: bash tests/quality/stage-package.sh --fetch-archive
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - run: pnpm run build:ui
+      - name: Run the assigned Vitest files and record raw coverage
+        env:
+          SHARD: 1
+          SHARDS: '[1,2,3,4]'
+        run: |
+          set -euo pipefail
+          cd tests/quality
+          total="$(jq length <<< "$SHARDS")"
+          mkdir -p "$RUNNER_TEMP/measure"
+          export QUALIFICATION_FILES="$RUNNER_TEMP/measure/files.json"
+          reporter="$RUNNER_TEMP/qualify-coverage-files.mts"
+          git show "$GITHUB_SHA:tests/quality/qualify-coverage-files.mts" > "$reporter"
+          git rev-parse HEAD > "$RUNNER_TEMP/measure/measured-sha.txt"
+          node_modules/.bin/vitest run --shard="$SHARD/$total" --reporter=default --reporter=blob --outputFile.blob="$RUNNER_TEMP/measure/report.json" --reporter="$reporter" --coverage --coverage.thresholds.lines=0 --coverage.thresholds.statements=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: measure-blob-candidate-1
+          path: ${{ runner.temp }}/measure
+          if-no-files-found: error
