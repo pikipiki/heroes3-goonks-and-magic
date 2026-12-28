@@ -1,9 +1,15 @@
 import {fileURLToPath} from 'node:url';
+import {readFileSync} from 'node:fs';
 import {storybookTest} from '@storybook/addon-vitest/vitest-plugin';
 import {playwright} from '@vitest/browser-playwright';
 import {defineConfig} from 'vitest/config';
 
+const sharedComponents = readFileSync(new URL('../../src/components/material/components.mts', import.meta.url), 'utf8');
+const sharedMuiImports = sharedComponents.matchAll(/\bfrom ['"](@mui\/[^'"]+)['"]/gu);
+const sharedMuiDependencies = Array.from(sharedMuiImports, ([, dependency]) => dependency);
+
 export default defineConfig({
+  optimizeDeps: { include: ['@mui/material/Select', ...sharedMuiDependencies] },
   plugins: [storybookTest({configDir: fileURLToPath(new URL('./.storybook', import.meta.url))})],
   resolve: {dedupe: ['react', 'react-dom']},
   server: {

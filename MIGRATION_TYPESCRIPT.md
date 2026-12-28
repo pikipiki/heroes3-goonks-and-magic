@@ -58,6 +58,9 @@ a repéré des écarts aux règles d’écriture corrigés dans `0fd15328`. Le
 [précontrôle suivant](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52387632916)
 a repéré un import Storybook interrompu et une branche de couverture du
 panneau des sauvegardes. Le panneau retrouve ses quatre mesures à 100 %.
+Sur `7ad4fade`, le rapprochement complet est vert. Le préchargement MUI de
+Storybook corrige ensuite la course de démarrage de Chromium et passe à
+cache neuf dans les deux navigateurs.
 
 ## Suivi commun à Codex, Claude et Antigravity
 
