@@ -91,3 +91,20 @@ Le candidat intègre `4b72ffbf`, correctif des deux outils de qualification UI.
 Le parcours du lecteur corrigé passe dans Chromium et WebKit. Cette fusion
 ne modifie aucun fichier du jeu. Le candidat mobile doit encore reprendre
 le commit de publication UI et passer son précontrôle propre.
+
+Le précontrôle UI `52395224145` est vert et sa qualification exacte
+`52396860977` est en cours. Le périmètre mobile inclut les PR 247 et 248.
+Le brouillon restant de `mobile.mjs` est conservé dans son checkout séparé.
+
+Pages a validé le lot UI `f8051f46` dans `52400971086`. Le candidat mobile
+reprend ce commit et ses preuves. Les types des quatre projets, l’émission
+JavaScript et le registre du code actif passent sur cet assemblage.
+Le précontrôle exact peut démarrer. Attendre le Safari UI `52404648965`
+avant la qualification complète du lot mobile. Le candidat ramène le
+compte à 4 fichiers sur 35, contre 5 pour le site UI en ligne.
+
+Le précontrôle `52404786405` refuse uniquement, dans les tests de la
+matrice de parcours, le rattachement manquant de `web/mobile-fullscreen.mjs`.
+Ce module suit désormais le parcours « Tourner l’écran et jouer en plein
+écran », dont le test existant vérifie le déclenchement et ses gardes.
+Aucun fichier du jeu ne change. Rejouer le précontrôle exact avant de qualifier.

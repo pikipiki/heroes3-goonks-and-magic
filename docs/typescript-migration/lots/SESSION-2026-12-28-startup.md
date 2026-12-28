@@ -43,3 +43,7 @@ Le plein lint passe sur le candidat de démarrage avant le dernier
 alignement. La fusion `eaf314cc` apporte les outils de qualification UI
 et leurs preuves locales. Aucune source du démarrage ne change.
 Attendre Pages et Safari des lots UI puis mobile avant le précontrôle P07.
+
+La publication UI à `f8051f46` et le rattachement mobile `a7dc665f` sont
+intégrés. Le candidat de démarrage conserve ses deux ports et l’exception
+proposée. Attendre la publication du lot mobile pour son précontrôle.
