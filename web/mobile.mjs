@@ -1199,10 +1199,8 @@ function mount() {
   }
   nav.addEventListener('change', (event) => {
     const select = event.target.closest('[data-target-select]')
-    if (!select) return
-    const target = parseBattleTargetValue(select.value)
-    if (!target) return
-    previewBattleTarget(target)
+    if (!select || !select.value) return
+    previewBattleTarget(parseBattleTargetValue(select.value))
     controls()
   })
   function showBattleInspection(refresh = false) {

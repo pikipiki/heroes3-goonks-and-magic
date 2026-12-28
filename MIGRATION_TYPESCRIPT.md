@@ -6,13 +6,33 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P04. Les cinq décisions mobiles suivantes sont composées sur le premier lot. Les trois parcours natifs sont relancés sur la source commune avant de confirmer l’empreinte.
+
+P04. Les décisions mobiles suivent la publication P07 à `13fa7dc5f`. Les preuves des trois parcours natifs restent liées à la même source mobile.
+
 P04. Les trois parcours du moteur liés à l’empreinte mobile du deuxième lot DeepSeek passent, dont l’embuscade et les bannières avec et sans combat.
 
 DeepSeek A. Les cinq décisions mobiles du deuxième lot sont dans une branche P04 distincte et leurs 23 tests ciblés passent. Le vrai moteur doit rejouer les témoins qui suivent le fichier mobile.
 
 P04. Les décisions mobiles du premier lot DeepSeek reprennent sur les sélecteurs P05 publiés. Les suites isolées ont vérifié le rattachement de la source mobile aux témoins natifs. Le précontrôle complet vérifie la composition exacte.
 
-P05. Sélecteurs et onglets P05 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189706429) sur `a8a3f9d1`. Pages et Safari doivent confirmer le nouveau commit de publication.
+P07. Démarrage et hébergement P07 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196794526) sur `9d4d85fb`. Pages et Safari doivent confirmer le nouveau commit de publication.
+
+P05. Les sélecteurs et onglets sont vérifiés par [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196151133) sur `6d6cee325`. Le rapport authentifié indique un appui en portrait et un en paysage.
+
+P07. Le [rejeu WebKit isolé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52198622554) passe sur les sources du candidat. La [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196794526) rejoue le groupe en échec et son rapprochement.
+
+P04. Les [témoins moteur](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196146813) et le [précontrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52197158437) passent pour le lot de décisions mobiles sur P05. [P07 passe son précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52195862214) et occupe la seule [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196794526).
+
+P09. Quatorze conversions antérieures repassent la [première](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52197103719) et la [seconde](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52197115550) vérification sur la base P05. Un nouveau test passe dans la première vague du pilote de vingt.
+
+P05. Les sélecteurs et onglets sont [publiés](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52192046579/attempts/2) sur `6d6cee325`. Le [parcours Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196151133) tourne. Les 18 derniers contrôles complets comptent 11 réussites et 7 échecs.
+
+P04. L’[essai Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189457617) passe sur la géométrie mobile publiée, avec un appui dans chaque orientation. La branche de décisions mobiles sur P05 rejoue le précontrôle après nettoyage d’un minuteur de test.
+
+P05. Les 101 tâches de la [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189706429) sont vertes, avec deux mesures réutilisées et les 992 entrées de couverture vérifiées à 100 % aux quatre mesures. Le commit `6d6cee325` est poussé et [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52192046579) est en cours.
+
+Le deuxième lot A accepte dix modules, sept au premier envoi, en 28 min 30 s. Les cinq modules P04 et les cinq modules P05 sont intégrés dans leurs branches distinctes. Les huit derniers anciens tests du pilote P09 reprennent en parallèle.
 
 P04. La [géométrie mobile est publiée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52186809184) à `8ebedb8c5`. Les dix tâches Pages sont vertes. [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189457617) est en cours.
 
@@ -390,11 +410,11 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 
 | Champ | Valeur |
 | --- | --- |
-| Mise à jour | 27 décembre 2026. P06 est sur Pages et Safari iPhone a terminé le parcours sur cette révision. |
-| Phase en cours | P06 est publié et vérifié dans Safari. P04 attend son push qualifié. |
-| Lot en cours | Les PR 174, 214 à 217 et 219 éliminent les écritures applicatives de HTML en texte. |
+| Mise à jour | 28 décembre 2026. P05 publié et vérifié dans les deux orientations sur Safari iPhone. |
+| Phase en cours | P06 est clos et la géométrie mobile P04 est vérifiée. P04 et P05 poursuivent leurs lots restants. P07 est en qualification. |
+| Lot en cours | Les [sélecteurs et onglets](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/220) sont publiés à `6d6cee325`. Le lot de [décisions mobiles](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/221) a passé son précontrôle et ses trois témoins moteur. |
 | Responsable actif | Codex, avec les branches de préparation isolées. |
-| Prochaine action | Suivre Safari, le comparatif et les rejeux ciblés P04. Lancer la qualification P04 après le précontrôle exact. |
+| Prochaine action | Suivre le rejeu de la [qualification P07](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196794526). Le lot mobile est préparé sur P07 pour le prochain précontrôle exact. |
 | Lot préparé | Accessibilité Storybook. Les PR [68](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/68) à [73](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/73) couvrent les 23 composants et activent les stories de pages. [Qualification en cours](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51817038644). Trois pages supplémentaires sur `quality/accessibility-entry-pages-20261225`. |
 | Lot des stories de pages | Les 23 pages sont couvertes par les PR [73](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/73) et [75](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/75) à [83](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/83). Le lint complet passe et la [qualification des 46 stories](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51818471270) vérifie `7e2d294a`. Les règles ESLint d’accessibilité suivent par petites PR. |
 | Règles d’accessibilité | Alternative d’image dans la [PR 84](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/84), prévention du clic seul dans la [PR 85](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/85), nom des boutons à icône dans la [PR 86](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/86). Leur qualification complète est lancée depuis la pile des 46 stories. |
@@ -402,7 +422,7 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 | Autres lots préparés | Les 46 stories, les trois règles et les corrections axe sont [en qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51822281675). Le guidage du combat est dans la [PR 74](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/74), les directions MUI dans la [PR 90](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/90), les dépendances et la normalisation des codes en ligne dans les PR [89](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/89) et [91](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/91). |
 | Dernier relais | [P06 Armée, troupes et code](docs/typescript-migration/lots/P06-2026-12-26-ARMEE-TROUPES-CODE.md) |
 | Porte avant migration | G0 à G5 ont une [preuve commune](docs/typescript-migration/lots/PORTES-validation-commune-2026-12-23.md) sur `aabf4236`. Une régression rouvre la porte concernée. |
-| Preuve de couverture | Le dernier candidat a passé les quatre fragments et le rapprochement du [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52158839949). |
+| Preuve de couverture | [Qualification P05](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189706429). 992 entrées à 100 % aux quatre mesures. 101 tâches réussies et deux mesures reprises du précontrôle. |
 | Inventaire | [Base historique](docs/typescript-migration/inventory-baseline.csv) à `af811174`, 1 500 entrées. Au bilan, 2 060 MJS/JSX suivis, dont 560 ajoutés. Qualifier les tests, outils, prototypes et générés avant de chiffrer le portage |
 | Backend | B00 qualifié à `ea25acd`, 101 tests et quatre mesures à 100 % sous Node 22 ([CI du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47697132125)). Vérifier à nouveau son SHA avant B01 |
 

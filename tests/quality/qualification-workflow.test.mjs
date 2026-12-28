@@ -173,8 +173,8 @@ it('plays each packaged check once, in the publication and in the qualification'
     'warehouses',
     'wizardry-scroll',
   ])
-  expect(everything).toHaveLength(26)
-  expect(new Set(everything).size).toBe(26)
+  expect(everything).toHaveLength(27)
+  expect(new Set(everything).size).toBe(27)
   expect(qualified.toSorted()).toEqual(everything.toSorted())
   expect(stepWith('packaged-checks.sh 1 2 3\n')).toHaveLength(1)
   expect(stepWith('packaged-checks.sh classic\n')).toHaveLength(1)

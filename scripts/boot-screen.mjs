@@ -1,4 +1,37 @@
 import filesystem from 'node:fs'
+const HOSTING_LOCALES = ['fr', 'en']
+const HOSTING_MESSAGE_KEYS = [
+  'hosting.startup.installExpired',
+  'hosting.startup.installing',
+  'hosting.startup.retriesExhausted',
+  'hosting.startup.retry',
+  'hosting.startup.secureContextRequired',
+  'hosting.startup.workerRequired',
+]
+function hostingCatalogue(locale) {
+  const filename = new URL(`../src/i18n/${locale}.json`, import.meta.url)
+  const catalogue = JSON.parse(filesystem.readFileSync(filename, 'utf8'))
+  if (typeof catalogue !== 'object' || catalogue === null) {
+    throw new TypeError(
+      `Invalid hosting message catalogue: ${filename.pathname}`,
+    )
+  }
+  const messages = {}
+  for (const messageKey of HOSTING_MESSAGE_KEYS) {
+    const message = Reflect.get(catalogue, messageKey)
+    if (typeof message !== 'string') {
+      throw new TypeError(
+        `Missing hosting message ${messageKey}: ${filename.pathname}`,
+      )
+    }
+    messages[messageKey] = message
+  }
+  return JSON.stringify(messages)
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+}
 export function inlineBootScreen(html) {
   return html
     .replace(/<body(\s[^>]*)?>/, '<body$1 data-goonk-boot>')
@@ -15,4 +48,13 @@ export function inlineBootScreen(html) {
         ) +
         '</style></head>',
     )
+}
+export function inlineHostingBootScreen(html) {
+  const catalogues = HOSTING_LOCALES.map((locale) => {
+    const content = hostingCatalogue(locale)
+    return `<meta name="goonk-hosting-messages-${locale}" content="${content}">`
+  })
+  const metadata = catalogues.join('')
+  const booted = inlineBootScreen(html)
+  return booted.replace('</head>', () => `${metadata}</head>`)
 }

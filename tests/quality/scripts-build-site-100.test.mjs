@@ -162,6 +162,32 @@ it('covers build-site guards, bundled base game, packs, and audit output paths',
   )
 
   createSiteFixture(tmp, true, false)
+  nodeFs.rmSync(path.join(tmp, 'web/hosting-bootstrap.mjs'))
+
+  const generatedBootstrap = [
+    "import { location } from './hosted-game-location.mjs'",
+    "import { retry } from './hosting-retry-state.mjs'",
+    "import { gate } from './hosting-startup-gate.mjs'",
+    'export const boot = location + retry + gate',
+  ].join('\n')
+
+  writeTreeFile(tmp, 'generated/web/hosting-bootstrap.mjs', generatedBootstrap)
+  writeTreeFile(
+    tmp,
+    'generated/web/hosted-game-location.mjs',
+    'export const location = 1\n',
+  )
+  writeTreeFile(
+    tmp,
+    'generated/web/hosting-retry-state.mjs',
+    'export const retry = 1\n',
+  )
+
+  writeTreeFile(
+    tmp,
+    'generated/web/hosting-startup-gate.mjs',
+    'export const gate = 1\n',
+  )
 
   const auditOut = path.join(nodeOs.tmpdir(), `goonk-audit-${Date.now()}`)
 
@@ -172,6 +198,34 @@ it('covers build-site guards, bundled base game, packs, and audit output paths',
   })
 
   expect(nodeFs.existsSync(path.join(auditOut, '.nojekyll'))).toBe(true)
+
+  const installedBootstrap = path.join(auditOut, 'hosting-bootstrap.mjs')
+  const offlineShell = nodeFs.readFileSync(
+    path.join(auditOut, 'coi-serviceworker.js'),
+    'utf8',
+  )
+
+  expect(nodeFs.readFileSync(installedBootstrap, 'utf8')).toBe(
+    generatedBootstrap,
+  )
+  await expect(import(installedBootstrap)).resolves.toMatchObject({ boot: 3 })
+  expect(offlineShell).toContain('"hosted-game-location.mjs":')
+  expect(offlineShell).toContain('"hosting-retry-state.mjs":')
+  expect(offlineShell).toContain('"hosting-startup-gate.mjs":')
+
+  const hostingHtml = nodeFs.readFileSync(
+    path.join(auditOut, 'index.html'),
+    'utf8',
+  )
+
+  expect(hostingHtml).toContain('name="goonk-hosting-messages-fr"')
+  expect(hostingHtml).toContain('name="goonk-hosting-messages-en"')
+  expect(hostingHtml).toContain(
+    '&quot;hosting.startup.retry&quot;:&quot;Réessayer&quot;',
+  )
+  expect(hostingHtml).toContain(
+    '&quot;hosting.startup.retry&quot;:&quot;Try again&quot;',
+  )
 
   const catalogue = path.join(auditOut, 'asset-manifest.json')
   const { files } = JSON.parse(nodeFs.readFileSync(catalogue, 'utf8'))

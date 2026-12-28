@@ -324,6 +324,11 @@
     "owner": "migration",
     "role": "historical_evidence"
   },
+  "docs/typescript-migration/evidence/browser-modules/cases/hosting-bootstrap.mts": {
+    "evidence": "docs/typescript-migration/evidence/browser-modules/compare.mjs (hosted startup entry)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "docs/typescript-migration/evidence/browser-modules/cases/i18n.mjs": {
     "evidence": "docs/typescript-migration/lots/P04-k-2026-12-24.md",
     "owner": "migration",
@@ -2099,6 +2104,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/hosted-game-location.mjs": {
+    "evidence": "src/browser/hosted-game-location.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/hosted-invitation-codes.mjs": {
     "evidence": "src/browser/hosted-invitation-codes.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -2226,6 +2236,21 @@
   },
   "generated/web/hosted-turn-notifications.mjs": {
     "evidence": "src/browser/hosted-turn-notifications.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosting-bootstrap.mjs": {
+    "evidence": "src/browser/hosting-bootstrap.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosting-retry-state.mjs": {
+    "evidence": "src/browser/hosting-retry-state.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hosting-startup-gate.mjs": {
+    "evidence": "src/browser/hosting-startup-gate.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -2451,6 +2476,16 @@
   },
   "generated/web/new-building.mjs": {
     "evidence": "src/browser/new-building.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/offline-html-release.mjs": {
+    "evidence": "src/browser/offline-html-release.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/offline-image-mime.mjs": {
+    "evidence": "src/browser/offline-image-mime.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -3404,6 +3439,11 @@
   },
   "scripts/mod-assets.mjs": {
     "evidence": "src/scripts/mod-assets.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
+  },
+  "scripts/offline-worker-source.mjs": {
+    "evidence": "src/scripts/offline-worker-source.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "tooling",
     "role": "generated_reproducible"
   },
@@ -4705,6 +4745,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/hosted-game-location.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosted-game-location.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/hosted-invitation-codes.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hosted-match-create-submit.dom.test.mjs",
@@ -4858,6 +4904,24 @@
   "src/browser/hosted-turn-notifications.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosting-bootstrap.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/runtime-pages.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosting-retry-state.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosting-retry-state.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hosting-startup-gate.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hosting-startup-gate.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5128,6 +5192,18 @@
   "src/browser/new-building.mts": {
     "control": "emitted",
     "evidence": "tests/quality/new-building.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/offline-html-release.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/offline-release-helpers.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/offline-image-mime.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/offline-release-helpers.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -9982,6 +10058,12 @@
     "owner": "tooling",
     "role": "active_tool"
   },
+  "src/scripts/offline-worker-source.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/offline-worker-source.test.mts",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
   "src/scripts/script-policy.mts": {
     "control": "emitted",
     "evidence": "tests/script-policy.test.mjs",
@@ -11506,6 +11588,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/hosted-game-location.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/hosted-join-code.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -11613,6 +11700,21 @@
   },
   "tests/quality/hosted-turn-notifications-views.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/hosting-entry-fixture.mts": {
+    "evidence": "tests/quality/runtime-pages.dom.test.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "tests/quality/hosting-retry-state.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/hosting-startup-gate.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -12465,12 +12567,22 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "tests/quality/offline-release-helpers.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/offline-release-refresh.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
   "tests/quality/offline-release-watch.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/offline-worker-source.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -14574,6 +14686,11 @@
   },
   "web/hosted-turn-notifications.mjs": {
     "evidence": "Déplacé vers generated/web/hosted-turn-notifications.mjs, URL publique inchangée.",
+    "owner": "frontend",
+    "role": "removed"
+  },
+  "web/hosting-bootstrap.mjs": {
+    "evidence": "Déplacé vers generated/web/hosting-bootstrap.mjs, URL publique racine inchangée.",
     "owner": "frontend",
     "role": "removed"
   },

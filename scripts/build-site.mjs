@@ -1,5 +1,5 @@
 import {fetchEnginePackage} from '../web/engine-startup.mjs';
-import {inlineBootScreen} from './boot-screen.mjs';
+import {inlineHostingBootScreen} from './boot-screen.mjs';
 import {versionModuleImports,versionStylesheetImports,versionScriptTags,createRuntimeVersion} from './version-runtime.mjs';
 import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import os from 'node:os';
@@ -9,6 +9,8 @@ import {visitBaseGame} from './base-game.mjs';
 import {makeManifest} from './assets.mjs';import {renderPage} from './page.mjs';
 import {publishCampaignMedia} from './publish-campaign-media.mjs';
 import {copyPublicTree,copyPublicWeb} from './copy-public-tree.mjs';
+import {findBrowserModuleFile} from './browser-module-resolution.mts';
+import {bundleOfflineWorker,stampOfflineWorker} from './offline-worker-source.mjs';
 import {copyModAssets} from './mod-assets.mjs';
 import {buildCreatureCombatProfiles} from './build-creature-combat-profiles.mjs';
 const root=path.resolve(process.env.GOONK_ENGINE_DIR||'work/vcmi-wasm/emscripten/html5'),data=path.resolve('work/game-data/homm3eng/home/web_user/.local/share/vcmi'),dist=process.env.GOONK_AUDIT_OUTPUT?path.resolve(process.env.GOONK_AUDIT_OUTPUT):path.resolve('dist');
@@ -55,8 +57,16 @@ const engineBuild={memoryVersion:1,runtimeVersion,wasm:runtimeNames['vcmiclient.
 for(const name of moduleFiles.filter(name=>/\.(mjs|js)$/.test(name))){const file=path.join(dist,'web',name);fs.writeFileSync(file,versionModuleImports(fs.readFileSync(file,'utf8'),runtimeVersion));}
 for(const name of moduleFiles.filter(name=>name.endsWith('.css'))){const file=path.join(dist,'web',name);fs.writeFileSync(file,versionStylesheetImports(fs.readFileSync(file,'utf8'),runtimeVersion));}
 html=versionScriptTags(versionModuleImports(html,runtimeVersion),runtimeVersion);
-fs.copyFileSync('web/hosting-bootstrap.mjs',path.join(dist,'hosting-bootstrap.mjs'));
-let index=inlineBootScreen(fs.readFileSync('web/hosting-index.html','utf8'));let storagePage=fs.readFileSync('web/storage.html','utf8');
+const hostingBootstrap=findBrowserModuleFile(process.cwd(),'web/hosting-bootstrap.mjs');
+const hostingDirectory=path.dirname(hostingBootstrap);
+const hostingModules=['hosting-bootstrap.mjs'];
+if(hostingDirectory===path.resolve('generated/web')){
+ hostingModules.push('hosted-game-location.mjs','hosting-retry-state.mjs','hosting-startup-gate.mjs');
+}
+for(const name of hostingModules){
+ fs.copyFileSync(path.join(hostingDirectory,name),path.join(dist,name));
+}
+let index=inlineHostingBootScreen(fs.readFileSync('web/hosting-index.html','utf8'));let storagePage=fs.readFileSync('web/storage.html','utf8');
 index=versionScriptTags(versionModuleImports(index,runtimeVersion),runtimeVersion);storagePage=versionScriptTags(versionModuleImports(storagePage,runtimeVersion),runtimeVersion);
 const loadScript=url=>fs.readFileSync(path.join(dist,url.split('?')[0])),gameScripts=authorizeExternalScripts(html,loadScript),indexScripts=authorizeExternalScripts(index,loadScript);
 html=gameScripts.html;index=indexScripts.html;const rootScripts=fs.readdirSync(dist).filter(name=>/\.(mjs|js)$/.test(name));
@@ -68,7 +78,6 @@ fs.writeFileSync(path.join(dist,'_headers'),'/*\n  Cross-Origin-Opener-Policy: s
 console.log('Site statique créé dans '+dist+' — données Heroes III et mods hébergés.');
 
 fs.writeFileSync(path.join(dist,'index.html'),index);
-fs.copyFileSync('web/hosting-bootstrap.mjs',path.join(dist,'hosting-bootstrap.mjs'));
 // Stamp HTML so a CDN-injected snippet cannot invalidate the whole cache install.
 const htmlVersions={};
 for(const file of ['index.html','game.html','storage.html']){
@@ -79,12 +88,12 @@ for(const file of ['index.html','game.html','storage.html']){
 }
 // Hash the final files, including integrity attributes and the generated manifest.
 const shellFiles=['index.html','game.html','storage.html','asset-manifest.json','engine-build.json',
- 'hosting-bootstrap.mjs','opfs-worker.js','mini-lz4.js','dialogs.js','dosvcmi.png',...Object.values(runtimeNames),
+ ...hostingModules,'opfs-worker.js','mini-lz4.js','dialogs.js','dosvcmi.png',...Object.values(runtimeNames),
  ...fs.readdirSync(path.join(dist,'web'),{recursive:true,withFileTypes:true})
    .filter(entry=>entry.isFile()&&entry.name!=='coi-serviceworker.js'&&!entry.name.endsWith('.html'))
    .map(entry=>path.relative(dist,path.join(entry.parentPath,entry.name)).split(path.sep).map(encodeURIComponent).join('/'))];
 const shellHashes=Object.fromEntries(shellFiles.sort().map(file=>[file,crypto.createHash('sha256').update(fs.readFileSync(path.join(dist,decodeURIComponent(file)))).digest('base64')]));
-const worker=fs.readFileSync('web/coi-serviceworker.js','utf8');
+const worker=bundleOfflineWorker(fs.readFileSync('web/coi-serviceworker.js','utf8'));
 const shellId=crypto.createHash('sha256').update(worker).update(JSON.stringify(shellHashes)).digest('hex').slice(0,24);
-fs.writeFileSync(path.join(dist,'coi-serviceworker.js'),worker.replace('/* OFFLINE_RELEASE */ null',JSON.stringify({id:shellId,files:shellHashes,htmlVersions})));
+fs.writeFileSync(path.join(dist,'coi-serviceworker.js'),stampOfflineWorker(worker,{id:shellId,files:shellHashes,htmlVersions}));
 fs.writeFileSync(path.join(dist,'.nojekyll'),'');

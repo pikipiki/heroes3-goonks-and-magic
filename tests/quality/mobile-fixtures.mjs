@@ -134,7 +134,35 @@ function installBrowserGlobals(frames, resizeObservers) {
   vi.stubGlobal('scrollTo', vi.fn())
 }
 
+function trackFixtureIntervals(owner) {
+  const calls = vi.spyOn(owner, 'setInterval')
+
+  return () => {
+    for (const result of calls.mock.results) {
+      if (result.type === 'return') owner.clearInterval(result.value)
+    }
+
+    calls.mockRestore()
+  }
+}
+
+function trackMobileTimers() {
+  if (vi.isFakeTimers()) return undefined
+
+  const clearGlobalIntervals = trackFixtureIntervals(globalThis)
+  const clearWindowIntervals =
+    window.setInterval === globalThis.setInterval
+      ? undefined
+      : trackFixtureIntervals(window)
+
+  return () => {
+    clearWindowIntervals?.()
+    clearGlobalIntervals()
+  }
+}
+
 export function installMobileEnv({ language = 'fr' } = {}) {
+  const clearMobileTimers = trackMobileTimers()
   localeSession.language = language
   const frames = []
   const resizeObservers = []
@@ -189,6 +217,7 @@ export function installMobileEnv({ language = 'fr' } = {}) {
       for (const callback of queued) callback(timestamp)
     },
     restore() {
+      clearMobileTimers?.()
       if (originalStyleIterator === undefined) {
         delete CSSStyleDeclaration.prototype[Symbol.iterator]
       } else {
