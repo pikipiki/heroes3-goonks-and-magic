@@ -12,7 +12,7 @@ import {
   SkillTree,
   SpellPicker,
   UpgradeQuote,
-} from '../../src/ui/game/recruitment-battle.jsx'
+} from '../../src/components/game/recruitment-battle.mts'
 import { iconURL, renderInGameTheme } from './src-ui-fixtures.mjs'
 
 const user = userEvent.setup()

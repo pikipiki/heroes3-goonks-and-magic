@@ -1,8 +1,8 @@
 import React from 'react';
 import {configure} from 'storybook/test';
 import {Box, ThemeProvider} from '../../../src/ui/components.mjs';
-import {heroesReferenceTheme} from '../../../src/ui/heroes-kit.mjs';
-import '../../../src/ui/heroes-kit.css';
+import {heroesReferenceTheme} from '../../../src/components/game/heroes-kit.mts';
+import '../../../src/styles/heroes-kit.css';
 
 const VISIBLE_LIMIT_MS = 10_000;
 

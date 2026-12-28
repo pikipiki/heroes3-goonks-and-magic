@@ -6,7 +6,7 @@ import {
   CopyCodeField,
   MediaViewer,
   NativeDialogForm,
-} from '../../src/ui/game/services.jsx'
+} from '../../src/components/game/services.mts'
 import { failImage, reportPlayback } from './browser-signal-fixtures.mjs'
 import { reactPlayer, inReact } from './react-player-fixtures.mjs'
 import { iconURL, renderInGameTheme } from './src-ui-fixtures.mjs'

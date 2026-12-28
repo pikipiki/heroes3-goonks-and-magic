@@ -3,8 +3,8 @@
 Codex, 28 décembre 2026. Préparation sur `migration/p05-ui-261228`, base
 `19956cb87261929763a57fc0d79934d1294828c5`. Checkpoint préventif, compteur de contexte non exposé. 13 fichiers restent
 sur 35 dans la branche empilée et 28 dans la publication du lot 1.
-Treize nouveaux appels DeepSeek réglés depuis le début de la session.
-Coût cumulé au tarif plafond : 0,043408584 USD. La vague des compositions a réservé au plus 0,958464 USD. La dernière vague a produit les candidats de
+Dix-neuf nouveaux appels DeepSeek réglés depuis le début de la session.
+Coût cumulé au tarif plafond : 0,072466092 USD. Aucune réservation restante pour ces vagues. La dernière vague a produit les candidats de
 sélection vers le haut et d’onglets verticaux. Le candidat SplitButton a
 été refusé par le contrôle d’imports au premier essai. Aucun nouvel appel
 pendant la pause Safari.
@@ -151,9 +151,32 @@ commit. Incorporer le correctif à la qualification commune du lot 2.
   `delegated/p05-ui-compositions-261228` et `delegated/p05-ui-game-261228`.
   Le total des réservations de ces deux vagues est inférieur à 1,93 USD.
 
+## Compositions et services en cours
+
+- Les six candidats DeepSeek ont été livrés dans les artefacts
+  `18083666263` et `18081493918` du registre privé. Tous les appels sont
+  réglés. `services.jsx` est converti localement, sans demande au modèle.
+- Les composants de jeu ont été déplacés dans `src/components/game/` et
+  découpés avec leurs types. Les composants de présentation et leur thème
+  de référence se trouvent sous `src/components/game/kit/`. Les imports des
+  stories, de l’audit UI et des tests ont été raccordés. Les anciens fichiers
+  JavaScript sont encore présents avant validation finale.
+- Types UI stricts et 27 tests ciblés passent. Le contrôle de couverture
+  ciblé reste rouge à 99,42 % des instructions, 98,32 % des branches,
+  100 % des fonctions et 99,40 % des lignes. Les cinq points à couvrir
+  concernent FittedText, MediaViewer, NativeDialogForm, SaveRecoveryPanel et
+  la clé du tableau du kit. Le lint des nouvelles sources reste à faire.
+- Les variantes sources avant découpage sont conservées sous
+  `/private/tmp/goonk-261228-safari/compositions-local-sources`. Le worktree
+  `/private/tmp/goonk-migration-261228` est sur
+  `migration/p05-ui-utilities-261228` à `066dada6`, avec le diff local.
+  Les trois PR de bibliothèque, thème et utilitaires sont ouvertes en plus
+  des PR natives 237 à 240. Rien du lot 2 n’est encore sur `main`.
+
 ## Suite
 
-Intégrer les compositions candidates. Reporter la correction Safari avant la qualification, puis
-traiter les compositions et retirer `src/ui`. DeepSeek écrit par fichier
-avec ses usages et ses types. Codex garde `services.jsx` et `runtime.mjs`.
-Restent 8 des 23 fichiers UI, puis 5 du périmètre mobile et démarrage.
+Résoudre la couverture et le lint des compositions avant de retirer leurs
+anciens fichiers. Convertir `runtime.mjs` localement, puis sortir les
+consommateurs restants de `src/ui`. Intégrer le correctif Safari de la PR 241
+et effectuer la qualification commune du lot 2. Il reste 8 des 23 fichiers
+UI dans les commits et 5 fichiers pour les lots mobile et démarrage.

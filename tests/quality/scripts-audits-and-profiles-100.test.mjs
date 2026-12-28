@@ -67,7 +67,7 @@ it('covers audit-ui-components happy path and all validation failure guards', as
             )
           }
 
-          if (text.startsWith('src/ui/')) return 'export const ok = 1'
+          if (text.startsWith('src/')) return 'export const ok = 1'
 
           return 'export function render() {\nconst node = document.createElement("div")\nreturn "<button>Go</button>"\n}\n'
         },

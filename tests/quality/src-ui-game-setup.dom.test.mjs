@@ -10,7 +10,7 @@ import {
   ScenarioCard,
   SearchFilterBar,
   TransferPanel,
-} from '../../src/ui/game/setup-hero.jsx'
+} from '../../src/components/game/setup-hero.mts'
 import { reactPlayer } from './react-player-fixtures.mjs'
 import { iconURL, renderInGameTheme } from './src-ui-fixtures.mjs'
 

@@ -8,7 +8,7 @@ for(const [id,[name,source]]of Object.entries(gameComponentRegistry)){
  if(!components.some(component=>component[0]===id))throw Error('Unknown implementation '+id);
  if(!new RegExp('export function '+name+'\\(').test(fs.readFileSync(source,'utf8')))throw Error('Missing implementation '+name);
 }
-const muiSources=['src/ui/heroes-kit.mjs','src/ui/fitted-text.jsx','src/ui/game/shared.jsx',...new Set(Object.values(gameComponentRegistry).map(([,source])=>source))];
+const muiSources=['src/components/game/kit/controls.tsx','src/components/game/kit/details.tsx','src/components/game/kit/layout.tsx','src/components/game/kit/resources.tsx','src/components/game/FittedText/FittedText.tsx','src/components/game/shared.tsx',...new Set(Object.values(gameComponentRegistry).map(([,source])=>source))];
 const nonMui=muiOnlyViolations(muiSources,source=>fs.readFileSync(source,'utf8'));if(nonMui.length)throw Error('Use MUI components: '+nonMui.join(', '));
 const inventory=JSON.parse(fs.readFileSync('docs/ui-audit/inventory.json','utf8'));
 const ids=new Set(components.map(([id])=>id));

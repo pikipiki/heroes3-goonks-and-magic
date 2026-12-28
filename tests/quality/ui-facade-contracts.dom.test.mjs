@@ -4,19 +4,28 @@ import typescript from 'typescript'
 import { expect, it } from 'vitest'
 import * as mui from '../../src/ui/components.mts'
 import muiSource from '../../src/ui/components.mts?raw'
-import * as game from '../../src/ui/game-components.mjs'
-import gameSource from '../../src/ui/game-components.mjs?raw'
-import { RecruitmentRoster } from '../../src/ui/game/recruitment-battle.jsx'
-import { GameUIProvider } from '../../src/ui/game/shared.jsx'
+import * as game from '../../src/components/game/game-components.mts'
+import gameSource from '../../src/components/game/game-components.mts?raw'
+import { RecruitmentRoster } from '../../src/components/game/recruitment-battle.mts'
+import { GameUIProvider } from '../../src/components/game/shared.js'
 import * as native from '../../web/ui/components.mjs'
 import nativeSource from '../../web/ui/components.mjs?raw'
 import * as material from '../../web/ui/material-components.mjs'
 import materialSource from '../../web/ui/material-components.mjs?raw'
 import { renderPreparedNodes } from '../../web/ui/render.mjs'
 
+import kitSource from '../../src/components/game/heroes-kit.mts?raw'
+import setupSource from '../../src/components/game/setup-hero.mts?raw'
+import battleSource from '../../src/components/game/recruitment-battle.mts?raw'
+import servicesSource from '../../src/components/game/services.mts?raw'
+
 const facades = [
+  ['src/components/game/services.mts', servicesSource],
+  ['src/components/game/recruitment-battle.mts', battleSource],
+  ['src/components/game/setup-hero.mts', setupSource],
+  ['src/components/game/heroes-kit.mts', kitSource],
   ['src/ui/components.mts', muiSource],
-  ['src/ui/game-components.mjs', gameSource],
+  ['src/components/game/game-components.mts', gameSource],
   ['web/ui/components.mjs', nativeSource],
   ['web/ui/material-components.mjs', materialSource],
 ]

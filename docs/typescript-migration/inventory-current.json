@@ -6855,6 +6855,273 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/game/ArmyGrid/ArmyGrid.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-setup.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/BattleHUD/BattleHUD.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-battle.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/BattleResult/BattleResult.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-battle.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/BuildingProject/BuildingProject.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-battle.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/ConsequenceSummary/ConsequenceSummary.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-services.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/CopyCodeField/CopyCodeField.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-services.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/CreatureDetails/CreatureDetails.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-battle.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/EvolutionPicker/EvolutionPicker.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-battle.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/FittedText/FittedText.test.tsx": {
+    "evidence": "Vitest : composant de jeu, rôle et contrat",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/game/FittedText/FittedText.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/HeroHireCard/HeroHireCard.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-battle.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/HeroIdentityCard/HeroIdentityCard.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-setup.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/InventoryGrid/InventoryGrid.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-setup.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/KingdomChrome/KingdomChrome.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-setup.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/KingdomRanking/KingdomRanking.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-services.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/MarketTradePanel/MarketTradePanel.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-services.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/MediaViewer/MediaViewer.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-services.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/NativeDialogForm/NativeDialogForm.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-services.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/NativeDialogForm/validateDialogField.ts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-services.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/PlayerSetup/PlayerSetup.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-setup.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/RecruitmentRoster/RecruitmentRoster.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-battle.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/RuleOptionRow/RuleOptionRow.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-services.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/SaveRecoveryPanel/SaveRecoveryPanel.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-services.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/ScenarioCard/ScenarioCard.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-setup.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/SearchFilterBar/SearchFilterBar.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-setup.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/SkillTree/SkillTree.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-battle.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/SpellPicker/SpellPicker.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-battle.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/StorageUsage/StorageUsage.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-services.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/TransferPanel/TransferPanel.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-setup.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/UpgradeQuote/UpgradeQuote.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-game-battle.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/game-components.mts": {
+    "control": "facade",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/heroes-kit.mts": {
+    "control": "facade",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/kit/controls.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/kit/details.test.tsx": {
+    "evidence": "Vitest : composant de jeu, rôle et contrat",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/game/kit/details.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/kit/layout.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/kit/reference-palette.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/kit/reference-theme-surfaces.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/kit/reference-theme.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/kit/resources.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/recruitment-battle.mts": {
+    "control": "facade",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/services.mts": {
+    "control": "facade",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/setup-hero.mts": {
+    "control": "facade",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/game/shared.test.tsx": {
+    "evidence": "Vitest : composant de jeu, rôle et contrat",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/components/game/shared.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/guild/KingdomField/KingdomField.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -10389,16 +10656,45 @@
     "owner": "frontend",
     "role": "removed"
   },
+  "src/ui/fitted-text.jsx": {
+    "evidence": "src/components/game/FittedText/FittedText.tsx",
+    "owner": "frontend",
+    "role": "removed"
+  },
   "src/ui/game-component-registry.mjs": {
     "evidence": "src/utils/game-component-registry.mts",
     "owner": "frontend",
     "role": "removed"
   },
   "src/ui/game-components.mjs": {
-    "control": "facade",
-    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "evidence": "src/components/game/game-components.mts",
     "owner": "frontend",
-    "role": "active_source"
+    "role": "removed"
+  },
+  "src/ui/game/recruitment-battle.jsx": {
+    "evidence": "src/components/game/recruitment-battle.mts",
+    "owner": "frontend",
+    "role": "removed"
+  },
+  "src/ui/game/services.jsx": {
+    "evidence": "src/components/game/services.mts",
+    "owner": "frontend",
+    "role": "removed"
+  },
+  "src/ui/game/setup-hero.jsx": {
+    "evidence": "src/components/game/setup-hero.mts",
+    "owner": "frontend",
+    "role": "removed"
+  },
+  "src/ui/game/shared.jsx": {
+    "evidence": "src/components/game/shared.tsx",
+    "owner": "frontend",
+    "role": "removed"
+  },
+  "src/ui/heroes-kit.mjs": {
+    "evidence": "src/components/game/heroes-kit.mts",
+    "owner": "frontend",
+    "role": "removed"
   },
   "src/ui/radar-runtime.mjs": {
     "evidence": "src/utils/radar-runtime.mts",

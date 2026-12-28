@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import {expect, fn, waitFor, within} from 'storybook/test';
 import {Typography} from '../../../src/ui/components.mjs';
-import {ConfirmDialog, HeroesButton} from '../../../src/ui/heroes-kit.mjs';
+import {ConfirmDialog, HeroesButton} from '../../../src/components/game/heroes-kit.mts';
 
 function RecruitmentConfirmation({labels, onConfirm}) {
   const [open, setOpen] = useState(false);

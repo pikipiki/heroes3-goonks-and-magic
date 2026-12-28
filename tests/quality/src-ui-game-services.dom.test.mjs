@@ -7,7 +7,7 @@ import {
   RuleOptionRow,
   SaveRecoveryPanel,
   StorageUsage,
-} from '../../src/ui/game/services.jsx'
+} from '../../src/components/game/services.mts'
 import { clearFilePick } from './browser-signal-fixtures.mjs'
 import { inReact, reactPlayer } from './react-player-fixtures.mjs'
 import { iconURL, renderInGameTheme } from './src-ui-fixtures.mjs'

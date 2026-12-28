@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Box, Stack, Typography, TextField, MenuItem, Alert, Chip } from "../../../src/ui/components.mjs";
-import { HeroesPanel, CreatureArt } from "../../../src/ui/heroes-kit.mjs";
-import * as UI from "../../../src/ui/game-components.mjs";
+import { HeroesPanel, CreatureArt } from "../../../src/components/game/heroes-kit.mts";
+import * as UI from "../../../src/components/game/game-components.mts";
 import { gameComponentRegistry } from "../../../src/ui/game-component-registry.mjs";
 import report from "../../ui-audit/component-needs.json";
 import creatures from "../../../mod/goonk/Content/config/creatures.json";

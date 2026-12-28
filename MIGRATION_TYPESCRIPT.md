@@ -49,8 +49,10 @@ Le lot 2 reprend. Les cinq ports natifs, les finitions, la façade, les
 panneaux détachés, trois contrôles partagés et le thème passent leurs tests
 ciblés, ainsi que les trois utilitaires natifs. Il reste 13 fichiers sur
 35 sur la branche de travail et 28 sur
-`main`. Treize nouveaux appels DeepSeek totalisent 0,043408584 USD au tarif
-plafond. Des demandes portant sur six autres compositions sont en cours.
+`main`. Dix-neuf nouveaux appels DeepSeek totalisent 0,072466092 USD au
+tarif plafond. Les six candidats de compositions et le port local des
+services compilent et passent 27 tests ciblés. Ces ports restent locaux
+jusqu’à la clôture du contrôle de couverture et du lint.
 
 ## Suivi commun à Codex, Claude et Antigravity
 

@@ -2,8 +2,8 @@ import { act, createElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, vi } from 'vitest'
 import { ThemeProvider } from '@mui/material/styles'
-import { heroesReferenceTheme } from '../../src/ui/heroes-kit.mjs'
-import { GameUIProvider } from '../../src/ui/game/shared.jsx'
+import { heroesReferenceTheme } from '../../src/components/game/heroes-kit.mts'
+import { GameUIProvider } from '../../src/components/game/shared.js'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 export const iconURL = (key) => `/icons/${key}.png`

@@ -1,7 +1,7 @@
 import { screen, within } from 'storybook/test'
 import React, { act, createElement } from 'react'
 import { expect, it, vi } from 'vitest'
-import { FittedText } from '../../src/ui/fitted-text.jsx'
+import { FittedText } from '../../src/components/game/FittedText/FittedText.js'
 import {
   ActionDock,
   ArmySlot,
@@ -20,7 +20,7 @@ import {
   ResourceStrip,
   ScreenShell,
   StatGrid,
-} from '../../src/ui/heroes-kit.mjs'
+} from '../../src/components/game/heroes-kit.mts'
 import { disposeRadar, renderRadar } from '../../src/utils/radar-runtime.mts'
 import {
   Action,
@@ -32,8 +32,8 @@ import {
   Picture,
   SelectField,
   Status,
-} from '../../src/ui/game/shared.jsx'
-import * as gameComponents from '../../src/ui/game-components.mjs'
+} from '../../src/components/game/shared.js'
+import * as gameComponents from '../../src/components/game/game-components.mts'
 import { signalWindow } from './browser-signal-fixtures.mjs'
 import {
   chooseMuiSelectOption,

@@ -1,8 +1,8 @@
 import React,{useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {ThemeProvider,Box,Stack,Typography,FormControl,InputLabel,Select,MenuItem,Alert} from '../../../src/ui/components.mjs';
-import {heroesReferenceTheme,HeroesPanel} from '../../../src/ui/heroes-kit.mjs';
-import '../../../src/ui/heroes-kit.css';
+import {heroesReferenceTheme,HeroesPanel} from '../../../src/components/game/heroes-kit.mts';
+import '../../../src/styles/heroes-kit.css';
 function Review({data,error}){
  const [screen,setScreen]=useState('fort'),[size,setSize]=useState('360x640');
  const sample=data?.samples.find(s=>s.screen===screen&&s.width+'x'+s.height===size);

@@ -11,7 +11,7 @@ const fixture = await build({
     contents: `
       import React from 'react';
       import {createRoot} from 'react-dom/client';
-      import {MediaViewer} from './src/ui/game/services.jsx';
+      import {MediaViewer} from './src/components/game/services.mts';
       const root = createRoot(document.querySelector('main'));
       const showMedia = (src, kind = 'video') => {
         root.render(React.createElement(MediaViewer, {src, kind, title: 'Source test'}));

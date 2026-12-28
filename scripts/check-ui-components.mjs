@@ -1,6 +1,8 @@
 import filesystem from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+import { parse } from '@babel/parser'
+import { traverseFast } from '@babel/types'
 const uiModulePattern = /^web\/.*\.mjs$/
 const SOURCE_TEST_PATTERN = /\.test\.[jt]sx?$/u
 const srcModulePattern = /^src\/.*\.[cm]?[jt]sx?$/
@@ -16,9 +18,10 @@ const PROJECT_COMPONENT_PATTERN =
 const uiImportPattern =
   /from\s*['"][^'"]*\/ui\/(?:material-components|components|primitives|screen|action-dock|menu|heroes-kit|game-components)(?:\.[cm]?[jt]sx?)?['"]/u
 const muiFilePattern =
-  /^(?:src\/ui\/(?:game\/.*\.[jt]sx|heroes-kit\.mjs|fitted-text\.jsx)|docs\/design-prototypes\/material3\/(?:design-system\.mjs|component-inventory\.mjs|game-component-examples\.jsx))$/
+  /^(?:src\/ui\/(?:game\/.*\.[jt]sx|heroes-kit\.mjs|fitted-text\.jsx)|src\/components\/game\/.*\.tsx|docs\/design-prototypes\/material3\/(?:design-system\.mjs|component-inventory\.mjs|game-component-examples\.jsx))$/
+const nativeJsxPattern = /<[a-z][\w-]*(?:\s|\/?>)/u
 const nativeMarkupPattern =
-  /<[a-z][\w-]*(?:\s|\/?>)|\b(?:h|createElement)\s*\(\s*['"][a-z]|\bdocument\.createElement\s*\(|\.innerHTML\s*=|\bcomponent\s*[:=]\s*['"](?:button|input|select|textarea|dialog)['"]/u
+  /\b(?:h|createElement)\s*\(\s*['"][a-z]|\bdocument\.createElement\s*\(|\.innerHTML\s*=|\bcomponent\s*[:=]\s*['"](?:button|input|select|textarea|dialog)['"]/u
 const webModulePattern = /^web\/.*\.mjs$/
 const nativeButtonPattern = /document\.createElement\(\s*['"]button['"]\s*\)/u
 const cssFilePattern = /^(?:web|src)\/.*\.css$/
@@ -61,12 +64,35 @@ export function importsUiLibrary(source, path = '') {
     NATIVE_RUNTIME_ADAPTERS.has(path) && NATIVE_RUNTIME_IMPORT.test(source)
   return hasSharedRuntime || uiImportPattern.test(source)
 }
+function hasNativeJsx(source) {
+  const syntax = parse(source, {
+    sourceType: 'module',
+    plugins: ['jsx', 'typescript'],
+  })
+  let found = false
+  traverseFast(syntax, (node) => {
+    if (node.type !== 'JSXOpeningElement') {
+      return
+    }
+    const tag = node.name
+    if (tag.type === 'JSXIdentifier' && /^[a-z]/u.test(tag.name)) {
+      found = true
+    }
+  })
+  return found
+}
 export function muiOnlyViolations(files, read) {
   return files
     .filter((file) => muiFilePattern.test(file))
     .filter((file) => {
       const source = read(file)
-      return nativeMarkupPattern.test(source)
+      if (nativeMarkupPattern.test(source)) {
+        return true
+      }
+      return (
+        nativeJsxPattern.test(source) &&
+        (!file.endsWith('.tsx') || hasNativeJsx(source))
+      )
     })
 }
 export function nativeActionViolations(files, read) {

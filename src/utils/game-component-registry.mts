@@ -1,31 +1,88 @@
 import type { GameComponentRegistry } from './game-component-registry.types.mjs'
 
 export const gameComponentRegistry: GameComponentRegistry = {
-  calendar: ['KingdomChrome', 'src/ui/game/setup-hero.jsx'],
-  search: ['SearchFilterBar', 'src/ui/game/setup-hero.jsx'],
-  scenario: ['ScenarioCard', 'src/ui/game/setup-hero.jsx'],
-  players: ['PlayerSetup', 'src/ui/game/setup-hero.jsx'],
-  hero: ['HeroIdentityCard', 'src/ui/game/setup-hero.jsx'],
-  army: ['ArmyGrid', 'src/ui/game/setup-hero.jsx'],
-  inventory: ['InventoryGrid', 'src/ui/game/setup-hero.jsx'],
-  transfer: ['TransferPanel', 'src/ui/game/setup-hero.jsx'],
-  details: ['CreatureDetails', 'src/ui/game/recruitment-battle.jsx'],
-  'evolution-grid': ['EvolutionPicker', 'src/ui/game/recruitment-battle.jsx'],
-  roster: ['RecruitmentRoster', 'src/ui/game/recruitment-battle.jsx'],
-  building: ['BuildingProject', 'src/ui/game/recruitment-battle.jsx'],
-  hire: ['HeroHireCard', 'src/ui/game/recruitment-battle.jsx'],
-  spells: ['SpellPicker', 'src/ui/game/recruitment-battle.jsx'],
-  skills: ['SkillTree', 'src/ui/game/recruitment-battle.jsx'],
-  upgrade: ['UpgradeQuote', 'src/ui/game/recruitment-battle.jsx'],
-  trade: ['MarketTradePanel', 'src/ui/game/services.jsx'],
-  ranking: ['KingdomRanking', 'src/ui/game/services.jsx'],
-  'battle-hud': ['BattleHUD', 'src/ui/game/recruitment-battle.jsx'],
-  result: ['BattleResult', 'src/ui/game/recruitment-battle.jsx'],
-  save: ['SaveRecoveryPanel', 'src/ui/game/services.jsx'],
-  storage: ['StorageUsage', 'src/ui/game/services.jsx'],
-  rules: ['RuleOptionRow', 'src/ui/game/services.jsx'],
-  copy: ['CopyCodeField', 'src/ui/game/services.jsx'],
-  dynamic: ['NativeDialogForm', 'src/ui/game/services.jsx'],
-  media: ['MediaViewer', 'src/ui/game/services.jsx'],
-  consequences: ['ConsequenceSummary', 'src/ui/game/services.jsx'],
+  calendar: [
+    'KingdomChrome',
+    'src/components/game/KingdomChrome/KingdomChrome.tsx',
+  ],
+  search: [
+    'SearchFilterBar',
+    'src/components/game/SearchFilterBar/SearchFilterBar.tsx',
+  ],
+  scenario: [
+    'ScenarioCard',
+    'src/components/game/ScenarioCard/ScenarioCard.tsx',
+  ],
+  players: ['PlayerSetup', 'src/components/game/PlayerSetup/PlayerSetup.tsx'],
+  hero: [
+    'HeroIdentityCard',
+    'src/components/game/HeroIdentityCard/HeroIdentityCard.tsx',
+  ],
+  army: ['ArmyGrid', 'src/components/game/ArmyGrid/ArmyGrid.tsx'],
+  inventory: [
+    'InventoryGrid',
+    'src/components/game/InventoryGrid/InventoryGrid.tsx',
+  ],
+  transfer: [
+    'TransferPanel',
+    'src/components/game/TransferPanel/TransferPanel.tsx',
+  ],
+  details: [
+    'CreatureDetails',
+    'src/components/game/CreatureDetails/CreatureDetails.tsx',
+  ],
+  'evolution-grid': [
+    'EvolutionPicker',
+    'src/components/game/EvolutionPicker/EvolutionPicker.tsx',
+  ],
+  roster: [
+    'RecruitmentRoster',
+    'src/components/game/RecruitmentRoster/RecruitmentRoster.tsx',
+  ],
+  building: [
+    'BuildingProject',
+    'src/components/game/BuildingProject/BuildingProject.tsx',
+  ],
+  hire: ['HeroHireCard', 'src/components/game/HeroHireCard/HeroHireCard.tsx'],
+  spells: ['SpellPicker', 'src/components/game/SpellPicker/SpellPicker.tsx'],
+  skills: ['SkillTree', 'src/components/game/SkillTree/SkillTree.tsx'],
+  upgrade: [
+    'UpgradeQuote',
+    'src/components/game/UpgradeQuote/UpgradeQuote.tsx',
+  ],
+  trade: [
+    'MarketTradePanel',
+    'src/components/game/MarketTradePanel/MarketTradePanel.tsx',
+  ],
+  ranking: [
+    'KingdomRanking',
+    'src/components/game/KingdomRanking/KingdomRanking.tsx',
+  ],
+  'battle-hud': ['BattleHUD', 'src/components/game/BattleHUD/BattleHUD.tsx'],
+  result: ['BattleResult', 'src/components/game/BattleResult/BattleResult.tsx'],
+  save: [
+    'SaveRecoveryPanel',
+    'src/components/game/SaveRecoveryPanel/SaveRecoveryPanel.tsx',
+  ],
+  storage: [
+    'StorageUsage',
+    'src/components/game/StorageUsage/StorageUsage.tsx',
+  ],
+  rules: [
+    'RuleOptionRow',
+    'src/components/game/RuleOptionRow/RuleOptionRow.tsx',
+  ],
+  copy: [
+    'CopyCodeField',
+    'src/components/game/CopyCodeField/CopyCodeField.tsx',
+  ],
+  dynamic: [
+    'NativeDialogForm',
+    'src/components/game/NativeDialogForm/NativeDialogForm.tsx',
+  ],
+  media: ['MediaViewer', 'src/components/game/MediaViewer/MediaViewer.tsx'],
+  consequences: [
+    'ConsequenceSummary',
+    'src/components/game/ConsequenceSummary/ConsequenceSummary.tsx',
+  ],
 }

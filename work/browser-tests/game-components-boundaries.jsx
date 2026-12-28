@@ -2,8 +2,8 @@
 import React,{useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {Box,ThemeProvider,TextField,MenuItem,Typography} from '../../src/ui/components.mjs';
-import {heroesReferenceTheme,ResourceStrip} from '../../src/ui/heroes-kit.mjs';
-import {GameUIProvider,EvolutionPicker,NativeDialogForm,SkillTree,MediaViewer,ArmyGrid} from '../../src/ui/game-components.mjs';
+import {heroesReferenceTheme,ResourceStrip} from '../../src/components/game/heroes-kit.mts';
+import {GameUIProvider,EvolutionPicker,NativeDialogForm,SkillTree,MediaViewer,ArmyGrid} from '../../src/components/game/game-components.mts';
 function App(){
  const [kind,setKind]=useState('evolution-4'),[selection,setSelection]=useState('0'),[values,setValues]=useState({choice:'',quantity:1,multiple:[],accept:false}),[last,setLast]=useState('');
  const labels=['A','B','C','D'],schema=[{id:'text',type:'text',label:'Une question native assez longue pour revenir à la ligne sans être coupée ni remplacée par des points de suspension.'},{id:'select',type:'select',label:'Sélection',required:true,options:[{value:0,label:'Zéro'},{value:1,label:'Un'}]},{id:'choice',type:'radio',label:'Choix requis',required:true,options:[{value:0,label:'Zéro'},{value:1,label:'Un'}]},{id:'quantity',type:'number',label:'Quantité',min:1,max:7,required:true},{id:'multiple',type:'multiple',label:'Choix multiples',required:true,options:[{value:'a',label:'A'},{value:'b',label:'B',disabled:true}]},{id:'accept',type:'checkbox',label:'Accord requis',required:true}];

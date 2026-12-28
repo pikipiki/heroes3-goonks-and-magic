@@ -256,3 +256,21 @@ it('recognizes the shared runtime import of the typed native renderer', () => {
     violations([nativeRenderer], () => "document.createElement('button')"),
   ).toEqual([nativeRenderer])
 })
+
+it('checks native JSX in TypeScript without mistaking type parameters for markup', () => {
+  const sources = {
+    'src/components/game/FittedText/FittedText.tsx':
+      'export const useFit = () => useState<number>(0)',
+    'src/components/game/Box/Box.tsx': 'export const NativeBox = () => <div />',
+    'src/components/game/Input/Input.tsx':
+      'export const NativeInput = () => React.createElement("input")',
+    'src/components/game/Modal/Modal.tsx':
+      'export const Modal = () => <Dialog><Box value={useState<number>(0)} /></Dialog>',
+  }
+  const readSource = (file) => sources[file]
+
+  expect(muiOnlyViolations(Object.keys(sources), readSource)).toEqual([
+    'src/components/game/Box/Box.tsx',
+    'src/components/game/Input/Input.tsx',
+  ])
+})

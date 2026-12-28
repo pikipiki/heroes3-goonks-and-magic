@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import {expect, fireEvent, within} from 'storybook/test';
-import {HeroesPanel, QuantityControl} from '../../../src/ui/heroes-kit.mjs';
+import {HeroesPanel, QuantityControl} from '../../../src/components/game/heroes-kit.mts';
 
 function QuantityExample({label, max}) {
   const [quantity, setQuantity] = useState(1);
