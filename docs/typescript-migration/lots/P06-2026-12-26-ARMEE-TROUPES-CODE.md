@@ -1148,3 +1148,7 @@ P07. Les trois modules acceptés restants, le contrôle du démarrage, le marque
 ## Publication Sélecteurs et onglets P05
 
 La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189706429) passe sur `a8a3f9d18f9c1900e8a9535973fced285c46326c`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+
+## Préparer le prochain pilote P09
+
+Les pilotes précédents ont refusé des accès DOM, des objets de simulation et des valeurs optionnelles que des annotations ne rendent pas valides. Classer sur GitHub les tests encore disponibles avec le compilateur strict, sans créer de copies permanentes sur le Mac. Exclure les candidats précédents et les tests en cours de modification dans les lots de jeu. Décrire le résultat du tri et ne transmettre que les fichiers retenus au prochain essai de 20.

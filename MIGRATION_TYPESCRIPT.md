@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P09. Le nouveau présélecteur TypeScript analyse les tests historiques sans modifier leur exécution. Les diagnostics qui exigent un changement de code écartent les fichiers du prochain essai.
+
 P05. Sélecteurs et onglets P05 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189706429) sur `a8a3f9d1`. Pages et Safari doivent confirmer le nouveau commit de publication.
 
 P04. La [géométrie mobile est publiée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52186809184) à `8ebedb8c5`. Les dix tâches Pages sont vertes. [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189457617) est en cours.
