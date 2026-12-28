@@ -6,13 +6,15 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P04. Les témoins natifs de l’embuscade et des bannières passent sur le fichier mobile du premier lot DeepSeek. Les preuves vérifiées permettent de rattacher son empreinte et de rejouer les suites.
+P04. Les décisions mobiles du premier lot DeepSeek reprennent sur les sélecteurs P05 publiés. Les suites isolées ont vérifié le rattachement de la source mobile aux témoins natifs. Le précontrôle complet vérifie la composition exacte.
 
-P04. Les comparaisons mobiles ciblent la carte, le recrutement et le combat, avec les suites dédiées à la caméra et à l’inspection.
+P05. Sélecteurs et onglets P05 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189706429) sur `a8a3f9d1`. Pages et Safari doivent confirmer le nouveau commit de publication.
 
-DeepSeek. Le premier lot simple compte dix modules acceptés après relecture, dont quatre au premier envoi. Les sept modules mobiles sont intégrés dans une branche de préparation. Quinze tests les couvrent à 100 % aux quatre mesures. Les 29 tests des parcours, traductions et gestes passent aussi.
+P04. La [géométrie mobile est publiée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52186809184) à `8ebedb8c5`. Les dix tâches Pages sont vertes. [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189457617) est en cours.
 
-P04. Géométrie mobile de P04 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52178775743) sur `bb0a3b50`. Pages et Safari doivent confirmer le nouveau commit de publication.
+P05. La [PR 220](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/220) passe son [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52188963228) et sa [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189706429) se poursuit sur `a8a3f9d18`.
+
+DeepSeek A. Premier lot de dix accepté après relecture, dont quatre au premier envoi. Trois modules sont dans la branche P07 et sept dans la branche des décisions mobiles. Le deuxième lot est lancé.
 
 P06. Le [parcours Safari corrigé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) réussit sur `a24e59a99`. Les fichiers Pages correspondent avant et après le test. Le rapport montre les bâtiments, le deuxième jour et les menus en portrait et paysage. P04 qualifié peut être publié.
 

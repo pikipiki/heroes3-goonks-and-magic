@@ -1135,9 +1135,19 @@ La [tâche de jeu Safari corrigée](https://github.com/pikipiki/heroes3-goonks-a
 
 DeepSeek utilise désormais le circuit A pour le premier lot de dix modules simples. Les demandes sont divisées en vagues de quatre envois au maximum selon la limite du registre. La validation TypeScript, ESLint, des contrats et de la couverture est prévue sur GitHub. Les tâches P09 suivantes sont remises en file pour réserver le circuit aux écrans. Les quatre réponses déjà reçues sont vérifiées à part.
 
-## Publication Géométrie mobile de P04
+## Publication P04 et suite du circuit A
 
-La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52178775743) passe sur `bb0a3b507abde52344d32406ab2d079991b1cf2b`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+La [publication Géométrie mobile](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52186809184) à `8ebedb8c5` passe les dix tâches. Le bilan des 18 qualifications complètes compte 10 réussites, 7 échecs et 1 annulation. Attendre la preuve fonctionnelle du [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189457617) avant le push suivant. Le code de démarrage Safari corrigé est dans la PR P05.
+
+P05, [PR 220](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/220), révision `a8a3f9d18`. Le précontrôle initial avait signalé la signature optionnelle du libellé et deux lignes manquantes dans les tests. Les suites signalaient aussi l’inscription d’un sous-module UI dans la carte réservée aux sources servies directement sous web. Les corrections passent les [suites](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52188447862) et le [précontrôle exact](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52188963228). La [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189706429) a déjà validé ses suites et son rapprochement. Attendre tous les parcours réels et visuels.
+
+Le premier lot A accepte dix modules dont quatre au premier envoi. Les six autres passent après correction par DeepSeek. Les 16 reçus totalisent 41 070 jetons d’entrée et 30 831 de sortie. Durée de 24 min 48 s, estimation de 0,024226332 USD et imputation de 0,048452664 USD au registre. Sept modules sont intégrés dans la branche `prepare/p04-mobile-leaves-20261228`, à 100 % aux quatre mesures. Le [rejeu gameplay](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189969462) est vert. Le précontrôle des suites demande la revalidation des témoins natifs Source 127 et bannières pour le changement de web/mobile.mjs. Le [rejeu natif](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52190177531) doit finir avant toute mise à jour des empreintes.
+
+P07. Les trois modules acceptés restants, le contrôle du démarrage, le marqueur HTML et le MIME des images, sont intégrés dans `prepare/p07-hosting-on-final-p06-20261227`. Les types, les 17 tests de parcours et les sept tests ciblés passent. Les quatre modules testés, construction du worker incluse, atteignent 100 % aux quatre mesures. Le second lot A démarre par quatre réponses déjà reçues et relues puis six en cours. Les refus seront rapprochés avec le modèle de demande avant le prochain lot.
+
+## Publication Sélecteurs et onglets P05
+
+La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189706429) passe sur `a8a3f9d18f9c1900e8a9535973fced285c46326c`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
 
 ## Premier lot DeepSeek du 28 décembre
 
@@ -1152,3 +1162,5 @@ Le précontrôle signale deux noms de suites dans la sélection des écrans game
 ## Témoins natifs des modules mobiles
 
 L’[embuscade Source 127](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52190177531) retrouve le même avertissement, les 500 pièces, le drapeau effacé et trois visites sans nouvelle récompense. L’essai des bannières attendait la version historique 938. Le moteur courant déclare 964. Le [rejeu sur cette version](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52190730894) conserve le ramassage tactile, la sauvegarde et le rechargement, avec et sans combat du gardien. Les rapports authentifiés portent la même empreinte du moteur et de web/mobile.mjs. Lier cette version dans les transitions tout en conservant toutes les empreintes antérieures, puis rejouer les suites et la qualification complète avant publication.
+
+La composition reprend le code et les preuves sur la publication P05. Vérifier les quatre mesures complètes et les suites d’écran avant la qualification unique.
