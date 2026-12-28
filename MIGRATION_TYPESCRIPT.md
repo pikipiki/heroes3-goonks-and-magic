@@ -6,15 +6,13 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P05. Les onze tests du parcours et du libellé passent ensemble. Le contrôle GitHub rejoue les suites après la correction de la carte des modules publics.
+P05. Sélecteurs et onglets P05 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189706429) sur `a8a3f9d1`. Pages et Safari doivent confirmer le nouveau commit de publication.
 
-P05. Les types et les suites Node sont verts. Les deux tests ciblés respectent maintenant la règle de séparation des déclarations et des actions.
+P04. La [géométrie mobile est publiée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52186809184) à `8ebedb8c5`. Les dix tâches Pages sont vertes. [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189457617) est en cours.
 
-P05. Le libellé littéral garde son argument optionnel dans le JavaScript émis. Le typage et les deux tests ciblés passent. Le contrôle des suites est rejoué.
+P05. La [PR 220](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/220) passe son [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52188963228) et sa [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189706429) se poursuit sur `a8a3f9d18`.
 
-P05. Le précontrôle sélectionne les sélecteurs et les onglets sur la révision P04 `8ebedb8c5` poussée pour Pages. Les cinq modules sont à 100 % dans les 45 tests ciblés.
-
-P04. Géométrie mobile de P04 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52178775743) sur `bb0a3b50`. Pages et Safari doivent confirmer le nouveau commit de publication.
+DeepSeek A. Premier lot de dix accepté après relecture, dont quatre au premier envoi. Trois modules sont dans la branche P07 et sept dans la branche des décisions mobiles. Le deuxième lot est lancé.
 
 P06. Le [parcours Safari corrigé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) réussit sur `a24e59a99`. Les fichiers Pages correspondent avant et après le test. Le rapport montre les bâtiments, le deuxième jour et les menus en portrait et paysage. P04 qualifié peut être publié.
 

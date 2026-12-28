@@ -1135,22 +1135,16 @@ La [tâche de jeu Safari corrigée](https://github.com/pikipiki/heroes3-goonks-a
 
 DeepSeek utilise désormais le circuit A pour le premier lot de dix modules simples. Les demandes sont divisées en vagues de quatre envois au maximum selon la limite du registre. La validation TypeScript, ESLint, des contrats et de la couverture est prévue sur GitHub. Les tâches P09 suivantes sont remises en file pour réserver le circuit aux écrans. Les quatre réponses déjà reçues sont vérifiées à part.
 
-## Publication Géométrie mobile de P04
+## Publication P04 et suite du circuit A
 
-La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52178775743) passe sur `bb0a3b507abde52344d32406ab2d079991b1cf2b`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+La [publication Géométrie mobile](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52186809184) à `8ebedb8c5` passe les dix tâches. Le bilan des 18 qualifications complètes compte 10 réussites, 7 échecs et 1 annulation. Attendre la preuve fonctionnelle du [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189457617) avant le push suivant. Le code de démarrage Safari corrigé est dans la PR P05.
 
-## Précontrôle P05 sur la publication P04
+P05, [PR 220](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/220), révision `a8a3f9d18`. Le précontrôle initial avait signalé la signature optionnelle du libellé et deux lignes manquantes dans les tests. Les suites signalaient aussi l’inscription d’un sous-module UI dans la carte réservée aux sources servies directement sous web. Les corrections passent les [suites](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52188447862) et le [précontrôle exact](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52188963228). La [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189706429) a déjà validé ses suites et son rapprochement. Attendre tous les parcours réels et visuels.
 
-Le candidat préparé `93a36d24f` est recomposé sur `8ebedb8c5` pendant sa publication Pages. Les 45 tests ciblés couvrent les cinq modules modifiés à 100 % aux quatre mesures. Le précontrôle ajoute les stories des onglets, les interactions des sélecteurs, les comparaisons des trois écrans touchés, le lancement moteur, les quatre fragments de couverture complète et leur rapprochement. Lancer la qualification seulement après le précontrôle et Pages P04.
+Le premier lot A accepte dix modules dont quatre au premier envoi. Les six autres passent après correction par DeepSeek. Les 16 reçus totalisent 41 070 jetons d’entrée et 30 831 de sortie. Durée de 24 min 48 s, estimation de 0,024226332 USD et imputation de 0,048452664 USD au registre. Sept modules sont intégrés dans la branche `prepare/p04-mobile-leaves-20261228`, à 100 % aux quatre mesures. Le [rejeu gameplay](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189969462) est vert. Le précontrôle des suites demande la revalidation des témoins natifs Source 127 et bannières pour le changement de web/mobile.mjs. Le [rejeu natif](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52190177531) doit finir avant toute mise à jour des empreintes.
 
-## Argument optionnel du libellé P05
+P07. Les trois modules acceptés restants, le contrôle du démarrage, le marqueur HTML et le MIME des images, sont intégrés dans `prepare/p07-hosting-on-final-p06-20261227`. Les types, les 17 tests de parcours et les sept tests ciblés passent. Les quatre modules testés, construction du worker incluse, atteignent 100 % aux quatre mesures. Le second lot A démarre par quatre réponses déjà reçues et relues puis six en cours. Les refus seront rapprochés avec le modèle de demande avant le prochain lot.
 
-Le [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52186828082/job/161377046750) refuse le test sans option de traduction, car le JavaScript émis rendait `literal` obligatoire à l'inférence. La valeur par défaut conserve le comportement de la source typée. Le contrôle de types et les deux tests ciblés avec couverture passent. Rejouer les suites sur ce SHA puis le précontrôle exact.
+## Publication Sélecteurs et onglets P05
 
-## Structure des deux tests P05
-
-Le [rejeu des suites](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52187108889/job/161377953982) passe les types et 981 tests Node. Deux tests TypeScript manquent chacun une ligne de séparation après leurs déclarations. Le contrôle de structure et les cinq tests ciblés passent après correction. Rejouer les suites avant le précontrôle exact.
-
-## Carte des parcours P05
-
-Les suites GitHub signalent un sous-module UI déclaré dans la carte réservée aux modules de jeu servis directement sous web. Retirer cette entrée ajoutée au lot, conserver sa mesure à 100 % et son registre dédié. Les onze tests de la carte et du libellé passent. Rejouer les suites sur le nouveau SHA, puis le précontrôle complet avant qualification.
+La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189706429) passe sur `a8a3f9d18f9c1900e8a9535973fced285c46326c`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
