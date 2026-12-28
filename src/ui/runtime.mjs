@@ -41,7 +41,7 @@ import Typography from '@mui/material/Typography';
 import Paper from '@mui/material/Paper';
 import Tooltip from '@mui/material/Tooltip';
 import FormControlLabel from '@mui/material/FormControlLabel';
-import {heroesTheme} from './theme.mjs';
+import {heroesTheme} from '../styles/theme.mts';
 import {themed} from './themed.mts';
 import {useMenuPressAfterOpeningTouch} from './split-button.mjs';
 import {keepButtonClasses,optionLabel,propsFor,restoreReplacedText,uniqueKeys} from './rendered-nodes.mjs';

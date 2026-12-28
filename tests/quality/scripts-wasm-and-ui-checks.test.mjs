@@ -223,7 +223,8 @@ it('detects UI library, MUI-only, native action and !important violations', () =
     'web/native-btn.mjs': "document.createElement('button')",
     'src/ui/heroes-kit.mjs': 'export const x = () => <div />',
     'web/styles.css': '.a { color: red !important; }',
-    'src/ui/theme.mjs': 'export const theme = { border: "1px !important" }',
+    'src/styles/theme-actions.mts':
+      'export const theme = { border: "1px !important" }',
     'scripts/other.mjs': 'const ok = true',
   }
 
@@ -239,7 +240,7 @@ it('detects UI library, MUI-only, native action and !important violations', () =
   expect(nativeActionViolations(list, read)).toEqual(['web/native-btn.mjs'])
   expect(importantViolations(list, read)).toEqual([
     'web/styles.css',
-    'src/ui/theme.mjs',
+    'src/styles/theme-actions.mts',
   ])
 })
 

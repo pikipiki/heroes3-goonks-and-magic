@@ -20,7 +20,6 @@ export const coveredModules = [
   'src/ui/rendered-nodes.mjs',
   'src/ui/runtime.mjs',
   'src/ui/split-button.mts',
-  'src/ui/theme.mjs',
   'src/ui/themed.mts',
   'src/ui/upward-select.mts',
   'src/ui/vertical-tabs.tsx',

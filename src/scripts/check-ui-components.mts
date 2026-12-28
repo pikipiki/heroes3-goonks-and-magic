@@ -25,6 +25,7 @@ const nativeMarkupPattern =
 const webModulePattern = /^web\/.*\.mjs$/
 const nativeButtonPattern = /document\.createElement\(\s*['"]button['"]\s*\)/u
 const cssFilePattern = /^(?:web|src)\/.*\.css$/
+const themeStylePattern = /^src\/styles\/theme(?:-[a-z]+)?\.mts$/
 const importantPattern = /!\s*important\b/iu
 const webFilePattern = /^web\//
 const NATIVE_RUNTIME_ADAPTERS = new Set([
@@ -98,7 +99,7 @@ export function importantViolations(
   read: ReadSource,
 ): string[] {
   return files
-    .filter((file) => cssFilePattern.test(file) || file === 'src/ui/theme.mjs')
+    .filter((file) => cssFilePattern.test(file) || themeStylePattern.test(file))
     .filter((file) => importantPattern.test(read(file)))
 }
 

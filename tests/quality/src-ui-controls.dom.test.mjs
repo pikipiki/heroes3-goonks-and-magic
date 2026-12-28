@@ -4,7 +4,7 @@ import { screen, waitFor } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
 import MenuItem from '@mui/material/MenuItem'
 import { ThemeProvider } from '@mui/material/styles'
-import { heroesTheme, heroesTokens } from '../../src/ui/theme.mjs'
+import { heroesTheme, heroesTokens } from '../../src/styles/theme.mts'
 import * as uiComponents from '../../src/ui/components.mjs'
 import UpwardSelect from '../../src/ui/upward-select.mjs'
 import { VerticalTabs } from '../../src/ui/vertical-tabs.js'
@@ -68,6 +68,36 @@ it('evaluates heroesTheme style overrides, exposes heroesTokens and re-exports s
       }
     }
   }
+})
+
+it('uses the chip palette tone when it supplies a main color', () => {
+  const chipStyles = heroesTheme.components.MuiChip.styleOverrides.root
+  const evaluateTone = (color) =>
+    chipStyles({ theme: heroesTheme, ownerState: { color } })
+  const success = heroesTheme.palette.success.main
+  const fallbackColor = heroesTheme.palette.primary.main
+  const fallbackBorder = heroesTheme.palette.divider
+  const paletteWithUnusableTone = {
+    ...heroesTheme.palette,
+    custom: { main: 0 },
+  }
+  const unusableTone = chipStyles({
+    theme: { ...heroesTheme, palette: paletteWithUnusableTone },
+    ownerState: { color: 'custom' },
+  })
+
+  expect(evaluateTone('success')).toMatchObject({
+    color: success,
+    borderColor: success,
+  })
+  expect(evaluateTone('text')).toMatchObject({
+    color: fallbackColor,
+    borderColor: fallbackBorder,
+  })
+  expect(unusableTone).toMatchObject({
+    color: fallbackColor,
+    borderColor: fallbackBorder,
+  })
 })
 
 it('renders VerticalTabs in vertical, horizontal and responsive orientations', async () => {

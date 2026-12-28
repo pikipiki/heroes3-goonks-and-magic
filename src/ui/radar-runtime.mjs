@@ -3,7 +3,7 @@ import {createRoot} from 'react-dom/client';
 import {flushSync} from 'react-dom';
 import {ThemeProvider} from '@mui/material/styles';
 import {RadarChart} from '@mui/x-charts/RadarChart';
-import {heroesTheme} from './theme.mjs';
+import {heroesTheme} from '../styles/theme.mts';
 const roots=new WeakMap();
 const precisePointer=()=>typeof matchMedia==='function'&&matchMedia('(any-pointer: fine)').matches;
 export function renderRadar(host,{series,metrics,height,label,margin={top:20,bottom:20,left:84,right:84}}){

@@ -33,7 +33,7 @@ Validation : `node work/browser-tests/heroes-design-system-e2e.mjs`, serveur ouv
 
 Références vérifiées : [cibles tactiles Material](https://developer.android.com/develop/ui/compose/accessibility/api-defaults), [navigation et dispositions adaptatives](https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns).
 
-L’interface utilise **React et les composants réels `@mui/material`**, avec un thème Heroes III centralisé dans `src/ui/theme.mjs`. MUI adopte Material Design 2 par défaut : les rôles typographiques, cibles de 48 px et compositions adaptatives M3 sont définis dans ce thème et dans les composants de structure. Installer MUI ne constitue pas, à lui seul, une certification M3.
+L’interface utilise **React et les composants réels `@mui/material`**, avec un thème Heroes III centralisé dans `src/styles/theme.mts`. MUI adopte Material Design 2 par défaut : les rôles typographiques, cibles de 48 px et compositions adaptatives M3 sont définis dans ce thème et dans les composants de structure. Installer MUI ne constitue pas, à lui seul, une certification M3.
 
 ## Composants à réutiliser
 

@@ -2,6 +2,7 @@
   "extends": "./tsconfig.browser.json",
   "compilerOptions": {
     "jsx": "react-jsx",
+    "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
     "types": ["./tests/quality/node_modules/@testing-library/jest-dom/vitest"],
@@ -27,7 +28,7 @@
     "src/**/*.ts",
     "src/**/*.tsx",
     "src/ui/**/*.mts",
-    "src/styles/control-finish.mts",
+    "src/styles/**/*.mts",
     "src/utils/**/*.mts"
   ],
   "exclude": ["src/browser", "src/scripts"]

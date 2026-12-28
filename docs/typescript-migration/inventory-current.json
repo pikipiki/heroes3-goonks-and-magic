@@ -10338,6 +10338,36 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/styles/theme-actions.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-controls.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/styles/theme-navigation.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-controls.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/styles/theme-surfaces.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-controls.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/styles/theme-textures.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-controls.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/styles/theme.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-controls.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/ui/components.mjs": {
     "evidence": "src/ui/components.mts",
     "owner": "frontend",
@@ -10381,6 +10411,11 @@
     "evidence": "tests/quality/src-ui-controls.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "src/ui/theme.mjs": {
+    "evidence": "src/styles/theme.mts",
+    "owner": "frontend",
+    "role": "removed"
   },
   "src/ui/themed.mts": {
     "control": "vitest",

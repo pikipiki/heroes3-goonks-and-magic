@@ -27,7 +27,7 @@
   "scripts/era-bridge/objects": 37,
   "scripts/era-bridge/roster8": 74,
   "scripts/wasm-native": 1,
-  "src/ui": 8,
+  "src/ui": 7,
   "src/ui/game": 4,
   "tests": 318,
   "tests/fixtures/era-gameplay": 1,

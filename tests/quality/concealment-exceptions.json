@@ -1,17 +1,5 @@
 [
   {
-    "file": "src/ui/theme.mjs",
-    "scope": "heroesTheme › components › MuiCheckbox › styleOverrides › root › @layer mui › & input",
-    "declaration": "opacity: 0",
-    "reason": "Case à cocher native, transparente sur le dessin de MUI. Reçoit réellement le toucher et le focus. MUI pose déjà la même valeur, mais le thème est lié à une preuve native."
-  },
-  {
-    "file": "src/ui/theme.mjs",
-    "scope": "heroesTheme › components › MuiRadio › styleOverrides › root › @layer mui › & input",
-    "declaration": "opacity: 0",
-    "reason": "Bouton radio natif, transparent sur le dessin de MUI. Reçoit réellement le toucher et le focus. MUI pose déjà la même valeur, mais le thème est lié à une preuve native."
-  },
-  {
     "file": "web/battle-dual-view.css",
     "scope": "@layer legacy-screen › .battle-detail-description",
     "declaration": "clip-path: inset(50%)",

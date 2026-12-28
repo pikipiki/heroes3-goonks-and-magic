@@ -1,11 +1,10 @@
 # Lot 2 — migration de la bibliothèque UI
 
 Codex, 28 décembre 2026. Préparation sur `migration/p05-ui-261228`, base
-`19956cb87261929763a57fc0d79934d1294828c5`. Checkpoint préventif, compteur de contexte non exposé. 17 fichiers restent
+`19956cb87261929763a57fc0d79934d1294828c5`. Checkpoint préventif, compteur de contexte non exposé. 16 fichiers restent
 sur 35 dans la branche empilée et 28 dans la publication du lot 1.
-Dix nouveaux appels DeepSeek réglés depuis le début de la session.
-Coût cumulé au tarif plafond : 0,036895680 USD. Aucune réservation en
-attente pour ces appels. La dernière vague a produit les candidats de
+Treize nouveaux appels DeepSeek réglés depuis le début de la session.
+Coût cumulé au tarif plafond : 0,043408584 USD. La vague des compositions a réservé au plus 0,958464 USD. La dernière vague a produit les candidats de
 sélection vers le haut et d’onglets verticaux. Le candidat SplitButton a
 été refusé par le contrôle d’imports au premier essai. Aucun nouvel appel
 pendant la pause Safari.
@@ -119,10 +118,26 @@ commit. Incorporer le correctif à la qualification commune du lot 2.
   `radar-runtime.mjs` et `game-component-registry.mjs`. La branche privée
   `delegated/p05-ui-utilities-261228` limite la réservation à 0,95232 USD.
 
+## Thème MUI partagé
+
+- Le port DeepSeek a été réparti entre le thème, les règles de navigation,
+  les actions et les surfaces dans `src/styles`. Les tokens, les propriétés
+  du thème et les 78 résultats de callbacks comparés concordaient avant le
+  retrait de deux déclarations `opacity` déjà fournies par les contrôles
+  MUI. Le test Chromium et WebKit confirme les mêmes tailles, opacité,
+  focus, activation clavier et clic pour la case et le bouton radio.
+- 20 tests ciblés passent et le thème comme le contrôle de styles sont
+  à 100 % aux quatre mesures. Types et absence de nouveaux masquages passent.
+  La comparaison commune du rendu et la publication restent à faire.
+- Les trois candidats d’utilitaires sont disponibles dans l’artefact
+  `18082157317` du registre privé. L’appel aux trois compositions
+  (`fitted-text`, `heroes-kit`, `game-components`) est lancé avec un budget
+  réservé de 0,958464 USD au maximum. Aucun code de `services.jsx` ou de
+  `runtime.mjs` n’est inclus dans les demandes.
+
 ## Suite
 
-Relire et intégrer les utilitaires candidats. Achever le thème préparé
-localement, reporter la correction Safari avant la qualification, puis
+Relire et intégrer les utilitaires candidats. Reporter la correction Safari avant la qualification, puis
 traiter les compositions et retirer `src/ui`. DeepSeek écrit par fichier
 avec ses usages et ses types. Codex garde `services.jsx` et `runtime.mjs`.
-Restent 12 des 23 fichiers UI, puis 5 du périmètre mobile et démarrage.
+Restent 11 des 23 fichiers UI, puis 5 du périmètre mobile et démarrage.

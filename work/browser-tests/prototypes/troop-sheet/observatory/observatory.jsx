@@ -26,7 +26,7 @@ import {
   thresholds,
 } from '../troop-sheet-data.mjs'
 import { ProfileChart, ProgressCard, StatTable } from './analysis.jsx'
-import { theme } from './theme.mjs'
+import { theme } from '../styles/theme.mts'
 
 const marks = [
   { value: 0, label: '0' },
