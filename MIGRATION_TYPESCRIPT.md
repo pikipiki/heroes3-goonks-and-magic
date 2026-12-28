@@ -45,12 +45,12 @@ Pages avant et après contiennent les mêmes 79 686 entrées. Le [correctif du
 parcours](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/241)
 a [passé le parcours complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52367935774)
 sur le site existant, sans nouvelle publication ni reprise de l’appui.
-Les 23 fichiers du lot 2 sont convertis et `src/ui` est retiré de la
-branche de travail. Il reste 5 fichiers sur 35 sur cette branche et 28 sur
-`main`. Dix-neuf appels DeepSeek totalisent 0,072466092 USD au tarif plafond.
-Les compositions et le runtime passent les tests ciblés à 100 % aux quatre
-mesures. Le candidat intègre le correctif Safari et attend sa qualification
-exacte et sa publication. Le [premier précontrôle UI](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52381648574)
+Le lot 2 convertit les 23 fichiers UI et retire `src/ui`. Ce commit de
+publication ramène le total à **5 fichiers sur 35**. Dix-neuf appels DeepSeek
+totalisent 0,072466092 USD au tarif plafond. La [qualification exacte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52396860977)
+sur `4b72ffbf` passe sur 1 065 fichiers à 100 % aux quatre mesures. Les
+4 680 écrans et les 40 comparaisons Storybook passent. Le workflow Pages et
+son essai Safari doivent confirmer le commit de publication. Le [premier précontrôle UI](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52381648574)
 a repéré des preuves historiques et deux contrôles encore liés aux anciens
 chemins. Le second candidat `c11b7747` passe les 981 tests unitaires actifs.
 Son [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52383500022)
@@ -66,8 +66,9 @@ sur `42d2ac17` confirme 1 065 fichiers à 100 % aux quatre mesures. Sa
 a repéré trois dépendances Vite supplémentaires et une compilation JSX
 classique dans la fixture média. Les corrections portent sur les outils
 de test. Les 688 interactions Storybook et le parcours média complet
-passent dans Chromium et WebKit. La qualification de la nouvelle révision
-reste requise avant Pages.
+passent dans Chromium et WebKit. Le parcours WoG anglais passe en local.
+Le groupe FR/EN passe en CI. Le [précontrôle du correctif](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52395224145)
+et sa qualification sont verts sur `4b72ffbf`.
 
 ## Suivi commun à Codex, Claude et Antigravity
 

@@ -258,3 +258,18 @@ a relevé un avertissement d’itinéraire du moteur et reste en vérification.
 Prochaine action, précontrôler ce nouveau commit d’outillage, vérifier le
 parcours WoG, puis qualifier exactement la révision destinée à Pages.
 Il reste 5 fichiers sur 35 dans le candidat et 28 sur `main`.
+
+## Qualification et publication UI
+
+La [qualification exacte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52396860977) est verte sur `4b72ffbf`. Le
+rapprochement authentifié couvre 1 065 fichiers à 100 % aux quatre mesures.
+Les 4 680 écrans, Storybook, le lecteur dans les deux navigateurs et le
+scénario WoG Classic FR/EN passent. La première qualification avait révélé
+deux écarts dans les outils de test et un avertissement ponctuel du moteur.
+Le commit de publication ne change que les empreintes des preuves et le
+relais après la qualification. Il reste 5 fichiers sur 35.
+
+Vérifier Pages et Safari du commit de publication. Après leur succès,
+reprendre la branche distante `migration/p04-complet-261228` avec les PR
+247 et 248. Le port complet de `mobile.mjs` reste différé après trois
+tentatives. Le démarrage attend sur `migration/p07-complet-261228`.
