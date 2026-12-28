@@ -1191,6 +1191,18 @@ La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magi
 
 Les décisions mobiles de la PR 221 sont composées sur la tête P07 `13fa7dc5f2962f76146c60096809ff50e579ce38`. La source mobile correspond toujours aux témoins natifs 52196146813 et la couverture conserve les entrées des deux lots. Lancer le précontrôle complet, puis le contrôle GitHub pendant la publication P07 dès que le précontrôle est vert.
 
+La composition reprend le code et les preuves sur la publication P05. Vérifier les quatre mesures complètes et les suites d’écran avant la qualification unique.
+
+## Second lot DeepSeek pour P04
+
+La validation de quantité de recrutement, la vue et le déplacement de caméra et l’affichage du panneau de combat sont isolés en cinq fonctions typées. Le jeu reste propriétaire de l’état, des commandes et du cycle des panneaux. Types stricts et 23 tests ciblés réussis. Les cinq modules atteignent 100 % aux quatre mesures. Préserver la liaison historique tant que les témoins Source 127 et bannières n’ont pas été rejoués sur la nouvelle empreinte.
+
+Les [trois témoins natifs](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52193383342) valident l’empreinte du deuxième lot. Ils retrouvent les 500 pièces de l’embuscade, le ramassage tactile, les sauvetages et rechargements de version 964 et le combat du gardien. Le registre conserve toutes les empreintes antérieures. Recomposer après la publication du premier lot de décisions mobiles et passer les suites sur le nouveau parent.
+
+Le deuxième lot P04 compose la PR 225 sur `794e7358d`, avec la garde du sélecteur et le nettoyage du minuteur du premier lot. Les anciennes preuves d’exécution et empreintes sont conservées. Rejouer les trois témoins sur la source commune et attendre la qualification du premier lot avant de publier le second.
+
+Le témoin combiné 52201774255, artefact 18011969805, atteste `web/mobile.mjs` `9de04ba791e63b36dcd04b744c3d4840cf154bf347925f8f8d7a15728ed546f2`. Embuscade inchangée et deux bannières ramassées avec et sans combat du Champion après rechargement 964. Rejouer les suites ciblées, puis précontrôler le lot exact sur sa base publiée.
+
 Le lot suivant P05 compose les PR 222 et 223 sur `6d6cee325`. Le précontrôle compare le grimoire, les deux vues de la guilde, la créature, le scénario et la taverne. Il vérifie les parcours natifs déclarés, les stories des onglets et la couverture complète. Recomposer avec la prochaine publication avant la qualification si `main` avance.
 
 Le premier précontrôle du suivi P05 52197372114 passe le grimoire et les achats natifs, mais le parcours de la guilde requiert `sharp` depuis son package navigateur. Le précontrôle adopte la même installation gelée que la qualification. La suite source127 exige une nouvelle preuve de la source du radar. Rejouer ces deux tâches pendant les autres validations.
@@ -1209,3 +1221,5 @@ Le témoin radar 52199662923, artefact 18011867008, atteste la nouvelle empreint
 | Phase en cours | P06 est clos et la géométrie mobile P04 est vérifiée. P04 et P05 poursuivent leurs lots restants. P07 prépare la qualification. |
 | Lot en cours | Les [sélecteurs et onglets](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/220) sont publiés à `6d6cee325`. Le lot de [décisions mobiles](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/221) attend ses nouveaux témoins. |
 | Prochaine action | Suivre Safari P05. Qualifier [P07](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/224) après son précontrôle vert si le lot mobile est encore bloqué. Rattacher la nouvelle empreinte mobile aux témoins avant de reprendre P04. |
+
+Le deuxième lot mobile P04 et le lot onglets et radar P05 forment un groupe critique de trois demandes, PR 225, 222 et 223. La composition conserve les mêmes octets du radar et de `web/mobile.mjs` que les témoins moteur récents. Le précontrôle commun couvre l’union des scénarios, stories et sources des deux plans. Attendre la publication du premier lot P04 avant le précontrôle exact de cette composition.

@@ -54,6 +54,14 @@ import {
   isBattleQuickPressAllowed,
 } from './battle-quick-press.mjs'
 import { recruitmentInputState } from './recruitment-input-state.mjs'
+import { battleActorFocus } from './battle-actor-focus.mjs'
+import { battlePanAvailable } from './battle-pan-availability.mjs'
+import { battlePanelVisibility } from './battle-panel-visibility.mjs'
+import {
+  activePortraitBattle,
+  orientedBattleView as chooseOrientedBattleView,
+} from './battle-view-orientation.mjs'
+import { validRecruitmentQuantity } from './recruitment-quantity.mjs'
 import { describeMapTap } from './map-tap-plan.mjs'
 import { battleCameraButton } from './battle-camera-button.mjs'
 import {
@@ -460,11 +468,14 @@ function mount() {
     verticalCommand = false,
     verticalGeometry = null
   const verticalActive = () =>
-    state.mode === 'battle' &&
-    rootSize.width < rootSize.height &&
-    portraitVertical
+    activePortraitBattle(
+      state.mode === 'battle',
+      rootSize.width,
+      rootSize.height,
+      portraitVertical,
+    )
   const orientedBattleView = () =>
-    rootSize.width < rootSize.height ? 'whole' : battleView
+    chooseOrientedBattleView(rootSize.width, rootSize.height, battleView)
   const syncVertical = () => {
     const active = verticalActive()
     if (active !== verticalCommand) {
@@ -783,8 +794,9 @@ function mount() {
     selectedPoint = null
     battleMove = false
     const actor = battleGuidance(state).actor
-    if (actor) {
-      focus = state.focus || actor
+    const nextFocus = battleActorFocus(actor, state.focus)
+    if (nextFocus) {
+      focus = nextFocus
       battleCamera = { ...focus }
     }
   }
@@ -1134,21 +1146,19 @@ function mount() {
   })
   for (const input of amountBox.querySelectorAll('input'))
     input.addEventListener('input', () => {
-      const value = Number(input.value)
-      if (
-        Number.isInteger(value) &&
-        value >= 0 &&
-        value <= state.recruitMaximum
-      ) {
+      const value = validRecruitmentQuantity(input.value, state.recruitMaximum)
+      if (value !== undefined) {
         for (const other of amountBox.querySelectorAll('input'))
           if (other !== input) other.value = value
         command(orderCodes.setRecruitAmount, value)
       }
     })
   function renderBattlePanel() {
-    const french = getLanguage() === 'fr',
-      inBattle = state.mode === 'battle',
-      visible = inBattle && !battleTargetPicker
+    const french = getLanguage() === 'fr'
+    const { inBattle, visible } = battlePanelVisibility(
+      state.mode,
+      battleTargetPicker,
+    )
     battlePanelMount.toggle(visible)
     if (visible) syncBattleSelection()
     if (!inBattle) {
@@ -1444,17 +1454,20 @@ function mount() {
       return
     }
     if (state.mode === 'town' && townWhole) return
-    if (
-      state.mode === 'battle' &&
-      (state.battleCamera?.active ||
-        (!dualBattle.active &&
-          !nativeBattleClose(
-            scene.clientWidth,
-            scene.clientHeight,
-            orientedBattleView(),
-          )))
-    )
-      return
+    if (state.mode === 'battle') {
+      const engineCameraActive = Boolean(state.battleCamera?.active)
+      const dualViewActive = dualBattle.active
+      const closeView =
+        !engineCameraActive &&
+        !dualViewActive &&
+        nativeBattleClose(
+          scene.clientWidth,
+          scene.clientHeight,
+          orientedBattleView(),
+        )
+      if (!battlePanAvailable(engineCameraActive, dualViewActive, closeView))
+        return
+    }
     focus = {
       x: (focus?.x ?? layout.x + layout.w / 2) - distanceX / layout.scale,
       y: (focus?.y ?? layout.y + layout.h / 2) - distanceY / layout.scale,

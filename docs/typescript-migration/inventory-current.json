@@ -1169,6 +1169,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/battle-actor-focus.mjs": {
+    "evidence": "src/browser/battle-actor-focus.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/battle-autocombat.mjs": {
     "evidence": "src/browser/battle-autocombat.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -1231,6 +1236,16 @@
   },
   "generated/web/battle-marks.mjs": {
     "evidence": "src/browser/battle-marks.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-pan-availability.mjs": {
+    "evidence": "src/browser/battle-pan-availability.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-panel-visibility.mjs": {
+    "evidence": "src/browser/battle-panel-visibility.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -1336,6 +1351,11 @@
   },
   "generated/web/battle-vertical.mjs": {
     "evidence": "src/browser/battle-vertical.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-view-orientation.mjs": {
+    "evidence": "src/browser/battle-view-orientation.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -2659,6 +2679,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/recruitment-quantity.mjs": {
+    "evidence": "src/browser/recruitment-quantity.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/recruitment-stock.mjs": {
     "evidence": "src/browser/recruitment-stock.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3623,6 +3648,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/battle-actor-focus.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-leaf-decisions.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/battle-autocombat.mts": {
     "control": "emitted",
     "evidence": "tests/battle-autocombat.test.mjs",
@@ -3698,6 +3729,18 @@
   "src/browser/battle-marks.mts": {
     "control": "emitted",
     "evidence": "tests/quality/scene-camera.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-pan-availability.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-leaf-decisions.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-panel-visibility.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-leaf-decisions.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3824,6 +3867,12 @@
   "src/browser/battle-vertical.mts": {
     "control": "emitted",
     "evidence": "tests/quality/battle-vertical-paint.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-view-orientation.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-leaf-decisions.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5408,6 +5457,12 @@
   "src/browser/recruitment-input-state.mts": {
     "control": "emitted",
     "evidence": "tests/quality/recruitment-input-state.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-quantity.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-leaf-decisions.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -12184,6 +12239,11 @@
   },
   "tests/quality/mobile-hero-carousel.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/mobile-leaf-decisions.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },

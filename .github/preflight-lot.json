@@ -4,7 +4,8 @@
     "src/components/creature/CreatureRankViewTabs/CreatureRankViewTabs.stories.tsx"
   ],
   "lifecycle": [
-    "select-upward"
+    "select-upward",
+    "battle-view-labels"
   ],
   "coverage": {
     "modules": [
@@ -16,7 +17,19 @@
       "generated/web/hero-hire-preview.mjs",
       "generated/web/kingdom-radar-labels.mjs",
       "generated/web/kingdom-ranking-selection.mjs",
-      "generated/web/scenario-card-caption.mjs"
+      "generated/web/scenario-card-caption.mjs",
+      "generated/web/battle-camera-button.mjs",
+      "generated/web/battle-inspection-refresh.mjs",
+      "generated/web/battle-quick-press.mjs",
+      "generated/web/battle-selection-attachment.mjs",
+      "generated/web/battle-target-input.mjs",
+      "generated/web/map-tap-plan.mjs",
+      "generated/web/recruitment-input-state.mjs",
+      "generated/web/battle-actor-focus.mjs",
+      "generated/web/battle-pan-availability.mjs",
+      "generated/web/battle-panel-visibility.mjs",
+      "generated/web/battle-view-orientation.mjs",
+      "generated/web/recruitment-quantity.mjs"
     ],
     "tests": [
       "src/components/creature/CreatureRankViewTabs/CreatureRankViewTabs.test.tsx",
@@ -24,7 +37,18 @@
       "src/pages/ThievesGuildPage/ThievesGuildPage.test.tsx",
       "src/pages/SpellbookPage/SpellbookPage.test.tsx",
       "tests/quality/ui-leaf-decisions.test.mts",
-      "src/i18n/messages.test.ts"
+      "src/i18n/messages.test.ts",
+      "tests/quality/battle-camera-button.test.mts",
+      "tests/quality/battle-inspection-refresh.test.mts",
+      "tests/quality/battle-quick-press.test.mts",
+      "tests/quality/battle-selection-attachment.test.mts",
+      "tests/quality/battle-target-input.test.mts",
+      "tests/quality/map-tap-plan.test.mts",
+      "tests/quality/mobile-battle-and-gestures.dom.test.mjs",
+      "tests/quality/mobile-map-gesture-owner.dom.test.mjs",
+      "tests/quality/recruitment-input-state.test.mts",
+      "tests/quality/mobile-leaf-decisions.test.mts",
+      "tests/quality/mobile-load-failure.dom.test.mjs"
     ]
   },
   "visual": [
@@ -37,13 +61,33 @@
         "creature",
         "setup",
         "tavern",
-        "online-scenario"
+        "online-scenario",
+        "map",
+        "recruit",
+        "battle"
+      ]
+    },
+    {
+      "suite": "battle-camera",
+      "screens": [
+        "battle-camera-switch"
+      ]
+    },
+    {
+      "suite": "battle-inspection",
+      "screens": [
+        "battle-inspection-ready",
+        "battle-inspection-waiting",
+        "battle-inspection-illegal-spell-target",
+        "battle-inspection-wall-target"
       ]
     }
   ],
   "engine": [
     "hero spellbook on webkit",
     "weekly recruits, forge and thieves guild in both browsers",
-    "paid recruits, tavern, market and loan"
+    "paid recruits, tavern, market and loan",
+    "map overview on chromium",
+    "the same shared battle in WebKit"
   ]
 }

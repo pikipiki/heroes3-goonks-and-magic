@@ -6,7 +6,19 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P04 et P05. Le deuxième lot mobile, les onglets et le radar préparent une qualification commune. Le plan du précontrôle conserve les écrans et parcours des deux lots.
+
+P04. Les [trois parcours natifs](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52201774255) passent pour le deuxième groupe composé sur le premier. Le témoin confirme les sauvegardes 964 et le Champion de la bannière.
+
+P04. Les cinq décisions mobiles suivantes sont composées sur le premier lot. Les trois parcours natifs sont relancés sur la source commune avant de confirmer l’empreinte.
+
 P04. Les décisions mobiles suivent la publication P07 à `13fa7dc5f`. Les preuves des trois parcours natifs restent liées à la même source mobile.
+
+P04. Les trois parcours du moteur liés à l’empreinte mobile du deuxième lot DeepSeek passent, dont l’embuscade et les bannières avec et sans combat.
+
+DeepSeek A. Les cinq décisions mobiles du deuxième lot sont dans une branche P04 distincte et leurs 23 tests ciblés passent. Le vrai moteur doit rejouer les témoins qui suivent le fichier mobile.
+
+P04. Les décisions mobiles du premier lot DeepSeek reprennent sur les sélecteurs P05 publiés. Les suites isolées ont vérifié le rattachement de la source mobile aux témoins natifs. Le précontrôle complet vérifie la composition exacte.
 
 P07. Démarrage et hébergement P07 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196794526) sur `9d4d85fb`. Pages et Safari doivent confirmer le nouveau commit de publication.
 
