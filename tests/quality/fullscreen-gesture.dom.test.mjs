@@ -51,3 +51,21 @@ it('lets the keyboard start in fullscreen after a tap elsewhere', () => {
 
   expect(requestFullscreen).toHaveBeenCalledTimes(1)
 })
+
+it('ignores trusted clicks without a usable play button', () => {
+  const { click, requestFullscreen } = openPage()
+  const missingButton = { closest: () => undefined }
+  const invalidButton = { closest: () => ({}) }
+  const invalidDisabled = { closest: () => ({ disabled: 'invalid' }) }
+  const nonFunction = { closest: 'invalid' }
+
+  click(null)
+  click({})
+  click(nonFunction)
+  click(missingButton)
+  click(invalidButton)
+  click(invalidDisabled)
+  click(play)
+
+  expect(requestFullscreen).toHaveBeenCalledTimes(1)
+})

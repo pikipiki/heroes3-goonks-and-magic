@@ -2484,6 +2484,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/mobile-fullscreen.mjs": {
+    "evidence": "src/browser/mobile-fullscreen.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/mobile-layout.mjs": {
     "evidence": "src/browser/mobile-layout.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -2529,8 +2534,38 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/mobile-viewport-events.mjs": {
+    "evidence": "src/browser/mobile-viewport-events.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/mobile-viewport-lifecycle.mjs": {
+    "evidence": "src/browser/mobile-viewport-lifecycle.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/mobile-viewport-measure.mjs": {
+    "evidence": "src/browser/mobile-viewport-measure.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/mobile-viewport-position.mjs": {
+    "evidence": "src/browser/mobile-viewport-position.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/mobile-viewport-recovery.mjs": {
+    "evidence": "src/browser/mobile-viewport-recovery.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/mobile-viewport-sizing.mjs": {
     "evidence": "src/browser/mobile-viewport-sizing.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/mobile-viewport.mjs": {
+    "evidence": "src/browser/mobile-viewport.mts",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -5301,6 +5336,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/mobile-fullscreen.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/fullscreen-gesture.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/mobile-layout.mts": {
     "control": "emitted",
     "evidence": "tests/mobile-layout.test.mjs",
@@ -5355,9 +5396,45 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/mobile-viewport-events.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-viewport.dom.test.mjs, tests/quality/mobile-viewport-edges.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-viewport-lifecycle.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-viewport-compatibility.dom.test.mjs, tests/quality/mobile-visibility-recovery.dom.test.mjs, tests/quality/mobile-map-preview.dom.test.mjs, tests/quality/mobile-battle-and-gestures.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-viewport-measure.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-viewport.dom.test.mjs, tests/quality/mobile-viewport-edges.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-viewport-position.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-viewport.dom.test.mjs, tests/quality/mobile-viewport-edges.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-viewport-recovery.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-viewport.dom.test.mjs, tests/quality/mobile-viewport-edges.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/mobile-viewport-sizing.mts": {
     "control": "emitted",
     "evidence": "tests/quality/mobile-viewport.dom.test.mjs, tests/quality/mobile-viewport-edges.dom.test.mjs, tests/quality/mobile-viewport-compatibility.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-viewport.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-viewport.dom.test.mjs, tests/quality/mobile-viewport-edges.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -15651,6 +15728,11 @@
   },
   "web/mobile-tavern.mjs": {
     "evidence": "Déplacé vers generated/web/mobile-tavern.mjs, URL publique inchangée.",
+    "owner": "frontend",
+    "role": "removed"
+  },
+  "web/mobile-viewport.mjs": {
+    "evidence": "generated/web/mobile-viewport.mjs",
     "owner": "frontend",
     "role": "removed"
   },

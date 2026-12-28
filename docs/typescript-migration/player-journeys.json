@@ -374,7 +374,12 @@
     {
       "name": "Revenir au jeu après une mise en veille",
       "area": "Démarrage et stockage",
-      "code": ["web/mobile-viewport.mjs", "web/audio-recovery.mjs"],
+      "code": [
+        "web/mobile-viewport.mjs",
+        "web/mobile-viewport-recovery.mjs",
+        "web/mobile-viewport-lifecycle.mjs",
+        "web/audio-recovery.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -425,6 +430,9 @@
         "web/mobile-viewport.mjs",
         "web/mobile-viewport-conditions.mjs",
         "web/mobile-viewport-sizing.mjs",
+        "web/mobile-viewport-events.mjs",
+        "web/mobile-viewport-measure.mjs",
+        "web/mobile-viewport-position.mjs",
         "web/mobile-orientation.mjs",
         "web/mobile-notch-side.mjs",
         "web/mobile-motion.mjs",

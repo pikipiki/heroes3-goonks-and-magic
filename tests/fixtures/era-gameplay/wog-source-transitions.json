@@ -301,7 +301,7 @@
     ]
   },
   "web/mobile.mjs": {
-    "current": "656f17deb8befe85de789d7eaad15f5fb42f75a6d2aec9c518e9d7d2bcf6a464",
+    "current": "54922d6978f7f2ef8e105aa84f1e3a402c62fae8ee0f8685d8eccc360d9166fb",
     "previous": [
       "ca72db639ead7ee85dcaea60a23de1c605f7bc4bf47094a912799a848677b35d",
       "edd72beaca991acd06950108078fe2e56383c528aaf7551b82fe23199325f1a5",
@@ -365,7 +365,8 @@
       "3d047adc0fa05d91e3ef54a7d74f51c9da69499c61d674e87978a147d951a999",
       "0ebc3b29ec2e8acd53892a22ebdbefd1d4245aee128ae002c95c51f9f9bd8f60",
       "15ee2bfe454dd5a3ad0b27ca546042446f84faa41e7a20085a16d588b8a74890",
-      "07a3cf8c9595e57530567dbde66950284eec3846208715b25741ed36b32ec00f"
+      "07a3cf8c9595e57530567dbde66950284eec3846208715b25741ed36b32ec00f",
+      "656f17deb8befe85de789d7eaad15f5fb42f75a6d2aec9c518e9d7d2bcf6a464"
     ]
   },
   "web/progression.css": {
@@ -1215,12 +1216,13 @@
     ]
   },
   "web/mobile.css": {
-    "current": "ef929aa698c48e3ed713fc53ce8c39316fb15c30d4f1da3b652f2b6b9396a50c",
+    "current": "aa6e82e6a2e158ab721ae11f5a6531be010e4cf3d71f9712e124ec2c5c4b0050",
     "previous": [
       "c1b30fb70178bed18aba8fffd094d7077e1094157d94e09e180b4ac302e5e712",
       "8001ed527ef81edffe70f9c5d9eeeba271988e930e7d4009ffa8676854edd1ad",
       "a38ab72c9918df46fd401763a84cfbe4e10f968e06f4ff7858349b53c14dd433",
-      "fd745575f33efaf38b4b0a88f03360bf8d120a9021395fe500a014209a712194"
+      "fd745575f33efaf38b4b0a88f03360bf8d120a9021395fe500a014209a712194",
+      "ef929aa698c48e3ed713fc53ce8c39316fb15c30d4f1da3b652f2b6b9396a50c"
     ]
   },
   "web/resources.mjs": {
