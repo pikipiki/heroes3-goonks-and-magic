@@ -273,3 +273,13 @@ Vérifier Pages et Safari du commit de publication. Après leur succès,
 reprendre la branche distante `migration/p04-complet-261228` avec les PR
 247 et 248. Le port complet de `mobile.mjs` reste différé après trois
 tentatives. Le démarrage attend sur `migration/p07-complet-261228`.
+
+## Validation du site le 29 décembre
+
+[GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52400971086)
+a publié `f8051f46` et vérifié les fichiers servis. [Safari iOS 26.2](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52404648965)
+a passé le parcours complet et produit l’artefact `18098060649`. Towns et
+Build s’ouvrent au premier appui. Le menu passe dans les deux orientations.
+Il reste 5 fichiers sur 35 sur le site. Le prochain lot est en qualification
+`52408411552` sur `a7dc665f`, branche `migration/p04-complet-261228`.
+Ce relais est publié sur `relay/p05-ui-261229` sans nouvelle publication Pages.

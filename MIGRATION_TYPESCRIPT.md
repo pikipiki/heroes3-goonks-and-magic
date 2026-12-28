@@ -49,8 +49,12 @@ Le lot 2 convertit les 23 fichiers UI et retire `src/ui`. Ce commit de
 publication ramène le total à **5 fichiers sur 35**. Dix-neuf appels DeepSeek
 totalisent 0,072466092 USD au tarif plafond. La [qualification exacte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52396860977)
 sur `4b72ffbf` passe sur 1 065 fichiers à 100 % aux quatre mesures. Les
-4 680 écrans et les 40 comparaisons Storybook passent. Le workflow Pages et
-son essai Safari doivent confirmer le commit de publication. Le [premier précontrôle UI](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52381648574)
+4 680 écrans et les 40 comparaisons Storybook passent. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52400971086)
+a publié et vérifié `f8051f46`. Le [parcours Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52404648965)
+sur ce commit a passé en portrait et paysage. Le lot UI est terminé.
+La [qualification mobile](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52408411552)
+tourne sur `a7dc665f`, précontrôle vert. Le site laisse 5 fichiers sur 35.
+Le candidat mobile en laisse 4, avec `mobile.mjs` différé après trois blocages. Le [premier précontrôle UI](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52381648574)
 a repéré des preuves historiques et deux contrôles encore liés aux anciens
 chemins. Le second candidat `c11b7747` passe les 981 tests unitaires actifs.
 Son [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52383500022)
