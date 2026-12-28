@@ -8,7 +8,7 @@ L’onglet **Écrans** contient la revue de 58 modules et 185 variantes : compos
 
 Actualiser ce relevé avec `node scripts/audit-ui-components.mjs` après une modification des écrans concernés. La matrice déclarative est `docs/ui-audit/component-needs.mjs` ; le générateur vérifie chaque source, les identifiants et la traduction de chaque variante, puis produit les fichiers JSON et Markdown. Les nouveaux écrans absents du registre historique sont déclarés dans `additionalScreens`. Les règles du jeu, animations natives et gestionnaires de commande existants doivent être conservés lors de l’extraction des compositions.
 
-Pour cette refonte, importer les compositions métier de `src/ui/game-components.mjs` (feuilles communes incluses), les primitives de composition de `src/ui/heroes-kit.mjs`, leur feuille `src/ui/heroes-kit.css` et les primitives de `src/ui/components.mjs`. Placer le nouvel écran sous `ThemeProvider` avec `heroesReferenceTheme`. Ne pas copier le CSS du catalogue dans un écran : enrichir la composition commune. Les gestionnaires, données, traductions et URL des assets sont fournis par l’appelant ; la bibliothèque ne commande pas le moteur et ne possède aucune sauvegarde.
+Pour cette refonte, importer les compositions métier de `src/ui/game-components.mjs` (feuilles communes incluses), les primitives de composition de `src/ui/heroes-kit.mjs`, leur feuille `src/ui/heroes-kit.css` et les primitives de `src/ui/components.mts`. Placer le nouvel écran sous `ThemeProvider` avec `heroesReferenceTheme`. Ne pas copier le CSS du catalogue dans un écran : enrichir la composition commune. Les gestionnaires, données, traductions et URL des assets sont fournis par l’appelant ; la bibliothèque ne commande pas le moteur et ne possède aucune sauvegarde.
 
 | Composition | Réutilisation |
 | --- | --- |
@@ -37,7 +37,7 @@ L’interface utilise **React et les composants réels `@mui/material`**, avec u
 
 ## Composants à réutiliser
 
-Pour les nouveaux écrans React, importer les composants proposés par `src/ui/components.mjs` et les placer sous `ThemeProvider` avec `heroesTheme` : `Button`, `IconButton`, `Select`, `Menu`, `MenuItem`, `RadioGroup`, `Radio`, `Checkbox`, `TextField`, `Slider`, `Tabs`, `Stack`, `Toolbar`, `Typography`, `Card`, `Dialog`, `Alert`.
+Pour les nouveaux écrans React, importer les composants proposés par `src/ui/components.mts` et les placer sous `ThemeProvider` avec `heroesTheme` : `Button`, `IconButton`, `Select`, `Menu`, `MenuItem`, `RadioGroup`, `Radio`, `Checkbox`, `TextField`, `Slider`, `Tabs`, `Stack`, `Toolbar`, `Typography`, `Card`, `Dialog`, `Alert`.
 
 Configurer les couleurs, polices, formes, espacements et états **une fois dans le thème** (`spacing:8`, `shape.borderRadius:0`, `components.*`). Utiliser `theme.spacing()` / les propriétés `spacing`, `gap`, `p`, `m` ; ne pas créer une copie de bouton ou de sélecteur. Ajouter une composition réutilisable si un motif manque. Les exceptions de mise en page concernent les contraintes du jeu et doivent rester localisées.
 

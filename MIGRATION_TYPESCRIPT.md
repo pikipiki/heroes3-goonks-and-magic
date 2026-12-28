@@ -40,9 +40,16 @@ sur `ccf62560`. La [qualification](https://github.com/pikipiki/heroes3-goonks-an
 est verte sur ce même commit après deux relances ciblées. Le [workflow Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52358120600)
 a validé `19956cb8`. Les sept catalogues servis sont identiques aux sorties
 validées. L’[essai Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52361778284)
-tourne. Les cinq ports natifs et les finitions de contrôles du lot 2 sont
-préparés sur des branches distinctes, ce qui laisse 22 fichiers
-sur 35 sur cette branche et 28 sur le commit poussé à `main`.
+a échoué après l’appui sur Towns, la carte restant affichée. Les archives
+Pages avant et après contiennent les mêmes 79 686 entrées. Le [correctif du
+parcours](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/241)
+a [passé le parcours complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52367935774)
+sur le site existant, sans nouvelle publication ni reprise de l’appui.
+Le lot 2 reprend. Les cinq ports natifs, les finitions, la façade, les
+panneaux détachés et trois contrôles partagés passent leurs tests ciblés.
+Il reste 17 fichiers sur 35 sur la branche de travail et 28 sur `main`.
+Les dix premiers nouveaux appels DeepSeek totalisent 0,036895680 USD au
+tarif plafond. Trois appels supplémentaires sont en cours.
 
 ## Suivi commun à Codex, Claude et Antigravity
 

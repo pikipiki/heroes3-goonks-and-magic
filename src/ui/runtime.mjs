@@ -45,7 +45,7 @@ import {heroesTheme} from './theme.mjs';
 import {themed} from './themed.mts';
 import {useMenuPressAfterOpeningTouch} from './split-button.mjs';
 import {keepButtonClasses,optionLabel,propsFor,restoreReplacedText,uniqueKeys} from './rendered-nodes.mjs';
-import {detachMaterialPanel,forgetDetachedPanels,isMaterialNodeAlive} from './detached-panels.mjs';
+import {detachMaterialPanel,forgetDetachedPanels,isMaterialNodeAlive} from '../utils/detached-panels.mts';
 const roots=new Map(),isolated=new Map(),snapshots=new WeakMap(),owners=new WeakMap();let cleanup,isolatedObserver;
 // A button moved into a menu still belongs to its original render root.
 // A later menu snapshot must never adopt it and pull it back during cleanup.

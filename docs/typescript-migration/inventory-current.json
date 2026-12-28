@@ -10339,6 +10339,11 @@
     "role": "active_source"
   },
   "src/ui/components.mjs": {
+    "evidence": "src/ui/components.mts",
+    "owner": "frontend",
+    "role": "removed"
+  },
+  "src/ui/components.mts": {
     "control": "facade",
     "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
     "owner": "frontend",
@@ -10350,10 +10355,9 @@
     "role": "removed"
   },
   "src/ui/detached-panels.mjs": {
-    "control": "vitest",
-    "evidence": "src/ui/runtime.mjs (import); tests/quality/src-ui-runtime-detached-panels.dom.test.mjs",
+    "evidence": "src/utils/detached-panels.mts",
     "owner": "frontend",
-    "role": "active_source"
+    "role": "removed"
   },
   "src/ui/game-components.mjs": {
     "control": "facade",
@@ -10367,9 +10371,42 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/ui/split-button.mjs": {
+    "evidence": "src/ui/split-button.mts",
+    "owner": "frontend",
+    "role": "removed"
+  },
+  "src/ui/split-button.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-controls.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/ui/themed.mts": {
     "control": "vitest",
     "evidence": "src/ui/runtime.mjs (import); src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/ui/upward-select.mjs": {
+    "evidence": "src/ui/upward-select.mts",
+    "owner": "frontend",
+    "role": "removed"
+  },
+  "src/ui/upward-select.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-controls.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/ui/vertical-tabs.mjs": {
+    "evidence": "src/ui/vertical-tabs.tsx",
+    "owner": "frontend",
+    "role": "removed"
+  },
+  "src/ui/vertical-tabs.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-controls.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -10398,6 +10435,12 @@
   "src/utils/campaignStatus.ts": {
     "control": "vitest",
     "evidence": "src/pages/CampaignSetupPage/CampaignSetupPage.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/detached-panels.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-runtime-detached-panels.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },

@@ -2,8 +2,8 @@ import '@testing-library/jest-dom/vitest'
 import Button from '@mui/material/Button'
 import typescript from 'typescript'
 import { expect, it } from 'vitest'
-import * as mui from '../../src/ui/components.mjs'
-import muiSource from '../../src/ui/components.mjs?raw'
+import * as mui from '../../src/ui/components.mts'
+import muiSource from '../../src/ui/components.mts?raw'
 import * as game from '../../src/ui/game-components.mjs'
 import gameSource from '../../src/ui/game-components.mjs?raw'
 import { RecruitmentRoster } from '../../src/ui/game/recruitment-battle.jsx'
@@ -15,7 +15,7 @@ import materialSource from '../../web/ui/material-components.mjs?raw'
 import { renderPreparedNodes } from '../../web/ui/render.mjs'
 
 const facades = [
-  ['src/ui/components.mjs', muiSource],
+  ['src/ui/components.mts', muiSource],
   ['src/ui/game-components.mjs', gameSource],
   ['web/ui/components.mjs', nativeSource],
   ['web/ui/material-components.mjs', materialSource],

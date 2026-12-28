@@ -1,10 +1,14 @@
 # Lot 2 — migration de la bibliothèque UI
 
 Codex, 28 décembre 2026. Préparation sur `migration/p05-ui-261228`, base
-`19956cb87261929763a57fc0d79934d1294828c5`. Checkpoint préventif, compteur de contexte non exposé. 22 fichiers restent
+`19956cb87261929763a57fc0d79934d1294828c5`. Checkpoint préventif, compteur de contexte non exposé. 17 fichiers restent
 sur 35 dans la branche empilée et 28 dans la publication du lot 1.
-Quatre appels DeepSeek réglés, 0,017347572 USD au tarif plafond.
-Aucune réservation en attente pour ces quatre appels.
+Dix nouveaux appels DeepSeek réglés depuis le début de la session.
+Coût cumulé au tarif plafond : 0,036895680 USD. Aucune réservation en
+attente pour ces appels. La dernière vague a produit les candidats de
+sélection vers le haut et d’onglets verticaux. Le candidat SplitButton a
+été refusé par le contrôle d’imports au premier essai. Aucun nouvel appel
+pendant la pause Safari.
 
 ## Lot 1
 
@@ -13,8 +17,16 @@ Le [relais précédent](SESSION-2026-12-28-conversion-35.md) consigne la
 Le [workflow Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52358120600)
 a publié et vérifié les fichiers servis sur `main`. Les sept catalogues
 servent les mêmes octets. L’[essai Safari automatique](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52361778284)
-reste à suivre avant clôture. Corriger ou annuler une éventuelle régression de
-publication dès sa détection.
+a échoué. Appium a acquitté l’appui Towns à 19:09:52 UTC. La carte reste
+affichée et Build n’apparaît pas avant l’expiration de la recherche. Le
+rapport iPhone est l’artefact authentifié `18078733613`. Les validations du
+lot 2 ont repris après la réussite du [parcours corrigé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52367935774).
+Les archives Pages `18065694087` et `18076342662` contiennent les mêmes
+79 686 entrées avec les mêmes contenus. Le correctif du parcours est sur
+`iphone/261228-town-open` à `7435389d` et en [PR 241](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/241).
+Le parcours corrigé a atteint Build et passé les deux orientations du
+premier appui sur le déploiement existant. Le relais Safari est dans ce
+commit. Incorporer le correctif à la qualification commune du lot 2.
 
 ## Dock et façade
 
@@ -91,11 +103,26 @@ publication dès sa détection.
 - Types stricts, 20 tests ciblés et 100 % aux quatre mesures. La comparaison
   du rendu des contrôles reste à faire lors de la qualification commune.
 
+## Façade, panneaux détachés et contrôles partagés
+
+- La façade conserve les mêmes exports. Les panneaux détachés portent les
+  contrats DOM existants. `UpwardSelect`, `VerticalTabs` et `SplitButton`
+  proviennent des candidats DeepSeek relus et corrigés. Le sélecteur tient
+  compte du style du menu même quand l’appelant omet son slot paper. Les
+  onglets transportent le type de leur valeur et la fenêtre réutilise
+  toujours la touche native existante.
+- Les types UI passent. 15 tests ciblés passent et les quatre modules
+  exécutables contrôlés atteignent 100 % aux quatre mesures. La façade est
+  contrôlée par ses exports. Comparaisons visuelles et qualification restent
+  à regrouper avec le reste du lot.
+- Une nouvelle demande DeepSeek a été envoyée pour `rendered-nodes.mjs`,
+  `radar-runtime.mjs` et `game-component-registry.mjs`. La branche privée
+  `delegated/p05-ui-utilities-261228` limite la réservation à 0,95232 USD.
+
 ## Suite
 
-Confirmer Pages et Safari pour le lot 1. Relire le candidat
-`screen.mjs`, puis traiter `src/ui`, par fichier. DeepSeek écrit
-avec les usages et les types dans le plafond de 5 USD. Codex garde
-`services.jsx` et `runtime.mjs` et relit chaque diff. Restent 17 des 23
-fichiers UI, puis les lots mobile et démarrage. Supprimer `src/ui` après
-migration de ses consommateurs.
+Relire et intégrer les utilitaires candidats. Achever le thème préparé
+localement, reporter la correction Safari avant la qualification, puis
+traiter les compositions et retirer `src/ui`. DeepSeek écrit par fichier
+avec ses usages et ses types. Codex garde `services.jsx` et `runtime.mjs`.
+Restent 12 des 23 fichiers UI, puis 5 du périmètre mobile et démarrage.
