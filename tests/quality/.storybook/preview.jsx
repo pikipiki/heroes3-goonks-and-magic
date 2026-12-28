@@ -1,6 +1,6 @@
 import React from 'react';
 import {configure} from 'storybook/test';
-import {Box, ThemeProvider} from '../../../src/ui/components.mjs';
+import {Box, ThemeProvider} from '../../../src/components/material/components.mjs';
 import {heroesReferenceTheme} from '../../../src/components/game/heroes-kit.mts';
 import '../../../src/styles/heroes-kit.css';
 

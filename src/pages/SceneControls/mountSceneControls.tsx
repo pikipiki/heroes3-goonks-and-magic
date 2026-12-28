@@ -1,6 +1,6 @@
 import { BattleLastSpellLabel } from '../../components/battle/BattleLastSpellLabel/BattleLastSpellLabel'
 import { HeroRosterScrollButton } from '../../components/hero/HeroRosterScrollButton/HeroRosterScrollButton'
-import { renderScreen } from '../../ui/runtime.mjs'
+import { renderScreen } from '../../providers/material/runtime.mjs'
 
 import type { BattleLastSpellLabelProps } from '../../components/battle/BattleLastSpellLabel/BattleLastSpellLabel.types'
 import type { HeroRosterScrollButtonProps } from '../../components/hero/HeroRosterScrollButton/HeroRosterScrollButton.types'

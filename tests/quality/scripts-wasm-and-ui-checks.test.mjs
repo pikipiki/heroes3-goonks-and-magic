@@ -208,6 +208,12 @@ it('detects UI library, MUI-only, native action and !important violations', () =
   expect(requiresUiLibrary('src/pages/Page.test.tsx', '<Page />')).toBe(false)
   expect(requiresUiLibrary('web/page.jsx', page)).toBe(false)
   expect(
+    requiresUiLibrary(
+      'src/components/material/Tabs/Tabs.tsx',
+      "import Tabs from '@mui/material/Tabs'\nexport const tabs = <Tabs />",
+    ),
+  ).toBe(false)
+  expect(
     requiresUiLibrary('src/providers/Scene.tsx', '<Scene.Provider />'),
   ).toBe(false)
   expect(

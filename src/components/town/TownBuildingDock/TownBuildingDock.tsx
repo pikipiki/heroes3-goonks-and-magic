@@ -1,4 +1,4 @@
-import { Box, Button } from '../../../ui/components.mjs'
+import { Box, Button } from '../../../components/material/components.mjs'
 import { TownBuildingAction } from '../TownBuildingAction/TownBuildingAction'
 import { TownBuildingCost } from '../TownBuildingCost/TownBuildingCost'
 

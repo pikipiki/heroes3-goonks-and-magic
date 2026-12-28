@@ -1,5 +1,5 @@
 import { plainGameText } from '../../../browser/game-text.mjs'
-import { Box, Paper } from '../../../ui/components.mjs'
+import { Box, Paper } from '../../../components/material/components.mjs'
 import { CreaturePortrait } from '../../media/CreaturePortrait/CreaturePortrait'
 import type { ReactNode } from 'react'
 import type { LossRowProps } from './LossRow.types'

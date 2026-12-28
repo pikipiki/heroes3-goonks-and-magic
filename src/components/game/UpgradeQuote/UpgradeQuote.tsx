@@ -1,6 +1,10 @@
 import { upgradeConfirmationDisabled } from '../../../browser/upgrade-confirmation-disabled.mts'
 import { useState } from 'react'
-import { Stack, Typography, Alert } from '../../../ui/components.mjs'
+import {
+  Stack,
+  Typography,
+  Alert,
+} from '../../../components/material/components.mjs'
 import { HeroesPanel, ConfirmDialog } from '../heroes-kit.mts'
 import { useGameMessage, Cost, Empty, Action } from '../shared.js'
 import type { ReactElement } from 'react'

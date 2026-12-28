@@ -9,7 +9,11 @@ import { StorageIdentity } from '../../../components/storage/StorageIdentity/Sto
 import { useLanguage } from '../../../hooks/useLanguage'
 import { useSource } from '../../../hooks/useSource'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Box, Button, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Button,
+  Typography,
+} from '../../../components/material/components.mjs'
 import { storageNotice } from '../../../utils/storageNotice'
 import { StorageHelpContainer } from '../../menu/StorageHelpContainer/StorageHelpContainer'
 import { ClearStorageContainer } from '../ClearStorageContainer/ClearStorageContainer'

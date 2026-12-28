@@ -11,7 +11,8 @@ const ESLINT = new ESLint({
 })
 const FILE = 'src/components/Scene/Scene.stories.tsx'
 const RULE = 'goonk/require-image-alt'
-const FROM_FACADE = "import { Box } from '../../ui/components.mjs'\n"
+const FROM_FACADE =
+  "import { Box } from '../../components/material/components.mjs'\n"
 
 async function diagnostics(source: string): Promise<(string | null)[]> {
   const results = await ESLINT.lintText(source, { filePath: FILE })

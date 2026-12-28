@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Box } from '../../../ui/components.mjs'
+import { Box } from '../../../components/material/components.mjs'
 import { CreaturePortrait } from '../../media/CreaturePortrait/CreaturePortrait'
 import type { ReactNode } from 'react'
 import type { RecruitPortraitProps } from './RecruitPortrait.types'

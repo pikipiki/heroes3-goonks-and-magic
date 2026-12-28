@@ -2,7 +2,12 @@ import { buildingConstructionDisabled } from '../../../browser/building-construc
 import { buildingPrerequisiteVariant } from '../../../browser/building-prerequisite-variant.mts'
 import { buildingPrerequisitesVisible } from '../../../browser/building-prerequisites-visible.mts'
 import { buildingPrerequisiteKey } from '../../../browser/building-prerequisite-key.mts'
-import { Stack, Typography, Chip, Alert } from '../../../ui/components.mjs'
+import {
+  Stack,
+  Typography,
+  Chip,
+  Alert,
+} from '../../../components/material/components.mjs'
 import { HeroesPanel, ChoiceTile } from '../heroes-kit.mts'
 import { useGameMessage, Picture, Cost, Action } from '../shared.js'
 import type { ReactElement } from 'react'

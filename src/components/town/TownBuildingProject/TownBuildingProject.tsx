@@ -6,7 +6,7 @@ import {
   AccordionSummary,
   Box,
   SvgIcon,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import { TownBuildingProjectSteps } from '../TownBuildingProjectSteps/TownBuildingProjectSteps'
 
 import type { ReactElement, SyntheticEvent } from 'react'

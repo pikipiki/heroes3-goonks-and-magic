@@ -1,4 +1,7 @@
-import { Checkbox, FormControlLabel } from '../../../ui/components.mjs'
+import {
+  Checkbox,
+  FormControlLabel,
+} from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { CheckboxSettingProps } from './CheckboxSetting.types'
 

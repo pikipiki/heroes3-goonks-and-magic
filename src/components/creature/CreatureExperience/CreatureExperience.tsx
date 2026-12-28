@@ -3,7 +3,7 @@ import {
   LinearProgress,
   Rating,
   Typography,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import { CreatureStats } from '../CreatureStats/CreatureStats'
 import { AbilityLines } from '../RecruitNarrative/RecruitNarrative'
 

@@ -1,5 +1,5 @@
 import { useId, useRef } from 'react'
-import { Typography } from '../../../ui/components.mjs'
+import { Typography } from '../../../components/material/components.mjs'
 import { keepFocus } from '../../../utils/keepFocus'
 import { RadioChoices } from '../RadioChoices/RadioChoices'
 import { SetupSetting } from '../SetupSetting/SetupSetting'

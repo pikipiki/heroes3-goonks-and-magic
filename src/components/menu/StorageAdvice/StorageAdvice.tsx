@@ -1,5 +1,9 @@
 import { Fragment } from 'react'
-import { Box, Link, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Link,
+  Typography,
+} from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { StorageAdviceProps } from './StorageAdvice.types'
 

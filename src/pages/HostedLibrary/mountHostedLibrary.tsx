@@ -1,7 +1,7 @@
 import { HostedLibraryEmpty } from '../../components/online/HostedLibraryEmpty/HostedLibraryEmpty'
 import { HostedLibraryTitle } from '../../components/online/HostedLibraryTitle/HostedLibraryTitle'
-import { Box } from '../../ui/components.mjs'
-import { renderScreen } from '../../ui/runtime.mjs'
+import { Box } from '../../components/material/components.mjs'
+import { renderScreen } from '../../providers/material/runtime.mjs'
 
 export function showHostedLibraryStructure(host: Element, title: string): void {
   renderScreen(

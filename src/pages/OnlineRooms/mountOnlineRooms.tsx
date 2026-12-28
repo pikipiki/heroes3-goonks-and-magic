@@ -5,8 +5,8 @@ import {
   OnlineRoomAction,
   OnlineRoomEntry,
 } from '../../components/online/OnlineRoomEntry/OnlineRoomEntry'
-import { Box, InputBase } from '../../ui/components.mjs'
-import { renderScreen } from '../../ui/runtime.mjs'
+import { Box, InputBase } from '../../components/material/components.mjs'
+import { renderScreen } from '../../providers/material/runtime.mjs'
 
 import type { ReactElement } from 'react'
 import type { OnlineMatchFooterProps } from '../../components/online/OnlineMatchFooter/OnlineMatchFooter.types'

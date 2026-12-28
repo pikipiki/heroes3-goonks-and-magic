@@ -8,7 +8,7 @@ import {
   Tabs,
   Tab,
   Alert,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import { ConfirmDialog } from '../heroes-kit.mts'
 import { HeroIdentityCard } from '../HeroIdentityCard/HeroIdentityCard.js'
 import { useGameMessage, Cost, Empty, Action } from '../shared.js'

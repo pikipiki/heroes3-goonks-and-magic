@@ -3,7 +3,7 @@ import { HallActions } from '../../../components/recruitment/HallActions/HallAct
 import { HallFeature } from '../../../components/recruitment/HallFeature/HallFeature'
 import { QuantityStepper } from '../../../components/recruitment/QuantityStepper/QuantityStepper'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Box } from '../../../ui/components.mjs'
+import { Box } from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { HallOfferContainerProps } from './HallOfferContainer.types'
 

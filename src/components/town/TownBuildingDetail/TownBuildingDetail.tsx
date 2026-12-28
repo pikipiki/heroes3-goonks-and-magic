@@ -1,4 +1,4 @@
-import { Box, Typography } from '../../../ui/components.mjs'
+import { Box, Typography } from '../../../components/material/components.mjs'
 import { CreaturePortrait } from '../../creature/CreaturePortrait/CreaturePortrait'
 import { TownBuildingEffect } from '../TownBuildingEffect/TownBuildingEffect'
 import { TownBuildingPrerequisite } from '../TownBuildingPrerequisite/TownBuildingPrerequisite'

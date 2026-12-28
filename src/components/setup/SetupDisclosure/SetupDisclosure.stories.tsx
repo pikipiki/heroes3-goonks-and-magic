@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { expect, fn, waitFor } from 'storybook/test'
-import { Typography } from '../../../ui/components.mjs'
+import { Typography } from '../../../components/material/components.mjs'
 import { SetupDisclosure } from './SetupDisclosure'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import type { ReactElement } from 'react'

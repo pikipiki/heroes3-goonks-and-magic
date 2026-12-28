@@ -1,7 +1,7 @@
 import { kitColors } from './reference-palette.mts'
 import { DIALOG_OVERRIDES } from './reference-theme-surfaces.mts'
 import { createTheme } from '@mui/material/styles'
-import { heroesTheme } from '../../../ui/components.mjs'
+import { heroesTheme } from '../../../components/material/components.mjs'
 import { heroesControlFinish as buttonFinish } from '../../../styles/control-finish.mts'
 import { heroesSliderStyles } from '../../../styles/control-finish.mts'
 import { heroesStone } from '../../../styles/control-finish.mts'

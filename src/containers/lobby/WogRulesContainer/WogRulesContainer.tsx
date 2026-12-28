@@ -4,7 +4,7 @@ import { SetupDisclosure } from '../../../components/setup/SetupDisclosure/Setup
 import { useLanguage } from '../../../hooks/useLanguage'
 import { useTranslation } from '../../../hooks/useTranslation'
 import { readWogRules } from '../../../i18n/wog-rules'
-import { Box, Typography } from '../../../ui/components.mjs'
+import { Box, Typography } from '../../../components/material/components.mjs'
 import { wogRuleChoices } from '../../../utils/wogRuleChoices'
 import type { ReactNode } from 'react'
 import type { WogRulesContainerProps } from './WogRulesContainer.types'

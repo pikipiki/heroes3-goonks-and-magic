@@ -2,7 +2,7 @@ import { CreaturePrice } from '../../../components/recruitment/CreaturePrice/Cre
 import { HallFamily } from '../../../components/recruitment/HallFamily/HallFamily'
 import { HallForm } from '../../../components/recruitment/HallForm/HallForm'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Box } from '../../../ui/components.mjs'
+import { Box } from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { HallRosterContainerProps } from './HallRosterContainer.types'
 

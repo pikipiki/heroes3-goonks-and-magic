@@ -12,7 +12,7 @@ const FILE = fileURLToPath(
 )
 const RULE = 'goonk/icon-button-name'
 const FROM_FACADE =
-  "import { IconButton, Tooltip, SvgIcon, Toolbar } from '../../ui/components.mjs'"
+  "import { IconButton, Tooltip, SvgIcon, Toolbar } from '../../components/material/components.mjs'"
 const ESLINT = new ESLint({
   cwd: ROOT,
   overrideConfigFile: true,
@@ -91,7 +91,7 @@ it.each([
   ],
   [
     'a renamed shared import',
-    "import { IconButton as CloseControl } from '../../ui/components.mjs'",
+    "import { IconButton as CloseControl } from '../../components/material/components.mjs'",
     '<CloseControl />',
   ],
   [

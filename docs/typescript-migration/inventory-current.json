@@ -8053,6 +8053,30 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/components/material/SplitButton/SplitButton.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-controls.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/material/UpwardSelect/UpwardSelect.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-controls.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/material/VerticalTabs/VerticalTabs.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-controls.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/components/material/components.mts": {
+    "control": "facade",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/components/media/CreaturePortrait/CreaturePortrait.stories.tsx": {
     "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -10437,6 +10461,90 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/providers/material/material-prompt.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/providers/material/native-button.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/providers/material/native-dialog-slots.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/providers/material/native-dialog.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/providers/material/native-disclosure.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/providers/material/native-element.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/providers/material/native-fields.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/providers/material/native-menus.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/providers/material/native-navigation.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/providers/material/native-nodes.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/providers/material/native-widgets.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/providers/material/root-mount.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/providers/material/runtime.mts": {
+    "control": "facade",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/providers/material/themed.mts": {
+    "control": "vitest",
+    "evidence": "src/ui/runtime.mjs (import); src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/scripts/asset-packs.mts": {
     "control": "emitted",
     "evidence": "tests/asset-packs.test.mjs",
@@ -10636,23 +10744,12 @@
     "role": "active_source"
   },
   "src/ui/components.mjs": {
-    "evidence": "src/ui/components.mts",
+    "evidence": "src/components/material/components.mts",
     "owner": "frontend",
     "role": "removed"
-  },
-  "src/ui/components.mts": {
-    "control": "facade",
-    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
   },
   "src/ui/control-finish.mjs": {
     "evidence": "src/styles/control-finish.mts",
-    "owner": "frontend",
-    "role": "removed"
-  },
-  "src/ui/detached-panels.mjs": {
-    "evidence": "src/utils/detached-panels.mts",
     "owner": "frontend",
     "role": "removed"
   },
@@ -10701,8 +10798,8 @@
     "owner": "frontend",
     "role": "removed"
   },
-  "src/ui/rendered-nodes.mjs": {
-    "evidence": "src/utils/rendered-nodes.mts",
+  "src/ui/runtime.mjs": {
+    "evidence": "src/providers/material/runtime.mts",
     "owner": "frontend",
     "role": "removed"
   },
@@ -10711,44 +10808,20 @@
     "owner": "frontend",
     "role": "removed"
   },
-  "src/ui/split-button.mts": {
-    "control": "vitest",
-    "evidence": "tests/quality/src-ui-controls.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
   "src/ui/theme.mjs": {
     "evidence": "src/styles/theme.mts",
     "owner": "frontend",
     "role": "removed"
-  },
-  "src/ui/themed.mts": {
-    "control": "vitest",
-    "evidence": "src/ui/runtime.mjs (import); src/containers/campaign/CampaignCatalogueContainer/CampaignCatalogueContainer.test.tsx",
-    "owner": "frontend",
-    "role": "active_source"
   },
   "src/ui/upward-select.mjs": {
     "evidence": "src/ui/upward-select.mts",
     "owner": "frontend",
     "role": "removed"
   },
-  "src/ui/upward-select.mts": {
-    "control": "vitest",
-    "evidence": "tests/quality/src-ui-controls.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
   "src/ui/vertical-tabs.mjs": {
     "evidence": "src/ui/vertical-tabs.tsx",
     "owner": "frontend",
     "role": "removed"
-  },
-  "src/ui/vertical-tabs.tsx": {
-    "control": "vitest",
-    "evidence": "tests/quality/src-ui-controls.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
   },
   "src/utils/blacksmithView.test.ts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
@@ -13187,6 +13260,11 @@
   },
   "tests/quality/native-option-label.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/native-runtime-invariants.dom.test.mts": {
+    "evidence": "Vitest : contrat des nœuds natifs des fenêtres",
     "owner": "quality",
     "role": "active_test"
   },

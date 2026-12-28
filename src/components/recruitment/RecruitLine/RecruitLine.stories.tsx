@@ -5,7 +5,7 @@ import {
   TableCell,
   TableHead,
   TableRow,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import { RecruitLine } from './RecruitLine'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 

@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { Box, Typography } from '../../../ui/components.mjs'
+import { Box, Typography } from '../../../components/material/components.mjs'
 import { TroopEquippedObject } from '../TroopEquippedObject/TroopEquippedObject'
 import { TroopEquipmentEmpty } from '../TroopEquipmentEmpty/TroopEquipmentEmpty'
 import { TroopEquipmentStats } from '../TroopEquipmentStats/TroopEquipmentStats'

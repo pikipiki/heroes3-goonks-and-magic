@@ -1,4 +1,9 @@
-import { Box, Button, IconButton, InputBase } from '../../../ui/components.mjs'
+import {
+  Box,
+  Button,
+  IconButton,
+  InputBase,
+} from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { QuantityStepperProps } from './QuantityStepper.types'
 

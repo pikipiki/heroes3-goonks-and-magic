@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { Box, Button } from '../../../ui/components.mjs'
+import { Box, Button } from '../../../components/material/components.mjs'
 import { SelectSetting } from '../../setup/SelectSetting/SelectSetting'
 import { SetupDisclosure } from '../../setup/SetupDisclosure/SetupDisclosure'
 import type { ReactNode } from 'react'

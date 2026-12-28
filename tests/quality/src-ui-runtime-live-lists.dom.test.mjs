@@ -5,7 +5,7 @@ import {
   createMaterialElement,
   disposeMaterialRoot,
   renderMaterialSelect,
-} from '../../src/ui/runtime.mjs'
+} from '../../src/providers/material/runtime.mjs'
 
 let errors
 let host

@@ -1,4 +1,4 @@
-import { Box, Chip } from '../../../ui/components.mjs'
+import { Box, Chip } from '../../../components/material/components.mjs'
 
 import type { ReactElement } from 'react'
 import type { CreatureRankBonusesProps } from './CreatureRankBonuses.types'

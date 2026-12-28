@@ -1,6 +1,6 @@
 import { battleActionDisabled } from '../../../browser/battle-action-disabled.mts'
 import { battleInitiativeChip } from '../../../browser/battle-initiative-chip.mts'
-import { Stack, Chip } from '../../../ui/components.mjs'
+import { Stack, Chip } from '../../../components/material/components.mjs'
 import { StatGrid, ChoiceTile, ActionDock } from '../heroes-kit.mts'
 import { useGameMessage, Picture, Action } from '../shared.js'
 import type { ReactElement } from 'react'

@@ -1,4 +1,8 @@
-import { Box, Paper, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Paper,
+  Typography,
+} from '../../../components/material/components.mjs'
 import { CreaturePortrait } from '../../media/CreaturePortrait/CreaturePortrait'
 import { HeroIcon } from '../../media/HeroIcon/HeroIcon'
 import type { ReactNode } from 'react'

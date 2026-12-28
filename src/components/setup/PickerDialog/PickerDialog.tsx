@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { Box, Button, Stack } from '../../../ui/components.mjs'
+import { Box, Button, Stack } from '../../../components/material/components.mjs'
 import { DialogHeader } from '../../layout/DialogHeader/DialogHeader'
 import { GameDialog } from '../../layout/GameDialog/GameDialog'
 import './PickerDialog.css'

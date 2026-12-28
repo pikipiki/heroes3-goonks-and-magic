@@ -1,4 +1,4 @@
-import { Box } from '../../../ui/components.mjs'
+import { Box } from '../../../components/material/components.mjs'
 
 import type { ReactElement } from 'react'
 import type { CommanderDockArtProps } from './CommanderDockArt.types'

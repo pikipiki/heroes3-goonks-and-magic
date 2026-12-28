@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import { CreaturePortrait } from '../../creature/CreaturePortrait/CreaturePortrait'
-import { Box, Button } from '../../../ui/components.mjs'
+import { Box, Button } from '../../../components/material/components.mjs'
 import type { ReactElement } from 'react'
 import type {
   FilledHeroArmySlotProps,

@@ -4,7 +4,12 @@ import { HillFortTroop } from '../../../components/town/HillFortTroop/HillFortTr
 import { ResourcePrices } from '../../../components/town/ResourcePrices/ResourcePrices'
 import { useSource } from '../../../hooks/useSource'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Box, Button, Stack, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Button,
+  Stack,
+  Typography,
+} from '../../../components/material/components.mjs'
 import { hillFortView } from '../../../utils/hillFortView'
 import type { ReactNode } from 'react'
 import type { HillFortContainerProps } from './HillFortContainer.types'

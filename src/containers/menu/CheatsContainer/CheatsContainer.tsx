@@ -1,7 +1,7 @@
 import { cheatCodes, cheatObstacle } from '../../../browser/cheat-codes.mjs'
 import { CheatCard } from '../../../components/menu/CheatCard/CheatCard'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Typography } from '../../../ui/components.mjs'
+import { Typography } from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { CheatsContainerProps } from './CheatsContainer.types'
 

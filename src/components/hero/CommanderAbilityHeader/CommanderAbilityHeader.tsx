@@ -1,4 +1,4 @@
-import { Chip } from '../../../ui/components.mjs'
+import { Chip } from '../../../components/material/components.mjs'
 
 import type { ReactNode } from 'react'
 import type { CommanderAbilityHeaderProps } from './CommanderAbilityHeader.types'

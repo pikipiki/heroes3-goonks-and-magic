@@ -1,4 +1,8 @@
-import { Box, Paper, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Paper,
+  Typography,
+} from '../../../components/material/components.mjs'
 import { SpellIcon } from '../SpellIcon/SpellIcon'
 import type { ReactNode } from 'react'
 import type { SpellDetailProps, SpellHeadingProps } from './SpellDetail.types'

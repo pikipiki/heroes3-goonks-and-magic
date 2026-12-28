@@ -16,7 +16,7 @@ const DIRECT_MARKUP_PATTERN = /(?<!\w)<[a-z][\w-]*(?=[\s/>])|from\s*['"]@mui\//u
 const PROJECT_COMPONENT_PATTERN =
   /from\s*['"](?:\.\/|(?:\.\.\/)+(?:components|containers|pages|providers)\/)[^'"]*\/?[A-Z]\w*(?:\.tsx)?['"]/u
 const uiImportPattern =
-  /from\s*['"][^'"]*\/ui\/(?:material-components|components|primitives|screen|action-dock|menu|heroes-kit|game-components)(?:\.[cm]?[jt]sx?)?['"]/u
+  /from\s*['"][^'"]*(?:\/ui\/(?:material-components|components|primitives|screen|action-dock|menu|heroes-kit|game-components)|\/components\/material\/components)(?:\.[cm]?[jt]sx?)?['"]/u
 const muiFilePattern =
   /^(?:src\/ui\/(?:game\/.*\.[jt]sx|heroes-kit\.mjs|fitted-text\.jsx)|src\/components\/game\/.*\.tsx|docs\/design-prototypes\/material3\/(?:design-system\.mjs|component-inventory\.mjs|game-component-examples\.jsx))$/
 const nativeJsxPattern = /<[a-z][\w-]*(?:\s|\/?>)/u
@@ -39,7 +39,8 @@ function isUiModule(path) {
     (uiModulePattern.test(path) && !path.startsWith('web/ui/')) ||
     (srcModulePattern.test(path) &&
       !SOURCE_TEST_PATTERN.test(path) &&
-      !path.startsWith('src/ui/'))
+      !path.startsWith('src/ui/') &&
+      !path.startsWith('src/components/material/'))
   )
 }
 function composesProjectComponents(path, source) {

@@ -5,7 +5,7 @@ import { expect, it } from 'vitest'
 
 import { readMessage } from '../../src/i18n/messages'
 import { showBuildingCompletion } from '../../src/pages/ConstructionPresentation/mountBuildingCompletion'
-import { disposeMaterialRoot } from '../../src/ui/runtime.mjs'
+import { disposeMaterialRoot } from '../../src/providers/material/runtime.mjs'
 
 const LABEL = readMessage('buildingCompletion.label', 'en')
 const CREATURE = 'Pikeman'

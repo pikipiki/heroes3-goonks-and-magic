@@ -4,14 +4,17 @@ import {
   Paper,
   Typography,
   useMediaQuery,
-} from '../../ui/components.mjs'
+} from '../../components/material/components.mjs'
 import { BuildingCompletedNotice } from '../../components/town/BuildingCompletedNotice/BuildingCompletedNotice'
 import { TownBuildingDetail } from '../../components/town/TownBuildingDetail/TownBuildingDetail'
 import { TownBuildingList } from '../../components/town/TownBuildingList/TownBuildingList'
 import TownBuildingPrice from '../../components/town/TownBuildingPrice/TownBuildingPrice'
 import { TownBuildingProject } from '../../components/town/TownBuildingProject/TownBuildingProject'
 import { TownBuildingTabs } from '../../components/town/TownBuildingTabs/TownBuildingTabs'
-import { renderNativeSnapshot, renderScreen } from '../../ui/runtime.mjs'
+import {
+  renderNativeSnapshot,
+  renderScreen,
+} from '../../providers/material/runtime.mjs'
 
 import type { ReactElement } from 'react'
 import type {

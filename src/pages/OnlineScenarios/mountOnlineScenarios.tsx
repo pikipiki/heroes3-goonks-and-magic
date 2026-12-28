@@ -1,5 +1,5 @@
 import { OnlineScenarioRow } from '../../components/online/OnlineScenarioRow/OnlineScenarioRow'
-import { renderScreen } from '../../ui/runtime.mjs'
+import { renderScreen } from '../../providers/material/runtime.mjs'
 
 import type { ReactElement } from 'react'
 import type {

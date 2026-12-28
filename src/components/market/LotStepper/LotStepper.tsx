@@ -1,4 +1,8 @@
-import { Box, Button, InputBase } from '../../../ui/components.mjs'
+import {
+  Box,
+  Button,
+  InputBase,
+} from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { LotStepperProps } from './LotStepper.types'
 

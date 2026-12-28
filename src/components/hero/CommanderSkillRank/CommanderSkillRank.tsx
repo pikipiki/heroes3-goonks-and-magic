@@ -1,4 +1,4 @@
-import { Rating } from '../../../ui/components.mjs'
+import { Rating } from '../../../components/material/components.mjs'
 
 import type { ReactNode } from 'react'
 import type { CommanderSkillRankProps } from './CommanderSkillRank.types'

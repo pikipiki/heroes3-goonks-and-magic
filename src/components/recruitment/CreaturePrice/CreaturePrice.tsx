@@ -1,4 +1,4 @@
-import { Box } from '../../../ui/components.mjs'
+import { Box } from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { CreaturePriceProps } from './CreaturePrice.types'
 

@@ -1,4 +1,4 @@
-import { Box } from '../../../ui/components.mjs'
+import { Box } from '../../../components/material/components.mjs'
 import { AssetDownloadRow } from './AssetDownloadRow'
 
 import type { Meta, StoryObj } from '@storybook/react-vite'

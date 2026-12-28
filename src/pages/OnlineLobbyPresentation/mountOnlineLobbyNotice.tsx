@@ -1,5 +1,5 @@
 import { OnlineLobbyNotice } from '../../components/online/OnlineLobbyNotice/OnlineLobbyNotice'
-import { renderScreen } from '../../ui/runtime.mjs'
+import { renderScreen } from '../../providers/material/runtime.mjs'
 
 import type { OnlineLobbyNoticeProps } from '../../components/online/OnlineLobbyNotice/OnlineLobbyNotice.types'
 

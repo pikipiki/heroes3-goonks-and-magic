@@ -1,7 +1,11 @@
 import { recruitmentCreatureDisabled } from '../../../browser/recruitment-creature-disabled.mts'
 import { recruitmentRosterColumns } from '../../../browser/recruitment-roster-columns.mts'
 import { FittedText } from '../FittedText/FittedText.js'
-import { Box, Stack, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Stack,
+  Typography,
+} from '../../../components/material/components.mjs'
 import { HeroesPanel, ChoiceTile } from '../heroes-kit.mts'
 import { useGameMessage, Picture, Cost, Empty } from '../shared.js'
 import type { ReactElement } from 'react'

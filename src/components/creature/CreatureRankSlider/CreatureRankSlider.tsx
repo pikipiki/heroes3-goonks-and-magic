@@ -1,4 +1,4 @@
-import { Slider } from '../../../ui/components.mjs'
+import { Slider } from '../../../components/material/components.mjs'
 
 import type { ReactNode } from 'react'
 import type { CreatureRankSliderProps } from './CreatureRankSlider.types'

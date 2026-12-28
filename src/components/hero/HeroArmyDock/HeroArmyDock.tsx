@@ -7,7 +7,7 @@ import {
   FormControlLabel,
   IconButton,
   InputBase,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import { HeroArmyDockMenu } from './HeroArmyDockMenu'
 import type { ChangeEvent, MouseEvent, ReactNode } from 'react'
 import type {

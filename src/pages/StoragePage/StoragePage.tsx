@@ -1,7 +1,12 @@
 import { GAME_NAME } from '../../browser/game-storage.mjs'
 import { StoragePageContainer } from '../../containers/storage/StoragePageContainer/StoragePageContainer'
 import { useTranslation } from '../../hooks/useTranslation'
-import { Box, Link, Toolbar, Typography } from '../../ui/components.mjs'
+import {
+  Box,
+  Link,
+  Toolbar,
+  Typography,
+} from '../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { StoragePageProps } from './StoragePage.types'
 

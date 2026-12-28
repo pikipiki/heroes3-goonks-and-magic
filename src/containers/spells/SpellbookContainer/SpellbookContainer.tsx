@@ -11,7 +11,7 @@ import {
   Stack,
   Typography,
   VerticalTabs,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import { spellbookView } from '../../../utils/spellbookView'
 import type { ReactNode } from 'react'
 import type { MessageKey } from '../../../i18n/messages'

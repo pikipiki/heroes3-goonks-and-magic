@@ -7,7 +7,12 @@ import { useLanguage } from '../../../hooks/useLanguage'
 import { useSource } from '../../../hooks/useSource'
 import { useTranslation } from '../../../hooks/useTranslation'
 import { useScreenServices } from '../../../providers/ScreenServicesProvider/ScreenServicesProvider'
-import { Box, Button, Stack, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Button,
+  Stack,
+  Typography,
+} from '../../../components/material/components.mjs'
 import { tavernView } from '../../../utils/tavernView'
 import type { ReactNode } from 'react'
 import type {

@@ -1,6 +1,6 @@
 import { evolutionCardDisabled } from '../../../browser/evolution-card-disabled.mts'
 import { evolutionDisplayTier } from '../../../browser/evolution-display-tier.mts'
-import { Box } from '../../../ui/components.mjs'
+import { Box } from '../../../components/material/components.mjs'
 import { EvolutionCard } from '../heroes-kit.mts'
 import { useGameMessage, Picture, Empty } from '../shared.js'
 import type { ReactElement } from 'react'

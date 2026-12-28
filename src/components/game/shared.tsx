@@ -8,7 +8,7 @@ import {
   Alert,
   TextField,
   MenuItem,
-} from '../../ui/components.mjs'
+} from '../../components/material/components.mjs'
 import { HeroesButton, ResourceCost } from './heroes-kit.mts'
 
 import type { ReactElement, ReactNode } from 'react'

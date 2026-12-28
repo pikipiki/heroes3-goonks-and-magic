@@ -1,4 +1,4 @@
-import { Box, Typography } from '../../../ui/components.mjs'
+import { Box, Typography } from '../../../components/material/components.mjs'
 import { PickerDialog } from '../../setup/PickerDialog/PickerDialog'
 import { SearchField } from '../../setup/SearchField/SearchField'
 import { ScenarioFilters } from '../ScenarioFilters/ScenarioFilters'

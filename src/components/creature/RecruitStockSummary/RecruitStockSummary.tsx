@@ -1,4 +1,4 @@
-import { Paper } from '../../../ui/components.mjs'
+import { Paper } from '../../../components/material/components.mjs'
 
 import type { ReactNode } from 'react'
 import type { RecruitStockSummaryProps } from './RecruitStockSummary.types'

@@ -9,7 +9,7 @@ import {
   Stack,
   Toolbar,
   Typography,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import { CaveBuilderOffers } from '../CaveBuilderOffers/CaveBuilderOffers'
 
 import type { ReactNode } from 'react'

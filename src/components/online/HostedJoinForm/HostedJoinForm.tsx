@@ -1,7 +1,12 @@
 import { useId } from 'react'
 import { useSource } from '../../../hooks/useSource'
 import { readMessage } from '../../../i18n/messages'
-import { Box, Button, InputBase, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Button,
+  InputBase,
+  Typography,
+} from '../../../components/material/components.mjs'
 import { useHostedJoinForm } from './useHostedJoinForm'
 import type { ReactNode } from 'react'
 import type { MessageKey } from '../../../i18n/messages'

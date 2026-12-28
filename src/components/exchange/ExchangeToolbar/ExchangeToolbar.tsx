@@ -1,4 +1,7 @@
-import { IconButton, Typography } from '../../../ui/components.mjs'
+import {
+  IconButton,
+  Typography,
+} from '../../../components/material/components.mjs'
 
 import type { ReactElement } from 'react'
 import type { ExchangeToolbarProps } from './ExchangeToolbar.types'

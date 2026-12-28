@@ -1,7 +1,7 @@
 // Isolated component fixtures; compiled into /tmp, never into the public game.
 import React,{useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {Box,ThemeProvider,TextField,MenuItem,Typography} from '../../src/ui/components.mjs';
+import {Box,ThemeProvider,TextField,MenuItem,Typography} from '../../src/components/material/components.mjs';
 import {heroesReferenceTheme,ResourceStrip} from '../../src/components/game/heroes-kit.mts';
 import {GameUIProvider,EvolutionPicker,NativeDialogForm,SkillTree,MediaViewer,ArmyGrid} from '../../src/components/game/game-components.mts';
 function App(){

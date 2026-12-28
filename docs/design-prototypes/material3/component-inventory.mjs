@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { TextField, Typography, Chip, Box, Link } from "../../../src/ui/components.mjs";
+import { TextField, Typography, Chip, Box, Link } from "../../../src/components/material/components.mjs";
 import { HeroesPanel, HeroesButton } from "../../../src/components/game/heroes-kit.mts";
 import report from "../../ui-audit/component-needs.json";
 const h = React.createElement;

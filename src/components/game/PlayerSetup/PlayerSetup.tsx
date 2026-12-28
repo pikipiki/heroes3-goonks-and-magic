@@ -1,4 +1,4 @@
-import { Box, Stack, Chip } from '../../../ui/components.mjs'
+import { Box, Stack, Chip } from '../../../components/material/components.mjs'
 import { HeroesPanel } from '../heroes-kit.mts'
 import { useGameMessage, SelectField, Heading } from '../shared.js'
 import type { ReactElement } from 'react'

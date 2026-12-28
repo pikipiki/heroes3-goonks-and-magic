@@ -1,6 +1,6 @@
 import { TemporaryBootStageContainer } from '../../containers/loading/TemporaryBootStageContainer/TemporaryBootStageContainer'
 import { TemporaryBootFailure } from '../../components/loading/TemporaryBootFailure/TemporaryBootFailure'
-import { renderScreen } from '../../ui/runtime.mjs'
+import { renderScreen } from '../../providers/material/runtime.mjs'
 
 import type { TemporaryBootStageContainerProps } from '../../containers/loading/TemporaryBootStageContainer/TemporaryBootStageContainer.types'
 import type { TemporaryBootFailureProps } from '../../components/loading/TemporaryBootFailure/TemporaryBootFailure.types'

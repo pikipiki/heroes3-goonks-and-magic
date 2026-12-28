@@ -3,7 +3,7 @@ import { DifficultyChoice } from '../../../components/campaign/DifficultyChoice/
 import { SelectField } from '../../../components/setup/SelectField/SelectField'
 import { useLanguage } from '../../../hooks/useLanguage'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Box, Typography } from '../../../ui/components.mjs'
+import { Box, Typography } from '../../../components/material/components.mjs'
 import { campaignSetupView } from '../../../utils/campaignSetupView'
 import type { ReactNode } from 'react'
 import type { CampaignPreparationContainerProps } from './CampaignPreparationContainer.types'

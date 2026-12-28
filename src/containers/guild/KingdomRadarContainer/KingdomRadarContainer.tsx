@@ -4,7 +4,7 @@ import { RankingRadar } from '../../../components/guild/RankingRadar/RankingRada
 import { useLanguage } from '../../../hooks/useLanguage'
 import { useTranslation } from '../../../hooks/useTranslation'
 import { readMessage } from '../../../i18n/messages'
-import { Box, Typography } from '../../../ui/components.mjs'
+import { Box, Typography } from '../../../components/material/components.mjs'
 import { kingdomComparison } from '../../../utils/kingdomComparison'
 import { guildKingdoms } from '../../../utils/thievesGuildView'
 import type { ReactNode } from 'react'

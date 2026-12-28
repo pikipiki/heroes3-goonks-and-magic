@@ -3,7 +3,7 @@ import { ResourceChoices } from '../../../components/market/ResourceChoices/Reso
 import { TradeTotal } from '../../../components/market/TradeTotal/TradeTotal'
 import { useLanguage } from '../../../hooks/useLanguage'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Box, Button } from '../../../ui/components.mjs'
+import { Box, Button } from '../../../components/material/components.mjs'
 import { marketView } from '../../../utils/marketView'
 import type { ReactNode } from 'react'
 import type { ExchangeContainerProps } from './ExchangeContainer.types'

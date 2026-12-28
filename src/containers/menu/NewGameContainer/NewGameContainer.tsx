@@ -1,6 +1,10 @@
 import { MenuButton } from '../../../components/menu/MenuButton/MenuButton'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Box, Stack, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Stack,
+  Typography,
+} from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { NewGameContainerProps } from './NewGameContainer.types'
 

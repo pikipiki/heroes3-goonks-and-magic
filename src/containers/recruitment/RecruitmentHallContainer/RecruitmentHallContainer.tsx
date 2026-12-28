@@ -1,7 +1,7 @@
 import { RailHeader } from '../../../components/layout/RailHeader/RailHeader'
 import { useSource } from '../../../hooks/useSource'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Box } from '../../../ui/components.mjs'
+import { Box } from '../../../components/material/components.mjs'
 import { recruitmentHallView } from '../../../utils/recruitmentHallView'
 import { HallOfferContainer } from '../HallOfferContainer/HallOfferContainer'
 import { HallRosterContainer } from '../HallRosterContainer/HallRosterContainer'

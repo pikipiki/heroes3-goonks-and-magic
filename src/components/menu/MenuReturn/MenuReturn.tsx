@@ -1,4 +1,4 @@
-import { Stack } from '../../../ui/components.mjs'
+import { Stack } from '../../../components/material/components.mjs'
 import { MenuButton } from '../MenuButton/MenuButton'
 import type { ReactNode } from 'react'
 import type { MenuReturnProps } from './MenuReturn.types'

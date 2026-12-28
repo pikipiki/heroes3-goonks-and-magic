@@ -45,14 +45,11 @@ Pages avant et après contiennent les mêmes 79 686 entrées. Le [correctif du
 parcours](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/241)
 a [passé le parcours complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52367935774)
 sur le site existant, sans nouvelle publication ni reprise de l’appui.
-Le lot 2 reprend. Les cinq ports natifs, les finitions, la façade, les
-panneaux détachés, trois contrôles partagés et le thème passent leurs tests
-ciblés, ainsi que les trois utilitaires natifs. Il reste 13 fichiers sur
-35 sur la branche de travail et 28 sur
-`main`. Dix-neuf nouveaux appels DeepSeek totalisent 0,072466092 USD au
-tarif plafond. Les six candidats de compositions et le port local des
-services compilent et passent 27 tests ciblés. Ces ports restent locaux
-jusqu’à la clôture du contrôle de couverture et du lint.
+Les 23 fichiers du lot 2 sont convertis et `src/ui` est retiré de la
+branche de travail. Il reste 5 fichiers sur 35 sur cette branche et 28 sur
+`main`. Dix-neuf appels DeepSeek totalisent 0,072466092 USD au tarif plafond.
+Les compositions et le runtime passent les tests ciblés à 100 % aux quatre
+mesures. Le lot UI attend sa qualification exacte et sa publication.
 
 ## Suivi commun à Codex, Claude et Antigravity
 

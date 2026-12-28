@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Box } from '../../../ui/components.mjs'
-import { updateScreen } from '../../../ui/runtime.mjs'
+import { Box } from '../../../components/material/components.mjs'
+import { updateScreen } from '../../../providers/material/runtime.mjs'
 import { SetupDisclosure } from '../../setup/SetupDisclosure/SetupDisclosure'
 import { TownBuildingCost } from '../TownBuildingCost/TownBuildingCost'
 import { TownBuildingGroupHeading } from '../TownBuildingGroupHeading/TownBuildingGroupHeading'

@@ -1,5 +1,5 @@
 import { expect } from 'storybook/test'
-import { Button } from '../../../ui/components.mjs'
+import { Button } from '../../../components/material/components.mjs'
 import { HallFamily } from './HallFamily'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 

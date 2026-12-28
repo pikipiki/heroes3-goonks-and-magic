@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Typography } from '../../../ui/components.mjs'
+import { Typography } from '../../../components/material/components.mjs'
 import { SetupDisclosure } from '../../setup/SetupDisclosure/SetupDisclosure'
 import type { ReactNode } from 'react'
 import type { ProgressionRulesProps } from './ProgressionRules.types'

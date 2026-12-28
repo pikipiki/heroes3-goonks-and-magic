@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Box } from '../../../ui/components.mjs'
+import { Box } from '../../../components/material/components.mjs'
 import { SetupDisclosure } from '../../setup/SetupDisclosure/SetupDisclosure'
 import { CommanderAbilityEffect } from '../CommanderAbilityEffect/CommanderAbilityEffect'
 import { CommanderAbilityHeader } from '../CommanderAbilityHeader/CommanderAbilityHeader'

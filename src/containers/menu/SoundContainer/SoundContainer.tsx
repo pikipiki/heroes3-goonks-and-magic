@@ -1,6 +1,6 @@
 import { MenuButton } from '../../../components/menu/MenuButton/MenuButton'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Typography } from '../../../ui/components.mjs'
+import { Typography } from '../../../components/material/components.mjs'
 import { soundHealth } from '../../../utils/gameMenuTexts'
 import type { ReactNode } from 'react'
 import type { SoundContainerProps } from './SoundContainer.types'

@@ -5,7 +5,7 @@ import {
   TableCell,
   TableHead,
   TableRow,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import { UNKNOWN } from '../../../utils/thievesGuildView'
 import type { ReactNode } from 'react'
 import type { GuildKingdom } from '../../../utils/thievesGuildView.types'

@@ -3,7 +3,7 @@ import {
   Typography,
   Avatar,
   LinearProgress,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import { StatGrid } from '../heroes-kit.mts'
 import { useGameMessage, Heading } from '../shared.js'
 import type { ReactElement } from 'react'

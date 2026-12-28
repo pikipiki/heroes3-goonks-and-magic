@@ -2,7 +2,7 @@ import { screen } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 import { showCreatureUpgrades } from '../../src/pages/CreatureUpgrades/mountCreatureUpgrades'
-import { disposeMaterialRoot } from '../../src/ui/runtime.mjs'
+import { disposeMaterialRoot } from '../../src/providers/material/runtime.mjs'
 
 const menu = document.createElement('main')
 

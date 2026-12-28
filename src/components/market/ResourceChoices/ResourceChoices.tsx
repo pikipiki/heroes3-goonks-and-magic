@@ -1,4 +1,8 @@
-import { Box, Button, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Button,
+  Typography,
+} from '../../../components/material/components.mjs'
 import { GamePicture } from '../../media/GamePicture/GamePicture'
 import type { ReactNode } from 'react'
 import type { ResourceChoicesProps } from './ResourceChoices.types'

@@ -5,7 +5,7 @@ import { SetupChoiceCard } from '../../../components/setup/SetupChoiceCard/Setup
 import { useLastShown } from '../../../hooks/useLastShown'
 import { useSource } from '../../../hooks/useSource'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Box } from '../../../ui/components.mjs'
+import { Box } from '../../../components/material/components.mjs'
 import {
   isTownReady,
   readTownTile,

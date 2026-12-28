@@ -1,7 +1,7 @@
 import { mountMaterialFixture } from './native-material-fixtures.mts'
 import { screen, within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it } from 'vitest'
-import { disposeMaterialRoot } from '../../src/ui/runtime.mjs'
+import { disposeMaterialRoot } from '../../src/providers/material/runtime.mjs'
 import { statComparisonMarkup } from '../../web/ui/data-display.mjs'
 
 beforeEach(() => {

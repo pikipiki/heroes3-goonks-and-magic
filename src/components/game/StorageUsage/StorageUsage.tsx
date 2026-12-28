@@ -4,7 +4,7 @@ import {
   Alert,
   Chip,
   LinearProgress,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import { useGameMessage, Action } from '../shared.js'
 import type { ReactElement } from 'react'
 import type { StorageUsageProps } from './StorageUsage.types'

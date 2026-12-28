@@ -6,7 +6,7 @@ import {
   List,
   ListItem,
   ListItemText,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import { StatGrid } from '../heroes-kit.mts'
 import { useGameMessage, Picture, Heading } from '../shared.js'
 import type { ReactElement } from 'react'

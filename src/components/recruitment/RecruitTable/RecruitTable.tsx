@@ -4,7 +4,7 @@ import {
   TableCell,
   TableHead,
   TableRow,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import { RecruitLine } from '../RecruitLine/RecruitLine'
 import type { ReactNode } from 'react'
 import type { RecruitTableProps } from './RecruitTable.types'

@@ -1,5 +1,5 @@
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Box, Portal } from '../../../ui/components.mjs'
+import { Box, Portal } from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { OnlineTurnContainerProps } from './OnlineTurnContainer.types'
 

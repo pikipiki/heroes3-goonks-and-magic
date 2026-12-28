@@ -50,7 +50,7 @@ it.each([
   ],
   [
     'a statically bound MUI Box alias',
-    'import { Box as Tile } from "../../../ui/components.mjs"; <Tile component={"span"} onClick={openTown} />',
+    'import { Box as Tile } from "../../../components/material/components.mjs"; <Tile component={"span"} onClick={openTown} />',
   ],
   ['a class action method', '<div onClick={actions.open} />'],
   [

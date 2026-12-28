@@ -2,7 +2,7 @@ import { CampaignHeader } from '../../../components/campaign/CampaignHeader/Camp
 import { CampaignInterlude } from '../../../components/campaign/CampaignInterlude/CampaignInterlude'
 import { useSource } from '../../../hooks/useSource'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Box } from '../../../ui/components.mjs'
+import { Box } from '../../../components/material/components.mjs'
 import { CampaignLaunchContainer } from '../CampaignLaunchContainer/CampaignLaunchContainer'
 import { CampaignPreparationContainer } from '../CampaignPreparationContainer/CampaignPreparationContainer'
 import type { ReactNode } from 'react'

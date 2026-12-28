@@ -1,6 +1,6 @@
 import React,{useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {ThemeProvider,Box,Stack,Typography,FormControl,InputLabel,Select,MenuItem,Alert} from '../../../src/ui/components.mjs';
+import {ThemeProvider,Box,Stack,Typography,FormControl,InputLabel,Select,MenuItem,Alert} from '../../../src/components/material/components.mjs';
 import {heroesReferenceTheme,HeroesPanel} from '../../../src/components/game/heroes-kit.mts';
 import '../../../src/styles/heroes-kit.css';
 function Review({data,error}){

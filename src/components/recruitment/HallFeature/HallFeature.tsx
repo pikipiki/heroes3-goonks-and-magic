@@ -1,4 +1,4 @@
-import { Box, Typography } from '../../../ui/components.mjs'
+import { Box, Typography } from '../../../components/material/components.mjs'
 import { CreatureStats } from '../CreatureStats/CreatureStats'
 import type { ReactNode } from 'react'
 import type { HallFeatureProps } from './HallFeature.types'

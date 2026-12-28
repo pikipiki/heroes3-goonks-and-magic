@@ -1,7 +1,7 @@
 import { CreatureRankSlider } from '../../../components/creature/CreatureRankSlider/CreatureRankSlider'
 import { CreatureRankViewTabs } from '../../../components/creature/CreatureRankViewTabs/CreatureRankViewTabs'
 import { useSource } from '../../../hooks/useSource'
-import { Box } from '../../../ui/components.mjs'
+import { Box } from '../../../components/material/components.mjs'
 
 import type { ReactNode } from 'react'
 import type { CreatureRankPreviewContainerProps } from './CreatureRankPreviewContainer.types'

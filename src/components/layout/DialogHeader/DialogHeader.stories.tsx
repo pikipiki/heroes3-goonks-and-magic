@@ -1,5 +1,5 @@
 import { expect, fn, screen, within } from 'storybook/test'
-import { Dialog } from '../../../ui/components.mjs'
+import { Dialog } from '../../../components/material/components.mjs'
 import { DialogHeader } from './DialogHeader'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import type { ReactElement } from 'react'

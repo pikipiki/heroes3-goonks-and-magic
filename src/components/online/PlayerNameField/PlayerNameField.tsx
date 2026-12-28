@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { Box, InputBase } from '../../../ui/components.mjs'
+import { Box, InputBase } from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { PlayerNameFieldProps } from './PlayerNameField.types'
 

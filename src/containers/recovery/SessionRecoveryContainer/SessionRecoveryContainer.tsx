@@ -1,6 +1,11 @@
 import { useSource } from '../../../hooks/useSource'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Box, Button, Stack, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Button,
+  Stack,
+  Typography,
+} from '../../../components/material/components.mjs'
 import { recoveryMessage } from '../../../utils/recoveryMessage'
 import type { ReactNode } from 'react'
 import type { SessionRecoveryContainerProps } from './SessionRecoveryContainer.types'

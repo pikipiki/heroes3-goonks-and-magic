@@ -1,4 +1,7 @@
-import { LinearProgress, Typography } from '../../../ui/components.mjs'
+import {
+  LinearProgress,
+  Typography,
+} from '../../../components/material/components.mjs'
 
 import type { ReactNode } from 'react'
 import type { TemporaryBootStageProps } from './TemporaryBootStage.types'

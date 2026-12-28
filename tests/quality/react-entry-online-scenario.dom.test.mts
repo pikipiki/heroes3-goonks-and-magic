@@ -12,7 +12,7 @@ import {
   showOnlineScenarioSearch,
 } from '../../src/pages/OnlineRooms/mountOnlineRooms'
 import { showOnlineScenarioRows } from '../../src/pages/OnlineScenarios/mountOnlineScenarios'
-import { disposeMaterialRoot } from '../../src/ui/runtime.mjs'
+import { disposeMaterialRoot } from '../../src/providers/material/runtime.mjs'
 
 const catalogue = document.createElement('main')
 

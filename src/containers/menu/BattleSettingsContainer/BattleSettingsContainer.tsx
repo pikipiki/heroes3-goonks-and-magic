@@ -1,7 +1,7 @@
 import { MenuSelect } from '../../../components/menu/MenuSelect/MenuSelect'
 import { ToggleSetting } from '../../../components/menu/ToggleSetting/ToggleSetting'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Stack, Typography } from '../../../ui/components.mjs'
+import { Stack, Typography } from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { BattleSettingsContainerProps } from './BattleSettingsContainer.types'
 

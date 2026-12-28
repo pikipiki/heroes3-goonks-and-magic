@@ -1,7 +1,7 @@
 import type { ForwardedRef } from 'react'
 import type { MenuProps } from '@mui/material/Menu'
 import type { SelectProps } from '@mui/material/Select'
-import type { SelectMenuDirection } from '../browser/ui/adaptive-select-geometry.types.mjs'
+import type { SelectMenuDirection } from '../../../browser/ui/adaptive-select-geometry.types.mjs'
 
 export type ForwardedTrigger = ForwardedRef<HTMLElement>
 export type UpwardSelectMenuProps = Partial<MenuProps>

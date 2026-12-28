@@ -1,5 +1,5 @@
 import { HeroCampaignEffects } from '../../components/hero/HeroCampaignEffects/HeroCampaignEffects'
-import { renderScreen } from '../../ui/runtime.mjs'
+import { renderScreen } from '../../providers/material/runtime.mjs'
 
 import type { HeroCampaignEffectsProps } from '../../components/hero/HeroCampaignEffects/HeroCampaignEffects.types'
 

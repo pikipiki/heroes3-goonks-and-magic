@@ -1,4 +1,9 @@
-import { Box, Button, Stack, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Button,
+  Stack,
+  Typography,
+} from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { SetupFooterProps } from './SetupFooter.types'
 

@@ -27,7 +27,8 @@
   "include": [
     "src/**/*.ts",
     "src/**/*.tsx",
-    "src/ui/**/*.mts",
+    "src/components/material/**/*.mts",
+    "src/providers/material/**/*.mts",
     "src/styles/**/*.mts",
     "src/utils/**/*.mts"
   ],

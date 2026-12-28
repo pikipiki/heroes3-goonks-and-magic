@@ -1,7 +1,7 @@
 import { MenuSelect } from '../../../components/menu/MenuSelect/MenuSelect'
 import { useLanguage } from '../../../hooks/useLanguage'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Stack, Typography } from '../../../ui/components.mjs'
+import { Stack, Typography } from '../../../components/material/components.mjs'
 import { BattleSettingsContainer } from '../BattleSettingsContainer/BattleSettingsContainer'
 import { MapSettingsContainer } from '../MapSettingsContainer/MapSettingsContainer'
 import { SoundContainer } from '../SoundContainer/SoundContainer'

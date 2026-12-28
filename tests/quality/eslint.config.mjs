@@ -132,7 +132,7 @@ export default [{
   files: ['src/**/*.test.tsx'],
   rules: {
     'no-restricted-imports': ['error', {patterns: [{
-      group: ['**/main', '**/main.tsx', 'react-dom', 'react-dom/*', 'storybook/test', '**/ui/runtime.mjs', '**/ui/mui-runtime.mjs'],
+      group: ['**/main', '**/main.tsx', 'react-dom', 'react-dom/*', 'storybook/test', '**/ui/runtime.mjs', '**/providers/material/runtime.mjs', '**/ui/mui-runtime.mjs'],
       message: 'Render the component itself with render() from @testing-library/react.',
     }]}],
     'no-restricted-syntax': ['error', explicitBinding, ...typeRestrictions, ...namedOrders, {

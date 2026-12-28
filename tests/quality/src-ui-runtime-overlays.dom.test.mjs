@@ -10,7 +10,7 @@ import {
   renderMaterialSelect,
   requestMaterialConfirmation,
   requestMaterialNotice,
-} from '../../src/ui/runtime.mjs'
+} from '../../src/providers/material/runtime.mjs'
 import { playerControls, setupUser } from './mobile-user-fixtures.mjs'
 
 afterEach(() => {

@@ -1,4 +1,4 @@
-import { Box, Typography } from '../../../ui/components.mjs'
+import { Box, Typography } from '../../../components/material/components.mjs'
 import { AbilityLines } from '../RecruitNarrative/RecruitNarrative'
 import { CreatureStats } from '../CreatureStats/CreatureStats'
 

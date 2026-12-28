@@ -1,4 +1,8 @@
-import { Step, StepButton, Stepper } from '../../../ui/components.mjs'
+import {
+  Step,
+  StepButton,
+  Stepper,
+} from '../../../components/material/components.mjs'
 
 import type { ReactElement } from 'react'
 import type { TownBuildingProjectStepsProps } from './TownBuildingProjectSteps.types'

@@ -1,5 +1,5 @@
 import { expect, fn } from 'storybook/test'
-import { Box, Typography } from '../../../ui/components.mjs'
+import { Box, Typography } from '../../../components/material/components.mjs'
 import { NativeSurface } from './NativeSurface'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import type { ReactElement } from 'react'

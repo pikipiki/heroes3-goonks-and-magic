@@ -3,7 +3,11 @@ import { RecruitedCreature } from '../../../components/recruitment/RecruitedCrea
 import { RecruitPortrait } from '../../../components/recruitment/RecruitPortrait/RecruitPortrait'
 import { useSource } from '../../../hooks/useSource'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Box, Portal, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Portal,
+  Typography,
+} from '../../../components/material/components.mjs'
 import { recruitmentBatchView } from '../../../utils/recruitmentBatchView'
 import type { ReactNode } from 'react'
 import type { RecruitmentBatchContainerProps } from './RecruitmentBatchContainer.types'

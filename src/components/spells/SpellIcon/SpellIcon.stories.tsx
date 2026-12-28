@@ -1,5 +1,5 @@
 import { expect, fn, waitFor } from 'storybook/test'
-import { Stack, Typography } from '../../../ui/components.mjs'
+import { Stack, Typography } from '../../../components/material/components.mjs'
 import { SpellIcon } from './SpellIcon'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 

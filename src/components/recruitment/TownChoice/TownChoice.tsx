@@ -1,4 +1,4 @@
-import { Box, Typography } from '../../../ui/components.mjs'
+import { Box, Typography } from '../../../components/material/components.mjs'
 import { SelectField } from '../../setup/SelectField/SelectField'
 import type { ReactNode } from 'react'
 import type { TownChoiceProps } from './TownChoice.types'

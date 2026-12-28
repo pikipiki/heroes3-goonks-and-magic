@@ -11,7 +11,11 @@ import { CounterSetting } from '../../../components/setup/CounterSetting/Counter
 import { RadioSetting } from '../../../components/setup/RadioSetting/RadioSetting'
 import { SetupDisclosure } from '../../../components/setup/SetupDisclosure/SetupDisclosure'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Box, Button, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Button,
+  Typography,
+} from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type {
   RandomMapContainerProps,

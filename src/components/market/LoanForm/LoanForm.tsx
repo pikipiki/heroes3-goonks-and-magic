@@ -1,4 +1,8 @@
-import { Box, Button, InputBase } from '../../../ui/components.mjs'
+import {
+  Box,
+  Button,
+  InputBase,
+} from '../../../components/material/components.mjs'
 import { SelectField } from '../../setup/SelectField/SelectField'
 import type { ReactNode } from 'react'
 import type { LoanFormProps } from './LoanForm.types'

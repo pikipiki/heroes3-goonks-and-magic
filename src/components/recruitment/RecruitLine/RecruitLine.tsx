@@ -1,4 +1,8 @@
-import { Box, TableCell, TableRow } from '../../../ui/components.mjs'
+import {
+  Box,
+  TableCell,
+  TableRow,
+} from '../../../components/material/components.mjs'
 import { CreaturePortrait } from '../../media/CreaturePortrait/CreaturePortrait'
 import type { ReactNode } from 'react'
 import type { RecruitLineProps } from './RecruitLine.types'

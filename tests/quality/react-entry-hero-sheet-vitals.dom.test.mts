@@ -5,7 +5,7 @@ import { expect, it } from 'vitest'
 import { showHeroArtifactSetBonuses } from '../../src/pages/HeroSheet/mountHeroArtifactSetBonuses'
 import { showHeroCampaignEffects } from '../../src/pages/HeroSheet/mountHeroCampaignEffects'
 import { showHeroSheetVitals } from '../../src/pages/HeroSheet/mountHeroSheetVitals'
-import { disposeMaterialRoot } from '../../src/ui/runtime.mjs'
+import { disposeMaterialRoot } from '../../src/providers/material/runtime.mjs'
 
 it('mounts the two vital readings into the hero panel', () => {
   const { unmount } = render(createElement('main'))

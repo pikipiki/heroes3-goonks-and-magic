@@ -1,4 +1,4 @@
-import { Button } from '../../../ui/components.mjs'
+import { Button } from '../../../components/material/components.mjs'
 
 import type { ReactElement } from 'react'
 import type { OnlineScenarioRowProps } from './OnlineScenarioRow.types'

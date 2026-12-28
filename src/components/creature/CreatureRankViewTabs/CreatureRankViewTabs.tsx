@@ -1,5 +1,5 @@
 import { creatureRankTabSelection } from '../../../browser/creature-rank-tab-selection.mjs'
-import { VerticalTabs } from '../../../ui/components.mjs'
+import { VerticalTabs } from '../../../components/material/components.mjs'
 
 import type { ReactNode } from 'react'
 import type { CreatureRankViewTabsProps } from './CreatureRankViewTabs.types'

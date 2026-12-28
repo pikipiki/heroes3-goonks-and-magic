@@ -1,8 +1,6 @@
-import type { SelectProps } from '@mui/material/Select'
-import type { ComponentType, ReactNode, SyntheticEvent } from 'react'
-
 export { default as Button } from '@mui/material/Button'
 export { default as IconButton } from '@mui/material/IconButton'
+export { default as Select } from './UpwardSelect/UpwardSelect.mjs'
 export { default as MenuItem } from '@mui/material/MenuItem'
 export { default as Menu } from '@mui/material/Menu'
 export { default as Radio } from '@mui/material/Radio'
@@ -56,37 +54,13 @@ export { default as Input } from '@mui/material/Input'
 export { default as InputBase } from '@mui/material/InputBase'
 export { default as Link } from '@mui/material/Link'
 export { ThemeProvider } from '@mui/material/styles'
+export { heroesTheme } from '../../styles/theme.mts'
 export { default as Stepper } from '@mui/material/Stepper'
 export { default as Step } from '@mui/material/Step'
 export { default as StepButton } from '@mui/material/StepButton'
 export { default as StepLabel } from '@mui/material/StepLabel'
-export { default as SvgIcon } from '@mui/material/SvgIcon'
 export { RadarChart } from '@mui/x-charts/RadarChart'
-
-export declare const Select: ComponentType<
-  SelectProps<string> & { readonly menuDirection?: 'auto' | 'down' | 'up' }
->
-
-export interface VerticalTabEntry<Value extends string> {
-  readonly value: Value
-  readonly label: ReactNode
-  readonly id?: string
-  readonly controls?: string
-  readonly disabled?: boolean
-  readonly onClick?: () => void
-}
-
-export interface VerticalTabsProps<Value extends string> {
-  readonly value: Value
-  readonly onChange?: (event: SyntheticEvent, value: Value) => void
-  readonly items: readonly VerticalTabEntry<Value>[]
-  readonly label: string
-  readonly className?: string
-  readonly orientation?: 'horizontal' | 'responsive' | 'vertical'
-  readonly indicatorSide?: 'left' | 'right'
-}
-
-export declare function VerticalTabs<Value extends string>(
-  props: VerticalTabsProps<Value>,
-): ReactNode
+export { VerticalTabs } from './VerticalTabs/VerticalTabs.js'
+export { SplitButton } from './SplitButton/SplitButton.mjs'
+export { default as SvgIcon } from '@mui/material/SvgIcon'
 export { default as useMediaQuery } from '@mui/material/useMediaQuery'

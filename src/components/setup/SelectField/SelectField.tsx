@@ -1,4 +1,8 @@
-import { Box, MenuItem, Select } from '../../../ui/components.mjs'
+import {
+  Box,
+  MenuItem,
+  Select,
+} from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { SelectFieldProps } from './SelectField.types'
 

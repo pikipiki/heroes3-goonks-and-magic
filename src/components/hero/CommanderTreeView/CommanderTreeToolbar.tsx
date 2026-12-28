@@ -1,4 +1,8 @@
-import { Box, MenuItem, Select } from '../../../ui/components.mjs'
+import {
+  Box,
+  MenuItem,
+  Select,
+} from '../../../components/material/components.mjs'
 
 import type { SelectChangeEvent } from '@mui/material/Select'
 import type { ReactNode } from 'react'

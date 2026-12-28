@@ -4,7 +4,7 @@ import {
   createMaterialElement,
   detachMaterialPanel,
   isMaterialNodeAlive,
-} from '../../src/ui/runtime.mjs'
+} from '../../src/providers/material/runtime.mjs'
 
 const observersSettled = () => new Promise((resolve) => queueMicrotask(resolve))
 

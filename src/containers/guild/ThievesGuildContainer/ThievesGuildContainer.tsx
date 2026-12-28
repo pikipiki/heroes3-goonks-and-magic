@@ -4,7 +4,11 @@ import { RailHeader } from '../../../components/layout/RailHeader/RailHeader'
 import { useSource } from '../../../hooks/useSource'
 import { useTranslation } from '../../../hooks/useTranslation'
 import { useScreenServices } from '../../../providers/ScreenServicesProvider/ScreenServicesProvider'
-import { Box, Typography, VerticalTabs } from '../../../ui/components.mjs'
+import {
+  Box,
+  Typography,
+  VerticalTabs,
+} from '../../../components/material/components.mjs'
 import { guildRankings } from '../../../utils/thievesGuildView'
 import { KingdomDetailsContainer } from '../KingdomDetailsContainer/KingdomDetailsContainer'
 import { KingdomRadarContainer } from '../KingdomRadarContainer/KingdomRadarContainer'

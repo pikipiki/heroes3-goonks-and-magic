@@ -3,7 +3,12 @@ import { DialogHeader } from '../../../components/layout/DialogHeader/DialogHead
 import { PlayerNameField } from '../../../components/online/PlayerNameField/PlayerNameField'
 import { useSource } from '../../../hooks/useSource'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Box, Button, Stack, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Button,
+  Stack,
+  Typography,
+} from '../../../components/material/components.mjs'
 import type { ReactNode, SubmitEvent } from 'react'
 import type { OnlineLoginContainerProps } from './OnlineLoginContainer.types'
 

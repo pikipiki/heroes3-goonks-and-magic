@@ -1,4 +1,4 @@
-import { Box, Tab, Tabs } from '../../../ui/components.mjs'
+import { Box, Tab, Tabs } from '../../../components/material/components.mjs'
 
 import type { ReactNode } from 'react'
 import type { CreatureDetailTabsProps } from './CreatureDetailTabs.types'

@@ -1,5 +1,5 @@
 import { useSource } from '../../../hooks/useSource'
-import { Box, Button } from '../../../ui/components.mjs'
+import { Box, Button } from '../../../components/material/components.mjs'
 import { HeroArmySlot } from '../HeroArmySlot/HeroArmySlot'
 import type { ReactElement } from 'react'
 import type { HeroArmyPanelProps } from './HeroArmyPanel.types'

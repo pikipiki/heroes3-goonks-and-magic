@@ -1,5 +1,5 @@
 import { AssetDownloadRow } from '../../components/loading/AssetDownloadRow/AssetDownloadRow'
-import { renderScreen } from '../../ui/runtime.mjs'
+import { renderScreen } from '../../providers/material/runtime.mjs'
 
 import type { AssetDownloadRowProps } from '../../components/loading/AssetDownloadRow/AssetDownloadRow.types'
 

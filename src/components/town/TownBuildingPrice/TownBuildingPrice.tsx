@@ -1,4 +1,8 @@
-import { Box, Button, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Button,
+  Typography,
+} from '../../../components/material/components.mjs'
 import { TownBuildingCost } from '../TownBuildingCost/TownBuildingCost'
 import type { ReactElement } from 'react'
 import type {

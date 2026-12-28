@@ -1,4 +1,8 @@
-import { Box, Checkbox, FormControlLabel } from '../../../ui/components.mjs'
+import {
+  Box,
+  Checkbox,
+  FormControlLabel,
+} from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { HillFortTroopProps } from './HillFortTroop.types'
 

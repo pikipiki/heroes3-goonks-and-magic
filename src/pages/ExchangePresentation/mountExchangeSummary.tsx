@@ -1,7 +1,7 @@
 import { ExchangeToolbar } from '../../components/exchange/ExchangeToolbar/ExchangeToolbar'
 import { ExchangeRouteLine } from '../../components/hero/ExchangeRouteLine/ExchangeRouteLine'
 import { ExchangeSummaryStatus } from '../../components/hero/ExchangeSummaryStatus/ExchangeSummaryStatus'
-import { renderScreen } from '../../ui/runtime.mjs'
+import { renderScreen } from '../../providers/material/runtime.mjs'
 
 import type { ExchangeToolbarProps } from '../../components/exchange/ExchangeToolbar/ExchangeToolbar.types'
 import type { ExchangeSummaryView } from '../../browser/exchange-summary-view.types.mjs'

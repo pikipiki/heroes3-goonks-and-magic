@@ -1,7 +1,7 @@
 import { CommanderFactRow } from '../../components/hero/CommanderFactRow/CommanderFactRow'
 import { CommanderFactsList } from '../../components/hero/CommanderFactsList/CommanderFactsList'
 import { CommanderSummarySpeed } from '../../components/hero/CommanderSummarySpeed/CommanderSummarySpeed'
-import { renderScreen } from '../../ui/runtime.mjs'
+import { renderScreen } from '../../providers/material/runtime.mjs'
 
 import type {
   CommanderSummaryFact,

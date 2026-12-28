@@ -11,7 +11,7 @@ import {
   ListItem,
   ListItemText,
   Chip,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import { useGameMessage, Picture, Empty, SelectField } from '../shared.js'
 import type { ReactElement } from 'react'
 import type { ServiceKey } from '../services.types'

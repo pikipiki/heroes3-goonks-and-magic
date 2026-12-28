@@ -1527,59 +1527,6 @@
       "count": 16
     }
   },
-  "src/ui/fitted-text.jsx": {
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "src/ui/game/recruitment-battle.jsx": {
-    "id-length": {
-      "count": 14
-    }
-  },
-  "src/ui/game/services.jsx": {
-    "id-length": {
-      "count": 21
-    }
-  },
-  "src/ui/game/setup-hero.jsx": {
-    "id-length": {
-      "count": 11
-    }
-  },
-  "src/ui/game/shared.jsx": {
-    "id-length": {
-      "count": 6
-    }
-  },
-  "src/ui/heroes-kit.mjs": {
-    "id-length": {
-      "count": 10
-    }
-  },
-  "src/ui/runtime.mjs": {
-    "id-length": {
-      "count": 8
-    },
-    "no-restricted-syntax": {
-      "count": 1
-    }
-  },
-  "src/ui/split-button.mjs": {
-    "id-length": {
-      "count": 1
-    }
-  },
-  "src/ui/upward-select.mjs": {
-    "id-length": {
-      "count": 1
-    }
-  },
-  "src/ui/vertical-tabs.mjs": {
-    "id-length": {
-      "count": 1
-    }
-  },
   "tests/action-feedback.test.mjs": {
     "id-length": {
       "count": 5

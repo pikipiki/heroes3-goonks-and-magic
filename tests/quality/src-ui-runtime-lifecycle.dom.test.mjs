@@ -8,7 +8,7 @@ import {
   disposeMaterialRoot,
   requestMaterialConfirmation,
   syncMaterialFields,
-} from '../../src/ui/runtime.mjs'
+} from '../../src/providers/material/runtime.mjs'
 
 afterEach(() => {
   for (const host of [...document.body.children]) {

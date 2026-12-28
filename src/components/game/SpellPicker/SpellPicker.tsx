@@ -9,7 +9,7 @@ import {
   Tab,
   TextField,
   Alert,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import { HeroesPanel, ChoiceTile } from '../heroes-kit.mts'
 import { useGameMessage, Picture, Empty, Action, Heading } from '../shared.js'
 import type { ReactElement } from 'react'

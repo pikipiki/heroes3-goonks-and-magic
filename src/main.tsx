@@ -31,7 +31,7 @@ import { StoragePage } from './pages/StoragePage/StoragePage'
 import { TavernPage } from './pages/TavernPage/TavernPage'
 import { ThievesGuildPage } from './pages/ThievesGuildPage/ThievesGuildPage'
 import { WeeklyRecruitsPage } from './pages/WeeklyRecruitsPage/WeeklyRecruitsPage'
-import { renderScreen } from './ui/runtime.mjs'
+import { renderScreen } from './providers/material/runtime.mjs'
 import { CreatureAdviceContent } from './components/creature/CreatureAdviceContent/CreatureAdviceContent'
 import { GameCalendarLabels } from './components/layout/GameCalendarLabels/GameCalendarLabels'
 import { TownBuildingDock } from './components/town/TownBuildingDock/TownBuildingDock'
@@ -71,7 +71,7 @@ import type { HeroArmyDockSourceProps } from './components/hero/HeroArmyDock/Her
 import type { HeroArmyPanelProps } from './components/hero/HeroArmyPanel/HeroArmyPanel.types'
 import type { ArmyUpgradePageProps } from './pages/ArmyUpgradePage/ArmyUpgradePage.types'
 
-export * from './ui/runtime.mjs'
+export * from './providers/material/runtime.mjs'
 export { readMessage } from './i18n/messages'
 
 export function showAdventureLoadingMessage(

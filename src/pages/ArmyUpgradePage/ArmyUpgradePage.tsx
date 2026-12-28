@@ -3,7 +3,12 @@ import { PanelHeader } from '../../components/layout/PanelHeader/PanelHeader'
 import { ResourcePrices } from '../../components/town/ResourcePrices/ResourcePrices'
 import { useSource } from '../../hooks/useSource'
 import { useTranslation } from '../../hooks/useTranslation'
-import { Box, Button, Paper, Typography } from '../../ui/components.mjs'
+import {
+  Box,
+  Button,
+  Paper,
+  Typography,
+} from '../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type {
   ArmyUpgradeOfferProps,

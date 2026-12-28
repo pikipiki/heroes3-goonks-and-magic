@@ -1,4 +1,4 @@
-import { Box, Tab, Tabs } from '../../../ui/components.mjs'
+import { Box, Tab, Tabs } from '../../../components/material/components.mjs'
 
 import type { ReactElement } from 'react'
 import type { TownBuildingTabsProps } from './TownBuildingTabs.types'

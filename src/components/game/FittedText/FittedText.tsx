@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { Typography } from '../../../ui/components.mjs'
+import { Typography } from '../../../components/material/components.mjs'
 
 import type { ReactElement, RefObject } from 'react'
 import type { FittedTextProps } from './FittedText.types'

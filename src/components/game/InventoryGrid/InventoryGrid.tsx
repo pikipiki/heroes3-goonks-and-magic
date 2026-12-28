@@ -1,4 +1,4 @@
-import { Box } from '../../../ui/components.mjs'
+import { Box } from '../../../components/material/components.mjs'
 import { ChoiceTile } from '../heroes-kit.mts'
 import { useGameMessage, Picture, Empty } from '../shared.js'
 import type { ReactElement } from 'react'

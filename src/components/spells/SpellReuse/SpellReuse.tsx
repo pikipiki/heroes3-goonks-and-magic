@@ -1,4 +1,4 @@
-import { Box, Button } from '../../../ui/components.mjs'
+import { Box, Button } from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { SpellReuseProps } from './SpellReuse.types'
 

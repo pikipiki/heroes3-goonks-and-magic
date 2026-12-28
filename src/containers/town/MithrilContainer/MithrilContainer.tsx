@@ -3,7 +3,7 @@ import { MithrilOffer } from '../../../components/mithril/MithrilOffer/MithrilOf
 import { MithrilPrices } from '../../../components/mithril/MithrilPrices/MithrilPrices'
 import { useSource } from '../../../hooks/useSource'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Box, Typography } from '../../../ui/components.mjs'
+import { Box, Typography } from '../../../components/material/components.mjs'
 import { mithrilView } from '../../../utils/mithrilView'
 import type { ReactNode } from 'react'
 import type { MithrilContainerProps } from './MithrilContainer.types'

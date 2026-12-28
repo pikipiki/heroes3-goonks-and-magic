@@ -6,7 +6,7 @@ import {
   Chip,
   List,
   ListItem,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import { ChoiceTile } from '../heroes-kit.mts'
 import { useGameMessage, Picture, Empty } from '../shared.js'
 import type { ReactElement } from 'react'

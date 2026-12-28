@@ -1,4 +1,7 @@
-import { Toolbar, Typography } from '../../../ui/components.mjs'
+import {
+  Toolbar,
+  Typography,
+} from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { TitleHeaderProps } from './TitleHeader.types'
 

@@ -7,7 +7,7 @@ import React, {
   useState,
 } from 'react'
 import Select from '@mui/material/Select'
-import { selectMenuGeometry } from '../browser/ui/adaptive-select-geometry.mjs'
+import { selectMenuGeometry } from '../../../browser/ui/adaptive-select-geometry.mjs'
 import type {
   ForwardedTrigger,
   MenuPaperSlot,
@@ -15,7 +15,7 @@ import type {
   PaperSlotOwner,
   UpwardSelectMenuProps,
   UpwardSelectProps,
-} from './upward-select.types.mjs'
+} from './UpwardSelect.types.mjs'
 import type { SyntheticEvent } from 'react'
 
 const PAPER_MARGIN = 4

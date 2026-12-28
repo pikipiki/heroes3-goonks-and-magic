@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "066dada6f5a10ce2927a036b49be014ece16e85b",
+  "sourceCommit": "9ed30794b89ef18c9c88489ac0bd4330c5fd4731",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 4275,
-    "comments": 972,
-    "commentLines": 1176,
-    "fullCommentOnlyLines": 1158,
+    "files": 4290,
+    "comments": 950,
+    "commentLines": 1154,
+    "fullCommentOnlyLines": 1136,
     "mixedLines": 18,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1158
+    "narrativeCandidateLines": 1136
   },
   "areas": {
     "docs": {
@@ -35,13 +35,13 @@
       "narrativeCandidateLines": 612
     },
     "src": {
-      "files": 1755,
-      "comments": 22,
-      "fullCommentOnlyLines": 22,
-      "narrativeCandidateLines": 22
+      "files": 1769,
+      "comments": 0,
+      "fullCommentOnlyLines": 0,
+      "narrativeCandidateLines": 0
     },
     "tests": {
-      "files": 1095,
+      "files": 1096,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
@@ -1055,30 +1055,6 @@
     },
     "scripts/verify-site.mjs": {
       "465c2a9dd02758dc62914dd344e0a5e6863741aa2d35c033bfd5b80e305bb9b0": 1
-    },
-    "src/ui/runtime.mjs": {
-      "51aa5c7619895e2704347727693c6503f30b83e4dd7737be8610c00fabe7b151": 1,
-      "98881a4fb5c7e6f00b75737d131f7d53517c37b7ff17718d599b6500fcc04df3": 1,
-      "35ce008dc505e23179ec8bb0d8f7ccb11652d61e11d7c24f51cfa298dc61fd0b": 1,
-      "cbb2e6e4a7e01418425d9cdfada486c22bc25478d8cc2845774d124e234a8281": 1,
-      "12013d70f033f085e88b305d57019c747093cca7433fc0214becc74f21c4db48": 1,
-      "2bc50fa7dec5ae4640058ddc6588e78ef9d40ae16974bc7ac1ddd1c8cca865d0": 1,
-      "3b84ee0ff4a973a781dae0a097d5d77116c15fcbcdc4bcce235716c34ca86876": 1,
-      "830cca9b7cf3a448735f0d8378a9aeea53c19cec3a0f6f42387ae6784d80ba08": 1,
-      "6bd53690495b9f594e6bb68f716488f019a9e57024ade65c11f638f04097650b": 1,
-      "0b1258ab8ab51d08c810af77796dc152f899ccacfa9675cf95a5abf3b6a73881": 1,
-      "5ee69a43cd2ca9b0e5c2bd05c19f3ff91b44233db8961249bcd14300aa5d382d": 1,
-      "ed602f0451749702bbde07494a5b10ace54830009dc4dc673f10cf2c499f8446": 1,
-      "699e453fac30965963b8e09cef26ad3bce206e5a71dc217a511da5f36231b800": 1,
-      "497999b73441a2ed9110454ae2f565ac4acd07f9bbe2ba59e0d3d1182809abae": 1,
-      "dc391cb699104411aa86ac46454c727ad9d1dd7d368d2050d5a80ee42242d260": 1,
-      "a72cfad12d66506635276fea3588dd74d1eaa9ef1a142417f401da1b3cf91606": 1,
-      "f0525e0e0b17bcd74b4e1c27fbf367c017f009a2ee213ff02d3736fdf1ec7113": 1,
-      "c35b3e262a7a00331e01d5bc5f0f9f9c5fc2229d9c2c990239e138fc249b191f": 1,
-      "a2308a447a3032787731f31d4a9c5ee400210d7da7c550cc83313d894f9b3c36": 1,
-      "012fc3e2f4346b27f6d9cab024c73866d990db5933462b4ff2b74fab94caa350": 1,
-      "75890f6ffbb5c567d2e842e8d8ece4cc7ae29e92bf367f85a830393df6be7a38": 1,
-      "e1c2db98b6d6aae18cf4e16db374faebe80f74f91f90c2343dc68d577068d24a": 1
     },
     "tests/battle-siege.test.mjs": {
       "50e7f1f5e55188bd05b567f759576ce47c8fc221539086ecbf4e82fcf3101f9f": 1

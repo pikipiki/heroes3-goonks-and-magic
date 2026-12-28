@@ -1,5 +1,5 @@
 import { useOpeningCount } from '../../../hooks/useOpeningCount'
-import { Dialog } from '../../../ui/components.mjs'
+import { Dialog } from '../../../components/material/components.mjs'
 import type { CSSProperties, ReactNode, SyntheticEvent } from 'react'
 import type { GameDialogProps } from './GameDialog.types'
 

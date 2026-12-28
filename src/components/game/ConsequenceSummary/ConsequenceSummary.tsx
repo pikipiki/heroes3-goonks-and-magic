@@ -7,7 +7,7 @@ import {
   Alert,
   FormControlLabel,
   Checkbox,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import { useGameMessage, Cost, Action } from '../shared.js'
 import type { ReactElement } from 'react'
 import type { ConsequenceSummaryProps } from './ConsequenceSummary.types'

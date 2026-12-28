@@ -27,7 +27,6 @@
   "scripts/era-bridge/objects": 37,
   "scripts/era-bridge/roster8": 74,
   "scripts/wasm-native": 1,
-  "src/ui": 1,
   "tests": 318,
   "tests/fixtures/era-gameplay": 1,
   "tests/fixtures/era-gameplay/henchmen-math": 2,

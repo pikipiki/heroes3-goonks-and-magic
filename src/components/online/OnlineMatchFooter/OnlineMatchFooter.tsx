@@ -1,4 +1,4 @@
-import { Typography } from '../../../ui/components.mjs'
+import { Typography } from '../../../components/material/components.mjs'
 import { OnlineRoomAction } from '../OnlineRoomEntry/OnlineRoomEntry'
 
 import type { ReactElement } from 'react'

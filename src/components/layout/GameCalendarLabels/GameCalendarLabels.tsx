@@ -1,4 +1,4 @@
-import { Box } from '../../../ui/components.mjs'
+import { Box } from '../../../components/material/components.mjs'
 import { CalendarRecruitCue } from '../CalendarRecruitCue/CalendarRecruitCue'
 
 import type { ReactNode } from 'react'

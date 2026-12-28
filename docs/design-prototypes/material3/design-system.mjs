@@ -2,7 +2,7 @@ import { GameComponentExamples } from "./game-component-examples.jsx";
 import { ComponentInventory } from "./component-inventory.mjs";
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
-import { ThemeProvider, Box, FormControlLabel, Button, Checkbox, Radio, RadioGroup, Select, MenuItem, TextField, Slider, Tabs, Tab, Alert, Typography, Chip, Tooltip, CircularProgress, LinearProgress } from "../../../src/ui/components.mjs";
+import { ThemeProvider, Box, FormControlLabel, Button, Checkbox, Radio, RadioGroup, Select, MenuItem, TextField, Slider, Tabs, Tab, Alert, Typography, Chip, Tooltip, CircularProgress, LinearProgress } from "../../../src/components/material/components.mjs";
 import { heroesReferenceTheme, HeroesPanel, HeroesButton, HeroesClose, ResourceCost, ResourceStrip, CreatureArt, EvolutionCard, StatGrid, QuantityControl, ScreenShell, PurchaseSummary, ArmySlot, ChoiceTile, ConfirmDialog, HeroesDataTable, HeroesAccordion } from "../../../src/components/game/heroes-kit.mts";
 import creatures from "../../../mod/goonk/Content/config/creatures.json";
 import french from "../../../mod/goonk/Content/translation/french.json";

@@ -1,6 +1,10 @@
 import { useState } from 'react'
 import { searchKey } from '../../../browser/search-key.mjs'
-import { Box, Button, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Button,
+  Typography,
+} from '../../../components/material/components.mjs'
 import { PickerDialog } from '../PickerDialog/PickerDialog'
 import { SearchField } from '../SearchField/SearchField'
 import type { ReactNode } from 'react'

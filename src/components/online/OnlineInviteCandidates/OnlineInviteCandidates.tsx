@@ -1,4 +1,4 @@
-import { Box } from '../../../ui/components.mjs'
+import { Box } from '../../../components/material/components.mjs'
 import { OnlineRoomAction } from '../OnlineRoomEntry/OnlineRoomEntry'
 
 import type { ReactElement } from 'react'

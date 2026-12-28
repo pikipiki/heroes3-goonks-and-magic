@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { PromptDialog } from '../../../components/feedback/PromptDialog/PromptDialog'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Button } from '../../../ui/components.mjs'
+import { Button } from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type {
   AutosaveDeletionContainerProps,

@@ -2,7 +2,7 @@ import { createElement } from 'react'
 import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
 import { expect, it, vi } from 'vitest'
-import { useMenuPressAfterOpeningTouch } from '../../src/ui/split-button.mjs'
+import { useMenuPressAfterOpeningTouch } from '../../src/components/material/SplitButton/SplitButton.mjs'
 
 it('ignores a pointer click that did not start in the menu', () => {
   let press

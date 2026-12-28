@@ -1,6 +1,6 @@
 import { MenuButton } from '../../../components/menu/MenuButton/MenuButton'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Box } from '../../../ui/components.mjs'
+import { Box } from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { GameMenuScreenState } from '../../../browser/game-menu-state.types.mjs'
 import type {

@@ -1,7 +1,11 @@
 import { useId, useState } from 'react'
-import { Button, Menu, MenuItem } from '../../../ui/components.mjs'
-import { updateScreen } from '../../../ui/runtime.mjs'
-import { useMenuPressAfterOpeningTouch } from '../../../ui/split-button.mjs'
+import {
+  Button,
+  Menu,
+  MenuItem,
+} from '../../../components/material/components.mjs'
+import { updateScreen } from '../../../providers/material/runtime.mjs'
+import { useMenuPressAfterOpeningTouch } from '../../../components/material/SplitButton/SplitButton.mjs'
 import type { MouseEvent, ReactNode } from 'react'
 import type {
   HeroArmyDockChoicesProps,

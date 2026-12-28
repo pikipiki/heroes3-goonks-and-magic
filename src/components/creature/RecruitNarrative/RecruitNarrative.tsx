@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
 
-import { Box, Typography } from '../../../ui/components.mjs'
+import { Box, Typography } from '../../../components/material/components.mjs'
 
 import type { ReactElement } from 'react'
 import type {

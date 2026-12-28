@@ -5,7 +5,12 @@ import { SelectField } from '../../../components/setup/SelectField/SelectField'
 import { useLanguage } from '../../../hooks/useLanguage'
 import { useSource } from '../../../hooks/useSource'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Box, Button, Stack, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Button,
+  Stack,
+  Typography,
+} from '../../../components/material/components.mjs'
 import { progressionView } from '../../../utils/progressionView'
 import type { ReactNode } from 'react'
 import type {

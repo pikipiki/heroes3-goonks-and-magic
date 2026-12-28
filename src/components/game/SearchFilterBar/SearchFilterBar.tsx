@@ -1,4 +1,9 @@
-import { Box, Stack, Typography, TextField } from '../../../ui/components.mjs'
+import {
+  Box,
+  Stack,
+  Typography,
+  TextField,
+} from '../../../components/material/components.mjs'
 import { HeroesAccordion } from '../heroes-kit.mts'
 import { useGameMessage, Action, SelectField } from '../shared.js'
 import type { ReactElement } from 'react'

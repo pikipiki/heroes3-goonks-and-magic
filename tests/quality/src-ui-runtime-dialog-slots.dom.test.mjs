@@ -5,7 +5,7 @@ import { setupUser } from './mobile-user-fixtures.mjs'
 import {
   createMaterialDialogBoundary,
   disposeMaterialRoot,
-} from '../../src/ui/runtime.mjs'
+} from '../../src/providers/material/runtime.mjs'
 
 vi.mock('@mui/material/Dialog', async () => {
   const { createElement } = await import('react')

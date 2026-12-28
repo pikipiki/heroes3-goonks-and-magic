@@ -5,7 +5,7 @@ import { screen, waitFor, within } from 'storybook/test'
 import {
   disposeMaterialRoot,
   syncMaterialFields,
-} from '../../src/ui/runtime.mjs'
+} from '../../src/providers/material/runtime.mjs'
 import { reactPlayer } from './react-player-fixtures.mjs'
 
 let originalStyleIterator

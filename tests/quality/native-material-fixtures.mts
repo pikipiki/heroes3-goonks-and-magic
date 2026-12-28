@@ -1,4 +1,4 @@
-import { renderMaterialNodes } from '../../src/ui/runtime.mjs'
+import { renderMaterialNodes } from '../../src/providers/material/runtime.mjs'
 import { renderMaterialNodes as renderBrowserNodes } from '../../web/ui/mui-runtime.mjs'
 import { renderPreparedNodes } from '../../generated/web/ui/render.mjs'
 

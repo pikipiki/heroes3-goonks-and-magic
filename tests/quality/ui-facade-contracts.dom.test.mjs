@@ -2,8 +2,8 @@ import '@testing-library/jest-dom/vitest'
 import Button from '@mui/material/Button'
 import typescript from 'typescript'
 import { expect, it } from 'vitest'
-import * as mui from '../../src/ui/components.mts'
-import muiSource from '../../src/ui/components.mts?raw'
+import * as mui from '../../src/components/material/components.mts'
+import muiSource from '../../src/components/material/components.mts?raw'
 import * as game from '../../src/components/game/game-components.mts'
 import gameSource from '../../src/components/game/game-components.mts?raw'
 import { RecruitmentRoster } from '../../src/components/game/recruitment-battle.mts'
@@ -19,12 +19,15 @@ import setupSource from '../../src/components/game/setup-hero.mts?raw'
 import battleSource from '../../src/components/game/recruitment-battle.mts?raw'
 import servicesSource from '../../src/components/game/services.mts?raw'
 
+import runtimeSource from '../../src/providers/material/runtime.mts?raw'
+
 const facades = [
+  ['src/providers/material/runtime.mts', runtimeSource],
   ['src/components/game/services.mts', servicesSource],
   ['src/components/game/recruitment-battle.mts', battleSource],
   ['src/components/game/setup-hero.mts', setupSource],
   ['src/components/game/heroes-kit.mts', kitSource],
-  ['src/ui/components.mts', muiSource],
+  ['src/components/material/components.mts', muiSource],
   ['src/components/game/game-components.mts', gameSource],
   ['web/ui/components.mjs', nativeSource],
   ['web/ui/material-components.mjs', materialSource],

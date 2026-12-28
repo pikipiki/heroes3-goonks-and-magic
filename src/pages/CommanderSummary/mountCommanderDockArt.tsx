@@ -1,5 +1,5 @@
 import { CommanderDockArt } from '../../components/hero/CommanderDockArt/CommanderDockArt'
-import { renderScreen } from '../../ui/runtime.mjs'
+import { renderScreen } from '../../providers/material/runtime.mjs'
 
 import type { CommanderDockArtProps } from '../../components/hero/CommanderDockArt/CommanderDockArt.types'
 

@@ -4,8 +4,8 @@ import { CreatureInspectionDescription } from '../../components/creature/Creatur
 import { RecruitNarrative } from '../../components/creature/RecruitNarrative/RecruitNarrative'
 import { CreatureSheetHeading } from '../../components/creature/CreatureSheetHeading/CreatureSheetHeading'
 import { CreatureDetailTabs } from '../../components/creature/CreatureDetailTabs/CreatureDetailTabs'
-import { Box } from '../../ui/components.mjs'
-import { renderScreen } from '../../ui/runtime.mjs'
+import { Box } from '../../components/material/components.mjs'
+import { renderScreen } from '../../providers/material/runtime.mjs'
 
 import type { CreatureExperienceProps } from '../../components/creature/CreatureExperience/CreatureExperience.types'
 import type { CreatureInspectionDescriptionProps } from '../../components/creature/CreatureInspectionDescription/CreatureInspectionDescription.types'

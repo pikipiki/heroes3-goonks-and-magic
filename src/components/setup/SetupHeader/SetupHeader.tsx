@@ -1,4 +1,9 @@
-import { Box, Button, Toolbar, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Button,
+  Toolbar,
+  Typography,
+} from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { SetupHeaderProps } from './SetupHeader.types'
 

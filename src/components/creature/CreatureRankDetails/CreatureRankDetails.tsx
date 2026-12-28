@@ -1,4 +1,7 @@
-import { Chip, LinearProgress } from '../../../ui/components.mjs'
+import {
+  Chip,
+  LinearProgress,
+} from '../../../components/material/components.mjs'
 import { CreatureRankBonuses } from '../CreatureRankBonuses/CreatureRankBonuses'
 import './CreatureRankDetails.css'
 

@@ -3,7 +3,7 @@ import {
   IconButton,
   Toolbar,
   Typography,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { RailHeaderProps } from './RailHeader.types'
 

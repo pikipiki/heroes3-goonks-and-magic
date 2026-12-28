@@ -1,4 +1,4 @@
-import { Button, Paper } from '../../ui/components.mjs'
+import { Button, Paper } from '../../components/material/components.mjs'
 import { CreatureStats } from '../../components/creature/CreatureStats/CreatureStats'
 import { RecruitAdviceTrigger } from '../../components/creature/RecruitAdviceTrigger/RecruitAdviceTrigger'
 import { RecruitCreaturePrice } from '../../components/creature/RecruitCreaturePrice/RecruitCreaturePrice'
@@ -7,7 +7,7 @@ import { RecruitVariantCaption } from '../../components/creature/RecruitVariantC
 import { RecruitStockSummary } from '../../components/creature/RecruitStockSummary/RecruitStockSummary'
 import { PurchaseRecruitCalendar } from '../../components/town/PurchaseRecruitCalendar/PurchaseRecruitCalendar'
 import { PurchaseResourceItem } from '../../components/town/PurchaseResourceItem/PurchaseResourceItem'
-import { renderScreen } from '../../ui/runtime.mjs'
+import { renderScreen } from '../../providers/material/runtime.mjs'
 
 import type { CreatureStatsProps } from '../../components/creature/CreatureStats/CreatureStats.types'
 import type { RecruitAdviceTriggerProps } from '../../components/creature/RecruitAdviceTrigger/RecruitAdviceTrigger.types'

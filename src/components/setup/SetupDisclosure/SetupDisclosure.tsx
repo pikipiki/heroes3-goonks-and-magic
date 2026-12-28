@@ -5,7 +5,7 @@ import {
   AccordionSummary,
   Box,
   SvgIcon,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { SetupDisclosureProps } from './SetupDisclosure.types'
 

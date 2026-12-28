@@ -1,5 +1,5 @@
 import { expect, fn } from 'storybook/test'
-import { Button } from '../../../ui/components.mjs'
+import { Button } from '../../../components/material/components.mjs'
 import { RailHeader } from './RailHeader'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 

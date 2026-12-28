@@ -12,7 +12,7 @@ import {
   showCreatureSheetHeading,
   showRecruitNarrative,
 } from '../../src/pages/CreatureDetail/mountCreatureDetailTabs'
-import { disposeMaterialRoot } from '../../src/ui/runtime.mjs'
+import { disposeMaterialRoot } from '../../src/providers/material/runtime.mjs'
 
 const SHEET_LABEL = readMessage('creatureDetail.sheet', 'en')
 const DESCRIPTION_LABEL = readMessage('creatureDetail.description', 'en')

@@ -5,7 +5,7 @@ import {
   Card,
   CardActionArea,
   CardContent,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import { useGameMessage, Picture, Heading } from '../shared.js'
 import type { ReactElement } from 'react'
 import type { ScenarioCardProps } from './ScenarioCard.types'

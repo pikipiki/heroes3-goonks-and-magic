@@ -1,7 +1,7 @@
 import { HostedCastleCardCopy } from '../../components/online/HostedCastleCardCopy/HostedCastleCardCopy'
 import { HostedCastleChoiceCopy } from '../../components/online/HostedCastleChoiceCopy/HostedCastleChoiceCopy'
-import { Box } from '../../ui/components.mjs'
-import { renderScreen } from '../../ui/runtime.mjs'
+import { Box } from '../../components/material/components.mjs'
+import { renderScreen } from '../../providers/material/runtime.mjs'
 
 import type { ReactNode } from 'react'
 import type { HostedCastleCardCopyProps } from '../../components/online/HostedCastleCardCopy/HostedCastleCardCopy.types'

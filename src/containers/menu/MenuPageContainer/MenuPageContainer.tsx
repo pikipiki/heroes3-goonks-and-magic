@@ -1,4 +1,4 @@
-import { Box } from '../../../ui/components.mjs'
+import { Box } from '../../../components/material/components.mjs'
 import { CheatsContainer } from '../CheatsContainer/CheatsContainer'
 import { NewGameContainer } from '../NewGameContainer/NewGameContainer'
 import { SettingsContainer } from '../SettingsContainer/SettingsContainer'

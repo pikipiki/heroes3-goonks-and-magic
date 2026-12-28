@@ -1,7 +1,7 @@
 import { KingdomField } from '../../../components/guild/KingdomField/KingdomField'
 import { KingdomProfileCards } from '../../../components/guild/KingdomProfileCards/KingdomProfileCards'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Box, Typography } from '../../../ui/components.mjs'
+import { Box, Typography } from '../../../components/material/components.mjs'
 import { guildKingdoms, kingdomProfile } from '../../../utils/thievesGuildView'
 import type { ReactNode } from 'react'
 import type { KingdomDetailsContainerProps } from './KingdomDetailsContainer.types'

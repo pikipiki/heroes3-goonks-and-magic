@@ -8,12 +8,12 @@ import {
   Stack,
   Toolbar,
   Typography,
-} from '../../ui/components.mjs'
+} from '../../components/material/components.mjs'
 import {
   disposeMaterialRoot,
   NativeButton,
   renderNativeSnapshot,
-} from '../../ui/runtime.mjs'
+} from '../../providers/material/runtime.mjs'
 
 import type { ReactNode } from 'react'
 import type { ButtonProps } from '@mui/material/Button'

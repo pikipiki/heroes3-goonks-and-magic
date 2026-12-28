@@ -3,13 +3,13 @@ import Button from '@mui/material/Button'
 import ButtonGroup from '@mui/material/ButtonGroup'
 import Menu from '@mui/material/Menu'
 import MenuItem from '@mui/material/MenuItem'
-import { isPointerClick } from '../browser/touch-geometry.mjs'
+import { isPointerClick } from '../../../browser/touch-geometry.mjs'
 import type { MouseEvent, PointerEvent } from 'react'
 import type {
   MenuPressHandlers,
   SplitButtonProps,
   SplitButtonOption,
-} from './split-button.types.mjs'
+} from './SplitButton.types.mjs'
 
 export function useMenuPressAfterOpeningTouch(): MenuPressHandlers {
   const pressed = useRef(false)

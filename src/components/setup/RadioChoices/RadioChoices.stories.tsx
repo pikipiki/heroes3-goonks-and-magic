@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { expect, fn, within } from 'storybook/test'
-import { Box, Typography } from '../../../ui/components.mjs'
+import { Box, Typography } from '../../../components/material/components.mjs'
 import { RadioChoices } from './RadioChoices'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import type { ReactElement } from 'react'

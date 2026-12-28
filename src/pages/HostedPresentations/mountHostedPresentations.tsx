@@ -1,9 +1,9 @@
-import { Box } from '../../ui/components.mjs'
+import { Box } from '../../components/material/components.mjs'
 import { HostedMapRowCaption } from '../../components/online/HostedMapRowCaption/HostedMapRowCaption'
 import { ScenarioPickerEmptyNotice } from '../../components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice'
 import { HostedMapLoadingNotice } from '../../components/online/HostedMapLoadingNotice/HostedMapLoadingNotice'
 import { HostedSavedSeatLabel } from '../../components/online/HostedSavedSeatLabel/HostedSavedSeatLabel'
-import { renderScreen } from '../../ui/runtime.mjs'
+import { renderScreen } from '../../providers/material/runtime.mjs'
 
 import type { HostedMapRowCaptionProps } from '../../components/online/HostedMapRowCaption/HostedMapRowCaption.types'
 import type { ScenarioPickerEmptyNoticeProps } from '../../components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.types'

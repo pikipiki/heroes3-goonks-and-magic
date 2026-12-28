@@ -11,7 +11,7 @@ import {
   TableRow,
   Toolbar,
   Typography,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import type { ReactElement } from 'react'
 import type { AdviceUnit } from '../../../browser/creature-advice-dialog.types.mjs'
 import type { TeamNote } from '../../../browser/creature-team-compatibility.mjs'

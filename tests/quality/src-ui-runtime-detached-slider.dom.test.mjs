@@ -1,7 +1,7 @@
 import { mountMaterialFixture } from './native-material-fixtures.mts'
 import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
-import { disposeMaterialRoot } from '../../src/ui/runtime.mjs'
+import { disposeMaterialRoot } from '../../src/providers/material/runtime.mjs'
 
 const sliderBridge = vi.hoisted(() => ({ change: undefined }))
 

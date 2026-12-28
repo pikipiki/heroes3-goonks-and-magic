@@ -1,4 +1,4 @@
-import { Box } from '../../../ui/components.mjs'
+import { Box } from '../../../components/material/components.mjs'
 import { SelectField } from '../../setup/SelectField/SelectField'
 import type { ReactNode } from 'react'
 import type { KingdomFieldProps } from './KingdomField.types'

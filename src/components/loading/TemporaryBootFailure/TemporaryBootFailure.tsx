@@ -1,4 +1,4 @@
-import { Button, Typography } from '../../../ui/components.mjs'
+import { Button, Typography } from '../../../components/material/components.mjs'
 
 import type { ReactNode } from 'react'
 import type { TemporaryBootFailureProps } from './TemporaryBootFailure.types'

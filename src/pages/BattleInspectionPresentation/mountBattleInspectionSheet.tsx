@@ -1,6 +1,6 @@
 import { BattleInspectionSheet } from '../../components/battle/BattleInspectionSheet/BattleInspectionSheet'
 import { CreaturePortrait } from '../../components/creature/CreaturePortrait/CreaturePortrait'
-import { renderScreen } from '../../ui/runtime.mjs'
+import { renderScreen } from '../../providers/material/runtime.mjs'
 
 import type {
   BattleInspectionEntryView,

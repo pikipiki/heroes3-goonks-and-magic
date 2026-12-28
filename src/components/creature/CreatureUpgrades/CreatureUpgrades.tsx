@@ -1,4 +1,8 @@
-import { Box, Paper, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Paper,
+  Typography,
+} from '../../../components/material/components.mjs'
 import { CreaturePortrait } from '../CreaturePortrait/CreaturePortrait'
 import { CreatureUpgradeButton } from '../CreatureUpgradeButton/CreatureUpgradeButton'
 

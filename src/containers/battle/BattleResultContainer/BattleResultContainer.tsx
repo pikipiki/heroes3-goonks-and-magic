@@ -3,7 +3,12 @@ import { ResultSide } from '../../../components/battle/ResultSide/ResultSide'
 import { TitleHeader } from '../../../components/layout/TitleHeader/TitleHeader'
 import { useSource } from '../../../hooks/useSource'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Box, Button, Stack, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Button,
+  Stack,
+  Typography,
+} from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { BattleResultContainerProps } from './BattleResultContainer.types'
 

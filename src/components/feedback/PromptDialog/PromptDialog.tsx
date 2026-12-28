@@ -5,7 +5,7 @@ import {
   DialogContent,
   DialogContentText,
   DialogTitle,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import { GameDialog } from '../../layout/GameDialog/GameDialog'
 import type { ReactNode } from 'react'
 import type { PromptDialogProps } from './PromptDialog.types'

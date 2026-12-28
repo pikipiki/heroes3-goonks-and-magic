@@ -1,6 +1,6 @@
 import { TroopEquipmentOfferCopy } from '../../components/hero/TroopEquipmentOfferCopy/TroopEquipmentOfferCopy'
-import { Box } from '../../ui/components.mjs'
-import { renderScreen } from '../../ui/runtime.mjs'
+import { Box } from '../../components/material/components.mjs'
+import { renderScreen } from '../../providers/material/runtime.mjs'
 
 import type { TroopEquipmentOfferCopyProps } from '../../components/hero/TroopEquipmentOfferCopy/TroopEquipmentOfferCopy.types'
 

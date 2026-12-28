@@ -1,4 +1,4 @@
-import { Typography } from '../../../ui/components.mjs'
+import { Typography } from '../../../components/material/components.mjs'
 
 import type { ReactNode } from 'react'
 import type { TroopEquipmentEmptyProps } from './TroopEquipmentEmpty.types'

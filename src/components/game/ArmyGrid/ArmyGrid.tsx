@@ -1,6 +1,10 @@
 import { FittedText } from '../FittedText/FittedText.js'
 import { useState } from 'react'
-import { Box, Stack, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Stack,
+  Typography,
+} from '../../../components/material/components.mjs'
 import { HeroesButton, ConfirmDialog } from '../heroes-kit.mts'
 import { useGameMessage, Picture, Empty, Action, Heading } from '../shared.js'
 import type { ReactElement } from 'react'

@@ -3,7 +3,12 @@ import { marketQuantityDisabled } from '../../../browser/market-quantity-disable
 import { marketExchangeDisabled } from '../../../browser/market-exchange-disabled.mts'
 import { marketTradeOptions } from '../../../browser/market-trade-options.mts'
 import { useState } from 'react'
-import { Box, Stack, Typography, Alert } from '../../../ui/components.mjs'
+import {
+  Box,
+  Stack,
+  Typography,
+  Alert,
+} from '../../../components/material/components.mjs'
 import { HeroesPanel, QuantityControl, ConfirmDialog } from '../heroes-kit.mts'
 import { useGameMessage, Cost, Action, SelectField } from '../shared.js'
 import type { ReactElement } from 'react'

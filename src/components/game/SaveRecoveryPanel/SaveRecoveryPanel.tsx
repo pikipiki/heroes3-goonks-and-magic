@@ -6,7 +6,7 @@ import {
   ListItem,
   Alert,
   Input,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import { HeroesPanel, HeroesButton, ConfirmDialog } from '../heroes-kit.mts'
 import { useGameMessage, Empty, Action, Heading } from '../shared.js'
 import type { ReactElement } from 'react'

@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { Box, Button } from '../../../ui/components.mjs'
+import { Box, Button } from '../../../components/material/components.mjs'
 import { SetupSetting } from '../SetupSetting/SetupSetting'
 import type { ReactNode } from 'react'
 import type { SetupChoiceCardProps } from './SetupChoiceCard.types'

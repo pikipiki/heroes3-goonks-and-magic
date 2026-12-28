@@ -4,7 +4,7 @@ import {
   Checkbox,
   FormControlLabel,
   Typography,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { ToggleSettingProps } from './ToggleSetting.types'
 

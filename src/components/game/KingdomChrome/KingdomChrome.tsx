@@ -1,4 +1,4 @@
-import { Stack, Typography } from '../../../ui/components.mjs'
+import { Stack, Typography } from '../../../components/material/components.mjs'
 import { ResourceStrip } from '../heroes-kit.mts'
 import { useGameMessage, Action } from '../shared.js'
 import type { ReactElement } from 'react'

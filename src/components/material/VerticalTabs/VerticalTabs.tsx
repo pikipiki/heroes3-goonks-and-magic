@@ -6,7 +6,7 @@ import type { ReactElement } from 'react'
 import type {
   VerticalTabsProps,
   VerticalTabsValue,
-} from './vertical-tabs.types.mjs'
+} from './VerticalTabs.types.mjs'
 const LANDSCAPE_QUERY = '(orientation: landscape)'
 
 export function VerticalTabs<

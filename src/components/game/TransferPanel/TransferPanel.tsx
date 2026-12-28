@@ -6,7 +6,7 @@ import {
   Typography,
   FormControlLabel,
   Checkbox,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import { QuantityControl } from '../heroes-kit.mts'
 import { useGameMessage, Action, Heading } from '../shared.js'
 import type { ReactElement } from 'react'

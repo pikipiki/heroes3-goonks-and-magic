@@ -1,4 +1,9 @@
-import { Box, Tab, Tabs, useMediaQuery } from '../../../ui/components.mjs'
+import {
+  Box,
+  Tab,
+  Tabs,
+  useMediaQuery,
+} from '../../../components/material/components.mjs'
 
 import type { ReactElement } from 'react'
 import type { VerticalTabsProps } from './VerticalTabs.types'

@@ -1,5 +1,5 @@
-import { Box } from '../../../ui/components.mjs'
-import { Typography } from '../../../ui/components.mjs'
+import { Box } from '../../../components/material/components.mjs'
+import { Typography } from '../../../components/material/components.mjs'
 import type { ReactElement } from 'react'
 import { HeroesClose, QuantityControl } from './controls.js'
 import { ResourceCost } from './resources.js'

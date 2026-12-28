@@ -3,7 +3,7 @@ import {
   FormControlLabel,
   Radio,
   RadioGroup,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { RadioChoice, RadioChoicesProps } from './RadioChoices.types'
 

@@ -1,6 +1,10 @@
 import { SpellArchive } from '../../../components/guild/SpellArchive/SpellArchive'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Box, Button, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Button,
+  Typography,
+} from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { SpellsShelf } from '../../../utils/mageGuildView.types'
 import type { SpellShelfContainerProps } from './SpellShelfContainer.types'

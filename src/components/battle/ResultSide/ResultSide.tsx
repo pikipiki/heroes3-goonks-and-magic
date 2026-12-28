@@ -1,5 +1,9 @@
 import { plainGameText } from '../../../browser/game-text.mjs'
-import { Box, Toolbar, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Toolbar,
+  Typography,
+} from '../../../components/material/components.mjs'
 import { LossRow } from '../LossRow/LossRow'
 import type { ReactNode } from 'react'
 import type { ResultSideProps } from './ResultSide.types'

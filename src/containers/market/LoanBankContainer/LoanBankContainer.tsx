@@ -5,7 +5,11 @@ import { LoanForm } from '../../../components/market/LoanForm/LoanForm'
 import { useLanguage } from '../../../hooks/useLanguage'
 import { useTranslation } from '../../../hooks/useTranslation'
 import { useScreenServices } from '../../../providers/ScreenServicesProvider/ScreenServicesProvider'
-import { Box, Button, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Button,
+  Typography,
+} from '../../../components/material/components.mjs'
 import { loanBankView } from '../../../utils/loanBankView'
 import type { ReactNode } from 'react'
 import type { LoanDraft } from '../../../utils/loanBankView.types'

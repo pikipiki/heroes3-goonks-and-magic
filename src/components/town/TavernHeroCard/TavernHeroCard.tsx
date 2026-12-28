@@ -1,4 +1,9 @@
-import { Box, Button, Paper, Typography } from '../../../ui/components.mjs'
+import {
+  Box,
+  Button,
+  Paper,
+  Typography,
+} from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { TavernHeroCardProps } from './TavernHeroCard.types'
 

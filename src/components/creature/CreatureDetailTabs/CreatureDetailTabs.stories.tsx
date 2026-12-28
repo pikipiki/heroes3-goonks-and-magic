@@ -1,4 +1,4 @@
-import { Box } from '../../../ui/components.mjs'
+import { Box } from '../../../components/material/components.mjs'
 import { readMessage } from '../../../i18n/messages'
 import { CreatureDetailTabs } from './CreatureDetailTabs'
 

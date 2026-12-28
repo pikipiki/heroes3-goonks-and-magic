@@ -1,21 +1,11 @@
 {
-  "storybook": [],
+  "storybook": [
+    "src/components/feedback/PromptDialog/PromptDialog.stories.tsx"
+  ],
   "lifecycle": [],
   "coverage": {
-    "modules": [
-      "generated/web/campaign-media-data.mjs",
-      "generated/web/campaign-movie-data.mjs",
-      "generated/web/creature-combat-profiles-data.mjs",
-      "generated/web/goonk-hd-portraits-data.mjs",
-      "generated/web/goonk-hero-portraits-data.mjs",
-      "generated/web/spell-icons-data.mjs",
-      "generated/web/town/building-art.mjs",
-      "tests/quality/handwritten-javascript.mts"
-    ],
-    "tests": [
-      "tests/quality/static-data-catalogs.test.mjs",
-      "tests/quality/handwritten-javascript.test.mts"
-    ]
+    "modules": [],
+    "tests": []
   },
   "visual": [
     {

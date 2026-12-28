@@ -1,4 +1,4 @@
-import { Box, Button } from '../../../ui/components.mjs'
+import { Box, Button } from '../../../components/material/components.mjs'
 import { PickerDialog } from '../../setup/PickerDialog/PickerDialog'
 import { TownArt } from '../TownArt/TownArt'
 import type { ReactNode } from 'react'

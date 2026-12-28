@@ -1,5 +1,5 @@
 import { expect, fn } from 'storybook/test'
-import { Box } from '../../../ui/components.mjs'
+import { Box } from '../../../components/material/components.mjs'
 import { SetupChoiceCard } from './SetupChoiceCard'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 

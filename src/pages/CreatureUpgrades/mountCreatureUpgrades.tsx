@@ -1,5 +1,5 @@
 import { CreatureUpgrades } from '../../components/creature/CreatureUpgrades/CreatureUpgrades'
-import { renderScreen } from '../../ui/runtime.mjs'
+import { renderScreen } from '../../providers/material/runtime.mjs'
 
 import type { CreatureUpgradesProps } from '../../components/creature/CreatureUpgrades/CreatureUpgrades.types'
 

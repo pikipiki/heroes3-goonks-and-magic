@@ -1,5 +1,9 @@
 import { useState, useRef } from 'react'
-import { Stack, TextField, Alert } from '../../../ui/components.mjs'
+import {
+  Stack,
+  TextField,
+  Alert,
+} from '../../../components/material/components.mjs'
 import { useGameMessage, Action } from '../shared.js'
 import type { ReactElement } from 'react'
 import type { CopyCodeFieldProps } from './CopyCodeField.types'

@@ -1,5 +1,5 @@
 import { useId, useRef } from 'react'
-import { Box, Button } from '../../../ui/components.mjs'
+import { Box, Button } from '../../../components/material/components.mjs'
 import { keepFocus } from '../../../utils/keepFocus'
 import { SetupSetting } from '../SetupSetting/SetupSetting'
 import type { MouseEvent, ReactNode } from 'react'

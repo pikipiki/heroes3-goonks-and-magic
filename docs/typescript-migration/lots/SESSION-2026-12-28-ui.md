@@ -1,7 +1,7 @@
 # Lot 2 — migration de la bibliothèque UI
 
 Codex, 28 décembre 2026. Préparation sur `migration/p05-ui-261228`, base
-`19956cb87261929763a57fc0d79934d1294828c5`. Checkpoint préventif, compteur de contexte non exposé. 13 fichiers restent
+`19956cb87261929763a57fc0d79934d1294828c5`. Checkpoint préventif, compteur de contexte non exposé. 5 fichiers restent
 sur 35 dans la branche empilée et 28 dans la publication du lot 1.
 Dix-neuf nouveaux appels DeepSeek réglés depuis le début de la session.
 Coût cumulé au tarif plafond : 0,072466092 USD. Aucune réservation restante pour ces vagues. La dernière vague a produit les candidats de
@@ -151,32 +151,33 @@ commit. Incorporer le correctif à la qualification commune du lot 2.
   `delegated/p05-ui-compositions-261228` et `delegated/p05-ui-game-261228`.
   Le total des réservations de ces deux vagues est inférieur à 1,93 USD.
 
-## Compositions et services en cours
+## Compositions, services et runtime
 
 - Les six candidats DeepSeek ont été livrés dans les artefacts
   `18083666263` et `18081493918` du registre privé. Tous les appels sont
-  réglés. `services.jsx` est converti localement, sans demande au modèle.
-- Les composants de jeu ont été déplacés dans `src/components/game/` et
-  découpés avec leurs types. Les composants de présentation et leur thème
-  de référence se trouvent sous `src/components/game/kit/`. Les imports des
-  stories, de l’audit UI et des tests ont été raccordés. Les anciens fichiers
-  JavaScript sont encore présents avant validation finale.
-- Types UI stricts et 27 tests ciblés passent. Le contrôle de couverture
-  ciblé reste rouge à 99,42 % des instructions, 98,32 % des branches,
-  100 % des fonctions et 99,40 % des lignes. Les cinq points à couvrir
-  concernent FittedText, MediaViewer, NativeDialogForm, SaveRecoveryPanel et
-  la clé du tableau du kit. Le lint des nouvelles sources reste à faire.
-- Les variantes sources avant découpage sont conservées sous
-  `/private/tmp/goonk-261228-safari/compositions-local-sources`. Le worktree
-  `/private/tmp/goonk-migration-261228` est sur
-  `migration/p05-ui-utilities-261228` à `066dada6`, avec le diff local.
-  Les trois PR de bibliothèque, thème et utilitaires sont ouvertes en plus
-  des PR natives 237 à 240. Rien du lot 2 n’est encore sur `main`.
+  réglés. `services.jsx` et le runtime sont convertis localement.
+- Les composants de jeu ont été déplacés sous `src/components/game/` et
+  découpés avec leurs types. Les textes conservent leurs valeurs françaises
+  et anglaises dans les dictionnaires. Les sept anciennes sources sont
+  retirées. Les 34 tests ciblés des compositions et la couverture à 100 %
+  aux quatre mesures passent. Le port est sur `9ed30794` en PR 245.
+- Le premier typage du runtime comptait 197 diagnostics, le deuxième 86
+  et le troisième passe. La séparation isole montage, champs, navigation,
+  nœuds, dialogues, menus et confirmations. Un test a repéré une perte
+  d’identité des lignes lors d’un réordonnancement. La clé de
+  réconciliation a été restaurée. Les 218 tests ciblés du runtime et des
+  contrôles passent et les 16 fichiers exécutables mesurés sont à 100 %
+  aux quatre mesures.
+- `src/ui` est retiré. La façade et les contrôles MUI résident sous
+  `src/components/material`, le runtime sous `src/providers/material`.
+  Les imports des consommateurs changent de chemin. Les URL publiques de
+  `web/ui/` sont conservées. Les 352 fichiers qui n’ont qu’un changement
+  d’import ont été comparés mécaniquement à leur version initiale.
 
 ## Suite
 
-Résoudre la couverture et le lint des compositions avant de retirer leurs
-anciens fichiers. Convertir `runtime.mjs` localement, puis sortir les
-consommateurs restants de `src/ui`. Intégrer le correctif Safari de la PR 241
-et effectuer la qualification commune du lot 2. Il reste 8 des 23 fichiers
-UI dans les commits et 5 fichiers pour les lots mobile et démarrage.
+Précontrôle puis qualification complète unique sur le code exact du lot 2,
+publication Pages et Safari. Les PR 237 à 240 et 242 à 245 conservent les
+revues par groupe. Intégrer la correction Safari de la PR 241 avant la
+qualification. Les cinq fichiers restants concernent les lots mobile et
+démarrage.

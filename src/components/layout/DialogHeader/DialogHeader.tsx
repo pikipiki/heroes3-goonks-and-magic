@@ -1,4 +1,8 @@
-import { IconButton, Toolbar, Typography } from '../../../ui/components.mjs'
+import {
+  IconButton,
+  Toolbar,
+  Typography,
+} from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { DialogHeaderProps } from './DialogHeader.types'
 

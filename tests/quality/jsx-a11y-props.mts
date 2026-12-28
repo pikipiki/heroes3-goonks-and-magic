@@ -4,7 +4,7 @@ import type { TSESLint, TSESTree } from '@typescript-eslint/utils'
 
 const MATERIAL = '@mui/material'
 const FACADE = fileURLToPath(
-  new URL('../../src/ui/components.mjs', import.meta.url),
+  new URL('../../src/components/material/components.mjs', import.meta.url),
 )
 
 export function jsxAttribute(

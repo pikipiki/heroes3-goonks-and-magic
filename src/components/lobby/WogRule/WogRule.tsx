@@ -1,5 +1,5 @@
 import { useId, useRef } from 'react'
-import { Box, Typography } from '../../../ui/components.mjs'
+import { Box, Typography } from '../../../components/material/components.mjs'
 import { keepFocus } from '../../../utils/keepFocus'
 import { RadioChoices } from '../../setup/RadioChoices/RadioChoices'
 import type { ReactNode } from 'react'

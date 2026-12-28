@@ -9,7 +9,7 @@ import {
   RadioGroup,
   FormControl,
   FormLabel,
-} from '../../../ui/components.mjs'
+} from '../../../components/material/components.mjs'
 import { HeroesButton, ActionDock } from '../heroes-kit.mts'
 import { useGameMessage, Action } from '../shared.js'
 import type { ReactElement } from 'react'

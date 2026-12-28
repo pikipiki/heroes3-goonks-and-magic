@@ -9,7 +9,7 @@ import { StorageSizes } from '../../../components/menu/StorageSizes/StorageSizes
 import { StorageIdentity } from '../../../components/storage/StorageIdentity/StorageIdentity'
 import { useLanguage } from '../../../hooks/useLanguage'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Box, Typography } from '../../../ui/components.mjs'
+import { Box, Typography } from '../../../components/material/components.mjs'
 import type { ReactNode } from 'react'
 import type { StorageContainerProps } from './StorageContainer.types'
 

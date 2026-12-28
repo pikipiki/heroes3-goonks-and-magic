@@ -1,6 +1,10 @@
 import { useLanguage } from '../../../hooks/useLanguage'
 import { useTranslation } from '../../../hooks/useTranslation'
-import { Button, Paper, Typography } from '../../../ui/components.mjs'
+import {
+  Button,
+  Paper,
+  Typography,
+} from '../../../components/material/components.mjs'
 
 import type { ReactNode } from 'react'
 import type {

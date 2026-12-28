@@ -1,6 +1,6 @@
 # Compositions MUI du jeu
 
-Les 27 compositions sont exportées par `src/ui/game-components.mjs`. Elles emploient les composants réels de `src/ui/components.mjs` et les adaptations Heroes de `heroes-kit.mjs`. Aucun contrôle n’est fabriqué en HTML, ni simulé avec `Box component="button"`. Les images, surfaces SVG et médias sont des contenus rendus dans `Box` ; les commandes vidéo sont des boutons et curseurs MUI.
+Les 27 compositions sont exportées par `src/components/game/game-components.mts`. Elles emploient les composants réels de `src/components/material/components.mts` et les adaptations Heroes de `heroes-kit.mjs`. Aucun contrôle n’est fabriqué en HTML, ni simulé avec `Box component="button"`. Les images, surfaces SVG et médias sont des contenus rendus dans `Box` ; les commandes vidéo sont des boutons et curseurs MUI.
 
 ```jsx
 <ThemeProvider theme={heroesReferenceTheme}>
