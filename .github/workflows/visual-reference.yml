@@ -1,13 +1,17 @@
 name: Build the shared Pages visual reference
 on:
   workflow_call:
+    inputs:
+      await_pages:
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
 jobs:
   reference:
     runs-on: ubuntu-24.04
-    timeout-minutes: 24
+    timeout-minutes: ${{ inputs.await_pages && 52 || 24 }}
     steps:
       - id: checkout_reference_tool
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -28,6 +32,20 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - name: Let an active Pages deployment finish before picking its reference
+        if: inputs.await_pages
+        timeout-minutes: 27
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --branch main \
+            --limit 1 --json databaseId,status --jq '.[0] | select(.status != "completed") | .databaseId // empty')"
+          if [[ -z "$run" ]]; then exit 0; fi
+          [[ "$run" =~ ^[0-9]+$ ]]
+          if ! timeout --kill-after=5s 1500s gh run watch "$run" -R "$GITHUB_REPOSITORY" --exit-status > "$RUNNER_TEMP/preceding-pages.log"; then
+            gh run view "$run" -R "$GITHUB_REPOSITORY" --json status,conclusion
+          fi
       - name: Build the last successful Pages deployment
         env:
           GH_TOKEN: ${{ github.token }}

@@ -664,6 +664,8 @@ jobs:
     needs: browser-plan
     if: needs.browser-plan.outputs.reuse != 'true'
     uses: ./.github/workflows/visual-reference.yml
+    with:
+      await_pages: true
   compare:
     name: Compare ${{ matrix.parts }}
     needs: [packages, suites, browser-plan, visual-reference]

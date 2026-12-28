@@ -29,3 +29,13 @@ Le deuxième groupe est intégré à la base publiée du premier. Les contrôles
 ## Qualification complète
 
 La [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52282312923) passe sur le code exact `ed4b81ec0aa60ace4372f4c527257fd6d9ae71df`. La preuve de couverture est épinglée. Pages et Safari doivent confirmer la publication.
+
+## Référence visuelle et publication en parallèle
+
+La qualification 52282312923 a choisi 13fa7dc5f, tandis que Pages
+52287766466 a choisi aea8b127a. Les deux utilisent la dernière publication
+réussie à leur démarrage. La qualification attend maintenant une
+publication Pages déjà active avant de déterminer seulement sa référence
+visuelle. Les autres contrôles continuent. Si cette publication échoue ou
+dépasse l’attente, la sélection garde la dernière publication réussie.
+Les comparaisons et les seuils restent identiques.

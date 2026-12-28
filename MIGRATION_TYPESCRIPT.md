@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+La qualification laisse une publication Pages en cours finir avant de choisir sa référence visuelle. Les suites et la couverture peuvent avancer pendant cette attente.
+
 P05. Le lot Circuit A a passé sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52282312923) sur `ed4b81ec`. Pages et Safari doivent confirmer la publication.
 
 P05. Le second groupe du circuit A est composé sur le premier publié. Il passe son précontrôle et sa qualification avant fusion.
