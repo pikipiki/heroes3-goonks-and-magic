@@ -82,7 +82,9 @@ mobiles sont assemblées sur la publication UI `f8051f46`. Le témoin natif et
 la couverture ciblée et le lint complet sont verts. Les 688 interactions
 Storybook passent après le préchargement des dernières dépendances Vite.
 Le lot 3 couvre le viewport et le cycle de mise en page. Son précontrôle
-reprend la publication UI. Sa qualification attend le verdict de Safari UI.
+reprend la publication UI. Son premier passage demande de rattacher le
+nouveau module de plein écran au parcours déjà vérifié. Sa qualification
+attend le verdict de Safari UI.
 Le port complet de `mobile.mjs` reste différé. Le lot 4 est préparé dans
 un checkout distinct.
 

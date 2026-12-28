@@ -102,3 +102,9 @@ JavaScript et le registre du code actif passent sur cet assemblage.
 Le précontrôle exact peut démarrer. Attendre le Safari UI `52404648965`
 avant la qualification complète du lot mobile. Le candidat ramène le
 compte à 4 fichiers sur 35, contre 5 pour le site UI en ligne.
+
+Le précontrôle `52404786405` refuse uniquement, dans les tests de la
+matrice de parcours, le rattachement manquant de `web/mobile-fullscreen.mjs`.
+Ce module suit désormais le parcours « Tourner l’écran et jouer en plein
+écran », dont le test existant vérifie le déclenchement et ses gardes.
+Aucun fichier du jeu ne change. Rejouer le précontrôle exact avant de qualifier.
