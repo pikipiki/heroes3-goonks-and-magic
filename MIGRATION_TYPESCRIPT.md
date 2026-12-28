@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P04. L’essai du chargement interrompu arrête les intervalles qu’il possède avant de rendre le navigateur de test. Rejouer le fragment de couverture qui a relevé un appel différé après sa fermeture.
+
 P04. Les décisions mobiles du premier lot DeepSeek reprennent sur les sélecteurs P05 publiés. Les suites isolées ont vérifié le rattachement de la source mobile aux témoins natifs. Le précontrôle complet vérifie la composition exacte.
 
 P05. Sélecteurs et onglets P05 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189706429) sur `a8a3f9d1`. Pages et Safari doivent confirmer le nouveau commit de publication.

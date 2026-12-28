@@ -1164,3 +1164,7 @@ Le précontrôle signale deux noms de suites dans la sélection des écrans game
 L’[embuscade Source 127](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52190177531) retrouve le même avertissement, les 500 pièces, le drapeau effacé et trois visites sans nouvelle récompense. L’essai des bannières attendait la version historique 938. Le moteur courant déclare 964. Le [rejeu sur cette version](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52190730894) conserve le ramassage tactile, la sauvegarde et le rechargement, avec et sans combat du gardien. Les rapports authentifiés portent la même empreinte du moteur et de web/mobile.mjs. Lier cette version dans les transitions tout en conservant toutes les empreintes antérieures, puis rejouer les suites et la qualification complète avant publication.
 
 La composition reprend le code et les preuves sur la publication P05. Vérifier les quatre mesures complètes et les suites d’écran avant la qualification unique.
+
+## Rejeu du deuxième fragment de couverture P04
+
+Les 1 033 assertions du deuxième fragment passent. Le navigateur de test du chargement interrompu rend ses variables globales alors que son intervalle de viewport reste actif. Le test arrête les intervalles qu’il a observés avant de restaurer ses variables, et les assertions restent identiques. Le test ciblé passe. Rejouer uniquement le fragment 2, puis les quatre fragments et le rapprochement du précontrôle exact.
