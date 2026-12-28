@@ -35,6 +35,8 @@
   "autosave.start": "Auto-save: every 10 seconds",
   "autosave.waiting": "Auto-save: 10s cycle · waiting for safe state",
   "battle.lastSpell": "Last spell",
+  "battleCamera.fullView": "Full view",
+  "battleCamera.zoomIn": "Zoom in",
   "battleInspection.allies": "Allies",
   "battleInspection.details": "View details",
   "battleInspection.enemies": "Enemies",

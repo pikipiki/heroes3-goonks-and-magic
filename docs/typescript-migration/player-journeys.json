@@ -1549,7 +1549,11 @@
     {
       "name": "Déplacer un héros",
       "area": "Carte d’aventure",
-      "code": ["web/hero-movement.mjs", "web/mobile.mjs"],
+      "code": [
+        "web/map-tap-plan.mjs",
+        "web/hero-movement.mjs",
+        "web/mobile.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -2664,6 +2668,7 @@
       "name": "Recruter des créatures",
       "area": "Ville",
       "code": [
+        "web/recruitment-input-state.mjs",
         "web/town-recruitment.mjs",
         "web/recruitment-hall.mjs",
         "web/recruitment-hall-session.mjs",
@@ -3359,7 +3364,11 @@
     {
       "name": "Placer ses troupes avant le combat",
       "area": "Combat",
-      "code": ["web/battle-phase.mjs", "web/battle-guidance.mjs"],
+      "code": [
+        "web/battle-target-input.mjs",
+        "web/battle-phase.mjs",
+        "web/battle-guidance.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -3409,6 +3418,7 @@
       "name": "Déplacer une troupe et attaquer",
       "area": "Combat",
       "code": [
+        "web/battle-quick-press.mjs",
         "web/battle-action.mjs",
         "web/battle-controls.mjs",
         "web/battle-guidance.mjs",
@@ -3617,6 +3627,8 @@
       "name": "Changer de vue pendant le combat",
       "area": "Combat",
       "code": [
+        "web/battle-camera-button.mjs",
+        "web/battle-selection-attachment.mjs",
         "web/battle-dual-view.mjs",
         "web/battle-dual-geometry.mjs",
         "web/battle-dual-input.mjs",
@@ -3681,7 +3693,11 @@
     {
       "name": "Inspecter une troupe et prévoir les pertes",
       "area": "Combat",
-      "code": ["web/battle-inspection.mjs", "web/battle-preferences.mjs"],
+      "code": [
+        "web/battle-inspection-refresh.mjs",
+        "web/battle-inspection.mjs",
+        "web/battle-preferences.mjs"
+      ],
       "success": {
         "proof": [
           {

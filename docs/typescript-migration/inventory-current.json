@@ -1174,6 +1174,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/battle-camera-button.mjs": {
+    "evidence": "src/browser/battle-camera-button.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/battle-controls.mjs": {
     "evidence": "src/browser/battle-controls.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -1206,6 +1211,11 @@
   },
   "generated/web/battle-guidance.mjs": {
     "evidence": "src/browser/battle-guidance.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-inspection-refresh.mjs": {
+    "evidence": "src/browser/battle-inspection-refresh.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -1249,6 +1259,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/battle-quick-press.mjs": {
+    "evidence": "src/browser/battle-quick-press.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/battle-result.mjs": {
     "evidence": "src/browser/battle-result.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -1261,6 +1276,11 @@
   },
   "generated/web/battle-scene.mjs": {
     "evidence": "src/browser/battle-scene.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-selection-attachment.mjs": {
+    "evidence": "src/browser/battle-selection-attachment.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -1281,6 +1301,11 @@
   },
   "generated/web/battle-siege.mjs": {
     "evidence": "src/browser/battle-siege.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-target-input.mjs": {
+    "evidence": "src/browser/battle-target-input.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -2309,6 +2334,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/map-tap-plan.mjs": {
+    "evidence": "src/browser/map-tap-plan.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/market-actions.mjs": {
     "evidence": "src/browser/market-actions.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -2601,6 +2631,11 @@
   },
   "generated/web/recruitment-hall.mjs": {
     "evidence": "src/browser/recruitment-hall.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/recruitment-input-state.mjs": {
+    "evidence": "src/browser/recruitment-input-state.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -3569,6 +3604,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/battle-camera-button.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-camera-button.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/battle-controls.mts": {
     "control": "emitted",
     "evidence": "tests/quality/mobile-and-battle-controls.dom.test.mjs",
@@ -3608,6 +3649,12 @@
   "src/browser/battle-guidance.mts": {
     "control": "emitted",
     "evidence": "tests/quality/battle-guidance.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-inspection-refresh.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-inspection-refresh.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3659,6 +3706,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/battle-quick-press.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-quick-press.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/battle-result.mts": {
     "control": "emitted",
     "evidence": "tests/quality/battle-result.dom.test.mjs",
@@ -3674,6 +3727,12 @@
   "src/browser/battle-scene.mts": {
     "control": "emitted",
     "evidence": "tests/quality/battle-rendering.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-selection-attachment.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-selection-attachment.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -3698,6 +3757,12 @@
   "src/browser/battle-siege.mts": {
     "control": "emitted",
     "evidence": "tests/quality/battle-siege.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-target-input.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-target-input.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4931,6 +4996,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/map-tap-plan.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/map-tap-plan.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/market-actions.mts": {
     "control": "emitted",
     "evidence": "tests/quality/market-actions.dom.test.mts",
@@ -5282,6 +5353,12 @@
   "src/browser/recruitment-hall.mts": {
     "control": "emitted",
     "evidence": "tests/quality/recruitment-hall.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-input-state.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-input-state.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -10425,6 +10502,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "tests/quality/battle-camera-button.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/battle-capabilities.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -10460,6 +10542,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/battle-inspection-refresh.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/battle-performance-budget.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -10485,6 +10572,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/battle-quick-press.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/battle-rendering.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -10500,12 +10592,22 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/battle-selection-attachment.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/battle-shown-unit.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
   "tests/quality/battle-siege.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/battle-target-input.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -11730,6 +11832,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/map-tap-plan.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/market-actions.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -12814,6 +12921,11 @@
   },
   "tests/quality/recruitment-hall.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/recruitment-input-state.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },

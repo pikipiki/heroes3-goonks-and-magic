@@ -1149,18 +1149,30 @@ P07. Les trois modules acceptés restants, le contrôle du démarrage, le marque
 
 La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189706429) passe sur `a8a3f9d18f9c1900e8a9535973fced285c46326c`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
 
-## Modules du premier lot DeepSeek dans P07
+## Premier lot DeepSeek du 28 décembre
 
-Intégrer dans la branche de préparation le choix de l’écran de démarrage, la détection MIME et la vérification du marqueur de version HTML. Le compteur de reprises, les appels aux services web, le cache et le worker classique conservent leurs responsabilités. La construction inclut les deux fonctions hors ligne dans le worker sans requête supplémentaire. Les trois configurations strictes ont passé la vérification. Les sept tests des fonctions et de l’empaquetage mesurent les quatre modules à 100 % aux quatre mesures. Les 17 tests de parcours, d’empaquetage et de démarrage passent. Rejouer l’installation réelle, la reprise et le jeu sans réseau sur la composition qui suivra P05.
+Dix modules sur dix sont acceptés après vérification des réponses et relecture. Quatre passent au premier envoi. Six passent après un retour et leur correction par le fournisseur. Les seize reçus totalisent 41 070 jetons d’entrée et 30 831 de sortie. Durée de 24 min 48 s. Estimation de 0,024226332 USD et imputation conservatrice de 0,048452664 USD.
 
-La liste d’outils couverts conserve son ordre historique et reçoit seulement le nouveau module. Lancer l’essai moteur ciblé avant la recomposition sur la publication précédente.
+Cette branche compose les sept fonctions de carte, de recrutement et de combat. Les ordres et le montage restent du côté de l’application. Les types stricts passent, les quinze tests ciblés couvrent les sept modules à 100 % aux quatre mesures, et les 29 tests de parcours, gestes et traduction sont verts. Les trois modules P07 sont préparés séparément. Poursuivre le précontrôle et la qualification P05, puis rejouer les parcours moteur et les comparaisons des écrans touchés sur le candidat mobile exact.
 
-L’[essai moteur ciblé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52191542909) valide le jeu sans réseau et la reprise WebKit sur la préparation P07. Cette composition reprend sur la publication P05 et doit passer son précontrôle complet.
+## Comparaisons mobiles du premier lot DeepSeek
 
-## Inscrire le nouveau parcours localisé dans chaque contrôle
+Le précontrôle signale deux noms de suites dans la sélection des écrans gameplay. Déplacer la caméra et l’inspection dans leurs suites avec leurs vrais écrans, conserver carte, recrutement et combat dans gameplay. Le contrôle de couverture ciblé passe déjà. Rejouer gameplay séparément avant le prochain précontrôle exact.
 
-Les suites du précontrôle relèvent deux lignes vides manquantes dans chacun des deux tests du démarrage. La mesure du premier fragment signale le 27e parcours empaqueté, repli localisé, déjà joué par Pages et absent de la matrice de qualification. Lui attribuer une tâche distincte et vérifier que les deux contrôles exécutent les 27 parcours une fois chacun. Les seize tests concernés passent. Rejouer les suites et le fragment 1 séparément avant le précontrôle exact.
+## Témoins natifs des modules mobiles
 
-## Catalogues du démarrage P07
+L’[embuscade Source 127](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52190177531) retrouve le même avertissement, les 500 pièces, le drapeau effacé et trois visites sans nouvelle récompense. L’essai des bannières attendait la version historique 938. Le moteur courant déclare 964. Le [rejeu sur cette version](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52190730894) conserve le ramassage tactile, la sauvegarde et le rechargement, avec et sans combat du gardien. Les rapports authentifiés portent la même empreinte du moteur et de web/mobile.mjs. Lier cette version dans les transitions tout en conservant toutes les empreintes antérieures, puis rejouer les suites et la qualification complète avant publication.
 
-Les suites rejouées signalent les textes français hérités qui subsistaient dans le module de démarrage et deux séparations de test. Lire les catalogues déjà inclus dans la page. La navigation isolée reste indépendante de React. Le repli français couvre le stockage bloqué, le catalogue absent et le message invalide. Les six tests du module mesurent 100 % aux quatre mesures. Rejouer les suites et la voie moteur, puis le précontrôle exact avant toute qualification.
+La composition reprend le code et les preuves sur la publication P05. Vérifier les quatre mesures complètes et les suites d’écran avant la qualification unique.
+
+## Rejeu du deuxième fragment de couverture P04
+
+Les 1 033 assertions du deuxième fragment passent. Le navigateur de test du chargement interrompu rend ses variables globales alors que son intervalle de viewport reste actif. Le test arrête les intervalles qu’il a observés avant de restaurer ses variables, et les assertions restent identiques. Le test ciblé passe. Rejouer uniquement le fragment 2, puis les quatre fragments et le rapprochement du précontrôle exact.
+
+La tentative Pages P05 signale aussi un intervalle de navigation qui survit à la fin du navigateur simulé. Le nettoyage passe dans la fixture mobile partagée et garde intactes les horloges simulées. Les 33 tests ciblés couvrent la navigation, le chargement, le geste de carte et la construction. Rejouer les suites sur ce SHA avant le précontrôle complet.
+
+Le rapprochement de la révision de préparation relève un seul retour non couvert dans le gestionnaire de changement de cible. Reprendre la condition originale, qui traite l’absence de sélecteur et la valeur vide ensemble, avant d’appeler le parseur. La mesure du module mobile et les témoins moteur doivent confirmer la nouvelle empreinte avant de remettre cette composition dans la file.
+
+Le [témoin P04](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196146813) lie la source `web/mobile.mjs` `6d103b8e344e74486d76ad1426115f4036742809e12b271515d2e48390f0aa6f` aux trois parcours natifs. L’artefact 18011050601 vérifie la même embuscade et une bannière ramassée par toucher dans les deux parcours, avec et sans combat du Champion, après rechargement de la sauvegarde 964. Relancer le précontrôle exact, puis attendre la fin de la qualification complète P07 avant celle de P04.
+
+La résolution de la composition P04 sur `9d4d85fbc` garde les registres de couverture des deux phases et le plan de précontrôle mobile. La source `web/mobile.mjs` garde l’empreinte des trois témoins 52196146813. Attendre la publication P07 avant de confirmer l’ascendance du candidat exact et de le précontrôler.

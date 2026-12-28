@@ -6,11 +6,17 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P07. Les messages du démarrage viennent des catalogues intégrés à la page d’entrée. Les six tests couvrent le démarrage à 100 % aux quatre mesures. Le parcours du repli français et anglais est inclus dans le contrôle moteur.
+P04. Le [précontrôle mobile](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52197158437) est vert sur `721c1fdae`. Le même code du lot est composé sur le candidat P07 pendant sa [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196794526).
 
-P07. Le démarrage de repli localisé rejoint la matrice de qualification. Les 27 parcours empaquetés sont présents une seule fois dans chaque contrôle. Seize tests ciblés passent.
+P04. Les [trois témoins moteur](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196146813) passent sur la source mobile qui conserve la garde unique du sélecteur. Rejouer le précontrôle complet de la PR 221.
 
-P07. Le démarrage et le cache hors ligne reprennent sur les sélecteurs P05 poussés pour Pages. Les parcours du moteur, dont le jeu sans réseau et la reprise WebKit, réussissent sur la branche de préparation. Le précontrôle complet vérifie la composition exacte.
+P04. Le rapprochement trouve une branche créée en séparant le contrôle de changement de cible. Le gestionnaire reprend la condition d’origine avant d’appeler le parseur typé.
+
+P04. Les tests mobiles nettoient les minuteurs réels de leur navigateur simulé dans la fixture commune. Les 33 tests ciblés passent.
+
+P04. L’essai du chargement interrompu arrête les intervalles qu’il possède avant de rendre le navigateur de test. Rejouer le fragment de couverture qui a relevé un appel différé après sa fermeture.
+
+P04. Les décisions mobiles du premier lot DeepSeek reprennent sur les sélecteurs P05 publiés. Les suites isolées ont vérifié le rattachement de la source mobile aux témoins natifs. Le précontrôle complet vérifie la composition exacte.
 
 P05. Sélecteurs et onglets P05 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189706429) sur `a8a3f9d1`. Pages et Safari doivent confirmer le nouveau commit de publication.
 
