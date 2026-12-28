@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
 import { mkdirSync, writeFileSync } from 'node:fs'
+import { request as requestHttp } from 'node:http'
+import { request as requestHttps } from 'node:https'
 import path from 'node:path'
 
 const driver = process.env.APPIUM_SERVER ?? 'http://127.0.0.1:4723'
@@ -8,6 +10,7 @@ const game =
 const folder = path.resolve(process.env.IPHONE_REPORT ?? 'iphone-report')
 const elementKey = 'element-6066-11e4-a52e-4f735466cecf'
 const patience = 300_000
+const sessionPatience = 600_000
 const downloadPatience = 900_000
 const lobbyTapLimit = 3
 const lobbyTapInterval = 10_000
@@ -26,8 +29,36 @@ async function call(method, address, body) {
   return value
 }
 
+class SessionRejected extends Error {}
+
+async function startSession(capabilities) {
+  const endpoint = new URL(driver + '/session')
+  const transport = endpoint.protocol === 'https:' ? requestHttps : requestHttp
+  const response = await new Promise((resolve, reject) => {
+    const request = transport(
+      endpoint,
+      {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        signal: AbortSignal.timeout(sessionPatience),
+      },
+      resolve,
+    )
+    request.once('error', reject)
+    request.end(JSON.stringify(capabilities))
+  })
+  let body = ''
+  for await (const chunk of response) body += chunk
+
+  const { value } = JSON.parse(body)
+  if (response.statusCode < 200 || response.statusCode >= 300)
+    throw new SessionRejected(`${value.error}: ${value.message}`)
+
+  return value
+}
+
 const openSession = () =>
-  call('POST', '/session', {
+  startSession({
     capabilities: {
       alwaysMatch: {
         platformName: 'iOS',
@@ -49,7 +80,7 @@ async function connect(attempts) {
   try {
     return await openSession()
   } catch (error) {
-    if (attempts === 1) throw error
+    if (!(error instanceof SessionRejected) || attempts === 1) throw error
     console.log('Safari was not ready:', error.message)
     return connect(attempts - 1)
   }

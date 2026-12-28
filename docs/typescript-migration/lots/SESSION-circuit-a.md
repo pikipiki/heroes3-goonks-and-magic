@@ -29,3 +29,11 @@ Le deuxième groupe est intégré à la base publiée du premier. Les contrôles
 ## Qualification complète
 
 La [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52282312923) passe sur le code exact `ed4b81ec0aa60ace4372f4c527257fd6d9ae71df`. La preuve de couverture est épinglée. Pages et Safari doivent confirmer la publication.
+
+## Mesure de l’ouverture de session Appium
+
+L’essai 52295532429 a repris l’ouverture après fetch failed. Le journal
+Appium montre les deux démarrages WebDriverAgent en parallèle. Cette
+variante garde un délai maximum de dix minutes pour la réponse HTTP de
+création et ne réessaie qu’après un refus HTTP explicite d’Appium. Le
+jeu publié et le parcours de validation restent les mêmes.
