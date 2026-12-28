@@ -1319,6 +1319,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/building-project-controls.mjs": {
+    "evidence": "src/browser/building-project-controls.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/button-presses.mjs": {
     "evidence": "src/browser/button-presses.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -1959,6 +1964,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/hero-hire-preview.mjs": {
+    "evidence": "src/browser/hero-hire-preview.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/hero-movement.mjs": {
     "evidence": "src/browser/hero-movement.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -2196,6 +2206,16 @@
   },
   "generated/web/install.mjs": {
     "evidence": "src/browser/install.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/kingdom-radar-labels.mjs": {
+    "evidence": "src/browser/kingdom-radar-labels.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/kingdom-ranking-selection.mjs": {
+    "evidence": "src/browser/kingdom-ranking-selection.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -2616,6 +2636,11 @@
   },
   "generated/web/saved-games.mjs": {
     "evidence": "src/browser/saved-games.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/scenario-card-caption.mjs": {
+    "evidence": "src/browser/scenario-card-caption.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -3709,6 +3734,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/building-project-controls.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-leaf-decisions.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/button-presses.mts": {
     "control": "emitted",
     "evidence": "tests/quality/map-presses.dom.test.mjs",
@@ -4477,6 +4508,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/hero-hire-preview.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-leaf-decisions.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/hero-movement.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hero-movement.test.mjs",
@@ -4762,6 +4799,18 @@
   "src/browser/install.mts": {
     "control": "emitted",
     "evidence": "tests/quality/install-and-ui-tokens.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/kingdom-radar-labels.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-leaf-decisions.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/kingdom-ranking-selection.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-leaf-decisions.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5266,6 +5315,12 @@
   "src/browser/saved-games.mts": {
     "control": "emitted",
     "evidence": "tests/quality/saved-games.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/scenario-card-caption.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-leaf-decisions.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -13603,6 +13658,11 @@
   },
   "tests/quality/ui-layout-adapters.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/ui-leaf-decisions.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },

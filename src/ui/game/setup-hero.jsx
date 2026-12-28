@@ -1,4 +1,5 @@
 import { FittedText } from "../fitted-text.jsx";
+import { scenarioCardCaption } from "../../browser/scenario-card-caption.mjs";
 import React, { useState } from "react";
 import { Box, Stack, Typography, TextField, Chip, Card, CardActionArea, CardContent, Avatar, LinearProgress, FormControlLabel, Checkbox, Tabs, Tab } from "../components.mjs";
 import { HeroesPanel, HeroesButton, ResourceStrip, StatGrid, ChoiceTile, ConfirmDialog, QuantityControl, HeroesAccordion } from "../heroes-kit.mjs";
@@ -13,7 +14,8 @@ export function SearchFilterBar({ query, onQuery, filters = [], count, onReset, 
 }
 export function ScenarioCard({ scenario, selected = false, onSelect }) {
   const t = useGameText();
-  return <Card variant="outlined" data-game-component="scenario" className="gx-card"><CardActionArea onClick={() => onSelect?.(scenario.id)} disabled={!onSelect} aria-pressed={selected}><CardContent><Stack direction={{ xs: "column", sm: "row" }} sx={{ gap: 2, alignItems: "center" }}><Picture src={scenario.preview} alt={t("Aper\xE7u de la carte", "Map preview")} size={112} /><Stack sx={[{ minWidth: 0 }, { gap: 1 }]}><Heading>{scenario.name}</Heading><Typography variant="body2">{scenario.size} · {scenario.players} {t("joueurs", "players")}</Typography><Typography variant="body2">{scenario.description}</Typography>{scenario.faction && <Chip size="small" label={scenario.faction} />}</Stack></Stack></CardContent></CardActionArea></Card>;
+  const caption = scenarioCardCaption(scenario.size, scenario.players, t("joueurs", "players"), scenario.faction);
+  return <Card variant="outlined" data-game-component="scenario" className="gx-card"><CardActionArea onClick={() => onSelect?.(scenario.id)} disabled={!onSelect} aria-pressed={selected}><CardContent><Stack direction={{ xs: "column", sm: "row" }} sx={{ gap: 2, alignItems: "center" }}><Picture src={scenario.preview} alt={t("Aper\xE7u de la carte", "Map preview")} size={112} /><Stack sx={[{ minWidth: 0 }, { gap: 1 }]}><Heading>{scenario.name}</Heading><Typography variant="body2">{caption.text}</Typography><Typography variant="body2">{scenario.description}</Typography>{caption.faction && <Chip size="small" label={caption.faction} />}</Stack></Stack></CardContent></CardActionArea></Card>;
 }
 export function PlayerSetup({ players, factions, teams, onChange, readOnly = false }) {
   const t = useGameText();

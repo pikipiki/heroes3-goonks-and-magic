@@ -1158,3 +1158,7 @@ Les suites GitHub signalent un sous-module UI déclaré dans la carte réservée
 ## Raccordement des onglets TypeScript P05
 
 La branche prepare/p05-tab-consumers-20261228 raccorde les trois usages du composant VerticalTabs dans le grimoire, la guilde et les détails de créature. Les onglets nommés gardent le type précis de leur valeur. Les onglets génériques conservent leurs indices numériques. Les types et les 18 tests ciblés passent, avec quatre modules à 100 % aux quatre mesures. Rejouer Storybook, les écrans du grimoire et de la guilde et les parcours moteur sur la prochaine composition P05 exacte.
+
+## Second lot DeepSeek pour P05
+
+Dix candidats sont acceptés après relecture, dont sept au premier envoi. Quatorze appels, 39 547 jetons d’entrée et 33 783 de sortie, en 28 min 30 s. Coût estimé 0,025919610 USD, imputation conservatrice 0,051839220 USD. Les cinq modules P05 sont intégrés aux composants de la guilde, de la taverne, du projet de bâtiment et du choix du scénario. Le radar garde les deux catalogues et retombe sur le libellé complet si l’alias est vide. Sept tests ciblent les cinq nouveaux modules à 100 % aux quatre mesures. Treize tests DOM passent avec le rendu existant. Avant qualification, poser la branche sur le dernier lot publié et rejouer les parcours, Storybook et les comparaisons des écrans touchés.
