@@ -1,37 +1,33 @@
 {
   "storybook": [],
-  "lifecycle": [
-    "shell-accessibility"
-  ],
+  "lifecycle": [],
   "coverage": {
     "modules": [
-      "generated/web/hosted-game-location.mjs",
-      "generated/web/hosting-retry-state.mjs",
-      "generated/web/hosting-startup-gate.mjs",
-      "generated/web/offline-html-release.mjs",
-      "generated/web/offline-image-mime.mjs",
-      "generated/web/hosting-bootstrap.mjs"
+      "generated/web/spell-picker-filter.mjs",
+      "generated/web/skill-tree-children.mjs",
+      "generated/web/evolution-display-tier.mjs",
+      "generated/web/recruitment-roster-columns.mjs"
     ],
     "tests": [
-      "tests/quality/hosted-game-location.test.mts",
-      "tests/quality/hosting-retry-state.test.mts",
-      "tests/quality/hosting-startup-gate.test.mts",
-      "tests/quality/offline-release-helpers.test.mts",
-      "tests/quality/runtime-pages.dom.test.mjs"
+      "tests/quality/spell-picker-filter.test.mts",
+      "tests/quality/skill-tree-children.test.mts",
+      "tests/quality/evolution-display-tier.test.mts",
+      "tests/quality/recruitment-roster-columns.test.mts"
     ]
   },
   "visual": [
     {
-      "suite": "adventure-loading",
+      "suite": "gameplay",
       "screens": [
-        "adventure-loading-engine",
-        "adventure-loading-first-window"
+        "commander-tree",
+        "creature-upgrades",
+        "recruit",
+        "recruit-single",
+        "spellbook-adventure",
+        "spellbook-combat",
+        "spellbook-readonly"
       ]
     }
   ],
-  "engine": [
-    "real game without a network",
-    "persistent installation and session recovery on webkit",
-    "localized hosting fallback in both browsers"
-  ]
+  "engine": []
 }

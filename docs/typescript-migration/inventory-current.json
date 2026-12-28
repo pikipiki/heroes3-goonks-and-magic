@@ -1784,6 +1784,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/evolution-display-tier.mjs": {
+    "evidence": "src/browser/evolution-display-tier.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/exchange-actions.mjs": {
     "evidence": "src/browser/exchange-actions.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -2604,6 +2609,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/recruitment-roster-columns.mjs": {
+    "evidence": "src/browser/recruitment-roster-columns.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/recruitment-stock.mjs": {
     "evidence": "src/browser/recruitment-stock.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -2754,6 +2764,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/skill-tree-children.mjs": {
+    "evidence": "src/browser/skill-tree-children.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/spell-icons.mjs": {
     "evidence": "src/browser/spell-icons.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -2761,6 +2776,11 @@
   },
   "generated/web/spell-memory.mjs": {
     "evidence": "src/browser/spell-memory.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/spell-picker-filter.mjs": {
+    "evidence": "src/browser/spell-picker-filter.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4301,6 +4321,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/evolution-display-tier.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/evolution-display-tier.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/exchange-actions.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hero-exchange.dom.test.mjs",
@@ -5285,6 +5311,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/recruitment-roster-columns.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-roster-columns.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/recruitment-stock.mts": {
     "control": "emitted",
     "evidence": "tests/quality/recruitment-hall.dom.test.mts",
@@ -5465,6 +5497,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/skill-tree-children.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/skill-tree-children.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/spell-icons.mts": {
     "control": "emitted",
     "evidence": "tests/quality/visual-helpers.test.mjs",
@@ -5474,6 +5512,12 @@
   "src/browser/spell-memory.mts": {
     "control": "emitted",
     "evidence": "tests/quality/spellbook-session.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/spell-picker-filter.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/spell-picker-filter.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11021,6 +11065,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "tests/quality/evolution-display-tier.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/exchange-player-fixtures.mjs": {
     "evidence": "tests/quality/hero-exchange-advice-boundary.dom.test.mjs:7 (import); tests/quality/hero-exchange-advice-receiving-rights.dom.test.mjs:8 (import); tests/quality/hero-exchange-dismissal-owner.dom.test.mjs:2 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -12817,6 +12866,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/recruitment-roster-columns.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/recruitment-stock.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -13288,8 +13342,18 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/skill-tree-children.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/spell-names.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/spell-picker-filter.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
