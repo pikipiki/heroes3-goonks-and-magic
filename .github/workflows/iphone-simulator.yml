@@ -46,6 +46,7 @@ jobs:
           udid="$(xcrun simctl list devices available --json | jq -r '[.devices[][] | select(.name | test("^iPhone [0-9]+$"))] | last | .udid')"
           echo "SIMULATOR_UDID=$udid" >> "$GITHUB_ENV"
           xcrun simctl boot "$udid"
+          open -a "$(xcode-select -p)/Applications/Simulator.app" --args -CurrentDeviceUDID "$udid"
           xcrun simctl bootstatus "$udid" -b
       - name: Play the published game in Safari
         run: |

@@ -29,3 +29,12 @@ Le deuxième groupe est intégré à la base publiée du premier. Les contrôles
 ## Qualification complète
 
 La [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52282312923) passe sur le code exact `ed4b81ec0aa60ace4372f4c527257fd6d9ae71df`. La preuve de couverture est épinglée. Pages et Safari doivent confirmer la publication.
+
+## Mesure du démarrage Safari
+
+Le témoin 52284155234 redémarre le simulateur lorsque sa fenêtre n’est pas
+visible. Le journal relève 103 secondes pour ce second démarrage et 198
+secondes entre la commande Xcode et la disponibilité de WebDriverAgent.
+La branche d’essai ouvre la fenêtre au premier démarrage. Aucun changement de
+parcours, de preuves ou de délais. Mesurer la durée du démarrage et vérifier
+les mêmes contrôles sur le même jeu publié.
