@@ -34,6 +34,11 @@ const qualifiedTest = Buffer.from(
 const preloadedTest = Buffer.from(
   '"test": "pnpm run build:ui && node --import ./scripts/register-browser-modules.mts --test tests/*.test.mjs"',
 )
+const typedDiscoveryTest = Buffer.from(
+  preloadedTest
+    .toString('utf8')
+    .replace('tests/*.test.mjs', String.raw`\"tests/*.test.m[jt]s\"`),
+)
 const upgradedTestTools = Object.freeze({
   'playwright-core': ['1.56.1', '1.65.2'],
 })
@@ -54,14 +59,17 @@ function checkedLegacy(file) {
 
 function qualifiedManifest(root) {
   const bytes = readFileSync(join(root, 'package.json'))
-  const offset = bytes.indexOf(preloadedTest)
+  const admitted = [preloadedTest, typedDiscoveryTest].find((test) =>
+    bytes.includes(test),
+  )
 
-  if (offset < 0) return bytes
+  if (!admitted) return bytes
 
+  const offset = bytes.indexOf(admitted)
   return Buffer.concat([
     bytes.subarray(0, offset),
     qualifiedTest,
-    bytes.subarray(offset + preloadedTest.length),
+    bytes.subarray(offset + admitted.length),
   ])
 }
 

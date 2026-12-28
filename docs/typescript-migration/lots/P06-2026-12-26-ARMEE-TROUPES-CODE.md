@@ -1190,3 +1190,5 @@ P09. La PR 226 est à `942db2c3e`. Les cinq tests ciblés du vrai hook passent a
 La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196794526) passe sur `9d4d85fbcd2ed5cbb90e554251bea1e39c9a8703`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
 
 Le lanceur P09 de premier niveau accepte les deux extensions de test et la déclaration des parcours reconnaît le même ensemble. Les tests TypeScript de ce dossier entrent dans le projet strict et les contrôles de structure de code. Vérifier la découverte et les suites avant les premières conversions de ce périmètre.
+
+Le contrôle 52203308074 a détecté le changement de commande Node dans la preuve de paquet. La preuve autorise l’élargissement exact aux deux extensions en gardant les empreintes des fichiers historiques. L’essai couvre les formes historiques et refuse la découverte limitée aux `.mts`.

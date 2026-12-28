@@ -61,11 +61,16 @@ test('package proof admits the exact browser-module preload in the existing test
   const directory = mkdtempSync(join(tmpdir(), 'package-preload-proof-'))
   const fixture = join(directory, 'package.json')
   const preload = '--import ./scripts/register-browser-modules.mts '
-  const manifest = readFileSync('package.json', 'utf8').replace(preload, '')
+  const scopedGlob = String.raw`\"tests/*.test.m[jt]s\"`
+  const manifest = readFileSync('package.json', 'utf8')
+    .replace(preload, '')
+    .replace(scopedGlob, 'tests/*.test.mjs')
   const registered = manifest.replace(
     'node --test',
     'node ' + preload + '--test',
   )
+  const bothExtensions = registered.replace('tests/*.test.mjs', scopedGlob)
+  const typedOnly = bothExtensions.replace('m[jt]s', 'mts')
   const unrelated = registered.replace(
     'node ' + preload,
     'node --trace-warnings ' + preload,
@@ -84,6 +89,16 @@ test('package proof admits the exact browser-module preload in the existing test
     writeFileSync(fixture, registered)
 
     assert(assertHistoricalPackageBinding('package.json', original, directory))
+
+    writeFileSync(fixture, bothExtensions)
+
+    assert(assertHistoricalPackageBinding('package.json', original, directory))
+
+    writeFileSync(fixture, typedOnly)
+
+    assert.throws(() =>
+      assertHistoricalPackageBinding('package.json', original, directory),
+    )
 
     writeFileSync(fixture, unrelated)
 
