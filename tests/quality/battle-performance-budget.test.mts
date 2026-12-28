@@ -4,8 +4,8 @@ import {
   frameStatistics,
 } from '../../work/browser-tests/battle-performance-budget.mjs'
 
-it('summarises frame intervals against the battle budget', () => {
-  const frames = [...Array(18).fill(16), 60, 140]
+it('summarises frame intervals against the battle budget', (): void => {
+  const frames = [...Array<number>(18).fill(16), 60, 140]
 
   expect(frameStatistics(frames)).toEqual({
     frameCount: 20,
@@ -19,7 +19,7 @@ it('summarises frame intervals against the battle budget', () => {
   expect(battleBudget.longFrames).toBeGreaterThan(0)
 })
 
-it('reports an empty recording as zero', () => {
+it('reports an empty recording as zero', (): void => {
   expect(frameStatistics([])).toEqual({
     frameCount: 0,
     slowFrames: 0,

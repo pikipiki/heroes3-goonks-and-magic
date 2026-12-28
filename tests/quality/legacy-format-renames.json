@@ -1,0 +1,40 @@
+{
+  "tests/quality/battle-performance-budget.test.mts": {
+    "imports": {},
+    "original": "tests/quality/battle-performance-budget.test.mjs"
+  },
+  "tests/quality/battle-vertical-geometry.dom.test.mts": {
+    "imports": {
+      "../../generated/web/battle-vertical.mjs": "../../web/battle-vertical.mjs"
+    },
+    "original": "tests/quality/battle-vertical-geometry.dom.test.mjs"
+  },
+  "tests/quality/check-browser-signals.test.mts": {
+    "imports": {},
+    "original": "tests/quality/check-browser-signals.test.mjs"
+  },
+  "tests/quality/dialog-opener.dom.test.mts": {
+    "imports": {
+      "../../generated/web/dialog-opener.mjs": "../../web/dialog-opener.mjs"
+    },
+    "original": "tests/quality/dialog-opener.dom.test.mjs"
+  },
+  "tests/quality/git-quality-native-contract.test.mts": {
+    "imports": {},
+    "original": "tests/quality/git-quality-native-contract.test.mjs"
+  },
+  "tests/quality/hero-equipment-markup.test.mts": {
+    "imports": {
+      "../../generated/web/hero-equipment.mjs": "../../web/hero-equipment.mjs"
+    },
+    "original": "tests/quality/hero-equipment-markup.test.mjs"
+  },
+  "tests/quality/mobile-desktop-boundary.dom.test.mts": {
+    "imports": {},
+    "original": "tests/quality/mobile-desktop-boundary.dom.test.mjs"
+  },
+  "tests/quality/native-map-starts.test.mts": {
+    "imports": {},
+    "original": "tests/quality/native-map-starts.test.mjs"
+  }
+}

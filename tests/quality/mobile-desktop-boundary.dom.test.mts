@@ -2,7 +2,7 @@ import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { installMobileEnv } from './mobile-fixtures.mjs'
 
-let environment
+let environment: ReturnType<typeof installMobileEnv> | undefined
 
 afterEach(() => {
   vi.clearAllTimers()

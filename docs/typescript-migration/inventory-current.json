@@ -10378,7 +10378,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/battle-performance-budget.test.mjs": {
+  "tests/quality/battle-performance-budget.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -10433,7 +10433,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/battle-vertical-geometry.dom.test.mjs": {
+  "tests/quality/battle-vertical-geometry.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -10563,7 +10563,7 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/check-browser-signals.test.mjs": {
+  "tests/quality/check-browser-signals.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs (test discovery); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -10815,7 +10815,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/dialog-opener.dom.test.mjs": {
+  "tests/quality/dialog-opener.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -11066,7 +11066,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/git-quality-native-contract.test.mjs": {
+  "tests/quality/git-quality-native-contract.test.mts": {
     "evidence": "Vitest wrapper executes exact Git quality fixture only in a disposable repository with real ESLint diagnostics",
     "owner": "quality",
     "role": "active_test"
@@ -11169,7 +11169,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/hero-equipment-markup.test.mjs": {
+  "tests/quality/hero-equipment-markup.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -11893,7 +11893,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-desktop-boundary.dom.test.mjs": {
+  "tests/quality/mobile-desktop-boundary.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -12184,7 +12184,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/native-map-starts.test.mjs": {
+  "tests/quality/native-map-starts.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
