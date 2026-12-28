@@ -1,0 +1,70 @@
+name: Recheck native ambush with the P05 radar
+on:
+  push:
+    branches: ['mobile-witness/**']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PORT: '8797'
+      GOONK_TEST_ORIGIN: http://127.0.0.1:8797
+      ISOLATION_HEADERS: '0'
+      GOONK_EXPECTED_SAVE_VERSION: '964'
+    steps:
+      - id: checkout_first
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
+      - if: steps.checkout_first.outcome == 'failure'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Build the candidate once with the approved engine
+        run: |
+          set -euo pipefail
+          bash tests/quality/stage-package.sh --fetch-archive
+          node scripts/prepare-web.mjs
+          node scripts/build-ui.mjs
+          node scripts/build-site.mjs
+          node scripts/verify-site.mjs
+      - name: Recheck the real ambush with the P05 radar
+        run: |
+          set -euo pipefail
+          export GOONK_TEST_SITE_ROOT="$GITHUB_WORKSPACE/dist"
+          export GOONK_ENGINE_DIR="$GITHUB_WORKSPACE/work/vcmi-wasm/emscripten/html5"
+          proof="$RUNNER_TEMP/mobile-witness"
+          mkdir -p "$proof"
+          node work/browser-tests/static-server.mjs > "$proof/server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true' EXIT
+          curl --retry 5 --retry-all-errors --retry-delay 1 --fail --silent --show-error "$GOONK_TEST_ORIGIN/engine-build.json" > "$proof/engine-build.json"
+          cmp "$proof/engine-build.json" "$GOONK_TEST_SITE_ROOT/engine-build.json"
+          git rev-parse HEAD > "$proof/tested-revision.txt"
+          sha256sum src/ui/radar-runtime.mjs > "$proof/radar-source.sha256"
+          mkdir -p "$proof/rogue-ambush"
+          CASES=rogue-ambush REVIEW_OUTPUT="$proof/rogue-ambush" node work/browser-tests/wog-henchmen-native-e2e.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mobile-native-witness
+          path: ${{ runner.temp }}/mobile-witness
