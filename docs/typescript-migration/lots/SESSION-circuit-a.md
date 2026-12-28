@@ -55,3 +55,7 @@ seule demande. La tâche est passée de 25 min 42 s à 21 min 20 s.
 Le temps avant le bouton New adventure reste de l’ordre de huit minutes.
 La simulation locale confirme un seul lancement en cas de coupure et
 quatre tentatives possibles après refus HTTP explicite.
+
+## Qualification complète
+
+La [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52307628576) passe sur le code exact `5acfbd0ddf4c3ba8bb44c193927ea1f812527cea`. La preuve de couverture est épinglée. Pages et Safari doivent confirmer la publication.

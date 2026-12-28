@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+CI. Le lot a passé sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52307628576) sur `5acfbd0d`. Pages et Safari doivent confirmer la publication.
+
 L’essai Safari conserve son parcours complet et vérifie l’ouverture de session Appium sans lancer une seconde session après une coupure.
 
 La qualification confirme aussi que le succès Pages apparaît dans la liste des références, après un décalage d’indexation observé.
