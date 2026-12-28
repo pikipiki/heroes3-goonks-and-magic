@@ -840,6 +840,9 @@ jobs:
           - part: '3'
             slice: '9'
             checks: town construction on webkit|battle target selection on webkit|town army transfer on webkit|army upgrades on webkit|troop deployment on webkit
+          - part: '3'
+            slice: '14'
+            checks: localized hosting fallback in both browsers
           - part: classic
             slice: '1'
             cases: en,fr

@@ -1169,6 +1169,26 @@ P07. Le candidat `9d4d85fbc` lit les catalogues français et anglais déjà incl
 
 P09. Le pilote de 20 accepte deux conversions. Le test Sulfide préserve ses quatre cas et rejoint `457e1eea0` après vérification de l’effacement et du format. Les trois refus de la quatrième vague concernent les types des identifiants, ressources ou lectures de C++ qui peuvent rester indéfinies. La dernière vague a un écart après effacement, deux réponses incomplètes et le refus du test de scène dont le résultat peut être un élément nul. Le [tri strict de 296 tests](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52195572786) sélectionne un nouveau pilote de 20. Quatre appels réservés à la fois, aucun lot de 50 avant 15 réussites.
 
+## Relais après les témoins moteur du premier lot mobile et le précontrôle P07
+
+- La PR 221 est verte au précontrôle 52197158437 sur `721c1fdae`. Le témoin 52196146813, artefact 18011050601, atteste l’empreinte `6d103b8e344e74486d76ad1426115f4036742809e12b271515d2e48390f0aa6f` pour l’embuscade et les deux parcours de bannière. Le travail de composition sur P07 est dans `prepare/p04-mobile-leaves-on-p07-20261228`. Après la publication P07, garder les registres de couverture des deux phases et rejouer le précontrôle sur le candidat exact avant sa qualification.
+- P07 à `9d4d85fbc`. Précontrôle 52195862214 vert et seule qualification complète active 52196794526. La publication est conditionnée à la réussite de Safari P05 52196151133 et aux preuves de qualification. Le script de suivi local est `/private/tmp/goonk-p07-publish-and-watch.zsh`.
+- P05, PR 222 et 223 sur la publication des sélecteurs. Le précontrôle 52197372114 a montré l’absence de `sharp` dans le package navigateur de son parcours moteur et une empreinte de radar non attestée. Installation gelée identique au contrôle complet en `24b1cf162`, reprise moteur 52197916693. Témoin radar dans `/private/tmp/goonk-p05-radar-witness-live`. Tenir le lot hors qualification complète jusqu’à un nouveau précontrôle vert.
+- P09. Le code de quatorze conversions antérieures concorde après retrait des types hors imports déclarés. Les contrôles stricts, ESLint et noms des essais passent séparément dans 52197103719 et 52197115550, artefacts authentifiés. La première branche de huit est `prepare/p09-confirmed-first-20261228`. Deux copies de contrôle propres ont été retirées. Le nouveau pilote de vingt a demandé quatre réponses dans chacune de ses deux premières vagues. La première accepte le test de compatibilité ERA 02 dans 52197396642. Le test 01 est tronqué, le 03 échoue aux règles de sûreté des types d’une dépendance JavaScript et le 04 refuse des tuples trop étroits. Les consignes de correction sont préparées.
+- Le checkout initial garde ses 86 changements non enregistrés. Aucun changement de seuil, aucun déploiement du relais et aucun travail OpenCode.
+
+## Relais après Safari des sélecteurs P05
+
+Safari iPhone 52196151133 passe sur le SHA publié `6d6cee325`. L’archive authentifiée 18010489159 confirme les menus au premier appui dans les deux orientations. La PR 220 est fusionnée.
+
+P07 52196794526 a 100 tâches vertes au premier passage. La sélection tactique WebKit a attendu en vain que « Placer » s’active. Son rapport manque aussi au rapprochement final. Le rejeu exact des sources 52198622554 passe. Refaire les deux seules tâches rouges sur le même SHA, puis publier si les preuves concordent. P04 est composé sur le candidat P07 dans `f7089a116`.
+
+P09. La PR 226 est à `942db2c3e`. Les cinq tests ciblés du vrai hook passent après copie de ses dépendances et les suites distantes rejouent. Deux réponses sur les seize du nouveau pilote vérifiées jusqu’ici satisfont les portes. Elles complètent les six autres conversions confirmées dans le deuxième lot de huit. Le passage à huit réservations a une preuve synthétique locale et attend le règlement de la dernière vague à quatre. Les plafonds restent à 50 $ et 5 000 envois.
+
+## Publication Démarrage et hébergement P07
+
+La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196794526) passe sur `9d4d85fbcd2ed5cbb90e554251bea1e39c9a8703`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+
 ## Préparation des anciens tests P09
 
 P09. 8 anciens fichiers passent en TypeScript strict dans la branche de préparation. Le code après retrait des types et les cas exécutés concordent. Les limites de style suivent les nouveaux chemins et le nombre de JavaScript écrit à la main diminue.
@@ -1178,3 +1198,12 @@ Toutes les preuves proviennent de GitHub, avec contrôles stricts et ESLint avan
 La PR 226 vérifie les huit conversions P09 et le contrôle de renommage en même temps dans les suites. Le précontrôle complet de publication gardera les quatre parties de couverture et le rapprochement. Aucun écran ni parcours moteur ne change dans ce lot.
 
 Les suites P09 52198883041 échouent à la copie isolée du hook qui ne contient pas encore ses trois nouvelles dépendances. La fixture copie le contrôle d’effacement, son registre et son lecteur ainsi que l’accès aux dépendances de racine. Elle conserve tous ses cas et utilise le vrai hook.
+
+## État consigné avant la recomposition P07
+
+| Champ | Valeur |
+| --- | --- |
+| Mise à jour | 28 décembre 2026. P05 sur Pages. Safari iPhone en cours sur la publication exacte. |
+| Phase en cours | P06 est clos et la géométrie mobile P04 est vérifiée. P04 et P05 poursuivent leurs lots restants. P07 prépare la qualification. |
+| Lot en cours | Les [sélecteurs et onglets](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/220) sont publiés à `6d6cee325`. Le lot de [décisions mobiles](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/221) attend ses nouveaux témoins. |
+| Prochaine action | Suivre Safari P05. Qualifier [P07](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/224) après son précontrôle vert si le lot mobile est encore bloqué. Rattacher la nouvelle empreinte mobile aux témoins avant de reprendre P04. |

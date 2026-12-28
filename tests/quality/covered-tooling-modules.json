@@ -61,6 +61,7 @@
   "scripts/localize-goonk.mjs",
   "scripts/mod-assets.mjs",
   "scripts/normalize-tum.mjs",
+  "scripts/offline-worker-source.mjs",
   "scripts/pack-game-data.mjs",
   "scripts/pack-goonk-hd-portraits.mjs",
   "scripts/pack-spell-icons.mjs",
