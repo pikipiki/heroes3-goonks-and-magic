@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P09. La vague screened-first-20261228 vérifie les anciens tests en TypeScript strict. Les candidats transmis ont passé l'effacement des types. La preuve distante compare aussi le nombre et le nom des tests et garde la dette de style historique.
+
 P05. Sélecteurs et onglets P05 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189706429) sur `a8a3f9d1`. Pages et Safari doivent confirmer le nouveau commit de publication.
 
 P04. La [géométrie mobile est publiée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52186809184) à `8ebedb8c5`. Les dix tâches Pages sont vertes. [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189457617) est en cours.

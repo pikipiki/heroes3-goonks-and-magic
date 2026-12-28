@@ -1148,3 +1148,7 @@ P07. Les trois modules acceptés restants, le contrôle du démarrage, le marque
 ## Publication Sélecteurs et onglets P05
 
 La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189706429) passe sur `a8a3f9d18f9c1900e8a9535973fced285c46326c`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+
+## Validation isolée P09 screened-first-20261228
+
+Le lot utilise les sources exactes de du dernier lot P05 `6d6cee325`. Seuls les candidats qui passent la comparaison après effacement des types sont envoyés à la validation GitHub. Les tâches vérifient TypeScript strict, ESLint, le transfert des références et la parité des cas exécutés. Enregistrer les refus par contrôle. Seuls les résultats complets peuvent rejoindre la branche P09 de préparation.
