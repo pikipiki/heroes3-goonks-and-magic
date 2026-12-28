@@ -5,6 +5,21 @@ const originalArgv = process.argv
 const originalExitCode = process.exitCode
 const cliPath = fileURLToPath(new URL('./scope-reconcile.mjs', import.meta.url))
 const modulePath = 'scripts/tool.mjs'
+const facadeSource = 'src/browser/facade.mts'
+const facadeOutput = 'generated/web/facade.mjs'
+const facadeInventory = JSON.stringify({
+  [facadeSource]: {
+    role: 'active_source',
+    control: 'facade',
+    owner: 'ui',
+    evidence: 'facade contract',
+  },
+  [facadeOutput]: {
+    role: 'generated_reproducible',
+    owner: 'ui',
+    evidence: facadeSource,
+  },
+})
 const historical =
   'path,extension,area,sha256,bytes,disposition\nscripts/tool.mjs,.mjs,scripts,123,1,active_tool\n'
 const complete = Object.fromEntries(
@@ -19,11 +34,16 @@ async function runCli(args, tracked = [modulePath]) {
   process.exitCode = undefined
   vi.resetModules()
 
-  const git = vi.fn(() => `${tracked.join('\0')}\0`)
+  const files = tracked.concat(facadeSource, facadeOutput)
+  const git = vi.fn(() => `${files.join('\0')}\0`)
   const read = vi.fn((filename) => {
     if (filename.endsWith('/inventory-baseline.csv')) return historical
 
-    if (filename.endsWith('/inventory-current.json')) return '{}'
+    if (filename.endsWith('/inventory-current.json')) return facadeInventory
+
+    if (filename.endsWith(facadeSource) || filename.endsWith(facadeOutput)) {
+      return "export { run } from './run.mjs'"
+    }
 
     if (filename === 'fixture-coverage.json')
       return JSON.stringify({ [modulePath]: complete })
@@ -85,6 +105,10 @@ it('prints a successful classification report when coverage is not requested', a
 
   expect(result.ok).toBe(true)
   expect(result.coverageReportChecked).toBe(false)
+  expect(result.otherProof).toContainEqual({
+    path: facadeSource,
+    control: 'facade',
+  })
   expect(process.exitCode).toBeUndefined()
 })
 

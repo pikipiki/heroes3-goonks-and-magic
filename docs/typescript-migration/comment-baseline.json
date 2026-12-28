@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "6605728774a13db24b905759b63ad4397ebfb043",
+  "sourceCommit": "19956cb87261929763a57fc0d79934d1294828c5",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 4195,
-    "comments": 992,
-    "commentLines": 1196,
-    "fullCommentOnlyLines": 1176,
+    "files": 4197,
+    "comments": 991,
+    "commentLines": 1195,
+    "fullCommentOnlyLines": 1175,
     "mixedLines": 20,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1176
+    "narrativeCandidateLines": 1175
   },
   "areas": {
     "docs": {
@@ -35,22 +35,22 @@
       "narrativeCandidateLines": 612
     },
     "src": {
-      "files": 1671,
+      "files": 1674,
       "comments": 34,
       "fullCommentOnlyLines": 32,
       "narrativeCandidateLines": 32
     },
     "tests": {
-      "files": 1094,
+      "files": 1095,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 10,
-      "comments": 50,
-      "fullCommentOnlyLines": 49,
-      "narrativeCandidateLines": 49
+      "files": 8,
+      "comments": 49,
+      "fullCommentOnlyLines": 48,
+      "narrativeCandidateLines": 48
     },
     "work/browser-tests": {
       "files": 859,
@@ -1251,9 +1251,6 @@
     },
     "web/temporary-startup.mjs": {
       "7a2850a2f58a28d4fbe6b1e15332d32f725bd73410ea0f3ab7c4abe50b5b1ad5": 1
-    },
-    "web/ui/action-dock.mjs": {
-      "8766731ca5b9e2723ee5755cfbcec8f6363d820c74afed2d46f567193c94a662": 1
     },
     "web/ui/material-components.mjs": {
       "87eeae01ddb10274e6e4c6ff2025c2df53855aaa43d6a9bb509dcdc32e916ccd": 1,

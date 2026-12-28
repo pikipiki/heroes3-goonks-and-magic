@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { isBrowserFacade } from './browser-facade.mts'
 import { isBrowserSource, storedModule } from './browser-module-paths.mts'
 import { coveredModules } from './covered-modules.mjs'
 
@@ -59,6 +60,13 @@ function reviewHint(path) {
   return 'review'
 }
 
+function validSourceControl(path, control) {
+  if (isBrowserSource(path))
+    return control === 'emitted' || control === 'facade'
+
+  return control !== 'emitted'
+}
+
 function mergeRegistry(historical, current, trackedSet) {
   const entries = new Map(Object.entries(historical))
   const invalidCurrent = []
@@ -72,7 +80,7 @@ function mergeRegistry(historical, current, trackedSet) {
       (active(entry.role)
         ? !controls.has(entry.control)
         : entry.control !== undefined) ||
-      isBrowserSource(path) !== (entry.control === 'emitted') ||
+      !validSourceControl(path, entry.control) ||
       (entry.role === 'removed'
         ? trackedSet.has(path) || !Object.hasOwn(historical, path)
         : !trackedSet.has(path))
@@ -95,17 +103,24 @@ const otherProofs = (entries, trackedSet) =>
     )
     .map(([path, entry]) => ({ path, control: entry.control }))
 
-const unservedSources = (entries, selectedSet, generatedWeb) =>
-  [...entries]
+function unservedSources(entries, selectedSet, generatedWeb, readModule) {
+  return [...entries]
     .filter(([path, { control }]) => {
+      const usesFacade = control === 'facade' && isBrowserSource(path)
+      if (control !== 'emitted' && !usesFacade) return false
+
       const target = storedModule(path, generatedWeb)
+      if (entries.get(target)?.role !== 'generated_reproducible') return true
+      if (!usesFacade) return !selectedSet.has(target)
+      if (!readModule) return true
+
       return (
-        control === 'emitted' &&
-        (entries.get(target)?.role !== 'generated_reproducible' ||
-          !selectedSet.has(target))
+        !isBrowserFacade(readModule(path), path) ||
+        !isBrowserFacade(readModule(target), target)
       )
     })
     .map(([path]) => path)
+}
 
 function checkMeasurements(report, root, paths) {
   const missingMeasurement = []
@@ -151,6 +166,7 @@ export function reconcileScope({
   selected,
   report,
   root,
+  readModule,
 }) {
   const trackedSet = new Set(
     tracked.filter((path) => trackedExtension.test(path)),
@@ -208,7 +224,7 @@ export function reconcileScope({
     missingSelection: unique(missingSelection),
     selectedForReview: unique(selectedForReview),
     unservedSources: unique(
-      unservedSources(entries, selectedSet, generatedWeb),
+      unservedSources(entries, selectedSet, generatedWeb, readModule),
     ),
     ...measurements,
   }
@@ -263,6 +279,7 @@ if (
     selected: coveredModules,
     report,
     root,
+    readModule: (file) => readFileSync(resolve(root, file), 'utf8'),
   })
   console.log(JSON.stringify(results, null, 2))
   if (!results.ok) process.exitCode = 1
