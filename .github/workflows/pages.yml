@@ -129,8 +129,8 @@ jobs:
         if: matrix.suite == 'quality'
         env:
           GH_TOKEN: ${{ github.token }}
-          COVERAGE_EVIDENCE_RUN: '52196794526'
-          COVERAGE_EVIDENCE_SHA: 9d4d85fbcd2ed5cbb90e554251bea1e39c9a8703
+          COVERAGE_EVIDENCE_RUN: '52277748281'
+          COVERAGE_EVIDENCE_SHA: 9a81b4facc031075f4a4c794552d5e272905a4df
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/exact-quality-coverage"
@@ -142,23 +142,23 @@ jobs:
           import {execFileSync} from 'node:child_process'
           import {coveredModules} from './tests/quality/covered-modules.mjs'
           const changes=new Set(execFileSync('git',['diff','--name-only',process.env.COVERAGE_EVIDENCE_SHA,'HEAD'],{encoding:'utf8'}).trim().split('\n'))
-          assert.equal(coveredModules.length,999)
+          assert.equal(coveredModules.length,1003)
           assert.deepEqual(coveredModules.filter(path=>changes.has(path)),[])
           JS
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$COVERAGE_EVIDENCE_RUN" > "$proof/run.json"
           gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$COVERAGE_EVIDENCE_RUN/jobs?per_page=30" |
             jq '[.[].jobs[] | {databaseId: .id, name, conclusion}]' > "$proof/jobs.json"
-          jq -e --arg revision "$COVERAGE_EVIDENCE_SHA" --slurpfile jobs "$proof/jobs.json" '.head_sha == $revision and .conclusion == "success" and any($jobs[0][]; .databaseId == 161419059911 and .name == "reconcile" and .conclusion == "success")' "$proof/run.json"
-          gh api --allow-escape-sequences "repos/$GITHUB_REPOSITORY/actions/jobs/161419059911/logs" > "$proof/producer.log"
-          grep -Fq "Artifact ID 18011420660" "$proof/producer.log"
-          grep -Fq "SHA256 digest of uploaded artifact zip is bd944a90b1f6357f521c6cb624144817c2280b9ec2b25118b3215c170742bda5" "$proof/producer.log"
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18011420660/zip" > "$proof/coverage.zip"
-          printf '%s  %s\n' bd944a90b1f6357f521c6cb624144817c2280b9ec2b25118b3215c170742bda5 "$proof/coverage.zip" | sha256sum --check
+          jq -e --arg revision "$COVERAGE_EVIDENCE_SHA" --slurpfile jobs "$proof/jobs.json" '.head_sha == $revision and .conclusion == "success" and any($jobs[0][]; .databaseId == 161672576124 and .name == "reconcile" and .conclusion == "success")' "$proof/run.json"
+          gh api --allow-escape-sequences "repos/$GITHUB_REPOSITORY/actions/jobs/161672576124/logs" > "$proof/producer.log"
+          grep -Fq "Artifact ID 18041469859" "$proof/producer.log"
+          grep -Fq "SHA256 digest of uploaded artifact zip is 28877c47dba728ee97acb5909a0c7f17e5ec2ef18f332d52a8f2fffa7903285e" "$proof/producer.log"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18041469859/zip" > "$proof/coverage.zip"
+          printf '%s  %s\n' 28877c47dba728ee97acb5909a0c7f17e5ec2ef18f332d52a8f2fffa7903285e "$proof/coverage.zip" | sha256sum --check
           mkdir -p tests/quality/coverage
           unzip -q "$proof/coverage.zip" -d tests/quality/coverage
           test "$(cat tests/quality/coverage/qualification-sha.txt)" = "$COVERAGE_EVIDENCE_SHA"
-          printf '%s  %s\n' 986f029c19a3ff787c7a2c99b346f02d8aa78382da09d33d111b9eabc2ae0bc0 tests/quality/coverage/coverage-final.json | sha256sum --check
-          printf '%s  %s\n' 2399dccca2c993bcb214c11dcefefa4b2e1156ca0e0111dfdba7caa7db58b0a3 tests/quality/coverage/coverage-summary.json | sha256sum --check
+          printf '%s  %s\n' d3166aefefa0a4961d975cbe3397cd67e3d519af6223f24be54a6726be0c6667 tests/quality/coverage/coverage-final.json | sha256sum --check
+          printf '%s  %s\n' 177c802c721919a6ed8099871662628b1e5429fc4dc0bb9d406b91e722bce104 tests/quality/coverage/coverage-summary.json | sha256sum --check
           node tests/quality/verify-coverage.mjs tests/quality/coverage/coverage-summary.json
           node tests/quality/scope-reconcile.mjs --coverage tests/quality/coverage/coverage-summary.json > tests/quality/coverage/scope-reconciliation.json || { cat tests/quality/coverage/scope-reconciliation.json; exit 1; }
           jq -e '.ok and .coverageReportChecked' tests/quality/coverage/scope-reconciliation.json

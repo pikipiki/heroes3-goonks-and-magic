@@ -8,6 +8,10 @@ Le premier précontrôle a signalé quatre modules sans parcours associé, un id
 
 Le registre des parcours conserve sa mise en forme d’origine. Les données de la fiche sont identiques au contrôle ciblé à dix tests.
 
+## Qualification complète
+
+La [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52277748281) passe sur le code exact `9a81b4facc031075f4a4c794552d5e272905a4df`. La preuve de couverture est épinglée. Pages et Safari doivent confirmer la publication.
+
 ## Groupe proposé
 
 Modules building-prerequisite-key, upgrade-confirmation-disabled, battle-initiative-chip, market-trade-options, kingdom-ranking-player. Les sources Flash, les verdicts de comportement et les reçus sont dans [le rapport authentifié](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52270385279). Les diffs ont été relus. Prochaine action, précontrôle avec ces écrans, qualification complète sur le code exact, publication Pages et vérification Safari. Compteur Codex non exposé ici.
@@ -19,3 +23,5 @@ Cette PR prend la première comme base en attendant sa publication. Le
 précontrôle puis la qualification suivront sur le commit intégré à main.
 
 Les 14 tests ciblés de comportement et de rattachement passent. Le rapprochement du registre des fichiers passe aussi.
+
+Le deuxième groupe est intégré à la base publiée du premier. Les contrôles portent sur ce commit.
