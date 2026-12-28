@@ -6,7 +6,7 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
-P07. Démarrage et hébergement P07 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196794526) sur `9d4d85fb`. Pages et Safari doivent confirmer le nouveau commit de publication.
+P09. 5 anciens fichiers passent en TypeScript strict dans la branche de préparation. Le code après retrait des types et les cas exécutés concordent. Les limites de style suivent les nouveaux chemins et le nombre de JavaScript écrit à la main diminue.
 
 P05. Les sélecteurs et onglets sont vérifiés par [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196151133) sur `6d6cee325`. Le rapport authentifié indique un appui en portrait et un en paysage.
 
@@ -15,12 +15,6 @@ P07. Le [rejeu WebKit isolé](https://github.com/pikipiki/heroes3-goonks-and-mag
 P04. Les [témoins moteur](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196146813) et le [précontrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52197158437) passent pour le lot de décisions mobiles sur P05. [P07 passe son précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52195862214) et occupe la seule [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196794526).
 
 P09. Quatorze conversions antérieures repassent la [première](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52197103719) et la [seconde](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52197115550) vérification sur la base P05. Un nouveau test passe dans la première vague du pilote de vingt.
-
-P09. La copie du test du hook inclut les dépendances du contrôle de renommage. Relancer les suites après la vérification ciblée du hook.
-
-P09. La [PR 226](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/226) rassemble les huit premières conversions revérifiées. Les suites sont relancées sur le groupe assemblé.
-
-P09. 8 anciens fichiers passent en TypeScript strict dans la branche de préparation. Le code après retrait des types et les cas exécutés concordent. Les limites de style suivent les nouveaux chemins et le nombre de JavaScript écrit à la main diminue.
 
 P05. Les sélecteurs et onglets sont [publiés](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52192046579/attempts/2) sur `6d6cee325`. Le [parcours Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196151133) tourne. Les 18 derniers contrôles complets comptent 11 réussites et 7 échecs.
 

@@ -1185,25 +1185,8 @@ P07 52196794526 a 100 tâches vertes au premier passage. La sélection tactique 
 
 P09. La PR 226 est à `942db2c3e`. Les cinq tests ciblés du vrai hook passent après copie de ses dépendances et les suites distantes rejouent. Deux réponses sur les seize du nouveau pilote vérifiées jusqu’ici satisfont les portes. Elles complètent les six autres conversions confirmées dans le deuxième lot de huit. Le passage à huit réservations a une preuve synthétique locale et attend le règlement de la dernière vague à quatre. Les plafonds restent à 50 $ et 5 000 envois.
 
-## Publication Démarrage et hébergement P07
-
-La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196794526) passe sur `9d4d85fbcd2ed5cbb90e554251bea1e39c9a8703`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
-
 ## Préparation des anciens tests P09
 
-P09. 8 anciens fichiers passent en TypeScript strict dans la branche de préparation. Le code après retrait des types et les cas exécutés concordent. Les limites de style suivent les nouveaux chemins et le nombre de JavaScript écrit à la main diminue.
+P09. 5 anciens fichiers passent en TypeScript strict dans la branche de préparation. Le code après retrait des types et les cas exécutés concordent. Les limites de style suivent les nouveaux chemins et le nombre de JavaScript écrit à la main diminue.
 
-Toutes les preuves proviennent de GitHub, avec contrôles stricts et ESLint avant intégration. Fichiers vérifiés dans ce groupe `battle-performance-budget.test.mts` (2 essais), `battle-vertical-geometry.dom.test.mts` (3 essais), `check-browser-signals.test.mts` (9 essais), `dialog-opener.dom.test.mts` (4 essais), `git-quality-native-contract.test.mts` (1 essais), `hero-equipment-markup.test.mts` (1 essais), `mobile-desktop-boundary.dom.test.mts` (1 essais), `native-map-starts.test.mts` (3 essais). Lancer le précontrôle du groupe complet, puis le qualifier avant publication.
-
-La PR 226 vérifie les huit conversions P09 et le contrôle de renommage en même temps dans les suites. Le précontrôle complet de publication gardera les quatre parties de couverture et le rapprochement. Aucun écran ni parcours moteur ne change dans ce lot.
-
-Les suites P09 52198883041 échouent à la copie isolée du hook qui ne contient pas encore ses trois nouvelles dépendances. La fixture copie le contrôle d’effacement, son registre et son lecteur ainsi que l’accès aux dépendances de racine. Elle conserve tous ses cas et utilise le vrai hook.
-
-## État consigné avant la recomposition P07
-
-| Champ | Valeur |
-| --- | --- |
-| Mise à jour | 28 décembre 2026. P05 sur Pages. Safari iPhone en cours sur la publication exacte. |
-| Phase en cours | P06 est clos et la géométrie mobile P04 est vérifiée. P04 et P05 poursuivent leurs lots restants. P07 prépare la qualification. |
-| Lot en cours | Les [sélecteurs et onglets](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/220) sont publiés à `6d6cee325`. Le lot de [décisions mobiles](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/221) attend ses nouveaux témoins. |
-| Prochaine action | Suivre Safari P05. Qualifier [P07](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/224) après son précontrôle vert si le lot mobile est encore bloqué. Rattacher la nouvelle empreinte mobile aux témoins avant de reprendre P04. |
+Toutes les preuves proviennent de GitHub, avec contrôles stricts et ESLint avant intégration. Fichiers vérifiés dans ce groupe `new-building.test.mts` (10 essais), `spell-targeting-retreat.test.mts` (1 essais), `troop-actions-node.test.mts` (1 essais), `visual-changes-extra.test.mts` (2 essais), `army-transfer.test.mts` (7 essais). Lancer le précontrôle du groupe complet, puis le qualifier avant publication.

@@ -1,4 +1,10 @@
 {
+  "tests/quality/army-transfer.test.mts": {
+    "imports": {
+      "../../src/browser/army-transfer.mts": "../../web/army-transfer.mjs"
+    },
+    "original": "tests/quality/army-transfer.test.mjs"
+  },
   "tests/quality/battle-performance-budget.test.mts": {
     "imports": {},
     "original": "tests/quality/battle-performance-budget.test.mjs"
@@ -36,5 +42,27 @@
   "tests/quality/native-map-starts.test.mts": {
     "imports": {},
     "original": "tests/quality/native-map-starts.test.mjs"
+  },
+  "tests/quality/new-building.test.mts": {
+    "imports": {
+      "../../generated/web/new-building.mjs": "../../web/new-building.mjs"
+    },
+    "original": "tests/quality/new-building.test.mjs"
+  },
+  "tests/quality/spell-targeting-retreat.test.mts": {
+    "imports": {
+      "../../src/browser/spell-targeting.mjs": "../../web/spell-targeting.mjs"
+    },
+    "original": "tests/quality/spell-targeting-retreat.test.mjs"
+  },
+  "tests/quality/troop-actions-node.test.mts": {
+    "imports": {
+      "../../generated/web/troop-actions.mjs": "../../web/troop-actions.mjs"
+    },
+    "original": "tests/quality/troop-actions-node.test.mjs"
+  },
+  "tests/quality/visual-changes-extra.test.mts": {
+    "imports": {},
+    "original": "tests/quality/visual-changes-extra.test.mjs"
   }
 }
