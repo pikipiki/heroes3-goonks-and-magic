@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P05. Le précontrôle installe les dépendances du parcours moteur de la guilde, comme la qualification complète. Le témoin d’embuscade est relancé pour la source du radar.
+
 P05. Les PR 222 et 223 passent en précontrôle sur la publication des sélecteurs. Le lot rassemble les onglets du grimoire et de la guilde, et les cinq modules locaux relus.
 
 P05. Les sélecteurs et onglets sont [publiés](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52192046579/attempts/2) sur `6d6cee325`. Le [parcours Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196151133) tourne. Les 18 derniers contrôles complets comptent 11 réussites et 7 échecs.

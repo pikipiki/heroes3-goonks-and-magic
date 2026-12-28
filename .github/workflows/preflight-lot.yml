@@ -72,6 +72,8 @@ jobs:
           npm install --global pnpm@12.3.4 --ignore-scripts
           pnpm install --frozen-lockfile --ignore-scripts
           pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - if: steps.plan.outputs.enabled == 'true' && matrix.check == 'engine'
+        run: pnpm --dir work/browser-tests install --frozen-lockfile --ignore-scripts
       - if: steps.plan.outputs.enabled == 'true' && contains(fromJSON('["storybook","lifecycle","gameplay","visual","engine"]'), matrix.check)
         run: pnpm --dir tests/quality exec playwright install --with-deps chromium webkit
       - if: steps.plan.outputs.enabled == 'true'
