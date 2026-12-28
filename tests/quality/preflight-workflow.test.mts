@@ -55,6 +55,27 @@ it('runs all four coverage parts and checks the declared gameplay and engine jou
   expect(runner).toContain('export PACKAGED_CHECKS=')
 })
 
+it('shares the candidate engine archive and verifies it against the checked-out Git object', () => {
+  const suites = workflowJob(qualification, 'suites')
+
+  expect(suites).toContain('name: qualified-candidate-engine-archive')
+
+  for (const jobName of ['browser-plan', 'packaged', 'engine', 'source127']) {
+    const definition = workflowJob(qualification, jobName)
+
+    expect(definition).toContain('name: qualified-candidate-engine-archive')
+    expect(definition).toContain('goonk-candidate-engine-archive')
+  }
+
+  const staging = read('tests/quality/stage-package.sh')
+
+  expect(staging).toContain('scripts/prepare-web.mjs')
+  expect(staging).toContain('git rev-parse --verify "HEAD:$archive"')
+  expect(staging).toContain('git hash-object "$temporary"')
+  expect(staging).toContain('for attempt in 1 2')
+  expect(staging).toContain('timeout 3m git cat-file blob')
+})
+
 it('reuses the two exact coverage measurements when every proof gate succeeded', () => {
   const repository = 'example/heroes'
   const proofPin = { run: 52159748847, sha: 'a'.repeat(40) }

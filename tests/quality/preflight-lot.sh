@@ -30,14 +30,6 @@ if [[ "$mode" == plan ]]; then
 fi
 test "$mode" = run
 
-engine_archive() {
-  local archive
-  archive="$(sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs)"
-  test -n "$archive"
-  mkdir -p "$(dirname "$archive")"
-  git cat-file blob "HEAD:$archive" > "$archive"
-}
-
 run_coverage() {
   local filename
   local include=()
@@ -84,7 +76,7 @@ run_engine() {
   GOONK_TEST_SITE_ROOT="$(mktemp -d "${system_temp%/}/goonk-preflight-engine.XXXXXXXX")"
   export GOONK_TEST_SITE_ROOT
   trap 'rm -rf -- "$GOONK_TEST_SITE_ROOT"' EXIT
-  engine_archive
+  bash tests/quality/stage-package.sh --fetch-archive
   node scripts/prepare-web.mjs
   GOONK_AUDIT_OUTPUT="$GOONK_TEST_SITE_ROOT" pnpm run build:web
   ISOLATION_HEADERS=1 bash tests/quality/packaged-checks.sh 1 2 3 classic "${parts[@]}"
@@ -92,7 +84,7 @@ run_engine() {
 
 case "$check" in
   suites)
-    engine_archive
+    bash tests/quality/stage-package.sh --fetch-archive
     bash tests/quality/qualification-suites.sh
     pnpm --dir tests/quality exec vitest run --maxWorkers=2 player-journeys.test.mjs qualification-workflow.test.mjs preflight-workflow.test.mts visual-matrix-plan-contract.test.mjs
     ;;

@@ -1,47 +1,12 @@
-// Browser rotation/toolbar events often describe the same final geometry.
-// Ignore duplicates so a fresh touch isn't cancelled by a late resize event.
-export function coalesceViewportResize(read,apply,{schedule=fn=>requestAnimationFrame(fn)}={}){
- let pending=false,last='';
- return()=>{if(pending)return;pending=true;schedule(()=>{pending=false;const size=read(),key=JSON.stringify(size);if(key===last)return;last=key;apply(size);});};
-}
-// Keep dragging in logical map pixels while avoiding a native command per
-// touch sample. Keep subpixel remainders: zoomed, slow drags may move less
-// than one native pixel per frame. A rotation cancels old-viewport samples.
-export function createMapPan(send,{schedule=fn=>requestAnimationFrame(fn)}={}){
- let x=0,y=0,pending=false,generation=0;
- return{
-  add(dx,dy){x+=dx;y+=dy;if(pending)return;pending=true;const token=generation;schedule(()=>{if(token!==generation)return;pending=false;const delta={x:Math.round(x)||0,y:Math.round(y)||0};x-=delta.x;y-=delta.y;if(delta.x||delta.y)send(delta);});},
-  cancel(){generation++;pending=false;x=0;y=0;}
- };
-}
+export { coalesceViewportResize, createMapPan } from './mobile-motion.mjs';
 
-export function isLandscapeOrientation(win=typeof window!=='undefined'?window:null,lw=0,lh=0){
- // Physical orientation settles before Safari's layout/media queries after wake.
- if(typeof win?.orientation==='number')return Math.abs(win.orientation)===90;
- const physicalScreen=!win?.navigator||win.navigator.userAgentData?.mobile||/Android|iPhone|iPad|iPod/.test(win.navigator.userAgent||'');
- if(physicalScreen&&win?.screen?.orientation?.type)return win.screen.orientation.type.startsWith('landscape');
- if(win?.matchMedia?.('(orientation: landscape)')?.matches)return true;
- if(win?.matchMedia?.('(orientation: portrait)')?.matches)return false;
- if(lw>0&&lh>0)return lw>lh;
- const winW=win?.innerWidth||0;
- const winH=win?.innerHeight||0;
- if(winW>0&&winH>0)return winW>winH;
- if(win?.screen?.orientation?.type)return win.screen.orientation.type.startsWith('landscape');
- return false;
-}
+import { isLandscapeOrientation } from './mobile-orientation.mjs';
+import { editingViewport, isStaleCssViewport } from './mobile-viewport-conditions.mjs';
+import { fitViewportOrientation } from './mobile-viewport-sizing.mjs';
+import { viewportNotchSide } from './mobile-notch-side.mjs';
+export { editingViewport, isLandscapeOrientation };
 
 const writeData=(node,name,value)=>{if(node.dataset[name]!==value)node.dataset[name]=value;};
-
-export function editingViewport(browser){
- const active=browser.document?.activeElement;
- return active?.tagName==='TEXTAREA'||(active?.tagName==='INPUT'&&/^(text|search|email|url|tel|password|number)$/.test(active.type||'text'));
-}
-
-function isStaleCssViewport(dynamic,dynamicChanged,isLandscape,layout,visible){
- return !dynamicChanged&&dynamic?.width>0&&dynamic.height>0&&
-  (dynamic.width>dynamic.height)!==isLandscape&&
-  (layout.width>layout.height)===isLandscape&&(visible.width>visible.height)===isLandscape;
-}
 
 // iOS Home Screen rotation can leave a scrolled layout viewport while painting
 // fixed controls at their old visual position. Anchor the app in document space
@@ -71,19 +36,18 @@ export function anchorMobileViewport(root,win=window){
   const lh=layoutHeight||height;
   const editing=editingViewport(win);
   let isLandscape=isLandscapeOrientation(win,lw,lh);
-  const isPortrait=!isLandscape;
-  let finalWidth=width,finalHeight=height;
   // A correctly oriented visual viewport is the visible area (Safari toolbars
   // can make it shorter than innerHeight). Only repair inverted stale sizes.
-  if((isLandscape&&width<=height)||(isPortrait&&width>=height)){
-   const candidates=[[lw,lh],[win.innerWidth,win.innerHeight]];
-   const aligned=candidates.find(([w,h])=>w>0&&h>0&&(isLandscape?w>=h:h>=w));
-   [finalWidth,finalHeight]=aligned??[height,width];
-  }
   // Safari can retain a height from before rotation even when both sizes have
   // the same orientation. Bound it by an independently aligned layout size.
-  if(!zoomed)for(const [w,h] of [[win.innerWidth,win.innerHeight]])
-   if(w>0&&h>0&&Math.abs(w-finalWidth)<2&&(isLandscape?w>=h:h>=w))finalHeight=Math.min(finalHeight,h);
+  const fittedViewport=fitViewportOrientation({
+   layout:{width:lw,height:lh},
+   inner:{width:win.innerWidth,height:win.innerHeight},
+   visible:{width,height},
+   isLandscape,
+   zoomed,
+  });
+  let finalWidth=fittedViewport.width,finalHeight=fittedViewport.height;
   // Chrome iOS may keep orientation, clientWidth and even innerWidth from
   // portrait while CSS viewport units already describe the painted landscape.
   // Also treat its post-rotation scale below 1 as browser auto-scaling, not pinch.
@@ -122,8 +86,8 @@ export function anchorMobileViewport(root,win=window){
   lastLayoutWidth=layoutWidth;rotationPending=false;
   if(root.dataset){
    writeData(root,'orientation',isLandscape?'landscape':'portrait');
-   const angle=typeof win.orientation==='number'?win.orientation:(win.screen?.orientation?.angle??0);
-   writeData(root,'notchSide',!isLandscape?'top':(angle===-90||angle===270||win.screen?.orientation?.type==='landscape-secondary')?'right':'left');
+   const notchSide=viewportNotchSide(isLandscape,win.orientation,win.screen?.orientation);
+   writeData(root,'notchSide',notchSide);
   }
   // pageTop/pageLeft may lag scrollTo(0,0) after an iOS wake. Gameplay has no
   // keyboard panning; anchor its document-space box to the actual scroll origin.

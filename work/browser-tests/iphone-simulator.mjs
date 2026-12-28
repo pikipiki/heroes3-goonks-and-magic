@@ -128,19 +128,27 @@ async function adventureButtonWhenReady() {
   return shown(buttonNamed('New adventure'))
 }
 
-async function openLobby() {
+async function openLobby(initialButton) {
   let presses = 0
   let nextTap = 0
+  let initialTarget = initialButton
 
   await until('Start adventure', async () => {
-    const start = await shown(buttonNamed('Start adventure'))
-    if (start) {
-      console.log(new Date().toISOString(), 'Start adventure visible', presses)
-      return true
+    if (!initialTarget) {
+      const start = await shown(buttonNamed('Start adventure'))
+      if (start) {
+        console.log(
+          new Date().toISOString(),
+          'Start adventure visible',
+          presses,
+        )
+        return true
+      }
+      if (presses >= lobbyTapLimit || Date.now() < nextTap) return false
     }
-    if (presses >= lobbyTapLimit || Date.now() < nextTap) return false
 
-    const target = await adventureButtonWhenReady()
+    const target = initialTarget ?? (await adventureButtonWhenReady())
+    initialTarget = null
     if (!target) return false
 
     presses += 1
@@ -221,9 +229,13 @@ async function checkOrientation(orientation) {
 try {
   await session('POST', '/url', { url: game })
   const opened = Date.now()
-  await until('New adventure', adventureButtonWhenReady, downloadPatience)
+  const adventure = await until(
+    'New adventure',
+    adventureButtonWhenReady,
+    downloadPatience,
+  )
   console.log('ready after', Math.round((Date.now() - opened) / 1000), 's')
-  await openLobby()
+  await openLobby(adventure)
   await picture('lobby')
   await tap('Start adventure')
   await button('End turn')
