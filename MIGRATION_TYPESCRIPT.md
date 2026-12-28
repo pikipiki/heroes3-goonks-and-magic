@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P04. Les [trois témoins moteur](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196146813) passent sur la source mobile qui conserve la garde unique du sélecteur. Rejouer le précontrôle complet de la PR 221.
+
 P04. Le rapprochement trouve une branche créée en séparant le contrôle de changement de cible. Le gestionnaire reprend la condition d’origine avant d’appeler le parseur typé.
 
 P04. Les tests mobiles nettoient les minuteurs réels de leur navigateur simulé dans la fixture commune. Les 33 tests ciblés passent.
