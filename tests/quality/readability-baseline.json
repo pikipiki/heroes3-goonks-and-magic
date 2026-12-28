@@ -1204,7 +1204,7 @@
   "src/scripts/wasm-constant.mts goonk/namedConditions": 2,
   "src/scripts/wasm-constant.mts goonk/typesInOwnFile": 1,
   "src/ui/game/recruitment-battle.jsx goonk/namedConditions": 3,
-  "src/ui/game/recruitment-battle.jsx goonk/namedSteps": 2,
+  "src/ui/game/recruitment-battle.jsx goonk/namedSteps": 1,
   "src/ui/game/services.jsx goonk/namedConditions": 7,
   "src/ui/game/services.jsx goonk/outerFunctions": 1,
   "src/ui/game/services.jsx goonk/simpleReturns": 1,

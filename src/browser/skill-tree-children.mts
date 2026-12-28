@@ -6,12 +6,12 @@ export function skillTreeChildren<
 >(
   nodes: readonly Skill[],
   parent: string | number | null,
-  ids: ReadonlySet<string | number>,
+  knownIds: ReadonlySet<string | number>,
   ancestors: ReadonlySet<string | number>,
 ): Skill[] {
   const candidateNodes = nodes.filter((node) => {
     if (parent === null) {
-      return !node.parentId || !ids.has(node.parentId)
+      return !node.parentId || !knownIds.has(node.parentId)
     }
 
     return node.parentId === parent

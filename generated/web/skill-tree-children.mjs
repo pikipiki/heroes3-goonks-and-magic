@@ -1,7 +1,7 @@
-export function skillTreeChildren(nodes, parent, ids, ancestors) {
+export function skillTreeChildren(nodes, parent, knownIds, ancestors) {
   const candidateNodes = nodes.filter((node) => {
     if (parent === null) {
-      return !node.parentId || !ids.has(node.parentId)
+      return !node.parentId || !knownIds.has(node.parentId)
     }
     return node.parentId === parent
   })
