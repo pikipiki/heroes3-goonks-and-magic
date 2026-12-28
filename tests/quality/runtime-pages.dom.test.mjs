@@ -155,11 +155,13 @@ async function runHostingScenario(setup, markup = hostingMarkup) {
   vi.doMock('../../web/ui/material-components.mjs', () => ({
     createUIElement: (tag) => document.createElement(tag),
   }))
+
   try {
     setup()
     await import('../../web/hosting-bootstrap.mjs')
   } finally {
     vi.doUnmock('../../web/ui/material-components.mjs')
+
     for (const message of messages) {
       message.remove()
     }

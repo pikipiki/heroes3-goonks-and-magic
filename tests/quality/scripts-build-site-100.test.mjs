@@ -163,6 +163,7 @@ it('covers build-site guards, bundled base game, packs, and audit output paths',
 
   createSiteFixture(tmp, true, false)
   nodeFs.rmSync(path.join(tmp, 'web/hosting-bootstrap.mjs'))
+
   const generatedBootstrap = [
     "import { location } from './hosted-game-location.mjs'",
     "import { retry } from './hosting-retry-state.mjs'",
@@ -197,6 +198,7 @@ it('covers build-site guards, bundled base game, packs, and audit output paths',
   })
 
   expect(nodeFs.existsSync(path.join(auditOut, '.nojekyll'))).toBe(true)
+
   const installedBootstrap = path.join(auditOut, 'hosting-bootstrap.mjs')
   const offlineShell = nodeFs.readFileSync(
     path.join(auditOut, 'coi-serviceworker.js'),

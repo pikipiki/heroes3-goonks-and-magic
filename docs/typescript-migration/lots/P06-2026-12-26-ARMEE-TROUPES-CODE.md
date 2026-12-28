@@ -1156,3 +1156,7 @@ Intégrer dans la branche de préparation le choix de l’écran de démarrage, 
 La liste d’outils couverts conserve son ordre historique et reçoit seulement le nouveau module. Lancer l’essai moteur ciblé avant la recomposition sur la publication précédente.
 
 L’[essai moteur ciblé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52191542909) valide le jeu sans réseau et la reprise WebKit sur la préparation P07. Cette composition reprend sur la publication P05 et doit passer son précontrôle complet.
+
+## Inscrire le nouveau parcours localisé dans chaque contrôle
+
+Les suites du précontrôle relèvent deux lignes vides manquantes dans chacun des deux tests du démarrage. La mesure du premier fragment signale le 27e parcours empaqueté, repli localisé, déjà joué par Pages et absent de la matrice de qualification. Lui attribuer une tâche distincte et vérifier que les deux contrôles exécutent les 27 parcours une fois chacun. Les seize tests concernés passent. Rejouer les suites et le fragment 1 séparément avant le précontrôle exact.

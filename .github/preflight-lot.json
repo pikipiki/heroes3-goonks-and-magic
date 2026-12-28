@@ -29,6 +29,7 @@
   ],
   "engine": [
     "real game without a network",
-    "persistent installation and session recovery on webkit"
+    "persistent installation and session recovery on webkit",
+    "localized hosting fallback in both browsers"
   ]
 }

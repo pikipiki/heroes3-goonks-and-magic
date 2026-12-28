@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P07. Le démarrage de repli localisé rejoint la matrice de qualification. Les 27 parcours empaquetés sont présents une seule fois dans chaque contrôle. Seize tests ciblés passent.
+
 P07. Le démarrage et le cache hors ligne reprennent sur les sélecteurs P05 poussés pour Pages. Les parcours du moteur, dont le jeu sans réseau et la reprise WebKit, réussissent sur la branche de préparation. Le précontrôle complet vérifie la composition exacte.
 
 P05. Sélecteurs et onglets P05 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189706429) sur `a8a3f9d1`. Pages et Safari doivent confirmer le nouveau commit de publication.
