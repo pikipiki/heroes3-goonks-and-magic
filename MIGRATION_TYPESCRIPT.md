@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P04. Les [trois parcours natifs](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52201774255) passent pour le deuxième groupe composé sur le premier. Le témoin confirme les sauvegardes 964 et le Champion de la bannière.
+
 P04. Les cinq décisions mobiles suivantes sont composées sur le premier lot. Les trois parcours natifs sont relancés sur la source commune avant de confirmer l’empreinte.
 
 P04. Les décisions mobiles suivent la publication P07 à `13fa7dc5f`. Les preuves des trois parcours natifs restent liées à la même source mobile.

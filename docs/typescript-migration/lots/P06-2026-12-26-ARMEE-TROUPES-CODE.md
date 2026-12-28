@@ -1200,3 +1200,5 @@ La validation de quantité de recrutement, la vue et le déplacement de caméra 
 Les [trois témoins natifs](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52193383342) valident l’empreinte du deuxième lot. Ils retrouvent les 500 pièces de l’embuscade, le ramassage tactile, les sauvetages et rechargements de version 964 et le combat du gardien. Le registre conserve toutes les empreintes antérieures. Recomposer après la publication du premier lot de décisions mobiles et passer les suites sur le nouveau parent.
 
 Le deuxième lot P04 compose la PR 225 sur `794e7358d`, avec la garde du sélecteur et le nettoyage du minuteur du premier lot. Les anciennes preuves d’exécution et empreintes sont conservées. Rejouer les trois témoins sur la source commune et attendre la qualification du premier lot avant de publier le second.
+
+Le témoin combiné 52201774255, artefact 18011969805, atteste `web/mobile.mjs` `9de04ba791e63b36dcd04b744c3d4840cf154bf347925f8f8d7a15728ed546f2`. Embuscade inchangée et deux bannières ramassées avec et sans combat du Champion après rechargement 964. Rejouer les suites ciblées, puis précontrôler le lot exact sur sa base publiée.
