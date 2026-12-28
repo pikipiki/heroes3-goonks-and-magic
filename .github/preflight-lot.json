@@ -11,13 +11,20 @@
       "src/components/creature/CreatureRankViewTabs/CreatureRankViewTabs.tsx",
       "src/components/navigation/VerticalTabs/VerticalTabs.tsx",
       "src/containers/guild/ThievesGuildContainer/ThievesGuildContainer.tsx",
-      "src/containers/spells/SpellbookContainer/SpellbookContainer.tsx"
+      "src/containers/spells/SpellbookContainer/SpellbookContainer.tsx",
+      "generated/web/building-project-controls.mjs",
+      "generated/web/hero-hire-preview.mjs",
+      "generated/web/kingdom-radar-labels.mjs",
+      "generated/web/kingdom-ranking-selection.mjs",
+      "generated/web/scenario-card-caption.mjs"
     ],
     "tests": [
       "src/components/creature/CreatureRankViewTabs/CreatureRankViewTabs.test.tsx",
       "src/components/navigation/VerticalTabs/VerticalTabs.test.tsx",
       "src/pages/ThievesGuildPage/ThievesGuildPage.test.tsx",
-      "src/pages/SpellbookPage/SpellbookPage.test.tsx"
+      "src/pages/SpellbookPage/SpellbookPage.test.tsx",
+      "tests/quality/ui-leaf-decisions.test.mts",
+      "src/i18n/messages.test.ts"
     ]
   },
   "visual": [
@@ -27,12 +34,16 @@
         "spellbook-adventure",
         "thieves-rankings",
         "thieves-radar",
-        "creature"
+        "creature",
+        "setup",
+        "tavern",
+        "online-scenario"
       ]
     }
   ],
   "engine": [
     "hero spellbook on webkit",
-    "weekly recruits, forge and thieves guild in both browsers"
+    "weekly recruits, forge and thieves guild in both browsers",
+    "paid recruits, tavern, market and loan"
   ]
 }
