@@ -3,7 +3,7 @@ import { createElement } from 'react'
 import { expect, it } from 'vitest'
 
 import { targetPickerNodes } from '../../generated/web/battle-target-picker.mjs'
-import { renderPreparedNodes } from '../../web/ui/render.mjs'
+import { renderPreparedNodes } from '../../generated/web/ui/render.mjs'
 import { disposeMaterialRoot } from '../../web/ui/mui-runtime.mjs'
 
 it('keeps an unnamed illegal spell target disabled and explains why in French', () => {

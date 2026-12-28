@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "42dd311c06f16d921a9dadbe0e063ca33fb593e2",
+  "sourceCommit": "89b80b67b93ffbff81e7cf3f85a205b970abf955",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
@@ -8,12 +8,12 @@
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
     "files": 4197,
-    "comments": 989,
-    "commentLines": 1193,
-    "fullCommentOnlyLines": 1173,
+    "comments": 984,
+    "commentLines": 1188,
+    "fullCommentOnlyLines": 1168,
     "mixedLines": 20,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1173
+    "narrativeCandidateLines": 1168
   },
   "areas": {
     "docs": {
@@ -35,7 +35,7 @@
       "narrativeCandidateLines": 612
     },
     "src": {
-      "files": 1675,
+      "files": 1676,
       "comments": 34,
       "fullCommentOnlyLines": 32,
       "narrativeCandidateLines": 32
@@ -47,10 +47,10 @@
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 7,
-      "comments": 47,
-      "fullCommentOnlyLines": 46,
-      "narrativeCandidateLines": 46
+      "files": 6,
+      "comments": 42,
+      "fullCommentOnlyLines": 41,
+      "narrativeCandidateLines": 41
     },
     "work/browser-tests": {
       "files": 859,
@@ -1251,13 +1251,6 @@
     },
     "web/temporary-startup.mjs": {
       "7a2850a2f58a28d4fbe6b1e15332d32f725bd73410ea0f3ab7c4abe50b5b1ad5": 1
-    },
-    "web/ui/render.mjs": {
-      "f0d4542905c4f1a81d6499bf01104b808d9a33cce430339f20804cf32ed9aefe": 1,
-      "44cbe81e20c6f972ca0132d9104ea2c0ddd2639b7958fe6205fd62f3300b8f8d": 1,
-      "793a39d8de5cceb84c53feaea531b3adc2d0dcb69b56d654a79af1f6c863fb3c": 1,
-      "b249da737c53b921f977a47a059693aff29541d706d3fec854ed99b3bf186fd8": 1,
-      "e3e63ba5fcc7c4b699c2bf654f8ba8a7bc77c8fe67b5dd186c4ee409136da825": 1
     },
     "work/browser-tests/adibou-dwelling-native-e2e.mjs": {
       "fd9023c991662a9a369f97ec4de53d3d9d60a1b82e6faea5528766c60608ac41": 1

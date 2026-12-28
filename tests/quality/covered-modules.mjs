@@ -272,7 +272,7 @@ export const coveredModules = [
   'generated/web/ui/purchase-context.mjs',
   'generated/web/ui/radar-chart.mjs',
   'generated/web/ui/rail-chrome.mjs',
-  'web/ui/render.mjs',
+  'generated/web/ui/render.mjs',
   'web/ui/screen.mjs',
   'generated/web/ui/scroll-anchor.mjs',
   'generated/web/ui/split-button.mjs',

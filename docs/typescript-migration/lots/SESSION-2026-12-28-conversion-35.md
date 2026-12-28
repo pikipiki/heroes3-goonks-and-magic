@@ -49,7 +49,10 @@ des sorties du compilateur TypeScript et refuse un doublon dans `web`.
 - L’artefact authentifié recense 1 017 fichiers mesurés à 100 % aux quatre
   mesures. Les comparaisons sont vertes, dont les médias de campagne.
 - Ce commit épingle l’artefact de couverture de la qualification pour Pages.
-  La publication et l’essai Safari restent à vérifier.
+  Le [workflow Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52358120600)
+  a publié et vérifié `19956cb8`. Les sept catalogues publics correspondent
+  chacun octet pour octet à la sortie suivie. L’[essai Safari automatique](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52361778284)
+  reste en cours.
 
 ## Suite
 

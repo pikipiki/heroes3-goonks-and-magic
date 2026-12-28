@@ -242,3 +242,16 @@ it('detects UI library, MUI-only, native action and !important violations', () =
     'src/ui/theme.mjs',
   ])
 })
+
+it('recognizes the shared runtime import of the typed native renderer', () => {
+  const runtime = "import { renderMaterialNodes } from './mui-runtime.mjs'"
+  const source = `${runtime}\ndocument.createElement('button')`
+  const nativeRenderer = 'src/browser/ui/render.mts'
+  const unrelated = 'src/browser/unrelated.mts'
+
+  expect(violations([nativeRenderer], () => source)).toEqual([])
+  expect(violations([unrelated], () => source)).toEqual([unrelated])
+  expect(
+    violations([nativeRenderer], () => "document.createElement('button')"),
+  ).toEqual([nativeRenderer])
+})

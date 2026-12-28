@@ -1,3 +1,4 @@
+import '@testing-library/jest-dom/vitest'
 import Button from '@mui/material/Button'
 import typescript from 'typescript'
 import { expect, it } from 'vitest'
@@ -62,4 +63,12 @@ it('keeps the original and extended native entry points compatible', () => {
   }
 
   expect(material.renderPreparedNodes).toBe(renderPreparedNodes)
+})
+
+it('exposes a disabled tonal action with its accessible label', () => {
+  const button = material.createTonalButtonSource('Inspect', true)
+
+  expect(button).toBeDisabled()
+  expect(button).toHaveAccessibleName('Inspect')
+  expect(button).toHaveAttribute('data-ui-variant', 'tonal')
 })

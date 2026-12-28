@@ -1,17 +1,19 @@
 # Lot 2 — migration de la bibliothèque UI
 
 Codex, 28 décembre 2026. Préparation sur `migration/p05-ui-261228`, base
-`19956cb87261929763a57fc0d79934d1294828c5`. Checkpoint préventif, compteur de contexte non exposé. 25 fichiers restent
+`19956cb87261929763a57fc0d79934d1294828c5`. Checkpoint préventif, compteur de contexte non exposé. 24 fichiers restent
 sur 35 dans la branche empilée et 28 dans la publication du lot 1.
-Un nouvel appel DeepSeek, 0,002216568 USD au tarif plafond, réglé.
+Deux appels DeepSeek réglés, 0,005612736 USD au tarif plafond.
+La requête suivante est réservée au plus à 0,325 USD.
 
 ## Lot 1
 
 Le [relais précédent](SESSION-2026-12-28-conversion-35.md) consigne la
 [qualification exacte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52350997457).
 Le [workflow Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52358120600)
-vérifie le commit poussé sur `main`. L’essai Safari automatique reste à
-suivre avant clôture. Corriger ou annuler une éventuelle régression de
+a publié et vérifié les fichiers servis sur `main`. Les sept catalogues
+servent les mêmes octets. L’[essai Safari automatique](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52361778284)
+reste à suivre avant clôture. Corriger ou annuler une éventuelle régression de
 publication dès sa détection.
 
 ## Dock et façade
@@ -49,11 +51,27 @@ publication dès sa détection.
   l’analyseur de façades. Qualification commune du lot 2
   et publication à venir.
 
+## Rendu natif
+
+- [DeepSeek](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52361470258)
+  a écrit le fichier entier. Codex a retiré un garde de classe qui aurait
+  changé le traitement des docks SVG ou d’un autre document et a précisé
+  les types des instantanés.
+- Les deux caches restent initialisés à la première utilisation avec des
+  variables à liaison `var`. Un appel à travers un cycle de modules peut
+  précéder l’évaluation du module. Les ports préservent les nœuds natifs
+  et la remise en place des commandes déplacées.
+- 158 tests ciblés passent. Le module émis atteint 100 % aux quatre mesures.
+  Un cas de contrat vérifie le nom accessible et l’état du bouton tonal.
+  Le hook reconnaît l’import du runtime partagé dans ce seul adaptateur
+  déjà existant. Ses 9 tests passent et le contrôle est à 100 %.
+- Rendu visuel et qualification complète à grouper avec le reste du lot.
+
 ## Suite
 
-Confirmer Pages et Safari pour le lot 1. Préparer
-`render.mjs` et `screen.mjs`, puis `src/ui`, par fichier. DeepSeek écrit
+Confirmer Pages et Safari pour le lot 1. Relire le candidat
+`screen.mjs`, puis traiter `src/ui`, par fichier. DeepSeek écrit
 avec les usages et les types dans le plafond de 5 USD. Codex garde
-`services.jsx` et `runtime.mjs` et relit chaque diff. Restent 20 des 23
+`services.jsx` et `runtime.mjs` et relit chaque diff. Restent 19 des 23
 fichiers UI, puis les lots mobile et démarrage. Supprimer `src/ui` après
 migration de ses consommateurs.

@@ -38,8 +38,10 @@ sur la branche de travail. La [PR 236](https://github.com/pikipiki/heroes3-goonk
 a passé le [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52349643379)
 sur `ccf62560`. La [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52350997457)
 est verte sur ce même commit après deux relances ciblées. Le [workflow Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52358120600)
-vérifie `19956cb8`. Safari suit automatiquement. Trois ports du lot 2 sont
-préparés en parallèle sur des branches distinctes, ce qui laisse 25 fichiers
+a validé `19956cb8`. Les sept catalogues servis sont identiques aux sorties
+validées. L’[essai Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52361778284)
+tourne. Quatre ports du lot 2 sont préparés sur des branches distinctes,
+ce qui laisse 24 fichiers
 sur 35 sur cette branche et 28 sur le commit poussé à `main`.
 
 ## Suivi commun à Codex, Claude et Antigravity
