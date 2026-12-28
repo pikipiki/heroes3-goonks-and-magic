@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url'
+import { TEMPORARY_STARTUP_OUTPUT } from '../../src/scripts/temporary-startup-catalogue.mts'
 import { storedModule } from './browser-module-paths.mts'
 import { browserSources } from './browser-modules.mjs'
 import { reportCounts } from './browser-signals.mjs'
@@ -13,6 +14,7 @@ const GENERATED_CATALOGS = [
   'generated/web/goonk-hd-portraits-data.mjs',
   'generated/web/goonk-hero-portraits-data.mjs',
   'generated/web/spell-icons-data.mjs',
+  TEMPORARY_STARTUP_OUTPUT,
   'generated/web/town/building-art.mjs',
 ]
 const JAVASCRIPT = /\.[cm]?jsx?$/u

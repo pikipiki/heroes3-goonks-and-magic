@@ -33,3 +33,8 @@ La branche de composition `migration/p07-complet-261228` assemble la
 [PR 249](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/249)
 avec le candidat mobile `ae9beec1`, qui contient le dernier précontrôle
 UI. Le précontrôle du démarrage attend la publication du lot mobile.
+
+Le lint a repéré le nouveau catalogue dans le compte des modules manuels.
+Le registre des catalogues emploie la constante de sortie du générateur.
+Les types et contrôles DOM passent sur le candidat assemblé. Les 26 tests du
+générateur, des chemins et du registre passent après ce rattachement.

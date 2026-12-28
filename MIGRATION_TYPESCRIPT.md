@@ -76,7 +76,8 @@ et le cycle de mise en page. Le port complet de `mobile.mjs` reste différé.
 
 Le lot 4 déplace le chargeur moteur vers TypeScript et génère le catalogue
 de démarrage temporaire depuis ses 1 417 lectures initiales et 17 lectures
-de jeu. Ces données ont été comparées à l’original. Il reste 2 fichiers
+de jeu. Le compilateur vérifie la sortie et le linter exige son chemin
+sous `generated/`. Les tableaux émis sont identiques à l’original. Il reste 2 fichiers
 sur 35 dans le checkout du lot 4, `mobile.mjs` différé et le worker proposé
 pour l’exception de distribution. La publication doit suivre les lots UI
 et mobile, après le contrôle complet du code exact.

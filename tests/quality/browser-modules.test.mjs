@@ -108,15 +108,18 @@ it('writes a module once and then accepts it', async () => {
 
 it('writes and checks a temporary startup catalogue in generated web', async () => {
   const catalogues = join(root, 'src/scripts/catalogues')
+  const relativePath = 'generated/web/temporary-startup.mjs'
+
   mkdirSync(catalogues, { recursive: true })
   writeFileSync(
     join(catalogues, 'temporary-startup-reads.json'),
     JSON.stringify({ startupReads: [['startup.dat', 4]], gameplayReads: [] }),
   )
-  const relativePath = 'generated/web/temporary-startup.mjs'
 
   const outdated = await syncBrowserModules(root, { check: true })
+
   await syncBrowserModules(root, { check: false })
+
   const current = await syncBrowserModules(root, { check: true })
 
   expect(outdated).toContain(relativePath)
