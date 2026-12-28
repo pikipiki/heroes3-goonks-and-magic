@@ -9,13 +9,15 @@
       "generated/web/hosting-retry-state.mjs",
       "generated/web/hosting-startup-gate.mjs",
       "generated/web/offline-html-release.mjs",
-      "generated/web/offline-image-mime.mjs"
+      "generated/web/offline-image-mime.mjs",
+      "generated/web/hosting-bootstrap.mjs"
     ],
     "tests": [
       "tests/quality/hosted-game-location.test.mts",
       "tests/quality/hosting-retry-state.test.mts",
       "tests/quality/hosting-startup-gate.test.mts",
-      "tests/quality/offline-release-helpers.test.mts"
+      "tests/quality/offline-release-helpers.test.mts",
+      "tests/quality/runtime-pages.dom.test.mjs"
     ]
   },
   "visual": [

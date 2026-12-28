@@ -13,6 +13,7 @@
   "generated/web/hosted-castle-cards.mjs",
   "generated/web/hosted-game-location.mjs",
   "generated/web/hosted-saved-actions.mjs",
+  "generated/web/hosting-bootstrap.mjs",
   "generated/web/hosting-retry-state.mjs",
   "generated/web/hosting-startup-gate.mjs",
   "generated/web/mobile-motion.mjs",

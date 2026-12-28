@@ -1160,3 +1160,7 @@ L’[essai moteur ciblé](https://github.com/pikipiki/heroes3-goonks-and-magic/a
 ## Inscrire le nouveau parcours localisé dans chaque contrôle
 
 Les suites du précontrôle relèvent deux lignes vides manquantes dans chacun des deux tests du démarrage. La mesure du premier fragment signale le 27e parcours empaqueté, repli localisé, déjà joué par Pages et absent de la matrice de qualification. Lui attribuer une tâche distincte et vérifier que les deux contrôles exécutent les 27 parcours une fois chacun. Les seize tests concernés passent. Rejouer les suites et le fragment 1 séparément avant le précontrôle exact.
+
+## Catalogues du démarrage P07
+
+Les suites rejouées signalent les textes français hérités qui subsistaient dans le module de démarrage et deux séparations de test. Lire les catalogues déjà inclus dans la page. La navigation isolée reste indépendante de React. Le repli français couvre le stockage bloqué, le catalogue absent et le message invalide. Les six tests du module mesurent 100 % aux quatre mesures. Rejouer les suites et la voie moteur, puis le précontrôle exact avant toute qualification.

@@ -15,11 +15,13 @@ const RELEASE = { id: 'release-17', files: {}, htmlVersions: {} }
 
 it('bundles typed dependencies into the classic worker and applies release metadata', () => {
   const bundle: unknown = bundleOfflineWorker(WORKER_SOURCE)
+
   if (typeof bundle !== 'string') {
     throw Error('The offline worker bundle must be text')
   }
 
   const stamped: unknown = stampOfflineWorker(bundle, RELEASE)
+
   if (typeof stamped !== 'string') {
     throw Error('The stamped offline worker must be text')
   }

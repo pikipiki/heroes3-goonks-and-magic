@@ -10,17 +10,60 @@ const RETRY_BUTTON = 'hosting-retry'
 const WORKER_URL = './coi-serviceworker.js'
 const WORKER_SCOPE = './'
 const INSTALL_LIMIT_MS = 120_000
-const SECURE_CONTEXT_REQUIRED = 'Ouvre ce site en HTTPS pour lancer le jeu.'
-const WORKER_REQUIRED =
-  'Ce navigateur ne permet pas le démarrage du moteur. Essaie un navigateur récent.'
-const RETRIES_EXHAUSTED =
-  'Le démarrage est bloqué. Autorise les service workers pour ce site, puis réessaie.'
-const INSTALLING = 'Préparation du premier lancement…'
-const INSTALL_EXPIRED =
-  'Le premier lancement prend trop de temps. Recharge la page.'
-const RETRY_LABEL = 'Réessayer'
+const SECURE_CONTEXT_REQUIRED = 'hosting.startup.secureContextRequired'
+const WORKER_REQUIRED = 'hosting.startup.workerRequired'
+const RETRIES_EXHAUSTED = 'hosting.startup.retriesExhausted'
+const INSTALLING = 'hosting.startup.installing'
+const INSTALL_EXPIRED = 'hosting.startup.installExpired'
+const RETRY_LABEL = 'hosting.startup.retry'
+const LANGUAGE_STORAGE = 'heroes-goonk.language'
+const ENGLISH_MESSAGES = 'meta[name="goonk-hosting-messages-en"]'
+const FRENCH_MESSAGES = 'meta[name="goonk-hosting-messages-fr"]'
 const STATUS = document.querySelector(STATUS_SELECTOR)
 const RETRY_KEY = createIsolationSessionKey(location.pathname)
+function preferredHostingCatalogue() {
+  try {
+    if (localStorage.getItem(LANGUAGE_STORAGE) === 'en') {
+      return ENGLISH_MESSAGES
+    }
+  } catch {
+    return FRENCH_MESSAGES
+  }
+  return FRENCH_MESSAGES
+}
+function readHostingCatalogue(selector) {
+  const catalogue = document.querySelector(selector)
+  if (!catalogue) {
+    return undefined
+  }
+  try {
+    const messages = JSON.parse(catalogue.content)
+    return messages
+  } catch {
+    return undefined
+  }
+}
+function catalogueMessage(catalogue, messageKey) {
+  if (typeof catalogue !== 'object' || catalogue === null) {
+    return undefined
+  }
+  const message = Reflect.get(catalogue, messageKey)
+  if (typeof message !== 'string') {
+    return undefined
+  }
+  return message
+}
+function hostingText(messageKey) {
+  const preferred = preferredHostingCatalogue()
+  const catalogue = readHostingCatalogue(preferred)
+  const localized = catalogueMessage(catalogue, messageKey)
+  if (localized !== undefined) {
+    return localized
+  }
+  const fallback = readHostingCatalogue(FRENCH_MESSAGES)
+  const message = catalogueMessage(fallback, messageKey) ?? messageKey
+  return message
+}
 function showStatus(message) {
   if (STATUS) {
     STATUS.textContent = message
@@ -48,9 +91,13 @@ async function waitForController(worker) {
 }
 function installDeadline(signal) {
   return new Promise((_complete, reject) => {
-    signal.addEventListener('abort', () => reject(Error(INSTALL_EXPIRED)), {
-      once: true,
-    })
+    signal.addEventListener(
+      'abort',
+      () => reject(Error(hostingText(INSTALL_EXPIRED))),
+      {
+        once: true,
+      },
+    )
   })
 }
 async function enableIsolation(worker) {
@@ -58,9 +105,9 @@ async function enableIsolation(worker) {
     sessionStorage.getItem(RETRY_KEY),
   )
   if (initialAttempt.blocked) {
-    throw Error(RETRIES_EXHAUSTED)
+    throw Error(hostingText(RETRIES_EXHAUSTED))
   }
-  showStatus(INSTALLING)
+  showStatus(hostingText(INSTALLING))
   await worker.register(WORKER_URL, {
     scope: WORKER_SCOPE,
     updateViaCache: 'none',
@@ -77,7 +124,7 @@ async function showRetry(error) {
   const { createUIElement } = await import('./web/ui/material-components.mjs')
   const retry = createUIElement('button')
   retry.id = RETRY_BUTTON
-  retry.textContent = RETRY_LABEL
+  retry.textContent = hostingText(RETRY_LABEL)
   retry.addEventListener('click', retryStartup)
   document.querySelector(RETRY_CONTAINER)?.append(retry)
 }
@@ -88,10 +135,10 @@ try {
   const workerAvailable = needsWorker && 'serviceWorker' in navigator
   const action = hostingStartupGate({ secure, isolated, workerAvailable })
   if (action === 'secure-required') {
-    throw Error(SECURE_CONTEXT_REQUIRED)
+    throw Error(hostingText(SECURE_CONTEXT_REQUIRED))
   }
   if (action === 'worker-required') {
-    throw Error(WORKER_REQUIRED)
+    throw Error(hostingText(WORKER_REQUIRED))
   }
   if (action === 'game') {
     openGame()

@@ -11546,6 +11546,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/hosting-entry-fixture.mts": {
+    "evidence": "tests/quality/runtime-pages.dom.test.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
   "tests/quality/hosting-retry-state.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",

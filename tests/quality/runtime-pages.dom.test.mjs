@@ -5,6 +5,7 @@ import { batchGameMount } from '../../web/game-mount.mjs'
 import { ROOT } from '../../web/asset-cache.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { controlNetworkLimits } from './network-limit-fixture.mjs'
+import { installHostingMessages } from './hosting-entry-fixture.mts'
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -122,24 +123,15 @@ const { inlineHostingBootScreen } = requireFromFixture(
 )
 const hostingPageMarkup = inlineHostingBootScreen('<head></head><body></body>')
 
-function installHostingMessages() {
-  const parsedPage = new DOMParser().parseFromString(
-    hostingPageMarkup,
-    'text/html',
-  )
-  const messages = Array.from(parsedPage.head.children).filter(
-    (element) => element.tagName === 'META',
-  )
-
-  document.head.append(...messages)
-
-  return messages
-}
-
-async function runHostingScenario(setup, markup = hostingMarkup) {
+async function runHostingScenario(
+  setup,
+  { markup = hostingMarkup, englishCatalogue } = {},
+) {
   document.body.innerHTML = markup
 
-  const messages = markup ? installHostingMessages() : []
+  const messages = markup
+    ? installHostingMessages(hostingPageMarkup, englishCatalogue)
+    : []
   const reload = vi.fn()
   const replace = vi.fn()
 
@@ -293,6 +285,61 @@ it('reports a timeout when service worker isolation takes too long', async () =>
   expect(screen.getAllByRole('button', { name: 'Réessayer' })).toHaveLength(1)
 })
 
+it('uses the saved language for errors and gives a French fallback for missing messages', async () => {
+  const preferred = await runHostingScenario(() => {
+    localStorage.setItem('heroes-goonk.language', 'en')
+    vi.stubGlobal('isSecureContext', false)
+  })
+
+  expect(preferred.status).toBe('Open this site over HTTPS to start the game.')
+  expect(screen.getByRole('button', { name: 'Try again' })).toBeTruthy()
+
+  const fallback = await runHostingScenario(
+    () => {
+      localStorage.setItem('heroes-goonk.language', 'en')
+      vi.stubGlobal('isSecureContext', false)
+    },
+    { englishCatalogue: null },
+  )
+
+  expect(fallback.status).toBe('Ouvre ce site en HTTPS pour lancer le jeu.')
+  expect(screen.getByRole('button', { name: 'Réessayer' })).toBeTruthy()
+})
+
+it('uses the French catalogue if the saved language or selected catalogue is inaccessible', async () => {
+  const blocked = await runHostingScenario(() => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementationOnce(() => {
+      throw new Error('Storage disabled')
+    })
+    vi.stubGlobal('isSecureContext', false)
+  })
+
+  expect(blocked.status).toBe('Ouvre ce site en HTTPS pour lancer le jeu.')
+
+  const malformed = await runHostingScenario(
+    () => {
+      localStorage.setItem('heroes-goonk.language', 'en')
+      vi.stubGlobal('isSecureContext', false)
+    },
+    { englishCatalogue: '{' },
+  )
+
+  expect(malformed.status).toBe('Ouvre ce site en HTTPS pour lancer le jeu.')
+
+  const invalidMessage = JSON.stringify({
+    'hosting.startup.secureContextRequired': false,
+  })
+
+  const wrongValue = await runHostingScenario(
+    () => {
+      vi.stubGlobal('isSecureContext', false)
+    },
+    { englishCatalogue: invalidMessage },
+  )
+
+  expect(wrongValue.status).toBe('Ouvre ce site en HTTPS pour lancer le jeu.')
+})
+
 it('reports service worker rejection values and supports an incomplete landing shell', async () => {
   const rejected = await runHostingScenario(() => {
     vi.stubGlobal('isSecureContext', true)
@@ -307,9 +354,12 @@ it('reports service worker rejection values and supports an incomplete landing s
   expect(rejected.status).toBe('Installation indisponible')
   expect(screen.getByRole('button', { name: 'Réessayer' })).toBeTruthy()
 
-  const noLanding = await runHostingScenario(() => {
-    vi.stubGlobal('isSecureContext', false)
-  }, '')
+  const noLanding = await runHostingScenario(
+    () => {
+      vi.stubGlobal('isSecureContext', false)
+    },
+    { markup: '' },
+  )
 
   expect(noLanding.status).toBeUndefined()
   expect(noLanding.reload).not.toHaveBeenCalled()
