@@ -59,3 +59,29 @@ quatre tentatives possibles après refus HTTP explicite.
 ## Qualification complète
 
 La [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52307628576) passe sur le code exact `5acfbd0ddf4c3ba8bb44c193927ea1f812527cea`. La preuve de couverture est épinglée. Pages et Safari doivent confirmer la publication.
+
+## Clôture de la boucle de performance
+
+La PR 231 est qualifiée dans [le contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52307628576), publiée par [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52315033529) et vérifiée par [Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52319786810) sur `b808b326afe72d79525ebd7eb2df6eefdb6d8670`.
+
+Pages a réutilisé les résultats du jeu empaqueté, des parcours moteur et
+du gameplay classique du contrôle complet. La tâche du jeu empaqueté a
+terminé en 5 min 44 s, contre environ 31 min à la publication précédente.
+Les dix tâches Pages ont réussi.
+
+La mesure GitHub du registre passe de 28,313 s à froid à 0,257 s à chaud
+sur 1 098 événements. Le circuit peut lancer trois relectures Pro ou huit
+Flash suivant les places et la marge. Une seule validation utilise la copie de
+contrôle à la fois. Les réservations sont vérifiées avant les appels. La
+preuve de parallélisme est simulée et ne facture aucun appel de modèle. Le
+formulaire des cinq générations passe de 328 019 à 23 649 octets hors ligne.
+
+Sur le jeu `592a21095`, le [témoin Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52295532429)
+a pris 25 min 42 s. L’[ouverture de session corrigée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52300241130)
+a pris 21 min 20 s avec les deux orientations vérifiées. Ouvrir la fenêtre
+plus tôt a pris 33 min 33 s. Le cache chaud a échoué au bouton Build.
+Les captures directes ont passé les assertions en 51 min 12 s. Ces trois
+variantes restent en branches d’essai. Le chargement initial reste d’environ
+huit à dix minutes selon les mesures réussies. Les neuf modules du lot
+précédent restent publiés et ses preuves sont conservées dans le
+[relais de reprise](https://github.com/pikipiki/heroes3-goonks-and-magic/blob/relay/circuit-a-reprise-261228/docs/typescript-migration/lots/SESSION-circuit-a.md).

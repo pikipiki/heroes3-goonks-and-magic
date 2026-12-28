@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+CI. La PR 231 aligne la référence Pages et rend l’ouverture de session Safari plus fiable. Pages et Safari ont passé sur `b808b326`. Les mesures sont dans le relais Circuit A.
+
 CI. Le lot a passé sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52307628576) sur `5acfbd0d`. Pages et Safari doivent confirmer la publication.
 
 L’essai Safari conserve son parcours complet et vérifie l’ouverture de session Appium sans lancer une seconde session après une coupure.
