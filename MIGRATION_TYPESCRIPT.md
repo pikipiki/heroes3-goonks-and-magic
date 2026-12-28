@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P05. Le lot Circuit A a passé sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52277748281) sur `9a81b4fa`. Pages et Safari doivent confirmer la publication.
+
 Les rattachements de parcours conservent le format des lignes existantes.
 
 Le groupe P05 des sélecteurs rattache ses nouveaux modules aux parcours existants et corrige le signalement de nommage du premier précontrôle.
