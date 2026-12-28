@@ -64,6 +64,12 @@ function SaveCards({
   )
 }
 
+function hasImportFile(files: unknown): files is { readonly 0: File } {
+  const hasFirstFile = files && typeof files === 'object' && '0' in files
+
+  return Boolean(hasFirstFile && files[0] instanceof File)
+}
+
 export function SaveRecoveryPanel({
   saves,
   onResume,
@@ -100,12 +106,8 @@ export function SaveRecoveryPanel({
             onChange={(event) => {
               const inputElement = event.target
               const files: unknown = Reflect.get(inputElement, 'files')
-              const isFileList = files && typeof files === 'object'
-              if (isFileList && '0' in files) {
-                const candidate = files[0]
-                if (candidate instanceof File) {
-                  onImport(candidate)
-                }
+              if (hasImportFile(files)) {
+                onImport(files[0])
               }
 
               inputElement.value = ''

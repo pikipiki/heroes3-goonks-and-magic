@@ -227,3 +227,12 @@ Les sondes WoG supplémentaires ont révélé des sélecteurs hérités dans leu
 lanceur, séparément du témoin source127 et des parcours de précontrôle verts.
 Le nouveau commit part au précontrôle exact, puis à l’unique qualification
 complète du lot. Les cinq fichiers restants concernent mobile et démarrage.
+
+Le précontrôle `52387632916` sur `0fd15328` valide les suites, le rendu
+ciblé, le gameplay, le cycle de vie et le moteur. Chromium a interrompu
+l’import Storybook lors d’un rechargement du cache Vite. WebKit a passé
+les deux stories. Le rapprochement de couverture n’a refusé que
+`SaveRecoveryPanel`. Le contrôle du premier fichier importé garde ses
+conditions dans une garde de type. Les trois tests des services passent
+et le panneau retrouve 100 % aux quatre mesures. Le prochain précontrôle
+porte ce seul changement de code avant la qualification du lot.

@@ -54,7 +54,10 @@ exacte et sa publication. Le [premier précontrôle UI](https://github.com/pikip
 a repéré des preuves historiques et deux contrôles encore liés aux anciens
 chemins. Le second candidat `c11b7747` passe les 981 tests unitaires actifs.
 Son [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52383500022)
-a repéré des écarts aux règles d’écriture. Leur correction est en cours.
+a repéré des écarts aux règles d’écriture corrigés dans `0fd15328`. Le
+[précontrôle suivant](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52387632916)
+a repéré un import Storybook interrompu et une branche de couverture du
+panneau des sauvegardes. Le panneau retrouve ses quatre mesures à 100 %.
 
 ## Suivi commun à Codex, Claude et Antigravity
 
