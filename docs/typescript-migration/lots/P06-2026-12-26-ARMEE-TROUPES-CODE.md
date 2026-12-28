@@ -1164,3 +1164,7 @@ Le précontrôle signale deux noms de suites dans la sélection des écrans game
 L’[embuscade Source 127](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52190177531) retrouve le même avertissement, les 500 pièces, le drapeau effacé et trois visites sans nouvelle récompense. L’essai des bannières attendait la version historique 938. Le moteur courant déclare 964. Le [rejeu sur cette version](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52190730894) conserve le ramassage tactile, la sauvegarde et le rechargement, avec et sans combat du gardien. Les rapports authentifiés portent la même empreinte du moteur et de web/mobile.mjs. Lier cette version dans les transitions tout en conservant toutes les empreintes antérieures, puis rejouer les suites et la qualification complète avant publication.
 
 La composition reprend le code et les preuves sur la publication P05. Vérifier les quatre mesures complètes et les suites d’écran avant la qualification unique.
+
+## Second lot DeepSeek pour P04
+
+La validation de quantité de recrutement, la vue et le déplacement de caméra et l’affichage du panneau de combat sont isolés en cinq fonctions typées. Le jeu reste propriétaire de l’état, des commandes et du cycle des panneaux. Types stricts et 23 tests ciblés réussis. Les cinq modules atteignent 100 % aux quatre mesures. Préserver la liaison historique tant que les témoins Source 127 et bannières n’ont pas été rejoués sur la nouvelle empreinte.

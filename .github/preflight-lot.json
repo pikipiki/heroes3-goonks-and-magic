@@ -11,7 +11,12 @@
       "generated/web/battle-selection-attachment.mjs",
       "generated/web/battle-target-input.mjs",
       "generated/web/map-tap-plan.mjs",
-      "generated/web/recruitment-input-state.mjs"
+      "generated/web/recruitment-input-state.mjs",
+      "generated/web/battle-actor-focus.mjs",
+      "generated/web/battle-pan-availability.mjs",
+      "generated/web/battle-panel-visibility.mjs",
+      "generated/web/battle-view-orientation.mjs",
+      "generated/web/recruitment-quantity.mjs"
     ],
     "tests": [
       "src/i18n/messages.test.ts",
@@ -23,7 +28,9 @@
       "tests/quality/map-tap-plan.test.mts",
       "tests/quality/mobile-battle-and-gestures.dom.test.mjs",
       "tests/quality/mobile-map-gesture-owner.dom.test.mjs",
-      "tests/quality/recruitment-input-state.test.mts"
+      "tests/quality/recruitment-input-state.test.mts",
+      "tests/quality/mobile-leaf-decisions.test.mts",
+      "tests/quality/mobile-load-failure.dom.test.mjs"
     ]
   },
   "visual": [

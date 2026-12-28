@@ -2663,6 +2663,7 @@
       "name": "Recruter des créatures",
       "area": "Ville",
       "code": [
+        "web/recruitment-quantity.mjs",
         "web/recruitment-input-state.mjs",
         "web/town-recruitment.mjs",
         "web/recruitment-hall.mjs",
@@ -3413,6 +3414,8 @@
       "name": "Déplacer une troupe et attaquer",
       "area": "Combat",
       "code": [
+        "web/battle-actor-focus.mjs",
+        "web/battle-panel-visibility.mjs",
         "web/battle-quick-press.mjs",
         "web/battle-action.mjs",
         "web/battle-controls.mjs",
@@ -3622,6 +3625,8 @@
       "name": "Changer de vue pendant le combat",
       "area": "Combat",
       "code": [
+        "web/battle-pan-availability.mjs",
+        "web/battle-view-orientation.mjs",
         "web/battle-camera-button.mjs",
         "web/battle-selection-attachment.mjs",
         "web/battle-dual-view.mjs",
