@@ -62,7 +62,14 @@ function translateHeroMove(button) {
   if (label && button.textContent !== label) button.textContent = label
 }
 function styleButton(button) {
-  if (button.matches(managedButtons)) return
+  if (
+    button.matches(managedButtons) ||
+    button.closest(
+      '[data-react-hero-artifact-dock],[data-react-hero-artifact-inventory]',
+    )
+  ) {
+    return
+  }
   if (
     button.classList.contains('ui-icon-button') ||
     button.closest('.ui-popup')

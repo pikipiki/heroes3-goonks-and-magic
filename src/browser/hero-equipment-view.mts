@@ -1,21 +1,30 @@
 import { heroIconAtlas } from './engine/engine-pictures.mjs'
 import { paintCreaturePortraits } from './creature-portraits.mjs'
 import { paintArtifactIcons } from './artifact-icons.mjs'
+import { createHeroArtifactCard } from './hero-artifact-card.mjs'
+import { createHeroArtifactInventory } from './hero-artifact-inventory.mjs'
 import { createArmyView, focusPart, partOf } from './hero-army-view.mjs'
-import type { ArmyView } from './hero-army-view.mjs'
-import type { TroopPortraitSource } from './hero-army-view.types.mjs'
+import { settleHeroHenchman } from './hero-henchman-actions.mjs'
 import {
   heroArmyOf,
   heroOf,
   listedArtifacts,
   selectedTroop,
 } from './hero-sheet-data.mjs'
-import type { HeroSession, PortraitArea } from './hero-sheet-data.mjs'
 import { heroSheetMarkup } from './hero-sheet-markup.mjs'
-import type { HeroPortrait } from './hero-sheet-markup.mjs'
+import { activeHeroSheetTab } from './hero-sheet-shell-navigation.mjs'
 import { heroIcon } from './hero-skills-markup.mjs'
 import { required } from './required-value.mjs'
 import { renderMarkup } from './ui/material-components.mjs'
+import type {
+  HeroArtifactActions,
+  HeroArtifactCardBoundary,
+} from './hero-artifact-card.types.mjs'
+import type { HeroArtifactInventoryBoundary } from './hero-artifact-inventory.types.mjs'
+import type { ArmyView } from './hero-army-view.mjs'
+import type { TroopPortraitSource } from './hero-army-view.types.mjs'
+import type { HeroSession, PortraitArea } from './hero-sheet-data.mjs'
+import type { HeroPortrait } from './hero-sheet-markup.mjs'
 import type { PanelMount } from './ui/material-components.mjs'
 import type { HeroArmyDockActions } from '../components/hero/HeroArmyDock/HeroArmyDock.types'
 
@@ -26,6 +35,7 @@ interface ViewOptions {
   readonly portrait: HeroPortrait
   readonly portraitSource: TroopPortraitSource
   readonly dockActions: HeroArmyDockActions
+  readonly artifactActions: HeroArtifactActions
   readonly onUpgradeAll: () => void
 }
 
@@ -130,10 +140,7 @@ function showCommanderArt(panel: Element, session: HeroSession) {
 
 function chooseTab({ dataset }: HTMLElement, session: HeroSession) {
   const hero = heroOf(session)
-  if (session.tab === 'war-machines' && !hero.warMachines) session.tab = 'army'
-
-  if (session.tab === 'sets' && !hero.artifactSets?.length) session.tab = 'worn'
-
+  session.tab = activeHeroSheetTab(session)
   dataset['inventory'] = session.tab
   const item = listedArtifacts(session).find(
     ({ slot }) => slot === session.selected,
@@ -163,19 +170,58 @@ function settleTroop(session: HeroSession, army: ArmyView, focus: SheetFocus) {
   return unit
 }
 
-function settleHenchman(session: HeroSession) {
-  const { henchmanPending } = session
-  const { henchman, id: heroId } = heroOf(session)
-  if (
-    henchmanPending?.hero !== heroId ||
-    henchmanPending?.revision !== henchman?.revision
-  )
-    session.henchmanPending = null
+function paintHeroSheet(
+  panel: HTMLElement,
+  session: HeroSession,
+  source: HTMLCanvasElement,
+): void {
+  const area = session.state.heroWindow?.portrait
+  const face = panel.querySelector<HTMLCanvasElement>('.hero-face')
+  if (face && area?.w) {
+    paintFace(face, source, area)
+  }
+
+  const atlas = heroIconAtlas()
+  if (atlas) {
+    showCommanderArt(panel, session)
+    paintHeroIcons(panel, atlas)
+  }
+
+  paintArtifactIcons(panel)
+}
+
+function refreshHeroDock(
+  { session, mount, panel }: ViewOptions,
+  army: ArmyView,
+  artifact: HeroArtifactCardBoundary,
+  artifactInventory: HeroArtifactInventoryBoundary,
+): void {
+  if (session.tab === 'army') {
+    army.refreshDock(selectedTroop(session, heroArmyOf(session)))
+
+    return
+  }
+
+  if (!mount.mounted) {
+    artifactInventory.unmount()
+    artifact.unmount()
+
+    return
+  }
+
+  const grid = panel.querySelector('.hero-equipment-grid')
+  if (grid) {
+    artifactInventory.mount(grid)
+    artifact.mount(grid)
+  }
 }
 
 export function createHeroView(options: ViewOptions) {
-  const { mount, panel, portrait, session } = options
+  const { artifactActions, mount, panel, portrait, session } = options
+  const { selectSlot } = artifactActions
   const army = createArmyView(options)
+  const artifact = createHeroArtifactCard(session, artifactActions)
+  const artifactInventory = createHeroArtifactInventory(session, selectSlot)
   const scrollPositions = new Map<string | undefined, number>()
   let tabsScroll = 0
 
@@ -207,7 +253,12 @@ export function createHeroView(options: ViewOptions) {
       return
     }
 
-    settleHenchman(session)
+    settleHeroHenchman(session)
+    const artifactSlot = artifactInventory.readFocus()
+    const artifactFocus = artifact.readFocus()
+    artifactInventory.unmount()
+    artifact.unmount()
+    artifactActions.resetCombination()
     renderMarkup(panel, heroSheetMarkup(session, portrait))
     showCommanderArt(panel, session)
     const grid = partOf(panel, '.hero-equipment-grid')
@@ -217,16 +268,23 @@ export function createHeroView(options: ViewOptions) {
       paintCreaturePortraits(panel)
     }
 
+    if (mount.mounted) {
+      artifactInventory.mount(grid)
+      artifact.mount(grid)
+    }
+
     grid.scrollTop = scrollPositions.get(tab) ?? 0
     partOf(panel, '.hero-bag-tabs').scrollLeft = tabsScroll
     restoreFocus(panel, focus)
+    artifactInventory.restoreFocus(artifactSlot)
+    artifact.restoreFocus(artifactFocus)
   }
 
   return {
     render,
+    refreshArtifactCard: artifact.refresh,
     refreshDock() {
-      if (session.tab === 'army')
-        army.refreshDock(selectedTroop(session, heroArmyOf(session)))
+      refreshHeroDock(options, army, artifact, artifactInventory)
     },
     forgetScroll() {
       for (const tab of ['worn', 'backpack', 'skills', 'army'])
@@ -234,6 +292,8 @@ export function createHeroView(options: ViewOptions) {
     },
     release() {
       session.destination = null
+      artifactInventory.unmount()
+      artifact.unmount()
       if (panel.firstChild) {
         saveScroll()
         renderMarkup(panel, '')
@@ -242,17 +302,7 @@ export function createHeroView(options: ViewOptions) {
       mount.hide()
     },
     paint(source: HTMLCanvasElement) {
-      const area = session.state.heroWindow?.portrait
-      const face = panel.querySelector<HTMLCanvasElement>('.hero-face')
-      if (face && area?.w) paintFace(face, source, area)
-
-      const atlas = heroIconAtlas()
-      if (atlas) {
-        showCommanderArt(panel, session)
-        paintHeroIcons(panel, atlas)
-      }
-
-      paintArtifactIcons(panel)
+      paintHeroSheet(panel, session, source)
     },
   }
 }

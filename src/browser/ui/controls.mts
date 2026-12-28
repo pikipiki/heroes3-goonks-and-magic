@@ -90,7 +90,12 @@ function translateHeroMove(button: HTMLElement) {
 }
 
 function styleButton(button: HTMLElement) {
-  if (button.matches(managedButtons)) return
+  if (
+    button.matches(managedButtons) ||
+    button.closest('[data-react-hero-artifact-dock],[data-react-hero-artifact-inventory]')
+  ) {
+    return
+  }
 
   if (
     button.classList.contains('ui-icon-button') ||

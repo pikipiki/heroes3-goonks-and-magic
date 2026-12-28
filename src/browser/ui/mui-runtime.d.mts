@@ -22,9 +22,21 @@ import type { SpellbookServices } from '../spellbook.mjs'
 import type { StorageServices } from '../storage-cleanup.types.mjs'
 import type { ThievesGuildServices } from '../thieves-guild-view.mjs'
 import type { WeeklyRecruitsServices } from '../weekly-recruits.mjs'
+import type { HeroArtifactCardContainerProps } from '../../containers/hero/HeroArtifactCardContainer/HeroArtifactCardContainer.types'
+import type { HeroArtifactInventoryContainerProps } from '../../containers/hero/HeroArtifactInventoryContainer/HeroArtifactInventoryContainer.types'
 import type { HeroArmyDockSourceProps } from '../../components/hero/HeroArmyDock/HeroArmyDock.types'
 import type { HeroArmyPanelProps } from '../../components/hero/HeroArmyPanel/HeroArmyPanel.types'
 import type { ArmyUpgradePageProps } from '../../pages/ArmyUpgradePage/ArmyUpgradePage.types'
+
+export declare function showHeroArtifactInventory(
+  host: Element,
+  props: HeroArtifactInventoryContainerProps,
+): void
+
+export declare function showHeroArtifactCard(
+  host: Element,
+  props: HeroArtifactCardContainerProps,
+): void
 
 export declare function showArmyUpgradePage(
   host: Element,

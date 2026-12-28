@@ -11,6 +11,7 @@ concurrency:
 jobs:
   measure:
     name: Measure ${{ matrix.revision }} sources
+    needs: suites
     strategy:
       fail-fast: false
       matrix:
@@ -212,6 +213,7 @@ jobs:
           pnpm --dir tests/quality run check:dom
   packages:
     name: Share the browser packages
+    needs: suites
     runs-on: ubuntu-24.04
     timeout-minutes: 14
     outputs:
@@ -256,8 +258,8 @@ jobs:
           if-no-files-found: error
   compare:
     name: Compare ${{ matrix.parts }}
-    needs: packages
-    if: ${{ !cancelled() }}
+    needs: [packages, suites]
+    if: ${{ !cancelled() && needs.suites.result == 'success' }}
     strategy:
       max-parallel: 10
       fail-fast: false
@@ -335,8 +337,8 @@ jobs:
           if-no-files-found: ignore
   packaged:
     name: Check the packaged game, part ${{ matrix.part }}
-    needs: packages
-    if: ${{ !cancelled() }}
+    needs: [packages, suites]
+    if: ${{ !cancelled() && needs.suites.result == 'success' }}
     strategy:
       fail-fast: false
       matrix:
@@ -413,8 +415,8 @@ jobs:
           if-no-files-found: ignore
   engine:
     name: Play the real engine, ${{ matrix.part }}
-    needs: packages
-    if: ${{ !cancelled() }}
+    needs: [packages, suites]
+    if: ${{ !cancelled() && needs.suites.result == 'success' }}
     strategy:
       fail-fast: false
       matrix:
@@ -480,9 +482,13 @@ jobs:
           path: ${{ runner.temp }}/packaged-check-durations.tsv
           if-no-files-found: ignore
   journeys:
-    name: Play the publication journeys
-    needs: packages
-    if: ${{ !cancelled() }}
+    name: Play the publication journeys, ${{ matrix.part }}
+    needs: [packages, suites]
+    if: ${{ !cancelled() && needs.suites.result == 'success' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [browser, storybook, lifecycle]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -507,20 +513,24 @@ jobs:
       - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
       - run: node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
       - name: Build the last successful Pages deployment
+        if: matrix.part != 'lifecycle'
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash tests/quality/visual-reference.sh
       - name: Verify the browser journeys
+        if: matrix.part == 'browser'
         timeout-minutes: 40
         run: bash tests/quality/quality-journeys.sh all
-      - run: bash tests/quality/record-checks.sh journeys
+      - if: matrix.part == 'browser'
+        run: bash tests/quality/record-checks.sh journeys
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: matrix.part == 'browser'
         with:
           name: checked-journeys
           path: ${{ runner.temp }}/goonk-checked
           if-no-files-found: error
       - name: Check Storybook components
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.part == 'storybook' }}
         timeout-minutes: 10
         env:
           STORYBOOK_DISABLE_TELEMETRY: '1'
@@ -528,25 +538,25 @@ jobs:
           pnpm --dir tests/quality run build-storybook
           pnpm --dir tests/quality run test:storybook
       - name: Compare Storybook screenshots
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.part == 'storybook' }}
         timeout-minutes: 10
         env:
           STORYBOOK_DISABLE_TELEMETRY: '1'
         run: bash tests/quality/compare-storybook-reference.sh
       - name: Verify unmounting, hidden shell elements and keyboard reach
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.part == 'lifecycle' }}
         timeout-minutes: 15
         run: pnpm --dir tests/quality run test:lifecycle
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.part == 'storybook' }}
         with:
           name: storybook-review
           path: ${{ runner.temp }}/goonk-storybook-comparison
           if-no-files-found: ignore
   compared:
     name: Every screen was compared once
-    needs: [compare, packaged, engine, journeys]
-    if: ${{ !cancelled() }}
+    needs: [compare, packaged, engine, journeys, suites]
+    if: ${{ !cancelled() && needs.suites.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -593,8 +603,8 @@ jobs:
           retention-days: 30
           if-no-files-found: error
   source127:
-    needs: packages
-    if: ${{ !cancelled() }}
+    needs: [packages, suites]
+    if: ${{ !cancelled() && needs.suites.result == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 22
     env:

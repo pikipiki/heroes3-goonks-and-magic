@@ -1859,6 +1859,31 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/hero-artifact-actions.mjs": {
+    "evidence": "src/browser/hero-artifact-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hero-artifact-card-model.mjs": {
+    "evidence": "src/browser/hero-artifact-card-model.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hero-artifact-card.mjs": {
+    "evidence": "src/browser/hero-artifact-card.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hero-artifact-inventory-model.mjs": {
+    "evidence": "src/browser/hero-artifact-inventory-model.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hero-artifact-inventory.mjs": {
+    "evidence": "src/browser/hero-artifact-inventory.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/hero-artifact-markup.mjs": {
     "evidence": "src/browser/hero-artifact-markup.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -1884,6 +1909,16 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/hero-henchman-actions.mjs": {
+    "evidence": "src/browser/hero-henchman-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hero-henchman-view.mjs": {
+    "evidence": "src/browser/hero-henchman-view.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/hero-movement.mjs": {
     "evidence": "src/browser/hero-movement.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -1894,8 +1929,18 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/hero-sheet-display.mjs": {
+    "evidence": "src/browser/hero-sheet-display.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/hero-sheet-markup.mjs": {
     "evidence": "src/browser/hero-sheet-markup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hero-sheet-shell-navigation.mjs": {
+    "evidence": "src/browser/hero-sheet-shell-navigation.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -1906,6 +1951,16 @@
   },
   "generated/web/hero-transition.mjs": {
     "evidence": "src/browser/hero-transition.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hero-war-machine-actions.mjs": {
+    "evidence": "src/browser/hero-war-machine-actions.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hero-war-machine-cards.mjs": {
+    "evidence": "src/browser/hero-war-machine-cards.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4197,6 +4252,36 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/hero-artifact-actions.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-equipment-artefact-permissions.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-artifact-card-model.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-equipment-artefact-permissions.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-artifact-card.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-equipment-artefact-permissions.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-artifact-inventory-model.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-equipment-artefact-permissions.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-artifact-inventory.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-equipment-artefact-permissions.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/hero-artifact-markup.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hero-equipment-tabs.dom.test.mjs",
@@ -4227,6 +4312,18 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/hero-henchman-actions.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-henchman-actions.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-henchman-view.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-henchman-view.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/hero-movement.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hero-movement.test.mjs",
@@ -4239,9 +4336,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/hero-sheet-display.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-equipment-classic-wog.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/hero-sheet-markup.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hero-equipment-tabs.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-sheet-shell-navigation.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-sheet-navigation.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4254,6 +4363,18 @@
   "src/browser/hero-transition.mts": {
     "control": "emitted",
     "evidence": "tests/hero-transition.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-war-machine-actions.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-war-machine-actions.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-war-machine-cards.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-war-machine-cards.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6783,6 +6904,18 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/containers/hero/HeroArtifactCardContainer/HeroArtifactCardContainer.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-adventure.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/containers/hero/HeroArtifactInventoryContainer/HeroArtifactInventoryContainer.tsx": {
+    "control": "vitest",
+    "evidence": "tests/quality/react-entry-adventure.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/containers/home/HomeChoicesContainer/HomeChoicesContainer.tsx": {
     "control": "vitest",
     "evidence": "src/containers/home/HomeMenuContainer/HomeMenuContainer.test.tsx",
@@ -9015,6 +9148,16 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/hero-henchman-actions.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (projet Node, commandes et révision du compagnon)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/hero-henchman-view.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (projet Node, permissions du compagnon et des bannières)",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/hero-movement-arrows.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -9022,6 +9165,26 @@
   },
   "tests/quality/hero-movement.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/hero-sheet-navigation.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (projet Node, navigation de la fiche du héros)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/hero-sheet-rail-ownership.dom.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (projet DOM, géométrie simulée du raccord natif)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/hero-war-machine-actions.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (projet Node, commandes de la fiche du héros)",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/hero-war-machine-cards.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (projet Node, projection des machines de guerre)",
     "owner": "quality",
     "role": "active_test"
   },

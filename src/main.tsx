@@ -1,3 +1,5 @@
+import { HeroArtifactCardContainer } from './containers/hero/HeroArtifactCardContainer/HeroArtifactCardContainer'
+import { HeroArtifactInventoryContainer } from './containers/hero/HeroArtifactInventoryContainer/HeroArtifactInventoryContainer'
 import { HeroArmyDockFromSource } from './components/hero/HeroArmyDock/HeroArmyDock'
 import { HeroArmyPanel } from './components/hero/HeroArmyPanel/HeroArmyPanel'
 import { ArmyUpgradePage } from './pages/ArmyUpgradePage/ArmyUpgradePage'
@@ -47,12 +49,28 @@ import type { SpellbookServices } from './browser/spellbook.mjs'
 import type { StorageServices } from './browser/storage-cleanup.types.mjs'
 import type { ThievesGuildServices } from './browser/thieves-guild-view.mjs'
 import type { WeeklyRecruitsServices } from './browser/weekly-recruits.mjs'
+import type { HeroArtifactCardContainerProps } from './containers/hero/HeroArtifactCardContainer/HeroArtifactCardContainer.types'
+import type { HeroArtifactInventoryContainerProps } from './containers/hero/HeroArtifactInventoryContainer/HeroArtifactInventoryContainer.types'
 import type { HeroArmyDockSourceProps } from './components/hero/HeroArmyDock/HeroArmyDock.types'
 import type { HeroArmyPanelProps } from './components/hero/HeroArmyPanel/HeroArmyPanel.types'
 import type { ArmyUpgradePageProps } from './pages/ArmyUpgradePage/ArmyUpgradePage.types'
 
 export * from './ui/runtime.mjs'
 export { readMessage } from './i18n/messages'
+
+export function showHeroArtifactInventory(
+  host: Element,
+  props: HeroArtifactInventoryContainerProps,
+): void {
+  renderScreen(host, <HeroArtifactInventoryContainer {...props} />)
+}
+
+export function showHeroArtifactCard(
+  host: Element,
+  props: HeroArtifactCardContainerProps,
+): void {
+  renderScreen(host, <HeroArtifactCardContainer {...props} />)
+}
 
 export function showArmyUpgradePage(
   host: Element,

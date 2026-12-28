@@ -1,10 +1,12 @@
-import { screen } from 'storybook/test'
+import { screen, userEvent } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import {
   disposeMaterialRoot,
   showArmyUpgradePage,
   showBattleResult,
   showCampaignSetup,
+  showHeroArtifactCard,
+  showHeroArtifactInventory,
   showMithril,
   showOnlineLogin,
   showProgression,
@@ -12,10 +14,12 @@ import {
   showRecruitmentHall,
   showSpellbook,
 } from '../../src/main.tsx'
-import { createStateStore } from '../../generated/web/engine/state-store.mjs'
 import { createProgressionSession } from '../../generated/web/progression-session.mjs'
 import { createSpellbookSession } from '../../generated/web/spellbook-session.mjs'
+import { createStateStore } from '../../src/browser/engine/state-store.mts'
 import { towerOf } from './progression-fixtures.mts'
+import type { HeroArtifactCardState } from '../../src/components/hero/HeroArtifactCard/HeroArtifactCard.types'
+import type { HeroArtifactInventoryState } from '../../src/components/hero/HeroArtifactInventory/HeroArtifactInventory.types'
 
 const menu = document.createElement('main')
 
@@ -70,6 +74,83 @@ it('mounts the army upgrade view through the browser entry', () => {
       name: /Confirm upgrades|Confirmer les améliorations/u,
     }),
   ).toHaveProperty('disabled', true)
+})
+
+it('mounts and removes the artefact details and the separate action dock', async () => {
+  const confirm = vi.fn()
+  const state = createStateStore<HeroArtifactCardState>({
+    title: 'Moving: Helm',
+    description: 'Destination: Head',
+    controls: {
+      kind: 'move',
+      confirmLabel: 'Confirm',
+      confirmDisabled: false,
+      cancelLabel: 'Cancel',
+    },
+  })
+
+  showHeroArtifactCard(menu, {
+    state,
+    actions: { move: vi.fn(), combine: vi.fn(), confirm, cancel: vi.fn() },
+    dock: document.body,
+  })
+
+  const heading = screen.getByRole('heading', { name: 'Moving: Helm' })
+  const confirmation = screen.getByRole('button', { name: 'Confirm' })
+
+  expect(heading).toBeTruthy()
+
+  await userEvent.click(confirmation)
+
+  expect(confirm).toHaveBeenCalledOnce()
+
+  disposeMaterialRoot(menu, false)
+
+  expect(screen.queryByRole('heading', { name: 'Moving: Helm' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Confirm' })).toBeNull()
+})
+
+it('activates the available backpack slot with its raw engine position', async () => {
+  const selectSlot = vi.fn()
+  const state = createStateStore<HeroArtifactInventoryState>({
+    kind: 'backpack',
+    help: 'Choose a backpack slot.',
+    slots: [
+      {
+        slot: 19,
+        caption: 'Backpack 1',
+        accessibleLabel: 'Backpack 1: Boots',
+        label: 'Boots',
+        artwork: { icon: 0 },
+        pressed: true,
+        disabled: false,
+        canReceive: true,
+      },
+      {
+        slot: 20,
+        caption: 'Backpack 2',
+        accessibleLabel: 'Backpack 2: Empty',
+        label: 'Empty',
+        artwork: null,
+        pressed: false,
+        disabled: true,
+        canReceive: false,
+      },
+    ],
+  })
+
+  showHeroArtifactInventory(menu, { state, selectSlot })
+
+  const boots = screen.getByRole('button', {
+    name: 'Backpack 1: Boots',
+    pressed: true,
+  })
+  const blocked = screen.getByRole('button', { name: 'Backpack 2: Empty' })
+
+  await userEvent.click(blocked)
+  await userEvent.click(boots)
+
+  expect(selectSlot).toHaveBeenCalledExactlyOnceWith(19)
 })
 
 it('shows the result of a battle', () => {
@@ -169,7 +250,12 @@ it('shows the recruitment hall', () => {
 
   showRecruitmentHall(menu, {
     state: createStateStore({
-      hall: { turn: true, resources: [500], armies: [{ slots: [null] }] },
+      hall: {
+        turn: true,
+        resources: [500],
+        armies: [{ slots: [null] }],
+        buildings: [],
+      },
       families: [{ level: 0, count: 5, variants: [pikeman] }],
       selectedId: pikeman.id,
       amount: 1,

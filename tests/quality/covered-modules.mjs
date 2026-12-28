@@ -108,6 +108,7 @@ export const coveredModules = [
   'generated/web/goonk-hd-portraits.mjs',
   'generated/web/henchman-sheet.mjs',
   'generated/web/hero-army-actions.mjs',
+  'generated/web/hero-army-dock-state.mjs',
   'generated/web/hero-army-markup.mjs',
   'generated/web/hero-army-view.mjs',
   'generated/web/hero-artifact-markup.mjs',

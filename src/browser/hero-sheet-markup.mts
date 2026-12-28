@@ -2,16 +2,9 @@ import { artifactSetsMarkup } from './advanced-classes-details.mjs'
 import { renderHenchmanSheet } from './henchman-sheet.mjs'
 import type { HenchmanUnit } from './henchman-sheet.mjs'
 import {
-  artifactMarkup,
-  backpackMarkup,
-  moveMarkup,
-  wornMarkup,
-} from './hero-artifact-markup.mjs'
-import {
   heroOf,
   isFrench,
   isOwned,
-  listedArtifacts,
   heroArmyOf,
   translated,
 } from './hero-sheet-data.mjs'
@@ -110,7 +103,7 @@ function contentMarkup(session: HeroSession, portrait: HeroPortrait) {
   if (tab === 'sets' && hero.artifactSets)
     return artifactSetsMarkup(hero.artifactSets, isFrench())
 
-  if (tab === 'war-machines' && hero.warMachines)
+  if (tab === 'war-machines')
     return warMachinesMarkup(hero.warMachines, {
       canChange: canAct && !hero.picked,
       equipped: hero.slots ?? [],
@@ -127,23 +120,7 @@ function contentMarkup(session: HeroSession, portrait: HeroPortrait) {
 
   if (tab === 'skills') return skillsMarkup(hero, state.turn)
 
-  return tab === 'backpack' ? backpackMarkup(session) : wornMarkup(session)
-}
-
-function dockMarkup(session: HeroSession) {
-  const hero = heroOf(session)
-  if (
-    ['army', 'skills', 'henchman', 'war-machines', 'sets'].includes(session.tab)
-  )
-    return ''
-
-  if (hero.picked && isOwned(hero)) return moveMarkup(session, hero.picked.name)
-
-  const item = listedArtifacts(session).find(
-    ({ slot }) => slot === session.selected,
-  )
-
-  return artifactMarkup(session, item)
+  return ''
 }
 
 const gridLabels: Readonly<Record<string, () => string>> = {
@@ -169,6 +146,5 @@ export function heroSheetMarkup(
   </header>
   ${primaryMarkup(hero)}
   ${tabsMarkup(session, hero)}
-  <section class="hero-equipment-grid" aria-label="${label}">${contentMarkup(session, portrait)}</section>
-  ${dockMarkup(session)}`
+  <section class="hero-equipment-grid" aria-label="${label}">${contentMarkup(session, portrait)}</section>`
 }

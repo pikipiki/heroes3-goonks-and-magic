@@ -1,6 +1,7 @@
 import { heroOrders } from './engine/hero-orders.mjs'
 import { createArtifactSwapReturn } from './artifact-swap-return.mjs'
 import { closestTarget } from './closest-target.mjs'
+import { createHeroArtifactActions } from './hero-artifact-actions.mjs'
 import { createArmyActions } from './hero-army-actions.mjs'
 import {
   createHeroArmyDockActions,
@@ -14,6 +15,7 @@ import {
   heroArmyOf,
   heroOf,
 } from './hero-sheet-data.mjs'
+import { createHeroSheetDisplay } from './hero-sheet-display.mjs'
 import { required } from './required-value.mjs'
 import { createTroopDeployment } from './troop-deployment.mjs'
 import { createTroopEquipment } from './troop-equipment.mjs'
@@ -38,7 +40,10 @@ function createPanel() {
   return panel
 }
 function showsTranslatedText(session) {
-  if (['army', 'sets', 'war-machines'].includes(session.tab)) return true
+  if (
+    ['army', 'sets', 'war-machines', 'worn', 'backpack'].includes(session.tab)
+  )
+    return true
   if (session.tab !== 'skills') return false
   return !!heroOf(session).skills?.some(({ espionage }) => espionage)
 }
@@ -100,19 +105,25 @@ function createUpgradeAction(session, onUpgradeAll) {
   return upgradeArmy
 }
 function createHeroSheet(options, session, troopEquipment) {
-  const { command, onViewChange, portrait, portraitSource, root } = options
+  const { command, root } = options
   const swapReturn = createArtifactSwapReturn(command)
   const panel = createPanel()
   const play = required(root.querySelector('.mobile-play'), 'game area')
   const mount = createPanelMount(panel, play)
   let signature = ''
-  let classic = false
   function forgetSignature() {
     signature = ''
   }
-  function render() {
-    view.render()
-  }
+  const render = () => view.render()
+  const refreshArtifactCard = () => view.refreshArtifactCard()
+  const artifactActions = createHeroArtifactActions({
+    session,
+    panel,
+    command,
+    swapReturn,
+    render,
+    refreshArtifactCard,
+  })
   const shared = { ...options, session, render, forgetSignature }
   const army = createArmyActions(shared)
   const dockActions = createHeroArmyDockActions(
@@ -121,29 +132,25 @@ function createHeroSheet(options, session, troopEquipment) {
     options.onManage,
     troopEquipment,
   )
-  const upgradeArmy = createUpgradeAction(session, options.onUpgradeAll)
   const view = createHeroView({
+    ...options,
     panel,
     mount,
     session,
-    portrait,
-    portraitSource,
     dockActions,
-    onUpgradeAll: upgradeArmy,
+    artifactActions,
+    onUpgradeAll: createUpgradeAction(session, options.onUpgradeAll),
   })
-  function markView() {
-    root.dataset['heroView'] = classic ? 'classic' : 'mobile'
+  const display = createHeroSheetDisplay(
+    options,
+    mount,
+    session,
+    view.refreshDock,
+  )
+  const parts = {
+    army,
+    showClassic: display.showClassic,
   }
-  function switchView(value) {
-    if (value) session.destination = null
-    classic = value
-    markView()
-    mount.toggle(!classic && session.state.mode === 'hero')
-    view.refreshDock()
-    onViewChange()
-  }
-  const showClassic = () => switchView(true)
-  const parts = { panel, army, swapReturn, showClassic }
   bindPanel(panel, createSheetActions({ ...shared, ...parts }))
   window.addEventListener('goonk-language', () => {
     if (showsTranslatedText(session) && mount.mounted) render()
@@ -151,7 +158,7 @@ function createHeroSheet(options, session, troopEquipment) {
   return {
     mount,
     view,
-    showMobile: () => switchView(false),
+    showMobile: display.showMobile,
     settle(next) {
       if (session.confirming) forgetSignature()
       if (settleState(session, next, swapReturn)) view.forgetScroll()
@@ -160,12 +167,10 @@ function createHeroSheet(options, session, troopEquipment) {
       if (next.mode !== 'hero') {
         view.release()
         forgetSignature()
-        classic = false
-        delete root.dataset['heroView']
+        display.clear()
         return
       }
-      markView()
-      mount.toggle(!classic)
+      display.show()
       const key = signatureOf(next)
       if (key === signature) return
       signature = key

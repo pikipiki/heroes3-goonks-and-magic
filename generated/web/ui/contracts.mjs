@@ -138,7 +138,7 @@ export const screenContracts = [
     modal: true,
     liftDock: true,
     header: ':scope>.hero-card-head',
-    dock: '.hero-army-dock-tools:not([data-react-hero-army-dock]),.hero-artifact-actions',
+    dock: '.hero-army-dock-tools:not([data-react-hero-army-dock]),.hero-artifact-actions:not([data-react-hero-artifact-dock])',
     close: '[data-hero-close]',
   },
   {

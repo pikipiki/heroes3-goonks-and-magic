@@ -1,0 +1,117 @@
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import '@testing-library/jest-dom/vitest'
+import { createElement } from 'react'
+import { expect, it, vi } from 'vitest'
+import { useRailChrome } from '../../generated/web/ui/rail-chrome.mjs'
+import { Button } from '../../src/ui/components.mjs'
+import type { ReactElement } from 'react'
+
+const LANDSCAPE_WIDTH = 844
+const PORTRAIT_WIDTH = 390
+const HEADER_BOUNDS = new DOMRect(0, 0, LANDSCAPE_WIDTH, 40)
+
+function renderRail(
+  landscape: boolean,
+  closeHero: () => void,
+  reactOwned = true,
+): ReactElement {
+  const quantity = createElement(
+    'span',
+    { className: 'resource-quantity' },
+    '250',
+  )
+  const gold = createElement('span', { 'aria-label': 'Gold 250' }, quantity)
+  const strip = createElement('div', { className: 'mobile-resources' }, gold)
+  const kingdom = createElement(
+    'nav',
+    { className: 'mobile-top', 'aria-label': 'Kingdom' },
+    strip,
+  )
+  const close = createElement(
+    Button,
+    {
+      type: 'button',
+      className: 'ui-header-close-control',
+      onClick: closeHero,
+    },
+    reactOwned ? 'Close' : 'Native exit',
+  )
+  const mirror = landscape
+    ? createElement('div', { className: 'ui-purchase-resources' })
+    : null
+  const rail = createElement(
+    'div',
+    { className: 'ui-modal-rail-chrome', 'data-react-hero-rail': true },
+    close,
+    mirror,
+  )
+  const header = createElement(
+    'header',
+    { className: 'hero-card-head', 'aria-label': 'Hero title' },
+    rail,
+  )
+  const hero = createElement(
+    'section',
+    {
+      className: 'hero-equipment-page',
+      'data-react-hero-shell': reactOwned ? true : undefined,
+      'aria-label': 'Hero',
+    },
+    header,
+  )
+
+  const dialog = createElement('div', { className: 'MuiDialog-paper' }, hero)
+
+  return createElement('main', { 'data-mode': 'town' }, kingdom, dialog)
+}
+
+it('preserves the React close and mirrors resources into its landscape host', async () => {
+  const closeHero = vi.fn()
+  const view = render(renderRail(false, closeHero, false))
+  const viewport = screen.getByRole('main')
+  const hero = screen.getByRole('region', { name: 'Hero' })
+  const kingdom = screen.getByRole('navigation', { name: 'Kingdom' })
+  const header = within(hero).getByLabelText('Hero title')
+  const user = userEvent.setup()
+  const width = vi.spyOn(viewport, 'clientWidth', 'get')
+  const height = vi.spyOn(viewport, 'clientHeight', 'get')
+
+  width.mockReturnValue(LANDSCAPE_WIDTH)
+  height.mockReturnValue(PORTRAIT_WIDTH)
+  vi.spyOn(kingdom, 'getBoundingClientRect').mockReturnValue(HEADER_BOUNDS)
+  vi.spyOn(header, 'getBoundingClientRect').mockReturnValue(HEADER_BOUNDS)
+  useRailChrome(viewport)
+
+  const legacyClose = screen.getByRole('button', { name: 'Close' })
+
+  view.rerender(renderRail(false, closeHero))
+  useRailChrome(viewport)
+
+  const originalClose = within(hero).getByRole('button', { name: 'Close' })
+
+  expect(legacyClose).not.toBeInTheDocument()
+  expect(within(hero).queryByRole('listitem')).not.toBeInTheDocument()
+
+  view.rerender(renderRail(true, closeHero))
+  useRailChrome(viewport)
+
+  expect(screen.getAllByRole('button', { name: 'Close' })).toEqual([
+    originalClose,
+  ])
+  expect(
+    within(hero).getByRole('listitem', { name: 'Gold 250' }),
+  ).toHaveTextContent('250')
+
+  view.rerender(renderRail(false, closeHero))
+  width.mockReturnValue(PORTRAIT_WIDTH)
+  height.mockReturnValue(LANDSCAPE_WIDTH)
+  useRailChrome(viewport)
+  await user.click(originalClose)
+
+  expect(within(hero).getByRole('button', { name: 'Close' })).toBe(
+    originalClose,
+  )
+  expect(within(hero).queryByRole('listitem')).not.toBeInTheDocument()
+  expect(closeHero).toHaveBeenCalledOnce()
+})

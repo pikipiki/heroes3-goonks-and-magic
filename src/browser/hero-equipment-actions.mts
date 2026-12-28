@@ -1,26 +1,31 @@
 import { heroOrders } from './engine/hero-orders.mjs'
-import type { ArtifactSwapReturn } from './artifact-swap-return.mjs'
-import type { ArmyActions } from './hero-army-actions.mjs'
-import { focusPart } from './hero-army-view.mjs'
 import {
   clearSelection,
-  destinationOf,
   heroArmyOf,
   heroIdOf,
   heroOf,
   isOwned,
-  listedArtifacts,
-  translated,
 } from './hero-sheet-data.mjs'
+import {
+  createHeroHenchmanActions,
+  decodeHenchmanAction,
+} from './hero-henchman-actions.mjs'
+import {
+  describeHeroSheetChoices,
+  findHeroSheetNavigationChoice,
+} from './hero-sheet-shell-navigation.mjs'
+import { createHeroWarMachineActions } from './hero-war-machine-actions.mjs'
+import { getLanguage } from './locale-state.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
+import type { ArmyActions } from './hero-army-actions.mjs'
 import type { HeroSession } from './hero-sheet-data.mjs'
 import type { TroopEquipment } from './troop-equipment.mjs'
 import type { HeroArmyDockActions } from '../components/hero/HeroArmyDock/HeroArmyDock.types'
+import type { HeroSheetShellActions } from '../components/hero/HeroSheetShell/HeroSheetShell.types'
 
 export interface SheetActionOptions {
-  readonly panel: HTMLElement
   readonly session: HeroSession
   readonly army: ArmyActions
-  readonly swapReturn: ArtifactSwapReturn
   readonly command: (action: number, ...values: number[]) => void
   readonly notify: (message: string) => void
   readonly render: () => void
@@ -30,7 +35,9 @@ export interface SheetActionOptions {
 type SheetAction = (button: HTMLButtonElement, event: Event) => void
 type NamedActions = readonly (readonly [string, SheetAction])[]
 
-const spellbookSlot = 17
+const HOLD_IN_RESERVE = '0'
+const RETURN_TO_SERVICE = '1'
+const DESTROY_MACHINE = '2'
 
 export function createHeroArmyDockActions(
   session: HeroSession,
@@ -71,85 +78,103 @@ export function createHeroArmyDockActions(
 }
 
 function heroActions(options: SheetActionOptions): NamedActions {
-  const { command, notify, render, session } = options
+  const { command, render, session } = options
+  const machines = createHeroWarMachineActions({ session, command })
+  const controlHenchman = createHeroHenchmanActions({
+    session,
+    command,
+    render,
+  })
+
+  function changeMachine({ dataset }: HTMLButtonElement): void {
+    const artifact = Number(dataset['warMachine'])
+    const action = dataset['warMachineActive']
+    if (action === DESTROY_MACHINE) {
+      machines.requestDestruction(artifact)
+
+      return
+    }
+
+    if (action === HOLD_IN_RESERVE || action === RETURN_TO_SERVICE) {
+      machines.changeParticipation(artifact, action === RETURN_TO_SERVICE)
+    }
+  }
+
+  function chooseHenchmanAction({ dataset }: HTMLButtonElement): void {
+    const action = decodeHenchmanAction(dataset)
+    if (action) {
+      controlHenchman(action)
+    }
+  }
 
   return [
     ['data-hero-espionage', () => heroOrders.spy(command, heroIdOf(session))],
-    [
-      'data-war-machine',
-      ({ dataset }) =>
-        heroOrders.setWarMachine(
-          command,
-          heroIdOf(session),
-          Number(dataset['warMachine']),
-          Number(dataset['warMachineActive']),
-        ),
-    ],
-    [
-      'data-henchman-action',
-      ({ dataset }) => {
-        const { henchmanPending, state } = session
-        const hero = state.heroWindow
-        const locked = !!henchmanPending || !state.turn
-        if (!hero?.henchman || locked || !isOwned(hero)) return
-
-        const { revision } = hero.henchman
-        session.henchmanPending = { hero: hero.id, revision }
-        heroOrders.commandHenchman(command, hero.id, {
-          action: Number(dataset['henchmanAction']),
-          slot: Number(dataset['henchmanSlot'] ?? -1),
-          creature: Number(dataset['henchmanCreature'] ?? -1),
-          revision,
-        })
-        render()
-      },
-    ],
-    [
-      'data-hero-combine',
-      (button) => {
-        const { selected } = session
-        if (selected === null || heroOf(session).picked) return
-
-        button.disabled = true
-        const combination = Number(button.dataset['heroCombine'])
-        heroOrders.combineArtifact(
-          command,
-          heroIdOf(session),
-          selected,
-          combination,
-        )
-      },
-    ],
-    [
-      'data-hero-source-rebalance',
-      () => {
-        heroOrders.refreshArtifacts(command, heroIdOf(session))
-        notify(
-          translated(
-            'Artifact refresh requested.',
-            'Actualisation des bonus demandée.',
-          ),
-        )
-      },
-    ],
+    ['data-war-machine', changeMachine],
+    ['data-henchman-action', chooseHenchmanAction],
   ]
 }
 
+export function createHeroSheetNavigation({
+  command,
+  notify,
+  render,
+  session,
+  showClassic,
+}: Pick<
+  SheetActionOptions,
+  'command' | 'notify' | 'render' | 'session' | 'showClassic'
+>): HeroSheetShellActions {
+  function chooseNavigation(value: string): void {
+    const language = getLanguage()
+    const choices = describeHeroSheetChoices(session, language)
+    const choice = findHeroSheetNavigationChoice(choices, value)
+    if (!choice) {
+      return
+    }
+
+    if (choice.kind === 'tab') {
+      session.destination = null
+      session.tab = choice.value
+      clearSelection(session)
+      render()
+
+      return
+    }
+
+    if (choice.value === 'classic') {
+      showClassic()
+
+      return
+    }
+
+    heroOrders.refreshArtifacts(command, heroIdOf(session))
+    notify(readMessage('heroSheet.rebalanceRequested', language))
+  }
+
+  function openCommander(): void {
+    heroOrders.openCommander(command)
+  }
+
+  function close(): void {
+    heroOrders.close(command)
+  }
+
+  return { chooseNavigation, openCommander, close }
+}
+
 function sheetActions(options: SheetActionOptions): NamedActions {
-  const { army, command, render, session } = options
+  const { army } = options
+  const { chooseNavigation, close, openCommander } =
+    createHeroSheetNavigation(options)
 
   return [
-    ['data-hero-commander', () => heroOrders.openCommander(command)],
-    ['data-hero-classic', options.showClassic],
-    ['data-hero-close', () => heroOrders.close(command)],
+    ['data-hero-commander', openCommander],
+    ['data-hero-classic', () => chooseNavigation('classic')],
+    ['data-hero-source-rebalance', () => chooseNavigation('rebalance')],
+    ['data-hero-close', close],
     [
       'data-hero-tab',
-      ({ dataset }) => {
-        session.destination = null
-        session.tab = String(dataset['heroTab'])
-        clearSelection(session)
-        render()
-      },
+      ({ dataset }) => chooseNavigation(String(dataset['heroTab'])),
     ],
     [
       'data-army-slot',
@@ -162,75 +187,6 @@ function sheetActions(options: SheetActionOptions): NamedActions {
   ]
 }
 
-function artifactActions(options: SheetActionOptions): NamedActions {
-  const { command, panel, render, session, swapReturn } = options
-  let pickedSource: number | null = null
-
-  const isReadableSpellbook = (slot: number) =>
-    slot === spellbookSlot &&
-    !!listedArtifacts(session).find((artifact) => artifact.slot === slot)
-      ?.name &&
-    (!isOwned(heroOf(session)) || !!session.state.turn)
-
-  return [
-    [
-      'data-hero-slot',
-      ({ dataset }) => {
-        if (session.confirming) return
-
-        const slot = Number(dataset['heroSlot'])
-        if (heroOf(session).picked) {
-          session.destination = slot
-          render()
-          focusPart(panel, '[data-hero-confirm-move]:not([disabled])')
-        } else if (isReadableSpellbook(slot))
-          heroOrders.pressArtifact(command, slot)
-        else {
-          session.selected = slot
-          render()
-        }
-      },
-    ],
-    [
-      'data-hero-move',
-      () => {
-        const { selected } = session
-        if (selected === null) return
-
-        pickedSource = selected
-        heroOrders.pressArtifact(command, selected)
-      },
-    ],
-    [
-      'data-hero-confirm-move',
-      () => {
-        const target = destinationOf(session)
-        if (!target) return
-
-        swapReturn.begin(pickedSource, target, heroOf(session).picked?.name)
-        session.destination = null
-        session.selected = null
-        session.confirming = true
-        render()
-        heroOrders.pressArtifact(command, target.slot)
-      },
-    ],
-    [
-      'data-hero-cancel',
-      () => {
-        session.destination = null
-        session.selected = null
-        render()
-        heroOrders.returnHeldArtifact(command)
-      },
-    ],
-  ]
-}
-
 export const createSheetActions = (
   options: SheetActionOptions,
-): NamedActions => [
-  ...heroActions(options),
-  ...sheetActions(options),
-  ...artifactActions(options),
-]
+): NamedActions => [...heroActions(options), ...sheetActions(options)]

@@ -50,7 +50,7 @@ it('allows moving a picked artefact only to an allowed slot and keeps an absent 
   expect(confirm().disabled).toBe(false)
   expect(player.button('Head: Empty').ariaPressed).toBe('true')
 
-  await player.user.click(confirm())
+  await player.user.keyboard('{Enter}')
   expectNoActions()
 
   expect(screen.getByText('Moving artefact…')).toBeTruthy()

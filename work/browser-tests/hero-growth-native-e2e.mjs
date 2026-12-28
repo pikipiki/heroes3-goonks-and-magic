@@ -20,6 +20,8 @@ const helm = 'Helm of Heavenly Enlightenment'
 const swordAttack = 6
 const spellBookPrice = 500
 const lessonExperience = 1000
+const artifactLandscape = { width: 844, height: 390 }
+const minimumArtifactTarget = 44
 
 const readyForOrders = ({ page }, name = 'Troops') =>
   page
@@ -59,6 +61,27 @@ async function cancelMove(journey, before) {
   assert.deepEqual(carriedItems(heroWindow), carriedItems(before))
 }
 
+async function confirmSwordAfterRotation(page) {
+  const portrait = page.viewportSize()
+  assert(portrait, 'The artefact journey starts with a mobile viewport')
+
+  const confirmation = page.getByRole('button', { name: /^Confirm$/u })
+  for (const viewport of [artifactLandscape, portrait]) {
+    await page.setViewportSize(viewport)
+    await confirmation.tap({ trial: true })
+    const bounds = await confirmation.boundingBox()
+
+    assert(bounds, 'The confirmation remains visible after rotating')
+    assert(bounds.width >= minimumArtifactTarget)
+    assert(bounds.height >= minimumArtifactTarget)
+    assert(bounds.x >= 0 && bounds.y >= 0)
+    assert(bounds.x + bounds.width <= viewport.width + 1)
+    assert(bounds.y + bounds.height <= viewport.height + 1)
+  }
+
+  await page.keyboard.press('Enter')
+}
+
 async function equipSword(journey) {
   const { page, engine } = journey
   await stowWornArtifacts(journey, 'en')
@@ -67,7 +90,7 @@ async function equipSword(journey) {
   await liftSword(journey)
   await selectHeroSection(journey, 'en', 'equipment')
   await page.getByRole('button', { name: /^Right hand: /u }).tap()
-  await page.getByRole('button', { name: 'Confirm', exact: true }).tap()
+  await confirmSwordAfterRotation(page)
   const { heroWindow } = await engine.until(
     (state) =>
       !state.heroWindow?.picked &&

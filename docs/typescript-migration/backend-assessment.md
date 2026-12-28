@@ -257,3 +257,20 @@ Le [run Linux de `8827492`](https://github.com/pikipiki/heroes-goonk-relay/actio
 Le test de sonde émet de façon déterministe une expiration, puis un refus `ECONNREFUSED`. Il vérifie la fermeture de chaque socket, la tentative suivante et l’état non prêt jusqu’à l’abandon. Les **101 tests**, le contrôle Node et le contrôle c8 par fichier passent. C8 mesure **1 250/1 250 branches**, **1 531/1 531 lignes et instructions** et **93/93 fonctions**. Les rapports locaux sont dans `/tmp/goonk-dec6-relay-refusal.Q4LUfnqN`. La prochaine vérification est le run Linux du test corrigé.
 
 Le [run Linux de `ea25acd`](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47697132125) confirme B00. Les seuils de couverture Node 22, les 101 tests, l’artefact LCOV et l’audit production passent. Les seuils complémentaires c8 par fichier sont consignés ci-dessus. B01 attend la clôture des portes G1, G2, G4 et G5 du jeu.
+
+### B01 Politique de rétention
+
+Les [portes communes](lots/PORTES-validation-commune-2026-12-23.md) et la [preuve du relais à `c6788c6`](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/51872591081) permettent de préparer l’extraction. Le témoin exécute 103 essais et couvre le changement d’horloge pendant la lecture du dernier checkpoint. La [PR 1 du relais](https://github.com/pikipiki/heroes-goonk-relay/pull/1) contient les témoins préalables.
+
+Le contrat autonome destiné à la génération comporte une source `.mts` sans dépendance, une durée exportée de `1_814_400_000` ms et deux prédicats à paramètres numériques explicites. `creationIsStale(createdAt, currentTime)` renvoie vrai quand `createdAt <= currentTime - inactivityLimit`. `checkpointProtects(lastCheckpointAt, currentTime)` renvoie vrai quand `lastCheckpointAt > currentTime - inactivityLimit`. Les deux comparaisons utilisent l’horodatage reçu et la valeur zéro du checkpoint suit la comparaison ordinaire.
+
+| Horloge fictive | Horodatage évalué | Création périmée | Checkpoint protecteur |
+| ---: | ---: | :---: | :---: |
+| 2 000 000 000 | 185 599 999 | oui | non |
+| 2 000 000 000 | 185 600 000 | oui | non |
+| 2 000 000 000 | 185 600 001 | non | oui |
+| 2 000 000 000 | 0 | oui | non |
+
+Le pool lit l’horloge une première fois pour la création et à nouveau après la résolution de `lastCheckpointAt`. Le contrôle du match actif garde sa place dans cette seconde décision. La lecture du stockage, l’attente de l’écriture de la marque de retrait et le nettoyage conservent leurs effets et leur ordre. Le pool importe une sortie `.mjs` émise par la compilation stricte pour préserver Node 22.0 et son export historique `inactivityLimit`. La CI doit vérifier l’émission à l’octet près, la couverture par fichier, les courses et la qualification des deux images.
+
+Le manifeste de génération peut contenir le contrat et les cas fictifs sans fichier du relais. Le circuit actuel ne prend en charge que les conversions avec une entrée JavaScript du dépôt frontend et une destination `src/browser` ou `src/scripts`. La génération B01 attend un profil synthétique qualifié et la relecture du lot exact.
