@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { townBuildingArt } from '../../web/town/building-art.mjs'
+import { townBuildingArt } from '../../generated/web/town/building-art.mjs'
 import { townBuildingNames } from '../../generated/web/town-building-names.mjs'
 import {
   assertInside,

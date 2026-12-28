@@ -38,7 +38,7 @@ export function convertCampaignMovies(){
   movies.push({key:source.key,sourceSha256:source.sha256,width:stream.width,height:stream.height,frameCount:frames.length,fpsNumerator:15,fpsDenominator:1,audioStreams:0,decodedRgbaSha256:sha256(raw),animation,frames,nativeDefinition:{path:defPath,sha256:sha256(fs.readFileSync(path.join(mediaRoot,defPath)))},browser:{path:browserPath,sha256:browserSha,url:'campaign-media/'+browserSha+'.png'}});
  }
  const manifest={schemaVersion:1,contract:'source-campaign-movies-v1',conversion:'Original decoded RGBA pixels, frame order and15fps retained; silent, looping APNG and native PNG frames.',movies};fs.writeFileSync(movieManifest,JSON.stringify(manifest,null,2)+'\n');
- fs.writeFileSync('web/campaign-movie-data.mjs','// Generated lossless presentation of the original silent AVI frames.\nexport const campaignMovieMedia='+JSON.stringify(Object.fromEntries(movies.map(m=>[m.key,{url:m.browser.url,width:m.width,height:m.height,frames:m.frameCount,fps:15}])),null,2)+';\n');
+ fs.writeFileSync('generated/web/campaign-movie-data.mjs','// Generated lossless presentation of the original silent AVI frames.\nexport const campaignMovieMedia='+JSON.stringify(Object.fromEntries(movies.map(m=>[m.key,{url:m.browser.url,width:m.width,height:m.height,frames:m.frameCount,fps:15}])),null,2)+';\n');
  return checkCampaignMovies();
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))process.argv.includes('--check')?checkCampaignMovies():convertCampaignMovies();

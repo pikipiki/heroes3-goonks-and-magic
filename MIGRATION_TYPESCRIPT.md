@@ -4,6 +4,38 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## Conversion des 35 fichiers restants de P04, P05 et P07
+
+Convertir les fichiers entiers en TypeScript strict et retirer les anciennes
+sources manuelles. Conserver les URL publiques, les fonctions et l’apparence.
+N’extraire une expression que si elle aide à terminer son fichier. Abandonner
+les quatre candidats différés du Circuit A : `skill-tree-known-ids`,
+`kingdom-ranking-metric`, `kingdom-ranking-metric-tab` et
+`battle-unit-subtitle`.
+
+| Lot | Périmètre |
+| --- | --- |
+| 1 | Les sept fichiers de données de `web/` : médias et films, profils de combat, portraits, icônes et bâtiments. Pour une sortie de script, corriger la génération et placer la sortie sous `generated/`. |
+| 2 | Les 18 modules de `src/ui` et les cinq de `web/ui`. DeepSeek écrit fichier par fichier, avec types et usages. Codex garde `src/ui/game/services.jsx` et `src/ui/runtime.mjs`. Supprimer `src/ui` une fois tous les usages déplacés. |
+| 3 | `web/mobile-viewport.mjs`, puis `web/mobile.mjs`, découpé par responsabilité en plusieurs petites PR. |
+| 4 | `web/engine-startup.mjs` et `web/temporary-startup.mjs`. Proposer de conserver `web/coi-serviceworker.js`, code tiers, via une exception documentée. Compter cette exception séparément dans le bilan. |
+
+Travailler sans sous-agent et limiter les jetons. Limite de 5 USD pour les
+nouveaux appels DeepSeek. Après trois blocages sur un fichier, le mettre de
+côté, consigner le diagnostic et continuer. Enchaîner les lots sans attendre.
+
+Relire chaque diff. Préparer de petites PR lisibles et regrouper leurs commits
+pour un seul contrôle complet, une seule publication GitHub Pages et un seul
+essai Safari par lot. Fusionner seulement si le contrôle complet est vert
+sur le code exact. Corriger ou annuler un échec après publication avant de
+continuer. Actualiser le relais et le nombre de fichiers restant sur 35
+après chaque lot.
+
+Base de reprise : `origin/main` à `66057287`. Le [Circuit A](docs/typescript-migration/lots/SESSION-circuit-a.md)
+a publié les seize modules précédents. Pages et Safari ont passé sur cette
+base. Le lot 1 déplace sept sorties, ce qui laisse **28 fichiers sur 35**
+sur la branche de travail. Qualifier et publier le lot 1 avant de passer au lot 2.
+
 ## Suivi commun à Codex, Claude et Antigravity
 
 P05. Le lot commun du circuit A est [qualifié](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52332330812) sur `cad21a2b`. Pages et Safari sont à vérifier.
@@ -440,7 +472,7 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 | Règles d’accessibilité | Alternative d’image dans la [PR 84](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/84), prévention du clic seul dans la [PR 85](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/85), nom des boutons à icône dans la [PR 86](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/86). Leur qualification complète est lancée depuis la pile des 46 stories. |
 | Corrections accessibilité | La [PR 92](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/92) adapte les tests, la [PR 93](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/93) rend les dialogues inertes à la fermeture et la [PR 94](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/94) corrige les guildes. Storybook, axe et les comparaisons Storybook passent sur [51822281675](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51822281675). La copie des nouvelles règles dans la fixture ESLint est corrigée et la couverture complète reste à relancer. |
 | Autres lots préparés | Les 46 stories, les trois règles et les corrections axe sont [en qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51822281675). Le guidage du combat est dans la [PR 74](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/74), les directions MUI dans la [PR 90](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/90), les dépendances et la normalisation des codes en ligne dans les PR [89](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/89) et [91](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/91). |
-| Dernier relais | [Circuit A, P04, P05 et P07](docs/typescript-migration/lots/SESSION-circuit-a.md) |
+| Dernier relais | [Conversion des 35 fichiers P04, P05 et P07](docs/typescript-migration/lots/SESSION-2026-12-28-conversion-35.md) |
 | Porte avant migration | G0 à G5 ont une [preuve commune](docs/typescript-migration/lots/PORTES-validation-commune-2026-12-23.md) sur `aabf4236`. Une régression rouvre la porte concernée. |
 | Preuve de couverture | [Qualification P05](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189706429). 992 entrées à 100 % aux quatre mesures. 101 tâches réussies et deux mesures reprises du précontrôle. |
 | Inventaire | [Base historique](docs/typescript-migration/inventory-baseline.csv) à `af811174`, 1 500 entrées. Au bilan, 2 060 MJS/JSX suivis, dont 560 ajoutés. Qualifier les tests, outils, prototypes et générés avant de chiffrer le portage |

@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "a24e59a995390c07c5cd57e9526dd920a1dd4183",
+  "sourceCommit": "6605728774a13db24b905759b63ad4397ebfb043",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 4118,
-    "comments": 1004,
-    "commentLines": 1208,
-    "fullCommentOnlyLines": 1188,
+    "files": 4195,
+    "comments": 992,
+    "commentLines": 1196,
+    "fullCommentOnlyLines": 1176,
     "mixedLines": 20,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1188
+    "narrativeCandidateLines": 1176
   },
   "areas": {
     "docs": {
@@ -29,28 +29,28 @@
       "narrativeCandidateLines": 0
     },
     "scripts": {
-      "files": 341,
+      "files": 342,
       "comments": 452,
       "fullCommentOnlyLines": 612,
       "narrativeCandidateLines": 612
     },
     "src": {
-      "files": 1621,
+      "files": 1671,
       "comments": 34,
       "fullCommentOnlyLines": 32,
       "narrativeCandidateLines": 32
     },
     "tests": {
-      "files": 1061,
+      "files": 1094,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
     },
     "web": {
-      "files": 17,
-      "comments": 62,
-      "fullCommentOnlyLines": 61,
-      "narrativeCandidateLines": 61
+      "files": 10,
+      "comments": 50,
+      "fullCommentOnlyLines": 49,
+      "narrativeCandidateLines": 49
     },
     "work/browser-tests": {
       "files": 859,
@@ -1200,12 +1200,6 @@
     "tests/wasm-constant.test.mjs": {
       "49986e33fa68851ba608382f3fc5bbdbd44c17cab099c0ee7f2d8de11aae0cb3": 1
     },
-    "web/campaign-media-data.mjs": {
-      "18c647bdb334d75a30aec75b4f274a5836724607a2d2e2fe2d9e1c200c52a471": 1
-    },
-    "web/campaign-movie-data.mjs": {
-      "5202c92fbd2f83fbc75364db15a7d4a2efb2958a4766efc6832eefb23c6db324": 1
-    },
     "web/coi-serviceworker.js": {
       "7e4b68421ee3af07c3e53d1bf859abeed2b65d9e67477405b4ffeb47f7839691": 1,
       "cc006db555337cf2290aead51d8bbf7883a187e3c3756626c908e82601914dcd": 1,
@@ -1219,19 +1213,10 @@
       "f5ddc5fbfd40153e060b959135318cfc90d07ee13846f05f4e037a269c05f14f": 1,
       "2cdf46424ab780482c12109b839306b27b2963fee5982513c56ebc08c1cf3ca0": 1
     },
-    "web/creature-combat-profiles-data.mjs": {
-      "ffcdd2728ab17d06fe9d98f6bee1e59fc1362ac731676d03758054beb655159b": 1
-    },
     "web/engine-startup.mjs": {
       "fbe3766b36896c142493d4201b93e1b3ad5b7fcf890dd9ed03281e5fe1cc20a8": 1,
       "ab01e70306b7e12217aaaba699f955cddb14860e20a16edcaafd213d3e9187b7": 1,
       "76ca8475a0f9b81ac4533a63eb76c49c36a765270435ec6177b7263d267a8b3f": 1
-    },
-    "web/goonk-hd-portraits-data.mjs": {
-      "26ca48867a2392bbb75010fcceb0983071708f350163d29ce3773a72bcae57e8": 1
-    },
-    "web/goonk-hero-portraits-data.mjs": {
-      "104d3f40a97ef4323c27ab5db2ee593e1424f8a46fea656869d1c5f254a4d61a": 1
     },
     "web/mobile-viewport.mjs": {
       "601d823bac9b0120dbd362296186a6dfdf8ec48c3f0f3f718639f5860998c52d": 1,
@@ -1263,9 +1248,6 @@
       "276d51303140d3995b7a77410b0ca5d76f524eedaffe9b29aba0bfd19fa50711": 1,
       "004fc1fe03f3003e044dd17c5293b99f7d0446fb779598421cb2e601cc8e1b2d": 1,
       "db74b3bcebc07cc845a0e94e4121041574c2b64b2f85d8d477452d16ea4dadfc": 1
-    },
-    "web/spell-icons-data.mjs": {
-      "d73c92713e449f4a2949b624579492aafed8906f7264b113c764cdb5febfd3cc": 1
     },
     "web/temporary-startup.mjs": {
       "7a2850a2f58a28d4fbe6b1e15332d32f725bd73410ea0f3ab7c4abe50b5b1ad5": 1

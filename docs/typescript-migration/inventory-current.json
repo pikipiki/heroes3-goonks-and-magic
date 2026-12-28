@@ -1374,10 +1374,20 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/campaign-media-data.mjs": {
+    "role": "generated_reproducible",
+    "owner": "P04",
+    "evidence": "scripts/era-bridge/campaigns/import-media.mjs"
+  },
   "generated/web/campaign-media.mjs": {
     "evidence": "src/browser/campaign-media.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
+  },
+  "generated/web/campaign-movie-data.mjs": {
+    "role": "generated_reproducible",
+    "owner": "P04",
+    "evidence": "scripts/era-bridge/campaigns/convert-movies.mjs"
   },
   "generated/web/campaign-pictures.mjs": {
     "evidence": "src/browser/campaign-pictures.mts (pnpm --dir tests/quality run build:browser)",
@@ -1478,6 +1488,11 @@
     "evidence": "src/browser/creature-advice-dialog.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
+  },
+  "generated/web/creature-combat-profiles-data.mjs": {
+    "role": "generated_reproducible",
+    "owner": "P04",
+    "evidence": "scripts/build-creature-combat-profiles.mjs"
   },
   "generated/web/creature-combat-traits.mjs": {
     "evidence": "src/browser/creature-combat-traits.mts (pnpm --dir tests/quality run build:browser)",
@@ -1954,10 +1969,20 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/goonk-hd-portraits-data.mjs": {
+    "role": "generated_reproducible",
+    "owner": "P04",
+    "evidence": "scripts/pack-goonk-hd-portraits.mjs"
+  },
   "generated/web/goonk-hd-portraits.mjs": {
     "evidence": "src/browser/goonk-hd-portraits.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
+  },
+  "generated/web/goonk-hero-portraits-data.mjs": {
+    "role": "generated_reproducible",
+    "owner": "P04",
+    "evidence": "scripts/build-goonk-hero-portraits.mjs"
   },
   "generated/web/henchman-sheet.mjs": {
     "evidence": "src/browser/henchman-sheet.mts (pnpm --dir tests/quality run build:browser)",
@@ -2869,6 +2894,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/spell-icons-data.mjs": {
+    "role": "generated_reproducible",
+    "owner": "P04",
+    "evidence": "scripts/pack-spell-icons.mjs"
+  },
   "generated/web/spell-icons.mjs": {
     "evidence": "src/browser/spell-icons.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3093,6 +3123,11 @@
     "evidence": "src/browser/town-services.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
+  },
+  "generated/web/town/building-art.mjs": {
+    "role": "generated_reproducible",
+    "owner": "P04",
+    "evidence": "work/browser-tests/build-town-portrait-art.mjs"
   },
   "generated/web/town/eighth/building-art.mjs": {
     "evidence": "src/browser/town/eighth/building-art.mts (pnpm --dir tests/quality run build:browser)",
@@ -14747,10 +14782,20 @@
     "owner": "frontend",
     "role": "removed"
   },
+  "web/campaign-media-data.mjs": {
+    "role": "removed",
+    "owner": "P04",
+    "evidence": "generated/web/campaign-media-data.mjs"
+  },
   "web/campaign-media.mjs": {
     "evidence": "Déplacé vers generated/web/campaign-media.mjs, URL publique inchangée.",
     "owner": "frontend",
     "role": "removed"
+  },
+  "web/campaign-movie-data.mjs": {
+    "role": "removed",
+    "owner": "P04",
+    "evidence": "generated/web/campaign-movie-data.mjs"
   },
   "web/campaign-setup.mjs": {
     "evidence": "Déplacé vers generated/web/campaign-setup.mjs, URL publique inchangée.",
@@ -14786,6 +14831,11 @@
     "evidence": "Déplacé vers generated/web/creature-advice-dialog.mjs, URL publique inchangée.",
     "owner": "frontend",
     "role": "removed"
+  },
+  "web/creature-combat-profiles-data.mjs": {
+    "role": "removed",
+    "owner": "P04",
+    "evidence": "generated/web/creature-combat-profiles-data.mjs"
   },
   "web/creature-exchange-advisor.mjs": {
     "evidence": "Déplacé vers generated/web/creature-exchange-advisor.mjs, URL publique inchangée.",
@@ -14857,10 +14907,20 @@
     "owner": "frontend",
     "role": "removed"
   },
+  "web/goonk-hd-portraits-data.mjs": {
+    "role": "removed",
+    "owner": "P04",
+    "evidence": "generated/web/goonk-hd-portraits-data.mjs"
+  },
   "web/goonk-hd-portraits.mjs": {
     "evidence": "Déplacé vers generated/web/goonk-hd-portraits.mjs, URL publique inchangée.",
     "owner": "frontend",
     "role": "removed"
+  },
+  "web/goonk-hero-portraits-data.mjs": {
+    "role": "removed",
+    "owner": "P04",
+    "evidence": "generated/web/goonk-hero-portraits-data.mjs"
   },
   "web/henchman-sheet.mjs": {
     "evidence": "Déplacé vers generated/web/henchman-sheet.mjs, URL publique inchangée.",
@@ -15117,6 +15177,11 @@
     "owner": "frontend",
     "role": "removed"
   },
+  "web/spell-icons-data.mjs": {
+    "role": "removed",
+    "owner": "P04",
+    "evidence": "generated/web/spell-icons-data.mjs"
+  },
   "web/spell-icons.mjs": {
     "evidence": "Déplacé vers generated/web/spell-icons.mjs, URL publique inchangée.",
     "owner": "frontend",
@@ -15211,6 +15276,11 @@
     "evidence": "Déplacé vers generated/web/town-services.mjs, URL publique inchangée.",
     "owner": "frontend",
     "role": "removed"
+  },
+  "web/town/building-art.mjs": {
+    "role": "removed",
+    "owner": "P04",
+    "evidence": "generated/web/town/building-art.mjs"
   },
   "web/town/eighth/building-art.mjs": {
     "evidence": "Déplacé vers generated/web/town/eighth/building-art.mjs, URL publique inchangée.",

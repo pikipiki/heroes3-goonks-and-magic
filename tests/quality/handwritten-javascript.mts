@@ -6,6 +6,15 @@ import { git } from './git-quality.mjs'
 
 export const JAVASCRIPT_BASELINE =
   'tests/quality/handwritten-javascript-baseline.json'
+const GENERATED_CATALOGS = [
+  'generated/web/campaign-media-data.mjs',
+  'generated/web/campaign-movie-data.mjs',
+  'generated/web/creature-combat-profiles-data.mjs',
+  'generated/web/goonk-hd-portraits-data.mjs',
+  'generated/web/goonk-hero-portraits-data.mjs',
+  'generated/web/spell-icons-data.mjs',
+  'generated/web/town/building-art.mjs',
+]
 const JAVASCRIPT = /\.[cm]?jsx?$/u
 const FILE_NAME = /\/?[^/]+$/u
 const repositoryRoot = fileURLToPath(new URL('../..', import.meta.url))
@@ -52,13 +61,16 @@ function checkGeneratedFiles(
   let violations = 0
 
   for (const file of generated) {
-    if (!expected.has(file)) {
+    if (!expected.has(file) && !GENERATED_CATALOGS.includes(file)) {
       console.error(`${file} has no browser TypeScript source.`)
       violations++
     }
   }
 
-  for (const file of expected) {
+  const catalogs = GENERATED_CATALOGS.filter((file) => tracked.has(file))
+  const required = [...expected].concat(catalogs)
+
+  for (const file of required) {
     const served = file.replace(/^generated\//u, '')
 
     if (!tracked.has(file) || tracked.has(served)) {
@@ -78,6 +90,10 @@ function handwrittenJavascript(
   const emitted = new Set(
     sources.map((source) => storedModule(source, generatedWeb)),
   )
+
+  for (const catalog of GENERATED_CATALOGS) {
+    emitted.add(catalog)
+  }
 
   return files.filter((file) => JAVASCRIPT.test(file) && !emitted.has(file))
 }

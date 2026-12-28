@@ -3,40 +3,18 @@
   "lifecycle": [],
   "coverage": {
     "modules": [
-      "generated/web/creature-ability-key.mjs",
-      "generated/web/evolution-card-disabled.mjs",
-      "generated/web/recruitment-creature-disabled.mjs",
-      "generated/web/building-prerequisites-visible.mjs",
-      "generated/web/building-prerequisite-variant.mjs",
-      "generated/web/building-construction-disabled.mjs",
-      "generated/web/hero-hire-disabled.mjs",
-      "generated/web/skill-tree-subtitle.mjs",
-      "generated/web/battle-action-disabled.mjs",
-      "generated/web/market-exchange-disabled.mjs",
-      "generated/web/market-quantity-disabled.mjs",
-      "generated/web/market-trade-selection.mjs",
-      "generated/web/kingdom-ranking-player-options.mjs",
-      "generated/web/kingdom-ranking-rank-label.mjs",
-      "generated/web/battle-result-stats-label.mjs",
-      "generated/web/hero-hire-inspection-tab.mjs"
+      "generated/web/campaign-media-data.mjs",
+      "generated/web/campaign-movie-data.mjs",
+      "generated/web/creature-combat-profiles-data.mjs",
+      "generated/web/goonk-hd-portraits-data.mjs",
+      "generated/web/goonk-hero-portraits-data.mjs",
+      "generated/web/spell-icons-data.mjs",
+      "generated/web/town/building-art.mjs",
+      "tests/quality/handwritten-javascript.mts"
     ],
     "tests": [
-      "tests/quality/creature-ability-key.test.mts",
-      "tests/quality/evolution-card-disabled.test.mts",
-      "tests/quality/recruitment-creature-disabled.test.mts",
-      "tests/quality/building-prerequisites-visible.test.mts",
-      "tests/quality/building-prerequisite-variant.test.mts",
-      "tests/quality/building-construction-disabled.test.mts",
-      "tests/quality/hero-hire-disabled.test.mts",
-      "tests/quality/skill-tree-subtitle.test.mts",
-      "tests/quality/battle-action-disabled.test.mts",
-      "tests/quality/market-exchange-disabled.test.mts",
-      "tests/quality/market-quantity-disabled.test.mts",
-      "tests/quality/market-trade-selection.test.mts",
-      "tests/quality/kingdom-ranking-player-options.test.mts",
-      "tests/quality/kingdom-ranking-rank-label.test.mts",
-      "tests/quality/battle-result-stats-label.test.mts",
-      "tests/quality/hero-hire-inspection-tab.test.mts"
+      "tests/quality/static-data-catalogs.test.mjs",
+      "tests/quality/handwritten-javascript.test.mts"
     ]
   },
   "visual": [
@@ -44,22 +22,9 @@
       "suite": "gameplay",
       "screens": [
         "battle",
-        "battle-result",
-        "commander-tree",
         "creature",
-        "creature-upgrades",
         "hall",
-        "market",
-        "recruit",
-        "recruit-single",
-        "tavern",
-        "thieves-rankings"
-      ]
-    },
-    {
-      "suite": "battle-results",
-      "screens": [
-        "battle-result-defeat"
+        "tavern"
       ]
     }
   ],

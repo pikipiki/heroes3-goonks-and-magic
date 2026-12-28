@@ -66,6 +66,27 @@ it('accepts a browser output in generated', () => {
   )
 })
 
+it('accepts a reproducible catalog only at its generated path', () => {
+  const catalog = 'generated/web/campaign-media-data.mjs'
+  const error = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+
+  try {
+    listSources.mockReturnValueOnce([]).mockReturnValueOnce([])
+    listedFiles.mockReturnValueOnce(catalog)
+    listedFiles.mockReturnValueOnce(
+      [catalog, 'web/campaign-media-data.mjs'].join('\0'),
+    )
+
+    expect(reportHandwrittenJavascript([], undefined)).toBe(0)
+    expect(reportHandwrittenJavascript([], undefined)).toBe(1)
+    expect(error).toHaveBeenCalledWith(
+      `Store the browser output only at ${catalog}.`,
+    )
+  } finally {
+    error.mockRestore()
+  }
+})
+
 it('rejects unknown files, missing outputs and copies outside generated', () => {
   const sources = [
     'src/browser/engine/orders.mts',

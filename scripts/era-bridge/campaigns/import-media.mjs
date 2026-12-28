@@ -33,7 +33,7 @@ export function importCampaignMedia(cmpRoot,portraitRoot){
  for(const {destination,bytes}of files){const target=path.join(mediaRoot,destination);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,bytes);}
  fs.mkdirSync(path.dirname(mediaManifest),{recursive:true});fs.writeFileSync(mediaManifest,JSON.stringify(manifest,null,2)+'\n');
  const records=Object.fromEntries(manifest.images.map(({key,url,width,height})=>[key,{url,width,height}]));
- fs.writeFileSync('web/campaign-media-data.mjs','// Generated from unchanged original WoG artwork.\nexport const campaignMedia='+JSON.stringify(records,null,2)+';\n');return manifest;
+ fs.writeFileSync('generated/web/campaign-media-data.mjs','// Generated from unchanged original WoG artwork.\nexport const campaignMedia='+JSON.stringify(records,null,2)+';\n');return manifest;
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  if(process.argv.length!==4)throw Error('Usage: import-media.mjs <Cmp.res directory> <story portraits directory>');
