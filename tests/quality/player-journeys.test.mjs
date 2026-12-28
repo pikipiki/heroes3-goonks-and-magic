@@ -136,6 +136,17 @@ it('follows package scripts and Vitest filters to the called files', () => {
   expect(lifecycle('tests/autosave.test.mjs')).toBe(false)
 })
 
+it('keeps JavaScript and TypeScript root tests in the Node suite', () => {
+  const suites = workflowJob(
+    context.read('.github/workflows/qualify-lot.yml'),
+    'suites',
+  )
+  const invoked = calledControls(suites, context)
+
+  expect(invoked('tests/autosave.test.mjs')).toBe(true)
+  expect(invoked('tests/autosave.test.mts')).toBe(true)
+})
+
 it('finds a real engine journey only in the lists of the engine job', () => {
   const file = 'work/browser-tests/new-game-in-session-e2e.mjs'
   const workflow = context.read('.github/workflows/qualify-lot.yml')

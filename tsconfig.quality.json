@@ -14,7 +14,7 @@
       "playwright": ["./tests/quality/node_modules/playwright"]
     }
   },
-  "include": ["tests/quality/**/*.mts", "work/browser-tests/**/*.mts"],
+  "include": ["tests/*.test.mts", "tests/quality/**/*.mts", "work/browser-tests/**/*.mts"],
   "exclude": ["tests/quality/node_modules"],
   "files": [
     "src/browser/battle-sprite-bounds.d.mts",

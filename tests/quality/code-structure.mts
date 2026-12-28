@@ -12,6 +12,7 @@ import type { TSESLint } from '@typescript-eslint/utils'
 
 export const STRUCTURE_BASELINE = 'tests/quality/code-structure-baseline.json'
 const TYPED_SOURCE = /(?<!\.d)\.(?:mts|tsx?)$/u
+const ROOT_NODE_TEST = /^tests\/[^/]+\.test\.mts$/u
 const TEST_SOURCE = /(?:(?<!\.d)\.mts|\.test\.mjs)$/u
 
 const SHORT_BINDING = {
@@ -69,7 +70,8 @@ export function structureProblems(source: string, filePath: string): string[] {
 export function currentStructureProblems(): Record<string, number> {
   const sources = countDirectory(structureProblems, 'src', TYPED_SOURCE)
   const tests = countDirectory(structureProblems, 'tests/quality', TEST_SOURCE)
-  const counts = [...sources, ...tests]
+  const rootTests = countDirectory(structureProblems, 'tests', ROOT_NODE_TEST)
+  const counts = [...sources, ...tests, ...rootTests]
 
   return Object.fromEntries(counts)
 }
