@@ -113,3 +113,7 @@ la limite. Le dépôt privé conserve le guide et la reprise du lot.
 ## Groupe P05 intégré pour qualification
 
 Modules market-exchange-disabled, market-quantity-disabled, market-trade-selection, kingdom-ranking-player-options, kingdom-ranking-rank-label. Diffs relus et résultats des contrôles ciblés et de la relecture dans [Circuit A](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52327116793). La branche d’intégration reçoit un précontrôle et une qualification commune avant publication et vérification Safari.
+
+## Groupe P05 intégré pour qualification
+
+Modules creature-ability-key, recruitment-creature-disabled, hero-hire-disabled, hero-hire-inspection-tab. Diffs relus et résultats des contrôles ciblés et de la relecture dans [Circuit A](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52327116793). La branche d’intégration reçoit un précontrôle et une qualification commune avant publication et vérification Safari.

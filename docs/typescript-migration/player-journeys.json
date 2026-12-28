@@ -2347,7 +2347,8 @@
         "web/creature-rank-model.mjs",
         "web/creature-preview-source.mjs",
         "web/creature-portraits.mjs",
-        "web/creature-combat-profiles-data.mjs"
+        "web/creature-combat-profiles-data.mjs",
+        "web/creature-ability-key.mjs"
       ],
       "success": {
         "proof": [
@@ -2684,7 +2685,8 @@
         "web/recruitment-hall-preview.mjs",
         "web/recruitment-summary.mjs",
         "web/resources.mjs",
-        "web/recruitment-roster-columns.mjs"
+        "web/recruitment-roster-columns.mjs",
+        "web/recruitment-creature-disabled.mjs"
       ],
       "success": {
         "proof": [
@@ -2849,7 +2851,7 @@
     {
       "name": "Engager un héros à la taverne",
       "area": "Ville",
-      "code": ["web/mobile-tavern.mjs", "web/tavern-portraits.mjs"],
+      "code": ["web/mobile-tavern.mjs", "web/tavern-portraits.mjs", "web/hero-hire-disabled.mjs", "web/hero-hire-inspection-tab.mjs"],
       "success": {
         "proof": [
           {

@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P05. Circuit A prépare creature-ability-key, recruitment-creature-disabled, hero-hire-disabled, hero-hire-inspection-tab.
+
 P05. Circuit A prépare market-exchange-disabled, market-quantity-disabled, market-trade-selection, kingdom-ranking-player-options, kingdom-ranking-rank-label.
 
 P05. Circuit A prépare building-prerequisites-visible, building-prerequisite-variant, building-construction-disabled, evolution-card-disabled.

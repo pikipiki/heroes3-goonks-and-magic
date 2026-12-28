@@ -1459,6 +1459,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/creature-ability-key.mjs": {
+    "evidence": "src/browser/creature-ability-key.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/creature-advice-dialog.mjs": {
     "evidence": "src/browser/creature-advice-dialog.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -1996,6 +2001,16 @@
   },
   "generated/web/hero-exchange.mjs": {
     "evidence": "src/browser/hero-exchange.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hero-hire-disabled.mjs": {
+    "evidence": "src/browser/hero-hire-disabled.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/hero-hire-inspection-tab.mjs": {
+    "evidence": "src/browser/hero-hire-inspection-tab.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -2621,6 +2636,11 @@
   },
   "generated/web/recruitment-batch.mjs": {
     "evidence": "src/browser/recruitment-batch.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/recruitment-creature-disabled.mjs": {
+    "evidence": "src/browser/recruitment-creature-disabled.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4001,6 +4021,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/creature-ability-key.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/creature-ability-key.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/creature-advice-dialog.mts": {
     "control": "emitted",
     "evidence": "tests/quality/creature-advice-dialog.dom.test.mjs",
@@ -4646,6 +4672,18 @@
   "src/browser/hero-exchange.mts": {
     "control": "emitted",
     "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-hire-disabled.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-hire-disabled.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/hero-hire-inspection-tab.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/hero-hire-inspection-tab.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5396,6 +5434,12 @@
   "src/browser/recruitment-batch.mts": {
     "control": "emitted",
     "evidence": "tests/quality/recruitment-batch.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/recruitment-creature-disabled.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/recruitment-creature-disabled.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11030,6 +11074,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/creature-ability-key.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/creature-advice-dialog.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -11616,6 +11665,16 @@
   },
   "tests/quality/hero-exchange.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/hero-hire-disabled.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/hero-hire-inspection-tab.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -13057,6 +13116,11 @@
   },
   "tests/quality/recruitment-batch.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/recruitment-creature-disabled.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
