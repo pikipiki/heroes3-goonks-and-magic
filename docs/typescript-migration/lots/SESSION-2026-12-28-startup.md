@@ -47,3 +47,9 @@ Attendre Pages et Safari des lots UI puis mobile avant le précontrôle P07.
 La publication UI à `f8051f46` et le rattachement mobile `a7dc665f` sont
 intégrés. Le candidat de démarrage conserve ses deux ports et l’exception
 proposée. Attendre la publication du lot mobile pour son précontrôle.
+
+Le commit de publication mobile `dad502f5` est intégré. Sa qualification
+`52408411552` est verte, et Pages `52411709141` tourne. Les types des quatre
+projets, l’émission des modules et le registre passent sur ce nouvel
+assemblage. Lancer le précontrôle sans publication. Attendre Pages mobile
+pour sa référence visuelle et Safari mobile avant toute publication.
