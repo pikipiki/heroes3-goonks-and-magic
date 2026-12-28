@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P04. Les tests mobiles nettoient les minuteurs réels de leur navigateur simulé dans la fixture commune. Les 33 tests ciblés passent.
+
 P04. L’essai du chargement interrompu arrête les intervalles qu’il possède avant de rendre le navigateur de test. Rejouer le fragment de couverture qui a relevé un appel différé après sa fermeture.
 
 P04. Les décisions mobiles du premier lot DeepSeek reprennent sur les sélecteurs P05 publiés. Les suites isolées ont vérifié le rattachement de la source mobile aux témoins natifs. Le précontrôle complet vérifie la composition exacte.

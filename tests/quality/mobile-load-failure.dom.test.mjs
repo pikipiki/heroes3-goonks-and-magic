@@ -1,5 +1,5 @@
 import { screen } from 'storybook/test'
-import { afterAll, beforeAll, expect, it, vi } from 'vitest'
+import { afterAll, beforeAll, expect, it } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
@@ -18,21 +18,15 @@ const saves = {
   maps: [{ index: 0, name: 'Arrogance', file: 'SAVES/Before the siege' }],
 }
 let environment
-let intervals
 
 beforeAll(async () => {
   environment = installMobileEnv({ language: 'en' })
-  intervals = vi.spyOn(window, 'setInterval')
   localeSession.language = 'en'
   await import('../../web/mobile.mjs')
 })
 
 afterAll(() => {
   installScreenComponents().dispose()
-  for (const result of intervals.mock.results) {
-    if (result.type === 'return') window.clearInterval(result.value)
-  }
-  intervals.mockRestore()
   environment.restore()
   document.body.replaceChildren()
 })

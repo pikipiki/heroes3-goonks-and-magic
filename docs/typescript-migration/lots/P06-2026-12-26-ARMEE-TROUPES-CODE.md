@@ -1168,3 +1168,5 @@ La composition reprend le code et les preuves sur la publication P05. Vérifier 
 ## Rejeu du deuxième fragment de couverture P04
 
 Les 1 033 assertions du deuxième fragment passent. Le navigateur de test du chargement interrompu rend ses variables globales alors que son intervalle de viewport reste actif. Le test arrête les intervalles qu’il a observés avant de restaurer ses variables, et les assertions restent identiques. Le test ciblé passe. Rejouer uniquement le fragment 2, puis les quatre fragments et le rapprochement du précontrôle exact.
+
+La tentative Pages P05 signale aussi un intervalle de navigation qui survit à la fin du navigateur simulé. Le nettoyage passe dans la fixture mobile partagée et garde intactes les horloges simulées. Les 33 tests ciblés couvrent la navigation, le chargement, le geste de carte et la construction. Rejouer les suites sur ce SHA avant le précontrôle complet.
