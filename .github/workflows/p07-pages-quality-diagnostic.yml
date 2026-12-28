@@ -1,0 +1,52 @@
+name: Diagnose Pages quality on P07
+on:
+  push:
+    branches: ['pilot/p07-pages-quality-*']
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - id: checkout_first
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/**/*.zip
+            !/outputs/**/*.gz
+            !/outputs/**/*.png
+          sparse-checkout-cone-mode: false
+      - if: steps.checkout_first.outcome == 'failure'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/**/*.zip
+            !/outputs/**/*.gz
+            !/outputs/**/*.png
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install the same pinned packages as Pages
+        run: |
+          npm install --global pnpm@12.3.4 --ignore-scripts
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+          pnpm --dir work/browser-tests install --frozen-lockfile --ignore-scripts
+          pnpm run build:ui
+      - name: Reproduce the full unsharded Vitest step from Pages
+        timeout-minutes: 10
+        run: pnpm --dir tests/quality run test
+      - name: Check DOM ownership against the same historical reference
+        timeout-minutes: 3
+        run: |
+          git fetch --no-tags --depth=1 origin afb9ebd7158a73516e4f9555b1b73b53fa9bef45
+          pnpm --dir tests/quality run check:dom
