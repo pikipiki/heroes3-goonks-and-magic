@@ -5,7 +5,8 @@ export function marketExchangeDisabled(
   give,
   receive,
 ) {
-  if (!hasTradeAction || busy || !canTrade) {
+  const canRequestTrade = hasTradeAction && !busy
+  if (!canRequestTrade || !canTrade) {
     return true
   }
   const areTradeValuesEqual = give === receive

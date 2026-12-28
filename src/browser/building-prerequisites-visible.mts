@@ -8,5 +8,6 @@ export function buildingPrerequisitesVisible(
   }
 
   const hasPrerequisites = count > MINIMUM_VISIBLE_COUNT
+
   return hasPrerequisites
 }

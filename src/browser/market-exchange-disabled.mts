@@ -5,7 +5,8 @@ export function marketExchangeDisabled(
   give: string | number,
   receive: string | number,
 ): boolean {
-  if (!hasTradeAction || busy || !canTrade) {
+  const canRequestTrade = hasTradeAction && !busy
+  if (!canRequestTrade || !canTrade) {
     return true
   }
 

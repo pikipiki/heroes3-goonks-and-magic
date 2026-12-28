@@ -121,3 +121,5 @@ Modules creature-ability-key, recruitment-creature-disabled, hero-hire-disabled,
 ## Groupe P05 intégré pour qualification
 
 Modules skill-tree-subtitle, battle-action-disabled, battle-result-stats-label. Diffs relus et résultats des contrôles ciblés et de la relecture dans [Circuit A](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52327116793). La branche d’intégration reçoit un précontrôle et une qualification commune avant publication et vérification Safari.
+
+Le premier précontrôle a couvert les seize modules et les écrans. La tâche suites a demandé deux lignes vides, une condition nommée et la réduction de 7 à 6 dans la référence de lisibilité historique. Ces corrections préservent les mêmes résultats. Le précontrôle reprend sur ce commit.
