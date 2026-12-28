@@ -1,9 +1,11 @@
+import { createRequire } from 'node:module'
 import { screen, userEvent } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
 import { batchGameMount } from '../../web/game-mount.mjs'
 import { ROOT } from '../../web/asset-cache.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { controlNetworkLimits } from './network-limit-fixture.mjs'
+import { installHostingMessages } from './hosting-entry-fixture.mts'
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -113,10 +115,23 @@ const storageButton = (name) => screen.queryByRole('button', { name })
 
 const pressStorageButton = (name) => userEvent.click(storageButton(name))
 
-async function runHostingScenario(setup) {
-  document.body.innerHTML =
-    '<p id="hosting-status" role="status"></p><div class="spinner-content"></div>'
+const hostingMarkup =
+  '<p id="hosting-status" role="status"></p><div class="spinner-content"></div>'
+const requireFromFixture = createRequire(import.meta.url)
+const { inlineHostingBootScreen } = requireFromFixture(
+  '../../scripts/boot-screen.mjs',
+)
+const hostingPageMarkup = inlineHostingBootScreen('<head></head><body></body>')
 
+async function runHostingScenario(
+  setup,
+  { markup = hostingMarkup, englishCatalogue } = {},
+) {
+  document.body.innerHTML = markup
+
+  const messages = markup
+    ? installHostingMessages(hostingPageMarkup, englishCatalogue)
+    : []
   const reload = vi.fn()
   const replace = vi.fn()
 
@@ -132,14 +147,22 @@ async function runHostingScenario(setup) {
   vi.doMock('../../web/ui/material-components.mjs', () => ({
     createUIElement: (tag) => document.createElement(tag),
   }))
-  setup()
-  await import('../../web/hosting-bootstrap.mjs')
-  vi.doUnmock('../../web/ui/material-components.mjs')
+
+  try {
+    setup()
+    await import('../../web/hosting-bootstrap.mjs')
+  } finally {
+    vi.doUnmock('../../web/ui/material-components.mjs')
+
+    for (const message of messages) {
+      message.remove()
+    }
+  }
 
   return {
     reload,
     replace,
-    status: screen.getByRole('status').textContent,
+    status: screen.queryByRole('status')?.textContent,
   }
 }
 
@@ -149,7 +172,7 @@ it('bootstraps cross-origin isolation across secure, retry, service worker and i
     vi.stubGlobal('crossOriginIsolated', false)
   })
 
-  expect(result.status).toContain('HTTPS')
+  expect(result.status).toBe('Ouvre ce site en HTTPS pour lancer le jeu.')
 
   await pressStorageButton('Réessayer')
 
@@ -160,7 +183,9 @@ it('bootstraps cross-origin isolation across secure, retry, service worker and i
     vi.stubGlobal('crossOriginIsolated', true)
   })
 
-  expect(result.replace).toHaveBeenCalledTimes(1)
+  expect(result.replace).toHaveBeenCalledExactlyOnceWith(
+    new URL('https://example.test/game.html?lang=fr#top'),
+  )
 
   const originalNavigator = globalThis.navigator
 
@@ -170,7 +195,9 @@ it('bootstraps cross-origin isolation across secure, retry, service worker and i
     vi.stubGlobal('navigator', {})
   })
 
-  expect(result.status).toContain('navigateur récent')
+  expect(result.status).toBe(
+    'Ce navigateur ne permet pas le démarrage du moteur. Essaie un navigateur récent.',
+  )
 
   vi.stubGlobal('navigator', originalNavigator)
 
@@ -181,7 +208,9 @@ it('bootstraps cross-origin isolation across secure, retry, service worker and i
     vi.stubGlobal('navigator', { serviceWorker: {} })
   })
 
-  expect(result.status).toContain('bloqué')
+  expect(result.status).toBe(
+    'Le démarrage est bloqué. Autorise les service workers pour ce site, puis réessaie.',
+  )
 
   sessionStorage.clear()
 
@@ -240,13 +269,98 @@ it('reports a timeout when service worker isolation takes too long', async () =>
   })
 
   expect(screen.queryByRole('button', { name: 'Réessayer' })).toBeNull()
+  expect(
+    screen.getByText('Préparation du premier lancement…', { exact: true }),
+  ).toBe(screen.getByRole('status'))
 
   limits[0].expire()
   limits[0].expire()
 
   const result = await timeoutPromise
 
-  expect(result.status).toContain('trop de temps')
+  expect(result.status).toBe(
+    'Le premier lancement prend trop de temps. Recharge la page.',
+  )
   expect(result.reload).not.toHaveBeenCalled()
   expect(screen.getAllByRole('button', { name: 'Réessayer' })).toHaveLength(1)
+})
+
+it('uses the saved language for errors and gives a French fallback for missing messages', async () => {
+  const preferred = await runHostingScenario(() => {
+    localStorage.setItem('heroes-goonk.language', 'en')
+    vi.stubGlobal('isSecureContext', false)
+  })
+
+  expect(preferred.status).toBe('Open this site over HTTPS to start the game.')
+  expect(screen.getByRole('button', { name: 'Try again' })).toBeTruthy()
+
+  const fallback = await runHostingScenario(
+    () => {
+      localStorage.setItem('heroes-goonk.language', 'en')
+      vi.stubGlobal('isSecureContext', false)
+    },
+    { englishCatalogue: null },
+  )
+
+  expect(fallback.status).toBe('Ouvre ce site en HTTPS pour lancer le jeu.')
+  expect(screen.getByRole('button', { name: 'Réessayer' })).toBeTruthy()
+})
+
+it('uses the French catalogue if the saved language or selected catalogue is inaccessible', async () => {
+  const blocked = await runHostingScenario(() => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementationOnce(() => {
+      throw new Error('Storage disabled')
+    })
+    vi.stubGlobal('isSecureContext', false)
+  })
+
+  expect(blocked.status).toBe('Ouvre ce site en HTTPS pour lancer le jeu.')
+
+  const malformed = await runHostingScenario(
+    () => {
+      localStorage.setItem('heroes-goonk.language', 'en')
+      vi.stubGlobal('isSecureContext', false)
+    },
+    { englishCatalogue: '{' },
+  )
+
+  expect(malformed.status).toBe('Ouvre ce site en HTTPS pour lancer le jeu.')
+
+  const invalidMessage = JSON.stringify({
+    'hosting.startup.secureContextRequired': false,
+  })
+
+  const wrongValue = await runHostingScenario(
+    () => {
+      vi.stubGlobal('isSecureContext', false)
+    },
+    { englishCatalogue: invalidMessage },
+  )
+
+  expect(wrongValue.status).toBe('Ouvre ce site en HTTPS pour lancer le jeu.')
+})
+
+it('reports service worker rejection values and supports an incomplete landing shell', async () => {
+  const rejected = await runHostingScenario(() => {
+    vi.stubGlobal('isSecureContext', true)
+    vi.stubGlobal('crossOriginIsolated', false)
+    vi.stubGlobal('navigator', {
+      serviceWorker: {
+        register: vi.fn().mockRejectedValue('Installation indisponible'),
+      },
+    })
+  })
+
+  expect(rejected.status).toBe('Installation indisponible')
+  expect(screen.getByRole('button', { name: 'Réessayer' })).toBeTruthy()
+
+  const noLanding = await runHostingScenario(
+    () => {
+      vi.stubGlobal('isSecureContext', false)
+    },
+    { markup: '' },
+  )
+
+  expect(noLanding.status).toBeUndefined()
+  expect(noLanding.reload).not.toHaveBeenCalled()
 })
