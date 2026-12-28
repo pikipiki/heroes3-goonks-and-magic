@@ -1,10 +1,11 @@
 import { windowOrders } from '../../../browser/engine/game-orders.mjs'
 import { KingdomRankings } from '../../../components/guild/KingdomRankings/KingdomRankings'
 import { RailHeader } from '../../../components/layout/RailHeader/RailHeader'
+import { VerticalTabs } from '../../../components/navigation/VerticalTabs/VerticalTabs'
 import { useSource } from '../../../hooks/useSource'
 import { useTranslation } from '../../../hooks/useTranslation'
 import { useScreenServices } from '../../../providers/ScreenServicesProvider/ScreenServicesProvider'
-import { Box, Typography, VerticalTabs } from '../../../ui/components.mjs'
+import { Box, Typography } from '../../../ui/components.mjs'
 import { guildRankings } from '../../../utils/thievesGuildView'
 import { KingdomDetailsContainer } from '../KingdomDetailsContainer/KingdomDetailsContainer'
 import { KingdomRadarContainer } from '../KingdomRadarContainer/KingdomRadarContainer'
@@ -65,6 +66,10 @@ export function ThievesGuildContainer({
   const screen = useSource(state)
   const { view } = screen
 
+  function selectGuildView(_event: unknown, chosen: GuildViewName): void {
+    actions.chooseView(chosen)
+  }
+
   return (
     <>
       <RailHeader
@@ -73,12 +78,12 @@ export function ThievesGuildContainer({
         closeLabel={translate('common.close')}
         onClose={() => windowOrders.confirm(send)}
       />
-      <VerticalTabs
+      <VerticalTabs<GuildViewName>
         className="guild-view-tabs"
         orientation="responsive"
         label={translate('thievesGuild.views')}
         value={view}
-        onChange={(_event, chosen) => actions.chooseView(chosen)}
+        onChange={selectGuildView}
         items={VIEWS.map((name) => ({
           value: name,
           label: translate(`thievesGuild.${name}`),

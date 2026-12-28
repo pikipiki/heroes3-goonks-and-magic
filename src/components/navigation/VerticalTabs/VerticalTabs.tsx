@@ -1,9 +1,9 @@
 import { Box, Tab, Tabs, useMediaQuery } from '../../../ui/components.mjs'
 
 import type { ReactElement } from 'react'
-import type { VerticalTabsProps } from './VerticalTabs.types'
+import type { VerticalTabsProps, VerticalTabValue } from './VerticalTabs.types'
 
-export function VerticalTabs({
+export function VerticalTabs<Value extends VerticalTabValue>({
   value,
   onChange,
   items = [],
@@ -12,7 +12,7 @@ export function VerticalTabs({
   orientation = 'vertical',
   indicatorSide = 'left',
   ...props
-}: VerticalTabsProps): ReactElement {
+}: VerticalTabsProps<Value>): ReactElement {
   const landscape = useMediaQuery('(orientation: landscape)')
   const isResponsive = orientation === 'responsive'
   const isVertical = isResponsive ? landscape : orientation === 'vertical'

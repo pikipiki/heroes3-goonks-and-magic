@@ -1,3 +1,4 @@
+import { selectKingdomRankingMetric } from "../../browser/kingdom-ranking-selection.mjs";
 import React, { useState, useRef } from "react";
 import { Box, Stack, Typography, TextField, MenuItem, Tabs, Tab, List, ListItem, ListItemText, Alert, Chip, LinearProgress, FormControlLabel, Checkbox, Radio, RadioGroup, FormControl, FormLabel, Slider, Input } from "../components.mjs";
 import { HeroesPanel, HeroesButton, QuantityControl, ConfirmDialog, ActionDock } from "../heroes-kit.mjs";
@@ -11,7 +12,7 @@ export function MarketTradePanel({ resources, value, onChange, quote, iconURL, l
   }} cancelLabel={t("Retour", "Back")} confirmLabel={t("\xC9changer", "Exchange")}><Stack sx={{ gap: 1 }}><Cost cost={quote?.giveCost} iconURL={iconURL} labels={labels} /><Cost cost={quote?.receiveCost} iconURL={iconURL} labels={labels} /></Stack></ConfirmDialog></Stack>;
 }
 export function KingdomRanking({ players, metrics, selectedMetric, onMetric, selectedPlayer, onPlayer, details = [], height = 360 }) {
-  const t = useGameText(), metric = metrics.find((item) => item.id === selectedMetric) || metrics[0];
+  const t = useGameText(), metric = selectKingdomRankingMetric(metrics, selectedMetric);
   return <Stack data-game-component="ranking" sx={{ gap: 1.5 }}><Tabs value={metric?.id ?? false} onChange={(_, id) => onMetric?.(id)} variant="scrollable" aria-label={t("Classements", "Rankings")}>{metrics.map((item) => <Tab key={item.id} label={item.name} value={item.id} disabled={!onMetric} />)}</Tabs><Box sx={{ maxHeight: height, overflow: "auto" }}>{metric ? <List disablePadding>{metric.entries.map((entry) => {
     const player = players.find((item) => item.id === entry.playerId);
     return <ListItem key={entry.playerId} disableGutters sx={{ gap: 1, borderBottom: "1px solid #a5884b" }}><Chip label={entry.known === false ? "\u2014" : entry.rank} /><Picture src={player?.flag} size={24} /><ListItemText primary={player?.name} /><Typography variant="body2">{entry.known === false ? t("Inconnu", "Unknown") : entry.value}</Typography></ListItem>;

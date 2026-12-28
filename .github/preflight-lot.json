@@ -1,42 +1,49 @@
 {
   "storybook": [
-    "src/components/navigation/VerticalTabs/VerticalTabs.stories.tsx"
+    "src/components/navigation/VerticalTabs/VerticalTabs.stories.tsx",
+    "src/components/creature/CreatureRankViewTabs/CreatureRankViewTabs.stories.tsx"
   ],
   "lifecycle": [
-    "material-dialog-select",
     "select-upward"
   ],
   "coverage": {
     "modules": [
-      "generated/web/ui/adaptive-select-geometry.mjs",
-      "generated/web/ui/native-option-label.mjs",
+      "src/components/creature/CreatureRankViewTabs/CreatureRankViewTabs.tsx",
       "src/components/navigation/VerticalTabs/VerticalTabs.tsx",
-      "src/ui/rendered-nodes.mjs",
-      "src/ui/upward-select.mjs"
+      "src/containers/guild/ThievesGuildContainer/ThievesGuildContainer.tsx",
+      "src/containers/spells/SpellbookContainer/SpellbookContainer.tsx",
+      "generated/web/building-project-controls.mjs",
+      "generated/web/hero-hire-preview.mjs",
+      "generated/web/kingdom-radar-labels.mjs",
+      "generated/web/kingdom-ranking-selection.mjs",
+      "generated/web/scenario-card-caption.mjs"
     ],
     "tests": [
+      "src/components/creature/CreatureRankViewTabs/CreatureRankViewTabs.test.tsx",
       "src/components/navigation/VerticalTabs/VerticalTabs.test.tsx",
-      "tests/quality/adaptive-select-geometry.test.mts",
-      "tests/quality/native-option-label.test.mts",
-      "tests/quality/src-ui-controls.dom.test.mjs",
-      "tests/quality/src-ui-runtime-interactions.dom.test.mjs",
-      "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
-      "tests/quality/src-ui-runtime-live-lists.dom.test.mjs",
-      "tests/quality/src-ui-runtime-markup.dom.test.mjs",
-      "tests/quality/src-ui-runtime-overlays.dom.test.mjs"
+      "src/pages/ThievesGuildPage/ThievesGuildPage.test.tsx",
+      "src/pages/SpellbookPage/SpellbookPage.test.tsx",
+      "tests/quality/ui-leaf-decisions.test.mts",
+      "src/i18n/messages.test.ts"
     ]
   },
   "visual": [
     {
       "suite": "gameplay",
       "screens": [
-        "online-create",
-        "recruit",
-        "setup"
+        "spellbook-adventure",
+        "thieves-rankings",
+        "thieves-radar",
+        "creature",
+        "setup",
+        "tavern",
+        "online-scenario"
       ]
     }
   ],
   "engine": [
-    "main menu launch in both browsers"
+    "hero spellbook on webkit",
+    "weekly recruits, forge and thieves guild in both browsers",
+    "paid recruits, tavern, market and loan"
   ]
 }

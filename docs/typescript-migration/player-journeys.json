@@ -583,6 +583,7 @@
       "name": "Choisir un scénario et ses réglages",
       "area": "Menu principal et préparation",
       "code": [
+        "web/scenario-card-caption.mjs",
         "web/lobby-choices.mjs",
         "web/scenario-details.mjs",
         "web/scenario-filters.mjs",
@@ -2583,6 +2584,7 @@
       "name": "Construire un bâtiment",
       "area": "Ville",
       "code": [
+        "web/building-project-controls.mjs",
         "web/town-building-menu.mjs",
         "web/town-building-artwork.mjs",
         "web/town-building-commands.mjs",
@@ -2838,7 +2840,11 @@
     {
       "name": "Engager un héros à la taverne",
       "area": "Ville",
-      "code": ["web/mobile-tavern.mjs", "web/tavern-portraits.mjs"],
+      "code": [
+        "web/hero-hire-preview.mjs",
+        "web/mobile-tavern.mjs",
+        "web/tavern-portraits.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -3058,7 +3064,11 @@
     {
       "name": "Consulter la guilde des voleurs",
       "area": "Ville",
-      "code": ["web/thieves-guild-view.mjs"],
+      "code": [
+        "web/kingdom-radar-labels.mjs",
+        "web/kingdom-ranking-selection.mjs",
+        "web/thieves-guild-view.mjs"
+      ],
       "success": {
         "proof": [
           {
