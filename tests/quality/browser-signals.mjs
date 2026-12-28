@@ -3,6 +3,8 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { git, repository } from './git-quality.mjs'
 import { restrictIdentifier } from './restrict-identifier.mjs'
 
+import { verifiedLegacyRename } from './legacy-format-renames.mts'
+
 export const signalBaseline = 'tests/quality/browser-signal-baseline.json'
 const signalModule = /(?:^|\/)browser-signal-fixtures\.mjs$/u
 const lintedTest = /\.dom\.test\.mjs$/u
@@ -117,15 +119,28 @@ function lowerReference(baseline, current) {
   )
 }
 
+function historicalReference(reference, previous, base) {
+  if (!previous) return undefined
+  const historical = { ...previous }
+  for (const [key, count] of Object.entries(reference)) {
+    if (count <= (historical[key] ?? 0)) continue
+    const [, file] = /^(.+\.mts)(?= |$)/u.exec(key) ?? []
+    if (!file) continue
+    const original = verifiedLegacyRename(file, base, [base, 'HEAD'])
+    if (original === undefined) continue
+    const previousKey = original + key.slice(file.length)
+    if (!reference[previousKey]) historical[key] = previous[previousKey] ?? 0
+  }
+  return historical
+}
+
 export function reportCounts({ baseline, label, current }, options, base) {
   if (options.includes('--prune-suppressions'))
     lowerReference(baseline, current)
-  const problems = signalProblems(
-    current,
-    readReference(baseline),
-    previousReference(baseline, base),
-    label,
-  )
+  const reference = readReference(baseline)
+  const previous = previousReference(baseline, base)
+  const historical = historicalReference(reference, previous, base)
+  const problems = signalProblems(current, reference, historical, label)
   for (const problem of problems) console.error(problem)
   return Number(problems.length > 0)
 }

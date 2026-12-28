@@ -10287,7 +10287,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/army-transfer.test.mjs": {
+  "tests/quality/army-transfer.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -12215,7 +12215,7 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "tests/quality/new-building.test.mjs": {
+  "tests/quality/new-building.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -12996,7 +12996,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/scripts-era-bridge-compatibility-build.test.mjs": {
+  "tests/quality/scripts-era-bridge-compatibility-build.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -13031,7 +13031,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/scripts-era-bridge-sulfide-source.test.mjs": {
+  "tests/quality/scripts-era-bridge-sulfide-source.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -13126,7 +13126,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/scripts-wasm-and-ui-checks.test.mjs": {
+  "tests/quality/scripts-wasm-and-ui-checks.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -13186,7 +13186,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/spell-targeting-retreat.test.mjs": {
+  "tests/quality/spell-targeting-retreat.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -13515,7 +13515,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/troop-actions-node.test.mjs": {
+  "tests/quality/troop-actions-node.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -13682,7 +13682,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/visual-changes-extra.test.mjs": {
+  "tests/quality/visual-changes-extra.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs Node discovery; targeted synthetic fixtures; remote execution pending",
     "owner": "quality",
     "role": "active_test"

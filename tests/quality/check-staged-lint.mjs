@@ -15,6 +15,7 @@ import {
   isInteractionPolicyNew,
   initialRuleDebt,
 } from './git-quality.mjs'
+import { verifiedLegacyRename } from './legacy-format-renames.mts'
 
 const suppressionsPath = 'tests/quality/eslint-suppressions.json'
 const staged = JSON.parse(git(['show', ':' + suppressionsPath]))
@@ -47,6 +48,10 @@ for (const [file, rules] of Object.entries(staged)) {
     )
       continue
     if (count > (previous[file]?.[rule]?.count ?? 0)) {
+      const original = verifiedLegacyRename(file, 'HEAD', ['--cached'])
+      if (original !== undefined && staged[original]?.[rule] === undefined) {
+        if (count <= (previous[original]?.[rule]?.count ?? 0)) continue
+      }
       throw new Error(`New lint suppression: ${file} (${rule})`)
     }
   }
@@ -64,6 +69,8 @@ for (const file of changedSources(['--cached']).filter((path) =>
     let rejected = messages
     if (rule && messages.length <= (staged[file]?.[rule]?.count ?? 0)) {
       if (!isRatchetedRule(rule)) continue
+      if (verifiedLegacyRename(file, 'HEAD', ['--cached']) !== undefined)
+        continue
       rejected = await newTimerDiagnostics(
         eslint,
         file,

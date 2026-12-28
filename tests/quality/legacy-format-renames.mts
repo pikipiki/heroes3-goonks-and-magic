@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs'
 import { z } from 'zod'
 import { sameErasedModule } from './check-erased-module.mts'
 import { git } from './git-quality.mjs'
@@ -11,23 +10,21 @@ const RECORDS = z.record(
   }),
 )
 const CANDIDATE = /^(?:tests|scripts|work\/browser-tests)\/.+\.mts$/u
-const RECOGNIZED = RECORDS.parse(
-  JSON.parse(
-    readFileSync(
-      new URL('./legacy-format-renames.json', import.meta.url),
-      'utf8',
-    ),
-  ),
-)
+const REGISTRY = 'tests/quality/legacy-format-renames.json'
 
-export function unformattedLegacyTest(
+export function verifiedLegacyRename(
   file: string,
-  current: string,
   base: string,
   comparison: readonly string[],
 ): string | undefined {
-  const match = RECOGNIZED[file]
-  if (!match || !CANDIDATE.test(file)) {
+  if (!CANDIDATE.test(file)) {
+    return undefined
+  }
+
+  const revision = comparison.includes('--cached') ? ':' : 'HEAD:'
+  const registry = RECORDS.parse(JSON.parse(git(['show', revision + REGISTRY])))
+  const match = registry[file]
+  if (!match) {
     return undefined
   }
 
@@ -53,10 +50,11 @@ export function unformattedLegacyTest(
   }
 
   const source = git(['show', `${base}:${original}`])
+  const current = git(['show', revision + file])
   const imports = new Map(Object.entries(match.imports))
   if (!sameErasedModule(source, current, imports)) {
     return undefined
   }
 
-  return source
+  return original
 }

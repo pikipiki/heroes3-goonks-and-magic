@@ -8,6 +8,7 @@ import {
   fixedWaitRule, initialFixedWaitDebt, isFixedWaitRuleNew,
   isRatchetedRule, isInteractionRule, isInteractionPolicyNew, initialRuleDebt,
 } from './git-quality.mjs';
+import {verifiedLegacyRename} from './legacy-format-renames.mts';
 
 const baselinePath = 'tests/quality/eslint-suppressions.json';
 const configPath = fileURLToPath(new URL('./eslint.config.mjs', import.meta.url));
@@ -31,6 +32,10 @@ if (baseCommit && baseCommit !== '0'.repeat(40)) {
         if (interactionPolicyIsNew && isInteractionRule(rule) && count <= await initialRuleDebt(eslint, file, baseCommit, rule)) continue;
         if (newVisibilityRules.has(rule)) continue;
         if (count > (oldDebt[file]?.[rule]?.count ?? 0)) {
+          const original = verifiedLegacyRename(file, baseCommit, [baseCommit, 'HEAD']);
+          if (original !== undefined && currentDebt[original]?.[rule] === undefined) {
+            if (count <= (oldDebt[original]?.[rule]?.count ?? 0)) continue;
+          }
           throw new Error(`New lint suppression: ${file} (${rule})`);
         }
       }
@@ -38,6 +43,7 @@ if (baseCommit && baseCommit !== '0'.repeat(40)) {
     const filesWithLegacyRules = changedSources([baseCommit]).filter(path =>
       Object.keys(currentDebt[path] ?? {}).some(rule => isRatchetedRule(rule)));
     for (const file of filesWithLegacyRules) {
+      if (verifiedLegacyRename(file, baseCommit, [baseCommit, 'HEAD']) !== undefined) continue;
       const [current] = await eslint.lintFiles(file);
       const grouped = Map.groupBy(current.messages, ({ruleId}) => ruleId);
       for (const [rule, messages] of grouped) {

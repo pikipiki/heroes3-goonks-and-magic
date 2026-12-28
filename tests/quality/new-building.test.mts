@@ -1,11 +1,18 @@
 import { expect, test } from 'vitest'
-import { createNewBuilding } from '../../web/new-building.mjs'
+import { createNewBuilding } from '../../generated/web/new-building.mjs'
 
 const rect = { x: 10, y: 20, w: 30, h: 40 }
 
-function build(details = { rect }) {
-  const highlights = []
-  const building = createNewBuilding((shown) => highlights.push(shown))
+function build(
+  details: { rect?: { x: number; y: number; w: number; h: number } } = { rect },
+): {
+  building: ReturnType<typeof createNewBuilding>
+  highlights: (number | null)[]
+} {
+  const highlights: (number | null)[] = []
+  const building = createNewBuilding((shown: number | null) =>
+    highlights.push(shown),
+  )
 
   building.show(2, { id: 7, ...details })
 

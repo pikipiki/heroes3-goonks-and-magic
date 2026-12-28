@@ -1,7 +1,7 @@
 import {describe, expect, test} from 'vitest';
-import {bulkTransferSummary} from '../../web/army-transfer.mjs';
+import {bulkTransferSummary} from '../../src/browser/army-transfer.mts';
 
-const stack = (creatureId, count) => ({id: creatureId, count});
+const stack = (creatureId: number, count: number) => ({id: creatureId, count});
 
 const source = {id: 15, needsLastStack: true, slots: [stack(30, 8)]};
 const emptyTransfer = {count: 0, keepsOne: false, blocked: false};
@@ -13,7 +13,7 @@ describe('bulk transfer estimates', () => {
     [source, {id: source.id}],
     [{id: 15, needsLastStack: true}, {id: 16}],
     [{id: 15, slots: [null, stack(30, 0), stack(31, -1)]}, {id: 16}],
-  ])('leaves absent, self or empty transfers idle', (from, toArmy) => {
+  ])('leaves absent, self or empty transfers idle', (from: Parameters<typeof bulkTransferSummary>[0], toArmy: Parameters<typeof bulkTransferSummary>[1]) => {
     expect(bulkTransferSummary(from, toArmy)).toEqual(emptyTransfer);
   });
 
@@ -31,7 +31,7 @@ describe('bulk transfer estimates', () => {
       ...source,
       slots: [stack(30, 1), stack(40, 4), stack(40, 2), stack(41, 5)],
     };
-    const toArmy = {
+    const toArmy: {id: number; slots: Array<{id: number; count: number} | null>} = {
       id: 16,
       slots: [30, 31, 32, 33, 34, 35, 35].map((creatureId) => stack(creatureId, 20)),
     };

@@ -9,8 +9,8 @@ import {
 } from '../../scripts/check-ui-components.mjs'
 import { exportedI32Constant } from '../../scripts/wasm-constant.mjs'
 
-function encodeLebUnsigned(value) {
-  const out = []
+function encodeLebUnsigned(value: number) {
+  const out: number[] = []
   let remaining = value
 
   do {
@@ -26,11 +26,11 @@ function encodeLebUnsigned(value) {
   return out
 }
 
-function section(kind, payload) {
+function section(kind: number, payload: number[]) {
   return [kind, ...encodeLebUnsigned(payload.length), ...payload]
 }
 
-function wasmModule(sections) {
+function wasmModule(sections: number[][]) {
   return Uint8Array.from([
     0x00,
     0x61,
@@ -44,7 +44,7 @@ function wasmModule(sections) {
   ])
 }
 
-function exportSection(entries) {
+function exportSection(entries: [string, number, number][]) {
   const payload = [...encodeLebUnsigned(entries.length)]
 
   for (const [name, kind, index] of entries) {
@@ -61,7 +61,7 @@ function exportSection(entries) {
   return section(7, payload)
 }
 
-function codeSection(bodies) {
+function codeSection(bodies: number[][]) {
   const payload = [...encodeLebUnsigned(bodies.length)]
 
   for (const body of bodies) {
@@ -227,7 +227,7 @@ it('detects UI library, MUI-only, native action and !important violations', () =
     'scripts/other.mjs': 'const ok = true',
   }
 
-  const read = (file) => files[file]
+  const read = (file: keyof typeof files) => files[file]
 
   const list = Object.keys(files)
 
