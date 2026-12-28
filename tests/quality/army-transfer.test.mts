@@ -1,7 +1,7 @@
 import {describe, expect, test} from 'vitest';
 import {bulkTransferSummary} from '../../src/browser/army-transfer.mts';
 
-const stack = (creatureId: number, count: number) => ({id: creatureId, count});
+const stack: (creatureId: number, count: number) => {id: number; count: number} = (creatureId, count) => ({id: creatureId, count});
 
 const source = {id: 15, needsLastStack: true, slots: [stack(30, 8)]};
 const emptyTransfer = {count: 0, keepsOne: false, blocked: false};

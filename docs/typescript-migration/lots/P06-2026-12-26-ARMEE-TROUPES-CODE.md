@@ -1190,3 +1190,5 @@ P09. La PR 226 est à `942db2c3e`. Les cinq tests ciblés du vrai hook passent a
 P09. 5 anciens fichiers passent en TypeScript strict dans la branche de préparation. Le code après retrait des types et les cas exécutés concordent. Les limites de style suivent les nouveaux chemins et le nombre de JavaScript écrit à la main diminue.
 
 Toutes les preuves proviennent de GitHub, avec contrôles stricts et ESLint avant intégration. Fichiers vérifiés dans ce groupe `new-building.test.mts` (10 essais), `spell-targeting-retreat.test.mts` (1 essais), `troop-actions-node.test.mts` (1 essais), `visual-changes-extra.test.mts` (2 essais), `army-transfer.test.mts` (7 essais). Lancer le précontrôle du groupe complet, puis le qualifier avant publication.
+
+Le deuxième groupe P09 qui reste compatible avec un portage sans retouche contient cinq tests. Le transfert d’armée utilise une annotation de signature, et l’effacement conserve le même code. La PR 227 initiale conserve ses trois autres propositions mises de côté, dont deux pour leurs identifiants courts et une pour les fonctions dans des objets.
