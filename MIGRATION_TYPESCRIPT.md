@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+Les rattachements de parcours conservent le format des lignes existantes.
+
 Le groupe P05 des sélecteurs rattache ses nouveaux modules aux parcours existants et corrige le signalement de nommage du premier précontrôle.
 
 P07. Démarrage et hébergement P07 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196794526) sur `9d4d85fb`. Pages et Safari doivent confirmer le nouveau commit de publication.
