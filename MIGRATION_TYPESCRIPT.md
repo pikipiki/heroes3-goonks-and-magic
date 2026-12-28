@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P04. Les trois parcours du moteur liés à l’empreinte mobile du deuxième lot DeepSeek passent, dont l’embuscade et les bannières avec et sans combat.
+
 DeepSeek A. Les cinq décisions mobiles du deuxième lot sont dans une branche P04 distincte et leurs 23 tests ciblés passent. Le vrai moteur doit rejouer les témoins qui suivent le fichier mobile.
 
 P04. Les décisions mobiles du premier lot DeepSeek reprennent sur les sélecteurs P05 publiés. Les suites isolées ont vérifié le rattachement de la source mobile aux témoins natifs. Le précontrôle complet vérifie la composition exacte.

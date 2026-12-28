@@ -1168,3 +1168,5 @@ La composition reprend le code et les preuves sur la publication P05. Vérifier 
 ## Second lot DeepSeek pour P04
 
 La validation de quantité de recrutement, la vue et le déplacement de caméra et l’affichage du panneau de combat sont isolés en cinq fonctions typées. Le jeu reste propriétaire de l’état, des commandes et du cycle des panneaux. Types stricts et 23 tests ciblés réussis. Les cinq modules atteignent 100 % aux quatre mesures. Préserver la liaison historique tant que les témoins Source 127 et bannières n’ont pas été rejoués sur la nouvelle empreinte.
+
+Les [trois témoins natifs](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52193383342) valident l’empreinte du deuxième lot. Ils retrouvent les 500 pièces de l’embuscade, le ramassage tactile, les sauvetages et rechargements de version 964 et le combat du gardien. Le registre conserve toutes les empreintes antérieures. Recomposer après la publication du premier lot de décisions mobiles et passer les suites sur le nouveau parent.
