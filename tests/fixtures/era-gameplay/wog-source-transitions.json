@@ -270,8 +270,9 @@
     ]
   },
   "src/ui/radar-runtime.mjs": {
-    "current": "6482c4e12062e792acadd070a8e4a8fbf1cf42234804d9ab1d357dfd74034f6b",
+    "current": "89d6eaf274e1dd5a541f53689f046b4262dca5bdcab40dcfbbe189c937040ecb",
     "previous": [
+      "6482c4e12062e792acadd070a8e4a8fbf1cf42234804d9ab1d357dfd74034f6b",
       "ea71f4b608359fe754653cdfed8dabd5af078aa9fc5f6a9f5a123f3e5693ddfa"
     ]
   },

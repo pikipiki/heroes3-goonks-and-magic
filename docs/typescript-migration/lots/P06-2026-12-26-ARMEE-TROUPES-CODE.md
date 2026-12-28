@@ -1176,3 +1176,5 @@ Le premier précontrôle du suivi P05 52197372114 passe le grimoire et les achat
 Le témoin radar 52197948163, artefact 18010752588, lie `src/ui/radar-runtime.mjs` `6482c4e12062e792acadd070a8e4a8fbf1cf42234804d9ab1d357dfd74034f6b` au parcours natif de l’embuscade. Le moteur, les drapeaux, la récompense de 500 pièces, le passage par trois cases et la séquence concordent avec la référence. L’empreinte historique est conservée.
 
 Le contrôle moteur ciblé 52197916693 passe. Les suites 52198530186 détectent uniquement une expression de collection trop longue dans le radar. Nommer la liste avant `Object.fromEntries` conserve l’ordre et les valeurs. Relancer le témoin exact et les suites.
+
+Le témoin radar 52199662923, artefact 18011867008, atteste la nouvelle empreinte `89d6eaf274e1dd5a541f53689f046b4262dca5bdcab40dcfbbe189c937040ecb` avec la même récompense, la même séquence et les mêmes drapeaux. Le contrôle de lisibilité local ne trouve plus de défaut. Relancer le précontrôle complet des PR 222 et 223.
