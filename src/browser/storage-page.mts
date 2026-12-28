@@ -6,7 +6,7 @@ import { showStorage } from './ui/mui-runtime.mjs'
 
 const { state, actions, refresh } = createStorageCleanup()
 const root = required(
-  document.querySelector('#storage-manager'),
+  document.querySelector<HTMLElement>('#storage-manager'),
   'storage page',
 )
 

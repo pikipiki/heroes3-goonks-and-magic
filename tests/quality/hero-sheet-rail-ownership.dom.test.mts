@@ -5,7 +5,7 @@ import { createElement } from 'react'
 import { expect, it, vi } from 'vitest'
 import { useHeroSummary } from '../../generated/web/ui/hero-summary.mjs'
 import { useRailChrome } from '../../generated/web/ui/rail-chrome.mjs'
-import { refreshScreenComponents } from '../../web/ui/screen.mjs'
+import { refreshScreenComponents } from '../../generated/web/ui/screen.mjs'
 import { Button } from '../../src/ui/components.mjs'
 import type { ReactElement } from 'react'
 

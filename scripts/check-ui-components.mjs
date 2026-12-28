@@ -24,9 +24,12 @@ const nativeButtonPattern = /document\.createElement\(\s*['"]button['"]\s*\)/u
 const cssFilePattern = /^(?:web|src)\/.*\.css$/
 const importantPattern = /!\s*important\b/iu
 const webFilePattern = /^web\//
-const NATIVE_RENDER_SOURCE = 'src/browser/ui/render.mts'
-const NATIVE_RENDER_IMPORT =
-  /import\s*\{\s*renderMaterialNodes\s*\}\s*from\s*['"]\.\/mui-runtime\.mjs['"]/u
+const NATIVE_RUNTIME_ADAPTERS = new Set([
+  'src/browser/ui/render.mts',
+  'src/browser/ui/screen-header.mts',
+])
+const NATIVE_RUNTIME_IMPORT =
+  /import\s*\{\s*(?:renderMaterialNodes|createMaterialElement)\s*\}\s*from\s*['"]\.\/mui-runtime\.mjs['"]/u
 function isUiModule(path) {
   return (
     (uiModulePattern.test(path) && !path.startsWith('web/ui/')) ||
@@ -52,10 +55,9 @@ export function requiresUiLibrary(path, source) {
         !composesProjectComponents(path, source)))
   )
 }
-export function importsUiLibrary(source, path) {
+export function importsUiLibrary(source, path = '') {
   const hasSharedRuntime =
-    path === NATIVE_RENDER_SOURCE && NATIVE_RENDER_IMPORT.test(source)
-
+    NATIVE_RUNTIME_ADAPTERS.has(path) && NATIVE_RUNTIME_IMPORT.test(source)
   return hasSharedRuntime || uiImportPattern.test(source)
 }
 export function muiOnlyViolations(files, read) {

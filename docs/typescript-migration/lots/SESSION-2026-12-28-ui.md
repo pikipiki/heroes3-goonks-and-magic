@@ -1,10 +1,10 @@
 # Lot 2 — migration de la bibliothèque UI
 
 Codex, 28 décembre 2026. Préparation sur `migration/p05-ui-261228`, base
-`19956cb87261929763a57fc0d79934d1294828c5`. Checkpoint préventif, compteur de contexte non exposé. 24 fichiers restent
+`19956cb87261929763a57fc0d79934d1294828c5`. Checkpoint préventif, compteur de contexte non exposé. 23 fichiers restent
 sur 35 dans la branche empilée et 28 dans la publication du lot 1.
-Deux appels DeepSeek réglés, 0,005612736 USD au tarif plafond.
-La requête suivante est réservée au plus à 0,325 USD.
+Quatre appels DeepSeek réglés, 0,017347572 USD au tarif plafond.
+Aucune réservation en attente pour ces quatre appels.
 
 ## Lot 1
 
@@ -67,11 +67,25 @@ publication dès sa détection.
   déjà existant. Ses 9 tests passent et le contrôle est à 100 %.
 - Rendu visuel et qualification complète à grouper avec le reste du lot.
 
+## Écrans natifs
+
+- [DeepSeek](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52362503649)
+  a proposé le port entier. Codex a retiré ses casts, conservé la lecture
+  des contrôles de fermeture et les ordres d’observation, et réparti le
+  module entre le cycle de vie et le bandeau natif. La WeakMap locale
+  alimentée sans lecture a été retirée.
+- La règle UI pour les adaptateurs natifs reconnaît les deux imports
+  existants depuis le runtime MUI. Le correctif du rendu a été reporté
+  de la sortie générée vers sa source `src/scripts/check-ui-components.mts`.
+- Les types stricts et 559 tests ciblés passent. Le module, son adaptateur
+  de bandeau et le hook sont à 100 % aux quatre mesures. Le parcours du
+  moteur, les comparaisons et la publication du lot UI restent à vérifier.
+
 ## Suite
 
 Confirmer Pages et Safari pour le lot 1. Relire le candidat
 `screen.mjs`, puis traiter `src/ui`, par fichier. DeepSeek écrit
 avec les usages et les types dans le plafond de 5 USD. Codex garde
-`services.jsx` et `runtime.mjs` et relit chaque diff. Restent 19 des 23
+`services.jsx` et `runtime.mjs` et relit chaque diff. Restent 18 des 23
 fichiers UI, puis les lots mobile et démarrage. Supprimer `src/ui` après
 migration de ses consommateurs.

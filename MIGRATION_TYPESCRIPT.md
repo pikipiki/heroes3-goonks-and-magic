@@ -40,8 +40,8 @@ sur `ccf62560`. La [qualification](https://github.com/pikipiki/heroes3-goonks-an
 est verte sur ce même commit après deux relances ciblées. Le [workflow Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52358120600)
 a validé `19956cb8`. Les sept catalogues servis sont identiques aux sorties
 validées. L’[essai Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52361778284)
-tourne. Quatre ports du lot 2 sont préparés sur des branches distinctes,
-ce qui laisse 24 fichiers
+tourne. Les cinq ports natifs du lot 2 sont préparés sur des branches distinctes,
+ce qui laisse 23 fichiers
 sur 35 sur cette branche et 28 sur le commit poussé à `main`.
 
 ## Suivi commun à Codex, Claude et Antigravity

@@ -60,6 +60,7 @@
   "generated/web/ui/accordion.mjs",
   "generated/web/ui/adaptive-select-geometry.mjs",
   "generated/web/ui/native-option-label.mjs",
+  "generated/web/ui/screen-header.mjs",
   "generated/web/upgrade-confirmation-disabled.mjs",
   "src/components/battle/BattleInspectionSheet/BattleInspectionSheet.tsx",
   "src/components/battle/BattleLastSpellLabel/BattleLastSpellLabel.tsx",

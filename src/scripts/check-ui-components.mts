@@ -27,6 +27,12 @@ const nativeButtonPattern = /document\.createElement\(\s*['"]button['"]\s*\)/u
 const cssFilePattern = /^(?:web|src)\/.*\.css$/
 const importantPattern = /!\s*important\b/iu
 const webFilePattern = /^web\//
+const NATIVE_RUNTIME_ADAPTERS = new Set([
+  'src/browser/ui/render.mts',
+  'src/browser/ui/screen-header.mts',
+])
+const NATIVE_RUNTIME_IMPORT =
+  /import\s*\{\s*(?:renderMaterialNodes|createMaterialElement)\s*\}\s*from\s*['"]\.\/mui-runtime\.mjs['"]/u
 
 function isUiModule(path: string): boolean {
   return (
@@ -56,8 +62,12 @@ export function requiresUiLibrary(path: string, source: string): boolean {
   )
 }
 
-export const importsUiLibrary = (source: string): boolean =>
-  uiImportPattern.test(source)
+export function importsUiLibrary(source: string, path = ''): boolean {
+  const hasSharedRuntime =
+    NATIVE_RUNTIME_ADAPTERS.has(path) && NATIVE_RUNTIME_IMPORT.test(source)
+
+  return hasSharedRuntime || uiImportPattern.test(source)
+}
 
 export function muiOnlyViolations(
   files: readonly string[],
@@ -101,7 +111,7 @@ export function violations(
 
     const source = read(file)
 
-    return requiresUiLibrary(file, source) && !importsUiLibrary(source)
+    return requiresUiLibrary(file, source) && !importsUiLibrary(source, file)
   })
 }
 

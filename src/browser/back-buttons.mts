@@ -5,7 +5,7 @@ import {
 export const normalizeReturnControls = refreshScreenComponents
 
 export function standardizeBackButtons(
-  scope: Element = document.body,
+  scope: HTMLElement = document.body,
 ): () => void {
   const components = installScreenComponents(scope)
 

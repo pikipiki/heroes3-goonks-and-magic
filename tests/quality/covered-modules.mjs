@@ -273,7 +273,7 @@ export const coveredModules = [
   'generated/web/ui/radar-chart.mjs',
   'generated/web/ui/rail-chrome.mjs',
   'generated/web/ui/render.mjs',
-  'web/ui/screen.mjs',
+  'generated/web/ui/screen.mjs',
   'generated/web/ui/scroll-anchor.mjs',
   'generated/web/ui/split-button.mjs',
   'generated/web/ui/vertical-tabs.mjs',

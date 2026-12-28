@@ -3364,6 +3364,16 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/ui/screen-header.mjs": {
+    "evidence": "src/browser/ui/screen-header.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/screen.mjs": {
+    "evidence": "src/browser/ui/screen.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/ui/scroll-anchor.mjs": {
     "evidence": "src/browser/ui/scroll-anchor.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -6332,6 +6342,18 @@
   "src/browser/ui/render.mts": {
     "control": "emitted",
     "evidence": "tests/quality/ui-menus-and-docks.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/ui/screen-header.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-screen-composition.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/ui/screen.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/ui-screen-composition.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -15479,6 +15501,11 @@
   },
   "web/ui/render.mjs": {
     "evidence": "generated/web/ui/render.mjs",
+    "owner": "frontend",
+    "role": "removed"
+  },
+  "web/ui/screen.mjs": {
+    "evidence": "generated/web/ui/screen.mjs",
     "owner": "frontend",
     "role": "removed"
   },

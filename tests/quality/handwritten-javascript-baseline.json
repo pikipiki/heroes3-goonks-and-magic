@@ -43,7 +43,6 @@
   "tools/migration-harness": 4,
   "tools/migration-harness/native-coverage-fixtures": 5,
   "web": 5,
-  "web/ui": 1,
   "work/browser-tests": 845,
   "work/browser-tests/prototypes/troop-sheet/approaches": 2,
   "work/browser-tests/prototypes/troop-sheet/observatory": 3,
