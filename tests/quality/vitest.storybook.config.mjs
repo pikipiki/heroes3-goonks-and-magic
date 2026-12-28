@@ -9,7 +9,15 @@ const sharedMuiImports = sharedComponents.matchAll(/\bfrom ['"](@mui\/[^'"]+)['"
 const sharedMuiDependencies = Array.from(sharedMuiImports, ([, dependency]) => dependency);
 
 export default defineConfig({
-  optimizeDeps: { include: ['@mui/material/Select', ...sharedMuiDependencies] },
+  optimizeDeps: {
+    include: [
+      '@mui/material',
+      '@mui/material/Select',
+      '@mui/material/utils',
+      'react-dom',
+      ...sharedMuiDependencies,
+    ],
+  },
   plugins: [storybookTest({configDir: fileURLToPath(new URL('./.storybook', import.meta.url))})],
   resolve: {dedupe: ['react', 'react-dom']},
   server: {

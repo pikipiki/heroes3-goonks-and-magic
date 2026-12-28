@@ -135,15 +135,18 @@ it('reuses the two exact coverage measurements when every proof gate succeeded',
   ).toEqual(['Play the real engine: skipped'])
 })
 
-it('preloads the shared MUI imports before Storybook starts a browser', () => {
+it('preloads MUI and React DOM before Storybook starts a browser', () => {
   const optimizedImports = storybook.optimizeDeps?.include
 
   expect(optimizedImports).toEqual(
     expect.arrayContaining([
+      '@mui/material',
       '@mui/material/Button',
       '@mui/material/ButtonGroup',
       '@mui/material/Select',
+      '@mui/material/utils',
       '@mui/x-charts/RadarChart',
+      'react-dom',
     ]),
   )
 })
