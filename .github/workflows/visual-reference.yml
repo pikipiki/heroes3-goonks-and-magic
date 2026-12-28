@@ -39,13 +39,28 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          run="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --branch main \
-            --limit 1 --json databaseId,status --jq '.[0] | select(.status != "completed") | .databaseId // empty')"
-          if [[ -z "$run" ]]; then exit 0; fi
+          listing="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --branch main \
+            --limit 1 --json databaseId,status,conclusion --jq '.[0] | select(.!=null) | "\(.databaseId) \(.status) \(.conclusion // "-")"')"
+          if [[ -z "$listing" ]]; then exit 0; fi
+          read -r run page_state conclusion <<< "$listing"
           [[ "$run" =~ ^[0-9]+$ ]]
-          if ! timeout --kill-after=5s 1500s gh run watch "$run" -R "$GITHUB_REPOSITORY" --exit-status > "$RUNNER_TEMP/preceding-pages.log"; then
-            gh run view "$run" -R "$GITHUB_REPOSITORY" --json status,conclusion
+          if [[ "$page_state" != completed ]]; then
+            if ! timeout --kill-after=5s 1500s gh run watch "$run" -R "$GITHUB_REPOSITORY" --exit-status > "$RUNNER_TEMP/preceding-pages.log"; then
+              gh run view "$run" -R "$GITHUB_REPOSITORY" --json status,conclusion
+              exit 0
+            fi
+            conclusion=success
           fi
+          if [[ "$conclusion" != success ]]; then exit 0; fi
+          indexed_deadline=$((SECONDS + 60))
+          while (( SECONDS < indexed_deadline )); do
+            indexed="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --branch main \
+              --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
+            if [[ "$indexed" =~ ^[0-9]+$ ]] && (( indexed >= run )); then exit 0; fi
+            sleep 2
+          done
+          echo "Pages run $run passed, but the successful run index did not catch up." >&2
+          exit 1
       - name: Build the last successful Pages deployment
         env:
           GH_TOKEN: ${{ github.token }}

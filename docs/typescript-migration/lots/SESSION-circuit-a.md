@@ -39,3 +39,9 @@ publication Pages déjà active avant de déterminer seulement sa référence
 visuelle. Les autres contrôles continuent. Si cette publication échoue ou
 dépasse l’attente, la sélection garde la dernière publication réussie.
 Les comparaisons et les seuils restent identiques.
+
+La qualification 52293118264 a attendu jusqu’au succès de Pages. Deux
+secondes après ce succès, la liste filtrée renvoyait encore l’ancien
+déploiement. La tâche vérifie désormais que la liste des déploiements
+réussis a enregistré la publication observée avant de choisir la
+référence dynamique. Aucun SHA de référence n’est épinglé.
