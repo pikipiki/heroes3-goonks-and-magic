@@ -23,6 +23,6 @@
     "src/browser/battle-sprite-bounds.d.mts",
     "src/browser/engine-globals.d.mts"
   ],
-  "include": ["src/**/*.ts", "src/**/*.tsx", "src/ui/**/*.mts"],
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/ui/**/*.mts", "src/styles/**/*.mts"],
   "exclude": ["src/browser", "src/scripts"]
 }

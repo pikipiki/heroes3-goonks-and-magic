@@ -10332,11 +10332,22 @@
     "owner": "tooling",
     "role": "active_tool"
   },
+  "src/styles/control-finish.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/install-and-ui-tokens.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/ui/components.mjs": {
     "control": "facade",
     "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "src/ui/control-finish.mjs": {
+    "evidence": "src/styles/control-finish.mts",
+    "owner": "frontend",
+    "role": "removed"
   },
   "src/ui/detached-panels.mjs": {
     "control": "vitest",

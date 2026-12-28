@@ -1,7 +1,7 @@
 # Lot 2 — migration de la bibliothèque UI
 
 Codex, 28 décembre 2026. Préparation sur `migration/p05-ui-261228`, base
-`19956cb87261929763a57fc0d79934d1294828c5`. Checkpoint préventif, compteur de contexte non exposé. 23 fichiers restent
+`19956cb87261929763a57fc0d79934d1294828c5`. Checkpoint préventif, compteur de contexte non exposé. 22 fichiers restent
 sur 35 dans la branche empilée et 28 dans la publication du lot 1.
 Quatre appels DeepSeek réglés, 0,017347572 USD au tarif plafond.
 Aucune réservation en attente pour ces quatre appels.
@@ -81,11 +81,21 @@ publication dès sa détection.
   de bandeau et le hook sont à 100 % aux quatre mesures. Le parcours du
   moteur, les comparaisons et la publication du lot UI restent à vérifier.
 
+## Finitions de contrôles
+
+- [DeepSeek](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52364108465)
+  a proposé le port entier de `control-finish.mjs`, sans changement de valeurs.
+- Le module partagé est déplacé vers `src/styles/control-finish.mts`, à la
+  même profondeur. Comparaison exacte des quatre exports, de l’ordre des
+  propriétés et de l’URL calculée, avec succès.
+- Types stricts, 20 tests ciblés et 100 % aux quatre mesures. La comparaison
+  du rendu des contrôles reste à faire lors de la qualification commune.
+
 ## Suite
 
 Confirmer Pages et Safari pour le lot 1. Relire le candidat
 `screen.mjs`, puis traiter `src/ui`, par fichier. DeepSeek écrit
 avec les usages et les types dans le plafond de 5 USD. Codex garde
-`services.jsx` et `runtime.mjs` et relit chaque diff. Restent 18 des 23
+`services.jsx` et `runtime.mjs` et relit chaque diff. Restent 17 des 23
 fichiers UI, puis les lots mobile et démarrage. Supprimer `src/ui` après
 migration de ses consommateurs.

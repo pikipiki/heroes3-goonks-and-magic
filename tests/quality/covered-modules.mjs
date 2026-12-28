@@ -7,7 +7,7 @@ import toolingModules from './covered-tooling-modules.json' with { type: 'json' 
 export const coveredModules = [
   'scripts/browser-module-resolution.mts',
   'scripts/register-browser-modules.mts',
-  'src/ui/control-finish.mjs',
+  'src/styles/control-finish.mts',
   'src/ui/detached-panels.mjs',
   'src/ui/fitted-text.jsx',
   'src/ui/game-component-registry.mjs',

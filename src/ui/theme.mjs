@@ -1,5 +1,5 @@
 import {createTheme} from '@mui/material/styles';
-import {heroesControlFinish,heroesTypography,heroesSliderStyles} from './control-finish.mjs';
+import {heroesControlFinish,heroesTypography,heroesSliderStyles} from '../styles/control-finish.mts';
 const frame=new URL('../../web/h3-theme/button-frame.png',import.meta.url).href;
 const stone=new URL('../../web/h3-theme/stone.png',import.meta.url).href;
 // One theme owns typography, spacing, shape and control states for every screen.

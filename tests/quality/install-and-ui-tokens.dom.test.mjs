@@ -5,7 +5,7 @@ import {
   heroesControlFinish,
   heroesTypography,
   heroesSliderStyles,
-} from '../../src/ui/control-finish.mjs'
+} from '../../src/styles/control-finish.mts'
 import { gameComponentRegistry } from '../../src/ui/game-component-registry.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 

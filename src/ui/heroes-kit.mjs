@@ -1,7 +1,7 @@
 import React from "react";
 import { createTheme } from "@mui/material/styles";
 import { Button, IconButton, Box, Typography, TextField, Slider, Dialog, DialogTitle, DialogContent, DialogActions, Table, TableHead, TableBody, TableRow, TableCell, Accordion, AccordionSummary, AccordionDetails, heroesTheme } from "./components.mjs";
-import {heroesControlFinish as buttonFinish,heroesSliderStyles,heroesStone} from "./control-finish.mjs";
+import {heroesControlFinish as buttonFinish,heroesSliderStyles,heroesStone} from "../styles/control-finish.mts";
 const h = React.createElement;
 export const kitColors = { ink: "#fff0c2", muted: "#d5c49c", gold: "#e3bd69", outline: "#a5884b", surface: "#261b10", red: "#791e12" };
 const stone = heroesStone;
