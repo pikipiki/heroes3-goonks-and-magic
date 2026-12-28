@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P05. Circuit A publie 16 modules sur `66057287`. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52336144737) et [Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52339605535) passent. Le relais détaille les quatre candidats différés et le guide de lancement.
+
 P05. Le lot commun du circuit A est [qualifié](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52332330812) sur `cad21a2b`. Pages et Safari sont à vérifier.
 
 P05. Circuit A corrige les écarts de mise en forme du précontrôle et réduit une référence historique.

@@ -127,3 +127,19 @@ Le premier précontrôle a couvert les seize modules et les écrans. La tâche s
 ## Qualification commune du lot P05
 
 [Contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52332330812) vert sur `cad21a2b596f3a2b831c0c1d5abd98912c3a65ae`. La preuve de couverture est épinglée. Pages et Safari doivent confirmer le lot.
+
+## Publication vérifiée
+
+Les PR [#232](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/232), [#233](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/233), [#234](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/234), [#235](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/235) ont été réunies dans une qualification exacte. 16 modules en ligne sur `6605728774a13db24b905759b63ad4397ebfb043`. Le rapport Safari authentifié couvre le portrait et le paysage.
+
+Lors du premier essai, le pilote du simulateur a renvoyé une erreur XCTest de démarrage de Safari avant le parcours. La tâche seule a été rejouée sur le même commit publié.
+
+- [preflight](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52330985079) : 7 min 17 s.
+- [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52332330812) : 19 min 57 s.
+- [pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52336144737) : 19 min 13 s.
+- [safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52339605535) : 33 min 10 s.
+- [Circuit A](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52327116793) : 14 min 03 s.
+
+Modules en ligne : `building-prerequisites-visible`, `building-prerequisite-variant`, `building-construction-disabled`, `evolution-card-disabled`, `market-exchange-disabled`, `market-quantity-disabled`, `market-trade-selection`, `kingdom-ranking-player-options`, `kingdom-ranking-rank-label`, `creature-ability-key`, `recruitment-creature-disabled`, `hero-hire-disabled`, `hero-hire-inspection-tab`, `skill-tree-subtitle`, `battle-action-disabled`, `battle-result-stats-label`.
+
+Les quatre candidats différés restent listés ci-dessus. Aucun nouveau lot après le même blocage répété. Le contrôle de pureté et les seuils restent actifs. Les fichiers de travail du propriétaire restent dans leur branche.
