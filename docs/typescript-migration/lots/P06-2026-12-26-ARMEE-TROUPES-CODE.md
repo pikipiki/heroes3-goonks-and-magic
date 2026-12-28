@@ -1174,3 +1174,5 @@ P09. Le pilote de 20 accepte deux conversions. Le test Sulfide préserve ses qua
 P09. 8 anciens fichiers passent en TypeScript strict dans la branche de préparation. Le code après retrait des types et les cas exécutés concordent. Les limites de style suivent les nouveaux chemins et le nombre de JavaScript écrit à la main diminue.
 
 Toutes les preuves proviennent de GitHub, avec contrôles stricts et ESLint avant intégration. Fichiers vérifiés dans ce groupe `battle-performance-budget.test.mts` (2 essais), `battle-vertical-geometry.dom.test.mts` (3 essais), `check-browser-signals.test.mts` (9 essais), `dialog-opener.dom.test.mts` (4 essais), `git-quality-native-contract.test.mts` (1 essais), `hero-equipment-markup.test.mts` (1 essais), `mobile-desktop-boundary.dom.test.mts` (1 essais), `native-map-starts.test.mts` (3 essais). Lancer le précontrôle du groupe complet, puis le qualifier avant publication.
+
+La PR 226 vérifie les huit conversions P09 et le contrôle de renommage en même temps dans les suites. Le précontrôle complet de publication gardera les quatre parties de couverture et le rapprochement. Aucun écran ni parcours moteur ne change dans ce lot.

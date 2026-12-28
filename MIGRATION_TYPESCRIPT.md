@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P09. La [PR 226](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/226) rassemble les huit premières conversions revérifiées. Les suites sont relancées sur le groupe assemblé.
+
 P09. 8 anciens fichiers passent en TypeScript strict dans la branche de préparation. Le code après retrait des types et les cas exécutés concordent. Les limites de style suivent les nouveaux chemins et le nombre de JavaScript écrit à la main diminue.
 
 P05. Les sélecteurs et onglets sont [publiés](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52192046579/attempts/2) sur `6d6cee325`. Le [parcours Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196151133) tourne. Les 18 derniers contrôles complets comptent 11 réussites et 7 échecs.
