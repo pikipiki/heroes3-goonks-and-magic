@@ -72,3 +72,8 @@ Les trois tests de liaison de source127 et des bannières passent après
 actualisation des seules empreintes de `web/mobile.mjs` et `web/mobile.css`.
 Le registre ne signale aucun fichier manquant. La qualification du lot
 attend la publication et Safari du lot UI. Il reste 4 fichiers sur 35.
+
+La sonde est un élément vide à géométrie dynamique et n’a pas besoin de
+règle de masquage. Cette correction passe le contrôle DOM. Les 49 tests
+assemblés et les neuf modules ciblés sont à 100 % aux quatre mesures. Le
+rapport natif rejoué ensuite est identique octet pour octet au précédent.

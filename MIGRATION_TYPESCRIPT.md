@@ -66,7 +66,7 @@ de mise en page de `mobile.mjs` est isolé et couvert à 100 % sur ses quatre
 mesures dans la [PR 248](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/248).
 Le port complet de `mobile.mjs` est mis de côté au troisième blocage de
 typage. Le relais conserve le brouillon et les erreurs. Les deux PR
-mobiles sont assemblées et leur témoin natif est vert. Le lot 4 est préparé
+mobiles sont assemblées. Le témoin natif et la couverture ciblée sont verts. Le lot 4 est préparé
 dans un checkout distinct pendant la qualification des lots précédents. Le lot 3 attend la fin du lot UI et la
 conversion de `mobile.mjs` avant qualification et publication communes.
 
