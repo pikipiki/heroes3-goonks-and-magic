@@ -42,6 +42,7 @@
   "generated/web/mobile-shell.mjs",
   "generated/web/mobile-viewport-conditions.mjs",
   "generated/web/mobile-viewport-events.mjs",
+  "generated/web/mobile-viewport-lifecycle.mjs",
   "generated/web/mobile-viewport-measure.mjs",
   "generated/web/mobile-viewport-position.mjs",
   "generated/web/mobile-viewport-recovery.mjs",

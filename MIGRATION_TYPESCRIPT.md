@@ -54,7 +54,9 @@ exacte et sa publication.
 
 Le viewport du lot 3 est candidat dans un checkout séparé. Les 18 tests Node,
 les 19 tests DOM et la couverture ciblée à 100 % passent. Il reste
-4 fichiers sur 35 sur ce checkout. Le lot 3 attend la fin du lot UI et la
+4 fichiers sur 35 sur ce checkout. La PR 247 porte le viewport. Le cycle
+de mise en page de `mobile.mjs` est isolé et couvert à 100 % sur ses quatre
+mesures dans la branche suivante. Le lot 3 attend la fin du lot UI et la
 conversion de `mobile.mjs` avant qualification et publication communes.
 
 ## Suivi commun à Codex, Claude et Antigravity

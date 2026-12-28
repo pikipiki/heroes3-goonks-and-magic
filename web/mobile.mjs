@@ -17,7 +17,7 @@ import {
   sceneTitle,
   turnCountdown,
 } from './scene-texts.mjs'
-import { connectWakeRecovery } from './wake-recovery.mjs'
+import { bindMobileViewportLifecycle } from './mobile-viewport-lifecycle.mjs'
 import { watchState } from './engine/engine-state.mjs'
 import {
   createConstructionWait,
@@ -152,10 +152,8 @@ import { createCreaturePresentation } from './creature-presentation.mjs'
 import { connectOverviewControls } from './map-overview-controls.mjs'
 import {
   anchorMobileViewport,
-  coalesceViewportResize,
   createMapPan,
   enableFullscreenOnPlay,
-  editingViewport,
 } from './mobile-viewport.mjs'
 import { createMobileTavern } from './mobile-tavern.mjs'
 import { renderResources } from './resources.mjs'
@@ -1665,77 +1663,39 @@ function mount() {
     if (state.mode === 'battle') paintBattle(tracking)
   }
   requestAnimationFrame(frame)
-  const resize = coalesceViewportResize(
-    () => ({
-      width: root.clientWidth,
-      height: root.clientHeight,
-      sceneWidth: scene.clientWidth,
-      sceneHeight: scene.clientHeight,
-      top:
-        Math.ceil(
-          (root.querySelector('.mobile-top').getBoundingClientRect().bottom -
-            root.getBoundingClientRect().top) /
-            4,
-        ) * 4,
-    }),
-    (size) => {
-      if (state.mode === 'battle') syncBattleSelection()
-      const selected = state.mode === 'battle' ? selectedPoint : null
-      const panel = battlePanel,
-        viewportKey = size.width + ':' + size.height
-      if (panel._viewportKey !== viewportKey) {
-        panel._viewportKey = viewportKey
-        panel.scrollTop = 0
-        panel.scrollLeft = 0
-      }
-      resetGestures()
-      selectedPoint = selected
-      focus = state.mode === 'battle' ? selected || battleCamera : null
-      root.style.setProperty('--mobile-top-height', size.top + 'px')
-    },
-  )
-  connectWakeRecovery({
-    root,
-    isTyping: () => editingViewport(window),
-    onChange: resetGestures,
-    onReturn: () => {
-      viewportAnchor.update()
-      sceneSize.release(scene)
-    },
-    onSettled: resize,
-  })
-  let lastRootLandscape = rootSize.width > rootSize.height
-  const syncOrientationControls = () => {
-    const land = rootSize.width > rootSize.height
-    if (land !== lastRootLandscape) {
-      lastRootLandscape = land
-      controls()
-    }
+  function captureBattleSelection() {
+    if (state.mode === 'battle') syncBattleSelection()
+
+    return state.mode === 'battle' ? selectedPoint : null
   }
-  window.addEventListener('resize', () => {
+
+  function restoreBattleSelection(selected) {
+    selectedPoint = selected
+    focus = state.mode === 'battle' ? selected || battleCamera : null
+  }
+
+  function cancelViewportTouch() {
     touches.cancel()
-    resize()
-    controls()
+  }
+
+  function recoverViewportScene() {
+    viewportAnchor.update()
+    sceneSize.release(scene)
+  }
+
+  bindMobileViewportLifecycle({
+    root,
+    topBar: root.querySelector('.mobile-top'),
+    scene,
+    battlePanel,
+    rootSize,
+    resetGestures,
+    cancelTouches: cancelViewportTouch,
+    recoverScene: recoverViewportScene,
+    renderControls: controls,
+    captureBattleSelection,
+    restoreBattleSelection,
   })
-  window.addEventListener('orientationchange', () => {
-    resetGestures()
-    resize()
-    controls()
-  })
-  window.visualViewport?.addEventListener('resize', () => {
-    resize()
-    syncOrientationControls()
-  })
-  window.visualViewport?.addEventListener('scroll', resize)
-  window.addEventListener('blur', resetGestures)
-  const viewportObserver = new ResizeObserver(() => {
-    syncOrientationControls()
-    resize()
-  })
-  viewportObserver.observe(root)
-  const topEl = root.querySelector('.mobile-top')
-  if (topEl) viewportObserver.observe(topEl)
-  resize()
 
   window.goonkAssetsReady?.then(() => {
     const image = (window.goonkAssetURLs || []).find((entry) =>

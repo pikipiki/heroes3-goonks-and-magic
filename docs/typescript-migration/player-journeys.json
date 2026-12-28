@@ -377,6 +377,7 @@
       "code": [
         "web/mobile-viewport.mjs",
         "web/mobile-viewport-recovery.mjs",
+        "web/mobile-viewport-lifecycle.mjs",
         "web/audio-recovery.mjs"
       ],
       "success": {

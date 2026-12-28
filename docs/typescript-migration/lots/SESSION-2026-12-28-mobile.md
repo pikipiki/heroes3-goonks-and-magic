@@ -26,3 +26,17 @@ et les orchestration d’écran de `web/mobile.mjs` par responsabilité avant le
 contrôle complet du lot. Reste 4 fichiers sur 35 sur ce checkout, dont
 `mobile.mjs`, deux démarrages et l’exception tierce proposée. Les 28 fichiers
 sur `main` attendent encore la qualification et la publication du lot UI.
+
+
+## Cycle de mise en page de mobile.mjs
+
+- La [PR 247](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/247)
+  contient le viewport `a49444bc`. La branche `migration/p04-mobile-layout-261228`
+  en extrait ensuite le cycle de réveil, rotation et redimensionnement de
+  `mobile.mjs`. La géométrie, le défilement et la sélection de combat
+  conservent leurs événements et l’ordre des opérations.
+- 46 tests ciblés passent et le nouveau module couvre 100 % des lignes,
+  instructions, fonctions et branches. Le registre de couverture le suit.
+- `mobile.mjs` reste l’un des 4 fichiers sur 35 du checkout. Prochaine
+  action, typer le montage restant et isoler la projection et les gestes.
+  Les liaisons historiques de `mobile.mjs` seront vérifiées sur le lot complet.
