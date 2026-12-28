@@ -34,7 +34,10 @@ après chaque lot.
 Base de reprise : `origin/main` à `66057287`. Le [Circuit A](docs/typescript-migration/lots/SESSION-circuit-a.md)
 a publié les seize modules précédents. Pages et Safari ont passé sur cette
 base. Le lot 1 déplace sept sorties, ce qui laisse **28 fichiers sur 35**
-sur la branche de travail. Qualifier et publier le lot 1 avant de passer au lot 2.
+sur la branche de travail. La [PR 236](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/236)
+a passé le [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52349643379)
+sur `ccf62560`. La [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52350997457)
+est verte sur ce même commit après deux relances ciblées. Pages et Safari restent à valider.
 
 ## Suivi commun à Codex, Claude et Antigravity
 
