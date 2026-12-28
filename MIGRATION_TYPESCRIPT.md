@@ -56,7 +56,10 @@ Le viewport du lot 3 est candidat dans un checkout séparé. Les 18 tests Node,
 les 19 tests DOM et la couverture ciblée à 100 % passent. Il reste
 4 fichiers sur 35 sur ce checkout. La PR 247 porte le viewport. Le cycle
 de mise en page de `mobile.mjs` est isolé et couvert à 100 % sur ses quatre
-mesures dans la branche suivante. Le lot 3 attend la fin du lot UI et la
+mesures dans la [PR 248](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/248).
+Le port complet de `mobile.mjs` est mis de côté au troisième blocage de
+typage. Le relais conserve le brouillon et les erreurs. Le lot 4 avance
+dans un checkout distinct pendant la qualification des lots précédents. Le lot 3 attend la fin du lot UI et la
 conversion de `mobile.mjs` avant qualification et publication communes.
 
 ## Suivi commun à Codex, Claude et Antigravity

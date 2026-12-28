@@ -40,3 +40,23 @@ sur `main` attendent encore la qualification et la publication du lot UI.
 - `mobile.mjs` reste l’un des 4 fichiers sur 35 du checkout. Prochaine
   action, typer le montage restant et isoler la projection et les gestes.
   Les liaisons historiques de `mobile.mjs` seront vérifiées sur le lot complet.
+
+## Port complet mis de côté au troisième blocage
+
+- La [PR 248](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/248)
+  contient le cycle de mise en page (`255e1d6e`). Sur
+  `migration/p04-mobile-runtime-261228`, les trois compilations strictes
+  du port complet ont signalé 308, puis 193, puis 137 diagnostics. La
+  dernière vague concerne le format des événements natifs, les options
+  de combat, les bornes du canvas et les propriétés optionnelles des écrans.
+- Les brouillons `src/browser/mobile.mts` et
+  `src/browser/engine/mobile-state-schema.mts` restent dans le checkout
+  `/private/tmp/goonk-261228-mobile`. Ils sont hors de l’index. Le journal
+  `/private/tmp/goonk-261228-mobile-runtime-types-attempt3.log` donne les
+  erreurs restantes. `web/mobile.mjs` reste la source de l’orchestrateur.
+- La prochaine action sur ce fichier sera de fixer ensemble les contrats
+  des événements moteur et de la projection de combat avant de reprendre
+  le montage. Le lot 3 qualifie les deux PR vérifiées ensemble après le
+  lot UI. Le lot 4 est préparé dans un autre checkout.
+- Il reste 4 fichiers sur 35 dans le candidat du lot 3, dont ce fichier
+  différé. Il reste 28 fichiers sur la version actuellement publiée.
