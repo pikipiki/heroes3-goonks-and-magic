@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P05. Les PR 229 et 230 publient neuf extractions du circuit A. Pages et Safari sont verts sur `592a2109`. Le relais contient les preuves et les reçus de l’essai Pro.
+
 P05. Le lot Circuit A a passé sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52282312923) sur `ed4b81ec`. Pages et Safari doivent confirmer la publication.
 
 P05. Le second groupe du circuit A est composé sur le premier publié. Il passe son précontrôle et sa qualification avant fusion.
