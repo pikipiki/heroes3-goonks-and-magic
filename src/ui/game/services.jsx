@@ -1,10 +1,12 @@
+import { kingdomRankingPlayer } from '../../browser/kingdom-ranking-player.mts'
+import { marketTradeOptions } from '../../browser/market-trade-options.mts'
 import React, { useState, useRef } from "react";
 import { Box, Stack, Typography, TextField, MenuItem, Tabs, Tab, List, ListItem, ListItemText, Alert, Chip, LinearProgress, FormControlLabel, Checkbox, Radio, RadioGroup, FormControl, FormLabel, Slider, Input } from "../components.mjs";
 import { HeroesPanel, HeroesButton, QuantityControl, ConfirmDialog, ActionDock } from "../heroes-kit.mjs";
 import { useGameText, Picture, Cost, Empty, Action, SelectField, Heading } from "./shared.jsx";
 export function MarketTradePanel({ resources, value, onChange, quote, iconURL, labels, max = 1, onTrade, busy = false }) {
   const t = useGameText(), [confirm, setConfirm] = useState(false), set = (key, next) => onChange?.({ ...value, [key]: next });
-  const options = (opposite) => resources.map((resource) => ({ value: resource.id, label: resource.name + " \xB7 " + resource.balance, disabled: resource.id === opposite }));
+  const options = (opposite) => marketTradeOptions(resources, opposite, " \xB7 ");
   return <Stack data-game-component="trade" sx={{ gap: 2 }}><Box className="gx-form-grid"><SelectField label={t("Vous donnez", "You give")} value={value.give} options={options(value.receive)} disabled={busy} onChange={(id) => set("give", id)} /><SelectField label={t("Vous recevez", "You receive")} value={value.receive} options={options(value.give)} disabled={busy} onChange={(id) => set("receive", id)} /></Box><QuantityControl value={value.amount} onChange={(amount) => set("amount", amount)} max={max} label={t("Quantit\xE9", "Quantity")} disabled={busy || !onChange} />{quote && <HeroesPanel><Stack sx={{ gap: 1 }}><Stack direction="row" sx={{ gap: 2, alignItems: "center", flexWrap: "wrap" }}><Cost cost={quote.giveCost} iconURL={iconURL} labels={labels} /><Typography component="span" aria-label={t("contre", "for")}>→</Typography><Cost cost={quote.receiveCost} iconURL={iconURL} labels={labels} /></Stack>{quote.reason && <Alert severity="warning">{quote.reason}</Alert>}</Stack></HeroesPanel>}<Action primary onClick={() => setConfirm(true)} disabled={!onTrade || busy || !quote?.canTrade || value.give === value.receive}>{t("\xC9changer", "Exchange")}</Action><ConfirmDialog open={confirm} title={t("Confirmer l\u2019\xE9change", "Confirm exchange")} onClose={() => setConfirm(false)} onConfirm={() => {
     setConfirm(false);
     onTrade?.(value);
@@ -13,7 +15,7 @@ export function MarketTradePanel({ resources, value, onChange, quote, iconURL, l
 export function KingdomRanking({ players, metrics, selectedMetric, onMetric, selectedPlayer, onPlayer, details = [], height = 360 }) {
   const t = useGameText(), metric = metrics.find((item) => item.id === selectedMetric) || metrics[0];
   return <Stack data-game-component="ranking" sx={{ gap: 1.5 }}><Tabs value={metric?.id ?? false} onChange={(_, id) => onMetric?.(id)} variant="scrollable" aria-label={t("Classements", "Rankings")}>{metrics.map((item) => <Tab key={item.id} label={item.name} value={item.id} disabled={!onMetric} />)}</Tabs><Box sx={{ maxHeight: height, overflow: "auto" }}>{metric ? <List disablePadding>{metric.entries.map((entry) => {
-    const player = players.find((item) => item.id === entry.playerId);
+    const player = kingdomRankingPlayer(players, entry.playerId);
     return <ListItem key={entry.playerId} disableGutters sx={{ gap: 1, borderBottom: "1px solid #a5884b" }}><Chip label={entry.known === false ? "\u2014" : entry.rank} /><Picture src={player?.flag} size={24} /><ListItemText primary={player?.name} /><Typography variant="body2">{entry.known === false ? t("Inconnu", "Unknown") : entry.value}</Typography></ListItem>;
   })}</List> : <Empty />}</Box><SelectField label={t("Renseignements du joueur", "Player intelligence")} value={selectedPlayer} options={players.map((player) => ({ value: player.id, label: player.name }))} onChange={onPlayer} /><List disablePadding>{details.map((item) => <ListItem key={item.id} disableGutters><ListItemText primary={item.label} secondary={item.known === false ? t("Inconnu", "Unknown") : item.value} /></ListItem>)}</List></Stack>;
 }

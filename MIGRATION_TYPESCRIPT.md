@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P05. Cinq décisions de panneaux suivent le lot des sélecteurs. Le contrôle ciblé et les verdicts indépendants sont dans le relais. Qualification complète après intégration du premier lot.
+
 Les rattachements de parcours conservent le format des lignes existantes.
 
 Le groupe P05 des sélecteurs rattache ses nouveaux modules aux parcours existants et corrige le signalement de nommage du premier précontrôle.

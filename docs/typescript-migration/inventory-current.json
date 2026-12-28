@@ -1209,6 +1209,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/battle-initiative-chip.mjs": {
+    "evidence": "src/browser/battle-initiative-chip.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/battle-inspection.mjs": {
     "evidence": "src/browser/battle-inspection.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -1321,6 +1326,11 @@
   },
   "generated/web/boot-screen.mjs": {
     "evidence": "src/browser/boot-screen.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/building-prerequisite-key.mjs": {
+    "evidence": "src/browser/building-prerequisite-key.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -2229,6 +2239,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/kingdom-ranking-player.mjs": {
+    "evidence": "src/browser/kingdom-ranking-player.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/lazy-assets.mjs": {
     "evidence": "src/browser/lazy-assets.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -2321,6 +2336,11 @@
   },
   "generated/web/market-exchange.mjs": {
     "evidence": "src/browser/market-exchange.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/market-trade-options.mjs": {
+    "evidence": "src/browser/market-trade-options.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -3224,6 +3244,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/upgrade-confirmation-disabled.mjs": {
+    "evidence": "src/browser/upgrade-confirmation-disabled.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/wake-recovery.mjs": {
     "evidence": "src/browser/wake-recovery.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3631,6 +3656,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/battle-initiative-chip.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-initiative-chip.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/battle-inspection.mts": {
     "control": "emitted",
     "evidence": "tests/battle-inspection.test.mjs",
@@ -3766,6 +3797,12 @@
   "src/browser/boot-screen.mts": {
     "control": "emitted",
     "evidence": "tests/quality/boot-screen.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/building-prerequisite-key.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/building-prerequisite-key.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4855,6 +4892,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/kingdom-ranking-player.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/kingdom-ranking-player.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/lazy-assets.mts": {
     "control": "emitted",
     "evidence": "tests/quality/lazy-assets.dom.test.mjs",
@@ -4966,6 +5009,12 @@
   "src/browser/market-exchange.mts": {
     "control": "emitted",
     "evidence": "tests/quality/marketplace.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/market-trade-options.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/market-trade-options.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6046,6 +6095,12 @@
   "src/browser/ui/vertical-tabs.mts": {
     "control": "emitted",
     "evidence": "tests/quality/ui-markup-primitives.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/upgrade-confirmation-disabled.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/upgrade-confirmation-disabled.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -10504,6 +10559,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/battle-initiative-chip.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/battle-performance-budget.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -10635,6 +10695,11 @@
   },
   "tests/quality/browser-signals.test.mjs": {
     "evidence": "Vitest wrapper executes exact Git quality fixture only in a disposable repository with real ESLint diagnostics",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/building-prerequisite-key.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -11682,6 +11747,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "tests/quality/kingdom-ranking-player.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/lazy-assets.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -11791,6 +11861,11 @@
   },
   "tests/quality/market-loan-bank.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/market-trade-options.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -13839,6 +13914,11 @@
   },
   "tests/quality/ui-widgets.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/upgrade-confirmation-disabled.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },

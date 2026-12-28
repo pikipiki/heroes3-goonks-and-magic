@@ -3,29 +3,29 @@
   "lifecycle": [],
   "coverage": {
     "modules": [
-      "generated/web/spell-picker-filter.mjs",
-      "generated/web/skill-tree-children.mjs",
-      "generated/web/evolution-display-tier.mjs",
-      "generated/web/recruitment-roster-columns.mjs"
+      "generated/web/building-prerequisite-key.mjs",
+      "generated/web/upgrade-confirmation-disabled.mjs",
+      "generated/web/battle-initiative-chip.mjs",
+      "generated/web/market-trade-options.mjs",
+      "generated/web/kingdom-ranking-player.mjs"
     ],
     "tests": [
-      "tests/quality/spell-picker-filter.test.mts",
-      "tests/quality/skill-tree-children.test.mts",
-      "tests/quality/evolution-display-tier.test.mts",
-      "tests/quality/recruitment-roster-columns.test.mts"
+      "tests/quality/building-prerequisite-key.test.mts",
+      "tests/quality/upgrade-confirmation-disabled.test.mts",
+      "tests/quality/battle-initiative-chip.test.mts",
+      "tests/quality/market-trade-options.test.mts",
+      "tests/quality/kingdom-ranking-player.test.mts"
     ]
   },
   "visual": [
     {
       "suite": "gameplay",
       "screens": [
-        "commander-tree",
+        "battle",
         "creature-upgrades",
-        "recruit",
-        "recruit-single",
-        "spellbook-adventure",
-        "spellbook-combat",
-        "spellbook-readonly"
+        "hall",
+        "market",
+        "thieves-rankings"
       ]
     }
   ],
