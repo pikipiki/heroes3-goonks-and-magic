@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P09. La copie du test du hook inclut les dépendances du contrôle de renommage. Relancer les suites après la vérification ciblée du hook.
+
 P09. La [PR 226](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/226) rassemble les huit premières conversions revérifiées. Les suites sont relancées sur le groupe assemblé.
 
 P09. 8 anciens fichiers passent en TypeScript strict dans la branche de préparation. Le code après retrait des types et les cas exécutés concordent. Les limites de style suivent les nouveaux chemins et le nombre de JavaScript écrit à la main diminue.
