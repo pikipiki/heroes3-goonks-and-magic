@@ -982,3 +982,7 @@ Après la dernière publication P06, comparer A, B et C sur les mêmes dix modul
 P09. Le test Transfert d’armée passe en TypeScript strict sur sa branche séparée. GitHub confirme les mêmes sept succès et l’équivalence du code après retrait des types. La branche P06 reste prioritaire. [Tâche GitHub du pilote](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52150828174/job/161261173237). Aucun défaut de style par fichier à transférer pour cette conversion. La référence du JavaScript historique baisse d’une unité. Les 14 précédentes conversions restent sur leur branche.
 
 La preuve brute est conservée sur GitHub. Le contrôle de format continue à préserver les lignes de l’ancien test. Pour ce renommage déclaré, il vérifie la suppression effective du nom précédent dans le diff, l’équivalence du code exécuté après retrait des types et le format non conforme du fichier d’origine. Le contrôle normal reste en vigueur pour les autres fichiers.
+
+## Test Sulfide P09 vérifié
+
+La [preuve distante](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52194769998) conserve les mêmes quatre cas, les mêmes titres et les mêmes statuts. Le code est équivalent après retrait des types. Seule la conversion du test Sulfide entre dans la branche. Les règles historiques suivent le nouveau nom sans augmenter et le décompte JavaScript baisse d’un fichier. Les trois autres fichiers restent écartés pour des diagnostics de type.

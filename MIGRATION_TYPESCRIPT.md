@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P09. Le test de la source Sulfide conserve ses quatre cas après la conversion. Il passe la comparaison du code sans types, le TypeScript strict et le lint avec le transfert des références sous le nouveau nom.
+
 P09. Le test Transfert d’armée passe en TypeScript strict sur sa branche séparée. GitHub confirme les mêmes sept succès et l’équivalence du code après retrait des types. La branche P06 reste prioritaire. Le contrôle de format reconnaît ce renommage déclaré uniquement quand le code après effacement correspond à l’ancien fichier.
 
 P06. Les fragments et le rapprochement de Présentations sont verts. La dernière comparaison Chargement se poursuit après la récupération lente des dépendances de navigateur. Le précontrôle complet du prochain lot est sauvegardé à `ec3479a62`. Les quatre fragments tournent dans son propre essai GitHub.

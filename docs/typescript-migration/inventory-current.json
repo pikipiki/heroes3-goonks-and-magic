@@ -9479,7 +9479,7 @@
   },
   "src/scripts/era-bridge/roster8/sulfide-source.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/scripts-era-bridge-sulfide-source.test.mjs",
+    "evidence": "tests/quality/scripts-era-bridge-sulfide-source.test.mts",
     "owner": "tooling",
     "role": "active_tool"
   },
@@ -12641,7 +12641,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/scripts-era-bridge-sulfide-source.test.mjs": {
+  "tests/quality/scripts-era-bridge-sulfide-source.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
