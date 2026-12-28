@@ -278,3 +278,7 @@ tentatives. Le démarrage attend sur `migration/p07-complet-261228`.
 a publié `f8051f46` et vérifié les fichiers servis. L’[essai Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52404648965)
 de la même révision est en cours. Les 5 fichiers restants sur 35 figurent
 dans le lot mobile et celui du démarrage.
+
+Le [parcours Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52404648965)
+a passé sur `f8051f46` en portrait et paysage. Le lot 2 est terminé sur le
+site. Le code exact du lot mobile est qualifié dans `52408411552`.

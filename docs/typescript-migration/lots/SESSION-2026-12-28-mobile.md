@@ -108,3 +108,15 @@ matrice de parcours, le rattachement manquant de `web/mobile-fullscreen.mjs`.
 Ce module suit désormais le parcours « Tourner l’écran et jouer en plein
 écran », dont le test existant vérifie le déclenchement et ses gardes.
 Aucun fichier du jeu ne change. Rejouer le précontrôle exact avant de qualifier.
+
+## Qualification et publication mobile
+
+Le [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52405621645) est vert sur le code exact. Le parcours
+Safari UI a passé dans `52404648965`. La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52408411552)
+sur `a7dc665f` est verte et son rapport vérifié couvre 1071 sources à 100 %
+aux quatre mesures. Le code du jeu est celui du commit qualifié. Ce commit
+ajoute les empreintes des preuves et le relais. Il reste 4 fichiers sur 35.
+
+Vérifier Pages et Safari de ce commit. Le lot démarrage part ensuite de ce
+socle. Les deux brouillons conservés de `mobile.mjs` restent différés et
+le worker tiers attend la décision sur l’exception proposée.

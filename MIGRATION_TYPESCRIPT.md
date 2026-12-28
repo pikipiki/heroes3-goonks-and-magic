@@ -51,7 +51,7 @@ totalisent 0,072466092 USD au tarif plafond. La [qualification exacte](https://g
 sur `4b72ffbf` passe sur 1 065 fichiers à 100 % aux quatre mesures. Les
 4 680 écrans et les 40 comparaisons Storybook passent. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52400971086)
 a publié et vérifié `f8051f46`. Le [parcours Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52404648965)
-sur ce commit est en cours. Le [premier précontrôle UI](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52381648574)
+sur ce commit est vert en portrait et paysage. Le [premier précontrôle UI](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52381648574)
 a repéré des preuves historiques et deux contrôles encore liés aux anciens
 chemins. Le second candidat `c11b7747` passe les 981 tests unitaires actifs.
 Son [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52383500022)
@@ -81,12 +81,14 @@ typage. Le relais conserve le brouillon et les erreurs. Les deux PR
 mobiles sont assemblées sur la publication UI `f8051f46`. Le témoin natif et
 la couverture ciblée et le lint complet sont verts. Les 688 interactions
 Storybook passent après le préchargement des dernières dépendances Vite.
-Le lot 3 couvre le viewport et le cycle de mise en page. Son précontrôle
-reprend la publication UI. Son premier passage demande de rattacher le
-nouveau module de plein écran au parcours déjà vérifié. Sa qualification
-attend le verdict de Safari UI.
-Le port complet de `mobile.mjs` reste différé. Le lot 4 est préparé dans
-un checkout distinct.
+Le lot 3 porte le viewport complet et le cycle de mise en page. Son
+[précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52405621645)
+et sa [qualification exacte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52408411552)
+sont verts sur `a7dc665f`. Le rapprochement couvre 1071 fichiers à 100 %
+aux quatre mesures. Le parcours plein écran inclut le module extrait.
+Ce commit de publication ramène le total à **4 fichiers sur 35**. Pages et
+Safari doivent le confirmer. Le port complet de `mobile.mjs` reste différé.
+Le démarrage est prêt sur `migration/p07-complet-261228`.
 
 ## Suivi commun à Codex, Claude et Antigravity
 
