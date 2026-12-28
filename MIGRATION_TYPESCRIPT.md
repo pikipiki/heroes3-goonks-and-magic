@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P04. Le rapprochement trouve une branche créée en séparant le contrôle de changement de cible. Le gestionnaire reprend la condition d’origine avant d’appeler le parseur typé.
+
 P04. Les tests mobiles nettoient les minuteurs réels de leur navigateur simulé dans la fixture commune. Les 33 tests ciblés passent.
 
 P04. L’essai du chargement interrompu arrête les intervalles qu’il possède avant de rendre le navigateur de test. Rejouer le fragment de couverture qui a relevé un appel différé après sa fermeture.
