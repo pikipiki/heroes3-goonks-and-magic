@@ -48,7 +48,23 @@ jobs:
           xcrun simctl boot "$udid"
           open -a "$(xcode-select -p)/Applications/Simulator.app" --args -CurrentDeviceUDID "$udid"
           xcrun simctl bootstatus "$udid" -b
+      - name: Identify the WebDriverAgent build environment
+        id: wda-environment
+        run: |
+          set -euo pipefail
+          runtime="$(xcrun simctl list devices --json | jq -er --arg udid "$SIMULATOR_UDID" '.devices | to_entries[] | select(any(.value[]; .udid == $udid)) | .key')"
+          build="$(xcodebuild -version | shasum -a 256 | cut -d' ' -f1)"
+          printf 'key=%s-%s-%s\n' "$runtime" "$build" "$ImageVersion" >> "$GITHUB_OUTPUT"
+      - name: Reuse the matching WebDriverAgent build
+        id: wda-cache
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ${{ runner.temp }}/goonk-wda-derived
+          key: wda-v1-${{ runner.os }}-${{ runner.arch }}-xcuitest-13.13.1-${{ steps.wda-environment.outputs.key }}
       - name: Play the published game in Safari
+        env:
+          IPHONE_WDA_PATH: ${{ runner.temp }}/goonk-wda-derived
+          IPHONE_WDA_CACHED: ${{ steps.wda-cache.outputs.cache-hit }}
         run: |
           appium_log="$RUNNER_TEMP/appium.log"
           appium --port 4723 --log-level error:debug --log "$appium_log" &

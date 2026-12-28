@@ -38,3 +38,11 @@ secondes entre la commande Xcode et la disponibilité de WebDriverAgent.
 La branche d’essai ouvre la fenêtre au premier démarrage. Aucun changement de
 parcours, de preuves ou de délais. Mesurer la durée du démarrage et vérifier
 les mêmes contrôles sur le même jeu publié.
+
+## Mesure du cache WebDriverAgent
+
+La seconde variante garde le simulateur visible et réutilise la compilation
+WebDriverAgent seulement si le cache correspond à l’architecture, à l’image
+GitHub, au runtime, à Xcode et à la version épinglée de XCUITest. Exécuter
+une fois sans cache puis avec cache sur le même site publié. Le téléchargement
+du jeu et les assertions restent identiques. Aucun déploiement de cette branche.

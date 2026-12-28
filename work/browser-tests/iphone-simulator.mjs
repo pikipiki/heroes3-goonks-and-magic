@@ -6,6 +6,11 @@ const driver = process.env.APPIUM_SERVER ?? 'http://127.0.0.1:4723'
 const game =
   process.env.GAME_URL ?? 'https://pikipiki.github.io/heroes3-goonks-and-magic/'
 const folder = path.resolve(process.env.IPHONE_REPORT ?? 'iphone-report')
+const wdaPath = process.env.IPHONE_WDA_PATH
+const cachedWda = process.env.IPHONE_WDA_CACHED === 'true'
+const wdaBuild = wdaPath
+  ? { 'appium:derivedDataPath': wdaPath, 'appium:usePrebuiltWDA': cachedWda }
+  : {}
 const elementKey = 'element-6066-11e4-a52e-4f735466cecf'
 const patience = 300_000
 const downloadPatience = 900_000
@@ -34,6 +39,7 @@ const openSession = () =>
         browserName: 'Safari',
         'appium:automationName': 'XCUITest',
         'appium:udid': process.env.SIMULATOR_UDID,
+        ...wdaBuild,
         'appium:nativeWebTap': true,
         'appium:nativeWebTapStrict': true,
         'appium:noReset': true,

@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+Essai de durée Safari en branche séparée. Le cache du pilote est essayé à froid puis à chaud, avec le même jeu publié et toutes les assertions.
+
 Essai de durée Safari en branche séparée. Le simulateur est ouvert dès le premier démarrage, avec le même parcours et le même site publié.
 
 P05. Le lot Circuit A a passé sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52282312923) sur `ed4b81ec`. Pages et Safari doivent confirmer la publication.
