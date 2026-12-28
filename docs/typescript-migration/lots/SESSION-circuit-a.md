@@ -29,3 +29,12 @@ Le deuxième groupe est intégré à la base publiée du premier. Les contrôles
 ## Qualification complète
 
 La [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52282312923) passe sur le code exact `ed4b81ec0aa60ace4372f4c527257fd6d9ae71df`. La preuve de couverture est épinglée. Pages et Safari doivent confirmer la publication.
+
+## Mesure des captures Safari
+
+L’essai 52295566681 a évité le redémarrage du simulateur. La capture
+Appium avant le menu portrait a néanmoins pris 159,6 secondes. Cette
+variante capture directement l’écran du même simulateur via la commande
+standard Xcode, aux mêmes points du parcours. Les assertions,
+les orientations et les fichiers de preuve restent identiques. Mesurer
+le temps des captures sur la même version publique.

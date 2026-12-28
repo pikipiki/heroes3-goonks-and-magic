@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
+import { execFile } from 'node:child_process'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
+import { promisify } from 'node:util'
 
 const driver = process.env.APPIUM_SERVER ?? 'http://127.0.0.1:4723'
 const game =
@@ -98,12 +100,28 @@ async function until(name, probe, limit = patience) {
   throw new Error(`Nothing on the screen for ${name}: ${lastSeen}`)
 }
 
+const captureDevice = promisify(execFile)
+const simulator = process.env.SIMULATOR_UDID
 let shot = 0
 async function picture(name) {
   shot += 1
   const file = `${String(shot).padStart(2, '0')}-${name}.png`
+  const target = path.join(folder, file)
+  if (simulator) {
+    const started = Date.now()
+    await captureDevice('xcrun', [
+      'simctl',
+      'io',
+      simulator,
+      'screenshot',
+      target,
+    ])
+    console.log('iPhone capture', name, Date.now() - started, 'ms')
+    return
+  }
+
   const image = await session('GET', '/screenshot')
-  writeFileSync(path.join(folder, file), Buffer.from(image, 'base64'))
+  writeFileSync(target, Buffer.from(image, 'base64'))
 }
 
 const button = (name, limit) =>
