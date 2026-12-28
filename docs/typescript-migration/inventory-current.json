@@ -1329,8 +1329,23 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/building-construction-disabled.mjs": {
+    "evidence": "src/browser/building-construction-disabled.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/building-prerequisite-key.mjs": {
     "evidence": "src/browser/building-prerequisite-key.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/building-prerequisite-variant.mjs": {
+    "evidence": "src/browser/building-prerequisite-variant.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/building-prerequisites-visible.mjs": {
+    "evidence": "src/browser/building-prerequisites-visible.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -1791,6 +1806,11 @@
   },
   "generated/web/engine/weekly-recruits-schema.mjs": {
     "evidence": "src/browser/engine/weekly-recruits-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/evolution-card-disabled.mjs": {
+    "evidence": "src/browser/evolution-card-disabled.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -3800,9 +3820,27 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/building-construction-disabled.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/building-construction-disabled.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/building-prerequisite-key.mts": {
     "control": "emitted",
     "evidence": "tests/quality/building-prerequisite-key.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/building-prerequisite-variant.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/building-prerequisite-variant.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/building-prerequisites-visible.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/building-prerequisites-visible.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4355,6 +4393,12 @@
   "src/browser/engine/weekly-recruits-schema.mts": {
     "control": "emitted",
     "evidence": "tests/quality/weekly-recruits.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/evolution-card-disabled.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/evolution-card-disabled.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -10698,7 +10742,22 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/building-construction-disabled.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/building-prerequisite-key.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/building-prerequisite-variant.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/building-prerequisites-visible.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -11129,6 +11188,11 @@
     "evidence": "tests/quality/check-staged-lint.mjs:27 (new URL); tests/quality/lint.mjs:13 (new URL); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
+  },
+  "tests/quality/evolution-card-disabled.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   },
   "tests/quality/evolution-display-tier.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",

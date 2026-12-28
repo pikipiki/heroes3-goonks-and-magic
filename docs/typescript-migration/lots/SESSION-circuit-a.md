@@ -59,3 +59,53 @@ quatre tentatives possibles après refus HTTP explicite.
 ## Qualification complète
 
 La [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52307628576) passe sur le code exact `5acfbd0ddf4c3ba8bb44c193927ea1f812527cea`. La preuve de couverture est épinglée. Pages et Safari doivent confirmer la publication.
+
+## Groupe P05 intégré pour qualification
+
+Modules building-prerequisites-visible, building-prerequisite-variant, building-construction-disabled, evolution-card-disabled. Diffs relus et résultats des contrôles ciblés et de la relecture dans [Circuit A](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52327116793). La branche d’intégration reçoit un précontrôle et une qualification commune avant publication et vérification Safari.
+
+## Inventaire de la série 20
+
+Sur le commit publié `b808b326a`, le périmètre simple contient vingt
+expressions à propriétaire unique en P05. P04 et P07 n’ont pas de candidat
+simple sur cette base. Les candidats déjà en ligne sont exclus du compte.
+
+| Phase | Candidats au départ | Fichiers mis à part |
+| --- | ---: | ---: |
+| P04 | 0 | 9 |
+| P05 | 20 | 23 |
+| P07 | 0 | 3 |
+
+P04 conserve à part `web/mobile.mjs` et `web/mobile-viewport.mjs` qui
+touchent plusieurs écrans. Les sept fichiers de catalogues et ressources
+concernent les médias et films de campagne, profils de combat, portraits
+HD et héros, icônes de sorts et graphismes de ville.
+
+P05 conserve la partie commune ou restante des 18 fichiers manuels de
+`src/ui`. Cela comprend le thème, les contrôles partagés, les composants
+de plusieurs écrans et, dans `game/services.jsx`, le stockage et les
+sauvegardes. Les cinq fichiers manuels de `web/ui` restent à part
+(`action-dock`, `components`, `material-components`, `render`, `screen`).
+
+P07 conserve `web/engine-startup.mjs` (moteur et réseau),
+`web/coi-serviceworker.js` (code tiers et réseau), et
+`web/temporary-startup.mjs` (données de démarrage du moteur).
+
+## Lot réel et décisions de relecture
+
+[Rapport Circuit A et reçus](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52327116793).
+Six vagues de trois, une de deux. Aucune panne de transport. Les 42 appels
+ont des reçus, dont 24 Flash et 18 Pro. Coût confirmé 0,072757892 USD
+pour 33 562 jetons d’entrée et 52 263 de sortie. Dix-sept candidats ont
+passé la relecture du circuit. Seize passent à l’intégration.
+
+- `skill-tree-known-ids` et `kingdom-ranking-metric` sont arrêtés après
+  deux corrections chacun. La validation de pureté a rejeté leurs
+  expressions, avec le même diagnostic à trois reprises.
+- `kingdom-ranking-metric-tab` reste à relire. Pro a fourni un exemple
+  sans différence de résultat. Le contrôle automatique est passé.
+- `battle-unit-subtitle` est écarté à la relecture du diff. Il ignore
+  le séparateur reçu et imprime toujours le séparateur historique.
+
+Aucun nouvel envoi après la série. La répétition du même blocage atteint
+la limite. Le dépôt privé conserve le guide et la reprise du lot.

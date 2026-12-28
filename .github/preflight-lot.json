@@ -3,29 +3,24 @@
   "lifecycle": [],
   "coverage": {
     "modules": [
-      "generated/web/building-prerequisite-key.mjs",
-      "generated/web/upgrade-confirmation-disabled.mjs",
-      "generated/web/battle-initiative-chip.mjs",
-      "generated/web/market-trade-options.mjs",
-      "generated/web/kingdom-ranking-player.mjs"
+      "generated/web/evolution-card-disabled.mjs",
+      "generated/web/building-prerequisites-visible.mjs",
+      "generated/web/building-prerequisite-variant.mjs",
+      "generated/web/building-construction-disabled.mjs"
     ],
     "tests": [
-      "tests/quality/building-prerequisite-key.test.mts",
-      "tests/quality/upgrade-confirmation-disabled.test.mts",
-      "tests/quality/battle-initiative-chip.test.mts",
-      "tests/quality/market-trade-options.test.mts",
-      "tests/quality/kingdom-ranking-player.test.mts"
+      "tests/quality/evolution-card-disabled.test.mts",
+      "tests/quality/building-prerequisites-visible.test.mts",
+      "tests/quality/building-prerequisite-variant.test.mts",
+      "tests/quality/building-construction-disabled.test.mts"
     ]
   },
   "visual": [
     {
       "suite": "gameplay",
       "screens": [
-        "battle",
         "creature-upgrades",
-        "hall",
-        "market",
-        "thieves-rankings"
+        "hall"
       ]
     }
   ],

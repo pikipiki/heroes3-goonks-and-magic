@@ -1,3 +1,7 @@
+import { evolutionCardDisabled } from '../../browser/evolution-card-disabled.mts'
+import { buildingConstructionDisabled } from '../../browser/building-construction-disabled.mts'
+import { buildingPrerequisiteVariant } from '../../browser/building-prerequisite-variant.mts'
+import { buildingPrerequisitesVisible } from '../../browser/building-prerequisites-visible.mts'
 import { battleInitiativeChip } from '../../browser/battle-initiative-chip.mts'
 import { upgradeConfirmationDisabled } from '../../browser/upgrade-confirmation-disabled.mts'
 import { buildingPrerequisiteKey } from '../../browser/building-prerequisite-key.mts'
@@ -17,7 +21,7 @@ export function CreatureDetails({ creature, art, stats = [], abilities = [], cou
 }
 export function EvolutionPicker({ evolutions, selected, onSelect, label }) {
   const t = useGameText();
-  return <Box role="group" aria-label={label || t("\xC9volutions", "Evolutions")} className="gx-evolution-grid" data-game-component="evolution-grid">{!evolutions.length && <Empty />}{evolutions.map((evolution, index) => <EvolutionCard key={evolution.id} name={evolution.name} tier={evolutionDisplayTier(evolution.tier, index)} selected={selected === evolution.id} disabled={!onSelect || evolution.disabled} onClick={() => onSelect(evolution.id)}>{evolution.art || <Picture src={evolution.image} alt="" size={56} />}</EvolutionCard>)}</Box>;
+  return <Box role="group" aria-label={label || t("\xC9volutions", "Evolutions")} className="gx-evolution-grid" data-game-component="evolution-grid">{!evolutions.length && <Empty />}{evolutions.map((evolution, index) => <EvolutionCard key={evolution.id} name={evolution.name} tier={evolutionDisplayTier(evolution.tier, index)} selected={selected === evolution.id} disabled={evolutionCardDisabled(Boolean(onSelect), evolution.disabled)} onClick={() => onSelect(evolution.id)}>{evolution.art || <Picture src={evolution.image} alt="" size={56} />}</EvolutionCard>)}</Box>;
 }
 export function RecruitmentRoster({ families, selected, onSelect, iconURL, labels, height = 400 }) {
   const t = useGameText();
@@ -25,7 +29,7 @@ export function RecruitmentRoster({ families, selected, onSelect, iconURL, label
 }
 export function BuildingProject({ building, iconURL, labels, onBuild, onSelect, selected = false }) {
   const t = useGameText();
-  return <HeroesPanel data-game-component="building"><Stack sx={{ gap: 1.5 }}><ChoiceTile name={building.name} subtitle={building.subtitle} selected={selected} disabled={!onSelect} onClick={() => onSelect?.(building.id)}><Picture src={building.image} size={80} /></ChoiceTile><Typography>{building.description}</Typography><Cost cost={building.cost} iconURL={iconURL} labels={labels} />{building.prerequisites?.length > 0 && <Stack direction="row" sx={{ gap: 1, flexWrap: "wrap" }}>{building.prerequisites.map((item) => <Chip key={buildingPrerequisiteKey(item.id, item.name)} label={item.name} variant={item.met ? "filled" : "outlined"} />)}</Stack>}{building.reason && <Alert severity="warning">{building.reason}</Alert>}<Action primary onClick={() => onBuild?.(building.id)} disabled={!onBuild || !building.canBuild}>{t("Construire", "Build")}</Action></Stack></HeroesPanel>;
+  return <HeroesPanel data-game-component="building"><Stack sx={{ gap: 1.5 }}><ChoiceTile name={building.name} subtitle={building.subtitle} selected={selected} disabled={!onSelect} onClick={() => onSelect?.(building.id)}><Picture src={building.image} size={80} /></ChoiceTile><Typography>{building.description}</Typography><Cost cost={building.cost} iconURL={iconURL} labels={labels} />{buildingPrerequisitesVisible(building.prerequisites?.length) && <Stack direction="row" sx={{ gap: 1, flexWrap: "wrap" }}>{building.prerequisites.map((item) => <Chip key={buildingPrerequisiteKey(item.id, item.name)} label={item.name} variant={buildingPrerequisiteVariant(item.met)} />)}</Stack>}{building.reason && <Alert severity="warning">{building.reason}</Alert>}<Action primary onClick={() => onBuild?.(building.id)} disabled={buildingConstructionDisabled(Boolean(onBuild), building.canBuild)}>{t("Construire", "Build")}</Action></Stack></HeroesPanel>;
 }
 export function HeroHireCard({ hero, cost, iconURL, labels, previews = {}, onInspect, onRecruit, canRecruit = true, reason }) {
   const t = useGameText(), [tab, setTab] = useState("skills"), [confirm, setConfirm] = useState(false);

@@ -136,3 +136,13 @@ Si une preuve native contient l’empreinte du module, ajoute la nouvelle emprei
 4. Émettre, puis refaire les étapes 3 à 5 avec la nouvelle révision comme référence. Les anciens résultats ne comptent pas pour elle.
 5. Fusionner `inventory-current.json` à la main. Régénérer `comment-baseline.json` avec `shrink` et `eslint-suppressions.json` avec `--prune-suppressions`.
 6. Publier par petits groupes et vérifier GitHub Pages après chacun.
+
+## Lancer un lot avec le circuit A
+
+Sur la branche `automation/circuit-a` du dépôt privé, le
+[guide du circuit A](https://github.com/pikipiki/heroes-goonk-budget-ledger/blob/automation/circuit-a/direct/GUIDE.md)
+donne les commandes pour compter et lancer jusqu’à vingt contrats sur le
+dernier commit publié. `python3 direct/run.py` scelle le lot et attend le
+rapport GitHub authentifié. La commande de reprise apparaît dès le
+lancement. Le guide explique aussi la relecture des diffs, les PR de
+trois à six modules et la qualification commune avant Pages et Safari.

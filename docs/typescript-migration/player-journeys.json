@@ -2265,7 +2265,7 @@
     {
       "name": "Faire évoluer ses troupes en ville",
       "area": "Héros et armées",
-      "code": ["web/army-upgrades.mjs", "web/army-upgrade-page.mjs", "web/evolution-display-tier.mjs", "web/upgrade-confirmation-disabled.mjs"],
+      "code": ["web/army-upgrades.mjs", "web/army-upgrade-page.mjs", "web/evolution-display-tier.mjs", "web/upgrade-confirmation-disabled.mjs", "web/evolution-card-disabled.mjs"],
       "success": {
         "proof": [
           {
@@ -2606,7 +2606,10 @@
         "web/town-building-summary.mjs",
         "web/town-building-sizes.mjs",
         "web/town-building-crops.mjs",
-        "web/building-prerequisite-key.mjs"
+        "web/building-prerequisite-key.mjs",
+        "web/building-prerequisites-visible.mjs",
+        "web/building-prerequisite-variant.mjs",
+        "web/building-construction-disabled.mjs"
       ],
       "success": {
         "proof": [
