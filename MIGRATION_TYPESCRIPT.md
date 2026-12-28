@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P09. Le prochain pilote écarte les sources dont le passage en TypeScript introduit des défauts de structure impossibles à corriger par une annotation. Le tri est en lecture seule sur GitHub.
+
 P07. Démarrage et hébergement P07 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196794526) sur `9d4d85fb`. Pages et Safari doivent confirmer le nouveau commit de publication.
 
 P05. Les sélecteurs et onglets sont vérifiés par [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196151133) sur `6d6cee325`. Le rapport authentifié indique un appui en portrait et un en paysage.

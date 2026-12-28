@@ -1,0 +1,47 @@
+name: Screen the next legacy TypeScript pilot
+on:
+  push:
+    branches: ['pilot/p09-screen-*']
+permissions:
+  contents: read
+jobs:
+  screen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - id: checkout_first
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/**/*.zip
+            !/outputs/**/*.gz
+            !/outputs/**/*.png
+          sparse-checkout-cone-mode: false
+      - if: steps.checkout_first.outcome == 'failure'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/**/*.zip
+            !/outputs/**/*.gz
+            !/outputs/**/*.png
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: |
+          npm install --global pnpm@12.3.4 --ignore-scripts
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+          node tests/quality/screen-legacy-type-candidates.mts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: p09-types-only-screen
+          path: ${{ runner.temp }}/p09-next-screen.json
+          if-no-files-found: error

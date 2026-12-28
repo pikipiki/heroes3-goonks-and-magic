@@ -1188,3 +1188,5 @@ P09. La PR 226 est à `942db2c3e`. Les cinq tests ciblés du vrai hook passent a
 ## Publication Démarrage et hébergement P07
 
 La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196794526) passe sur `9d4d85fbcd2ed5cbb90e554251bea1e39c9a8703`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+
+Le premier passage du pilote de vingt ne franchit pas le seuil après les contrôles de structure. Préparer vingt autres fichiers. Le tri distant exclut les vingt déjà essayés et examine aussi les tests Node de premier niveau. Il distingue les annotations de fonctions autorisées des défauts nouveaux qui nécessiteraient de modifier le code.
