@@ -1201,3 +1201,23 @@ Les dix tâches Pages 52200705823 passent sur `13fa7dc5f`, avec publication et v
 Le groupe commun des PR 225, 222 et 223 est poussé sur `6e163dc7e` dans `prepare/p04-p05-mobile-and-screen-followup-20261228`. Les suites du deuxième lot P04 52202550812 sont vertes. Le code du radar et celui de la source mobile sont identiques aux preuves moteur authentifiées avant composition. P09 garde la PR 226 et remplace la PR 227 par les cinq conversions qui ont passé 52202368368. Le tri du prochain pilote 52202905375 trouve dix fichiers sans erreur stricte ni défaut de structure supplémentaire sur 589, avant vérification des règles de sûreté des types et des tests réels.
 
 Le chargeur moteur de la PR 113 est repris dans le checkout pointé par `/private/tmp/goonk-p07-engine-loader.current`. Seul son delta actif est appliqué sur P07. Compléter le témoin de l’injection Emscripten sans modifier le moteur, puis vérifier les types et la couverture. La fenêtre de contexte restante n’est pas exposée.
+
+## Clôture P06 et journaux du comparatif A/B/C
+
+Franky a demandé de clore l’objectif sur P06 après la dernière publication et son essai Safari. Les PR 174, 214, 215, 216, 217 et 219 sont closes et leurs changements sont intégrés à `a24e59a995390c07c5cd57e9526dd920a1dd4183`. Les dix tâches de [GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) ont réussi. L’[essai Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) a réussi dans les deux orientations, avec un appui par orientation. Son rapport authentifié 18006636538 compare les cinq fichiers servis avant et après le parcours au manifeste Pages, et vérifie le démarrage, les bâtiments et le passage au jour 2. Le testeur est `22289cd60`, la version jouée est `a24e59a99`.
+
+[Comparatif A/B/C sur les dix mêmes modules](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52177149372)
+
+| Variante | Modèle renvoyé | Acceptés | Durée | Jetons DeepSeek entrée / sortie | Coût imputé au registre |
+| --- | --- | ---: | ---: | ---: | ---: |
+| A, circuit direct avec réflexion élevée | `deepseek-flash` | 10/10 | 39 min 00 s | 35 491 / 58 097 | 0,080363700 USD |
+| B, OpenCode avec réflexion élevée | `deepseek-flash` | 0/10 | 1 h 00 min 30 s | 179 510 / 2 342 | 0,023885928 USD |
+| C, OpenCode avec réflexion élevée | `deepseek-v4-pro` | 0/10 | 1 h 05 min 51 s | 198 195 / 6 750 | 0,137922312 USD |
+
+Le registre a réglé les 52 appels, pour 0,242171940 USD conservateurs. A a été retenu. Les journaux B et C regroupent les réponses absentes ou incomplètes et les expirations. Ils ne permettent pas d’attribuer une cause précise à chaque module. Les jetons Codex ne sont pas ventilés par variante.
+
+- L’[artefact GitHub 18005741909](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52177149372/artifacts/18005741909) contient le récapitulatif et les 30 résultats par module. L’archive locale `results.zip` correspond à son SHA-256 `57757bad53dddb5df2aabccb7e5e4758b875dcc05d61348da4f6235a0d897052`.
+- Dossier local du comparatif `/private/tmp/goonk-opencode-benchmark-preparation/results-52177149372`. Le fichier `summary.json` contient le bilan et les fichiers `a-*.json`, `b-*.json` et `c-*.json` détaillent les modules, appels et contrôles. `winner-sources/` conserve les 17 fichiers acceptés. Les métadonnées des tâches sont dans `/private/tmp/goonk-opencode-benchmark-preparation/benchmark-live`.
+- Le rapport Safari P06 est conservé dans `/private/tmp/goonk-p06-final-markup-iphone-corrected-live/verified-iphone.zip`, avec l’association de la version publiée dans `published-target.json`.
+
+À la clôture, la publication suivante de P04 qui devait se déclencher automatiquement a été désarmée. Les contrôles hors P06 déjà lancés peuvent se terminer sans déclenchement de publication depuis cette session. Les 86 changements non enregistrés de la branche `quality/hero-artifact-card-20261225` sont toujours présents.
