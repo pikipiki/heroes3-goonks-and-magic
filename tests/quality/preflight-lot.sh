@@ -35,7 +35,7 @@ run_coverage() {
   local include=()
   local selection=()
   while IFS= read -r filename; do
-    [[ "$filename" =~ ^(generated/web|src|tests/quality|web)/[a-zA-Z0-9_./-]+\.(mjs|js|mts|ts|tsx)$ ]]
+    [[ "$filename" =~ ^(generated/web|scripts|src|tests/quality|web)/[a-zA-Z0-9_./-]+\.(mjs|js|mts|ts|tsx)$ ]]
     test -f "$filename"
     include+=("--coverage.include=$filename")
   done < <(jq -r '.coverage.modules[]' "$plan")

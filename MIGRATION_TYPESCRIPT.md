@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P07. Le précontrôle du chargeur sait mesurer le constructeur actif dans `scripts/`, comme le contrôle complet. La suite de mesure est relancée sur le candidat.
+
 P07. La PR 113 du chargeur moteur est reprise après publication du démarrage hébergé. La preuve exécute le JavaScript que le constructeur injecte dans le vrai chargeur classique.
 
 P07. Démarrage et hébergement P07 passe sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196794526) sur `9d4d85fb`. Pages et Safari doivent confirmer le nouveau commit de publication.

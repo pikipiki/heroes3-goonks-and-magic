@@ -1190,3 +1190,5 @@ P09. La PR 226 est à `942db2c3e`. Les cinq tests ciblés du vrai hook passent a
 La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52196794526) passe sur `9d4d85fbcd2ed5cbb90e554251bea1e39c9a8703`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
 
 Le lot suivant P07 reprend le chargeur moteur de la PR 113 sur `13fa7dc5f`. L’injection classique conserve les délais, les relances, les erreurs, le rapport de progression et le contrôle de taille. Le test du constructeur exécute sur des octets de fixture le script injecté dans un contexte neuf. Le paquet hors ligne publié et le moteur C++ restent hors du delta de ce lot.
+
+Le contrôle 52204368316 refusait dès sa garde de chemin `scripts/build-site.mjs`. La couverture ciblée prend maintenant les scripts du dépôt avec les mêmes extensions autorisées et mesure le constructeur avec son test d’injection.
