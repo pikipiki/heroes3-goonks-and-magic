@@ -21,7 +21,7 @@ import {
   ScreenShell,
   StatGrid,
 } from '../../src/ui/heroes-kit.mjs'
-import { disposeRadar, renderRadar } from '../../src/ui/radar-runtime.mjs'
+import { disposeRadar, renderRadar } from '../../src/utils/radar-runtime.mts'
 import {
   Action,
   Cost,

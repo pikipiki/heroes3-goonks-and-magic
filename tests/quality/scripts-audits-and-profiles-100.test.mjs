@@ -12,7 +12,7 @@ afterEach(() => {
   vi.resetModules()
   vi.doUnmock('node:fs')
   vi.doUnmock('../../docs/ui-audit/component-needs.mjs')
-  vi.doUnmock('../../src/ui/game-component-registry.mjs')
+  vi.doUnmock('../../src/utils/game-component-registry.mts')
   vi.doUnmock('../../scripts/era-bridge/resources.mjs')
   vi.restoreAllMocks()
 })
@@ -37,7 +37,7 @@ it('covers audit-ui-components happy path and all validation failure guards', as
       specificationsEn: patch.specificationsEn || { 'comp-b': 'Spec B EN' },
       additionalScreens: [],
     }))
-    vi.doMock('../../src/ui/game-component-registry.mjs', () => ({
+    vi.doMock('../../src/utils/game-component-registry.mts', () => ({
       gameComponentRegistry: patch.registry || {
         'comp-a': ['CompA', 'src/ui/game/comp-a.jsx'],
       },

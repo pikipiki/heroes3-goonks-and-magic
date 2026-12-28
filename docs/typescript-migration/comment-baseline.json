@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "fc3a67649c2d653fc65e7dd762670390735c8689",
+  "sourceCommit": "57c53e260a65b3470f131ec4b42998c0e6d79343",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 4204,
-    "comments": 975,
-    "commentLines": 1179,
-    "fullCommentOnlyLines": 1159,
+    "files": 4207,
+    "comments": 974,
+    "commentLines": 1178,
+    "fullCommentOnlyLines": 1158,
     "mixedLines": 20,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1159
+    "narrativeCandidateLines": 1158
   },
   "areas": {
     "docs": {
@@ -35,10 +35,10 @@
       "narrativeCandidateLines": 612
     },
     "src": {
-      "files": 1684,
-      "comments": 25,
-      "fullCommentOnlyLines": 23,
-      "narrativeCandidateLines": 23
+      "files": 1687,
+      "comments": 24,
+      "fullCommentOnlyLines": 22,
+      "narrativeCandidateLines": 22
     },
     "tests": {
       "files": 1095,
@@ -1055,9 +1055,6 @@
     },
     "scripts/verify-site.mjs": {
       "465c2a9dd02758dc62914dd344e0a5e6863741aa2d35c033bfd5b80e305bb9b0": 1
-    },
-    "src/ui/game-component-registry.mjs": {
-      "e2a5682fde1b98f5979470c3b05b08178e7680c2b59c0535c15aba12c9bdbcd6": 1
     },
     "src/ui/game/recruitment-battle.jsx": {
       "1c0e0a60fede2eb036a6c8a92996b4f1fbc1b1d5248d006e9069b32974a16bda": 2

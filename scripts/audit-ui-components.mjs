@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {components,screenNeeds,variantLabelsEn,specificationsEn,additionalScreens} from '../docs/ui-audit/component-needs.mjs';
-import {gameComponentRegistry} from '../src/ui/game-component-registry.mjs';
+import {gameComponentRegistry} from '../src/utils/game-component-registry.mts';
 import {findBrowserModuleFile} from './browser-module-resolution.mts';
 import {muiOnlyViolations} from './check-ui-components.mjs';
 for(const [id,[name,source]]of Object.entries(gameComponentRegistry)){

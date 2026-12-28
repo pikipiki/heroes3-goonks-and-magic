@@ -260,10 +260,10 @@ it('covers build-ui export and both CLI entrypoint path formats', async () => {
   const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
   const tmp = makeTempDir('goonk-build-ui-')
 
-  nodeFs.mkdirSync(path.join(tmp, 'src/ui'), { recursive: true })
+  nodeFs.mkdirSync(path.join(tmp, 'src/utils'), { recursive: true })
   nodeFs.mkdirSync(path.join(tmp, 'web/ui'), { recursive: true })
   nodeFs.writeFileSync(
-    path.join(tmp, 'src/ui/radar-runtime.mjs'),
+    path.join(tmp, 'src/utils/radar-runtime.mts'),
     'export const radar = 1\n',
   )
   nodeFs.writeFileSync(

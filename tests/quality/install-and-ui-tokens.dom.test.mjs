@@ -6,7 +6,7 @@ import {
   heroesTypography,
   heroesSliderStyles,
 } from '../../src/styles/control-finish.mts'
-import { gameComponentRegistry } from '../../src/ui/game-component-registry.mjs'
+import { gameComponentRegistry } from '../../src/utils/game-component-registry.mts'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 
 afterEach(() => {

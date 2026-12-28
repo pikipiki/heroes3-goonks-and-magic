@@ -10389,17 +10389,26 @@
     "owner": "frontend",
     "role": "removed"
   },
+  "src/ui/game-component-registry.mjs": {
+    "evidence": "src/utils/game-component-registry.mts",
+    "owner": "frontend",
+    "role": "removed"
+  },
   "src/ui/game-components.mjs": {
     "control": "facade",
     "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/ui/rendered-nodes.mjs": {
-    "control": "vitest",
-    "evidence": "src/ui/runtime.mjs (import); tests/quality/src-ui-runtime-live-lists.dom.test.mjs",
+  "src/ui/radar-runtime.mjs": {
+    "evidence": "src/utils/radar-runtime.mts",
     "owner": "frontend",
-    "role": "active_source"
+    "role": "removed"
+  },
+  "src/ui/rendered-nodes.mjs": {
+    "evidence": "src/utils/rendered-nodes.mts",
+    "owner": "frontend",
+    "role": "removed"
   },
   "src/ui/split-button.mjs": {
     "evidence": "src/ui/split-button.mts",
@@ -10476,6 +10485,12 @@
   "src/utils/detached-panels.mts": {
     "control": "vitest",
     "evidence": "tests/quality/src-ui-runtime-detached-panels.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/game-component-registry.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/install-and-ui-tokens.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -10606,6 +10621,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/utils/radar-runtime.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/radar-runtime-pointer.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/utils/recoveryMessage.test.ts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
     "owner": "quality",
@@ -10631,6 +10652,12 @@
   "src/utils/recruitmentHallView.ts": {
     "control": "vitest",
     "evidence": "src/utils/recruitmentHallView.test.ts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/utils/rendered-nodes.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/src-ui-runtime-live-lists.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },

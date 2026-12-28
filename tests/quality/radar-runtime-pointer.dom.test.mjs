@@ -1,6 +1,6 @@
 import { screen, userEvent, within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
-import { disposeRadar, renderRadar } from '../../src/ui/radar-runtime.mjs'
+import { disposeRadar, renderRadar } from '../../src/utils/radar-runtime.mts'
 
 const chart = {
   series: [{ id: 'p1', label: 'Red', data: [4, 2, 5] }],

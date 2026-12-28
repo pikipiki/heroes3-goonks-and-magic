@@ -1,7 +1,7 @@
 # Lot 2 — migration de la bibliothèque UI
 
 Codex, 28 décembre 2026. Préparation sur `migration/p05-ui-261228`, base
-`19956cb87261929763a57fc0d79934d1294828c5`. Checkpoint préventif, compteur de contexte non exposé. 16 fichiers restent
+`19956cb87261929763a57fc0d79934d1294828c5`. Checkpoint préventif, compteur de contexte non exposé. 13 fichiers restent
 sur 35 dans la branche empilée et 28 dans la publication du lot 1.
 Treize nouveaux appels DeepSeek réglés depuis le début de la session.
 Coût cumulé au tarif plafond : 0,043408584 USD. La vague des compositions a réservé au plus 0,958464 USD. La dernière vague a produit les candidats de
@@ -135,9 +135,25 @@ commit. Incorporer le correctif à la qualification commune du lot 2.
   réservé de 0,958464 USD au maximum. Aucun code de `services.jsx` ou de
   `runtime.mjs` n’est inclus dans les demandes.
 
+## Utilitaires natifs
+
+- Relus et corrigés à partir des candidats DeepSeek du lot
+  `delegated/p05-ui-utilities-261228`, les ports conservent les attributs
+  React issus du DOM, les nœuds natifs, le montage et démontage du radar et
+  les valeurs du registre de composants.
+- `@types/react-dom` 19.3.0 est épinglé pour typer les montages React existants.
+  Le verrou ne change aucun paquet d’exécution. Le radar conserve son URL
+  publique. Le registre conserve ses entrées et chemins jusqu’au déplacement
+  des compositions qu’il référence.
+- Types stricts, 64 tests ciblés et 100 % aux quatre mesures. Le parcours de
+  revue visuelle reste groupé avec le lot 2.
+- Les candidats de six compositions sont demandés dans les branches privées
+  `delegated/p05-ui-compositions-261228` et `delegated/p05-ui-game-261228`.
+  Le total des réservations de ces deux vagues est inférieur à 1,93 USD.
+
 ## Suite
 
-Relire et intégrer les utilitaires candidats. Reporter la correction Safari avant la qualification, puis
+Intégrer les compositions candidates. Reporter la correction Safari avant la qualification, puis
 traiter les compositions et retirer `src/ui`. DeepSeek écrit par fichier
 avec ses usages et ses types. Codex garde `services.jsx` et `runtime.mjs`.
-Restent 11 des 23 fichiers UI, puis 5 du périmètre mobile et démarrage.
+Restent 8 des 23 fichiers UI, puis 5 du périmètre mobile et démarrage.

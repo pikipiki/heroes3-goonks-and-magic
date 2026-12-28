@@ -44,7 +44,7 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import {heroesTheme} from '../styles/theme.mts';
 import {themed} from './themed.mts';
 import {useMenuPressAfterOpeningTouch} from './split-button.mjs';
-import {keepButtonClasses,optionLabel,propsFor,restoreReplacedText,uniqueKeys} from './rendered-nodes.mjs';
+import {keepButtonClasses,optionLabel,propsFor,restoreReplacedText,uniqueKeys} from '../utils/rendered-nodes.mts';
 import {detachMaterialPanel,forgetDetachedPanels,isMaterialNodeAlive} from '../utils/detached-panels.mts';
 const roots=new Map(),isolated=new Map(),snapshots=new WeakMap(),owners=new WeakMap();let cleanup,isolatedObserver;
 // A button moved into a menu still belongs to its original render root.
