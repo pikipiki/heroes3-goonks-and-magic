@@ -81,3 +81,8 @@ rapport natif rejoué ensuite est identique octet pour octet au précédent.
 L’assemblage reprend aussi la configuration Storybook qualifiée en préparation
 sur `42d2ac17`. Cette fusion ne change aucune source du jeu. La prochaine
 étape distante reste le précontrôle après Pages et Safari du lot UI.
+
+Le lint complet du candidat assemblé passe. Les 688 interactions de la
+suite Storybook complète passent dans les deux navigateurs après le
+préchargement des trois imports supplémentaires révélés en qualification
+UI. Le précontrôle mobile attend toujours Pages et Safari du lot UI.

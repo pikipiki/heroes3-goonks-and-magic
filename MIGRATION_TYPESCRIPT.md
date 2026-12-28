@@ -70,7 +70,9 @@ mesures dans la [PR 248](https://github.com/pikipiki/heroes3-goonks-and-magic/pu
 Le port complet de `mobile.mjs` est mis de côté au troisième blocage de
 typage. Le relais conserve le brouillon et les erreurs. Les deux PR
 mobiles sont assemblées sur le candidat UI `42d2ac17`. Le témoin natif et
-la couverture ciblée sont verts. Le lot 4 est préparé
+la couverture ciblée et le lint complet sont verts. Les 688 interactions
+Storybook passent après le préchargement des dernières dépendances Vite.
+Le lot 4 est préparé
 dans un checkout distinct pendant la qualification des lots précédents. Le lot 3 attend la fin du lot UI et la
 conversion de `mobile.mjs` avant qualification et publication communes.
 
