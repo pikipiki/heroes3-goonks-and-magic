@@ -6,13 +6,23 @@
       "generated/web/evolution-card-disabled.mjs",
       "generated/web/building-prerequisites-visible.mjs",
       "generated/web/building-prerequisite-variant.mjs",
-      "generated/web/building-construction-disabled.mjs"
+      "generated/web/building-construction-disabled.mjs",
+      "generated/web/market-exchange-disabled.mjs",
+      "generated/web/market-quantity-disabled.mjs",
+      "generated/web/market-trade-selection.mjs",
+      "generated/web/kingdom-ranking-player-options.mjs",
+      "generated/web/kingdom-ranking-rank-label.mjs"
     ],
     "tests": [
       "tests/quality/evolution-card-disabled.test.mts",
       "tests/quality/building-prerequisites-visible.test.mts",
       "tests/quality/building-prerequisite-variant.test.mts",
-      "tests/quality/building-construction-disabled.test.mts"
+      "tests/quality/building-construction-disabled.test.mts",
+      "tests/quality/market-exchange-disabled.test.mts",
+      "tests/quality/market-quantity-disabled.test.mts",
+      "tests/quality/market-trade-selection.test.mts",
+      "tests/quality/kingdom-ranking-player-options.test.mts",
+      "tests/quality/kingdom-ranking-rank-label.test.mts"
     ]
   },
   "visual": [
@@ -20,7 +30,9 @@
       "suite": "gameplay",
       "screens": [
         "creature-upgrades",
-        "hall"
+        "hall",
+        "market",
+        "thieves-rankings"
       ]
     }
   ],

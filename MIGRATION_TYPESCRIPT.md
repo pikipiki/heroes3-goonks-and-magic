@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P05. Circuit A prépare market-exchange-disabled, market-quantity-disabled, market-trade-selection, kingdom-ranking-player-options, kingdom-ranking-rank-label.
+
 P05. Circuit A prépare building-prerequisites-visible, building-prerequisite-variant, building-construction-disabled, evolution-card-disabled.
 
 CI. Le lot a passé sa [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52307628576) sur `5acfbd0d`. Pages et Safari doivent confirmer la publication.

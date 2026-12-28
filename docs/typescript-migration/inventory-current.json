@@ -2259,8 +2259,18 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/kingdom-ranking-player-options.mjs": {
+    "evidence": "src/browser/kingdom-ranking-player-options.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/kingdom-ranking-player.mjs": {
     "evidence": "src/browser/kingdom-ranking-player.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/kingdom-ranking-rank-label.mjs": {
+    "evidence": "src/browser/kingdom-ranking-rank-label.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -2354,13 +2364,28 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/market-exchange-disabled.mjs": {
+    "evidence": "src/browser/market-exchange-disabled.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/market-exchange.mjs": {
     "evidence": "src/browser/market-exchange.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/market-quantity-disabled.mjs": {
+    "evidence": "src/browser/market-quantity-disabled.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/market-trade-options.mjs": {
     "evidence": "src/browser/market-trade-options.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/market-trade-selection.mjs": {
+    "evidence": "src/browser/market-trade-selection.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4936,9 +4961,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/kingdom-ranking-player-options.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/kingdom-ranking-player-options.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/kingdom-ranking-player.mts": {
     "control": "emitted",
     "evidence": "tests/quality/kingdom-ranking-player.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/kingdom-ranking-rank-label.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/kingdom-ranking-rank-label.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5050,15 +5087,33 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/market-exchange-disabled.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/market-exchange-disabled.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/market-exchange.mts": {
     "control": "emitted",
     "evidence": "tests/quality/marketplace.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/market-quantity-disabled.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/market-quantity-disabled.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/market-trade-options.mts": {
     "control": "emitted",
     "evidence": "tests/quality/market-trade-options.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/market-trade-selection.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/market-trade-selection.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11811,7 +11866,17 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "tests/quality/kingdom-ranking-player-options.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/kingdom-ranking-player.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/kingdom-ranking-rank-label.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -11918,6 +11983,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/market-exchange-disabled.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/market-fixtures.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -11928,7 +11998,17 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/market-quantity-disabled.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/market-trade-options.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/market-trade-selection.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"

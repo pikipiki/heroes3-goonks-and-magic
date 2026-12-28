@@ -2961,7 +2961,10 @@
         "web/marketplace.mjs",
         "web/market-actions.mjs",
         "web/market-exchange.mjs",
-        "web/market-trade-options.mjs"
+        "web/market-trade-options.mjs",
+        "web/market-exchange-disabled.mjs",
+        "web/market-quantity-disabled.mjs",
+        "web/market-trade-selection.mjs"
       ],
       "success": {
         "proof": [
@@ -3070,7 +3073,7 @@
     {
       "name": "Consulter la guilde des voleurs",
       "area": "Ville",
-      "code": ["web/thieves-guild-view.mjs", "web/kingdom-ranking-player.mjs"],
+      "code": ["web/thieves-guild-view.mjs", "web/kingdom-ranking-player.mjs", "web/kingdom-ranking-player-options.mjs", "web/kingdom-ranking-rank-label.mjs"],
       "success": {
         "proof": [
           {
