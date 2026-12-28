@@ -4,6 +4,7 @@ import { dirname, isAbsolute, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import typescript from 'typescript'
 import { defineConfig } from 'vitest/config'
+import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import { coveredModules } from './covered-modules.mjs'
 import type { Plugin } from 'vitest/config'
 
@@ -89,7 +90,13 @@ export function findRuntime(source: string, importer = ''): string | null {
     source === './web/ui/material-components.mjs' &&
     importer.endsWith('/web/hosting-bootstrap.mjs')
   ) {
-    return pathOf('web/ui/material-components.mjs')
+    const repository = pathOf('')
+    const module = findBrowserModuleFile(
+      repository,
+      'web/ui/material-components.mjs',
+    )
+
+    return module
   }
 
   const repository = pathOf('')

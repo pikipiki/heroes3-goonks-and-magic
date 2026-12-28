@@ -1,9 +1,9 @@
 # Lot 2 — migration de la bibliothèque UI
 
 Codex, 28 décembre 2026. Préparation sur `migration/p05-ui-261228`, base
-`19956cb87261929763a57fc0d79934d1294828c5`. Aucun nouvel appel DeepSeek.
-Checkpoint préventif, compteur de contexte non exposé. 26 fichiers restent
-sur 35 dans cette branche et 28 dans la publication du lot 1.
+`19956cb87261929763a57fc0d79934d1294828c5`. Checkpoint préventif, compteur de contexte non exposé. 25 fichiers restent
+sur 35 dans la branche empilée et 28 dans la publication du lot 1.
+Un nouvel appel DeepSeek, 0,002216568 USD au tarif plafond, réglé.
 
 ## Lot 1
 
@@ -29,11 +29,31 @@ publication dès sa détection.
   atteignent 100 % aux quatre mesures. Comparaisons visuelles, qualification
   complète, Pages et Safari du lot 2 restent à exécuter.
 
+## Façade Material UI native
+
+- La [première exécution](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52359680518)
+  a refusé la lecture du blob du registre avant toute réservation. La
+  [relance](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52359919910)
+  a utilisé la lecture Git éprouvée et réglé une seule requête.
+- Les réexports de valeurs du candidat sont conservés. Le contrôle
+  d’imports refusait la forme des réexports de types seuls. Codex a
+  corrigé ces imports, vérifié le même contrôle et complété les
+  déclarations des signatures existantes. Le contrôle structurel accepte
+  les réexports locaux de types dans la source TypeScript. Les réexports
+  publics émis conservent exactement leurs noms, sources et ordre.
+  Aucun appel de correction.
+- Le résolveur de test conserve l’URL d’amorçage et résout la sortie
+  générée. Le code de scène exige les nœuds déjà requis par le montage.
+- Types stricts, 40 tests ciblés et 45 tests de registre et façade.
+  100 % aux quatre mesures pour le résolveur, les contrôles de scène et
+  l’analyseur de façades. Qualification commune du lot 2
+  et publication à venir.
+
 ## Suite
 
-Confirmer Pages et Safari pour le lot 1. Préparer `material-components.mjs`,
+Confirmer Pages et Safari pour le lot 1. Préparer
 `render.mjs` et `screen.mjs`, puis `src/ui`, par fichier. DeepSeek écrit
 avec les usages et les types dans le plafond de 5 USD. Codex garde
-`services.jsx` et `runtime.mjs` et relit chaque diff. Restent 21 des 23
+`services.jsx` et `runtime.mjs` et relit chaque diff. Restent 20 des 23
 fichiers UI, puis les lots mobile et démarrage. Supprimer `src/ui` après
 migration de ses consommateurs.

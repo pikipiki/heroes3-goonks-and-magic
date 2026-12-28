@@ -60,7 +60,7 @@ it.each(['storage-cleanup.mjs', 'install.mjs', 'game-menu.mjs'])(
 
 it('finds the components used before the page is ready', () => {
   expect(findRuntime(MATERIAL, '/fixture/web/hosting-bootstrap.mjs')).toBe(
-    resolve(ROOT, 'web/ui/material-components.mjs'),
+    resolve(ROOT, 'generated/web/ui/material-components.mjs'),
   )
 })
 

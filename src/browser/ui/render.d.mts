@@ -1,3 +1,5 @@
+export declare function restoreMovedActions(root: Element): void
+
 export declare function renderExistingChildren(
   root: Element,
   options?: { readonly stable?: boolean },

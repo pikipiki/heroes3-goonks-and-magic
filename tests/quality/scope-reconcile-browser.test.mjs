@@ -88,6 +88,7 @@ describe('emitted browser facades', () => {
   const source = 'src/browser/facade.mts'
   const generated = 'generated/web/facade.mjs'
   const sourceText = `import type { Options } from './options.mjs'
+    export type { Options }
     export type { Settings } from './settings.mjs'
     export { run } from './run.mjs'
     export * from './read.mjs'`

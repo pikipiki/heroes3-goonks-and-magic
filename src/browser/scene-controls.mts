@@ -1,3 +1,4 @@
+import { required } from './required-value.mjs'
 import { createPanelMount } from './ui/material-components.mjs'
 
 interface SceneState {
@@ -80,10 +81,13 @@ export function sceneControlVisibility(
 }
 
 export function createSceneControls({ root, rootSize }: SceneControlOptions) {
-  const mounts = controlNames.map((name) => ({
-    name,
-    mount: createPanelMount(root.querySelector(controlSelectors[name]), root),
-  }))
+  const mounts = controlNames.map((name) => {
+    const selector = controlSelectors[name]
+    const panel = required(root.querySelector<HTMLElement>(selector), selector)
+    const mount = createPanelMount(panel, root)
+
+    return { name, mount }
+  })
   let resources = false
 
   return {

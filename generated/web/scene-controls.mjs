@@ -1,3 +1,4 @@
+import { required } from './required-value.mjs'
 import { createPanelMount } from './ui/material-components.mjs'
 const controlSelectors = {
   title: '.mobile-title',
@@ -49,10 +50,12 @@ export function sceneControlVisibility(root, state, { portrait, resources }) {
   }
 }
 export function createSceneControls({ root, rootSize }) {
-  const mounts = controlNames.map((name) => ({
-    name,
-    mount: createPanelMount(root.querySelector(controlSelectors[name]), root),
-  }))
+  const mounts = controlNames.map((name) => {
+    const selector = controlSelectors[name]
+    const panel = required(root.querySelector(selector), selector)
+    const mount = createPanelMount(panel, root)
+    return { name, mount }
+  })
   let resources = false
   return {
     setResources(value) {

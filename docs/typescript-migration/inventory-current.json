@@ -3294,6 +3294,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/ui/material-components.mjs": {
+    "evidence": "src/browser/ui/material-components.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/ui/menu.mjs": {
     "evidence": "src/browser/ui/menu.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -6238,6 +6243,12 @@
   "src/browser/ui/kingdom-chrome.mts": {
     "control": "emitted",
     "evidence": "tests/quality/ui-kingdom-chrome.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/ui/material-components.mts": {
+    "control": "facade",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -15411,10 +15422,9 @@
     "role": "removed"
   },
   "web/ui/material-components.mjs": {
-    "control": "facade",
-    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "evidence": "generated/web/ui/material-components.mjs",
     "owner": "frontend",
-    "role": "active_source"
+    "role": "removed"
   },
   "web/ui/menu.mjs": {
     "evidence": "Déplacé vers generated/web/ui/menu.mjs, URL publique inchangée.",

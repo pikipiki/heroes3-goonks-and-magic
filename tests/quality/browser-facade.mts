@@ -21,9 +21,10 @@ export function isBrowserFacade(source: string, filePath: string): boolean {
         return false
       }
 
-      const hasReexports =
-        statement.source !== null && statement.specifiers.length > 0
-      if (!hasReexports) {
+      const localTypeExport = isTypeScript && statement.exportKind === 'type'
+      const validExportSource = statement.source !== null || localTypeExport
+      const hasExports = validExportSource && statement.specifiers.length > 0
+      if (!hasExports) {
         return false
       }
 

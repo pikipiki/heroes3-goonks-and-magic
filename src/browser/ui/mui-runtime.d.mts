@@ -6,6 +6,11 @@ export { readMessage } from '../../i18n/messages'
 export * from './mui-presentation-mounts.mjs'
 
 import type { ExchangeSummaryView } from '../exchange-summary-view.types.mjs'
+import type {
+  ConfirmationOptions,
+  FieldOptions,
+  MaterialField,
+} from './material-components.types.mjs'
 
 import type { BattleLastSpellLabelProps } from '../../components/battle/BattleLastSpellLabel/BattleLastSpellLabel.types.js'
 import type { HeroRosterScrollButtonProps } from '../../components/hero/HeroRosterScrollButton/HeroRosterScrollButton.types.js'
@@ -99,11 +104,23 @@ export declare function disposeMaterialRoot(
 export declare function syncMaterialFields(root: Element): void
 export declare function createMaterialElement<
   Tag extends keyof HTMLElementTagNameMap,
->(tag: Tag): HTMLElementTagNameMap[Tag]
-export declare function detachMaterialPanel(
-  panel: Element,
-  owner: Element,
-): void
+>(
+  tag: Tag,
+  options?: { readonly className?: string },
+): HTMLElementTagNameMap[Tag]
+export declare function createMaterialField(
+  options?: FieldOptions,
+): MaterialField
+export declare function detachMaterialPanel(panel: ChildNode, owner: Node): void
+export declare function requestMaterialConfirmation(
+  options: ConfirmationOptions,
+): Promise<boolean>
+export declare function requestMaterialNotice(options: {
+  readonly container?: Element
+  readonly title: string
+  readonly message: string
+  readonly closeLabel?: string
+}): Promise<void>
 
 export interface MaterialSelectOptions {
   readonly select: HTMLSelectElement
