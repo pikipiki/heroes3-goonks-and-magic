@@ -1664,6 +1664,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/engine-startup.mjs": {
+    "evidence": "src/browser/engine-startup.mts",
+    "owner": "distribution",
+    "role": "generated_reproducible"
+  },
   "generated/web/engine/army-orders.mjs": {
     "evidence": "src/browser/engine/army-orders.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3004,6 +3009,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/temporary-startup.mjs": {
+    "evidence": "src/scripts/temporary-startup-catalogue.mts",
+    "owner": "distribution",
+    "role": "generated_reproducible"
+  },
   "generated/web/thieves-guild-view.mjs": {
     "evidence": "src/browser/thieves-guild-view.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3621,6 +3631,11 @@
   "scripts/script-policy.mjs": {
     "evidence": "src/scripts/script-policy.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "tooling",
+    "role": "generated_reproducible"
+  },
+  "scripts/temporary-startup-catalogue.mjs": {
+    "evidence": "src/scripts/temporary-startup-catalogue.mts",
+    "owner": "distribution",
     "role": "generated_reproducible"
   },
   "scripts/verify-asset-transports.mjs": {
@@ -4362,6 +4377,12 @@
     "control": "emitted",
     "evidence": "tests/quality/download-fetch.test.mjs",
     "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/engine-startup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/engine-startup.test.mjs",
+    "owner": "distribution",
     "role": "active_source"
   },
   "src/browser/engine/army-orders.mts": {
@@ -10766,6 +10787,12 @@
     "owner": "tooling",
     "role": "active_tool"
   },
+  "src/scripts/temporary-startup-catalogue.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/temporary-startup-catalogue.test.mts, tests/quality/browser-modules.test.mjs",
+    "owner": "distribution",
+    "role": "active_tool"
+  },
   "src/scripts/verify-asset-transports.mts": {
     "control": "emitted",
     "evidence": "tests/verify-asset-transports.test.mjs",
@@ -14539,6 +14566,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/temporary-startup-catalogue.test.mts": {
+    "evidence": "Valide la reproduction et la validation du catalogue.",
+    "owner": "distribution",
+    "role": "active_test"
+  },
   "tests/quality/test-interaction-policy.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/eslint.config.mjs:9 (import); classification evidence, execution proof separate",
@@ -15511,6 +15543,11 @@
     "owner": "frontend",
     "role": "removed"
   },
+  "web/engine-startup.mjs": {
+    "evidence": "generated/web/engine-startup.mjs",
+    "owner": "distribution",
+    "role": "removed"
+  },
   "web/faction-art.mjs": {
     "evidence": "Déplacé vers generated/web/faction-art.mjs, URL publique inchangée.",
     "owner": "frontend",
@@ -15859,6 +15896,11 @@
   "web/temporary-assets.mjs": {
     "evidence": "Déplacé vers generated/web/temporary-assets.mjs, URL publique inchangée.",
     "owner": "frontend",
+    "role": "removed"
+  },
+  "web/temporary-startup.mjs": {
+    "evidence": "generated/web/temporary-startup.mjs",
+    "owner": "distribution",
     "role": "removed"
   },
   "web/thieves-guild-view.mjs": {

@@ -10,6 +10,11 @@ import { fileURLToPath } from 'node:url'
 import { format } from 'prettier'
 import typescript from 'typescript'
 import prettierConfig from '../../prettier.config.mjs'
+import {
+  emitTemporaryStartupCatalogue,
+  TEMPORARY_STARTUP_INPUT,
+  TEMPORARY_STARTUP_OUTPUT,
+} from '../../src/scripts/temporary-startup-catalogue.mts'
 import { isBrowserSource, storedModule } from './browser-module-paths.mts'
 
 const sourceFolders = ['src/browser', 'src/scripts']
@@ -36,22 +41,40 @@ export async function emitBrowserModule(source) {
   return format(outputText, { ...prettierConfig, parser: 'babel' })
 }
 
-export async function syncBrowserModules(root, { check }) {
-  const stale = []
-  const generatedWeb = existsSync(join(root, 'generated', 'web'))
-
-  for (const source of browserSources(root)) {
-    const target = storedModule(source, generatedWeb)
-    const path = join(root, target)
-    const emitted = await emitBrowserModule(
-      readFileSync(join(root, source), 'utf8'),
-    )
-    if (existsSync(path) && readFileSync(path, 'utf8') === emitted) continue
-    stale.push(target)
-    if (check) continue
+function syncOutput(root, target, emitted, check) {
+  const path = join(root, target)
+  if (existsSync(path) && readFileSync(path, 'utf8') === emitted) return false
+  if (!check) {
     mkdirSync(dirname(path), { recursive: true })
     writeFileSync(path, emitted)
   }
+
+  return true
+}
+
+export async function syncBrowserModules(root, { check }) {
+  const stale = []
+  const cataloguePath = join(root, TEMPORARY_STARTUP_INPUT)
+  const hasCatalogue = existsSync(cataloguePath)
+  const generatedWeb =
+    hasCatalogue || existsSync(join(root, 'generated', 'web'))
+
+  for (const source of browserSources(root)) {
+    const target = storedModule(source, generatedWeb)
+    const emitted = await emitBrowserModule(
+      readFileSync(join(root, source), 'utf8'),
+    )
+    if (syncOutput(root, target, emitted, check)) stale.push(target)
+  }
+
+  if (hasCatalogue) {
+    const catalogue = JSON.parse(readFileSync(cataloguePath, 'utf8'))
+    const emitted = emitTemporaryStartupCatalogue(catalogue)
+    if (syncOutput(root, TEMPORARY_STARTUP_OUTPUT, emitted, check)) {
+      stale.push(TEMPORARY_STARTUP_OUTPUT)
+    }
+  }
+
   return stale
 }
 

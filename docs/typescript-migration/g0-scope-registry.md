@@ -112,10 +112,15 @@ Le parcours `work/browser-tests/town-army-transfer-packaged-e2e.mjs` appartient 
 
 | Chemin | Motif d’exclusion |
 | --- | --- |
-| `web/coi-serviceworker.js` | Service worker tiers (`coi-serviceworker`) pour COOP/COEP sur GitHub Pages ; conservé tel quel |
+| `web/coi-serviceworker.js` | Exception P07 proposée pour le worker `coi-serviceworker` de la distribution. Garder la source JavaScript et l’URL `coi-serviceworker.js` pour l’isolation COOP/COEP et l’installation hors ligne sur GitHub Pages. |
 | `work/vcmi-wasm/lib/html5/mini-lz4.js` | Copie vendored MiniLZ4 sous licence MIT sans modification locale |
 | `work/vcmi-wasm/launcher/translation/*.ts` (54 fichiers) | Catalogues XML Qt Linguist, non TypeScript ; exclus de tout `tsconfig` |
 | `tests/fixtures/era-gameplay/henchmen-math/wasm-model.js` | Fixture de test mathématique ERA (hors code applicatif) |
+
+Le paquet continue d’injecter le manifeste de publication dans la copie
+servie du worker. La source enregistrée conserve l’empreinte
+`5ab84a95248c8726ac0bf23aa675536a41e59b647e81d9e835d234fb61d25dec`.
+La ligne `third_party` de l’inventaire porte déjà cette exception.
 
 ### Fichiers `.mjs` ajoutés par P01 depuis `af811174`
 

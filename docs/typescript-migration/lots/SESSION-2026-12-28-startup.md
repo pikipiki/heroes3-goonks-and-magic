@@ -1,0 +1,30 @@
+# Lot 4 du 28 décembre 2026
+
+Compteur non exposé. Checkout `/private/tmp/goonk-261228-startup`, branche
+`migration/p07-startup-261228`, base `e58b1c4c`. Le [relais mobile](SESSION-2026-12-28-mobile.md)
+consigne le troisième blocage de `mobile.mjs` et la qualification à venir des
+PR 247 et 248. Le [relais UI](SESSION-2026-12-28-ui.md) précède ce lot.
+
+- Le chargeur moteur est en TypeScript strict. L’injection Emscripten inclut
+  ses deux réglages historiques. Les essais couvrent les nouvelles tentatives,
+  le délai, les octets tronqués et le chargement du fragment injecté seul.
+- Le catalogue temporaire conserve l’ordre et les offsets de ses 1 417
+  lectures de démarrage et 17 lectures de jeu. Sa source est un JSON et son
+  émission JavaScript reproductible est contrôlée par le compilateur de
+  modules. La comparaison des deux tableaux de la sortie et de l’original
+  est exacte. Les anciennes sources manuelles sont retirées.
+- `web/coi-serviceworker.js` est inchangé. L’exception proposée figure dans
+  le registre G0. Le script de publication injecte toujours le manifeste
+  dans le même worker livré à GitHub Pages.
+- Le paquet local passe la vérification d’intégrité du moteur, du catalogue
+  et de ses 11 339 fichiers natifs. Le contrôle complet et l’essai Safari
+  restent à lancer une fois sur la base qualifiée du lot mobile.
+
+Il reste 2 fichiers sur 35 dans ce candidat. L’un est différé et l’autre est
+l’exception tierce proposée. Prochaine action, terminer les contrôles du diff,
+relire les PR de démarrage et assembler le candidat après le lot mobile.
+
+Validation ciblée finale avant qualification. Les 3 tests Node du chargeur
+et les 32 tests Vitest passent. Chargeur, catalogue, émission et contrôleur
+d’émission sont à 100 % aux quatre mesures. Le test du fragment embarqué
+confirme que ses réglages et ses erreurs sont disponibles sans import.

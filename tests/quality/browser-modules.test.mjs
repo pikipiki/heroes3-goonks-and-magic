@@ -106,6 +106,26 @@ it('writes a module once and then accepts it', async () => {
   expect(output.error).not.toHaveBeenCalled()
 })
 
+it('writes and checks a temporary startup catalogue in generated web', async () => {
+  const catalogues = join(root, 'src/scripts/catalogues')
+  mkdirSync(catalogues, { recursive: true })
+  writeFileSync(
+    join(catalogues, 'temporary-startup-reads.json'),
+    JSON.stringify({ startupReads: [['startup.dat', 4]], gameplayReads: [] }),
+  )
+  const relativePath = 'generated/web/temporary-startup.mjs'
+
+  const outdated = await syncBrowserModules(root, { check: true })
+  await syncBrowserModules(root, { check: false })
+  const current = await syncBrowserModules(root, { check: true })
+
+  expect(outdated).toContain(relativePath)
+  expect(current).toEqual([])
+  expect(readFileSync(join(root, relativePath), 'utf8')).toBe(
+    'export default [["startup.dat",4]];\nexport const gameplayReads = [];\n',
+  )
+})
+
 it('keeps the published modules identical to their sources', async () => {
   expect(await syncBrowserModules(projectRoot, { check: true })).toEqual([])
 })

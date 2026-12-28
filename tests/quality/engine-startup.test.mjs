@@ -1,5 +1,9 @@
 import { it, expect, vi, afterEach } from 'vitest'
-import { fetchEnginePackage } from '../../web/engine-startup.mjs'
+import { runInNewContext } from 'node:vm'
+import {
+  enginePackageLoaderSource,
+  fetchEnginePackage,
+} from '../../web/engine-startup.mjs'
 import { controlNetworkLimits } from './network-limit-fixture.mjs'
 
 afterEach(() => {
@@ -147,4 +151,26 @@ it('gives every attempt its own limit and ignores an expiry after completion', a
   expect(fetcher).toHaveBeenCalledTimes(2)
   expect(fail).not.toHaveBeenCalled()
   expect(globalThis.goonkEngineStartupError).toBeUndefined()
+})
+
+it('keeps the embedded loader self-contained and rejects a successful response without a body', async () => {
+  const fetcher = vi.fn(async () => new Response(null))
+  const embeddedFetch = vi.fn(fetcher.getMockImplementation())
+  const namespace = { AbortSignal, Module: {}, fetch: embeddedFetch }
+  const source = enginePackageLoaderSource()
+  const loadPackage = runInNewContext(`${source}fetchRemotePackage`, namespace)
+
+  await expect(loadPackage('missing-body.data', 2)).rejects.toThrow(
+    'Engine data download is incomplete.',
+  )
+
+  await expect(
+    fetchEnginePackage('missing-body.data', 2, { fetcher }),
+  ).rejects.toThrow('Engine data download is incomplete.')
+
+  expect(fetcher).toHaveBeenCalledTimes(2)
+  expect(embeddedFetch).toHaveBeenCalledTimes(2)
+  expect(namespace.goonkEngineStartupError.message).toBe(
+    'Engine data download is incomplete.',
+  )
 })
