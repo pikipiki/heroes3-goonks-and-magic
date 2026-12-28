@@ -25,3 +25,7 @@ précontrôle puis la qualification suivront sur le commit intégré à main.
 Les 14 tests ciblés de comportement et de rattachement passent. Le rapprochement du registre des fichiers passe aussi.
 
 Le deuxième groupe est intégré à la base publiée du premier. Les contrôles portent sur ce commit.
+
+## Qualification complète
+
+La [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52282312923) passe sur le code exact `ed4b81ec0aa60ace4372f4c527257fd6d9ae71df`. La preuve de couverture est épinglée. Pages et Safari doivent confirmer la publication.
