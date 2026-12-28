@@ -1066,3 +1066,7 @@ La [qualification de la variante](https://github.com/pikipiki/heroes3-goonks-and
 ## Publication Dernières écritures HTML de P06
 
 La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52170706385) passe sur `cb5150a927a1c1466f7830d6d4eeb3e0462f5ddc`. La preuve authentifiée est épinglée. Les quatre seuils et les tests restent en vigueur. Ce commit change les preuves et les documents. Vérifier la révision publiée avec Pages, puis Safari iPhone.
+
+## Validation isolée P09 fifth-20261228
+
+Le lot utilise les sources exactes de Pages P06 `a24e59a99`. Seuls les candidats qui passent la comparaison après effacement des types sont envoyés à la validation GitHub. Les tâches vérifient TypeScript strict, ESLint, le transfert des références et la parité des cas exécutés. Enregistrer les refus par contrôle. Seuls les résultats complets peuvent rejoindre la branche P09 de préparation.
