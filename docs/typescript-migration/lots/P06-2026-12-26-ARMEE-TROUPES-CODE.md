@@ -1174,3 +1174,5 @@ Le lot suivant P05 compose les PR 222 et 223 sur `6d6cee325`. Le précontrôle c
 Le premier précontrôle du suivi P05 52197372114 passe le grimoire et les achats natifs, mais le parcours de la guilde requiert `sharp` depuis son package navigateur. Le précontrôle adopte la même installation gelée que la qualification. La suite source127 exige une nouvelle preuve de la source du radar. Rejouer ces deux tâches pendant les autres validations.
 
 Le témoin radar 52197948163, artefact 18010752588, lie `src/ui/radar-runtime.mjs` `6482c4e12062e792acadd070a8e4a8fbf1cf42234804d9ab1d357dfd74034f6b` au parcours natif de l’embuscade. Le moteur, les drapeaux, la récompense de 500 pièces, le passage par trois cases et la séquence concordent avec la référence. L’empreinte historique est conservée.
+
+Le contrôle moteur ciblé 52197916693 passe. Les suites 52198530186 détectent uniquement une expression de collection trop longue dans le radar. Nommer la liste avant `Object.fromEntries` conserve l’ordre et les valeurs. Relancer le témoin exact et les suites.

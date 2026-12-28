@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P05. Le précontrôle moteur passe. Le lint demande de nommer la liste des libellés du radar avant de la convertir en table. Rejouer le témoin natif sur cette source exacte.
+
 P05. Le [témoin natif du radar](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52197948163) conserve l’embuscade et sa récompense. La suite est relancée avec l’empreinte vérifiée.
 
 P05. Le précontrôle installe les dépendances du parcours moteur de la guilde, comme la qualification complète. Le témoin d’embuscade est relancé pour la source du radar.

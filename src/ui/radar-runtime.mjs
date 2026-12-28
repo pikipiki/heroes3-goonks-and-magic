@@ -12,11 +12,11 @@ const radarMetricLabels = [
  ['thievesGuild.armyStrength', 'thievesGuild.radarArmyStrength'],
  ['thievesGuild.dailyIncome', 'thievesGuild.radarDailyIncome'],
 ];
-const radarLabels = Object.fromEntries(
- ['en', 'fr'].flatMap(language =>
-  radarMetricLabels.map(([metric, caption]) =>
-   [readMessage(metric, language), readMessage(caption, language)])),
+const localizedRadarLabels = ['en', 'fr'].flatMap(language =>
+ radarMetricLabels.map(([metric, caption]) =>
+  [readMessage(metric, language), readMessage(caption, language)]),
 );
+const radarLabels = Object.fromEntries(localizedRadarLabels);
 const roots=new WeakMap();
 const precisePointer=()=>typeof matchMedia==='function'&&matchMedia('(any-pointer: fine)').matches;
 export function renderRadar(host,{series,metrics,height,label,margin={top:20,bottom:20,left:84,right:84}}){
