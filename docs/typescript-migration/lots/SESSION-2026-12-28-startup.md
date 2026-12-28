@@ -38,3 +38,8 @@ Le lint a repéré le nouveau catalogue dans le compte des modules manuels.
 Le registre des catalogues emploie la constante de sortie du générateur.
 Les types et contrôles DOM passent sur le candidat assemblé. Les 26 tests du
 générateur, des chemins et du registre passent après ce rattachement.
+
+Le plein lint passe sur le candidat de démarrage avant le dernier
+alignement. La fusion `eaf314cc` apporte les outils de qualification UI
+et leurs preuves locales. Aucune source du démarrage ne change.
+Attendre Pages et Safari des lots UI puis mobile avant le précontrôle P07.

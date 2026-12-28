@@ -32,6 +32,7 @@ const fixture = await build({
     resolveDir: process.cwd(),
   },
   format: 'esm',
+  jsx: 'automatic',
   bundle: true,
   write: false,
   define: { 'process.env.NODE_ENV': '"production"' },

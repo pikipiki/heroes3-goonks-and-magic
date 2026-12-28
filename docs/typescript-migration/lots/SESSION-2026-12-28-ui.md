@@ -245,3 +245,16 @@ les imports MUI de la façade. Les deux stories passent à cache neuf dans
 Chromium et WebKit. Les cinq tests ciblés passent et la configuration
 Storybook est couverte à 100 % aux quatre mesures. Précontrôler ce nouveau
 commit, puis lancer la qualification complète sur ce code exact.
+
+Le précontrôle `52391520787` passe sur `42d2ac17` avec 1 065 fichiers à
+100 % aux quatre mesures. La qualification `52392742264` a comparé 40
+écrans Storybook sans écart. Sa suite complète découvre tardivement
+`@mui/material`, `@mui/material/utils` et `react-dom`. Leur préchargement
+a passé les 688 interactions Storybook en local dans Chromium et WebKit.
+La fixture du lecteur compilait le JSX sans le runtime automatique.
+La reproduction locale échoue avec la configuration précédente, puis
+passe dans les deux navigateurs après correction. Le scénario WoG anglais
+a relevé un avertissement d’itinéraire du moteur et reste en vérification.
+Prochaine action, précontrôler ce nouveau commit d’outillage, vérifier le
+parcours WoG, puis qualifier exactement la révision destinée à Pages.
+Il reste 5 fichiers sur 35 dans le candidat et 28 sur `main`.
