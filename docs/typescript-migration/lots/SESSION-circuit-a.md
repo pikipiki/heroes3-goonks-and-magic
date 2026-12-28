@@ -45,3 +45,13 @@ secondes après ce succès, la liste filtrée renvoyait encore l’ancien
 déploiement. La tâche vérifie désormais que la liste des déploiements
 réussis a enregistré la publication observée avant de choisir la
 référence dynamique. Aucun SHA de référence n’est épinglé.
+
+## Ouverture de session Safari vérifiée sur l’iPhone GitHub
+
+Le témoin 52295532429 a demandé une deuxième session après une coupure
+locale, pendant que la première préparait encore WebDriverAgent.
+La variante 52300241130 a terminé toutes les vérifications avec une
+seule demande. La tâche est passée de 25 min 42 s à 21 min 20 s.
+Le temps avant le bouton New adventure reste de l’ordre de huit minutes.
+La simulation locale confirme un seul lancement en cas de coupure et
+quatre tentatives possibles après refus HTTP explicite.

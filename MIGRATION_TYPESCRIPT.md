@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+L’essai Safari conserve son parcours complet et vérifie l’ouverture de session Appium sans lancer une seconde session après une coupure.
+
 La qualification confirme aussi que le succès Pages apparaît dans la liste des références, après un décalage d’indexation observé.
 
 La qualification laisse une publication Pages en cours finir avant de choisir sa référence visuelle. Les suites et la couverture peuvent avancer pendant cette attente.
