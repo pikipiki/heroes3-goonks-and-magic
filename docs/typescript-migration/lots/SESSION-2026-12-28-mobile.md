@@ -91,3 +91,7 @@ Le candidat intègre `4b72ffbf`, correctif des deux outils de qualification UI.
 Le parcours du lecteur corrigé passe dans Chromium et WebKit. Cette fusion
 ne modifie aucun fichier du jeu. Le candidat mobile doit encore reprendre
 le commit de publication UI et passer son précontrôle propre.
+
+Le précontrôle UI `52395224145` est vert et sa qualification exacte
+`52396860977` est en cours. Le périmètre mobile inclut les PR 247 et 248.
+Le brouillon restant de `mobile.mjs` est conservé dans son checkout séparé.

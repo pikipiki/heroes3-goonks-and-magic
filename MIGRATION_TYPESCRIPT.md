@@ -82,8 +82,7 @@ Storybook passent après le préchargement des dernières dépendances Vite.
 Le lot 4 est préparé dans un checkout distinct pendant la qualification
 des lots précédents. Le lot 3 attend Pages et Safari du lot UI. Il couvre le
 viewport et le cycle de mise en page. Le port complet de `mobile.mjs` reste
-différé. Le lot 3 attend la fin du lot UI et la
-conversion de `mobile.mjs` avant qualification et publication communes.
+différé.
 
 ## Suivi commun à Codex, Claude et Antigravity
 
