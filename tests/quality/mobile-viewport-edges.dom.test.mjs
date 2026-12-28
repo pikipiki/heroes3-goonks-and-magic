@@ -57,11 +57,7 @@ function makeFakeWindow(overrides = {}) {
     navigator: { userAgent: '' },
     screen: { width: 390, height: 844, orientation: {} },
     document: doc,
-    requestAnimationFrame: (callback) => {
-      callback()
-
-      return 1
-    },
+    requestAnimationFrame: (callback) => callback(),
     addEventListener: addTo(listeners),
     removeEventListener: removeFrom(listeners),
     emit: (name) => emit(listeners, name),
@@ -124,6 +120,7 @@ it('handles hidden documents, zero sizes, missing probe/viewport/timers and wake
   const root = { style: {} }
   const win = makeFakeWindow({
     noProbe: true,
+    screen: undefined,
     innerWidth: 0,
     innerHeight: 0,
     document: { hidden: true },

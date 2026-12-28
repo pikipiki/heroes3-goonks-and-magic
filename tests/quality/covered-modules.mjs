@@ -156,7 +156,6 @@ export const coveredModules = [
   'generated/web/mobile-press.mjs',
   'generated/web/mobile-render.mjs',
   'generated/web/mobile-tavern.mjs',
-  'web/mobile-viewport.mjs',
   'web/mobile.mjs',
   'generated/web/native-dialog.mjs',
   'generated/web/new-building.mjs',
