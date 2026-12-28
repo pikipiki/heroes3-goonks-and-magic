@@ -27,18 +27,19 @@ export function HeroHireCard({
   reason,
 }: HeroHireCardProps): ReactElement {
   const translate = useGameMessage(),
-    [tab, setTab] = useState('skills'),
+    [activeTab, setTab] = useState('skills'),
     [confirm, setConfirm] = useState(false)
   const tabs = [
     ['skills', translate('heroSheet.skills')],
     ['equipment', translate('tavern.equipment')],
     ['spells', translate('gameComponents.spellbook')],
   ]
+
   return (
     <Stack data-game-component="hire" sx={{ gap: 2 }}>
       <HeroIdentityCard hero={hero} />
       <Tabs
-        value={tab}
+        value={activeTab}
         onChange={(_event, value: string) => setTab(value)}
         variant="scrollable"
         aria-label={translate('gameComponents.heroHiringPreview')}
@@ -49,9 +50,9 @@ export function HeroHireCard({
       </Tabs>
       <Box
         role="region"
-        aria-label={tabs.find(([tabId]) => tabId === tab)?.[1]}
+        aria-label={tabs.find(([tabId]) => tabId === activeTab)?.[1]}
       >
-        {previews[tab] || <Empty />}
+        {previews[activeTab] || <Empty />}
       </Box>
       <Cost cost={cost} iconURL={iconURL} labels={labels} />
       {reason && <Alert severity="warning">{reason}</Alert>}

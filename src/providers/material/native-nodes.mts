@@ -1,7 +1,7 @@
-import { NativeAccordion } from './native-disclosure.mjs'
+import { NativeAccordion } from './native-disclosure.js'
 import React from 'react'
 import Button from '@mui/material/Button'
-import Box from '@mui/material/Box'
+import MuiBox from '@mui/material/Box'
 import InputBase from '@mui/material/InputBase'
 import Link from '@mui/material/Link'
 import IconButton from '@mui/material/IconButton'
@@ -19,54 +19,66 @@ import {
   NativeInput,
   NativeRange,
   NativeProgress,
-} from './native-fields.mjs'
-import { NativeButton } from './native-button.mjs'
+} from './native-fields.js'
+import { NativeButton } from './native-button.js'
 import {
   NativeTabs,
   NativeSplitButton,
   NativeStepper,
-} from './native-navigation.mjs'
+} from './native-navigation.js'
 
 import type { ReactElement, ReactNode } from 'react'
 import type { ReactNodeProps } from '../../utils/rendered-nodes.types.mjs'
 import type { NativeDomElement } from './runtime.types.mjs'
 
-export const elements = (nodes: Iterable<Node>): ReactNode[] =>
-  uniqueKeys([...nodes].map(element))
+const TEXT_NODE = 3
 
-function headingVariant(tag: string): 'h1' | 'h2' | 'h3' {
-  if (tag === 'H1') {
+export function elements(nodes: Iterable<Node>): ReactNode[] {
+  const nativeChildren = uniqueKeys([...nodes].map(element))
+
+  return nativeChildren
+}
+
+function headingVariant(tagName: string): 'h1' | 'h2' | 'h3' {
+  if (tagName === 'H1') {
     return 'h1'
   }
 
-  return tag === 'H2' ? 'h2' : 'h3'
+  return tagName === 'H2' ? 'h2' : 'h3'
 }
 
 function navigationElement(
   node: NativeDomElement,
   props: ReactNodeProps,
 ): ReactElement | undefined {
-  if (node.hasAttribute('data-ui-tabs'))
+  if (node.hasAttribute('data-ui-tabs')) {
     return nativeElement(NativeTabs, {
       key: props.key,
       props,
       items: [...node.children].filter((child) => child.tagName === 'BUTTON'),
     })
-  if (node.hasAttribute('data-ui-split-button'))
+  }
+
+  if (node.hasAttribute('data-ui-split-button')) {
     return nativeElement(NativeSplitButton, {
       key: props.key,
       props,
       confirmNode: node.querySelector<HTMLButtonElement>(':scope>button'),
       selectNode: node.querySelector<HTMLSelectElement>(':scope>select'),
     })
-  if (node.hasAttribute('data-ui-stepper'))
+  }
+
+  if (node.hasAttribute('data-ui-stepper')) {
     return nativeElement(NativeStepper, {
       key: props.key,
       props,
       items: [...node.children],
     })
+  }
+
   if (node.tagName === 'DETAILS') {
     const summary = node.querySelector<HTMLElement>(':scope>summary')
+
     return nativeElement(NativeAccordion, {
       key: props.key,
       props,
@@ -74,18 +86,20 @@ function navigationElement(
       content: [...node.childNodes].filter((child) => child !== summary),
     })
   }
+
   const choice =
     node.tagName === 'LABEL' &&
     node.querySelector<HTMLInputElement>(
       ':scope>input[type=radio],:scope>input[type=checkbox]',
     )
-  if (choice)
+  if (choice) {
     return nativeElement(ChoiceField, {
       key: props.key,
       input: propsFor(choice),
       labelProps: props,
       label: elements([...node.childNodes].filter((child) => child !== choice)),
     })
+  }
 }
 
 function buttonElement(
@@ -95,16 +109,20 @@ function buttonElement(
 ): ReactElement {
   const icon =
     /^[✕×✖−+☰▶■]$/u.test(node.textContent.trim()) &&
-    !!node.getAttribute('aria-label')
+    Boolean(node.getAttribute('aria-label'))
   props['data-mui-component'] = icon ? 'IconButton' : 'Button'
-  props.variant =
+  const strongButton =
     node.classList.contains('primary') || node.dataset.uiVariant === 'filled'
-      ? 'contained'
-      : 'outlined'
-  if (icon) delete props.variant
+
+  props.variant = strongButton ? 'contained' : 'outlined'
+  if (icon) {
+    delete props.variant
+  }
+
   const tooltip = node.matches('[data-exchange-slot]')
     ? props['aria-label'] || node.textContent.trim()
     : undefined
+
   return nativeElement(NativeButton, {
     key: props.key,
     component: icon ? IconButton : Button,
@@ -119,19 +137,23 @@ function layoutElement(
   props: ReactNodeProps,
   children: readonly ReactNode[],
 ): ReactElement | undefined {
-  if (node.matches('.ui-form-stack'))
+  if (node.matches('.ui-form-stack')) {
     return nativeElement(
       Stack,
       { ...props, component: node.localName, spacing: 2, useFlexGap: true },
       ...children,
     )
-  if (node.tagName === 'HEADER')
+  }
+
+  if (node.tagName === 'HEADER') {
     return nativeElement(
       Toolbar,
       { ...props, component: 'header', disableGutters: true, variant: 'dense' },
       ...children,
     )
-  if (node.tagName === 'FOOTER')
+  }
+
+  if (node.tagName === 'FOOTER') {
     return nativeElement(
       Stack,
       {
@@ -143,7 +165,9 @@ function layoutElement(
       },
       ...children,
     )
-  if (/^H[1-6]$/.test(node.tagName))
+  }
+
+  if (/^H[1-6]$/.test(node.tagName)) {
     return nativeElement(
       Typography,
       {
@@ -153,24 +177,31 @@ function layoutElement(
       },
       ...children,
     )
-  if (node.tagName === 'P')
+  }
+
+  if (node.tagName === 'P') {
     return nativeElement(
       Typography,
       { ...props, component: 'p', variant: 'body2' },
       ...children,
     )
-  if (node.tagName === 'ARTICLE')
+  }
+
+  if (node.tagName === 'ARTICLE') {
     return nativeElement(
       Paper,
       { ...props, component: 'article', variant: 'outlined' },
       ...children,
     )
-  if (node.tagName === 'A')
+  }
+
+  if (node.tagName === 'A') {
     return nativeElement(
       Link,
       { ...props, color: 'inherit', underline: 'hover' },
       ...children,
     )
+  }
 }
 
 function fieldElement(
@@ -180,14 +211,16 @@ function fieldElement(
   if (
     node instanceof HTMLInputElement &&
     ['checkbox', 'radio'].includes(node.type)
-  )
+  ) {
     return nativeElement(ChoiceField, {
       key: props.key,
       input: props,
       labelProps: { className: 'ui-standalone-choice' },
       label: [],
     })
-  if (node.tagName === 'TEXTAREA')
+  }
+
+  if (node.tagName === 'TEXTAREA') {
     return nativeElement(InputBase, {
       ...props,
       component: 'span',
@@ -196,17 +229,24 @@ function fieldElement(
       className: 'ui-native-input-root',
       inputProps: { ...props, 'data-mui-field': 'text' },
     })
-  if (node instanceof HTMLInputElement && node.type === 'range')
+  }
+
+  if (node instanceof HTMLInputElement && node.type === 'range') {
     return nativeElement(NativeRange, { key: props.key, input: props })
+  }
+
   if (
     node instanceof HTMLInputElement &&
     !['hidden', 'checkbox', 'radio', 'file', 'submit', 'button'].includes(
       node.type,
     )
-  )
+  ) {
     return nativeElement(NativeInput, { key: props.key, input: props })
-  if (node.tagName === 'PROGRESS')
+  }
+
+  if (node.tagName === 'PROGRESS') {
     return nativeElement(NativeProgress, { key: props.key, input: props })
+  }
 }
 
 function containerElement(
@@ -216,29 +256,47 @@ function containerElement(
 ): ReactElement {
   if (node instanceof HTMLSelectElement) {
     const selected = [...node.options].find((option) => option.selected)
-    if (selected) props.defaultValue = selected.value
+    if (selected) {
+      props.defaultValue = selected.value
+    }
   }
-  if (node.tagName === 'OPTION') delete props.selected
-  if (['IMG', 'INPUT', 'BR', 'HR', 'WBR', 'SOURCE'].includes(node.tagName))
-    return nativeElement(Box, { ...props, component: node.localName })
+
+  if (node.tagName === 'OPTION') {
+    delete props.selected
+  }
+
+  if (['IMG', 'INPUT', 'BR', 'HR', 'WBR', 'SOURCE'].includes(node.tagName)) {
+    return nativeElement(MuiBox, { ...props, component: node.localName })
+  }
+
   return nativeElement(
-    Box,
+    MuiBox,
     { ...props, component: node.localName },
     ...children,
   )
 }
 
 function element(node: Node, index: number): ReactNode {
-  if (node.nodeType === 3) return node.textContent
-  if (!(node instanceof HTMLElement || node instanceof SVGElement)) return null
+  if (node.nodeType === TEXT_NODE) {
+    return node.textContent
+  }
+
+  if (!(node instanceof HTMLElement || node instanceof SVGElement)) {
+    return null
+  }
+
   const props = propsFor(node)
-  const nodeKey = String(
+  const stableNodeKey =
     props.id ||
-      Object.entries(props)
-        .find(([key]) => key.startsWith('data-') && !key.startsWith('data-ui-'))
-        ?.join(':') ||
-      index,
-  )
+    Object.entries(props)
+      .find(
+        ([entryKey]) =>
+          entryKey.startsWith('data-') && !entryKey.startsWith('data-ui-'),
+      )
+      ?.join(':') ||
+    index
+
+  const nodeKey = String(stableNodeKey)
   props.key = nodeKey
   const special = widgetElement(node, props) ?? navigationElement(node, props)
   if (special) {
@@ -264,6 +322,9 @@ export function renderMaterialNodes(
   nodes: readonly Node[],
   { stable = false } = {},
 ): void {
-  if (!stable) disposeMaterialRoot(root)
+  if (!stable) {
+    disposeMaterialRoot(root)
+  }
+
   render(root, nativeElement(React.Fragment, null, ...elements(nodes)))
 }

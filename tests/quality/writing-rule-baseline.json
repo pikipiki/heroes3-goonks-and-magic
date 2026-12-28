@@ -779,8 +779,6 @@
   "src/scripts/base-game.mts @typescript-eslint/explicit-function-return-type": 2,
   "src/scripts/base-game.mts curly": 17,
   "src/scripts/base-game.mts goonk/groupedTypeImports": 1,
-  "src/scripts/check-ui-components.mts curly": 2,
-  "src/scripts/check-ui-components.mts goonk/constantNames": 14,
   "src/scripts/copy-public-tree.mts @typescript-eslint/explicit-function-return-type": 1,
   "src/scripts/copy-public-tree.mts curly": 3,
   "src/scripts/cpp-comment-ratchet.mts curly": 12,

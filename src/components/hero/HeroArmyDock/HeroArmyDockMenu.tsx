@@ -5,7 +5,7 @@ import {
   MenuItem,
 } from '../../../components/material/components.mjs'
 import { updateScreen } from '../../../providers/material/runtime.mjs'
-import { useMenuPressAfterOpeningTouch } from '../../../components/material/SplitButton/SplitButton.mjs'
+import { useMenuPressAfterOpeningTouch } from '../../../components/material/SplitButton/SplitButton.js'
 import type { MouseEvent, ReactNode } from 'react'
 import type {
   HeroArmyDockChoicesProps,

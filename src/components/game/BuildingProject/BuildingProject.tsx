@@ -22,6 +22,7 @@ export function BuildingProject({
   selected = false,
 }: BuildingProjectProps): ReactElement {
   const translate = useGameMessage()
+
   return (
     <HeroesPanel data-game-component="building">
       <Stack sx={{ gap: 1.5 }}>
@@ -38,11 +39,11 @@ export function BuildingProject({
         <Cost cost={building.cost} iconURL={iconURL} labels={labels} />
         {buildingPrerequisitesVisible(building.prerequisites?.length) && (
           <Stack direction="row" sx={{ gap: 1, flexWrap: 'wrap' }}>
-            {building.prerequisites?.map((item) => (
+            {building.prerequisites?.map((entry) => (
               <Chip
-                key={buildingPrerequisiteKey(item.id, item.name)}
-                label={item.name}
-                variant={buildingPrerequisiteVariant(item.met)}
+                key={buildingPrerequisiteKey(entry.id, entry.name)}
+                label={entry.name}
+                variant={buildingPrerequisiteVariant(entry.met)}
               />
             ))}
           </Stack>

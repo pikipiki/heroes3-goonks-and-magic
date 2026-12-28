@@ -15,26 +15,29 @@ export function ResourceCost({
   className = '',
   includeZero = false,
 }: ResourceCostProps): ReactElement {
+  const resourceCosts = Object.entries(cost)
+  const visibleCosts = resourceCosts.filter(
+    ([, amount]) => includeZero || amount !== 0,
+  )
+
   return (
     <Box component={'span'} className={'hk-cost ' + className}>
-      {Object.entries(cost)
-        .filter(([, amount]) => includeZero || amount !== 0)
-        .map(([key, value]) => (
-          <Box component={'span'} key={key} className={'hk-cost-item'}>
-            <Box
-              component={'img'}
-              src={iconURL(key)}
-              alt={labels[key] || key}
-              width={24}
-              height={24}
-            />
-            <Box component={'span'}>
-              {key === 'gold'
-                ? new Intl.NumberFormat('fr-FR').format(value)
-                : String(value)}
-            </Box>
+      {visibleCosts.map(([entryKey, value]) => (
+        <Box component={'span'} key={entryKey} className={'hk-cost-item'}>
+          <Box
+            component={'img'}
+            src={iconURL(entryKey)}
+            alt={labels[entryKey] || entryKey}
+            width={24}
+            height={24}
+          />
+          <Box component={'span'}>
+            {entryKey === 'gold'
+              ? new Intl.NumberFormat('fr-FR').format(value)
+              : String(value)}
           </Box>
-        ))}
+        </Box>
+      ))}
     </Box>
   )
 }
@@ -51,16 +54,16 @@ export function ResourceStrip({
       role={'group'}
       aria-label={labels?.resources || 'Ressources'}
     >
-      {Object.entries(resources).map(([key, value]) => (
+      {Object.entries(resources).map(([entryKey, value]) => (
         <ResourceCost
-          key={key}
+          key={entryKey}
           cost={{
-            [key]: value,
+            [entryKey]: value,
           }}
           iconURL={iconURL}
           labels={labels}
           includeZero={true}
-          className={'hk-resource-' + key}
+          className={'hk-resource-' + entryKey}
         />
       ))}
     </Box>
@@ -73,6 +76,7 @@ export function CreatureArt({
   assetURL,
 }: CreatureArtProps): ReactElement {
   const clip = React.useId()
+
   return (
     <Box
       component={'svg'}

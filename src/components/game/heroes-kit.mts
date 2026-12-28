@@ -1,4 +1,4 @@
-export { kitColors } from './kit/reference-palette.mjs'
+export { KIT_COLORS as kitColors } from './kit/reference-palette.mjs'
 export { heroesReferenceTheme } from './kit/reference-theme.mjs'
 export { HeroesPanel } from './kit/layout.js'
 export { HeroesButton } from './kit/controls.js'

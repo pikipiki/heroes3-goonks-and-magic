@@ -1,6 +1,6 @@
 import type { GameComponentRegistry } from './game-component-registry.types.mjs'
 
-export const gameComponentRegistry: GameComponentRegistry = {
+const GAME_COMPONENT_REGISTRY: GameComponentRegistry = {
   calendar: [
     'KingdomChrome',
     'src/components/game/KingdomChrome/KingdomChrome.tsx',
@@ -86,3 +86,5 @@ export const gameComponentRegistry: GameComponentRegistry = {
     'src/components/game/ConsequenceSummary/ConsequenceSummary.tsx',
   ],
 }
+
+export { GAME_COMPONENT_REGISTRY as gameComponentRegistry }

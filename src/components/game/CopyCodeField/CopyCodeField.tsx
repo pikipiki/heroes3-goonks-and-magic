@@ -15,12 +15,17 @@ export function CopyCodeField({
   const translate = useGameMessage(),
     input = useRef<HTMLInputElement>(null),
     [state, setState] = useState('idle')
+
   async function copy(): Promise<void> {
     try {
-      if (onCopy) await onCopy(code)
-      else if (globalThis.navigator?.clipboard)
+      if (onCopy) {
+        await onCopy(code)
+      } else if (globalThis.navigator?.clipboard) {
         await navigator.clipboard.writeText(code)
-      else throw Error('clipboard unavailable')
+      } else {
+        throw Error('clipboard unavailable')
+      }
+
       setState('copied')
     } catch {
       input.current?.focus()
@@ -28,6 +33,7 @@ export function CopyCodeField({
       setState('failed')
     }
   }
+
   return (
     <Stack data-game-component="copy" sx={{ gap: 1 }}>
       <TextField

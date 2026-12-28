@@ -1,4 +1,3 @@
-import type { ReactElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import Button from '@mui/material/Button'
@@ -11,6 +10,7 @@ import { themed } from './themed.mts'
 import { nativeElement } from './native-element.mjs'
 import { render } from './root-mount.mjs'
 
+import type { ReactElement } from 'react'
 import type { DialogProps } from '@mui/material/Dialog'
 import type { PromptRequest, PromptViewProps } from './runtime.types.mjs'
 
@@ -26,6 +26,23 @@ function promptView({
   cancelLabel,
   closeLabel,
 }: PromptViewProps): ReactElement {
+  function closeOnEscape(
+    _event: unknown,
+    reason: Parameters<NonNullable<DialogProps['onClose']>>[1],
+  ): void {
+    if (reason === 'escapeKeyDown') {
+      close(false)
+    }
+  }
+
+  function cancelPrompt(): void {
+    close(false)
+  }
+
+  function confirmPrompt(): void {
+    close(true)
+  }
+
   return nativeElement(
     Dialog,
     {
@@ -35,12 +52,7 @@ function promptView({
       fullWidth: true,
       disableScrollLock: true,
       closeAfterTransition: false,
-      onClose: (
-        _event: unknown,
-        reason: Parameters<NonNullable<DialogProps['onClose']>>[1],
-      ) => {
-        if (reason === 'escapeKeyDown') close(false)
-      },
+      onClose: closeOnEscape,
       onTransitionExited: finish,
       slotProps: {
         root: {
@@ -71,13 +83,13 @@ function promptView({
       DialogActions,
       null,
       confirmation
-        ? nativeElement(Button, { onClick: () => close(false) }, cancelLabel)
+        ? nativeElement(Button, { onClick: cancelPrompt }, cancelLabel)
         : null,
       nativeElement(
         Button,
         {
           variant: 'contained',
-          onClick: () => close(true),
+          onClick: confirmPrompt,
           autoFocus: true,
         },
         confirmation ? confirmLabel : closeLabel,
@@ -107,22 +119,29 @@ function requestMaterialPrompt(
   let open = true,
     settled = false,
     value = false
+
   return new Promise((resolve) => {
-    const close = (answer: boolean): void => {
-      if (settled) return
+    function close(answer: boolean): void {
+      if (settled) {
+        return
+      }
+
       settled = true
       value = answer
       open = false
       update()
     }
-    const finish = () =>
-      queueMicrotask(() => {
+
+    function finish(): void {
+      return queueMicrotask(() => {
         react.unmount()
         host.remove()
         resolve(confirmation ? value : undefined)
       })
-    const update = () =>
-      flushSync(() =>
+    }
+
+    function update(): void {
+      return flushSync(() =>
         react.render(
           themed(
             promptView({
@@ -140,14 +159,20 @@ function requestMaterialPrompt(
           ),
         ),
       )
+    }
+
     update()
   })
 }
 
-export function requestMaterialConfirmation(options: PromptRequest) {
+export function requestMaterialConfirmation(
+  options: PromptRequest,
+): Promise<boolean | undefined> {
   return requestMaterialPrompt(options, true)
 }
 
-export function requestMaterialNotice(options: PromptRequest) {
+export function requestMaterialNotice(
+  options: PromptRequest,
+): Promise<boolean | undefined> {
   return requestMaterialPrompt(options, false)
 }

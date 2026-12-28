@@ -82,23 +82,26 @@ export function MarketTradePanel({
   quote,
   iconURL,
   labels,
-  max = 1,
+  max: maximum = 1,
   onTrade,
   busy = false,
 }: MarketTradePanelProps): ReactElement {
   const translate = useGameMessage()
   const [confirm, setConfirm] = useState(false)
+
   function updateSelection<Field extends keyof TradeSelection>(
     field: Field,
     next: TradeSelection[Field],
   ): void {
     onChange?.(marketTradeSelection(value, field, next))
   }
+
   function options(
     opposite: ServiceKey,
   ): ReturnType<typeof marketTradeOptions> {
     return marketTradeOptions(resources, opposite, ' \xB7 ')
   }
+
   return (
     <Stack data-game-component="trade" sx={{ gap: 2 }}>
       <Box className="gx-form-grid">
@@ -120,7 +123,7 @@ export function MarketTradePanel({
       <QuantityControl
         value={value.amount}
         onChange={(amount) => updateSelection('amount', amount)}
-        max={max}
+        max={maximum}
         label={translate('warMachine.quantity')}
         disabled={marketQuantityDisabled(busy, Boolean(onChange))}
       />

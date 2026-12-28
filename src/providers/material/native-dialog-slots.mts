@@ -13,7 +13,10 @@ import type {
 
 function adoptNativePaper(owner: DialogOwner): void {
   const { open, paperHost, nativeRoot } = owner
-  if (open && paperHost && nativeRoot.parentNode !== paperHost) {
+  const shouldAdoptPaper =
+    open && paperHost && nativeRoot.parentNode !== paperHost
+
+  if (shouldAdoptPaper) {
     paperHost.append(nativeRoot)
   }
 }
@@ -62,9 +65,12 @@ export function getContainerTransition(
 ): readonly (readonly [string, string])[] {
   const { opacity, visibility } = style
 
-  return Object.entries({ opacity, visibility }).flatMap(([name, value]) =>
-    value === undefined ? [] : [[name, String(value)]],
-  )
+  const animatedProperties: readonly (readonly [string, string])[] =
+    Object.entries({ opacity, visibility }).flatMap(([name, value]) =>
+      value === undefined ? [] : [[name, String(value)]],
+    )
+
+  return animatedProperties
 }
 
 function forwardEscape(owner: DialogOwner, event: KeyboardEvent): void {
@@ -99,7 +105,7 @@ function createPaper(
   restore: (finish?: boolean) => void,
 ): DialogSlots['paper'] {
   return forwardRef<HTMLElement, NativePaperProps>(
-    function NativeDialogPaper(props, ref) {
+    function NativeDialogPaper(props, elementRef) {
       const {
         children,
         ownerState,
@@ -112,6 +118,7 @@ function createPaper(
       } = props
       useLayoutEffect(() => {
         adoptNativePaper(owner)
+
         return () => restore(true)
       }, [])
       useLayoutEffect(() => {
@@ -126,13 +133,16 @@ function createPaper(
           }
         }
       })
+
+      function attachPaper(node: HTMLDivElement | null): void {
+        owner.paperHost = node
+        setRef(elementRef, node ? owner.nativeRoot : null)
+      }
+
       return nativeElement('div', {
-        'data-ui-dialog-paper-host': '',
+        'data-ui-dialog-paper-host': true,
         style: { display: 'contents' },
-        ref: (node: HTMLDivElement | null) => {
-          owner.paperHost = node
-          setRef(ref, node ? owner.nativeRoot : null)
-        },
+        ref: attachPaper,
       })
     },
   )
@@ -140,8 +150,9 @@ function createPaper(
 
 function createContainer(owner: DialogOwner): DialogSlots['container'] {
   const { nativeRoot } = owner
+
   return forwardRef<HTMLElement, NativeContainerProps>(
-    function NativeDialogContainer(props, ref) {
+    function NativeDialogContainer(props, elementRef) {
       const { children, ownerState, style, onFocus, tabIndex, ...other } = props
       useLayoutEffect(() => {
         for (const [name, value] of getContainerTransition(style)) {
@@ -149,8 +160,12 @@ function createContainer(owner: DialogOwner): DialogSlots['container'] {
         }
       })
       useLayoutEffect(() => {
-        if (!onFocus) return
+        if (!onFocus) {
+          return
+        }
+
         nativeRoot.addEventListener('focusin', onFocus)
+
         return () => nativeRoot.removeEventListener('focusin', onFocus)
       }, [onFocus])
       useLayoutEffect(() => {
@@ -159,15 +174,20 @@ function createContainer(owner: DialogOwner): DialogSlots['container'] {
         }
 
         nativeRoot.addEventListener('keydown', escape, true)
+
         return () => nativeRoot.removeEventListener('keydown', escape, true)
       }, [])
+
+      function attachContainer(node: HTMLElement | null): void {
+        setRef(elementRef, node ? nativeRoot : null)
+      }
+
       return nativeElement(
         'div',
         {
           ...other,
           style: { display: 'contents' },
-          ref: (node: HTMLElement | null) =>
-            setRef(ref, node ? nativeRoot : null),
+          ref: attachContainer,
         },
         children,
       )

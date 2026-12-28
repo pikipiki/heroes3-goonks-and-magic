@@ -19,17 +19,20 @@ function styleOutlinedInputRoot({ theme }: ThemeStyleContext): CSSObject {
 }
 
 function styleStackRoot({ theme }: ThemeStyleContext): CSSObject {
+  const dialogActionGap = theme.spacing(2)
+  const sidebarButtonGap = theme.spacing(1)
+
   return {
     '@layer mui': {
       '&.ui-form-stack': {
         display: 'flex',
         flexDirection: 'column',
-        gap: theme.spacing(2),
+        gap: dialogActionGap,
       },
       '&.ui-form-section': {
         display: 'flex',
         flexDirection: 'column',
-        gap: theme.spacing(1),
+        gap: sidebarButtonGap,
       },
       '&.ui-form-stack p,&.ui-form-section p': { margin: '0' },
     },

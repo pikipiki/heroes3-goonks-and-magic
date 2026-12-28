@@ -1,7 +1,7 @@
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import Button from '@mui/material/Button'
-import Box from '@mui/material/Box'
+import MuiBox from '@mui/material/Box'
 import Link from '@mui/material/Link'
 import Typography from '@mui/material/Typography'
 import { themed } from './themed.mts'
@@ -27,15 +27,23 @@ let cleanup: MutationObserver | undefined,
   isolatedObserver: MutationObserver | undefined
 
 function remember(root: Element): NativeNodeSnapshot[] {
-  return [root, ...root.querySelectorAll('*')].map((parent) => ({
-    parent,
-    children: [...parent.childNodes].filter((child) => {
+  const nodesToRestore = [root, ...root.querySelectorAll('*')].map((parent) => {
+    const nativeChildren = [...parent.childNodes]
+    const children = nativeChildren.filter((child) => {
       const owner = owners.get(child)
-      if (owner && owner !== root) return false
+      if (owner && owner !== root) {
+        return false
+      }
+
       owners.set(child, root)
+
       return true
-    }),
-  }))
+    })
+
+    return { parent, children }
+  })
+
+  return nodesToRestore
 }
 
 function restore(snapshot: readonly NativeNodeSnapshot[]): void {
@@ -47,17 +55,28 @@ function restore(snapshot: readonly NativeNodeSnapshot[]): void {
 }
 
 function watch(): void {
-  if (cleanup) return
+  if (cleanup) {
+    return
+  }
+
   cleanup = new MutationObserver((records) => {
-    for (const change of records)
-      if (
+    for (const change of records) {
+      const changesOpenState =
         change.type === 'attributes' &&
         change.target instanceof HTMLButtonElement &&
         change.target.matches('button[data-mui-component]')
-      )
+
+      if (changesOpenState) {
         change.target.classList.toggle('Mui-disabled', change.target.disabled)
-    for (const root of roots.keys())
-      if (!isMaterialNodeAlive(root)) disposeMaterialRoot(root)
+      }
+    }
+
+    for (const root of roots.keys()) {
+      if (!isMaterialNodeAlive(root)) {
+        disposeMaterialRoot(root)
+      }
+    }
+
     forgetDetachedPanels()
   })
   cleanup.observe(document.body, {
@@ -103,12 +122,22 @@ export function disposeMaterialRoot(
   host: Element | null,
   restoreDom = true,
 ): void {
-  if (!host) return
+  if (!host) {
+    return
+  }
+
   const root = roots.get(host)
   if (root) {
-    for (const child of [...roots.keys()])
-      if (child !== host && host.contains(child)) disposeMaterialRoot(child)
-    if (restoreDom) restore(root.snapshot)
+    for (const child of [...roots.keys()]) {
+      if (child !== host && host.contains(child)) {
+        disposeMaterialRoot(child)
+      }
+    }
+
+    if (restoreDom) {
+      restore(root.snapshot)
+    }
+
     root.react.unmount()
     roots.delete(host)
   }
@@ -123,7 +152,7 @@ function restoreListeners(
   }
 }
 
-export function createMaterialElement(tag: string = 'div') {
+export function createMaterialElement(tagName: string = 'div'): Element {
   watch()
   const host = document.createDocumentFragment(),
     listeners: NativeListener[] = [],
@@ -137,31 +166,34 @@ export function createMaterialElement(tag: string = 'div') {
     listen(type, handler, options)
   }
   const react = createRoot(host)
-  const linkOrBox = tag === 'a' ? Link : Box
-  const component = tag === 'button' ? Button : linkOrBox
+  const linkOrBox = tagName === 'a' ? Link : MuiBox
+  const component = tagName === 'button' ? Button : linkOrBox
   const nodeProps = {
-    ...(component === Box ? { component: tag } : {}),
-    ...(tag === 'button'
+    ...(component === MuiBox ? { component: tagName } : {}),
+    ...(tagName === 'button'
       ? { type: 'button', variant: 'outlined', 'data-mui-component': 'Button' }
       : {}),
   }
   const element =
-    tag === 'p'
+    tagName === 'p'
       ? nativeElement(Typography, { component: 'p', variant: 'body2' })
       : nativeElement(component, nodeProps)
   flushSync(() => react.render(themed(element)))
   const node = requireNativeElement(host.firstElementChild)
   restoreListeners(node, listeners)
-  if (node instanceof HTMLButtonElement)
+  if (node instanceof HTMLButtonElement) {
     keepButtonClasses(node, (props) =>
       flushSync(() => react.render(themed(nativeElement(Button, props)))),
     )
+  }
+
   isolated.set(node, { host, react, connected: false })
   if (!isolatedObserver) {
     isolatedObserver = new MutationObserver(() => {
       for (const [node, record] of isolated) {
-        if (node.isConnected) record.connected = true
-        else if (record.connected && !isMaterialNodeAlive(node)) {
+        if (node.isConnected) {
+          record.connected = true
+        } else if (record.connected && !isMaterialNodeAlive(node)) {
           record.host.append(node)
           record.react.unmount()
           isolated.delete(node)
@@ -170,5 +202,6 @@ export function createMaterialElement(tag: string = 'div') {
     })
     isolatedObserver.observe(document.body, { childList: true, subtree: true })
   }
+
   return node
 }

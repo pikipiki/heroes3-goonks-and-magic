@@ -88,10 +88,8 @@ export function assertNativeSourceBindings(bindings) {
     const includesHistoricalSource = transition?.previous.includes(hash)
     const matchesLastSource = transition?.current === hash
     const hasReplacementSources = transition?.replacementSources !== undefined
-    if (
-      hasReplacementSources &&
-      (includesHistoricalSource || matchesLastSource)
-    ) {
+    const matchesOriginalSource = includesHistoricalSource || matchesLastSource
+    if (hasReplacementSources && matchesOriginalSource) {
       for (const [replacementFile, replacementHash] of Object.entries(
         transition.replacementSources,
       )) {

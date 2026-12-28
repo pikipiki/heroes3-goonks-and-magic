@@ -8,7 +8,7 @@ import { heroesTheme, heroesTokens } from '../../src/styles/theme.mts'
 import * as uiComponents from '../../src/components/material/components.mjs'
 import UpwardSelect from '../../src/components/material/UpwardSelect/UpwardSelect.mjs'
 import { VerticalTabs } from '../../src/components/material/VerticalTabs/VerticalTabs.js'
-import { SplitButton } from '../../src/components/material/SplitButton/SplitButton.mjs'
+import { SplitButton } from '../../src/components/material/SplitButton/SplitButton.js'
 import { signalWindow } from './browser-signal-fixtures.mjs'
 import { reactPlayer, inReact } from './react-player-fixtures.mjs'
 
@@ -72,8 +72,10 @@ it('evaluates heroesTheme style overrides, exposes heroesTokens and re-exports s
 
 it('uses the chip palette tone when it supplies a main color', () => {
   const chipStyles = heroesTheme.components.MuiChip.styleOverrides.root
+
   const evaluateTone = (color) =>
     chipStyles({ theme: heroesTheme, ownerState: { color } })
+
   const success = heroesTheme.palette.success.main
   const fallbackColor = heroesTheme.palette.primary.main
   const fallbackBorder = heroesTheme.palette.divider

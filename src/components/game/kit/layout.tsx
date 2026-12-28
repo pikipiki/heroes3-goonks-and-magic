@@ -1,8 +1,9 @@
 import { Box } from '../../../components/material/components.mjs'
 import { Typography } from '../../../components/material/components.mjs'
-import type { ReactElement } from 'react'
 import { HeroesClose, QuantityControl } from './controls.js'
 import { ResourceCost } from './resources.js'
+
+import type { ReactElement } from 'react'
 import type {
   HeroesPanelProps,
   ActionDockProps,
@@ -86,6 +87,12 @@ export function PurchaseSummary({
   quantityLabel = 'Quantit\xE9',
   totalLabel = 'Total',
 }: PurchaseSummaryProps): ReactElement {
+  const unitCosts = Object.entries(cost)
+  const quantityCosts = unitCosts.map(
+    ([resource, amount]): [string, number] => [resource, amount * quantity],
+  )
+  const totalCost = Object.fromEntries(quantityCosts)
+
   return (
     <Box component={'div'} className={'hk-purchase'}>
       <HeroesPanel>
@@ -111,16 +118,7 @@ export function PurchaseSummary({
       <HeroesPanel>
         <Box component={'div'} className={'hk-total'}>
           {totalLabel}
-          <ResourceCost
-            cost={Object.fromEntries(
-              Object.entries(cost).map(([resource, amount]) => [
-                resource,
-                amount * quantity,
-              ]),
-            )}
-            iconURL={iconURL}
-            labels={labels}
-          />
+          <ResourceCost cost={totalCost} iconURL={iconURL} labels={labels} />
         </Box>
       </HeroesPanel>
     </Box>

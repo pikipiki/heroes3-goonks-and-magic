@@ -30,8 +30,9 @@ export function TransferPanel({
   mode = 'army',
 }: TransferPanelProps): ReactElement {
   const translate = useGameMessage()
-  const render = (side: SetupHeroSide, pane: SetupHeroPane) =>
-    mode === 'army' ? (
+
+  function render(side: SetupHeroSide, pane: SetupHeroPane): ReactElement {
+    return mode === 'army' ? (
       <ArmyGrid
         title={pane.name}
         slots={pane.slots}
@@ -48,7 +49,13 @@ export function TransferPanel({
         />
       </Stack>
     )
-  const max = Math.max(1, Number(route?.from?.count ?? selected?.count) || 1)
+  }
+
+  const maximum = Math.max(
+    1,
+    Number(route?.from?.count ?? selected?.count) || 1,
+  )
+
   return (
     <Stack data-game-component="transfer" sx={{ gap: 2 }}>
       <Box className="gx-two-panes">
@@ -68,7 +75,7 @@ export function TransferPanel({
       <QuantityControl
         value={quantity}
         onChange={onQuantity}
-        max={max}
+        max={maximum}
         label={translate('gameComponents.transferQuantity')}
       />
       {reason && <Typography variant="body2">{reason}</Typography>}

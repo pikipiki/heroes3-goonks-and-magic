@@ -8,9 +8,9 @@ const DEFAULT_MAX_FONT = 12
 const DEFAULT_MIN_FONT = 8
 
 function mountedTypography(
-  ref: RefObject<HTMLSpanElement | null>,
+  elementRef: RefObject<HTMLSpanElement | null>,
 ): HTMLSpanElement {
-  const node = ref.current
+  const node = elementRef.current
   if (!node) {
     throw new Error('Fitted text requires a mounted typography node')
   }
@@ -25,31 +25,37 @@ export function FittedText({
   sx: textStyle = false,
   ...props
 }: FittedTextProps): ReactElement {
-  const ref = useRef<HTMLSpanElement>(null)
+  const elementRef = useRef<HTMLSpanElement>(null)
   const [font, setFont] = useState<number>(maxFont)
   const [width, setWidth] = useState<number>(0)
   useLayoutEffect(() => {
     setFont(maxFont)
-    const node = mountedTypography(ref)
+    const node = mountedTypography(elementRef)
     let previous = node.clientWidth
-    const resize = (): void => {
+
+    function resize(): void {
       if (node.clientWidth === previous) {
         return
       }
+
       previous = node.clientWidth
       setFont(maxFont)
       setWidth(previous)
     }
+
     if (typeof ResizeObserver === 'undefined') {
       window.addEventListener('resize', resize)
+
       return () => window.removeEventListener('resize', resize)
     }
+
     const observer = new ResizeObserver(resize)
     observer.observe(node)
+
     return () => observer.disconnect()
   }, [children, maxFont])
   useLayoutEffect(() => {
-    const node = mountedTypography(ref)
+    const node = mountedTypography(elementRef)
     const widthUsed = node.clientWidth
     if (node.scrollWidth > widthUsed + 1 && widthUsed > 0) {
       setFont((current) =>
@@ -60,11 +66,12 @@ export function FittedText({
       )
     }
   }, [children, font, width, minFont])
+
   return (
     <Typography
       component="span"
       variant="caption"
-      ref={ref}
+      ref={elementRef}
       {...props}
       sx={[
         {

@@ -13,6 +13,18 @@ const BYTES_PER_MEBIBYTE = 1024 * 1024
 
 const PERCENT_SCALE = 100
 
+function formatStorageSize(
+  bytes: number,
+  locale: string,
+  unit: string,
+): string {
+  const size = new Intl.NumberFormat(locale, {
+    maximumFractionDigits: 1,
+  }).format(bytes / BYTES_PER_MEBIBYTE)
+
+  return `${size} ${unit}`
+}
+
 export function StorageUsage({
   used,
   total,
@@ -23,22 +35,20 @@ export function StorageUsage({
   onRepair,
   error,
 }: StorageUsageProps): ReactElement {
-  const translate = useGameMessage(),
-    format = (bytes: number): string =>
-      new Intl.NumberFormat(translate('gameComponents.enUs'), {
-        maximumFractionDigits: 1,
-      }).format(bytes / BYTES_PER_MEBIBYTE) +
-      ' ' +
-      translate('gameComponents.mb'),
-    percent =
-      total > 0
-        ? Math.max(0, Math.min(PERCENT_SCALE, (used / total) * PERCENT_SCALE))
-        : 0
+  const translate = useGameMessage()
+  const locale = translate('gameComponents.enUs')
+  const unit = translate('gameComponents.mb')
+  const percent =
+    total > 0
+      ? Math.max(0, Math.min(PERCENT_SCALE, (used / total) * PERCENT_SCALE))
+      : 0
+
   return (
     <Stack data-game-component="storage" sx={{ gap: 1.5 }}>
       <Typography>
-        {translate('gameComponents.storageUsed')} : {format(used)}
-        {total > 0 && ' / ' + format(total)}
+        {translate('gameComponents.storageUsed')} :{' '}
+        {formatStorageSize(used, locale, unit)}
+        {total > 0 && ' / ' + formatStorageSize(total, locale, unit)}
       </Typography>
       <LinearProgress
         variant="determinate"

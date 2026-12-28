@@ -273,6 +273,7 @@ it('checks native JSX in TypeScript without mistaking type parameters for markup
     'src/components/game/Modal/Modal.tsx':
       'export const Modal = () => <Dialog><Box value={useState<number>(0)} /></Dialog>',
   }
+
   const readSource = (file) => sources[file]
 
   expect(muiOnlyViolations(Object.keys(sources), readSource)).toEqual([

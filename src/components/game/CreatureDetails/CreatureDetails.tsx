@@ -14,17 +14,18 @@ import type { CreatureDetailsProps } from './CreatureDetails.types'
 
 export function CreatureDetails({
   creature,
-  art,
+  art: creatureArt,
   stats = [],
   abilities = [],
   count,
 }: CreatureDetailsProps): ReactElement {
   const translate = useGameMessage()
+
   return (
     <Stack data-game-component="details" sx={{ gap: 2 }}>
       <Box className="gx-creature-details">
         <Box className="gx-creature-art">
-          {art || (
+          {creatureArt || (
             <Picture src={creature.image} alt={creature.name} size="100%" />
           )}
         </Box>

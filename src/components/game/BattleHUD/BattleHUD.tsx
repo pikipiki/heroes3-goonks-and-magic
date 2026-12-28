@@ -16,6 +16,7 @@ export function BattleHUD({
   onInspect,
 }: BattleHUDProps): ReactElement {
   const translate = useGameMessage()
+
   return (
     <Stack data-game-component="battle-hud" sx={{ gap: 1.5 }}>
       <ChoiceTile

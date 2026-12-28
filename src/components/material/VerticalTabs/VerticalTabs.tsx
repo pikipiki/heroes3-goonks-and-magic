@@ -1,6 +1,6 @@
 import Tabs from '@mui/material/Tabs'
-import Tab from '@mui/material/Tab'
-import Box from '@mui/material/Box'
+import MuiTab from '@mui/material/Tab'
+import MuiBox from '@mui/material/Box'
 import useMediaQuery from '@mui/material/useMediaQuery'
 import type { ReactElement } from 'react'
 import type {
@@ -28,6 +28,7 @@ export function VerticalTabs<
   const classes = ['ui-vertical-tabs', className]
     .filter((classToken) => classToken.length > 0)
     .join(' ')
+
   return (
     <Tabs
       {...props}
@@ -42,7 +43,7 @@ export function VerticalTabs<
       data-indicator-side={indicatorSide}
     >
       {items.map((tabEntry, index) => (
-        <Tab
+        <MuiTab
           key={tabEntry.key ?? tabEntry.value ?? index}
           value={tabEntry.value ?? index}
           id={tabEntry.id}
@@ -51,9 +52,9 @@ export function VerticalTabs<
           onClick={tabEntry.onClick}
           data-mui-component="Tab"
           label={
-            <Box component="span" className="ui-tab-label">
+            <MuiBox component="span" className="ui-tab-label">
               {tabEntry.label}
-            </Box>
+            </MuiBox>
           }
         />
       ))}

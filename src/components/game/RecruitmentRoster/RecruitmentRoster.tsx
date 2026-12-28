@@ -27,6 +27,7 @@ export function RecruitmentRoster({
   height = 400,
 }: RecruitmentRosterProps): ReactElement {
   const translate = useGameMessage()
+
   return (
     <Box className="gx-roster" sx={{ height }} data-game-component="roster">
       {families.length ? (

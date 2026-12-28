@@ -20,6 +20,19 @@ function createOwner(
   nativeRoot: HTMLElement,
   options: RuntimeDialogOptions,
 ): DialogOwner {
+  const originalAttributes: DialogOwner['originalAttributes'] = new Map()
+  const appliedAttributes: DialogOwner['appliedAttributes'] = new Map()
+  const addedClasses: DialogOwner['addedClasses'] = new Set()
+  const originalStyles: DialogOwner['originalStyles'] = new Map(
+    ADOPTED_DIALOG_STYLES.map((name) => [
+      name,
+      [
+        nativeRoot.style.getPropertyValue(name),
+        nativeRoot.style.getPropertyPriority(name),
+      ],
+    ]),
+  )
+
   return {
     nativeRoot,
     options: { ...options },
@@ -30,24 +43,17 @@ function createOwner(
     disposed: false,
     paperHost: null,
     modalRoot: null,
-    originalAttributes: new Map(),
-    appliedAttributes: new Map(),
-    addedClasses: new Set(),
-    originalStyles: new Map(
-      ADOPTED_DIALOG_STYLES.map((name) => [
-        name,
-        [
-          nativeRoot.style.getPropertyValue(name),
-          nativeRoot.style.getPropertyPriority(name),
-        ],
-      ]),
-    ),
+    originalAttributes,
+    appliedAttributes,
+    addedClasses,
+    originalStyles,
   }
 }
 
 function resolveContainer(owner: DialogOwner): Element {
   const { nativeRoot, anchor, options } = owner
   const origin = anchor?.parentElement
+
   return (
     options.container ||
     (origin?.matches('.mobile-play,#mobile-app')
@@ -67,11 +73,12 @@ function restoreNativeNode(owner: DialogOwner, finish = false): void {
     addedClasses,
     originalStyles,
   } = owner
-  if (
+  const canRestoreBeforeAnchor =
     anchor?.parentNode &&
     nativeRoot.parentNode &&
     nativeRoot.parentNode !== anchor.parentNode
-  ) {
+
+  if (canRestoreBeforeAnchor) {
     anchor.parentNode.insertBefore(nativeRoot, anchor.nextSibling)
   }
 
@@ -115,6 +122,29 @@ function renderDialog(owner: DialogOwner, slots: DialogSlots): void {
 
   const pointerEvents = open ? 'auto' : 'none'
   const overlayStyle = { position: 'absolute', pointerEvents }
+
+  function attachModal(node: HTMLElement | null): void {
+    owner.modalRoot = node
+  }
+
+  function forwardClose(
+    event: unknown,
+    reason: Parameters<NonNullable<DialogProps['onClose']>>[1],
+  ): void {
+    options.onClose?.(event, reason)
+  }
+
+  const labelledBy =
+    options.ariaLabelledby ||
+    nativeRoot.getAttribute('aria-labelledby') ||
+    undefined
+  const describedBy =
+    options.ariaDescribedby ||
+    nativeRoot.getAttribute('aria-describedby') ||
+    undefined
+  const accessibleName =
+    options.ariaLabel || nativeRoot.getAttribute('aria-label') || undefined
+
   flushSync(() =>
     react.render(
       themed(
@@ -124,29 +154,15 @@ function renderDialog(owner: DialogOwner, slots: DialogSlots): void {
           maxWidth: false,
           disableScrollLock: true,
           closeAfterTransition: false,
-          'aria-labelledby':
-            options.ariaLabelledby ||
-            nativeRoot.getAttribute('aria-labelledby') ||
-            undefined,
-          'aria-describedby':
-            options.ariaDescribedby ||
-            nativeRoot.getAttribute('aria-describedby') ||
-            undefined,
-          'aria-label':
-            options.ariaLabel ||
-            nativeRoot.getAttribute('aria-label') ||
-            undefined,
-          onClose: (
-            event: unknown,
-            reason: Parameters<NonNullable<DialogProps['onClose']>>[1],
-          ) => options.onClose?.(event, reason),
+          'aria-labelledby': labelledBy,
+          'aria-describedby': describedBy,
+          'aria-label': accessibleName,
+          onClose: forwardClose,
           transitionDuration: options.transitionDuration,
           slots,
           slotProps: {
             root: {
-              ref: (node: HTMLElement | null) => {
-                owner.modalRoot = node
-              },
+              ref: attachModal,
               style: overlayStyle,
             },
             paper: { 'aria-label': options.ariaLabel },
@@ -160,11 +176,12 @@ function renderDialog(owner: DialogOwner, slots: DialogSlots): void {
 
 function prepareNativeHost(owner: DialogOwner): void {
   const { nativeRoot, anchor, paperHost } = owner
-  if (
+  const shouldReplaceAnchor =
     !anchor?.isConnected ||
     (nativeRoot.parentNode !== paperHost &&
       nativeRoot.parentNode !== anchor.parentNode)
-  ) {
+
+  if (shouldReplaceAnchor) {
     anchor?.remove()
     const newAnchor =
       nativeRoot.ownerDocument.createComment('mui-dialog-anchor')
@@ -192,12 +209,24 @@ export function createMaterialDialogBoundary(
   )
 
   function setOpen(value: boolean): void {
-    if (owner.disposed) return
+    if (owner.disposed) {
+      return
+    }
+
     const next = Boolean(value)
-    if (next === owner.open) return
-    if (next) prepareNativeHost(owner)
+    if (next === owner.open) {
+      return
+    }
+
+    if (next) {
+      prepareNativeHost(owner)
+    }
+
     owner.open = next
-    if (!next) restoreNativeNode(owner)
+    if (!next) {
+      restoreNativeNode(owner)
+    }
+
     renderDialog(owner, slots)
   }
 
@@ -207,12 +236,18 @@ export function createMaterialDialogBoundary(
   }
 
   function dispose(): void {
-    if (owner.disposed) return
+    if (owner.disposed) {
+      return
+    }
+
     owner.disposed = true
     owner.open = false
     restoreNativeNode(owner)
     const currentRoot = owner.react
-    if (currentRoot) flushSync(() => currentRoot.unmount())
+    if (currentRoot) {
+      flushSync(() => currentRoot.unmount())
+    }
+
     restoreNativeNode(owner, true)
     owner.host?.remove()
     owner.anchor?.remove()
@@ -220,18 +255,31 @@ export function createMaterialDialogBoundary(
     owner.host = null
   }
 
-  return {
-    get anchor() {
-      return owner.anchor
-    },
-    get dialogRoot() {
-      return owner.modalRoot
-    },
-    get open() {
-      return owner.open
-    },
+  function readAnchor(): Comment | null {
+    return owner.anchor
+  }
+
+  function readDialogRoot(): HTMLElement | null {
+    return owner.modalRoot
+  }
+
+  function isOpen(): boolean {
+    return owner.open
+  }
+
+  const boundary: RuntimeDialogBoundary = {
+    anchor: null,
+    dialogRoot: null,
+    open: false,
     setOpen,
     update,
     dispose,
   }
+  Object.defineProperties(boundary, {
+    anchor: { get: readAnchor, enumerable: true, configurable: true },
+    dialogRoot: { get: readDialogRoot, enumerable: true, configurable: true },
+    open: { get: isOpen, enumerable: true, configurable: true },
+  })
+
+  return boundary
 }

@@ -25,13 +25,17 @@ export function ConsequenceSummary({
   disabled = false,
 }: ConsequenceSummaryProps): ReactElement {
   const translate = useGameMessage()
+
+  const acknowledgmentPending =
+    disabled || (Boolean(onAcknowledge) && !acknowledged)
+
   return (
     <Stack data-game-component="consequences" sx={{ gap: 1.5 }}>
       {warning && <Alert severity="warning">{warning}</Alert>}
       <List disablePadding>
-        {items.map((item) => (
-          <ListItem key={item.id} disableGutters>
-            <ListItemText primary={item.label} secondary={item.description} />
+        {items.map((entry) => (
+          <ListItem key={entry.id} disableGutters>
+            <ListItemText primary={entry.label} secondary={entry.description} />
           </ListItem>
         ))}
       </List>
@@ -58,11 +62,7 @@ export function ConsequenceSummary({
           label={translate('gameComponents.iHaveReviewedTheConsequences')}
         />
       )}
-      <Action
-        primary
-        onClick={onConfirm}
-        disabled={disabled || (Boolean(onAcknowledge) && !acknowledged)}
-      >
+      <Action primary onClick={onConfirm} disabled={acknowledgmentPending}>
         {translate('hillFort.confirm')}
       </Action>
     </Stack>

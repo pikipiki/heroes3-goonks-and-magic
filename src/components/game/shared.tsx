@@ -1,5 +1,4 @@
 import { readMessage } from '../../i18n/messages'
-import type { MessageKey } from '../../i18n/messages'
 import { createContext, useContext } from 'react'
 import {
   Box,
@@ -11,6 +10,7 @@ import {
 } from '../../components/material/components.mjs'
 import { HeroesButton, ResourceCost } from './heroes-kit.mts'
 
+import type { MessageKey } from '../../i18n/messages'
 import type { ReactElement, ReactNode } from 'react'
 import type {
   GameUIProviderProps,
@@ -37,26 +37,27 @@ export function GameUIProvider({
 
 export function useGameText(): GameText {
   const language = useContext(Language)
+
   return (french, english) => (language === 'fr' ? french : english)
 }
 
 export function useGameMessage(): (key: MessageKey) => string {
   const language = useContext(Language) === 'fr' ? 'fr' : 'en'
 
-  return (key) => readMessage(key, language)
+  return (entryKey) => readMessage(entryKey, language)
 }
 
 export function Picture({
-  src,
-  alt = '',
+  src: mediaSource,
+  alt: imageAlt = '',
   size = DEFAULT_PICTURE_SIZE,
   ...props
 }: GamePictureProps): ReactElement | null {
-  return src ? (
+  return mediaSource ? (
     <Box
       component="img"
-      src={src}
-      alt={alt}
+      src={mediaSource}
+      alt={imageAlt}
       sx={{ width: size, height: size, objectFit: 'contain', flexShrink: 0 }}
       {...props}
     />
@@ -73,17 +74,20 @@ export function Cost({ cost, iconURL, labels }: GameCostProps): ReactElement {
     )
   }
 
-  return Object.values(cost).some(Number) ? (
+  const costMarkup = Object.values(cost).some(Number) ? (
     <ResourceCost cost={cost} iconURL={iconURL} labels={labels} />
   ) : (
     <Typography component="span" variant="body2">
       {translate('recruitment.freeTotal')}
     </Typography>
   )
+
+  return costMarkup
 }
 
 export function Empty({ children }: GameChildrenProps): ReactElement {
   const translate = useGameMessage()
+
   return (
     <Alert severity="info">
       {children || translate('gameComponents.noItemsAvailable')}

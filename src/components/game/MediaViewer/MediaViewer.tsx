@@ -18,7 +18,7 @@ import type {
 function MediaClip({
   isVideo,
   video,
-  src,
+  src: mediaSource,
   muted,
   title,
   setDuration,
@@ -30,7 +30,7 @@ function MediaClip({
     <Box
       component="video"
       ref={video}
-      src={src}
+      src={mediaSource}
       playsInline
       muted={muted}
       preload="metadata"
@@ -51,7 +51,7 @@ function MediaClip({
   ) : (
     <Box
       component="img"
-      src={src}
+      src={mediaSource}
       alt={title}
       className="gx-media"
       onError={playbackError}
@@ -98,7 +98,7 @@ function MediaControls({
 }
 
 function MediaSource({
-  src,
+  src: mediaSource,
   kind,
   title,
   caption,
@@ -134,7 +134,10 @@ function MediaSource({
       }
     : undefined
 
-  const playbackError = () => setError(true)
+  function playbackError(): void {
+    return setError(true)
+  }
+
   const isVideo = kind === 'video'
 
   return (
@@ -148,7 +151,7 @@ function MediaSource({
         <MediaClip
           isVideo={isVideo}
           video={video}
-          src={src}
+          src={mediaSource}
           muted={muted}
           title={title}
           setDuration={setDuration}
@@ -180,17 +183,18 @@ function MediaSource({
 }
 
 export function MediaViewer({
-  src,
+  src: mediaSource,
   kind = 'image',
   title,
   caption,
   onClose,
 }: MediaViewerProps): ReactElement {
   const [muted, setMuted] = useState(false)
+
   return (
     <MediaSource
-      key={src}
-      src={src}
+      key={mediaSource}
+      src={mediaSource}
       kind={kind}
       title={title}
       caption={caption}

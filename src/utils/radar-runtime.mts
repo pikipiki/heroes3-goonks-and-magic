@@ -1,3 +1,4 @@
+import { readMessage } from '../i18n/messages'
 import React from 'react'
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
@@ -16,14 +17,14 @@ const RADAR_SHAPE = 'sharp'
 const DEFAULT_MARGIN = { top: 20, bottom: 20, left: 84, right: 84 }
 const PRECISE_POINTER_QUERY = '(any-pointer: fine)'
 const METRIC_LABELS: Readonly<Record<string, string>> = {
-  'Wood and ore': 'Wood / ore',
-  'Rare resources': 'Rares',
-  'Army strength': 'Army',
-  'Daily income': 'Income',
-  'Bois et minerai': 'Bois / minerai',
-  'Ressources rares': 'Rares',
-  'Puissance des arm\u00e9es': 'Arm\u00e9es',
-  'Revenus quotidiens': 'Revenus',
+  [readMessage('radar.longWoodOre', 'en')]: readMessage('radar.woodOre', 'en'),
+  [readMessage('radar.longRare', 'en')]: readMessage('radar.rare', 'en'),
+  [readMessage('radar.longArmy', 'en')]: readMessage('radar.army', 'en'),
+  [readMessage('radar.longIncome', 'en')]: readMessage('radar.income', 'en'),
+  [readMessage('radar.longWoodOre', 'fr')]: readMessage('radar.woodOre', 'fr'),
+  [readMessage('radar.longRare', 'fr')]: readMessage('radar.rare', 'fr'),
+  [readMessage('radar.longArmy', 'fr')]: readMessage('radar.army', 'fr'),
+  [readMessage('radar.longIncome', 'fr')]: readMessage('radar.income', 'fr'),
 }
 const GRID_RADIAL_STROKE = '#8d744c'
 const GRID_STRIPE_FILL = 'transparent'
@@ -83,6 +84,7 @@ export function renderRadar(host: HTMLElement, options: RadarOptions): void {
     chartRoot = createRoot(host)
     ROOTS.set(host, chartRoot)
   }
+
   const chartProps = buildChartProps(options)
   const renderer = chartRoot
   flushSync(() =>

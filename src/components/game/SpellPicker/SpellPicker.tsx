@@ -54,8 +54,12 @@ function SpellTiles({
             disabled={!onSelect}
             onClick={() => {
               onSelect?.(spell.id)
-              if (!readOnly && oneClick && spell.enabled && onChoose)
+              const canChooseImmediately =
+                !readOnly && oneClick && spell.enabled && onChoose
+
+              if (canChooseImmediately) {
                 onChoose(spell)
+              }
             }}
           >
             <Picture src={spell.image} />
@@ -91,13 +95,13 @@ export function SpellPicker({
     [query, setQuery] = useState('')
   const filtered = filterSpellPickerEntries(spells, school, query),
     chosen = filtered.find((spell) => spell.id === selected)
+
+  const reuseDisabled = !onReuse || !lastSpell || lastSpell.enabled === false
+
   return (
     <Stack data-game-component="spells" sx={{ gap: 1.5 }}>
       {!readOnly && (
-        <Action
-          onClick={() => onReuse?.(lastSpell)}
-          disabled={!onReuse || !lastSpell || lastSpell.enabled === false}
-        >
+        <Action onClick={() => onReuse?.(lastSpell)} disabled={reuseDisabled}>
           {translate('spellbook.reuseLast')}
         </Action>
       )}
@@ -107,11 +111,11 @@ export function SpellPicker({
         variant="scrollable"
         aria-label={translate('spellbook.school')}
       >
-        {schools.map((item) => (
+        {schools.map((entry) => (
           <Tab
-            key={item.id}
-            value={item.id}
-            label={item.name}
+            key={entry.id}
+            value={entry.id}
+            label={entry.name}
             disabled={!onSchool}
           />
         ))}

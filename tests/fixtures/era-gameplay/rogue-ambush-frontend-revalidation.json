@@ -1,10 +1,10 @@
 {
-  "baseCommit": "238b7aed8455fb4a539c68308b15e2828666f2b8",
+  "baseCommit": "c11b7747f675adf30128b251b90e0b54d3d90b1e",
   "nativeCase": "rogue-ambush",
   "engineSha256": "904f99baf5b1250b77b38be24558d63baaf21a61342a9325313fe5d9c54860f1",
   "nativeLogSource": "browser-console",
   "reportSha256": "7f2da6f3055c3ecda9d78d69e79bd8454b8b0653526fdcfee8170eb84cef2745",
-  "consoleSha256": "b12c303922c82893dc9724c21ddf575461004c2c91ca9db0107f6a6dd624783e",
+  "consoleSha256": "bb77934b08816b9d11b499f3ffff7f8102fbaed2f1e8a408db8a7e0f274206f0",
   "passed": true,
   "errors": [],
   "witness": {
@@ -31,11 +31,11 @@
     },
     "web/ui/screen.mjs": {
       "historicalSha256": "8b3b3d14d248da4426e5d125c60f14f01a93b0abf76e821ab860de711eba0441",
-      "sha256": "58b39dcffa9f02b520e0025022f406a0404bce1518d5a9a4417137b9451d3a05"
+      "sha256": "bafd89f8b4385d6db2438e66debfff25af6d83ed904ba060cf5a6a60890e0c06"
     },
     "web/ui/action-dock.mjs": {
       "historicalSha256": "5115af7e961947ff63116c0dd3532b5c3ccd3b097a65aee0c83136c59b776232",
-      "sha256": "db878d63ed3d54ed8ed784c6fb687e0befce2143da8fc350dec105bfd88e1485"
+      "sha256": "1cea37357faba595a069e3085f9302b0b27ae0124a99d20c501e0b7d0b60f4a8"
     },
     "web/ui/purchase-context.css": {
       "historicalSha256": "d34ca63e4230638658c3c52c7b6bcf635fd753168092e4525875f2944b2f17ab",
@@ -86,7 +86,6 @@
     "artifactId": 17487838911,
     "artifactSha256": "367b4844456e5662913838d5048face5bb24b35ade36159c3cde992046a1716e"
   },
-  "revalidationCommit": "238b7aed8455fb4a539c68308b15e2828666f2b8",
   "railRecruitCalendarEvidence": {
     "prior": {
       "revalidationRun": 50933157800,

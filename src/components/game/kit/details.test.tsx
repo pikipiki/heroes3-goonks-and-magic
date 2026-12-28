@@ -10,6 +10,7 @@ it('renders a table row whose optional key is absent', () => {
       rows={[{ name: 'Orrin' }]}
     />,
   )
+
   const table = screen.getByRole('table', {
     name: 'Scores without identifiers',
   })

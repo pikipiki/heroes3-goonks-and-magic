@@ -21,18 +21,19 @@ export function UpgradeQuote({
 }: UpgradeQuoteProps): ReactElement {
   const translate = useGameMessage(),
     [confirm, setConfirm] = useState(false)
+
   return (
     <Stack data-game-component="upgrade" sx={{ gap: 1.5 }}>
       {rows.length ? (
-        rows.map((row) => (
-          <HeroesPanel key={row.id}>
+        rows.map((quoteRow) => (
+          <HeroesPanel key={quoteRow.id}>
             <Stack sx={{ gap: 1 }}>
               <Typography>
-                {row.count} × {row.from} → {row.to}
+                {quoteRow.count} × {quoteRow.from} → {quoteRow.to}
               </Typography>
-              <Cost cost={row.cost} iconURL={iconURL} labels={labels} />
-              {row.reason && (
-                <Typography variant="body2">{row.reason}</Typography>
+              <Cost cost={quoteRow.cost} iconURL={iconURL} labels={labels} />
+              {quoteRow.reason && (
+                <Typography variant="body2">{quoteRow.reason}</Typography>
               )}
             </Stack>
           </HeroesPanel>

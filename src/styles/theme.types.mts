@@ -1,19 +1,5 @@
-import type { CSSProperties } from 'react'
 import type { Theme } from '@mui/material/styles'
-
-declare module '@mui/material/styles' {
-  interface TypographyVariants {
-    creatureCard: CSSProperties
-    resource: CSSProperties
-    resourceValue: CSSProperties
-  }
-
-  interface TypographyVariantsOptions {
-    creatureCard?: CSSProperties
-    resource?: CSSProperties
-    resourceValue?: CSSProperties
-  }
-}
+import type {} from './theme-augmentation.mjs'
 
 export interface ThemeStyleContext {
   readonly theme: Theme

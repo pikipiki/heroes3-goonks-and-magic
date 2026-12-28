@@ -4,15 +4,42 @@ import { BUTTON_FRAME, STONE_TEXTURE } from './theme-textures.mts'
 import type { CSSObject, ThemeOptions } from '@mui/material/styles'
 import type { ThemeStyleContext } from './theme.types.mjs'
 
+const LEGACY_BUTTON_INLINE_SPACING = 1.5
 const BUTTON_TRANSITION_DURATION = 120
 const CONTROL_FINISH_STYLES: CSSObject = heroesControlFinish
 
+const CHOICE_TILE_STYLES: CSSObject = {
+  '&.ui-choice-tile': { borderWidth: '1px' },
+  '&.ui-choice-tile:is([aria-pressed=true],.selected,[aria-selected=true]),&.ui-choice-tile:is([aria-pressed=true],.selected,[aria-selected=true]):hover':
+    {
+      backgroundColor: '#651c10',
+      backgroundImage: 'linear-gradient(180deg,#741c17,#410d0b)',
+      borderColor: '#edca84',
+      outline: 'none',
+      boxShadow: 'inset 0 0 0 1px #edca84,0 0 10px rgba(237,202,132,0.65)',
+    },
+}
+
 function styleButtonRoot({ theme }: ThemeStyleContext): CSSObject {
+  const standardButtonPadding = theme.spacing(1, LEGACY_BUTTON_INLINE_SPACING)
+  const buttonFrame = 'url("' + BUTTON_FRAME + '") 5 fill stretch'
+  const stoneBackground = 'url("' + STONE_TEXTURE + '")'
+  const buttonTransition = theme.transitions.create(
+    ['background-color', 'box-shadow', 'color'],
+    { duration: BUTTON_TRANSITION_DURATION },
+  )
+  const movePadding = theme.spacing(1)
+  const creatureCardFontSize = theme.typography.creatureCard.fontSize + 'px'
+  const dispatchBackdrop =
+    'linear-gradient(#a73a23c9,#64150bec),url("' + STONE_TEXTURE + '")'
+
   return {
     '@layer mui': {
       minHeight: '48px',
       minWidth: '48px',
-      '&:not(.ui-choice-tile)': { padding: theme.spacing(1, 1.5) },
+      '&:not(.ui-choice-tile)': {
+        padding: standardButtonPadding,
+      },
       borderRadius: '0',
       fontFamily: theme.typography.fontFamily,
       fontSize: '14px',
@@ -26,14 +53,11 @@ function styleButtonRoot({ theme }: ThemeStyleContext): CSSObject {
       hyphens: 'none',
       boxSizing: 'border-box',
       border: '4px solid transparent',
-      borderImage: 'url("' + BUTTON_FRAME + '") 5 fill stretch',
-      backgroundImage: 'url("' + STONE_TEXTURE + '")',
+      borderImage: buttonFrame,
+      backgroundImage: stoneBackground,
       color: theme.palette.text.primary,
       backgroundColor: theme.palette.background.paper,
-      transition: theme.transitions.create(
-        ['background-color', 'box-shadow', 'color'],
-        { duration: BUTTON_TRANSITION_DURATION },
-      ),
+      transition: buttonTransition,
       '&.MuiButton-contained': {
         backgroundColor: '#651c10',
         borderColor: theme.palette.primary.main,
@@ -52,7 +76,7 @@ function styleButtonRoot({ theme }: ThemeStyleContext): CSSObject {
         padding: '0',
         fontSize: '24px',
       },
-      '&[data-ui=move]': { padding: theme.spacing(1) },
+      '&[data-ui=move]': { padding: movePadding },
       '&.army-upgrade-all': {
         padding: '0',
         fontSize: '12px',
@@ -64,28 +88,22 @@ function styleButtonRoot({ theme }: ThemeStyleContext): CSSObject {
       },
       ...CONTROL_FINISH_STYLES,
       borderWidth: '1px',
-      '&.ui-choice-tile': { borderWidth: '1px' },
-      '&.ui-choice-tile:is([aria-pressed=true],.selected,[aria-selected=true]),&.ui-choice-tile:is([aria-pressed=true],.selected,[aria-selected=true]):hover':
-        {
-          backgroundColor: '#651c10',
-          backgroundImage: 'linear-gradient(180deg,#741c17,#410d0b)',
-          borderColor: '#edca84',
-          outline: 'none',
-          boxShadow: 'inset 0 0 0 1px #edca84,0 0 10px rgba(237,202,132,0.65)',
-        },
+      ...CHOICE_TILE_STYLES,
       '&.hall-form': {
-        fontSize: theme.typography.creatureCard.fontSize + 'px',
+        fontSize: creatureCardFontSize,
         lineHeight: theme.typography.creatureCard.lineHeight,
       },
       '&.MuiButton-contained,&[data-ui-variant=filled]': {
-        backgroundImage:
-          'linear-gradient(#a73a23c9,#64150bec),url("' + STONE_TEXTURE + '")',
+        backgroundImage: dispatchBackdrop,
       },
     },
   }
 }
 
 function styleIconButtonRoot({ theme }: ThemeStyleContext): CSSObject {
+  const cardFrame = 'url("' + BUTTON_FRAME + '") 5 fill stretch'
+  const cardBackground = 'url("' + STONE_TEXTURE + '")'
+
   return {
     '@layer mui': {
       width: '48px',
@@ -96,8 +114,8 @@ function styleIconButtonRoot({ theme }: ThemeStyleContext): CSSObject {
       borderRadius: '0',
       color: theme.palette.text.primary,
       border: '4px solid transparent',
-      borderImage: 'url("' + BUTTON_FRAME + '") 5 fill stretch',
-      backgroundImage: 'url("' + STONE_TEXTURE + '")',
+      borderImage: cardFrame,
+      backgroundImage: cardBackground,
       backgroundColor: theme.palette.background.paper,
       fontSize: '24px',
       '&.Mui-focusVisible': {

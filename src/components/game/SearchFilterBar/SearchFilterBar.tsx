@@ -19,6 +19,7 @@ export function SearchFilterBar({
   children,
 }: SearchFilterBarProps): ReactElement {
   const translate = useGameMessage()
+
   return (
     <Stack data-game-component="search" sx={{ gap: 1.5 }}>
       <TextField

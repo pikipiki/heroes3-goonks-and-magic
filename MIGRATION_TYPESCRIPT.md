@@ -52,7 +52,9 @@ Les compositions et le runtime passent les tests ciblés à 100 % aux quatre
 mesures. Le candidat intègre le correctif Safari et attend sa qualification
 exacte et sa publication. Le [premier précontrôle UI](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52381648574)
 a repéré des preuves historiques et deux contrôles encore liés aux anciens
-chemins. Les relectures et les rejeux ciblés sont en cours.
+chemins. Le second candidat `c11b7747` passe les 981 tests unitaires actifs.
+Son [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52383500022)
+a repéré des écarts aux règles d’écriture. Leur correction est en cours.
 
 ## Suivi commun à Codex, Claude et Antigravity
 

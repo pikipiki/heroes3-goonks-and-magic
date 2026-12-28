@@ -45,14 +45,23 @@ export function HeroesClose({
 export function QuantityControl({
   value,
   onChange,
-  max,
+  max: maximum,
   label = 'Quantit\xE9',
   disabled = false,
 }: QuantityControlProps): ReactElement {
   const inputId = React.useId(),
     external = label.length > 12
-  const normalize = (inputValue: unknown): number =>
-    Math.max(1, Math.min(Math.max(1, max), Math.trunc(Number(inputValue) || 1)))
+
+  function normalize(inputValue: unknown): number {
+    return Math.max(
+      1,
+      Math.min(Math.max(1, maximum), Math.trunc(Number(inputValue) || 1)),
+    )
+  }
+
+  const minimumDisabled = disabled || !onChange || maximum < 1
+  const maximumDisabled = disabled || !onChange || maximum < 2
+
   return (
     <Box className={'hk-quantity'}>
       {external && (
@@ -72,13 +81,13 @@ export function QuantityControl({
         type={'number'}
         label={external ? void 0 : label}
         value={value}
-        disabled={disabled || !onChange || max < 1}
+        disabled={minimumDisabled}
         onChange={(event) => onChange?.(normalize(event.target.value))}
         slotProps={{
           htmlInput: {
             'aria-label': label,
             min: 1,
-            max: Math.max(1, max),
+            max: Math.max(1, maximum),
             step: 1,
           },
         }}
@@ -86,8 +95,8 @@ export function QuantityControl({
       <Slider
         value={value}
         min={1}
-        max={Math.max(2, max)}
-        disabled={disabled || !onChange || max < 2}
+        max={Math.max(2, maximum)}
+        disabled={maximumDisabled}
         onChange={(_event: Event, next: number) => onChange?.(next)}
         aria-label={label}
       />

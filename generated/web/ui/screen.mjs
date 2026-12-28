@@ -94,10 +94,10 @@ function prepareDock(root, contract) {
   useActionDock(dock, actionDockOptions(root, dock, contract))
 }
 function applyChrome(root) {
-  const app = root.closest('#mobile-app')
-  if (app) {
-    usePurchaseContext(app)
-    useRailChrome(app)
+  const mobileApp = root.closest('#mobile-app')
+  if (mobileApp) {
+    usePurchaseContext(mobileApp)
+    useRailChrome(mobileApp)
   }
 }
 export function applyScreenComponents(root) {
@@ -233,9 +233,9 @@ export function installScreenComponents(scope = document.body) {
     window.removeEventListener('resize', onResize)
     delete SESSION_OWNER[SESSION_KEY]
   }
-  const api = { refresh, dispose }
-  SESSION_OWNER[SESSION_KEY] = api
-  return api
+  const screenApi = { refresh, dispose }
+  SESSION_OWNER[SESSION_KEY] = screenApi
+  return screenApi
 }
 export function useScreenComponents(root) {
   installScreenComponents()

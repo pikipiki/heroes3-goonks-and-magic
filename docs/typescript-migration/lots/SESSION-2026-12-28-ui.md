@@ -207,3 +207,23 @@ Le rapport et le journal Chromium ont été mesurés. Les rapports historiques
 restent liés à leurs cas et les sources déplacées à leurs fichiers exacts.
 Les 12 assertions de liaison ERA et les 13 tests de registre et d’audit
 passent. Les trois sondes WoG supplémentaires restent des contrôles ciblés.
+
+## Deuxième précontrôle
+
+`c11b7747` passe 981 tests unitaires actifs (55 ignorés par la suite). GitHub
+`52383500022` a passé les contrôles visuels, gameplay, moteur, cycle de vie
+et Storybook. La passe de règles d’écriture a relevé des écarts dans les
+nouveaux fichiers. La branche locale en corrige la mise en forme, les noms
+et les callbacks. Les textes concernés conservent leurs valeurs dans les
+dictionnaires. Les composants React natifs concernés portent l’extension
+`.tsx`. Aucun changement n’est publié. Prochaine action, terminer le lint
+complet et rejouer les témoins, puis précontrôler le nouveau commit.
+
+Les types de tous les projets, le lint complet, le rapprochement du registre,
+les contrôles DOM, 168 tests ciblés et les 20 tests Node de liaison et de hook
+passent. Le témoin Chromium source127 confirme le même résultat après les
+corrections de style. Le paquet de jeu a passé la vérification d’intégrité.
+Les sondes WoG supplémentaires ont révélé des sélecteurs hérités dans leur
+lanceur, séparément du témoin source127 et des parcours de précontrôle verts.
+Le nouveau commit part au précontrôle exact, puis à l’unique qualification
+complète du lot. Les cinq fichiers restants concernent mobile et démarrage.

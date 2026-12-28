@@ -1,3 +1,5 @@
+import { readMessage } from './mui-runtime.mjs'
+import { getLanguage } from '../locale-state.mjs'
 import { createPopupMenu } from './menu.mjs'
 import { createMaterialElement } from './mui-runtime.mjs'
 import { decorateButton, uiText } from './primitives.mjs'
@@ -85,7 +87,7 @@ function readButtons(dock: Element, record: DockRecord): void {
 }
 
 function accessibleMoreLabel(): string {
-  return uiText('More actions', 'Autres actions')
+  return readMessage('common.moreActions', getLanguage())
 }
 
 function createOverflow(dock: Element): DockOverflow {
