@@ -14,7 +14,7 @@ const english=/(?<!\p{L})(?:your|you|this|these|without|cannot|must|choose|selec
 const walk=directory=>fs.readdirSync(directory,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(directory,entry.name)):[path.join(directory,entry.name)]);
 export function auditUILanguages(){
  const findings=[],checked=new Set();
- const files=[...walk(path.join(root,'web')),...walk(path.join(root,'generated/web')),...walk(path.join(root,'src/ui'))].filter(file=>/\.(?:mjs|jsx)$/.test(file)&&!/(?:runtime|-data|building-(?:art|names|crops))\.mjs$/.test(file));
+ const files=[...walk(path.join(root,'web')),...walk(path.join(root,'generated/web')),...walk(path.join(root,'src/components/game')),...walk(path.join(root,'src/components/material')),...walk(path.join(root,'src/providers/material')),...walk(path.join(root,'src/styles'))].filter(file=>!/\.test\.[cm]?[jt]sx?$/.test(file)).filter(file=>/\.(?:mjs|jsx|mts|tsx)$/.test(file)&&!/(?:runtime|-data|building-(?:art|names|crops))\.mjs$/.test(file));
  const inspect=(value,file,line)=>{
   for(let text of value.split(/<[^>]*>|\$\{[^}]*\}/)){
    text=text.trim();
@@ -29,7 +29,7 @@ export function auditUILanguages(){
   }
  };
  for(const absolute of files){
-  const file=path.relative(root,absolute),ast=parse(fs.readFileSync(absolute,'utf8'),{sourceType:'module',plugins:['jsx']});
+  const file=path.relative(root,absolute),ast=parse(fs.readFileSync(absolute,'utf8'),{sourceType:'module',plugins:['jsx','typescript']});
   const visit=node=>{
    if(!node||typeof node!=='object')return;
    if(node.type==='StringLiteral'||node.type==='JSXText')inspect(node.value,file,node.loc?.start.line);

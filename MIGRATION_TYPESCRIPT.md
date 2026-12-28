@@ -50,7 +50,9 @@ branche de travail. Il reste 5 fichiers sur 35 sur cette branche et 28 sur
 `main`. Dix-neuf appels DeepSeek totalisent 0,072466092 USD au tarif plafond.
 Les compositions et le runtime passent les tests ciblés à 100 % aux quatre
 mesures. Le candidat intègre le correctif Safari et attend sa qualification
-exacte et sa publication.
+exacte et sa publication. Le [premier précontrôle UI](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52381648574)
+a repéré des preuves historiques et deux contrôles encore liés aux anciens
+chemins. Les relectures et les rejeux ciblés sont en cours.
 
 ## Suivi commun à Codex, Claude et Antigravity
 

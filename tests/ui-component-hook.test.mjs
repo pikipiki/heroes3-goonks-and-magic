@@ -38,6 +38,7 @@ test('pre-commit reads the index, rejects copied UI, and installer is idempotent
   fs.writeFileSync(path.join(cwd,'tests/quality/eslint-suppressions.json'),'{}\n');
   fs.writeFileSync(path.join(cwd,'tests/quality/eslint.config.mjs'),'export default [{files:["**/*.mjs"],rules:{"id-length":["error",{min:3}]}}]\n');
   fs.writeFileSync(path.join(cwd,'tests/quality/pnpm-workspace.yaml'),'verifyDepsBeforeRun: false\n');
+  fs.symlinkSync(path.resolve('node_modules'),path.join(cwd,'node_modules'),'dir');
   fs.symlinkSync(path.resolve('tests/quality/node_modules'),path.join(cwd,'tests/quality/node_modules'),'dir');
   git('init','-q');git('config','user.name','Test');git('config','user.email','test@example.com');git('add','tests/quality/eslint-suppressions.json');git('commit','-q','-m','base');
   const hooks=path.join(cwd,'.git/hooks'),old=path.join(hooks,'pre-commit');fs.writeFileSync(old,'#!/bin/sh\nprintf preserved > hook-ran\n');fs.chmodSync(old,0o755);

@@ -84,6 +84,25 @@ const revalidatedTests = new Map([
 export function assertNativeSourceBindings(bindings) {
   for (const [file, hash] of Object.entries(bindings)) {
     if (assertHistoricalPackageBinding(file, hash)) continue
+    const transition = sourceTransitions[file]
+    const includesHistoricalSource = transition?.previous.includes(hash)
+    const matchesLastSource = transition?.current === hash
+    const hasReplacementSources = transition?.replacementSources !== undefined
+    if (
+      hasReplacementSources &&
+      (includesHistoricalSource || matchesLastSource)
+    ) {
+      for (const [replacementFile, replacementHash] of Object.entries(
+        transition.replacementSources,
+      )) {
+        assert.equal(
+          sha256(readFileSync(replacementFile)),
+          replacementHash,
+          replacementFile,
+        )
+      }
+      continue
+    }
     const sourceFile = file.startsWith('web/')
       ? findBrowserModuleFile(process.cwd(), file)
       : file
@@ -99,7 +118,6 @@ export function assertNativeSourceBindings(bindings) {
     ) {
       const [historicalHash, currentHash] = revalidatedTests.get(file) ?? []
       const expected = historicalHash === hash ? currentHash : hash
-      const transition = sourceTransitions[file]
       assert.equal(
         sha256(bytes),
         transition?.previous.includes(expected) ? transition.current : expected,

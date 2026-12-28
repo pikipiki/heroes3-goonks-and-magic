@@ -32,7 +32,7 @@ it('exports consistent Heroes UI control finish, typography tokens and component
 
   for (const [exportName, filePath] of Object.values(gameComponentRegistry)) {
     expect(exportName.length).toBeGreaterThan(2)
-    expect(filePath).toMatch(/^src\/ui\/game\//)
+    expect(filePath).toMatch(/^src\/components\/game\//)
   }
 })
 

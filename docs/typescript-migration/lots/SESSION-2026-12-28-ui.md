@@ -183,3 +183,27 @@ et identique au script de `7435389d`, testé sur le déploiement du lot 1.
 La fusion du candidat conserve le relais du runtime après résolution du
 conflit de documentation. Prochaine action, lancer le précontrôle exact.
 Les cinq fichiers restants concernent les lots mobile et démarrage.
+
+
+## Précontrôle du candidat
+
+- Le candidat exact est `238b7aed`. Le précontrôle `52381648574` a
+  validé Storybook, le cycle de vie, le moteur et les comparaisons ciblées
+  de jeu et d’interface. Les suites et un groupe de couverture échouent.
+- Les suites signalent notamment les anciennes empreintes de dépendances
+  et de modules browser, et le montage isolé du hook ne charge pas Babel.
+  Les huit tests des dépendances et du hook passent après correction.
+- Le test de registre et l’audit des langues recherchaient `src/ui`. Ils
+  suivent les sources déplacées. Rejeu du paquet de jeu et revue des
+  liaisons historiques en cours avant de relancer le précontrôle.
+- Prochaine action, terminer les témoins historiques et la couverture,
+  puis qualifier le candidat corrigé. Il reste 5 fichiers sur 35 dans
+  le candidat et 28 sur `main`.
+
+Le site local a passé la vérification du paquet. Le témoin source127
+sur ce paquet (`238b7aed`, moteur `904f99ba`) a retrouvé l’avertissement,
+les 500 pièces d’or, les trois visites de délai et la séquence attendue.
+Le rapport et le journal Chromium ont été mesurés. Les rapports historiques
+restent liés à leurs cas et les sources déplacées à leurs fichiers exacts.
+Les 12 assertions de liaison ERA et les 13 tests de registre et d’audit
+passent. Les trois sondes WoG supplémentaires restent des contrôles ciblés.
