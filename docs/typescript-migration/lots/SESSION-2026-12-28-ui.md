@@ -236,3 +236,12 @@ les deux stories. Le rapprochement de couverture n’a refusé que
 conditions dans une garde de type. Les trois tests des services passent
 et le panneau retrouve 100 % aux quatre mesures. Le prochain précontrôle
 porte ce seul changement de code avant la qualification du lot.
+
+`7ad4fade` a passé toutes les suites, la mesure complète de couverture et
+son rapprochement. Storybook a d’abord été interrompu pendant le
+téléchargement de paquets Ubuntu, puis Chromium a reproduit la course de
+rechargement de Vite en préparation. La configuration précharge désormais
+les imports MUI de la façade. Les deux stories passent à cache neuf dans
+Chromium et WebKit. Les cinq tests ciblés passent et la configuration
+Storybook est couverte à 100 % aux quatre mesures. Précontrôler ce nouveau
+commit, puis lancer la qualification complète sur ce code exact.

@@ -58,6 +58,9 @@ a repéré des écarts aux règles d’écriture corrigés dans `0fd15328`. Le
 [précontrôle suivant](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52387632916)
 a repéré un import Storybook interrompu et une branche de couverture du
 panneau des sauvegardes. Le panneau retrouve ses quatre mesures à 100 %.
+Sur `7ad4fade`, le rapprochement complet est vert. Le préchargement MUI de
+Storybook corrige ensuite la course de démarrage de Chromium et passe à
+cache neuf dans les deux navigateurs.
 
 Le viewport du lot 3 est candidat dans un checkout séparé. Les 18 tests Node,
 les 19 tests DOM et la couverture ciblée à 100 % passent. Il reste
@@ -66,7 +69,8 @@ de mise en page de `mobile.mjs` est isolé et couvert à 100 % sur ses quatre
 mesures dans la [PR 248](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/248).
 Le port complet de `mobile.mjs` est mis de côté au troisième blocage de
 typage. Le relais conserve le brouillon et les erreurs. Les deux PR
-mobiles sont assemblées. Le témoin natif et la couverture ciblée sont verts. Le lot 4 est préparé
+mobiles sont assemblées sur le candidat UI `42d2ac17`. Le témoin natif et
+la couverture ciblée sont verts. Le lot 4 est préparé
 dans un checkout distinct pendant la qualification des lots précédents. Le lot 3 attend la fin du lot UI et la
 conversion de `mobile.mjs` avant qualification et publication communes.
 

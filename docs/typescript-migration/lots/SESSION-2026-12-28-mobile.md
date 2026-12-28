@@ -77,3 +77,7 @@ La sonde est un élément vide à géométrie dynamique et n’a pas besoin de
 règle de masquage. Cette correction passe le contrôle DOM. Les 49 tests
 assemblés et les neuf modules ciblés sont à 100 % aux quatre mesures. Le
 rapport natif rejoué ensuite est identique octet pour octet au précédent.
+
+L’assemblage reprend aussi la configuration Storybook qualifiée en préparation
+sur `42d2ac17`. Cette fusion ne change aucune source du jeu. La prochaine
+étape distante reste le précontrôle après Pages et Safari du lot UI.
