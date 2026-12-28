@@ -15,6 +15,7 @@ const downloadPatience = 900_000
 const lobbyTapLimit = 3
 const lobbyTapInterval = 10_000
 const menuOpenPatience = 10_000
+const townOpenPatience = 10_000
 const menuAttempts = []
 mkdirSync(folder, { recursive: true })
 
@@ -152,6 +153,30 @@ async function tap(name) {
   console.log('tapped', name)
 }
 
+async function openTowns() {
+  await tap('Towns')
+  const buildButton = await poll(
+    () => shown(buttonNamed('Build')),
+    townOpenPatience,
+  )
+  if (buildButton) return
+
+  const target = await until(
+    'Build or Towns',
+    async () => {
+      const openedTown = await shown(buttonNamed('Build'))
+      if (openedTown) return { openedTown }
+      const townsButton = await shown(buttonNamed('Towns'))
+      return townsButton && { townsButton }
+    },
+    townOpenPatience,
+  )
+  if (target.openedTown) return
+
+  console.log('Towns is still visible; retrying the native tap once')
+  await touch(target.townsButton)
+}
+
 async function adventureButtonWhenReady() {
   const loading = await shown('//*[@id="asset-loading"]')
   if (loading) return null
@@ -271,7 +296,7 @@ try {
   await tap('Start adventure')
   await button('End turn')
   await picture('map')
-  await tap('Towns')
+  await openTowns()
   await tap('Build')
   await picture('buildings')
   await tap('Close')

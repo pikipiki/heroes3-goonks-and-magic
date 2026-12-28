@@ -49,7 +49,8 @@ Les 23 fichiers du lot 2 sont convertis et `src/ui` est retiré de la
 branche de travail. Il reste 5 fichiers sur 35 sur cette branche et 28 sur
 `main`. Dix-neuf appels DeepSeek totalisent 0,072466092 USD au tarif plafond.
 Les compositions et le runtime passent les tests ciblés à 100 % aux quatre
-mesures. Le lot UI attend sa qualification exacte et sa publication.
+mesures. Le candidat intègre le correctif Safari et attend sa qualification
+exacte et sa publication.
 
 ## Suivi commun à Codex, Claude et Antigravity
 

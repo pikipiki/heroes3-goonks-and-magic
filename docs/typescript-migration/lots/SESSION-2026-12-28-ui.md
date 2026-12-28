@@ -178,6 +178,8 @@ commit. Incorporer le correctif à la qualification commune du lot 2.
 
 Précontrôle puis qualification complète unique sur le code exact du lot 2,
 publication Pages et Safari. Les PR 237 à 240 et 242 à 245 conservent les
-revues par groupe. Intégrer la correction Safari de la PR 241 avant la
-qualification. Les cinq fichiers restants concernent les lots mobile et
-démarrage.
+revues par groupe. Le script Safari de la PR 241 est intégré au candidat
+et identique au script de `7435389d`, testé sur le déploiement du lot 1.
+La fusion du candidat conserve le relais du runtime après résolution du
+conflit de documentation. Prochaine action, lancer le précontrôle exact.
+Les cinq fichiers restants concernent les lots mobile et démarrage.
