@@ -6,6 +6,12 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P04. L’[essai Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189457617) passe sur la géométrie mobile publiée, avec un appui dans chaque orientation. La branche de décisions mobiles sur P05 rejoue le précontrôle après nettoyage d’un minuteur de test.
+
+P05. Les 101 tâches de la [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189706429) sont vertes, avec deux mesures réutilisées et les 992 entrées de couverture vérifiées à 100 % aux quatre mesures. Le commit `6d6cee325` est poussé et [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52192046579) est en cours.
+
+Le deuxième lot A accepte dix modules, sept au premier envoi, en 28 min 30 s. Les cinq modules P04 et les cinq modules P05 sont intégrés dans leurs branches distinctes. Les huit derniers anciens tests du pilote P09 reprennent en parallèle.
+
 P04. La [géométrie mobile est publiée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52186809184) à `8ebedb8c5`. Les dix tâches Pages sont vertes. [Safari iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189457617) est en cours.
 
 P05. La [PR 220](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/220) passe son [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52188963228) et sa [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189706429) se poursuit sur `a8a3f9d18`.
