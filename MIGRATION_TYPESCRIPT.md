@@ -6,6 +6,8 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Suivi commun à Codex, Claude et Antigravity
 
+P05. Le [témoin natif du radar](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52197948163) conserve l’embuscade et sa récompense. La suite est relancée avec l’empreinte vérifiée.
+
 P05. Le précontrôle installe les dépendances du parcours moteur de la guilde, comme la qualification complète. Le témoin d’embuscade est relancé pour la source du radar.
 
 P05. Les PR 222 et 223 passent en précontrôle sur la publication des sélecteurs. Le lot rassemble les onglets du grimoire et de la guilde, et les cinq modules locaux relus.

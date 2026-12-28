@@ -269,6 +269,12 @@
       "d76e40c84ba34dbc258d3dfae4fd6653b4e28af58c7ca975a9fdc303c66cffe9"
     ]
   },
+  "src/ui/radar-runtime.mjs": {
+    "current": "6482c4e12062e792acadd070a8e4a8fbf1cf42234804d9ab1d357dfd74034f6b",
+    "previous": [
+      "ea71f4b608359fe754653cdfed8dabd5af078aa9fc5f6a9f5a123f3e5693ddfa"
+    ]
+  },
   "web/hero-equipment.css": {
     "current": "7a8317d0ed4ea9beb26319f90005c9ec522702cc8515488ce51bccc083bae433",
     "previous": [

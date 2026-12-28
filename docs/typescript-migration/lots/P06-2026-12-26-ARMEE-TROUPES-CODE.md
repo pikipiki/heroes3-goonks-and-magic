@@ -1172,3 +1172,5 @@ P09. Le pilote de 20 accepte deux conversions. Le test Sulfide préserve ses qua
 Le lot suivant P05 compose les PR 222 et 223 sur `6d6cee325`. Le précontrôle compare le grimoire, les deux vues de la guilde, la créature, le scénario et la taverne. Il vérifie les parcours natifs déclarés, les stories des onglets et la couverture complète. Recomposer avec la prochaine publication avant la qualification si `main` avance.
 
 Le premier précontrôle du suivi P05 52197372114 passe le grimoire et les achats natifs, mais le parcours de la guilde requiert `sharp` depuis son package navigateur. Le précontrôle adopte la même installation gelée que la qualification. La suite source127 exige une nouvelle preuve de la source du radar. Rejouer ces deux tâches pendant les autres validations.
+
+Le témoin radar 52197948163, artefact 18010752588, lie `src/ui/radar-runtime.mjs` `6482c4e12062e792acadd070a8e4a8fbf1cf42234804d9ab1d357dfd74034f6b` au parcours natif de l’embuscade. Le moteur, les drapeaux, la récompense de 500 pièces, le passage par trois cases et la séquence concordent avec la référence. L’empreinte historique est conservée.
