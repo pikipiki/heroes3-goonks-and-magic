@@ -1,0 +1,62 @@
+name: Verify the types-only migration pilot
+on:
+  push:
+    branches: ['pilot/p09-types-only-*']
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      tests: ${{ steps.list.outputs.tests }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/p09-pilot.json
+          sparse-checkout-cone-mode: false
+      - id: list
+        run: |
+          set -euo pipefail
+          jq -e 'length > 0 and length <= 8' .github/p09-pilot.json >/dev/null
+          jq -cr '"tests=" + (keys|tojson)' .github/p09-pilot.json >> "$GITHUB_OUTPUT"
+  verify:
+    name: Verify ${{ matrix.test }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        test: ${{ fromJSON(needs.plan.outputs.tests) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        timeout-minutes: 3
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /*
+            !/outputs/**/*.zip
+            !/outputs/**/*.gz
+            !/outputs/**/*.png
+            /outputs/goonk-art/portraits-hd-*-v1.png
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: |
+          npm install --global pnpm@12.3.4 --ignore-scripts
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+          pnpm run build:ui
+      - name: Check erased code, strict types, style debt and test discovery
+        env:
+          PILOT_CASE: ${{ matrix.test }}
+        run: node tests/quality/check-p09-pilot.mts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: proof-${{ matrix.test }}
+          path: ${{ runner.temp }}/p09-pilot
+          if-no-files-found: ignore
