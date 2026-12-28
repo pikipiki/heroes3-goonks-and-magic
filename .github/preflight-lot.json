@@ -10,11 +10,14 @@
       "generated/web/building-prerequisite-variant.mjs",
       "generated/web/building-construction-disabled.mjs",
       "generated/web/hero-hire-disabled.mjs",
+      "generated/web/skill-tree-subtitle.mjs",
+      "generated/web/battle-action-disabled.mjs",
       "generated/web/market-exchange-disabled.mjs",
       "generated/web/market-quantity-disabled.mjs",
       "generated/web/market-trade-selection.mjs",
       "generated/web/kingdom-ranking-player-options.mjs",
       "generated/web/kingdom-ranking-rank-label.mjs",
+      "generated/web/battle-result-stats-label.mjs",
       "generated/web/hero-hire-inspection-tab.mjs"
     ],
     "tests": [
@@ -25,11 +28,14 @@
       "tests/quality/building-prerequisite-variant.test.mts",
       "tests/quality/building-construction-disabled.test.mts",
       "tests/quality/hero-hire-disabled.test.mts",
+      "tests/quality/skill-tree-subtitle.test.mts",
+      "tests/quality/battle-action-disabled.test.mts",
       "tests/quality/market-exchange-disabled.test.mts",
       "tests/quality/market-quantity-disabled.test.mts",
       "tests/quality/market-trade-selection.test.mts",
       "tests/quality/kingdom-ranking-player-options.test.mts",
       "tests/quality/kingdom-ranking-rank-label.test.mts",
+      "tests/quality/battle-result-stats-label.test.mts",
       "tests/quality/hero-hire-inspection-tab.test.mts"
     ]
   },
@@ -37,6 +43,9 @@
     {
       "suite": "gameplay",
       "screens": [
+        "battle",
+        "battle-result",
+        "commander-tree",
         "creature",
         "creature-upgrades",
         "hall",
@@ -45,6 +54,12 @@
         "recruit-single",
         "tavern",
         "thieves-rankings"
+      ]
+    },
+    {
+      "suite": "battle-results",
+      "screens": [
+        "battle-result-defeat"
       ]
     }
   ],

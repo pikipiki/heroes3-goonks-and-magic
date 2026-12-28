@@ -1159,6 +1159,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/battle-action-disabled.mjs": {
+    "evidence": "src/browser/battle-action-disabled.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/battle-action-paint.mjs": {
     "evidence": "src/browser/battle-action-paint.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -1251,6 +1256,11 @@
   },
   "generated/web/battle-presses.mjs": {
     "evidence": "src/browser/battle-presses.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-result-stats-label.mjs": {
+    "evidence": "src/browser/battle-result-stats-label.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -2854,6 +2864,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/skill-tree-subtitle.mjs": {
+    "evidence": "src/browser/skill-tree-subtitle.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/spell-icons.mjs": {
     "evidence": "src/browser/spell-icons.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3661,6 +3676,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/battle-action-disabled.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-action-disabled.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/battle-action-paint.mts": {
     "control": "emitted",
     "evidence": "tests/quality/battle-director.dom.test.mjs",
@@ -3772,6 +3793,12 @@
   "src/browser/battle-presses.mts": {
     "control": "emitted",
     "evidence": "tests/quality/battle-presses.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-result-stats-label.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-result-stats-label.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5692,6 +5719,12 @@
   "src/browser/skill-tree-children.mts": {
     "control": "emitted",
     "evidence": "tests/quality/skill-tree-children.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/skill-tree-subtitle.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/skill-tree-subtitle.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -10667,6 +10700,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "tests/quality/battle-action-disabled.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/battle-capabilities.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -10733,6 +10771,11 @@
     "role": "active_test"
   },
   "tests/quality/battle-rendering.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/battle-result-stats-label.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -13626,6 +13669,11 @@
     "role": "active_test"
   },
   "tests/quality/skill-tree-children.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/skill-tree-subtitle.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"

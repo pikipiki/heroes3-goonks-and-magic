@@ -1,7 +1,9 @@
 [
   "generated/web/army-panel.mjs",
   "generated/web/army-slot.mjs",
+  "generated/web/battle-action-disabled.mjs",
   "generated/web/battle-initiative-chip.mjs",
+  "generated/web/battle-result-stats-label.mjs",
   "generated/web/blacksmith.mjs",
   "generated/web/building-construction-disabled.mjs",
   "generated/web/building-prerequisite-key.mjs",
@@ -46,6 +48,7 @@
   "generated/web/recruitment-roster-columns.mjs",
   "generated/web/resource-prices.mjs",
   "generated/web/skill-tree-children.mjs",
+  "generated/web/skill-tree-subtitle.mjs",
   "generated/web/spell-picker-filter.mjs",
   "generated/web/town-building-artwork.mjs",
   "generated/web/town-building-detail-content.mjs",
