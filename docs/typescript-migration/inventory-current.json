@@ -8151,7 +8151,7 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/components/material/SplitButton/SplitButton.mts": {
+  "src/components/material/SplitButton/SplitButton.tsx": {
     "control": "vitest",
     "evidence": "tests/quality/src-ui-controls.dom.test.mjs",
     "owner": "frontend",
@@ -10565,7 +10565,7 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/providers/material/native-button.mts": {
+  "src/providers/material/native-button.tsx": {
     "control": "vitest",
     "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
     "owner": "frontend",
@@ -10583,7 +10583,7 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/providers/material/native-disclosure.mts": {
+  "src/providers/material/native-disclosure.tsx": {
     "control": "vitest",
     "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
     "owner": "frontend",
@@ -10595,7 +10595,7 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/providers/material/native-fields.mts": {
+  "src/providers/material/native-fields.tsx": {
     "control": "vitest",
     "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
     "owner": "frontend",
@@ -10607,7 +10607,7 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/providers/material/native-navigation.mts": {
+  "src/providers/material/native-navigation.tsx": {
     "control": "vitest",
     "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
     "owner": "frontend",

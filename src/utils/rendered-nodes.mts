@@ -30,6 +30,7 @@ const BOOLEAN_ATTRIBUTES = new Set([
 
 export function uniqueKeys(children: readonly ReactNode[]): ReactNode[] {
   const seen = new Map<Key, number>()
+
   return children.map((child) => {
     if (!isValidElement(child) || !child.key) {
       return child
@@ -37,6 +38,7 @@ export function uniqueKeys(children: readonly ReactNode[]): ReactNode[] {
 
     const copies = seen.get(child.key) ?? 0
     seen.set(child.key, copies + 1)
+
     return copies
       ? cloneElement(child, { key: `${String(child.key)}#${copies}` })
       : child

@@ -26,6 +26,7 @@ function RankingEntryRow({
 }: RankingEntryRowProps): ReactElement {
   const translate = useGameMessage()
   const player = kingdomRankingPlayer(players, entry.playerId)
+
   return (
     <ListItem disableGutters sx={{ gap: 1, borderBottom: '1px solid #a5884b' }}>
       <Chip
@@ -53,7 +54,8 @@ export function KingdomRanking({
   height = 360,
 }: KingdomRankingProps): ReactElement {
   const translate = useGameMessage(),
-    metric = metrics.find((item) => item.id === selectedMetric) || metrics[0]
+    metric = metrics.find((entry) => entry.id === selectedMetric) || metrics[0]
+
   return (
     <Stack data-game-component="ranking" sx={{ gap: 1.5 }}>
       <Tabs
@@ -62,11 +64,11 @@ export function KingdomRanking({
         variant="scrollable"
         aria-label={translate('gameComponents.rankings')}
       >
-        {metrics.map((item) => (
+        {metrics.map((entry) => (
           <Tab
-            key={item.id}
-            label={item.name}
-            value={item.id}
+            key={entry.id}
+            label={entry.name}
+            value={entry.id}
             disabled={!onMetric}
           />
         ))}
@@ -93,14 +95,14 @@ export function KingdomRanking({
         onChange={onPlayer}
       />
       <List disablePadding>
-        {details.map((item) => (
-          <ListItem key={item.id} disableGutters>
+        {details.map((entry) => (
+          <ListItem key={entry.id} disableGutters>
             <ListItemText
-              primary={item.label}
+              primary={entry.label}
               secondary={
-                item.known === false
+                entry.known === false
                   ? translate('thievesGuild.unknown')
-                  : item.value
+                  : entry.value
               }
             />
           </ListItem>

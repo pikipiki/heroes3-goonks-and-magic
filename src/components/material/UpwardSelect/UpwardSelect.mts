@@ -53,6 +53,7 @@ function resolvePaperSlot(
     return (state: PaperSlotOwner) =>
       withDirectionConstraint(paper(state), opensDown, available)
   }
+
   return withDirectionConstraint(paper, opensDown, available)
 }
 
@@ -102,6 +103,7 @@ const UpwardSelect = forwardRef<HTMLElement, UpwardSelectProps>(
 
       measure()
       window.addEventListener('resize', measure)
+
       return () => window.removeEventListener('resize', measure)
     }, [open, measure])
 

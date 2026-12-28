@@ -3,7 +3,7 @@ export {
   detachMaterialPanel,
   isMaterialNodeAlive,
 } from '../../utils/detached-panels.mts'
-export { NativeButton } from './native-button.mjs'
+export { NativeButton } from './native-button.js'
 export {
   renderScreen,
   updateScreen,
@@ -12,7 +12,7 @@ export {
   createMaterialElement,
 } from './root-mount.mjs'
 export { renderMaterialNodes } from './native-nodes.mjs'
-export { syncMaterialFields, createMaterialField } from './native-fields.mjs'
+export { syncMaterialFields, createMaterialField } from './native-fields.js'
 export { createMaterialMenu, renderMaterialSelect } from './native-menus.mjs'
 export { createMaterialDialogBoundary } from './native-dialog.mjs'
 export {

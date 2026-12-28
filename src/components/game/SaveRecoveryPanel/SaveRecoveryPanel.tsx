@@ -64,6 +64,12 @@ function SaveCards({
   )
 }
 
+function hasImportFile(files: unknown): files is { readonly 0: File } {
+  const hasFirstFile = files && typeof files === 'object' && '0' in files
+
+  return Boolean(hasFirstFile && files[0] instanceof File)
+}
+
 export function SaveRecoveryPanel({
   saves,
   onResume,
@@ -75,6 +81,7 @@ export function SaveRecoveryPanel({
 }: SaveRecoveryPanelProps): ReactElement {
   const translate = useGameMessage(),
     [deleting, setDeleting] = useState<RecoverySave | null>(null)
+
   return (
     <Stack data-game-component="save" sx={{ gap: 1.5 }}>
       {error && <Alert severity="error">{error}</Alert>}
@@ -99,12 +106,7 @@ export function SaveRecoveryPanel({
             onChange={(event) => {
               const inputElement = event.target
               const files: unknown = Reflect.get(inputElement, 'files')
-              if (
-                files &&
-                typeof files === 'object' &&
-                '0' in files &&
-                files[0] instanceof File
-              ) {
+              if (hasImportFile(files)) {
                 onImport(files[0])
               }
 
@@ -118,7 +120,10 @@ export function SaveRecoveryPanel({
         title={translate('gameComponents.deleteThisSave')}
         onClose={() => setDeleting(null)}
         onConfirm={() => {
-          if (deleting) onDelete?.(deleting.id)
+          if (deleting) {
+            onDelete?.(deleting.id)
+          }
+
           setDeleting(null)
         }}
         cancelLabel={translate('exchange.cancelFinish')}

@@ -12,6 +12,7 @@ export function PlayerSetup({
   readOnly = false,
 }: PlayerSetupProps): ReactElement {
   const translate = useGameMessage()
+
   return (
     <Stack data-game-component="players" sx={{ gap: 2 }}>
       {players.map((player) => (

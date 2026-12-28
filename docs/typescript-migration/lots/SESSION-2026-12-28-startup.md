@@ -28,3 +28,8 @@ Validation ciblée finale avant qualification. Les 3 tests Node du chargeur
 et les 32 tests Vitest passent. Chargeur, catalogue, émission et contrôleur
 d’émission sont à 100 % aux quatre mesures. Le test du fragment embarqué
 confirme que ses réglages et ses erreurs sont disponibles sans import.
+
+La branche de composition `migration/p07-complet-261228` assemble la
+[PR 249](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/249)
+avec le candidat mobile `ae9beec1`, qui contient le dernier précontrôle
+UI. Le précontrôle du démarrage attend la publication du lot mobile.

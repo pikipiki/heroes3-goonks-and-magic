@@ -1,4 +1,4 @@
-export const kitColors = {
+export const KIT_COLORS = {
   ink: '#fff0c2',
   muted: '#d5c49c',
   gold: '#e3bd69',

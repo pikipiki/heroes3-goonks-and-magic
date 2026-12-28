@@ -75,6 +75,7 @@ export function SplitButton({
   const groupRef = useRef<HTMLDivElement | null>(null)
   const menuPress = useMenuPressAfterOpeningTouch()
   const classes = joinClasses('ui-split-button', className)
+
   function chooseOption(option: SplitButtonOption): void {
     setOpen(false)
     onSelect?.(option.value, option)

@@ -28,6 +28,14 @@ const qualifiedWithForms = Object.freeze({
   'pnpm-lock.yaml':
     'd7af6dc80808619ca2d0c241d2c58d6222f4a7215e52a74a0b5a29c9002ff212',
 })
+const qualifiedWithReactDomTypes = Object.freeze({
+  ...qualifiedWithForms,
+  'package.json':
+    'f8505cfc3e24c4ba67beaa7f977686d0cdbdfeeb7a025ac0211d37cc573037c5',
+  'pnpm-lock.yaml':
+    '588eafccdc180cc062a2e7d999f240b90657e90b808e7f760e4a1f4396f23a82',
+})
+const REACT_DOM_TYPES = '@types/react-dom'
 const qualifiedTest = Buffer.from(
   '"test": "pnpm run build:ui && node --test tests/*.test.mjs"',
 )
@@ -71,8 +79,15 @@ function assertQualifiedRoot(root) {
     'mixed active package managers',
   )
   const manifest = qualifiedManifest(root)
-  const usesForms = sha256(manifest) === qualifiedWithForms['package.json']
-  const expectedFiles = usesForms ? qualifiedWithForms : qualified
+  const manifestHash = sha256(manifest)
+  const hasReactDomTypes =
+    manifestHash === qualifiedWithReactDomTypes['package.json']
+  const usesForms =
+    hasReactDomTypes || manifestHash === qualifiedWithForms['package.json']
+  const formsFiles = usesForms ? qualifiedWithForms : qualified
+  const expectedFiles = hasReactDomTypes
+    ? qualifiedWithReactDomTypes
+    : formsFiles
 
   for (const [file, hash] of Object.entries(expectedFiles)) {
     const bytes =
@@ -104,6 +119,12 @@ function assertQualifiedRoot(root) {
     assert(!Object.hasOwn(legacy.devDependencies, standardSchemaTypes))
     assert.equal(current.devDependencies[standardSchemaTypes], '1.1.0')
     delete current.devDependencies[standardSchemaTypes]
+  }
+
+  if (hasReactDomTypes) {
+    assert(!Object.hasOwn(legacy.devDependencies, REACT_DOM_TYPES))
+    assert.equal(current.devDependencies[REACT_DOM_TYPES], '19.3.0')
+    delete current.devDependencies[REACT_DOM_TYPES]
   }
 
   for (const [script, command] of Object.entries(current.scripts)) {

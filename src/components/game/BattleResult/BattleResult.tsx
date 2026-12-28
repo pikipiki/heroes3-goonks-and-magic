@@ -13,7 +13,7 @@ import type { ReactElement } from 'react'
 import type { BattleResultProps } from './BattleResult.types'
 
 export function BattleResult({
-  won,
+  won: victory,
   description,
   experience,
   sides,
@@ -21,15 +21,20 @@ export function BattleResult({
   onConfirm,
 }: BattleResultProps): ReactElement {
   const translate = useGameMessage()
+
   return (
     <Stack data-game-component="result" sx={{ gap: 2 }}>
       <Heading>
-        {won
+        {victory
           ? translate('battleResult.victory')
           : translate('battleResult.defeat')}
       </Heading>
       <Typography>{description}</Typography>
-      {experience != null && <Typography>{experience} XP</Typography>}
+      {experience != null && (
+        <Typography>
+          {experience} {translate('gameComponents.xp')}
+        </Typography>
+      )}
       {battleResultHasScore(score) && (
         <Typography>
           {translate('gameComponents.score')} : {score}

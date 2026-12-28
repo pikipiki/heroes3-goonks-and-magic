@@ -59,6 +59,8 @@ it.each([
   ["const text = () => '<b>waiting</b>'"],
   ["const text = () => translate('Fermer')"],
   ["const text = () => translator()('Fermer')"],
+  ["const styles = () => ({ fontFamily: 'Choisis une troupe' })"],
+  ["const mark = () => { props['data-ui-tooltip'] = 'Choisis une troupe' }"],
 ])('asks for a message instead of the words in %s', (code) => {
   expect(rulesOf(code)).toContain('goonk/writtenWords')
 })
@@ -71,6 +73,8 @@ it.each([
   ["import { scene } from './Scene of the day.mjs'"],
   ["type Side = 'Left' | 'Right'"],
   ["const ranks = (): object => ({ 'Spell effect': 8 })"],
+  ["const font = (): object => ({ fontFamily: 'Georgia,serif' })"],
+  ["const mark = (): void => { props['data-mui-component'] = 'IconButton' }"],
 ])('accepts the technical text in %s', (code) => {
   expect(rulesOf(code)).toEqual([])
 })

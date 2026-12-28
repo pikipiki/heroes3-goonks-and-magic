@@ -11,6 +11,7 @@ export function InventoryGrid({
   label,
 }: InventoryGridProps): ReactElement {
   const translate = useGameMessage()
+
   return (
     <Box
       role="group"

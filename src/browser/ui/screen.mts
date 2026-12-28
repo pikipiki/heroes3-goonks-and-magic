@@ -129,10 +129,10 @@ function prepareDock(root: HTMLElement, contract: ScreenContract): void {
 }
 
 function applyChrome(root: HTMLElement): void {
-  const app = root.closest<HTMLElement>('#mobile-app')
-  if (app) {
-    usePurchaseContext(app)
-    useRailChrome(app)
+  const mobileApp = root.closest<HTMLElement>('#mobile-app')
+  if (mobileApp) {
+    usePurchaseContext(mobileApp)
+    useRailChrome(mobileApp)
   }
 }
 
@@ -301,10 +301,10 @@ export function installScreenComponents(
     delete SESSION_OWNER[SESSION_KEY]
   }
 
-  const api = { refresh, dispose }
-  SESSION_OWNER[SESSION_KEY] = api
+  const screenApi = { refresh, dispose }
+  SESSION_OWNER[SESSION_KEY] = screenApi
 
-  return api
+  return screenApi
 }
 
 export function useScreenComponents(

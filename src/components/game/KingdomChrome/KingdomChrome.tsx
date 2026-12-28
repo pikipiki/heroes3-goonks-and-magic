@@ -14,6 +14,7 @@ export function KingdomChrome({
   modalOpen = false,
 }: KingdomChromeProps): ReactElement {
   const translate = useGameMessage()
+
   return (
     <Stack
       component="header"

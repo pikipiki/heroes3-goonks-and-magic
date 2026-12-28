@@ -21,12 +21,17 @@ export function ArmyGrid({
 }: ArmyGridProps): ReactElement {
   const translate = useGameMessage(),
     [confirm, setConfirm] = useState(false)
+
+  const upgradeUnavailable =
+    !onUpgrade || upgradeDisabled || !slots.some((slot) => slot != null)
+
   return (
     <Stack data-game-component="army" sx={{ gap: 1 }}>
       {title && <Heading>{title}</Heading>}
       <Box className="gx-army-grid">
         {Array.from({ length: 7 }, (_slot, index) => {
           const slot = slots[index]
+
           return (
             <Stack key={index} sx={[{ minWidth: 0 }, { gap: 0.5 }]}>
               <HeroesButton
@@ -55,7 +60,7 @@ export function ArmyGrid({
           <Action
             className="gx-army-cell"
             onClick={() => setConfirm(true)}
-            disabled={!onUpgrade || upgradeDisabled || !slots.some(Boolean)}
+            disabled={upgradeUnavailable}
           >
             {translate('heroArmy.upgradeAll')}
           </Action>

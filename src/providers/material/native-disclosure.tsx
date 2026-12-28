@@ -1,10 +1,12 @@
 import { useId, useState, useRef, useCallback } from 'react'
 import { flushSync } from 'react-dom'
-import Accordion from '@mui/material/Accordion'
-import AccordionSummary from '@mui/material/AccordionSummary'
-import AccordionDetails from '@mui/material/AccordionDetails'
-import SvgIcon from '@mui/material/SvgIcon'
-import Box from '@mui/material/Box'
+import {
+  Accordion,
+  AccordionSummary,
+  AccordionDetails,
+  SvgIcon,
+  Box as MuiBox,
+} from '../../components/material/components.mjs'
 import { propsFor } from '../../utils/rendered-nodes.mts'
 import { nativeElement, requireNativeElement } from './native-element.mjs'
 import { elements } from './native-nodes.mjs'
@@ -20,32 +22,47 @@ export function NativeAccordion({
   const [expanded, setExpanded] = useState(Boolean(props.open)),
     accordionId = useId(),
     native = useRef<(HTMLElement & { open?: boolean }) | null>(null)
-  const update = (value: unknown): void => {
+
+  function update(value: unknown): void {
     const next = Boolean(value)
-    if (native.current?.open === next) return
+    if (native.current?.open === next) {
+      return
+    }
+
     flushSync(() => setExpanded(next))
     native.current?.dispatchEvent(new Event('toggle'))
   }
-  const ref = useCallback((node: HTMLElement | null) => {
+
+  const elementRef = useCallback((node: HTMLElement | null) => {
     native.current = node
-    if (node)
+    if (node) {
+      function readExpanded(): boolean {
+        return node?.dataset.expanded === 'true'
+      }
+
       Object.defineProperty(node, 'open', {
         configurable: true,
-        get: () => node.dataset.expanded === 'true',
+        get: readExpanded,
         set: update,
       })
+    }
   }, [])
   const summaryNode = requireNativeElement(summary)
   const { open, ...attrs } = props
+
+  function changeExpanded(_event: SyntheticEvent, value: boolean): void {
+    update(value)
+  }
+
   return nativeElement(
     Accordion,
     {
       ...attrs,
-      ref,
+      ref: elementRef,
       expanded,
-      'data-ui-accordion': '',
+      'data-ui-accordion': true,
       'data-expanded': String(expanded),
-      onChange: (_event: SyntheticEvent, value: boolean) => update(value),
+      onChange: changeExpanded,
     },
     nativeElement(
       AccordionSummary,
@@ -53,7 +70,7 @@ export function NativeAccordion({
         ...propsFor(summaryNode),
         id: summaryNode.id || accordionId + '-summary',
         'aria-controls': accordionId + '-content',
-        'data-ui-accordion-summary': '',
+        'data-ui-accordion-summary': true,
         'data-mui-component': 'AccordionSummary',
         expandIcon: nativeElement(
           SvgIcon,
@@ -64,14 +81,14 @@ export function NativeAccordion({
         ),
       },
       nativeElement(
-        Box,
-        { component: 'span', 'data-ui-accordion-label': '' },
+        MuiBox,
+        { component: 'span', 'data-ui-accordion-label': true },
         ...elements(summaryNode.childNodes),
       ),
     ),
     nativeElement(
       AccordionDetails,
-      { 'data-ui-accordion-content': '' },
+      { 'data-ui-accordion-content': true },
       ...elements(content),
     ),
   )

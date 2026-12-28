@@ -20,13 +20,13 @@ function measureViewport(
   const controlRows = Math.ceil(
     (controlsBottom - viewportTop) / CONTROLS_HEIGHT_INCREMENT,
   )
-  const top = controlRows * CONTROLS_HEIGHT_INCREMENT
+  const topHeight = controlRows * CONTROLS_HEIGHT_INCREMENT
   const width = root.clientWidth
   const height = root.clientHeight
   const sceneWidth = scene.clientWidth
   const sceneHeight = scene.clientHeight
 
-  return { width, height, sceneWidth, sceneHeight, top }
+  return { width, height, sceneWidth, sceneHeight, top: topHeight }
 }
 
 function isTyping(): boolean {

@@ -13,6 +13,7 @@ export function EvolutionPicker({
   label,
 }: EvolutionPickerProps): ReactElement {
   const translate = useGameMessage()
+
   return (
     <Box
       role="group"

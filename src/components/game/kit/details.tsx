@@ -13,9 +13,10 @@ import { TableCell } from '../../../components/material/components.mjs'
 import { Accordion } from '../../../components/material/components.mjs'
 import { AccordionSummary } from '../../../components/material/components.mjs'
 import { AccordionDetails } from '../../../components/material/components.mjs'
+import { HeroesButton } from './controls.js'
+
 import type { ReactElement } from 'react'
 import type { ReactNode } from 'react'
-import { HeroesButton } from './controls.js'
 import type {
   ConfirmDialogProps,
   HeroesDataTableProps,
@@ -74,15 +75,15 @@ export function HeroesDataTable({
           </TableRow>
         </TableHead>
         <TableBody>
-          {rows.map((row) => (
-            <TableRow key={rowIdentity(row[rowKey])}>
+          {rows.map((quoteRow) => (
+            <TableRow key={rowIdentity(quoteRow[rowKey])}>
               {columns.map((column, index) => (
                 <TableCell
                   key={column.key}
                   component={index === 0 ? 'th' : 'td'}
                   scope={index === 0 ? 'row' : void 0}
                 >
-                  {row[column.key]}
+                  {quoteRow[column.key]}
                 </TableCell>
               ))}
             </TableRow>
@@ -100,6 +101,7 @@ export function HeroesAccordion({
   ...props
 }: HeroesAccordionProps): ReactElement {
   const accordionId = React.useId()
+
   return (
     <Accordion {...props}>
       <AccordionSummary

@@ -12,7 +12,7 @@ export const coveredModules = [
   'src/utils/game-component-registry.mts',
   'src/utils/radar-runtime.mts',
   'src/utils/rendered-nodes.mts',
-  'src/components/material/SplitButton/SplitButton.mts',
+  'src/components/material/SplitButton/SplitButton.tsx',
   'src/providers/material/themed.mts',
   'src/components/material/UpwardSelect/UpwardSelect.mts',
   'src/components/material/VerticalTabs/VerticalTabs.tsx',

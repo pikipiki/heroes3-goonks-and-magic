@@ -1,3 +1,5 @@
+import { readMessage } from './mui-runtime.mjs'
+import { getLanguage } from '../locale-state.mjs'
 import { bindPress } from '../mobile-press.mjs'
 import { required } from '../required-value.mjs'
 import { createMaterialElement } from './mui-runtime.mjs'
@@ -126,7 +128,7 @@ function decorateClose(close: ScreenAction, source: ScreenAction | null): void {
   }
 
   decorateButton(close, { icon: true })
-  close.setAttribute('aria-label', uiText('Close', 'Fermer'))
+  close.setAttribute('aria-label', readMessage('common.close', getLanguage()))
   const isReplacement =
     close.dataset.uiHeaderClose === 'true' && source !== close
   const hasSeparateSource = isReplacement && source !== null

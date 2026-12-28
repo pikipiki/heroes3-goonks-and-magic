@@ -13,6 +13,7 @@ export function HeroIdentityCard({
   hero,
 }: HeroIdentityCardProps): ReactElement {
   const translate = useGameMessage()
+
   return (
     <Stack data-game-component="hero" sx={{ gap: 1.5 }}>
       <Stack direction="row" sx={{ gap: 1.5, alignItems: 'center' }}>
@@ -41,7 +42,9 @@ export function HeroIdentityCard({
           </Typography>
         )}
         {hero.experience != null && (
-          <Typography variant="body2">{hero.experience} XP</Typography>
+          <Typography variant="body2">
+            {hero.experience} {translate('gameComponents.xp')}
+          </Typography>
         )}
       </Stack>
       {hero.experienceProgress != null && (

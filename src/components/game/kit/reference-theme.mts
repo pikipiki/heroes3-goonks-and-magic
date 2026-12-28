@@ -1,4 +1,4 @@
-import { kitColors } from './reference-palette.mts'
+import { KIT_COLORS } from './reference-palette.mts'
 import { DIALOG_OVERRIDES } from './reference-theme-surfaces.mts'
 import { createTheme } from '@mui/material/styles'
 import { heroesTheme } from '../../../components/material/components.mjs'
@@ -26,7 +26,7 @@ export const heroesReferenceTheme = createTheme({
           minWidth: 48,
           padding: '10px 16px',
           borderRadius: 0,
-          color: kitColors.ink,
+          color: KIT_COLORS.ink,
           textTransform: 'none',
           fontSize: 14,
           lineHeight: '20px',
@@ -61,7 +61,7 @@ export const heroesReferenceTheme = createTheme({
         root: {
           width: 48,
           height: 48,
-          color: kitColors.ink,
+          color: KIT_COLORS.ink,
           borderRadius: 0,
           '&.MuiIconButton-root': buttonFinish,
           '&:focus-visible': {
@@ -76,7 +76,7 @@ export const heroesReferenceTheme = createTheme({
         root: {
           minHeight: 56,
           borderRadius: 0,
-          color: kitColors.ink,
+          color: KIT_COLORS.ink,
           background: '#191109',
           boxShadow: 'inset 0 2px 5px #000a, 0 1px 0 #f7d58a33',
           fontSize: 16,
@@ -99,7 +99,7 @@ export const heroesReferenceTheme = createTheme({
     MuiInputLabel: {
       styleOverrides: {
         root: {
-          color: kitColors.muted,
+          color: KIT_COLORS.muted,
         },
       },
     },
@@ -186,7 +186,7 @@ export const heroesReferenceTheme = createTheme({
       styleOverrides: {
         root: {
           minHeight: 56,
-          color: kitColors.ink,
+          color: KIT_COLORS.ink,
           '&:hover': {
             backgroundColor: '#edca841a',
           },
@@ -205,7 +205,7 @@ export const heroesReferenceTheme = createTheme({
       styleOverrides: {
         root: {
           padding: '8px 16px 16px',
-          color: kitColors.muted,
+          color: KIT_COLORS.muted,
         },
       },
     },
@@ -213,7 +213,7 @@ export const heroesReferenceTheme = createTheme({
       styleOverrides: {
         root: {
           minHeight: 48,
-          color: kitColors.ink,
+          color: KIT_COLORS.ink,
           textTransform: 'none',
           fontSize: 14,
           '&:hover': {
@@ -233,7 +233,7 @@ export const heroesReferenceTheme = createTheme({
           borderBottom: '1px solid #a5884b',
           fontSize: 14,
           padding: '12px 8px',
-          color: kitColors.ink,
+          color: KIT_COLORS.ink,
         },
         head: {
           background: '#382514',

@@ -104,7 +104,7 @@ const otherProofs = (entries, trackedSet) =>
     .map(([path, entry]) => ({ path, control: entry.control }))
 
 function unservedSources(entries, selectedSet, generatedWeb, readModule) {
-  return [...entries]
+  const unserved = [...entries]
     .filter(([path, { control }]) => {
       const usesFacade = control === 'facade' && isBrowserSource(path)
       if (control !== 'emitted' && !usesFacade) return false
@@ -120,6 +120,8 @@ function unservedSources(entries, selectedSet, generatedWeb, readModule) {
       )
     })
     .map(([path]) => path)
+
+  return unserved
 }
 
 function checkMeasurements(report, root, paths) {

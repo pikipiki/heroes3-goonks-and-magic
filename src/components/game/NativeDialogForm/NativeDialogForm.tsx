@@ -12,6 +12,8 @@ import {
 } from '../../../components/material/components.mjs'
 import { HeroesButton, ActionDock } from '../heroes-kit.mts'
 import { useGameMessage, Action } from '../shared.js'
+import { fieldValid } from './validateDialogField'
+
 import type { ReactElement } from 'react'
 import type {
   ChoiceFieldProps,
@@ -19,14 +21,13 @@ import type {
   NativeDialogFormProps,
   TextEntryProps,
 } from './NativeDialogForm.types'
-import { fieldValid } from './validateDialogField'
 import type { DialogFieldValue, ServiceKey } from '../services.types'
 
 function CheckboxField({
   field,
   value,
   disabled,
-  set,
+  set: setField,
 }: CheckboxFieldProps): ReactElement {
   return (
     <FormControlLabel
@@ -35,7 +36,7 @@ function CheckboxField({
         <Checkbox
           checked={Boolean(value)}
           disabled={disabled}
-          onChange={(event) => set(field.id, event.target.checked)}
+          onChange={(event) => setField(field.id, event.target.checked)}
         />
       }
     />
@@ -58,7 +59,7 @@ function MultiChoiceField({
   field,
   value,
   disabled,
-  set,
+  set: setField,
 }: ChoiceFieldProps): ReactElement {
   return (
     <Stack>
@@ -72,7 +73,7 @@ function MultiChoiceField({
               checked={readSelectedValues(value).includes(option.value)}
               onChange={(event) => {
                 const selectedValues = readSelectedValues(value)
-                set(
+                setField(
                   field.id,
                   event.target.checked
                     ? [...selectedValues, option.value]
@@ -93,7 +94,7 @@ function ChoiceField({
   field,
   value,
   disabled,
-  set,
+  set: setField,
 }: ChoiceFieldProps): ReactElement {
   return (
     <FormControl
@@ -110,7 +111,7 @@ function ChoiceField({
             field.options
               .filter((option) => String(option.value) === event.target.value)
               .slice(0, 1)
-              .forEach((option) => set(field.id, option.value))
+              .forEach((option) => setField(field.id, option.value))
           }}
         >
           {field.options.map((option) => (
@@ -128,7 +129,7 @@ function ChoiceField({
           field={field}
           value={value}
           disabled={disabled}
-          set={set}
+          set={setField}
         />
       )}
     </FormControl>
@@ -139,10 +140,19 @@ function TextEntry({
   field,
   value,
   disabled,
-  set,
+  set: setField,
   formId,
 }: TextEntryProps): ReactElement {
   const inputId = formId + '-' + field.id
+
+  function updateEntry(
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ): void {
+    const fieldValue = event.target.value
+    const parseAsNumber = field.type === 'number' && fieldValue !== ''
+    setField(field.id, parseAsNumber ? Number(fieldValue) : fieldValue)
+  }
+
   return (
     <FormControl
       fullWidth
@@ -158,14 +168,7 @@ function TextEntry({
         select={field.type === 'select'}
         type={field.type === 'number' ? 'number' : 'text'}
         value={value ?? ''}
-        onChange={(event) =>
-          set(
-            field.id,
-            field.type === 'number' && event.target.value !== ''
-              ? Number(event.target.value)
-              : event.target.value,
-          )
-        }
+        onChange={updateEntry}
         disabled={disabled}
         required={field.required}
         error={value != null && !fieldValid(field, value)}
@@ -195,6 +198,49 @@ function TextEntry({
   )
 }
 
+function renderDialogField({
+  field,
+  value,
+  disabled,
+  set: setField,
+  formId,
+}: TextEntryProps): ReactElement {
+  if (field.type === 'checkbox') {
+    return (
+      <CheckboxField
+        key={field.id}
+        field={field}
+        value={value}
+        disabled={disabled}
+        set={setField}
+      />
+    )
+  }
+
+  if (field.type === 'radio' || field.type === 'multiple') {
+    return (
+      <ChoiceField
+        key={field.id}
+        field={field}
+        value={value}
+        disabled={disabled}
+        set={setField}
+      />
+    )
+  }
+
+  return (
+    <TextEntry
+      key={field.id}
+      field={field}
+      value={value}
+      disabled={disabled}
+      set={setField}
+      formId={formId}
+    />
+  )
+}
+
 export function NativeDialogForm({
   fields,
   values,
@@ -209,55 +255,36 @@ export function NativeDialogForm({
     valid = fields.every(
       (field) => field.disabled || fieldValid(field, values[field.id]),
     ),
-    set = (fieldId: string, value: DialogFieldValue): void =>
-      onChange?.({ ...values, [fieldId]: value })
+    setField: (fieldId: string, value: DialogFieldValue) => void = (
+      fieldId: string,
+      value: DialogFieldValue,
+    ): void => onChange?.({ ...values, [fieldId]: value })
+
+  const submitDisabled = busy || !valid || !onSubmit
+
   return (
     <Stack
       component="form"
       data-game-component="dynamic"
       onSubmit={(event) => {
         event.preventDefault()
-        if (valid && !busy) onSubmit?.(values)
+        if (valid && !busy) {
+          onSubmit?.(values)
+        }
       }}
       sx={{ gap: 2 }}
     >
       {fields.map((field) => {
         const value = values[field.id]
         const disabled = busy || field.disabled || !onChange
-        if (field.type === 'checkbox') {
-          return (
-            <CheckboxField
-              key={field.id}
-              field={field}
-              value={value}
-              disabled={disabled}
-              set={set}
-            />
-          )
-        }
 
-        if (field.type === 'radio' || field.type === 'multiple') {
-          return (
-            <ChoiceField
-              key={field.id}
-              field={field}
-              value={value}
-              disabled={disabled}
-              set={set}
-            />
-          )
-        }
-
-        return (
-          <TextEntry
-            key={field.id}
-            field={field}
-            value={value}
-            disabled={disabled}
-            set={set}
-            formId={formId}
-          />
-        )
+        return renderDialogField({
+          field,
+          value,
+          disabled,
+          set: setField,
+          formId,
+        })
       })}
       <ActionDock>
         {onCancel && (
@@ -265,11 +292,7 @@ export function NativeDialogForm({
             {translate('exchange.cancelFinish')}
           </Action>
         )}
-        <HeroesButton
-          type="submit"
-          tone="primary"
-          disabled={busy || !valid || !onSubmit}
-        >
+        <HeroesButton type="submit" tone="primary" disabled={submitDisabled}>
           {submitLabel || translate('hillFort.confirm')}
         </HeroesButton>
       </ActionDock>

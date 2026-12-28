@@ -1,3 +1,7 @@
+import type { MaterialMenu } from '../../browser/ui/mui-runtime.mjs'
+import type Button from '@mui/material/Button'
+import type IconButton from '@mui/material/IconButton'
+import type { ForwardRefExoticComponent, RefAttributes } from 'react'
 import type { NativeNodeSnapshot } from '../../utils/rendered-nodes.types.mjs'
 import type { ButtonProps } from '@mui/material/Button'
 import type { IconButtonProps } from '@mui/material/IconButton'
@@ -7,9 +11,7 @@ import type { ReactNodeProps } from '../../utils/rendered-nodes.types.mjs'
 import type { MaterialDialogOptions } from '../../browser/ui/mui-runtime.mjs'
 
 export type NativeDomElement = HTMLElement | SVGElement
-export type NativeClickComponent =
-  | typeof import('@mui/material/Button').default
-  | typeof import('@mui/material/IconButton').default
+export type NativeClickComponent = typeof Button | typeof IconButton
 export type NativeInputValue =
   string | number | boolean | Record<string, string>
 export type FieldAttributes = Partial<Record<string, NativeInputValue>>
@@ -134,11 +136,11 @@ export interface DialogOwner {
 }
 
 export interface DialogSlots {
-  readonly paper: import('react').ForwardRefExoticComponent<
-    NativePaperProps & import('react').RefAttributes<HTMLElement>
+  readonly paper: ForwardRefExoticComponent<
+    NativePaperProps & RefAttributes<HTMLElement>
   >
-  readonly container: import('react').ForwardRefExoticComponent<
-    NativeContainerProps & import('react').RefAttributes<HTMLElement>
+  readonly container: ForwardRefExoticComponent<
+    NativeContainerProps & RefAttributes<HTMLElement>
   >
 }
 
@@ -152,3 +154,12 @@ export type NativeListener = readonly [
   EventListenerOrEventListenerObject | null,
   AddEventListenerOptions | boolean | undefined,
 ]
+
+export type RuntimeMaterialMenu = Omit<MaterialMenu, 'list'> & {
+  readonly list: HTMLElement | null
+}
+
+export interface NativeRangeValue extends RangeSteps {
+  readonly value: number
+  readonly disabled: boolean
+}

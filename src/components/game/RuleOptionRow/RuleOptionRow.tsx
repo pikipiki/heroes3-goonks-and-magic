@@ -20,6 +20,7 @@ export function RuleOptionRow({
   reason,
 }: RuleOptionRowProps): ReactElement {
   const translate = useGameMessage()
+
   return (
     <Stack data-game-component="rules" sx={{ gap: 0.5 }}>
       {options ? (

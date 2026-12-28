@@ -527,7 +527,6 @@
   "src/scripts/audit/creature-preview-focus.mts func-style": 3,
   "src/scripts/audit/creature-preview-focus.mts no-restricted-syntax": 2,
   "src/scripts/base-game.mts func-style": 7,
-  "src/scripts/check-ui-components.mts func-style": 1,
   "src/scripts/cpp-comment-ratchet.mts func-style": 2,
   "src/scripts/cpp-comment-ratchet.mts no-restricted-syntax": 1,
   "src/scripts/cpp-comment-scan.mts id-length": 2,

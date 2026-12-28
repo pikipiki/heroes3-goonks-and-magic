@@ -183,3 +183,65 @@ et identique au script de `7435389d`, testé sur le déploiement du lot 1.
 La fusion du candidat conserve le relais du runtime après résolution du
 conflit de documentation. Prochaine action, lancer le précontrôle exact.
 Les cinq fichiers restants concernent les lots mobile et démarrage.
+
+
+## Précontrôle du candidat
+
+- Le candidat exact est `238b7aed`. Le précontrôle `52381648574` a
+  validé Storybook, le cycle de vie, le moteur et les comparaisons ciblées
+  de jeu et d’interface. Les suites et un groupe de couverture échouent.
+- Les suites signalent notamment les anciennes empreintes de dépendances
+  et de modules browser, et le montage isolé du hook ne charge pas Babel.
+  Les huit tests des dépendances et du hook passent après correction.
+- Le test de registre et l’audit des langues recherchaient `src/ui`. Ils
+  suivent les sources déplacées. Rejeu du paquet de jeu et revue des
+  liaisons historiques en cours avant de relancer le précontrôle.
+- Prochaine action, terminer les témoins historiques et la couverture,
+  puis qualifier le candidat corrigé. Il reste 5 fichiers sur 35 dans
+  le candidat et 28 sur `main`.
+
+Le site local a passé la vérification du paquet. Le témoin source127
+sur ce paquet (`238b7aed`, moteur `904f99ba`) a retrouvé l’avertissement,
+les 500 pièces d’or, les trois visites de délai et la séquence attendue.
+Le rapport et le journal Chromium ont été mesurés. Les rapports historiques
+restent liés à leurs cas et les sources déplacées à leurs fichiers exacts.
+Les 12 assertions de liaison ERA et les 13 tests de registre et d’audit
+passent. Les trois sondes WoG supplémentaires restent des contrôles ciblés.
+
+## Deuxième précontrôle
+
+`c11b7747` passe 981 tests unitaires actifs (55 ignorés par la suite). GitHub
+`52383500022` a passé les contrôles visuels, gameplay, moteur, cycle de vie
+et Storybook. La passe de règles d’écriture a relevé des écarts dans les
+nouveaux fichiers. La branche locale en corrige la mise en forme, les noms
+et les callbacks. Les textes concernés conservent leurs valeurs dans les
+dictionnaires. Les composants React natifs concernés portent l’extension
+`.tsx`. Aucun changement n’est publié. Prochaine action, terminer le lint
+complet et rejouer les témoins, puis précontrôler le nouveau commit.
+
+Les types de tous les projets, le lint complet, le rapprochement du registre,
+les contrôles DOM, 168 tests ciblés et les 20 tests Node de liaison et de hook
+passent. Le témoin Chromium source127 confirme le même résultat après les
+corrections de style. Le paquet de jeu a passé la vérification d’intégrité.
+Les sondes WoG supplémentaires ont révélé des sélecteurs hérités dans leur
+lanceur, séparément du témoin source127 et des parcours de précontrôle verts.
+Le nouveau commit part au précontrôle exact, puis à l’unique qualification
+complète du lot. Les cinq fichiers restants concernent mobile et démarrage.
+
+Le précontrôle `52387632916` sur `0fd15328` valide les suites, le rendu
+ciblé, le gameplay, le cycle de vie et le moteur. Chromium a interrompu
+l’import Storybook lors d’un rechargement du cache Vite. WebKit a passé
+les deux stories. Le rapprochement de couverture n’a refusé que
+`SaveRecoveryPanel`. Le contrôle du premier fichier importé garde ses
+conditions dans une garde de type. Les trois tests des services passent
+et le panneau retrouve 100 % aux quatre mesures. Le prochain précontrôle
+porte ce seul changement de code avant la qualification du lot.
+
+`7ad4fade` a passé toutes les suites, la mesure complète de couverture et
+son rapprochement. Storybook a d’abord été interrompu pendant le
+téléchargement de paquets Ubuntu, puis Chromium a reproduit la course de
+rechargement de Vite en préparation. La configuration précharge désormais
+les imports MUI de la façade. Les deux stories passent à cache neuf dans
+Chromium et WebKit. Les cinq tests ciblés passent et la configuration
+Storybook est couverte à 100 % aux quatre mesures. Précontrôler ce nouveau
+commit, puis lancer la qualification complète sur ce code exact.

@@ -19,32 +19,44 @@ export function SkillTree({
   label,
 }: SkillTreeProps): ReactElement {
   const translate = useGameMessage(),
-    ids = new Set(nodes.map((node) => node.id))
-  const branch = (parent: string | null, ancestors: Set<string>) =>
-    skillTreeChildren(nodes, parent, ids, ancestors).map((node) => (
-      <ListItem key={node.id} disableGutters sx={{ display: 'block' }}>
-        <ChoiceTile
-          name={node.name}
-          subtitle={skillTreeSubtitle(node.reason, node.description)}
-          selected={node.id === selected}
-          disabled={!onSelect || node.disabled}
-          onClick={() => onSelect?.(node.id)}
-        >
-          <Picture src={node.image} />
-          <Chip label={node.level} size="small" />
-        </ChoiceTile>
-        {node.prerequisites && node.prerequisites.length > 0 && (
-          <Typography variant="caption">
-            {translate('gameComponents.prerequisites')} :{' '}
-            {node.prerequisites.join(', ')}
-          </Typography>
-        )}
-        <List disablePadding sx={{ pl: 2, borderLeft: '1px solid #a5884b' }}>
-          {branch(node.id, new Set([...ancestors, node.id]))}
-        </List>
-      </ListItem>
-    ))
+    nodeIds = new Set(nodes.map((node) => node.id))
+
+  function branch(
+    parent: string | null,
+    ancestors: Set<string>,
+  ): ReactElement[] {
+    return skillTreeChildren(nodes, parent, nodeIds, ancestors).map((node) => {
+      const visitedNodes = [...ancestors, node.id]
+      const currentBranch = new Set(visitedNodes)
+
+      return (
+        <ListItem key={node.id} disableGutters sx={{ display: 'block' }}>
+          <ChoiceTile
+            name={node.name}
+            subtitle={skillTreeSubtitle(node.reason, node.description)}
+            selected={node.id === selected}
+            disabled={!onSelect || node.disabled}
+            onClick={() => onSelect?.(node.id)}
+          >
+            <Picture src={node.image} />
+            <Chip label={node.level} size="small" />
+          </ChoiceTile>
+          {node.prerequisites && node.prerequisites.length > 0 && (
+            <Typography variant="caption">
+              {translate('gameComponents.prerequisites')} :{' '}
+              {node.prerequisites.join(', ')}
+            </Typography>
+          )}
+          <List disablePadding sx={{ pl: 2, borderLeft: '1px solid #a5884b' }}>
+            {branch(node.id, currentBranch)}
+          </List>
+        </ListItem>
+      )
+    })
+  }
+
   const roots = branch(null, new Set())
+
   return (
     <Box
       role="group"

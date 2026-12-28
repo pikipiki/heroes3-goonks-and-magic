@@ -16,6 +16,7 @@ export function ScenarioCard({
   onSelect,
 }: ScenarioCardProps): ReactElement {
   const translate = useGameMessage()
+
   return (
     <Card variant="outlined" data-game-component="scenario" className="gx-card">
       <CardActionArea

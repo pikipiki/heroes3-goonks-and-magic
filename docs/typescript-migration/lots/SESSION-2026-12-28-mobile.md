@@ -60,3 +60,24 @@ sur `main` attendent encore la qualification et la publication du lot UI.
   lot UI. Le lot 4 est préparé dans un autre checkout.
 - Il reste 4 fichiers sur 35 dans le candidat du lot 3, dont ce fichier
   différé. Il reste 28 fichiers sur la version actuellement publiée.
+
+## Assemblage des deux PR
+
+Les PR 247 et 248 sont assemblées sur `7ad4fade` dans
+`/private/tmp/goonk-261228-safari-worktree`, branche
+`migration/p04-complet-261228`. Le site assemblé passe sa vérification
+locale et le témoin natif source127 produit exactement le rapport
+`7f2da6f3055c3ecda9d78d69e79bd8454b8b0653526fdcfee8170eb84cef2745`.
+Les trois tests de liaison de source127 et des bannières passent après
+actualisation des seules empreintes de `web/mobile.mjs` et `web/mobile.css`.
+Le registre ne signale aucun fichier manquant. La qualification du lot
+attend la publication et Safari du lot UI. Il reste 4 fichiers sur 35.
+
+La sonde est un élément vide à géométrie dynamique et n’a pas besoin de
+règle de masquage. Cette correction passe le contrôle DOM. Les 49 tests
+assemblés et les neuf modules ciblés sont à 100 % aux quatre mesures. Le
+rapport natif rejoué ensuite est identique octet pour octet au précédent.
+
+L’assemblage reprend aussi la configuration Storybook qualifiée en préparation
+sur `42d2ac17`. Cette fusion ne change aucune source du jeu. La prochaine
+étape distante reste le précontrôle après Pages et Safari du lot UI.
