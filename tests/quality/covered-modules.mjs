@@ -93,7 +93,7 @@ export const coveredModules = [
   'generated/web/dialog-opener.mjs',
   'generated/web/dialog-presentation.mjs',
   'generated/web/download-fetch.mjs',
-  'web/engine-startup.mjs',
+  'generated/web/engine-startup.mjs',
   'generated/web/exchange-actions.mjs',
   'generated/web/exchange-control-nodes.mjs',
   'generated/web/exchange-data.mjs',

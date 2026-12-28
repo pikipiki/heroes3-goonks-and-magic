@@ -148,3 +148,29 @@ it('gives every attempt its own limit and ignores an expiry after completion', a
   expect(fail).not.toHaveBeenCalled()
   expect(globalThis.goonkEngineStartupError).toBeUndefined()
 })
+
+it('retries a successful response without a body and reports the final type error', async () => {
+  const fetcher = vi.fn(async () => new Response(null))
+  const fail = vi.fn()
+
+  globalThis.goonkTemporaryBoot = { fail }
+
+  await expect(
+    fetchEnginePackage('empty.data', 2, { fetcher }),
+  ).rejects.toThrow(TypeError)
+  expect(fetcher).toHaveBeenCalledTimes(2)
+  expect(fail).toHaveBeenCalledWith(globalThis.goonkEngineStartupError)
+})
+
+it('reports the original unset failure when zero attempts are configured', async () => {
+  const fetcher = vi.fn()
+  const fail = vi.fn()
+
+  globalThis.goonkTemporaryBoot = { fail }
+
+  await expect(
+    fetchEnginePackage('unused.data', 2, { fetcher, retries: -1 }),
+  ).rejects.toBeUndefined()
+  expect(fetcher).not.toHaveBeenCalled()
+  expect(fail).toHaveBeenCalledExactlyOnceWith(undefined)
+})

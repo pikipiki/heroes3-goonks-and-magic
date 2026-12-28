@@ -1609,6 +1609,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/engine-startup.mjs": {
+    "evidence": "src/browser/engine-startup.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/engine/army-orders.mjs": {
     "evidence": "src/browser/engine/army-orders.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -1646,6 +1651,11 @@
   },
   "generated/web/engine/cave-builder-schema.mjs": {
     "evidence": "src/browser/engine/cave-builder-schema.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/engine/download-settings.mjs": {
+    "evidence": "src/browser/engine/download-settings.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -4091,6 +4101,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/engine-startup.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/engine-startup.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/engine/army-orders.mts": {
     "control": "emitted",
     "evidence": "tests/quality/engine-orders.test.mjs",
@@ -4136,6 +4152,12 @@
   "src/browser/engine/cave-builder-schema.mts": {
     "control": "emitted",
     "evidence": "tests/quality/cave-builder-schema.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/engine/download-settings.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/engine-startup.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -14419,6 +14441,11 @@
   },
   "web/download-fetch.mjs": {
     "evidence": "Déplacé vers generated/web/download-fetch.mjs, URL publique inchangée.",
+    "owner": "frontend",
+    "role": "removed"
+  },
+  "web/engine-startup.mjs": {
+    "evidence": "Déplacé vers generated/web/engine-startup.mjs. Le constructeur lit le module émis.",
     "owner": "frontend",
     "role": "removed"
   },

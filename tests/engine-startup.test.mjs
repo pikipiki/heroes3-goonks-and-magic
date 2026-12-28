@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {fetchEnginePackage} from '../web/engine-startup.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import {fetchEnginePackage} from '../generated/web/engine-startup.mjs';
 test('Engine package retries a failed cold request and validates the complete bytes',async()=>{
  let calls=0;const module={};const bytes=await fetchEnginePackage('/engine.data',3,{module,fetcher:async()=>{if(++calls===1)throw Error('Disconnected');return new Response(new Uint8Array([1,2,3]));}});
  assert.deepEqual([...new Uint8Array(bytes)],[1,2,3]);assert.equal(calls,2);assert.equal(module.dataFileDownloads['/engine.data'].loaded,3);

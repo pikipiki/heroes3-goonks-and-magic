@@ -1,3 +1,4 @@
+import type { EngineDownloadModule } from './engine-startup.types.mjs'
 import type { AudioModule } from './audio-recovery.mjs'
 import type { AutosaveStatus } from './autosave.mjs'
 import type { CampaignModule } from './engine/engine-texts.mjs'
@@ -85,6 +86,7 @@ declare global {
         readonly _vcmiOnCanvasResize?: () => void
         readonly _vcmiOnlineRoomAction?: unknown
       } & CampaignModule &
+        EngineDownloadModule &
         (MapPreviewTools | { readonly _vcmiMobilePreviewMap?: undefined }) &
         (OnlineTools | MissingOnlineTools))
     | undefined
@@ -103,7 +105,12 @@ declare global {
     ReadonlyMap<string | number, DialogRect> | undefined
   var goonkVisitedObjectAtlas: HTMLCanvasElement | undefined
   var goonkEngineProgress:
-    { readonly loaded: number; readonly total: number } | undefined
+    | {
+        readonly loaded: number
+        readonly total: number
+        readonly attempt?: number
+      }
+    | undefined
   var goonkEngineStartupError: unknown
   var goonkGameMenuState:
     | {

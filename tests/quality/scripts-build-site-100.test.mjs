@@ -1,8 +1,11 @@
 import nodeFs from 'node:fs'
 import nodeOs from 'node:os'
+import { createRequire } from 'node:module'
 import path from 'node:path'
+import { runInNewContext } from 'node:vm'
 import { afterEach, expect, it, vi } from 'vitest'
 
+const loadEmittedModule = createRequire(import.meta.url)
 const temporaryDirs = []
 const originalCwd = process.cwd()
 const envKeys = ['GOONK_ENGINE_DIR', 'GOONK_AUDIT_OUTPUT', 'GOONK_TEST_ORIGIN']
@@ -87,6 +90,9 @@ async function runBuildSite(envPatch = {}) {
 
   vi.resetModules()
   vi.doMock('node:child_process', () => ({ execFileSync: vi.fn() }))
+  vi.doMock('../../generated/web/engine-startup.mjs', () =>
+    loadEmittedModule('../../generated/web/engine-startup.mjs'),
+  )
   vi.doMock('../../scripts/build-creature-combat-profiles.mjs', () => ({
     buildCreatureCombatProfiles: vi.fn(),
   }))
@@ -118,6 +124,26 @@ async function runBuildSite(envPatch = {}) {
   await import('../../scripts/build-site.mjs')
 }
 
+async function verifyInjectedEngineLoader(auditOut) {
+  const loaderFilename = nodeFs
+    .readdirSync(auditOut)
+    .find((file) => /^vcmiclient\.data\.[a-f0-9]+\.js$/u.test(file))
+  const loaderSource = nodeFs.readFileSync(
+    path.join(auditOut, loaderFilename),
+    'utf8',
+  )
+  const timeout = vi.fn(AbortSignal.timeout)
+  const fetcher = vi.fn(async () => new Response(Uint8Array.of(7, 11)))
+
+  const bytes = await runInNewContext(
+    `${loaderSource}\nfetchRemotePackage('fixture.data', 2)`,
+    { AbortSignal: { timeout }, fetch: fetcher, Uint8Array },
+  )
+
+  expect([...new Uint8Array(bytes)]).toEqual([7, 11])
+  expect(timeout).toHaveBeenCalledExactlyOnceWith(90_000)
+}
+
 afterEach(() => {
   process.chdir(originalCwd)
 
@@ -128,6 +154,7 @@ afterEach(() => {
 
   vi.resetModules()
   vi.doUnmock('node:child_process')
+  vi.doUnmock('../../generated/web/engine-startup.mjs')
   vi.doUnmock('../../scripts/base-game.mjs')
   vi.doUnmock('../../scripts/build-creature-combat-profiles.mjs')
   vi.doUnmock('../../scripts/publish-campaign-media.mjs')
@@ -226,6 +253,8 @@ it('covers build-site guards, bundled base game, packs, and audit output paths',
   expect(hostingHtml).toContain(
     '&quot;hosting.startup.retry&quot;:&quot;Try again&quot;',
   )
+
+  await verifyInjectedEngineLoader(auditOut)
 
   const catalogue = path.join(auditOut, 'asset-manifest.json')
   const { files } = JSON.parse(nodeFs.readFileSync(catalogue, 'utf8'))
