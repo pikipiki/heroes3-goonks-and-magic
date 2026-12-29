@@ -2121,3 +2121,9 @@ empreintes de son port TypeScript. Le témoin du hook UI copie son
 normaliseur d’AST. Les huit cas Node ciblés passent sans saut, et la
 liaison historique du témoin des mercenaires est vérifiée
 directement sous Node 22.
+
+Le shard 3 a encore dépassé le délai du témoin Playwright après
+réduction de la concurrence. Ce témoin vérifie les deux programmes
+dans la même compilation. Les six cas ciblés Playwright et import
+de types passent en 6,64 s sous Node 22. Le délai et les assertions
+de rejet restent les mêmes.

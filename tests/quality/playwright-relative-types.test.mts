@@ -3,12 +3,13 @@ import { expect, test } from 'vitest'
 
 import { checkVirtualTypescript } from './plan-mechanical-typescript.mts'
 
-const PROBE = fileURLToPath(
+const VALID_PROBE = fileURLToPath(
   new URL(
     '../../work/browser-tests/relative-playwright-probe.mts',
     import.meta.url,
   ),
 )
+const INVALID_PROBE = VALID_PROBE.replace('probe.mts', 'invalid-probe.mts')
 const IMPORT =
   "import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'"
 const VALID_CALL = "expect('value').toBe('value')"
@@ -18,11 +19,15 @@ test('resolves Playwright types for the existing browser fixture import', () => 
   const valid = [IMPORT, VALID_CALL].join('\n')
   const invalid = [IMPORT, INVALID_CALL].join('\n')
 
-  const accepted = checkVirtualTypescript(new Map([[PROBE, valid]]))
-  const rejected = checkVirtualTypescript(new Map([[PROBE, invalid]]))
+  const diagnostics = checkVirtualTypescript(
+    new Map([
+      [VALID_PROBE, valid],
+      [INVALID_PROBE, invalid],
+    ]),
+  )
 
-  expect(accepted.size).toBe(0)
-  expect(rejected.get(PROBE)).toEqual([
+  expect([...diagnostics.keys()]).toEqual([INVALID_PROBE])
+  expect(diagnostics.get(INVALID_PROBE)).toEqual([
     expect.stringMatching(/TS2339.*aMissingMatcher/u),
   ])
 })
