@@ -1349,3 +1349,7 @@ Le deuxième lot intègre le test DOM du calendrier et l’entrée du parcours
 des cartes hébergées. Les deux cas du calendrier et le démarrage de 286
 cartes sur Linux donnent les mêmes résultats dans les deux versions.
 Le deuxième lot laisse 1121 fichiers actifs en JavaScript.
+
+Les constantes du contrat de capture stable portent leur déclaration
+ambiante explicite. L’inventaire AST des commentaires peut lire ce contrat
+du deuxième lot, et les vérifications de capture sont conservées.

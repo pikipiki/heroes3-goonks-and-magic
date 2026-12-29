@@ -1009,3 +1009,9 @@ Le deuxième lot compte 15 ports préparés depuis le premier et laisse
 1121 fichiers actifs. La qualification du premier lot se poursuit.
 Le relevé préparatoire C04 sépare 749 commentaires gelés et 56
 commentaires du périmètre actif sur la branche C03 actuelle.
+
+La préparation C04 a relevé deux constantes ambiantes implicites que
+l’analyseur des commentaires ne reconnaît pas dans le contrat de
+capture stable. Le mot-clé `declare` précise leur statut en TypeScript.
+Le contrôle et l’inventaire des commentaires passent. Les suites
+ciblées de capture stable et d’équivalence AST gardent leurs résultats.
