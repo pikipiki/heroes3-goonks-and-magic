@@ -167,13 +167,17 @@ it('counts a migrated suite and rejects removing its registration', () => {
     [migrated]: { javascriptPredecessor: original },
   })
   const source = `import { signalWindow } from ${signals}; const target: Window = window; signalWindow('blur', target)`
+
   writeFileSync(checkout.repository + migrated, source)
   writeFileSync(checkout.repository + migrationRegistry, registry)
   checkout.git = ([action, , , , filename]) => {
     if (action === 'ls-files') return tracked
+
     if (action === 'ls-tree' && filename === migrationRegistry)
       return migrationRegistry
+
     if (action === 'show') return registry
+
     return ''
   }
   writeReference({ [dispatching]: 1, [migrated]: 1 })

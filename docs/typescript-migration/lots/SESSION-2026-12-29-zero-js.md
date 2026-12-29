@@ -704,3 +704,10 @@ TypeScript. Son code exécutable est identique et ses neuf cas Vitest
 couvrent toujours le succès et chaque refus. Les 35 cas ciblés avant et
 après donnent les mêmes résultats. Les quatre mesures de couverture du
 module restent à 100 % et la commande `lint` appelle le chemin typé.
+
+Le contrôle complet du lint a écarté trois candidats dont l’AST était
+identique après effacement des types. La règle des accolades bloque
+`visual-changes`, la règle de nommage bloque le test des liaisons et la
+règle sur les fonctions nommées bloque la suite des banques ERA.
+Les trois sources JavaScript originales et leurs tests reprennent leur
+place, avec les mêmes limites. Garder les candidats pour un prochain lot.

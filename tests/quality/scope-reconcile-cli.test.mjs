@@ -7,7 +7,13 @@ const cliPath = fileURLToPath(new URL('./scope-reconcile.mjs', import.meta.url))
 const modulePath = 'scripts/tool.mjs'
 const facadeSource = 'src/browser/facade.mts'
 const facadeOutput = 'generated/web/facade.mjs'
+const typedProbe = 'tests/fixtures/probe.cts'
 const facadeInventory = JSON.stringify({
+  [typedProbe]: {
+    role: 'active_test',
+    owner: 'tests',
+    evidence: 'typed CommonJS fixture',
+  },
   [facadeSource]: {
     role: 'active_source',
     control: 'facade',
@@ -34,7 +40,7 @@ async function runCli(args, tracked = [modulePath]) {
   process.exitCode = undefined
   vi.resetModules()
 
-  const files = tracked.concat(facadeSource, facadeOutput)
+  const files = tracked.concat(facadeSource, facadeOutput, typedProbe)
   const git = vi.fn(() => `${files.join('\0')}\0`)
   const read = vi.fn((filename) => {
     if (filename.endsWith('/inventory-baseline.csv')) return historical
@@ -61,7 +67,7 @@ async function runCli(args, tracked = [modulePath]) {
 
   expect(git).toHaveBeenCalledWith(
     'git',
-    ['ls-files', '-z', '*.mjs', '*.jsx', '*.js', '*.cjs', '*.mts', 'src/*.ts*'],
+    ['ls-files', '-z', '*.[mc]js', '*.jsx', '*.js', '*.[mc]ts', 'src/*.ts*'],
     { cwd: expect.any(String), encoding: 'utf8' },
   )
   expect(output).toHaveBeenCalledTimes(1)
@@ -137,5 +143,6 @@ it('prints the tracked JavaScript scope separately from coverage', async () => {
   expect(result.active_tool).toEqual([modulePath])
   expect(result.generated_reproducible).toEqual([facadeOutput])
   expect(result.active_source).toEqual([])
+  expect(result.active_test).toEqual([])
   expect(process.exitCode).toBeUndefined()
 })

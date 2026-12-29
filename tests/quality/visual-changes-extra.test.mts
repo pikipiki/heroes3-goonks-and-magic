@@ -11,7 +11,7 @@ test('declared visual change only permits the named matching suite', async () =>
   vi.resetModules()
 
   const { isDeclaredVisualChange, visualExitCode } =
-    await import('./visual-changes.mts')
+    await import('./visual-changes.mjs')
   const warning = vi.spyOn(console, 'warn').mockImplementation(() => {})
 
   expect(isDeclaredVisualChange('alpha')).toBe(true)
@@ -32,7 +32,7 @@ test('without a declaration, a nonzero difference fails', async () => {
   vi.resetModules()
 
   const { isDeclaredVisualChange, visualExitCode } =
-    await import('./visual-changes.mts')
+    await import('./visual-changes.mjs')
 
   expect(isDeclaredVisualChange('alpha')).toBe(false)
   expect(visualExitCode('alpha', 3)).toBe(1)

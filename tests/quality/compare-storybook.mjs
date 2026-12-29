@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { chromium, webkit } from 'playwright'
 import { PNG } from 'pngjs'
 import { compareStorybookPixels } from './storybook-pixels.mjs'
-import { visualExitCode } from './visual-changes.mts'
+import { visualExitCode } from './visual-changes.mjs'
 import { launchForCapture } from '../../work/browser-tests/stable-capture.mjs'
 
 const storybook = fileURLToPath(new URL('./storybook-static', import.meta.url))

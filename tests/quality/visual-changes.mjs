@@ -2,11 +2,11 @@ const declaredSuites = (process.env.GOONK_VISUAL_CHANGES ?? '')
   .split(/[\s,]+/)
   .filter(Boolean)
 
-export function isDeclaredVisualChange(suite: string): boolean {
+export function isDeclaredVisualChange(suite) {
   return declaredSuites.includes(suite)
 }
 
-export function visualExitCode(suite: string, differenceCount: number): 1 | 0 {
+export function visualExitCode(suite, differenceCount) {
   if (!differenceCount) return 0
   if (!isDeclaredVisualChange(suite)) return 1
   console.warn(

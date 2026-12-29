@@ -29,14 +29,14 @@ function normalizedImport(
 function normalizeModule(
   source: string,
   replacements: ReadonlyMap<string, string>,
-  jsx = false,
+  preserveJsx = false,
 ): string {
   const tree = typescript.createSourceFile(
-    jsx ? 'erased.jsx' : 'erased.mjs',
+    preserveJsx ? 'erased.jsx' : 'erased.mjs',
     source,
     typescript.ScriptTarget.Latest,
     true,
-    jsx ? typescript.ScriptKind.JSX : typescript.ScriptKind.JS,
+    preserveJsx ? typescript.ScriptKind.JSX : typescript.ScriptKind.JS,
   )
 
   function apply(

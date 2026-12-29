@@ -82,7 +82,7 @@ it('accepts lot documentation and refuses every other changed file', () => {
     'web/mobile.mjs',
     'src/ui/theme.mjs',
     'pnpm-lock.yaml',
-    'tests/quality/visual-changes.mts',
+    'tests/quality/visual-changes.mjs',
     'work/browser-tests/menu-launch-e2e.mjs',
     'docs/typescript-migration/g2-proofs.json',
     '.github/workflows/qualify-lot.yml',

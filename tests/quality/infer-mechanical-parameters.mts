@@ -160,6 +160,7 @@ function annotateUnknown(
   if (unwrapped) {
     edits.set(start, '(')
     edits.set(parameter.name.getEnd(), annotation + ')')
+
     return
   }
 

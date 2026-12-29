@@ -10,7 +10,7 @@ import {
   beginInstallFixture,
   showInstallPhase,
 } from './boot-install-fixture.mjs'
-import { visualExitCode } from './visual-changes.mts'
+import { visualExitCode } from './visual-changes.mjs'
 import { compareStorybookPixels } from './storybook-pixels.mjs'
 import { launchForCapture } from '../../work/browser-tests/stable-capture.mjs'
 

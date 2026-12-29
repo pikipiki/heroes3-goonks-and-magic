@@ -6,9 +6,7 @@ import {
   compileEraTroopPlacement,
 } from '../../scripts/era-bridge/objects/bank-extras.mjs'
 
-function makeLayouts(): {
-  creatureBankNarrow: { attackerUnits: number[]; defenderUnits: number[] }
-} {
+function makeLayouts() {
   return {
     creatureBankNarrow: {
       attackerUnits: [1, 2, 3, 4, 5, 6, 7],
@@ -121,7 +119,7 @@ it('compiles bank appearance policy and RMG metadata', () => {
       properties: ['BASE.DEF 1 2'],
       states: [{ chance: 50, customDef: 'ALT.DEF' }, { chance: 50 }],
     },
-    { resolveAnimation: (name: unknown) => `anim/${name}` },
+    { resolveAnimation: (name) => `anim/${name}` },
   )
 
   expect(appearance.chances).toEqual([50, 50, 0, 0])
@@ -137,7 +135,7 @@ it('compiles bank appearance policy and RMG metadata', () => {
   expect(() =>
     compileEraAppearancePolicy(
       { properties: ['BASE.DEF'], states: [{ chance: 100, customDef: '' }] },
-      { resolveAnimation: (name: unknown) => name },
+      { resolveAnimation: (name) => name },
     ),
   ).toThrow(/customDef/)
   expect(() =>

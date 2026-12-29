@@ -104,6 +104,7 @@ export function verifiedMigrationRenames(
 
   const pairs = [...paths].filter(([path, status]) => {
     const supported = /\.(?:mts|cts|tsx)$/u.test(path)
+
     return supported && status === 'A' && paths.get(predecessor(path)) === 'D'
   })
   if (pairs.length === 0) {

@@ -122,13 +122,13 @@ export function planMechanicalImports(
     }
 
     const annotated = moved && proposals.has(path)
-    const jsx = path.endsWith('.jsx') || path.endsWith('.tsx')
+    const hasJsx = path.endsWith('.jsx') || path.endsWith('.tsx')
     const typed = /\.[mc]ts$/u.test(path) || annotated
-    const hasNodeTypes = typed && !jsx
+    const hasNodeTypes = typed && !hasJsx
     const executable = hasNodeTypes
       ? stripTypeScriptTypes(candidate, { mode: 'strip' })
       : candidate
-    const compare = jsx ? sameErasedJsxModule : sameErasedModule
+    const compare = hasJsx ? sameErasedJsxModule : sameErasedModule
     if (!compare(executable, result.text, result.approvals)) {
       throw new Error('Le remplacement modifie le programme de ' + path)
     }

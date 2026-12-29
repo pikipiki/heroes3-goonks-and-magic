@@ -53,7 +53,7 @@ Visual-change: market, gameplay
 - **Toute suite non déclarée dont un écran change bloque le déploiement.** C’est la protection contre les régressions.
 - **`Visual-change: all` est refusé** : le workflow s’arrête et demande de nommer les suites. Pour une refonte globale, listez toutes les suites touchées ; chacune garde son rapport d’écarts, et les captures du commit deviennent la référence une fois déployé.
 
-Le module `tests/quality/visual-changes.mts` lit ces déclarations dans `GOONK_VISUAL_CHANGES`. Les scripts de comparaison l’utilisent pour leur code de sortie.
+Le module `tests/quality/visual-changes.mjs` lit ces déclarations dans `GOONK_VISUAL_CHANGES`. Les scripts de comparaison l’utilisent pour leur code de sortie.
 
 ## Bruits neutralisés une fois pour toutes
 

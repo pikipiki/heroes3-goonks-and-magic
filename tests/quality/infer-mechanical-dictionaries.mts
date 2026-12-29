@@ -59,7 +59,9 @@ function assignedType(
     typescript.TypeFormatFlags.NoTruncation,
   )
 
-  return text && !UNSAFE_TYPE.test(text) ? text : undefined
+  const printable = text !== '' && !UNSAFE_TYPE.test(text)
+
+  return printable ? text : undefined
 }
 
 function indexLocations(diagnostics: readonly Diagnostic[]): Set<number> {
@@ -84,6 +86,7 @@ export function inferDictionaryAnnotations(
   }
 
   const dictionaries = new Map<number, Set<string>>()
+
   function collect(node: Node): void {
     const indexed =
       typescript.isElementAccessExpression(node) &&
