@@ -71,6 +71,10 @@
     "sourceSha256": "761a3c0cb275226beb7d5e0d4952da94ae3df42e02637fccb5985884bc480a37",
     "targetSha256": "86cea379d67e613b0d1ac7ad6f967f516a84e4adb23719448f0b9497bf02b816"
   },
+  "tests/era-orb-chaos238.test.mjs": {
+    "sourceSha256": "3dc2f98d05924ebd4c93e4294fea1f417a42fb6082a55685b380c220805b4474",
+    "targetSha256": "1842801d0562bd2ac98f4d0767ffafadaf1b0f150bd1ad8d1771c1df8014ccff"
+  },
   "tests/era-rogue-ambush-native.test.mjs": {
     "sourceSha256": "42745d5b658a9f64db0047a46480d4bcc5d45af69f82f9af99aa7f3b898af0af",
     "targetSha256": "4a16d81190ae9fbb756590a22196f71df329c9665522ffacf654492a224af7d1"

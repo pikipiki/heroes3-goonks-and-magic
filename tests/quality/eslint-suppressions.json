@@ -2443,7 +2443,7 @@
       "count": 4
     }
   },
-  "tests/era-orb-chaos238.test.mjs": {
+  "tests/era-orb-chaos238.test.mts": {
     "id-length": {
       "count": 4
     }

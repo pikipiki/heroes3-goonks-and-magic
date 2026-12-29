@@ -44,16 +44,37 @@ export interface ArtifactCompileOptions extends ArtifactParseOptions {
   readonly includeCombination?: boolean
 }
 
-interface ArtifactBonus {
-  readonly type: string
-  readonly val?: number
-  readonly subtype?: string
-  readonly addInfo?: readonly number[]
+interface ArtifactBonusFields {
+  readonly subtype?: string | null
   readonly stacking?: string
 }
 
+type ArtifactBonus = ArtifactBonusFields &
+  (
+    | {
+        readonly type: 'OPENING_BATTLE_SPELL' | 'ERA_FIXED_POWER_OPENING_SPELL'
+        readonly val: number
+        readonly addInfo: readonly [number, number]
+      }
+    | {
+        readonly type:
+          | 'PRIMARY_SKILL'
+          | 'MORALE'
+          | 'LUCK'
+          | 'STACK_HEALTH'
+          | 'SHOTS'
+          | 'CASTS'
+          | 'MANA_REGENERATION'
+          | 'CREATURE_DAMAGE'
+          | 'SPELL_IMMUNITY'
+          | 'SPELL'
+        readonly val?: number
+        readonly addInfo?: undefined
+      }
+  )
+
 interface ArtifactPatch {
-  readonly bonuses: Readonly<Record<string, ArtifactBonus | undefined>>
+  readonly bonuses: Readonly<Record<string, ArtifactBonus>>
   readonly components?: readonly (string | null)[]
 }
 

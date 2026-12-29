@@ -26,7 +26,10 @@ Le contrat commun des parcours natifs décrit le navigateur, les
 actions de test, les services WoG et l’état réellement publié
 par le moteur.
 Le parcours des machines de guerre est typé et ses deux cas
-Chromium ont été rejoués à l’identique. Le lot totalise 72 ports.
+Chromium ont été rejoués à l’identique. Le lot totalise 73 ports.
+Le contrat des bonus d’artefacts décrit les entrées réellement émises
+et les deux paramètres des sorts d’ouverture. Il permet le port du
+témoin de l’Orbe du chaos, repris après deux corrections DeepSeek.
 Le contrat des échanges décrit la paire de héros créée par défaut et
 laisse les sélections DOM optionnelles. Il permet le port du témoin de
 renvoi après changement de propriétaire sans changement d’AST exécutable.

@@ -1732,6 +1732,14 @@ de renvoi après changement de propriétaire. L’AST effacé est identique.
 Le lint passe et le même cas Vitest réussit. Le lot prépare 72
 conversions et laisse 1064 fichiers JavaScript actifs.
 
+Le contrat du compilateur d’artefacts distingue les sorts d’ouverture
+et leurs deux paramètres des autres bonus. Les clés absentes restent
+optionnelles lors d’un accès indexé. Ce contrat permet de reprendre le
+témoin de l’Orbe du chaos après deux corrections. Le cas Node, son AST
+effacé et le lint sont vérifiés. Les sept cas des cinq suites ciblées
+passent sans saut et le projet qualité reste strict. Le lot compte
+73 ports et laisse 1063 fichiers JavaScript actifs.
+
 Le reviewer distingue les directives TypeScript des textes que les
 tests écrivent comme témoins. Le cas réel de `scripts-check-comments-100`
 atteint maintenant le strict et le lint, qui le renvoient en reprise.
