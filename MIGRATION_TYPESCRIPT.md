@@ -132,6 +132,10 @@ comptabilisées. Si le service devient indisponible durablement ou que
 son solde est épuisé, le consigner et reprendre directement.
 
 Le seuil d’ouverture des vagues de 50 est de 8 réussites sur 20.
+Le préparateur infère les variables de test reprises depuis les
+propriétés d’une fixture nommée. La comparaison sur 27 suites
+mobiles réduit les diagnostics stricts de 978 à 321, sans hausse
+sur aucune suite. Le lint et le rejeu restent requis pour chaque port.
 Le troisième essai a confirmé 9 ports et 94 cas. Lancer les vagues
 dès le rapprochement du groupe 52537579522, avec une passe mécanique
 gratuite, les diagnostics TypeScript exacts au premier appel et les

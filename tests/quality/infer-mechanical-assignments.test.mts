@@ -81,6 +81,27 @@ test('uses the return field selected by a destructured assignment', () => {
   expect(project.getSemanticDiagnostics()).toEqual([])
 })
 
+test.each([
+  ['direct destructuring', ';({ capture } = await configureCapture())'],
+  [
+    'access through a constant',
+    'const fixture = await configureCapture()\n  capture = fixture.capture',
+  ],
+])('uses the factory field for %s', (label, assignment) => {
+  const original = HOOKS.replace(
+    'return openCapture()',
+    'return { capture: openCapture() }',
+  ).replace('capture = await configureCapture()', assignment)
+  const annotated = annotate(original)
+  const project = virtualProject(new Map([[FILENAME, annotated]]), OPTIONS)
+
+  expect(annotated, label).toContain(
+    'let capture: Awaited<ReturnType<typeof configureCapture>>["capture"]',
+  )
+  expect(sameErasedModule(original, annotated)).toBe(true)
+  expect(project.getSemanticDiagnostics()).toEqual([])
+})
+
 test('uses the factory return type of a synchronous assignment', () => {
   const original = HOOKS.replace('await configureCapture()', 'openCapture()')
   const annotated = annotate(original)
@@ -115,6 +136,16 @@ test.each([
     HOOKS.replace(
       'capture = await configureCapture()',
       'const activeCapture = openCapture()\n  capture = activeCapture',
+    ),
+  ],
+  [
+    'property access through a mutable fixture',
+    HOOKS.replace(
+      'return openCapture()',
+      'return { capture: openCapture() }',
+    ).replace(
+      'capture = await configureCapture()',
+      'let fixture = await configureCapture()\n  capture = fixture.capture',
     ),
   ],
   [

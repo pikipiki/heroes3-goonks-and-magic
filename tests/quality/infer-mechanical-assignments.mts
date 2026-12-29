@@ -5,7 +5,9 @@ import type {
   Diagnostic,
   Expression,
   Node,
+  ShorthandPropertyAssignment,
   SourceFile,
+  Symbol,
   TypeChecker,
 } from 'typescript'
 
@@ -53,12 +55,43 @@ function factoryType(
   return awaited ? `Awaited<${type}>` : type
 }
 
+function propertyFactoryType(
+  value: Expression,
+  declaration: Node,
+  checker: TypeChecker,
+): string | undefined {
+  if (!typescript.isPropertyAccessExpression(value) || value.questionDotToken) {
+    return undefined
+  }
+
+  const receiver = checker.getSymbolAtLocation(
+    value.expression,
+  )?.valueDeclaration
+  if (!receiver || !typescript.isVariableDeclaration(receiver)) {
+    return undefined
+  }
+
+  const { initializer, parent } = receiver
+  if (!initializer || !(parent.flags & typescript.NodeFlags.Const)) {
+    return undefined
+  }
+
+  const container = factoryType(initializer, declaration, checker)
+  if (!container) {
+    return undefined
+  }
+
+  return `${container}[${JSON.stringify(value.name.text)}]`
+}
+
 function bindingFactoryType(
   value: Expression,
   declaration: Node,
   checker: TypeChecker,
 ): string | undefined {
-  const directly = factoryType(value, declaration, checker)
+  const directly =
+    factoryType(value, declaration, checker) ??
+    propertyFactoryType(value, declaration, checker)
   if (directly || !typescript.isIdentifier(value)) {
     return directly
   }
@@ -89,6 +122,24 @@ function bindingFactoryType(
   }
 
   return `${container}[${JSON.stringify(field.text)}]`
+}
+
+function destructuredFactoryType(
+  value: Expression,
+  property: ShorthandPropertyAssignment,
+  declaration: Node,
+  checker: TypeChecker,
+): string | undefined {
+  if (property.objectAssignmentInitializer) {
+    return undefined
+  }
+
+  const container = factoryType(value, declaration, checker)
+  if (!container) {
+    return undefined
+  }
+
+  return `${container}[${JSON.stringify(property.name.text)}]`
 }
 
 function collectArrayElements(
@@ -172,30 +223,53 @@ export function inferAssignmentAnnotations(
 
   const arrays = new Map<number, Set<string | undefined>>()
 
+  function track(
+    symbol: Symbol | undefined,
+    infer: (declaration: Node) => string | undefined,
+  ): void {
+    const declaration = symbol?.valueDeclaration
+    const local = declaration?.getSourceFile() === source
+    if (!local || !typescript.isVariableDeclaration(declaration)) {
+      return
+    }
+
+    const { name, type, initializer } = declaration
+    const needsAnnotation = !type && !initializer
+    if (!needsAnnotation || !implicit.has(name.getStart(source))) {
+      return
+    }
+
+    const offset = name.getEnd()
+    const known = assignments.get(offset) ?? new Set<string | undefined>()
+    known.add(infer(declaration))
+    assignments.set(offset, known)
+  }
+
   function collect(node: Node): void {
     if (typescript.isCallExpression(node)) {
       collectArrayElements(node, source, checker, implicit, arrays)
     }
 
-    const assignsIdentifier =
+    const assigns =
       typescript.isBinaryExpression(node) &&
-      typescript.isIdentifier(node.left) &&
       node.operatorToken.kind === typescript.SyntaxKind.EqualsToken
 
-    if (assignsIdentifier) {
-      const symbol = checker.getSymbolAtLocation(node.left)
-      const declaration = symbol?.valueDeclaration
-      const local = declaration?.getSourceFile() === source
-      if (local && typescript.isVariableDeclaration(declaration)) {
-        const { name, type, initializer } = declaration
-        const needsAnnotation = !type && !initializer
+    if (assigns && typescript.isIdentifier(node.left)) {
+      track(checker.getSymbolAtLocation(node.left), (declaration) =>
+        bindingFactoryType(node.right, declaration, checker),
+      )
+    }
 
-        if (needsAnnotation && implicit.has(name.getStart(source))) {
-          const offset = name.getEnd()
-          const known = assignments.get(offset) ?? new Set<string | undefined>()
-          known.add(bindingFactoryType(node.right, declaration, checker))
-          assignments.set(offset, known)
+    if (assigns && typescript.isObjectLiteralExpression(node.left)) {
+      for (const property of node.left.properties) {
+        if (!typescript.isShorthandPropertyAssignment(property)) {
+          continue
         }
+
+        const symbol = checker.getShorthandAssignmentValueSymbol(property)
+        track(symbol, (declaration) =>
+          destructuredFactoryType(node.right, property, declaration, checker),
+        )
       }
     }
 

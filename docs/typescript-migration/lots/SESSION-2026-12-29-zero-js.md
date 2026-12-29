@@ -2067,3 +2067,16 @@ contrat du compilateur de propriétés de créature. Les deux
 cas conservent leurs noms, résultats et AST exécutable. Le
 compilateur JavaScript gelé garde les mêmes octets. La
 préparation compte 93 ports et 1043 fichiers JavaScript actifs.
+
+L’inférence des variables de tests reconnaît les propriétés d’une
+fixture lue par une constante et le déballage direct d’une fixture
+nommée. Les 18 cas du préparateur passent, dont les cas de stabilité
+de l’AST et de refus d’une fixture réaffectable. Sur 27 suites
+mobiles, les diagnostics TypeScript passent de 978 à 321 avec le
+même compilateur et les mêmes entrées. Le rapport comparatif local
+`/private/tmp/goonk-261229-preuve-inference-fixtures.json` porte le
+SHA-256 `bf4613134c074b2cddf3570a183675665ac6f92211ef803f7f750888b2ba9ea6`.
+Trois suites ne produisent plus de diagnostic TypeScript. Le lint
+bloque encore leurs identifiants historiques trop courts. La passe
+complète ne valide donc aucun port des 27 suites. Conserver les
+diagnostics pour la prochaine sélection.
