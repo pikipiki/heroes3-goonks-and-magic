@@ -1789,3 +1789,8 @@ par des appels `push` dont les éléments sont typés. Elle laisse les
 Sur 100 candidats, 16 ont moins de diagnostics de tableaux implicites
 que dans la passe précédente, sans port complet supplémentaire.
 La troisième vague continue avec les mêmes portes de validation.
+
+Le préparateur DeepSeek joint aussi ces propositions de types lorsque
+le nombre de diagnostics baisse et que l’AST effacé est identique.
+Sur trois offres de contrôle, il joint 16 annotations et réduit
+les diagnostics totaux de 73 à 51. Les 27 cas ciblés passent.

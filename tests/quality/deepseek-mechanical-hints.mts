@@ -1,4 +1,5 @@
 import { sameErasedModule } from './check-erased-module.mts'
+import { inferAssignmentAnnotations } from './infer-mechanical-assignments.mts'
 import { inferCandidates } from './infer-mechanical-parameters.mts'
 import {
   compilerDiagnostics,
@@ -62,6 +63,21 @@ export function mechanicalHints(
   baseline: ReadonlyMap<string, readonly string[]>,
 ): Map<string, MechanicalHints> {
   const inferred = inferCandidates(files, options)
+  const initial = virtualProject(new Map([...files, ...inferred]), options)
+  const checker = initial.getTypeChecker()
+  for (const [filename, original] of files) {
+    const source = initial.getSourceFile(filename)
+    if (!source) {
+      continue
+    }
+
+    const diagnostics = initial.getSemanticDiagnostics(source)
+    const annotated = inferAssignmentAnnotations(source, checker, diagnostics)
+    if (annotated !== original) {
+      inferred.set(filename, annotated)
+    }
+  }
+
   const results = new Map<string, MechanicalHints>()
   if (inferred.size === 0) {
     return results
