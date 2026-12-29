@@ -5,7 +5,7 @@ import {
   scanCppComments,
 } from '../../scripts/cpp-comment-scan.mjs'
 
-const values = (source) =>
+const values: (source: string) => (string | number)[][] = (source) =>
   scanCppComments(source).map((comment) => [
     comment.type,
     comment.value,

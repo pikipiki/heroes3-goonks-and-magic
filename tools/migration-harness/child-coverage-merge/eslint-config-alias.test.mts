@@ -3,12 +3,27 @@ import { test } from 'node:test'
 import { validFile, validateCliTargets } from './prepare-cli-subset.mjs'
 import { ignoredConfigAlias } from './eslint-config-alias.mjs'
 
-const config='file:///tmp/fixture/repo/tests/quality/eslint.config.mjs'
-const bound=base=>base===config
-test('accepts only exact bound ignored ESLint config mtime alias',()=>{
-  assert.equal(ignoredConfigAlias(`${config}?mtime=1797790417272`,bound),config)
-  for(const url of [config,`${config}?mtime=1&x=2`,`${config}?mtime=1#x`,`${config}?mtime=-1`,`${config}?foo=1`,`${config.replace('eslint.config','check-staged-lint')}?mtime=1`,`${config.replace('/repo/','/repo/../repo/')}?mtime=1`]) assert.equal(ignoredConfigAlias(url,bound),null,url)
-  assert.equal(ignoredConfigAlias(`${config}?mtime=1`,()=>false),null)
+const config = 'file:///tmp/fixture/repo/tests/quality/eslint.config.mjs'
+const bound = (base: string) => base === config
+test('accepts only exact bound ignored ESLint config mtime alias', () => {
+  assert.equal(
+    ignoredConfigAlias(`${config}?mtime=1797790417272`, bound),
+    config,
+  )
+  for (const url of [
+    config,
+    `${config}?mtime=1&x=2`,
+    `${config}?mtime=1#x`,
+    `${config}?mtime=-1`,
+    `${config}?foo=1`,
+    `${config.replace('eslint.config', 'check-staged-lint')}?mtime=1`,
+    `${config.replace('/repo/', '/repo/../repo/')}?mtime=1`,
+  ])
+    assert.equal(ignoredConfigAlias(url, bound), null, url)
+  assert.equal(
+    ignoredConfigAlias(`${config}?mtime=1`, () => false),
+    null,
+  )
 })
 
 const sourcePath = '/fixture/coverage-counter.mjs'
@@ -30,7 +45,10 @@ test('rejects negative selected counters for each metric', () => {
     { b: { 0: [3, -4] } },
   ]) {
     assert.throws(
-      () => validFile({ ...valid, ...invalidCounter }, sourcePath, { allowNegative: false }),
+      () =>
+        validFile({ ...valid, ...invalidCounter }, sourcePath, {
+          allowNegative: false,
+        }),
       { message: `negative target coverage counter: ${sourcePath}` },
     )
   }
@@ -70,7 +88,11 @@ test('accepts each expanded CLI cohort and rejects a replacement of the same siz
   for (const cohort of [six, seven, eight, nine]) {
     assert.doesNotThrow(() => validateCliTargets(cohort.toReversed()))
     assert.throws(
-      () => validateCliTargets([...cohort.slice(0, -1), 'tests/quality/undeclared.mjs']),
+      () =>
+        validateCliTargets([
+          ...cohort.slice(0, -1),
+          'tests/quality/undeclared.mjs',
+        ]),
       /CLI target corpus must be exact/,
     )
   }

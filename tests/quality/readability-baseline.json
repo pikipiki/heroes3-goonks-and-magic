@@ -1607,7 +1607,7 @@
   "work/browser-tests/battle-target-picker-native-e2e.mjs goonk/namedSteps": 2,
   "work/browser-tests/battle-target-picker-native-e2e.mjs goonk/plainReturnedObjects": 1,
   "work/browser-tests/boot-screen-native-e2e.mjs goonk/namedConditions": 1,
-  "work/browser-tests/bounded-concealment-cases.mjs goonk/namedSteps": 1,
+  "work/browser-tests/bounded-concealment-cases.mts goonk/namedSteps": 1,
   "work/browser-tests/build-creature-icons.mjs goonk/namedSteps": 1,
   "work/browser-tests/build-creature-icons.mjs no-implicit-coercion": 1,
   "work/browser-tests/build-goonk-poses.mjs goonk/namedConditions": 4,

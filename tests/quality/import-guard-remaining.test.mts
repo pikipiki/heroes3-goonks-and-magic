@@ -5,11 +5,12 @@ import { test } from 'vitest'
 import { moduleTarget } from '../../tools/migration-harness/import-guard-paths.mjs'
 import { scanImports } from '../../tools/migration-harness/import-guard-ast.mjs'
 
-const compiler = createRequire(
+const compiler: unknown = createRequire(
   resolve(process.cwd(), 'tests/quality/package.json'),
 )('typescript')
 
-const scan = (text) => scanImports(compiler, 'src/example.ts', text)
+const scan: (text: string) => unknown = (text) =>
+  scanImports(compiler, 'src/example.ts', text)
 
 test('resolves explicit non-remapped extensions only to their exact tracked paths', () => {
   const tracked = new Set(['src/data.json', 'src/peer.ts', 'src/peer.ts.ts'])

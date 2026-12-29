@@ -12161,10 +12161,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/cpp-comment-scan.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+  "tests/quality/cpp-comment-scan.test.mts": {
+    "role": "active_test",
     "owner": "quality",
-    "role": "active_test"
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/cpp-comment-scan.test.mjs"
   },
   "tests/quality/cpp-coverage-ratchet.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -12323,10 +12324,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/dom-visibility.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+  "tests/quality/dom-visibility.test.mts": {
+    "role": "active_test",
     "owner": "quality",
-    "role": "active_test"
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/dom-visibility.test.mjs"
   },
   "tests/quality/download-fetch-memory.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -12921,10 +12923,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/import-guard-ast-bound.test.mjs": {
-    "evidence": "remote-only real parser limit contract; not executed locally",
+  "tests/quality/import-guard-ast-bound.test.mts": {
+    "role": "active_test",
     "owner": "migration",
-    "role": "active_test"
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/import-guard-ast-bound.test.mjs"
   },
   "tests/quality/import-guard-ast-v2-calibrated.test.mjs": {
     "evidence": "generic 305 isolated QA workflow; actual AST or browser configuration contract, no product changes",
@@ -12941,10 +12944,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/import-guard-remaining.test.mjs": {
-    "evidence": "direct public import-guard contract edge tests for tracked explicit extensions and global access; remote qualification pending",
+  "tests/quality/import-guard-remaining.test.mts": {
+    "role": "active_test",
     "owner": "migration",
-    "role": "active_test"
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/import-guard-remaining.test.mjs"
   },
   "tests/quality/import-guard.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs Node discovery; isolated AST guard synthetic fixtures, remote proof pending",
@@ -14695,10 +14699,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "tests/quality/single-close-control.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/single-close-control.dom.test.mts": {
+    "role": "active_test",
     "owner": "quality",
-    "role": "active_test"
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/single-close-control.dom.test.mjs"
   },
   "tests/quality/skill-tree-children.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -14855,10 +14860,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "tests/quality/storybook-config-contract.test.mjs": {
-    "evidence": "generic characterization with independent CI proof; cumulative qualification pending",
+  "tests/quality/storybook-config-contract.test.mts": {
+    "role": "active_test",
     "owner": "migration",
-    "role": "active_test"
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/storybook-config-contract.test.mjs"
   },
   "tests/quality/storybook-pixels.mjs": {
     "control": "vitest",
@@ -15557,10 +15563,11 @@
     "owner": "migration",
     "role": "active_tool"
   },
-  "tools/migration-harness/child-coverage-merge/eslint-config-alias.test.mjs": {
-    "evidence": "generic characterization or authentic coverage replay contract; cumulative qualification pending",
+  "tools/migration-harness/child-coverage-merge/eslint-config-alias.test.mts": {
+    "evidence": "Contrat strict de sélection des alias. Même AST et mêmes quatre résultats Node.",
     "owner": "migration",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tools/migration-harness/child-coverage-merge/eslint-config-alias.test.mjs"
   },
   "tools/migration-harness/child-coverage-merge/global-cli-merge.test.mjs": {
     "evidence": "remote isolated Node contract job, tiny actual Node/Vitest fixture; separate coverage proof pending",
@@ -16466,10 +16473,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/adibou-native-fixture.mjs": {
-    "evidence": "work/browser-tests/adibou-native-e2e.mjs (import); classification evidence, execution proof separate",
+  "work/browser-tests/adibou-native-fixture.mts": {
+    "evidence": "Fixture TypeScript stricte, AST exécutable identique et parcours natif réexécuté.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/adibou-native-fixture.mjs"
   },
   "work/browser-tests/adventure-loading-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:50 (import); classification evidence, execution proof separate",
@@ -16602,10 +16610,11 @@
     "owner": "quality",
     "role": "removed"
   },
-  "work/browser-tests/bounded-concealment-cases.mjs": {
-    "evidence": "work/browser-tests/bounded-concealment-e2e.mjs (import); classification evidence, execution proof separate",
+  "work/browser-tests/bounded-concealment-cases.mts": {
+    "evidence": "Fixture TypeScript stricte, AST exécutable identique et parcours natif réexécuté.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/bounded-concealment-cases.mjs"
   },
   "work/browser-tests/bounded-concealment-e2e.mjs": {
     "evidence": "tests/quality/quality-journeys.sh (bounded-concealment journey); classification evidence, execution proof separate",
@@ -16929,10 +16938,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/landscape-screens.mjs": {
-    "evidence": "work/browser-tests/landscape-controls-e2e.mjs (import); classification evidence, execution proof separate",
+  "work/browser-tests/landscape-screens.mts": {
+    "evidence": "Contrat strict de la matrice paysage. Même AST et mêmes 13 écrans sur Chromium et WebKit.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/landscape-screens.mjs"
   },
   "work/browser-tests/language-matrix-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
@@ -18095,10 +18105,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/wog-four-lots-adventure-fixture.mjs": {
-    "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:10 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-four-lots-adventure-fixture.mts": {
+    "evidence": "Fixture TypeScript stricte, AST exécutable identique et parcours natif réexécuté.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-four-lots-adventure-fixture.mjs"
   },
   "work/browser-tests/wog-four-lots-ai.mjs": {
     "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:16 (import); classification evidence, execution proof separate",

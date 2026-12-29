@@ -56,7 +56,10 @@ export const cases = [
   ...screenCases,
   ...Object.values(supplementalScreenSuites).flat(),
 ]
-export const caseState = (screen, change = {}) => ({
+export const caseState = (
+  screen: string,
+  change: Record<string, unknown> = {},
+): unknown => ({
   ...stateFor(cases.find(([title]) => title === screen)),
   ...change,
 })

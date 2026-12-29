@@ -13,7 +13,7 @@ import {
   square,
   towns,
   wording,
-} from './bounded-concealment-cases.mjs'
+} from './bounded-concealment-cases.mts'
 import { openShell, readOrders } from './shell-fixture.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 

@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 import { test } from 'vitest'
 import { scanImports } from '../../tools/migration-harness/import-guard-ast.mjs'
 
-const compiler = createRequire(
+const compiler: unknown = createRequire(
   resolve(process.cwd(), 'tests/quality/package.json'),
 )('typescript')
 

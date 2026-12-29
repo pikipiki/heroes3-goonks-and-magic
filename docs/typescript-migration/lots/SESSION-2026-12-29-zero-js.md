@@ -814,3 +814,22 @@ est déclaré facultatif conformément au comportement existant. Le plan
 des imports sait relire les archives absentes du checkout sparse depuis
 l’index, avec les fichiers gelés intacts. Suite prévue autour des fixtures
 d’aventure et des parcours Chromium et WebKit.
+
+Le premier lot P08/P09 réunit 150 conversions de même nom par rapport
+à `cb86ff7c`. Il reste dans son inventaire 39 sources d’outillage,
+86 outils, 1000 tests ou fixtures et 11 prototypes en JavaScript. Les
+1063 fichiers gelés sont identiques à leur référence. Aucune suite n’a
+été retirée.
+
+Les derniers ports conservent leurs résultats Node et Vitest et leur
+AST après effacement des types. La matrice paysage garde ses 13 écrans
+sur Chromium et WebKit. Les 28 observations du parcours de dissimulation,
+le parcours Adibou et les huit scénarios de l’aventure classique gardent
+leurs résultats. Les traces intermédiaires de la partie classique montrent
+des jours de production et des positions qui peuvent varier. Deux suites
+restent en JavaScript après rejet du contrôle de structure, pour les
+identifiants courts du rejeu G2 et de la dissimulation DOM. Leurs candidats
+typés sont dans `/private/tmp/goonk-261229-mechanical-tool-contracts`.
+
+Lancer le précontrôle puis la qualification du lot sur le même SHA.
+Publier après la preuve Safari du lot C et la qualification verte.

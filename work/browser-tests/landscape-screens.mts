@@ -11,7 +11,8 @@ const unit = {
   cost: [0, 0, 0, 0, 0, 0, 40],
 }
 const close = ['button', 'Fermer']
-const buttons = (...names) => names.map((name) => ['button', name])
+const buttons = (...names: (string | RegExp)[]) =>
+  names.map((name) => ['button', name])
 const hero = {
   id: 1,
   name: 'Hero',
