@@ -13,10 +13,10 @@ et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/act
 Le deuxième lot est poussé sur `570c8b38a` avec 93 ports et 1043 fichiers
 actifs. La préparation est sur `migration/zero-js-build-ui-261229`.
 La branche de reprise `migration/zero-js-tools-ready-261229` rejoint
-`712aba737` après le dernier reçu de la vague P08 en cours et avant
+`9f26bda95` après le dernier reçu de la vague P08 en cours et avant
 le premier envoi de la cinquième vague P09.
 Le préparateur de la branche `migration/zero-js-build-ui-261229`
-avance jusqu’à `712aba737` avec le même inventaire. Les types des
+avance jusqu’à `9f26bda95` avec le même inventaire. Les types des
 fixtures réduisent de 657 les diagnostics sur 27 suites mobiles. Les
 signatures de Playwright en retirent 41 au total sur 101 parcours.
 Le projet qualité vérifie aussi les prototypes TypeScript. La passe
@@ -147,6 +147,9 @@ La sixième vague P09 de 50 sources et 349 cas attend le rejeu de la
 cinquième. Six outils P08 et 52 cas de référence sur 13 suites
 suivront. La septième vague P09 de 50 sources et 248 cas suivra ce
 rejeu P08. Le contrôle GitHub est en file au seuil de 150 ports.
+Le lot de 93 ports fait l’objet d’une publication séparée à la
+demande du propriétaire. La [nouvelle exécution de précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52630120710)
+vérifie la révision corrigée avant qualification et publication.
 Le premier tour de corrections P08 n’a validé aucun des 50 ports.
 Le [dernier tour](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52623756281)
 est lancé. Une réserve P09 contient 25 suites et 172 cas vérifiés
@@ -208,6 +211,14 @@ diagnostics TypeScript, ESLint et de syntaxe accompagnent chaque offre
 refusée aux deux tours de correction. Préserver les dépenses déjà
 comptabilisées. Si le service devient indisponible durablement ou que
 son solde est épuisé, le consigner et reprendre directement.
+
+Le budget GitHub Actions du dépôt privé est de 10 USD au maximum.
+Les tâches de génération et de classification utilisent
+`ubuntu-slim` avec dix minutes de limite. L’essai par envoi unique
+est réconcilié. Un lancement peut regrouper deux groupes de huit
+requêtes au plus, avec rapprochement avant le groupe suivant.
+La classification est lancée à la demande. Les contrôles et les
+publications s’exécutent dans le dépôt public.
 
 Déclencher les vagues de 50 à partir de huit réussites sur 20.
 Le troisième essai a confirmé neuf ports sur 20. Effectuer une

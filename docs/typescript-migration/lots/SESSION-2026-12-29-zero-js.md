@@ -1927,3 +1927,22 @@ La réserve P09 de 25 suites a terminé sa passe gratuite sans port
 admissible. Les diagnostics et signatures des 25 offres ont été
 préparés localement. Le fichier porte le SHA-256
 `a1983fc20bb2fef32f7e7fd5bbaaf91f6fc21751c78f0ff041dd08e2bd0d5aa5`.
+
+Le dépôt privé a épuisé ses minutes et la première tâche suivante
+a échoué avant le démarrage du runner. Le propriétaire a activé
+un budget GitHub Actions de 10 USD. La génération et la
+classification passent sur `ubuntu-slim`, avec dix minutes par
+tâche. L’envoi unique a terminé en 6 min 24 s et son reçu est
+réconcilié. La classification périodique devient manuelle pour
+épargner les minutes. Les relances groupent jusqu’à deux séries
+de huit requêtes sur le même runner, sans chevauchement.
+
+Le lot des 93 ports validés est entré séparément en précontrôle
+public sur demande. Le premier passage a relevé un import Vitest
+non portable, un fichier absent des copies de test du lint et des
+délais dépassés dans les tests TypeScript. Les imports et copies
+ont été corrigés. Les shards limitent à deux les processus Vitest.
+Les 14 puis les 18 cas ciblés passent. Le lot corrigé est
+`9f26bda95`. L’audit y confirme les 93 AST identiques et les 1063
+chemins gelés intacts. Le [précontrôle exact](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52630120710)
+précède la qualification et la mise en ligne.
