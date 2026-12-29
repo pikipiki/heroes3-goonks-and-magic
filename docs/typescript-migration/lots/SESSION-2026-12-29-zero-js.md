@@ -1715,6 +1715,14 @@ publics passent à l’identique. La branche prépare 71 ports et laisse
 1065 fichiers JavaScript actifs. Le préparateur des offres charge le
 même contrat pour les outils P08 qui listent les modules.
 
+Le contrat des fixtures d’armée décrit les deux champs natifs et le
+premier bouton garanti par la requête de test. Il accepte les fiches
+historiques sans identifiant sur cette frontière de test. Le strict
+passe, ainsi que les 37 cas des neuf suites utilisatrices. Le relevé
+avant et après retire 30 diagnostics à trois suites. Les quatre autres
+gardent le même nombre de diagnostics. Les prochains paquets non scellés
+recevront ce contrat. Le lot conserve 71 ports et 1065 fichiers actifs.
+
 Le reviewer distingue les directives TypeScript des textes que les
 tests écrivent comme témoins. Le cas réel de `scripts-check-comments-100`
 atteint maintenant le strict et le lint, qui le renvoient en reprise.

@@ -5,8 +5,11 @@ import type {
   HeroWindow,
 } from '../../src/browser/hero-sheet-data.mts'
 
-type FixtureHeroWindow = Omit<HeroWindow, 'backpack' | 'picked' | 'slots'> &
-  Partial<Pick<HeroWindow, 'backpack' | 'slots'>> & {
+type FixtureHeroWindow = Omit<
+  HeroWindow,
+  'backpack' | 'id' | 'picked' | 'slots'
+> &
+  Partial<Pick<HeroWindow, 'backpack' | 'id' | 'slots'>> & {
     readonly picked?: { readonly id?: number; readonly name?: string } | null
   }
 
@@ -32,10 +35,10 @@ interface ArmyEquipmentFixture {
 
 export function setupArmyEquipment(language?: string): ArmyEquipmentFixture
 
-export function splitToggle(): HTMLElement
+export function splitToggle(): HTMLInputElement
 
-export function quantity(): HTMLElement
+export function quantity(): HTMLInputElement
 
-export function armySlots(): HTMLElement[]
+export function armySlots(): [HTMLElement, ...HTMLElement[]]
 
 export function pasteQuantity(amount: string): Promise<void>
