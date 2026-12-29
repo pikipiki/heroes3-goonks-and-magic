@@ -437,3 +437,10 @@ Le premier précontrôle propre du worker a retrouvé une suite Node qui
 lisait directement `web/coi-serviceworker.js`. La suite utilise désormais
 le bundle TypeScript et son injection de manifeste. Les assertions de
 notification et de navigation restent identiques.
+
+Le lot B a passé la [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52461818432)
+sur `f6759f8e`. Le commit de publication rattache à Pages la couverture
+vérifiée des 1115 modules de ce même arbre applicatif. Pages et Safari
+restent à confirmer après publication.
+
+P04 est terminée sur `64b93edd`. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52455741985) et [Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52458915804) sont verts sur ce SHA. Le lot B publie ensuite le worker seul. Les trois ponts natifs restent suivis dans le lot C de P07.
