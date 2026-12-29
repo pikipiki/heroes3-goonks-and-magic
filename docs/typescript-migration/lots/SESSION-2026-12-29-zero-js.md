@@ -880,3 +880,18 @@ le lanceur sont dans
 `/private/tmp/goonk-261229-deepseek-flash-v3/resume-formatted-pilot.py`.
 Le client principal a engagé le groupe de corrections
 `52526662430`. Le lot est à 28 ports préparés et 1108 fichiers actifs.
+
+La branche de reprise est poussée sur `e240d2523` avec 42 ports
+vérifiés et 1094 fichiers actifs. Les 14 ports de ce point de
+contrôle ont 33 cas Node et deux cas Vitest à l’identique.
+Les 1063 fichiers gelés, le strict et les contrôles du hook sont
+vérifiés. Le [rattrapage](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52529209988)
+prolonge le nouvel essai pour une seule offre. Le score connu est
+13 sur 20 et son maximum est 14. La troisième sélection est
+distincte des essais précédents et sa passe mécanique a contrôlé
+20 fichiers. Le prompt `0996691` précise le type de retour d’une
+flèche et l’usage des contrats actualisés. Ses 41 tests passent.
+Le lanceur
+`/private/tmp/goonk-261229-deepseek-flash-v3/run-troisieme-essai-when-ready.sh`
+démarre après le rattrapage réconcilié. Les 136 cas de référence
+sont prêts pour son rejeu. La publication reste `de105178`.
