@@ -34,6 +34,11 @@ const mobilePort = JSON.parse(
     'utf8',
   ),
 )
+const progressionPort = JSON.parse(
+  readFileSync(
+    new URL('./mobile-progression-revalidation.json', import.meta.url),
+  ),
+)
 const townBanners = JSON.parse(
   readFileSync(
     'scripts/era-bridge/gameplay/map-town-banners-native-validation.json',
@@ -48,11 +53,33 @@ function assertMobilePortBinding(transition) {
   assert.match(mobilePort.rogueAmbush.reportSha256, SHA256)
   assert.match(mobilePort.engineSha256, SHA256)
   assert(Object.hasOwn(mobilePort.browserOutputs, 'generated/web/mobile.mjs'))
-  for (const [file, hash] of Object.entries(mobilePort.browserOutputs)) {
+  const outputName = 'generated/web/mobile-mount-parts.mjs'
+  assert.deepEqual(Object.keys(progressionPort.browserOutputs), [outputName])
+  assert.equal(progressionPort.engineSha256, mobilePort.engineSha256)
+  const mobileReport = readFileSync(
+    new URL('./mobile-typescript-revalidation.json', import.meta.url),
+  )
+  assert.equal(sha256(mobileReport), progressionPort.mobileProofSha256)
+  const outputs = {
+    ...mobilePort.browserOutputs,
+    ...progressionPort.browserOutputs,
+  }
+  for (const [file, hash] of Object.entries(outputs)) {
     assert.equal(sha256(readFileSync(file)), hash, file)
   }
 
+  assert.match(progressionPort.rogueAmbush, SHA256)
+  assert.match(progressionPort.historicalBannersControl, SHA256)
+  assert.equal(progressionPort.visualComparisons.length, 6)
+  for (const screen of progressionPort.visualComparisons) {
+    assert.equal(screen.changedPixels, 0, screen.name)
+  }
+
   const replays = mobilePort.townBanners
+  assert.deepEqual(
+    Object.keys(progressionPort.townBanners).sort(),
+    Object.keys(replays).sort(),
+  )
   assert.deepEqual(
     Object.keys(replays).sort(),
     Object.keys(townBanners.reports).sort(),
@@ -61,6 +88,7 @@ function assertMobilePortBinding(transition) {
     const historical = townBanners.reports[name].scenarios[0]
     const { witness } = run
     assert.match(run.reportSha256, SHA256, name)
+    assert.match(progressionPort.townBanners[name], SHA256, name)
     assert.equal(witness.active, historical.active, name)
     assert.equal(witness.day1SaveReload, true, name)
     assert.equal(witness.frozenRuleSurvivesReversedDefaults, true, name)

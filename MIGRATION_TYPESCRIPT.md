@@ -130,6 +130,12 @@ Le registre associe maintenant l’ancien chemin à sa sortie TypeScript et
 le lint complet est vert. Reprendre le précontrôle et la qualification
 sur le commit corrigé. Le site sert toujours `08b83da7`.
 
+La qualification de `bab2de51` a arrêté le scénario de progression à
+320 px. L’adaptateur mobile tronquait les arguments des commandes de dialogue.
+Le montage transmet maintenant la fonction complète, avec l’identifiant de
+requête `42` du témoin de progression. Les six comparaisons ciblées et les 25 témoins rejoués passent. Le lot A
+reprend le précontrôle et la qualification sur ce nouveau code exact.
+
 Le worker Pages a sa source stricte dans `src/worker/`. Le paquet le sert
 à `/coi-serviceworker.js` avec l’injection habituelle du manifeste. Les
 preuves locales du lot B sont vertes. Ce lot attend la qualification,

@@ -372,6 +372,28 @@ dans `/private/tmp/goonk-261229-deepseek-flash-pilot-v2`.
 Quatre tests préparés dans le lot P09 ont conservé leurs neuf assertions
 de test, les mêmes titres, leur AST effacé et le lint ciblé.
 
+### Reprise du lot A après la qualification de progression
+
+La [qualification de `bab2de51`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52446827579)
+a été annulée après l’échec du parcours progression en français à 320 px.
+La commande de confirmation `99` recevait `[1, 0]` au lieu de `[1, 42]`.
+`42` est l’identifiant de la requête du moteur. Le montage TypeScript
+transmet maintenant la commande de dialogue sans tronquer ses arguments.
+L’assertion du parcours est intacte. Rejouer les preuves de progression et
+les témoins natifs liés aux sorties mobiles, consigner leur empreinte et
+repartir sur un précontrôle et une qualification du nouveau SHA exact.
+`main` sert toujours `08b83da7`. Les branches de préparation des lots B et C
+restent `migration/zero-js-worker-261229` et `migration/zero-js-native-261229`.
+
+
+Six captures de progression (Chromium et WebKit) comparées au SHA publié
+`08b83da7` ont zéro pixel différent. Les 25 témoins natifs passent sur le
+correctif `02dc4970`, avec le même moteur et les mêmes résultats historiques.
+Les nouvelles empreintes figurent dans
+`tests/fixtures/era-gameplay/mobile-progression-revalidation.json`. La preuve
+précédente et ses empreintes sont conservées. Reprendre le précontrôle,
+qualifier le SHA qui enregistre cette preuve, puis vérifier Pages et Safari.
+
 ### Préparation vérifiée du worker Pages
 
 Le [précontrôle mobile](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52445827226)
@@ -389,3 +411,9 @@ l’intégrité est invalide passent. Les preuves exactes sont dans
 `/private/tmp/goonk-261229-worker-exact-e2e.log`. Relire puis pousser la branche
 de préparation. Lancer le précontrôle propre du worker après Pages et Safari
 sur le SHA mobile. Les trois ponts natifs restent dans le lot C.
+
+
+La branche du worker intègre le correctif mobile et ses preuves à
+`58363c68`. Ses propres sources et son pipeline de mise à jour restent ceux
+rejoués dans `67ec16f9`. Attendre Pages et Safari pour le lot A avant de
+soumettre cette branche au précontrôle propre du worker Pages.
