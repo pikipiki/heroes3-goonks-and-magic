@@ -50,7 +50,7 @@ beforeEach(() => {
   )
 
   for (const file of [
-    'prettier.config.mjs',
+    'prettier.config.mts',
     quality + '/git-quality.mjs',
     quality + '/check-format.mjs',
     quality + '/check-staged-lint.mjs',

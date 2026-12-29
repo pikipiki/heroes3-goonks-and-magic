@@ -3644,12 +3644,6 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
-  "prettier.config.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/check-format.mjs:2 (import); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_tool"
-  },
   "scripts/asset-packs.mjs": {
     "evidence": "src/scripts/asset-packs.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "tooling",
@@ -19332,5 +19326,12 @@
     "owner": "quality",
     "role": "active_test",
     "javascriptPredecessor": "tests/quality/new-building.test.mjs"
+  },
+  "prettier.config.mts": {
+    "control": "vitest",
+    "evidence": "Configuration Prettier reconnue, AST identique et couverture native c8 aux quatre mesures. Les 23 cas Vitest et les cinq cas du hook restent identiques.",
+    "owner": "quality",
+    "role": "active_tool",
+    "javascriptPredecessor": "prettier.config.mjs"
   }
 }

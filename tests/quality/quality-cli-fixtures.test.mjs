@@ -68,7 +68,7 @@ function withFixture(kind, run) {
   const sourcePaths =
     kind === 'format'
       ? [
-          'prettier.config.mjs',
+          'prettier.config.mts',
           `${quality}git-quality.mjs`,
           `${quality}check-format.mjs`,
         ]

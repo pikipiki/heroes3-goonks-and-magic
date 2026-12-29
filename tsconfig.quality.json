@@ -18,6 +18,7 @@
   "include": ["tests/*.test.mts", "tests/quality/**/*.mts", "work/browser-tests/**/*.mts"],
   "exclude": ["tests/quality/node_modules"],
   "files": [
+    "prettier.config.mts",
     "src/browser/battle-sprite-bounds.d.mts",
     "src/browser/engine-globals.d.mts"
   ]

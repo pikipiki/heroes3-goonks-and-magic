@@ -1,5 +1,5 @@
 [
-  "prettier.config.mjs",
+  "prettier.config.mts",
   "scripts/asset-packs.mjs",
   "scripts/assets.mjs",
   "scripts/audit-ui-components.mjs",

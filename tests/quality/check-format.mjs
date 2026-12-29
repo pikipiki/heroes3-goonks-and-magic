@@ -1,5 +1,5 @@
 import { check } from 'prettier'
-import config from '../../prettier.config.mjs'
+import config from '../../prettier.config.mts'
 import { changedSources, git, lintable } from './git-quality.mjs'
 
 function comparisonBase(args) {

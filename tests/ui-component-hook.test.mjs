@@ -34,7 +34,7 @@ test('pre-commit reads the index, rejects copied UI, and installer is idempotent
  const cwd=fs.mkdtempSync(path.join(os.tmpdir(),'goonk-ui-hook-')),git=(...args)=>execFileSync('git',args,{cwd,stdio:'pipe'});
  try{
   for(const dir of ['scripts','.githooks','web','tests/quality'])fs.mkdirSync(path.join(cwd,dir),{recursive:true});
-  for(const file of ['scripts/check-ui-components.mjs','scripts/check-migration-handover.mjs','scripts/install-ui-hook.mts','.githooks/pre-commit','prettier.config.mjs','tests/quality/package.json','tests/quality/git-quality.mjs','tests/quality/check-format.mjs','tests/quality/check-staged-lint.mjs','tests/quality/migration-renames.mts','tests/quality/check-erased-module.mts','tests/quality/rewrite-migration-imports.mts'])fs.copyFileSync(file,path.join(cwd,file));
+  for(const file of ['scripts/check-ui-components.mjs','scripts/check-migration-handover.mjs','scripts/install-ui-hook.mts','.githooks/pre-commit','prettier.config.mts','tests/quality/package.json','tests/quality/git-quality.mjs','tests/quality/check-format.mjs','tests/quality/check-staged-lint.mjs','tests/quality/migration-renames.mts','tests/quality/check-erased-module.mts','tests/quality/rewrite-migration-imports.mts'])fs.copyFileSync(file,path.join(cwd,file));
   fs.writeFileSync(path.join(cwd,'tests/quality/eslint-suppressions.json'),'{}\n');
   fs.writeFileSync(path.join(cwd,'tests/quality/eslint.config.mjs'),'export default [{files:["**/*.mjs"],rules:{"id-length":["error",{min:3}]}}]\n');
   fs.writeFileSync(path.join(cwd,'tests/quality/pnpm-workspace.yaml'),'verifyDepsBeforeRun: false\n');

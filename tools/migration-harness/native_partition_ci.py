@@ -10,7 +10,7 @@ from native_partition_reconcile import map_metrics, reconcile_empty, reconcile_m
 LOTS = {
     'vitest-config': ('tests/quality/vitest.config.mjs', 'generic-vitest-config-native.test.mjs', ('tests/quality/covered-modules.mjs',)),
     'storybook': ('tests/quality/vitest.storybook.config.mjs', 'storybook-config-native.mjs', ('tests/quality/.storybook/main.mjs',)),
-    'config': ('prettier.config.mjs', 'generic-config-coverage.test.mjs', ()),
+    'config': ('prettier.config.mts', 'generic-config-coverage.test.mjs', ()),
     'rule-timeout': ('tests/quality/no-set-timeout.mjs', 'generic-coverage-rule.test.mjs', ('tests/quality/restrict-identifier.mjs',)),
     'rule-effect': ('tests/quality/no-use-effect.mjs', 'generic-coverage-rule.test.mjs', ('tests/quality/restrict-identifier.mjs',)),
 }
@@ -47,7 +47,8 @@ def measure(root, dest, lot, revision, run):
         entry = test
     env = dict(os.environ, QUALITY_LOT=lot)
     coverage = dest / 'coverage'
-    subprocess.run([str(root / 'tests/quality/node_modules/.bin/c8'), '--all', '--exclude=**/node_modules/**', f'--include={target}', '--reporter=json-summary', '--reporter=json', '--reports-dir='+str(coverage), 'node', '--test', entry], cwd=execution_root, env=env, check=True)
+    extension = [f'--extension={Path(target).suffix}'] if target.endswith('.mts') else []
+    subprocess.run([str(root / 'tests/quality/node_modules/.bin/c8'), '--all', *extension, '--exclude=**/node_modules/**', f'--include={target}', '--reporter=json-summary', '--reporter=json', '--reports-dir='+str(coverage), 'node', '--test', entry], cwd=execution_root, env=env, check=True)
     for path, digest in hashes.items():
         require(sha(committed(root, revision, path)) == digest == sha((execution_root / path).read_bytes()), 'source or dependency drift')
     raw = (coverage / 'coverage-final.json').read_bytes()

@@ -532,3 +532,9 @@ et #228. Les imports d’origine retrouvent le même module et les 20 cas
 Vitest gardent leurs résultats. Le contrat de sélection verticale rend
 le type de la valeur portée par les zones et marqueurs. Le JavaScript
 produit est identique octet pour octet.
+
+La configuration Prettier devient `prettier.config.mts`. Le formateur
+la découvre directement. Les 23 cas Vitest et les cinq cas Node du hook
+ont les mêmes résultats. Le contrôle natif c8 mesure le fichier TypeScript
+à 100 % aux quatre mesures avec l’extension `.mts` explicitement incluse.
+L’AST de la configuration est inchangé. Huit outils sont préparés.

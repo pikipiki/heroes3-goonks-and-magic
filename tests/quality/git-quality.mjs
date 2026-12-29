@@ -9,7 +9,7 @@ export const sourceScopes = [
   'tests',
   'work/browser-tests',
   'docs/design-prototypes',
-  'prettier.config.mjs',
+  'prettier.config.mts',
 ]
 export const lintable = /\.(?:[cm]?[jt]s|[jt]sx)$/u
 export const timerRule = 'goonk/no-set-timeout'

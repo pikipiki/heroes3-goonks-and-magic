@@ -9,7 +9,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { format } from 'prettier'
 import typescript from 'typescript'
-import prettierConfig from '../../prettier.config.mjs'
+import prettierConfig from '../../prettier.config.mts'
 import {
   emitTemporaryStartupCatalogue,
   TEMPORARY_STARTUP_INPUT,
