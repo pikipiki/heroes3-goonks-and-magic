@@ -784,3 +784,9 @@ compilateur vérifie les signaux de fermeture et l’AST exécutable est
 identique. Il reste treize prototypes JavaScript. Le candidat du lanceur
 de rejeu navigateur est différé par le cas sans argument et le type de
 retour de sa boucle. Il est conservé avec ses diagnostics.
+
+Les données et les textes des fiches de troupe passent en TypeScript.
+Le serveur de revue reçoit les deux modules compilés dans son dossier
+temporaire. Les URL restent les mêmes dans les pages du prototype. Les
+bundles sans renommage des identifiants sont identiques et les valeurs
+des deux langues ont été comparées. Il reste onze prototypes JavaScript.

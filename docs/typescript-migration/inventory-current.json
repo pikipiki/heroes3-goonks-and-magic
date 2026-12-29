@@ -17485,15 +17485,17 @@
     "role": "design_prototype",
     "javascriptPredecessor": "work/browser-tests/prototypes/troop-sheet/observatory/theme.mjs"
   },
-  "work/browser-tests/prototypes/troop-sheet/troop-sheet-copy.mjs": {
-    "evidence": "work/browser-tests/prototypes/troop-sheet/approaches/approaches.mjs:8 (import); work/browser-tests/prototypes/troop-sheet/approaches/layouts.mjs:8 (import); docs/typescript-migration/lots/SESSION-2026-12-13-fiche-mui-autonome.md:20 (isolated bundle); classification evidence, execution proof separate",
+  "work/browser-tests/prototypes/troop-sheet/troop-sheet-copy.mts": {
+    "evidence": "Avis de type strict sur le prototype local. Même module navigateur après compilation et mêmes valeurs démonstratives en français et anglais.",
     "owner": "design",
-    "role": "design_prototype"
+    "role": "design_prototype",
+    "javascriptPredecessor": "work/browser-tests/prototypes/troop-sheet/troop-sheet-copy.mjs"
   },
-  "work/browser-tests/prototypes/troop-sheet/troop-sheet-data.mjs": {
-    "evidence": "work/browser-tests/prototypes/troop-sheet/approaches/approaches.mjs:16 (import); work/browser-tests/prototypes/troop-sheet/approaches/layouts.mjs:18 (import); docs/typescript-migration/lots/SESSION-2026-12-13-fiche-mui-autonome.md:20 (isolated bundle); classification evidence, execution proof separate",
+  "work/browser-tests/prototypes/troop-sheet/troop-sheet-data.mts": {
+    "evidence": "Avis de type strict sur le prototype local. Même module navigateur après compilation et mêmes valeurs démonstratives en français et anglais.",
     "owner": "design",
-    "role": "design_prototype"
+    "role": "design_prototype",
+    "javascriptPredecessor": "work/browser-tests/prototypes/troop-sheet/troop-sheet-data.mjs"
   },
   "work/browser-tests/prototypes/troop-sheet/troop-sheet.mjs": {
     "evidence": "work/browser-tests/prototypes/troop-sheet/index.html:9 (html src/href); docs/typescript-migration/lots/SESSION-2026-12-13-fiche-mui-autonome.md:20 (isolated bundle); classification evidence, execution proof separate",

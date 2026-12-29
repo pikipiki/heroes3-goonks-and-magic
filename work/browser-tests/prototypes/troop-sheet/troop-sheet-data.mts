@@ -25,4 +25,5 @@ export const milestones = [
 const numberFormat = new Intl.NumberFormat(language, { useGrouping: 'always' })
 export const nextThreshold = thresholds[currentRank + 1]
 
-export const formatExperience = (amount) => numberFormat.format(amount) + ' XP'
+export const formatExperience = (amount: number): string =>
+  numberFormat.format(amount) + ' XP'

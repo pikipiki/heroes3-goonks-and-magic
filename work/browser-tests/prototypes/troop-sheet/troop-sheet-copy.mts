@@ -1,6 +1,6 @@
 const french = new URLSearchParams(location.search).get('lang') !== 'en'
 export const language = french ? 'fr' : 'en'
-export const text = (frenchText, englishText) =>
+export const text = (frenchText: string, englishText: string): string =>
   french ? frenchText : englishText
 
 export const copy = {
