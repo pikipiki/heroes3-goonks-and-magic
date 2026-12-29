@@ -1339,3 +1339,15 @@ accès effectifs et les valeurs externes restent typées `unknown`.
 Les cinq AST sont identiques, les projets navigateur et qualité
 passent et les 19 cas ciblés sont verts. Les prochaines
 corrections peuvent relire ces signatures.
+
+Le rejeu des huit candidats initiaux du nouvel essai en confirme
+sept et 20 cas réussis. L’offre de `era-source-clone-lifetime`
+avait passé le lint sur le texte brut puis dépasse la limite
+de taille sur le format canonique. La revue formate désormais
+chaque offre avant la vérification finale de l’AST, du strict
+et du lint. Le rejeu des 20 offres initiales reproduit exactement
+ce refus supplémentaire. Le dossier local
+`pilote-reessai-revue-initiale` contient les preuves. Une fois
+le client principal terminé et réconcilié, utiliser
+`resume-formatted-pilot.py` pour soumettre cette seule offre à
+ses corrections 1 et 2, puis incorporer son résultat au score.

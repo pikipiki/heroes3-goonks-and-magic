@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { format, resolveConfig } from 'prettier'
 import typescript from 'typescript'
 import { z } from 'zod'
 
@@ -101,10 +102,10 @@ function activeFiles(): Set<string> {
   return new Set(paths)
 }
 
-function candidate(
+async function candidate(
   entry: z.infer<typeof RESPONSES>[number],
   active: ReadonlySet<string>,
-): string {
+): Promise<string> {
   const { input_path: input, output_path: output } = entry
   const pathAllowed = input.endsWith('.mjs') && active.has(input)
   if (!pathAllowed || output !== input.replace(/\.mjs$/u, '.mts')) {
@@ -139,7 +140,14 @@ function candidate(
     throw new Error(difference)
   }
 
-  return offer.text
+  const config = await resolveConfig(output)
+  const formatted = await format(offer.text, { ...config, filepath: output })
+  const formattedDifference = erasedModuleDifference(original, formatted)
+  if (formattedDifference) {
+    throw new Error('Après formatage : ' + formattedDifference)
+  }
+
+  return formatted
 }
 
 async function review(input: string, output: string): Promise<void> {
@@ -158,7 +166,8 @@ async function review(input: string, output: string): Promise<void> {
   const syntaxFailures = new Map<string, string>()
   for (const entry of responses) {
     try {
-      offers.set(resolve(ROOT, entry.output_path), candidate(entry, active))
+      const text = await candidate(entry, active)
+      offers.set(resolve(ROOT, entry.output_path), text)
     } catch (error) {
       syntaxFailures.set(entry.module, String(error))
     }

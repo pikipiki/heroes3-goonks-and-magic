@@ -1619,3 +1619,9 @@ lues ou écrites par le jeu. Le repérage de la cible d’un événement
 demande sa propriété `target`. Le résumé d’un bâtiment accepte son
 objet complet. Les cinq modules gardent leur AST exécutable et
 les 19 cas ciblés restent verts.
+
+La revue Flash vérifie désormais le code après son formatage
+canonique, puis applique le strict et le lint sur ce même texte.
+Le nouvel essai dispose de sept ports initiaux rejoués à
+l’identique. Une huitième offre dépassait la limite de taille
+après formatage et suit son propre cycle de deux corrections.
