@@ -769,8 +769,8 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
 | P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | Bibliothèque et adaptateurs en TypeScript. `src/ui` supprimé. Pages et Safari ont validé le lot. |
 | P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | Terminé. La référence compte zéro écriture applicative de HTML en texte. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) et [Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) valident `a24e59a99`. |
 | P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | Chargeur et catalogue de démarrage publiés et vérifiés. Worker Pages maintenu par le projet et trois ponts Emscripten à migrer. Rapprocher l’inventaire du stockage, des workers et du multijoueur. |
-| P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | 17 modules dans `src/scripts` et six outils vérifiés sur la branche de préparation. |
-| P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | 98 suites préparées et vérifiées. Passe mécanique en cours. |
+| P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | 17 modules dans `src/scripts` et sept outils vérifiés sur la branche de préparation. |
+| P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | 103 suites préparées et vérifiées. Passe mécanique en cours. |
 | B00 à B06 | Caractériser puis refactorer le backend Node en DDD et le typer | G0 à G5 avant refactoring | B00 à B06 vérifiés sur `9ce5e52`, avec le moteur Linux. Publication du relais soumise à accord séparé |
 | C01 à C04 | Auditer et réduire les commentaires, créer ADR et issues, fermer les exceptions | G0 à G5 avant nettoyage | Audit préparatoire P01-07 terminé. 1 468 commentaires classés, aucun retrait. Nettoyage après les portes qualité |
 | P10 | Fermer la dette de typage et valider la version complète | P03 à P09, B06, C04 | À faire |
@@ -881,3 +881,19 @@ vérifient chacun les cinq empreintes publiques attestées par Pages
 et leur catalogue de 11339 fichiers natifs. Le JavaScript servi
 passe de 496 fichiers et 4 369 022 octets à 532 fichiers et
 4 431 384 octets. La comparaison de démarrage locale est en cours.
+
+La mesure P10 de diagnostic compare `08b83da7` et `64b93ed` sur
+Chromium 159 en local. Les deux paquets reproduisent leurs cinq empreintes
+Pages. Pour les parcours locaux, la construction ajoute uniquement
+l’origine de test prévue par la CI. Trois démarrages à froid par version
+donnent des médianes de 25,584 s et 25,897 s. Neuf démarrages à chaud
+donnent 3,959 s et 4,166 s. La passe avec traces mesure à chaud 3,968 s
+et 3,938 s de médiane, avec 460 contre 496 requêtes de script avant
+l’arrivée au menu et 579 XHR dans les deux cas. Ces échantillons locaux
+sont à comparer de nouveau au paquet final P10. Les traces restent
+dans `/private/tmp/goonk-261229-p10-baseline`.
+
+La préparation P08/P09 est à `4c389ca4` avec sept outils et 103 suites.
+Les trois dernières suites des PR #226 et #228 gardent leurs vingt cas
+Vitest. Le JavaScript émis du moteur de sélection ne diffère pas. Les
+1063 fichiers gelés ont été vérifiés octet par octet.

@@ -459,3 +459,19 @@ vérifient chacun les cinq empreintes publiques attestées par Pages
 et leur catalogue de 11339 fichiers natifs. Le JavaScript servi
 passe de 496 fichiers et 4 369 022 octets à 532 fichiers et
 4 431 384 octets. La comparaison de démarrage locale est en cours.
+
+La mesure P10 de diagnostic compare `08b83da7` et `64b93ed` sur
+Chromium 159 en local. Les deux paquets reproduisent leurs cinq empreintes
+Pages. Pour les parcours locaux, la construction ajoute uniquement
+l’origine de test prévue par la CI. Trois démarrages à froid par version
+donnent des médianes de 25,584 s et 25,897 s. Neuf démarrages à chaud
+donnent 3,959 s et 4,166 s. La passe avec traces mesure à chaud 3,968 s
+et 3,938 s de médiane, avec 460 contre 496 requêtes de script avant
+l’arrivée au menu et 579 XHR dans les deux cas. Ces échantillons locaux
+sont à comparer de nouveau au paquet final P10. Les traces restent
+dans `/private/tmp/goonk-261229-p10-baseline`.
+
+La préparation P08/P09 est à `4c389ca4` avec sept outils et 103 suites.
+Les trois dernières suites des PR #226 et #228 gardent leurs vingt cas
+Vitest. Le JavaScript émis du moteur de sélection ne diffère pas. Les
+1063 fichiers gelés ont été vérifiés octet par octet.
