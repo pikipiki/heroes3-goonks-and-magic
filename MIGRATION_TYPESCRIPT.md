@@ -1752,3 +1752,11 @@ Le lot compte 68 ports et 1068 fichiers JavaScript actifs.
 Les reçus GitHub vérifiés vont de `52548910163` à `52563520828`.
 Les autres offres restent différées avec leurs diagnostics.
 Poursuivre les vagues et qualifier le lot groupé avant publication.
+
+Deux outils P08 du deuxième groupe, les imports de la génération
+de ressources ERA et de TUM, sont portés sur cette branche. Le
+reçu de départ est `52611434506`. Le lot conserve les cinq cas
+existants et leurs noms, ainsi que l’AST exécutable après retrait
+des types. La commande documentée utilise `scripts/import-tum.mts`.
+Le contrôle strict et le rejeu groupé passent. Le lot attend sa
+réunion avec P09 et la qualification de la révision à publier.

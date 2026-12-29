@@ -1743,3 +1743,11 @@ de 54 suites Node et 40 suites Vitest sert à compléter le tri.
 La deuxième vague a rejoué les deux cas du Dragonling de rouille et
 les trois cas du combat vertical. Ces deux ports attendent la revue
 consolidée après réconciliation des groupes suivants.
+
+Deux outils P08 du deuxième groupe, les imports de la génération
+de ressources ERA et de TUM, sont portés sur cette branche. Le
+reçu de départ est `52611434506`. Le lot conserve les cinq cas
+existants et leurs noms, ainsi que l’AST exécutable après retrait
+des types. La commande documentée utilise `scripts/import-tum.mts`.
+Le contrôle strict et le rejeu groupé passent. Le lot attend sa
+réunion avec P09 et la qualification de la révision à publier.
