@@ -1,13 +1,13 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-import { ESLint } from 'eslint'
+import typescriptPlugin from '@typescript-eslint/eslint-plugin'
+import { TSESLint } from '@typescript-eslint/utils'
 import { z as schema } from 'zod'
 import { structureMessages } from './code-structure.mts'
 import { readabilityMessages } from './readability.mts'
 import { writingProblems } from './writing-rules.mjs'
 
-import type { Linter } from 'eslint'
 import type { Program } from 'typescript'
 
 import type {
@@ -31,14 +31,27 @@ function readBaseline(root: string, name: string): unknown {
 }
 
 export function mechanicalLint(root: string, project: Program): MechanicalLint {
-  const eslint = new ESLint({
+  const eslint = new TSESLint.ESLint({
     cwd: root,
     overrideConfigFile: join(root, QUALITY, 'eslint.config.mjs'),
-    overrideConfig: {
-      languageOptions: {
-        parserOptions: { programs: [project], project: false },
+    overrideConfig: [
+      {
+        files: ['tests/*.test.mts'],
+        plugins: { '@typescript-eslint': typescriptPlugin },
+        rules: {
+          '@typescript-eslint/no-unsafe-argument': 'error',
+          '@typescript-eslint/no-unsafe-assignment': 'error',
+          '@typescript-eslint/no-unsafe-call': 'error',
+          '@typescript-eslint/no-unsafe-member-access': 'error',
+          '@typescript-eslint/no-unsafe-return': 'error',
+        },
       },
-    },
+      {
+        languageOptions: {
+          parserOptions: { programs: [project], project: false },
+        },
+      },
+    ],
   })
   const baseline = {
     eslint: ESLINT_BASELINE.parse(readBaseline(root, 'eslint-suppressions')),
@@ -56,7 +69,7 @@ export function mechanicalLint(root: string, project: Program): MechanicalLint {
 
 function excessDiagnostics(
   messages: readonly Pick<
-    Linter.LintMessage,
+    TSESLint.ESLint.LintMessage,
     'ruleId' | 'message' | 'line' | 'column'
   >[],
   allowed: Readonly<Record<string, number>>,
@@ -69,17 +82,19 @@ function excessDiagnostics(
   )
   const diagnostics: string[] = []
   for (const [rule, occurrences] of groups) {
-    const key = source + ' ' + rule
-    const historical = allowed[key] ?? 0
+    const baselineKey = source + ' ' + rule
+    const historical = allowed[baselineKey] ?? 0
     if (occurrences.length <= historical) {
       continue
     }
 
     diagnostics.push(
-      `${key}: ${occurrences.length} lint problems, ${historical} allowed`,
+      `${baselineKey}: ${occurrences.length} lint problems, ${historical} allowed`,
     )
     for (const { line, column, message } of occurrences) {
-      diagnostics.push(`${target}(${line},${column}): ${rule}: ${message}`)
+      diagnostics.push(
+        `${target}(${line ?? 1},${column ?? 1}): ${rule}: ${message}`,
+      )
     }
   }
 
