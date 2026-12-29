@@ -833,3 +833,12 @@ typés sont dans `/private/tmp/goonk-261229-mechanical-tool-contracts`.
 
 Lancer le précontrôle puis la qualification du lot sur le même SHA.
 Publier après la preuve Safari du lot C et la qualification verte.
+
+Le [précontrôle du premier lot](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52478660880)
+a relevé deux liens de test sur `057c0cfd`. Le test de disposition de
+l’archive appelle maintenant le même sélecteur que la préparation du
+paquet. La preuve ERA de l’expérience signée reconnaît exactement le
+SHA du témoin binaire adapté. L’empreinte historique et la validation
+des 452 observations restent exigées. Les quatre cas ciblés passent
+avec Node 22.23.5 et l’archive authentifiée du lot C. Un reçu altéré
+reste refusé. Relancer le précontrôle sur le candidat corrigé.
