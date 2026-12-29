@@ -138,6 +138,10 @@ Le second pilote P09 a ajouté trois conversions vérifiées et conservé
 leurs cinq tests. Le reste de la vague dépend des confirmations du registre,
 avec huit réservations simultanées au maximum.
 
+Le lot P09 prépare les commandes de criblage TypeScript, de comparaison
+AST et de comparaison des résultats Vitest. Le projet de contrôle inclut
+les tests racine `.test.mts` lorsqu’ils sont migrés.
+
 ## Conversion des 35 fichiers restants de P04, P05 et P07
 
 Convertir les fichiers entiers en TypeScript strict et retirer les anciennes

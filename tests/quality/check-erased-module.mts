@@ -1,0 +1,210 @@
+import { readFileSync } from 'node:fs'
+import { stripTypeScriptTypes } from 'node:module'
+import { basename, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { z } from 'zod'
+import typescript from './node_modules/typescript/lib/typescript.js'
+
+import type {
+  Expression,
+  SourceFile,
+  TransformationContext,
+  Visitor,
+} from './node_modules/typescript/lib/typescript.js'
+
+function normalizedImport(
+  specifier: Expression,
+  replacements: ReadonlyMap<string, string>,
+): Expression {
+  if (!typescript.isStringLiteral(specifier)) {
+    return specifier
+  }
+
+  const original = replacements.get(specifier.text) ?? specifier.text
+
+  return typescript.factory.createStringLiteral(original)
+}
+
+function normalizeModule(
+  source: string,
+  replacements: ReadonlyMap<string, string>,
+): string {
+  const tree = typescript.createSourceFile(
+    'erased.mjs',
+    source,
+    typescript.ScriptTarget.Latest,
+    true,
+    typescript.ScriptKind.JS,
+  )
+
+  function apply(
+    context: TransformationContext,
+  ): (module: SourceFile) => SourceFile {
+    const visit: Visitor = (node) => {
+      if (typescript.isImportDeclaration(node)) {
+        const path = normalizedImport(node.moduleSpecifier, replacements)
+
+        return context.factory.updateImportDeclaration(
+          node,
+          node.modifiers,
+          node.importClause,
+          path,
+          node.attributes,
+        )
+      }
+
+      if (typescript.isExportDeclaration(node) && node.moduleSpecifier) {
+        const path = normalizedImport(node.moduleSpecifier, replacements)
+
+        return context.factory.updateExportDeclaration(
+          node,
+          node.modifiers,
+          node.isTypeOnly,
+          node.exportClause,
+          path,
+          node.attributes,
+        )
+      }
+
+      if (
+        typescript.isCallExpression(node) &&
+        node.expression.kind === typescript.SyntaxKind.ImportKeyword
+      ) {
+        const [specifier, ...options] = node.arguments
+
+        if (specifier) {
+          const path = normalizedImport(specifier, replacements)
+          const argumentsList = [path, ...options]
+
+          return context.factory.updateCallExpression(
+            node,
+            node.expression,
+            node.typeArguments,
+            argumentsList,
+          )
+        }
+      }
+
+      return typescript.visitEachChild(node, visit, context)
+    }
+
+    return (module) => typescript.visitEachChild(module, visit, context)
+  }
+
+  const transformed = typescript.transform(tree, [apply])
+
+  try {
+    const [module] = transformed.transformed
+    if (!module) {
+      throw new Error('Missing module after import normalization.')
+    }
+
+    const printer = typescript.createPrinter({
+      newLine: typescript.NewLineKind.LineFeed,
+    })
+
+    return printer.printFile(module)
+  } finally {
+    transformed.dispose()
+  }
+}
+
+export function sameErasedModule(
+  original: string,
+  candidate: string,
+  imports: ReadonlyMap<string, string> = new Map(),
+): boolean {
+  const stripped = stripTypeScriptTypes(candidate, { mode: 'strip' })
+  const baseline = normalizeModule(original, new Map())
+  const normalized = normalizeModule(stripped, imports)
+
+  return baseline === normalized
+}
+
+const testAssertion = z.object({
+  fullName: z.string(),
+  status: z.string(),
+})
+const testReport = z.object({
+  testResults: z.array(
+    z.object({
+      name: z.string(),
+      assertionResults: z.array(testAssertion),
+    }),
+  ),
+})
+
+function outcomes(reportPath: string, testPath: string): string[] {
+  const report: unknown = JSON.parse(readFileSync(reportPath, 'utf8'))
+  const { testResults } = testReport.parse(report)
+  const filename = basename(testPath)
+  const matching = testResults.filter(({ name }) => basename(name) === filename)
+  const [record] = matching
+  if (!record || matching.length !== 1) {
+    throw new Error(`The report must contain one entry for ${filename}.`)
+  }
+
+  const assertions = record.assertionResults.map(
+    ({ fullName, status }) => `${status} ${fullName}`,
+  )
+  assertions.sort()
+
+  return assertions
+}
+
+function proveEqualTestOutcomes(
+  baselineReport: string,
+  candidateReport: string,
+  originalPath: string,
+  candidatePath: string,
+): void {
+  const baseline = outcomes(baselineReport, originalPath)
+  const candidate = outcomes(candidateReport, candidatePath)
+  const passed =
+    baseline.length > 0 && candidate.every((test) => test.startsWith('passed '))
+  const same = JSON.stringify(baseline) === JSON.stringify(candidate)
+  if (!passed || !same) {
+    throw new Error('The TypeScript candidate must pass the same tests.')
+  }
+}
+
+function approvedImports(): Map<string, string> {
+  const serialized = process.env['GOONK_ERASURE_IMPORTS'] ?? '{}'
+  const parsed: unknown = JSON.parse(serialized)
+  const approved = z.record(z.string(), z.string()).parse(parsed)
+
+  const approvals = Object.entries(approved)
+  const replacements = new Map(approvals)
+
+  return replacements
+}
+
+const [, , originalPath, candidatePath, baselineReport, candidateReport] =
+  process.argv
+const invokedDirectly =
+  resolve(process.argv[1] ?? '') === fileURLToPath(import.meta.url)
+
+if (invokedDirectly) {
+  const pairedReports = Boolean(baselineReport) === Boolean(candidateReport)
+  const missingPaths = !originalPath || !candidatePath
+  if (missingPaths || !pairedReports) {
+    throw new Error(
+      'Usage: check-erased-module.mts ORIGINAL.mjs CANDIDATE.mts [BASELINE.json CANDIDATE.json]',
+    )
+  }
+
+  const original = readFileSync(originalPath, 'utf8')
+  const candidate = readFileSync(candidatePath, 'utf8')
+
+  if (!sameErasedModule(original, candidate, approvedImports())) {
+    console.error('The TypeScript candidate changes the executable source.')
+    process.exitCode = 1
+  } else if (baselineReport && candidateReport) {
+    proveEqualTestOutcomes(
+      baselineReport,
+      candidateReport,
+      originalPath,
+      candidatePath,
+    )
+  }
+}

@@ -1,0 +1,185 @@
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+import { z } from 'zod'
+import { sameErasedModule } from './check-erased-module.mts'
+
+const REPOSITORY = fileURLToPath(new URL('../..', import.meta.url))
+const BASELINES = [
+  'eslint-suppressions.json',
+  'writing-rule-baseline.json',
+  'code-structure-baseline.json',
+  'readability-baseline.json',
+  'hard-coded-value-baseline.json',
+  'browser-signal-baseline.json',
+  'page-script-baseline.json',
+]
+const HANDWRITTEN = 'tests/quality/handwritten-javascript-baseline.json'
+const INVENTORY = 'docs/typescript-migration/inventory-current.json'
+const SCOPED_TESTS = z.object({ active_test: z.array(z.string()) })
+const QUALITY_CONTROL = z.object({
+  source: z.string(),
+  target: z.string(),
+  diagnostics: z.array(z.string()),
+})
+const BASELINE_REPORT = z.object({
+  testResults: z.array(
+    z.object({
+      status: z.string(),
+      name: z.string(),
+      assertionResults: z.array(z.object({ status: z.string() })),
+    }),
+  ),
+})
+
+function readJson(path: string): unknown {
+  return JSON.parse(readFileSync(path, 'utf8'))
+}
+
+function writeJson(path: string, value: unknown): void {
+  writeFileSync(path, JSON.stringify(value, null, 2) + '\n')
+}
+
+function activeTests(): Set<string> {
+  const serialized = execFileSync(
+    process.execPath,
+    ['tests/quality/scope-reconcile.mjs', '--javascript-scope'],
+    { cwd: REPOSITORY, encoding: 'utf8' },
+  )
+  const scope: unknown = JSON.parse(serialized)
+  const { active_test } = SCOPED_TESTS.parse(scope)
+
+  return new Set(active_test)
+}
+
+function baselinePassed(
+  entries: z.infer<typeof BASELINE_REPORT>['testResults'],
+  source: string,
+): boolean {
+  const path = resolve(REPOSITORY, source)
+  const result = entries.find(({ name }) => name === path)
+  if (result?.status !== 'passed' || result.assertionResults.length === 0) {
+    return false
+  }
+
+  return result.assertionResults.every(({ status }) => status === 'passed')
+}
+
+function changes(plan: string, report: string): Map<string, string> {
+  const selected = new Map<string, string>()
+  const existing = activeTests()
+  const { testResults } = BASELINE_REPORT.parse(readJson(report))
+  const lines = readFileSync(plan, 'utf8').trim().split('\n')
+  for (const line of lines) {
+    const raw: unknown = JSON.parse(line)
+    const { source, target, diagnostics } = QUALITY_CONTROL.parse(raw)
+    const eligible = existing.has(source) && diagnostics.length === 0
+    const movesOnlyExtension =
+      source.endsWith('.test.mjs') &&
+      target === source.replace(/\.mjs$/u, '.mts')
+    if (!eligible || !movesOnlyExtension) {
+      continue
+    }
+
+    if (baselinePassed(testResults, source)) {
+      selected.set(source, target)
+    }
+  }
+
+  return selected
+}
+
+function renameKey(key: string, selected: ReadonlyMap<string, string>): string {
+  const separator = key.indexOf(' ')
+  const source = separator < 0 ? key : key.slice(0, separator)
+  const target = selected.get(source)
+  if (target === undefined) {
+    return key
+  }
+
+  const suffix = key.slice(source.length)
+
+  return target + suffix
+}
+
+function transferMetadata(selected: ReadonlyMap<string, string>): void {
+  for (const name of BASELINES) {
+    const path = 'tests/quality/' + name
+    const before = z.record(z.string(), z.unknown()).parse(readJson(path))
+    const after = Object.fromEntries(
+      Object.entries(before).map(([key, value]) => [
+        renameKey(key, selected),
+        value,
+      ]),
+    )
+    if (Object.keys(after).length !== Object.keys(before).length) {
+      throw new Error(
+        'A destination already has an independent baseline in ' + path,
+      )
+    }
+
+    if (JSON.stringify(before) !== JSON.stringify(after)) {
+      writeJson(path, after)
+    }
+  }
+
+  const inventory = z.record(z.string(), z.unknown()).parse(readJson(INVENTORY))
+  for (const [source, target] of selected) {
+    const record = inventory[source]
+    inventory[target] = record ?? { role: 'active_test', owner: 'quality' }
+    delete inventory[source]
+  }
+
+  writeJson(INVENTORY, inventory)
+  const handwritten = z
+    .record(z.string(), z.number())
+    .parse(readJson(HANDWRITTEN))
+  for (const source of selected.keys()) {
+    const folder = dirname(source)
+    const amount = handwritten[folder]
+    if (amount === undefined || amount < 1) {
+      throw new Error(
+        'The previous test is missing from the count for ' + folder,
+      )
+    }
+
+    if (amount === 1) {
+      delete handwritten[folder]
+    } else {
+      handwritten[folder] = amount - 1
+    }
+  }
+
+  writeJson(HANDWRITTEN, handwritten)
+}
+
+function moveTests(selected: ReadonlyMap<string, string>): void {
+  for (const [source, target] of selected) {
+    const original = readFileSync(source, 'utf8')
+    if (existsSync(target) || !sameErasedModule(original, original)) {
+      throw new Error(
+        'Cannot prepare an unchanged TypeScript candidate for ' + source,
+      )
+    }
+  }
+
+  for (const [source, target] of selected) {
+    renameSync(source, target)
+    process.stdout.write(source + ' -> ' + target + '\n')
+  }
+}
+
+const [, , plan, report] = process.argv
+if (!plan || !report) {
+  throw new Error(
+    'Usage: prepare-mechanical-tests.mts PLAN.ndjson BASELINE.json',
+  )
+}
+
+const selected = changes(plan, report)
+if (selected.size > 0) {
+  moveTests(selected)
+  transferMetadata(selected)
+}

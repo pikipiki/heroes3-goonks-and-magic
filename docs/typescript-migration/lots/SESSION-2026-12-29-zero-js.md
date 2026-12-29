@@ -396,3 +396,12 @@ originales de ces trois tests sont conservés dans le dossier local indiqué
 par `/private/tmp/goonk-261229-p09-review-held-path`. Les sept demandes
 incomplètes restent enregistrées et aucune réservation n’a été relancée.
 Continuer P08/P09 sur sa branche de préparation.
+
+
+L’outillage P09 en cours de préparation utilise `plan-mechanical-typescript`
+pour cribler les sources actives, `check-erased-module` pour comparer leur
+AST exécutable et `verify-migrated-vitest` pour comparer les titres et les
+résultats. Les fichiers de destination doivent être matérialisés avant
+l’analyse ESLint typée. Le contrôle TypeScript inclut les tests `.mts` à la
+racine de `tests/`. La preuve automatique couvre les cinq tests du second
+pilote reçus et validés, et le traitement en masse reste à poursuivre.

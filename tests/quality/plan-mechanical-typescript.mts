@@ -1,0 +1,217 @@
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync } from 'node:fs'
+import { extname, relative, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+import typescript from 'typescript'
+import { z } from 'zod'
+
+import { sameErasedModule } from './check-erased-module.mts'
+
+import type { CompilerOptions, Diagnostic } from 'typescript'
+
+const REPOSITORY = fileURLToPath(new URL('../..', import.meta.url))
+const QUALITY_CONFIG = resolve(REPOSITORY, 'tsconfig.quality.json')
+const SCOPE_COMMAND = 'tests/quality/scope-reconcile.mjs'
+const BATCH_SIZE = 50
+const ACTIVE_SCOPE = z.object({
+  active_tool: z.array(z.string()),
+  active_test: z.array(z.string()),
+  design_prototype: z.array(z.string()),
+})
+
+function candidates(requested: readonly string[]): string[] {
+  const serialized = execFileSync(
+    process.execPath,
+    [SCOPE_COMMAND, '--javascript-scope'],
+    {
+      cwd: REPOSITORY,
+      encoding: 'utf8',
+    },
+  )
+  const rawScope: unknown = JSON.parse(serialized)
+  const scope = ACTIVE_SCOPE.parse(rawScope)
+  const planned = [
+    ...scope.active_tool,
+    ...scope.active_test,
+    ...scope.design_prototype,
+  ]
+  const supported = planned.filter((path) => /\.(?:mjs|jsx)$/u.test(path))
+  if (!requested.length) {
+    return supported
+  }
+
+  const allowed = new Set(supported)
+  for (const path of requested) {
+    if (!allowed.has(path)) {
+      throw new Error('The active migration inventory does not include ' + path)
+    }
+  }
+
+  return [...new Set(requested)]
+}
+
+function replacement(path: string): string {
+  const suffix = extname(path)
+  const target = suffix === '.jsx' ? '.tsx' : '.mts'
+
+  return resolve(REPOSITORY, path.slice(0, -suffix.length) + target)
+}
+
+function diagnosticText(diagnostic: Diagnostic): string {
+  const message = typescript.flattenDiagnosticMessageText(
+    diagnostic.messageText,
+    '\n',
+  )
+  const { file, start, code } = diagnostic
+  if (!file || start === undefined) {
+    return `TS${code}: ${message}`
+  }
+
+  const location = file.getLineAndCharacterOfPosition(start)
+  const filename = relative(REPOSITORY, file.fileName)
+
+  return `${filename}(${location.line + 1},${location.character + 1}): TS${code}: ${message}`
+}
+
+function compilerOptions(): CompilerOptions {
+  const read = typescript.readConfigFile(
+    QUALITY_CONFIG,
+    typescript.sys.readFile,
+  )
+  if (read.error) {
+    throw new Error(diagnosticText(read.error))
+  }
+
+  const config: unknown = read.config
+  const parsed = typescript.parseJsonConfigFileContent(
+    config,
+    typescript.sys,
+    REPOSITORY,
+  )
+  const [first] = parsed.errors
+  if (first) {
+    throw new Error(diagnosticText(first))
+  }
+
+  return parsed.options
+}
+
+function assertionsBeforeCompile(
+  path: string,
+  target: string,
+  source: string,
+): void {
+  if (existsSync(target)) {
+    throw new Error('The destination already exists for ' + path)
+  }
+
+  if (target.endsWith('.tsx')) {
+    return
+  }
+
+  if (!sameErasedModule(source, source)) {
+    throw new Error(
+      'The mechanical rename cannot preserve executable code in ' + path,
+    )
+  }
+}
+
+export function checkVirtualTypescript(
+  virtual: ReadonlyMap<string, string>,
+  options = compilerOptions(),
+): Map<string, string[]> {
+  const results = new Map<string, string[]>()
+  const host = typescript.createCompilerHost(options)
+  const nativeGetSourceFile = host.getSourceFile
+  const nativeFileExists = host.fileExists
+  const nativeReadFile = host.readFile
+
+  host.getSourceFile = function getSourceFile(
+    name,
+    language,
+    onError,
+    create,
+  ): typescript.SourceFile | undefined {
+    const source = virtual.get(name)
+    if (source !== undefined) {
+      return typescript.createSourceFile(name, source, language)
+    }
+
+    return nativeGetSourceFile(name, language, onError, create)
+  }
+
+  host.fileExists = function fileExists(name): boolean {
+    return virtual.has(name) || nativeFileExists(name)
+  }
+
+  host.readFile = function readFile(name): string | undefined {
+    return virtual.get(name) ?? nativeReadFile(name)
+  }
+
+  const engineContracts = [
+    resolve(REPOSITORY, 'src/browser/battle-sprite-bounds.d.mts'),
+    resolve(REPOSITORY, 'src/browser/engine-globals.d.mts'),
+  ]
+  const rootNames = [...virtual.keys(), ...engineContracts]
+  const project = typescript.createProgram(rootNames, options, host)
+  const diagnostics = typescript.getPreEmitDiagnostics(project)
+  for (const diagnostic of diagnostics) {
+    const file = diagnostic.file?.fileName
+    if (!file) {
+      throw new Error(diagnosticText(diagnostic))
+    }
+
+    const existing = results.get(file) ?? []
+    existing.push(diagnosticText(diagnostic))
+    results.set(file, existing)
+  }
+
+  return results
+}
+
+function typecheck(
+  batch: readonly string[],
+  options: CompilerOptions,
+): Map<string, string[]> {
+  const virtual = new Map<string, string>()
+  const results = new Map<string, string[]>()
+  for (const path of batch) {
+    const target = replacement(path)
+    try {
+      const source = readFileSync(resolve(REPOSITORY, path), 'utf8')
+      assertionsBeforeCompile(path, target, source)
+      virtual.set(target, source)
+    } catch (error) {
+      results.set(target, [String(error)])
+    }
+  }
+
+  const checked = checkVirtualTypescript(virtual, options)
+
+  return new Map([...results, ...checked])
+}
+
+function main(requested: readonly string[]): void {
+  const selected = candidates(requested)
+  const options = compilerOptions()
+  for (let start = 0; start < selected.length; start += BATCH_SIZE) {
+    const batch = selected.slice(start, start + BATCH_SIZE)
+    const diagnostics = typecheck(batch, options)
+    for (const path of batch) {
+      const target = replacement(path)
+      const messages = diagnostics.get(target) ?? []
+      const result = {
+        source: path,
+        target: relative(REPOSITORY, target),
+        diagnostics: messages,
+      }
+      process.stdout.write(JSON.stringify(result) + '\n')
+    }
+  }
+}
+
+const entry = resolve(process.argv[1] ?? '')
+if (entry === fileURLToPath(import.meta.url)) {
+  main(process.argv.slice(2))
+}
