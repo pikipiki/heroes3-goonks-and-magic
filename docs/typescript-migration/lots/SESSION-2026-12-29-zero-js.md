@@ -1616,3 +1616,21 @@ signalé deux usages à typer ou à vérifier. Le parcours des machines
 de guerre a une proposition sans diagnostic, en rejeu Chromium
 sur le même paquet du jeu avant et après le port. Le lot conserve
 58 ports et 1078 fichiers JavaScript actifs.
+
+## Reçus de migration des suites ERA
+
+Le témoin Wayfarer conserve son empreinte d’origine et la preuve
+du port. Son AST effacé et son unique cas Node correspondent
+exactement. Le contrôle de l’inventaire ERA passe avec huit cas
+verts et le saut existant qui dépend des sources TUM externes.
+Les pièces lues depuis le checkout léger ont été matérialisées
+depuis les objets Git, avec leurs empreintes historiques.
+
+Le préparateur calcule maintenant les deux empreintes après le
+rejeu Node identique des suites ERA. L’AST effacé est comparé à
+la source du commit et un reçu existant doit correspondre. Deux
+ports de la première vague ont confirmé la création des reçus et
+la stabilité au rejeu. Le consolidateur inclut le registre et
+rejoue l’inventaire ERA après une mise à jour. Le premier essai
+Chromium des machines de guerre s’est arrêté avant le menu avec
+le JavaScript d’origine. Ce port reste à vérifier et hors du lot.

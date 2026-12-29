@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url'
 
 import { z } from 'zod'
 import { sameErasedModule } from './check-erased-module.mts'
+import { recordEraTestBindings } from './mechanical-era-bindings.mts'
 import { planMechanicalImports } from './mechanical-import-plan.mts'
 import { sameNodeTestOutcomes } from './mechanical-node-outcomes.mts'
 
@@ -299,4 +300,7 @@ const selected = changes(plan, report)
 if (selected.size > 0) {
   const moved = moveTests(selected)
   transferMetadata(moved)
+  if (statSync(report).isDirectory()) {
+    recordEraTestBindings(moved)
+  }
 }

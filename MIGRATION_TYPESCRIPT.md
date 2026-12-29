@@ -20,6 +20,8 @@ Le registre G2 suit les dépendances TypeScript des témoins. Le
 contrôle des parcours résout les entrées comme le lanceur CI.
 Le contrat commun des parcours natifs décrit le navigateur, les
 actions de test et l’état réellement publié par le moteur.
+Les suites ERA migrées conservent leurs empreintes historiques
+et associent chaque port vérifié à sa nouvelle empreinte.
 
 Traiter d’abord les helpers et les contrats de mocks dans l’ordre
 de leurs dépendances. Pour chaque envoi, fournir les diagnostics

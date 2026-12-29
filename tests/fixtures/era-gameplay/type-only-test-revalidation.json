@@ -67,6 +67,10 @@
     "sourceSha256": "4cd564f9056a9f6c3f22b246e168dd394ec69103322d1b3a615c9c817d73562d",
     "targetSha256": "0efd1c48d7700a3f6aef90e283fff8366fa1a3ed515e17b4ec2a81757d5a9d98"
   },
+  "tests/era-wayfarer260.test.mjs": {
+    "sourceSha256": "0115ce57582cc40394b242e3a79b812348723fbb51a092dd22d84169c5237835",
+    "targetSha256": "7aaf4de111540bbe006468f25acdeb7f6053d1ad0b85c468beac36f0322f2d30"
+  },
   "tests/era-wog-options-native.test.mjs": {
     "sourceSha256": "1ae28580b56670d1c7de6671efdde54cf3e7911eb7e147b1550a8965abdef2bc",
     "targetSha256": "61dc4b93b64bee84e29e0ea3b0e8519d2543399c0610b9f18267969484bc8a30"
