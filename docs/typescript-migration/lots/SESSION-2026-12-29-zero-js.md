@@ -475,3 +475,28 @@ La préparation P08/P09 est à `4c389ca4` avec sept outils et 103 suites.
 Les trois dernières suites des PR #226 et #228 gardent leurs vingt cas
 Vitest. Le JavaScript émis du moteur de sélection ne diffère pas. Les
 1063 fichiers gelés ont été vérifiés octet par octet.
+
+Le worker seul est sur `origin/main` à `538d11f3`. Sa
+[qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52461818432)
+a validé le code `f6759f8` et la couverture de 1115 modules. Le
+[contrôle Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52465086787)
+a réussi. Le [parcours Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52467735339)
+continue sur ce même commit. Le lot C attend sa conclusion.
+
+Le candidat C `882725e3` a lancé son [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52467845338).
+Le premier passage a relevé des sorties dépendantes du répertoire
+de génération. La racine du générateur est désormais explicite. Le
+deuxième a relevé une mesure manquante pour le rapporteur de couverture.
+Quatre cas synthétiques exercent le rapporteur à 100 % aux quatre
+critères. Les traces CDP du moteur natif et l’archive compilée sont
+conservées. Les 1 036 tests Node du passage suivant n’ont signalé
+aucun échec. La mise en forme du rapporteur est corrigée et ses quatre
+mesures restent à 100 %. Attendre la conclusion sur `882725e3`.
+
+La préparation P08/P09 est à `37768a3b`. Elle comprend 103 suites, deux
+fixtures et neuf outils P08 vérifiés, ainsi que les règles TypeScript
+qui interdisent les minuteurs et les effets React. Les PR #123, #226
+et #228 ont été fermées avec leurs remplacements vérifiés. Le lot des
+commentaires est préparé sur `af179dc4` avec 158 décisions dont l’aperçu
+vérifie les empreintes et l’AST. Aucun retrait de commentaire n’a été
+appliqué sur cette branche de préparation.

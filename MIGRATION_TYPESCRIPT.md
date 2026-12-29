@@ -768,8 +768,8 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | Terminée sur `64b93ed`. Pages et Safari ont validé le montage mobile TypeScript. |
 | P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | Bibliothèque et adaptateurs en TypeScript. `src/ui` supprimé. Pages et Safari ont validé le lot. |
 | P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | Terminé. La référence compte zéro écriture applicative de HTML en texte. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) et [Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) valident `a24e59a99`. |
-| P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | Chargeur et catalogue de démarrage publiés et vérifiés. Worker Pages maintenu par le projet et trois ponts Emscripten à migrer. Rapprocher l’inventaire du stockage, des workers et du multijoueur. |
-| P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | 17 modules dans `src/scripts` et sept outils vérifiés sur la branche de préparation. |
+| P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | Worker TypeScript qualifié et poussé seul sur `main`. Pages en cours. Trois ponts Emscripten compilés et vérifiés localement. Le précontrôle natif exact est en cours. |
+| P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | 17 modules dans `src/scripts` et neuf outils vérifiés sur la branche de préparation. |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | 103 suites préparées et vérifiées. Passe mécanique en cours. |
 | B00 à B06 | Caractériser puis refactorer le backend Node en DDD et le typer | G0 à G5 avant refactoring | B00 à B06 vérifiés sur `9ce5e52`, avec le moteur Linux. Publication du relais soumise à accord séparé |
 | C01 à C04 | Auditer et réduire les commentaires, créer ADR et issues, fermer les exceptions | G0 à G5 avant nettoyage | Audit préparatoire P01-07 terminé. 1 468 commentaires classés, aucun retrait. Nettoyage après les portes qualité |
@@ -897,3 +897,28 @@ La préparation P08/P09 est à `4c389ca4` avec sept outils et 103 suites.
 Les trois dernières suites des PR #226 et #228 gardent leurs vingt cas
 Vitest. Le JavaScript émis du moteur de sélection ne diffère pas. Les
 1063 fichiers gelés ont été vérifiés octet par octet.
+
+Le worker seul est sur `origin/main` à `538d11f3`. Sa
+[qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52461818432)
+a validé le code `f6759f8` et la couverture de 1115 modules. Le
+[contrôle Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52465086787)
+a réussi. Le [parcours Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52467735339)
+continue sur ce même commit. Le lot C attend sa conclusion.
+
+Le candidat C `882725e3` a lancé son [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52467845338).
+Le premier passage a relevé des sorties dépendantes du répertoire
+de génération. La racine du générateur est désormais explicite. Le
+deuxième a relevé une mesure manquante pour le rapporteur de couverture.
+Quatre cas synthétiques exercent le rapporteur à 100 % aux quatre
+critères. Les traces CDP du moteur natif et l’archive compilée sont
+conservées. Les 1 036 tests Node du passage suivant n’ont signalé
+aucun échec. La mise en forme du rapporteur est corrigée et ses quatre
+mesures restent à 100 %. Attendre la conclusion sur `882725e3`.
+
+La préparation P08/P09 est à `37768a3b`. Elle comprend 103 suites, deux
+fixtures et neuf outils P08 vérifiés, ainsi que les règles TypeScript
+qui interdisent les minuteurs et les effets React. Les PR #123, #226
+et #228 ont été fermées avec leurs remplacements vérifiés. Le lot des
+commentaires est préparé sur `af179dc4` avec 158 décisions dont l’aperçu
+vérifie les empreintes et l’AST. Aucun retrait de commentaire n’a été
+appliqué sur cette branche de préparation.
