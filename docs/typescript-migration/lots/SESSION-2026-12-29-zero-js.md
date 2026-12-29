@@ -1424,3 +1424,10 @@ migrées. Elles conservent 19 cas et le même AST exécutable. Les
 Le lot compte 87 ports et laisse 1049 fichiers JavaScript actifs.
 Poursuivre la réconciliation du septième groupe de la troisième
 vague puis ses corrections, avec les mêmes portes de validation.
+
+Sur `3aac7d63a`, le témoin des services React conserve trois cas
+exacts. Les 11 cas des suites services, menu de jeu et combat, le
+strict et le lint passent. Le transfert de la référence de lisibilité
+du test de politique d’interaction, omis dans son premier commit,
+est enregistré. Le lot totalise 88 ports et laisse 1048 fichiers
+actifs. GitHub confirme que le groupe `52585054682` est en cours.
