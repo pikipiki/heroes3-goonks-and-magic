@@ -217,7 +217,7 @@ it('covers check-cpp-quality, check-cpp-coverage, and pack-spell-icons scripts',
     vi.doMock('../../scripts/cpp-coverage-ratchet.mjs', () => ({
       runCoverageCheck: () => pass,
     }))
-    await import('../../scripts/check-cpp-coverage.mjs')
+    await import('../../scripts/check-cpp-coverage.mts')
 
     expect(process.exitCode).toBe(pass ? 0 : 1)
   }

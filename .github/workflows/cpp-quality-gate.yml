@@ -10,7 +10,7 @@ on:
       - 'scripts/cpp-comment-scan.mjs'
       - 'docs/typescript-migration/cpp-comment-baseline.json'
       - 'scripts/cpp-quality-checks.mjs'
-      - 'scripts/check-cpp-coverage.mjs'
+      - 'scripts/check-cpp-coverage.mts'
       - 'scripts/cpp-coverage-ratchet.mjs'
       - '.github/workflows/cpp-quality-gate.yml'
   pull_request:
@@ -22,7 +22,7 @@ on:
       - 'scripts/cpp-comment-scan.mjs'
       - 'docs/typescript-migration/cpp-comment-baseline.json'
       - 'scripts/cpp-quality-checks.mjs'
-      - 'scripts/check-cpp-coverage.mjs'
+      - 'scripts/check-cpp-coverage.mts'
       - 'scripts/cpp-coverage-ratchet.mjs'
       - '.github/workflows/cpp-quality-gate.yml'
   workflow_dispatch:
@@ -70,7 +70,7 @@ jobs:
             llvm-cov report "$bin" -instr-profile="$profdata"
             llvm-cov export "$bin" -instr-profile="$profdata" -summary-only > "$out_dir/$(basename "$src" .cpp).json"
           done
-          node scripts/check-cpp-coverage.mjs work/vcmi-wasm/test/era/coverage-baseline.json "$out_dir"/*.json
+          node scripts/check-cpp-coverage.mts work/vcmi-wasm/test/era/coverage-baseline.json "$out_dir"/*.json
       - name: Run Cppcheck on standalone tests and changed ERA C++ files
         run: |
           set -euo pipefail

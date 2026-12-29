@@ -790,3 +790,8 @@ Le serveur de revue reçoit les deux modules compilés dans son dossier
 temporaire. Les URL restent les mêmes dans les pages du prototype. Les
 bundles sans renommage des identifiants sont identiques et les valeurs
 des deux langues ont été comparées. Il reste onze prototypes JavaScript.
+
+La commande de contrôle de couverture C++ passe en TypeScript. Son
+AST et sa sortie sont identiques dans les deux cas exécutés à 80 %
+et 79 %. Les huit cas Vitest gardent leurs résultats. Le moteur, les
+archives et la référence de couverture C++ sont conservés.

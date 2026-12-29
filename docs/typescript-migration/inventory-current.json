@@ -19121,11 +19121,12 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "scripts/check-cpp-coverage.mjs": {
+  "scripts/check-cpp-coverage.mts": {
     "control": "vitest",
-    "evidence": ".github/workflows/cpp-quality-gate.yml:13 (explicit path); .github/workflows/cpp-quality-gate.yml:25 (explicit path); classification evidence, execution proof separate",
+    "evidence": "Entrée CLI avec le même AST, les mêmes codes de retour et la couverture intégrale du point d’entrée.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "scripts/check-cpp-coverage.mjs"
   },
   "scripts/build-design-system.mts": {
     "role": "active_source",
