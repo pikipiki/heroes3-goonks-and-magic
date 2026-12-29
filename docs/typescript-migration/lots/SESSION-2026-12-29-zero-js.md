@@ -1740,6 +1740,14 @@ effacé et le lint sont vérifiés. Les sept cas des cinq suites ciblées
 passent sans saut et le projet qualité reste strict. Le lot compte
 73 ports et laisse 1063 fichiers JavaScript actifs.
 
+La fixture d’armée décrit les premiers boutons produits par la grille
+de sept emplacements. Le contrat reste au niveau du test. Il retire
+quatre diagnostics à la suite d’armée et permet de reprendre le témoin
+de changement de propriétaire. Les types des deux fonctions locales
+suffisent à passer le lint sans changer l’AST exécutable. Les deux cas
+Vitest d’origine passent à l’identique et le TypeScript strict passe.
+Le lot compte 74 ports et laisse 1062 fichiers JavaScript actifs.
+
 Le reviewer distingue les directives TypeScript des textes que les
 tests écrivent comme témoins. Le cas réel de `scripts-check-comments-100`
 atteint maintenant le strict et le lint, qui le renvoient en reprise.

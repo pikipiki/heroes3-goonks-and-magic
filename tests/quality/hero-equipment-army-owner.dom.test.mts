@@ -36,9 +36,11 @@ it.each([
     const armies = [firstArmy, otherArmy]
     const hero = { mode: 'hero', turn: true, heroWindow: firstHero, armies }
 
-    const amounts = () => screen.queryAllByRole('spinbutton')
+    const amounts: () => HTMLElement[] = () =>
+      screen.queryAllByRole('spinbutton')
 
-    const press = (control) => userEvent.click(control)
+    const press: (control: HTMLElement) => Promise<void> = (control) =>
+      userEvent.click(control)
 
     equipment.update(hero)
     await press(screen.getByRole('button', { name: /^Army/u }))

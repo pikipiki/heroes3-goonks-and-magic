@@ -39,6 +39,10 @@ export function splitToggle(): HTMLInputElement
 
 export function quantity(): HTMLInputElement
 
-export function armySlots(): [HTMLElement, ...HTMLElement[]]
+export function armySlots(): [
+  HTMLButtonElement,
+  HTMLButtonElement,
+  ...HTMLButtonElement[],
+]
 
 export function pasteQuantity(amount: string): Promise<void>
