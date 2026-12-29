@@ -1,4 +1,5 @@
 import { progressionOrders } from './engine/hero-orders.mjs'
+import type { SendOrder } from './engine/order-codes.mjs'
 import {
   campaignDialogDraft,
   renderCampaignDialogForm,
@@ -39,7 +40,7 @@ import type { PanelMount } from './ui/material-components.mjs'
 
 export interface DialogOptions {
   readonly root: HTMLElement
-  readonly command: (action: number, value?: number) => void
+  readonly command: SendOrder
   readonly pointer: (
     point: { readonly x: number; readonly y: number },
     clicks: number,

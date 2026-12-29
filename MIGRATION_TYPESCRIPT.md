@@ -130,6 +130,12 @@ Le registre associe maintenant l’ancien chemin à sa sortie TypeScript et
 le lint complet est vert. Reprendre le précontrôle et la qualification
 sur le commit corrigé. Le site sert toujours `08b83da7`.
 
+La qualification de `bab2de51` a arrêté le scénario de progression à
+320 px. L’adaptateur mobile tronquait les arguments des commandes de dialogue.
+Le montage transmet maintenant la fonction complète, avec l’identifiant de
+requête `42` du témoin de progression. Rejouer les témoins historiques sur
+la sortie émise corrigée avant de soumettre de nouveau le lot A.
+
 ## Conversion des 35 fichiers restants de P04, P05 et P07
 
 Convertir les fichiers entiers en TypeScript strict et retirer les anciennes
