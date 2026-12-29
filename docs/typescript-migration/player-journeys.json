@@ -474,6 +474,7 @@
         "web/lobby-requests.mjs",
         "web/mobile.mjs",
         "web/mobile-shell.mjs",
+        "web/mobile-shell-mount.mjs",
         "web/screen-orders.mjs",
         "web/root-size.mjs",
         "web/touch-geometry.mjs",
@@ -3645,6 +3646,7 @@
       "code": [
         "web/mobile-battle-view.mjs",
         "web/mobile-engine-events.mjs",
+        "web/mobile-portrait-battle.mjs",
         "web/mobile-scene-input.mjs",
         "web/battle-dual-view.mjs",
         "web/battle-dual-geometry.mjs",

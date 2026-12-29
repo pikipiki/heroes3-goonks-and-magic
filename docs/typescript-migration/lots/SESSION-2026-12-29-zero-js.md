@@ -10,8 +10,9 @@ Un pilote sous 15 réussites sur 20 est rejoué après amélioration de la deman
 Si DeepSeek ne répond plus ou si le solde est vide, poursuivre directement.
 Aucun appel de cette session. La publication du serveur du relais requiert un accord distinct.
 
-Prochaine action, extraire le rendu de combat en portrait puis le traitement
-des changements d’état et le montage. Le worker sera ensuite publié seul.
+Prochaine action, extraire les transitions et la coordination du montage
+restées dans `web/mobile.mjs`, puis déplacer l’entrée vers TypeScript.
+Le worker sera ensuite publié seul.
 
 ## Tri des pull requests
 
@@ -33,10 +34,15 @@ Le module `mobile-engine-events` reprend le témoin natif existant et traite
 les changements d’état au format de la fenêtre moteur. Le module
 `mobile-scene-input` fixe le contrat de projection et extrait le branchement
 des gestes. `mobile-battle-view` reprend la commande de changement de vue,
-ses libellés, son état pressé et son cycle de montage. Six suites ciblées
-passent, avec 36 tests et 100 % aux quatre mesures pour les trois sorties.
-Les 60 tests du registre DeepSeek passent. Le lot complet doit encore rejouer
-les témoins historiques de `web/mobile.mjs` sur le code exact.
+ses libellés, son état pressé et son cycle de montage.
+`mobile-portrait-battle` reprend le rendu et la projection du combat en
+portrait. `mobile-shell-mount` reprend le montage de la coque, l’ancrage du
+viewport et la création de la commande de vue de la ville.
+Huit suites ciblées passent, avec 40 tests et 100 % aux quatre mesures pour les
+cinq sorties. Les vérifications TypeScript strictes navigateur et qualité,
+le lint indexé et la réconciliation G0 passent. Les 60 tests du registre
+DeepSeek passent. Le lot complet doit encore rejouer les témoins historiques
+de `web/mobile.mjs` sur le code exact.
 
 Deux sources manuelles du lot initial restent sur 35 tant que les entrées
 `web/mobile.mjs` et `web/coi-serviceworker.js` sont présentes. Aucun lot

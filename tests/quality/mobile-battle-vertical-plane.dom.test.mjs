@@ -182,11 +182,14 @@ it('waits for the native battle planes before accepting targets on the vertical 
   const project = verticalBattleGeometry(width, height).project
   const enemyPoint = project(enemy)
 
+  vi.stubGlobal('devicePixelRatio', undefined)
   vi.advanceTimersByTime(450)
   environment.runFrame(500)
 
+  expect(canvas.setTransform).toHaveBeenLastCalledWith(1, 0, 0, 1, 0, 0)
   expect(canvas.fillRect).toHaveBeenCalledWith(0, 0, width, height)
 
+  vi.stubGlobal('devicePixelRatio', 1)
   await tapProjectedCell(hand, enemyPoint)
 
   expect(pointer).not.toHaveBeenCalled()

@@ -1,6 +1,4 @@
 import {
-  battlePictures,
-  battleSpriteBounds,
   creaturePreviews,
   forgetBattlePictures,
   shownWindowToken,
@@ -31,10 +29,9 @@ import {
 } from './screen-orders.mjs'
 import { orderCodes } from './engine/order-codes.mjs'
 import { escapeUI as escape } from './ui/primitives.mjs'
-import { createRootSize } from './root-size.mjs'
 import { createSceneControls } from './scene-controls.mjs'
 import { paintEnemyLosses } from './ui/battle-losses.mjs'
-import { createPanelMount, createUIElement } from './ui/material-components.mjs'
+import { createPanelMount } from './ui/material-components.mjs'
 import { createLoadingState } from './loading-state.mjs'
 import {
   useNavigation,
@@ -48,7 +45,7 @@ import {
   showBattleInspectionSheet,
   showRecruitAmountSummary,
 } from './ui/mui-runtime.mjs'
-import { createMobileShell } from './mobile-shell.mjs'
+import { mountMobileShell } from './mobile-shell-mount.mjs'
 import { createBattlePanel } from './battle-panel.mjs'
 import { isSelectedUnit } from './battle-shown-unit.mjs'
 import { chooseTarget, targetPickerNodes } from './battle-target-picker.mjs'
@@ -81,11 +78,9 @@ import {
 import { createBattleResult } from './battle-result.mjs'
 import { wordingFor } from './scene-action.mjs'
 import { sceneActionNodes } from './scene-actions.mjs'
-import { paintVerticalBattle, resetVerticalBattle } from './battle-vertical.mjs'
-import {
-  standardizeBackButtons,
-  normalizeReturnControls,
-} from './back-buttons.mjs'
+import { resetVerticalBattle } from './battle-vertical.mjs'
+import { paintMobilePortraitBattle } from './mobile-portrait-battle.mjs'
+import { normalizeReturnControls } from './back-buttons.mjs'
 import { createTownServices } from './town-services.mjs'
 import { createDialogPresentation } from './dialog-presentation.mjs'
 import { deleteSoloAutosave } from './runtime-scheduling.mjs'
@@ -156,11 +151,7 @@ import { battleGuidance } from './battle-guidance.mjs'
 import { createBattleDualView } from './battle-dual-view.mjs'
 import { createCreaturePresentation } from './creature-presentation.mjs'
 import { connectOverviewControls } from './map-overview-controls.mjs'
-import {
-  anchorMobileViewport,
-  createMapPan,
-  enableFullscreenOnPlay,
-} from './mobile-viewport.mjs'
+import { createMapPan, enableFullscreenOnPlay } from './mobile-viewport.mjs'
 import { createMobileTavern } from './mobile-tavern.mjs'
 import { renderResources } from './resources.mjs'
 import { createTownPortrait, supportsTownPortrait } from './town-portrait.mjs'
@@ -187,24 +178,9 @@ function mount() {
   installAutosave()
   void warmTownActionIcons()
   if (!window.goonkMobileActive) return
-  document.documentElement.classList.add('goonk-mobile')
-  const root = createMobileShell('fr')
-  document.body.append(root)
-  const sheet = root.querySelector('.mobile-sheet'),
-    body = sheet.querySelector('.sheet-body'),
-    sheetMount = createPanelMount(sheet, root)
-  standardizeBackButtons()
-  const rootSize = createRootSize(root)
   // One safe-area frame contains every absolute page and the shared controls.
-  const viewportFrame = document.createElement('div')
-  viewportFrame.id = 'mobile-viewport'
-  root.before(viewportFrame)
-  viewportFrame.append(root)
-  const viewportAnchor = anchorMobileViewport(viewportFrame)
-  const townZoom = createUIElement('button')
-  townZoom.className = 'town-zoom-control'
-  townZoom.dataset.ui = 'town-view'
-  root.querySelector('.mobile-play').append(townZoom)
+  const { root, sheet, body, sheetMount, rootSize, viewportAnchor, townZoom } =
+    mountMobileShell()
   root.addEventListener(
     'click',
     (event) => {
@@ -963,29 +939,15 @@ function mount() {
     paintedGeometry = null
   }
   function paintPortraitBattle(tracking) {
-    const width = scene.clientWidth,
-      height = scene.clientHeight
-    if (!width || !height) return false
-    const pixels = sceneSize.fit(
+    const next = paintMobilePortraitBattle({
       scene,
-      width,
-      height,
-      Math.min(devicePixelRatio || 1, 2),
-    )
-    ctx.setTransform(pixels.x, 0, 0, pixels.y, 0, 0)
-    const pictures = battlePictures()
-    const next = paintVerticalBattle(
-      ctx,
-      width,
-      height,
+      context: ctx,
+      size: sceneSize,
       state,
-      selectedPoint,
-      pictures.planes,
-      pictures.atlas,
-      pictures.cells,
-      battleSpriteBounds(),
-      tracking || director.frame(state, selectedPoint),
-    )
+      selected: selectedPoint,
+      director,
+      tracking,
+    })
     if (!next) return false
     verticalGeometry = next
     layout = { scale: next.scale }

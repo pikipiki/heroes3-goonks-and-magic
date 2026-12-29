@@ -2524,6 +2524,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/mobile-portrait-battle.mjs": {
+    "evidence": "src/browser/mobile-portrait-battle.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/mobile-press.mjs": {
     "evidence": "src/browser/mobile-press.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -2536,6 +2541,11 @@
   },
   "generated/web/mobile-scene-input.mjs": {
     "evidence": "src/browser/mobile-scene-input.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/mobile-shell-mount.mjs": {
+    "evidence": "src/browser/mobile-shell-mount.mts",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -5414,6 +5424,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/mobile-portrait-battle.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-battle-vertical-plane.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/mobile-press.mts": {
     "control": "emitted",
     "evidence": "tests/quality/press-edges.dom.test.mjs",
@@ -5429,6 +5445,12 @@
   "src/browser/mobile-scene-input.mts": {
     "control": "emitted",
     "evidence": "tests/quality/mobile-battle-and-gestures.dom.test.mjs et tests/quality/mobile-scene-input.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-shell-mount.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-viewport-compatibility.dom.test.mjs et tests/quality/mobile-battle-view-mount.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
