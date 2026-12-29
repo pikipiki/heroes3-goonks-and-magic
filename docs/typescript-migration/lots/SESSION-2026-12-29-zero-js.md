@@ -1295,3 +1295,12 @@ La branche compte 72 conversions et 1064 fichiers actifs. Les 1063
 fichiers gelés sont intacts. Les cinq premiers groupes de corrections
 de la deuxième vague n’ajoutent qu’un port rejoué, le Dragonling féerique.
 Attendre le rapprochement du sixième groupe avant le dernier tour.
+
+La passe gratuite actualisée des 25 suites utilisatrices des contrats
+d’armée et d’échange ne trouve aucun autre port prêt. Le rejeu P08
+attache désormais son commit de départ et les empreintes des fichiers
+avant et après le port, y compris les appelants et la couverture.
+Sur `f1f5eda45`, les dix cas de `screen-capture-process` passent et
+la preuve couvre cinq chemins. `verifier-empreintes-p08.py` vérifie
+le checkout avant application ou l’index après application. L’essai
+refuse une empreinte modifiée et un index resté au code d’origine.

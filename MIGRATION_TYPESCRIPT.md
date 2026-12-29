@@ -46,6 +46,8 @@ La sélection P08 comprend 50 offres pour DeepSeek et un port
 mécanique validé, avec 55 suites de référence vertes. Les envois et les
 relectures restent en file après les quatre vagues P09. Les scripts `build-ui` et
 `normalize-tum` attendent la migration de leur garde de lancement.
+Le rejeu P08 associe chaque port à son commit de départ et aux
+empreintes des fichiers vérifiés, appelants compris.
 Le contrat des fixtures d’armée retire 30 diagnostics de trois suites
 et les 37 cas existants des neuf suites utilisatrices passent.
 Le contrat des échanges permet le port mécanique du témoin de renvoi
