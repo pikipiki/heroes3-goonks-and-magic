@@ -1932,3 +1932,17 @@ Le rapport `candidat-screen-capture/lot-combine-tests.json` porte le
 SHA-256 `600cf58ac34ce8525551f7859fbe91252b2aa116a20b322bddf3c41a3297f453`.
 La quatrième vague reste en cours sur la branche P09. Le lot
 complet attend sa qualification et sa publication.
+
+Le premier groupe de la quatrième vague a proposé le port de
+`era-learning-stone.test.mjs`. Les deux cas passent sous Node 22.23.5
+sur Linux, sans saut, avec les mêmes résultats. Le compilateur montre
+néanmoins que le résultat de JSON.parse est `any`. Le relecteur
+applique désormais aux candidats Node dans `tests/*.test.mts` les
+mêmes règles d’usage non sûr déjà actives dans les autres projets
+TypeScript. Les onze tests du harnais, le lint indexé, le format et
+TypeScript strict passent. Le port reste différé sans nouvelle
+validation des entrées. Aucun reçu ni fichier soumis ne change.
+Le rapport local `revue-premiers-groupes/rejeu-linux-controle-verifie.json`
+porte le SHA-256 `39d432a55dc8436fb6973de7ac9ed4f31e1bff933f8b14a260cfb27f5e7ac286`.
+Docker Desktop a été arrêté après le rejeu, alors qu’aucun conteneur
+n’était actif.

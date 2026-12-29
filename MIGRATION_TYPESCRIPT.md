@@ -6,6 +6,14 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Priorité du 29 décembre pour la suite P08 à P10
 
+
+Le relecteur applique les règles existantes contre les valeurs
+`any` non vérifiées aux candidats Node sous `tests/*.test.mts`.
+Les onze cas du harnais passent. Le témoin de la Pierre de savoir
+passe ses deux cas sur Linux avec le même AST, mais son offre
+reste écartée. La valeur de fixture issue de JSON.parse garde le type
+`any` et doit être traitée avant l’intégration.
+
 Le port `build-ui` est préparé sur `migration/zero-js-build-ui-261229`.
 La branche retire un fichier JavaScript actif et en compte 1047 sur la
 base `3aac7d63a`. Les cinq sorties et les 20 cas existants sont

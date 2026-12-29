@@ -1,4 +1,4 @@
-import type { ESLint } from 'eslint'
+import type { TSESLint } from '@typescript-eslint/utils'
 
 export interface LintBaseline {
   readonly eslint: Record<string, Record<string, { count: number }>>
@@ -8,6 +8,6 @@ export interface LintBaseline {
 }
 
 export interface MechanicalLint {
-  readonly eslint: ESLint
+  readonly eslint: TSESLint.ESLint
   readonly baseline: LintBaseline
 }
