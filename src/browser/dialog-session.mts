@@ -1,13 +1,10 @@
 import { progressionOrders } from './engine/hero-orders.mjs'
-import type { SendOrder } from './engine/order-codes.mjs'
 import {
   campaignDialogDraft,
   renderCampaignDialogForm,
 } from './campaign-dialog-form.mjs'
-import type { CampaignDraft, CampaignIcon } from './campaign-dialog-form.mjs'
 import { closeCampaignMediaViewer } from './campaign-media.mjs'
 import { renderCommanderTree } from './commander-tree.mjs'
-import type { CommanderTree } from './commander-tree.mjs'
 import {
   createActions,
   createChoices,
@@ -15,15 +12,12 @@ import {
   createHeader,
   createMissingResources,
 } from './dialog-content.mjs'
-import type { DialogView } from './dialog-content.mjs'
 import {
   describePanel,
   holdPanel,
   releasePanel,
   rememberPanel,
 } from './dialog-panel.mjs'
-import type { PanelMemory } from './dialog-panel.mjs'
-import type { DialogPainter } from './dialog-painter.mjs'
 import {
   dialogDataOf,
   isCampaign,
@@ -32,10 +26,17 @@ import {
   isSummary,
   showsQuery,
 } from './dialog-state.mjs'
+import { renderExistingChildren } from './ui/render.mjs'
+
+import type { SendOrder } from './engine/order-codes.mjs'
+import type { CampaignDraft, CampaignIcon } from './campaign-dialog-form.mjs'
+import type { CommanderTree } from './commander-tree.mjs'
+import type { DialogView } from './dialog-content.mjs'
+import type { PanelMemory } from './dialog-panel.mjs'
+import type { DialogPainter } from './dialog-painter.mjs'
 import type { DialogData, NativeDialogState } from './dialog-state.mjs'
 import type { createProgressionChoices } from './progression-choices.mjs'
 import type { createTimer } from './timed-wait.mjs'
-import { renderExistingChildren } from './ui/render.mjs'
 import type { PanelMount } from './ui/material-components.mjs'
 
 export interface DialogOptions {

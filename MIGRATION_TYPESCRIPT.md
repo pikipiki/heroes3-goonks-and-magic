@@ -136,6 +136,10 @@ Le montage transmet maintenant la fonction complète, avec l’identifiant de
 requête `42` du témoin de progression. Les six comparaisons ciblées et les 25 témoins rejoués passent. Le lot A
 reprend le précontrôle et la qualification sur ce nouveau code exact.
 
+Le précontrôle du correctif a relevé l’ordre des imports de types du
+dialogue. Ils sont regroupés et la référence diminue de six occurrences.
+La sortie navigateur et ses preuves conservent leurs empreintes.
+
 Le worker Pages a sa source stricte dans `src/worker/`. Le paquet le sert
 à `/coi-serviceworker.js` avec l’injection habituelle du manifeste. Les
 preuves locales du lot B sont vertes. Ce lot attend la qualification,
@@ -828,3 +832,22 @@ Ne pas dupliquer l’état courant dans `CLAUDE.md`, `GEMINI.md`, les règles Cu
 > Dans le dépôt Heroes Goonk à jour, lis d’abord AGENTS.md et MIGRATION_TYPESCRIPT.md, puis les documents et le dernier relais qu’il indique. Résume le lot actuel, sa dernière validation et la prochaine action concrète. Si je te demande de poursuivre la migration, reprends uniquement le prochain lot autorisé, préserve le comportement, exécute ses validations et actualise le même point d’entrée avec un relais complet. Respecte les relais écrits à 10 %, 5 % et 3 % de tokens restants, ou les checkpoints préventifs si le compteur manque. Ne marque jamais un test non exécuté comme réussi.
 
 Les agents qui ouvrent le dépôt peuvent lire ces fichiers. Dans un chat web sans accès au dépôt, fournir ces documents à jour et les sources nécessaires ; le chat ne peut pas découvrir les changements Git tout seul. Une configuration de lecture est une instruction, pas une garantie que tous les produits ou toutes les versions l’exécuteront : vérifier à la reprise que l’assistant cite le bon lot et la bonne base.
+
+Le lot A a passé la [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52452543922)
+sur `a01b00ed`. Le commit de publication rattache à Pages la couverture
+vérifiée des 1115 modules de ce même arbre applicatif. Pages et Safari
+restent à confirmer après publication.
+
+Le candidat du worker est aligné sur `64b93ed`, publication du mobile
+qualifiée sur `a01b00ed`. Le précontrôle propre du worker attend la
+confirmation de Pages et Safari pour le lot A.
+
+Le premier précontrôle propre du worker a retrouvé une suite Node qui
+lisait directement `web/coi-serviceworker.js`. La suite utilise désormais
+le bundle TypeScript et son injection de manifeste. Les assertions de
+notification et de navigation restent identiques.
+
+La préparation des ponts natifs reprend le candidat worker `f6759f8`.
+La compilation et les preuves natives précédentes restent attachées aux
+mêmes sources, sorties et archive Emscripten. La qualification du lot C
+suivra la publication vérifiée du worker.
