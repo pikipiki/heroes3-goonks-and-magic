@@ -2055,3 +2055,9 @@ Le contrat de types des profils Archer permet de reprendre
 exécutable sont identiques. Le module JavaScript gelé garde
 les mêmes octets. L’inventaire passe à 91 ports et 1045
 fichiers JavaScript actifs.
+
+La suite du point fixe des dépendances ERA est reprise avec une
+déclaration fidèle du calcul de fermeture. Les trois cas et leur
+AST exécutable sont identiques. Le module JavaScript gelé garde
+les mêmes octets. La préparation compte 92 ports et 1044 fichiers
+JavaScript actifs.
