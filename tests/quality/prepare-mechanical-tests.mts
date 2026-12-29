@@ -16,6 +16,7 @@ const BASELINES = [
 ]
 const HANDWRITTEN = 'tests/quality/handwritten-javascript-baseline.json'
 const INVENTORY = 'docs/typescript-migration/inventory-current.json'
+const HISTORICAL = 'docs/typescript-migration/inventory-baseline.csv'
 const SCOPED_TESTS = z.object({ active_test: z.array(z.string()) })
 const QUALITY_CONTROL = z.object({
   source: z.string(),
@@ -146,6 +147,11 @@ function transferMetadata(selected: ReadonlyMap<string, string>): void {
   }
 
   const inventory = z.record(z.string(), z.unknown()).parse(readJson(INVENTORY))
+  const historical = new Set(
+    readFileSync(HISTORICAL, 'utf8')
+      .split('\n')
+      .map((line) => line.split(',')[0]),
+  )
   for (const [source, target] of selected) {
     const record = inventory[source]
     inventory[target] = record ?? {
@@ -154,7 +160,15 @@ function transferMetadata(selected: ReadonlyMap<string, string>): void {
       evidence:
         'Découverte et parité des tests exécutés dans le lot TypeScript.',
     }
-    delete inventory[source]
+    if (historical.has(source)) {
+      inventory[source] = {
+        role: 'removed',
+        owner: 'quality',
+        evidence: 'Suite migrée vers ' + target + ' avec les mêmes cas.',
+      }
+    } else {
+      delete inventory[source]
+    }
   }
 
   writeJson(INVENTORY, inventory)

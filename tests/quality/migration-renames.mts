@@ -24,17 +24,17 @@ const REGISTRY_ENTRY = z.object({ role: z.string() })
 const INVENTORY = z.record(z.string(), REGISTRY_ENTRY)
 const KEY_SEPARATOR = ' '
 
-function readGit(args: readonly string[]): string {
+function readGit(root: string, args: readonly string[]): string {
   return execFileSync('git', args, {
-    cwd: ROOT,
+    cwd: root,
     encoding: 'utf8',
     maxBuffer: 32 * 1024 * 1024,
   })
 }
 
-function configuredRoles(revision: string): Map<string, string> {
+function configuredRoles(root: string, revision: string): Map<string, string> {
   const roles = new Map<string, string>()
-  const [, ...rows] = readGit(['show', revision + ':' + HISTORICAL])
+  const [, ...rows] = readGit(root, ['show', revision + ':' + HISTORICAL])
     .trimEnd()
     .split('\n')
   for (const line of rows) {
@@ -44,7 +44,7 @@ function configuredRoles(revision: string): Map<string, string> {
     }
   }
 
-  const serialized = readGit(['show', revision + ':' + REGISTRY])
+  const serialized = readGit(root, ['show', revision + ':' + REGISTRY])
   const decoded: unknown = JSON.parse(serialized)
   for (const [path, { role }] of Object.entries(INVENTORY.parse(decoded))) {
     const prior = roles.get(path)
@@ -59,9 +59,10 @@ function configuredRoles(revision: string): Map<string, string> {
 export function verifiedMigrationRenames(
   revision: string,
   staged = false,
+  root = ROOT,
 ): ReadonlyMap<string, string> {
   const switches = staged ? ['--cached'] : []
-  const changes = readGit([
+  const changes = readGit(root, [
     'diff',
     ...switches,
     '--name-status',
@@ -89,7 +90,7 @@ export function verifiedMigrationRenames(
     return new Map()
   }
 
-  const exists = readGit([
+  const exists = readGit(root, [
     'ls-tree',
     '--name-only',
     revision,
@@ -101,7 +102,7 @@ export function verifiedMigrationRenames(
     return new Map()
   }
 
-  const roles = configuredRoles(revision)
+  const roles = configuredRoles(root, revision)
   const renames = new Map<string, string>()
   for (const [destination] of pairs) {
     const original = destination.replace(/\.mts$/u, '.mjs')
@@ -110,10 +111,10 @@ export function verifiedMigrationRenames(
       continue
     }
 
-    const before = readGit(['show', revision + ':' + original])
+    const before = readGit(root, ['show', revision + ':' + original])
     const after = staged
-      ? readGit(['show', ':' + destination])
-      : readFileSync(resolve(ROOT, destination), 'utf8')
+      ? readGit(root, ['show', ':' + destination])
+      : readFileSync(resolve(root, destination), 'utf8')
     if (sameErasedModule(before, after)) {
       renames.set(destination, original)
     }

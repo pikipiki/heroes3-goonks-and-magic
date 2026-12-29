@@ -425,3 +425,10 @@ l’hôte, réservé la place invitée et reçu les trames binaires des deux cô
 du vrai relais. Le test utilise un serveur TCP sur loopback et un registre
 en mémoire. La [CI du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/52453484476)
 a réussi. Le raccordement au moteur natif reste à vérifier.
+
+La deuxième passe mécanique P09 conserve 62 suites supplémentaires. Les
+50 suites Node conservent 76 résultats, les 12 suites Vitest conservent
+60 cas. TypeScript strict, lint et comparaison d’AST passent pour ces
+fichiers. Le registre historique marque la sortie des chemins JavaScript
+convertis. Les références de lint et de commentaires suivent les renommages
+prouvés, avec les mêmes empreintes et des comptes constants ou réduits.

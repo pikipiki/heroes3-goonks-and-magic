@@ -1260,7 +1260,7 @@
   "tests/era-source-vampire-clone.test.mjs goonk/namedSteps": 1,
   "tests/era-source-xp-admission.test.mjs goonk/namedSteps": 1,
   "tests/era-source-xp-cache14.test.mjs goonk/explicitPredicates": 1,
-  "tests/era-source35-inspect-contract.test.mjs goonk/namedSteps": 1,
+  "tests/era-source35-inspect-contract.test.mts goonk/namedSteps": 1,
   "tests/era-third-upgrade-costs.test.mjs goonk/namedConditions": 1,
   "tests/faction-hd-portraits.test.mjs goonk/namedSteps": 2,
   "tests/fixtures/era-gameplay/henchmen-math/wasm-model.js no-implicit-coercion": 2,

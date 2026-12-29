@@ -11807,11 +11807,6 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "tests/quality/battle-dual-view-geometry.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/battle-dual-view-layout.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -12241,11 +12236,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/creature-power.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/creature-presentation-advice.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -12430,11 +12420,6 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "tests/quality/faction-art.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/first-panel.mjs": {
     "evidence": "tests/quality/dialog-presentation-fixtures.mjs (import)",
     "owner": "test-fixtures",
@@ -12529,11 +12514,6 @@
   },
   "tests/quality/game-storage.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/game-text.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -12652,11 +12632,6 @@
   },
   "tests/quality/hero-equipment-henchman-transition.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/hero-equipment-markup.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -14398,11 +14373,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/scenario-details.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/scenario-filter-rows.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -14423,17 +14393,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/scenario-names.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/scenario-preview-source.test.mts": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/scenario-title.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -15120,11 +15080,6 @@
     "role": "active_test"
   },
   "tests/quality/transitions-and-recruits.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/troop-actions-node.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -18374,21 +18329,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/check-browser-signals.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs (test discovery); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/native-map-starts.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/spell-targeting-retreat.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/visual-changes-extra.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs Node discovery; targeted synthetic fixtures; remote execution pending",
     "owner": "quality",
@@ -18497,5 +18437,605 @@
     "evidence": "Contrôles mécaniques des annotations et des références historiques P08/P09.",
     "owner": "quality",
     "role": "active_tool"
+  },
+  "tests/army-bulk-native.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/army-bulk-native.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/army-bulk-native.test.mts."
+  },
+  "tests/army-upgrades.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 3 résultats des tests."
+  },
+  "tests/army-upgrades.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/army-upgrades.test.mts."
+  },
+  "tests/audit-output-safety.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/audit-output-safety.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/audit-output-safety.test.mts."
+  },
+  "tests/autocombat-spell-budget.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/autocombat-spell-budget.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/autocombat-spell-budget.test.mts."
+  },
+  "tests/battle-phase.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 7 résultats des tests."
+  },
+  "tests/battle-phase.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/battle-phase.test.mts."
+  },
+  "tests/copy-public-tree.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/copy-public-tree.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/copy-public-tree.test.mts."
+  },
+  "tests/era-artifact-prerequisite-source.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-artifact-prerequisite-source.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-artifact-prerequisite-source.test.mts."
+  },
+  "tests/era-bridge-roster8.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 2 résultats des tests."
+  },
+  "tests/era-bridge-roster8.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-bridge-roster8.test.mts."
+  },
+  "tests/era-campaign-artifact.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-campaign-artifact.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-campaign-artifact.test.mts."
+  },
+  "tests/era-campaign-chest.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-campaign-chest.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-campaign-chest.test.mts."
+  },
+  "tests/era-campaign-deployment.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-campaign-deployment.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-campaign-deployment.test.mts."
+  },
+  "tests/era-campaign-drawing-depth.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-campaign-drawing-depth.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-campaign-drawing-depth.test.mts."
+  },
+  "tests/era-campaign-executor.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-campaign-executor.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-campaign-executor.test.mts."
+  },
+  "tests/era-campaign-fire.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 2 résultats des tests."
+  },
+  "tests/era-campaign-fire.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-campaign-fire.test.mts."
+  },
+  "tests/era-campaign-runtime.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-campaign-runtime.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-campaign-runtime.test.mts."
+  },
+  "tests/era-campaign-slot-curse.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-campaign-slot-curse.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-campaign-slot-curse.test.mts."
+  },
+  "tests/era-campaign-terrain.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-campaign-terrain.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-campaign-terrain.test.mts."
+  },
+  "tests/era-campaign-timers.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-campaign-timers.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-campaign-timers.test.mts."
+  },
+  "tests/era-campaign-town-clock.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-campaign-town-clock.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-campaign-town-clock.test.mts."
+  },
+  "tests/era-campaign-town.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-campaign-town.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-campaign-town.test.mts."
+  },
+  "tests/era-campaign-type-hints.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-campaign-type-hints.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-campaign-type-hints.test.mts."
+  },
+  "tests/era-campaign-wandering.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-campaign-wandering.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-campaign-wandering.test.mts."
+  },
+  "tests/era-demonology-source.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-demonology-source.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-demonology-source.test.mts."
+  },
+  "tests/era-eighth-town-save-compatibility.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-eighth-town-save-compatibility.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-eighth-town-save-compatibility.test.mts."
+  },
+  "tests/era-emerald-damage-range.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 2 résultats des tests."
+  },
+  "tests/era-emerald-damage-range.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-emerald-damage-range.test.mts."
+  },
+  "tests/era-henchman-rules-native.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-henchman-rules-native.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-henchman-rules-native.test.mts."
+  },
+  "tests/era-inferno-source.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 3 résultats des tests."
+  },
+  "tests/era-inferno-source.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-inferno-source.test.mts."
+  },
+  "tests/era-mithril-native.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-mithril-native.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-mithril-native.test.mts."
+  },
+  "tests/era-mysterious-cave.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 2 résultats des tests."
+  },
+  "tests/era-mysterious-cave.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-mysterious-cave.test.mts."
+  },
+  "tests/era-native-closed-fixture.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 2 résultats des tests."
+  },
+  "tests/era-native-closed-fixture.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-native-closed-fixture.test.mts."
+  },
+  "tests/era-native-closed-upgrade-source.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 2 résultats des tests."
+  },
+  "tests/era-native-closed-upgrade-source.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-native-closed-upgrade-source.test.mts."
+  },
+  "tests/era-opening-order-native.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-opening-order-native.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-opening-order-native.test.mts."
+  },
+  "tests/era-original-retaliation157.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-original-retaliation157.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-original-retaliation157.test.mts."
+  },
+  "tests/era-positive-spell-query.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-positive-spell-query.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-positive-spell-query.test.mts."
+  },
+  "tests/era-primordial-state.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-primordial-state.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-primordial-state.test.mts."
+  },
+  "tests/era-sorceress316.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 3 résultats des tests."
+  },
+  "tests/era-sorceress316.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-sorceress316.test.mts."
+  },
+  "tests/era-source-creature-spell-power.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-source-creature-spell-power.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-source-creature-spell-power.test.mts."
+  },
+  "tests/era-source-defend.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-source-defend.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-source-defend.test.mts."
+  },
+  "tests/era-source-dragonfly241.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-source-dragonfly241.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-source-dragonfly241.test.mts."
+  },
+  "tests/era-source-weakness45-generic.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-source-weakness45-generic.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-source-weakness45-generic.test.mts."
+  },
+  "tests/era-source-weakness45.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-source-weakness45.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-source-weakness45.test.mts."
+  },
+  "tests/era-source-xp-rules.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 2 résultats des tests."
+  },
+  "tests/era-source-xp-rules.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-source-xp-rules.test.mts."
+  },
+  "tests/era-source241-custom-dispel-scope.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-source241-custom-dispel-scope.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-source241-custom-dispel-scope.test.mts."
+  },
+  "tests/era-source241-proxy-policy.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-source241-proxy-policy.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-source241-proxy-policy.test.mts."
+  },
+  "tests/era-source35-inspect-contract.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 6 résultats des tests."
+  },
+  "tests/era-source35-inspect-contract.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-source35-inspect-contract.test.mts."
+  },
+  "tests/era-sulfide-dragon-rule.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/era-sulfide-dragon-rule.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/era-sulfide-dragon-rule.test.mts."
+  },
+  "tests/mobile-effect-geometry.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/mobile-effect-geometry.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/mobile-effect-geometry.test.mts."
+  },
+  "tests/png-decode.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/png-decode.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/png-decode.test.mts."
+  },
+  "tests/resources.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 3 résultats des tests."
+  },
+  "tests/resources.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/resources.test.mts."
+  },
+  "tests/spell-schools.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests."
+  },
+  "tests/spell-schools.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migration de la même suite de tests vers tests/spell-schools.test.mts."
+  },
+  "tests/quality/battle-dual-view-geometry.dom.test.mts": {
+    "evidence": "Parité P09 après contrôle d’AST et de 5 résultats des tests.",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/check-browser-signals.test.mts": {
+    "evidence": "Parité P09 après contrôle d’AST et de 9 résultats des tests.",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/creature-power.test.mts": {
+    "evidence": "Parité P09 après contrôle d’AST et de 3 résultats des tests.",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/faction-art.test.mts": {
+    "evidence": "Parité P09 après contrôle d’AST et de 5 résultats des tests.",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/game-text.test.mts": {
+    "evidence": "Parité P09 après contrôle d’AST et de 5 résultats des tests.",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/hero-equipment-markup.test.mts": {
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests.",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/native-map-starts.test.mts": {
+    "evidence": "Parité P09 après contrôle d’AST et de 3 résultats des tests.",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/scenario-details.test.mts": {
+    "evidence": "Parité P09 après contrôle d’AST et de 22 résultats des tests.",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/scenario-names.dom.test.mts": {
+    "evidence": "Parité P09 après contrôle d’AST et de 3 résultats des tests.",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/scenario-title.test.mts": {
+    "evidence": "Parité P09 après contrôle d’AST et de 2 résultats des tests.",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/spell-targeting-retreat.test.mts": {
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests.",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/troop-actions-node.test.mts": {
+    "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests.",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/battle-action.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Même suite de tests active dans tests/battle-action.test.mts."
+  },
+  "tests/era-campaign-admission.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Même suite de tests active dans tests/era-campaign-admission.test.mts."
+  },
+  "tests/game-calendar.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Même suite de tests active dans tests/game-calendar.test.mts."
+  },
+  "tests/scenario-title.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Même suite de tests active dans tests/scenario-title.test.mts."
+  },
+  "tests/script-policy.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Même suite de tests active dans tests/script-policy.test.mts."
+  },
+  "tests/tum-browser-fixtures.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Même suite de tests active dans tests/tum-browser-fixtures.test.mts."
+  },
+  "tests/version-runtime.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Même suite de tests active dans tests/version-runtime.test.mts."
+  },
+  "tests/wog-adventure-maps.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Même suite de tests active dans tests/wog-adventure-maps.test.mts."
   }
 }

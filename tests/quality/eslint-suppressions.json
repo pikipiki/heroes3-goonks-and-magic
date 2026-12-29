@@ -1547,7 +1547,7 @@
       "count": 12
     }
   },
-  "tests/army-bulk-native.test.mjs": {
+  "tests/army-bulk-native.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -1557,7 +1557,7 @@
       "count": 5
     }
   },
-  "tests/army-upgrades.test.mjs": {
+  "tests/army-upgrades.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -1583,12 +1583,12 @@
       "count": 3
     }
   },
-  "tests/audit-output-safety.test.mjs": {
+  "tests/audit-output-safety.test.mts": {
     "id-length": {
       "count": 1
     }
   },
-  "tests/autocombat-spell-budget.test.mjs": {
+  "tests/autocombat-spell-budget.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -1633,7 +1633,7 @@
       "count": 18
     }
   },
-  "tests/battle-phase.test.mjs": {
+  "tests/battle-phase.test.mts": {
     "id-length": {
       "count": 3
     }
@@ -1683,7 +1683,7 @@
       "count": 2
     }
   },
-  "tests/copy-public-tree.test.mjs": {
+  "tests/copy-public-tree.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -1733,7 +1733,7 @@
       "count": 7
     }
   },
-  "tests/era-artifact-prerequisite-source.test.mjs": {
+  "tests/era-artifact-prerequisite-source.test.mts": {
     "id-length": {
       "count": 3
     }
@@ -1823,7 +1823,7 @@
       "count": 6
     }
   },
-  "tests/era-bridge-roster8.test.mjs": {
+  "tests/era-bridge-roster8.test.mts": {
     "id-length": {
       "count": 1
     }
@@ -1833,7 +1833,7 @@
       "count": 12
     }
   },
-  "tests/era-campaign-artifact.test.mjs": {
+  "tests/era-campaign-artifact.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -1843,7 +1843,7 @@
       "count": 8
     }
   },
-  "tests/era-campaign-chest.test.mjs": {
+  "tests/era-campaign-chest.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -1853,12 +1853,12 @@
       "count": 11
     }
   },
-  "tests/era-campaign-deployment.test.mjs": {
+  "tests/era-campaign-deployment.test.mts": {
     "id-length": {
       "count": 2
     }
   },
-  "tests/era-campaign-drawing-depth.test.mjs": {
+  "tests/era-campaign-drawing-depth.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -1873,12 +1873,12 @@
       "count": 7
     }
   },
-  "tests/era-campaign-executor.test.mjs": {
+  "tests/era-campaign-executor.test.mts": {
     "id-length": {
       "count": 2
     }
   },
-  "tests/era-campaign-fire.test.mjs": {
+  "tests/era-campaign-fire.test.mts": {
     "id-length": {
       "count": 5
     }
@@ -1933,7 +1933,7 @@
       "count": 19
     }
   },
-  "tests/era-campaign-runtime.test.mjs": {
+  "tests/era-campaign-runtime.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -1943,7 +1943,7 @@
       "count": 10
     }
   },
-  "tests/era-campaign-slot-curse.test.mjs": {
+  "tests/era-campaign-slot-curse.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -1968,32 +1968,32 @@
       "count": 15
     }
   },
-  "tests/era-campaign-terrain.test.mjs": {
+  "tests/era-campaign-terrain.test.mts": {
     "id-length": {
       "count": 2
     }
   },
-  "tests/era-campaign-timers.test.mjs": {
+  "tests/era-campaign-timers.test.mts": {
     "id-length": {
       "count": 2
     }
   },
-  "tests/era-campaign-town-clock.test.mjs": {
+  "tests/era-campaign-town-clock.test.mts": {
     "id-length": {
       "count": 2
     }
   },
-  "tests/era-campaign-town.test.mjs": {
+  "tests/era-campaign-town.test.mts": {
     "id-length": {
       "count": 2
     }
   },
-  "tests/era-campaign-type-hints.test.mjs": {
+  "tests/era-campaign-type-hints.test.mts": {
     "id-length": {
       "count": 2
     }
   },
-  "tests/era-campaign-wandering.test.mjs": {
+  "tests/era-campaign-wandering.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2063,7 +2063,7 @@
       "count": 10
     }
   },
-  "tests/era-demonology-source.test.mjs": {
+  "tests/era-demonology-source.test.mts": {
     "id-length": {
       "count": 1
     }
@@ -2113,12 +2113,12 @@
       "count": 17
     }
   },
-  "tests/era-eighth-town-save-compatibility.test.mjs": {
+  "tests/era-eighth-town-save-compatibility.test.mts": {
     "id-length": {
       "count": 2
     }
   },
-  "tests/era-emerald-damage-range.test.mjs": {
+  "tests/era-emerald-damage-range.test.mts": {
     "id-length": {
       "count": 3
     }
@@ -2168,7 +2168,7 @@
       "count": 13
     }
   },
-  "tests/era-henchman-rules-native.test.mjs": {
+  "tests/era-henchman-rules-native.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2218,7 +2218,7 @@
       "count": 2
     }
   },
-  "tests/era-inferno-source.test.mjs": {
+  "tests/era-inferno-source.test.mts": {
     "id-length": {
       "count": 4
     }
@@ -2348,7 +2348,7 @@
       "count": 9
     }
   },
-  "tests/era-mithril-native.test.mjs": {
+  "tests/era-mithril-native.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2383,7 +2383,7 @@
       "count": 7
     }
   },
-  "tests/era-mysterious-cave.test.mjs": {
+  "tests/era-mysterious-cave.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2398,12 +2398,12 @@
       "count": 3
     }
   },
-  "tests/era-native-closed-fixture.test.mjs": {
+  "tests/era-native-closed-fixture.test.mts": {
     "id-length": {
       "count": 1
     }
   },
-  "tests/era-native-closed-upgrade-source.test.mjs": {
+  "tests/era-native-closed-upgrade-source.test.mts": {
     "id-length": {
       "count": 3
     }
@@ -2433,7 +2433,7 @@
       "count": 4
     }
   },
-  "tests/era-opening-order-native.test.mjs": {
+  "tests/era-opening-order-native.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2458,12 +2458,12 @@
       "count": 1
     }
   },
-  "tests/era-original-retaliation157.test.mjs": {
+  "tests/era-original-retaliation157.test.mts": {
     "id-length": {
       "count": 1
     }
   },
-  "tests/era-positive-spell-query.test.mjs": {
+  "tests/era-positive-spell-query.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2488,7 +2488,7 @@
       "count": 11
     }
   },
-  "tests/era-primordial-state.test.mjs": {
+  "tests/era-primordial-state.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2533,7 +2533,7 @@
       "count": 2
     }
   },
-  "tests/era-sorceress316.test.mjs": {
+  "tests/era-sorceress316.test.mts": {
     "id-length": {
       "count": 3
     }
@@ -2553,17 +2553,17 @@
       "count": 3
     }
   },
-  "tests/era-source-creature-spell-power.test.mjs": {
+  "tests/era-source-creature-spell-power.test.mts": {
     "id-length": {
       "count": 2
     }
   },
-  "tests/era-source-defend.test.mjs": {
+  "tests/era-source-defend.test.mts": {
     "id-length": {
       "count": 2
     }
   },
-  "tests/era-source-dragonfly241.test.mjs": {
+  "tests/era-source-dragonfly241.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2593,12 +2593,12 @@
       "count": 2
     }
   },
-  "tests/era-source-weakness45-generic.test.mjs": {
+  "tests/era-source-weakness45-generic.test.mts": {
     "id-length": {
       "count": 2
     }
   },
-  "tests/era-source-weakness45.test.mjs": {
+  "tests/era-source-weakness45.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2618,22 +2618,22 @@
       "count": 45
     }
   },
-  "tests/era-source-xp-rules.test.mjs": {
+  "tests/era-source-xp-rules.test.mts": {
     "id-length": {
       "count": 2
     }
   },
-  "tests/era-source241-custom-dispel-scope.test.mjs": {
+  "tests/era-source241-custom-dispel-scope.test.mts": {
     "id-length": {
       "count": 2
     }
   },
-  "tests/era-source241-proxy-policy.test.mjs": {
+  "tests/era-source241-proxy-policy.test.mts": {
     "id-length": {
       "count": 2
     }
   },
-  "tests/era-source35-inspect-contract.test.mjs": {
+  "tests/era-source35-inspect-contract.test.mts": {
     "id-length": {
       "count": 12
     }
@@ -2658,7 +2658,7 @@
       "count": 2
     }
   },
-  "tests/era-sulfide-dragon-rule.test.mjs": {
+  "tests/era-sulfide-dragon-rule.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2855,7 +2855,7 @@
       "count": 5
     }
   },
-  "tests/mobile-effect-geometry.test.mjs": {
+  "tests/mobile-effect-geometry.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2898,7 +2898,7 @@
       "count": 1
     }
   },
-  "tests/png-decode.test.mjs": {
+  "tests/png-decode.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -3038,7 +3038,7 @@
       "count": 24
     }
   },
-  "tests/resources.test.mjs": {
+  "tests/resources.test.mts": {
     "id-length": {
       "count": 3
     }
@@ -3086,7 +3086,7 @@
       "count": 1
     }
   },
-  "tests/spell-schools.test.mjs": {
+  "tests/spell-schools.test.mts": {
     "id-length": {
       "count": 2
     }

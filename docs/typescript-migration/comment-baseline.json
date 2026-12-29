@@ -1143,7 +1143,7 @@
       "ecb57e2a8cc10acf13b3e008633eadc2dd7efd1a62120611b22e61d847c34b1e": 1,
       "64fb95f43de4e8551bea899d567de744b603356cc0e2dcb596a78e892b4bad2a": 1
     },
-    "tests/tum-browser-fixtures.test.mjs": {
+    "tests/tum-browser-fixtures.test.mts": {
       "80a6592243fa95f306e4c8aef50950bcc9e15ee963d51ee537d56699898bfa40": 1
     },
     "tests/wasm-constant.test.mjs": {

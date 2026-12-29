@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {priorBaselineKeys, verifiedMigrationRenames} from '../tests/quality/migration-renames.mts';
 
 const require = createRequire(import.meta.url);
 const {parse} = require('@babel/parser');
@@ -106,7 +107,11 @@ export function main(args) {
       if (error.status !== 128) throw error;
       console.log('Baseline bootstrap: no reference at the supplied base commit.');
     }
-    if (previous && growth(baseline.files,previous.files).length) throw Error('The committed comment baseline may only shrink.');
+    if (previous) {
+      const renames = verifiedMigrationRenames(base, false, root);
+      const previousFiles = priorBaselineKeys(previous.files, renames);
+      if (growth(baseline.files, previousFiles).length) throw Error('The committed comment baseline may only shrink.');
+    }
   }
   const delta = compareBaseline(report.files,baseline.files);
   if (delta.added.length) throw Error('New or changed comments are forbidden: '+JSON.stringify(delta.added));
