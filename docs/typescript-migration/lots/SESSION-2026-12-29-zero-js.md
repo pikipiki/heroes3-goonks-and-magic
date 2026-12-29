@@ -663,3 +663,16 @@ de transition de la matrice. Avec les 150 conversions du premier
 lot, il compte 163 ports préparés depuis P07. Il reste sur cette
 branche 1123 fichiers actifs en JavaScript, dont 38 sources
 d’outillage, 86 outils, 988 tests ou fixtures et 11 prototypes.
+
+Le précontrôle de `4d2e9013` est vert. La
+[qualification 52492400395](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52492400395)
+suit ce même commit. Le suivi conditionne la publication à sa réussite
+et la clôture du lot aux preuves Pages et Safari. Le deuxième lot est
+poussé sur `ddbe3e833`. Les huit cas ciblés du filtre AST et du lint
+mécanique passent. Le parcours des cartes hébergées a passé le type
+strict, le lint et l’équivalence d’AST. Le
+[rejeu 52492725380](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52492725380)
+sur `b48853c91` vérifie le moteur Linux, les données versionnées et
+l’égalité des sorties entre les deux entrées. Il précède le port du
+fichier dans le deuxième lot. L’inventaire reste à 1123 au point de
+reprise tant que ce port est en qualification ciblée.

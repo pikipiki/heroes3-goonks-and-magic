@@ -1085,3 +1085,8 @@ de transition de la matrice. Avec les 150 conversions du premier
 lot, il compte 163 ports préparés depuis P07. Il reste sur cette
 branche 1123 fichiers actifs en JavaScript, dont 38 sources
 d’outillage, 86 outils, 988 tests ou fixtures et 11 prototypes.
+
+Le premier lot P08/P09 est en [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52492400395)
+sur `4d2e9013`. Le second est sauvegardé sur `ddbe3e833`.
+Le [rejeu Linux des cartes hébergées](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52492725380)
+contrôle un candidat de ce deuxième lot sur une branche de preuve.
