@@ -51,6 +51,49 @@ test('rejects unsafe library types in a virtual candidate that compiles', async 
       expect.stringContaining('@typescript-eslint/no-unsafe-member-access'),
     ]),
   )
+
+  const rootTest = 'tests/mechanical-lint-probe.test.mts'
+  const rootSource = 'tests/mechanical-lint-probe.test.mjs'
+  const rootFilename = resolve(ROOT, rootTest)
+  const rootProject = virtualProject(new Map([[rootFilename, unsafe]]), OPTIONS)
+  const rootProblems = await lintMechanicalCandidate(
+    mechanicalLint(ROOT, rootProject),
+    rootSource,
+    rootTest,
+    unsafe,
+  )
+
+  expect(rootProblems).toEqual(
+    expect.arrayContaining([
+      expect.stringContaining('@typescript-eslint/no-unsafe-member-access'),
+    ]),
+  )
+})
+
+test('rejects unsafe parser results returned by a virtual TypeScript tool', async () => {
+  const source = 'scripts/mechanical-lint-probe.mjs'
+  const target = 'scripts/mechanical-lint-probe.mts'
+  const filename = resolve(ROOT, target)
+  const unsafe = [
+    'export function readLabel(text: string): { label: string } {',
+    '  return JSON.parse(text)',
+    '}',
+  ].join('\n')
+  const project = virtualProject(new Map([[filename, unsafe]]), OPTIONS)
+
+  const problems = await lintMechanicalCandidate(
+    mechanicalLint(ROOT, project),
+    source,
+    target,
+    unsafe,
+  )
+
+  expect(
+    project.getSemanticDiagnostics(project.getSourceFile(filename)),
+  ).toEqual([])
+  expect(problems).toContainEqual(
+    expect.stringContaining('@typescript-eslint/no-unsafe-return'),
+  )
 })
 
 test('locates repository rule failures without changing historical allowances', async () => {

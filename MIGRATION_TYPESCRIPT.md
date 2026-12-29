@@ -1752,3 +1752,9 @@ Le lot compte 68 ports et 1068 fichiers JavaScript actifs.
 Les reçus GitHub vérifiés vont de `52548910163` à `52563520828`.
 Les autres offres restent différées avec leurs diagnostics.
 Poursuivre les vagues et qualifier le lot groupé avant publication.
+
+La copie P08 applique le contrôle des valeurs non sûres à toutes
+les offres TypeScript. Les deux offres du groupe `52611434506`
+sont écartées à cause du `any` transmis par leurs parseurs ou
+chargeurs. Les rejeux suivants utilisent le relecteur corrigé.
+Les sources JavaScript soumises restent les mêmes.

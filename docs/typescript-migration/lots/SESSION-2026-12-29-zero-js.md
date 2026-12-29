@@ -1743,3 +1743,9 @@ de 54 suites Node et 40 suites Vitest sert à compléter le tri.
 La deuxième vague a rejoué les deux cas du Dragonling de rouille et
 les trois cas du combat vertical. Ces deux ports attendent la revue
 consolidée après réconciliation des groupes suivants.
+
+La copie P08 applique le contrôle des valeurs non sûres à toutes
+les offres TypeScript. Les deux offres du groupe `52611434506`
+sont écartées à cause du `any` transmis par leurs parseurs ou
+chargeurs. Les rejeux suivants utilisent le relecteur corrigé.
+Les sources JavaScript soumises restent les mêmes.
