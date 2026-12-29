@@ -1727,3 +1727,18 @@ vérifiées sur `de105178`, avec 409 cas de référence. Son SHA-256 est
 `8aee1709a40c86ab76bbf771b71e25aaa64eea41ef3eb71ed7acf97097dc25f6`.
 L’ancien plan est conservé dans `reservation-p09-cinquieme-avant-filtre-buffer`.
 Aucune offre n’a été envoyée pour cette cinquième vague.
+
+
+La sixième vague est prête dans `vague50-lot-sixieme`. Ses 50 sources
+publiques correspondent à `1aded72d9` et représentent 349 cas. Une
+source a déjà changé sur la branche publique de migration et ses neuf
+cas Vitest ont été confirmés sur ce code. La sélection ne contient
+aucun diagnostic lié au Buffer transmis au parseur JSON. Son SHA-256
+est `6e5feaac5164dbeb5c842efef93b50751268673103d07930e9f693179b7b3c4c`.
+Le lanceur attend le règlement et le rejeu de la cinquième vague.
+La consolidation attend les preuves et le relais de la cinquième.
+
+Sur `e16280a6f`, les quatre derniers ports ERA et l’inventaire
+passent leurs 16 cas sans saut. Le rapport TAP local
+`rejeu-era-preparation-e16280a6f.tap` porte le SHA-256
+`234c258444a45a73660883d354fc6fe4f27a204a07967179664423ebd1780edb`.
