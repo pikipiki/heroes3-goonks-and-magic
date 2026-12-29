@@ -1858,3 +1858,10 @@ Le lot compte 94 ports et 1042 fichiers JavaScript actifs.
 Les reçus GitHub vérifiés vont de `52595527146` à `52609683451`.
 Les autres offres restent différées avec leurs diagnostics.
 Poursuivre les vagues et qualifier le lot groupé avant publication.
+
+Le relecteur applique le contrôle des valeurs non sûres à toutes
+les offres TypeScript. Le rejeu des deux premières offres P08
+révèle du `any` transmis par leurs parseurs ou chargeurs. Ces deux
+ports restent différés et leurs fichiers JavaScript d’origine
+restent actifs. La quatrième vague P09 conserve ses quatre ports
+et ses sept cas vérifiés.
