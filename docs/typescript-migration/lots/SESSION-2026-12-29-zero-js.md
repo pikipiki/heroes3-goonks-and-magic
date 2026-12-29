@@ -764,3 +764,9 @@ avec le même château pris et le score 224. Le test exige un mur touché.
 La variante locale du thème de l’Observatoire passe aussi en TypeScript.
 Son bundle esbuild isolé est identique octet par octet. Il reste quatorze
 prototypes JavaScript. Le contrôle de HTML en texte a une référence vide.
+
+Le candidat TypeScript de la configuration ESLint se charge sur Node
+22.23.5, donne le même détail de règles et conserve ses 253 cas Vitest.
+Le contrôle d’écriture relève quatre noms de constantes et trois
+imports de types. La configuration JavaScript reste active. Le candidat
+et son correctif de chargement sont conservés sans nouvelle dérogation.
