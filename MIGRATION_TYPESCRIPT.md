@@ -20,12 +20,12 @@ a réconcilié ses huit entrées. Le
 [premier groupe de la vague de 50](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52548910163)
 a démarré dès le rapprochement. Cinq ports du quatrième essai
 et un port mécanique ont rejoint le lot, avec 33 cas à l’identique.
-Le deuxième tour de correction est en cours. Les premiers rejeux
-ont confirmé huit ports et 30 cas. Les preuves G2 et les parcours suivent
-les fichiers migrés et les reçus ERA préservent leurs empreintes.
-Le consolidateur intègre aussi le port mécanique des Dragonlings
-après la réconciliation, une seule fois. Les vagues en file actualisent
-les diagnostics et les signatures au premier envoi.
+La première vague est intégrée avec neuf ports et 32 cas à
+l’identique, dont le port mécanique des Dragonlings. Les 41
+autres fichiers restent différés avec leurs diagnostics. Les
+preuves G2, les parcours et les reçus ERA suivent les fichiers
+migrés. Le [premier groupe de la deuxième vague](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52564091711)
+est lancé avec les diagnostics et signatures actualisés.
 Une sélection P08 de 50 outils est prête
 avec 54 suites de référence vertes. Ses envois et relectures sont
 en file après les quatre vagues P09. Le pré-commit accepte les

@@ -1185,3 +1185,13 @@ Le lot compte 68 ports et 1068 fichiers JavaScript actifs.
 Les reçus GitHub vérifiés vont de `52548910163` à `52563520828`.
 Les autres offres restent différées avec leurs diagnostics.
 Poursuivre les vagues et qualifier le lot groupé avant publication.
+
+Le commit `608fb1d65` a passé le strict, le contrôle d’inventaire
+ERA et le pré-commit. Une seconde indexation avait échoué sur un
+ancien chemin déjà supprimé dans l’index. Le consolidateur garde
+désormais ce retrait déjà indexé, et la reprise a poussé le commit
+exact sans refaire les offres ni le port. Le
+[premier groupe de la deuxième vague](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52564091711)
+est lancé avec son instantané `contrats-0.json`.
+La passe gratuite actualisée des trois vagues en attente n’a
+trouvé aucun nouveau port mécanique. `main` reste à `de105178`.
