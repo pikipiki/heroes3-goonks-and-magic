@@ -113,7 +113,22 @@ export async function lintMechanicalCandidate(
   const historical = Object.fromEntries(pathAllowances)
   const rules = results.messages.map(({ ruleId, message }) => ruleId ?? message)
   const excess = excessRules(rules, historical, source)
+  const grouped = Map.groupBy(
+    results.messages,
+    ({ ruleId, message }) => ruleId ?? message,
+  )
+  const locations: string[] = []
+  for (const [rule, messages] of grouped) {
+    if (messages.length <= (allowedRules[rule]?.count ?? 0)) {
+      continue
+    }
+
+    for (const { line, column, message } of messages) {
+      locations.push(`${target}(${line},${column}): ${rule}: ${message}`)
+    }
+  }
+
   const structure = structureDiagnostics(lint.baseline, source, target, text)
 
-  return excess.concat(structure)
+  return excess.concat(locations, structure)
 }

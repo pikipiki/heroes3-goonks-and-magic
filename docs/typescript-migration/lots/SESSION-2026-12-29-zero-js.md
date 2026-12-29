@@ -1066,3 +1066,21 @@ sélecteur d’archive `4d2e9013`. La fusion conserve les deux historiques
 du relais. Le test du workflow, le contrôle d’équivalence et le
 comparateur de rapports TAP passent sur le résultat de la fusion.
 La publication du premier lot reste liée à sa qualification exacte.
+
+Priorité aux helpers puis au nouveau pilote DeepSeek Flash. Le
+préparateur ouvre les copies virtuelles `.mts` avec le projet strict,
+fournit les diagnostics positionnés et les signatures exportées et
+ordonne les helpers actifs avant leurs consommateurs. Le reviewer
+rend les diagnostics ESLint avec leur position, valide l’AST et
+refuse les augmentations globales inventées. Les types des signaux
+s’appuient sur les seuls contrats DOM effectivement lus.
+
+Le [premier envoi de sept helpers](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52496837538)
+a terminé sa réconciliation. Quatre réponses ont atteint la limite
+de 8192 jetons avant leur JSON final. La branche privée `aef9f72`
+vérifie désormais le registre et autorise 32768 jetons de sortie
+pour les envois P09 en effort faible. Les 38 tests du registre
+passent. Le
+[premier tour de correction des sept helpers](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52497293097)
+est déjà lancé. Préserver ses reçus et ses tentatives. La file
+d’attente d’architecture reste après la clôture publiée de P10.

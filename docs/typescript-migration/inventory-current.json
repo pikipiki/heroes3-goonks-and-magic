@@ -19758,5 +19758,16 @@
     "evidence": "Cas Vitest de parité des rapports TAP et de rejet des résultats changés.",
     "owner": "quality",
     "role": "active_test"
+  },
+  "tests/quality/prepare-deepseek-types-only.mts": {
+    "control": "native",
+    "evidence": "Analyse TypeScript stricte des copies et collecte des signatures pour les vagues DeepSeek.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/browser-signal-fixtures.d.mts": {
+    "evidence": "Contrats effaçables couvrant la simulation de signaux existante, vérifiés sous TypeScript strict.",
+    "owner": "quality",
+    "role": "active_test"
   }
 }
