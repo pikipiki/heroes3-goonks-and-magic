@@ -77,6 +77,9 @@ it('joins every Vitest shard before applying the coverage gate', () => {
   expect(reconcile).toMatch(/needs: .*measure-assembled/u)
   expect(reconcile).toContain('name: measure-candidate')
   expect(reconcile).toContain('name: measure-previous')
+  expect(reconcile).toContain('const key = join(root, source)')
+  expect(reconcile).toContain('assert.equal(report[key]?.path, key')
+  expect(reconcile).toContain('native[key] = report[key]')
 })
 
 it('runs each publication journey group once and keeps its artifacts', () => {
@@ -199,11 +202,10 @@ it('plays every listed journey with the real engine in both workflows', () => {
   expect(names).toEqual(lines.map((line) => line.split('|')[0]))
   expect(new Set(names).size).toBe(names.length)
 
-  const parts = execFileSync(
-    'bash',
-    ['tests/quality/engine-journeys.sh', '--parts'],
-    { cwd: root, encoding: 'utf8' },
-  )
+  const parts = execFileSync('bash', [`${folder}.sh`, '--parts'], {
+    cwd: root,
+    encoding: 'utf8',
+  })
 
   expect(JSON.parse(parts).map((part) => `${part}.txt`)).toEqual(
     readdirSync(`${root}/${folder}`),

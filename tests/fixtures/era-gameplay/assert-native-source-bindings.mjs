@@ -166,6 +166,13 @@ const revalidatedTests = new Map([
     ],
   ],
   [
+    'tests/era-henchmen-math-binary.test.mjs',
+    [
+      'eb2f857d9d0bbf3ae0f12650429bbb46cf80d6044053320a7370ec03ac1a0cb6',
+      'cd9111d9427fa5858fba339db54ce7f5c80b20356145bf07ded041d6f055ad0d',
+    ],
+  ],
+  [
     'tests/era-rogue-ambush-native.test.mjs',
     [
       'd0e6a137c0a477df3f74102a0954330c718710d42632027eb1a4f0f34e241e77',

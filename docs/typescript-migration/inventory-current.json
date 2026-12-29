@@ -11659,12 +11659,6 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/.storybook/preview.tsx": {
-    "evidence": "Contrat de configuration TypeScript strict avec comparaison des résultats des suites et de l’AST exécutable.",
-    "owner": "test-fixtures",
-    "role": "active_test",
-    "javascriptPredecessor": "tests/quality/.storybook/preview.jsx"
-  },
   "tests/quality/adaptive-select-geometry.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -17080,12 +17074,6 @@
     "owner": "quality",
     "role": "removed"
   },
-  "work/browser-tests/mage-guild-screen-cases.mts": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:67 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test",
-    "javascriptPredecessor": "work/browser-tests/mage-guild-screen-cases.mjs"
-  },
   "work/browser-tests/map-actions-layout-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
@@ -17702,12 +17690,6 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/saved-profile.mts": {
-    "evidence": "work/browser-tests/native-journey.mjs (import); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test",
-    "javascriptPredecessor": "work/browser-tests/saved-profile.mjs"
-  },
   "work/browser-tests/scenario-filter-state-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",
@@ -17734,12 +17716,6 @@
     "evidence": "work/browser-tests/material-screen-cases.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
-  },
-  "work/browser-tests/settled-capture.mts": {
-    "evidence": "work/browser-tests/cave-builder-states-compare.mjs (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test",
-    "javascriptPredecessor": "work/browser-tests/settled-capture.mjs"
   },
   "work/browser-tests/shared-battle-native-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/combat-2.txt (explicit path); classification evidence, execution proof separate",
@@ -19185,23 +19161,6 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/mechanical-candidate-lint.mts": {
-    "control": "native",
-    "evidence": "Contrôle ESLint du candidat virtuel dans la passe mécanique P08/P09.",
-    "owner": "quality",
-    "role": "active_tool"
-  },
-  "tests/quality/mechanical-candidate-lint.test.mts": {
-    "evidence": "tests/quality/vitest.config.mjs : découverte du contrat de lint.",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/mechanical-typescript-project.mts": {
-    "control": "native",
-    "evidence": "Contrôle TypeScript strict des fichiers virtuels de la passe mécanique P08/P09.",
-    "owner": "quality",
-    "role": "active_tool"
-  },
   "tests/quality/mechanical-import-plan.mts": {
     "control": "native",
     "evidence": "Contrôle des imports relatifs selon le plan, par AST et preuve de parité.",
@@ -19678,6 +19637,58 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Suite migrée vers tests/era-silence-cape.test.mts avec les mêmes cas."
+  },
+  "tests/quality/qualify-child-tool-coverage.mts": {
+    "role": "active_tool",
+    "control": "native",
+    "owner": "quality",
+    "evidence": "Réconciliation native avec captures Node authentiques et instantanés exacts des outils mesurés."
+  },
+  "tests/quality/compatibility-typed-reference.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Rattachement positif et négatif des références de tests ERA convertis en TypeScript."
+  },
+  "tests/quality/.storybook/preview.tsx": {
+    "evidence": "Contrat de configuration TypeScript strict avec comparaison des résultats des suites et de l’AST exécutable.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/.storybook/preview.jsx"
+  },
+  "work/browser-tests/mage-guild-screen-cases.mts": {
+    "evidence": "work/browser-tests/material-screen-cases.mjs:67 (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/mage-guild-screen-cases.mjs"
+  },
+  "work/browser-tests/saved-profile.mts": {
+    "evidence": "work/browser-tests/native-journey.mjs (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/saved-profile.mjs"
+  },
+  "work/browser-tests/settled-capture.mts": {
+    "evidence": "work/browser-tests/cave-builder-states-compare.mjs (import); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/settled-capture.mjs"
+  },
+  "tests/quality/mechanical-candidate-lint.mts": {
+    "control": "native",
+    "evidence": "Contrôle ESLint du candidat virtuel dans la passe mécanique P08/P09.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/mechanical-candidate-lint.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : découverte du contrat de lint.",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/mechanical-typescript-project.mts": {
+    "control": "native",
+    "evidence": "Contrôle TypeScript strict des fichiers virtuels de la passe mécanique P08/P09.",
+    "owner": "quality",
+    "role": "active_tool"
   },
   "tests/quality/playwright-relative-types.test.mts": {
     "role": "active_test",

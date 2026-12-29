@@ -30,5 +30,69 @@
     "revision": "9dfdf948edb6556acb16dff89b2df2bf6ede99d1",
     "artifact": 17982262297,
     "artifact_sha256": "768e854e66cd75ebcbf1fe93b7d40b4de7573d3bb11fa72f3e19a1e27e5297f9"
+  },
+  {
+    "path": "prettier.config.mts",
+    "source_sha256": "c3bca656b3e586875b2b05887eebebdcd55d3e45fcd59dac90d6d5b148c74e53",
+    "run": 52483763491,
+    "revision": "eccb7952e16dda247787003c981453844d55958e",
+    "artifact": 18129835053,
+    "artifact_sha256": "afd273652eaa9963cbfc735baeffac9dab3569f88a871f3b19522c5a6b867967"
+  },
+  {
+    "path": "tests/quality/check-format.mjs",
+    "source_sha256": "4ca0aa82a889e9e621cca4f52d4c0aae513075def9a6f521d0522684ec6aa784",
+    "run": 52483763491,
+    "revision": "eccb7952e16dda247787003c981453844d55958e",
+    "artifact": 18129835053,
+    "artifact_sha256": "afd273652eaa9963cbfc735baeffac9dab3569f88a871f3b19522c5a6b867967"
+  },
+  {
+    "path": "tests/quality/check-staged-lint.mjs",
+    "source_sha256": "34628b85de34d3bc92412300848af68251473f30ec096dbf534a89760dc26cc6",
+    "run": 52483763491,
+    "revision": "eccb7952e16dda247787003c981453844d55958e",
+    "artifact": 18129835053,
+    "artifact_sha256": "afd273652eaa9963cbfc735baeffac9dab3569f88a871f3b19522c5a6b867967"
+  },
+  {
+    "path": "tests/quality/git-quality.mjs",
+    "source_sha256": "c5bb9d6c241e9f6a61c9b5ef9a1a41d91d2265696983465da435b1be8a14bff6",
+    "run": 52483763491,
+    "revision": "eccb7952e16dda247787003c981453844d55958e",
+    "artifact": 18129835053,
+    "artifact_sha256": "afd273652eaa9963cbfc735baeffac9dab3569f88a871f3b19522c5a6b867967"
+  },
+  {
+    "path": "tests/quality/lint.mjs",
+    "source_sha256": "2a7899b2dbf52334e19e66af0ccc958c1b766366c0cfca8d570056bdd1b0de37",
+    "run": 52483763491,
+    "revision": "eccb7952e16dda247787003c981453844d55958e",
+    "artifact": 18129835053,
+    "artifact_sha256": "afd273652eaa9963cbfc735baeffac9dab3569f88a871f3b19522c5a6b867967"
+  },
+  {
+    "path": "tests/quality/no-set-timeout.mts",
+    "source_sha256": "7bee109acd679aa1fdd68a54ca829a0cf13a4f7a5fce51abd5c4f3d9ff1d8964",
+    "run": 52483763491,
+    "revision": "eccb7952e16dda247787003c981453844d55958e",
+    "artifact": 18129835053,
+    "artifact_sha256": "afd273652eaa9963cbfc735baeffac9dab3569f88a871f3b19522c5a6b867967"
+  },
+  {
+    "path": "tests/quality/no-use-effect.mts",
+    "source_sha256": "ceaf3bfe0958d7c52fa737a22bbfcfb05e196165249b97e63e42c79e165341a0",
+    "run": 52483763491,
+    "revision": "eccb7952e16dda247787003c981453844d55958e",
+    "artifact": 18129835053,
+    "artifact_sha256": "afd273652eaa9963cbfc735baeffac9dab3569f88a871f3b19522c5a6b867967"
+  },
+  {
+    "path": "work/browser-tests/retry-browser-crash.mjs",
+    "source_sha256": "10785930bff34cde7cdb19ed90b3fc8c96a2a5ea18f6a59454efabbb6baa6589",
+    "run": 52483763491,
+    "revision": "eccb7952e16dda247787003c981453844d55958e",
+    "artifact": 18129835053,
+    "artifact_sha256": "afd273652eaa9963cbfc735baeffac9dab3569f88a871f3b19522c5a6b867967"
   }
 ]

@@ -1760,7 +1760,7 @@
           },
           {
             "job": "node",
-            "file": "tests/game-calendar.test.mjs",
+            "file": "tests/game-calendar.test.mts",
             "test": "The calendar follows native seven-day weeks and four-week months at every boundary"
           }
         ]
@@ -1774,7 +1774,7 @@
           },
           {
             "job": "node",
-            "file": "tests/game-calendar.test.mjs",
+            "file": "tests/game-calendar.test.mts",
             "test": "No game date is invented for menus or incomplete snapshots"
           }
         ]
@@ -2319,7 +2319,7 @@
           },
           {
             "job": "node",
-            "file": "tests/army-upgrades.test.mjs",
+            "file": "tests/army-upgrades.test.mts",
             "test": "Bulk confirmation requires the complete cumulative budget including rare resources"
           }
         ]
@@ -2965,7 +2965,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/single-close-control.dom.test.mjs",
+            "file": "tests/quality/single-close-control.dom.test.mts",
             "test": "leaves the blacksmith with its single cross"
           }
         ]
@@ -3370,7 +3370,7 @@
         "proof": [
           {
             "job": "node",
-            "file": "tests/spell-targeting.test.mjs",
+            "file": "tests/spell-targeting.test.mts",
             "test": "Cancel only sends native cancellation, with no spell, creature order or mana mutation"
           },
           {
@@ -3498,7 +3498,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-battle-blur-move.dom.test.mjs",
+            "file": "tests/quality/mobile-battle-blur-move.dom.test.mts",
             "test": "requires a new battle preview after the window loses focus"
           }
         ]

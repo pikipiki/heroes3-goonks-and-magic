@@ -339,7 +339,7 @@ jobs:
             gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$(field .artifact)/zip" > "$RUNNER_TEMP/native.zip"
             printf '%s  %s\n' "$(field .artifact_sha256)" "$RUNNER_TEMP/native.zip" | sha256sum --check
             unzip -q -o "$RUNNER_TEMP/native.zip" -d "$RUNNER_TEMP/native/$(field .artifact)"
-            printf '%s\n' "$RUNNER_TEMP/native/$(field .artifact)/coverage-final.json" >> "$RUNNER_TEMP/native/reports.txt"
+            printf '%s\t%s\n' "$source" "$RUNNER_TEMP/native/$(field .artifact)/coverage-final.json" >> "$RUNNER_TEMP/native/reports.txt"
           done
           touch "$RUNNER_TEMP/native/reports.txt"
           cat > "$RUNNER_TEMP/combine.mjs" <<'JS'
@@ -358,8 +358,16 @@ jobs:
           const candidate = read('measures/measure-candidate/coverage-final.json')
           const previous = read('measures/measure-previous/coverage-final.json')
           const accepted = read('accepted/coverage-final.json')
-          const native = Object.assign({}, ...readFileSync(join(temporary, 'native/reports.txt'), 'utf8').split('\n').filter(Boolean)
-            .map((file) => JSON.parse(readFileSync(file, 'utf8'))))
+          const native = {}
+          const nativeReports = new Map()
+          for (const binding of readFileSync(join(temporary, 'native/reports.txt'), 'utf8').split('\n').filter(Boolean)) {
+            const [source, file] = binding.split('\t')
+            const report = nativeReports.get(file) ?? JSON.parse(readFileSync(file, 'utf8'))
+            nativeReports.set(file, report)
+            const key = join(root, source)
+            assert.equal(report[key]?.path, key, 'Native measure missing for ' + source)
+            native[key] = report[key]
+          }
           const changes = new Set(readFileSync(join(temporary, 'changes.txt'), 'utf8').trim().split('\n'))
           const complete = (entry) => {
             if (!entry) return false

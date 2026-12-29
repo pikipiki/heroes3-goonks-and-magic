@@ -34,9 +34,20 @@ test('uses the migrated TypeScript path when an old shell entry point remains', 
 test('runs a passing browser test once', () => {
   const spawn = vi.fn(() => ({ status: 0, stderr: '' }))
 
-  expect(runWithBrowserRetry('test.mjs', ['--flag'], spawn)).toBe(0)
-  expect(spawn).toHaveBeenCalledOnce()
-  expect(spawn.mock.calls[0][1]).toEqual(['test.mjs', '--flag'])
+  const previous = process.env.NODE_OPTIONS
+
+  vi.stubEnv('NODE_OPTIONS', '--no-warnings')
+
+  try {
+    expect(runWithBrowserRetry('test.mjs', ['--flag'], spawn)).toBe(0)
+    expect(spawn).toHaveBeenCalledOnce()
+    expect(spawn.mock.calls[0][1]).toEqual(['test.mjs', '--flag'])
+    expect(spawn.mock.calls[0][2].env.NODE_OPTIONS).toMatch(
+      /^--no-warnings --import=file:.*register-migrated-fixtures\.mts$/u,
+    )
+  } finally {
+    vi.stubEnv('NODE_OPTIONS', previous)
+  }
 })
 
 test('runs the test a second time only after a browser crash', () => {

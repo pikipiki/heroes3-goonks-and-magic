@@ -1188,6 +1188,65 @@ typés sont dans `/private/tmp/goonk-261229-mechanical-tool-contracts`.
 Lancer le précontrôle puis la qualification du lot sur le même SHA.
 Publier après la preuve Safari du lot C et la qualification verte.
 
+Le [précontrôle du premier lot](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52478660880)
+a relevé deux liens de test sur `057c0cfd`. Le test de disposition de
+l’archive appelle maintenant le même sélecteur que la préparation du
+paquet. La preuve ERA de l’expérience signée reconnaît exactement le
+SHA du témoin binaire adapté. L’empreinte historique et la validation
+des 452 observations restent exigées. Les quatre cas ciblés passent
+avec Node 22.23.5 et l’archive authentifiée du lot C. Un reçu altéré
+reste refusé. Relancer le précontrôle sur le candidat corrigé.
+
+Le deuxième [précontrôle P08/P09](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52479544326)
+a passé les suites Node. Il a relevé cinq chemins de tests dans le
+registre des parcours, le lancement isolé du relanceur Chromium et la
+référence de lint devenue inutilisée du test d’archive. Les parcours
+pointent vers les mêmes tests `.mts`. Le relanceur transmet les arguments,
+le code de retour et les options Node lorsqu’il est copié seul. Le
+chargeur de fixtures est présent dans le dépôt et se charge dans son
+usage habituel. La suppression de lint passe de deux occurrences à une.
+Les 38 tests ciblés passent sous Node 22.23.5. Le prochain contrôle
+reprend le même lot de 150 conversions sur le commit corrigé.
+
+Le [précontrôle du candidat](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52480589426)
+a passé les suites et les quatre partitions. La réconciliation a refusé
+neuf modules dont la mesure courante était incomplète. Les nouveaux cas
+couvrent les références ERA vers un test typé et les options Node déjà
+présentes au lancement. Les essais locaux avec Node 22.23.5 mesurent
+les neuf modules à 100 % aux quatre critères. Les tests de commandes
+exécutent les sources exactes dans des checkouts isolés. Leurs compteurs
+V8 sont rattachés par empreinte aux fichiers originaux. Les trois modules
+de configuration et de règles ont été exécutés directement.
+
+La prochaine action est de reproduire les huit mesures natives dans
+GitHub, de rattacher le reçu au registre et de relancer le précontrôle.
+Les suites ordinaires reprennent aussi la couverture de l’inventaire ERA.
+
+La [première mesure native distante](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52483244473)
+a passé ses 21 cas et les vérifications du lint sur un vrai historique Git.
+Le processus de fusion ne résolvait pas Vitest depuis le dossier des
+outils après une installation neuve. Le workflow raccorde ce dossier
+aux mêmes dépendances de qualité que lors de la mesure locale.
+
+Les huit mesures natives du premier lot sont liées au
+[workflow de preuve](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52483763491)
+sur `eccb7952`. Le reçu `18129835053` confirme la couverture
+complète à partir des exécutions Node et des copies exactes des sources.
+La réconciliation vérifie les empreintes des huit fichiers avant de
+reprendre les mesures. Les suites ordinaires couvrent la liaison ERA
+typée. Relancer le précontrôle complet du même lot.
+
+Le [précontrôle 52484145648](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52484145648)
+a validé les 1036 cas Node et la réconciliation de couverture des
+1116 modules aux quatre mesures. Le lint a relevé la forme de trois
+fichiers qui produisent ou exercent la preuve. Les règles d’écriture,
+le contrôle de structure et 16 tests ciblés passent après correction.
+La réconciliation ne reprend que la mesure dont le chemin et les
+octets ont été contrôlés, y compris si plusieurs mesures partagent
+le même ZIP. Les huit fichiers mesurés ont les mêmes octets. Le
+rejeu local des cinq mesures en sous-processus reste à 100 %.
+Relancer le précontrôle sur le commit corrigé, puis qualifier ce SHA.
+
 La préparation du deuxième lot commence par l’aperçu Storybook en TSX.
 Les quatre cas du panneau de confirmation gardent leurs résultats sur
 Chromium et WebKit. La comparaison d’AST reconnaît les parenthèses et
