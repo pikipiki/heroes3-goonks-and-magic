@@ -35,6 +35,17 @@ test('detects changed runtime values and optional chain boundaries', () => {
   ).toBe(false)
 })
 
+test('accepts a tuple contract around a literal without losing evaluation order', () => {
+  const original = 'export const rows = [[label(), record()]].map(present)'
+  const typed =
+    'export const rows = ([[label(), record()]] satisfies [string, Entry][]).map(present)'
+  const reordered =
+    'export const rows = ([[record(), label()]] satisfies [Entry, string][]).map(present)'
+
+  expect(sameErasedModule(original, typed)).toBe(true)
+  expect(sameErasedModule(original, reordered)).toBe(false)
+})
+
 test('erases JSX annotations while preserving the rendered expressions', () => {
   const original = 'export const Card = ({ label }) => <button>{label}</button>'
   const typed =

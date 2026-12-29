@@ -973,3 +973,9 @@ cas et le dock garde ses trois cycles sur chacun des deux navigateurs.
 Les huit accès de la fixture HTML du dock restent recensés sous le
 nom typé. La déclaration des captures décrit l’API Playwright utilisée
 par ce parcours. Le typage et le lint sont verts.
+
+La comparaison d’AST accepte les parenthèses requises par `satisfies`
+autour d’un littéral de tableau. Elle refuse toujours un changement
+d’ordre des expressions dans le tableau et les changements liés aux
+chaînes optionnelles. Les huit cas ciblés de comparaison, de lint
+et de réécriture des imports passent.

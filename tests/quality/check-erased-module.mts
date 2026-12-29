@@ -140,6 +140,7 @@ function normalizeGrouping(value: unknown): unknown {
   const keepEvaluation =
     expression.type === 'BinaryExpression' ||
     expression.type === 'AssignmentExpression' ||
+    expression.type === 'ArrayExpression' ||
     expression.type === 'JSXElement' ||
     expression.type === 'JSXFragment'
 
