@@ -1406,3 +1406,20 @@ absents, ambigus ou chevauchants et confie la source reconstruite
 au même contrôle canonique. Les 43 tests privés et les deux
 reconstructions exactes des offres de balisage passent. Les
 envois du troisième essai poursuivent leur format scellé.
+
+Le [troisième essai est réconcilié](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52534481820).
+Il confirme neuf ports sur 20 après deux corrections. Les
+87 cas Vitest et les sept cas Node gardent leurs résultats.
+Les onze autres offres sont différées. Les neuf ports font
+passer le deuxième lot à 51 conversions et 1085 fichiers
+JavaScript actifs. Les 1063 fichiers gelés restent intacts.
+Aucune qualification complète du lot n’a encore été déclenchée.
+
+Le [premier essai par extraits](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52535172265)
+est actif sur 20 autres fichiers et 75 cas de référence, après
+la passe mécanique. Il utilise le harnais privé `a9af759`.
+Les preuves sont dans
+`/private/tmp/goonk-261229-deepseek-flash-v3/essai-par-extraits-prepare`.
+La vague de 50 préparée pour le troisième essai est restée en
+attente. Reconstituer une sélection distincte si le seuil de
+15 est franchi. La publication reste `de105178`.

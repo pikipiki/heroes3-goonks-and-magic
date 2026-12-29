@@ -1648,3 +1648,9 @@ Le contrat du constructeur de règles de restriction décrit les
 métadonnées toujours présentes. L’offre de caractérisation les
 utilise avec le même AST et passe désormais le strict et le lint.
 Le format expérimental par extraits est vérifié sur deux offres.
+
+Le troisième essai confirme neuf ports sur 20 avec 94 cas
+identiques. Le deuxième lot atteint 51 conversions préparées et
+1085 fichiers actifs. L’essai par extraits est lancé sur
+20 autres fichiers et 75 cas de référence. La vague de 50 attend
+toujours au moins 15 réussites sur un essai.

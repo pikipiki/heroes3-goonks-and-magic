@@ -1,11 +1,25 @@
 import { expect, it } from 'vitest'
 import { classifyTooling } from './visual/tooling-graph.mjs'
 
-function makeIndex({ full = [], suitesByFile = {} } = {}) {
+type ToolingIndex = {
+  full: Set<string>
+  suitesByFile: Map<string, string[]>
+}
+
+function makeIndex({
+  full = [],
+  suitesByFile = {},
+}: {
+  full?: string[]
+  suitesByFile?: Record<string, string[]>
+} = {}): ToolingIndex {
   return {
     full: new Set(full),
     suitesByFile: new Map(
-      Object.entries(suitesByFile).map(([path, suites]) => [path, [...suites]]),
+      Object.entries(suitesByFile).map(([path, suites]): [string, string[]] => [
+        path,
+        [...suites],
+      ]),
     ),
   }
 }

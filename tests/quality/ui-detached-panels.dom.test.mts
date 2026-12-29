@@ -7,13 +7,20 @@ import {
   useScreenComponents,
 } from '../../web/ui/material-components.mjs'
 
-const settle = () => new Promise((resolve) => queueMicrotask(resolve))
+const settle: () => Promise<void> = () =>
+  new Promise<void>((resolve) => queueMicrotask(resolve))
 
-async function settleObservers() {
+async function settleObservers(): Promise<void> {
   for (let turn = 0; turn < 6; turn++) await settle()
 }
 
-function mountPanel() {
+function mountPanel(): {
+  owner: HTMLElement
+  panel: HTMLDivElement
+  dialog: HTMLDialogElement
+  save: HTMLButtonElement
+  onSave: ReturnType<typeof vi.fn>
+} {
   const owner = document.createElement('section')
   const panel = document.createElement('div')
   const dialog = document.createElement('dialog')
@@ -85,7 +92,7 @@ it('keeps a panel nested in another unmounted panel', async () => {
   dialog.close()
 })
 
-it.each(['mounted once', 'never mounted'])(
+it.each<'mounted once' | 'never mounted'>(['mounted once', 'never mounted'])(
   'releases a panel %s when its owner leaves the page',
   async (history) => {
     const { owner, panel, dialog } = mountPanel()

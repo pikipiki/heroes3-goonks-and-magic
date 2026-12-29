@@ -17,10 +17,10 @@ const wall = {
   actionLabel: 'Attack',
 }
 
-const confirmed = ([, , action]) => action === 1
+const confirmed: (entry: unknown[]) => boolean = ([, , action]) => action === 1
 
-let environment
-let game
+let environment: Awaited<ReturnType<typeof openGame>>['env']
+let game: Awaited<ReturnType<typeof openGame>>
 
 beforeAll(async () => {
   game = await openGame()

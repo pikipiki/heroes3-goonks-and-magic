@@ -12893,11 +12893,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/identifier-and-wait-characterization.test.mjs": {
-    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50646323377; remote validation pending",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/import-guard-ast-bound.test.mts": {
     "role": "active_test",
     "owner": "migration",
@@ -13225,11 +13220,6 @@
     "role": "active_test"
   },
   "tests/quality/mobile-battle-preview.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/mobile-battle-renounced.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -13674,21 +13664,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/no-hidden-native-markup.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/no-hidden-native-template.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/eslint.config.mjs:3 (import); tests/quality/no-hidden-native-template.test.mjs:3 (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
-  },
-  "tests/quality/no-hidden-native-template.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
   },
   "tests/quality/no-hidden-native-ui.mjs": {
     "control": "vitest",
@@ -15051,11 +15031,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/ui-detached-panels.dom.test.mjs": {
-    "evidence": "Vitest DOM coverage of panels unmounted with their controls retained",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/ui-dialog-and-purchase.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -15262,11 +15237,6 @@
   "tests/quality/visual-stability.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/visual-tooling-graph-classification.test.mjs": {
-    "evidence": "generic characterization or authentic coverage replay contract; cumulative qualification pending",
-    "owner": "migration",
     "role": "active_test"
   },
   "tests/quality/visual-tooling-graph-discovery.test.mjs": {
@@ -19937,5 +19907,74 @@
     "owner": "quality",
     "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
     "javascriptPredecessor": "tests/quality/required-and-closest.dom.test.mjs"
+  },
+  "tests/campaign-dialog-form.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/campaign-dialog-form.test.mjs"
+  },
+  "tests/campaign-dialog-form.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/campaign-dialog-form.test.mts avec les mêmes cas."
+  },
+  "tests/troop-actions.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/troop-actions.test.mjs"
+  },
+  "tests/troop-actions.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/troop-actions.test.mts avec les mêmes cas."
+  },
+  "tests/tum.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/tum.test.mjs"
+  },
+  "tests/tum.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/tum.test.mts avec les mêmes cas."
+  },
+  "tests/quality/identifier-and-wait-characterization.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/identifier-and-wait-characterization.test.mjs"
+  },
+  "tests/quality/ui-detached-panels.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/ui-detached-panels.dom.test.mjs"
+  },
+  "tests/quality/visual-tooling-graph-classification.test.mts": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/visual-tooling-graph-classification.test.mjs"
+  },
+  "tests/quality/no-hidden-native-markup.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/no-hidden-native-markup.test.mjs"
+  },
+  "tests/quality/no-hidden-native-template.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/no-hidden-native-template.test.mjs"
+  },
+  "tests/quality/mobile-battle-renounced.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/mobile-battle-renounced.dom.test.mjs"
   }
 }

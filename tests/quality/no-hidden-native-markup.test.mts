@@ -4,7 +4,7 @@ import noHiddenNativeMarkup from './no-hidden-native-markup.mjs'
 
 const linter = new Linter()
 const ruleId = 'goonk/no-hidden-native-markup'
-const config = {
+const config: Linter.Config = {
   plugins: {
     goonk: { rules: { 'no-hidden-native-markup': noHiddenNativeMarkup } },
   },

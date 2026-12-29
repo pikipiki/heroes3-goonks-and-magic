@@ -2,13 +2,20 @@ import { Linter } from 'eslint'
 import { expect, it } from 'vitest'
 import noFixedTestWait from './no-fixed-test-wait.mjs'
 import { restrictIdentifier } from './restrict-identifier.mjs'
+import type { Rule } from 'eslint'
 
 const restriction = restrictIdentifier(
   'blockedAction',
   'Use the supported action.',
 )
 
-const problems = (source, rule) => {
+const problems: (
+  source: string,
+  rule: Rule.RuleModule,
+) => Array<{ ruleId: string | null; messageId: string | undefined }> = (
+  source,
+  rule,
+) => {
   const linter = new Linter()
 
   return linter
@@ -24,7 +31,14 @@ const problems = (source, rule) => {
 
 const violation = { ruleId: 'probe/restriction', messageId: 'restricted' }
 
-it.each([
+it.each<
+  | 'export { "blockedAction" as publicAction } from "library";'
+  | 'export { publicAction as "blockedAction" } from "library";'
+  | 'const { blockedAction } = target;'
+  | 'target[blockedAction]();'
+  | 'class Service { ["blockedAction"]() {} }'
+  | 'class Service { "blockedAction" = true; }'
+>([
   'export { "blockedAction" as publicAction } from "library";',
   'export { publicAction as "blockedAction" } from "library";',
   'const { blockedAction } = target;',
@@ -44,7 +58,12 @@ it('distinguishes property access and unrestricted export names from display tex
   ).toEqual([])
 })
 
-it.each([
+it.each<
+  | 'await helper.wait(100);'
+  | 'await helper.sleep(0);'
+  | 'await helper.delay(10 + 5);'
+  | 'const methodName = "sleep"; await helper[methodName](100);'
+>([
   'await helper.wait(100);',
   'await helper.sleep(0);',
   'await helper.delay(10 + 5);',
@@ -53,7 +72,15 @@ it.each([
   expect(problems(source, noFixedTestWait)).toEqual([violation])
 })
 
-it.each([
+it.each<
+  | 'await signal.wait();'
+  | 'await wait("ready");'
+  | 'await helper.wait({ event: "ready", timeout: 1000 });'
+  | 'await helper.wait(() => ready);'
+  | 'await makeListener()();'
+  | 'await signal.waitForTask({ timeout: 1000 });'
+  | 'await helper[methodName](() => ready);'
+>([
   'await signal.wait();',
   'await wait("ready");',
   'await helper.wait({ event: "ready", timeout: 1000 });',

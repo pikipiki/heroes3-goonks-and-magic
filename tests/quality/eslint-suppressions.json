@@ -1663,7 +1663,7 @@
       "count": 2
     }
   },
-  "tests/campaign-dialog-form.test.mjs": {
+  "tests/campaign-dialog-form.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -3137,7 +3137,7 @@
       "count": 1
     }
   },
-  "tests/tum.test.mjs": {
+  "tests/tum.test.mts": {
     "id-length": {
       "count": 13
     }

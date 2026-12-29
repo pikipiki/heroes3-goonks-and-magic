@@ -4,14 +4,24 @@ import noHiddenNativeTemplate from './no-hidden-native-template.mjs'
 
 const linter = new Linter()
 const ruleId = 'goonk/no-hidden-native-template'
-const config = {
+const config: Linter.Config = {
   plugins: {
     goonk: { rules: { 'no-hidden-native-template': noHiddenNativeTemplate } },
   },
   rules: { [ruleId]: 'error' },
 }
 
-it.each([
+it.each<
+  | 'panel.innerHTML = `<button ${loading ? "hidden" : ""}>${label}</button>`'
+  | 'panel.innerHTML = `<button ${loading ? "" : "hidden"}>Open</button>`'
+  | 'panel.innerHTML = `<button ${loading && "hidden"}>Open</button>`'
+  | 'panel.innerHTML = `<button ${loading || "hidden"}>Open</button>`'
+  | 'panel.setHTML(`<aside style="color: red; ${active ? "" : "display: none"}">${body}</aside>`)'
+  | 'panel.setHTML(`<aside style="visibility: ${active ? "visible" : "hidden"}">${body}</aside>`)'
+  | 'panel.setHTML(`<aside hidden>${body}</aside>`)'
+  | 'panel.innerHTML = ready && `<aside style="visibility: ${mode ? "visible" : "hidden"}"></aside>`'
+  | 'import {renderMarkup as renderPanel} from "./ui/render.mjs"; renderPanel(panel, `<p ${expanded ? "" : "hidden"}>Text</p>`)'
+>([
   'panel.innerHTML = `<button ${loading ? "hidden" : ""}>${label}</button>`',
   'panel.innerHTML = `<button ${loading ? "" : "hidden"}>Open</button>`',
   'panel.innerHTML = `<button ${loading && "hidden"}>Open</button>`',
