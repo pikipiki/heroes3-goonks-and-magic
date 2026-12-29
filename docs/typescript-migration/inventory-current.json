@@ -19609,4 +19609,16 @@
     "owner": "quality",
     "evidence": "Quatre cas synthétiques exercent le rapporteur avec chaîne littérale, gabarit historique et preuves invalides. La couverture native du moteur reste mesurée par les parcours CDP."
   }
+,
+  "docs/design-prototypes/material3/serve-real.mjs": {
+    "role": "removed",
+    "owner": "design",
+    "evidence": "Même serveur local dans docs/design-prototypes/material3/serve-real.mts."
+  },
+  "docs/design-prototypes/material3/serve-real.mts": {
+    "role": "design_prototype",
+    "owner": "design",
+    "javascriptPredecessor": "docs/design-prototypes/material3/serve-real.mjs",
+    "evidence": "Contrôle strict et même AST exécutable. Les deux serveurs locaux rendent le même HTML et le même CSS."
+  }
 }

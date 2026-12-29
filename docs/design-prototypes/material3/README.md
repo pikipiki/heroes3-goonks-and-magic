@@ -5,7 +5,7 @@ La première galerie de modèles HTML illustratifs a été remplacée. Cette ver
 ## Aperçu jouable
 
 ```sh
-node docs/design-prototypes/material3/serve-real.mjs
+node docs/design-prototypes/material3/serve-real.mts
 ```
 
 Ouvrir `http://127.0.0.1:8941/real-preview.html`. Le jeu local doit déjà être préparé dans cet environnement. Le lanceur utilise une copie temporaire de l’archive moteur vérifiée ; il ne modifie pas le moteur en développement.

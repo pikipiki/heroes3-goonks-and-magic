@@ -18,6 +18,7 @@
   "include": ["tests/*.test.mts", "tests/quality/**/*.mts", "work/browser-tests/**/*.mts"],
   "exclude": ["tests/quality/node_modules"],
   "files": [
+    "docs/design-prototypes/material3/serve-real.mts",
     "tests/fixtures/era-gameplay/henchmen-math/test-math.cts",
     "prettier.config.mts",
     "src/browser/battle-sprite-bounds.d.mts",

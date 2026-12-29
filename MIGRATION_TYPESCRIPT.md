@@ -1131,3 +1131,10 @@ réussie sur `882725e3`. Le rapprochement `162322764364` atteste les
 1115 modules à 100 % aux quatre mesures. Le [workflow Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52473923810)
 et le parcours Safari doivent confirmer le commit publié avant de clore
 P07. Continuer les ports sur cette branche de préparation.
+
+Le lanceur des aperçus Material 3 est typé. Les deux serveurs locaux,
+chacun avec son répertoire, rendent le même HTML et le même CSS. Le
+compilateur vérifie les signaux de fermeture et l’AST exécutable est
+identique. Il reste treize prototypes JavaScript. Le candidat du lanceur
+de rejeu navigateur est différé par le cas sans argument et le type de
+retour de sa boucle. Il est conservé avec ses diagnostics.
