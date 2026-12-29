@@ -584,3 +584,25 @@ sur `eccb7952e`. L’artefact `18129835053` a l’empreinte
 `afd273652eaa9963cbfc735baeffac9dab3569f88a871f3b19522c5a6b867967`.
 Elles sont rattachées au candidat `1c1b67871` dans le registre. Son
 précontrôle reprend avant qualification et publication.
+
+La réconciliation du [précontrôle 52484145648](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52484145648)
+a validé 1116 modules aux quatre mesures. Le lint de trois fichiers
+de preuve est corrigé sans changer les huit sources liées à leurs reçus.
+La reprise d’une source dans le rapport natif est maintenant liée à son
+propre chemin, même en cas de ZIP partagé. Le précontrôle du candidat
+`6c5dcf5f` suit le [workflow 52485520574](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52485520574).
+La publication P08/P09 attend la qualification de ce même commit.
+
+Le deuxième lot est à `07639624`. Les trois fixtures de navigateur
+conservent leurs AST exécutables, les 72 cas de matrice, le parcours
+hors ligne et les empreintes des captures stables. Deux autres
+fixtures restent en JavaScript à ce stade. Le parcours de mise à jour
+mobile attend un appel de combat court et reçoit cinq paramètres.
+La comparaison du recrutement attend un nom accessible avec virgule
+et reçoit le nom suivi du coût. Les deux écarts existent sur la
+référence JavaScript. Les tests et leurs assertions sont conservés.
+Le réexamen des imports de types implicites a réduit 54 diagnostics
+par fichier, sans nouveau port entièrement strict lors de cette passe.
+C03 est préparé sur `2d800370` avec 88 décisions retirées dans 45
+sources actives après transfert en ADR. La référence passe de 909 à
+821 et les 63 cas gardent 60 réussites et trois cas ignorés.
