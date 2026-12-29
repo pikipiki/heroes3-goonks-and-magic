@@ -16535,11 +16535,6 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/battle-controls-fixture.mjs": {
-    "evidence": "work/browser-tests/compact-battle-controls-e2e.mjs:8 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "work/browser-tests/battle-director-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
@@ -19490,5 +19485,23 @@
     "owner": "quality",
     "role": "active_tool",
     "javascriptPredecessor": "tests/quality/no-use-effect.mjs"
+  },
+  "work/browser-tests/battle-controls-fixture.mts": {
+    "evidence": "Contrôle strict et même AST exécutable. Les parcours archivés conservent leurs imports historiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/battle-controls-fixture.mjs"
+  },
+  "work/browser-tests/register-migrated-fixtures.mts": {
+    "control": "native",
+    "role": "active_tool",
+    "owner": "browser-tests",
+    "evidence": "Résolution Node des renommages vérifiés importés par les parcours historiques gelés."
+  },
+  "tests/quality/infer-mechanical-dictionaries.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "native",
+    "evidence": "Inférence mécanique des dictionnaires initialement vides, vérifiée par typage et AST."
   }
 }

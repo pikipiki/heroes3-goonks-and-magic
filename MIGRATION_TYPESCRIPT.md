@@ -1037,3 +1037,11 @@ mêmes diagnostics. Le cliquet reconnaît sa règle sur l’ancien et le
 nouveau chemin pendant la comparaison des commits. Dix-neuf cas Vitest
 conservent leurs résultats, y compris le témoin natif sur Node 22.23.5,
 et les deux mesures natives c8 couvrent chacune les quatre critères.
+
+La fixture des commandes de combat passe en TypeScript strict. Les huit
+cas d’accessibilité et de disposition du commandant donnent les mêmes
+résultats avant et après sur Chromium et WebKit. Les fichiers de parcours
+gelés gardent leurs imports d’origine. Le lanceur résout le chemin typé à
+partir du registre si l’ancien module est absent. Le contrôle Node du
+lanceur garde ses quatre cas et l’AST exécutable de la fixture est identique.
+Le rejeu du troisième parcours utilise sa référence Git historique.

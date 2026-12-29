@@ -11,6 +11,7 @@ import {
   sameErasedModule,
 } from './check-erased-module.mts'
 import { inferCandidates } from './infer-mechanical-parameters.mts'
+import { inferDictionaryAnnotations } from './infer-mechanical-dictionaries.mts'
 import { inferStyleAnnotations } from './infer-mechanical-style.mts'
 
 import type { CompilerOptions, Diagnostic, Program } from 'typescript'
@@ -199,7 +200,31 @@ function inferredCandidates(
   options: CompilerOptions,
 ): Map<string, string> {
   const annotated = inferCandidates(virtual, options)
-  const project = virtualProject(new Map([...virtual, ...annotated]), options)
+  const inferred = new Map([...virtual, ...annotated])
+  const initial = virtualProject(inferred, options)
+  const initialChecker = initial.getTypeChecker()
+  const dictionaries = new Map<string, string>()
+  for (const [filename] of inferred) {
+    const source = initial.getSourceFile(filename)
+    if (!source) {
+      continue
+    }
+
+    const diagnostics = initial.getSemanticDiagnostics(source)
+    const candidate = inferDictionaryAnnotations(
+      source,
+      initialChecker,
+      diagnostics,
+    )
+    if (candidate !== source.text) {
+      dictionaries.set(filename, candidate)
+    }
+  }
+
+  const project =
+    dictionaries.size === 0
+      ? initial
+      : virtualProject(new Map([...inferred, ...dictionaries]), options)
   const checker = project.getTypeChecker()
   const changes = new Map<string, string>()
   for (const [filename, original] of virtual) {

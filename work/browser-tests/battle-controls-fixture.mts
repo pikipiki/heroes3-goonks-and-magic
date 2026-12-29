@@ -54,7 +54,7 @@ export const battle = {
   battleCells,
   battleUnits: [ally, enemy],
 }
-export async function readReference(revision) {
+export async function readReference(revision: string) {
   const folder = await mkdtemp(path.join(tmpdir(), 'goonk-battle-reference-'))
   const generated = execFileSync(
     'git',
@@ -66,7 +66,7 @@ export async function readReference(revision) {
     maxBuffer: 2 ** 30,
   })
   execFileSync('tar', ['-x', '-C', folder], { input: archive })
-  const overrides = {}
+  const overrides: Record<string, string> = {}
 
   for (const root of roots) {
     const directory = path.join(folder, root)
