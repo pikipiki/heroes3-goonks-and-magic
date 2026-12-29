@@ -1763,3 +1763,9 @@ Le lot compte 68 ports et 1068 fichiers JavaScript actifs.
 Les reçus GitHub vérifiés vont de `52548910163` à `52563520828`.
 Les autres offres restent différées avec leurs diagnostics.
 Poursuivre les vagues et qualifier le lot groupé avant publication.
+
+La vague `vague50-lot-suivant` a rejoué 4 ports et 10 cas à l’identique.
+Le lot compte 80 ports et 1056 fichiers JavaScript actifs.
+Les reçus GitHub vérifiés vont de `52564091711` à `52578626018`.
+Les autres offres restent différées avec leurs diagnostics.
+Poursuivre les vagues et qualifier le lot groupé avant publication.

@@ -23,6 +23,10 @@
     "sourceSha256": "8c07cf85b33c0de5bb9fe300943671cc837956ba095661b1e5ea811abcb2c7e9",
     "targetSha256": "30afcbe906b8e1be9ae694b6bc93cca5309085bc2f64884670055fa69ac6281d"
   },
+  "tests/era-faerie-dragonling.test.mjs": {
+    "sourceSha256": "14d4b9e4b6f3e9ef38858e9026d1dcefcd8304cbfae0c7516a61cf3018ef906a",
+    "targetSha256": "ae70c1ec82bdbcc93b776c025dc6bcf22ba750e6d4f1b1263843b18db026f407"
+  },
   "tests/era-final-experience.test.mjs": {
     "sourceSha256": "565dc86b3c7f9aff2c4e721b1407c43870511ff6add0ca56501ff81acdc14b72",
     "targetSha256": "61d917a16d907733c42a3455dc5aa21ed324a89f628b916f08de7b405fa24de8"
@@ -30,6 +34,10 @@
   "tests/era-henchmen-campaign.test.mjs": {
     "sourceSha256": "8dd9f88c496eb7982abc531070e70cc3132217469e7750cdbdc7a9a0766d226e",
     "targetSha256": "89a6ee2b4a40885165fc8b57386e05dc485c51d609f30ca777bbe0fcc3026803"
+  },
+  "tests/era-horn266-source.test.mjs": {
+    "sourceSha256": "ceb310950d921588e152c776a166c5d9716012e6f6f69f4ee93ac006bae07740",
+    "targetSha256": "e0c2ac61e3d9b807af8d95013f52339e84e27347de59d41518f8c57afe2d488d"
   },
   "tests/era-hydra-queen259.test.mjs": {
     "sourceSha256": "4a5c70382b49ae300d7bc971554dad065eb1b21fdbc34246a0a6de6bdef101d0",
@@ -82,6 +90,10 @@
   "tests/era-rogue-ambush-rules-native.test.mjs": {
     "sourceSha256": "407f08c42075be2fc24de56005d9eb0990d56b5b989d093db64decd4c3109554",
     "targetSha256": "d4232874691338f56120a99f7e9251a0ee0e48465df196501f23889e3ac7618e"
+  },
+  "tests/era-rust-dragonling.test.mjs": {
+    "sourceSha256": "9c908eda438fd2ce2c63d2b8c38764a82df8f905119962edd3c835dfeb176b1c",
+    "targetSha256": "cb6c11d6f4f408e8ae1e7f0718720cb03d9399874357ae88f898c824cec7bcfa"
   },
   "tests/era-source-fog-rules-native.test.mjs": {
     "sourceSha256": "0f05cae488c7d3f70f600a67e4d14ad8e39008955710e2d57a9d07b71a986d90",

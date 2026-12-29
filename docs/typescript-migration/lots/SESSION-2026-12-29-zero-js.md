@@ -1782,3 +1782,9 @@ Les diagnostics de 19 offres de combat passent de 644 à 620. Les
 seules erreurs restantes du témoin d’appui long portent sur le type
 de son environnement. Les diagnostics de ce témoin et du montage de
 la vue ont été actualisés dans la troisième vague en attente.
+
+La vague `vague50-lot-suivant` a rejoué 4 ports et 10 cas à l’identique.
+Le lot compte 80 ports et 1056 fichiers JavaScript actifs.
+Les reçus GitHub vérifiés vont de `52564091711` à `52578626018`.
+Les autres offres restent différées avec leurs diagnostics.
+Poursuivre les vagues et qualifier le lot groupé avant publication.

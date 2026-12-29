@@ -20161,5 +20161,49 @@
     "owner": "quality",
     "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
     "javascriptPredecessor": "tests/quality/mobile-battle-resurrection-preview.dom.test.mjs"
+  },
+  "tests/era-rust-dragonling.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-rust-dragonling.test.mjs"
+  },
+  "tests/era-rust-dragonling.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-rust-dragonling.test.mts avec les mêmes cas."
+  },
+  "tests/battle-vertical.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/battle-vertical.test.mjs"
+  },
+  "tests/battle-vertical.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/battle-vertical.test.mts avec les mêmes cas."
+  },
+  "tests/era-faerie-dragonling.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-faerie-dragonling.test.mjs"
+  },
+  "tests/era-faerie-dragonling.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-faerie-dragonling.test.mts avec les mêmes cas."
+  },
+  "tests/era-horn266-source.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-horn266-source.test.mjs"
+  },
+  "tests/era-horn266-source.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-horn266-source.test.mts avec les mêmes cas."
   }
 }
