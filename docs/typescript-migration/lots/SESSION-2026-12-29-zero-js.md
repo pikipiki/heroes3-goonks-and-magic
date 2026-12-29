@@ -1660,3 +1660,22 @@ Il installe les dépendances épinglées, vérifie le code du parent
 `a1ce89cf4` et conserve les TAP des deux suites. Garder ce workflow
 sur sa branche de preuve. Le lot et son contrôle complet restent
 séparés de ce rejeu ciblé.
+
+
+Le [rejeu Linux 52600283117](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52600283117)
+est vert sur `a1ce89cf4`. Les deux suites d’origine passent leurs
+trois et cinq cas sans saut. L’archive GitHub vérifiée porte le
+SHA-256 `03f9dddb7ed55f97121575c613cb451131dbabbc216e56a54235cbed62240c90`.
+Rejouer les ports dans GitHub Actions lorsqu’ils seront prêts.
+
+La préparation `1bc698cf1` intègre deux ports P09 de la quatrième
+vague et compte 97 ports pour 1039 fichiers JavaScript actifs.
+Les trois cas Henchmen et améliorations de rang huit passent après
+retrait des fichiers JavaScript, avec le même AST et les mêmes
+noms. Les douze cas avec l’inventaire ERA passent sans saut avec
+le checkout TUM local. La résolution des empreintes réutilise la
+transition historique déjà enregistrée et vérifie les empreintes
+du départ et de l’arrivée. Les empreintes inconnues sont rejetées.
+Le correctif partagé est poussé sur `1aded72d9` pour la consolidation
+P09. Dédupliquer les deux ports lors de la réunion des branches.
+Le premier groupe de corrections DeepSeek est lancé sous `52601172397`.

@@ -10,7 +10,7 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 1136 fichiers JavaScript actifs. Les preuves exactes sont
 [Pages 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
-Le deuxième lot est poussé sur `a1ce89cf4` avec 90 ports et 1046 fichiers
+Le deuxième lot est poussé sur `1aded72d9` avec 90 ports et 1046 fichiers
 actifs. La branche de reprise est `migration/zero-js-tools-ready-261229`.
 Les neuf ports et 94 cas du troisième essai ouvrent les vagues au seuil
 de huit sur 20. Quatre sélections distinctes de 50 fichiers sont
@@ -117,17 +117,22 @@ sur la révision, en `.mts` sur la branche actuelle. Le port
 32 cas, dont ceux de l’observateur et des preuves G2. Le rejeu groupé
 P08 vérifie six empreintes et 26 cas pour ce port.
 La branche de préparation réunit ces ports et la troisième vague
-sur `adc0424ec`. Elle compte 95 ports et 1041 fichiers JavaScript
-actifs. Les 79 cas ciblés, le lint, les signaux et le strict passent.
-Le lot reste à compléter et à qualifier avant publication.
+sur `1bc698cf1`. Elle compte 97 ports et 1039 fichiers JavaScript
+actifs. Après retrait des deux fichiers JavaScript, les trois cas
+Henchmen et améliorations de rang huit passent avec le même AST et
+les mêmes noms. Les douze cas avec l’inventaire ERA passent sans saut.
+Le correctif partagé conserve la vérification des empreintes et est
+aussi poussé sur `1aded72d9`. Le lot reste à compléter et à qualifier
+avant publication.
 Les commits `a1ce89cf4` et `adc0424ec` appliquent aux offres Node
 le contrôle des types non sûrs déjà utilisé ailleurs. Les onze cas
 du harnais passent. Le témoin de la Pierre de savoir a rejoué ses
 deux cas sans saut sous Linux, mais la lecture JSON de l’offre
 produit encore un `any`, ce qui bloque son intégration.
-Les suites Linux de campagne sont rejouées sur GitHub Actions dans
-la [vérification ciblée 52600283117](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52600283117).
-Le code vérifié est celui de `a1ce89cf4`. Ce workflow de preuve
+Les deux suites de campagne d’origine passent leurs huit cas sans
+saut sur [GitHub Actions 52600283117](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52600283117).
+Le code vérifié est celui de `a1ce89cf4`. Rejouer les suites sur
+leurs ports avant intégration. Ce workflow de preuve
 reste sur la branche `ci/p09-linux-witness-261229` et ne fait pas
 partie du lot à publier.
 Les 17 scripts actifs hors de la première sélection P08 ont des
