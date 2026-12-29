@@ -11739,11 +11739,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/base-game-manifest.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/baseline-relay-deepseek-wave3.test.mjs": {
     "evidence": "generic temporary-fixture characterization of baseline CLI; exact raw native evidence captured during cumulative qualification",
     "owner": "migration",
@@ -20024,5 +20019,99 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Suite migrée vers tests/era-wayfarer260.test.mts avec les mêmes cas."
+  },
+  "tests/quality/base-game-manifest.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/base-game-manifest.test.mjs"
+  },
+  "tests/era-hydra-queen259.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-hydra-queen259.test.mjs"
+  },
+  "tests/era-hydra-queen259.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-hydra-queen259.test.mts avec les mêmes cas."
+  },
+  "tests/era-final-experience.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-final-experience.test.mjs"
+  },
+  "tests/era-final-experience.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-final-experience.test.mts avec les mêmes cas."
+  },
+  "tests/era-rogue-ambush-native.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-rogue-ambush-native.test.mjs"
+  },
+  "tests/era-rogue-ambush-native.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-rogue-ambush-native.test.mts avec les mêmes cas."
+  },
+  "tests/era-campaign-catalog-admission.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-campaign-catalog-admission.test.mjs"
+  },
+  "tests/era-campaign-catalog-admission.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-campaign-catalog-admission.test.mts avec les mêmes cas."
+  },
+  "tests/era-campaign-function-metadata.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-campaign-function-metadata.test.mjs"
+  },
+  "tests/era-campaign-function-metadata.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-campaign-function-metadata.test.mts avec les mêmes cas."
+  },
+  "tests/era-mithril-income.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-mithril-income.test.mjs"
+  },
+  "tests/era-mithril-income.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-mithril-income.test.mts avec les mêmes cas."
+  },
+  "tests/i18n-ui.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/i18n-ui.test.mjs"
+  },
+  "tests/i18n-ui.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/i18n-ui.test.mts avec les mêmes cas."
+  },
+  "tests/era-dragonling-evolution.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-dragonling-evolution.test.mjs"
+  },
+  "tests/era-dragonling-evolution.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-dragonling-evolution.test.mts avec les mêmes cas."
   }
 }

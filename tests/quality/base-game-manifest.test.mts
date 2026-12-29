@@ -4,14 +4,16 @@ import path from 'node:path'
 import { afterEach, beforeEach, expect, it } from 'vitest'
 import { readBaseGame } from '../../scripts/base-game.mjs'
 
-let folder
+let folder: string
 
 beforeEach(() => {
   folder = mkdtempSync(path.join(tmpdir(), 'goonk-base-manifest-'))
 })
 afterEach(() => rmSync(folder, { recursive: true, force: true }))
 
-const read = (manifest) => {
+const read: (manifest: unknown) => ReturnType<typeof readBaseGame> = (
+  manifest,
+) => {
   writeFileSync(path.join(folder, 'manifest.json'), JSON.stringify(manifest))
 
   return readBaseGame(folder)

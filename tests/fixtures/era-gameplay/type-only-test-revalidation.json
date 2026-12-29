@@ -3,13 +3,33 @@
     "sourceSha256": "e80c6a285ad6c5fea08b4a04ed85b096825c93158205f9e05e3e1e2bdefe36a7",
     "targetSha256": "faa19ba76f89f6f5c834231079abe6a91c73f685b7138efd385927ee506532f3"
   },
+  "tests/era-campaign-catalog-admission.test.mjs": {
+    "sourceSha256": "e885fe686b22cfc6354c5b9cb99bbf0314e0ec7365f00ccaddd60fe38c79c96a",
+    "targetSha256": "cc46fa599db5c5b1a3d0f5e9ee613b2f644a1e96dc81faa624f07a74ae9c4fa4"
+  },
+  "tests/era-campaign-function-metadata.test.mjs": {
+    "sourceSha256": "4063d4802011961ed7cd4f93476fa79c804b8b9277d5f2bcfd700be765072b5b",
+    "targetSha256": "eaa8ee8bfa01574d05fc532a6c191deb16305ab63cd647796c93cfaf55c96e1c"
+  },
   "tests/era-creature-price-rules-native.test.mjs": {
     "sourceSha256": "ffa8b025c4ea0476ca5956921e17876d2aa7d7a0f6ee3018d26a5839ed70bd94",
     "targetSha256": "f0a46b3b76e8aa3f10b7eab671582ec7a1d33bdb393d18ba88f6593cf58a7455"
   },
+  "tests/era-dragonling-evolution.test.mjs": {
+    "sourceSha256": "8c07cf85b33c0de5bb9fe300943671cc837956ba095661b1e5ea811abcb2c7e9",
+    "targetSha256": "30afcbe906b8e1be9ae694b6bc93cca5309085bc2f64884670055fa69ac6281d"
+  },
+  "tests/era-final-experience.test.mjs": {
+    "sourceSha256": "565dc86b3c7f9aff2c4e721b1407c43870511ff6add0ca56501ff81acdc14b72",
+    "targetSha256": "61d917a16d907733c42a3455dc5aa21ed324a89f628b916f08de7b405fa24de8"
+  },
   "tests/era-henchmen-campaign.test.mjs": {
     "sourceSha256": "8dd9f88c496eb7982abc531070e70cc3132217469e7750cdbdc7a9a0766d226e",
     "targetSha256": "89a6ee2b4a40885165fc8b57386e05dc485c51d609f30ca777bbe0fcc3026803"
+  },
+  "tests/era-hydra-queen259.test.mjs": {
+    "sourceSha256": "4a5c70382b49ae300d7bc971554dad065eb1b21fdbc34246a0a6de6bdef101d0",
+    "targetSha256": "2d5afde9ab9d97db1f72a9fc8c7a5a888114ad6bc1380aa030adcd876dbd8f2a"
   },
   "tests/era-income-rules-native.test.mjs": {
     "sourceSha256": "967bb5fafb900c234783d83f4189d2cd42f279e7065f81205c29e4aa43a94b3c",
@@ -39,9 +59,17 @@
     "sourceSha256": "1603d9d7734435fef481383b049b157fbc8e07f7a486a6416bea0c83a4192e16",
     "targetSha256": "8a6f5dcb6b2485604e76560ab7086311bb37a8ffd32971ed5b7725ea6e4dd9c1"
   },
+  "tests/era-mithril-income.test.mjs": {
+    "sourceSha256": "7a6a91f4e594fcd6c8b6af9ae4d94f7070f5b4a22ba6c02fe4fd89ed649c7885",
+    "targetSha256": "a286b84582d3fdbef471b6c6050d23e7ee8a6344bee6b599991b6648392cf1f5"
+  },
   "tests/era-mithril-mine-rules-native.test.mjs": {
     "sourceSha256": "761a3c0cb275226beb7d5e0d4952da94ae3df42e02637fccb5985884bc480a37",
     "targetSha256": "86cea379d67e613b0d1ac7ad6f967f516a84e4adb23719448f0b9497bf02b816"
+  },
+  "tests/era-rogue-ambush-native.test.mjs": {
+    "sourceSha256": "42745d5b658a9f64db0047a46480d4bcc5d45af69f82f9af99aa7f3b898af0af",
+    "targetSha256": "4a16d81190ae9fbb756590a22196f71df329c9665522ffacf654492a224af7d1"
   },
   "tests/era-rogue-ambush-rules-native.test.mjs": {
     "sourceSha256": "407f08c42075be2fc24de56005d9eb0990d56b5b989d093db64decd4c3109554",

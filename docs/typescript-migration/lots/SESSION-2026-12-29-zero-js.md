@@ -1682,3 +1682,10 @@ Une suite déjà migrée suppose cependant qu’une liste non vide
 contient un premier élément dont la forme est connue. Le nouveau
 contrat révèle deux erreurs strictes à cet endroit. Le brouillon
 est différé et le projet qualité repasse le strict.
+
+La vague `vague50-seuil8` a rejoué 9 ports et 32 cas à l’identique.
+Le port des Dragonlings provient du rejeu mécanique après typage du contrat.
+Le lot compte 68 ports et 1068 fichiers JavaScript actifs.
+Les reçus GitHub vérifiés vont de `52548910163` à `52563520828`.
+Les autres offres restent différées avec leurs diagnostics.
+Poursuivre les vagues et qualifier le lot groupé avant publication.

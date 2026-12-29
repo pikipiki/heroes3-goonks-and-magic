@@ -1838,7 +1838,7 @@
       "count": 2
     }
   },
-  "tests/era-campaign-catalog-admission.test.mjs": {
+  "tests/era-campaign-catalog-admission.test.mts": {
     "id-length": {
       "count": 8
     }
@@ -1883,7 +1883,7 @@
       "count": 5
     }
   },
-  "tests/era-campaign-function-metadata.test.mjs": {
+  "tests/era-campaign-function-metadata.test.mts": {
     "id-length": {
       "count": 6
     }
@@ -2078,7 +2078,7 @@
       "count": 8
     }
   },
-  "tests/era-dragonling-evolution.test.mjs": {
+  "tests/era-dragonling-evolution.test.mts": {
     "id-length": {
       "count": 5
     }
@@ -2138,7 +2138,7 @@
       "count": 8
     }
   },
-  "tests/era-final-experience.test.mjs": {
+  "tests/era-final-experience.test.mts": {
     "id-length": {
       "count": 7
     }
@@ -2208,7 +2208,7 @@
       "count": 2
     }
   },
-  "tests/era-hydra-queen259.test.mjs": {
+  "tests/era-hydra-queen259.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2328,7 +2328,7 @@
       "count": 6
     }
   },
-  "tests/era-mithril-income.test.mjs": {
+  "tests/era-mithril-income.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2498,7 +2498,7 @@
       "count": 24
     }
   },
-  "tests/era-rogue-ambush-native.test.mjs": {
+  "tests/era-rogue-ambush-native.test.mts": {
     "id-length": {
       "count": 7
     }
@@ -2812,7 +2812,7 @@
       "count": 2
     }
   },
-  "tests/i18n-ui.test.mjs": {
+  "tests/i18n-ui.test.mts": {
     "id-length": {
       "count": 13
     }

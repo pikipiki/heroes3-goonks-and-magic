@@ -1736,3 +1736,10 @@ Le pont de test navigateur expose les types Playwright, les
 coordonnées et les messages qu’il enregistre. Seize parcours
 actifs l’utilisent. Le témoin Chromium de la plage de recrutement
 et le strict du projet qualité passent.
+
+La vague `vague50-seuil8` a rejoué 9 ports et 32 cas à l’identique.
+Le port des Dragonlings provient du rejeu mécanique après typage du contrat.
+Le lot compte 68 ports et 1068 fichiers JavaScript actifs.
+Les reçus GitHub vérifiés vont de `52548910163` à `52563520828`.
+Les autres offres restent différées avec leurs diagnostics.
+Poursuivre les vagues et qualifier le lot groupé avant publication.
