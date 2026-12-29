@@ -1,0 +1,61 @@
+name: P09 Linux campaign witnesses
+on:
+  push:
+    branches: ['ci/p09-linux-witness-261229']
+permissions:
+  contents: read
+jobs:
+  campaign-witnesses:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.5'
+      - name: Verify the tested source revision
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "$(git rev-parse a1ce89cf4)"
+          git diff --exit-code HEAD^ HEAD -- scripts src tests work mod outputs package.json pnpm-lock.yaml pnpm-workspace.yaml
+      - name: Install the pinned project and native test dependencies
+        run: |
+          set -euo pipefail
+          npm install --global pnpm@12.3.4 --ignore-scripts
+          pnpm install --frozen-lockfile --ignore-scripts
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends g++ libboost-dev libtbb-dev
+      - name: Replay both campaign suites without skips
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/p09-linux-tap"
+          mkdir -p "$out"
+          git rev-parse HEAD^ > "$out/source-revision.txt"
+          node --version > "$out/node-version.txt"
+          result=0
+          for suite in era-campaign-quick-vars era-campaign-random-ranges; do
+            report="$out/$suite.tap"
+            if ! node --import ./scripts/register-browser-modules.mts --test --test-reporter=tap "tests/$suite.test.mjs" > "$report"; then
+              result=1
+            fi
+            cat "$report"
+            count="$(awk '/^# tests [0-9]+$/ { print $3 }' "$report")"
+            if [[ ! "$count" =~ ^[1-9][0-9]*$ ]] ||
+              ! grep -Fxq "# pass $count" "$report" ||
+              ! grep -Fxq '# fail 0' "$report" ||
+              ! grep -Fxq '# skipped 0' "$report" ||
+              ! grep -Fxq '# todo 0' "$report"; then
+              result=1
+            fi
+          done
+          exit "$result"
+      - name: Upload the TAP reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: p09-linux-campaign-tap
+          path: ${{ runner.temp }}/p09-linux-tap/
+          if-no-files-found: warn

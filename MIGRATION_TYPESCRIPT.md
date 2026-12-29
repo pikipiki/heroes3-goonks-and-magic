@@ -6,6 +6,10 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Priorité du 29 décembre pour la suite P08 à P10
 
+La branche isolée `ci/p09-linux-witness-261229` exécute deux
+témoins Linux de campagne sur GitHub Actions. Le code testé correspond
+à `a1ce89cf4`. La qualification complète du lot P08/P09 reste en file.
+
 
 Le relecteur applique les règles existantes contre les valeurs
 `any` non vérifiées aux candidats Node sous `tests/*.test.mts`.

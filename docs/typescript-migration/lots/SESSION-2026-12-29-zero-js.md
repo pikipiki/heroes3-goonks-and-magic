@@ -1873,3 +1873,12 @@ Le rapport local `revue-premiers-groupes/rejeu-linux-controle-verifie.json`
 porte le SHA-256 `39d432a55dc8436fb6973de7ac9ed4f31e1bff933f8b14a260cfb27f5e7ac286`.
 Docker Desktop a été arrêté après le rejeu, alors qu’aucun conteneur
 n’était actif.
+
+Le rejeu ciblé des témoins `era-campaign-quick-vars` et
+`era-campaign-random-ranges` passe par GitHub Actions sur la branche
+`ci/p09-linux-witness-261229`, avec Node 22.23.5 et Boost/TBB.
+Le workflow vérifie que le code et les dépendances correspondent
+au parent `a1ce89cf4`. Il conserve les rapports TAP et exige le
+même nombre de réussites que de tests, zéro échec et zéro saut.
+Le workflow de cette branche est un témoin séparé de la qualification
+et ne doit pas être repris dans le lot publié.
