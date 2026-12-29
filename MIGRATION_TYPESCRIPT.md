@@ -11,7 +11,11 @@ JavaScript actifs. Le rejeu public des suites passe sur `bf48ba545`.
 Le dernier contrôle de couverture a rencontré des délais de tests
 sous charge. Le prochain précontrôle répartit les mêmes fichiers
 sur huit machines avec un seul processus Vitest par machine.
-Les assertions, délais par test et seuils finaux restent identiques.
+Les délais par test et seuils finaux restent identiques.
+Les deux tests de contrat de la répartition vérifient les huit
+shards. Les huit cas du préparateur compilent séparément les
+fixtures simples et les fixtures Playwright, avec les mêmes
+assertions. Les 24 cas ciblés passent sous Node 22.
 
 ## Priorité du 29 décembre pour la suite P08 à P10
 

@@ -40,7 +40,7 @@ const BROWSER_CASES = [
 const BROWSER_SOURCES = BROWSER_CASES.map(
   ({ filename, original }): [string, string] => [filename, original],
 )
-const SOURCES = new Map([
+const CORE_SOURCES = new Map([
   [INCREMENT, INCREMENT_SOURCE],
   [UNKNOWN_INPUT, 'export function read(input) { return input.whatever }'],
   [
@@ -55,30 +55,36 @@ const SOURCES = new Map([
     OUTSIDE_BROWSER,
     'export function button(page) { return page.getByRole("button") }',
   ],
-  ...BROWSER_SOURCES,
 ])
 
-function reviewFixtures(): {
+function reviewFixtures(sources: ReadonlyMap<string, string>): {
   diagnostics: ReturnType<typeof compilerDiagnostics>
   results: ReturnType<typeof mechanicalHints>
 } {
-  const options = compilerOptions()
-  const diagnostics = compilerDiagnostics(virtualProject(SOURCES, options))
-  const results = mechanicalHints(SOURCES, options, diagnostics)
+  const options = { ...compilerOptions(), types: [] }
+  const diagnostics = compilerDiagnostics(virtualProject(sources, options))
+  const results = mechanicalHints(sources, options, diagnostics)
 
   return { diagnostics, results }
 }
 
-let fixtureReview: ReturnType<typeof reviewFixtures> | undefined
+let coreReview: ReturnType<typeof reviewFixtures> | undefined
+let browserReview: ReturnType<typeof reviewFixtures> | undefined
 
-function review(): ReturnType<typeof reviewFixtures> {
-  fixtureReview ??= reviewFixtures()
+function reviewCore(): ReturnType<typeof reviewFixtures> {
+  coreReview ??= reviewFixtures(CORE_SOURCES)
 
-  return fixtureReview
+  return coreReview
+}
+
+function reviewBrowser(): ReturnType<typeof reviewFixtures> {
+  browserReview ??= reviewFixtures(new Map(BROWSER_SOURCES))
+
+  return browserReview
 }
 
 test('reports only inferred changes that remove errors and retain the executable code', () => {
-  const { diagnostics, results } = review()
+  const { diagnostics, results } = reviewCore()
   const result = results.get(INCREMENT)
   const annotation = result?.annotations[0]
 
@@ -91,14 +97,14 @@ test('reports only inferred changes that remove errors and retain the executable
 })
 
 test('leaves a candidate without compiler improvement for review', () => {
-  const { diagnostics, results } = review()
+  const { diagnostics, results } = reviewCore()
 
   expect(diagnostics.get(UNKNOWN_INPUT)).toHaveLength(1)
   expect(results.has(UNKNOWN_INPUT)).toBe(false)
 })
 
 test('provides an erased array type to the offer preparer', () => {
-  const { results } = review()
+  const { results } = reviewCore()
   const result = results.get(RECORDED)
   const annotation = result?.annotations[0]
 
@@ -112,7 +118,7 @@ test('provides an erased array type to the offer preparer', () => {
 test.each(BROWSER_CASES)(
   'infers a Playwright Page from $method in browser scripts',
   ({ filename, original, count }) => {
-    const { diagnostics, results } = review()
+    const { diagnostics, results } = reviewBrowser()
     const result = results.get(filename)
     const annotation = result?.annotations[0]
 
@@ -124,7 +130,7 @@ test.each(BROWSER_CASES)(
 )
 
 test('does not apply the Playwright contract outside the browser scripts', () => {
-  const { results } = review()
+  const { results } = reviewCore()
 
   expect(results.has(OUTSIDE_BROWSER)).toBe(false)
 })

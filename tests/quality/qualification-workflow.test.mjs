@@ -65,7 +65,7 @@ it('joins every Vitest shard before applying the coverage gate', () => {
   const assembled = workflowJob(qualification, 'measure-assembled')
   const reconcile = workflowJob(qualification, 'reconcile')
 
-  expect(plan).toContain('shards=[1,2,3,4]')
+  expect(plan).toContain('shards=[1,2,3,4,5,6,7,8]')
   expect(plan).toContain('name: measure-previous')
   expect(measure).toContain('vitest run --shard=')
   expect(measure).toContain('--reporter=default --reporter=blob')

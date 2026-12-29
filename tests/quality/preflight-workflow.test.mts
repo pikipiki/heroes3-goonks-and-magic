@@ -29,7 +29,7 @@ it('requires a green exact-revision preflight before running the qualification s
   expect(short).toContain("branches: ['preflight/**', 'preflight-retry/**']")
 })
 
-it('runs all four coverage parts and checks the declared gameplay and engine journeys', () => {
+it('runs all eight coverage parts and checks the declared gameplay and engine journeys', () => {
   const preflight = read('.github/workflows/preflight-lot.yml')
   const coverage = workflowJob(preflight, 'full-coverage')
   const runner = read('tests/quality/preflight-lot.sh')
@@ -39,7 +39,7 @@ it('runs all four coverage parts and checks the declared gameplay and engine jou
   expect(coverage).toContain('uses: ./.github/workflows/qualify-lot.yml')
   expect(coverage).toContain('coverage_only: true')
   expect(workflowJob(qualification, 'coverage-plan')).toContain(
-    'shards=[1,2,3,4]',
+    'shards=[1,2,3,4,5,6,7,8]',
   )
   expect(plan).toContain('-f head_sha="$GITHUB_SHA"')
   expect(plan).toContain('candidate/measured-sha.txt')

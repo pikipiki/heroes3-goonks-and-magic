@@ -2163,3 +2163,13 @@ précontrôle répartit les fichiers sur huit shards et limite chaque
 machine à un processus Vitest. Le regroupement des rapports vérifie
 les mêmes fichiers et les mêmes seuils. Qualifier les 93 ports
 après succès du précontrôle complet sur la révision exacte.
+
+Le précontrôle [52635678695](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52635678695)
+a révélé deux tests de contrat qui attendaient encore quatre shards
+et une compilation de fixtures trop longue sous couverture. Les
+contrats vérifient désormais les huit shards. Les fixtures simples
+et Playwright se compilent dans deux projets distincts, à options
+strictes et sans les types globaux Node inutilisés par ces entrées.
+Le port réel de `Page` est toujours vérifié par le compilateur.
+Les 24 cas ciblés passent sous Node 22. Rejouer le précontrôle complet
+sur le correctif avant de qualifier et publier les 93 ports.
