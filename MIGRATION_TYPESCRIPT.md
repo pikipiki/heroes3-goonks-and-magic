@@ -903,9 +903,13 @@ Le worker seul est sur `origin/main` à `538d11f3`. Sa
 a validé le code `f6759f8` et la couverture de 1115 modules. Le
 [contrôle Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52465086787)
 a réussi. Le [parcours Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52467735339)
-continue sur ce même commit. Le lot C attend sa conclusion.
+a réussi sur ce même commit. Le reçu Safari `18123516967` authentifie
+le paquet public `0ff55b40fe777dc220cf634cc1d97107cb2c061d0ef1ae026c3ffe815b1a57f4`.
+Il reste **0 des 35 fichiers initiaux** et trois ponts natifs du périmètre élargi.
 
-Le candidat C `882725e3` a lancé son [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52467845338).
+Le [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52467845338)
+du lot C est vert sur `882725e3`. La [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52470530566)
+continue sur ce même commit.
 Le premier passage a relevé des sorties dépendantes du répertoire
 de génération. La racine du générateur est désormais explicite. Le
 deuxième a relevé une mesure manquante pour le rapporteur de couverture.
@@ -913,11 +917,15 @@ Quatre cas synthétiques exercent le rapporteur à 100 % aux quatre
 critères. Les traces CDP du moteur natif et l’archive compilée sont
 conservées. Les 1 036 tests Node du passage suivant n’ont signalé
 aucun échec. La mise en forme du rapporteur est corrigée et ses quatre
-mesures restent à 100 %. Attendre la conclusion sur `882725e3`.
+mesures restent à 100 %. Publier C après la qualification sur `882725e3`.
 
-La préparation P08/P09 est à `37768a3b`. Elle comprend 103 suites, deux
-fixtures et neuf outils P08 vérifiés, ainsi que les règles TypeScript
-qui interdisent les minuteurs et les effets React. Les PR #123, #226
+La préparation P08/P09 est à `ba372d31`. Elle comprend 108 suites, les
+fixtures converties, onze outils P08 et les règles TypeScript qui
+interdisent les minuteurs et les effets React. Il reste sur cette branche
+39 sources d’outillage, 88 outils, 1018 tests ou fixtures et 15 prototypes
+en JavaScript. Les 1063 fichiers gelés restent identiques. Les derniers
+contrôles couvrent la préparation du paquet, le catalogue de couverture
+et les archives de preuves ERA. Les PR #123, #226
 et #228 ont été fermées avec leurs remplacements vérifiés. Le lot des
 commentaires est préparé sur `af179dc4` avec 158 décisions dont l’aperçu
 vérifie les empreintes et l’AST. Aucun retrait de commentaire n’a été
