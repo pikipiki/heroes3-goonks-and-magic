@@ -1449,12 +1449,12 @@
       "count": 9
     }
   },
-  "scripts/import-era-resource-generation.mjs": {
+  "scripts/import-era-resource-generation.mts": {
     "id-length": {
       "count": 5
     }
   },
-  "scripts/import-tum.mjs": {
+  "scripts/import-tum.mts": {
     "id-length": {
       "count": 2
     }

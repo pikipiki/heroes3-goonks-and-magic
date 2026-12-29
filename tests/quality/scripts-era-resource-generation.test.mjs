@@ -75,10 +75,10 @@ it('covers import-era-resource-generation explicit args and default arg fallback
 
   vi.resetModules()
   process.argv = [originalArgv[0], 'import.mjs', srcDir, dstDir]
-  await import('../../scripts/import-era-resource-generation.mjs')
+  await import('../../scripts/import-era-resource-generation.mts')
   vi.resetModules()
   process.argv = [originalArgv[0], 'import.mjs', srcDir, dstDir]
-  await import('../../scripts/import-era-resource-generation.mjs')
+  await import('../../scripts/import-era-resource-generation.mts')
 
   expect(logSpy).toHaveBeenCalledTimes(2)
 
@@ -86,6 +86,6 @@ it('covers import-era-resource-generation explicit args and default arg fallback
   process.argv = [originalArgv[0], 'import.mjs']
 
   await expect(
-    import('../../scripts/import-era-resource-generation.mjs'),
+    import('../../scripts/import-era-resource-generation.mts'),
   ).rejects.toThrow()
 })

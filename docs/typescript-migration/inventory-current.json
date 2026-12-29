@@ -20263,5 +20263,29 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Suite migrée vers tests/era-mithril-display.test.mts avec les mêmes cas."
+  },
+  "scripts/import-tum.mts": {
+    "control": "vitest",
+    "evidence": "AST exécutable et cas identiques après retrait du JavaScript.",
+    "owner": "quality",
+    "role": "active_tool",
+    "javascriptPredecessor": "scripts/import-tum.mjs"
+  },
+  "scripts/import-tum.mjs": {
+    "owner": "quality",
+    "role": "removed",
+    "evidence": "Outil migré vers scripts/import-tum.mts avec les mêmes cas."
+  },
+  "scripts/import-era-resource-generation.mjs": {
+    "owner": "quality",
+    "role": "removed",
+    "evidence": "Outil migré vers scripts/import-era-resource-generation.mts avec les mêmes cas."
+  },
+  "scripts/import-era-resource-generation.mts": {
+    "control": "vitest",
+    "evidence": "AST exécutable et cas identiques après retrait du JavaScript.",
+    "owner": "quality",
+    "role": "active_tool",
+    "javascriptPredecessor": "scripts/import-era-resource-generation.mjs"
   }
 }

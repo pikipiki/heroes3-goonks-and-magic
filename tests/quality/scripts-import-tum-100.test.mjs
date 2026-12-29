@@ -183,7 +183,7 @@ async function runTumImport(tempDirs, opts = {}, useDefaultSources = false) {
     normalizeTum: () => {},
   }))
   vi.spyOn(console, 'log').mockImplementation(() => {})
-  await import('../../scripts/import-tum.mjs')
+  await import('../../scripts/import-tum.mts')
 
   return workDir
 }

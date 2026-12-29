@@ -1902,3 +1902,11 @@ Les quatre sources TypeScript et leurs empreintes sont identiques
 sur les deux branches réunies. La préparation conserve 99 ports
 et 1037 fichiers JavaScript actifs. Le premier groupe d’outils P08
 démarre après le règlement du dernier reçu `52609683451`.
+
+Les deux premiers ports P08, les imports de la génération
+de ressources ERA et de TUM, sont repris de `6cd56b4dd`.
+Le reçu est `52611434506`. L’AST exécutable et les cinq cas
+existants sont identiques. La commande du README désigne
+désormais `scripts/import-tum.mts`. La préparation compte
+101 ports et 1035 fichiers JavaScript actifs. Le lot complet
+attend sa qualification GitHub avant publication.
