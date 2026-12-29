@@ -80,10 +80,15 @@ Le lanceur des parcours reconnaît une entrée `.mts` après le remplacement du
 fichier `.mjs` et résout les chemins symboliques de macOS à son lancement.
 `mobile-navigation` possède le rendu des commandes, la restauration du
 défilement des héros et la sélection de cibles. Les 285 tests mobiles
-passent avec 100 % aux quatre mesures pour ce module. Le montage utilise
-encore son point d’entrée historique. Prochaine action, intégrer le contrôle
-des commandes de combat et les références DOM de la coque déjà préparés en
-TypeScript.
+passent avec 100 % aux quatre mesures pour ce module. `mobile-combat-orders`
+coordonne le combat automatique, la reprise après une visée et les ordres
+d’attente ou de défense. Les références DOM et les surfaces canvas font
+partie du montage typé de la coque. Les 296 tests ciblés passent et ces deux
+modules atteignent 100 % aux quatre mesures. Le montage utilise encore son
+point d’entrée historique. Le brouillon actualisé dans
+`/private/tmp/goonk-mobile-entry-261229.d3Pzzs` réutilise les annotations de
+l’ancien port et ramène à 81 les diagnostics dans le montage. Travailler
+ensuite sur les contrats d’état et la coordination de rendu.
 
 ## Tri des pull requests
 

@@ -29,7 +29,12 @@ import {
   showBattleInspectionSheet,
   showRecruitAmountSummary,
 } from './ui/mui-runtime.mjs'
-import { mountMobilePanels, mountMobileShell } from './mobile-shell-mount.mjs'
+import {
+  mobileSceneSurfaces,
+  mobileShellControls,
+  mountMobilePanels,
+  mountMobileShell,
+} from './mobile-shell-mount.mjs'
 import { createBattlePanel } from './battle-panel.mjs'
 import { warmTownActionIcons } from './town-action-icons.mjs'
 import {
@@ -59,7 +64,6 @@ import {
   creaturePreviewsReady,
 } from './hero-transition.mjs'
 import { hasHDCreaturePortrait } from './goonk-hd-portraits.mjs'
-import { createBattleAutocombat } from './battle-autocombat.mjs'
 import { createCampaignCatalogue } from './campaign-catalogue.mjs'
 import { createCampaignSetup } from './campaign-setup.mjs'
 import { createTroopActions } from './troop-actions.mjs'
@@ -67,7 +71,6 @@ import { createArmyUpgrades } from './army-upgrades.mjs'
 import { createHeroEquipment } from './hero-equipment.mjs'
 import { createMithrilEnhancements } from './mithril-enhancements.mjs'
 import { createHeroExchange } from './hero-exchange.mjs'
-import { createSpellTargetingRecovery } from './spell-targeting.mjs'
 import { watchHeroMovement } from './hero-movement.mjs'
 import { createNewBuilding } from './new-building.mjs'
 import { addReleaseStyles } from './release-styles.mjs'
@@ -118,6 +121,7 @@ import { createMobilePointer } from './mobile-pointer.mjs'
 import { createMobileOrders } from './mobile-orders.mjs'
 import { createMobileChrome } from './mobile-chrome.mjs'
 import { createMobileNavigation } from './mobile-navigation.mjs'
+import { createMobileCombatOrders } from './mobile-combat-orders.mjs'
 import { createMobileStateUpdate } from './mobile-state-update.mjs'
 import { createMobileSceneActions } from './mobile-scene-actions.mjs'
 import { battleGuidance } from './battle-guidance.mjs'
@@ -173,24 +177,28 @@ function mount() {
   })
   enableFullscreenOnPlay()
   const updateCalendar = createGameCalendar(root)
-  const resources = root.querySelector('.mobile-resources'),
-    amountBox = root.querySelector('.mobile-recruit-amount'),
-    toast = root.querySelector('.toast-mobile'),
-    battleTeamActions = root.querySelector('.battle-team-actions')
+  const {
+    resources,
+    amountBox,
+    toast,
+    battleTeamActions,
+    centerButton,
+    castleButton,
+    screenTitle,
+    sceneHint,
+  } = mobileShellControls(root)
   const battleViewControl = createMobileBattleViewControl(
     battleTeamActions,
     toggleBattleView,
   )
-  const centerButton = root.querySelector('.map-center'),
-    castleButton = root.querySelector('.map-castle'),
-    screenTitle = root.querySelector('.mobile-title'),
-    sceneHint = root.querySelector('.scene-hint')
   const sceneControls = createSceneControls({ root, rootSize })
-  const original = document.querySelector('#canvas'),
-    scene = root.querySelector('#mobile-scene'),
-    ctx = scene.getContext('2d'),
-    overview = root.querySelector('#mobile-overview'),
-    overviewCtx = overview.getContext('2d')
+  const {
+    original,
+    scene,
+    context: ctx,
+    overview,
+    overviewContext: overviewCtx,
+  } = mobileSceneSurfaces(root)
   const sceneLabels = createSceneLabels({
     center: centerButton,
     castle: castleButton,
@@ -244,7 +252,6 @@ function mount() {
     onChange: (next) => update(next || state, true),
   })
   const battleControls = protectBattleControls(root)
-  let pendingAuto = null
   const battlePanelView = createBattlePanel({
     panel: battlePanel,
     team: battleTeamActions,
@@ -270,8 +277,6 @@ function mount() {
     townWhole = false,
     townPortraitEnabled = true,
     detailReturn = ''
-  const effectiveBattle = () =>
-    pendingAuto === true ? { ...state, autoCombat: true } : state
   const feedback = createActionFeedback(root)
   const loadingState = createLoadingState(root)
   const launch = createMenuLaunch({
@@ -298,57 +303,32 @@ function mount() {
     beginTransition: (previousMode) => heroTransition.begin(previousMode),
     sendOrder,
   })
-  const autocombat = createBattleAutocombat({
+  const combatOrders = createMobileCombatOrders({
+    current: () => state,
     command,
-    onChange: (value) => {
-      pendingAuto = value
+    clearSelection: () => {
+      selectedPoint = null
+    },
+    clearBattleMove: () => {
+      battleMove = false
+    },
+    sheetOpen: () => !!mobileSheet.currentKind(),
+    closeSheet,
+    refresh: () => {
       renderBattlePanel()
       controls()
     },
-    onError: (message) => notify(message),
+    notify: (message) => notify(message),
   })
-  const battleStance = (action) => {
-    if (
-      !battleCapabilities(effectiveBattle()).combatReady ||
-      !Number.isInteger(state.activeStack) ||
-      (action === orderCodes.waitInBattle && state.canWait === false)
-    )
-      return
-    selectedPoint = null
-    command(action, state.activeStack, state.round)
-  }
-  const spellRecovery = createSpellTargetingRecovery({
-    command: (action, value = 0) => {
-      if (action === orderCodes.setAutoCombat)
-        autocombat.request(state, !!value)
-      else if (
-        action === orderCodes.waitInBattle ||
-        action === orderCodes.defendInBattle
-      )
-        battleStance(action)
-      else command(action, value)
-    },
-    onChange: () => {
-      renderBattlePanel()
-      controls()
-    },
-    onError: (message) => notify(message),
-  })
+  const { effectiveBattle, cancelSpell, takeStance } = combatOrders
   let noticeEnd = Infinity
   const mobilePointer = createMobilePointer()
   const pointer = mobilePointer.send
   setInterval(() => {
-    spellRecovery.update(state)
-    autocombat.update(state)
+    combatOrders.update()
     if (Date.now() >= noticeEnd) toastMount.hide()
     mobilePointer.expire()
   }, 250)
-  const cancelSpell = (action = null, value = 0) => {
-    selectedPoint = null
-    battleMove = false
-    if (mobileSheet.currentKind()) closeSheet()
-    return spellRecovery.request(state, action, value)
-  }
   const touches = protectTouchClicks(root, {
     context: () =>
       state.mode +
@@ -540,7 +520,7 @@ function mount() {
       state,
       capabilities: battleCapabilities(effectiveBattle()),
       selectedPoint,
-      spellPending: !!spellRecovery.pending,
+      spellPending: !!combatOrders.pendingSpell(),
       wording,
       onlineLobby,
       classicMarket: marketplace.classic,
@@ -717,10 +697,7 @@ function mount() {
       battleMove = false
     },
     command,
-    refreshBattleOrders: () => {
-      spellRecovery.update(state)
-      autocombat.update(state)
-    },
+    refreshBattleOrders: combatOrders.update,
     publish: (next) => {
       root.dataset.mode = next.mode
       window.goonkMobileState = next
@@ -951,8 +928,8 @@ function mount() {
       moving: battleMove,
       oneClick: battleOneClick(),
       french,
-      pendingAuto,
-      pendingSpell: spellRecovery.pending,
+      pendingAuto: combatOrders.pendingAuto(),
+      pendingSpell: combatOrders.pendingSpell(),
     })
   }
   function previewBattleTarget(target) {
@@ -1024,13 +1001,13 @@ function mount() {
     getState: () => state,
     getCapabilities: () => battleCapabilities(effectiveBattle()),
     getSelected: () => selectedPoint,
-    isCancellingSpell: () => !!spellRecovery.pending,
-    isAutoCombatPending: () => pendingAuto !== null,
+    isCancellingSpell: () => !!combatOrders.pendingSpell(),
+    isAutoCombatPending: () => combatOrders.pendingAuto() !== null,
     send: command,
     notify,
     closeSheet,
     cancelSpell,
-    takeStance: battleStance,
+    takeStance,
     picker: {
       show: showBattleTargets,
       close: closeBattleTargets,
@@ -1051,7 +1028,7 @@ function mount() {
     },
     placeTacticsUnit,
     choosePoint: selectBattlePoint,
-    requestAutoCombat: (enabled) => autocombat.request(state, enabled),
+    requestAutoCombat: combatOrders.requestAutocombat,
     showInspection: () => showBattleInspection(),
   }
   connectButtonPresses({
@@ -1189,7 +1166,7 @@ function mount() {
     setMoving: (moving) => {
       battleMove = moving
     },
-    spellPending: () => !!spellRecovery.pending,
+    spellPending: () => !!combatOrders.pendingSpell(),
     vertical: verticalActive,
     confirm: (point) => director.confirm(state, point),
     pointer,

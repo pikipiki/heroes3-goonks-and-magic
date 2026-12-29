@@ -8,6 +8,8 @@ import { createPanelMount, createUIElement } from './ui/material-components.mjs'
 import type {
   MobilePanelOptions,
   MobilePanels,
+  MobileSceneSurfaces,
+  MobileShellControls,
   MobileShellMount,
 } from './mobile-shell-mount.types.mjs'
 
@@ -99,4 +101,72 @@ export function mountMobilePanels(options: MobilePanelOptions): MobilePanels {
     menuMount,
     navMount,
   }
+}
+
+export function mobileShellControls(root: HTMLElement): MobileShellControls {
+  const resources = required(
+    root.querySelector<HTMLElement>('.mobile-resources'),
+    'mobile resources',
+  )
+  const amountBox = required(
+    root.querySelector<HTMLElement>('.mobile-recruit-amount'),
+    'mobile recruit amount',
+  )
+  const toast = required(
+    root.querySelector<HTMLElement>('.toast-mobile'),
+    'mobile toast',
+  )
+  const battleTeamActions = required(
+    root.querySelector<HTMLElement>('.battle-team-actions'),
+    'mobile battle team actions',
+  )
+  const centerButton = required(
+    root.querySelector<HTMLElement>('.map-center'),
+    'mobile map center',
+  )
+  const castleButton = required(
+    root.querySelector<HTMLElement>('.map-castle'),
+    'mobile map castle',
+  )
+  const screenTitle = required(
+    root.querySelector<HTMLElement>('.mobile-title'),
+    'mobile title',
+  )
+  const sceneHint = required(
+    root.querySelector<HTMLElement>('.scene-hint'),
+    'mobile scene hint',
+  )
+
+  return {
+    resources,
+    amountBox,
+    toast,
+    battleTeamActions,
+    centerButton,
+    castleButton,
+    screenTitle,
+    sceneHint,
+  }
+}
+
+export function mobileSceneSurfaces(root: HTMLElement): MobileSceneSurfaces {
+  const original = required(
+    document.querySelector<HTMLCanvasElement>('#canvas'),
+    'native scene surface',
+  )
+  const scene = required(
+    root.querySelector<HTMLCanvasElement>('#mobile-scene'),
+    'mobile scene surface',
+  )
+  const context = required(scene.getContext('2d'), 'mobile scene context')
+  const overview = required(
+    root.querySelector<HTMLCanvasElement>('#mobile-overview'),
+    'mobile overview surface',
+  )
+  const overviewContext = required(
+    overview.getContext('2d'),
+    'mobile overview context',
+  )
+
+  return { original, scene, context, overview, overviewContext }
 }

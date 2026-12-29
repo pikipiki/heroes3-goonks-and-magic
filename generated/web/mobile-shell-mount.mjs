@@ -80,3 +80,64 @@ export function mountMobilePanels(options) {
     navMount,
   }
 }
+export function mobileShellControls(root) {
+  const resources = required(
+    root.querySelector('.mobile-resources'),
+    'mobile resources',
+  )
+  const amountBox = required(
+    root.querySelector('.mobile-recruit-amount'),
+    'mobile recruit amount',
+  )
+  const toast = required(root.querySelector('.toast-mobile'), 'mobile toast')
+  const battleTeamActions = required(
+    root.querySelector('.battle-team-actions'),
+    'mobile battle team actions',
+  )
+  const centerButton = required(
+    root.querySelector('.map-center'),
+    'mobile map center',
+  )
+  const castleButton = required(
+    root.querySelector('.map-castle'),
+    'mobile map castle',
+  )
+  const screenTitle = required(
+    root.querySelector('.mobile-title'),
+    'mobile title',
+  )
+  const sceneHint = required(
+    root.querySelector('.scene-hint'),
+    'mobile scene hint',
+  )
+  return {
+    resources,
+    amountBox,
+    toast,
+    battleTeamActions,
+    centerButton,
+    castleButton,
+    screenTitle,
+    sceneHint,
+  }
+}
+export function mobileSceneSurfaces(root) {
+  const original = required(
+    document.querySelector('#canvas'),
+    'native scene surface',
+  )
+  const scene = required(
+    root.querySelector('#mobile-scene'),
+    'mobile scene surface',
+  )
+  const context = required(scene.getContext('2d'), 'mobile scene context')
+  const overview = required(
+    root.querySelector('#mobile-overview'),
+    'mobile overview surface',
+  )
+  const overviewContext = required(
+    overview.getContext('2d'),
+    'mobile overview context',
+  )
+  return { original, scene, context, overview, overviewContext }
+}

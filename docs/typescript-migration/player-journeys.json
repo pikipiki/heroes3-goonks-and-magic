@@ -3653,6 +3653,7 @@
         "web/mobile-battle-camera.mjs",
         "web/mobile-battle-selection.mjs",
         "web/mobile-battle-view.mjs",
+        "web/mobile-combat-orders.mjs",
         "web/mobile-engine-events.mjs",
         "web/mobile-orders.mjs",
         "web/mobile-pointer.mjs",

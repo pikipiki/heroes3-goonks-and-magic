@@ -39,3 +39,22 @@ export interface MobilePanels {
   readonly menuMount: PanelMount
   readonly navMount: PanelMount
 }
+
+export interface MobileShellControls {
+  readonly resources: HTMLElement
+  readonly amountBox: HTMLElement
+  readonly toast: HTMLElement
+  readonly battleTeamActions: HTMLElement
+  readonly centerButton: HTMLElement
+  readonly castleButton: HTMLElement
+  readonly screenTitle: HTMLElement
+  readonly sceneHint: HTMLElement
+}
+
+export interface MobileSceneSurfaces {
+  readonly original: HTMLCanvasElement
+  readonly scene: HTMLCanvasElement
+  readonly context: CanvasRenderingContext2D
+  readonly overview: HTMLCanvasElement
+  readonly overviewContext: CanvasRenderingContext2D
+}
