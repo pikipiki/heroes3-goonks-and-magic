@@ -1613,3 +1613,29 @@ signaux. Aucun des 1063 chemins gelés n’a changé. Le rapport
 Reprendre la quatrième vague puis les scripts P08 et dédupliquer le
 port mécanique de capture à la réunion des branches. La passe gratuite
 sur les 115 autres fixtures candidates n’a ajouté aucun port admissible.
+
+Le rejeu P08 écrit `lot-groupe-contenu.json` avant le manifeste
+des empreintes. Le lanceur local `appliquer-outils-verifies.py` vérifie
+le commit exact, les empreintes avant et après, les chemins gelés
+et les fichiers suivis avant toute écriture. Sur `f1f5eda45`, le
+contrôle a appliqué les six fichiers du port de capture. Il a refusé
+une seconde application sur le checkout modifié et un contenu altéré.
+La copie est restée propre après le contrôle. Le manifeste local
+`rejeu-contenu-p08-exact/reponses/lot-groupe-rejoue.json` porte le
+SHA-256 `39ed0461ae87bbb56c246d86845c2d160ef9c15b760c91cd7e580079a8279e2c`.
+La preuve `rejeu-contenu-p08-exact/application-verifiee.json` porte
+le SHA-256 `2a2f04b92ca976ae3fc87e2d127bfa8ff59e4aa103dd7e0897a5fc84cfb997f4`.
+
+Les deux premiers groupes de la quatrième vague ont été relus après
+rapprochement de leurs 16 réponses. Seul `era-learning-stone` passait
+les contrôles initiaux. Les deux cas passent sous Node 22.23.5 sur
+Linux sans saut et le TAP correspond. Le type inféré du résultat de
+JSON.parse reste `any`. Le port est différé. Le rapport local
+`revue-premiers-groupes/rejeu-linux-controle-verifie.json` porte le
+SHA-256 `39d432a55dc8436fb6973de7ac9ed4f31e1bff933f8b14a260cfb27f5e7ac286`.
+Docker Desktop a été arrêté après le rejeu, alors qu’aucun conteneur
+n’était actif. Le contrôle des usages non sûrs s’applique désormais
+aux candidats `tests/*.test.mts`, sur `a1ce89cf4` dans la branche
+P09 et `adc0424ec` dans la branche de préparation. Les onze cas,
+TypeScript strict et le lint indexé passent. Aucun envoi ni reçu
+n’a changé. Poursuivre la quatrième vague depuis le groupe `52598051766`.

@@ -10,7 +10,7 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 1136 fichiers JavaScript actifs. Les preuves exactes sont
 [Pages 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
-Le deuxième lot est poussé sur `ae882b619` avec 90 ports et 1046 fichiers
+Le deuxième lot est poussé sur `a1ce89cf4` avec 90 ports et 1046 fichiers
 actifs. La branche de reprise est `migration/zero-js-tools-ready-261229`.
 Les neuf ports et 94 cas du troisième essai ouvrent les vagues au seuil
 de huit sur 20. Quatre sélections distinctes de 50 fichiers sont
@@ -104,15 +104,24 @@ Le rejeu P08 associe chaque port à son commit de départ et aux
 empreintes des fichiers vérifiés, appelants compris.
 Le rejeu groupé combine les changements, vérifie le strict et rejoue
 les témoins communs avant de produire les empreintes du lot exact.
+Le rejeu P08 émet aussi le contenu des fichiers vérifiés. Le lanceur
+d’application refuse un checkout modifié ou un contenu dont
+l’empreinte diffère. L’application a été rejouée sur une copie de
+contrôle avec six fichiers et le checkout a été rendu propre.
 Les lanceurs P08 et P09 sélectionnent la configuration Vitest présente
 sur la révision, en `.mts` sur la branche actuelle. Le port
 `screen-capture-process` est poussé sur `7007df212`. Il conserve
 32 cas, dont ceux de l’observateur et des preuves G2. Le rejeu groupé
 P08 vérifie six empreintes et 26 cas pour ce port.
 La branche de préparation réunit ces ports et la troisième vague
-sur `a4bf30b9f`. Elle compte 95 ports et 1041 fichiers JavaScript
+sur `adc0424ec`. Elle compte 95 ports et 1041 fichiers JavaScript
 actifs. Les 79 cas ciblés, le lint, les signaux et le strict passent.
 Le lot reste à compléter et à qualifier avant publication.
+Les commits `a1ce89cf4` et `adc0424ec` appliquent aux offres Node
+le contrôle des types non sûrs déjà utilisé ailleurs. Les onze cas
+du harnais passent. Le témoin de la Pierre de savoir a rejoué ses
+deux cas sans saut sous Linux, mais la lecture JSON de l’offre
+produit encore un `any`, ce qui bloque son intégration.
 Les 17 scripts actifs hors de la première sélection P08 ont des
 diagnostics actualisés. Leurs 59 cas Vitest et 115 cas Node passent.
 Les deux cas d’habitats ont été rejoués sur la copie du commit exact
