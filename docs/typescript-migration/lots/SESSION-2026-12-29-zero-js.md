@@ -150,9 +150,10 @@ panneaux, du calendrier et des premiers écrans. Les 297 tests ciblés couvrent
 ce module à 100 % aux quatre mesures. Les 5 tests du contrat de combat natif
 passent. `mobile-battle-display` regroupe l’affichage du combat, les
 réorientations et le suivi de la caméra. Les 297 tests du nouveau passage
-couvrent ce module à 100 % aux quatre mesures. Prochaine action, raccorder les
-vues préparées dans `src/browser/mobile-game-views.mts` en conservant leur
-ordre d’installation.
+couvrent ce module à 100 % aux quatre mesures. `mobile-game-views` initialise
+les vues de jeu dans le même ordre. Les 297 tests du nouveau passage couvrent
+ce module à 100 % aux quatre mesures. Prochaine action, raccorder les commandes
+du moteur et l’entrée tactile préparées dans `src/browser/mobile-engine-controls.mts`.
 
 ## Tri des pull requests
 

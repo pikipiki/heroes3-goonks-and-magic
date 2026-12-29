@@ -479,6 +479,7 @@
         "web/mobile-button-bindings.mjs",
         "web/mobile-chrome.mjs",
         "web/mobile-artwork.mjs",
+        "web/mobile-game-views.mjs",
         "web/mobile-mount-parts.mjs",
         "web/mobile-mount-state.mjs",
         "web/mobile-navigation.mjs",

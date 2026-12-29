@@ -15,12 +15,9 @@ import { createLoadingState } from './loading-state.mjs'
 import { setClickHandler } from './ui/material-components.mjs'
 import { registerMobileMount } from './mobile-shell-mount.mjs'
 import { mountMobileParts } from './mobile-mount-parts.mjs'
-import { createCaveBuilder } from './cave-builder.mjs'
 import { connectMobileSceneInput } from './mobile-scene-input.mjs'
 import { limitZoom } from './scene-camera.mjs'
 import { connectMobileSheet } from './mobile-sheet.mjs'
-import { createTownServices } from './town-services.mjs'
-import { deleteSoloAutosave } from './runtime-scheduling.mjs'
 import { createOnlineLogin } from './online-login.mjs'
 import { createOnlineLobby } from './online-lobby.mjs'
 import { createMarketplace } from './marketplace.mjs'
@@ -28,25 +25,16 @@ import {
   createHeroTransition,
   creaturePreviewsReady,
 } from './hero-transition.mjs'
-import { createCampaignCatalogue } from './campaign-catalogue.mjs'
-import { createCampaignSetup } from './campaign-setup.mjs'
-import { createTroopActions } from './troop-actions.mjs'
-import { createArmyUpgrades } from './army-upgrades.mjs'
-import { createHeroEquipment } from './hero-equipment.mjs'
-import { createMithrilEnhancements } from './mithril-enhancements.mjs'
 import { createHeroExchange } from './hero-exchange.mjs'
 import { watchHeroMovement } from './hero-movement.mjs'
 import { createNewBuilding } from './new-building.mjs'
 import { addReleaseStyles } from './release-styles.mjs'
 import { createMenuLaunch } from './menu-launch.mjs'
-import { createSavedGames } from './saved-games.mjs'
 import { translate } from './i18n.mjs'
 import {
   bindMobilePortraitFallback,
   createMobileArtwork,
 } from './mobile-artwork.mjs'
-import { createMobileSpellbook } from './spellbook.mjs'
-import { createMageGuild } from './mage-guild.mjs'
 import { createActionFeedback } from './action-feedback.mjs'
 import { createArmySheet } from './army-sheet.mjs'
 import {
@@ -54,7 +42,6 @@ import {
   mobileBattleButtons,
 } from './mobile-button-bindings.mjs'
 import { createRecruitmentBatch } from './recruitment-batch.mjs'
-import { createNativeFort } from './town-recruitment.mjs'
 import { createMobileBattleSelection } from './mobile-battle-selection.mjs'
 import { createMobilePointer } from './mobile-pointer.mjs'
 import { createMobileOrders } from './mobile-orders.mjs'
@@ -72,11 +59,8 @@ import {
   createMobileViewUpdate,
 } from './mobile-screen-presentations.mjs'
 import { createMobileSceneActions } from './mobile-scene-actions.mjs'
-import { createCreaturePresentation } from './creature-presentation.mjs'
 import { connectOverviewControls } from './map-overview-controls.mjs'
 import { createMapPan } from './mobile-viewport.mjs'
-import { createMobileTavern } from './mobile-tavern.mjs'
-import { createTownPortrait } from './town-portrait.mjs'
 import { createTownBuildingMenu } from './town-building-menu.mjs'
 import { battleCapabilities } from './battle-phase.mjs'
 import { protectTouchClicks } from './mobile-press.mjs'
@@ -86,6 +70,7 @@ import { startMobileSceneFrames } from './mobile-scene-frame.mjs'
 
 import { createMobileMountState } from './mobile-mount-state.mjs'
 import { createMobileBattleDisplay } from './mobile-battle-display.mjs'
+import { createMobileGameViews } from './mobile-game-views.mjs'
 
 function mount() {
   const {
@@ -256,68 +241,37 @@ function mount() {
     portraitSource,
     openSheet,
   })
-  const townServices = createTownServices({ root, command })
-  const caveBuilder = createCaveBuilder({ root, command })
-  const creatureView = createCreaturePresentation({
+  const {
+    townServices,
+    caveBuilder,
+    creatureView,
+    spellbook,
+    mageGuild,
+    campaignCatalogue,
+    savedGames,
+    campaignSetup,
+    troopActions,
+    armyUpgrades,
+    heroEquipment,
+    mithrilEnhancements,
+    tavern,
+    nativeFort,
+    portraitTown,
+  } = createMobileGameViews({
     root,
-    command,
-    pointer,
-    openBuildings: (townId, name, unitId) =>
-      townBuildings.open({ id: townId, name, unitId }),
-  })
-  const spellbook = createMobileSpellbook({ root, command })
-  const mageGuild = createMageGuild({
-    root,
-    command,
-    pointer,
-    asset,
-    resetView: () => {
-      model.zoom = 1
-      model.focus = null
-      resetGestures()
-    },
-  })
-  const campaignCatalogue = createCampaignCatalogue(menu, command),
-    savedGames = createSavedGames({
-      root,
-      menu,
-      send: command,
-      deleteAutosave: () => deleteSoloAutosave(window.Module),
-    })
-  const campaignSetup = createCampaignSetup({ root, command })
-  const troopActions = createTroopActions({
-    root,
-    command,
-    onLeave: (slot) => heroEquipment.showDeployment(slot),
-  })
-  const armyUpgrades = createArmyUpgrades({
-    root,
-    command,
-    portraitSource: (unit) => portraitSource(unit),
-  })
-  const heroEquipment = createHeroEquipment({
-    root,
-    command,
-    onUpgradeAll: (armyId) => armyUpgrades.show(armyId),
-    onViewChange: () => controls(),
-    portrait: (unit) => portrait(unit),
-    portraitSource: (unit) => portraitSource(unit),
-    notify,
-    onManage: (army, slot) => troopActions.show(army, slot),
-  })
-  const mithrilEnhancements = createMithrilEnhancements({ root, command })
-  const tavern = createMobileTavern({ root, command, pointer })
-  const nativeFort = createNativeFort({
-    root,
-    getState: () => model.engine,
-    pointer,
-  })
-  const portraitTown = createTownPortrait({
-    root,
+    menu,
     scene,
     asset,
+    portrait,
+    portraitSource,
     command,
-    getState: () => model.engine,
+    pointer,
+    current: () => model.engine,
+    controls,
+    notify,
+    resetView: () => resetView(),
+    openBuildings: (townId, name, unitId) =>
+      townBuildings.open({ id: townId, name, unitId }),
   })
   const sceneRenderer = createMobileSceneRenderer({
     ...surfaces,

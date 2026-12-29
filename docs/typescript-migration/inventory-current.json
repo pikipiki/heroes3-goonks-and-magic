@@ -2544,6 +2544,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/mobile-game-views.mjs": {
+    "evidence": "src/browser/mobile-game-views.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/mobile-layout.mjs": {
     "evidence": "src/browser/mobile-layout.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -5550,6 +5555,12 @@
   "src/browser/mobile-fullscreen.mts": {
     "control": "emitted",
     "evidence": "tests/quality/fullscreen-gesture.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-game-views.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-army-and-exchange.dom.test.mjs et tests/quality/mobile-dialogs-and-town.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },

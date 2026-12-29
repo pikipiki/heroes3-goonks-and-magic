@@ -50,6 +50,7 @@
   "generated/web/mobile-combat-orders.mjs",
   "generated/web/mobile-combat-panel.mjs",
   "generated/web/mobile-engine-events.mjs",
+  "generated/web/mobile-game-views.mjs",
   "generated/web/mobile-mount-parts.mjs",
   "generated/web/mobile-mount-state.mjs",
   "generated/web/mobile-navigation.mjs",
