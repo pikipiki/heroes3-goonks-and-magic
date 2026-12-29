@@ -1586,3 +1586,9 @@ Les quatre groupes suivants du dernier tour, `52590880160`, `52591613236`,
 `52592500995` et `52593221122`, ont été relus après rapprochement
 des 32 reçus avec leurs demandes scellées. Aucun port supplémentaire
 n’a passé les contrôles. Les deux derniers groupes restent à rejouer.
+
+La vague `vague50-lot-troisieme` a rejoué 2 ports et 8 cas à l’identique.
+Le lot compte 90 ports et 1046 fichiers JavaScript actifs.
+Les reçus GitHub vérifiés vont de `52579468420` à `52594954442`.
+Les autres offres restent différées avec leurs diagnostics.
+Poursuivre les vagues et qualifier le lot groupé avant publication.
