@@ -72,10 +72,10 @@ Le témoin des panneaux de services React conserve ses trois cas.
 Le [dernier tour de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52590092743)
 de la troisième vague reprend 49 offres. Le premier tour de
 corrections n’a ajouté aucun port au témoin d’appui long déjà validé.
-Le premier groupe du dernier tour valide un deuxième port, le
-témoin des cas limites de validation des imports. Ses sept cas,
-le strict, le lint et l’AST effacé sont identiques. Il attend la
-consolidation avec l’appui long.
+Le dernier tour valide un deuxième port, le témoin des cas limites
+de validation des imports. Les deux ports et leurs huit cas sont
+intégrés sur `ae882b619`. La [quatrième vague](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52595527146)
+a démarré après rapprochement du dernier reçu.
 La sélection P08 comprend 50 offres pour DeepSeek et un port
 mécanique validé, avec 55 suites de référence vertes. Les envois et les
 relectures restent en file après les quatre vagues P09. Le lanceur de
@@ -105,8 +105,14 @@ empreintes des fichiers vérifiés, appelants compris.
 Le rejeu groupé combine les changements, vérifie le strict et rejoue
 les témoins communs avant de produire les empreintes du lot exact.
 Les lanceurs P08 et P09 sélectionnent la configuration Vitest présente
-sur la révision, en `.mts` sur la branche actuelle. Le rejeu groupé de
-`screen-capture-process` retrouve les mêmes cinq empreintes et dix cas.
+sur la révision, en `.mts` sur la branche actuelle. Le port
+`screen-capture-process` est poussé sur `7007df212`. Il conserve
+32 cas, dont ceux de l’observateur et des preuves G2. Le rejeu groupé
+P08 vérifie six empreintes et 26 cas pour ce port.
+La branche de préparation réunit ces ports et la troisième vague
+sur `a4bf30b9f`. Elle compte 95 ports et 1041 fichiers JavaScript
+actifs. Les 79 cas ciblés, le lint, les signaux et le strict passent.
+Le lot reste à compléter et à qualifier avant publication.
 Les 17 scripts actifs hors de la première sélection P08 ont des
 diagnostics actualisés. Leurs 59 cas Vitest et 115 cas Node passent.
 Les deux cas d’habitats ont été rejoués sur la copie du commit exact

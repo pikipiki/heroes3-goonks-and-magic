@@ -1592,3 +1592,24 @@ Le lot compte 90 ports et 1046 fichiers JavaScript actifs.
 Les reçus GitHub vérifiés vont de `52579468420` à `52594954442`.
 Les autres offres restent différées avec leurs diagnostics.
 Poursuivre les vagues et qualifier le lot groupé avant publication.
+
+La quatrième vague tourne depuis le groupe `52595527146` sur la
+branche P09. Le port P08 de `screen-capture-process` est poussé
+sur `7007df212`. Les 32 cas passent, dont 16 cas de partitionnement
+qui exercent l’observateur du comparateur via le nouveau chemin.
+La preuve `candidat-screen-capture/tests-verifies.json` porte
+le SHA-256 `ac4a56c3cc1dc4dcdc948cbdad90491ea5b166870fe6dc026606c5575039154c`.
+Le rejeu groupé mécanique retrouve le port, six empreintes et 26 cas
+sur `f1f5eda45`. Le rapport local `rejeu-capture-avec-observateur/reponses/lot-groupe-rejoue.json`
+porte le SHA-256 `0dd02028311e0524f66f3d0a3922f92cd2f137846aa4f981d371c96080c90130`.
+
+La branche `migration/zero-js-build-ui-261229` réunit sur `a4bf30b9f`
+la troisième vague et les ports préparés. Le compteur exact donne
+95 ports et 1041 fichiers JavaScript actifs. Les 79 cas ciblés passent
+sans saut, ainsi que le strict scripts, UI et qualité, le lint et les
+signaux. Aucun des 1063 chemins gelés n’a changé. Le rapport
+`candidat-screen-capture/lot-combine-tests.json` porte le SHA-256
+`600cf58ac34ce8525551f7859fbe91252b2aa116a20b322bddf3c41a3297f453`.
+Reprendre la quatrième vague puis les scripts P08 et dédupliquer le
+port mécanique de capture à la réunion des branches. La passe gratuite
+sur les 115 autres fixtures candidates n’a ajouté aucun port admissible.
