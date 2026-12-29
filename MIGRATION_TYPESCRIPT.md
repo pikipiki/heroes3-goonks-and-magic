@@ -10,7 +10,7 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 1136 fichiers JavaScript actifs. Les preuves exactes sont
 [Pages 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
-Le deuxième lot est poussé sur `e240d2523` avec 42 ports et 1094 fichiers
+Le deuxième lot est poussé sur `7b137da8b` avec 42 ports et 1094 fichiers
 actifs. La branche de reprise est `migration/zero-js-tools-ready-261229`.
 Le deuxième essai Flash confirme 13 ports sur 20 et 33 cas Node.
 Le port DOM repris après deux corrections conserve deux cas.

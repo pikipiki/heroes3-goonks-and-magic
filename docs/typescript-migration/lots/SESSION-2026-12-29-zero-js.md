@@ -906,3 +906,17 @@ référence sont verts. Le lanceur a scellé le premier groupe
 avec `0996691` et garde le rapprochement entre groupes.
 Les preuves locales sont dans `troisieme-essai`.
 Le lot reste poussé sur `e240d2523` avec 42 ports.
+
+La branche de reprise est poussée sur `7b137da8b`, avec
+42 ports et 1094 fichiers actifs. Les contrats des règles
+de balisage et de restriction ont débloqué trois offres à
+AST identique. Les 74 cas ciblés et le strict passent.
+Le troisième essai a lancé sa
+[dernière vague initiale](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52531499775).
+La nouvelle sélection de 50 est distincte de ses 20 fichiers
+et conserve 219 cas de référence. Le lanceur local
+`run-vague50-when-qualified.sh` n’envoie les demandes qu’après
+au moins 15 réussites rejouées. Le format par extraits est prêt
+sur `a9af759`, avec 43 tests privés et les mêmes contrôles
+d’AST, de format, de strict et de lint. Il est disponible pour
+un prochain essai si le troisième reste sous le seuil.
