@@ -1221,3 +1221,10 @@ Le pilote P09 de 20 fichiers a démarré avec une
 L’unique port de helper admissible passe ses onze cas de contrat et
 suit son témoin navigateur sur une branche isolée. Les 20 suites du
 pilote sont indépendantes de ce helper.
+
+Le deuxième lot est poussé sur `3bb403f5d` avec 21 ports et 1115
+fichiers actifs. Le témoin d’identité passe ses 32 comparaisons
+à l’identique. Le bilan G2 global reste rouge sur les variantes
+hors du témoin ciblé. Les deux premières vagues du pilote sont
+rapprochées. Le contrôle mécanique récupère aussi la suite de
+chargement, qui reste disponible pour la consolidation du pilote.

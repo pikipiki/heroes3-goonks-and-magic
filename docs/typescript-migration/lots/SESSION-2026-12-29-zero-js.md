@@ -830,3 +830,14 @@ paquets scellés. Le client poursuivra avec des groupes de huit après
 rapprochement, puis le rejeu sous Node 22 et Vitest vérifiera le seuil.
 La branche de reprise du deuxième lot reste `af80ba88b` jusqu’au
 résultat du témoin.
+
+Le deuxième lot est poussé sur `3bb403f5d`. Le témoin d’identité a
+passé 32 comparaisons sans écart et 224 vérifications sur Chromium
+et WebKit. Son reçu est vérifié sur `68e745a76`, face à `de105178`.
+La synthèse G2 globale signale les variantes non rejouées et restera
+à contrôler lors de la qualification complète. Le lot a maintenant
+21 ports préparés et 1115 fichiers actifs. Les diagnostics d’écart
+AST et les contrats de test vérifiés sont disponibles pour les
+corrections du pilote. Les deux premières vagues sont réconciliées
+et la troisième est en cours. Un candidat mécanique de chargement
+a passé son rejeu et reste hors de l’arbre pendant le pilote.
