@@ -1423,3 +1423,18 @@ Les preuves sont dans
 La vague de 50 préparée pour le troisième essai est restée en
 attente. Reconstituer une sélection distincte si le seuil de
 15 est franchi. La publication reste `de105178`.
+
+Le premier groupe de l’essai par extraits a rendu huit offres
+authentifiées, dont cinq par extraits. Deux ont passé la revue
+initiale. Le contrat du réconciliateur distingue le rapport
+facultatif, le lecteur de modules et les résultats de couverture.
+La déclaration suffit à retirer l’erreur de paramètres manquants
+pour le test navigateur candidat. Les 33 cas existants, le strict
+et le lint passent. Le réconciliateur conserve son exécution et
+les contrôles de sélection.
+
+La sélection locale `vague50-apres-extraits` rassemble 50
+fichiers qui ne figurent pas dans les essais précédents et 161 cas
+de référence verts. La passe gratuite est terminée. Le lanceur
+`run-vague50-apres-extraits-when-qualified.sh` attend 15 réussites
+vérifiées de l’essai par extraits avant tout envoi.

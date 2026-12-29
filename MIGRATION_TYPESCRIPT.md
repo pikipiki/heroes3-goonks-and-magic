@@ -1654,3 +1654,8 @@ identiques. Le deuxième lot atteint 51 conversions préparées et
 1085 fichiers actifs. L’essai par extraits est lancé sur
 20 autres fichiers et 75 cas de référence. La vague de 50 attend
 toujours au moins 15 réussites sur un essai.
+
+Le réconciliateur d’inventaire expose ses entrées facultatives et
+ses résultats au compilateur. Les 33 cas existants passent.
+La prochaine sélection de 50 est distincte de l’essai par extraits
+et dispose de 161 cas de référence. Elle attend son seuil.
