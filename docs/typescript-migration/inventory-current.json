@@ -19747,5 +19747,16 @@
     "owner": "quality",
     "role": "active_test",
     "javascriptPredecessor": "tests/engine-archive-layout.test.mjs"
+  },
+  "tests/quality/mechanical-node-outcomes.mts": {
+    "control": "vitest",
+    "evidence": "Contrôle de parité Node TAP avec rejeu réel du contrôle d’archive et quatre mesures à 100 %.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/mechanical-node-outcomes.test.mts": {
+    "evidence": "Cas Vitest de parité des rapports TAP et de rejet des résultats changés.",
+    "owner": "quality",
+    "role": "active_test"
   }
 }

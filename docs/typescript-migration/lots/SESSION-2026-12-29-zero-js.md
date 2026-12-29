@@ -1044,3 +1044,11 @@ les deux versions, et les rapports TAP hors durées et l’AST sont
 identiques. La référence du lint reprend son décompte existant et
 celle du JavaScript baisse d’un fichier. Le deuxième lot atteint
 20 conversions et laisse 1116 fichiers actifs.
+
+Le contrôle de parité reconnaît les rapports TAP de Node et
+préserve le contrôle Vitest. Neuf tests ciblés passent et le
+comparateur TAP atteint 100 % aux quatre mesures. Le contrôle
+d’archive déjà porté repasse avec ses vrais rapports TAP. La
+passe mécanique de 1117 entrées a dégagé ce port. Les trois fixtures
+avec un parcours de référence en échec et le script de média
+avec une lecture JSON non typée restent en attente.

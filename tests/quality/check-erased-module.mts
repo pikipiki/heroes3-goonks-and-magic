@@ -297,7 +297,7 @@ if (invokedDirectly) {
   const missingPaths = !originalPath || !candidatePath
   if (missingPaths || !pairedReports) {
     throw new Error(
-      'Usage: check-erased-module.mts ORIGINAL.mjs CANDIDATE.mts [BASELINE.json CANDIDATE.json]',
+      'Usage: check-erased-module.mts ORIGINAL.mjs CANDIDATE.mts [BASELINE_REPORT CANDIDATE_REPORT]',
     )
   }
 
@@ -311,11 +311,23 @@ if (invokedDirectly) {
     console.error('The TypeScript candidate changes the executable source.')
     process.exitCode = 1
   } else if (baselineReport && candidateReport) {
-    proveEqualTestOutcomes(
-      baselineReport,
-      candidateReport,
-      originalPath,
-      candidatePath,
-    )
+    if (baselineReport.endsWith('.tap') && candidateReport.endsWith('.tap')) {
+      const { sameNodeTestOutcomes } =
+        await import('./mechanical-node-outcomes.mts')
+      const baselineTap = readFileSync(baselineReport, 'utf8')
+      const candidateTap = readFileSync(candidateReport, 'utf8')
+      if (!sameNodeTestOutcomes(baselineTap, candidateTap)) {
+        throw new Error(
+          'The TypeScript candidate must pass the same Node tests.',
+        )
+      }
+    } else {
+      proveEqualTestOutcomes(
+        baselineReport,
+        candidateReport,
+        originalPath,
+        candidatePath,
+      )
+    }
   }
 }

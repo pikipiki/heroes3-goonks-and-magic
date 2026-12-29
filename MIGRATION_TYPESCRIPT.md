@@ -1372,3 +1372,7 @@ requis pour chacun des ports.
 Le contrôle du répertoire de l’archive moteur rejoint le deuxième lot.
 Node 22 retrouve les mêmes quatre entrées de l’archive Git vérifiée.
 Il reste 1116 fichiers actifs en JavaScript sur cette branche.
+
+La vérification de parité accepte les rapports TAP de Node en plus des
+rapports Vitest. Elle compare les cas et les résultats en ignorant
+uniquement leurs durées.
