@@ -2183,7 +2183,7 @@
       "count": 6
     }
   },
-  "tests/era-henchmen-campaign.test.mjs": {
+  "tests/era-henchmen-campaign.test.mts": {
     "id-length": {
       "count": 2
     }

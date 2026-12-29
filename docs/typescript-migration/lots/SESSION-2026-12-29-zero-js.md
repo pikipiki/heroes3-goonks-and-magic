@@ -874,3 +874,9 @@ imbriqué et des usages implicites de `any`. Les fichiers JavaScript ont
 vérifie qu’un candidat qui compile avec un `any` provenant d’une
 bibliothèque est refusé. Sept cas de lint, d’effacement et d’imports
 passent, avec TypeScript strict sur l’outillage concerné.
+
+Le candidat de preuve Linux du test de campagne conserve l’AST du
+lanceur et l’empreinte JavaScript historique. Le workflow ciblé
+exécute les deux extensions avec le même compilateur, les mêmes
+sanitizers et les mêmes en-têtes Boost. Cette branche sert seulement
+à produire la preuve. Le port reste à rattacher après examen du reçu.

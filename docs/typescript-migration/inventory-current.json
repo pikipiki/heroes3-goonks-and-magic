@@ -19683,5 +19683,16 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Contrat positif et négatif de résolution des types Playwright sur le chemin historique utilisé par les parcours."
+  },
+  "tests/era-henchmen-campaign.test.mjs": {
+    "owner": "quality",
+    "role": "removed",
+    "evidence": "Candidat de preuve Linux du lanceur TypeScript."
+  },
+  "tests/era-henchmen-campaign.test.mts": {
+    "owner": "quality",
+    "role": "active_test",
+    "evidence": "Candidat P09 du test de campagne avec sanitizers.",
+    "javascriptPredecessor": "tests/era-henchmen-campaign.test.mjs"
   }
 }

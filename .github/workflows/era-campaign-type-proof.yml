@@ -1,0 +1,56 @@
+name: Replay both campaign test launchers
+on:
+  push:
+    branches: ['native-evidence/era-types-campaign-261229']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout: |
+            /tests/era-henchmen-campaign.test.mts
+            /tests/native/
+            /work/vcmi-wasm/lib/
+            /work/vcmi-wasm/include/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.5'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libboost-dev libtbb-dev
+      - name: Run both launchers under the same compiler and sanitizers
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/campaign-types"
+          mkdir "$proof"
+          printf '%s\n' "$GITHUB_SHA" > "$proof/revision.txt"
+          original="$RUNNER_TEMP/era-henchmen-campaign.test.mjs"
+          git show HEAD^:tests/era-henchmen-campaign.test.mjs > "$original"
+          printf '%s  %s\n' 8dd9f88c496eb7982abc531070e70cc3132217469e7750cdbdc7a9a0766d226e "$original" | sha256sum --check
+          sha256sum "$original" tests/era-henchmen-campaign.test.mts tests/native/EraHenchmanCampaign.test.cpp > "$proof/sources.sha256"
+          sha256sum -c "$proof/sources.sha256"
+          g++ --version > "$proof/compiler.txt"
+          for extension in mjs mts; do
+            source="tests/era-henchmen-campaign.test.$extension"
+            if [[ "$extension" == mjs ]]; then source="$original"; fi
+            node --test "$source" > "$proof/$extension.tap"
+            grep -Fx '# tests 1' "$proof/$extension.tap"
+            grep -Fx '# pass 1' "$proof/$extension.tap"
+            grep -Fx '# fail 0' "$proof/$extension.tap"
+            grep -Fx '# skipped 0' "$proof/$extension.tap"
+            grep -E '^# Subtest: |^ok [0-9]+ ' "$proof/$extension.tap" > "$proof/$extension.outcome"
+          done
+          cmp "$proof/mjs.outcome" "$proof/mts.outcome"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: era-campaign-type-proof
+          path: ${{ runner.temp }}/campaign-types
+          if-no-files-found: error
