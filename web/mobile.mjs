@@ -1,7 +1,6 @@
 import { creaturePreviews } from './engine/engine-pictures.mjs'
 import { sendOrder } from './engine/engine-gate.mjs'
 import {
-  createMobileStateGate,
   requestMobileDisplay,
   watchMobileEngine,
 } from './mobile-engine-events.mjs'
@@ -13,21 +12,12 @@ import { registerMobileMount } from './mobile-shell-mount.mjs'
 import { mountMobileParts } from './mobile-mount-parts.mjs'
 import { limitZoom } from './scene-camera.mjs'
 import { connectMobileSheet } from './mobile-sheet.mjs'
-import { createOnlineLogin } from './online-login.mjs'
-import { createOnlineLobby } from './online-lobby.mjs'
-import { createMarketplace } from './marketplace.mjs'
 import {
   createHeroTransition,
   creaturePreviewsReady,
 } from './hero-transition.mjs'
-import { createHeroExchange } from './hero-exchange.mjs'
-import { watchHeroMovement } from './hero-movement.mjs'
-import { addReleaseStyles } from './release-styles.mjs'
 import { translate } from './i18n.mjs'
-import {
-  bindMobilePortraitFallback,
-  createMobileArtwork,
-} from './mobile-artwork.mjs'
+import { createMobileArtwork } from './mobile-artwork.mjs'
 import { createArmySheet } from './army-sheet.mjs'
 import {
   bindMobileButtons,
@@ -35,13 +25,10 @@ import {
 } from './mobile-button-bindings.mjs'
 import { createRecruitmentBatch } from './recruitment-batch.mjs'
 import { createMobileBattleSelection } from './mobile-battle-selection.mjs'
-import { createMobileChrome } from './mobile-chrome.mjs'
-import { createMobileNavigation } from './mobile-navigation.mjs'
 import {
   createMobileBattleInspection,
   createMobileCombatPanel,
 } from './mobile-combat-panel.mjs'
-import { createMobileRecruitment } from './mobile-recruitment.mjs'
 import { createMobileStateUpdate } from './mobile-state-update.mjs'
 import {
   createMobileFinishUpdate,
@@ -55,12 +42,21 @@ import { mountMobilePlayfield } from './mobile-playfield.mjs'
 import { createMobileMountState } from './mobile-mount-state.mjs'
 import { createMobileBattleDisplay } from './mobile-battle-display.mjs'
 import { createMobileGameViews } from './mobile-game-views.mjs'
+import { createMobileMenus } from './mobile-menus.mjs'
 import {
   createMobileEngineControls,
   createMobileNativeInput,
 } from './mobile-engine-controls.mjs'
 
 function mount() {
+  const mounted = mountMobileParts({
+    command: (...args) => command(...args),
+    pointer: (...args) => pointer(...args),
+    refresh: () => update(model.engine, true),
+    pressBuilding: (buildingId) => newBuilding.pressCard(buildingId),
+    toggleBattleView,
+    lobbyChanged: (next) => update(next || model.engine, true),
+  })
   const {
     shell,
     scenery,
@@ -71,26 +67,11 @@ function mount() {
     updateCalendar,
     weeklyRecruits,
     home,
-    lobbySetup,
-  } = mountMobileParts({
-    command: (...args) => command(...args),
-    pointer: (...args) => pointer(...args),
-    refresh: () => update(model.engine, true),
-    pressBuilding: (buildingId) => newBuilding.pressCard(buildingId),
-    toggleBattleView,
-    lobbyChanged: (next) => update(next || model.engine, true),
-  })
+  } = mounted
   const { root, sheet, body, sheetMount, rootSize } = shell
-  const {
-    parts,
-    surfaces,
-    sceneControls,
-    sceneLabels,
-    battleViewControl,
-    sceneSize,
-    panels,
-  } = scenery
-  const { resources, amountBox, toast, screenTitle, sceneHint } = parts
+  const { parts, surfaces, sceneLabels, battleViewControl, sceneSize, panels } =
+    scenery
+  const { toast, sceneHint } = parts
   const { scene } = surfaces
   const {
     navigation: nav,
@@ -98,13 +79,10 @@ function mount() {
     battleSelection,
     menu,
     battlePanelMount,
-    resourcesMount,
     teamMount,
     overviewMount,
     townZoomMount,
     toastMount,
-    menuMount,
-    navMount,
   } = panels
   const model = createMobileMountState()
   const engine = createMobileEngineControls({
@@ -119,16 +97,7 @@ function mount() {
     renderControls: controls,
     notify: (message) => notify(message),
   })
-  const {
-    feedback,
-    loadingState,
-    launch,
-    heroMove,
-    construction,
-    newBuilding,
-    command,
-    combatOrders,
-  } = engine
+  const { heroMove, construction, newBuilding, command, combatOrders } = engine
   const { effectiveBattle } = combatOrders
   const input = createMobileNativeInput({
     root,
@@ -159,7 +128,8 @@ function mount() {
   const { director, frameDetail, cameraView, dualBattle, syncBattleView } =
     battleDisplay
   const { verticalActive } = cameraView
-  const { asset, portraitSource, portrait } = createMobileArtwork()
+  const artwork = createMobileArtwork()
+  const { asset, portraitSource, portrait } = artwork
   const combatPanel = createMobileCombatPanel({
     root,
     navigation: nav,
@@ -194,23 +164,7 @@ function mount() {
     portraitSource,
     openSheet,
   })
-  const {
-    townServices,
-    caveBuilder,
-    creatureView,
-    spellbook,
-    mageGuild,
-    campaignCatalogue,
-    savedGames,
-    campaignSetup,
-    troopActions,
-    armyUpgrades,
-    heroEquipment,
-    mithrilEnhancements,
-    tavern,
-    nativeFort,
-    portraitTown,
-  } = createMobileGameViews({
+  const views = createMobileGameViews({
     root,
     menu,
     scene,
@@ -226,6 +180,21 @@ function mount() {
     openBuildings: (townId, name, unitId) =>
       townBuildings.open({ id: townId, name, unitId }),
   })
+  const {
+    townServices,
+    caveBuilder,
+    creatureView,
+    spellbook,
+    mageGuild,
+    campaignSetup,
+    troopActions,
+    armyUpgrades,
+    heroEquipment,
+    mithrilEnhancements,
+    tavern,
+    nativeFort,
+    portraitTown,
+  } = views
   const sceneRenderer = createMobileSceneRenderer({
     ...surfaces,
     root,
@@ -252,97 +221,32 @@ function mount() {
     isMoving: () => model.battleMove,
     syncBattleView,
   })
-  const heroExchange = createHeroExchange({
-    root,
-    command,
-    refresh: controls,
-    portrait,
+  const menus = createMobileMenus({
+    mounted,
+    model,
+    engine,
+    combatPanel,
+    views,
+    artwork,
+    release: import.meta.url,
+    currentSheet: () => mobileSheet.currentKind(),
+    controls,
+    syncScene,
+    notify,
   })
-  bindMobilePortraitFallback(root)
-  const paintHeroMovement = watchHeroMovement(nav)
-  const onlineLogin = createOnlineLogin(root, command)
-  const onlineLobby = createOnlineLobby(
-    root,
-    command,
-    () => controls(),
-    (message) => notify(message),
-  )
-  // Keep late-loaded styles on the same release as this module.
-  addReleaseStyles(import.meta.url, [
-    'mobile-review',
-    'mobile-refinement',
-    'mobile-followup',
-    'mobile-compact',
-    'recruitment-view',
-  ])
-  const updateControls = createMobileNavigation({
-    root,
-    navigation: nav,
-    rootSize,
-    sceneControls,
-    current: () => model.engine,
-    effectiveBattle,
-    selected: () => model.selectedPoint,
-    targetPicker: combatPanel.active,
-    battleTab: combatPanel.targetTab,
-    previewTarget: combatPanel.previewTarget,
-    actionView: (wording) => ({
-      state: model.engine,
-      capabilities: battleCapabilities(effectiveBattle()),
-      selectedPoint: model.selectedPoint,
-      spellPending: !!combatOrders.pendingSpell(),
-      wording,
-      onlineLobby,
-      classicMarket: marketplace.classic,
-      classicExchange: heroExchange.classic,
-      classicDialog: dialogPresentation.classic,
-    }),
-    closePresentation: () => command(orderCodes.closeCreature),
-    paintFeedback: () => feedback.paint(),
-    paintHeroMovement,
-  })
+  const {
+    heroExchange,
+    onlineLogin,
+    onlineLobby,
+    marketplace,
+    holdsState,
+    recruitment,
+    updateShell,
+  } = menus
 
   function controls() {
-    updateControls()
+    menus.updateControls()
   }
-
-  const marketplace = createMarketplace({ root, command, refresh: controls })
-  const holdsState = createMobileStateGate({
-    root,
-    lobby: lobbySetup,
-    loading: loadingState,
-    feedback,
-    launch,
-    exchange: heroExchange,
-    notify,
-    syncScene,
-  })
-
-  const recruitment = createMobileRecruitment({
-    root,
-    amountBox,
-    command,
-    current: () => model.engine,
-    notify,
-  })
-
-  const updateShell = createMobileChrome({
-    root,
-    title: screenTitle,
-    resources,
-    menu,
-    resourcesMount,
-    navigationMount: navMount,
-    menuMount,
-    sceneControls,
-    current: () => model.engine,
-    recruitsOpen: () => mobileSheet.currentKind() === 'weekly-recruits',
-    updateCalendar,
-    home,
-    lobby: lobbySetup,
-    savedGames,
-    campaignCatalogue,
-  })
 
   function enterScreen() {
     combatPanel.clearPicker()

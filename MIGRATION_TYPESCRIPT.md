@@ -113,7 +113,8 @@ module strict et partage un modèle pour l’état natif, les sélections et la
 caméra. L’affichage du combat, son changement d’orientation, l’installation
 des vues et le branchement des commandes natives sont également typés.
 Le terrain de jeu raccorde désormais les gestes, le viewport et les images
-du moteur depuis TypeScript.
+du moteur depuis TypeScript. Les menus, la navigation et les panneaux de
+connexion au jeu en ligne partagent aussi un montage typé.
 Le montage mobile reste le premier lot à publier.
 
 ## Conversion des 35 fichiers restants de P04, P05 et P07

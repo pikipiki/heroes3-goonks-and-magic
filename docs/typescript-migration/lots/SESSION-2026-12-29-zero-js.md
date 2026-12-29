@@ -157,8 +157,11 @@ commandes du moteur, leurs accusés, le pointeur et les notifications. Les 297
 tests du nouveau passage couvrent ce module à 100 % aux quatre mesures.
 `mobile-playfield` raccorde les gestes du terrain, les images du moteur et le
 viewport. Les 297 tests du nouveau passage couvrent ce module à 100 % aux
-quatre mesures. Prochaine action, raccorder les menus, les vues en ligne et
-la navigation préparés dans `src/browser/mobile-menus.mts`.
+quatre mesures. `mobile-menus` raccorde les menus, les vues en ligne et la
+navigation. Les 297 tests du nouveau passage couvrent ce module à 100 % aux
+quatre mesures. Prochaine action, intégrer le cycle d’état de partie préparé
+dans `src/browser/mobile-session.mts`, puis reprendre les derniers branchements
+du point d’entrée strict.
 
 ## Tri des pull requests
 
