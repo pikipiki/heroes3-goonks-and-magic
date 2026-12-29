@@ -16156,6 +16156,11 @@
     "owner": "frontend",
     "role": "removed"
   },
+  "web/mobile.mjs": {
+    "evidence": "Remplacé par src/browser/mobile.mts et generated/web/mobile.mjs à la même URL publique.",
+    "owner": "frontend",
+    "role": "removed"
+  },
   "web/material-select.mjs": {
     "evidence": "Déplacé vers generated/web/material-select.mjs, URL publique inchangée.",
     "owner": "frontend",

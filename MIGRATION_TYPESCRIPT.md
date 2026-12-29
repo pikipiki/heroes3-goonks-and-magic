@@ -126,7 +126,9 @@ cas natifs de bannières passent, y compris le chargement d’une sauvegarde
 937 avec le moteur actuel qui écrit en version 964. Les témoins ont été rejoués sur le paquet émis final `962fee77`. Le premier précontrôle a relevé une ancienne entrée de couverture et deux
 branches de l’outillage sans témoin. Après correction, 26 tests ciblés
 passent et les deux modules d’outillage atteignent 100 % aux quatre mesures.
-Reprendre le précontrôle et la qualification sur le commit corrigé. Le site sert toujours `08b83da7`.
+Le registre associe maintenant l’ancien chemin à sa sortie TypeScript et
+le lint complet est vert. Reprendre le précontrôle et la qualification
+sur le commit corrigé. Le site sert toujours `08b83da7`.
 
 ## Conversion des 35 fichiers restants de P04, P05 et P07
 

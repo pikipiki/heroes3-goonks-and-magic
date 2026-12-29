@@ -220,7 +220,9 @@ it('covers preview server engine hashing, manifests, static routes, ranges, and 
   expect(call('/vcmiclient.bin').headers['Content-Type']).toBe(
     'application/octet-stream',
   )
+
   expectPreviewModules(call)
+
   expect(call('/coi-serviceworker.js', { method: 'HEAD' }).statusCode).toBe(200)
   expect(call('/test-data/legacy.txt').statusCode).toBe(200)
   expect(

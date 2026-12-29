@@ -346,3 +346,28 @@ authentifiés et conservés dans `/private/tmp/goonk-261229-deepseek-flash-pilot
 Deux passes laissent un candidat sans écart d’AST, de types ou de style
 au premier filtrage. Vérifier leurs tests et ESLint avant admission,
 puis améliorer la demande et le choix des fichiers du second essai.
+
+Le [second précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52444591138)
+mesure la couverture complète des modules sélectionnés et exécute les
+1 036 tests Node Linux sans échec, avec 981 réussites et 55 sauts de la CI.
+Il refuse une ancienne entrée active de l’inventaire et deux lignes du
+test du serveur. L’inventaire reconnaît désormais l’ancien chemin comme
+retiré. La vérification complète du registre et le lint sur la référence
+`08b83da7` passent en local. Pousser ces deux corrections et qualifier le
+SHA exact dès le précontrôle vert. Le site sert toujours `08b83da7`.
+
+Le lot worker ne modifie aucune des 28 sorties de scripts gelées. Sa
+nouvelle entrée de compilation directe est `scripts/build-pages-offline-worker.mts`.
+Les tests de notification et d’empaquetage ciblés passent. Le lot C se
+prépare dans `/private/tmp/goonk-261229-native`. Emscripten 4.0.23 est
+installé et la bibliothèque pthread a été compilée. Le dialogue et le
+worker de fichiers partagé passent TypeScript strict dans leurs projets
+isolés. Reste à convertir la bibliothèque Emscripten, à câbler les
+sorties et à passer la compilation et les parcours natifs.
+
+Le relais Node a 104 tests à 100 % aux trois seuils Node sur les ports
+du registre et le routage HTTP/WebSocket. Ses points de reprise sont
+`458d881` (B02) et `d90570b` (B03). Le pilote Flash renforcé est lancé
+dans `/private/tmp/goonk-261229-deepseek-flash-pilot-v2`.
+Quatre tests préparés dans le lot P09 ont conservé leurs neuf assertions
+de test, les mêmes titres, leur AST effacé et le lint ciblé.
