@@ -48,9 +48,12 @@ test('External application scripts carry matching SRI hashes and only explicit a
     'https://heroes3-goonks-and-magic.netlify.app/web/',
   ])
   assert(policy.includes('https://heroes3-goonks-and-magic.netlify.app/web/'))
+  const [hash] = result.hashes
+
+  assert.ok(hash)
   assert(!policy.includes('https://*'))
   assert(!policy.includes('/.netlify/'))
-  assert(policy.includes(result.hashes[0]))
+  assert(policy.includes(hash))
   assert(!policy.includes("script-src 'self'"))
 })
 

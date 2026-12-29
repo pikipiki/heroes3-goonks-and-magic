@@ -7,8 +7,13 @@ test('symbolic/numeric depth-zero upgrade assignments override cfg and earlier v
   const r = readUnconditionalSourceUpgrades(s, '!#DC(A)=265;\n!#DC(B)=266;', {
     CORE: 133,
   })
-  assert.equal(r.upgrades.get(304).to, 305)
-  assert.equal(r.upgrades.get(265).to, 133)
+  const numericUpgrade = r.upgrades.get(304)
+  const symbolicUpgrade = r.upgrades.get(265)
+
+  assert.ok(numericUpgrade)
+  assert.ok(symbolicUpgrade)
+  assert.equal(numericUpgrade.to, 305)
+  assert.equal(symbolicUpgrade.to, 133)
   assert.equal(r.conditional.length, 1)
 })
 test('unresolved aliases and missing function boundaries stay explicit', () => {

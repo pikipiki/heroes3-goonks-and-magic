@@ -2027,3 +2027,11 @@ et garde les sources et références du lot vérifié. La prochaine
 qualification doit partir de cette révision. La sélection P08 en
 cours continue sur sa base scellée et ses résultats seront
 revérifiés avant réunion.
+
+Les contrats des fonctions de publication et des témoins ERA
+complètent les types de sept suites déjà migrées. Les 16 cas
+gardent leurs noms et résultats. Les tests de politique de scripts,
+d’accès aux améliorations et de château vérifient explicitement
+la présence des valeurs utilisées. Les ressources et modules
+gelés gardent leurs octets d’origine. L’audit cumulé voit encore
+sept suites du premier lot à corriger avant qualification.

@@ -39,7 +39,7 @@ test('fourth Castle upgrade retains full tier chain, third prerequisite, hall ac
   ])
   assert.equal(a.buildings.dwellingUp3Lvl7.id, 57)
   assert.deepEqual(a.buildings.dwellingUp3Lvl7.requires, ['dwellingUp2Lvl7'])
-  assert(a.hallSlots[4][2].includes('dwellingUp3Lvl7'))
+  assert(a.hallSlots[4]?.[2]?.includes('dwellingUp3Lvl7'))
   assert.deepEqual(a.buildings.dwellingUp3Lvl7.cost, {
     wood: 0,
     mercury: 15,

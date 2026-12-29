@@ -27,7 +27,7 @@ test('A release versions its top-level scripts and each nested static or dynamic
 
 test('JavaScript-only releases invalidate worker/module cache keys even when WASM is unchanged', () => {
   const html = '<script src="./engine.unchanged.js"></script>',
-    modules = [
+    modules: readonly [readonly [string, string], readonly [string, string]] = [
       ['web/install.mjs', 'old'],
       ['opfs-worker.js', 'old'],
     ]
