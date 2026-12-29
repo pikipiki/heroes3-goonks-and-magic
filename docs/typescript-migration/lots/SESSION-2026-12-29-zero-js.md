@@ -2141,3 +2141,9 @@ TypeScript applicatif pour les déclarations `.d.mts`. Le parser
 utilise le mode ambiant pour ces fichiers. Le contrôle passe sur
 la base publiée avec les mêmes 908 commentaires. Ses quatre cas
 passent, dont le témoin d’une déclaration commentée.
+
+Le shard 4 a dépassé le délai sur quatre témoins du préparateur.
+Les huit cas partagent désormais une compilation groupée avec
+des fichiers d’entrée distincts et les mêmes vérifications.
+Les huit cas passent en 4,18 s sous Node 22. Le projet qualité
+strict passe.
