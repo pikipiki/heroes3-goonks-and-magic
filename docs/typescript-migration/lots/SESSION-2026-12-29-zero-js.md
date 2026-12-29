@@ -2021,3 +2021,9 @@ du tirage de mithril, de la biologie et des points fixes ERA, du
 mana du héros et de TUM. Les fichiers d’origine sont identiques à
 `de105178`. Les projets scripts et qualité passent en strict et
 aucun des 1063 chemins gelés ne change.
+
+La préparation auditée reprend l’historique de la branche précédente
+et garde les sources et références du lot vérifié. La prochaine
+qualification doit partir de cette révision. La sélection P08 en
+cours continue sur sa base scellée et ses résultats seront
+revérifiés avant réunion.

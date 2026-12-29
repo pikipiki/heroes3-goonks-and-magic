@@ -1916,3 +1916,9 @@ transmettaient du `any` depuis leurs parseurs ou chargeurs. La
 préparation reprend la révision vérifiée `5e4372aa5`, avec
 99 ports et 1037 fichiers JavaScript actifs. Les preuves de
 rejeu sont conservées et les deux offres restent différées.
+
+La préparation auditée reprend l’historique de la branche précédente
+et garde les sources et références du lot vérifié. La prochaine
+qualification doit partir de cette révision. La sélection P08 en
+cours continue sur sa base scellée et ses résultats seront
+revérifiés avant réunion.
