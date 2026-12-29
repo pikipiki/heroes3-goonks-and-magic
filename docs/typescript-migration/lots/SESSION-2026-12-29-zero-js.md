@@ -1650,3 +1650,14 @@ Le strict passe pour le parcours des machines de guerre et les
 témoins directs passent pour les ressources et les emplacements
 vides. Les deux scénarios Chromium avaient déjà exécuté la
 sélection de l’option WoG sur les mêmes données.
+
+## Préparation des points d’entrée de P08
+
+Les 50 outils en file ont 230 références hors imports statiques
+dans les commandes, les registres de couverture et les tests.
+Le relevé `preparation-p08-outils/references-hors-imports.json`
+donne les fichiers et lignes à relire pour les outils acceptés.
+Le pré-commit choisit l’extension présente pour les contrôles
+du relais, de l’interface et des commentaires C++. L’essai isolé
+confirme les mêmes commandes avec les deux extensions et l’arrêt
+sur un contrôle en échec. Le lot reste à 59 ports.

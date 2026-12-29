@@ -25,6 +25,8 @@ Le parcours des machines de guerre est typé et ses deux cas
 Chromium ont été rejoués à l’identique. Le lot totalise 59 ports.
 Les suites ERA migrées conservent leurs empreintes historiques
 et associent chaque port vérifié à sa nouvelle empreinte.
+Le pré-commit résout les scripts de contrôle dans leur extension
+présente sur le checkout.
 
 Traiter d’abord les helpers et les contrats de mocks dans l’ordre
 de leurs dépendances. Pour chaque envoi, fournir les diagnostics
