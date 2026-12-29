@@ -10,7 +10,7 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 1136 fichiers JavaScript actifs. Les preuves exactes sont
 [Pages 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
-Le deuxième lot est poussé sur `167ff826b` avec 73 ports et 1063 fichiers
+Le deuxième lot est poussé sur `9f11b46a6` avec 74 ports et 1062 fichiers
 actifs. La branche de reprise est `migration/zero-js-tools-ready-261229`.
 Les neuf ports et 94 cas du troisième essai ouvrent les vagues au seuil
 de huit sur 20. Quatre sélections distinctes de 50 fichiers sont
@@ -23,8 +23,9 @@ et un port mécanique ont rejoint le lot, avec 33 cas à l’identique.
 La première vague est intégrée avec neuf ports et 32 cas à
 l’identique, dont le port mécanique des Dragonlings. Le témoin
 ERA des coûts de créatures, la validation des imports, le test de
-syntaxe des modules publics et le témoin de l’Orbe du chaos ont ensuite
-été portés. Les 37 autres fichiers restent différés. Les
+syntaxe des modules publics, l’Orbe du chaos et le changement de
+propriétaire d’armée ont ensuite été portés. Les 36 autres fichiers
+restent différés. Les
 preuves G2, les parcours et les reçus ERA suivent les fichiers
 migrés. Le [premier groupe de la deuxième vague](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52564091711)
 est lancé avec les diagnostics et signatures actualisés. Le
@@ -43,6 +44,8 @@ rejoués au total. Leur intégration groupée a été vérifiée sur une copie
 isolée. Les neuf cas de l’inventaire ERA passent avec l’archive vérifiée.
 Le [dernier tour](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52574234584)
 reprend les 47 offres restantes.
+Le [deuxième groupe](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52575019188)
+a rejoué les trois cas de la Corne des Abysses sans saut.
 La prochaine sélection compte douze suites avec 88 cas verts
 sans saut. L’inventaire ERA a été reproduit octet pour octet avec
 l’archive TUM locale vérifiée. Compléter la sélection avant envoi.

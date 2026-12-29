@@ -1322,3 +1322,12 @@ Les sept cas ciblés et les neuf cas de l’inventaire ERA passent sans
 saut. L’empreinte historique du témoin reste liée au port TypeScript.
 La branche de préparation compte 73 ports et 1063 fichiers JavaScript
 actifs. Les 1063 fichiers gelés restent intacts.
+
+Le commit `9f11b46a6` reprend le témoin de changement de propriétaire
+d’armée après deux corrections. Les premiers boutons de la grille sont
+décrits par le contrat des fixtures. Les signatures locales sont effacées
+sans changer l’AST. Le strict, le lint et les deux cas Vitest passent.
+La branche compte 74 ports et laisse 1062 fichiers JavaScript actifs.
+Le deuxième groupe du dernier tour DeepSeek ajoute le témoin de la
+Corne des Abysses avec trois cas Node à l’identique, sans saut. Il attend
+la consolidation avec les trois autres ports rejoués de la vague.
