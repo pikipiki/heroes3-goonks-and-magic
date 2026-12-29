@@ -20215,5 +20215,49 @@
     "owner": "quality",
     "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
     "javascriptPredecessor": "tests/quality/import-guard-edges.test.mjs"
+  },
+  "tests/era-henchmen-ai-no-actor.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-henchmen-ai-no-actor.test.mjs"
+  },
+  "tests/era-henchmen-ai-no-actor.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-henchmen-ai-no-actor.test.mts avec les mêmes cas."
+  },
+  "tests/era-map-eighth-upgrades.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-map-eighth-upgrades.test.mjs"
+  },
+  "tests/era-map-eighth-upgrades.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-map-eighth-upgrades.test.mts avec les mêmes cas."
+  },
+  "tests/era-henchmen-math-binary.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-henchmen-math-binary.test.mjs"
+  },
+  "tests/era-henchmen-math-binary.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-henchmen-math-binary.test.mts avec les mêmes cas."
+  },
+  "tests/era-mithril-display.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-mithril-display.test.mjs"
+  },
+  "tests/era-mithril-display.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-mithril-display.test.mts avec les mêmes cas."
   }
 }

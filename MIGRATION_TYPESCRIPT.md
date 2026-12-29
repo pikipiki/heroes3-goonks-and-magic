@@ -1852,3 +1852,9 @@ Henchmen et améliorations de rang huit ont vérifié ce chemin après
 retrait de leurs sources JavaScript sur la branche de préparation.
 Les deux suites de campagne d’origine passent leurs huit cas sans
 saut sur [GitHub Actions 52600283117](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52600283117).
+
+La vague `vague50-lot-quatrieme` a rejoué 4 ports et 7 cas à l’identique.
+Le lot compte 94 ports et 1042 fichiers JavaScript actifs.
+Les reçus GitHub vérifiés vont de `52595527146` à `52609683451`.
+Les autres offres restent différées avec leurs diagnostics.
+Poursuivre les vagues et qualifier le lot groupé avant publication.
