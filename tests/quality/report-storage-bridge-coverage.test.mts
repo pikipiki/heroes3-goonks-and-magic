@@ -34,19 +34,24 @@ async function collectReport(
   includeLibraryTrace: boolean,
 ): Promise<void> {
   const directory = await mkdtemp(join(tmpdir(), 'goonk-bridge-report-'))
+
   directories.push(directory)
+
   const sources = new Map([
     ['dialogs.js', DIALOG_SOURCE],
     ['opfs-worker.js', browserSource],
     ['libopfs.js', LIBRARY_SOURCE],
   ])
+
   vi.doMock('node:fs/promises', async (importOriginal) => {
     const actual = await importOriginal<typeof import('node:fs/promises')>()
+
     async function readSource(
       file: string,
       encoding: BufferEncoding,
     ): Promise<string> {
       const source = sources.get(basename(file))
+
       if (source !== undefined) {
         return source
       }
@@ -77,7 +82,9 @@ async function collectReport(
       }),
     ),
   ])
+
   const options = verify ? ['--check'] : []
+
   process.argv = [
     process.execPath,
     'report-storage-bridge-coverage',

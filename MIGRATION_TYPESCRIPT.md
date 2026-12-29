@@ -877,3 +877,9 @@ rapporteur de couverture modifié. Quatre cas synthétiques mesurent ce
 rapporteur à 100 % aux quatre critères, dont les formes littérale et
 historique du worker et le refus d’une trace manquante. Les mesures CDP
 de la vraie archive restent distinctes et l’archive est inchangée.
+
+Le contrôle des suites sur `f11eb119` a exécuté 1036 tests Node sans
+échec. Le cliquet de structure a relevé sept séparations manquantes
+dans le nouveau test du rapporteur. Elles sont corrigées avec le
+correcteur du dépôt. Les quatre cas et les quatre mesures de
+couverture passent sous Node 22.23.5.
