@@ -95,6 +95,7 @@ it.each(
     ['--coverage', 'fixture-coverage.json', 'extra'],
     ['invalid'],
     ['--coverage'],
+    ['--javascript-scope', 'fixture-coverage.json'],
   ].map((args) => [args]),
 )('rejects invalid invocation %j', async (args) => {
   await expect(runCli(args)).rejects.toThrow(/Usage:/)
@@ -128,4 +129,13 @@ it('prints the unresolved inventory and sets a nonzero exit status', async () =>
     { path: 'new.mjs', hint: 'review', selected: false },
   ])
   expect(process.exitCode).toBe(1)
+})
+
+it('prints the tracked JavaScript scope separately from coverage', async () => {
+  const result = await runCli(['--javascript-scope'])
+
+  expect(result.active_tool).toEqual([modulePath])
+  expect(result.generated_reproducible).toEqual([facadeOutput])
+  expect(result.active_source).toEqual([])
+  expect(process.exitCode).toBeUndefined()
 })

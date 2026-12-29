@@ -22,6 +22,7 @@ const active = (role) => role === 'active_source' || role === 'active_tool'
 const unique = (values) => [...new Set(values)].sort()
 const trackedExtension =
   /(?:\.(?:mjs|jsx|js|cjs)|(?<!\.d|\.types)\.mts|^src\/.+(?<!\.d|\.types)\.tsx?)$/u
+const handwrittenExtension = /\.[cm]?jsx?$/u
 
 export function baselineEntries(csv) {
   const [header, ...lines] = csv.trimEnd().split(/\r?\n/u)
@@ -91,6 +92,30 @@ function mergeRegistry(historical, current, trackedSet) {
     entries.set(path, entry)
   }
   return { entries, invalidCurrent }
+}
+
+export function javascriptScope(tracked, historical, current) {
+  const { entries, invalidCurrent } = mergeRegistry(
+    historical,
+    current,
+    new Set(tracked),
+  )
+  if (invalidCurrent.length)
+    throw new Error('Review invalid inventory entries before selecting files')
+
+  const javascript = tracked.filter((file) => handwrittenExtension.test(file))
+  const files = javascript.sort()
+  const grouped = Map.groupBy(files, (path) => entries.get(path)?.role)
+  const unresolved = grouped.get(undefined)
+  if (unresolved)
+    throw new Error(
+      `Reconcile the JavaScript inventory entry for ${unresolved[0]}`,
+    )
+
+  const reportable = [...roles].filter((role) => role !== 'removed')
+  const folders = reportable.map((role) => [role, grouped.get(role) ?? []])
+
+  return Object.fromEntries(folders)
 }
 
 const otherProofs = (entries, trackedSet) =>
@@ -247,10 +272,12 @@ if (
   const [flag, reportFile, ...extra] = process.argv.slice(2)
   if (
     extra.length ||
-    (flag !== undefined && (flag !== '--coverage' || !reportFile))
+    (flag !== undefined &&
+      !(flag === '--coverage' && reportFile) &&
+      !(flag === '--javascript-scope' && !reportFile))
   )
     throw new Error(
-      'Usage: node tests/quality/scope-reconcile.mjs [--coverage path/to/coverage-summary.json]',
+      'Usage: node tests/quality/scope-reconcile.mjs [--coverage path/to/coverage-summary.json | --javascript-scope]',
     )
   const tracked = execFileSync(
     'git',
@@ -259,30 +286,28 @@ if (
   )
     .split('\0')
     .filter(Boolean)
-  const historical = baselineEntries(
-    readFileSync(
-      resolve(root, 'docs/typescript-migration/inventory-baseline.csv'),
-      'utf8',
-    ),
-  )
-  const current = JSON.parse(
-    readFileSync(
-      resolve(root, 'docs/typescript-migration/inventory-current.json'),
-      'utf8',
-    ),
-  )
+  const registry = resolve(root, 'docs/typescript-migration')
+  const loadRegistry = (name) => readFileSync(resolve(registry, name), 'utf8')
+  const historical = baselineEntries(loadRegistry('inventory-baseline.csv'))
+  const current = JSON.parse(loadRegistry('inventory-current.json'))
   const report = reportFile
     ? JSON.parse(readFileSync(reportFile, 'utf8'))
     : undefined
-  const results = reconcileScope({
-    tracked,
-    historical,
-    current,
-    selected: coveredModules,
-    report,
-    root,
-    readModule: (file) => readFileSync(resolve(root, file), 'utf8'),
-  })
-  console.log(JSON.stringify(results, null, 2))
-  if (!results.ok) process.exitCode = 1
+  if (flag === '--javascript-scope') {
+    console.log(
+      JSON.stringify(javascriptScope(tracked, historical, current), null, 2),
+    )
+  } else {
+    const results = reconcileScope({
+      tracked,
+      historical,
+      current,
+      selected: coveredModules,
+      report,
+      root,
+      readModule: (file) => readFileSync(resolve(root, file), 'utf8'),
+    })
+    console.log(JSON.stringify(results, null, 2))
+    if (!results.ok) process.exitCode = 1
+  }
 }

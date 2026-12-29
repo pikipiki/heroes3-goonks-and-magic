@@ -12,6 +12,36 @@ La publication du serveur du relais requiert un accord distinct.
 
 ## Reprise de l’objectif P04 à P10
 
+L’étape 0 du plan optimisé utilise `c169a061` comme point de reprise mobile.
+`origin/main` était à `08b83da7`. Les 50 sources, 96 outils, 1 131 tests
+et 15 prototypes JavaScript actifs correspondent à l’inventaire combiné.
+Les 1 034 archives JavaScript, 28 sorties de scripts et MiniLZ4 restent
+gelés. La sélection des lots se construit avec `scope-reconcile.mjs
+--javascript-scope`. La découverte Node garde les 318 fichiers racine et
+inclut désormais les futurs `.test.mts`. La normalisation exacte de la
+commande Node maintient les empreintes des preuves du gestionnaire de paquets.
+L’ancien et le nouveau sélecteur ont exécuté chacun 1 036 tests, avec
+991 réussites, 42 sauts et les trois mêmes échecs du port mobile en cours
+(source127, bannières de ville et contrat paysage). Rejouer ces preuves
+dans le lot A. Les 3 tests de la migration du gestionnaire passent.
+
+La qualification authentifie le donneur contre le déploiement. Elle
+reconstruit le paquet candidat et compare ses deux empreintes lorsque les
+pilotes et dépendances des captures et parcours sont inchangés. Safari
+réutilise une preuve issue d’une exécution réussie du même pilote sur un
+paquet Pages intégralement identique, lié à une publication réussie.
+
+Le lanceur de l’ancien pilote est arrêté. Les trois vagues déjà parties ont
+abouti, y compris [la troisième](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52431933587).
+Conserver leurs reçus et candidats pour la reprise. La passe mécanique
+précède tout nouvel appel au modèle. Aucune nouvelle vague de l’ancien
+pilote n’est en cours.
+La transition du registre vers l’absence de plafonds a conservé ses
+1 264 événements, ses 644 envois et ses montants, sans réservation ouverte.
+Les 60 tests du harnais public et les 33 tests privés du registre passent,
+ainsi que le [classificateur GitHub après transition](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52432980502).
+Les trois artefacts payés sont conservés avec leur empreinte GitHub vérifiée.
+
 L’objectif inclut les contrôles et la mise en ligne du périmètre publiable.
 Le port mobile continue pendant le pilote P09. Le workflow `classify`
 épinglait un lecteur antérieur aux plafonds historiques de 50 USD et à la

@@ -16,6 +16,28 @@ const coverageGateJobs = [
   'Select revisions for coverage',
   'reconcile',
 ]
+const browserDriverPath =
+  /^(?:\.github\/|work\/browser-tests\/|tests\/fixtures\/|tests\/quality\/(?![^/]+\.test\.(?:mjs|mts)$))/u
+const browserContractTest = 'tests/era-rogue-ambush-native.test.mjs'
+const outsideDriverScript =
+  /^(?:scripts|src\/scripts|tools)\/.+\.(?:[cm]?[jt]sx?|sh|py)$/u
+const browserConfiguration =
+  /(?:^|\/)(?:\.storybook\/|pnpm-lock\.yaml$|\.npmrc$)|\.stories\.[cm]?[jt]sx?$/u
+
+export function browserDriverRefusals(paths, referencesDriver) {
+  return paths.flatMap((path) => {
+    const changesDriver =
+      path === browserContractTest ||
+      browserDriverPath.test(path) ||
+      browserConfiguration.test(path)
+    const changesDependency =
+      outsideDriverScript.test(path) && referencesDriver(path)
+    if (changesDriver || changesDependency)
+      return [`${path} changed a browser qualification input`]
+
+    return []
+  })
+}
 
 const sameMembers = (left, right) =>
   JSON.stringify([...new Set(left)].sort()) ===

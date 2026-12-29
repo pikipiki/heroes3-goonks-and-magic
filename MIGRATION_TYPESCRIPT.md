@@ -4,6 +4,46 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## Plan optimisé du 29 décembre
+
+L’étape 0 précède les lots de conversion. Elle authentifie la réutilisation
+des preuves navigateur et Safari, fixe le périmètre JavaScript, ouvre la
+découverte des tests `.mts` et vérifie le registre DeepSeek. Le sélecteur
+`node tests/quality/scope-reconcile.mjs --javascript-scope` combine le
+registre courant et le CSV initial avec les fichiers effectivement suivis.
+Au point de départ, il recense 50 `active_source`, 96 `active_tool`,
+1 131 `active_test` et 15 `design_prototype`, soit 1 292 fichiers actifs.
+Les 1 034 `historical_evidence`, les 28 sorties `generated_reproducible`
+sous `scripts/` et `work/vcmi-wasm/lib/html5/mini-lz4.js` sont gelés.
+Leurs fichiers et les empreintes historiques ERA restent intacts.
+
+Publier dans l’ordre le mobile (A), le worker Pages seul (B), puis les
+trois ponts natifs P07 (C). Préparer le lot suivant durant la CI et lancer
+en parallèle les travaux P08/P09 et B00–B06. Rejouer les témoins historiques
+du mobile, qualifier le fonctionnement hors ligne et les notifications du
+worker, puis compiler les ponts Emscripten en natif et rejouer leurs trois
+parcours. Éviter un Safari redondant uniquement si l’empreinte publique du
+paquet coïncide avec une preuve d’exécution Safari authentifiée.
+
+Pour P08/P09, relire d’abord les PR 123 à 126, 130, 152, 226 et 228.
+Faire ensuite une passe mécanique sur les fichiers actifs, puis envoyer les
+résidus au pilote de 20 fichiers. Pour chaque conversion, prouver le
+TypeScript strict, l’équivalence exécutable après effacement des types, le
+même nombre de tests exécutés et réussis et la décroissance des références
+du lint. DeepSeek Flash reçoit le fichier et les contrats de ses imports,
+avec un préfixe stable, effort `none` puis `low` sur diagnostic exact.
+Conserver huit réservations simultanées et deux corrections par fichier,
+sans plafond cumulé. À partir de 15 réussites sur 20, travailler par vagues
+de 50 et qualifier des lots de 150 à 300 fichiers. Sous ce seuil, revoir la
+demande et rejouer le pilote une fois. Préserver toutes les branches.
+
+Préparer B00–B06 dans `../heroes-goonk-relay` et consigner son SHA vérifié.
+Le déploiement Render reste interdit. Traiter C01–C04 sur les sources
+actives et mesurer les écarts de temps de build, de poids JS et de démarrage
+avant la qualification finale P10, Pages et Safari. Garder les seuils et
+tous les tests. Les relances CI se limitent à une tentative pour les jobs
+d’infrastructure en échec. Pousser le relais de migration après chaque lot.
+
 ## Suite du plan vers zéro JavaScript applicatif manuel
 
 Décision du 29 décembre. `web/mobile.mjs` et `web/coi-serviceworker.js`

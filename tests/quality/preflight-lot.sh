@@ -86,7 +86,7 @@ case "$check" in
   suites)
     bash tests/quality/stage-package.sh --fetch-archive
     bash tests/quality/qualification-suites.sh
-    pnpm --dir tests/quality exec vitest run --maxWorkers=2 player-journeys.test.mjs qualification-workflow.test.mjs preflight-workflow.test.mts visual-matrix-plan-contract.test.mjs
+    pnpm --dir tests/quality exec vitest run --maxWorkers=2 player-journeys.test qualification-workflow.test qualification-browser-reuse.test preflight-workflow.test visual-matrix-plan-contract.test
     ;;
   storybook)
     mapfile -t stories < <(jq -r '.storybook[]' "$plan")

@@ -8,6 +8,7 @@ on:
     branches: ['iphone/**']
   workflow_dispatch:
 permissions:
+  actions: read
   contents: read
 concurrency:
   group: iphone-simulator-${{ github.ref }}
@@ -23,24 +24,81 @@ jobs:
         timeout-minutes: 3
         continue-on-error: true
         with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
-          sparse-checkout: work/browser-tests/iphone-simulator.mjs
+          sparse-checkout: |
+            .github/workflows/iphone-simulator.yml
+            work/browser-tests/iphone-simulator.mjs
           sparse-checkout-cone-mode: false
       - if: steps.checkout_attempt_1.outcome == 'failure'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         timeout-minutes: 3
         with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
-          sparse-checkout: work/browser-tests/iphone-simulator.mjs
+          sparse-checkout: |
+            .github/workflows/iphone-simulator.yml
+            work/browser-tests/iphone-simulator.mjs
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24'
+      - name: Find a Safari proof for the identical published package
+        id: proof
+        if: github.event_name == 'workflow_run'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_RUN: ${{ github.event.workflow_run.id }}
+          PAGES_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          fetch_record() (
+            set -euo pipefail
+            local run="$1" name="$2" member="$3" directory="$4" artifact digest
+            mkdir -p "$directory" || exit 1
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" |
+              jq -e --arg name "$name" --argjson run "$run" \
+                '[.artifacts[] | select(.name == $name and (.expired | not) and .workflow_run.id == $run)] | select(length == 1) | .[0] | select(.digest | test("^sha256:[0-9a-f]{64}$"))' \
+                > "$directory/artifact.json" || exit 1
+            artifact="$(jq -er .id "$directory/artifact.json")" || exit 1
+            digest="$(jq -er '.digest | sub("^sha256:"; "")' "$directory/artifact.json")" || exit 1
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$directory/record.zip" || exit 1
+            printf '%s  %s\n' "$digest" "$directory/record.zip" | shasum -a 256 -c >&2 || exit 1
+            unzip -p "$directory/record.zip" "$member"
+          )
+          latest="$(gh run list --workflow pages.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId' || true)"
+          if [ "$latest" != "$PAGES_RUN" ]; then
+            echo 'The triggering publication is no longer the latest successful Pages run.'
+            exit 0
+          fi
+          proof="$RUNNER_TEMP/safari-package"
+          mkdir -p "$proof"
+          if ! fetch_record "$PAGES_RUN" pages-full-fingerprint goonk-pages-fingerprint.json "$proof/pages" > "$proof/pages.json"; then
+            exit 0
+          fi
+          fingerprint="$(jq -er --arg sha "$PAGES_SHA" --arg run "$PAGES_RUN" \
+            'select(.sha == $sha and .run == $run) | .fingerprint | select(test("^[0-9a-f]{64}$"))' "$proof/pages.json")" || exit 0
+          driver="$(shasum -a 256 .github/workflows/iphone-simulator.yml work/browser-tests/iphone-simulator.mjs | shasum -a 256 | cut -d' ' -f1)"
+          jq -n --arg run "$GITHUB_RUN_ID" --arg pagesRun "$PAGES_RUN" --arg sha "$PAGES_SHA" \
+            --arg fingerprint "$fingerprint" --arg driver "$driver" \
+            '{run: $run, pagesRun: $pagesRun, sha: $sha, fingerprint: $fingerprint, driver: $driver}' > "$proof/candidate.json"
+          gh run list --workflow iphone-simulator.yml --branch main --event workflow_run --status success \
+            --limit 30 --json databaseId --jq '.[].databaseId' > "$proof/previous-runs.txt" || exit 0
+          while read -r previous; do
+            if fetch_record "$previous" safari-package-proof candidate.json "$proof/previous" > "$proof/previous.json" 2>/dev/null &&
+              jq -e --arg run "$previous" --arg fingerprint "$fingerprint" --arg driver "$driver" \
+                '.run == $run and .fingerprint == $fingerprint and .driver == $driver' "$proof/previous.json" >/dev/null; then
+              echo 'reuse=true' >> "$GITHUB_OUTPUT"
+              echo "Safari coverage reused from run $previous for the identical published package."
+              exit 0
+            fi
+          done < "$proof/previous-runs.txt"
       - name: Install the system touch driver
+        if: steps.proof.outputs.reuse != 'true'
         run: |
           npm install --global --ignore-scripts appium@4.1.0
           appium driver install xcuitest@13.13.1
       - name: Start one iPhone
+        if: steps.proof.outputs.reuse != 'true'
         run: |
           xcrun simctl list devices available | grep iPhone
           udid="$(xcrun simctl list devices available --json | jq -r '[.devices[][] | select(.name | test("^iPhone [0-9]+$"))] | last | .udid')"
@@ -48,6 +106,8 @@ jobs:
           xcrun simctl boot "$udid"
           xcrun simctl bootstatus "$udid" -b
       - name: Play the published game in Safari
+        id: live-safari
+        if: steps.proof.outputs.reuse != 'true'
         run: |
           appium_log="$RUNNER_TEMP/appium.log"
           appium --port 4723 --log-level error:debug --log "$appium_log" &
@@ -64,6 +124,24 @@ jobs:
             sleep 2
           done
           node work/browser-tests/iphone-simulator.mjs
+      - name: Bind the Safari pass to the live publication
+        id: record
+        if: github.event_name == 'workflow_run' && steps.live-safari.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          latest="$(gh run list --workflow pages.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId' || true)"
+          if [ "$latest" = "$PAGES_RUN" ] && test -s "$RUNNER_TEMP/safari-package/candidate.json"; then
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: steps.record.outputs.ready == 'true'
+        with:
+          name: safari-package-proof
+          path: ${{ runner.temp }}/safari-package/candidate.json
+          if-no-files-found: error
+          retention-days: 30
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:

@@ -507,7 +507,7 @@ jobs:
           import {execFileSync} from 'node:child_process'
           import {readFileSync, writeFileSync} from 'node:fs'
           import {join} from 'node:path'
-          import {changeRefusals, findArtifact, runRefusals} from './tests/quality/qualification/reuse-rules.mjs'
+          import {browserDriverRefusals, changeRefusals, findArtifact, runRefusals} from './tests/quality/qualification/reuse-rules.mjs'
           const [folder, number, sha, deployed] = process.argv.slice(2)
           const git = (...args) => execFileSync('git', args, {encoding: 'utf8'})
           const read = (file) => JSON.parse(readFileSync(join(folder, file), 'utf8'))
@@ -518,11 +518,25 @@ jobs:
           assert.equal(run.run_attempt, 1)
           assert.deepEqual(runRefusals({run, jobs, pin, repository: process.env.GITHUB_REPOSITORY}), [])
           const path = '.github/workflows/pages.yml'
-          for (const candidate of ['HEAD', deployed]) {
-            const changed = git('diff', '--name-only', '--no-renames', '-z', sha, candidate).split('\0').filter(Boolean)
-            const relevant = changed.filter((file) => !/^docs\/typescript-migration\/(?:coordination|plan|relief-3d)\.md$/u.test(file))
-            assert.deepEqual(changeRefusals(relevant, {qualified: git('show', `${sha}:${path}`), published: git('show', `${candidate}:${path}`)}), [])
+          const changes = (before, after) => git('diff', '--name-only', '--no-renames', '-z', before, after).split('\0').filter(Boolean)
+          const relevant = changes(sha, deployed).filter((file) => !/^docs\/typescript-migration\/(?:coordination|plan|relief-3d)\.md$/u.test(file))
+          assert.deepEqual(changeRefusals(relevant, {qualified: git('show', `${sha}:${path}`), published: git('show', `${deployed}:${path}`)}), [])
+          let knownReferences
+          function referencesDriver(file) {
+            const name = file.split('/').at(-1).replace(/\.[^.]+$/u, '')
+            if (knownReferences) return knownReferences.has(name)
+            knownReferences = new Set()
+            for (const version of [deployed, 'HEAD']) {
+              try {
+                const references = git('grep', '-h', '-I', '-o', '-E', '-e', '/[[:alnum:]_.-]+\.(mjs|mts|cjs|js|ts|jsx|tsx|sh|py)([^[:alnum:]_.-]|$)', version, '--', '.github/workflows', 'work/browser-tests', 'tests/quality', 'scripts', 'src/scripts', 'tools', ':(exclude,glob)**/*.test.*')
+                for (const match of references.matchAll(/\/([\w.-]+)\.(?:[cm]?[jt]sx?|sh|py)\b/gu)) knownReferences.add(match[1])
+              } catch (error) {
+                if (error.status !== 1) throw error
+              }
+            }
+            return knownReferences.has(name)
           }
+          assert.deepEqual(browserDriverRefusals(changes(deployed, 'HEAD'), referencesDriver), [])
           writeFileSync(join(folder, 'artifact.json'), JSON.stringify(findArtifact(artifacts, 'browser-inputs', pin)))
           JS
           artifact="$(jq -er .id "$proof/artifact.json")"

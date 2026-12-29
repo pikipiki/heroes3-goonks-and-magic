@@ -730,8 +730,18 @@ jobs:
       - name: Record packaged public file checksums
         if: matrix.suite == 'packaged-game'
         run: |
+          fingerprint="$(bash tests/quality/stage-package.sh --fingerprint dist)"
+          jq -n --arg sha "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" --arg fingerprint "$fingerprint" \
+            '{sha: $sha, run: $run, fingerprint: $fingerprint}' > "$RUNNER_TEMP/goonk-pages-fingerprint.json"
           cd dist
           sha256sum index.html game.html asset-manifest.json engine-build.json web/mobile.mjs > "$RUNNER_TEMP/goonk-pages-sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: matrix.suite == 'packaged-game'
+        with:
+          name: pages-full-fingerprint
+          path: ${{ runner.temp }}/goonk-pages-fingerprint.json
+          if-no-files-found: error
+          retention-days: 30
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: matrix.suite == 'packaged-game'
         with:

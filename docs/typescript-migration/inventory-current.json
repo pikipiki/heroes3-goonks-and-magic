@@ -13775,6 +13775,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/qualification-browser-reuse.test.mts": {
+    "evidence": "Vitest : réutilisation authentifiée des preuves navigateur et Safari.",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/qualification-fixtures.mjs": {
     "evidence": "tests/quality/qualification-rules.test.mjs:3 (import); test fixture",
     "owner": "quality",

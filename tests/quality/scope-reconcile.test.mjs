@@ -1,5 +1,40 @@
 import { describe, expect, it } from 'vitest'
-import { baselineEntries, reconcileScope } from './scope-reconcile.mjs'
+import {
+  baselineEntries,
+  javascriptScope,
+  reconcileScope,
+} from './scope-reconcile.mjs'
+
+it('derives migration candidates from tracked roles and excludes immutable evidence', () => {
+  const paths = [
+    'scripts/archive.mjs',
+    'scripts/current.mjs',
+    'tests/new.test.mts',
+    'tests/legacy.test.mjs',
+  ]
+  const opening = {
+    'scripts/archive.mjs': { role: 'historical_evidence' },
+    'scripts/current.mjs': { role: 'active_source', control: 'vitest' },
+    'tests/legacy.test.mjs': { role: 'active_test' },
+  }
+  const scope = javascriptScope(paths, opening, {})
+
+  expect(scope.active_source).toEqual(['scripts/current.mjs'])
+  expect(scope.active_test).toEqual(['tests/legacy.test.mjs'])
+  expect(scope.historical_evidence).toEqual(['scripts/archive.mjs'])
+  expect(() =>
+    javascriptScope([...paths, 'tests/unclassified.mjs'], opening, {}),
+  ).toThrow('tests/unclassified.mjs')
+  expect(() =>
+    javascriptScope(paths, opening, {
+      'scripts/archive.mjs': {
+        role: 'removed',
+        owner: 'migration',
+        evidence: 'unverified removal',
+      },
+    }),
+  ).toThrow('invalid inventory')
+})
 
 const root = '/checkout'
 const active = {

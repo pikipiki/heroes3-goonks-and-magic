@@ -275,7 +275,7 @@ export default defineConfig({
           name: 'node',
           include: ['tests/quality/*.test.{mjs,mts}'],
           exclude: [
-            'tests/quality/loading-runtime.test.mjs',
+            'tests/quality/loading-runtime.test.{mjs,mts}',
             'tests/quality/*.dom.test.{mjs,mts}',
           ],
         },
@@ -286,7 +286,7 @@ export default defineConfig({
           name: 'dom',
           environment: 'jsdom',
           include: [
-            'tests/quality/loading-runtime.test.mjs',
+            'tests/quality/loading-runtime.test.{mjs,mts}',
             'tests/quality/*.dom.test.{mjs,mts}',
           ],
         },
