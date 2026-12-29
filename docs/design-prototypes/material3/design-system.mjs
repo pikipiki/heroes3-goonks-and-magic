@@ -6,7 +6,7 @@ import { ThemeProvider, Box, FormControlLabel, Button, Checkbox, Radio, RadioGro
 import { heroesReferenceTheme, HeroesPanel, HeroesButton, HeroesClose, ResourceCost, ResourceStrip, CreatureArt, EvolutionCard, StatGrid, QuantityControl, ScreenShell, PurchaseSummary, ArmySlot, ChoiceTile, ConfirmDialog, HeroesDataTable, HeroesAccordion } from "../../../src/components/game/heroes-kit.mts";
 import creatures from "../../../mod/goonk/Content/config/creatures.json";
 import french from "../../../mod/goonk/Content/translation/french.json";
-import portraits from "../../../web/goonk-hd-portraits-data.mjs";
+import portraits from "../../../generated/web/goonk-hd-portraits-data.mjs";
 import "../../../src/styles/heroes-kit.css";
 import "./design-system.css";
 const h = React.createElement, ids = ["picpique", "picpiqueRoyal", "picpiqueExalted"];

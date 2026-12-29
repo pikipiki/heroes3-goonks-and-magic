@@ -6,7 +6,7 @@ import { gameComponentRegistry } from "../../../src/utils/game-component-registr
 import report from "../../ui-audit/component-needs.json";
 import creatures from "../../../mod/goonk/Content/config/creatures.json";
 import french from "../../../mod/goonk/Content/translation/french.json";
-import portraits from "../../../web/goonk-hd-portraits-data.mjs";
+import portraits from "../../../generated/web/goonk-hd-portraits-data.mjs";
 import mapPreviews from "../../../web/scenario-previews.json";
 const asset = (file) => "/web/" + file, iconURL = (key) => asset("h3-theme/resource-" + key + ".png");
 export function GameComponentExamples({ language, navigation }) {

@@ -937,3 +937,11 @@ et quatre cas Vitest passent avant et après le port, avec AST exécutable
 identique et couverture à 100 % aux quatre mesures. Le témoin du manifeste
 actif reconnaît cette commande exacte sans changer les empreintes
 historiques.
+
+La vérification des 1063 chemins gelés a repéré un import modifié dans
+`heroes-design-system-e2e.mjs` sur la branche de préparation. Le parcours
+a retrouvé les octets de `08b83da7`. La vérification finale du périmètre
+gelé ne relève aucun écart. Le constructeur TypeScript du catalogue
+produit son HTML et son bundle avec la source générée des portraits.
+Le parcours archivé garde son assertion historique sur le bouton
+Retour. Les compositions actuelles suivent leurs parcours Storybook.

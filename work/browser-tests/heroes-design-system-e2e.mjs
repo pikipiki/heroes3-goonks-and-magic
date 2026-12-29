@@ -201,7 +201,7 @@ async function checkPictures(page) {
 const output = mkdtempSync(path.join(tmpdir(), 'heroes-catalogue-'))
 process.env.HEROES_KIT_OUTPUT = output
 process.chdir(repository)
-await import('../../scripts/build-design-system.mts')
+await import('../../scripts/build-design-system.mjs')
 try {
   await forEachBrowser(async ({ name, browser }) => {
     const { page, errors } = await openCatalogue(browser, output)
