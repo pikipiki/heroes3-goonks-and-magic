@@ -77,6 +77,9 @@ relectures restent en file après les quatre vagues P09. Les scripts `build-ui` 
 `normalize-tum` attendent la validation du port strict et de la
 commande compatible. Le lanceur de contrôle a rejoué les deux
 gardes sous Node 22 avec les anciennes entrées absentes.
+Le candidat `build-ui` conserve le texte de sortie, les cinq fichiers
+générés et huit cas. Le projet qualité passe. Le projet scripts
+reste bloqué par deux déclarations MUI introduites dans son graphe.
 Le rejeu P08 associe chaque port à son commit de départ et aux
 empreintes des fichiers vérifiés, appelants compris.
 Le rejeu groupé combine les changements, vérifie le strict et rejoue

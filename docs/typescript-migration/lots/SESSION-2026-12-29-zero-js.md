@@ -1468,3 +1468,16 @@ Le port strict reste ouvert pour l’accès au résultat esbuild et
 les entrées JSON de normalisation. Les vrais scripts et leurs
 commandes suivent leur configuration de départ. Le troisième
 groupe de corrections continue. Les deux premiers n’ont livré aucun port.
+
+Le candidat `build-ui.mts` précise le résultat d’esbuild pour la
+sortie MUI déclarée. Le reviewer valide le strict, le lint et l’AST
+effacé. Sur une copie du commit `3aac7d63a`, le lanceur retrouve
+le texte `MUI runtime: 1036677 bytes` et les cinq fichiers générés
+octet pour octet. Huit cas Vitest sont identiques et le projet
+qualité passe. La preuve locale est dans
+`preparation-p08-outils/candidat-build-ui/` avec `comparaison.json`
+SHA-256 `eaee7e72ca53b11db51c9202568310aee595f205cfa5aedb7c2822dda1fabdfd`.
+Le projet scripts strict passe sur le code actuel, mais échoue avec
+le candidat sur les déclarations MUI `CollapseProps` et `FadeProps`.
+Vérifier le rattachement au projet UI et les appelants avant intégration.
+Le quatrième groupe de corrections DeepSeek `52587495485` tourne.
