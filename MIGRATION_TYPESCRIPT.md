@@ -13,8 +13,8 @@ et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/act
 Le deuxième lot est poussé sur `7bb4cb35d` avec 58 ports et 1078 fichiers
 actifs. La branche de reprise est `migration/zero-js-tools-ready-261229`.
 Les neuf ports et 94 cas du troisième essai ouvrent les vagues au seuil
-de huit sur 20. Trois sélections distinctes de 50 fichiers sont prêtes
-avec 166, 194 et 266 cas de référence. Le
+de huit sur 20. Quatre sélections distinctes de 50 fichiers sont
+prêtes, avec 166, 194, 266 et 141 cas de référence. Le
 [groupe 52537579522](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52537579522)
 a réconcilié ses huit entrées. Le
 [premier groupe de la vague de 50](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52548910163)

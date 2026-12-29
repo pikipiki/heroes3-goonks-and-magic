@@ -1052,3 +1052,18 @@ les requêtes scellées n’ont acquis aucune réservation. Les
 contrats et les revues déjà scellés sont réutilisés à la reprise.
 Le script de consolidation conserve ses commits locaux avant
 le push et vérifie chaque référence distante.
+
+La quatrième sélection `vague50-lot-quatrieme` contient
+50 dossiers distincts et 141 cas de référence. Les quatre
+vagues totalisent 200 fichiers et 767 cas de référence.
+Leurs lanceurs attendent les reçus authentifiés et les
+rejeux de la vague précédente. Le consolidateur traite
+les quatre dossiers et pousse la branche et le relais
+après chaque vague.
+
+Le script `qualifier-lot-nocturne.py` attend 150 ports dans
+le lot. Il vérifie la référence publique et les 1063
+fichiers gelés, puis lance `preflight` et `qualify` sur
+la même révision. Les identifiants sont dans
+`qualification-nocturne.json`. La relecture exacte et la
+publication restent les étapes qui suivent un contrôle vert.
