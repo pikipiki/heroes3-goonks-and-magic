@@ -1046,3 +1046,27 @@ référence. Le témoin Linux de campagne attend le nouveau checkout
 incluant les en-têtes natifs. C03 sur `07dc2371` prépare 104 retraits
 au total après C01. Les 28 cas du stockage et du viewport passent
 sur les mêmes AST avant et après les 16 derniers retraits.
+
+Le deuxième lot est poussé jusqu’à `522a7980`. Son inventaire compte
+1126 fichiers actifs encore en JavaScript. Le lanceur de campagne
+garde son cas natif réel sur Linux sous les deux sanitizers. Le
+[rejeu 52488401437](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52488401437)
+a contrôlé les deux versions sans cas ignoré. Les 120 cas du
+commandant et de la taverne puis les 96 cas du marché et les cycles
+du dock gardent leurs résultats sur Chromium et WebKit. Les 1063
+fichiers gelés sont identiques à leur référence.
+
+Les deux fixtures d’équipement et de compagnon sont en cours de
+validation dans `/private/tmp/goonk-261229-tools-tests`. Leurs AST,
+le type strict et le lint sont vérifiés. La référence a passé ses
+192 cas. Le rejeu après port écrit ses résultats dans
+`/private/tmp/goonk-261229-tools-second-troop-henchman`. Ne pas
+intégrer ces deux fichiers si ces résultats divergent. Les essais
+d’annotation en bloc des contrats Playwright et des tableaux de
+tuples n’ont dégagé aucun autre port complet.
+
+Les PR #125 et #126 restent ouvertes. Leur logique de validation
+diffère du programme historique et le port demandé conserve l’AST.
+La PR #130 prépare ces preuves et la #152 conserve des réponses
+DeepSeek pour un autre composant. Aucun remplacement n’a été
+validé pour ces quatre PR.
