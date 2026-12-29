@@ -1178,3 +1178,14 @@ Le pilote DeepSeek révisé est préparé sur 20 fichiers actifs et 107
 tests de référence verts. Le lancement suit la réconciliation de
 la vague de helpers. Le premier lot P08/P09 est poussé sur
 `de105178` et attend la fin de Pages et la preuve Safari.
+
+## Premier lot P08/P09 publié et vérifié
+
+Les 150 conversions sont en ligne sur `de105178` après la
+[qualification 52492400395](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52492400395)
+et la [publication Pages 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698).
+Le [contrôle Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728)
+authentifie la réutilisation du rejeu `52477415632`, reçu `18127775339`.
+Le paquet et le pilote Safari ont les mêmes empreintes. L’inventaire
+publié laisse 1136 fichiers actifs en JavaScript. Le second lot
+prépare 20 conversions de plus et en laisse 1116.

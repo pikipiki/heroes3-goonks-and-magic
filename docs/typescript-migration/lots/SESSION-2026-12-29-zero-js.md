@@ -743,3 +743,27 @@ avec 107 tests de référence verts, 152 diagnostics TypeScript et
 réconciliation si aucun helper ne reste à rejouer. Un helper
 admissible exige le rejeu avant le pilote. Reprendre le même suivi
 tant que la correction est active.
+
+Le premier lot P08/P09 est publié et vérifié sur
+`de1051787d9843698747b9153cb5a3436f00ac4a`. Les
+[Pages 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
+et le [contrôle Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728)
+sont verts. Le reçu Safari réel `18127775339` du rejeu
+[52477415632](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52477415632)
+est réutilisé après authentification. L’empreinte publique commune
+est `3524dada2f4bf63f0ae31fdd91690140a6017ea3ba1f5df414e923bedbf18efa`
+et celle du pilote Safari est
+`7d52acb0a3634c8477c30a6f3566a94b18623e3d4006f0c5b98c63a3c533d891`.
+Le reçu et l’empreinte Pages sont vérifiés dans
+`/private/tmp/goonk-261229-tools-first-final-live/verified-reuse.json`.
+Le premier lot retire 150 fichiers et laisse 1136 fichiers actifs.
+Reprendre ce commit publié dans la branche du deuxième lot.
+
+La correction DeepSeek `52498988683` attend cinq réservations
+ouvertes à 10 h 24 UTC. La première échéance admissible est à
+11 h 16 UTC si les reçus restent absents. Le job GitHub reste
+actif. Seul l’ancien lanceur local a été remplacé par le suivi
+de ce même job, puis de l’unique correction restante si nécessaire.
+Le harnais privé `fdf63c1` conserve le compte de réservations,
+le délai d’échéance et les 39 tests verts. Le pilote attend
+toujours ces helpers et un registre vide.
