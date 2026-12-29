@@ -2499,6 +2499,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/mobile-battle-display.mjs": {
+    "evidence": "src/browser/mobile-battle-display.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/mobile-battle-selection.mjs": {
     "evidence": "src/browser/mobile-battle-selection.mts",
     "owner": "frontend",
@@ -5489,6 +5494,12 @@
     "role": "active_source"
   },
   "src/browser/mobile-battle-camera.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-battle-rotation.dom.test.mjs et tests/quality/mobile-battle-vertical-plane.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-battle-display.mts": {
     "control": "emitted",
     "evidence": "tests/quality/mobile-battle-rotation.dom.test.mjs et tests/quality/mobile-battle-vertical-plane.dom.test.mjs",
     "owner": "frontend",

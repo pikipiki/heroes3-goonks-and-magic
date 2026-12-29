@@ -1,7 +1,4 @@
-import {
-  creaturePreviews,
-  forgetBattlePictures,
-} from './engine/engine-pictures.mjs'
+import { creaturePreviews } from './engine/engine-pictures.mjs'
 import { panMap, sendOrder } from './engine/engine-gate.mjs'
 import { bindMobileViewportLifecycle } from './mobile-viewport-lifecycle.mjs'
 import {
@@ -20,8 +17,7 @@ import { registerMobileMount } from './mobile-shell-mount.mjs'
 import { mountMobileParts } from './mobile-mount-parts.mjs'
 import { createCaveBuilder } from './cave-builder.mjs'
 import { connectMobileSceneInput } from './mobile-scene-input.mjs'
-import { createDetailCamera, limitZoom } from './scene-camera.mjs'
-import { resetVerticalBattle } from './battle-vertical.mjs'
+import { limitZoom } from './scene-camera.mjs'
 import { connectMobileSheet } from './mobile-sheet.mjs'
 import { createTownServices } from './town-services.mjs'
 import { deleteSoloAutosave } from './runtime-scheduling.mjs'
@@ -44,7 +40,7 @@ import { createNewBuilding } from './new-building.mjs'
 import { addReleaseStyles } from './release-styles.mjs'
 import { createMenuLaunch } from './menu-launch.mjs'
 import { createSavedGames } from './saved-games.mjs'
-import { getLanguage, translate } from './i18n.mjs'
+import { translate } from './i18n.mjs'
 import {
   bindMobilePortraitFallback,
   createMobileArtwork,
@@ -59,8 +55,6 @@ import {
 } from './mobile-button-bindings.mjs'
 import { createRecruitmentBatch } from './recruitment-batch.mjs'
 import { createNativeFort } from './town-recruitment.mjs'
-import { createBattleDirector } from './battle-director.mjs'
-import { createMobileBattleCamera } from './mobile-battle-camera.mjs'
 import { createMobileBattleSelection } from './mobile-battle-selection.mjs'
 import { createMobilePointer } from './mobile-pointer.mjs'
 import { createMobileOrders } from './mobile-orders.mjs'
@@ -78,8 +72,6 @@ import {
   createMobileViewUpdate,
 } from './mobile-screen-presentations.mjs'
 import { createMobileSceneActions } from './mobile-scene-actions.mjs'
-import { battleGuidance } from './battle-guidance.mjs'
-import { createBattleDualView } from './battle-dual-view.mjs'
 import { createCreaturePresentation } from './creature-presentation.mjs'
 import { connectOverviewControls } from './map-overview-controls.mjs'
 import { createMapPan } from './mobile-viewport.mjs'
@@ -93,6 +85,7 @@ import { createMobileSceneRenderer } from './mobile-scene-renderer.mjs'
 import { startMobileSceneFrames } from './mobile-scene-frame.mjs'
 
 import { createMobileMountState } from './mobile-mount-state.mjs'
+import { createMobileBattleDisplay } from './mobile-battle-display.mjs'
 
 function mount() {
   const {
@@ -209,39 +202,25 @@ function mount() {
     noticeEnd = Date.now() + duration
   }
   watchMobileNotice((text) => notify(text, Infinity))
-  const director = createBattleDirector(),
-    cameraMotion = matchMedia('(prefers-reduced-motion: reduce)')
-
-  const frameDetail = createDetailCamera()
-  const cameraView = createMobileBattleCamera({
+  const battleDisplay = createMobileBattleDisplay({
     root,
     rootSize,
     scene,
-    getMode: () => model.engine.mode,
+    model,
+    viewControl: battleViewControl,
+    teamMount,
     sendOrder,
+    command,
+    effectiveBattle,
+    sheetOpen: () => !!mobileSheet.currentKind(),
+    selectPoint: selectBattlePoint,
+    resetGestures,
+    renderPanel: () => renderBattlePanel(),
+    renderControls: controls,
   })
-  const {
-    verticalActive,
-    orientedView: orientedBattleView,
-    syncVertical,
-  } = cameraView
-  const dualBattle = createBattleDualView({
-    root,
-    scene,
-    getState: effectiveBattle,
-    getView: () => (verticalActive() ? 'vertical' : orientedBattleView()),
-    onFocus: (point, unit) => {
-      if (mobileSheet.currentKind()) return
-      const target = unit ? { x: unit.x, y: unit.y } : point
-      selectBattlePoint(target)
-      if (!dualBattle.active) {
-        const frame = model.selectedPoint || target
-        director.explore(frame)
-        model.focus = frame
-        model.battleCamera = { ...frame }
-      }
-    },
-  })
+  const { director, frameDetail, cameraView, dualBattle, syncBattleView } =
+    battleDisplay
+  const { verticalActive, orientedView: orientedBattleView } = cameraView
   const { asset, portraitSource, portrait } = createMobileArtwork()
   const combatPanel = createMobileCombatPanel({
     root,
@@ -359,7 +338,7 @@ function mount() {
     focus: () => model.focus,
     zoom: () => model.zoom,
     landscape: () => rootSize.width > rootSize.height,
-    still: () => cameraMotion.matches,
+    still: battleDisplay.reducedMotion,
     townWhole: () => model.townWhole,
     townPortraitEnabled: () => model.townPortraitEnabled,
     selected: () => model.selectedPoint,
@@ -461,32 +440,12 @@ function mount() {
   function enterScreen() {
     combatPanel.clearPicker()
     const mode = model.engine.mode
-    if (mode === 'battle') {
-      if (!model.battleSession) {
-        resetVerticalBattle()
-        cameraView.prepareBattle()
-        forgetBattlePictures()
-        command(orderCodes.endBattleOpening)
-        model.battleCamera = null
-        cameraView.resetView()
-      }
-      model.battleSession = true
-    }
+    if (mode === 'battle') battleDisplay.prepareBattle()
     if (mode === 'town') model.townWhole = true
     model.selectedPoint = null
     model.zoom = 1
     model.focus = null
     if (mobileSheet.currentKind()) closeSheet()
-  }
-
-  function followActor() {
-    model.selectedPoint = null
-    model.battleMove = false
-    const actor = battleGuidance(model.engine).actor
-    if (actor) {
-      model.focus = model.engine.focus || actor
-      model.battleCamera = { ...model.focus }
-    }
   }
 
   const updateViews = createMobileViewUpdate({
@@ -581,7 +540,7 @@ function mount() {
     },
     currentSheet: () => mobileSheet.currentKind(),
     enterScreen,
-    followActor,
+    followActor: battleDisplay.followActor,
     syncScene,
     updateViews,
     finish: finishUpdate,
@@ -635,34 +594,8 @@ function mount() {
     model.selectedPoint = null
     sceneRenderer.reset()
   }
-  function syncBattleView() {
-    syncVertical()
-    dualBattle.sync()
-    teamMount.toggle(model.engine.mode === 'battle')
-    const orientedView = orientedBattleView()
-    if (root.dataset.battleCamera !== orientedView)
-      root.dataset.battleCamera = orientedView
-    if (model.engine.mode !== 'battle') {
-      battleViewControl.sync()
-      return
-    }
-    battleViewControl.sync({
-      portrait: rootSize.width < rootSize.height,
-      vertical: verticalActive(),
-      view: cameraView.getView(),
-      width: scene.clientWidth,
-      height: scene.clientHeight,
-      language: getLanguage(),
-    })
-  }
   function toggleBattleView() {
-    const chosen = model.selectedPoint
-    cameraView.toggleView()
-    resetGestures()
-    model.selectedPoint = chosen
-    syncBattleView()
-    renderBattlePanel()
-    controls()
+    battleDisplay.toggleBattleView()
   }
   // The shared modal boundary owns background isolation and restores the
   // original inert state before focus returns to the revealed game panel.
@@ -898,12 +831,7 @@ function mount() {
     waitsForTransition: () => heroTransition.frame(),
     getWindowToken: () => model.engine.windowToken,
     inBattle: () => model.engine.mode === 'battle',
-    updateBattleTracking: () => {
-      const tracking = director.frame(model.engine, model.selectedPoint)
-      syncVertical()
-      dualBattle.sync()
-      return tracking
-    },
+    updateBattleTracking: battleDisplay.updateTracking,
     releaseScene: sceneRenderer.release,
     portraitTown: sceneRenderer.paintTown,
     labelCenter: () => sceneLabels.labelCenter(model.engine),

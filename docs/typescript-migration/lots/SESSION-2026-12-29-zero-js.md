@@ -148,8 +148,11 @@ l’outil de déplacement des références sont conservés dans
 `mobile-mount-parts` regroupe l’installation de la coque, des surfaces, des
 panneaux, du calendrier et des premiers écrans. Les 297 tests ciblés couvrent
 ce module à 100 % aux quatre mesures. Les 5 tests du contrat de combat natif
-passent. Prochaine action, raccorder `mobile-battle-display`, qui regroupe
-l’affichage du combat, les réorientations et le suivi de la caméra.
+passent. `mobile-battle-display` regroupe l’affichage du combat, les
+réorientations et le suivi de la caméra. Les 297 tests du nouveau passage
+couvrent ce module à 100 % aux quatre mesures. Prochaine action, raccorder les
+vues préparées dans `src/browser/mobile-game-views.mts` en conservant leur
+ordre d’installation.
 
 ## Tri des pull requests
 

@@ -42,6 +42,7 @@
   "generated/web/mobile-shell.mjs",
   "generated/web/mobile-artwork.mjs",
   "generated/web/mobile-battle-camera.mjs",
+  "generated/web/mobile-battle-display.mjs",
   "generated/web/mobile-battle-selection.mjs",
   "generated/web/mobile-battle-view.mjs",
   "generated/web/mobile-button-bindings.mjs",

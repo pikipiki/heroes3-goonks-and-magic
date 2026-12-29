@@ -3657,6 +3657,7 @@
       "area": "Combat",
       "code": [
         "web/mobile-battle-camera.mjs",
+        "web/mobile-battle-display.mjs",
         "web/mobile-battle-selection.mjs",
         "web/mobile-battle-view.mjs",
         "web/mobile-combat-orders.mjs",
