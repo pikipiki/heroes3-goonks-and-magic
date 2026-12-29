@@ -19657,5 +19657,16 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Suite migrée vers tests/era-silence-cape.test.mts avec les mêmes cas."
+  },
+  "tests/quality/qualify-child-tool-coverage.mts": {
+    "role": "active_tool",
+    "control": "native",
+    "owner": "quality",
+    "evidence": "Réconciliation native avec captures Node authentiques et instantanés exacts des outils mesurés."
+  },
+  "tests/quality/compatibility-typed-reference.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Rattachement positif et négatif des références de tests ERA convertis en TypeScript."
   }
 }

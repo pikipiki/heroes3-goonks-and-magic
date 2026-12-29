@@ -73,7 +73,14 @@ function setup() {
   for (const file of [
     'lint.mjs',
     'git-quality.mjs',
+    'migration-renames.mts',
+    'check-erased-module.mts',
+    'rewrite-migration-imports.mts',
     'eslint.config.mjs',
+    'jsx-a11y-props.mts',
+    'require-image-alt.mts',
+    'no-click-only-static-control.mts',
+    'icon-button-name.mts',
     'test-interaction-policy.mjs',
     'no-hidden-native-ui.mjs',
     'no-hidden-native-markup.mjs',
@@ -84,12 +91,25 @@ function setup() {
     'no-fixed-test-wait.mjs',
     'no-set-timeout.mts',
     'restrict-identifier.mjs',
+    'restrict-identifier.d.mts',
   ]) {
     copyFileSync(join(workspace, quality, file), join(fixture, quality, file))
   }
   symlinkSync(
+    join(workspace, 'node_modules'),
+    join(fixture, 'node_modules'),
+    'dir',
+  )
+  symlinkSync(
     join(workspace, quality, 'node_modules'),
     join(fixture, quality, 'node_modules'),
+  )
+  write(
+    'tsconfig.quality.json',
+    JSON.stringify({
+      compilerOptions: { strict: true, module: 'NodeNext', noEmit: true },
+      include: ['tests/quality/**/*.mts'],
+    }),
   )
   git('init', '-q')
   git('config', 'user.email', 'quality@example.invalid')

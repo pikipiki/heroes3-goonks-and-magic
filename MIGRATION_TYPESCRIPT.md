@@ -1207,3 +1207,17 @@ chargeur de fixtures est présent dans le dépôt et se charge dans son
 usage habituel. La suppression de lint passe de deux occurrences à une.
 Les 38 tests ciblés passent sous Node 22.23.5. Le prochain contrôle
 reprend le même lot de 150 conversions sur le commit corrigé.
+
+Le [précontrôle du candidat](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52480589426)
+a passé les suites et les quatre partitions. La réconciliation a refusé
+neuf modules dont la mesure courante était incomplète. Les nouveaux cas
+couvrent les références ERA vers un test typé et les options Node déjà
+présentes au lancement. Les essais locaux avec Node 22.23.5 mesurent
+les neuf modules à 100 % aux quatre critères. Les tests de commandes
+exécutent les sources exactes dans des checkouts isolés. Leurs compteurs
+V8 sont rattachés par empreinte aux fichiers originaux. Les trois modules
+de configuration et de règles ont été exécutés directement.
+
+La prochaine action est de reproduire les huit mesures natives dans
+GitHub, de rattacher le reçu au registre et de relancer le précontrôle.
+Les suites ordinaires reprennent aussi la couverture de l’inventaire ERA.
