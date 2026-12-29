@@ -12005,11 +12005,12 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/check-browser-signals.mjs": {
+  "tests/quality/check-browser-signals.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/package.json:17 (script lint); classification evidence, execution proof separate",
+    "evidence": "Entrée du lint sous TypeScript strict. Les neuf cas du contrôle gardent le même résultat et les huit rapporteurs.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/check-browser-signals.mjs"
   },
   "tests/quality/check-concealment.mjs": {
     "control": "vitest",

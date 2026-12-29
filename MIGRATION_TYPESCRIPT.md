@@ -1052,3 +1052,9 @@ gardent leur résultat. Le fichier produit par Emscripten reste identique
 à l’empreinte de sa provenance, avec sa commande de compilation. Les
 anciens rapports de calcul et d’expérience conservent leurs empreintes.
 Le registre lie la source typée au fichier exécutable historique.
+
+L’entrée qui agrège les huit contrôles de lint navigateur passe en
+TypeScript. Son code exécutable est identique et ses neuf cas Vitest
+couvrent toujours le succès et chaque refus. Les 35 cas ciblés avant et
+après donnent les mêmes résultats. Les quatre mesures de couverture du
+module restent à 100 % et la commande `lint` appelle le chemin typé.

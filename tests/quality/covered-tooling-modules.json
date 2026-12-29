@@ -82,7 +82,7 @@
   "tests/quality/blank-lines.mts",
   "tests/quality/browser-facade.mts",
   "tests/quality/browser-signals.mjs",
-  "tests/quality/check-browser-signals.mjs",
+  "tests/quality/check-browser-signals.mts",
   "tests/quality/check-concealment.mjs",
   "tests/quality/check-dom-css.mjs",
   "tests/quality/check-format.mjs",

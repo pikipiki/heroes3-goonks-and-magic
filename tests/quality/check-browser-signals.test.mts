@@ -82,7 +82,7 @@ it.each([
 
   reports.forEach((report, index) => report.mockReturnValue(results[index]))
 
-  await import('./check-browser-signals.mjs')
+  await import('./check-browser-signals.mts')
 
   expect(process.exitCode).toBe(expected)
 
