@@ -1,0 +1,550 @@
+{
+  "testedRevision": "962fee7794adfdec83853c7b5524ee8f7cc82018",
+  "previousSourceSha256": "54922d6978f7f2ef8e105aa84f1e3a402c62fae8ee0f8685d8eccc360d9166fb",
+  "engineSha256": "904f99baf5b1250b77b38be24558d63baaf21a61342a9325313fe5d9c54860f1",
+  "browserOutputs": {
+    "generated/web/battle-preferences.mjs": "bfe7024a7f3db70e13eeddb3fc5702cba579dab57bd9108265f5014e357a3069",
+    "generated/web/button-presses.mjs": "c4ef3cabed0e01d078420b1dfcbca5b30b36f25b2e2c46cc3410a0c0cb8b7401",
+    "generated/web/mobile-artwork.mjs": "1b2c7cd3c7b0a106fa7c46ab0b65f6eaf932d80f8ebcc78bb2fbe5d2ad029dfe",
+    "generated/web/mobile-battle-camera.mjs": "eff138dfcdc6fac48617672b54e0d676804d7ab0c5edcfa3d6576e8c2cb8f17e",
+    "generated/web/mobile-battle-display.mjs": "02b07ad1356fa5a2fb1c7acefe6aa63f4ac69962528c7e63af7c6e0eeabed95a",
+    "generated/web/mobile-battle-selection.mjs": "7bfa4fe3ad14bd49f49dcaaffdd0f365e1ba38b3d4f398a7f41e7b7e6f7a5612",
+    "generated/web/mobile-battle-view.mjs": "a3a16890255992b5310a3df9d6247703b46fb6273843af1969d5367eb762b6d5",
+    "generated/web/mobile-button-bindings.mjs": "643f0b10a8d91df273b4d5fb7cbacf4251212c77f39bae4150d7a1ae805eea67",
+    "generated/web/mobile-chrome.mjs": "28506acca66c2a90dff68104ccda7bc48466f20f2af4aa56aa4eb3c5b46691fd",
+    "generated/web/mobile-combat-orders.mjs": "7b5117e06695847175f1c557e22b59c333cd60791bb6c3ecc77d87e1aaa56162",
+    "generated/web/mobile-combat-panel.mjs": "d40dd8ae650084a1dcf0539bfb9c2ff7322c383eeced29851cf675a7e3463c04",
+    "generated/web/mobile-engine-controls.mjs": "8020a55c5443cb6f68c5e1931192fb4f96951d8db2b3bff38b8641bc2f0facfb",
+    "generated/web/mobile-engine-events.mjs": "dec1d129a8856eec54f9f5f566af42792135628f9c222e6c099feacf42862790",
+    "generated/web/mobile-game-interaction.mjs": "c59a476c3bc3221dad3958efb41d39e80ef0af99a40847bef5f632e70ae678e3",
+    "generated/web/mobile-game-views.mjs": "758d6b16478d56196eeb2a8a226ec85956eeed0ca245c2c6b56fc8a2af51216f",
+    "generated/web/mobile-menus.mjs": "e257824e38abe31ad7c3bc3295ac02b8ab392d9b8d650a0d301eb3726af59330",
+    "generated/web/mobile-mount-callbacks.mjs": "d0eb96bd40f0c92283b32155a3395050455b17105ce4028c47a3958fe3ddc954",
+    "generated/web/mobile-mount-parts.mjs": "06d8fd66ec5aeb0cba8c0ad082d25fd3302ea906bbd906e23889f50a2b6726f0",
+    "generated/web/mobile-mount-state.mjs": "6ea0798977cc4222fe70cedab8c17354347004dd361ad826cd0b4db55d97aec1",
+    "generated/web/mobile-navigation.mjs": "a006478d96b8869114c34a37bc9193733258de0db20f0daa9c8bc8d8de56ad26",
+    "generated/web/mobile-orders.mjs": "e94592dcec0e21dbaabdaad92790b34f4ed2acf0d4f9e9ce4b5b985d3aa3984d",
+    "generated/web/mobile-overlays.mjs": "5a95cecc764d429f15e22c3814662d361cca3264c4ad1830e7e6ba53faab15f8",
+    "generated/web/mobile-playfield.mjs": "6a4f1a6534e4f660a1abc7c1ee60d8327ca6fbd5f5b09372b84bc1a8b573ada0",
+    "generated/web/mobile-pointer.mjs": "f395febff84ef6652eca8474ec6f9f74c3ecb6baca171f470fa4573083ab897d",
+    "generated/web/mobile-portrait-battle.mjs": "068322c68305c34ae2173867496e787c5bce017b1673393e4c0475c8d2bdf3ee",
+    "generated/web/mobile-recruitment.mjs": "aa8d6c2811a10eef9cca45a634e2d0bc12e4f04ca9f43daf078e3db8ee08773d",
+    "generated/web/mobile-runtime-core.mjs": "7aa3fb705b0107e3824851e4637d1d88ce900cb287d3c23c97ea4b0248af264f",
+    "generated/web/mobile-runtime.mjs": "9ed601611f1d7e30b8ef5f392a4e7060c2d806061b58d16d44170ecbcfb49cea",
+    "generated/web/mobile-scene-actions.mjs": "12a52ea417bd3f393b605a371108222b3ef76d00c33c0371118001a7462249a8",
+    "generated/web/mobile-scene-frame.mjs": "ed5dbcbd8aece4fc984f610e059aec09f8b087957d73b0471b24c9943017e2ef",
+    "generated/web/mobile-scene-input.mjs": "021facd60ba58871f13f397857658be7d5229df5c0c913562e5d510e5a277787",
+    "generated/web/mobile-scene-layout.mjs": "1b03491102640bba29e9e79059f86158c04ea0b9a25357dc44ab2c7710b66f03",
+    "generated/web/mobile-scene-renderer.mjs": "89cb3a052e80cff4e282f161f6c02404f2aaf51f0a02d5807ffebe9e4ccf6b2f",
+    "generated/web/mobile-screen-presentations.mjs": "bb2654220755c586571de63ef074a270c90af17e526c870ba7bfc58351e7dae1",
+    "generated/web/mobile-session.mjs": "8e837b2acb4aee0d63cbcc13b06cc5077af1c2a597e970367435aed58117ff08",
+    "generated/web/mobile-sheet.mjs": "fa3a82dea9344d2a54a12e16d20072c39812a94f690d17551516b482338ea194",
+    "generated/web/mobile-shell-mount.mjs": "a50c1a8bc6d061dbbf22c94259ec0a105c8c6a2b7600e45d82eb63c4f0092589",
+    "generated/web/mobile-state-update.mjs": "68f52e6e7079e8de26019040b826696cf25aeab068b119523baf91455365762c",
+    "generated/web/mobile.mjs": "6d0da2da33679e79c7d844c3a662209eb366c121d17e8ed5ecf900eb78f45916",
+    "generated/web/runtime-scheduling.mjs": "1d92bb486046b20e824e3d7d6b741bceb0f02dc5a606a08dbf31c292ab26db4d"
+  },
+  "rogueAmbush": {
+    "reportSha256": "7f2da6f3055c3ecda9d78d69e79bd8454b8b0653526fdcfee8170eb84cef2745",
+    "witness": {
+      "seed": 1,
+      "warningRaisedFlag": false,
+      "rewardRaisedFlag": true,
+      "gold": 500,
+      "completedClearedFlag": true,
+      "cooldownVisits": 3,
+      "sequenceUnchanged": true
+    }
+  },
+  "townBanners": {
+    "banned": {
+      "reportSha256": "0e4c00a13f17ff424e046e26496e041af04e10bd1f2a5db7ae01a807e4b2f423",
+      "witness": {
+        "active": false,
+        "banned": true,
+        "configured": false,
+        "difficulty": 0,
+        "saveVersion": 964,
+        "legacyInput": null,
+        "day1SaveReload": true,
+        "frozenRuleSurvivesReversedDefaults": true,
+        "sourceOptions": false,
+        "recordCount": 0
+      }
+    },
+    "blocked1": {
+      "reportSha256": "a55aad933eda0b90e04a1403a59373f772881625a2953858fe66796d29d58133",
+      "witness": {
+        "active": true,
+        "banned": false,
+        "configured": false,
+        "difficulty": 0,
+        "saveVersion": 964,
+        "legacyInput": null,
+        "day1SaveReload": true,
+        "frozenRuleSurvivesReversedDefaults": true,
+        "sourceOptions": false,
+        "recordCount": 2
+      }
+    },
+    "blocked2": {
+      "reportSha256": "7c62f8296114f5e8b95ce9dca017ccbdbc649a0415c816f0333f13195cbca22c",
+      "witness": {
+        "active": true,
+        "banned": false,
+        "configured": false,
+        "difficulty": 0,
+        "saveVersion": 964,
+        "legacyInput": null,
+        "day1SaveReload": true,
+        "frozenRuleSurvivesReversedDefaults": true,
+        "sourceOptions": false,
+        "recordCount": 2
+      }
+    },
+    "blocked3": {
+      "reportSha256": "9fa7c3f8fdc2f58a63aede216c9aa532fc0ecd651def09d11b46f138f0385bbd",
+      "witness": {
+        "active": true,
+        "banned": false,
+        "configured": false,
+        "difficulty": 0,
+        "saveVersion": 964,
+        "legacyInput": null,
+        "day1SaveReload": true,
+        "frozenRuleSurvivesReversedDefaults": true,
+        "sourceOptions": false,
+        "recordCount": 1
+      }
+    },
+    "catalog0": {
+      "reportSha256": "c3e431727f07f67d4bc984194ee8f3f9b63a936bface60b8f39ab4989b1f6798",
+      "witness": {
+        "active": true,
+        "banned": false,
+        "configured": false,
+        "difficulty": 0,
+        "saveVersion": 964,
+        "legacyInput": null,
+        "day1SaveReload": true,
+        "frozenRuleSurvivesReversedDefaults": true,
+        "sourceOptions": false,
+        "recordCount": 10
+      }
+    },
+    "catalog1": {
+      "reportSha256": "94c19bb8df5035f426862ac51d157c1c94fef5e7c2899819a19b566ba03d0006",
+      "witness": {
+        "active": true,
+        "banned": false,
+        "configured": false,
+        "difficulty": 1,
+        "saveVersion": 964,
+        "legacyInput": null,
+        "day1SaveReload": true,
+        "frozenRuleSurvivesReversedDefaults": true,
+        "sourceOptions": false,
+        "recordCount": 10
+      }
+    },
+    "catalog2": {
+      "reportSha256": "2425e727e773539ea87bc26f8728f844e39004f585887b85cf6841c27d6a3dce",
+      "witness": {
+        "active": true,
+        "banned": false,
+        "configured": false,
+        "difficulty": 2,
+        "saveVersion": 964,
+        "legacyInput": null,
+        "day1SaveReload": true,
+        "frozenRuleSurvivesReversedDefaults": true,
+        "sourceOptions": false,
+        "recordCount": 10
+      }
+    },
+    "catalog3": {
+      "reportSha256": "43913725d422406f26933f015d16ea7dae37a0037381aa4ce7cf590c311e1e9d",
+      "witness": {
+        "active": true,
+        "banned": false,
+        "configured": false,
+        "difficulty": 3,
+        "saveVersion": 964,
+        "legacyInput": null,
+        "day1SaveReload": true,
+        "frozenRuleSurvivesReversedDefaults": true,
+        "sourceOptions": false,
+        "recordCount": 10
+      }
+    },
+    "catalog4": {
+      "reportSha256": "a56601e08626515a49d7745452f46c1112eee48f4e7fd303b63d8f8711a94f29",
+      "witness": {
+        "active": true,
+        "banned": false,
+        "configured": false,
+        "difficulty": 4,
+        "saveVersion": 964,
+        "legacyInput": null,
+        "day1SaveReload": true,
+        "frozenRuleSurvivesReversedDefaults": true,
+        "sourceOptions": false,
+        "recordCount": 10
+      }
+    },
+    "fightDesktop": {
+      "reportSha256": "8e8e53532b7f0e3bae0e2aa481622d251378e8eeee98923281d45a4c4783386c",
+      "witness": {
+        "active": true,
+        "banned": false,
+        "configured": false,
+        "difficulty": 4,
+        "saveVersion": 964,
+        "legacyInput": null,
+        "day1SaveReload": true,
+        "frozenRuleSurvivesReversedDefaults": true,
+        "sourceOptions": false,
+        "recordCount": 2,
+        "pickup": {
+          "input": "mouse",
+          "artifactCount": 1,
+          "inactiveGuardDidNotFight": false,
+          "guardian": "wake-of-gods.level8units:supremeArchangel"
+        }
+      }
+    },
+    "fightTouch": {
+      "reportSha256": "8cc0905ad0b239f26d1143ed2a009d73ac7b548ddb198260cae33169ef1e79e5",
+      "witness": {
+        "active": true,
+        "banned": false,
+        "configured": false,
+        "difficulty": 0,
+        "saveVersion": 964,
+        "legacyInput": null,
+        "day1SaveReload": true,
+        "frozenRuleSurvivesReversedDefaults": true,
+        "sourceOptions": false,
+        "recordCount": 2,
+        "pickup": {
+          "input": "touch",
+          "artifactCount": 1,
+          "inactiveGuardDidNotFight": false,
+          "guardian": "core:champion"
+        }
+      }
+    },
+    "growth0": {
+      "reportSha256": "2cc0715edcd9636229978286e54121a070a2dd5be4912a257a2fac07db8b0738",
+      "witness": {
+        "active": true,
+        "banned": false,
+        "configured": false,
+        "difficulty": 0,
+        "saveVersion": 964,
+        "legacyInput": null,
+        "day1SaveReload": true,
+        "frozenRuleSurvivesReversedDefaults": true,
+        "sourceOptions": false,
+        "recordCount": 3,
+        "days": [
+          {
+            "day": 8,
+            "count": 1,
+            "enabled": 1
+          },
+          {
+            "day": 15,
+            "count": 2,
+            "enabled": 3
+          },
+          {
+            "day": 22,
+            "count": 2,
+            "enabled": 3
+          },
+          {
+            "day": 29,
+            "count": 3,
+            "enabled": 3
+          }
+        ]
+      }
+    },
+    "growth1": {
+      "reportSha256": "b9370cf01fda39ede44198e21862401afa3e9740b398ec0d546d509a740191b1",
+      "witness": {
+        "active": true,
+        "banned": false,
+        "configured": false,
+        "difficulty": 1,
+        "saveVersion": 964,
+        "legacyInput": null,
+        "day1SaveReload": true,
+        "frozenRuleSurvivesReversedDefaults": true,
+        "sourceOptions": false,
+        "recordCount": 3,
+        "days": [
+          {
+            "day": 8,
+            "count": 1,
+            "enabled": 1
+          },
+          {
+            "day": 15,
+            "count": 1,
+            "enabled": 1
+          },
+          {
+            "day": 22,
+            "count": 1,
+            "enabled": 1
+          },
+          {
+            "day": 29,
+            "count": 2,
+            "enabled": 3
+          }
+        ]
+      }
+    },
+    "growth2": {
+      "reportSha256": "15f89b806d8777bac22b3e53d679e3f1d169c81e0a8c5f750d3284dd439be44f",
+      "witness": {
+        "active": true,
+        "banned": false,
+        "configured": false,
+        "difficulty": 2,
+        "saveVersion": 964,
+        "legacyInput": null,
+        "day1SaveReload": true,
+        "frozenRuleSurvivesReversedDefaults": true,
+        "sourceOptions": false,
+        "recordCount": 3,
+        "days": [
+          {
+            "day": 8,
+            "count": 1,
+            "enabled": 1
+          },
+          {
+            "day": 15,
+            "count": 2,
+            "enabled": 3
+          },
+          {
+            "day": 22,
+            "count": 2,
+            "enabled": 3
+          },
+          {
+            "day": 29,
+            "count": 3,
+            "enabled": 3
+          }
+        ]
+      }
+    },
+    "growth3": {
+      "reportSha256": "8b10984c73e860fe1a536a29ccc6cd57a63b0346b139b8eddc5f4602efaca7ea",
+      "witness": {
+        "active": true,
+        "banned": false,
+        "configured": false,
+        "difficulty": 3,
+        "saveVersion": 964,
+        "legacyInput": null,
+        "day1SaveReload": true,
+        "frozenRuleSurvivesReversedDefaults": true,
+        "sourceOptions": false,
+        "recordCount": 3,
+        "days": [
+          {
+            "day": 8,
+            "count": 1,
+            "enabled": 1
+          },
+          {
+            "day": 15,
+            "count": 1,
+            "enabled": 1
+          },
+          {
+            "day": 22,
+            "count": 1,
+            "enabled": 1
+          },
+          {
+            "day": 29,
+            "count": 2,
+            "enabled": 3
+          }
+        ]
+      }
+    },
+    "growth4": {
+      "reportSha256": "f0b829d1cbccdca03df34d6a427eb3c57f3e67623c96e5a165411ed71ce91a8b",
+      "witness": {
+        "active": true,
+        "banned": false,
+        "configured": false,
+        "difficulty": 4,
+        "saveVersion": 964,
+        "legacyInput": null,
+        "day1SaveReload": true,
+        "frozenRuleSurvivesReversedDefaults": true,
+        "sourceOptions": false,
+        "recordCount": 3,
+        "days": [
+          {
+            "day": 8,
+            "count": 1,
+            "enabled": 1
+          },
+          {
+            "day": 15,
+            "count": 2,
+            "enabled": 3
+          },
+          {
+            "day": 22,
+            "count": 2,
+            "enabled": 3
+          },
+          {
+            "day": 29,
+            "count": 3,
+            "enabled": 3
+          }
+        ]
+      }
+    },
+    "inheritOff": {
+      "reportSha256": "643b01b03e0df495034a55ba7ac2b989cb59318a471b279326fd980d44ced3ad",
+      "witness": {
+        "active": false,
+        "banned": false,
+        "configured": false,
+        "difficulty": 0,
+        "saveVersion": 964,
+        "legacyInput": null,
+        "day1SaveReload": true,
+        "frozenRuleSurvivesReversedDefaults": true,
+        "sourceOptions": false,
+        "recordCount": 0
+      }
+    },
+    "inheritOn": {
+      "reportSha256": "448719c9f03358094020e45ae999ffefc17243b5ba29dfc8766ec7a71b2c1a90",
+      "witness": {
+        "active": true,
+        "banned": false,
+        "configured": true,
+        "difficulty": 0,
+        "saveVersion": 964,
+        "legacyInput": null,
+        "day1SaveReload": true,
+        "frozenRuleSurvivesReversedDefaults": true,
+        "sourceOptions": false,
+        "recordCount": 2
+      }
+    },
+    "off": {
+      "reportSha256": "c9dce8ab654686603d39845572e03ae42019b19efda5dfd4dee6199a93a0bb53",
+      "witness": {
+        "active": false,
+        "banned": false,
+        "configured": false,
+        "difficulty": 0,
+        "saveVersion": 964,
+        "legacyInput": null,
+        "day1SaveReload": true,
+        "frozenRuleSurvivesReversedDefaults": true,
+        "sourceOptions": false,
+        "recordCount": 0
+      }
+    },
+    "pickup": {
+      "reportSha256": "3cb5540d2aad0475ad21248d26c09e31ea605c96b6b332f2ae84f24a6a6a9dcc",
+      "witness": {
+        "active": true,
+        "banned": false,
+        "configured": false,
+        "difficulty": 0,
+        "saveVersion": 964,
+        "legacyInput": null,
+        "day1SaveReload": true,
+        "frozenRuleSurvivesReversedDefaults": true,
+        "sourceOptions": false,
+        "recordCount": 2,
+        "pickup": {
+          "input": "touch",
+          "artifactCount": 1,
+          "inactiveGuardDidNotFight": true,
+          "guardian": null
+        }
+      }
+    },
+    "sourceBan": {
+      "reportSha256": "c376ae84dcd90ac339a0d08a1ead42dd9342da4d382a4b40e263dfca95f72a9b",
+      "witness": {
+        "active": false,
+        "banned": true,
+        "configured": false,
+        "difficulty": 0,
+        "saveVersion": 964,
+        "legacyInput": null,
+        "day1SaveReload": true,
+        "frozenRuleSurvivesReversedDefaults": true,
+        "sourceOptions": true,
+        "recordCount": 0
+      }
+    },
+    "sourceOptions": {
+      "reportSha256": "2ded02f1df5b2e0c9c5c284605b737938c533c770483a50273fef9bb4f85107b",
+      "witness": {
+        "active": true,
+        "banned": false,
+        "configured": false,
+        "difficulty": 0,
+        "saveVersion": 964,
+        "legacyInput": null,
+        "day1SaveReload": true,
+        "frozenRuleSurvivesReversedDefaults": true,
+        "sourceOptions": true,
+        "recordCount": 2
+      }
+    },
+    "legacy": {
+      "reportSha256": "d17c46416b68356a332d96203835de0bdedbc335a662967289acf75d23067c2c",
+      "witness": {
+        "active": false,
+        "banned": false,
+        "configured": true,
+        "difficulty": 0,
+        "saveVersion": 964,
+        "legacyInput": 937,
+        "day1SaveReload": true,
+        "frozenRuleSurvivesReversedDefaults": true,
+        "sourceOptions": false,
+        "recordCount": 0
+      }
+    }
+  },
+  "historicalBannersControl": {
+    "engineSha256": "ca151fe19bf8ab4e97fa2f06d7278c423116ad6433cb041666b6b279227841e7",
+    "reportSha256": "8171d49316523fddbd9e09067f45c1acb0be75455fb0781f8726db30fe0bfcca",
+    "witness": {
+      "active": false,
+      "banned": false,
+      "configured": true,
+      "difficulty": 0,
+      "saveVersion": 937,
+      "legacyInput": null,
+      "day1SaveReload": true,
+      "frozenRuleSurvivesReversedDefaults": true,
+      "sourceOptions": false,
+      "recordCount": 0
+    }
+  }
+}

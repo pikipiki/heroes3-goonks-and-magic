@@ -28,6 +28,67 @@ const sourceTransitions = JSON.parse(
   ),
 )
 
+const mobilePort = JSON.parse(
+  readFileSync(
+    new URL('./mobile-typescript-revalidation.json', import.meta.url),
+    'utf8',
+  ),
+)
+const townBanners = JSON.parse(
+  readFileSync(
+    'scripts/era-bridge/gameplay/map-town-banners-native-validation.json',
+    'utf8',
+  ),
+)
+const SHA256 = /^[a-f0-9]{64}$/u
+
+function assertMobilePortBinding(transition) {
+  assert.equal(mobilePort.previousSourceSha256, transition.current)
+  assert.deepEqual(mobilePort.rogueAmbush.witness, rogueFrontend.witness)
+  assert.match(mobilePort.rogueAmbush.reportSha256, SHA256)
+  assert.match(mobilePort.engineSha256, SHA256)
+  assert(Object.hasOwn(mobilePort.browserOutputs, 'generated/web/mobile.mjs'))
+  for (const [file, hash] of Object.entries(mobilePort.browserOutputs)) {
+    assert.equal(sha256(readFileSync(file)), hash, file)
+  }
+
+  const replays = mobilePort.townBanners
+  assert.deepEqual(
+    Object.keys(replays).sort(),
+    Object.keys(townBanners.reports).sort(),
+  )
+  for (const [name, run] of Object.entries(replays)) {
+    const historical = townBanners.reports[name].scenarios[0]
+    const { witness } = run
+    assert.match(run.reportSha256, SHA256, name)
+    assert.equal(witness.active, historical.active, name)
+    assert.equal(witness.day1SaveReload, true, name)
+    assert.equal(witness.frozenRuleSurvivesReversedDefaults, true, name)
+    assert.equal(witness.recordCount, historical.records.length, name)
+    assert.deepEqual(witness.days ?? [], historical.days, name)
+    if (historical.pickup) {
+      assert.deepEqual(
+        witness.pickup,
+        {
+          input: historical.pickup.input,
+          artifactCount: historical.pickup.artifacts.length,
+          inactiveGuardDidNotFight: historical.pickup.inactiveGuardDidNotFight,
+          guardian: historical.pickup.battle?.guardian ?? null,
+        },
+        name,
+      )
+    }
+  }
+
+  const control = mobilePort.historicalBannersControl
+  const historicalSaveVersion =
+    townBanners.historicalControl.scenarios[0].saveVersion
+  assert.equal(control.engineSha256, townBanners.historicalControl.engineSha256)
+  assert.equal(control.witness.saveVersion, historicalSaveVersion)
+  assert.match(control.reportSha256, SHA256)
+  assert.equal(replays.legacy.witness.legacyInput, historicalSaveVersion)
+}
+
 function assertRogueFrontendBinding(binding, file, bytes) {
   assert(rogueFrontend.passed)
   assert.deepEqual(rogueFrontend.errors, [])
@@ -99,6 +160,10 @@ export function assertNativeSourceBindings(bindings) {
           replacementFile,
         )
       }
+      continue
+    }
+    if (file === 'web/mobile.mjs' && matchesOriginalSource) {
+      assertMobilePortBinding(transition)
       continue
     }
     const sourceFile = file.startsWith('web/')

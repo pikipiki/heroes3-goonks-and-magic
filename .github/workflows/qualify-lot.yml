@@ -1477,6 +1477,7 @@ jobs:
           import { findBrowserModuleFile } from './scripts/browser-module-resolution.mts'
           const output = process.argv[2]
           const proofPath = 'tests/fixtures/era-gameplay/rogue-ambush-frontend-revalidation.json'
+          const mobileProofPath = 'tests/fixtures/era-gameplay/mobile-typescript-revalidation.json'
           const historicPath = 'scripts/era-bridge/gameplay/map-rogue-ambush-native-validation.json'
           const read = path => JSON.parse(readFileSync(path, 'utf8'))
           const digest = path => createHash('sha256').update(readFileSync(path)).digest('hex')
@@ -1503,6 +1504,7 @@ jobs:
             sequenceUnchanged:encounter.cooldown.sequence===encounter.completed.sequence,
           }
           assert.deepEqual(witness,proof.witness)
+          assert.deepEqual(witness,read(mobileProofPath).rogueAmbush.witness)
           assert.ok(['browser-console','native-file'].includes(report.nativeLogSource))
           for (const [file,binding] of Object.entries(proof.bindings)) {
             assert.equal(read(historicPath).sourceBindings[file],binding.historicalSha256,file)
@@ -1517,12 +1519,12 @@ jobs:
             reportSha256:digest(join(output,'result.json')),
             consoleSha256:digest(join(output,'console.log')),
             witness,
+            mobileRevalidationSha256:digest(mobileProofPath),
             revalidationRun:Number(process.env.GITHUB_RUN_ID),
             revalidationCommit:process.env.GITHUB_SHA,
             bindings:proof.bindings,
           }
           const serialized=JSON.stringify(result,null,2)+'\n'
-          writeFileSync(proofPath,serialized)
           writeFileSync(join(output,'rogue-ambush-frontend-revalidation.json'),serialized)
           JS
           node --test tests/era-rogue-ambush-native.test.mjs | tee "$REVIEW_OUTPUT/source127-binding.log"

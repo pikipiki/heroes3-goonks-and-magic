@@ -304,3 +304,23 @@ TypeScript sur `bfb4780`, poussée sur
 avec 100 % de lignes, branches et fonctions, module nouveau inclus.
 Poursuivre les politiques des places et parties. Les deux configurations
 Render ont le déploiement automatique désactivé.
+
+Le paquet émis final `962fee77` passe les 25 rejeux Chromium, avec les mêmes
+résultats que le premier passage. La preuve
+`tests/fixtures/era-gameplay/mobile-typescript-revalidation.json` lie les
+40 sorties à l’ancien SHA et atteste le témoin source127, les 23 cas
+bannières dont la sauvegarde 937 et le contrôle de l’ancien moteur.
+Les trois tests qui vérifient les liaisons ERA passent. La CI lie le rejeu
+source127 à la nouvelle preuve sans réécrire la fixture historique. Le
+précontrôle puis la qualification vont porter sur le commit qui enregistre
+ces preuves. Le dernier déploiement Pages reste `08b83da7`.
+
+Le worker seul passe en Chromium et WebKit la mise à jour depuis le code
+publié, le cache hors ligne, l’installation avec relance et les neuf tests
+d’empaquetage et notifications. Il reste à rattacher ces preuves et à
+terminer son propre contrôle. Le criblage mécanique des 1 240 tests et
+outils en `.mjs` ou `.jsx` a identifié 130 candidats sans erreur TypeScript.
+Les références de style et la parité d’exécution restent bloquantes.
+Le premier module Node a une [CI verte sur `bfb4780`](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/52441748145).
+L’extraction des places et durées à `776383e` passe aussi les 103 tests et
+les trois seuils Node à 100 % en local.
