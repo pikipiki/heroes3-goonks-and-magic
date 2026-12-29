@@ -558,3 +558,18 @@ actifs dans son inventaire. Son candidat corrigé `a37027f74` suit le
 sur `3e9cfa9b9`. C01 est conservé sur `4414e9f32`, C03 et P10 restent
 en préparation. Les 15 PR ouvertes conservées ont des changements dont
 le remplacement exact reste à établir.
+
+Le lot P08/P09 est maintenant sur `43940630a`. Le [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52480589426)
+a validé ses suites et ses quatre partitions. La réconciliation de
+couverture est en cours. Les contrôles précédents ont fait corriger les
+chemins de preuves de parcours, le lancement isolé du relanceur, le
+sélecteur d’archive et le rattachement ERA du test binaire. Les fichiers
+gelés et leurs empreintes sont conservés.
+
+Le deuxième lot est sauvegardé sur `4aa89c1d3`. Son décorateur
+Storybook passe en TSX et les imports relatifs des parcours disposent
+des déclarations officielles installées avec le verrou Playwright.
+La revue C01 est à `984c239de` avec dix retraits préparés. Le paquet
+P07 et les durées produites par Pages ont leurs artefacts authentifiés
+pour la comparaison P10. Continuer la qualification du premier lot
+avant toute publication suivante.
