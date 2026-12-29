@@ -1196,3 +1196,14 @@ SHA du témoin binaire adapté. L’empreinte historique et la validation
 des 452 observations restent exigées. Les quatre cas ciblés passent
 avec Node 22.23.5 et l’archive authentifiée du lot C. Un reçu altéré
 reste refusé. Relancer le précontrôle sur le candidat corrigé.
+
+Le deuxième [précontrôle P08/P09](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52479544326)
+a passé les suites Node. Il a relevé cinq chemins de tests dans le
+registre des parcours, le lancement isolé du relanceur Chromium et la
+référence de lint devenue inutilisée du test d’archive. Les parcours
+pointent vers les mêmes tests `.mts`. Le relanceur transmet les arguments,
+le code de retour et les options Node lorsqu’il est copié seul. Le
+chargeur de fixtures est présent dans le dépôt et se charge dans son
+usage habituel. La suppression de lint passe de deux occurrences à une.
+Les 38 tests ciblés passent sous Node 22.23.5. Le prochain contrôle
+reprend le même lot de 150 conversions sur le commit corrigé.

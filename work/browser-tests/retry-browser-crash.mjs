@@ -21,12 +21,15 @@ export function browserScript(script) {
 
 export function runWithBrowserRetry(script, args = [], spawn = spawnSync) {
   const entry = browserScript(script)
-  const importFixtures = `--import=${migratedFixtures.href}`
-  const inheritedOptions = process.env.NODE_OPTIONS
-  const options = inheritedOptions
-    ? `${inheritedOptions} ${importFixtures}`
-    : importFixtures
-  const environment = { ...process.env, NODE_OPTIONS: options }
+  const environment = { ...process.env }
+  if (existsSync(migratedFixtures)) {
+    const importFixtures = `--import=${migratedFixtures.href}`
+    const inheritedOptions = environment.NODE_OPTIONS
+    environment.NODE_OPTIONS = inheritedOptions
+      ? `${inheritedOptions} ${importFixtures}`
+      : importFixtures
+  }
+
   for (const attempt of [1, 2]) {
     const result = spawn(process.execPath, [entry, ...args], {
       encoding: 'utf8',
