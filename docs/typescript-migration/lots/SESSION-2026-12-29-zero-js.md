@@ -1749,3 +1749,7 @@ les offres TypeScript. Les deux offres du groupe `52611434506`
 sont écartées à cause du `any` transmis par leurs parseurs ou
 chargeurs. Les rejeux suivants utilisent le relecteur corrigé.
 Les sources JavaScript soumises restent les mêmes.
+
+La branche reprend la révision équipée du contrôle des types non
+sûrs. Les deux offres écartées restent dans l’historique. Les
+sources JavaScript d’origine sont celles de la base vérifiée.
