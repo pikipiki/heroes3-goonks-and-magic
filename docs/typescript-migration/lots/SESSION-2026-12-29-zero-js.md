@@ -1337,3 +1337,10 @@ contrat localise les déclarations et précise le résultat d’une page
 non vide. Le JavaScript émis est identique octet pour octet. Les deux
 cas Node, les 29 cas des suites du livre et les onze cas du registre
 des parcours passent. Le lot compte 75 ports et 1061 fichiers actifs.
+
+Le deuxième lot atteint 76 ports et 1060 fichiers JavaScript actifs
+sur `d115c3af3`. La fixture de combat mobile précise le premier élément
+de sa liste par défaut. Les 79 cas des 23 suites utilisatrices passent,
+ainsi que le cas exact du témoin migré de résurrection et TypeScript strict.
+Les 34 fichiers différés de la première vague attendent la reprise.
+Réconcilier la deuxième vague puis consolider ses offres validées.
