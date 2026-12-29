@@ -1023,8 +1023,26 @@ mobile attend un appel de combat court et reçoit cinq paramètres.
 La comparaison du recrutement attend un nom accessible avec virgule
 et reçoit le nom suivi du coût. Les deux écarts existent sur la
 référence JavaScript. Les tests et leurs assertions sont conservés.
-Le réexamen des imports de types implicites a réduit 54 diagnostics
-par fichier, sans nouveau port entièrement strict lors de cette passe.
+Le réexamen des imports de types implicites a réduit le nombre de
+diagnostics pour 54 fichiers. Aucun port supplémentaire ne passait
+encore tous les contrôles de cette passe.
 C03 est préparé sur `2d800370` avec 88 décisions retirées dans 45
 sources actives après transfert en ADR. La référence passe de 909 à
 821 et les 63 cas gardent 60 réussites et trois cas ignorés.
+
+Le candidat `6c5dcf5f` a passé le [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52485520574).
+Les suites et la couverture de sa [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52486744396)
+sont vertes. Les parcours restent en cours. Leur succès sur ce SHA
+est requis avant d’épingler la preuve dans le commit Pages.
+
+Le deuxième lot est aligné sur le candidat du premier et poussé
+sur `2e3c918d`. Le constructeur de page rejoint les ports vérifiés.
+Son AST et les octets HTML sont identiques, les 15 cas ciblés gardent
+leurs résultats et les quatre mesures du module atteignent 100 %.
+Le filtre mécanique contrôle désormais le texte formaté. Sur 1132
+candidats, la passe avant ce dernier contrôle avait trouvé huit
+fichiers stricts au lint, vérifiés ensuite contre leurs cas de
+référence. Le témoin Linux de campagne attend le nouveau checkout
+incluant les en-têtes natifs. C03 sur `07dc2371` prépare 104 retraits
+au total après C01. Les 28 cas du stockage et du viewport passent
+sur les mêmes AST avant et après les 16 derniers retraits.
