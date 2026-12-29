@@ -1134,3 +1134,11 @@ ou l’acceptation finale avant de déplacer les sources.
 Le commit `e575db334` ajoute les types du helper de services
 natifs et maintient le lot à 59 ports. Les trois autres vagues P09,
 le lancement P08 et son rejeu restent en file.
+
+Le commit `e90c9bf81` prépare le pré-commit aux ports P08. Les
+deux extensions conservent les mêmes commandes et le hook
+refuse toujours un contrôle en échec. Le checkout isolé P08 a
+avancé à ce commit. Le rejeu d’essai de la capture d’écran
+conserve dix cas et déplace également l’entrée de couverture.
+Le relevé `preparation-p08-outils/references-hors-imports.json`
+contient les 230 références à vérifier hors imports statiques.
