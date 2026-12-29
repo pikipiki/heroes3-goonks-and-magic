@@ -134,6 +134,10 @@ La première préparation P09 renomme quatre tests et conserve les neuf
 cas et leur code après effacement des types. La suite mécanique conserve
 les contrôles de style et les fichiers du second pilote restent en revue.
 
+Le second pilote P09 a ajouté trois conversions vérifiées et conservé
+leurs cinq tests. Le reste de la vague dépend des confirmations du registre,
+avec huit réservations simultanées au maximum.
+
 ## Conversion des 35 fichiers restants de P04, P05 et P07
 
 Convertir les fichiers entiers en TypeScript strict et retirer les anciennes

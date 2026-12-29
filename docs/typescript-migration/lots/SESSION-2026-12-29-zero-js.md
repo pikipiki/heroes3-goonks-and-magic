@@ -387,3 +387,12 @@ avant envoi. Le criblage strict et les deux filtres de style et d’ESLint
 écartent les réponses disponibles de cette reprise. Garder les seuils et
 reprendre le traitement mécanique et la validation depuis les artefacts
 authentifiés dans `/private/tmp/goonk-261229-deepseek-flash-pilot-v2`.
+
+
+Le contrôle ESLint du second pilote a été repris sur des fichiers `.mts`
+matérialisés. Trois candidats passent tous les contrôles avec les cinq
+mêmes titres et résultats de tests. Les candidats refusés et les sources
+originales de ces trois tests sont conservés dans le dossier local indiqué
+par `/private/tmp/goonk-261229-p09-review-held-path`. Les sept demandes
+incomplètes restent enregistrées et aucune réservation n’a été relancée.
+Continuer P08/P09 sur sa branche de préparation.

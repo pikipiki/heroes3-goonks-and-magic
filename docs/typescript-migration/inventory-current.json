@@ -13000,11 +13000,6 @@
     "owner": "migration",
     "role": "active_test"
   },
-  "tests/quality/import-guard-ast-edges.test.mjs": {
-    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/import-guard-ast-v2-calibrated.test.mjs": {
     "evidence": "generic 305 isolated QA workflow; actual AST or browser configuration contract, no product changes",
     "owner": "migration",
@@ -13444,11 +13439,6 @@
     "role": "active_test"
   },
   "tests/quality/mobile-delayed-options.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/mobile-desktop-boundary.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -14386,11 +14376,6 @@
   },
   "tests/quality/runtime-persistence.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/save-names.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -18396,6 +18381,21 @@
   },
   "tests/quality/engine-language.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/save-names.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/mobile-desktop-boundary.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/import-guard-ast-edges.test.mts": {
+    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending",
     "owner": "quality",
     "role": "active_test"
   }

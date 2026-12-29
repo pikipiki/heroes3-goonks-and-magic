@@ -4,12 +4,14 @@ import { resolve } from 'node:path'
 import { test } from 'vitest'
 import { scanImports } from '../../tools/migration-harness/import-guard-ast.mjs'
 
-const compiler = createRequire(
+const compiler: unknown = createRequire(
   resolve(process.cwd(), 'tests/quality/package.json'),
 )('typescript')
 
-const scan = (text, path = 'src/example.ts') =>
-  scanImports(compiler, path, text)
+const scan: (text: string, path?: string) => unknown = (
+  text,
+  path = 'src/example.ts',
+) => scanImports(compiler, path, text)
 
 test('allows safe literal and local computed property access and reflection', () => {
   const source = `

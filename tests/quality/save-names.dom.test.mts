@@ -10,7 +10,10 @@ it('keeps a save name as the player wrote it', async () => {
   await import('../../web/i18n.mjs')
   await import('../../web/mobile.mjs')
 
-  const load = async (save, title) => {
+  const load: (
+    save: { name: string; scenario?: string },
+    title: string,
+  ) => Promise<HTMLElement[]> = async (save, title) => {
     sendState(
       {
         mode: 'load',
@@ -26,7 +29,7 @@ it('keeps a save name as the player wrote it', async () => {
     return screen.getAllByText(title, { ignore: 'option' })
   }
 
-  const saves = [
+  const saves: [{ name: string; scenario?: string }, string][] = [
     [{ name: 'Castle' }, 'Castle'],
     [{ name: 'Castle', scenario: 'Dragon Pass' }, 'Dragon Pass · Castle'],
   ]
