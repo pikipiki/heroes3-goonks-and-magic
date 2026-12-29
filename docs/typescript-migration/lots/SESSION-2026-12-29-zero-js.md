@@ -1999,3 +1999,10 @@ Les quatre sources TypeScript et leurs empreintes sont identiques
 sur les deux branches réunies. La préparation conserve 99 ports
 et 1037 fichiers JavaScript actifs. Le premier groupe d’outils P08
 démarre après le règlement du dernier reçu `52609683451`.
+
+Le relecteur étend le contrôle des valeurs non sûres à toutes les
+offres TypeScript. Les deux offres P08 du groupe `52611434506`
+transmettaient du `any` depuis leurs parseurs ou chargeurs. La
+préparation reprend la révision vérifiée `5e4372aa5`, avec
+99 ports et 1037 fichiers JavaScript actifs. Les preuves de
+rejeu sont conservées et les deux offres restent différées.

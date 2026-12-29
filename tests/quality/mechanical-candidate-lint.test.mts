@@ -70,6 +70,32 @@ test('rejects unsafe library types in a virtual candidate that compiles', async 
   )
 })
 
+test('rejects unsafe parser results returned by a virtual TypeScript tool', async () => {
+  const source = 'scripts/mechanical-lint-probe.mjs'
+  const target = 'scripts/mechanical-lint-probe.mts'
+  const filename = resolve(ROOT, target)
+  const unsafe = [
+    'export function readLabel(text: string): { label: string } {',
+    '  return JSON.parse(text)',
+    '}',
+  ].join('\n')
+  const project = virtualProject(new Map([[filename, unsafe]]), OPTIONS)
+
+  const problems = await lintMechanicalCandidate(
+    mechanicalLint(ROOT, project),
+    source,
+    target,
+    unsafe,
+  )
+
+  expect(
+    project.getSemanticDiagnostics(project.getSourceFile(filename)),
+  ).toEqual([])
+  expect(problems).toContainEqual(
+    expect.stringContaining('@typescript-eslint/no-unsafe-return'),
+  )
+})
+
 test('locates repository rule failures without changing historical allowances', async () => {
   const candidate = 'export const OPTIONS = {\n  choose: () => true,\n}\n'
   const filename = resolve(ROOT, TARGET)

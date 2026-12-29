@@ -36,7 +36,7 @@ export function mechanicalLint(root: string, project: Program): MechanicalLint {
     overrideConfigFile: join(root, QUALITY, 'eslint.config.mjs'),
     overrideConfig: [
       {
-        files: ['tests/*.test.mts'],
+        files: ['**/*.{cts,mts,ts,tsx}'],
         plugins: { '@typescript-eslint': typescriptPlugin },
         rules: {
           '@typescript-eslint/no-unsafe-argument': 'error',
