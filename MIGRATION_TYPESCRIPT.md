@@ -1673,3 +1673,8 @@ Le test d’aptitude du commandant a été porté après ses deux
 corrections Flash. Le calcul déclare les seuls champs qu’il lit,
 avec le même AST exécutable. Son cas Node passe à l’identique.
 Le deuxième lot atteint 52 ports et 1084 fichiers actifs.
+
+Les témoins visuels disposent des types PNGJS épinglés et de
+déclarations pour la comparaison de pixels. Les 18 cas témoins
+passent. Les algorithmes et leurs seuils restent définis dans les
+modules existants. Utiliser ces contrats pour les offres de tests.

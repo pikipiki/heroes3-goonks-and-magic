@@ -1472,3 +1472,12 @@ figurent dans `reliquat-commander/rapports-node` sous le dossier de
 preuves Flash. Le lot compte 52 ports préparés et 1084 fichiers
 actifs. Intégrer ensuite les ports vérifiés de l’essai par extraits
 lorsque son rejeu complet se termine.
+
+Les contrats des comparateurs de pixels distinguent le tampon PNG
+et la grille décodée. Le paquet de qualité épingle `@types/pngjs`
+6.0.5. Le verrou s’installe en mode figé. Les 18 cas des cinq
+suites de comparaison, de tolérance, de rapport et de doublons
+passent. Le strict du projet de qualité passe. La passe gratuite
+a examiné les cinq tests avec ces contrats, avec des diagnostics
+résiduels dans chacun. Préparer leurs offres avec ces types lors
+de leur sélection. Le deuxième lot reste à 52 ports.
