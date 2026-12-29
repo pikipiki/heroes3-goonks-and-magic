@@ -26,7 +26,7 @@ Le [point d’entrée](../../MIGRATION_TYPESCRIPT.md) choisit le lot. Le [protoc
 | Revue indépendante de contrats natifs, OPFS, reprise et état React | Claude Code avec Opus 5.6 `high` | `medium` suffit pour un diff local. `xhigh` seulement sur un cas réduit encore inexpliqué |
 | Après G0 à G5, fonctions pures déjà caractérisées | DeepSeek Flash ou Sol Medium, un seul des deux | Changer d’outil si les corrections coûtent plus que la première passe |
 
-Commencer avec les abonnements disponibles. Une tâche déjà terminée dans un quota inclus ne justifie pas un second appel payant. Réserver un budget API d’essai, par exemple 5 USD sur trois lots, uniquement après décision du propriétaire. C’est une recommandation de suivi, sans plafond technique installé.
+Commencer avec les abonnements disponibles. Une tâche déjà terminée dans un quota inclus ne justifie pas un second appel payant. Pour le pilote P08/P09 autorisé le 29 décembre, le registre compte les usages sans plafond de dépenses ni nombre global d’envois. Il limite les envois simultanés à huit et les corrections à deux par fichier. Les appels s’arrêtent sur indisponibilité du fournisseur et le chantier se poursuit directement.
 
 ## Brancher OpenCode si le propriétaire choisit l’API
 

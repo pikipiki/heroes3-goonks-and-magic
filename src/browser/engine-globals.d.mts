@@ -60,6 +60,7 @@ declare global {
   }
   interface WindowEventMap {
     readonly 'goonk-state': CustomEvent<NativeWindow | null>
+    readonly 'goonk-notice': CustomEvent<unknown>
     readonly 'goonk-autosave-status': CustomEvent<AutosaveStatus>
   }
   var Module:

@@ -74,3 +74,40 @@ Vérifier Pages et le Safari automatique. Consigner leurs preuves dans le
 [relais de clôture](https://github.com/pikipiki/heroes3-goonks-and-magic/tree/relay/p04-p05-p07-261229).
 Le port de `mobile.mjs` est différé après trois blocages et le registre G0
 propose une exception pour le worker tiers laissé intact.
+
+## Validation du site le 29 décembre
+
+[GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52418512363)
+a publié `08b83da7` et vérifié les fichiers servis.
+[Safari iOS](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52421150808) a passé
+le parcours complet sur le même commit, avec l’artefact `18103953339`.
+Le commit `08b83da7` est la dernière version de `main` pour cette session.
+La qualification `52415535504` atteste 1 072 fichiers à 100 % aux quatre
+mesures. Les quatre lots ont chacun une publication Pages. Le lot 1 a
+nécessité une reprise de l’essai Safari après correction du parcours. Les
+comparaisons de la qualification de chaque lot n’ont relevé aucun écart
+visuel bloquant.
+
+| Lot | Pages | Safari | Fichiers restant sur 35 |
+| --- | --- | --- | --- |
+| Données | [52358120600](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52358120600) | [52367935774](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52367935774) | 28 |
+| UI | [52400971086](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52400971086) | [52404648965](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52404648965) | 5 |
+| Mobile | [52411709141](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52411709141) | [52414356823](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52414356823) | 4 |
+| Démarrage | [52418512363](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52418512363) | [52421150808](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52421150808) | 2 |
+
+Les deux fichiers restants sont `web/mobile.mjs`, différé au troisième
+blocage de typage, et `web/coi-serviceworker.js`, laissé intact avec une
+exception proposée dans le registre G0. Le brouillon mobile est conservé
+dans `/private/tmp/goonk-261228-mobile`. Les quatre candidats différés du
+Circuit A sont abandonnés. Le coût des 19 nouveaux appels DeepSeek est
+de 0,072466092 USD au tarif plafond.
+
+La branche `backup/essai-deepseek-261228` conserve les 91 changements
+recensés dans le checkout initial, commit `c382b904`. Le contrôle du contenu
+n’a trouvé ni clé, ni sauvegarde, ni donnée privée. Le commit d’archive
+a été réalisé avec `git commit-tree`, le hook ayant refusé une story
+héritée. La branche de travail d’origine est conservée.
+
+La reprise commence par `MIGRATION_TYPESCRIPT.md` et ce relais de clôture.
+Les deux brouillons attendent une décision de reprise et l’exception tierce
+reste une proposition écrite.

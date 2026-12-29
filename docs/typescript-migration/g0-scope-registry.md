@@ -106,13 +106,13 @@ Le parcours `work/browser-tests/town-army-transfer-packaged-e2e.mjs` appartient 
 | `work/vcmi-wasm/lib/html5/dialogs.js` | `active_source` (pont moteur) | Caractérisé V8 CDP en P01 ; conservé en JS/contrat P03–P07 |
 | `work/vcmi-wasm/lib/html5/opfs-worker.js` | `active_source` (worker OPFS) | Caractérisé V8 CDP et Vitest en P01 ; URL worker à préserver |
 | `work/vcmi-wasm/lib/html5/libopfs.js` | `active_source` (adaptateur Emscripten modifié) | Caractérisé V8 CDP en P01 ; frontière Emscripten locale depuis `8e6c2a97` |
+| `web/coi-serviceworker.js` | `active_source` (worker Pages maintenu par le projet) | P07. Cache hors ligne, installation et mises à jour, isolation COOP/COEP et notifications de jeu. Modifié dans `488c9e18` le 28 décembre. Le lot TypeScript doit conserver une seule sortie à la même URL, le manifeste injecté et les textes. Les parcours `offline-release-e2e` et `offline-install-retry-e2e` contrôlent déjà le cycle hors ligne. |
 | `web/hosting-index.html`, `web/storage.html`, `work/vcmi-wasm/lib/html5/index.html` | Points d’entrée HTML actifs | Chemins ESM, CSP et COOP/COEP préservés par `scripts/build-site.mjs` |
 
 ### Code tiers et exclusions motivées
 
 | Chemin | Motif d’exclusion |
 | --- | --- |
-| `web/coi-serviceworker.js` | Exception P07 proposée pour le worker `coi-serviceworker` de la distribution. Garder la source JavaScript et l’URL `coi-serviceworker.js` pour l’isolation COOP/COEP et l’installation hors ligne sur GitHub Pages. |
 | `work/vcmi-wasm/lib/html5/mini-lz4.js` | Copie vendored MiniLZ4 sous licence MIT sans modification locale |
 | `work/vcmi-wasm/launcher/translation/*.ts` (54 fichiers) | Catalogues XML Qt Linguist, non TypeScript ; exclus de tout `tsconfig` |
 | `tests/fixtures/era-gameplay/henchmen-math/wasm-model.js` | Fixture de test mathématique ERA (hors code applicatif) |
@@ -120,7 +120,7 @@ Le parcours `work/browser-tests/town-army-transfer-packaged-e2e.mjs` appartient 
 Le paquet continue d’injecter le manifeste de publication dans la copie
 servie du worker. La source enregistrée conserve l’empreinte
 `5ab84a95248c8726ac0bf23aa675536a41e59b647e81d9e835d234fb61d25dec`.
-La ligne `third_party` de l’inventaire porte déjà cette exception.
+L’inventaire courant rattache le worker au code actif de la distribution. Le nouveau lot ajoutera les preuves de mise à jour depuis la version en ligne et de notifications.
 
 ### Fichiers `.mjs` ajoutés par P01 depuis `af811174`
 

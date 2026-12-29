@@ -18,7 +18,10 @@ import {
   turnCountdown,
 } from './scene-texts.mjs'
 import { bindMobileViewportLifecycle } from './mobile-viewport-lifecycle.mjs'
-import { watchState } from './engine/engine-state.mjs'
+import {
+  watchMobileEngine,
+  watchMobileNotice,
+} from './mobile-engine-events.mjs'
 import {
   createConstructionWait,
   createHeroMoveWait,
@@ -27,7 +30,6 @@ import {
   troopCount,
 } from './screen-orders.mjs'
 import { orderCodes } from './engine/order-codes.mjs'
-import { checkBattleState } from './engine/state-check.mjs'
 import { escapeUI as escape } from './ui/primitives.mjs'
 import { createRootSize } from './root-size.mjs'
 import { createSceneControls } from './scene-controls.mjs'
@@ -60,7 +62,10 @@ import { mapTwoClicks } from './map-click-preferences.mjs'
 import { createCaveBuilder } from './cave-builder.mjs'
 import { defaultBattleView, battleOneClick } from './battle-preferences.mjs'
 import { chooseBattlePoint } from './battle-point-choice.mjs'
-import { connectSceneGestures } from './scene-gestures.mjs'
+import {
+  connectMobileSceneInput,
+  projectMobileTouch,
+} from './mobile-scene-input.mjs'
 import {
   createDetailCamera,
   followTarget,
@@ -146,6 +151,7 @@ import { createCanvasSizer } from './mobile-render.mjs'
 import { createNativeFort } from './town-recruitment.mjs'
 import { protectBattleControls } from './battle-controls.mjs'
 import { createBattleDirector } from './battle-director.mjs'
+import { createMobileBattleViewControl } from './mobile-battle-view.mjs'
 import { battleGuidance } from './battle-guidance.mjs'
 import { createBattleDualView } from './battle-dual-view.mjs'
 import { createCreaturePresentation } from './creature-presentation.mjs'
@@ -167,7 +173,7 @@ import {
   battleFocus,
 } from './battle-scene.mjs'
 import { installAutosave } from './autosave.mjs'
-import { fitRegion, fitTown, scenePoint, mapDrag } from './mobile-layout.mjs'
+import { fitRegion, fitTown, mapDrag } from './mobile-layout.mjs'
 import { isMobileLayout } from './mobile-render.mjs'
 isMobileLayout()
 // Decode the magic-book shortcut while the game starts, before the town opens.
@@ -228,6 +234,10 @@ function mount() {
     amountBox = root.querySelector('.mobile-recruit-amount'),
     toast = root.querySelector('.toast-mobile'),
     battleTeamActions = root.querySelector('.battle-team-actions')
+  const battleViewControl = createMobileBattleViewControl(
+    battleTeamActions,
+    toggleBattleView,
+  )
   const centerButton = root.querySelector('.map-center'),
     castleButton = root.querySelector('.map-castle'),
     screenTitle = root.querySelector('.mobile-title'),
@@ -428,9 +438,7 @@ function mount() {
     toast.textContent = text
     noticeEnd = Date.now() + duration
   }
-  window.addEventListener('goonk-notice', (event) => {
-    notify(event.detail, Infinity)
-  })
+  watchMobileNotice((text) => notify(text, Infinity))
   const director = createBattleDirector(),
     cameraMotion = matchMedia('(prefers-reduced-motion: reduce)')
   let battleSession = false
@@ -922,12 +930,12 @@ function mount() {
       portraitTown.prepare(next, townPortraitEnabled) &&
       creaturePreviewsReady(next, creaturePreviews().rects),
   })
-  watchState((next) => {
-    if (next.mode === 'battle') checkBattleState(next)
-    if (next.mode === 'town') townBuildings.warm(next)
-    else if (next.mode !== 'fort')
-      townBuildings.cancel(['menu', 'lobby', 'load'].includes(next.mode))
-    heroTransition.receive(next, state.mode)
+  watchMobileEngine({
+    currentMode: () => state.mode,
+    warmTown: (next) => townBuildings.warm(next),
+    cancelTown: (leaveGame) => townBuildings.cancel(leaveGame),
+    receiveState: (next, previousMode) =>
+      heroTransition.receive(next, previousMode),
   })
   const enable = () => enableDisplay(1)
   const ready = setInterval(() => {
@@ -985,7 +993,6 @@ function mount() {
     overviewMount.hide()
     return true
   }
-  let battleViewButton
   function syncBattleView() {
     syncVertical()
     dualBattle.sync()
@@ -994,43 +1001,17 @@ function mount() {
     if (root.dataset.battleCamera !== cameraView)
       root.dataset.battleCamera = cameraView
     if (state.mode !== 'battle') {
-      battleViewButton?.remove()
-      battleViewButton = undefined
+      battleViewControl.sync()
       return
     }
-    if (!battleViewButton) {
-      const control = createUIElement('button')
-      control.className = 'battle-view'
-      control.dataset.ui = 'battle-view'
-      control.setAttribute('aria-label', 'Changer la vue du combat')
-      bindPress(control, () => {
-        if (control === battleViewButton) toggleBattleView()
-      })
-      battleViewButton = control
-      battleTeamActions.before(control)
-    }
-    const french = getLanguage() === 'fr',
-      portrait = rootSize.width < rootSize.height
-    const text = portrait
-      ? verticalActive()
-        ? french
-          ? 'Vue classique'
-          : 'Classic view'
-        : french
-          ? 'Vue verticale'
-          : 'Vertical view'
-      : nativeBattleClose(scene.clientWidth, scene.clientHeight, battleView)
-        ? french
-          ? 'Vue entière'
-          : 'Full view'
-        : french
-          ? 'Rapprocher'
-          : 'Zoom in'
-    if (battleViewButton.textContent !== text)
-      battleViewButton.textContent = text
-    const pressed = String(portrait ? verticalActive() : battleView === 'whole')
-    if (battleViewButton.getAttribute('aria-pressed') !== pressed)
-      battleViewButton.setAttribute('aria-pressed', pressed)
+    battleViewControl.sync({
+      portrait: rootSize.width < rootSize.height,
+      vertical: verticalActive(),
+      view: battleView,
+      width: scene.clientWidth,
+      height: scene.clientHeight,
+      language: getLanguage(),
+    })
   }
   function toggleBattleView() {
     const chosen = selectedPoint
@@ -1461,10 +1442,11 @@ function mount() {
     if (!confirm) pointer(point, 4)
   }
   function tapScene(local, held) {
-    const point =
-      verticalActive() && verticalGeometry
-        ? verticalGeometry.pick(local) || verticalGeometry.unproject(local)
-        : scenePoint(local.x, local.y, layout)
+    const point = projectMobileTouch(
+      local,
+      layout,
+      verticalActive() ? verticalGeometry : null,
+    )
     if (!point) return
     if (held) {
       if (state.mode === 'map') selectedPoint = null
@@ -1483,20 +1465,17 @@ function mount() {
     if (state.mode === 'town') newBuilding.pressScene(point)
     pointer(point, 1)
   }
-  const gestures = connectSceneGestures({
+  const gestures = connectMobileSceneInput({
     scene,
     getPaintedGeometry: () => paintedGeometry,
     isPainted: () => !!layout,
-    acceptsTouch: () => {
-      if (verticalActive()) paintPortraitBattle()
-      return !(
-        state.mode === 'battle' &&
-        dualBattle.active &&
-        state.battleCamera?.active
-      )
-    },
-    canPinch: () => state.mode !== 'battle',
-    canDrag: () => !verticalActive(),
+    verticalActive,
+    paintPortrait: paintPortraitBattle,
+    inBattle: () => state.mode === 'battle',
+    blocksBattleTouch: () =>
+      state.mode === 'battle' &&
+      dualBattle.active &&
+      state.battleCamera?.active,
     onPinch: (distance, previous) => {
       zoom = limitZoom((zoom * distance) / previous)
     },

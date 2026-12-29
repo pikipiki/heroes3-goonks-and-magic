@@ -3643,6 +3643,9 @@
       "name": "Changer de vue pendant le combat",
       "area": "Combat",
       "code": [
+        "web/mobile-battle-view.mjs",
+        "web/mobile-engine-events.mjs",
+        "web/mobile-scene-input.mjs",
         "web/battle-dual-view.mjs",
         "web/battle-dual-geometry.mjs",
         "web/battle-dual-input.mjs",

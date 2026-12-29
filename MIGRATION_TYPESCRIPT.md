@@ -4,6 +4,51 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## Suite du plan vers zéro JavaScript applicatif manuel
+
+Décision du 29 décembre. `web/mobile.mjs` et `web/coi-serviceworker.js`
+restent dans le périmètre du port. Le worker est une source maintenue par
+Heroes Goonk. L’exception proposée au lot précédent est refusée.
+
+1. **Mobile, critique.** Reprendre les deux fichiers du brouillon à 137 erreurs
+   conservés dans `/private/tmp/goonk-261228-mobile`. Fixer les types des
+   événements moteur et de la projection de combat. Extraire ensuite les
+   gestes, la projection, les options de combat, les événements puis le
+   montage, un morceau à la fois. Après trois essais bloqués sur un morceau,
+   consigner son diagnostic et passer au suivant. Garder `mount()` en service
+   pendant les extractions et retirer le fichier manuel en fin de port.
+2. **Worker Pages, critique.** Émettre depuis TypeScript strict un seul
+   `coi-serviceworker.js` à son URL actuelle. Séparer cache, isolation et
+   notifications dans les sources. Conserver le manifeste injecté et les
+   textes. Vérifier la première installation, la mise à jour depuis la
+   version en ligne, le mode hors ligne et les notifications. Publier ce
+   lot seul.
+3. **P07.** Faire l’inventaire précis du stockage, des workers et du
+   multijoueur et rattacher chaque élément à sa source et à ses preuves.
+   Fermer P07 après preuve si le périmètre est terminé.
+4. **P08 et P09.** Essayer 20 anciens tests ou scripts avec DeepSeek. Ajouter
+   seulement les types en gardant le style, sans `any` ni assertion de type.
+   Prouver automatiquement la parité du code après effacement des types et
+   l’égalité du nombre de tests. Passer aux lots de 50 si au moins 15 des 20
+   passent. Sinon, améliorer la demande et refaire l’essai. Le registre
+   compte les envois et les usages, avec huit envois à la fois. Après deux
+   corrections, mettre le fichier de côté si la preuve échoue encore. Le
+   propriétaire autorise les dépenses et les envois sans plafond global ni
+   étape d’accord budgétaire. Si le solde est vide ou le service indisponible,
+   poursuivre directement le travail.
+5. **Suite.** Faire le relais Node B01 à B06, puis le travail sur les
+   commentaires et P10. Toute mise en ligne du serveur du relais requiert
+   l’accord du propriétaire.
+
+Trier les PR ouvertes et fermer celles dont le remplacement est vérifié,
+avec un lien vers ce remplacement. Conserver toutes les branches. Travailler
+sans sous-agent, avec un contrôle complet, une publication Pages et un essai
+Safari par lot. Actualiser le relais après chaque lot et enchaîner.
+
+Le [point de reprise du 29 décembre](docs/typescript-migration/lots/SESSION-2026-12-29-zero-js.md)
+consigne les premiers modules mobiles typés, le reclassement du worker et
+l’inventaire restant de P07. Deux sources manuelles du lot initial restent.
+
 ## Conversion des 35 fichiers restants de P04, P05 et P07
 
 Convertir les fichiers entiers en TypeScript strict et retirer les anciennes
@@ -18,11 +63,9 @@ les quatre candidats différés du Circuit A : `skill-tree-known-ids`,
 | 1 | Les sept fichiers de données de `web/` : médias et films, profils de combat, portraits, icônes et bâtiments. Pour une sortie de script, corriger la génération et placer la sortie sous `generated/`. |
 | 2 | Les 18 modules de `src/ui` et les cinq de `web/ui`. DeepSeek écrit fichier par fichier, avec types et usages. Codex garde `src/ui/game/services.jsx` et `src/ui/runtime.mjs`. Supprimer `src/ui` une fois tous les usages déplacés. |
 | 3 | `web/mobile-viewport.mjs`, puis `web/mobile.mjs`, découpé par responsabilité en plusieurs petites PR. |
-| 4 | `web/engine-startup.mjs` et `web/temporary-startup.mjs`. Proposer de conserver `web/coi-serviceworker.js`, code tiers, via une exception documentée. Compter cette exception séparément dans le bilan. |
+| 4 | `web/engine-startup.mjs` et `web/temporary-startup.mjs`. La décision sur `web/coi-serviceworker.js` est consignée dans le plan de reprise ci-dessus. |
 
-Travailler sans sous-agent et limiter les jetons. Limite de 5 USD pour les
-nouveaux appels DeepSeek. Après trois blocages sur un fichier, le mettre de
-côté, consigner le diagnostic et continuer. Enchaîner les lots sans attendre.
+Travailler sans sous-agent et limiter les jetons. Le budget et les reprises suivent le plan de reprise ci-dessus. Enchaîner les lots sans attendre.
 
 Relire chaque diff. Préparer de petites PR lisibles et regrouper leurs commits
 pour un seul contrôle complet, une seule publication GitHub Pages et un seul
@@ -97,11 +140,13 @@ de jeu. Le compilateur vérifie la sortie et le linter exige son chemin
 sous `generated/`. Les tableaux émis sont identiques à l’original. Il reste
 **2 fichiers sur 35** dans ce commit de publication. `web/mobile.mjs` est
 différé après trois blocages. Le [registre G0](docs/typescript-migration/g0-scope-registry.md)
-propose de conserver `web/coi-serviceworker.js` comme code tiers intact.
+classe `web/coi-serviceworker.js` comme source active à migrer.
 La [qualification exacte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52415535504)
 est verte sur `8c229cb9`, avec 1072 fichiers à 100 % aux quatre mesures.
-Pages et Safari doivent confirmer ce commit. Le [relais de clôture](https://github.com/pikipiki/heroes3-goonks-and-magic/tree/relay/p04-p05-p07-261229)
-sera actualisé après les deux validations sans nouvelle publication. Le test
+[GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52418512363)
+a publié et vérifié `08b83da7`. Le [parcours Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52421150808)
+a passé sur le même commit. Le relais de clôture consigne les preuves des
+quatre lots sur cette branche, sans nouvelle publication. Le test
 qui régénère tous les modules à cache froid conserve ses assertions et
 reçoit un délai maximal propre au test après un dépassement en CI.
 
@@ -541,7 +586,7 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 | Règles d’accessibilité | Alternative d’image dans la [PR 84](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/84), prévention du clic seul dans la [PR 85](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/85), nom des boutons à icône dans la [PR 86](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/86). Leur qualification complète est lancée depuis la pile des 46 stories. |
 | Corrections accessibilité | La [PR 92](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/92) adapte les tests, la [PR 93](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/93) rend les dialogues inertes à la fermeture et la [PR 94](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/94) corrige les guildes. Storybook, axe et les comparaisons Storybook passent sur [51822281675](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51822281675). La copie des nouvelles règles dans la fixture ESLint est corrigée et la couverture complète reste à relancer. |
 | Autres lots préparés | Les 46 stories, les trois règles et les corrections axe sont [en qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/51822281675). Le guidage du combat est dans la [PR 74](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/74), les directions MUI dans la [PR 90](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/90), les dépendances et la normalisation des codes en ligne dans les PR [89](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/89) et [91](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/91). |
-| Dernier relais | [Lot 4 démarrage](docs/typescript-migration/lots/SESSION-2026-12-28-startup.md) |
+| Dernier relais | [Reprise vers zéro JavaScript applicatif manuel](docs/typescript-migration/lots/SESSION-2026-12-29-zero-js.md) |
 | Porte avant migration | G0 à G5 ont une [preuve commune](docs/typescript-migration/lots/PORTES-validation-commune-2026-12-23.md) sur `aabf4236`. Une régression rouvre la porte concernée. |
 | Preuve de couverture | [Qualification P05](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189706429). 992 entrées à 100 % aux quatre mesures. 101 tâches réussies et deux mesures reprises du précontrôle. |
 | Inventaire | [Base historique](docs/typescript-migration/inventory-baseline.csv) à `af811174`, 1 500 entrées. Au bilan, 2 060 MJS/JSX suivis, dont 560 ajoutés. Qualifier les tests, outils, prototypes et générés avant de chiffrer le portage |
@@ -629,10 +674,10 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
 | P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | G0 à G5 validées sur `aabf4236`. À maintenir |
 | P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01, G0 à G5 validées | Terminée, en ligne |
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | Porte unique vers le moteur en ligne. Schémas Zod ajoutés écran par écran |
-| P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | Terminée pour l’essentiel. Restent `mobile`, `mobile-viewport` et `troop-deployment` |
-| P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | En cours avec P06. `src/ui` reste à supprimer |
+| P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | Viewport et déploiement des troupes typés. Reste le port complet de `web/mobile.mjs`, différé après trois blocages. |
+| P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | Bibliothèque et adaptateurs en TypeScript. `src/ui` supprimé. Pages et Safari ont validé le lot. |
 | P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | Terminé. La référence compte zéro écriture applicative de HTML en texte. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) et [Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) valident `a24e59a99`. |
-| P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | À faire |
+| P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | Chargeur et catalogue de démarrage publiés et vérifiés. Exception tierce proposée. Rapprocher l’inventaire restant du stockage, des workers et du multijoueur. |
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | Commencée : 17 modules dans `src/scripts` |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | À faire |
 | B00 à B06 | Caractériser puis refactorer le backend Node en DDD et le typer | G0 à G5 avant refactoring | B00 qualifié sur la base indiquée. B01 à B06 à faire après validation des portes |

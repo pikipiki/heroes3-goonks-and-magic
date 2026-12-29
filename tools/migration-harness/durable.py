@@ -25,10 +25,10 @@ class DurableLedger:
     """One controller owns a local journal; workers share this instance only.
 
     Never remove/recreate the journal to recover an unknown charge. A new
-    independent runner must be assigned a disjoint, externally accounted cap.
+    independent runner must use a separate manifest and journal.
     """
-    def __init__(self, path: Path, lots: tuple[Lot, ...], batch_cap: int,
-                 lot_cap: int, max_parallel: int = 4, *, create: bool = False):
+    def __init__(self, path: Path, lots: tuple[Lot, ...], batch_cap: int | None = None,
+                 lot_cap: int | None = None, max_parallel: int = 8, *, create: bool = False):
         self._ledger = Ledger(lots, batch_cap, lot_cap, max_parallel)
         self.manifest_digest = fingerprint([asdict(lot) for lot in lots])
         self._mutex = Lock()

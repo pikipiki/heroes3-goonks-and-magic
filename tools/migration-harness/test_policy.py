@@ -75,6 +75,17 @@ class PolicyTests(unittest.TestCase):
 
 
 class BudgetTests(unittest.TestCase):
+    def test_default_tracks_eight_concurrent_sends_without_a_spend_cap(self):
+        lots = tuple(replace(A, id=str(index), writes=(f"utils/{index}.ts",))
+                     for index in range(9))
+        ledger = Ledger(lots)
+        pending = [ledger.reserve(str(index), LIMITS, RATES) for index in range(8)]
+        with self.assertRaisesRegex(Rejected, "concurrency limit"):
+            ledger.reserve("8", LIMITS, RATES)
+        ledger.settle(pending[0].id, Outcome.PASS, USAGE)
+        ledger.reserve("8", LIMITS, RATES)
+        self.assertEqual(ledger.snapshot()["spent_nano_usd"]["0"], 320)
+
     def test_reserve_and_settle(self):
         ledger = Ledger((A, B), 5000, 4000)
         a = ledger.reserve("A", LIMITS, RATES)

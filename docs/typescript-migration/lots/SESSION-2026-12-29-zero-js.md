@@ -1,0 +1,64 @@
+# Reprise de la migration le 29 décembre 2026
+
+Base `08b83da7`, vérifiée par Pages `52418512363` et Safari `52421150808`.
+Relais précédent `86d468bd`. La décision courante réintègre au périmètre le
+worker Pages maintenu par le projet et reprend le port mobile par morceaux.
+Le brouillon à 137 erreurs est préservé dans `/private/tmp/goonk-261228-mobile`.
+La décision la plus récente lève les plafonds de dépenses et d’envois.
+Le registre compte les envois, huit à la fois, et deux corrections par fichier.
+Un pilote sous 15 réussites sur 20 est rejoué après amélioration de la demande.
+Si DeepSeek ne répond plus ou si le solde est vide, poursuivre directement.
+Aucun appel de cette session. La publication du serveur du relais requiert un accord distinct.
+
+Prochaine action, extraire le rendu de combat en portrait puis le traitement
+des changements d’état et le montage. Le worker sera ensuite publié seul.
+
+## Tri des pull requests
+
+Sur 38 PR, 16 ont été fermées avec le remplacement indiqué dans chacune.
+Les PR 238 à 240 et 242 à 249 sont intégrées dans `f8051f46`, `dad502f5` ou
+`08b83da7`. Les PR 109 et 119 sont remplacées par `42dd311c`, la 113 par
+`08b83da7`, et les PR 118 et 131 par `9d4d85fb`. Les branches sont conservées.
+
+Les 22 PR restantes ont un travail distinct ou une équivalence non établie.
+Conserver 221, 222, 223 et 225 pour les changements d’interface, 226 et 228
+pour la conversion des tests, 123 à 126 et 130 pour les scripts. Les PR 108,
+120, 129 et 132 ont des preuves ou variantes de rendu, stockage et multijoueur
+distinctes. Les PR 87, 88, 95, 96, 98 et 114 touchent au moteur ou aux preuves
+de calcul du combat. La PR 152 garde les réponses DeepSeek à revoir.
+
+## Premier découpage mobile
+
+Le module `mobile-engine-events` reprend le témoin natif existant et traite
+les changements d’état au format de la fenêtre moteur. Le module
+`mobile-scene-input` fixe le contrat de projection et extrait le branchement
+des gestes. `mobile-battle-view` reprend la commande de changement de vue,
+ses libellés, son état pressé et son cycle de montage. Six suites ciblées
+passent, avec 36 tests et 100 % aux quatre mesures pour les trois sorties.
+Les 60 tests du registre DeepSeek passent. Le lot complet doit encore rejouer
+les témoins historiques de `web/mobile.mjs` sur le code exact.
+
+Deux sources manuelles du lot initial restent sur 35 tant que les entrées
+`web/mobile.mjs` et `web/coi-serviceworker.js` sont présentes. Aucun lot
+n’est publié à ce point de reprise.
+
+## Inventaire P07 au point de reprise
+
+- Stockage et installation côté navigateur. `game-storage`, `storage-page`,
+  `storage-cleanup`, `autosave`, `recovery-saves` et `saved-games` ont déjà
+  des sources TypeScript sous `src/browser`. Les étapes hors ligne s’appuient
+  sur `install`, `offline-release` et les parcours `offline-play` de la CI.
+- Ponts de stockage côté moteur. `work/vcmi-wasm/lib/html5/opfs-worker.js`,
+  `libopfs.js` et `dialogs.js` sont des sources actives. Les preuves existantes
+  sont respectivement `opfs-bridge-e2e`, `libopfs-bridge-e2e` et
+  `storage-progress-e2e` dans `storage_bridges`. Leur émission doit conserver
+  les contrats OPFS et Emscripten. Le MiniLZ4 voisin est la copie vendored MIT.
+- Multijoueur côté navigateur. Les entrées `online-lobby`, `online-login`,
+  `hosted-connection`, `hosted-lobby`, `hosted-requests` et
+  `hosted-turn-notifications` sont typées. Vérifier leurs parcours de création,
+  reprise, invitations et notifications. Le worker Pages reste une frontière
+  de notification à typer et à rejouer. Le serveur relève de B01 à B06.
+
+P07 reste ouverte. Parmi les fichiers suivis sous `web/`, il reste deux sources
+JavaScript manuelles. Les ponts actifs d’Emscripten sont comptés séparément
+et restent eux aussi dans le périmètre du jeu.

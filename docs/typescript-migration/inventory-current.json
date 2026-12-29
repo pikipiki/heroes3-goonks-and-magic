@@ -2489,6 +2489,16 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/mobile-battle-view.mjs": {
+    "evidence": "src/browser/mobile-battle-view.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/mobile-engine-events.mjs": {
+    "evidence": "src/browser/mobile-engine-events.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/mobile-fullscreen.mjs": {
     "evidence": "src/browser/mobile-fullscreen.mts",
     "owner": "frontend",
@@ -2521,6 +2531,11 @@
   },
   "generated/web/mobile-render.mjs": {
     "evidence": "src/browser/mobile-render.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/mobile-scene-input.mjs": {
+    "evidence": "src/browser/mobile-scene-input.mts",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -5357,6 +5372,18 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/mobile-battle-view.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-battle-view-mount.dom.test.mjs et tests/quality/mobile-battle-rotation.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-engine-events.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-battle-and-gestures.dom.test.mjs et tests/quality/mobile-scene-input.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/mobile-fullscreen.mts": {
     "control": "emitted",
     "evidence": "tests/quality/fullscreen-gesture.dom.test.mjs",
@@ -5396,6 +5423,12 @@
   "src/browser/mobile-render.mts": {
     "control": "emitted",
     "evidence": "tests/quality/mobile-and-battle-controls.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-scene-input.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-battle-and-gestures.dom.test.mjs et tests/quality/mobile-scene-input.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -13181,6 +13214,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/mobile-scene-input.dom.test.mts": {
+    "evidence": "Vitest DOM : projection, routage des gestes et événements moteur.",
+    "owner": "frontend",
+    "role": "active_test"
+  },
   "tests/quality/mobile-sheet-close.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -15489,9 +15527,10 @@
     "role": "removed"
   },
   "web/coi-serviceworker.js": {
-    "evidence": "docs/typescript-migration/g0-scope-registry.md#code-tiers-et-exclusions-motivées",
+    "control": "native",
+    "evidence": "work/browser-tests/offline-release-e2e.mjs et work/browser-tests/offline-install-retry-e2e.mjs dans tests/quality/quality-journeys.sh.",
     "owner": "distribution",
-    "role": "third_party"
+    "role": "active_source"
   },
   "web/commander-tree.mjs": {
     "evidence": "Déplacé vers generated/web/commander-tree.mjs, URL publique inchangée.",

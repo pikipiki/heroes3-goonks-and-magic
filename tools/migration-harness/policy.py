@@ -216,11 +216,14 @@ class Ledger:
     Units: nanodollars. Reserve before calling, settle on verified provider usage.
     Unknown usage or quota halts the entire batch; never retry implicitly.
     """
-    def __init__(self, lots: tuple[Lot, ...], batch_cap: int, lot_cap: int,
-                 max_parallel: int = 4):
+    def __init__(self, lots: tuple[Lot, ...], batch_cap: int | None = None,
+                 lot_cap: int | None = None, max_parallel: int = 8):
         validate_lots(lots)
-        if (not positive(batch_cap) or not positive(lot_cap)
-                or lot_cap > batch_cap or not positive(max_parallel) or max_parallel > 4):
+        invalid_batch = batch_cap is not None and not positive(batch_cap)
+        invalid_lot = lot_cap is not None and not positive(lot_cap)
+        inconsistent_caps = batch_cap is not None and lot_cap is not None and lot_cap > batch_cap
+        if (invalid_batch or invalid_lot or inconsistent_caps
+                or not positive(max_parallel) or max_parallel > 8):
             raise Rejected("invalid budget or concurrency")
         self._lots = {lot.id: lot for lot in lots}
         self._batch_cap = batch_cap
@@ -255,9 +258,10 @@ class Ledger:
             if effort is None:
                 raise Rejected("lot terminal; manual review required for a new batch")
             amount = limits.input * rates.input_miss + limits.output * rates.output
-            if (self._spent[lot_id] + amount > self._lot_cap
-                    or sum(self._spent.values()) +
-                    sum(r.amount for r in self._pending.values()) + amount > self._batch_cap):
+            lot_total = self._spent[lot_id] + amount
+            batch_total = sum(self._spent.values()) + sum(r.amount for r in self._pending.values()) + amount
+            if ((self._lot_cap is not None and lot_total > self._lot_cap)
+                    or (self._batch_cap is not None and batch_total > self._batch_cap)):
                 raise Rejected("budget cap")
             self._seq += 1
             r = Reservation(self._seq, lot_id, effort, amount, limits, rates)

@@ -73,6 +73,7 @@ const gameEvents = new Set([
   'goonk-language',
   'goonk-map-preview',
   'goonk-mobile-mounted',
+  'goonk-notice',
   'goonk-open-hosted-match',
   'goonk-portraits',
   'goonk-state',
