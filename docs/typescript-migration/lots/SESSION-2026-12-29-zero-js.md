@@ -1195,3 +1195,18 @@ exact sans refaire les offres ni le port. Le
 est lancé avec son instantané `contrats-0.json`.
 La passe gratuite actualisée des trois vagues en attente n’a
 trouvé aucun nouveau port mécanique. `main` reste à `de105178`.
+
+Le commit `225c316d4` intègre le témoin ERA des coûts de créatures
+après le rejeu exact de ses deux cas. TypeScript, lint et le
+contrôle de l’inventaire ERA passent avec le saut préexistant
+des sources TUM externes. Le lot totalise 69 ports et laisse
+1067 fichiers actifs. Le lanceur privé `7f40a44` ajoute la syntaxe
+de boucle validée aux nouvelles vagues. Les 55 tests vérifient
+la conservation du texte scellé lors des reprises.
+
+Le premier port de la deuxième vague passe les deux cas du
+Dragonling de rouille grâce au fichier `344.cfg` de la révision
+TUM locale `120d8a6`. Le vérificateur de rejeu utilise un registre
+local des empreintes pour retrouver les témoins nécessaires.
+Les six suites sources ainsi couvertes passent leurs 19 cas
+sans saut. La publication sur `main` reste à `de105178`.

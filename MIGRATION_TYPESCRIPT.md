@@ -10,7 +10,7 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 1136 fichiers JavaScript actifs. Les preuves exactes sont
 [Pages 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
-Le deuxième lot est poussé sur `608fb1d65` avec 68 ports et 1068 fichiers
+Le deuxième lot est poussé sur `225c316d4` avec 69 ports et 1067 fichiers
 actifs. La branche de reprise est `migration/zero-js-tools-ready-261229`.
 Les neuf ports et 94 cas du troisième essai ouvrent les vagues au seuil
 de huit sur 20. Quatre sélections distinctes de 50 fichiers sont
@@ -21,11 +21,14 @@ a réconcilié ses huit entrées. Le
 a démarré dès le rapprochement. Cinq ports du quatrième essai
 et un port mécanique ont rejoint le lot, avec 33 cas à l’identique.
 La première vague est intégrée avec neuf ports et 32 cas à
-l’identique, dont le port mécanique des Dragonlings. Les 41
-autres fichiers restent différés avec leurs diagnostics. Les
+l’identique, dont le port mécanique des Dragonlings. Le témoin
+ERA des coûts de créatures a ensuite été validé après reprise
+des types. Les 40 autres fichiers restent différés. Les
 preuves G2, les parcours et les reçus ERA suivent les fichiers
 migrés. Le [premier groupe de la deuxième vague](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52564091711)
-est lancé avec les diagnostics et signatures actualisés.
+est lancé avec les diagnostics et signatures actualisés. Le
+témoin des Dragonlings de rouille y passe ses deux cas avec la
+configuration TUM locale vérifiée.
 Une sélection P08 de 50 outils est prête
 avec 54 suites de référence vertes. Ses envois et relectures sont
 en file après les quatre vagues P09. Le pré-commit accepte les
