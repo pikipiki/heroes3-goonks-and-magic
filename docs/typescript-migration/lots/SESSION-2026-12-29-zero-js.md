@@ -1455,3 +1455,16 @@ concordent avec le premier passage. La preuve se trouve dans
 SHA-256 `b8527a7fd7ef50b924b7b080cb127652bdbfaf73c9cf055c0921c25f2f02d711`.
 Les 59 cas Vitest de référence sont verts. Les témoins sont prêts pour
 le rejeu P08 à réception des offres. La troisième vague tourne.
+
+Sous Node 22.23.5, les deux expressions de garde recopiées de
+`build-ui` et `normalize-tum` se déclenchent sur les anciennes
+commandes simulées par alias. L’import reste inactif. Un lanceur
+TypeScript a aussi déclenché les deux gardes avec les anciennes
+entrées absentes, grâce au premier argument historique du script.
+La preuve locale `preparation-p08-outils/compatibilite-cli-dRRiZL/`
+contient le résultat `lanceur-node22.tsv`, SHA-256
+`b7a4c480a857b5944becdc4423bd68c6794fb2dcc60740b7958265c56d40f84f`.
+Le port strict reste ouvert pour l’accès au résultat esbuild et
+les entrées JSON de normalisation. Les vrais scripts et leurs
+commandes suivent leur configuration de départ. Le troisième
+groupe de corrections continue. Les deux premiers n’ont livré aucun port.
