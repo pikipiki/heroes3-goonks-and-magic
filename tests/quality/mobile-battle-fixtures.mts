@@ -1,4 +1,8 @@
-export function buildRichBattleState(overrides = {}) {
+import type { RichBattleState } from './mobile-battle-fixtures.types.mts'
+
+export function buildRichBattleState(
+  overrides: Readonly<Record<string, unknown>> = {},
+): RichBattleState {
   const ally = {
     stackId: 1,
     id: 1,
@@ -47,6 +51,7 @@ export function buildRichBattleState(overrides = {}) {
     canShootAt: false,
     canMeleeAt: false,
   }
+
   return {
     mode: 'battle',
     turn: true,

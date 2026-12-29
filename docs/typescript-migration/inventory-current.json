@@ -13219,10 +13219,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-battle-fixtures.mjs": {
-    "evidence": "tests/quality/mobile-battle-and-gestures.dom.test.mjs:4 (import); tests/quality/mobile-battle-autocombat-timeout.dom.test.mjs:3 (import); classification evidence, execution proof separate",
+  "tests/quality/mobile-battle-fixtures.mts": {
+    "evidence": "Fixture TypeScript stricte, même AST après effacement des types et mêmes 77 cas de combat mobile.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-battle-fixtures.mjs"
   },
   "tests/quality/mobile-battle-ground-spell.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",

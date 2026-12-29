@@ -11,7 +11,7 @@ import {
   changeStorageElsewhere,
   signalWindow,
 } from './browser-signal-fixtures.mjs'
-import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
+import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import { openBattleSurface } from './mobile-battle-surface-fixtures.mjs'
 import { sendState, setElementSize } from './mobile-fixtures.mjs'
 import {

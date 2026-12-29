@@ -2,7 +2,7 @@ import { screen } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { battlePlayer, mobileShell } from './battle-player-fixtures.mjs'
-import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
+import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import { openBattleSurface } from './mobile-battle-surface-fixtures.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
 

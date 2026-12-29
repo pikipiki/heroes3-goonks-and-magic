@@ -15,7 +15,7 @@ import {
   tapBattleCell,
 } from './mobile-battle-surface-fixtures.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
+import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import {
   installMobileEnv,
   sendState,

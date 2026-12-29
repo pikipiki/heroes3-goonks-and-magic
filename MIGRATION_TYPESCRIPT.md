@@ -1149,3 +1149,9 @@ La commande de contrôle de couverture C++ passe en TypeScript. Son
 AST et sa sortie sont identiques dans les deux cas exécutés à 80 %
 et 79 %. Les huit cas Vitest gardent leurs résultats. Le moteur, les
 archives et la référence de couverture C++ sont conservés.
+
+La fixture des états de combat mobile passe en TypeScript avec le
+même AST et les mêmes 77 cas Vitest. Les quatre autres suites qui
+consomment la fixture passent aussi, avec 24 cas. Le candidat de l’observateur
+de matrice reste à part. Son scénario échoue déjà avec la source
+JavaScript sur le retrait d’une ancienne capture.

@@ -1376,7 +1376,7 @@
   "tests/quality/lobby-choices.test.mts goonk/plainReturnedObjects": 1,
   "tests/quality/material-matrix-fixture.test.mjs goonk/plainReturnedObjects": 3,
   "tests/quality/mithril-panel.dom.test.mts goonk/plainReturnedObjects": 1,
-  "tests/quality/mobile-battle-fixtures.mjs goonk/plainReturnedObjects": 2,
+  "tests/quality/mobile-battle-fixtures.mts goonk/plainReturnedObjects": 2,
   "tests/quality/mobile-construction.dom.test.mjs goonk/namedConditions": 1,
   "tests/quality/mobile-dialogs-and-town.dom.test.mjs goonk/plainReturnedObjects": 4,
   "tests/quality/mobile-fixtures.mjs goonk/plainReturnedObjects": 30,

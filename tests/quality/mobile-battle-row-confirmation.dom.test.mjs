@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { setBattleOneClick } from '../../web/battle-preferences.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
-import { buildRichBattleState } from './mobile-battle-fixtures.mjs'
+import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import {
   openBattleSurface,
   tapBattleCell,
