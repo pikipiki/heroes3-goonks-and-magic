@@ -82,6 +82,7 @@ export function virtualProject(
   const engineContracts = [
     resolve(REPOSITORY, 'src/browser/battle-sprite-bounds.d.mts'),
     resolve(REPOSITORY, 'src/browser/engine-globals.d.mts'),
+    resolve(REPOSITORY, 'work/browser-tests/material-matrix-globals.d.mts'),
   ]
   const rootNames = [...virtual.keys(), ...engineContracts, ...consumers]
   const project = typescript.createProgram(rootNames, options, host)

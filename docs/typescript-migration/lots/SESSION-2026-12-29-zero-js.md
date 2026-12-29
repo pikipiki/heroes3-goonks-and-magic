@@ -1155,3 +1155,11 @@ réutilise le reçu réel `18127775339` avec la même empreinte publique
 et le même pilote. Le rapprochement conserve les 20 ports préparés,
 le pipeline DeepSeek, la file d’attente après P10 et l’état C04.
 Le périmètre de la branche garde 1116 fichiers actifs en JavaScript.
+
+Le compilateur virtuel inclut `material-matrix-globals.d.mts`, comme le
+projet qualité. Les deux helpers de campagne ont respectivement 33 et
+32 diagnostics stricts et aucun identifiant `calls` inconnu. Les 16 tests
+ciblés des appelants, de l’inférence et des imports passent, ainsi que
+`tsc --noEmit -p tsconfig.quality.json`. Les fichiers exécutables des
+helpers restent inchangés. Reprendre la revue du premier tour de
+correction des huit helpers avant le dernier tour permis et le pilote.

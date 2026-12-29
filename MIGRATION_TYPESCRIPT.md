@@ -1511,3 +1511,9 @@ Le deuxième lot reprend le premier lot publié sur `de105178`.
 Les vérifications Pages et Safari ont confirmé l’identité du paquet
 avec celui des trois ponts natifs. Les 20 ports du deuxième lot et
 la préparation DeepSeek restent sur leur branche de travail.
+
+Le compilateur des offres DeepSeek charge la déclaration de la matrice
+navigateur déjà présente dans le projet qualité. Les diagnostics des deux
+helpers de campagne reconnaissent désormais `calls`. Les 16 tests ciblés
+et la compilation stricte du projet qualité passent. La prochaine étape
+reste la revue de la correction en cours, puis le pilote de 20 tests.
