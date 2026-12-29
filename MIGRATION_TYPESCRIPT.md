@@ -76,6 +76,9 @@ Le dernier tour valide un deuxième port, le témoin des cas limites
 de validation des imports. Les deux ports et leurs huit cas sont
 intégrés sur `ae882b619`. La [quatrième vague](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52595527146)
 a démarré après rapprochement du dernier reçu.
+Le témoin des mercenaires sans acteur a rejoué son cas à l’identique
+après revue des troisième et quatrième groupes. Il attend la
+consolidation de la quatrième vague.
 La sélection P08 comprend 50 offres pour DeepSeek et un port
 mécanique validé, avec 55 suites de référence vertes. Les envois et les
 relectures restent en file après les quatre vagues P09. Le lanceur de
@@ -122,6 +125,11 @@ le contrôle des types non sûrs déjà utilisé ailleurs. Les onze cas
 du harnais passent. Le témoin de la Pierre de savoir a rejoué ses
 deux cas sans saut sous Linux, mais la lecture JSON de l’offre
 produit encore un `any`, ce qui bloque son intégration.
+Les suites Linux de campagne sont rejouées sur GitHub Actions dans
+la [vérification ciblée 52600283117](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52600283117).
+Le code vérifié est celui de `a1ce89cf4`. Ce workflow de preuve
+reste sur la branche `ci/p09-linux-witness-261229` et ne fait pas
+partie du lot à publier.
 Les 17 scripts actifs hors de la première sélection P08 ont des
 diagnostics actualisés. Leurs 59 cas Vitest et 115 cas Node passent.
 Les deux cas d’habitats ont été rejoués sur la copie du commit exact

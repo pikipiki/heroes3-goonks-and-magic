@@ -1639,3 +1639,24 @@ aux candidats `tests/*.test.mts`, sur `a1ce89cf4` dans la branche
 P09 et `adc0424ec` dans la branche de préparation. Les onze cas,
 TypeScript strict et le lint indexé passent. Aucun envoi ni reçu
 n’a changé. Poursuivre la quatrième vague depuis le groupe `52598051766`.
+
+Les témoins JavaScript d’expérience des banques et des habitats
+passent leurs six cas sans saut sur une copie de `a1ce89cf4` avec
+le checkout TUM local authentifié. Le manifeste `node-fixtures.json`
+lie les six entrées du témoin des banques à leurs empreintes et
+alimente le rejeu de la quatrième vague. Le témoin des habitats
+cherche le checkout comme voisin de la copie de contrôle.
+Les reçus `52597191662` et `52598051766` ont donné un port admissible,
+`era-henchmen-ai-no-actor`. Le cas Node passe de façon identique,
+sans saut. `revue-groupes-3-et-4/valides.ndjson` porte le SHA-256
+`f7e147a23fd98831e2a1a1850cdcfa355fe885031d56c1a7815d7236ade11cd0`.
+
+Pour les témoins Linux suivants, utiliser GitHub Actions. Docker a
+été fermé après les essais locaux. La copie du dernier essai de
+campagne ne contenait pas la dépendance `zod`, et ses résultats ne
+constituent pas une preuve de parité. Le [rejeu ciblé 52600283117](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52600283117)
+tourne sur `9a0f8e479`, branche `ci/p09-linux-witness-261229`.
+Il installe les dépendances épinglées, vérifie le code du parent
+`a1ce89cf4` et conserve les TAP des deux suites. Garder ce workflow
+sur sa branche de preuve. Le lot et son contrôle complet restent
+séparés de ce rejeu ciblé.
