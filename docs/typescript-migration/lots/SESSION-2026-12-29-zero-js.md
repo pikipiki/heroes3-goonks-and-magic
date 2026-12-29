@@ -997,3 +997,11 @@ vague et authentifie son dernier rapprochement. Le dossier
 `vague50-lot-suivant` contient les témoins et diagnostics.
 Le reçu du groupe initial sera relu séparément afin de préserver
 le résultat des corrections déjà envoyées.
+
+Les trois sélections courantes ont été recoupées avec les lots
+scellés des essais plus anciens. Treize dossiers déjà envoyés ont
+été remplacés. Les sélections finales comptent 166, 194 et 266 cas
+de référence, avec une passe gratuite sur chacun des 150 dossiers.
+Le lanceur de la troisième sélection attend la deuxième. Les
+contrats ERA, React et visuels sont poussés sur `bf445e94d`.
+Le groupe 52537579522 continue à rapprocher sa réservation.
