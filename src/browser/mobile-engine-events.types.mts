@@ -9,6 +9,12 @@ export type MobileEngineState = NonNullable<EngineState> & {
   readonly mode: string
 }
 
+declare global {
+  interface Window {
+    goonkMobileState?: MobileEngineState
+  }
+}
+
 export interface MobileEngineEvents {
   readonly currentMode: () => string
   readonly warmTown: (state: MobileEngineState) => void

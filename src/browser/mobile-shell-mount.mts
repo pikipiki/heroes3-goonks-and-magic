@@ -1,8 +1,11 @@
+import { installAutosave } from './autosave.mjs'
 import { standardizeBackButtons } from './back-buttons.mjs'
+import { isMobileLayout } from './mobile-render.mjs'
 import { createMobileShell } from './mobile-shell.mjs'
 import { anchorMobileViewport } from './mobile-viewport.mjs'
 import { required } from './required-value.mjs'
 import { createRootSize } from './root-size.mjs'
+import { warmTownActionIcons } from './town-action-icons.mjs'
 import { createPanelMount, createUIElement } from './ui/material-components.mjs'
 
 import type {
@@ -12,6 +15,30 @@ import type {
   MobileShellControls,
   MobileShellMount,
 } from './mobile-shell-mount.types.mjs'
+
+export function registerMobileMount(
+  mount: () => void,
+  spellIcon: string,
+): void {
+  isMobileLayout()
+  const shortcut = new Image()
+  shortcut.src = spellIcon
+  void shortcut.decode?.().catch(() => {})
+
+  function open(): void {
+    installAutosave()
+    void warmTownActionIcons()
+    if (window.goonkMobileActive) {
+      mount()
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', open)
+  } else {
+    open()
+  }
+}
 
 export function mountMobileShell(): MobileShellMount {
   document.documentElement.classList.add('goonk-mobile')
@@ -121,11 +148,11 @@ export function mobileShellControls(root: HTMLElement): MobileShellControls {
     'mobile battle team actions',
   )
   const centerButton = required(
-    root.querySelector<HTMLElement>('.map-center'),
+    root.querySelector<HTMLButtonElement>('.map-center'),
     'mobile map center',
   )
   const castleButton = required(
-    root.querySelector<HTMLElement>('.map-castle'),
+    root.querySelector<HTMLButtonElement>('.map-castle'),
     'mobile map castle',
   )
   const screenTitle = required(

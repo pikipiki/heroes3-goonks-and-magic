@@ -1,3 +1,5 @@
+import type { MobileNativeFields } from './mobile-native-state.types.mjs'
+import type { AutosaveStorage } from './runtime-scheduling.mjs'
 import type { EngineDownloadModule } from './engine-startup.types.mjs'
 import type { AudioModule } from './audio-recovery.mjs'
 import type { AutosaveStatus } from './autosave.mjs'
@@ -14,13 +16,14 @@ import type { NativeState, RecoveryInfo } from './recovery-progress.mjs'
 import type { SaveFiles } from './recovery-saves.mjs'
 import type { AssetLocation } from './resources.mjs'
 
-interface NativeWindow extends NativeState, GameMenuState {
-  readonly mode?: string
-  readonly day?: number
-  readonly sessionState?: number
-  readonly windowToken?: number
-  readonly rect?: { readonly w: number; readonly h: number }
-}
+type NativeWindow = NativeState &
+  GameMenuState &
+  MobileNativeFields & {
+    readonly mode?: string
+    readonly day?: number
+    readonly sessionState?: number
+    readonly windowToken?: number
+  }
 
 interface EngineMemory {
   readonly HEAPU8: Uint8Array
@@ -64,29 +67,30 @@ declare global {
     readonly 'goonk-autosave-status': CustomEvent<AutosaveStatus>
   }
   var Module:
-    | (AudioModule & {
-        readonly _vcmiMobileCommand?: (
-          action: number,
-          value: number,
-          second: number,
-          third: number,
-          fourth: number,
-          fifth: number,
-        ) => void
-        readonly _vcmiMobileEnable?: (mode: number) => void
-        readonly _vcmiMobilePointer?: (
-          left: number,
-          top: number,
-          action: number,
-        ) => void
-        readonly _vcmiMobilePan?: (right: number, down: number) => void
-        readonly _vcmiJoinHostedMatch?: () => void
-        readonly goonkTemporaryStorage?: boolean
-        readonly _vcmiMobileHillFort?: HillFortCommand
-        readonly FS?: SaveFiles
-        readonly _vcmiOnCanvasResize?: () => void
-        readonly _vcmiOnlineRoomAction?: unknown
-      } & EngineDownloadModule &
+    | (AudioModule &
+        Partial<AutosaveStorage> & {
+          readonly _vcmiMobileCommand?: (
+            action: number,
+            value: number,
+            second: number,
+            third: number,
+            fourth: number,
+            fifth: number,
+          ) => void
+          readonly _vcmiMobileEnable?: (mode: number) => void
+          readonly _vcmiMobilePointer?: (
+            left: number,
+            top: number,
+            action: number,
+          ) => void
+          readonly _vcmiMobilePan?: (right: number, down: number) => void
+          readonly _vcmiJoinHostedMatch?: () => void
+          readonly goonkTemporaryStorage?: boolean
+          readonly _vcmiMobileHillFort?: HillFortCommand
+          readonly FS?: SaveFiles
+          readonly _vcmiOnCanvasResize?: () => void
+          readonly _vcmiOnlineRoomAction?: unknown
+        } & EngineDownloadModule &
         CampaignModule &
         (MapPreviewTools | { readonly _vcmiMobilePreviewMap?: undefined }) &
         (OnlineTools | MissingOnlineTools))

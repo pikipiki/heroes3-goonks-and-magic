@@ -45,8 +45,8 @@ export interface MobileShellControls {
   readonly amountBox: HTMLElement
   readonly toast: HTMLElement
   readonly battleTeamActions: HTMLElement
-  readonly centerButton: HTMLElement
-  readonly castleButton: HTMLElement
+  readonly centerButton: HTMLButtonElement
+  readonly castleButton: HTMLButtonElement
   readonly screenTitle: HTMLElement
   readonly sceneHint: HTMLElement
 }

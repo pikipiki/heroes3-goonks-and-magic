@@ -1,3 +1,4 @@
+import { required } from './required-value.mjs'
 import { startWait } from './timed-wait.mjs'
 const saveRoot = '/home/web_user/.local/share/vcmi'
 const soloAutosave = 'goonk-auto.vsgm1'
@@ -88,19 +89,20 @@ export async function persistSaveFiles(module, paths) {
   return undefined
 }
 export async function deleteSoloAutosave(module) {
-  const { FS: files, OPFS: worker } = module
+  const files = required(module?.FS, 'autosave file system')
   const folder = `${saveRoot}/Saves`
   const file = files
     .readdir(folder)
     .find((name) => name.toLowerCase() === soloAutosave)
   if (!file) return
   const path = `${folder}/${file}`
-  if (module.goonkTemporaryStorage) {
+  if (module?.goonkTemporaryStorage) {
     files.unlink(path)
     return
   }
   const mount = savesMount(files)
   if (!mount) throw new Error('Autosave storage is unavailable')
+  const worker = required(module?.OPFS, 'autosave storage worker')
   await storageCall((done) => worker.removeRemoteEntry(mount, path, done))
   await storageCall((done) =>
     worker.callWorker('flush', { root: saveRoot }, done),

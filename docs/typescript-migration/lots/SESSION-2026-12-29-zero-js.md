@@ -109,6 +109,13 @@ sa copie. Il reste à reprendre ce brouillon sur la version qui importe
 à relire les contrats natifs et à vérifier le comportement et les témoins ERA
 sur la version finale avant `preflight`.
 
+Le point d’entrée historique délègue désormais l’attente du document, le
+chargement du raccourci de magie et le démarrage de l’affichage à des modules
+stricts. Les réceptions de l’état partagent le contrat natif des contrôleurs.
+Les 318 tests ciblés passent avec 100 % aux quatre mesures pour le démarrage,
+les événements et la persistance. Le point de contrôle `0b201eaa` a été poussé
+sur `origin/migration/zero-js-jeu-261229`. Le site reste à `08b83da7`.
+
 ## Tri des pull requests
 
 Sur 38 PR, 16 ont été fermées avec le remplacement indiqué dans chacune.

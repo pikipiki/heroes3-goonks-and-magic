@@ -1,9 +1,30 @@
+import { installAutosave } from './autosave.mjs'
 import { standardizeBackButtons } from './back-buttons.mjs'
+import { isMobileLayout } from './mobile-render.mjs'
 import { createMobileShell } from './mobile-shell.mjs'
 import { anchorMobileViewport } from './mobile-viewport.mjs'
 import { required } from './required-value.mjs'
 import { createRootSize } from './root-size.mjs'
+import { warmTownActionIcons } from './town-action-icons.mjs'
 import { createPanelMount, createUIElement } from './ui/material-components.mjs'
+export function registerMobileMount(mount, spellIcon) {
+  isMobileLayout()
+  const shortcut = new Image()
+  shortcut.src = spellIcon
+  void shortcut.decode?.().catch(() => {})
+  function open() {
+    installAutosave()
+    void warmTownActionIcons()
+    if (window.goonkMobileActive) {
+      mount()
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', open)
+  } else {
+    open()
+  }
+}
 export function mountMobileShell() {
   document.documentElement.classList.add('goonk-mobile')
   const root = createMobileShell('fr')

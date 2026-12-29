@@ -104,8 +104,9 @@ consigne les modules mobiles typés et leurs contrôles, le
 reclassement du worker et l’inventaire restant de P07. Deux sources manuelles
 du lot initial restent, ainsi que trois ponts JavaScript natifs recensés en P07.
 Le rendu de la navigation et du canvas, les projections tactiles, les portraits,
-les ordres de combat et les références DOM de la coque sont en TypeScript. Le
-montage mobile reste le premier lot à publier.
+les ordres de combat et le démarrage de la coque sont en TypeScript. L’état
+du moteur et les réceptions utilisées par le montage ont un contrat commun.
+Le montage mobile reste le premier lot à publier.
 
 ## Conversion des 35 fichiers restants de P04, P05 et P07
 

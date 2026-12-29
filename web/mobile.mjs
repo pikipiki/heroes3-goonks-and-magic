@@ -2,11 +2,12 @@ import {
   creaturePreviews,
   forgetBattlePictures,
 } from './engine/engine-pictures.mjs'
-import { enableDisplay, panMap, sendOrder } from './engine/engine-gate.mjs'
+import { panMap, sendOrder } from './engine/engine-gate.mjs'
 import { sceneHint as describeScene, turnCountdown } from './scene-texts.mjs'
 import { bindMobileViewportLifecycle } from './mobile-viewport-lifecycle.mjs'
 import {
   createMobileStateGate,
+  requestMobileDisplay,
   watchMobileEngine,
   watchMobileNotice,
 } from './mobile-engine-events.mjs'
@@ -33,9 +34,9 @@ import {
   mobileShellControls,
   mountMobilePanels,
   mountMobileShell,
+  registerMobileMount,
 } from './mobile-shell-mount.mjs'
 import { createBattlePanel } from './battle-panel.mjs'
-import { warmTownActionIcons } from './town-action-icons.mjs'
 import {
   canInspectBattle,
   inspectionUnits,
@@ -129,22 +130,10 @@ import { createTownBuildingMenu } from './town-building-menu.mjs'
 import { battleCapabilities } from './battle-phase.mjs'
 import { protectTouchClicks } from './mobile-press.mjs'
 import { nativeBattleClose } from './battle-scene.mjs'
-import { installAutosave } from './autosave.mjs'
 import { createMobileSceneRenderer } from './mobile-scene-renderer.mjs'
 import { startMobileSceneFrames } from './mobile-scene-frame.mjs'
-import { isMobileLayout } from './mobile-render.mjs'
-isMobileLayout()
-// Decode the magic-book shortcut while the game starts, before the town opens.
-const spellShortcut = new Image()
-spellShortcut.src = new URL(
-  './h3-theme/commander/magic.svg',
-  import.meta.url,
-).href
-spellShortcut.decode?.().catch(() => {})
+
 function mount() {
-  installAutosave()
-  void warmTownActionIcons()
-  if (!window.goonkMobileActive) return
   // One safe-area frame contains every absolute page and the shared controls.
   const { root, sheet, body, sheetMount, rootSize, viewportAnchor, townZoom } =
     mountMobileShell()
@@ -749,11 +738,7 @@ function mount() {
     receiveState: (next, previousMode) =>
       heroTransition.receive(next, previousMode),
   })
-  const enable = () => enableDisplay(1)
-  const ready = setInterval(() => {
-    enable()
-    if (window.goonkMobileState) clearInterval(ready)
-  }, 250)
+  requestMobileDisplay()
   function syncScene() {
     const needed =
       root.dataset.uiLoading === 'true' ||
@@ -1277,6 +1262,7 @@ function mount() {
   controls()
   window.dispatchEvent(new Event('goonk-mobile-mounted'))
 }
-if (document.readyState === 'loading')
-  document.addEventListener('DOMContentLoaded', mount)
-else mount()
+registerMobileMount(
+  mount,
+  new URL('./h3-theme/commander/magic.svg', import.meta.url).href,
+)

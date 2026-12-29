@@ -1,12 +1,12 @@
 import { orderCodes } from './engine/order-codes.mjs'
 
+import type { MobileEngineState } from './mobile-engine-events.types.mjs'
 import type {
   MobileStateUpdateOptions,
-  MobileTransitionState,
   UpdateMobileState,
 } from './mobile-state-update.types.mjs'
 
-function keepsBattleSession(state: MobileTransitionState): boolean {
+function keepsBattleSession(state: MobileEngineState): boolean {
   if (state.mode === 'battle' || state.mode === 'dialog') {
     return true
   }
@@ -18,7 +18,7 @@ function keepsBattleSession(state: MobileTransitionState): boolean {
   return state.mode === 'creature' && Boolean(state.creatureUnit?.inCombat)
 }
 
-function selectsDefaultHero(state: MobileTransitionState): boolean {
+function selectsDefaultHero(state: MobileEngineState): boolean {
   const mapTurn = state.mode === 'map' && state.turn
   const hasUnselectedHeroes = !state.heroName && state.heroes?.length
 
@@ -28,7 +28,7 @@ function selectsDefaultHero(state: MobileTransitionState): boolean {
 export function createMobileStateUpdate(
   options: MobileStateUpdateOptions,
 ): UpdateMobileState {
-  function update(next: MobileTransitionState, refresh = false): void {
+  function update(next: MobileEngineState, refresh = false): void {
     if (options.hold(next, refresh)) {
       return
     }

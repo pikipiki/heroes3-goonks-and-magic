@@ -1,3 +1,4 @@
+import { enableDisplay } from './engine/engine-gate.mjs'
 import { watchState } from './engine/engine-state.mjs'
 import { checkBattleState } from './engine/state-check.mjs'
 import { getLanguage } from './locale-state.mjs'
@@ -5,6 +6,17 @@ import { readMessage } from './ui/mui-runtime.mjs'
 const MOBILE_NOTICE = 'goonk-notice'
 const OUTSIDE_GAME = ['menu', 'lobby', 'load']
 const FAILED_LAUNCH_NOTICE_DURATION = 10_000
+const MOBILE_DISPLAY = 1
+const DISPLAY_RECEIPT_INTERVAL = 250
+export function requestMobileDisplay() {
+  const receipt = setInterval(enable, DISPLAY_RECEIPT_INTERVAL)
+  function enable() {
+    enableDisplay(MOBILE_DISPLAY)
+    if (window.goonkMobileState) {
+      clearInterval(receipt)
+    }
+  }
+}
 function isMobileEngineState(candidate) {
   return candidate !== null && typeof candidate.mode === 'string'
 }

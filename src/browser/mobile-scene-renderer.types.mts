@@ -1,6 +1,6 @@
 import type { createBattleDirector } from './battle-director.mjs'
 import type { createBattleDualView } from './battle-dual-view.mjs'
-import type { BattlePoint } from './battle-state.mjs'
+import type { BattlePoint, BattleState } from './battle-state.mjs'
 import type { MapOverview } from './map-overview.mjs'
 import type { MobileBattleCamera } from './mobile-battle-camera.types.mjs'
 import type { FittedLayout } from './mobile-layout.mjs'
@@ -33,7 +33,7 @@ export interface MobileSceneRendererOptions extends MobileSceneSurfaces {
   readonly dualBattle: DualBattle
   readonly town: TownPortrait
   readonly current: () => SceneState
-  readonly effectiveBattle: () => MobileSceneLayoutOptions['state']
+  readonly effectiveBattle: () => BattleState
   readonly camera: () => BattlePoint | null
   readonly setCamera: (point: BattlePoint | null) => void
   readonly focus: () => BattlePoint | null

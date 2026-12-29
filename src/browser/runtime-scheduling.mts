@@ -1,3 +1,4 @@
+import { required } from './required-value.mjs'
 import { startWait } from './timed-wait.mjs'
 
 type Finish = (error?: unknown, value?: unknown) => void
@@ -48,7 +49,7 @@ interface SaveStorage {
   readonly OPFS?: Partial<SaveWorker>
 }
 
-interface AutosaveStorage {
+export interface AutosaveStorage {
   readonly goonkTemporaryStorage?: boolean
   readonly FS: Pick<SaveFiles, 'lookupPath' | 'readdir' | 'unlink'>
   readonly OPFS: RemovalWorker
@@ -200,9 +201,9 @@ export async function persistSaveFiles(
 }
 
 export async function deleteSoloAutosave(
-  module: AutosaveStorage,
+  module: Partial<AutosaveStorage> | undefined,
 ): Promise<void> {
-  const { FS: files, OPFS: worker } = module
+  const files = required(module?.FS, 'autosave file system')
   const folder = `${saveRoot}/Saves`
   const file = files
     .readdir(folder)
@@ -210,7 +211,7 @@ export async function deleteSoloAutosave(
   if (!file) return
 
   const path = `${folder}/${file}`
-  if (module.goonkTemporaryStorage) {
+  if (module?.goonkTemporaryStorage) {
     files.unlink(path)
 
     return
@@ -219,6 +220,7 @@ export async function deleteSoloAutosave(
   const mount = savesMount(files)
   if (!mount) throw new Error('Autosave storage is unavailable')
 
+  const worker = required(module?.OPFS, 'autosave storage worker')
   await storageCall((done) => worker.removeRemoteEntry(mount, path, done))
   await storageCall((done) =>
     worker.callWorker('flush', { root: saveRoot }, done),
