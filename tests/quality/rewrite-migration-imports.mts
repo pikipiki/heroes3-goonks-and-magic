@@ -60,10 +60,9 @@ export function vitestFixtureSpecifier(
   const deferredMock = name.text === 'doMock' || name.text === 'doUnmock'
   const hoistedMock = name.text === 'mock' || name.text === 'unmock'
   const topLevelMock = hoistedMock && node.parent.parent === source
-  if (
-    (!deferredMock && !topLevelMock) ||
-    !typescript.isIdentifier(expression)
-  ) {
+  const isSupportedMock = deferredMock || topLevelMock
+
+  if (!isSupportedMock || !typescript.isIdentifier(expression)) {
     return undefined
   }
 
@@ -76,11 +75,9 @@ export function vitestFixtureSpecifier(
     }
 
     const named = statement.importClause?.namedBindings
-    if (
-      statement.moduleSpecifier.text !== 'vitest' ||
-      !named ||
-      !typescript.isNamedImports(named)
-    ) {
+    const hasNamedImports = named && typescript.isNamedImports(named)
+
+    if (statement.moduleSpecifier.text !== 'vitest' || !hasNamedImports) {
       return false
     }
 
@@ -90,7 +87,11 @@ export function vitestFixtureSpecifier(
     )
   })
 
-  if (!imported || (deferredMock && !importedMockBinding(expression, source))) {
+  if (!imported) {
+    return undefined
+  }
+
+  if (deferredMock && !importedMockBinding(expression, source)) {
     return undefined
   }
 

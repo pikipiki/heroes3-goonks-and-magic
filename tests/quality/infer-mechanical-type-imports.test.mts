@@ -15,6 +15,7 @@ const OPTIONS = compilerOptions()
 function annotate(text: string): string {
   const project = virtualProject(new Map([[FILENAME, text]]), OPTIONS)
   const source = project.getSourceFile(FILENAME)
+
   if (!source) {
     throw new Error('Missing fixture source')
   }

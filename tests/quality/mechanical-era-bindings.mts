@@ -48,6 +48,7 @@ export function recordEraTestBindings(
     bindings[source] = receipt
   }
 
-  const ordered = Object.fromEntries(Object.entries(bindings).sort())
+  const entries = Object.entries(bindings)
+  const ordered = Object.fromEntries(entries.sort())
   writeFileSync(RECEIPT, JSON.stringify(ordered, null, 2) + '\n')
 }

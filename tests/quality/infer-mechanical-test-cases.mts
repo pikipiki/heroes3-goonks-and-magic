@@ -91,8 +91,8 @@ function caseType(
   }
 
   const columns = new Map<number, Set<string>>()
-  for (const row of rows) {
-    for (const [column, value] of row.elements.entries()) {
+  for (const testRow of rows) {
+    for (const [column, value] of testRow.elements.entries()) {
       const literal = literalCase(value, source)
       if (literal === undefined) {
         return undefined

@@ -206,6 +206,7 @@ async function review(input: string, output: string): Promise<void> {
       errors.set(dependency, existing.concat(diagnostics))
     }
   }
+
   const linter = mechanicalLint(ROOT, project)
   const reviewed = []
   for (const entry of responses) {

@@ -20,6 +20,7 @@ test('includes the tracked local declaration behind an imported signature', () =
   const sources = new Map([[FILENAME, SOURCE]])
   const project = virtualProject(sources, compilerOptions())
   const source = project.getSourceFile(FILENAME)
+
   if (!source) {
     throw new Error('Missing fixture source')
   }

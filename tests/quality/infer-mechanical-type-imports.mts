@@ -99,12 +99,14 @@ function uniqueTypeImports(
     namesByPath.set(path, names)
   }
 
-  return [...namesByPath].map(([path, names]) => {
+  const declarations = [...namesByPath].map(([path, names]) => {
     const bindings = names.sort().join(', ')
     const specifier = JSON.stringify(path)
 
     return `import type { ${bindings} } from ${specifier}`
   })
+
+  return declarations
 }
 
 export function inferExistingTypeImports(
@@ -155,10 +157,12 @@ export function inferTypeImports(
     }
   }
 
-  return imports.size > 0
-    ? virtualProject(
-        new Map([...files, ...imports]),
-        project.getCompilerOptions(),
-      )
-    : project
+  if (imports.size === 0) {
+    return project
+  }
+
+  const updatedFiles = new Map([...files, ...imports])
+  const compilerOptions = project.getCompilerOptions()
+
+  return virtualProject(updatedFiles, compilerOptions)
 }

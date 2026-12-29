@@ -137,7 +137,8 @@ function prepare(
   withHints: boolean,
 ): void {
   const scope = activeScope()
-  const active = new Set(Object.values(scope).flat())
+  const activeFiles = Object.values(scope).flat()
+  const active = new Set(activeFiles)
   const files = requested.length === 0 ? orderHelpers(scope) : requested
   const originals = new Map<string, string>()
   const typed = new Map<string, string>()

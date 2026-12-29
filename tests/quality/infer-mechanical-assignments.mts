@@ -160,11 +160,10 @@ export function inferAssignmentAnnotations(
   checker: TypeChecker,
   diagnostics: readonly Diagnostic[],
 ): string {
-  const implicit = new Set(
-    diagnostics
-      .filter(({ code }) => code === IMPLICIT_VARIABLE)
-      .map(({ start }) => start),
+  const implicitVariables = diagnostics.filter(
+    ({ code }) => code === IMPLICIT_VARIABLE,
   )
+  const implicit = new Set(implicitVariables.map(({ start }) => start))
   if (implicit.size === 0) {
     return source.text
   }
@@ -178,17 +177,20 @@ export function inferAssignmentAnnotations(
       collectArrayElements(node, source, checker, implicit, arrays)
     }
 
-    if (
+    const assignsIdentifier =
       typescript.isBinaryExpression(node) &&
       typescript.isIdentifier(node.left) &&
       node.operatorToken.kind === typescript.SyntaxKind.EqualsToken
-    ) {
+
+    if (assignsIdentifier) {
       const symbol = checker.getSymbolAtLocation(node.left)
       const declaration = symbol?.valueDeclaration
       const local = declaration?.getSourceFile() === source
       if (local && typescript.isVariableDeclaration(declaration)) {
         const { name, type, initializer } = declaration
-        if (!type && !initializer && implicit.has(name.getStart(source))) {
+        const needsAnnotation = !type && !initializer
+
+        if (needsAnnotation && implicit.has(name.getStart(source))) {
           const offset = name.getEnd()
           const known = assignments.get(offset) ?? new Set<string | undefined>()
           known.add(bindingFactoryType(node.right, declaration, checker))

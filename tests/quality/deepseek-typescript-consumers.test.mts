@@ -13,6 +13,7 @@ import {
 
 function trackedFile(root: string, filename: string, text: string): void {
   const fullName = join(root, filename)
+
   mkdirSync(dirname(fullName), { recursive: true })
   writeFileSync(fullName, text)
   execFileSync('git', ['add', '--', filename], { cwd: root })
@@ -22,6 +23,7 @@ test('type-checks a helper against its existing TypeScript caller', () => {
   const root = mkdtempSync(join(tmpdir(), 'deepseek-typed-caller-'))
   const caller = join(root, 'tests/caller.mts')
   const target = join(root, 'tests/fixture.mts')
+
   try {
     execFileSync('git', ['init', '-q'], { cwd: root })
     trackedFile(
@@ -40,6 +42,7 @@ test('type-checks a helper against its existing TypeScript caller', () => {
       "export { getName } from '../tests/fixture.mjs'",
     )
     trackedFile(root, 'tests/other.mts', 'export const value = 2')
+
     const consumers = typedConsumers(root, [target])
     const offers = new Map([[target, 'export const getName = (): number => 7']])
     const project = virtualProject(offers, compilerOptions(), consumers.keys())

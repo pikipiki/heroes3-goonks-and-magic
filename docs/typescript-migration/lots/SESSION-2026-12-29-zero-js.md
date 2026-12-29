@@ -1867,3 +1867,16 @@ Le contrôle global des signaux reproduit les 17 écarts de la base
 `3aac7d63a`. Les corriger dans le chantier de qualification avant
 la publication groupée. La branche P09 utilisée par DeepSeek reste
 sur sa révision.
+
+Le contrôle global affiche 17 diagnostics identiques sur `3aac7d63a`
+et après le port du build UI. La correction nomme les conditions et
+les collections intermédiaires, met en forme quatre suites et ajuste
+deux références en baisse. Aucun seuil bloquant ni assertion ne
+change. Le contrôle global et TypeScript strict passent. Sous Node 22,
+les 65 cas des 12 suites du harnais gardent leurs noms et résultats.
+Le répertoire temporaire canonique `/private/tmp` est nécessaire
+pour comparer les chemins de la couverture c8 sur le Mac.
+Le rapport local `harnais-correction-verifiee.json` porte le SHA-256
+`da008edbce04a28cec8ac2827db09d8d8babb6d4aa52f87a1888f1ffcb6be046`.
+Intégrer séparément ce commit de préparation une fois la vague et
+sa consolidation terminées. Rejouer le contrôle sur le lot final.

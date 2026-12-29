@@ -69,12 +69,14 @@ function normalizeModule(
         )
       }
 
-      if (
-        replacements.size > 0 &&
-        typescript.isCallExpression(node) &&
+      const normalizesCall =
+        replacements.size > 0 && typescript.isCallExpression(node)
+      const normalizesSpecifier =
+        normalizesCall &&
         (node.expression.kind === typescript.SyntaxKind.ImportKeyword ||
           vitestFixtureSpecifier(node, tree))
-      ) {
+
+      if (normalizesSpecifier) {
         const [specifier, ...options] = node.arguments
 
         if (specifier) {

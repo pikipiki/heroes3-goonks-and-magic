@@ -70,11 +70,10 @@ function addProjectDeclarations(
       filename,
     )
     const projectFile = ownTree && !filename.includes('/node_modules/')
-    if (
-      projectFile &&
-      file.isDeclarationFile &&
-      file.text.length <= MAX_CONTRACT_LENGTH
-    ) {
+    const fitsContract =
+      file.isDeclarationFile && file.text.length <= MAX_CONTRACT_LENGTH
+
+    if (projectFile && fitsContract) {
       const committed = verifiedDeclaration(filename, file.text)
       if (committed !== undefined) {
         references.set(filename, committed)
@@ -170,8 +169,9 @@ export function referenceSignatures(
     }
 
     const bindings = importClause.namedBindings
+    const hasNamedImports = bindings && typescript.isNamedImports(bindings)
     const names = new Set(
-      bindings && typescript.isNamedImports(bindings)
+      hasNamedImports
         ? bindings.elements.map(
             ({ name, propertyName }) => (propertyName ?? name).text,
           )

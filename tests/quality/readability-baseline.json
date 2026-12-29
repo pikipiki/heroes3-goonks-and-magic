@@ -572,7 +572,7 @@
   "src/browser/battle-point-choice.mts goonk/namedConditions": 3,
   "src/browser/battle-point-choice.mts goonk/typesInOwnFile": 2,
   "src/browser/battle-point-choice.mts no-implicit-coercion": 2,
-  "src/browser/battle-preferences.mts goonk/typesInOwnFile": 2,
+  "src/browser/battle-preferences.mts goonk/typesInOwnFile": 1,
   "src/browser/battle-preferences.mts no-implicit-coercion": 3,
   "src/browser/battle-presses.mts goonk/namedConditions": 2,
   "src/browser/battle-presses.mts goonk/plainReturnedObjects": 15,

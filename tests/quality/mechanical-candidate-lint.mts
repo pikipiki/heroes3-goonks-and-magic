@@ -69,14 +69,14 @@ function excessDiagnostics(
   )
   const diagnostics: string[] = []
   for (const [rule, occurrences] of groups) {
-    const key = source + ' ' + rule
-    const historical = allowed[key] ?? 0
+    const baselineKey = source + ' ' + rule
+    const historical = allowed[baselineKey] ?? 0
     if (occurrences.length <= historical) {
       continue
     }
 
     diagnostics.push(
-      `${key}: ${occurrences.length} lint problems, ${historical} allowed`,
+      `${baselineKey}: ${occurrences.length} lint problems, ${historical} allowed`,
     )
     for (const { line, column, message } of occurrences) {
       diagnostics.push(`${target}(${line},${column}): ${rule}: ${message}`)
