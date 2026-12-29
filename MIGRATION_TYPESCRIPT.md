@@ -1237,3 +1237,9 @@ Il reste 1109 fichiers JavaScript actifs sur cette branche et 1136
 sur `main` publié. Un [nouvel essai de 20 fichiers distincts](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52524676177)
 applique la demande révisée et dispose de 45 cas de référence.
 La vague de 50 attend au moins 15 réussites sur ce nouvel essai.
+
+La branche du deuxième lot est poussée sur `7b22bc6a0` avec
+28 ports préparés et 1108 fichiers JavaScript actifs. La suite
+d’autorisations de l’équipement récupère quatre cas à l’identique.
+La passe mécanique complète les imports de types résolus depuis
+les dépendances existantes. Ses 33 cas ciblés passent.

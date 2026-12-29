@@ -857,3 +857,14 @@ le régime de deux corrections. Les preuves sont dans
 Rejouer les candidats admissibles puis appliquer le seuil de 15
 avant de préparer une nouvelle sélection de 50. La publication
 vérifiée reste `de105178` avec 1136 fichiers actifs.
+
+La branche de reprise avance sur `7b22bc6a0` avec 28 ports et
+1108 fichiers actifs. Les quatre cas d’autorisations d’équipement
+conservent leurs résultats et leur AST. Ce port relu après deux
+corrections est compté séparément des 5 réussites du premier pilote.
+La passe mécanique vérifie désormais les exports de types des
+modules déjà importés. Les 33 tests ciblés, le strict et le lint
+passent. La [troisième vague initiale du nouvel essai](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52526049946)
+est partie après le rapprochement des deux premières. La prochaine
+sélection de 50 est distincte de l’essai et ses 393 cas de référence
+sont verts. Elle reste conditionnée au seuil de 15.
