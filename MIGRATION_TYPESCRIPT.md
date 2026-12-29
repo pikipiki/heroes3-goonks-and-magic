@@ -769,8 +769,8 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
 | P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | Bibliothèque et adaptateurs en TypeScript. `src/ui` supprimé. Pages et Safari ont validé le lot. |
 | P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | Terminé. La référence compte zéro écriture applicative de HTML en texte. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) et [Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) valident `a24e59a99`. |
 | P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | Chargeur et catalogue de démarrage publiés et vérifiés. Worker Pages maintenu par le projet et trois ponts Emscripten à migrer. Rapprocher l’inventaire du stockage, des workers et du multijoueur. |
-| P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | Commencée : 17 modules dans `src/scripts` |
-| P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | À faire |
+| P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | 17 modules dans `src/scripts` et six outils vérifiés sur la branche de préparation. |
+| P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | 98 suites préparées et vérifiées. Passe mécanique en cours. |
 | B00 à B06 | Caractériser puis refactorer le backend Node en DDD et le typer | G0 à G5 avant refactoring | B00 à B06 vérifiés sur `9ce5e52`, avec le moteur Linux. Publication du relais soumise à accord séparé |
 | C01 à C04 | Auditer et réduire les commentaires, créer ADR et issues, fermer les exceptions | G0 à G5 avant nettoyage | Audit préparatoire P01-07 terminé. 1 468 commentaires classés, aucun retrait. Nettoyage après les portes qualité |
 | P10 | Fermer la dette de typage et valider la version complète | P03 à P09, B06, C04 | À faire |
@@ -858,3 +858,13 @@ Les PR #120 et #108 ont été fermées avec les commits de remplacement
 `42dd311c` et `b14aed95`, inclus dans la publication UI `f8051f46`.
 Les relevés de durée du paquet de référence `08b83da7` ont été authentifiés
 et conservés dans `/private/tmp/goonk-261229-p10-baseline`.
+
+La branche `migration/zero-js-tools-tests-261229` est à `08b2983a`. Elle
+porte 98 suites P09 et six outils P08 vérifiés, avec les fixtures du
+pré-commit réparées. Les seize dernières suites Node conservent leurs
+vingt cas réussis et les rapports ERA d’origine. Le relais Node préparé
+reste à `9ce5e52`. Pour P10, l’archive authentifiée de la référence
+Pages `08b83da7` donne cinq empreintes publiques et 100 secondes pour
+l’étape combinant tests et construction du jeu, contre 76 secondes pour
+le lot A. Les deux mesures incluent les tests et dépendent du runner.
+La reconstruction locale du paquet de référence continue.

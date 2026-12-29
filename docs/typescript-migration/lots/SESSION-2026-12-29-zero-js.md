@@ -436,3 +436,13 @@ Les PR #120 et #108 ont été fermées avec les commits de remplacement
 `42dd311c` et `b14aed95`, inclus dans la publication UI `f8051f46`.
 Les relevés de durée du paquet de référence `08b83da7` ont été authentifiés
 et conservés dans `/private/tmp/goonk-261229-p10-baseline`.
+
+La branche `migration/zero-js-tools-tests-261229` est à `08b2983a`. Elle
+porte 98 suites P09 et six outils P08 vérifiés, avec les fixtures du
+pré-commit réparées. Les seize dernières suites Node conservent leurs
+vingt cas réussis et les rapports ERA d’origine. Le relais Node préparé
+reste à `9ce5e52`. Pour P10, l’archive authentifiée de la référence
+Pages `08b83da7` donne cinq empreintes publiques et 100 secondes pour
+l’étape combinant tests et construction du jeu, contre 76 secondes pour
+le lot A. Les deux mesures incluent les tests et dépendent du runner.
+La reconstruction locale du paquet de référence continue.
