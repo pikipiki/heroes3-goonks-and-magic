@@ -1588,3 +1588,10 @@ exposer `disabled`. Le transport attend la fin de la temporisation
 et accepte les valeurs de retour qu’il ignore déjà. Les tests de
 composants et de relance passent. L’AST du transport reste identique.
 Ces contrats alimenteront les tours de correction du pilote.
+
+Le premier pilote a validé 5 fichiers sur 20 après ses deux
+corrections et ses rejeux. Ces cinq ports et le port mécanique du
+chargement rejoignent le deuxième lot. Les six suites ont les mêmes
+49 cas réussis. Le lot compte 27 ports préparés et 1109 fichiers
+actifs. Un nouvel essai de 20 fichiers distincts est lancé avec
+la demande précisée. La vague de 50 attend son résultat vérifié.

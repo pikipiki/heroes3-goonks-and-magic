@@ -3918,7 +3918,7 @@
   },
   "src/browser/artifact-swap-return.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/artifact-swap-return.test.mjs",
+    "evidence": "tests/quality/artifact-swap-return.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5412,7 +5412,7 @@
   },
   "src/browser/map-overview-controls.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/scene-texts.test.mjs",
+    "evidence": "tests/quality/scene-texts.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6132,7 +6132,7 @@
   },
   "src/browser/runtime-manifest.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/runtime-manifest.test.mjs",
+    "evidence": "tests/quality/runtime-manifest.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6234,13 +6234,13 @@
   },
   "src/browser/scene-region.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/scene-texts.test.mjs",
+    "evidence": "tests/quality/scene-texts.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/scene-texts.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/scene-texts.test.mjs",
+    "evidence": "tests/quality/scene-texts.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6870,7 +6870,7 @@
   },
   "src/browser/wake-recovery.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/scene-texts.test.mjs",
+    "evidence": "tests/quality/scene-texts.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11714,11 +11714,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/artifact-swap-return.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/asset-cache-flow.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -12305,11 +12300,6 @@
   },
   "tests/quality/dom-concealment.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/dom-visibility-characterization.test.mjs": {
-    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50646323377; remote validation pending",
     "owner": "quality",
     "role": "active_test"
   },
@@ -13364,11 +13354,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-load-failure.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/mobile-lobby-settings.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -14302,11 +14287,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/runtime-manifest.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/runtime-pages.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -14363,11 +14343,6 @@
     "role": "active_test"
   },
   "tests/quality/scene-labels.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/scene-texts.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -19776,5 +19751,46 @@
     "evidence": "Contrat Vitest du contrôle des appelants des offres DeepSeek.",
     "owner": "quality",
     "role": "active_test"
+  },
+  "tests/quality/runtime-manifest.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/runtime-manifest.test.mjs"
+  },
+  "tests/quality/scene-texts.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/scene-texts.test.mjs"
+  },
+  "tests/quality/artifact-swap-return.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/artifact-swap-return.test.mjs"
+  },
+  "tests/quality/dom-visibility-characterization.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/dom-visibility-characterization.test.mjs"
+  },
+  "tests/quality/mobile-load-failure.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/mobile-load-failure.dom.test.mjs"
+  },
+  "tests/download-fetch.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/download-fetch.test.mjs"
+  },
+  "tests/download-fetch.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/download-fetch.test.mts avec les mêmes cas."
   }
 }

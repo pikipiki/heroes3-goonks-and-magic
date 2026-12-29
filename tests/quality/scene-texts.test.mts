@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest'
 import { sceneRegion } from '../../web/scene-region.mjs'
 import { sceneHint, sceneTitle, turnCountdown } from '../../web/scene-texts.mjs'
+import type { SceneHintOptions } from '../../web/scene-texts.mjs'
 
 it.each([
   [{ mode: 'creature', creatureUnit: { name: 'Pikeman' } }, 'Pikeman'],
@@ -42,7 +43,7 @@ it.each([
 })
 
 it('explains the two presses only when the player chose them', () => {
-  const options = { language: 'en', twoClicks: true }
+  const options: SceneHintOptions = { language: 'en', twoClicks: true }
 
   expect(sceneHint(turn, options)).toMatch(/^Tap a hex to preview the path/)
 })

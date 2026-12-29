@@ -4,10 +4,45 @@ import {
   createArtifactSwapReturn,
 } from '../../web/artifact-swap-return.mjs'
 
-const shield = { name: 'Shield' }
-const buckler = { name: 'Buckler' }
+interface Artifact {
+  name: string
+}
 
-function heroWindow({ picked = shield, worn = buckler, source = {} } = {}) {
+interface HeroSlot {
+  slot: number
+  name: string
+}
+
+interface BackpackItem {
+  slot: number
+  allowed: boolean
+  name?: string
+}
+
+interface HeroWindowSource {
+  name?: string
+}
+
+interface HeroWindow {
+  picked: Artifact | null
+  slots: HeroSlot[]
+  backpack: BackpackItem[]
+}
+
+interface HeroWindowOptions {
+  picked?: Artifact | null
+  worn?: Artifact
+  source?: HeroWindowSource
+}
+
+const shield: Artifact = { name: 'Shield' }
+const buckler: Artifact = { name: 'Buckler' }
+
+function heroWindow({
+  picked = shield,
+  worn = buckler,
+  source = {},
+}: HeroWindowOptions = {}): HeroWindow {
   return {
     picked,
     slots: [{ slot: 4, ...worn }],

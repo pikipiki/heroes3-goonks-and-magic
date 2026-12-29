@@ -1278,3 +1278,18 @@ Les 24 cas Vitest et le cas Node de téléchargement passent. Les deux
 projets TypeScript stricts passent. La passe gratuite trouve maintenant
 un port possible dans la suite de chargement, déjà incluse au pilote.
 Attendre son rejeu exact avant toute intégration.
+
+Le pilote initial se ferme à 5 réussites vérifiées sur 20. Les 15
+autres fichiers sont différés après deux corrections. Les cinq
+ports validés rejoignent le port mécanique de chargement, séparé
+du score DeepSeek. Les six suites conservent leurs 49 cas réussis
+sur Vitest et Node 22. Le deuxième lot a 27 ports préparés et laisse
+1109 fichiers actifs. Les baselines ont suivi les chemins de test.
+
+La demande du nouvel essai fixe les opérateurs et chaînes d’origine,
+et rappelle les arguments de type effaçables pour les appels génériques.
+La [première vague du nouvel essai](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52524676177)
+est active sur 20 fichiers distincts et 45 cas de référence. Le
+harnais privé `8f10c75` garde ses 41 tests verts. Le lanceur du rejeu
+attend les 20 résultats. La qualification complète du lot et la
+vague de 50 restent à venir.

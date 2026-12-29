@@ -1703,7 +1703,7 @@
       "count": 2
     }
   },
-  "tests/download-fetch.test.mjs": {
+  "tests/download-fetch.test.mts": {
     "id-length": {
       "count": 1
     }

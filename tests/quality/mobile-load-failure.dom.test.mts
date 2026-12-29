@@ -17,7 +17,7 @@ const saves = {
   selectedMap: 'Arrogance',
   maps: [{ index: 0, name: 'Arrogance', file: 'SAVES/Before the siege' }],
 }
-let environment
+let environment: ReturnType<typeof installMobileEnv>
 
 beforeAll(async () => {
   environment = installMobileEnv({ language: 'en' })
@@ -35,7 +35,8 @@ it('gives the saved games back when the chosen one cannot be loaded', async () =
   const player = playerControls(mobileShell())
   const command = environment.runtime._vcmiMobileCommand
 
-  const launches = () => command.mock.calls.filter(([code]) => code === launch)
+  const launches: () => unknown[][] = () =>
+    command.mock.calls.filter(([code]) => code === launch)
 
   sendState(menu, environment)
   sendState(saves, environment)
