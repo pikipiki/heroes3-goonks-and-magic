@@ -957,3 +957,8 @@ la découvre directement. Les 23 cas Vitest et les cinq cas Node du hook
 ont les mêmes résultats. Le contrôle natif c8 mesure le fichier TypeScript
 à 100 % aux quatre mesures avec l’extension `.mts` explicitement incluse.
 L’AST de la configuration est inchangé. Huit outils sont préparés.
+
+Deux fixtures des suites P09 passent en TypeScript avec le même
+programme exécutable. Les 31 cas Vitest consommateurs du premier
+panneau et du substitut Sharp gardent tous leurs résultats. Le nombre
+de suites migrées reste de 103.

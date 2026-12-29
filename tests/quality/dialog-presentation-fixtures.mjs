@@ -1,5 +1,5 @@
 import { vi } from 'vitest'
-import { firstPanel } from './first-panel.mjs'
+import { firstPanel } from './first-panel.mts'
 
 export function mountDialog(createDialogPresentation, options = {}) {
   const root = document.createElement('div')

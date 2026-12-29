@@ -142,7 +142,7 @@ async function runBuildGoonk(tempDirs, withSounds) {
   const fakeSharp = createFakeSharp(writtenImages)
 
   process.chdir(browserTestsDir)
-  vi.doMock('./vitest-sharp-stub.mjs', () => ({ default: fakeSharp }))
+  vi.doMock('./vitest-sharp-stub.mts', () => ({ default: fakeSharp }))
   vi.doMock('./vitest-json5-stub.mjs', () => ({
     default: { parse: (txt) => JSON.parse(txt) },
   }))
@@ -173,7 +173,7 @@ describe('work/browser-tests/build-goonk.mjs coverage', () => {
 
   afterEach(() => {
     process.chdir(originalCwd)
-    vi.doUnmock('./vitest-sharp-stub.mjs')
+    vi.doUnmock('./vitest-sharp-stub.mts')
     vi.doUnmock('./vitest-json5-stub.mjs')
     vi.doUnmock('node:child_process')
     vi.doUnmock('../../work/browser-tests/goonk-animation-profiles.mjs')

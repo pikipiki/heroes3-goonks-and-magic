@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, vi } from 'vitest'
-import { firstPanel } from './first-panel.mjs'
+import { firstPanel } from './first-panel.mts'
 
 export function useStyleIterator() {
   const original = CSSStyleDeclaration.prototype[Symbol.iterator]

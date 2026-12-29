@@ -115,7 +115,7 @@ export function replaceImageTools(
   return code
     .replace(
       "import sharp from 'sharp';",
-      "import sharp from '../../tests/quality/vitest-sharp-stub.mjs';",
+      "import sharp from '../../tests/quality/vitest-sharp-stub.mts';",
     )
     .replace(
       "import JSON5 from 'json5';",

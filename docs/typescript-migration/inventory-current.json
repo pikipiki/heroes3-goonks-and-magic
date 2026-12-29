@@ -12381,11 +12381,6 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "tests/quality/first-panel.mjs": {
-    "evidence": "tests/quality/dialog-presentation-fixtures.mjs (import)",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "tests/quality/fullscreen-gesture.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -15429,11 +15424,6 @@
   "tests/quality/vitest-settings.test.mts": {
     "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
     "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/vitest-sharp-stub.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs:44 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
     "role": "active_test"
   },
   "tests/quality/vitest-storybook-v2-calibrated.test.mjs": {
@@ -19333,5 +19323,17 @@
     "owner": "quality",
     "role": "active_tool",
     "javascriptPredecessor": "prettier.config.mjs"
+  },
+  "tests/quality/first-panel.mts": {
+    "evidence": "AST identique, parité des cas Vitest consommateurs, typage strict.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/first-panel.mjs"
+  },
+  "tests/quality/vitest-sharp-stub.mts": {
+    "evidence": "AST identique, parité des cas Vitest consommateurs, typage strict.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/vitest-sharp-stub.mjs"
   }
 }

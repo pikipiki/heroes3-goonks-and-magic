@@ -2,7 +2,7 @@ import { within } from 'storybook/test'
 import { afterAll, afterEach, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
-import { firstPanel } from './first-panel.mjs'
+import { firstPanel } from './first-panel.mts'
 import {
   announceGameEvent,
   startNativeDrag,
