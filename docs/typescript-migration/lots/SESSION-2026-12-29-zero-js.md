@@ -1389,3 +1389,15 @@ cas communs de référence. Le strict et le pré-commit passent.
 Les trois premiers groupes de la troisième vague ne livrent
 aucun port admissible. Le quatrième groupe `52581938282` est lancé.
 Poursuivre les rejeux par groupe avec les signatures actualisées.
+
+Le lanceur P08 rejoue désormais ensemble les outils acceptés après
+leurs preuves individuelles. Il combine les changements d’imports,
+de commandes et de couverture, compare les cas et noms des témoins
+communs, puis contrôle les empreintes de l’état vérifié. Le rejeu
+réel avec `screen-capture-process` a retrouvé ses dix cas et les cinq
+empreintes de son rejeu individuel sur `f1f5eda45`. La preuve locale
+`preparation-p08-outils/rejeu-groupe-exact/reponses/lot-groupe-rejoue.json`
+a pour SHA-256 `ac0a5c5d4f580ddbcd8f41348db3a50e4de66530ee307158839c736bd49a6ed7`.
+Le checkout de preuve est propre. La revue groupée de plusieurs outils
+attend les offres P08. Le quatrième groupe de la troisième vague ne
+livre aucun port admissible. Le groupe `52582820184` poursuit les envois.
