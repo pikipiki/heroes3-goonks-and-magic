@@ -15473,11 +15473,12 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "tests/quality/vitest.config.mjs": {
+  "tests/quality/vitest.config.mts": {
     "control": "facade",
-    "evidence": "tests/quality/vitest-settings.test.mts",
+    "evidence": "Façade TypeScript qui réexporte les réglages Vitest. Mêmes trois projets, mêmes suites découvertes et mêmes seuils.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/vitest.config.mjs"
   },
   "tests/quality/vitest.storybook.config.mjs": {
     "control": "vitest",

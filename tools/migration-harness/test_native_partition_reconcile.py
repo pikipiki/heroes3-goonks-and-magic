@@ -40,7 +40,7 @@ class NativePartitionTests(unittest.TestCase):
 
 class MissingConfigTests(unittest.TestCase):
     def setUp(self):
-        self.relative='tests/quality/vitest.config.mjs';self.path='/checkout/'+self.relative
+        self.relative='tests/quality/vitest.config.mts';self.path='/checkout/'+self.relative
         self.hashes={self.relative:'a'*64,'tests/quality/covered-modules.mts':'b'*64}
         self.native={'path':self.path,'statementMap':{'0':{'start':{'line':1}}},'fnMap':{'0':{}},'branchMap':{'0':{'locations':[{}]}},'s':{'0':1},'f':{'0':1},'b':{'0':[1]}}
         self.metrics={key:{'total':1,'covered':1,'skipped':0,'pct':100} for key in ('lines','statements','functions','branches')}

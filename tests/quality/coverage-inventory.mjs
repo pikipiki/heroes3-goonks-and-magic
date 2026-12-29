@@ -87,7 +87,7 @@ execFileSync(
     join(qualityDirectory, 'node_modules/vitest/vitest.mjs'),
     'run',
     '--config',
-    join(qualityDirectory, 'vitest.config.mjs'),
+    join(qualityDirectory, 'vitest.config.mts'),
     '--maxWorkers=2',
     '--coverage.enabled',
     `--coverage.reportsDirectory=${directory}`,

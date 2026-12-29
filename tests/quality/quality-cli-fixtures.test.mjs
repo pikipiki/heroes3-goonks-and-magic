@@ -289,7 +289,7 @@ function makeInventoryExample(root) {
   )
   put(
     root,
-    `${quality}vitest.config.mjs`,
+    `${quality}vitest.config.mts`,
     "import { defineConfig } from 'vitest/config'\nexport default defineConfig({test:{include:['tests/quality/fixture.test.mjs'],coverage:{provider:'v8',reporter:['json-summary']}}})\n",
   )
   put(

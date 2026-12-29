@@ -7,7 +7,7 @@ Ce contrôle s'exécute dans le runner de validation **sans clé API**, jamais d
 Copier `import-guard*.mjs` dans `tools/migration-harness/` sur le lot candidat, sans modification de production. Installer uniquement les dépendances épinglées du checkout qualité sur le runner, puis exécuter depuis sa racine :
 
 ```sh
-node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mjs --project node --maxWorkers=1 tests/quality/import-guard.test.mjs tests/quality/import-guard-cli.test.mjs
+node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mts --project node --maxWorkers=1 tests/quality/import-guard.test.mjs tests/quality/import-guard-cli.test.mjs
 node tools/migration-harness/import-guard-cli.mjs < "$RUNNER_TEMP/envelope.json"
 ```
 

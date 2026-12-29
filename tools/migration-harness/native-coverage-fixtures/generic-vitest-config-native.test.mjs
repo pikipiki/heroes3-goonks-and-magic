@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { resolve } from 'node:path'
-import config from '../../../tests/quality/vitest.config.mjs'
+import config from '../../../tests/quality/vitest.config.mts'
 import { coveredModules } from '../../../tests/quality/covered-modules.mts'
 
 const plugin = config.plugins[0]

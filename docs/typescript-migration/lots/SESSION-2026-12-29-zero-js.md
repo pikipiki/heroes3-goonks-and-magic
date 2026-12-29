@@ -749,3 +749,8 @@ dimensions. Les candidats des états du recrutement, de la grotte et
 des améliorations mobiles restent en attente. Leurs parcours échouent
 déjà avec les sources JavaScript sur un attribut accessible, un libellé
 de langue ou la forme de la commande moteur.
+
+La façade Vitest est chargée depuis TypeScript sans changer ses réglages
+ni ses trois projets. Les 30 cas Vitest gardent leurs résultats, tout
+comme les trois cas du témoin de configuration et les 18 tests Python
+du rapprochement natif.

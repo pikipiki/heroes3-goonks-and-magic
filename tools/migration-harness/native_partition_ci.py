@@ -8,7 +8,7 @@ from pathlib import Path
 from native_partition_reconcile import map_metrics, reconcile_empty, reconcile_missing_config, require, sha
 
 LOTS = {
-    'vitest-config': ('tests/quality/vitest.config.mjs', 'generic-vitest-config-native.test.mjs', ('tests/quality/covered-modules.mts',)),
+    'vitest-config': ('tests/quality/vitest.config.mts', 'generic-vitest-config-native.test.mjs', ('tests/quality/covered-modules.mts',)),
     'storybook': ('tests/quality/vitest.storybook.config.mjs', 'storybook-config-native.mjs', ('tests/quality/.storybook/main.mjs',)),
     'config': ('prettier.config.mts', 'generic-config-coverage.test.mjs', ()),
     'rule-timeout': ('tests/quality/no-set-timeout.mts', 'generic-coverage-rule.test.mjs', ('tests/quality/restrict-identifier.mjs',)),
@@ -69,7 +69,7 @@ def merge(root, prior, artifacts, output, revision, run):
     inputs, hashes = {}, {}
     config_input = None; config_hashes = None
     selected = subprocess.check_output(['node', '--input-type=module', '-e', "import { coveredModules } from './tests/quality/covered-modules.mts'; console.log(JSON.stringify(coveredModules))"], cwd=root, text=True)
-    require(json.loads(selected).count('tests/quality/vitest.config.mjs') == 1, 'config not selected exactly once')
+    require(json.loads(selected).count('tests/quality/vitest.config.mts') == 1, 'config not selected exactly once')
     for lot,(path,_,dependencies) in LOTS.items():
         artifact = artifacts / ('native-' + lot)
         proof = json.loads((artifact / 'proof.json').read_text())
