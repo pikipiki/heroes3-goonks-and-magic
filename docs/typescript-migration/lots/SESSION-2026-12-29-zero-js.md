@@ -1754,3 +1754,22 @@ Le SHA-256 du plan est
 `1d335fb0e19a3a685c2cc9c01980349bc06d9fea59e59899333a92e79439388a`.
 Le lanceur `run-suite-p08-apres-sixieme.sh` attend le dernier reçu
 P09 réconcilié et vérifie à nouveau les six sources avant envoi.
+
+
+Le plan d’intégration P08 a été testé sur une copie de contrôle
+de `f1f5eda45`. Le port témoin de capture vérifie six fichiers
+du contenu et ajoute les références G2 et les inventaires pour
+dix fichiers au total. Le décompte de cette copie passe de 1064 à
+1063 fichiers actifs. Le lint, le format et le strict qualité
+passent. La copie a été rendue propre. Le rapport
+`rejeu-contenu-p08-exact/integration-verifiee.json` porte le SHA-256
+`b1b2aadd5f9a7fd686f5eaf70e5e064e1952209da9666c8631e4c57f9ce23e2d`.
+La vérification du plan attend maintenant le reçu du lot P08.
+
+La septième vague P09 prépare 50 sources publiques et 248 cas.
+La suite de qualification modifiée sur la branche publique a
+rejoué ses onze cas à l’identique. Le SHA-256 du plan est
+`39cc23b97dfc328da755fae78fca62a4110cdc7933f237cce3e08d32cffd4a9d`.
+Son lanceur attend le rejeu des six outils P08. La qualification
+GitHub attend une révision intégrée qui atteint 150 ports et
+vérifie l’état de `main` avant tout contrôle.
