@@ -14,6 +14,7 @@ import {
 import { inferAssignmentAnnotations } from './infer-mechanical-assignments.mts'
 import { inferCandidates } from './infer-mechanical-parameters.mts'
 import { inferDictionaryAnnotations } from './infer-mechanical-dictionaries.mts'
+import { inferTypeImports } from './infer-mechanical-type-imports.mts'
 import { inferStyleAnnotations } from './infer-mechanical-style.mts'
 import { inferVitestCaseTypes } from './infer-mechanical-test-cases.mts'
 import {
@@ -159,10 +160,12 @@ function inferredCandidates(
     }
   }
 
-  const project =
+  const localSources = new Map([...inferred, ...localAnnotations])
+  const localProject =
     localAnnotations.size === 0
       ? initial
-      : virtualProject(new Map([...inferred, ...localAnnotations]), options)
+      : virtualProject(localSources, options)
+  const project = inferTypeImports(localProject, localSources)
   const checker = project.getTypeChecker()
   const changes = new Map<string, string>()
   for (const [filename, original] of virtual) {

@@ -1302,3 +1302,18 @@ passent. C’est le 28e port du lot. Le pilote initial reste à
 5 réussites sur 20. Le nouvel essai poursuit sa deuxième vague.
 Le témoin de confirmation du combat reste différé pour un accès
 indexé et une propriété de contrôle que le type ne garantit pas.
+
+Le harnais mécanique complète les types importables sans ambiguïté
+depuis les imports existants. Quatre nouveaux cas contrôlent
+l’inférence, l’effacement et le refus d’une résolution ambiguë,
+d’une valeur d’exécution ou d’un emplacement avec commentaire.
+Les 33 tests ciblés, le projet qualité strict et le lint passent.
+Le relevé `infer-type-imports-mecanique.ndjson` contient 36
+diagnostics réévalués, sans port supplémentaire admissible.
+
+La sélection conditionnelle `vague50-restreinte-attend-seuil.json`
+exclut les 20 fichiers du nouvel essai et conserve 30 références
+existantes. Vingt autres références vertes la complètent, avec
+393 cas au total. Les preuves sont dans
+`/private/tmp/goonk-261229-deepseek-flash-v3`. La branche de travail
+conserve ses 28 ports et la prochaine vague attend 15 réussites.

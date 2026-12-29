@@ -1600,3 +1600,10 @@ La relecture du reliquat du premier pilote a permis de récupérer la
 suite d’équipement et d’autorisations via ses annotations seulement.
 Elle conserve ses quatre cas et porte le deuxième lot à 28 ports.
 Il reste 1108 fichiers JavaScript actifs sur sa branche.
+
+La passe gratuite sait maintenant importer, en `import type`, un
+type manquant exporté sans ambiguïté par une dépendance déjà importée.
+La vérification ciblée de 36 fichiers affine les diagnostics et
+laisse les conversions qui échouent aux contrôles dans la file active.
+La prochaine sélection de 50 est distincte du nouvel essai. Ses
+393 cas de référence passent. Son envoi attend toujours le seuil de 15.

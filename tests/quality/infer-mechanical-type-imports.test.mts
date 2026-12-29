@@ -1,0 +1,62 @@
+import { resolve } from 'node:path'
+
+import { expect, test } from 'vitest'
+
+import { sameErasedModule } from './check-erased-module.mts'
+import { inferExistingTypeImports } from './infer-mechanical-type-imports.mts'
+import {
+  compilerOptions,
+  virtualProject,
+} from './mechanical-typescript-project.mts'
+
+const FILENAME = resolve(import.meta.dirname, 'type-imports-probe.mts')
+const OPTIONS = compilerOptions()
+
+function annotate(text: string): string {
+  const project = virtualProject(new Map([[FILENAME, text]]), OPTIONS)
+  const source = project.getSourceFile(FILENAME)
+  if (!source) {
+    throw new Error('Missing fixture source')
+  }
+
+  const checker = project.getTypeChecker()
+  const diagnostics = project.getSemanticDiagnostics(source)
+
+  return inferExistingTypeImports(source, checker, diagnostics)
+}
+
+test('imports an inferred type from a module already used by the source', () => {
+  const original = `import { createHash } from 'node:crypto'
+import { basename } from 'node:path'
+export function digest(contents) {
+  return createHash('sha256').update(contents).digest('hex') + basename('test')
+}`
+  const inferred = original.replace(
+    '(contents)',
+    '(contents: BinaryLike): string',
+  )
+  const candidate = annotate(inferred)
+  const project = virtualProject(new Map([[FILENAME, candidate]]), OPTIONS)
+
+  expect(candidate).toContain(`import { basename } from 'node:path'
+import type { BinaryLike } from "node:crypto"`)
+  expect(sameErasedModule(original, candidate)).toBe(true)
+  expect(project.getSemanticDiagnostics()).toEqual([])
+})
+
+test.each([
+  [
+    'a missing runtime binding',
+    `import { createHash } from 'node:crypto'\nexport const result = BinaryLike`,
+  ],
+  [
+    'a type exported by two used specifiers',
+    `import { createHash } from 'node:crypto'\nimport 'crypto'\nexport type Payload = BinaryLike`,
+  ],
+  [
+    'a comment associated with the last import',
+    `import { createHash } from 'node:crypto' // retained\nexport type Payload = BinaryLike`,
+  ],
+])('leaves %s for review', (_label, original) => {
+  expect(annotate(original)).toBe(original)
+})
