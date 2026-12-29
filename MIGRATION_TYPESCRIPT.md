@@ -26,7 +26,7 @@ Le contrat commun des parcours natifs décrit le navigateur, les
 actions de test, les services WoG et l’état réellement publié
 par le moteur.
 Le parcours des machines de guerre est typé et ses deux cas
-Chromium ont été rejoués à l’identique. Le lot totalise 76 ports.
+Chromium ont été rejoués à l’identique.
 Le contrat de la fixture de combat mobile permet le port du témoin
 d’aperçu de résurrection avec le même cas et le même AST exécutable.
 La liste des trois unités par défaut retire 24 diagnostics des offres
@@ -1769,3 +1769,8 @@ Le lot compte 80 ports et 1056 fichiers JavaScript actifs.
 Les reçus GitHub vérifiés vont de `52564091711` à `52578626018`.
 Les autres offres restent différées avec leurs diagnostics.
 Poursuivre les vagues et qualifier le lot groupé avant publication.
+
+Le test de surveillance des mises à jour hors ligne est repris après
+deux corrections DeepSeek. Le lot totalise 81 ports et laisse 1055
+fichiers JavaScript actifs. Les 22 cas hors ligne passent, dont les
+quatre cas exacts du témoin migré.

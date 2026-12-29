@@ -6,6 +6,8 @@ import {
   stubBrowser,
 } from './offline-release-fixtures.mjs'
 
+declare const navigator: { onLine: boolean }
+
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] })
 })

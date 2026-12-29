@@ -1788,3 +1788,12 @@ Le lot compte 80 ports et 1056 fichiers JavaScript actifs.
 Les reçus GitHub vérifiés vont de `52564091711` à `52578626018`.
 Les autres offres restent différées avec leurs diagnostics.
 Poursuivre les vagues et qualifier le lot groupé avant publication.
+
+Le contrat des fixtures de mise à jour hors ligne décrit leur worker,
+l’inscription et les événements de la page. Pour le témoin de
+surveillance, la déclaration locale de `navigator` décrit le faux objet
+dont la fixture rend `onLine` modifiable. L’exécution et les assertions
+sont identiques. Les 22 cas des trois suites passent, dont le rejeu exact
+des quatre cas migrés. Le projet qualité strict et le lint passent.
+Le lot compte 81 ports et laisse 1055 fichiers JavaScript actifs.
+Poursuivre la troisième vague avant qualification du lot groupé.
