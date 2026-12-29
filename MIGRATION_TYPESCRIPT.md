@@ -1204,3 +1204,8 @@ Deux conversions supplémentaires sont sauvegardées dans la branche
 précédente. Leurs témoins échouent aux mêmes assertions sur `main`.
 La dernière publication vérifiée reste `de105178` et les six lots
 d’architecture sont toujours en attente de la clôture publiée de P10.
+
+La reprise P09 est sur `af80ba88b`. Les huit helpers ont leur
+[dernier tour en cours](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52509029371).
+Le pilote révisé et son rejeu attendent la revue des offres et le
+rapprochement du registre. Les 41 tests privés du correctif passent.

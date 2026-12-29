@@ -792,3 +792,14 @@ sont vérifiés. Le pilote révisé a 20 fichiers, 104 cas verts, 143
 diagnostics, 92 contrats et sept suggestions. Il attend toujours la
 réconciliation de la correction `52498988683`. Aucune publication
 n’a été déclenchée pour le deuxième lot.
+
+La correction `52498988683` est réconciliée et ses trois réponses
+exploitables ont été relues. La revue n’a admis aucun helper. Le
+[dernier tour 52509029371](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52509029371)
+est actif sur `28ffc068`. Le prochain pilote utilise `d592937`, qui
+contrôle l’observation des règlements successifs et conserve les
+écritures historiques, avec 41 tests privés verts. La pause entre
+écritures suit les [règles de débit GitHub](https://docs.github.com/en/graphql/overview/rate-limits-and-query-limits-for-the-graphql-api).
+Le suivi local attend ce dernier tour, puis le pilote révisé de 20
+fichiers et son rejeu automatique. La branche de reprise du lot est
+`af80ba88b`. La publication reste sur `de105178`.
