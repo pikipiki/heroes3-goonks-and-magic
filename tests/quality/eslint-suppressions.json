@@ -2721,7 +2721,7 @@
       "count": 1
     }
   },
-  "tests/fixtures/era-gameplay/henchmen-math/test-math.cjs": {
+  "tests/fixtures/era-gameplay/henchmen-math/test-math.cts": {
     "id-length": {
       "count": 1
     }

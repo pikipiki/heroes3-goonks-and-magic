@@ -1096,7 +1096,7 @@
       "a666a030458f7d7f7f59b71569feb1cfaf05e5747999e3f9cf4ab72f11cb069b": 1,
       "d53b4382ca4e94f0378b7a0920ab0a33a06a3154755b86247400e82d992f629e": 1
     },
-    "tests/fixtures/era-gameplay/henchmen-math/test-math.cjs": {
+    "tests/fixtures/era-gameplay/henchmen-math/test-math.cts": {
       "106f1929c493e6c597b6b1f4c1c680ff666fcd0ee655c1545c45db8df0675385": 1
     },
     "tests/game-storage.test.mjs": {

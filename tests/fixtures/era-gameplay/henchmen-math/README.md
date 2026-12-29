@@ -1,6 +1,6 @@
 Bounded Henchmen math regression fixture
 
-The test suite runs `node test-math.cjs work/vcmi-wasm/lib/era/EraHenchmanRules.h` from the project root. No DLL, Windows bytecode,
+The test suite runs `node tests/fixtures/era-gameplay/henchmen-math/test-math.cts work/vcmi-wasm/lib/era/EraHenchmanRules.h` from the project root. No DLL, Windows bytecode,
 Emscripten installation or extracted ELF is needed at runtime. The optional
 header path makes an outdated probe fail explicitly after the source changes.
 

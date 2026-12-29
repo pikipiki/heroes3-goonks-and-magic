@@ -11632,15 +11632,16 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "tests/fixtures/era-gameplay/henchmen-math/test-math.cjs": {
-    "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174",
+  "tests/fixtures/era-gameplay/henchmen-math/test-math.cts": {
+    "evidence": "Typage CommonJS strict et arbre exécutable identique. Le probe autonome garde ses 452 vérifications.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/fixtures/era-gameplay/henchmen-math/test-math.cjs"
   },
   "tests/fixtures/era-gameplay/henchmen-math/wasm-model.js": {
-    "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174",
+    "evidence": "tests/fixtures/era-gameplay/henchmen-math/provenance.json donne la commande em++ et l’empreinte de cette sortie inchangée.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "generated_reproducible"
   },
   "tests/fixtures/package-manager-proof/verify.mjs": {
     "evidence": "Generic historical npm fingerprint binding fixture; imported only by test proof/test binding checks.",

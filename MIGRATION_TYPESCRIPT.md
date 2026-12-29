@@ -1045,3 +1045,10 @@ gelés gardent leurs imports d’origine. Le lanceur résout le chemin typé à
 partir du registre si l’ancien module est absent. Le contrôle Node du
 lanceur garde ses quatre cas et l’AST exécutable de la fixture est identique.
 Le rejeu du troisième parcours utilise sa référence Git historique.
+
+Le probe de calcul des compagnons passe en CommonJS TypeScript strict.
+Les deux tests qui le lancent et les 452 vérifications du probe autonome
+gardent leur résultat. Le fichier produit par Emscripten reste identique
+à l’empreinte de sa provenance, avec sa commande de compilation. Les
+anciens rapports de calcul et d’expérience conservent leurs empreintes.
+Le registre lie la source typée au fichier exécutable historique.

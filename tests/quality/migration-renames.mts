@@ -67,6 +67,10 @@ function configuredRoles(root: string, revision: string): Map<string, string> {
 }
 
 function predecessor(destination: string): string {
+  if (destination.endsWith('.cts')) {
+    return destination.replace(/\.cts$/u, '.cjs')
+  }
+
   if (destination.endsWith('.tsx')) {
     return destination.replace(/\.tsx$/u, '.jsx')
   }
@@ -99,7 +103,7 @@ export function verifiedMigrationRenames(
   }
 
   const pairs = [...paths].filter(([path, status]) => {
-    const supported = path.endsWith('.mts') || path.endsWith('.tsx')
+    const supported = /\.(?:mts|cts|tsx)$/u.test(path)
     return supported && status === 'A' && paths.get(predecessor(path)) === 'D'
   })
   if (pairs.length === 0) {

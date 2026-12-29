@@ -27,7 +27,6 @@
   "scripts/era-bridge/roster8": 74,
   "tests": 242,
   "tests/fixtures/era-gameplay": 1,
-  "tests/fixtures/era-gameplay/henchmen-math": 2,
   "tests/fixtures/package-manager-proof": 1,
   "tests/quality/.storybook": 2,
   "tests/quality": 524,

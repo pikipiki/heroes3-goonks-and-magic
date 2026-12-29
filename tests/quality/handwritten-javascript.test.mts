@@ -23,6 +23,7 @@ beforeEach(() => {
       'src/ui/theme.mjs',
       'web/engine/orders.mjs',
       'web/opfs-worker.js',
+      'tests/fixtures/era-gameplay/henchmen-math/wasm-model.js',
       'web/ui/theme.json',
       '',
     ].join('\0'),

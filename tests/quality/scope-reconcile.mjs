@@ -21,7 +21,7 @@ const metrics = ['lines', 'statements', 'functions', 'branches']
 const active = (role) => role === 'active_source' || role === 'active_tool'
 const unique = (values) => [...new Set(values)].sort()
 const trackedExtension =
-  /(?:\.(?:mjs|jsx|js|cjs)|(?<!\.d|\.types)\.mts|^src\/.+(?<!\.d|\.types)\.tsx?)$/u
+  /(?:\.(?:mjs|jsx|js|cjs)|(?<!\.d|\.types)\.[mc]ts|^src\/.+(?<!\.d|\.types)\.tsx?)$/u
 const handwrittenExtension = /\.[cm]?jsx?$/u
 
 export function baselineEntries(csv) {
@@ -281,7 +281,7 @@ if (
     )
   const tracked = execFileSync(
     'git',
-    ['ls-files', '-z', '*.mjs', '*.jsx', '*.js', '*.cjs', '*.mts', 'src/*.ts*'],
+    ['ls-files', '-z', '*.[mc]js', '*.jsx', '*.js', '*.[mc]ts', 'src/*.ts*'],
     { cwd: root, encoding: 'utf8' },
   )
     .split('\0')

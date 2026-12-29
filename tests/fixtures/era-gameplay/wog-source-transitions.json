@@ -1782,5 +1782,12 @@
     "replacementSources": {
       "src/utils/radar-runtime.mts": "e7b37dd6c236cac906a7fc863d068287fd77d8104d7c7a441c2124a48556fc28"
     }
+  },
+  "tests/fixtures/era-gameplay/henchmen-math/test-math.cjs": {
+    "current": "4b114fe02e014dd7554714b8f13633883e550fb1e87b3739c7f286bb6a379daa",
+    "previous": [],
+    "replacementSources": {
+      "tests/fixtures/era-gameplay/henchmen-math/test-math.cts": "2265e2a6cda912e43612a60e9c17e5a4a0f12721f8a1848d926703a4523e98db"
+    }
   }
 }

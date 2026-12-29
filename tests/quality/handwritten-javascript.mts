@@ -8,6 +8,8 @@ import { git } from './git-quality.mjs'
 
 export const JAVASCRIPT_BASELINE =
   'tests/quality/handwritten-javascript-baseline.json'
+const GENERATED_NATIVE_PROBE =
+  'tests/fixtures/era-gameplay/henchmen-math/wasm-model.js'
 const GENERATED_CATALOGS = [
   'generated/web/campaign-media-data.mjs',
   'generated/web/campaign-movie-data.mjs',
@@ -94,7 +96,10 @@ function handwrittenJavascript(
     sources.map((source) => storedModule(source, generatedWeb)),
   )
 
-  for (const output of GENERATED_CATALOGS.concat(NATIVE_BRIDGE_OUTPUTS)) {
+  for (const output of GENERATED_CATALOGS.concat(
+    NATIVE_BRIDGE_OUTPUTS,
+    GENERATED_NATIVE_PROBE,
+  )) {
     emitted.add(output)
   }
 

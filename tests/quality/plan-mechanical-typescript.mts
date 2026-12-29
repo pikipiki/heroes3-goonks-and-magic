@@ -20,6 +20,11 @@ const REPOSITORY = fileURLToPath(new URL('../..', import.meta.url))
 const QUALITY_CONFIG = resolve(REPOSITORY, 'tsconfig.quality.json')
 const SCOPE_COMMAND = 'tests/quality/scope-reconcile.mjs'
 const BATCH_SIZE = 50
+const REPLACEMENT_SUFFIX = new Map([
+  ['.cjs', '.cts'],
+  ['.mjs', '.mts'],
+  ['.jsx', '.tsx'],
+])
 const ACTIVE_SCOPE = z.object({
   active_source: z.array(z.string()),
   active_tool: z.array(z.string()),
@@ -47,7 +52,7 @@ function candidates(requested: readonly string[]): string[] {
   const tooling =
     /^(?:scripts\/|tests\/|tools\/|work\/browser-tests\/|docs\/design-prototypes\/|docs\/ui-audit\/|prettier\.config)/u
   const supported = planned.filter((path) => {
-    const supportedExtension = /\.(?:mjs|jsx)$/u.test(path)
+    const supportedExtension = REPLACEMENT_SUFFIX.has(extname(path))
 
     return supportedExtension && tooling.test(path)
   })
@@ -69,7 +74,10 @@ function candidates(requested: readonly string[]): string[] {
 
 function replacement(path: string): string {
   const suffix = extname(path)
-  const target = suffix === '.jsx' ? '.tsx' : '.mts'
+  const target = REPLACEMENT_SUFFIX.get(suffix)
+  if (!target) {
+    throw new Error('Unsupported JavaScript source: ' + path)
+  }
 
   return resolve(REPOSITORY, path.slice(0, -suffix.length) + target)
 }

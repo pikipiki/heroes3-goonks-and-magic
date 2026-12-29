@@ -41,7 +41,17 @@ function frozenSources(): Set<string> {
 function trackedScripts(): string[] {
   const serialized = execFileSync(
     'git',
-    ['ls-files', '-z', '*.mjs', '*.mts', '*.js', '*.jsx', '*.tsx'],
+    [
+      'ls-files',
+      '-z',
+      '*.mjs',
+      '*.mts',
+      '*.cjs',
+      '*.cts',
+      '*.js',
+      '*.jsx',
+      '*.tsx',
+    ],
     {
       cwd: ROOT,
       encoding: 'utf8',
@@ -113,7 +123,7 @@ export function planMechanicalImports(
 
     const annotated = moved && proposals.has(path)
     const jsx = path.endsWith('.jsx') || path.endsWith('.tsx')
-    const typed = path.endsWith('.mts') || annotated
+    const typed = /\.[mc]ts$/u.test(path) || annotated
     const hasNodeTypes = typed && !jsx
     const executable = hasNodeTypes
       ? stripTypeScriptTypes(candidate, { mode: 'strip' })
