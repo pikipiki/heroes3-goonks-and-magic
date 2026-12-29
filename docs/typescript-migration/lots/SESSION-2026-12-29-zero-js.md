@@ -690,3 +690,19 @@ authentifié. La déclaration des deux constantes de capture stable
 répare l’inventaire AST des commentaires dans ce deuxième lot.
 La [qualification du premier lot](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52492400395)
 reste en cours. `origin/main` sert encore le lot P07 `cb86ff7c`.
+
+La qualification [52492400395](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52492400395)
+sur `4d2e9013` est verte, avec les comparaisons terminées. Le
+premier lot de 150 ports a été poussé sur `main` à `de1051787d9843698747b9153cb5a3436f00ac4a`.
+La [publication 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
+et le reçu Safari restent à vérifier.
+
+La priorité P08 à P10 passe à DeepSeek Flash. Le transport privé
+`2077ce1` impose zéro réservation ouverte avant le prochain
+envoi et réconcilie chaque vague. Le répartiteur privé `d0f82c3`
+prépare les deux corrections de tous les refus. Les 37 tests du
+registre passent. La [première vague de sept helpers](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52496837538)
+utilise déjà le mode faible avec les diagnostics et signatures du
+compilateur. Le pilote de 20 tests suivra les helpers. La cible
+est 16 réussites et la porte des vagues de 50 est de 15 réussites.
+Le deuxième lot conserve ses 20 ports préparés sur `f518289f`.

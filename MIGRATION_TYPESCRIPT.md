@@ -4,6 +4,47 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## Priorité du 29 décembre pour la suite P08 à P10
+
+DeepSeek Flash produit les ports des scripts et des tests courants.
+Codex prépare les contrats partagés et les dépendances, améliore le
+harnais, relit les offres, vérifie les résultats et pilote les lots.
+Les interventions directes se limitent aux helpers et contrats qui
+débloqueront plusieurs fichiers, aux fichiers résiduels après deux
+corrections, puis à C01–C04 et P10.
+
+Traiter d’abord les helpers et les contrats de mocks dans l’ordre
+de leurs dépendances. Pour chaque envoi, fournir les diagnostics
+TypeScript strict de la copie `.mts` avec leurs positions, ainsi que
+les signatures des imports utiles. Le prompt système fixe impose les
+`import type` groupés après les imports de valeurs, les types de retour,
+l’identité du code et des assertions, et un blocage expliqué si le
+mock exige une modification d’exécution. Utiliser Flash avec réflexion
+activée et effort `low` dès l’envoi initial.
+
+Le registre durable réconcilie chaque vague, avec zéro réservation
+ouverte avant la suivante et huit envois simultanés au plus. Les
+diagnostics TypeScript, ESLint et de syntaxe accompagnent chaque offre
+refusée aux deux tours de correction. Préserver les dépenses déjà
+comptabilisées. Si le service devient indisponible durablement ou que
+son solde est épuisé, le consigner et reprendre directement.
+
+Relancer un pilote de 20 tests après le traitement des helpers.
+L’objectif est 16 réussites sur 20. Déclencher les vagues de 50 à
+partir de 15 réussites sur 20 après les deux corrections possibles,
+avec une passe mécanique gratuite en amont. Pour chaque port,
+vérifier le strict, le lint et ses références, l’AST effacé et le
+nombre exact des tests exécutés et réussis. Qualifier et publier
+des lots de 150 à 300 avec une seule vérification complète, une
+publication et Safari quand l’empreinte publique le requiert.
+
+Préserver les 1063 fichiers gelés, toutes les branches, les sauvegardes,
+les tests et les seuils. B00–B06 reste prêt sur la branche vérifiée
+`9ce5e52` sans déploiement Render. Terminer l’audit des sources actives,
+les 15 prototypes, les comparaisons de performance, la qualification
+P10 et les preuves Pages et Safari finales. Pousser le relais après
+chaque lot.
+
 ## Plan optimisé du 29 décembre
 
 L’étape 0 précède les lots de conversion. Elle authentifie la réutilisation
