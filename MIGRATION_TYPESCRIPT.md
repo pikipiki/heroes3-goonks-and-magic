@@ -10,7 +10,7 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 1136 fichiers JavaScript actifs. Les preuves exactes sont
 [Pages 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
-Le deuxième lot est poussé sur `730665dbc` avec 70 ports et 1066 fichiers
+Le deuxième lot est poussé sur `d6d955892` avec 70 ports et 1066 fichiers
 actifs. La branche de reprise est `migration/zero-js-tools-ready-261229`.
 Les neuf ports et 94 cas du troisième essai ouvrent les vagues au seuil
 de huit sur 20. Quatre sélections distinctes de 50 fichiers sont
@@ -29,6 +29,10 @@ migrés. Le [premier groupe de la deuxième vague](https://github.com/pikipiki/h
 est lancé avec les diagnostics et signatures actualisés. Le
 témoin des Dragonlings de rouille y passe ses deux cas avec la
 configuration TUM locale vérifiée.
+Le [cinquième groupe](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52567243891)
+a rejoué trois cas du combat vertical. Le reviewer reconnaît les
+directives TypeScript dans les commentaires des offres et laisse
+les autres portes contrôler les textes des témoins.
 Une sélection P08 de 50 outils est prête
 avec 54 suites de référence vertes. Ses envois et relectures sont
 en file après les quatre vagues P09. Le pré-commit accepte les
