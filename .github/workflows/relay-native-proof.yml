@@ -1,0 +1,60 @@
+name: Vérifier le relais TypeScript avec le moteur natif
+on:
+  push:
+    branches: ['proof/relay-native-261229']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /game-data/
+            /generated/web/
+            /maps/
+            /mod/
+            /scripts/
+            /work/browser-tests/native-match-server.mjs
+            /work/browser-tests/native-match-messages.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: pikipiki/heroes-goonk-relay
+          ref: 08c3c661c2a12476e4917654b16a6eeb281e5c6e
+          persist-credentials: false
+          path: relay
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Restore the authenticated candidate native engine
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          revision=a01b00ed5067bb6774fe4b35a400ad3d05b44268
+          artifact=18116636646
+          digest=3c41282842aa3f4171b3e7dca8bc7ba67a508ce7a773a94377ad0b0762fac732
+          job=162263620508
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$job" | jq -e --arg revision "$revision" '.head_sha == $revision and .conclusion == "success" and .run_id == 52452543922'
+          gh api --allow-escape-sequences "repos/$GITHUB_REPOSITORY/actions/jobs/$job/logs" > "$RUNNER_TEMP/native-producer.log"
+          grep -Fq "Artifact ID $artifact" "$RUNNER_TEMP/native-producer.log"
+          grep -Fq "SHA256 digest of uploaded artifact zip is $digest" "$RUNNER_TEMP/native-producer.log"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$RUNNER_TEMP/native.zip"
+          printf '%s  %s\n' "$digest" "$RUNNER_TEMP/native.zip" | sha256sum --check
+          mkdir "$RUNNER_TEMP/native-proof" "$RUNNER_TEMP/native-engine"
+          unzip -q "$RUNNER_TEMP/native.zip" -d "$RUNNER_TEMP/native-proof"
+          cd "$RUNNER_TEMP/native-proof"
+          test "$(cat source-sha.txt)" = "$revision"
+          sha256sum --check server.sha256
+          tar -xf server.tar -C "$RUNNER_TEMP/native-engine"
+      - name: Run the published game contract with the native engine
+        run: |
+          set -euo pipefail
+          npm --prefix relay ci --ignore-scripts
+          npm --prefix relay run check:types
+          node relay/scripts/check-game-contract.mts "$GITHUB_WORKSPACE" "$RUNNER_TEMP/native-engine/install/bin/vcmiserver"

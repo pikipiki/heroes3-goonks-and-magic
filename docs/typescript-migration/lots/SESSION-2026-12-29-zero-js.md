@@ -400,3 +400,10 @@ exécute les 1 036 tests Node sans échec, puis relève un import de type
 intercalé dans `dialog-session.mts`. Tous ses imports de types sont réunis
 et la référence baisse de six occurrences. Le code émis et les preuves de
 progression restent identiques à `02dc4970`.
+
+La branche de preuve B06 exécute le client du jeu contre `08c3c66` du
+relais et le moteur Linux produit par la qualification du mobile. Les
+empreintes du producteur, de son archive et de sa révision sont contrôlées
+avant ouverture des connexions locales. Cette branche sert uniquement
+au contrôle. L’intégration sans moteur Linux a déjà réussi sur la CI
+du relais `0b13ef0`.
