@@ -2170,3 +2170,10 @@ après retrait du JavaScript, avec les mêmes noms et 100 % aux
 quatre mesures pour le port. Le parcours natif importe le port
 et passe le contrôle de syntaxe. Les mesures du jeu réel devront
 être rejouées dans la qualification du prochain lot P09.
+
+Le registre de la branche P09 classe `battle-performance-budget.mts`
+dans les outils actifs et conserve le chemin du prédécesseur.
+L’inventaire JavaScript de cette branche passe de 85 à 84 outils
+actifs. La référence de lisibilité conserve les cinq écarts du même
+AST sous le nouveau chemin. Le rapprochement complet de l’inventaire
+attend aussi les entrées G0 du lot de 93 ports.

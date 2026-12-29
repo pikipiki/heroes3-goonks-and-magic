@@ -1596,7 +1596,7 @@
   "work/browser-tests/battle-losses-e2e.mjs goonk/plainReturnedObjects": 8,
   "work/browser-tests/battle-losses-native-e2e.mjs goonk/namedConditions": 1,
   "work/browser-tests/battle-losses-native-e2e.mjs goonk/namedSteps": 2,
-  "work/browser-tests/battle-performance-budget.mjs goonk/plainReturnedObjects": 5,
+  "work/browser-tests/battle-performance-budget.mts goonk/plainReturnedObjects": 5,
   "work/browser-tests/battle-performance-native-e2e.mjs goonk/plainReturnedObjects": 2,
   "work/browser-tests/battle-spell-estimates-e2e.mjs goonk/namedConditions": 2,
   "work/browser-tests/battle-spell-estimates-e2e.mjs goonk/namedSteps": 1,

@@ -16,6 +16,9 @@ TypeScript. Les deux cas gardent leurs noms et résultats et le
 module atteint 100 % aux quatre mesures. Le parcours natif et la
 liste des modules couverts ciblent le port. Rejouer le parcours
 de performance dans la qualification du prochain lot P09.
+Le registre G0 pointe sur le port et l’inventaire JavaScript
+recense un outil actif de moins. Le nombre d’écarts de lisibilité
+du module reste identique après le renommage.
 
 ## Priorité du 29 décembre pour la suite P08 à P10
 
