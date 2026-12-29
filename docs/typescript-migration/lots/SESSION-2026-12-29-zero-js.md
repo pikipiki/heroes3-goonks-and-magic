@@ -1508,3 +1508,18 @@ graphique sur les fixtures. La syntaxe du script shell passe.
 Rejouer les témoins visuels existants lors de l’intégration P08.
 Les six premiers groupes du premier tour de corrections DeepSeek
 n’ajoutent aucun port admissible. Le groupe `52589517095` est lancé.
+
+Le correctif `port-groupe.patch` du candidat build UI s’applique
+sur `3aac7d63a`. Il contient le port, ses appelants, les archives
+visuelles et le transfert de l’unique ancienne suppression `id-length`
+vers le chemin TypeScript. Le lint indexé confirme l’acceptation du
+renommage. Le strict passe dans les trois projets et les 20 cas
+Vitest conservent leurs noms et résultats, dont 12 cas d’archives.
+Aucun chemin gelé ne figure dans le correctif. Le SHA-256 du patch est
+`c8245e18938893181709c3ae13caa7e74a6276a764e7ebad4576a94fd5f2c943`.
+Le rapport `port-groupe-verifie.json` porte le SHA-256
+`03784fcd6ae18f3e06d5e5792692762eddab4f6369ebd720c34565148127d3f0`.
+Rejouer le correctif sur la base du lot P08 lors de son intégration.
+Le premier tour de corrections DeepSeek est clos. Le dernier tour
+reprend 49 offres à partir du groupe `52590092743`. Le témoin d’appui
+long demeure le seul port validé de cette vague à ce stade.
