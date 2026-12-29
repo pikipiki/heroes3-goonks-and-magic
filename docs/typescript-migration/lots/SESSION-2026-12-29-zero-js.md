@@ -803,3 +803,14 @@ contrôle l’observation des règlements successifs et conserve les
 Le suivi local attend ce dernier tour, puis le pilote révisé de 20
 fichiers et son rejeu automatique. La branche de reprise du lot est
 `af80ba88b`. La publication reste sur `de105178`.
+
+Le dernier tour `52509029371` a encore une réservation ouverte lors de
+la lecture authentifiée. L’échéance exacte est le 29 décembre à
+12 h 17 min 44 s UTC. Le job et les suivis locaux restent actifs.
+Une vague suivante est préparée gratuitement dans
+`/private/tmp/goonk-261229-deepseek-flash-v3/vague50-en-attente.json`,
+avec 50 fichiers et 248 cas de référence verts. Les preuves locales
+par suite TAP et Vitest sont dans les dossiers `next-fifty-baseline`,
+`next-fifty-extra-baseline` et `next-fifty-wide-baseline`. La sélection
+écarte les défaillances de référence et reste soumise au seuil du pilote
+avant tout envoi. La branche de reprise reste `af80ba88b`.

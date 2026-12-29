@@ -1209,3 +1209,9 @@ La reprise P09 est sur `af80ba88b`. Les huit helpers ont leur
 [dernier tour en cours](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52509029371).
 Le pilote révisé et son rejeu attendent la revue des offres et le
 rapprochement du registre. Les 41 tests privés du correctif passent.
+
+Le dernier tour des helpers garde une réservation ouverte. Elle devient
+admissible au rapprochement le 29 décembre à 13 h 17, heure de Paris,
+si le reçu reste absent. La sélection préparatoire de 50 autres fichiers
+compte 248 cas de référence verts. Elle reste conditionnée au résultat
+vérifié du pilote de 20 fichiers.
