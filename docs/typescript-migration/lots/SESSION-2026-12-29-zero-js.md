@@ -1364,3 +1364,11 @@ témoin des mises à jour hors ligne, repris après deux corrections,
 atteint 81 ports et laisse 1055 fichiers actifs sur `24fab513d`.
 Les quatre cas du témoin sont identiques et les 22 cas hors ligne
 passent. Reprendre le suivi de la troisième vague avant qualification.
+
+Sur `f05ddd899`, deux contrats acceptent l’absence explicite déjà gérée
+par les implémentations. Les 16 cas Node passent et la transition
+navigateur est émise à l’identique. Le premier groupe de la troisième
+vague ne livre aucun port admissible. Le rejeu anticipé de l’appui long
+valide son cas unique. Garder la source en place pour la troisième vague
+et consolider le témoin après ses reçus. Les 1063 fichiers gelés ont
+été comparés depuis `08b83da7` sans différence.
