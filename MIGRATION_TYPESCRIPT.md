@@ -23,7 +23,8 @@ et un port mécanique ont rejoint le lot, avec 33 cas à l’identique.
 Le premier tour de correction est en cours. Les premiers rejeux
 ont confirmé trois ports. Les preuves G2 et les parcours suivent
 les fichiers migrés. Une sélection P08 de 50 outils est prête
-avec 54 suites de référence vertes.
+avec 54 suites de référence vertes. Ses envois et relectures sont
+en file après les quatre vagues P09.
 Les six lots d’architecture attendent la clôture publiée de P10.
 
 ## Priorité du 29 décembre pour la suite P08 à P10

@@ -1094,3 +1094,16 @@ aux sources Git. Elles attendent un lanceur qui rejoue les témoins
 de chaque outil. Quatre autres outils ont des importateurs gelés
 et exigent de préserver ces anciens chemins. Aucune offre P08
 de cette sélection n’a été envoyée.
+
+Le lanceur `run-p08-apres-vagues.sh` attend l’intégration poussée
+de la quatrième vague P09. Il vérifie la révision, les 50 sources
+suivies et le dernier reçu réconcilié avant tout envoi. Le lanceur
+`preparation-p08-outils/attendre-rejeu-p08.sh` attend ensuite les
+offres réconciliées et rejoue leurs témoins sur la branche locale
+`migration/zero-js-tools-p08-261229`, dans
+`/private/tmp/goonk-p08-rejeu-261229`. Il conserve les verdicts
+dans `reponses/outils-rejoues.json` avant toute intégration.
+L’essai du lanceur sur le port mécanique de la capture d’écran
+confirme l’AST effacé, le lint, le strict et les dix mêmes cas.
+Cet essai est distinct des offres et n’a modifié aucun fichier
+suivi de la branche.
