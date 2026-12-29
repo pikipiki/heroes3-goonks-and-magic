@@ -50,6 +50,7 @@ export function compilerOptions(): CompilerOptions {
 export function virtualProject(
   virtual: ReadonlyMap<string, string>,
   options: CompilerOptions,
+  consumers: Iterable<string> = [],
 ): Program {
   const host = typescript.createCompilerHost(options)
   const nativeGetSourceFile = host.getSourceFile
@@ -82,7 +83,7 @@ export function virtualProject(
     resolve(REPOSITORY, 'src/browser/battle-sprite-bounds.d.mts'),
     resolve(REPOSITORY, 'src/browser/engine-globals.d.mts'),
   ]
-  const rootNames = [...virtual.keys(), ...engineContracts]
+  const rootNames = [...virtual.keys(), ...engineContracts, ...consumers]
   const project = typescript.createProgram(rootNames, options, host)
 
   return project

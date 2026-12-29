@@ -1084,3 +1084,20 @@ passent. Le
 [premier tour de correction des sept helpers](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52497293097)
 est déjà lancé. Préserver ses reçus et ses tentatives. La file
 d’attente d’architecture reste après la clôture publiée de P10.
+
+Après deux corrections, les sept premiers helpers n’ont donné
+aucun port admissible en l’état. Le contrôle utilise désormais le
+périmètre ESLint du dépôt et compile aussi les appelants TypeScript
+des helpers proposés. Cette vérification relève cinq incompatibilités
+de signature dans l’offre de capture stable. Les mocks Vitest
+de premier niveau suivent désormais le même changement d’extension
+que les imports, après preuve d’équivalence. Les onze tests ciblés
+passent. La déclaration des signaux reste hors du registre des
+sources exécutables et le recalcul du périmètre passe.
+
+La [vague suivante de huit helpers](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52498402883)
+est lancée avec 32768 jetons de sortie et effort faible. La
+publication [Pages du premier lot](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
+sur `de105178` est toujours en vérification. La priorité ESLint
+après P10 protège explicitement les archives et les anciens
+identifiants courts.

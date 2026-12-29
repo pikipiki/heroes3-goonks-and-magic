@@ -11,7 +11,57 @@ interface Replacement {
   readonly predecessor: string
 }
 
-function importedPath(node: Node): Expression | undefined {
+export function vitestFixtureSpecifier(
+  node: Node,
+  source: SourceFile,
+): Expression | undefined {
+  if (
+    !typescript.isCallExpression(node) ||
+    !typescript.isExpressionStatement(node.parent)
+  ) {
+    return undefined
+  }
+
+  if (
+    node.parent.parent !== source ||
+    !typescript.isPropertyAccessExpression(node.expression)
+  ) {
+    return undefined
+  }
+
+  const { expression, name } = node.expression
+  const mock = name.text === 'mock' || name.text === 'unmock'
+  if (!mock || !typescript.isIdentifier(expression)) {
+    return undefined
+  }
+
+  const imported = source.statements.some((statement) => {
+    if (
+      !typescript.isImportDeclaration(statement) ||
+      !typescript.isStringLiteral(statement.moduleSpecifier)
+    ) {
+      return false
+    }
+
+    const named = statement.importClause?.namedBindings
+    if (
+      statement.moduleSpecifier.text !== 'vitest' ||
+      !named ||
+      !typescript.isNamedImports(named)
+    ) {
+      return false
+    }
+
+    return named.elements.some(
+      ({ name, propertyName }) =>
+        (propertyName ?? name).text === 'vi' && name.text === expression.text,
+    )
+  })
+
+  return imported ? node.arguments[0] : undefined
+}
+
+function importedPath(node: Node, source: SourceFile): Expression | undefined {
   if (
     typescript.isImportDeclaration(node) ||
     typescript.isExportDeclaration(node)
@@ -26,7 +76,7 @@ function importedPath(node: Node): Expression | undefined {
     return node.arguments[0]
   }
 
-  return undefined
+  return vitestFixtureSpecifier(node, source)
 }
 
 function replacement(
@@ -68,7 +118,7 @@ export function rewriteMigrationImports(
   const occurrences: Replacement[] = []
 
   function collect(node: Node): void {
-    const path = importedPath(node)
+    const path = importedPath(node, file)
     if (path && typescript.isStringLiteral(path)) {
       const edit = replacement(path, file, moves)
       if (edit) {

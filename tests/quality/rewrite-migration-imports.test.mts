@@ -25,3 +25,23 @@ await import('fixture.mjs')`
   expect(text).toContain("await import('fixture.mjs')")
   expect(sameErasedModule(source, text, approvals)).toBe(true)
 })
+
+test('updates a top-level Vitest mock without rewriting unrelated mock calls', () => {
+  const source = `import { vi as runner } from 'vitest'
+runner.mock('./fixture.mjs', () => ({}))
+another.mock('./fixture.mjs')
+function check(runner) { runner.mock('./fixture.mjs') }`
+  const suite = resolve('tests/example.test.mts')
+  const moves = new Map([
+    [resolve('tests/fixture.mjs'), resolve('tests/fixture.mts')],
+  ])
+
+  const { text, approvals } = rewriteMigrationImports(suite, source, moves)
+
+  expect(text).toContain("runner.mock('./fixture.mts',")
+  expect(text).toContain("another.mock('./fixture.mjs')")
+  expect(text).toContain(
+    "function check(runner) { runner.mock('./fixture.mjs') }",
+  )
+  expect(sameErasedModule(source, text, approvals)).toBe(true)
+})

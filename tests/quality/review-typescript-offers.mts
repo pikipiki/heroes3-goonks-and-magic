@@ -7,7 +7,7 @@ import typescript from 'typescript'
 import { z } from 'zod'
 
 import { sameErasedModule } from './check-erased-module.mts'
-import { structureProblems } from './code-structure.mts'
+import { typedConsumers } from './deepseek-typescript-consumers.mts'
 import {
   lintMechanicalCandidate,
   mechanicalLint,
@@ -17,8 +17,6 @@ import {
   compilerOptions,
   virtualProject,
 } from './mechanical-typescript-project.mts'
-import { readabilityProblems } from './readability.mts'
-import { writingProblems } from './writing-rules.mjs'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
 const ACTIVE = z.object({
@@ -48,7 +46,6 @@ const FORBIDDEN_TYPES = new Set([
   typescript.SyntaxKind.ModuleDeclaration,
 ])
 const CONTRACT_SUPPRESSION = /@ts-(?:expect-error|ignore|nocheck)/u
-const BASELINE = z.record(z.string(), z.int().nonnegative())
 
 function readJson(path: string): unknown {
   return JSON.parse(readFileSync(path, 'utf8'))
@@ -73,57 +70,6 @@ function unsafeSyntax(source: string, file: string): boolean {
   check(tree)
 
   return unsupported
-}
-
-function styleProblems(
-  counts: Readonly<Record<string, number>>,
-  path: string,
-  diagnostics: readonly string[],
-): string[] {
-  const grouped = Map.groupBy(diagnostics, (rule) => rule)
-  const rejected: string[] = []
-  for (const [rule, occurrences] of grouped) {
-    const allowed = counts[path + ' ' + rule] ?? 0
-    if (occurrences.length > allowed) {
-      rejected.push(rule + ': ' + occurrences.length + ' > ' + allowed)
-    }
-  }
-
-  return rejected
-}
-
-function styles(
-  source: string,
-  original: string,
-  destination: string,
-): string[] {
-  const category = 'tests/quality/'
-  const structure = BASELINE.parse(
-    readJson(category + 'code-structure-baseline.json'),
-  )
-  const readability = BASELINE.parse(
-    readJson(category + 'readability-baseline.json'),
-  )
-  const writing = BASELINE.parse(
-    readJson(category + 'writing-rule-baseline.json'),
-  )
-  const phrasing = writingProblems(source, destination).flatMap(({ ruleId }) =>
-    ruleId ? [ruleId] : [],
-  )
-
-  return [
-    ...styleProblems(
-      structure,
-      original,
-      structureProblems(source, destination),
-    ),
-    ...styleProblems(
-      readability,
-      original,
-      readabilityProblems(source, destination),
-    ),
-    ...styleProblems(writing, original, phrasing),
-  ]
 }
 
 function activeFiles(): Set<string> {
@@ -202,8 +148,20 @@ async function review(input: string, output: string): Promise<void> {
     }
   }
 
-  const project = virtualProject(offers, compilerOptions())
+  const consumers = typedConsumers(ROOT, offers.keys())
+  const project = virtualProject(offers, compilerOptions(), consumers.keys())
   const errors = compilerDiagnostics(project)
+  for (const [filename, dependencies] of consumers) {
+    const diagnostics = errors.get(filename)
+    if (!diagnostics) {
+      continue
+    }
+
+    for (const dependency of dependencies) {
+      const existing = errors.get(dependency) ?? []
+      errors.set(dependency, existing.concat(diagnostics))
+    }
+  }
   const linter = mechanicalLint(ROOT, project)
   const reviewed = []
   for (const entry of responses) {
@@ -211,10 +169,6 @@ async function review(input: string, output: string): Promise<void> {
     const source = offers.get(destination)
     const syntax = syntaxFailures.get(entry.module)
     const diagnostics = errors.get(destination) ?? []
-    const style =
-      source === undefined
-        ? []
-        : styles(source, entry.input_path, entry.output_path)
     const eslint =
       source === undefined
         ? []
@@ -228,7 +182,6 @@ async function review(input: string, output: string): Promise<void> {
       module: entry.module,
       syntax,
       diagnostics,
-      style,
       eslint,
       source,
     })

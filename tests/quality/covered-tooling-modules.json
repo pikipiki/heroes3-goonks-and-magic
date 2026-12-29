@@ -108,6 +108,7 @@
   "tests/quality/git-quality.mjs",
   "tests/quality/handwritten-javascript.mts",
   "tests/quality/hard-coded-values.mjs",
+  "tests/quality/deepseek-typescript-consumers.mts",
   "tests/quality/infer-mechanical-assignments.mts",
   "tests/quality/mechanical-node-outcomes.mts",
   "tests/quality/lint.mjs",

@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { parse } from '@babel/parser'
 import { z } from 'zod'
 import typescript from './node_modules/typescript/lib/typescript.js'
+import { vitestFixtureSpecifier } from './rewrite-migration-imports.mts'
 
 import type {
   Expression,
@@ -70,7 +71,8 @@ function normalizeModule(
 
       if (
         typescript.isCallExpression(node) &&
-        node.expression.kind === typescript.SyntaxKind.ImportKeyword
+        (node.expression.kind === typescript.SyntaxKind.ImportKeyword ||
+          vitestFixtureSpecifier(node, tree))
       ) {
         const [specifier, ...options] = node.arguments
 

@@ -19765,8 +19765,14 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/browser-signal-fixtures.d.mts": {
-    "evidence": "Contrats effaçables couvrant la simulation de signaux existante, vérifiés sous TypeScript strict.",
+  "tests/quality/deepseek-typescript-consumers.mts": {
+    "control": "vitest",
+    "evidence": "Rejet d’une signature de helper qui casse son appelant TypeScript, vérifié avec la couverture stricte.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/deepseek-typescript-consumers.test.mts": {
+    "evidence": "Contrat Vitest du contrôle des appelants des offres DeepSeek.",
     "owner": "quality",
     "role": "active_test"
   }

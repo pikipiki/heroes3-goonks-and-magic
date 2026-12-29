@@ -71,9 +71,16 @@ empreintes ERA et les 1063 fichiers gelés.
    `LoanForm`, `OnlineLoginContainer`, à la création de partie en ligne
    et aux questions de campagne. Consigner en ADR le choix de garder
    les champs MUI contrôlés lorsqu’il convient.
-6. Réduire les quatre références ESLint sur les sources actives,
-   y compris les suppressions, les valeurs en dur, l’écriture et la
-   lisibilité, après vérification des comportements concernés.
+6. Réduire les baselines et contournements ESLint sur le code et
+   les tests actifs. Traiter en priorité les neuf suppressions de
+   `web/` et les vrais problèmes de fiabilité couverts par
+   `goonk/no-fixed-test-wait`, `playwright/no-force-option`,
+   `goonk/no-dom-test-bypass`, `goonk/no-browser-test-bypass` et
+   `playwright/no-raw-locators`. Conserver toutes les assertions et
+   leurs exigences. Isoler les 1063 fichiers gelés hors de la dette
+   active. Les 17 721 violations historiques `id-length` de
+   l’outillage et des tests restent hors du nettoyage. La règle
+   reste bloquante sur le nouveau code.
 
 ## Plan optimisé du 29 décembre
 
