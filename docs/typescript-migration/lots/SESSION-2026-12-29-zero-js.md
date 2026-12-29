@@ -2089,3 +2089,12 @@ après typage. Le préparateur filtre les suggestions dont les
 diagnostics ne diminuent pas. Les 26 cas des deux suites du
 préparateur passent. Le rapport comparatif local porte le SHA-256
 `dcf512eaff5dce4137a2ec84ac6631a3514b88f5ff9e9f8034473cf526ba9d84`.
+
+Le projet qualité prend en compte les prototypes TypeScript et
+résout leurs imports `/web/ui/` vers les sources TypeScript
+compilées sous la même URL. Le projet qualité strict passe.
+La passe mécanique des 11 prototypes JavaScript actifs passe de
+353 à 350 diagnostics. Aucun candidat ne passe les portes
+actuelles. Les premiers blocages restants sont les valeurs
+optionnelles, les lectures JSON et un fichier d’inventaire au-delà
+de la taille maximale. Les 93 ports validés restent inchangés.

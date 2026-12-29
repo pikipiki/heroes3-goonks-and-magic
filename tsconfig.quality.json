@@ -12,16 +12,24 @@
     "types": ["node"],
     "rootDirs": ["./web", "./src/browser"],
     "paths": {
-      "playwright": ["./tests/quality/node_modules/playwright"]
+      "playwright": ["./tests/quality/node_modules/playwright"],
+      "/web/ui/*": ["./src/browser/ui/*"]
     }
   },
-  "include": ["tests/*.test.mts", "tests/quality/**/*.mts", "work/browser-tests/**/*.mts"],
+  "include": [
+    "docs/design-prototypes/**/*.mts",
+    "docs/design-prototypes/**/*.tsx",
+    "docs/ui-audit/**/*.mts",
+    "tests/*.test.mts",
+    "tests/quality/**/*.mts",
+    "work/browser-tests/**/*.mts",
+    "work/browser-tests/prototypes/**/*.tsx"
+  ],
   "exclude": ["tests/quality/node_modules"],
   "files": [
     "tests/quality/.storybook/preview.tsx",
     "tools/migration-harness/child-coverage-merge/eslint-config-alias.test.mts",
     "tools/migration-harness/native-coverage-fixtures/storybook-browser-smoke.mts",
-    "docs/design-prototypes/material3/serve-real.mts",
     "tests/fixtures/era-gameplay/henchmen-math/test-math.cts",
     "prettier.config.mts",
     "src/browser/battle-sprite-bounds.d.mts",
