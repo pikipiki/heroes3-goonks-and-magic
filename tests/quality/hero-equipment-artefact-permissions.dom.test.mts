@@ -7,14 +7,15 @@ const player = playerControls(document.body)
 const confirmName = /^(?:Confirm|Valider)$/u
 const cancelName = /^(?:Cancel|Annuler)$/u
 
-const confirm = () => player.button(confirmName)
+const confirm: () => ReturnType<typeof player.button> = () =>
+  player.button(confirmName)
 
-const expectNoActions = () => {
+const expectNoActions: () => void = () => {
   expect(player.findButton(confirmName)).toBeNull()
   expect(player.findButton(cancelName)).toBeNull()
 }
 
-it('allows moving a picked artefact only to an allowed slot and keeps an absent backpack empty', async () => {
+it('allows moving a picked artefact only to an allowed slot and keeps an absent backpack empty', async (): Promise<void> => {
   const { equipment, command } = setupArmyEquipment('en')
   const hero = {
     id: 5,
@@ -25,7 +26,11 @@ it('allows moving a picked artefact only to an allowed slot and keeps an absent 
       { slot: 1, name: '', allowed: false },
     ],
   }
-  const snapshot = { mode: 'hero', turn: true, heroWindow: hero }
+  const snapshot: Parameters<typeof equipment.update>[0] = {
+    mode: 'hero',
+    turn: true,
+    heroWindow: hero,
+  }
 
   equipment.update({
     ...snapshot,
@@ -71,7 +76,7 @@ it('allows moving a picked artefact only to an allowed slot and keeps an absent 
   expect(command).toHaveBeenCalledOnce()
 })
 
-it('renders only native equipment positions with integer slot identifiers', async () => {
+it('renders only native equipment positions with integer slot identifiers', async (): Promise<void> => {
   const { equipment, command } = setupArmyEquipment('en')
   const hero = {
     id: 5,
@@ -100,21 +105,31 @@ it('renders only native equipment positions with integer slot identifiers', asyn
   expect(command).toHaveBeenCalledExactlyOnceWith(62, 1)
 })
 
-it.each([
+it.each<
+  [
+    'fr' | 'en',
+    'Destination : Sac à dos 1 · Anneau' | 'Destination: Backpack 1 · Anneau',
+    'Annuler' | 'Cancel',
+  ]
+>([
   ['fr', 'Destination : Sac à dos 1 · Anneau', 'Annuler'],
   ['en', 'Destination: Backpack 1 · Anneau', 'Cancel'],
 ])(
   'previews an occupied destination and cancels in %s',
-  async (language, details, cancelLabel) => {
+  async (language, details, cancelLabel): Promise<void> => {
     const { equipment, command } = setupArmyEquipment(language)
     const backpack = [{ slot: 19, name: 'Anneau', allowed: true }]
-    const snapshot = {
+    const snapshot: Parameters<typeof equipment.update>[0] & {
+      heroWindow: NonNullable<
+        Parameters<typeof equipment.update>[0]['heroWindow']
+      >
+    } = {
       mode: 'hero',
       turn: true,
       heroWindow: { id: 5, picked: { name: 'Ring' }, backpack },
     }
 
-    const choose = () => player.press(/Anneau/u)
+    const choose: () => Promise<void> = () => player.press(/Anneau/u)
 
     equipment.update(snapshot)
     await player.press(/^(?:Backpack|Sac) · /u)

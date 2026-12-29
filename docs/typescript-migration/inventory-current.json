@@ -12542,11 +12542,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/hero-equipment-artefact-permissions.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/hero-equipment-classic-wog.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -19792,5 +19787,11 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Suite migrée vers tests/download-fetch.test.mts avec les mêmes cas."
+  },
+  "tests/quality/hero-equipment-artefact-permissions.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/hero-equipment-artefact-permissions.dom.test.mjs"
   }
 }

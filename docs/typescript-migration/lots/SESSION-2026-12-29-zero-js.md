@@ -1293,3 +1293,12 @@ est active sur 20 fichiers distincts et 45 cas de référence. Le
 harnais privé `8f10c75` garde ses 41 tests verts. Le lanceur du rejeu
 attend les 20 résultats. La qualification complète du lot et la
 vague de 50 restent à venir.
+
+La suite `hero-equipment-artefact-permissions.dom.test` est reprise
+après les deux corrections, en restaurant les fonctions fléchées
+d’origine et en conservant les annotations admissibles. L’AST
+effacé, le projet qualité strict, le lint et ses quatre cas Vitest
+passent. C’est le 28e port du lot. Le pilote initial reste à
+5 réussites sur 20. Le nouvel essai poursuit sa deuxième vague.
+Le témoin de confirmation du combat reste différé pour un accès
+indexé et une propriété de contrôle que le type ne garantit pas.

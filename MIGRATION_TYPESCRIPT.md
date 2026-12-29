@@ -1595,3 +1595,8 @@ chargement rejoignent le deuxième lot. Les six suites ont les mêmes
 49 cas réussis. Le lot compte 27 ports préparés et 1109 fichiers
 actifs. Un nouvel essai de 20 fichiers distincts est lancé avec
 la demande précisée. La vague de 50 attend son résultat vérifié.
+
+La relecture du reliquat du premier pilote a permis de récupérer la
+suite d’équipement et d’autorisations via ses annotations seulement.
+Elle conserve ses quatre cas et porte le deuxième lot à 28 ports.
+Il reste 1108 fichiers JavaScript actifs sur sa branche.
