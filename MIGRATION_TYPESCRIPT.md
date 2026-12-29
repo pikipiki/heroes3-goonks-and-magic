@@ -1187,3 +1187,11 @@ typés sont dans `/private/tmp/goonk-261229-mechanical-tool-contracts`.
 
 Lancer le précontrôle puis la qualification du lot sur le même SHA.
 Publier après la preuve Safari du lot C et la qualification verte.
+
+La préparation du deuxième lot commence par l’aperçu Storybook en TSX.
+Les quatre cas du panneau de confirmation gardent leurs résultats sur
+Chromium et WebKit. La comparaison d’AST reconnaît les parenthèses et
+l’indentation JSX sans contenu. Les tests refusent les changements
+d’espace en ligne, de texte et d’expression. Le transport des tests
+reste en JavaScript à cause de règles de structure et d’écriture.
+Le port d’aperçu reste sur la branche de préparation du deuxième lot.

@@ -11659,10 +11659,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/.storybook/preview.jsx": {
-    "evidence": "tests/quality/vitest.storybook.config.mjs:5-7 (explicit configDir, conventional preview); classification evidence, execution proof separate",
+  "tests/quality/.storybook/preview.tsx": {
+    "evidence": "Contrat de configuration TypeScript strict avec comparaison des résultats des suites et de l’AST exécutable.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/.storybook/preview.jsx"
   },
   "tests/quality/adaptive-select-geometry.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",

@@ -18,6 +18,7 @@
   "include": ["tests/*.test.mts", "tests/quality/**/*.mts", "work/browser-tests/**/*.mts"],
   "exclude": ["tests/quality/node_modules"],
   "files": [
+    "tests/quality/.storybook/preview.tsx",
     "tools/migration-harness/child-coverage-merge/eslint-config-alias.test.mts",
     "tools/migration-harness/native-coverage-fixtures/storybook-browser-smoke.mts",
     "docs/design-prototypes/material3/serve-real.mts",

@@ -44,3 +44,14 @@ test('erases JSX annotations while preserving the rendered expressions', () => {
   expect(sameErasedJsxModule(original, typed)).toBe(true)
   expect(sameErasedJsxModule(original, changed)).toBe(false)
 })
+
+test('ignores JSX indentation but preserves inline whitespace and text', () => {
+  const original = 'export const Card = () => <div><i />\n  <b /></div>'
+  const formatted = 'export const Card = () => (\n<div><i />\n\t<b /></div>\n)'
+  const space = 'export const Card = () => <div><i /> <b /></div>'
+  const changedText = 'export const Card = () => <div><i />x<b /></div>'
+
+  expect(sameErasedJsxModule(original, formatted)).toBe(true)
+  expect(sameErasedJsxModule(original, space)).toBe(false)
+  expect(sameErasedJsxModule(original, changedText)).toBe(false)
+})
