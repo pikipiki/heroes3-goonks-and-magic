@@ -405,3 +405,34 @@ Le lot A a passé la [qualification complète](https://github.com/pikipiki/heroe
 sur `a01b00ed`. Le commit de publication rattache à Pages la couverture
 vérifiée des 1115 modules de ce même arbre applicatif. Pages et Safari
 restent à confirmer après publication.
+
+## Point de contrôle de la publication mobile
+
+[Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52455741985) sert `64b93ed`.
+L’[essai Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52458915804)
+porte sur ce même SHA. La décision de clôture P04 attend son résultat.
+Le lot B `f6759f8` a passé son [précontrôle propre](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52458179339).
+Le premier passage avait trouvé une suite Node qui ouvrait l’ancien chemin
+source du worker. La suite teste maintenant le bundle public injecté et
+garde ses assertions. Le lot C est préparé sur `3a3a823`, avec compilation
+Emscripten native et témoins de stockage. Attendre la publication du worker
+avant de publier ces ponts.
+
+Les trois scripts P08 et 81 suites P09 prêts sont sur
+`migration/zero-js-tools-tests-261229`, jusqu’à `79f22e1f`. Le pilote Flash
+renforcé a produit quatre conversions validées. Il reste sous le seuil de
+15 sur 20. La passe gratuite continue. Les réservations expirées ont été
+classées dans le registre sans effacer l’historique. Les conversions
+en attente de types ou de références exécutent toujours leurs suites JS.
+Les préparations des commentaires sont sur `f65f53a`.
+
+B00 à B06 sont vérifiés sur `9ce5e52`, branche du dépôt privé du relais.
+Les [107 tests et seuils Node](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/52457588282)
+passent et le [témoin intégré](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/52457160811)
+a connecté l’hôte et le joueur invité au vrai moteur Linux. Le port TypeScript
+du relais est prêt pour une décision de déploiement distincte.
+
+Les PR #120 et #108 ont été fermées avec les commits de remplacement
+`42dd311c` et `b14aed95`, inclus dans la publication UI `f8051f46`.
+Les relevés de durée du paquet de référence `08b83da7` ont été authentifiés
+et conservés dans `/private/tmp/goonk-261229-p10-baseline`.

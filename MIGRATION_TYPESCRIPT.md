@@ -765,13 +765,13 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
 | P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | G0 à G5 validées sur `aabf4236`. À maintenir |
 | P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01, G0 à G5 validées | Terminée, en ligne |
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | Porte unique vers le moteur en ligne. Schémas Zod ajoutés écran par écran |
-| P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | Viewport et déploiement des troupes typés. Reste le port complet de `web/mobile.mjs`, différé après trois blocages. |
+| P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | Montage mobile TypeScript publié sur `64b93ed`. Safari en cours sur le SHA publié. |
 | P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | Bibliothèque et adaptateurs en TypeScript. `src/ui` supprimé. Pages et Safari ont validé le lot. |
 | P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | Terminé. La référence compte zéro écriture applicative de HTML en texte. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) et [Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) valident `a24e59a99`. |
 | P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | Chargeur et catalogue de démarrage publiés et vérifiés. Worker Pages maintenu par le projet et trois ponts Emscripten à migrer. Rapprocher l’inventaire du stockage, des workers et du multijoueur. |
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | Commencée : 17 modules dans `src/scripts` |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | À faire |
-| B00 à B06 | Caractériser puis refactorer le backend Node en DDD et le typer | G0 à G5 avant refactoring | B00 qualifié sur la base indiquée. B01 à B06 à faire après validation des portes |
+| B00 à B06 | Caractériser puis refactorer le backend Node en DDD et le typer | G0 à G5 avant refactoring | B00 à B06 vérifiés sur `9ce5e52`, avec le moteur Linux. Publication du relais soumise à accord séparé |
 | C01 à C04 | Auditer et réduire les commentaires, créer ADR et issues, fermer les exceptions | G0 à G5 avant nettoyage | Audit préparatoire P01-07 terminé. 1 468 commentaires classés, aucun retrait. Nettoyage après les portes qualité |
 | P10 | Fermer la dette de typage et valider la version complète | P03 à P09, B06, C04 | À faire |
 | R00 à R11 | Ajouter un [rendu 3D facultatif](docs/typescript-migration/relief-3d.md), éteint par défaut et réglable dans la configuration du jeu. Il garde toutes les fonctions de l’interface | P06 terminée | À faire. Décision de Franky du 25 décembre : ne rien commencer avant la fin de P06, puis travailler sur une branche séparée |
@@ -827,3 +827,34 @@ Le lot A a passé la [qualification complète](https://github.com/pikipiki/heroe
 sur `a01b00ed`. Le commit de publication rattache à Pages la couverture
 vérifiée des 1115 modules de ce même arbre applicatif. Pages et Safari
 restent à confirmer après publication.
+
+## Point de contrôle de la publication mobile
+
+[Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52455741985) sert `64b93ed`.
+L’[essai Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52458915804)
+porte sur ce même SHA. La décision de clôture P04 attend son résultat.
+Le lot B `f6759f8` a passé son [précontrôle propre](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52458179339).
+Le premier passage avait trouvé une suite Node qui ouvrait l’ancien chemin
+source du worker. La suite teste maintenant le bundle public injecté et
+garde ses assertions. Le lot C est préparé sur `3a3a823`, avec compilation
+Emscripten native et témoins de stockage. Attendre la publication du worker
+avant de publier ces ponts.
+
+Les trois scripts P08 et 81 suites P09 prêts sont sur
+`migration/zero-js-tools-tests-261229`, jusqu’à `79f22e1f`. Le pilote Flash
+renforcé a produit quatre conversions validées. Il reste sous le seuil de
+15 sur 20. La passe gratuite continue. Les réservations expirées ont été
+classées dans le registre sans effacer l’historique. Les conversions
+en attente de types ou de références exécutent toujours leurs suites JS.
+Les préparations des commentaires sont sur `f65f53a`.
+
+B00 à B06 sont vérifiés sur `9ce5e52`, branche du dépôt privé du relais.
+Les [107 tests et seuils Node](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/52457588282)
+passent et le [témoin intégré](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/52457160811)
+a connecté l’hôte et le joueur invité au vrai moteur Linux. Le port TypeScript
+du relais est prêt pour une décision de déploiement distincte.
+
+Les PR #120 et #108 ont été fermées avec les commits de remplacement
+`42dd311c` et `b14aed95`, inclus dans la publication UI `f8051f46`.
+Les relevés de durée du paquet de référence `08b83da7` ont été authentifiés
+et conservés dans `/private/tmp/goonk-261229-p10-baseline`.
