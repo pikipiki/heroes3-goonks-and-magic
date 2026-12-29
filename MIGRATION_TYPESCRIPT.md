@@ -1215,3 +1215,9 @@ admissible au rapprochement le 29 décembre à 13 h 17, heure de Paris,
 si le reçu reste absent. La sélection préparatoire de 50 autres fichiers
 compte 248 cas de référence verts. Elle reste conditionnée au résultat
 vérifié du pilote de 20 fichiers.
+
+Le pilote P09 de 20 fichiers a démarré avec une
+[première vague](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52519442091).
+L’unique port de helper admissible passe ses onze cas de contrat et
+suit son témoin navigateur sur une branche isolée. Les 20 suites du
+pilote sont indépendantes de ce helper.

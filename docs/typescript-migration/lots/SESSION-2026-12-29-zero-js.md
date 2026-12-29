@@ -814,3 +814,19 @@ par suite TAP et Vitest sont dans les dossiers `next-fifty-baseline`,
 `next-fifty-extra-baseline` et `next-fifty-wide-baseline`. La sélection
 écarte les défaillances de référence et reste soumise au seuil du pilote
 avant tout envoi. La branche de reprise reste `af80ba88b`.
+
+Le dernier tour `52509029371` est terminé. Une offre sur huit passe
+le strict et le lint. `screen-identity-cases` conserve son AST et ses
+onze cas de contrat. La branche de preuve
+`migration/zero-js-screen-identity-proof-261229` est à `68e745a76`.
+Le [témoin weekly-roster](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52519300812)
+est en cours. Les sept autres helpers sont différés.
+
+La dépendance du pilote à ce témoin a été contrôlée sur 41 modules
+locaux. Les 20 fichiers sont indépendants. La
+[première vague du pilote](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52519442091)
+a démarré sur le registre `d592937`. Le dossier `pilot` contient les
+paquets scellés. Le client poursuivra avec des groupes de huit après
+rapprochement, puis le rejeu sous Node 22 et Vitest vérifiera le seuil.
+La branche de reprise du deuxième lot reste `af80ba88b` jusqu’au
+résultat du témoin.
