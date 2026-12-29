@@ -933,3 +933,11 @@ imbriqué et des usages implicites de `any`. Les fichiers JavaScript ont
 vérifie qu’un candidat qui compile avec un `any` provenant d’une
 bibliothèque est refusé. Sept cas de lint, d’effacement et d’imports
 passent, avec TypeScript strict sur l’outillage concerné.
+
+Le contrôle de la passe mécanique met en forme les candidats avant
+ESLint et compare de nouveau leur AST exécutable. Le plafond de taille
+est ainsi vérifié sur le texte qui entrerait dans le dépôt. La matrice
+des composants UI dépasse ce plafond après mise en forme. Les essais
+de déclarations pngjs et jsdom sur 18 candidats n’ont dégagé aucun port
+complet supplémentaire. Le verrou des dépendances est revenu à sa
+version précédente.

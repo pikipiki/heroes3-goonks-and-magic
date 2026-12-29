@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { extname, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { format, resolveConfig } from 'prettier'
 import typescript from 'typescript'
 import { z } from 'zod'
 
@@ -184,6 +185,37 @@ function inferredCandidates(
   return changes
 }
 
+async function formatCandidates(
+  candidates: ReadonlyMap<string, string>,
+  originals: ReadonlyMap<string, string>,
+  diagnostics: Map<string, string[]>,
+): Promise<Map<string, string>> {
+  const formatted = new Map<string, string>()
+  for (const [filename, source] of candidates) {
+    if (diagnostics.has(filename)) {
+      continue
+    }
+
+    const original = originals.get(filename)
+    if (original === undefined) {
+      throw new Error('Missing JavaScript predecessor for ' + filename)
+    }
+
+    const config = await resolveConfig(filename)
+    const text = await format(source, { ...config, filepath: filename })
+    const compare = filename.endsWith('.tsx')
+      ? sameErasedJsxModule
+      : sameErasedModule
+    if (compare(original, text)) {
+      formatted.set(filename, text)
+    } else {
+      diagnostics.set(filename, ['Formatting changed the executable syntax'])
+    }
+  }
+
+  return formatted
+}
+
 async function typecheck(
   batch: readonly string[],
   options: CompilerOptions,
@@ -213,22 +245,29 @@ async function typecheck(
   const project = virtualProject(candidates, options)
   const checked = compilerDiagnostics(project)
   const diagnostics = new Map([...results, ...checked])
-  if (verifyLint) {
-    const lint = mechanicalLint(REPOSITORY, project)
-    for (const path of batch) {
-      const target = replacement(path)
-      const source = candidates.get(target)
-      if (source !== undefined && !diagnostics.has(target)) {
-        const name = relative(REPOSITORY, target)
-        const problems = await lintMechanicalCandidate(lint, path, name, source)
-        if (problems.length > 0) {
-          diagnostics.set(target, problems)
-        }
+  if (!verifyLint) {
+    return { diagnostics, annotations }
+  }
+
+  const formatted = await formatCandidates(candidates, virtual, diagnostics)
+  const lintProject = virtualProject(
+    new Map([...candidates, ...formatted]),
+    options,
+  )
+  const lint = mechanicalLint(REPOSITORY, lintProject)
+  for (const path of batch) {
+    const target = replacement(path)
+    const text = formatted.get(target)
+    if (text !== undefined) {
+      const name = relative(REPOSITORY, target)
+      const problems = await lintMechanicalCandidate(lint, path, name, text)
+      if (problems.length > 0) {
+        diagnostics.set(target, problems)
       }
     }
   }
 
-  return { diagnostics, annotations }
+  return { diagnostics, annotations: formatted }
 }
 
 async function main(requested: readonly string[]): Promise<void> {
