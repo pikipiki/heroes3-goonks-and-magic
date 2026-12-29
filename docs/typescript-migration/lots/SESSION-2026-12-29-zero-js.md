@@ -1603,3 +1603,16 @@ JavaScript. La sélection P08 a 50 outils, 54 suites de référence
 vertes et les sources exactes vérifiées contre Git. Les offres
 sont préparées localement. Le lanceur P08 doit rejouer les témoins
 de chaque outil avant intégration.
+
+## Contrats partagés des parcours natifs
+
+`native-journey.d.mts` et `native-published-state.d.mts` décrivent
+le montage Playwright, les gestes et les publications du moteur.
+Le projet qualité passe le TypeScript strict. Le témoin local
+vérifie l’état initial vide, l’attente du lobby, la réception des
+publications et l’arrêt de l’écoute. Sur 16 parcours actifs, la
+passe mécanique a réduit les diagnostics de six parcours et
+signalé deux usages à typer ou à vérifier. Le parcours des machines
+de guerre a une proposition sans diagnostic, en rejeu Chromium
+sur le même paquet du jeu avant et après le port. Le lot conserve
+58 ports et 1078 fichiers JavaScript actifs.
