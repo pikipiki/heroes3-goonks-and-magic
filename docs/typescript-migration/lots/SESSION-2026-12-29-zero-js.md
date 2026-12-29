@@ -1186,3 +1186,48 @@ quatre mesures à 100 % et le projet qualité strict passe. La passe
 mécanique retire cinq diagnostics sur les sept de confirmation de
 combat et conserve deux diagnostics DOM réels. Préparer les envois
 uniquement après la revue de la vague en cours et son rapprochement.
+
+La passe mécanique a évalué 979 fichiers et identifié trois offres
+strictes conformes au lint. Les fixtures `cave-builder-qualification-states`
+et `qualify-town-recruitment-states` passent en TypeScript avec leurs
+appels, et leurs exports et résultats sous Node 22 sont identiques.
+Le troisième port potentiel, `mobile-upgrade-states`, garde ses deux
+accès de script de page et attend un nouveau rejeu du parcours mobile.
+Le deuxième lot comporte 22 ports préparés et 1114 sources actives
+encore en JavaScript. Rejouer les témoins `cave-states` et
+`town-recruitment` sur ce candidat avant son intégration au lot publié.
+
+Le préparateur fournit les suggestions de types des cas Vitest à leurs
+lignes d’origine. Le reviewer donne les lignes, colonnes et messages
+des contrôles complémentaires, avec les mêmes seuils. Les 136 tests
+ciblés de règles, d’équivalence et d’inférence passent ainsi que le
+projet qualité strict. Les [deux témoins](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52504432383)
+rejouent les fixtures de `9c92d6cdd`. La correction DeepSeek existante
+est toujours active. Reprendre ses reçus avant tout nouvel envoi.
+
+La réécriture préserve les mocks différés `doMock` et `doUnmock` dont le
+récepteur correspond à l’import Vitest. Elle préserve aussi les imports
+imbriqués des factories et refuse les récepteurs masqués. Les 11 tests
+ciblés et le projet qualité strict passent. La passe de 124 outils a
+isolé `publish-campaign-media.mjs`. Son manifeste JSON doit encore être
+typé sans assertion et le test Node de référence demande la preuve
+locale `original-metadata.json`, absente de ce checkout.
+
+Le pilote a 18 suites Vitest et deux suites Node à référence verte.
+Les 104 cas, 143 diagnostics, 92 contrats et sept suggestions sont
+préparés. La liste précédente est conservée à côté du nouveau plan.
+Le [rejeu sur main 52505345376](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52505345376)
+reproduit les deux échecs du témoin candidat `52504432383`. Le témoin
+recrutement attend un nom accessible séparé par une virgule. Le témoin
+bâtisseur cherche `Bâtisseur` dans la version anglaise. Préserver les
+assertions et retirer ces deux conversions du candidat de publication
+jusqu’à un rejeu vérifiable. Les fichiers gelés restent intacts.
+
+Reprendre le deuxième lot sur `migration/zero-js-tools-ready-261229`.
+La branche précédente reste disponible à `1ab3d6e41` avec les deux
+conversions bloquées à `9c92d6cdd`. La nouvelle branche reprend la base
+`4b711715` et les correctifs de diagnostic et de mocks, avec les
+fixtures et témoins d’origine intacts. Elle garde 20 ports préparés
+et 1116 fichiers actifs. Les 13 cas ciblés, le strict et l’inventaire
+passent sur l’état de reprise. Le registre actif conditionne toujours
+le dernier tour des helpers puis le pilote révisé de 20 fichiers.

@@ -1534,3 +1534,31 @@ paramètre de type effaçable. Les 16 tests du préparateur couvrent ses
 quatre mesures à 100 %. Le test de confirmation de combat passe de
 sept à deux diagnostics dans la passe mécanique. Il reste à faire
 revoir les deux points de contrat DOM avec le fichier d’origine.
+
+La passe mécanique sans appel a vérifié 979 fichiers de test actifs.
+Deux fixtures des parcours du bâtisseur et du recrutement rejoignent
+le deuxième lot après comparaison de l’AST et des états sous Node 22.
+Le lot prépare 22 ports et laisse 1114 fichiers actifs. Les témoins
+navigateur ciblés doivent encore rejouer les nouveaux imports. La
+fixture mobile attend le rejeu de son pilote historique.
+
+Les offres DeepSeek reçoivent les emplacements des règles de structure,
+de lisibilité et d’écriture, avec leurs compteurs historiques. Les
+cas Vitest littéraux sont transmis comme suggestions de types, à côté
+des sources et diagnostics d’origine. Les 136 tests ciblés et le
+projet qualité strict passent. Les deux témoins navigateur du dernier
+port mécanique sont en cours sur `9c92d6cdd`.
+
+Les imports de mocks Vitest différés suivent les conversions avec
+vérification de leur liaison à `vi`. Les 11 tests ciblés et le projet
+qualité strict passent. Le pilote reste à 20 fichiers, dont deux suites
+Node vertes, pour 104 cas de référence au total. Le rejeu des deux
+anciens témoins sur `main` reproduit les échecs du candidat. Leurs ports
+seront réservés à une reprise avec des témoins vérifiables.
+
+La reprise du deuxième lot se fait sur
+`migration/zero-js-tools-ready-261229` avec 20 ports préparés et 1116
+fichiers actifs en JavaScript. Les deux conversions de fixtures déjà
+validées par AST sont conservées sur `migration/zero-js-tools-second-261229`.
+Les échecs de leurs témoins sont reproduits sur `main`. Les 13 tests
+ciblés et le contrôle strict passent sur la branche de reprise.

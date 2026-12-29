@@ -2,13 +2,43 @@ import { dirname, relative, resolve, sep } from 'node:path'
 
 import typescript from 'typescript'
 
-import type { Expression, Node, SourceFile, StringLiteral } from 'typescript'
+import type {
+  Expression,
+  Identifier,
+  Node,
+  SourceFile,
+  StringLiteral,
+  TypeChecker,
+} from 'typescript'
 
 interface Replacement {
   readonly start: number
   readonly finish: number
   readonly successor: string
   readonly predecessor: string
+}
+
+const MOCK_CHECKERS = new WeakMap<SourceFile, TypeChecker>()
+const MOCK_OPTIONS = { allowJs: true, noLib: true, noResolve: true, types: [] }
+
+function importedMockBinding(
+  identifier: Identifier,
+  source: SourceFile,
+): boolean {
+  let checker = MOCK_CHECKERS.get(source)
+  if (checker === undefined) {
+    const host = typescript.createCompilerHost(MOCK_OPTIONS)
+    host.getSourceFile = (filename) =>
+      filename === source.fileName ? source : undefined
+    checker = typescript
+      .createProgram([source.fileName], MOCK_OPTIONS, host)
+      .getTypeChecker()
+    MOCK_CHECKERS.set(source, checker)
+  }
+
+  const binding = checker.getSymbolAtLocation(identifier)
+
+  return binding?.declarations?.some(typescript.isImportSpecifier) === true
 }
 
 export function vitestFixtureSpecifier(
@@ -22,16 +52,18 @@ export function vitestFixtureSpecifier(
     return undefined
   }
 
-  if (
-    node.parent.parent !== source ||
-    !typescript.isPropertyAccessExpression(node.expression)
-  ) {
+  if (!typescript.isPropertyAccessExpression(node.expression)) {
     return undefined
   }
 
   const { expression, name } = node.expression
-  const mock = name.text === 'mock' || name.text === 'unmock'
-  if (!mock || !typescript.isIdentifier(expression)) {
+  const deferredMock = name.text === 'doMock' || name.text === 'doUnmock'
+  const hoistedMock = name.text === 'mock' || name.text === 'unmock'
+  const topLevelMock = hoistedMock && node.parent.parent === source
+  if (
+    (!deferredMock && !topLevelMock) ||
+    !typescript.isIdentifier(expression)
+  ) {
     return undefined
   }
 
@@ -58,7 +90,11 @@ export function vitestFixtureSpecifier(
     )
   })
 
-  return imported ? node.arguments[0] : undefined
+  if (!imported || (deferredMock && !importedMockBinding(expression, source))) {
+    return undefined
+  }
+
+  return node.arguments[0]
 }
 
 function importedPath(node: Node, source: SourceFile): Expression | undefined {

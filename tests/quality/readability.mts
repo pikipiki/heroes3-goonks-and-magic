@@ -3,7 +3,7 @@ import { reportCounts } from './browser-signals.mjs'
 import { namedConditions } from './condition-rules.mts'
 import { filledProps } from './empty-prop-rules.mts'
 import { outerFunctions } from './nested-function-rules.mts'
-import { countDirectory, lintProblems } from './problem-counts.mts'
+import { countDirectory, lintMessages } from './problem-counts.mts'
 import {
   explicitPredicates,
   namedSteps,
@@ -63,11 +63,20 @@ const configuration: TSESLint.FlatConfig.ConfigArray = [
   },
 ]
 
+export function readabilityMessages(
+  source: string,
+  filePath: string,
+): TSESLint.Linter.LintMessage[] {
+  return lintMessages(configuration, source, filePath)
+}
+
 export function readabilityProblems(
   source: string,
   filePath: string,
 ): string[] {
-  return lintProblems(configuration, source, filePath)
+  return readabilityMessages(source, filePath).map(({ ruleId }) =>
+    String(ruleId),
+  )
 }
 
 export function currentReadabilityProblems(): Record<string, number> {

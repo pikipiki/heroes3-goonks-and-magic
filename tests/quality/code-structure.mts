@@ -1,7 +1,7 @@
 import typescriptParser from '@typescript-eslint/parser'
 import { blankLines } from './blank-lines.mts'
 import { reportCounts } from './browser-signals.mjs'
-import { countDirectory, lintProblems } from './problem-counts.mts'
+import { countDirectory, lintMessages } from './problem-counts.mts'
 import {
   directQueries,
   namedFunctions,
@@ -62,8 +62,15 @@ const configuration: TSESLint.FlatConfig.ConfigArray = [
   },
 ]
 
+export function structureMessages(
+  source: string,
+  filePath: string,
+): TSESLint.Linter.LintMessage[] {
+  return lintMessages(configuration, source, filePath)
+}
+
 export function structureProblems(source: string, filePath: string): string[] {
-  return lintProblems(configuration, source, filePath)
+  return structureMessages(source, filePath).map(({ ruleId }) => String(ruleId))
 }
 
 export function currentStructureProblems(): Record<string, number> {

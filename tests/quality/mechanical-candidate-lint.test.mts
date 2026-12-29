@@ -52,3 +52,39 @@ test('rejects unsafe library types in a virtual candidate that compiles', async 
     ]),
   )
 })
+
+test('locates repository rule failures without changing historical allowances', async () => {
+  const candidate = 'export const OPTIONS = {\n  choose: () => true,\n}\n'
+  const filename = resolve(ROOT, TARGET)
+  const project = virtualProject(new Map([[filename, candidate]]), OPTIONS)
+  const lint = mechanicalLint(ROOT, project)
+  const lintWithHistory = {
+    ...lint,
+    baseline: {
+      ...lint.baseline,
+      structure: { [SOURCE + ' goonk/namedFunctions']: 1 },
+    },
+  }
+  const problems = await lintMechanicalCandidate(
+    lint,
+    SOURCE,
+    TARGET,
+    candidate,
+  )
+  const historical = await lintMechanicalCandidate(
+    lintWithHistory,
+    SOURCE,
+    TARGET,
+    candidate,
+  )
+
+  expect(problems).toContain(
+    SOURCE + ' goonk/namedFunctions: 1 lint problems, 0 allowed',
+  )
+  expect(problems).toContainEqual(
+    expect.stringContaining(TARGET + '(2,11): goonk/namedFunctions:'),
+  )
+  expect(historical).not.toContainEqual(
+    expect.stringContaining('goonk/namedFunctions'),
+  )
+})

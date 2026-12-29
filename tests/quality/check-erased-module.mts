@@ -70,6 +70,7 @@ function normalizeModule(
       }
 
       if (
+        replacements.size > 0 &&
         typescript.isCallExpression(node) &&
         (node.expression.kind === typescript.SyntaxKind.ImportKeyword ||
           vitestFixtureSpecifier(node, tree))
@@ -80,12 +81,14 @@ function normalizeModule(
           const path = normalizedImport(specifier, replacements)
           const argumentsList = [path, ...options]
 
-          return context.factory.updateCallExpression(
+          const call = context.factory.updateCallExpression(
             node,
             node.expression,
             node.typeArguments,
             argumentsList,
           )
+
+          return typescript.visitEachChild(call, visit, context)
         }
       }
 
