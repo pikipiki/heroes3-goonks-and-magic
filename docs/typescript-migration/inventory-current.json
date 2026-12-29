@@ -19741,5 +19741,11 @@
     "evidence": "Suite Vitest sur l’inférence à partir des affectations et les refus.",
     "owner": "quality",
     "role": "active_test"
+  },
+  "tests/engine-archive-layout.test.mts": {
+    "evidence": "Contrôle Node de la même archive moteur versionnée, avec AST et résultat TAP identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/engine-archive-layout.test.mjs"
   }
 }

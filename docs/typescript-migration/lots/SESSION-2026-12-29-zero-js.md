@@ -1036,3 +1036,11 @@ en revue. Le module atteint 100 % aux quatre mesures avec 13 cas
 Vitest, et rejoint la liste de couverture bloquante. Les diagnostics
 de 30 tests du montage diminuent sur la passe mesurée. La sélection
 des prochains ports garde les mêmes preuves par fichier.
+
+La nouvelle passe mécanique a sélectionné le contrôle Node du
+répertoire de l’archive moteur. Le blob d’archive correspond à celui
+du commit de préparation. Le même cas passe sous Node 22.23.5 dans
+les deux versions, et les rapports TAP hors durées et l’AST sont
+identiques. La référence du lint reprend son décompte existant et
+celle du JavaScript baisse d’un fichier. Le deuxième lot atteint
+20 conversions et laisse 1116 fichiers actifs.

@@ -1368,3 +1368,7 @@ la fonction de montage, y compris si le retour contient plusieurs champs.
 Treize cas maintiennent la couverture de cette inférence à 100 % aux
 quatre mesures. Le filtre strict, le lint et la parité des tests restent
 requis pour chacun des ports.
+
+Le contrôle du répertoire de l’archive moteur rejoint le deuxième lot.
+Node 22 retrouve les mêmes quatre entrées de l’archive Git vérifiée.
+Il reste 1116 fichiers actifs en JavaScript sur cette branche.

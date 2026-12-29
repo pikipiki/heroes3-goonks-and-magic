@@ -1713,7 +1713,7 @@
       "count": 6
     }
   },
-  "tests/engine-archive-layout.test.mjs": {
+  "tests/engine-archive-layout.test.mts": {
     "id-length": {
       "count": 1
     }
