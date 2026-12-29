@@ -20,6 +20,8 @@ a réconcilié ses huit entrées. Le
 [premier groupe de la vague de 50](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52548910163)
 a démarré dès le rapprochement. Cinq ports du quatrième essai
 et un port mécanique ont rejoint le lot, avec 33 cas à l’identique.
+Le septième groupe de la première vague est parti. Les premiers
+rejeux ont confirmé trois ports, en attente des corrections du lot.
 Les six lots d’architecture attendent la clôture publiée de P10.
 
 ## Priorité du 29 décembre pour la suite P08 à P10

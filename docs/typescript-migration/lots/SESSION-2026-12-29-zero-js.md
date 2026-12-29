@@ -1067,3 +1067,14 @@ fichiers gelés, puis lance `preflight` et `qualify` sur
 la même révision. Les identifiants sont dans
 `qualification-nocturne.json`. La relecture exacte et la
 publication restent les étapes qui suivent un contrôle vert.
+
+À 16 h 37, le [septième groupe initial](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52554290887)
+contient les deux dernières demandes initiales de la première
+vague de 50. Trois ports ont passé le rejeu indépendant, dont
+la vérification du manifeste du jeu et deux témoins ERA. Les
+sources restent en place jusqu’à la fin des deux tours de
+correction. Le lanceur privé `f901442` passe 54 tests. Il reprend
+la lecture d’un workflow GitHub interrompue en conservant le
+même numéro d’exécution et la même révision scellée. Les quatre
+vagues et le consolidateur restent en cours. Les diagnostics
+mécaniques des outils P08 sont en préparation séparée.
