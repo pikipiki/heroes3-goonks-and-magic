@@ -1,15 +1,25 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import { z } from 'zod'
 import { readJsonc } from '../scripts/era-bridge/objects/production-resolvers.mjs'
 import {
   source241ProxyFile,
   source241ProxyPolicy,
   reviewSource241Proxy,
 } from '../scripts/era-bridge/creatures/source241-proxy-policy.mjs'
+
+const PROXY_DEFINITION = z.looseObject({
+  tumChaoticDragonFly: z.looseObject({
+    abilities: z.looseObject({
+      castWeakness: z.looseObject({ val: z.number() }),
+    }),
+  }),
+})
+
 test('source241 exact private sole XP proxy proposal preserves every other ability and rejects activation/tamper', () => {
   const bytes = fs.readFileSync(source241ProxyFile),
-    data = readJsonc(source241ProxyFile),
+    data = PROXY_DEFINITION.parse(readJsonc(source241ProxyFile)),
     original = structuredClone(data),
     policy = source241ProxyPolicy(),
     result = reviewSource241Proxy(policy, bytes, data)

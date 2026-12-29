@@ -1930,3 +1930,11 @@ d’accès aux améliorations et de château vérifient explicitement
 la présence des valeurs utilisées. Les ressources et modules
 gelés gardent leurs octets d’origine. L’audit cumulé voit encore
 sept suites du premier lot à corriger avant qualification.
+
+Les sept dernières suites signalées dans le premier lot ont reçu
+des contrats de fixtures ou des déclarations précises. Les 15 cas
+rejouent à l’identique, avec les fixtures TUM vérifiées. L’audit
+cumulé sur 292 fichiers TypeScript ne signale plus d’usage non sûr.
+La préparation compte toujours 90 ports et 1046 fichiers
+JavaScript actifs. Les 31 cas des deux séries de corrections
+des suites publiées gardent leurs noms et résultats.

@@ -1,6 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import { z } from 'zod'
+
+const DWELLING_ACTORS = z.object({
+  eraCreature285: z.object({
+    abilities: z.object({
+      sourceQuarterSpellDamage: z.unknown(),
+    }),
+  }),
+})
 
 test('admitted magical actor285 enters the existing source damage ordering', () => {
   const engine = fs.readFileSync(
@@ -27,10 +36,12 @@ test('admitted magical actor285 enters the existing source damage ordering', () 
     sourceBranch.indexOf('const auto intrinsic=') <
       sourceBranch.indexOf('forEachSchool'),
   )
-  const definition = JSON.parse(
-    fs.readFileSync(
-      'mod/tum-era/content/config/source-dwelling-actors.json',
-      'utf8',
+  const definition = DWELLING_ACTORS.parse(
+    JSON.parse(
+      fs.readFileSync(
+        'mod/tum-era/content/config/source-dwelling-actors.json',
+        'utf8',
+      ),
     ),
   )
   assert.deepEqual(

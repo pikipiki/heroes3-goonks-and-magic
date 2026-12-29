@@ -46,12 +46,15 @@ test('66 admitted identities form nine seven-stack groups plus finalthree', () =
   assert.equal(new Set(groups.flat().map((x) => x.eraId)).size, 66)
 })
 test('held or duplicate source identities cannot enter fixture', () => {
+  const firstEntry = items[0]
+
+  assert.ok(firstEntry)
   assert.throws(() =>
     buildInspectGroups({ ...plan, held: { 'core:c0': {} } }, rows),
   )
   assert.throws(() =>
     buildInspectGroups(
-      { ...plan, entries: [...items.slice(0, 65), items[0]] },
+      { ...plan, entries: [...items.slice(0, 65), firstEntry] },
       rows,
     ),
   )
