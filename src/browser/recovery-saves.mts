@@ -58,7 +58,7 @@ export function listLocalSaves(files: SaveFiles | undefined): LocalSave[] {
 }
 
 export const findSave = (
-  candidates: readonly LocalSave[],
+  candidates: readonly Pick<LocalSave, 'name'>[],
   maps: readonly SaveEntry[] | undefined,
 ): SaveEntry | undefined =>
   candidates

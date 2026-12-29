@@ -1466,3 +1466,8 @@ qualification du candidat corrigé.
 Le deuxième lot reprend le correctif de checkout `4d2e9013` de la
 qualification. Les preuves de sa branche et la publication du premier
 lot restent suivies sur leurs SHA respectifs.
+
+Les contrats partagés couvrent les signaux, les temporisations
+simulées et le nom de sauvegarde réellement utilisé par la reprise.
+Les sources exécutables de reprise et les modules servis gardent
+les mêmes octets après effacement des types et émission.

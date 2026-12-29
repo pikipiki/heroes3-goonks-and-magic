@@ -1101,3 +1101,11 @@ publication [Pages du premier lot](https://github.com/pikipiki/heroes3-goonks-an
 sur `de105178` est toujours en vérification. La priorité ESLint
 après P10 protège explicitement les archives et les anciens
 identifiants courts.
+
+Les helpers de temporisation disposent de déclarations pour leurs
+consommateurs. Les 47 résultats Vitest des temporisations restent
+identiques. Le contrat de reprise demande le nom de sauvegarde,
+seul champ lu, et conserve les horodatages du lecteur de sauvegardes.
+Les 30 cas de reprise, l’AST des trois sources et les modules
+navigateur émis sont identiques. La deuxième vague DeepSeek
+réconciliée envoie toutes les offres encore refusées à la correction.
