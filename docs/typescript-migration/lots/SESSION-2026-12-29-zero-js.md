@@ -400,3 +400,8 @@ exécute les 1 036 tests Node sans échec, puis relève un import de type
 intercalé dans `dialog-session.mts`. Tous ses imports de types sont réunis
 et la référence baisse de six occurrences. Le code émis et les preuves de
 progression restent identiques à `02dc4970`.
+
+Le lot A a passé la [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52452543922)
+sur `a01b00ed`. Le commit de publication rattache à Pages la couverture
+vérifiée des 1115 modules de ce même arbre applicatif. Pages et Safari
+restent à confirmer après publication.
