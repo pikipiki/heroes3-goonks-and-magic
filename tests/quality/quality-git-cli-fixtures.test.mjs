@@ -6,13 +6,16 @@ import {
   readFileSync,
   realpathSync,
   rmSync,
-  symlinkSync,
   writeFileSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { expect, test } from 'vitest'
+import {
+  linkFixtureDependencies,
+  RENAME_PROOF_SOURCES,
+} from './git-rename-test-fixtures.mts'
 
 const sourceRoot = fileURLToPath(new URL('../..', import.meta.url))
 const quality = 'tests/quality/'
@@ -22,6 +25,7 @@ const cssSources = ['check-dom-css.mjs', 'dom-visibility.mjs'].map(
 )
 const lintSources = [
   'check-staged-lint.mjs',
+  ...RENAME_PROOF_SOURCES,
   'git-quality.mjs',
   'eslint.config.mjs',
   'dom-visibility.mjs',
@@ -74,12 +78,7 @@ function withFixture(sourcePaths, run) {
       return sourceRecord(root, projectPath)
     })
 
-    mkdirSync(join(root, quality), { recursive: true })
-    symlinkSync(
-      join(sourceRoot, quality, 'node_modules'),
-      join(root, quality, 'node_modules'),
-      'dir',
-    )
+    linkFixtureDependencies(sourceRoot, root)
 
     return run({ root, files })
   } finally {

@@ -54,12 +54,20 @@ beforeEach(() => {
     quality + '/git-quality.mjs',
     quality + '/check-format.mjs',
     quality + '/check-staged-lint.mjs',
+    quality + '/migration-renames.mts',
+    quality + '/check-erased-module.mts',
+    quality + '/rewrite-migration-imports.mts',
     quality + '/lint.mjs',
     quality + '/restrict-identifier.mjs',
   ]) {
     copyFileSync(join(checkout, file), join(fixtureRoot, file))
   }
 
+  symlinkSync(
+    join(checkout, 'node_modules'),
+    join(fixtureRoot, 'node_modules'),
+    'dir',
+  )
   symlinkSync(
     join(checkout, quality, 'node_modules'),
     join(fixtureRoot, quality, 'node_modules'),

@@ -485,3 +485,8 @@ Le témoin du manifeste historique reconnaît les deux nouvelles extensions
 sur les commandes exactes. Les empreintes archivées restent identiques.
 Les treize résultats ERA locaux concordent, avec la même vérification
 d’inventaire indisponible sur ce checkout partiel et le même cas omis.
+
+Les trois fixtures de test du pré-commit copient les modules désormais
+requis pour vérifier les renommages et résolvent leurs dépendances depuis
+le dépôt. Les cinq cas Node et douze cas Vitest passent avec les contrôles
+d’index et les assertions conservés.
