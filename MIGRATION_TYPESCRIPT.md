@@ -4,6 +4,23 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## Reprise immédiate de P09
+
+Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
+1136 fichiers JavaScript actifs. Les preuves exactes sont
+[Pages 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
+et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
+Le deuxième lot est poussé sur `1fc2b1269` avec 28 ports et 1108 fichiers
+actifs. La branche de reprise est `migration/zero-js-tools-ready-261229`.
+
+Le premier pilote a confirmé 5 ports sur 20. Sur les 20 autres
+fichiers du nouvel essai, sept ports initiaux conservent leurs
+20 cas. Le [premier groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52526662430)
+se poursuit. Reprendre le client existant, puis le cas de formatage
+décrit dans le relais. Les 50 candidats aux 393 cas de référence
+sont prêts pour l’envoi à partir de 15 réussites sur 20. Les six
+lots d’architecture attendent la clôture publiée de P10.
+
 ## Priorité du 29 décembre pour la suite P08 à P10
 
 DeepSeek Flash produit les ports des scripts et des tests courants.

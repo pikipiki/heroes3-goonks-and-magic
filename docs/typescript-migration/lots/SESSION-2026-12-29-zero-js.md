@@ -868,3 +868,15 @@ passent. La [troisième vague initiale du nouvel essai](https://github.com/pikip
 est partie après le rapprochement des deux premières. La prochaine
 sélection de 50 est distincte de l’essai et ses 393 cas de référence
 sont verts. Elle reste conditionnée au seuil de 15.
+
+La branche de reprise est poussée sur `1fc2b1269`. Les cinq
+contrats de préférences, cible DOM et résumé gardent leur AST.
+Les projets stricts et leurs 19 cas ciblés passent. Le harnais
+revérifie les offres au format canonique. Le nouvel essai
+compte sept candidats initiaux et 20 cas réussis. Une huitième
+offre doit recevoir ses deux corrections, à l’issue du client
+principal, à cause de sa longueur après formatage. Les détails et
+le lanceur sont dans
+`/private/tmp/goonk-261229-deepseek-flash-v3/resume-formatted-pilot.py`.
+Le client principal a engagé le groupe de corrections
+`52526662430`. Le lot est à 28 ports préparés et 1108 fichiers actifs.
