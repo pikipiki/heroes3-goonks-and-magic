@@ -19613,8 +19613,7 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Quatre cas synthétiques exercent le rapporteur avec chaîne littérale, gabarit historique et preuves invalides. La couverture native du moteur reste mesurée par les parcours CDP."
-  }
-,
+  },
   "docs/design-prototypes/material3/serve-real.mjs": {
     "role": "removed",
     "owner": "design",
@@ -19625,5 +19624,27 @@
     "owner": "design",
     "javascriptPredecessor": "docs/design-prototypes/material3/serve-real.mjs",
     "evidence": "Contrôle strict et même AST exécutable. Les deux serveurs locaux rendent le même HTML et le même CSS."
+  },
+  "tests/creature-preview-source.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/creature-preview-source.test.mjs"
+  },
+  "tests/creature-preview-source.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/creature-preview-source.test.mts avec les mêmes cas."
+  },
+  "tests/era-silence-cape.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-silence-cape.test.mjs"
+  },
+  "tests/era-silence-cape.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-silence-cape.test.mts avec les mêmes cas."
   }
 }

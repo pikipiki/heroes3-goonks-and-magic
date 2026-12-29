@@ -5,7 +5,7 @@ export interface PreviewUnit {
 
 export function fortPreviewSources<Unit extends PreviewUnit>(
   units: readonly Unit[] | null | undefined,
-  uploadedRects: { has(key: unknown): boolean } | null | undefined,
+  uploadedRects?: { has(key: unknown): boolean } | null,
 ): Unit[] {
   const ready = (unit: Unit): number =>
     Number(!!uploadedRects?.has(unit.previewKey ?? unit.id))

@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
 import { basename, dirname, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -61,6 +61,18 @@ function trackedScripts(): string[] {
   return serialized.split('\0').filter((path) => path.length > 0)
 }
 
+function trackedSource(path: string): string {
+  const filename = resolve(ROOT, path)
+  if (existsSync(filename)) {
+    return readFileSync(filename, 'utf8')
+  }
+
+  return execFileSync('git', ['show', ':' + path], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  })
+}
+
 function frozenReferences(
   paths: readonly string[],
   names: readonly string[],
@@ -69,7 +81,7 @@ function frozenReferences(
   const blocked = new Set<string>()
   for (const path of paths) {
     const filename = resolve(ROOT, path)
-    const source = readFileSync(filename, 'utf8')
+    const source = trackedSource(path)
     if (!names.some((name) => source.includes(name))) {
       continue
     }
@@ -109,7 +121,7 @@ export function planMechanicalImports(
     }
 
     const filename = resolve(ROOT, path)
-    const original = readFileSync(filename, 'utf8')
+    const original = trackedSource(path)
     const moved = !blocked.has(path)
     const candidate = moved ? (proposals.get(path) ?? original) : original
     if (!filenames.some((name) => candidate.includes(name))) {

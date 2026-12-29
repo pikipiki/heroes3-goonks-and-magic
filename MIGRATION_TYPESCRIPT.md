@@ -1160,3 +1160,11 @@ Le témoin natif Storybook passe en TypeScript avec le même AST et le
 même passage réussi sur Chromium et WebKit. Le candidat de l’horloge
 simulée reste conservé. Une déstructuration existante ne passe pas la
 règle de longueur des noms une fois le fichier typé.
+
+Deux contrats Node supplémentaires passent en TypeScript strict. Les
+cas de sélection de portrait et de résistance de la cape gardent chacun
+leur résultat et leur AST exécutable. Le paramètre de carte des portraits
+est déclaré facultatif conformément au comportement existant. Le plan
+des imports sait relire les archives absentes du checkout sparse depuis
+l’index, avec les fichiers gelés intacts. Suite prévue autour des fixtures
+d’aventure et des parcours Chromium et WebKit.

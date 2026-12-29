@@ -1698,7 +1698,7 @@
       "count": 9
     }
   },
-  "tests/creature-preview-source.test.mjs": {
+  "tests/creature-preview-source.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2528,7 +2528,7 @@
       "count": 3
     }
   },
-  "tests/era-silence-cape.test.mjs": {
+  "tests/era-silence-cape.test.mts": {
     "id-length": {
       "count": 2
     }
