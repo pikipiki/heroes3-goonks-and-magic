@@ -12884,11 +12884,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/import-guard-edges.test.mjs": {
-    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/import-guard-remaining.test.mts": {
     "role": "active_test",
     "owner": "migration",
@@ -13155,11 +13150,6 @@
     "role": "active_test"
   },
   "tests/quality/mobile-battle-initial-snapshot.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/mobile-battle-long-press.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -20217,5 +20207,17 @@
     "owner": "quality",
     "role": "active_tool",
     "javascriptPredecessor": "work/browser-tests/screen-capture-process.mjs"
+  },
+  "tests/quality/mobile-battle-long-press.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/mobile-battle-long-press.dom.test.mjs"
+  },
+  "tests/quality/import-guard-edges.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/import-guard-edges.test.mjs"
   }
 }

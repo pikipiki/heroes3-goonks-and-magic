@@ -1915,3 +1915,20 @@ Le rejeu groupé P08 vérifie aussi l’observateur et les 16 cas de
 partitionnement avant d’intégrer ce port. Dédupliquer le déplacement
 si la préparation et le rejeu sont réunis. Rejouer le lot exact
 avant publication.
+
+La vague `vague50-lot-troisieme` a rejoué 2 ports et 8 cas à l’identique.
+Le lot compte 90 ports et 1046 fichiers JavaScript actifs.
+Les reçus GitHub vérifiés vont de `52579468420` à `52594954442`.
+Les autres offres restent différées avec leurs diagnostics.
+Poursuivre les vagues et qualifier le lot groupé avant publication.
+
+La branche de préparation réunit les ports déjà vérifiés avec la
+troisième vague intégrée sur `ae882b619`. L’inventaire combiné
+confirme 95 ports depuis le dernier lot publié et 1041 fichiers
+JavaScript actifs. Les 79 cas ciblés passent sans saut. Le lint indexé,
+le format, le contrôle global des signaux et les projets scripts, UI
+et qualité passent. Aucun des 1063 chemins gelés ne change.
+Le rapport `candidat-screen-capture/lot-combine-tests.json` porte le
+SHA-256 `600cf58ac34ce8525551f7859fbe91252b2aa116a20b322bddf3c41a3297f453`.
+La quatrième vague reste en cours sur la branche P09. Le lot
+complet attend sa qualification et sa publication.

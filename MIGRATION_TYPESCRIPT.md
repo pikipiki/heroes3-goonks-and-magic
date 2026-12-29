@@ -24,8 +24,10 @@ isolé compte 1044 fichiers JavaScript actifs. Les exports et les
 parcours navigateur sur le lot final.
 
 L’outil `screen-capture-process` rejoint la préparation P08. La branche
-isolée compte 1043 fichiers JavaScript actifs. Les 32 cas de capture,
-de partitionnement et de preuves G2 sont identiques et verts.
+isolée compte 1043 fichiers JavaScript actifs avant réunion avec la
+troisième vague. Les 32 cas de capture, de partitionnement et de
+preuves G2 sont identiques et verts. La préparation combinée compte
+95 ports et 1041 fichiers JavaScript actifs.
 
 DeepSeek Flash produit les ports des scripts et des tests courants.
 Codex prépare les contrats partagés et les dépendances, améliore le
@@ -1851,3 +1853,9 @@ et son AST exécutable. Les 11 cas des suites services, menu de
 jeu et combat sont verts. La référence de lisibilité précédemment
 transférée pour la politique d’interaction entre dans le commit.
 Le lot compte 88 ports et laisse 1048 fichiers JavaScript actifs.
+
+La vague `vague50-lot-troisieme` a rejoué 2 ports et 8 cas à l’identique.
+Le lot compte 90 ports et 1046 fichiers JavaScript actifs.
+Les reçus GitHub vérifiés vont de `52579468420` à `52594954442`.
+Les autres offres restent différées avec leurs diagnostics.
+Poursuivre les vagues et qualifier le lot groupé avant publication.
