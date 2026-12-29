@@ -133,13 +133,18 @@ export function prepareReference(root, sha, log = console.log) {
     generated === null
       ? 'src web tests/quality'
       : 'src web tests/quality generated/web'
+  const sourceBuild = gitShow(root, sha, 'scripts/build-ui-cli.mts')
+  const buildFiles =
+    sourceBuild === null
+      ? 'scripts/build-ui.mjs'
+      : 'scripts/build-ui-cli.mts scripts/build-ui.mts scripts/build-ui-output.d.mts'
   const archive = spawnSync(
     'bash',
     [
       '-o',
       'pipefail',
       '-c',
-      `git archive "${sha}" package.json ${lockFiles} scripts/build-ui.mjs ${sources} | tar -xf - -C "${directory}"`,
+      `git archive "${sha}" package.json ${lockFiles} ${buildFiles} ${sources} | tar -xf - -C "${directory}"`,
     ],
     { cwd: root, stdio: 'inherit' },
   )

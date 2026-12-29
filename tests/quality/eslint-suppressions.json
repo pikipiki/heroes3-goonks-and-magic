@@ -94,7 +94,7 @@
       "count": 10
     }
   },
-  "scripts/build-ui.mjs": {
+  "scripts/build-ui.mts": {
     "id-length": {
       "count": 1
     }

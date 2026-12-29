@@ -1462,7 +1462,7 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/prepare-web.mts
-          node scripts/build-ui.mjs
+          pnpm run build:ui
           node scripts/build-site.mjs
           node scripts/verify-site.mjs
       - name: Replay the established native warning, reward, save and cooldown witness

@@ -6,6 +6,13 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Priorité du 29 décembre pour la suite P08 à P10
 
+Le port `build-ui` est préparé sur `migration/zero-js-build-ui-261229`.
+La branche retire un fichier JavaScript actif et en compte 1047 sur la
+base `3aac7d63a`. Les cinq sorties et les 20 cas existants sont
+identiques. Le lint indexé et les trois projets TypeScript stricts
+passent. Reprendre ce commit pour le lot P08, puis rejouer les contrôles
+sur la révision groupée avant publication.
+
 DeepSeek Flash produit les ports des scripts et des tests courants.
 Codex prépare les contrats partagés et les dépendances, améliore le
 harnais, relit les offres, vérifie les résultats et pilote les lots.

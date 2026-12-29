@@ -4,6 +4,9 @@
     "web",
     "generated/web",
     "scripts/build-ui.mjs",
+    "scripts/build-ui.mts",
+    "scripts/build-ui-cli.mts",
+    "scripts/build-ui-output.d.mts",
     "package.json",
     "pnpm-lock.yaml"
   ],

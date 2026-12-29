@@ -15,7 +15,7 @@
     "audit:compatibility": "node scripts/era-bridge/compatibility/build.mjs",
     "check:ui": "node scripts/check-ui-components.mjs --staged",
     "install:ui-hook": "node scripts/install-ui-hook.mts",
-    "build:ui": "node scripts/build-ui.mjs"
+    "build:ui": "node scripts/build-ui-cli.mts"
   },
   "dependencies": {
     "@emotion/react": "11.14.0",

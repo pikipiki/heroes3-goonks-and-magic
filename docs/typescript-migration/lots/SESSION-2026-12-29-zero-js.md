@@ -1853,3 +1853,17 @@ et son AST exécutable. Les 11 cas des suites services, menu de
 jeu et combat sont verts. La référence de lisibilité précédemment
 transférée pour la politique d’interaction entre dans le commit.
 Le lot compte 88 ports et laisse 1048 fichiers JavaScript actifs.
+
+Le port P08 de `build-ui` est préparé sur
+`migration/zero-js-build-ui-261229` depuis `3aac7d63a`. Le script
+principal garde son AST après effacement des types. La commande
+`npm run build:ui` produit le même texte et les cinq mêmes fichiers.
+Les 20 cas Vitest gardent leurs noms et résultats. Le lint indexé,
+le format et les projets scripts, UI et qualité passent. La référence
+de scripts JavaScript passe de 25 à 24. Aucun fichier gelé n’est
+modifié. Le rapport local `branche-build-ui-verifiee.json` porte le
+SHA-256 `1ffe48c95930ecc6ef8f063e3329e93699099377fa17d53b29fa97cfcc48021b`.
+Le contrôle global des signaux reproduit les 17 écarts de la base
+`3aac7d63a`. Les corriger dans le chantier de qualification avant
+la publication groupée. La branche P09 utilisée par DeepSeek reste
+sur sa révision.

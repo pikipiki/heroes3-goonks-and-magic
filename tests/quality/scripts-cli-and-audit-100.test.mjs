@@ -281,7 +281,7 @@ it('covers build-ui export and both CLI entrypoint path formats', async () => {
     vi.resetModules()
     process.argv = [originalArgv[0], arg1]
 
-    return import('../../scripts/build-ui.mjs')
+    return import('../../scripts/build-ui.mts')
   }
 
   const mod = await runImport('other-script.mjs')

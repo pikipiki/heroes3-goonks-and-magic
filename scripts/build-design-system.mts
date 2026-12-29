@@ -1,5 +1,5 @@
 import { build } from 'esbuild'
-import { buildUI } from './build-ui.mjs'
+import { buildUI } from './build-ui.mts'
 await buildUI()
 import fs from 'node:fs'
 import path from 'node:path'
