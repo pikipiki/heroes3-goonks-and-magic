@@ -1523,3 +1523,21 @@ Rejouer le correctif sur la base du lot P08 lors de son intégration.
 Le premier tour de corrections DeepSeek est clos. Le dernier tour
 reprend 49 offres à partir du groupe `52590092743`. Le témoin d’appui
 long demeure le seul port validé de cette vague à ce stade.
+
+Le port `build-ui` est disponible sur GitHub dans
+`migration/zero-js-build-ui-261229`, commit `574de8c85`.
+Le lint indexé, le format, les trois projets TypeScript stricts,
+les 20 cas existants et les cinq fichiers générés identiques sont
+vérifiés. Cette branche descend de `3aac7d63a` et compte 1047
+fichiers JavaScript actifs après retrait de `build-ui.mjs`.
+Le commit suivant `92140ca8e` corrige les 17 diagnostics reproduits
+sur la base du lot, dont deux références en baisse. Le contrôle
+global des signaux et le projet qualité strict passent. Les 65 cas
+des 12 suites du harnais gardent noms et résultats sous Node 22
+avec `TMPDIR=/private/tmp`, chemin canonique pour la couverture c8.
+`harnais-correction-verifiee.json` porte le SHA-256
+`da008edbce04a28cec8ac2827db09d8d8babb6d4aa52f87a1888f1ffcb6be046`.
+Intégrer les correctifs sur le lot à qualifier après la consolidation
+DeepSeek, puis vérifier le commit exact. Aucun fichier gelé n’est
+modifié. Les reçus du dernier tour existent jusqu’au groupe
+`52591613236` à ce point de reprise.

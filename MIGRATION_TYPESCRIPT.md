@@ -78,7 +78,8 @@ relectures restent en file après les quatre vagues P09. Les scripts `build-ui` 
 `normalize-tum` attendent la validation du port strict et de la
 commande compatible. Le lanceur de contrôle a rejoué les deux
 gardes sous Node 22 avec les anciennes entrées absentes.
-Le candidat `build-ui` conserve le texte de sortie, les cinq fichiers
+Le port `build-ui` est poussé sur `574de8c85` dans
+`migration/zero-js-build-ui-261229`. Il conserve le texte de sortie, les cinq fichiers
 générés et huit cas. Le rattachement du build au projet UI passe sur
 copie de contrôle. Les trois projets TypeScript restent stricts avec
 leurs options existantes. La commande `build:ui` et ses huit cas passent
@@ -86,7 +87,10 @@ sans l’ancien fichier sur une copie de contrôle. La sélection des
 fichiers par révision pour les archives visuelles a été rejouée sur une
 fixture JS et une fixture TS. Le correctif groupé passe le lint indexé,
 les trois projets stricts et les 20 cas existants. Le port attend
-son intégration P08.
+son intégration P08. Le commit `92140ca8e` de la même branche
+résout les 17 diagnostics du contrôle global des signaux reproduits
+sur `3aac7d63a`. Les 65 cas des 12 suites du harnais passent à
+l’identique. Intégrer ce correctif avant la qualification du lot.
 Le rejeu P08 associe chaque port à son commit de départ et aux
 empreintes des fichiers vérifiés, appelants compris.
 Le rejeu groupé combine les changements, vérifie le strict et rejoue
