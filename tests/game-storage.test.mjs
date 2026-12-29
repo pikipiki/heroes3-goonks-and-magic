@@ -79,8 +79,6 @@ test('Mobile devices require larger quota headroom and reject missing quota on c
  assert.equal(hasStorageQuota(null,650*1048576,defaultReserveBytes(androidNav)),false);
  // But warm install with 0 bytes needed always passes
  assert.equal(hasStorageQuota(null,0,defaultReserveBytes(androidNav)),true);
- // When remaining quota is 800 MB, mobile with 256 MB reserve needs 650 + 256 = 906 MB -> rejects
  assert.equal(hasStorageQuota({quota:800*1048576,usage:0},650*1048576,defaultReserveBytes(androidNav)),false);
- // Desktop with 128 MB reserve needs 650 + 128 = 778 MB <= 800 MB -> accepts
  assert.equal(hasStorageQuota({quota:800*1048576,usage:0},650*1048576,defaultReserveBytes(desktopNav)),true);
 });

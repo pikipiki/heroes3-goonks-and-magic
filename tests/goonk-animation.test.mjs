@@ -1,6 +1,6 @@
 import {reference,motionProfile} from '../work/browser-tests/goonk-animation-profiles.mjs';
 import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import crypto from 'node:crypto';
-const base='mod/goonk/Content/',sprites=base+'Sprites/goonk/',creatures=Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(base+'config/creatures.json'))).filter(([,c])=>c.graphics.animation.startsWith('goonk/'))); // Goonk-drawn creatures only.
+const base='mod/goonk/Content/',sprites=base+'Sprites/goonk/',creatures=Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(base+'config/creatures.json'))).filter(([,c])=>c.graphics.animation.startsWith('goonk/')));
 
 const png=file=>{const bytes=fs.readFileSync(file);assert.equal(bytes.subarray(1,4).toString(),'PNG',file);return{bytes,w:bytes.readUInt32BE(16),h:bytes.readUInt32BE(20)};};
 test('Creature backgrounds preserve the original 100-pixel-wide preview geometry at both scales',()=>{

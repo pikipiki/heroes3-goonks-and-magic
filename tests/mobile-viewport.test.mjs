@@ -91,11 +91,9 @@ test('Screen lock while hidden preserves active geometry and wake restores viewp
  viewport.dispatchEvent(new Event('resize'));
  win.dispatchEvent(new Event('resize'));
  if(queue.length)queue.shift()();
- // Should NOT overwrite with lock screen dimensions
  assert.equal(root.style.width,'932px');
  assert.equal(root.style.height,'430px');
 
- // Screen wakes up in landscape
  doc.hidden=false;
  Object.assign(viewport,{width:932,height:430});
  win.innerWidth=932;win.innerHeight=430;
@@ -142,7 +140,6 @@ test('Delayed viewport resize after orientationchange settles to new landscape s
  Object.assign(viewport,{width:844,height:390});
  win.innerWidth=844;win.innerHeight=390;
  win.matchMedia=q=>({matches:q.includes('landscape')});
- // Wait for timer
  await new Promise(resolve=>setTimeout(resolve,150));
  if(queue.length)queue.shift()();
  assert.equal(root.style.width,'844px');

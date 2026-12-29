@@ -428,3 +428,10 @@ dans 61 fichiers sans changer leur AST. Six correspondances ambiguës
 restent en attente. L’essai qui présente un symbole absent est refusé.
 Rejouer les correspondances sur les chemins issus de P09 avant le retrait.
 La sélection locale est `/private/tmp/goonk-261229-comments-c03-unique.json`.
+
+Le candidat C01 retire neuf tautologies dans cinq sources actives. Les
+arbres exécutables sont identiques, les 30 cas Node et le cas de
+construction Vitest conservent leurs résultats, et la référence des
+commentaires diminue de neuf entrées. Le retrait en fin de ligne ne
+laisse plus d’espaces. Ce candidat est conservé sur la branche des
+commentaires pour être repris après P08/P09. C02 et C03 restent préparés.

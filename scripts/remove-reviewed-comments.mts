@@ -126,7 +126,16 @@ function stripComment(
     return source.slice(0, beginning) + source.slice(after)
   }
 
-  const whitespace = source.slice(start, end).replace(/[^\r\n]/gu, ' ')
+  const text = source.slice(start, end)
+  const endsLine = !suffix.trim() && !text.includes('\n')
+  if (endsLine) {
+    const before = source.slice(0, start).replace(/[ \t]+$/u, '')
+    const lineEnding = suffix.replace(/^[ \t]+/u, '')
+
+    return before + lineEnding + source.slice(after)
+  }
+
+  const whitespace = text.replace(/[^\r\n]/gu, ' ')
 
   return source.slice(0, start) + whitespace + source.slice(end)
 }

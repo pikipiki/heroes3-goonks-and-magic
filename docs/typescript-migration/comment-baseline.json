@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "a60079ca1927c03b83492a0e9c83339bcc758b8f",
+  "sourceCommit": "af179dc4abe24dc0e51bc64cc0f1e18814ca631b",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 4377,
-    "comments": 919,
-    "commentLines": 1123,
-    "fullCommentOnlyLines": 1105,
-    "mixedLines": 18,
+    "files": 4379,
+    "comments": 910,
+    "commentLines": 1114,
+    "fullCommentOnlyLines": 1097,
+    "mixedLines": 17,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1105
+    "narrativeCandidateLines": 1097
   },
   "areas": {
     "docs": {
@@ -29,10 +29,10 @@
       "narrativeCandidateLines": 0
     },
     "scripts": {
-      "files": 343,
-      "comments": 452,
-      "fullCommentOnlyLines": 612,
-      "narrativeCandidateLines": 612
+      "files": 345,
+      "comments": 451,
+      "fullCommentOnlyLines": 611,
+      "narrativeCandidateLines": 611
     },
     "src": {
       "files": 1854,
@@ -42,9 +42,9 @@
     },
     "tests": {
       "files": 1101,
-      "comments": 49,
-      "fullCommentOnlyLines": 46,
-      "narrativeCandidateLines": 46
+      "comments": 43,
+      "fullCommentOnlyLines": 41,
+      "narrativeCandidateLines": 41
     },
     "web": {
       "files": 1,
@@ -54,9 +54,9 @@
     },
     "work/browser-tests": {
       "files": 859,
-      "comments": 405,
-      "fullCommentOnlyLines": 435,
-      "narrativeCandidateLines": 435
+      "comments": 403,
+      "fullCommentOnlyLines": 433,
+      "narrativeCandidateLines": 433
     }
   },
   "files": {
@@ -97,7 +97,6 @@
     },
     "scripts/build-site.mjs": {
       "0e755069acde1f305e82f81b1074b4b3c3325baf7efddf16f3dcd21245659788": 1,
-      "2140efb687959a84365ade1c81e94a657d1fb44cfb7d5660fe84a7b62d296a88": 1,
       "ac097a4b2598c156a1d1ba091c573064583360fab8ea56570056bfb5758b3f9b": 1,
       "a0257e26f02c6343a0c0f5169b45d68eb30fea98e9426fe942dab15f771c1a18": 1,
       "dcee1b8c501d5a8f1c3d2f2a3c99ccdb8320be786d585a1dd538478ca8e07ae4": 1,
@@ -1109,12 +1108,7 @@
       "d098e77660931a98892f616bee8b9f2e9f56b5c18c69248d24b63a4429c0113c": 1,
       "830185594e0af56f4aa66162c40d6c520a03c0c9f5d56e4784bd819744401ad1": 1,
       "fb9337523a7f13f6328e88b00cdb9303a4d7cca7f6c6df9ded1c009366ff7e5e": 1,
-      "3e2c8d9b267d8f439502314222910c699406cb0ccfa96207f888506fc36e4ed6": 1,
-      "a3934bf0bc904fe6b7887dcf6a1de9653342e9418212d8aefb6ffdcb89b3f6e5": 1,
-      "0002ff6b5b75030c3a1dd313dc54714a1ae9292dfbdb7711178328335c108563": 1
-    },
-    "tests/goonk-animation.test.mjs": {
-      "fb4a1b72f4b8e3f88ae035da7671e92f26ff1056ca836f984b91b57025f4fb61": 1
+      "3e2c8d9b267d8f439502314222910c699406cb0ccfa96207f888506fc36e4ed6": 1
     },
     "tests/goonk-motion.test.mjs": {
       "fb4a1b72f4b8e3f88ae035da7671e92f26ff1056ca836f984b91b57025f4fb61": 1
@@ -1130,11 +1124,8 @@
       "c4bde72a5132027f65501db2d91f096e96f9e30e8ad906c8a2988180b1e83b16": 1,
       "b3dea2df7df6f7ad27c412d0b3f4119d9ec955bcf325cf5ddd4a006486286752": 1,
       "f7f44469c35f998d11dd5f077a27de48dd7cb08e2884f45f24110abd0eb95f12": 1,
-      "750f33ab017f9dc03210340102378f93b61a26daece505d0425010335dc8ea49": 1,
-      "685066226197faa789043e098bd00ca34bd1878a5055ef263db43e2e0e85eaac": 1,
       "7d88a84559ac554af9d896b9fb50f854be23cbfe6274bc97732fe941a4dcd4bc": 1,
       "569e4ad531da3b1a52d9641a593bf5142a44be48b179701a13490a2ae4761c71": 1,
-      "6ea9e65ecd39be77da3d083dd4f1d40211826778380e5465b47ca5929fb8d74a": 1,
       "284c35aba1405124ffd1e80bca0b375816a9551d426999615a011cb1042f99fe": 1,
       "4fa4c5e5c9507accaaf1860f5f6fd8d47687d97f50603be0ae051aecc6b29490": 1,
       "baf305897929c134856842e51b32f044f76365e5077c416cc97adc72a09d36e2": 1
@@ -1597,8 +1588,6 @@
     },
     "work/browser-tests/mobile-upgrade-native-e2e.mjs": {
       "a2dc4b07e4f74e2606b5446ab17685bea679f1d9848d6504d9b36663d1a339c7": 1,
-      "080a18ca5b1f18a36ce0bc23f3d16851a874e7fb308bce0af73d89000361b54e": 1,
-      "a438667ad1e827d1b3fb269e9ef6d9eb6b709303233a1d322d6e76c00bd5e0c9": 1,
       "e273eb69af2aedde91fd25761b99649e4d5127d079667fd7868b890da1699703": 1
     },
     "work/browser-tests/native-battle-e2e.mjs": {

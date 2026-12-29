@@ -21,7 +21,6 @@ fs.rmSync(dist,{recursive:true,force:true});copyPublicTree(root,dist);copyPublic
 publishCampaignMedia(dist);
 // Use the same OPFS worker for the web installer and the engine's startup mount.
 fs.copyFileSync('work/vcmi-wasm/lib/html5/opfs-worker.js',path.join(dist,'opfs-worker.js'));
-// Public builds include the Goonk/WoG mods and showcase map.
 const publicData=path.resolve('work/public-data');fs.rmSync(publicData,{recursive:true,force:true});fs.mkdirSync(publicData+'/Maps',{recursive:true});copyModAssets('mod', publicData + '/Mods');for(const file of fs.readdirSync('maps').filter(f=>f.endsWith('.vmap')))fs.copyFileSync('maps/'+file,publicData+'/Maps/'+file);
 // Normalize runtime object identifiers and their references without rewriting source fixtures or saves.
 execFileSync('python3',['scripts/normalize-map-instances.py',publicData+'/Maps']);
