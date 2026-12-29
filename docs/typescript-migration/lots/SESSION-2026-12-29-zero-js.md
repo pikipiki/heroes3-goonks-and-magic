@@ -1900,3 +1900,15 @@ une origine locale dans la politique de sécurité et ont une autre
 empreinte. Reconstruire les paquets exacts et rejouer le démarrage
 à froid et à chaud lors de la clôture P10. Les reçus récupérés sont
 dans `/private/tmp/goonk-261229-p10-baseline-renouvelee`.
+
+La branche de préparation `migration/zero-js-build-ui-261229` est
+poussée sur `712aba737`. Le projet qualité strict couvre les futurs
+ports de prototypes, notamment les imports publics `/web/ui/`.
+La passe de ces 11 fichiers actifs produit 350 diagnostics après
+résolution des trois imports concernés. Aucun port de prototype
+n’est accepté à ce stade. Le rapport local
+`/private/tmp/goonk-261229-prototypes-plan-avec-alias.ndjson` porte
+le SHA-256 `51e86290801c78048f2e7a109ef7ab107a3f14b9bb696acf16f86cfaa6da66d2`.
+Le premier groupe du dernier tour de corrections P08 reste sans
+offre admissible. Poursuivre la revue des groupes et le rejeu
+des offres retenues.

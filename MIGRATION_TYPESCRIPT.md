@@ -15,9 +15,12 @@ actifs. La préparation est sur `migration/zero-js-build-ui-261229`.
 La branche de reprise `migration/zero-js-tools-ready-261229` rejoint
 cette préparation après le dernier reçu de la vague P08 en cours.
 Le préparateur de la branche `migration/zero-js-build-ui-261229`
-avance jusqu’à `8b29f0ac4` avec le même inventaire. Les types des
+avance jusqu’à `712aba737` avec le même inventaire. Les types des
 fixtures réduisent de 657 les diagnostics sur 27 suites mobiles. Les
 signatures de Playwright en retirent 41 au total sur 101 parcours.
+Le projet qualité vérifie aussi les prototypes TypeScript. La passe
+mécanique a recensé les blocages des 11 fichiers JavaScript de ce
+périmètre.
 Les neuf ports et 94 cas du troisième essai ouvrent les vagues au seuil
 de huit sur 20. Quatre sélections distinctes de 50 fichiers sont
 prêtes, avec 166, 194, 266 et 141 cas de référence. Le
