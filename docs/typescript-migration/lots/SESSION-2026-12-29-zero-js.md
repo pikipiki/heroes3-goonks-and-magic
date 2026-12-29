@@ -1327,3 +1327,15 @@ tests ciblés, le strict et le lint passent. Le dossier
 les 50 sources sélectionnées à l’identique et leurs diagnostics.
 Sa préparation est locale et l’envoi attend le score du nouvel
 essai. Le lot reste à 28 ports vérifiés et 1108 fichiers actifs.
+
+Le nouvel essai a reçu ses 20 réponses initiales. Huit passent
+les contrôles statiques. Sept d’entre elles, issues des deux
+premiers groupes, sont rejouées à l’identique. Le
+[premier groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52526662430)
+est parti. Les diagnostics ont identifié des contrats de lecture
+et d’écriture de préférences trop larges, une cible d’événement
+et un résumé de bâtiment. Les annotations partagées décrivent les
+accès effectifs et les valeurs externes restent typées `unknown`.
+Les cinq AST sont identiques, les projets navigateur et qualité
+passent et les 19 cas ciblés sont verts. Les prochaines
+corrections peuvent relire ces signatures.

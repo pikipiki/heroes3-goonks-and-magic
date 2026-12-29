@@ -1613,3 +1613,9 @@ compilateur avec des chemins portables. Les déclarations locales
 jointes correspondent à la version suivie par Git. Les 50
 dossiers conditionnels ont été régénérés et leurs sources
 correspondent à l’identique aux fichiers sélectionnés.
+
+Les contrats des préférences décrivent les opérations réellement
+lues ou écrites par le jeu. Le repérage de la cible d’un événement
+demande sa propriété `target`. Le résumé d’un bâtiment accepte son
+objet complet. Les cinq modules gardent leur AST exécutable et
+les 19 cas ciblés restent verts.

@@ -1,5 +1,9 @@
+import type {
+  PreferenceReader,
+  PreferenceStorage,
+} from './storage-platform.mjs'
+
 export type BattleView = 'vertical' | 'classic'
-type PreferenceStorage = Pick<Storage, 'getItem' | 'setItem'>
 
 const viewKey = 'heroes-goonk.default-battle-view'
 const movementKey = 'heroes-goonk.battle-one-click'
@@ -9,9 +13,10 @@ let movementFallback = false
 let spellFallback = false
 let lossesFallback = true
 
-const available = (
-  storage: PreferenceStorage | null | undefined,
-): PreferenceStorage | null | undefined => storage ?? globalThis.localStorage
+const available = <StorageType extends PreferenceReader>(
+  storage: StorageType | null | undefined,
+): StorageType | Storage | null | undefined =>
+  storage ?? globalThis.localStorage
 
 function store(
   key: string,
@@ -26,7 +31,7 @@ function store(
 }
 
 export function defaultBattleView(
-  storage?: PreferenceStorage | null,
+  storage?: PreferenceReader | null,
 ): BattleView {
   try {
     return available(storage)?.getItem(viewKey) === 'vertical'
@@ -47,7 +52,7 @@ export function setDefaultBattleView(
   return view
 }
 
-export function battleOneClick(storage?: PreferenceStorage | null): boolean {
+export function battleOneClick(storage?: PreferenceReader | null): boolean {
   try {
     return available(storage)?.getItem(movementKey) === 'true'
   } catch {
@@ -66,7 +71,7 @@ export function setBattleOneClick(
   return movementFallback
 }
 
-export function spellOneClick(storage?: PreferenceStorage | null): boolean {
+export function spellOneClick(storage?: PreferenceReader | null): boolean {
   try {
     return available(storage)?.getItem(spellKey) === 'true'
   } catch {
@@ -85,7 +90,7 @@ export function setSpellOneClick(
 }
 
 export function battleLossEstimates(
-  storage?: PreferenceStorage | null,
+  storage?: PreferenceReader | null,
 ): boolean {
   try {
     const target = available(storage)

@@ -2,6 +2,12 @@ export type ReadableStorage = Pick<Storage, 'getItem'>
 export type WritableStorage = Pick<Storage, 'setItem'>
 export type ClearableStorage = Pick<Storage, 'removeItem'>
 
+export interface PreferenceReader {
+  getItem(preferenceKey: string): unknown
+}
+
+export type PreferenceStorage = PreferenceReader & WritableStorage
+
 export interface DeviceNavigator {
   readonly userAgent?: string
   readonly userAgentData?: { readonly mobile?: boolean }
