@@ -1754,7 +1754,12 @@
       "0d5cf9728d5e3da524d0472b76284865bbb224e51f193a8702e19eda04c23e8f",
       "4aec9e826e99f4b17f2eba3195832bea3c2ac614ace6676ed8a7be947c2f0f5e",
       "832d28d50667bad0e8a3f71260e33e7da4145db2000d5b3b071044dad3e6b0ed"
-    ]
+    ],
+    "replacementSources": {
+      "scripts/build-ui.mts": "34e79dffd1c4ed7187e66f3b942b4e00e5094d3d6f8cab7b689adefb8473ebc4",
+      "scripts/build-ui-cli.mts": "d528852972ac2f3b39808884c2bf4ef2be0c013d04f50821f45441e1d0c1524c",
+      "scripts/build-ui-output.d.mts": "e73bb0c4abcd8f7d9e72ebd8401e2f6679420898c7c6bc6262bbd08addb15fec"
+    }
   },
   "src/ui/components.mjs": {
     "current": "d7bfed8e9cbe4bcbde3d55a4d07463334974dca25431dbf83d9063a1f71de27a",

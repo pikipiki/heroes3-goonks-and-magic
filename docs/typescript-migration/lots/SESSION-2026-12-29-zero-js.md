@@ -2127,3 +2127,9 @@ réduction de la concurrence. Ce témoin vérifie les deux programmes
 dans la même compilation. Les six cas ciblés Playwright et import
 de types passent en 6,64 s sous Node 22. Le délai et les assertions
 de rejet restent les mêmes.
+
+Le rejeu public des suites a isolé un dernier lien manquant pour
+la preuve native des armées hors carte. Le registre de transitions
+garde les anciennes empreintes du build UI et vérifie les trois
+fichiers qui le remplacent. Les huit cas des suites natives
+concernées passent sous Node 22, sans saut.
