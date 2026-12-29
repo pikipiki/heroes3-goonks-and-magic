@@ -1235,3 +1235,14 @@ complète à partir des exécutions Node et des copies exactes des sources.
 La réconciliation vérifie les empreintes des huit fichiers avant de
 reprendre les mesures. Les suites ordinaires couvrent la liaison ERA
 typée. Relancer le précontrôle complet du même lot.
+
+Le [précontrôle 52484145648](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52484145648)
+a validé les 1036 cas Node et la réconciliation de couverture des
+1116 modules aux quatre mesures. Le lint a relevé la forme de trois
+fichiers qui produisent ou exercent la preuve. Les règles d’écriture,
+le contrôle de structure et 16 tests ciblés passent après correction.
+La réconciliation ne reprend que la mesure dont le chemin et les
+octets ont été contrôlés, y compris si plusieurs mesures partagent
+le même ZIP. Les huit fichiers mesurés ont les mêmes octets. Le
+rejeu local des cinq mesures en sous-processus reste à 100 %.
+Relancer le précontrôle sur le commit corrigé, puis qualifier ce SHA.

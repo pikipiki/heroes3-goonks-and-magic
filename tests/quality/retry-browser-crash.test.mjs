@@ -35,6 +35,7 @@ test('runs a passing browser test once', () => {
   const spawn = vi.fn(() => ({ status: 0, stderr: '' }))
 
   const previous = process.env.NODE_OPTIONS
+
   vi.stubEnv('NODE_OPTIONS', '--no-warnings')
 
   try {

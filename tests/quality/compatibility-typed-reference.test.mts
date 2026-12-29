@@ -21,6 +21,7 @@ test('accepts a source-bound typed test reference and refuses an unknown path', 
   try {
     mkdirSync(scriptDir, { recursive: true })
     writeFileSync(join(root, PROGRAM_PATH), PROGRAM)
+
     const inventory = inventoryErm(PROGRAM, PROGRAM_PATH)
     const [event] = inventory.events
 
@@ -36,6 +37,7 @@ test('accepts a source-bound typed test reference and refuses an unknown path', 
       implementation: [MIGRATED_REFERENCE],
       evidence: [MIGRATED_REFERENCE],
     }
+
     const build: (evidence: string) => unknown = (evidence) =>
       buildCompatibilityInventory({
         projectRoot: PROJECT_ROOT,

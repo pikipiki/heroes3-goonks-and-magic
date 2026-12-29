@@ -4,9 +4,11 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-import { z } from 'zod'
+import { z as schema } from 'zod'
 
 const ROOT = process.cwd()
+const MERGE_CLI =
+  'tools/migration-harness/child-coverage-merge/merge-actual-cli.mjs'
 const FORMAT = 'tests/quality/check-format.mjs'
 const STAGED = 'tests/quality/check-staged-lint.mjs'
 const GIT_QUALITY = 'tests/quality/git-quality.mjs'
@@ -17,18 +19,26 @@ const TARGET_SET = new Set(TARGETS)
 const RAW_REPORT = /^coverage-\d+-\d+-\d+\.json$/u
 const INVOCATION = /^invocation-[a-zA-Z0-9_-]+$/u
 
-const COPY = z.object({
-  projectPath: z.string(),
-  fixtureUrl: z.string(),
-  sha256: z.string().regex(/^[0-9a-f]{64}$/u),
-  snapshotPath: z.string(),
+const COPY = schema.object({
+  projectPath: schema.string(),
+  fixtureUrl: schema.string(),
+  sha256: schema.string().regex(/^[0-9a-f]{64}$/u),
+  snapshotPath: schema.string(),
 })
-const COPIES = z.object({ version: z.literal(1), files: z.array(COPY) })
-const RAW = z.looseObject({
-  result: z.array(z.looseObject({ url: z.string() })),
-  'source-map-cache': z.record(z.string(), z.unknown()).optional(),
+const COPIES = schema.object({
+  version: schema.literal(1),
+  files: schema.array(COPY),
 })
-const UNIT = z.record(z.string(), z.looseObject({ path: z.string() }))
+const RAW_COVERAGE = schema.looseObject({
+  result: schema.array(schema.looseObject({ url: schema.string() })),
+  'source-map-cache': schema
+    .record(schema.string(), schema.unknown())
+    .optional(),
+})
+const UNIT = schema.record(
+  schema.string(),
+  schema.looseObject({ path: schema.string() }),
+)
 
 function readJson(filename: string): unknown {
   return JSON.parse(readFileSync(filename, 'utf8'))
@@ -45,7 +55,7 @@ function fingerprint(bytes: Buffer): string {
 function retainSources(
   origin: string,
   destination: string,
-  copies: readonly z.infer<typeof COPY>[],
+  copies: readonly schema.infer<typeof COPY>[],
 ): void {
   for (const copy of copies) {
     const expected = 'sources/' + copy.projectPath
@@ -70,8 +80,8 @@ function retainSources(
 function boundReports(
   original: string,
   destination: string,
-  copies: readonly z.infer<typeof COPY>[],
-): z.infer<typeof COPY>[] {
+  copies: readonly schema.infer<typeof COPY>[],
+): schema.infer<typeof COPY>[] {
   const relevant = new Set(copies.map(({ fixtureUrl }) => fixtureUrl))
   const observed = new Set<string>()
   for (const filename of readdirSync(original)) {
@@ -79,19 +89,21 @@ function boundReports(
       continue
     }
 
-    const document = RAW.parse(readJson(join(original, filename)))
-    const instruments = document.result.filter(({ url }) => relevant.has(url))
+    const document = RAW_COVERAGE.parse(readJson(join(original, filename)))
+    const instruments = document.result.filter(({ url: instrumentUrl }) =>
+      relevant.has(instrumentUrl),
+    )
     if (instruments.length === 0) {
       continue
     }
 
     const mapped = document['source-map-cache'] ?? {}
-    for (const { url } of instruments) {
-      if (Object.hasOwn(mapped, url)) {
-        throw new Error('Unexpected native source map for ' + url)
+    for (const { url: instrumentUrl } of instruments) {
+      if (Object.hasOwn(mapped, instrumentUrl)) {
+        throw new Error('Unexpected native source map for ' + instrumentUrl)
       }
 
-      observed.add(url)
+      observed.add(instrumentUrl)
     }
 
     mkdirSync(destination, { recursive: true })
@@ -178,12 +190,10 @@ for (const name of readdirSync(captured)) {
 }
 
 projectLint(resolve(lint), join(projected, 'invocation-lint'))
-const merge =
-  'tools/migration-harness/child-coverage-merge/merge-actual-cli.mjs'
 const merged = join(reports, 'merged')
 execFileSync(
   process.execPath,
-  [merge, ROOT, unitPath, projected, merged, ...TARGETS],
+  [MERGE_CLI, ROOT, unitPath, projected, merged, ...TARGETS],
   {
     stdio: 'inherit',
   },
