@@ -1,3 +1,4 @@
+import { battleCapabilities } from './battle-phase.mjs'
 import { battlePresses, inspectStackPress } from './battle-presses.mjs'
 import { bindButtonPresses } from './button-presses.mjs'
 import { exchangeOrders } from './engine/army-orders.mjs'
@@ -17,12 +18,93 @@ import { mapPresses } from './map-presses.mjs'
 import { required } from './required-value.mjs'
 import { townPresses } from './town-presses.mjs'
 
+import type { BattlePressOptions } from './battle-presses.mjs'
+import type { BattlePoint } from './battle-state.mjs'
 import type { DataPress, PressTable } from './button-presses.mjs'
-import type { MobileButtonBindingsOptions } from './mobile-button-bindings.types.mjs'
+import type {
+  MobileBattleButtonOptions,
+  MobileButtonBindingsOptions,
+} from './mobile-button-bindings.types.mjs'
 
 const ONLINE_TURN_LIMITS = [0, 1, 2, 3, 5, 10]
 const HERO_SCROLL_FRACTION = 0.8
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
+
+export function mobileBattleButtons(
+  options: MobileBattleButtonOptions,
+): BattlePressOptions {
+  const {
+    model,
+    director,
+    orders,
+    picker,
+    pointer,
+    command,
+    notify,
+    choosePoint,
+    showInspection,
+    closeSheet,
+  } = options
+
+  function getState(): MobileBattleButtonOptions['model']['engine'] {
+    return model.engine
+  }
+
+  const getCapabilities: BattlePressOptions['getCapabilities'] = () =>
+    battleCapabilities(orders.effectiveBattle())
+
+  const getSelected: BattlePressOptions['getSelected'] = () =>
+    model.selectedPoint
+
+  const isCancellingSpell: BattlePressOptions['isCancellingSpell'] = () =>
+    orders.pendingSpell() !== null
+
+  const isAutoCombatPending: BattlePressOptions['isAutoCombatPending'] = () =>
+    orders.pendingAuto() !== null
+
+  function clearSelection(): void {
+    model.selectedPoint = null
+  }
+
+  function confirmSelection(point: BattlePoint): void {
+    director.confirm(model.engine, point)
+    clearSelection()
+    options.refreshControls()
+  }
+
+  function chooseTacticsPoint(point: BattlePoint): void {
+    clearSelection()
+    model.focus = point
+    pointer(point, 1)
+  }
+
+  function placeTacticsUnit(point: BattlePoint): void {
+    director.confirm(model.engine, point)
+    pointer(point, 1)
+    clearSelection()
+  }
+
+  return {
+    getState,
+    getCapabilities,
+    getSelected,
+    isCancellingSpell,
+    isAutoCombatPending,
+    picker,
+    send: command,
+    notify,
+    clearSelection,
+    confirmSelection,
+    chooseTacticsPoint,
+    placeTacticsUnit,
+    choosePoint,
+    cancelSpell: orders.cancelSpell,
+    takeStance: orders.takeStance,
+    requestAutoCombat: orders.requestAutocombat,
+    closeSheet,
+    showInspection,
+  }
+}
 
 function nextTurnLimit(current: number | undefined): number {
   const index = ONLINE_TURN_LIMITS.indexOf(current || 0)

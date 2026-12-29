@@ -1,3 +1,4 @@
+import { battleCapabilities } from './battle-phase.mjs'
 import { battlePresses, inspectStackPress } from './battle-presses.mjs'
 import { bindButtonPresses } from './button-presses.mjs'
 import { exchangeOrders } from './engine/army-orders.mjs'
@@ -19,6 +20,65 @@ import { townPresses } from './town-presses.mjs'
 const ONLINE_TURN_LIMITS = [0, 1, 2, 3, 5, 10]
 const HERO_SCROLL_FRACTION = 0.8
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
+export function mobileBattleButtons(options) {
+  const {
+    model,
+    director,
+    orders,
+    picker,
+    pointer,
+    command,
+    notify,
+    choosePoint,
+    showInspection,
+    closeSheet,
+  } = options
+  function getState() {
+    return model.engine
+  }
+  const getCapabilities = () => battleCapabilities(orders.effectiveBattle())
+  const getSelected = () => model.selectedPoint
+  const isCancellingSpell = () => orders.pendingSpell() !== null
+  const isAutoCombatPending = () => orders.pendingAuto() !== null
+  function clearSelection() {
+    model.selectedPoint = null
+  }
+  function confirmSelection(point) {
+    director.confirm(model.engine, point)
+    clearSelection()
+    options.refreshControls()
+  }
+  function chooseTacticsPoint(point) {
+    clearSelection()
+    model.focus = point
+    pointer(point, 1)
+  }
+  function placeTacticsUnit(point) {
+    director.confirm(model.engine, point)
+    pointer(point, 1)
+    clearSelection()
+  }
+  return {
+    getState,
+    getCapabilities,
+    getSelected,
+    isCancellingSpell,
+    isAutoCombatPending,
+    picker,
+    send: command,
+    notify,
+    clearSelection,
+    confirmSelection,
+    chooseTacticsPoint,
+    placeTacticsUnit,
+    choosePoint,
+    cancelSpell: orders.cancelSpell,
+    takeStance: orders.takeStance,
+    requestAutoCombat: orders.requestAutocombat,
+    closeSheet,
+    showInspection,
+  }
+}
 function nextTurnLimit(current) {
   const index = ONLINE_TURN_LIMITS.indexOf(current || 0)
   const next = (index + 1) % ONLINE_TURN_LIMITS.length

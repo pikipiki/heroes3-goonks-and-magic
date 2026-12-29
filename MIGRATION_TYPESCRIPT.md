@@ -108,7 +108,8 @@ les ordres de combat et le démarrage de la coque sont en TypeScript. L’état
 du moteur et les réceptions utilisées par le montage ont un contrat commun.
 Le suivi des recrutements, les champs de quantité, le panneau de combat,
 l’inspection des unités, la liaison des boutons et la mise à jour des écrans
-sont également typés.
+sont également typés. Le montage partage un modèle strict pour l’état natif,
+les sélections et la caméra.
 Le montage mobile reste le premier lot à publier.
 
 ## Conversion des 35 fichiers restants de P04, P05 et P07

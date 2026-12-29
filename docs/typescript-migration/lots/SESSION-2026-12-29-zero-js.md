@@ -136,9 +136,12 @@ terminer le découpage du point d’entrée et les témoins ERA. Le relais dista
 mises à jour de la navigation et des panneaux. Les textes de confirmation
 viennent des deux dictionnaires et restent identiques. Les 299 tests ciblés
 passent avec 100 % aux quatre mesures pour le recrutement et les présentations.
-Prochaine action, intégrer le modèle d’état partagé et les mutations des boutons
-de combat préparés dans `mobile-mount-state` et `mobile-button-bindings`. Le
-brouillon et l’outil de déplacement des références sont conservés dans
+`mobile-mount-state` regroupe l’état natif et la sélection de l’interface.
+`mobile-button-bindings` reprend les mutations de sélection et les ordres
+tactiques déclenchés par les boutons. Les 297 tests ciblés couvrent ces deux
+modules à 100 % aux quatre mesures. Prochaine action, raccorder les éléments
+du montage préparés dans `src/browser/mobile-mount-parts.mts`. Le brouillon et
+l’outil de déplacement des références sont conservés dans
 `/private/tmp/goonk-mobile-entry-261229.d3Pzzs` et
 `/private/tmp/goonk-261229-mobile-state-symbols.mts`.
 

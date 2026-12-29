@@ -1,11 +1,31 @@
+import type { createBattleDirector } from './battle-director.mjs'
 import type { BattlePressOptions } from './battle-presses.mjs'
+import type { BattlePoint } from './battle-state.mjs'
 import type { SendOrder } from './engine/order-codes.mjs'
 import type { createHeroEquipment } from './hero-equipment.mjs'
+import type { MobileCombatOrders } from './mobile-combat-orders.types.mjs'
+import type { MobileCombatPanel } from './mobile-combat-panel.types.mjs'
 import type { MobileEngineState } from './mobile-engine-events.types.mjs'
+import type { MobileMountState } from './mobile-mount-state.types.mjs'
+import type { MobilePointer } from './mobile-pointer.types.mjs'
 import type { MobileRecruitment } from './mobile-recruitment.types.mjs'
 import type { MobileSheet } from './mobile-sheet.types.mjs'
 import type { createOnlineLobby } from './online-lobby.mjs'
 import type { createWeeklyRecruits } from './weekly-recruits.mjs'
+
+export interface MobileBattleButtonOptions {
+  readonly model: MobileMountState
+  readonly director: ReturnType<typeof createBattleDirector>
+  readonly orders: MobileCombatOrders
+  readonly picker: Pick<MobileCombatPanel, 'show' | 'close' | 'getChoice'>
+  readonly pointer: MobilePointer['send']
+  readonly command: SendOrder
+  readonly notify: (message: string) => void
+  readonly closeSheet: () => void
+  readonly choosePoint: (point: BattlePoint) => void
+  readonly showInspection: () => void
+  readonly refreshControls: () => void
+}
 
 export interface MobileButtonBindingsOptions {
   readonly root: HTMLElement
