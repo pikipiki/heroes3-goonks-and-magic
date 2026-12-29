@@ -1682,3 +1682,7 @@ modules existants. Utiliser ces contrats pour les offres de tests.
 Les contrats du scénario mobile et de la comparaison matricielle
 décrivent les valeurs échangées par leurs fixtures. Les 112 cas
 des 32 suites mobiles et les 18 cas visuels passent.
+
+Les règles existantes de visibilité native et React exposent leur
+contrat ESLint à l’outillage de migration. Les 85 cas qui exercent
+ces règles passent avec leurs assertions d’origine.

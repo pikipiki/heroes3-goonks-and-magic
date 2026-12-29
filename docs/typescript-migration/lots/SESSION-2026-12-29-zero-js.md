@@ -1488,3 +1488,9 @@ expose les sélections transmises aux captures et son code de retour.
 Les 32 suites qui utilisent la fixture mobile passent leurs 112 cas.
 Les cinq suites visuelles passent leurs 18 cas et le projet qualité
 passe le strict. Ces déclarations préparent les prochains appels Flash.
+
+Les deux règles existantes de visibilité déclarent leur module
+ESLint. Trois suites de caractérisation ont rejoué 85 cas verts,
+avec le strict du projet qualité. Réutiliser ces contrats dans
+l’essai de tests suivant. Les diagnostics résiduels portent sur
+la configuration du linter et l’import de son espace de types.
