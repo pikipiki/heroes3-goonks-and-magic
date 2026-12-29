@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { tavernButtons } from './tavern-actions.mts'
 
+import type { Page } from 'playwright'
+
 const tavern = {
   mode: 'dialog',
   dialogKind: 'tavern',
@@ -31,7 +33,11 @@ export const tavernScreenCases = [
   ],
 ]
 
-export async function assertTavernScreen(page, screen, language) {
+export async function assertTavernScreen(
+  page: Page,
+  screen: string,
+  language: string,
+): Promise<void> {
   const tavernPanel = page.locator('.mobile-tavern')
   const { close, recruit: hire } = tavernButtons(page)
   await tavernPanel.waitFor({ state: 'visible' })
@@ -48,8 +54,8 @@ export async function assertTavernScreen(page, screen, language) {
   assert.equal(await hire.count(), 2)
   if (screen === 'tavern-recruitment-unavailable') {
     assert.deepEqual(
-      await hire.evaluateAll((buttons) =>
-        buttons.map((button) => button.disabled),
+      await hire.evaluateAll<boolean[], undefined, HTMLButtonElement>(
+        (buttons) => buttons.map((button) => button.disabled),
       ),
       [true, true],
     )

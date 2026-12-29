@@ -1313,3 +1313,10 @@ UndefinedBehaviorSanitizer. Chaque lanceur garde un cas exécuté et
 réussi. Le reçu `18131460787` a l’empreinte `ed5be48b3be54ec8f7ef8928ca1e37e6a52b8bbedcadcca764f468e02b8ab51a`.
 Les deux rapports ERA gardent leurs SHA historiques. Le registre de
 parité lie le lanceur typé à l’empreinte vérifiée.
+
+Les fixtures de commandant et de taverne sont typées. Le journal de
+commandes de la matrice est déclaré dans le contexte du navigateur qui
+le fournit, comme dans la fixture. La taverne vérifie les vrais
+boutons HTML retournés par son sélecteur. Les AST exécutables sont
+identiques et les 120 cas Chromium et WebKit gardent leurs résultats
+sans constat. TypeScript strict et le lint des fixtures passent.

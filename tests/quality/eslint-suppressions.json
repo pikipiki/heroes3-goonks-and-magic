@@ -3868,7 +3868,7 @@
       "count": 31
     }
   },
-  "work/browser-tests/commander-level-screen-cases.mjs": {
+  "work/browser-tests/commander-level-screen-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 1
     },
@@ -6329,7 +6329,7 @@
       "count": 18
     }
   },
-  "work/browser-tests/tavern-screen-cases.mjs": {
+  "work/browser-tests/tavern-screen-cases.mts": {
     "playwright/no-raw-locators": {
       "count": 2
     }

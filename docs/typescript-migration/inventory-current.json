@@ -16692,11 +16692,6 @@
     "owner": "quality",
     "role": "removed"
   },
-  "work/browser-tests/commander-level-screen-cases.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:10 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "work/browser-tests/compact-mobile-review-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
@@ -17829,11 +17824,6 @@
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
     "role": "removed"
-  },
-  "work/browser-tests/tavern-screen-cases.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:3 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
   },
   "work/browser-tests/tavern-touch-layout-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
@@ -19717,5 +19707,17 @@
     "role": "active_test",
     "evidence": "Parité ASan et UBSan sur GitHub Actions 52488401437, reçu 18131460787.",
     "javascriptPredecessor": "tests/era-henchmen-campaign.test.mjs"
+  },
+  "work/browser-tests/tavern-screen-cases.mts": {
+    "evidence": "Matrice Chromium et WebKit de mêmes cas avant et après le port.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/tavern-screen-cases.mjs"
+  },
+  "work/browser-tests/commander-level-screen-cases.mts": {
+    "evidence": "Matrice Chromium et WebKit de mêmes cas avant et après le port.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/commander-level-screen-cases.mjs"
   }
 }

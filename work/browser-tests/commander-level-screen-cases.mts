@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
 
+import type { Page } from 'playwright'
+import type {} from './material-matrix-globals.d.mts'
+
 const skillNames = ['Attack', 'Defense', 'Health', 'Damage', 'Speed', 'Magic']
 const skillDescriptions = [
   'Increases the attack of the commander.',
@@ -55,7 +58,11 @@ export const commanderLevelScreenCases = [
   ['commander-level-tree', levelUp, '[data-commander-tree]'],
 ]
 
-export async function assertCommanderLevelScreen(page, screen, language) {
+export async function assertCommanderLevelScreen(
+  page: Page,
+  screen: string,
+  language: string,
+): Promise<void> {
   const dialog = page.locator(
     '.dialog-presentation[data-kind=commander-level-up]',
   )
