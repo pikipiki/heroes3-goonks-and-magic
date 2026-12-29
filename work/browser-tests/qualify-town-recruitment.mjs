@@ -19,7 +19,7 @@ import {
   classicFort,
   familyHall,
   recruitState,
-} from './qualify-town-recruitment-states.mjs'
+} from './qualify-town-recruitment-states.mts'
 
 const [workspace, reference, output] = process.argv.slice(2)
 const origin = 'http://localhost'

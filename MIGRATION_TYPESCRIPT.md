@@ -18,6 +18,11 @@ déjà présents sur `3aac7d63a`. Les 65 cas des 12 suites du harnais
 rejouent à l’identique. Reporter ce commit dans le lot P08/P09 avant
 sa qualification.
 
+Trois fixtures de parcours sont migrées sur la même branche. Le lot
+isolé compte 1044 fichiers JavaScript actifs. Les exports et les
+45 cas des cinq suites de registre sont identiques. Rejouer les
+parcours navigateur sur le lot final.
+
 DeepSeek Flash produit les ports des scripts et des tests courants.
 Codex prépare les contrats partagés et les dépendances, améliore le
 harnais, relit les offres, vérifie les résultats et pilote les lots.

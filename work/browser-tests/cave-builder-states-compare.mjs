@@ -12,7 +12,7 @@ import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mjs
 import { silenceTestAudio } from './silent-audio.mjs'
 import { launchForCapture } from './stable-capture.mjs'
 import { settledCapture } from './settled-capture.mts'
-import { initial, scenarios } from './cave-builder-qualification-states.mjs'
+import { initial, scenarios } from './cave-builder-qualification-states.mts'
 
 const [workspace, reference, output] = process.argv.slice(2)
 const origin = 'http://localhost'

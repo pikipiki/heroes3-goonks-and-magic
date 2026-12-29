@@ -1880,3 +1880,22 @@ Le rapport local `harnais-correction-verifiee.json` porte le SHA-256
 `da008edbce04a28cec8ac2827db09d8d8babb6d4aa52f87a1888f1ffcb6be046`.
 Intégrer séparément ce commit de préparation une fois la vague et
 sa consolidation terminées. Rejouer le contrôle sur le lot final.
+
+La passe mécanique P09 a migré les fixtures `cave-builder-qualification-states`,
+`mobile-upgrade-states` et `qualify-town-recruitment-states`. Les
+trois appelants suivent les nouveaux chemins. L’AST effacé et les
+exports d’exécution sont identiques, y compris les résultats de
+`recruitState` aux quantités 0, 1 et 7. Le lint indexé, le format,
+TypeScript qualité strict et les contrôles globaux de signaux passent.
+Les noms et résultats des 45 cas des cinq suites des registres sont
+identiques. Les références G2 et les références de lint des fixtures
+suivent les chemins TypeScript sans variation de leurs valeurs.
+Le compteur des parcours JavaScript passe de 825 à 822 et le lot isolé
+compte 1044 fichiers JavaScript actifs. Aucun fichier gelé n’a changé.
+Les preuves locales se trouvent dans `reprise-mecanique-fixtures-parcours`
+avec `exports-verifies.json`, SHA-256
+`1c40905eeb0d521045723f58f36f9685290664bc514e547276becccea5d13413`,
+et `registres-verifies.json`, SHA-256
+`a48b5f254990cd0daa3832d0c8482fff6872ebc508429034afed9450022e6c49`.
+Les exécutables Chromium et WebKit sont absents de cette copie locale.
+Les parcours navigateur seront rejoués dans la qualification du lot exact.

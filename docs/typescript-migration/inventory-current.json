@@ -16487,11 +16487,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/cave-builder-qualification-states.mjs": {
-    "evidence": "work/browser-tests/cave-builder-states-compare.mjs (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "work/browser-tests/cave-builder-states-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",
@@ -16999,11 +16994,6 @@
     "owner": "quality",
     "role": "removed"
   },
-  "work/browser-tests/mobile-upgrade-states.mjs": {
-    "evidence": "work/browser-tests/mobile-upgrade-e2e.mjs (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "work/browser-tests/mobile-variant-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",
@@ -17385,11 +17375,6 @@
     "role": "active_test"
   },
   "work/browser-tests/qualify-town-recruitment-action.mjs": {
-    "evidence": "work/browser-tests/qualify-town-recruitment.mjs (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "work/browser-tests/qualify-town-recruitment-states.mjs": {
     "evidence": "work/browser-tests/qualify-town-recruitment.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
@@ -20213,5 +20198,23 @@
     "owner": "quality",
     "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
     "javascriptPredecessor": "tests/quality/src-ui-game-services.dom.test.mjs"
+  },
+  "work/browser-tests/cave-builder-qualification-states.mts": {
+    "evidence": "Fixture migrée avec le même AST exécutable et les mêmes exports.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/cave-builder-qualification-states.mjs"
+  },
+  "work/browser-tests/mobile-upgrade-states.mts": {
+    "evidence": "Fixture migrée avec le même AST exécutable et les mêmes exports.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/mobile-upgrade-states.mjs"
+  },
+  "work/browser-tests/qualify-town-recruitment-states.mts": {
+    "evidence": "Fixture migrée avec le même AST exécutable et les mêmes exports.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/qualify-town-recruitment-states.mjs"
   }
 }

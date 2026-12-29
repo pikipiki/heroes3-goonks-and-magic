@@ -575,7 +575,7 @@
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/qualify-town-recruitment-action.mjs",
-        "work/browser-tests/qualify-town-recruitment-states.mjs",
+        "work/browser-tests/qualify-town-recruitment-states.mts",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
       ]
@@ -989,7 +989,7 @@
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
-        "work/browser-tests/cave-builder-qualification-states.mjs",
+        "work/browser-tests/cave-builder-qualification-states.mts",
         "work/browser-tests/settled-capture.mts",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"

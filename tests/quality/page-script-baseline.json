@@ -47,7 +47,7 @@
   "work/browser-tests/mithril-minimap-overflow-e2e.mjs": 5,
   "work/browser-tests/mithril-spacing-e2e.mjs": 1,
   "work/browser-tests/mobile-navigation-rotation-e2e.mjs": 6,
-  "work/browser-tests/mobile-upgrade-states.mjs": 2,
+  "work/browser-tests/mobile-upgrade-states.mts": 2,
   "work/browser-tests/mobile-variant-fixture.mjs": 5,
   "work/browser-tests/native-battle-layout-e2e.mjs": 3,
   "work/browser-tests/native-resource-amounts-compare.mjs": 5,
