@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 
 import { z } from 'zod'
 import { sameErasedModule } from './check-erased-module.mts'
+import { planMechanicalImports } from './mechanical-import-plan.mts'
 
 const REPOSITORY = fileURLToPath(new URL('../..', import.meta.url))
 const BASELINES = [
@@ -206,7 +207,24 @@ function moveTests(
     }
   }
 
+  const destinations = new Map<string, string>()
+  const proposals = new Map<string, string>()
   for (const [source, { target, text }] of selected) {
+    destinations.set(source, target)
+    if (text !== undefined) {
+      proposals.set(source, text)
+    }
+  }
+
+  const { updates, blocked } = planMechanicalImports(destinations, proposals)
+  for (const [source, { target, text }] of selected) {
+    if (blocked.has(source)) {
+      process.stderr.write(
+        'Conservé pour un import historique ' + source + '\n',
+      )
+      continue
+    }
+
     renameSync(source, target)
     if (text !== undefined) {
       writeFileSync(target, text)
@@ -214,6 +232,10 @@ function moveTests(
 
     moved.set(source, target)
     process.stdout.write(source + ' -> ' + target + '\n')
+  }
+
+  for (const [target, text] of updates) {
+    writeFileSync(target, text)
   }
 
   return moved

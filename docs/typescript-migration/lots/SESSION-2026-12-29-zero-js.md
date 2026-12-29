@@ -456,3 +456,12 @@ trames binaires du moteur après la connexion des deux sièges. Le
 [contrôle natif](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/52457160811)
 utilise l’archive authentifiée du moteur mobile. B00 à B06 sont préparés
 sur la branche du relais. Le serveur Render reste en l’état.
+
+La préparation mécanique réécrit les imports relatifs, réexports et
+imports dynamiques par l’AST. Une référence dans une archive fige le
+chemin de sa source. La suite de migration ne transfère une référence
+de lint ou de commentaires que si le changement d’extension des imports
+et l’effacement des types laissent le programme identique.
+
+La [CI ordinaire du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/52457588282)
+a aussi validé `9ce5e52`, déjà exercé avec le vrai moteur pendant B06.

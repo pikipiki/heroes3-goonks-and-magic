@@ -19080,5 +19080,22 @@
     "owner": "quality",
     "role": "active_test",
     "javascriptPredecessor": "tests/quality/mobile-battle-blur-move.dom.test.mjs"
+  },
+  "tests/quality/rewrite-migration-imports.mts": {
+    "control": "native",
+    "evidence": "Contrôle des imports relatifs selon le plan, par AST et preuve de parité.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/mechanical-import-plan.mts": {
+    "control": "native",
+    "evidence": "Contrôle des imports relatifs selon le plan, par AST et preuve de parité.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/rewrite-migration-imports.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Test Vitest de la réécriture des imports et de l’équivalence d’AST."
   }
 }

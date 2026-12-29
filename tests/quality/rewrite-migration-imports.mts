@@ -1,0 +1,100 @@
+import { dirname, relative, resolve, sep } from 'node:path'
+
+import typescript from 'typescript'
+
+import type { Expression, Node, SourceFile, StringLiteral } from 'typescript'
+
+interface Replacement {
+  readonly start: number
+  readonly finish: number
+  readonly successor: string
+  readonly predecessor: string
+}
+
+function importedPath(node: Node): Expression | undefined {
+  if (
+    typescript.isImportDeclaration(node) ||
+    typescript.isExportDeclaration(node)
+  ) {
+    return node.moduleSpecifier
+  }
+
+  const dynamicImport =
+    typescript.isCallExpression(node) &&
+    node.expression.kind === typescript.SyntaxKind.ImportKeyword
+  if (dynamicImport) {
+    return node.arguments[0]
+  }
+
+  return undefined
+}
+
+function replacement(
+  literal: StringLiteral,
+  file: SourceFile,
+  moves: ReadonlyMap<string, string>,
+): Replacement | undefined {
+  const predecessor = literal.text
+  if (!predecessor.startsWith('./') && !predecessor.startsWith('../')) {
+    return undefined
+  }
+
+  const folder = dirname(file.fileName)
+  const original = resolve(folder, predecessor)
+  const target = moves.get(original)
+  if (!target) {
+    return undefined
+  }
+
+  const resolved = relative(folder, target).split(sep).join('/')
+  const successor = resolved.startsWith('../') ? resolved : './' + resolved
+  const start = literal.getStart(file) + 1
+  const finish = literal.getEnd() - 1
+
+  return { start, finish, successor, predecessor }
+}
+
+export function rewriteMigrationImports(
+  filename: string,
+  source: string,
+  moves: ReadonlyMap<string, string>,
+): { text: string; approvals: ReadonlyMap<string, string> } {
+  const file = typescript.createSourceFile(
+    filename,
+    source,
+    typescript.ScriptTarget.Latest,
+    true,
+  )
+  const occurrences: Replacement[] = []
+
+  function collect(node: Node): void {
+    const path = importedPath(node)
+    if (path && typescript.isStringLiteral(path)) {
+      const edit = replacement(path, file, moves)
+      if (edit) {
+        occurrences.push(edit)
+      }
+    }
+
+    typescript.forEachChild(node, collect)
+  }
+
+  typescript.forEachChild(file, collect)
+  occurrences.sort((first, second) => second.start - first.start)
+  const approvals = new Map<string, string>()
+  let text = source
+  for (const { start, finish, successor, predecessor } of occurrences) {
+    const quote = source[start - 1]
+    const includesQuote = quote && successor.includes(quote)
+    if (successor.includes('\\') || includesQuote) {
+      throw new Error(
+        'Unsupported characters in a migrated import path: ' + successor,
+      )
+    }
+
+    approvals.set(successor, predecessor)
+    text = text.slice(0, start) + successor + text.slice(finish)
+  }
+
+  return { text, approvals }
+}

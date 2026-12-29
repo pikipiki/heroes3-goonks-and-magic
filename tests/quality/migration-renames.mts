@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 
 import { z } from 'zod'
 import { sameErasedModule } from './check-erased-module.mts'
+import { rewriteMigrationImports } from './rewrite-migration-imports.mts'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
 const REGISTRY = 'docs/typescript-migration/inventory-current.json'
@@ -23,6 +24,12 @@ const ALLOWED = new Set([
 const REGISTRY_ENTRY = z.object({ role: z.string() })
 const INVENTORY = z.record(z.string(), REGISTRY_ENTRY)
 const KEY_SEPARATOR = ' '
+
+interface MigrationCandidate {
+  readonly original: string
+  readonly before: string
+  readonly after: string
+}
 
 function readGit(root: string, args: readonly string[]): string {
   return execFileSync('git', args, {
@@ -103,7 +110,7 @@ export function verifiedMigrationRenames(
   }
 
   const roles = configuredRoles(root, revision)
-  const renames = new Map<string, string>()
+  const candidates = new Map<string, MigrationCandidate>()
   for (const [destination] of pairs) {
     const original = destination.replace(/\.mts$/u, '.mjs')
     const role = roles.get(original)
@@ -115,12 +122,43 @@ export function verifiedMigrationRenames(
     const after = staged
       ? readGit(root, ['show', ':' + destination])
       : readFileSync(resolve(root, destination), 'utf8')
-    if (sameErasedModule(before, after)) {
-      renames.set(destination, original)
+    candidates.set(destination, { original, before, after })
+  }
+
+  return executableRenames(root, candidates)
+}
+
+function executableRenames(
+  root: string,
+  candidates: Map<string, MigrationCandidate>,
+): ReadonlyMap<string, string> {
+  let changed = true
+  while (changed) {
+    changed = false
+    const moves = new Map<string, string>()
+    for (const [destination, { original }] of candidates) {
+      moves.set(resolve(root, original), resolve(root, destination))
+    }
+
+    for (const [destination, { original, before, after }] of candidates) {
+      const rewritten = rewriteMigrationImports(
+        resolve(root, original),
+        before,
+        moves,
+      )
+      if (!sameErasedModule(rewritten.text, after)) {
+        candidates.delete(destination)
+        changed = true
+      }
     }
   }
 
-  return renames
+  const verified = new Map<string, string>()
+  for (const [destination, { original }] of candidates) {
+    verified.set(destination, original)
+  }
+
+  return verified
 }
 
 export function priorBaselineKeys<Value>(
