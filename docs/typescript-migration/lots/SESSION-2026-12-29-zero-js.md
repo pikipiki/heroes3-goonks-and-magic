@@ -394,6 +394,17 @@ Les nouvelles empreintes figurent dans
 précédente et ses empreintes sont conservées. Reprendre le précontrôle,
 qualifier le SHA qui enregistre cette preuve, puis vérifier Pages et Safari.
 
+Le [précontrôle du correctif](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52450720278)
+exécute les 1 036 tests Node sans échec, puis relève un import de type
+intercalé dans `dialog-session.mts`. Tous ses imports de types sont réunis
+et la référence baisse de six occurrences. Le code émis et les preuves de
+progression restent identiques à `02dc4970`.
+
+Le lot A a passé la [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52452543922)
+sur `a01b00ed`. Le commit de publication rattache à Pages la couverture
+vérifiée des 1115 modules de ce même arbre applicatif. Pages et Safari
+restent à confirmer après publication.
+
 ### Préparation vérifiée du worker Pages
 
 Le [précontrôle mobile](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52445827226)
@@ -417,3 +428,7 @@ La branche du worker intègre le correctif mobile et ses preuves à
 `58363c68`. Ses propres sources et son pipeline de mise à jour restent ceux
 rejoués dans `67ec16f9`. Attendre Pages et Safari pour le lot A avant de
 soumettre cette branche au précontrôle propre du worker Pages.
+
+Le candidat du worker est aligné sur `64b93ed`, publication du mobile
+qualifiée sur `a01b00ed`. Le précontrôle propre du worker attend la
+confirmation de Pages et Safari pour le lot A.
