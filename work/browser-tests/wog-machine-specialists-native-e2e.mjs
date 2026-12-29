@@ -66,8 +66,6 @@ try{
   if(process.env.MACHINE_ACTIONS==='1'){
    await cmd(44,1);const after=await resolveBattle(true),frames=await activePage.evaluate(()=>machineActionFrames);assert.equal(after.heroId,before.heroId,'Native autocombat ends with the original hero');
    filesystem.writeFileSync(path.join(out,hero.split(':').at(-1)+'-action-frames.json'),JSON.stringify(frames,null,2));const log=await activePage.evaluate(()=>{try{return Module.FS.readFile('/home/web_user/.cache/vcmi/VCMI_Client_log.txt',{encoding:'utf8'}).slice(-100000);}catch{return '';}});filesystem.writeFileSync(path.join(out,hero.split(':').at(-1)+'-native-actions.log'),log);
-   // Autocombat intentionally hides activeStack; the Ammo Cart can keep shots
-   // unchanged. The native server trace still records SHOOT9 and STACK_HEAL13.
    const ballista=machines.find(unit=>unit.key==='core:ballista'),tent=machines.find(unit=>unit.key==='core:firstAidTent');assert(log.includes("stackNumber '"+ballista.stackId+"', actionType '9'"),'Native server executes the ballista shot');assert(log.includes("stackNumber '"+tent.stackId+"', actionType '13'"),'Native server executes the First Aid Tent heal');
    let previous,healed=false;for(const frame of frames){const unit=frame.units.find(unit=>unit.key==='core:blackDragon');if(!unit)continue;const health=(unit.count-1)*unit.max+unit.hp;if(previous!==undefined&&health>previous)healed=true;previous=health;}assert(healed,'Native First Aid Tent actually heals a wounded dragon');
    entry.actions={ballistaActed:true,firstAidHealed:true,autocombatFinished:true,frames,after};

@@ -32,7 +32,6 @@ test('A slow town decode cannot stall the frame transition indefinitely',()=>{
  assert.equal(shown[0].townName,'Castle');
 });
 
-// Several built dwellings and a selected variant reproduce the Huawei freeze.
 test('Hall updates never wait for untransmitted dwelling previews or duplicate creature IDs',()=>{
  const state={mode:'fort',fortSelectedId:7,previewUnits:[{id:7,previewKey:10,previewAtlas:true},{id:8,previewKey:20,previewAtlas:true},{id:7,previewKey:30,previewAtlas:true}]};
  assert(!creaturePreviewsReady(state,new Map([[10,{}]])));

@@ -4,7 +4,6 @@ const kind=process.env.BROWSER||'chromium',out=process.env.REVIEW_OUTPUT||'/tmp/
 const browser=await(kind==='webkit'?webkit:chromium).launch({headless:true,...(kind==='chromium'?{args:['--no-sandbox']}: {})});
 try{
  const p=await browser.newPage({viewport:{width:844,height:390},hasTouch:true,bypassCSP:true}),errors=[];p.on('pageerror',e=>{errors.push(e.message);console.log('PAGE ERROR',e.message)});p.on('console',m=>{if(m.type()==='error')console.log('BROWSER',m.text().slice(0,200))});
- // A cold private load must recover from one failed engine package request.
  let dataRequests=0;await p.route(/\/vcmiclient\.[a-f0-9]+\.data$/,r=>++dataRequests===1?r.abort('connectionreset'):r.continue());
  await p.addInitScript(()=>sessionStorage.setItem('heroes-goonk.storage-failed','true'));
  await (await import('./silent-audio.mjs')).silenceTestAudio(p);await p.goto((process.env.GOONK_TEST_ORIGIN||'http://127.0.0.1:8777')+'/game.html?mobile=1');

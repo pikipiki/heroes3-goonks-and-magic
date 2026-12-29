@@ -47,7 +47,6 @@ test('native double shots do not become double melee attacks and ammunition is f
  assert.equal(creatureCombatTraits(archer).rangedAttacks,2);assert.equal(creatureCombatTraits(archer).meleeAttacks,1);
  assert.equal(scoreCreatureStack(archer).physicalRoundDamage,100);
  assert.equal(scoreCreatureStack({...archer,remainingShots:0}).physicalRoundDamage,25);
- // One shot turn, then two melee turns over the three-turn horizon.
  assert(Math.abs(scoreCreatureStack({...archer,remainingShots:1}).physicalRoundDamage-100/3)<1e-9);
 });
 

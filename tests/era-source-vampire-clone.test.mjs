@@ -10,9 +10,6 @@ test('source vampire drain heals a reborn clone and restores its fragile flag',(
  const start=source.indexOf('int64_t toHeal = sourceVampire ? drainDamage');
  const end=source.indexOf('\n\t}\n\n\t//soul steal handling',start);
  assert(start>=0&&end>start,'Production life-drain integration must be located');
- // Compile the production dispatch itself. The small state double models only
- // CUnitState::heal's CLONE rejection and CHealth's initial-HP capacity clamp;
- // this is an integration regression, not a full battle runtime witness.
  const dispatch=source.slice(start,end);
  const directory=fs.mkdtempSync(path.join(os.tmpdir(),'heroes-source-vampire-clone-'));
  try{

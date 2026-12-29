@@ -1,5 +1,3 @@
-// Keep screenshots outside the published game and outside Git. Only the
-// reusable review renderer and its deterministic builder are versioned.
 import fs from 'node:fs';import path from 'node:path';import {build} from 'esbuild';
 const before=process.env.UI_REVIEW_BEFORE||'/tmp/heroes-reference-final',after=process.env.UI_REVIEW_AFTER||'/tmp/heroes-native-verified',out=process.env.HEROES_KIT_OUTPUT||'/tmp/heroes-design-system';
 const old=JSON.parse(fs.readFileSync(path.join(before,'manifest.json'))),next=JSON.parse(fs.readFileSync(path.join(after,'manifest.json'))),assets=path.join(out,'ui-regression');fs.mkdirSync(assets,{recursive:true});

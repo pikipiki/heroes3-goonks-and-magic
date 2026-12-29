@@ -14,7 +14,6 @@ const worker=html.match(/mainScriptUrlOrBlob: new URL\('\.\/([^']+)'/);assert(wo
 assert(!/(?:src|href)="\/(?!\/)|(?:WASM|DATA)_URL = '\//.test(html),'Les liens du jeu doivent être relatifs pour GitHub Pages.');
 assert(manifest.files.every(f=>f.url?.startsWith('./assets/')||f.chunks.every(c=>c.url?.startsWith('./assets/'))));
 for(const file of manifest.files)for(const chunk of file.chunks||[])if(chunk.url)assert(fs.existsSync('dist/'+chunk.url));
-// Synchronous HTTP reads use x-user-defined. A leading BOM can override the decoder.
 const sources=new Set(manifest.files.flatMap(file=>file.chunks.map(chunk=>chunk.url||file.url)));
 for(const url of sources){
  const fd=fs.openSync('dist/'+decodeURIComponent(url),'r'),prefix=Buffer.alloc(3);

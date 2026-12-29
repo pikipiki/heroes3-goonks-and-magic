@@ -1,6 +1,3 @@
-/** Inventory the complete supplied TUM source, including artifacts without CFGs.
- * Active native entities are facts, not a claim of a complete ERA interpreter.
- */
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';
 import {SPECIALS,compileArtifact} from './artifacts/artifacts.mjs';
 import {readJsonc,createProductionObjectResolvers} from './objects/production-resolvers.mjs';
@@ -24,7 +21,6 @@ const r=createProductionObjectResolvers({projectRoot:process.cwd(),sourceRoot:so
 const spells=identifiersByIndex(fs.readdirSync('work/vcmi-wasm/config/spells').filter(f=>f.endsWith('.json')).map(f=>readJsonc('work/vcmi-wasm/config/spells/'+f)));
 const coreArtifacts=identifiersByIndex([readJsonc('work/vcmi-wasm/config/artifacts.json')]);
 const artifacts=Object.keys(language).map(Number).filter(id=>id>=171&&id<=279);
-// Source157 has a WoG-specific retaliation contract outside the added171+ range.
 if(fs.existsSync(path.join(cfgRoot,'157.cfg')))artifacts.unshift(157);
 const artifactRows=artifacts.map(id=>{
  const filename=path.join(cfgRoot,id+'.cfg'),cfg=fs.existsSync(filename)?fs.readFileSync(filename,'utf8'):'';

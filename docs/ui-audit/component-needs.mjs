@@ -1,5 +1,3 @@
-// Source-reviewed composition plan. "compose" means preserve existing game
-// logic and assemble a reusable presentation, not implement the rules again.
 export const components=[
  ['screen','Structure adaptative','Adaptive shell','available','ScreenShell, ActionDock'],
  ['panel','Panneaux et cadres','Panels and frames','available','HeroesPanel'],

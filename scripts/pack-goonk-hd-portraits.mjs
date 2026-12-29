@@ -18,8 +18,6 @@ if(fs.existsSync(solar)){
  const {width,height}=await sharp(solar.pathname).metadata();
  portraits.maillemaillesolar={file:solarFile,x:0,y:0,w:width,h:height};
 }
-// Stable eighth-tier IDs now use Adibou's own plush portraits, base then crowned.
-// Mirror each cell independently: keep IDs/order and face right like combat poses.
 const adibouSource=new URL('../outputs/goonk-art/adibou-portraits-v1.png',import.meta.url);
 const adibouSheet=await sharp(adibouSource.pathname).resize(1536,1024).png().toBuffer();
 const adibouCells=await Promise.all([0,1].map(async i=>({input:await sharp(adibouSheet).extract({left:i*768,top:0,width:768,height:1024}).flop().png().toBuffer(),left:i*768,top:0})));

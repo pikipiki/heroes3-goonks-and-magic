@@ -51,8 +51,6 @@ export async function buildGoonkPreviewFocus(){
  for(const [key,entry]of Object.entries(measured)){
   const previous=baseline[key];
   if(previous){
-   // Existing creatures keep their exact resting zoom; only follow the newly
-   // generated pose centers and deduplicate the current, rather than old, frames.
    const dx=previous.origin[0]-entry.origin[0],dy=previous.origin[1]-entry.origin[1];
    for(const centers of Object.values(entry.centers))for(const point of centers){point[0]+=dx;point[1]+=dy;}
    entry.reference=previous.reference;entry.origin=previous.origin;

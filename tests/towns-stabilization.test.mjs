@@ -30,8 +30,6 @@ test('Every fresh town dependency has exactly one final health experience row',(
  assert(manifest.creatures.includes('config/source-experience-defaults.json'));
  const merged=Object.assign({},...manifest.creatures.map(f=>read(root+'content/'+f)));
  const identities=read(root+'era-identities.json').creatures;
- // This invariant belongs to the reviewed town dependencies. Other source
- // actors can have their own experience tables without a health progression.
  for(const id of baseline.freshCreatureSourceIds){
   const key=identities[id];assert(key,'Registered town dependency: '+id);
   const name=key.split(':')[1],creature=merged[name];assert(creature,key+' must be registered');

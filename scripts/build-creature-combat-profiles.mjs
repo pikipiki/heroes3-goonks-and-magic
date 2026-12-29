@@ -7,7 +7,6 @@ import {readJsonc} from './era-bridge/objects/production-resolvers.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=readJsonc;
 const merge=(base,patch)=>{for(const [key,value]of Object.entries(patch)){if(value&&typeof value==='object'&&!Array.isArray(value))base[key]=merge(base[key]&&typeof base[key]==='object'?base[key]:{},value);else base[key]=value;}return base;};
-// VCMI resources are case insensitive, including older WoG package paths.
 function resource(directory,relative){for(const part of relative.split('/')){const name=fs.readdirSync(directory).find(name=>name.toLowerCase()===part.toLowerCase());if(!name)throw Error('Missing resource '+relative);directory=path.join(directory,name);}return directory;}
 export function buildCreatureCombatProfiles(){
  const definitions={};

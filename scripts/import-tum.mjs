@@ -16,7 +16,6 @@ const writeJSON=(file,data)=>{fs.mkdirSync(path.dirname(file),{recursive:true});
 const commit=dir=>execFileSync('git',['-C',dir,'rev-parse','HEAD'],{encoding:'utf8'}).trim();
 const target='mod/third-upgrades';
 if(fs.existsSync(target))throw Error('mod/third-upgrades existe déjà ; conserver ses corrections locales avant une réimportation.');
-// The separate tow-tum mod repeats the nine vanilla town upgrades. Do not stack it.
 const archivePath = path.join(era, 'Data/AmeCre.pac');
 const archiveStat = fs.lstatSync(archivePath);
 if (!archiveStat.isFile() || archiveStat.size > 256 * 1024 * 1024)
@@ -26,14 +25,12 @@ if (bridgedArchive.sha256 !== '452c833214b4c6df2a5e430bf4dd526ccd71792ede166ac2d
  throw new Error('Unexpected TUM 3.5.0 archive SHA-256');
 const extra='mod/tum-era';const sprites=extra+'/content/Sprites/tum-era';
 const resources = new Map(['cr224.def', 'AVWCR224.DEF', 'AVWCR224.msk'].map(name => [name, bridgedArchive.extract(name)]));
-// Read original portrait frame 224; preserve the palette and transparent index.
 async function portrait(name, index) {
  const {rgba, width, height} = readDefFrame(bridgedArchive.extract(name), index, {legacyPortrait: true});
  return sharp(rgba, {raw: {width, height, channels: 4}}).png().toBuffer();
 }
 resources.set('portrait-small.png', await portrait('cprsmall.def', 224));
 resources.set('portrait-large.png', await portrait('twcrport.def', 224));
-// CRTRAITS contains quoted multiline descriptions, so locate the named row.
 const statRows=readCreatureTable(bridgedArchive.extract('Crtraits.txt').toString('latin1'));
 const sourceStats=creatureStats(statRows[224]);
 const creature=structuredClone(readJSON('mod/wake-of-gods/Mods/level8Units/content/config/creatures/bloodDragon.json').bloodDragon);
@@ -43,7 +40,6 @@ creature.graphics={...creature.graphics,animation:'tum-era/cr224',map:'tum-era/A
 copyModAssets(path.join(vcmi, 'third-upgrades'), target);
 fs.mkdirSync(sprites,{recursive:true});
 for (const [name, bytes] of resources) fs.writeFileSync(path.join(sprites, name), bytes);
-// Attack sounds and native age/life-drain/fear follow the existing WoG port.
 writeJSON(extra+'/mod.json',{name:'TUM ERA — Red Bones Dragon',author:'VMaiko, PerryR, Archer30; adaptation VCMI Heroes Goonk',version:'0.1.0',modType:'Creatures',compatibility:{min:'1.7.3'},depends:['third-upgrades','wake-of-gods.level8units'],creatures:['config/red-bones-dragon.json'],factions:['config/necropolis.json']});
 writeJSON(extra+'/content/config/red-bones-dragon.json',{redBonesDragon:creature,'wake-of-gods.level8units:bloodDragon':{upgrades:['redBonesDragon']}});
 const town=readJSON(target+'/content/config/town-screen/necropolis/factions.json')['core:necropolis'].town;

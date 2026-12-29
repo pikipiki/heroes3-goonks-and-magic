@@ -79,7 +79,6 @@ for(const u of units){
   const graphics={animation:'goonk/'+u.key+(upgraded?'-evo':''),map:'goonk/'+u.key+'-map',iconSmall:'goonk/'+u.key+(upgraded?'-evo':'')+'-small.png',iconLarge:'goonk/'+u.key+(upgraded?'-evo':'')+'-large.png'};
   if(ranged){
    graphics.missile={frameAngles:[90,45,0,-45,-90],offset:{upperX:20,upperY:-45,middleX:25,middleY:-35,lowerX:20,lowerY:-25},attackClimaxFrame:6};
-   // Real flying projectiles drawn by build-goonk-projectiles.py (no rays).
    graphics.missile.projectile='goonk/'+({rock:'felt-ball',lightning:'energy',fire:'fire'}[u.kind]||(u.key==='vomit'?'vomit':'fart'))+'-projectile';
   }
   applyCreatureTiming({graphics},u.key,upgraded);
@@ -87,7 +86,6 @@ for(const u of units){
   creatures[id]={name:{singular:upgraded?u.evo:u.name,plural:upgraded?u.evo:u.name},description:u.desc,faction:'goonk',level:u.level,attack:u.attack+(upgraded?3:0),defense:u.defense+(upgraded?3:0),hitPoints:Math.round(u.hp*(upgraded?1.3:1)),speed:u.speed+(upgraded?1:0),damage:{min:Math.round(u.min*(upgraded?1.25:1)),max:Math.round(u.max*(upgraded?1.25:1))},growth:u.growth,horde:2,cost:{gold:Math.round(u.gold*(upgraded?1.4:1))},fightValue:Math.round(u.hp*u.attack*1.4*(upgraded?1.4:1)),aiValue:Math.round(u.hp*u.attack*1.4*(upgraded?1.4:1)),advMapAmount:{min:3,max:8},abilities,graphics,sound:{attack:'goonk/'+({nose:'nose',lance:'spear',lightning:'lightning',gas:'fart',slime:'vomit',rock:'boulder',fire:'fire'}[u.kind])+'.wav',defend:'PIKEDFND.wav',killed:'PIKEKILL.wav',move:'PIKEMOVE.wav',wince:'PIKEWNCE.wav',shoot:'goonk/'+({nose:'nose',lance:'spear',lightning:'lightning',gas:'fart',slime:'vomit',rock:'boulder',fire:'fire'}[u.kind])+'.wav'},...(ranged?{shots:u.kind==='gas'?12:16}:{}),...(!upgraded?{upgrades:[u.id+'Royal']}:{})};
  }
 }
-// A crisp code-native lightning bolt projectile; characters and town are generated raster art.
 const bolt=Buffer.from('<svg width="52" height="20"><polygon points="0,11 20,4 18,9 40,1 31,9 51,9 30,19 33,12 13,17 16,11" fill="#e7faff" stroke="#9b61ff" stroke-width="1.5"/></svg>');
 await png('lightning-arrow.png',sharp(bolt));write('Content/Sprites/goonk/lightning-arrow.json',{sequences:[{group:0,frames:Array(5).fill('goonk/lightning-arrow.png')}]});
 await buildMotion({units,assets,imageDir,png,write});
@@ -116,7 +114,6 @@ write('Content/config/faction.json',{goonk:faction});
 write('mod.json',{...JSON.parse(fs.readFileSync('../../mod/goonk/mod.json','utf8')),name:'Château Goonk',description:'Sept peluches et leurs évolutions : Paingpaing, DioupDioup, Bubu, La gros maille maille et leurs amis.',author:'Création personnelle',version:'0.3.0',modType:'Town',compatibility:{min:'1.7.3'},factions:['config/faction.json'],creatures:['config/creatures.json'],heroes:['config/heroes.json'],spells:['config/spell-chances.json'],keepDisabled:false});
 write('Content/config/heroes.json',{gardienGoonk:{class:'core:knight',female:false,special:false,texts:{name:'Gardien des Goonks',biography:'Protecteur du royaume des sept nez.',specialty:{name:'Paingpaing',description:'Renforce les unités Paingpaing.',tooltip:'{Paingpaing}\nSpécialiste des coups de nez.'}},images:{large:'goonk/pink-large.png',small:'goonk/pink-small.png',specialtySmall:'goonk/pink-small.png',specialtyLarge:'goonk/pink-large.png'},army:[{creature:'paingpaing',min:20,max:20},{creature:'bobope',min:3,max:3}],skills:[{skill:'core:leadership',level:'basic'}],specialty:{creature:'paingpaing'}}});
 for(const relative of ['Content/config/adventure-objects.json','Content/translation/adventures-english.json','Content/translation/adventures-french.json','Content/config/progression-objects.json','Content/config/troop-banners.json','Content/config/stock-banner-descriptions.json','Content/Sprites/goonk/emerald-tower.def','Content/config/hero-specialists.json','Content/config/specialist-classes.json','Content/translation/progression-english.json','Content/translation/progression-french.json']){fs.mkdirSync(path.dirname(path.join(mod,relative)),{recursive:true});fs.copyFileSync(path.resolve('../../mod/goonk',relative),path.join(mod,relative));}
-// Small native VCMI showcase map, separate from existing campaigns and saves.
 const mapdir=path.join(work,'goonk-map');fs.mkdirSync(mapdir,{recursive:true});
 const header={versionMajor:3,versionMinor:0,name:'000 - Château Goonk',description:'Découvrez les sept Goonks et leurs évolutions. Entrez dans votre château, recrutez et affrontez les gardes devant la porte.',difficulty:'EASY',mapLevels:{surface:{width:36,height:36,index:0,layer:'core:surface'}},players:{red:{canPlay:'PlayerOnly',allowedFactions:{anyOf:['goonk:goonk']},mainTown:{x:9,y:9,l:0,generateHero:false},mainHero:'goonkHero'},blue:{canPlay:'AIOnly',allowedFactions:{anyOf:['core:castle']},mainTown:{x:29,y:29,l:0,generateHero:false}}},mods:[{modId:'goonk',name:'Château Goonk',version:'0.1.0'}]};
 const tmpl=(animation,mask)=>({animation,mask,visitableFrom:['+++','+-+','+++']});
@@ -141,5 +138,4 @@ for(const [key,file]of Object.entries(assets)){const destination=path.join(out,'
 
 await import('../../scripts/localize-goonk.mjs');
 
-// Restore the final evolution tier after regenerating the base faction.
 await import('./build-goonk-third.mjs');

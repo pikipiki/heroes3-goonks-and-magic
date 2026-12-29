@@ -1,4 +1,3 @@
-/** Browser-only map fixture: ordinary owned garrison, no campaign VM. */
 import {chromium,webkit} from 'playwright-core';
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import crypto from 'node:crypto';import {execFileSync} from 'node:child_process';
 import {readOriginalCampaign,readZip} from '../../scripts/era-bridge/campaigns/importer.mjs';

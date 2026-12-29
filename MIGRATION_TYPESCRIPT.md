@@ -855,3 +855,14 @@ est identique, les six cas Node gardent leurs résultats et la référence
 des commentaires baisse d’une entrée. Les seize autres occurrences
 uniques encore repérées par empreinte dans l’audit sont gelées ou hors
 périmètre actif. Ce retrait reste préparé sur la branche des commentaires.
+
+C03 prépare le retrait de 88 décisions déjà transférées dans les ADR.
+Les 45 sources actives correspondantes ont le même AST exécutable et
+les fichiers gelés gardent leurs octets. La référence des commentaires
+passe de 909 à 821. Les 63 cas Node concernés gardent 60 réussites et
+trois cas ignorés, avant et après. Les décisions dont le fichier change
+dans les lots TypeScript sont à reporter sur leur chemin final. Les
+18 commentaires liés à une preuve historique restent en revue jusqu’au
+rattachement d’une nouvelle preuve. Le parcours de révision des sorts garde ses commentaires pour le moment.
+Le lint a signalé l’attente fixe existante au moment du retrait. C03
+attend la publication de P08/P09.

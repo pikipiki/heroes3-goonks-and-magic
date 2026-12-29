@@ -1,5 +1,3 @@
-// Serve exactly the public bundle, including a GitHub Pages simulation:
-// PORT=8768 BASE_PATH=/heroes-goonk/ ISOLATION_HEADERS=0 node static-server.mjs
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';

@@ -1,7 +1,5 @@
 import test from'node:test';import assert from'node:assert/strict';import fs from'node:fs';
 import{SOURCE_DWELLING_FLAT_HEALTH as values,sourceDwellingFlatHealthRows}from'../scripts/era-bridge/objects/source-dwelling-flat-health.mjs';
-// Mirror CCreatureHandler::loadStackExperience: numeric values emit cumulative
-// deltas at inclusive lower bounds; ERA booleans emit disjoint [first,upper).
 function load(rows){const bonuses=[];for(const row of rows){if(typeof row.values[0]==='boolean'){let first=0,rank=1;for(const enabled of row.values){if(enabled&&!first)first=rank;else if(!enabled&&first){bonuses.push({...row.bonus,min:first,max:rank});first=0;}++rank;}if(first)bonuses.push({...row.bonus,min:first,max:255});}else{let prior=0,rank=1;for(const val of row.values){if(val!==prior)bonuses.push({...row.bonus,val:val-prior,min:rank,max:255});prior=val;++rank;}}}return bonuses;}
 function atRank(bonuses,rank){const grouped=new Map();for(const b of bonuses.filter(b=>rank>=b.min&&rank<b.max)){const prior=grouped.get(b.stacking);if(!prior||prior.val<b.val)grouped.set(b.stacking,b);}return[...grouped.values()];}
 test('H+ absolute boolean rank carriers avoid numeric-delta stacking loss at all ten ranks',()=>{

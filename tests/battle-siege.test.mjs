@@ -38,7 +38,6 @@ test('portrait fortification models intact, damaged, and fallen siege gates',()=
  assert.ok(intact.some(op=>op[0]==='fill'));
  assert.ok(damaged.some(op=>op[0]==='fill'));
  assert.ok(fallen.some(op=>op[0]==='fill'));
- // Fallen gate draws forward onto +y (y > 100) and rubble fillRects, whereas intact gate draws upright (y <= 100).
  const maxY=ops=>Math.max(...ops.filter(op=>op[0]==='lineTo'||op[0]==='moveTo').map(op=>op[2]));
  assert.ok(maxY(fallen)>120,'fallen gate should project forward onto the ground');
  assert.ok(maxY(intact)<=100,'intact gate should stand upright without projecting forward');

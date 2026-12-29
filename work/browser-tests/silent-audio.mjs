@@ -1,5 +1,3 @@
-// End-to-end tests are inaudible by default without changing the user's settings
-// or disabling the engine's audio graph. Opt in only for an audible audio test.
 const prepared=new WeakSet();
 export async function silenceTestAudio(page){
  if(prepared.has(page)||process.env.GOONK_TEST_AUDIO==='1')return;

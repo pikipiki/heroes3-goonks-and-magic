@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict'
 import { hoveredControl } from './stable-capture.mjs'
 
-// Test-only inspection. Never imported by the public application.
 export async function inspectMaterialPage(page,evaluate=page.evaluate.bind(page)){
  return evaluate(()=>{
   if(document.documentElement.dataset.uiComparisonPhase==='before'||document.querySelector('link[href$="wog-options-before.css"]'))return {screen:'baseline',baseline:true,failures:[]};

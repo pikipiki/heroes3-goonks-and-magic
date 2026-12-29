@@ -1,5 +1,4 @@
 import{createSourceDeathBlowBinding}from'./era-bridge/creatures/death-blow-contract.mjs';
-/** Closed source contract for TUM238. Writes a reviewable mod overlay only. */
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import {createRequire} from 'node:module';import {pathToFileURL} from 'node:url';
 const [project,tum,destination]=process.argv.slice(2).map(x=>path.resolve(x));
 if(!project||!tum||!destination)throw Error('Usage: node import-ancestral-behemoth.mjs PROJECT TUM OUTPUT');

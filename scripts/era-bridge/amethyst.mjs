@@ -1,6 +1,3 @@
-/** A strict, portable compiler for a deliberately bounded Amethyst cfg subset.
- * This module does not load DLLs, execute ERM, or infer undocumented enum values.
- */
 const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
 const ranges = {
   Level: [0, 7], Town: [-1, 8],
@@ -39,7 +36,6 @@ export class AmethystCompilationError extends Error {
     this.diagnostics = structuredClone(diagnostics);
   }
 }
-/** Preserve every occurrence. A duplicate can never silently replace a value. */
 export function parseAmethystCreature(text, {source = '<amethyst.cfg>'} = {}) {
   if (typeof text !== 'string' || typeof source !== 'string' || !source) throw new TypeError('Expected cfg text and a nonempty source name');
   const entries = [], diagnostics = [], first = new Map();
@@ -84,13 +80,6 @@ function mergePatch(destination, patch) {
     }
   }
 }
-/**
- * Evidence contracts are narrow caller adapters, not a permissive ignore-list.
- * Each has {name, evidence:[source references], keys:[exact cfg keys], compile(ctx)}.
- * ctx.emit({keys, operation, definition}) consumes keys while emitting native config.
- * ctx.reject(key, message) records explicitly unsupported semantics.
- * Unclaimed keys, empty output, overlaps and unnamed/unproven contracts all fail.
- */
 export function compileAmethystCreature(input, {
   source = '<amethyst.cfg>', resolveTown, resolveCreature, contracts = [],
 } = {}) {

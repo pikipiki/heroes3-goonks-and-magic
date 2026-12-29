@@ -7,8 +7,6 @@ import {execFileSync} from 'node:child_process';
 import {compileNativeCampaign} from '../scripts/era-bridge/campaigns/native-compiler.mjs';
 import {compileCaveFile} from '../scripts/era-bridge/campaigns/importer.mjs';
 
-// Build ephemeral native fixtures from the actual pinned AST, without a second
-// JavaScript implementation of the interpreter or generated files in releases.
 const quote = value => JSON.stringify(value);
 function operand(o) {
  const kind = {default:'Default',number:'Number',string:'String',macro:'Macro',day:'Day',variable:'Variable',fast:'Fast'}[o.kind];

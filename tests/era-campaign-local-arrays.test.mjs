@@ -67,7 +67,6 @@ test('ERM2 freeing reuses the first sufficient recent gap and rewinds only the a
 });
 
 test('ERM2 freeing preserves native fragmentation, rejects stale names and permits same-name allocation',()=>{
- // ERA does not merge a freed gap with an adjacent tail range.
  assert.throws(()=>compileErm('ZVSE2\n!?FU1;!#VA(a[3]:y) (b[97]:y);!#VA(-a) (-b);!#VA(all[100]:y);'),/pool exhausted/);
  for(const statement of ['!#VA(-missing);','!#VA(a:y);!#VA(-a) (-a);','!#VA(a:y);!#VA(-a);!!VR(a):S1;'])
   assert.throws(()=>compileErm('ZVSE2\n!?FU1;'+statement),/ERM2/);

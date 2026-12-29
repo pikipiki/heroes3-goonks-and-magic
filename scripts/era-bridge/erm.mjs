@@ -18,11 +18,8 @@ export function compileErmDefinitions(text,{source='<ERM>',constants={},resolveC
    if(!factions[target]){const baseline=baselineTowns[target];if(!Array.isArray(baseline)||Array.from(baseline).some(row=>!Array.isArray(row)||!row.length||Array.from(row).some(id=>typeof id!=='string'||!id.trim())))error('A complete native town roster is required for '+target,source,line,'MISSING_TOWN_BASELINE');factions[target]={town:{creatures:structuredClone(baseline)}};}
    const rows=factions[target].town.creatures;if(!rows[level]||variant>rows[level].length)error('Town patch would create a sparse creature roster',source,line,'SPARSE_TOWN_ROSTER');rows[level][variant]=creature(unit,line);operations.push({type:'town.creature',town:townId,level,variant,eraId:unit,event,source,line});continue;
   }
-  // No skipping of arbitrary ERM instructions, conditions, macros or x86 calls.
   error('Instruction has no verified native adapter: '+statement,source,line);
  }
- // Native definitions are declarative. Only unconditional initialization triggers
- // are accepted; stateful events cannot be mistaken for load-time assignments.
  const graph=new Map(Object.entries(creatures).map(([id,p])=>[id,p.upgrades]));
  const visiting=new Set(),visited=new Set();function visit(id){if(visiting.has(id))throw new BridgeError('UPGRADE_CYCLE','Creature upgrade cycle involving '+id,source);if(visited.has(id))return;visiting.add(id);for(const next of graph.get(id)||[])visit(next);visiting.delete(id);visited.add(id);}for(const id of graph.keys())visit(id);
  return {creatures,factions,provenance:{source,operations},nativeExecution:'VCMI creature and faction handlers'};

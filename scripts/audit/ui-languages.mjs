@@ -1,5 +1,3 @@
-// Source audit for untranslated UI text. Identifiers, styles and proper names
-// are not language errors; runtime screenshots remain part of the review.
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -23,8 +21,6 @@ export function auditUILanguages(){
    if(/^(?:[.#\[]|data-)|^\S*(?:--|\/|_)/.test(text))continue;
    if(/^[a-z0-9]+(?:-[a-z0-9]+)+(?: [a-z0-9]+(?:-[a-z0-9]+)+)*$/.test(text))continue;
    const key=file+':'+text;if(checked.has(key))continue;checked.add(key);
-   // A French sentence must be wholly translatable into English. Common words
-   // such as "Impossible" are valid in both languages and need no rewrite.
    if(french.test(text)&&french.test(translate(text,'en')))findings.push({file,line,language:'en',source:text,rendered:translate(text,'en')});
    if(!french.test(text)&&/\p{L} \p{L}/u.test(text)&&english.test(text)&&english.test(translate(text,'fr'))&&!/[.#\[\]<>_]|(?:data-|--)/.test(text)&&!/(?:error|failed|not connected)/i.test(text))findings.push({file,line,language:'fr',source:text,rendered:translate(text,'fr')});
   }

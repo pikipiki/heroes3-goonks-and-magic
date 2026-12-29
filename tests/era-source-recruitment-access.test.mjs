@@ -2,7 +2,6 @@ import test from 'node:test';import assert from 'node:assert/strict';import fs f
 import {prepareSourceRecruitmentAccess,stageSourceRecruitmentAccess,RECRUITMENT_ACCESS_SOURCE_PINS} from '../scripts/era-bridge/objects/source-recruitment-access.mjs';
 import {createProductionObjectResolvers} from '../scripts/era-bridge/objects/production-resolvers.mjs';
 const project=process.cwd(),source=path.resolve('../Third-Upgrade-Mod-Full'),available=fs.existsSync(source+'/Data/AmeCre.pac');
-// Identity-only test declarations. Guard stats still come from the actual pinned source.
 const resolver=()=>{const r=createProductionObjectResolvers({projectRoot:project,sourceRoot:source});for(const id of [360,362]){r.byEra.set(id,'tum-era:eraCreature'+id);r.byNative.set('tum-era:eraCreature'+id,{})}return r};
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 test('HolyPeaks bytes match the independent full object importer, with exact source Mummy link',{skip:!available},()=>{

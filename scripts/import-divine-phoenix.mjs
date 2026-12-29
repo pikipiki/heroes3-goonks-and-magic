@@ -9,8 +9,6 @@ const require=createRequire(path.resolve('work/browser-tests/package.json')),sha
 const root=path.resolve(process.argv[2]||'../Third-Upgrade-Mod-Full'),destination='mod/tum-era',sprites=destination+'/content/Sprites/tum-era/divine-phoenix';
 const json=file=>JSON5.parse(fs.readFileSync(file,'utf8')),write=(file,value)=>{fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,JSON.stringify(value,null,2)+'\n');};
 const archive=readEraArchive(fs.readFileSync(path.join(root,'Data/AmeCre.pac'))),row=readCreatureTable(archive.extract('Crtraits.txt').toString('latin1'))[252],cfg=fs.readFileSync(path.join(root,'Data/Creatures/252.cfg'),'utf8');
-// This importer closes this creature contract. A newer cfg with an additional
-// mechanism must be ported before regenerating playable content.
 const properties=new Map(parseCreatureProperties(cfg,{source:'252.cfg'}).map(e=>[e.key,Number(e.rawValue)]));
 const required={Flags:16539,Level:6,Town:8,Fearless:1,ImposedSpell1Number:29,ImposedSpell1Level:3,ImposedSpell2Number:55,ImposedSpell2Level:0};
 const serviceKeys=['RegenerationHitPoints','RegenerationChance','rebirth chance','rebirth fraction','rebirth sure'];

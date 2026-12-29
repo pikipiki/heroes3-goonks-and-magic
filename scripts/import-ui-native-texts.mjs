@@ -1,5 +1,3 @@
-// Reuse the bundled English tables and native French catalogue for live
-// language changes. This reads game data; it never changes the engine archive.
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';

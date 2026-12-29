@@ -1,4 +1,3 @@
-// Rebuild Adibou; native compatibility identifiers preserve the former eighth-tier IDs.
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -24,7 +23,6 @@ for(const [id,legacy,stem,grade,name]of[
   const tile=await sharp(sheet).extract({left,top,width:Math.round((col+1)*width/6)-left,height:Math.round((row+1)*height/4)-top}).png().toBuffer();
   tiles.push(await sharp(tile).trim().png().toBuffer());
  }
- // One scale per form retains the relative size of every pose, including fallen poses.
  const standing=await sharp(tiles[0]).metadata(),scale=88/standing.width;
  const native=path.join(content,'Sprites/goonk'),double=path.join(content,'Sprites2x/goonk');
  fs.mkdirSync(double,{recursive:true});
@@ -88,8 +86,6 @@ for(const config of['era-bridge-experience','era-bridge-skeleton-transformations
   data.creatures['goonk:'+newKey]=structuredClone(data.creatures['goonk:'+oldKey]);
  }
  if(config==='era-bridge-experience')addGoonkExperienceProfiles(data.creatures,creatures);
- // Goonk depends on TUM, so its resource overlay extends the complete source
- // registry without editing the audited TUM files or dropping other creatures.
  write(path.join(content,'config',config+'.json'),data);
 }
 console.log('Adibou base and royal native animations, icons, map sprites and portrait atlas rebuilt.');

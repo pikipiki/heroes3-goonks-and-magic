@@ -1,7 +1,5 @@
 import{SULFIDE_REGENERATION}from'./roster8/sulfide-source.mjs';
 import {parseAmethystCreature,AmethystCompilationError} from './amethyst.mjs';
-// A named service adapter, not a declaration that the whole creature/plugin is
-// supported. This consumes exactly the two original regeneration properties.
 export function compileRegenerationService(text,{source='<creature.cfg>',target}={}){
  if(typeof target!=='string'||!/^[-a-zA-Z0-9_.]+:[-a-zA-Z0-9_]+$/.test(target))throw new TypeError('Expected a qualified VCMI creature identifier');
  const parsed=parseAmethystCreature(text,{source});if(parsed.diagnostics.length)throw new AmethystCompilationError(parsed.diagnostics);
@@ -15,7 +13,6 @@ export function compileRegenerationService(text,{source='<creature.cfg>',target}
 }
 
 export const supportedImposedSpells=Object.freeze(['airShield','fireShield','protectionFromAir','protectionFromFire','protectionFromWater','protectionFromEarth','magicMirror','bloodlust','precision','stoneSkin','prayer','slayer'].map(id=>'core:'+id));
-// The service registry is structural and exact: no unknown operation is ignored.
 export function validateRuntimePolicy(policy){
  const object=value=>value&&typeof value==='object'&&!Array.isArray(value);
  if(!object(policy)||policy.schemaVersion!==1||!object(policy.creatures)||Object.keys(policy).some(key=>!['schemaVersion','creatures','artifacts'].includes(key)))throw new TypeError('Invalid native ERA policy document');
@@ -109,8 +106,6 @@ export function compileImposedSpellsService(text,{source='<creature.cfg>',target
  return {policy:validateRuntimePolicy({schemaVersion:1,creatures:{[target]:{imposedSpells}}}),provenance:{source,scope:'imposed spells service only',consumed,evidence:['Amethyst2/amethyst/tables.cpp:4359-4400','h3era.exe sub760627 resets round then calls imposed enchantment hook'],notCovered:['Other creature properties']}};
 }
 
-// Daily_Res (Amethyst dllmain.cpp:410-479): a max per resource plus a tax
-// per creature. Amount and tax default to zero in the original static tables.
 export function compileDailyResourceService(text,{source='<creature.cfg>',target,resolveResource}={}){
  const parsed=parseAmethystCreature(text,{source});if(parsed.diagnostics.length)throw new AmethystCompilationError(parsed.diagnostics);
  const names=['ResGen_Type','ResGen_Amount','ResGen_Tax'],entries=new Map(parsed.entries.filter(e=>names.includes(e.key)).map(e=>[e.key,e]));

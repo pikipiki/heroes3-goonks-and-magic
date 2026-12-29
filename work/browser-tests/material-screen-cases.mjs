@@ -229,7 +229,6 @@ export const matrixViewports = {
   ],
 }
 
-// Public model shapes, no saves and no native engine mutations.
 const unit={id:0,name:'Pikeman',count:15,attack:4,defense:5,damageMin:1,damageMax:3,health:10,speed:4,cost:[0,0,0,0,0,0,60,0],description:'A creature with a full description. '.repeat(12),abilities:['Immune to fear.','Protects nearby allies.']};
 const resources=[9999,9999,9999,9999,9999,9999,9999999,9999],base={turn:true,day:8,resources,heroId:1,heroName:'Sylvia',heroMana:10,heroManaLimit:20,heroHasSpellbook:true,heroes:[{index:0,id:1,name:'Sylvia',movement:1500,mana:10,manaLimit:20}],towns:[{index:0,id:1,name:'Castle'}],armies:[{id:1,name:'Sylvia',needsLastStack:true,slots:[unit,...Array(6).fill(null)]}]};
 const heroWindow={id:1,name:'Sylvia',owned:true,level:1,className:'Knight',mana:10,manaLimit:20,primarySkills:[2,2,1,1],commanderIcon:0,slots:Array.from({length:19},(_,slot)=>({slot}))};

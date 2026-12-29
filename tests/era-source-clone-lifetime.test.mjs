@@ -10,8 +10,6 @@ test('source clone rebirth preserves only its existing finite lifetime carrier',
  const start=source.indexOf('auto selector = [deferredEraClone]');
  const end=source.indexOf('changedStack->removeBonusesRecursive(selector);',start);
  assert(start>=0&&end>start,'Production death/resurrection selector must be located');
- // Compile the actual selector; the doubles supply only Bonus/Spell metadata.
- // No substitute implementation of its inclusion/exclusion logic is tested.
  const selector=source.slice(start,end);
  const directory=fs.mkdtempSync(path.join(os.tmpdir(),'heroes-source-clone-lifetime-'));
  try{

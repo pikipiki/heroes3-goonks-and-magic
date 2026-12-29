@@ -1,4 +1,3 @@
-// Keep native timing and one whole body per pose; never crossfade limbs.
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -35,7 +34,6 @@ async function tile(sheet,row,col){
  let bytes=await sharp(sheet.file).extract({left,top,width,height}).png().toBuffer();
  const {data}=await sharp(bytes).ensureAlpha().raw().toBuffer({resolveWithObject:true});
  if(sheet.cleanBodies){
-  // Keep the connected whole body and its fuzzy edge, excluding detached islands from neighbouring cells.
   const seen=new Uint8Array(width*height);let largest=[];
   for(let start=0;start<seen.length;start++){
    if(seen[start]||data[start*4+3]<96)continue;
@@ -79,7 +77,7 @@ async function render(stem,sheet,positions){
   }
   frames.push('goonk/'+name);
  }
- if(stem!=='fire-solar')return; // Existing profiles already reference the canonical v3 attack names.
+ if(stem!=='fire-solar')return;
  const file=path.join(content,'Sprites/goonk',stem+'.json'),config=JSON.parse(fs.readFileSync(file));
  const creature=Object.values(creatures).find(c=>c.graphics.animation==='goonk/'+stem);
  for(const sequence of config.sequences){

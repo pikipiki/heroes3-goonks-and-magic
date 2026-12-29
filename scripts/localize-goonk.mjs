@@ -1,4 +1,3 @@
-// Keep regenerated Goonk data English by default and preserve native French text IDs.
 import fs from 'node:fs';
 import {createTranslator} from '../generated/web/i18n.mjs';
 const dir=new URL('../mod/goonk/',import.meta.url),read=path=>JSON.parse(fs.readFileSync(new URL(path,dir),'utf8')),write=(path,data)=>fs.writeFileSync(new URL(path,dir),JSON.stringify(data,null,2)+'\n');

@@ -1,4 +1,3 @@
-// Compare resource contents within actual evolution families, not filenames alone.
 import fs from'node:fs';import path from'node:path';import crypto from'node:crypto';import{createRequire}from'node:module';import{readEraArchive}from'../era-bridge/resources.mjs';import{readDefFrame}from'../era-bridge/def-frame.mjs';
 const root=process.cwd(),require=createRequire(root+'/work/browser-tests/package.json'),JSON5=require('json5'),read=f=>JSON5.parse(fs.readFileSync(f,'utf8')),hash=b=>crypto.createHash('sha256').update(b).digest('hex'),defs=new Map(),towns=new Map(),resources=new Map();
 const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
