@@ -1946,3 +1946,24 @@ Le rapport local `revue-premiers-groupes/rejeu-linux-controle-verifie.json`
 porte le SHA-256 `39d432a55dc8436fb6973de7ac9ed4f31e1bff933f8b14a260cfb27f5e7ac286`.
 Docker Desktop a été arrêté après le rejeu, alors qu’aucun conteneur
 n’était actif.
+
+
+Deux ports P09 de la quatrième vague rejoignent la préparation.
+Les trois cas de `era-henchmen-ai-no-actor` et
+`era-map-eighth-upgrades` passent après retrait des sources JavaScript,
+avec les mêmes noms et le même AST exécutable. Le contrôle ERA résout
+les empreintes historiques depuis les transitions déjà enregistrées et
+exige encore les empreintes exactes de départ et d’arrivée. La
+préparation compte 97 ports et 1039 fichiers JavaScript actifs.
+
+Les deux suites de campagne d’origine passent leurs huit cas sans
+saut sur [GitHub Actions 52600283117](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52600283117).
+Le workflow Linux dédié ne publie rien. Les deux suites doivent encore
+être rejouées sur leurs ports avant intégration.
+
+Les reçus des groupes 3 et 5 sont `52597191662` et `52598932437`.
+Les suites de campagne ont trois et cinq cas sur `a1ce89cf4`.
+L’archive de preuve GitHub porte le SHA-256
+`03f9dddb7ed55f97121575c613cb451131dbabbc216e56a54235cbed62240c90`.
+La branche de qualification Linux dédiée est `ci/p09-linux-witness-261229`.
+Dédupliquer les deux ports si la vague P09 rejoint la préparation.

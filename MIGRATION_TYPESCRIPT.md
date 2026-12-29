@@ -37,6 +37,19 @@ troisième vague. Les 32 cas de capture, de partitionnement et de
 preuves G2 sont identiques et verts. La préparation combinée compte
 95 ports et 1041 fichiers JavaScript actifs.
 
+Deux ports P09 de la quatrième vague rejoignent la préparation.
+Les trois cas de `era-henchmen-ai-no-actor` et
+`era-map-eighth-upgrades` passent après retrait des sources JavaScript,
+avec les mêmes noms et le même AST exécutable. Le contrôle ERA résout
+les empreintes historiques depuis les transitions déjà enregistrées et
+exige encore les empreintes exactes de départ et d’arrivée. La
+préparation compte 97 ports et 1039 fichiers JavaScript actifs.
+
+Les deux suites de campagne d’origine passent leurs huit cas sans
+saut sur [GitHub Actions 52600283117](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52600283117).
+Le workflow Linux dédié ne publie rien. Les deux suites doivent encore
+être rejouées sur leurs ports avant intégration.
+
 DeepSeek Flash produit les ports des scripts et des tests courants.
 Codex prépare les contrats partagés et les dépendances, améliore le
 harnais, relit les offres, vérifie les résultats et pilote les lots.

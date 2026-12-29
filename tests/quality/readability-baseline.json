@@ -1237,7 +1237,7 @@
   "tests/era-henchmen-contract.test.mjs goonk/namedSteps": 1,
   "tests/era-henchmen-signed-experience.test.mjs goonk/namedConditions": 1,
   "tests/era-map-darkness.test.mjs goonk/namedConditions": 1,
-  "tests/era-map-eighth-upgrades.test.mjs goonk/namedConditions": 1,
+  "tests/era-map-eighth-upgrades.test.mts goonk/namedConditions": 1,
   "tests/era-map-fortless.test.mjs goonk/namedConditions": 2,
   "tests/era-map-grails-native.test.mjs goonk/namedConditions": 2,
   "tests/era-map-grounded-fliers.test.mjs goonk/namedConditions": 1,

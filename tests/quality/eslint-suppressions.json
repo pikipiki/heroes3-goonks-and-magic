@@ -2173,7 +2173,7 @@
       "count": 2
     }
   },
-  "tests/era-henchmen-ai-no-actor.test.mjs": {
+  "tests/era-henchmen-ai-no-actor.test.mts": {
     "id-length": {
       "count": 7
     }
@@ -2258,7 +2258,7 @@
       "count": 2
     }
   },
-  "tests/era-map-eighth-upgrades.test.mjs": {
+  "tests/era-map-eighth-upgrades.test.mts": {
     "id-length": {
       "count": 6
     }

@@ -31,6 +31,10 @@
     "sourceSha256": "565dc86b3c7f9aff2c4e721b1407c43870511ff6add0ca56501ff81acdc14b72",
     "targetSha256": "61d917a16d907733c42a3455dc5aa21ed324a89f628b916f08de7b405fa24de8"
   },
+  "tests/era-henchmen-ai-no-actor.test.mjs": {
+    "sourceSha256": "38ce50472688f3fb6f2b6486db1da99db5b292e5513ed7c0de38abeffe6e3b27",
+    "targetSha256": "754e91b5cc6b32b8c6014a07b9dad76f67aaf264d8ee07518a997081ea34fbf8"
+  },
   "tests/era-henchmen-campaign.test.mjs": {
     "sourceSha256": "8dd9f88c496eb7982abc531070e70cc3132217469e7750cdbdc7a9a0766d226e",
     "targetSha256": "89a6ee2b4a40885165fc8b57386e05dc485c51d609f30ca777bbe0fcc3026803"
@@ -66,6 +70,10 @@
   "tests/era-map-eighth-upgrade-rules-native.test.mjs": {
     "sourceSha256": "f7ee5445d9ee4be5073017dba973cf68747c18b2a112a072e9eae14fc1c7de51",
     "targetSha256": "d6116afab3a47e5be0c93da150bdf4c625e0edd23861304eaa1631f7dc858ced"
+  },
+  "tests/era-map-eighth-upgrades.test.mjs": {
+    "sourceSha256": "4eb8263f05f15f9a1931382bceda4f7034adc3029e5d21d92b5835035d191d90",
+    "targetSha256": "7785d6df2bb6b1c072c67c96ce4cdfaa211c422742522fa54d3a7b89dc923c92"
   },
   "tests/era-map-no-shooting-rules-native.test.mjs": {
     "sourceSha256": "1603d9d7734435fef481383b049b157fbc8e07f7a486a6416bea0c83a4192e16",
