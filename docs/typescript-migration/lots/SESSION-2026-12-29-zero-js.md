@@ -1799,3 +1799,24 @@ Le contenu vérifié du groupe P08 porte le SHA-256
 `09389a189069e9072b2bd23c76e378c4ccd324bb19116ff36a6fc75bb6550d07`.
 Dédupliquer ces deux ports lors de l’intégration de la réponse
 complète P08. Le jeu reste publié sur `de105178`.
+
+
+L’audit élargi a écarté les deux offres P08 auparavant préparées
+et neuf suites P09. Le constructeur de page reste typé grâce
+à la déclaration exacte du module de démarrage. Le JavaScript
+gelé de ce module est identique octet pour octet. La préparation
+auditée `f3526065a` est poussée, avec 90 ports et 1046 fichiers
+JavaScript actifs. Les 119 nouveaux fichiers TypeScript passent
+le contrôle des types non sûrs. Les 19 cas ciblés, le format,
+le lint et les projets scripts et qualité passent. Les 1063 chemins
+gelés sont vérifiés en comptant les deux côtés des renommages.
+Le rapport local porte le SHA-256
+`b689d4f21e7ea5c34688b57258071b9e88a43fd91fc0b1debc008dee3aa20930`.
+
+Le même audit sur la révision publiée `de105178` signale 15
+fichiers parmi les 173 nouveaux TypeScript du premier lot. Les
+signalements concernent des valeurs `any` et des types non résolus.
+Le rapport local `revue-types-non-surs-lot-publie.json` porte le
+SHA-256 `eed46024f0f6df6e9b36fa17367bb819fef34cb7e530cce55fddda97d8d18a20`.
+Corriger ces signalements avant la clôture P10. La prochaine
+qualification doit utiliser la préparation auditée et ses suites.
