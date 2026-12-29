@@ -3822,12 +3822,6 @@
     "owner": "tooling",
     "role": "generated_reproducible"
   },
-  "scripts/verify-web-inputs.mjs": {
-    "control": "vitest",
-    "evidence": ".github/workflows/pages.yml; Vitest qualification pending",
-    "owner": "build",
-    "role": "active_tool"
-  },
   "scripts/version-runtime.mjs": {
     "evidence": "src/scripts/version-runtime.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "tooling",
@@ -19487,5 +19481,12 @@
     "owner": "quality",
     "role": "active_tool",
     "javascriptPredecessor": "tests/quality/visual-changes.mjs"
+  },
+  "scripts/verify-web-inputs.mts": {
+    "control": "vitest",
+    "evidence": "Contrôle de l’archive exacte, AST inchangé, quatre cas identiques et couverture Vitest aux quatre mesures.",
+    "owner": "build",
+    "role": "active_tool",
+    "javascriptPredecessor": "scripts/verify-web-inputs.mjs"
   }
 }

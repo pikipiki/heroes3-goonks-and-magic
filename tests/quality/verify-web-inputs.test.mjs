@@ -10,7 +10,7 @@ const archive = /const archive='(?<name>[^']+)'/u.exec(
   filesystem.readFileSync(path.join(repository, preparer), 'utf8'),
 ).groups.name
 
-const verify = () => import('../../scripts/verify-web-inputs.mjs')
+const verify = () => import('../../scripts/verify-web-inputs.mts')
 
 let folder
 

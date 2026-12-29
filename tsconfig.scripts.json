@@ -25,6 +25,7 @@
     "scripts/package-site.mts",
     "scripts/install-ui-hook.mts",
     "scripts/build-native-bridges.mts",
-    "scripts/build-pages-offline-worker.mts"
+    "scripts/build-pages-offline-worker.mts",
+    "scripts/verify-web-inputs.mts"
   ]
 }

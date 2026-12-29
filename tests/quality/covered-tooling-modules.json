@@ -73,7 +73,7 @@
   "scripts/serve-design-system.mjs",
   "scripts/verify-asset-transports.mjs",
   "scripts/verify-site.mjs",
-  "scripts/verify-web-inputs.mjs",
+  "scripts/verify-web-inputs.mts",
   "scripts/version-runtime.mjs",
   "scripts/wasm-constant.mjs",
   "scripts/wasm-native/pack-engine.mts",

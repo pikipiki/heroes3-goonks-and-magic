@@ -628,7 +628,7 @@ jobs:
           GOONK_HOSTED_POOL_ENDPOINT: ${{ vars.GOONK_HOSTED_POOL_ENDPOINT }}
           GOONK_HOSTED_ENDPOINT: ${{ vars.GOONK_HOSTED_ENDPOINT }}
           GOONK_PUSH_PUBLIC_KEY: ${{ vars.GOONK_PUSH_PUBLIC_KEY }}
-        run: pnpm test && node scripts/verify-web-inputs.mjs && pnpm run prepare:web && pnpm run build:web && pnpm run verify:web
+        run: pnpm test && node scripts/verify-web-inputs.mts && pnpm run prepare:web && pnpm run build:web && pnpm run verify:web
       - name: Stage the package for native browser tests
         id: native_package
         if: matrix.suite == 'packaged-game'

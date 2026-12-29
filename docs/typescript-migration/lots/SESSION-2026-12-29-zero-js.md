@@ -671,3 +671,8 @@ correctif de génération `74006330` et le worker `538d11f3`. L’archive Emscri
 identiques au candidat du lot C. La publication P08/P09 attend la
 clôture P07. Poursuivre la passe mécanique avant la qualification du
 premier lot P08/P09.
+
+Le contrôle `scripts/verify-web-inputs.mts` vérifie l’archive exacte
+des ponts natifs. Son AST est inchangé. Les quatre cas Vitest gardent
+leurs résultats et leurs quatre mesures de couverture. Les workflows de
+la branche de préparation appellent le fichier TypeScript.

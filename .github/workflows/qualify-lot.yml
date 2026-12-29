@@ -579,7 +579,7 @@ jobs:
             bash tests/quality/stage-package.sh --fetch-archive
           npm install --global pnpm@12.3.4 --ignore-scripts
           pnpm install --frozen-lockfile --ignore-scripts
-          node scripts/verify-web-inputs.mjs
+          node scripts/verify-web-inputs.mts
           pnpm run prepare:web
           pnpm run build:web
           pnpm run verify:web
@@ -929,7 +929,7 @@ jobs:
           GOONK_HOSTED_ENDPOINT: ${{ vars.GOONK_HOSTED_ENDPOINT }}
           GOONK_PUSH_PUBLIC_KEY: ${{ vars.GOONK_PUSH_PUBLIC_KEY }}
         run: |
-          node scripts/verify-web-inputs.mjs
+          node scripts/verify-web-inputs.mts
           pnpm run prepare:web
           pnpm run build:web
           pnpm run verify:web
@@ -1044,7 +1044,7 @@ jobs:
       - run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium webkit
       - run: node tests/quality/node_modules/playwright/cli.js install --with-deps chromium webkit
       - name: Prepare the public game
-        run: node scripts/verify-web-inputs.mjs && pnpm run prepare:web
+        run: node scripts/verify-web-inputs.mts && pnpm run prepare:web
       - name: Stage the package for native browser tests
         env:
           GOONK_TEST_ORIGIN: http://127.0.0.1:8767
