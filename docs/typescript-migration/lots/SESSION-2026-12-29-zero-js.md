@@ -413,3 +413,10 @@ Les anciens chemins migrés demandent encore une vérification par empreinte.
 Le script C01 vérifie l’égalité de l’AST et refuse les commentaires protégés.
 L’ADR 0004 regroupe les décisions sur l’intégrité du paquet et le stockage.
 La suppression et le ratchet décroissant restent soumis au contrôle du lot.
+
+La préparation C01 vérifie neuf tautologies dans cinq sources actives.
+L’index C03 regroupe 93 décisions distinctes d’après leurs empreintes,
+avec les correspondances retrouvées après migration. La fiche C02 prépare
+quatre suivis pour les comportements encore présents. Ces modifications
+documentaires attendent la phase des commentaires pour appliquer les
+retraits sur les chemins actifs à cette date.

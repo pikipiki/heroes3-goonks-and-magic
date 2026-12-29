@@ -46,5 +46,11 @@
     "symbol": "Étapes du parcours",
     "fingerprint": "a438667ad1e827d1b3fb269e9ef6d9eb6b709303233a1d322d6e76c00bd5e0c9",
     "category": "Tautology"
+  },
+  {
+    "file": "tests/goonk-animation.test.mjs",
+    "symbol": "Périmètre des illustrations Goonk",
+    "fingerprint": "fb4a1b72f4b8e3f88ae035da7671e92f26ff1056ca836f984b91b57025f4fb61",
+    "category": "Tautology"
   }
 ]
