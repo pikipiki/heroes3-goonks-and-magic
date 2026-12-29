@@ -2043,3 +2043,9 @@ cumulé sur 292 fichiers TypeScript ne signale plus d’usage non sûr.
 La préparation compte toujours 90 ports et 1046 fichiers
 JavaScript actifs. Les 31 cas des deux séries de corrections
 des suites publiées gardent leurs noms et résultats.
+
+Cette révision est la base auditée pour les prochaines vagues.
+L’historique de préparation P09 reste accessible. Les 292
+fichiers TypeScript audités passent le contrôle des valeurs non
+sûres. Le groupe P08 déjà envoyé se termine sur sa copie scellée
+avant le changement de révision du lanceur P09.
