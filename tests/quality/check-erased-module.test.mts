@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 
 import {
+  erasedModuleDifference,
   sameErasedJsxModule,
   sameErasedModule,
 } from './check-erased-module.mts'
@@ -74,4 +75,16 @@ test('ignores JSX indentation but preserves inline whitespace and text', () => {
   expect(sameErasedJsxModule(original, formatted)).toBe(true)
   expect(sameErasedJsxModule(original, space)).toBe(false)
   expect(sameErasedJsxModule(original, changedText)).toBe(false)
+})
+
+test('describes a changed literal without changing the equivalence decision', () => {
+  const original = "export const route = 'Saves/Quest'"
+  const typed = "export const route: string = 'Saves/Quest'"
+  const changed = typed.replace('Quest', 'Other')
+  const diagnostic = erasedModuleDifference(original, changed)
+
+  expect(erasedModuleDifference(original, typed)).toBeUndefined()
+  expect(diagnostic).toContain('Saves/Quest')
+  expect(diagnostic).toContain('Saves/Other')
+  expect(sameErasedModule(original, changed)).toBe(false)
 })

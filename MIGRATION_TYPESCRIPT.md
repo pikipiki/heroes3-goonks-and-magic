@@ -1574,3 +1574,17 @@ Le dernier tour des helpers a été réconcilié. Une offre passe le
 strict et le lint sur `screen-identity-cases`. Le contrat et l’AST
 conservent leurs onze résultats Node 22. La variante navigateur
 `weekly-roster` doit passer avant l’intégration et le pilote.
+
+Le témoin ciblé de `screen-identity-cases` a comparé 32 cas sans
+écart sur Chromium et WebKit. Le helper rejoint la branche du
+lot, qui contient 21 ports et laisse 1115 fichiers actifs. Le
+bilan G2 global reste rouge sur les variantes non rejouées. La
+qualification complète du lot reste nécessaire avant Pages.
+Les corrections DeepSeek reçoivent désormais le premier écart de
+l’AST et la position exacte des syntaxes interdites.
+
+Les contrats partagés des tests décrivent les contrôles qui peuvent
+exposer `disabled`. Le transport attend la fin de la temporisation
+et accepte les valeurs de retour qu’il ignore déjà. Les tests de
+composants et de relance passent. L’AST du transport reste identique.
+Ces contrats alimenteront les tours de correction du pilote.

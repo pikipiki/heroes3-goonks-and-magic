@@ -2,10 +2,14 @@ import type { UserEvent } from '@testing-library/user-event'
 
 type ControlName = string | RegExp
 
+interface ButtonControl extends HTMLElement {
+  disabled?: unknown
+}
+
 interface PlayerControls {
   readonly user: UserEvent
-  button(name: ControlName): HTMLElement
-  findButton(name: ControlName): HTMLElement | null
+  button(name: ControlName): ButtonControl
+  findButton(name: ControlName): ButtonControl | null
   press(name: ControlName): Promise<void>
   pressKey(control: HTMLElement): Promise<void>
   openMore(group: HTMLElement): Promise<void>

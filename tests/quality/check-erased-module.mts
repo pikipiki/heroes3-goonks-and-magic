@@ -2,9 +2,9 @@ import { readFileSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
 import { basename, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { parse } from '@babel/parser'
 import { z } from 'zod'
 import typescript from './node_modules/typescript/lib/typescript.js'
+import { executableTree } from './executable-module-tree.mts'
 import { vitestFixtureSpecifier } from './rewrite-migration-imports.mts'
 
 import type {
@@ -116,75 +116,16 @@ function normalizeModule(
   }
 }
 
-const FORMATTING_KEYS = new Set([
-  'start',
-  'end',
-  'loc',
-  'extra',
-  'leadingComments',
-  'trailingComments',
-  'innerComments',
-])
+function erasedModuleTrees(
+  original: string,
+  candidate: string,
+  imports: ReadonlyMap<string, string>,
+): [string, string] {
+  const stripped = stripTypeScriptTypes(candidate, { mode: 'strip' })
+  const baseline = normalizeModule(original, new Map())
+  const normalized = normalizeModule(stripped, imports)
 
-function isAstNode(value: unknown): value is { readonly type: unknown } {
-  const hasProperties = typeof value === 'object' && value !== null
-
-  return hasProperties && 'type' in value
-}
-
-function normalizeGrouping(value: unknown): unknown {
-  if (!isAstNode(value) || value.type !== 'ParenthesizedExpression') {
-    return value
-  }
-
-  if (!('expression' in value) || !isAstNode(value.expression)) {
-    return value
-  }
-
-  const expression = value.expression
-  const keepEvaluation =
-    expression.type === 'BinaryExpression' ||
-    expression.type === 'AssignmentExpression' ||
-    expression.type === 'ConditionalExpression' ||
-    expression.type === 'ArrayExpression' ||
-    expression.type === 'JSXElement' ||
-    expression.type === 'JSXFragment'
-
-  return keepEvaluation ? expression : value
-}
-
-const JSX_INDENTATION = /^[\t\r\n ]*[\r\n][\t\r\n ]*$/u
-
-function renderedJsxChild(child: unknown): boolean {
-  const jsxText = isAstNode(child) && child.type === 'JSXText'
-  if (!jsxText || !('value' in child)) {
-    return true
-  }
-
-  return typeof child.value !== 'string' || !JSX_INDENTATION.test(child.value)
-}
-
-function executableTree(normalized: string): string {
-  const parsed = parse(normalized, {
-    sourceType: 'module',
-    plugins: ['jsx'],
-    createParenthesizedExpressions: true,
-  })
-  const { program, comments } = parsed
-
-  return JSON.stringify({ program, comments }, (property, value: unknown) => {
-    if (FORMATTING_KEYS.has(property)) {
-      return undefined
-    }
-
-    if (property === 'children' && Array.isArray(value)) {
-      const children: readonly unknown[] = value
-
-      return children.filter(renderedJsxChild)
-    }
-
-    return normalizeGrouping(value)
-  })
+  return [executableTree(baseline), executableTree(normalized)]
 }
 
 export function sameErasedModule(
@@ -192,11 +133,34 @@ export function sameErasedModule(
   candidate: string,
   imports: ReadonlyMap<string, string> = new Map(),
 ): boolean {
-  const stripped = stripTypeScriptTypes(candidate, { mode: 'strip' })
-  const baseline = normalizeModule(original, new Map())
-  const normalized = normalizeModule(stripped, imports)
+  const [baseline, proposed] = erasedModuleTrees(original, candidate, imports)
 
-  return executableTree(baseline) === executableTree(normalized)
+  return baseline === proposed
+}
+
+const DIAGNOSTIC_CONTEXT_BEFORE = 32
+const DIAGNOSTIC_CONTEXT_AFTER = 48
+
+export function erasedModuleDifference(
+  original: string,
+  candidate: string,
+): string | undefined {
+  const [baseline, proposed] = erasedModuleTrees(original, candidate, new Map())
+  if (baseline === proposed) {
+    return undefined
+  }
+
+  let offset = 0
+  while (baseline[offset] === proposed[offset]) {
+    offset += 1
+  }
+
+  const start = Math.max(0, offset - DIAGNOSTIC_CONTEXT_BEFORE)
+  const finish = offset + DIAGNOSTIC_CONTEXT_AFTER
+  const expected = baseline.slice(start, finish)
+  const actual = proposed.slice(start, finish)
+
+  return `Premier écart dans l’AST effacé. Original ${expected}. Offre ${actual}`
 }
 
 function eraseJsxTypes(source: string): string {

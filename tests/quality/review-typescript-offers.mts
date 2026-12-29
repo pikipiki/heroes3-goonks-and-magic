@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import typescript from 'typescript'
 import { z } from 'zod'
 
-import { sameErasedModule } from './check-erased-module.mts'
+import { erasedModuleDifference } from './check-erased-module.mts'
 import { typedConsumers } from './deepseek-typescript-consumers.mts'
 import {
   lintMechanicalCandidate,
@@ -51,25 +51,41 @@ function readJson(path: string): unknown {
   return JSON.parse(readFileSync(path, 'utf8'))
 }
 
-function unsafeSyntax(source: string, file: string): boolean {
+function unsafeSyntax(source: string, file: string): string | undefined {
   const tree = typescript.createSourceFile(
     file,
     source,
     typescript.ScriptTarget.Latest,
     true,
   )
-  let unsupported = CONTRACT_SUPPRESSION.test(source)
+  const suppression = CONTRACT_SUPPRESSION.exec(source)
+  if (suppression) {
+    const { line, character } = tree.getLineAndCharacterOfPosition(
+      suppression.index,
+    )
 
-  function check(node: typescript.Node): void {
-    unsupported ||= FORBIDDEN_TYPES.has(node.kind)
-    if (!unsupported) {
-      typescript.forEachChild(node, check)
-    }
+    return `${file}(${line + 1},${character + 1}): directive TypeScript interdite ${suppression[0]}`
   }
 
-  check(tree)
+  function forbiddenNode(node: typescript.Node): typescript.Node | undefined {
+    if (FORBIDDEN_TYPES.has(node.kind)) {
+      return node
+    }
 
-  return unsupported
+    return typescript.forEachChild(node, forbiddenNode)
+  }
+
+  const violation = typescript.forEachChild(tree, forbiddenNode)
+  if (!violation) {
+    return undefined
+  }
+
+  const { line, character } = tree.getLineAndCharacterOfPosition(
+    violation.getStart(tree),
+  )
+  const syntax = typescript.SyntaxKind[violation.kind]
+
+  return `${file}(${line + 1},${character + 1}): syntaxe interdite ${syntax}`
 }
 
 function activeFiles(): Set<string> {
@@ -113,14 +129,14 @@ function candidate(
     throw new Error('Unapproved response path')
   }
 
-  if (unsafeSyntax(offer.text, output)) {
-    throw new Error(
-      'Interdiction de any, cast, assertion non nulle, directive TS ou augmentation globale',
-    )
+  const syntax = unsafeSyntax(offer.text, output)
+  if (syntax) {
+    throw new Error(syntax)
   }
 
-  if (!sameErasedModule(original, offer.text)) {
-    throw new Error('L’AST exécutable après effacement des types a changé')
+  const difference = erasedModuleDifference(original, offer.text)
+  if (difference) {
+    throw new Error(difference)
   }
 
   return offer.text

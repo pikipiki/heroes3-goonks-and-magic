@@ -1254,3 +1254,27 @@ adjacent. Le consommateur et les trois chemins de preuve suivent le
 nom TypeScript. Rejouer `weekly-roster` sur la branche de preuve
 avant de reprendre sur la branche du deuxième lot et de lancer le
 pilote.
+
+Le témoin `weekly-roster` a passé 32 comparaisons et 224 vérifications
+sur `68e745a76`, face à `de105178`. Aucun pixel n’a changé et toutes
+les empreintes des captures concordent. Les artefacts sont authentifiés
+sur leurs empreintes et le lien au SHA exact est conservé. Le
+[récapitulatif G2](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52519300812)
+reste rouge sur les preuves globales non renouvelées par ce témoin.
+La branche de reprise inclut le helper et laisse 1115 fichiers actifs.
+Elle attend la qualification complète au niveau du lot publiable.
+
+La première vague du pilote a fourni huit réponses comptabilisées.
+La revue initiale a écarté les huit offres. Le premier écart AST et
+les positions des constructions interdites sont désormais restitués
+pour les corrections. Les 13 tests ciblés et le projet qualité strict
+passent. La vague suivante du pilote est partie après rapprochement.
+
+Les fixtures décrivent la propriété facultative `disabled` comme une
+valeur à vérifier dans les assertions. Les 98 tests concernés passent.
+Le contrat de `downloadFetch` conserve exactement son AST et rend
+explicite le fait que l’appelant attend la promesse de temporisation.
+Les 24 cas Vitest et le cas Node de téléchargement passent. Les deux
+projets TypeScript stricts passent. La passe gratuite trouve maintenant
+un port possible dans la suite de chargement, déjà incluse au pilote.
+Attendre son rejeu exact avant toute intégration.
