@@ -143,6 +143,10 @@ La sixième vague P09 de 50 sources et 349 cas attend le rejeu de la
 cinquième. Six outils P08 et 52 cas de référence sur 13 suites
 suivront. La septième vague P09 de 50 sources et 248 cas suivra ce
 rejeu P08. Le contrôle GitHub est en file au seuil de 150 ports.
+Le premier tour de corrections P08 n’a validé aucun des 50 ports.
+Le [dernier tour](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52623756281)
+est lancé. Une réserve P09 contient 25 suites et 172 cas vérifiés
+pour préparer la sélection après la septième vague.
 Le groupe P08 `52611434506` a donné deux offres écartées lors du
 contrôle des valeurs non sûres. La révision de référence est
 `16076b5d3`. Les signalements du premier lot déjà publié ont été

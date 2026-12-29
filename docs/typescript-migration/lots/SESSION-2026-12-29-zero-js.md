@@ -1878,3 +1878,25 @@ passent de 2245 à 2204. Deux suites WoG révèlent cinq diagnostics
 supplémentaires. Les suggestions d’envoi restent filtrées par
 fichier. Les 26 cas du préparateur passent, ainsi que le projet
 qualité strict. Aucun nouveau port ne change le compteur de 93.
+
+Le premier tour de corrections P08 termine sans port validé.
+Le [dernier tour](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52623756281)
+est lancé avant les vagues P09 déjà scellées. La réserve locale
+`reserve-p09-apres-septieme-avec-lint.json` retient 25 suites et
+172 cas. Elle diffère 145 suites avec des blocages déjà recensés,
+dont les identifiants incompatibles avec le lint et les Buffer
+transmis directement au parseur JSON. Son SHA-256 est
+`cd41abd7786ab41f9011b6914d4f5f87f427294419e1c89edb5a824386cc878b`.
+
+Les témoins P10 locaux d’origine ne sont plus au chemin consigné.
+Les cinq empreintes publiques et les durées des déploiements
+de [référence](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52418512363)
+et du [lot A](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52455741985)
+ont été récupérées, avec vérification SHA-256 des archives.
+La durée de l’étape combinée tests et build reste de 100 s contre
+76 s. Les deux paquets locaux conservés pour Chromium correspondent
+sur trois empreintes chacun. Leurs deux pages HTML de test portent
+une origine locale dans la politique de sécurité et ont une autre
+empreinte. Reconstruire les paquets exacts et rejouer le démarrage
+à froid et à chaud lors de la clôture P10. Les reçus récupérés sont
+dans `/private/tmp/goonk-261229-p10-baseline-renouvelee`.
