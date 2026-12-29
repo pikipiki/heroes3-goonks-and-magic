@@ -2183,3 +2183,10 @@ Le contrôle strict complet garde son périmètre. Les huit cas passent
 sous collecte de couverture locale. Les deux compilations durent
 5,13 et 5,36 s, contre 8,67 et 9,00 s avant ce correctif. Rejouer le
 précontrôle public exact avant toute qualification.
+
+Le rapprochement de couverture demande un reçu natif actualisé
+pour `compare-screen-matrix.mjs`, dont l’import de capture passe
+à `.mts`. La branche de preuve rejoue les contrôles historiques
+du comparateur et exige 100 % aux quatre mesures. Le reçu devra
+correspondre à l’empreinte du fichier avant de rejoindre le
+registre de couverture du lot.

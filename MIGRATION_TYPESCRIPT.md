@@ -2004,3 +2004,8 @@ contrat du compilateur de propriétés de créature. Les deux
 cas conservent leurs noms, résultats et AST exécutable. Le
 compilateur JavaScript gelé garde les mêmes octets. La
 préparation compte 93 ports et 1043 fichiers JavaScript actifs.
+
+La preuve native du comparateur doit être remesurée après le
+changement de chemin vers `screen-capture-process.mts`. La
+branche de preuve rejoue le contrat complet du comparateur depuis
+`c3f0979ec`. Le lot de publication attend l’artefact authentifié.
