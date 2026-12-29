@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
 
+import type { Page } from 'playwright'
+import type {} from './material-matrix-globals.d.mts'
+
 const offers = {
   mode: 'market',
   turn: true,
@@ -30,7 +33,11 @@ const labels = {
   },
 }
 
-export async function assertMarketScreen(page, screen, language) {
+export async function assertMarketScreen(
+  page: Page,
+  screen: string,
+  language: keyof typeof labels,
+): Promise<void> {
   const { shortage, pending, confirmed, unconfirmed } = labels[language]
   const market = page.locator('.market-page')
   const status = market.locator('.market-total')

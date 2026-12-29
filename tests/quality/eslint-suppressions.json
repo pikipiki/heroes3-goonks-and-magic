@@ -5333,7 +5333,7 @@
       "count": 3
     }
   },
-  "work/browser-tests/market-screen-cases.mjs": {
+  "work/browser-tests/market-screen-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 4
     },

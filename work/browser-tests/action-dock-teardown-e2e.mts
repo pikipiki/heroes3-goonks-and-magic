@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import { chromium, webkit } from 'playwright-core'
 import { launchForCapture } from './stable-capture.mjs'
 
+import type { BrowserType } from 'playwright-core'
+
 const html = `<!doctype html>
 <html lang="en"><meta charset="utf-8"><title>Action dock contract</title>
 <footer id="actions" aria-label="Game actions">
@@ -26,13 +28,13 @@ document.getElementById('expand').addEventListener('click', () => update(true))
 update(true)
 </script></html>`
 
-async function exercise(browserType) {
+async function exercise(browserType: BrowserType): Promise<void> {
   const browser = await launchForCapture(browserType)
   try {
     const page = await browser.newPage({
       viewport: { width: 390, height: 844 },
     })
-    const errors = []
+    const errors: Error[] = []
     page.on('pageerror', (error) => errors.push(error))
     await page.route('http://dock.test/web/**', (route) => {
       const file = new URL(route.request().url()).pathname.slice(1)

@@ -1320,3 +1320,10 @@ le fournit, comme dans la fixture. La taverne vérifie les vrais
 boutons HTML retournés par son sélecteur. Les AST exécutables sont
 identiques et les 120 cas Chromium et WebKit gardent leurs résultats
 sans constat. TypeScript strict et le lint des fixtures passent.
+
+Le marché et la vérification du dock passent en TypeScript. Leurs
+AST exécutables sont identiques. La matrice du marché garde ses 96
+cas et le dock garde ses trois cycles sur chacun des deux navigateurs.
+Les huit accès de la fixture HTML du dock restent recensés sous le
+nom typé. La déclaration des captures décrit l’API Playwright utilisée
+par ce parcours. Le typage et le lint sont verts.

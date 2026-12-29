@@ -61,7 +61,7 @@ import {
   onlineLoginScreenCases,
   assertOnlineLoginScreen,
 } from './online-login-screen-cases.mjs'
-import { marketScreenCases, assertMarketScreen } from './market-screen-cases.mjs'
+import { marketScreenCases, assertMarketScreen } from './market-screen-cases.mts'
 import {
   mageGuildScreenCases,
   assertMageGuildScreen,

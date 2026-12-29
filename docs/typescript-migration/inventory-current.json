@@ -16463,11 +16463,6 @@
     "owner": "frontend",
     "role": "removed"
   },
-  "work/browser-tests/action-dock-teardown-e2e.mjs": {
-    "evidence": "Browser lifecycle qualification and Pages review 50899294123; exact released contract",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "work/browser-tests/adibou-native-fixture.mts": {
     "evidence": "Fixture TypeScript stricte, AST exécutable identique et parcours natif réexécuté.",
     "owner": "quality",
@@ -17097,11 +17092,6 @@
   "work/browser-tests/map-services-native-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/ville-1.txt; classification evidence, execution proof separate",
     "owner": "quality",
-    "role": "active_test"
-  },
-  "work/browser-tests/market-screen-cases.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:63 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
     "role": "active_test"
   },
   "work/browser-tests/material-audit-runner.mjs": {
@@ -19719,5 +19709,17 @@
     "owner": "test-fixtures",
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/commander-level-screen-cases.mjs"
+  },
+  "work/browser-tests/market-screen-cases.mts": {
+    "evidence": "work/browser-tests/material-screen-cases.mjs:63 (import); classification evidence, execution proof separate Même parcours après port TypeScript.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/market-screen-cases.mjs"
+  },
+  "work/browser-tests/action-dock-teardown-e2e.mts": {
+    "evidence": "Browser lifecycle qualification and Pages review 50899294123; exact released contract Même parcours après port TypeScript.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/action-dock-teardown-e2e.mjs"
   }
 }
