@@ -933,3 +933,25 @@ privés verts. Son lanceur est
 preuves local. Rejouer son résultat après deux corrections au
 maximum et construire une vague de 50 distincte si le seuil de
 15 est franchi. La publication reste `de105178`.
+
+La branche de reprise est poussée sur `f4aa6097a` avec 51 conversions
+et 1085 fichiers actifs. Les réconciliateurs, les témoins historiques
+et les annotations mécaniques ont leurs contrôles verts. Les
+65 fichiers de référence qui manquaient dans la copie clairsemée
+sont matérialisés avec leurs octets Git. Les onze suites récupérées
+passent leurs 33 cas. Les fichiers gelés restent identiques.
+
+L’essai par extraits dispose de cinq ports provisoires, avec
+32 cas rejoués. Une réservation du
+[groupe 52537579522](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52537579522)
+reste ouverte. Si le reçu reste absent, sa classification est
+admissible à 16 h 08 min 38 s, heure de Paris. Le lanceur du
+pilote reste actif et attend le rapprochement. Le lanceur de
+la vague de 50 attend le seuil de 15. Le lanceur
+`run-essai-avec-diagnostics-when-needed.sh` prépare la suite
+dans le cas contraire. Son dossier local
+`essai-avec-diagnostics-prepare` contient 20 autres fichiers,
+54 cas de référence et sept suggestions mécaniques partielles.
+La passe gratuite a évalué les 20 fichiers. Le harnais
+`993d234` garde ses 44 tests verts. La publication sur `main`
+reste `de105178`.
