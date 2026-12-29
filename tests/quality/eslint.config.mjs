@@ -125,6 +125,8 @@ export default [{
     'no-restricted-syntax': ['error', explicitBinding, ...typeRestrictions, ...namedOrders],
   },
 }, {
+  ...typedSources('worker'),
+}, {
   files: ['src/browser/**/*.mts'],
   ignores: ['src/browser/engine/**'],
   rules: {'no-restricted-syntax': ['error', explicitBinding, ...typeRestrictions, ...namedOrders, ...engineAccess]},

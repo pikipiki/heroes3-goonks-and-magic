@@ -3670,6 +3670,12 @@
     "owner": "tooling",
     "role": "generated_reproducible"
   },
+  "scripts/build-pages-offline-worker.mts": {
+    "control": "native",
+    "evidence": "Sortie unique vérifiée par work/browser-tests/offline-release-e2e.mjs et par tests/quality/offline-worker-notification.test.mts.",
+    "owner": "distribution",
+    "role": "active_tool"
+  },
   "scripts/boot-screen.mjs": {
     "evidence": "src/scripts/boot-screen.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "tooling",
@@ -13898,6 +13904,47 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "src/worker/cache-image.mts": {
+    "control": "native",
+    "evidence": "work/browser-tests/offline-release-e2e.mjs, work/browser-tests/offline-install-retry-e2e.mjs et tests/quality/offline-worker-notification.test.mts",
+    "owner": "distribution",
+    "role": "active_source"
+  },
+  "src/worker/cache-key.mts": {
+    "control": "native",
+    "evidence": "work/browser-tests/offline-release-e2e.mjs, work/browser-tests/offline-install-retry-e2e.mjs et tests/quality/offline-worker-notification.test.mts",
+    "owner": "distribution",
+    "role": "active_source"
+  },
+  "src/worker/cache.mts": {
+    "control": "native",
+    "evidence": "work/browser-tests/offline-release-e2e.mjs, work/browser-tests/offline-install-retry-e2e.mjs et tests/quality/offline-worker-notification.test.mts",
+    "owner": "distribution",
+    "role": "active_source"
+  },
+  "src/worker/coi-serviceworker.mts": {
+    "control": "native",
+    "evidence": "work/browser-tests/offline-release-e2e.mjs, work/browser-tests/offline-install-retry-e2e.mjs et tests/quality/offline-worker-notification.test.mts",
+    "owner": "distribution",
+    "role": "active_source"
+  },
+  "src/worker/isolation.mts": {
+    "control": "native",
+    "evidence": "work/browser-tests/offline-release-e2e.mjs, work/browser-tests/offline-install-retry-e2e.mjs et tests/quality/offline-worker-notification.test.mts",
+    "owner": "distribution",
+    "role": "active_source"
+  },
+  "src/worker/notifications.mts": {
+    "control": "native",
+    "evidence": "work/browser-tests/offline-release-e2e.mjs, work/browser-tests/offline-install-retry-e2e.mjs et tests/quality/offline-worker-notification.test.mts",
+    "owner": "distribution",
+    "role": "active_source"
+  },
+  "tests/quality/offline-worker-notification.test.mts": {
+    "evidence": "Exécute le bundle classique émis et vérifie les quatre textes, la destination et le focus.",
+    "owner": "distribution",
+    "role": "active_test"
+  },
   "tests/quality/offline-release-refresh.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -15914,12 +15961,6 @@
     "evidence": "Déplacé vers generated/web/cheat-codes.mjs, URL publique inchangée.",
     "owner": "frontend",
     "role": "removed"
-  },
-  "web/coi-serviceworker.js": {
-    "control": "native",
-    "evidence": "work/browser-tests/offline-release-e2e.mjs et work/browser-tests/offline-install-retry-e2e.mjs dans tests/quality/quality-journeys.sh.",
-    "owner": "distribution",
-    "role": "active_source"
   },
   "web/commander-tree.mjs": {
     "evidence": "Déplacé vers generated/web/commander-tree.mjs, URL publique inchangée.",

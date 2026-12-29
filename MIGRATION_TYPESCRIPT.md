@@ -130,6 +130,11 @@ Le registre associe maintenant l’ancien chemin à sa sortie TypeScript et
 le lint complet est vert. Reprendre le précontrôle et la qualification
 sur le commit corrigé. Le site sert toujours `08b83da7`.
 
+Le worker Pages a sa source stricte dans `src/worker/`. Le paquet le sert
+à `/coi-serviceworker.js` avec l’injection habituelle du manifeste. Les
+preuves locales du lot B sont vertes. Ce lot attend la qualification,
+Pages et Safari du lot A avant son contrôle de publication.
+
 ## Conversion des 35 fichiers restants de P04, P05 et P07
 
 Convertir les fichiers entiers en TypeScript strict et retirer les anciennes

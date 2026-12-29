@@ -371,3 +371,21 @@ du registre et le routage HTTP/WebSocket. Ses points de reprise sont
 dans `/private/tmp/goonk-261229-deepseek-flash-pilot-v2`.
 Quatre tests préparés dans le lot P09 ont conservé leurs neuf assertions
 de test, les mêmes titres, leur AST effacé et le lint ciblé.
+
+### Préparation vérifiée du worker Pages
+
+Le [précontrôle mobile](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52445827226)
+a réussi. La [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52446827579)
+porte sur le même commit `bab2de51`. Le lot B prépare seul le worker depuis
+ce SHA. `src/worker` sépare le cache, l’isolation et les notifications.
+Le bundle injecte le manifeste et les textes des catalogues i18n sans changer
+l’URL publique. Le serveur de prévisualisation sert le même bundle.
+
+Les trois suites ciblées passent (neuf tests). TypeScript strict, le lint et
+le registre actif passent en local. Chromium et WebKit passent la mise à jour
+avec le worker publiquement servi à `08b83da7`, le démarrage hors ligne et le
+retour du réseau. L’installation, les relances et le rejet d’un paquet dont
+l’intégrité est invalide passent. Les preuves exactes sont dans
+`/private/tmp/goonk-261229-worker-exact-e2e.log`. Relire puis pousser la branche
+de préparation. Lancer le précontrôle propre du worker après Pages et Safari
+sur le SHA mobile. Les trois ponts natifs restent dans le lot C.

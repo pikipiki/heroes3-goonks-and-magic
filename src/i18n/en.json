@@ -1128,5 +1128,8 @@
   "weeklyRecruits.noTown": "No towns under your control.",
   "weeklyRecruits.portal": "Summoning portal",
   "weeklyRecruits.stock": "In stock",
-  "weeklyRecruits.town": "Town"
+  "weeklyRecruits.town": "Town",
+  "workerNotification.encounter": "An attack is waiting for you to rejoin.",
+  "workerNotification.title": "Heroes Goonk",
+  "workerNotification.turn": "It’s your turn."
 }

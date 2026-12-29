@@ -5,6 +5,8 @@ import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {makeManifest,describeFile} from '../../scripts/assets.mjs';
 import {renderPage} from '../../scripts/page.mjs';
+import {stampOfflineWorker} from '../../scripts/offline-worker-source.mjs';
+import {bundlePagesWorker} from '../../scripts/build-pages-offline-worker.mts';
 const project=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const root=path.resolve(process.env.GOONK_ENGINE_DIR||path.join(project,'work/vcmi-wasm/emscripten/html5'));
 const data=path.join(project,'work/game-data/homm3eng/home/web_user/.local/share/vcmi');
@@ -82,11 +84,17 @@ http.createServer((req,res)=>{
   res.setHeader('Content-Type','application/json');
   return res.end(JSON.stringify(url.pathname==='/test-manifest'?manifest.files.map(f=>f.path):manifest));
  }
- const isData=url.pathname.startsWith('/assets/data/'),isLegacy=url.pathname.startsWith('/test-data/'),isWeb=url.pathname.startsWith('/web/'),isSW=url.pathname==='/coi-serviceworker.js';
- let relative;try{relative=decodeURIComponent(isData?url.pathname.split('/').slice(4).join('/'):isLegacy?url.pathname.slice(11):isSW?'web/coi-serviceworker.js':url.pathname.slice(1));}catch{res.statusCode=400;return res.end();}
+ if(url.pathname==='/coi-serviceworker.js'){
+  const worker=stampOfflineWorker(bundlePagesWorker(),null);
+  res.setHeader('Content-Type','text/javascript');
+  res.setHeader('Content-Length',Buffer.byteLength(worker));
+  return req.method==='HEAD'?res.end():res.end(worker);
+ }
+ const isData=url.pathname.startsWith('/assets/data/'),isLegacy=url.pathname.startsWith('/test-data/'),isWeb=url.pathname.startsWith('/web/');
+ let relative;try{relative=decodeURIComponent(isData?url.pathname.split('/').slice(4).join('/'):isLegacy?url.pathname.slice(11):url.pathname.slice(1));}catch{res.statusCode=400;return res.end();}
  const runtimeMatch=relative.match(/^vcmiclient\.[a-f0-9]{16}\.(data\.js|wasm|data|js)$/);
  if(runtimeMatch)relative='vcmiclient.'+runtimeMatch[1];
- const base=isData||isLegacy?data:isWeb||isSW?project:root,file=resolvePreviewFile(base,relative,isWeb);
+ const base=isData||isLegacy?data:isWeb?project:root,file=resolvePreviewFile(base,relative,isWeb);
  if(!file.startsWith(base+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.statusCode=404;return res.end('Not found');}
  const size=fs.statSync(file).size;if(isData){const meta=describeFile(file);if(url.pathname.split('/')[3]!==meta.hash){res.statusCode=409;return res.end('Asset changed');}res.setHeader('Cache-Control','public, max-age=31536000, immutable');}
  res.setHeader('Content-Type',mime[path.extname(file)]||'application/octet-stream');res.setHeader('Accept-Ranges','bytes');

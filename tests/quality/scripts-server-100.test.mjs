@@ -57,6 +57,7 @@ async function mountPreviewServer(config) {
 
   vi.resetModules()
   vi.doMock('node:fs', () => ({
+    readFileSync: nodeFs.readFileSync,
     default: {
       ...nodeFs,
       cpSync: vi.fn(),
@@ -152,6 +153,12 @@ function expectPreviewModules(call) {
     },
   })
   expect(call('/web/missing-module.mjs').statusCode).toBe(404)
+  expect(call('/coi-serviceworker.js', { method: 'HEAD' }).statusCode).toBe(200)
+
+  const worker = call('/coi-serviceworker.js')
+
+  expect(worker.body).toContain('goonk.turn-started.v1')
+  expect(worker.body).not.toContain('GOONK_OFFLINE_RELEASE_METADATA')
 }
 
 it('covers preview server engine hashing, manifests, static routes, ranges, and error codes', async () => {
@@ -223,7 +230,6 @@ it('covers preview server engine hashing, manifests, static routes, ranges, and 
 
   expectPreviewModules(call)
 
-  expect(call('/coi-serviceworker.js', { method: 'HEAD' }).statusCode).toBe(200)
   expect(call('/test-data/legacy.txt').statusCode).toBe(200)
   expect(
     call('/assets/data/goodhash/data-ok.txt').headers['Cache-Control'],

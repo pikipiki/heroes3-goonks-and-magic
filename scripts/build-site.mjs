@@ -10,7 +10,8 @@ import {makeManifest} from './assets.mjs';import {renderPage} from './page.mjs';
 import {publishCampaignMedia} from './publish-campaign-media.mjs';
 import {copyPublicTree,copyPublicWeb} from './copy-public-tree.mjs';
 import {findBrowserModuleFile} from './browser-module-resolution.mts';
-import {bundleOfflineWorker,stampOfflineWorker} from './offline-worker-source.mjs';
+import {stampOfflineWorker} from './offline-worker-source.mjs';
+import {bundlePagesWorker} from './build-pages-offline-worker.mts';
 import {copyModAssets} from './mod-assets.mjs';
 import {buildCreatureCombatProfiles} from './build-creature-combat-profiles.mjs';
 const root=path.resolve(process.env.GOONK_ENGINE_DIR||'work/vcmi-wasm/emscripten/html5'),data=path.resolve('work/game-data/homm3eng/home/web_user/.local/share/vcmi'),dist=process.env.GOONK_AUDIT_OUTPUT?path.resolve(process.env.GOONK_AUDIT_OUTPUT):path.resolve('dist');
@@ -93,7 +94,7 @@ const shellFiles=['index.html','game.html','storage.html','asset-manifest.json',
    .filter(entry=>entry.isFile()&&entry.name!=='coi-serviceworker.js'&&!entry.name.endsWith('.html'))
    .map(entry=>path.relative(dist,path.join(entry.parentPath,entry.name)).split(path.sep).map(encodeURIComponent).join('/'))];
 const shellHashes=Object.fromEntries(shellFiles.sort().map(file=>[file,crypto.createHash('sha256').update(fs.readFileSync(path.join(dist,decodeURIComponent(file)))).digest('base64')]));
-const worker=bundleOfflineWorker(fs.readFileSync('web/coi-serviceworker.js','utf8'));
+const worker=bundlePagesWorker();
 const shellId=crypto.createHash('sha256').update(worker).update(JSON.stringify(shellHashes)).digest('hex').slice(0,24);
 fs.writeFileSync(path.join(dist,'coi-serviceworker.js'),stampOfflineWorker(worker,{id:shellId,files:shellHashes,htmlVersions}));
 fs.writeFileSync(path.join(dist,'.nojekyll'),'');
