@@ -1481,3 +1481,15 @@ Le projet scripts strict passe sur le code actuel, mais échoue avec
 le candidat sur les déclarations MUI `CollapseProps` et `FadeProps`.
 Vérifier le rattachement au projet UI et les appelants avant intégration.
 Le quatrième groupe de corrections DeepSeek `52587495485` tourne.
+
+Sur la copie de contrôle de `3aac7d63a`, rattacher `build-ui.mts`
+et `build-design-system.mts` au projet UI résout le conflit MUI.
+La liste des fichiers contrôlés confirme les deux scripts et la
+déclaration de sortie esbuild dans le projet UI. Les options de
+compilation sont identiques avant et après. Les trois projets
+scripts, UI et qualité passent, ainsi que les huit cas Vitest
+avec les mêmes noms et résultats. Le rapport `projets-verifies.json`
+du dossier de preuve précédent porte le SHA-256
+`0b93b6bff3ab0ebdf941200cccd5e57f666742875d430f880eca23b176475343`.
+Vérifier la commande active et le choix de l’entrée de build selon
+la révision archivée avant d’intégrer le port P08.

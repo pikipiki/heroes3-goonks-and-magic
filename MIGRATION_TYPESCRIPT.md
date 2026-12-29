@@ -78,8 +78,10 @@ relectures restent en file après les quatre vagues P09. Les scripts `build-ui` 
 commande compatible. Le lanceur de contrôle a rejoué les deux
 gardes sous Node 22 avec les anciennes entrées absentes.
 Le candidat `build-ui` conserve le texte de sortie, les cinq fichiers
-générés et huit cas. Le projet qualité passe. Le projet scripts
-reste bloqué par deux déclarations MUI introduites dans son graphe.
+générés et huit cas. Le rattachement du build au projet UI passe sur
+copie de contrôle. Les trois projets TypeScript restent stricts avec
+leurs options existantes. L’intégration des commandes et des références
+visuelles reste à vérifier.
 Le rejeu P08 associe chaque port à son commit de départ et aux
 empreintes des fichiers vérifiés, appelants compris.
 Le rejeu groupé combine les changements, vérifie le strict et rejoue
