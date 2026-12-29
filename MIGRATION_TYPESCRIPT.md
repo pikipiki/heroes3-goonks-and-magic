@@ -768,9 +768,9 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | Terminée sur `64b93ed`. Pages et Safari ont validé le montage mobile TypeScript. |
 | P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | Bibliothèque et adaptateurs en TypeScript. `src/ui` supprimé. Pages et Safari ont validé le lot. |
 | P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | Terminé. La référence compte zéro écriture applicative de HTML en texte. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) et [Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) valident `a24e59a99`. |
-| P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | Worker TypeScript qualifié et poussé seul sur `main`. Pages en cours. Trois ponts Emscripten compilés et vérifiés localement. Le précontrôle natif exact est en cours. |
-| P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | 17 modules dans `src/scripts` et neuf outils vérifiés sur la branche de préparation. |
-| P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | 103 suites préparées et vérifiées. Passe mécanique en cours. |
+| P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | Terminée sur `cb86ff7c`. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52473923810) et [Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52477415632) sont verts sur ce commit. Zéro source JavaScript manuelle du jeu dans le périmètre. |
+| P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02, P04 à P07 | Premier lot avec P09, 150 conversions contrôlées localement. Précontrôle du candidat corrigé en cours. |
+| P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02, P04 à P08 | Premier lot P08/P09 en qualification. Le deuxième lot prépare le port Storybook et poursuit l’inférence. |
 | B00 à B06 | Caractériser puis refactorer le backend Node en DDD et le typer | G0 à G5 avant refactoring | B00 à B06 vérifiés sur `9ce5e52`, avec le moteur Linux. Publication du relais soumise à accord séparé |
 | C01 à C04 | Auditer et réduire les commentaires, créer ADR et issues, fermer les exceptions | G0 à G5 avant nettoyage | Audit préparatoire P01-07 terminé. 1 468 commentaires classés, aucun retrait. Nettoyage après les portes qualité |
 | P10 | Fermer la dette de typage et valider la version complète | P03 à P09, B06, C04 | À faire |
@@ -947,3 +947,36 @@ des règles d’écriture. Le premier lot P08/P09 attend encore son volume
 de qualification. C01 est préparé sur `4414e9f3` avec neuf retraits et
 un AST identique. Pour C03, 140 autres commentaires ont un aperçu valide
 sans liaison ERA repérée, et 18 ont une liaison à vérifier avant retrait.
+
+## Clôture de P07
+
+`cb86ff7c90b643835ba5b23c0d4b9dceca58f736` a passé [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52473923810)
+et le [parcours iPhone Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52477415632).
+Le reçu `18127775339` est lié à ces deux exécutions. Son ZIP a
+l’empreinte `f6dd132b4b68335164241cff9691fa4eca92ea66065a26b27d12ac0c22b4f071`.
+Le paquet public testé a l’empreinte
+`3524dada2f4bf63f0ae31fdd91690140a6017ea3ba1f5df414e923bedbf18efa`.
+
+Le stockage du navigateur est en TypeScript dans `game-storage`,
+`storage-page`, `storage-cleanup`, `autosave`, `recovery-saves` et
+`saved-games`. Le worker Pages est émis à l’URL `/coi-serviceworker.js`.
+Son lot séparé a couvert l’installation, la mise à jour, les réparations
+du cache hors ligne et les notifications. Les trois ponts natifs ont leurs
+sources TypeScript, la compilation WASM native et les témoins
+`opfs-bridge-e2e`, `libopfs-bridge-e2e` et `storage-progress-e2e`.
+`online-lobby`, `online-login`, `hosted-connection`, `hosted-lobby`,
+`hosted-requests` et `hosted-turn-notifications` sont typés.
+La qualification C a validé les parcours hébergés. Le relais Node
+est préparé et vérifié séparément sur `9ce5e52`.
+
+Le lot C laisse **0 des 35 fichiers initiaux**, et aucun des trois ponts
+élargis en JavaScript manuel. Le registre ne trouve aucune source
+manuelle du jeu dans `src/`, `web/` ou le dossier des ponts natifs.
+Les 1063 fichiers gelés ont les mêmes octets qu’au point de départ.
+
+Le premier lot P08/P09 contient 150 conversions et laisse 1136 fichiers
+actifs dans son inventaire. Son candidat corrigé `a37027f74` suit le
+[précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52479544326). Le lot suivant prépare Storybook
+sur `3e9cfa9b9`. C01 est conservé sur `4414e9f32`, C03 et P10 restent
+en préparation. Les 15 PR ouvertes conservées ont des changements dont
+le remplacement exact reste à établir.
