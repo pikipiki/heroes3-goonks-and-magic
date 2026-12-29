@@ -26,7 +26,10 @@ Le contrat commun des parcours natifs décrit le navigateur, les
 actions de test, les services WoG et l’état réellement publié
 par le moteur.
 Le parcours des machines de guerre est typé et ses deux cas
-Chromium ont été rejoués à l’identique. Le lot totalise 71 ports.
+Chromium ont été rejoués à l’identique. Le lot totalise 72 ports.
+Le contrat des échanges décrit la paire de héros créée par défaut et
+laisse les sélections DOM optionnelles. Il permet le port du témoin de
+renvoi après changement de propriétaire sans changement d’AST exécutable.
 Le contrat Node des noms de fichiers sans encodage explicite permet
 de porter le test de syntaxe des modules publics à l’identique.
 Les suites ERA migrées conservent leurs empreintes historiques

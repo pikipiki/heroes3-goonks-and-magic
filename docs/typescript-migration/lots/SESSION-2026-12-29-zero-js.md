@@ -1723,6 +1723,15 @@ avant et après retire 30 diagnostics à trois suites. Les quatre autres
 gardent le même nombre de diagnostics. Les prochains paquets non scellés
 recevront ce contrat. Le lot conserve 71 ports et 1065 fichiers actifs.
 
+Le contrat d’échange décrit la paire par défaut, conserve les armées
+modifiables et laisse les sélections DOM optionnelles. Il retire au
+total 15 diagnostics sur 19 suites et rend visibles des sélections
+DOM jusque-là non typées. Le strict passe et les 111 cas existants
+de ces 19 suites passent sans saut. La passe gratuite porte le témoin
+de renvoi après changement de propriétaire. L’AST effacé est identique.
+Le lint passe et le même cas Vitest réussit. Le lot prépare 72
+conversions et laisse 1064 fichiers JavaScript actifs.
+
 Le reviewer distingue les directives TypeScript des textes que les
 tests écrivent comme témoins. Le cas réel de `scripts-check-comments-100`
 atteint maintenant le strict et le lint, qui le renvoient en reprise.
