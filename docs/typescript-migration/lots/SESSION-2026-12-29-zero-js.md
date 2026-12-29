@@ -1225,6 +1225,8 @@ fixture de `scripts-check-comments-100` atteint le strict et le lint
 et reste différé. Le TypeScript strict et le pré-commit passent.
 Le cinquième groupe de la deuxième vague a rejoué les trois cas du
 combat vertical. Les deux ports vérifiés jusqu’ici restent en attente
-de consolidation. La présélection supplémentaire de 174 fichiers a
-trouvé dix suites Node admissibles et 58 cas de référence. Compléter
-la sélection après les vagues déjà scellées et la sélection P08.
+de consolidation. Sur 174 autres fichiers examinés, dix suites Node
+franchissent le filtre statique. Huit passent leurs 44 cas sans saut.
+Les deux autres attendent respectivement les sources TUM et la preuve
+native Linux avec Boost. Compléter la sélection après les vagues déjà
+scellées et la sélection P08.

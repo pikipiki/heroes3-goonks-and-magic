@@ -33,6 +33,8 @@ Le [cinquième groupe](https://github.com/pikipiki/heroes-goonk-budget-ledger/ac
 a rejoué trois cas du combat vertical. Le reviewer reconnaît les
 directives TypeScript dans les commentaires des offres et laisse
 les autres portes contrôler les textes des témoins.
+La prochaine sélection compte huit suites Node avec 44 cas verts
+sans saut. Elle reste à compléter avant envoi.
 Une sélection P08 de 50 outils est prête
 avec 54 suites de référence vertes. Ses envois et relectures sont
 en file après les quatre vagues P09. Le pré-commit accepte les
