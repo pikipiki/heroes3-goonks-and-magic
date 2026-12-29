@@ -3832,12 +3832,6 @@
     "owner": "tooling",
     "role": "generated_reproducible"
   },
-  "scripts/wasm-native/pack-engine.mjs": {
-    "control": "vitest",
-    "evidence": "docs/typescript-migration/g0-scope-registry.md; isolated characterization pending",
-    "owner": "build",
-    "role": "active_tool"
-  },
   "src/browser/action-feedback.mts": {
     "control": "emitted",
     "evidence": "tests/quality/runtime-controls.test.mjs",
@@ -19104,5 +19098,12 @@
     "owner": "quality",
     "control": "native",
     "evidence": "Inférence de style par le compilateur, AST exécutable et parité des suites P09."
+  },
+  "scripts/wasm-native/pack-engine.mts": {
+    "control": "vitest",
+    "evidence": "Quatre cas identiques vérifiés, AST exécutable identique et couverture Vitest de 100 % aux quatre mesures.",
+    "owner": "build",
+    "role": "active_tool",
+    "javascriptPredecessor": "scripts/wasm-native/pack-engine.mjs"
   }
 }

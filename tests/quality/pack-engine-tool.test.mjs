@@ -65,7 +65,7 @@ it('fails before invoking tar if any required output is absent', async () => {
     const exec = mockTar()
 
     await expect(
-      import('../../scripts/wasm-native/pack-engine.mjs'),
+      import('../../scripts/wasm-native/pack-engine.mts'),
     ).rejects.toThrow(`Missing engine output: html5/${name}`)
     expect(exec).not.toHaveBeenCalled()
 
@@ -85,7 +85,7 @@ it('refuses to pack an output that names a folder of the build computer', async 
     )
 
     await expect(
-      import('../../scripts/wasm-native/pack-engine.mjs'),
+      import('../../scripts/wasm-native/pack-engine.mts'),
     ).rejects.toThrow('Local path in engine output: html5/vcmiclient.wasm')
     expect(exec).not.toHaveBeenCalled()
   }
@@ -101,7 +101,7 @@ it('requests deterministic ownership and metadata, then hashes the produced arch
   const exec = mockTar()
   const output = vi.spyOn(console, 'log').mockImplementation(() => {})
 
-  await import('../../scripts/wasm-native/pack-engine.mjs')
+  await import('../../scripts/wasm-native/pack-engine.mts')
 
   expect(exec).toHaveBeenCalledWith(
     'tar',
@@ -138,7 +138,7 @@ it('uses the pinned default output path when no argument is supplied', async () 
   const exec = mockTar()
   const output = vi.spyOn(console, 'log').mockImplementation(() => {})
 
-  await import('../../scripts/wasm-native/pack-engine.mjs')
+  await import('../../scripts/wasm-native/pack-engine.mts')
 
   const args = exec.mock.calls[0][1]
   const archive = args[args.indexOf('-czf') + 1]

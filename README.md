@@ -108,7 +108,7 @@ Le moteur se compile avec Emscripten 4.0.23, CMake/Ninja et ses dépendances SDL
 
 1. `bash scripts/wasm-native/setup.sh` installe emsdk 4.0.23 dans `work/toolchain/emsdk` (dossier ignoré par Git, environnement global inchangé).
 2. `bash scripts/wasm-native/build-engine.sh` configure `work/vcmi-wasm/emscripten` en MinSizeRel au premier passage, compile Boost 1.86.0, oneTBB 2022.0.0, minizip-ng 4.1.0 et libsquish, puis `html5`. Les passages suivants sont incrémentaux. `VCMI_WASM_JOBS` fixe le parallélisme (4 par défaut, `b2` compris) ; le script repasse en 2 tâches si la mémoire libre tombe sous 15 %.
-3. `node scripts/wasm-native/pack-engine.mjs` range `work/vcmi-wasm/emscripten/html5` dans l'archive du moteur lue par `npm run prepare:web`.
+3. `node scripts/wasm-native/pack-engine.mts` range `work/vcmi-wasm/emscripten/html5` dans l'archive du moteur lue par `npm run prepare:web`.
 
 FuzzyLite est fourni à la révision `13b3122f5c353c0389ed4e66041d548c44ec9df6`, afin de conserver les sources nécessaires à la compilation. Les sources VCMI conservent leur licence GPL ; les licences des dépendances sont dans leurs dossiers.
 

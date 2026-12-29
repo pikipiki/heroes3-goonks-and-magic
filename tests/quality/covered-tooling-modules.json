@@ -76,7 +76,7 @@
   "scripts/verify-web-inputs.mjs",
   "scripts/version-runtime.mjs",
   "scripts/wasm-constant.mjs",
-  "scripts/wasm-native/pack-engine.mjs",
+  "scripts/wasm-native/pack-engine.mts",
   "tests/quality/.storybook/main.mjs",
   "tests/quality/baseline.mjs",
   "tests/quality/blank-lines.mts",

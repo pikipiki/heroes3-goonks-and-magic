@@ -891,3 +891,9 @@ d’unité passe après cette annotation et garde les mêmes résultats. Les
 fixtures mobiles partagées ont un contrat en TypeScript. Les tests dont
 les doubles restent incomplets ou exigent un changement de logique sont
 gardés en JavaScript dans ce groupe.
+
+La préparation P08 comprend maintenant `scripts/wasm-native/pack-engine.mts`.
+Ce quatrième outil conserve le même AST exécutable et les mêmes quatre cas
+Vitest, tous réussis, avec 100 % de couverture aux quatre mesures. Le port
+de `verify-web-inputs` attend la version finale du lot C, qui change
+l’archive vérifiée. La branche P09 compte 82 suites préparées.

@@ -19,6 +19,7 @@
     "scripts/register-browser-modules.mts",
     "scripts/check-cpp-quality.mts",
     "scripts/build-design-system.mts",
-    "scripts/pack-spell-icons.mts"
+    "scripts/pack-spell-icons.mts",
+    "scripts/wasm-native/pack-engine.mts"
   ]
 }

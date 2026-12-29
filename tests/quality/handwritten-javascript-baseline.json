@@ -26,7 +26,6 @@
   "scripts/era-bridge/horn266": 6,
   "scripts/era-bridge/objects": 37,
   "scripts/era-bridge/roster8": 74,
-  "scripts/wasm-native": 1,
   "tests": 258,
   "tests/fixtures/era-gameplay": 1,
   "tests/fixtures/era-gameplay/henchmen-math": 2,
