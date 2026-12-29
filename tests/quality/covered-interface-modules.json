@@ -44,6 +44,7 @@
   "generated/web/mobile-battle-camera.mjs",
   "generated/web/mobile-battle-selection.mjs",
   "generated/web/mobile-battle-view.mjs",
+  "generated/web/mobile-button-bindings.mjs",
   "generated/web/mobile-chrome.mjs",
   "generated/web/mobile-combat-orders.mjs",
   "generated/web/mobile-combat-panel.mjs",

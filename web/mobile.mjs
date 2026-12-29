@@ -71,22 +71,7 @@ import { createMobileSpellbook } from './spellbook.mjs'
 import { createMageGuild } from './mage-guild.mjs'
 import { createActionFeedback } from './action-feedback.mjs'
 import { createArmySheet } from './army-sheet.mjs'
-import { connectButtonPresses } from './button-presses.mjs'
-import { battlePresses, inspectStackPress } from './battle-presses.mjs'
-import { townPresses } from './town-presses.mjs'
-import { mapPresses } from './map-presses.mjs'
-import { exchangeOrders } from './engine/army-orders.mjs'
-import {
-  gameOrders,
-  mapOrders,
-  onlineOrders,
-  windowOrders,
-} from './engine/game-orders.mjs'
-import {
-  creatureOrders,
-  marketOrders,
-  recruitmentOrders,
-} from './engine/town-orders.mjs'
+import { bindMobileButtons } from './mobile-button-bindings.mjs'
 import { createGameCalendar } from './game-calendar.mjs'
 import { createWeeklyRecruits } from './weekly-recruits.mjs'
 import { createRecruitmentBatch } from './recruitment-batch.mjs'
@@ -478,7 +463,6 @@ function mount() {
     'mobile-compact',
     'recruitment-view',
   ])
-  const turnLimits = [0, 1, 2, 3, 5, 10]
   const updateControls = createMobileNavigation({
     root,
     navigation: nav,
@@ -863,109 +847,48 @@ function mount() {
     requestAutoCombat: combatOrders.requestAutocombat,
     showInspection: () => showBattleInspection(),
   }
-  connectButtonPresses({
+  bindMobileButtons({
     root,
-    data: [
-      [
-        'heroIndex',
-        (value) => {
-          selectedPoint = null
-          focus = null
-          resetGestures()
-          mapOrders.selectHero(command, Number(value))
-        },
-      ],
-      [
-        'heroScroll',
-        (value) => {
-          const list = nav.querySelector('.hero-movement-list')
-          list?.scrollBy({
-            left: Number(value) * list.clientWidth * 0.8,
-            behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
-              ? 'instant'
-              : 'smooth',
-          })
-        },
-      ],
-      inspectStackPress(fightButtons),
-    ],
-    named: [
-      battlePresses(fightButtons),
-      townPresses({
-        getState: () => state,
-        getRecruitAmount: recruitment.getAmount,
-        send: command,
-        notify,
-        onRecruit: recruitment.begin,
-        onRecruitCancelled: recruitment.forget,
-        isSheetOpen: () => !!mobileSheet.currentKind(),
-        showWeeklyRecruits: () => {
-          openSheet('weekly-recruits', 'Weekly recruits')
-          recruitmentOrders.showWeekly(command, true)
-          weeklyRecruits.open(state)
-        },
-      }),
-      mapPresses({
-        body,
-        getState: () => state,
-        send: command,
-        notify,
-        openSheet,
-        closeSheet,
-        isSheetOpen: () => !!mobileSheet.currentKind(),
-        forgetMove: () => {
-          heroMove.forget()
-          selectedPoint = null
-        },
-        resetView,
-        showHeroArmy: () => heroEquipment.showArmy(),
-      }),
-      {
-        army: () => armySheet.open(),
-        build: () => void townBuildings.open(),
-        'online-mobile': () => {
-          onlineLobby.show()
-          controls()
-        },
-        'online-scenario': () => onlineLobby.openScenarios(),
-        'online-create': () => onlineOrders.createRoom(command),
-        'online-save': () => onlineOrders.chooseSave(command),
-        'online-timer': () =>
-          onlineOrders.setTurnLimit(
-            command,
-            turnLimits[
-              (turnLimits.indexOf(state.onlineTurnMinutes || 0) + 1) %
-                turnLimits.length
-            ],
-          ),
-        'online-invitation': () => command(orderCodes.joinInvitedRoom),
-        'market-mobile': () => marketplace.showMobile(),
-        'market-back': () => marketOrders.close(command),
-        'exchange-mobile': () => heroExchange.showMobile(),
-        'exchange-close': () => exchangeOrders.finish(command),
-        'hero-mobile': () => heroEquipment.showMobile(),
-        'hero-back': () => heroEquipment.showMobile(),
-        'presentation-back': () => creatureOrders.close(command),
-        'commander-mobile': () => dialogPresentation.show(),
-        'close-sheet': closeSheet,
-        back: () => windowOrders.cancel(command),
-        accept: () => windowOrders.confirm(command),
-        begin: () => gameOrders.startGame(command),
-        'zoom-in': () => {
-          zoom = limitZoom(zoom * 1.25)
-        },
-        'zoom-out': () => {
-          zoom = limitZoom(zoom / 1.25)
-        },
-        'town-view': () => {
-          townWhole = !townWhole
-          focus = null
-          resetGestures()
-          sceneLabels.labelTownZoom(townWhole)
-          controls()
-        },
-      },
-    ],
+    body,
+    navigation: nav,
+    current: () => state,
+    command,
+    notify,
+    battle: fightButtons,
+    sheet: mobileSheet,
+    recruitment,
+    weeklyRecruits,
+    heroEquipment,
+    lobby: onlineLobby,
+    openArmy: () => armySheet.open(),
+    openTownBuildings: () => void townBuildings.open(),
+    openMarketplace: () => marketplace.showMobile(),
+    openHeroExchange: () => heroExchange.showMobile(),
+    openCommander: () => dialogPresentation.show(),
+    clearHeroFocus: () => {
+      selectedPoint = null
+      focus = null
+      resetGestures()
+    },
+    forgetMove: () => {
+      heroMove.forget()
+      selectedPoint = null
+    },
+    resetView,
+    zoomIn: () => {
+      zoom = limitZoom(zoom * 1.25)
+    },
+    zoomOut: () => {
+      zoom = limitZoom(zoom / 1.25)
+    },
+    changeTownView: () => {
+      townWhole = !townWhole
+      focus = null
+      resetGestures()
+      sceneLabels.labelTownZoom(townWhole)
+      controls()
+    },
+    refreshControls: controls,
   })
   root.addEventListener('goonk-open-army', () => {
     command(orderCodes.closeHero)

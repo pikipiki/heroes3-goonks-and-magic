@@ -123,9 +123,16 @@ quatre mesures. Le brouillon reprend le démarrage et le portage des portraits.
 `mobile-combat-panel` possède le panneau de combat, le sélecteur de cibles,
 la prise en compte des préférences de pertes et l’inspection des unités.
 Les 286 tests mobiles du dernier passage couvrent ce module à 100 % aux quatre
-mesures. Intégrer ensuite la liaison des boutons préparée dans
-`src/browser/mobile-button-bindings.mts`, puis reprendre le découpage du point
-d’entrée. Le relais distant a été poussé jusqu’à `b146f891`.
+mesures. `mobile-button-bindings` raccorde les commandes au montage existant.
+Le lanceur de boutons conserve son entrée historique. Les 303 tests ciblés
+passent avec 100 % aux quatre mesures pour ces deux modules, y compris le cas
+d’un appui tardif sur un bouton de défilement des héros.
+Le brouillon `/private/tmp/goonk-mobile-entry-261229.d3Pzzs/src/browser/mobile.mts`
+reprend cette version et passe le TypeScript strict navigateur. Il reste à
+intégrer la coordination des présentations en cours dans
+`src/browser/mobile-screen-presentations.mts`, puis à terminer le découpage
+du point d’entrée et les témoins ERA. Le relais distant a été poussé jusqu’à
+`b146f891`.
 
 ## Tri des pull requests
 

@@ -2,6 +2,7 @@ import { expect as expectInteraction, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { reportScroll } from './browser-signal-fixtures.mjs'
+import { pressStaleButton } from './mobile-game-fixtures.mjs'
 import {
   installMobileEnv,
   sampleMapState,
@@ -201,4 +202,11 @@ it('accepts a hero selection only while multiple choices belong to the active pl
   await player.user.click(previous)
 
   expect(command).toHaveBeenCalledTimes(1)
+
+  sendState({ mode: 'menu' }, environment)
+  command.mockClear()
+
+  pressStaleButton(app, '', { 'data-hero-scroll': '1' })
+
+  expect(command).not.toHaveBeenCalled()
 })

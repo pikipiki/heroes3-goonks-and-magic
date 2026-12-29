@@ -2509,6 +2509,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/mobile-button-bindings.mjs": {
+    "evidence": "src/browser/mobile-button-bindings.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/mobile-chrome.mjs": {
     "evidence": "src/browser/mobile-chrome.mts",
     "owner": "frontend",
@@ -5483,6 +5488,12 @@
   "src/browser/mobile-battle-view.mts": {
     "control": "emitted",
     "evidence": "tests/quality/mobile-battle-view-mount.dom.test.mjs et tests/quality/mobile-battle-rotation.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-button-bindings.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-menus-and-map.dom.test.mjs et tests/quality/mobile-online-controls.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },

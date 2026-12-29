@@ -11,15 +11,23 @@ export interface ButtonPressOptions {
 
 export function connectButtonPresses({
   root,
-  data,
+  data: datasetPresses,
   named,
 }: ButtonPressOptions): void {
+  bindButtonPresses(root, datasetPresses, named)
+}
+
+export function bindButtonPresses(
+  root: HTMLElement,
+  datasetPresses: readonly DataPress[],
+  named: readonly PressTable[],
+): void {
   const handlers = new Map(named.flatMap((table) => Object.entries(table)))
   root.addEventListener('click', (event) => {
     const button = closestTarget<HTMLButtonElement>(event, 'button')
     if (!button || button.disabled) return
 
-    for (const [name, press] of data) {
+    for (const [name, press] of datasetPresses) {
       const value = button.dataset[name]
       if (value) {
         press(value)

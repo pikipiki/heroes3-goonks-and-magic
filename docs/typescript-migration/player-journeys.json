@@ -476,6 +476,7 @@
         "web/mobile.mjs",
         "web/mobile-sheet.mjs",
         "web/mobile-shell.mjs",
+        "web/mobile-button-bindings.mjs",
         "web/mobile-chrome.mjs",
         "web/mobile-artwork.mjs",
         "web/mobile-navigation.mjs",
