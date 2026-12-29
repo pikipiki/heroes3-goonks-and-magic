@@ -21,7 +21,7 @@ a réconcilié ses huit entrées. Le
 a démarré dès le rapprochement. Cinq ports du quatrième essai
 et un port mécanique ont rejoint le lot, avec 33 cas à l’identique.
 Le deuxième tour de correction est en cours. Les premiers rejeux
-ont confirmé sept ports et 20 cas. Les preuves G2 et les parcours suivent
+ont confirmé huit ports et 30 cas. Les preuves G2 et les parcours suivent
 les fichiers migrés et les reçus ERA préservent leurs empreintes.
 Le consolidateur intègre aussi le port mécanique des Dragonlings
 après la réconciliation, une seule fois. Les vagues en file actualisent

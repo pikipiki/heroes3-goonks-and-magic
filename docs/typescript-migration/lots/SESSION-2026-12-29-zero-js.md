@@ -1167,3 +1167,14 @@ Dragonlings si DeepSeek ne l’a pas déjà validé. Il conserve
 ses deux preuves Node avec le lot et indexe aussi les importateurs
 actualisés par le préparateur. Le test du plan confirme que les
 changements locaux préexistants restent hors de l’index.
+
+Le quatrième reçu du dernier tour a permis de rejouer les dix
+cas de `i18n-ui` à l’identique. Huit ports DeepSeek et 30 cas
+sont vérifiés. Le plan préalable avec le port mécanique des
+Dragonlings couvre neuf fichiers. Il ne trouve aucun importateur
+à modifier ni aucun import depuis les archives.
+Le [cinquième groupe](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52562651485)
+poursuit la réconciliation. Le brouillon des variantes d’équipement
+est différé dans `contrat-equipement-variantes`. Les 37 cas ciblés
+passent, mais le brouillon révèle des entrées volontairement
+incomplètes dans les tests sans débloquer de port mécanique.
