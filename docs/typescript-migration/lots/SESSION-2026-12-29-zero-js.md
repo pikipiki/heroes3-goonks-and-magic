@@ -1787,3 +1787,15 @@ identiques à ceux de la préparation. La réunion sur `5e4372aa5`
 conserve 99 ports et 1037 fichiers JavaScript actifs. Les 46 autres
 candidats sont différés avec leurs diagnostics. Le premier groupe
 P08 est lancé sur `52610507400` après règlement du dernier reçu P09.
+
+
+Le groupe P08 `52611434506` a porté
+`scripts/import-era-resource-generation.mts` et
+`scripts/import-tum.mts`. La branche isolée `6cd56b4dd` a rejoué les
+cinq cas, puis `7c8c6d1dd` les a rejoués dans la préparation combinée.
+Les projets stricts qualité et scripts, le lint et le format passent.
+La préparation compte 101 ports et 1035 fichiers JavaScript actifs.
+Le contenu vérifié du groupe P08 porte le SHA-256
+`09389a189069e9072b2bd23c76e378c4ccd324bb19116ff36a6fc75bb6550d07`.
+Dédupliquer ces deux ports lors de l’intégration de la réponse
+complète P08. Le jeu reste publié sur `de105178`.
