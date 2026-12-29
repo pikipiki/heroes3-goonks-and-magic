@@ -1986,3 +1986,18 @@ attend le précontrôle de `3db651b74` après répartition de la mesure de
 couverture sur huit machines avec un processus Vitest par machine.
 Les mêmes tests et seuils s’appliquent. Qualifier et publier ce lot
 avant de comptabiliser les 1043 fichiers JavaScript actifs sur main.
+
+Le premier lancement normal de 32 demandes P09 est terminé et
+réconcilié. Le groupe de 18 a démarré après réception du premier
+[reçu](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52634935060).
+Une huitième sélection de 50 fichiers et 269 cas de référence est
+préparée. Elle est disjointe des trois vagues précédentes et du
+périmètre gelé. Elle attend leur revue avant envoi.
+
+Le précontrôle du lot séparé tourne sur `95e672c9b`
+([52636893460](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52636893460)).
+Les deux contrats sur les huit shards et les sondes du compilateur
+passent leurs 24 cas localement. Les huit cas des sondes passent
+également sous collecte de couverture, avec le même délai de 20 s
+par cas. Le suivi conditionnel attend le précontrôle sur cette
+révision exacte avant de déclencher la qualification.

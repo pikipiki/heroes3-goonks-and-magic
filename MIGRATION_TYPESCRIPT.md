@@ -12,10 +12,13 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
 Le deuxième lot contient 93 ports et ramènera le total actif à
 1043 fichiers. La branche de préparation `migration/zero-js-build-ui-261229`
-pointe sur `3db651b74`. Les suites du précontrôle passent sur
-`bf48ba545`. Le nouveau précontrôle répartit la couverture sur huit
-machines, avec un processus Vitest chacune. Qualifier la révision
-exacte après ce précontrôle, puis publier sur Pages et vérifier Safari.
+pointe sur `95e672c9b`. Les suites du précontrôle passent sur
+`bf48ba545`. Le [nouveau précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52636893460)
+répartit la couverture sur huit machines avec un processus Vitest
+chacune. Les tests de contrat vérifient ces huit parties, et les
+sondes simples et Playwright se compilent séparément. Les 24 cas
+ciblés passent sous Node 22. Qualifier la révision exacte après ce
+précontrôle, puis publier sur Pages et vérifier Safari.
 La branche des vagues `migration/zero-js-tools-ready-261229` pointe sur
 `bf48ba545`. Les types des
 fixtures réduisent de 657 les diagnostics sur 27 suites mobiles. Les
@@ -229,7 +232,10 @@ a réconcilié ses neuf réponses avant le changement de machine.
 Le dernier tour P08 a livré 41 réponses relues et aucun port accepté.
 Les neuf restants sont différés après refus du contrôle automatique
 pour risque de doublon. La [cinquième vague P09](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52634935060),
-sur une sélection distincte, a démarré sur le runner normal.
+sur une sélection distincte, a réconcilié son premier lancement
+de 32 demandes sur le runner normal. Le [groupe suivant](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52636893763)
+traite les 18 autres. Une huitième vague P09 de 50 sources disjointes
+et 269 cas de référence est préparée localement.
 
 Déclencher les vagues de 50 à partir de huit réussites sur 20.
 Le troisième essai a confirmé neuf ports sur 20. Effectuer une
