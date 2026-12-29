@@ -511,3 +511,12 @@ Le contrôle des suites sur `f11eb119` a exécuté 1036 tests Node sans
 dans le nouveau test du rapporteur. Elles sont corrigées avec le
 correcteur du dépôt. Les quatre cas et les quatre mesures de
 couverture passent sous Node 22.23.5.
+
+Le lot C a passé la [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52470530566)
+sur `882725e3`. Le commit de publication rattache à Pages la couverture
+vérifiée des 1115 modules de ce même arbre applicatif. Pages et Safari
+restent à confirmer après publication.
+
+Le worker seul sur `538d11f3` a passé [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52465086787)
+et [Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52467735339). Les trois ponts natifs
+P07 forment la publication C. Fermer P07 après Pages et Safari sur C.
