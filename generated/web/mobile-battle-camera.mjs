@@ -53,13 +53,15 @@ export function createMobileBattleCamera({
     const close = nativeBattleClose(scene.clientWidth, scene.clientHeight, view)
     view = close ? 'whole' : 'close'
   }
+  function getView() {
+    return view
+  }
+  function getGeometry() {
+    return geometry
+  }
   return {
-    get view() {
-      return view
-    },
-    get geometry() {
-      return geometry
-    },
+    getView,
+    getGeometry,
     verticalActive,
     orientedView,
     syncVertical,

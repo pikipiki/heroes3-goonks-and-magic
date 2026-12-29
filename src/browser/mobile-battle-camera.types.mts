@@ -12,8 +12,8 @@ export interface MobileBattleCameraOptions {
 }
 
 export interface MobileBattleCamera {
-  readonly view: NativeBattleView
-  readonly geometry: VerticalGeometry | null
+  getView(): NativeBattleView
+  getGeometry(): VerticalGeometry | null
   verticalActive(): boolean
   orientedView(): NativeBattleView
   syncVertical(): void

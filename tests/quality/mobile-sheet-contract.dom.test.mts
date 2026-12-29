@@ -17,6 +17,7 @@ it('restores a fort creature after the touch ends and leaves a reopened sheet fo
   vi.useFakeTimers({
     toFake: ['requestAnimationFrame', 'cancelAnimationFrame'],
   })
+
   const { root, sheet, body, sheetMount } = mountMobileShell()
   const creatureId = 12
   const getMode = vi.fn(() => 'fort')
@@ -58,10 +59,12 @@ it('restores a fort creature after the touch ends and leaves a reopened sheet fo
 it('returns focus to an SVG control that opened a sheet', async () => {
   const { root, sheet, body, sheetMount } = mountMobileShell()
   const shortcut = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+
   shortcut.setAttribute('tabindex', '0')
   shortcut.setAttribute('role', 'button')
   shortcut.setAttribute('aria-label', 'Open army')
   document.body.prepend(shortcut)
+
   const user = userEvent.setup()
   const panel = connectMobileSheet({
     root,

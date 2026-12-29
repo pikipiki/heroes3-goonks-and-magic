@@ -365,14 +365,14 @@ function mount() {
   const cancelSpell = (action = null, value = 0) => {
     selectedPoint = null
     battleMove = false
-    if (mobileSheet.kind) closeSheet()
+    if (mobileSheet.currentKind()) closeSheet()
     return spellRecovery.request(state, action, value)
   }
   const touches = protectTouchClicks(root, {
     context: () =>
       state.mode +
       ':' +
-      mobileSheet.kind +
+      mobileSheet.currentKind() +
       ':' +
       state.heroId +
       ':' +
@@ -407,7 +407,7 @@ function mount() {
     getState: effectiveBattle,
     getView: () => (verticalActive() ? 'vertical' : orientedBattleView()),
     onFocus: (point, unit) => {
-      if (mobileSheet.kind) return
+      if (mobileSheet.currentKind()) return
       const target = unit ? { x: unit.x, y: unit.y } : point
       selectBattlePoint(target)
       if (!dualBattle.active) {
@@ -648,7 +648,7 @@ function mount() {
     root.dataset.hasResources = String(
       hasResources && !['battle', 'hero', 'hero-exchange'].includes(state.mode),
     )
-    updateCalendar(state, mobileSheet.kind === 'weekly-recruits')
+    updateCalendar(state, mobileSheet.currentKind() === 'weekly-recruits')
     const menuVisible = [
       'menu',
       'lobby',
@@ -688,7 +688,7 @@ function mount() {
     selectedPoint = null
     zoom = 1
     focus = null
-    if (mobileSheet.kind) closeSheet()
+    if (mobileSheet.currentKind()) closeSheet()
   }
 
   function followActor() {
@@ -707,7 +707,10 @@ function mount() {
     tavern.update(state)
     townServices.update(state)
     caveBuilder.update(state)
-    if (mobileSheet.kind === 'battle-inspection' && state.mode === 'battle')
+    if (
+      mobileSheet.currentKind() === 'battle-inspection' &&
+      state.mode === 'battle'
+    )
       showBattleInspection(true)
     creatureView.update(state)
     spellbook.update(state)
@@ -757,7 +760,7 @@ function mount() {
       townWhole = true
       townPortraitEnabled = true
       focus = null
-      if (mobileSheet.kind === 'build') closeSheet()
+      if (mobileSheet.currentKind() === 'build') closeSheet()
       notify('New building: ' + built.name)
     }
   }
@@ -798,7 +801,11 @@ function mount() {
       command(orderCodes.selectHero, 0)
     updateShell()
     // Keep the army sheet on screen until the creature presentation is ready.
-    if (change && state.mode === 'creature' && mobileSheet.kind === 'army')
+    if (
+      change &&
+      state.mode === 'creature' &&
+      mobileSheet.currentKind() === 'army'
+    )
       detailReturn = 'army'
     if (change) enterScreen()
     if (state.mode === 'battle' && (change || changedActor || changedPhase))
@@ -826,9 +833,10 @@ function mount() {
         twoClicks: mapTwoClicks(),
       })
     controls()
-    if (mobileSheet.kind === 'army') armySheet.follow(changedTurn)
-    if (mobileSheet.kind === 'build') townBuildings.update(state)
-    if (mobileSheet.kind === 'weekly-recruits') weeklyRecruits.update(state)
+    if (mobileSheet.currentKind() === 'army') armySheet.follow(changedTurn)
+    if (mobileSheet.currentKind() === 'build') townBuildings.update(state)
+    if (mobileSheet.currentKind() === 'weekly-recruits')
+      weeklyRecruits.update(state)
     if (state.mode === 'town') newBuilding.enterTown(state.armyTownId)
     settleConstruction()
 
@@ -845,7 +853,7 @@ function mount() {
     getState: () => state,
     asset,
     canOpen: (route) =>
-      state.mode === (route ? 'fort' : 'town') && !mobileSheet.kind,
+      state.mode === (route ? 'fort' : 'town') && !mobileSheet.currentKind(),
     openSheet,
     closeSheet,
     command,
@@ -919,7 +927,7 @@ function mount() {
     battleViewControl.sync({
       portrait: rootSize.width < rootSize.height,
       vertical: verticalActive(),
-      view: cameraView.view,
+      view: cameraView.getView(),
       width: scene.clientWidth,
       height: scene.clientHeight,
       language: getLanguage(),
@@ -1156,7 +1164,7 @@ function mount() {
             before: troopCount(townArmy, recruit.id),
           }),
         onRecruitCancelled: () => recruitment.forget(),
-        isSheetOpen: () => !!mobileSheet.kind,
+        isSheetOpen: () => !!mobileSheet.currentKind(),
         showWeeklyRecruits: () => {
           openSheet('weekly-recruits', 'Weekly recruits')
           recruitmentOrders.showWeekly(command, true)
@@ -1170,7 +1178,7 @@ function mount() {
         notify,
         openSheet,
         closeSheet,
-        isSheetOpen: () => !!mobileSheet.kind,
+        isSheetOpen: () => !!mobileSheet.currentKind(),
         forgetMove: () => {
           heroMove.forget()
           selectedPoint = null
@@ -1334,7 +1342,7 @@ function mount() {
     const point = projectMobileTouch(
       local,
       layout,
-      verticalActive() ? cameraView.geometry : null,
+      verticalActive() ? cameraView.getGeometry() : null,
     )
     if (!point) return
     if (held) {

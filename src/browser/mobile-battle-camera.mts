@@ -75,13 +75,17 @@ export function createMobileBattleCamera({
     view = close ? 'whole' : 'close'
   }
 
+  function getView(): NativeBattleView {
+    return view
+  }
+
+  function getGeometry(): VerticalGeometry | null {
+    return geometry
+  }
+
   return {
-    get view() {
-      return view
-    },
-    get geometry() {
-      return geometry
-    },
+    getView,
+    getGeometry,
     verticalActive,
     orientedView,
     syncVertical,

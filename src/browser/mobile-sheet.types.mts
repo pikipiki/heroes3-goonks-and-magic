@@ -17,7 +17,7 @@ export interface MobileSheetOptions {
 }
 
 export interface MobileSheet {
-  readonly kind: string
+  currentKind(): string
   open(kind: string, title: string): void
   close(): void
 }

@@ -48,7 +48,7 @@ Safari par lot. Actualiser le relais après chaque lot et enchaîner.
 Le [point de reprise du 29 décembre](docs/typescript-migration/lots/SESSION-2026-12-29-zero-js.md)
 consigne les dix modules mobiles typés et leurs 293 tests ciblés, le
 reclassement du worker et l’inventaire restant de P07. Deux sources manuelles
-du lot initial restent.
+du lot initial restent, ainsi que trois ponts JavaScript natifs recensés en P07.
 
 ## Conversion des 35 fichiers restants de P04, P05 et P07
 

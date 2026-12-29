@@ -33,14 +33,13 @@ export function connectMobileSheet(options: MobileSheetOptions): MobileSheet {
         return
       }
 
+      const opener = previousFocus
+      const focusable =
+        opener instanceof HTMLElement || opener instanceof SVGElement
       if (route && options.getMode() === 'fort') {
         options.focusHallUnit(route.unitId)
-      } else if (
-        previousFocus?.isConnected &&
-        (previousFocus instanceof HTMLElement ||
-          previousFocus instanceof SVGElement)
-      ) {
-        previousFocus.focus({ preventScroll: true })
+      } else if (focusable && opener.isConnected) {
+        opener.focus({ preventScroll: true })
       }
     }
 
@@ -72,13 +71,11 @@ export function connectMobileSheet(options: MobileSheetOptions): MobileSheet {
     currentClose.focus({ preventScroll: true })
   }
 
+  function currentKind(): string {
+    return kind
+  }
+
   bindPress(closeButton, close)
 
-  return {
-    get kind() {
-      return kind
-    },
-    open,
-    close,
-  }
+  return { currentKind, open, close }
 }

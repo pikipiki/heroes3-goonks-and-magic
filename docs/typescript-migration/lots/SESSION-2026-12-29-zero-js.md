@@ -45,8 +45,9 @@ Le filtrage des transitions rejoint `mobile-engine-events`.
 `mobile-scene-layout` rassemble le cadrage de la carte, de la ville et du
 combat. `mobile-scene-frame` orchestre les couches de rendu et leur ordre
 d’affichage, y compris les reprises après un changement de fenêtre.
-Les 81 suites ciblées totalisent 293 tests sur `35fc655e` et les dix sorties
-atteignent 100 % aux quatre mesures. Les vérifications TypeScript strictes
+Les 81 suites ciblées totalisent 293 tests et les dix sorties atteignent 100 %
+aux quatre mesures, y compris après la correction des règles d’écriture.
+Les vérifications TypeScript strictes
 navigateur et qualité, le lint indexé et la réconciliation G0 passent. Les
 60 tests du registre DeepSeek passent. Le lot complet doit encore rejouer
 les témoins historiques de `web/mobile.mjs` sur le code exact.
@@ -77,8 +78,12 @@ n’est publié à ce point de reprise.
 - Ponts de stockage côté moteur. `work/vcmi-wasm/lib/html5/opfs-worker.js`,
   `libopfs.js` et `dialogs.js` sont des sources actives. Les preuves existantes
   sont respectivement `opfs-bridge-e2e`, `libopfs-bridge-e2e` et
-  `storage-progress-e2e` dans `storage_bridges`. Leur émission doit conserver
-  les contrats OPFS et Emscripten. Le MiniLZ4 voisin est la copie vendored MIT.
+  `storage-progress-e2e` dans `storage_bridges`. CMake passe `libopfs.js` à
+  Emscripten avec `--js-library` et copie le worker et `dialogs.js` dans
+  `html5`. `build-site.mjs` copie aussi le worker directement à la racine
+  du site. L’entrée native importe `opfsList`, `opfsWrite` et `opfsFlush`.
+  Le port doit conserver les symboles et ces deux chemins de construction.
+  Le MiniLZ4 voisin est la copie vendored MIT.
 - Multijoueur côté navigateur. Les entrées `online-lobby`, `online-login`,
   `hosted-connection`, `hosted-lobby`, `hosted-requests` et
   `hosted-turn-notifications` sont typées. Vérifier leurs parcours de création,

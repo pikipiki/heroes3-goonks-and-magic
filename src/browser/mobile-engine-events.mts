@@ -83,7 +83,8 @@ export function createMobileStateGate({
       syncScene()
     }
 
-    if (lobbyHeld || (feedback.starting && next.mode === 'menu')) {
+    const waitingOnMenu = feedback.starting && next.mode === 'menu'
+    if (lobbyHeld || waitingOnMenu) {
       return true
     }
 
