@@ -19,6 +19,8 @@ import type {
 import type { MessageKey } from '../i18n/messages.js'
 import type {
   CommanderAbility,
+  CommanderAbilityRequirements,
+  CommanderMastery,
   CommanderSkill,
   CommanderTree,
   CommanderTreeOptions,
@@ -56,19 +58,19 @@ function iconOf(skillId: number): CommanderTreeIcon {
 }
 
 function findSkill(
-  { skills }: CommanderTree,
+  { skills }: Pick<CommanderTree, 'skills'>,
   skillId: number,
 ): CommanderSkill | undefined {
   return skills.find((skill) => skill.id === skillId)
 }
 
-function rankOf(tree: CommanderTree, skillId: number): number {
+function rankOf(tree: Pick<CommanderTree, 'skills'>, skillId: number): number {
   return findSkill(tree, skillId)?.rank ?? 0
 }
 
 export function commanderAbilityState(
-  ability: CommanderAbility,
-  tree: CommanderTree,
+  ability: CommanderAbilityRequirements,
+  tree: CommanderMastery,
 ): CommanderAbilityState {
   if (ability.learned) {
     return 'learned'

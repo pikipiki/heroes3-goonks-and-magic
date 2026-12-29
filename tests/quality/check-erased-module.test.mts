@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 
 import {
+  erasedModuleDifference,
   sameErasedJsxModule,
   sameErasedModule,
 } from './check-erased-module.mts'
@@ -35,6 +36,26 @@ test('detects changed runtime values and optional chain boundaries', () => {
   ).toBe(false)
 })
 
+test('accepts parentheses around a conditional with the same branches', () => {
+  const original = 'choice => choice ? loadFirst() : loadSecond()'
+  const formatted = 'choice => (choice ? loadFirst() : loadSecond())'
+  const changed = 'choice => (choice ? loadSecond() : loadFirst())'
+
+  expect(sameErasedModule(original, formatted)).toBe(true)
+  expect(sameErasedModule(original, changed)).toBe(false)
+})
+
+test('accepts a tuple contract around a literal without losing evaluation order', () => {
+  const original = 'export const rows = [[label(), record()]].map(present)'
+  const typed =
+    'export const rows = ([[label(), record()]] satisfies [string, Entry][]).map(present)'
+  const reordered =
+    'export const rows = ([[record(), label()]] satisfies [Entry, string][]).map(present)'
+
+  expect(sameErasedModule(original, typed)).toBe(true)
+  expect(sameErasedModule(original, reordered)).toBe(false)
+})
+
 test('erases JSX annotations while preserving the rendered expressions', () => {
   const original = 'export const Card = ({ label }) => <button>{label}</button>'
   const typed =
@@ -43,4 +64,27 @@ test('erases JSX annotations while preserving the rendered expressions', () => {
 
   expect(sameErasedJsxModule(original, typed)).toBe(true)
   expect(sameErasedJsxModule(original, changed)).toBe(false)
+})
+
+test('ignores JSX indentation but preserves inline whitespace and text', () => {
+  const original = 'export const Card = () => <div><i />\n  <b /></div>'
+  const formatted = 'export const Card = () => (\n<div><i />\n\t<b /></div>\n)'
+  const space = 'export const Card = () => <div><i /> <b /></div>'
+  const changedText = 'export const Card = () => <div><i />x<b /></div>'
+
+  expect(sameErasedJsxModule(original, formatted)).toBe(true)
+  expect(sameErasedJsxModule(original, space)).toBe(false)
+  expect(sameErasedJsxModule(original, changedText)).toBe(false)
+})
+
+test('describes a changed literal without changing the equivalence decision', () => {
+  const original = "export const route = 'Saves/Quest'"
+  const typed = "export const route: string = 'Saves/Quest'"
+  const changed = typed.replace('Quest', 'Other')
+  const diagnostic = erasedModuleDifference(original, changed)
+
+  expect(erasedModuleDifference(original, typed)).toBeUndefined()
+  expect(diagnostic).toContain('Saves/Quest')
+  expect(diagnostic).toContain('Saves/Other')
+  expect(sameErasedModule(original, changed)).toBe(false)
 })

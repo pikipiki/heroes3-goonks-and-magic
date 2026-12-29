@@ -211,8 +211,11 @@ function assertCurrentEngineArchives() {
 export function assertNativeSourceBindings(bindings) {
   for (const [file, hash] of Object.entries(bindings)) {
     if (assertHistoricalPackageBinding(file, hash)) continue
-    if (assertTypedTestBinding(file, hash)) continue
     const transition = sourceTransitions[file]
+    const typedHash = transition?.previous.includes(hash)
+      ? transition.current
+      : hash
+    if (assertTypedTestBinding(file, typedHash)) continue
     const archiveScript = file === archiveUpgrade.script
     const archiveBinding =
       archiveScript && hash === archiveUpgrade.historicalBinding

@@ -9,7 +9,7 @@ import {
   town,
   battle,
   spellbook,
-} from './mobile-upgrade-states.mjs'
+} from './mobile-upgrade-states.mts'
 import {
   bottom,
   openSimulatedEngine,

@@ -2,7 +2,14 @@ import { dirname, relative, resolve, sep } from 'node:path'
 
 import typescript from 'typescript'
 
-import type { Expression, Node, SourceFile, StringLiteral } from 'typescript'
+import type {
+  Expression,
+  Identifier,
+  Node,
+  SourceFile,
+  StringLiteral,
+  TypeChecker,
+} from 'typescript'
 
 interface Replacement {
   readonly start: number
@@ -11,7 +18,87 @@ interface Replacement {
   readonly predecessor: string
 }
 
-function importedPath(node: Node): Expression | undefined {
+const MOCK_CHECKERS = new WeakMap<SourceFile, TypeChecker>()
+const MOCK_OPTIONS = { allowJs: true, noLib: true, noResolve: true, types: [] }
+
+function importedMockBinding(
+  identifier: Identifier,
+  source: SourceFile,
+): boolean {
+  let checker = MOCK_CHECKERS.get(source)
+  if (checker === undefined) {
+    const host = typescript.createCompilerHost(MOCK_OPTIONS)
+    host.getSourceFile = (filename) =>
+      filename === source.fileName ? source : undefined
+    checker = typescript
+      .createProgram([source.fileName], MOCK_OPTIONS, host)
+      .getTypeChecker()
+    MOCK_CHECKERS.set(source, checker)
+  }
+
+  const binding = checker.getSymbolAtLocation(identifier)
+
+  return binding?.declarations?.some(typescript.isImportSpecifier) === true
+}
+
+export function vitestFixtureSpecifier(
+  node: Node,
+  source: SourceFile,
+): Expression | undefined {
+  if (
+    !typescript.isCallExpression(node) ||
+    !typescript.isExpressionStatement(node.parent)
+  ) {
+    return undefined
+  }
+
+  if (!typescript.isPropertyAccessExpression(node.expression)) {
+    return undefined
+  }
+
+  const { expression, name } = node.expression
+  const deferredMock = name.text === 'doMock' || name.text === 'doUnmock'
+  const hoistedMock = name.text === 'mock' || name.text === 'unmock'
+  const topLevelMock = hoistedMock && node.parent.parent === source
+  const isSupportedMock = deferredMock || topLevelMock
+
+  if (!isSupportedMock || !typescript.isIdentifier(expression)) {
+    return undefined
+  }
+
+  const imported = source.statements.some((statement) => {
+    if (
+      !typescript.isImportDeclaration(statement) ||
+      !typescript.isStringLiteral(statement.moduleSpecifier)
+    ) {
+      return false
+    }
+
+    const named = statement.importClause?.namedBindings
+    const hasNamedImports = named && typescript.isNamedImports(named)
+
+    if (statement.moduleSpecifier.text !== 'vitest' || !hasNamedImports) {
+      return false
+    }
+
+    return named.elements.some(
+      ({ name, propertyName }) =>
+        (propertyName ?? name).text === 'vi' && name.text === expression.text,
+    )
+  })
+
+  if (!imported) {
+    return undefined
+  }
+
+  if (deferredMock && !importedMockBinding(expression, source)) {
+    return undefined
+  }
+
+  return node.arguments[0]
+}
+
+function importedPath(node: Node, source: SourceFile): Expression | undefined {
   if (
     typescript.isImportDeclaration(node) ||
     typescript.isExportDeclaration(node)
@@ -26,7 +113,7 @@ function importedPath(node: Node): Expression | undefined {
     return node.arguments[0]
   }
 
-  return undefined
+  return vitestFixtureSpecifier(node, source)
 }
 
 function replacement(
@@ -68,7 +155,7 @@ export function rewriteMigrationImports(
   const occurrences: Replacement[] = []
 
   function collect(node: Node): void {
-    const path = importedPath(node)
+    const path = importedPath(node, file)
     if (path && typescript.isStringLiteral(path)) {
       const edit = replacement(path, file, moves)
       if (edit) {

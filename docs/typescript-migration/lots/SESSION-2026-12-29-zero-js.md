@@ -893,6 +893,166 @@ le même ZIP. Les huit fichiers mesurés ont les mêmes octets. Le
 rejeu local des cinq mesures en sous-processus reste à 100 %.
 Relancer le précontrôle sur le commit corrigé, puis qualifier ce SHA.
 
+La préparation du deuxième lot commence par l’aperçu Storybook en TSX.
+Les quatre cas du panneau de confirmation gardent leurs résultats sur
+Chromium et WebKit. La comparaison d’AST reconnaît les parenthèses et
+l’indentation JSX sans contenu. Les tests refusent les changements
+d’espace en ligne, de texte et d’expression. Le transport des tests
+reste en JavaScript à cause de règles de structure et d’écriture.
+Le port d’aperçu reste sur la branche de préparation du deuxième lot.
+
+La réconciliation reconnaît les fichiers TSX hors de `src/`, dont le
+décorateur Storybook. Les traductions Qt en `.ts` restent hors de ce
+périmètre. Une fixture TSX apparaît dans le test du sélecteur. Les
+contrats de découverte, de couverture et d’effacement restent verts.
+
+Le deuxième lot peut contrôler les imports relatifs de Playwright utilisés
+par les parcours historiques. Le correctif verrouillé de Playwright
+1.65.2 rattache `test.mjs` aux déclarations du paquet. Le fichier exécuté
+a les mêmes octets. L’installation hors ligne avec le verrou gelé passe.
+Le test de compilation accepte le chemin existant et rejette un matcher
+inconnu. La nouvelle passe mécanique reprend avec ces types.
+
+Le deuxième lot ajoute les types Playwright aux fixtures de guilde,
+de profil persistant et de capture stabilisée. Les trois AST exécutables
+sont identiques après effacement des types. La matrice de la guilde garde
+ses 72 cas sur Chromium et WebKit sans constat, le parcours de jeu hors
+ligne réussit sur le même paquet et les deux captures stabilisées
+gardent chacune leur empreinte. Les cinq occurrences historiques
+de sélecteurs bruts gardent leur compte sous le chemin typé. Le
+TypeScript strict de l’outillage et le lint des fixtures passent.
+
+La passe mécanique accepte maintenant `--annotate --lint` pour contrôler
+chaque candidat dans le même programme TypeScript virtuel avant de le
+déplacer. Elle vérifie ESLint et les références historiques d’écriture,
+de structure et de lisibilité par chemin. Quatre essais ont gardé leur
+AST et leurs 19 cas exécutés. Le lint a toutefois détecté un ternaire
+imbriqué et des usages implicites de `any`. Les fichiers JavaScript ont
+été préservés et les propositions sont conservées dans
+`/private/tmp/goonk-261229-tools-second-parity/held`. Le nouveau test
+vérifie qu’un candidat qui compile avec un `any` provenant d’une
+bibliothèque est refusé. Sept cas de lint, d’effacement et d’imports
+passent, avec TypeScript strict sur l’outillage concerné.
+
+Le contrôle de la passe mécanique met en forme les candidats avant
+ESLint et compare de nouveau leur AST exécutable. Le plafond de taille
+est ainsi vérifié sur le texte qui entrerait dans le dépôt. La matrice
+des composants UI dépasse ce plafond après mise en forme. Les essais
+de déclarations pngjs et jsdom sur 18 candidats n’ont dégagé aucun port
+complet supplémentaire. Le verrou des dépendances est revenu à sa
+version précédente.
+
+Le constructeur de page P08 est déplacé vers `scripts/page.mts`.
+La limite du linter conserve son occurrence historique liée à
+`renderPage`, sans ajouter de dette. L’AST exécutable est identique.
+L’archive native vérifiée donne les mêmes octets HTML pour le mode
+par défaut, le relais distant et le relais local de test. Le mode
+hébergé sans clé conserve le même refus. Les 12 cas Vitest et les
+trois cas Node gardent leurs résultats. Le module atteint 100 %
+aux quatre mesures. Le registre ERA garde ses empreintes historiques
+et vérifie aussi le nouveau fichier.
+
+Le lanceur du test natif de campagne passe en TypeScript avec le
+même AST exécutable. Le [rejeu Linux 52488401437](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52488401437)
+a exécuté les deux versions sur `eb7a425d` avec AddressSanitizer et
+UndefinedBehaviorSanitizer. Chaque lanceur garde un cas exécuté et
+réussi. Le reçu `18131460787` a l’empreinte `ed5be48b3be54ec8f7ef8928ca1e37e6a52b8bbedcadcca764f468e02b8ab51a`.
+Les deux rapports ERA gardent leurs SHA historiques. Le registre de
+parité lie le lanceur typé à l’empreinte vérifiée.
+
+Les fixtures de commandant et de taverne sont typées. Le journal de
+commandes de la matrice est déclaré dans le contexte du navigateur qui
+le fournit, comme dans la fixture. La taverne vérifie les vrais
+boutons HTML retournés par son sélecteur. Les AST exécutables sont
+identiques et les 120 cas Chromium et WebKit gardent leurs résultats
+sans constat. TypeScript strict et le lint des fixtures passent.
+
+Le marché et la vérification du dock passent en TypeScript. Leurs
+AST exécutables sont identiques. La matrice du marché garde ses 96
+cas et le dock garde ses trois cycles sur chacun des deux navigateurs.
+Les huit accès de la fixture HTML du dock restent recensés sous le
+nom typé. La déclaration des captures décrit l’API Playwright utilisée
+par ce parcours. Le typage et le lint sont verts.
+
+La comparaison d’AST accepte les parenthèses requises par `satisfies`
+autour d’un littéral de tableau. Elle refuse toujours un changement
+d’ordre des expressions dans le tableau et les changements liés aux
+chaînes optionnelles. Les huit cas ciblés de comparaison, de lint
+et de réécriture des imports passent.
+
+Les deux fixtures d’équipement et de compagnon gardent leurs AST
+et les 192 cas de la matrice sur Chromium et WebKit. Le test de
+transition de la matrice ajoute le type du signal de fin et garde
+ses six cas Vitest. Les références du lint ont été déplacées avec
+les fichiers. Les 1063 fichiers gelés restent identiques.
+
+Le précontrôle de `4d2e9013` a validé le premier lot. Sa
+[qualification 52492400395](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52492400395)
+est en cours. Le contrôle AST du deuxième lot reconnaît les parenthèses
+de formatage autour d’une expression conditionnelle. La preuve rejette
+toujours une inversion de branches et une modification de chaîne
+optionnelle. Le candidat mécanique du démarrage des cartes hébergées
+passe le type strict, le lint et l’équivalence d’AST. Son rejeu reste
+à faire avec le serveur Linux qualifié. Le serveur macOS disponible
+s’arrête avant le catalogue faute de ressources CONFIG/FILESYSTEM.
+
+Le test DOM du calendrier passe en TypeScript avec le paramètre de
+type du bouton natif de Testing Library. La requête et ses assertions
+restent identiques après effacement des types. Les deux cas réussissent
+dans les deux versions. Le type strict et le lint du candidat passent.
+Le [rejeu Linux 52493041614](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52493041614)
+sur `87865476` valide les deux entrées du parcours des cartes. Les deux
+exécutions démarrent 286 cartes et retrouvent les deux échecs connus.
+L’artefact `18131569705` est vérifié avec l’empreinte
+`ff583c06960edf0d80c2667da554b7f7d8159d2c2a190125c4133aa252ed0ffb`.
+Le deuxième lot compte 15 ports préparés depuis le premier et laisse
+1121 fichiers actifs. La qualification du premier lot se poursuit.
+Le relevé préparatoire C04 sépare 749 commentaires gelés et 56
+commentaires du périmètre actif sur la branche C03 actuelle.
+
+La préparation C04 a relevé deux constantes ambiantes implicites que
+l’analyseur des commentaires ne reconnaît pas dans le contrat de
+capture stable. Le mot-clé `declare` précise leur statut en TypeScript.
+Le contrôle et l’inventaire des commentaires passent. Les suites
+ciblées de capture stable et d’équivalence AST gardent leurs résultats.
+
+La passe sur 54 tests DOM mobiles utilise le contrat de retour du
+montage et les propriétés de sauvegarde du moteur simulé. Trois
+candidats passent le type strict et le lint. Les trois AST restent
+identiques et les mêmes trois cas réussissent avant et après le port.
+Le deuxième lot atteint 18 conversions et 1118 fichiers actifs
+restants. Les autres candidats de cette passe restent à traiter.
+
+Le port du test de retraite mobile garde l’annulation du sort,
+l’indisponibilité du bouton et la commande de retraite. Le même cas
+Vitest passe dans les deux versions, et le type strict, le lint et
+l’effacement AST passent. Le deuxième lot atteint 19 conversions et
+1117 fichiers actifs restants.
+
+Le filtre d’annotations mécaniques utilise le type de retour d’une
+fonction visible à la déclaration, y compris un champ déstructuré
+d’un retour asynchrone. Les affectations mixtes ou sans contrat restent
+en revue. Le module atteint 100 % aux quatre mesures avec 13 cas
+Vitest, et rejoint la liste de couverture bloquante. Les diagnostics
+de 30 tests du montage diminuent sur la passe mesurée. La sélection
+des prochains ports garde les mêmes preuves par fichier.
+
+La nouvelle passe mécanique a sélectionné le contrôle Node du
+répertoire de l’archive moteur. Le blob d’archive correspond à celui
+du commit de préparation. Le même cas passe sous Node 22.23.5 dans
+les deux versions, et les rapports TAP hors durées et l’AST sont
+identiques. La référence du lint reprend son décompte existant et
+celle du JavaScript baisse d’un fichier. Le deuxième lot atteint
+20 conversions et laisse 1116 fichiers actifs.
+
+Le contrôle de parité reconnaît les rapports TAP de Node et
+préserve le contrôle Vitest. Neuf tests ciblés passent et le
+comparateur TAP atteint 100 % aux quatre mesures. Le contrôle
+d’archive déjà porté repasse avec ses vrais rapports TAP. La
+passe mécanique de 1117 entrées a dégagé ce port. Les trois fixtures
+avec un parcours de référence en échec et le script de média
+avec une lecture JSON non typée restent en attente.
+
 La [qualification 52486744396](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52486744396)
 a comparé les 4680 écrans une seule fois chacun. Le dernier contrôle
 a ensuite échoué car son checkout partiel omettait les scripts du
@@ -901,6 +1061,62 @@ ces scripts et le test vérifie les deux listes. Aucun commit du
 premier lot P08/P09 n’a été publié. Reprendre le précontrôle et la
 qualification du candidat corrigé.
 
+Le deuxième lot inclut maintenant le correctif de checkout du
+sélecteur d’archive `4d2e9013`. La fusion conserve les deux historiques
+du relais. Le test du workflow, le contrôle d’équivalence et le
+comparateur de rapports TAP passent sur le résultat de la fusion.
+La publication du premier lot reste liée à sa qualification exacte.
+
+Priorité aux helpers puis au nouveau pilote DeepSeek Flash. Le
+préparateur ouvre les copies virtuelles `.mts` avec le projet strict,
+fournit les diagnostics positionnés et les signatures exportées et
+ordonne les helpers actifs avant leurs consommateurs. Le reviewer
+rend les diagnostics ESLint avec leur position, valide l’AST et
+refuse les augmentations globales inventées. Les types des signaux
+s’appuient sur les seuls contrats DOM effectivement lus.
+
+Le [premier envoi de sept helpers](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52496837538)
+a terminé sa réconciliation. Quatre réponses ont atteint la limite
+de 8192 jetons avant leur JSON final. La branche privée `aef9f72`
+vérifie désormais le registre et autorise 32768 jetons de sortie
+pour les envois P09 en effort faible. Les 38 tests du registre
+passent. Le
+[premier tour de correction des sept helpers](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52497293097)
+est déjà lancé. Préserver ses reçus et ses tentatives. La file
+d’attente d’architecture reste après la clôture publiée de P10.
+
+Après deux corrections, les sept premiers helpers n’ont donné
+aucun port admissible en l’état. Le contrôle utilise désormais le
+périmètre ESLint du dépôt et compile aussi les appelants TypeScript
+des helpers proposés. Cette vérification relève cinq incompatibilités
+de signature dans l’offre de capture stable. Les mocks Vitest
+de premier niveau suivent désormais le même changement d’extension
+que les imports, après preuve d’équivalence. Les onze tests ciblés
+passent. La déclaration des signaux reste hors du registre des
+sources exécutables et le recalcul du périmètre passe.
+
+La [vague suivante de huit helpers](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52498402883)
+est lancée avec 32768 jetons de sortie et effort faible. La
+publication [Pages du premier lot](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
+sur `de105178` est toujours en vérification. La priorité ESLint
+après P10 protège explicitement les archives et les anciens
+identifiants courts.
+
+Les helpers de temporisation disposent de déclarations pour leurs
+consommateurs. Les 47 résultats Vitest des temporisations restent
+identiques. Le contrat de reprise demande le nom de sauvegarde,
+seul champ lu, et conserve les horodatages du lecteur de sauvegardes.
+Les 30 cas de reprise, l’AST des trois sources et les modules
+navigateur émis sont identiques. La deuxième vague DeepSeek
+réconciliée envoie toutes les offres encore refusées à la correction.
+
+Les contrats des commandes utilisateur fournissent les signatures
+des helpers existants sans modifier leur exécution. Le préparateur
+envoie les déclarations de projet liées aux imports. Le répartiteur
+privé `b6e7b20` rafraîchit ces contrats avant chaque correction à
+venir et garde les deux corrections par fichier. Les 38 tests
+privés passent. Le pilote attend la revue des helpers et le
+registre réconcilié.
 Le lot P08/P09-01 a passé la [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52492400395)
 sur `4d2e9013`. Le commit de publication rattache à Pages la couverture
 vérifiée des 1116 modules de ce même arbre applicatif. Pages et Safari
@@ -931,3 +1147,877 @@ Le lot C laisse **0 des 35 fichiers initiaux**, et aucun des trois ponts
 élargis en JavaScript manuel. Le registre ne trouve aucune source
 manuelle du jeu dans `src/`, `web/` ou le dossier des ponts natifs.
 Les 1063 fichiers gelés ont les mêmes octets qu’au point de départ.
+
+Le deuxième lot intègre `de105178`, publié par
+[Pages 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698).
+Le [contrôle Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728)
+réutilise le reçu réel `18127775339` avec la même empreinte publique
+et le même pilote. Le rapprochement conserve les 20 ports préparés,
+le pipeline DeepSeek, la file d’attente après P10 et l’état C04.
+Le périmètre de la branche garde 1116 fichiers actifs en JavaScript.
+
+Le compilateur virtuel inclut `material-matrix-globals.d.mts`, comme le
+projet qualité. Les deux helpers de campagne ont respectivement 33 et
+32 diagnostics stricts et aucun identifiant `calls` inconnu. Les 16 tests
+ciblés des appelants, de l’inférence et des imports passent, ainsi que
+`tsc --noEmit -p tsconfig.quality.json`. Les fichiers exécutables des
+helpers restent inchangés. Reprendre la revue du premier tour de
+correction des huit helpers avant le dernier tour permis et le pilote.
+
+La fixture d’équipement décrit les instantanés réellement utilisés avec
+les listes d’artefacts parfois absentes et l’identifiant facultatif de
+l’artefact porté. Les deux fichiers du pilote passent de 11 et 16 à 7 et
+9 diagnostics. Les 78 tests ciblés et le contrôle TypeScript du projet
+qualité passent. Les preuves du pilote seront régénérées depuis ces
+contrats avant l’envoi, après rapprochement de la vague en cours.
+
+La préparation des tests Node lit les rapports TAP de l’original et du
+candidat dans un même dossier, sous leurs chemins de dépôt. Elle exige
+la parité avant le contrôle de l’AST et garde la lecture Vitest JSON.
+Neuf tests de parité et le projet qualité strict passent. Le parcours
+CLI Node 22 lit de vrais rapports, refuse un rapport absent ou un cas
+changé et soumet les rapports identiques au contrôle d’AST. Les 100 cas
+de référence des consommateurs Vitest des helpers passent. La revue
+reste en attente de la réconciliation de la correction déjà envoyée.
+
+L’inférence des tables Vitest `each` conserve leurs valeurs et leurs
+colonnes sans modifier le programme effacé. Les 16 tests couvrent les
+quatre mesures à 100 % et le projet qualité strict passe. La passe
+mécanique retire cinq diagnostics sur les sept de confirmation de
+combat et conserve deux diagnostics DOM réels. Préparer les envois
+uniquement après la revue de la vague en cours et son rapprochement.
+
+La passe mécanique a évalué 979 fichiers et identifié trois offres
+strictes conformes au lint. Les fixtures `cave-builder-qualification-states`
+et `qualify-town-recruitment-states` passent en TypeScript avec leurs
+appels, et leurs exports et résultats sous Node 22 sont identiques.
+Le troisième port potentiel, `mobile-upgrade-states`, garde ses deux
+accès de script de page et attend un nouveau rejeu du parcours mobile.
+Le deuxième lot comporte 22 ports préparés et 1114 sources actives
+encore en JavaScript. Rejouer les témoins `cave-states` et
+`town-recruitment` sur ce candidat avant son intégration au lot publié.
+
+Le préparateur fournit les suggestions de types des cas Vitest à leurs
+lignes d’origine. Le reviewer donne les lignes, colonnes et messages
+des contrôles complémentaires, avec les mêmes seuils. Les 136 tests
+ciblés de règles, d’équivalence et d’inférence passent ainsi que le
+projet qualité strict. Les [deux témoins](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52504432383)
+rejouent les fixtures de `9c92d6cdd`. La correction DeepSeek existante
+est toujours active. Reprendre ses reçus avant tout nouvel envoi.
+
+La réécriture préserve les mocks différés `doMock` et `doUnmock` dont le
+récepteur correspond à l’import Vitest. Elle préserve aussi les imports
+imbriqués des factories et refuse les récepteurs masqués. Les 11 tests
+ciblés et le projet qualité strict passent. La passe de 124 outils a
+isolé `publish-campaign-media.mjs`. Son manifeste JSON doit encore être
+typé sans assertion et le test Node de référence demande la preuve
+locale `original-metadata.json`, absente de ce checkout.
+
+Le pilote a 18 suites Vitest et deux suites Node à référence verte.
+Les 104 cas, 143 diagnostics, 92 contrats et sept suggestions sont
+préparés. La liste précédente est conservée à côté du nouveau plan.
+Le [rejeu sur main 52505345376](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52505345376)
+reproduit les deux échecs du témoin candidat `52504432383`. Le témoin
+recrutement attend un nom accessible séparé par une virgule. Le témoin
+bâtisseur cherche `Bâtisseur` dans la version anglaise. Préserver les
+assertions et retirer ces deux conversions du candidat de publication
+jusqu’à un rejeu vérifiable. Les fichiers gelés restent intacts.
+
+Reprendre le deuxième lot sur `migration/zero-js-tools-ready-261229`.
+La branche précédente reste disponible à `1ab3d6e41` avec les deux
+conversions bloquées à `9c92d6cdd`. La nouvelle branche reprend la base
+`4b711715` et les correctifs de diagnostic et de mocks, avec les
+fixtures et témoins d’origine intacts. Elle garde 20 ports préparés
+et 1116 fichiers actifs. Les 13 cas ciblés, le strict et l’inventaire
+passent sur l’état de reprise. Le registre actif conditionne toujours
+le dernier tour des helpers puis le pilote révisé de 20 fichiers.
+
+Le [premier tour de correction](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52498988683)
+est terminé. Trois réponses sont authentifiées, aucune offre admise.
+La quatrième écriture de règlement est restée non confirmée et les
+quatre suivantes ont été différées. Les réservations ont été
+réconciliées selon la politique en vigueur, avec l’historique conservé.
+Le [dernier tour de huit helpers](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52509029371)
+est actif sur son candidat déjà scellé.
+Le registre `d592937` espace les écritures et vérifie la présence de
+l’événement exact par lecture après une confirmation perdue. Il garde
+la compatibilité de l’historique et ses 41 tests passent. Le lanceur du
+pilote référence ce commit. `replay-pilot-when-ready.sh` déclenche le
+rejeu Node 22 et Vitest lorsque les 20 offres ont un résultat durable.
+
+Le [dernier tour helpers](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52509029371)
+est réconcilié. `screen-identity-cases` est la seule offre admissible
+au lint et au strict. Les sept autres sont différées après deux
+tours de correction. Les onze cas de contrat sont identiques en
+Node 22 et l’AST effacé est identique. Les types sont dans le fichier
+adjacent. Le consommateur et les trois chemins de preuve suivent le
+nom TypeScript. Rejouer `weekly-roster` sur la branche de preuve
+avant de reprendre sur la branche du deuxième lot et de lancer le
+pilote.
+
+Le témoin `weekly-roster` a passé 32 comparaisons et 224 vérifications
+sur `68e745a76`, face à `de105178`. Aucun pixel n’a changé et toutes
+les empreintes des captures concordent. Les artefacts sont authentifiés
+sur leurs empreintes et le lien au SHA exact est conservé. Le
+[récapitulatif G2](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52519300812)
+reste rouge sur les preuves globales non renouvelées par ce témoin.
+La branche de reprise inclut le helper et laisse 1115 fichiers actifs.
+Elle attend la qualification complète au niveau du lot publiable.
+
+La première vague du pilote a fourni huit réponses comptabilisées.
+La revue initiale a écarté les huit offres. Le premier écart AST et
+les positions des constructions interdites sont désormais restitués
+pour les corrections. Les 13 tests ciblés et le projet qualité strict
+passent. La vague suivante du pilote est partie après rapprochement.
+
+Les fixtures décrivent la propriété facultative `disabled` comme une
+valeur à vérifier dans les assertions. Les 98 tests concernés passent.
+Le contrat de `downloadFetch` conserve exactement son AST et rend
+explicite le fait que l’appelant attend la promesse de temporisation.
+Les 24 cas Vitest et le cas Node de téléchargement passent. Les deux
+projets TypeScript stricts passent. La passe gratuite trouve maintenant
+un port possible dans la suite de chargement, déjà incluse au pilote.
+Attendre son rejeu exact avant toute intégration.
+
+Le pilote initial se ferme à 5 réussites vérifiées sur 20. Les 15
+autres fichiers sont différés après deux corrections. Les cinq
+ports validés rejoignent le port mécanique de chargement, séparé
+du score DeepSeek. Les six suites conservent leurs 49 cas réussis
+sur Vitest et Node 22. Le deuxième lot a 27 ports préparés et laisse
+1109 fichiers actifs. Les baselines ont suivi les chemins de test.
+
+La demande du nouvel essai fixe les opérateurs et chaînes d’origine,
+et rappelle les arguments de type effaçables pour les appels génériques.
+La [première vague du nouvel essai](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52524676177)
+est active sur 20 fichiers distincts et 45 cas de référence. Le
+harnais privé `8f10c75` garde ses 41 tests verts. Le lanceur du rejeu
+attend les 20 résultats. La qualification complète du lot et la
+vague de 50 restent à venir.
+
+La suite `hero-equipment-artefact-permissions.dom.test` est reprise
+après les deux corrections, en restaurant les fonctions fléchées
+d’origine et en conservant les annotations admissibles. L’AST
+effacé, le projet qualité strict, le lint et ses quatre cas Vitest
+passent. C’est le 28e port du lot. Le pilote initial reste à
+5 réussites sur 20. Le nouvel essai poursuit sa deuxième vague.
+Le témoin de confirmation du combat reste différé pour un accès
+indexé et une propriété de contrôle que le type ne garantit pas.
+
+Le harnais mécanique complète les types importables sans ambiguïté
+depuis les imports existants. Quatre nouveaux cas contrôlent
+l’inférence, l’effacement et le refus d’une résolution ambiguë,
+d’une valeur d’exécution ou d’un emplacement avec commentaire.
+Les 33 tests ciblés, le projet qualité strict et le lint passent.
+Le relevé `infer-type-imports-mecanique.ndjson` contient 36
+diagnostics réévalués, sans port supplémentaire admissible.
+
+La sélection conditionnelle `vague50-restreinte-attend-seuil.json`
+exclut les 20 fichiers du nouvel essai et conserve 30 références
+existantes. Vingt autres références vertes la complètent, avec
+393 cas au total. Les preuves sont dans
+`/private/tmp/goonk-261229-deepseek-flash-v3`. La branche de travail
+conserve ses 28 ports et la prochaine vague attend 15 réussites.
+
+La préparation Flash retire les chemins locaux des diagnostics et
+des signatures, tout en conservant la position TypeScript et
+l’identité des dépendances. Les déclarations du dépôt sont jointes
+si elles correspondent à la version suivie au commit. Les huit
+tests ciblés, le strict et le lint passent. Le dossier
+`vague50-restreinte/candidats-sans-chemins-locaux.json` contient
+les 50 sources sélectionnées à l’identique et leurs diagnostics.
+Sa préparation est locale et l’envoi attend le score du nouvel
+essai. Le lot reste à 28 ports vérifiés et 1108 fichiers actifs.
+
+Le nouvel essai a reçu ses 20 réponses initiales. Huit passent
+les contrôles statiques. Sept d’entre elles, issues des deux
+premiers groupes, sont rejouées à l’identique. Le
+[premier groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52526662430)
+est parti. Les diagnostics ont identifié des contrats de lecture
+et d’écriture de préférences trop larges, une cible d’événement
+et un résumé de bâtiment. Les annotations partagées décrivent les
+accès effectifs et les valeurs externes restent typées `unknown`.
+Les cinq AST sont identiques, les projets navigateur et qualité
+passent et les 19 cas ciblés sont verts. Les prochaines
+corrections peuvent relire ces signatures.
+
+Le rejeu des huit candidats initiaux du nouvel essai en confirme
+sept et 20 cas réussis. L’offre de `era-source-clone-lifetime`
+avait passé le lint sur le texte brut puis dépasse la limite
+de taille sur le format canonique. La revue formate désormais
+chaque offre avant la vérification finale de l’AST, du strict
+et du lint. Le rejeu des 20 offres initiales reproduit exactement
+ce refus supplémentaire. Le dossier local
+`pilote-reessai-revue-initiale` contient les preuves. Une fois
+le client principal terminé et réconcilié, utiliser
+`resume-formatted-pilot.py` pour soumettre cette seule offre à
+ses corrections 1 et 2, puis incorporer son résultat au score.
+
+Le premier tour de corrections du nouvel essai produit deux
+ports supplémentaires. Ils passent le rejeu sous Node 22. Le
+dernier tour reste actif. La préparation inclut désormais les
+déclarations suivies auxquelles les signatures renvoient, dont
+les contrats de préférences. La validation ciblée, le projet
+qualité strict et le lint passent. Le dossier local
+`vague50-restreinte/candidats-contrats-suivis.json` conserve ses
+50 entrées et leurs sources et enrichit les références de 153
+à 277. Le seuil du pilote reste nécessaire avant tout envoi.
+
+Le client principal a terminé ses deux corrections, avec 14 offres
+brutes admissibles dans ses résultats. Treize passent le format
+canonique, le strict, le lint et le rejeu sous Node 22, avec 33 cas.
+Le rattrapage de l’offre trop longue suit le
+[premier contrôle](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52529209988).
+Le score Flash est au plus 14 sur 20. La vague de 50 reste en
+attente.
+
+La suite `required-and-closest.dom.test` est reprise après ses
+deux corrections. L’annotation du gestionnaire représente le
+nombre que renvoie `push` et garde le corps d’origine. Elle
+conserve ses deux cas Vitest. Le deuxième lot intègre ces
+14 ports et compte 42 conversions vérifiées avec 1094 fichiers
+JavaScript actifs. La publication reste `de105178` avec 1136.
+
+Une troisième sélection de 20 suites distinctes est prête sur
+136 cas de référence verts. Le dossier
+`troisieme-essai-dossiers-conditionnels.json` contient des types
+suivis enrichis et les diagnostics portables. Le contrôle
+mécanique précède l’envoi. Lancer l’essai dès la réconciliation
+du rattrapage et maintenir le seuil de 15 pour les vagues de 50.
+
+Le premier groupe du troisième essai a fourni huit réponses
+authentifiées. Deux tests de règles de balisage nécessitent le
+contrat réel `Rule.RuleModule` du paquet ESLint. Les déclarations
+adjacentes documentent les exports existants. Les 56 cas courants,
+le strict et le lint sont verts. Une revue virtuelle confirme
+l’annotation `Linter.Config` à AST identique pour les deux tests,
+qui restent confiés à Flash. Le brouillon de la vague de 50 est
+distinct du troisième essai et conserve 219 cas de référence.
+Son lanceur attend 15 réussites sur 20.
+
+La déclaration de `restrictIdentifier` précise que `meta` est
+toujours présent, conformément à son retour. Les 74 cas ciblés
+et le projet qualité strict passent. La relecture de l’offre de
+caractérisation réussit désormais. Les fichiers de règles et les
+exigences de lint gardent leur logique actuelle.
+
+Le harnais privé `a9af759` ajoute un format par extraits ancrés
+pour un prochain essai si nécessaire. Il refuse les extraits
+absents, ambigus ou chevauchants et confie la source reconstruite
+au même contrôle canonique. Les 43 tests privés et les deux
+reconstructions exactes des offres de balisage passent. Les
+envois du troisième essai poursuivent leur format scellé.
+
+Le [troisième essai est réconcilié](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52534481820).
+Il confirme neuf ports sur 20 après deux corrections. Les
+87 cas Vitest et les sept cas Node gardent leurs résultats.
+Les onze autres offres sont différées. Les neuf ports font
+passer le deuxième lot à 51 conversions et 1085 fichiers
+JavaScript actifs. Les 1063 fichiers gelés restent intacts.
+Aucune qualification complète du lot n’a encore été déclenchée.
+
+Le [premier essai par extraits](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52535172265)
+est actif sur 20 autres fichiers et 75 cas de référence, après
+la passe mécanique. Il utilise le harnais privé `a9af759`.
+Les preuves sont dans
+`/private/tmp/goonk-261229-deepseek-flash-v3/essai-par-extraits-prepare`.
+La vague de 50 préparée pour le troisième essai est restée en
+attente. Reconstituer une sélection distincte si le seuil de
+15 est franchi. La publication reste `de105178`.
+
+Le premier groupe de l’essai par extraits a rendu huit offres
+authentifiées, dont cinq par extraits. Deux ont passé la revue
+initiale. Le contrat du réconciliateur distingue le rapport
+facultatif, le lecteur de modules et les résultats de couverture.
+La déclaration suffit à retirer l’erreur de paramètres manquants
+pour le test navigateur candidat. Les 33 cas existants, le strict
+et le lint passent. Le réconciliateur conserve son exécution et
+les contrôles de sélection.
+
+La sélection locale `vague50-apres-extraits` rassemble 50
+fichiers qui ne figurent pas dans les essais précédents et 161 cas
+de référence verts. La passe gratuite est terminée. Le lanceur
+`run-vague50-apres-extraits-when-qualified.sh` attend 15 réussites
+vérifiées de l’essai par extraits avant tout envoi.
+
+Les déclarations suivent les entrées et les résultats des
+fonctions de preuve des paquets et des références natives.
+Les huit cas ciblés, le strict et le lint passent. L’essai par
+extraits a cinq ports rejoués et 32 cas à l’identique après
+son premier groupe de corrections. La branche de reprise
+reste à 51 ports et 1085 fichiers actifs.
+
+La préparation facultative `--mechanical-hints` joint des
+annotations partielles qui réduisent les diagnostics sans changer
+l’AST. Les diagnostics restants correspondent à cette copie
+virtuelle. Les sept tests ciblés, le strict et le lint passent.
+Le harnais privé `993d234` relaie les indications aux corrections
+avec 44 tests verts. Le format des vagues déjà scellées reste stable.
+
+La copie clairsemée manquait des preuves déjà présentes au
+commit. Les fichiers nécessaires ont été matérialisés avec leurs
+octets Git, sans modifier l’inventaire suivi. Les deux suites
+de médias et de scénarios d’origine passent leurs dix cas.
+Les résultats des onze suites récupérées sont dans
+`/private/tmp/goonk-261229-deepseek-flash-v3/rejeu-fixtures-materialisees`.
+Le groupe de correction `52537579522` de l’essai par extraits
+attend encore son dernier reçu au dernier contrôle. Le registre
+doit être réconcilié avant le groupe suivant.
+
+Les deux corrections Flash du test d’aptitude du commandant
+avaient buté sur des champs requis par l’arbre complet. Le calcul
+d’aptitude décrit les prérequis, les rangs et le seuil qu’il lit.
+Le strict, le lint et l’AST effacé du port sont vérifiés. Le cas Node
+conserve ses assertions et son résultat exact. Les deux rapports TAP
+figurent dans `reliquat-commander/rapports-node` sous le dossier de
+preuves Flash. Le lot compte 52 ports préparés et 1084 fichiers
+actifs. Intégrer ensuite les ports vérifiés de l’essai par extraits
+lorsque son rejeu complet se termine.
+
+Les contrats des comparateurs de pixels distinguent le tampon PNG
+et la grille décodée. Le paquet de qualité épingle `@types/pngjs`
+6.0.5. Le verrou s’installe en mode figé. Les 18 cas des cinq
+suites de comparaison, de tolérance, de rapport et de doublons
+passent. Le strict du projet de qualité passe. La passe gratuite
+a examiné les cinq tests avec ces contrats, avec des diagnostics
+résiduels dans chacun. Préparer leurs offres avec ces types lors
+de leur sélection. Le deuxième lot reste à 52 ports.
+
+La fixture mobile expose ses contrôles, son environnement et les
+méthodes nécessaires aux états et au démontage. Le rapport matriciel
+expose les sélections transmises aux captures et son code de retour.
+Les 32 suites qui utilisent la fixture mobile passent leurs 112 cas.
+Les cinq suites visuelles passent leurs 18 cas et le projet qualité
+passe le strict. Ces déclarations préparent les prochains appels Flash.
+
+Les deux règles existantes de visibilité déclarent leur module
+ESLint. Trois suites de caractérisation ont rejoué 85 cas verts,
+avec le strict du projet qualité. Réutiliser ces contrats dans
+l’essai de tests suivant. Les diagnostics résiduels portent sur
+la configuration du linter et l’import de son espace de types.
+
+## Ouverture des vagues à huit réussites sur vingt
+
+Le troisième essai a confirmé 9 ports et 94 cas après rejeu. Ce
+résultat ouvre les vagues de 50. Le quatrième essai conserve tous
+ses reçus et ses offres. Son groupe GitHub 52537579522 se termine
+avant le premier envoi suivant. Le dossier local `vague50-seuil8`
+regroupe les 50 fichiers distincts, leur passe mécanique et les
+diagnostics stricts pour les offres par extraits. Le script
+`run-vague50-seuil8.sh` authentifie la preuve de zéro réservation
+ouverte avant de l’envoyer. Il laisse les cinq ports provisoires du
+quatrième essai à rejouer sur leur source d’origine.
+
+Après deux corrections par fichier au maximum, retenir tout port
+qui passe strict, AST effacé, lint et rejeu exact. Reporter les
+autres jusqu’au typage des contrats partagés. Préparer en parallèle
+la sélection suivante. L’outillage de la passe mécanique résout
+aussi les espaces de noms des types qualifiés depuis les modules
+déjà importés. Les cinq témoins du mécanisme et le strict passent.
+
+Les lectures et visites du paquet de données sont typées. Le
+contrat du compilateur d’artefacts expose les options et distingue
+le succès avec patch du résultat sans patch. Les 24 cas Node des
+artefacts, les 11 cas de qualité du paquet et le strict passent.
+Le fichier ERA gelé est resté à l’octet près. La passe mécanique
+admet le témoin Wayfarer avec ce contrat. Retirer ce témoin de la
+sélection payante, conserver sa preuve et compléter le groupe
+avec un témoin distinct avant le départ.
+
+Le lot intègre les cinq premiers ports vérifiés de l’essai par
+extraits et le témoin Wayfarer de la passe mécanique. Le rejeu
+sur la branche courante confirme 24 cas Vitest et neuf cas Node
+identiques. Les preuves sont dans `rejeu-quatrieme-essai-premiers-ports`.
+Le lot compte 58 ports préparés et 1078 fichiers JavaScript actifs.
+La première vague payante compte désormais 190 cas de référence
+après remplacement de Wayfarer. La deuxième sélection distincte
+compte 354 cas et attend le rapprochement et le rejeu de la première.
+
+Le contrat d’expérience ERA décrit les lignes, les options et
+le résultat du compilateur en préservant la mutabilité des lignes
+analysées et les variantes du résultat. Trois preuves déjà suivies
+ont été matérialisées depuis les objets Git dans la copie locale.
+Les 20 suites de référence comptent 77 réussites et six sauts
+existants sur 83 cas, sans échec.
+
+Les contrats de politique ERA décrivent les services validés et
+les rapports de compilation. La fixture de thème expose les
+éléments et les valeurs transmis aux tests React. Le strict
+des projets qualité et scripts passe. Les suites ciblées
+comptent 41 réussites Node avec cinq sauts existants, et 31
+réussites Vitest. Mettre à jour les diagnostics des vagues
+prêtes avant leurs envois.
+
+Les modules existants des dépendances visuelles exposent les
+formats des captures, de la carte et de l’impact. Les six suites
+ciblées passent leurs 40 cas et le projet qualité passe le strict.
+La troisième sélection de 50 est disjointe des deux premières.
+Elle conserve 267 cas de référence et sa passe mécanique est
+terminée. Le dossier local `vague50-lot-troisieme` contient
+la sélection, les preuves et les diagnostics.
+
+Les sélections ont été recoupées avec les lots scellés des essais
+précédents. Treize dossiers déjà soumis ont été remplacés avant
+tout nouvel envoi. Les trois vagues disjointes ont 166, 194 et
+266 cas de référence. La passe gratuite est terminée sur chacune.
+Les lanceurs ne repartent qu’après le rapprochement authentifié
+de la vague précédente. Les offres anciennes encore comparables
+ont été relues avec les contrats récents et conservent leurs
+blocages, sans nouvel appel.
+
+Le pont de test navigateur expose ses options, les opérations du
+simulateur et les résultats des mesures. Seize parcours actifs
+utilisent ce contrat. Le témoin `slider-empty-range-e2e.mjs`
+passe sous Chromium, y compris les bornes, le clavier et le
+changement de stock. Le strict du projet qualité passe.
+La qualification complète du lot reste à déclencher après
+intégration de ses ports.
+
+## Préparation des outils P08
+
+Le planificateur déplace les références de types dans les
+déclarations `.d.mts` sans les donner à l’effaceur de code
+exécutable. Le rejeu de la liste des outils trouve 231 fichiers
+actifs à actualiser, dont une déclaration, et quatre chemins
+importés par les archives. Les trois tests du déplacement
+d’imports et le projet qualité strict passent. Le lot compte
+toujours 58 ports et 1078 fichiers JavaScript actifs.
+
+Les diagnostics et les témoins directs sont dans
+`/private/tmp/goonk-261229-deepseek-flash-v3/preparation-p08-outils`.
+Sur la base existante, 803 cas Vitest passent et quatre échouent.
+Les échecs concernent les preuves G2, le workflow de qualification
+et le chemin canonique du répertoire temporaire sur macOS. Seize
+des 19 suites Node passent. Consulter ces preuves pour retenir les
+outils dont les témoins sont verts et garder les cas rouges à part.
+
+Les trois tests qui vérifient les références G2 et les entrées
+des parcours passent après actualisation des références et
+utilisation de la résolution du lanceur. Le répertoire temporaire
+canonique résout le quatrième échec sur macOS. Le catalogue des
+parcours suit neuf renommages déjà vérifiés. Le consolidateur
+actualise ce catalogue lors des prochains ports et rejoue son
+contrôle si une référence change. Les cinq suites ciblées passent
+avec 39 cas et le projet qualité passe le strict. Les comparaisons et assertions de
+présence restent obligatoires pour les entrées TypeScript et
+JavaScript. La sélection P08 a 50 outils, 54 suites de référence
+vertes et les sources exactes vérifiées contre Git. Les offres
+sont préparées localement. Le lanceur P08 doit rejouer les témoins
+de chaque outil avant intégration.
+
+## Contrats partagés des parcours natifs
+
+`native-journey.d.mts` et `native-published-state.d.mts` décrivent
+le montage Playwright, les gestes et les publications du moteur.
+Le projet qualité passe le TypeScript strict. Le témoin local
+vérifie l’état initial vide, l’attente du lobby, la réception des
+publications et l’arrêt de l’écoute. Sur 16 parcours actifs, la
+passe mécanique a réduit les diagnostics de six parcours et
+signalé deux usages à typer ou à vérifier. Le parcours des machines
+de guerre a une proposition sans diagnostic, en rejeu Chromium
+sur le même paquet du jeu avant et après le port. Le lot conserve
+58 ports et 1078 fichiers JavaScript actifs.
+
+## Reçus de migration des suites ERA
+
+Le témoin Wayfarer conserve son empreinte d’origine et la preuve
+du port. Son AST effacé et son unique cas Node correspondent
+exactement. Le contrôle de l’inventaire ERA passe avec huit cas
+verts et le saut existant qui dépend des sources TUM externes.
+Les pièces lues depuis le checkout léger ont été matérialisées
+depuis les objets Git, avec leurs empreintes historiques.
+
+Le préparateur calcule maintenant les deux empreintes après le
+rejeu Node identique des suites ERA. L’AST effacé est comparé à
+la source du commit et un reçu existant doit correspondre. Deux
+ports de la première vague ont confirmé la création des reçus et
+la stabilité au rejeu. Le consolidateur inclut le registre et
+rejoue l’inventaire ERA après une mise à jour. Le premier essai
+Chromium des machines de guerre s’est arrêté avant le menu avec
+le JavaScript d’origine. Ce port reste à vérifier et hors du lot.
+
+Le rejeu sur `127.0.0.1:19488`, l’origine déclarée par le paquet
+local, a permis de démarrer Chromium sans changer la politique
+de sécurité. Les cartes Goonks — Trésors de WoG et Dogs Of War
+passent avant et après le port. L’AST exécutable reste identique.
+Le TypeScript strict et les 15 cas du lanceur et du workflow passent.
+Le parcours TypeScript rejoint le lot, qui compte 59 ports et
+laisse 1077 fichiers JavaScript actifs. Le contrôle complet et
+la publication du lot groupé restent à déclencher.
+
+Le contrat des services natifs décrit la sélection d’options WoG,
+les coordonnées des cartes, les ressources et les garnisons.
+Le strict passe pour le parcours des machines de guerre et les
+témoins directs passent pour les ressources et les emplacements
+vides. Les deux scénarios Chromium avaient déjà exécuté la
+sélection de l’option WoG sur les mêmes données.
+
+## Préparation des points d’entrée de P08
+
+Les 50 outils en file ont 230 références hors imports statiques
+dans les commandes, les registres de couverture et les tests.
+Le relevé `preparation-p08-outils/references-hors-imports.json`
+donne les fichiers et lignes à relire pour les outils acceptés.
+Le pré-commit choisit l’extension présente pour les contrôles
+du relais, de l’interface et des commentaires C++. L’essai isolé
+confirme les mêmes commandes avec les deux extensions et l’arrêt
+sur un contrôle en échec. Le lot reste à 59 ports.
+
+## Contrats actualisés avant la prochaine vague
+
+Le lanceur privé `b2b51e1` recalcule les diagnostics et signatures
+au premier envoi d’une vague en file. Il conserve l’instantané et
+la source exacte pour les reprises. Les groupes déjà scellés
+gardent leur instantané d’origine. Les 55 tests du lanceur sont
+verts, et un envoi préparé localement a confirmé la réutilisation.
+
+Le contrat `dragonling-evolution-source.d.mts` décrit les cinq
+paires, les options et les modes de validation des acteurs. Le
+strict passe. Le port mécanique conserve l’AST exécutable et les
+deux mêmes cas Node, dont le contrôle natif sous UBSan. Il reste
+en attente de l’issue de la première vague qui contient ce test.
+
+Le brouillon `contrat-proprietes-era/creature-properties.differe.d.mts`
+réduit les diagnostics sur les suites concernées de 74 à 60.
+Une suite déjà migrée suppose cependant qu’une liste non vide
+contient un premier élément dont la forme est connue. Le nouveau
+contrat révèle deux erreurs strictes à cet endroit. Le brouillon
+est différé et le projet qualité repasse le strict.
+
+La vague `vague50-seuil8` a rejoué 9 ports et 32 cas à l’identique.
+Le port des Dragonlings provient du rejeu mécanique après typage du contrat.
+Le lot compte 68 ports et 1068 fichiers JavaScript actifs.
+Les reçus GitHub vérifiés vont de `52548910163` à `52563520828`.
+Les autres offres restent différées avec leurs diagnostics.
+Poursuivre les vagues et qualifier le lot groupé avant publication.
+
+Le test des coûts de créatures ERA est repris après ses deux
+corrections DeepSeek. Les annotations de boucle sont déplacées
+vers les appels et un type décrit les rapports. Après effacement
+des types, le programme et les deux cas Node restent identiques.
+Le strict et le lint passent. L’inventaire ERA a huit réussites
+et le saut existant des sources TUM externes. Le lot totalise
+69 ports et laisse 1067 fichiers JavaScript actifs. Les deux
+autres reprises de syntaxe restent différées avec leurs diagnostics.
+
+Le contrat de `validateCandidateImports` décrit le résultat non
+vide garanti par la validation du manifeste. Il a permis de
+porter son test après deux corrections, en conservant l’AST
+exécutable et les sept mêmes cas Vitest. Le projet qualité passe
+le TypeScript strict. Le lot compte 70 ports et 1066 fichiers
+JavaScript actifs.
+
+Le contrat partagé de `readdirSync` précise le retour des noms avec
+les options récursives sans encodage explicite. Les surcharges Buffer
+et Dirent ont été vérifiées sous Node 22 et par le compilateur.
+Il permet de reprendre `web-modules-syntax` après deux corrections.
+L’AST effacé, le lint et le cas Node de vérification des modules
+publics passent à l’identique. La branche prépare 71 ports et laisse
+1065 fichiers JavaScript actifs. Le préparateur des offres charge le
+même contrat pour les outils P08 qui listent les modules.
+
+Le contrat des fixtures d’armée décrit les deux champs natifs et le
+premier bouton garanti par la requête de test. Il accepte les fiches
+historiques sans identifiant sur cette frontière de test. Le strict
+passe, ainsi que les 37 cas des neuf suites utilisatrices. Le relevé
+avant et après retire 30 diagnostics à trois suites. Les quatre autres
+gardent le même nombre de diagnostics. Les prochains paquets non scellés
+recevront ce contrat. Le lot conserve 71 ports et 1065 fichiers actifs.
+
+Le contrat d’échange décrit la paire par défaut, conserve les armées
+modifiables et laisse les sélections DOM optionnelles. Il retire au
+total 15 diagnostics sur 19 suites et rend visibles des sélections
+DOM jusque-là non typées. Le strict passe et les 111 cas existants
+de ces 19 suites passent sans saut. La passe gratuite porte le témoin
+de renvoi après changement de propriétaire. L’AST effacé est identique.
+Le lint passe et le même cas Vitest réussit. Le lot prépare 72
+conversions et laisse 1064 fichiers JavaScript actifs.
+
+Le contrat du compilateur d’artefacts distingue les sorts d’ouverture
+et leurs deux paramètres des autres bonus. Les clés absentes restent
+optionnelles lors d’un accès indexé. Ce contrat permet de reprendre le
+témoin de l’Orbe du chaos après deux corrections. Le cas Node, son AST
+effacé et le lint sont vérifiés. Les sept cas des cinq suites ciblées
+passent sans saut et le projet qualité reste strict. Le lot compte
+73 ports et laisse 1063 fichiers JavaScript actifs.
+
+La fixture d’armée décrit les premiers boutons produits par la grille
+de sept emplacements. Le contrat reste au niveau du test. Il retire
+quatre diagnostics à la suite d’armée et permet de reprendre le témoin
+de changement de propriétaire. Les types des deux fonctions locales
+suffisent à passer le lint sans changer l’AST exécutable. Les deux cas
+Vitest d’origine passent à l’identique et le TypeScript strict passe.
+Le lot compte 74 ports et laisse 1062 fichiers JavaScript actifs.
+
+Le livre de sorts localise ses types et indique qu’une page qui contient
+un sort en conserve au moins un dans la liste fusionnée. Le générateur
+produit le même module JavaScript octet pour octet et exclut le fichier
+de types du paquet public. Le port de son témoin conserve les deux cas
+Node et l’AST effacé. Les 29 cas des quatre suites complémentaires passent
+et les deux projets TypeScript stricts passent. Le lot compte 75 ports
+et laisse 1061 fichiers JavaScript actifs.
+
+Le reviewer distingue les directives TypeScript des textes que les
+tests écrivent comme témoins. Le cas réel de `scripts-check-comments-100`
+atteint maintenant le strict et le lint, qui le renvoient en reprise.
+Trois offres de contrôle vérifient que les directives réelles restent
+refusées à leur position exacte. Le projet qualité strict passe.
+La présélection suivante a 75 suites Vitest vertes sur 79. Les règles
+de style ou de syntaxe empêchent leur envoi à ce stade. Une extension
+de 54 suites Node et 40 suites Vitest sert à compléter le tri.
+La deuxième vague a rejoué les deux cas du Dragonling de rouille et
+les trois cas du combat vertical. Ces deux ports attendent la revue
+consolidée après réconciliation des groupes suivants.
+
+La fixture de combat mobile précise que son état par défaut contient
+l’unité active en tête de liste. Les 79 cas des 23 suites utilisatrices
+passent. Le témoin d’aperçu de résurrection reprend son cas unique,
+sans changement de l’AST exécutable. Le deuxième lot atteint 76 ports
+et laisse 1060 fichiers JavaScript actifs. Les 34 autres fichiers de
+la première vague restent différés. Poursuivre la réconciliation
+de la deuxième vague avant de consolider ses offres validées.
+
+La fixture précise aussi les deux adversaires de son état de combat
+par défaut. Le strict passe et le rejeu conserve 79 cas sur 23 suites.
+Les diagnostics de 19 offres de combat passent de 644 à 620. Les
+seules erreurs restantes du témoin d’appui long portent sur le type
+de son environnement. Les diagnostics de ce témoin et du montage de
+la vue ont été actualisés dans la troisième vague en attente.
+
+La vague `vague50-lot-suivant` a rejoué 4 ports et 10 cas à l’identique.
+Le lot compte 80 ports et 1056 fichiers JavaScript actifs.
+Les reçus GitHub vérifiés vont de `52564091711` à `52578626018`.
+Les autres offres restent différées avec leurs diagnostics.
+Poursuivre les vagues et qualifier le lot groupé avant publication.
+
+Le contrat des fixtures de mise à jour hors ligne décrit leur worker,
+l’inscription et les événements de la page. Pour le témoin de
+surveillance, la déclaration locale de `navigator` décrit le faux objet
+dont la fixture rend `onLine` modifiable. L’exécution et les assertions
+sont identiques. Les 22 cas des trois suites passent, dont le rejeu exact
+des quatre cas migrés. Le projet qualité strict et le lint passent.
+Le lot compte 81 ports et laisse 1055 fichiers JavaScript actifs.
+Poursuivre la troisième vague avant qualification du lot groupé.
+
+Les contrats de transition et de compilation d’expérience acceptent
+l’absence explicite déjà gérée par leurs implémentations. Les 16 cas
+Node passent avec les mêmes noms et le module de transition est émis
+à l’identique. Les projets navigateur et qualité stricts passent.
+Le témoin d’appui long passe en reprise mécanique avec son cas unique.
+Il reste réservé à la troisième vague jusqu’à son intégration groupée.
+Les 1063 fichiers gelés ont été vérifiés sans différence depuis `08b83da7`.
+
+La passe mécanique propose le type des tableaux vides alimentés
+par des appels `push` dont les éléments sont typés. Elle laisse les
+éléments non déterminés pour la revue. Les 26 tests ciblés passent.
+Sur 100 candidats, 16 ont moins de diagnostics de tableaux implicites
+que dans la passe précédente, sans port complet supplémentaire.
+La troisième vague continue avec les mêmes portes de validation.
+
+Le préparateur DeepSeek joint aussi ces propositions de types lorsque
+le nombre de diagnostics baisse et que l’AST effacé est identique.
+Sur trois offres de contrôle, il joint 16 annotations et réduit
+les diagnostics totaux de 73 à 51. Les 27 cas ciblés passent.
+
+Les fixtures de notifications multijoueur et d’horloge publient
+leurs contrats TypeScript. Leurs 21 suites passent, soit 102 cas,
+dont les 75 cas de référence rejoués à l’identique. Les diagnostics
+de la préparation passent de 434 à 384 sur les 17 suites de
+notifications. Les recherches DOM restent optionnelles là où
+la fixture peut ne trouver aucun bouton. TypeScript strict passe.
+Les corrections suivantes reprendront ces signatures.
+
+Les deux témoins de contrôle du masquage natif et des déclarations
+de style JavaScript passent avec les mêmes 63 cas et le même AST
+exécutable. Le contrat du scanner décrit les déclarations et le
+registre de variables réellement produits. Le lot totalise
+83 ports et laisse 1053 fichiers JavaScript actifs.
+La présélection suivante a examiné 93 suites. Les 37 compatibles
+avec les portes de sélection et vertes avaient toutes déjà été
+soumises. Ces preuves alimentent les reprises sans nouvel envoi.
+
+Les deux suites de caractérisation des règles de masquage natif et
+React conservent leurs 55 cas et leur AST exécutable. Le projet qualité
+strict passe. Le lot totalise 85 ports et laisse 1051 fichiers
+JavaScript actifs. Le témoin de politique d’interaction reste en reprise
+pour le retour de `Object.assign` et le contrat du plugin ESLint.
+
+Les deux tests de la politique d’interaction ESLint sont portés avec
+leurs 19 cas exacts. La déclaration des règles reprend les signatures
+ESLint. Le type local de `Object.assign` décrit la fusion des tables de
+règles utilisée par le témoin. Les 154 cas complémentaires et le
+strict passent. Le lot totalise 87 ports et laisse 1049 fichiers
+JavaScript actifs. Poursuivre les corrections de la troisième vague.
+
+Le témoin des panneaux de services React conserve ses trois cas
+et son AST exécutable. Les 11 cas des suites services, menu de
+jeu et combat sont verts. La référence de lisibilité précédemment
+transférée pour la politique d’interaction entre dans le commit.
+Le lot compte 88 ports et laisse 1048 fichiers JavaScript actifs.
+
+Le port P08 de `build-ui` est préparé sur
+`migration/zero-js-build-ui-261229` depuis `3aac7d63a`. Le script
+principal garde son AST après effacement des types. La commande
+`npm run build:ui` produit le même texte et les cinq mêmes fichiers.
+Les 20 cas Vitest gardent leurs noms et résultats. Le lint indexé,
+le format et les projets scripts, UI et qualité passent. La référence
+de scripts JavaScript passe de 25 à 24. Aucun fichier gelé n’est
+modifié. Le rapport local `branche-build-ui-verifiee.json` porte le
+SHA-256 `1ffe48c95930ecc6ef8f063e3329e93699099377fa17d53b29fa97cfcc48021b`.
+Le contrôle global des signaux reproduit les 17 écarts de la base
+`3aac7d63a`. Les corriger dans le chantier de qualification avant
+la publication groupée. La branche P09 utilisée par DeepSeek reste
+sur sa révision.
+
+Le contrôle global affiche 17 diagnostics identiques sur `3aac7d63a`
+et après le port du build UI. La correction nomme les conditions et
+les collections intermédiaires, met en forme quatre suites et ajuste
+deux références en baisse. Aucun seuil bloquant ni assertion ne
+change. Le contrôle global et TypeScript strict passent. Sous Node 22,
+les 65 cas des 12 suites du harnais gardent leurs noms et résultats.
+Le répertoire temporaire canonique `/private/tmp` est nécessaire
+pour comparer les chemins de la couverture c8 sur le Mac.
+Le rapport local `harnais-correction-verifiee.json` porte le SHA-256
+`da008edbce04a28cec8ac2827db09d8d8babb6d4aa52f87a1888f1ffcb6be046`.
+Intégrer séparément ce commit de préparation une fois la vague et
+sa consolidation terminées. Rejouer le contrôle sur le lot final.
+
+La passe mécanique P09 a migré les fixtures `cave-builder-qualification-states`,
+`mobile-upgrade-states` et `qualify-town-recruitment-states`. Les
+trois appelants suivent les nouveaux chemins. L’AST effacé et les
+exports d’exécution sont identiques, y compris les résultats de
+`recruitState` aux quantités 0, 1 et 7. Le lint indexé, le format,
+TypeScript qualité strict et les contrôles globaux de signaux passent.
+Les noms et résultats des 45 cas des cinq suites des registres sont
+identiques. Les références G2 et les références de lint des fixtures
+suivent les chemins TypeScript sans variation de leurs valeurs.
+Le compteur des parcours JavaScript passe de 825 à 822 et le lot isolé
+compte 1044 fichiers JavaScript actifs. Aucun fichier gelé n’a changé.
+Les preuves locales se trouvent dans `reprise-mecanique-fixtures-parcours`
+avec `exports-verifies.json`, SHA-256
+`1c40905eeb0d521045723f58f36f9685290664bc514e547276becccea5d13413`,
+et `registres-verifies.json`, SHA-256
+`a48b5f254990cd0daa3832d0c8482fff6872ebc508429034afed9450022e6c49`.
+Les exécutables Chromium et WebKit sont absents de cette copie locale.
+Les parcours navigateur seront rejoués dans la qualification du lot exact.
+
+Le port mécanique P08 de `work/browser-tests/screen-capture-process.mjs`
+est intégré à la branche de préparation. L’AST exécutable est
+identique. Les imports, l’observateur du comparateur, la couverture,
+les sources G2 et la référence de lisibilité désignent le chemin
+TypeScript. Les 32 cas des trois suites de capture, de partitionnement
+et de preuves G2 conservent leurs noms et résultats. Le contrôle
+global des signaux, le lint indexé, le format et le strict qualité
+passent. Aucun chemin gelé ne change. La branche isolée compte 1043
+fichiers JavaScript actifs.
+Le rapport local `candidat-screen-capture/tests-verifies.json` porte
+le SHA-256 `ac4a56c3cc1dc4dcdc948cbdad90491ea5b166870fe6dc026606c5575039154c`.
+Le rejeu groupé P08 vérifie aussi l’observateur et les 16 cas de
+partitionnement avant d’intégrer ce port. Dédupliquer le déplacement
+si la préparation et le rejeu sont réunis. Rejouer le lot exact
+avant publication.
+
+La vague `vague50-lot-troisieme` a rejoué 2 ports et 8 cas à l’identique.
+Le lot compte 90 ports et 1046 fichiers JavaScript actifs.
+Les reçus GitHub vérifiés vont de `52579468420` à `52594954442`.
+Les autres offres restent différées avec leurs diagnostics.
+Poursuivre les vagues et qualifier le lot groupé avant publication.
+
+La branche de préparation réunit les ports déjà vérifiés avec la
+troisième vague intégrée sur `ae882b619`. L’inventaire combiné
+confirme 95 ports depuis le dernier lot publié et 1041 fichiers
+JavaScript actifs. Les 79 cas ciblés passent sans saut. Le lint indexé,
+le format, le contrôle global des signaux et les projets scripts, UI
+et qualité passent. Aucun des 1063 chemins gelés ne change.
+Le rapport `candidat-screen-capture/lot-combine-tests.json` porte le
+SHA-256 `600cf58ac34ce8525551f7859fbe91252b2aa116a20b322bddf3c41a3297f453`.
+La quatrième vague reste en cours sur la branche P09. Le lot
+complet attend sa qualification et sa publication.
+
+Le premier groupe de la quatrième vague a proposé le port de
+`era-learning-stone.test.mjs`. Les deux cas passent sous Node 22.23.5
+sur Linux, sans saut, avec les mêmes résultats. Le compilateur montre
+néanmoins que le résultat de JSON.parse est `any`. Le relecteur
+applique désormais aux candidats Node dans `tests/*.test.mts` les
+mêmes règles d’usage non sûr déjà actives dans les autres projets
+TypeScript. Les onze tests du harnais, le lint indexé, le format et
+TypeScript strict passent. Le port reste différé sans nouvelle
+validation des entrées. Aucun reçu ni fichier soumis ne change.
+Le rapport local `revue-premiers-groupes/rejeu-linux-controle-verifie.json`
+porte le SHA-256 `39d432a55dc8436fb6973de7ac9ed4f31e1bff933f8b14a260cfb27f5e7ac286`.
+Docker Desktop a été arrêté après le rejeu, alors qu’aucun conteneur
+n’était actif.
+
+
+Deux ports P09 de la quatrième vague rejoignent la préparation.
+Les trois cas de `era-henchmen-ai-no-actor` et
+`era-map-eighth-upgrades` passent après retrait des sources JavaScript,
+avec les mêmes noms et le même AST exécutable. Le contrôle ERA résout
+les empreintes historiques depuis les transitions déjà enregistrées et
+exige encore les empreintes exactes de départ et d’arrivée. La
+préparation compte 97 ports et 1039 fichiers JavaScript actifs.
+
+Les deux suites de campagne d’origine passent leurs huit cas sans
+saut sur [GitHub Actions 52600283117](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52600283117).
+Le workflow Linux dédié ne publie rien. Les deux suites doivent encore
+être rejouées sur leurs ports avant intégration.
+
+Les reçus des groupes 3 et 5 sont `52597191662` et `52598932437`.
+Les suites de campagne ont trois et cinq cas sur `a1ce89cf4`.
+L’archive de preuve GitHub porte le SHA-256
+`03f9dddb7ed55f97121575c613cb451131dbabbc216e56a54235cbed62240c90`.
+La branche de qualification Linux dédiée est `ci/p09-linux-witness-261229`.
+Dédupliquer les deux ports si la vague P09 rejoint la préparation.
+
+Le témoin binaire des calculs Henchmen rejoint ensuite la préparation.
+Ses deux cas conservent leurs noms, résultats et AST exécutable après
+retrait du JavaScript. Le total est de 98 ports et 1038 fichiers
+JavaScript actifs. Dédupliquer ce port si la vague le retient aussi.
+
+
+Les trois premiers groupes de corrections de la quatrième vague
+`52601172397`, `52601904173` et `52602527133` ont livré un port
+admissible, `era-mithril-display`. Les deux cas passent après retrait
+du JavaScript, avec le même AST et les mêmes noms. La préparation
+compte 99 ports et 1037 fichiers JavaScript actifs. Le lanceur de
+consolidation sait désormais rejouer les témoins après retrait avec
+les mêmes validations Node et Vitest. Dédupliquer ce port lors de
+la réunion des branches.
+
+
+Le harnais infère le type Playwright `Page` pour les fonctions des
+parcours navigateur qui utilisent son API. L’essai statique sur
+101 scripts actifs compare les mêmes sources et le même AST. Il
+réduit les diagnostics de 2514 à 1804 sur les candidats modifiés.
+78 scripts s’améliorent, quatre ont plus de diagnostics et aucun
+ne passe encore le strict complet. Les 25 cas des trois suites
+du harnais passent. Le lot reste à qualifier avant publication.
+
+La quatrième vague a été intégrée sur `e6e33647d`. Les quatre
+ports et leurs sept cas ont été vérifiés après retrait du JavaScript.
+Les 46 autres fichiers sont différés avec leurs diagnostics.
+Les quatre sources TypeScript et leurs empreintes sont identiques
+sur les deux branches réunies. La préparation conserve 99 ports
+et 1037 fichiers JavaScript actifs. Le premier groupe d’outils P08
+démarre après le règlement du dernier reçu `52609683451`.
+
+Le relecteur étend le contrôle des valeurs non sûres à toutes les
+offres TypeScript. Les deux offres P08 du groupe `52611434506`
+transmettaient du `any` depuis leurs parseurs ou chargeurs. La
+préparation reprend la révision vérifiée `5e4372aa5`, avec
+99 ports et 1037 fichiers JavaScript actifs. Les preuves de
+rejeu sont conservées et les deux offres restent différées.
+
+
+La préparation auditée compte 90 ports et 1046 fichiers JavaScript
+actifs. Neuf suites P09 et deux outils P08 sont différés après
+détection de valeurs `any` non vérifiées. Le constructeur de page
+garde son port avec la déclaration du module de démarrage, dont le
+fichier JavaScript gelé garde les mêmes octets. L’audit des 119
+nouveaux fichiers TypeScript et les 19 cas ciblés passent.
+
+Les neuf suites rétablies sont les témoins du compilateur natif de
+campagne, de l’expérience finale, des références ERA, du golem et
+du tirage de mithril, de la biologie et des points fixes ERA, du
+mana du héros et de TUM. Les fichiers d’origine sont identiques à
+`de105178`. Les projets scripts et qualité passent en strict et
+aucun des 1063 chemins gelés ne change.

@@ -1,11 +1,19 @@
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import {
+  existsSync,
+  readFileSync,
+  renameSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { z } from 'zod'
 import { sameErasedModule } from './check-erased-module.mts'
+import { recordEraTestBindings } from './mechanical-era-bindings.mts'
 import { planMechanicalImports } from './mechanical-import-plan.mts'
+import { sameNodeTestOutcomes } from './mechanical-node-outcomes.mts'
 
 const REPOSITORY = fileURLToPath(new URL('../..', import.meta.url))
 const BASELINES = [
@@ -19,6 +27,7 @@ const BASELINES = [
 const HANDWRITTEN = 'tests/quality/handwritten-javascript-baseline.json'
 const INVENTORY = 'docs/typescript-migration/inventory-current.json'
 const HISTORICAL = 'docs/typescript-migration/inventory-baseline.csv'
+const PLAYER_JOURNEYS = 'docs/typescript-migration/player-journeys.json'
 const SCOPED_TESTS = z.object({ active_test: z.array(z.string()) })
 const QUALITY_CONTROL = z.object({
   source: z.string(),
@@ -69,6 +78,23 @@ function baselinePassed(
   return result.assertionResults.every(({ status }) => status === 'passed')
 }
 
+function matchesTapReplay(
+  report: string,
+  source: string,
+  target: string,
+): boolean {
+  const baselinePath = resolve(report, source + '.tap')
+  const candidatePath = resolve(report, target + '.tap')
+  if (!existsSync(baselinePath) || !existsSync(candidatePath)) {
+    return false
+  }
+
+  const baseline = readFileSync(baselinePath, 'utf8')
+  const candidate = readFileSync(candidatePath, 'utf8')
+
+  return sameNodeTestOutcomes(baseline, candidate)
+}
+
 function changes(
   plan: string,
   report: string,
@@ -81,7 +107,10 @@ function changes(
   const pageScripts = z
     .record(z.string(), z.number())
     .parse(readJson('tests/quality/page-script-baseline.json'))
-  const { testResults } = BASELINE_REPORT.parse(readJson(report))
+  const nodeReports = statSync(report).isDirectory()
+  const vitestResults = nodeReports
+    ? []
+    : BASELINE_REPORT.parse(readJson(report)).testResults
   const lines = readFileSync(plan, 'utf8').trim().split('\n')
   for (const line of lines) {
     const decoded: unknown = JSON.parse(line)
@@ -97,7 +126,10 @@ function changes(
       continue
     }
 
-    if (baselinePassed(testResults, source)) {
+    const passed = nodeReports
+      ? matchesTapReplay(report, source, target)
+      : baselinePassed(vitestResults, source)
+    if (passed) {
       selected.set(source, { target, text: candidate })
     }
   }
@@ -119,6 +151,21 @@ function renameKey(
   const suffix = entryKey.slice(source.length)
 
   return target + suffix
+}
+
+function transferJourneyReferences(
+  selected: ReadonlyMap<string, string>,
+): void {
+  const before = readFileSync(PLAYER_JOURNEYS, 'utf8')
+  let after = before
+
+  for (const [source, target] of selected) {
+    after = after.replaceAll(JSON.stringify(source), JSON.stringify(target))
+  }
+
+  if (before !== after) {
+    writeFileSync(PLAYER_JOURNEYS, after)
+  }
 }
 
 function transferMetadata(selected: ReadonlyMap<string, string>): void {
@@ -192,6 +239,7 @@ function transferMetadata(selected: ReadonlyMap<string, string>): void {
   }
 
   writeJson(HANDWRITTEN, handwritten)
+  transferJourneyReferences(selected)
 }
 
 function moveTests(
@@ -244,7 +292,7 @@ function moveTests(
 const [, , plan, report] = process.argv
 if (!plan || !report) {
   throw new Error(
-    'Usage: prepare-mechanical-tests.mts PLAN.ndjson BASELINE.json',
+    'Usage: prepare-mechanical-tests.mts PLAN.ndjson BASELINE.json|TAP_DIRECTORY',
   )
 }
 
@@ -252,4 +300,7 @@ const selected = changes(plan, report)
 if (selected.size > 0) {
   const moved = moveTests(selected)
   transferMetadata(moved)
+  if (statSync(report).isDirectory()) {
+    recordEraTestBindings(moved)
+  }
 }

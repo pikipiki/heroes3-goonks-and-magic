@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, it } from 'vitest'
-import { workflowJob } from './player-journeys-fixtures.mjs'
+import { journeyExists, workflowJob } from './player-journeys-fixtures.mjs'
 import { pagesComparisons } from './visual/matrix-plan.mjs'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
@@ -194,7 +194,7 @@ it('plays every listed journey with the real engine in both workflows', () => {
 
     const [, script] = line.split('|')
 
-    expect(existsSync(`${root}/work/browser-tests/${script}.mjs`)).toBe(true)
+    expect(journeyExists(root, script)).toBe(true)
   }
 
   const names = list('engine-journeys.sh')

@@ -9,7 +9,7 @@ export interface PreviewUnit {
 export interface PreviewState {
   readonly mode: string
   readonly previewUnits?: readonly PreviewUnit[] | null
-  readonly fortSelectedId?: number | null
+  readonly fortSelectedId?: number | null | undefined
 }
 
 export interface WindowState {

@@ -6,7 +6,7 @@ import fs from 'node:fs';import path from 'node:path';import crypto from 'node:c
 import {scriptPolicy,applyScriptPolicy,authorizeExternalScripts,bundledScriptSources} from './script-policy.mjs';
 import {packSmallAssets,deduplicateAssetURLs} from './asset-packs.mjs';
 import {visitBaseGame} from './base-game.mjs';
-import {makeManifest} from './assets.mjs';import {renderPage} from './page.mjs';
+import {makeManifest} from './assets.mjs';import {renderPage} from './page.mts';
 import {publishCampaignMedia} from './publish-campaign-media.mjs';
 import {copyPublicTree,copyPublicWeb} from './copy-public-tree.mjs';
 import {findBrowserModuleFile} from './browser-module-resolution.mts';

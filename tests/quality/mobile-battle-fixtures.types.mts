@@ -76,3 +76,12 @@ export type RichBattleState = {
       }
   )[]
 }
+
+type RichBattleEnemy = Extract<
+  RichBattleState['battleUnits'][number],
+  { canShootAt: boolean }
+>
+
+export type DefaultRichBattleState = Omit<RichBattleState, 'battleUnits'> & {
+  battleUnits: [RichBattleState['activeUnit'], RichBattleEnemy, RichBattleEnemy]
+}

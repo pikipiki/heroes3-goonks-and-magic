@@ -3,7 +3,7 @@ import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { runScreenCapture } from '../../work/browser-tests/screen-capture-process.mjs'
+import { runScreenCapture } from '../../work/browser-tests/screen-capture-process.mts'
 
 vi.mock(import('node:child_process'), () => ({ spawnSync: vi.fn() }))
 

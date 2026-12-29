@@ -88,7 +88,7 @@ async function runBuildSite(envPatch = {}) {
   vi.doMock('../../scripts/publish-campaign-media.mjs', () => ({
     publishCampaignMedia: vi.fn(),
   }))
-  vi.doMock('../../scripts/page.mjs', () => ({
+  vi.doMock('../../scripts/page.mts', () => ({
     renderPage: () =>
       '<html><head></head><body><script src="./vcmiclient.data.js"></script><script src="./vcmiclient.js"></script></body></html>',
   }))
@@ -126,7 +126,7 @@ afterEach(() => {
   vi.doUnmock('../../scripts/base-game.mjs')
   vi.doUnmock('../../scripts/build-creature-combat-profiles.mjs')
   vi.doUnmock('../../scripts/publish-campaign-media.mjs')
-  vi.doUnmock('../../scripts/page.mjs')
+  vi.doUnmock('../../scripts/page.mts')
   vi.restoreAllMocks()
 
   while (temporaryDirs.length) {

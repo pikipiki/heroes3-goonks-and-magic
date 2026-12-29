@@ -1,14 +1,32 @@
+import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
+import { parse } from '@typescript-eslint/parser'
+import { format, resolveConfig } from 'prettier'
 import typescript from 'typescript'
 import { z } from 'zod'
 
-import { sameErasedModule } from './check-erased-module.mts'
-import { structureProblems } from './code-structure.mts'
-import { checkVirtualTypescript } from './plan-mechanical-typescript.mts'
-import { readabilityProblems } from './readability.mts'
-import { writingProblems } from './writing-rules.mjs'
+import { erasedModuleDifference } from './check-erased-module.mts'
+import { typedConsumers } from './deepseek-typescript-consumers.mts'
+import {
+  lintMechanicalCandidate,
+  mechanicalLint,
+} from './mechanical-candidate-lint.mts'
+import {
+  compilerDiagnostics,
+  compilerOptions,
+  virtualProject,
+} from './mechanical-typescript-project.mts'
+
+const ROOT = fileURLToPath(new URL('../..', import.meta.url))
+const ACTIVE = z.object({
+  active_source: z.array(z.string()),
+  active_tool: z.array(z.string()),
+  active_test: z.array(z.string()),
+  design_prototype: z.array(z.string()),
+})
 
 const RESPONSES = z.array(
   z.object({
@@ -27,89 +45,88 @@ const FORBIDDEN_TYPES = new Set([
   typescript.SyntaxKind.AsExpression,
   typescript.SyntaxKind.TypeAssertionExpression,
   typescript.SyntaxKind.NonNullExpression,
+  typescript.SyntaxKind.ModuleDeclaration,
 ])
 const CONTRACT_SUPPRESSION = /@ts-(?:expect-error|ignore|nocheck)/u
-const BASELINE = z.record(z.string(), z.int().nonnegative())
+const COMMENT_DELIMITER_WIDTH = 2
 
 function readJson(path: string): unknown {
   return JSON.parse(readFileSync(path, 'utf8'))
 }
 
-function unsafeSyntax(source: string, file: string): boolean {
+function suppressedDiagnostic(tree: typescript.SourceFile): string | undefined {
+  const { text: source, fileName: file } = tree
+  if (!CONTRACT_SUPPRESSION.test(source)) {
+    return undefined
+  }
+
+  const parsed = parse(source, { comment: true, filePath: file, range: true })
+  for (const comment of parsed.comments) {
+    const directive = CONTRACT_SUPPRESSION.exec(comment.value)
+    if (directive) {
+      const offset =
+        comment.range[0] + COMMENT_DELIMITER_WIDTH + directive.index
+      const { line, character } = tree.getLineAndCharacterOfPosition(offset)
+
+      return `${file}(${line + 1},${character + 1}): directive TypeScript interdite ${directive[0]}`
+    }
+  }
+
+  return undefined
+}
+
+function unsafeSyntax(source: string, file: string): string | undefined {
   const tree = typescript.createSourceFile(
     file,
     source,
     typescript.ScriptTarget.Latest,
     true,
   )
-  let unsupported = CONTRACT_SUPPRESSION.test(source)
-
-  function check(node: typescript.Node): void {
-    unsupported ||= FORBIDDEN_TYPES.has(node.kind)
-    if (!unsupported) {
-      typescript.forEachChild(node, check)
-    }
+  const suppression = suppressedDiagnostic(tree)
+  if (suppression) {
+    return suppression
   }
 
-  check(tree)
-
-  return unsupported
-}
-
-function styleProblems(
-  counts: Readonly<Record<string, number>>,
-  path: string,
-  diagnostics: readonly string[],
-): string[] {
-  const grouped = Map.groupBy(diagnostics, (rule) => rule)
-  const rejected: string[] = []
-  for (const [rule, occurrences] of grouped) {
-    const allowed = counts[path + ' ' + rule] ?? 0
-    if (occurrences.length > allowed) {
-      rejected.push(rule + ': ' + occurrences.length + ' > ' + allowed)
+  function forbiddenNode(node: typescript.Node): typescript.Node | undefined {
+    if (FORBIDDEN_TYPES.has(node.kind)) {
+      return node
     }
+
+    return typescript.forEachChild(node, forbiddenNode)
   }
 
-  return rejected
+  const violation = typescript.forEachChild(tree, forbiddenNode)
+  if (!violation) {
+    return undefined
+  }
+
+  const { line, character } = tree.getLineAndCharacterOfPosition(
+    violation.getStart(tree),
+  )
+  const syntax = typescript.SyntaxKind[violation.kind]
+
+  return `${file}(${line + 1},${character + 1}): syntaxe interdite ${syntax}`
 }
 
-function styles(
-  source: string,
-  original: string,
-  destination: string,
-): string[] {
-  const category = 'tests/quality/'
-  const structure = BASELINE.parse(
-    readJson(category + 'code-structure-baseline.json'),
+function activeFiles(): Set<string> {
+  const serialized = execFileSync(
+    process.execPath,
+    ['tests/quality/scope-reconcile.mjs', '--javascript-scope'],
+    { cwd: ROOT, encoding: 'utf8' },
   )
-  const readability = BASELINE.parse(
-    readJson(category + 'readability-baseline.json'),
-  )
-  const writing = BASELINE.parse(
-    readJson(category + 'writing-rule-baseline.json'),
-  )
-  const phrasing = writingProblems(source, destination).flatMap(({ ruleId }) =>
-    ruleId ? [ruleId] : [],
-  )
+  const decoded: unknown = JSON.parse(serialized)
+  const scope = ACTIVE.parse(decoded)
+  const paths = Object.values(scope).flat()
 
-  return [
-    ...styleProblems(
-      structure,
-      original,
-      structureProblems(source, destination),
-    ),
-    ...styleProblems(
-      readability,
-      original,
-      readabilityProblems(source, destination),
-    ),
-    ...styleProblems(writing, original, phrasing),
-  ]
+  return new Set(paths)
 }
 
-function candidate(entry: z.infer<typeof RESPONSES>[number]): string {
+async function candidate(
+  entry: z.infer<typeof RESPONSES>[number],
+  active: ReadonlySet<string>,
+): Promise<string> {
   const { input_path: input, output_path: output } = entry
-  const pathAllowed = /^tests\/quality\/[a-z\d_.-]+\.test\.mjs$/u.test(input)
+  const pathAllowed = input.endsWith('.mjs') && active.has(input)
   if (!pathAllowed || output !== input.replace(/\.mjs$/u, '.mts')) {
     throw new Error('Unapproved source or destination')
   }
@@ -119,49 +136,102 @@ function candidate(entry: z.infer<typeof RESPONSES>[number]): string {
     throw new Error('The mechanically screened original changed')
   }
 
+  const blocked = z
+    .object({ blocked: z.string().min(1) })
+    .safeParse(entry.reply)
+  if (blocked.success) {
+    throw new Error('DeepSeek signale un blocage : ' + blocked.data.blocked)
+  }
+
   const { files } = REPLY.parse(entry.reply)
   const [offer] = files
   if (!offer || offer.path !== output) {
     throw new Error('Unapproved response path')
   }
 
-  if (
-    unsafeSyntax(offer.text, output) ||
-    !sameErasedModule(original, offer.text)
-  ) {
-    throw new Error(
-      'The offer changes executable code or uses forbidden TypeScript',
-    )
+  const syntax = unsafeSyntax(offer.text, output)
+  if (syntax) {
+    throw new Error(syntax)
   }
 
-  return offer.text
+  const difference = erasedModuleDifference(original, offer.text)
+  if (difference) {
+    throw new Error(difference)
+  }
+
+  const config = await resolveConfig(output)
+  const formatted = await format(offer.text, { ...config, filepath: output })
+  const formattedDifference = erasedModuleDifference(original, formatted)
+  if (formattedDifference) {
+    throw new Error('Après formatage : ' + formattedDifference)
+  }
+
+  return formatted
 }
 
-function review(input: string, output: string): void {
+async function review(input: string, output: string): Promise<void> {
   const responses = RESPONSES.parse(readJson(input))
+  const modules = new Set(responses.map(({ module }) => module))
+  const destinations = new Set(responses.map(({ output_path }) => output_path))
+  if (
+    modules.size !== responses.length ||
+    destinations.size !== responses.length
+  ) {
+    throw new Error('Résultats ambigus pour un même module ou chemin')
+  }
+
+  const active = activeFiles()
   const offers = new Map<string, string>()
   const syntaxFailures = new Map<string, string>()
   for (const entry of responses) {
     try {
-      offers.set(resolve(entry.output_path), candidate(entry))
+      const text = await candidate(entry, active)
+      offers.set(resolve(ROOT, entry.output_path), text)
     } catch (error) {
       syntaxFailures.set(entry.module, String(error))
     }
   }
 
-  const errors = checkVirtualTypescript(offers)
-  const reviewed = responses.map((entry) => {
-    const destination = resolve(entry.output_path)
+  const consumers = typedConsumers(ROOT, offers.keys())
+  const project = virtualProject(offers, compilerOptions(), consumers.keys())
+  const errors = compilerDiagnostics(project)
+  for (const [filename, dependencies] of consumers) {
+    const diagnostics = errors.get(filename)
+    if (!diagnostics) {
+      continue
+    }
+
+    for (const dependency of dependencies) {
+      const existing = errors.get(dependency) ?? []
+      errors.set(dependency, existing.concat(diagnostics))
+    }
+  }
+
+  const linter = mechanicalLint(ROOT, project)
+  const reviewed = []
+  for (const entry of responses) {
+    const destination = resolve(ROOT, entry.output_path)
     const source = offers.get(destination)
     const syntax = syntaxFailures.get(entry.module)
     const diagnostics = errors.get(destination) ?? []
-    const style =
+    const eslint =
       source === undefined
         ? []
-        : styles(source, entry.input_path, entry.output_path)
+        : await lintMechanicalCandidate(
+            linter,
+            entry.input_path,
+            entry.output_path,
+            source,
+          )
+    reviewed.push({
+      module: entry.module,
+      syntax,
+      diagnostics,
+      eslint,
+      source,
+    })
+  }
 
-    return { module: entry.module, syntax, diagnostics, style, source }
-  })
   writeFileSync(output, JSON.stringify(reviewed, null, 2) + '\n')
 }
 
@@ -172,4 +242,4 @@ if (!input || !output) {
   )
 }
 
-review(input, output)
+await review(input, output)

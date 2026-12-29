@@ -5,11 +5,11 @@ export type CheckSource = (source: string, filePath: string) => string[]
 
 const linter = new TSESLint.Linter()
 
-export function lintProblems(
+export function lintMessages(
   configuration: TSESLint.FlatConfig.ConfigArray,
   source: string,
   filePath: string,
-): string[] {
+): TSESLint.Linter.LintMessage[] {
   const messages = linter.verify(source, configuration, filePath)
   const broken = messages.find(({ fatal }) => fatal)
 
@@ -17,7 +17,7 @@ export function lintProblems(
     throw new Error(`${filePath}: ${broken.message}`)
   }
 
-  return messages.map(({ ruleId }) => String(ruleId))
+  return messages
 }
 
 export function countDirectory(

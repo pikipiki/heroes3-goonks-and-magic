@@ -1,16 +1,27 @@
 #!/bin/sh
 # Installed by scripts/install-ui-hook.mjs; Graphify's other hooks stay intact.
 task_root=$(git rev-parse --show-toplevel) || exit 1
-node "$task_root/scripts/check-migration-handover.mjs" || exit $?
-if test -f "$task_root/scripts/check-ui-components.mjs"; then
-  node "$task_root/scripts/check-ui-components.mjs" --staged || exit $?
+
+check_path() {
+  if test -f "$task_root/scripts/$1.mts"; then
+    printf '%s\n' "$task_root/scripts/$1.mts"
+  else
+    printf '%s\n' "$task_root/scripts/$1.mjs"
+  fi
+}
+
+node "$(check_path check-migration-handover)" || exit $?
+ui_check=$(check_path check-ui-components)
+if test -f "$ui_check"; then
+  node "$ui_check" --staged || exit $?
 fi
 if ! test -d "$task_root/tests/quality/node_modules"; then
   printf '%s\n' 'Install the quality tools with pnpm --dir tests/quality install --frozen-lockfile before committing.' >&2
   exit 1
 fi
-if test -f "$task_root/scripts/check-cpp-comments.mjs"; then
-  node "$task_root/scripts/check-cpp-comments.mjs" check || exit $?
+cpp_check=$(check_path check-cpp-comments)
+if test -f "$cpp_check"; then
+  node "$cpp_check" check || exit $?
 fi
 pnpm --dir "$task_root/tests/quality" run lint:staged || exit $?
 pnpm --dir "$task_root/tests/quality" run check:format || exit $?

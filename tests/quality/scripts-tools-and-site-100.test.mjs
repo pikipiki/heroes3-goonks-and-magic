@@ -130,7 +130,7 @@ afterEach(() => {
   vi.doUnmock('../../scripts/era-bridge/runtime-policy.mjs')
   vi.doUnmock('../../scripts/cpp-quality-checks.mjs')
   vi.doUnmock('../../scripts/cpp-coverage-ratchet.mjs')
-  vi.doUnmock('../../scripts/build-ui.mjs')
+  vi.doUnmock('../../scripts/build-ui.mts')
   vi.doUnmock('../../scripts/build-design-system.mts')
   vi.doUnmock('../../scripts/verify-asset-transports.mjs')
   vi.restoreAllMocks()
@@ -267,7 +267,7 @@ it('covers build-design-system and serve-design-system HTTP routing and defaults
     else delete process.env.HEROES_KIT_OUTPUT
 
     vi.resetModules()
-    vi.doMock('../../scripts/build-ui.mjs', () => ({
+    vi.doMock('../../scripts/build-ui.mts', () => ({
       buildUI: vi.fn(async () => {}),
     }))
     await import('../../scripts/build-design-system.mts')

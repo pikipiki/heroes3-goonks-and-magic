@@ -15,7 +15,7 @@ import {
   subscription,
 } from './hosted-alert-ack-fixture.mjs'
 import { launchForCapture } from './stable-capture.mjs'
-import { settledCapture } from './settled-capture.mjs'
+import { settledCapture } from './settled-capture.mts'
 
 const [workspace, reference, output] = process.argv.slice(2)
 const labels = {

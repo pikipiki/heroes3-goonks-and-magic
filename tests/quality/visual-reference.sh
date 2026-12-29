@@ -102,6 +102,7 @@ retry_bounded bash -euo pipefail -c '
   git config remote.origin.partialclonefilter blob:none
   git sparse-checkout set --no-cone \
     /src/ /web/ /generated/web/ /tests/quality/ /scripts/build-ui.mjs \
+    /scripts/build-ui-cli.mts /scripts/build-ui.mts /scripts/build-ui-output.d.mts \
     /package.json /package-lock.json /pnpm-lock.yaml /pnpm-workspace.yaml
   git fetch --no-tags --depth=1 --filter=blob:none origin "$reference_sha"
   git checkout --detach "$reference_sha"

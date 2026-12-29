@@ -6,7 +6,7 @@ const allowedRetries = 2
 
 interface DownloadTools {
   fetcher?: (address: string, options?: RequestInit) => Promise<Response>
-  pause?: (duration: number) => Promise<void>
+  pause?: (duration: number) => Promise<unknown>
 }
 
 const waitForRetry = (duration: number) => startWait(duration).finished

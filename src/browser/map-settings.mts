@@ -1,3 +1,5 @@
+import type { PreferenceStorage } from './storage-platform.mjs'
+
 export const MAP_SETTINGS_KEY = 'heroes-goonk.map-settings'
 
 export type MapSpeed = 0 | 25 | 50 | 100 | 150 | 200
@@ -52,14 +54,13 @@ export function createMapSettings({
   storage,
 }: {
   send?: SendSettings
-  storage?: Pick<Storage, 'getItem' | 'setItem'>
+  storage?: PreferenceStorage
 } = {}) {
-  const store = (): Pick<Storage, 'getItem' | 'setItem'> =>
-    storage || globalThis.localStorage
+  const store = (): PreferenceStorage => storage || globalThis.localStorage
 
   let saved: MapSettings | null = null
   try {
-    const raw: string | null | undefined = store()?.getItem(MAP_SETTINGS_KEY)
+    const raw: unknown = store()?.getItem(MAP_SETTINGS_KEY)
     saved = parseMapSettings(raw)
   } catch {}
 

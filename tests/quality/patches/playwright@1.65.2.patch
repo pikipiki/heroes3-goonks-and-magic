@@ -1,0 +1,8 @@
+diff --git atest.d.mts b/test.d.mts
+new file mode 100644
+index 0000000000000000000000000000000000000000..49df2ae3d88fdee339c0b6d140aeb33e3aa9566c
+--- /dev/null
++++ b/test.d.mts
+@@ -0,0 +1,2 @@
++export * from './test.js'
++export { default } from './test.js'

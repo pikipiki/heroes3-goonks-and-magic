@@ -2,9 +2,10 @@ import { readFileSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
 import { basename, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { parse } from '@babel/parser'
 import { z } from 'zod'
 import typescript from './node_modules/typescript/lib/typescript.js'
+import { executableTree } from './executable-module-tree.mts'
+import { vitestFixtureSpecifier } from './rewrite-migration-imports.mts'
 
 import type {
   Expression,
@@ -68,22 +69,28 @@ function normalizeModule(
         )
       }
 
-      if (
-        typescript.isCallExpression(node) &&
-        node.expression.kind === typescript.SyntaxKind.ImportKeyword
-      ) {
+      const normalizesCall =
+        replacements.size > 0 && typescript.isCallExpression(node)
+      const normalizesSpecifier =
+        normalizesCall &&
+        (node.expression.kind === typescript.SyntaxKind.ImportKeyword ||
+          vitestFixtureSpecifier(node, tree))
+
+      if (normalizesSpecifier) {
         const [specifier, ...options] = node.arguments
 
         if (specifier) {
           const path = normalizedImport(specifier, replacements)
           const argumentsList = [path, ...options]
 
-          return context.factory.updateCallExpression(
+          const call = context.factory.updateCallExpression(
             node,
             node.expression,
             node.typeArguments,
             argumentsList,
           )
+
+          return typescript.visitEachChild(call, visit, context)
         }
       }
 
@@ -111,54 +118,16 @@ function normalizeModule(
   }
 }
 
-const FORMATTING_KEYS = new Set([
-  'start',
-  'end',
-  'loc',
-  'extra',
-  'leadingComments',
-  'trailingComments',
-  'innerComments',
-])
+function erasedModuleTrees(
+  original: string,
+  candidate: string,
+  imports: ReadonlyMap<string, string>,
+): [string, string] {
+  const stripped = stripTypeScriptTypes(candidate, { mode: 'strip' })
+  const baseline = normalizeModule(original, new Map())
+  const normalized = normalizeModule(stripped, imports)
 
-function isAstNode(value: unknown): value is { readonly type: unknown } {
-  const hasProperties = typeof value === 'object' && value !== null
-
-  return hasProperties && 'type' in value
-}
-
-function normalizeGrouping(value: unknown): unknown {
-  if (!isAstNode(value) || value.type !== 'ParenthesizedExpression') {
-    return value
-  }
-
-  if (!('expression' in value) || !isAstNode(value.expression)) {
-    return value
-  }
-
-  const expression = value.expression
-  const keepEvaluation =
-    expression.type === 'BinaryExpression' ||
-    expression.type === 'AssignmentExpression'
-
-  return keepEvaluation ? expression : value
-}
-
-function executableTree(normalized: string): string {
-  const parsed = parse(normalized, {
-    sourceType: 'module',
-    plugins: ['jsx'],
-    createParenthesizedExpressions: true,
-  })
-  const { program, comments } = parsed
-
-  return JSON.stringify({ program, comments }, (property, value: unknown) => {
-    if (FORMATTING_KEYS.has(property)) {
-      return undefined
-    }
-
-    return normalizeGrouping(value)
-  })
+  return [executableTree(baseline), executableTree(normalized)]
 }
 
 export function sameErasedModule(
@@ -166,11 +135,34 @@ export function sameErasedModule(
   candidate: string,
   imports: ReadonlyMap<string, string> = new Map(),
 ): boolean {
-  const stripped = stripTypeScriptTypes(candidate, { mode: 'strip' })
-  const baseline = normalizeModule(original, new Map())
-  const normalized = normalizeModule(stripped, imports)
+  const [baseline, proposed] = erasedModuleTrees(original, candidate, imports)
 
-  return executableTree(baseline) === executableTree(normalized)
+  return baseline === proposed
+}
+
+const DIAGNOSTIC_CONTEXT_BEFORE = 32
+const DIAGNOSTIC_CONTEXT_AFTER = 48
+
+export function erasedModuleDifference(
+  original: string,
+  candidate: string,
+): string | undefined {
+  const [baseline, proposed] = erasedModuleTrees(original, candidate, new Map())
+  if (baseline === proposed) {
+    return undefined
+  }
+
+  let offset = 0
+  while (baseline[offset] === proposed[offset]) {
+    offset += 1
+  }
+
+  const start = Math.max(0, offset - DIAGNOSTIC_CONTEXT_BEFORE)
+  const finish = offset + DIAGNOSTIC_CONTEXT_AFTER
+  const expected = baseline.slice(start, finish)
+  const actual = proposed.slice(start, finish)
+
+  return `Premier écart dans l’AST effacé. Original ${expected}. Offre ${actual}`
 }
 
 function eraseJsxTypes(source: string): string {
@@ -276,7 +268,7 @@ if (invokedDirectly) {
   const missingPaths = !originalPath || !candidatePath
   if (missingPaths || !pairedReports) {
     throw new Error(
-      'Usage: check-erased-module.mts ORIGINAL.mjs CANDIDATE.mts [BASELINE.json CANDIDATE.json]',
+      'Usage: check-erased-module.mts ORIGINAL.mjs CANDIDATE.mts [BASELINE_REPORT CANDIDATE_REPORT]',
     )
   }
 
@@ -290,11 +282,23 @@ if (invokedDirectly) {
     console.error('The TypeScript candidate changes the executable source.')
     process.exitCode = 1
   } else if (baselineReport && candidateReport) {
-    proveEqualTestOutcomes(
-      baselineReport,
-      candidateReport,
-      originalPath,
-      candidatePath,
-    )
+    if (baselineReport.endsWith('.tap') && candidateReport.endsWith('.tap')) {
+      const { sameNodeTestOutcomes } =
+        await import('./mechanical-node-outcomes.mts')
+      const baselineTap = readFileSync(baselineReport, 'utf8')
+      const candidateTap = readFileSync(candidateReport, 'utf8')
+      if (!sameNodeTestOutcomes(baselineTap, candidateTap)) {
+        throw new Error(
+          'The TypeScript candidate must pass the same Node tests.',
+        )
+      }
+    } else {
+      proveEqualTestOutcomes(
+        baselineReport,
+        candidateReport,
+        originalPath,
+        candidatePath,
+      )
+    }
   }
 }

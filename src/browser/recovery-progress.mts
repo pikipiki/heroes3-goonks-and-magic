@@ -43,7 +43,7 @@ export interface RecoveryInfo {
 }
 
 export interface RecoveryOptions {
-  readonly listSaves: () => readonly LocalSave[]
+  readonly listSaves: () => readonly Pick<LocalSave, 'name'>[]
   readonly command: (action: number, ...values: number[]) => void
   readonly onStatus?: (info: RecoveryInfo) => void
   readonly manual?: boolean

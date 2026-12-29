@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict'
 import { townServiceScreenCases } from './town-service-screen-cases.mjs'
-import { assertScreenIdentity } from './screen-identity-cases.mjs'
-import { assertTavernScreen, tavernScreenCases } from './tavern-screen-cases.mjs'
+import { assertScreenIdentity } from './screen-identity-cases.mts'
+import { assertTavernScreen, tavernScreenCases } from './tavern-screen-cases.mts'
 import { assertOnlineLobbyRemount, assertOnlineNotice, onlineNoticeScreenCases } from './online-notice-screen-cases.mjs'
 import { constructionScreenCases, showTownConstructionScreen } from './town-construction-screen-cases.mjs'
 import { assertCampaignClose, assertCampaignDialog, assertCampaignDialogReceipt, assertCampaignScreen, campaignDialogScreenCases, campaignScreenCases } from './campaign-screen-cases.mjs'
 import {
   commanderLevelScreenCases,
   assertCommanderLevelScreen,
-} from './commander-level-screen-cases.mjs'
+} from './commander-level-screen-cases.mts'
 import {
   campaignMediaScreenCases,
   assertCampaignMediaScreen,
@@ -32,7 +32,7 @@ import {
 import {
   troopEquipmentScreenCases,
   assertTroopEquipmentScreen,
-} from './troop-equipment-screen-cases.mjs'
+} from './troop-equipment-screen-cases.mts'
 import {
   battleInspectionScreenCases,
   assertBattleInspectionScreen,
@@ -44,7 +44,7 @@ import {
 import {
   henchmanScreenCases,
   assertHenchmanScreen,
-} from './henchman-screen-cases.mjs'
+} from './henchman-screen-cases.mts'
 import {
   adventureLoadingScreenCases,
   assertAdventureLoadingScreen,
@@ -61,11 +61,11 @@ import {
   onlineLoginScreenCases,
   assertOnlineLoginScreen,
 } from './online-login-screen-cases.mjs'
-import { marketScreenCases, assertMarketScreen } from './market-screen-cases.mjs'
+import { marketScreenCases, assertMarketScreen } from './market-screen-cases.mts'
 import {
   mageGuildScreenCases,
   assertMageGuildScreen,
-} from './mage-guild-screen-cases.mjs'
+} from './mage-guild-screen-cases.mts'
 import {
   assertProgressionReceipt, assertProgressionScreen, progressionScreenCases,
 } from './progression-screen-cases.mjs'

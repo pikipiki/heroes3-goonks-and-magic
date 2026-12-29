@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { extname, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { format, resolveConfig } from 'prettier'
 import typescript from 'typescript'
 import { z } from 'zod'
 
@@ -10,14 +11,31 @@ import {
   sameErasedJsxModule,
   sameErasedModule,
 } from './check-erased-module.mts'
+import { inferAssignmentAnnotations } from './infer-mechanical-assignments.mts'
 import { inferCandidates } from './infer-mechanical-parameters.mts'
 import { inferDictionaryAnnotations } from './infer-mechanical-dictionaries.mts'
+import { inferTypeImports } from './infer-mechanical-type-imports.mts'
 import { inferStyleAnnotations } from './infer-mechanical-style.mts'
+import { inferVitestCaseTypes } from './infer-mechanical-test-cases.mts'
+import {
+  lintMechanicalCandidate,
+  mechanicalLint,
+} from './mechanical-candidate-lint.mts'
 
-import type { CompilerOptions, Diagnostic, Program } from 'typescript'
+import {
+  compilerDiagnostics,
+  compilerOptions,
+  virtualProject,
+} from './mechanical-typescript-project.mts'
+
+import type { CompilerOptions } from 'typescript'
+
+export {
+  checkVirtualTypescript,
+  virtualProject,
+} from './mechanical-typescript-project.mts'
 
 const REPOSITORY = fileURLToPath(new URL('../..', import.meta.url))
-const QUALITY_CONFIG = resolve(REPOSITORY, 'tsconfig.quality.json')
 const SCOPE_COMMAND = 'tests/quality/scope-reconcile.mjs'
 const BATCH_SIZE = 50
 const REPLACEMENT_SUFFIX = new Map([
@@ -82,45 +100,6 @@ function replacement(path: string): string {
   return resolve(REPOSITORY, path.slice(0, -suffix.length) + target)
 }
 
-function diagnosticText(diagnostic: Diagnostic): string {
-  const message = typescript.flattenDiagnosticMessageText(
-    diagnostic.messageText,
-    '\n',
-  )
-  const { file, start, code } = diagnostic
-  if (!file || start === undefined) {
-    return `TS${code}: ${message}`
-  }
-
-  const location = file.getLineAndCharacterOfPosition(start)
-  const filename = relative(REPOSITORY, file.fileName)
-
-  return `${filename}(${location.line + 1},${location.character + 1}): TS${code}: ${message}`
-}
-
-function compilerOptions(): CompilerOptions {
-  const read = typescript.readConfigFile(
-    QUALITY_CONFIG,
-    typescript.sys.readFile,
-  )
-  if (read.error) {
-    throw new Error(diagnosticText(read.error))
-  }
-
-  const config: unknown = read.config
-  const parsed = typescript.parseJsonConfigFileContent(
-    config,
-    typescript.sys,
-    REPOSITORY,
-  )
-  const [first] = parsed.errors
-  if (first) {
-    throw new Error(diagnosticText(first))
-  }
-
-  return parsed.options
-}
-
 function assertionsBeforeCompile(
   path: string,
   target: string,
@@ -141,68 +120,6 @@ function assertionsBeforeCompile(
   }
 }
 
-function virtualProject(
-  virtual: ReadonlyMap<string, string>,
-  options: CompilerOptions,
-): Program {
-  const host = typescript.createCompilerHost(options)
-  const nativeGetSourceFile = host.getSourceFile
-  const nativeFileExists = host.fileExists
-  const nativeReadFile = host.readFile
-
-  host.getSourceFile = function getSourceFile(
-    name,
-    language,
-    onError,
-    create,
-  ): typescript.SourceFile | undefined {
-    const source = virtual.get(name)
-    if (source !== undefined) {
-      return typescript.createSourceFile(name, source, language, true)
-    }
-
-    return nativeGetSourceFile(name, language, onError, create)
-  }
-
-  host.fileExists = function fileExists(name): boolean {
-    return virtual.has(name) || nativeFileExists(name)
-  }
-
-  host.readFile = function readFile(name): string | undefined {
-    return virtual.get(name) ?? nativeReadFile(name)
-  }
-
-  const engineContracts = [
-    resolve(REPOSITORY, 'src/browser/battle-sprite-bounds.d.mts'),
-    resolve(REPOSITORY, 'src/browser/engine-globals.d.mts'),
-  ]
-  const rootNames = [...virtual.keys(), ...engineContracts]
-  const project = typescript.createProgram(rootNames, options, host)
-
-  return project
-}
-
-export function checkVirtualTypescript(
-  virtual: ReadonlyMap<string, string>,
-  options = compilerOptions(),
-): Map<string, string[]> {
-  const results = new Map<string, string[]>()
-  const project = virtualProject(virtual, options)
-  const diagnostics = typescript.getPreEmitDiagnostics(project)
-  for (const diagnostic of diagnostics) {
-    const file = diagnostic.file?.fileName
-    if (!file) {
-      throw new Error(diagnosticText(diagnostic))
-    }
-
-    const existing = results.get(file) ?? []
-    existing.push(diagnosticText(diagnostic))
-    results.set(file, existing)
-  }
-
-  return results
-}
-
 function inferredCandidates(
   virtual: ReadonlyMap<string, string>,
   options: CompilerOptions,
@@ -211,7 +128,7 @@ function inferredCandidates(
   const inferred = new Map([...virtual, ...annotated])
   const initial = virtualProject(inferred, options)
   const initialChecker = initial.getTypeChecker()
-  const dictionaries = new Map<string, string>()
+  const localAnnotations = new Map<string, string>()
   for (const [filename] of inferred) {
     const source = initial.getSourceFile(filename)
     if (!source) {
@@ -224,15 +141,31 @@ function inferredCandidates(
       initialChecker,
       diagnostics,
     )
-    if (candidate !== source.text) {
-      dictionaries.set(filename, candidate)
+    const annotated =
+      candidate === source.text
+        ? inferAssignmentAnnotations(source, initialChecker, diagnostics)
+        : candidate
+    const parsed =
+      annotated === source.text
+        ? source
+        : typescript.createSourceFile(
+            filename,
+            annotated,
+            typescript.ScriptTarget.Latest,
+            true,
+          )
+    const localCandidate = inferVitestCaseTypes(parsed)
+    if (localCandidate !== source.text) {
+      localAnnotations.set(filename, localCandidate)
     }
   }
 
-  const project =
-    dictionaries.size === 0
+  const localSources = new Map([...inferred, ...localAnnotations])
+  const localProject =
+    localAnnotations.size === 0
       ? initial
-      : virtualProject(new Map([...inferred, ...dictionaries]), options)
+      : virtualProject(localSources, options)
+  const project = inferTypeImports(localProject, localSources)
   const checker = project.getTypeChecker()
   const changes = new Map<string, string>()
   for (const [filename, original] of virtual) {
@@ -271,11 +204,46 @@ function inferredCandidates(
   return changes
 }
 
-function typecheck(
+async function formatCandidates(
+  candidates: ReadonlyMap<string, string>,
+  originals: ReadonlyMap<string, string>,
+  diagnostics: Map<string, string[]>,
+): Promise<Map<string, string>> {
+  const formatted = new Map<string, string>()
+  for (const [filename, source] of candidates) {
+    if (diagnostics.has(filename)) {
+      continue
+    }
+
+    const original = originals.get(filename)
+    if (original === undefined) {
+      throw new Error('Missing JavaScript predecessor for ' + filename)
+    }
+
+    const config = await resolveConfig(filename)
+    const text = await format(source, { ...config, filepath: filename })
+    const compare = filename.endsWith('.tsx')
+      ? sameErasedJsxModule
+      : sameErasedModule
+    if (compare(original, text)) {
+      formatted.set(filename, text)
+    } else {
+      diagnostics.set(filename, ['Formatting changed the executable syntax'])
+    }
+  }
+
+  return formatted
+}
+
+async function typecheck(
   batch: readonly string[],
   options: CompilerOptions,
   annotate: boolean,
-): { diagnostics: Map<string, string[]>; annotations: Map<string, string> } {
+  verifyLint: boolean,
+): Promise<{
+  diagnostics: Map<string, string[]>
+  annotations: Map<string, string>
+}> {
   const virtual = new Map<string, string>()
   const results = new Map<string, string[]>()
   for (const path of batch) {
@@ -292,23 +260,50 @@ function typecheck(
   const annotations = annotate
     ? inferredCandidates(virtual, options)
     : new Map<string, string>()
-  const checked = checkVirtualTypescript(
-    new Map([...virtual, ...annotations]),
+  const candidates = new Map([...virtual, ...annotations])
+  const project = virtualProject(candidates, options)
+  const checked = compilerDiagnostics(project)
+  const diagnostics = new Map([...results, ...checked])
+  if (!verifyLint) {
+    return { diagnostics, annotations }
+  }
+
+  const formatted = await formatCandidates(candidates, virtual, diagnostics)
+  const lintProject = virtualProject(
+    new Map([...candidates, ...formatted]),
     options,
   )
-  const diagnostics = new Map([...results, ...checked])
+  const lint = mechanicalLint(REPOSITORY, lintProject)
+  for (const path of batch) {
+    const target = replacement(path)
+    const text = formatted.get(target)
+    if (text !== undefined) {
+      const name = relative(REPOSITORY, target)
+      const problems = await lintMechanicalCandidate(lint, path, name, text)
+      if (problems.length > 0) {
+        diagnostics.set(target, problems)
+      }
+    }
+  }
 
-  return { diagnostics, annotations }
+  return { diagnostics, annotations: formatted }
 }
 
-function main(requested: readonly string[]): void {
+async function main(requested: readonly string[]): Promise<void> {
   const annotate = requested.includes('--annotate')
-  const paths = requested.filter((path) => path !== '--annotate')
+  const verifyLint = requested.includes('--lint')
+  const flags = new Set(['--annotate', '--lint'])
+  const paths = requested.filter((path) => !flags.has(path))
   const selected = candidates(paths)
   const options = compilerOptions()
   for (let start = 0; start < selected.length; start += BATCH_SIZE) {
     const batch = selected.slice(start, start + BATCH_SIZE)
-    const { diagnostics, annotations } = typecheck(batch, options, annotate)
+    const { diagnostics, annotations } = await typecheck(
+      batch,
+      options,
+      annotate,
+      verifyLint,
+    )
     for (const path of batch) {
       const target = replacement(path)
       const messages = diagnostics.get(target) ?? []
@@ -325,5 +320,5 @@ function main(requested: readonly string[]): void {
 
 const entry = resolve(process.argv[1] ?? '')
 if (entry === fileURLToPath(import.meta.url)) {
-  main(process.argv.slice(2))
+  await main(process.argv.slice(2))
 }

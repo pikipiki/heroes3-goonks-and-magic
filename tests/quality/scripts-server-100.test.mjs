@@ -111,7 +111,7 @@ async function mountPreviewServer(config) {
       hash: state.hashMatches ? 'goodhash' : 'otherhash',
     }),
   }))
-  vi.doMock('../../scripts/page.mjs', () => ({
+  vi.doMock('../../scripts/page.mts', () => ({
     renderPage: () =>
       '<script src="vcmiclient.wasm"></script><script src="vcmiclient.data"></script>',
   }))
@@ -128,7 +128,7 @@ afterEach(() => {
   vi.doUnmock('node:fs')
   vi.doUnmock('node:http')
   vi.doUnmock('../../scripts/assets.mjs')
-  vi.doUnmock('../../scripts/page.mjs')
+  vi.doUnmock('../../scripts/page.mts')
   vi.restoreAllMocks()
 
   while (temporaryDirs.length) {

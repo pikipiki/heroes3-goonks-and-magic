@@ -4,7 +4,7 @@ import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { openLocalSite } from './local-site.mjs'
 import { action, actionsOf } from './native-battle-steps.mjs'
 import { followPublishedState } from './native-published-state.mjs'
-import { openSavedProfile } from './saved-profile.mjs'
+import { openSavedProfile } from './saved-profile.mts'
 import { silenceTestAudio } from './silent-audio.mjs'
 
 const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8777'

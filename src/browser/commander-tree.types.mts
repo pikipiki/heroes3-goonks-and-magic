@@ -22,6 +22,13 @@ export interface CommanderTree {
   readonly selectedSkill?: number | null
 }
 
+export type CommanderAbilityRequirements = Pick<
+  CommanderAbility,
+  'learned' | 'requires'
+>
+
+export type CommanderMastery = Pick<CommanderTree, 'masterRank' | 'skills'>
+
 export interface CommanderTreeOptions {
   readonly filter?: number | null
   readonly expanded?: readonly number[] | null

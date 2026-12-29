@@ -1,44 +1,30 @@
 import { spellbookOrders } from './engine/battle-orders.mjs'
+
 import type { NativeCommand } from './battle-state.mjs'
+import type {
+  NativeSpell,
+  PagedSpell,
+  PendingCast,
+  SpellBookPage,
+  SpellScroll,
+  SpellScrollImplementation,
+} from './spell-scroll.types.mjs'
 
-export interface NativeSpell {
-  readonly id: number
-}
-
-export type PagedSpell<Spell extends NativeSpell> = Spell & {
-  readonly nativePage: number
-}
-
-export interface SpellBookPage<Spell extends NativeSpell> {
-  readonly page?: number | null
-  readonly pages?: number
-  readonly school?: number
-  readonly combatSpells?: boolean
-  readonly inCombat?: boolean
-  readonly scrollable?: boolean
-  readonly spells?: readonly Spell[] | null
-}
-
-export type SpellBookScroll<Spell extends NativeSpell> =
-  SpellBookPage<Spell> & { readonly spells: readonly PagedSpell<Spell>[] }
-
-interface PendingCast {
-  readonly spell: { readonly nativePage: number }
-  readonly run: () => void
-}
-
-export interface SpellScroll<Spell extends NativeSpell> {
-  reset(): void
-  accept<Book extends SpellBookPage<Spell>>(
-    book: Book,
-    identity: unknown,
-  ): Book & SpellBookScroll<Spell>
-  choose(spell: PendingCast['spell'], run: PendingCast['run']): void
-}
+export type {
+  NativeSpell,
+  PagedSpell,
+  SpellBookPage,
+  SpellBookScroll,
+  SpellScroll,
+} from './spell-scroll.types.mjs'
 
 export function createSpellScroll<Spell extends NativeSpell>(
   command: NativeCommand,
-): SpellScroll<Spell> {
+): SpellScroll<Spell>
+
+export function createSpellScroll<Spell extends NativeSpell>(
+  command: NativeCommand,
+): SpellScrollImplementation<Spell> {
   let key: string | null = null
   let current: SpellBookPage<Spell> = {}
   let pages = new Map<number, readonly PagedSpell<Spell>[]>()

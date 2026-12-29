@@ -95,8 +95,8 @@ function effectOf(key: string, faction: string): Effect {
   return namedEffects.get(key) ?? 'generic'
 }
 
-export function buildingFunctionSummary(
-  building: SummarizedBuilding,
+export function buildingFunctionSummary<Building extends SummarizedBuilding>(
+  building: Building,
   faction: string | undefined,
   language = 'en',
 ): string {

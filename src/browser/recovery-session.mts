@@ -11,7 +11,7 @@ import {
   type RecoveryOptions,
   type Settings,
 } from './recovery-progress.mjs'
-import { findSave, type LocalSave } from './recovery-saves.mjs'
+import { findSave } from './recovery-saves.mjs'
 import { uiText } from './ui/material-components.mjs'
 
 const choiceDuration = 1800
@@ -59,7 +59,7 @@ function openFromMenu(settings: Settings, progress: Progress) {
 
 function createSaveChoice(settings: Settings, progress: Progress) {
   const { command, listSaves } = settings
-  let candidates: readonly LocalSave[] = []
+  let candidates: ReturnType<Settings['listSaves']> = []
 
   function select(state: NativeState) {
     const entry = findSave(candidates, state.maps)

@@ -276,7 +276,7 @@ export const coveredModules = [
   'work/browser-tests/build-goonk.mjs',
   'work/browser-tests/git-browser-reference.mts',
   'work/browser-tests/server.mjs',
-  'work/browser-tests/screen-capture-process.mjs',
+  'work/browser-tests/screen-capture-process.mts',
   'work/browser-tests/static-server.mjs',
   'work/browser-tests/silent-audio.mjs',
   'work/browser-tests/worker-coverage.mjs',

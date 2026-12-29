@@ -3,4 +3,6 @@ import type { Rule } from 'eslint'
 export function restrictIdentifier(
   identifier: string | readonly string[],
   message: string,
-): Rule.RuleModule
+): Rule.RuleModule & {
+  readonly meta: NonNullable<Rule.RuleModule['meta']>
+}

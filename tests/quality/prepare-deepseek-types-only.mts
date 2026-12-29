@@ -1,0 +1,206 @@
+import { execFileSync } from 'node:child_process'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { dirname, relative, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+import typescript from 'typescript'
+import { z } from 'zod'
+
+import { mechanicalHints } from './deepseek-mechanical-hints.mts'
+import { inferVitestCaseTypes } from './infer-mechanical-test-cases.mts'
+import {
+  compilerDiagnostics,
+  compilerOptions,
+  virtualProject,
+} from './mechanical-typescript-project.mts'
+
+import { referenceSignatures } from './deepseek-reference-signatures.mts'
+
+import type { SourceFile } from 'typescript'
+
+const ROOT = fileURLToPath(new URL('../..', import.meta.url))
+const ACTIVE = z.object({
+  active_source: z.array(z.string()),
+  active_tool: z.array(z.string()),
+  active_test: z.array(z.string()),
+  design_prototype: z.array(z.string()),
+})
+const SOURCE =
+  /^(?:scripts\/|tests\/|tools\/|work\/browser-tests\/|docs\/design-prototypes\/|docs\/ui-audit\/).*\.mjs$/u
+
+function activeScope(): z.infer<typeof ACTIVE> {
+  const serialized = execFileSync(
+    process.execPath,
+    ['tests/quality/scope-reconcile.mjs', '--javascript-scope'],
+    { cwd: ROOT, encoding: 'utf8' },
+  )
+  const decoded: unknown = JSON.parse(serialized)
+
+  return ACTIVE.parse(decoded)
+}
+
+function committedSource(filename: string): string {
+  const working = readFileSync(resolve(ROOT, filename), 'utf8')
+  const committed = execFileSync('git', ['show', 'HEAD:' + filename], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  })
+  if (working !== committed) {
+    throw new Error('Review the uncommitted changes before sending ' + filename)
+  }
+
+  return working
+}
+
+function dependencies(filename: string, known: ReadonlySet<string>): string[] {
+  const source = readFileSync(resolve(ROOT, filename), 'utf8')
+  const { importedFiles } = typescript.preProcessFile(source, true, true)
+  const paths = importedFiles.map(({ fileName }) =>
+    relative(ROOT, resolve(ROOT, dirname(filename), fileName)),
+  )
+
+  return paths.filter((dependency) => known.has(dependency))
+}
+
+function orderHelpers(scope: z.infer<typeof ACTIVE>): string[] {
+  const tooling = scope.active_source.concat(scope.active_tool)
+  const active = tooling
+    .concat(scope.active_test)
+    .filter((filename) => SOURCE.test(filename))
+  const candidates = new Set(
+    active.filter((filename) => !filename.endsWith('.test.mjs')),
+  )
+  const incoming = new Map<string, number>()
+  for (const filename of active) {
+    for (const dependency of dependencies(filename, candidates)) {
+      incoming.set(dependency, (incoming.get(dependency) ?? 0) + 1)
+    }
+  }
+
+  const helpers = new Set(
+    tooling.filter((filename) => candidates.has(filename)),
+  )
+  for (const dependency of incoming.keys()) {
+    helpers.add(dependency)
+  }
+
+  const visiting = new Set<string>()
+  const ordered = new Set<string>()
+
+  function visit(filename: string): void {
+    if (visiting.has(filename) || ordered.has(filename)) {
+      return
+    }
+
+    visiting.add(filename)
+    for (const dependency of dependencies(filename, helpers)) {
+      visit(dependency)
+    }
+
+    visiting.delete(filename)
+    ordered.add(filename)
+  }
+
+  const priorities = [...helpers].sort(
+    (first, second) => (incoming.get(second) ?? 0) - (incoming.get(first) ?? 0),
+  )
+  for (const filename of priorities) {
+    visit(filename)
+  }
+
+  return [...ordered]
+}
+
+function literalCaseHints(
+  source: SourceFile,
+): { line: number; text: string }[] {
+  const candidate = inferVitestCaseTypes(source)
+  if (candidate === source.text) {
+    return []
+  }
+
+  const original = source.text.split('\n')
+  const lines = candidate.split('\n')
+  const hints = []
+  for (const [index, text] of lines.entries()) {
+    if (original[index] !== text) {
+      hints.push({ line: index + 1, text: text.trim() })
+    }
+  }
+
+  return hints
+}
+
+function prepare(
+  requested: readonly string[],
+  output: string,
+  withHints: boolean,
+): void {
+  const scope = activeScope()
+  const activeFiles = Object.values(scope).flat()
+  const active = new Set(activeFiles)
+  const files = requested.length === 0 ? orderHelpers(scope) : requested
+  const originals = new Map<string, string>()
+  const typed = new Map<string, string>()
+  for (const filename of files) {
+    if (!active.has(filename) || !SOURCE.test(filename)) {
+      throw new Error('Source hors périmètre actif : ' + filename)
+    }
+
+    const source = committedSource(filename)
+    const target = filename.replace(/\.mjs$/u, '.mts')
+    originals.set(filename, source)
+    typed.set(resolve(ROOT, target), source)
+  }
+
+  const options = compilerOptions()
+  const project = virtualProject(typed, options)
+  const errors = compilerDiagnostics(project)
+  const hints = withHints ? mechanicalHints(typed, options, errors) : undefined
+  const entries = []
+  for (const [filename, source] of originals) {
+    const target = filename.replace(/\.mjs$/u, '.mts')
+    const absolute = resolve(ROOT, target)
+    const parsed = project.getSourceFile(absolute)
+    if (!parsed) {
+      throw new Error('Missing compiler source ' + target)
+    }
+
+    entries.push({
+      input_path: filename,
+      output_path: target,
+      source,
+      diagnostics: errors.get(absolute) ?? [],
+      references: referenceSignatures(parsed, project),
+      case_type_hints: literalCaseHints(parsed),
+      mechanical_type_hints: withHints
+        ? (hints?.get(absolute) ?? null)
+        : undefined,
+    })
+  }
+
+  writeFileSync(output, JSON.stringify(entries, null, 2) + '\n', {
+    mode: 0o600,
+  })
+}
+
+const [, , output, ...argumentsList] = process.argv
+const withHints = argumentsList.includes('--mechanical-hints')
+const requested = argumentsList.filter(
+  (argument) => argument !== '--mechanical-hints',
+)
+if (!output) {
+  throw new Error(
+    'Usage: prepare-deepseek-types-only.mts OUTPUT.json [--mechanical-hints] [SOURCE.mjs ...]',
+  )
+}
+
+if (requested.length === 0) {
+  writeFileSync(
+    output,
+    JSON.stringify(orderHelpers(activeScope()), null, 2) + '\n',
+    { mode: 0o600 },
+  )
+} else {
+  prepare(requested, output, withHints)
+}
