@@ -1107,3 +1107,13 @@ L’essai du lanceur sur le port mécanique de la capture d’écran
 confirme l’AST effacé, le lint, le strict et les dix mêmes cas.
 Cet essai est distinct des offres et n’a modifié aucun fichier
 suivi de la branche.
+
+La branche de travail `e48c5f037` porte les contrats natifs et les
+reçus ERA. L’AST effacé et le cas Node du port Wayfarer sont
+identiques. Le contrôle ERA passe avec huit cas verts et le saut
+existant des sources TUM externes. Le consolidateur inclut les
+reçus après un rejeu identique et vérifie l’inventaire. Le port
+des machines de guerre n’est pas intégré. Le paquet local bloque
+la version JavaScript avant le menu, avec des refus CSP lors du
+second essai Chromium. Les deux déclarations partagées ont passé
+le strict et le témoin de réception des états du moteur.
