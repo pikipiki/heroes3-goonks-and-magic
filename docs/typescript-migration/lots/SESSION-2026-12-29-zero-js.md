@@ -1178,3 +1178,10 @@ poursuit la réconciliation. Le brouillon des variantes d’équipement
 est différé dans `contrat-equipement-variantes`. Les 37 cas ciblés
 passent, mais le brouillon révèle des entrées volontairement
 incomplètes dans les tests sans débloquer de port mécanique.
+
+La vague `vague50-seuil8` a rejoué 9 ports et 32 cas à l’identique.
+Le port des Dragonlings provient du rejeu mécanique après typage du contrat.
+Le lot compte 68 ports et 1068 fichiers JavaScript actifs.
+Les reçus GitHub vérifiés vont de `52548910163` à `52563520828`.
+Les autres offres restent différées avec leurs diagnostics.
+Poursuivre les vagues et qualifier le lot groupé avant publication.
