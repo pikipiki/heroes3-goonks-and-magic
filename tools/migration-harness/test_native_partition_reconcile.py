@@ -41,7 +41,7 @@ class NativePartitionTests(unittest.TestCase):
 class MissingConfigTests(unittest.TestCase):
     def setUp(self):
         self.relative='tests/quality/vitest.config.mjs';self.path='/checkout/'+self.relative
-        self.hashes={self.relative:'a'*64,'tests/quality/covered-modules.mjs':'b'*64}
+        self.hashes={self.relative:'a'*64,'tests/quality/covered-modules.mts':'b'*64}
         self.native={'path':self.path,'statementMap':{'0':{'start':{'line':1}}},'fnMap':{'0':{}},'branchMap':{'0':{'locations':[{}]}},'s':{'0':1},'f':{'0':1},'b':{'0':[1]}}
         self.metrics={key:{'total':1,'covered':1,'skipped':0,'pct':100} for key in ('lines','statements','functions','branches')}
         self.raw=json.dumps({self.path:self.native}).encode();self.summary=json.dumps({self.path:self.metrics,'total':self.metrics}).encode()
@@ -59,7 +59,7 @@ class MissingConfigTests(unittest.TestCase):
         self.prior['/different/'+self.relative]={}
         with self.assertRaises(ValueError):self.merge()
     def test_reject_different_dependency_and_run(self):
-        self.proof['source_hashes']={**self.hashes,'tests/quality/covered-modules.mjs':'c'*64}
+        self.proof['source_hashes']={**self.hashes,'tests/quality/covered-modules.mts':'c'*64}
         with self.assertRaises(ValueError):self.merge()
         self.proof['source_hashes']=self.hashes;self.proof['run']='43'
         with self.assertRaises(ValueError):self.merge()

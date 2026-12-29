@@ -136,7 +136,7 @@ function enableChildCoverage(env, { root, files }) {
   const snapshots = files.map((file) =>
     snapshot(file, `sources/${file.projectPath}`),
   )
-  const generated = join(root, quality, 'covered-modules.mjs')
+  const generated = join(root, quality, 'covered-modules.mts')
   const ignored = []
 
   if (existsSync(generated)) {
@@ -144,7 +144,7 @@ function enableChildCoverage(env, { root, files }) {
     const digest = sha256(readFileSync(generated))
 
     ignored.push(
-      snapshot({ fixtureUrl, sha256: digest }, 'ignored/covered-modules.mjs'),
+      snapshot({ fixtureUrl, sha256: digest }, 'ignored/covered-modules.mts'),
     )
   }
 
@@ -284,7 +284,7 @@ function makeInventoryExample(root) {
   put(root, inventory, csv + 'notes.txt,txt,docs,unused,1,archive\n')
   put(
     root,
-    `${quality}covered-modules.mjs`,
+    `${quality}covered-modules.mts`,
     "export const coveredModules = ['scripts/complete.mjs', 'generated/web/unused.mjs']\n",
   )
   put(
@@ -329,7 +329,7 @@ test('coverage inventory rejects wrong CSV columns and invalid active source fie
   withFixture('inventory', (fixture) => {
     put(
       fixture.root,
-      `${quality}covered-modules.mjs`,
+      `${quality}covered-modules.mts`,
       'export const coveredModules = []\n',
     )
     put(fixture.root, inventory, 'invalid,header\n')

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import typescript from 'typescript'
 import { defineConfig } from 'vitest/config'
 import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
-import { coveredModules } from './covered-modules.mjs'
+import { coveredModules } from './covered-modules.mts'
 import type { Plugin } from 'vitest/config'
 
 const WEB_PREFIX = `web${sep}`

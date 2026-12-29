@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { coveredModules } from './covered-modules.mjs'
+import { coveredModules } from './covered-modules.mts'
 
 const projectRoot = fileURLToPath(new URL('../..', import.meta.url))
 const qualityDirectory = fileURLToPath(new URL('.', import.meta.url))

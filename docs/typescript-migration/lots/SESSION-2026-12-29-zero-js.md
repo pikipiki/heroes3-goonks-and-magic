@@ -719,3 +719,10 @@ association des opérations ou une autre chaîne optionnelle reste refusée.
 Les empreintes historiques restent dans l’inventaire ERA. Les chemins
 vers les tests convertis sont vérifiés par le reçu de renommage, puis
 l’inventaire entier est régénéré sur les mêmes données TUM.
+
+Le catalogue des modules de couverture passe en TypeScript. Les 1115
+entrées gardent leur ordre et leur contenu, avec le chemin typé du
+catalogue lui-même. Les 51 cas Vitest gardent leurs résultats et les
+18 tests Python du rapprochement passent. Les trois cas du témoin natif
+utilisent les trois projets Vitest existants, le chemin du stockage
+actuel et la vraie sortie MUI. Le témoin mesure les seuils déjà en place.

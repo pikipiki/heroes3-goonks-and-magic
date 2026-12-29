@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
-import {coveredModules} from './covered-modules.mjs';
+import {coveredModules} from './covered-modules.mts';
 
 const report = process.argv[2] ?? new URL('./coverage/coverage-summary.json', import.meta.url);
 const coverage = JSON.parse(readFileSync(report, 'utf8'));

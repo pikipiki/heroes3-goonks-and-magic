@@ -70,7 +70,7 @@ async function measure(inventory: string, report: object): Promise<void> {
     readFileSync: readFile,
     writeFileSync: WRITE_OUTPUT,
   }))
-  vi.doMock('./covered-modules.mjs', () => ({ coveredModules: MODULES }))
+  vi.doMock('./covered-modules.mts', () => ({ coveredModules: MODULES }))
 
   await import('./coverage-inventory.mjs')
 }
@@ -78,7 +78,7 @@ async function measure(inventory: string, report: object): Promise<void> {
 afterEach(() => {
   vi.doUnmock('node:child_process')
   vi.doUnmock('node:fs')
-  vi.doUnmock('./covered-modules.mjs')
+  vi.doUnmock('./covered-modules.mts')
   vi.resetModules()
   vi.clearAllMocks()
 })

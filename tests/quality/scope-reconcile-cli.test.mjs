@@ -59,7 +59,7 @@ async function runCli(args, tracked = [modulePath]) {
 
   vi.doMock('node:child_process', () => ({ execFileSync: git }))
   vi.doMock('node:fs', () => ({ readFileSync: read }))
-  vi.doMock('./covered-modules.mjs', () => ({ coveredModules: [modulePath] }))
+  vi.doMock('./covered-modules.mts', () => ({ coveredModules: [modulePath] }))
 
   const output = vi.spyOn(console, 'log').mockImplementation(() => {})
 
@@ -80,7 +80,7 @@ afterEach(() => {
   process.exitCode = originalExitCode
   vi.doUnmock('node:child_process')
   vi.doUnmock('node:fs')
-  vi.doUnmock('./covered-modules.mjs')
+  vi.doUnmock('./covered-modules.mts')
   vi.restoreAllMocks()
   vi.resetModules()
 })

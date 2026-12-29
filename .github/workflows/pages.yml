@@ -140,7 +140,7 @@ jobs:
           node --input-type=module - <<'JS'
           import assert from 'node:assert/strict'
           import {execFileSync} from 'node:child_process'
-          import {coveredModules} from './tests/quality/covered-modules.mjs'
+          import {coveredModules} from './tests/quality/covered-modules.mts'
           const changes=new Set(execFileSync('git',['diff','--name-only',process.env.COVERAGE_EVIDENCE_SHA,'HEAD'],{encoding:'utf8'}).trim().split('\n'))
           assert.equal(coveredModules.length,1115)
           assert.deepEqual(coveredModules.filter(path=>changes.has(path)),[])

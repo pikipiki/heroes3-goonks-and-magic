@@ -96,17 +96,17 @@ function enableChildCoverage(env, { root, files }) {
   const snapshots = files.map((file) =>
     snapshot(file, `sources/${file.projectPath}`),
   )
-  const generated = join(root, quality, 'covered-modules.mjs')
+  const generated = join(root, quality, 'covered-modules.mts')
   const ignored = []
 
   if (existsSync(generated)) {
     const { fixtureUrl, sha256 } = sourceRecord(
       root,
-      quality + 'covered-modules.mjs',
+      quality + 'covered-modules.mts',
     )
 
     ignored.push(
-      snapshot({ fixtureUrl, sha256 }, 'ignored/covered-modules.mjs'),
+      snapshot({ fixtureUrl, sha256 }, 'ignored/covered-modules.mts'),
     )
   }
 
@@ -228,7 +228,7 @@ function reportFixture(fixture) {
   put(fixture.root, path, 'export const fixtureValue = 1\n')
   put(
     fixture.root,
-    quality + 'covered-modules.mjs',
+    quality + 'covered-modules.mts',
     `export const coveredModules = ['${path}']\n`,
   )
 

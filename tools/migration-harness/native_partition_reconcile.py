@@ -102,7 +102,7 @@ def reconcile_missing_config(global_raw, revision, authenticated_run, artifact, 
     this configuration is a required selected module before invocation.
     """
     relative = 'tests/quality/vitest.config.mjs'
-    dependency = 'tests/quality/covered-modules.mjs'
+    dependency = 'tests/quality/covered-modules.mts'
     require(set(source_hashes) == {relative, dependency}, 'unexpected config source scope')
     root = PurePosixPath(checkout_root)
     require(root.is_absolute() and '..' not in root.parts and str(root) == checkout_root, 'invalid trusted checkout root')

@@ -353,7 +353,7 @@ jobs:
           const libCoverage = load('istanbul-lib-coverage')
           const libReport = load('istanbul-lib-report')
           const reports = load('istanbul-reports')
-          const {coveredModules} = await import(pathToFileURL(join(root, 'tests/quality/covered-modules.mjs')))
+          const {coveredModules} = await import(pathToFileURL(join(root, 'tests/quality/covered-modules.mts')))
           const read = (name) => JSON.parse(readFileSync(join(temporary, name), 'utf8'))
           const candidate = read('measures/measure-candidate/coverage-final.json')
           const previous = read('measures/measure-previous/coverage-final.json')

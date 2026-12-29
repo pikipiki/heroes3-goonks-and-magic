@@ -25,7 +25,7 @@ async function withFixture(metrics, verify, { useDefault = false } = {}) {
     writeFileSync(source, 'export const fixture = 1\n')
     writeFileSync(report, JSON.stringify({ [source]: metrics }))
     vi.resetModules()
-    vi.doMock('./covered-modules.mjs', () => ({
+    vi.doMock('./covered-modules.mts', () => ({
       coveredModules: [fixtureModule],
     }))
     process.argv = useDefault
@@ -56,7 +56,7 @@ async function withFixture(metrics, verify, { useDefault = false } = {}) {
     await verify(() => import('./verify-coverage.mjs'))
   } finally {
     process.argv = previousArgv
-    vi.doUnmock('./covered-modules.mjs')
+    vi.doUnmock('./covered-modules.mts')
     vi.doUnmock('node:fs')
     vi.resetModules()
     rmSync(directory, { recursive: true, force: true })

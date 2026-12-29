@@ -282,7 +282,7 @@ export const coveredModules = [
   'work/browser-tests/worker-coverage.mjs',
   'tests/quality/browser-module-paths.mts',
   'tests/quality/browser-modules.mjs',
-  'tests/quality/covered-modules.mjs',
+  'tests/quality/covered-modules.mts',
   'tests/quality/eslint.config.mjs',
   ...battleModules,
   ...engineModules,

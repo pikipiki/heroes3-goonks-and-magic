@@ -12149,11 +12149,12 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/covered-modules.mjs": {
+  "tests/quality/covered-modules.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/coverage-inventory.mjs:6 (import); tests/quality/verify-coverage.mjs:3 (import); classification evidence, execution proof separate",
+    "evidence": "Inventaire des modules mesurés. Même liste dans le même ordre, avec le chemin TypeScript du catalogue lui-même.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/covered-modules.mjs"
   },
   "tests/quality/cpp-comment-ratchet.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",

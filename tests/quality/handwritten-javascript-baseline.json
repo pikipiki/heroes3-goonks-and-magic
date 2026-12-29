@@ -29,7 +29,7 @@
   "tests/fixtures/era-gameplay": 1,
   "tests/fixtures/package-manager-proof": 1,
   "tests/quality/.storybook": 2,
-  "tests/quality": 526,
+  "tests/quality": 525,
   "tests/quality/native-fixtures": 13,
   "tests/quality/qualification": 2,
   "tests/quality/stories": 2,

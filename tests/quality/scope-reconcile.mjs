@@ -4,7 +4,7 @@ import { relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isBrowserFacade } from './browser-facade.mts'
 import { isBrowserSource, storedModule } from './browser-module-paths.mts'
-import { coveredModules } from './covered-modules.mjs'
+import { coveredModules } from './covered-modules.mts'
 
 const roles = new Set([
   'active_source',
