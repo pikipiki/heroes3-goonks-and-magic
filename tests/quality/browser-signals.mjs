@@ -105,27 +105,27 @@ export function countedFiles(directory, count, pattern = /\.m?js$/u) {
   return Object.fromEntries(counts.filter(([, total]) => total))
 }
 
-function typedSuites(registry) {
+function typedSuites(registry, directory) {
   const suites = new Set()
   for (const [file, { javascriptPredecessor }] of Object.entries(registry)) {
     const predecessor = file.replace(/\.mts$/u, '.mjs')
-    const migrated = /^tests\/quality\/.+\.mts$/u.test(file)
+    const migrated = file.startsWith(directory + '/') && file.endsWith('.mts')
     if (migrated && javascriptPredecessor === predecessor) suites.add(file)
   }
   return suites
 }
 
-export function currentSignals(base) {
+export function countMigratedFiles(directory, count, base) {
   const registry = JSON.parse(
     readFileSync(repository + migrationRegistry, 'utf8'),
   )
-  const migrated = typedSuites(registry)
-  const counted = countedFiles('tests/quality', countSignals)
+  const migrated = typedSuites(registry, directory)
+  const counted = countedFiles(directory, count)
   const previous = previousReference(migrationRegistry, base)
   if (previous) {
-    const registeredBefore = typedSuites(previous)
+    const registeredBefore = typedSuites(previous, directory)
     const tracked = new Set(
-      git(['ls-files', '-z', '--', 'tests/quality']).split('\0'),
+      git(['ls-files', '-z', '--', directory]).split('\0'),
     )
     for (const file of registeredBefore) {
       if (tracked.has(file) && !migrated.has(file)) {
@@ -136,11 +136,14 @@ export function currentSignals(base) {
     }
   }
   for (const file of migrated) {
-    const total = countSignals(readFileSync(repository + file, 'utf8'), file)
+    const total = count(readFileSync(repository + file, 'utf8'), file)
     if (total) counted[file] = total
   }
   return counted
 }
+
+export const currentSignals = (base) =>
+  countMigratedFiles('tests/quality', countSignals, base)
 
 const readReference = (baseline) =>
   JSON.parse(readFileSync(repository + baseline, 'utf8'))

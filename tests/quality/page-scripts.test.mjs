@@ -18,10 +18,17 @@ vi.mock('./git-quality.mjs', () => ({
   git: (args) => checkout.git(args),
 }))
 
+vi.mock('./migration-renames.mts', async (importOriginal) => ({
+  ...(await importOriginal()),
+  verifiedMigrationRenames: () => new Map(),
+}))
+
 const { countPageScripts, reportPageScripts, scriptBaseline } =
   await import('./page-scripts.mjs')
 
 const scripted = 'work/browser-tests/scripted-e2e.mjs'
+const registry = 'docs/typescript-migration/inventory-current.json'
+const typed = 'work/browser-tests/scripted-e2e.mts'
 const base = 'a'.repeat(40)
 
 const writeReference = (counts) =>
@@ -33,13 +40,18 @@ const readReference = () =>
 beforeEach(() => {
   checkout.repository = mkdtempSync(join(tmpdir(), 'page-scripts-')) + '/'
 
-  for (const directory of ['tests/quality', 'work/browser-tests'])
+  for (const directory of [
+    'tests/quality',
+    'work/browser-tests',
+    'docs/typescript-migration',
+  ])
     mkdirSync(checkout.repository + directory, { recursive: true })
 
   writeFileSync(
     checkout.repository + scripted,
     "const markup = '<script>document.title</script>'\n",
   )
+  writeFileSync(checkout.repository + registry, '{}')
   checkout.git = vi.fn(([action]) =>
     action === 'ls-files' ? `${scripted}\0` : '',
   )
@@ -66,6 +78,9 @@ it.each([
   ['document.title = 7', 0],
 ])('counts the page scripts in %s', (source, count) => {
   expect(countPageScripts(source, scripted)).toBe(count)
+  expect(countPageScripts('const state: number = 1\n' + source, typed)).toBe(
+    count,
+  )
 })
 
 it('refuses a source it cannot read', () => {
@@ -84,10 +99,12 @@ it('blocks additions and a raised reference', () => {
 
   expect(reportPageScripts([], undefined)).toBe(0)
 
-  checkout.git = ([action]) =>
-    ({ 'ls-files': `${scripted}\0`, 'ls-tree': scriptBaseline, show: '{}' })[
-      action
-    ]
+  checkout.git = ([action, ...args]) =>
+    ({
+      'ls-files': `${scripted}\0`,
+      'ls-tree': args.at(-1) === scriptBaseline ? scriptBaseline : '',
+      show: '{}',
+    })[action]
 
   expect(reportPageScripts([], base)).toBe(1)
   expect(console.error).toHaveBeenLastCalledWith(
@@ -106,4 +123,16 @@ it('lowers the reference on request but never raises it', () => {
 
   expect(reportPageScripts(['--prune-suppressions'], undefined)).toBe(1)
   expect(readReference()).toEqual({})
+
+  const migrated = { [typed]: { javascriptPredecessor: scripted } }
+
+  writeFileSync(checkout.repository + registry, JSON.stringify(migrated))
+  writeFileSync(
+    checkout.repository + typed,
+    "const markup: string = '<script>document.title</script>'\n",
+  )
+  writeReference({ [typed]: 2 })
+  checkout.git = ([action]) => (action === 'ls-files' ? `${typed}\0` : '')
+
+  expect(reportPageScripts([], undefined)).toBe(0)
 })

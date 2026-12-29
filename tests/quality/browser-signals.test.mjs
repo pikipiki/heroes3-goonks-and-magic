@@ -162,13 +162,17 @@ it('lowers the reference on request but never raises it', () => {
 it('counts a migrated suite and rejects removing its registration', () => {
   const migrated = 'tests/quality/converted.dom.test.mts'
   const original = 'tests/quality/converted.dom.test.mjs'
-  const tracked = `${dispatching}\0${quiet}\0${migrated}\0`
+  const typedQuiet = 'tests/quality/quiet.test.mts'
+  const tracked = `${dispatching}\0${quiet}\0${migrated}\0${typedQuiet}\0`
   const registry = JSON.stringify({
     [migrated]: { javascriptPredecessor: original },
+    [typedQuiet]: { javascriptPredecessor: 'tests/quality/quiet.test.mjs' },
+    [quiet]: { javascriptPredecessor: quiet },
   })
   const source = `import { signalWindow } from ${signals}; const target: Window = window; signalWindow('blur', target)`
 
   writeFileSync(checkout.repository + migrated, source)
+  writeFileSync(checkout.repository + typedQuiet, 'const quiet: number = 1')
   writeFileSync(checkout.repository + migrationRegistry, registry)
   checkout.git = ([action, , , , filename]) => {
     if (action === 'ls-files') return tracked

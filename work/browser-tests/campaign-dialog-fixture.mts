@@ -1,5 +1,7 @@
 import { openEngineBridge } from './engine-bridge-fixture.mjs'
 
+import type { Page } from 'playwright'
+
 const styles = [
   'mobile',
   'h3-theme',
@@ -28,19 +30,25 @@ export const sizes = [
   { width: 1024, height: 768 },
   { width: 1180, height: 820 },
 ]
-export const mapState = (campaignPending) => ({ mode: 'map', campaignPending })
-export const questState = (dialogPresentation) => ({
+export const mapState = (campaignPending: boolean) => ({
+  mode: 'map',
+  campaignPending,
+})
+export const questState = (dialogPresentation: unknown) => ({
   mode: 'dialog',
   dialogKind: 'source-campaign',
   campaignPending: true,
   dialogPresentation,
 })
 
-export async function openCampaignDialog(page) {
+export async function openCampaignDialog(page: Page) {
   const bridge = await openEngineBridge(page, {
     styles: styles.map((name) => name + '.css'),
     modules: [],
     markup,
   })
-  return { ...bridge, update: (...updates) => bridge.replace({ updates }) }
+  return {
+    ...bridge,
+    update: (...updates: unknown[]) => bridge.replace({ updates }),
+  }
 }

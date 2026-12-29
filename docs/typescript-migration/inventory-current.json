@@ -16619,10 +16619,11 @@
     "owner": "quality",
     "role": "removed"
   },
-  "work/browser-tests/campaign-dialog-fixture.mjs": {
-    "evidence": "work/browser-tests/wog-campaign-dialog-layout-e2e.mjs (import); classification evidence, execution proof separate",
+  "work/browser-tests/campaign-dialog-fixture.mts": {
+    "evidence": "Contrôle strict et même AST exécutable. Les deux parcours de dialogue archivés gardent leurs tests et leurs imports.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/campaign-dialog-fixture.mjs"
   },
   "work/browser-tests/campaign-journey-native-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/combat-1.txt; classification evidence, execution proof separate",

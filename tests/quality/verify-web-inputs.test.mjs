@@ -39,6 +39,7 @@ it('refuses a site prepared from another archive', async () => {
   filesystem.writeFileSync(preparer, "const archive='outputs/other.tar.gz'")
 
   await expect(verify()).rejects.toThrow('Review the engine archive')
+
   vi.resetModules()
 
   filesystem.writeFileSync(
@@ -50,6 +51,7 @@ it('refuses a site prepared from another archive', async () => {
   )
 
   await expect(verify()).rejects.toThrow('Review the engine archive')
+
   vi.resetModules()
 
   filesystem.writeFileSync(preparer, 'const archive = undefined')

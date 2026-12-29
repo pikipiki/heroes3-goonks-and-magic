@@ -1,5 +1,6 @@
 import { Linter } from 'eslint'
-import { countedFiles, reportCounts } from './browser-signals.mjs'
+import typescriptParser from '@typescript-eslint/parser'
+import { countMigratedFiles, reportCounts } from './browser-signals.mjs'
 
 export const scriptBaseline = 'tests/quality/page-script-baseline.json'
 const inlineScript = /<script\b(?![^>]*\bsrc\s*=)[^>]*>/giu
@@ -36,7 +37,10 @@ export function countPageScripts(source, filePath) {
     source,
     [
       {
-        files: ['**/*.{js,mjs}'],
+        files: ['**/*.{js,mjs,mts}'],
+        languageOptions: filePath.endsWith('.mts')
+          ? { parser: typescriptParser }
+          : {},
         plugins: { page: { rules: { scripts: embeddedCode } } },
         linterOptions: { noInlineConfig: true },
         rules: { 'page/scripts': 'error' },
@@ -49,15 +53,15 @@ export function countPageScripts(source, filePath) {
   return messages.filter(({ ruleId }) => ruleId).length
 }
 
-export const currentPageScripts = () =>
-  countedFiles('work/browser-tests', countPageScripts)
+export const currentPageScripts = (base) =>
+  countMigratedFiles('work/browser-tests', countPageScripts, base)
 
 export const reportPageScripts = (options, base) =>
   reportCounts(
     {
       baseline: scriptBaseline,
       label: 'page script accesses',
-      current: currentPageScripts(),
+      current: currentPageScripts(base),
     },
     options,
     base,

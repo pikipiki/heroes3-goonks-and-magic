@@ -733,3 +733,19 @@ d’archive, l’étape de préparation et la collecte des preuves CI lisent
 le même chemin. Les scénarios de déballage, de cache et de refus de
 l’archive gardent leurs cas. Les SHA des rapports historiques et des
 deux archives restent liés à la source typée.
+
+Le décompte des scripts incorporés dans les parcours suit désormais les
+fichiers TypeScript dont le registre indique le prédécesseur JavaScript.
+Les références comptent les mêmes accès, avec le même refus pour un
+compte augmenté. Les 42 cas des deux compteurs passent avec 100 % aux
+quatre mesures. Les deux rejeux compacts isolés sont restés sans verdict
+avant et après le port de la fixture. Les huit cas d’accessibilité et de
+disposition du commandant ont donné le même résultat de chaque côté.
+
+La fixture des dialogues de campagne passe en TypeScript en gardant ses
+quatre accès comptés aux scripts de page. Les deux parcours archivés
+rendent les mêmes verdicts sur Chromium et WebKit, chacun avec sept
+dimensions. Les candidats des états du recrutement, de la grotte et
+des améliorations mobiles restent en attente. Leurs parcours échouent
+déjà avec les sources JavaScript sur un attribut accessible, un libellé
+de langue ou la forme de la commande moteur.
