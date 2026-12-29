@@ -23,6 +23,10 @@ isolé compte 1044 fichiers JavaScript actifs. Les exports et les
 45 cas des cinq suites de registre sont identiques. Rejouer les
 parcours navigateur sur le lot final.
 
+L’outil `screen-capture-process` rejoint la préparation P08. La branche
+isolée compte 1043 fichiers JavaScript actifs. Les 32 cas de capture,
+de partitionnement et de preuves G2 sont identiques et verts.
+
 DeepSeek Flash produit les ports des scripts et des tests courants.
 Codex prépare les contrats partagés et les dépendances, améliore le
 harnais, relit les offres, vérifie les résultats et pilote les lots.

@@ -17485,12 +17485,6 @@
     "owner": "quality",
     "role": "removed"
   },
-  "work/browser-tests/screen-capture-process.mjs": {
-    "control": "vitest",
-    "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174",
-    "owner": "quality",
-    "role": "active_tool"
-  },
   "work/browser-tests/screen-dependency-recorder.mjs": {
     "control": "vitest",
     "evidence": "work/browser-tests/material-screen-matrix-e2e.mjs:1 (import); classification evidence, execution proof separate",
@@ -20216,5 +20210,12 @@
     "owner": "test-fixtures",
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/qualify-town-recruitment-states.mjs"
+  },
+  "work/browser-tests/screen-capture-process.mts": {
+    "control": "vitest",
+    "evidence": "Outil TypeScript. Parité du code et du contrat de capture vérifiée.",
+    "owner": "quality",
+    "role": "active_tool",
+    "javascriptPredecessor": "work/browser-tests/screen-capture-process.mjs"
   }
 }

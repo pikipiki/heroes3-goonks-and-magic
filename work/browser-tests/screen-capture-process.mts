@@ -7,7 +7,20 @@ const browserClosed =
 const screenshotFrozen =
   /^page\.screenshot: Timeout \d+ms exceeded\.\nCall log:\n(?:[ \t]+- .*\n)*[ \t]+- fonts loaded[ \t]*$/m
 
-export function runScreenCapture(runner, { cwd, env, label, destination }) {
+export function runScreenCapture(
+  runner: string,
+  {
+    cwd,
+    env,
+    label,
+    destination,
+  }: {
+    cwd: string
+    env: NodeJS.ProcessEnv
+    label: string
+    destination: string
+  },
+): void {
   const existingFiles = new Set(readdirSync(destination))
   for (const attempt of [1, 2]) {
     const result = spawnSync(process.execPath, [runner], {

@@ -1946,7 +1946,7 @@
   "work/browser-tests/remaining-g2-actions.mjs goonk/plainReturnedObjects": 2,
   "work/browser-tests/remaining-g2-actions.mjs goonk/simpleReturns": 1,
   "work/browser-tests/resource-rows-compare.mjs goonk/namedConditions": 1,
-  "work/browser-tests/screen-capture-process.mjs goonk/namedConditions": 1,
+  "work/browser-tests/screen-capture-process.mts goonk/namedConditions": 1,
   "work/browser-tests/screen-dependency-recorder.mjs goonk/plainReturnedObjects": 1,
   "work/browser-tests/select-upward-e2e.mjs goonk/namedConditions": 1,
   "work/browser-tests/server.mjs goonk/namedConditions": 2,

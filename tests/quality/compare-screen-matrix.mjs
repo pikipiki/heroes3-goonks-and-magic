@@ -6,7 +6,7 @@ import {
   matrixViewports,
   supplementalScreenSuites,
 } from '../../work/browser-tests/material-screen-cases.mjs'
-import { runScreenCapture } from '../../work/browser-tests/screen-capture-process.mjs'
+import { runScreenCapture } from '../../work/browser-tests/screen-capture-process.mts'
 import { isDeclaredVisualChange } from './visual-changes.mjs'
 import { baselineShaFile, screensToCapture } from './visual/ci-impact.mjs'
 import { parseImageName } from './visual/dependency-map.mjs'

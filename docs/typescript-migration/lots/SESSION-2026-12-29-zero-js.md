@@ -1899,3 +1899,19 @@ et `registres-verifies.json`, SHA-256
 `a48b5f254990cd0daa3832d0c8482fff6872ebc508429034afed9450022e6c49`.
 Les exécutables Chromium et WebKit sont absents de cette copie locale.
 Les parcours navigateur seront rejoués dans la qualification du lot exact.
+
+Le port mécanique P08 de `work/browser-tests/screen-capture-process.mjs`
+est intégré à la branche de préparation. L’AST exécutable est
+identique. Les imports, l’observateur du comparateur, la couverture,
+les sources G2 et la référence de lisibilité désignent le chemin
+TypeScript. Les 32 cas des trois suites de capture, de partitionnement
+et de preuves G2 conservent leurs noms et résultats. Le contrôle
+global des signaux, le lint indexé, le format et le strict qualité
+passent. Aucun chemin gelé ne change. La branche isolée compte 1043
+fichiers JavaScript actifs.
+Le rapport local `candidat-screen-capture/tests-verifies.json` porte
+le SHA-256 `ac4a56c3cc1dc4dcdc948cbdad90491ea5b166870fe6dc026606c5575039154c`.
+Le rejeu groupé P08 vérifie aussi l’observateur et les 16 cas de
+partitionnement avant d’intégrer ce port. Dédupliquer le déplacement
+si la préparation et le rejeu sont réunis. Rejouer le lot exact
+avant publication.

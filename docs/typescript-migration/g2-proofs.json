@@ -2894,7 +2894,7 @@
       "work/browser-tests/online-login-screen-cases.mjs",
       "work/browser-tests/online-notice-screen-cases.mjs",
       "work/browser-tests/progression-screen-cases.mjs",
-      "work/browser-tests/screen-capture-process.mjs",
+      "work/browser-tests/screen-capture-process.mts",
       "work/browser-tests/screen-dependency-recorder.mjs",
       "work/browser-tests/screen-identity-cases.mts",
       "work/browser-tests/screen-identity-cases.types.mts",

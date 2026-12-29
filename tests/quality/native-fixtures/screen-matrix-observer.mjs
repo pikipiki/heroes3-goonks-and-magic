@@ -6,7 +6,7 @@ registerHooks({
   resolve(specifier, context, nextResolve) {
     if (
       context.parentURL === comparator &&
-      specifier.endsWith('/screen-capture-process.mjs')
+      specifier.endsWith('/screen-capture-process.mts')
     ) {
       return { shortCircuit: true, url: fixture.href }
     }
