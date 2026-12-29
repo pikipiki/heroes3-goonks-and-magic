@@ -1963,3 +1963,26 @@ envoi. Le suivant adapte le délai fournisseur au temps restant
 dans les dix minutes et reprend les 18 corrections P08 encore
 non lancées. Les 32 reçus précédents du dernier tour sont
 préservés. Les vagues P09 attendent la réconciliation complète.
+
+## Retour au runner normal et reprise P09
+
+Le dernier envoi sur `ubuntu-slim` a terminé avant le changement
+de runner. Ses neuf réponses ont été réconciliées et relues
+([52632964182](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52632964182)).
+Le dernier tour P08 totalise 41 réponses relues et aucun port
+accepté. Les neuf demandes restantes sont différées après un
+refus du contrôle automatique pour risque de doublon.
+
+Le workflow `generate` utilise `ubuntu-latest` avec une limite de
+20 minutes depuis `1f09313`. Il regroupe jusqu’à 32 fichiers en
+sous-groupes de huit, avec un audit complet du registre par lancement.
+Le code et les écritures historiques du registre restent intacts.
+La [cinquième vague P09](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52634935060)
+a démarré sur cette configuration. Revoir ses réponses avec le strict,
+l’AST effacé, le lint et le nombre exact de tests.
+
+Le rejeu public des suites passe sur `bf48ba545`. Le lot de 93 ports
+attend le précontrôle de `3db651b74` après répartition de la mesure de
+couverture sur huit machines avec un processus Vitest par machine.
+Les mêmes tests et seuils s’appliquent. Qualifier et publier ce lot
+avant de comptabiliser les 1043 fichiers JavaScript actifs sur main.

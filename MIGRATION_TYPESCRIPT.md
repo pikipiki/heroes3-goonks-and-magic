@@ -10,13 +10,14 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 1136 fichiers JavaScript actifs. Les preuves exactes sont
 [Pages 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
-Le deuxième lot est poussé sur `570c8b38a` avec 93 ports et 1043 fichiers
-actifs. La préparation est sur `migration/zero-js-build-ui-261229`.
-La branche de reprise `migration/zero-js-tools-ready-261229` rejoint
-`866810f90` après le dernier reçu de la vague P08 en cours et avant
-le premier envoi de la cinquième vague P09.
-Le préparateur de la branche `migration/zero-js-build-ui-261229`
-avance jusqu’à `866810f90` avec le même inventaire. Les types des
+Le deuxième lot contient 93 ports et ramènera le total actif à
+1043 fichiers. La branche de préparation `migration/zero-js-build-ui-261229`
+pointe sur `3db651b74`. Les suites du précontrôle passent sur
+`bf48ba545`. Le nouveau précontrôle répartit la couverture sur huit
+machines, avec un processus Vitest chacune. Qualifier la révision
+exacte après ce précontrôle, puis publier sur Pages et vérifier Safari.
+La branche des vagues `migration/zero-js-tools-ready-261229` pointe sur
+`bf48ba545`. Les types des
 fixtures réduisent de 657 les diagnostics sur 27 suites mobiles. Les
 signatures de Playwright en retirent 41 au total sur 101 parcours.
 Le projet qualité vérifie aussi les prototypes TypeScript. La passe
@@ -142,7 +143,7 @@ avant publication.
 La cinquième vague P09 contient 50 sources publiques distinctes
 et 409 cas de référence. La sélection écarte les cas où le parseur
 JSON reçoit directement un Buffer, cause fréquente des blocages de
-la quatrième vague. Elle attend la réconciliation du lot P08.
+la quatrième vague. Elle est partie après le rapprochement du dernier envoi slim.
 La sixième vague P09 de 50 sources et 349 cas attend le rejeu de la
 cinquième. Six outils P08 et 52 cas de référence sur 13 suites
 suivront. La septième vague P09 de 50 sources et 248 cas suivra ce
@@ -215,12 +216,20 @@ comptabilisées. Si le service devient indisponible durablement ou que
 son solde est épuisé, le consigner et reprendre directement.
 
 Le budget GitHub Actions du dépôt privé est de 10 USD au maximum.
-Les tâches de génération et de classification utilisent
-`ubuntu-slim` avec dix minutes de limite. L’essai par envoi unique
-est réconcilié. Un lancement peut regrouper deux groupes de huit
-requêtes au plus, avec rapprochement avant le groupe suivant.
-La classification est lancée à la demande. Les contrôles et les
-publications s’exécutent dans le dépôt public.
+La génération utilise `ubuntu-latest` avec une limite de 20 minutes.
+Un lancement regroupe jusqu’à 32 fichiers, avec huit appels simultanés
+au plus et une seule vérification complète du registre au démarrage.
+Le code et l’historique du registre restent intacts. Le workflow
+`classify` reste sur `ubuntu-slim`, limité à dix minutes et déclenché
+à la demande. Les contrôles et les publications s’exécutent dans le
+dépôt public.
+
+Le dernier [envoi slim](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52632964182)
+a réconcilié ses neuf réponses avant le changement de machine.
+Le dernier tour P08 a livré 41 réponses relues et aucun port accepté.
+Les neuf restants sont différés après refus du contrôle automatique
+pour risque de doublon. La [cinquième vague P09](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52634935060),
+sur une sélection distincte, a démarré sur le runner normal.
 
 Déclencher les vagues de 50 à partir de huit réussites sur 20.
 Le troisième essai a confirmé neuf ports sur 20. Effectuer une
