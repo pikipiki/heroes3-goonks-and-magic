@@ -10,7 +10,7 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 1136 fichiers JavaScript actifs. Les preuves exactes sont
 [Pages 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
-Le deuxième lot est poussé sur `7b17bbab4` avec 80 ports et 1056 fichiers
+Le deuxième lot est poussé sur `24fab513d` avec 81 ports et 1055 fichiers
 actifs. La branche de reprise est `migration/zero-js-tools-ready-261229`.
 Les neuf ports et 94 cas du troisième essai ouvrent les vagues au seuil
 de huit sur 20. Quatre sélections distinctes de 50 fichiers sont
@@ -51,6 +51,9 @@ sans saut. L’inventaire ERA a été reproduit octet pour octet avec
 l’archive TUM locale vérifiée. Compléter la sélection avant envoi.
 Le contrat des adversaires de la fixture mobile retire 24 diagnostics.
 Deux offres de la troisième vague utilisent les signatures actualisées.
+Le témoin des mises à jour hors ligne est repris avec quatre cas
+identiques. Les 22 cas hors ligne passent. La [troisième vague](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52579468420)
+a démarré après la réconciliation.
 La sélection P08 comprend 50 offres pour DeepSeek et un port
 mécanique validé, avec 55 suites de référence vertes. Les envois et les
 relectures restent en file après les quatre vagues P09. Les scripts `build-ui` et

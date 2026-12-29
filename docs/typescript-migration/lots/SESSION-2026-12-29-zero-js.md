@@ -1357,3 +1357,10 @@ Le lot compte 80 ports et 1056 fichiers JavaScript actifs.
 Les reçus GitHub vérifiés vont de `52564091711` à `52578626018`.
 Les autres offres restent différées avec leurs diagnostics.
 Poursuivre les vagues et qualifier le lot groupé avant publication.
+
+La troisième vague a démarré sur le groupe `52579468420` après
+réconciliation du dernier groupe de la deuxième vague. Le port du
+témoin des mises à jour hors ligne, repris après deux corrections,
+atteint 81 ports et laisse 1055 fichiers actifs sur `24fab513d`.
+Les quatre cas du témoin sont identiques et les 22 cas hors ligne
+passent. Reprendre le suivi de la troisième vague avant qualification.
