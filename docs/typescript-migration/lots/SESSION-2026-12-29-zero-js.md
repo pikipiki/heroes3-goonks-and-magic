@@ -1001,3 +1001,9 @@ des deux entrées du parcours des cartes hébergées. Le workflow vérifie
 l’archive du serveur compilé sur `6c5dcf5f`, les quatre arbres Git
 d’entrée, l’identité des deux sources et la sortie des deux exécutions.
 Intégrer seulement le port au deuxième lot si le rejeu passe.
+
+Le premier rejeu Linux a validé l’artefact et les arbres, puis le
+lanceur JavaScript a échoué avant le catalogue. Le moteur cherchait
+ses ressources au préfixe d’installation de la qualification. Le
+rejeu restaure le paquet sous ce même préfixe et conserve les deux
+exécutions et toutes leurs assertions.

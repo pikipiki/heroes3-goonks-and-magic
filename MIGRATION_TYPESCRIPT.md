@@ -1348,3 +1348,6 @@ ports soumis au filtre d’équivalence et au rejeu de leurs tests.
 Un rejeu ciblé hors publication compare le parcours des cartes hébergées
 en JavaScript et TypeScript sur le même moteur natif Linux et les mêmes
 données versionnées.
+
+Le rejeu ciblé des cartes restaure le serveur natif au préfixe
+d’installation utilisé à la compilation pour résoudre les ressources.

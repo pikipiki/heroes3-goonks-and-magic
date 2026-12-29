@@ -36,7 +36,7 @@ jobs:
           archive="$RUNNER_TEMP/qualified-match-server.zip"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$SERVER_ARTIFACT/zip" > "$archive"
           printf '%s  %s\n' "$SERVER_DIGEST" "$archive" | sha256sum --check
-          server="$RUNNER_TEMP/native"
+          server="$RUNNER_TEMP/goonk-match-server"
           mkdir "$server"
           unzip -q "$archive" -d "$server"
           cd "$server"
@@ -51,7 +51,7 @@ jobs:
       - name: Compare both executions on the same server
         run: |
           set -euo pipefail
-          export GOONK_MATCH_SERVER="$RUNNER_TEMP/native/install/bin/vcmiserver"
+          export GOONK_MATCH_SERVER="$RUNNER_TEMP/goonk-match-server/install/bin/vcmiserver"
           proof="$RUNNER_TEMP/hosted-map-proof"
           mkdir "$proof"
           source=work/browser-tests/hosted-map-starts-e2e
