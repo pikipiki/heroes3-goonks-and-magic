@@ -1481,3 +1481,10 @@ passent. Le strict du projet de qualité passe. La passe gratuite
 a examiné les cinq tests avec ces contrats, avec des diagnostics
 résiduels dans chacun. Préparer leurs offres avec ces types lors
 de leur sélection. Le deuxième lot reste à 52 ports.
+
+La fixture mobile expose ses contrôles, son environnement et les
+méthodes nécessaires aux états et au démontage. Le rapport matriciel
+expose les sélections transmises aux captures et son code de retour.
+Les 32 suites qui utilisent la fixture mobile passent leurs 112 cas.
+Les cinq suites visuelles passent leurs 18 cas et le projet qualité
+passe le strict. Ces déclarations préparent les prochains appels Flash.

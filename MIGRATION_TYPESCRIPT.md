@@ -1678,3 +1678,7 @@ Les témoins visuels disposent des types PNGJS épinglés et de
 déclarations pour la comparaison de pixels. Les 18 cas témoins
 passent. Les algorithmes et leurs seuils restent définis dans les
 modules existants. Utiliser ces contrats pour les offres de tests.
+
+Les contrats du scénario mobile et de la comparaison matricielle
+décrivent les valeurs échangées par leurs fixtures. Les 112 cas
+des 32 suites mobiles et les 18 cas visuels passent.
