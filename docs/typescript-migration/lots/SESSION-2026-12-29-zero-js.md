@@ -1315,3 +1315,10 @@ La copie est revenue propre. La preuve se trouve dans
 Le [dernier tour](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52574234584)
 traite les 47 offres restantes et garde les sources en place jusqu’à
 la consolidation finale.
+
+Le commit `167ff826b` décrit les bonus des artefacts par leur type.
+Le témoin de l’Orbe du chaos conserve son AST effacé et son cas Node.
+Les sept cas ciblés et les neuf cas de l’inventaire ERA passent sans
+saut. L’empreinte historique du témoin reste liée au port TypeScript.
+La branche de préparation compte 73 ports et 1063 fichiers JavaScript
+actifs. Les 1063 fichiers gelés restent intacts.
