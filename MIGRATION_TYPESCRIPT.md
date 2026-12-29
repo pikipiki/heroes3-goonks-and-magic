@@ -1811,3 +1811,9 @@ registre de variables réellement produits. Le lot totalise
 La présélection suivante a examiné 93 suites. Les 37 compatibles
 avec les portes de sélection et vertes avaient toutes déjà été
 soumises. Ces preuves alimentent les reprises sans nouvel envoi.
+
+Les deux suites de caractérisation des règles de masquage natif et
+React conservent leurs 55 cas et leur AST exécutable. Le projet qualité
+strict passe. Le lot totalise 85 ports et laisse 1051 fichiers
+JavaScript actifs. Le témoin de politique d’interaction reste en reprise
+pour le retour de `Object.assign` et le contrat du plugin ESLint.

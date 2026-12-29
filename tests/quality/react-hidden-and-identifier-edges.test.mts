@@ -1,9 +1,15 @@
 import { Linter } from 'eslint'
 import { expect, it } from 'vitest'
+import type { Rule } from 'eslint'
 import reactUiRule from './no-hidden-react-ui.mjs'
 import { restrictIdentifier } from './restrict-identifier.mjs'
 
-function check(rule, source, messageId, count) {
+function check(
+  rule: Rule.RuleModule,
+  source: string,
+  messageId: string,
+  count: number,
+): void {
   const ruleId = 'probe/restriction'
   const diagnostics = new Linter().verify(
     source,
@@ -21,7 +27,7 @@ function check(rule, source, messageId, count) {
   )
 
   expect(diagnostics).toEqual(
-    Array.from({ length: count }, () =>
+    Array.from({ length: count }, (): unknown =>
       expect.objectContaining({ ruleId, messageId }),
     ),
   )

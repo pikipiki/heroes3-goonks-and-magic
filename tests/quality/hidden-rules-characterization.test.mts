@@ -11,9 +11,13 @@ const rules = {
   'react-ui': reactUiRule,
 }
 
-function check(rule, source, expected) {
+function check(
+  rule: keyof typeof rules,
+  source: string,
+  expected: boolean,
+): void {
   const ruleId = `quality/${rule}`
-  const config = {
+  const config: Linter.Config = {
     files: ['**/*.jsx'],
     languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
     plugins: { quality: { rules } },
