@@ -10,7 +10,7 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 1136 fichiers JavaScript actifs. Les preuves exactes sont
 [Pages 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
-Le deuxième lot est poussé sur `7bb4cb35d` avec 58 ports et 1078 fichiers
+Le deuxième lot est poussé sur `e49525fc4` avec 58 ports et 1078 fichiers
 actifs. La branche de reprise est `migration/zero-js-tools-ready-261229`.
 Les neuf ports et 94 cas du troisième essai ouvrent les vagues au seuil
 de huit sur 20. Quatre sélections distinctes de 50 fichiers sont
@@ -20,8 +20,10 @@ a réconcilié ses huit entrées. Le
 [premier groupe de la vague de 50](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52548910163)
 a démarré dès le rapprochement. Cinq ports du quatrième essai
 et un port mécanique ont rejoint le lot, avec 33 cas à l’identique.
-Le septième groupe de la première vague est parti. Les premiers
-rejeux ont confirmé trois ports, en attente des corrections du lot.
+Le premier tour de correction est en cours. Les premiers rejeux
+ont confirmé trois ports. Les preuves G2 et les parcours suivent
+les fichiers migrés. Une sélection P08 de 50 outils est prête
+avec 54 suites de référence vertes.
 Les six lots d’architecture attendent la clôture publiée de P10.
 
 ## Priorité du 29 décembre pour la suite P08 à P10

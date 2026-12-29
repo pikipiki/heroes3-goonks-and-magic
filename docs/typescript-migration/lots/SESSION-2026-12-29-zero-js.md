@@ -1078,3 +1078,19 @@ la lecture d’un workflow GitHub interrompue en conservant le
 même numéro d’exécution et la même révision scellée. Les quatre
 vagues et le consolidateur restent en cours. Les diagnostics
 mécaniques des outils P08 sont en préparation séparée.
+
+Les 50 premières offres ont été reçues. Le
+[premier tour de correction](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52554812883)
+est lancé. Le lot de travail `e49525fc4` conserve ses 58 ports.
+Il actualise les preuves G2, le catalogue des parcours et les
+déclarations de types lors des déplacements. Les 39 cas ciblés
+et le TypeScript strict sont verts. Le consolidateur redémarré
+vérifie le catalogue quand un port cité y change de chemin.
+
+Pour P08, `preparation-p08-outils/selection-50-outils.json`
+contient les 50 outils avec 54 suites de référence distinctes.
+Leurs offres sont dans `offres-p08-preparees.json` et correspondent
+aux sources Git. Elles attendent un lanceur qui rejoue les témoins
+de chaque outil. Quatre autres outils ont des importateurs gelés
+et exigent de préserver ces anciens chemins. Aucune offre P08
+de cette sélection n’a été envoyée.
