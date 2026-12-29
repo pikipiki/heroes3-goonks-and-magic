@@ -87,8 +87,18 @@ partie du montage typé de la coque. Les 296 tests ciblés passent et ces deux
 modules atteignent 100 % aux quatre mesures. Le montage utilise encore son
 point d’entrée historique. Le brouillon actualisé dans
 `/private/tmp/goonk-mobile-entry-261229.d3Pzzs` réutilise les annotations de
-l’ancien port et ramène à 81 les diagnostics dans le montage. Travailler
-ensuite sur les contrats d’état et la coordination de rendu.
+l’ancien port. Après la séparation du rendu, il reste 76 diagnostics du montage
+dans `diagnostics.txt`. Le fichier `mobile-before-renderer.mts` garde le
+brouillon précédent. Corriger ensuite le contrat d’état natif et la liaison
+des panneaux, commandes et réceptions d’état.
+
+`mobile-scene-renderer` possède la projection portrait et le rendu canvas et
+reçoit la disposition calculée pour l’image courante. Une pression sur le
+champ de bataille en portrait utilise la projection verticale, même sans
+disposition horizontale. Un geste de carte avant le premier rendu est ignoré.
+Le passage ciblé de 297 tests couvre les quatre modules de rendu et de geste à
+100 %. Après réduction de la taille des fonctions, le lot mobile de 286 tests
+et les quatre mesures du nouveau module passent. Les seuils restent identiques.
 
 ## Tri des pull requests
 

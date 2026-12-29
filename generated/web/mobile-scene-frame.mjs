@@ -64,10 +64,10 @@ export function startMobileSceneFrames(options) {
     context.setTransform(pixels.x, 0, 0, pixels.y, 0, 0)
     context.clearRect(0, 0, width, height)
     paintScene(context, original, layout)
-    options.paintOverview()
+    options.paintOverview(layout)
     options.setPaintedGeometry(touchGeometry(scene))
     if (options.inBattle()) {
-      options.paintBattle(tracking)
+      options.paintBattle(tracking, layout)
     }
   }
   requestAnimationFrame(frame)

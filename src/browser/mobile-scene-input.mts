@@ -8,14 +8,14 @@ import type { MobileSceneInput } from './mobile-scene-input.types.mjs'
 
 export function projectMobileTouch(
   local: LayoutPoint,
-  layout: FittedLayout,
+  layout: FittedLayout | null,
   vertical?: VerticalGeometry | null,
 ): LayoutPoint | null {
   if (vertical) {
     return vertical.pick(local) || vertical.unproject(local)
   }
 
-  return scenePoint(local.x, local.y, layout)
+  return layout ? scenePoint(local.x, local.y, layout) : null
 }
 
 export function connectMobileSceneInput(

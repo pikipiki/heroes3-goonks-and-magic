@@ -35,7 +35,10 @@ export interface MobileSceneFrameOptions {
     height: number,
     tracking: MobileBattleTracking,
   ) => FittedLayout
-  readonly paintOverview: () => void
+  readonly paintOverview: (layout: FittedLayout) => void
   readonly setPaintedGeometry: (geometry: TouchGeometry) => void
-  readonly paintBattle: (tracking: MobileBattleTracking) => void
+  readonly paintBattle: (
+    tracking: MobileBattleTracking,
+    layout: FittedLayout,
+  ) => void
 }

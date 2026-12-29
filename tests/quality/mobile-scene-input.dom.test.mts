@@ -56,13 +56,15 @@ it('resolves a painted unit before unprojecting the battlefield', () => {
   pick.mockReturnValueOnce(unit)
 
   const firstPoint = projectMobileTouch(LOCAL_POINT, LAYOUT, vertical)
-  const secondPoint = projectMobileTouch(LOCAL_POINT, LAYOUT, vertical)
+  const secondPoint = projectMobileTouch(LOCAL_POINT, null, vertical)
   const normalPoint = projectMobileTouch(LOCAL_POINT, LAYOUT)
+  const unpaintedPoint = projectMobileTouch(LOCAL_POINT, null)
 
   expect(firstPoint).toBe(unit)
   expect(secondPoint).toBe(UNIT_POINT)
   expect(unproject).toHaveBeenCalledExactlyOnceWith(LOCAL_POINT)
   expect(normalPoint).toEqual({ x: 20, y: 40 })
+  expect(unpaintedPoint).toBeNull()
 })
 
 it('refreshes portrait geometry before deciding whether a touch can start', () => {
@@ -176,4 +178,31 @@ it('keeps a native battle camera in control during a scene drag', () => {
   expect(focus).not.toHaveBeenCalled()
   expect(exploreBattle).not.toHaveBeenCalled()
   expect(closeBattle).not.toHaveBeenCalled()
+})
+
+it('does not send a map drag before the scene is painted', () => {
+  const panMap = vi.fn()
+  const actions = createMobileSceneActions({
+    current: vi.fn(() => ({ mode: 'map' })),
+    getLayout: vi.fn(() => null),
+    getVertical: vi.fn(() => null),
+    getFocus: vi.fn(() => null),
+    getSelected: vi.fn(() => null),
+    select: vi.fn(),
+    focus: vi.fn(),
+    exploreBattle: vi.fn(),
+    townWhole: vi.fn(() => false),
+    dualBattle: vi.fn(() => false),
+    closeBattle: vi.fn(() => false),
+    panMap,
+    battleTap: vi.fn(),
+    building: { pressScene: vi.fn() },
+    heroMove: { begin: vi.fn(), forget: vi.fn() },
+    pointer: { send: vi.fn(), hold: vi.fn() },
+    command: vi.fn(),
+  })
+
+  actions.drag(10, 20)
+
+  expect(panMap).not.toHaveBeenCalled()
 })

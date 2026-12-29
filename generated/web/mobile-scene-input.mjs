@@ -4,7 +4,7 @@ export function projectMobileTouch(local, layout, vertical) {
   if (vertical) {
     return vertical.pick(local) || vertical.unproject(local)
   }
-  return scenePoint(local.x, local.y, layout)
+  return layout ? scenePoint(local.x, local.y, layout) : null
 }
 export function connectMobileSceneInput(input) {
   function acceptsTouch() {

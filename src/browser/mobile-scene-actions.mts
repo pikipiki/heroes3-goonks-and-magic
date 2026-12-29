@@ -57,9 +57,13 @@ export function createMobileSceneActions(
 ): MobileSceneActions {
   function drag(distanceX: number, distanceY: number): void {
     const state = options.current()
+    const layout = options.getLayout()
+    if (!layout) {
+      return
+    }
+
     if (state.mode === 'map') {
-      const { scale } = options.getLayout()
-      const dragDistance = mapDrag(distanceX, distanceY, scale)
+      const dragDistance = mapDrag(distanceX, distanceY, layout.scale)
       options.panMap(dragDistance.x, dragDistance.y)
 
       return
@@ -80,7 +84,6 @@ export function createMobileSceneActions(
       }
     }
 
-    const layout = options.getLayout()
     const center = options.getFocus()
     const across =
       (center?.x ?? layout.x + layout.w / 2) - distanceX / layout.scale

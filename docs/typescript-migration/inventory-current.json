@@ -2594,6 +2594,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/mobile-scene-renderer.mjs": {
+    "evidence": "src/browser/mobile-scene-renderer.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/mobile-sheet.mjs": {
     "evidence": "src/browser/mobile-sheet.mts",
     "owner": "frontend",
@@ -5565,6 +5570,12 @@
   "src/browser/mobile-scene-layout.mts": {
     "control": "emitted",
     "evidence": "tests/quality/mobile-battle-and-gestures.dom.test.mjs et tests/quality/mobile-viewport-compatibility.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-scene-renderer.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-viewport.dom.test.mjs et tests/quality/mobile-battle-and-gestures.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },

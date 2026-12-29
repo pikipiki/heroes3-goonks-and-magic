@@ -3661,6 +3661,7 @@
         "web/mobile-scene-actions.mjs",
         "web/mobile-scene-input.mjs",
         "web/mobile-scene-layout.mjs",
+        "web/mobile-scene-renderer.mjs",
         "web/battle-dual-view.mjs",
         "web/battle-dual-geometry.mjs",
         "web/battle-dual-input.mjs",

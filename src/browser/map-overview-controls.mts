@@ -3,11 +3,7 @@ import {
   mapOverviewViewport,
   type MapOverview,
 } from './map-overview.mjs'
-import type {
-  FittedLayout,
-  LayoutFocus,
-  LayoutPoint,
-} from './mobile-layout.mjs'
+import type { FittedLayout, LayoutPoint } from './mobile-layout.mjs'
 
 const townFocusY = 187
 const townWidth = 800
@@ -34,7 +30,7 @@ export interface OverviewControlsOptions {
   readonly getLayout: () => FittedLayout | null | undefined
   readonly onCenter: (point: LayoutPoint) => void
   readonly onInspect: (point: LayoutPoint) => void
-  readonly onTownFocus: (focus: LayoutFocus) => void
+  readonly onTownFocus: (focus: LayoutPoint) => void
 }
 
 const insideOverview = (position: number) =>

@@ -20,7 +20,6 @@ import {
 import { orderCodes } from './engine/order-codes.mjs'
 import { escapeUI as escape } from './ui/primitives.mjs'
 import { createSceneControls } from './scene-controls.mjs'
-import { paintEnemyLosses } from './ui/battle-losses.mjs'
 import { createPanelMount } from './ui/material-components.mjs'
 import { createLoadingState } from './loading-state.mjs'
 import { setClickHandler } from './ui/material-components.mjs'
@@ -47,11 +46,8 @@ import { createCaveBuilder } from './cave-builder.mjs'
 import { battleOneClick } from './battle-preferences.mjs'
 import { connectMobileSceneInput } from './mobile-scene-input.mjs'
 import { createDetailCamera, limitZoom } from './scene-camera.mjs'
-import { paintBattleMarks, paintBattlePreviews } from './battle-marks.mjs'
-import { paintMapPicture, paintTownPicture } from './scene-overview.mjs'
 import { createBattleResult } from './battle-result.mjs'
 import { resetVerticalBattle } from './battle-vertical.mjs'
-import { paintMobilePortraitBattle } from './mobile-portrait-battle.mjs'
 import { connectMobileSheet } from './mobile-sheet.mjs'
 import { createTownServices } from './town-services.mjs'
 import { createDialogPresentation } from './dialog-presentation.mjs'
@@ -78,7 +74,6 @@ import { createSceneLabels } from './scene-labels.mjs'
 import { createMenuLaunch } from './menu-launch.mjs'
 import { createHomeScreen } from './home-screen.mjs'
 import { createSavedGames } from './saved-games.mjs'
-import { touchGeometry } from './touch-geometry.mjs'
 import { createLobbySetup } from './lobby-setup.mjs'
 import { getLanguage, translate } from './i18n.mjs'
 import {
@@ -136,7 +131,7 @@ import { battleCapabilities } from './battle-phase.mjs'
 import { protectTouchClicks } from './mobile-press.mjs'
 import { nativeBattleClose } from './battle-scene.mjs'
 import { installAutosave } from './autosave.mjs'
-import { fitMobileScene } from './mobile-scene-layout.mjs'
+import { createMobileSceneRenderer } from './mobile-scene-renderer.mjs'
 import { startMobileSceneFrames } from './mobile-scene-frame.mjs'
 import { isMobileLayout } from './mobile-render.mjs'
 isMobileLayout()
@@ -192,13 +187,8 @@ function mount() {
     toggleBattleView,
   )
   const sceneControls = createSceneControls({ root, rootSize })
-  const {
-    original,
-    scene,
-    context: ctx,
-    overview,
-    overviewContext: overviewCtx,
-  } = mobileSceneSurfaces(root)
+  const surfaces = mobileSceneSurfaces(root)
+  const { original, scene, context: ctx, overview } = surfaces
   const sceneLabels = createSceneLabels({
     center: centerButton,
     castle: castleButton,
@@ -266,8 +256,6 @@ function mount() {
     mode = '',
     zoom = 1,
     focus = null,
-    layout,
-    paintedGeometry = null,
     selectedPoint = null,
     townArmy = [],
     battleTab = 'enemies',
@@ -459,6 +447,32 @@ function mount() {
     asset,
     command,
     getState: () => state,
+  })
+  const sceneRenderer = createMobileSceneRenderer({
+    ...surfaces,
+    root,
+    overviewMount,
+    size: sceneSize,
+    frameDetail,
+    director,
+    cameraView,
+    dualBattle,
+    town: portraitTown,
+    current: () => state,
+    effectiveBattle,
+    camera: () => battleCamera,
+    setCamera: (point) => {
+      battleCamera = point
+    },
+    focus: () => focus,
+    zoom: () => zoom,
+    landscape: () => rootSize.width > rootSize.height,
+    still: () => cameraMotion.matches,
+    townWhole: () => townWhole,
+    townPortraitEnabled: () => townPortraitEnabled,
+    selected: () => selectedPoint,
+    isMoving: () => battleMove,
+    syncBattleView,
   })
   const portraitSource = (unit) =>
     hasHDCreaturePortrait(unit) ? undefined : asset(unit?.icon)
@@ -790,7 +804,7 @@ function mount() {
     if (!needed && sceneMount.mounted) {
       resetGestures()
       sceneSize.release(scene)
-      layout = null
+      sceneRenderer.clearLayout()
     }
     sceneMount.toggle(needed)
   }
@@ -800,25 +814,7 @@ function mount() {
     mapPan.cancel()
     gestures.release()
     selectedPoint = null
-    layout = null
-    paintedGeometry = null
-  }
-  function paintPortraitBattle(tracking) {
-    const next = paintMobilePortraitBattle({
-      scene,
-      context: ctx,
-      size: sceneSize,
-      state,
-      selected: selectedPoint,
-      director,
-      tracking,
-    })
-    if (!next) return false
-    cameraView.setGeometry(next)
-    layout = { scale: next.scale }
-    paintedGeometry = touchGeometry(scene)
-    overviewMount.hide()
-    return true
+    sceneRenderer.reset()
   }
   function syncBattleView() {
     syncVertical()
@@ -1182,7 +1178,7 @@ function mount() {
 
   const sceneActions = createMobileSceneActions({
     current: () => state,
-    getLayout: () => layout,
+    getLayout: sceneRenderer.getLayout,
     getVertical: () => (verticalActive() ? cameraView.getGeometry() : null),
     getFocus: () => focus,
     getSelected: () => selectedPoint,
@@ -1213,10 +1209,10 @@ function mount() {
   })
   const gestures = connectMobileSceneInput({
     scene,
-    getPaintedGeometry: () => paintedGeometry,
-    isPainted: () => !!layout,
+    getPaintedGeometry: sceneRenderer.getPaintedGeometry,
+    isPainted: sceneRenderer.isPainted,
     verticalActive,
-    paintPortrait: paintPortraitBattle,
+    paintPortrait: sceneRenderer.paintPortrait,
     inBattle: () => state.mode === 'battle',
     blocksBattleTouch: () =>
       state.mode === 'battle' &&
@@ -1232,7 +1228,7 @@ function mount() {
   connectOverviewControls({
     overview,
     getState: () => state,
-    getLayout: () => layout,
+    getLayout: sceneRenderer.getLayout,
     onCenter: (point) => {
       mapPan.cancel()
       focus = null
@@ -1245,60 +1241,6 @@ function mount() {
       focus = point
     },
   })
-  function releaseScene() {
-    sceneSize.release(scene)
-    layout = null
-    overviewMount.hide()
-  }
-
-  function layScene(width, height, tracking) {
-    const fitted = fitMobileScene({
-      size: { width, height },
-      state,
-      camera: battleCamera,
-      tracking,
-      focus,
-      zoom,
-      landscape: rootSize.width > rootSize.height,
-      townWhole,
-      still: cameraMotion.matches,
-      dualBattle: dualBattle.active,
-      view: orientedBattleView(),
-      frameDetail,
-    })
-    layout = fitted.layout
-    battleCamera = fitted.camera
-    return layout
-  }
-
-  function paintOverview() {
-    if (state.mode === 'map') {
-      overviewMount.toggle(!!state.mapOverview)
-      if (overviewMount.mounted)
-        paintMapPicture(overviewCtx, original, state.mapOverview, layout)
-    }
-    if (state.mode === 'town') {
-      overviewMount.show()
-      paintTownPicture(overviewCtx, original, layout)
-    }
-  }
-
-  function paintBattle(tracking) {
-    if (!dualBattle.active)
-      paintBattleMarks(ctx, {
-        state,
-        effective: effectiveBattle(),
-        layout,
-        selected: selectedPoint,
-        moving: battleMove,
-        tracking,
-      })
-    paintEnemyLosses(ctx, effectiveBattle(), layout)
-    syncBattleView()
-    dualBattle.paint(original, layout, selectedPoint, tracking, battleMove)
-    paintBattlePreviews(root, state, selectedPoint)
-  }
-
   startMobileSceneFrames({
     root,
     scene,
@@ -1323,31 +1265,16 @@ function mount() {
       dualBattle.sync()
       return tracking
     },
-    releaseScene,
-    portraitTown: (width, height) => {
-      if (!portraitTown.paint(ctx, width, height, state, townPortraitEnabled))
-        return false
-      layout = null
-      overviewMount.hide()
-      return true
-    },
+    releaseScene: sceneRenderer.release,
+    portraitTown: sceneRenderer.paintTown,
     labelCenter: () => sceneLabels.labelCenter(state),
     verticalBattle: verticalActive,
-    portraitBattle: (tracking) => {
-      if (!paintPortraitBattle(tracking)) return false
-      syncBattleView()
-      paintBattlePreviews(root, state, selectedPoint)
-      return true
-    },
-    clearLayout: () => {
-      layout = null
-    },
-    fitLayout: layScene,
-    paintOverview,
-    setPaintedGeometry: (geometry) => {
-      paintedGeometry = geometry
-    },
-    paintBattle,
+    portraitBattle: sceneRenderer.paintPortraitFrame,
+    clearLayout: sceneRenderer.clearLayout,
+    fitLayout: sceneRenderer.fitLayout,
+    paintOverview: sceneRenderer.paintOverview,
+    setPaintedGeometry: sceneRenderer.setPaintedGeometry,
+    paintBattle: sceneRenderer.paintBattle,
   })
   function captureBattleSelection() {
     if (state.mode === 'battle') syncBattleSelection()

@@ -15,7 +15,7 @@ export interface MobileSceneActionState {
 
 export interface MobileSceneActionsOptions {
   readonly current: () => MobileSceneActionState
-  readonly getLayout: () => FittedLayout
+  readonly getLayout: () => FittedLayout | null
   readonly getVertical: () => VerticalGeometry | null
   readonly getFocus: () => LayoutPoint | null
   readonly getSelected: () => LayoutPoint | null
