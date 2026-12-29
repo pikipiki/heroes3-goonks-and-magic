@@ -13,26 +13,17 @@ import {
 import { createConstructionWait, createHeroMoveWait } from './screen-orders.mjs'
 import { orderCodes } from './engine/order-codes.mjs'
 import { escapeUI as escape } from './ui/primitives.mjs'
-import { createSceneControls } from './scene-controls.mjs'
 import { createPanelMount } from './ui/material-components.mjs'
 import { createLoadingState } from './loading-state.mjs'
 import { setClickHandler } from './ui/material-components.mjs'
-import {
-  mobileSceneSurfaces,
-  mobileShellControls,
-  mountMobilePanels,
-  mountMobileShell,
-  registerMobileMount,
-} from './mobile-shell-mount.mjs'
-import { createBattlePanel } from './battle-panel.mjs'
+import { registerMobileMount } from './mobile-shell-mount.mjs'
+import { mountMobileParts } from './mobile-mount-parts.mjs'
 import { createCaveBuilder } from './cave-builder.mjs'
 import { connectMobileSceneInput } from './mobile-scene-input.mjs'
 import { createDetailCamera, limitZoom } from './scene-camera.mjs'
-import { createBattleResult } from './battle-result.mjs'
 import { resetVerticalBattle } from './battle-vertical.mjs'
 import { connectMobileSheet } from './mobile-sheet.mjs'
 import { createTownServices } from './town-services.mjs'
-import { createDialogPresentation } from './dialog-presentation.mjs'
 import { deleteSoloAutosave } from './runtime-scheduling.mjs'
 import { createOnlineLogin } from './online-login.mjs'
 import { createOnlineLobby } from './online-lobby.mjs'
@@ -51,11 +42,8 @@ import { createHeroExchange } from './hero-exchange.mjs'
 import { watchHeroMovement } from './hero-movement.mjs'
 import { createNewBuilding } from './new-building.mjs'
 import { addReleaseStyles } from './release-styles.mjs'
-import { createSceneLabels } from './scene-labels.mjs'
 import { createMenuLaunch } from './menu-launch.mjs'
-import { createHomeScreen } from './home-screen.mjs'
 import { createSavedGames } from './saved-games.mjs'
-import { createLobbySetup } from './lobby-setup.mjs'
 import { getLanguage, translate } from './i18n.mjs'
 import {
   bindMobilePortraitFallback,
@@ -69,14 +57,9 @@ import {
   bindMobileButtons,
   mobileBattleButtons,
 } from './mobile-button-bindings.mjs'
-import { createGameCalendar } from './game-calendar.mjs'
-import { createWeeklyRecruits } from './weekly-recruits.mjs'
 import { createRecruitmentBatch } from './recruitment-batch.mjs'
-import { createCanvasSizer } from './mobile-render.mjs'
 import { createNativeFort } from './town-recruitment.mjs'
-import { protectBattleControls } from './battle-controls.mjs'
 import { createBattleDirector } from './battle-director.mjs'
-import { createMobileBattleViewControl } from './mobile-battle-view.mjs'
 import { createMobileBattleCamera } from './mobile-battle-camera.mjs'
 import { createMobileBattleSelection } from './mobile-battle-selection.mjs'
 import { createMobilePointer } from './mobile-pointer.mjs'
@@ -99,7 +82,7 @@ import { battleGuidance } from './battle-guidance.mjs'
 import { createBattleDualView } from './battle-dual-view.mjs'
 import { createCreaturePresentation } from './creature-presentation.mjs'
 import { connectOverviewControls } from './map-overview-controls.mjs'
-import { createMapPan, enableFullscreenOnPlay } from './mobile-viewport.mjs'
+import { createMapPan } from './mobile-viewport.mjs'
 import { createMobileTavern } from './mobile-tavern.mjs'
 import { createTownPortrait } from './town-portrait.mjs'
 import { createTownBuildingMenu } from './town-building-menu.mjs'
@@ -112,66 +95,42 @@ import { startMobileSceneFrames } from './mobile-scene-frame.mjs'
 import { createMobileMountState } from './mobile-mount-state.mjs'
 
 function mount() {
-  // One safe-area frame contains every absolute page and the shared controls.
-  const { root, sheet, body, sheetMount, rootSize, viewportAnchor, townZoom } =
-    mountMobileShell()
-  root.addEventListener(
-    'click',
-    (event) => {
-      newBuilding.pressCard(
-        Number(
-          event.target.closest('[data-town-building]')?.dataset.townBuilding,
-        ),
-      )
-    },
-    { capture: true },
-  )
-  const battleResult = createBattleResult({
-    root,
-    command: (...args) => command(...args),
-  })
-  const dialogPresentation = createDialogPresentation({
-    root,
+  const {
+    shell,
+    scenery,
+    battleResult,
+    battleControls,
+    battlePanelView,
+    dialogPresentation,
+    updateCalendar,
+    weeklyRecruits,
+    home,
+    lobbySetup,
+  } = mountMobileParts({
     command: (...args) => command(...args),
     pointer: (...args) => pointer(...args),
     refresh: () => update(model.engine, true),
-  })
-  enableFullscreenOnPlay()
-  const updateCalendar = createGameCalendar(root)
-  const {
-    resources,
-    amountBox,
-    toast,
-    battleTeamActions,
-    centerButton,
-    castleButton,
-    screenTitle,
-    sceneHint,
-  } = mobileShellControls(root)
-  const battleViewControl = createMobileBattleViewControl(
-    battleTeamActions,
+    pressBuilding: (buildingId) => newBuilding.pressCard(buildingId),
     toggleBattleView,
-  )
-  const sceneControls = createSceneControls({ root, rootSize })
-  const surfaces = mobileSceneSurfaces(root)
-  const { original, scene, context: ctx, overview } = surfaces
-  const sceneLabels = createSceneLabels({
-    center: centerButton,
-    castle: castleButton,
-    overview,
-    townZoom,
+    lobbyChanged: (next) => update(next || model.engine, true),
   })
-  sceneLabels.labelTownZoom(true)
-  const sceneSize = createCanvasSizer()
+  const { root, sheet, body, sheetMount, rootSize, viewportAnchor } = shell
+  const {
+    parts,
+    surfaces,
+    sceneControls,
+    sceneLabels,
+    battleViewControl,
+    sceneSize,
+    panels,
+  } = scenery
+  const { resources, amountBox, toast, screenTitle, sceneHint } = parts
+  const { original, scene, context: ctx, overview } = surfaces
   const {
     navigation: nav,
     battlePanel,
     battleSelection,
     menu,
-    unitSubtitle: unitSub,
-    unitStats,
-    unitSubMount,
-    unitStatsMount,
     battlePanelMount,
     resourcesMount,
     teamMount,
@@ -180,38 +139,7 @@ function mount() {
     toastMount,
     menuMount,
     navMount,
-  } = mountMobilePanels({
-    root,
-    resources,
-    battleTeamActions,
-    overview,
-    townZoom,
-    toast,
-  })
-  const weeklyRecruits = createWeeklyRecruits(body)
-  const home = createHomeScreen({
-    menu,
-    play: root.querySelector('.mobile-play'),
-    send: (...args) => command(...args),
-  })
-  home.update('menu')
-  const lobbySetup = createLobbySetup({
-    root,
-    menu,
-    send: (...args) => command(...args),
-    onChange: (next) => update(next || model.engine, true),
-  })
-  const battleControls = protectBattleControls(root)
-  const battlePanelView = createBattlePanel({
-    panel: battlePanel,
-    team: battleTeamActions,
-    scene,
-    selection: battleSelection,
-    subtitle: unitSub,
-    subtitleMount: unitSubMount,
-    stats: unitStats,
-    statsMount: unitStatsMount,
-  })
+  } = panels
   const model = createMobileMountState()
   const feedback = createActionFeedback(root)
   const loadingState = createLoadingState(root)

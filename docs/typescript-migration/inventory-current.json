@@ -2554,6 +2554,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/mobile-mount-parts.mjs": {
+    "evidence": "src/browser/mobile-mount-parts.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/mobile-mount-state.mjs": {
     "evidence": "src/browser/mobile-mount-state.mts",
     "owner": "frontend",
@@ -5552,6 +5557,12 @@
   "src/browser/mobile-notch-side.mts": {
     "control": "emitted",
     "evidence": "tests/quality/mobile-notch-side.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-mount-parts.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-bootstrap-document.dom.test.mjs et tests/quality/mobile-mounted-shell.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },

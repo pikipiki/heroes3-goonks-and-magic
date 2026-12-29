@@ -145,6 +145,12 @@ l’outil de déplacement des références sont conservés dans
 `/private/tmp/goonk-mobile-entry-261229.d3Pzzs` et
 `/private/tmp/goonk-261229-mobile-state-symbols.mts`.
 
+`mobile-mount-parts` regroupe l’installation de la coque, des surfaces, des
+panneaux, du calendrier et des premiers écrans. Les 297 tests ciblés couvrent
+ce module à 100 % aux quatre mesures. Les 5 tests du contrat de combat natif
+passent. Prochaine action, raccorder `mobile-battle-display`, qui regroupe
+l’affichage du combat, les réorientations et le suivi de la caméra.
+
 ## Tri des pull requests
 
 Sur 38 PR, 16 ont été fermées avec le remplacement indiqué dans chacune.
