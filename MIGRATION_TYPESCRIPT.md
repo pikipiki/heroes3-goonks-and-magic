@@ -1227,3 +1227,11 @@ a passé ses 21 cas et les vérifications du lint sur un vrai historique Git.
 Le processus de fusion ne résolvait pas Vitest depuis le dossier des
 outils après une installation neuve. Le workflow raccorde ce dossier
 aux mêmes dépendances de qualité que lors de la mesure locale.
+
+Les huit mesures natives du premier lot sont liées au
+[workflow de preuve](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52483763491)
+sur `eccb7952`. Le reçu `18129835053` confirme la couverture
+complète à partir des exécutions Node et des copies exactes des sources.
+La réconciliation vérifie les empreintes des huit fichiers avant de
+reprendre les mesures. Les suites ordinaires couvrent la liaison ERA
+typée. Relancer le précontrôle complet du même lot.
