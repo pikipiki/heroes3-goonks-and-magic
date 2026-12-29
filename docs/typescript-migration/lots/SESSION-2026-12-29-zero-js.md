@@ -1232,3 +1232,12 @@ l’empreinte de l’inventaire ERA. Ses neuf cas passent, dont la
 comparaison octet pour octet. La dixième suite attend une preuve native
 Linux avec Boost. Compléter la sélection après les vagues déjà scellées
 et la sélection P08.
+
+La revue des entrées en ligne de commande écarte `build-ui.mjs` et
+`normalize-tum.mjs` de l’envoi P08. Leurs gardes testent leur ancien
+nom et un port de types seul les empêcherait de démarrer sous `.mts`.
+Les outils de contrôle du masquage natif et de revue de la dissimulation
+les remplacent, avec 25 cas rejoués à l’identique. La sélection conserve
+50 outils et 54 suites distinctes. Avant intégration, traiter les 24
+références aux commandes externes relevées pour dix de ces outils dans
+`references-commandes-p08.json`.

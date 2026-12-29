@@ -38,7 +38,9 @@ sans saut. L’inventaire ERA a été reproduit octet pour octet avec
 l’archive TUM locale vérifiée. Compléter la sélection avant envoi.
 Une sélection P08 de 50 outils est prête
 avec 54 suites de référence vertes. Ses envois et relectures sont
-en file après les quatre vagues P09. Le pré-commit accepte les
+en file après les quatre vagues P09. Les scripts `build-ui` et
+`normalize-tum` attendent la migration de leur garde de lancement.
+Le pré-commit accepte les
 deux extensions des scripts de contrôle pendant leur déplacement.
 Les six lots d’architecture attendent la clôture publiée de P10.
 
