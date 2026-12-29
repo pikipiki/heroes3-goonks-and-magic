@@ -435,3 +435,10 @@ construction Vitest conservent leurs résultats, et la référence des
 commentaires diminue de neuf entrées. Le retrait en fin de ligne ne
 laisse plus d’espaces. Ce candidat est conservé sur la branche des
 commentaires pour être repris après P08/P09. C02 et C03 restent préparés.
+
+La revue C01 a trouvé une dixième tautologie dans le test de mouvement
+des créatures Goonk. Le filtre décrit déjà le périmètre. L’AST exécutable
+est identique, les six cas Node gardent leurs résultats et la référence
+des commentaires baisse d’une entrée. Les seize autres occurrences
+uniques encore repérées par empreinte dans l’audit sont gelées ou hors
+périmètre actif. Ce retrait reste préparé sur la branche des commentaires.

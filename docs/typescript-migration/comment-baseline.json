@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "af179dc4abe24dc0e51bc64cc0f1e18814ca631b",
+  "sourceCommit": "4414e9f323d2a97cf356fba46f70fa7110ca9665",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
@@ -8,10 +8,10 @@
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
     "files": 4379,
-    "comments": 910,
-    "commentLines": 1114,
+    "comments": 909,
+    "commentLines": 1113,
     "fullCommentOnlyLines": 1097,
-    "mixedLines": 17,
+    "mixedLines": 16,
     "protectedCandidateLines": 0,
     "narrativeCandidateLines": 1097
   },
@@ -42,7 +42,7 @@
     },
     "tests": {
       "files": 1101,
-      "comments": 43,
+      "comments": 42,
       "fullCommentOnlyLines": 41,
       "narrativeCandidateLines": 41
     },
@@ -1109,9 +1109,6 @@
       "830185594e0af56f4aa66162c40d6c520a03c0c9f5d56e4784bd819744401ad1": 1,
       "fb9337523a7f13f6328e88b00cdb9303a4d7cca7f6c6df9ded1c009366ff7e5e": 1,
       "3e2c8d9b267d8f439502314222910c699406cb0ccfa96207f888506fc36e4ed6": 1
-    },
-    "tests/goonk-motion.test.mjs": {
-      "fb4a1b72f4b8e3f88ae035da7671e92f26ff1056ca836f984b91b57025f4fb61": 1
     },
     "tests/hero-transition.test.mjs": {
       "2b99b00d4b2c063bbe070747cd2b560a01c5d67696284d444977fc587b95a450": 1
