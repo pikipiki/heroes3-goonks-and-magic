@@ -1863,3 +1863,18 @@ n’a proposé aucun port admissible. Les trois premiers groupes du
 premier tour de corrections P08 ont été relus sans nouveau port.
 Attendre leurs derniers reçus et intégrer les offres validées avant
 de relancer la qualification au seuil de 150.
+
+Les quatrième et cinquième groupes de corrections P08 sont relus.
+Leurs offres restent différées. Parmi les 40 réponses déjà relues,
+26 signalent un blocage, principalement des entrées JSON ou des
+valeurs optionnelles qui exigent un contrôle à l’exécution.
+
+Le préparateur poussé sur `8b29f0ac4` type les propriétés des
+fixtures réutilisées et davantage de méthodes Playwright. Sur 27
+suites mobiles, les diagnostics passent de 978 à 321. Trois suites
+passent le strict et restent différées à cause de noms historiques
+interdits par le lint TypeScript. Sur 101 parcours, les diagnostics
+passent de 2245 à 2204. Deux suites WoG révèlent cinq diagnostics
+supplémentaires. Les suggestions d’envoi restent filtrées par
+fichier. Les 26 cas du préparateur passent, ainsi que le projet
+qualité strict. Aucun nouveau port ne change le compteur de 93.
