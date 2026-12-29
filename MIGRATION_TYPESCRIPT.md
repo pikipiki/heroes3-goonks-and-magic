@@ -1782,3 +1782,10 @@ Node passent avec les mêmes noms et le module de transition est émis
 Le témoin d’appui long passe en reprise mécanique avec son cas unique.
 Il reste réservé à la troisième vague jusqu’à son intégration groupée.
 Les 1063 fichiers gelés ont été vérifiés sans différence depuis `08b83da7`.
+
+La passe mécanique propose le type des tableaux vides alimentés
+par des appels `push` dont les éléments sont typés. Elle laisse les
+éléments non déterminés pour la revue. Les 26 tests ciblés passent.
+Sur 100 candidats, 16 ont moins de diagnostics de tableaux implicites
+que dans la passe précédente, sans port complet supplémentaire.
+La troisième vague continue avec les mêmes portes de validation.

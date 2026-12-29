@@ -174,3 +174,27 @@ export function closeSecondCapture() { return secondCapture.close() }`,
   expect(annotated).toContain('let parameterCapture\n')
   expect(sameErasedModule(original, annotated)).toBe(true)
 })
+
+const COLLECTED = `
+const collected = []
+export function record() { collected.push('ready', 1) }
+export function results() { return collected }
+`
+
+test('infers an empty array from concrete elements collected inside a callback', () => {
+  const annotated = annotate(COLLECTED)
+  const project = virtualProject(new Map([[FILENAME, annotated]]), OPTIONS)
+
+  expect(annotated).toContain('const collected: Array<string | number> = []')
+  expect(sameErasedModule(COLLECTED, annotated)).toBe(true)
+  expect(project.getSemanticDiagnostics()).toEqual([])
+})
+
+test('leaves collection writes with unseen spread elements for review', () => {
+  const original = COLLECTED.replace(
+    "record() { collected.push('ready', 1) }",
+    "record(values: string[]) { collected.push('ready', ...values) }",
+  )
+
+  expect(annotate(original)).toBe(original)
+})

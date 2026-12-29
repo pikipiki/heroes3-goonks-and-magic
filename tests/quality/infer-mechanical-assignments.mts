@@ -1,6 +1,7 @@
 import typescript from 'typescript'
 
 import type {
+  CallExpression,
   Diagnostic,
   Expression,
   Node,
@@ -9,6 +10,7 @@ import type {
 } from 'typescript'
 
 const IMPLICIT_VARIABLE = 7034
+const UNSAFE_PRINTED_TYPE = /\b(?:any|unknown|never)\b|\bimport\s*\(/u
 const UNSAFE_RESULT =
   typescript.TypeFlags.Any |
   typescript.TypeFlags.Unknown |
@@ -89,6 +91,70 @@ function bindingFactoryType(
   return `${container}[${JSON.stringify(field.text)}]`
 }
 
+function collectArrayElements(
+  call: CallExpression,
+  source: SourceFile,
+  checker: TypeChecker,
+  implicit: ReadonlySet<number | undefined>,
+  arrays: Map<number, Set<string | undefined>>,
+): void {
+  const { expression, arguments: elements } = call
+  if (!typescript.isPropertyAccessExpression(expression)) {
+    return
+  }
+
+  const { expression: target, name: method } = expression
+  if (!typescript.isIdentifier(target) || method.text !== 'push') {
+    return
+  }
+
+  const declaration = checker.getSymbolAtLocation(target)?.valueDeclaration
+  if (!declaration || !typescript.isVariableDeclaration(declaration)) {
+    return
+  }
+
+  if (declaration.getSourceFile() !== source) {
+    return
+  }
+
+  if (!implicit.has(declaration.name.getStart(source))) {
+    return
+  }
+
+  const { initializer, name, type } = declaration
+  if (type || !initializer) {
+    return
+  }
+
+  if (!typescript.isArrayLiteralExpression(initializer)) {
+    return
+  }
+
+  if (initializer.elements.length > 0) {
+    return
+  }
+
+  const offset = name.getEnd()
+  const known = arrays.get(offset) ?? new Set<string | undefined>()
+  for (const element of elements) {
+    if (typescript.isSpreadElement(element)) {
+      known.add(undefined)
+      continue
+    }
+
+    const value = checker.getTypeAtLocation(element)
+    const widened = checker.getBaseTypeOfLiteralType(value)
+    const printed = checker.typeToString(
+      widened,
+      declaration,
+      typescript.TypeFormatFlags.NoTruncation,
+    )
+    known.add(UNSAFE_PRINTED_TYPE.test(printed) ? undefined : printed)
+  }
+
+  arrays.set(offset, known)
+}
+
 export function inferAssignmentAnnotations(
   source: SourceFile,
   checker: TypeChecker,
@@ -105,7 +171,13 @@ export function inferAssignmentAnnotations(
 
   const assignments = new Map<number, Set<string | undefined>>()
 
+  const arrays = new Map<number, Set<string | undefined>>()
+
   function collect(node: Node): void {
+    if (typescript.isCallExpression(node)) {
+      collectArrayElements(node, source, checker, implicit, arrays)
+    }
+
     if (
       typescript.isBinaryExpression(node) &&
       typescript.isIdentifier(node.left) &&
@@ -129,6 +201,15 @@ export function inferAssignmentAnnotations(
   }
 
   typescript.forEachChild(source, collect)
+  for (const [offset, elements] of arrays) {
+    if (elements.size === 0 || elements.has(undefined)) {
+      continue
+    }
+
+    const union = [...elements].join(' | ')
+    assignments.set(offset, new Set([`Array<${union}>`]))
+  }
+
   let result = source.text
   for (const [offset, known] of [...assignments].sort(
     ([first], [second]) => second - first,
