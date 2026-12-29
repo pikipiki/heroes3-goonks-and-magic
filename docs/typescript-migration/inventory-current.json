@@ -19658,5 +19658,10 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Suite migrée vers tests/era-silence-cape.test.mts avec les mêmes cas."
+  },
+  "tests/quality/playwright-relative-types.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Contrat positif et négatif de résolution des types Playwright sur le chemin historique utilisé par les parcours."
   }
 }

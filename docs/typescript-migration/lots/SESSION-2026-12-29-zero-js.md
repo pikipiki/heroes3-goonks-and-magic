@@ -846,3 +846,10 @@ La réconciliation reconnaît les fichiers TSX hors de `src/`, dont le
 décorateur Storybook. Les traductions Qt en `.ts` restent hors de ce
 périmètre. Une fixture TSX apparaît dans le test du sélecteur. Les
 contrats de découverte, de couverture et d’effacement restent verts.
+
+Le deuxième lot peut contrôler les imports relatifs de Playwright utilisés
+par les parcours historiques. Le correctif verrouillé de Playwright
+1.65.2 rattache `test.mjs` aux déclarations du paquet. Le fichier exécuté
+a les mêmes octets. L’installation hors ligne avec le verrou gelé passe.
+Le test de compilation accepte le chemin existant et rejette un matcher
+inconnu. La nouvelle passe mécanique reprend avec ces types.
