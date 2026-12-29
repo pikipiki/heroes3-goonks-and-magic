@@ -2193,7 +2193,7 @@
       "count": 1
     }
   },
-  "tests/era-henchmen-math-binary.test.mjs": {
+  "tests/era-henchmen-math-binary.test.mts": {
     "id-length": {
       "count": 4
     }

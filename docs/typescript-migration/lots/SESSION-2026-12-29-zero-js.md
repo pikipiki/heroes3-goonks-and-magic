@@ -1967,3 +1967,8 @@ L’archive de preuve GitHub porte le SHA-256
 `03f9dddb7ed55f97121575c613cb451131dbabbc216e56a54235cbed62240c90`.
 La branche de qualification Linux dédiée est `ci/p09-linux-witness-261229`.
 Dédupliquer les deux ports si la vague P09 rejoint la préparation.
+
+Le témoin binaire des calculs Henchmen rejoint ensuite la préparation.
+Ses deux cas conservent leurs noms, résultats et AST exécutable après
+retrait du JavaScript. Le total est de 98 ports et 1038 fichiers
+JavaScript actifs. Dédupliquer ce port si la vague le retient aussi.

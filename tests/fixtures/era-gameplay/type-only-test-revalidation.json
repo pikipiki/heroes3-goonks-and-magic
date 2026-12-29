@@ -39,6 +39,10 @@
     "sourceSha256": "8dd9f88c496eb7982abc531070e70cc3132217469e7750cdbdc7a9a0766d226e",
     "targetSha256": "89a6ee2b4a40885165fc8b57386e05dc485c51d609f30ca777bbe0fcc3026803"
   },
+  "tests/era-henchmen-math-binary.test.mjs": {
+    "sourceSha256": "cd9111d9427fa5858fba339db54ce7f5c80b20356145bf07ded041d6f055ad0d",
+    "targetSha256": "9589a488ed86a9cff8747be126c59e628b1e92a6093d7e5374f723afdea047b4"
+  },
   "tests/era-horn266-source.test.mjs": {
     "sourceSha256": "ceb310950d921588e152c776a166c5d9716012e6f6f69f4ee93ac006bae07740",
     "targetSha256": "e0c2ac61e3d9b807af8d95013f52339e84e27347de59d41518f8c57afe2d488d"
