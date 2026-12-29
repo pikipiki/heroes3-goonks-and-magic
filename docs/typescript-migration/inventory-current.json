@@ -17657,10 +17657,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "work/browser-tests/screen-identity-cases.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs (import); classification evidence, execution proof separate",
+  "work/browser-tests/screen-identity-cases.mts": {
+    "evidence": "AST effacé et onze cas de contrat identiques sous Node 22. Consommateur material-screen-cases.mjs.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/screen-identity-cases.mjs"
   },
   "work/browser-tests/shared-battle-native-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/combat-2.txt (explicit path); classification evidence, execution proof separate",

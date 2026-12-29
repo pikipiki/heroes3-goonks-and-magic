@@ -1244,3 +1244,13 @@ l’événement exact par lecture après une confirmation perdue. Il garde
 la compatibilité de l’historique et ses 41 tests passent. Le lanceur du
 pilote référence ce commit. `replay-pilot-when-ready.sh` déclenche le
 rejeu Node 22 et Vitest lorsque les 20 offres ont un résultat durable.
+
+Le [dernier tour helpers](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52509029371)
+est réconcilié. `screen-identity-cases` est la seule offre admissible
+au lint et au strict. Les sept autres sont différées après deux
+tours de correction. Les onze cas de contrat sont identiques en
+Node 22 et l’AST effacé est identique. Les types sont dans le fichier
+adjacent. Le consommateur et les trois chemins de preuve suivent le
+nom TypeScript. Rejouer `weekly-roster` sur la branche de preuve
+avant de reprendre sur la branche du deuxième lot et de lancer le
+pilote.

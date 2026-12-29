@@ -1569,3 +1569,8 @@ est actif. Le registre conserve les règlements individuels et vérifie
 leur présence durable avant l’écriture suivante. Ses 41 tests passent.
 Le pilote de 20 fichiers utilise ce correctif dès que le registre
 est vide et que les offres des helpers sont revues.
+
+Le dernier tour des helpers a été réconcilié. Une offre passe le
+strict et le lint sur `screen-identity-cases`. Le contrat et l’AST
+conservent leurs onze résultats Node 22. La variante navigateur
+`weekly-roster` doit passer avant l’intégration et le pilote.
