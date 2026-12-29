@@ -1383,3 +1383,13 @@ Une troisième sélection de 20 suites distinctes est prête sur
 suivis enrichis et les diagnostics portables. Le contrôle
 mécanique précède l’envoi. Lancer l’essai dès la réconciliation
 du rattrapage et maintenir le seuil de 15 pour les vagues de 50.
+
+Le premier groupe du troisième essai a fourni huit réponses
+authentifiées. Deux tests de règles de balisage nécessitent le
+contrat réel `Rule.RuleModule` du paquet ESLint. Les déclarations
+adjacentes documentent les exports existants. Les 56 cas courants,
+le strict et le lint sont verts. Une revue virtuelle confirme
+l’annotation `Linter.Config` à AST identique pour les deux tests,
+qui restent confiés à Flash. Le brouillon de la vague de 50 est
+distinct du troisième essai et conserve 219 cas de référence.
+Son lanceur attend 15 réussites sur 20.

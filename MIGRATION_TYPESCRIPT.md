@@ -1638,3 +1638,8 @@ a été reprise séparément après les deux corrections, avec ses
 deux cas à l’identique. Le lot compte 42 ports préparés et laisse
 1094 fichiers actifs. Un autre essai de 20 fichiers distincts
 est préparé avec 136 cas de référence et les contrats suivis.
+
+Les règles de balisage natif exposent leur contrat ESLint côté
+TypeScript. Les 56 cas existants sont verts. Les deux tests
+candidats acceptent désormais une annotation `Linter.Config` en
+préservant leur AST. Les corrections Flash reliront ces contrats.
