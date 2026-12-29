@@ -1661,3 +1661,24 @@ Le pré-commit choisit l’extension présente pour les contrôles
 du relais, de l’interface et des commentaires C++. L’essai isolé
 confirme les mêmes commandes avec les deux extensions et l’arrêt
 sur un contrôle en échec. Le lot reste à 59 ports.
+
+## Contrats actualisés avant la prochaine vague
+
+Le lanceur privé `b2b51e1` recalcule les diagnostics et signatures
+au premier envoi d’une vague en file. Il conserve l’instantané et
+la source exacte pour les reprises. Les groupes déjà scellés
+gardent leur instantané d’origine. Les 55 tests du lanceur sont
+verts, et un envoi préparé localement a confirmé la réutilisation.
+
+Le contrat `dragonling-evolution-source.d.mts` décrit les cinq
+paires, les options et les modes de validation des acteurs. Le
+strict passe. Le port mécanique conserve l’AST exécutable et les
+deux mêmes cas Node, dont le contrôle natif sous UBSan. Il reste
+en attente de l’issue de la première vague qui contient ce test.
+
+Le brouillon `contrat-proprietes-era/creature-properties.differe.d.mts`
+réduit les diagnostics sur les suites concernées de 74 à 60.
+Une suite déjà migrée suppose cependant qu’une liste non vide
+contient un premier élément dont la forme est connue. Le nouveau
+contrat révèle deux erreurs strictes à cet endroit. Le brouillon
+est différé et le projet qualité repasse le strict.

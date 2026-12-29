@@ -25,6 +25,8 @@ Le parcours des machines de guerre est typé et ses deux cas
 Chromium ont été rejoués à l’identique. Le lot totalise 59 ports.
 Les suites ERA migrées conservent leurs empreintes historiques
 et associent chaque port vérifié à sa nouvelle empreinte.
+Le contrat des Dragonlings expose les cinq paires et les options
+existantes. Les deux cas du port ont été rejoués à l’identique.
 Le pré-commit résout les scripts de contrôle dans leur extension
 présente sur le checkout.
 
