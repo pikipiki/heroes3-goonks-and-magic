@@ -866,3 +866,11 @@ dans les lots TypeScript sont à reporter sur leur chemin final. Les
 rattachement d’une nouvelle preuve. Le parcours de révision des sorts garde ses commentaires pour le moment.
 Le lint a signalé l’attente fixe existante au moment du retrait. C03
 attend la publication de P08/P09.
+
+C03 ajoute le retrait de 16 décisions sur le quota de stockage et
+la géométrie mobile déjà transférées dans les ADR. Chaque AST reste
+identique et les 28 cas Node des deux suites passent avant et après.
+La référence passe de 821 à 805. Le relevé du point de départ de
+cette passe sépare 749 commentaires d’archives et 72 commentaires
+des sources actives. Les chemins et empreintes des commentaires
+restants sont à rapprocher après l’intégration des lots P08/P09.

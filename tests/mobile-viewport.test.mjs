@@ -12,8 +12,6 @@ test('Map pan preserves the combined distance and discards old-orientation comma
  pan.add(1,2);pan.add(-1,-2);queue.shift()();assert.equal(sent.length,2);
 });
 
-// The bridge accepts integer native pixels. Rounding each finger sample made
-// a slow drag stop completely once the map was zoomed in.
 test('Slow zoomed map drags retain their distance across frames',async()=>{
  const {mapDrag}=await import('../web/mobile-layout.mjs');
  for(const scale of [1.25,2.5,4.875])for(const direction of [-1,1]){
@@ -36,14 +34,10 @@ test('Document anchor keeps mobile buttons in client coordinates after iOS Home 
  const queue=[],win=new Target(),viewport=new Target();Object.assign(viewport,{width:430,height:873,scale:1,offsetTop:59});Object.assign(win,{visualViewport:viewport,scrollX:0,scrollY:59,requestAnimationFrame:f=>queue.push(f)});
  let writes=0;const values={},root={style:new Proxy(values,{set(o,k,v){writes++;o[k]=v;return true;}})};
  const anchor=anchorMobileViewport(root,win);assert.equal(values.position,'absolute');assert.equal(parseFloat(values.top)-win.scrollY,0);assert.equal(values.height,'873px');
- // Ignore visualViewport.offsetTop: adding the iOS stale safe-area offset
- // would move hit targets away from the visible controls for a second time.
  assert.equal(values.top,'59px');const initialWrites=writes;
  viewport.dispatchEvent(new Event('scroll'));win.dispatchEvent(new Event('resize'));assert.equal(queue.length,1);queue.shift()();assert.equal(writes,initialWrites);
  Object.assign(viewport,{width:932,height:430,offsetTop:0});win.scrollY=0;win.dispatchEvent(new Event('orientationchange'));queue.shift()();assert.equal(values.width,'932px');assert.equal(values.height,'430px');assert.equal(values.top,'0px');
  Object.assign(viewport,{width:430,height:873,offsetTop:59});win.scrollY=59;viewport.dispatchEvent(new Event('scroll'));queue.shift()();assert.equal(parseFloat(values.top)-win.scrollY,0);assert.equal(values.width,'430px');
- // Browser toolbar/keyboard changes resize the root, without resetting focus
- // or writing window scroll position. Native pinch zoom is left alone.
  viewport.height=500;viewport.dispatchEvent(new Event('resize'));queue.shift()();assert.equal(values.height,'500px');
  viewport.scale=2;viewport.width=215;viewport.dispatchEvent(new Event('resize'));queue.shift()();assert.equal(values.width,'430px');
  win.innerWidth=873;win.innerHeight=360;win.dispatchEvent(new Event('orientationchange'));queue.shift()();assert.equal(values.width,'873px');assert.equal(values.height,'360px');
@@ -84,7 +78,6 @@ test('Screen lock while hidden preserves active geometry and wake restores viewp
  assert.equal(root.style.width,'932px');
  assert.equal(root.style.height,'430px');
 
- // Screen locks: document is hidden. OS sends portrait resize (e.g. lock screen)
  doc.hidden=true;
  Object.assign(viewport,{width:430,height:873});
  win.innerWidth=430;win.innerHeight=873;
@@ -133,10 +126,8 @@ test('Delayed viewport resize after orientationchange settles to new landscape s
  const root={style:{}};
  const anchor=anchorMobileViewport(root,win);
  assert.equal(root.style.width,'390px');
- // Fire orientationchange while dimensions are still old portrait
  win.dispatchEvent(new Event('orientationchange'));
  if(queue.length)queue.shift()();
- // Dimensions update 100ms later in Safari
  Object.assign(viewport,{width:844,height:390});
  win.innerWidth=844;win.innerHeight=390;
  win.matchMedia=q=>({matches:q.includes('landscape')});
@@ -170,7 +161,6 @@ test('Wake repairs a viewport that settles after the first 800ms without a resiz
  await new Promise(resolve=>setTimeout(resolve,650));assert.equal(root.style.height,'360px');anchor.dispose();
 });
 
-// iOS can keep visualViewport.pageTop and height from the previous orientation.
 test('Aligned current viewport bounds reject stale post-rotation height and scroll offsets',()=>{
  const win=new EventTarget(),viewport=new EventTarget();Object.assign(viewport,{width:390,height:844,scale:1,pageTop:59,pageLeft:44});
  Object.assign(win,{orientation:0,innerWidth:390,innerHeight:740,scrollX:0,scrollY:0,document:{documentElement:{clientWidth:390,clientHeight:740}},visualViewport:viewport,requestAnimationFrame:f=>f()});
@@ -185,7 +175,6 @@ test('Chrome toolbar bounds remain authoritative when CSS and innerHeight exceed
  Object.assign(win,{innerWidth:390,innerHeight:844,visualViewport:viewport,document:{documentElement:{clientWidth:390,clientHeight:740},activeElement:null,createElement:()=>probe,body:{append(){}}},requestAnimationFrame:f=>queue.push(f),setInterval:f=>(tick=f,1),clearInterval(){}});
  Object.assign(viewport,{width:390,height:740,scale:1,pageTop:0,offsetTop:0});
  const root={style:{},dataset:{}},anchor=anchorMobileViewport(root,win);assert.equal(root.style.height,'740px');
- // iOS may settle its toolbar without a resize event. The watchdog still updates.
  probe.getBoundingClientRect=()=>({width:390,height:800});win.innerHeight=800;viewport.height=800;tick();queue.shift()();assert.equal(root.style.height,'800px');anchor.dispose();
 });
 
@@ -211,7 +200,6 @@ test('Android wake ignores impossible landscape heights and keeps the measured b
  Object.assign(win,{document:doc,navigator:{userAgent:'Android Chrome Mobile'},screen:{width:780,height:360,orientation:{type:'landscape-primary'}},innerWidth:716,innerHeight:279,visualViewport:viewport,requestAnimationFrame:f=>f()});
  const root={style:{},dataset:{}},anchor=anchorMobileViewport(root,win);
  assert.equal(root.style.height,'279px');
- // Every browser metric now agrees on an impossible stale portrait height.
  height=659.67;viewport.height=height;win.innerHeight=height;
  doc.dispatchEvent(new Event('visibilitychange'));
  assert.equal(root.style.height,'279px');assert.equal(root.dataset.orientation,'landscape');

@@ -39,9 +39,7 @@ test('Low browser quota and Android/Safari storage errors switch cleanly to temp
  const warm={getItem:()=>JSON.stringify({'Data/a':{hash:'h1',size:400*1048576},'Mods/b':{hash:'h2',size:250*1048576}})};
  assert.equal(missingManifestBytes(manifest,cold),650*1048576);
  assert.equal(missingManifestBytes(manifest,warm),0);
- // Chrome Android at >90% disk usage caps origin quota below 650 MB even with ~7 GB free on disk.
  assert.equal(hasStorageQuota({quota:200*1048576,usage:0},missingManifestBytes(manifest,cold)),false);
- // A warm install needs 0 new bytes and must still launch even if quota later shrank.
  assert.equal(hasStorageQuota({quota:200*1048576,usage:650*1048576},missingManifestBytes(manifest,warm)),true);
  assert.equal(hasStorageQuota({quota:900*1048576,usage:100*1048576},missingManifestBytes(manifest,cold)),true);
  for(const err of [
@@ -75,9 +73,7 @@ test('Mobile devices require larger quota headroom and reject missing quota on c
  assert.equal(isMobileDevice(desktopNav),false);
  assert.equal(defaultReserveBytes(androidNav),256*1024*1024);
  assert.equal(defaultReserveBytes(desktopNav),128*1024*1024);
- // Cold install with missing/undefined quota rejects on mobile to avoid 660MB failure
  assert.equal(hasStorageQuota(null,650*1048576,defaultReserveBytes(androidNav)),false);
- // But warm install with 0 bytes needed always passes
  assert.equal(hasStorageQuota(null,0,defaultReserveBytes(androidNav)),true);
  assert.equal(hasStorageQuota({quota:800*1048576,usage:0},650*1048576,defaultReserveBytes(androidNav)),false);
  assert.equal(hasStorageQuota({quota:800*1048576,usage:0},650*1048576,defaultReserveBytes(desktopNav)),true);

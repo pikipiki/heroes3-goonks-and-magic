@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "sourceCommit": "984c239de15dc52e8ac66612497aae69e71c461f",
+  "sourceCommit": "2d800370da97be903a3b8808716f641889a74241",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
@@ -8,12 +8,12 @@
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
     "files": 4379,
-    "comments": 821,
-    "commentLines": 1001,
-    "fullCommentOnlyLines": 986,
+    "comments": 805,
+    "commentLines": 985,
+    "fullCommentOnlyLines": 970,
     "mixedLines": 15,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 986
+    "narrativeCandidateLines": 970
   },
   "areas": {
     "docs": {
@@ -42,9 +42,9 @@
     },
     "tests": {
       "files": 1101,
-      "comments": 22,
-      "fullCommentOnlyLines": 21,
-      "narrativeCandidateLines": 21
+      "comments": 6,
+      "fullCommentOnlyLines": 5,
+      "narrativeCandidateLines": 5
     },
     "web": {
       "files": 1,
@@ -973,26 +973,6 @@
     },
     "tests/fixtures/era-gameplay/henchmen-math/test-math.cjs": {
       "106f1929c493e6c597b6b1f4c1c680ff666fcd0ee655c1545c45db8df0675385": 1
-    },
-    "tests/game-storage.test.mjs": {
-      "d098e77660931a98892f616bee8b9f2e9f56b5c18c69248d24b63a4429c0113c": 1,
-      "830185594e0af56f4aa66162c40d6c520a03c0c9f5d56e4784bd819744401ad1": 1,
-      "fb9337523a7f13f6328e88b00cdb9303a4d7cca7f6c6df9ded1c009366ff7e5e": 1,
-      "3e2c8d9b267d8f439502314222910c699406cb0ccfa96207f888506fc36e4ed6": 1
-    },
-    "tests/mobile-viewport.test.mjs": {
-      "6fe9fb3ba5b8a40af9c1bf0a2632e690a9c23908f4d9627c643cef39c997df21": 1,
-      "8794e75daee2096d51a6a9c7e6eb9dfd86f5801d1b2305098deb0bc6c2b98ad6": 1,
-      "347306f76486bcbdcc14ca2deef140f394064946b8b55f88f4e2241ce00db874": 1,
-      "f812a675e3e7c3d687f78a293d9842d3595619c2d892141bc5acc696a9f0ca8d": 1,
-      "c4bde72a5132027f65501db2d91f096e96f9e30e8ad906c8a2988180b1e83b16": 1,
-      "b3dea2df7df6f7ad27c412d0b3f4119d9ec955bcf325cf5ddd4a006486286752": 1,
-      "f7f44469c35f998d11dd5f077a27de48dd7cb08e2884f45f24110abd0eb95f12": 1,
-      "7d88a84559ac554af9d896b9fb50f854be23cbfe6274bc97732fe941a4dcd4bc": 1,
-      "569e4ad531da3b1a52d9641a593bf5142a44be48b179701a13490a2ae4761c71": 1,
-      "284c35aba1405124ffd1e80bca0b375816a9551d426999615a011cb1042f99fe": 1,
-      "4fa4c5e5c9507accaaf1860f5f6fd8d47687d97f50603be0ae051aecc6b29490": 1,
-      "baf305897929c134856842e51b32f044f76365e5077c416cc97adc72a09d36e2": 1
     },
     "web/coi-serviceworker.js": {
       "7e4b68421ee3af07c3e53d1bf859abeed2b65d9e67477405b4ffeb47f7839691": 1,
