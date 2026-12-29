@@ -7,11 +7,15 @@ import type {
   CompilerOptions,
   FileTextChanges,
   LanguageService,
+  Node,
+  ParameterDeclaration,
+  SourceFile,
   TextChange,
 } from 'typescript'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
 const INFERABLE = new Set([7006, 7019, 7031, 7034, 7044])
+const IMPLICIT_PARAMETER = new Set([7006, 7019])
 const UNSAFE_TYPE = /\b(?:any|as)\b|@ts-|!/u
 
 function snapshots(
@@ -121,11 +125,54 @@ function codeFixes(
   }
 }
 
+function parameterAt(
+  node: Node,
+  offset: number,
+): ParameterDeclaration | undefined {
+  const inside = offset >= node.getFullStart() && offset < node.getEnd()
+  if (!inside) {
+    return undefined
+  }
+
+  const untyped = typescript.isParameter(node) && node.type === undefined
+  if (untyped && typescript.isIdentifier(node.name)) {
+    return node
+  }
+
+  return typescript.forEachChild(node, (child) => parameterAt(child, offset))
+}
+
+function annotateUnknown(
+  source: SourceFile,
+  offset: number,
+  edits: Map<number, string>,
+): void {
+  const parameter = parameterAt(source, offset)
+  if (!parameter) {
+    return
+  }
+
+  const arrow = typescript.isArrowFunction(parameter.parent)
+  const start = parameter.getStart(source)
+  const prefix = source.text.slice(parameter.parent.getStart(source), start)
+  const unwrapped = arrow && !prefix.trimEnd().endsWith('(')
+  const annotation = parameter.dotDotDotToken ? ': unknown[]' : ': unknown'
+  if (unwrapped) {
+    edits.set(start, '(')
+    edits.set(parameter.name.getEnd(), annotation + ')')
+    return
+  }
+
+  const tail = parameter.questionToken ?? parameter.name
+  edits.set(tail.getEnd(), annotation)
+}
+
 function fileEdits(
   service: LanguageService,
   filename: string,
 ): Map<number, string> {
   const edits = new Map<number, string>()
+  const source = service.getProgram()?.getSourceFile(filename)
   const diagnostics = service.getSemanticDiagnostics(filename)
   for (const { code, start, length } of diagnostics) {
     const usable = start !== undefined && length !== undefined
@@ -136,11 +183,14 @@ function fileEdits(
     const finish = start + length
     const fixes = codeFixes(service, filename, start, finish, code)
     const inference = fixes.find(({ fixName }) => fixName === 'inferFromUsage')
-    if (inference) {
-      const changes = localChanges(inference.changes, filename)
-      for (const { span, newText } of changes) {
-        edits.set(span.start, newText)
-      }
+    const changes = inference ? localChanges(inference.changes, filename) : []
+    for (const { span, newText } of changes) {
+      edits.set(span.start, newText)
+    }
+
+    const useFallback = changes.length === 0 && IMPLICIT_PARAMETER.has(code)
+    if (source && useFallback) {
+      annotateUnknown(source, start, edits)
     }
   }
 

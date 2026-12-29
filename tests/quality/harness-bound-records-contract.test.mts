@@ -5,9 +5,21 @@ import { ignoredConfigAlias } from '../../tools/migration-harness/child-coverage
 
 const config = 'file:///tmp/fixture/repo/tests/quality/eslint.config.mjs'
 
-const bound = (base) => base === config
+const bound: (
+  base: string,
+) => base is 'file:///tmp/fixture/repo/tests/quality/eslint.config.mjs' = (
+  base: string,
+) => base === config
 
-function functionRecord(functionName, startOffset, endOffset) {
+function functionRecord(
+  functionName: string,
+  startOffset: number,
+  endOffset: number,
+): {
+  functionName: string
+  isBlockCoverage: boolean
+  ranges: { startOffset: number; endOffset: number; count: number }[]
+} {
   return {
     functionName,
     isBlockCoverage: true,
@@ -15,7 +27,15 @@ function functionRecord(functionName, startOffset, endOffset) {
   }
 }
 
-function scriptRecord(scriptId) {
+function scriptRecord(scriptId: string): {
+  scriptId: string
+  url: ''
+  functions: {
+    functionName: string
+    isBlockCoverage: boolean
+    ranges: { startOffset: number; endOffset: number; count: number }[]
+  }[]
+} {
   return {
     scriptId,
     url: '',
@@ -27,7 +47,7 @@ function scriptRecord(scriptId) {
   }
 }
 
-function hashRecord(script) {
+function hashRecord(script: unknown): string {
   return createHash('sha256').update(JSON.stringify(script)).digest('hex')
 }
 

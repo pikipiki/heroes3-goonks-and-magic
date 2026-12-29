@@ -917,3 +917,9 @@ source et une empreinte TypeScript vérifiées. Les rapports d’origine
 restent intacts. Le témoin Henchmen attend le compilateur Linux et
 les en-têtes Boost. Le ternaire imbriqué de `era-henchmen-contract`
 reste différé, car sa correction changerait l’AST demandé.
+
+La passe mécanique P09 atteint 100 suites. Quand le compilateur ne peut
+pas inférer un paramètre, la passe peut proposer `unknown`. Le programme
+effacé et le typage strict décident ensuite de l’acceptation. Deux suites
+supplémentaires gardent leurs six cas Vitest réussis. Les déclarations
+des imports décrivent les entrées de validation et leurs sorties.

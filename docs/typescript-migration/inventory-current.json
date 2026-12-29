@@ -12537,11 +12537,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/harness-bound-records-contract.test.mjs": {
-    "evidence": "generic characterization with independent CI proof; cumulative qualification pending",
-    "owner": "migration",
-    "role": "active_test"
-  },
   "tests/quality/hero-army-dock-fixtures.mts": {
     "evidence": "src/components/hero/HeroArmyDock/HeroArmyDock.test.tsx and tests/quality/react-entry.dom.test.mts (imports)",
     "owner": "test-fixtures",
@@ -14493,11 +14488,6 @@
     "role": "active_test"
   },
   "tests/quality/scripts-era-bridge-audit.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/scripts-era-bridge-bank-helpers.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -19315,5 +19305,17 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Les fixtures CLI exercent les contrôles du pré-commit sur un dépôt temporaire."
+  },
+  "tests/quality/harness-bound-records-contract.test.mts": {
+    "evidence": "Trois cas Vitest identiques et réussis, avec AST exécutable inchangé.",
+    "owner": "migration",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/harness-bound-records-contract.test.mjs"
+  },
+  "tests/quality/scripts-era-bridge-bank-helpers.test.mts": {
+    "evidence": "Trois cas Vitest identiques et réussis, avec AST exécutable inchangé.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scripts-era-bridge-bank-helpers.test.mjs"
   }
 }
