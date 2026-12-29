@@ -270,3 +270,37 @@ des témoins natifs source127 et bannières et leur liaison aux fichiers émis
 sans changer les preuves ERA historiques. Ensuite pousser le lot exact
 en `preflight/`, préparer le worker, les conversions mécaniques P08/P09
 et le relais Node pendant la CI.
+
+### Témoins du montage et préparation des lots suivants
+
+Le montage exact `085e08ca` est sauvegardé sur
+`origin/migration/zero-js-jeu-261229`. Les 297 tests mobiles et de la
+matrice passent, avec 100 % aux quatre mesures des quatre nouveaux modules
+émis. Le paquet exact a vérifié 11 339 fichiers natifs et 729 185 242 octets
+de transport. Le rejeu Chromium source127 confirme les 500 pièces d’or et
+les trois visites de recharge. Les 22 cas actifs de bannières passent avec
+le moteur courant en version de sauvegarde 964. Le témoin historique avec
+l’archive 0.4.291 produit une sauvegarde 937 que le paquet courant recharge
+et enregistre en 964. Les fichiers d’origine et leurs SHA-256 sont intacts.
+La révision suivante corrige deux contrôles encore liés à l’ancien fichier,
+la structure du code et les références décroissantes. Seul le module émis
+des menus diffère de `085e08ca`. Rejouer les témoins sur ce paquet final
+avant de rattacher les nouveaux résultats aux 40 sorties et de lancer le
+précontrôle et la qualification sur le commit exact de preuve.
+
+Le lot B se prépare dans `/private/tmp/goonk-261229-worker`. Son bundle
+classique TypeScript strict compile. Les témoins réseau, hors ligne et
+notifications restent à vérifier. La passe gratuite prépare les preuves
+dans `/private/tmp/goonk-261229-tools-tests`. Les huit PR historiques ont
+été relues. Treize candidats de P09 correspondent encore à un test actif
+et trois scripts de P08 ont une version TypeScript proposée. Refaire les
+preuves sur la base courante. Aucun nouvel appel DeepSeek depuis les trois
+vagues historiques du pilote arrêté.
+
+Pour le relais Node, le point de départ B01 `c6788c6` passe 103 tests et
+tous les seuils de la CI en local. La politique de rétention est isolée en
+TypeScript sur `bfb4780`, poussée sur
+`origin/migration/relay-typescript-261229`. Les mêmes 103 tests passent,
+avec 100 % de lignes, branches et fonctions, module nouveau inclus.
+Poursuivre les politiques des places et parties. Les deux configurations
+Render ont le déploiement automatique désactivé.

@@ -102,7 +102,7 @@
   "src/browser/battle-point-choice.mts goonk/constantNames": 5,
   "src/browser/battle-point-choice.mts goonk/groupedTypeImports": 2,
   "src/browser/battle-point-choice.mts goonk/writtenWords": 4,
-  "src/browser/battle-preferences.mts goonk/constantNames": 4,
+  "src/browser/battle-preferences.mts goonk/constantNames": 3,
   "src/browser/battle-presses.mts @typescript-eslint/explicit-function-return-type": 3,
   "src/browser/battle-presses.mts curly": 18,
   "src/browser/battle-presses.mts goonk/constantNames": 2,

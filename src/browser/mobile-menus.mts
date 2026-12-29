@@ -86,9 +86,8 @@ function createMenuChrome(options: MobileMenuOptions): () => void {
 export function createMobileMenus(options: MobileMenuOptions): MobileMenus {
   const { mounted, model, engine, combatPanel, notify, controls, syncScene } =
     options
-  const { root, rootSize } = mounted.shell
-  const { parts, panels, sceneControls } = mounted.scenery
-  const { dialogPresentation, lobbySetup } = mounted
+  const { root } = mounted.shell
+  const { parts, panels } = mounted.scenery
   const { command, feedback, loadingState, launch, combatOrders } = engine
   const auxiliary = createAuxiliaryViews(options)
   const { heroExchange, onlineLobby, paintHeroMovement } = auxiliary
@@ -100,8 +99,8 @@ export function createMobileMenus(options: MobileMenuOptions): MobileMenus {
   const updateControls = createMobileNavigation({
     root,
     navigation: panels.navigation,
-    rootSize,
-    sceneControls,
+    rootSize: mounted.shell.rootSize,
+    sceneControls: mounted.scenery.sceneControls,
     current,
     effectiveBattle: combatOrders.effectiveBattle,
     selected,
@@ -116,7 +115,7 @@ export function createMobileMenus(options: MobileMenuOptions): MobileMenus {
   const marketplace = createMarketplace({ root, command, refresh: controls })
   const holdsState = createMobileStateGate({
     root,
-    lobby: lobbySetup,
+    lobby: mounted.lobbySetup,
     loading: loadingState,
     feedback,
     launch,
@@ -132,6 +131,8 @@ export function createMobileMenus(options: MobileMenuOptions): MobileMenus {
     notify,
   })
 
+  const updateShell = createMenuChrome(options)
+
   function current(): MobileEngineState {
     return model.engine
   }
@@ -145,7 +146,7 @@ export function createMobileMenus(options: MobileMenuOptions): MobileMenus {
     const spellPending = Boolean(combatOrders.pendingSpell())
     const classicMarket = marketplace.classic
     const classicExchange = heroExchange.classic
-    const classicDialog = dialogPresentation.classic
+    const classicDialog = mounted.dialogPresentation.classic
     const { engine: state, selectedPoint } = model
 
     return {
@@ -166,7 +167,7 @@ export function createMobileMenus(options: MobileMenuOptions): MobileMenus {
     marketplace,
     holdsState,
     recruitment,
-    updateShell: createMenuChrome(options),
+    updateShell,
     updateControls,
   }
 }

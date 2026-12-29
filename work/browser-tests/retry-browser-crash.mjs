@@ -9,7 +9,9 @@ export function browserScript(script) {
   const typed = script.replace(/\.mjs$/u, '.mts')
   const hasLegacy = typed === script || existsSync(script)
 
-  return !hasLegacy && existsSync(typed) ? typed : script
+  const useTyped = !hasLegacy && existsSync(typed)
+
+  return useTyped ? typed : script
 }
 
 export function runWithBrowserRetry(script, args = [], spawn = spawnSync) {
@@ -32,11 +34,8 @@ export function runWithBrowserRetry(script, args = [], spawn = spawnSync) {
 }
 
 const entryPath = process.argv[1]
-if (
-  entryPath &&
-  existsSync(entryPath) &&
-  realpathSync(entryPath) === fileURLToPath(import.meta.url)
-) {
+const hasEntry = entryPath && existsSync(entryPath)
+if (hasEntry && realpathSync(entryPath) === fileURLToPath(import.meta.url)) {
   const [script, ...args] = process.argv.slice(2)
   process.exitCode = runWithBrowserRetry(script, args)
 }

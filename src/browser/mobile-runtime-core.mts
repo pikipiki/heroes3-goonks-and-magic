@@ -60,6 +60,7 @@ function createBattleInspection(
 ): MobileBattleRendering['showBattleInspection'] {
   const { model, mounted } = core
   const { body } = mounted.shell
+
   const currentMobileBattleInspection: Parameters<
     typeof createMobileBattleInspection
   >[0]['current'] = () => model.engine

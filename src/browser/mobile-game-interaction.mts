@@ -155,6 +155,7 @@ function createBattleSelection(
   const { director, cameraView } = battleDisplay
   const { command, combatOrders } = engine
   const { mobilePointer, notify } = input
+
   const currentMobileBattleSelection: Parameters<
     typeof createMobileBattleSelection
   >[0]['current'] = () => model.engine

@@ -120,8 +120,12 @@ Le cycle de partie raccorde désormais les mises à jour du moteur et les
 transitions des écrans depuis TypeScript. Les panneaux et les interactions
 de la carte et du combat sont aussi raccordés en TypeScript.
 L’entrée mobile est maintenant en TypeScript strict et la compilation génère
-le module à la même URL. Le lot A reste à qualifier et à publier après les
-relectures des preuves natives.
+le module à la même URL. Sur `085e08ca`, 297 tests mobiles passent avec
+100 % aux quatre mesures pour le montage émis. Le témoin source127 et les 23
+cas natifs de bannières passent, y compris le chargement d’une sauvegarde
+937 avec le moteur actuel qui écrit en version 964. Les derniers ajustements passent les contrôles ciblés. Le précontrôle GitHub
+suit la réexécution des témoins sur le paquet émis final. Le site sert
+toujours `08b83da7`.
 
 ## Conversion des 35 fichiers restants de P04, P05 et P07
 
@@ -664,7 +668,7 @@ Le dossier `tools/migration-harness/` et `progress.log` restent hors Git, dans l
 | Porte avant migration | G0 à G5 ont une [preuve commune](docs/typescript-migration/lots/PORTES-validation-commune-2026-12-23.md) sur `aabf4236`. Une régression rouvre la porte concernée. |
 | Preuve de couverture | [Qualification P05](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52189706429). 992 entrées à 100 % aux quatre mesures. 101 tâches réussies et deux mesures reprises du précontrôle. |
 | Inventaire | [Base historique](docs/typescript-migration/inventory-baseline.csv) à `af811174`, 1 500 entrées. Au bilan, 2 060 MJS/JSX suivis, dont 560 ajoutés. Qualifier les tests, outils, prototypes et générés avant de chiffrer le portage |
-| Backend | B00 qualifié à `ea25acd`, 101 tests et quatre mesures à 100 % sous Node 22 ([CI du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47697132125)). Vérifier à nouveau son SHA avant B01 |
+| Backend | B00 qualifié à `ea25acd`, 101 tests et quatre mesures à 100 % sous Node 22 ([CI du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/47697132125)). La branche B01 à `c6788c6` et le premier module de rétention à `bfb4780` passent chacun 103 tests et les seuils à 100 % en local. CI du nouveau SHA en cours sur la branche du relais. |
 
 Suivre le [plan par parcours](docs/typescript-migration/plan.md#p06-migrer-les-écrans-vers-react-typescript-par-parcours) et le [mode de coordination](docs/typescript-migration/coordination.md) pour passer de Codex à Claude Code ou OpenCode. Les [relais antérieurs](docs/typescript-migration/lots/) et l’[historique détaillé avant ce bilan](https://github.com/pikipiki/heroes3-goonks-and-magic/blob/69f5ec1c270787cb3d78c8314d3d1a31505d3bbd/MIGRATION_TYPESCRIPT.md) restent consultables à la demande.
 

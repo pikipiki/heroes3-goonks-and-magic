@@ -13,13 +13,13 @@ test('Town panorama fills the scene, keeps taps invertible and reaches both ends
 
 test('Mobile map nav buttons sit on a single line and town actions have valid icons', async () => {
  const fs = await import('node:fs/promises');
- const mobileMjs = await fs.readFile(new URL('../web/mobile.mjs', import.meta.url), 'utf8');
+ const mount = await fs.readFile(new URL('../src/browser/mobile-shell-mount.mts', import.meta.url), 'utf8');
  const h3css = await fs.readFile(new URL('../web/h3-theme.css', import.meta.url), 'utf8');
  const eqcss = await fs.readFile(new URL('../web/hero-equipment.css', import.meta.url), 'utf8');
  const upcss = await fs.readFile(new URL('../web/mobile-upgrade.css', import.meta.url), 'utf8');
  assert.match(h3css, /#mobile-app\[data-mode=map\]\s*\.mobile-nav\{\s*grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/);
  assert.match(upcss, /#mobile-app\[data-mode=map\]\s*\.mobile-nav:not\(:has\(>\[data-ui=hero-exchange\]\)\)>\[data-ui=endturn\]\{\s*grid-column:\s*auto\s*\}/);
- const {townActionIcon}=await import('../web/town-action-icons.mjs');assert.match(townActionIcon('build'),/^data:image\/svg\+xml,/);assert.match(mobileMjs,/warmTownActionIcons\(\)/);
+ const {townActionIcon}=await import('../web/town-action-icons.mjs');assert.match(townActionIcon('build'),/^data:image\/svg\+xml,/);assert.match(mount,/warmTownActionIcons\(\)/);
  assert.match(eqcss, /touch-action:\s*pan-x/);
  assert.match(eqcss, /border-image:\s*none/);
 });
