@@ -1367,7 +1367,7 @@
   "tests/quality/hosted-turn-notifications-fixtures.mjs goonk/plainReturnedObjects": 3,
   "tests/quality/hosted-turn-notifications-fixtures.mjs goonk/simpleReturns": 1,
   "tests/quality/import-guard.test.mts goonk/plainReturnedObjects": 1,
-  "tests/quality/interaction-policy-characterization.test.mjs goonk/namedSteps": 1,
+  "tests/quality/interaction-policy-characterization.test.mts goonk/namedSteps": 1,
   "tests/quality/lazy-assets.dom.test.mjs goonk/plainReturnedObjects": 3,
   "tests/quality/lint.mjs goonk/namedConditions": 3,
   "tests/quality/lint.mjs goonk/namedSteps": 1,

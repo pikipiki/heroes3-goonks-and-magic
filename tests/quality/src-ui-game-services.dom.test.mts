@@ -12,9 +12,13 @@ import { clearFilePick } from './browser-signal-fixtures.mjs'
 import { inReact, reactPlayer } from './react-player-fixtures.mjs'
 import { iconURL, renderInGameTheme } from './src-ui-fixtures.mjs'
 
-const button = (name) => screen.getByRole('button', { name })
+const button: (name: string) => HTMLElement = (name) =>
+  screen.getByRole('button', { name })
 
-const answer = async (user, name) => {
+const answer: (
+  user: ReturnType<typeof reactPlayer>,
+  name: string,
+) => Promise<void> = async (user, name) => {
   const dialog = screen.getByRole('dialog')
 
   await user.click(within(dialog).getByRole('button', { name }))
@@ -48,7 +52,10 @@ it('handles MarketTradePanel resource selects, quantity, cancel and confirm', as
 
   const user = reactPlayer()
 
-  const choose = async (field, option) => {
+  const choose: (field: string, option: string) => Promise<void> = async (
+    field,
+    option,
+  ) => {
     await user.click(screen.getByRole('combobox', { name: field }))
     await user.click(screen.getByRole('option', { name: option }))
   }

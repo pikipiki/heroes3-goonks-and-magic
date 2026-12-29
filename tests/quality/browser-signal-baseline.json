@@ -58,7 +58,7 @@
   "tests/quality/src-ui-controls.dom.test.mjs": 3,
   "tests/quality/src-ui-fixtures.mjs": 2,
   "tests/quality/src-ui-game-forms-media.dom.test.mjs": 7,
-  "tests/quality/src-ui-game-services.dom.test.mjs": 1,
+  "tests/quality/src-ui-game-services.dom.test.mts": 1,
   "tests/quality/src-ui-kit-and-fitted.dom.test.mjs": 1,
   "tests/quality/src-ui-runtime-interactions.dom.test.mjs": 1,
   "tests/quality/touch-geometry.test.mjs": 3,

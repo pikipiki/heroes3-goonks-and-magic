@@ -14605,11 +14605,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/src-ui-game-services.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/src-ui-game-setup.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -20212,5 +20207,11 @@
     "owner": "migration",
     "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
     "javascriptPredecessor": "tests/quality/interaction-policy-severity.test.mjs"
+  },
+  "tests/quality/src-ui-game-services.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/src-ui-game-services.dom.test.mjs"
   }
 }
