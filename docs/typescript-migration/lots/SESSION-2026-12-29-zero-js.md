@@ -1351,3 +1351,9 @@ retire 24 diagnostics sur les 19 offres examinées. Les 79 cas des
 la troisième vague intègre les diagnostics actualisés pour deux offres.
 Le lot compte toujours 76 ports. Le sixième groupe de corrections
 de la deuxième vague poursuit sa classification.
+
+La vague `vague50-lot-suivant` a rejoué 4 ports et 10 cas à l’identique.
+Le lot compte 80 ports et 1056 fichiers JavaScript actifs.
+Les reçus GitHub vérifiés vont de `52564091711` à `52578626018`.
+Les autres offres restent différées avec leurs diagnostics.
+Poursuivre les vagues et qualifier le lot groupé avant publication.
