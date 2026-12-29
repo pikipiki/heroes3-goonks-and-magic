@@ -1849,3 +1849,17 @@ TypeScript sans signalement. Son rapport
 `revue-types-non-surs-preparation-93.json` porte le SHA-256
 `a8e09049a214e9a43816435deebe62c7ea23fac3c92800b9effd0ce382fae8c1`. Réunir ces ports avec les prochaines vagues en
 conservant la base auditée et les mêmes contrôles.
+
+La revue de `de105178..570c8b38a` vérifie les 93 fichiers JavaScript
+retirés et leur successeur TypeScript. Les 93 AST exécutables sont
+identiques avec leurs imports d’origine. Le rapport local
+`/private/tmp/goonk-261229-ast-audit-93.json` porte le SHA-256
+`11c9fdc031fba33ea8f4de3bb7d7e993d98c05854aed2ecc61e7e4b09a54a556`.
+Les 12 modules du jeu modifiés émettent le même JavaScript que la
+révision publiée. Les 1063 chemins gelés restent intacts.
+
+La passe mécanique avec lint sur 50 autres fichiers actifs
+n’a proposé aucun port admissible. Les trois premiers groupes du
+premier tour de corrections P08 ont été relus sans nouveau port.
+Attendre leurs derniers reçus et intégrer les offres validées avant
+de relancer la qualification au seuil de 150.

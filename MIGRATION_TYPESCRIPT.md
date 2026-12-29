@@ -10,10 +10,10 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 1136 fichiers JavaScript actifs. Les preuves exactes sont
 [Pages 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
-Le deuxième lot est poussé sur `16076b5d3` avec 90 ports et 1046 fichiers
-actifs. La branche de reprise est `migration/zero-js-tools-ready-261229`.
-La copie de travail P09 adopte cette base auditée après le dernier
-reçu de la vague P08 en cours.
+Le deuxième lot est poussé sur `570c8b38a` avec 93 ports et 1043 fichiers
+actifs. La préparation est sur `migration/zero-js-build-ui-261229`.
+La branche de reprise `migration/zero-js-tools-ready-261229` rejoint
+cette préparation après le dernier reçu de la vague P08 en cours.
 Les neuf ports et 94 cas du troisième essai ouvrent les vagues au seuil
 de huit sur 20. Quatre sélections distinctes de 50 fichiers sont
 prêtes, avec 166, 194, 266 et 141 cas de référence. Le
@@ -120,8 +120,11 @@ sur la révision, en `.mts` sur la branche actuelle. Le port
 P08 vérifie six empreintes et 26 cas pour ce port.
 La branche de préparation réunit ces ports et la troisième vague
 sur `570c8b38a`. Elle compte 93 ports et 1043 fichiers JavaScript
-actifs après audit cumulé de 295 fichiers TypeScript. Deux outils P08 et
-neuf suites P09 sont différés pour des valeurs non sûres. Les
+actifs après audit cumulé de 295 fichiers TypeScript. Les 93 ports ont
+un AST exécutable identique à leur original. Les 12 sources du jeu
+retouchées pour les contrats produisent le même JavaScript que
+`de105178`. Deux outils P08 et six suites P09 restent différés pour
+des valeurs non sûres. Les
 quatre derniers témoins P09 passent leurs sept cas après
 retrait du JavaScript, avec le même AST et les mêmes noms. Les douze
 cas du rejeu avec l’inventaire ERA passent sans saut sur `1bc698cf1`.
