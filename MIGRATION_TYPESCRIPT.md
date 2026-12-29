@@ -1562,3 +1562,10 @@ fichiers actifs en JavaScript. Les deux conversions de fixtures déjà
 validées par AST sont conservées sur `migration/zero-js-tools-second-261229`.
 Les échecs de leurs témoins sont reproduits sur `main`. Les 13 tests
 ciblés et le contrôle strict passent sur la branche de reprise.
+
+Le premier tour de correction des huit helpers est réconcilié. Le
+[dernier tour](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52509029371)
+est actif. Le registre conserve les règlements individuels et vérifie
+leur présence durable avant l’écriture suivante. Ses 41 tests passent.
+Le pilote de 20 fichiers utilise ce correctif dès que le registre
+est vide et que les offres des helpers sont revues.

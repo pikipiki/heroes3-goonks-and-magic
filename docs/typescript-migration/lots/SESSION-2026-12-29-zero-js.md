@@ -1231,3 +1231,16 @@ fixtures et témoins d’origine intacts. Elle garde 20 ports préparés
 et 1116 fichiers actifs. Les 13 cas ciblés, le strict et l’inventaire
 passent sur l’état de reprise. Le registre actif conditionne toujours
 le dernier tour des helpers puis le pilote révisé de 20 fichiers.
+
+Le [premier tour de correction](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52498988683)
+est terminé. Trois réponses sont authentifiées, aucune offre admise.
+La quatrième écriture de règlement est restée non confirmée et les
+quatre suivantes ont été différées. Les réservations ont été
+réconciliées selon la politique en vigueur, avec l’historique conservé.
+Le [dernier tour de huit helpers](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52509029371)
+est actif sur son candidat déjà scellé.
+Le registre `d592937` espace les écritures et vérifie la présence de
+l’événement exact par lecture après une confirmation perdue. Il garde
+la compatibilité de l’historique et ses 41 tests passent. Le lanceur du
+pilote référence ce commit. `replay-pilot-when-ready.sh` déclenche le
+rejeu Node 22 et Vitest lorsque les 20 offres ont un résultat durable.
