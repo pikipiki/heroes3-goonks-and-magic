@@ -1912,3 +1912,18 @@ le SHA-256 `51e86290801c78048f2e7a109ef7ab107a3f14b9bb696acf16f86cfaa6da66d2`.
 Le premier groupe du dernier tour de corrections P08 reste sans
 offre admissible. Poursuivre la revue des groupes et le rejeu
 des offres retenues.
+
+La cinquième vague P09 attend désormais l’adoption et le push de
+`712aba737`. Le lanceur local
+`adopter-preparation-p09-apres-p08.py` attend les 50 résultats P08.
+Il vérifie les 150 sources des trois vagues P09, les 1063 chemins
+gelés et le fichier de réglages local avant la transition. Les
+sources ont déjà été comparées à la copie actuelle et à `712aba737`
+octet pour octet. La réservation P08 en cours suit son déroulement
+initial. Les deux premiers groupes de son dernier tour n’ont
+livré aucun port admissible.
+
+La réserve P09 de 25 suites a terminé sa passe gratuite sans port
+admissible. Les diagnostics et signatures des 25 offres ont été
+préparés localement. Le fichier porte le SHA-256
+`a1983fc20bb2fef32f7e7fd5bbaaf91f6fc21751c78f0ff041dd08e2bd0d5aa5`.

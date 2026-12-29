@@ -13,7 +13,8 @@ et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/act
 Le deuxième lot est poussé sur `570c8b38a` avec 93 ports et 1043 fichiers
 actifs. La préparation est sur `migration/zero-js-build-ui-261229`.
 La branche de reprise `migration/zero-js-tools-ready-261229` rejoint
-cette préparation après le dernier reçu de la vague P08 en cours.
+`712aba737` après le dernier reçu de la vague P08 en cours et avant
+le premier envoi de la cinquième vague P09.
 Le préparateur de la branche `migration/zero-js-build-ui-261229`
 avance jusqu’à `712aba737` avec le même inventaire. Les types des
 fixtures réduisent de 657 les diagnostics sur 27 suites mobiles. Les
