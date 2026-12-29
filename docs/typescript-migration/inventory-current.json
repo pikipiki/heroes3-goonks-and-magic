@@ -19976,5 +19976,16 @@
     "owner": "quality",
     "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
     "javascriptPredecessor": "tests/quality/mobile-battle-renounced.dom.test.mjs"
+  },
+  "tests/commander-tree.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/commander-tree.test.mjs"
+  },
+  "tests/commander-tree.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/commander-tree.test.mts avec les mêmes cas."
   }
 }

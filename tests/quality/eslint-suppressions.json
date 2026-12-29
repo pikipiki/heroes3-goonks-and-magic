@@ -1673,7 +1673,7 @@
       "count": 3
     }
   },
-  "tests/commander-tree.test.mjs": {
+  "tests/commander-tree.test.mts": {
     "id-length": {
       "count": 1
     }

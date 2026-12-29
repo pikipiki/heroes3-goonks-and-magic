@@ -1668,3 +1668,8 @@ mécaniques partielles qui réduisent les erreurs du compilateur
 et conservent l’AST. Les diagnostics de la source initiale restent
 joints. Les témoins restaurés depuis les objets Git fournissent
 de nouvelles références de rejeu sur des octets identiques.
+
+Le test d’aptitude du commandant a été porté après ses deux
+corrections Flash. Le calcul déclare les seuls champs qu’il lit,
+avec le même AST exécutable. Son cas Node passe à l’identique.
+Le deuxième lot atteint 52 ports et 1084 fichiers actifs.

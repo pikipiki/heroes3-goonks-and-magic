@@ -1462,3 +1462,13 @@ Les résultats des onze suites récupérées sont dans
 Le groupe de correction `52537579522` de l’essai par extraits
 attend encore son dernier reçu au dernier contrôle. Le registre
 doit être réconcilié avant le groupe suivant.
+
+Les deux corrections Flash du test d’aptitude du commandant
+avaient buté sur des champs requis par l’arbre complet. Le calcul
+d’aptitude décrit les prérequis, les rangs et le seuil qu’il lit.
+Le strict, le lint et l’AST effacé du port sont vérifiés. Le cas Node
+conserve ses assertions et son résultat exact. Les deux rapports TAP
+figurent dans `reliquat-commander/rapports-node` sous le dossier de
+preuves Flash. Le lot compte 52 ports préparés et 1084 fichiers
+actifs. Intégrer ensuite les ports vérifiés de l’essai par extraits
+lorsque son rejeu complet se termine.
