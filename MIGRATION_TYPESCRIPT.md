@@ -1548,3 +1548,10 @@ cas Vitest littéraux sont transmis comme suggestions de types, à côté
 des sources et diagnostics d’origine. Les 136 tests ciblés et le
 projet qualité strict passent. Les deux témoins navigateur du dernier
 port mécanique sont en cours sur `9c92d6cdd`.
+
+Les imports de mocks Vitest différés suivent les conversions avec
+vérification de leur liaison à `vi`. Les 11 tests ciblés et le projet
+qualité strict passent. Le pilote reste à 20 fichiers, dont deux suites
+Node vertes, pour 104 cas de référence au total. Le rejeu des deux
+anciens témoins sur `main` reproduit les échecs du candidat. Leurs ports
+seront réservés à une reprise avec des témoins vérifiables.

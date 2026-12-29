@@ -1204,3 +1204,21 @@ ciblés de règles, d’équivalence et d’inférence passent ainsi que le
 projet qualité strict. Les [deux témoins](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52504432383)
 rejouent les fixtures de `9c92d6cdd`. La correction DeepSeek existante
 est toujours active. Reprendre ses reçus avant tout nouvel envoi.
+
+La réécriture préserve les mocks différés `doMock` et `doUnmock` dont le
+récepteur correspond à l’import Vitest. Elle préserve aussi les imports
+imbriqués des factories et refuse les récepteurs masqués. Les 11 tests
+ciblés et le projet qualité strict passent. La passe de 124 outils a
+isolé `publish-campaign-media.mjs`. Son manifeste JSON doit encore être
+typé sans assertion et le test Node de référence demande la preuve
+locale `original-metadata.json`, absente de ce checkout.
+
+Le pilote a 18 suites Vitest et deux suites Node à référence verte.
+Les 104 cas, 143 diagnostics, 92 contrats et sept suggestions sont
+préparés. La liste précédente est conservée à côté du nouveau plan.
+Le [rejeu sur main 52505345376](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52505345376)
+reproduit les deux échecs du témoin candidat `52504432383`. Le témoin
+recrutement attend un nom accessible séparé par une virgule. Le témoin
+bâtisseur cherche `Bâtisseur` dans la version anglaise. Préserver les
+assertions et retirer ces deux conversions du candidat de publication
+jusqu’à un rejeu vérifiable. Les fichiers gelés restent intacts.
