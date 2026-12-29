@@ -483,6 +483,7 @@
         "web/mobile-mount-parts.mjs",
         "web/mobile-mount-state.mjs",
         "web/mobile-navigation.mjs",
+        "web/mobile-playfield.mjs",
         "web/mobile-recruitment.mjs",
         "web/mobile-screen-presentations.mjs",
         "web/mobile-shell-mount.mjs",

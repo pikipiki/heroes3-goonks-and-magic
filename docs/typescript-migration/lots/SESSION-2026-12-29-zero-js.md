@@ -155,8 +155,10 @@ les vues de jeu dans le même ordre. Les 297 tests du nouveau passage couvrent
 ce module à 100 % aux quatre mesures. `mobile-engine-controls` raccorde les
 commandes du moteur, leurs accusés, le pointeur et les notifications. Les 297
 tests du nouveau passage couvrent ce module à 100 % aux quatre mesures.
-Prochaine action, raccorder les gestes, les images du moteur et le viewport
-préparés dans `src/browser/mobile-playfield.mts`.
+`mobile-playfield` raccorde les gestes du terrain, les images du moteur et le
+viewport. Les 297 tests du nouveau passage couvrent ce module à 100 % aux
+quatre mesures. Prochaine action, raccorder les menus, les vues en ligne et
+la navigation préparés dans `src/browser/mobile-menus.mts`.
 
 ## Tri des pull requests
 

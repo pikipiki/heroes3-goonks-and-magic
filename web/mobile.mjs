@@ -1,6 +1,5 @@
 import { creaturePreviews } from './engine/engine-pictures.mjs'
 import { sendOrder } from './engine/engine-gate.mjs'
-import { bindMobileViewportLifecycle } from './mobile-viewport-lifecycle.mjs'
 import {
   createMobileStateGate,
   requestMobileDisplay,
@@ -12,7 +11,6 @@ import { createPanelMount } from './ui/material-components.mjs'
 import { setClickHandler } from './ui/material-components.mjs'
 import { registerMobileMount } from './mobile-shell-mount.mjs'
 import { mountMobileParts } from './mobile-mount-parts.mjs'
-import { connectMobileSceneInput } from './mobile-scene-input.mjs'
 import { limitZoom } from './scene-camera.mjs'
 import { connectMobileSheet } from './mobile-sheet.mjs'
 import { createOnlineLogin } from './online-login.mjs'
@@ -49,13 +47,10 @@ import {
   createMobileFinishUpdate,
   createMobileViewUpdate,
 } from './mobile-screen-presentations.mjs'
-import { createMobileSceneActions } from './mobile-scene-actions.mjs'
-import { connectOverviewControls } from './map-overview-controls.mjs'
 import { createTownBuildingMenu } from './town-building-menu.mjs'
 import { battleCapabilities } from './battle-phase.mjs'
-import { nativeBattleClose } from './battle-scene.mjs'
 import { createMobileSceneRenderer } from './mobile-scene-renderer.mjs'
-import { startMobileSceneFrames } from './mobile-scene-frame.mjs'
+import { mountMobilePlayfield } from './mobile-playfield.mjs'
 
 import { createMobileMountState } from './mobile-mount-state.mjs'
 import { createMobileBattleDisplay } from './mobile-battle-display.mjs'
@@ -85,7 +80,7 @@ function mount() {
     toggleBattleView,
     lobbyChanged: (next) => update(next || model.engine, true),
   })
-  const { root, sheet, body, sheetMount, rootSize, viewportAnchor } = shell
+  const { root, sheet, body, sheetMount, rootSize } = shell
   const {
     parts,
     surfaces,
@@ -96,7 +91,7 @@ function mount() {
     panels,
   } = scenery
   const { resources, amountBox, toast, screenTitle, sceneHint } = parts
-  const { original, scene, context: ctx, overview } = surfaces
+  const { scene } = surfaces
   const {
     navigation: nav,
     battlePanel,
@@ -112,16 +107,7 @@ function mount() {
     navMount,
   } = panels
   const model = createMobileMountState()
-  const {
-    feedback,
-    loadingState,
-    launch,
-    heroMove,
-    construction,
-    newBuilding,
-    command,
-    combatOrders,
-  } = createMobileEngineControls({
+  const engine = createMobileEngineControls({
     root,
     model,
     home,
@@ -133,8 +119,18 @@ function mount() {
     renderControls: controls,
     notify: (message) => notify(message),
   })
+  const {
+    feedback,
+    loadingState,
+    launch,
+    heroMove,
+    construction,
+    newBuilding,
+    command,
+    combatOrders,
+  } = engine
   const { effectiveBattle } = combatOrders
-  const { mobilePointer, touches, mapPan, notify } = createMobileNativeInput({
+  const input = createMobileNativeInput({
     root,
     toast,
     toastMount,
@@ -142,7 +138,8 @@ function mount() {
     currentSheet: () => mobileSheet.currentKind(),
     refreshCombatOrders: combatOrders.update,
   })
-  const pointer = mobilePointer.send
+  const { touches, mapPan, notify } = input
+  const pointer = input.mobilePointer.send
   const battleDisplay = createMobileBattleDisplay({
     root,
     rootSize,
@@ -161,7 +158,7 @@ function mount() {
   })
   const { director, frameDetail, cameraView, dualBattle, syncBattleView } =
     battleDisplay
-  const { verticalActive, orientedView: orientedBattleView } = cameraView
+  const { verticalActive } = cameraView
   const { asset, portraitSource, portrait } = createMobileArtwork()
   const combatPanel = createMobileCombatPanel({
     root,
@@ -658,134 +655,36 @@ function mount() {
     selectPointInBattle(point)
   }
 
-  const sceneActions = createMobileSceneActions({
-    current: () => model.engine,
-    getLayout: sceneRenderer.getLayout,
-    getVertical: () => (verticalActive() ? cameraView.getGeometry() : null),
-    getFocus: () => model.focus,
-    getSelected: () => model.selectedPoint,
-    select: (point) => {
-      model.selectedPoint = point
+  const gestures = mountMobilePlayfield({
+    shell,
+    scenery,
+    model,
+    renderer: sceneRenderer,
+    battleDisplay,
+    engine,
+    input,
+    layers: {
+      overlayViews: [
+        spellbook,
+        mageGuild,
+        marketplace,
+        onlineLogin,
+        onlineLobby,
+      ],
+      beforeBattle: [campaignSetup, heroEquipment, heroExchange, creatureView],
+      afterBattle: [
+        battleResult,
+        dialogPresentation,
+        tavern,
+        townServices,
+        nativeFort,
+      ],
+      waitsForTransition: () => heroTransition.frame(),
     },
-    focus: (point) => {
-      model.focus = point
-    },
-    exploreBattle: (point) => {
-      model.battleCamera = { ...point }
-      director.explore(point)
-    },
-    townWhole: () => model.townWhole,
-    dualBattle: () => dualBattle.active,
-    closeBattle: () =>
-      nativeBattleClose(
-        scene.clientWidth,
-        scene.clientHeight,
-        orientedBattleView(),
-      ),
-    panMap: (right, down) => mapPan.add(right, down),
-    battleTap: selectBattlePoint,
-    building: newBuilding,
-    heroMove,
-    pointer: mobilePointer,
-    command,
-  })
-  const gestures = connectMobileSceneInput({
-    scene,
-    getPaintedGeometry: sceneRenderer.getPaintedGeometry,
-    isPainted: sceneRenderer.isPainted,
-    verticalActive,
-    paintPortrait: sceneRenderer.paintPortrait,
-    inBattle: () => model.engine.mode === 'battle',
-    blocksBattleTouch: () =>
-      model.engine.mode === 'battle' &&
-      dualBattle.active &&
-      model.engine.battleCamera?.active,
-    onPinch: (distance, previous) => {
-      model.zoom = limitZoom((model.zoom * distance) / previous)
-    },
-    onDrag: sceneActions.drag,
-    onTap: sceneActions.tapScene,
-    onLost: resetGestures,
-  })
-  connectOverviewControls({
-    overview,
-    getState: () => model.engine,
-    getLayout: sceneRenderer.getLayout,
-    onCenter: (point) => {
-      mapPan.cancel()
-      model.focus = null
-      model.selectedPoint = null
-      pointer(point, 5)
-    },
-    onInspect: (point) => pointer(point, 2),
-    onTownFocus: (point) => {
-      model.townWhole = false
-      model.focus = point
-    },
-  })
-  startMobileSceneFrames({
-    root,
-    scene,
-    original,
-    context: ctx,
-    size: sceneSize,
-    overlayViews: [spellbook, mageGuild, marketplace, onlineLogin, onlineLobby],
-    beforeBattle: [campaignSetup, heroEquipment, heroExchange, creatureView],
-    afterBattle: [
-      battleResult,
-      dialogPresentation,
-      tavern,
-      townServices,
-      nativeFort,
-    ],
-    waitsForTransition: () => heroTransition.frame(),
-    getWindowToken: () => model.engine.windowToken,
-    inBattle: () => model.engine.mode === 'battle',
-    updateBattleTracking: battleDisplay.updateTracking,
-    releaseScene: sceneRenderer.release,
-    portraitTown: sceneRenderer.paintTown,
-    labelCenter: () => sceneLabels.labelCenter(model.engine),
-    verticalBattle: verticalActive,
-    portraitBattle: sceneRenderer.paintPortraitFrame,
-    clearLayout: sceneRenderer.clearLayout,
-    fitLayout: sceneRenderer.fitLayout,
-    paintOverview: sceneRenderer.paintOverview,
-    setPaintedGeometry: sceneRenderer.setPaintedGeometry,
-    paintBattle: sceneRenderer.paintBattle,
-  })
-  function captureBattleSelection() {
-    if (model.engine.mode === 'battle') syncBattleSelection()
-
-    return model.engine.mode === 'battle' ? model.selectedPoint : null
-  }
-
-  function restoreBattleSelection(selected) {
-    model.selectedPoint = selected
-    model.focus =
-      model.engine.mode === 'battle' ? selected || model.battleCamera : null
-  }
-
-  function cancelViewportTouch() {
-    touches.cancel()
-  }
-
-  function recoverViewportScene() {
-    viewportAnchor.update()
-    sceneSize.release(scene)
-  }
-
-  bindMobileViewportLifecycle({
-    root,
-    topBar: root.querySelector('.mobile-top'),
-    scene,
-    battlePanel,
-    rootSize,
     resetGestures,
-    cancelTouches: cancelViewportTouch,
-    recoverScene: recoverViewportScene,
+    syncBattleSelection,
     renderControls: controls,
-    captureBattleSelection,
-    restoreBattleSelection,
+    selectBattlePoint,
   })
 
   window.goonkAssetsReady?.then(() => {

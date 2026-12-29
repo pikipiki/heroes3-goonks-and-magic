@@ -2594,6 +2594,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/mobile-playfield.mjs": {
+    "evidence": "src/browser/mobile-playfield.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/mobile-pointer.mjs": {
     "evidence": "src/browser/mobile-pointer.mts",
     "owner": "frontend",
@@ -5620,6 +5625,12 @@
   "src/browser/mobile-orientation.mts": {
     "control": "emitted",
     "evidence": "tests/quality/mobile-viewport.dom.test.mjs, tests/quality/mobile-viewport-edges.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-playfield.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-map-gesture-owner.dom.test.mjs et tests/quality/mobile-viewport.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
