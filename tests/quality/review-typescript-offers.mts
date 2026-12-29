@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { parse } from '@typescript-eslint/parser'
 import { format, resolveConfig } from 'prettier'
 import typescript from 'typescript'
 import { z } from 'zod'
@@ -47,9 +48,31 @@ const FORBIDDEN_TYPES = new Set([
   typescript.SyntaxKind.ModuleDeclaration,
 ])
 const CONTRACT_SUPPRESSION = /@ts-(?:expect-error|ignore|nocheck)/u
+const COMMENT_DELIMITER_WIDTH = 2
 
 function readJson(path: string): unknown {
   return JSON.parse(readFileSync(path, 'utf8'))
+}
+
+function suppressedDiagnostic(tree: typescript.SourceFile): string | undefined {
+  const { text: source, fileName: file } = tree
+  if (!CONTRACT_SUPPRESSION.test(source)) {
+    return undefined
+  }
+
+  const parsed = parse(source, { comment: true, filePath: file, range: true })
+  for (const comment of parsed.comments) {
+    const directive = CONTRACT_SUPPRESSION.exec(comment.value)
+    if (directive) {
+      const offset =
+        comment.range[0] + COMMENT_DELIMITER_WIDTH + directive.index
+      const { line, character } = tree.getLineAndCharacterOfPosition(offset)
+
+      return `${file}(${line + 1},${character + 1}): directive TypeScript interdite ${directive[0]}`
+    }
+  }
+
+  return undefined
 }
 
 function unsafeSyntax(source: string, file: string): string | undefined {
@@ -59,13 +82,9 @@ function unsafeSyntax(source: string, file: string): string | undefined {
     typescript.ScriptTarget.Latest,
     true,
   )
-  const suppression = CONTRACT_SUPPRESSION.exec(source)
+  const suppression = suppressedDiagnostic(tree)
   if (suppression) {
-    const { line, character } = tree.getLineAndCharacterOfPosition(
-      suppression.index,
-    )
-
-    return `${file}(${line + 1},${character + 1}): directive TypeScript interdite ${suppression[0]}`
+    return suppression
   }
 
   function forbiddenNode(node: typescript.Node): typescript.Node | undefined {

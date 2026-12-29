@@ -1705,3 +1705,15 @@ porter son test après deux corrections, en conservant l’AST
 exécutable et les sept mêmes cas Vitest. Le projet qualité passe
 le TypeScript strict. Le lot compte 70 ports et 1066 fichiers
 JavaScript actifs.
+
+Le reviewer distingue les directives TypeScript des textes que les
+tests écrivent comme témoins. Le cas réel de `scripts-check-comments-100`
+atteint maintenant le strict et le lint, qui le renvoient en reprise.
+Trois offres de contrôle vérifient que les directives réelles restent
+refusées à leur position exacte. Le projet qualité strict passe.
+La présélection suivante a 75 suites Vitest vertes sur 79. Les règles
+de style ou de syntaxe empêchent leur envoi à ce stade. Une extension
+de 54 suites Node et 40 suites Vitest sert à compléter le tri.
+La deuxième vague a rejoué les deux cas du Dragonling de rouille et
+les trois cas du combat vertical. Ces deux ports attendent la revue
+consolidée après réconciliation des groupes suivants.

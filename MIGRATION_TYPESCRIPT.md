@@ -12,6 +12,8 @@ harnais, relit les offres, vérifie les résultats et pilote les lots.
 Les interventions directes se limitent aux helpers et contrats qui
 débloqueront plusieurs fichiers, aux fichiers résiduels après deux
 corrections, puis à C01–C04 et P10.
+Le reviewer reconnaît les directives TypeScript dans les commentaires.
+Les textes de témoins restent soumis aux portes d’AST, de strict et de lint.
 
 Le planificateur P08 sait déplacer les références des déclarations
 `.d.mts`. Quatre outils ont encore des importateurs gelés. Leur
