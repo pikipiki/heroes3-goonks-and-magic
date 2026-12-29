@@ -1820,3 +1820,20 @@ Le rapport local `revue-types-non-surs-lot-publie.json` porte le
 SHA-256 `eed46024f0f6df6e9b36fa17367bb819fef34cb7e530cce55fddda97d8d18a20`.
 Corriger ces signalements avant la clôture P10. La prochaine
 qualification doit utiliser la préparation auditée et ses suites.
+
+
+La préparation `16076b5d3` reprend la base auditée sur les deux
+branches de suivi. L’audit cumulé inspecte 292 fichiers TypeScript
+et ne signale plus d’usage non sûr. Les 31 cas des suites corrigées
+gardent leurs noms et résultats. Les corrections portent sur les
+contrats et les validations des fixtures de test. Les modules
+JavaScript gelés restent identiques octet pour octet. La préparation
+compte 90 ports et 1046 fichiers JavaScript actifs. Le rapport
+`revue-types-non-surs-cumulee.json` porte le SHA-256
+`b7fd42509649f04b16952615afe380b911da25499136054ebdf5215411f4595d`.
+
+Les 150 sources des trois vagues P09 en file ont été comparées à la
+base auditée. La copie de travail P09 attend les reçus de la vague
+P08 en cours avant de s’y rattacher. La qualification suivante
+exige un descendant de cette base. Le jeu reste publié sur
+`de105178` en attendant la qualification du lot complet.

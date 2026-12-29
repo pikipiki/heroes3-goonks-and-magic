@@ -10,8 +10,10 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 1136 fichiers JavaScript actifs. Les preuves exactes sont
 [Pages 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
-Le deuxième lot est poussé sur `e6e33647d` avec 94 ports et 1042 fichiers
+Le deuxième lot est poussé sur `16076b5d3` avec 90 ports et 1046 fichiers
 actifs. La branche de reprise est `migration/zero-js-tools-ready-261229`.
+La copie de travail P09 adopte cette base auditée après le dernier
+reçu de la vague P08 en cours.
 Les neuf ports et 94 cas du troisième essai ouvrent les vagues au seuil
 de huit sur 20. Quatre sélections distinctes de 50 fichiers sont
 prêtes, avec 166, 194, 266 et 141 cas de référence. Le
@@ -117,8 +119,8 @@ sur la révision, en `.mts` sur la branche actuelle. Le port
 32 cas, dont ceux de l’observateur et des preuves G2. Le rejeu groupé
 P08 vérifie six empreintes et 26 cas pour ce port.
 La branche de préparation réunit ces ports et la troisième vague
-sur `f3526065a`. Elle compte 90 ports et 1046 fichiers JavaScript
-actifs après audit des types de 119 fichiers. Deux outils P08 et
+sur `16076b5d3`. Elle compte 90 ports et 1046 fichiers JavaScript
+actifs après audit cumulé de 292 fichiers TypeScript. Deux outils P08 et
 neuf suites P09 sont différés pour des valeurs non sûres. Les
 quatre derniers témoins P09 passent leurs sept cas après
 retrait du JavaScript, avec le même AST et les mêmes noms. Les douze
@@ -136,10 +138,10 @@ suivront. La septième vague P09 de 50 sources et 248 cas suivra ce
 rejeu P08. Le contrôle GitHub est en file au seuil de 150 ports.
 Le groupe P08 `52611434506` a donné deux offres écartées lors du
 contrôle des valeurs non sûres. La révision de référence est
-`f3526065a`. Le premier lot déjà publié a également été relu avec
-le contrôle étendu. L’audit signale 15 fichiers sur 173, avec des
-valeurs `any` ou des types non résolus. Traiter ces signalements
-avant la clôture du chantier.
+`16076b5d3`. Les signalements du premier lot déjà publié ont été
+traités dans la préparation auditée. Le contrôle cumulé des 292
+fichiers TypeScript ne signale plus d’usage non sûr. Les 31 cas des
+suites corrigées gardent leurs noms et résultats.
 Le harnais Playwright sur `e16280a6f` réduit de 710 le nombre net
 de diagnostics lors de l’essai sur 101 parcours.
 Les commits `a1ce89cf4` et `adc0424ec` appliquent aux offres Node
