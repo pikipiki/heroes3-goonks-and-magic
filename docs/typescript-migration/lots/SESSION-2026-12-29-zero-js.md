@@ -1431,3 +1431,16 @@ strict et le lint passent. Le transfert de la référence de lisibilité
 du test de politique d’interaction, omis dans son premier commit,
 est enregistré. Le lot totalise 88 ports et laisse 1048 fichiers
 actifs. GitHub confirme que le groupe `52585054682` est en cours.
+
+Les 17 scripts actifs hors de la première sélection P08 ont été
+réévalués sur `3aac7d63a`. La passe gratuite isole le candidat
+`publish-campaign-media.mjs`, dont la validation du manifeste JSON
+reste à résoudre. Les gardes CLI et les importateurs gelés restent
+à traiter. Les 19 suites Vitest ciblées passent leurs 59 cas.
+Les 17 suites Node recensent 115 cas, dont 113 passent après
+rejeu avec l’archive TUM locale vérifiée. Les deux cas du témoin
+d’habitats attendent ce checkout comme voisin du dépôt de contrôle.
+Les diagnostics et preuves locales sont dans
+`preparation-p08-outils/reste-sources-p08-*`. Le premier groupe de
+corrections de la troisième vague ne livre aucun port admissible.
+Le groupe `52586024970` est lancé. Aucun nouvel envoi P08.

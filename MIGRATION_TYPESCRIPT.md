@@ -79,6 +79,9 @@ Le rejeu P08 associe chaque port à son commit de départ et aux
 empreintes des fichiers vérifiés, appelants compris.
 Le rejeu groupé combine les changements, vérifie le strict et rejoue
 les témoins communs avant de produire les empreintes du lot exact.
+Les 17 scripts actifs hors de la première sélection P08 ont des
+diagnostics actualisés. Leurs 59 cas Vitest et 113 cas Node passent.
+Deux cas Node attendent un checkout voisin de la source TUM.
 Le contrat des fixtures d’armée retire 30 diagnostics de trois suites
 et les 37 cas existants des neuf suites utilisatrices passent.
 Le contrat des échanges permet le port mécanique du témoin de renvoi
