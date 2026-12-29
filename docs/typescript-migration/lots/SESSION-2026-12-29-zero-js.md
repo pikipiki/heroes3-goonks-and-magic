@@ -116,6 +116,13 @@ Les 318 tests ciblés passent avec 100 % aux quatre mesures pour le démarrage,
 les événements et la persistance. Le point de contrôle `0b201eaa` a été poussé
 sur `origin/migration/zero-js-jeu-261229`. Le site reste à `08b83da7`.
 
+`mobile-recruitment` reprend les quantités, le résumé des coûts et la
+confirmation par l’état natif de la garnison. Les 297 tests du premier passage
+sont verts. Le passage final de 53 tests ciblés couvre le module à 100 % aux
+quatre mesures. Le brouillon reprend le démarrage et le portage des portraits.
+Intégrer ensuite le panneau de combat et le sélecteur de cibles préparés dans
+`src/browser/mobile-combat-panel.mts`.
+
 ## Tri des pull requests
 
 Sur 38 PR, 16 ont été fermées avec le remplacement indiqué dans chacune.

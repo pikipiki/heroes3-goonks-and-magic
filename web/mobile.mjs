@@ -14,9 +14,7 @@ import {
 import {
   createConstructionWait,
   createHeroMoveWait,
-  createRecruitmentWait,
   finishedBuilding,
-  troopCount,
 } from './screen-orders.mjs'
 import { orderCodes } from './engine/order-codes.mjs'
 import { escapeUI as escape } from './ui/primitives.mjs'
@@ -24,11 +22,7 @@ import { createSceneControls } from './scene-controls.mjs'
 import { createPanelMount } from './ui/material-components.mjs'
 import { createLoadingState } from './loading-state.mjs'
 import { setClickHandler } from './ui/material-components.mjs'
-import {
-  readMessage,
-  showBattleInspectionSheet,
-  showRecruitAmountSummary,
-} from './ui/mui-runtime.mjs'
+import { readMessage, showBattleInspectionSheet } from './ui/mui-runtime.mjs'
 import {
   mobileSceneSurfaces,
   mobileShellControls,
@@ -103,7 +97,6 @@ import {
 } from './engine/town-orders.mjs'
 import { createGameCalendar } from './game-calendar.mjs'
 import { createWeeklyRecruits } from './weekly-recruits.mjs'
-import { describeRecruitAmountSummary } from './recruitment-summary.mjs'
 import { createRecruitmentBatch } from './recruitment-batch.mjs'
 import { createCanvasSizer } from './mobile-render.mjs'
 import { createNativeFort } from './town-recruitment.mjs'
@@ -117,6 +110,7 @@ import { createMobileOrders } from './mobile-orders.mjs'
 import { createMobileChrome } from './mobile-chrome.mjs'
 import { createMobileNavigation } from './mobile-navigation.mjs'
 import { createMobileCombatOrders } from './mobile-combat-orders.mjs'
+import { createMobileRecruitment } from './mobile-recruitment.mjs'
 import { createMobileStateUpdate } from './mobile-state-update.mjs'
 import { createMobileSceneActions } from './mobile-scene-actions.mjs'
 import { battleGuidance } from './battle-guidance.mjs'
@@ -245,7 +239,6 @@ function mount() {
     zoom = 1,
     focus = null,
     selectedPoint = null,
-    townArmy = [],
     battleTab = 'enemies',
     battleTargetPicker = false,
     battleMove = false,
@@ -264,8 +257,7 @@ function mount() {
   setInterval(() => {
     if (!document.hidden) launch.tick()
   }, 500)
-  const recruitment = createRecruitmentWait(),
-    heroMove = createHeroMoveWait(),
+  const heroMove = createHeroMoveWait(),
     construction = createConstructionWait()
   const newBuilding = createNewBuilding((buildingId) =>
     portraitTown.highlight(buildingId),
@@ -508,22 +500,13 @@ function mount() {
     syncScene,
   })
 
-  function settleRecruitment(next) {
-    if (['town', 'fort'].includes(next.mode)) {
-      const slots = next.armies?.[0]?.slots || []
-      const recruited = recruitment.settle(slots)
-      if (recruited)
-        notify(
-          'Recrutement confirmé : ' +
-            recruited.order.amount +
-            ' ' +
-            recruited.order.name +
-            ' dans la garnison',
-        )
-      townArmy = slots
-    }
-    if (next.mode === 'recruit' && state.mode === 'dialog') recruitment.forget()
-  }
+  const recruitment = createMobileRecruitment({
+    root,
+    amountBox,
+    command,
+    current: () => state,
+    notify,
+  })
 
   const updateShell = createMobileChrome({
     root,
@@ -604,28 +587,6 @@ function mount() {
     }
   }
 
-  function updateRecruitAmount() {
-    for (const input of amountBox.querySelectorAll('input')) {
-      input.max = state.recruitMaximum || 0
-      input.disabled = !(state.recruitMaximum > 0)
-      if (document.activeElement !== input)
-        input.value = state.recruitAmount || 0
-    }
-    const summary = amountBox.querySelector('.recruit-summary')
-    const language = getLanguage()
-    const props = {
-      ...describeRecruitAmountSummary(state, language),
-      totalLabel: readMessage('recruitment.total', language),
-      freeLabel: readMessage('recruitment.freeTotal', language),
-    }
-    const signature = JSON.stringify(props)
-    summary.setAttribute('aria-live', 'polite')
-    if (summary._recruitSummarySignature !== signature) {
-      summary._recruitSummarySignature = signature
-      showRecruitAmountSummary(summary, props)
-    }
-  }
-
   function settleConstruction() {
     const constructed = construction.settle(state)
     if (constructed?.outcome === 'observed') {
@@ -648,7 +609,7 @@ function mount() {
     endBattleSession: () => {
       battleSession = false
     },
-    settleRecruitment,
+    settleRecruitment: recruitment.settle,
     heroMove,
     clearSelection: () => {
       selectedPoint = null
@@ -680,7 +641,7 @@ function mount() {
   }
 
   function finishUpdate(changedTurn, refresh) {
-    if (state.mode === 'recruit') updateRecruitAmount()
+    if (state.mode === 'recruit') recruitment.updateAmount()
     root.dataset.battleView = 'native'
     syncBattleView()
     overviewMount.toggle(['map', 'town'].includes(state.mode))
@@ -835,19 +796,7 @@ function mount() {
     onUpgradeAll: (armyId) => armyUpgrades.show(armyId),
     onManage: (army, slot) => troopActions.show(army, slot),
   })
-  for (const input of amountBox.querySelectorAll('input'))
-    input.addEventListener('input', () => {
-      const value = Number(input.value)
-      if (
-        Number.isInteger(value) &&
-        value >= 0 &&
-        value <= state.recruitMaximum
-      ) {
-        for (const other of amountBox.querySelectorAll('input'))
-          if (other !== input) other.value = value
-        command(orderCodes.setRecruitAmount, value)
-      }
-    })
+  recruitment.bindInputs()
   function renderBattlePanel() {
     const french = getLanguage() === 'fr',
       inBattle = state.mode === 'battle',
@@ -998,16 +947,11 @@ function mount() {
       battlePresses(fightButtons),
       townPresses({
         getState: () => state,
-        getRecruitAmount: () =>
-          Number(root.querySelector('#recruit-number').value),
+        getRecruitAmount: recruitment.getAmount,
         send: command,
         notify,
-        onRecruit: (recruit) =>
-          recruitment.begin({
-            ...recruit,
-            before: troopCount(townArmy, recruit.id),
-          }),
-        onRecruitCancelled: () => recruitment.forget(),
+        onRecruit: recruitment.begin,
+        onRecruitCancelled: recruitment.forget,
         isSheetOpen: () => !!mobileSheet.currentKind(),
         showWeeklyRecruits: () => {
           openSheet('weekly-recruits', 'Weekly recruits')

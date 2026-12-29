@@ -1,0 +1,93 @@
+import { orderCodes } from './engine/order-codes.mjs'
+import { getLanguage } from './i18n.mjs'
+import { describeRecruitAmountSummary } from './recruitment-summary.mjs'
+import { required } from './required-value.mjs'
+import { createRecruitmentWait, troopCount } from './screen-orders.mjs'
+import { readMessage, showRecruitAmountSummary } from './ui/mui-runtime.mjs'
+const GARRISON_MODES = new Set(['town', 'fort'])
+function amountInputs(amountBox) {
+  return amountBox.querySelectorAll('input')
+}
+function paintAmountInputs(amountBox, state) {
+  const maximum = state.recruitMaximum || 0
+  for (const input of amountInputs(amountBox)) {
+    input.max = String(maximum)
+    input.disabled = maximum <= 0
+    if (document.activeElement !== input) {
+      input.value = String(state.recruitAmount || 0)
+    }
+  }
+}
+function reflectAmount(amountBox, changed, value) {
+  for (const input of amountInputs(amountBox)) {
+    if (input !== changed) {
+      input.value = String(value)
+    }
+  }
+}
+export function createMobileRecruitment(options) {
+  const { root, amountBox, command, current } = options
+  const recruitment = createRecruitmentWait()
+  const signatures = new WeakMap()
+  let townArmy = []
+  function updateAmount() {
+    paintAmountInputs(amountBox, current())
+    const summary = required(
+      amountBox.querySelector('.recruit-summary'),
+      'mobile recruit summary',
+    )
+    const language = getLanguage()
+    const props = {
+      ...describeRecruitAmountSummary(current(), language),
+      totalLabel: readMessage('recruitment.total', language),
+      freeLabel: readMessage('recruitment.freeTotal', language),
+    }
+    const signature = JSON.stringify(props)
+    summary.setAttribute('aria-live', 'polite')
+    if (signatures.get(summary) !== signature) {
+      signatures.set(summary, signature)
+      showRecruitAmountSummary(summary, props)
+    }
+  }
+  function bindInputs() {
+    for (const input of amountInputs(amountBox)) {
+      input.addEventListener('input', () => {
+        const amount = Number(input.value)
+        const nonNegativeInteger = Number.isInteger(amount) && amount >= 0
+        const maximum = Number(current().recruitMaximum)
+        if (nonNegativeInteger && amount <= maximum) {
+          reflectAmount(amountBox, input, amount)
+          command(orderCodes.setRecruitAmount, amount)
+        }
+      })
+    }
+  }
+  function getAmount() {
+    const input = required(
+      root.querySelector('#recruit-number'),
+      'mobile recruitment input',
+    )
+    return Number(input.value)
+  }
+  function begin(recruit) {
+    recruitment.begin({ ...recruit, before: troopCount(townArmy, recruit.id) })
+  }
+  function settle(state) {
+    if (GARRISON_MODES.has(state.mode)) {
+      const slots = state.armies?.[0]?.slots || []
+      const recruited = recruitment.settle(slots)
+      if (recruited) {
+        const { amount, name } = recruited.order
+        options.notify(
+          `Recrutement confirmé : ${amount} ${name} dans la garnison`,
+        )
+      }
+      townArmy = slots
+    }
+    if (state.mode === 'recruit' && current().mode === 'dialog') {
+      recruitment.forget()
+    }
+  }
+  const { forget } = recruitment
+  return { bindInputs, updateAmount, getAmount, begin, forget, settle }
+}
