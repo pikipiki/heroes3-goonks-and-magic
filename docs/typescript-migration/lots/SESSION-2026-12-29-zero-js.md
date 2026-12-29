@@ -900,3 +900,34 @@ sélecteur d’archive. Les deux chemins de checkout incluent désormais
 ces scripts et le test vérifie les deux listes. Aucun commit du
 premier lot P08/P09 n’a été publié. Reprendre le précontrôle et la
 qualification du candidat corrigé.
+
+Le lot P08/P09-01 a passé la [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52492400395)
+sur `4d2e9013`. Le commit de publication rattache à Pages la couverture
+vérifiée des 1116 modules de ce même arbre applicatif. Pages et Safari
+restent à confirmer après publication.
+
+## Clôture de P07
+
+`cb86ff7c90b643835ba5b23c0d4b9dceca58f736` a passé [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52473923810)
+et le [parcours iPhone Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52477415632).
+Le reçu `18127775339` est lié à ces deux exécutions. Son ZIP a
+l’empreinte `f6dd132b4b68335164241cff9691fa4eca92ea66065a26b27d12ac0c22b4f071`.
+Le paquet public testé a l’empreinte
+`3524dada2f4bf63f0ae31fdd91690140a6017ea3ba1f5df414e923bedbf18efa`.
+
+Le stockage du navigateur est en TypeScript dans `game-storage`,
+`storage-page`, `storage-cleanup`, `autosave`, `recovery-saves` et
+`saved-games`. Le worker Pages est émis à l’URL `/coi-serviceworker.js`.
+Son lot séparé a couvert l’installation, la mise à jour, les réparations
+du cache hors ligne et les notifications. Les trois ponts natifs ont leurs
+sources TypeScript, la compilation WASM native et les témoins
+`opfs-bridge-e2e`, `libopfs-bridge-e2e` et `storage-progress-e2e`.
+`online-lobby`, `online-login`, `hosted-connection`, `hosted-lobby`,
+`hosted-requests` et `hosted-turn-notifications` sont typés.
+La qualification C a validé les parcours hébergés. Le relais Node
+est préparé et vérifié séparément sur `9ce5e52`.
+
+Le lot C laisse **0 des 35 fichiers initiaux**, et aucun des trois ponts
+élargis en JavaScript manuel. Le registre ne trouve aucune source
+manuelle du jeu dans `src/`, `web/` ou le dossier des ponts natifs.
+Les 1063 fichiers gelés ont les mêmes octets qu’au point de départ.
