@@ -1278,3 +1278,11 @@ dans la sélection, avec deux suites et 55 cas rejoués à l’identique. P08
 compte 50 offres payées prévues, un port mécanique et 55 suites distinctes.
 Le nouveau contrat `readdirSync` est fourni à 34 outils et retire six
 diagnostics à `build-site`.
+
+Le commit `f74fa2796` précise les deux champs natifs de l’armée, le
+premier résultat garanti par `getAllByRole` et les fiches historiques
+sans identifiant. Le strict passe et les neuf suites utilisatrices
+exécutent leurs 37 cas sans saut. La mesure sur sept suites JavaScript
+retire 30 diagnostics à trois d’entre elles. Les déclarations sont
+disponibles pour les prochains paquets DeepSeek qui les importent.
+Les compteurs restent à 71 conversions préparées et 1065 fichiers actifs.

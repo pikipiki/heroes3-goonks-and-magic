@@ -10,7 +10,7 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 1136 fichiers JavaScript actifs. Les preuves exactes sont
 [Pages 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
-Le deuxième lot est poussé sur `667bd1014` avec 71 ports et 1065 fichiers
+Le deuxième lot est poussé sur `f74fa2796` avec 71 ports et 1065 fichiers
 actifs. La branche de reprise est `migration/zero-js-tools-ready-261229`.
 Les neuf ports et 94 cas du troisième essai ouvrent les vagues au seuil
 de huit sur 20. Quatre sélections distinctes de 50 fichiers sont
@@ -41,9 +41,11 @@ La prochaine sélection compte douze suites avec 88 cas verts
 sans saut. L’inventaire ERA a été reproduit octet pour octet avec
 l’archive TUM locale vérifiée. Compléter la sélection avant envoi.
 La sélection P08 comprend 50 offres pour DeepSeek et un port
-mécanique validé, avec 55 suites de référence vertes. Ses envois et relectures sont
-en file après les quatre vagues P09. Les scripts `build-ui` et
+mécanique validé, avec 55 suites de référence vertes. Les envois et les
+relectures restent en file après les quatre vagues P09. Les scripts `build-ui` et
 `normalize-tum` attendent la migration de leur garde de lancement.
+Le contrat des fixtures d’armée retire 30 diagnostics de trois suites
+et les 37 cas existants des neuf suites utilisatrices passent.
 Le pré-commit accepte les
 deux extensions des scripts de contrôle pendant leur déplacement.
 Les six lots d’architecture attendent la clôture publiée de P10.
