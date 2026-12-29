@@ -1709,3 +1709,8 @@ Les types des cartes de dépendances et des impacts visuels
 sont disponibles pour les ports de l’outillage. Les 40 cas
 ciblés et le strict passent. La troisième sélection est
 distincte des deux premières et dispose de 267 cas de référence.
+
+Les 150 dossiers des trois vagues préparées sont distincts et
+absents des envois déjà vérifiés, y compris les anciens essais.
+Les sélections révisées disposent de 166, 194 et 266 cas de
+référence. L’ordre des lanceurs reste lié aux preuves du registre.

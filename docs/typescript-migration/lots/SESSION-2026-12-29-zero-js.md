@@ -1554,3 +1554,12 @@ La troisième sélection de 50 est disjointe des deux premières.
 Elle conserve 267 cas de référence et sa passe mécanique est
 terminée. Le dossier local `vague50-lot-troisieme` contient
 la sélection, les preuves et les diagnostics.
+
+Les sélections ont été recoupées avec les lots scellés des essais
+précédents. Treize dossiers déjà soumis ont été remplacés avant
+tout nouvel envoi. Les trois vagues disjointes ont 166, 194 et
+266 cas de référence. La passe gratuite est terminée sur chacune.
+Les lanceurs ne repartent qu’après le rapprochement authentifié
+de la vague précédente. Les offres anciennes encore comparables
+ont été relues avec les contrats récents et conservent leurs
+blocages, sans nouvel appel.
