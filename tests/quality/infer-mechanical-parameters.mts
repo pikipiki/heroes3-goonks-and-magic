@@ -2,6 +2,8 @@ import { fileURLToPath } from 'node:url'
 
 import typescript from 'typescript'
 
+import { inferBrowserPageParameters } from './infer-mechanical-playwright-page.mts'
+
 import type {
   CodeFixAction,
   CompilerOptions,
@@ -202,10 +204,16 @@ export function inferCandidates(
   files: ReadonlyMap<string, string>,
   options: CompilerOptions,
 ): Map<string, string> {
-  const service = snapshots(files, options)
+  const withBrowserTypes = new Map<string, string>()
+  for (const [filename, source] of files) {
+    const candidate = inferBrowserPageParameters(filename, source)
+    withBrowserTypes.set(filename, candidate)
+  }
+
+  const service = snapshots(withBrowserTypes, options)
   const annotated = new Map<string, string>()
   try {
-    for (const [filename, source] of files) {
+    for (const [filename, source] of withBrowserTypes) {
       const edits = [...fileEdits(service, filename)].sort(
         ([first], [second]) => second - first,
       )
@@ -214,7 +222,7 @@ export function inferCandidates(
         output = output.slice(0, offset) + text + output.slice(offset)
       }
 
-      if (output !== source) {
+      if (output !== files.get(filename)) {
         annotated.set(filename, output)
       }
     }

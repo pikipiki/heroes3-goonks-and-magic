@@ -1982,3 +1982,12 @@ compte 99 ports et 1037 fichiers JavaScript actifs. Le lanceur de
 consolidation sait désormais rejouer les témoins après retrait avec
 les mêmes validations Node et Vitest. Dédupliquer ce port lors de
 la réunion des branches.
+
+
+Le harnais infère le type Playwright `Page` pour les fonctions des
+parcours navigateur qui utilisent son API. L’essai statique sur
+101 scripts actifs compare les mêmes sources et le même AST. Il
+réduit les diagnostics de 2514 à 1804 sur les candidats modifiés.
+78 scripts s’améliorent, quatre ont plus de diagnostics et aucun
+ne passe encore le strict complet. Les 25 cas des trois suites
+du harnais passent. Le lot reste à qualifier avant publication.

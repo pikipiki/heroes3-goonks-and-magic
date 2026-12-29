@@ -14,6 +14,12 @@ passe ses deux cas sur Linux avec le même AST, mais son offre
 reste écartée. La valeur de fixture issue de JSON.parse garde le type
 `any` et doit être traitée avant l’intégration.
 
+Les diagnostics des parcours navigateur utilisent le type Playwright
+`Page` dans les fonctions qui appellent ses méthodes reconnues. Le
+rejeu statique sur 101 scripts a retiré 710 diagnostics nets à AST
+inchangé. Aucun de ces scripts ne passe encore le strict complet.
+Les corrections suivantes partent de ces diagnostics actualisés.
+
 Le port `build-ui` est préparé sur `migration/zero-js-build-ui-261229`.
 La branche retire un fichier JavaScript actif et en compte 1047 sur la
 base `3aac7d63a`. Les cinq sorties et les 20 cas existants sont

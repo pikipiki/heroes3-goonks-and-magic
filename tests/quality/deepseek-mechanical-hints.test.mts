@@ -56,3 +56,32 @@ test('provides an erased array type to the offer preparer', () => {
   )
   expect(result?.remainingDiagnostics).toEqual([])
 })
+
+test('infers a Playwright Page in browser scripts before checking the other annotations', () => {
+  const filename = resolve(
+    import.meta.dirname,
+    '../../work/browser-tests/page-probe.mts',
+  )
+  const original =
+    'export function button(page) { return page.getByRole("button") }'
+  const sources = new Map([[filename, original]])
+  const diagnostics = compilerDiagnostics(virtualProject(sources, OPTIONS))
+  const result = mechanicalHints(sources, OPTIONS, diagnostics).get(filename)
+  const annotation = result?.annotations[0]
+
+  expect(diagnostics.get(filename)).toHaveLength(1)
+  expect(annotation?.after).toContain('page: import("playwright-core").Page')
+  expect(sameErasedModule(original, annotation?.after ?? '')).toBe(true)
+  expect(result?.remainingDiagnostics).toEqual([])
+})
+
+test('does not apply the Playwright contract outside the browser scripts', () => {
+  const original =
+    'export function button(page) { return page.getByRole("button") }'
+  const sources = new Map([[FILENAME, original]])
+  const diagnostics = compilerDiagnostics(virtualProject(sources, OPTIONS))
+
+  expect(mechanicalHints(sources, OPTIONS, diagnostics).has(FILENAME)).toBe(
+    false,
+  )
+})
