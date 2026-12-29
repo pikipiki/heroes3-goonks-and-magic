@@ -1023,3 +1023,14 @@ Après deux corrections, différer les échecs et travailler les
 contrats communs. Qualifier et publier le lot groupé après
 vérification de ses diffs et de son code exact. La version
 publique de référence est toujours `de105178`.
+
+À 16 h 09, heure de Paris, le groupe 52537579522 est réconcilié
+et le registre atteste zéro réservation ouverte pour son reçu.
+Le [groupe 52548910163](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52548910163)
+est le premier de la vague de 50. Sa révision scellée est
+`a2ea6a75c580108121cfb562126d3c94d0731409`. Le rejeu des huit
+offres du groupe ancien ne confirme aucun port supplémentaire.
+Leurs diagnostics restent disponibles dans
+`essai-par-extraits-prepare/rejeu-corrections-groupe-2`.
+Les deux vagues suivantes et la consolidation sont en attente
+des preuves de la première vague.

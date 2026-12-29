@@ -14,11 +14,11 @@ Le deuxième lot est poussé sur `bf445e94d` avec 58 ports et 1078 fichiers
 actifs. La branche de reprise est `migration/zero-js-tools-ready-261229`.
 Les neuf ports et 94 cas du troisième essai ouvrent les vagues au seuil
 de huit sur 20. Trois sélections distinctes de 50 fichiers sont prêtes
-avec 166, 194 et 266 cas de référence. Le premier lanceur attend la
-réconciliation du
-[groupe 52537579522](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52537579522).
-Si le reçu reste absent, la classification est admissible à
-16 h 08 min 38 s, heure de Paris. Cinq ports du quatrième essai
+avec 166, 194 et 266 cas de référence. Le
+[groupe 52537579522](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52537579522)
+a réconcilié ses huit entrées. Le
+[premier groupe de la vague de 50](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52548910163)
+a démarré dès le rapprochement. Cinq ports du quatrième essai
 et un port mécanique ont rejoint le lot, avec 33 cas à l’identique.
 Les six lots d’architecture attendent la clôture publiée de P10.
 
