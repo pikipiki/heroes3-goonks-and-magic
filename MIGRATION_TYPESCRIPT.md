@@ -133,8 +133,8 @@ sur le commit corrigé. Le site sert toujours `08b83da7`.
 La qualification de `bab2de51` a arrêté le scénario de progression à
 320 px. L’adaptateur mobile tronquait les arguments des commandes de dialogue.
 Le montage transmet maintenant la fonction complète, avec l’identifiant de
-requête `42` du témoin de progression. Rejouer les témoins historiques sur
-la sortie émise corrigée avant de soumettre de nouveau le lot A.
+requête `42` du témoin de progression. Les six comparaisons ciblées et les 25 témoins rejoués passent. Le lot A
+reprend le précontrôle et la qualification sur ce nouveau code exact.
 
 ## Conversion des 35 fichiers restants de P04, P05 et P07
 

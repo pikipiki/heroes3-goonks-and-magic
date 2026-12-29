@@ -384,3 +384,12 @@ les témoins natifs liés aux sorties mobiles, consigner leur empreinte et
 repartir sur un précontrôle et une qualification du nouveau SHA exact.
 `main` sert toujours `08b83da7`. Les branches de préparation des lots B et C
 restent `migration/zero-js-worker-261229` et `migration/zero-js-native-261229`.
+
+
+Six captures de progression (Chromium et WebKit) comparées au SHA publié
+`08b83da7` ont zéro pixel différent. Les 25 témoins natifs passent sur le
+correctif `02dc4970`, avec le même moteur et les mêmes résultats historiques.
+Les nouvelles empreintes figurent dans
+`tests/fixtures/era-gameplay/mobile-progression-revalidation.json`. La preuve
+précédente et ses empreintes sont conservées. Reprendre le précontrôle,
+qualifier le SHA qui enregistre cette preuve, puis vérifier Pages et Safari.
