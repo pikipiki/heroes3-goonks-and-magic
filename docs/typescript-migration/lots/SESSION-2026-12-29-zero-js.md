@@ -1393,3 +1393,16 @@ l’annotation `Linter.Config` à AST identique pour les deux tests,
 qui restent confiés à Flash. Le brouillon de la vague de 50 est
 distinct du troisième essai et conserve 219 cas de référence.
 Son lanceur attend 15 réussites sur 20.
+
+La déclaration de `restrictIdentifier` précise que `meta` est
+toujours présent, conformément à son retour. Les 74 cas ciblés
+et le projet qualité strict passent. La relecture de l’offre de
+caractérisation réussit désormais. Les fichiers de règles et les
+exigences de lint gardent leur logique actuelle.
+
+Le harnais privé `a9af759` ajoute un format par extraits ancrés
+pour un prochain essai si nécessaire. Il refuse les extraits
+absents, ambigus ou chevauchants et confie la source reconstruite
+au même contrôle canonique. Les 43 tests privés et les deux
+reconstructions exactes des offres de balisage passent. Les
+envois du troisième essai poursuivent leur format scellé.

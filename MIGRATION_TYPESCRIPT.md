@@ -1643,3 +1643,8 @@ Les règles de balisage natif exposent leur contrat ESLint côté
 TypeScript. Les 56 cas existants sont verts. Les deux tests
 candidats acceptent désormais une annotation `Linter.Config` en
 préservant leur AST. Les corrections Flash reliront ces contrats.
+
+Le contrat du constructeur de règles de restriction décrit les
+métadonnées toujours présentes. L’offre de caractérisation les
+utilise avec le même AST et passe désormais le strict et le lint.
+Le format expérimental par extraits est vérifié sur deux offres.
