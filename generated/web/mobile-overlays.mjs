@@ -19,19 +19,22 @@ export function mountMobileOverlays(options) {
   const { updateCalendar } = mounted
   const { command } = engine
   const { townBuildings, heroTransition } = session
+  const getMode = () => model.engine.mode
+  const cancelConstruction = () => townBuildings.cancel()
   const mobileSheet = connectMobileSheet({
     root,
     sheet,
     body,
     mount: sheetMount,
-    getMode: () => model.engine.mode,
-    cancelConstruction: () => townBuildings.cancel(),
+    getMode,
+    cancelConstruction,
     forgetArmy,
     resetGestures,
     closeWeeklyRecruits,
     focusHallUnit,
   })
   const { open: openSheet, close: closeSheet } = mobileSheet
+  const pictureOf = (unit) => artwork.portraitSource(unit) ?? ''
   const recruitmentBatch = createRecruitmentBatch({
     root,
     body,
@@ -39,14 +42,15 @@ export function mountMobileOverlays(options) {
     openSheet,
     closeSheet,
     command,
-    pictureOf: (unit) => artwork.portraitSource(unit) ?? '',
+    pictureOf,
   })
+  const canInspect = () => !heroTransition.pending
   const armySheet = createArmySheet({
     sheet,
     body,
     getState: current,
     openSheet,
-    canInspect: () => !heroTransition.pending,
+    canInspect,
     send: command,
     notify,
     portrait: artwork.portrait,

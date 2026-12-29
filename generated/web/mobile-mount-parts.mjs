@@ -67,9 +67,10 @@ export function mountMobileParts(callbacks) {
   }
   root.addEventListener('click', pressBuilding, { capture: true })
   const battleResult = createBattleResult({ root, command })
+  const commandDialog = (action, value) => command(action, value ?? 0)
   const dialogPresentation = createDialogPresentation({
     root,
-    command: (action, value) => command(action, value ?? 0),
+    command: commandDialog,
     pointer,
     refresh,
   })

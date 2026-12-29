@@ -41,13 +41,15 @@ function updateViewsOf(options) {
     model.detailReturn = ''
     options.armySheet().open()
   }
+  const current = () => model.engine
+  const shouldRestoreArmy = () => model.detailReturn === 'army'
   return createMobileViewUpdate({
-    current: () => model.engine,
+    current,
     currentSheet: options.currentSheet,
     beforeInspection,
     afterInspection,
     showInspection: options.showBattleInspection,
-    shouldRestoreArmy: () => model.detailReturn === 'army',
+    shouldRestoreArmy,
     restoreArmy,
   })
 }
@@ -62,27 +64,36 @@ function finishUpdateOf(options, buildings) {
     model.townPortraitEnabled = true
     model.focus = null
   }
+  const currentMobileFinishUpdate = () => model.engine
+  const landscape = () => rootSize.width >= rootSize.height
+  const townPortraitEnabled = () => model.townPortraitEnabled
+  const townWhole = () => model.townWhole
+  const refreshRecruitmentBatch = () =>
+    options.recruitmentBatch().update(model.engine)
+  const followArmy = (changedTurn) => options.armySheet().follow(changedTurn)
+  const updateTownBuildings = () => buildings().update(model.engine)
+  const updateWeeklyRecruits = () => mounted.weeklyRecruits.update(model.engine)
+  const openBuildingMenu = () => void buildings().open()
   return createMobileFinishUpdate({
     root,
     sceneHint: parts.sceneHint,
     overviewMount,
     townZoomMount,
     sceneLabels,
-    current: () => model.engine,
+    current: currentMobileFinishUpdate,
     updateRecruitAmount: menus.recruitment.updateAmount,
     syncBattleView: battleDisplay.syncBattleView,
     renderBattlePanel: options.combatPanel.render,
-    landscape: () => rootSize.width >= rootSize.height,
-    townPortraitEnabled: () => model.townPortraitEnabled,
-    townWhole: () => model.townWhole,
-    refreshRecruitmentBatch: () =>
-      options.recruitmentBatch().update(model.engine),
+    landscape,
+    townPortraitEnabled,
+    townWhole,
+    refreshRecruitmentBatch,
     refreshControls: options.controls,
     currentSheet: options.currentSheet,
-    followArmy: (changedTurn) => options.armySheet().follow(changedTurn),
-    updateTownBuildings: () => buildings().update(model.engine),
-    updateWeeklyRecruits: () => mounted.weeklyRecruits.update(model.engine),
-    openBuildingMenu: () => void buildings().open(),
+    followArmy,
+    updateTownBuildings,
+    updateWeeklyRecruits,
+    openBuildingMenu,
     newBuilding,
     construction,
     showConstructedTown,
@@ -116,32 +127,39 @@ function createSessionUpdate(options, buildings) {
     root.dataset.mode = state.mode
     window.goonkMobileState = state
   }
+  const currentMobileStateUpdate = () => model.engine
+  const accept = (next) => {
+    model.engine = next
+  }
+  const endBattleSession = () => {
+    model.battleSession = false
+  }
+  const clearSelection = () => {
+    model.selectedPoint = null
+  }
+  const clearBattleMove = () => {
+    model.battleMove = false
+  }
+  const restoreArmyAfterDetail = () => {
+    model.detailReturn = 'army'
+  }
+  const enterScreenMobileStateUpdate = () => enterScreen(options)
   return createMobileStateUpdate({
-    current: () => model.engine,
-    accept: (next) => {
-      model.engine = next
-    },
+    current: currentMobileStateUpdate,
+    accept,
     hold: menus.holdsState,
-    endBattleSession: () => {
-      model.battleSession = false
-    },
+    endBattleSession,
     settleRecruitment: menus.recruitment.settle,
     heroMove: engine.heroMove,
-    clearSelection: () => {
-      model.selectedPoint = null
-    },
-    clearBattleMove: () => {
-      model.battleMove = false
-    },
+    clearSelection,
+    clearBattleMove,
     command: engine.command,
     refreshBattleOrders: engine.combatOrders.update,
     publish,
     updateShell: menus.updateShell,
-    restoreArmyAfterDetail: () => {
-      model.detailReturn = 'army'
-    },
+    restoreArmyAfterDetail,
     currentSheet: options.currentSheet,
-    enterScreen: () => enterScreen(options),
+    enterScreen: enterScreenMobileStateUpdate,
     followActor: battleDisplay.followActor,
     syncScene: options.syncScene,
     updateViews,
@@ -161,28 +179,40 @@ export function createMobileSession(options) {
     currentSheet,
   } = options
   const update = createSessionUpdate(options, () => townBuildings)
+  const getState = () => model.engine
+  const canOpen = (route) =>
+    model.engine.mode === (route ? 'fort' : 'town') && !currentSheet()
+  const command = (order, buildingId) =>
+    engine.command(order, Number(buildingId))
   const townBuildings = createTownBuildingMenu({
     body: mounted.shell.body,
-    getState: () => model.engine,
+    getState,
     asset: artwork.asset,
-    canOpen: (route) =>
-      model.engine.mode === (route ? 'fort' : 'town') && !currentSheet(),
+    canOpen,
     openSheet,
     closeSheet,
-    command: (order, buildingId) => engine.command(order, Number(buildingId)),
+    command,
     notify,
   })
-  const heroTransition = createHeroTransition(update, {
-    ready: (next) =>
+  function ready(next) {
+    return (
       views.portraitTown.prepare(next, model.townPortraitEnabled) &&
-      creaturePreviewsReady(next, creaturePreviews().rects),
+      creaturePreviewsReady(next, creaturePreviews().rects)
+    )
+  }
+  const heroTransition = createHeroTransition(update, {
+    ready,
   })
+  const currentMode = () => model.engine.mode
+  const warmTown = (next) => townBuildings.warm(next)
+  const cancelTown = (leaveGame) => townBuildings.cancel(leaveGame)
+  const receiveState = (next, previousMode) =>
+    heroTransition.receive(next, previousMode)
   watchMobileEngine({
-    currentMode: () => model.engine.mode,
-    warmTown: (next) => townBuildings.warm(next),
-    cancelTown: (leaveGame) => townBuildings.cancel(leaveGame),
-    receiveState: (next, previousMode) =>
-      heroTransition.receive(next, previousMode),
+    currentMode,
+    warmTown,
+    cancelTown,
+    receiveState,
   })
   requestMobileDisplay()
   return { update, townBuildings, heroTransition }

@@ -132,6 +132,7 @@ declare global {
   var goonkMinimapAtlas: HTMLCanvasElement | undefined
   var goonkMinimapLevel: number | undefined
   var goonkMobileActive: boolean | undefined
+  var goonkMobileState: (NativeWindow & { readonly mode: string }) | undefined
   var goonkPortraitAtlas: HTMLCanvasElement | undefined
   var goonkPortraitIds: ReadonlyMap<number, number> | undefined
   var goonkPortraitVersion: number | undefined

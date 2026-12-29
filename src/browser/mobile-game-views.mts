@@ -47,6 +47,10 @@ function createCreatureViews(
   return { townServices, caveBuilder, creatureView, spellbook, mageGuild }
 }
 
+function removeAutosave(): Promise<void> {
+  return deleteSoloAutosave(window.Module)
+}
+
 function createMenuViews(options: MobileGameViewOptions): MobileMenuViews {
   const { root, menu, command } = options
   const campaignCatalogue = createCampaignCatalogue(menu, command)
@@ -57,10 +61,6 @@ function createMenuViews(options: MobileGameViewOptions): MobileMenuViews {
     deleteAutosave: removeAutosave,
   })
   const campaignSetup = createCampaignSetup({ root, command })
-
-  function removeAutosave(): Promise<void> {
-    return deleteSoloAutosave(window.Module)
-  }
 
   return { campaignCatalogue, savedGames, campaignSetup }
 }

@@ -5,8 +5,8 @@ import {
 import { hasHDCreaturePortrait } from './goonk-hd-portraits.mjs'
 const NATIVE_PORTRAIT =
   'img[data-native-portrait]:not([data-react-hero-portrait])'
-function spriteEnding(asset, folder, key) {
-  return asset.path.toLowerCase().endsWith(folder + key)
+function spriteEnding(asset, folder, iconKey) {
+  return asset.path.toLowerCase().endsWith(folder + iconKey)
 }
 export function createMobileArtwork() {
   let assetEntries = null

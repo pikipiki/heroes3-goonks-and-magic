@@ -253,6 +253,20 @@ n’est publié à ce point de reprise.
   reprise, invitations et notifications. Le worker Pages reste une frontière
   de notification à typer et à rejouer. Le serveur relève de B01 à B06.
 
-P07 reste ouverte. Parmi les fichiers suivis sous `web/`, il reste deux sources
-JavaScript manuelles. Les ponts actifs d’Emscripten sont comptés séparément
+P07 reste ouverte. Le worker Pages est la dernière source JavaScript manuelle
+sous `web/`. Les ponts actifs d’Emscripten sont comptés séparément
 et restent eux aussi dans le périmètre du jeu.
+
+## Entrée mobile issue de TypeScript
+
+`src/browser/mobile.mts` monte le modèle, les commandes, les vues et la partie.
+Le générateur publie `generated/web/mobile.mjs` à l’URL existante. Le
+fichier manuel est retiré. Les callbacks du montage gardent l’ordre
+d’installation et leurs lectures du runtime sont différées. TypeScript
+strict côté navigateur, ESLint ciblé et les cinq tests du contrat natif
+paysage passent. Pages et Safari restent sur la référence du début.
+Les prochaines preuves sont la couverture du montage généré, la répétition
+des témoins natifs source127 et bannières et leur liaison aux fichiers émis
+sans changer les preuves ERA historiques. Ensuite pousser le lot exact
+en `preflight/`, préparer le worker, les conversions mécaniques P08/P09
+et le relais Node pendant la CI.

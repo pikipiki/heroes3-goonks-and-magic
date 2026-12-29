@@ -101,8 +101,9 @@ Préparer et vérifier le serveur Node sans le mettre en ligne.
 
 Le [point de reprise du 29 décembre](docs/typescript-migration/lots/SESSION-2026-12-29-zero-js.md)
 consigne les modules mobiles typés et leurs contrôles, le
-reclassement du worker et l’inventaire restant de P07. Deux sources manuelles
-du lot initial restent, ainsi que trois ponts JavaScript natifs recensés en P07.
+reclassement du worker et l’inventaire restant de P07. Le worker Pages reste
+la seule source manuelle du lot initial, avec trois ponts JavaScript natifs
+recensés séparément en P07.
 Le rendu de la navigation et du canvas, les projections tactiles, les portraits,
 les ordres de combat et le démarrage de la coque sont en TypeScript. L’état
 du moteur et les réceptions utilisées par le montage ont un contrat commun.
@@ -118,7 +119,9 @@ connexion au jeu en ligne partagent aussi un montage typé.
 Le cycle de partie raccorde désormais les mises à jour du moteur et les
 transitions des écrans depuis TypeScript. Les panneaux et les interactions
 de la carte et du combat sont aussi raccordés en TypeScript.
-Le montage mobile reste le premier lot à publier.
+L’entrée mobile est maintenant en TypeScript strict et la compilation génère
+le module à la même URL. Le lot A reste à qualifier et à publier après les
+relectures des preuves natives.
 
 ## Conversion des 35 fichiers restants de P04, P05 et P07
 
@@ -623,12 +626,12 @@ Cette consigne s’applique à Claude Code, à Codex et à Antigravity dès la l
 
 1. **DeepSeek exécute les lots indépendants et cadrés**, notamment les réécritures de tests dont le comportement attendu est établi. Utiliser jusqu’à quatre lots en parallèle dans des checkouts isolés, avec un seul rédacteur par lot. Un diagnostic de traces dont la cause reste à établir revient à l’assistant actif. Appliquer le [guide des modèles et efforts](docs/typescript-migration/coordination.md#moduler-leffort-par-signal-observable).
 2. **Codex, Claude Code ou Antigravity vérifie les lots délégués avec son abonnement.** Le pilote cadre le lot, lit le diff complet et vérifie les preuves. Si un contrôle relève un défaut du candidat, DeepSeek reçoit l’erreur exacte et rédige la correction. Chaque module a droit à une première proposition et à deux corrections au plus, avec une nouvelle réservation et les mêmes contrôles à chaque réponse. Codex, Claude Code ou Antigravity traite les tâches complexes ou transversales. Les preuves et le code original de chaque essai restent accessibles depuis la PR. Suivre le [circuit de correction](docs/typescript-migration/coordination.md#corrections-deepseek-après-un-contrôle).
-3. **Vérifier le budget avant chaque vague.** Lire en consultation seule le registre partagé en vigueur dans `pikipiki/heroes-goonk-budget-ledger`. Vérifier les appels restants, la marge après réservations en cours et l’éligibilité du lot à la voie choisie. Quand ces contrôles et la revue préalable passent, lancer la vague dans l’enveloppe déjà autorisée, sans demander d’accord supplémentaire. Si un contrôle bloque, consigner le motif précis et poursuivre les travaux indépendants permis. Toute nouvelle dépense hors enveloppe exige une autorisation distincte. L’abonnement Claude authentifie le pilote et le registre existant borne les appels DeepSeek et Codex API.
+3. **Vérifier le registre avant chaque vague.** Lire en consultation seule le registre partagé dans `pikipiki/heroes-goonk-budget-ledger`. Vérifier l’éligibilité du lot et les huit réservations simultanées. Les nouveaux appels DeepSeek de cette migration sont autorisés sans plafond cumulé. Conserver l’historique des dépenses et des envois. Si le service ne répond plus ou si le solde est vide, poursuivre les travaux locaux.
 4. **Réduire le contexte et valider à distance.** Consulter Graphify avant les lectures de code et agréger les preuves avec des appels d’outils filtrés. Exécuter les validations lourdes sur GitHub Actions et les parcours Playwright lorsque le lot touche le comportement ou le rendu. Après revue, intégrer les lots en séquence, mettre à jour `docs/typescript-migration/progress.log` et enchaîner sur le prochain lot autorisé. Les portes G0 à G5 restent préalables à la conversion.
-5. **Ouvrir un serveur Hyperstack quand il accélère vraiment le travail.** Accord permanent du propriétaire, sans nouvelle demande : essais longs ou répétés, parcours en parallèle, compilation native, agents que le Mac ne peut plus porter. GitHub Actions reste la preuve de référence. Respecter les [règles du serveur](docs/typescript-migration/coordination.md#serveur-hyperstack-pour-accélérer).
-6. **Écrire en parallèle, réunir un lot à la fois.** L’assistant actif et ses agents prennent les modules difficiles. DeepSeek reçoit les petits fichiers simples, avec des cas de comparaison écrits avant l’envoi. Pendant qu’une vague tourne, préparer la suivante. Réunir ensuite les lots prêts et lancer un seul contrôle complet par publication. Suivre [la répartition en parallèle](docs/typescript-migration/coordination.md#avancer-en-parallèle-sans-régression).
+5. **Ouvrir un serveur Hyperstack quand il accélère vraiment le travail.** Pour le plan du 29 décembre, ouvrir le serveur uniquement après un blocage instable et répété de la compilation WASM sur un lot critique. Limites de 1 USD par heure et 8 USD au total, avec destruction programmée et vérifiée. GitHub Actions reste la preuve de référence. Respecter les [règles du serveur](docs/typescript-migration/coordination.md#serveur-hyperstack-pour-accélérer).
+6. **Écrire en parallèle, réunir un lot à la fois.** L’assistant actif prend les modules difficiles et travaille sans sous-agent. DeepSeek reçoit les petits fichiers simples, avec des cas de comparaison écrits avant l’envoi. Pendant qu’une vague tourne, préparer la suivante. Réunir ensuite les lots prêts et lancer un seul contrôle complet par publication. Suivre [la répartition en parallèle](docs/typescript-migration/coordination.md#avancer-en-parallèle-sans-régression).
    - **Un seul contrôle complet à la fois**, pour un groupe de trois à six pull requests. Chacune reste petite et lisible : on regroupe le contrôle, pas le code. Suivre [l’ordre des contrôles](docs/typescript-migration/coordination.md#garder-la-file-des-contrôles-courte). Pour gagner du temps sans retirer de test, appliquer les [changements mesurés](docs/typescript-migration/coordination.md#raccourcir-un-contrôle-complet), dans l’ordre.
-   - **Quatre envois DeepSeek à la fois.** Passer à huit quand la file est vide et que plus de la moitié des vingt derniers modules ont réussi leur vérification du premier coup.
+   - **Huit envois DeepSeek à la fois** pour le plan optimisé du 29 décembre.
 7. **Essayer chaque publication sur un iPhone simulé, sans son.** Le simulateur exige un Mac : utiliser ceux de GitHub, jamais Hyperstack ni un cloud sous Linux. Suivre [les règles de l’essai](docs/typescript-migration/coordination.md#essayer-le-jeu-sur-un-iphone-simulé).
 8. **Passer chaque lot par une pull request lisible.** Franky y lit le code. Rester assez petit pour que GitHub affiche tous les fichiers. Ne jamais marquer du code comme généré dans `.gitattributes`. Fusionner après le contrôle complet, sans attendre une autre validation.
    - **Taille** : viser 500 lignes de code au plus, hors tests, preuves et fichiers produits. Plusieurs petites pull requests peuvent partager un seul contrôle complet.
@@ -748,7 +751,7 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | Viewport et déploiement des troupes typés. Reste le port complet de `web/mobile.mjs`, différé après trois blocages. |
 | P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | Bibliothèque et adaptateurs en TypeScript. `src/ui` supprimé. Pages et Safari ont validé le lot. |
 | P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | Terminé. La référence compte zéro écriture applicative de HTML en texte. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) et [Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) valident `a24e59a99`. |
-| P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | Chargeur et catalogue de démarrage publiés et vérifiés. Exception tierce proposée. Rapprocher l’inventaire restant du stockage, des workers et du multijoueur. |
+| P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | Chargeur et catalogue de démarrage publiés et vérifiés. Worker Pages maintenu par le projet et trois ponts Emscripten à migrer. Rapprocher l’inventaire du stockage, des workers et du multijoueur. |
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | Commencée : 17 modules dans `src/scripts` |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | À faire |
 | B00 à B06 | Caractériser puis refactorer le backend Node en DDD et le typer | G0 à G5 avant refactoring | B00 qualifié sur la base indiquée. B01 à B06 à faire après validation des portes |

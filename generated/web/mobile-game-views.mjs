@@ -34,6 +34,9 @@ function createCreatureViews(options) {
   })
   return { townServices, caveBuilder, creatureView, spellbook, mageGuild }
 }
+function removeAutosave() {
+  return deleteSoloAutosave(window.Module)
+}
 function createMenuViews(options) {
   const { root, menu, command } = options
   const campaignCatalogue = createCampaignCatalogue(menu, command)
@@ -44,9 +47,6 @@ function createMenuViews(options) {
     deleteAutosave: removeAutosave,
   })
   const campaignSetup = createCampaignSetup({ root, command })
-  function removeAutosave() {
-    return deleteSoloAutosave(window.Module)
-  }
   return { campaignCatalogue, savedGames, campaignSetup }
 }
 function createHeroViews(options) {

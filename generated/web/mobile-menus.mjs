@@ -41,6 +41,8 @@ function createMenuChrome(options) {
   const { root } = mounted.shell
   const { parts, panels, sceneControls } = mounted.scenery
   const { home, lobbySetup, updateCalendar } = mounted
+  const currentMobileChrome = () => model.engine
+  const recruitsOpen = () => options.currentSheet() === 'weekly-recruits'
   return createMobileChrome({
     root,
     title: parts.screenTitle,
@@ -50,8 +52,8 @@ function createMenuChrome(options) {
     navigationMount: panels.navMount,
     menuMount: panels.menuMount,
     sceneControls,
-    current: () => model.engine,
-    recruitsOpen: () => options.currentSheet() === 'weekly-recruits',
+    current: currentMobileChrome,
+    recruitsOpen,
     updateCalendar,
     home,
     lobby: lobbySetup,
@@ -68,6 +70,7 @@ export function createMobileMenus(options) {
   const { command, feedback, loadingState, launch, combatOrders } = engine
   const auxiliary = createAuxiliaryViews(options)
   const { heroExchange, onlineLobby, paintHeroMovement } = auxiliary
+  const selected = () => model.selectedPoint
   const updateControls = createMobileNavigation({
     root,
     navigation: panels.navigation,
@@ -75,7 +78,7 @@ export function createMobileMenus(options) {
     sceneControls,
     current,
     effectiveBattle: combatOrders.effectiveBattle,
-    selected: () => model.selectedPoint,
+    selected,
     targetPicker: combatPanel.active,
     battleTab: combatPanel.targetTab,
     previewTarget: combatPanel.previewTarget,
@@ -102,7 +105,6 @@ export function createMobileMenus(options) {
     current,
     notify,
   })
-  const updateShell = createMenuChrome(options)
   function current() {
     return model.engine
   }
@@ -133,7 +135,7 @@ export function createMobileMenus(options) {
     marketplace,
     holdsState,
     recruitment,
-    updateShell,
+    updateShell: createMenuChrome(options),
     updateControls,
   }
 }

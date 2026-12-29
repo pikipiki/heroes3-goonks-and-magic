@@ -7,6 +7,18 @@ import {
 } from './mobile-button-bindings.mjs'
 import { limitZoom } from './scene-camera.mjs'
 const ZOOM_FACTOR = 1.25
+function bindTownView(options) {
+  const { model, mounted, controls, resetGestures } = options
+  const { sceneLabels } = mounted.scenery
+  function changeTownView() {
+    model.townWhole = !model.townWhole
+    model.focus = null
+    resetGestures()
+    sceneLabels.labelTownZoom(model.townWhole)
+    controls()
+  }
+  return changeTownView
+}
 function bindGameButtons(options, battle, resetView) {
   const {
     mounted,
@@ -21,16 +33,34 @@ function bindGameButtons(options, battle, resetView) {
     controls,
   } = options
   const { root, body } = mounted.shell
-  const { sceneLabels, panels } = mounted.scenery
+  const { panels } = mounted.scenery
   const { armySheet, sheet } = overlays
   const { heroMove, command } = engine
   const { onlineLobby, recruitment, marketplace, heroExchange } = menus
   const { dialogPresentation, weeklyRecruits } = mounted
+  const current = () => model.engine
+  const openTownBuildings = () => void session.townBuildings.open()
+  const openMarketplace = () => marketplace.showMobile()
+  const clearHeroFocus = () => {
+    model.selectedPoint = null
+    model.focus = null
+    resetGestures()
+  }
+  const forgetMove = () => {
+    heroMove.forget()
+    model.selectedPoint = null
+  }
+  const zoomIn = () => {
+    model.zoom = limitZoom(model.zoom * ZOOM_FACTOR)
+  }
+  const zoomOut = () => {
+    model.zoom = limitZoom(model.zoom / ZOOM_FACTOR)
+  }
   bindMobileButtons({
     root,
     body,
     navigation: panels.navigation,
-    current: () => model.engine,
+    current,
     command,
     notify: input.notify,
     battle,
@@ -40,33 +70,16 @@ function bindGameButtons(options, battle, resetView) {
     heroEquipment: views.heroEquipment,
     lobby: onlineLobby,
     openArmy: armySheet.open,
-    openTownBuildings: () => void session.townBuildings.open(),
-    openMarketplace: () => marketplace.showMobile(),
+    openTownBuildings,
+    openMarketplace,
     openHeroExchange: heroExchange.showMobile,
     openCommander: dialogPresentation.show,
-    clearHeroFocus: () => {
-      model.selectedPoint = null
-      model.focus = null
-      resetGestures()
-    },
-    forgetMove: () => {
-      heroMove.forget()
-      model.selectedPoint = null
-    },
+    clearHeroFocus,
+    forgetMove,
     resetView,
-    zoomIn: () => {
-      model.zoom = limitZoom(model.zoom * ZOOM_FACTOR)
-    },
-    zoomOut: () => {
-      model.zoom = limitZoom(model.zoom / ZOOM_FACTOR)
-    },
-    changeTownView: () => {
-      model.townWhole = !model.townWhole
-      model.focus = null
-      resetGestures()
-      sceneLabels.labelTownZoom(model.townWhole)
-      controls()
-    },
+    zoomIn,
+    zoomOut,
+    changeTownView: bindTownView(options),
     refreshControls: controls,
   })
 }
@@ -96,6 +109,38 @@ function watchInputPreferences(options) {
   )
   window.addEventListener('goonk-map-click-preference', changeMapPreference)
 }
+function createBattleSelection(options) {
+  const { model, engine, input, battleDisplay, combatPanel, controls } = options
+  const { director, cameraView } = battleDisplay
+  const { command, combatOrders } = engine
+  const { mobilePointer, notify } = input
+  const currentMobileBattleSelection = () => model.engine
+  const capabilities = () => battleCapabilities(combatOrders.effectiveBattle())
+  const getPrevious = () => (model.battleMove ? model.selectedPoint : null)
+  const setSelection = (point) => {
+    model.selectedPoint = point
+  }
+  const setMoving = (moving) => {
+    model.battleMove = moving
+  }
+  const spellPending = () => Boolean(combatOrders.pendingSpell())
+  const confirm = (point) => director.confirm(model.engine, point)
+  return createMobileBattleSelection({
+    current: currentMobileBattleSelection,
+    capabilities,
+    getPrevious,
+    setSelection,
+    setMoving,
+    spellPending,
+    vertical: cameraView.verticalActive,
+    confirm,
+    pointer: mobilePointer.send,
+    command,
+    notify,
+    renderPanel: combatPanel.render,
+    renderControls: controls,
+  })
+}
 export function bindMobileGameInteraction(options) {
   const {
     model,
@@ -107,7 +152,7 @@ export function bindMobileGameInteraction(options) {
     controls,
     showInspection,
   } = options
-  const { director, cameraView } = battleDisplay
+  const { director } = battleDisplay
   const { command, combatOrders } = engine
   const { mobilePointer, notify } = input
   function resetView() {
@@ -133,24 +178,6 @@ export function bindMobileGameInteraction(options) {
   })
   bindGameButtons(options, battle, resetView)
   watchInputPreferences(options)
-  const selectBattlePoint = createMobileBattleSelection({
-    current: () => model.engine,
-    capabilities: () => battleCapabilities(combatOrders.effectiveBattle()),
-    getPrevious: () => (model.battleMove ? model.selectedPoint : null),
-    setSelection: (point) => {
-      model.selectedPoint = point
-    },
-    setMoving: (moving) => {
-      model.battleMove = moving
-    },
-    spellPending: () => Boolean(combatOrders.pendingSpell()),
-    vertical: cameraView.verticalActive,
-    confirm: (point) => director.confirm(model.engine, point),
-    pointer: mobilePointer.send,
-    command,
-    notify,
-    renderPanel: combatPanel.render,
-    renderControls: controls,
-  })
+  const selectBattlePoint = createBattleSelection(options)
   return { selectBattlePoint, resetView }
 }

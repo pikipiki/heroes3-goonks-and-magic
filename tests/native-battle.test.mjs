@@ -9,6 +9,7 @@ test('Mobile landscape battle controls move menu, stats and actions to the right
  const h3css=fs.readFileSync('web/h3-theme.css','utf8');
  const {findBrowserModuleFile}=await import('../scripts/browser-module-resolution.mts');
  const js=fs.readFileSync(findBrowserModuleFile(process.cwd(),'web/mobile.mjs'),'utf8');
+ const core=fs.readFileSync('src/browser/mobile-runtime-core.mts','utf8');
  const mount=fs.readFileSync('src/browser/mobile-shell-mount.mts','utf8');
  const parts=fs.readFileSync('src/browser/mobile-mount-parts.mts','utf8');
  assert.match(css,/html\.goonk-mobile #mobile-app\[data-mode=battle\]/);
@@ -22,7 +23,8 @@ test('Mobile landscape battle controls move menu, stats and actions to the right
  assert.match(css,/@container goonk-viewport \(orientation:portrait\)\s+and\s+\(min-width:768px\)/);
  assert.doesNotMatch(h3css,/#mobile-app\[data-mode=battle\]\[data-battle-view=native\]\s*\.battle-panel\{\s*display:\s*none\s*\}/);
  const shell=fs.readFileSync('src/browser/mobile-shell.mts','utf8');
- assert.match(js,/mountMobileParts\(/);
+ assert.match(js,/mountMobileCore\(/);
+ assert.match(core,/mountMobileParts\(/);
  assert.match(parts,/mountMobileShell\(\)/);
  assert.match(mount,/const root = createMobileShell\('fr'\)/);
  assert.match(shell,/root\.append\(\s*mobileHeader\(language\),\s*playArea\(language\),\s*battlePanel\(language\),/);

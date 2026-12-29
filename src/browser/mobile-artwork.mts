@@ -16,9 +16,9 @@ const NATIVE_PORTRAIT =
 function spriteEnding(
   asset: AssetLocation,
   folder: string,
-  key: string,
+  iconKey: string,
 ): boolean {
-  return asset.path.toLowerCase().endsWith(folder + key)
+  return asset.path.toLowerCase().endsWith(folder + iconKey)
 }
 
 export function createMobileArtwork(): MobileArtwork {

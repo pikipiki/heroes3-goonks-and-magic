@@ -46,8 +46,8 @@ export interface ConstructionState extends TownState {
 
 export interface UnlockRoute {
   readonly id: number
-  readonly name?: string
-  readonly unitId?: number
+  readonly name?: string | null | undefined
+  readonly unitId?: number | undefined
 }
 
 export interface BuildingProject {

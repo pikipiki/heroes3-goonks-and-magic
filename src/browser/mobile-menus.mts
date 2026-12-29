@@ -55,6 +55,15 @@ function createMenuChrome(options: MobileMenuOptions): () => void {
   const { root } = mounted.shell
   const { parts, panels, sceneControls } = mounted.scenery
   const { home, lobbySetup, updateCalendar } = mounted
+
+  const currentMobileChrome: Parameters<
+    typeof createMobileChrome
+  >[0]['current'] = () => model.engine
+
+  const recruitsOpen: Parameters<
+    typeof createMobileChrome
+  >[0]['recruitsOpen'] = () => options.currentSheet() === 'weekly-recruits'
+
   return createMobileChrome({
     root,
     title: parts.screenTitle,
@@ -64,8 +73,8 @@ function createMenuChrome(options: MobileMenuOptions): () => void {
     navigationMount: panels.navMount,
     menuMount: panels.menuMount,
     sceneControls,
-    current: () => model.engine,
-    recruitsOpen: () => options.currentSheet() === 'weekly-recruits',
+    current: currentMobileChrome,
+    recruitsOpen,
     updateCalendar,
     home,
     lobby: lobbySetup,
@@ -83,6 +92,11 @@ export function createMobileMenus(options: MobileMenuOptions): MobileMenus {
   const { command, feedback, loadingState, launch, combatOrders } = engine
   const auxiliary = createAuxiliaryViews(options)
   const { heroExchange, onlineLobby, paintHeroMovement } = auxiliary
+
+  const selected: Parameters<
+    typeof createMobileNavigation
+  >[0]['selected'] = () => model.selectedPoint
+
   const updateControls = createMobileNavigation({
     root,
     navigation: panels.navigation,
@@ -90,7 +104,7 @@ export function createMobileMenus(options: MobileMenuOptions): MobileMenus {
     sceneControls,
     current,
     effectiveBattle: combatOrders.effectiveBattle,
-    selected: () => model.selectedPoint,
+    selected,
     targetPicker: combatPanel.active,
     battleTab: combatPanel.targetTab,
     previewTarget: combatPanel.previewTarget,
@@ -117,7 +131,6 @@ export function createMobileMenus(options: MobileMenuOptions): MobileMenus {
     current,
     notify,
   })
-  const updateShell = createMenuChrome(options)
 
   function current(): MobileEngineState {
     return model.engine
@@ -153,7 +166,7 @@ export function createMobileMenus(options: MobileMenuOptions): MobileMenus {
     marketplace,
     holdsState,
     recruitment,
-    updateShell,
+    updateShell: createMenuChrome(options),
     updateControls,
   }
 }

@@ -8,40 +8,46 @@ import { required } from './required-value.mjs'
 import { limitZoom } from './scene-camera.mjs'
 const INSPECT_SCENE = 2
 const RECENTER_MAP = 5
-function mountSceneInput(options) {
+function mountSceneActions(options) {
   const { model, scenery, renderer, battleDisplay, engine, input } = options
-  const { scene, overview } = scenery.surfaces
+  const { scene } = scenery.surfaces
   const { cameraView, dualBattle, director } = battleDisplay
   const { mobilePointer, mapPan } = input
-  function blocksBattleTouch() {
-    const splitBattle = model.engine.mode === 'battle' && dualBattle.active
-    return splitBattle && model.engine.battleCamera?.active
+  const current = () => model.engine
+  const getVertical = () =>
+    cameraView.verticalActive() ? cameraView.getGeometry() : null
+  const getFocus = () => model.focus
+  const getSelected = () => model.selectedPoint
+  const select = (point) => {
+    model.selectedPoint = point
   }
-  const sceneActions = createMobileSceneActions({
-    current: () => model.engine,
+  const focus = (point) => {
+    model.focus = point
+  }
+  const exploreBattle = (point) => {
+    model.battleCamera = { ...point }
+    director.explore(point)
+  }
+  const townWhole = () => model.townWhole
+  const dualBattleActive = () => dualBattle.active
+  const closeBattle = () =>
+    nativeBattleClose(
+      scene.clientWidth,
+      scene.clientHeight,
+      cameraView.orientedView(),
+    )
+  return createMobileSceneActions({
+    current,
     getLayout: renderer.getLayout,
-    getVertical: () =>
-      cameraView.verticalActive() ? cameraView.getGeometry() : null,
-    getFocus: () => model.focus,
-    getSelected: () => model.selectedPoint,
-    select: (point) => {
-      model.selectedPoint = point
-    },
-    focus: (point) => {
-      model.focus = point
-    },
-    exploreBattle: (point) => {
-      model.battleCamera = { ...point }
-      director.explore(point)
-    },
-    townWhole: () => model.townWhole,
-    dualBattle: () => dualBattle.active,
-    closeBattle: () =>
-      nativeBattleClose(
-        scene.clientWidth,
-        scene.clientHeight,
-        cameraView.orientedView(),
-      ),
+    getVertical,
+    getFocus,
+    getSelected,
+    select,
+    focus,
+    exploreBattle,
+    townWhole,
+    dualBattle: dualBattleActive,
+    closeBattle,
     panMap: mapPan.add,
     battleTap: options.selectBattlePoint,
     building: engine.newBuilding,
@@ -49,42 +55,67 @@ function mountSceneInput(options) {
     pointer: mobilePointer,
     command: engine.command,
   })
+}
+function mountOverview(options) {
+  const { model, scenery, renderer, input } = options
+  const { overview } = scenery.surfaces
+  const { mobilePointer, mapPan } = input
+  const getState = () => model.engine
+  const onCenter = (point) => {
+    mapPan.cancel()
+    model.focus = null
+    model.selectedPoint = null
+    mobilePointer.send(point, RECENTER_MAP)
+  }
+  const onInspect = (point) => mobilePointer.send(point, INSPECT_SCENE)
+  const onTownFocus = (point) => {
+    model.townWhole = false
+    model.focus = point
+  }
+  connectOverviewControls({
+    overview,
+    getState,
+    getLayout: renderer.getLayout,
+    onCenter,
+    onInspect,
+    onTownFocus,
+  })
+}
+function mountSceneInput(options) {
+  const { model, scenery, renderer, battleDisplay } = options
+  const { scene } = scenery.surfaces
+  const { cameraView, dualBattle } = battleDisplay
+  function blocksBattleTouch() {
+    const splitBattle = model.engine.mode === 'battle' && dualBattle.active
+    return splitBattle && model.engine.battleCamera?.active
+  }
+  const sceneActions = mountSceneActions(options)
+  const inBattle = () => model.engine.mode === 'battle'
+  const onPinch = (distance, previous) => {
+    model.zoom = limitZoom((model.zoom * distance) / previous)
+  }
   const gestures = connectMobileSceneInput({
     scene,
     getPaintedGeometry: renderer.getPaintedGeometry,
     isPainted: renderer.isPainted,
     verticalActive: cameraView.verticalActive,
     paintPortrait: renderer.paintPortrait,
-    inBattle: () => model.engine.mode === 'battle',
+    inBattle,
     blocksBattleTouch,
-    onPinch: (distance, previous) => {
-      model.zoom = limitZoom((model.zoom * distance) / previous)
-    },
+    onPinch,
     onDrag: sceneActions.drag,
     onTap: sceneActions.tapScene,
     onLost: options.resetGestures,
   })
-  connectOverviewControls({
-    overview,
-    getState: () => model.engine,
-    getLayout: renderer.getLayout,
-    onCenter: (point) => {
-      mapPan.cancel()
-      model.focus = null
-      model.selectedPoint = null
-      mobilePointer.send(point, RECENTER_MAP)
-    },
-    onInspect: (point) => mobilePointer.send(point, INSPECT_SCENE),
-    onTownFocus: (point) => {
-      model.townWhole = false
-      model.focus = point
-    },
-  })
+  mountOverview(options)
   return gestures
 }
 function mountFrames(options) {
   const { shell, scenery, model, renderer, battleDisplay, layers } = options
   const { scene, original, context } = scenery.surfaces
+  const getWindowToken = () => model.engine.windowToken
+  const inBattleStartMobileSceneFrames = () => model.engine.mode === 'battle'
+  const labelCenter = () => scenery.sceneLabels.labelCenter(model.engine)
   startMobileSceneFrames({
     ...layers,
     root: shell.root,
@@ -92,12 +123,12 @@ function mountFrames(options) {
     original,
     context,
     size: scenery.sceneSize,
-    getWindowToken: () => model.engine.windowToken,
-    inBattle: () => model.engine.mode === 'battle',
+    getWindowToken,
+    inBattle: inBattleStartMobileSceneFrames,
     updateBattleTracking: battleDisplay.updateTracking,
     releaseScene: renderer.release,
     portraitTown: renderer.paintTown,
-    labelCenter: () => scenery.sceneLabels.labelCenter(model.engine),
+    labelCenter,
     verticalBattle: battleDisplay.cameraView.verticalActive,
     portraitBattle: renderer.paintPortraitFrame,
     clearLayout: renderer.clearLayout,

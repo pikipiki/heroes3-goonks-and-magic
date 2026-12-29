@@ -2579,6 +2579,26 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/mobile.mjs": {
+    "evidence": "src/browser/mobile.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/mobile-mount-callbacks.mjs": {
+    "evidence": "src/browser/mobile-mount-callbacks.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/mobile-runtime.mjs": {
+    "evidence": "src/browser/mobile-runtime.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/mobile-runtime-core.mjs": {
+    "evidence": "src/browser/mobile-runtime-core.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/mobile-mount-parts.mjs": {
     "evidence": "src/browser/mobile-mount-parts.mts",
     "owner": "frontend",
@@ -5627,6 +5647,30 @@
   "src/browser/mobile-menus.mts": {
     "control": "emitted",
     "evidence": "tests/quality/mobile-menus-and-map.dom.test.mjs et tests/quality/mobile-online-controls.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-bootstrap-document.dom.test.mjs et tests/quality/mobile-mounted-shell.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-mount-callbacks.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-bootstrap-document.dom.test.mjs et tests/quality/mobile-mounted-shell.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-runtime.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-bootstrap-document.dom.test.mjs et tests/quality/mobile-mounted-shell.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-runtime-core.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-bootstrap-document.dom.test.mjs et tests/quality/mobile-mounted-shell.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
