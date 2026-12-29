@@ -3,12 +3,7 @@ import {
   forgetBattlePictures,
   shownWindowToken,
 } from './engine/engine-pictures.mjs'
-import {
-  enableDisplay,
-  panMap,
-  sendOrder,
-  sendPointer,
-} from './engine/engine-gate.mjs'
+import { enableDisplay, panMap, sendOrder } from './engine/engine-gate.mjs'
 import { sceneRegion } from './scene-region.mjs'
 import {
   sceneHint as describeScene,
@@ -57,7 +52,7 @@ import {
 } from './battle-inspection.mjs'
 import { mapTwoClicks } from './map-click-preferences.mjs'
 import { createCaveBuilder } from './cave-builder.mjs'
-import { defaultBattleView, battleOneClick } from './battle-preferences.mjs'
+import { battleOneClick } from './battle-preferences.mjs'
 import { chooseBattlePoint } from './battle-point-choice.mjs'
 import {
   connectMobileSceneInput,
@@ -147,6 +142,8 @@ import { createNativeFort } from './town-recruitment.mjs'
 import { protectBattleControls } from './battle-controls.mjs'
 import { createBattleDirector } from './battle-director.mjs'
 import { createMobileBattleViewControl } from './mobile-battle-view.mjs'
+import { createMobileBattleCamera } from './mobile-battle-camera.mjs'
+import { createMobilePointer } from './mobile-pointer.mjs'
 import { battleGuidance } from './battle-guidance.mjs'
 import { createBattleDualView } from './battle-dual-view.mjs'
 import { createCreaturePresentation } from './creature-presentation.mjs'
@@ -295,7 +292,6 @@ function mount() {
     battleTab = 'enemies',
     battleTargetPicker = false,
     battleMove = false,
-    battleView = 'whole',
     battleCamera = null,
     townWhole = false,
     townPortraitEnabled = true,
@@ -373,30 +369,19 @@ function mount() {
     onError: (message) => notify(message),
   })
   let noticeEnd = Infinity
+  const mobilePointer = createMobilePointer()
+  const pointer = mobilePointer.send
   setInterval(() => {
     spellRecovery.update(state)
     autocombat.update(state)
     if (Date.now() >= noticeEnd) toastMount.hide()
-    if (heldPopup && Date.now() >= heldPopup.end) {
-      const { point } = heldPopup
-      heldPopup = null
-      if (point === openPopup) pointer(point, 3)
-    }
+    mobilePointer.expire()
   }, 250)
   const cancelSpell = (action = null, value = 0) => {
     selectedPoint = null
     battleMove = false
     if (sheetKind) closeSheet()
     return spellRecovery.request(state, action, value)
-  }
-  const popupDuration = 1700
-  let openPopup = null,
-    heldPopup = null
-  const pointer = (point, action = 0) => {
-    if (action === 2 && openPopup) sendPointer(openPopup, 3)
-    if (action === 2) openPopup = point
-    if (action === 3) openPopup = null
-    sendPointer(point, action)
   }
   const touches = protectTouchClicks(root, {
     context: () =>
@@ -419,25 +404,18 @@ function mount() {
     cameraMotion = matchMedia('(prefers-reduced-motion: reduce)')
   let battleSession = false
   const frameDetail = createDetailCamera()
-  let portraitVertical = false,
-    verticalCommand = false,
-    verticalGeometry = null
-  const verticalActive = () =>
-    state.mode === 'battle' &&
-    rootSize.width < rootSize.height &&
-    portraitVertical
-  const orientedBattleView = () =>
-    rootSize.width < rootSize.height ? 'whole' : battleView
-  const syncVertical = () => {
-    const active = verticalActive()
-    if (active !== verticalCommand) {
-      verticalCommand = active
-      sendOrder(orderCodes.setVerticalBattle, active ? 1 : 0, 0)
-    }
-    if (root.dataset.verticalBattle !== String(active))
-      root.dataset.verticalBattle = String(active)
-    if (!active) verticalGeometry = null
-  }
+  const cameraView = createMobileBattleCamera({
+    root,
+    rootSize,
+    scene,
+    getMode: () => state.mode,
+    sendOrder,
+  })
+  const {
+    verticalActive,
+    orientedView: orientedBattleView,
+    syncVertical,
+  } = cameraView
   const dualBattle = createBattleDualView({
     root,
     scene,
@@ -727,11 +705,11 @@ function mount() {
     if (mode === 'battle') {
       if (!battleSession) {
         resetVerticalBattle()
-        portraitVertical = defaultBattleView() === 'vertical'
+        cameraView.prepareBattle()
         forgetBattlePictures()
         command(orderCodes.endBattleOpening)
         battleCamera = null
-        battleView = 'whole'
+        cameraView.resetView()
       }
       battleSession = true
     }
@@ -949,7 +927,7 @@ function mount() {
       tracking,
     })
     if (!next) return false
-    verticalGeometry = next
+    cameraView.setGeometry(next)
     layout = { scale: next.scale }
     paintedGeometry = touchGeometry(scene)
     overviewMount.hide()
@@ -959,9 +937,9 @@ function mount() {
     syncVertical()
     dualBattle.sync()
     teamMount.toggle(state.mode === 'battle')
-    const cameraView = orientedBattleView()
-    if (root.dataset.battleCamera !== cameraView)
-      root.dataset.battleCamera = cameraView
+    const orientedView = orientedBattleView()
+    if (root.dataset.battleCamera !== orientedView)
+      root.dataset.battleCamera = orientedView
     if (state.mode !== 'battle') {
       battleViewControl.sync()
       return
@@ -969,7 +947,7 @@ function mount() {
     battleViewControl.sync({
       portrait: rootSize.width < rootSize.height,
       vertical: verticalActive(),
-      view: battleView,
+      view: cameraView.view,
       width: scene.clientWidth,
       height: scene.clientHeight,
       language: getLanguage(),
@@ -977,15 +955,7 @@ function mount() {
   }
   function toggleBattleView() {
     const chosen = selectedPoint
-    if (rootSize.width < rootSize.height) portraitVertical = !portraitVertical
-    else
-      battleView = nativeBattleClose(
-        scene.clientWidth,
-        scene.clientHeight,
-        battleView,
-      )
-        ? 'whole'
-        : 'close'
+    cameraView.toggleView()
     resetGestures()
     selectedPoint = chosen
     syncBattleView()
@@ -1407,13 +1377,12 @@ function mount() {
     const point = projectMobileTouch(
       local,
       layout,
-      verticalActive() ? verticalGeometry : null,
+      verticalActive() ? cameraView.geometry : null,
     )
     if (!point) return
     if (held) {
       if (state.mode === 'map') selectedPoint = null
-      pointer(point, 2)
-      heldPopup = { point, end: Date.now() + popupDuration }
+      mobilePointer.hold(point)
       return
     }
     if (state.mode === 'battle') {

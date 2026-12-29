@@ -38,8 +38,11 @@ ses libellés, son état pressé et son cycle de montage.
 `mobile-portrait-battle` reprend le rendu et la projection du combat en
 portrait. `mobile-shell-mount` reprend le montage de la coque, l’ancrage du
 viewport et la création de la commande de vue de la ville.
-Huit suites ciblées passent, avec 40 tests et 100 % aux quatre mesures pour les
-cinq sorties. Les vérifications TypeScript strictes navigateur et qualité,
+`mobile-battle-camera` possède le réglage de la vue, la synchronisation
+verticale du moteur et la géométrie peinte. `mobile-pointer` possède l’ouverture
+et l’expiration de l’infobulle tactile et transmet les actions moteur.
+Neuf suites ciblées passent, avec 41 tests et 100 % aux quatre mesures pour les
+sept sorties. Les vérifications TypeScript strictes navigateur et qualité,
 le lint indexé et la réconciliation G0 passent. Les 60 tests du registre
 DeepSeek passent. Le lot complet doit encore rejouer les témoins historiques
 de `web/mobile.mjs` sur le code exact.

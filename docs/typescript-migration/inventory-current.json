@@ -2489,6 +2489,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/mobile-battle-camera.mjs": {
+    "evidence": "src/browser/mobile-battle-camera.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/mobile-battle-view.mjs": {
     "evidence": "src/browser/mobile-battle-view.mts",
     "owner": "frontend",
@@ -2521,6 +2526,11 @@
   },
   "generated/web/mobile-orientation.mjs": {
     "evidence": "src/browser/mobile-orientation.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/mobile-pointer.mjs": {
+    "evidence": "src/browser/mobile-pointer.mts",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -5382,6 +5392,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/mobile-battle-camera.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-battle-rotation.dom.test.mjs et tests/quality/mobile-battle-vertical-plane.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/mobile-battle-view.mts": {
     "control": "emitted",
     "evidence": "tests/quality/mobile-battle-view-mount.dom.test.mjs et tests/quality/mobile-battle-rotation.dom.test.mjs",
@@ -5421,6 +5437,12 @@
   "src/browser/mobile-orientation.mts": {
     "control": "emitted",
     "evidence": "tests/quality/mobile-viewport.dom.test.mjs, tests/quality/mobile-viewport-edges.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-pointer.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-pointer.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -13224,6 +13246,11 @@
   "tests/quality/mobile-orientation.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/mobile-pointer.test.mts": {
+    "evidence": "Vitest : ouverture et expiration des infos tactiles envoyées au moteur.",
+    "owner": "frontend",
     "role": "active_test"
   },
   "tests/quality/mobile-portrait-assets.dom.test.mjs": {
