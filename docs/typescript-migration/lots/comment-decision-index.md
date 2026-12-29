@@ -117,3 +117,33 @@ dans leur source jusqu’au passage du lot de nettoyage.
 | `scripts/era-bridge/objects/bank-extras.mjs` · Placement, apparence et génération des banques | Accepter les indices décimaux et conserver le placement natif vérifié en cas d’entrée invalide. Vérifier le DEF et préserver les masques. Traduire la densité en rareté, et la valeur en coût de budget. | `5615f0a15e3b`, `ca051bcc94db`, `9aedbe37fb1a` |
 | `work/browser-tests/wog-henchmen-native-e2e.mjs` · Site empaqueté et isolation des gains | Le paquet autorise les domaines de production. Neutraliser les conversions quotidiennes étrangères à la preuve lorsque l’artefact de départ aléatoire affecterait les sept cas de croissance ou d’expérience. | `2f1cbba4b65c`, `716992187a0c`, `b7c51cb37424` |
 | `work/browser-tests/wog-henchmen-native-e2e.mjs` · Dialogues différés et héritage des bonus du héros | Attendre les fenêtres de niveau qui peuvent suivre la carte. Observer séparément les effets du héros sur le paysan, puis appliquer les valeurs sources du rang 10 après l’ajout du compagnon. | `7b011bb5f94f`, `119b8352f3db`, `f8381b991a51`, `99b2504a63ac` |
+
+## Reprise C04 après les ports TypeScript
+
+Le contrôle AST de `07dc2371` compte 805 commentaires. Le périmètre
+gelé en contient 749 et les sources actives en contiennent 56. Le
+rapprochement par empreinte avec le deuxième lot `73da0c08e` trouve
+38 occurrences au même chemin, six occurrences uniques déplacées,
+onze empreintes absentes et une empreinte partagée. Les nombres
+décrivent ce rapprochement entre deux branches de préparation.
+
+- Les trois commentaires du contrat d’affichage de `scripts/page.mjs`
+  suivent `scripts/page.mts`. Les deux commentaires sur la division
+  signée suivent `tests/era-dwelling-quarter-damage.test.mts`. La
+  commande autonome suit `tests/fixtures/era-gameplay/henchmen-math/test-math.cts`.
+  Vérifier ces décisions et leurs nouveaux chemins avant de réduire
+  la référence.
+- Les onze empreintes absentes appartenaient à l’ancien
+  `web/coi-serviceworker.js`. Le lot B a remplacé cette source et
+  ses preuves couvrent l’installation, la mise à jour et les
+  notifications. L’intégrité du paquet est décrite dans
+  [l’ADR 0004](../../adr/0004-integrite-du-paquet-web.md).
+- `1dd743d474d4` décrit le format SND dans six importateurs. Le
+  chemin et le symbole sont requis pour relier chaque occurrence à
+  son contrat. Les éventuelles liaisons à des preuves natives se
+  vérifient avant toute modification des sources.
+
+Après l’intégration des lots P08/P09, relancer `check-comments.mjs
+inventory` sur leur SHA publié et comparer l’empreinte au chemin de
+chaque source. Préserver les directives et obligations légales et
+rejouer les témoins qui lient un commentaire à une source exacte.

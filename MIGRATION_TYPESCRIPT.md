@@ -874,3 +874,9 @@ La référence passe de 821 à 805. Le relevé du point de départ de
 cette passe sépare 749 commentaires d’archives et 72 commentaires
 des sources actives. Les chemins et empreintes des commentaires
 restants sont à rapprocher après l’intégration des lots P08/P09.
+
+La préparation C04 rapproche les empreintes des commentaires encore
+actifs entre C03 et le deuxième lot P08/P09. L’index des décisions
+conserve les changements de chemin et le cas d’empreinte partagée
+des importateurs SND. Le retrait attend la réconciliation sur la
+version finale P08/P09.

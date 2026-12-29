@@ -461,3 +461,10 @@ La référence passe de 821 à 805. Le relevé du point de départ de
 cette passe sépare 749 commentaires d’archives et 72 commentaires
 des sources actives. Les chemins et empreintes des commentaires
 restants sont à rapprocher après l’intégration des lots P08/P09.
+
+C04 rapproche 56 commentaires actifs de la branche C03 avec
+`73da0c08e`. Trente-huit gardent leur chemin, six ont un nouveau
+chemin unique, onze de l’ancien worker ont disparu et une empreinte
+est partagée entre six importateurs SND. L’index des décisions
+consigne les chemins vérifiés et les limites de ce relevé. La
+réconciliation finale suit le dernier lot P08/P09 publié.
