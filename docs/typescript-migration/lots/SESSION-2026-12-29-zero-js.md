@@ -162,9 +162,12 @@ navigation. Les 297 tests du nouveau passage couvrent ce module à 100 % aux
 quatre mesures. `mobile-session` possède le cycle d’état de partie, les
 transitions, les suites de mise à jour et l’ouverture de la construction.
 Les 297 tests du nouveau passage couvrent ce module à 100 % aux quatre mesures.
-Prochaine action, intégrer les panneaux préparés dans
-`src/browser/mobile-overlays.mts`, puis reprendre les derniers branchements
-du point d’entrée strict.
+`mobile-overlays` raccorde les panneaux d’armée, de recrutement et les
+dialogues. `mobile-game-interaction` relie les dernières commandes de carte et
+de combat. Les 297 tests du nouveau passage couvrent ces deux modules à 100 %
+aux quatre mesures. Le point d’entrée TypeScript et sa composition sont
+préparés. Raccorder la génération de `web/mobile.mjs`, contrôler les règles
+d’écriture et rejouer les témoins historiques sur le paquet exact.
 
 ## Tri des pull requests
 

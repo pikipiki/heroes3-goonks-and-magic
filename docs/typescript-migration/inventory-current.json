@@ -2549,6 +2549,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/mobile-game-interaction.mjs": {
+    "evidence": "src/browser/mobile-game-interaction.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/mobile-game-views.mjs": {
     "evidence": "src/browser/mobile-game-views.mts",
     "owner": "frontend",
@@ -2596,6 +2601,11 @@
   },
   "generated/web/mobile-orientation.mjs": {
     "evidence": "src/browser/mobile-orientation.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/mobile-overlays.mjs": {
+    "evidence": "src/browser/mobile-overlays.mts",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -5584,6 +5594,12 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/mobile-game-interaction.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-hero-carousel.dom.test.mjs et tests/quality/mobile-battle-and-gestures.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/mobile-game-views.mts": {
     "control": "emitted",
     "evidence": "tests/quality/mobile-army-and-exchange.dom.test.mjs et tests/quality/mobile-dialogs-and-town.dom.test.mjs",
@@ -5641,6 +5657,12 @@
   "src/browser/mobile-orientation.mts": {
     "control": "emitted",
     "evidence": "tests/quality/mobile-viewport.dom.test.mjs, tests/quality/mobile-viewport-edges.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-overlays.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-sheet-contract.dom.test.mts et tests/quality/mobile-army-and-exchange.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },

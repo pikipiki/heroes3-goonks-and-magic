@@ -116,7 +116,8 @@ Le terrain de jeu raccorde désormais les gestes, le viewport et les images
 du moteur depuis TypeScript. Les menus, la navigation et les panneaux de
 connexion au jeu en ligne partagent aussi un montage typé.
 Le cycle de partie raccorde désormais les mises à jour du moteur et les
-transitions des écrans depuis TypeScript.
+transitions des écrans depuis TypeScript. Les panneaux et les interactions
+de la carte et du combat sont aussi raccordés en TypeScript.
 Le montage mobile reste le premier lot à publier.
 
 ## Conversion des 35 fichiers restants de P04, P05 et P07

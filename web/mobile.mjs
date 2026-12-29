@@ -1,26 +1,17 @@
 import { sendOrder } from './engine/engine-gate.mjs'
-import { orderCodes } from './engine/order-codes.mjs'
 import { escapeUI as escape } from './ui/primitives.mjs'
 import { createPanelMount } from './ui/material-components.mjs'
 import { setClickHandler } from './ui/material-components.mjs'
 import { registerMobileMount } from './mobile-shell-mount.mjs'
 import { mountMobileParts } from './mobile-mount-parts.mjs'
-import { limitZoom } from './scene-camera.mjs'
-import { connectMobileSheet } from './mobile-sheet.mjs'
 import { translate } from './i18n.mjs'
 import { createMobileArtwork } from './mobile-artwork.mjs'
-import { createArmySheet } from './army-sheet.mjs'
-import {
-  bindMobileButtons,
-  mobileBattleButtons,
-} from './mobile-button-bindings.mjs'
-import { createRecruitmentBatch } from './recruitment-batch.mjs'
-import { createMobileBattleSelection } from './mobile-battle-selection.mjs'
+import { bindMobileGameInteraction } from './mobile-game-interaction.mjs'
+import { mountMobileOverlays } from './mobile-overlays.mjs'
 import {
   createMobileBattleInspection,
   createMobileCombatPanel,
 } from './mobile-combat-panel.mjs'
-import { battleCapabilities } from './battle-phase.mjs'
 import { createMobileSceneRenderer } from './mobile-scene-renderer.mjs'
 import { mountMobilePlayfield } from './mobile-playfield.mjs'
 
@@ -50,11 +41,9 @@ function mount() {
     battleControls,
     battlePanelView,
     dialogPresentation,
-    updateCalendar,
-    weeklyRecruits,
     home,
   } = mounted
-  const { root, sheet, body, sheetMount, rootSize } = shell
+  const { root, body, rootSize } = shell
   const { parts, surfaces, sceneLabels, battleViewControl, sceneSize, panels } =
     scenery
   const { toast } = parts
@@ -112,7 +101,6 @@ function mount() {
   })
   const { director, frameDetail, cameraView, dualBattle, syncBattleView } =
     battleDisplay
-  const { verticalActive } = cameraView
   const artwork = createMobileArtwork()
   const { asset, portraitSource, portrait } = artwork
   const combatPanel = createMobileCombatPanel({
@@ -161,7 +149,7 @@ function mount() {
     current: () => model.engine,
     controls,
     notify,
-    resetView: () => resetView(),
+    resetView: () => interaction.resetView(),
     openBuildings: (townId, name, unitId) =>
       townBuildings.open({ id: townId, name, unitId }),
   })
@@ -171,8 +159,6 @@ function mount() {
     spellbook,
     mageGuild,
     campaignSetup,
-    troopActions,
-    armyUpgrades,
     heroEquipment,
     mithrilEnhancements,
     tavern,
@@ -218,8 +204,7 @@ function mount() {
     syncScene,
     notify,
   })
-  const { heroExchange, onlineLogin, onlineLobby, marketplace, recruitment } =
-    menus
+  const { heroExchange, onlineLogin, onlineLobby, marketplace } = menus
 
   function controls() {
     menus.updateControls()
@@ -272,24 +257,19 @@ function mount() {
   function toggleBattleView() {
     battleDisplay.toggleBattleView()
   }
-  // The shared modal boundary owns background isolation and restores the
-  // original inert state before focus returns to the revealed game panel.
-  // Let the touch release finish before the revealed creature cards accept focus.
-  const mobileSheet = connectMobileSheet({
-    root,
-    sheet,
-    body,
-    mount: sheetMount,
-    getMode: () => model.engine.mode,
-    cancelConstruction: () => townBuildings.cancel(),
-    forgetArmy: () => armySheet.forget(),
+  const overlays = mountMobileOverlays({
+    mounted,
+    model,
+    engine,
+    views,
+    menus,
+    combatPanel,
+    session,
+    artwork,
     resetGestures,
-    closeWeeklyRecruits: () => {
-      command(orderCodes.showWeeklyRecruits, 0)
-      updateCalendar(model.engine)
-    },
-    focusHallUnit: (unitId) => creatureView.focusHallUnit(unitId),
+    notify,
   })
+  const { sheet: mobileSheet, recruitmentBatch, armySheet } = overlays
 
   function closeSheet() {
     mobileSheet.close()
@@ -298,129 +278,25 @@ function mount() {
   function openSheet(kind, title) {
     mobileSheet.open(kind, title)
   }
-  const recruitmentBatch = createRecruitmentBatch({
-    root,
-    body,
-    getState: () => model.engine,
-    openSheet,
-    closeSheet,
-    command,
-    pictureOf: (unit) => portraitSource(unit) ?? '',
-  })
 
-  const armySheet = createArmySheet({
-    sheet,
-    body,
-    getState: () => model.engine,
-    openSheet,
-    canInspect: () => !heroTransition.pending,
-    send: command,
-    notify,
-    portrait,
-    onUpgradeAll: (armyId) => armyUpgrades.show(armyId),
-    onManage: (army, slot) => troopActions.show(army, slot),
-  })
-  recruitment.bindInputs()
-  combatPanel.bind()
-  const resetView = () => {
-    model.zoom = 1
-    model.focus = null
-    resetGestures()
-  }
-  const fightButtons = mobileBattleButtons({
+  const interaction = bindMobileGameInteraction({
+    mounted,
     model,
-    director,
-    orders: combatOrders,
-    picker: combatPanel,
-    pointer,
-    command,
-    notify,
-    closeSheet,
-    choosePoint: selectBattlePoint,
+    engine,
+    input,
+    battleDisplay,
+    combatPanel,
+    session,
+    views,
+    menus,
+    overlays,
+    resetGestures,
+    controls,
     showInspection: () => showBattleInspection(),
-    refreshControls: controls,
-  })
-  bindMobileButtons({
-    root,
-    body,
-    navigation: nav,
-    current: () => model.engine,
-    command,
-    notify,
-    battle: fightButtons,
-    sheet: mobileSheet,
-    recruitment,
-    weeklyRecruits,
-    heroEquipment,
-    lobby: onlineLobby,
-    openArmy: () => armySheet.open(),
-    openTownBuildings: () => void townBuildings.open(),
-    openMarketplace: () => marketplace.showMobile(),
-    openHeroExchange: () => heroExchange.showMobile(),
-    openCommander: () => dialogPresentation.show(),
-    clearHeroFocus: () => {
-      model.selectedPoint = null
-      model.focus = null
-      resetGestures()
-    },
-    forgetMove: () => {
-      heroMove.forget()
-      model.selectedPoint = null
-    },
-    resetView,
-    zoomIn: () => {
-      model.zoom = limitZoom(model.zoom * 1.25)
-    },
-    zoomOut: () => {
-      model.zoom = limitZoom(model.zoom / 1.25)
-    },
-    changeTownView: () => {
-      model.townWhole = !model.townWhole
-      model.focus = null
-      resetGestures()
-      sceneLabels.labelTownZoom(model.townWhole)
-      controls()
-    },
-    refreshControls: controls,
-  })
-  root.addEventListener('goonk-open-army', () => {
-    command(orderCodes.closeHero)
-    armySheet.open()
-  })
-
-  window.addEventListener('goonk-battle-click-preference', () => {
-    if (model.engine.mode === 'battle') {
-      model.selectedPoint = null
-      controls()
-      renderBattlePanel()
-    }
-  })
-  window.addEventListener('goonk-map-click-preference', () => {
-    heroMove.forget()
-    if (model.engine.mode === 'map') model.selectedPoint = null
-  })
-  const selectPointInBattle = createMobileBattleSelection({
-    current: () => model.engine,
-    capabilities: () => battleCapabilities(effectiveBattle()),
-    getPrevious: () => (model.battleMove ? model.selectedPoint : null),
-    setSelection: (point) => {
-      model.selectedPoint = point
-    },
-    setMoving: (moving) => {
-      model.battleMove = moving
-    },
-    spellPending: () => !!combatOrders.pendingSpell(),
-    vertical: verticalActive,
-    confirm: (point) => director.confirm(model.engine, point),
-    pointer,
-    command,
-    notify,
-    renderPanel: renderBattlePanel,
-    renderControls: controls,
   })
 
   function selectBattlePoint(point) {
-    selectPointInBattle(point)
+    interaction.selectBattlePoint(point)
   }
 
   const gestures = mountMobilePlayfield({
