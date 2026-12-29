@@ -14,5 +14,5 @@ with zipfile.ZipFile('maps/000-Goonk.vmap') as source, zipfile.ZipFile(result, '
 sys.stdout.buffer.write(result.getvalue())
 `
 
-export const showcaseNamed = (name) =>
+export const showcaseNamed = (name: string) =>
   execFileSync('python3', ['-c', generator, name])

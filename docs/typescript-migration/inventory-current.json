@@ -17317,10 +17317,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/native-scenario.mjs": {
-    "evidence": "work/browser-tests/siege-victory-native-e2e.mjs (import); classification evidence, execution proof separate",
+  "work/browser-tests/native-scenario.mts": {
+    "evidence": "Contrôle strict et même AST après effacement des types. Mêmes entrées de carte produites et même test du moteur réel.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/native-scenario.mjs"
   },
   "work/browser-tests/native-services-map.mjs": {
     "evidence": "work/browser-tests/town-purchases-native-e2e.mjs (import); classification evidence, execution proof separate",
@@ -17332,10 +17333,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/native-showcase-fixture.mjs": {
-    "evidence": "work/browser-tests/hero-army-details-native-e2e.mjs (import); classification evidence, execution proof separate",
+  "work/browser-tests/native-showcase-fixture.mts": {
+    "evidence": "Contrôle strict et même AST après effacement des types. Mêmes entrées de carte produites et même test du moteur réel.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/native-showcase-fixture.mjs"
   },
   "work/browser-tests/newgame-loading-layout-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
@@ -17477,10 +17479,11 @@
     "owner": "design",
     "role": "design_prototype"
   },
-  "work/browser-tests/prototypes/troop-sheet/observatory/theme.mjs": {
-    "evidence": "work/browser-tests/prototypes/troop-sheet/observatory/observatory.jsx:29 (import); docs/typescript-migration/lots/SESSION-2026-12-13-fiche-mui-autonome.md:20 (isolated bundle); classification evidence, execution proof separate",
+  "work/browser-tests/prototypes/troop-sheet/observatory/theme.mts": {
+    "evidence": "Thème de la revue locale. L’entrée de la démo emploie déjà le thème partagé. Le bundle esbuild isolé de cette variante est identique après typage.",
     "owner": "design",
-    "role": "design_prototype"
+    "role": "design_prototype",
+    "javascriptPredecessor": "work/browser-tests/prototypes/troop-sheet/observatory/theme.mjs"
   },
   "work/browser-tests/prototypes/troop-sheet/troop-sheet-copy.mjs": {
     "evidence": "work/browser-tests/prototypes/troop-sheet/approaches/approaches.mjs:8 (import); work/browser-tests/prototypes/troop-sheet/approaches/layouts.mjs:8 (import); docs/typescript-migration/lots/SESSION-2026-12-13-fiche-mui-autonome.md:20 (isolated bundle); classification evidence, execution proof separate",

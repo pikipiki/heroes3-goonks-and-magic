@@ -7,7 +7,7 @@ import {
   startScenario,
   tapBesideHero,
 } from './native-journey.mjs'
-import { buildScenario, troops } from './native-scenario.mjs'
+import { buildScenario, troops } from './native-scenario.mts'
 
 const browserName = process.env.TEST_BROWSER || 'chromium'
 const scenario = '000 - Retreat verification'

@@ -22,13 +22,17 @@ with zipfile.ZipFile('maps/000-Goonk.vmap') as source, zipfile.ZipFile(out, 'w',
 sys.stdout.buffer.write(out.getvalue())
 `
 
-export const troops = (army) =>
+export const troops = (army: Readonly<Record<string, number>>) =>
   Object.entries(army).map(([creature, amount]) => ({
     type: `core:${creature}`,
     amount,
   }))
 
-export function buildScenario(name, changes, header = {}) {
+export function buildScenario(
+  name: string,
+  changes: Readonly<Record<string, Readonly<Record<string, unknown>> | null>>,
+  header: Readonly<Record<string, unknown>> = {},
+): Buffer {
   return execFileSync('python3', ['-c', rewriteMap], {
     cwd: repository,
     input: JSON.stringify([name, changes, header]),

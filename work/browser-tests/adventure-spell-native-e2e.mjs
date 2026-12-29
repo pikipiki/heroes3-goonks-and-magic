@@ -6,7 +6,7 @@ import {
   startScenario,
 } from './native-journey.mjs'
 import { openSpellbook } from './native-hero-sheet.mjs'
-import { buildScenario, troops } from './native-scenario.mjs'
+import { buildScenario, troops } from './native-scenario.mts'
 
 const browserName = process.env.TEST_BROWSER || 'chromium'
 const scenario = '000 - Town Portal verification'

@@ -754,3 +754,13 @@ La façade Vitest est chargée depuis TypeScript sans changer ses réglages
 ni ses trois projets. Les 30 cas Vitest gardent leurs résultats, tout
 comme les trois cas du témoin de configuration et les 18 tests Python
 du rapprochement natif.
+
+Les deux générateurs de cartes des parcours natifs passent en TypeScript.
+Les empreintes des entrées ZIP des cartes préparées sont identiques.
+Les cinq parcours du vrai moteur passent sur le même paquet local A,
+dont trois parcours actifs et deux archivés. Quatre journaux sont
+identiques. Le siège touche une section de mur avant et deux après,
+avec le même château pris et le score 224. Le test exige un mur touché.
+La variante locale du thème de l’Observatoire passe aussi en TypeScript.
+Son bundle esbuild isolé est identique octet par octet. Il reste quatorze
+prototypes JavaScript. Le contrôle de HTML en texte a une référence vide.
