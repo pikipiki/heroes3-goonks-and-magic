@@ -20,6 +20,8 @@
     "scripts/check-cpp-quality.mts",
     "scripts/build-design-system.mts",
     "scripts/pack-spell-icons.mts",
-    "scripts/wasm-native/pack-engine.mts"
+    "scripts/wasm-native/pack-engine.mts",
+    "scripts/pack-game-data.mts",
+    "scripts/package-site.mts"
   ]
 }

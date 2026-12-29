@@ -135,7 +135,7 @@ it('covers package-site and prepare-web in fresh and cached modes', async () => 
 
   vi.resetModules()
   vi.doMock('node:child_process', () => ({ execFileSync: execZip }))
-  await import('../../scripts/package-site.mjs')
+  await import('../../scripts/package-site.mts')
 
   expect(execZip).toHaveBeenCalledWith(
     'zip',
@@ -244,7 +244,7 @@ it('covers pack-game-data and install-ui-hook fresh, backup, reinstall, and conf
   vi.doMock('../../scripts/base-game.mjs', () => ({
     packBaseGame: () => ({ files: [{ size: 2097152 }, { size: 1048576 }] }),
   }))
-  await import('../../scripts/pack-game-data.mjs')
+  await import('../../scripts/pack-game-data.mts')
 
   expect(logSpy).toHaveBeenCalledWith(expect.stringContaining('2 fichiers'))
 

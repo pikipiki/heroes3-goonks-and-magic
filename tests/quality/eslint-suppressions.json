@@ -1479,7 +1479,7 @@
       "count": 13
     }
   },
-  "scripts/pack-game-data.mjs": {
+  "scripts/pack-game-data.mts": {
     "id-length": {
       "count": 2
     }
@@ -1494,7 +1494,7 @@
       "count": 3
     }
   },
-  "scripts/package-site.mjs": {
+  "scripts/package-site.mts": {
     "id-length": {
       "count": 1
     }

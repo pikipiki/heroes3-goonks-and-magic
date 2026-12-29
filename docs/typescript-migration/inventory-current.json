@@ -19105,5 +19105,29 @@
     "owner": "build",
     "role": "active_tool",
     "javascriptPredecessor": "scripts/wasm-native/pack-engine.mjs"
+  },
+  "scripts/pack-game-data.mjs": {
+    "role": "removed",
+    "owner": "build",
+    "evidence": "Script migré vers scripts/pack-game-data.mts."
+  },
+  "scripts/pack-game-data.mts": {
+    "role": "active_source",
+    "owner": "build",
+    "control": "vitest",
+    "javascriptPredecessor": "scripts/pack-game-data.mjs",
+    "evidence": "AST exécutable identique et suite de qualification du conditionnement à 100 %."
+  },
+  "scripts/package-site.mjs": {
+    "role": "removed",
+    "owner": "build",
+    "evidence": "Script migré vers scripts/package-site.mts."
+  },
+  "scripts/package-site.mts": {
+    "role": "active_source",
+    "owner": "build",
+    "control": "vitest",
+    "javascriptPredecessor": "scripts/package-site.mjs",
+    "evidence": "AST exécutable identique et suite de qualification du conditionnement à 100 %."
   }
 }

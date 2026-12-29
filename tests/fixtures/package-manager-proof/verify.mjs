@@ -66,21 +66,39 @@ function checkedLegacy(file) {
   return bytes
 }
 
+const renamedScriptCommands = [
+  [
+    '"package:web": "pnpm run prepare:web && pnpm run build:web && pnpm run verify:web && node scripts/package-site.mts"',
+    '"package:web": "pnpm run prepare:web && pnpm run build:web && pnpm run verify:web && node scripts/package-site.mjs"',
+  ],
+  [
+    '"pack:game-data": "node scripts/pack-game-data.mts"',
+    '"pack:game-data": "node scripts/pack-game-data.mjs"',
+  ],
+]
+
+function normalizeCommand(bytes, command, legacy) {
+  const offset = bytes.indexOf(command)
+  if (offset < 0) return bytes
+
+  return Buffer.concat([
+    bytes.subarray(0, offset),
+    legacy,
+    bytes.subarray(offset + command.length),
+  ])
+}
+
 function qualifiedManifest(root) {
-  const bytes = readFileSync(join(root, 'package.json'))
+  let bytes = readFileSync(join(root, 'package.json'))
   for (const command of [
     preloadedTest,
     discoveredTest,
     preloadedDiscoveredTest,
   ]) {
-    const offset = bytes.indexOf(command)
-    if (offset < 0) continue
-
-    return Buffer.concat([
-      bytes.subarray(0, offset),
-      qualifiedTest,
-      bytes.subarray(offset + command.length),
-    ])
+    bytes = normalizeCommand(bytes, command, qualifiedTest)
+  }
+  for (const [command, legacy] of renamedScriptCommands) {
+    bytes = normalizeCommand(bytes, Buffer.from(command), Buffer.from(legacy))
   }
 
   return bytes

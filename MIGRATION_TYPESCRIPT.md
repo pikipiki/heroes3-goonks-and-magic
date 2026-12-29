@@ -897,3 +897,10 @@ Ce quatrième outil conserve le même AST exécutable et les mêmes quatre cas
 Vitest, tous réussis, avec 100 % de couverture aux quatre mesures. Le port
 de `verify-web-inputs` attend la version finale du lot C, qui change
 l’archive vérifiée. La branche P09 compte 82 suites préparées.
+
+Six outils P08 sont préparés. Le conditionnement du site et des données
+du jeu garde son AST exécutable, ses quatre cas Vitest et sa couverture.
+Le témoin du manifeste historique reconnaît les deux nouvelles extensions
+sur les commandes exactes. Les empreintes archivées restent identiques.
+Les treize résultats ERA locaux concordent, avec la même vérification
+d’inventaire indisponible sur ce checkout partiel et le même cas omis.
