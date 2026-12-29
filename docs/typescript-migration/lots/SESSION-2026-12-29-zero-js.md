@@ -1566,3 +1566,23 @@ a été rejoué, mais les lectures JSON5 sont encore non vérifiées et
 leurs objets mutés. Une annotation qui promet la forme de ces entrées
 ne satisfait pas le contrat strict. Retenir la validation d’entrée
 comme point bloquant du port à AST identique et poursuivre le lot.
+
+La passe mécanique P09 a migré les fixtures `cave-builder-qualification-states`,
+`mobile-upgrade-states` et `qualify-town-recruitment-states` sur
+`e2779ee06`, poussé dans `migration/zero-js-build-ui-261229`.
+Les exports et l’AST effacé sont identiques. Les trois appelants et
+les sources des parcours G2 suivent les nouveaux chemins. Les 45 cas
+des cinq suites de registre, le strict, le lint et le contrôle global
+des signaux passent. La branche de préparation compte 1044 fichiers
+JavaScript actifs. Aucun fichier gelé n’est modifié.
+Les preuves locales se trouvent dans `reprise-mecanique-fixtures-parcours`.
+`exports-verifies.json` porte le SHA-256
+`1c40905eeb0d521045723f58f36f9685290664bc514e547276becccea5d13413`.
+`registres-verifies.json` porte le SHA-256
+`a48b5f254990cd0daa3832d0c8482fff6872ebc508429034afed9450022e6c49`.
+Les parcours navigateur restent à vérifier à la qualification, car les
+exécutables Chromium et WebKit sont absents de la copie locale.
+Les quatre groupes suivants du dernier tour, `52590880160`, `52591613236`,
+`52592500995` et `52593221122`, ont été relus après rapprochement
+des 32 reçus avec leurs demandes scellées. Aucun port supplémentaire
+n’a passé les contrôles. Les deux derniers groupes restent à rejouer.

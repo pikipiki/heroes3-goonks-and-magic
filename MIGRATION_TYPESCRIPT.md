@@ -95,6 +95,11 @@ son intégration P08. Le commit `92140ca8e` de la même branche
 résout les 17 diagnostics du contrôle global des signaux reproduits
 sur `3aac7d63a`. Les 65 cas des 12 suites du harnais passent à
 l’identique. Intégrer ce correctif avant la qualification du lot.
+Le commit `e2779ee06` de la même branche retire trois fixtures
+JavaScript de parcours après vérification de leur AST effacé, de
+leurs exports et des 45 cas des cinq suites de registre. Cette
+branche de préparation compte 1044 fichiers JavaScript actifs.
+Rejouer les parcours navigateur à la qualification du lot exact.
 Le rejeu P08 associe chaque port à son commit de départ et aux
 empreintes des fichiers vérifiés, appelants compris.
 Le rejeu groupé combine les changements, vérifie le strict et rejoue
