@@ -18,6 +18,11 @@ fixtures simples et les fixtures Playwright, avec les mêmes
 assertions. Les 24 cas ciblés passent sous Node 22. Le contrôle
 mécanique calcule ses diagnostics finaux sur les candidats
 qu’il compare. Le contrôle strict complet reste obligatoire.
+Les huit mesures du précontrôle public suivant ont abouti. Le
+rapprochement a révélé trois modules sans mesure complète. Le
+registre G0 est réconcilié, le comparateur a un reçu natif vérifié
+et les tests locaux couvrent le chemin d’archive du build TypeScript
+ainsi que les cas de refus du préparateur.
 
 ## Priorité du 29 décembre pour la suite P08 à P10
 

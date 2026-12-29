@@ -1,5 +1,7 @@
 import { resolve } from 'node:path'
 
+import typescript from 'typescript'
+
 import { expect, test } from 'vitest'
 
 import { sameErasedModule } from './check-erased-module.mts'
@@ -10,7 +12,9 @@ import {
 } from './mechanical-typescript-project.mts'
 
 const FILENAME = resolve(import.meta.dirname, 'assignment-probe.mts')
+const EXTERNAL = resolve(import.meta.dirname, 'assignment-external.mts')
 const OPTIONS = compilerOptions()
+const IMPLICIT_VARIABLE = 7034
 const HOOKS = `
 function openCapture() {
   return { close() { return 'closed' } }
@@ -27,8 +31,14 @@ export function closeCapture() {
 }
 `
 
-function annotate(text: string): string {
-  const sources = new Map([[FILENAME, text]])
+function annotate(
+  text: string,
+  previousVariables: readonly string[] = [],
+): string {
+  const sources = new Map([
+    [FILENAME, text],
+    [EXTERNAL, 'declare const external: number[]'],
+  ])
   const project = virtualProject(sources, OPTIONS)
   const source = project.getSourceFile(FILENAME)
 
@@ -36,11 +46,19 @@ function annotate(text: string): string {
     throw new Error('Missing fixture source')
   }
 
-  return inferAssignmentAnnotations(
-    source,
-    project.getTypeChecker(),
-    project.getSemanticDiagnostics(source),
-  )
+  const previousDiagnostics = previousVariables.map((variable) => ({
+    file: source,
+    start: text.indexOf(variable),
+    length: variable.length,
+    category: typescript.DiagnosticCategory.Error,
+    code: IMPLICIT_VARIABLE,
+    messageText: 'Previous implicit variable diagnostic',
+  }))
+
+  return inferAssignmentAnnotations(source, project.getTypeChecker(), [
+    ...project.getSemanticDiagnostics(source),
+    ...previousDiagnostics,
+  ])
 }
 
 test('uses the awaited factory return type without changing hook execution', () => {
@@ -229,4 +247,49 @@ test('leaves collection writes with unseen spread elements for review', () => {
   )
 
   expect(annotate(original)).toBe(original)
+})
+
+test('leaves property and destructuring assignments without a usable factory', () => {
+  const original = `
+function openCapture() {
+  return { close() { return 'closed' } }
+}
+let capture
+export function receiveCapture(receiver: { capture: ReturnType<typeof openCapture> }) {
+  capture = receiver.capture
+  const fixture = { capture: openCapture() }
+  capture = fixture.capture
+  ;({ capture = openCapture() } = {})
+  ;({ capture } = fixture)
+  ;({ mounted: capture } = { mounted: openCapture() })
+}
+export function closeCapture() { return capture.close() }
+`
+
+  expect(annotate(original)).toBe(original)
+})
+
+test('leaves unsupported collection targets and obsolete diagnostics intact', () => {
+  const original = `
+declare const unknownInput: unknown
+let uninitialized
+const nonArray = new Set<number>()
+const populated = [1]
+const annotated: number[] = []
+const collected = []
+export function record(parameter: number[]) {
+  parameter.push(1)
+  external.push(1)
+  annotated.push(1)
+  populated.push(1)
+  uninitialized = []
+  uninitialized.push(1)
+  nonArray.push(1)
+  collected.push(unknownInput)
+}
+export function results() { return [uninitialized, collected] }
+`
+  const previousVariables = ['uninitialized', 'nonArray', 'populated']
+
+  expect(annotate(original, previousVariables)).toBe(original)
 })

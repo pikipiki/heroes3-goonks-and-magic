@@ -17,11 +17,11 @@
   },
   {
     "path": "tests/quality/compare-screen-matrix.mjs",
-    "source_sha256": "26faf6ce2e4b35918429b53499145e3efd3b669d678df9c515c4133c7c3ae559",
-    "run": 52123618509,
-    "revision": "d1f5f9d6bf4849e6180158db216b4723d284ef21",
-    "artifact": 17981043499,
-    "artifact_sha256": "7b1c1a71e9f1de256f2dac50d418a59ba830061626fc09bcf44e25aad8bd2742"
+    "source_sha256": "f232e577e6918fe443f84e78d97a30138454ea42074a1104c032d67f6d1a3ed6",
+    "run": 52640122697,
+    "revision": "5251d93eb34cced631b59e9bd6b210272ec3bc6a",
+    "artifact": 18195531299,
+    "artifact_sha256": "d256f55a10d478214e4f3ea359a620bbb139f79faf1ca48c25a37a081f513ff1"
   },
   {
     "path": "tests/quality/ci-local.mjs",

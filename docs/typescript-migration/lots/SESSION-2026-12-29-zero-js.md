@@ -2183,3 +2183,22 @@ Le contrôle strict complet garde son périmètre. Les huit cas passent
 sous collecte de couverture locale. Les deux compilations durent
 5,13 et 5,36 s, contre 8,67 et 9,00 s avant ce correctif. Rejouer le
 précontrôle public exact avant toute qualification.
+
+Les huit shards et les suites du précontrôle
+[52638288269](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52638288269)
+passent. Le rapprochement refuse trois modules sans mesure complète.
+Le [contrat natif public](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52640122697)
+du comparateur a produit le reçu authentifié `18195531299`
+correspondant au module actuel, avec 100 % aux quatre mesures.
+Les 24 cas de l’espace de travail visuel passent, avec 100 % aux
+quatre mesures après ajout du témoin de l’archive TypeScript.
+Les nouvelles entrées G0 décrivent les 15 fichiers utilisés par le
+build ou les contrôles du lot et marquent les deux prédécesseurs
+historiques comme retirés. Le rapprochement local du registre est vert.
+
+Les 20 cas d’inférence des affectations passent sous Node 22.
+Les deux nouveaux cas vérifient le refus des affectations sans
+fabrique exploitable et des annotations incompatibles avec leurs
+cibles. Le module atteint 100 % aux quatre mesures. Le projet
+qualité strict passe. Rejouer le précontrôle public sur l’arbre
+exact avec cette couverture, le nouveau reçu natif et G0 réconcilié.

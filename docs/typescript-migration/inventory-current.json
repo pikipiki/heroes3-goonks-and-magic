@@ -20197,5 +20197,101 @@
     "owner": "quality",
     "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
     "javascriptPredecessor": "tests/era-mithril-golem.test.mjs"
+  },
+  "scripts/build-ui.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Entrée migrée vers scripts/build-ui.mts."
+  },
+  "tests/engine-archive-layout.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Entrée migrée vers tests/engine-archive-layout.test.mts."
+  },
+  "scripts/build-ui-cli.mts": {
+    "control": "native",
+    "evidence": "Entrée build:ui de package.json. Rejouée sous Node 22 par la preuve du gestionnaire de paquets.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/deepseek-mechanical-hints.mts": {
+    "control": "native",
+    "evidence": "Aide au préparateur P09. Le témoin deepseek-mechanical-hints.test.mts compare les diagnostics et l’AST.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/deepseek-reference-signatures.mts": {
+    "control": "native",
+    "evidence": "Collecte des signatures par prepare-deepseek-types-only.mts. Vérifiée par deepseek-reference-signatures.test.mts.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/executable-module-tree.mts": {
+    "control": "native",
+    "evidence": "Normaliseur utilisé par check-erased-module.mts. Exécuté par check-erased-module.test.mts.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/infer-mechanical-playwright-page.mts": {
+    "control": "native",
+    "evidence": "Inférence Playwright de infer-mechanical-parameters.mts. Vérifiée par les sondes navigateur de deepseek-mechanical-hints.test.mts.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/infer-mechanical-test-cases.mts": {
+    "control": "native",
+    "evidence": "Inférence des cas Vitest par prepare-deepseek-types-only.mts. Vérifiée par infer-mechanical-test-cases.test.mts.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/infer-mechanical-type-imports.mts": {
+    "control": "native",
+    "evidence": "Annotations d’import du plan mécanique. Vérifiées par infer-mechanical-type-imports.test.mts.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/mechanical-era-bindings.mts": {
+    "control": "native",
+    "evidence": "Rattachement des témoins ERA dans prepare-mechanical-tests.mts. Contrôlé par les preuves de liaison dans les suites Node ERA.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/type-diagnostic-paths.mts": {
+    "control": "native",
+    "evidence": "Normalisation des diagnostics du compilateur avant les offres. Vérifiée par type-diagnostic-paths.test.mts.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/deepseek-mechanical-hints.test.mts": {
+    "evidence": "Suite Vitest découverte et exécutée par les contrôles publics du harnais P09.",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/deepseek-reference-signatures.test.mts": {
+    "evidence": "Suite Vitest découverte et exécutée par les contrôles publics du harnais P09.",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/infer-mechanical-test-cases.test.mts": {
+    "evidence": "Suite Vitest découverte et exécutée par les contrôles publics du harnais P09.",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/infer-mechanical-type-imports.test.mts": {
+    "evidence": "Suite Vitest découverte et exécutée par les contrôles publics du harnais P09.",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/type-diagnostic-paths.test.mts": {
+    "evidence": "Suite Vitest découverte et exécutée par les contrôles publics du harnais P09.",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "scripts/build-ui.mts": {
+    "control": "vitest",
+    "evidence": "Module de build:ui dans covered-modules.mts. Vérifié par scripts-tools-and-site-100.test.mjs et scripts-cli-and-audit-100.test.mjs.",
+    "owner": "quality",
+    "role": "active_tool",
+    "javascriptPredecessor": "scripts/build-ui.mjs"
   }
 }

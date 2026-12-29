@@ -145,19 +145,31 @@ it('hashes versions and source contents deterministically, independent of set or
   expect(captureFingerprint(root, { full: new Set(files) })).not.toBe(first)
 })
 
-it('archives browser modules from a relocated reference revision', () => {
+it('archives relocated browser modules and the reference TypeScript build', () => {
   const output = 'generated/web/example.mjs'
   const moduleSource = 'export const fixture = true\n'
+  const buildFiles = [
+    'scripts/build-ui-cli.mts',
+    'scripts/build-ui.mts',
+    'scripts/build-ui-output.d.mts',
+  ]
 
   put(output, moduleSource)
-  quietGit('add', output)
-  quietGit('commit', '-qm', 'relocated browser output')
+  for (const file of buildFiles) {
+    put(file, 'export {}\n')
+  }
+  quietGit('add', output, ...buildFiles)
+  quietGit('commit', '-qm', 'relocated browser output and TypeScript build')
 
   const revision = quietGit('rev-parse', 'HEAD')
   const directory = prepareReference(root, revision, () => {})
 
   expect(readFileSync(join(directory, output), 'utf8')).toBe(moduleSource)
   expect(existsSync(join(directory, 'web/example.mjs'))).toBe(false)
+  expect(existsSync(join(directory, 'scripts/build-ui.mjs'))).toBe(false)
+  for (const file of buildFiles) {
+    expect(readFileSync(join(directory, file), 'utf8')).toBe('export {}\n')
+  }
 })
 
 it('archives a clean fixture, shares equal-lock dependencies, and reuses a ready reference', () => {
