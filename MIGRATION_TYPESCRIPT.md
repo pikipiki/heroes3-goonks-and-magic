@@ -10,7 +10,7 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 1136 fichiers JavaScript actifs. Les preuves exactes sont
 [Pages 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
-Le deuxième lot est poussé sur `f74fa2796` avec 71 ports et 1065 fichiers
+Le deuxième lot est poussé sur `f1f5eda45` avec 72 ports et 1064 fichiers
 actifs. La branche de reprise est `migration/zero-js-tools-ready-261229`.
 Les neuf ports et 94 cas du troisième essai ouvrent les vagues au seuil
 de huit sur 20. Quatre sélections distinctes de 50 fichiers sont
@@ -37,6 +37,8 @@ les autres portes contrôler les textes des témoins.
 Le [premier groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52569526919)
 a rejoué les deux cas du Dragonling féerique. Le premier passage
 avait validé deux ports sur 50.
+Le [sixième groupe](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52573293453)
+termine le premier tour de corrections.
 La prochaine sélection compte douze suites avec 88 cas verts
 sans saut. L’inventaire ERA a été reproduit octet pour octet avec
 l’archive TUM locale vérifiée. Compléter la sélection avant envoi.
@@ -46,6 +48,8 @@ relectures restent en file après les quatre vagues P09. Les scripts `build-ui` 
 `normalize-tum` attendent la migration de leur garde de lancement.
 Le contrat des fixtures d’armée retire 30 diagnostics de trois suites
 et les 37 cas existants des neuf suites utilisatrices passent.
+Le contrat des échanges permet le port mécanique du témoin de renvoi
+après changement de propriétaire. Les 111 cas des 19 suites passent.
 Le pré-commit accepte les
 deux extensions des scripts de contrôle pendant leur déplacement.
 Les six lots d’architecture attendent la clôture publiée de P10.

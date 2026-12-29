@@ -1286,3 +1286,12 @@ exécutent leurs 37 cas sans saut. La mesure sur sept suites JavaScript
 retire 30 diagnostics à trois d’entre elles. Les déclarations sont
 disponibles pour les prochains paquets DeepSeek qui les importent.
 Les compteurs restent à 71 conversions préparées et 1065 fichiers actifs.
+
+Le contrat des échanges `f1f5eda45` précise la paire d’origine et
+laisse les sélections DOM optionnelles. Les 111 cas de 19 suites
+passent. Le port mécanique du témoin de renvoi après un changement
+de propriétaire conserve son AST et son cas Vitest à l’identique.
+La branche compte 72 conversions et 1064 fichiers actifs. Les 1063
+fichiers gelés sont intacts. Les cinq premiers groupes de corrections
+de la deuxième vague n’ajoutent qu’un port rejoué, le Dragonling féerique.
+Attendre le rapprochement du sixième groupe avant le dernier tour.
