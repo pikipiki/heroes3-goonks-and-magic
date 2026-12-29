@@ -1226,7 +1226,9 @@ et reste différé. Le TypeScript strict et le pré-commit passent.
 Le cinquième groupe de la deuxième vague a rejoué les trois cas du
 combat vertical. Les deux ports vérifiés jusqu’ici restent en attente
 de consolidation. Sur 174 autres fichiers examinés, dix suites Node
-franchissent le filtre statique. Huit passent leurs 44 cas sans saut.
-Les deux autres attendent respectivement les sources TUM et la preuve
-native Linux avec Boost. Compléter la sélection après les vagues déjà
-scellées et la sélection P08.
+franchissent le filtre statique. Neuf passent leurs 53 cas sans saut.
+L’archive `AmeCre.pac` de la révision TUM locale `120d8a6` correspond à
+l’empreinte de l’inventaire ERA. Ses neuf cas passent, dont la
+comparaison octet pour octet. La dixième suite attend une preuve native
+Linux avec Boost. Compléter la sélection après les vagues déjà scellées
+et la sélection P08.
