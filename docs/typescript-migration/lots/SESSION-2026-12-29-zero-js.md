@@ -801,3 +801,8 @@ même AST et les mêmes 77 cas Vitest. Les quatre autres suites qui
 consomment la fixture passent aussi, avec 24 cas. Le candidat de l’observateur
 de matrice reste à part. Son scénario échoue déjà avec la source
 JavaScript sur le retrait d’une ancienne capture.
+
+Le témoin natif Storybook passe en TypeScript avec le même AST et le
+même passage réussi sur Chromium et WebKit. Le candidat de l’horloge
+simulée reste conservé. Une déstructuration existante ne passe pas la
+règle de longueur des noms une fois le fichier typé.

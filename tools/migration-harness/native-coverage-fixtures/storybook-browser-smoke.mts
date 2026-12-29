@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict'
 import { chromium, webkit } from 'playwright'
+
+import type { BrowserType } from 'playwright'
 for (const [name, launcher] of [
   ['chromium', chromium],
   ['webkit', webkit],
-]) {
+] satisfies [string, BrowserType][]) {
   const browser = await launcher.launch({ headless: true })
   try {
     const page = await browser.newPage({

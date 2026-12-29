@@ -15640,10 +15640,11 @@
     "owner": "migration",
     "role": "active_test"
   },
-  "tools/migration-harness/native-coverage-fixtures/storybook-browser-smoke.mjs": {
-    "evidence": "generic 305 isolated QA workflow; actual AST or browser configuration contract, no product changes",
+  "tools/migration-harness/native-coverage-fixtures/storybook-browser-smoke.mts": {
+    "evidence": "Témoin strict du harnais natif. Même AST et mêmes parcours exécutés sur Chromium et WebKit.",
     "owner": "migration",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tools/migration-harness/native-coverage-fixtures/storybook-browser-smoke.mjs"
   },
   "web/action-feedback.mjs": {
     "evidence": "Déplacé vers generated/web/action-feedback.mjs, URL publique inchangée.",
