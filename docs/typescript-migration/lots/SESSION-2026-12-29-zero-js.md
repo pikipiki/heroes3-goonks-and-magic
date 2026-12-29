@@ -1541,3 +1541,28 @@ Intégrer les correctifs sur le lot à qualifier après la consolidation
 DeepSeek, puis vérifier le commit exact. Aucun fichier gelé n’est
 modifié. Les reçus du dernier tour existent jusqu’au groupe
 `52591613236` à ce point de reprise.
+
+Le reçu `52590092743` est réconcilié avec zéro réservation ouverte.
+La revue des huit réponses donne un port admissible, celui de
+`tests/quality/import-guard-edges.test.mjs`. La réponse authentifiée
+conserve ses sept cas, son AST effacé et les portes strictes et lint.
+Le reçu local du rejeu se trouve dans
+`rejeu-anticipe-import-guard-edges/deepseek/valides.ndjson`, SHA-256
+`7b8bc9c59efcd7f0eeb73628300de5a9119339cb1ea9bd064fd00e15d7c2c7dd`.
+Garder ce port pour la consolidation de la troisième vague.
+
+Les lanceurs locaux `replay-pilot.mts`, `rejouer-outils.mts` et
+`consigner-vagues-nocturnes.py` sélectionnent la configuration Vitest
+de la révision, avec `.mts` sur le lot actuel. Le rejeu P08 à blanc
+sur `f1f5eda45` confirme les dix cas de `screen-capture-process` et
+les cinq empreintes du manifeste groupé. La preuve se trouve dans
+`preparation-p08-outils/rejeu-config-vitest-mts/reponses/lot-groupe-rejoue.json`,
+SHA-256 `ac0a5c5d4f580ddbcd8f41348db3a50e4de66530ee307158839c736bd49a6ed7`.
+Le préparateur P09 en cours garde ses reçus. Réutiliser le lanceur
+corrigé lors des relectures et de la consolidation.
+
+`normalize-tum` n’a aucun importateur gelé identifié. Son garde CLI
+a été rejoué, mais les lectures JSON5 sont encore non vérifiées et
+leurs objets mutés. Une annotation qui promet la forme de ces entrées
+ne satisfait pas le contrat strict. Retenir la validation d’entrée
+comme point bloquant du port à AST identique et poursuivre le lot.

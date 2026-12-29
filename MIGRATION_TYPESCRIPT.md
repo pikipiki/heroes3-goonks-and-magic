@@ -72,12 +72,16 @@ Le témoin des panneaux de services React conserve ses trois cas.
 Le [dernier tour de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52590092743)
 de la troisième vague reprend 49 offres. Le premier tour de
 corrections n’a ajouté aucun port au témoin d’appui long déjà validé.
+Le premier groupe du dernier tour valide un deuxième port, le
+témoin des cas limites de validation des imports. Ses sept cas,
+le strict, le lint et l’AST effacé sont identiques. Il attend la
+consolidation avec l’appui long.
 La sélection P08 comprend 50 offres pour DeepSeek et un port
 mécanique validé, avec 55 suites de référence vertes. Les envois et les
-relectures restent en file après les quatre vagues P09. Les scripts `build-ui` et
-`normalize-tum` attendent la validation du port strict et de la
-commande compatible. Le lanceur de contrôle a rejoué les deux
-gardes sous Node 22 avec les anciennes entrées absentes.
+relectures restent en file après les quatre vagues P09. Le lanceur de
+contrôle a rejoué les deux gardes de `build-ui` et `normalize-tum`
+sous Node 22 avec les anciennes entrées absentes. Le port de
+`normalize-tum` reste ouvert à la frontière des entrées JSON5.
 Le port `build-ui` est poussé sur `574de8c85` dans
 `migration/zero-js-build-ui-261229`. Il conserve le texte de sortie, les cinq fichiers
 générés et huit cas. Le rattachement du build au projet UI passe sur
@@ -95,6 +99,9 @@ Le rejeu P08 associe chaque port à son commit de départ et aux
 empreintes des fichiers vérifiés, appelants compris.
 Le rejeu groupé combine les changements, vérifie le strict et rejoue
 les témoins communs avant de produire les empreintes du lot exact.
+Les lanceurs P08 et P09 sélectionnent la configuration Vitest présente
+sur la révision, en `.mts` sur la branche actuelle. Le rejeu groupé de
+`screen-capture-process` retrouve les mêmes cinq empreintes et dix cas.
 Les 17 scripts actifs hors de la première sélection P08 ont des
 diagnostics actualisés. Leurs 59 cas Vitest et 115 cas Node passent.
 Les deux cas d’habitats ont été rejoués sur la copie du commit exact
