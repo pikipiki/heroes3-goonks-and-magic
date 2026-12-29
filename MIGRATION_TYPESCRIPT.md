@@ -1794,3 +1794,11 @@ Le préparateur DeepSeek joint aussi ces propositions de types lorsque
 le nombre de diagnostics baisse et que l’AST effacé est identique.
 Sur trois offres de contrôle, il joint 16 annotations et réduit
 les diagnostics totaux de 73 à 51. Les 27 cas ciblés passent.
+
+Les fixtures de notifications multijoueur et d’horloge publient
+leurs contrats TypeScript. Leurs 21 suites passent, soit 102 cas,
+dont les 75 cas de référence rejoués à l’identique. Les diagnostics
+de la préparation passent de 434 à 384 sur les 17 suites de
+notifications. Les recherches DOM restent optionnelles là où
+la fixture peut ne trouver aucun bouton. TypeScript strict passe.
+Les corrections suivantes reprendront ces signatures.
