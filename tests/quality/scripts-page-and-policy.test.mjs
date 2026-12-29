@@ -7,7 +7,7 @@ import {
   inlineHostingBootScreen,
 } from '../../scripts/boot-screen.mjs'
 import { copyPublicTree } from '../../scripts/copy-public-tree.mjs'
-import { renderPage } from '../../scripts/page.mjs'
+import { renderPage } from '../../scripts/page.mts'
 import {
   applyScriptPolicy,
   authorizeExternalScripts,

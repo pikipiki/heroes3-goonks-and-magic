@@ -1603,7 +1603,10 @@
     "current": "43e87571f273c8403850e005c7cc2da29a9f42845908fbe2db95dc41a59a8aa3",
     "previous": [
       "0c935553e3d6ba2738cf475088275e2e3865a0ffcaeb09a45f050c6a5756cc23"
-    ]
+    ],
+    "replacementSources": {
+      "scripts/page.mts": "be83ba2eed8a7883ea583ddb2c1e8311f247a54d50df49b58832ed49cd8ff046"
+    }
   },
   "web/ui/contracts.mjs": {
     "current": "fa7f7b8fcf860e68c4f0057699a64bb62dd9cb4e5debee0d6994671383e5c313",

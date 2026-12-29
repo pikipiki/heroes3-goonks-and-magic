@@ -1295,3 +1295,13 @@ des composants UI dépasse ce plafond après mise en forme. Les essais
 de déclarations pngjs et jsdom sur 18 candidats n’ont dégagé aucun port
 complet supplémentaire. Le verrou des dépendances est revenu à sa
 version précédente.
+
+Le constructeur de page P08 est déplacé vers `scripts/page.mts`.
+La limite du linter conserve son occurrence historique liée à
+`renderPage`, sans ajouter de dette. L’AST exécutable est identique.
+L’archive native vérifiée donne les mêmes octets HTML pour le mode
+par défaut, le relais distant et le relais local de test. Le mode
+hébergé sans clé conserve le même refus. Les 12 cas Vitest et les
+trois cas Node gardent leurs résultats. Le module atteint 100 %
+aux quatre mesures. Le registre ERA garde ses empreintes historiques
+et vérifie aussi le nouveau fichier.

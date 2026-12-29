@@ -1499,7 +1499,7 @@
       "count": 1
     }
   },
-  "scripts/page.mjs": {
+  "scripts/page.mts": {
     "id-length": {
       "count": 1
     },

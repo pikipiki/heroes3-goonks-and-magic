@@ -19694,5 +19694,17 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Contrat positif et négatif de résolution des types Playwright sur le chemin historique utilisé par les parcours."
+  },
+  "scripts/page.mjs": {
+    "owner": "quality",
+    "role": "removed",
+    "evidence": "Constructeur de page porté en TypeScript avec preuve d’AST."
+  },
+  "scripts/page.mts": {
+    "owner": "quality",
+    "role": "active_source",
+    "control": "vitest",
+    "evidence": "Contrôle Vitest de la page produite.",
+    "javascriptPredecessor": "scripts/page.mjs"
   }
 }

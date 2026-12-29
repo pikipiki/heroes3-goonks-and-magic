@@ -470,7 +470,7 @@
   "scripts/import-ui-native-texts.mjs goonk/namedConditions": 1,
   "scripts/localize-goonk.mjs goonk/namedSteps": 1,
   "scripts/pack-spell-icons.mts goonk/namedSteps": 1,
-  "scripts/page.mjs goonk/namedConditions": 3,
+  "scripts/page.mts goonk/namedConditions": 3,
   "scripts/prepare-web.mts goonk/namedConditions": 1,
   "scripts/script-policy.mjs goonk/namedSteps": 2,
   "scripts/script-policy.mjs goonk/simpleReturns": 2,

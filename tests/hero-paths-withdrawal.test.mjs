@@ -9,7 +9,7 @@ test('Archived path definitions remain available for old saves, without default 
  assert.equal(mod.keepDisabled,true);
  assert.equal(mod.version,'1.0.0');
  assert.equal(crypto.createHash('sha256').update(fs.readFileSync('mod/hero-paths/content/config/hero-paths.json')).digest('hex'),'39ca77e9a50e42fd8fde2a7c7e2d9da3559c394c80fc990a86de767159cbb15d');
- const page=fs.readFileSync('scripts/page.mjs','utf8');
+ const page=fs.readFileSync('scripts/page.mts','utf8');
  assert(!page.includes("'tum-era','hero-paths'"));
  assert(!page.includes("settings['hero-paths']=true"));
  assert(!page.includes("settings['hero-paths']=false"),'Do not disable a mod required by an existing save');

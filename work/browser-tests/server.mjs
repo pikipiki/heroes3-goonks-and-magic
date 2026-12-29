@@ -4,7 +4,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {makeManifest,describeFile} from '../../scripts/assets.mjs';
-import {renderPage} from '../../scripts/page.mjs';
+import {renderPage} from '../../scripts/page.mts';
 import {stampOfflineWorker} from '../../scripts/offline-worker-source.mjs';
 import {bundlePagesWorker} from '../../scripts/build-pages-offline-worker.mts';
 const project=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
