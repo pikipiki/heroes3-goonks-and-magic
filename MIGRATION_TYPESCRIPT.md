@@ -21,10 +21,10 @@ a réconcilié ses huit entrées. Le
 a démarré dès le rapprochement. Cinq ports du quatrième essai
 et un port mécanique ont rejoint le lot, avec 33 cas à l’identique.
 Le deuxième tour de correction est en cours. Les premiers rejeux
-ont confirmé cinq ports et 14 cas. Les preuves G2 et les parcours suivent
+ont confirmé sept ports et 20 cas. Les preuves G2 et les parcours suivent
 les fichiers migrés et les reçus ERA préservent leurs empreintes.
-Le contrat des Dragonlings donne un port mécanique de plus à
-intégrer après la réconciliation. Les vagues en file actualisent
+Le consolidateur intègre aussi le port mécanique des Dragonlings
+après la réconciliation, une seule fois. Les vagues en file actualisent
 les diagnostics et les signatures au premier envoi.
 Une sélection P08 de 50 outils est prête
 avec 54 suites de référence vertes. Ses envois et relectures sont

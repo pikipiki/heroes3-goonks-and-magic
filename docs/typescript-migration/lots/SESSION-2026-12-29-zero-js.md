@@ -1157,3 +1157,13 @@ la vague ne l’a pas déjà validé. Le brouillon plus large des
 propriétés de créatures reste dans `contrat-proprietes-era`.
 Il révèle deux erreurs strictes dans une suite déjà portée et
 reste différé pour préserver son code exécutable.
+
+Le rejeu indépendant a vérifié les reçus des trois premiers
+groupes du dernier tour. Deux ports ERA supplémentaires ont
+passé le strict, le lint, l’AST effacé et les mêmes cas Node.
+Sept ports DeepSeek et 20 cas sont vérifiés en avance sur la
+clôture. Le consolidateur inclut le port mécanique des
+Dragonlings si DeepSeek ne l’a pas déjà validé. Il conserve
+ses deux preuves Node avec le lot et indexe aussi les importateurs
+actualisés par le préparateur. Le test du plan confirme que les
+changements locaux préexistants restent hors de l’index.
