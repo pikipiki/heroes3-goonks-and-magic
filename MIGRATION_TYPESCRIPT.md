@@ -1517,3 +1517,8 @@ navigateur déjà présente dans le projet qualité. Les diagnostics des deux
 helpers de campagne reconnaissent désormais `calls`. Les 16 tests ciblés
 et la compilation stricte du projet qualité passent. La prochaine étape
 reste la revue de la correction en cours, puis le pilote de 20 tests.
+
+Le contrat de fixture de l’équipement représente les instantanés natifs
+partiels déjà exercés par les tests. Les deux fichiers du pilote perdent
+11 diagnostics stricts au total. Les 78 scénarios d’équipement et de
+fermeture passent. La prochaine étape reste la revue des helpers.

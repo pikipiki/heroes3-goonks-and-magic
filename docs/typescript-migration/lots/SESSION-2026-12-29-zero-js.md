@@ -1163,3 +1163,10 @@ ciblés des appelants, de l’inférence et des imports passent, ainsi que
 `tsc --noEmit -p tsconfig.quality.json`. Les fichiers exécutables des
 helpers restent inchangés. Reprendre la revue du premier tour de
 correction des huit helpers avant le dernier tour permis et le pilote.
+
+La fixture d’équipement décrit les instantanés réellement utilisés avec
+les listes d’artefacts parfois absentes et l’identifiant facultatif de
+l’artefact porté. Les deux fichiers du pilote passent de 11 et 16 à 7 et
+9 diagnostics. Les 78 tests ciblés et le contrôle TypeScript du projet
+qualité passent. Les preuves du pilote seront régénérées depuis ces
+contrats avant l’envoi, après rapprochement de la vague en cours.
