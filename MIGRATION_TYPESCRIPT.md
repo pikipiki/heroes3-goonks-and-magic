@@ -1376,3 +1376,15 @@ Il reste 1116 fichiers actifs en JavaScript sur cette branche.
 La vérification de parité accepte les rapports TAP de Node en plus des
 rapports Vitest. Elle compare les cas et les résultats en ignorant
 uniquement leurs durées.
+
+La [qualification 52486744396](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52486744396)
+a comparé les 4680 écrans une seule fois chacun. Le dernier contrôle
+a ensuite échoué car son checkout partiel omettait les scripts du
+sélecteur d’archive. Les deux chemins de checkout incluent désormais
+ces scripts et le test vérifie les deux listes. Aucun commit du
+premier lot P08/P09 n’a été publié. Reprendre le précontrôle et la
+qualification du candidat corrigé.
+
+Le deuxième lot reprend le correctif de checkout `4d2e9013` de la
+qualification. Les preuves de sa branche et la publication du premier
+lot restent suivies sur leurs SHA respectifs.

@@ -1052,3 +1052,17 @@ d’archive déjà porté repasse avec ses vrais rapports TAP. La
 passe mécanique de 1117 entrées a dégagé ce port. Les trois fixtures
 avec un parcours de référence en échec et le script de média
 avec une lecture JSON non typée restent en attente.
+
+La [qualification 52486744396](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52486744396)
+a comparé les 4680 écrans une seule fois chacun. Le dernier contrôle
+a ensuite échoué car son checkout partiel omettait les scripts du
+sélecteur d’archive. Les deux chemins de checkout incluent désormais
+ces scripts et le test vérifie les deux listes. Aucun commit du
+premier lot P08/P09 n’a été publié. Reprendre le précontrôle et la
+qualification du candidat corrigé.
+
+Le deuxième lot inclut maintenant le correctif de checkout du
+sélecteur d’archive `4d2e9013`. La fusion conserve les deux historiques
+du relais. Le test du workflow, le contrôle d’équivalence et le
+comparateur de rapports TAP passent sur le résultat de la fusion.
+La publication du premier lot reste liée à sa qualification exacte.
