@@ -2313,7 +2313,7 @@
       "count": 3
     }
   },
-  "tests/era-mithril-display.test.mjs": {
+  "tests/era-mithril-display.test.mts": {
     "id-length": {
       "count": 12
     }

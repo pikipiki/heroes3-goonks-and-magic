@@ -47,8 +47,11 @@ préparation compte 97 ports et 1039 fichiers JavaScript actifs.
 
 Le témoin binaire des calculs Henchmen rejoint ensuite la préparation.
 Ses deux cas conservent leurs noms, résultats et AST exécutable après
-retrait du JavaScript. Le total est de 98 ports et 1038 fichiers
-JavaScript actifs. Dédupliquer ce port si la vague le retient aussi.
+retrait du JavaScript. Le premier tour de corrections ajoute le
+témoin d’affichage du mithril. Ses deux cas passent après retrait,
+avec le même AST et les mêmes noms. Le total est de 99 ports et
+1037 fichiers JavaScript actifs. Dédupliquer ces ports si la vague
+les retient aussi.
 
 Les deux suites de campagne d’origine passent leurs huit cas sans
 saut sur [GitHub Actions 52600283117](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52600283117).

@@ -83,6 +83,10 @@
     "sourceSha256": "1603d9d7734435fef481383b049b157fbc8e07f7a486a6416bea0c83a4192e16",
     "targetSha256": "8a6f5dcb6b2485604e76560ab7086311bb37a8ffd32971ed5b7725ea6e4dd9c1"
   },
+  "tests/era-mithril-display.test.mjs": {
+    "sourceSha256": "e071867656164839807780d4967cf3126b91513941a6fa180b06955da6d29969",
+    "targetSha256": "8706b6a868542212be24838f08f7961b50f512b486fa41f9b891aaac5cefed0e"
+  },
   "tests/era-mithril-income.test.mjs": {
     "sourceSha256": "7a6a91f4e594fcd6c8b6af9ae4d94f7070f5b4a22ba6c02fe4fd89ed649c7885",
     "targetSha256": "a286b84582d3fdbef471b6c6050d23e7ee8a6344bee6b599991b6648392cf1f5"

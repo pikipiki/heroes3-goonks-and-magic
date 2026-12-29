@@ -1972,3 +1972,13 @@ Le témoin binaire des calculs Henchmen rejoint ensuite la préparation.
 Ses deux cas conservent leurs noms, résultats et AST exécutable après
 retrait du JavaScript. Le total est de 98 ports et 1038 fichiers
 JavaScript actifs. Dédupliquer ce port si la vague le retient aussi.
+
+
+Les trois premiers groupes de corrections de la quatrième vague
+`52601172397`, `52601904173` et `52602527133` ont livré un port
+admissible, `era-mithril-display`. Les deux cas passent après retrait
+du JavaScript, avec le même AST et les mêmes noms. La préparation
+compte 99 ports et 1037 fichiers JavaScript actifs. Le lanceur de
+consolidation sait désormais rejouer les témoins après retrait avec
+les mêmes validations Node et Vitest. Dédupliquer ce port lors de
+la réunion des branches.
