@@ -962,3 +962,9 @@ Deux fixtures des suites P09 passent en TypeScript avec le même
 programme exécutable. Les 31 cas Vitest consommateurs du premier
 panneau et du substitut Sharp gardent tous leurs résultats. Le nombre
 de suites migrées reste de 103.
+
+`visual-changes.mts` conserve l’AST du contrôle de déclaration des
+écarts visuels. Les mêmes 17 cas Vitest passent, avec 100 % de couverture
+aux quatre mesures. Le constructeur de page `scripts/page.mjs` passe
+TypeScript et la preuve d’AST, mais `renderPage` atteint 228 lignes
+utiles après formatage. Son port est différé par le maximum de 80 lignes.

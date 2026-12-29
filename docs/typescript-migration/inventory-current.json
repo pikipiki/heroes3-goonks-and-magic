@@ -15188,12 +15188,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/visual-changes.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/compare-army-upgrade-quotes.mjs:8 (import); tests/quality/compare-hosted-library.mjs:8 (import); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_tool"
-  },
   "tests/quality/visual-ci-impact-contract.test.mjs": {
     "evidence": "generic characterization with independent CI proof; cumulative qualification pending",
     "owner": "migration",
@@ -19335,5 +19329,12 @@
     "owner": "test-fixtures",
     "role": "active_test",
     "javascriptPredecessor": "tests/quality/vitest-sharp-stub.mjs"
+  },
+  "tests/quality/visual-changes.mts": {
+    "control": "vitest",
+    "evidence": "Les 17 cas Vitest gardent leurs résultats, avec AST exécutable identique et couverture à 100 % aux quatre mesures.",
+    "owner": "quality",
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/visual-changes.mjs"
   }
 }

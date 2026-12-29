@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { PNG } from 'pngjs'
 import { compareStorybookPixels } from '../storybook-pixels.mjs'
-import { visualExitCode } from '../visual-changes.mjs'
+import { visualExitCode } from '../visual-changes.mts'
 import { parseImageName } from './dependency-map.mjs'
 import {
   classifyFailures,
