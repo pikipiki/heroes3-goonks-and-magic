@@ -13,10 +13,10 @@ et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/act
 Le deuxième lot est poussé sur `570c8b38a` avec 93 ports et 1043 fichiers
 actifs. La préparation est sur `migration/zero-js-build-ui-261229`.
 La branche de reprise `migration/zero-js-tools-ready-261229` rejoint
-`9f26bda95` après le dernier reçu de la vague P08 en cours et avant
+`866810f90` après le dernier reçu de la vague P08 en cours et avant
 le premier envoi de la cinquième vague P09.
 Le préparateur de la branche `migration/zero-js-build-ui-261229`
-avance jusqu’à `9f26bda95` avec le même inventaire. Les types des
+avance jusqu’à `866810f90` avec le même inventaire. Les types des
 fixtures réduisent de 657 les diagnostics sur 27 suites mobiles. Les
 signatures de Playwright en retirent 41 au total sur 101 parcours.
 Le projet qualité vérifie aussi les prototypes TypeScript. La passe
@@ -148,8 +148,10 @@ cinquième. Six outils P08 et 52 cas de référence sur 13 suites
 suivront. La septième vague P09 de 50 sources et 248 cas suivra ce
 rejeu P08. Le contrôle GitHub est en file au seuil de 150 ports.
 Le lot de 93 ports fait l’objet d’une publication séparée à la
-demande du propriétaire. La [nouvelle exécution de précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52630120710)
-vérifie la révision corrigée avant qualification et publication.
+demande du propriétaire. Les rejeux de
+[couverture](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52631560455)
+et des [suites](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52631785187)
+précèdent la qualification complète sur la révision exacte.
 Le premier tour de corrections P08 n’a validé aucun des 50 ports.
 Le [dernier tour](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52623756281)
 est lancé. Une réserve P09 contient 25 suites et 172 cas vérifiés

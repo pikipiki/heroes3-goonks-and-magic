@@ -1946,3 +1946,20 @@ Les 14 puis les 18 cas ciblés passent. Le lot corrigé est
 `9f26bda95`. L’audit y confirme les 93 AST identiques et les 1063
 chemins gelés intacts. Le [précontrôle exact](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52630120710)
 précède la qualification et la mise en ligne.
+
+Le précontrôle a détecté deux liaisons historiques manquantes
+pour le build UI typé et les mercenaires, ainsi qu’un délai
+dépassé dans le test Playwright de typage. Les preuves conservent
+les anciennes empreintes et valident les nouvelles sources
+exactes. Le témoin Playwright vérifie les deux cas dans une même
+compilation. Les huit cas natifs et les six cas du préparateur
+passent localement. Les [suites](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52631785187)
+et la [couverture](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52631560455)
+sont rejouées avant la qualification du candidat `866810f90`.
+
+Le premier lancement groupé sur slim a consommé son créneau
+d’audit avant de réserver une requête. Le reçu a confirmé zéro
+envoi. Le suivant adapte le délai fournisseur au temps restant
+dans les dix minutes et reprend les 18 corrections P08 encore
+non lancées. Les 32 reçus précédents du dernier tour sont
+préservés. Les vagues P09 attendent la réconciliation complète.
