@@ -13749,18 +13749,6 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/no-set-timeout.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/eslint.config.mjs:7 (import); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_tool"
-  },
-  "tests/quality/no-use-effect.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/eslint.config.mjs:8 (import); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_tool"
-  },
   "tests/quality/notifications-and-code-copy.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -19488,5 +19476,19 @@
     "owner": "build",
     "role": "active_tool",
     "javascriptPredecessor": "scripts/verify-web-inputs.mjs"
+  },
+  "tests/quality/no-set-timeout.mts": {
+    "control": "vitest",
+    "evidence": "Contrôles directs et calculés, couverture native c8 aux quatre mesures et mêmes cas de cliquet sous Node 22.23.5.",
+    "owner": "quality",
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/no-set-timeout.mjs"
+  },
+  "tests/quality/no-use-effect.mts": {
+    "control": "vitest",
+    "evidence": "Contrôles directs et calculés, couverture native c8 aux quatre mesures et mêmes cas de cliquet sous Node 22.23.5.",
+    "owner": "quality",
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/no-use-effect.mjs"
   }
 }

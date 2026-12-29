@@ -38,8 +38,8 @@ const lintSources = [
   'no-hidden-native-ui.mjs',
   'no-hidden-react-ui.mjs',
   'no-fixed-test-wait.mjs',
-  'no-set-timeout.mjs',
-  'no-use-effect.mjs',
+  'no-set-timeout.mts',
+  'no-use-effect.mts',
   'test-interaction-policy.mjs',
   'restrict-identifier.mjs',
 ].map((name) => quality + name)

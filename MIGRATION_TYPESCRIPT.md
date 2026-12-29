@@ -1030,3 +1030,10 @@ Le contrôle `scripts/verify-web-inputs.mts` vérifie l’archive exacte
 des ponts natifs. Son AST est inchangé. Les quatre cas Vitest gardent
 leurs résultats et leurs quatre mesures de couverture. Les workflows de
 la branche de préparation appellent le fichier TypeScript.
+
+Les règles qui interdisent `setTimeout` et `useEffect` sont préparées
+en TypeScript. Les usages directs et calculés déclenchent encore les
+mêmes diagnostics. Le cliquet reconnaît sa règle sur l’ancien et le
+nouveau chemin pendant la comparaison des commits. Dix-neuf cas Vitest
+conservent leurs résultats, y compris le témoin natif sur Node 22.23.5,
+et les deux mesures natives c8 couvrent chacune les quatre critères.

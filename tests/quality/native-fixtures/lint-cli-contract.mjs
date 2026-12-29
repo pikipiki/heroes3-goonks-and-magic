@@ -7,7 +7,7 @@ const [workspace, rawDir] = process.argv.slice(2)
 const fixture = join(rawDir, 'checkout')
 const quality = 'tests/quality'
 const baseline = quality + '/eslint-suppressions.json'
-const timer = quality + '/no-set-timeout.mjs'
+const timer = quality + '/no-set-timeout.mts'
 const waits = quality + '/no-fixed-test-wait.mjs'
 const interactions = quality + '/test-interaction-policy.mjs'
 const visibility = quality + '/no-hidden-native-ui.mjs'
@@ -80,9 +80,9 @@ function setup() {
     'no-hidden-native-template.mjs',
     'no-hidden-react-ui.mjs',
     'dom-visibility.mjs',
-    'no-use-effect.mjs',
+    'no-use-effect.mts',
     'no-fixed-test-wait.mjs',
-    'no-set-timeout.mjs',
+    'no-set-timeout.mts',
     'restrict-identifier.mjs',
   ]) {
     copyFileSync(join(workspace, quality, file), join(fixture, quality, file))

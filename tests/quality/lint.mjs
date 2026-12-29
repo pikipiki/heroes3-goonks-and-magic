@@ -20,8 +20,8 @@ if (baseCommit && baseCommit !== '0'.repeat(40)) {
     const renames = verifiedMigrationRenames(baseCommit);
     const oldDebt = priorBaselineKeys(JSON.parse(git(['show', `${baseCommit}:${baselinePath}`])), renames);
     const currentDebt = JSON.parse(readFileSync(new URL('./eslint-suppressions.json', import.meta.url), 'utf8'));
-    const timerRulePath = 'tests/quality/no-set-timeout.mjs';
-    const timerRuleIsNew = !git(['ls-tree', '--name-only', baseCommit, '--', timerRulePath]).trim();
+    const timerRulePaths = ['tests/quality/no-set-timeout.mjs', 'tests/quality/no-set-timeout.mts'];
+    const timerRuleIsNew = !git(['ls-tree', '--name-only', baseCommit, '--', ...timerRulePaths]).trim();
     const eslint = new ESLint({cwd: repository, overrideConfigFile: configPath});
     const fixedWaitRuleIsNew = isFixedWaitRuleNew(baseCommit);
     const interactionPolicyIsNew = isInteractionPolicyNew(baseCommit);

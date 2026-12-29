@@ -3,8 +3,8 @@ import { Linter } from 'eslint'
 import { format, resolveConfig } from 'prettier'
 import { fileURLToPath } from 'node:url'
 import config from '../../prettier.config.mts'
-import timerRule from './no-set-timeout.mjs'
-import effectRule from './no-use-effect.mjs'
+import timerRule from './no-set-timeout.mts'
+import effectRule from './no-use-effect.mts'
 import { test, expect } from 'vitest'
 import {
   changedItems,

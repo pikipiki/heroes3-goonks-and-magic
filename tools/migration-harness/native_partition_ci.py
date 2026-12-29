@@ -11,8 +11,8 @@ LOTS = {
     'vitest-config': ('tests/quality/vitest.config.mjs', 'generic-vitest-config-native.test.mjs', ('tests/quality/covered-modules.mjs',)),
     'storybook': ('tests/quality/vitest.storybook.config.mjs', 'storybook-config-native.mjs', ('tests/quality/.storybook/main.mjs',)),
     'config': ('prettier.config.mts', 'generic-config-coverage.test.mjs', ()),
-    'rule-timeout': ('tests/quality/no-set-timeout.mjs', 'generic-coverage-rule.test.mjs', ('tests/quality/restrict-identifier.mjs',)),
-    'rule-effect': ('tests/quality/no-use-effect.mjs', 'generic-coverage-rule.test.mjs', ('tests/quality/restrict-identifier.mjs',)),
+    'rule-timeout': ('tests/quality/no-set-timeout.mts', 'generic-coverage-rule.test.mjs', ('tests/quality/restrict-identifier.mjs',)),
+    'rule-effect': ('tests/quality/no-use-effect.mts', 'generic-coverage-rule.test.mjs', ('tests/quality/restrict-identifier.mjs',)),
 }
 
 

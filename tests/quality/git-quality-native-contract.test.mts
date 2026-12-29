@@ -7,7 +7,7 @@ const target = 'tests/quality/git-quality.mjs'
 const entry = 'tests/quality/native-fixtures/git-quality-contract.mjs'
 const additional = [
   entry,
-  'tests/quality/no-set-timeout.mjs',
+  'tests/quality/no-set-timeout.mts',
   'tests/quality/no-fixed-test-wait.mjs',
   'tests/quality/restrict-identifier.mjs',
 ]

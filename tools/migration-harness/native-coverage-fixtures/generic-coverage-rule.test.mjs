@@ -2,8 +2,8 @@ import { strict as assert } from 'node:assert'
 import { test } from 'node:test'
 import { Linter } from 'eslint'
 const allowed = {
-  'rule-timeout': {file:'no-set-timeout.mjs', name:'setTimeout', good:'queueMicrotask(() => {})'},
-  'rule-effect': {file:'no-use-effect.mjs', name:'useEffect', good:'useMemo(() => 1, [])'},
+  'rule-timeout': {file:'no-set-timeout.mts', name:'setTimeout', good:'queueMicrotask(() => {})'},
+  'rule-effect': {file:'no-use-effect.mts', name:'useEffect', good:'useMemo(() => 1, [])'},
 }
 const target = allowed[process.env.QUALITY_LOT]
 assert.ok(target)

@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { Linter } from 'eslint'
 import * as quality from '../git-quality.mjs'
-import timer from '../no-set-timeout.mjs'
+import timer from '../no-set-timeout.mts'
 import fixed from '../no-fixed-test-wait.mjs'
 const root = quality.repository
 const git = (...args) =>
