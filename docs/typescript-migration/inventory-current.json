@@ -12434,11 +12434,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/game-calendar-page.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/game-calendar.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -16858,11 +16853,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/hosted-map-starts-e2e.mjs": {
-    "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "work/browser-tests/hosted-match-native-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
@@ -19724,5 +19714,17 @@
     "owner": "quality",
     "role": "active_test",
     "javascriptPredecessor": "tests/quality/material-matrix-fixture.test.mjs"
+  },
+  "tests/quality/game-calendar-page.dom.test.mts": {
+    "evidence": "AST identique après effacement du type. Deux cas Vitest DOM rejoués dans les deux versions.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/game-calendar-page.dom.test.mjs"
+  },
+  "work/browser-tests/hosted-map-starts-e2e.mts": {
+    "evidence": "Rejeu Linux 52493041614. Les deux versions démarrent les mêmes 286 cartes avec les deux échecs historiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/hosted-map-starts-e2e.mjs"
   }
 }

@@ -995,3 +995,17 @@ optionnelle. Le candidat mécanique du démarrage des cartes hébergées
 passe le type strict, le lint et l’équivalence d’AST. Son rejeu reste
 à faire avec le serveur Linux qualifié. Le serveur macOS disponible
 s’arrête avant le catalogue faute de ressources CONFIG/FILESYSTEM.
+
+Le test DOM du calendrier passe en TypeScript avec le paramètre de
+type du bouton natif de Testing Library. La requête et ses assertions
+restent identiques après effacement des types. Les deux cas réussissent
+dans les deux versions. Le type strict et le lint du candidat passent.
+Le [rejeu Linux 52493041614](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52493041614)
+sur `87865476` valide les deux entrées du parcours des cartes. Les deux
+exécutions démarrent 286 cartes et retrouvent les deux échecs connus.
+L’artefact `18131569705` est vérifié avec l’empreinte
+`ff583c06960edf0d80c2667da554b7f7d8159d2c2a190125c4133aa252ed0ffb`.
+Le deuxième lot compte 15 ports préparés depuis le premier et laisse
+1121 fichiers actifs. La qualification du premier lot se poursuit.
+Le relevé préparatoire C04 sépare 749 commentaires gelés et 56
+commentaires du périmètre actif sur la branche C03 actuelle.

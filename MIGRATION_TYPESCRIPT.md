@@ -1344,3 +1344,8 @@ Le correctif du premier lot `4d2e9013` a passé son précontrôle.
 Sa [qualification 52492400395](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52492400395)
 précède la publication Pages et Safari. Le deuxième lot poursuit les
 ports soumis au filtre d’équivalence et au rejeu de leurs tests.
+
+Le deuxième lot intègre le test DOM du calendrier et l’entrée du parcours
+des cartes hébergées. Les deux cas du calendrier et le démarrage de 286
+cartes sur Linux donnent les mêmes résultats dans les deux versions.
+Le deuxième lot laisse 1121 fichiers actifs en JavaScript.

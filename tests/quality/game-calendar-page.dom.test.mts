@@ -33,7 +33,9 @@ it('shows the date once the kingdom resources are known', () => {
 
   const name = 'Day 1 · Week 2 · Month 1. Recruits in 7 days'
 
-  expect(screen.getByRole('button', { name }).disabled).toBe(false)
+  expect(screen.getByRole<HTMLButtonElement>('button', { name }).disabled).toBe(
+    false,
+  )
   expect(screen.getByText('1D 2W 1M')).not.toBeNull()
   expect(screen.getByText('Recruits', { exact: true })).not.toBeNull()
   expect(screen.getByText('7d')).not.toBeNull()
