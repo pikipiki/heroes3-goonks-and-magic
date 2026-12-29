@@ -10,7 +10,7 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 1136 fichiers JavaScript actifs. Les preuves exactes sont
 [Pages 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
-Le deuxième lot est poussé sur `d6d955892` avec 70 ports et 1066 fichiers
+Le deuxième lot est poussé sur `667bd1014` avec 71 ports et 1065 fichiers
 actifs. La branche de reprise est `migration/zero-js-tools-ready-261229`.
 Les neuf ports et 94 cas du troisième essai ouvrent les vagues au seuil
 de huit sur 20. Quatre sélections distinctes de 50 fichiers sont
@@ -22,8 +22,9 @@ a démarré dès le rapprochement. Cinq ports du quatrième essai
 et un port mécanique ont rejoint le lot, avec 33 cas à l’identique.
 La première vague est intégrée avec neuf ports et 32 cas à
 l’identique, dont le port mécanique des Dragonlings. Le témoin
-ERA des coûts de créatures et les sept cas de validation des imports
-ont ensuite été portés. Les 39 autres fichiers restent différés. Les
+ERA des coûts de créatures, la validation des imports et le test de
+syntaxe des modules publics ont ensuite été portés. Les 38 autres
+fichiers restent différés. Les
 preuves G2, les parcours et les reçus ERA suivent les fichiers
 migrés. Le [premier groupe de la deuxième vague](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52564091711)
 est lancé avec les diagnostics et signatures actualisés. Le
@@ -34,7 +35,8 @@ a rejoué trois cas du combat vertical. Le reviewer reconnaît les
 directives TypeScript dans les commentaires des offres et laisse
 les autres portes contrôler les textes des témoins.
 Le [premier groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52569526919)
-est lancé. Le premier passage a validé deux ports sur 50.
+a rejoué les deux cas du Dragonling féerique. Le premier passage
+avait validé deux ports sur 50.
 La prochaine sélection compte neuf suites Node avec 53 cas verts
 sans saut. L’inventaire ERA a été reproduit octet pour octet avec
 l’archive TUM locale vérifiée. Compléter la sélection avant envoi.

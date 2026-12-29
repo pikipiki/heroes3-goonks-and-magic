@@ -1252,3 +1252,13 @@ Deux ports ont été rejoués. Le
 [premier groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52569526919)
 reprend les 48 autres avec leurs diagnostics. Les reçus des cinq
 premiers groupes seront relus à mesure qu’ils seront rapprochés.
+
+Le commit `667bd1014` reprend le test de syntaxe des modules publics
+après ses deux corrections. Le contrat Node `readdirSync` précise
+les noms récursifs lorsque l’encodage est omis. Les variantes Buffer
+et Dirent ont aussi été vérifiées sous Node 22 et TypeScript strict.
+Le port passe l’AST effacé, le lint et le même cas Node sans saut.
+La branche compte 71 ports et 1065 fichiers actifs. Les 1063 fichiers
+gelés restent intacts. Le premier groupe de corrections de la deuxième
+vague confirme aussi les deux cas du Dragonling féerique avec le
+témoin TUM vérifié. Ce port attend la consolidation de la vague.
