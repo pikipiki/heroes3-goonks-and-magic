@@ -1070,3 +1070,18 @@ diffère du programme historique et le port demandé conserve l’AST.
 La PR #130 prépare ces preuves et la #152 conserve des réponses
 DeepSeek pour un autre composant. Aucun remplacement n’a été
 validé pour ces quatre PR.
+
+Le premier lot a comparé 4680 écrans une fois chacun sur
+`6c5dcf5f`. Son dernier contrôle a échoué ensuite car le checkout
+partiel omettait le sélecteur d’archive TypeScript. Le correctif
+`4d2e9013` inclut les scripts aux deux chemins de checkout. Les
+16 tests de contrat passent. Le [précontrôle 52491155557](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52491155557)
+est lancé, avec suivi conditionnel de la qualification, puis de
+Pages et Safari. `origin/main` reste à `cb86ff7c`.
+
+Le deuxième lot est poussé jusqu’à `68ad505b`. Il conserve les
+192 cas des fixtures d’équipement et de compagnon et les six cas
+de transition de la matrice. Avec les 150 conversions du premier
+lot, il compte 163 ports préparés depuis P07. Il reste sur cette
+branche 1123 fichiers actifs en JavaScript, dont 38 sources
+d’outillage, 86 outils, 988 tests ou fixtures et 11 prototypes.
