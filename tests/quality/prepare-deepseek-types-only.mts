@@ -68,6 +68,27 @@ function exportedType(
   return `${symbol.name}: ${rendered}`
 }
 
+function addProjectDeclarations(
+  symbol: Symbol,
+  references: Map<string, string>,
+): void {
+  for (const declaration of symbol.declarations ?? []) {
+    const file = declaration.getSourceFile()
+    const filename = relative(ROOT, file.fileName)
+    const ownTree = /^(?:src|scripts|tests|tools|work\/browser-tests)\//u.test(
+      filename,
+    )
+    const projectFile = ownTree && !filename.includes('/node_modules/')
+    if (
+      projectFile &&
+      file.isDeclarationFile &&
+      file.text.length <= MAX_CONTRACT_LENGTH
+    ) {
+      references.set(filename, file.text)
+    }
+  }
+}
+
 function referenceSignatures(
   source: SourceFile,
   checker: TypeChecker,
@@ -101,6 +122,7 @@ function referenceSignatures(
     }
 
     const namespace = bindings && typescript.isNamespaceImport(bindings)
+    addProjectDeclarations(symbol, references)
     const exports = checker.getExportsOfModule(symbol)
     const selected = exports.filter(
       (entry) => namespace || names.has(entry.name),

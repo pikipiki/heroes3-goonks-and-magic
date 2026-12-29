@@ -1471,3 +1471,8 @@ Les contrats partagés couvrent les signaux, les temporisations
 simulées et le nom de sauvegarde réellement utilisé par la reprise.
 Les sources exécutables de reprise et les modules servis gardent
 les mêmes octets après effacement des types et émission.
+
+Les déclarations des fixtures de commande utilisateur décrivent
+leurs opérations existantes. La préparation communique les fichiers
+de types locaux en plus des signatures et rafraîchit les diagnostics
+avant les corrections suivantes.

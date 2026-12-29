@@ -1109,3 +1109,11 @@ seul champ lu, et conserve les horodatages du lecteur de sauvegardes.
 Les 30 cas de reprise, l’AST des trois sources et les modules
 navigateur émis sont identiques. La deuxième vague DeepSeek
 réconciliée envoie toutes les offres encore refusées à la correction.
+
+Les contrats des commandes utilisateur fournissent les signatures
+des helpers existants sans modifier leur exécution. Le préparateur
+envoie les déclarations de projet liées aux imports. Le répartiteur
+privé `b6e7b20` rafraîchit ces contrats avant chaque correction à
+venir et garde les deux corrections par fichier. Les 38 tests
+privés passent. Le pilote attend la revue des helpers et le
+registre réconcilié.
