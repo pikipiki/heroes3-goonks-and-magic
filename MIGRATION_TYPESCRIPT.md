@@ -836,3 +836,8 @@ restent à confirmer après publication.
 Le candidat du worker est aligné sur `64b93ed`, publication du mobile
 qualifiée sur `a01b00ed`. Le précontrôle propre du worker attend la
 confirmation de Pages et Safari pour le lot A.
+
+Le premier précontrôle propre du worker a retrouvé une suite Node qui
+lisait directement `web/coi-serviceworker.js`. La suite utilise désormais
+le bundle TypeScript et son injection de manifeste. Les assertions de
+notification et de navigation restent identiques.
