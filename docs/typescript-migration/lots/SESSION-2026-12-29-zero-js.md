@@ -1381,3 +1381,11 @@ de contrôle passent de 73 à 51 diagnostics avec 16 annotations.
 Les 27 cas ciblés, le strict et le pré-commit passent. Le lot reste
 à 81 ports. Les deux premiers groupes de la troisième vague ne
 livrent aucun port admissible. Le groupe `52581102661` est lancé.
+
+Sur `00f9c2c41`, les contrats des notifications et de l’horloge
+ramènent les diagnostics des 17 suites de notifications de 434 à 384.
+Les 21 suites utilisatrices passent, soit 102 cas, dont les 75
+cas communs de référence. Le strict et le pré-commit passent.
+Les trois premiers groupes de la troisième vague ne livrent
+aucun port admissible. Le quatrième groupe `52581938282` est lancé.
+Poursuivre les rejeux par groupe avec les signatures actualisées.
