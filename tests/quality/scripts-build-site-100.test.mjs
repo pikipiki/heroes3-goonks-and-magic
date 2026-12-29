@@ -62,11 +62,6 @@ function createSiteFixture(tmp, withGameData = false, badLoader = false) {
     'web/storage.html',
     '<html><head></head><body><script type="module" src="./web/app.mjs"></script></body></html>',
   )
-  writeTreeFile(
-    tmp,
-    'web/coi-serviceworker.js',
-    'const rel = /* OFFLINE_RELEASE */ null;\n',
-  )
   writeTreeFile(tmp, 'mod/goonk/mod.json', { name: 'Goonk' })
   writeTreeFile(tmp, 'mod/goonk/dup.json', { name: 'Goonk' })
   writeTreeFile(tmp, 'maps/arena.vmap', 'map-bytes')
@@ -160,6 +155,9 @@ it('covers build-site guards, bundled base game, packs, and audit output paths',
   expect(nodeFs.existsSync(path.join(tmp, 'dist/coi-serviceworker.js'))).toBe(
     true,
   )
+  expect(
+    nodeFs.existsSync(path.join(tmp, 'dist/web/coi-serviceworker.js')),
+  ).toBe(false)
 
   createSiteFixture(tmp, true, false)
   nodeFs.rmSync(path.join(tmp, 'web/hosting-bootstrap.mjs'))

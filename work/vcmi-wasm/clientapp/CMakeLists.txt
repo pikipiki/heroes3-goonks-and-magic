@@ -32,6 +32,9 @@ else()
 	add_executable(vcmiclient ${clientapp_SRCS} ${clientapp_HEADERS})
 	if(EMSCRIPTEN)
 		target_link_options(vcmiclient PRIVATE "LINKER:--undefined=vcmiMobileHillFort")
+		set_property(TARGET vcmiclient APPEND PROPERTY LINK_DEPENDS
+			"${CMAKE_CURRENT_LIST_DIR}/../lib/html5/libopfs.js"
+		)
 	endif()
 	vcmi_create_exe_shim(vcmiclient)
 endif()

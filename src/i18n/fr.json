@@ -1128,5 +1128,8 @@
   "weeklyRecruits.noTown": "Aucune ville sous ton contrôle.",
   "weeklyRecruits.portal": "Portail d’invocation",
   "weeklyRecruits.stock": "En stock",
-  "weeklyRecruits.town": "Ville"
+  "weeklyRecruits.town": "Ville",
+  "workerNotification.encounter": "Une attaque attend ton retour.",
+  "workerNotification.title": "Heroes Goonk",
+  "workerNotification.turn": "C’est à toi de jouer."
 }

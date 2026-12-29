@@ -103,10 +103,10 @@ Le parcours `work/browser-tests/town-army-transfer-packaged-e2e.mjs` appartient 
 
 | Chemin | Catégorie | Traitement |
 | --- | --- | --- |
-| `work/vcmi-wasm/lib/html5/dialogs.js` | `active_source` (pont moteur) | Caractérisé V8 CDP en P01 ; conservé en JS/contrat P03–P07 |
-| `work/vcmi-wasm/lib/html5/opfs-worker.js` | `active_source` (worker OPFS) | Caractérisé V8 CDP et Vitest en P01 ; URL worker à préserver |
-| `work/vcmi-wasm/lib/html5/libopfs.js` | `active_source` (adaptateur Emscripten modifié) | Caractérisé V8 CDP en P01 ; frontière Emscripten locale depuis `8e6c2a97` |
-| `web/coi-serviceworker.js` | `active_source` (worker Pages maintenu par le projet) | P07. Cache hors ligne, installation et mises à jour, isolation COOP/COEP et notifications de jeu. Modifié dans `488c9e18` le 28 décembre. Le lot TypeScript doit conserver une seule sortie à la même URL, le manifeste injecté et les textes. Les parcours `offline-release-e2e` et `offline-install-retry-e2e` contrôlent déjà le cycle hors ligne. |
+| `work/vcmi-wasm/lib/html5/dialogs.js` | `generated_reproducible` | Sortie classique de `dialogs.mts`. Progression, annulation et réinitialisation vérifiées sur Chromium et WebKit. |
+| `work/vcmi-wasm/lib/html5/opfs-worker.js` | `generated_reproducible` | Sortie d’`opfs-bridge.mts` et de `storage-worker/`. Le moteur et Pages copient le même fichier. |
+| `work/vcmi-wasm/lib/html5/libopfs.js` | `generated_reproducible` | Bibliothèque classique issue de `libopfs.mts`, vérifiée au lien Emscripten via `--js-library`. |
+| `/coi-serviceworker.js` (URL Pages) | Bundle d’une source maintenue par le projet | `src/worker/` produit une seule sortie. Cache hors ligne, installation, mises à jour, isolation COOP/COEP et notifications de jeu. Le manifeste injecté et les textes sont vérifiés par les preuves du lot B. |
 | `web/hosting-index.html`, `web/storage.html`, `work/vcmi-wasm/lib/html5/index.html` | Points d’entrée HTML actifs | Chemins ESM, CSP et COOP/COEP préservés par `scripts/build-site.mjs` |
 
 ### Code tiers et exclusions motivées

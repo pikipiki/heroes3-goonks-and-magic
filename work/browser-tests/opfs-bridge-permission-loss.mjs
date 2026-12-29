@@ -18,6 +18,14 @@ export async function verifyStoragePermissionLoss(page) {
   await seedFiles(page)
   await worker.evaluate(() => {
     const prototype = FileSystemFileHandle.prototype
+    const directoryPrototype = FileSystemDirectoryHandle.prototype
+    self.fixtureDirectoryEntries = directoryPrototype.entries
+    directoryPrototype.entries = async function* observedEntries() {
+      yield* self.fixtureDirectoryEntries.call(this)
+      if (this.name === 'permission-loss') {
+        yield ['unsupported', { kind: 'unsupported' }]
+      }
+    }
     self.fixtureOpenAccess = prototype.createSyncAccessHandle
     prototype.createSyncAccessHandle = function openAccess(...args) {
       if (this.name === 'denied.sav') {
@@ -46,17 +54,21 @@ export async function verifyStoragePermissionLoss(page) {
       const interrupted = await readFailure('/interrupted.sav')
       const healthy = await bridge.opfsRead(root, '/healthy.sav', 0, 1)
       const entries = await bridge.opfsList(root)
+      const unexpectedHandle = Object.hasOwn(entries, root + '/unsupported')
       return {
         denied,
         interrupted,
         healthy: [...healthy.contents],
         healthyLength: entries[root + '/healthy.sav'].length,
+        unexpectedHandle,
       }
     })
   } finally {
     await worker.evaluate(() => {
       FileSystemFileHandle.prototype.createSyncAccessHandle =
         self.fixtureOpenAccess
+      FileSystemDirectoryHandle.prototype.entries = self.fixtureDirectoryEntries
+      delete self.fixtureDirectoryEntries
       delete self.fixtureOpenAccess
     })
   }
@@ -73,4 +85,5 @@ export async function verifyStoragePermissionLoss(page) {
   })
   assert.deepEqual(observed.healthy, [99])
   assert.equal(observed.healthyLength, 1)
+  assert.equal(observed.unexpectedHandle, false)
 }

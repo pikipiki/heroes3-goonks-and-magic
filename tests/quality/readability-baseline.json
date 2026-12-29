@@ -1950,7 +1950,7 @@
   "work/browser-tests/screen-capture-process.mjs goonk/namedConditions": 1,
   "work/browser-tests/screen-dependency-recorder.mjs goonk/plainReturnedObjects": 1,
   "work/browser-tests/select-upward-e2e.mjs goonk/namedConditions": 1,
-  "work/browser-tests/server.mjs goonk/namedConditions": 3,
+  "work/browser-tests/server.mjs goonk/namedConditions": 2,
   "work/browser-tests/session-recovery-e2e.mjs goonk/plainReturnedObjects": 1,
   "work/browser-tests/setup-accordions-e2e.mjs goonk/plainReturnedObjects": 3,
   "work/browser-tests/shell-accessibility-e2e.mjs goonk/namedConditions": 1,

@@ -1,19 +1,19 @@
 {
   "schema": 1,
-  "sourceCommit": "a60079ca1927c03b83492a0e9c83339bcc758b8f",
+  "sourceCommit": "59b001ab30a5820384d1f476e85ad92b27c6a17f",
   "parser": {
     "name": "@babel/parser",
     "version": "7.29.14"
   },
   "scope": "Tracked first-party JS/JSX/TS/MTS/CTS sources in web, src, scripts, tests, test, work/browser-tests and docs; root-level scripts. Native engine, Qt XML, outputs and ignored/untracked files excluded.",
   "metrics": {
-    "files": 4377,
-    "comments": 919,
-    "commentLines": 1123,
-    "fullCommentOnlyLines": 1105,
-    "mixedLines": 18,
+    "files": 4384,
+    "comments": 908,
+    "commentLines": 1112,
+    "fullCommentOnlyLines": 1095,
+    "mixedLines": 17,
     "protectedCandidateLines": 0,
-    "narrativeCandidateLines": 1105
+    "narrativeCandidateLines": 1095
   },
   "areas": {
     "docs": {
@@ -35,22 +35,16 @@
       "narrativeCandidateLines": 612
     },
     "src": {
-      "files": 1854,
+      "files": 1861,
       "comments": 0,
       "fullCommentOnlyLines": 0,
       "narrativeCandidateLines": 0
     },
     "tests": {
-      "files": 1101,
+      "files": 1102,
       "comments": 49,
       "fullCommentOnlyLines": 46,
       "narrativeCandidateLines": 46
-    },
-    "web": {
-      "files": 1,
-      "comments": 11,
-      "fullCommentOnlyLines": 10,
-      "narrativeCandidateLines": 10
     },
     "work/browser-tests": {
       "files": 859,
@@ -1148,19 +1142,6 @@
     },
     "tests/wasm-constant.test.mjs": {
       "49986e33fa68851ba608382f3fc5bbdbd44c17cab099c0ee7f2d8de11aae0cb3": 1
-    },
-    "web/coi-serviceworker.js": {
-      "7e4b68421ee3af07c3e53d1bf859abeed2b65d9e67477405b4ffeb47f7839691": 1,
-      "cc006db555337cf2290aead51d8bbf7883a187e3c3756626c908e82601914dcd": 1,
-      "df2fddfbcd4f8b7eb5fd2b24f6573d09275b4c6ab0e193739c7552a52e92a445": 1,
-      "79558fa20833bf4bacecd69d23cdb48a69a2275a16541ac302106adc86c90b16": 1,
-      "18472161d2954d697b4250dd542cc5364e90baf5b04bb087d67a96b771fcbe93": 1,
-      "99a89dda7587cc0b89c06e440664dc79df4dcaa3cf27928f4ce716234c8e367f": 1,
-      "4aa5d3736ecbc488051d80b3b2076e91fa27505da957c60437a2fba3441da2b8": 1,
-      "1518aa7c7576fd4268ea7453a3fa42398334c7dcb1a7239d5644f2637b4e000b": 1,
-      "8bd0ca776dc4e8b106c13ef66915ceb60bdf7f07fdb895b8635ae770fbb8663e": 1,
-      "f5ddc5fbfd40153e060b959135318cfc90d07ee13846f05f4e037a269c05f14f": 1,
-      "2cdf46424ab780482c12109b839306b27b2963fee5982513c56ebc08c1cf3ca0": 1
     },
     "work/browser-tests/adibou-dwelling-native-e2e.mjs": {
       "fd9023c991662a9a369f97ec4de53d3d9d60a1b82e6faea5528766c60608ac41": 1

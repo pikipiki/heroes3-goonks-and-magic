@@ -23,6 +23,8 @@
     "scripts/wasm-native/pack-engine.mts",
     "scripts/pack-game-data.mts",
     "scripts/package-site.mts",
-    "scripts/install-ui-hook.mts"
+    "scripts/install-ui-hook.mts",
+    "scripts/build-native-bridges.mts",
+    "scripts/build-pages-offline-worker.mts"
   ]
 }

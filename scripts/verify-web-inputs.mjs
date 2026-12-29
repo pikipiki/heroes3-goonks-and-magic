@@ -2,7 +2,7 @@ import filesystem from 'node:fs'
 import { createHash } from 'node:crypto'
 import { listModAssets } from './mod-assets.mjs'
 
-const archive = 'outputs/vcmi-wasm-goonk-0.4.336-map-draw-restart-engine.tar.gz'
+const archive = 'outputs/vcmi-wasm-goonk-0.4.337-storage-bridges.tar.gz'
 const preparer = filesystem.readFileSync('scripts/prepare-web.mjs', 'utf8')
 if (!preparer.includes("const archive='" + archive + "',marker=")) {
   throw new Error(
@@ -11,7 +11,7 @@ if (!preparer.includes("const archive='" + archive + "',marker=")) {
 }
 
 const approvedSha =
-  'd13003186383b540f554a44590411b9b3e8b1712f8d17b9b64f4e161bbe26559'
+  'c5f379a60b8d5753f349373ed93f6267ffd4552c13b53f2601bdf29a380e6918'
 if (!filesystem.lstatSync(archive).isFile())
   throw new Error('Invalid engine archive: ' + archive)
 const fingerprint = createHash('sha256')

@@ -8,9 +8,13 @@ import {
   stampOfflineWorker,
 } from '../../scripts/offline-worker-source.mjs'
 
-const worker = bundleOfflineWorker(
-  readFileSync('web/coi-serviceworker.js', 'utf8'),
-)
+import { bundlePagesWorker } from '../../scripts/build-pages-offline-worker.mts'
+
+const worker = bundlePagesWorker()
+const baseline = process.env.GOONK_OFFLINE_PREVIOUS_WORKER
+const initialWorker = baseline
+  ? bundleOfflineWorker(readFileSync(baseline, 'utf8'))
+  : worker
 const digest = (value) => createHash('sha256').update(value).digest('base64')
 
 export function workerFor(version, files, htmlVersions = {}) {
@@ -23,7 +27,9 @@ export function workerFor(version, files, htmlVersions = {}) {
     files: Object.fromEntries(entries),
     htmlVersions,
   }
-  return stampOfflineWorker(worker, release)
+  const source = version === 'first' ? initialWorker : worker
+
+  return stampOfflineWorker(source, release)
 }
 
 export function sendFile(response, name, { status = 200, body } = {}) {

@@ -388,7 +388,6 @@ avant envoi. Le criblage strict et les deux filtres de style et d’ESLint
 reprendre le traitement mécanique et la validation depuis les artefacts
 authentifiés dans `/private/tmp/goonk-261229-deepseek-flash-pilot-v2`.
 
-
 Le contrôle ESLint du second pilote a été repris sur des fichiers `.mts`
 matérialisés. Trois candidats passent tous les contrôles avec les cinq
 mêmes titres et résultats de tests. Les candidats refusés et les sources
@@ -396,7 +395,6 @@ originales de ces trois tests sont conservés dans le dossier local indiqué
 par `/private/tmp/goonk-261229-p09-review-held-path`. Les sept demandes
 incomplètes restent enregistrées et aucune réservation n’a été relancée.
 Continuer P08/P09 sur sa branche de préparation.
-
 
 L’outillage P09 en cours de préparation utilise `plan-mechanical-typescript`
 pour cribler les sources actives, `check-erased-module` pour comparer leur
@@ -549,3 +547,127 @@ de suites migrées reste de 103.
 aux quatre mesures. Le constructeur de page `scripts/page.mjs` passe
 TypeScript et la preuve d’AST, mais `renderPage` atteint 228 lignes
 utiles après formatage. Son port est différé par le maximum de 80 lignes.
+
+### Reprise du lot A après la qualification de progression
+
+La [qualification de `bab2de51`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52446827579)
+a été annulée après l’échec du parcours progression en français à 320 px.
+La commande de confirmation `99` recevait `[1, 0]` au lieu de `[1, 42]`.
+`42` est l’identifiant de la requête du moteur. Le montage TypeScript
+transmet maintenant la commande de dialogue sans tronquer ses arguments.
+L’assertion du parcours est intacte. Rejouer les preuves de progression et
+les témoins natifs liés aux sorties mobiles, consigner leur empreinte et
+repartir sur un précontrôle et une qualification du nouveau SHA exact.
+`main` sert toujours `08b83da7`. Les branches de préparation des lots B et C
+restent `migration/zero-js-worker-261229` et `migration/zero-js-native-261229`.
+
+Six captures de progression (Chromium et WebKit) comparées au SHA publié
+`08b83da7` ont zéro pixel différent. Les 25 témoins natifs passent sur le
+correctif `02dc4970`, avec le même moteur et les mêmes résultats historiques.
+Les nouvelles empreintes figurent dans
+`tests/fixtures/era-gameplay/mobile-progression-revalidation.json`. La preuve
+précédente et ses empreintes sont conservées. Reprendre le précontrôle,
+qualifier le SHA qui enregistre cette preuve, puis vérifier Pages et Safari.
+
+Le [précontrôle du correctif](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52450720278)
+exécute les 1 036 tests Node sans échec, puis relève un import de type
+intercalé dans `dialog-session.mts`. Tous ses imports de types sont réunis
+et la référence baisse de six occurrences. Le code émis et les preuves de
+progression restent identiques à `02dc4970`.
+
+Le lot A a passé la [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52452543922)
+sur `a01b00ed`. Le commit de publication rattache à Pages la couverture
+vérifiée des 1115 modules de ce même arbre applicatif. Pages et Safari
+restent à confirmer après publication.
+
+### Préparation vérifiée du worker Pages
+
+Le [précontrôle mobile](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52445827226)
+a réussi. La [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52446827579)
+porte sur le même commit `bab2de51`. Le lot B prépare seul le worker depuis
+ce SHA. `src/worker` sépare le cache, l’isolation et les notifications.
+Le bundle injecte le manifeste et les textes des catalogues i18n sans changer
+l’URL publique. Le serveur de prévisualisation sert le même bundle.
+
+Les trois suites ciblées passent (neuf tests). TypeScript strict, le lint et
+le registre actif passent en local. Chromium et WebKit passent la mise à jour
+avec le worker publiquement servi à `08b83da7`, le démarrage hors ligne et le
+retour du réseau. L’installation, les relances et le rejet d’un paquet dont
+l’intégrité est invalide passent. Les preuves exactes sont dans
+`/private/tmp/goonk-261229-worker-exact-e2e.log`. Relire puis pousser la branche
+de préparation. Lancer le précontrôle propre du worker après Pages et Safari
+sur le SHA mobile. Les trois ponts natifs restent dans le lot C.
+
+La branche du worker intègre le correctif mobile et ses preuves à
+`58363c68`. Ses propres sources et son pipeline de mise à jour restent ceux
+rejoués dans `67ec16f9`. Attendre Pages et Safari pour le lot A avant de
+soumettre cette branche au précontrôle propre du worker Pages.
+
+Le candidat du worker est aligné sur `64b93ed`, publication du mobile
+qualifiée sur `a01b00ed`. Le précontrôle propre du worker attend la
+confirmation de Pages et Safari pour le lot A.
+
+Le premier précontrôle propre du worker a retrouvé une suite Node qui
+lisait directement `web/coi-serviceworker.js`. La suite utilise désormais
+le bundle TypeScript et son injection de manifeste. Les assertions de
+notification et de navigation restent identiques.
+
+Le lot B a passé la [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52461818432)
+sur `f6759f8e`. Le commit de publication rattache à Pages la couverture
+vérifiée des 1115 modules de ce même arbre applicatif. Pages et Safari
+restent à confirmer après publication.
+
+P04 est terminée sur `64b93edd`. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52455741985) et [Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52458915804) sont verts sur ce SHA. Le lot B publie ensuite le worker seul. Les trois ponts natifs restent suivis dans le lot C de P07.
+
+### Préparation vérifiée des ponts natifs P07
+
+Le lot C, sur `migration/zero-js-native-261229`, suit le worker `67ec16f9`.
+La compilation WebAssembly native Emscripten 4.0.23 a réussi sans Docker.
+Le paquet vérifie les 11 339 fichiers natifs et les deux copies exactes
+pour Pages. Les cinq modules des parcours OPFS, Emscripten et dialogues
+atteignent 100 % aux quatre mesures. L’archive épinglée est
+`outputs/vcmi-wasm-goonk-0.4.337-storage-bridges.tar.gz`. Le nouveau moteur
+rejoue source127 (500 pièces, trois visites avant remise à disposition) et
+ouvre la sauvegarde en version 937 avant d’enregistrer en 964. Les sept
+vérifications des liaisons historiques passent. Les empreintes et rapports
+historiques sont conservés. Les nouvelles empreintes figurent dans
+`tests/fixtures/era-gameplay/native-storage-typescript-revalidation.json`.
+
+| P07 | Source | Vérification locale |
+| --- | --- | --- |
+| Stockage navigateur | `src/browser/game-storage.mts`, `src/browser/storage-page.mts`, `opfs-bridge.mts` et `storage-worker/` | Transferts, écritures groupées, métadonnées anciennes, annulation et erreurs OPFS sur les deux moteurs de navigateur. |
+| Stockage moteur | `libopfs.mts`, modules de la bibliothèque et worker partagé | Compilation WebAssembly, restauration Emscripten, lecture du format 937 et réenregistrement en 964. |
+| Workers | `src/worker/` pour Pages et `storage-worker/` pour OPFS | Même URL et preuve du lot B pour Pages. Même sortie OPFS copiée depuis la construction native et la construction du site. |
+| Multijoueur navigateur | Modules `hosted-*`, `online-*` et amorçage dans `src/browser/` | La qualification du jeu conserve les parcours natifs multijoueur et les contrôles du paquet. Le relais Node suit B00 à B06 dans son propre dépôt. |
+
+Le registre du jeu ne compte plus de source manuelle `web/` ou de pont
+natif JavaScript actif. Les 45 sources JavaScript encore classées actives
+sont des scripts et des outils. Vérifier Pages et Safari pour les lots
+A puis B, et lancer le précontrôle propre du lot C sur son SHA exact.
+B04 du relais est vert sur `9db66b1`. Les premières conversions B05 et
+les contrôles stricts et de cycles sont verts sur `3536597`. Le superviseur
+natif B05 reste en contrôle local. La branche P09 `51995aef` contient quatre
+migrations et les neuf mêmes tests. Aucune clôture de phase ni publication
+du relais ne découle de ces vérifications locales.
+
+La branche des ponts intègre maintenant le lot worker aligné sur `1e180d14`
+et les preuves mobiles corrigées. Les sorties archivées du moteur ne font
+l’objet d’aucune nouvelle compilation pour cet alignement, puisque toutes
+leurs sources et empreintes sont identiques. Avant le précontrôle propre du
+lot C, attendre Pages et Safari pour les lots A puis B.
+
+La préparation des ponts natifs reprend le candidat worker `f6759f8`.
+La compilation et les preuves natives précédentes restent attachées aux
+mêmes sources, sorties et archive Emscripten. La qualification du lot C
+suivra la publication vérifiée du worker.
+
+La préparation finale du lot C intègre `538d11f3`, publication séparée
+du worker sur `main`. L’archive Emscripten et les preuves natives restent
+identiques au candidat déjà vérifié sur Mac. Le contrôle final de Pages
+et Safari pour le lot B doit précéder la qualification du lot C.
+
+La préparation P08/P09 reprend le candidat natif `3bbe08c3`, son
+correctif de génération `74006330` et le worker `538d11f3`. L’archive Emscripten et le code du jeu émis sont
+identiques au candidat du lot C. La publication P08/P09 attend la
+clôture P07. Poursuivre la passe mécanique avant la qualification du
+premier lot P08/P09.

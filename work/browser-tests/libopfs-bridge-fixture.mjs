@@ -6,7 +6,9 @@ export const harnessScript = `
 window.WASMFS = false
 window.registeredAtExit = []
 window.addAtExit = (entry) => window.registeredAtExit.push(entry)
-window.addToLibrary = (entries) => {
+window.LibraryManager = { library: {} }
+window.mergeInto = (library, entries) => {
+  Object.assign(library, entries)
   window.OPFS = entries.$OPFS
   if (entries.$OPFS__postset) entries.$OPFS__postset()
 }
@@ -160,6 +162,9 @@ export async function exerciseFileImport(page) {
         value: root + '/import-check.sav',
       })
       await input.onchange({ target: { files: [sample] } })
+      const transfer = new DataTransfer()
+      transfer.items.add(sample)
+      await input.onchange({ target: { files: transfer.files } })
       const file = await window.OPFS.opfsRead(root, '/import-check.sav', 0, 2)
       window.OPFS.initOPFS('directory', root)
       await input.onchange({ target: { files: [] } })
@@ -231,7 +236,9 @@ export async function verifyWasmfsBackend(page, origin, source, output) {
   await page.goto(origin)
   await page.evaluate(() => {
     window.WASMFS = true
-    window.addToLibrary = (definitions) => {
+    window.LibraryManager = { library: {} }
+    window.mergeInto = (library, definitions) => {
+      Object.assign(library, definitions)
       window.fixtureDefinitions = definitions
     }
     window.fixtureBackendCalls = 0

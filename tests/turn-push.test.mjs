@@ -1,14 +1,15 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {test} from 'node:test';
 import {runInNewContext} from 'node:vm';
+import {bundlePagesWorker} from '../scripts/build-pages-offline-worker.mts';
+import {stampOfflineWorker} from '../src/scripts/offline-worker-source.mts';
 
 test('A turn push shows a notification without an open game and opens the correct hosting path', async () => {
   const scope = 'https://pikipiki.github.io/heroes3-goonks-and-magic/';
   const listeners = new Map();
   const notifications = [];
   const opened = [];
-  const worker = readFileSync(new URL('../web/coi-serviceworker.js', import.meta.url), 'utf8');
+  const worker = stampOfflineWorker(bundlePagesWorker(), {id: 'turn-push-fixture', files: {}, htmlVersions: {}});
   runInNewContext(worker, {
     URL,
     self: {

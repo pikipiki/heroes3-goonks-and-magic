@@ -1,15 +1,7 @@
-const getFileNameOnly = (value) => {
-    if (!value) {
-        return '';
-    }
-    const normalized = String(value);
-    const separatorIndex = normalized.lastIndexOf('/');
-    return separatorIndex >= 0 ? normalized.slice(separatorIndex + 1) : normalized;
-};
-
-function createFsSyncProgress() {
-    const style = document.createElement('style');
-    style.textContent = `
+const SHOW_DELAY_MS = 1000;
+const PERCENT_MAX = 100;
+const EMPTY_FILE_LABEL = ' ';
+const SYNC_STYLES = `
         .fs-sync-overlay {
             position: fixed;
             inset: 0;
@@ -95,85 +87,83 @@ function createFsSyncProgress() {
             white-space: nowrap;
         }
     `;
-
+function getFileNameOnly(value) {
+    if (!value) {
+        return '';
+    }
+    const normalized = String(value);
+    const separatorIndex = normalized.lastIndexOf('/');
+    return separatorIndex >= 0 ? normalized.slice(separatorIndex + 1) : normalized;
+}
+function createFsSyncProgress() {
+    const style = document.createElement('style');
+    style.textContent = SYNC_STYLES;
     const overlay = document.createElement('div');
     overlay.className = 'fs-sync-overlay';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
-
     const dialog = document.createElement('div');
     dialog.className = 'fs-sync-dialog';
-
     const heading = document.createElement('h2');
     heading.className = 'fs-sync-heading';
     heading.textContent = 'Synchronizing files';
-
     const headerRow = document.createElement('div');
     headerRow.className = 'fs-sync-header-row';
-
     const message = document.createElement('p');
     message.className = 'fs-sync-message';
     message.textContent = 'Please wait while filesystem changes are being saved.';
-
     const percent = document.createElement('span');
     percent.className = 'fs-sync-percent';
     percent.textContent = '0%';
-
     const track = document.createElement('div');
     track.className = 'fs-sync-track';
-
     const bar = document.createElement('div');
     bar.className = 'fs-sync-bar';
-
     const fileName = document.createElement('div');
     fileName.className = 'fs-sync-file';
     fileName.textContent = ' ';
-
     headerRow.append(heading, percent);
     track.append(bar);
     dialog.append(headerRow, message, track, fileName);
     overlay.append(dialog);
     document.head.append(style);
     document.body.append(overlay);
-
-    const setProgress = (value) => {
-        const clamped = Math.max(0, Math.min(100, Number(value) || 0));
-        percent.textContent = `${clamped}%`;
-        bar.style.width = `${clamped}%`;
-    };
-    
-    let showTimer = null;
-    return {
-        begin() {
-            setProgress(0);
-            message.textContent = 'Collecting changes';
-            fileName.textContent = ' ';
-            overlay.style.display = 'none';
-            if (showTimer !== null) {
-                window.clearTimeout(showTimer);
-            }
-            showTimer = window.setTimeout(() => {
-                showTimer = null;
-                overlay.style.display = 'flex';
-            }, 1000);
-        },
-        update(progress, type, file) {
-            setProgress(progress);
-            message.textContent = type !== 'local'
-                ? 'Flushing data to disk'
-                : 'Mounting file system';
-            fileName.textContent = file ? getFileNameOnly(file) : ' ';
-        },
-        finish() {
-            if (showTimer !== null) {
-                window.clearTimeout(showTimer);
-                showTimer = null;
-            }
-            setProgress(100);
-            fileName.textContent = ' ';
-            overlay.style.display = 'none';
-        }
-    };
+    let showSignal;
+    function setProgress(value) {
+        const clamped = Math.max(0, Math.min(PERCENT_MAX, Number(value) || 0));
+        const label = `${clamped}%`;
+        percent.textContent = label;
+        bar.style.width = label;
+    }
+    function show() {
+        showSignal = undefined;
+        overlay.style.display = 'flex';
+    }
+    function stopWaiting() {
+        showSignal?.removeEventListener('abort', show);
+        showSignal = undefined;
+    }
+    function begin() {
+        setProgress(0);
+        message.textContent = 'Collecting changes';
+        fileName.textContent = EMPTY_FILE_LABEL;
+        overlay.style.display = 'none';
+        stopWaiting();
+        showSignal = AbortSignal.timeout(SHOW_DELAY_MS);
+        showSignal.addEventListener('abort', show, { once: true });
+    }
+    function update(progress, type, file) {
+        setProgress(progress);
+        message.textContent =
+            type !== 'local' ? 'Flushing data to disk' : 'Mounting file system';
+        fileName.textContent = file ? getFileNameOnly(file) : EMPTY_FILE_LABEL;
+    }
+    function finish() {
+        stopWaiting();
+        setProgress(PERCENT_MAX);
+        fileName.textContent = EMPTY_FILE_LABEL;
+        overlay.style.display = 'none';
+    }
+    return { begin, update, finish };
 }
-
 globalThis.fsSyncProgress = createFsSyncProgress();

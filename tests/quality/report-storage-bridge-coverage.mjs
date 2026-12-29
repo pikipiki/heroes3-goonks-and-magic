@@ -22,6 +22,11 @@ function workerSource(ast, file) {
       node.type === 'VariableDeclarator' &&
       node.id.name === 'opfsSyncWorkerSource'
     ) {
+      if (node.init.type === 'Literal') {
+        assert.equal(typeof node.init.value, 'string', file)
+        return node.init.value
+      }
+
       const { expressions, quasis, type } = node.init
       assert.equal(type, 'TemplateLiteral', file)
       assert.equal(expressions.length, 0, file)

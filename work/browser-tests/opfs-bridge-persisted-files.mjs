@@ -2,6 +2,10 @@ import assert from 'node:assert/strict'
 
 const expectedState = {
   skippedUntracked: true,
+  rejectedInvalidRootMetadata: true,
+  rejectedInvalidFileMetadata: true,
+  invalidFileError: 'OPFS file metadata is missing: /Saves/test.sav',
+  rejectedEmptyName: true,
   emptyAfterRemoval: true,
   recoveredFile: { length: 1, mode: 0o100755, isDir: false },
   recreatedParent: true,
@@ -31,21 +35,40 @@ export async function verifyStoragePersistedFiles(page) {
       () => false,
       (error) => error.name === 'NotFoundError',
     )
+    await bridge.opfsFlush(root)
     const metadata = await directory.getFileHandle(metaName, { create: true })
-    const persisted = await metadata.createWritable()
-    await persisted.write(
-      JSON.stringify({
-        nodes: {
-          [path.slice(1)]: { t: 5000, m: 0o040755, d: true },
-        },
-      }),
+    async function writeMetadata(value) {
+      const persisted = await metadata.createWritable()
+      await persisted.write(JSON.stringify(value))
+      await persisted.close()
+    }
+
+    await writeMetadata([])
+    const invalidRoot = await bridge.opfsList(root)
+    await writeMetadata({ nodes: { [path.slice(1)]: { t: 'invalid' } } })
+    const invalidFile = await bridge.opfsList(root)
+    const readError = await bridge.opfsRead(root, path, 0).then(
+      () => null,
+      (error) => error.message,
     )
-    await persisted.close()
+    const rejectedEmptyName = await bridge.opfsRead(root, '', 0).then(
+      () => false,
+      () => true,
+    )
+    await writeMetadata({
+      nodes: { [path.slice(1)]: { t: 5000, m: 0o040755, d: true } },
+    })
     const repaired = await bridge.opfsList(root)
     const saved = await bridge.opfsRead(root, path, 0)
     const entry = repaired[root + path]
+    const rejectedInvalidRootMetadata = !Object.hasOwn(invalidRoot, root + path)
+    const rejectedInvalidFileMetadata = !Object.hasOwn(invalidFile, root + path)
     return {
       skippedUntracked: !Object.hasOwn(empty, root + path),
+      rejectedInvalidRootMetadata,
+      rejectedInvalidFileMetadata,
+      invalidFileError: readError,
+      rejectedEmptyName,
       emptyAfterRemoval,
       recoveredFile: {
         length: entry.length,

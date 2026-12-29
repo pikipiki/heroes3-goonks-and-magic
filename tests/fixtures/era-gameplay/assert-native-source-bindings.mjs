@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { findBrowserModuleFile } from '../../../scripts/browser-module-resolution.mts'
 import { assertHistoricalPackageBinding } from '../package-manager-proof/verify.mjs'
 import { assertTypedTestBinding } from './assert-typed-test-binding.mts'
@@ -13,6 +14,22 @@ const archiveUpgrade = {
   current: 'outputs/vcmi-wasm-goonk-0.4.336-map-draw-restart-engine.tar.gz',
   archiveSha256:
     'd13003186383b540f554a44590411b9b3e8b1712f8d17b9b64f4e161bbe26559',
+}
+
+const storageArchive = {
+  path: 'outputs/vcmi-wasm-goonk-0.4.337-storage-bridges.tar.gz',
+  sha256: 'c5f379a60b8d5753f349373ed93f6267ffd4552c13b53f2601bdf29a380e6918',
+}
+const MAX_ARCHIVE_BYTES = 64 * 1024 * 1024
+
+function archiveBytes(file) {
+  if (existsSync(file)) {
+    return readFileSync(file)
+  }
+
+  return execFileSync('git', ['cat-file', 'blob', 'HEAD:' + file], {
+    maxBuffer: MAX_ARCHIVE_BYTES,
+  })
 }
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
@@ -35,6 +52,11 @@ const mobilePort = JSON.parse(
     'utf8',
   ),
 )
+const progressionPort = JSON.parse(
+  readFileSync(
+    new URL('./mobile-progression-revalidation.json', import.meta.url),
+  ),
+)
 const townBanners = JSON.parse(
   readFileSync(
     'scripts/era-bridge/gameplay/map-town-banners-native-validation.json',
@@ -49,11 +71,33 @@ function assertMobilePortBinding(transition) {
   assert.match(mobilePort.rogueAmbush.reportSha256, SHA256)
   assert.match(mobilePort.engineSha256, SHA256)
   assert(Object.hasOwn(mobilePort.browserOutputs, 'generated/web/mobile.mjs'))
-  for (const [file, hash] of Object.entries(mobilePort.browserOutputs)) {
+  const outputName = 'generated/web/mobile-mount-parts.mjs'
+  assert.deepEqual(Object.keys(progressionPort.browserOutputs), [outputName])
+  assert.equal(progressionPort.engineSha256, mobilePort.engineSha256)
+  const mobileReport = readFileSync(
+    new URL('./mobile-typescript-revalidation.json', import.meta.url),
+  )
+  assert.equal(sha256(mobileReport), progressionPort.mobileProofSha256)
+  const outputs = {
+    ...mobilePort.browserOutputs,
+    ...progressionPort.browserOutputs,
+  }
+  for (const [file, hash] of Object.entries(outputs)) {
     assert.equal(sha256(readFileSync(file)), hash, file)
   }
 
+  assert.match(progressionPort.rogueAmbush, SHA256)
+  assert.match(progressionPort.historicalBannersControl, SHA256)
+  assert.equal(progressionPort.visualComparisons.length, 6)
+  for (const screen of progressionPort.visualComparisons) {
+    assert.equal(screen.changedPixels, 0, screen.name)
+  }
+
   const replays = mobilePort.townBanners
+  assert.deepEqual(
+    Object.keys(progressionPort.townBanners).sort(),
+    Object.keys(replays).sort(),
+  )
   assert.deepEqual(
     Object.keys(replays).sort(),
     Object.keys(townBanners.reports).sort(),
@@ -62,6 +106,7 @@ function assertMobilePortBinding(transition) {
     const historical = townBanners.reports[name].scenarios[0]
     const { witness } = run
     assert.match(run.reportSha256, SHA256, name)
+    assert.match(progressionPort.townBanners[name], SHA256, name)
     assert.equal(witness.active, historical.active, name)
     assert.equal(witness.day1SaveReload, true, name)
     assert.equal(witness.frozenRuleSurvivesReversedDefaults, true, name)
@@ -192,16 +237,21 @@ export function assertNativeSourceBindings(bindings) {
     }
 
     const source = bytes.toString('utf8')
-    assert.equal(source.split(archiveUpgrade.current).length, 2, file)
+    assert.equal(source.split(storageArchive.path).length, 2, file)
     const historicalSource = source.replace(
-      archiveUpgrade.current,
+      storageArchive.path,
       archiveUpgrade.previous,
     )
     assert.equal(sha256(historicalSource), hash, file)
     assert.equal(
-      sha256(readFileSync(archiveUpgrade.current)),
+      sha256(archiveBytes(archiveUpgrade.current)),
       archiveUpgrade.archiveSha256,
       archiveUpgrade.current,
+    )
+    assert.equal(
+      sha256(archiveBytes(storageArchive.path)),
+      storageArchive.sha256,
+      storageArchive.path,
     )
   }
 }
