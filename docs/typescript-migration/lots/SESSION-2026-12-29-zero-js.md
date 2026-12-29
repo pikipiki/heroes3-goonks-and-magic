@@ -1179,3 +1179,10 @@ CLI Node 22 lit de vrais rapports, refuse un rapport absent ou un cas
 changé et soumet les rapports identiques au contrôle d’AST. Les 100 cas
 de référence des consommateurs Vitest des helpers passent. La revue
 reste en attente de la réconciliation de la correction déjà envoyée.
+
+L’inférence des tables Vitest `each` conserve leurs valeurs et leurs
+colonnes sans modifier le programme effacé. Les 16 tests couvrent les
+quatre mesures à 100 % et le projet qualité strict passe. La passe
+mécanique retire cinq diagnostics sur les sept de confirmation de
+combat et conserve deux diagnostics DOM réels. Préparer les envois
+uniquement après la revue de la vague en cours et son rapprochement.

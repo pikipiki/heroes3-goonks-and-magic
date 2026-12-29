@@ -15,6 +15,7 @@ import { inferAssignmentAnnotations } from './infer-mechanical-assignments.mts'
 import { inferCandidates } from './infer-mechanical-parameters.mts'
 import { inferDictionaryAnnotations } from './infer-mechanical-dictionaries.mts'
 import { inferStyleAnnotations } from './infer-mechanical-style.mts'
+import { inferVitestCaseTypes } from './infer-mechanical-test-cases.mts'
 import {
   lintMechanicalCandidate,
   mechanicalLint,
@@ -143,8 +144,18 @@ function inferredCandidates(
       candidate === source.text
         ? inferAssignmentAnnotations(source, initialChecker, diagnostics)
         : candidate
-    if (annotated !== source.text) {
-      localAnnotations.set(filename, annotated)
+    const parsed =
+      annotated === source.text
+        ? source
+        : typescript.createSourceFile(
+            filename,
+            annotated,
+            typescript.ScriptTarget.Latest,
+            true,
+          )
+    const localCandidate = inferVitestCaseTypes(parsed)
+    if (localCandidate !== source.text) {
+      localAnnotations.set(filename, localCandidate)
     }
   }
 

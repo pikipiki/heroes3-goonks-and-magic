@@ -1528,3 +1528,9 @@ par fichier. Elle exige les mêmes cas réussis avant la vérification de
 l’AST. La préparation des suites Vitest conserve son format JSON.
 Les neuf tests de parité passent et le contrôle de bout en bout sous
 Node 22 confirme le rejet des rapports absents ou différents.
+
+La passe mécanique précise les cas Vitest à valeurs littérales avec un
+paramètre de type effaçable. Les 16 tests du préparateur couvrent ses
+quatre mesures à 100 %. Le test de confirmation de combat passe de
+sept à deux diagnostics dans la passe mécanique. Il reste à faire
+revoir les deux points de contrat DOM avec le fichier d’origine.
