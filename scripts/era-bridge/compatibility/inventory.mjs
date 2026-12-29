@@ -7,6 +7,7 @@ import {readEraArchive, readCreatureTable} from '../resources.mjs';
 import {parseCreatureExperience} from '../creatures/crexpbon.mjs';
 import {parseReplacementScript, parseDwellingTable} from '../objects/objects.mjs';
 import {validateOriginalRetaliationShield} from '../artifacts/original-retaliation157.mjs';
+import {typedTestReferenceHash} from '../../../tests/fixtures/era-gameplay/assert-typed-test-binding.mts';
 
 const evidenceRoot = 'outputs/wog-priorities-0.4.147';
 const xpRoot = evidenceRoot + '/source-xp-complete166';
@@ -21,6 +22,10 @@ export function buildCompatibilityInventory({projectRoot, sourceRoot, bindings})
   const reference = relative => {
     if (path.isAbsolute(relative) || relative.split(/[\\/]/).includes('..')) throw Error('Unsafe reference '+relative);
     const file = relative.startsWith('web/')?findBrowserModuleFile(projectRoot,relative):path.join(projectRoot,relative);
+    if (!fs.existsSync(file)) {
+      const historical = typedTestReferenceHash(projectRoot,relative);
+      if (historical !== undefined) return {file:relative,sha256:historical};
+    }
     if (!fs.statSync(file).isFile()) throw Error('Missing reference '+relative);
     return {file:relative, sha256:sha256(fs.readFileSync(file))};
   };

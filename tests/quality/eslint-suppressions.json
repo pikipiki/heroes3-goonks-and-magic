@@ -2103,7 +2103,7 @@
       "count": 5
     }
   },
-  "tests/era-dwelling-quarter-damage.test.mjs": {
+  "tests/era-dwelling-quarter-damage.test.mts": {
     "id-length": {
       "count": 1
     }
@@ -2473,12 +2473,12 @@
       "count": 16
     }
   },
-  "tests/era-primordial-moves.test.mjs": {
+  "tests/era-primordial-moves.test.mts": {
     "id-length": {
       "count": 2
     }
   },
-  "tests/era-primordial-shield.test.mjs": {
+  "tests/era-primordial-shield.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -3096,7 +3096,7 @@
       "count": 2
     }
   },
-  "tests/spell-targeting.test.mjs": {
+  "tests/spell-targeting.test.mts": {
     "id-length": {
       "count": 1
     }

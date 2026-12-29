@@ -121,6 +121,29 @@ const FORMATTING_KEYS = new Set([
   'innerComments',
 ])
 
+function isAstNode(value: unknown): value is { readonly type: unknown } {
+  const hasProperties = typeof value === 'object' && value !== null
+
+  return hasProperties && 'type' in value
+}
+
+function normalizeGrouping(value: unknown): unknown {
+  if (!isAstNode(value) || value.type !== 'ParenthesizedExpression') {
+    return value
+  }
+
+  if (!('expression' in value) || !isAstNode(value.expression)) {
+    return value
+  }
+
+  const expression = value.expression
+  const keepEvaluation =
+    expression.type === 'BinaryExpression' ||
+    expression.type === 'AssignmentExpression'
+
+  return keepEvaluation ? expression : value
+}
+
 function executableTree(normalized: string): string {
   const parsed = parse(normalized, {
     sourceType: 'module',
@@ -134,7 +157,7 @@ function executableTree(normalized: string): string {
       return undefined
     }
 
-    return value
+    return normalizeGrouping(value)
   })
 }
 

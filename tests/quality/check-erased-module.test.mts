@@ -27,6 +27,9 @@ test('detects changed runtime values and optional chain boundaries', () => {
   const regrouped = 'export const value = (input?.value).trim()'
 
   expect(sameErasedModule(original, regrouped)).toBe(false)
+  expect(sameErasedModule('a * b / c', '(a * b) / c')).toBe(true)
+  expect(sameErasedModule('a * b / c', 'a * (b / c)')).toBe(false)
+  expect(sameErasedModule('() => value = 2', '() => (value = 2)')).toBe(true)
   expect(
     sameErasedModule('export const value = 1', 'export const value = 2'),
   ).toBe(false)

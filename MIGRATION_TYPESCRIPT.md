@@ -1065,3 +1065,11 @@ identique après effacement des types. La règle des accolades bloque
 règle sur les fonctions nommées bloque la suite des banques ERA.
 Les trois sources JavaScript originales et leurs tests reprennent leur
 place, avec les mêmes limites. Garder les candidats pour un prochain lot.
+
+Sept suites Node de combat et d’ERA conservent leurs quatorze cas après le
+port strict. Le contrôle d’AST reconnaît les parenthèses redondantes que
+Prettier ajoute aux affectations et expressions binaires. Une autre
+association des opérations ou une autre chaîne optionnelle reste refusée.
+Les empreintes historiques restent dans l’inventaire ERA. Les chemins
+vers les tests convertis sont vérifiés par le reçu de renommage, puis
+l’inventaire entier est régénéré sur les mêmes données TUM.

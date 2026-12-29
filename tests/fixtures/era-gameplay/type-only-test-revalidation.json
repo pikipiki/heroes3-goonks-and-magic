@@ -1,4 +1,8 @@
 {
+  "tests/era-advanced-artifacts.test.mjs": {
+    "sourceSha256": "e80c6a285ad6c5fea08b4a04ed85b096825c93158205f9e05e3e1e2bdefe36a7",
+    "targetSha256": "faa19ba76f89f6f5c834231079abe6a91c73f685b7138efd385927ee506532f3"
+  },
   "tests/era-creature-price-rules-native.test.mjs": {
     "sourceSha256": "ffa8b025c4ea0476ca5956921e17876d2aa7d7a0f6ee3018d26a5839ed70bd94",
     "targetSha256": "f0a46b3b76e8aa3f10b7eab671582ec7a1d33bdb393d18ba88f6593cf58a7455"
@@ -6,6 +10,10 @@
   "tests/era-income-rules-native.test.mjs": {
     "sourceSha256": "967bb5fafb900c234783d83f4189d2cd42f279e7065f81205c29e4aa43a94b3c",
     "targetSha256": "e7c65255a7fc6d4a1efdabcc2b5dde0e8f19b4cca69fa418ac7e5c95cf5b4bf6"
+  },
+  "tests/era-interference-artifacts.test.mjs": {
+    "sourceSha256": "9beb16042cdaa36bb6bf195441e07a4d49305c433f8ef677fca7f774d0edb80e",
+    "targetSha256": "c959da944e7c885d93e0f3be665319f72eb294a042c8001c89264608980efd79"
   },
   "tests/era-level-artifact-rules-native.test.mjs": {
     "sourceSha256": "c169d6fe4f725d5f624f951c5be6d40a81503d8a7e1ffec489399dada916d0f3",
@@ -42,6 +50,10 @@
   "tests/era-starting-level-rules-native.test.mjs": {
     "sourceSha256": "17b9d135bab494939db7b92d2c834e0d2e63f7a38d4c06202cc1c414725d0217",
     "targetSha256": "5eaafc0b2c7b906c1641708184f7596c15b88e8cf0255c1544c8e062a93a66db"
+  },
+  "tests/era-stateful-artifacts.test.mjs": {
+    "sourceSha256": "b89953ccc55f2646cef7a5a8bea34bd22d78e47e3c7057f0d8af23046276432d",
+    "targetSha256": "a1b294611733fd41ea8d6ef4ee4684998be0bf7821c985fa181b8d0f5832c68d"
   },
   "tests/era-tile-number-rules-native.test.mjs": {
     "sourceSha256": "cf6b666e8fbb041e0d8488a9bea36d6ade1b6c865637a7f8580d9f4aaefc8b64",

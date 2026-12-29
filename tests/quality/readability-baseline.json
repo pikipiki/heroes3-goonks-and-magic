@@ -1552,7 +1552,7 @@
   "tests/session-recovery.test.mjs goonk/plainReturnedObjects": 1,
   "tests/shared-asset-transports.test.mjs goonk/namedSteps": 1,
   "tests/source35-data.test.mjs goonk/namedConditions": 1,
-  "tests/spell-targeting.test.mjs goonk/plainReturnedObjects": 2,
+  "tests/spell-targeting.test.mts goonk/plainReturnedObjects": 2,
   "tests/touch-geometry.test.mjs goonk/plainReturnedObjects": 1,
   "tests/town-building-layout.test.mjs goonk/namedConditions": 2,
   "tests/town-building-layout.test.mjs goonk/namedSteps": 1,

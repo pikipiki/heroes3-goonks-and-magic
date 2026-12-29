@@ -1,12 +1,14 @@
-import test from 'node:test';
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
-import {execFileSync} from 'node:child_process';
+import test from 'node:test'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { execFileSync } from 'node:child_process'
 test('346 source shield uses weaker spell override and REAL4 input before truncation', () => {
- const dir=fs.mkdtempSync(path.join(os.tmpdir(),'primordial-shield-'));
- try {
-  fs.writeFileSync(dir+'/test.cpp',`#include "${path.resolve('work/vcmi-wasm/lib/era/EraPrimordialShieldRule.h')}"
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'primordial-shield-'))
+  try {
+    fs.writeFileSync(
+      dir + '/test.cpp',
+      `#include "${path.resolve('work/vcmi-wasm/lib/era/EraPrimordialShieldRule.h')}"
 #include <cassert>
 #include <limits>
 int main(){using namespace era_bridge;
@@ -24,8 +26,18 @@ int main(){using namespace era_bridge;
  assert(primordialShieldRaw(-7,100,std::nullopt)==-2);
  assert(primordialShieldRaw(std::numeric_limits<int>::min(),100,std::nullopt)==-644245120);
  assert(primordialShieldRaw(std::numeric_limits<int>::max(),std::numeric_limits<int>::max(),std::nullopt)==644245120);
-}`);
-  execFileSync('c++',['-std=c++17','-fsanitize=undefined,float-cast-overflow','-fno-sanitize-recover=all',dir+'/test.cpp','-o',dir+'/test']);
-  execFileSync(dir+'/test');
- } finally {fs.rmSync(dir,{recursive:true,force:true});}
-});
+}`,
+    )
+    execFileSync('c++', [
+      '-std=c++17',
+      '-fsanitize=undefined,float-cast-overflow',
+      '-fno-sanitize-recover=all',
+      dir + '/test.cpp',
+      '-o',
+      dir + '/test',
+    ])
+    execFileSync(dir + '/test')
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})

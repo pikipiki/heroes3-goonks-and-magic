@@ -1,13 +1,15 @@
-import test from 'node:test';
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
-import {execFileSync} from 'node:child_process';
+import test from 'node:test'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { execFileSync } from 'node:child_process'
 
 test('347 original slot counters preserve morale, action gates and slot reuse', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'primordial-moves-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'primordial-moves-'))
   try {
-    fs.writeFileSync(dir + '/test.cpp', `#include "${path.resolve('work/vcmi-wasm/lib/era/EraPrimordialMovesRule.h')}"
+    fs.writeFileSync(
+      dir + '/test.cpp',
+      `#include "${path.resolve('work/vcmi-wasm/lib/era/EraPrimordialMovesRule.h')}"
 #include <cassert>
 int main() {
  using namespace era_bridge;
@@ -62,8 +64,18 @@ int main() {
  assert(!primordialMoraleEntry(false,false,thirdActionHadMorale,true,6));
  auto followingRound=primordialFailedMorale(extra.counter,0x04000000u,true);
  assert(!followingRound.grantedAction&&followingRound.counter==1);
-}`);
-    execFileSync('c++', ['-std=c++17', '-fsanitize=undefined', '-fno-sanitize-recover=all', dir + '/test.cpp', '-o', dir + '/test']);
-    execFileSync(dir + '/test');
-  } finally { fs.rmSync(dir, {recursive: true, force: true}); }
-});
+}`,
+    )
+    execFileSync('c++', [
+      '-std=c++17',
+      '-fsanitize=undefined',
+      '-fno-sanitize-recover=all',
+      dir + '/test.cpp',
+      '-o',
+      dir + '/test',
+    ])
+    execFileSync(dir + '/test')
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})

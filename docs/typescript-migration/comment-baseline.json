@@ -1080,7 +1080,7 @@
       "89795bff9fedd4941311385a44bae294da80c792ac577161b8280d91daba0ca8": 1,
       "f9c2329391300b3b613c57799accc5b07d102efd1094b479289515f3747785e9": 1
     },
-    "tests/era-dwelling-quarter-damage.test.mjs": {
+    "tests/era-dwelling-quarter-damage.test.mts": {
       "5270fbade05669aef89c079ef0cc9e6d0abd39da1df2b457f9700b398bab9381": 1,
       "8cf85dbd86416f2f74d0d4e375489bbf7caba3d6305d83f6da05bc0202e43289": 1
     },

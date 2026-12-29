@@ -7,6 +7,7 @@ import {inventoryErm, bindEvents, sha256} from '../scripts/era-bridge/compatibil
 import {inventoryArtifacts} from '../scripts/era-bridge/compatibility/build.mjs';
 import {buildCompatibilityInventory} from '../scripts/era-bridge/compatibility/inventory.mjs';
 import {assertNativeSourceBindings} from './fixtures/era-gameplay/assert-native-source-bindings.mjs';
+import {assertTypedTestBinding} from './fixtures/era-gameplay/assert-typed-test-binding.mts';
 
 test('historical WoG bindings accept only the recorded source transition',()=>{
   const file='work/vcmi-wasm/lib/serializer/ESerializationVersion.h';
@@ -98,6 +99,7 @@ test('committed compatibility inventory accounts for every row and regenerates i
   }
   for(const [file,contents]of inventoryArtifacts(report))assert.equal(fs.readFileSync(file,'utf8'),contents,file);
   const verify=ref=>{
+    if (!fs.existsSync(ref.file) && assertTypedTestBinding(ref.file,ref.sha256)) return;
     const file=ref.file.startsWith('web/')?findBrowserModuleFile(process.cwd(),ref.file):ref.file;
     assert.equal(sha256(fs.readFileSync(file)),ref.sha256,ref.file);
   };

@@ -19502,5 +19502,82 @@
     "owner": "quality",
     "control": "native",
     "evidence": "Inférence mécanique des dictionnaires initialement vides, vérifiée par typage et AST."
+  },
+  "tests/era-advanced-artifacts.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Même suite de tests active dans tests/era-advanced-artifacts.test.mts."
+  },
+  "tests/era-advanced-artifacts.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-advanced-artifacts.test.mjs",
+    "evidence": "Typage strict, AST identique après effacement des types et mêmes résultats Node."
+  },
+  "tests/era-dwelling-quarter-damage.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Même suite de tests active dans tests/era-dwelling-quarter-damage.test.mts."
+  },
+  "tests/era-dwelling-quarter-damage.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-dwelling-quarter-damage.test.mjs",
+    "evidence": "Typage strict, AST identique après effacement des types et mêmes résultats Node."
+  },
+  "tests/era-interference-artifacts.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Même suite de tests active dans tests/era-interference-artifacts.test.mts."
+  },
+  "tests/era-interference-artifacts.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-interference-artifacts.test.mjs",
+    "evidence": "Typage strict, AST identique après effacement des types et mêmes résultats Node."
+  },
+  "tests/era-primordial-moves.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Même suite de tests active dans tests/era-primordial-moves.test.mts."
+  },
+  "tests/era-primordial-moves.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-primordial-moves.test.mjs",
+    "evidence": "Typage strict, AST identique après effacement des types et mêmes résultats Node."
+  },
+  "tests/era-primordial-shield.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Même suite de tests active dans tests/era-primordial-shield.test.mts."
+  },
+  "tests/era-primordial-shield.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-primordial-shield.test.mjs",
+    "evidence": "Typage strict, AST identique après effacement des types et mêmes résultats Node."
+  },
+  "tests/era-stateful-artifacts.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Même suite de tests active dans tests/era-stateful-artifacts.test.mts."
+  },
+  "tests/era-stateful-artifacts.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-stateful-artifacts.test.mjs",
+    "evidence": "Typage strict, AST identique après effacement des types et mêmes résultats Node."
+  },
+  "tests/spell-targeting.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Même suite de tests active dans tests/spell-targeting.test.mts."
+  },
+  "tests/spell-targeting.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/spell-targeting.test.mjs",
+    "evidence": "Typage strict, AST identique après effacement des types et mêmes résultats Node."
   }
 }
