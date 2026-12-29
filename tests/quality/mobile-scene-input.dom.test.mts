@@ -16,6 +16,9 @@ const { watchMobileEngine, watchMobileNotice } = await vi.importActual<
 const { connectMobileSceneInput, projectMobileTouch } = await vi.importActual<
   typeof import('../../src/browser/mobile-scene-input.mjs')
 >('../../web/mobile-scene-input.mjs')
+const { createMobileSceneActions } = await vi.importActual<
+  typeof import('../../src/browser/mobile-scene-actions.mjs')
+>('../../web/mobile-scene-actions.mjs')
 const { connectSceneGestures } = await vi.importMock<
   typeof import('../../src/browser/scene-gestures.mjs')
 >('../../web/scene-gestures.mjs')
@@ -23,6 +26,7 @@ const { connectSceneGestures } = await vi.importMock<
 const LAYOUT = { x: 10, y: 30, w: 200, h: 150, scale: 2, dx: 4, dy: 8 }
 const LOCAL_POINT = { x: 24, y: 28 }
 const UNIT_POINT = { x: 72, y: 86 }
+const ACTIVE_CAMERA = { mode: 'battle', battleCamera: { active: true } }
 
 function unchangedPoint(point: typeof LOCAL_POINT): typeof LOCAL_POINT {
   return point
@@ -141,4 +145,35 @@ it('forwards only text from the native notice channel', () => {
   announceGameEvent('goonk-notice', 'After unsubscribe')
 
   expect(notify).toHaveBeenCalledExactlyOnceWith('Test notice')
+})
+
+it('keeps a native battle camera in control during a scene drag', () => {
+  const focus = vi.fn()
+  const exploreBattle = vi.fn()
+  const closeBattle = vi.fn(() => true)
+  const actions = createMobileSceneActions({
+    current: vi.fn(() => ACTIVE_CAMERA),
+    getLayout: vi.fn(() => LAYOUT),
+    getVertical: vi.fn(() => null),
+    getFocus: vi.fn(() => null),
+    getSelected: vi.fn(() => null),
+    select: vi.fn(),
+    focus,
+    exploreBattle,
+    townWhole: vi.fn(() => false),
+    dualBattle: vi.fn(() => false),
+    closeBattle,
+    panMap: vi.fn(),
+    battleTap: vi.fn(),
+    building: { pressScene: vi.fn() },
+    heroMove: { begin: vi.fn(), forget: vi.fn() },
+    pointer: { send: vi.fn(), hold: vi.fn() },
+    command: vi.fn(),
+  })
+
+  actions.drag(10, 20)
+
+  expect(focus).not.toHaveBeenCalled()
+  expect(exploreBattle).not.toHaveBeenCalled()
+  expect(closeBattle).not.toHaveBeenCalled()
 })

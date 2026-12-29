@@ -45,6 +45,16 @@ avec un lien vers ce remplacement. Conserver toutes les branches. Travailler
 sans sous-agent, avec un contrôle complet, une publication Pages et un essai
 Safari par lot. Actualiser le relais après chaque lot et enchaîner.
 
+L’objectif P04 à P10 est atteint après migration, vérification et mise en
+ligne de tout le périmètre publiable sur GitHub Pages. Préparer le lot suivant
+pendant les contrôles GitHub et poursuivre le pilote DeepSeek en parallèle du
+port mobile. L’ordre de publication est mobile, worker Pages seul, trois
+ponts natifs P07, tests et scripts, puis la suite du plan. Pousser le relais
+après chaque lot. Si un point bloque, consigner le diagnostic et avancer sur
+le suivant. Annuler une publication qui casse le jeu avant de la corriger.
+Préserver les branches, les sauvegardes, tous les tests et leurs seuils.
+Préparer et vérifier le serveur Node sans le mettre en ligne.
+
 Le [point de reprise du 29 décembre](docs/typescript-migration/lots/SESSION-2026-12-29-zero-js.md)
 consigne les dix modules mobiles typés et leurs 293 tests ciblés, le
 reclassement du worker et l’inventaire restant de P07. Deux sources manuelles

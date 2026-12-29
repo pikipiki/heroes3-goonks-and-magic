@@ -53,10 +53,7 @@ import { mapTwoClicks } from './map-click-preferences.mjs'
 import { createCaveBuilder } from './cave-builder.mjs'
 import { battleOneClick } from './battle-preferences.mjs'
 import { chooseBattlePoint } from './battle-point-choice.mjs'
-import {
-  connectMobileSceneInput,
-  projectMobileTouch,
-} from './mobile-scene-input.mjs'
+import { connectMobileSceneInput } from './mobile-scene-input.mjs'
 import { createDetailCamera, limitZoom } from './scene-camera.mjs'
 import { paintBattleMarks, paintBattlePreviews } from './battle-marks.mjs'
 import { paintMapPicture, paintTownPicture } from './scene-overview.mjs'
@@ -74,7 +71,6 @@ import { createOnlineLobby } from './online-lobby.mjs'
 import { createMarketplace } from './marketplace.mjs'
 import {
   createHeroTransition,
-  opensMobileWindow,
   creaturePreviewsReady,
 } from './hero-transition.mjs'
 import { hasHDCreaturePortrait } from './goonk-hd-portraits.mjs'
@@ -133,6 +129,8 @@ import { createBattleDirector } from './battle-director.mjs'
 import { createMobileBattleViewControl } from './mobile-battle-view.mjs'
 import { createMobileBattleCamera } from './mobile-battle-camera.mjs'
 import { createMobilePointer } from './mobile-pointer.mjs'
+import { createMobileOrders } from './mobile-orders.mjs'
+import { createMobileSceneActions } from './mobile-scene-actions.mjs'
 import { battleGuidance } from './battle-guidance.mjs'
 import { createBattleDualView } from './battle-dual-view.mjs'
 import { createCreaturePresentation } from './creature-presentation.mjs'
@@ -146,7 +144,6 @@ import { battleCapabilities } from './battle-phase.mjs'
 import { bindPress, protectTouchClicks } from './mobile-press.mjs'
 import { nativeBattleClose } from './battle-scene.mjs'
 import { installAutosave } from './autosave.mjs'
-import { mapDrag } from './mobile-layout.mjs'
 import { fitMobileScene } from './mobile-scene-layout.mjs'
 import { startMobileSceneFrames } from './mobile-scene-frame.mjs'
 import { isMobileLayout } from './mobile-render.mjs'
@@ -300,23 +297,15 @@ function mount() {
   const newBuilding = createNewBuilding((buildingId) =>
     portraitTown.highlight(buildingId),
   )
-  const command = (
-    order,
-    first = 0,
-    second = 0,
-    third = 0,
-    fourth = 0,
-    fifth = 0,
-  ) => {
-    if (order === orderCodes.constructBuilding && state.mode === 'town')
-      construction.begin({ town: state.armyTownId, id: first })
-    if (order === orderCodes.cancel && state.mode === 'town')
-      newBuilding.forget()
-    launch.begin(order, state.mode)
-    feedback.begin(order, state)
-    if (opensMobileWindow(order, first)) heroTransition.begin(state.mode)
-    sendOrder(order, first, second, third, fourth, fifth)
-  }
+  const command = createMobileOrders({
+    current: () => state,
+    construction,
+    forgetBuilding: () => newBuilding.forget(),
+    launch,
+    feedback,
+    beginTransition: (previousMode) => heroTransition.begin(previousMode),
+    sendOrder,
+  })
   const autocombat = createBattleAutocombat({
     command,
     onChange: (value) => {
@@ -1294,73 +1283,37 @@ function mount() {
     renderBattlePanel()
     controls()
   }
-  function dragScene(distanceX, distanceY) {
-    if (state.mode === 'map') {
-      const drag = mapDrag(distanceX, distanceY, layout.scale)
-      mapPan.add(drag.x, drag.y)
-      return
-    }
-    if (state.mode === 'town' && townWhole) return
-    if (
-      state.mode === 'battle' &&
-      (state.battleCamera?.active ||
-        (!dualBattle.active &&
-          !nativeBattleClose(
-            scene.clientWidth,
-            scene.clientHeight,
-            orientedBattleView(),
-          )))
-    )
-      return
-    focus = {
-      x: (focus?.x ?? layout.x + layout.w / 2) - distanceX / layout.scale,
-      y: (focus?.y ?? layout.y + layout.h / 2) - distanceY / layout.scale,
-    }
-    if (state.mode === 'battle') {
-      battleCamera = { ...focus }
-      director.explore(focus)
-    }
-  }
-  function tapMap(point) {
-    if (!state.turn) return
-    const twoClicks = mapTwoClicks(),
-      confirm =
-        twoClicks &&
-        selectedPoint &&
-        Math.hypot(selectedPoint.x - point.x, selectedPoint.y - point.y) < 16
-    selectedPoint = point
-    heroMove.forget()
-    if (confirm && state.hasPath) {
-      selectedPoint = null
-      command(orderCodes.moveHero)
-      return
-    }
-    if (!twoClicks || confirm) heroMove.begin({ heroId: state.heroId })
-    if (!confirm) pointer(point, 4)
-  }
-  function tapScene(local, held) {
-    const point = projectMobileTouch(
-      local,
-      layout,
-      verticalActive() ? cameraView.getGeometry() : null,
-    )
-    if (!point) return
-    if (held) {
-      if (state.mode === 'map') selectedPoint = null
-      mobilePointer.hold(point)
-      return
-    }
-    if (state.mode === 'battle') {
-      if (!dualBattle.active) selectBattlePoint(point)
-      return
-    }
-    if (state.mode === 'map') {
-      tapMap(point)
-      return
-    }
-    if (state.mode === 'town') newBuilding.pressScene(point)
-    pointer(point, 1)
-  }
+  const sceneActions = createMobileSceneActions({
+    current: () => state,
+    getLayout: () => layout,
+    getVertical: () => (verticalActive() ? cameraView.getGeometry() : null),
+    getFocus: () => focus,
+    getSelected: () => selectedPoint,
+    select: (point) => {
+      selectedPoint = point
+    },
+    focus: (point) => {
+      focus = point
+    },
+    exploreBattle: (point) => {
+      battleCamera = { ...point }
+      director.explore(point)
+    },
+    townWhole: () => townWhole,
+    dualBattle: () => dualBattle.active,
+    closeBattle: () =>
+      nativeBattleClose(
+        scene.clientWidth,
+        scene.clientHeight,
+        orientedBattleView(),
+      ),
+    panMap: (right, down) => mapPan.add(right, down),
+    battleTap: selectBattlePoint,
+    building: newBuilding,
+    heroMove,
+    pointer: mobilePointer,
+    command,
+  })
   const gestures = connectMobileSceneInput({
     scene,
     getPaintedGeometry: () => paintedGeometry,
@@ -1375,8 +1328,8 @@ function mount() {
     onPinch: (distance, previous) => {
       zoom = limitZoom((zoom * distance) / previous)
     },
-    onDrag: dragScene,
-    onTap: tapScene,
+    onDrag: sceneActions.drag,
+    onTap: sceneActions.tapScene,
     onLost: resetGestures,
   })
   connectOverviewControls({

@@ -8,11 +8,29 @@ La décision la plus récente lève les plafonds de dépenses et d’envois.
 Le registre compte les envois, huit à la fois, et deux corrections par fichier.
 Un pilote sous 15 réussites sur 20 est rejoué après amélioration de la demande.
 Si DeepSeek ne répond plus ou si le solde est vide, poursuivre directement.
-Aucun appel de cette session. La publication du serveur du relais requiert un accord distinct.
+La publication du serveur du relais requiert un accord distinct.
 
-Prochaine action, extraire les commandes qui modifient l’état de jeu, les
-gestes de la carte et la coordination restante dans `web/mobile.mjs`, puis
-déplacer l’entrée vers TypeScript. Le worker sera ensuite publié seul.
+## Reprise de l’objectif P04 à P10
+
+L’objectif inclut les contrôles et la mise en ligne du périmètre publiable.
+Le port mobile continue pendant le pilote P09. Le workflow `classify`
+épinglait un lecteur antérieur aux plafonds historiques de 50 USD et à la
+transition vers huit réservations. Le [workflow corrigé](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52431010681)
+relit le registre existant. Avant le pilote, les 624 envois et l’intégralité
+des montants historiques étaient présents, sans réservation en attente.
+Le premier envoi de l’[essai de 20 fichiers](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52431096193)
+est lancé. Le journal de suivi et les artefacts vérifiés sont dans
+`/private/tmp/goonk-p09-pilot-261229`. Les plafonds historiques du registre
+doivent encore être retirés de la politique des nouveaux envois, en
+conservant les transitions antérieures. Le pilote applique la limite de
+huit envois simultanés. La première vague a livré son artefact. La
+[deuxième vague](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52431469854)
+est lancée. Le contrôle TypeScript préservera les imports d’exécution
+`web/` en les résolvant vers les types de `src/browser` avec `rootDirs`.
+
+Prochaine action, terminer le typage des transitions d’écran et de la
+coordination restante dans `web/mobile.mjs`, puis déplacer l’entrée vers
+TypeScript. Le worker sera ensuite publié seul.
 
 ## Tri des pull requests
 
@@ -64,6 +82,14 @@ Cette preuve porte sur ce point de contrôle intermédiaire.
 focus. Les 40 tests du contrôle ciblé passent, avec 100 % aux quatre mesures
 pour ce dixième module. Le contrat couvre le retour vers une créature du
 fort, la réouverture avant la restitution du focus et une commande SVG.
+
+`mobile-orders` conserve le suivi de construction et les effets
+d’ouverture des commandes moteur. `mobile-scene-actions` reprend le
+glissement, l’appui long, le tracé d’itinéraire et la sélection du combat.
+Les 294 tests mobiles et de parcours passent, avec 100 % aux quatre mesures
+pour ces deux sorties. Le scénario du verrou de caméra natif couvre le
+glissement pendant une action du moteur. Le lint indexé et les deux
+configurations TypeScript strictes passent.
 
 Deux sources manuelles du lot initial restent sur 35 tant que les entrées
 `web/mobile.mjs` et `web/coi-serviceworker.js` sont présentes. Aucun lot
