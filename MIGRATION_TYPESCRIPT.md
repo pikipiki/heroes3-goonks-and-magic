@@ -117,7 +117,7 @@ sur la révision, en `.mts` sur la branche actuelle. Le port
 32 cas, dont ceux de l’observateur et des preuves G2. Le rejeu groupé
 P08 vérifie six empreintes et 26 cas pour ce port.
 La branche de préparation réunit ces ports et la troisième vague
-sur `e16280a6f`. Elle compte 99 ports et 1037 fichiers JavaScript
+sur `5e4372aa5`. Elle compte 99 ports et 1037 fichiers JavaScript
 actifs. Les quatre derniers témoins passent leurs sept cas après
 retrait du JavaScript, avec le même AST et les mêmes noms. Les douze
 cas du rejeu avec l’inventaire ERA passent sans saut sur `1bc698cf1`.
@@ -132,8 +132,9 @@ La sixième vague P09 de 50 sources et 349 cas attend le rejeu de la
 cinquième. Six outils P08 et 52 cas de référence sur 13 suites
 suivront. La septième vague P09 de 50 sources et 248 cas suivra ce
 rejeu P08. Le contrôle GitHub est en file au seuil de 150 ports.
+Le premier groupe du lot P08 est lancé sur `52610507400`.
 Le harnais Playwright sur `e16280a6f` réduit de 710 le nombre net
-de diagnostics sur la sélection de 101 parcours étudiés.
+de diagnostics lors de l’essai sur 101 parcours.
 Les commits `a1ce89cf4` et `adc0424ec` appliquent aux offres Node
 le contrôle des types non sûrs déjà utilisé ailleurs. Les onze cas
 du harnais passent. Le témoin de la Pierre de savoir a rejoué ses
