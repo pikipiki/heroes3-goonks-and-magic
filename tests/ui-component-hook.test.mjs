@@ -34,7 +34,7 @@ test('pre-commit reads the index, rejects copied UI, and installer is idempotent
  const cwd=fs.mkdtempSync(path.join(os.tmpdir(),'goonk-ui-hook-')),git=(...args)=>execFileSync('git',args,{cwd,stdio:'pipe'});
  try{
   for(const dir of ['scripts','.githooks','web','tests/quality'])fs.mkdirSync(path.join(cwd,dir),{recursive:true});
-  for(const file of ['scripts/check-ui-components.mjs','scripts/check-migration-handover.mjs','scripts/install-ui-hook.mjs','.githooks/pre-commit','prettier.config.mjs','tests/quality/package.json','tests/quality/git-quality.mjs','tests/quality/check-format.mjs','tests/quality/check-staged-lint.mjs','tests/quality/migration-renames.mts','tests/quality/check-erased-module.mts','tests/quality/rewrite-migration-imports.mts'])fs.copyFileSync(file,path.join(cwd,file));
+  for(const file of ['scripts/check-ui-components.mjs','scripts/check-migration-handover.mjs','scripts/install-ui-hook.mts','.githooks/pre-commit','prettier.config.mjs','tests/quality/package.json','tests/quality/git-quality.mjs','tests/quality/check-format.mjs','tests/quality/check-staged-lint.mjs','tests/quality/migration-renames.mts','tests/quality/check-erased-module.mts','tests/quality/rewrite-migration-imports.mts'])fs.copyFileSync(file,path.join(cwd,file));
   fs.writeFileSync(path.join(cwd,'tests/quality/eslint-suppressions.json'),'{}\n');
   fs.writeFileSync(path.join(cwd,'tests/quality/eslint.config.mjs'),'export default [{files:["**/*.mjs"],rules:{"id-length":["error",{min:3}]}}]\n');
   fs.writeFileSync(path.join(cwd,'tests/quality/pnpm-workspace.yaml'),'verifyDepsBeforeRun: false\n');
@@ -42,7 +42,7 @@ test('pre-commit reads the index, rejects copied UI, and installer is idempotent
   fs.symlinkSync(path.resolve('tests/quality/node_modules'),path.join(cwd,'tests/quality/node_modules'),'dir');
   git('init','-q');git('config','user.name','Test');git('config','user.email','test@example.com');git('add','tests/quality/eslint-suppressions.json');git('commit','-q','-m','base');
   const hooks=path.join(cwd,'.git/hooks'),old=path.join(hooks,'pre-commit');fs.writeFileSync(old,'#!/bin/sh\nprintf preserved > hook-ran\n');fs.chmodSync(old,0o755);
-  for(let i=0;i<2;i++)execFileSync(process.execPath,['scripts/install-ui-hook.mjs'],{cwd});
+  for(let i=0;i<2;i++)execFileSync(process.execPath,['scripts/install-ui-hook.mts'],{cwd});
   assert(fs.readFileSync(old+'.before-ui','utf8').includes('preserved'));
   const file=path.join(cwd,'web/new-screen.mjs'),validSource="import { buttonMarkup } from './ui/components.mjs'\n\nexport const panel = `${buttonMarkup({ label: 'OK' })}<header>Title</header>`\n";
   const run=()=>spawnSync('sh',[old],{cwd,encoding:'utf8',env:{...process.env,PATH:path.dirname(process.execPath)+':'+process.env.PATH}});

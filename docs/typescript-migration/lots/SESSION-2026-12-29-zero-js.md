@@ -511,3 +511,10 @@ rendu modifiée. Les quinze prototypes ont été examinés. La matrice
 `docs/ui-audit/component-needs.mjs` passe le typage strict, mais son
 port formaté ferait 835 lignes utiles et échoue au maximum de 300.
 Le JavaScript en service est conservé pendant l’examen de ce blocage.
+
+Le septième outil P08 préparé est `scripts/install-ui-hook.mts`. Les
+installations existantes gardent leur marqueur. Les mêmes cinq tests Node
+et quatre cas Vitest passent avant et après le port, avec AST exécutable
+identique et couverture à 100 % aux quatre mesures. Le témoin du manifeste
+actif reconnaît cette commande exacte sans changer les empreintes
+historiques.

@@ -14,7 +14,7 @@
     "audit:era": "node scripts/era-bridge/cli.mjs audit ../Third-Upgrade-Mod-Full outputs/era-bridge-audit.json",
     "audit:compatibility": "node scripts/era-bridge/compatibility/build.mjs",
     "check:ui": "node scripts/check-ui-components.mjs --staged",
-    "install:ui-hook": "node scripts/install-ui-hook.mjs",
+    "install:ui-hook": "node scripts/install-ui-hook.mts",
     "build:ui": "node scripts/build-ui.mjs"
   },
   "dependencies": {

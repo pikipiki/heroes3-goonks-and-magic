@@ -57,7 +57,7 @@
   "scripts/import-era-resource-generation.mjs",
   "scripts/import-tum.mjs",
   "scripts/import-ui-native-texts.mjs",
-  "scripts/install-ui-hook.mjs",
+  "scripts/install-ui-hook.mts",
   "scripts/localize-goonk.mjs",
   "scripts/mod-assets.mjs",
   "scripts/normalize-tum.mjs",

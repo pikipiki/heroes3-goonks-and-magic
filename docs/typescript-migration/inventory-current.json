@@ -19317,5 +19317,17 @@
     "owner": "quality",
     "role": "active_test",
     "javascriptPredecessor": "tests/quality/scripts-era-bridge-bank-helpers.test.mjs"
+  },
+  "scripts/install-ui-hook.mjs": {
+    "role": "removed",
+    "owner": "build",
+    "evidence": "Script migré vers scripts/install-ui-hook.mts."
+  },
+  "scripts/install-ui-hook.mts": {
+    "role": "active_source",
+    "owner": "build",
+    "control": "vitest",
+    "javascriptPredecessor": "scripts/install-ui-hook.mjs",
+    "evidence": "AST identique, cinq cas Node et quatre cas Vitest identiques et réussis, avec couverture complète."
   }
 }

@@ -261,7 +261,7 @@ it('covers pack-game-data and install-ui-hook fresh, backup, reinstall, and conf
   const runInstall = async () => {
     vi.resetModules()
     vi.doMock('node:child_process', () => ({ execFileSync: () => hooksDir }))
-    await import('../../scripts/install-ui-hook.mjs')
+    await import('../../scripts/install-ui-hook.mts')
   }
 
   await runInstall()

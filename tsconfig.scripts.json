@@ -22,6 +22,7 @@
     "scripts/pack-spell-icons.mts",
     "scripts/wasm-native/pack-engine.mts",
     "scripts/pack-game-data.mts",
-    "scripts/package-site.mts"
+    "scripts/package-site.mts",
+    "scripts/install-ui-hook.mts"
   ]
 }
