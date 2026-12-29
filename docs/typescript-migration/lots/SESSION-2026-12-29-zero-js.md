@@ -955,3 +955,11 @@ dans le cas contraire. Son dossier local
 La passe gratuite a évalué les 20 fichiers. Le harnais
 `993d234` garde ses 44 tests verts. La publication sur `main`
 reste `de105178`.
+
+Le port du témoin des aptitudes du commandant est poussé sur
+`a86217d6c`, avec 52 ports préparés et 1084 fichiers actifs.
+Le contrat décrit les champs lus par le calcul d’aptitude.
+L’AST du modèle après effacement, le strict navigateur, le lint
+et le cas Node du test porté passent. Les preuves exactes sont
+dans `reliquat-commander` sous le dossier Flash. Continuer le
+rejeu de l’essai par extraits après rapprochement du registre.
