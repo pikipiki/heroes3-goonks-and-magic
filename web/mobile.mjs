@@ -1,10 +1,8 @@
 import {
   creaturePreviews,
   forgetBattlePictures,
-  shownWindowToken,
 } from './engine/engine-pictures.mjs'
 import { enableDisplay, panMap, sendOrder } from './engine/engine-gate.mjs'
-import { sceneRegion } from './scene-region.mjs'
 import {
   sceneHint as describeScene,
   sceneTitle,
@@ -12,6 +10,7 @@ import {
 } from './scene-texts.mjs'
 import { bindMobileViewportLifecycle } from './mobile-viewport-lifecycle.mjs'
 import {
+  createMobileStateGate,
   watchMobileEngine,
   watchMobileNotice,
 } from './mobile-engine-events.mjs'
@@ -58,18 +57,9 @@ import {
   connectMobileSceneInput,
   projectMobileTouch,
 } from './mobile-scene-input.mjs'
-import {
-  createDetailCamera,
-  followTarget,
-  limitZoom,
-  mapZoom,
-} from './scene-camera.mjs'
+import { createDetailCamera, limitZoom } from './scene-camera.mjs'
 import { paintBattleMarks, paintBattlePreviews } from './battle-marks.mjs'
-import {
-  paintMapPicture,
-  paintScene,
-  paintTownPicture,
-} from './scene-overview.mjs'
+import { paintMapPicture, paintTownPicture } from './scene-overview.mjs'
 import { createBattleResult } from './battle-result.mjs'
 import { wordingFor } from './scene-action.mjs'
 import { sceneActionNodes } from './scene-actions.mjs'
@@ -111,7 +101,6 @@ import {
   createCreaturePortraitArtworkNode,
   createCreaturePortraitNode,
   paintCreaturePortrait,
-  paintCreaturePortraits,
 } from './creature-portraits.mjs'
 import { createMobileSpellbook } from './spellbook.mjs'
 import { createMageGuild } from './mage-guild.mjs'
@@ -155,13 +144,11 @@ import { createTownPortrait, supportsTownPortrait } from './town-portrait.mjs'
 import { createTownBuildingMenu } from './town-building-menu.mjs'
 import { battleCapabilities } from './battle-phase.mjs'
 import { bindPress, protectTouchClicks } from './mobile-press.mjs'
-import {
-  fitNativeBattle,
-  nativeBattleClose,
-  battleFocus,
-} from './battle-scene.mjs'
+import { nativeBattleClose } from './battle-scene.mjs'
 import { installAutosave } from './autosave.mjs'
-import { fitRegion, fitTown, mapDrag } from './mobile-layout.mjs'
+import { mapDrag } from './mobile-layout.mjs'
+import { fitMobileScene } from './mobile-scene-layout.mjs'
+import { startMobileSceneFrames } from './mobile-scene-frame.mjs'
 import { isMobileLayout } from './mobile-render.mjs'
 isMobileLayout()
 // Decode the magic-book shortcut while the game starts, before the town opens.
@@ -622,30 +609,16 @@ function mount() {
     paintHeroMovement()
   }
   const marketplace = createMarketplace({ root, command, refresh: controls })
-  function holdsState(next, refresh) {
-    const lobbyHeld = !refresh && lobbySetup.observe(next)
-    if (
-      loadingState.update(next, {
-        starting: feedback.starting || lobbySetup.isStarting(),
-      })
-    ) {
-      feedback.clear()
-      lobbySetup.abandon()
-      notify(
-        getLanguage() === 'fr'
-          ? 'La partie n’a pas pu démarrer. Te voilà de retour au menu. Vérifie ta connexion, puis réessaie.'
-          : 'The game could not start. You are back at the menu. Check your connection, then try again.',
-        10000,
-      )
-    }
-    if (root.dataset.uiLoading === 'true') syncScene()
-    if (lobbyHeld) return true
-    if (feedback.starting && next.mode === 'menu') return true
-    feedback.observe(next)
-    launch.observe(next)
-
-    return heroExchange.hold(next)
-  }
+  const holdsState = createMobileStateGate({
+    root,
+    lobby: lobbySetup,
+    loading: loadingState,
+    feedback,
+    launch,
+    exchange: heroExchange,
+    notify,
+    syncScene,
+  })
 
   function settleRecruitment(next) {
     if (['town', 'fort'].includes(next.mode)) {
@@ -1437,33 +1410,23 @@ function mount() {
   }
 
   function layScene(width, height, tracking) {
-    const size = { width, height },
-      detailed = dualBattle.active || orientedBattleView() === 'close'
-    if (state.mode === 'battle') {
-      battleCamera = followTarget(
-        battleCamera,
-        detailed || tracking.kind
-          ? tracking.focus
-          : battleFocus(state, focus, battleCamera),
-        cameraMotion.matches,
-      )
-      layout = detailed
-        ? frameDetail(size, battleCamera, tracking.points, cameraMotion.matches)
-        : fitNativeBattle(width, height, battleCamera, orientedBattleView())
-    } else if (state.mode === 'town')
-      layout = fitTown(width, height, focus, townWhole)
-    else {
-      const region = sceneRegion(state)
-      layout = fitRegion(
-        width,
-        height,
-        region,
-        state.mode === 'map'
-          ? mapZoom(size, region, zoom, rootSize.width > rootSize.height)
-          : zoom,
-        focus,
-      )
-    }
+    const fitted = fitMobileScene({
+      size: { width, height },
+      state,
+      camera: battleCamera,
+      tracking,
+      focus,
+      zoom,
+      landscape: rootSize.width > rootSize.height,
+      townWhole,
+      still: cameraMotion.matches,
+      dualBattle: dualBattle.active,
+      view: orientedBattleView(),
+      frameDetail,
+    })
+    layout = fitted.layout
+    battleCamera = fitted.camera
+    return layout
   }
 
   function paintOverview() {
@@ -1494,85 +1457,56 @@ function mount() {
     paintBattlePreviews(root, state, selectedPoint)
   }
 
-  function frame() {
-    requestAnimationFrame(frame)
-    if (document.hidden || !original.width) return
-    if (heroTransition.frame()) return
-    if (
-      root.dataset.uiLoading !== 'true' &&
-      state.windowToken !== undefined &&
-      shownWindowToken() !== undefined &&
-      state.windowToken !== shownWindowToken()
-    )
-      return
-    paintCreaturePortraits(root)
-    if (
-      spellbook.active ||
-      mageGuild.active ||
-      marketplace.active ||
-      onlineLogin.active ||
-      onlineLobby.active
-    )
-      return
-    if (
-      campaignSetup.paint(original) ||
-      heroEquipment.paint(original) ||
-      heroExchange.paint(original) ||
-      creatureView.paint(original)
-    ) {
-      releaseScene()
-      return
-    }
-    const tracking = director.frame(state, selectedPoint)
-    syncVertical()
-    dualBattle.sync()
-    if (
-      battleResult.paint(original) ||
-      dialogPresentation.paint(original) ||
-      tavern.paint(original) ||
-      townServices.paint(original) ||
-      nativeFort.paint(original)
-    ) {
-      releaseScene()
-      return
-    }
-    const width = scene.clientWidth,
-      height = scene.clientHeight
-    if (!width || !height) return
-    const pixels = sceneSize.fit(
-      scene,
-      width,
-      height,
-      Math.min(devicePixelRatio || 1, 2),
-    )
-
-    ctx.setTransform(pixels.x, 0, 0, pixels.y, 0, 0)
-    if (portraitTown.paint(ctx, width, height, state, townPortraitEnabled)) {
+  startMobileSceneFrames({
+    root,
+    scene,
+    original,
+    context: ctx,
+    size: sceneSize,
+    overlayViews: [spellbook, mageGuild, marketplace, onlineLogin, onlineLobby],
+    beforeBattle: [campaignSetup, heroEquipment, heroExchange, creatureView],
+    afterBattle: [
+      battleResult,
+      dialogPresentation,
+      tavern,
+      townServices,
+      nativeFort,
+    ],
+    waitsForTransition: () => heroTransition.frame(),
+    getWindowToken: () => state.windowToken,
+    inBattle: () => state.mode === 'battle',
+    updateBattleTracking: () => {
+      const tracking = director.frame(state, selectedPoint)
+      syncVertical()
+      dualBattle.sync()
+      return tracking
+    },
+    releaseScene,
+    portraitTown: (width, height) => {
+      if (!portraitTown.paint(ctx, width, height, state, townPortraitEnabled))
+        return false
       layout = null
       overviewMount.hide()
-      return
-    }
-    sceneLabels.labelCenter(state)
-    if (verticalActive()) {
-      if (paintPortraitBattle(tracking)) {
-        syncBattleView()
-        paintBattlePreviews(root, state, selectedPoint)
-        return
-      }
-      ctx.fillStyle = '#26351b'
-      ctx.fillRect(0, 0, width, height)
+      return true
+    },
+    labelCenter: () => sceneLabels.labelCenter(state),
+    verticalBattle: verticalActive,
+    portraitBattle: (tracking) => {
+      if (!paintPortraitBattle(tracking)) return false
+      syncBattleView()
+      paintBattlePreviews(root, state, selectedPoint)
+      return true
+    },
+    clearLayout: () => {
       layout = null
-      return
-    }
-    layScene(width, height, tracking)
-    ctx.setTransform(pixels.x, 0, 0, pixels.y, 0, 0)
-    ctx.clearRect(0, 0, width, height)
-    paintScene(ctx, original, layout)
-    paintOverview()
-    paintedGeometry = touchGeometry(scene)
-    if (state.mode === 'battle') paintBattle(tracking)
-  }
-  requestAnimationFrame(frame)
+    },
+    fitLayout: layScene,
+    paintOverview,
+    setPaintedGeometry: (geometry) => {
+      paintedGeometry = geometry
+    },
+    paintBattle,
+  })
   function captureBattleSelection() {
     if (state.mode === 'battle') syncBattleSelection()
 

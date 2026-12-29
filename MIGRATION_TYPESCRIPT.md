@@ -46,7 +46,7 @@ sans sous-agent, avec un contrôle complet, une publication Pages et un essai
 Safari par lot. Actualiser le relais après chaque lot et enchaîner.
 
 Le [point de reprise du 29 décembre](docs/typescript-migration/lots/SESSION-2026-12-29-zero-js.md)
-consigne les sept modules mobiles déjà typés et leurs 41 tests ciblés, le
+consigne les neuf modules mobiles déjà typés et leurs 291 tests ciblés, le
 reclassement du worker et l’inventaire restant de P07. Deux sources manuelles
 du lot initial restent.
 

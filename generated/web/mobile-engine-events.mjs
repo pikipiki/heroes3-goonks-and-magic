@@ -1,7 +1,10 @@
 import { watchState } from './engine/engine-state.mjs'
 import { checkBattleState } from './engine/state-check.mjs'
+import { getLanguage } from './locale-state.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
 const MOBILE_NOTICE = 'goonk-notice'
 const OUTSIDE_GAME = ['menu', 'lobby', 'load']
+const FAILED_LAUNCH_NOTICE_DURATION = 10_000
 function isMobileEngineState(candidate) {
   return candidate !== null && typeof candidate.mode === 'string'
 }
@@ -33,4 +36,35 @@ export function watchMobileNotice(notify) {
   }
   window.addEventListener(MOBILE_NOTICE, receive)
   return unsubscribe
+}
+export function createMobileStateGate({
+  root,
+  lobby,
+  loading,
+  feedback,
+  launch,
+  exchange,
+  notify,
+  syncScene,
+}) {
+  function holdsState(next, refresh) {
+    const lobbyHeld = !refresh && lobby.observe(next)
+    const starting = feedback.starting || lobby.isStarting()
+    if (loading.update(next, { starting })) {
+      feedback.clear()
+      lobby.abandon()
+      const message = readMessage('mobileShell.launchFailed', getLanguage())
+      notify(message, FAILED_LAUNCH_NOTICE_DURATION)
+    }
+    if (root.dataset.uiLoading === 'true') {
+      syncScene()
+    }
+    if (lobbyHeld || (feedback.starting && next.mode === 'menu')) {
+      return true
+    }
+    feedback.observe(next)
+    launch.observe(next)
+    return exchange.hold(next)
+  }
+  return holdsState
 }

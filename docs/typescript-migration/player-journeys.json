@@ -376,6 +376,7 @@
       "area": "Démarrage et stockage",
       "code": [
         "web/mobile-viewport.mjs",
+        "web/mobile-scene-frame.mjs",
         "web/mobile-viewport-recovery.mjs",
         "web/mobile-viewport-lifecycle.mjs",
         "web/audio-recovery.mjs"
@@ -3650,6 +3651,7 @@
         "web/mobile-pointer.mjs",
         "web/mobile-portrait-battle.mjs",
         "web/mobile-scene-input.mjs",
+        "web/mobile-scene-layout.mjs",
         "web/battle-dual-view.mjs",
         "web/battle-dual-geometry.mjs",
         "web/battle-dual-input.mjs",

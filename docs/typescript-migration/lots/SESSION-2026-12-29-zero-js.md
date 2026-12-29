@@ -10,9 +10,9 @@ Un pilote sous 15 réussites sur 20 est rejoué après amélioration de la deman
 Si DeepSeek ne répond plus ou si le solde est vide, poursuivre directement.
 Aucun appel de cette session. La publication du serveur du relais requiert un accord distinct.
 
-Prochaine action, extraire les transitions et la coordination du montage
-restées dans `web/mobile.mjs`, puis déplacer l’entrée vers TypeScript.
-Le worker sera ensuite publié seul.
+Prochaine action, extraire les commandes qui modifient l’état de jeu et le
+cycle des panneaux du montage restant dans `web/mobile.mjs`, puis déplacer
+l’entrée vers TypeScript. Le worker sera ensuite publié seul.
 
 ## Tri des pull requests
 
@@ -41,8 +41,12 @@ viewport et la création de la commande de vue de la ville.
 `mobile-battle-camera` possède le réglage de la vue, la synchronisation
 verticale du moteur et la géométrie peinte. `mobile-pointer` possède l’ouverture
 et l’expiration de l’infobulle tactile et transmet les actions moteur.
-Neuf suites ciblées passent, avec 41 tests et 100 % aux quatre mesures pour les
-sept sorties. Les vérifications TypeScript strictes navigateur et qualité,
+Le filtrage des transitions rejoint `mobile-engine-events`.
+`mobile-scene-layout` rassemble le cadrage de la carte, de la ville et du
+combat. `mobile-scene-frame` orchestre les couches de rendu et leur ordre
+d’affichage, y compris les reprises après un changement de fenêtre.
+Les 80 suites ciblées totalisent 291 tests et les neuf sorties atteignent
+100 % aux quatre mesures. Les vérifications TypeScript strictes navigateur et qualité,
 le lint indexé et la réconciliation G0 passent. Les 60 tests du registre
 DeepSeek passent. Le lot complet doit encore rejouer les témoins historiques
 de `web/mobile.mjs` sur le code exact.

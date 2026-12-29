@@ -762,6 +762,7 @@
   "mobileShell.hero": "Hero",
   "mobileShell.inspectCreature": "Creature details",
   "mobileShell.label": "Heroes Goonk touch",
+  "mobileShell.launchFailed": "The game could not start. You are back at the menu. Check your connection, then try again.",
   "mobileShell.mobileView": "Mobile view",
   "mobileShell.navigation": "Game actions",
   "mobileShell.overview": "Battlefield overview",

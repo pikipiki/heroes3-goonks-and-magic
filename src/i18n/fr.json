@@ -762,6 +762,7 @@
   "mobileShell.hero": "Héros",
   "mobileShell.inspectCreature": "Creature details",
   "mobileShell.label": "Heroes Goonk tactile",
+  "mobileShell.launchFailed": "La partie n’a pas pu démarrer. Te voilà de retour au menu. Vérifie ta connexion, puis réessaie.",
   "mobileShell.mobileView": "Vue mobile",
   "mobileShell.navigation": "Actions du jeu",
   "mobileShell.overview": "Vue d’ensemble du champ de bataille",
