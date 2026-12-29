@@ -12900,16 +12900,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/interaction-policy-characterization.test.mjs": {
-    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50646323377; remote validation pending",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/interaction-policy-severity.test.mjs": {
-    "evidence": "generic characterization or authentic coverage replay contract; cumulative qualification pending",
-    "owner": "migration",
-    "role": "active_test"
-  },
   "tests/quality/jsx-a11y-props.mts": {
     "control": "vitest",
     "evidence": "ESLint accessibility rule and focused Vitest cases",
@@ -20210,5 +20200,17 @@
     "owner": "quality",
     "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
     "javascriptPredecessor": "tests/quality/hidden-rules-characterization.test.mjs"
+  },
+  "tests/quality/interaction-policy-characterization.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/interaction-policy-characterization.test.mjs"
+  },
+  "tests/quality/interaction-policy-severity.test.mts": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/interaction-policy-severity.test.mjs"
   }
 }

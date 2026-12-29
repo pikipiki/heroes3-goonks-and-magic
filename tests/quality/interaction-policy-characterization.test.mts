@@ -7,7 +7,23 @@ import {
   testInteractionRules,
 } from './test-interaction-policy.mjs'
 
-const problems = (source, rules) => {
+import type { Rule } from 'eslint'
+import type { TestRuleEntries } from './test-interaction-policy.mjs'
+
+declare const Object: Omit<ObjectConstructor, 'assign'> & {
+  assign(
+    target: TestRuleEntries,
+    ...sources: TestRuleEntries[]
+  ): TestRuleEntries
+}
+
+const problems: (
+  source: string,
+  rules: Record<string, Rule.RuleModule>,
+) => { ruleId: string | null; messageId: string | undefined }[] = (
+  source,
+  rules,
+) => {
   const linter = new Linter()
 
   return linter
@@ -16,7 +32,10 @@ const problems = (source, rules) => {
         languageOptions: { ecmaVersion: 'latest', sourceType: 'module' },
         plugins: { probe: { rules } },
         rules: Object.fromEntries(
-          Object.keys(rules).map((name) => [`probe/${name}`, 'error']),
+          Object.keys(rules).map<[string, Linter.RuleEntry]>((name) => [
+            `probe/${name}`,
+            'error',
+          ]),
         ),
       },
     ])
@@ -86,7 +105,7 @@ it('keeps the interaction recommendation severities blocking and explicit except
     {},
     ...interactionPolicy.map((policy) => policy.rules),
   )
-  const severities = Object.values(rules).map((setting) =>
+  const severities = Object.values(rules).map((setting): unknown =>
     Array.isArray(setting) ? setting[0] : setting,
   )
 

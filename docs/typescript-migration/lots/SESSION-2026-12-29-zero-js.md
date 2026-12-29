@@ -1840,3 +1840,10 @@ React conservent leurs 55 cas et leur AST exécutable. Le projet qualité
 strict passe. Le lot totalise 85 ports et laisse 1051 fichiers
 JavaScript actifs. Le témoin de politique d’interaction reste en reprise
 pour le retour de `Object.assign` et le contrat du plugin ESLint.
+
+Les deux tests de la politique d’interaction ESLint sont portés avec
+leurs 19 cas exacts. La déclaration des règles reprend les signatures
+ESLint. Le type local de `Object.assign` décrit la fusion des tables de
+règles utilisée par le témoin. Les 154 cas complémentaires et le
+strict passent. Le lot totalise 87 ports et laisse 1049 fichiers
+JavaScript actifs. Poursuivre les corrections de la troisième vague.
