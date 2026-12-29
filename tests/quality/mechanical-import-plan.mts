@@ -133,6 +133,11 @@ export function planMechanicalImports(
       continue
     }
 
+    if (path.endsWith('.d.mts')) {
+      updates.set(path, result.text)
+      continue
+    }
+
     const annotated = moved && proposals.has(path)
     const hasJsx = path.endsWith('.jsx') || path.endsWith('.tsx')
     const typed = /\.[mc]ts$/u.test(path) || annotated

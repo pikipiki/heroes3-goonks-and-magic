@@ -13,6 +13,10 @@ Les interventions directes se limitent aux helpers et contrats qui
 débloqueront plusieurs fichiers, aux fichiers résiduels après deux
 corrections, puis à C01–C04 et P10.
 
+Le planificateur P08 sait déplacer les références des déclarations
+`.d.mts`. Quatre outils ont encore des importateurs gelés. Leur
+traitement doit préserver les chemins attendus par ces importateurs.
+
 Traiter d’abord les helpers et les contrats de mocks dans l’ordre
 de leurs dépendances. Pour chaque envoi, fournir les diagnostics
 TypeScript strict de la copie `.mts` avec leurs positions, ainsi que

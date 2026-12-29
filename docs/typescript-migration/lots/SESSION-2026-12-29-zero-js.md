@@ -1571,3 +1571,21 @@ passe sous Chromium, y compris les bornes, le clavier et le
 changement de stock. Le strict du projet qualité passe.
 La qualification complète du lot reste à déclencher après
 intégration de ses ports.
+
+## Préparation des outils P08
+
+Le planificateur déplace les références de types dans les
+déclarations `.d.mts` sans les donner à l’effaceur de code
+exécutable. Le rejeu de la liste des outils trouve 231 fichiers
+actifs à actualiser, dont une déclaration, et quatre chemins
+importés par les archives. Les trois tests du déplacement
+d’imports et le projet qualité strict passent. Le lot compte
+toujours 58 ports et 1078 fichiers JavaScript actifs.
+
+Les diagnostics et les témoins directs sont dans
+`/private/tmp/goonk-261229-deepseek-flash-v3/preparation-p08-outils`.
+Sur la base existante, 803 cas Vitest passent et quatre échouent.
+Les échecs concernent les preuves G2, le workflow de qualification
+et le chemin canonique du répertoire temporaire sur macOS. Seize
+des 19 suites Node passent. Consulter ces preuves pour retenir les
+outils dont les témoins sont verts et garder les cas rouges à part.
