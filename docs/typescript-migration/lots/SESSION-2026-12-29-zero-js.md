@@ -1700,3 +1700,13 @@ reçu réconcilié du lot P08 et revérifie les sources avant d’envoyer
 les candidats. Le SHA-256 de `candidats.json` est
 `e662c8d63d3399b0d0e31776847e0dff992eb42c7756f2197d1f507f0760dfda`.
 Les portes de rejeu et de qualification restent requises.
+
+
+La préparation `ccc6438b3` ajoute le témoin d’affichage du mithril
+avec le même AST et les deux cas verts après retrait du JavaScript.
+Elle compte 99 ports pour 1037 fichiers JavaScript actifs. Les
+reçus `52601172397`, `52601904173` et `52602527133` ont été
+réconciliés. Le contrôle `verifier-rejeu-apres-retrait.py` a été
+vérifié sur trois suites Node et deux suites Vitest déjà portées.
+L’audit groupé attend l’intégration de la quatrième vague. La
+consolidation de la cinquième est en file après le rejeu de ses offres.

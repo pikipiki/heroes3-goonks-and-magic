@@ -117,8 +117,8 @@ sur la révision, en `.mts` sur la branche actuelle. Le port
 32 cas, dont ceux de l’observateur et des preuves G2. Le rejeu groupé
 P08 vérifie six empreintes et 26 cas pour ce port.
 La branche de préparation réunit ces ports et la troisième vague
-sur `a31c8a131`. Elle compte 98 ports et 1038 fichiers JavaScript
-actifs. Les trois derniers témoins passent leurs cinq cas après
+sur `ccc6438b3`. Elle compte 99 ports et 1037 fichiers JavaScript
+actifs. Les quatre derniers témoins passent leurs sept cas après
 retrait du JavaScript, avec le même AST et les mêmes noms. Les douze
 cas du rejeu avec l’inventaire ERA passent sans saut sur `1bc698cf1`.
 Le correctif partagé conserve la vérification des empreintes et est
