@@ -2494,8 +2494,18 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/mobile-battle-selection.mjs": {
+    "evidence": "src/browser/mobile-battle-selection.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/mobile-battle-view.mjs": {
     "evidence": "src/browser/mobile-battle-view.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/mobile-chrome.mjs": {
+    "evidence": "src/browser/mobile-chrome.mts",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -2586,6 +2596,11 @@
   },
   "generated/web/mobile-shell.mjs": {
     "evidence": "src/browser/mobile-shell.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/mobile-state-update.mjs": {
+    "evidence": "src/browser/mobile-state-update.mts",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -5423,9 +5438,21 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/mobile-battle-selection.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-battle-confirmation.dom.test.mjs et tests/quality/mobile-battle-ground-spell.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/mobile-battle-view.mts": {
     "control": "emitted",
     "evidence": "tests/quality/mobile-battle-view-mount.dom.test.mjs et tests/quality/mobile-battle-rotation.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-chrome.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-menus-and-map.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5534,6 +5561,12 @@
   "src/browser/mobile-shell.mts": {
     "control": "emitted",
     "evidence": "tests/quality/mobile-shell.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-state-update.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-menus-and-map.dom.test.mjs et tests/quality/mobile-town-and-battle.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },

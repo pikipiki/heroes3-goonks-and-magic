@@ -70,11 +70,24 @@ export function calledControls(command, context) {
     [...complete.matchAll(/[\w-]+-e2e\b/gu)].map(([name]) => name),
   )
   const filters = vitestFilters(complete)
-  const nodeSuite = complete.includes('--test tests/*.test.mjs')
+  const typedNodeSuite = complete.includes("--test 'tests/*.test.{mjs,mts}'")
+  const legacyNodeSuite = complete.includes('--test tests/*.test.mjs')
   return (file) => {
-    const journey = /^work\/browser-tests\/([\w-]+)\.mjs$/u.exec(file)?.[1]
-    if (journey) return journeys.has(journey)
-    if (/^tests\/[\w-]+\.test\.mjs$/u.test(file)) return nodeSuite
+    const journey = /^work\/browser-tests\/([\w-]+)\.(m[jt]s)$/u.exec(file)
+    if (journey) {
+      const [, name, extension] = journey
+      const invokesTypeScript =
+        complete.includes('retry-browser-crash.mjs') || complete.includes(file)
+      const hasEntry = extension === 'mjs' || invokesTypeScript
+
+      return journeys.has(name) && hasEntry
+    }
+    const nodeExtension = /^tests\/[\w-]+\.test\.(m[jt]s)$/u.exec(file)?.[1]
+    if (nodeExtension) {
+      const legacyTest = legacyNodeSuite && nodeExtension === 'mjs'
+
+      return typedNodeSuite || legacyTest
+    }
     if (!/^tests\/quality\/[\w.-]+\.test\.m[jt]s$/u.test(file)) return false
     return filters.some(
       (names) => !names.length || names.some((name) => file.includes(name)),

@@ -476,7 +476,9 @@
         "web/mobile.mjs",
         "web/mobile-sheet.mjs",
         "web/mobile-shell.mjs",
+        "web/mobile-chrome.mjs",
         "web/mobile-shell-mount.mjs",
+        "web/mobile-state-update.mjs",
         "web/screen-orders.mjs",
         "web/root-size.mjs",
         "web/touch-geometry.mjs",
@@ -1729,6 +1731,7 @@
       "area": "Carte d’aventure",
       "code": [
         "web/game-calendar.mjs",
+        "web/mobile-chrome.mjs",
         "web/mobile.mjs",
         "web/action-feedback.mjs"
       ],
@@ -3647,6 +3650,7 @@
       "area": "Combat",
       "code": [
         "web/mobile-battle-camera.mjs",
+        "web/mobile-battle-selection.mjs",
         "web/mobile-battle-view.mjs",
         "web/mobile-engine-events.mjs",
         "web/mobile-orders.mjs",

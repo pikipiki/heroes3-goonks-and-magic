@@ -16,6 +16,10 @@ Au point de départ, il recense 50 `active_source`, 96 `active_tool`,
 Les 1 034 `historical_evidence`, les 28 sorties `generated_reproducible`
 sous `scripts/` et `work/vcmi-wasm/lib/html5/mini-lz4.js` sont gelés.
 Leurs fichiers et les empreintes historiques ERA restent intacts.
+Les preuves de parcours reconnaissent la découverte Node des tests
+`.test.mjs` et `.test.mts`, dans la commande de qualification.
+Le lanceur des parcours accepte le fichier TypeScript après conversion du
+fichier JavaScript et reconnaît le chemin canonique de son entrée sur Mac.
 
 Publier dans l’ordre le mobile (A), le worker Pages seul (B), puis les
 trois ponts natifs P07 (C). Préparer le lot suivant durant la CI et lancer
@@ -96,7 +100,7 @@ Préserver les branches, les sauvegardes, tous les tests et leurs seuils.
 Préparer et vérifier le serveur Node sans le mettre en ligne.
 
 Le [point de reprise du 29 décembre](docs/typescript-migration/lots/SESSION-2026-12-29-zero-js.md)
-consigne les dix modules mobiles typés et leurs 293 tests ciblés, le
+consigne les modules mobiles typés et leurs contrôles, le
 reclassement du worker et l’inventaire restant de P07. Deux sources manuelles
 du lot initial restent, ainsi que trois ponts JavaScript natifs recensés en P07.
 

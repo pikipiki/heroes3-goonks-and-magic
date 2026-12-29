@@ -1,11 +1,35 @@
+import { fileURLToPath } from 'node:url'
 import { expect, test, vi } from 'vitest'
-import { runWithBrowserRetry } from '../../work/browser-tests/retry-browser-crash.mjs'
+import {
+  browserScript,
+  runWithBrowserRetry,
+} from '../../work/browser-tests/retry-browser-crash.mjs'
 
 const crash = {
   status: 1,
   stderr:
     '[cause]: locator.evaluateAll: Target page, context or browser has been closed\n',
 }
+
+test('uses the migrated TypeScript path when an old shell entry point remains', () => {
+  const typed = fileURLToPath(
+    new URL('../../work/browser-tests/home-menu-actions.mts', import.meta.url),
+  )
+  const legacy = typed.replace(/\.mts$/u, '.mjs')
+  const existing = fileURLToPath(
+    new URL(
+      '../../work/browser-tests/retry-browser-crash.mjs',
+      import.meta.url,
+    ),
+  )
+  const spawn = vi.fn(() => ({ status: 0 }))
+
+  runWithBrowserRetry(legacy, [], spawn)
+
+  expect(spawn.mock.calls[0][1]).toEqual([typed])
+  expect(browserScript(typed)).toBe(typed)
+  expect(browserScript(existing)).toBe(existing)
+})
 
 test('runs a passing browser test once', () => {
   const spawn = vi.fn(() => ({ status: 0, stderr: '' }))

@@ -1,12 +1,21 @@
 import { spawnSync } from 'node:child_process'
+import { existsSync, realpathSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 export const browserCrash =
   /Target page, context or browser has been closed|Target crashed|Browser has been disconnected/
 
+export function browserScript(script) {
+  const typed = script.replace(/\.mjs$/u, '.mts')
+  const hasLegacy = typed === script || existsSync(script)
+
+  return !hasLegacy && existsSync(typed) ? typed : script
+}
+
 export function runWithBrowserRetry(script, args = [], spawn = spawnSync) {
+  const entry = browserScript(script)
   for (const attempt of [1, 2]) {
-    const result = spawn(process.execPath, [script, ...args], {
+    const result = spawn(process.execPath, [entry, ...args], {
       encoding: 'utf8',
       stdio: ['ignore', 'inherit', 'pipe'],
     })
@@ -22,7 +31,12 @@ export function runWithBrowserRetry(script, args = [], spawn = spawnSync) {
   }
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+const entryPath = process.argv[1]
+if (
+  entryPath &&
+  existsSync(entryPath) &&
+  realpathSync(entryPath) === fileURLToPath(import.meta.url)
+) {
   const [script, ...args] = process.argv.slice(2)
   process.exitCode = runWithBrowserRetry(script, args)
 }

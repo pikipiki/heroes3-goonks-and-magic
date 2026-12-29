@@ -25,3 +25,58 @@ export function mountMobileShell() {
   play.append(townZoom)
   return { root, sheet, body, sheetMount, rootSize, viewportAnchor, townZoom }
 }
+export function mountMobilePanels(options) {
+  const { root, resources, battleTeamActions, overview, townZoom, toast } =
+    options
+  const navigation = required(
+    root.querySelector('.mobile-nav'),
+    'mobile navigation',
+  )
+  const battlePanel = required(
+    root.querySelector('.battle-panel'),
+    'battle panel',
+  )
+  const battleSelection = required(
+    battlePanel.querySelector('.battle-selection'),
+    'battle selection',
+  )
+  const menu = required(root.querySelector('.mobile-menu'), 'mobile menu')
+  const unitSubtitle = required(
+    root.querySelector('.battle-unit-sub'),
+    'battle unit subtitle',
+  )
+  const unitStats = required(
+    root.querySelector('.battle-unit-stats'),
+    'battle unit statistics',
+  )
+  const unitSubMount = createPanelMount(unitSubtitle, root)
+  const unitStatsMount = createPanelMount(unitStats, root)
+  const battlePanelMount = createPanelMount(battlePanel, root)
+  const resourcesMount = createPanelMount(resources, root)
+  const teamMount = createPanelMount(battleTeamActions, root)
+  const overviewMount = createPanelMount(overview, root)
+  const townZoomMount = createPanelMount(townZoom, root)
+  const toastMount = createPanelMount(toast, root)
+  const menuMount = createPanelMount(menu, root)
+  const navMount = createPanelMount(navigation, root)
+  menuMount.show()
+  navMount.show()
+  return {
+    navigation,
+    battlePanel,
+    battleSelection,
+    menu,
+    unitSubtitle,
+    unitStats,
+    unitSubMount,
+    unitStatsMount,
+    battlePanelMount,
+    resourcesMount,
+    teamMount,
+    overviewMount,
+    townZoomMount,
+    toastMount,
+    menuMount,
+    navMount,
+  }
+}

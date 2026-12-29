@@ -29,7 +29,14 @@ export type BattlePointChoice =
     }
   | {
       readonly kind: 'ordered'
-      readonly order: 'spell' | 'action'
+      readonly order: 'spell'
+      readonly point: BattlePoint
+      readonly hex: number
+      readonly moving: false
+    }
+  | {
+      readonly kind: 'ordered'
+      readonly order: 'action'
       readonly point: BattlePoint
       readonly hex: number | undefined
       readonly moving: boolean

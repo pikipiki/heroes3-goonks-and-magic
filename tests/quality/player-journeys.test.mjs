@@ -136,6 +136,34 @@ it('follows package scripts and Vitest filters to the called files', () => {
   expect(lifecycle('tests/autosave.test.mjs')).toBe(false)
 })
 
+it('distinguishes the root Node discovery globs for JavaScript and TypeScript', () => {
+  const typed = calledControls("node --test 'tests/*.test.{mjs,mts}'", context)
+  const legacy = calledControls('node --test tests/*.test.mjs', context)
+
+  expect(typed('tests/autosave.test.mjs')).toBe(true)
+  expect(typed('tests/autosave.test.mts')).toBe(true)
+  expect(legacy('tests/autosave.test.mjs')).toBe(true)
+  expect(legacy('tests/autosave.test.mts')).toBe(false)
+  expect(typed('tests/quality/autosave-runtime.test.mts')).toBe(false)
+})
+
+it('recognizes migrated browser journeys through the retry runner', () => {
+  const file = 'work/browser-tests/map-rail-fit-e2e.mts'
+  const wrapper = calledControls(
+    'node work/browser-tests/retry-browser-crash.mjs work/browser-tests/map-rail-fit-e2e.mjs',
+    context,
+  )
+  const legacy = calledControls(
+    'node work/browser-tests/map-rail-fit-e2e.mjs',
+    context,
+  )
+  const typed = calledControls(`node ${file}`, context)
+
+  expect(wrapper(file)).toBe(true)
+  expect(legacy(file)).toBe(false)
+  expect(typed(file)).toBe(true)
+})
+
 it('finds a real engine journey only in the lists of the engine job', () => {
   const file = 'work/browser-tests/new-game-in-session-e2e.mjs'
   const workflow = context.read('.github/workflows/qualify-lot.yml')

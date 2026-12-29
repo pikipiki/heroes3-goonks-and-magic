@@ -20,6 +20,8 @@ gelés. La sélection des lots se construit avec `scope-reconcile.mjs
 --javascript-scope`. La découverte Node garde les 318 fichiers racine et
 inclut désormais les futurs `.test.mts`. La normalisation exacte de la
 commande Node maintient les empreintes des preuves du gestionnaire de paquets.
+La matrice des parcours reconnaît les deux sélecteurs et distingue le
+sélecteur historique, qui exécute seulement les tests JavaScript.
 L’ancien et le nouveau sélecteur ont exécuté chacun 1 036 tests, avec
 991 réussites, 42 sauts et les trois mêmes échecs du port mobile en cours
 (source127, bannières de ville et contrat paysage). Rejouer ces preuves
@@ -61,6 +63,23 @@ est lancée. Le contrôle TypeScript préservera les imports d’exécution
 Prochaine action, terminer le typage des transitions d’écran et de la
 coordination restante dans `web/mobile.mjs`, puis déplacer l’entrée vers
 TypeScript. Le worker sera ensuite publié seul.
+
+## Montage mobile, point de contrôle
+
+`mobile-state-update` possède les transitions d’écran, les accusés de
+déplacement et l’ordre de rafraîchissement. `mobile-shell-mount` monte les
+panneaux, `mobile-battle-selection` décide et transmet les actions de ciblage,
+et `mobile-chrome` coordonne les ressources, le calendrier et les menus.
+Le contrat natif du paysage vérifie le montage de la coque et la langue
+d’origine. Les deux témoins natifs ERA doivent encore être rejoués sur la
+version achevée. Tous les fichiers d’archives et leurs empreintes sont préservés.
+Les 303 tests ciblés passent. Le contrat de ciblage distingue l’identifiant
+requis d’un sort de celui d’une action ordinaire. Les 61 tests ciblés après
+cette précision passent, avec 100 % aux quatre mesures pour le ciblage.
+Le lanceur des parcours reconnaît une entrée `.mts` après le remplacement du
+fichier `.mjs` et résout les chemins symboliques de macOS à son lancement.
+Prochaine action, intégrer le rendu de la navigation déjà préparé en
+TypeScript, puis poursuivre le découpage du montage.
 
 ## Tri des pull requests
 

@@ -3,11 +3,7 @@ import {
   forgetBattlePictures,
 } from './engine/engine-pictures.mjs'
 import { enableDisplay, panMap, sendOrder } from './engine/engine-gate.mjs'
-import {
-  sceneHint as describeScene,
-  sceneTitle,
-  turnCountdown,
-} from './scene-texts.mjs'
+import { sceneHint as describeScene, turnCountdown } from './scene-texts.mjs'
 import { bindMobileViewportLifecycle } from './mobile-viewport-lifecycle.mjs'
 import {
   createMobileStateGate,
@@ -33,13 +29,13 @@ import {
   useKingdomChrome,
   setClickHandler,
 } from './ui/material-components.mjs'
-import { clearRenderedNodes, renderPreparedNodes } from './ui/render.mjs'
+import { renderPreparedNodes } from './ui/render.mjs'
 import {
   readMessage,
   showBattleInspectionSheet,
   showRecruitAmountSummary,
 } from './ui/mui-runtime.mjs'
-import { mountMobileShell } from './mobile-shell-mount.mjs'
+import { mountMobilePanels, mountMobileShell } from './mobile-shell-mount.mjs'
 import { createBattlePanel } from './battle-panel.mjs'
 import { isSelectedUnit } from './battle-shown-unit.mjs'
 import { chooseTarget, targetPickerNodes } from './battle-target-picker.mjs'
@@ -52,7 +48,6 @@ import {
 import { mapTwoClicks } from './map-click-preferences.mjs'
 import { createCaveBuilder } from './cave-builder.mjs'
 import { battleOneClick } from './battle-preferences.mjs'
-import { chooseBattlePoint } from './battle-point-choice.mjs'
 import { connectMobileSceneInput } from './mobile-scene-input.mjs'
 import { createDetailCamera, limitZoom } from './scene-camera.mjs'
 import { paintBattleMarks, paintBattlePreviews } from './battle-marks.mjs'
@@ -128,8 +123,11 @@ import { protectBattleControls } from './battle-controls.mjs'
 import { createBattleDirector } from './battle-director.mjs'
 import { createMobileBattleViewControl } from './mobile-battle-view.mjs'
 import { createMobileBattleCamera } from './mobile-battle-camera.mjs'
+import { createMobileBattleSelection } from './mobile-battle-selection.mjs'
 import { createMobilePointer } from './mobile-pointer.mjs'
 import { createMobileOrders } from './mobile-orders.mjs'
+import { createMobileChrome } from './mobile-chrome.mjs'
+import { createMobileStateUpdate } from './mobile-state-update.mjs'
 import { createMobileSceneActions } from './mobile-scene-actions.mjs'
 import { battleGuidance } from './battle-guidance.mjs'
 import { createBattleDualView } from './battle-dual-view.mjs'
@@ -137,7 +135,6 @@ import { createCreaturePresentation } from './creature-presentation.mjs'
 import { connectOverviewControls } from './map-overview-controls.mjs'
 import { createMapPan, enableFullscreenOnPlay } from './mobile-viewport.mjs'
 import { createMobileTavern } from './mobile-tavern.mjs'
-import { renderResources } from './resources.mjs'
 import { createTownPortrait, supportsTownPortrait } from './town-portrait.mjs'
 import { createTownBuildingMenu } from './town-building-menu.mjs'
 import { battleCapabilities } from './battle-phase.mjs'
@@ -185,8 +182,6 @@ function mount() {
   })
   enableFullscreenOnPlay()
   const updateCalendar = createGameCalendar(root)
-  const mountPanel = (selector) =>
-    createPanelMount(root.querySelector(selector), root)
   const resources = root.querySelector('.mobile-resources'),
     amountBox = root.querySelector('.mobile-recruit-amount'),
     toast = root.querySelector('.toast-mobile'),
@@ -213,24 +208,31 @@ function mount() {
   })
   sceneLabels.labelTownZoom(true)
   const sceneSize = createCanvasSizer()
-  const nav = root.querySelector('.mobile-nav'),
-    battlePanel = root.querySelector('.battle-panel'),
-    battleSelection = battlePanel.querySelector('.battle-selection'),
-    menu = root.querySelector('.mobile-menu'),
-    unitSub = root.querySelector('.battle-unit-sub'),
-    unitStats = root.querySelector('.battle-unit-stats')
-  const unitSubMount = mountPanel('.battle-unit-sub'),
-    unitStatsMount = mountPanel('.battle-unit-stats'),
-    battlePanelMount = mountPanel('.battle-panel'),
-    resourcesMount = mountPanel('.mobile-resources'),
-    teamMount = mountPanel('.battle-team-actions'),
-    overviewMount = mountPanel('#mobile-overview'),
-    townZoomMount = createPanelMount(townZoom, root),
-    toastMount = mountPanel('.toast-mobile'),
-    menuMount = mountPanel('.mobile-menu'),
-    navMount = mountPanel('.mobile-nav')
-  menuMount.show()
-  navMount.show()
+  const {
+    navigation: nav,
+    battlePanel,
+    battleSelection,
+    menu,
+    unitSubtitle: unitSub,
+    unitStats,
+    unitSubMount,
+    unitStatsMount,
+    battlePanelMount,
+    resourcesMount,
+    teamMount,
+    overviewMount,
+    townZoomMount,
+    toastMount,
+    menuMount,
+    navMount,
+  } = mountMobilePanels({
+    root,
+    resources,
+    battleTeamActions,
+    overview,
+    townZoom,
+    toast,
+  })
   const syncBattleSelection = () => {
     const landscape = rootSize.width > rootSize.height
     if (landscape) {
@@ -624,39 +626,23 @@ function mount() {
     if (next.mode === 'recruit' && state.mode === 'dialog') recruitment.forget()
   }
 
-  function updateShell() {
-    screenTitle.textContent = sceneTitle(state)
-    const hasResources = renderResources(
-      resources,
-      state.resources,
-      state.resourceTypes,
-    )
-    resourcesMount.toggle(hasResources)
-    sceneControls.setResources(hasResources)
-    sceneControls.update(state)
-    root.dataset.hasResources = String(
-      hasResources && !['battle', 'hero', 'hero-exchange'].includes(state.mode),
-    )
-    updateCalendar(state, mobileSheet.currentKind() === 'weekly-recruits')
-    const menuVisible = [
-      'menu',
-      'lobby',
-      'load',
-      'campaign',
-      'connecting',
-    ].includes(state.mode)
-    navMount.toggle(state.mode !== 'campaign')
-    if (menuVisible) menuMount.show()
-    if (!menuVisible && menuMount.mounted) {
-      clearRenderedNodes(menu)
-      delete menu.dataset.kind
-      menuMount.hide()
-    }
-    if (['menu', 'connecting'].includes(state.mode)) home.update(state.mode)
-    if (state.mode === 'load') savedGames.update(state)
-    lobbySetup.update(state)
-    if (state.mode === 'campaign') campaignCatalogue.update(state)
-  }
+  const updateShell = createMobileChrome({
+    root,
+    title: screenTitle,
+    resources,
+    menu,
+    resourcesMount,
+    navigationMount: navMount,
+    menuMount,
+    sceneControls,
+    current: () => state,
+    recruitsOpen: () => mobileSheet.currentKind() === 'weekly-recruits',
+    updateCalendar,
+    home,
+    lobby: lobbySetup,
+    savedGames,
+    campaignCatalogue,
+  })
 
   function enterScreen() {
     battleTargetPicker = false
@@ -754,54 +740,50 @@ function mount() {
     }
   }
 
-  function update(next, refresh = false) {
-    if (holdsState(next, refresh)) return
-    if (
-      !['battle', 'dialog'].includes(next.mode) &&
-      !(next.mode === 'spellbook' && next.spellbook?.inCombat) &&
-      !(next.mode === 'creature' && next.creatureUnit?.inCombat)
-    )
+  const updateMobileState = createMobileStateUpdate({
+    current: () => state,
+    accept: (next) => {
+      state = next
+    },
+    hold: holdsState,
+    endBattleSession: () => {
       battleSession = false
-    settleRecruitment(next)
-    const changedTurn = next.turn !== state.turn,
-      changedActor = next.activeStack !== state.activeStack,
-      changedPhase = !!next.tacticsMode !== !!state.tacticsMode
-    const change = next.mode !== state.mode
-    const changedSpell = !!next.spellTargeting !== !!state.spellTargeting
-    state = next
-    if (heroMove.settle(state)?.outcome === 'observed') {
+    },
+    settleRecruitment,
+    heroMove,
+    clearSelection: () => {
       selectedPoint = null
-      command(orderCodes.moveHero)
-    }
-    if (changedSpell) {
-      selectedPoint = null
+    },
+    clearBattleMove: () => {
       battleMove = false
-    }
-    spellRecovery.update(state)
-    autocombat.update(state)
-    root.dataset.mode = state.mode
-    window.goonkMobileState = state
-    if (
-      state.mode === 'map' &&
-      !state.heroName &&
-      state.heroes?.length &&
-      state.turn
-    )
-      command(orderCodes.selectHero, 0)
-    updateShell()
+    },
+    command,
+    refreshBattleOrders: () => {
+      spellRecovery.update(state)
+      autocombat.update(state)
+    },
+    publish: (next) => {
+      root.dataset.mode = next.mode
+      window.goonkMobileState = next
+    },
+    updateShell,
     // Keep the army sheet on screen until the creature presentation is ready.
-    if (
-      change &&
-      state.mode === 'creature' &&
-      mobileSheet.currentKind() === 'army'
-    )
+    restoreArmyAfterDetail: () => {
       detailReturn = 'army'
-    if (change) enterScreen()
-    if (state.mode === 'battle' && (change || changedActor || changedPhase))
-      followActor()
-    syncScene()
-    updateViews()
+    },
+    currentSheet: () => mobileSheet.currentKind(),
+    enterScreen,
+    followActor,
+    syncScene,
+    updateViews,
+    finish: finishUpdate,
+  })
 
+  function update(next, refresh = false) {
+    updateMobileState(next, refresh)
+  }
+
+  function finishUpdate(changedTurn, refresh) {
     if (state.mode === 'recruit') updateRecruitAmount()
     root.dataset.battleView = 'native'
     syncBattleView()
@@ -1227,7 +1209,6 @@ function mount() {
     armySheet.open()
   })
 
-  let quickOrderUntil = 0
   window.addEventListener('goonk-battle-click-preference', () => {
     if (state.mode === 'battle') {
       selectedPoint = null
@@ -1239,50 +1220,30 @@ function mount() {
     heroMove.forget()
     if (state.mode === 'map') selectedPoint = null
   })
-  function quickBattleOrder(point, hex, action, time) {
-    quickOrderUntil = time + 600
-    director.confirm(state, point)
-    selectedPoint = null
-    controls()
-    command(orderCodes.aimSpell, action, hex)
-  }
+  const selectPointInBattle = createMobileBattleSelection({
+    current: () => state,
+    capabilities: () => battleCapabilities(effectiveBattle()),
+    getPrevious: () => (battleMove ? selectedPoint : null),
+    setSelection: (point) => {
+      selectedPoint = point
+    },
+    setMoving: (moving) => {
+      battleMove = moving
+    },
+    spellPending: () => !!spellRecovery.pending,
+    vertical: verticalActive,
+    confirm: (point) => director.confirm(state, point),
+    pointer,
+    command,
+    notify,
+    renderPanel: renderBattlePanel,
+    renderControls: controls,
+  })
+
   function selectBattlePoint(point) {
-    const time = Date.now()
-    if (spellRecovery.pending || time < quickOrderUntil) return
-    const choice = chooseBattlePoint({
-      state,
-      capabilities: battleCapabilities(effectiveBattle()),
-      point,
-      previous: battleMove ? selectedPoint : null,
-      vertical: verticalActive(),
-      oneClick: battleOneClick(),
-    })
-    if (choice.kind === 'ignored') return
-    if (choice.kind === 'pressed') {
-      pointer(choice.point, 1)
-      return
-    }
-    if (choice.kind === 'refused') {
-      selectedPoint = null
-      notify(choice.notice)
-      return
-    }
-    selectedPoint = choice.point
-    battleMove = !!choice.moving
-    if (choice.kind === 'ordered') {
-      quickBattleOrder(
-        choice.point,
-        choice.hex,
-        choice.order === 'spell' ? 3 : 4,
-        time,
-      )
-      return
-    }
-    if (choice.notice) notify(choice.notice)
-    if (choice.kind === 'selected') pointer(selectedPoint, 0)
-    renderBattlePanel()
-    controls()
+    selectPointInBattle(point)
   }
+
   const sceneActions = createMobileSceneActions({
     current: () => state,
     getLayout: () => layout,
@@ -1492,7 +1453,7 @@ function mount() {
     )
     if (image) menu.style.setProperty('--welcome-image', `url("${image.url}")`)
   })
-  const sceneMount = mountPanel('#mobile-scene')
+  const sceneMount = createPanelMount(scene, root)
   sceneMount.show()
   controls()
   window.dispatchEvent(new Event('goonk-mobile-mounted'))
