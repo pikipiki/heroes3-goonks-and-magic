@@ -130,6 +130,8 @@ JSON reçoit directement un Buffer, cause fréquente des blocages de
 la quatrième vague. Elle attend la réconciliation du lot P08.
 Une sixième vague P09 de 50 sources et 349 cas est préparée derrière
 la cinquième. Elle attend son rapprochement et son rejeu.
+Six outils P08 supplémentaires sont préparés avec 52 cas de référence
+sur 13 suites. Leur envoi attend le rejeu de la sixième vague P09.
 Le harnais Playwright sur `e16280a6f` réduit de 710 le nombre net
 de diagnostics sur la sélection de 101 parcours étudiés.
 Les commits `a1ce89cf4` et `adc0424ec` appliquent aux offres Node

@@ -1742,3 +1742,15 @@ Sur `e16280a6f`, les quatre derniers ports ERA et l’inventaire
 passent leurs 16 cas sans saut. Le rapport TAP local
 `rejeu-era-preparation-e16280a6f.tap` porte le SHA-256
 `234c258444a45a73660883d354fc6fe4f27a204a07967179664423ebd1780edb`.
+
+
+Six outils P08 hors de la première sélection sont préparés dans
+`preparation-p08-suite`. Les sources correspondent à la branche
+publique P09 et à la copie `f1f5eda45`. Les 52 cas de leurs 13
+suites passent sur cette copie, avec les mêmes noms et résultats.
+Les deux rapports de données manquants ont été lus depuis Git et
+le module MUI a été généré localement à partir des sources.
+Le SHA-256 du plan est
+`1d335fb0e19a3a685c2cc9c01980349bc06d9fea59e59899333a92e79439388a`.
+Le lanceur `run-suite-p08-apres-sixieme.sh` attend le dernier reçu
+P09 réconcilié et vérifie à nouveau les six sources avant envoi.
