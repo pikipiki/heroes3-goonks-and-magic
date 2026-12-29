@@ -1625,3 +1625,8 @@ canonique, puis applique le strict et le lint sur ce même texte.
 Le nouvel essai dispose de sept ports initiaux rejoués à
 l’identique. Une huitième offre dépassait la limite de taille
 après formatage et suit son propre cycle de deux corrections.
+
+Les dossiers d’envoi incluent désormais les déclarations de types
+du dépôt référencées par les signatures. Les extraits sont tirés
+du code suivi par Git. La préparation des 50 dossiers garde leurs
+sources identiques et regroupe 277 références vérifiées.

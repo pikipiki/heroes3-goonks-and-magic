@@ -1,4 +1,4 @@
-import { execFileSync, spawnSync } from 'node:child_process'
+import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -13,13 +13,11 @@ import {
   virtualProject,
 } from './mechanical-typescript-project.mts'
 
-import { portableTypeDiagnostic } from './type-diagnostic-paths.mts'
+import { referenceSignatures } from './deepseek-reference-signatures.mts'
 
-import type { SourceFile, Symbol, TypeChecker } from 'typescript'
+import type { SourceFile } from 'typescript'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
-const MAX_CONTRACT_LENGTH = 12_000
-const trackedDeclaration = new Map<string, string | undefined>()
 const ACTIVE = z.object({
   active_source: z.array(z.string()),
   active_tool: z.array(z.string()),
@@ -51,127 +49,6 @@ function committedSource(filename: string): string {
   }
 
   return working
-}
-
-function exportedType(
-  symbol: Symbol,
-  source: SourceFile,
-  checker: TypeChecker,
-): string {
-  const aliased = Boolean(symbol.flags & typescript.SymbolFlags.Alias)
-  const target = aliased ? checker.getAliasedSymbol(symbol) : symbol
-  const exportedValue = Boolean(target.flags & typescript.SymbolFlags.Value)
-  const type = exportedValue
-    ? checker.getTypeOfSymbolAtLocation(target, source)
-    : checker.getDeclaredTypeOfSymbol(target)
-  const rendered = checker.typeToString(
-    type,
-    source,
-    typescript.TypeFormatFlags.NoTruncation,
-  )
-
-  return `${symbol.name}: ${rendered}`
-}
-
-function verifiedDeclaration(
-  filename: string,
-  working: string,
-): string | undefined {
-  if (!trackedDeclaration.has(filename)) {
-    const snapshot = spawnSync('git', ['show', 'HEAD:' + filename], {
-      cwd: ROOT,
-      encoding: 'utf8',
-    })
-    if (snapshot.error) {
-      throw snapshot.error
-    }
-
-    trackedDeclaration.set(
-      filename,
-      snapshot.status === 0 ? snapshot.stdout : undefined,
-    )
-  }
-
-  const committed = trackedDeclaration.get(filename)
-
-  return committed === working ? committed : undefined
-}
-
-function addProjectDeclarations(
-  symbol: Symbol,
-  references: Map<string, string>,
-): void {
-  for (const declaration of symbol.declarations ?? []) {
-    const file = declaration.getSourceFile()
-    const filename = relative(ROOT, file.fileName)
-    const ownTree = /^(?:src|scripts|tests|tools|work\/browser-tests)\//u.test(
-      filename,
-    )
-    const projectFile = ownTree && !filename.includes('/node_modules/')
-    if (
-      projectFile &&
-      file.isDeclarationFile &&
-      file.text.length <= MAX_CONTRACT_LENGTH
-    ) {
-      const committed = verifiedDeclaration(filename, file.text)
-      if (committed !== undefined) {
-        references.set(filename, committed)
-      }
-    }
-  }
-}
-
-function referenceSignatures(
-  source: SourceFile,
-  checker: TypeChecker,
-): Record<string, string> {
-  const references = new Map<string, string>()
-  for (const statement of source.statements) {
-    if (!typescript.isImportDeclaration(statement)) {
-      continue
-    }
-
-    const { importClause, moduleSpecifier } = statement
-    if (!importClause || !typescript.isStringLiteral(moduleSpecifier)) {
-      continue
-    }
-
-    const symbol = checker.getSymbolAtLocation(moduleSpecifier)
-    if (!symbol) {
-      continue
-    }
-
-    const bindings = importClause.namedBindings
-    const names = new Set(
-      bindings && typescript.isNamedImports(bindings)
-        ? bindings.elements.map(
-            ({ name, propertyName }) => (propertyName ?? name).text,
-          )
-        : [],
-    )
-    if (importClause.name) {
-      names.add('default')
-    }
-
-    const namespace = bindings && typescript.isNamespaceImport(bindings)
-    addProjectDeclarations(symbol, references)
-    const exports = checker.getExportsOfModule(symbol)
-    const selected = exports.filter(
-      (entry) => namespace || names.has(entry.name),
-    )
-    const signatures = selected.map((entry) =>
-      exportedType(entry, source, checker),
-    )
-    const contract = signatures.join('\n')
-    if (contract.length > 0) {
-      references.set(
-        moduleSpecifier.text,
-        portableTypeDiagnostic(contract).slice(0, MAX_CONTRACT_LENGTH),
-      )
-    }
-  }
-
-  return Object.fromEntries(references)
 }
 
 function dependencies(filename: string, known: ReadonlySet<string>): string[] {
@@ -272,7 +149,6 @@ function prepare(requested: readonly string[], output: string): void {
 
   const project = virtualProject(typed, compilerOptions())
   const errors = compilerDiagnostics(project)
-  const checker = project.getTypeChecker()
   const entries = []
   for (const [filename, source] of originals) {
     const target = filename.replace(/\.mjs$/u, '.mts')
@@ -287,7 +163,7 @@ function prepare(requested: readonly string[], output: string): void {
       output_path: target,
       source,
       diagnostics: errors.get(absolute) ?? [],
-      references: referenceSignatures(parsed, checker),
+      references: referenceSignatures(parsed, project),
       case_type_hints: literalCaseHints(parsed),
     })
   }

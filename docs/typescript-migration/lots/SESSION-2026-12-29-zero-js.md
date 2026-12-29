@@ -1351,3 +1351,13 @@ ce refus supplémentaire. Le dossier local
 le client principal terminé et réconcilié, utiliser
 `resume-formatted-pilot.py` pour soumettre cette seule offre à
 ses corrections 1 et 2, puis incorporer son résultat au score.
+
+Le premier tour de corrections du nouvel essai produit deux
+ports supplémentaires. Ils passent le rejeu sous Node 22. Le
+dernier tour reste actif. La préparation inclut désormais les
+déclarations suivies auxquelles les signatures renvoient, dont
+les contrats de préférences. La validation ciblée, le projet
+qualité strict et le lint passent. Le dossier local
+`vague50-restreinte/candidats-contrats-suivis.json` conserve ses
+50 entrées et leurs sources et enrichit les références de 153
+à 277. Le seuil du pilote reste nécessaire avant tout envoi.
