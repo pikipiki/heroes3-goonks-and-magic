@@ -841,3 +841,19 @@ AST et les contrats de test vérifiés sont disponibles pour les
 corrections du pilote. Les deux premières vagues sont réconciliées
 et la troisième est en cours. Un candidat mécanique de chargement
 a passé son rejeu et reste hors de l’arbre pendant le pilote.
+
+Le second lot est poussé sur `7d04d2b4c` avec 27 ports préparés
+et 1109 fichiers actifs encore en JavaScript. Le pilote Flash a
+livré 5 ports sur 20 après deux corrections. Le sixième port du
+commit vient de la passe mécanique de la suite de chargement.
+Le strict et le lint sont verts. Les 48 cas Vitest et le cas Node
+conservent leurs résultats et les 1063 fichiers gelés restent intacts.
+
+Le [nouvel essai 52524676177](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52524676177)
+couvre 20 fichiers distincts et 45 cas de référence. La demande
+révisée précise les écarts d’AST qui entraînent un refus et conserve
+le régime de deux corrections. Les preuves sont dans
+`/private/tmp/goonk-261229-deepseek-flash-v3/pilote-reessai`.
+Rejouer les candidats admissibles puis appliquer le seuil de 15
+avant de préparer une nouvelle sélection de 50. La publication
+vérifiée reste `de105178` avec 1136 fichiers actifs.

@@ -1228,3 +1228,12 @@ fichiers actifs. Le témoin d’identité passe ses 32 comparaisons
 hors du témoin ciblé. Les deux premières vagues du pilote sont
 rapprochées. Le contrôle mécanique récupère aussi la suite de
 chargement, qui reste disponible pour la consolidation du pilote.
+
+Le deuxième lot atteint 27 ports préparés sur `7d04d2b4c`.
+Le premier pilote Flash a validé 5 fichiers sur 20 après deux
+corrections. Un sixième port, obtenu par la passe mécanique,
+est intégré au même commit. Le rejeu confirme 49 cas à l’identique.
+Il reste 1109 fichiers JavaScript actifs sur cette branche et 1136
+sur `main` publié. Un [nouvel essai de 20 fichiers distincts](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52524676177)
+applique la demande révisée et dispose de 45 cas de référence.
+La vague de 50 attend au moins 15 réussites sur ce nouvel essai.
