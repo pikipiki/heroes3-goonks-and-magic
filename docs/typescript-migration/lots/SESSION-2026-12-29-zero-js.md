@@ -412,3 +412,16 @@ Leur AST exécutable est identique après le changement d’extension et le
 formatage requis par le hook. Le comparateur vérifie également les valeurs
 et les regroupements des chaînes optionnelles.
 Les sept suites déjà préparées conservent leurs quatorze cas Vitest.
+
+La passe mécanique essaie les annotations d’inférence par les usages du
+compilateur. Elle ne garde que les ajouts de types locaux, sans `any` ni
+assertion, dont l’AST exécutable et le typage strict sont vérifiés. Un transfert de référence est autorisé
+uniquement pour un renommage de périmètre actif et un AST exécutable
+identique, en gardant les comptes et les règles.
+
+Le relais strict `698d58e` passe ses 107 tests et les trois seuils Node à
+100 %. Sur `0b13ef0`, le client du jeu publié a créé une partie, connecté
+l’hôte, réservé la place invitée et reçu les trames binaires des deux côtés
+du vrai relais. Le test utilise un serveur TCP sur loopback et un registre
+en mémoire. La [CI du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/52453484476)
+a réussi. Le raccordement au moteur natif reste à vérifier.

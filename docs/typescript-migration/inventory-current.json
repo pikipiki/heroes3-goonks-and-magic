@@ -18485,5 +18485,17 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Vitest vérifie le contrat d’effacement, les imports approuvés et les mutations exécutables."
+  },
+  "tests/quality/infer-mechanical-parameters.mts": {
+    "control": "native",
+    "evidence": "Contrôles mécaniques des annotations et des références historiques P08/P09.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/migration-renames.mts": {
+    "control": "native",
+    "evidence": "Contrôles mécaniques des annotations et des références historiques P08/P09.",
+    "owner": "quality",
+    "role": "active_tool"
   }
 }

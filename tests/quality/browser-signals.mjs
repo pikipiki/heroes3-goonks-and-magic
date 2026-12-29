@@ -2,6 +2,10 @@ import { Linter } from 'eslint'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { git, repository } from './git-quality.mjs'
 import { restrictIdentifier } from './restrict-identifier.mjs'
+import {
+  priorBaselineKeys,
+  verifiedMigrationRenames,
+} from './migration-renames.mts'
 
 export const signalBaseline = 'tests/quality/browser-signal-baseline.json'
 const signalModule = /(?:^|\/)browser-signal-fixtures\.mjs$/u
@@ -104,7 +108,9 @@ const readReference = (baseline) =>
 function previousReference(baseline, base) {
   if (!base || /^0+$/u.test(base)) return undefined
   if (!git(['ls-tree', '--name-only', base, '--', baseline])) return undefined
-  return JSON.parse(git(['show', `${base}:${baseline}`]))
+  const reference = JSON.parse(git(['show', `${base}:${baseline}`]))
+
+  return priorBaselineKeys(reference, verifiedMigrationRenames(base))
 }
 
 function lowerReference(baseline, current) {

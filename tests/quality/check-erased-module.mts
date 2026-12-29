@@ -128,8 +128,8 @@ function executableTree(normalized: string): string {
   })
   const { program, comments } = parsed
 
-  return JSON.stringify({ program, comments }, (key, value: unknown) => {
-    if (FORMATTING_KEYS.has(key)) {
+  return JSON.stringify({ program, comments }, (property, value: unknown) => {
+    if (FORMATTING_KEYS.has(property)) {
       return undefined
     }
 

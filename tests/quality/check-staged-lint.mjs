@@ -15,10 +15,18 @@ import {
   isInteractionPolicyNew,
   initialRuleDebt,
 } from './git-quality.mjs'
+import {
+  priorBaselineKeys,
+  verifiedMigrationRenames,
+} from './migration-renames.mts'
 
 const suppressionsPath = 'tests/quality/eslint-suppressions.json'
 const staged = JSON.parse(git(['show', ':' + suppressionsPath]))
-const previous = JSON.parse(git(['show', 'HEAD:' + suppressionsPath]))
+const renames = verifiedMigrationRenames('HEAD', true)
+const previous = priorBaselineKeys(
+  JSON.parse(git(['show', 'HEAD:' + suppressionsPath])),
+  renames,
+)
 const newVisibilityRules = newNativeVisibilityRules('HEAD', true)
 
 const eslint = new ESLint({
@@ -63,7 +71,7 @@ for (const file of changedSources(['--cached']).filter((path) =>
   for (const [rule, messages] of diagnostics) {
     let rejected = messages
     if (rule && messages.length <= (staged[file]?.[rule]?.count ?? 0)) {
-      if (!isRatchetedRule(rule)) continue
+      if (!isRatchetedRule(rule) || renames.has(file)) continue
       rejected = await newTimerDiagnostics(
         eslint,
         file,

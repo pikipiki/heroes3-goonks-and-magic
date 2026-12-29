@@ -8,6 +8,7 @@ import {
   fixedWaitRule, initialFixedWaitDebt, isFixedWaitRuleNew,
   isRatchetedRule, isInteractionRule, isInteractionPolicyNew, initialRuleDebt,
 } from './git-quality.mjs';
+import {priorBaselineKeys, verifiedMigrationRenames} from './migration-renames.mts';
 
 const baselinePath = 'tests/quality/eslint-suppressions.json';
 const configPath = fileURLToPath(new URL('./eslint.config.mjs', import.meta.url));
@@ -16,7 +17,8 @@ if (baseCommit && baseCommit !== '0'.repeat(40)) {
   if (!/^[a-f0-9]{40}$/.test(baseCommit)) throw new Error('QUALITY_BASE requires a full commit hash');
   const previous = git(['ls-tree', '--name-only', baseCommit, '--', baselinePath]);
   if (previous.trim()) {
-    const oldDebt = JSON.parse(git(['show', `${baseCommit}:${baselinePath}`]));
+    const renames = verifiedMigrationRenames(baseCommit);
+    const oldDebt = priorBaselineKeys(JSON.parse(git(['show', `${baseCommit}:${baselinePath}`])), renames);
     const currentDebt = JSON.parse(readFileSync(new URL('./eslint-suppressions.json', import.meta.url), 'utf8'));
     const timerRulePath = 'tests/quality/no-set-timeout.mjs';
     const timerRuleIsNew = !git(['ls-tree', '--name-only', baseCommit, '--', timerRulePath]).trim();
@@ -36,7 +38,7 @@ if (baseCommit && baseCommit !== '0'.repeat(40)) {
       }
     }
     const filesWithLegacyRules = changedSources([baseCommit]).filter(path =>
-      Object.keys(currentDebt[path] ?? {}).some(rule => isRatchetedRule(rule)));
+      !renames.has(path) && Object.keys(currentDebt[path] ?? {}).some(rule => isRatchetedRule(rule)));
     for (const file of filesWithLegacyRules) {
       const [current] = await eslint.lintFiles(file);
       const grouped = Map.groupBy(current.messages, ({ruleId}) => ruleId);

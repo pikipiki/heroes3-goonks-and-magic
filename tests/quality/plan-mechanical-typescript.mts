@@ -7,8 +7,9 @@ import typescript from 'typescript'
 import { z } from 'zod'
 
 import { sameErasedModule } from './check-erased-module.mts'
+import { inferCandidates } from './infer-mechanical-parameters.mts'
 
-import type { CompilerOptions, Diagnostic } from 'typescript'
+import type { CompilerOptions, Diagnostic, Program } from 'typescript'
 
 const REPOSITORY = fileURLToPath(new URL('../..', import.meta.url))
 const QUALITY_CONFIG = resolve(REPOSITORY, 'tsconfig.quality.json')
@@ -56,7 +57,9 @@ function candidates(requested: readonly string[]): string[] {
     }
   }
 
-  return [...new Set(requested)]
+  const uniquePaths = new Set(requested)
+
+  return [...uniquePaths]
 }
 
 function replacement(path: string): string {
@@ -125,11 +128,10 @@ function assertionsBeforeCompile(
   }
 }
 
-export function checkVirtualTypescript(
+function virtualProject(
   virtual: ReadonlyMap<string, string>,
-  options = compilerOptions(),
-): Map<string, string[]> {
-  const results = new Map<string, string[]>()
+  options: CompilerOptions,
+): Program {
   const host = typescript.createCompilerHost(options)
   const nativeGetSourceFile = host.getSourceFile
   const nativeFileExists = host.fileExists
@@ -143,7 +145,7 @@ export function checkVirtualTypescript(
   ): typescript.SourceFile | undefined {
     const source = virtual.get(name)
     if (source !== undefined) {
-      return typescript.createSourceFile(name, source, language)
+      return typescript.createSourceFile(name, source, language, true)
     }
 
     return nativeGetSourceFile(name, language, onError, create)
@@ -163,6 +165,16 @@ export function checkVirtualTypescript(
   ]
   const rootNames = [...virtual.keys(), ...engineContracts]
   const project = typescript.createProgram(rootNames, options, host)
+
+  return project
+}
+
+export function checkVirtualTypescript(
+  virtual: ReadonlyMap<string, string>,
+  options = compilerOptions(),
+): Map<string, string[]> {
+  const results = new Map<string, string[]>()
+  const project = virtualProject(virtual, options)
   const diagnostics = typescript.getPreEmitDiagnostics(project)
   for (const diagnostic of diagnostics) {
     const file = diagnostic.file?.fileName
@@ -178,10 +190,37 @@ export function checkVirtualTypescript(
   return results
 }
 
+function inferredCandidates(
+  virtual: ReadonlyMap<string, string>,
+  options: CompilerOptions,
+): Map<string, string> {
+  const annotated = inferCandidates(virtual, options)
+  const changes = new Map<string, string>()
+  for (const [filename, candidate] of annotated) {
+    const original = virtual.get(filename)
+    if (!original) {
+      continue
+    }
+
+    try {
+      if (sameErasedModule(original, candidate)) {
+        changes.set(filename, candidate)
+      }
+    } catch (error) {
+      if (!(error instanceof SyntaxError)) {
+        throw error
+      }
+    }
+  }
+
+  return changes
+}
+
 function typecheck(
   batch: readonly string[],
   options: CompilerOptions,
-): Map<string, string[]> {
+  annotate: boolean,
+): { diagnostics: Map<string, string[]>; annotations: Map<string, string> } {
   const virtual = new Map<string, string>()
   const results = new Map<string, string[]>()
   for (const path of batch) {
@@ -195,17 +234,26 @@ function typecheck(
     }
   }
 
-  const checked = checkVirtualTypescript(virtual, options)
+  const annotations = annotate
+    ? inferredCandidates(virtual, options)
+    : new Map<string, string>()
+  const checked = checkVirtualTypescript(
+    new Map([...virtual, ...annotations]),
+    options,
+  )
+  const diagnostics = new Map([...results, ...checked])
 
-  return new Map([...results, ...checked])
+  return { diagnostics, annotations }
 }
 
 function main(requested: readonly string[]): void {
-  const selected = candidates(requested)
+  const annotate = requested.includes('--annotate')
+  const paths = requested.filter((path) => path !== '--annotate')
+  const selected = candidates(paths)
   const options = compilerOptions()
   for (let start = 0; start < selected.length; start += BATCH_SIZE) {
     const batch = selected.slice(start, start + BATCH_SIZE)
-    const diagnostics = typecheck(batch, options)
+    const { diagnostics, annotations } = typecheck(batch, options, annotate)
     for (const path of batch) {
       const target = replacement(path)
       const messages = diagnostics.get(target) ?? []
@@ -213,6 +261,7 @@ function main(requested: readonly string[]): void {
         source: path,
         target: relative(REPOSITORY, target),
         diagnostics: messages,
+        candidate: messages.length === 0 ? annotations.get(target) : undefined,
       }
       process.stdout.write(JSON.stringify(result) + '\n')
     }

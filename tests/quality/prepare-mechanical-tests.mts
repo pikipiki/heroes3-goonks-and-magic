@@ -13,8 +13,6 @@ const BASELINES = [
   'code-structure-baseline.json',
   'readability-baseline.json',
   'hard-coded-value-baseline.json',
-  'browser-signal-baseline.json',
-  'page-script-baseline.json',
 ]
 const HANDWRITTEN = 'tests/quality/handwritten-javascript-baseline.json'
 const INVENTORY = 'docs/typescript-migration/inventory-current.json'
@@ -23,6 +21,7 @@ const QUALITY_CONTROL = z.object({
   source: z.string(),
   target: z.string(),
   diagnostics: z.array(z.string()),
+  candidate: z.string().optional(),
 })
 const BASELINE_REPORT = z.object({
   testResults: z.array(
@@ -67,39 +66,59 @@ function baselinePassed(
   return result.assertionResults.every(({ status }) => status === 'passed')
 }
 
-function changes(plan: string, report: string): Map<string, string> {
-  const selected = new Map<string, string>()
+function changes(
+  plan: string,
+  report: string,
+): Map<string, { target: string; text: string | undefined }> {
+  const selected = new Map<
+    string,
+    { target: string; text: string | undefined }
+  >()
   const existing = activeTests()
+  const signals = z
+    .record(z.string(), z.number())
+    .parse(readJson('tests/quality/browser-signal-baseline.json'))
+  const pageScripts = z
+    .record(z.string(), z.number())
+    .parse(readJson('tests/quality/page-script-baseline.json'))
   const { testResults } = BASELINE_REPORT.parse(readJson(report))
   const lines = readFileSync(plan, 'utf8').trim().split('\n')
   for (const line of lines) {
-    const raw: unknown = JSON.parse(line)
-    const { source, target, diagnostics } = QUALITY_CONTROL.parse(raw)
+    const decoded: unknown = JSON.parse(line)
+    const { source, target, diagnostics, candidate } =
+      QUALITY_CONTROL.parse(decoded)
     const eligible = existing.has(source) && diagnostics.length === 0
     const movesOnlyExtension =
       source.endsWith('.test.mjs') &&
       target === source.replace(/\.mjs$/u, '.mts')
-    if (!eligible || !movesOnlyExtension) {
+    const dependsOnJavaScriptRule = Boolean(
+      signals[source] || pageScripts[source],
+    )
+    const safeMove = movesOnlyExtension && !dependsOnJavaScriptRule
+    if (!eligible || !safeMove) {
       continue
     }
 
     if (baselinePassed(testResults, source)) {
-      selected.set(source, target)
+      selected.set(source, { target, text: candidate })
     }
   }
 
   return selected
 }
 
-function renameKey(key: string, selected: ReadonlyMap<string, string>): string {
-  const separator = key.indexOf(' ')
-  const source = separator < 0 ? key : key.slice(0, separator)
+function renameKey(
+  entryKey: string,
+  selected: ReadonlyMap<string, string>,
+): string {
+  const separator = entryKey.indexOf(' ')
+  const source = separator < 0 ? entryKey : entryKey.slice(0, separator)
   const target = selected.get(source)
   if (target === undefined) {
-    return key
+    return entryKey
   }
 
-  const suffix = key.slice(source.length)
+  const suffix = entryKey.slice(source.length)
 
   return target + suffix
 }
@@ -108,9 +127,10 @@ function transferMetadata(selected: ReadonlyMap<string, string>): void {
   for (const name of BASELINES) {
     const path = 'tests/quality/' + name
     const before = z.record(z.string(), z.unknown()).parse(readJson(path))
+    const entries = Object.entries(before)
     const after = Object.fromEntries(
-      Object.entries(before).map(([key, value]) => [
-        renameKey(key, selected),
+      entries.map(([entryKey, value]) => [
+        renameKey(entryKey, selected),
         value,
       ]),
     )
@@ -128,7 +148,12 @@ function transferMetadata(selected: ReadonlyMap<string, string>): void {
   const inventory = z.record(z.string(), z.unknown()).parse(readJson(INVENTORY))
   for (const [source, target] of selected) {
     const record = inventory[source]
-    inventory[target] = record ?? { role: 'active_test', owner: 'quality' }
+    inventory[target] = record ?? {
+      role: 'active_test',
+      owner: 'quality',
+      evidence:
+        'Découverte et parité des tests exécutés dans le lot TypeScript.',
+    }
     delete inventory[source]
   }
 
@@ -155,20 +180,30 @@ function transferMetadata(selected: ReadonlyMap<string, string>): void {
   writeJson(HANDWRITTEN, handwritten)
 }
 
-function moveTests(selected: ReadonlyMap<string, string>): void {
-  for (const [source, target] of selected) {
+function moveTests(
+  selected: ReadonlyMap<string, { target: string; text: string | undefined }>,
+): Map<string, string> {
+  const moved = new Map<string, string>()
+  for (const [source, { target, text }] of selected) {
     const original = readFileSync(source, 'utf8')
-    if (existsSync(target) || !sameErasedModule(original, original)) {
+    if (existsSync(target) || !sameErasedModule(original, text ?? original)) {
       throw new Error(
         'Cannot prepare an unchanged TypeScript candidate for ' + source,
       )
     }
   }
 
-  for (const [source, target] of selected) {
+  for (const [source, { target, text }] of selected) {
     renameSync(source, target)
+    if (text !== undefined) {
+      writeFileSync(target, text)
+    }
+
+    moved.set(source, target)
     process.stdout.write(source + ' -> ' + target + '\n')
   }
+
+  return moved
 }
 
 const [, , plan, report] = process.argv
@@ -180,6 +215,6 @@ if (!plan || !report) {
 
 const selected = changes(plan, report)
 if (selected.size > 0) {
-  moveTests(selected)
-  transferMetadata(selected)
+  const moved = moveTests(selected)
+  transferMetadata(moved)
 }
