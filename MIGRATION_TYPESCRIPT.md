@@ -38,7 +38,11 @@ Le [premier groupe de corrections](https://github.com/pikipiki/heroes-goonk-budg
 a rejoué les deux cas du Dragonling féerique. Le premier passage
 avait validé deux ports sur 50.
 Le [sixième groupe](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52573293453)
-termine le premier tour de corrections.
+a clos le premier tour de corrections avec trois ports et sept cas
+rejoués au total. Leur intégration groupée a été vérifiée sur une copie
+isolée. Les neuf cas de l’inventaire ERA passent avec l’archive vérifiée.
+Le [dernier tour](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52574234584)
+reprend les 47 offres restantes.
 La prochaine sélection compte douze suites avec 88 cas verts
 sans saut. L’inventaire ERA a été reproduit octet pour octet avec
 l’archive TUM locale vérifiée. Compléter la sélection avant envoi.

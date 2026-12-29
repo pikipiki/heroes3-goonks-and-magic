@@ -1304,3 +1304,14 @@ Sur `f1f5eda45`, les dix cas de `screen-capture-process` passent et
 la preuve couvre cinq chemins. `verifier-empreintes-p08.py` vérifie
 le checkout avant application ou l’index après application. L’essai
 refuse une empreinte modifiée et un index resté au code d’origine.
+
+Le premier tour de corrections est réconcilié. Les trois ports déjà
+rejoués totalisent sept cas. Leur intégration anticipée sur la copie
+isolée de `f1f5eda45` vérifie le TypeScript strict, les deux reçus ERA
+et les empreintes des onze chemins concernés. Le rejeu complet de
+l’inventaire passe neuf cas sans saut, avec l’archive TUM vérifiée.
+La copie est revenue propre. La preuve se trouve dans
+`vague50-lot-suivant/reprise-anticipee-integrable/preuve.json`.
+Le [dernier tour](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52574234584)
+traite les 47 offres restantes et garde les sources en place jusqu’à
+la consolidation finale.
