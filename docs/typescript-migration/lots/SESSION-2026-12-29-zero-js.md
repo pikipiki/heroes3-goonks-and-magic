@@ -981,3 +981,19 @@ fichiers actifs. Les 112 cas de la fixture mobile, 18 cas visuels,
 85 cas des règles de visibilité et les cinq cas du mécanisme
 d’import de types sont verts. Préparer la vague suivante et
 mettre de côté les fichiers qui bloquent après deux corrections.
+
+La branche P09 `598591804` contient les cinq premiers ports
+rejoués du quatrième essai et le témoin Wayfarer de la passe
+gratuite. Les 33 cas sont identiques. Le lot totalise 58 ports
+et laisse 1078 fichiers JavaScript actifs. Les 1063 fichiers
+gelés sont identiques à leur référence. Les tests de la
+déclaration d’expérience ERA passent avec 77 réussites et les
+six sauts existants.
+
+Le premier dossier de 50 en attente compte 190 cas de référence,
+après remplacement du port mécanique. Le second compte 354 cas.
+Le lanceur `run-vague50-suivante.sh` attend le rejeu de la première
+vague et authentifie son dernier rapprochement. Le dossier
+`vague50-lot-suivant` contient les témoins et diagnostics.
+Le reçu du groupe initial sera relu séparément afin de préserver
+le résultat des corrections déjà envoyées.
