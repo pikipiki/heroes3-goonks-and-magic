@@ -38,7 +38,7 @@ jobs:
       - name: Build and verify the exact native package
         run: |
           set -euo pipefail
-          node scripts/prepare-web.mjs
+          node scripts/prepare-web.mts
           node scripts/build-ui.mjs
           node scripts/build-site.mjs
           node scripts/verify-site.mjs

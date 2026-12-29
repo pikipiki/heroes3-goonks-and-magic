@@ -26,3 +26,5 @@ export function packBaseGame(
   destination: string,
   options?: PackingOptions,
 ): PackedManifest
+
+export function unpackBaseGame(directory: string, destination: string): void

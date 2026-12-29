@@ -77,7 +77,7 @@ run_engine() {
   export GOONK_TEST_SITE_ROOT
   trap 'rm -rf -- "$GOONK_TEST_SITE_ROOT"' EXIT
   bash tests/quality/stage-package.sh --fetch-archive
-  node scripts/prepare-web.mjs
+  node scripts/prepare-web.mts
   GOONK_AUDIT_OUTPUT="$GOONK_TEST_SITE_ROOT" pnpm run build:web
   ISOLATION_HEADERS=1 bash tests/quality/packaged-checks.sh 1 2 3 classic "${parts[@]}"
 }

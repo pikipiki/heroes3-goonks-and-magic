@@ -19580,5 +19580,23 @@
     "owner": "quality",
     "javascriptPredecessor": "tests/spell-targeting.test.mjs",
     "evidence": "Typage strict, AST identique après effacement des types et mêmes résultats Node."
+  },
+  "scripts/prepare-web.mjs": {
+    "role": "removed",
+    "owner": "build",
+    "evidence": "Même préparation TypeScript dans scripts/prepare-web.mts."
+  },
+  "scripts/prepare-web.mts": {
+    "role": "active_source",
+    "owner": "build",
+    "control": "vitest",
+    "javascriptPredecessor": "scripts/prepare-web.mjs",
+    "evidence": "AST identique, chemins de l’archive et des données inchangés, mêmes cas de déballage et de réutilisation."
+  },
+  "scripts/engine-archive-path.mts": {
+    "role": "active_tool",
+    "owner": "build",
+    "control": "vitest",
+    "evidence": "Lecture unique du chemin de l’archive déclaré dans la source, contrôle utilisé par la qualification et la vérification du site."
   }
 }

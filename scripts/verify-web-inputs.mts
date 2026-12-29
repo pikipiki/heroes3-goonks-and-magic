@@ -1,12 +1,15 @@
 import filesystem from 'node:fs'
 import { createHash } from 'node:crypto'
+import {
+  ENGINE_PREPARER_PATH,
+  engineArchivePath,
+} from './engine-archive-path.mts'
 import { listModAssets } from './mod-assets.mjs'
 
 const archive = 'outputs/vcmi-wasm-goonk-0.4.337-storage-bridges.tar.gz'
-const preparer = filesystem.readFileSync('scripts/prepare-web.mjs', 'utf8')
-if (!preparer.includes("const archive='" + archive + "',marker=")) {
+if (engineArchivePath() !== archive) {
   throw new Error(
-    'Review the engine archive selected by scripts/prepare-web.mjs',
+    'Review the engine archive selected by ' + ENGINE_PREPARER_PATH,
   )
 }
 

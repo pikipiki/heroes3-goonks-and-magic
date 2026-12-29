@@ -68,6 +68,10 @@ function checkedLegacy(file) {
 
 const renamedScriptCommands = [
   [
+    '"prepare:web": "node scripts/prepare-web.mts"',
+    '"prepare:web": "node scripts/prepare-web.mjs"',
+  ],
+  [
     '"install:ui-hook": "node scripts/install-ui-hook.mts"',
     '"install:ui-hook": "node scripts/install-ui-hook.mjs"',
   ],

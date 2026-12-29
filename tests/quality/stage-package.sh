@@ -10,7 +10,7 @@ if [ "${1:-}" = --fingerprint ]; then
 fi
 
 engine_archive_path() {
-  sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs
+  node --input-type=module -e 'import {engineArchivePath} from "./scripts/engine-archive-path.mts"; console.log(engineArchivePath())'
 }
 
 fetch_engine_archive() (

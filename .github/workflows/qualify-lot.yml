@@ -545,7 +545,7 @@ jobs:
           unzip -p "$proof/inputs.zip" browser-inputs.json > "$proof/inputs.json"
           runner="${ImageOS:-}:${ImageVersion:-}"
           test -n "${ImageOS:-}" && test -n "${ImageVersion:-}"
-          archive="$(sed -n "s/^const archive='\(outputs\/[^']*\)',marker=.*$/\1/p" scripts/prepare-web.mjs)"
+          archive="$(bash tests/quality/stage-package.sh --archive-path)"
           jq -e --arg sha "$donor" --argjson run "$run" --arg image "$runner" \
             --arg archive "$(git rev-parse "HEAD:$archive")" --arg data "$(git rev-parse 'HEAD:game-data')" \
             '.sha == $sha and .run == $run and .runner == $image and .archive == $archive and .data == $data and .unchanged and (.fingerprint | test("^[0-9a-f]{64}$")) and (.publicFingerprint | test("^[0-9a-f]{64}$"))' "$proof/inputs.json"
@@ -1361,7 +1361,7 @@ jobs:
           assert.ok(journeys.every(({revision}) => revision === context.sha))
           assert.deepEqual(journeys.flatMap(({checks}) => checks).sort(), list('quality-journeys.sh').map((name) => `journey-${name}`).sort())
           const git = (...args) => execFileSync('git', args, {encoding: 'utf8'}).trim()
-          const archive = /^const archive='(outputs\/[^']+)',marker=/m.exec(git('show', 'HEAD:scripts/prepare-web.mjs'))?.[1]
+          const archive = execFileSync('bash', ['tests/quality/stage-package.sh', '--archive-path'], {encoding: 'utf8'}).trim()
           assert.ok(archive)
           const runner = `${process.env.ImageOS ?? ''}:${process.env.ImageVersion ?? ''}`
           const evidence = [...records, ...proofs.filter(({fingerprint}) => fingerprint)]
@@ -1451,7 +1451,7 @@ jobs:
       - name: Package the exact published source with the approved engine
         run: |
           set -euo pipefail
-          node scripts/prepare-web.mjs
+          node scripts/prepare-web.mts
           node scripts/build-ui.mjs
           node scripts/build-site.mjs
           node scripts/verify-site.mjs

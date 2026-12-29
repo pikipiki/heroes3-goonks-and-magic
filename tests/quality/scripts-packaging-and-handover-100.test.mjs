@@ -152,10 +152,10 @@ it('covers package-site and prepare-web in fresh and cached modes', async () => 
   nodeFs.mkdirSync(path.join(tmp, 'outputs'), { recursive: true })
 
   const preparer = nodeFs.readFileSync(
-    path.join(repoRoot, 'scripts/prepare-web.mjs'),
+    path.join(repoRoot, 'scripts/prepare-web.mts'),
     'utf8',
   )
-  const archive = preparer.match(/const archive='(outputs\/[^']+)'/)?.[1]
+  const archive = preparer.match(/const archive\s*=\s*'(outputs\/[^']+)'/)?.[1]
 
   expect(archive).toBeDefined()
 
@@ -189,7 +189,7 @@ it('covers package-site and prepare-web in fresh and cached modes', async () => 
     vi.doMock('../../scripts/copy-public-tree.mjs', () => ({
       copyPublicTree: copySpy,
     }))
-    await import('../../scripts/prepare-web.mjs')
+    await import('../../scripts/prepare-web.mts')
   }
 
   await runPrepare()

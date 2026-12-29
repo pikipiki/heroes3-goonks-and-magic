@@ -1080,3 +1080,10 @@ catalogue lui-même. Les 51 cas Vitest gardent leurs résultats et les
 18 tests Python du rapprochement passent. Les trois cas du témoin natif
 utilisent les trois projets Vitest existants, le chemin du stockage
 actuel et la vraie sortie MUI. Le témoin mesure les seuils déjà en place.
+
+La préparation du paquet web passe en TypeScript avec le même AST, la
+même archive native et les mêmes chemins de données. Le contrôle
+d’archive, l’étape de préparation et la collecte des preuves CI lisent
+le même chemin. Les scénarios de déballage, de cache et de refus de
+l’archive gardent leurs cas. Les SHA des rapports historiques et des
+deux archives restent liés à la source typée.

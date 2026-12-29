@@ -188,16 +188,38 @@ const revalidatedTests = new Map([
   ],
 ])
 
+function assertCurrentEngineArchives() {
+  assert.equal(
+    sha256(archiveBytes(archiveUpgrade.current)),
+    archiveUpgrade.archiveSha256,
+    archiveUpgrade.current,
+  )
+  assert.equal(
+    sha256(archiveBytes(storageArchive.path)),
+    storageArchive.sha256,
+    storageArchive.path,
+  )
+}
+
 export function assertNativeSourceBindings(bindings) {
   for (const [file, hash] of Object.entries(bindings)) {
     if (assertHistoricalPackageBinding(file, hash)) continue
     if (assertTypedTestBinding(file, hash)) continue
     const transition = sourceTransitions[file]
+    const archiveScript = file === archiveUpgrade.script
+    const archiveBinding =
+      archiveScript && hash === archiveUpgrade.historicalBinding
+    const typedArchiveBinding =
+      archiveBinding && transition?.archivePriorSource === hash
     const includesHistoricalSource = transition?.previous.includes(hash)
     const matchesLastSource = transition?.current === hash
     const hasReplacementSources = transition?.replacementSources !== undefined
     const matchesOriginalSource = includesHistoricalSource || matchesLastSource
-    if (hasReplacementSources && matchesOriginalSource) {
+    const matchesPreparePort =
+      archiveScript && transition?.sourceBeforeTypePort === hash
+    const matchesMigration = matchesOriginalSource || matchesPreparePort
+    const matchesReplacement = matchesMigration || typedArchiveBinding
+    if (hasReplacementSources && matchesReplacement) {
       for (const [replacementFile, replacementHash] of Object.entries(
         transition.replacementSources,
       )) {
@@ -207,6 +229,7 @@ export function assertNativeSourceBindings(bindings) {
           replacementFile,
         )
       }
+      if (typedArchiveBinding) assertCurrentEngineArchives()
       continue
     }
     if (file === 'web/mobile.mjs' && matchesOriginalSource) {
@@ -222,10 +245,7 @@ export function assertNativeSourceBindings(bindings) {
       assertRogueFrontendBinding(frontendBinding, file, bytes)
       continue
     }
-    if (
-      file !== archiveUpgrade.script ||
-      hash !== archiveUpgrade.historicalBinding
-    ) {
+    if (!archiveBinding) {
       const [historicalHash, currentHash] = revalidatedTests.get(file) ?? []
       const expected = historicalHash === hash ? currentHash : hash
       assert.equal(
@@ -243,15 +263,6 @@ export function assertNativeSourceBindings(bindings) {
       archiveUpgrade.previous,
     )
     assert.equal(sha256(historicalSource), hash, file)
-    assert.equal(
-      sha256(archiveBytes(archiveUpgrade.current)),
-      archiveUpgrade.archiveSha256,
-      archiveUpgrade.current,
-    )
-    assert.equal(
-      sha256(archiveBytes(storageArchive.path)),
-      storageArchive.sha256,
-      storageArchive.path,
-    )
+    assertCurrentEngineArchives()
   }
 }

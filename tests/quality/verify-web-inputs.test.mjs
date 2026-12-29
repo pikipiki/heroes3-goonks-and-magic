@@ -4,9 +4,9 @@ import path from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 const repository = path.resolve(import.meta.dirname, '../..')
-const preparer = 'scripts/prepare-web.mjs'
+const preparer = 'scripts/prepare-web.mts'
 const originalCwd = process.cwd()
-const archive = /const archive='(?<name>[^']+)'/u.exec(
+const archive = /const archive\s*=\s*'(?<name>[^']+)'/u.exec(
   filesystem.readFileSync(path.join(repository, preparer), 'utf8'),
 ).groups.name
 
@@ -37,6 +37,22 @@ it('accepts the approved engine archive selected for the site', async () => {
 
 it('refuses a site prepared from another archive', async () => {
   filesystem.writeFileSync(preparer, "const archive='outputs/other.tar.gz'")
+
+  await expect(verify()).rejects.toThrow('Review the engine archive')
+  vi.resetModules()
+
+  filesystem.writeFileSync(
+    preparer,
+    [
+      `const archive = '${archive}'`,
+      "const archive = 'outputs/other.tar.gz'",
+    ].join('\n'),
+  )
+
+  await expect(verify()).rejects.toThrow('Review the engine archive')
+  vi.resetModules()
+
+  filesystem.writeFileSync(preparer, 'const archive = undefined')
 
   await expect(verify()).rejects.toThrow('Review the engine archive')
 })

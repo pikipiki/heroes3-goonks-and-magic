@@ -1507,7 +1507,7 @@
       "count": 1
     }
   },
-  "scripts/prepare-web.mjs": {
+  "scripts/prepare-web.mts": {
     "id-length": {
       "count": 2
     }

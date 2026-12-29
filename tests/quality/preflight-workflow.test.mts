@@ -70,7 +70,7 @@ it('shares the candidate engine archive and verifies it against the checked-out 
 
   const staging = read('tests/quality/stage-package.sh')
 
-  expect(staging).toContain('scripts/prepare-web.mjs')
+  expect(staging).toContain('./scripts/engine-archive-path.mts')
   expect(staging).toContain('git rev-parse --verify "HEAD:$archive"')
   expect(staging).toContain('git hash-object "$temporary"')
   expect(staging).toContain('for attempt in 1 2')
