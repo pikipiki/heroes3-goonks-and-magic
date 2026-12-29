@@ -1894,3 +1894,11 @@ Le lot compte 90 ports et 1046 fichiers JavaScript actifs.
 Les reçus GitHub vérifiés vont de `52579468420` à `52594954442`.
 Les autres offres restent différées avec leurs diagnostics.
 Poursuivre les vagues et qualifier le lot groupé avant publication.
+
+La quatrième vague a été intégrée sur `e6e33647d`. Les quatre
+ports et leurs sept cas ont été vérifiés après retrait du JavaScript.
+Les 46 autres fichiers sont différés avec leurs diagnostics.
+Les quatre sources TypeScript et leurs empreintes sont identiques
+sur les deux branches réunies. La préparation conserve 99 ports
+et 1037 fichiers JavaScript actifs. Le premier groupe d’outils P08
+démarre après le règlement du dernier reçu `52609683451`.

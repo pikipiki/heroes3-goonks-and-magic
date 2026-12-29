@@ -1991,3 +1991,11 @@ réduit les diagnostics de 2514 à 1804 sur les candidats modifiés.
 78 scripts s’améliorent, quatre ont plus de diagnostics et aucun
 ne passe encore le strict complet. Les 25 cas des trois suites
 du harnais passent. Le lot reste à qualifier avant publication.
+
+La quatrième vague a été intégrée sur `e6e33647d`. Les quatre
+ports et leurs sept cas ont été vérifiés après retrait du JavaScript.
+Les 46 autres fichiers sont différés avec leurs diagnostics.
+Les quatre sources TypeScript et leurs empreintes sont identiques
+sur les deux branches réunies. La préparation conserve 99 ports
+et 1037 fichiers JavaScript actifs. Le premier groupe d’outils P08
+démarre après le règlement du dernier reçu `52609683451`.
