@@ -1331,3 +1331,9 @@ La branche compte 74 ports et laisse 1062 fichiers JavaScript actifs.
 Le deuxième groupe du dernier tour DeepSeek ajoute le témoin de la
 Corne des Abysses avec trois cas Node à l’identique, sans saut. Il attend
 la consolidation avec les trois autres ports rejoués de la vague.
+
+Le commit `05c186cac` porte le témoin du défilement des sorts. Son
+contrat localise les déclarations et précise le résultat d’une page
+non vide. Le JavaScript émis est identique octet pour octet. Les deux
+cas Node, les 29 cas des suites du livre et les onze cas du registre
+des parcours passent. Le lot compte 75 ports et 1061 fichiers actifs.

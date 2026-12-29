@@ -10,7 +10,7 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 1136 fichiers JavaScript actifs. Les preuves exactes sont
 [Pages 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
-Le deuxième lot est poussé sur `9f11b46a6` avec 74 ports et 1062 fichiers
+Le deuxième lot est poussé sur `05c186cac` avec 75 ports et 1061 fichiers
 actifs. La branche de reprise est `migration/zero-js-tools-ready-261229`.
 Les neuf ports et 94 cas du troisième essai ouvrent les vagues au seuil
 de huit sur 20. Quatre sélections distinctes de 50 fichiers sont
@@ -23,10 +23,10 @@ et un port mécanique ont rejoint le lot, avec 33 cas à l’identique.
 La première vague est intégrée avec neuf ports et 32 cas à
 l’identique, dont le port mécanique des Dragonlings. Le témoin
 ERA des coûts de créatures, la validation des imports, le test de
-syntaxe des modules publics, l’Orbe du chaos et le changement de
-propriétaire d’armée ont ensuite été portés. Les 36 autres fichiers
-restent différés. Les
-preuves G2, les parcours et les reçus ERA suivent les fichiers
+syntaxe des modules publics, l’Orbe du chaos, le changement de
+propriétaire d’armée et le défilement des sorts ont ensuite été portés.
+Les 35 autres fichiers restent différés. Les preuves G2, les parcours
+et les reçus ERA suivent les fichiers
 migrés. Le [premier groupe de la deuxième vague](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52564091711)
 est lancé avec les diagnostics et signatures actualisés. Le
 témoin des Dragonlings de rouille y passe ses deux cas avec la
@@ -59,6 +59,8 @@ Le contrat des fixtures d’armée retire 30 diagnostics de trois suites
 et les 37 cas existants des neuf suites utilisatrices passent.
 Le contrat des échanges permet le port mécanique du témoin de renvoi
 après changement de propriétaire. Les 111 cas des 19 suites passent.
+Le témoin du défilement des sorts conserve ses deux cas avec le même
+module de jeu émis octet pour octet.
 Le pré-commit accepte les
 deux extensions des scripts de contrôle pendant leur déplacement.
 Les six lots d’architecture attendent la clôture publiée de P10.
