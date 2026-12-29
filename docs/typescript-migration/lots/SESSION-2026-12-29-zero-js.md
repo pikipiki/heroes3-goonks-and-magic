@@ -1125,3 +1125,12 @@ sur Chromium avant et après le port. Le TypeScript strict et
 `1f4cad301` avec 59 ports et 1077 fichiers JavaScript actifs.
 Le suivi de qualification recalcule ce nombre à partir des
 registres des commits exacts. Son seuil reste à 150 ports.
+
+À 17 h 04, cinq ports et 14 cas de la première vague ont été
+rejoués à l’identique. Deux ports ERA proviennent du premier
+tour de correction. Le [deuxième tour](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52559283760)
+traite les 45 offres restantes. Le consolidateur attend le rejet
+ou l’acceptation finale avant de déplacer les sources.
+Le commit `e575db334` ajoute les types du helper de services
+natifs et maintient le lot à 59 ports. Les trois autres vagues P09,
+le lancement P08 et son rejeu restent en file.
