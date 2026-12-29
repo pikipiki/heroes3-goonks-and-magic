@@ -2080,3 +2080,12 @@ Trois suites ne produisent plus de diagnostic TypeScript. Le lint
 bloque encore leurs identifiants historiques trop courts. La passe
 complète ne valide donc aucun port des 27 suites. Conserver les
 diagnostics pour la prochaine sélection.
+
+L’inférence de `Page` reconnaît les API Playwright de capture,
+d’attente et de workers. Sur 101 parcours, 30 reçoivent une
+annotation supplémentaire et les diagnostics passent de 2245 à
+2204. Deux suites WoG révèlent cinq diagnostics supplémentaires
+après typage. Le préparateur filtre les suggestions dont les
+diagnostics ne diminuent pas. Les 26 cas des deux suites du
+préparateur passent. Le rapport comparatif local porte le SHA-256
+`dcf512eaff5dce4137a2ec84ac6631a3514b88f5ff9e9f8034473cf526ba9d84`.

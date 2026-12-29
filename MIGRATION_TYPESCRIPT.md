@@ -136,6 +136,9 @@ Le préparateur infère les variables de test reprises depuis les
 propriétés d’une fixture nommée. La comparaison sur 27 suites
 mobiles réduit les diagnostics stricts de 978 à 321, sans hausse
 sur aucune suite. Le lint et le rejeu restent requis pour chaque port.
+L’inférence de `Page` couvre aussi les API de capture, d’attente et
+de workers de Playwright. Les propositions qui ne réduisent pas les
+diagnostics d’un fichier restent écartées du prompt.
 Le troisième essai a confirmé 9 ports et 94 cas. Lancer les vagues
 dès le rapprochement du groupe 52537579522, avec une passe mécanique
 gratuite, les diagnostics TypeScript exacts au premier appel et les

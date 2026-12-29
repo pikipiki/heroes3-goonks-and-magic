@@ -4,12 +4,23 @@ import type { Node, ParameterDeclaration } from 'typescript'
 
 const BROWSER_TEST_PATH = /(?:^|[/\\])work[/\\]browser-tests[/\\]/u
 const PAGE_METHODS = new Set([
+  'evaluate',
+  'getByLabel',
+  'getByPlaceholder',
   'getByRole',
+  'getByTestId',
   'getByText',
   'goto',
   'locator',
   'route',
   'routeFromHAR',
+  'screenshot',
+  'waitForEvent',
+  'waitForFunction',
+  'waitForLoadState',
+  'waitForResponse',
+  'waitForURL',
+  'workers',
 ])
 const PAGE_TYPE = ': import("playwright-core").Page'
 
