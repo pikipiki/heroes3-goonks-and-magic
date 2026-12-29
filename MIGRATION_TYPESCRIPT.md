@@ -29,6 +29,8 @@ Le parcours des machines de guerre est typé et ses deux cas
 Chromium ont été rejoués à l’identique. Le lot totalise 76 ports.
 Le contrat de la fixture de combat mobile permet le port du témoin
 d’aperçu de résurrection avec le même cas et le même AST exécutable.
+La liste des trois unités par défaut retire 24 diagnostics des offres
+de combat. Deux offres de la troisième vague utilisent ce contrat.
 Le contrat du livre de sorts conserve la garantie d’au moins un sort
 quand la page en fournit. Le JavaScript émis reste identique.
 Le témoin des changements de propriétaire d’armée conserve ses

@@ -1775,3 +1775,10 @@ sans changement de l’AST exécutable. Le deuxième lot atteint 76 ports
 et laisse 1060 fichiers JavaScript actifs. Les 34 autres fichiers de
 la première vague restent différés. Poursuivre la réconciliation
 de la deuxième vague avant de consolider ses offres validées.
+
+La fixture précise aussi les deux adversaires de son état de combat
+par défaut. Le strict passe et le rejeu conserve 79 cas sur 23 suites.
+Les diagnostics de 19 offres de combat passent de 644 à 620. Les
+seules erreurs restantes du témoin d’appui long portent sur le type
+de son environnement. Les diagnostics de ce témoin et du montage de
+la vue ont été actualisés dans la troisième vague en attente.
