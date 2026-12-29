@@ -15,7 +15,13 @@ import { controlNetworkLimits } from './network-limit-fixture.mjs'
 import { sampleTownState } from './town-building-menu-fixtures.mjs'
 import { FakeImage, loadAll } from './town-portrait-fixtures.mjs'
 
-let environment
+declare const window: {
+  readonly goonkMobileState: {
+    readonly buildings?: unknown
+  }
+}
+
+let environment: ReturnType<typeof installMobileEnv> | undefined
 
 afterEach(() => {
   vi.clearAllTimers()

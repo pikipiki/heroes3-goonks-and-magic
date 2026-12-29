@@ -12,15 +12,17 @@ import { tmpdir } from 'node:os'
 import { delimiter, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, beforeEach, expect, it } from 'vitest'
+import type { SpawnSyncReturns } from 'node:child_process'
 
 const script = fileURLToPath(
   new URL('../../work/browser-tests/fetch-hosting-entry.sh', import.meta.url),
 )
 const publication = { databaseId: 42, headSha: 'a'.repeat(40) }
 
-const digest = (text) => createHash('sha256').update(text).digest('hex')
+const digest: (text: string) => string = (text) =>
+  createHash('sha256').update(text).digest('hex')
 
-let folder
+let folder: string
 
 const commands = {
   gh: `if [ "$1 $2" = "run list" ]; then printf '%s' "$FAKE_PUBLICATIONS"; exit; fi
@@ -60,7 +62,9 @@ beforeEach(async () => {
 })
 afterEach(() => rm(folder, { recursive: true }))
 
-const fetchEntry = (environment = {}) =>
+const fetchEntry: (
+  environment?: Record<string, string>,
+) => SpawnSyncReturns<string> = (environment = {}) =>
   spawnSync('bash', [script, join(folder, 'entry'), join(folder, 'proof')], {
     encoding: 'utf8',
     env: {
@@ -106,7 +110,7 @@ it.each([
   ['another entry page', { FAKE_ALTERED: 'index.html' }],
   ['another logo', { FAKE_ALTERED: 'dosvcmi.png' }],
   ['another start script', { FAKE_ALTERED: 'hosting-bootstrap.mjs' }],
-])('refuses %s', (_case, environment) => {
+])('refuses %s', (_case, environment: Record<string, string>) => {
   const { status, stdout } = fetchEntry(environment)
 
   expect(status).not.toBe(0)

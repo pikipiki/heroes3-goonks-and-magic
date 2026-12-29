@@ -12409,11 +12409,6 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/g2-hosting-entry.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs (project include); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/g2-proofs.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs (project include); classification evidence, execution proof separate",
     "owner": "quality",
@@ -13484,11 +13479,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-town-portrait-receipt.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/mobile-town-troop-actions.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -14315,11 +14305,6 @@
   "tests/quality/scene-labels.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/scope-reconcile-browser.test.mjs": {
-    "evidence": "tests/quality/scope-reconcile-browser.test.mjs (Vitest)",
-    "owner": "test-fixtures",
     "role": "active_test"
   },
   "tests/quality/scope-reconcile-cli.test.mjs": {
@@ -19987,5 +19972,56 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Suite migrée vers tests/commander-tree.test.mts avec les mêmes cas."
+  },
+  "tests/quality/mobile-town-portrait-receipt.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/mobile-town-portrait-receipt.dom.test.mjs"
+  },
+  "tests/quality/g2-hosting-entry.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/g2-hosting-entry.test.mjs"
+  },
+  "tests/quality/scope-reconcile-browser.test.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/scope-reconcile-browser.test.mjs"
+  },
+  "tests/era-native-closed-fixed-point.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-native-closed-fixed-point.test.mjs"
+  },
+  "tests/era-native-closed-fixed-point.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-native-closed-fixed-point.test.mts avec les mêmes cas."
+  },
+  "tests/hero-mana.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/hero-mana.test.mjs"
+  },
+  "tests/hero-mana.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/hero-mana.test.mts avec les mêmes cas."
+  },
+  "tests/era-wayfarer260.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-wayfarer260.test.mjs"
+  },
+  "tests/era-wayfarer260.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-wayfarer260.test.mts avec les mêmes cas."
   }
 }

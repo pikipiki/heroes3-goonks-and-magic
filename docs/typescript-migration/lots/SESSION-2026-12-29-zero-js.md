@@ -1522,3 +1522,19 @@ Le fichier ERA gelé est resté à l’octet près. La passe mécanique
 admet le témoin Wayfarer avec ce contrat. Retirer ce témoin de la
 sélection payante, conserver sa preuve et compléter le groupe
 avec un témoin distinct avant le départ.
+
+Le lot intègre les cinq premiers ports vérifiés de l’essai par
+extraits et le témoin Wayfarer de la passe mécanique. Le rejeu
+sur la branche courante confirme 24 cas Vitest et neuf cas Node
+identiques. Les preuves sont dans `rejeu-quatrieme-essai-premiers-ports`.
+Le lot compte 58 ports préparés et 1078 fichiers JavaScript actifs.
+La première vague payante compte désormais 190 cas de référence
+après remplacement de Wayfarer. La deuxième sélection distincte
+compte 354 cas et attend le rapprochement et le rejeu de la première.
+
+Le contrat d’expérience ERA décrit les lignes, les options et
+le résultat du compilateur en préservant la mutabilité des lignes
+analysées et les variantes du résultat. Trois preuves déjà suivies
+ont été matérialisées depuis les objets Git dans la copie locale.
+Les 20 suites de référence comptent 77 réussites et six sauts
+existants sur 83 cas, sans échec.

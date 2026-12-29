@@ -2393,7 +2393,7 @@
       "count": 3
     }
   },
-  "tests/era-native-closed-fixed-point.test.mjs": {
+  "tests/era-native-closed-fixed-point.test.mts": {
     "id-length": {
       "count": 3
     }
@@ -2703,7 +2703,7 @@
       "count": 11
     }
   },
-  "tests/era-wayfarer260.test.mjs": {
+  "tests/era-wayfarer260.test.mts": {
     "id-length": {
       "count": 1
     }
@@ -2787,7 +2787,7 @@
       "count": 24
     }
   },
-  "tests/hero-mana.test.mjs": {
+  "tests/hero-mana.test.mts": {
     "id-length": {
       "count": 1
     }

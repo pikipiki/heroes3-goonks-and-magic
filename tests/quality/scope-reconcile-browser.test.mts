@@ -110,7 +110,7 @@ describe('emitted browser facades', () => {
     report: {},
   }
 
-  function readBoth(path) {
+  function readBoth(path: string): string {
     return path === source ? sourceText : outputText
   }
 
@@ -135,7 +135,8 @@ describe('emitted browser facades', () => {
     [generated, `export type { Options } from './options.mjs'`],
     [generated, `export type * from './options.mjs'`],
   ])('refuses executable or invalid content in %s', (file, replacement) => {
-    const readModule = (path) => (path === file ? replacement : readBoth(path))
+    const readModule: (path: string) => string = (path) =>
+      path === file ? replacement : readBoth(path)
 
     expect(reconcileScope({ ...candidate, readModule })).toMatchObject({
       ok: false,

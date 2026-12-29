@@ -1694,3 +1694,9 @@ Les déclarations du paquet de données et de la compilation
 d’artefacts exposent leurs résultats aux tests. Les 35 cas ciblés
 passent, avec le strict de l’outillage et des tests. La passe gratuite
 reconnaît le témoin Wayfarer parmi les fichiers en préparation.
+
+Cinq ports déjà vérifiés de l’essai par extraits sont intégrés
+avec le témoin Wayfarer de la passe mécanique. Les 33 cas sont
+identiques. Le deuxième lot atteint 58 ports et 1078 fichiers
+JavaScript actifs. Les deux sélections de 50 sont prêtes avec
+190 et 354 cas de référence.
