@@ -32,7 +32,7 @@ import {
 import {
   troopEquipmentScreenCases,
   assertTroopEquipmentScreen,
-} from './troop-equipment-screen-cases.mjs'
+} from './troop-equipment-screen-cases.mts'
 import {
   battleInspectionScreenCases,
   assertBattleInspectionScreen,
@@ -44,7 +44,7 @@ import {
 import {
   henchmanScreenCases,
   assertHenchmanScreen,
-} from './henchman-screen-cases.mjs'
+} from './henchman-screen-cases.mts'
 import {
   adventureLoadingScreenCases,
   assertAdventureLoadingScreen,

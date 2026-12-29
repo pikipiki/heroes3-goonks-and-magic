@@ -5052,7 +5052,7 @@
       "count": 1
     }
   },
-  "work/browser-tests/henchman-screen-cases.mjs": {
+  "work/browser-tests/henchman-screen-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 1
     },
@@ -6422,7 +6422,7 @@
       "count": 16
     }
   },
-  "work/browser-tests/troop-equipment-screen-cases.mjs": {
+  "work/browser-tests/troop-equipment-screen-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 1
     },

@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict'
 
+import type { Page } from 'playwright'
+import type { Henchman } from '../../src/browser/henchman-sheet.types.mts'
+import type {} from './material-matrix-globals.d.mts'
+
 const companion = {
   id: 2,
   name: 'Archer',
@@ -35,34 +39,36 @@ const trained = {
   replacementLossPercent: 25,
 }
 
-export const henchmanScreenCases = [
-  ['hero-henchman-choose', training],
-  ['hero-henchman-banner', { ...trained, alive: true }],
+export const henchmanScreenCases = (
   [
-    'hero-henchman-held-banner',
-    { ...trained, alive: true, bannerStyle: -1, canEquipHeldBanner: true },
-  ],
-  [
-    'hero-henchman-resurrect',
-    {
-      ...trained,
-      alive: false,
-      canResurrect: false,
-      resurrectionCost: 500,
-    },
-  ],
-  [
-    'hero-henchman-resurrect-available',
-    {
-      ...trained,
-      alive: false,
-      canResurrect: true,
-      reviveAnywhere: true,
-      resurrectionCost: 500,
-      returnToArmy: false,
-    },
-  ],
-].map(([screen, henchman]) => [
+    ['hero-henchman-choose', training],
+    ['hero-henchman-banner', { ...trained, alive: true }],
+    [
+      'hero-henchman-held-banner',
+      { ...trained, alive: true, bannerStyle: -1, canEquipHeldBanner: true },
+    ],
+    [
+      'hero-henchman-resurrect',
+      {
+        ...trained,
+        alive: false,
+        canResurrect: false,
+        resurrectionCost: 500,
+      },
+    ],
+    [
+      'hero-henchman-resurrect-available',
+      {
+        ...trained,
+        alive: false,
+        canResurrect: true,
+        reviveAnywhere: true,
+        resurrectionCost: 500,
+        returnToArmy: false,
+      },
+    ],
+  ] satisfies [string, Henchman][]
+).map(([screen, henchman]: [string, Henchman]) => [
   screen,
   {
     mode: 'hero',
@@ -82,7 +88,7 @@ export const henchmanScreenCases = [
   },
 ])
 
-async function selectHenchmanSection(page) {
+async function selectHenchmanSection(page: Page): Promise<void> {
   const sectionTab = page.locator('[data-hero-tab="henchman"]:visible')
   const sectionSelect = page.locator('.hero-bag-tabs .MuiSelect-select:visible')
   const sectionMenu = page.locator('.mobile-top > [data-ui-hero-tabs]:visible')
@@ -98,7 +104,11 @@ async function selectHenchmanSection(page) {
   }
 }
 
-export async function assertHenchmanScreen(page, screen, language) {
+export async function assertHenchmanScreen(
+  page: Page,
+  screen: string,
+  language: string,
+): Promise<void> {
   await selectHenchmanSection(page)
   const panel = page.locator('.henchman-sheet')
   const french = language === 'fr'

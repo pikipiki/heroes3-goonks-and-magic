@@ -7,12 +7,27 @@ import {
 const fixtureUrl = 'http://fixture.example.test/matrix'
 const navigationOptions = { waitUntil: 'domcontentloaded' }
 
-const contextLost = () =>
+const contextLost: () => Error = () =>
   new Error(
     'page.evaluate: Execution context was destroyed, most likely because of a navigation.',
   )
 
-function fixturePage() {
+function fixturePage(): {
+  page: {
+    goto: import('/private/tmp/goonk-261229-tools-tests/tests/quality/node_modules/vitest/dist/index').Mock<
+      import('/private/tmp/goonk-261229-tools-tests/tests/quality/node_modules/vitest/dist/chunks/config.d.QBNYCgFU').v
+    >
+    locator: import('/private/tmp/goonk-261229-tools-tests/tests/quality/node_modules/vitest/dist/index').Mock<
+      import('/private/tmp/goonk-261229-tools-tests/tests/quality/node_modules/vitest/dist/chunks/config.d.QBNYCgFU').v
+    >
+    evaluate: import('/private/tmp/goonk-261229-tools-tests/tests/quality/node_modules/vitest/dist/index').Mock<
+      import('/private/tmp/goonk-261229-tools-tests/tests/quality/node_modules/vitest/dist/chunks/config.d.QBNYCgFU').v
+    >
+  }
+  waitFor: import('/private/tmp/goonk-261229-tools-tests/tests/quality/node_modules/vitest/dist/index').Mock<
+    import('/private/tmp/goonk-261229-tools-tests/tests/quality/node_modules/vitest/dist/chunks/config.d.QBNYCgFU').v
+  >
+} {
   const waitFor = vi.fn().mockResolvedValue(undefined)
 
   return {
@@ -97,7 +112,7 @@ it.each([
 })
 
 it('waits for the split checkbox ripple to be removed before capturing', async () => {
-  const rippleFinished = Promise.withResolvers()
+  const rippleFinished = Promise.withResolvers<void>()
   const waitFor = vi.fn(() => rippleFinished.promise)
   const page = { locator: vi.fn(() => ({ waitFor })) }
   const captured = vi.fn()

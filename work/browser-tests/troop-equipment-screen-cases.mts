@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
 
+import type { Page } from 'playwright'
+import type {} from './material-matrix-globals.d.mts'
+
 const banner = {
   id: 21,
   name: 'Warlord’s Banner',
@@ -23,7 +26,10 @@ const troop = {
   canRemove: true,
 }
 
-function heroWithTroopEquipment(equipment) {
+function heroWithTroopEquipment(equipment: {
+  equipped: typeof banner | null
+  inventory: readonly (typeof banner)[]
+}) {
   const heroId = 1
   return {
     mode: 'hero',
@@ -47,18 +53,24 @@ function heroWithTroopEquipment(equipment) {
   }
 }
 
-export const troopEquipmentScreenCases = [
-  ['hero-troop-items-empty', { equipped: null, inventory: [] }],
-  ['hero-troop-items-equip', { equipped: null, inventory: [banner] }],
-  ['hero-troop-items-remove', { equipped: banner, inventory: [] }],
-].map(([screen, equipment]) => [
+export const troopEquipmentScreenCases = (
+  [
+    ['hero-troop-items-empty', { equipped: null, inventory: [] }],
+    ['hero-troop-items-equip', { equipped: null, inventory: [banner] }],
+    ['hero-troop-items-remove', { equipped: banner, inventory: [] }],
+  ] satisfies [string, Parameters<typeof heroWithTroopEquipment>[0]][]
+).map(([screen, equipment]) => [
   screen,
   heroWithTroopEquipment(equipment),
   '[data-hero-tab=army]',
   '[data-army-slot="0"] .hero-army-slot-name',
 ])
 
-export async function assertTroopEquipmentScreen(page, screen, language) {
+export async function assertTroopEquipmentScreen(
+  page: Page,
+  screen: string,
+  language: string,
+): Promise<void> {
   const open = page.locator('[data-hero-troop-equipment]')
   const french = language === 'fr'
   const more = page.getByRole('button', {

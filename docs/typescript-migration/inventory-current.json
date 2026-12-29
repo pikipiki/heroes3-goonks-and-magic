@@ -13123,11 +13123,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/material-matrix-fixture.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/material-select.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -16778,11 +16773,6 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/henchman-screen-cases.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:46 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "work/browser-tests/hero-exchange-lifecycle-e2e.mjs": {
     "evidence": "24 exact exchange lifecycle comparisons in GitHub Actions 50962862590",
     "owner": "quality",
@@ -17893,11 +17883,6 @@
   "work/browser-tests/troop-equipment-native-e2e.mjs": {
     "evidence": ".github/workflows/pages.yml:584 (explicit path); .github/workflows/pages.yml:585 (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
-    "role": "active_test"
-  },
-  "work/browser-tests/troop-equipment-screen-cases.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:34 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
     "role": "active_test"
   },
   "work/browser-tests/troop-management-screen-cases.mjs": {
@@ -19721,5 +19706,23 @@
     "owner": "quality",
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/action-dock-teardown-e2e.mjs"
+  },
+  "work/browser-tests/troop-equipment-screen-cases.mts": {
+    "evidence": "Matrice Chromium et WebKit de mêmes cas avant et après le port.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/troop-equipment-screen-cases.mjs"
+  },
+  "work/browser-tests/henchman-screen-cases.mts": {
+    "evidence": "Matrice Chromium et WebKit de mêmes cas avant et après le port.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/henchman-screen-cases.mjs"
+  },
+  "tests/quality/material-matrix-fixture.test.mts": {
+    "evidence": "Comparaison AST et mêmes cas Vitest exécutés avant et après le port.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/material-matrix-fixture.test.mjs"
   }
 }

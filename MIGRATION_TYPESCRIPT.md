@@ -1333,3 +1333,9 @@ autour d’un littéral de tableau. Elle refuse toujours un changement
 d’ordre des expressions dans le tableau et les changements liés aux
 chaînes optionnelles. Les huit cas ciblés de comparaison, de lint
 et de réécriture des imports passent.
+
+Les deux fixtures d’équipement et de compagnon gardent leurs AST
+et les 192 cas de la matrice sur Chromium et WebKit. Le test de
+transition de la matrice ajoute le type du signal de fin et garde
+ses six cas Vitest. Les références du lint ont été déplacées avec
+les fichiers. Les 1063 fichiers gelés restent identiques.
