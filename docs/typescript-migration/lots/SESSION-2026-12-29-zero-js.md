@@ -491,3 +491,10 @@ La préparation finale du lot C intègre `538d11f3`, publication séparée
 du worker sur `main`. L’archive Emscripten et les preuves natives restent
 identiques au candidat déjà vérifié sur Mac. Le contrôle final de Pages
 et Safari pour le lot B doit précéder la qualification du lot C.
+
+Le premier [précontrôle natif](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52465272144)
+a trouvé deux sorties dont les marqueurs de module dépendaient du répertoire
+de lancement. La construction fixe maintenant sa racine explicitement. Les
+contrôles lancés depuis la racine et `tests/quality` retrouvent les mêmes
+sorties déjà compilées. L’archive Emscripten est identique. Un précontrôle
+du correctif exact doit précéder la qualification.

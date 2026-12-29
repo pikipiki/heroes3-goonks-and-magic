@@ -27,6 +27,7 @@ function bundle(
   minifySyntax = false,
 ): string {
   const { outputFiles } = buildSync({
+    absWorkingDir: fileURLToPath(REPOSITORY),
     entryPoints: [fileURLToPath(nativeFile(source))],
     format,
     define,
