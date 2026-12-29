@@ -17,7 +17,10 @@ const protection = value => /@license|@preserve|copyright|SPDX-License-Identifie
   /@ts-|eslint|istanbul|\bc8\b|\bv8\b|sourceMappingURL|sourceURL|#__PURE__|@__PURE__|@jsx|<reference\s|@type\b|@typedef\b|@param\b|@returns?\b|@template\b|@satisfies\b/.test(value) ? 'tooling-or-types-review' : null;
 
 export function analyzeComments(source, filename) {
-  const plugins = /\.[cm]?tsx?$/.test(filename) ? ['typescript'] : [];
+  const plugins = [];
+  if (/\.[cm]?tsx?$/.test(filename)) {
+    plugins.push(['typescript', {dts: /\.d\.[cm]?ts$/.test(filename)}]);
+  }
   if (/\.[jt]sx$/.test(filename)) plugins.push('jsx');
   const parsed = parse(source, {sourceType:'unambiguous', plugins, attachComment:false});
   const comments = parsed.comments.map(comment => ({...comment, fingerprint:fingerprint(comment), protection:protection(comment.value)}));

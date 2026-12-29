@@ -2133,3 +2133,11 @@ la preuve native des armées hors carte. Le registre de transitions
 garde les anciennes empreintes du build UI et vérifie les trois
 fichiers qui le remplacent. Les huit cas des suites natives
 concernées passent sous Node 22, sans saut.
+
+Le dernier rejeu public a exécuté 1036 cas Node, avec zéro échec
+et 55 cas ignorés par la sélection existante. Il a ensuite
+révélé que le vérificateur de commentaires utilisait le mode
+TypeScript applicatif pour les déclarations `.d.mts`. Le parser
+utilise le mode ambiant pour ces fichiers. Le contrôle passe sur
+la base publiée avec les mêmes 908 commentaires. Ses quatre cas
+passent, dont le témoin d’une déclaration commentée.

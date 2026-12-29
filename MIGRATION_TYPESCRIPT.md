@@ -153,6 +153,8 @@ Le témoin Playwright vérifie les cas valide et invalide dans
 une seule compilation.
 La preuve ERA des armées hors carte vérifie les trois sources
 TypeScript du build UI avec leurs empreintes exactes.
+Le contrôle des commentaires analyse les déclarations TypeScript
+en mode ambiant.
 Le troisième essai a confirmé 9 ports et 94 cas. Lancer les vagues
 dès le rapprochement du groupe 52537579522, avec une passe mécanique
 gratuite, les diagnostics TypeScript exacts au premier appel et les

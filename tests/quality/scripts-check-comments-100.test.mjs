@@ -152,6 +152,10 @@ it('covers check-comments main modes, --base validation, shrink, and CLI entrypo
   const mod = await loadCheck([])
 
   expect(process.exitCode).toBe(1)
+  expect(
+    mod.analyzeComments('// one\nexport const one: number\n', 'probe.d.mts')
+      .metrics.comments,
+  ).toBe(1)
 
   process.exitCode = undefined
 
