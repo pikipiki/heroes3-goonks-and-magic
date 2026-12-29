@@ -82,12 +82,13 @@ export function virtualProject(
     return virtual.get(name) ?? nativeReadFile(name)
   }
 
-  const engineContracts = [
+  const runtimeContracts = [
+    resolve(REPOSITORY, 'scripts/fs-directory-names.d.mts'),
     resolve(REPOSITORY, 'src/browser/battle-sprite-bounds.d.mts'),
     resolve(REPOSITORY, 'src/browser/engine-globals.d.mts'),
     resolve(REPOSITORY, 'work/browser-tests/material-matrix-globals.d.mts'),
   ]
-  const rootNames = [...virtual.keys(), ...engineContracts, ...consumers]
+  const rootNames = [...virtual.keys(), ...runtimeContracts, ...consumers]
   const project = typescript.createProgram(rootNames, options, host)
 
   return project

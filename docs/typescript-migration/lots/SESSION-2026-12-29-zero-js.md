@@ -1706,6 +1706,15 @@ exécutable et les sept mêmes cas Vitest. Le projet qualité passe
 le TypeScript strict. Le lot compte 70 ports et 1066 fichiers
 JavaScript actifs.
 
+Le contrat partagé de `readdirSync` précise le retour des noms avec
+les options récursives sans encodage explicite. Les surcharges Buffer
+et Dirent ont été vérifiées sous Node 22 et par le compilateur.
+Il permet de reprendre `web-modules-syntax` après deux corrections.
+L’AST effacé, le lint et le cas Node de vérification des modules
+publics passent à l’identique. La branche prépare 71 ports et laisse
+1065 fichiers JavaScript actifs. Le préparateur des offres charge le
+même contrat pour les outils P08 qui listent les modules.
+
 Le reviewer distingue les directives TypeScript des textes que les
 tests écrivent comme témoins. Le cas réel de `scripts-check-comments-100`
 atteint maintenant le strict et le lint, qui le renvoient en reprise.

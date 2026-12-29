@@ -20125,5 +20125,16 @@
     "owner": "quality",
     "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
     "javascriptPredecessor": "tests/quality/import-guard.test.mjs"
+  },
+  "tests/web-modules-syntax.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/web-modules-syntax.test.mjs"
+  },
+  "tests/web-modules-syntax.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/web-modules-syntax.test.mts avec les mêmes cas."
   }
 }
