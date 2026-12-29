@@ -12,12 +12,11 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 3
           sparse-checkout: |
             /tests/era-henchmen-campaign.test.mts
             /tests/native/
-            /work/vcmi-wasm/lib/
-            /work/vcmi-wasm/include/
+            /work/vcmi-wasm/
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -32,7 +31,7 @@ jobs:
           mkdir "$proof"
           printf '%s\n' "$GITHUB_SHA" > "$proof/revision.txt"
           original="$RUNNER_TEMP/era-henchmen-campaign.test.mjs"
-          git show HEAD^:tests/era-henchmen-campaign.test.mjs > "$original"
+          git show edb8114f755ec89c4360efe5fa36d0ea271e724b:tests/era-henchmen-campaign.test.mjs > "$original"
           printf '%s  %s\n' 8dd9f88c496eb7982abc531070e70cc3132217469e7750cdbdc7a9a0766d226e "$original" | sha256sum --check
           sha256sum "$original" tests/era-henchmen-campaign.test.mts tests/native/EraHenchmanCampaign.test.cpp > "$proof/sources.sha256"
           sha256sum -c "$proof/sources.sha256"

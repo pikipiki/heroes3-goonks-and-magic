@@ -880,3 +880,9 @@ lanceur et l’empreinte JavaScript historique. Le workflow ciblé
 exécute les deux extensions avec le même compilateur, les mêmes
 sanitizers et les mêmes en-têtes Boost. Cette branche sert seulement
 à produire la preuve. Le port reste à rattacher après examen du reçu.
+
+Le premier essai Linux s’arrête à la compilation du lanceur historique
+car la sélection des sources omet `work/vcmi-wasm/Global.h`. Le nouveau
+contrôle inclut l’arbre du moteur et relit le lanceur historique depuis
+le même commit de référence. Les deux lanceurs et le code C++ sont
+identiques à ceux du premier essai.
