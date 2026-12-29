@@ -420,3 +420,11 @@ avec les correspondances retrouvées après migration. La fiche C02 prépare
 quatre suivis pour les comportements encore présents. Ces modifications
 documentaires attendent la phase des commentaires pour appliquer les
 retraits sur les chemins actifs à cette date.
+
+La préparation C03 vérifie qu’une décision correspond à une entrée
+unique de l’index, avec le même fichier, le même symbole et l’empreinte
+source, puis que son ADR est présent. L’aperçu vérifie 158 commentaires
+dans 61 fichiers sans changer leur AST. Six correspondances ambiguës
+restent en attente. L’essai qui présente un symbole absent est refusé.
+Rejouer les correspondances sur les chemins issus de P09 avant le retrait.
+La sélection locale est `/private/tmp/goonk-261229-comments-c03-unique.json`.

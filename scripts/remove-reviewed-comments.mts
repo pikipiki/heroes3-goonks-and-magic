@@ -10,13 +10,23 @@ import { analyzeComments } from './check-comments.mjs'
 import type { ParserPlugin } from '@babel/parser'
 
 const REGISTRY = 'docs/typescript-migration/inventory-current.json'
-const SCHEMA = z.array(
-  z.object({
-    file: z.string(),
-    fingerprint: z.string().regex(/^[0-9a-f]{64}$/u),
-    category: z.enum(['Tautology', 'Stale']),
-  }),
-)
+const DECISION_INDEX =
+  'docs/typescript-migration/lots/comment-decision-index.md'
+const ADR_FOLDER = 'docs/adr/'
+const FILE_FINGERPRINT = z.object({
+  file: z.string(),
+  fingerprint: z.string().regex(/^[0-9a-f]{64}$/u),
+})
+const CLEANUP = FILE_FINGERPRINT.extend({
+  category: z.enum(['Tautology', 'Stale']),
+})
+const DECISION = FILE_FINGERPRINT.extend({
+  category: z.literal('Decision Record'),
+  adr: z.string().regex(/^\d{4}-[a-z0-9-]+$/u),
+  symbol: z.string().min(1),
+})
+const SCHEMA = z.array(z.discriminatedUnion('category', [CLEANUP, DECISION]))
+const SHORT_FINGERPRINT_LENGTH = 12
 const REGISTRY_ENTRY = z.record(z.string(), z.object({ role: z.string() }))
 const ACTIVE_ROLES = new Set([
   'active_source',
@@ -155,6 +165,26 @@ function prepare(
   return result
 }
 
+function assertIndexedDecision(decision: z.infer<typeof DECISION>): void {
+  const { adr, file, fingerprint, symbol } = decision
+  const title = `## [${adr}](../../adr/${adr}.md)`
+  const source = readFileSync(DECISION_INDEX, 'utf8')
+  const sections = source.split(/\n(?=## )/u)
+  const current = sections.find((section) => section.startsWith(title + '\n'))
+  assert(current, 'Missing ADR section in the decision index: ' + adr)
+  const recordPrefix = `| \`${file}\` · ${symbol} |`
+  const shortFingerprint = fingerprint.slice(0, SHORT_FINGERPRINT_LENGTH)
+  const expected = `\`${shortFingerprint}\``
+  const rows = current.split('\n')
+  const matches = rows.filter((entry) => {
+    const sameDecision = entry.startsWith(recordPrefix)
+    return sameDecision && entry.includes(expected)
+  })
+  assert.equal(matches.length, 1, 'Decision not uniquely indexed: ' + file)
+  const adrFile = ADR_FOLDER + adr + '.md'
+  assert(lstatSync(adrFile).isFile(), 'Missing ADR: ' + adrFile)
+}
+
 const [, , reviewFile, mode] = process.argv
 if (!reviewFile || (mode !== undefined && mode !== '--apply')) {
   throw new Error('Usage: remove-reviewed-comments.mts REVIEW.json [--apply]')
@@ -163,7 +193,12 @@ if (!reviewFile || (mode !== undefined && mode !== '--apply')) {
 const active = eligibleFiles()
 const review = SCHEMA.parse(readJson(reviewFile))
 const corrections = new Map<string, Set<string>>()
-for (const { file, fingerprint } of review) {
+for (const entry of review) {
+  if (entry.category === 'Decision Record') {
+    assertIndexedDecision(entry)
+  }
+
+  const { file, fingerprint } = entry
   const selected = corrections.get(file) ?? new Set<string>()
   assert(!selected.has(fingerprint), 'Review fingerprint repeats: ' + file)
   selected.add(fingerprint)
