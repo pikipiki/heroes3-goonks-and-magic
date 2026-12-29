@@ -1408,3 +1408,12 @@ Le lot compte 83 ports et laisse 1053 fichiers JavaScript actifs.
 L’examen de 93 suites a retrouvé 37 témoins verts avec 328 cas
 admissibles. Les 37 avaient déjà été soumis. Continuer les reprises
 sur ces preuves et suivre le sixième groupe `52583555167`.
+
+Sur `e99866883`, deux suites de caractérisation des règles de masquage
+natif et React conservent leurs 55 cas et leur AST exécutable. Le strict
+et le lint passent. Le lot totalise 85 ports et laisse 1051 fichiers
+actifs. La première revue du sixième groupe a rencontré l’inventaire
+entre le déplacement des tests et leur indexation. Après indexation,
+la reprise du reçu existant a validé le cas unique de l’appui long
+sans nouvel envoi. Le septième groupe `52584323356` est lancé.
+L’appui long attend la consolidation de la troisième vague.

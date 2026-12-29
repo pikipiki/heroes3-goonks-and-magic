@@ -10,7 +10,7 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 1136 fichiers JavaScript actifs. Les preuves exactes sont
 [Pages 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
-Le deuxième lot est poussé sur `ce9c11e63` avec 83 ports et 1053 fichiers
+Le deuxième lot est poussé sur `e99866883` avec 85 ports et 1051 fichiers
 actifs. La branche de reprise est `migration/zero-js-tools-ready-261229`.
 Les neuf ports et 94 cas du troisième essai ouvrent les vagues au seuil
 de huit sur 20. Quatre sélections distinctes de 50 fichiers sont
@@ -63,6 +63,9 @@ Les contrats des notifications et de l’horloge ramènent les
 diagnostics de 434 à 384. Les 102 cas des suites utilisatrices passent.
 Deux tests de contrôle du masquage passent à l’identique, avec leurs
 63 cas et 131 cas complémentaires.
+Deux suites de caractérisation des règles conservent 55 cas. Le
+[sixième groupe](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52583555167)
+a rejoué le cas du témoin d’appui long. Il attend la consolidation.
 La sélection P08 comprend 50 offres pour DeepSeek et un port
 mécanique validé, avec 55 suites de référence vertes. Les envois et les
 relectures restent en file après les quatre vagues P09. Les scripts `build-ui` et
