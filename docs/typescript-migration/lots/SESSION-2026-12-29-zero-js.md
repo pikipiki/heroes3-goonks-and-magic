@@ -1589,3 +1589,17 @@ Les échecs concernent les preuves G2, le workflow de qualification
 et le chemin canonique du répertoire temporaire sur macOS. Seize
 des 19 suites Node passent. Consulter ces preuves pour retenir les
 outils dont les témoins sont verts et garder les cas rouges à part.
+
+Les trois tests qui vérifient les références G2 et les entrées
+des parcours passent après actualisation des références et
+utilisation de la résolution du lanceur. Le répertoire temporaire
+canonique résout le quatrième échec sur macOS. Le catalogue des
+parcours suit neuf renommages déjà vérifiés. Le consolidateur
+actualise ce catalogue lors des prochains ports et rejoue son
+contrôle si une référence change. Les cinq suites ciblées passent
+avec 39 cas et le projet qualité passe le strict. Les comparaisons et assertions de
+présence restent obligatoires pour les entrées TypeScript et
+JavaScript. La sélection P08 a 50 outils, 54 suites de référence
+vertes et les sources exactes vérifiées contre Git. Les offres
+sont préparées localement. Le lanceur P08 doit rejouer les témoins
+de chaque outil avant intégration.

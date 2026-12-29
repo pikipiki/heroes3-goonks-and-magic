@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse } from '@typescript-eslint/parser'
+import { browserScript } from '../../work/browser-tests/retry-browser-crash.mjs'
 
 export const states = ['success', 'failure', 'cancellation', 'resume', 'engine']
 const suitePath = 'tests/quality/quality-journeys.sh'
@@ -58,6 +59,12 @@ export function workflowJob(workflow, name) {
       .split(/^(?= {2}[\w-]+:$)/mu)
       .find((block) => block.startsWith(`  ${name}:\n`)) ?? ''
   )
+}
+
+export function journeyExists(root, script) {
+  const entry = browserScript(join(root, 'work/browser-tests', `${script}.mjs`))
+
+  return existsSync(entry)
 }
 
 export function calledControls(command, context) {

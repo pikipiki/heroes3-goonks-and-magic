@@ -16,6 +16,8 @@ corrections, puis à C01–C04 et P10.
 Le planificateur P08 sait déplacer les références des déclarations
 `.d.mts`. Quatre outils ont encore des importateurs gelés. Leur
 traitement doit préserver les chemins attendus par ces importateurs.
+Le registre G2 suit les dépendances TypeScript des témoins. Le
+contrôle des parcours résout les entrées comme le lanceur CI.
 
 Traiter d’abord les helpers et les contrats de mocks dans l’ordre
 de leurs dépendances. Pour chaque envoi, fournir les diagnostics

@@ -81,7 +81,7 @@ function importedFiles(path, found = new Set()) {
 
   found.add(path)
 
-  if (!path.endsWith('.mjs')) return found
+  if (!path.endsWith('.mjs') && !path.endsWith('.mts')) return found
 
   for (const [, target] of read(path).matchAll(
     /(?:from|import)\s*\(?\s*['"](\.{1,2}\/[^'"]+)['"]/gu,

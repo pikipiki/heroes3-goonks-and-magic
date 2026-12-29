@@ -26,6 +26,7 @@ const BASELINES = [
 const HANDWRITTEN = 'tests/quality/handwritten-javascript-baseline.json'
 const INVENTORY = 'docs/typescript-migration/inventory-current.json'
 const HISTORICAL = 'docs/typescript-migration/inventory-baseline.csv'
+const PLAYER_JOURNEYS = 'docs/typescript-migration/player-journeys.json'
 const SCOPED_TESTS = z.object({ active_test: z.array(z.string()) })
 const QUALITY_CONTROL = z.object({
   source: z.string(),
@@ -151,6 +152,21 @@ function renameKey(
   return target + suffix
 }
 
+function transferJourneyReferences(
+  selected: ReadonlyMap<string, string>,
+): void {
+  const before = readFileSync(PLAYER_JOURNEYS, 'utf8')
+  let after = before
+
+  for (const [source, target] of selected) {
+    after = after.replaceAll(JSON.stringify(source), JSON.stringify(target))
+  }
+
+  if (before !== after) {
+    writeFileSync(PLAYER_JOURNEYS, after)
+  }
+}
+
 function transferMetadata(selected: ReadonlyMap<string, string>): void {
   for (const name of BASELINES) {
     const path = 'tests/quality/' + name
@@ -222,6 +238,7 @@ function transferMetadata(selected: ReadonlyMap<string, string>): void {
   }
 
   writeJson(HANDWRITTEN, handwritten)
+  transferJourneyReferences(selected)
 }
 
 function moveTests(

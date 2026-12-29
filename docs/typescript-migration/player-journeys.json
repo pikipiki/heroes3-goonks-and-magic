@@ -1043,7 +1043,7 @@
           },
           {
             "job": "node",
-            "file": "tests/campaign-dialog-form.test.mjs",
+            "file": "tests/campaign-dialog-form.test.mts",
             "test": "text query replies carry the query ID, exact choice and UTF-8 bytes before freeing their buffer"
           }
         ]
@@ -1237,7 +1237,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-load-failure.dom.test.mjs",
+            "file": "tests/quality/mobile-load-failure.dom.test.mts",
             "test": "gives the saved games back when the chosen one cannot be loaded"
           }
         ]
@@ -1277,7 +1277,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-autosave-delete-success.dom.test.mjs",
+            "file": "tests/quality/mobile-autosave-delete-success.dom.test.mts",
             "test": "deletes only the selected automatic save before reopening the save picker"
           },
           {
@@ -1520,7 +1520,7 @@
         "proof": [
           {
             "job": "node",
-            "file": "tests/map-settings.test.mjs",
+            "file": "tests/map-settings.test.mts",
             "test": "Movement preferences apply to both camps and stale acknowledgements cannot overwrite a newer choice"
           }
         ]
@@ -1994,7 +1994,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/artifact-swap-return.test.mjs",
+            "file": "tests/quality/artifact-swap-return.test.mts",
             "test": "returns the displaced artifact to its source or the first free backpack slot"
           }
         ]
@@ -2003,7 +2003,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hero-equipment-artefact-permissions.dom.test.mjs",
+            "file": "tests/quality/hero-equipment-artefact-permissions.dom.test.mts",
             "test": "allows moving a picked artefact only to an allowed slot and keeps an absent backpack empty"
           }
         ]
@@ -2012,7 +2012,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hero-equipment-artefact-permissions.dom.test.mjs",
+            "file": "tests/quality/hero-equipment-artefact-permissions.dom.test.mts",
             "test": "previews an occupied destination and cancels in %s"
           }
         ]
@@ -2021,7 +2021,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/artifact-swap-return.test.mjs",
+            "file": "tests/quality/artifact-swap-return.test.mts",
             "test": "stops waiting after a bounded number of updates"
           }
         ]
@@ -3428,7 +3428,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-battle-renounced.dom.test.mjs",
+            "file": "tests/quality/mobile-battle-renounced.dom.test.mts",
             "test": "starts the fight without playing a prepared placement"
           }
         ]
@@ -3520,7 +3520,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-battle-retreat.dom.test.mjs",
+            "file": "tests/quality/mobile-battle-retreat.dom.test.mts",
             "test": "waits for spell cancellation and permission before retreating"
           }
         ]
@@ -3644,7 +3644,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-battle-renounced.dom.test.mjs",
+            "file": "tests/quality/mobile-battle-renounced.dom.test.mts",
             "test": "leaves a chosen wall section without firing at it"
           }
         ]
@@ -3727,7 +3727,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-battle-rotation.dom.test.mjs",
+            "file": "tests/quality/mobile-battle-rotation.dom.test.mts",
             "test": "restores the dual portrait view after a landscape zoom and keeps that zoom for landscape"
           }
         ]
