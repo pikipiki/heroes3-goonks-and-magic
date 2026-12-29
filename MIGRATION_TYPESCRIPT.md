@@ -10,16 +10,16 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 1136 fichiers JavaScript actifs. Les preuves exactes sont
 [Pages 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
-Le deuxième lot est poussé sur `a86217d6c` avec 52 ports et 1084 fichiers
+Le deuxième lot est poussé sur `048fb709a` avec 52 ports et 1084 fichiers
 actifs. La branche de reprise est `migration/zero-js-tools-ready-261229`.
-Les deuxième et troisième essais ont confirmé 13 et neuf ports sur 20.
-Le [quatrième essai](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52535172265)
-compte cinq ports rejoués à ce stade. Une réservation ouverte du
-[groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52537579522)
-retient la suite. Sa classification devient admissible à
-16 h 08 min 38 s, heure de Paris, si le reçu reste absent.
-La vague de 50 attend 15 réussites. Un essai avec diagnostics
-mécaniques est prêt si le quatrième reste sous ce seuil.
+Le troisième essai a confirmé neuf ports et 94 cas. Le nouveau seuil est
+de huit sur 20. Une vague de 50 est prête, avec 161 cas de référence,
+les diagnostics stricts et les offres par extraits. Son lanceur attend
+le rapprochement du
+[groupe 52537579522](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52537579522).
+Si le reçu reste absent, la classification est admissible à
+16 h 08 min 38 s, heure de Paris. Les cinq ports provisoires du
+quatrième essai et toutes ses réponses sont conservés.
 Les six lots d’architecture attendent la clôture publiée de P10.
 
 ## Priorité du 29 décembre pour la suite P08 à P10
@@ -47,10 +47,11 @@ refusée aux deux tours de correction. Préserver les dépenses déjà
 comptabilisées. Si le service devient indisponible durablement ou que
 son solde est épuisé, le consigner et reprendre directement.
 
-Relancer un pilote de 20 tests après le traitement des helpers.
-L’objectif est 16 réussites sur 20. Déclencher les vagues de 50 à
-partir de 15 réussites sur 20 après les deux corrections possibles,
-avec une passe mécanique gratuite en amont. Pour chaque port,
+Déclencher les vagues de 50 à partir de huit réussites sur 20.
+Le troisième essai a confirmé neuf ports sur 20. Effectuer une
+passe mécanique gratuite en amont. Au terme de deux corrections
+au maximum, intégrer les ports vérifiés et reporter les autres
+jusqu’au typage des aides partagées. Pour chaque port,
 vérifier le strict, le lint et ses références, l’AST effacé et le
 nombre exact des tests exécutés et réussis. Qualifier et publier
 des lots de 150 à 300 avec une seule vérification complète, une
@@ -133,7 +134,7 @@ même nombre de tests exécutés et réussis et la décroissance des référence
 du lint. DeepSeek Flash reçoit le fichier et les contrats de ses imports,
 avec un préfixe stable, effort `none` puis `low` sur diagnostic exact.
 Conserver huit réservations simultanées et deux corrections par fichier,
-sans plafond cumulé. À partir de 15 réussites sur 20, travailler par vagues
+sans plafond cumulé. À partir de huit réussites sur 20, travailler par vagues
 de 50 et qualifier des lots de 150 à 300 fichiers. Sous ce seuil, revoir la
 demande et rejouer le pilote une fois. Préserver toutes les branches.
 

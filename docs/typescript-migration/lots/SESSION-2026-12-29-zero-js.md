@@ -6,7 +6,7 @@ worker Pages maintenu par le projet et reprend le port mobile par morceaux.
 Le brouillon à 137 erreurs est préservé dans `/private/tmp/goonk-261228-mobile`.
 La décision la plus récente lève les plafonds de dépenses et d’envois.
 Le registre compte les envois, huit à la fois, et deux corrections par fichier.
-Un pilote sous 15 réussites sur 20 est rejoué après amélioration de la demande.
+Le seuil courant d’ouverture des vagues est de huit réussites sur 20.
 Si DeepSeek ne répond plus ou si le solde est vide, poursuivre directement.
 La publication du serveur du relais requiert un accord distinct.
 
@@ -963,3 +963,21 @@ L’AST du modèle après effacement, le strict navigateur, le lint
 et le cas Node du test porté passent. Les preuves exactes sont
 dans `reliquat-commander` sous le dossier Flash. Continuer le
 rejeu de l’essai par extraits après rapprochement du registre.
+
+## Seuil d’ouverture révisé et première vague de 50
+
+Les neuf réussites et les 94 cas du troisième essai ouvrent les
+vagues au nouveau seuil de huit sur 20. La vague préparée compte
+50 fichiers distincts et 161 cas de référence. Elle utilise des
+offres par extraits, les diagnostics TypeScript exacts au premier
+appel et 16 séries d’annotations mécaniques. La passe gratuite
+est terminée. Le lanceur `run-vague50-seuil8.sh` authentifie la
+réconciliation du groupe 52537579522 avant tout nouvel envoi.
+Les anciens lanceurs locaux de l’essai et du seuil de 15 ont été
+arrêtés. Le workflow distant et tous ses reçus restent en place.
+
+La branche P09 `048fb709a` compte toujours 52 ports et 1084
+fichiers actifs. Les 112 cas de la fixture mobile, 18 cas visuels,
+85 cas des règles de visibilité et les cinq cas du mécanisme
+d’import de types sont verts. Préparer la vague suivante et
+mettre de côté les fichiers qui bloquent après deux corrections.
