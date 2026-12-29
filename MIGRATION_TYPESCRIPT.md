@@ -1534,3 +1534,10 @@ paramètre de type effaçable. Les 16 tests du préparateur couvrent ses
 quatre mesures à 100 %. Le test de confirmation de combat passe de
 sept à deux diagnostics dans la passe mécanique. Il reste à faire
 revoir les deux points de contrat DOM avec le fichier d’origine.
+
+La passe mécanique sans appel a vérifié 979 fichiers de test actifs.
+Deux fixtures des parcours du bâtisseur et du recrutement rejoignent
+le deuxième lot après comparaison de l’AST et des états sous Node 22.
+Le lot prépare 22 ports et laisse 1114 fichiers actifs. Les témoins
+navigateur ciblés doivent encore rejouer les nouveaux imports. La
+fixture mobile attend le rejeu de son pilote historique.

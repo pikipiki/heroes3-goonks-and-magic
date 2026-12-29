@@ -53,7 +53,7 @@ export const familyHall = {
   ],
   previewUnits: [],
 }
-export function recruitState(amount) {
+export function recruitState(amount: number) {
   return {
     ...common,
     mode: 'recruit',

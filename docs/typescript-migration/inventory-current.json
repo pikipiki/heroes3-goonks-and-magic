@@ -16632,10 +16632,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/cave-builder-qualification-states.mjs": {
-    "evidence": "work/browser-tests/cave-builder-states-compare.mjs (import); classification evidence, execution proof separate",
+  "work/browser-tests/cave-builder-qualification-states.mts": {
+    "evidence": "AST effacé et états des parcours vérifiés sous Node 22. Consommateur work/browser-tests/cave-builder-states-compare.mjs",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/cave-builder-qualification-states.mjs"
   },
   "work/browser-tests/cave-builder-states-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
@@ -17534,10 +17535,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/qualify-town-recruitment-states.mjs": {
-    "evidence": "work/browser-tests/qualify-town-recruitment.mjs (import); classification evidence, execution proof separate",
+  "work/browser-tests/qualify-town-recruitment-states.mts": {
+    "evidence": "AST effacé et états des parcours vérifiés sous Node 22. Consommateur work/browser-tests/qualify-town-recruitment.mjs",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/qualify-town-recruitment-states.mjs"
   },
   "work/browser-tests/qualify-town-recruitment.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",

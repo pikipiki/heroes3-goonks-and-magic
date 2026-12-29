@@ -1919,7 +1919,7 @@
   "work/browser-tests/qualify-sprite-outline.mjs goonk/namedConditions": 1,
   "work/browser-tests/qualify-storage-navigation-actions.mjs goonk/plainReturnedObjects": 1,
   "work/browser-tests/qualify-town-recruitment-action.mjs goonk/plainReturnedObjects": 1,
-  "work/browser-tests/qualify-town-recruitment-states.mjs goonk/plainReturnedObjects": 1,
+  "work/browser-tests/qualify-town-recruitment-states.mts goonk/plainReturnedObjects": 1,
   "work/browser-tests/qualify-town-transfer-action.mjs goonk/plainReturnedObjects": 1,
   "work/browser-tests/quick-gestures-e2e.mjs goonk/namedConditions": 1,
   "work/browser-tests/random-map-native-e2e.mjs no-implicit-coercion": 3,

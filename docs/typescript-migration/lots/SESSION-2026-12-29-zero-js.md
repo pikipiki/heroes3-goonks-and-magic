@@ -1186,3 +1186,13 @@ quatre mesures à 100 % et le projet qualité strict passe. La passe
 mécanique retire cinq diagnostics sur les sept de confirmation de
 combat et conserve deux diagnostics DOM réels. Préparer les envois
 uniquement après la revue de la vague en cours et son rapprochement.
+
+La passe mécanique a évalué 979 fichiers et identifié trois offres
+strictes conformes au lint. Les fixtures `cave-builder-qualification-states`
+et `qualify-town-recruitment-states` passent en TypeScript avec leurs
+appels, et leurs exports et résultats sous Node 22 sont identiques.
+Le troisième port potentiel, `mobile-upgrade-states`, garde ses deux
+accès de script de page et attend un nouveau rejeu du parcours mobile.
+Le deuxième lot comporte 22 ports préparés et 1114 sources actives
+encore en JavaScript. Rejouer les témoins `cave-states` et
+`town-recruitment` sur ce candidat avant son intégration au lot publié.
