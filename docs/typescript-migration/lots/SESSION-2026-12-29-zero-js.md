@@ -465,3 +465,10 @@ et l’effacement des types laissent le programme identique.
 
 La [CI ordinaire du relais](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/52457588282)
 a aussi validé `9ce5e52`, déjà exercé avec le vrai moteur pendant B06.
+
+La passe gratuite infère aussi le type des fonctions fléchées et le retour
+des fonctions déclarées dans les suites qualité. La suite des portraits
+d’unité passe après cette annotation et garde les mêmes résultats. Les
+fixtures mobiles partagées ont un contrat en TypeScript. Les tests dont
+les doubles restent incomplets ou exigent un changement de logique sont
+gardés en JavaScript dans ce groupe.

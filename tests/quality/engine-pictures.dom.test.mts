@@ -24,7 +24,9 @@ const globals = {
   goonkNativeWindowToken: 9,
 }
 
-const publish = (values) => {
+const publish: (
+  values: { [s: string]: unknown } | ArrayLike<unknown>,
+) => void = (values: { [s: string]: unknown } | ArrayLike<unknown>) => {
   for (const [name, value] of Object.entries(values)) vi.stubGlobal(name, value)
 }
 

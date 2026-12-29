@@ -8,6 +8,7 @@ import { z } from 'zod'
 
 import { sameErasedModule } from './check-erased-module.mts'
 import { inferCandidates } from './infer-mechanical-parameters.mts'
+import { inferStyleAnnotations } from './infer-mechanical-style.mts'
 
 import type { CompilerOptions, Diagnostic, Program } from 'typescript'
 
@@ -195,10 +196,25 @@ function inferredCandidates(
   options: CompilerOptions,
 ): Map<string, string> {
   const annotated = inferCandidates(virtual, options)
+  const project = virtualProject(new Map([...virtual, ...annotated]), options)
+  const checker = project.getTypeChecker()
   const changes = new Map<string, string>()
-  for (const [filename, candidate] of annotated) {
-    const original = virtual.get(filename)
-    if (!original) {
+  for (const [filename, original] of virtual) {
+    const parsed = project.getSourceFile(filename)
+    if (!parsed) {
+      continue
+    }
+
+    const testSupport = filename.startsWith(
+      resolve(REPOSITORY, 'tests/quality') + '/',
+    )
+    const strictBeforeStyle =
+      project.getSemanticDiagnostics(parsed).length === 0
+    const needsStyle = testSupport && strictBeforeStyle
+    const candidate = needsStyle
+      ? inferStyleAnnotations(parsed, checker)
+      : parsed.text
+    if (candidate === original) {
       continue
     }
 

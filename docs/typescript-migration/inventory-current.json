@@ -12377,11 +12377,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/engine-pictures.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/engine-startup.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -19097,5 +19092,17 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Test Vitest de la réécriture des imports et de l’équivalence d’AST."
+  },
+  "tests/quality/engine-pictures.dom.test.mts": {
+    "evidence": "Portraits vérifiés par la même suite Vitest après annotation inférée.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/engine-pictures.dom.test.mjs"
+  },
+  "tests/quality/infer-mechanical-style.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "native",
+    "evidence": "Inférence de style par le compilateur, AST exécutable et parité des suites P09."
   }
 }
