@@ -75,6 +75,7 @@ function setup() {
     'git-quality.mjs',
     'migration-renames.mts',
     'check-erased-module.mts',
+    'executable-module-tree.mts',
     'rewrite-migration-imports.mts',
     'eslint.config.mjs',
     'jsx-a11y-props.mts',

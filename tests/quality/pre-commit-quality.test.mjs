@@ -56,6 +56,7 @@ beforeEach(() => {
     quality + '/check-staged-lint.mjs',
     quality + '/migration-renames.mts',
     quality + '/check-erased-module.mts',
+    quality + '/executable-module-tree.mts',
     quality + '/rewrite-migration-imports.mts',
     quality + '/lint.mjs',
     quality + '/restrict-identifier.mjs',

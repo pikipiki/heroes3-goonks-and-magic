@@ -145,6 +145,8 @@ modules compilés depuis `src/browser/ui/`.
 Le précontrôle public des 93 ports a relevé un import de type
 généré avec un chemin local. La fixture utilise le type public
 de Vitest et le préparateur écarte ces chemins.
+Les copies de test du lint incluent le normaliseur d’AST. Les
+processus Vitest sont limités à deux par shard de couverture.
 Le troisième essai a confirmé 9 ports et 94 cas. Lancer les vagues
 dès le rapprochement du groupe 52537579522, avec une passe mécanique
 gratuite, les diagnostics TypeScript exacts au premier appel et les

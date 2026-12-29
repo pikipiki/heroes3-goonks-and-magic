@@ -2106,3 +2106,9 @@ désormais le type exporté par Vitest. Le préparateur refuse les
 annotations inférées avec un chemin local. Le strict et les 14
 cas ciblés passent. Rejouer le précontrôle sur le correctif avant
 la qualification et la publication.
+
+Les shards publics ont aussi détecté un fichier manquant dans les
+copies utilisées par les tests du lint et des délais dépassés dans
+les tests du compilateur TypeScript. Les copies incluent désormais
+le normaliseur d’AST. Les shards limitent Vitest à deux processus
+pour réduire la contention. Les 18 cas ciblés passent sous Node 22.

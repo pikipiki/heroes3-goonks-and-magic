@@ -7,6 +7,7 @@ const NODE_MODULES = 'node_modules'
 export const RENAME_PROOF_SOURCES = [
   'migration-renames.mts',
   'check-erased-module.mts',
+  'executable-module-tree.mts',
   'rewrite-migration-imports.mts',
 ]
 
