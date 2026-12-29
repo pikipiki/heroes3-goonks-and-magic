@@ -1142,3 +1142,18 @@ avancé à ce commit. Le rejeu d’essai de la capture d’écran
 conserve dix cas et déplace également l’entrée de couverture.
 Le relevé `preparation-p08-outils/references-hors-imports.json`
 contient les 230 références à vérifier hors imports statiques.
+
+Le lanceur privé `b2b51e1` recalcule les diagnostics et signatures
+au départ de chaque vague en file et conserve l’instantané pour
+les reprises. Ses 55 tests passent. Les demandes déjà scellées
+gardent leurs entrées d’origine. Le
+[troisième groupe du dernier tour](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52560867694)
+est lancé.
+
+La branche de travail `ea8a1bce3` porte le contrat des Dragonlings.
+Le port mécanique conserve exactement ses deux cas Node, dont
+la vérification native UBSan. Il sera retenu après clôture si
+la vague ne l’a pas déjà validé. Le brouillon plus large des
+propriétés de créatures reste dans `contrat-proprietes-era`.
+Il révèle deux erreurs strictes dans une suite déjà portée et
+reste différé pour préserver son code exécutable.
