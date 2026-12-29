@@ -100,8 +100,10 @@ différé après trois blocages. Le [registre G0](docs/typescript-migration/g0-s
 propose de conserver `web/coi-serviceworker.js` comme code tiers intact.
 La [qualification exacte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52415535504)
 est verte sur `8c229cb9`, avec 1072 fichiers à 100 % aux quatre mesures.
-Pages et Safari doivent confirmer ce commit. Le [relais de clôture](https://github.com/pikipiki/heroes3-goonks-and-magic/tree/relay/p04-p05-p07-261229)
-sera actualisé après les deux validations sans nouvelle publication. Le test
+[GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52418512363)
+a publié et vérifié `08b83da7`. Le [parcours Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52421150808)
+a passé sur le même commit. Le relais de clôture consigne les preuves des
+quatre lots sur cette branche, sans nouvelle publication. Le test
 qui régénère tous les modules à cache froid conserve ses assertions et
 reçoit un délai maximal propre au test après un dépassement en CI.
 
@@ -629,10 +631,10 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
 | P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | G0 à G5 validées sur `aabf4236`. À maintenir |
 | P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01, G0 à G5 validées | Terminée, en ligne |
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | Porte unique vers le moteur en ligne. Schémas Zod ajoutés écran par écran |
-| P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | Terminée pour l’essentiel. Restent `mobile`, `mobile-viewport` et `troop-deployment` |
-| P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | En cours avec P06. `src/ui` reste à supprimer |
+| P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | Viewport et déploiement des troupes typés. Reste le port complet de `web/mobile.mjs`, différé après trois blocages. |
+| P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | Bibliothèque et adaptateurs en TypeScript. `src/ui` supprimé. Pages et Safari ont validé le lot. |
 | P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | Terminé. La référence compte zéro écriture applicative de HTML en texte. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) et [Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) valident `a24e59a99`. |
-| P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | À faire |
+| P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | Chargeur et catalogue de démarrage publiés et vérifiés. Exception tierce proposée. Rapprocher l’inventaire restant du stockage, des workers et du multijoueur. |
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | Commencée : 17 modules dans `src/scripts` |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | À faire |
 | B00 à B06 | Caractériser puis refactorer le backend Node en DDD et le typer | G0 à G5 avant refactoring | B00 qualifié sur la base indiquée. B01 à B06 à faire après validation des portes |
