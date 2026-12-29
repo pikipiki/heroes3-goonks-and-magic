@@ -504,3 +504,10 @@ pas inférer un paramètre, la passe peut proposer `unknown`. Le programme
 effacé et le typage strict décident ensuite de l’acceptation. Deux suites
 supplémentaires gardent leurs six cas Vitest réussis. Les déclarations
 des imports décrivent les entrées de validation et leurs sorties.
+
+La preuve P09 couvre aussi les renommages `.jsx` vers `.tsx`. Elle
+efface les types sans transformer JSX et détecte une expression de
+rendu modifiée. Les quinze prototypes ont été examinés. La matrice
+`docs/ui-audit/component-needs.mjs` passe le typage strict, mais son
+port formaté ferait 835 lignes utiles et échoue au maximum de 300.
+Le JavaScript en service est conservé pendant l’examen de ce blocage.

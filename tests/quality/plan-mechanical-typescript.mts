@@ -6,7 +6,10 @@ import { fileURLToPath } from 'node:url'
 import typescript from 'typescript'
 import { z } from 'zod'
 
-import { sameErasedModule } from './check-erased-module.mts'
+import {
+  sameErasedJsxModule,
+  sameErasedModule,
+} from './check-erased-module.mts'
 import { inferCandidates } from './infer-mechanical-parameters.mts'
 import { inferStyleAnnotations } from './infer-mechanical-style.mts'
 
@@ -41,7 +44,7 @@ function candidates(requested: readonly string[]): string[] {
     ...scope.design_prototype,
   ]
   const tooling =
-    /^(?:scripts\/|tests\/|tools\/|work\/browser-tests\/|docs\/design-prototypes\/|prettier\.config)/u
+    /^(?:scripts\/|tests\/|tools\/|work\/browser-tests\/|docs\/design-prototypes\/|docs\/ui-audit\/|prettier\.config)/u
   const supported = planned.filter((path) => {
     const supportedExtension = /\.(?:mjs|jsx)$/u.test(path)
 
@@ -219,7 +222,10 @@ function inferredCandidates(
     }
 
     try {
-      if (sameErasedModule(original, candidate)) {
+      const compare = filename.endsWith('.tsx')
+        ? sameErasedJsxModule
+        : sameErasedModule
+      if (compare(original, candidate)) {
         changes.set(filename, candidate)
       }
     } catch (error) {

@@ -4,7 +4,10 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { z } from 'zod'
-import { sameErasedModule } from './check-erased-module.mts'
+import {
+  sameErasedJsxModule,
+  sameErasedModule,
+} from './check-erased-module.mts'
 import { rewriteMigrationImports } from './rewrite-migration-imports.mts'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
@@ -63,6 +66,14 @@ function configuredRoles(root: string, revision: string): Map<string, string> {
   return roles
 }
 
+function predecessor(destination: string): string {
+  if (destination.endsWith('.tsx')) {
+    return destination.replace(/\.tsx$/u, '.jsx')
+  }
+
+  return destination.replace(/\.mts$/u, '.mjs')
+}
+
 export function verifiedMigrationRenames(
   revision: string,
   staged = false,
@@ -87,12 +98,10 @@ export function verifiedMigrationRenames(
     }
   }
 
-  const added = [...paths].filter(
-    ([path, status]) => path.endsWith('.mts') && status === 'A',
-  )
-  const pairs = added.filter(
-    ([path]) => paths.get(path.replace(/\.mts$/u, '.mjs')) === 'D',
-  )
+  const pairs = [...paths].filter(([path, status]) => {
+    const supported = path.endsWith('.mts') || path.endsWith('.tsx')
+    return supported && status === 'A' && paths.get(predecessor(path)) === 'D'
+  })
   if (pairs.length === 0) {
     return new Map()
   }
@@ -112,7 +121,7 @@ export function verifiedMigrationRenames(
   const roles = configuredRoles(root, revision)
   const candidates = new Map<string, MigrationCandidate>()
   for (const [destination] of pairs) {
-    const original = destination.replace(/\.mts$/u, '.mjs')
+    const original = predecessor(destination)
     const role = roles.get(original)
     if (!role || !ALLOWED.has(role)) {
       continue
@@ -146,7 +155,10 @@ function executableRenames(
         before,
         moves,
       )
-      if (!sameErasedModule(rewritten.text, after)) {
+      const compare = destination.endsWith('.tsx')
+        ? sameErasedJsxModule
+        : sameErasedModule
+      if (!compare(rewritten.text, after)) {
         candidates.delete(destination)
         changed = true
       }

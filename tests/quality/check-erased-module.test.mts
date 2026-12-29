@@ -1,6 +1,9 @@
 import { expect, test } from 'vitest'
 
-import { sameErasedModule } from './check-erased-module.mts'
+import {
+  sameErasedJsxModule,
+  sameErasedModule,
+} from './check-erased-module.mts'
 
 test('erases annotations and ignores formatting trivia', () => {
   const original = "export const message = (value) => ['hello', value];"
@@ -27,4 +30,14 @@ test('detects changed runtime values and optional chain boundaries', () => {
   expect(
     sameErasedModule('export const value = 1', 'export const value = 2'),
   ).toBe(false)
+})
+
+test('erases JSX annotations while preserving the rendered expressions', () => {
+  const original = 'export const Card = ({ label }) => <button>{label}</button>'
+  const typed =
+    'export const Card = ({ label }: { label: string }) => <button>{label}</button>'
+  const changed = typed.replace('{label}', '{label.trim()}')
+
+  expect(sameErasedJsxModule(original, typed)).toBe(true)
+  expect(sameErasedJsxModule(original, changed)).toBe(false)
 })

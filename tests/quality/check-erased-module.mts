@@ -29,13 +29,14 @@ function normalizedImport(
 function normalizeModule(
   source: string,
   replacements: ReadonlyMap<string, string>,
+  jsx = false,
 ): string {
   const tree = typescript.createSourceFile(
-    'erased.mjs',
+    jsx ? 'erased.jsx' : 'erased.mjs',
     source,
     typescript.ScriptTarget.Latest,
     true,
-    typescript.ScriptKind.JS,
+    jsx ? typescript.ScriptKind.JSX : typescript.ScriptKind.JS,
   )
 
   function apply(
@@ -149,6 +150,41 @@ export function sameErasedModule(
   return executableTree(baseline) === executableTree(normalized)
 }
 
+function eraseJsxTypes(source: string): string {
+  const { outputText, diagnostics } = typescript.transpileModule(source, {
+    fileName: 'erased.tsx',
+    reportDiagnostics: true,
+    compilerOptions: {
+      target: typescript.ScriptTarget.ESNext,
+      module: typescript.ModuleKind.ESNext,
+      jsx: typescript.JsxEmit.Preserve,
+      verbatimModuleSyntax: true,
+      erasableSyntaxOnly: true,
+    },
+  })
+  const error = diagnostics?.find(
+    (diagnostic) => diagnostic.category === typescript.DiagnosticCategory.Error,
+  )
+  if (error) {
+    throw new SyntaxError(
+      typescript.flattenDiagnosticMessageText(error.messageText, '\n'),
+    )
+  }
+
+  return outputText
+}
+
+export function sameErasedJsxModule(
+  original: string,
+  candidate: string,
+  imports: ReadonlyMap<string, string> = new Map(),
+): boolean {
+  const baseline = normalizeModule(eraseJsxTypes(original), new Map(), true)
+  const normalized = normalizeModule(eraseJsxTypes(candidate), imports, true)
+
+  return executableTree(baseline) === executableTree(normalized)
+}
+
 const testAssertion = z.object({
   fullName: z.string(),
   status: z.string(),
@@ -224,7 +260,10 @@ if (invokedDirectly) {
   const original = readFileSync(originalPath, 'utf8')
   const candidate = readFileSync(candidatePath, 'utf8')
 
-  if (!sameErasedModule(original, candidate, approvedImports())) {
+  const compare = candidatePath.endsWith('.tsx')
+    ? sameErasedJsxModule
+    : sameErasedModule
+  if (!compare(original, candidate, approvedImports())) {
     console.error('The TypeScript candidate changes the executable source.')
     process.exitCode = 1
   } else if (baselineReport && candidateReport) {

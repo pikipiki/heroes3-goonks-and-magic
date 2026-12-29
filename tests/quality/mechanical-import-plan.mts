@@ -5,7 +5,10 @@ import { basename, dirname, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { z } from 'zod'
-import { sameErasedModule } from './check-erased-module.mts'
+import {
+  sameErasedJsxModule,
+  sameErasedModule,
+} from './check-erased-module.mts'
 import { rewriteMigrationImports } from './rewrite-migration-imports.mts'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
@@ -38,7 +41,7 @@ function frozenSources(): Set<string> {
 function trackedScripts(): string[] {
   const serialized = execFileSync(
     'git',
-    ['ls-files', '-z', '*.mjs', '*.mts', '*.js'],
+    ['ls-files', '-z', '*.mjs', '*.mts', '*.js', '*.jsx', '*.tsx'],
     {
       cwd: ROOT,
       encoding: 'utf8',
@@ -109,11 +112,14 @@ export function planMechanicalImports(
     }
 
     const annotated = moved && proposals.has(path)
+    const jsx = path.endsWith('.jsx') || path.endsWith('.tsx')
     const typed = path.endsWith('.mts') || annotated
-    const executable = typed
+    const hasNodeTypes = typed && !jsx
+    const executable = hasNodeTypes
       ? stripTypeScriptTypes(candidate, { mode: 'strip' })
       : candidate
-    if (!sameErasedModule(executable, result.text, result.approvals)) {
+    const compare = jsx ? sameErasedJsxModule : sameErasedModule
+    if (!compare(executable, result.text, result.approvals)) {
       throw new Error('Le remplacement modifie le programme de ' + path)
     }
 
