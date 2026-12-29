@@ -1630,3 +1630,11 @@ Les dossiers d’envoi incluent désormais les déclarations de types
 du dépôt référencées par les signatures. Les extraits sont tirés
 du code suivi par Git. La préparation des 50 dossiers garde leurs
 sources identiques et regroupe 277 références vérifiées.
+
+Treize offres du nouvel essai Flash conservent leurs 33 cas Node.
+Le contrôle d’une offre supplémentaire après formatage se poursuit.
+Le score Flash pourra atteindre au plus 14 sur 20. Une suite DOM
+a été reprise séparément après les deux corrections, avec ses
+deux cas à l’identique. Le lot compte 42 ports préparés et laisse
+1094 fichiers actifs. Un autre essai de 20 fichiers distincts
+est préparé avec 136 cas de référence et les contrats suivis.

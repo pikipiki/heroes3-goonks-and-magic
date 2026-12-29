@@ -1,0 +1,115 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {
+  compileNativeCampaign,
+  compileNativeSource,
+} from '../scripts/era-bridge/campaigns/native-compiler.mjs'
+import {
+  readOriginalCampaign,
+  sha256,
+} from '../scripts/era-bridge/campaigns/importer.mjs'
+
+type Program = ReturnType<typeof compileNativeSource>
+type Exception = Program['exceptions'][number]
+
+test('all eleven campaign programs compile with explicit source-bound exceptions', (): void => {
+  let scenarios = 0,
+    sources = 0
+  const exceptions: Exception[] = []
+  for (const id of ['zc1', 'zc2', 'zc3', 'zc4']) {
+    const file = `mod/wake-of-gods/Mods/maps/content/maps/${id}.vcmp`
+    const original = readOriginalCampaign(file),
+      compiled = compileNativeCampaign(file)
+    assert.equal(compiled.executionValidated, false)
+    for (const [index, scenario] of compiled.scenarios.entries()) {
+      scenarios++
+      sources += scenario.programs.length
+      const merged = scenario.program
+      assert.equal(merged.mapSha256, original.maps[index].mapSha256)
+      assert.equal(
+        merged.blocks.length,
+        scenario.programs.reduce(
+          (n: number, p: Program): number => n + p.blocks.length,
+          0,
+        ),
+      )
+      let offset = 0,
+        initializer = 0
+      for (const [sourceIndex, program] of scenario.programs.entries()) {
+        assert.equal(
+          program.originalSha256,
+          sha256(original.maps[index].sources[sourceIndex].bytes),
+        )
+        for (const command of program.initializers)
+          assert.equal(
+            merged.initializers[initializer++].visibleBlocks,
+            offset + command.visibleBlocks,
+          )
+        offset += program.blocks.length
+        exceptions.push(...program.exceptions)
+      }
+      assert.deepEqual(
+        compileNativeCampaign(file).scenarios[index].program,
+        merged,
+        'Stable map identity and source order',
+      )
+    }
+  }
+  assert.equal(scenarios, 11)
+  assert.equal(sources, 137)
+  assert.equal(
+    exceptions.filter((e): boolean => e.kind === 'syntax-repair').length,
+    4,
+  )
+  assert.equal(
+    exceptions.filter((e): boolean => e.kind === 'detached-disabled-receiver')
+      .length,
+    0,
+  )
+  assert.equal(new Set(exceptions.map((e): string => e.originalSha256)).size, 4)
+})
+
+test('source headings preceded by decoration remain active and source identity is verified', (): void => {
+  const campaign = readOriginalCampaign(
+    'mod/wake-of-gods/Mods/maps/content/maps/zc1.vcmp',
+  )
+  const source = campaign.maps
+    .flatMap(
+      (map: { sources: { sha256: string }[] }): { sha256: string }[] =>
+        map.sources,
+    )
+    .find((s: { sha256: string }): boolean => s.sha256.startsWith('71bd544f'))
+  const program = compileNativeSource(source)
+  assert(
+    program.initializers.some(
+      (c: { receiver: string; selectors: { number: number }[] }): boolean =>
+        c.receiver === 'OB' &&
+        c.selectors.map((v): number => v.number).join('/') === '41/65/0',
+    ),
+  )
+  assert.throws(
+    (): Program =>
+      compileNativeSource({
+        ...source,
+        bytes: Buffer.concat([source.bytes, Buffer.from(' ')]),
+      }),
+    /identity/,
+  )
+  const changed = Buffer.from(source.bytes.toString().replace('ZVSE', 'ZVSE\n'))
+  const rescanned = compileNativeSource({
+    ...source,
+    sha256: sha256(changed),
+    bytes: changed,
+  })
+  assert.equal(rescanned.exceptions.length, 0)
+  assert(
+    rescanned.blocks.some(
+      (b): boolean => b.receiver === 'FU' && b.selectors[0]?.number === 111,
+    ),
+  )
+  assert(
+    program.blocks.some(
+      (b): boolean => b.receiver === 'FU' && b.selectors[0]?.number === 113,
+    ),
+  )
+})

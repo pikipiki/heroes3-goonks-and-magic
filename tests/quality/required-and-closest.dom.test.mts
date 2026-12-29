@@ -19,9 +19,10 @@ it('finds the control around a click and ignores a target outside the page', asy
     '<button data-choice><span>Attack</span></button><p>Help</p>'
   document.body.append(panel)
 
-  const found = []
+  const found: (Element | null)[] = []
 
-  const listen = (event) => found.push(closestTarget(event, '[data-choice]'))
+  const listen: (event: Event) => number = (event) =>
+    found.push(closestTarget(event, '[data-choice]'))
 
   window.addEventListener('click', listen)
   await userEvent.click(screen.getByText('Attack'))

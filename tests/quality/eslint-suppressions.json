@@ -1552,7 +1552,7 @@
       "count": 2
     }
   },
-  "tests/army-transfer.test.mjs": {
+  "tests/army-transfer.test.mts": {
     "id-length": {
       "count": 5
     }
@@ -1638,7 +1638,7 @@
       "count": 3
     }
   },
-  "tests/battle-presentation-preferences.test.mjs": {
+  "tests/battle-presentation-preferences.test.mts": {
     "id-length": {
       "count": 3
     }
@@ -1908,7 +1908,7 @@
       "count": 8
     }
   },
-  "tests/era-campaign-native-compiler.test.mjs": {
+  "tests/era-campaign-native-compiler.test.mts": {
     "id-length": {
       "count": 11
     }
@@ -2043,7 +2043,7 @@
       "count": 9
     }
   },
-  "tests/era-creature244-identity.test.mjs": {
+  "tests/era-creature244-identity.test.mts": {
     "id-length": {
       "count": 6
     }
@@ -2153,7 +2153,7 @@
       "count": 3
     }
   },
-  "tests/era-gameplay-reference.test.mjs": {
+  "tests/era-gameplay-reference.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2323,7 +2323,7 @@
       "count": 9
     }
   },
-  "tests/era-mithril-golem.test.mjs": {
+  "tests/era-mithril-golem.test.mts": {
     "id-length": {
       "count": 6
     }
@@ -2353,7 +2353,7 @@
       "count": 2
     }
   },
-  "tests/era-mithril-random.test.mjs": {
+  "tests/era-mithril-random.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2388,7 +2388,7 @@
       "count": 2
     }
   },
-  "tests/era-native-closed-biology.test.mjs": {
+  "tests/era-native-closed-biology.test.mts": {
     "id-length": {
       "count": 3
     }
@@ -2807,7 +2807,7 @@
       "count": 1
     }
   },
-  "tests/hosted-match-request.test.mjs": {
+  "tests/hosted-match-request.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2835,7 +2835,7 @@
       "count": 2
     }
   },
-  "tests/map-settings.test.mjs": {
+  "tests/map-settings.test.mts": {
     "id-length": {
       "count": 8
     }
@@ -3043,7 +3043,7 @@
       "count": 3
     }
   },
-  "tests/runtime-manifest.test.mjs": {
+  "tests/runtime-manifest.test.mts": {
     "id-length": {
       "count": 3
     }
@@ -3147,7 +3147,7 @@
       "count": 10
     }
   },
-  "tests/verify-asset-transports.test.mjs": {
+  "tests/verify-asset-transports.test.mts": {
     "id-length": {
       "count": 8
     }

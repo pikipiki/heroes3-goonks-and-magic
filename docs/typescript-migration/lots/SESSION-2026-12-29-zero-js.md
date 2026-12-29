@@ -1361,3 +1361,25 @@ qualité strict et le lint passent. Le dossier local
 `vague50-restreinte/candidats-contrats-suivis.json` conserve ses
 50 entrées et leurs sources et enrichit les références de 153
 à 277. Le seuil du pilote reste nécessaire avant tout envoi.
+
+Le client principal a terminé ses deux corrections, avec 14 offres
+brutes admissibles dans ses résultats. Treize passent le format
+canonique, le strict, le lint et le rejeu sous Node 22, avec 33 cas.
+Le rattrapage de l’offre trop longue suit le
+[premier contrôle](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52529209988).
+Le score Flash est au plus 14 sur 20. La vague de 50 reste en
+attente.
+
+La suite `required-and-closest.dom.test` est reprise après ses
+deux corrections. L’annotation du gestionnaire représente le
+nombre que renvoie `push` et garde le corps d’origine. Elle
+conserve ses deux cas Vitest. Le deuxième lot intègre ces
+14 ports et compte 42 conversions vérifiées avec 1094 fichiers
+JavaScript actifs. La publication reste `de105178` avec 1136.
+
+Une troisième sélection de 20 suites distinctes est prête sur
+136 cas de référence verts. Le dossier
+`troisieme-essai-dossiers-conditionnels.json` contient des types
+suivis enrichis et les diagnostics portables. Le contrôle
+mécanique précède l’envoi. Lancer l’essai dès la réconciliation
+du rattrapage et maintenir le seuil de 15 pour les vagues de 50.

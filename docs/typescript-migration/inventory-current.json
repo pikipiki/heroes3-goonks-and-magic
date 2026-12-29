@@ -14229,11 +14229,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/required-and-closest.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/resources-and-catalogue.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -19793,5 +19788,154 @@
     "owner": "quality",
     "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
     "javascriptPredecessor": "tests/quality/hero-equipment-artefact-permissions.dom.test.mjs"
+  },
+  "tests/era-mithril-random.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-mithril-random.test.mjs"
+  },
+  "tests/era-mithril-random.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-mithril-random.test.mts avec les mêmes cas."
+  },
+  "tests/era-native-closed-biology.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-native-closed-biology.test.mjs"
+  },
+  "tests/era-native-closed-biology.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-native-closed-biology.test.mts avec les mêmes cas."
+  },
+  "tests/era-creature244-identity.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-creature244-identity.test.mjs"
+  },
+  "tests/era-creature244-identity.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-creature244-identity.test.mts avec les mêmes cas."
+  },
+  "tests/era-gameplay-reference.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-gameplay-reference.test.mjs"
+  },
+  "tests/era-gameplay-reference.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-gameplay-reference.test.mts avec les mêmes cas."
+  },
+  "tests/era-campaign-native-compiler.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-campaign-native-compiler.test.mjs"
+  },
+  "tests/era-campaign-native-compiler.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-campaign-native-compiler.test.mts avec les mêmes cas."
+  },
+  "tests/verify-asset-transports.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/verify-asset-transports.test.mjs"
+  },
+  "tests/verify-asset-transports.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/verify-asset-transports.test.mts avec les mêmes cas."
+  },
+  "tests/army-transfer.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/army-transfer.test.mjs"
+  },
+  "tests/army-transfer.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/army-transfer.test.mts avec les mêmes cas."
+  },
+  "tests/era-mithril-golem.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-mithril-golem.test.mjs"
+  },
+  "tests/era-mithril-golem.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-mithril-golem.test.mts avec les mêmes cas."
+  },
+  "tests/hosted-match-request.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/hosted-match-request.test.mjs"
+  },
+  "tests/hosted-match-request.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/hosted-match-request.test.mts avec les mêmes cas."
+  },
+  "tests/map-settings.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/map-settings.test.mjs"
+  },
+  "tests/map-settings.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/map-settings.test.mts avec les mêmes cas."
+  },
+  "tests/runtime-manifest.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/runtime-manifest.test.mjs"
+  },
+  "tests/runtime-manifest.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/runtime-manifest.test.mts avec les mêmes cas."
+  },
+  "tests/town-building-summary.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/town-building-summary.test.mjs"
+  },
+  "tests/town-building-summary.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/town-building-summary.test.mts avec les mêmes cas."
+  },
+  "tests/battle-presentation-preferences.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/battle-presentation-preferences.test.mjs"
+  },
+  "tests/battle-presentation-preferences.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/battle-presentation-preferences.test.mts avec les mêmes cas."
+  },
+  "tests/quality/required-and-closest.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/required-and-closest.dom.test.mjs"
   }
 }
