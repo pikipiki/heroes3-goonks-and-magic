@@ -11,6 +11,10 @@
     "sourceSha256": "4063d4802011961ed7cd4f93476fa79c804b8b9277d5f2bcfd700be765072b5b",
     "targetSha256": "eaa8ee8bfa01574d05fc532a6c191deb16305ab63cd647796c93cfaf55c96e1c"
   },
+  "tests/era-creature-cost-alias.test.mjs": {
+    "sourceSha256": "9235f6b2cae59944b9539128803aba65a81aa8c56cef9f681d1703ed82ee1c40",
+    "targetSha256": "5b0c124f3e04f539c27e6468f30a8fc570174804ef045a69a4ee18dacdc380ed"
+  },
   "tests/era-creature-price-rules-native.test.mjs": {
     "sourceSha256": "ffa8b025c4ea0476ca5956921e17876d2aa7d7a0f6ee3018d26a5839ed70bd94",
     "targetSha256": "f0a46b3b76e8aa3f10b7eab671582ec7a1d33bdb393d18ba88f6593cf58a7455"

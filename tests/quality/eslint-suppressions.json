@@ -2018,7 +2018,7 @@
       "count": 16
     }
   },
-  "tests/era-creature-cost-alias.test.mjs": {
+  "tests/era-creature-cost-alias.test.mts": {
     "id-length": {
       "count": 5
     }

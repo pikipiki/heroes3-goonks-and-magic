@@ -1689,3 +1689,12 @@ Le lot compte 68 ports et 1068 fichiers JavaScript actifs.
 Les reçus GitHub vérifiés vont de `52548910163` à `52563520828`.
 Les autres offres restent différées avec leurs diagnostics.
 Poursuivre les vagues et qualifier le lot groupé avant publication.
+
+Le test des coûts de créatures ERA est repris après ses deux
+corrections DeepSeek. Les annotations de boucle sont déplacées
+vers les appels et un type décrit les rapports. Après effacement
+des types, le programme et les deux cas Node restent identiques.
+Le strict et le lint passent. L’inventaire ERA a huit réussites
+et le saut existant des sources TUM externes. Le lot totalise
+69 ports et laisse 1067 fichiers JavaScript actifs. Les deux
+autres reprises de syntaxe restent différées avec leurs diagnostics.
