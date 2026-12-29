@@ -1438,3 +1438,10 @@ fichiers qui ne figurent pas dans les essais précédents et 161 cas
 de référence verts. La passe gratuite est terminée. Le lanceur
 `run-vague50-apres-extraits-when-qualified.sh` attend 15 réussites
 vérifiées de l’essai par extraits avant tout envoi.
+
+Les déclarations suivent les entrées et les résultats des
+fonctions de preuve des paquets et des références natives.
+Les huit cas ciblés, le strict et le lint passent. L’essai par
+extraits a cinq ports rejoués et 32 cas à l’identique après
+son premier groupe de corrections. La branche de reprise
+reste à 51 ports et 1085 fichiers actifs.

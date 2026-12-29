@@ -1659,3 +1659,6 @@ Le réconciliateur d’inventaire expose ses entrées facultatives et
 ses résultats au compilateur. Les 33 cas existants passent.
 La prochaine sélection de 50 est distincte de l’essai par extraits
 et dispose de 161 cas de référence. Elle attend son seuil.
+
+Les témoins TypeScript disposent désormais du contrat des deux
+fonctions de preuve historique. Les huit cas ciblés passent.
