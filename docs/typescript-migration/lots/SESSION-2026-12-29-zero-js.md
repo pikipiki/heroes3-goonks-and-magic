@@ -120,8 +120,12 @@ sur `origin/migration/zero-js-jeu-261229`. Le site reste à `08b83da7`.
 confirmation par l’état natif de la garnison. Les 297 tests du premier passage
 sont verts. Le passage final de 53 tests ciblés couvre le module à 100 % aux
 quatre mesures. Le brouillon reprend le démarrage et le portage des portraits.
-Intégrer ensuite le panneau de combat et le sélecteur de cibles préparés dans
-`src/browser/mobile-combat-panel.mts`.
+`mobile-combat-panel` possède le panneau de combat, le sélecteur de cibles,
+la prise en compte des préférences de pertes et l’inspection des unités.
+Les 286 tests mobiles du dernier passage couvrent ce module à 100 % aux quatre
+mesures. Intégrer ensuite la liaison des boutons préparée dans
+`src/browser/mobile-button-bindings.mts`, puis reprendre le découpage du point
+d’entrée. Le relais distant a été poussé jusqu’à `b146f891`.
 
 ## Tri des pull requests
 

@@ -22,7 +22,6 @@ import { createSceneControls } from './scene-controls.mjs'
 import { createPanelMount } from './ui/material-components.mjs'
 import { createLoadingState } from './loading-state.mjs'
 import { setClickHandler } from './ui/material-components.mjs'
-import { readMessage, showBattleInspectionSheet } from './ui/mui-runtime.mjs'
 import {
   mobileSceneSurfaces,
   mobileShellControls,
@@ -31,14 +30,8 @@ import {
   registerMobileMount,
 } from './mobile-shell-mount.mjs'
 import { createBattlePanel } from './battle-panel.mjs'
-import {
-  canInspectBattle,
-  inspectionUnits,
-  describeBattleInspection,
-} from './battle-inspection.mjs'
 import { mapTwoClicks } from './map-click-preferences.mjs'
 import { createCaveBuilder } from './cave-builder.mjs'
-import { battleOneClick } from './battle-preferences.mjs'
 import { connectMobileSceneInput } from './mobile-scene-input.mjs'
 import { createDetailCamera, limitZoom } from './scene-camera.mjs'
 import { createBattleResult } from './battle-result.mjs'
@@ -70,7 +63,6 @@ import { createHomeScreen } from './home-screen.mjs'
 import { createSavedGames } from './saved-games.mjs'
 import { createLobbySetup } from './lobby-setup.mjs'
 import { getLanguage, translate } from './i18n.mjs'
-import { paintCreaturePortrait } from './creature-portraits.mjs'
 import {
   bindMobilePortraitFallback,
   createMobileArtwork,
@@ -110,6 +102,10 @@ import { createMobileOrders } from './mobile-orders.mjs'
 import { createMobileChrome } from './mobile-chrome.mjs'
 import { createMobileNavigation } from './mobile-navigation.mjs'
 import { createMobileCombatOrders } from './mobile-combat-orders.mjs'
+import {
+  createMobileBattleInspection,
+  createMobileCombatPanel,
+} from './mobile-combat-panel.mjs'
 import { createMobileRecruitment } from './mobile-recruitment.mjs'
 import { createMobileStateUpdate } from './mobile-state-update.mjs'
 import { createMobileSceneActions } from './mobile-scene-actions.mjs'
@@ -204,12 +200,6 @@ function mount() {
     townZoom,
     toast,
   })
-  const syncBattleSelection = () => {
-    const landscape = rootSize.width > rootSize.height
-    if (landscape) {
-      if (!battleSelection.isConnected) battlePanel.append(battleSelection)
-    } else if (battleSelection.isConnected) battleSelection.remove()
-  }
   const weeklyRecruits = createWeeklyRecruits(body)
   const home = createHomeScreen({
     menu,
@@ -239,8 +229,6 @@ function mount() {
     zoom = 1,
     focus = null,
     selectedPoint = null,
-    battleTab = 'enemies',
-    battleTargetPicker = false,
     battleMove = false,
     battleCamera = null,
     townWhole = false,
@@ -348,6 +336,40 @@ function mount() {
     },
   })
   const { asset, portraitSource, portrait } = createMobileArtwork()
+  const combatPanel = createMobileCombatPanel({
+    root,
+    navigation: nav,
+    panel: battlePanel,
+    selection: battleSelection,
+    panelMount: battlePanelMount,
+    panelView: battlePanelView,
+    landscape: () => rootSize.width > rootSize.height,
+    current: () => state,
+    effective: effectiveBattle,
+    selected: () => selectedPoint,
+    select: (point) => {
+      selectedPoint = point
+    },
+    focus: (point) => {
+      focus = point
+    },
+    moving: () => battleMove,
+    clearMovement: () => {
+      battleMove = false
+    },
+    pointer,
+    pendingAuto: combatOrders.pendingAuto,
+    pendingSpell: combatOrders.pendingSpell,
+    refreshControls: controls,
+  })
+  const { render: renderBattlePanel, syncSelection: syncBattleSelection } =
+    combatPanel
+  const showBattleInspection = createMobileBattleInspection({
+    body,
+    current: () => state,
+    portraitSource,
+    openSheet,
+  })
   const townServices = createTownServices({ root, command })
   const caveBuilder = createCaveBuilder({ root, command })
   const creatureView = createCreaturePresentation({
@@ -465,9 +487,9 @@ function mount() {
     current: () => state,
     effectiveBattle,
     selected: () => selectedPoint,
-    targetPicker: () => battleTargetPicker,
-    battleTab: () => battleTab,
-    previewTarget: previewBattleTarget,
+    targetPicker: combatPanel.active,
+    battleTab: combatPanel.targetTab,
+    previewTarget: combatPanel.previewTarget,
     actionView: (wording) => ({
       state,
       capabilities: battleCapabilities(effectiveBattle()),
@@ -527,8 +549,7 @@ function mount() {
   })
 
   function enterScreen() {
-    battleTargetPicker = false
-    delete root.dataset.targetPicker
+    combatPanel.clearPicker()
     mode = state.mode
     if (mode === 'battle') {
       if (!battleSession) {
@@ -797,82 +818,7 @@ function mount() {
     onManage: (army, slot) => troopActions.show(army, slot),
   })
   recruitment.bindInputs()
-  function renderBattlePanel() {
-    const french = getLanguage() === 'fr',
-      inBattle = state.mode === 'battle',
-      visible = inBattle && !battleTargetPicker
-    battlePanelMount.toggle(visible)
-    if (visible) syncBattleSelection()
-    if (!inBattle) {
-      battlePanelView.leave(french)
-      return
-    }
-    battlePanelView.render({
-      state,
-      effective: effectiveBattle(),
-      selected: selectedPoint,
-      moving: battleMove,
-      oneClick: battleOneClick(),
-      french,
-      pendingAuto: combatOrders.pendingAuto(),
-      pendingSpell: combatOrders.pendingSpell(),
-    })
-  }
-  function previewBattleTarget(target) {
-    selectedPoint = { x: target.x, y: target.y }
-    focus = { x: target.x, y: target.y }
-    battleMove = false
-    pointer(selectedPoint, 0)
-  }
-  function showBattleTargets(side) {
-    battleTab = state.tacticsMode ? 'allies' : side
-    battleMove = false
-    selectedPoint = null
-    battleTargetPicker = true
-    root.dataset.targetPicker = 'true'
-    renderBattlePanel()
-    controls()
-  }
-  function closeBattleTargets() {
-    battleTargetPicker = false
-    delete root.dataset.targetPicker
-    renderBattlePanel()
-    controls()
-  }
-  nav.addEventListener('change', (event) => {
-    const select = event.target.closest('[data-target-select]')
-    if (!select || !select.value) return
-    const [column, row] = select.value.split(',').map(Number)
-    previewBattleTarget({ x: column, y: row })
-    controls()
-  })
-  function showBattleInspection(refresh = false) {
-    if (!refresh)
-      openSheet(
-        'battle-inspection',
-        readMessage('battleInspection.title', getLanguage()),
-      )
-    const key = JSON.stringify([
-      getLanguage(),
-      canInspectBattle(state),
-      inspectionUnits(state),
-    ])
-    if (body._inspectionKey !== key || !refresh) {
-      body._inspectionKey = key
-      const view = describeBattleInspection(state, portraitSource)
-      showBattleInspectionSheet(body, view, paintCreaturePortrait)
-    }
-  }
-  window.addEventListener('goonk-battle-loss-preference', () => {
-    if (state.mode === 'battle') renderBattlePanel()
-  })
-  window.addEventListener('storage', (event) => {
-    if (
-      event.key === 'heroes-goonk.battle-loss-estimates' &&
-      state.mode === 'battle'
-    )
-      renderBattlePanel()
-  })
+  combatPanel.bind()
   const placeTacticsUnit = (point) => {
     director.confirm(state, point)
     pointer(point, 1)
@@ -895,9 +841,9 @@ function mount() {
     cancelSpell,
     takeStance,
     picker: {
-      show: showBattleTargets,
-      close: closeBattleTargets,
-      getChoice: () => nav.querySelector('[data-target-select]')?.value,
+      show: combatPanel.show,
+      close: combatPanel.close,
+      getChoice: combatPanel.getChoice,
     },
     clearSelection: () => {
       selectedPoint = null

@@ -1,7 +1,7 @@
 const viewKey = 'heroes-goonk.default-battle-view'
 const movementKey = 'heroes-goonk.battle-one-click'
 const spellKey = 'heroes-goonk.spell-one-click'
-const lossesKey = 'heroes-goonk.battle-loss-estimates'
+export const BATTLE_LOSS_PREFERENCE_KEY = 'heroes-goonk.battle-loss-estimates'
 let movementFallback = false
 let spellFallback = false
 let lossesFallback = true
@@ -55,14 +55,16 @@ export function setSpellOneClick(value, storage) {
 export function battleLossEstimates(storage) {
   try {
     const target = available(storage)
-    return target ? target.getItem(lossesKey) !== 'false' : lossesFallback
+    return target
+      ? target.getItem(BATTLE_LOSS_PREFERENCE_KEY) !== 'false'
+      : lossesFallback
   } catch {
     return lossesFallback
   }
 }
 export function setBattleLossEstimates(value, storage) {
   lossesFallback = !!value
-  store(lossesKey, String(lossesFallback), storage)
+  store(BATTLE_LOSS_PREFERENCE_KEY, String(lossesFallback), storage)
   globalThis.dispatchEvent?.(new Event('goonk-battle-loss-preference'))
   return lossesFallback
 }

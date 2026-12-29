@@ -2519,6 +2519,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/mobile-combat-panel.mjs": {
+    "evidence": "src/browser/mobile-combat-panel.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/mobile-engine-events.mjs": {
     "evidence": "src/browser/mobile-engine-events.mts",
     "owner": "frontend",
@@ -5490,6 +5495,12 @@
   "src/browser/mobile-combat-orders.mts": {
     "control": "emitted",
     "evidence": "tests/quality/mobile-battle-command-guards.dom.test.mjs et tests/quality/mobile-spell-targeting.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-combat-panel.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-battle-and-gestures.dom.test.mjs et tests/quality/mobile-battle-tactics-picker.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },

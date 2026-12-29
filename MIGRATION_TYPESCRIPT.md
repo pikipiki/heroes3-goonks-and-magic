@@ -106,7 +106,8 @@ du lot initial restent, ainsi que trois ponts JavaScript natifs recensés en P07
 Le rendu de la navigation et du canvas, les projections tactiles, les portraits,
 les ordres de combat et le démarrage de la coque sont en TypeScript. L’état
 du moteur et les réceptions utilisées par le montage ont un contrat commun.
-Le suivi des recrutements et les champs de quantité sont également typés.
+Le suivi des recrutements, les champs de quantité, le panneau de combat et
+l’inspection des unités sont également typés.
 Le montage mobile reste le premier lot à publier.
 
 ## Conversion des 35 fichiers restants de P04, P05 et P07
