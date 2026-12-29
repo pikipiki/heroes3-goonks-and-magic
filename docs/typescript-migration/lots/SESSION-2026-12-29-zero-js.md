@@ -1643,3 +1643,10 @@ Le TypeScript strict et les 15 cas du lanceur et du workflow passent.
 Le parcours TypeScript rejoint le lot, qui compte 59 ports et
 laisse 1077 fichiers JavaScript actifs. Le contrôle complet et
 la publication du lot groupé restent à déclencher.
+
+Le contrat des services natifs décrit la sélection d’options WoG,
+les coordonnées des cartes, les ressources et les garnisons.
+Le strict passe pour le parcours des machines de guerre et les
+témoins directs passent pour les ressources et les emplacements
+vides. Les deux scénarios Chromium avaient déjà exécuté la
+sélection de l’option WoG sur les mêmes données.

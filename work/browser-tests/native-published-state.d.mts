@@ -1,5 +1,6 @@
 import type { Page } from 'playwright-core'
 import type { EngineState } from '../../src/browser/engine/engine-state.mts'
+import type { MapRequestState } from '../../src/browser/lobby-map-request.mts'
 import type { OnlineLobbyState } from '../../src/browser/online-lobby-state.mts'
 
 interface WornArtifact {
@@ -10,6 +11,7 @@ interface WornArtifact {
 }
 
 export type PublishedState = NonNullable<EngineState> &
+  Pick<MapRequestState, 'wogOptions'> &
   Pick<OnlineLobbyState, 'mapsLoading' | 'selectedMap'> & {
     readonly equipment?: readonly WornArtifact[]
   }

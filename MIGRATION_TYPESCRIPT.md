@@ -19,7 +19,8 @@ traitement doit préserver les chemins attendus par ces importateurs.
 Le registre G2 suit les dépendances TypeScript des témoins. Le
 contrôle des parcours résout les entrées comme le lanceur CI.
 Le contrat commun des parcours natifs décrit le navigateur, les
-actions de test et l’état réellement publié par le moteur.
+actions de test, les services WoG et l’état réellement publié
+par le moteur.
 Le parcours des machines de guerre est typé et ses deux cas
 Chromium ont été rejoués à l’identique. Le lot totalise 59 ports.
 Les suites ERA migrées conservent leurs empreintes historiques
