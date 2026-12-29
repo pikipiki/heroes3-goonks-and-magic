@@ -19129,5 +19129,191 @@
     "control": "vitest",
     "javascriptPredecessor": "scripts/package-site.mjs",
     "evidence": "AST exécutable identique et suite de qualification du conditionnement à 100 %."
+  },
+  "tests/browser-event-queue.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/browser-event-queue.test.mts."
+  },
+  "tests/browser-event-queue.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/browser-event-queue.test.mjs",
+    "evidence": "Contrôle strict et parité du code exécutable et des cas Node avant et après le port."
+  },
+  "tests/era-creature-price-rules-native.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-creature-price-rules-native.test.mts."
+  },
+  "tests/era-creature-price-rules-native.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-creature-price-rules-native.test.mjs",
+    "evidence": "Contrôle strict et parité du code exécutable et des cas Node avant et après le port."
+  },
+  "tests/era-income-rules-native.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-income-rules-native.test.mts."
+  },
+  "tests/era-income-rules-native.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-income-rules-native.test.mjs",
+    "evidence": "Contrôle strict et parité du code exécutable et des cas Node avant et après le port."
+  },
+  "tests/era-level-artifact-rules-native.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-level-artifact-rules-native.test.mts."
+  },
+  "tests/era-level-artifact-rules-native.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-level-artifact-rules-native.test.mjs",
+    "evidence": "Contrôle strict et parité du code exécutable et des cas Node avant et après le port."
+  },
+  "tests/era-map-army-growth-native.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-map-army-growth-native.test.mts."
+  },
+  "tests/era-map-army-growth-native.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-map-army-growth-native.test.mjs",
+    "evidence": "Contrôle strict et parité du code exécutable et des cas Node avant et après le port."
+  },
+  "tests/era-map-double-artifact-rules-native.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-map-double-artifact-rules-native.test.mts."
+  },
+  "tests/era-map-double-artifact-rules-native.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-map-double-artifact-rules-native.test.mjs",
+    "evidence": "Contrôle strict et parité du code exécutable et des cas Node avant et après le port."
+  },
+  "tests/era-map-eighth-upgrade-rules-native.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-map-eighth-upgrade-rules-native.test.mts."
+  },
+  "tests/era-map-eighth-upgrade-rules-native.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-map-eighth-upgrade-rules-native.test.mjs",
+    "evidence": "Contrôle strict et parité du code exécutable et des cas Node avant et après le port."
+  },
+  "tests/era-map-no-shooting-rules-native.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-map-no-shooting-rules-native.test.mts."
+  },
+  "tests/era-map-no-shooting-rules-native.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-map-no-shooting-rules-native.test.mjs",
+    "evidence": "Contrôle strict et parité du code exécutable et des cas Node avant et après le port."
+  },
+  "tests/era-mithril-mine-rules-native.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-mithril-mine-rules-native.test.mts."
+  },
+  "tests/era-mithril-mine-rules-native.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-mithril-mine-rules-native.test.mjs",
+    "evidence": "Contrôle strict et parité du code exécutable et des cas Node avant et après le port."
+  },
+  "tests/era-native-closed-xp-overlap.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-native-closed-xp-overlap.test.mts."
+  },
+  "tests/era-native-closed-xp-overlap.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-native-closed-xp-overlap.test.mjs",
+    "evidence": "Contrôle strict et parité du code exécutable et des cas Node avant et après le port."
+  },
+  "tests/era-rogue-ambush-rules-native.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-rogue-ambush-rules-native.test.mts."
+  },
+  "tests/era-rogue-ambush-rules-native.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-rogue-ambush-rules-native.test.mjs",
+    "evidence": "Contrôle strict et parité du code exécutable et des cas Node avant et après le port."
+  },
+  "tests/era-source-fog-rules-native.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-source-fog-rules-native.test.mts."
+  },
+  "tests/era-source-fog-rules-native.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-source-fog-rules-native.test.mjs",
+    "evidence": "Contrôle strict et parité du code exécutable et des cas Node avant et après le port."
+  },
+  "tests/era-starting-level-rules-native.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-starting-level-rules-native.test.mts."
+  },
+  "tests/era-starting-level-rules-native.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-starting-level-rules-native.test.mjs",
+    "evidence": "Contrôle strict et parité du code exécutable et des cas Node avant et après le port."
+  },
+  "tests/era-tile-number-rules-native.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-tile-number-rules-native.test.mts."
+  },
+  "tests/era-tile-number-rules-native.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-tile-number-rules-native.test.mjs",
+    "evidence": "Contrôle strict et parité du code exécutable et des cas Node avant et après le port."
+  },
+  "tests/era-town-banner-rules-native.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-town-banner-rules-native.test.mts."
+  },
+  "tests/era-town-banner-rules-native.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-town-banner-rules-native.test.mjs",
+    "evidence": "Contrôle strict et parité du code exécutable et des cas Node avant et après le port."
+  },
+  "tests/era-wog-options-native.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-wog-options-native.test.mts."
+  },
+  "tests/era-wog-options-native.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-wog-options-native.test.mjs",
+    "evidence": "Contrôle strict et parité du code exécutable et des cas Node avant et après le port."
+  },
+  "tests/fixtures/era-gameplay/assert-typed-test-binding.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Contrôle des quatorze empreintes de suites Node ERA après migration de type."
+  },
+  "tests/quality/git-rename-test-fixtures.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Les fixtures CLI exercent les contrôles du pré-commit sur un dépôt temporaire."
   }
 }

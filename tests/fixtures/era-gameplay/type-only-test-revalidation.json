@@ -1,0 +1,58 @@
+{
+  "tests/era-creature-price-rules-native.test.mjs": {
+    "sourceSha256": "ffa8b025c4ea0476ca5956921e17876d2aa7d7a0f6ee3018d26a5839ed70bd94",
+    "targetSha256": "f0a46b3b76e8aa3f10b7eab671582ec7a1d33bdb393d18ba88f6593cf58a7455"
+  },
+  "tests/era-income-rules-native.test.mjs": {
+    "sourceSha256": "967bb5fafb900c234783d83f4189d2cd42f279e7065f81205c29e4aa43a94b3c",
+    "targetSha256": "e7c65255a7fc6d4a1efdabcc2b5dde0e8f19b4cca69fa418ac7e5c95cf5b4bf6"
+  },
+  "tests/era-level-artifact-rules-native.test.mjs": {
+    "sourceSha256": "c169d6fe4f725d5f624f951c5be6d40a81503d8a7e1ffec489399dada916d0f3",
+    "targetSha256": "2c94b37b139de931f0aa453257fb1a8d233c3941173398b473306cb3b9ec24d8"
+  },
+  "tests/era-map-army-growth-native.test.mjs": {
+    "sourceSha256": "30a390c57f31cc827a338c3a01ff83ba3a48b74bce87b449a3259d0921271dca",
+    "targetSha256": "71cf6c56bc7831d4788629239af60500879c3312c4fc7499f3a1ffea23e5e8d7"
+  },
+  "tests/era-map-double-artifact-rules-native.test.mjs": {
+    "sourceSha256": "71ee0e901736f71bb8d8ecc402912934c7be9361e85517599fbb51fda4d70438",
+    "targetSha256": "6efd775e04a9deda53ee6a21d6aad697e3106c7fa28734ee523418b88d407f59"
+  },
+  "tests/era-map-eighth-upgrade-rules-native.test.mjs": {
+    "sourceSha256": "f7ee5445d9ee4be5073017dba973cf68747c18b2a112a072e9eae14fc1c7de51",
+    "targetSha256": "d6116afab3a47e5be0c93da150bdf4c625e0edd23861304eaa1631f7dc858ced"
+  },
+  "tests/era-map-no-shooting-rules-native.test.mjs": {
+    "sourceSha256": "1603d9d7734435fef481383b049b157fbc8e07f7a486a6416bea0c83a4192e16",
+    "targetSha256": "8a6f5dcb6b2485604e76560ab7086311bb37a8ffd32971ed5b7725ea6e4dd9c1"
+  },
+  "tests/era-mithril-mine-rules-native.test.mjs": {
+    "sourceSha256": "761a3c0cb275226beb7d5e0d4952da94ae3df42e02637fccb5985884bc480a37",
+    "targetSha256": "86cea379d67e613b0d1ac7ad6f967f516a84e4adb23719448f0b9497bf02b816"
+  },
+  "tests/era-rogue-ambush-rules-native.test.mjs": {
+    "sourceSha256": "407f08c42075be2fc24de56005d9eb0990d56b5b989d093db64decd4c3109554",
+    "targetSha256": "d4232874691338f56120a99f7e9251a0ee0e48465df196501f23889e3ac7618e"
+  },
+  "tests/era-source-fog-rules-native.test.mjs": {
+    "sourceSha256": "0f05cae488c7d3f70f600a67e4d14ad8e39008955710e2d57a9d07b71a986d90",
+    "targetSha256": "5df4cfd3f378b7ad906864bec416d1ac0b43991da58a5f9108f1e7e54d871b6b"
+  },
+  "tests/era-starting-level-rules-native.test.mjs": {
+    "sourceSha256": "17b9d135bab494939db7b92d2c834e0d2e63f7a38d4c06202cc1c414725d0217",
+    "targetSha256": "5eaafc0b2c7b906c1641708184f7596c15b88e8cf0255c1544c8e062a93a66db"
+  },
+  "tests/era-tile-number-rules-native.test.mjs": {
+    "sourceSha256": "cf6b666e8fbb041e0d8488a9bea36d6ade1b6c865637a7f8580d9f4aaefc8b64",
+    "targetSha256": "a3bca69549a0a7d3c1d61edf7aa8456b277e7535d3c22ee6fe1929c9ff49f05c"
+  },
+  "tests/era-town-banner-rules-native.test.mjs": {
+    "sourceSha256": "4cd564f9056a9f6c3f22b246e168dd394ec69103322d1b3a615c9c817d73562d",
+    "targetSha256": "0efd1c48d7700a3f6aef90e283fff8366fa1a3ed515e17b4ec2a81757d5a9d98"
+  },
+  "tests/era-wog-options-native.test.mjs": {
+    "sourceSha256": "1ae28580b56670d1c7de6671efdde54cf3e7911eb7e147b1550a8965abdef2bc",
+    "targetSha256": "61dc4b93b64bee84e29e0ea3b0e8519d2543399c0610b9f18267969484bc8a30"
+  }
+}

@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { findBrowserModuleFile } from '../../../scripts/browser-module-resolution.mts'
 import { assertHistoricalPackageBinding } from '../package-manager-proof/verify.mjs'
+import { assertTypedTestBinding } from './assert-typed-test-binding.mts'
 
 const archiveUpgrade = {
   script: 'scripts/prepare-web.mjs',
@@ -145,6 +146,7 @@ const revalidatedTests = new Map([
 export function assertNativeSourceBindings(bindings) {
   for (const [file, hash] of Object.entries(bindings)) {
     if (assertHistoricalPackageBinding(file, hash)) continue
+    if (assertTypedTestBinding(file, hash)) continue
     const transition = sourceTransitions[file]
     const includesHistoricalSource = transition?.previous.includes(hash)
     const matchesLastSource = transition?.current === hash

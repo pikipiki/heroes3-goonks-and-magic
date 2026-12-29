@@ -490,3 +490,11 @@ Les trois fixtures de test du pré-commit copient les modules désormais
 requis pour vérifier les renommages et résolvent leurs dépendances depuis
 le dépôt. Les cinq cas Node et douze cas Vitest passent avec les contrôles
 d’index et les assertions conservés.
+
+La passe mécanique P09 totalise 98 suites préparées. Seize nouvelles
+suites ont exactement les mêmes vingt cas Node exécutés et réussis.
+Les quatorze suites citées par les témoins ERA ont chacune une empreinte
+source et une empreinte TypeScript vérifiées. Les rapports d’origine
+restent intacts. Le témoin Henchmen attend le compilateur Linux et
+les en-têtes Boost. Le ternaire imbriqué de `era-henchmen-contract`
+reste différé, car sa correction changerait l’AST demandé.

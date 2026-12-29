@@ -1658,7 +1658,7 @@
       "count": 2
     }
   },
-  "tests/browser-event-queue.test.mjs": {
+  "tests/browser-event-queue.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2023,7 +2023,7 @@
       "count": 5
     }
   },
-  "tests/era-creature-price-rules-native.test.mjs": {
+  "tests/era-creature-price-rules-native.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2213,7 +2213,7 @@
       "count": 2
     }
   },
-  "tests/era-income-rules-native.test.mjs": {
+  "tests/era-income-rules-native.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2228,12 +2228,12 @@
       "count": 3
     }
   },
-  "tests/era-level-artifact-rules-native.test.mjs": {
+  "tests/era-level-artifact-rules-native.test.mts": {
     "id-length": {
       "count": 2
     }
   },
-  "tests/era-map-army-growth-native.test.mjs": {
+  "tests/era-map-army-growth-native.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2243,7 +2243,7 @@
       "count": 14
     }
   },
-  "tests/era-map-double-artifact-rules-native.test.mjs": {
+  "tests/era-map-double-artifact-rules-native.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2253,7 +2253,7 @@
       "count": 11
     }
   },
-  "tests/era-map-eighth-upgrade-rules-native.test.mjs": {
+  "tests/era-map-eighth-upgrade-rules-native.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2298,7 +2298,7 @@
       "count": 7
     }
   },
-  "tests/era-map-no-shooting-rules-native.test.mjs": {
+  "tests/era-map-no-shooting-rules-native.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2338,7 +2338,7 @@
       "count": 8
     }
   },
-  "tests/era-mithril-mine-rules-native.test.mjs": {
+  "tests/era-mithril-mine-rules-native.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2408,7 +2408,7 @@
       "count": 3
     }
   },
-  "tests/era-native-closed-xp-overlap.test.mjs": {
+  "tests/era-native-closed-xp-overlap.test.mts": {
     "id-length": {
       "count": 3
     }
@@ -2503,7 +2503,7 @@
       "count": 7
     }
   },
-  "tests/era-rogue-ambush-rules-native.test.mjs": {
+  "tests/era-rogue-ambush-rules-native.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2578,7 +2578,7 @@
       "count": 16
     }
   },
-  "tests/era-source-fog-rules-native.test.mjs": {
+  "tests/era-source-fog-rules-native.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2653,7 +2653,7 @@
       "count": 6
     }
   },
-  "tests/era-starting-level-rules-native.test.mjs": {
+  "tests/era-starting-level-rules-native.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2683,7 +2683,7 @@
       "count": 43
     }
   },
-  "tests/era-tile-number-rules-native.test.mjs": {
+  "tests/era-tile-number-rules-native.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2693,7 +2693,7 @@
       "count": 6
     }
   },
-  "tests/era-town-banner-rules-native.test.mjs": {
+  "tests/era-town-banner-rules-native.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2708,7 +2708,7 @@
       "count": 1
     }
   },
-  "tests/era-wog-options-native.test.mjs": {
+  "tests/era-wog-options-native.test.mts": {
     "id-length": {
       "count": 3
     }
