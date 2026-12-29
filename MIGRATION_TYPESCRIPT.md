@@ -1353,3 +1353,9 @@ Le deuxième lot laisse 1121 fichiers actifs en JavaScript.
 Les constantes du contrat de capture stable portent leur déclaration
 ambiante explicite. L’inventaire AST des commentaires peut lire ce contrat
 du deuxième lot, et les vérifications de capture sont conservées.
+
+Trois tests DOM rejoignent le deuxième lot avec le contrat du montage
+mobile existant. Les tests de titre de scénario, de rotation du combat
+et de suppression de la sauvegarde automatique gardent le même AST et
+leurs trois réussites. Il reste 1118 fichiers actifs en JavaScript sur
+cette branche.

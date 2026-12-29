@@ -13183,11 +13183,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-autosave-delete-success.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/mobile-battle-and-gestures.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -13265,11 +13260,6 @@
     "role": "active_test"
   },
   "tests/quality/mobile-battle-retreat.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/mobile-battle-rotation.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -14343,11 +14333,6 @@
     "role": "active_test"
   },
   "tests/quality/scenario-filters.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/scenario-literal-titles.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -19726,5 +19711,23 @@
     "owner": "quality",
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/hosted-map-starts-e2e.mjs"
+  },
+  "tests/quality/scenario-literal-titles.dom.test.mts": {
+    "evidence": "Contrat de fixture typé, AST identique et même résultat Vitest DOM rejoué.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scenario-literal-titles.dom.test.mjs"
+  },
+  "tests/quality/mobile-battle-rotation.dom.test.mts": {
+    "evidence": "Contrat de fixture typé, AST identique et même résultat Vitest DOM rejoué.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-battle-rotation.dom.test.mjs"
+  },
+  "tests/quality/mobile-autosave-delete-success.dom.test.mts": {
+    "evidence": "Contrat de fixture typé, AST identique et même résultat Vitest DOM rejoué.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-autosave-delete-success.dom.test.mjs"
   }
 }

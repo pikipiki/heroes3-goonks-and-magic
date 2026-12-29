@@ -3,6 +3,11 @@ import type { Mock } from 'vitest'
 type NativeOperation = Mock<(...argumentsList: unknown[]) => unknown>
 
 interface FixtureRuntime {
+  FS?: {
+    readdir?: (path: string) => readonly string[]
+    unlink?: (path: string) => void
+  }
+  goonkTemporaryStorage?: boolean
   readonly _vcmiMobileEnable: NativeOperation
   readonly _vcmiMobileCommand: NativeOperation
   readonly _vcmiMobilePointer: NativeOperation

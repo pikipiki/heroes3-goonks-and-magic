@@ -4,7 +4,7 @@ import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
 import { closeGame } from './mobile-game-fixtures.mjs'
 import { gameShell, playerControls } from './mobile-user-fixtures.mjs'
 
-let environment
+let environment: ReturnType<typeof installMobileEnv>
 
 afterEach(() => closeGame(environment))
 
@@ -39,7 +39,9 @@ it('deletes only the selected automatic save before reopening the save picker', 
   )
 
   const { user } = playerControls(gameShell())
-  const removeSave = screen.getByRole('button', { name: /Delete|Supprimer/u })
+  const removeSave = screen.getByRole<HTMLButtonElement>('button', {
+    name: /Delete|Supprimer/u,
+  })
 
   await user.click(removeSave)
 

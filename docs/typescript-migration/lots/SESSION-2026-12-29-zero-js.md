@@ -1015,3 +1015,10 @@ l’analyseur des commentaires ne reconnaît pas dans le contrat de
 capture stable. Le mot-clé `declare` précise leur statut en TypeScript.
 Le contrôle et l’inventaire des commentaires passent. Les suites
 ciblées de capture stable et d’équivalence AST gardent leurs résultats.
+
+La passe sur 54 tests DOM mobiles utilise le contrat de retour du
+montage et les propriétés de sauvegarde du moteur simulé. Trois
+candidats passent le type strict et le lint. Les trois AST restent
+identiques et les mêmes trois cas réussissent avant et après le port.
+Le deuxième lot atteint 18 conversions et 1118 fichiers actifs
+restants. Les autres candidats de cette passe restent à traiter.

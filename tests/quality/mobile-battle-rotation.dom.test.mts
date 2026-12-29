@@ -9,9 +9,9 @@ import {
   setElementSize,
 } from './mobile-fixtures.mjs'
 
-let environment
+let environment: ReturnType<typeof installMobileEnv>
 
-function rotate(root, battle, width, height) {
+function rotate(root: Element, battle: object, width: number, height: number) {
   setElementSize(root, width, height)
   sendState(battle, environment)
   environment.runFrame(600)

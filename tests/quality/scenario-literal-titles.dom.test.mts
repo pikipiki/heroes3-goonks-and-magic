@@ -10,7 +10,7 @@ const catalogue = {
 }
 const titles = ['000 - Spellbook verification', '001 - Livre de sorts perdu']
 const maps = titles.map((name, index) => ({ index, name, players: 2 }))
-let environment
+let environment: ReturnType<typeof installMobileEnv>
 
 afterEach(() => {
   localeSession.observer?.disconnect()
@@ -37,7 +37,7 @@ async function openLobby() {
   )
 }
 
-async function findTitles(browse, close) {
+async function findTitles(browse: RegExp, close: string) {
   await userEvent.click(await screen.findByRole('button', { name: browse }))
 
   const picker = within(screen.getByRole('dialog'))
