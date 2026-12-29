@@ -2021,3 +2021,22 @@ La comparaison vérifie encore les 93 AST exécutables et les
 1063 chemins gelés. Les huit cas du préparateur passent sous
 couverture locale après réduction du coût des diagnostics.
 Le suivi conditionnel se poursuit sur cette révision exacte.
+
+Les suites et les huit mesures publiques de `c3f0979ec` passent.
+Le rapprochement de couverture demande trois mesures complètes.
+Le [reçu natif du comparateur](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52640122697)
+est authentifié avec l’artefact `18195531299` et 100 % aux quatre
+mesures. Les 24 cas de l’espace visuel et les 20 cas de
+l’inférence des affectations passent aussi avec 100 % pour leurs
+modules. Le strict qualité passe. Le rapprochement G0 est vert après
+classification de 15 fichiers et enregistrement des deux anciens
+chemins retirés. Les 93 conversions et le périmètre gelé restent
+identiques. Le [précontrôle public suivant](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52640870454)
+tourne sur `f4c77aefa`. La qualification ne part qu’après son succès.
+
+La branche P09 `migration/p09-contrats-fixtures-261230` est à
+`f8b039b21`. Le port `battle-performance-budget.mts` conserve
+l’AST, les limites et les deux cas, avec 100 % aux quatre mesures.
+Le parcours natif vérifie le nouveau chemin à la prochaine
+qualification. Le [deuxième groupe de corrections P09](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52639897923)
+est en cours après le succès du groupe précédent.

@@ -12,12 +12,12 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
 Le deuxième lot contient 93 ports et ramènera le total actif à
 1043 fichiers. La branche de préparation `migration/zero-js-build-ui-261229`
-pointe sur `c3f0979ec`. Le précontrôle précédent avait ses suites
-vertes et sept shards de couverture verts. Le huitième a dépassé
-le délai dans deux cas du préparateur. Le correctif limite son
-calcul de diagnostics aux candidats comparés et laisse le contrôle
-strict complet en place. Les huit cas passent sous collecte de
-couverture locale. Le [précontrôle public exact](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52638288269)
+pointe sur `f4c77aefa`. Les suites et les huit shards de
+couverture passent sur la révision précédente. Le rapprochement
+a demandé trois mesures complètes et la réconciliation G0.
+Le comparateur a un reçu natif vérifié. Les 44 cas de l’inférence
+des affectations et de l’espace visuel passent, avec 100 % aux quatre
+mesures pour les deux modules. Le [précontrôle public exact](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52640870454)
 précède la qualification, puis la publication Pages et Safari.
 La branche des vagues `migration/zero-js-tools-ready-261229` pointe sur
 `bf48ba545`. Les types des
@@ -242,6 +242,10 @@ est lancé. Le harnais de `27d7a28b6` transmet la déclaration
 versionnée du module ciblé. Le projet qualité strict et le test
 des signatures passent. Neuf contrats exacts ont été vérifiés
 sur 27 offres locales, sans les envoyer.
+La préparation P09 `f8b039b21` retire aussi le JavaScript du
+budget de performance des combats. Les deux cas gardent les mêmes
+noms et résultats et le module atteint 100 % aux quatre mesures.
+Le parcours natif reste à rejouer dans le prochain lot public.
 
 Déclencher les vagues de 50 à partir de huit réussites sur 20.
 Le troisième essai a confirmé neuf ports sur 20. Effectuer une
