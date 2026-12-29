@@ -9985,7 +9985,7 @@
       "count": 7
     }
   },
-  "tests/era-mithril-golem.test.mjs": {
+  "tests/era-mithril-golem.test.mts": {
     "id-length": {
       "count": 6
     }

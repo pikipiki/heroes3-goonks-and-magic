@@ -2061,3 +2061,9 @@ déclaration fidèle du calcul de fermeture. Les trois cas et leur
 AST exécutable sont identiques. Le module JavaScript gelé garde
 les mêmes octets. La préparation compte 92 ports et 1044 fichiers
 JavaScript actifs.
+
+La suite du golem de mithril rejoint la préparation grâce au
+contrat du compilateur de propriétés de créature. Les deux
+cas conservent leurs noms, résultats et AST exécutable. Le
+compilateur JavaScript gelé garde les mêmes octets. La
+préparation compte 93 ports et 1043 fichiers JavaScript actifs.
