@@ -147,6 +147,8 @@ généré avec un chemin local. La fixture utilise le type public
 de Vitest et le préparateur écarte ces chemins.
 Les copies de test du lint incluent le normaliseur d’AST. Les
 processus Vitest sont limités à deux par shard de couverture.
+Les preuves historiques reconnaissent l’entrée TypeScript du build
+UI et le port du témoin de calcul des mercenaires.
 Le troisième essai a confirmé 9 ports et 94 cas. Lancer les vagues
 dès le rapprochement du groupe 52537579522, avec une passe mécanique
 gratuite, les diagnostics TypeScript exacts au premier appel et les

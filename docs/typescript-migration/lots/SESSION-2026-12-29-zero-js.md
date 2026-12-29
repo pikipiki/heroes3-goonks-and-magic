@@ -2112,3 +2112,12 @@ copies utilisées par les tests du lint et des délais dépassés dans
 les tests du compilateur TypeScript. Les copies incluent désormais
 le normaliseur d’AST. Les shards limitent Vitest à deux processus
 pour réduire la contention. Les 18 cas ciblés passent sous Node 22.
+
+Le deuxième précontrôle a détecté deux transitions oubliées dans
+les témoins historiques. La vérification du manifeste reconnaît
+exactement la nouvelle entrée du build UI. La preuve ERA applique
+la revalidation historique du témoin des mercenaires avant les
+empreintes de son port TypeScript. Le témoin du hook UI copie son
+normaliseur d’AST. Les huit cas Node ciblés passent sans saut, et la
+liaison historique du témoin des mercenaires est vérifiée
+directement sous Node 22.

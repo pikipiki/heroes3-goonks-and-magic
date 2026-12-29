@@ -212,9 +212,11 @@ export function assertNativeSourceBindings(bindings) {
   for (const [file, hash] of Object.entries(bindings)) {
     if (assertHistoricalPackageBinding(file, hash)) continue
     const transition = sourceTransitions[file]
-    const typedHash = transition?.previous.includes(hash)
+    const [historicalHash, currentHash] = revalidatedTests.get(file) ?? []
+    const expected = historicalHash === hash ? currentHash : hash
+    const typedHash = transition?.previous.includes(expected)
       ? transition.current
-      : hash
+      : expected
     if (assertTypedTestBinding(file, typedHash)) continue
     const archiveScript = file === archiveUpgrade.script
     const archiveBinding =
@@ -256,13 +258,7 @@ export function assertNativeSourceBindings(bindings) {
       continue
     }
     if (!archiveBinding) {
-      const [historicalHash, currentHash] = revalidatedTests.get(file) ?? []
-      const expected = historicalHash === hash ? currentHash : hash
-      assert.equal(
-        sha256(bytes),
-        transition?.previous.includes(expected) ? transition.current : expected,
-        file,
-      )
+      assert.equal(sha256(bytes), typedHash, file)
       continue
     }
 

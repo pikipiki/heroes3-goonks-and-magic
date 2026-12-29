@@ -68,6 +68,10 @@ function checkedLegacy(file) {
 
 const renamedScriptCommands = [
   [
+    '"build:ui": "node scripts/build-ui-cli.mts"',
+    '"build:ui": "node scripts/build-ui.mjs"',
+  ],
+  [
     '"prepare:web": "node scripts/prepare-web.mts"',
     '"prepare:web": "node scripts/prepare-web.mjs"',
   ],
