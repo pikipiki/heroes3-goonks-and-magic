@@ -711,3 +711,9 @@ Les six lots d’architecture demandés après P10 sont dans la file
 d’attente du point d’entrée. Leur exécution attend la clôture et la
 publication vérifiée de P08, P09, C01 à C04 et P10. La publication
 en cours et le pipeline DeepSeek restent le chantier actif.
+
+Après P10, la priorité du sixième lot est précisée dans la file
+d’attente. Elle couvre les neuf suppressions de `web/` et les
+contournements qui fragilisent les tests actifs, avec toutes leurs
+assertions conservées. Les 1063 fichiers gelés et les anciens
+`id-length` restent hors de ce nettoyage.
