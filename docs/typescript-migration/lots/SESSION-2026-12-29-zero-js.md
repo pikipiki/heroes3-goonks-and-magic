@@ -10,9 +10,9 @@ Un pilote sous 15 réussites sur 20 est rejoué après amélioration de la deman
 Si DeepSeek ne répond plus ou si le solde est vide, poursuivre directement.
 Aucun appel de cette session. La publication du serveur du relais requiert un accord distinct.
 
-Prochaine action, extraire les commandes qui modifient l’état de jeu et le
-cycle des panneaux du montage restant dans `web/mobile.mjs`, puis déplacer
-l’entrée vers TypeScript. Le worker sera ensuite publié seul.
+Prochaine action, extraire les commandes qui modifient l’état de jeu, les
+gestes de la carte et la coordination restante dans `web/mobile.mjs`, puis
+déplacer l’entrée vers TypeScript. Le worker sera ensuite publié seul.
 
 ## Tri des pull requests
 
@@ -50,6 +50,19 @@ Les 80 suites ciblées totalisent 291 tests et les neuf sorties atteignent
 le lint indexé et la réconciliation G0 passent. Les 60 tests du registre
 DeepSeek passent. Le lot complet doit encore rejouer les témoins historiques
 de `web/mobile.mjs` sur le code exact.
+
+Le point de contrôle `941f9f6d` a été empaqueté dans une copie créée par
+`local-check-workspace.mts`. La vérification du site passe sur 11 339
+fichiers natifs. Le parcours Chromium `rogue-ambush` passe sans erreur,
+avec la récompense de 500 pièces d’or et trois visites de contrôle.
+Le rapport est dans `/private/tmp/goonk-261229-mobile-native.ENkJT8/result.json`.
+Son SHA-256 est `7f2da6f3055c3ecda9d78d69e79bd8454b8b0653526fdcfee8170eb84cef2745`.
+Cette preuve porte sur ce point de contrôle intermédiaire.
+
+`mobile-sheet` reprend le cycle des panneaux natifs et la restitution du
+focus. Les 40 tests du contrôle ciblé passent, avec 100 % aux quatre mesures
+pour ce dixième module. Le contrat couvre le retour vers une créature du
+fort, la réouverture avant la restitution du focus et une commande SVG.
 
 Deux sources manuelles du lot initial restent sur 35 tant que les entrées
 `web/mobile.mjs` et `web/coi-serviceworker.js` sont présentes. Aucun lot

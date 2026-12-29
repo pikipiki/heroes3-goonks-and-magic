@@ -65,7 +65,7 @@ import { wordingFor } from './scene-action.mjs'
 import { sceneActionNodes } from './scene-actions.mjs'
 import { resetVerticalBattle } from './battle-vertical.mjs'
 import { paintMobilePortraitBattle } from './mobile-portrait-battle.mjs'
-import { normalizeReturnControls } from './back-buttons.mjs'
+import { connectMobileSheet } from './mobile-sheet.mjs'
 import { createTownServices } from './town-services.mjs'
 import { createDialogPresentation } from './dialog-presentation.mjs'
 import { deleteSoloAutosave } from './runtime-scheduling.mjs'
@@ -273,8 +273,6 @@ function mount() {
     layout,
     paintedGeometry = null,
     selectedPoint = null,
-    sheetKind = '',
-    previousFocus,
     townArmy = [],
     battleTab = 'enemies',
     battleTargetPicker = false,
@@ -367,14 +365,14 @@ function mount() {
   const cancelSpell = (action = null, value = 0) => {
     selectedPoint = null
     battleMove = false
-    if (sheetKind) closeSheet()
+    if (mobileSheet.kind) closeSheet()
     return spellRecovery.request(state, action, value)
   }
   const touches = protectTouchClicks(root, {
     context: () =>
       state.mode +
       ':' +
-      sheetKind +
+      mobileSheet.kind +
       ':' +
       state.heroId +
       ':' +
@@ -409,7 +407,7 @@ function mount() {
     getState: effectiveBattle,
     getView: () => (verticalActive() ? 'vertical' : orientedBattleView()),
     onFocus: (point, unit) => {
-      if (sheetKind) return
+      if (mobileSheet.kind) return
       const target = unit ? { x: unit.x, y: unit.y } : point
       selectBattlePoint(target)
       if (!dualBattle.active) {
@@ -650,7 +648,7 @@ function mount() {
     root.dataset.hasResources = String(
       hasResources && !['battle', 'hero', 'hero-exchange'].includes(state.mode),
     )
-    updateCalendar(state, sheetKind === 'weekly-recruits')
+    updateCalendar(state, mobileSheet.kind === 'weekly-recruits')
     const menuVisible = [
       'menu',
       'lobby',
@@ -690,7 +688,7 @@ function mount() {
     selectedPoint = null
     zoom = 1
     focus = null
-    if (sheetKind) closeSheet()
+    if (mobileSheet.kind) closeSheet()
   }
 
   function followActor() {
@@ -709,7 +707,7 @@ function mount() {
     tavern.update(state)
     townServices.update(state)
     caveBuilder.update(state)
-    if (sheetKind === 'battle-inspection' && state.mode === 'battle')
+    if (mobileSheet.kind === 'battle-inspection' && state.mode === 'battle')
       showBattleInspection(true)
     creatureView.update(state)
     spellbook.update(state)
@@ -759,7 +757,7 @@ function mount() {
       townWhole = true
       townPortraitEnabled = true
       focus = null
-      if (sheetKind === 'build') closeSheet()
+      if (mobileSheet.kind === 'build') closeSheet()
       notify('New building: ' + built.name)
     }
   }
@@ -800,7 +798,7 @@ function mount() {
       command(orderCodes.selectHero, 0)
     updateShell()
     // Keep the army sheet on screen until the creature presentation is ready.
-    if (change && state.mode === 'creature' && sheetKind === 'army')
+    if (change && state.mode === 'creature' && mobileSheet.kind === 'army')
       detailReturn = 'army'
     if (change) enterScreen()
     if (state.mode === 'battle' && (change || changedActor || changedPhase))
@@ -828,9 +826,9 @@ function mount() {
         twoClicks: mapTwoClicks(),
       })
     controls()
-    if (sheetKind === 'army') armySheet.follow(changedTurn)
-    if (sheetKind === 'build') townBuildings.update(state)
-    if (sheetKind === 'weekly-recruits') weeklyRecruits.update(state)
+    if (mobileSheet.kind === 'army') armySheet.follow(changedTurn)
+    if (mobileSheet.kind === 'build') townBuildings.update(state)
+    if (mobileSheet.kind === 'weekly-recruits') weeklyRecruits.update(state)
     if (state.mode === 'town') newBuilding.enterTown(state.armyTownId)
     settleConstruction()
 
@@ -846,7 +844,8 @@ function mount() {
     body,
     getState: () => state,
     asset,
-    canOpen: (route) => state.mode === (route ? 'fort' : 'town') && !sheetKind,
+    canOpen: (route) =>
+      state.mode === (route ? 'fort' : 'town') && !mobileSheet.kind,
     openSheet,
     closeSheet,
     command,
@@ -935,46 +934,31 @@ function mount() {
     renderBattlePanel()
     controls()
   }
-  function closeSheet() {
-    const weekly = sheetKind === 'weekly-recruits'
-    const route = sheetKind === 'build' ? townBuildings.cancel() : null
-    armySheet.forget()
-    sheetMount.hide()
-    sheetKind = ''
-    delete root.dataset.sheet
-    resetGestures()
-    // The shared modal boundary owns background isolation and restores the
-    // original inert state before focus returns to the revealed game panel.
-    normalizeReturnControls(document.body)
-    clearRenderedNodes(body)
-    if (weekly) {
+  // The shared modal boundary owns background isolation and restores the
+  // original inert state before focus returns to the revealed game panel.
+  // Let the touch release finish before the revealed creature cards accept focus.
+  const mobileSheet = connectMobileSheet({
+    root,
+    sheet,
+    body,
+    mount: sheetMount,
+    getMode: () => state.mode,
+    cancelConstruction: () => townBuildings.cancel(),
+    forgetArmy: () => armySheet.forget(),
+    resetGestures,
+    closeWeeklyRecruits: () => {
       command(orderCodes.showWeeklyRecruits, 0)
       updateCalendar(state)
-    }
-    const restore = () => {
-      if (sheetKind) return
-      if (route && state.mode === 'fort')
-        creatureView.focusHallUnit(route.unitId)
-      else if (previousFocus?.isConnected)
-        previousFocus.focus({ preventScroll: true })
-    }
-    // Let the touch release finish before the revealed creature cards accept focus.
-    if (weekly || (route && state.mode === 'fort'))
-      requestAnimationFrame(restore)
-    else restore()
+    },
+    focusHallUnit: (unitId) => creatureView.focusHallUnit(unitId),
+  })
+
+  function closeSheet() {
+    mobileSheet.close()
   }
-  bindPress(sheet.querySelector('[data-ui="close-sheet"]'), closeSheet)
 
   function openSheet(kind, title) {
-    previousFocus = document.activeElement
-    resetGestures()
-    sheetKind = kind
-    root.dataset.sheet = kind
-    sheetMount.show()
-    root.querySelector('#sheet-title').textContent = title
-    clearRenderedNodes(body)
-    normalizeReturnControls(document.body)
-    sheet.querySelector('[data-ui=close-sheet]').focus({ preventScroll: true })
+    mobileSheet.open(kind, title)
   }
   const recruitmentBatch = createRecruitmentBatch({
     root,
@@ -1172,7 +1156,7 @@ function mount() {
             before: troopCount(townArmy, recruit.id),
           }),
         onRecruitCancelled: () => recruitment.forget(),
-        isSheetOpen: () => !!sheetKind,
+        isSheetOpen: () => !!mobileSheet.kind,
         showWeeklyRecruits: () => {
           openSheet('weekly-recruits', 'Weekly recruits')
           recruitmentOrders.showWeekly(command, true)
@@ -1186,7 +1170,7 @@ function mount() {
         notify,
         openSheet,
         closeSheet,
-        isSheetOpen: () => !!sheetKind,
+        isSheetOpen: () => !!mobileSheet.kind,
         forgetMove: () => {
           heroMove.forget()
           selectedPoint = null

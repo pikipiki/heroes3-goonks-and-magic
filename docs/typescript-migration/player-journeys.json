@@ -474,6 +474,7 @@
         "web/scenario-matching.mjs",
         "web/lobby-requests.mjs",
         "web/mobile.mjs",
+        "web/mobile-sheet.mjs",
         "web/mobile-shell.mjs",
         "web/mobile-shell-mount.mjs",
         "web/screen-orders.mjs",

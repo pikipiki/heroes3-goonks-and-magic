@@ -2564,6 +2564,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/mobile-sheet.mjs": {
+    "evidence": "src/browser/mobile-sheet.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/mobile-shell-mount.mjs": {
     "evidence": "src/browser/mobile-shell-mount.mts",
     "owner": "frontend",
@@ -5489,6 +5494,12 @@
   "src/browser/mobile-scene-layout.mts": {
     "control": "emitted",
     "evidence": "tests/quality/mobile-battle-and-gestures.dom.test.mjs et tests/quality/mobile-viewport-compatibility.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-sheet.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-sheet-close.dom.test.mjs et tests/quality/mobile-sheet-contract.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -13293,6 +13304,11 @@
   "tests/quality/mobile-sheet-close.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/mobile-sheet-contract.dom.test.mts": {
+    "evidence": "Vitest DOM : calendrier de restitution du focus et ouverture concurrente d’un panneau natif.",
+    "owner": "frontend",
     "role": "active_test"
   },
   "tests/quality/mobile-shell.dom.test.mts": {
