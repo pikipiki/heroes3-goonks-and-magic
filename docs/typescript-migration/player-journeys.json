@@ -477,6 +477,7 @@
         "web/mobile-sheet.mjs",
         "web/mobile-shell.mjs",
         "web/mobile-chrome.mjs",
+        "web/mobile-navigation.mjs",
         "web/mobile-shell-mount.mjs",
         "web/mobile-state-update.mjs",
         "web/screen-orders.mjs",

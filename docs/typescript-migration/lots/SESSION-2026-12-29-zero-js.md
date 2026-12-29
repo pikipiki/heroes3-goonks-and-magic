@@ -78,8 +78,12 @@ requis d’un sort de celui d’une action ordinaire. Les 61 tests ciblés aprè
 cette précision passent, avec 100 % aux quatre mesures pour le ciblage.
 Le lanceur des parcours reconnaît une entrée `.mts` après le remplacement du
 fichier `.mjs` et résout les chemins symboliques de macOS à son lancement.
-Prochaine action, intégrer le rendu de la navigation déjà préparé en
-TypeScript, puis poursuivre le découpage du montage.
+`mobile-navigation` possède le rendu des commandes, la restauration du
+défilement des héros et la sélection de cibles. Les 285 tests mobiles
+passent avec 100 % aux quatre mesures pour ce module. Le montage utilise
+encore son point d’entrée historique. Prochaine action, intégrer le contrôle
+des commandes de combat et les références DOM de la coque déjà préparés en
+TypeScript.
 
 ## Tri des pull requests
 

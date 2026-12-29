@@ -103,6 +103,8 @@ Le [point de reprise du 29 décembre](docs/typescript-migration/lots/SESSION-202
 consigne les modules mobiles typés et leurs contrôles, le
 reclassement du worker et l’inventaire restant de P07. Deux sources manuelles
 du lot initial restent, ainsi que trois ponts JavaScript natifs recensés en P07.
+Le rendu de la navigation mobile est passé en TypeScript avec les mêmes
+boutons, la même position de défilement et les mêmes commandes.
 
 ## Conversion des 35 fichiers restants de P04, P05 et P07
 

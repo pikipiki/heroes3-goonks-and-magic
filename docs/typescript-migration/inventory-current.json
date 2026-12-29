@@ -2534,6 +2534,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/mobile-navigation.mjs": {
+    "evidence": "src/browser/mobile-navigation.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/mobile-orders.mjs": {
     "evidence": "src/browser/mobile-orders.mts",
     "owner": "frontend",
@@ -5483,6 +5488,12 @@
   "src/browser/mobile-notch-side.mts": {
     "control": "emitted",
     "evidence": "tests/quality/mobile-notch-side.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-navigation.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-menus-and-map.dom.test.mjs et tests/quality/mobile-battle-and-gestures.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },

@@ -23,13 +23,7 @@ import { createSceneControls } from './scene-controls.mjs'
 import { paintEnemyLosses } from './ui/battle-losses.mjs'
 import { createPanelMount } from './ui/material-components.mjs'
 import { createLoadingState } from './loading-state.mjs'
-import {
-  useNavigation,
-  placeMithrilAction,
-  useKingdomChrome,
-  setClickHandler,
-} from './ui/material-components.mjs'
-import { renderPreparedNodes } from './ui/render.mjs'
+import { setClickHandler } from './ui/material-components.mjs'
 import {
   readMessage,
   showBattleInspectionSheet,
@@ -37,8 +31,6 @@ import {
 } from './ui/mui-runtime.mjs'
 import { mountMobilePanels, mountMobileShell } from './mobile-shell-mount.mjs'
 import { createBattlePanel } from './battle-panel.mjs'
-import { isSelectedUnit } from './battle-shown-unit.mjs'
-import { chooseTarget, targetPickerNodes } from './battle-target-picker.mjs'
 import { warmTownActionIcons } from './town-action-icons.mjs'
 import {
   canInspectBattle,
@@ -53,8 +45,6 @@ import { createDetailCamera, limitZoom } from './scene-camera.mjs'
 import { paintBattleMarks, paintBattlePreviews } from './battle-marks.mjs'
 import { paintMapPicture, paintTownPicture } from './scene-overview.mjs'
 import { createBattleResult } from './battle-result.mjs'
-import { wordingFor } from './scene-action.mjs'
-import { sceneActionNodes } from './scene-actions.mjs'
 import { resetVerticalBattle } from './battle-vertical.mjs'
 import { paintMobilePortraitBattle } from './mobile-portrait-battle.mjs'
 import { connectMobileSheet } from './mobile-sheet.mjs'
@@ -127,6 +117,7 @@ import { createMobileBattleSelection } from './mobile-battle-selection.mjs'
 import { createMobilePointer } from './mobile-pointer.mjs'
 import { createMobileOrders } from './mobile-orders.mjs'
 import { createMobileChrome } from './mobile-chrome.mjs'
+import { createMobileNavigation } from './mobile-navigation.mjs'
 import { createMobileStateUpdate } from './mobile-state-update.mjs'
 import { createMobileSceneActions } from './mobile-scene-actions.mjs'
 import { battleGuidance } from './battle-guidance.mjs'
@@ -138,7 +129,7 @@ import { createMobileTavern } from './mobile-tavern.mjs'
 import { createTownPortrait, supportsTownPortrait } from './town-portrait.mjs'
 import { createTownBuildingMenu } from './town-building-menu.mjs'
 import { battleCapabilities } from './battle-phase.mjs'
-import { bindPress, protectTouchClicks } from './mobile-press.mjs'
+import { protectTouchClicks } from './mobile-press.mjs'
 import { nativeBattleClose } from './battle-scene.mjs'
 import { installAutosave } from './autosave.mjs'
 import { fitMobileScene } from './mobile-scene-layout.mjs'
@@ -264,8 +255,7 @@ function mount() {
     stats: unitStats,
     statsMount: unitStatsMount,
   })
-  let navNodes = [],
-    state = { mode: 'menu' },
+  let state = { mode: 'menu' },
     mode = '',
     zoom = 1,
     focus = null,
@@ -535,68 +525,37 @@ function mount() {
     'recruitment-view',
   ])
   const turnLimits = [0, 1, 2, 3, 5, 10]
+  const updateControls = createMobileNavigation({
+    root,
+    navigation: nav,
+    rootSize,
+    sceneControls,
+    current: () => state,
+    effectiveBattle,
+    selected: () => selectedPoint,
+    targetPicker: () => battleTargetPicker,
+    battleTab: () => battleTab,
+    previewTarget: previewBattleTarget,
+    actionView: (wording) => ({
+      state,
+      capabilities: battleCapabilities(effectiveBattle()),
+      selectedPoint,
+      spellPending: !!spellRecovery.pending,
+      wording,
+      onlineLobby,
+      classicMarket: marketplace.classic,
+      classicExchange: heroExchange.classic,
+      classicDialog: dialogPresentation.classic,
+    }),
+    closePresentation: () => command(orderCodes.closeCreature),
+    paintFeedback: () => feedback.paint(),
+    paintHeroMovement,
+  })
+
   function controls() {
-    sceneControls.update(state)
-    const french = getLanguage() === 'fr'
-    let nodes
-    if (state.mode === 'battle' && battleTargetPicker) {
-      const guidance = battleGuidance(effectiveBattle()),
-        choice = chooseTarget(state, guidance, battleTab, selectedPoint)
-      if (choice.picked && !isSelectedUnit(choice.picked, selectedPoint))
-        previewBattleTarget(choice.picked)
-      nodes = targetPickerNodes({
-        ...choice,
-        guidance,
-        casting: !!state.spellTargeting,
-        french,
-      })
-    } else {
-      nodes = sceneActionNodes(
-        {
-          state,
-          capabilities: battleCapabilities(effectiveBattle()),
-          selectedPoint,
-          spellPending: !!spellRecovery.pending,
-          wording: wordingFor(french),
-          onlineLobby,
-          classicMarket: marketplace.classic,
-          classicExchange: heroExchange.classic,
-          classicDialog: dialogPresentation.classic,
-        },
-        getLanguage(),
-      )
-    }
-    const heroScroll = nav.querySelector('.hero-movement-list')?.scrollLeft || 0
-    const layout =
-      rootSize.width > rootSize.height && rootSize.height < 600
-        ? 'compact'
-        : 'regular'
-    const sameControls =
-      navNodes.length === nodes.length &&
-      nodes.every((node, index) => node.isEqualNode(navNodes[index]))
-    if (!sameControls || nav.dataset.uiLayout !== layout) {
-      renderPreparedNodes(nav, nodes, { stable: true })
-      navNodes = nodes
-      nav.dataset.uiLayout = layout
-      if (battleTargetPicker) {
-        for (const button of nav.querySelectorAll('.target-picker-head button'))
-          button.setAttribute(
-            'aria-pressed',
-            String(button.dataset.ui === 'battle-' + battleTab),
-          )
-      }
-    }
-    placeMithrilAction(root)
-    useNavigation(nav)
-    useKingdomChrome(root)
-    const presentationBack = nav.querySelector('[data-ui=presentation-back]')
-    if (presentationBack && !presentationBack.dataset.directPress)
-      bindPress(presentationBack, () => command(orderCodes.closeCreature))
-    feedback.paint()
-    const heroList = nav.querySelector('.hero-movement-list')
-    if (heroList) heroList.scrollLeft = heroScroll
-    paintHeroMovement()
+    updateControls()
   }
+
   const marketplace = createMarketplace({ root, command, refresh: controls })
   const holdsState = createMobileStateGate({
     root,
