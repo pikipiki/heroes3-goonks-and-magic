@@ -1195,3 +1195,8 @@ l’indentation JSX sans contenu. Les tests refusent les changements
 d’espace en ligne, de texte et d’expression. Le transport des tests
 reste en JavaScript à cause de règles de structure et d’écriture.
 Le port d’aperçu reste sur la branche de préparation du deuxième lot.
+
+La réconciliation reconnaît les fichiers TSX hors de `src/`, dont le
+décorateur Storybook. Les traductions Qt en `.ts` restent hors de ce
+périmètre. Une fixture TSX apparaît dans le test du sélecteur. Les
+contrats de découverte, de couverture et d’effacement restent verts.
