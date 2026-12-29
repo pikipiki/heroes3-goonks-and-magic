@@ -5,22 +5,37 @@ import { resolve } from 'node:path'
 import { test } from 'vitest'
 import { validateCandidateImports } from '../../tools/migration-harness/import-guard.mjs'
 
-const compiler = createRequire(
+type ImportPermission = { kind: string; specifier: string }
+type Candidate = { path: string; text: string }
+type Baseline = { path: string; sha256: string; text: string }
+type ConfiguredWritePolicy = {
+  path: string
+  baseline: Baseline
+  allow: ImportPermission[]
+}
+type ConfiguredManifest = { tracked: string[]; writes: [ConfiguredWritePolicy] }
+
+const compiler: unknown = createRequire(
   resolve(process.cwd(), 'tests/quality/package.json'),
 )('typescript')
 
-const hash = (text) => createHash('sha256').update(text, 'utf8').digest('hex')
+const hash: (text: string) => string = (text) =>
+  createHash('sha256').update(text, 'utf8').digest('hex')
 
 const source = 'src/base.mjs'
 const destination = 'src/base.mts'
 const paths = [source, 'src/peer.mjs', 'shared/types.ts', 'outside.mjs']
 const original = 'import { item } from "pkg"; export const result = item;'
 
-function permission(kind, specifier) {
+function permission(kind: string, specifier: string): ImportPermission {
   return { kind, specifier }
 }
 
-function configuration(before = original, allow = [], tracked = paths) {
+function configuration(
+  before: string = original,
+  allow: ImportPermission[] = [],
+  tracked: string[] = paths,
+): ConfiguredManifest {
   return {
     tracked,
     writes: [
@@ -33,11 +48,16 @@ function configuration(before = original, allow = [], tracked = paths) {
   }
 }
 
-function candidate(text) {
+function candidate(text: string): Candidate[] {
   return [{ path: destination, text }]
 }
 
-function validate(text, before = original, allow = [], tracked = paths) {
+function validate(
+  text: string,
+  before: string = original,
+  allow: ImportPermission[] = [],
+  tracked: string[] = paths,
+): ReturnType<typeof validateCandidateImports> {
   return validateCandidateImports(
     compiler,
     configuration(before, allow, tracked),
@@ -45,7 +65,12 @@ function validate(text, before = original, allow = [], tracked = paths) {
   )
 }
 
-function rejected(text, before = original, allow = [], tracked = paths) {
+function rejected(
+  text: string,
+  before: string = original,
+  allow: ImportPermission[] = [],
+  tracked: string[] = paths,
+): void {
   assert.throws(() => validate(text, before, allow, tracked))
 }
 

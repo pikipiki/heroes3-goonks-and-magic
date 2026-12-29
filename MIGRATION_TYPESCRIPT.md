@@ -22,7 +22,7 @@ Le contrat commun des parcours natifs décrit le navigateur, les
 actions de test, les services WoG et l’état réellement publié
 par le moteur.
 Le parcours des machines de guerre est typé et ses deux cas
-Chromium ont été rejoués à l’identique. Le lot totalise 69 ports.
+Chromium ont été rejoués à l’identique. Le lot totalise 70 ports.
 Les suites ERA migrées conservent leurs empreintes historiques
 et associent chaque port vérifié à sa nouvelle empreinte.
 Le contrat des Dragonlings expose les cinq paires et les options

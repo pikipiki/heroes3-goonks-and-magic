@@ -1698,3 +1698,10 @@ Le strict et le lint passent. L’inventaire ERA a huit réussites
 et le saut existant des sources TUM externes. Le lot totalise
 69 ports et laisse 1067 fichiers JavaScript actifs. Les deux
 autres reprises de syntaxe restent différées avec leurs diagnostics.
+
+Le contrat de `validateCandidateImports` décrit le résultat non
+vide garanti par la validation du manifeste. Il a permis de
+porter son test après deux corrections, en conservant l’AST
+exécutable et les sept mêmes cas Vitest. Le projet qualité passe
+le TypeScript strict. Le lot compte 70 ports et 1066 fichiers
+JavaScript actifs.
