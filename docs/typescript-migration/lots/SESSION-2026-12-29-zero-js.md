@@ -1210,3 +1210,10 @@ TUM locale `120d8a6`. Le vérificateur de rejeu utilise un registre
 local des empreintes pour retrouver les témoins nécessaires.
 Les six suites sources ainsi couvertes passent leurs 19 cas
 sans saut. La publication sur `main` reste à `de105178`.
+
+Le commit `730665dbc` type le contrat partagé de validation des
+imports. Le test issu de la première vague préserve son AST
+exécutable et ses sept cas Vitest. Le strict et le lint passent.
+Le lot compte 70 ports et laisse 1066 fichiers JavaScript actifs.
+Il reste 39 fichiers différés de la première vague. Continuer le
+rejeu des groupes réconciliés de la deuxième vague.
