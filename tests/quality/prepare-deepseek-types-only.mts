@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -13,10 +13,13 @@ import {
   virtualProject,
 } from './mechanical-typescript-project.mts'
 
+import { portableTypeDiagnostic } from './type-diagnostic-paths.mts'
+
 import type { SourceFile, Symbol, TypeChecker } from 'typescript'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
 const MAX_CONTRACT_LENGTH = 12_000
+const trackedDeclaration = new Map<string, string | undefined>()
 const ACTIVE = z.object({
   active_source: z.array(z.string()),
   active_tool: z.array(z.string()),
@@ -70,6 +73,30 @@ function exportedType(
   return `${symbol.name}: ${rendered}`
 }
 
+function verifiedDeclaration(
+  filename: string,
+  working: string,
+): string | undefined {
+  if (!trackedDeclaration.has(filename)) {
+    const snapshot = spawnSync('git', ['show', 'HEAD:' + filename], {
+      cwd: ROOT,
+      encoding: 'utf8',
+    })
+    if (snapshot.error) {
+      throw snapshot.error
+    }
+
+    trackedDeclaration.set(
+      filename,
+      snapshot.status === 0 ? snapshot.stdout : undefined,
+    )
+  }
+
+  const committed = trackedDeclaration.get(filename)
+
+  return committed === working ? committed : undefined
+}
+
 function addProjectDeclarations(
   symbol: Symbol,
   references: Map<string, string>,
@@ -86,7 +113,10 @@ function addProjectDeclarations(
       file.isDeclarationFile &&
       file.text.length <= MAX_CONTRACT_LENGTH
     ) {
-      references.set(filename, file.text)
+      const committed = verifiedDeclaration(filename, file.text)
+      if (committed !== undefined) {
+        references.set(filename, committed)
+      }
     }
   }
 }
@@ -136,7 +166,7 @@ function referenceSignatures(
     if (contract.length > 0) {
       references.set(
         moduleSpecifier.text,
-        contract.replaceAll(ROOT, './').slice(0, MAX_CONTRACT_LENGTH),
+        portableTypeDiagnostic(contract).slice(0, MAX_CONTRACT_LENGTH),
       )
     }
   }

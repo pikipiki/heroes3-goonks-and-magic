@@ -1607,3 +1607,9 @@ La vérification ciblée de 36 fichiers affine les diagnostics et
 laisse les conversions qui échouent aux contrôles dans la file active.
 La prochaine sélection de 50 est distincte du nouvel essai. Ses
 393 cas de référence passent. Son envoi attend toujours le seuil de 15.
+
+Les dossiers d’envoi Flash conservent les positions et codes du
+compilateur avec des chemins portables. Les déclarations locales
+jointes correspondent à la version suivie par Git. Les 50
+dossiers conditionnels ont été régénérés et leurs sources
+correspondent à l’identique aux fichiers sélectionnés.

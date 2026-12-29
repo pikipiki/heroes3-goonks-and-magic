@@ -3,16 +3,19 @@ import { fileURLToPath } from 'node:url'
 
 import typescript from 'typescript'
 
+import { portableTypeDiagnostic } from './type-diagnostic-paths.mts'
+
 import type { CompilerOptions, Diagnostic, Program } from 'typescript'
 
 const REPOSITORY = fileURLToPath(new URL('../..', import.meta.url))
 const QUALITY_CONFIG = resolve(REPOSITORY, 'tsconfig.quality.json')
 
 function diagnosticText(diagnostic: Diagnostic): string {
-  const message = typescript.flattenDiagnosticMessageText(
+  const compilerMessage = typescript.flattenDiagnosticMessageText(
     diagnostic.messageText,
     '\n',
   )
+  const message = portableTypeDiagnostic(compilerMessage)
   const { file, start, code } = diagnostic
   if (!file || start === undefined) {
     return `TS${code}: ${message}`

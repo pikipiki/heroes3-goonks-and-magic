@@ -1317,3 +1317,13 @@ existantes. Vingt autres références vertes la complètent, avec
 393 cas au total. Les preuves sont dans
 `/private/tmp/goonk-261229-deepseek-flash-v3`. La branche de travail
 conserve ses 28 ports et la prochaine vague attend 15 réussites.
+
+La préparation Flash retire les chemins locaux des diagnostics et
+des signatures, tout en conservant la position TypeScript et
+l’identité des dépendances. Les déclarations du dépôt sont jointes
+si elles correspondent à la version suivie au commit. Les huit
+tests ciblés, le strict et le lint passent. Le dossier
+`vague50-restreinte/candidats-sans-chemins-locaux.json` contient
+les 50 sources sélectionnées à l’identique et leurs diagnostics.
+Sa préparation est locale et l’envoi attend le score du nouvel
+essai. Le lot reste à 28 ports vérifiés et 1108 fichiers actifs.
