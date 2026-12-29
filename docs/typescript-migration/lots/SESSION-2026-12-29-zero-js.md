@@ -676,3 +676,17 @@ sur `b48853c91` vérifie le moteur Linux, les données versionnées et
 l’égalité des sorties entre les deux entrées. Il précède le port du
 fichier dans le deuxième lot. L’inventaire reste à 1123 au point de
 reprise tant que ce port est en qualification ciblée.
+
+Le deuxième lot est poussé jusqu’à `a62a73f1e` avec 18 conversions.
+Son inventaire compte 38 sources d’outillage, 86 outils, 983 tests ou
+fixtures et 11 prototypes encore en JavaScript, soit 1118 fichiers.
+Les 1063 fichiers gelés gardent leurs octets. Les cinq cas Vitest DOM
+du calendrier, du scénario, de la rotation et de la sauvegarde
+automatique passent avant et après. Le rejeu Linux
+[52493041614](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52493041614)
+a démarré les mêmes 286 cartes dans les deux versions, avec deux
+échecs historiques identiques. Son artefact `18131569705` est
+authentifié. La déclaration des deux constantes de capture stable
+répare l’inventaire AST des commentaires dans ce deuxième lot.
+La [qualification du premier lot](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52492400395)
+reste en cours. `origin/main` sert encore le lot P07 `cb86ff7c`.

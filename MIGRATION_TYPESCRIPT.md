@@ -1090,3 +1090,8 @@ Le premier lot P08/P09 est en [qualification](https://github.com/pikipiki/heroes
 sur `4d2e9013`. Le second est sauvegardé sur `ddbe3e833`.
 Le [rejeu Linux des cartes hébergées](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52492725380)
 contrôle un candidat de ce deuxième lot sur une branche de preuve.
+
+Le deuxième lot est poussé jusqu’à `a62a73f1e` avec 18 ports et
+1118 fichiers actifs encore en JavaScript. Le rejeu Linux des cartes et
+les cinq cas DOM convertis conservent leurs résultats. Le premier lot
+poursuit sa qualification sur `4d2e9013`.
