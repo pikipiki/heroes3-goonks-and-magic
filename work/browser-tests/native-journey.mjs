@@ -3,7 +3,7 @@ import { chromium, webkit } from 'playwright-core'
 import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { serveWithMaps } from './native-map-overlay.mjs'
 import { followPublishedState } from './native-published-state.mjs'
-import { openSavedProfile } from './saved-profile.mjs'
+import { openSavedProfile } from './saved-profile.mts'
 import { silenceTestAudio } from './silent-audio.mjs'
 
 const engines = { chromium, webkit }

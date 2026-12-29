@@ -65,7 +65,7 @@ import { marketScreenCases, assertMarketScreen } from './market-screen-cases.mjs
 import {
   mageGuildScreenCases,
   assertMageGuildScreen,
-} from './mage-guild-screen-cases.mjs'
+} from './mage-guild-screen-cases.mts'
 import {
   assertProgressionReceipt, assertProgressionScreen, progressionScreenCases,
 } from './progression-screen-cases.mjs'

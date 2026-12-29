@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
 
+import type { Page } from '../../tests/quality/node_modules/playwright/test.mjs'
+
 const spell = {
   id: 15,
   level: 1,
@@ -29,7 +31,11 @@ export const mageGuildScreenCases = [
   ],
 ]
 
-export async function assertMageGuildScreen(page, screen, language) {
+export async function assertMageGuildScreen(
+  page: Page,
+  screen: string,
+  language: string,
+) {
   const guild = page.locator('.mobile-mage-guild')
   const french = language === 'fr'
   if (screen === 'mage-guild-sealed-level') {

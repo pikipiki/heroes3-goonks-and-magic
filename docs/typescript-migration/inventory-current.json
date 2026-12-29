@@ -17080,10 +17080,11 @@
     "owner": "quality",
     "role": "removed"
   },
-  "work/browser-tests/mage-guild-screen-cases.mjs": {
+  "work/browser-tests/mage-guild-screen-cases.mts": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:67 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/mage-guild-screen-cases.mjs"
   },
   "work/browser-tests/map-actions-layout-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
@@ -17701,10 +17702,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/saved-profile.mjs": {
+  "work/browser-tests/saved-profile.mts": {
     "evidence": "work/browser-tests/native-journey.mjs (import); classification evidence, execution proof separate",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/saved-profile.mjs"
   },
   "work/browser-tests/scenario-filter-state-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
@@ -17733,10 +17735,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/settled-capture.mjs": {
+  "work/browser-tests/settled-capture.mts": {
     "evidence": "work/browser-tests/cave-builder-states-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/settled-capture.mjs"
   },
   "work/browser-tests/shared-battle-native-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/combat-2.txt (explicit path); classification evidence, execution proof separate",

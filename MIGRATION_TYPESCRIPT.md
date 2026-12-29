@@ -1207,3 +1207,12 @@ par les parcours historiques. Le correctif verrouillé de Playwright
 a les mêmes octets. L’installation hors ligne avec le verrou gelé passe.
 Le test de compilation accepte le chemin existant et rejette un matcher
 inconnu. La nouvelle passe mécanique reprend avec ces types.
+
+Le deuxième lot ajoute les types Playwright aux fixtures de guilde,
+de profil persistant et de capture stabilisée. Les trois AST exécutables
+sont identiques après effacement des types. La matrice de la guilde garde
+ses 72 cas sur Chromium et WebKit sans constat, le parcours de jeu hors
+ligne réussit sur le même paquet et les deux captures stabilisées
+gardent chacune leur empreinte. Les cinq occurrences historiques
+de sélecteurs bruts gardent leur compte sous le chemin typé. Le
+TypeScript strict de l’outillage et le lint des fixtures passent.

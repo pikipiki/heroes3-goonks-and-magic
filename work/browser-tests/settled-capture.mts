@@ -1,7 +1,9 @@
 import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 
-export async function settledCapture(page) {
-  let retained
+import type { Page } from '../../tests/quality/node_modules/playwright/test.mjs'
+
+export async function settledCapture(page: Page) {
+  let retained: Buffer | undefined
   await expect
     .poll(async () => {
       const bytes = await page.screenshot({

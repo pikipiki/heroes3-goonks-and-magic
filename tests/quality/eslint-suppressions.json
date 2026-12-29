@@ -5283,7 +5283,7 @@
       "count": 19
     }
   },
-  "work/browser-tests/mage-guild-screen-cases.mjs": {
+  "work/browser-tests/mage-guild-screen-cases.mts": {
     "playwright/no-raw-locators": {
       "count": 5
     }
