@@ -1,9 +1,4 @@
-import { creaturePreviews } from './engine/engine-pictures.mjs'
 import { sendOrder } from './engine/engine-gate.mjs'
-import {
-  requestMobileDisplay,
-  watchMobileEngine,
-} from './mobile-engine-events.mjs'
 import { orderCodes } from './engine/order-codes.mjs'
 import { escapeUI as escape } from './ui/primitives.mjs'
 import { createPanelMount } from './ui/material-components.mjs'
@@ -12,10 +7,6 @@ import { registerMobileMount } from './mobile-shell-mount.mjs'
 import { mountMobileParts } from './mobile-mount-parts.mjs'
 import { limitZoom } from './scene-camera.mjs'
 import { connectMobileSheet } from './mobile-sheet.mjs'
-import {
-  createHeroTransition,
-  creaturePreviewsReady,
-} from './hero-transition.mjs'
 import { translate } from './i18n.mjs'
 import { createMobileArtwork } from './mobile-artwork.mjs'
 import { createArmySheet } from './army-sheet.mjs'
@@ -29,12 +20,6 @@ import {
   createMobileBattleInspection,
   createMobileCombatPanel,
 } from './mobile-combat-panel.mjs'
-import { createMobileStateUpdate } from './mobile-state-update.mjs'
-import {
-  createMobileFinishUpdate,
-  createMobileViewUpdate,
-} from './mobile-screen-presentations.mjs'
-import { createTownBuildingMenu } from './town-building-menu.mjs'
 import { battleCapabilities } from './battle-phase.mjs'
 import { createMobileSceneRenderer } from './mobile-scene-renderer.mjs'
 import { mountMobilePlayfield } from './mobile-playfield.mjs'
@@ -43,6 +28,7 @@ import { createMobileMountState } from './mobile-mount-state.mjs'
 import { createMobileBattleDisplay } from './mobile-battle-display.mjs'
 import { createMobileGameViews } from './mobile-game-views.mjs'
 import { createMobileMenus } from './mobile-menus.mjs'
+import { createMobileSession } from './mobile-session.mjs'
 import {
   createMobileEngineControls,
   createMobileNativeInput,
@@ -71,7 +57,7 @@ function mount() {
   const { root, sheet, body, sheetMount, rootSize } = shell
   const { parts, surfaces, sceneLabels, battleViewControl, sceneSize, panels } =
     scenery
-  const { toast, sceneHint } = parts
+  const { toast } = parts
   const { scene } = surfaces
   const {
     navigation: nav,
@@ -81,7 +67,6 @@ function mount() {
     battlePanelMount,
     teamMount,
     overviewMount,
-    townZoomMount,
     toastMount,
   } = panels
   const model = createMobileMountState()
@@ -97,7 +82,7 @@ function mount() {
     renderControls: controls,
     notify: (message) => notify(message),
   })
-  const { heroMove, construction, newBuilding, command, combatOrders } = engine
+  const { heroMove, newBuilding, command, combatOrders } = engine
   const { effectiveBattle } = combatOrders
   const input = createMobileNativeInput({
     root,
@@ -182,7 +167,6 @@ function mount() {
   })
   const {
     townServices,
-    caveBuilder,
     creatureView,
     spellbook,
     mageGuild,
@@ -234,158 +218,38 @@ function mount() {
     syncScene,
     notify,
   })
-  const {
-    heroExchange,
-    onlineLogin,
-    onlineLobby,
-    marketplace,
-    holdsState,
-    recruitment,
-    updateShell,
-  } = menus
+  const { heroExchange, onlineLogin, onlineLobby, marketplace, recruitment } =
+    menus
 
   function controls() {
     menus.updateControls()
   }
 
-  function enterScreen() {
-    combatPanel.clearPicker()
-    const mode = model.engine.mode
-    if (mode === 'battle') battleDisplay.prepareBattle()
-    if (mode === 'town') model.townWhole = true
-    model.selectedPoint = null
-    model.zoom = 1
-    model.focus = null
-    if (mobileSheet.currentKind()) closeSheet()
-  }
-
-  const updateViews = createMobileViewUpdate({
-    current: () => model.engine,
+  const session = createMobileSession({
+    mounted,
+    model,
+    engine,
+    battleDisplay,
+    combatPanel,
+    views,
+    menus,
+    artwork,
     currentSheet: () => mobileSheet.currentKind(),
-    beforeInspection: [
-      battleResult,
-      dialogPresentation,
-      tavern,
-      townServices,
-      caveBuilder,
-    ],
-    afterInspection: [
-      creatureView,
-      spellbook,
-      mageGuild,
-      heroEquipment,
-      troopActions,
-      armyUpgrades,
-      mithrilEnhancements,
-      heroExchange,
-      campaignSetup,
-      marketplace,
-      onlineLogin,
-      onlineLobby,
-    ],
-    showInspection: showBattleInspection,
-    shouldRestoreArmy: () => model.detailReturn === 'army',
-    restoreArmy: () => {
-      model.detailReturn = ''
-      armySheet.open()
-    },
-  })
-  const finishUpdate = createMobileFinishUpdate({
-    root,
-    sceneHint,
-    overviewMount,
-    townZoomMount,
-    sceneLabels,
-    current: () => model.engine,
-    updateRecruitAmount: recruitment.updateAmount,
-    syncBattleView,
-    renderBattlePanel,
-    landscape: () => rootSize.width >= rootSize.height,
-    townPortraitEnabled: () => model.townPortraitEnabled,
-    townWhole: () => model.townWhole,
-    refreshRecruitmentBatch: () => recruitmentBatch.update(model.engine),
-    refreshControls: controls,
-    currentSheet: () => mobileSheet.currentKind(),
-    followArmy: (changedTurn) => armySheet.follow(changedTurn),
-    updateTownBuildings: () => townBuildings.update(model.engine),
-    updateWeeklyRecruits: () => weeklyRecruits.update(model.engine),
-    openBuildingMenu: () => void townBuildings.open(),
-    newBuilding,
-    construction,
-    showConstructedTown: () => {
-      model.townWhole = true
-      model.townPortraitEnabled = true
-      model.focus = null
-    },
-    closeSheet,
-    notify,
-  })
-
-  const updateMobileState = createMobileStateUpdate({
-    current: () => model.engine,
-    accept: (next) => {
-      model.engine = next
-    },
-    hold: holdsState,
-    endBattleSession: () => {
-      model.battleSession = false
-    },
-    settleRecruitment: recruitment.settle,
-    heroMove,
-    clearSelection: () => {
-      model.selectedPoint = null
-    },
-    clearBattleMove: () => {
-      model.battleMove = false
-    },
-    command,
-    refreshBattleOrders: combatOrders.update,
-    publish: (next) => {
-      root.dataset.mode = next.mode
-      window.goonkMobileState = next
-    },
-    updateShell,
-    // Keep the army sheet on screen until the creature presentation is ready.
-    restoreArmyAfterDetail: () => {
-      model.detailReturn = 'army'
-    },
-    currentSheet: () => mobileSheet.currentKind(),
-    enterScreen,
-    followActor: battleDisplay.followActor,
-    syncScene,
-    updateViews,
-    finish: finishUpdate,
-  })
-
-  function update(next, refresh = false) {
-    updateMobileState(next, refresh)
-  }
-
-  const townBuildings = createTownBuildingMenu({
-    body,
-    getState: () => model.engine,
-    asset,
-    canOpen: (route) =>
-      model.engine.mode === (route ? 'fort' : 'town') &&
-      !mobileSheet.currentKind(),
     openSheet,
     closeSheet,
-    command,
+    syncScene,
+    controls,
     notify,
+    showBattleInspection,
+    armySheet: () => armySheet,
+    recruitmentBatch: () => recruitmentBatch,
   })
-  const heroTransition = createHeroTransition(update, {
-    ready: (next) =>
-      portraitTown.prepare(next, model.townPortraitEnabled) &&
-      creaturePreviewsReady(next, creaturePreviews().rects),
-  })
-  watchMobileEngine({
-    currentMode: () => model.engine.mode,
-    warmTown: (next) => townBuildings.warm(next),
-    cancelTown: (leaveGame) => townBuildings.cancel(leaveGame),
-    receiveState: (next, previousMode) =>
-      heroTransition.receive(next, previousMode),
-  })
-  requestMobileDisplay()
+  const { townBuildings, heroTransition } = session
+
+  function update(next, refresh = false) {
+    session.update(next, refresh)
+  }
+
   function syncScene() {
     const needed =
       root.dataset.uiLoading === 'true' ||

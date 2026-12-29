@@ -159,8 +159,11 @@ tests du nouveau passage couvrent ce module à 100 % aux quatre mesures.
 viewport. Les 297 tests du nouveau passage couvrent ce module à 100 % aux
 quatre mesures. `mobile-menus` raccorde les menus, les vues en ligne et la
 navigation. Les 297 tests du nouveau passage couvrent ce module à 100 % aux
-quatre mesures. Prochaine action, intégrer le cycle d’état de partie préparé
-dans `src/browser/mobile-session.mts`, puis reprendre les derniers branchements
+quatre mesures. `mobile-session` possède le cycle d’état de partie, les
+transitions, les suites de mise à jour et l’ouverture de la construction.
+Les 297 tests du nouveau passage couvrent ce module à 100 % aux quatre mesures.
+Prochaine action, intégrer les panneaux préparés dans
+`src/browser/mobile-overlays.mts`, puis reprendre les derniers branchements
 du point d’entrée strict.
 
 ## Tri des pull requests
