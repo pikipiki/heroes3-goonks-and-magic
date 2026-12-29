@@ -389,3 +389,34 @@ l’intégrité est invalide passent. Les preuves exactes sont dans
 `/private/tmp/goonk-261229-worker-exact-e2e.log`. Relire puis pousser la branche
 de préparation. Lancer le précontrôle propre du worker après Pages et Safari
 sur le SHA mobile. Les trois ponts natifs restent dans le lot C.
+
+### Préparation vérifiée des ponts natifs P07
+
+Le lot C, sur `migration/zero-js-native-261229`, suit le worker `67ec16f9`.
+La compilation WebAssembly native Emscripten 4.0.23 a réussi sans Docker.
+Le paquet vérifie les 11 339 fichiers natifs et les deux copies exactes
+pour Pages. Les cinq modules des parcours OPFS, Emscripten et dialogues
+atteignent 100 % aux quatre mesures. L’archive épinglée est
+`outputs/vcmi-wasm-goonk-0.4.337-storage-bridges.tar.gz`. Le nouveau moteur
+rejoue source127 (500 pièces, trois visites avant remise à disposition) et
+ouvre la sauvegarde en version 937 avant d’enregistrer en 964. Les sept
+vérifications des liaisons historiques passent. Les empreintes et rapports
+historiques sont conservés. Les nouvelles empreintes figurent dans
+`tests/fixtures/era-gameplay/native-storage-typescript-revalidation.json`.
+
+| P07 | Source | Vérification locale |
+| --- | --- | --- |
+| Stockage navigateur | `src/browser/game-storage.mts`, `src/browser/storage-page.mts`, `opfs-bridge.mts` et `storage-worker/` | Transferts, écritures groupées, métadonnées anciennes, annulation et erreurs OPFS sur les deux moteurs de navigateur. |
+| Stockage moteur | `libopfs.mts`, modules de la bibliothèque et worker partagé | Compilation WebAssembly, restauration Emscripten, lecture du format 937 et réenregistrement en 964. |
+| Workers | `src/worker/` pour Pages et `storage-worker/` pour OPFS | Même URL et preuve du lot B pour Pages. Même sortie OPFS copiée depuis la construction native et la construction du site. |
+| Multijoueur navigateur | Modules `hosted-*`, `online-*` et amorçage dans `src/browser/` | La qualification du jeu conserve les parcours natifs multijoueur et les contrôles du paquet. Le relais Node suit B00 à B06 dans son propre dépôt. |
+
+Le registre du jeu ne compte plus de source manuelle `web/` ou de pont
+natif JavaScript actif. Les 45 sources JavaScript encore classées actives
+sont des scripts et des outils. Vérifier Pages et Safari pour les lots
+A puis B, et lancer le précontrôle propre du lot C sur son SHA exact.
+B04 du relais est vert sur `9db66b1`. Les premières conversions B05 et
+les contrôles stricts et de cycles sont verts sur `3536597`. Le superviseur
+natif B05 reste en contrôle local. La branche P09 `51995aef` contient quatre
+migrations et les neuf mêmes tests. Aucune clôture de phase ni publication
+du relais ne découle de ces vérifications locales.

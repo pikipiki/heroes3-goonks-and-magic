@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.strict.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "types": [],
+    "noEmit": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true
+  },
+  "include": ["work/vcmi-wasm/lib/html5/dialogs*.mts", "work/vcmi-wasm/lib/html5/opfs-bridge*.mts",
+    "work/vcmi-wasm/lib/html5/libopfs*.mts"]
+}

@@ -135,6 +135,11 @@ Le worker Pages a sa source stricte dans `src/worker/`. Le paquet le sert
 preuves locales du lot B sont vertes. Ce lot attend la qualification,
 Pages et Safari du lot A avant son contrôle de publication.
 
+Les trois ponts natifs P07 sont préparés en TypeScript strict. Les sorties
+reproductibles passent le lien natif Emscripten et le contrôle du paquet. Les
+cinq modules mesurés passent le seuil de 100 % aux quatre mesures. Le
+rapprochement stockage, workers et multijoueur figure dans le dernier relais.
+
 ## Conversion des 35 fichiers restants de P04, P05 et P07
 
 Convertir les fichiers entiers en TypeScript strict et retirer les anciennes

@@ -1,0 +1,21 @@
+{
+  "archive": "outputs/vcmi-wasm-goonk-0.4.337-storage-bridges.tar.gz",
+  "archiveSha256": "c5f379a60b8d5753f349373ed93f6267ffd4552c13b53f2601bdf29a380e6918",
+  "engineSha256": "38cd1686caaa1452e6fd1be6e9c55ed7b1280ba4d2d2257d20a872565502ce82",
+  "coverage": {
+    "lines": 1041,
+    "statements": 1197,
+    "functions": 261,
+    "branches": 587,
+    "branchesTrue": 0
+  },
+  "outputs": {
+    "work/vcmi-wasm/lib/html5/dialogs.js": "9aa839686bbcfa369f366f2cf447adf9e332c5e09ff0fbaf30670a1cd1e45620",
+    "work/vcmi-wasm/lib/html5/opfs-worker.js": "9044a300ab7b9fe20168fe045fc51cb14b0cb6df7005eb5ad7b0cd030690ba61",
+    "work/vcmi-wasm/lib/html5/libopfs.js": "607de6a08b0fcc39f45e3dd662fafa134e02d3ce12eaa5021caf46125edff8f6"
+  },
+  "nativeWitnesses": {
+    "rogue": "f935ca5d29b39d6019251e5d3e59adbc9b44cb4e56587824d4a707af9876ecd3",
+    "legacy": "76342045dd86572a8599a79024f5eabcf073595e2c490881ee6bbc423b4d27b8"
+  }
+}

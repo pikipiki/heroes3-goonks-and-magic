@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url'
+import { NATIVE_BRIDGE_OUTPUTS } from '../../scripts/build-native-bridges.mts'
 import { TEMPORARY_STARTUP_OUTPUT } from '../../src/scripts/temporary-startup-catalogue.mts'
 import { storedModule } from './browser-module-paths.mts'
 import { browserSources } from './browser-modules.mjs'
@@ -93,8 +94,8 @@ function handwrittenJavascript(
     sources.map((source) => storedModule(source, generatedWeb)),
   )
 
-  for (const catalog of GENERATED_CATALOGS) {
-    emitted.add(catalog)
+  for (const output of GENERATED_CATALOGS.concat(NATIVE_BRIDGE_OUTPUTS)) {
+    emitted.add(output)
   }
 
   return files.filter((file) => JAVASCRIPT.test(file) && !emitted.has(file))

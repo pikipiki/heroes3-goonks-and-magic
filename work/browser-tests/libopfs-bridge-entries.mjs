@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { runStorageContractFixture } from './storage-contract-fixture.mts'
 
 const expectedEntries = {
   materializations: 1,
@@ -14,6 +15,13 @@ const expectedEntries = {
   deletedError: null,
   stillPresent: false,
 }
+
+const MALFORMED_ENTRIES = [
+  'Invalid OPFS listing',
+  'Invalid OPFS file reply',
+  'Invalid OPFS metadata',
+  'OPFS operation is missing a required entry',
+]
 
 export async function verifyStorageEntries(page) {
   const result = await page.evaluate(async () => {
@@ -89,4 +97,36 @@ export async function verifyStorageEntries(page) {
   })
 
   assert.deepEqual(result, expectedEntries)
+  await verifyMalformedEntries(page)
+}
+
+async function verifyMalformedEntries(page) {
+  const result = await runStorageContractFixture(page, () => {
+    const bridge = window.OPFS
+    const timestamp = new Date(5000)
+    const malformedEntries = []
+    const invalid = [
+      () => bridge.fileEntries(null),
+      () => bridge.fileEntries({ '/bad': null }),
+      () => bridge.fileEntries({ '/bad': { timestamp, mode: 'invalid' } }),
+      () => bridge.required(undefined),
+    ]
+    for (const operation of invalid) {
+      try {
+        operation()
+      } catch (error) {
+        malformedEntries.push(error.message)
+      }
+    }
+    const preserved = bridge.fileEntry({
+      timestamp,
+      mode: 0,
+      path: '/fixture.sav',
+    })
+
+    return { malformedEntries, preservedPath: preserved.path }
+  })
+
+  assert.deepEqual(result.malformedEntries, MALFORMED_ENTRIES)
+  assert.equal(result.preservedPath, '/fixture.sav')
 }

@@ -3687,6 +3687,12 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "scripts/build-native-bridges.mts": {
+    "control": "native",
+    "evidence": "Reproduction contrôlée des trois ponts natifs par check:types",
+    "owner": "native-bridge",
+    "role": "active_tool"
+  },
   "scripts/check-comments.mjs": {
     "control": "vitest",
     "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174",
@@ -17954,6 +17960,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "work/browser-tests/storage-contract-fixture.mts": {
+    "evidence": "Contrat OPFS isolé des parcours produit dans opfs-bridge-protocol",
+    "owner": "native-bridge",
+    "role": "active_test"
+  },
   "work/browser-tests/storage-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
@@ -18418,14 +18429,54 @@
     "role": "active_tool"
   },
   "work/vcmi-wasm/lib/html5/dialogs.js": {
+    "evidence": "scripts/build-native-bridges.mts; storage-progress, opfs-bridge et libopfs-bridge",
+    "owner": "native-bridge",
+    "role": "generated_reproducible"
+  },
+  "work/vcmi-wasm/lib/html5/dialogs.mts": {
     "control": "native",
-    "evidence": "docs/typescript-migration/g0-scope-registry.md; distinct V8 CDP proof",
+    "evidence": "scripts/build-native-bridges.mts; storage-progress, opfs-bridge et libopfs-bridge",
+    "owner": "native-bridge",
+    "role": "active_source"
+  },
+  "work/vcmi-wasm/lib/html5/libopfs-entries.mts": {
+    "control": "native",
+    "evidence": "scripts/build-native-bridges.mts; storage-progress, opfs-bridge et libopfs-bridge",
+    "owner": "native-bridge",
+    "role": "active_source"
+  },
+  "work/vcmi-wasm/lib/html5/libopfs-mount.mts": {
+    "control": "native",
+    "evidence": "scripts/build-native-bridges.mts; storage-progress, opfs-bridge et libopfs-bridge",
+    "owner": "native-bridge",
+    "role": "active_source"
+  },
+  "work/vcmi-wasm/lib/html5/libopfs-reconcile.mts": {
+    "control": "native",
+    "evidence": "scripts/build-native-bridges.mts; storage-progress, opfs-bridge et libopfs-bridge",
+    "owner": "native-bridge",
+    "role": "active_source"
+  },
+  "work/vcmi-wasm/lib/html5/libopfs-upload.mts": {
+    "control": "native",
+    "evidence": "scripts/build-native-bridges.mts; storage-progress, opfs-bridge et libopfs-bridge",
+    "owner": "native-bridge",
+    "role": "active_source"
+  },
+  "work/vcmi-wasm/lib/html5/libopfs-worker-api.mts": {
+    "control": "native",
+    "evidence": "scripts/build-native-bridges.mts; storage-progress, opfs-bridge et libopfs-bridge",
     "owner": "native-bridge",
     "role": "active_source"
   },
   "work/vcmi-wasm/lib/html5/libopfs.js": {
+    "evidence": "scripts/build-native-bridges.mts; storage-progress, opfs-bridge et libopfs-bridge",
+    "owner": "native-bridge",
+    "role": "generated_reproducible"
+  },
+  "work/vcmi-wasm/lib/html5/libopfs.mts": {
     "control": "native",
-    "evidence": "docs/typescript-migration/g0-scope-registry.md; distinct V8 CDP proof",
+    "evidence": "scripts/build-native-bridges.mts; storage-progress, opfs-bridge et libopfs-bridge",
     "owner": "native-bridge",
     "role": "active_source"
   },
@@ -18434,9 +18485,68 @@
     "owner": "distribution",
     "role": "third_party"
   },
-  "work/vcmi-wasm/lib/html5/opfs-worker.js": {
+  "work/vcmi-wasm/lib/html5/opfs-bridge-results.mts": {
     "control": "native",
-    "evidence": "docs/typescript-migration/g0-scope-registry.md; distinct V8 CDP proof",
+    "evidence": "scripts/build-native-bridges.mts; storage-progress, opfs-bridge et libopfs-bridge",
+    "owner": "native-bridge",
+    "role": "active_source"
+  },
+  "work/vcmi-wasm/lib/html5/opfs-bridge.mts": {
+    "control": "native",
+    "evidence": "scripts/build-native-bridges.mts; storage-progress, opfs-bridge et libopfs-bridge",
+    "owner": "native-bridge",
+    "role": "active_source"
+  },
+  "work/vcmi-wasm/lib/html5/opfs-worker.js": {
+    "evidence": "scripts/build-native-bridges.mts; storage-progress, opfs-bridge et libopfs-bridge",
+    "owner": "native-bridge",
+    "role": "generated_reproducible"
+  },
+  "work/vcmi-wasm/lib/html5/storage-worker/access-handle.mts": {
+    "control": "native",
+    "evidence": "scripts/build-native-bridges.mts; storage-progress, opfs-bridge et libopfs-bridge",
+    "owner": "native-bridge",
+    "role": "active_source"
+  },
+  "work/vcmi-wasm/lib/html5/storage-worker/batch.mts": {
+    "control": "native",
+    "evidence": "scripts/build-native-bridges.mts; storage-progress, opfs-bridge et libopfs-bridge",
+    "owner": "native-bridge",
+    "role": "active_source"
+  },
+  "work/vcmi-wasm/lib/html5/storage-worker/contracts.mts": {
+    "control": "native",
+    "evidence": "scripts/build-native-bridges.mts; storage-progress, opfs-bridge et libopfs-bridge",
+    "owner": "native-bridge",
+    "role": "active_source"
+  },
+  "work/vcmi-wasm/lib/html5/storage-worker/directory.mts": {
+    "control": "native",
+    "evidence": "scripts/build-native-bridges.mts; storage-progress, opfs-bridge et libopfs-bridge",
+    "owner": "native-bridge",
+    "role": "active_source"
+  },
+  "work/vcmi-wasm/lib/html5/storage-worker/files.mts": {
+    "control": "native",
+    "evidence": "scripts/build-native-bridges.mts; storage-progress, opfs-bridge et libopfs-bridge",
+    "owner": "native-bridge",
+    "role": "active_source"
+  },
+  "work/vcmi-wasm/lib/html5/storage-worker/metadata.mts": {
+    "control": "native",
+    "evidence": "scripts/build-native-bridges.mts; storage-progress, opfs-bridge et libopfs-bridge",
+    "owner": "native-bridge",
+    "role": "active_source"
+  },
+  "work/vcmi-wasm/lib/html5/storage-worker/opfs-worker.mts": {
+    "control": "native",
+    "evidence": "scripts/build-native-bridges.mts; storage-progress, opfs-bridge et libopfs-bridge",
+    "owner": "native-bridge",
+    "role": "active_source"
+  },
+  "work/vcmi-wasm/lib/html5/storage-worker/wire.mts": {
+    "control": "native",
+    "evidence": "scripts/build-native-bridges.mts; storage-progress, opfs-bridge et libopfs-bridge",
     "owner": "native-bridge",
     "role": "active_source"
   }

@@ -9,6 +9,7 @@
   "include": [
     "src/scripts/**/*.mts",
     "scripts/browser-module-resolution.mts",
+    "scripts/build-native-bridges.mts",
     "scripts/build-pages-offline-worker.mts",
     "scripts/register-browser-modules.mts"
   ]

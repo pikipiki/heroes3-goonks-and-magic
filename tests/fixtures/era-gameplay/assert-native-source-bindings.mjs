@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { findBrowserModuleFile } from '../../../scripts/browser-module-resolution.mts'
 import { assertHistoricalPackageBinding } from '../package-manager-proof/verify.mjs'
 
@@ -12,6 +13,22 @@ const archiveUpgrade = {
   current: 'outputs/vcmi-wasm-goonk-0.4.336-map-draw-restart-engine.tar.gz',
   archiveSha256:
     'd13003186383b540f554a44590411b9b3e8b1712f8d17b9b64f4e161bbe26559',
+}
+
+const storageArchive = {
+  path: 'outputs/vcmi-wasm-goonk-0.4.337-storage-bridges.tar.gz',
+  sha256: 'c5f379a60b8d5753f349373ed93f6267ffd4552c13b53f2601bdf29a380e6918',
+}
+const MAX_ARCHIVE_BYTES = 64 * 1024 * 1024
+
+function archiveBytes(file) {
+  if (existsSync(file)) {
+    return readFileSync(file)
+  }
+
+  return execFileSync('git', ['cat-file', 'blob', 'HEAD:' + file], {
+    maxBuffer: MAX_ARCHIVE_BYTES,
+  })
 }
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex')
@@ -190,16 +207,21 @@ export function assertNativeSourceBindings(bindings) {
     }
 
     const source = bytes.toString('utf8')
-    assert.equal(source.split(archiveUpgrade.current).length, 2, file)
+    assert.equal(source.split(storageArchive.path).length, 2, file)
     const historicalSource = source.replace(
-      archiveUpgrade.current,
+      storageArchive.path,
       archiveUpgrade.previous,
     )
     assert.equal(sha256(historicalSource), hash, file)
     assert.equal(
-      sha256(readFileSync(archiveUpgrade.current)),
+      sha256(archiveBytes(archiveUpgrade.current)),
       archiveUpgrade.archiveSha256,
       archiveUpgrade.current,
+    )
+    assert.equal(
+      sha256(archiveBytes(storageArchive.path)),
+      storageArchive.sha256,
+      storageArchive.path,
     )
   }
 }
