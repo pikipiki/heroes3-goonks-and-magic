@@ -1124,3 +1124,10 @@ Le candidat TypeScript de la configuration ESLint se charge sur Node
 Le contrôle d’écriture relève quatre noms de constantes et trois
 imports de types. La configuration JavaScript reste active. Le candidat
 et son correctif de chargement sont conservés sans nouvelle dérogation.
+
+La préparation P08/P09 intègre le lot natif publié sur `cb86ff7c`,
+avec la [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52470530566)
+réussie sur `882725e3`. Le rapprochement `162322764364` atteste les
+1115 modules à 100 % aux quatre mesures. Le [workflow Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52473923810)
+et le parcours Safari doivent confirmer le commit publié avant de clore
+P07. Continuer les ports sur cette branche de préparation.
