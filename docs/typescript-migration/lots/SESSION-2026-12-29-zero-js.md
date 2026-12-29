@@ -573,3 +573,14 @@ La revue C01 est à `984c239de` avec dix retraits préparés. Le paquet
 P07 et les durées produites par Pages ont leurs artefacts authentifiés
 pour la comparaison P10. Continuer la qualification du premier lot
 avant toute publication suivante.
+
+Le précontrôle `52480589426` a validé toutes les suites du premier lot,
+puis relevé neuf modules insuffisamment mesurés. Un témoin vérifie les
+chemins d’archives ERA vers les sources typées. Cinq outils sont mesurés
+dans leurs sous-processus réels et trois modules sont mesurés avec Node
+et c8. Les huit mesures natives à 100 % aux quatre critères proviennent
+du [workflow 52483763491](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52483763491)
+sur `eccb7952e`. L’artefact `18129835053` a l’empreinte
+`afd273652eaa9963cbfc735baeffac9dab3569f88a871f3b19522c5a6b867967`.
+Elles sont rattachées au candidat `1c1b67871` dans le registre. Son
+précontrôle reprend avant qualification et publication.
