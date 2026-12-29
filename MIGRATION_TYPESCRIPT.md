@@ -930,3 +930,20 @@ et #228 ont été fermées avec leurs remplacements vérifiés. Le lot des
 commentaires est préparé sur `af179dc4` avec 158 décisions dont l’aperçu
 vérifie les empreintes et l’AST. Aucun retrait de commentaire n’a été
 appliqué sur cette branche de préparation.
+
+Les trois ponts natifs sont publiés sur `cb86ff7c`. La
+[qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52470530566)
+est verte sur `882725e3`, avec 1115 modules à 100 % aux quatre mesures.
+Le [workflow Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52473923810)
+vérifie le commit de publication. Le parcours Safari doit ensuite valider
+ce même SHA avant clôture P07. Les témoins natifs et les empreintes des
+archives de jeu restent conservés.
+
+La branche des scripts et tests est alignée sur cette publication.
+La préparation web, la façade Vitest, la fixture des dialogues de
+campagne, deux générateurs de cartes et le thème isolé de l’Observatoire
+ont leurs preuves locales. Le candidat ESLint est différé par le contrôle
+des règles d’écriture. Le premier lot P08/P09 attend encore son volume
+de qualification. C01 est préparé sur `4414e9f3` avec neuf retraits et
+un AST identique. Pour C03, 140 autres commentaires ont un aperçu valide
+sans liaison ERA repérée, et 18 ont une liaison à vérifier avant retrait.
