@@ -717,3 +717,29 @@ d’attente. Elle couvre les neuf suppressions de `web/` et les
 contournements qui fragilisent les tests actifs, avec toutes leurs
 assertions conservées. Les 1063 fichiers gelés et les anciens
 `id-length` restent hors de ce nettoyage.
+
+Le premier lot P08/P09 est qualifié et poussé sur
+`de1051787d9843698747b9153cb5a3436f00ac4a`. La
+[publication 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
+a passé la porte de couverture, Vitest, le lint et l’architecture.
+La vérification du paquet se poursuit avant le reçu Safari.
+
+Le second lot est poussé sur `48c0d26d` avec 20 ports préparés et
+1116 fichiers actifs encore en JavaScript. Les contrats des signaux,
+de la temporisation, de la reprise et des commandes utilisateur
+sont disponibles. Aucun fichier gelé n’a changé. Le reviewer
+refuse les offres qui cassent les appelants TypeScript. Le registre
+privé `b6e7b20` garde les reçus, la limite de huit envois et les
+deux corrections. Les 38 tests du registre passent.
+
+La première vague de sept helpers a déroulé ses deux corrections.
+La vague de huit helpers utilise une sortie plus grande et sa
+[correction 52498988683](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52498988683)
+est active. Le pilote de vingt fichiers est préparé dans
+`/private/tmp/goonk-261229-deepseek-flash-v3/pilot-twenty.json`,
+avec 107 tests de référence verts, 152 diagnostics TypeScript et
+94 références de types. Le suivi
+`start-pilot-after-helpers.sh` déclenche le pilote après
+réconciliation si aucun helper ne reste à rejouer. Un helper
+admissible exige le rejeu avant le pilote. Reprendre le même suivi
+tant que la correction est active.

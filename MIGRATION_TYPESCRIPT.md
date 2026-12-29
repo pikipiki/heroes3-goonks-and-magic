@@ -1173,3 +1173,8 @@ Le deuxième lot est poussé jusqu’à `a62a73f1e` avec 18 ports et
 1118 fichiers actifs encore en JavaScript. Le rejeu Linux des cartes et
 les cinq cas DOM convertis conservent leurs résultats. Le premier lot
 poursuit sa qualification sur `4d2e9013`.
+
+Le pilote DeepSeek révisé est préparé sur 20 fichiers actifs et 107
+tests de référence verts. Le lancement suit la réconciliation de
+la vague de helpers. Le premier lot P08/P09 est poussé sur
+`de105178` et attend la fin de Pages et la preuve Safari.
