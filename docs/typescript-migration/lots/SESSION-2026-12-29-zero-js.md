@@ -780,3 +780,15 @@ mécanique gratuite sur les tests actifs est en cours. Ses résultats et
 le rejeu du pilote sont dans `/private/tmp/goonk-261229-deepseek-flash-v3`.
 La branche publiée reste `de105178`. L’architecture après P10 reste
 intégralement en attente.
+
+Reprendre le deuxième lot depuis `d8f8155ba` sur
+`migration/zero-js-tools-ready-261229`. La branche `migration/zero-js-tools-second-261229`
+conserve les deux ports sûrs par AST arrêtés par les témoins historiques.
+Les [témoins du candidat](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52504432383)
+et le [rejeu sur main](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52505345376)
+s’arrêtent sur les mêmes sélecteurs du bâtisseur et du recrutement.
+Les 13 tests ciblés, le projet qualité strict et les 1063 fichiers gelés
+sont vérifiés. Le pilote révisé a 20 fichiers, 104 cas verts, 143
+diagnostics, 92 contrats et sept suggestions. Il attend toujours la
+réconciliation de la correction `52498988683`. Aucune publication
+n’a été déclenchée pour le deuxième lot.

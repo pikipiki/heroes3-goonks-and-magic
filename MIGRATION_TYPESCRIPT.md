@@ -1196,3 +1196,11 @@ Le point `4b711715` regroupe le contrat des fixtures, le contrôle TAP et
 l’inférence des cas Vitest. Le pilote de 20 fichiers attend encore les
 réservations existantes. Les six lots d’architecture restent en attente
 jusqu’à la clôture publiée de P08, P09, C01–C04 et P10.
+
+Le deuxième lot se poursuit sur la
+[branche de reprise](https://github.com/pikipiki/heroes3-goonks-and-magic/tree/migration/zero-js-tools-ready-261229)
+au commit `d8f8155ba`, avec 20 ports préparés et 1116 fichiers actifs.
+Deux conversions supplémentaires sont sauvegardées dans la branche
+précédente. Leurs témoins échouent aux mêmes assertions sur `main`.
+La dernière publication vérifiée reste `de105178` et les six lots
+d’architecture sont toujours en attente de la clôture publiée de P10.
