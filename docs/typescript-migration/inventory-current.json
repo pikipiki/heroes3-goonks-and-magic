@@ -20164,5 +20164,16 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Suite migrée vers tests/era-mithril-display.test.mts avec les mêmes cas."
+  },
+  "tests/era-final-experience.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-final-experience.test.mts avec les mêmes cas."
+  },
+  "tests/era-final-experience.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-final-experience.test.mjs"
   }
 }

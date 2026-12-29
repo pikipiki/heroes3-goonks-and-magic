@@ -1944,3 +1944,9 @@ L’historique de préparation P09 reste accessible. Les 292
 fichiers TypeScript audités passent le contrôle des valeurs non
 sûres. Le groupe P08 déjà envoyé se termine sur sa copie scellée
 avant le changement de révision du lanceur P09.
+
+Le contrat de types des profils Archer permet de reprendre
+`tests/era-final-experience.test.mts`. Les cinq cas et l’AST
+exécutable sont identiques. Le module JavaScript gelé garde
+les mêmes octets. L’inventaire passe à 91 ports et 1045
+fichiers JavaScript actifs.

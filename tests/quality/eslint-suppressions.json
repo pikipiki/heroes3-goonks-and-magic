@@ -9980,7 +9980,7 @@
       "count": 11
     }
   },
-  "tests/era-final-experience.test.mjs": {
+  "tests/era-final-experience.test.mts": {
     "id-length": {
       "count": 7
     }

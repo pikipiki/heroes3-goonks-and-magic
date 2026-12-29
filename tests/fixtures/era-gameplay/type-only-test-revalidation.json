@@ -134,5 +134,9 @@
   "tests/era-wog-options-native.test.mjs": {
     "sourceSha256": "1ae28580b56670d1c7de6671efdde54cf3e7911eb7e147b1550a8965abdef2bc",
     "targetSha256": "61dc4b93b64bee84e29e0ea3b0e8519d2543399c0610b9f18267969484bc8a30"
+  },
+  "tests/era-final-experience.test.mjs": {
+    "sourceSha256": "565dc86b3c7f9aff2c4e721b1407c43870511ff6add0ca56501ff81acdc14b72",
+    "targetSha256": "f9485cd7dae0cbe8ab9320de4c53c49beebb0a9d7cff590fbcc5c414e8b63b17"
   }
 }
