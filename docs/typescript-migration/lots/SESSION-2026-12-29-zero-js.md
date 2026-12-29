@@ -2173,3 +2173,13 @@ strictes et sans les types globaux Node inutilisés par ces entrées.
 Le port réel de `Page` est toujours vérifié par le compilateur.
 Les 24 cas ciblés passent sous Node 22. Rejouer le précontrôle complet
 sur le correctif avant de qualifier et publier les 93 ports.
+
+Les suites du précontrôle `95e672c9b` et sept shards de couverture
+passent. Le shard 7 a encore dépassé les 20 secondes sur les deux
+ensembles de sondes du préparateur. Le préparateur calcule maintenant
+les diagnostics finaux sur les fichiers candidats qu’il compare, au
+lieu de redemander les diagnostics du projet entier pour ce calcul.
+Le contrôle strict complet garde son périmètre. Les huit cas passent
+sous collecte de couverture locale. Les deux compilations durent
+5,13 et 5,36 s, contre 8,67 et 9,00 s avant ce correctif. Rejouer le
+précontrôle public exact avant toute qualification.

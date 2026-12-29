@@ -84,7 +84,7 @@ export function mechanicalHints(
   }
 
   const project = virtualProject(new Map([...files, ...inferred]), options)
-  const checked = compilerDiagnostics(project)
+  const checked = compilerDiagnostics(project, new Set(inferred.keys()))
   for (const [filename, source] of inferred) {
     const original = files.get(filename)
     const previous = baseline.get(filename) ?? []

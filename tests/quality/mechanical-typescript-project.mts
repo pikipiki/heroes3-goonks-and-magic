@@ -94,9 +94,20 @@ export function virtualProject(
   return project
 }
 
-export function compilerDiagnostics(project: Program): Map<string, string[]> {
+export function compilerDiagnostics(
+  project: Program,
+  filenames?: ReadonlySet<string>,
+): Map<string, string[]> {
   const results = new Map<string, string[]>()
-  const diagnostics = typescript.getPreEmitDiagnostics(project)
+  const diagnostics =
+    filenames === undefined
+      ? typescript.getPreEmitDiagnostics(project)
+      : project
+          .getSourceFiles()
+          .filter((source) => filenames.has(source.fileName))
+          .flatMap((source) =>
+            typescript.getPreEmitDiagnostics(project, source),
+          )
   for (const diagnostic of diagnostics) {
     const file = diagnostic.file?.fileName
     if (!file) {

@@ -62,7 +62,8 @@ function reviewFixtures(sources: ReadonlyMap<string, string>): {
   results: ReturnType<typeof mechanicalHints>
 } {
   const options = { ...compilerOptions(), types: [] }
-  const diagnostics = compilerDiagnostics(virtualProject(sources, options))
+  const project = virtualProject(sources, options)
+  const diagnostics = compilerDiagnostics(project, new Set(sources.keys()))
   const results = mechanicalHints(sources, options, diagnostics)
 
   return { diagnostics, results }

@@ -15,7 +15,9 @@ Les délais par test et seuils finaux restent identiques.
 Les deux tests de contrat de la répartition vérifient les huit
 shards. Les huit cas du préparateur compilent séparément les
 fixtures simples et les fixtures Playwright, avec les mêmes
-assertions. Les 24 cas ciblés passent sous Node 22.
+assertions. Les 24 cas ciblés passent sous Node 22. Le contrôle
+mécanique calcule ses diagnostics finaux sur les candidats
+qu’il compare. Le contrôle strict complet reste obligatoire.
 
 ## Priorité du 29 décembre pour la suite P08 à P10
 
