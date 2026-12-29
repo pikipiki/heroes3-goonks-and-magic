@@ -1493,3 +1493,18 @@ du dossier de preuve précédent porte le SHA-256
 `0b93b6bff3ab0ebdf941200cccd5e57f666742875d430f880eca23b176475343`.
 Vérifier la commande active et le choix de l’entrée de build selon
 la révision archivée avant d’intégrer le port P08.
+
+Sur la copie de contrôle de `3aac7d63a`, `npm run build:ui` appelle
+le lanceur `.mts` sans ancien fichier. Le lanceur fournit à la garde
+interne le chemin historique, ce qui conserve l’AST exécutable du
+module migré. Les cinq sorties et les huit cas restent identiques.
+Les trois projets TypeScript passent. `commande-verifiee.json` porte
+le SHA-256 `ca81b1d89a56e54ea7ceb8cc84b1d69e4d081a195239cd22de1e641b8fc86bea`.
+Le brouillon `references-visuelles.patch` choisit les entrées dans
+la révision archivée. La copie du préparateur a reconstruit deux
+archives de fixture, l’une avec le chemin JS et l’autre avec les
+trois fichiers TS. Ce contrôle de sélection ne lance pas un build
+graphique sur les fixtures. La syntaxe du script shell passe.
+Rejouer les témoins visuels existants lors de l’intégration P08.
+Les six premiers groupes du premier tour de corrections DeepSeek
+n’ajoutent aucun port admissible. Le groupe `52589517095` est lancé.

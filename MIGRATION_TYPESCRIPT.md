@@ -69,8 +69,9 @@ a rejoué le cas du témoin d’appui long. Il attend la consolidation.
 Deux suites de politique ESLint passent avec leurs 19 cas et
 154 cas complémentaires.
 Le témoin des panneaux de services React conserve ses trois cas.
-Le [premier groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52585054682)
-de la troisième vague tourne.
+Le [septième groupe du premier tour de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52589517095)
+de la troisième vague tourne. Les six premiers groupes de ce tour
+n’ont ajouté aucun port admissible.
 La sélection P08 comprend 50 offres pour DeepSeek et un port
 mécanique validé, avec 55 suites de référence vertes. Les envois et les
 relectures restent en file après les quatre vagues P09. Les scripts `build-ui` et
@@ -80,8 +81,10 @@ gardes sous Node 22 avec les anciennes entrées absentes.
 Le candidat `build-ui` conserve le texte de sortie, les cinq fichiers
 générés et huit cas. Le rattachement du build au projet UI passe sur
 copie de contrôle. Les trois projets TypeScript restent stricts avec
-leurs options existantes. L’intégration des commandes et des références
-visuelles reste à vérifier.
+leurs options existantes. La commande `build:ui` et ses huit cas passent
+sans l’ancien fichier sur une copie de contrôle. La sélection des
+fichiers par révision pour les archives visuelles a été rejouée sur une
+fixture JS et une fixture TS. Le port attend son intégration P08.
 Le rejeu P08 associe chaque port à son commit de départ et aux
 empreintes des fichiers vérifiés, appelants compris.
 Le rejeu groupé combine les changements, vérifie le strict et rejoue
