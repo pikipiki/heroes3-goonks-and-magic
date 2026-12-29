@@ -129,10 +129,18 @@ passent avec 100 % aux quatre mesures pour ces deux modules, y compris le cas
 d’un appui tardif sur un bouton de défilement des héros.
 Le brouillon `/private/tmp/goonk-mobile-entry-261229.d3Pzzs/src/browser/mobile.mts`
 reprend cette version et passe le TypeScript strict navigateur. Il reste à
-intégrer la coordination des présentations en cours dans
-`src/browser/mobile-screen-presentations.mts`, puis à terminer le découpage
-du point d’entrée et les témoins ERA. Le relais distant a été poussé jusqu’à
-`b146f891`.
+terminer le découpage du point d’entrée et les témoins ERA. Le relais distant a
+été poussé jusqu’à `b146f891`.
+
+`mobile-screen-presentations` applique l’état aux écrans et coordonne les
+mises à jour de la navigation et des panneaux. Les textes de confirmation
+viennent des deux dictionnaires et restent identiques. Les 299 tests ciblés
+passent avec 100 % aux quatre mesures pour le recrutement et les présentations.
+Prochaine action, intégrer le modèle d’état partagé et les mutations des boutons
+de combat préparés dans `mobile-mount-state` et `mobile-button-bindings`. Le
+brouillon et l’outil de déplacement des références sont conservés dans
+`/private/tmp/goonk-mobile-entry-261229.d3Pzzs` et
+`/private/tmp/goonk-261229-mobile-state-symbols.mts`.
 
 ## Tri des pull requests
 

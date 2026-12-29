@@ -78,9 +78,12 @@ export function createMobileRecruitment(options) {
       const recruited = recruitment.settle(slots)
       if (recruited) {
         const { amount, name } = recruited.order
-        options.notify(
-          `Recrutement confirmé : ${amount} ${name} dans la garnison`,
+        const notice = readMessage(
+          'recruitment.confirmedInGarrison',
+          getLanguage(),
         )
+        const withAmount = notice.replace('{amount}', String(amount))
+        options.notify(withAmount.replace('{name}', () => name))
       }
       townArmy = slots
     }

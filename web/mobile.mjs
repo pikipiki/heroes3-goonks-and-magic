@@ -3,7 +3,6 @@ import {
   forgetBattlePictures,
 } from './engine/engine-pictures.mjs'
 import { panMap, sendOrder } from './engine/engine-gate.mjs'
-import { sceneHint as describeScene, turnCountdown } from './scene-texts.mjs'
 import { bindMobileViewportLifecycle } from './mobile-viewport-lifecycle.mjs'
 import {
   createMobileStateGate,
@@ -11,11 +10,7 @@ import {
   watchMobileEngine,
   watchMobileNotice,
 } from './mobile-engine-events.mjs'
-import {
-  createConstructionWait,
-  createHeroMoveWait,
-  finishedBuilding,
-} from './screen-orders.mjs'
+import { createConstructionWait, createHeroMoveWait } from './screen-orders.mjs'
 import { orderCodes } from './engine/order-codes.mjs'
 import { escapeUI as escape } from './ui/primitives.mjs'
 import { createSceneControls } from './scene-controls.mjs'
@@ -30,7 +25,6 @@ import {
   registerMobileMount,
 } from './mobile-shell-mount.mjs'
 import { createBattlePanel } from './battle-panel.mjs'
-import { mapTwoClicks } from './map-click-preferences.mjs'
 import { createCaveBuilder } from './cave-builder.mjs'
 import { connectMobileSceneInput } from './mobile-scene-input.mjs'
 import { createDetailCamera, limitZoom } from './scene-camera.mjs'
@@ -93,6 +87,10 @@ import {
 } from './mobile-combat-panel.mjs'
 import { createMobileRecruitment } from './mobile-recruitment.mjs'
 import { createMobileStateUpdate } from './mobile-state-update.mjs'
+import {
+  createMobileFinishUpdate,
+  createMobileViewUpdate,
+} from './mobile-screen-presentations.mjs'
 import { createMobileSceneActions } from './mobile-scene-actions.mjs'
 import { battleGuidance } from './battle-guidance.mjs'
 import { createBattleDualView } from './battle-dual-view.mjs'
@@ -100,7 +98,7 @@ import { createCreaturePresentation } from './creature-presentation.mjs'
 import { connectOverviewControls } from './map-overview-controls.mjs'
 import { createMapPan, enableFullscreenOnPlay } from './mobile-viewport.mjs'
 import { createMobileTavern } from './mobile-tavern.mjs'
-import { createTownPortrait, supportsTownPortrait } from './town-portrait.mjs'
+import { createTownPortrait } from './town-portrait.mjs'
 import { createTownBuildingMenu } from './town-building-menu.mjs'
 import { battleCapabilities } from './battle-phase.mjs'
 import { protectTouchClicks } from './mobile-press.mjs'
@@ -563,47 +561,67 @@ function mount() {
     }
   }
 
-  function updateViews() {
-    battleResult.update(state)
-    dialogPresentation.update(state)
-    tavern.update(state)
-    townServices.update(state)
-    caveBuilder.update(state)
-    if (
-      mobileSheet.currentKind() === 'battle-inspection' &&
-      state.mode === 'battle'
-    )
-      showBattleInspection(true)
-    creatureView.update(state)
-    spellbook.update(state)
-    mageGuild.update(state)
-    heroEquipment.update(state)
-    troopActions.update(state)
-    armyUpgrades.update(state)
-    mithrilEnhancements.update(state)
-    heroExchange.update(state)
-    campaignSetup.update(state)
-    marketplace.update(state)
-    onlineLogin.update(state)
-    onlineLobby.update(state)
-    if (detailReturn === 'army' && ['map', 'town'].includes(state.mode)) {
+  const updateViews = createMobileViewUpdate({
+    current: () => state,
+    currentSheet: () => mobileSheet.currentKind(),
+    beforeInspection: [
+      battleResult,
+      dialogPresentation,
+      tavern,
+      townServices,
+      caveBuilder,
+    ],
+    afterInspection: [
+      creatureView,
+      spellbook,
+      mageGuild,
+      heroEquipment,
+      troopActions,
+      armyUpgrades,
+      mithrilEnhancements,
+      heroExchange,
+      campaignSetup,
+      marketplace,
+      onlineLogin,
+      onlineLobby,
+    ],
+    showInspection: showBattleInspection,
+    shouldRestoreArmy: () => detailReturn === 'army',
+    restoreArmy: () => {
       detailReturn = ''
       armySheet.open()
-    }
-  }
-
-  function settleConstruction() {
-    const constructed = construction.settle(state)
-    if (constructed?.outcome === 'observed') {
-      const built = finishedBuilding(state, constructed.order)
-      newBuilding.show(state.armyTownId, built)
+    },
+  })
+  const finishUpdate = createMobileFinishUpdate({
+    root,
+    sceneHint,
+    overviewMount,
+    townZoomMount,
+    sceneLabels,
+    current: () => state,
+    updateRecruitAmount: recruitment.updateAmount,
+    syncBattleView,
+    renderBattlePanel,
+    landscape: () => rootSize.width >= rootSize.height,
+    townPortraitEnabled: () => townPortraitEnabled,
+    townWhole: () => townWhole,
+    refreshRecruitmentBatch: () => recruitmentBatch.update(state),
+    refreshControls: controls,
+    currentSheet: () => mobileSheet.currentKind(),
+    followArmy: (changedTurn) => armySheet.follow(changedTurn),
+    updateTownBuildings: () => townBuildings.update(state),
+    updateWeeklyRecruits: () => weeklyRecruits.update(state),
+    openBuildingMenu: () => void townBuildings.open(),
+    newBuilding,
+    construction,
+    showConstructedTown: () => {
       townWhole = true
       townPortraitEnabled = true
       focus = null
-      if (mobileSheet.currentKind() === 'build') closeSheet()
-      notify('New building: ' + built.name)
-    }
-  }
+    },
+    closeSheet,
+    notify,
+  })
 
   const updateMobileState = createMobileStateUpdate({
     current: () => state,
@@ -645,42 +663,6 @@ function mount() {
     updateMobileState(next, refresh)
   }
 
-  function finishUpdate(changedTurn, refresh) {
-    if (state.mode === 'recruit') recruitment.updateAmount()
-    root.dataset.battleView = 'native'
-    syncBattleView()
-    overviewMount.toggle(['map', 'town'].includes(state.mode))
-    sceneLabels.update(state)
-    renderBattlePanel()
-    townZoomMount.toggle(
-      state.mode === 'town' &&
-        rootSize.width >= rootSize.height &&
-        !(supportsTownPortrait(state) && townPortraitEnabled),
-    )
-    sceneLabels.labelTownZoom(townWhole)
-    recruitmentBatch.update(state)
-    sceneHint.textContent =
-      turnCountdown(state) +
-      describeScene(state, {
-        language: getLanguage(),
-        twoClicks: mapTwoClicks(),
-      })
-    controls()
-    if (mobileSheet.currentKind() === 'army') armySheet.follow(changedTurn)
-    if (mobileSheet.currentKind() === 'build') townBuildings.update(state)
-    if (mobileSheet.currentKind() === 'weekly-recruits')
-      weeklyRecruits.update(state)
-    if (state.mode === 'town') newBuilding.enterTown(state.armyTownId)
-    settleConstruction()
-
-    if (
-      !refresh &&
-      !newBuilding.shown &&
-      state.mode === 'town' &&
-      state.openTownHall
-    )
-      void townBuildings.open()
-  }
   const townBuildings = createTownBuildingMenu({
     body,
     getState: () => state,

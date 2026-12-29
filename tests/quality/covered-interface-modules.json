@@ -60,6 +60,7 @@
   "generated/web/mobile-scene-layout.mjs",
   "generated/web/mobile-scene-renderer.mjs",
   "generated/web/mobile-sheet.mjs",
+  "generated/web/mobile-screen-presentations.mjs",
   "generated/web/mobile-shell-mount.mjs",
   "generated/web/mobile-state-update.mjs",
   "generated/web/mobile-viewport-conditions.mjs",

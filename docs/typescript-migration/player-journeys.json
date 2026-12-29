@@ -481,6 +481,7 @@
         "web/mobile-artwork.mjs",
         "web/mobile-navigation.mjs",
         "web/mobile-recruitment.mjs",
+        "web/mobile-screen-presentations.mjs",
         "web/mobile-shell-mount.mjs",
         "web/mobile-state-update.mjs",
         "web/screen-orders.mjs",
