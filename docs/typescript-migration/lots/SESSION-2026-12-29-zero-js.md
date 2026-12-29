@@ -324,3 +324,25 @@ Les références de style et la parité d’exécution restent bloquantes.
 Le premier module Node a une [CI verte sur `bfb4780`](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/52441748145).
 L’extraction des places et durées à `776383e` passe aussi les 103 tests et
 les trois seuils Node à 100 % en local.
+
+### Réconciliation de couverture du lot A
+
+Le [précontrôle de `59b001ab`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52443235066)
+passe les suites et la comparaison ciblée. La réconciliation refuse
+l’ancien chemin `web/mobile.mjs`, le chemin direct du serveur de prévisualisation
+et l’invocation CLI du lanceur de parcours. Le seuil reste à 100 %.
+Le même module mobile est suivi à son chemin émis. Un témoin vérifie chaque
+branche d’outillage. Les 26 tests ciblés passent et le serveur et le lanceur
+atteignent 100 % aux quatre mesures. Les 1 036 tests Node de `59b001ab`
+comptent 994 réussites et 42 sauts hérités. Les sorties du jeu et les
+preuves natives restent celles du paquet `962fee77`. Repousser le lot en
+précontrôle et attendre son succès avant `qualify/`.
+
+Les [trois](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52443279595)
+[vagues](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52443554961)
+[Flash](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52443817739)
+ont livré les 20 réponses demandées en effort `none`. Les artefacts sont
+authentifiés et conservés dans `/private/tmp/goonk-261229-deepseek-flash-pilot`.
+Deux passes laissent un candidat sans écart d’AST, de types ou de style
+au premier filtrage. Vérifier leurs tests et ESLint avant admission,
+puis améliorer la demande et le choix des fichiers du second essai.

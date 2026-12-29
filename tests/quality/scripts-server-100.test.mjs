@@ -38,7 +38,12 @@ function usesFakeDataFile(target) {
   const isLegacyData =
     target.includes('vcmi/data-ok.txt') || target.includes('vcmi/legacy.txt')
 
-  return isLegacyData || target.endsWith('/generated/web/preview-module.mjs')
+  const generated = target.endsWith('/generated/web/preview-module.mjs')
+  const direct = target.endsWith('/web/direct-preview.mjs')
+
+  const previewModule = generated || direct
+
+  return isLegacyData || previewModule
 }
 
 async function mountPreviewServer(config) {
@@ -130,6 +135,25 @@ afterEach(() => {
   }
 })
 
+function expectPreviewModules(call) {
+  expect(call('/web/mobile.mjs', { method: 'HEAD' }).statusCode).toBe(200)
+  expect(call('/web/preview-module.mjs', { method: 'HEAD' })).toMatchObject({
+    statusCode: 200,
+    headers: {
+      'Content-Length': 10,
+      'Content-Type': 'text/javascript',
+    },
+  })
+  expect(call('/web/direct-preview.mjs', { method: 'HEAD' })).toMatchObject({
+    statusCode: 200,
+    headers: {
+      'Content-Length': 10,
+      'Content-Type': 'text/javascript',
+    },
+  })
+  expect(call('/web/missing-module.mjs').statusCode).toBe(404)
+}
+
 it('covers preview server engine hashing, manifests, static routes, ranges, and error codes', async () => {
   const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
   const engineDir = makeTempDir('goonk-srv-engine-')
@@ -196,15 +220,7 @@ it('covers preview server engine hashing, manifests, static routes, ranges, and 
   expect(call('/vcmiclient.bin').headers['Content-Type']).toBe(
     'application/octet-stream',
   )
-  expect(call('/web/mobile.mjs', { method: 'HEAD' }).statusCode).toBe(200)
-  expect(call('/web/preview-module.mjs', { method: 'HEAD' })).toMatchObject({
-    statusCode: 200,
-    headers: {
-      'Content-Length': 10,
-      'Content-Type': 'text/javascript',
-    },
-  })
-  expect(call('/web/missing-module.mjs').statusCode).toBe(404)
+  expectPreviewModules(call)
   expect(call('/coi-serviceworker.js', { method: 'HEAD' }).statusCode).toBe(200)
   expect(call('/test-data/legacy.txt').statusCode).toBe(200)
   expect(

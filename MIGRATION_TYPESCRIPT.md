@@ -123,9 +123,10 @@ L’entrée mobile est maintenant en TypeScript strict et la compilation génèr
 le module à la même URL. Sur `085e08ca`, 297 tests mobiles passent avec
 100 % aux quatre mesures pour le montage émis. Le témoin source127 et les 23
 cas natifs de bannières passent, y compris le chargement d’une sauvegarde
-937 avec le moteur actuel qui écrit en version 964. Les témoins ont été rejoués sur le paquet émis final `962fee77`. Lancer
-le précontrôle puis la qualification du commit liant les preuves et les
-40 sorties. Le site sert toujours `08b83da7`.
+937 avec le moteur actuel qui écrit en version 964. Les témoins ont été rejoués sur le paquet émis final `962fee77`. Le premier précontrôle a relevé une ancienne entrée de couverture et deux
+branches de l’outillage sans témoin. Après correction, 26 tests ciblés
+passent et les deux modules d’outillage atteignent 100 % aux quatre mesures.
+Reprendre le précontrôle et la qualification sur le commit corrigé. Le site sert toujours `08b83da7`.
 
 ## Conversion des 35 fichiers restants de P04, P05 et P07
 

@@ -69,3 +69,31 @@ test('runs the test a second time only after a browser crash', () => {
   warn.mockRestore()
   write.mockRestore()
 })
+
+test('a direct CLI launch forwards the script, arguments and exit status', async () => {
+  const script = fileURLToPath(
+    new URL(
+      '../../work/browser-tests/retry-browser-crash.mjs',
+      import.meta.url,
+    ),
+  )
+  const savedArguments = process.argv
+  const savedExitCode = process.exitCode
+  const spawnSync = vi.fn(() => ({ status: 7 }))
+
+  vi.doMock('node:child_process', () => ({ spawnSync }))
+  vi.resetModules()
+  process.argv = [process.execPath, script, 'test.mjs', '--flag']
+
+  try {
+    await import('../../work/browser-tests/retry-browser-crash.mjs')
+
+    expect(spawnSync.mock.calls[0][1]).toEqual(['test.mjs', '--flag'])
+    expect(process.exitCode).toBe(7)
+  } finally {
+    process.argv = savedArguments
+    process.exitCode = savedExitCode
+    vi.doUnmock('node:child_process')
+    vi.resetModules()
+  }
+})
