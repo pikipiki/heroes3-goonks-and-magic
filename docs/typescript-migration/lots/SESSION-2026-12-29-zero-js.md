@@ -2098,3 +2098,11 @@ La passe mécanique des 11 prototypes JavaScript actifs passe de
 actuelles. Les premiers blocages restants sont les valeurs
 optionnelles, les lectures JSON et un fichier d’inventaire au-delà
 de la taille maximale. Les 93 ports validés restent inchangés.
+
+Le [précontrôle public](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52628160459)
+du lot de 93 ports a détecté un type Vitest inféré avec un chemin
+absolu local dans la fixture de la matrice. La fixture utilise
+désormais le type exporté par Vitest. Le préparateur refuse les
+annotations inférées avec un chemin local. Le strict et les 14
+cas ciblés passent. Rejouer le précontrôle sur le correctif avant
+la qualification et la publication.

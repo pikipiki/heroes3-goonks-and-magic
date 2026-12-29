@@ -1,5 +1,7 @@
 import typescript from 'typescript'
 
+import { portableTypeDiagnostic } from './type-diagnostic-paths.mts'
+
 import type { Node, SourceFile, Type, TypeChecker } from 'typescript'
 
 const UNSAFE_TYPE = /\b(?:any|as)\b|!/u
@@ -19,9 +21,10 @@ function portableType(
     context,
     typescript.TypeFormatFlags.NoTruncation,
   )
-  const valid = rendered.length > 0 && !UNSAFE_TYPE.test(rendered)
+  const isSafe = rendered.length > 0 && !UNSAFE_TYPE.test(rendered)
+  const isPortable = portableTypeDiagnostic(rendered) === rendered
 
-  return valid ? rendered : undefined
+  return isSafe && isPortable ? rendered : undefined
 }
 
 function styleAnnotation(

@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import typescript from 'typescript'
 
 import { inferBrowserPageParameters } from './infer-mechanical-playwright-page.mts'
+import { portableTypeDiagnostic } from './type-diagnostic-paths.mts'
 
 import type {
   CodeFixAction,
@@ -88,7 +89,9 @@ function localChanges(
 
   const erasable = target.textChanges.every(({ span, newText }) => {
     const text = newText.trim()
-    const isAnnotation = text.startsWith(':') && !UNSAFE_TYPE.test(text)
+    const isPortable = portableTypeDiagnostic(text) === text
+    const safeType = !UNSAFE_TYPE.test(text) && isPortable
+    const isAnnotation = text.startsWith(':') && safeType
     const isParenthesis = text === '(' || text === ')'
     const validAddition = isAnnotation || isParenthesis
 

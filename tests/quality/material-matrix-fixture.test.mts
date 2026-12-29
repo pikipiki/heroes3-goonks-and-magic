@@ -4,6 +4,8 @@ import {
   loadMatrixFixture,
 } from '../../work/browser-tests/material-audit.mjs'
 
+import type { Mock } from 'vitest'
+
 const fixtureUrl = 'http://fixture.example.test/matrix'
 const navigationOptions = { waitUntil: 'domcontentloaded' }
 
@@ -14,19 +16,11 @@ const contextLost: () => Error = () =>
 
 function fixturePage(): {
   page: {
-    goto: import('/private/tmp/goonk-261229-tools-tests/tests/quality/node_modules/vitest/dist/index').Mock<
-      import('/private/tmp/goonk-261229-tools-tests/tests/quality/node_modules/vitest/dist/chunks/config.d.QBNYCgFU').v
-    >
-    locator: import('/private/tmp/goonk-261229-tools-tests/tests/quality/node_modules/vitest/dist/index').Mock<
-      import('/private/tmp/goonk-261229-tools-tests/tests/quality/node_modules/vitest/dist/chunks/config.d.QBNYCgFU').v
-    >
-    evaluate: import('/private/tmp/goonk-261229-tools-tests/tests/quality/node_modules/vitest/dist/index').Mock<
-      import('/private/tmp/goonk-261229-tools-tests/tests/quality/node_modules/vitest/dist/chunks/config.d.QBNYCgFU').v
-    >
+    goto: Mock
+    locator: Mock
+    evaluate: Mock
   }
-  waitFor: import('/private/tmp/goonk-261229-tools-tests/tests/quality/node_modules/vitest/dist/index').Mock<
-    import('/private/tmp/goonk-261229-tools-tests/tests/quality/node_modules/vitest/dist/chunks/config.d.QBNYCgFU').v
-  >
+  waitFor: Mock
 } {
   const waitFor = vi.fn().mockResolvedValue(undefined)
 
