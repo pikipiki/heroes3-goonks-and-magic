@@ -437,6 +437,13 @@ lisait directement `web/coi-serviceworker.js`. La suite utilise désormais
 le bundle TypeScript et son injection de manifeste. Les assertions de
 notification et de navigation restent identiques.
 
+Le lot B a passé la [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52461818432)
+sur `f6759f8e`. Le commit de publication rattache à Pages la couverture
+vérifiée des 1115 modules de ce même arbre applicatif. Pages et Safari
+restent à confirmer après publication.
+
+P04 est terminée sur `64b93edd`. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52455741985) et [Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52458915804) sont verts sur ce SHA. Le lot B publie ensuite le worker seul. Les trois ponts natifs restent suivis dans le lot C de P07.
+
 ### Préparation vérifiée des ponts natifs P07
 
 Le lot C, sur `migration/zero-js-native-261229`, suit le worker `67ec16f9`.
@@ -479,3 +486,8 @@ La préparation des ponts natifs reprend le candidat worker `f6759f8`.
 La compilation et les preuves natives précédentes restent attachées aux
 mêmes sources, sorties et archive Emscripten. La qualification du lot C
 suivra la publication vérifiée du worker.
+
+La préparation finale du lot C intègre `538d11f3`, publication séparée
+du worker sur `main`. L’archive Emscripten et les preuves natives restent
+identiques au candidat déjà vérifié sur Mac. Le contrôle final de Pages
+et Safari pour le lot B doit précéder la qualification du lot C.

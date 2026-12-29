@@ -775,10 +775,10 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
 | P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | G0 à G5 validées sur `aabf4236`. À maintenir |
 | P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01, G0 à G5 validées | Terminée, en ligne |
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | Porte unique vers le moteur en ligne. Schémas Zod ajoutés écran par écran |
-| P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | Viewport et déploiement des troupes typés. Reste le port complet de `web/mobile.mjs`, différé après trois blocages. |
+| P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | Terminée sur `64b93edd`. Pages et Safari ont vérifié le montage mobile TypeScript. |
 | P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | Bibliothèque et adaptateurs en TypeScript. `src/ui` supprimé. Pages et Safari ont validé le lot. |
 | P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | Terminé. La référence compte zéro écriture applicative de HTML en texte. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) et [Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) valident `a24e59a99`. |
-| P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | Chargeur et catalogue de démarrage publiés et vérifiés. Worker Pages maintenu par le projet et trois ponts Emscripten à migrer. Rapprocher l’inventaire du stockage, des workers et du multijoueur. |
+| P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | Chargeur et catalogue de démarrage vérifiés. Worker TypeScript qualifié et Pages en cours. Trois ponts Emscripten compilés et vérifiés localement. Les deux publications et leurs essais Safari restent à confirmer. |
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | Commencée : 17 modules dans `src/scripts` |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | À faire |
 | B00 à B06 | Caractériser puis refactorer le backend Node en DDD et le typer | G0 à G5 avant refactoring | B00 qualifié sur la base indiquée. B01 à B06 à faire après validation des portes |
@@ -847,7 +847,19 @@ lisait directement `web/coi-serviceworker.js`. La suite utilise désormais
 le bundle TypeScript et son injection de manifeste. Les assertions de
 notification et de navigation restent identiques.
 
+Le lot B a passé la [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52461818432)
+sur `f6759f8e`. Le commit de publication rattache à Pages la couverture
+vérifiée des 1115 modules de ce même arbre applicatif. Pages et Safari
+restent à confirmer après publication.
+
+P04 est terminée sur `64b93edd`. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52455741985) et [Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52458915804) sont verts sur ce SHA. Le lot B publie ensuite le worker seul. Les trois ponts natifs restent suivis dans le lot C de P07.
+
 La préparation des ponts natifs reprend le candidat worker `f6759f8`.
 La compilation et les preuves natives précédentes restent attachées aux
 mêmes sources, sorties et archive Emscripten. La qualification du lot C
 suivra la publication vérifiée du worker.
+
+La préparation finale du lot C intègre `538d11f3`, publication séparée
+du worker sur `main`. L’archive Emscripten et les preuves natives restent
+identiques au candidat déjà vérifié sur Mac. Le contrôle final de Pages
+et Safari pour le lot B doit précéder la qualification du lot C.
