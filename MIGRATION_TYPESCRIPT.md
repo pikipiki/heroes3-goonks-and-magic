@@ -117,13 +117,16 @@ sur la révision, en `.mts` sur la branche actuelle. Le port
 32 cas, dont ceux de l’observateur et des preuves G2. Le rejeu groupé
 P08 vérifie six empreintes et 26 cas pour ce port.
 La branche de préparation réunit ces ports et la troisième vague
-sur `1bc698cf1`. Elle compte 97 ports et 1039 fichiers JavaScript
-actifs. Après retrait des deux fichiers JavaScript, les trois cas
-Henchmen et améliorations de rang huit passent avec le même AST et
-les mêmes noms. Les douze cas avec l’inventaire ERA passent sans saut.
+sur `a31c8a131`. Elle compte 98 ports et 1038 fichiers JavaScript
+actifs. Les trois derniers témoins passent leurs cinq cas après
+retrait du JavaScript, avec le même AST et les mêmes noms. Les douze
+cas du rejeu avec l’inventaire ERA passent sans saut sur `1bc698cf1`.
 Le correctif partagé conserve la vérification des empreintes et est
 aussi poussé sur `1aded72d9`. Le lot reste à compléter et à qualifier
 avant publication.
+Une cinquième vague P09 est préparée avec 50 sources publiques
+distinctes et 292 cas de référence. Elle attend la réconciliation
+du lot P08 avant tout envoi.
 Les commits `a1ce89cf4` et `adc0424ec` appliquent aux offres Node
 le contrôle des types non sûrs déjà utilisé ailleurs. Les onze cas
 du harnais passent. Le témoin de la Pierre de savoir a rejoué ses

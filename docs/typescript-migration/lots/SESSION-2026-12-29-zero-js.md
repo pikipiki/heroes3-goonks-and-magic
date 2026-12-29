@@ -1679,3 +1679,24 @@ du départ et de l’arrivée. Les empreintes inconnues sont rejetées.
 Le correctif partagé est poussé sur `1aded72d9` pour la consolidation
 P09. Dédupliquer les deux ports lors de la réunion des branches.
 Le premier groupe de corrections DeepSeek est lancé sous `52601172397`.
+
+
+La préparation `a31c8a131` ajoute le témoin binaire des calculs
+Henchmen et compte 98 ports pour 1038 fichiers JavaScript actifs.
+Le lint indexé, le format et TypeScript qualité passent. Les trois
+derniers témoins ont été rejoués sur la révision combinée, après
+retrait des trois fichiers JavaScript. Les cinq cas gardent leurs
+noms, résultats et AST exécutable. Le rapport local
+`vague50-lot-quatrieme/rejeu-apres-retrait-3-ports.json` porte le
+SHA-256 `b170fa9cb42ecca05487d4a14e404d9594899b6e6d3b736d36b82c5ace2503cb`.
+
+
+La cinquième vague P09 est prête dans `vague50-lot-cinquieme`. Elle
+compte 50 sources distinctes et 292 cas de référence. Les sources
+envoyées correspondent exactement à `de105178` sur la branche publique.
+La passe mécanique ne donne aucun port supplémentaire dans cette
+sélection. Le lanceur `run-cinquieme-vague-apres-p08.sh` attend le
+reçu réconcilié du lot P08 et revérifie les sources avant d’envoyer
+les candidats. Le SHA-256 de `candidats.json` est
+`e662c8d63d3399b0d0e31776847e0dff992eb42c7756f2197d1f507f0760dfda`.
+Les portes de rejeu et de qualification restent requises.
