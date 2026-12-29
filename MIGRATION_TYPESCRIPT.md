@@ -4,6 +4,14 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## Contrats des fixtures P09
+
+Le préparateur joint à l’offre la déclaration `.d.mts` existante
+du module ciblé lorsqu’elle est versionnée sur le checkout exact.
+Les contrôles TypeScript, de lint, d’AST et de nombre de tests des
+ports restent obligatoires. Le test existant vérifie aussi la
+déclaration associée à la fixture réseau.
+
 ## Priorité du 29 décembre pour la suite P08 à P10
 
 La préparation auditée compte 90 ports et 1046 fichiers JavaScript

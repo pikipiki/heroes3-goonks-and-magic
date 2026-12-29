@@ -2154,3 +2154,11 @@ Deux expressions du préparateur sont clarifiées pour satisfaire
 le contrôle de lisibilité. Le projet qualité, la référence des
 commentaires et la vérification des signaux du navigateur passent
 localement.
+
+La passe mécanique de 27 fixtures actives hors vagues et archives
+n’a pas trouvé de port validé. Pour les fixtures avec une déclaration
+associée, le préparateur transmet désormais la déclaration versionnée
+du module ciblé dans ses références. Le témoin existant vérifie la
+déclaration de la fixture réseau et conserve les assertions sur les
+imports. Rejouer la préparation de fixtures sur ce commit avant
+d’adopter le changement dans une nouvelle vague.
