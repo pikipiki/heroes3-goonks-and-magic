@@ -765,7 +765,7 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
 | P01 | Installer le socle qualité, atteindre 100 % et établir les baselines visuelles G0 à G5 | P00 | G0 à G5 validées sur `aabf4236`. À maintenir |
 | P02 | Ajouter la chaîne TypeScript et un pilote sans changer les URL publiques | P01, G0 à G5 validées | Terminée, en ligne |
 | P03 | Typer les contrats moteur, événements, identifiants et données externes | P02 | Porte unique vers le moteur en ligne. Schémas Zod ajoutés écran par écran |
-| P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | Montage mobile TypeScript publié sur `64b93ed`. Safari en cours sur le SHA publié. |
+| P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | Terminée sur `64b93ed`. Pages et Safari ont validé le montage mobile TypeScript. |
 | P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | Bibliothèque et adaptateurs en TypeScript. `src/ui` supprimé. Pages et Safari ont validé le lot. |
 | P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | Terminé. La référence compte zéro écriture applicative de HTML en texte. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) et [Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) valident `a24e59a99`. |
 | P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | Chargeur et catalogue de démarrage publiés et vérifiés. Worker Pages maintenu par le projet et trois ponts Emscripten à migrer. Rapprocher l’inventaire du stockage, des workers et du multijoueur. |
@@ -868,3 +868,16 @@ Pages `08b83da7` donne cinq empreintes publiques et 100 secondes pour
 l’étape combinant tests et construction du jeu, contre 76 secondes pour
 le lot A. Les deux mesures incluent les tests et dépendent du runner.
 La reconstruction locale du paquet de référence continue.
+
+P04 est terminée sur `64b93ed`. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52455741985)
+et le [parcours Safari exécuté](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52458915804)
+passent sur ce même SHA. Les PR #221 et #225 ont été fermées avec le
+port publié comme remplacement. Le lot B du worker seul `f6759f8`
+a commencé sa [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52461818432).
+Après publication B et Safari, qualifier les trois ponts natifs P07.
+
+Les paquets locaux de référence `08b83da7` et du lot A `64b93ed`
+vérifient chacun les cinq empreintes publiques attestées par Pages
+et leur catalogue de 11339 fichiers natifs. Le JavaScript servi
+passe de 496 fichiers et 4 369 022 octets à 532 fichiers et
+4 431 384 octets. La comparaison de démarrage locale est en cours.

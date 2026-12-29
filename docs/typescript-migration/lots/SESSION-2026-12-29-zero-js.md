@@ -446,3 +446,16 @@ Pages `08b83da7` donne cinq empreintes publiques et 100 secondes pour
 l’étape combinant tests et construction du jeu, contre 76 secondes pour
 le lot A. Les deux mesures incluent les tests et dépendent du runner.
 La reconstruction locale du paquet de référence continue.
+
+P04 est terminée sur `64b93ed`. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52455741985)
+et le [parcours Safari exécuté](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52458915804)
+passent sur ce même SHA. Les PR #221 et #225 ont été fermées avec le
+port publié comme remplacement. Le lot B du worker seul `f6759f8`
+a commencé sa [qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52461818432).
+Après publication B et Safari, qualifier les trois ponts natifs P07.
+
+Les paquets locaux de référence `08b83da7` et du lot A `64b93ed`
+vérifient chacun les cinq empreintes publiques attestées par Pages
+et leur catalogue de 11339 fichiers natifs. Le JavaScript servi
+passe de 496 fichiers et 4 369 022 octets à 532 fichiers et
+4 431 384 octets. La comparaison de démarrage locale est en cours.
