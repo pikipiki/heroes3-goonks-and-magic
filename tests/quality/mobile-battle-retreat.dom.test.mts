@@ -7,7 +7,7 @@ import { openBattleSurface } from './mobile-battle-surface-fixtures.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
 
-let environment
+let environment: ReturnType<typeof installMobileEnv>
 
 afterEach(() => {
   vi.clearAllTimers()
@@ -37,10 +37,12 @@ it('waits for spell cancellation and permission before retreating', async () => 
     screen.getByRole('group', { name: 'Commandes de l’équipe' }),
   )
 
-  const retreat = async () => {
+  const retreat: () => Promise<HTMLButtonElement> = async () => {
     await player.press('More actions')
 
-    return screen.getByRole('menuitem', { name: /^(?:Retreat|Retraite)$/u })
+    return screen.getByRole<HTMLButtonElement>('menuitem', {
+      name: /^(?:Retreat|Retraite)$/u,
+    })
   }
 
   const available = await retreat()

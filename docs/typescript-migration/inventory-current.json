@@ -13259,11 +13259,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-battle-retreat.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/mobile-battle-row-confirmation.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -19729,5 +19724,11 @@
     "owner": "quality",
     "role": "active_test",
     "javascriptPredecessor": "tests/quality/mobile-autosave-delete-success.dom.test.mjs"
+  },
+  "tests/quality/mobile-battle-retreat.dom.test.mts": {
+    "evidence": "Contrats du montage et du bouton de retraite. AST identique et même cas Vitest DOM rejoué.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-battle-retreat.dom.test.mjs"
   }
 }

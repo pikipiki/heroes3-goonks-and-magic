@@ -1359,3 +1359,6 @@ mobile existant. Les tests de titre de scénario, de rotation du combat
 et de suppression de la sauvegarde automatique gardent le même AST et
 leurs trois réussites. Il reste 1118 fichiers actifs en JavaScript sur
 cette branche.
+
+Le test de retraite mobile rejoint le deuxième lot après vérification
+du même scénario Vitest et du même AST. Il reste 1117 fichiers actifs.

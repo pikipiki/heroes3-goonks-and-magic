@@ -1022,3 +1022,9 @@ candidats passent le type strict et le lint. Les trois AST restent
 identiques et les mêmes trois cas réussissent avant et après le port.
 Le deuxième lot atteint 18 conversions et 1118 fichiers actifs
 restants. Les autres candidats de cette passe restent à traiter.
+
+Le port du test de retraite mobile garde l’annulation du sort,
+l’indisponibilité du bouton et la commande de retraite. Le même cas
+Vitest passe dans les deux versions, et le type strict, le lint et
+l’effacement AST passent. Le deuxième lot atteint 19 conversions et
+1117 fichiers actifs restants.
