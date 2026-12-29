@@ -1,0 +1,67 @@
+{
+  "testedRevision": "02dc4970986d224d63642b3cd5e5bfded679729d",
+  "mobileProofSha256": "c1c83653f502f9df82e68743e8257f45078c515be72f9ec9eb01f7d1c34323d9",
+  "engineSha256": "904f99baf5b1250b77b38be24558d63baaf21a61342a9325313fe5d9c54860f1",
+  "browserOutputs": {
+    "generated/web/mobile-mount-parts.mjs": "33b24ac29b884814d942bb1887d1f67be8c5554e2ed73cdfb8febfd2210904a3"
+  },
+  "townBanners": {
+    "banned": "0e4c00a13f17ff424e046e26496e041af04e10bd1f2a5db7ae01a807e4b2f423",
+    "blocked1": "a55aad933eda0b90e04a1403a59373f772881625a2953858fe66796d29d58133",
+    "blocked2": "7c62f8296114f5e8b95ce9dca017ccbdbc649a0415c816f0333f13195cbca22c",
+    "blocked3": "9fa7c3f8fdc2f58a63aede216c9aa532fc0ecd651def09d11b46f138f0385bbd",
+    "catalog0": "c3e431727f07f67d4bc984194ee8f3f9b63a936bface60b8f39ab4989b1f6798",
+    "catalog1": "94c19bb8df5035f426862ac51d157c1c94fef5e7c2899819a19b566ba03d0006",
+    "catalog2": "2425e727e773539ea87bc26f8728f844e39004f585887b85cf6841c27d6a3dce",
+    "catalog3": "43913725d422406f26933f015d16ea7dae37a0037381aa4ce7cf590c311e1e9d",
+    "catalog4": "a56601e08626515a49d7745452f46c1112eee48f4e7fd303b63d8f8711a94f29",
+    "fightDesktop": "8e8e53532b7f0e3bae0e2aa481622d251378e8eeee98923281d45a4c4783386c",
+    "fightTouch": "8cc0905ad0b239f26d1143ed2a009d73ac7b548ddb198260cae33169ef1e79e5",
+    "growth0": "2cc0715edcd9636229978286e54121a070a2dd5be4912a257a2fac07db8b0738",
+    "growth1": "b9370cf01fda39ede44198e21862401afa3e9740b398ec0d546d509a740191b1",
+    "growth2": "15f89b806d8777bac22b3e53d679e3f1d169c81e0a8c5f750d3284dd439be44f",
+    "growth3": "8b10984c73e860fe1a536a29ccc6cd57a63b0346b139b8eddc5f4602efaca7ea",
+    "growth4": "f0b829d1cbccdca03df34d6a427eb3c57f3e67623c96e5a165411ed71ce91a8b",
+    "inheritOff": "643b01b03e0df495034a55ba7ac2b989cb59318a471b279326fd980d44ced3ad",
+    "inheritOn": "448719c9f03358094020e45ae999ffefc17243b5ba29dfc8766ec7a71b2c1a90",
+    "off": "c9dce8ab654686603d39845572e03ae42019b19efda5dfd4dee6199a93a0bb53",
+    "pickup": "3cb5540d2aad0475ad21248d26c09e31ea605c96b6b332f2ae84f24a6a6a9dcc",
+    "sourceBan": "c376ae84dcd90ac339a0d08a1ead42dd9342da4d382a4b40e263dfca95f72a9b",
+    "sourceOptions": "2ded02f1df5b2e0c9c5c284605b737938c533c770483a50273fef9bb4f85107b",
+    "legacy": "d17c46416b68356a332d96203835de0bdedbc335a662967289acf75d23067c2c"
+  },
+  "historicalBannersControl": "8171d49316523fddbd9e09067f45c1acb0be75455fb0781f8726db30fe0bfcca",
+  "rogueAmbush": "7f2da6f3055c3ecda9d78d69e79bd8454b8b0653526fdcfee8170eb84cef2745",
+  "visualComparisons": [
+    {
+      "name": "matrix-after-chromium-progression-banners-fr-320.png",
+      "changedPixels": 0,
+      "toleratedPixels": 0
+    },
+    {
+      "name": "matrix-after-chromium-progression-family-fr-320.png",
+      "changedPixels": 0,
+      "toleratedPixels": 0
+    },
+    {
+      "name": "matrix-after-chromium-progression-tower-fr-320.png",
+      "changedPixels": 0,
+      "toleratedPixels": 0
+    },
+    {
+      "name": "matrix-after-webkit-progression-banners-fr-320.png",
+      "changedPixels": 0,
+      "toleratedPixels": 0
+    },
+    {
+      "name": "matrix-after-webkit-progression-family-fr-320.png",
+      "changedPixels": 0,
+      "toleratedPixels": 0
+    },
+    {
+      "name": "matrix-after-webkit-progression-tower-fr-320.png",
+      "changedPixels": 0,
+      "toleratedPixels": 0
+    }
+  ]
+}
