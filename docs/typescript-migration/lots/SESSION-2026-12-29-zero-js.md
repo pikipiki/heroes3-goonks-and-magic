@@ -1634,3 +1634,12 @@ la stabilité au rejeu. Le consolidateur inclut le registre et
 rejoue l’inventaire ERA après une mise à jour. Le premier essai
 Chromium des machines de guerre s’est arrêté avant le menu avec
 le JavaScript d’origine. Ce port reste à vérifier et hors du lot.
+
+Le rejeu sur `127.0.0.1:19488`, l’origine déclarée par le paquet
+local, a permis de démarrer Chromium sans changer la politique
+de sécurité. Les cartes Goonks — Trésors de WoG et Dogs Of War
+passent avant et après le port. L’AST exécutable reste identique.
+Le TypeScript strict et les 15 cas du lanceur et du workflow passent.
+Le parcours TypeScript rejoint le lot, qui compte 59 ports et
+laisse 1077 fichiers JavaScript actifs. Le contrôle complet et
+la publication du lot groupé restent à déclencher.

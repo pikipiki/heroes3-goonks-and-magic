@@ -17826,8 +17826,9 @@
     "owner": "quality",
     "role": "removed"
   },
-  "work/browser-tests/war-machine-fleet-start-native-e2e.mjs": {
-    "evidence": "tests/quality/engine-journeys/services-2.txt (explicit path); classification evidence, execution proof separate",
+  "work/browser-tests/war-machine-fleet-start-native-e2e.mts": {
+    "evidence": "Deux parcours Chromium identiques avec le paquet de référence et le même code après effacement des types.",
+    "javascriptPredecessor": "work/browser-tests/war-machine-fleet-start-native-e2e.mjs",
     "owner": "quality",
     "role": "active_test"
   },

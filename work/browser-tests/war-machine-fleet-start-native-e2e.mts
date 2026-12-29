@@ -11,7 +11,7 @@ const browserName = process.env.TEST_BROWSER || 'chromium'
 const mapsWithoutVendor = ['Goonks — Trésors de WoG', 'Dogs Of War']
 const severalMachines = 'Multiple war machines'
 
-async function startWithoutVendor(name) {
+async function startWithoutVendor(name: string): Promise<void> {
   const journey = await openNativeJourney({ browserName, language: 'en' })
   try {
     const { selectedMap } = await openLobby(journey)
