@@ -119,8 +119,8 @@ sur la révision, en `.mts` sur la branche actuelle. Le port
 32 cas, dont ceux de l’observateur et des preuves G2. Le rejeu groupé
 P08 vérifie six empreintes et 26 cas pour ce port.
 La branche de préparation réunit ces ports et la troisième vague
-sur `16076b5d3`. Elle compte 90 ports et 1046 fichiers JavaScript
-actifs après audit cumulé de 292 fichiers TypeScript. Deux outils P08 et
+sur `570c8b38a`. Elle compte 93 ports et 1043 fichiers JavaScript
+actifs après audit cumulé de 295 fichiers TypeScript. Deux outils P08 et
 neuf suites P09 sont différés pour des valeurs non sûres. Les
 quatre derniers témoins P09 passent leurs sept cas après
 retrait du JavaScript, avec le même AST et les mêmes noms. Les douze
@@ -139,7 +139,7 @@ rejeu P08. Le contrôle GitHub est en file au seuil de 150 ports.
 Le groupe P08 `52611434506` a donné deux offres écartées lors du
 contrôle des valeurs non sûres. La révision de référence est
 `16076b5d3`. Les signalements du premier lot déjà publié ont été
-traités dans la préparation auditée. Le contrôle cumulé des 292
+traités dans la préparation auditée. Le contrôle cumulé des 295
 fichiers TypeScript ne signale plus d’usage non sûr. Les 31 cas des
 suites corrigées gardent leurs noms et résultats.
 Le harnais Playwright sur `e16280a6f` réduit de 710 le nombre net

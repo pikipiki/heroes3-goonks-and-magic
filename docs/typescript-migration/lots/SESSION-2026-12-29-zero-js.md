@@ -1837,3 +1837,15 @@ base auditée. La copie de travail P09 attend les reçus de la vague
 P08 en cours avant de s’y rattacher. La qualification suivante
 exige un descendant de cette base. Le jeu reste publié sur
 `de105178` en attendant la qualification du lot complet.
+
+
+Trois suites P09 écartées ont été récupérées avec des contrats
+de types fidèles. Les profils Archer, la fermeture des dépendances
+et le golem de mithril conservent leurs dix cas et leur AST
+exécutable. Les trois modules JavaScript gelés restent identiques.
+La préparation `570c8b38a` est poussée avec 93 ports et 1043
+fichiers JavaScript actifs. L’audit cumulé inspecte 295 fichiers
+TypeScript sans signalement. Son rapport
+`revue-types-non-surs-preparation-93.json` porte le SHA-256
+`a8e09049a214e9a43816435deebe62c7ea23fac3c92800b9effd0ce382fae8c1`. Réunir ces ports avec les prochaines vagues en
+conservant la base auditée et les mêmes contrôles.
