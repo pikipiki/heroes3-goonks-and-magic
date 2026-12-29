@@ -1417,3 +1417,10 @@ entre le déplacement des tests et leur indexation. Après indexation,
 la reprise du reçu existant a validé le cas unique de l’appui long
 sans nouvel envoi. Le septième groupe `52584323356` est lancé.
 L’appui long attend la consolidation de la troisième vague.
+
+Sur `eaf6bd2c4`, deux suites de politique d’interaction ESLint sont
+migrées. Elles conservent 19 cas et le même AST exécutable. Les
+154 cas complémentaires, TypeScript strict et le lint passent.
+Le lot compte 87 ports et laisse 1049 fichiers JavaScript actifs.
+Poursuivre la réconciliation du septième groupe de la troisième
+vague puis ses corrections, avec les mêmes portes de validation.
