@@ -1262,3 +1262,19 @@ La branche compte 71 ports et 1065 fichiers actifs. Les 1063 fichiers
 gelés restent intacts. Le premier groupe de corrections de la deuxième
 vague confirme aussi les deux cas du Dragonling féerique avec le
 témoin TUM vérifié. Ce port attend la consolidation de la vague.
+
+La revue statique des 137 suites qualité restantes de la réserve
+retient trois suites d’échanges de héros. Leurs 35 cas Vitest passent.
+La prochaine sélection dispose ainsi de douze suites et 88 cas verts
+sans saut. Les écarts de syntaxe et de lint des autres suites sont
+conservés pour le tri après les vagues déjà scellées.
+
+Le rejeu P08 à `667bd1014` confirme les dix cas de `screen-capture-process`
+après déplacement du module, de ses imports et de sa référence de
+couverture. La copie de contrôle est revenue propre. Ce candidat gratuit
+sort de l’envoi DeepSeek et sera rejoué après la troisième vague, qui
+référence encore son témoin. Le contrôle réactif du masquage prend sa place
+dans la sélection, avec deux suites et 55 cas rejoués à l’identique. P08
+compte 50 offres payées prévues, un port mécanique et 55 suites distinctes.
+Le nouveau contrat `readdirSync` est fourni à 34 outils et retire six
+diagnostics à `build-site`.

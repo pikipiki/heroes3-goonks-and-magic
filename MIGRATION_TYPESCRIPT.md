@@ -37,11 +37,11 @@ les autres portes contrôler les textes des témoins.
 Le [premier groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52569526919)
 a rejoué les deux cas du Dragonling féerique. Le premier passage
 avait validé deux ports sur 50.
-La prochaine sélection compte neuf suites Node avec 53 cas verts
+La prochaine sélection compte douze suites avec 88 cas verts
 sans saut. L’inventaire ERA a été reproduit octet pour octet avec
 l’archive TUM locale vérifiée. Compléter la sélection avant envoi.
-Une sélection P08 de 50 outils est prête
-avec 54 suites de référence vertes. Ses envois et relectures sont
+La sélection P08 comprend 50 offres pour DeepSeek et un port
+mécanique validé, avec 55 suites de référence vertes. Ses envois et relectures sont
 en file après les quatre vagues P09. Les scripts `build-ui` et
 `normalize-tum` attendent la migration de leur garde de lancement.
 Le pré-commit accepte les
