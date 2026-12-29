@@ -851,3 +851,27 @@ La deuxième passe mécanique P09 conserve 62 suites supplémentaires. Les
 fichiers. Le registre historique marque la sortie des chemins JavaScript
 convertis. Les références de lint et de commentaires suivent les renommages
 prouvés, avec les mêmes empreintes et des comptes constants ou réduits.
+
+P08 convertit `check-cpp-quality` en `.mts`. L’import garde la même sortie
+JavaScript générée, avec le contrat de sa source TypeScript. Le workflow,
+le test et la sélection de couverture suivent le nouveau chemin. Le port
+de `check-cpp-coverage` reste à faire. Son contrat permet au lecteur de
+recevoir un chemin absent et ne correspond pas à la signature de `readFileSync`.
+
+La passe P08 prépare aussi la génération du prototype de bibliothèque et
+le catalogue des icônes de magie. Les tests suivent les nouveaux chemins.
+Le catalogue publié conserve son format et la mention de génération existante.
+
+Deux suites supplémentaires P09 passent chacune exactement le même cas
+Vitest, dont le scénario de perte de focus corrigé par DeepSeek. Son
+signal navigateur reste compté par le même cliquet après le passage à
+TypeScript. Le pilote renforcé n’atteint pas le seuil de 15 sur 20. Les
+réponses gardées passent la vérification locale et les autres restent
+isolées. L’inférence gratuite reste active.
+
+B06 passe avec le vrai moteur Linux pour le relais `9ce5e52`. Le client
+crée une partie, connecte l’hôte, réclame le siège invité et reçoit les
+trames binaires du moteur après la connexion des deux sièges. Le
+[contrôle natif](https://github.com/pikipiki/heroes-goonk-relay/actions/runs/52457160811)
+utilise l’archive authentifiée du moteur mobile. B00 à B06 sont préparés
+sur la branche du relais. Le serveur Render reste en l’état.

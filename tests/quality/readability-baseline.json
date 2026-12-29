@@ -469,7 +469,7 @@
   "scripts/import-divine-phoenix.mjs goonk/namedConditions": 2,
   "scripts/import-ui-native-texts.mjs goonk/namedConditions": 1,
   "scripts/localize-goonk.mjs goonk/namedSteps": 1,
-  "scripts/pack-spell-icons.mjs goonk/namedSteps": 1,
+  "scripts/pack-spell-icons.mts goonk/namedSteps": 1,
   "scripts/page.mjs goonk/namedConditions": 3,
   "scripts/prepare-web.mjs goonk/namedConditions": 1,
   "scripts/script-policy.mjs goonk/namedSteps": 2,

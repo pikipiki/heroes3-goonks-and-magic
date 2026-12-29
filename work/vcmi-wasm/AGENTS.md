@@ -21,7 +21,7 @@ Après toute modification affectant le code du moteur, vérifier la compilation 
 ## Architecture et maintenabilité
 
 - Garder la logique métier (ex. `lib/era/`, `server/era/`) découplée de l’infrastructure et testable en standalone sans `StdInc.h` quand c’est possible.
-- Ne pas introduire de dépendances circulaires entre headers (`node scripts/check-cpp-quality.mjs`).
+- Ne pas introduire de dépendances circulaires entre headers (`node scripts/check-cpp-quality.mts`).
 - Limiter taille et complexité des nouvelles fonctions (cibles `.clang-tidy` : 60 lignes, 5 paramètres, imbrication 4, complexité cognitive 15).
 - Ne pas modifier le code upstream VCMI hors périmètre de la tâche ; éviter les copies inutiles et l’état global mutable.
 - Ne jamais masquer silencieusement une erreur ; tester les cas limites et chemins d’échec.
@@ -29,7 +29,7 @@ Après toute modification affectant le code du moteur, vérifier la compilation 
 ## Vérifications obligatoires
 
 Avant de conclure toute modification C++ :
-1. Exécuter `node scripts/check-cpp-quality.mjs --run-standalone` (cycles d’includes, absence de `NOLINT`, compilation `-Wall -Wextra -Wpedantic -Werror` + ASan/UBSan).
+1. Exécuter `node scripts/check-cpp-quality.mts --run-standalone` (cycles d’includes, absence de `NOLINT`, compilation `-Wall -Wextra -Wpedantic -Werror` + ASan/UBSan).
 2. Vérifier `clang-format`, `clang-tidy` (`work/vcmi-wasm/lib/era/.clang-tidy`) et `cppcheck` sur les fichiers modifiés (et via le workflow CI `.github/workflows/cpp-quality-gate.yml`).
 3. Exécuter `node scripts/check-cpp-comments.mjs check` : aucun nouveau commentaire dans le code ERA. Suivre `docs/typescript-migration/comment-policy.md` et le skill `delete-comment` pour réduire les commentaires existants, puis `shrink`.
 4. Vérifier le build WebAssembly (`bash scripts/wasm-native/build-engine.sh`) lorsque le moteur publié est touché.

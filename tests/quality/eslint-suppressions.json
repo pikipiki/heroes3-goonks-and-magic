@@ -59,7 +59,7 @@
       "count": 4
     }
   },
-  "scripts/build-design-system.mjs": {
+  "scripts/build-design-system.mts": {
     "id-length": {
       "count": 1
     }
@@ -1489,7 +1489,7 @@
       "count": 17
     }
   },
-  "scripts/pack-spell-icons.mjs": {
+  "scripts/pack-spell-icons.mts": {
     "id-length": {
       "count": 3
     }

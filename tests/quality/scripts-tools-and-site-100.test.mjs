@@ -131,7 +131,7 @@ afterEach(() => {
   vi.doUnmock('../../scripts/cpp-quality-checks.mjs')
   vi.doUnmock('../../scripts/cpp-coverage-ratchet.mjs')
   vi.doUnmock('../../scripts/build-ui.mjs')
-  vi.doUnmock('../../scripts/build-design-system.mjs')
+  vi.doUnmock('../../scripts/build-design-system.mts')
   vi.doUnmock('../../scripts/verify-asset-transports.mjs')
   vi.restoreAllMocks()
 
@@ -208,7 +208,7 @@ it('covers check-cpp-quality, check-cpp-coverage, and pack-spell-icons scripts',
   vi.doMock('../../scripts/cpp-quality-checks.mjs', () => ({
     runCppQualityGate: () => 0,
   }))
-  await import('../../scripts/check-cpp-quality.mjs')
+  await import('../../scripts/check-cpp-quality.mts')
 
   expect(process.exitCode).toBe(0)
 
@@ -232,7 +232,7 @@ it('covers check-cpp-quality, check-cpp-coverage, and pack-spell-icons scripts',
       writeFileSync: writeSpy,
     },
   }))
-  await import('../../scripts/pack-spell-icons.mjs')
+  await import('../../scripts/pack-spell-icons.mts')
 
   expect(writeSpy).toHaveBeenCalledWith(
     expect.any(URL),
@@ -270,7 +270,7 @@ it('covers build-design-system and serve-design-system HTTP routing and defaults
     vi.doMock('../../scripts/build-ui.mjs', () => ({
       buildUI: vi.fn(async () => {}),
     }))
-    await import('../../scripts/build-design-system.mjs')
+    await import('../../scripts/build-design-system.mts')
   }
 
   expect(nodeFs.existsSync(path.join(outDir, 'design-system.html'))).toBe(true)
@@ -285,7 +285,7 @@ it('covers build-design-system and serve-design-system HTTP routing and defaults
     else delete process.env.PORT
 
     vi.resetModules()
-    vi.doMock('../../scripts/build-design-system.mjs', () => ({}))
+    vi.doMock('../../scripts/build-design-system.mts', () => ({}))
     vi.doMock('node:http', () => ({
       default: {
         createServer: (handler) => {

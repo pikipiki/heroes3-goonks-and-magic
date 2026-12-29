@@ -9,7 +9,7 @@ import {
 } from './mobile-battle-surface-fixtures.mjs'
 import { installMobileEnv } from './mobile-fixtures.mjs'
 
-let environment
+let environment: ReturnType<typeof installMobileEnv> | undefined
 
 afterEach(() => {
   vi.clearAllTimers()

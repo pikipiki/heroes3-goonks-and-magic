@@ -13,7 +13,7 @@ const additional = [
 ]
 
 test('Git quality ratchet on an isolated Git repository and real ESLint diagnostics', () => {
-  fixture((root) => {
+  fixture((root: string) => {
     for (const path of [target, ...additional]) copy(root, path)
 
     symlinkSync(

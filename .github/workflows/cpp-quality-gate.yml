@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths:
       - 'work/vcmi-wasm/**'
-      - 'scripts/check-cpp-quality.mjs'
+      - 'scripts/check-cpp-quality.mts'
       - 'scripts/check-cpp-comments.mjs'
       - 'scripts/cpp-comment-ratchet.mjs'
       - 'scripts/cpp-comment-scan.mjs'
@@ -16,7 +16,7 @@ on:
   pull_request:
     paths:
       - 'work/vcmi-wasm/**'
-      - 'scripts/check-cpp-quality.mjs'
+      - 'scripts/check-cpp-quality.mts'
       - 'scripts/check-cpp-comments.mjs'
       - 'scripts/cpp-comment-ratchet.mjs'
       - 'scripts/cpp-comment-scan.mjs'
@@ -53,7 +53,7 @@ jobs:
             node scripts/check-cpp-comments.mjs check
           fi
       - name: Check include cycles, NOLINT ratchet and ASan/UBSan standalone tests
-        run: node scripts/check-cpp-quality.mjs --run-standalone
+        run: node scripts/check-cpp-quality.mts --run-standalone
       - name: Measure llvm-cov coverage on standalone ERA C++ tests
         run: |
           set -euo pipefail

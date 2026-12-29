@@ -13,6 +13,7 @@ const BASELINES = [
   'code-structure-baseline.json',
   'readability-baseline.json',
   'hard-coded-value-baseline.json',
+  'browser-signal-baseline.json',
 ]
 const HANDWRITTEN = 'tests/quality/handwritten-javascript-baseline.json'
 const INVENTORY = 'docs/typescript-migration/inventory-current.json'
@@ -76,9 +77,6 @@ function changes(
     { target: string; text: string | undefined }
   >()
   const existing = activeTests()
-  const signals = z
-    .record(z.string(), z.number())
-    .parse(readJson('tests/quality/browser-signal-baseline.json'))
   const pageScripts = z
     .record(z.string(), z.number())
     .parse(readJson('tests/quality/page-script-baseline.json'))
@@ -92,9 +90,7 @@ function changes(
     const movesOnlyExtension =
       source.endsWith('.test.mjs') &&
       target === source.replace(/\.mjs$/u, '.mts')
-    const dependsOnJavaScriptRule = Boolean(
-      signals[source] || pageScripts[source],
-    )
+    const dependsOnJavaScriptRule = Boolean(pageScripts[source])
     const safeMove = movesOnlyExtension && !dependsOnJavaScriptRule
     if (!eligible || !safeMove) {
       continue
@@ -154,11 +150,14 @@ function transferMetadata(selected: ReadonlyMap<string, string>): void {
   )
   for (const [source, target] of selected) {
     const record = inventory[source]
-    inventory[target] = record ?? {
+    const previous = z.object({ owner: z.string() }).safeParse(record)
+    const owner = previous.success ? previous.data.owner : 'quality'
+    inventory[target] = {
       role: 'active_test',
-      owner: 'quality',
+      owner,
       evidence:
         'Découverte et parité des tests exécutés dans le lot TypeScript.',
+      javascriptPredecessor: source,
     }
     if (historical.has(source)) {
       inventory[source] = {

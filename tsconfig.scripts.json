@@ -1,14 +1,24 @@
 {
   "extends": "./tsconfig.browser.json",
   "compilerOptions": {
-    "lib": ["ES2022", "DOM"],
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
     "allowImportingTsExtensions": true,
-    "typeRoots": ["./tests/quality/node_modules/@types"],
-    "types": ["node"]
+    "typeRoots": [
+      "./tests/quality/node_modules/@types"
+    ],
+    "types": [
+      "node"
+    ]
   },
   "include": [
     "src/scripts/**/*.mts",
     "scripts/browser-module-resolution.mts",
-    "scripts/register-browser-modules.mts"
+    "scripts/register-browser-modules.mts",
+    "scripts/check-cpp-quality.mts",
+    "scripts/build-design-system.mts",
+    "scripts/pack-spell-icons.mts"
   ]
 }

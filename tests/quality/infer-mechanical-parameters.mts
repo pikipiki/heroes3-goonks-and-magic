@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import typescript from 'typescript'
 
 import type {
+  CodeFixAction,
   CompilerOptions,
   FileTextChanges,
   LanguageService,
@@ -91,6 +92,35 @@ function localChanges(
   return erasable ? target.textChanges : []
 }
 
+function codeFixes(
+  service: LanguageService,
+  filename: string,
+  start: number,
+  finish: number,
+  code: number,
+): readonly CodeFixAction[] {
+  try {
+    return service.getCodeFixesAtPosition(
+      filename,
+      start,
+      finish,
+      [code],
+      {},
+      {
+        autoImportFileExcludePatterns: ['**/node_modules/**'],
+      },
+    )
+  } catch (error) {
+    const internalError =
+      error instanceof Error && error.message.startsWith('Debug Failure.')
+    if (!internalError) {
+      throw error
+    }
+
+    return []
+  }
+}
+
 function fileEdits(
   service: LanguageService,
   filename: string,
@@ -104,14 +134,7 @@ function fileEdits(
     }
 
     const finish = start + length
-    const fixes = service.getCodeFixesAtPosition(
-      filename,
-      start,
-      finish,
-      [code],
-      {},
-      {},
-    )
+    const fixes = codeFixes(service, filename, start, finish, code)
     const inference = fixes.find(({ fixName }) => fixName === 'inferFromUsage')
     if (inference) {
       const changes = localChanges(inference.changes, filename)

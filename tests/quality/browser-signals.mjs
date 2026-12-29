@@ -1,4 +1,5 @@
 import { Linter } from 'eslint'
+import typescriptParser from '@typescript-eslint/parser'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { git, repository } from './git-quality.mjs'
 import { restrictIdentifier } from './restrict-identifier.mjs'
@@ -8,8 +9,9 @@ import {
 } from './migration-renames.mts'
 
 export const signalBaseline = 'tests/quality/browser-signal-baseline.json'
+const migrationRegistry = 'docs/typescript-migration/inventory-current.json'
 const signalModule = /(?:^|\/)browser-signal-fixtures\.mjs$/u
-const lintedTest = /\.dom\.test\.mjs$/u
+const lintedTest = /\.dom\.test\.m[jt]s$/u
 const linter = new Linter()
 
 const signalCalls = {
@@ -50,7 +52,10 @@ export function countSignals(source, filePath) {
     source,
     [
       {
-        files: ['**/*.{js,mjs}'],
+        files: ['**/*.{js,mjs,mts}'],
+        languageOptions: filePath.endsWith('.mts')
+          ? { parser: typescriptParser }
+          : {},
         plugins: { signals: plugin },
         linterOptions: { noInlineConfig: true },
         rules: {
@@ -100,7 +105,42 @@ export function countedFiles(directory, count, pattern = /\.m?js$/u) {
   return Object.fromEntries(counts.filter(([, total]) => total))
 }
 
-export const currentSignals = () => countedFiles('tests/quality', countSignals)
+function typedSuites(registry) {
+  const suites = new Set()
+  for (const [file, { javascriptPredecessor }] of Object.entries(registry)) {
+    const predecessor = file.replace(/\.mts$/u, '.mjs')
+    const migrated = /^tests\/quality\/.+\.mts$/u.test(file)
+    if (migrated && javascriptPredecessor === predecessor) suites.add(file)
+  }
+  return suites
+}
+
+export function currentSignals(base) {
+  const registry = JSON.parse(
+    readFileSync(repository + migrationRegistry, 'utf8'),
+  )
+  const migrated = typedSuites(registry)
+  const counted = countedFiles('tests/quality', countSignals)
+  const previous = previousReference(migrationRegistry, base)
+  if (previous) {
+    const registeredBefore = typedSuites(previous)
+    const tracked = new Set(
+      git(['ls-files', '-z', '--', 'tests/quality']).split('\0'),
+    )
+    for (const file of registeredBefore) {
+      if (tracked.has(file) && !migrated.has(file)) {
+        throw new Error(
+          'Missing browser signal coverage of migrated test ' + file,
+        )
+      }
+    }
+  }
+  for (const file of migrated) {
+    const total = countSignals(readFileSync(repository + file, 'utf8'), file)
+    if (total) counted[file] = total
+  }
+  return counted
+}
 
 const readReference = (baseline) =>
   JSON.parse(readFileSync(repository + baseline, 'utf8'))
@@ -138,7 +178,7 @@ export function reportCounts({ baseline, label, current }, options, base) {
 
 export const reportBrowserSignals = (options, base) =>
   reportCounts(
-    { baseline: signalBaseline, current: currentSignals() },
+    { baseline: signalBaseline, current: currentSignals(base) },
     options,
     base,
   )

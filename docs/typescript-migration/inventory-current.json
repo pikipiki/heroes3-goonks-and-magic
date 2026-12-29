@@ -3693,18 +3693,6 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "scripts/check-cpp-coverage.mjs": {
-    "control": "vitest",
-    "evidence": ".github/workflows/cpp-quality-gate.yml:13 (explicit path); .github/workflows/cpp-quality-gate.yml:25 (explicit path); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_tool"
-  },
-  "scripts/check-cpp-quality.mjs": {
-    "control": "vitest",
-    "evidence": ".github/workflows/cpp-quality-gate.yml:7 (explicit path); .github/workflows/cpp-quality-gate.yml:19 (explicit path); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_tool"
-  },
   "scripts/check-migration-handover.mjs": {
     "control": "vitest",
     "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174",
@@ -12532,11 +12520,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/git-quality-native-contract.test.mjs": {
-    "evidence": "Vitest wrapper executes exact Git quality fixture only in a disposable repository with real ESLint diagnostics",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/git-quality.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/check-format.mjs:3 (import); tests/quality/check-staged-lint.mjs:17 (import); classification evidence, execution proof separate",
@@ -13250,11 +13233,6 @@
     "role": "active_test"
   },
   "tests/quality/mobile-battle-autocombat-timeout.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/mobile-battle-blur-move.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -18327,37 +18305,44 @@
   "tests/quality/battle-performance-budget.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/battle-performance-budget.test.mjs"
   },
   "tests/quality/visual-changes-extra.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs Node discovery; targeted synthetic fixtures; remote execution pending",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/visual-changes-extra.test.mjs"
   },
   "tests/quality/dialog-opener.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/dialog-opener.dom.test.mjs"
   },
   "tests/quality/engine-language.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/engine-language.dom.test.mjs"
   },
   "tests/quality/save-names.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/save-names.dom.test.mjs"
   },
   "tests/quality/mobile-desktop-boundary.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-desktop-boundary.dom.test.mjs"
   },
   "tests/quality/import-guard-ast-edges.test.mts": {
     "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/import-guard-ast-edges.test.mjs"
   },
   "tests/battle-action.test.mts": {
     "owner": "quality",
@@ -18941,62 +18926,74 @@
   "tests/quality/battle-dual-view-geometry.dom.test.mts": {
     "evidence": "Parité P09 après contrôle d’AST et de 5 résultats des tests.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/battle-dual-view-geometry.dom.test.mjs"
   },
   "tests/quality/check-browser-signals.test.mts": {
     "evidence": "Parité P09 après contrôle d’AST et de 9 résultats des tests.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/check-browser-signals.test.mjs"
   },
   "tests/quality/creature-power.test.mts": {
     "evidence": "Parité P09 après contrôle d’AST et de 3 résultats des tests.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/creature-power.test.mjs"
   },
   "tests/quality/faction-art.test.mts": {
     "evidence": "Parité P09 après contrôle d’AST et de 5 résultats des tests.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/faction-art.test.mjs"
   },
   "tests/quality/game-text.test.mts": {
     "evidence": "Parité P09 après contrôle d’AST et de 5 résultats des tests.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/game-text.test.mjs"
   },
   "tests/quality/hero-equipment-markup.test.mts": {
     "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hero-equipment-markup.test.mjs"
   },
   "tests/quality/native-map-starts.test.mts": {
     "evidence": "Parité P09 après contrôle d’AST et de 3 résultats des tests.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/native-map-starts.test.mjs"
   },
   "tests/quality/scenario-details.test.mts": {
     "evidence": "Parité P09 après contrôle d’AST et de 22 résultats des tests.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scenario-details.test.mjs"
   },
   "tests/quality/scenario-names.dom.test.mts": {
     "evidence": "Parité P09 après contrôle d’AST et de 3 résultats des tests.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scenario-names.dom.test.mjs"
   },
   "tests/quality/scenario-title.test.mts": {
     "evidence": "Parité P09 après contrôle d’AST et de 2 résultats des tests.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scenario-title.test.mjs"
   },
   "tests/quality/spell-targeting-retreat.test.mts": {
     "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/spell-targeting-retreat.test.mjs"
   },
   "tests/quality/troop-actions-node.test.mts": {
     "evidence": "Parité P09 après contrôle d’AST et de 1 résultats des tests.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/troop-actions-node.test.mjs"
   },
   "tests/battle-action.test.mjs": {
     "role": "removed",
@@ -19037,5 +19034,51 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Même suite de tests active dans tests/wog-adventure-maps.test.mts."
+  },
+  "scripts/check-cpp-quality.mts": {
+    "control": "vitest",
+    "evidence": "Scénarios et couverture Vitest de scripts-tools-and-site-100.test.mjs. Entrée utilisée dans cpp-quality-gate.yml.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "scripts/check-cpp-coverage.mjs": {
+    "control": "vitest",
+    "evidence": ".github/workflows/cpp-quality-gate.yml:13 (explicit path); .github/workflows/cpp-quality-gate.yml:25 (explicit path); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "scripts/build-design-system.mts": {
+    "role": "active_source",
+    "owner": "distribution",
+    "control": "vitest",
+    "evidence": "Scénarios et couverture Vitest de scripts-tools-and-site-100.test.mjs."
+  },
+  "scripts/build-design-system.mjs": {
+    "role": "removed",
+    "owner": "distribution",
+    "evidence": "Entrée portée en TypeScript dans scripts/build-design-system.mts."
+  },
+  "scripts/pack-spell-icons.mts": {
+    "role": "active_source",
+    "owner": "distribution",
+    "control": "vitest",
+    "evidence": "Scénarios et couverture Vitest de scripts-tools-and-site-100.test.mjs."
+  },
+  "scripts/pack-spell-icons.mjs": {
+    "role": "removed",
+    "owner": "distribution",
+    "evidence": "Entrée portée en TypeScript dans scripts/pack-spell-icons.mts."
+  },
+  "tests/quality/git-quality-native-contract.test.mts": {
+    "evidence": "Un même cas Vitest exécuté et réussi avant et après le port strict, avec preuve d’AST.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/git-quality-native-contract.test.mjs"
+  },
+  "tests/quality/mobile-battle-blur-move.dom.test.mts": {
+    "evidence": "Un même cas Vitest exécuté et réussi avant et après le port strict, avec preuve d’AST.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-battle-blur-move.dom.test.mjs"
   }
 }

@@ -18,12 +18,18 @@ vi.mock('./git-quality.mjs', () => ({
   git: (args) => checkout.git(args),
 }))
 
+vi.mock(import('./migration-renames.mts'), async (load) => ({
+  ...(await load()),
+  verifiedMigrationRenames: () => new Map(),
+}))
+
 const { countSignals, reportBrowserSignals, signalBaseline, signalProblems } =
   await import('./browser-signals.mjs')
 
 const dispatching = 'tests/quality/dispatching.mjs'
 const quiet = 'tests/quality/quiet.mjs'
 const base = 'a'.repeat(40)
+const migrationRegistry = 'docs/typescript-migration/inventory-current.json'
 
 const writeReference = (counts) =>
   writeFileSync(checkout.repository + signalBaseline, JSON.stringify(counts))
@@ -34,6 +40,10 @@ const readReference = () =>
 beforeEach(() => {
   checkout.repository = mkdtempSync(join(tmpdir(), 'browser-signals-')) + '/'
   mkdirSync(checkout.repository + 'tests/quality', { recursive: true })
+  mkdirSync(checkout.repository + 'docs/typescript-migration', {
+    recursive: true,
+  })
+  writeFileSync(checkout.repository + migrationRegistry, '{}')
   writeFileSync(checkout.repository + dispatching, 'icon.dispatchEvent(load)\n')
   writeFileSync(checkout.repository + quiet, 'export const quiet = 1\n')
   checkout.git = vi.fn(([action]) =>
@@ -73,6 +83,12 @@ it('leaves direct events in DOM tests to the lint rule', () => {
   const source = `import { failImage } from ${signals}; failImage(icon); icon.dispatchEvent(load)`
 
   expect(countSignals(source, 'tests/quality/sample.dom.test.mjs')).toBe(1)
+})
+
+it('keeps counting imported signals in a TypeScript DOM test', () => {
+  const source = `import { signalWindow } from ${signals}; const target: Window = window; signalWindow('blur', target)`
+
+  expect(countSignals(source, 'tests/quality/sample.dom.test.mts')).toBe(1)
 })
 
 it('refuses a source it cannot read', () => {
@@ -141,4 +157,32 @@ it('lowers the reference on request but never raises it', () => {
 
   expect(reportBrowserSignals(['--prune-suppressions'], undefined)).toBe(1)
   expect(readReference()).toEqual({})
+})
+
+it('counts a migrated suite and rejects removing its registration', () => {
+  const migrated = 'tests/quality/converted.dom.test.mts'
+  const original = 'tests/quality/converted.dom.test.mjs'
+  const tracked = `${dispatching}\0${quiet}\0${migrated}\0`
+  const registry = JSON.stringify({
+    [migrated]: { javascriptPredecessor: original },
+  })
+  const source = `import { signalWindow } from ${signals}; const target: Window = window; signalWindow('blur', target)`
+  writeFileSync(checkout.repository + migrated, source)
+  writeFileSync(checkout.repository + migrationRegistry, registry)
+  checkout.git = ([action, , , , filename]) => {
+    if (action === 'ls-files') return tracked
+    if (action === 'ls-tree' && filename === migrationRegistry)
+      return migrationRegistry
+    if (action === 'show') return registry
+    return ''
+  }
+  writeReference({ [dispatching]: 1, [migrated]: 1 })
+
+  expect(reportBrowserSignals([], base)).toBe(0)
+
+  writeFileSync(checkout.repository + migrationRegistry, '{}')
+
+  expect(() => reportBrowserSignals([], base)).toThrow(
+    'Missing browser signal coverage',
+  )
 })
