@@ -1541,3 +1541,10 @@ le deuxième lot après comparaison de l’AST et des états sous Node 22.
 Le lot prépare 22 ports et laisse 1114 fichiers actifs. Les témoins
 navigateur ciblés doivent encore rejouer les nouveaux imports. La
 fixture mobile attend le rejeu de son pilote historique.
+
+Les offres DeepSeek reçoivent les emplacements des règles de structure,
+de lisibilité et d’écriture, avec leurs compteurs historiques. Les
+cas Vitest littéraux sont transmis comme suggestions de types, à côté
+des sources et diagnostics d’origine. Les 136 tests ciblés et le
+projet qualité strict passent. Les deux témoins navigateur du dernier
+port mécanique sont en cours sur `9c92d6cdd`.

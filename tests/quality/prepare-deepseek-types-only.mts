@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url'
 
 import typescript from 'typescript'
 import { z } from 'zod'
+
+import { inferVitestCaseTypes } from './infer-mechanical-test-cases.mts'
 import {
   compilerDiagnostics,
   compilerOptions,
@@ -201,6 +203,26 @@ function orderHelpers(scope: z.infer<typeof ACTIVE>): string[] {
   return [...ordered]
 }
 
+function literalCaseHints(
+  source: SourceFile,
+): { line: number; text: string }[] {
+  const candidate = inferVitestCaseTypes(source)
+  if (candidate === source.text) {
+    return []
+  }
+
+  const original = source.text.split('\n')
+  const lines = candidate.split('\n')
+  const hints = []
+  for (const [index, text] of lines.entries()) {
+    if (original[index] !== text) {
+      hints.push({ line: index + 1, text: text.trim() })
+    }
+  }
+
+  return hints
+}
+
 function prepare(requested: readonly string[], output: string): void {
   const scope = activeScope()
   const active = new Set(Object.values(scope).flat())
@@ -236,6 +258,7 @@ function prepare(requested: readonly string[], output: string): void {
       source,
       diagnostics: errors.get(absolute) ?? [],
       references: referenceSignatures(parsed, checker),
+      case_type_hints: literalCaseHints(parsed),
     })
   }
 

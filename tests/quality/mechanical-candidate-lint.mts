@@ -3,10 +3,11 @@ import { join } from 'node:path'
 
 import { ESLint } from 'eslint'
 import { z as schema } from 'zod'
-import { structureProblems } from './code-structure.mts'
-import { readabilityProblems } from './readability.mts'
+import { structureMessages } from './code-structure.mts'
+import { readabilityMessages } from './readability.mts'
 import { writingProblems } from './writing-rules.mjs'
 
+import type { Linter } from 'eslint'
 import type { Program } from 'typescript'
 
 import type {
@@ -53,19 +54,32 @@ export function mechanicalLint(root: string, project: Program): MechanicalLint {
   return { eslint, baseline }
 }
 
-function excessRules(
-  rules: readonly string[],
+function excessDiagnostics(
+  messages: readonly Pick<
+    Linter.LintMessage,
+    'ruleId' | 'message' | 'line' | 'column'
+  >[],
   allowed: Readonly<Record<string, number>>,
-  path: string,
+  source: string,
+  target: string,
 ): string[] {
-  const counts = Map.groupBy(rules, (rule) => path + ' ' + rule)
+  const groups = Map.groupBy(
+    messages,
+    ({ ruleId, message }) => ruleId ?? message,
+  )
   const diagnostics: string[] = []
-  for (const [ruleKey, occurrences] of counts) {
-    const historical = allowed[ruleKey] ?? 0
-    if (occurrences.length > historical) {
-      diagnostics.push(
-        `${ruleKey}: ${occurrences.length} lint problems, ${historical} allowed`,
-      )
+  for (const [rule, occurrences] of groups) {
+    const key = source + ' ' + rule
+    const historical = allowed[key] ?? 0
+    if (occurrences.length <= historical) {
+      continue
+    }
+
+    diagnostics.push(
+      `${key}: ${occurrences.length} lint problems, ${historical} allowed`,
+    )
+    for (const { line, column, message } of occurrences) {
+      diagnostics.push(`${target}(${line},${column}): ${rule}: ${message}`)
     }
   }
 
@@ -78,17 +92,23 @@ function structureDiagnostics(
   target: string,
   text: string,
 ): string[] {
-  const readability = readabilityProblems(text, target)
-  const failures = excessRules(readability, baseline.readability, source)
+  const readability = readabilityMessages(text, target)
+  const failures = excessDiagnostics(
+    readability,
+    baseline.readability,
+    source,
+    target,
+  )
   if (QUALITY_MODULE.test(target)) {
-    const structure = structureProblems(text, target)
-    failures.push(...excessRules(structure, baseline.structure, source))
+    const structure = structureMessages(text, target)
+    failures.push(
+      ...excessDiagnostics(structure, baseline.structure, source, target),
+    )
     if (!WRITING_EXCLUSION.test(target)) {
       const writing = writingProblems(text, target)
-      const rules = writing.map(
-        ({ ruleId }) => ruleId ?? 'Unknown writing rule',
+      failures.push(
+        ...excessDiagnostics(writing, baseline.writing, source, target),
       )
-      failures.push(...excessRules(rules, baseline.writing, source))
     }
   }
 
@@ -111,24 +131,8 @@ export async function lintMechanicalCandidate(
     ([rule, entry]): [string, number] => [source + ' ' + rule, entry.count],
   )
   const historical = Object.fromEntries(pathAllowances)
-  const rules = results.messages.map(({ ruleId, message }) => ruleId ?? message)
-  const excess = excessRules(rules, historical, source)
-  const grouped = Map.groupBy(
-    results.messages,
-    ({ ruleId, message }) => ruleId ?? message,
-  )
-  const locations: string[] = []
-  for (const [rule, messages] of grouped) {
-    if (messages.length <= (allowedRules[rule]?.count ?? 0)) {
-      continue
-    }
-
-    for (const { line, column, message } of messages) {
-      locations.push(`${target}(${line},${column}): ${rule}: ${message}`)
-    }
-  }
-
+  const excess = excessDiagnostics(results.messages, historical, source, target)
   const structure = structureDiagnostics(lint.baseline, source, target, text)
 
-  return excess.concat(locations, structure)
+  return excess.concat(structure)
 }

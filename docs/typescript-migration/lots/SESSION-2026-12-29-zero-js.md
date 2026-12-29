@@ -1196,3 +1196,11 @@ accès de script de page et attend un nouveau rejeu du parcours mobile.
 Le deuxième lot comporte 22 ports préparés et 1114 sources actives
 encore en JavaScript. Rejouer les témoins `cave-states` et
 `town-recruitment` sur ce candidat avant son intégration au lot publié.
+
+Le préparateur fournit les suggestions de types des cas Vitest à leurs
+lignes d’origine. Le reviewer donne les lignes, colonnes et messages
+des contrôles complémentaires, avec les mêmes seuils. Les 136 tests
+ciblés de règles, d’équivalence et d’inférence passent ainsi que le
+projet qualité strict. Les [deux témoins](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52504432383)
+rejouent les fixtures de `9c92d6cdd`. La correction DeepSeek existante
+est toujours active. Reprendre ses reçus avant tout nouvel envoi.
