@@ -1246,3 +1246,11 @@ octets ont été contrôlés, y compris si plusieurs mesures partagent
 le même ZIP. Les huit fichiers mesurés ont les mêmes octets. Le
 rejeu local des cinq mesures en sous-processus reste à 100 %.
 Relancer le précontrôle sur le commit corrigé, puis qualifier ce SHA.
+
+La [qualification 52486744396](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52486744396)
+a comparé les 4680 écrans une seule fois chacun. Le dernier contrôle
+a ensuite échoué car son checkout partiel omettait les scripts du
+sélecteur d’archive. Les deux chemins de checkout incluent désormais
+ces scripts et le test vérifie les deux listes. Aucun commit du
+premier lot P08/P09 n’a été publié. Reprendre le précontrôle et la
+qualification du candidat corrigé.

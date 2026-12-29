@@ -69,7 +69,9 @@ it('shares the candidate engine archive and verifies it against the checked-out 
   }
 
   const staging = read('tests/quality/stage-package.sh')
+  const compared = workflowJob(qualification, 'compared')
 
+  expect(compared.match(/^ {12}scripts$/gmu)).toHaveLength(2)
   expect(staging).toContain('./scripts/engine-archive-path.mts')
   expect(staging).toContain('git rev-parse --verify "HEAD:$archive"')
   expect(staging).toContain('git hash-object "$temporary"')
