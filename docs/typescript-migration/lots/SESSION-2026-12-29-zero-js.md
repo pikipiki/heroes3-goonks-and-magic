@@ -1028,3 +1028,11 @@ l’indisponibilité du bouton et la commande de retraite. Le même cas
 Vitest passe dans les deux versions, et le type strict, le lint et
 l’effacement AST passent. Le deuxième lot atteint 19 conversions et
 1117 fichiers actifs restants.
+
+Le filtre d’annotations mécaniques utilise le type de retour d’une
+fonction visible à la déclaration, y compris un champ déstructuré
+d’un retour asynchrone. Les affectations mixtes ou sans contrat restent
+en revue. Le module atteint 100 % aux quatre mesures avec 13 cas
+Vitest, et rejoint la liste de couverture bloquante. Les diagnostics
+de 30 tests du montage diminuent sur la passe mesurée. La sélection
+des prochains ports garde les mêmes preuves par fichier.

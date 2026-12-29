@@ -11,6 +11,7 @@ import {
   sameErasedJsxModule,
   sameErasedModule,
 } from './check-erased-module.mts'
+import { inferAssignmentAnnotations } from './infer-mechanical-assignments.mts'
 import { inferCandidates } from './infer-mechanical-parameters.mts'
 import { inferDictionaryAnnotations } from './infer-mechanical-dictionaries.mts'
 import { inferStyleAnnotations } from './infer-mechanical-style.mts'
@@ -125,7 +126,7 @@ function inferredCandidates(
   const inferred = new Map([...virtual, ...annotated])
   const initial = virtualProject(inferred, options)
   const initialChecker = initial.getTypeChecker()
-  const dictionaries = new Map<string, string>()
+  const localAnnotations = new Map<string, string>()
   for (const [filename] of inferred) {
     const source = initial.getSourceFile(filename)
     if (!source) {
@@ -138,15 +139,19 @@ function inferredCandidates(
       initialChecker,
       diagnostics,
     )
-    if (candidate !== source.text) {
-      dictionaries.set(filename, candidate)
+    const annotated =
+      candidate === source.text
+        ? inferAssignmentAnnotations(source, initialChecker, diagnostics)
+        : candidate
+    if (annotated !== source.text) {
+      localAnnotations.set(filename, annotated)
     }
   }
 
   const project =
-    dictionaries.size === 0
+    localAnnotations.size === 0
       ? initial
-      : virtualProject(new Map([...inferred, ...dictionaries]), options)
+      : virtualProject(new Map([...inferred, ...localAnnotations]), options)
   const checker = project.getTypeChecker()
   const changes = new Map<string, string>()
   for (const [filename, original] of virtual) {

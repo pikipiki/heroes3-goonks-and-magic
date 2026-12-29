@@ -1362,3 +1362,9 @@ cette branche.
 
 Le test de retraite mobile rejoint le deuxième lot après vérification
 du même scénario Vitest et du même AST. Il reste 1117 fichiers actifs.
+
+La passe mécanique peut déduire le type d’une variable de test depuis
+la fonction de montage, y compris si le retour contient plusieurs champs.
+Treize cas maintiennent la couverture de cette inférence à 100 % aux
+quatre mesures. Le filtre strict, le lint et la parité des tests restent
+requis pour chacun des ports.

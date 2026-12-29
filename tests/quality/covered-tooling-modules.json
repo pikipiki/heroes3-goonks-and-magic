@@ -108,6 +108,7 @@
   "tests/quality/git-quality.mjs",
   "tests/quality/handwritten-javascript.mts",
   "tests/quality/hard-coded-values.mjs",
+  "tests/quality/infer-mechanical-assignments.mts",
   "tests/quality/lint.mjs",
   "tests/quality/local-check-workspace.mts",
   "tests/quality/naming-rules.mjs",

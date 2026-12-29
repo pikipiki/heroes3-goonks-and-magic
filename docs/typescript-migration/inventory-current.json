@@ -19730,5 +19730,16 @@
     "owner": "quality",
     "role": "active_test",
     "javascriptPredecessor": "tests/quality/mobile-battle-retreat.dom.test.mjs"
+  },
+  "tests/quality/infer-mechanical-assignments.mts": {
+    "control": "vitest",
+    "evidence": "Contrat d’inférence mécanique vérifié par treize cas et quatre mesures à 100 %.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/infer-mechanical-assignments.test.mts": {
+    "evidence": "Suite Vitest sur l’inférence à partir des affectations et les refus.",
+    "owner": "quality",
+    "role": "active_test"
   }
 }
