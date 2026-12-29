@@ -59,7 +59,6 @@ import {
   createHeroTransition,
   creaturePreviewsReady,
 } from './hero-transition.mjs'
-import { hasHDCreaturePortrait } from './goonk-hd-portraits.mjs'
 import { createCampaignCatalogue } from './campaign-catalogue.mjs'
 import { createCampaignSetup } from './campaign-setup.mjs'
 import { createTroopActions } from './troop-actions.mjs'
@@ -76,11 +75,11 @@ import { createHomeScreen } from './home-screen.mjs'
 import { createSavedGames } from './saved-games.mjs'
 import { createLobbySetup } from './lobby-setup.mjs'
 import { getLanguage, translate } from './i18n.mjs'
+import { paintCreaturePortrait } from './creature-portraits.mjs'
 import {
-  createCreaturePortraitArtworkNode,
-  createCreaturePortraitNode,
-  paintCreaturePortrait,
-} from './creature-portraits.mjs'
+  bindMobilePortraitFallback,
+  createMobileArtwork,
+} from './mobile-artwork.mjs'
 import { createMobileSpellbook } from './spellbook.mjs'
 import { createMageGuild } from './mage-guild.mjs'
 import { createActionFeedback } from './action-feedback.mjs'
@@ -367,28 +366,7 @@ function mount() {
       }
     },
   })
-  let assetEntries = null
-  const assetLookup = new Map()
-  const asset = (icon) => {
-    if (!icon) return ''
-    const entries = window.goonkAssetURLs || []
-    if (entries !== assetEntries) {
-      assetEntries = entries
-      assetLookup.clear()
-    }
-    const key = icon.toLowerCase()
-    if (assetLookup.has(key)) return assetLookup.get(key)
-    const match =
-      entries.find((entry) =>
-        entry.path.toLowerCase().endsWith('/sprites2x/' + key),
-      ) ||
-      entries.find((entry) =>
-        entry.path.toLowerCase().endsWith('/sprites/' + key),
-      )
-    const url = match?.url || ''
-    assetLookup.set(key, url)
-    return url
-  }
+  const { asset, portraitSource, portrait } = createMobileArtwork()
   const townServices = createTownServices({ root, command })
   const caveBuilder = createCaveBuilder({ root, command })
   const creatureView = createCreaturePresentation({
@@ -474,34 +452,13 @@ function mount() {
     isMoving: () => battleMove,
     syncBattleView,
   })
-  const portraitSource = (unit) =>
-    hasHDCreaturePortrait(unit) ? undefined : asset(unit?.icon)
-  const portrait = (unit) =>
-    createCreaturePortraitArtworkNode(unit, portraitSource(unit))
   const heroExchange = createHeroExchange({
     root,
     command,
     refresh: controls,
     portrait,
   })
-  root.addEventListener(
-    'error',
-    (event) => {
-      const image = event.target
-      if (
-        image.matches?.(
-          'img[data-native-portrait]:not([data-react-hero-portrait])',
-        )
-      ) {
-        const canvas = createCreaturePortraitNode({
-          id: Number(image.dataset.nativePortrait),
-          name: image.alt,
-        })
-        image.replaceWith(canvas)
-      }
-    },
-    true,
-  )
+  bindMobilePortraitFallback(root)
   const paintHeroMovement = watchHeroMovement(nav)
   const onlineLogin = createOnlineLogin(root, command)
   const onlineLobby = createOnlineLobby(
@@ -878,7 +835,7 @@ function mount() {
     openSheet,
     closeSheet,
     command,
-    pictureOf: (unit) => (hasHDCreaturePortrait(unit) ? '' : asset(unit.icon)),
+    pictureOf: (unit) => portraitSource(unit) ?? '',
   })
 
   const armySheet = createArmySheet({
@@ -889,8 +846,7 @@ function mount() {
     canInspect: () => !heroTransition.pending,
     send: command,
     notify,
-    portrait: (unit) =>
-      createCreaturePortraitArtworkNode(unit, portraitSource(unit)),
+    portrait,
     onUpgradeAll: (armyId) => armyUpgrades.show(armyId),
     onManage: (army, slot) => troopActions.show(army, slot),
   })

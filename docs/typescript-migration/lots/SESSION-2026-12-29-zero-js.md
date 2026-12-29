@@ -100,6 +100,15 @@ Le passage ciblé de 297 tests couvre les quatre modules de rendu et de geste à
 100 %. Après réduction de la taille des fonctions, le lot mobile de 286 tests
 et les quatre mesures du nouveau module passent. Les seuils restent identiques.
 
+`mobile-artwork` conserve la priorité aux sprites haute définition, le cache
+par registre et le retour au canvas quand l’image native ne charge pas. Les
+26 tests ciblés passent avec 100 % aux quatre mesures. Le brouillon temporaire
+du point d’entrée passe maintenant le compilateur TypeScript navigateur sur
+sa copie. Il reste à reprendre ce brouillon sur la version qui importe
+`mobile-artwork`, à séparer ses responsabilités selon les limites de taille,
+à relire les contrats natifs et à vérifier le comportement et les témoins ERA
+sur la version finale avant `preflight`.
+
 ## Tri des pull requests
 
 Sur 38 PR, 16 ont été fermées avec le remplacement indiqué dans chacune.

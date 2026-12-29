@@ -2489,6 +2489,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/mobile-artwork.mjs": {
+    "evidence": "src/browser/mobile-artwork.mts",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/mobile-battle-camera.mjs": {
     "evidence": "src/browser/mobile-battle-camera.mts",
     "owner": "frontend",
@@ -5444,6 +5449,12 @@
   "src/browser/mithril-enhancements.mts": {
     "control": "emitted",
     "evidence": "tests/quality/mithril-panel.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/mobile-artwork.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/mobile-portrait-assets.dom.test.mjs et tests/quality/mobile-army-and-exchange.dom.test.mjs",
     "owner": "frontend",
     "role": "active_source"
   },

@@ -2,7 +2,11 @@ import { screen, within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { failImage } from './browser-signal-fixtures.mjs'
 import { sendState } from './mobile-fixtures.mjs'
-import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+import {
+  closeGame,
+  openGame,
+  receiveGameState,
+} from './mobile-game-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
 
 let environment
@@ -95,4 +99,21 @@ it('refreshes army portraits after the asset registry becomes available', async 
   await openTab(/^(?:Compagnon|Henchman)$/u)
 
   expect(portrait().getAttribute('src')).toBe(highResolution.url)
+
+  receiveGameState(environment, {
+    mode: 'town',
+    turn: true,
+    armyTownId: 7,
+    armies: [{ id: 0, name: 'Garnison', slots: [unit] }],
+  })
+  await game.player.choose(game.navigation, 'Armées')
+
+  const garrison = screen.getByRole('region', { name: 'Garnison' })
+  const picture = within(garrison).getByAltText('Guard')
+
+  failImage(picture)
+
+  expect(within(garrison).getByLabelText('Guard')).toBeInstanceOf(
+    HTMLCanvasElement,
+  )
 })

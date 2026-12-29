@@ -8,9 +8,9 @@ import type {
 } from '../components/creature/CreaturePortrait/CreaturePortrait.types'
 
 interface PortraitUnit {
-  readonly id?: number
-  readonly key?: string
-  readonly name?: string
+  readonly id?: number | undefined
+  readonly key?: string | undefined
+  readonly name?: string | null | undefined
 }
 
 interface PortraitCanvas extends HTMLCanvasElement {
