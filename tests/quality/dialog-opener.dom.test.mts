@@ -7,7 +7,7 @@ afterEach(() => {
   document.body.replaceChildren()
 })
 
-function addButton(name) {
+function addButton(name: string): HTMLElement {
   const button = document.createElement('button')
 
   button.textContent = name
@@ -56,12 +56,12 @@ it('falls back to the focused control and skips it once removed', () => {
 })
 
 it.each([
-  ['nothing has the focus', () => null],
+  ['nothing has the focus', (): Element | null => null],
   [
     'the focused element cannot receive it again',
     () => document.createElementNS('http://www.w3.org/1998/Math/MathML', 'mi'),
   ],
-])('stays silent when %s', (reason, focused) => {
+])('stays silent when %s', (reason: string, focused: () => Element | null) => {
   const other = addButton('Autre')
 
   other.focus()

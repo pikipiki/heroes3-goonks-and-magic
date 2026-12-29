@@ -371,3 +371,19 @@ du registre et le routage HTTP/WebSocket. Ses points de reprise sont
 dans `/private/tmp/goonk-261229-deepseek-flash-pilot-v2`.
 Quatre tests préparés dans le lot P09 ont conservé leurs neuf assertions
 de test, les mêmes titres, leur AST effacé et le lint ciblé.
+
+### Préparation P09 et état des pilotes
+
+Quatre conversions P09 prêtes, dont `battle-performance-budget` repris
+de la PR 228 et deux tests DOM du premier pilote. Les quatre suites
+exécutent les neuf mêmes tests. TypeScript strict, lint ciblé, comparaison
+de l’AST effacé et registre de couverture passent. Le lot reste sur
+`migration/zero-js-tools-tests-261229` pendant les publications A, B et C.
+
+Le pilote amélioré a huit réponses confirmées dans sa première vague et
+une seule dans la deuxième. Les sept demandes avec confirmation différée
+ou absente restent comptabilisées. Le registre a refusé la troisième vague
+avant envoi. Le criblage strict et les deux filtres de style et d’ESLint
+écartent les réponses disponibles de cette reprise. Garder les seuils et
+reprendre le traitement mécanique et la validation depuis les artefacts
+authentifiés dans `/private/tmp/goonk-261229-deepseek-flash-pilot-v2`.

@@ -8,9 +8,9 @@ afterEach(() => {
 })
 
 it('translates a creature name again when the engine changes its language', async () => {
-  const catalogue = { Rock: 'Stone', Bois: 'Wood' }
+  const catalogue: Record<string, string> = { Rock: 'Stone', Bois: 'Wood' }
 
-  vi.stubGlobal('fetch', async (address) =>
+  vi.stubGlobal('fetch', async (address: unknown) =>
     Response.json(String(address).includes('dictionary') ? catalogue : {}),
   )
 

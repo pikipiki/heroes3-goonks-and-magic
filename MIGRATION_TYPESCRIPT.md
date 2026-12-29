@@ -130,6 +130,10 @@ Le registre associe maintenant l’ancien chemin à sa sortie TypeScript et
 le lint complet est vert. Reprendre le précontrôle et la qualification
 sur le commit corrigé. Le site sert toujours `08b83da7`.
 
+La première préparation P09 renomme quatre tests et conserve les neuf
+cas et leur code après effacement des types. La suite mécanique conserve
+les contrôles de style et les fichiers du second pilote restent en revue.
+
 ## Conversion des 35 fichiers restants de P04, P05 et P07
 
 Convertir les fichiers entiers en TypeScript strict et retirer les anciennes

@@ -11842,11 +11842,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/battle-performance-budget.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/battle-player-fixtures.mjs": {
     "evidence": "tests/quality/mobile-battle-blur-move.dom.test.mjs:3 (import); tests/quality/mobile-battle-command-guards.dom.test.mjs:9 (import); tests/quality/mobile-battle-confirmation.dom.test.mjs:11 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -12057,11 +12052,6 @@
     "evidence": "tests/quality/package.json:17 (script lint); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
-  },
-  "tests/quality/check-browser-signals.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs (test discovery); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
   },
   "tests/quality/check-concealment.mjs": {
     "control": "vitest",
@@ -12315,11 +12305,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/dialog-opener.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/dialog-presentation-campaign.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -12404,11 +12389,6 @@
     "role": "active_test"
   },
   "tests/quality/engine-gate.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/engine-language.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -13774,11 +13754,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/native-map-starts.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/native-material-fixtures.mts": {
     "evidence": "Fixtures MUI et parcours navigateur après retrait du montage HTML applicatif.",
     "owner": "test-fixtures",
@@ -14821,11 +14796,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/spell-targeting-retreat.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/spellbook-fixtures.mts": {
     "evidence": "tests/quality/spellbook-session.dom.test.mts (import); tests/quality/spellbook.dom.test.mts (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -15324,11 +15294,6 @@
   },
   "tests/quality/verify-web-inputs.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/visual-changes-extra.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs Node discovery; targeted synthetic fixtures; remote execution pending",
     "owner": "quality",
     "role": "active_test"
   },
@@ -18398,5 +18363,40 @@
     "evidence": "docs/typescript-migration/g0-scope-registry.md; distinct V8 CDP proof",
     "owner": "native-bridge",
     "role": "active_source"
+  },
+  "tests/quality/battle-performance-budget.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/check-browser-signals.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs (test discovery); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/native-map-starts.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/spell-targeting-retreat.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/visual-changes-extra.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs Node discovery; targeted synthetic fixtures; remote execution pending",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/dialog-opener.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/engine-language.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   }
 }
