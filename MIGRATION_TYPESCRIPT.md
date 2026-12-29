@@ -136,6 +136,10 @@ Le montage transmet maintenant la fonction complète, avec l’identifiant de
 requête `42` du témoin de progression. Les six comparaisons ciblées et les 25 témoins rejoués passent. Le lot A
 reprend le précontrôle et la qualification sur ce nouveau code exact.
 
+Le précontrôle du correctif a relevé l’ordre des imports de types du
+dialogue. Ils sont regroupés et la référence diminue de six occurrences.
+La sortie navigateur et ses preuves conservent leurs empreintes.
+
 ## Conversion des 35 fichiers restants de P04, P05 et P07
 
 Convertir les fichiers entiers en TypeScript strict et retirer les anciennes

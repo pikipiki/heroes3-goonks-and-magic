@@ -393,3 +393,10 @@ Les nouvelles empreintes figurent dans
 `tests/fixtures/era-gameplay/mobile-progression-revalidation.json`. La preuve
 précédente et ses empreintes sont conservées. Reprendre le précontrôle,
 qualifier le SHA qui enregistre cette preuve, puis vérifier Pages et Safari.
+
+
+Le [précontrôle du correctif](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52450720278)
+exécute les 1 036 tests Node sans échec, puis relève un import de type
+intercalé dans `dialog-session.mts`. Tous ses imports de types sont réunis
+et la référence baisse de six occurrences. Le code émis et les preuves de
+progression restent identiques à `02dc4970`.
