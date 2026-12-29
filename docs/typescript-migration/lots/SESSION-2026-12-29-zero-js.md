@@ -985,3 +985,13 @@ et les 192 cas de la matrice sur Chromium et WebKit. Le test de
 transition de la matrice ajoute le type du signal de fin et garde
 ses six cas Vitest. Les références du lint ont été déplacées avec
 les fichiers. Les 1063 fichiers gelés restent identiques.
+
+Le précontrôle de `4d2e9013` a validé le premier lot. Sa
+[qualification 52492400395](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52492400395)
+est en cours. Le contrôle AST du deuxième lot reconnaît les parenthèses
+de formatage autour d’une expression conditionnelle. La preuve rejette
+toujours une inversion de branches et une modification de chaîne
+optionnelle. Le candidat mécanique du démarrage des cartes hébergées
+passe le type strict, le lint et l’équivalence d’AST. Son rejeu reste
+à faire avec le serveur Linux qualifié. Le serveur macOS disponible
+s’arrête avant le catalogue faute de ressources CONFIG/FILESYSTEM.

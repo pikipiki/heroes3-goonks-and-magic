@@ -35,6 +35,15 @@ test('detects changed runtime values and optional chain boundaries', () => {
   ).toBe(false)
 })
 
+test('accepts parentheses around a conditional with the same branches', () => {
+  const original = 'choice => choice ? loadFirst() : loadSecond()'
+  const formatted = 'choice => (choice ? loadFirst() : loadSecond())'
+  const changed = 'choice => (choice ? loadSecond() : loadFirst())'
+
+  expect(sameErasedModule(original, formatted)).toBe(true)
+  expect(sameErasedModule(original, changed)).toBe(false)
+})
+
 test('accepts a tuple contract around a literal without losing evaluation order', () => {
   const original = 'export const rows = [[label(), record()]].map(present)'
   const typed =

@@ -1339,3 +1339,8 @@ et les 192 cas de la matrice sur Chromium et WebKit. Le test de
 transition de la matrice ajoute le type du signal de fin et garde
 ses six cas Vitest. Les références du lint ont été déplacées avec
 les fichiers. Les 1063 fichiers gelés restent identiques.
+
+Le correctif du premier lot `4d2e9013` a passé son précontrôle.
+Sa [qualification 52492400395](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52492400395)
+précède la publication Pages et Safari. Le deuxième lot poursuit les
+ports soumis au filtre d’équivalence et au rejeu de leurs tests.
