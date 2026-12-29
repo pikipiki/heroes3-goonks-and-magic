@@ -1662,3 +1662,9 @@ et dispose de 161 cas de référence. Elle attend son seuil.
 
 Les témoins TypeScript disposent désormais du contrat des deux
 fonctions de preuve historique. Les huit cas ciblés passent.
+
+Les prochains dossiers Flash peuvent inclure des annotations
+mécaniques partielles qui réduisent les erreurs du compilateur
+et conservent l’AST. Les diagnostics de la source initiale restent
+joints. Les témoins restaurés depuis les objets Git fournissent
+de nouvelles références de rejeu sur des octets identiques.

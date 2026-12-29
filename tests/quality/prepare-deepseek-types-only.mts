@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import typescript from 'typescript'
 import { z } from 'zod'
 
+import { mechanicalHints } from './deepseek-mechanical-hints.mts'
 import { inferVitestCaseTypes } from './infer-mechanical-test-cases.mts'
 import {
   compilerDiagnostics,
@@ -130,7 +131,11 @@ function literalCaseHints(
   return hints
 }
 
-function prepare(requested: readonly string[], output: string): void {
+function prepare(
+  requested: readonly string[],
+  output: string,
+  withHints: boolean,
+): void {
   const scope = activeScope()
   const active = new Set(Object.values(scope).flat())
   const files = requested.length === 0 ? orderHelpers(scope) : requested
@@ -147,8 +152,10 @@ function prepare(requested: readonly string[], output: string): void {
     typed.set(resolve(ROOT, target), source)
   }
 
-  const project = virtualProject(typed, compilerOptions())
+  const options = compilerOptions()
+  const project = virtualProject(typed, options)
   const errors = compilerDiagnostics(project)
+  const hints = withHints ? mechanicalHints(typed, options, errors) : undefined
   const entries = []
   for (const [filename, source] of originals) {
     const target = filename.replace(/\.mjs$/u, '.mts')
@@ -165,6 +172,9 @@ function prepare(requested: readonly string[], output: string): void {
       diagnostics: errors.get(absolute) ?? [],
       references: referenceSignatures(parsed, project),
       case_type_hints: literalCaseHints(parsed),
+      mechanical_type_hints: withHints
+        ? (hints?.get(absolute) ?? null)
+        : undefined,
     })
   }
 
@@ -173,10 +183,14 @@ function prepare(requested: readonly string[], output: string): void {
   })
 }
 
-const [, , output, ...requested] = process.argv
+const [, , output, ...argumentsList] = process.argv
+const withHints = argumentsList.includes('--mechanical-hints')
+const requested = argumentsList.filter(
+  (argument) => argument !== '--mechanical-hints',
+)
 if (!output) {
   throw new Error(
-    'Usage: prepare-deepseek-types-only.mts OUTPUT.json [SOURCE.mjs ...]',
+    'Usage: prepare-deepseek-types-only.mts OUTPUT.json [--mechanical-hints] [SOURCE.mjs ...]',
   )
 }
 
@@ -187,5 +201,5 @@ if (requested.length === 0) {
     { mode: 0o600 },
   )
 } else {
-  prepare(requested, output)
+  prepare(requested, output, withHints)
 }

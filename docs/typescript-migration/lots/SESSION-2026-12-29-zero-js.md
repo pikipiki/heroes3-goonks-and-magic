@@ -1445,3 +1445,20 @@ Les huit cas ciblés, le strict et le lint passent. L’essai par
 extraits a cinq ports rejoués et 32 cas à l’identique après
 son premier groupe de corrections. La branche de reprise
 reste à 51 ports et 1085 fichiers actifs.
+
+La préparation facultative `--mechanical-hints` joint des
+annotations partielles qui réduisent les diagnostics sans changer
+l’AST. Les diagnostics restants correspondent à cette copie
+virtuelle. Les sept tests ciblés, le strict et le lint passent.
+Le harnais privé `993d234` relaie les indications aux corrections
+avec 44 tests verts. Le format des vagues déjà scellées reste stable.
+
+La copie clairsemée manquait des preuves déjà présentes au
+commit. Les fichiers nécessaires ont été matérialisés avec leurs
+octets Git, sans modifier l’inventaire suivi. Les deux suites
+de médias et de scénarios d’origine passent leurs dix cas.
+Les résultats des onze suites récupérées sont dans
+`/private/tmp/goonk-261229-deepseek-flash-v3/rejeu-fixtures-materialisees`.
+Le groupe de correction `52537579522` de l’essai par extraits
+attend encore son dernier reçu au dernier contrôle. Le registre
+doit être réconcilié avant le groupe suivant.
