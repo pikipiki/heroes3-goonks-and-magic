@@ -120,3 +120,12 @@ ajoute les empreintes des preuves et le relais. Il reste 4 fichiers sur 35.
 Vérifier Pages et Safari de ce commit. Le lot démarrage part ensuite de ce
 socle. Les deux brouillons conservés de `mobile.mjs` restent différés et
 le worker tiers attend la décision sur l’exception proposée.
+
+## Validation du site le 29 décembre
+
+[GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52411709141)
+a publié `dad502f5` et vérifié les fichiers servis. [Safari iOS 26.2](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52414356823)
+a passé le parcours complet en portrait et paysage, artefact `18101386157`.
+Il reste 4 fichiers sur 35. Le prochain lot est en qualification dans
+`52415535504` sur `8c229cb9`, branche `migration/p07-complet-261228`.
+Ce relais est publié sur `relay/p04-mobile-261229` sans nouvelle publication Pages.

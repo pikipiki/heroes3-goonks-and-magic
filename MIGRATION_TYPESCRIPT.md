@@ -86,9 +86,11 @@ Le lot 3 porte le viewport complet et le cycle de mise en page. Son
 et sa [qualification exacte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52408411552)
 sont verts sur `a7dc665f`. Le rapprochement couvre 1071 fichiers à 100 %
 aux quatre mesures. Le parcours plein écran inclut le module extrait.
-Ce commit de publication ramène le total à **4 fichiers sur 35**. Pages et
-Safari doivent le confirmer. Le port complet de `mobile.mjs` reste différé.
-Le démarrage est prêt sur `migration/p07-complet-261228`.
+Le commit `dad502f5` laisse **4 fichiers sur 35**. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52411709141)
+et le [parcours Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52414356823)
+sont verts. Le port complet de `mobile.mjs` reste différé. Le démarrage
+est [en qualification](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52415535504)
+sur `8c229cb9`.
 
 ## Suivi commun à Codex, Claude et Antigravity
 
