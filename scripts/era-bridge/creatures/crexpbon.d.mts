@@ -76,7 +76,7 @@ export interface ExperienceCompileOptions {
   readonly experienceSpring?: string
   readonly experienceDemonology?: string
   readonly experiencePrimalFaerie?: string
-  readonly experienceStronghold?: string
+  readonly experienceStronghold?: string | undefined
   readonly deathBlowCRT?: unknown
   readonly throwOnError?: boolean
 }

@@ -1797,3 +1797,11 @@ sont identiques. Les 22 cas des trois suites passent, dont le rejeu exact
 des quatre cas migrés. Le projet qualité strict et le lint passent.
 Le lot compte 81 ports et laisse 1055 fichiers JavaScript actifs.
 Poursuivre la troisième vague avant qualification du lot groupé.
+
+Les contrats de transition et de compilation d’expérience acceptent
+l’absence explicite déjà gérée par leurs implémentations. Les 16 cas
+Node passent avec les mêmes noms et le module de transition est émis
+à l’identique. Les projets navigateur et qualité stricts passent.
+Le témoin d’appui long passe en reprise mécanique avec son cas unique.
+Il reste réservé à la troisième vague jusqu’à son intégration groupée.
+Les 1063 fichiers gelés ont été vérifiés sans différence depuis `08b83da7`.
