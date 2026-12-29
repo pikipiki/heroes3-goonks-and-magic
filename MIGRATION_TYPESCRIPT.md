@@ -1344,3 +1344,7 @@ Le correctif du premier lot `4d2e9013` a passé son précontrôle.
 Sa [qualification 52492400395](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52492400395)
 précède la publication Pages et Safari. Le deuxième lot poursuit les
 ports soumis au filtre d’équivalence et au rejeu de leurs tests.
+
+Un rejeu ciblé hors publication compare le parcours des cartes hébergées
+en JavaScript et TypeScript sur le même moteur natif Linux et les mêmes
+données versionnées.

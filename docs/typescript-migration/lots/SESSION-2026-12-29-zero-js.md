@@ -995,3 +995,9 @@ optionnelle. Le candidat mécanique du démarrage des cartes hébergées
 passe le type strict, le lint et l’équivalence d’AST. Son rejeu reste
 à faire avec le serveur Linux qualifié. Le serveur macOS disponible
 s’arrête avant le catalogue faute de ressources CONFIG/FILESYSTEM.
+
+La branche `evidence/zero-js-tools-hosted-map-261229` isole le rejeu
+des deux entrées du parcours des cartes hébergées. Le workflow vérifie
+l’archive du serveur compilé sur `6c5dcf5f`, les quatre arbres Git
+d’entrée, l’identité des deux sources et la sortie des deux exécutions.
+Intégrer seulement le port au deuxième lot si le rejeu passe.

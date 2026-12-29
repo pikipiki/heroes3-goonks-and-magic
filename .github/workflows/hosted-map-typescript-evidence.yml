@@ -1,0 +1,71 @@
+name: Replay the hosted map test before and after the TypeScript port
+on:
+  push:
+    branches: ['evidence/zero-js-tools-hosted-map-261229']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      DONOR: 6c5dcf5f687b2a6db39fe7831ec3efc8d66e884b
+      SERVER_ARTIFACT: '18129229775'
+      SERVER_DIGEST: 2bc58d2635e429cf1d31256f9c965e7edde5bdc7121904abad5c3d1fa859aa5e
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 15
+          sparse-checkout: |
+            /*
+            !/outputs/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.23.5'
+      - name: Verify the native server and game inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for folder in work/vcmi-wasm game-data mod maps; do
+            test "$(git rev-parse "$DONOR:$folder")" = "$(git rev-parse "HEAD:$folder")"
+          done
+          archive="$RUNNER_TEMP/qualified-match-server.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$SERVER_ARTIFACT/zip" > "$archive"
+          printf '%s  %s\n' "$SERVER_DIGEST" "$archive" | sha256sum --check
+          server="$RUNNER_TEMP/native"
+          mkdir "$server"
+          unzip -q "$archive" -d "$server"
+          cd "$server"
+          test "$(cat source-sha.txt)" = "$DONOR"
+          sha256sum --check server.sha256
+          tar -xf server.tar
+          test -x install/bin/vcmiserver
+          if ldd install/bin/vcmiserver | grep -q 'not found'; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends libboost-date-time-dev libboost-filesystem-dev libboost-locale-dev libboost-program-options-dev libminizip-dev libtbb-dev
+          fi
+      - name: Compare both executions on the same server
+        run: |
+          set -euo pipefail
+          export GOONK_MATCH_SERVER="$RUNNER_TEMP/native/install/bin/vcmiserver"
+          proof="$RUNNER_TEMP/hosted-map-proof"
+          mkdir "$proof"
+          source=work/browser-tests/hosted-map-starts-e2e
+          git show "$DONOR:$source.mjs" | cmp - "$source.mjs"
+          cmp "$source.mjs" "$source.mts"
+          for extension in mjs mts; do
+            node "$source.$extension" | tee "$proof/$extension.log"
+            grep -E '^PASS [0-9]+ hosted maps start, 2 known failures remain$' "$proof/$extension.log"
+          done
+          cmp "$proof/mjs.log" "$proof/mts.log"
+          sha256sum "$source.mjs" "$source.mts" > "$proof/sources.sha256"
+          printf '%s\n' "$GITHUB_SHA" > "$proof/source-sha.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hosted-map-typescript-parity
+          path: ${{ runner.temp }}/hosted-map-proof
+          if-no-files-found: error
