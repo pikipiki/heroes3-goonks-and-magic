@@ -10,12 +10,12 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 1136 fichiers JavaScript actifs. Les preuves exactes sont
 [Pages 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
-Le deuxième lot est poussé sur `7b137da8b` avec 42 ports et 1094 fichiers
+Le deuxième lot est poussé sur `655293e0b` avec 51 ports et 1085 fichiers
 actifs. La branche de reprise est `migration/zero-js-tools-ready-261229`.
-Le deuxième essai Flash confirme 13 ports sur 20 et 33 cas Node.
-Le port DOM repris après deux corrections conserve deux cas.
-Le [troisième essai](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52530110331)
-a démarré avec 20 fichiers distincts et 136 cas de référence.
+Le deuxième essai Flash confirme 13 ports sur 20. Le troisième
+confirme neuf ports sur 20 et 94 cas à l’identique. Le
+[quatrième essai](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52535172265)
+utilise des extraits de code ancrés sur 20 fichiers distincts et 75 cas de référence.
 La vague de 50 attend 15 réussites.
 Les six lots d’architecture attendent la clôture publiée de P10.
 

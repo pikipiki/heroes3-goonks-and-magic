@@ -920,3 +920,16 @@ au moins 15 réussites rejouées. Le format par extraits est prêt
 sur `a9af759`, avec 43 tests privés et les mêmes contrôles
 d’AST, de format, de strict et de lint. Il est disponible pour
 un prochain essai si le troisième reste sous le seuil.
+
+La branche de reprise est poussée sur `655293e0b` avec 51 ports
+et 1085 fichiers actifs. Le troisième essai Flash se termine à
+neuf réussites sur 20. Les 94 cas des neuf ports, le strict et
+le contrôle des 1063 fichiers gelés passent. Le
+[quatrième essai par extraits](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52535172265)
+est actif sur 20 autres fichiers et 75 cas de référence, après
+la passe mécanique. Son harnais `a9af759` garde les 43 tests
+privés verts. Son lanceur est
+`run-essai-par-extraits-when-needed.sh` dans le dossier de
+preuves local. Rejouer son résultat après deux corrections au
+maximum et construire une vague de 50 distincte si le seuil de
+15 est franchi. La publication reste `de105178`.
