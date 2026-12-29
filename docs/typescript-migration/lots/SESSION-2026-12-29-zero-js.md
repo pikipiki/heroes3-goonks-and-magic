@@ -1372,3 +1372,12 @@ vague ne livre aucun port admissible. Le rejeu anticipé de l’appui long
 valide son cas unique. Garder la source en place pour la troisième vague
 et consolider le témoin après ses reçus. Les 1063 fichiers gelés ont
 été comparés depuis `08b83da7` sans différence.
+
+Sur `9b691b823` et `3d235802a`, la passe mécanique infère les tableaux
+alimentés par des éléments typés et transmet ses propositions au
+préparateur DeepSeek. Sur 100 candidats, 16 ont moins de diagnostics
+de tableaux implicites que dans la passe précédente. Trois offres
+de contrôle passent de 73 à 51 diagnostics avec 16 annotations.
+Les 27 cas ciblés, le strict et le pré-commit passent. Le lot reste
+à 81 ports. Les deux premiers groupes de la troisième vague ne
+livrent aucun port admissible. Le groupe `52581102661` est lancé.
