@@ -7,8 +7,9 @@ import {
   tapBattleCell,
 } from './mobile-battle-surface-fixtures.mjs'
 import { installMobileEnv } from './mobile-fixtures.mjs'
+import type { BrowserEnvironment } from './mobile-fixtures.mjs'
 
-let environment
+let environment: BrowserEnvironment | undefined
 
 afterEach(() => {
   vi.clearAllTimers()

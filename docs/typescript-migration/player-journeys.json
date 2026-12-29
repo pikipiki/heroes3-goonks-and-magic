@@ -3753,7 +3753,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-battle-long-press.dom.test.mjs",
+            "file": "tests/quality/mobile-battle-long-press.dom.test.mts",
             "test": "opens and releases the native battle inspection without issuing an attack"
           }
         ]

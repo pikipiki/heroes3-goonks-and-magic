@@ -9,28 +9,61 @@ import {
   repositoryPath,
 } from '../../tools/migration-harness/import-guard-paths.mjs'
 
-const compiler = createRequire(
+type Permission = {
+  kind: string
+  specifier: string
+  extra?: boolean
+}
+
+type Baseline = {
+  path: string
+  sha256: string
+  text: string
+}
+
+type WritePolicy = {
+  path: string
+  baseline: Baseline
+  allow: Permission[] | null
+}
+
+type Manifest = {
+  tracked: string[]
+  writes: [WritePolicy]
+}
+
+const compiler: unknown = createRequire(
   resolve(process.cwd(), 'tests/quality/package.json'),
 )('typescript')
 
-const hash = (text) => createHash('sha256').update(text, 'utf8').digest('hex')
+const hash: (text: string) => string = (text) =>
+  createHash('sha256').update(text, 'utf8').digest('hex')
 
 const text = 'export const value = 1;'
 const destination = 'src/base.mts'
 const source = 'src/base.mjs'
 const baseline = { path: source, sha256: hash(text), text }
 
-const manifest = () => ({
+const manifest: () => Manifest = () => ({
   tracked: [source, 'src/peer.mjs'],
   writes: [{ path: destination, baseline: { ...baseline }, allow: [] }],
 })
 
-const candidates = () => [{ path: destination, text }]
+const candidates: () => { path: string; text: string }[] = () => [
+  { path: destination, text },
+]
 
-const validate = (plan, files = candidates(), typeScript = compiler) =>
-  validateCandidateImports(typeScript, plan, files)
+const validate: (
+  plan: unknown,
+  files?: unknown,
+  typeScript?: unknown,
+) => ReturnType<typeof validateCandidateImports> = (
+  plan,
+  files = candidates(),
+  typeScript = compiler,
+) => validateCandidateImports(typeScript, plan, files)
 
-function checkPolicy(update, reason) {
+function checkPolicy(update: (plan: Manifest) => void, reason: RegExp): void {
   const plan = manifest()
 
   update(plan)
@@ -88,28 +121,28 @@ test('rejects unsafe path segments and invalid nested specifiers before resoluti
 })
 
 test('rejects malformed or overlapping path inventories', () => {
-  checkPolicy((plan) => {
+  checkPolicy((plan: { tracked: string[] | null }) => {
     plan.tracked = null
   }, /invalid path list/)
-  checkPolicy((plan) => {
+  checkPolicy((plan: { tracked: string[] }) => {
     plan.tracked.push('src')
   }, /overlapping paths/)
-  checkPolicy((plan) => {
+  checkPolicy((plan: { tracked: string[] }) => {
     plan.tracked.push('src/base.mts/details.ts')
   }, /overlapping paths/)
 })
 
 test('validates explicit import permission schemas and rejects duplicate permissions', () => {
-  checkPolicy((plan) => {
+  checkPolicy((plan: { writes: [{ allow: Permission[] | null }] }) => {
     plan.writes[0].allow = null
   }, /invalid explicit import permissions/)
-  checkPolicy((plan) => {
+  checkPolicy((plan: { writes: [{ allow: Permission[] | null }] }) => {
     plan.writes[0].allow = [{ kind: 'runtime', specifier: 'pkg' }]
   }, /invalid import permission schema/)
-  checkPolicy((plan) => {
+  checkPolicy((plan: { writes: [{ allow: Permission[] | null }] }) => {
     plan.writes[0].allow = [{ kind: 'static', specifier: 'pkg', extra: true }]
   }, /invalid import permission schema/)
-  checkPolicy((plan) => {
+  checkPolicy((plan: { writes: [{ allow: Permission[] | null }] }) => {
     plan.writes[0].allow = [
       { kind: 'static', specifier: 'pkg' },
       { kind: 'static', specifier: 'pkg' },
