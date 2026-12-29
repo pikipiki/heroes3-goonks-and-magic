@@ -88,17 +88,20 @@ sont verts sur `a7dc665f`. Le rapprochement couvre 1 071 fichiers à 100 %
 aux quatre mesures. Le parcours plein écran inclut le module extrait.
 Le commit `dad502f5` ramène le total à **4 fichiers sur 35**. Sa
 [publication Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52411709141)
-et son essai Safari doivent le confirmer. Le port complet de `mobile.mjs`
-reste différé.
+et son [essai Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52414356823)
+sont verts. Le port complet de `mobile.mjs` reste différé.
 
 Le lot 4 déplace le chargeur moteur vers TypeScript et génère le catalogue
 de démarrage temporaire depuis ses 1 417 lectures initiales et 17 lectures
 de jeu. Le compilateur vérifie la sortie et le linter exige son chemin
 sous `generated/`. Les tableaux émis sont identiques à l’original. Il reste
-2 fichiers sur 35 dans le checkout du lot 4, `mobile.mjs` différé et le
-worker proposé pour l’exception de distribution. Le précontrôle porte sur
-le socle `dad502f5`. Pages et Safari doivent confirmer le lot mobile avant
-la publication du démarrage, après la qualification du code exact. Le test
+**2 fichiers sur 35** dans ce commit de publication. `web/mobile.mjs` est
+différé après trois blocages. Le [registre G0](docs/typescript-migration/g0-scope-registry.md)
+propose de conserver `web/coi-serviceworker.js` comme code tiers intact.
+La [qualification exacte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52415535504)
+est verte sur `8c229cb9`, avec 1072 fichiers à 100 % aux quatre mesures.
+Pages et Safari doivent confirmer ce commit. Le [relais de clôture](https://github.com/pikipiki/heroes3-goonks-and-magic/tree/relay/p04-p05-p07-261229)
+sera actualisé après les deux validations sans nouvelle publication. Le test
 qui régénère tous les modules à cache froid conserve ses assertions et
 reçoit un délai maximal propre au test après un dépassement en CI.
 

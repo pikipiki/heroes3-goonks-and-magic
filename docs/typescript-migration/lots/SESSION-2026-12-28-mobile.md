@@ -120,3 +120,8 @@ ajoute les empreintes des preuves et le relais. Il reste 4 fichiers sur 35.
 Vérifier Pages et Safari de ce commit. Le lot démarrage part ensuite de ce
 socle. Les deux brouillons conservés de `mobile.mjs` restent différés et
 le worker tiers attend la décision sur l’exception proposée.
+
+[GitHub Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52411709141)
+a publié et vérifié `dad502f5`. Le [parcours Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52414356823)
+a passé sur cette révision. Le lot mobile est terminé avec 4 fichiers sur
+35. Le port complet de `mobile.mjs` est différé et ses brouillons conservés.

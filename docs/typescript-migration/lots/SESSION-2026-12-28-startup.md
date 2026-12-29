@@ -60,3 +60,17 @@ leurs sources. La relance isolée passe, puis l’assemblage fait remonter
 le dépassement dans le rapport. L’assertion intégrale est conservée. Son
 délai maximal individuel passe à 60 secondes pour tenir compte du cache
 froid et de la charge des runners. Précontrôler ce nouveau commit de test.
+
+## Qualification et publication du démarrage
+
+La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52415535504)
+est verte sur `8c229cb9`. Le rapprochement authentifié couvre 1072
+fichiers à 100 % aux quatre mesures. Le lot précédent est en ligne et son
+parcours Safari est vert dans `52414356823`. Le commit de publication
+reprend le code exact, les empreintes des preuves et le relais. Il reste
+2 fichiers sur 35.
+
+Vérifier Pages et le Safari automatique. Consigner leurs preuves dans le
+[relais de clôture](https://github.com/pikipiki/heroes3-goonks-and-magic/tree/relay/p04-p05-p07-261229).
+Le port de `mobile.mjs` est différé après trois blocages et le registre G0
+propose une exception pour le worker tiers laissé intact.
