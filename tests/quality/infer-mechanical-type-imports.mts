@@ -11,7 +11,11 @@ import type {
   TypeChecker,
 } from 'typescript'
 
-const MISSING_TYPE_NAME = new Set([2304, 2552])
+const MISSING_TYPE_NAME = new Set([2304, 2503, 2552])
+
+function typeRoot(name: typescript.EntityName): typescript.Identifier {
+  return typescript.isQualifiedName(name) ? typeRoot(name.left) : name
+}
 
 function unresolvedTypeNames(
   source: SourceFile,
@@ -23,10 +27,9 @@ function unresolvedTypeNames(
 
   function collect(node: Node): void {
     if (typescript.isTypeReferenceNode(node)) {
-      const { typeName } = node
-      const unresolved = offsets.has(typeName.getStart(source))
-      if (unresolved && typescript.isIdentifier(typeName)) {
-        names.add(typeName.text)
+      const root = typeRoot(node.typeName)
+      if (offsets.has(root.getStart(source))) {
+        names.add(root.text)
       }
     }
 
@@ -44,7 +47,10 @@ function exportedType(symbol: Symbol, checker: TypeChecker): boolean {
   const alias = (symbol.flags & typescript.SymbolFlags.Alias) !== 0
   const declaration = alias ? checker.getAliasedSymbol(symbol) : symbol
 
-  return (declaration.flags & typescript.SymbolFlags.Type) !== 0
+  const typeOrNamespace =
+    typescript.SymbolFlags.Type | typescript.SymbolFlags.Namespace
+
+  return (declaration.flags & typeOrNamespace) !== 0
 }
 
 function typePaths(

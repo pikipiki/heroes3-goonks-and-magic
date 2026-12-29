@@ -60,3 +60,17 @@ test.each([
 ])('leaves %s for review', (_label, original) => {
   expect(annotate(original)).toBe(original)
 })
+
+test('imports the namespace of an inferred qualified type', () => {
+  const original = `import { Linter } from 'eslint'
+export function inspect(rule) {
+  return { linter: new Linter(), rule }
+}`
+  const annotated = original.replace('(rule)', '(rule: Rule.RuleModule)')
+  const candidate = annotate(annotated)
+  const project = virtualProject(new Map([[FILENAME, candidate]]), OPTIONS)
+
+  expect(candidate).toContain('import type { Rule } from "eslint"')
+  expect(sameErasedModule(original, candidate)).toBe(true)
+  expect(project.getSemanticDiagnostics()).toEqual([])
+})

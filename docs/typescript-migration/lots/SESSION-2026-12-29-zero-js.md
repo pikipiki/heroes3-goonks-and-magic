@@ -1494,3 +1494,22 @@ ESLint. Trois suites de caractérisation ont rejoué 85 cas verts,
 avec le strict du projet qualité. Réutiliser ces contrats dans
 l’essai de tests suivant. Les diagnostics résiduels portent sur
 la configuration du linter et l’import de son espace de types.
+
+## Ouverture des vagues à huit réussites sur vingt
+
+Le troisième essai a confirmé 9 ports et 94 cas après rejeu. Ce
+résultat ouvre les vagues de 50. Le quatrième essai conserve tous
+ses reçus et ses offres. Son groupe GitHub 52537579522 se termine
+avant le premier envoi suivant. Le dossier local `vague50-seuil8`
+regroupe les 50 fichiers distincts, leur passe mécanique et les
+diagnostics stricts pour les offres par extraits. Le script
+`run-vague50-seuil8.sh` authentifie la preuve de zéro réservation
+ouverte avant de l’envoyer. Il laisse les cinq ports provisoires du
+quatrième essai à rejouer sur leur source d’origine.
+
+Après deux corrections par fichier au maximum, retenir tout port
+qui passe strict, AST effacé, lint et rejeu exact. Reporter les
+autres jusqu’au typage des contrats partagés. Préparer en parallèle
+la sélection suivante. L’outillage de la passe mécanique résout
+aussi les espaces de noms des types qualifiés depuis les modules
+déjà importés. Les cinq témoins du mécanisme et le strict passent.

@@ -29,10 +29,13 @@ refusée aux deux tours de correction. Préserver les dépenses déjà
 comptabilisées. Si le service devient indisponible durablement ou que
 son solde est épuisé, le consigner et reprendre directement.
 
-Relancer un pilote de 20 tests après le traitement des helpers.
-L’objectif est 16 réussites sur 20. Déclencher les vagues de 50 à
-partir de 15 réussites sur 20 après les deux corrections possibles,
-avec une passe mécanique gratuite en amont. Pour chaque port,
+Le seuil d’ouverture des vagues de 50 est de 8 réussites sur 20.
+Le troisième essai a confirmé 9 ports et 94 cas. Lancer les vagues
+dès le rapprochement du groupe 52537579522, avec une passe mécanique
+gratuite, les diagnostics TypeScript exacts au premier appel et les
+offres par extraits. Après au plus deux corrections, intégrer les
+ports vérifiés et mettre les autres de côté pour un nouveau passage
+après typage des aides partagées. Pour chaque port,
 vérifier le strict, le lint et ses références, l’AST effacé et le
 nombre exact des tests exécutés et réussis. Qualifier et publier
 des lots de 150 à 300 avec une seule vérification complète, une
