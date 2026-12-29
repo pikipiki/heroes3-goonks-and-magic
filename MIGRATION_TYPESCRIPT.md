@@ -1262,3 +1262,8 @@ La branche du deuxième lot est poussée sur `7b22bc6a0` avec
 d’autorisations de l’équipement récupère quatre cas à l’identique.
 La passe mécanique complète les imports de types résolus depuis
 les dépendances existantes. Ses 33 cas ciblés passent.
+
+Les trois vagues déjà préparées s’enchaînent automatiquement
+après rapprochement du registre. Leur intégration et leur relais
+sont suivis dans la fiche de session. Les preuves individuelles
+précèdent le commit de chaque vague sur la branche de reprise.

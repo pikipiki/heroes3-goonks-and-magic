@@ -1005,3 +1005,21 @@ de référence, avec une passe gratuite sur chacun des 150 dossiers.
 Le lanceur de la troisième sélection attend la deuxième. Les
 contrats ERA, React et visuels sont poussés sur `bf445e94d`.
 Le groupe 52537579522 continue à rapprocher sa réservation.
+
+## Reprise du matin
+
+Les trois lanceurs séquentiels restent actifs. Dans
+`/private/tmp/goonk-261229-deepseek-flash-v3`, le script
+`consigner-vagues-nocturnes.py` attend leurs résultats rejoués.
+Il intègre sur la branche P09 avec les contrôles stricts et le
+hook Git, puis pousse la fiche sur `relay/zero-js-261229`.
+Chaque dossier `reponses` conserve les numéros GitHub dans
+`tour-*-vague-*/run.json`, les verdicts et les tests exacts.
+Le fichier `integration-poussee.json` enregistre les deux commits.
+
+Vérifier ces preuves et le dernier relais avant tout nouvel
+envoi. Si un groupe est encore ouvert, attendre sa réconciliation.
+Après deux corrections, différer les échecs et travailler les
+contrats communs. Qualifier et publier le lot groupé après
+vérification de ses diffs et de son code exact. La version
+publique de référence est toujours `de105178`.
