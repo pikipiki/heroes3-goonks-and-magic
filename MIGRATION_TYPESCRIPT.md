@@ -1305,3 +1305,11 @@ hébergé sans clé conserve le même refus. Les 12 cas Vitest et les
 trois cas Node gardent leurs résultats. Le module atteint 100 %
 aux quatre mesures. Le registre ERA garde ses empreintes historiques
 et vérifie aussi le nouveau fichier.
+
+Le lanceur du test natif de campagne passe en TypeScript avec le
+même AST exécutable. Le [rejeu Linux 52488401437](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52488401437)
+a exécuté les deux versions sur `eb7a425d` avec AddressSanitizer et
+UndefinedBehaviorSanitizer. Chaque lanceur garde un cas exécuté et
+réussi. Le reçu `18131460787` a l’empreinte `ed5be48b3be54ec8f7ef8928ca1e37e6a52b8bbedcadcca764f468e02b8ab51a`.
+Les deux rapports ERA gardent leurs SHA historiques. Le registre de
+parité lie le lanceur typé à l’empreinte vérifiée.

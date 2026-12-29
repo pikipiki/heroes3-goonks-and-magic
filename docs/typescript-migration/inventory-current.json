@@ -19706,5 +19706,16 @@
     "control": "vitest",
     "evidence": "Contrôle Vitest de la page produite.",
     "javascriptPredecessor": "scripts/page.mjs"
+  },
+  "tests/era-henchmen-campaign.test.mjs": {
+    "owner": "quality",
+    "role": "removed",
+    "evidence": "Lanceur natif migré avec parité du témoin Linux."
+  },
+  "tests/era-henchmen-campaign.test.mts": {
+    "owner": "quality",
+    "role": "active_test",
+    "evidence": "Parité ASan et UBSan sur GitHub Actions 52488401437, reçu 18131460787.",
+    "javascriptPredecessor": "tests/era-henchmen-campaign.test.mjs"
   }
 }

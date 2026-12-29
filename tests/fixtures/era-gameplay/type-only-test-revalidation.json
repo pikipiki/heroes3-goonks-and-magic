@@ -7,6 +7,10 @@
     "sourceSha256": "ffa8b025c4ea0476ca5956921e17876d2aa7d7a0f6ee3018d26a5839ed70bd94",
     "targetSha256": "f0a46b3b76e8aa3f10b7eab671582ec7a1d33bdb393d18ba88f6593cf58a7455"
   },
+  "tests/era-henchmen-campaign.test.mjs": {
+    "sourceSha256": "8dd9f88c496eb7982abc531070e70cc3132217469e7750cdbdc7a9a0766d226e",
+    "targetSha256": "89a6ee2b4a40885165fc8b57386e05dc485c51d609f30ca777bbe0fcc3026803"
+  },
   "tests/era-income-rules-native.test.mjs": {
     "sourceSha256": "967bb5fafb900c234783d83f4189d2cd42f279e7065f81205c29e4aa43a94b3c",
     "targetSha256": "e7c65255a7fc6d4a1efdabcc2b5dde0e8f19b4cca69fa418ac7e5c95cf5b4bf6"
