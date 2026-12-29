@@ -11713,11 +11713,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/army-transfer.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/army-upgrades.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -11861,11 +11856,6 @@
   },
   "tests/quality/battle-target-picker.dom.test.mts": {
     "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/battle-vertical-geometry.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -13706,11 +13696,6 @@
   "tests/quality/network-limit-fixture.mjs": {
     "evidence": "tests/quality/engine-startup.test.mjs:3 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "tests/quality/new-building.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
     "role": "active_test"
   },
   "tests/quality/no-click-only-static-control.mts": {
@@ -19329,5 +19314,23 @@
     "control": "vitest",
     "javascriptPredecessor": "scripts/install-ui-hook.mjs",
     "evidence": "AST identique, cinq cas Node et quatre cas Vitest identiques et réussis, avec couverture complète."
+  },
+  "tests/quality/battle-vertical-geometry.dom.test.mts": {
+    "evidence": "Reprise de la PR avec import d’origine conservé, AST et résultats Vitest identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/battle-vertical-geometry.dom.test.mjs"
+  },
+  "tests/quality/army-transfer.test.mts": {
+    "evidence": "Reprise de la PR avec import d’origine conservé, AST et résultats Vitest identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/army-transfer.test.mjs"
+  },
+  "tests/quality/new-building.test.mts": {
+    "evidence": "Reprise de la PR avec import d’origine conservé, AST et résultats Vitest identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/new-building.test.mjs"
   }
 }

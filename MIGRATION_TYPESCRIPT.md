@@ -945,3 +945,9 @@ gelé ne relève aucun écart. Le constructeur TypeScript du catalogue
 produit son HTML et son bundle avec la source générée des portraits.
 Le parcours archivé garde son assertion historique sur le bouton
 Retour. Les compositions actuelles suivent leurs parcours Storybook.
+
+P09 compte 103 suites préparées, dont les trois dernières des PR #226
+et #228. Les imports d’origine retrouvent le même module et les 20 cas
+Vitest gardent leurs résultats. Le contrat de sélection verticale rend
+le type de la valeur portée par les zones et marqueurs. Le JavaScript
+produit est identique octet pour octet.

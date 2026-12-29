@@ -1,15 +1,15 @@
 import type { BattlePoint, BattleUnit } from './battle-state.mjs'
 
-export interface UnitArea {
-  readonly unit: BattleUnit
+export interface UnitArea<Picked = BattleUnit> {
+  readonly unit: Picked
   readonly left: number
   readonly right: number
   readonly top: number
   readonly bottom: number
 }
 
-export interface UnitMarker extends BattlePoint {
-  readonly unit: BattleUnit
+export interface UnitMarker<Picked = BattleUnit> extends BattlePoint {
+  readonly unit: Picked
   readonly r: number
 }
 
@@ -60,11 +60,11 @@ export function animatedBattlePosition(
   }
 }
 
-export function pickVerticalUnit(
+export function pickVerticalUnit<Picked>(
   point: BattlePoint,
-  units: readonly UnitArea[],
-  markers: readonly UnitMarker[] = [],
-): BattleUnit | undefined {
+  units: readonly UnitArea<Picked>[],
+  markers: readonly UnitMarker<Picked>[] = [],
+): Picked | undefined {
   const [marker] = markers
     .map((item) => ({
       ...item,
