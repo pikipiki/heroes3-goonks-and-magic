@@ -2154,3 +2154,12 @@ Deux expressions du préparateur sont clarifiées pour satisfaire
 le contrôle de lisibilité. Le projet qualité, la référence des
 commentaires et la vérification des signaux du navigateur passent
 localement.
+
+Le rejeu public des suites est vert sur `bf48ba545`
+([52634255037](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52634255037)).
+Le rejeu de couverture précédent a dépassé les délais existants
+dans trois suites utilisant le compilateur TypeScript. Le prochain
+précontrôle répartit les fichiers sur huit shards et limite chaque
+machine à un processus Vitest. Le regroupement des rapports vérifie
+les mêmes fichiers et les mêmes seuils. Qualifier les 93 ports
+après succès du précontrôle complet sur la révision exacte.

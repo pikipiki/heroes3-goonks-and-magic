@@ -4,6 +4,15 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## Contrôle du lot séparé de 93 ports
+
+Le lot séparé de 93 ports ramènera l’inventaire à 1043 fichiers
+JavaScript actifs. Le rejeu public des suites passe sur `bf48ba545`.
+Le dernier contrôle de couverture a rencontré des délais de tests
+sous charge. Le prochain précontrôle répartit les mêmes fichiers
+sur huit machines avec un seul processus Vitest par machine.
+Les assertions, délais par test et seuils finaux restent identiques.
+
 ## Priorité du 29 décembre pour la suite P08 à P10
 
 La préparation auditée compte 90 ports et 1046 fichiers JavaScript

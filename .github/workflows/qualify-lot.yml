@@ -68,7 +68,7 @@ jobs:
           run="$(sed -n "s/.*COVERAGE_EVIDENCE_RUN: '\([0-9]*\)'$/\1/p" .github/workflows/pages.yml)"
           previous="$(sed -n 's/.*COVERAGE_EVIDENCE_SHA: \([0-9a-f]\{40\}\)$/\1/p' .github/workflows/pages.yml)"
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" | jq -e --arg revision "$previous" '.head_sha == $revision and .conclusion == "success"'
-          echo 'shards=[1,2,3,4]' >> "$GITHUB_OUTPUT"
+          echo 'shards=[1,2,3,4,5,6,7,8]' >> "$GITHUB_OUTPUT"
           if [ "$COVERAGE_ONLY" != true ]; then
             preflight="$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/preflight-lot.yml/runs" \
               -f head_sha="$GITHUB_SHA" -f event=push -f status=success \
@@ -174,7 +174,7 @@ jobs:
           reporter="$RUNNER_TEMP/qualify-coverage-files.mts"
           git show "$GITHUB_SHA:tests/quality/qualify-coverage-files.mts" > "$reporter"
           git rev-parse HEAD > "$RUNNER_TEMP/measure/measured-sha.txt"
-          node_modules/.bin/vitest run --shard="$SHARD/$total" --maxWorkers=2 --reporter=default --reporter=blob --outputFile.blob="$RUNNER_TEMP/measure/report.json" --reporter="$reporter" --coverage --coverage.thresholds.lines=0 --coverage.thresholds.statements=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0
+          node_modules/.bin/vitest run --shard="$SHARD/$total" --maxWorkers=1 --reporter=default --reporter=blob --outputFile.blob="$RUNNER_TEMP/measure/report.json" --reporter="$reporter" --coverage --coverage.thresholds.lines=0 --coverage.thresholds.statements=0 --coverage.thresholds.functions=0 --coverage.thresholds.branches=0
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ !cancelled() }}
         with:
