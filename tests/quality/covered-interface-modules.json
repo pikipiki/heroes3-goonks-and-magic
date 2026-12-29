@@ -49,6 +49,7 @@
   "generated/web/mobile-chrome.mjs",
   "generated/web/mobile-combat-orders.mjs",
   "generated/web/mobile-combat-panel.mjs",
+  "generated/web/mobile-engine-controls.mjs",
   "generated/web/mobile-engine-events.mjs",
   "generated/web/mobile-game-views.mjs",
   "generated/web/mobile-mount-parts.mjs",

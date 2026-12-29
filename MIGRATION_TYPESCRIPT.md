@@ -110,8 +110,8 @@ Le suivi des recrutements, les champs de quantité, le panneau de combat,
 l’inspection des unités, la liaison des boutons et la mise à jour des écrans
 sont également typés. Le montage construit la coque et les surfaces dans un
 module strict et partage un modèle pour l’état natif, les sélections et la
-caméra. L’affichage du combat, son changement d’orientation et l’installation
-des vues de jeu sont également typés.
+caméra. L’affichage du combat, son changement d’orientation, l’installation
+des vues et le branchement des commandes natives sont également typés.
 Le montage mobile reste le premier lot à publier.
 
 ## Conversion des 35 fichiers restants de P04, P05 et P07

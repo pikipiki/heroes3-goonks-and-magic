@@ -152,8 +152,11 @@ passent. `mobile-battle-display` regroupe l’affichage du combat, les
 réorientations et le suivi de la caméra. Les 297 tests du nouveau passage
 couvrent ce module à 100 % aux quatre mesures. `mobile-game-views` initialise
 les vues de jeu dans le même ordre. Les 297 tests du nouveau passage couvrent
-ce module à 100 % aux quatre mesures. Prochaine action, raccorder les commandes
-du moteur et l’entrée tactile préparées dans `src/browser/mobile-engine-controls.mts`.
+ce module à 100 % aux quatre mesures. `mobile-engine-controls` raccorde les
+commandes du moteur, leurs accusés, le pointeur et les notifications. Les 297
+tests du nouveau passage couvrent ce module à 100 % aux quatre mesures.
+Prochaine action, raccorder les gestes, les images du moteur et le viewport
+préparés dans `src/browser/mobile-playfield.mts`.
 
 ## Tri des pull requests
 

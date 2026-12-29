@@ -1,17 +1,14 @@
 import { creaturePreviews } from './engine/engine-pictures.mjs'
-import { panMap, sendOrder } from './engine/engine-gate.mjs'
+import { sendOrder } from './engine/engine-gate.mjs'
 import { bindMobileViewportLifecycle } from './mobile-viewport-lifecycle.mjs'
 import {
   createMobileStateGate,
   requestMobileDisplay,
   watchMobileEngine,
-  watchMobileNotice,
 } from './mobile-engine-events.mjs'
-import { createConstructionWait, createHeroMoveWait } from './screen-orders.mjs'
 import { orderCodes } from './engine/order-codes.mjs'
 import { escapeUI as escape } from './ui/primitives.mjs'
 import { createPanelMount } from './ui/material-components.mjs'
-import { createLoadingState } from './loading-state.mjs'
 import { setClickHandler } from './ui/material-components.mjs'
 import { registerMobileMount } from './mobile-shell-mount.mjs'
 import { mountMobileParts } from './mobile-mount-parts.mjs'
@@ -27,15 +24,12 @@ import {
 } from './hero-transition.mjs'
 import { createHeroExchange } from './hero-exchange.mjs'
 import { watchHeroMovement } from './hero-movement.mjs'
-import { createNewBuilding } from './new-building.mjs'
 import { addReleaseStyles } from './release-styles.mjs'
-import { createMenuLaunch } from './menu-launch.mjs'
 import { translate } from './i18n.mjs'
 import {
   bindMobilePortraitFallback,
   createMobileArtwork,
 } from './mobile-artwork.mjs'
-import { createActionFeedback } from './action-feedback.mjs'
 import { createArmySheet } from './army-sheet.mjs'
 import {
   bindMobileButtons,
@@ -43,11 +37,8 @@ import {
 } from './mobile-button-bindings.mjs'
 import { createRecruitmentBatch } from './recruitment-batch.mjs'
 import { createMobileBattleSelection } from './mobile-battle-selection.mjs'
-import { createMobilePointer } from './mobile-pointer.mjs'
-import { createMobileOrders } from './mobile-orders.mjs'
 import { createMobileChrome } from './mobile-chrome.mjs'
 import { createMobileNavigation } from './mobile-navigation.mjs'
-import { createMobileCombatOrders } from './mobile-combat-orders.mjs'
 import {
   createMobileBattleInspection,
   createMobileCombatPanel,
@@ -60,10 +51,8 @@ import {
 } from './mobile-screen-presentations.mjs'
 import { createMobileSceneActions } from './mobile-scene-actions.mjs'
 import { connectOverviewControls } from './map-overview-controls.mjs'
-import { createMapPan } from './mobile-viewport.mjs'
 import { createTownBuildingMenu } from './town-building-menu.mjs'
 import { battleCapabilities } from './battle-phase.mjs'
-import { protectTouchClicks } from './mobile-press.mjs'
 import { nativeBattleClose } from './battle-scene.mjs'
 import { createMobileSceneRenderer } from './mobile-scene-renderer.mjs'
 import { startMobileSceneFrames } from './mobile-scene-frame.mjs'
@@ -71,6 +60,10 @@ import { startMobileSceneFrames } from './mobile-scene-frame.mjs'
 import { createMobileMountState } from './mobile-mount-state.mjs'
 import { createMobileBattleDisplay } from './mobile-battle-display.mjs'
 import { createMobileGameViews } from './mobile-game-views.mjs'
+import {
+  createMobileEngineControls,
+  createMobileNativeInput,
+} from './mobile-engine-controls.mjs'
 
 function mount() {
   const {
@@ -119,74 +112,37 @@ function mount() {
     navMount,
   } = panels
   const model = createMobileMountState()
-  const feedback = createActionFeedback(root)
-  const loadingState = createLoadingState(root)
-  const launch = createMenuLaunch({
-    onChange: (value) => {
-      if (value?.failed) feedback.clear()
-      home.showLaunch(value)
-    },
-  })
-  setInterval(() => {
-    if (!document.hidden) launch.tick()
-  }, 500)
-  const heroMove = createHeroMoveWait(),
-    construction = createConstructionWait()
-  const newBuilding = createNewBuilding((buildingId) =>
-    portraitTown.highlight(buildingId),
-  )
-  const command = createMobileOrders({
-    current: () => model.engine,
-    construction,
-    forgetBuilding: () => newBuilding.forget(),
-    launch,
+  const {
     feedback,
-    beginTransition: (previousMode) => heroTransition.begin(previousMode),
-    sendOrder,
-  })
-  const combatOrders = createMobileCombatOrders({
-    current: () => model.engine,
+    loadingState,
+    launch,
+    heroMove,
+    construction,
+    newBuilding,
     command,
-    clearSelection: () => {
-      model.selectedPoint = null
-    },
-    clearBattleMove: () => {
-      model.battleMove = false
-    },
-    sheetOpen: () => !!mobileSheet.currentKind(),
+    combatOrders,
+  } = createMobileEngineControls({
+    root,
+    model,
+    home,
+    highlightBuilding: (buildingId) => portraitTown.highlight(buildingId),
+    beginTransition: (previousMode) => heroTransition.begin(previousMode),
+    currentSheet: () => mobileSheet.currentKind(),
     closeSheet,
-    refresh: () => {
-      renderBattlePanel()
-      controls()
-    },
+    renderBattlePanel: () => renderBattlePanel(),
+    renderControls: controls,
     notify: (message) => notify(message),
   })
   const { effectiveBattle } = combatOrders
-  let noticeEnd = Infinity
-  const mobilePointer = createMobilePointer()
-  const pointer = mobilePointer.send
-  setInterval(() => {
-    combatOrders.update()
-    if (Date.now() >= noticeEnd) toastMount.hide()
-    mobilePointer.expire()
-  }, 250)
-  const touches = protectTouchClicks(root, {
-    context: () =>
-      model.engine.mode +
-      ':' +
-      mobileSheet.currentKind() +
-      ':' +
-      model.engine.heroId +
-      ':' +
-      model.engine.activeStack,
+  const { mobilePointer, touches, mapPan, notify } = createMobileNativeInput({
+    root,
+    toast,
+    toastMount,
+    model,
+    currentSheet: () => mobileSheet.currentKind(),
+    refreshCombatOrders: combatOrders.update,
   })
-  const mapPan = createMapPan(panMap)
-  const notify = (text, duration = 2800) => {
-    toastMount.show()
-    toast.textContent = text
-    noticeEnd = Date.now() + duration
-  }
-  watchMobileNotice((text) => notify(text, Infinity))
+  const pointer = mobilePointer.send
   const battleDisplay = createMobileBattleDisplay({
     root,
     rootSize,
