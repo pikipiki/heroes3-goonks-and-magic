@@ -1,4 +1,15 @@
-import type { RichBattleState } from './mobile-battle-fixtures.types.mts'
+import type {
+  DefaultRichBattleState,
+  RichBattleState,
+} from './mobile-battle-fixtures.types.mts'
+
+export function buildRichBattleState(
+  overrides?: undefined,
+): DefaultRichBattleState
+
+export function buildRichBattleState(
+  overrides?: Readonly<Record<string, unknown>>,
+): RichBattleState
 
 export function buildRichBattleState(
   overrides: Readonly<Record<string, unknown>> = {},

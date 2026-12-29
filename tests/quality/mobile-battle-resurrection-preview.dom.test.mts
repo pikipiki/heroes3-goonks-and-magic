@@ -6,7 +6,7 @@ import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import { openBattleSurface } from './mobile-battle-surface-fixtures.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
 
-let environment
+let environment: ReturnType<typeof installMobileEnv> | undefined
 
 afterEach(() => {
   vi.clearAllTimers()

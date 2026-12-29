@@ -1767,3 +1767,11 @@ de 54 suites Node et 40 suites Vitest sert à compléter le tri.
 La deuxième vague a rejoué les deux cas du Dragonling de rouille et
 les trois cas du combat vertical. Ces deux ports attendent la revue
 consolidée après réconciliation des groupes suivants.
+
+La fixture de combat mobile précise que son état par défaut contient
+l’unité active en tête de liste. Les 79 cas des 23 suites utilisatrices
+passent. Le témoin d’aperçu de résurrection reprend son cas unique,
+sans changement de l’AST exécutable. Le deuxième lot atteint 76 ports
+et laisse 1060 fichiers JavaScript actifs. Les 34 autres fichiers de
+la première vague restent différés. Poursuivre la réconciliation
+de la deuxième vague avant de consolider ses offres validées.

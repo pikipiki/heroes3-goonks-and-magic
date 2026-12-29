@@ -76,3 +76,10 @@ export type RichBattleState = {
       }
   )[]
 }
+
+export type DefaultRichBattleState = Omit<RichBattleState, 'battleUnits'> & {
+  battleUnits: [
+    RichBattleState['activeUnit'],
+    ...RichBattleState['battleUnits'],
+  ]
+}
