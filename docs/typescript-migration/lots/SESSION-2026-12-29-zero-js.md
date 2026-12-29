@@ -1513,3 +1513,12 @@ autres jusqu’au typage des contrats partagés. Préparer en parallèle
 la sélection suivante. L’outillage de la passe mécanique résout
 aussi les espaces de noms des types qualifiés depuis les modules
 déjà importés. Les cinq témoins du mécanisme et le strict passent.
+
+Les lectures et visites du paquet de données sont typées. Le
+contrat du compilateur d’artefacts expose les options et distingue
+le succès avec patch du résultat sans patch. Les 24 cas Node des
+artefacts, les 11 cas de qualité du paquet et le strict passent.
+Le fichier ERA gelé est resté à l’octet près. La passe mécanique
+admet le témoin Wayfarer avec ce contrat. Retirer ce témoin de la
+sélection payante, conserver sa preuve et compléter le groupe
+avec un témoin distinct avant le départ.

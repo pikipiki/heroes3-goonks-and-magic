@@ -27,4 +27,11 @@ export function packBaseGame(
   options?: PackingOptions,
 ): PackedManifest
 
+export function readBaseGame(directory: string): PackedManifest
+
+export function visitBaseGame(
+  directory: string,
+  consume: (file: PackedFile, chunk: PackedChunk, bytes: Buffer) => void,
+): PackedManifest
+
 export function unpackBaseGame(directory: string, destination: string): void

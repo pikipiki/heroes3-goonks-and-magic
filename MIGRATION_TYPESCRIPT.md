@@ -1689,3 +1689,8 @@ des 32 suites mobiles et les 18 cas visuels passent.
 Les règles existantes de visibilité native et React exposent leur
 contrat ESLint à l’outillage de migration. Les 85 cas qui exercent
 ces règles passent avec leurs assertions d’origine.
+
+Les déclarations du paquet de données et de la compilation
+d’artefacts exposent leurs résultats aux tests. Les 35 cas ciblés
+passent, avec le strict de l’outillage et des tests. La passe gratuite
+reconnaît le témoin Wayfarer parmi les fichiers en préparation.
