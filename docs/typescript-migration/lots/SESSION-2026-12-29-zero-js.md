@@ -1170,3 +1170,12 @@ l’artefact porté. Les deux fichiers du pilote passent de 11 et 16 à 7 et
 9 diagnostics. Les 78 tests ciblés et le contrôle TypeScript du projet
 qualité passent. Les preuves du pilote seront régénérées depuis ces
 contrats avant l’envoi, après rapprochement de la vague en cours.
+
+La préparation des tests Node lit les rapports TAP de l’original et du
+candidat dans un même dossier, sous leurs chemins de dépôt. Elle exige
+la parité avant le contrôle de l’AST et garde la lecture Vitest JSON.
+Neuf tests de parité et le projet qualité strict passent. Le parcours
+CLI Node 22 lit de vrais rapports, refuse un rapport absent ou un cas
+changé et soumet les rapports identiques au contrôle d’AST. Les 100 cas
+de référence des consommateurs Vitest des helpers passent. La revue
+reste en attente de la réconciliation de la correction déjà envoyée.

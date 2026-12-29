@@ -1522,3 +1522,9 @@ Le contrat de fixture de l’équipement représente les instantanés natifs
 partiels déjà exercés par les tests. Les deux fichiers du pilote perdent
 11 diagnostics stricts au total. Les 78 scénarios d’équipement et de
 fermeture passent. La prochaine étape reste la revue des helpers.
+
+La préparation des ports de tests Node accepte les deux rapports TAP
+par fichier. Elle exige les mêmes cas réussis avant la vérification de
+l’AST. La préparation des suites Vitest conserve son format JSON.
+Les neuf tests de parité passent et le contrôle de bout en bout sous
+Node 22 confirme le rejet des rapports absents ou différents.
