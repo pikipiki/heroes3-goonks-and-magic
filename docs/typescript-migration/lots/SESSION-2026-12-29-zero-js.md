@@ -1546,3 +1546,11 @@ des projets qualité et scripts passe. Les suites ciblées
 comptent 41 réussites Node avec cinq sauts existants, et 31
 réussites Vitest. Mettre à jour les diagnostics des vagues
 prêtes avant leurs envois.
+
+Les modules existants des dépendances visuelles exposent les
+formats des captures, de la carte et de l’impact. Les six suites
+ciblées passent leurs 40 cas et le projet qualité passe le strict.
+La troisième sélection de 50 est disjointe des deux premières.
+Elle conserve 267 cas de référence et sa passe mécanique est
+terminée. Le dossier local `vague50-lot-troisieme` contient
+la sélection, les preuves et les diagnostics.

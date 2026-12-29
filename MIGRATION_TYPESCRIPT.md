@@ -1704,3 +1704,8 @@ JavaScript actifs. Les deux sélections de 50 sont prêtes avec
 Les services de la politique ERA et la fixture de thème React
 exposent leurs contrats aux tests. Les 41 cas Node exécutés et
 les 31 cas Vitest ciblés passent.
+
+Les types des cartes de dépendances et des impacts visuels
+sont disponibles pour les ports de l’outillage. Les 40 cas
+ciblés et le strict passent. La troisième sélection est
+distincte des deux premières et dispose de 267 cas de référence.
