@@ -1444,3 +1444,14 @@ Les diagnostics et preuves locales sont dans
 `preparation-p08-outils/reste-sources-p08-*`. Le premier groupe de
 corrections de la troisième vague ne livre aucun port admissible.
 Le groupe `52586024970` est lancé. Aucun nouvel envoi P08.
+
+La copie de contrôle du commit `3aac7d63a` a rejoué les cinq cas
+du témoin d’habitats, dont les deux cas précédemment sautés. Un lien
+dans la copie a fourni le checkout voisin TUM vérifié. Le lanceur a
+retiré la copie propre après exécution. Le manifeste local des
+17 suites Node contient les 115 cas, tous verts et sans saut. Les noms
+concordent avec le premier passage. La preuve se trouve dans
+`preparation-p08-outils/reste-sources-p08-temoins-par-suite/manifest.json`,
+SHA-256 `b8527a7fd7ef50b924b7b080cb127652bdbfaf73c9cf055c0921c25f2f02d711`.
+Les 59 cas Vitest de référence sont verts. Les témoins sont prêts pour
+le rejeu P08 à réception des offres. La troisième vague tourne.
