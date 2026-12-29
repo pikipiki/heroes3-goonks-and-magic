@@ -98,7 +98,9 @@ sous `generated/`. Les tableaux émis sont identiques à l’original. Il reste
 2 fichiers sur 35 dans le checkout du lot 4, `mobile.mjs` différé et le
 worker proposé pour l’exception de distribution. Le précontrôle porte sur
 le socle `dad502f5`. Pages et Safari doivent confirmer le lot mobile avant
-la publication du démarrage, après la qualification du code exact.
+la publication du démarrage, après la qualification du code exact. Le test
+qui régénère tous les modules à cache froid conserve ses assertions et
+reçoit un délai maximal propre au test après un dépassement en CI.
 
 ## Suivi commun à Codex, Claude et Antigravity
 

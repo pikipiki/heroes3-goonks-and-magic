@@ -53,3 +53,10 @@ Le commit de publication mobile `dad502f5` est intégré. Sa qualification
 projets, l’émission des modules et le registre passent sur ce nouvel
 assemblage. Lancer le précontrôle sans publication. Attendre Pages mobile
 pour sa référence visuelle et Safari mobile avant toute publication.
+
+Le [précontrôle `52411864265`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52411864265)
+a dépassé les 20 secondes de Vitest pour comparer toutes les sorties à
+leurs sources. La relance isolée passe, puis l’assemblage fait remonter
+le dépassement dans le rapport. L’assertion intégrale est conservée. Son
+délai maximal individuel passe à 60 secondes pour tenir compte du cache
+froid et de la charge des runners. Précontrôler ce nouveau commit de test.

@@ -18,6 +18,7 @@ import {
   syncBrowserModules,
 } from './browser-modules.mjs'
 
+const FULL_REPOSITORY_TIMEOUT_MS = 60_000
 const projectRoot = resolve(import.meta.dirname, '../..')
 const toolPath = fileURLToPath(
   new URL('./browser-modules.mjs', import.meta.url),
@@ -129,9 +130,13 @@ it('writes and checks a temporary startup catalogue in generated web', async () 
   )
 })
 
-it('keeps the published modules identical to their sources', async () => {
-  expect(await syncBrowserModules(projectRoot, { check: true })).toEqual([])
-})
+it(
+  'keeps the published modules identical to their sources',
+  async () => {
+    expect(await syncBrowserModules(projectRoot, { check: true })).toEqual([])
+  },
+  FULL_REPOSITORY_TIMEOUT_MS,
+)
 
 it('checks the repository when executed directly', async () => {
   process.argv = [process.execPath, toolPath, '--check']
