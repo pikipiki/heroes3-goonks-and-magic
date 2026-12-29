@@ -862,3 +862,15 @@ ligne réussit sur le même paquet et les deux captures stabilisées
 gardent chacune leur empreinte. Les cinq occurrences historiques
 de sélecteurs bruts gardent leur compte sous le chemin typé. Le
 TypeScript strict de l’outillage et le lint des fixtures passent.
+
+La passe mécanique accepte maintenant `--annotate --lint` pour contrôler
+chaque candidat dans le même programme TypeScript virtuel avant de le
+déplacer. Elle vérifie ESLint et les références historiques d’écriture,
+de structure et de lisibilité par chemin. Quatre essais ont gardé leur
+AST et leurs 19 cas exécutés. Le lint a toutefois détecté un ternaire
+imbriqué et des usages implicites de `any`. Les fichiers JavaScript ont
+été préservés et les propositions sont conservées dans
+`/private/tmp/goonk-261229-tools-second-parity/held`. Le nouveau test
+vérifie qu’un candidat qui compile avec un `any` provenant d’une
+bibliothèque est refusé. Sept cas de lint, d’effacement et d’imports
+passent, avec TypeScript strict sur l’outillage concerné.

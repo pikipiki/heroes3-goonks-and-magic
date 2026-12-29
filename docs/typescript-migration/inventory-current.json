@@ -19185,6 +19185,23 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "tests/quality/mechanical-candidate-lint.mts": {
+    "control": "native",
+    "evidence": "Contrôle ESLint du candidat virtuel dans la passe mécanique P08/P09.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/mechanical-candidate-lint.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : découverte du contrat de lint.",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/mechanical-typescript-project.mts": {
+    "control": "native",
+    "evidence": "Contrôle TypeScript strict des fichiers virtuels de la passe mécanique P08/P09.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
   "tests/quality/mechanical-import-plan.mts": {
     "control": "native",
     "evidence": "Contrôle des imports relatifs selon le plan, par AST et preuve de parité.",

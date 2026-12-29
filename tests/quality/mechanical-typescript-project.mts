@@ -1,0 +1,115 @@
+import { relative, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+import typescript from 'typescript'
+
+import type { CompilerOptions, Diagnostic, Program } from 'typescript'
+
+const REPOSITORY = fileURLToPath(new URL('../..', import.meta.url))
+const QUALITY_CONFIG = resolve(REPOSITORY, 'tsconfig.quality.json')
+
+function diagnosticText(diagnostic: Diagnostic): string {
+  const message = typescript.flattenDiagnosticMessageText(
+    diagnostic.messageText,
+    '\n',
+  )
+  const { file, start, code } = diagnostic
+  if (!file || start === undefined) {
+    return `TS${code}: ${message}`
+  }
+
+  const location = file.getLineAndCharacterOfPosition(start)
+  const filename = relative(REPOSITORY, file.fileName)
+
+  return `${filename}(${location.line + 1},${location.character + 1}): TS${code}: ${message}`
+}
+
+export function compilerOptions(): CompilerOptions {
+  const read = typescript.readConfigFile(
+    QUALITY_CONFIG,
+    typescript.sys.readFile,
+  )
+  if (read.error) {
+    throw new Error(diagnosticText(read.error))
+  }
+
+  const config: unknown = read.config
+  const parsed = typescript.parseJsonConfigFileContent(
+    config,
+    typescript.sys,
+    REPOSITORY,
+  )
+  const [first] = parsed.errors
+  if (first) {
+    throw new Error(diagnosticText(first))
+  }
+
+  return parsed.options
+}
+
+export function virtualProject(
+  virtual: ReadonlyMap<string, string>,
+  options: CompilerOptions,
+): Program {
+  const host = typescript.createCompilerHost(options)
+  const nativeGetSourceFile = host.getSourceFile
+  const nativeFileExists = host.fileExists
+  const nativeReadFile = host.readFile
+
+  host.getSourceFile = function getSourceFile(
+    name,
+    language,
+    onError,
+    create,
+  ): typescript.SourceFile | undefined {
+    const source = virtual.get(name)
+    if (source !== undefined) {
+      return typescript.createSourceFile(name, source, language, true)
+    }
+
+    return nativeGetSourceFile(name, language, onError, create)
+  }
+
+  host.fileExists = function fileExists(name): boolean {
+    return virtual.has(name) || nativeFileExists(name)
+  }
+
+  host.readFile = function readFile(name): string | undefined {
+    return virtual.get(name) ?? nativeReadFile(name)
+  }
+
+  const engineContracts = [
+    resolve(REPOSITORY, 'src/browser/battle-sprite-bounds.d.mts'),
+    resolve(REPOSITORY, 'src/browser/engine-globals.d.mts'),
+  ]
+  const rootNames = [...virtual.keys(), ...engineContracts]
+  const project = typescript.createProgram(rootNames, options, host)
+
+  return project
+}
+
+export function compilerDiagnostics(project: Program): Map<string, string[]> {
+  const results = new Map<string, string[]>()
+  const diagnostics = typescript.getPreEmitDiagnostics(project)
+  for (const diagnostic of diagnostics) {
+    const file = diagnostic.file?.fileName
+    if (!file) {
+      throw new Error(diagnosticText(diagnostic))
+    }
+
+    const existing = results.get(file) ?? []
+    existing.push(diagnosticText(diagnostic))
+    results.set(file, existing)
+  }
+
+  return results
+}
+
+export function checkVirtualTypescript(
+  virtual: ReadonlyMap<string, string>,
+  options = compilerOptions(),
+): Map<string, string[]> {
+  const project = virtualProject(virtual, options)
+
+  return compilerDiagnostics(project)
+}
