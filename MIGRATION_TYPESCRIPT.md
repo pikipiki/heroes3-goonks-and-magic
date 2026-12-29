@@ -868,7 +868,7 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
 | P04 | Migrer les fonctions pures et modèles métier par petites grappes | P03 | Terminée sur `64b93edd`. Pages et Safari ont vérifié le montage mobile TypeScript. |
 | P05 | Migrer la bibliothèque vers React TypeScript, typer ses adaptateurs MUI et supprimer `src/ui` après déplacement | P04 | Bibliothèque et adaptateurs en TypeScript. `src/ui` supprimé. Pages et Safari ont validé le lot. |
 | P06 | Migrer les écrans et leurs interactions vers React TypeScript, par groupe de parcours | P05 | Terminé. La référence compte zéro écriture applicative de HTML en texte. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52174612610) et [Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52183162208) valident `a24e59a99`. |
-| P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | Chargeur et catalogue de démarrage vérifiés. Worker TypeScript qualifié et Pages en cours. Trois ponts Emscripten compilés et vérifiés localement. Les deux publications et leurs essais Safari restent à confirmer. |
+| P07 | Migrer démarrage, stockage, workers et multijoueur | P03, P06 | Terminée sur `cb86ff7c`. [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52473923810) et [Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52477415632) sont verts sur ce commit. Zéro source JavaScript manuelle du jeu dans le périmètre. |
 | P08 | Migrer générateurs et scripts actifs de construction et d’audit | P02 ; coordination avec P04 à P07 | 17 modules dans `src/scripts` et huit outils préparés et vérifiés. |
 | P09 | Migrer tests, outils navigateur et prototypes actifs | Outillage P02 ; au fil de P04 à P08 | 103 suites et deux fixtures préparées et vérifiées. |
 | B00 à B06 | Caractériser puis refactorer le backend Node en DDD et le typer | G0 à G5 avant refactoring | B00 qualifié sur la base indiquée. B01 à B06 à faire après validation des portes |
@@ -1476,3 +1476,38 @@ Les déclarations des fixtures de commande utilisateur décrivent
 leurs opérations existantes. La préparation communique les fichiers
 de types locaux en plus des signatures et rafraîchit les diagnostics
 avant les corrections suivantes.
+Le lot P08/P09-01 a passé la [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52492400395)
+sur `4d2e9013`. Le commit de publication rattache à Pages la couverture
+vérifiée des 1116 modules de ce même arbre applicatif. Pages et Safari
+restent à confirmer après publication.
+
+## Clôture de P07
+
+`cb86ff7c90b643835ba5b23c0d4b9dceca58f736` a passé [Pages](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52473923810)
+et le [parcours iPhone Safari](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52477415632).
+Le reçu `18127775339` est lié à ces deux exécutions. Son ZIP a
+l’empreinte `f6dd132b4b68335164241cff9691fa4eca92ea66065a26b27d12ac0c22b4f071`.
+Le paquet public testé a l’empreinte
+`3524dada2f4bf63f0ae31fdd91690140a6017ea3ba1f5df414e923bedbf18efa`.
+
+Le stockage du navigateur est en TypeScript dans `game-storage`,
+`storage-page`, `storage-cleanup`, `autosave`, `recovery-saves` et
+`saved-games`. Le worker Pages est émis à l’URL `/coi-serviceworker.js`.
+Son lot séparé a couvert l’installation, la mise à jour, les réparations
+du cache hors ligne et les notifications. Les trois ponts natifs ont leurs
+sources TypeScript, la compilation WASM native et les témoins
+`opfs-bridge-e2e`, `libopfs-bridge-e2e` et `storage-progress-e2e`.
+`online-lobby`, `online-login`, `hosted-connection`, `hosted-lobby`,
+`hosted-requests` et `hosted-turn-notifications` sont typés.
+La qualification C a validé les parcours hébergés. Le relais Node
+est préparé et vérifié séparément sur `9ce5e52`.
+
+Le lot C laisse **0 des 35 fichiers initiaux**, et aucun des trois ponts
+élargis en JavaScript manuel. Le registre ne trouve aucune source
+manuelle du jeu dans `src/`, `web/` ou le dossier des ponts natifs.
+Les 1063 fichiers gelés ont les mêmes octets qu’au point de départ.
+
+Le deuxième lot reprend le premier lot publié sur `de105178`.
+Les vérifications Pages et Safari ont confirmé l’identité du paquet
+avec celui des trois ponts natifs. Les 20 ports du deuxième lot et
+la préparation DeepSeek restent sur leur branche de travail.
