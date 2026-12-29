@@ -2162,3 +2162,11 @@ du module ciblé dans ses références. Le témoin existant vérifie la
 déclaration de la fixture réseau et conserve les assertions sur les
 imports. Rejouer la préparation de fixtures sur ce commit avant
 d’adopter le changement dans une nouvelle vague.
+
+Le module `battle-performance-budget` passe en TypeScript avec
+ses types de paramètres. L’AST exécutable et les limites de mesure
+restent identiques. Les deux cas passent sous Node 22 avant et
+après retrait du JavaScript, avec les mêmes noms et 100 % aux
+quatre mesures pour le port. Le parcours natif importe le port
+et passe le contrôle de syntaxe. Les mesures du jeu réel devront
+être rejouées dans la qualification du prochain lot P09.

@@ -7,9 +7,9 @@ export const battleBudget = {
   openingMax: 500,
 }
 
-export function frameStatistics(frames) {
+export function frameStatistics(frames: readonly number[]) {
   const sorted = [...frames].sort((first, second) => first - second)
-  const percentile = (ratio) =>
+  const percentile = (ratio: number) =>
     sorted.length
       ? sorted[Math.min(sorted.length - 1, Math.floor(ratio * sorted.length))]
       : 0

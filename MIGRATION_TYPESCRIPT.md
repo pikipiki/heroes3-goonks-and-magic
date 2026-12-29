@@ -11,6 +11,11 @@ du module ciblé lorsqu’elle est versionnée sur le checkout exact.
 Les contrôles TypeScript, de lint, d’AST et de nombre de tests des
 ports restent obligatoires. Le test existant vérifie aussi la
 déclaration associée à la fixture réseau.
+Le module partagé de mesure des performances de combat passe en
+TypeScript. Les deux cas gardent leurs noms et résultats et le
+module atteint 100 % aux quatre mesures. Le parcours natif et la
+liste des modules couverts ciblent le port. Rejouer le parcours
+de performance dans la qualification du prochain lot P09.
 
 ## Priorité du 29 décembre pour la suite P08 à P10
 
