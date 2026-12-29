@@ -1873,3 +1873,11 @@ Le rapport local `revue-premiers-groupes/rejeu-linux-controle-verifie.json`
 porte le SHA-256 `39d432a55dc8436fb6973de7ac9ed4f31e1bff933f8b14a260cfb27f5e7ac286`.
 Docker Desktop a été arrêté après le rejeu, alors qu’aucun conteneur
 n’était actif.
+
+Le harnais P09 résout les empreintes des transitions ERA déjà
+enregistrées avant de vérifier les reçus de migration TypeScript. Les
+empreintes de départ et d’arrivée restent vérifiées. Les suites
+Henchmen et améliorations de rang huit ont vérifié ce chemin après
+retrait de leurs sources JavaScript sur la branche de préparation.
+Les deux suites de campagne d’origine passent leurs huit cas sans
+saut sur [GitHub Actions 52600283117](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52600283117).

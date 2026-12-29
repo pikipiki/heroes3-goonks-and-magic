@@ -1844,3 +1844,11 @@ Le lot compte 90 ports et 1046 fichiers JavaScript actifs.
 Les reçus GitHub vérifiés vont de `52579468420` à `52594954442`.
 Les autres offres restent différées avec leurs diagnostics.
 Poursuivre les vagues et qualifier le lot groupé avant publication.
+
+Le harnais P09 résout les empreintes des transitions ERA déjà
+enregistrées avant de vérifier les reçus de migration TypeScript. Les
+empreintes de départ et d’arrivée restent vérifiées. Les suites
+Henchmen et améliorations de rang huit ont vérifié ce chemin après
+retrait de leurs sources JavaScript sur la branche de préparation.
+Les deux suites de campagne d’origine passent leurs huit cas sans
+saut sur [GitHub Actions 52600283117](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52600283117).
