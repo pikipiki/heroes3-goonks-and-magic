@@ -767,3 +767,16 @@ de ce même job, puis de l’unique correction restante si nécessaire.
 Le harnais privé `fdf63c1` conserve le compte de réservations,
 le délai d’échéance et les 39 tests verts. Le pilote attend
 toujours ces helpers et un registre vide.
+
+La branche `migration/zero-js-tools-second-261229` est poussée sur
+`4b711715`. Les contrats de la matrice navigateur et de l’équipement,
+la revue des rapports TAP et l’inférence des tables Vitest sont vérifiés.
+Les 78 tests d’équipement, les 100 scénarios de référence des fixtures
+et les 16 cas de l’inférence passent. Le projet qualité strict passe.
+Le registre a encore cinq réservations sans reçu admissible au dernier
+contrôle. Le lanceur du pilote pointe désormais vers `fdf63c1` et attend
+l’issue de la correction et le rejeu des offres admissibles. La passe
+mécanique gratuite sur les tests actifs est en cours. Ses résultats et
+le rejeu du pilote sont dans `/private/tmp/goonk-261229-deepseek-flash-v3`.
+La branche publiée reste `de105178`. L’architecture après P10 reste
+intégralement en attente.

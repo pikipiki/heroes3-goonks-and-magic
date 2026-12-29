@@ -1189,3 +1189,10 @@ authentifie la réutilisation du rejeu `52477415632`, reçu `18127775339`.
 Le paquet et le pilote Safari ont les mêmes empreintes. L’inventaire
 publié laisse 1136 fichiers actifs en JavaScript. Le second lot
 prépare 20 conversions de plus et en laisse 1116.
+
+Le deuxième lot reste à 20 ports préparés et 1116 fichiers actifs en
+JavaScript sur la [branche de travail](https://github.com/pikipiki/heroes3-goonks-and-magic/tree/migration/zero-js-tools-second-261229).
+Le point `4b711715` regroupe le contrat des fixtures, le contrôle TAP et
+l’inférence des cas Vitest. Le pilote de 20 fichiers attend encore les
+réservations existantes. Les six lots d’architecture restent en attente
+jusqu’à la clôture publiée de P08, P09, C01–C04 et P10.
