@@ -1,9 +1,13 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
 
-test('Published solo and online adventures retain objectives and give both kingdoms all29 source banks, Caves and guarded flight access',()=>{
- const result=execFileSync('python3',['-c',String.raw`
+test('Published solo and online adventures retain objectives and give both kingdoms all29 source banks, Caves and guarded flight access', () => {
+  const result = execFileSync(
+    'python3',
+    [
+      '-c',
+      String.raw`
 import json,zipfile,importlib.util,tempfile
 from pathlib import Path
 spec=importlib.util.spec_from_file_location('maps','scripts/build-wog-adventure-maps.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
@@ -52,6 +56,9 @@ for report in json.loads(Path('outputs/wog-adventure-maps/placements.json').read
    footprint=m.cells(bank,'ABTV')
    assert all(not(footprint&m.cells(o,'ABTV'))for o in objects if o is not bank)
  print(report['map'],'verified')
-`],{encoding:'utf8'});
- assert.equal(result.trim().split('\n').length,2);
-});
+`,
+    ],
+    { encoding: 'utf8' },
+  )
+  assert.equal(result.trim().split('\n').length, 2)
+})

@@ -15,6 +15,7 @@ const QUALITY_CONFIG = resolve(REPOSITORY, 'tsconfig.quality.json')
 const SCOPE_COMMAND = 'tests/quality/scope-reconcile.mjs'
 const BATCH_SIZE = 50
 const ACTIVE_SCOPE = z.object({
+  active_source: z.array(z.string()),
   active_tool: z.array(z.string()),
   active_test: z.array(z.string()),
   design_prototype: z.array(z.string()),
@@ -32,11 +33,18 @@ function candidates(requested: readonly string[]): string[] {
   const rawScope: unknown = JSON.parse(serialized)
   const scope = ACTIVE_SCOPE.parse(rawScope)
   const planned = [
+    ...scope.active_source,
     ...scope.active_tool,
     ...scope.active_test,
     ...scope.design_prototype,
   ]
-  const supported = planned.filter((path) => /\.(?:mjs|jsx)$/u.test(path))
+  const tooling =
+    /^(?:scripts\/|tests\/|tools\/|work\/browser-tests\/|docs\/design-prototypes\/|prettier\.config)/u
+  const supported = planned.filter((path) => {
+    const supportedExtension = /\.(?:mjs|jsx)$/u.test(path)
+
+    return supportedExtension && tooling.test(path)
+  })
   if (!requested.length) {
     return supported
   }

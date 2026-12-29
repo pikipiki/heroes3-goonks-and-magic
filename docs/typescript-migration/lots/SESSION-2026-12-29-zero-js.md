@@ -405,3 +405,10 @@ résultats. Les fichiers de destination doivent être matérialisés avant
 l’analyse ESLint typée. Le contrôle TypeScript inclut les tests `.mts` à la
 racine de `tests/`. La preuve automatique couvre les cinq tests du second
 pilote reçus et validés, et le traitement en masse reste à poursuivre.
+
+La passe mécanique P09 a converti dix suites Node racine en `.mts`. Les
+37 cas, avec leurs noms, résultats et niveaux, sont identiques avant et après.
+Leur AST exécutable est identique après le changement d’extension et le
+formatage requis par le hook. Le comparateur vérifie également les valeurs
+et les regroupements des chaînes optionnelles.
+Les sept suites déjà préparées conservent leurs quatorze cas Vitest.

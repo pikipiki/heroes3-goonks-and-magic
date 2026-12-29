@@ -11670,16 +11670,6 @@
     "owner": "quality",
     "role": "removed"
   },
-  "tests/mod-assets.test.mjs": {
-    "evidence": "package.json : node --test tests/*.test.mjs; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/package-manager-proof.test.mjs": {
-    "evidence": "Node test contract covering original and qualified replacement fingerprints; strict standalone CI proof.",
-    "owner": "migration",
-    "role": "active_test"
-  },
   "tests/quality/.storybook/main.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/vitest.storybook.config.mjs:5-7 (explicit configDir), tests/quality/package.json:21-23 (Storybook commands); classification evidence, execution proof separate",
@@ -18428,5 +18418,72 @@
     "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending",
     "owner": "quality",
     "role": "active_test"
+  },
+  "tests/battle-action.test.mts": {
+    "owner": "quality",
+    "role": "active_test",
+    "evidence": "Découverte Node du dépôt et parité des cas sur les rapports de migration P09."
+  },
+  "tests/era-campaign-admission.test.mts": {
+    "owner": "quality",
+    "role": "active_test",
+    "evidence": "Découverte Node du dépôt et parité des cas sur les rapports de migration P09."
+  },
+  "tests/game-calendar.test.mts": {
+    "owner": "quality",
+    "role": "active_test",
+    "evidence": "Découverte Node du dépôt et parité des cas sur les rapports de migration P09."
+  },
+  "tests/mod-assets.test.mts": {
+    "evidence": "Découverte Node du dépôt et parité des cas sur les rapports de migration P09.",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/package-manager-proof.test.mts": {
+    "evidence": "Découverte Node du dépôt et parité des cas sur les rapports de migration P09.",
+    "owner": "migration",
+    "role": "active_test"
+  },
+  "tests/scenario-title.test.mts": {
+    "owner": "quality",
+    "role": "active_test",
+    "evidence": "Découverte Node du dépôt et parité des cas sur les rapports de migration P09."
+  },
+  "tests/script-policy.test.mts": {
+    "owner": "quality",
+    "role": "active_test",
+    "evidence": "Découverte Node du dépôt et parité des cas sur les rapports de migration P09."
+  },
+  "tests/tum-browser-fixtures.test.mts": {
+    "owner": "quality",
+    "role": "active_test",
+    "evidence": "Découverte Node du dépôt et parité des cas sur les rapports de migration P09."
+  },
+  "tests/version-runtime.test.mts": {
+    "owner": "quality",
+    "role": "active_test",
+    "evidence": "Découverte Node du dépôt et parité des cas sur les rapports de migration P09."
+  },
+  "tests/wog-adventure-maps.test.mts": {
+    "owner": "quality",
+    "role": "active_test",
+    "evidence": "Découverte Node du dépôt et parité des cas sur les rapports de migration P09."
+  },
+  "tests/quality/node-test-migration-reporter.mts": {
+    "control": "native",
+    "evidence": "Contrôle de parité Node avant et après conversion P09.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/verify-migrated-node-tests.mts": {
+    "control": "native",
+    "evidence": "Contrôle de parité Node avant et après conversion P09.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/check-erased-module.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest vérifie le contrat d’effacement, les imports approuvés et les mutations exécutables."
   }
 }

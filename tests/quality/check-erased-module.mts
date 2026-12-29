@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
 import { basename, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { parse } from '@babel/parser'
 import { z } from 'zod'
 import typescript from './node_modules/typescript/lib/typescript.js'
 
@@ -109,6 +110,33 @@ function normalizeModule(
   }
 }
 
+const FORMATTING_KEYS = new Set([
+  'start',
+  'end',
+  'loc',
+  'extra',
+  'leadingComments',
+  'trailingComments',
+  'innerComments',
+])
+
+function executableTree(normalized: string): string {
+  const parsed = parse(normalized, {
+    sourceType: 'module',
+    plugins: ['jsx'],
+    createParenthesizedExpressions: true,
+  })
+  const { program, comments } = parsed
+
+  return JSON.stringify({ program, comments }, (key, value: unknown) => {
+    if (FORMATTING_KEYS.has(key)) {
+      return undefined
+    }
+
+    return value
+  })
+}
+
 export function sameErasedModule(
   original: string,
   candidate: string,
@@ -118,7 +146,7 @@ export function sameErasedModule(
   const baseline = normalizeModule(original, new Map())
   const normalized = normalizeModule(stripped, imports)
 
-  return baseline === normalized
+  return executableTree(baseline) === executableTree(normalized)
 }
 
 const testAssertion = z.object({
