@@ -33,6 +33,8 @@ Le [cinquième groupe](https://github.com/pikipiki/heroes-goonk-budget-ledger/ac
 a rejoué trois cas du combat vertical. Le reviewer reconnaît les
 directives TypeScript dans les commentaires des offres et laisse
 les autres portes contrôler les textes des témoins.
+Le [premier groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52569526919)
+est lancé. Le premier passage a validé deux ports sur 50.
 La prochaine sélection compte neuf suites Node avec 53 cas verts
 sans saut. L’inventaire ERA a été reproduit octet pour octet avec
 l’archive TUM locale vérifiée. Compléter la sélection avant envoi.

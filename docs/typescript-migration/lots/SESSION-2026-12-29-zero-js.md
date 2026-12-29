@@ -1241,3 +1241,14 @@ les remplacent, avec 25 cas rejoués à l’identique. La sélection conserve
 50 outils et 54 suites distinctes. Avant intégration, traiter les 24
 références aux commandes externes relevées pour dix de ces outils dans
 `references-commandes-p08.json`.
+
+Le rejeu P08 applique ces 24 substitutions sur la copie de contrôle
+en vérifiant chaque fichier d’appel par son empreinte et sa ligne.
+La vérification ciblée confirme les 24 changements de chemin, la
+syntaxe des scripts shell concernés et le refus de lignes modifiées
+entre-temps. La revue d’intégration devra inclure les appelants.
+Les 50 réponses initiales de la deuxième vague sont réconciliées.
+Deux ports ont été rejoués. Le
+[premier groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52569526919)
+reprend les 48 autres avec leurs diagnostics. Les reçus des cinq
+premiers groupes seront relus à mesure qu’ils seront rapprochés.
