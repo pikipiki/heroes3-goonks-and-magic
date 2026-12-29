@@ -1563,3 +1563,11 @@ Les lanceurs ne repartent qu’après le rapprochement authentifié
 de la vague précédente. Les offres anciennes encore comparables
 ont été relues avec les contrats récents et conservent leurs
 blocages, sans nouvel appel.
+
+Le pont de test navigateur expose ses options, les opérations du
+simulateur et les résultats des mesures. Seize parcours actifs
+utilisent ce contrat. Le témoin `slider-empty-range-e2e.mjs`
+passe sous Chromium, y compris les bornes, le clavier et le
+changement de stock. Le strict du projet qualité passe.
+La qualification complète du lot reste à déclencher après
+intégration de ses ports.
