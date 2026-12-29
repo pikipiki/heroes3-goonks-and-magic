@@ -18549,5 +18549,10 @@
     "evidence": "scripts/build-native-bridges.mts; storage-progress, opfs-bridge et libopfs-bridge",
     "owner": "native-bridge",
     "role": "active_source"
+  },
+  "tests/quality/report-storage-bridge-coverage.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Quatre cas synthétiques exercent le rapporteur avec chaîne littérale, gabarit historique et preuves invalides. La couverture native du moteur reste mesurée par les parcours CDP."
   }
 }

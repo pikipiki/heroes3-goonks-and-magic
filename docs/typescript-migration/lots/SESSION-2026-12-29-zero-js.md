@@ -498,3 +498,10 @@ de lancement. La construction fixe maintenant sa racine explicitement. Les
 contrôles lancés depuis la racine et `tests/quality` retrouvent les mêmes
 sorties déjà compilées. L’archive Emscripten est identique. Un précontrôle
 du correctif exact doit précéder la qualification.
+
+Le [précontrôle natif corrigé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52465571959)
+a passé ses suites et a signalé l’absence d’une mesure courante du
+rapporteur de couverture modifié. Quatre cas synthétiques mesurent ce
+rapporteur à 100 % aux quatre critères, dont les formes littérale et
+historique du worker et le refus d’une trace manquante. Les mesures CDP
+de la vraie archive restent distinctes et l’archive est inchangée.
