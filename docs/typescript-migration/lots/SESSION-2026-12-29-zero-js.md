@@ -1710,3 +1710,20 @@ réconciliés. Le contrôle `verifier-rejeu-apres-retrait.py` a été
 vérifié sur trois suites Node et deux suites Vitest déjà portées.
 L’audit groupé attend l’intégration de la quatrième vague. La
 consolidation de la cinquième est en file après le rejeu de ses offres.
+
+
+Le harnais Playwright est poussé sur `e16280a6f`. Sur 101 parcours
+étudiés, 78 ont moins de diagnostics et quatre en ont davantage.
+La baisse nette est de 710. Les 25 cas des trois suites du harnais,
+le lint et le strict qualité passent. Aucun parcours n’est encore
+porté par ce changement.
+
+Les groupes de corrections `52603236483` et `52603888159` sont
+réconciliés. Leurs 16 offres n’ont livré aucun port admissible.
+La cinquième vague préparée élimine les 26 candidats dont le
+compilateur signalait un Buffer transmis directement au parseur
+JSON. Le nouveau plan conserve 50 sources publiques distinctes,
+vérifiées sur `de105178`, avec 409 cas de référence. Son SHA-256 est
+`8aee1709a40c86ab76bbf771b71e25aaa64eea41ef3eb71ed7acf97097dc25f6`.
+L’ancien plan est conservé dans `reservation-p09-cinquieme-avant-filtre-buffer`.
+Aucune offre n’a été envoyée pour cette cinquième vague.
