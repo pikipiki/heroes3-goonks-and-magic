@@ -13641,11 +13641,6 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/no-hidden-native-ui.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/no-hidden-react-ui.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/eslint.config.mjs:5 (import); classification evidence, execution proof separate",
@@ -14308,11 +14303,6 @@
     "evidence": "tests/quality/concealment-review.mjs:5 (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
-  },
-  "tests/quality/script-concealment.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
   },
   "tests/quality/scripts-adibou-and-attacks-100.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -20206,5 +20196,17 @@
     "owner": "quality",
     "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
     "javascriptPredecessor": "tests/quality/offline-release-watch.test.mjs"
+  },
+  "tests/quality/no-hidden-native-ui.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/no-hidden-native-ui.test.mjs"
+  },
+  "tests/quality/script-concealment.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/script-concealment.test.mjs"
   }
 }

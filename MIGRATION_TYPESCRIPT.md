@@ -1802,3 +1802,12 @@ de la préparation passent de 434 à 384 sur les 17 suites de
 notifications. Les recherches DOM restent optionnelles là où
 la fixture peut ne trouver aucun bouton. TypeScript strict passe.
 Les corrections suivantes reprendront ces signatures.
+
+Les deux témoins de contrôle du masquage natif et des déclarations
+de style JavaScript passent avec les mêmes 63 cas et le même AST
+exécutable. Le contrat du scanner décrit les déclarations et le
+registre de variables réellement produits. Le lot totalise
+83 ports et laisse 1053 fichiers JavaScript actifs.
+La présélection suivante a examiné 93 suites. Les 37 compatibles
+avec les portes de sélection et vertes avaient toutes déjà été
+soumises. Ces preuves alimentent les reprises sans nouvel envoi.

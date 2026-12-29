@@ -4,8 +4,10 @@ import {
   scriptConcealments,
 } from './script-concealment.mjs'
 
-const found = (source, file = 'web/panel.jsx') =>
-  scriptConcealments(source, file).map(({ declaration }) => declaration)
+const found: (source: string, file?: string) => string[] = (
+  source,
+  file = 'web/panel.jsx',
+) => scriptConcealments(source, file).map(({ declaration }) => declaration)
 
 it.each([
   ["const panel = { opacity: '0' }", 'opacity: 0'],

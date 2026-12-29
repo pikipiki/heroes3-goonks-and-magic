@@ -3,7 +3,7 @@ import { expect, it } from 'vitest'
 import noHiddenNativeUi from './no-hidden-native-ui.mjs'
 
 const linter = new Linter()
-const config = {
+const config: Linter.Config = {
   plugins: { goonk: { rules: { 'no-hidden-native-ui': noHiddenNativeUi } } },
   rules: { 'goonk/no-hidden-native-ui': 'error' },
 }
