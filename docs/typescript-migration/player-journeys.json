@@ -3287,7 +3287,7 @@
           },
           {
             "job": "node",
-            "file": "tests/spell-scroll.test.mjs",
+            "file": "tests/spell-scroll.test.mts",
             "test": "all native pages become one ordered scroll list, casting resolves its original page"
           }
         ]

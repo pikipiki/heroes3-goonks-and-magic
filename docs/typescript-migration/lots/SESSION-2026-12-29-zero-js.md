@@ -1748,6 +1748,14 @@ suffisent à passer le lint sans changer l’AST exécutable. Les deux cas
 Vitest d’origine passent à l’identique et le TypeScript strict passe.
 Le lot compte 74 ports et laisse 1062 fichiers JavaScript actifs.
 
+Le livre de sorts localise ses types et indique qu’une page qui contient
+un sort en conserve au moins un dans la liste fusionnée. Le générateur
+produit le même module JavaScript octet pour octet et exclut le fichier
+de types du paquet public. Le port de son témoin conserve les deux cas
+Node et l’AST effacé. Les 29 cas des quatre suites complémentaires passent
+et les deux projets TypeScript stricts passent. Le lot compte 75 ports
+et laisse 1061 fichiers JavaScript actifs.
+
 Le reviewer distingue les directives TypeScript des textes que les
 tests écrivent comme témoins. Le cas réel de `scripts-check-comments-100`
 atteint maintenant le strict et le lint, qui le renvoient en reprise.

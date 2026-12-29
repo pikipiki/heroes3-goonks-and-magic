@@ -26,7 +26,9 @@ Le contrat commun des parcours natifs décrit le navigateur, les
 actions de test, les services WoG et l’état réellement publié
 par le moteur.
 Le parcours des machines de guerre est typé et ses deux cas
-Chromium ont été rejoués à l’identique. Le lot totalise 74 ports.
+Chromium ont été rejoués à l’identique. Le lot totalise 75 ports.
+Le contrat du livre de sorts conserve la garantie d’au moins un sort
+quand la page en fournit. Le JavaScript émis reste identique.
 Le témoin des changements de propriétaire d’armée conserve ses
 deux cas pour les fiches courantes et historiques.
 Le contrat des bonus d’artefacts décrit les entrées réellement émises

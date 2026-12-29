@@ -3091,7 +3091,7 @@
       "count": 2
     }
   },
-  "tests/spell-scroll.test.mjs": {
+  "tests/spell-scroll.test.mts": {
     "id-length": {
       "count": 2
     }
