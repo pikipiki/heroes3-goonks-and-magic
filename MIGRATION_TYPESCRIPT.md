@@ -1221,3 +1221,9 @@ de configuration et de règles ont été exécutés directement.
 La prochaine action est de reproduire les huit mesures natives dans
 GitHub, de rattacher le reçu au registre et de relancer le précontrôle.
 Les suites ordinaires reprennent aussi la couverture de l’inventaire ERA.
+
+La [première mesure native distante](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52483244473)
+a passé ses 21 cas et les vérifications du lint sur un vrai historique Git.
+Le processus de fusion ne résolvait pas Vitest depuis le dossier des
+outils après une installation neuve. Le workflow raccorde ce dossier
+aux mêmes dépendances de qualité que lors de la mesure locale.

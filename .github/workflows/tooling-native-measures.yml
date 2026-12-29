@@ -40,6 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/tooling"
+          ln -s ../../tests/quality/node_modules tools/migration-harness/node_modules
           mkdir "$proof/lint"
           node tests/quality/native-fixtures/lint-cli-contract.mjs "$GITHUB_WORKSPACE" "$proof/lint"
           node tests/quality/qualify-child-tool-coverage.mts \
