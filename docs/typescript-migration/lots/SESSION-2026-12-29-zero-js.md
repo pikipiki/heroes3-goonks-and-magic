@@ -895,3 +895,14 @@ Le lanceur
 `/private/tmp/goonk-261229-deepseek-flash-v3/run-troisieme-essai-when-ready.sh`
 démarre après le rattrapage réconcilié. Les 136 cas de référence
 sont prêts pour son rejeu. La publication reste `de105178`.
+
+Le rattrapage de formatage s’est terminé après deux corrections.
+Le deuxième essai confirme 13 ports Flash sur 20 et 33 cas Node.
+Le port DOM de reliquat reste compté séparément. Le
+[troisième essai Flash](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52530110331)
+est lancé sur 20 fichiers distincts après réconciliation. Sa
+passe mécanique a évalué les 20 fichiers et ses 136 cas de
+référence sont verts. Le lanceur a scellé le premier groupe
+avec `0996691` et garde le rapprochement entre groupes.
+Les preuves locales sont dans `troisieme-essai`.
+Le lot reste poussé sur `e240d2523` avec 42 ports.

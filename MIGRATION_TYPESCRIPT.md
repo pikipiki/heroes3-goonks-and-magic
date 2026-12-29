@@ -12,11 +12,11 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
 Le deuxième lot est poussé sur `e240d2523` avec 42 ports et 1094 fichiers
 actifs. La branche de reprise est `migration/zero-js-tools-ready-261229`.
-Treize offres du nouvel essai conservent 33 cas Node. Le port DOM
-repris après deux corrections conserve deux cas. Un rattrapage de
-formatage est actif, avec un score Flash d’au plus 14 sur 20.
-Le troisième essai attend sa réconciliation, avec 20 fichiers
-distincts et 136 cas de référence. La vague de 50 attend 15 réussites.
+Le deuxième essai Flash confirme 13 ports sur 20 et 33 cas Node.
+Le port DOM repris après deux corrections conserve deux cas.
+Le [troisième essai](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52530110331)
+a démarré avec 20 fichiers distincts et 136 cas de référence.
+La vague de 50 attend 15 réussites.
 Les six lots d’architecture attendent la clôture publiée de P10.
 
 ## Priorité du 29 décembre pour la suite P08 à P10
