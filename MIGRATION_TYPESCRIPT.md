@@ -10,7 +10,7 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 1136 fichiers JavaScript actifs. Les preuves exactes sont
 [Pages 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
-Le deuxième lot est poussé sur `bf445e94d` avec 58 ports et 1078 fichiers
+Le deuxième lot est poussé sur `7bb4cb35d` avec 58 ports et 1078 fichiers
 actifs. La branche de reprise est `migration/zero-js-tools-ready-261229`.
 Les neuf ports et 94 cas du troisième essai ouvrent les vagues au seuil
 de huit sur 20. Trois sélections distinctes de 50 fichiers sont prêtes

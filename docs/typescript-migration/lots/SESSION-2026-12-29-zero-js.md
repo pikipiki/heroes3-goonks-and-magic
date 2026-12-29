@@ -1034,3 +1034,21 @@ Leurs diagnostics restent disponibles dans
 `essai-par-extraits-prepare/rejeu-corrections-groupe-2`.
 Les deux vagues suivantes et la consolidation sont en attente
 des preuves de la première vague.
+
+Le [troisième groupe initial](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52550598238)
+a échoué à l’écriture de sa réservation. Les huit empreintes
+scellées étaient absentes du registre authentifié, sans
+réservation ouverte. Le même arbre a repris en avance rapide
+sur le [groupe 52551212185](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52551212185),
+avec ses huit réservations réglées. Le
+[quatrième groupe](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52551995538)
+est parti. La première passe confirme un port et six cas sur
+les trois premiers groupes. Les autres réponses feront leurs
+corrections dans la vague.
+
+Le lanceur privé `c68a85d` a 53 tests verts. Il reprend un échec
+d’écriture seulement si son journal et le registre prouvent que
+les requêtes scellées n’ont acquis aucune réservation. Les
+contrats et les revues déjà scellés sont réutilisés à la reprise.
+Le script de consolidation conserve ses commits locaux avant
+le push et vérifie chaque référence distante.
