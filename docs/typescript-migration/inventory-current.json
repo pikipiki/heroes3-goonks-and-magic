@@ -3813,6 +3813,12 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "scripts/remove-reviewed-comments.mts": {
+    "control": "native",
+    "evidence": "C01 : retrait par empreinte et équivalence de l’AST Babel",
+    "owner": "quality",
+    "role": "active_tool"
+  },
   "scripts/script-policy.mjs": {
     "evidence": "src/scripts/script-policy.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "tooling",

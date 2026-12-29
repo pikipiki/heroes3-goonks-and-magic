@@ -1,0 +1,50 @@
+[
+  {
+    "file": "scripts/build-site.mjs",
+    "symbol": "Copie des mods et cartes",
+    "fingerprint": "2140efb687959a84365ade1c81e94a657d1fb44cfb7d5660fe84a7b62d296a88",
+    "category": "Tautology"
+  },
+  {
+    "file": "tests/mobile-viewport.test.mjs",
+    "symbol": "Assertions de taille et réveil",
+    "fingerprint": "750f33ab017f9dc03210340102378f93b61a26daece505d0425010335dc8ea49",
+    "category": "Tautology"
+  },
+  {
+    "file": "tests/mobile-viewport.test.mjs",
+    "symbol": "Assertions de taille et réveil",
+    "fingerprint": "685066226197faa789043e098bd00ca34bd1878a5055ef263db43e2e0e85eaac",
+    "category": "Tautology"
+  },
+  {
+    "file": "tests/mobile-viewport.test.mjs",
+    "symbol": "Attente du test",
+    "fingerprint": "6ea9e65ecd39be77da3d083dd4f1d40211826778380e5465b47ca5929fb8d74a",
+    "category": "Tautology"
+  },
+  {
+    "file": "tests/game-storage.test.mjs",
+    "symbol": "Calcul de la marge disponible",
+    "fingerprint": "a3934bf0bc904fe6b7887dcf6a1de9653342e9418212d8aefb6ffdcb89b3f6e5",
+    "category": "Tautology"
+  },
+  {
+    "file": "tests/game-storage.test.mjs",
+    "symbol": "Calcul de la marge disponible",
+    "fingerprint": "0002ff6b5b75030c3a1dd313dc54714a1ae9292dfbdb7711178328335c108563",
+    "category": "Tautology"
+  },
+  {
+    "file": "work/browser-tests/mobile-upgrade-native-e2e.mjs",
+    "symbol": "Étapes du parcours",
+    "fingerprint": "080a18ca5b1f18a36ce0bc23f3d16851a874e7fb308bce0af73d89000361b54e",
+    "category": "Tautology"
+  },
+  {
+    "file": "work/browser-tests/mobile-upgrade-native-e2e.mjs",
+    "symbol": "Étapes du parcours",
+    "fingerprint": "a438667ad1e827d1b3fb269e9ef6d9eb6b709303233a1d322d6e76c00bd5e0c9",
+    "category": "Tautology"
+  }
+]

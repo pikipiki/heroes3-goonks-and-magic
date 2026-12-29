@@ -9,6 +9,7 @@
   "include": [
     "src/scripts/**/*.mts",
     "scripts/browser-module-resolution.mts",
-    "scripts/register-browser-modules.mts"
+    "scripts/register-browser-modules.mts",
+    "scripts/remove-reviewed-comments.mts"
   ]
 }

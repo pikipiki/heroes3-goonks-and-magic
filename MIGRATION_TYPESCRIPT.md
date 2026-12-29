@@ -140,6 +140,10 @@ Le précontrôle du correctif a relevé l’ordre des imports de types du
 dialogue. Ils sont regroupés et la référence diminue de six occurrences.
 La sortie navigateur et ses preuves conservent leurs empreintes.
 
+L’audit C01–C04 commence sur une branche de préparation. Le script C01
+compare l’AST avant et après retrait et reconnaît les empreintes exactes.
+Les décisions du paquet web sont préparées dans l’ADR 0004.
+
 ## Conversion des 35 fichiers restants de P04, P05 et P07
 
 Convertir les fichiers entiers en TypeScript strict et retirer les anciennes

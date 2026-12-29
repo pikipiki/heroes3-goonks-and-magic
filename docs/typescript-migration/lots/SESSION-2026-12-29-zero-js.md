@@ -400,3 +400,16 @@ exécute les 1 036 tests Node sans échec, puis relève un import de type
 intercalé dans `dialog-session.mts`. Tous ses imports de types sont réunis
 et la référence baisse de six occurrences. Le code émis et les preuves de
 progression restent identiques à `02dc4970`.
+
+
+### Préparation de l’audit des commentaires
+
+Le rapprochement de l’audit P01–P07 et des empreintes actuelles sur la
+révision mobile a retrouvé huit tautologies et 133 décisions dans les
+fichiers actifs. Les 1 034 archives, les sorties générées gelées et le tiers
+restent hors de cette sélection. Aucun candidat marqué Stale ou Excuse ne
+correspond à un commentaire actif du premier rapprochement par chemin exact.
+Les anciens chemins migrés demandent encore une vérification par empreinte.
+Le script C01 vérifie l’égalité de l’AST et refuse les commentaires protégés.
+L’ADR 0004 regroupe les décisions sur l’intégrité du paquet et le stockage.
+La suppression et le ratchet décroissant restent soumis au contrôle du lot.
