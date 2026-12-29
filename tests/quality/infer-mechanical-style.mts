@@ -23,8 +23,9 @@ function portableType(
   )
   const isSafe = rendered.length > 0 && !UNSAFE_TYPE.test(rendered)
   const isPortable = portableTypeDiagnostic(rendered) === rendered
+  const canAnnotate = isSafe && isPortable
 
-  return isSafe && isPortable ? rendered : undefined
+  return canAnnotate ? rendered : undefined
 }
 
 function styleAnnotation(

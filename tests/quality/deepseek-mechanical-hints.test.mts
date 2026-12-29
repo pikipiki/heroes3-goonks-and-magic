@@ -37,6 +37,9 @@ const BROWSER_CASES = [
 
   return { filename, original, method, count }
 })
+const BROWSER_SOURCES = BROWSER_CASES.map(
+  ({ filename, original }): [string, string] => [filename, original],
+)
 const SOURCES = new Map([
   [INCREMENT, INCREMENT_SOURCE],
   [UNKNOWN_INPUT, 'export function read(input) { return input.whatever }'],
@@ -52,10 +55,7 @@ const SOURCES = new Map([
     OUTSIDE_BROWSER,
     'export function button(page) { return page.getByRole("button") }',
   ],
-  ...BROWSER_CASES.map(({ filename, original }): [string, string] => [
-    filename,
-    original,
-  ]),
+  ...BROWSER_SOURCES,
 ])
 
 function reviewFixtures(): {

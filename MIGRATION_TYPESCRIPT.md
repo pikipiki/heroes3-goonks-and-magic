@@ -157,6 +157,8 @@ Le contrôle des commentaires analyse les déclarations TypeScript
 en mode ambiant.
 Les huit témoins du préparateur partagent le même lot de compilation
 pour éviter les délais dépassés sur les machines de couverture.
+Le contrôle de lisibilité vérifie aussi les annotations portables
+et la préparation des sondes de navigateur.
 Le troisième essai a confirmé 9 ports et 94 cas. Lancer les vagues
 dès le rapprochement du groupe 52537579522, avec une passe mécanique
 gratuite, les diagnostics TypeScript exacts au premier appel et les

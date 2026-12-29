@@ -2147,3 +2147,10 @@ Les huit cas partagent désormais une compilation groupée avec
 des fichiers d’entrée distincts et les mêmes vérifications.
 Les huit cas passent en 4,18 s sous Node 22. Le projet qualité
 strict passe.
+
+Le rejeu Node garde ses 981 réussites et ses 55 cas ignorés par
+la sélection existante. Le contrôle des commentaires passe aussi.
+Deux expressions du préparateur sont clarifiées pour satisfaire
+le contrôle de lisibilité. Le projet qualité, la référence des
+commentaires et la vérification des signaux du navigateur passent
+localement.
