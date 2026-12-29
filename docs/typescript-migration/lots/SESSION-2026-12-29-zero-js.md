@@ -1117,3 +1117,11 @@ des machines de guerre n’est pas intégré. Le paquet local bloque
 la version JavaScript avant le menu, avec des refus CSP lors du
 second essai Chromium. Les deux déclarations partagées ont passé
 le strict et le témoin de réception des états du moteur.
+
+Le rejeu suivant a utilisé l’origine exacte autorisée par le
+paquet local. Les deux scénarios de machines de guerre passent
+sur Chromium avant et après le port. Le TypeScript strict et
+15 cas du lanceur et du workflow passent. Le lot est poussé sur
+`1f4cad301` avec 59 ports et 1077 fichiers JavaScript actifs.
+Le suivi de qualification recalcule ce nombre à partir des
+registres des commits exacts. Son seuil reste à 150 ports.
