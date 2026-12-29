@@ -706,3 +706,8 @@ utilise déjà le mode faible avec les diagnostics et signatures du
 compilateur. Le pilote de 20 tests suivra les helpers. La cible
 est 16 réussites et la porte des vagues de 50 est de 15 réussites.
 Le deuxième lot conserve ses 20 ports préparés sur `f518289f`.
+
+Les six lots d’architecture demandés après P10 sont dans la file
+d’attente du point d’entrée. Leur exécution attend la clôture et la
+publication vérifiée de P08, P09, C01 à C04 et P10. La publication
+en cours et le pipeline DeepSeek restent le chantier actif.

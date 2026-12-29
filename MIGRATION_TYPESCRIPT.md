@@ -45,6 +45,36 @@ les 15 prototypes, les comparaisons de performance, la qualification
 P10 et les preuves Pages et Safari finales. Pousser le relais après
 chaque lot.
 
+## File d’attente après la clôture P10
+
+Commencer cette suite après la migration P08 et P09, la clôture
+C01 à C04 et la validation de P10 publié sur `main` et GitHub Pages.
+Préparer six lots séparés avec une qualification et une publication
+Pages chacun. Préserver la compatibilité, les URL publiques, les
+empreintes ERA et les 1063 fichiers gelés.
+
+1. Rompre les huit cycles d’import actifs dans `src/`. Ajouter à
+   `tests/quality/eslint.config.mjs` des contrôles bloquants des cycles
+   et des frontières, dont les imports de `components` vers
+   `containers` ou `pages` et ceux de `engine` vers `components`.
+2. Auditer les adaptateurs impératifs résiduels de `src/browser/ui/`
+   et `src/providers/material/`, y compris les cinq `useLayoutEffect`.
+   Retirer le code mort seulement après preuve et préserver les ponts
+   utilisés.
+3. Ranger les fichiers à plat de `src/browser/` par domaine selon
+   `src/components/` et `src/containers/`. Regrouper les modules
+   artificiellement découpés de 30 lignes ou moins.
+4. Écrire une ADR sur la génération de `generated/` au build et son
+   retrait de Git. Introduire le chargement dynamique sur les écrans
+   lourds et préparer le chargement du relief 3D.
+5. Étendre `react-hook-form`, `@hookform/resolvers` et Zod à
+   `LoanForm`, `OnlineLoginContainer`, à la création de partie en ligne
+   et aux questions de campagne. Consigner en ADR le choix de garder
+   les champs MUI contrôlés lorsqu’il convient.
+6. Réduire les quatre références ESLint sur les sources actives,
+   y compris les suppressions, les valeurs en dur, l’écriture et la
+   lisibilité, après vérification des comportements concernés.
+
 ## Plan optimisé du 29 décembre
 
 L’étape 0 précède les lots de conversion. Elle authentifie la réutilisation
