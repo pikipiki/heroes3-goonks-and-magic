@@ -12,13 +12,13 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
 Le deuxième lot contient 93 ports et ramènera le total actif à
 1043 fichiers. La branche de préparation `migration/zero-js-build-ui-261229`
-pointe sur `95e672c9b`. Les suites du précontrôle passent sur
-`bf48ba545`. Le [nouveau précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52636893460)
-répartit la couverture sur huit machines avec un processus Vitest
-chacune. Les tests de contrat vérifient ces huit parties, et les
-sondes simples et Playwright se compilent séparément. Les 24 cas
-ciblés passent sous Node 22. Qualifier la révision exacte après ce
-précontrôle, puis publier sur Pages et vérifier Safari.
+pointe sur `c3f0979ec`. Le précontrôle précédent avait ses suites
+vertes et sept shards de couverture verts. Le huitième a dépassé
+le délai dans deux cas du préparateur. Le correctif limite son
+calcul de diagnostics aux candidats comparés et laisse le contrôle
+strict complet en place. Les huit cas passent sous collecte de
+couverture locale. Le [précontrôle public exact](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52638288269)
+précède la qualification, puis la publication Pages et Safari.
 La branche des vagues `migration/zero-js-tools-ready-261229` pointe sur
 `bf48ba545`. Les types des
 fixtures réduisent de 657 les diagnostics sur 27 suites mobiles. Les
@@ -236,6 +236,12 @@ sur une sélection distincte, a réconcilié son premier lancement
 de 32 demandes sur le runner normal. Le [groupe suivant](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52636893763)
 traite les 18 autres. Une huitième vague P09 de 50 sources disjointes
 et 269 cas de référence est préparée localement.
+Le premier passage de la cinquième vague a livré 50 résultats
+relus et aucun port admissible. Le [premier groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52637997120)
+est lancé. Le harnais de `27d7a28b6` transmet la déclaration
+versionnée du module ciblé. Le projet qualité strict et le test
+des signatures passent. Neuf contrats exacts ont été vérifiés
+sur 27 offres locales, sans les envoyer.
 
 Déclencher les vagues de 50 à partir de huit réussites sur 20.
 Le troisième essai a confirmé neuf ports sur 20. Effectuer une

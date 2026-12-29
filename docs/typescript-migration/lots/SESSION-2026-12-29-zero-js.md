@@ -2001,3 +2001,23 @@ passent leurs 24 cas localement. Les huit cas des sondes passent
 également sous collecte de couverture, avec le même délai de 20 s
 par cas. Le suivi conditionnel attend le précontrôle sur cette
 révision exacte avant de déclencher la qualification.
+
+La cinquième vague P09 a livré ses 50 premiers résultats.
+Aucun port n’a passé toutes les portes. Le modèle a signalé 30
+blocages, le lint a écarté 16 offres, le strict en a écarté trois
+et la comparaison d’AST en a écarté une. Le
+[premier groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52637997120)
+est en cours, avec les deux corrections par fichier au maximum.
+
+La branche `migration/p09-contrats-fixtures-261230` est poussée
+sur `27d7a28b6`. La préparation locale joint neuf déclarations
+versionnées à 27 offres de fixtures. Les signatures et le strict
+qualité passent. Adopter le harnais dans la prochaine préparation
+compatible avec la vague en cours.
+
+Le précontrôle public du lot de 93 ports attend sur `c3f0979ec`
+([52638288269](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52638288269)).
+La comparaison vérifie encore les 93 AST exécutables et les
+1063 chemins gelés. Les huit cas du préparateur passent sous
+couverture locale après réduction du coût des diagnostics.
+Le suivi conditionnel se poursuit sur cette révision exacte.
