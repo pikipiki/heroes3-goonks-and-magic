@@ -6262,7 +6262,7 @@
       "count": 15
     }
   },
-  "work/browser-tests/storage-worker-bootstrap.mjs": {
+  "work/browser-tests/storage-worker-bootstrap.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 1
     }

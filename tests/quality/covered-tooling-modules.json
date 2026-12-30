@@ -213,7 +213,7 @@
   "work/browser-tests/retry-browser-crash.mjs",
   "work/browser-tests/screen-dependency-recorder.mjs",
   "work/browser-tests/stable-capture.mjs",
-  "work/browser-tests/storage-worker-bootstrap.mjs",
+  "work/browser-tests/storage-worker-bootstrap.mts",
   "work/browser-tests/wog-options-slow-repro.mjs",
   "tests/quality/jsx-a11y-props.mts",
   "tests/quality/require-image-alt.mts",

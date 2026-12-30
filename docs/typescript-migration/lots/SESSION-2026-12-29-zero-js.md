@@ -2505,3 +2505,14 @@ obéit à l’autre joueur local. Le strict qualité, les 67 AST, les deux
 imports des parcours et le périmètre passent. Il reste 976 fichiers
 JavaScript actifs sur la branche de préparation. Poursuivre les
 contrats communs avant qualification du lot.
+
+Le démarrage du worker de test OPFS passe en TypeScript. Le contrat
+natif vérifie les transferts, l’ordre des messages, l’acquittement et
+le nettoyage. Les deux parcours existants rejouent les mêmes
+assertions sous Chromium, et le module OPFS passe aussi sous WebKit.
+Les deux rapports gardent les empreintes des sources et les mêmes
+compteurs de couverture. Les 68 renommages, les trois appels du
+helper et le contrôle strict qualité passent. La préparation compte
+975 fichiers JavaScript actifs. La fixture d’armée reste en attente
+sur les champs optionnels des héros et les contrôles indexés de son
+test typé. Poursuivre les autres contrats partagés.

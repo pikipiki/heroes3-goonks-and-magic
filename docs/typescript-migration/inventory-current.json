@@ -17603,11 +17603,12 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/storage-worker-bootstrap.mjs": {
+  "work/browser-tests/storage-worker-bootstrap.mts": {
     "control": "vitest",
     "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:17 (import); work/browser-tests/opfs-bridge-e2e.mjs:16 (import); classification evidence, execution proof separate",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "work/browser-tests/storage-worker-bootstrap.mjs"
   },
   "work/browser-tests/tactics-magic-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
