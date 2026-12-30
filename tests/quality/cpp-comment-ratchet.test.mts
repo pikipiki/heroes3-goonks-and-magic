@@ -1,24 +1,28 @@
 import { expect, it, vi } from 'vitest'
+import { required } from '../../src/browser/required-value.mts'
 import {
   commentGrowth,
   inventoryCppComments,
   runCppCommentRatchet,
 } from '../../scripts/cpp-comment-ratchet.mjs'
 
-const sources = {
+const sources: Readonly<Record<string, string>> = {
   'work/vcmi-wasm/lib/era/Rules.h': '// keep\nint a; // keep\n',
   'work/vcmi-wasm/lib/era/Clean.h': 'int b;\n',
   'work/vcmi-wasm/lib/battle/Unit.h': '// upstream\n',
   'web/app.mjs': '// js\n',
 }
-const report = inventoryCppComments(
-  Object.keys(sources),
-  (name) => sources[name],
+const report = inventoryCppComments(Object.keys(sources), (name: string) =>
+  required(sources[name], 'C++ fixture source'),
 )
 const baselineText = JSON.stringify(report)
 
-const run = (options) => {
-  const log = vi.fn()
+const run = (options: {
+  readonly mode?: string
+  readonly baselineText?: string | null
+  readonly previousText?: string | null
+}) => {
+  const log = vi.fn<(message: string) => void>()
   const writeBaseline = vi.fn()
 
   runCppCommentRatchet({ report, baselineText, log, writeBaseline, ...options })
@@ -35,6 +39,11 @@ it('inventories only the ERA sources that hold comments', () => {
     toolingLines: 0,
   })
   expect(Object.keys(report.files)).toEqual(['work/vcmi-wasm/lib/era/Rules.h'])
+
+  if (report.files['work/vcmi-wasm/lib/era/Rules.h'] === undefined) {
+    throw new Error('Missing fixture comment report')
+  }
+
   expect(Object.values(report.files['work/vcmi-wasm/lib/era/Rules.h'])).toEqual(
     [2],
   )
@@ -45,9 +54,13 @@ it('inventories only the ERA sources that hold comments', () => {
 })
 
 it('prints the inventory and records the first baseline once', () => {
-  expect(run({ mode: 'inventory' }).log.mock.calls[0][0]).toContain(
-    '"schema": 1',
-  )
+  const inventoryLog = run({ mode: 'inventory' }).log.mock.calls[0]
+
+  if (inventoryLog === undefined) {
+    throw new Error('Missing fixture log')
+  }
+
+  expect(inventoryLog[0]).toContain('"schema": 1')
 
   const first = run({ mode: 'init', baselineText: null })
 
@@ -94,7 +107,13 @@ it('refuses added comments and stale baseline entries', () => {
 })
 
 it('only lets the committed baseline shrink against the base commit', () => {
-  expect(run({ previousText: null }).log.mock.calls[0][0]).toBe(
+  const bootstrapLog = run({ previousText: null }).log.mock.calls[0]
+
+  if (bootstrapLog === undefined) {
+    throw new Error('Missing fixture log')
+  }
+
+  expect(bootstrapLog[0]).toBe(
     'Baseline bootstrap: no C++ reference at the supplied base commit.',
   )
   expect(run({ previousText: baselineText }).log).toHaveBeenCalledOnce()

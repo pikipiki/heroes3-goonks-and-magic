@@ -3326,3 +3326,27 @@ demeurent intactes. Les suites de confirmation mobile et de
 qualification conservent 24 cas au rejeu. Le formatage des
 candidats TypeScript dépasse toutefois la limite de taille. Le
 code JavaScript de ces deux suites reste actif.
+
+Les tests des fiches de combat, du score et du contrôle des
+commentaires C++ portent la préparation à 83 ports et 813
+fichiers JavaScript actifs. Les quatre cas et 23 assertions Node
+ainsi que les cinq cas et 21 assertions Vitest sont préservés.
+La projection d’inspection et le résultat de défaite sans requête
+ont des contrats TypeScript. Leurs AST exécutables sont identiques.
+Les suites du lancement de partie et de la présentation de combat
+restent en JavaScript à cause de la limite de taille après
+formatage.
+
+Le propriétaire a autorisé la clôture au coût maximal des réservations
+expirées depuis plus d’une heure. La tâche existante
+[52761515493](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52761515493)
+a fermé trois réservations en 9 min 07 s sur `ubuntu-slim`.
+Il reste zéro réservation ouverte après cette clôture. L’audit
+empêche de relancer l’ancienne correction, qui a ouvert huit
+réservations. L’artefact 18227602093 contient cinq réponses
+dont l’empreinte correspond au reçu durable. Les trois autres
+réservations sont classées. Le
+[lot distinct 52763302801](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52763302801)
+a démarré avec 20 fichiers. Conserver cette taille tant que le
+seuil de 10 réussites sur 20 n’est pas atteint. Les règles et
+l’historique du registre sont conservés.

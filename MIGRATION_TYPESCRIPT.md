@@ -76,13 +76,30 @@ modifient le code hors gardes, six sont refusées ou tronquées, deux
 contiennent des écritures interdites, une échoue au lint et une au
 typage strict. La [correction 52718344125](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52718344125)
 s’arrête sur des réservations encore ouvertes après rapprochement.
-Poursuivre les ports locaux pendant la suspension des envois.
+La [clôture 52761515493](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52761515493)
+a fermé trois réservations expirées en 9 min 07 s sur
+`ubuntu-slim`. Le nombre de réservations ouvertes est revenu
+à zéro.
+Avant une reprise, vérifier le registre en lecture seule et
+utiliser cette tâche pour les réservations expirées depuis
+plus d’une heure. Si sa tâche sur `ubuntu-slim` atteint
+dix minutes, passer la tâche de clôture à `ubuntu-latest`
+avec une limite de 40 minutes. L’ancienne correction du
+quatrième pilote a ouvert huit réservations. Cinq réponses
+ont une empreinte vérifiée dans le registre. Le même envoi
+reste clos. Un [lot distinct de 20 fichiers](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52763302801)
+a été lancé. En dessous de 10 réussites sur 20, poursuivre
+par lots de 20 pendant les ports locaux. Garder huit appels
+simultanés et deux corrections par fichier.
 
 
 ## Reprise immédiate de P08 et P09
 
-La préparation sur `379183283` réunit 80 ports et laisse
-816 fichiers JavaScript actifs. Les suites des remplacements
+La préparation sur `379183283` réunit 83 ports et laisse
+813 fichiers JavaScript actifs. Les suites des fiches de
+combat et du score conservent quatre cas et 23 assertions
+Node. Le contrôle des commentaires C++ conserve cinq cas
+et 21 assertions Vitest. Les suites des remplacements
 ERA et des options de recrutement gardent cinq cas exécutés et
 13 assertions Node. Le cas qui exige l’archive source garde son
 statut conditionnel. Le témoin Node des scripts V8

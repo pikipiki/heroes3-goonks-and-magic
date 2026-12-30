@@ -4020,7 +4020,7 @@
   },
   "src/browser/battle-inspection.mts": {
     "control": "emitted",
-    "evidence": "tests/battle-inspection.test.mjs",
+    "evidence": "tests/battle-inspection.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5028,7 +5028,7 @@
   },
   "src/browser/high-score-presentation.mts": {
     "control": "emitted",
-    "evidence": "tests/high-score-presentation.test.mjs",
+    "evidence": "tests/high-score-presentation.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -12116,10 +12116,17 @@
     "role": "active_tool",
     "javascriptPredecessor": "tests/quality/covered-modules.mjs"
   },
-  "tests/quality/cpp-comment-ratchet.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+  "tests/quality/cpp-comment-ratchet.test.mts": {
+    "evidence": "Rejeu Vitest avec cinq cas et 21 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/cpp-comment-ratchet.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "03fa25845d5e602d08eab54b1352341ef10a4adf2c53cfd68e2443c19822067e",
+      "candidateSha256": "320ff499ec4609ec7744468dee960466f42ac649cad49a26cc87b2528388fb9e",
+      "tests": 5,
+      "assertionTraceSha256": "43928e51daf5f05f415a6233ded2d9aa3286babb19dbd724a1a0ef3c203b7e66"
+    }
   },
   "tests/quality/cpp-comment-scan.test.mts": {
     "role": "active_test",
@@ -21670,5 +21677,39 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Fichier migré vers tests/era-roster-options.test.mts avec les mêmes cas et assertions Node."
+  },
+  "tests/battle-inspection.test.mts": {
+    "evidence": "Rejeu Node avec 2 cas et 13 assertions préservés.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/battle-inspection.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "409e7852441019f35dcaefb8d5cc95005ef287c567a9b2bfa9ff5014145de230",
+      "candidateSha256": "59a5e2719171166679766ed92f1ec91be6358db5f4ed391382d414429ffc3fa2",
+      "tests": 2,
+      "assertionTraceSha256": "07275a3827edafdbf5bf49a5c0532e7fd0aa8b311e1688ef3c057359fae576fc"
+    }
+  },
+  "tests/battle-inspection.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Fichier migré vers tests/battle-inspection.test.mts avec les mêmes cas et assertions Node."
+  },
+  "tests/high-score-presentation.test.mts": {
+    "evidence": "Rejeu Node avec 2 cas et 10 assertions préservés.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/high-score-presentation.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "5b4accddcb86abbe619f6a9888e2b845ad73c7fcf5a8d03317bdc335e7d6a743",
+      "candidateSha256": "4bd3de82c4fda9c686d235c5b1af9caed8989c37b3b5b63b2797f49a23bc3d39",
+      "tests": 2,
+      "assertionTraceSha256": "fea86f0932a80d715c6b1e172a6bf6c1456b0807feb4d60c3a69eb1624577f8f"
+    }
+  },
+  "tests/high-score-presentation.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Fichier migré vers tests/high-score-presentation.test.mts avec les mêmes cas et assertions Node."
   }
 }

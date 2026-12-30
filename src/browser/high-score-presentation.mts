@@ -1,37 +1,31 @@
-export interface HighScore {
-  readonly name?: string
-  readonly playerName?: string
-  readonly queryId: number
-  readonly won?: boolean
-  readonly campaign?: boolean
-  readonly unranked?: boolean
-  readonly completedScenarios?: number
-  readonly days?: number
-  readonly score?: number
-}
+import type {
+  HighScore,
+  HighScorePresentation,
+  ScoreDisplay,
+  UnboundDefeat,
+  UnboundDefeatPresentation,
+} from './high-score-presentation.types.mts'
 
-export interface HighScoreDialog {
-  readonly kind: 'extended'
-  readonly queryId: number
-  readonly inputLabel: string
-  readonly draft: { readonly text: string; readonly selection: number }
-  readonly canCancel: boolean
-  readonly choices: readonly never[]
-}
-
-export interface HighScorePresentation {
-  readonly title: string
-  readonly queryId: number
-  readonly lines: readonly string[]
-  readonly scriptDialog?: HighScoreDialog
-}
+export type {
+  HighScore,
+  HighScoreDialog,
+  HighScorePresentation,
+} from './high-score-presentation.types.mts'
 
 const isFilled = (line: string | undefined): line is string => !!line
 
 export function highScorePresentation(
   score: HighScore,
+  language?: string,
+): HighScorePresentation
+export function highScorePresentation(
+  score: UnboundDefeat,
+  language?: string,
+): UnboundDefeatPresentation
+export function highScorePresentation(
+  score: HighScore | UnboundDefeat,
   language = 'en',
-): HighScorePresentation {
+): ScoreDisplay {
   const french = language === 'fr',
     won = !!score.won
   const victory = french ? 'Victoire !' : 'Victory!'

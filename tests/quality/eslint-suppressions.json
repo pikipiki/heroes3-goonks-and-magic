@@ -1623,7 +1623,7 @@
       "count": 20
     }
   },
-  "tests/battle-inspection.test.mjs": {
+  "tests/battle-inspection.test.mts": {
     "id-length": {
       "count": 1
     }
@@ -2762,7 +2762,7 @@
       "count": 24
     }
   },
-  "tests/high-score-presentation.test.mjs": {
+  "tests/high-score-presentation.test.mts": {
     "id-length": {
       "count": 1
     }

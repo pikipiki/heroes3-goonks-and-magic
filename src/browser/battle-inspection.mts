@@ -3,26 +3,30 @@ import { getLanguage } from './locale-state.mjs'
 import { readMessage } from './ui/mui-runtime.mjs'
 
 import type {
+  BattleInspectionAvailability,
   BattleInspectionEntryView,
   BattleInspectionGroupView,
+  BattleInspectionState,
+  BattleInspectionUnit,
   BattleInspectionView,
   BattlePortraitSource,
 } from './battle-inspection.types.mjs'
-import type { BattleState, BattleUnit } from './battle-state.mjs'
 import type { Language } from './locale-state.mjs'
 
-export function canInspectBattle(state: BattleState): boolean {
+export function canInspectBattle(state: BattleInspectionAvailability): boolean {
   const remainsManual = state.manualControl !== false && !state.autoCombat
   const canAct = Boolean(state.canAct || state.canEndTactics)
 
   return state.mode === 'battle' && remainsManual && canAct
 }
 
-export function inspectionUnits(state: BattleState): BattleUnit[] {
+export function inspectionUnits<Unit extends BattleInspectionUnit>(
+  state: BattleInspectionState<Unit>,
+): Unit[] {
   return (state.battleUnits ?? []).filter(isInspectableStack)
 }
 
-function isInspectableStack(unit: BattleUnit): boolean {
+function isInspectableStack(unit: BattleInspectionUnit): boolean {
   const validStack = Number.isInteger(unit.stackId) && Number(unit.stackId) >= 0
 
   return validStack && Number(unit.count) > 0
@@ -32,10 +36,10 @@ function withoutPortraitSource(): undefined {
   return undefined
 }
 
-function inspectionEntry(
-  unit: BattleUnit,
+function inspectionEntry<Unit extends BattleInspectionUnit>(
+  unit: Unit,
   language: Language,
-  portraitSource: BattlePortraitSource,
+  portraitSource: BattlePortraitSource<Unit>,
 ): BattleInspectionEntryView {
   const currentHealth = unit.currentHealth ?? unit.health ?? 0
   const maximumHealth = unit.maximumHealth ?? unit.health ?? 0
@@ -48,11 +52,11 @@ function inspectionEntry(
   return { stackId, name, summary, artwork }
 }
 
-function inspectionGroup(
-  units: readonly BattleUnit[],
+function inspectionGroup<Unit extends BattleInspectionUnit>(
+  units: readonly Unit[],
   enemy: boolean,
   language: Language,
-  portraitSource: BattlePortraitSource,
+  portraitSource: BattlePortraitSource<Unit>,
 ): BattleInspectionGroupView {
   const titleKey = enemy
     ? 'battleInspection.enemies'
@@ -66,9 +70,9 @@ function inspectionGroup(
   return { title, entries }
 }
 
-export function describeBattleInspection(
-  state: BattleState,
-  portraitSource: BattlePortraitSource = withoutPortraitSource,
+export function describeBattleInspection<Unit extends BattleInspectionUnit>(
+  state: BattleInspectionState<Unit>,
+  portraitSource: BattlePortraitSource<Unit> = withoutPortraitSource,
 ): BattleInspectionView {
   const language = getLanguage()
   const units = inspectionUnits(state)

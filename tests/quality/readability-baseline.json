@@ -785,7 +785,6 @@
   "src/browser/hero-transition.mts goonk/typesInOwnFile": 6,
   "src/browser/hero-transition.mts no-implicit-coercion": 2,
   "src/browser/high-score-presentation.mts goonk/plainReturnedObjects": 3,
-  "src/browser/high-score-presentation.mts goonk/typesInOwnFile": 3,
   "src/browser/high-score-presentation.mts no-implicit-coercion": 2,
   "src/browser/hill-fort-bridge.mts goonk/namedConditions": 2,
   "src/browser/hill-fort-bridge.mts goonk/plainReturnedObjects": 4,

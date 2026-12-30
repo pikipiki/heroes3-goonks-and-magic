@@ -766,6 +766,8 @@
   "tests/quality/check-dom-css.mts func-style": 1,
   "tests/quality/check-dom-css.mts goonk/blankLines": 2,
   "tests/quality/check-format.mts goonk/blankLines": 5,
+  "tests/quality/cpp-comment-ratchet.test.mts id-length": 2,
+  "tests/quality/cpp-comment-ratchet.test.mts func-style": 1,
   "tests/quality/dialog-presentation-fixtures.mts goonk/blankLines": 6,
   "tests/quality/dialog-presentation-fixtures.mts func-style": 4,
   "tests/quality/dialog-presentation-fixtures.mts id-length": 1,
