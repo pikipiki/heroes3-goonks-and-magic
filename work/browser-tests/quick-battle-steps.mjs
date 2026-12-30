@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { writeFileSync } from 'node:fs'
 import path from 'node:path'
-import { tablet, useLocalHost } from './hosted-match-steps.mjs'
+import { tablet, useLocalHost } from './hosted-match-steps.mts'
 import { openLocalMatchHost } from './local-match-host.mjs'
 import { openLocalSite } from './local-site.mjs'
 import { startAdventure } from './native-battle-steps.mjs'

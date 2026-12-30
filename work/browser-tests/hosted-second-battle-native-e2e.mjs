@@ -6,7 +6,7 @@ import {
   reachMatch,
   tablet,
   useLocalHost,
-} from './hosted-match-steps.mjs'
+} from './hosted-match-steps.mts'
 import { openLocalMatchHost } from './local-match-host.mjs'
 import { openLocalSite } from './local-site.mjs'
 import { actionsOf, reachFight } from './native-battle-steps.mjs'

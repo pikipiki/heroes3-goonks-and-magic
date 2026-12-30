@@ -19,8 +19,8 @@ Il reste 1043 fichiers JavaScript actifs sur `main`.
 pour un paquet et un pilote identiques. Les archives ont été vérifiées.
 Le reçu Safari est `18127775339`.
 
-Le regroupement sur la publication vérifiée intègre 64 ports et
-compte 979 fichiers JavaScript actifs. Le report de style hérité
+Le regroupement sur la publication vérifiée intègre 65 ports et
+compte 978 fichiers JavaScript actifs. Le report de style hérité
 a récupéré sept suites de la sixième vague après rejeu. La septième
 vague valide cinq suites et 23 cas identiques, puis s’arrête sur
 le contrôle automatique du [groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52659517025).
@@ -224,8 +224,13 @@ DeepSeek ajoute les types stricts, les types de retour explicites
 et les imports de types groupés. Les groupes font huit appels en
 parallèle dans le lanceur normal, avec au plus deux corrections par
 fichier. Rejouer les réponses avant toute nouvelle demande et ne pas
-reprendre les envois refusés par le contrôle automatique. Regrouper
-environ 150 à 200 ports validés par qualification et par publication.
+reprendre les envois refusés par le contrôle automatique. La génération
+`ubuntu-latest` passe à 40 minutes dès la fin de l’envoi commencé
+avec le délai précédent. Si la vague 8 tombe sous 15 acceptations
+sur 50 après rejeu, suspendre les grosses vagues, classer les refus,
+ajuster la demande et mesurer un pilote sur dix fichiers avant de
+reprendre. La concurrence reste de huit appels. Regrouper environ
+150 à 200 ports validés par qualification et par publication.
 Mettre à jour le relais à la clôture du lot ou de la vague, puis
 vérifier GitHub Pages et Safari. Les offres qui passent le rejeu et
 les contrôles entrent dans le lot sur la foi de leurs résultats.

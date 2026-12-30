@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { createMatch } from './hosted-match-steps.mjs'
+import { createMatch } from './hosted-match-steps.mts'
 import {
   fightQuickly,
   openQuickBattles,

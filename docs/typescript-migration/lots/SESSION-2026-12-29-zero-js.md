@@ -2458,3 +2458,12 @@ distinguer un renommage d’une première installation. Le test natif
 exerce les deux chemins. La préparation compte 64 ports et 979
 fichiers JavaScript actifs. Le rejeu authentifié du premier groupe
 de corrections de la vague 8 est en attente du reçu.
+
+Les étapes partagées des parties hébergées passent en TypeScript.
+Création et participation gardent leurs résultats dans un parcours
+Chrome sur fixture locale. Le contrôle strict et les 65 AST passent.
+La préparation compte 978 fichiers JavaScript actifs. Les lanceurs
+des vagues suivantes sont suspendus. Le [groupe déjà en cours](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52671957244)
+continue de tourner. Dès sa fin, passer à 40 minutes. Sous 15 ports
+acceptés sur 50, classer les refus et évaluer la demande retouchée
+sur dix fichiers avant toute reprise des grosses vagues.

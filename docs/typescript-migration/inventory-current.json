@@ -16703,10 +16703,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/hosted-match-steps.mjs": {
-    "evidence": "work/browser-tests/hosted-match-native-e2e.mjs (import); classification evidence, execution proof separate",
+  "work/browser-tests/hosted-match-steps.mts": {
+    "evidence": "work/browser-tests/hosted-battle-native-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/hosted-match-steps.mjs"
   },
   "work/browser-tests/hosted-requests-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
