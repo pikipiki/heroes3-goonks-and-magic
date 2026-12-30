@@ -15320,10 +15320,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/wave3-fixture.mjs": {
+  "tests/quality/wave3-fixture.mts": {
     "evidence": "generic temporary-fixture characterization of baseline CLI; exact raw native evidence captured during cumulative qualification",
     "owner": "migration",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/wave3-fixture.mjs"
   },
   "tests/quality/weekly-recruits.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",

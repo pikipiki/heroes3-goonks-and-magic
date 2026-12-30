@@ -14,15 +14,17 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { expect } from 'vitest'
 
+import type { SpawnSyncReturns } from 'node:child_process'
+
 export const checkout = fileURLToPath(new URL('../..', import.meta.url))
-const hash = (file) =>
+const hash = (file: string): string =>
   createHash('sha256').update(readFileSync(file)).digest('hex')
-export function put(root, path, text) {
+export function put(root: string, path: string, text: string): void {
   const file = join(root, path)
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, text)
 }
-export function fixture(run) {
+export function fixture<Result>(run: (root: string) => Result): Result {
   const root = mkdtempSync(join(tmpdir(), 'wave3-contract-'))
   try {
     return run(root)
@@ -30,13 +32,13 @@ export function fixture(run) {
     rmSync(root, { recursive: true, force: true })
   }
 }
-export function copy(root, path) {
+export function copy(root: string, path: string): string {
   const target = join(root, path)
   mkdirSync(dirname(target), { recursive: true })
   copyFileSync(join(checkout, path), target)
   return target
 }
-function environment(root) {
+function environment(root: string): NodeJS.ProcessEnv {
   return {
     PATH: process.env.PATH,
     HOME: root,
@@ -51,7 +53,7 @@ function environment(root) {
     GOONK_VISUAL_CACHE: join(root, 'cache'),
   }
 }
-export function git(root, ...args) {
+export function git(root: string, ...args: string[]): string {
   const result = spawnSync('git', ['-c', 'core.hooksPath=/dev/null', ...args], {
     cwd: root,
     env: environment(root),
@@ -62,13 +64,13 @@ export function git(root, ...args) {
   return result.stdout.trim()
 }
 export function cli(
-  root,
-  path,
-  args,
+  root: string,
+  path: string,
+  args: readonly string[],
   entry = join(root, path),
   source = join(root, path),
-  additionalSources = [],
-) {
+  additionalSources: readonly string[] = [],
+): SpawnSyncReturns<string> {
   const env = environment(root)
   const expected = hash(join(checkout, path))
   expect(hash(source)).toBe(expected)
@@ -78,10 +80,15 @@ export function cli(
     const invocation = mkdtempSync(join(resolve(capture), 'invocation-'))
     env.NODE_V8_COVERAGE = join(invocation, 'raw')
     mkdirSync(env.NODE_V8_COVERAGE)
-    const files = [
-      [path, source],
-      ...additionalSources.map((item) => [item, join(root, item)]),
-    ].map(([projectPath, fixture]) => {
+    const files = (
+      [
+        [path, source],
+        ...additionalSources.map<[string, string]>((item) => [
+          item,
+          join(root, item),
+        ]),
+      ] satisfies [string, string][]
+    ).map(([projectPath, fixture]) => {
       const sha256 = hash(join(checkout, projectPath))
       expect(hash(fixture)).toBe(sha256)
       const snapshotPath = `sources/${projectPath}`

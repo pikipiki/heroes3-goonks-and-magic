@@ -2405,3 +2405,10 @@ dans ses appelants existants. La préparation compte 55 ports et
 [vague 8](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52664955486)
 tourne sur 50 nouvelles suites, après vérification du reçu terminal
 de la vague 7. Poursuivre les ports locaux pendant la génération.
+
+La fixture commune des contrôles de couverture et du ratchet Git
+passe en TypeScript. Les deux suites gardent les mêmes six cas
+réussis avec Node 22 et un chemin temporaire canonique sur macOS.
+Le contrôle strict passe. La préparation compte 56 ports et 987
+fichiers JavaScript actifs. Intégrer le rejeu de la vague 8 à
+réception des résultats.

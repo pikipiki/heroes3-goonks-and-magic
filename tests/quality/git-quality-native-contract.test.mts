@@ -1,7 +1,7 @@
 import { symlinkSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect, test } from 'vitest'
-import { checkout, cli, copy, fixture } from './wave3-fixture.mjs'
+import { checkout, cli, copy, fixture } from './wave3-fixture.mts'
 
 const target = 'tests/quality/git-quality.mjs'
 const entry = 'tests/quality/native-fixtures/git-quality-contract.mjs'

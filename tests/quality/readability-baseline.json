@@ -1533,8 +1533,6 @@
   "tests/quality/visual/workspace.mjs goonk/plainReturnedObjects": 2,
   "tests/quality/vitest-settings.mts goonk/namedSteps": 1,
   "tests/quality/vitest-settings.mts goonk/simpleReturns": 1,
-  "tests/quality/wave3-fixture.mjs goonk/namedSteps": 1,
-  "tests/quality/wave3-fixture.mjs goonk/plainReturnedObjects": 2,
   "tests/quality/wog-options.test.mts goonk/plainReturnedObjects": 1,
   "tests/quality/worker-coverage.test.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/writing-rules.mjs goonk/namedSteps": 2,
@@ -2477,5 +2475,7 @@
   "tests/quality/scripts-wasm-and-ui-checks.test.mts goonk/simpleReturns": 1,
   "work/browser-tests/opfs-bridge-worker-cases.mts goonk/plainReturnedObjects": 4,
   "tests/quality/session-recovery-fixtures.mts goonk/plainReturnedObjects": 4,
-  "tests/quality/scenario-filter-rows.dom.test.mts goonk/plainReturnedObjects": 1
+  "tests/quality/scenario-filter-rows.dom.test.mts goonk/plainReturnedObjects": 1,
+  "tests/quality/wave3-fixture.mts goonk/plainReturnedObjects": 2,
+  "tests/quality/wave3-fixture.mts goonk/namedSteps": 1
 }
