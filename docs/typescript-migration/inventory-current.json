@@ -13478,11 +13478,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/online-lobby-unconfirmed.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/online-lobby-views.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -16631,11 +16626,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/offline-server-fixture.mjs": {
-    "evidence": "work/browser-tests/offline-release-e2e.mjs:4 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "work/browser-tests/one-on-one-e2e.mjs": {
     "evidence": "Replaced by work/browser-tests/shared-device-native-e2e.mjs, played by the engine job",
     "owner": "quality",
@@ -16697,11 +16687,6 @@
   },
   "work/browser-tests/opfs-bridge-permission-loss.mjs": {
     "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:29 (import); work/browser-tests/opfs-bridge-e2e.mjs:23 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "work/browser-tests/opfs-bridge-persisted-files.mjs": {
-    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:27 (import); work/browser-tests/opfs-bridge-e2e.mjs:22 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -22581,5 +22566,46 @@
       "tests": 8,
       "assertionTraceSha256": "d153b53c465f50c06c9133f5d6ed1a34bc3ca11ce6b814c3ff45fe1dec8b88b5"
     }
+  },
+  "tests/quality/online-lobby-unconfirmed.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 5 cas et 36 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/online-lobby-unconfirmed.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 5,
+      "originalSha256": "8baf4943641aee322ee4b2eddeeb5b252c16f1ee01ec8e5469c62c473041c33b",
+      "candidateSha256": "c5e8a244f083c77f33827847a0c92380128bcb38ceea89d84ce4bf88e7b18a53",
+      "assertionTraceSha256": "ecbf81ad6a4d8864ef171002e589a64dce8b1e760c38ed328a4f12d9a2542307"
+    }
+  },
+  "work/browser-tests/opfs-bridge-persisted-files.mts": {
+    "evidence": "Rejeu des ponts OPFS et libopfs sous Chromium et du pont OPFS sous WebKit avec 99 appels aux assertions identiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/opfs-bridge-persisted-files.mjs",
+    "guardedReplay": {
+      "originalSha256": "668882543c6e03ca9e1ab8424b60e2415ecfbf2c9fd7534316752c7ded90e171",
+      "candidateSha256": "a9c4c82478b578e21c047eb027b2f6c1aad16d1dcd58b9979a537dfa891abb55",
+      "tests": 3,
+      "assertionTraceSha256": "2643f88e3860517ba456d60094365fbcddeae0c8e38e8306968b4c5ce5624b27"
+    }
+  },
+  "work/browser-tests/offline-server-fixture.mts": {
+    "evidence": "Installation et mise à jour hors ligne sur Chromium et WebKit, 8 parcours et 26 assertions identiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/offline-server-fixture.mjs",
+    "guardedReplay": {
+      "originalSha256": "22f7b6e2222ff7d0aabfe4c5437bd9c4b1b115f3c9bf17acc5b0dfe6fcd0257e",
+      "candidateSha256": "59843cf45eb33a96693e947da3f95bf158456cb511713fb2c68ca09f1f391dff",
+      "tests": 8,
+      "assertionTraceSha256": "f480fbd0f9ac1184da86e83bc10e76d775cdb8818bab8148b838270d52257d8d"
+    }
+  },
+  "tests/quality/migration-guard-first-value.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vérifie que les gardes préservent l’ordre des opérations dans les objets et les chaînes interpolées."
   }
 }

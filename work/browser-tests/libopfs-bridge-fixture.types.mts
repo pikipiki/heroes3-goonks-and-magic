@@ -106,7 +106,7 @@ interface FixtureOpfs {
     root: string,
     pathname: string,
     offset: number,
-    length: number,
+    length?: number,
   ) => Promise<OpfsReadResult>
   opfsWrite: (
     root: string,

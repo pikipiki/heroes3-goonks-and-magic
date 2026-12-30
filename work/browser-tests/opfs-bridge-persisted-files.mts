@@ -12,7 +12,10 @@ const expectedState = {
   savedBytes: [57],
 }
 
-export async function verifyStoragePersistedFiles(page) {
+import type { Page } from 'playwright'
+import type {} from './libopfs-bridge-fixture.types.mts'
+
+export async function verifyStoragePersistedFiles(page: Page): Promise<void> {
   const result = await page.evaluate(async () => {
     const root = '/persisted-files'
     const path = '/Saves/test.sav'
@@ -33,11 +36,17 @@ export async function verifyStoragePersistedFiles(page) {
     await bridge.opfsFlush(root)
     const emptyAfterRemoval = await directory.getFileHandle(metaName).then(
       () => false,
-      (error) => error.name === 'NotFoundError',
+      (error: unknown) => {
+        if (!(error instanceof Error)) {
+          throw new Error('Invalid removal error')
+        }
+
+        return error.name === 'NotFoundError'
+      },
     )
     await bridge.opfsFlush(root)
     const metadata = await directory.getFileHandle(metaName, { create: true })
-    async function writeMetadata(value) {
+    async function writeMetadata(value: unknown): Promise<void> {
       const persisted = await metadata.createWritable()
       await persisted.write(JSON.stringify(value))
       await persisted.close()
@@ -49,7 +58,7 @@ export async function verifyStoragePersistedFiles(page) {
     const invalidFile = await bridge.opfsList(root)
     const readError = await bridge.opfsRead(root, path, 0).then(
       () => null,
-      (error) => error.message,
+      (error: Error) => error.message,
     )
     const rejectedEmptyName = await bridge.opfsRead(root, '', 0).then(
       () => false,
@@ -61,8 +70,19 @@ export async function verifyStoragePersistedFiles(page) {
     const repaired = await bridge.opfsList(root)
     const saved = await bridge.opfsRead(root, path, 0)
     const entry = repaired[root + path]
+
+    if (entry === undefined) {
+      throw new Error('Missing recovered file')
+    }
+
     const rejectedInvalidRootMetadata = !Object.hasOwn(invalidRoot, root + path)
     const rejectedInvalidFileMetadata = !Object.hasOwn(invalidFile, root + path)
+    const parentKey = root + '/Saves'
+
+    if (repaired[parentKey] === undefined) {
+      throw new Error('Missing save directory')
+    }
+
     return {
       skippedUntracked: !Object.hasOwn(empty, root + path),
       rejectedInvalidRootMetadata,
@@ -75,7 +95,7 @@ export async function verifyStoragePersistedFiles(page) {
         mode: entry.mode,
         isDir: entry.isDir,
       },
-      recreatedParent: repaired[root + '/Saves'].isDir,
+      recreatedParent: repaired[parentKey].isDir,
       savedBytes: [...saved.contents],
     }
   })

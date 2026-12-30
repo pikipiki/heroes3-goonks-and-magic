@@ -5711,7 +5711,7 @@
       "count": 5
     }
   },
-  "work/browser-tests/opfs-bridge-persisted-files.mjs": {
+  "work/browser-tests/opfs-bridge-persisted-files.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 1
     }

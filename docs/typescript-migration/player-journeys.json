@@ -3929,7 +3929,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/online-lobby-unconfirmed.dom.test.mjs",
+            "file": "tests/quality/online-lobby-unconfirmed.dom.test.mts",
             "test": "stays quiet when the scenario is confirmed or the room is left in time"
           }
         ]

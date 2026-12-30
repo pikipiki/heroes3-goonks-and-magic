@@ -84,10 +84,28 @@ function firstValue(
     return firstValue(expression.expression, trusted)
   }
 
-  if (typescript.isArrayLiteralExpression(expression)) {
-    const [first] = expression.elements
+  if (typescript.isObjectLiteralExpression(expression)) {
+    const [property] = expression.properties
+    const assignment = property && typescript.isPropertyAssignment(property)
+    if (assignment && typescript.isIdentifier(property.name)) {
+      return firstValue(property.initializer, trusted)
+    }
+  }
 
-    return first === undefined ? expression : firstValue(first, trusted)
+  if (
+    typescript.isTemplateExpression(expression) ||
+    typescript.isArrayLiteralExpression(expression)
+  ) {
+    const [first] = typescript.isTemplateExpression(expression)
+      ? expression.templateSpans
+      : expression.elements
+    if (!first) {
+      return expression
+    }
+
+    const initial = typescript.isTemplateSpan(first) ? first.expression : first
+
+    return firstValue(initial, trusted)
   }
 
   if (typescript.isSpreadElement(expression)) {

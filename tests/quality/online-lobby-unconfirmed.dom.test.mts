@@ -4,6 +4,13 @@ import { createOnlineLobby } from '../../web/online-lobby.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { playerControls } from './mobile-user-fixtures.mts'
 
+type LobbyState = Parameters<ReturnType<typeof createOnlineLobby>['update']>[0]
+type Language = typeof localeSession.language
+
+declare const window: {
+  Module?: { _vcmiOnlineRoomAction: unknown }
+}
+
 const answerLimit = 6000
 const scenarios = ['Arena', 'Duel'].map((name, index) => ({
   index,
@@ -45,12 +52,19 @@ const words = {
     silent: 'Le jeu n’a pas encore répondu. Patiente un instant ou réessaie.',
   },
 }
+
+interface ObjectKeysDouble {
+  keys(object: typeof words): Language[]
+}
+
+declare const Object: ObjectKeysDouble
+
 const languages = Object.keys(words)
 
-let command
-let notify
-let lobby
-let player
+let command: Parameters<typeof createOnlineLobby>[1]
+let notify: Parameters<typeof createOnlineLobby>[3]
+let lobby: ReturnType<typeof createOnlineLobby>
+let player: ReturnType<typeof playerControls>
 
 beforeEach(() => {
   vi.useFakeTimers()
@@ -76,12 +90,12 @@ afterEach(() => {
   localeSession.language = 'en'
 })
 
-function publishAfter(milliseconds, state = room) {
+function publishAfter(milliseconds: number, state: LobbyState = room) {
   vi.advanceTimersByTime(milliseconds)
   lobby.update(state)
 }
 
-async function chooseDuel(text) {
+async function chooseDuel(text: { readonly pick: string }) {
   await player.press(text.pick)
   await player.press(/Duel/u)
 
@@ -133,7 +147,17 @@ it.each(languages)(
     localeSession.language = language
 
     const text = words[language]
+
+    if (scenarios[1] === undefined) {
+      throw new Error('Missing fixture entry')
+    }
+
     const suggested = { ...scenarios[1], width: 36, castleChoice: true }
+
+    if (scenarios[0] === undefined) {
+      throw new Error('Missing fixture entry')
+    }
+
     const suggestedRoom = {
       ...room,
       onlineScenarios: [scenarios[0], suggested],
