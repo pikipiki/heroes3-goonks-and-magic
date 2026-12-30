@@ -2202,3 +2202,24 @@ ciblés, le strict, les références et G0 passent. La branche prépare
 1024 fichiers JavaScript actifs. Le
 [premier groupe de la septième vague](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52655053064)
 est lancé après reçu de réconciliation.
+
+## Arrêt du premier tour de corrections de la vague 7
+
+La [préparation `19987689e`](https://github.com/pikipiki/heroes3-goonks-and-magic/tree/19987689e)
+regroupe 47 ports vérifiés depuis le lot publié `ea4532190`.
+Elle compte 996 fichiers JavaScript actifs. Le contrôle strict, le
+registre du périmètre et les AST des 47 conversions passent. Le
+rejeu groupé de 28 fichiers de test a exécuté 104 cas verts. Le
+parcours OPFS Chromium et WebKit garde les mêmes résultats. Les
+fichiers natifs générés restent identiques octet pour octet.
+
+Le [reçu 52659517025](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52659517025)
+authentifie les 32 demandes. Huit reprises sont refusées après
+réservation. Le contrôle local des 24 autres résultats accepte
+le témoin mémoire du paquet d’assets avec son cas inchangé.
+La vague 7 totalise cinq ports et 23 cas identiques. Quatorze
+corrections prévues et les vagues 8 à 10 restent en attente.
+Le registre conserve son historique. Les 44 suites de la réserve
+suivante ont 259 cas de référence verts. Continuer les ports
+locaux et regrouper 150 à 200 ports avant la qualification.
+`main` reste publié sur `ea4532190` avec 1043 fichiers actifs.

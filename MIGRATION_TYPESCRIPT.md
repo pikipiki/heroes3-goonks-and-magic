@@ -20,12 +20,13 @@ pour un paquet et un pilote identiques. Les archives ont été vérifiées.
 Le reçu Safari est `18127775339`.
 
 La préparation P09 `migration/zero-js-prochain-sur-publication-261230`
-est rattachée à `ea4532190`. Elle pointe sur `d56f3fb66` avec
-19 ports et 1024 fichiers JavaScript actifs. La sixième vague est
-close avec sept suites et 43 cas rejoués à l’identique.
-La [septième vague](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52655053064)
-tourne avec le nouveau prompt. Les vagues 8 à 10 attendent les reçus
-de leur vague précédente.
+est rattachée à `ea4532190`. Elle pointe sur `19987689e` avec
+47 ports et 996 fichiers JavaScript actifs. La sixième vague est
+close avec sept suites et 43 cas rejoués à l’identique. La septième
+vague valide cinq suites et 23 cas. Le contrôle automatique refuse
+la reprise de huit requêtes déjà réservées après le
+[groupe de corrections 52659517025](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52659517025).
+Les vagues 8 à 10 restent en attente. La passe locale se poursuit.
 La branche des vagues `migration/zero-js-tools-ready-261229` pointe sur
 `bf48ba545`. Les types des
 fixtures réduisent de 657 les diagnostics sur 27 suites mobiles. Les
