@@ -39,9 +39,9 @@ export interface BuildingCard extends ConstructionBuilding {
 export interface ConstructionState extends TownState {
   readonly turn?: boolean
   readonly townName?: string
-  readonly armyTownId?: number
+  readonly armyTownId?: number | null
   readonly resourceTypes?: readonly unknown[]
-  readonly buildings?: readonly ConstructionBuilding[]
+  readonly buildings?: readonly ConstructionBuilding[] | undefined
 }
 
 export interface UnlockRoute {
@@ -188,7 +188,7 @@ export const isLocked = ({ state }: ConstructionBuilding) =>
 
 export function prerequisites(
   state: ConstructionState,
-  building: ConstructionBuilding | undefined,
+  building: ConstructionBuilding | null | undefined,
 ): ConstructionBuilding[] {
   if (!building || !isLocked(building)) return []
 
@@ -199,7 +199,7 @@ export function prerequisites(
 
 export const nextBuildingPrerequisite = (
   state: ConstructionState,
-  building: ConstructionBuilding | undefined,
+  building: ConstructionBuilding | null | undefined,
 ): ConstructionBuilding | undefined => prerequisites(state, building)[0]
 
 export const projectFor = (

@@ -14678,10 +14678,17 @@
       "assertionTraceSha256": "da6fd117f676f85237a723d24c62d7f05fe8360a5d6fb7369d19dc7188c72fd1"
     }
   },
-  "tests/quality/town-building-menu-list.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/town-building-menu-list.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 6 cas et 42 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/town-building-menu-list.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "b720461c19d08cd3798c3540d850351c5e49064e801b9e2ddbe5c63f0889bcd2",
+      "candidateSha256": "19e1e52316d781387c6dbf12f97c5f4aeec3de6498f7cf14d0ac8ad53370e7a0",
+      "tests": 6,
+      "assertionTraceSha256": "216500e0ee5bc14117feb8d85048dbbd2d4f98e31da9720ad4296628db4789c0"
+    }
   },
   "tests/quality/town-building-menu-memory.dom.test.mts": {
     "evidence": "Rejeu Vitest avec 2 cas et 5 assertions préservés.",
@@ -14695,10 +14702,17 @@
       "assertionTraceSha256": "733d2093b35574971174ddcc3cb4ae18380db4760ba44531b7b490b49e935a5f"
     }
   },
-  "tests/quality/town-building-menu-projects.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/town-building-menu-projects.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 17 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/town-building-menu-projects.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "d5f5734b74e1527433c5746609cceba3c7102d59f476d148188f618d4d15b656",
+      "candidateSha256": "784e1f01aa824a7d02531173ad0e94d98eb0a006b0b0395526a8efa60243719b",
+      "tests": 4,
+      "assertionTraceSha256": "8814d978f3960ef47facc054ae1c3643262b21279004930363c32139fd00f3f8"
+    }
   },
   "tests/quality/town-building-menu-refresh.dom.test.mts": {
     "evidence": "Rejeu Vitest avec 3 cas et 8 assertions préservés.",

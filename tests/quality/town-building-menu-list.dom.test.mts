@@ -8,6 +8,7 @@ import {
   it,
   vi,
 } from 'vitest'
+import { required } from '../../src/browser/required-value.mts'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { createBuildingArtwork } from '../../web/town-building-artwork.mjs'
 import { chooseOption, materialField } from './mobile-user-fixtures.mts'
@@ -21,9 +22,15 @@ import {
 } from './town-building-menu-fixtures.mts'
 import { openTownMenu } from './town-menu-player-fixtures.mts'
 
-let nextBuildingPrerequisite
+import type { TownMenuModule } from './town-building-menu-fixtures.types.mts'
 
-beforeAll(async () => {
+declare const window: {
+  goonkAssetURLs?: Record<string, string>
+}
+
+let nextBuildingPrerequisite: TownMenuModule['nextBuildingPrerequisite']
+
+beforeAll(async (): Promise<void> => {
   ;({ nextBuildingPrerequisite } = await loadTownBuildingMenuModule())
 })
 
@@ -38,11 +45,14 @@ beforeEach(() => {
   MockResizeObserver.callbacks = []
   vi.stubGlobal('Image', ControllableImage)
   vi.stubGlobal('ResizeObserver', MockResizeObserver)
-  vi.stubGlobal('requestAnimationFrame', (callback) => {
-    callback(0)
+  vi.stubGlobal(
+    'requestAnimationFrame',
+    (callback: FrameRequestCallback): number => {
+      callback(0)
 
-    return 1
-  })
+      return 1
+    },
+  )
   window.goonkAssetURLs = {
     'resource-gold': '/img/gold.png',
     'resource-wood': '/img/wood.png',
@@ -58,9 +68,9 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-it('uses a placeholder until the building image has loaded', async () => {
+it('uses a placeholder until the building image has loaded', async (): Promise<void> => {
   const town = sampleTownState()
-  const building = town.buildings[0]
+  const building = required(town.buildings[0], 'town building')
   const artwork = createBuildingArtwork((filename) => filename)
   const pending = artwork.warm(town)
 
@@ -77,9 +87,9 @@ it('uses a placeholder until the building image has loaded', async () => {
   )
 })
 
-it('renders compatibility costs with loaded icons and omits empty prices', async () => {
+it('renders compatibility costs with loaded icons and omits empty prices', async (): Promise<void> => {
   const town = sampleTownState()
-  const building = town.buildings[0]
+  const building = required(town.buildings[0], 'town building')
   const artwork = createBuildingArtwork((filename) => filename)
   const pending = artwork.warm(town)
 
@@ -99,7 +109,7 @@ it('renders compatibility costs with loaded icons and omits empty prices', async
   expect(empty).toBe('')
 })
 
-it('warms shared icons before the town reports buildings', async () => {
+it('warms shared icons before the town reports buildings', async (): Promise<void> => {
   const town = sampleTownState({ buildings: [] })
   const artwork = createBuildingArtwork((filename) => filename)
 
@@ -111,13 +121,20 @@ it('warms shared icons before the town reports buildings', async () => {
   await Promise.all(pending.map(({ done }) => done))
 })
 
-it('computes prerequisite ordering and warms/caches town building art', async () => {
+it('computes prerequisite ordering and warms/caches town building art', async (): Promise<void> => {
   const state = sampleTownState()
 
   expect(nextBuildingPrerequisite(state, null)).toBeUndefined()
   expect(nextBuildingPrerequisite(state, state.buildings[0])).toBeUndefined()
   expect(nextBuildingPrerequisite(state, state.buildings[3])).toBeUndefined()
-  expect(nextBuildingPrerequisite(state, state.buildings[2]).id).toBe(10)
+
+  const firstPrerequisite = nextBuildingPrerequisite(state, state.buildings[2])
+
+  if (firstPrerequisite === undefined) {
+    throw new Error('Missing first building prerequisite')
+  }
+
+  expect(firstPrerequisite.id).toBe(10)
 
   const ranked = sampleTownState({
     buildings: [
@@ -158,7 +175,16 @@ it('computes prerequisite ordering and warms/caches town building art', async ()
     ],
   })
 
-  expect(nextBuildingPrerequisite(ranked, ranked.buildings[3]).id).toBe(2)
+  const rankedPrerequisite = nextBuildingPrerequisite(
+    ranked,
+    ranked.buildings[3],
+  )
+
+  if (rankedPrerequisite === undefined) {
+    throw new Error('Missing ranked building prerequisite')
+  }
+
+  expect(rankedPrerequisite.id).toBe(2)
 
   ControllableImage.mode = 'complete'
 
@@ -170,7 +196,17 @@ it('computes prerequisite ordering and warms/caches town building art', async ()
 
   expect(firstWarm.length).toBeGreaterThan(0)
   expect(view.menu.warm(state)).toBe(firstWarm)
+
+  if (state.buildings[8] === undefined) {
+    throw new Error('Missing building artwork fixture')
+  }
+
   expect(view.menu.artURL(state, state.buildings[8])).toContain('townHall')
+
+  if (state.buildings[10] === undefined) {
+    throw new Error('Missing building artwork fixture')
+  }
+
   expect(view.menu.artURL(state, state.buildings[10])).toContain(
     'town-hall.png',
   )
@@ -179,7 +215,7 @@ it('computes prerequisite ordering and warms/caches town building art', async ()
   )
 })
 
-it('handles open guards, slow preload timeout, tabs, category filter and empty states', async () => {
+it('handles open guards, slow preload timeout, tabs, category filter and empty states', async (): Promise<void> => {
   ControllableImage.mode = 'never'
 
   const limits = controlNetworkLimits()
@@ -203,7 +239,7 @@ it('handles open guards, slow preload timeout, tabs, category filter and empty s
   expect(view.openSheet).not.toHaveBeenCalled()
   expect(limits.map((limit) => limit.duration)).toEqual([1600])
 
-  limits[0].expire()
+  required(limits[0], 'town loading limit').expire()
   await Promise.all([firstOpen, duplicateOpen])
 
   expect(view.openSheet).toHaveBeenCalledWith('build', 'Bâtiments')
@@ -217,7 +253,7 @@ it('handles open guards, slow preload timeout, tabs, category filter and empty s
 
   expect(locked.getAttribute('aria-expanded')).toBe('true')
 
-  const list = () => within(view.body).getByRole('tabpanel')
+  const list: () => HTMLElement = () => within(view.body).getByRole('tabpanel')
 
   const menuPanel = list().closest('.building-menu')
 
@@ -249,7 +285,7 @@ it('handles open guards, slow preload timeout, tabs, category filter and empty s
   )
 })
 
-it('cancels pending open, handles townName change, ResizeObserver and missing grail', async () => {
+it('cancels pending open, handles townName change, ResizeObserver and missing grail', async (): Promise<void> => {
   ControllableImage.mode = 'never'
 
   const limits = controlNetworkLimits()
@@ -257,7 +293,7 @@ it('cancels pending open, handles townName change, ResizeObserver and missing gr
   const pendingOpen = view.menu.open()
 
   view.menu.cancel()
-  limits[0].expire()
+  required(limits[0], 'town loading limit').expire()
   await pendingOpen
 
   expect(view.openSheet).not.toHaveBeenCalled()
@@ -265,7 +301,7 @@ it('cancels pending open, handles townName change, ResizeObserver and missing gr
   const switchedOpen = view.menu.open()
 
   view.setState(sampleTownState({ townName: 'Erathia' }))
-  limits[1].expire()
+  required(limits[1], 'town loading limit').expire()
   await switchedOpen
 
   expect(view.openSheet).not.toHaveBeenCalled()

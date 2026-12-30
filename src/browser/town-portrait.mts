@@ -2,7 +2,7 @@ import { getLanguage } from './i18n.mjs'
 import { paintBuildingOutline } from './image-outline.mjs'
 import { createLayout } from './town-portrait-labels.mjs'
 import { localKey } from './town-portrait-layout.mjs'
-import type { TownState } from './town-portrait-layout.mjs'
+import type { TownBuilding, TownState } from './town-portrait-layout.mjs'
 import { createTownOverlay } from './town-portrait-overlay.mjs'
 import {
   createPictures,
@@ -65,7 +65,7 @@ function buildingSprite(faction: string, key: string) {
 
 export function townBuildingCardImage(
   state: TownState,
-  building: { readonly key?: string },
+  building: Pick<TownBuilding, 'key'>,
   asset: TownAsset,
 ) {
   const key = localKey(building)

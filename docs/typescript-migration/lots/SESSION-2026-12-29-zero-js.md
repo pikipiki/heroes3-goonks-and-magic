@@ -3181,3 +3181,12 @@ décrit les deux opérations exercées. Le contrat des commandes accepte
 les expressions régulières déjà reçues par les requêtes accessibles.
 Ce changement de type préserve le code exécutable. Reprendre les
 suites d’inventaire et de projets du menu.
+
+Les suites de liste et de projets du menu de construction portent
+la préparation à 56 ports et 840 fichiers JavaScript actifs. Leurs
+10 cas et 59 assertions sont préservés. Les types reflètent les
+valeurs déjà traitées par le menu, dont une référence de ville nulle
+et une liste de bâtiments absente. La comparaison après effacement
+confirme l’identité du code exécutable des cinq modules concernés
+et du double de test. Les neuf suites conservent 48 cas et
+301 assertions. Poursuivre avec la suite de détail du menu.

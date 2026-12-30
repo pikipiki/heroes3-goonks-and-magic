@@ -1,6 +1,6 @@
 import { townBuildingEffectFamily } from './town-building-effect-family.mjs'
 export interface SummarizedBuilding {
-  readonly key?: string | null
+  readonly key?: string | null | undefined
 }
 
 const effects = {

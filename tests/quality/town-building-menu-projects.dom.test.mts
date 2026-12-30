@@ -1,5 +1,6 @@
 import { screen, within } from 'storybook/test'
 import { afterAll, afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { required } from '../../src/browser/required-value.mts'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
   ControllableImage,
@@ -9,6 +10,13 @@ import {
 } from './town-building-menu-fixtures.mts'
 import { editUnrelatedField, materialField } from './mobile-user-fixtures.mts'
 import { openTownMenu } from './town-menu-player-fixtures.mts'
+
+declare const HTMLElement: {
+  readonly prototype: {
+    getClientRects(): readonly DOMRect[]
+  }
+  readonly [Symbol.hasInstance]: (value: unknown) => value is HTMLElement
+}
 
 beforeEach(() => {
   vi.useFakeTimers()
@@ -29,7 +37,7 @@ afterEach(() => {
 
 afterAll(restoreImageDecode)
 
-it('selects project steps directly, sorts tied prerequisites and clears project on goal completion', async () => {
+it('selects project steps directly, sorts tied prerequisites and clears project on goal completion', async (): Promise<void> => {
   const state = sampleTownState({
     armyTownId: 4,
     buildings: [
@@ -114,19 +122,25 @@ it('selects project steps directly, sorts tied prerequisites and clears project 
   expect(view.sheet.dataset.buildingView).toBe('list')
 })
 
-it('uses fallback artwork when building image fails, preserves lockedOpen and ignores disconnected changes', async () => {
+it('uses fallback artwork when building image fails, preserves lockedOpen and ignores disconnected changes', async (): Promise<void> => {
   class FallbackOnlyImage {
+    declare naturalWidth: number
+    declare complete: boolean
+    declare onload: (() => void) | null
+    declare onerror: (() => void) | null
+    declare _src: string
+
     constructor() {
       this.naturalWidth = 0
       this.complete = true
       this.onload = null
       this.onerror = null
     }
-    set src(url) {
+    set src(url: string) {
       this._src = url
       this.naturalWidth = url.includes('town-hall.png') ? 64 : 0
     }
-    get src() {
+    get src(): string {
       return this._src
     }
   }
@@ -165,7 +179,13 @@ it('uses fallback artwork when building image fails, preserves lockedOpen and ig
 
   await view.menu.open()
 
-  const [artwork] = within(view.tile('Mystère')).getAllByRole('presentation')
+  const [artwork] = within(
+    required(view.tile('Mystère'), 'mystery building tile'),
+  ).getAllByRole('presentation')
+
+  if (artwork === undefined) {
+    throw new Error('Missing building artwork')
+  }
 
   expect(artwork.getAttribute('src')).toContain('town-hall.png')
 
@@ -178,6 +198,10 @@ it('uses fallback artwork when building image fails, preserves lockedOpen and ig
   expect(view.lockedGroupOpen()).toBe(true)
 
   const panel = view.body.firstElementChild
+
+  if (!(panel instanceof HTMLElement)) {
+    throw new Error('Missing building menu panel')
+  }
 
   await editUnrelatedField(view.player.user, panel)
 
@@ -192,7 +216,7 @@ it('uses fallback artwork when building image fails, preserves lockedOpen and ig
   expect(view.body.childElementCount).toBe(0)
 })
 
-it('handles back focus with visible tile rects, hidden ResizeObserver, detached body and inert buttons', async () => {
+it('handles back focus with visible tile rects, hidden ResizeObserver, detached body and inert buttons', async (): Promise<void> => {
   const view = await openTownMenu({
     initialState: sampleTownState({ armyTownId: null }),
   })
@@ -205,7 +229,7 @@ it('handles back focus with visible tile rects, hidden ResizeObserver, detached 
   const extraButton = document.createElement('button')
 
   extraButton.type = 'button'
-  view.body.firstElementChild.append(extraButton)
+  required(view.body.firstElementChild, 'building controls').append(extraButton)
   await view.player.user.click(extraButton)
 
   view.menu.back()
@@ -214,6 +238,11 @@ it('handles back focus with visible tile rects, hidden ResizeObserver, detached 
   ])
 
   expect(view.menu.back()).toBe(true)
+
+  if (!(document.activeElement instanceof HTMLElement)) {
+    throw new Error('Missing focused building')
+  }
+
   expect(document.activeElement.dataset.buildingId).toBe('3')
 
   const { app } = view
@@ -246,7 +275,7 @@ it('handles back focus with visible tile rects, hidden ResizeObserver, detached 
   expect(detached.cancel()).toBeNull()
 })
 
-it('handles stale clicks after state drift, missing buildings list and locked details sync', async () => {
+it('handles stale clicks after state drift, missing buildings list and locked details sync', async (): Promise<void> => {
   const { nextBuildingPrerequisite } =
     await import('../../web/town-building-menu.mjs')
 
@@ -307,9 +336,13 @@ it('handles stale clicks after state drift, missing buildings list and locked de
   view.setState(builtState)
   await view.menu.open({ id: 7 })
 
-  expect(
-    within(view.sheet)
-      .getByText('Créature débloquée')
-      .parentElement.getAttribute('role'),
-  ).toBe('status')
+  const unlockStatus = within(view.sheet).getByText(
+    'Créature débloquée',
+  ).parentElement
+
+  if (unlockStatus === null) {
+    throw new Error('Missing unlocked creature status')
+  }
+
+  expect(unlockStatus.getAttribute('role')).toBe('status')
 })

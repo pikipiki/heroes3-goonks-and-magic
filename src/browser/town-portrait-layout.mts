@@ -14,7 +14,7 @@ export interface TownCreature {
 
 export interface TownBuilding {
   readonly id: number
-  readonly key?: string
+  readonly key?: string | undefined
   readonly name?: string
   readonly built?: boolean
   readonly baseId?: number
@@ -25,7 +25,7 @@ export interface TownBuilding {
 export interface TownState {
   readonly mode?: string
   readonly townFaction?: string | undefined
-  readonly buildings?: readonly TownBuilding[]
+  readonly buildings?: readonly TownBuilding[] | undefined
   readonly recruits?: readonly TownCreature[]
 }
 

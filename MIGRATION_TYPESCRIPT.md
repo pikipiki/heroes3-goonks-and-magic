@@ -81,15 +81,16 @@ Poursuivre les ports locaux pendant la suspension des envois.
 
 ## Reprise immédiate de P09
 
-La préparation sur `379183283` réunit 54 ports et laisse
-842 fichiers JavaScript actifs. Les suites de cycle du menu de
-construction et de libération mémoire gardent 13 cas et 47
-assertions. Le rejeu des six suites conserve 33 cas et 173
-assertions. Les types des commandes du menu acceptent les
-expressions régulières déjà utilisées par les suites.
-Le double du
-menu de construction conserve son code exécutable après effacement
-des types. Ses neuf suites conservent 48 cas et 301 assertions.
+La préparation sur `379183283` réunit 56 ports et laisse
+840 fichiers JavaScript actifs. Les suites de liste et de projets
+du menu de construction conservent 10 cas et 59 assertions.
+Les contrats du menu reflètent les valeurs absentes déjà acceptées.
+Le code exécutable de ses cinq modules et du double reste identique.
+Le rejeu des neuf suites conserve 48 cas et 301 assertions.
+
+Les suites de cycle du menu de construction et de libération
+mémoire gardent 13 cas et 47 assertions. Les types des commandes
+acceptent les expressions régulières déjà utilisées par les suites.
 
 Les suites de carte et d’amélioration des troupes conservent 8 cas
 et 49 assertions. La CLI ERA est différée après des écarts de lint

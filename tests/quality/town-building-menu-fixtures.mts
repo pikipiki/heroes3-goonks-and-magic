@@ -2,12 +2,16 @@ import { vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 
 import type { TownBuildingMenuOptions } from '../../src/browser/town-building-session.mts'
-import type { ConstructionBuilding } from '../../src/browser/town-building-model.mts'
+import type {
+  ConstructionBuilding,
+  ConstructionState,
+} from '../../src/browser/town-building-model.mts'
 import type {
   TownFixture,
   TownFixtureOptions,
   TownFixtureState,
   TownMenuModule,
+  TownWithoutBuildings,
 } from './town-building-menu-fixtures.types.mts'
 
 declare const HTMLImageElement: {
@@ -226,8 +230,14 @@ const defaultBuildings: readonly ConstructionBuilding[] = [
 ]
 
 export function sampleTownState(
-  overrides: Partial<TownFixtureState> = {},
-): TownFixtureState {
+  overrides: TownWithoutBuildings,
+): ConstructionState
+export function sampleTownState(
+  overrides?: Partial<TownFixtureState>,
+): TownFixtureState
+export function sampleTownState(
+  overrides: Partial<TownFixtureState> | TownWithoutBuildings = {},
+): ConstructionState {
   return {
     mode: 'town',
     turn: true,

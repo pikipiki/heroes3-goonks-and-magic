@@ -15,6 +15,13 @@ export interface TownFixtureState extends ConstructionState {
   readonly openTownHall?: boolean
 }
 
+export type TownWithoutBuildings = Omit<
+  Partial<TownFixtureState>,
+  'buildings'
+> & {
+  readonly buildings: undefined
+}
+
 export interface TownFixtureOptions {
   readonly initialState?: TownFixtureState
   readonly language?: Language

@@ -50,7 +50,7 @@ const createView = (): ConstructionView => ({
 })
 
 function createProjects(view: ConstructionView) {
-  const projects = new Map<number | undefined, BuildingProject>()
+  const projects = new Map<number | null | undefined, BuildingProject>()
 
   return {
     clear: () => projects.clear(),
