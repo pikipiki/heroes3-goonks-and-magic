@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
@@ -7,10 +8,13 @@ import { marketFrame } from './market-fixtures.mts'
 import { closeGame, openGame } from './mobile-game-fixtures.mts'
 import { gameNavigation, playerControls } from './mobile-user-fixtures.mts'
 
-let environment
-let application
-let scene
-let navigation
+import type { SceneDrawing } from './mobile-fixtures.types.mts'
+import type { GameFixture } from './mobile-game-fixtures.mts'
+
+let environment: GameFixture['env']
+let application: GameFixture['root']
+let scene: GameFixture['scene']
+let navigation: GameFixture['player']
 
 beforeAll(async () => {
   const game = await openGame({
@@ -29,19 +33,20 @@ const navigationArea = () => gameNavigation(application)
 
 const lobby = () => screen.queryByRole('region', { name: /invitations$/u })
 
-const lobbyControls = () => playerControls(lobby())
+const lobbyControls = () => playerControls(required(lobby(), 'lobby'))
 
 const cameraName = 'Changer la vue du combat'
 
 const marketPage = () =>
   screen.queryByRole('heading', { name: /Market/u })?.closest('section') ?? null
 
-const toast = (message) => within(application).queryByText(message)
+const toast: (message: string) => HTMLElement | null = (message) =>
+  within(application).queryByText(message)
 
 it.each([
   ['en', 'Rooms and invitations', 'Mobile view', /Classic/u],
   ['fr', 'Salons et invitations', 'Vue mobile', /classique/iu],
-])(
+] satisfies ['en' | 'fr', string, string, RegExp][])(
   'returns from the classic online lobby to the same mobile room list in %s',
   async (language, heading, returnLabel, classicLabel) => {
     localeSession.language = language
@@ -60,13 +65,13 @@ it.each([
     try {
       sendState(browser, environment)
 
-      const opened = lobby()
+      const opened = required(lobby(), 'lobby')
 
       expect(
         within(opened).getByRole('heading', { name: heading }),
       ).toBeTruthy()
 
-      await lobbyControls().choose(lobby(), classicLabel)
+      await lobbyControls().choose(required(lobby(), 'lobby'), classicLabel)
       sendState(browser, environment)
 
       expect(lobby()).toBeNull()
@@ -86,7 +91,7 @@ it.each([
 it.each([
   ['en', 'Already waited', 'Wait'],
   ['fr', 'Déjà attendu', 'Attendre'],
-])(
+] satisfies ['en' | 'fr', string, string][])(
   'prevents a second wait until the native battle allows it in %s',
   async (language, unavailable, available) => {
     localeSession.language = language
@@ -100,7 +105,9 @@ it.each([
     command.mockClear()
     await navigation.openMore(navigationArea())
 
-    const waited = screen.getByRole('menuitem', { name: unavailable })
+    const waited = screen.getByRole<HTMLButtonElement>('menuitem', {
+      name: unavailable,
+    })
 
     expect(waited.disabled).toBe(true)
 
@@ -311,7 +318,14 @@ it('toggles the English portrait camera through the native bridge', async () => 
   expect(button.getAttribute('aria-pressed')).toBe('true')
   expect(application.dataset.verticalBattle).toBe('true')
 
-  const context = scene.getContext('2d')
+  const context: SceneDrawing = required(
+    scene.getContext('2d'),
+    'scene context',
+  )
+
+  if (context.drawImage.mockClear === undefined) {
+    throw new Error('Missing drawImage mock')
+  }
 
   context.drawImage.mockClear()
   environment.runFrame(1200)

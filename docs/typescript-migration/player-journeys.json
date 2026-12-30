@@ -3529,7 +3529,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-native-controls.dom.test.mjs",
+            "file": "tests/quality/mobile-native-controls.dom.test.mts",
             "test": "prevents a second wait until the native battle allows it in %s"
           }
         ]

@@ -13061,16 +13061,6 @@
       "assertionTraceSha256": "5d45be99cd0f63deeb1bdf03a68180cfb98e53427c00bb4bad52ebc8a74895ba"
     }
   },
-  "tests/quality/mobile-native-controls.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/mobile-native-dialog-and-recruit-quantity.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/mobile-notch-side.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -23020,6 +23010,30 @@
       "originalSha256": "73aac052894f8f890ffcc8928896bf67b8fceeefe142e28ff30b2435e45cc3a5",
       "candidateSha256": "6189f7b80d9cb2f149aef51c79d98a99121814207a8830e8a29cc853b3191645",
       "assertionTraceSha256": "c4dafcab402cec2ff28262f022927835f80cd8dec614c1ddaeb9fb8b230795b5"
+    }
+  },
+  "tests/quality/mobile-native-controls.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 13 cas et 55 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-native-controls.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 13,
+      "originalSha256": "6e294eeff5862ff8465a0766b3974c735b15a1da87d0ceeeb04108aec621a883",
+      "candidateSha256": "bfda3bd82f723b8af90ec38edc4a70cff3abefbd0695c0410f0818b7b1c8543c",
+      "assertionTraceSha256": "84ca6af6be48d0bd854565c77c6b6a2087b3cf001c0e1c970d45db6835000978"
+    }
+  },
+  "tests/quality/mobile-native-dialog-and-recruit-quantity.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 7 cas et 55 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-native-dialog-and-recruit-quantity.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 7,
+      "originalSha256": "179e79e7058b7e3805eccab20df30c4f3a73832856e0d35cbcc01899d0d1a803",
+      "candidateSha256": "9b35af205f3575d6a47f5b115b7f52a8b334c284e6e59feec583d3a9567f5de0",
+      "assertionTraceSha256": "5d3f1502f4606cc326bf93be6f8754d7a348a8401a63f2c587cfbb1e70b4bf4f"
     }
   }
 }

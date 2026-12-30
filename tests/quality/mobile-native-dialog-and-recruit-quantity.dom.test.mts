@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
@@ -17,19 +18,22 @@ import {
 } from './mobile-user-fixtures.mts'
 import { sampleTownState } from './town-building-menu-fixtures.mts'
 
-let env
-let root
-let scene
-let player
+import type { SceneDrawing } from './mobile-fixtures.types.mts'
 
-const quantityField = () => screen.getByLabelText('Quantité à recruter')
+let env: ReturnType<typeof installMobileEnv>
+let root: HTMLElement
+let scene: HTMLCanvasElement
+let player: ReturnType<typeof playerControls>
+
+const quantityField = () =>
+  screen.getByLabelText<HTMLInputElement>('Quantité à recruter')
 
 const summary = () => screen.getByText(/^Chargement du recrutement/u)
 
 const cancelButtons = () =>
   within(root).queryAllByRole('button', { name: /^(?:Retour|Back)$/u })
 
-const enterQuantity = async (value) => {
+const enterQuantity = async (value: string): Promise<void> => {
   await player.user.clear(quantityField())
   await player.user.type(quantityField(), value)
 }
@@ -60,7 +64,17 @@ afterAll(() => {
 })
 
 it('draws the native dialog in its published bounds when there is no mobile presentation', () => {
-  const context = scene.getContext('2d')
+  const context: SceneDrawing = required(
+    scene.getContext('2d'),
+    'scene context',
+  )
+
+  if (
+    context.drawImage.mockClear === undefined ||
+    context.drawImage.mock === undefined
+  ) {
+    throw new Error('Missing drawImage mock')
+  }
 
   context.drawImage.mockClear()
   sendState({ mode: 'dialog', rect: { x: 110, y: 145, w: 360, h: 240 } }, env)
@@ -77,11 +91,19 @@ it('draws the native dialog in its published bounds when there is no mobile pres
 })
 
 it('zooms a native dialog in place and preserves its original canvas bounds', async () => {
-  const context = scene.getContext('2d')
+  const context: SceneDrawing = required(
+    scene.getContext('2d'),
+    'scene context',
+  )
   const command = env.runtime._vcmiMobileCommand
 
   const canvasFrame = () =>
-    context.drawImage.mock.calls.findLast(([source]) => source === env.canvas)
+    required(
+      required(context.drawImage.mock, 'drawing history').calls.findLast(
+        ([source]) => source === env.canvas,
+      ),
+      'canvas frame',
+    )
 
   sendState({ mode: 'map', turn: false }, env)
   sendState({ mode: 'dialog', rect: { x: 110, y: 145, w: 360, h: 240 } }, env)
@@ -89,6 +111,10 @@ it('zooms a native dialog in place and preserves its original canvas bounds', as
   env.runFrame(560)
 
   const original = canvasFrame()
+
+  if (typeof original[3] !== 'number' || typeof original[4] !== 'number') {
+    throw new Error('Missing canvas dimensions')
+  }
 
   command.mockClear()
 
@@ -167,6 +193,10 @@ it('keeps only the active cancellation control while recruiting', async () => {
 
   const [close] = cancelButtons()
 
+  if (close === undefined) {
+    throw new Error('Missing close control')
+  }
+
   command.mockClear()
   await player.user.click(close)
 
@@ -183,10 +213,17 @@ it('zooms the native castle panorama and restores the entire town', async () => 
   vi.advanceTimersByTime(450)
   env.runFrame(500)
 
-  const draws = scene.getContext('2d').drawImage.mock.calls
+  const draws = required(
+    required<SceneDrawing>(scene.getContext('2d'), 'scene context').drawImage
+      .mock,
+    'drawing history',
+  ).calls
 
   const nativeFrame = () =>
-    draws.findLast(([source]) => source === env.canvas).slice(1, 5)
+    required(
+      draws.findLast(([source]) => source === env.canvas),
+      'native frame',
+    ).slice(1, 5)
 
   expect(nativeFrame()).toEqual([0, 0, 800, 374])
 
@@ -219,7 +256,7 @@ const adibou = {
 }
 const royalAdibou = { ...adibou, id: 191, rank: 1, name: 'Adibou royal' }
 
-it.each([
+it.each<{ language: 'fr' | 'en'; purchase: string; maximum: string }>([
   { language: 'fr', purchase: 'Recruter', maximum: 'Tout' },
   { language: 'en', purchase: 'Recruit', maximum: 'All' },
 ])(
@@ -249,7 +286,7 @@ it.each([
 
     const command = env.runtime._vcmiMobileCommand
 
-    const showTown = (snapshot) => {
+    const showTown = (snapshot: object): void => {
       sendState(snapshot, env)
       vi.advanceTimersByTime(450)
       env.runFrame(500)
@@ -304,7 +341,7 @@ it.each([
       [32, 0, 0, 0, 0, 0],
     ])
 
-    const receipt = (total) => ({
+    const receipt = (total: number) => ({
       ...town,
       armies: [
         {

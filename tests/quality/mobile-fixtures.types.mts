@@ -114,7 +114,13 @@ export interface BrowserFixtureWindow extends Pick<Window, 'dispatchEvent'> {
   goonkBattleSpriteBounds?: unknown
 }
 
-export type CanvasContext = {
+export interface SceneDrawing {
+  readonly drawImage: CanvasRenderingContext2D['drawImage'] &
+    Partial<Pick<NativeOperation, 'mockClear' | 'mock'>>
+  readonly fillRect: CanvasRenderingContext2D['fillRect']
+}
+
+export type CanvasContext = SceneDrawing & {
   readonly canvas: HTMLCanvasElement
 } & Readonly<Record<string, unknown>>
 

@@ -4479,3 +4479,34 @@ Après le groupe 8, 16 suites Vitest inédites restent prêtes avec 105 tests
 et 679 assertions. Traiter generic-cumulative-303 à part car il emploie
 aussi des assertions Node. Poursuivre les conversions avant qualification,
 publication Pages et vérification Safari groupées.
+
+## Contrats de dessin et de recrutement des tests mobiles
+
+Sur `migration/p08-p09-apres-148-261230`, 91 conversions laissent
+659 fichiers actifs. Les 60 suites Vitest conservent 323 cas et
+1 755 assertions. Quatre outils de test partagés sont aussi convertis.
+Les dix-sept suites Node conservent 72 cas et 7 386 assertions.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre autres modules
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. Les 768 tests Vitest ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Le type SceneDrawing décrit les appels de dessin et les méthodes
+facultatives du double Vitest. Le contrat de ville reprend HallUnit
+pour les garnisons. Ces deux changements concernent les types des
+fixtures. Le jeu reste identique.
+
+Le second passage sur mobile-native-controls conserve 13 cas et
+55 assertions. Le test des dialogues natifs et des quantités recrutées
+conserve 7 cas et 55 assertions. Les deux traces concordent par cas.
+Les 134 suites ciblées passent. Le contrôle de style reporte 17
+diagnostics présents sur les deux sources sous extension virtuelle.
+Les 1 063 preuves gelées restent intactes.
+
+Poursuivre le groupe 8 commencé par 52845851933 sans le renvoyer.
+Les 16 suites Vitest suivantes sont séparées des suites à assertions
+mixtes. Qualification groupée, Pages et Safari restent à faire.
