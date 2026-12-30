@@ -39,7 +39,7 @@ test('resolver only routes exact source and importer pairs', () => {
 
 test('transform rejects unrelated modules and handles only the target module with query suffix', () => {
   const code = "import sharp from 'sharp';\nimport JSON5 from 'json5';\nconst untouched = 1;"
-  const expected = "import sharp from '../../tests/quality/vitest-sharp-stub.mts';\nimport JSON5 from '../../tests/quality/vitest-json5-stub.mjs';\nconst untouched = 1;"
+  const expected = "import sharp from '../../tests/quality/vitest-sharp-stub.mts';\nimport JSON5 from '../../tests/quality/vitest-json5-stub.mts';\nconst untouched = 1;"
   assert.equal(plugin.transform(code, '/fixture/other.mjs?raw'), null)
   assert.equal(plugin.transform(code, '/fixture/work/browser-tests/build-goonk.mjs'), expected)
   assert.equal(plugin.transform(code, '/fixture/work/browser-tests/build-goonk.mjs?source'), expected)

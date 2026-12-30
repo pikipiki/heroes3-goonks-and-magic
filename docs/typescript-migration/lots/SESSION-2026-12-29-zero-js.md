@@ -2326,3 +2326,13 @@ résultats. Les deux cas mobiles du premier groupe de la septième vague
 sont rejoués à l’identique. Le strict et le registre de périmètre passent.
 La préparation compte 25 ports et 1018 fichiers JavaScript actifs.
 Poursuivre les corrections de la vague avant de regrouper la qualification.
+
+La passe mécanique ciblée retient quatre suites pour 20 cas identiques.
+Le test du relais et la fixture JSON5 rejoignent aussi le lot. Les
+21 cas Vitest et les trois cas natifs associés conservent leurs noms
+et résultats. Le contrôle strict, le périmètre et les 31 AST
+exécutables du lot passent. Il reste 1012 fichiers JavaScript actifs
+sur cette préparation. Quatre essais d’anciens candidats des échanges
+de héros restent différés sur des erreurs strictes, dont la nullabilité
+du DOM et des doublures Canvas partielles. Attendre les résultats de
+la septième vague pour la consolidation.

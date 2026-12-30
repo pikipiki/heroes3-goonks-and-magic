@@ -26,7 +26,7 @@ test('requeue leaves a skipped job with no dependency list untouched', () => {
   }
   const queue = { jobs: [unrelated, dependent, retry] }
 
-  expect(requeue(queue, (job) => job.id === 'retry')).toBe(2)
+  expect(requeue(queue, (job: { id: string }) => job.id === 'retry')).toBe(2)
   expect(retry).toMatchObject({ status: 'pending', attempts: 0 })
   expect(dependent).toMatchObject({ status: 'pending', attempts: 0 })
   expect(unrelated).toMatchObject({ status: 'skipped', attempts: 1 })

@@ -77,7 +77,7 @@ it.each([
 it('replaces the image tools of the site builder only', () => {
   const code = "import sharp from 'sharp';\nimport JSON5 from 'json5';\n"
   const replaced =
-    "import sharp from '../../tests/quality/vitest-sharp-stub.mts';\nimport JSON5 from '../../tests/quality/vitest-json5-stub.mjs';\n"
+    "import sharp from '../../tests/quality/vitest-sharp-stub.mts';\nimport JSON5 from '../../tests/quality/vitest-json5-stub.mts';\n"
 
   expect(replaceImageTools(code, `${BUILDER}?source`)).toBe(replaced)
   expect(transformRuntime(code, `${BUILDER}?source`)).toBe(replaced)

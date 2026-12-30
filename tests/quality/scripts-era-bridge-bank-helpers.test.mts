@@ -6,7 +6,9 @@ import {
   compileEraTroopPlacement,
 } from '../../scripts/era-bridge/objects/bank-extras.mjs'
 
-function makeLayouts() {
+function makeLayouts(): {
+  creatureBankNarrow: { attackerUnits: number[]; defenderUnits: number[] }
+} {
   return {
     creatureBankNarrow: {
       attackerUnits: [1, 2, 3, 4, 5, 6, 7],

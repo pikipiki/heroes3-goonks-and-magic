@@ -119,7 +119,7 @@ export function replaceImageTools(
     )
     .replace(
       "import JSON5 from 'json5';",
-      "import JSON5 from '../../tests/quality/vitest-json5-stub.mjs';",
+      "import JSON5 from '../../tests/quality/vitest-json5-stub.mts';",
     )
 }
 

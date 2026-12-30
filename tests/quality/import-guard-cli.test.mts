@@ -8,7 +8,8 @@ const source = 'src/base.mjs'
 const destination = 'src/base.mts'
 const original = 'import { item } from "pkg"; export const result = item;'
 
-const hash = (text) => createHash('sha256').update(text, 'utf8').digest('hex')
+const hash: (text: string) => string = (text: string) =>
+  createHash('sha256').update(text, 'utf8').digest('hex')
 
 const manifest = {
   tracked: [source],
@@ -29,7 +30,9 @@ test('CLI returns bounded candidate fingerprint and fixed rejection without sour
     ),
   )
 
-  const execute = (text) =>
+  const execute: (
+    text: string,
+  ) => import('child_process').SpawnSyncReturns<string> = (text: string) =>
     spawnSync(process.execPath, [cli], {
       input: JSON.stringify({
         manifest,

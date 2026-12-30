@@ -12880,10 +12880,11 @@
     "owner": "migration",
     "role": "active_test"
   },
-  "tests/quality/import-guard-cli.test.mjs": {
+  "tests/quality/import-guard-cli.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs Node discovery; isolated AST guard synthetic fixtures, remote proof pending",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/import-guard-cli.test.mjs"
   },
   "tests/quality/import-guard-remaining.test.mts": {
     "role": "active_test",
@@ -13079,10 +13080,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/migration-handover.test.mjs": {
+  "tests/quality/migration-handover.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/migration-handover.test.mjs"
   },
   "tests/quality/mithril-panel.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
@@ -13489,10 +13491,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/native-dialog.test.mjs": {
+  "tests/quality/native-dialog.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/native-dialog.test.mjs"
   },
   "tests/quality/native-fixtures/ci-local-contract.mjs": {
     "evidence": "Native CLI contract on a disposable checkout",
@@ -15130,10 +15133,11 @@
     "owner": "migration",
     "role": "active_test"
   },
-  "tests/quality/visual-queue-optional-needs.test.mjs": {
+  "tests/quality/visual-queue-optional-needs.test.mts": {
     "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/visual-queue-optional-needs.test.mjs"
   },
   "tests/quality/visual-queue-store-extra.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs Node discovery; targeted synthetic fixtures; remote execution pending",
@@ -15278,10 +15282,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/vitest-json5-stub.mjs": {
+  "tests/quality/vitest-json5-stub.mts": {
     "evidence": "tests/quality/vitest.config.mjs:48 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/vitest-json5-stub.mjs"
   },
   "tests/quality/vitest-settings.mts": {
     "control": "vitest",
@@ -19198,10 +19203,11 @@
     "owner": "migration",
     "role": "active_test"
   },
-  "tests/quality/scripts-era-bridge-bank-helpers.test.mjs": {
+  "tests/quality/scripts-era-bridge-bank-helpers.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scripts-era-bridge-bank-helpers.test.mjs"
   },
   "scripts/install-ui-hook.mjs": {
     "role": "removed",
