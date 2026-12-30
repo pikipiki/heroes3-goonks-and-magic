@@ -2386,3 +2386,19 @@ Les 1 063 fichiers gelés restent intacts. Le compteur Vitest remet
 le compte global à zéro avant chaque cas. La correction DeepSeek
 demeure suspendue au rapprochement du registre. C01 à C04 et P10
 attendent la fin des migrations P08/P09.
+
+## 30 décembre — Précontrôle du quatrième lot P08 et P09
+
+Le candidat `431f760beea0db98896f5ffeca2a5dd454dce6b6` est poussé
+sur `migration/p08-p09-apres-147-261230` et `preflight/p08-p09-149-261230`.
+149 conversions depuis `379183283`, 747 fichiers actifs restants.
+Les douze dernières suites gardent 77 cas et 275 assertions. Le
+strict, le lint, les contrôles de style, les inventaires et la
+comparaison des 1 063 fichiers gelés passent. Suivre 52791675729,
+qualifier ce même SHA après succès, puis vérifier les preuves,
+Pages et Safari. La publication de référence reste `379183283`.
+
+Les deux premiers groupes de 20 fichiers distincts ont validé
+trois puis un fichier. Le troisième a donné zéro au premier passage.
+Suivre la correction 52789410646. Reprendre le double de lecture
+de temporary-assets-prefetch lors du prochain lot.

@@ -22,18 +22,17 @@ paquet et celle du pilote Safari du déploiement.
 ## Préparation en cours
 
 La [branche de préparation](https://github.com/pikipiki/heroes3-goonks-and-magic/tree/migration/p08-p09-apres-147-261230)
-pointe sur `588f41a92` avec 50 ports préparés et 846 fichiers
-JavaScript actifs. Le strict, le lint et les rejeux ciblés passent.
-La prochaine qualification regroupera environ 150 à 200 ports.
-La publication actuelle reste celle de `379183283`.
+pointe sur `431f760be` avec 149 ports et 747 fichiers JavaScript actifs.
+Le [précontrôle 52791675729](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52791675729)
+vise ce commit. Après succès, lancer qualify sur le SHA exact,
+authentifier les preuves et vérifier Pages et Safari. La publication
+actuelle reste celle de `379183283`. Le strict, le lint et les rejeux
+ciblés passent. Les 1 063 fichiers gelés sont intacts.
 
-Les doubles de l’environnement mobile et du menu de construction
-sont typés. Continuer avec les suites qui les utilisent. Le compteur
-Vitest est remis à zéro avant chaque cas. Le quatrième pilote
-DeepSeek authentifié donne zéro
-port accepté sur 20. Sa correction `52718344125` demeure arrêtée
-sur des réservations ouvertes après rapprochement. Continuer les
-ports locaux pendant la suspension.
+Le rapprochement des réservations a réussi. Le troisième groupe de
+20 fichiers distincts attend sa première correction 52789410646.
+Le détail des conversions et des reports est dans la fiche de la
+branche de préparation. P08 et P09 restent ouverts.
 
 ## Reprise immédiate de P09
 
