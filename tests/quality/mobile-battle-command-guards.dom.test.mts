@@ -15,10 +15,13 @@ import {
   setElementSize,
 } from './mobile-fixtures.mjs'
 
-let env
-let root
+let env: ReturnType<typeof installMobileEnv>
+let root: ReturnType<typeof mobileShell>
 
-function fireDynamicButton(uiName, attrs = {}) {
+function fireDynamicButton(
+  uiName: string | undefined,
+  attrs: Record<string, string> = {},
+): void {
   const button = document.createElement('button')
 
   if (uiName) button.dataset.ui = uiName
@@ -32,7 +35,7 @@ function fireDynamicButton(uiName, attrs = {}) {
   button.remove()
 }
 
-beforeAll(async () => {
+beforeAll(async (): Promise<void> => {
   vi.useFakeTimers()
   env = installMobileEnv({ language: 'en' })
   await import('../../web/mobile.mjs')
@@ -41,7 +44,7 @@ beforeAll(async () => {
   setElementSize(mobileScene(), 390, 620, 48, 0)
 })
 
-afterAll(() => {
+afterAll((): void => {
   vi.clearAllTimers()
   vi.useRealTimers()
   installScreenComponents().dispose()
@@ -50,7 +53,7 @@ afterAll(() => {
   document.body.replaceChildren()
 })
 
-it('does not send late battle controls after the native game locks the turn', async () => {
+it('does not send late battle controls after the native game locks the turn', async (): Promise<void> => {
   const snapshot = buildRichBattleState()
 
   sendState(snapshot, env)
@@ -91,7 +94,7 @@ it('does not send late battle controls after the native game locks the turn', as
   expect(pointer).not.toHaveBeenCalled()
 })
 
-it('explains why an English hero cannot cast when a previous magic action is delivered', async () => {
+it('explains why an English hero cannot cast when a previous magic action is delivered', async (): Promise<void> => {
   localeSession.language = 'en'
   sendState(buildRichBattleState({ heroHasSpellbook: false }), env)
 
@@ -106,7 +109,7 @@ it('explains why an English hero cannot cast when a previous magic action is del
   expect(command).not.toHaveBeenCalled()
 })
 
-it('closes inspection before cancelling an active spell for a deferred wait action', async () => {
+it('closes inspection before cancelling an active spell for a deferred wait action', async (): Promise<void> => {
   sendState({ mode: 'map', turn: true }, env)
 
   const targeting = buildRichBattleState({ spellTargeting: true })
@@ -133,7 +136,7 @@ it('closes inspection before cancelling an active spell for a deferred wait acti
   ])
 })
 
-it('ignores a strategic focus gesture while troop inspection is open', async () => {
+it('ignores a strategic focus gesture while troop inspection is open', async (): Promise<void> => {
   const snapshot = buildRichBattleState()
   const strategy = openBattleSurface(env, root, 'portrait', snapshot)
 
@@ -157,7 +160,7 @@ it('ignores a strategic focus gesture while troop inspection is open', async () 
   await battlePlayer().user.click(screen.getByRole('button', { name: 'Close' }))
 })
 
-it('does not paint an expired troop preview', async () => {
+it('does not paint an expired troop preview', async (): Promise<void> => {
   const snapshot = buildRichBattleState()
 
   openBattleSurface(env, root, 'landscape', snapshot)
@@ -169,6 +172,10 @@ it('does not paint an expired troop preview', async () => {
 
   const context = expired.getContext('2d')
 
+  if (context === null) {
+    throw new Error('Missing 2d canvas context')
+  }
+
   env.runFrame(540)
 
   expect(context.clearRect).toHaveBeenCalledWith(0, 0, 90, 90)
@@ -177,7 +184,7 @@ it('does not paint an expired troop preview', async () => {
   expired.remove()
 })
 
-it('cancels a targeted spell from the folded magic action', async () => {
+it('cancels a targeted spell from the folded magic action', async (): Promise<void> => {
   localeSession.language = 'en'
 
   const battle = buildRichBattleState()
@@ -194,6 +201,10 @@ it('cancels a targeted spell from the folded magic action', async () => {
     name: 'Magic',
     hidden: true,
   })
+
+  if (!(magic instanceof HTMLButtonElement)) {
+    throw new Error('Missing magic menu item')
+  }
 
   expect(magic.disabled).toBe(false)
 

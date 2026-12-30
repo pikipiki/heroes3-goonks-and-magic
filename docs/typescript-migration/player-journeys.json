@@ -3375,7 +3375,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-battle-command-guards.dom.test.mjs",
+            "file": "tests/quality/mobile-battle-command-guards.dom.test.mts",
             "test": "cancels a targeted spell from the folded magic action"
           }
         ]
@@ -3771,7 +3771,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-battle-command-guards.dom.test.mjs",
+            "file": "tests/quality/mobile-battle-command-guards.dom.test.mts",
             "test": "closes inspection before cancelling an active spell for a deferred wait action"
           }
         ]

@@ -4,6 +4,37 @@ import { usePurchaseContext } from '../../web/ui/purchase-context.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 
+interface MeasuredElement {
+  clientWidth: number
+  clientHeight: number
+  getBoundingClientRect: () => { height: number }
+}
+
+interface MinimalTextMetrics {
+  width: number
+}
+
+interface MinimalCanvasContext {
+  measureText(text: string): MinimalTextMetrics
+}
+
+interface CanvasDouble {
+  getContext(contextId: '2d'): MinimalCanvasContext | null
+}
+
+interface SheetParts {
+  header: HTMLElement
+  sheet: HTMLElement
+}
+
+interface TownFixture {
+  app: HTMLElement
+  gold: HTMLElement
+  quantity: HTMLElement
+  resources: HTMLElement
+  openSheet: (height?: number) => SheetParts
+}
+
 const defaultLanguage = localeSession.language
 
 afterEach(() => {
@@ -13,13 +44,21 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-function measure(element, width, height) {
+function measure(
+  element: MeasuredElement,
+  width: number,
+  height: number,
+): void {
   Object.defineProperty(element, 'clientWidth', { value: width })
   Object.defineProperty(element, 'clientHeight', { value: height })
-  element.getBoundingClientRect = () => ({ height })
+  element.getBoundingClientRect = (): { height: number } => ({ height })
 }
 
-function createElement(tag, className, ...children) {
+function createElement(
+  tag: string,
+  className: string,
+  ...children: Array<Node | string>
+): HTMLElement {
   const element = document.createElement(tag)
 
   element.className = className
@@ -28,7 +67,7 @@ function createElement(tag, className, ...children) {
   return element
 }
 
-function openTown() {
+function openTown(): TownFixture {
   localeSession.language = 'en'
 
   const quantity = createElement('span', 'resource-quantity', '500')
@@ -47,7 +86,7 @@ function openTown() {
   measure(app, 844, 390)
   document.body.append(app)
 
-  const openSheet = (height = 48) => {
+  const openSheet = (height: number = 48): SheetParts => {
     const header = createElement('header', 'sheet-head', 'Hall')
 
     measure(header, 200, height)
@@ -62,7 +101,7 @@ function openTown() {
   return { app, gold, quantity, resources, openSheet }
 }
 
-const strips = (area) =>
+const strips = (area: HTMLElement): HTMLElement[] =>
   within(area).queryAllByRole('list', {
     name: 'Available resources',
     hidden: true,
@@ -158,8 +197,11 @@ it('shows the recruit reminder again when the town screen reopens', () => {
 it('shares the header with a title only while the close button still fits', () => {
   let width = 176
 
-  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
-    measureText: () => ({ width }),
+  vi.spyOn<CanvasDouble, 'getContext'>(
+    HTMLCanvasElement.prototype,
+    'getContext',
+  ).mockReturnValue({
+    measureText: (): MinimalTextMetrics => ({ width }),
   })
 
   const { app, openSheet } = openTown()
@@ -197,6 +239,10 @@ it('follows the new resource strip once the shell replaced the old one', async (
   await Promise.resolve()
 
   expect(within(header).getByText('500')).toBeTruthy()
+
+  if (!(replacement instanceof HTMLElement)) {
+    throw new Error('Missing replacement resource strip')
+  }
 
   within(replacement).getByText('500').textContent = '640'
   await waitFor(() => expect(within(header).getByText('640')).toBeTruthy())

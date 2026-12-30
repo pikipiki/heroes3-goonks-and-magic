@@ -2883,3 +2883,13 @@ Le contrôle des commentaires compare les chemins reconnus depuis
 `ea4532190`. Les 908 commentaires ont les mêmes empreintes après
 rattachement des chemins, sans ajout ni retrait. L’outil de
 préparation reporte aussi ces entrées pour les prochaines conversions.
+
+Le pilote 52702230855 valide 2 fichiers au premier envoi. Ils
+gardent 12 cas et 153 assertions, y compris dans la branche
+de préparation. La première correction 52706007708 poursuit les
+18 refus sans modifier le seuil. La préparation atteint 143 ports
+et laisse 900 JavaScript actifs. Le lint complet avait repéré quatre
+déclarations temporaires remplacées par leur source TypeScript.
+Elles sont retirées du périmètre versionné et conservées avec les
+preuves locales. Le témoin des signatures garde ses contrôles avec
+la déclaration encore active de la fixture mobile.

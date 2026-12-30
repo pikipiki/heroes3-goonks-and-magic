@@ -8,7 +8,7 @@ import {
   virtualProject,
 } from './mechanical-typescript-project.mts'
 
-const FILENAME = resolve(import.meta.dirname, 'network-limit-fixture.mts')
+const FILENAME = resolve(import.meta.dirname, 'mobile-fixtures.mts')
 const SOURCE = `import { createMapSettings } from '../../web/map-settings.mjs'
 void createMapSettings
 `
@@ -24,8 +24,8 @@ test('includes the tracked local declaration behind an imported signature', () =
 
   const references = referenceSignatures(source, project)
 
-  expect(references['tests/quality/network-limit-fixture.d.mts']).toContain(
-    'export function controlNetworkLimits(): NetworkLimit[]',
+  expect(references['tests/quality/mobile-fixtures.d.mts']).toContain(
+    'export function setElementSize(',
   )
   expect(references['../../web/map-settings.mjs']).toContain(
     'PreferenceStorage',

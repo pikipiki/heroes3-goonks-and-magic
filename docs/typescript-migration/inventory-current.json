@@ -12989,11 +12989,6 @@
     "role": "active_test",
     "javascriptPredecessor": "tests/quality/mobile-battle-autocombat-timeout.dom.test.mjs"
   },
-  "tests/quality/mobile-battle-command-guards.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/mobile-battle-confirmation.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -13634,11 +13629,6 @@
     "role": "active_test"
   },
   "tests/quality/progression-session.dom.test.mts": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/purchase-context-screens.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -20907,5 +20897,29 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Fichier migré vers tests/recruitment-summary.test.mts avec les mêmes cas."
+  },
+  "tests/quality/mobile-battle-command-guards.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/mobile-battle-command-guards.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "1fb5384382cba3896d63b40d159d0d7e1a18d345c5375add306b88bd73b0f0a2",
+      "candidateSha256": "ccab2507f1cae46411396e906b4399a9a274db1dadb72952db64c6b82f778e26",
+      "tests": 6,
+      "assertionTraceSha256": "29a35b74b79936d6ac088b24b308959ec69a013eee859f970b7c5140d9a97556"
+    }
+  },
+  "tests/quality/purchase-context-screens.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/purchase-context-screens.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "a873da323abaceb822ac1f8299e0aebb029eafb0eec8593da22918811a0e9386",
+      "candidateSha256": "e0288e280c39f76a274ab67386aec6c1023a86031ad8d37e5315139fbfc68447",
+      "tests": 6,
+      "assertionTraceSha256": "7fd06c3df986f83247b0e9444ae4364cebefb919adf7f54b25816550f57e9fcf"
+    }
   }
 }
