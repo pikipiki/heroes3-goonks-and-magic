@@ -10,27 +10,21 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 1136 fichiers JavaScript actifs. Les preuves exactes sont
 [Pages 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
-Le deuxième lot contient 93 ports et ramènera le total actif à
-1043 fichiers. La branche de préparation `migration/zero-js-build-ui-261229`
-pointe sur `5cc027d94`. La [qualification de la révision précédente](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52643738720)
-a produit le rapport natif source127, puis s’est arrêtée sur
-le chemin de l’ancien test JavaScript. Le correctif utilise
-le témoin TypeScript. Le cas source127 et les 14 cas de contrat
-passent localement. Le [précontrôle public exact](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52645636971)
-est vert. La première qualification s’est achevée avec le seul
-échec de chemin source127 décrit ci-dessus. La
-[qualification corrigée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52647769045)
-tourne sur `5cc027d94`. Source127 y passe. Attendre la fin des
-autres contrôles avant de publier.
-La préparation suivante est poussée sur `f5528ce6e`. Le lanceur
-des parcours de cycle de vie et les fixtures des variantes mobiles,
-des réponses de campagne et des accusés de notification y sont en
-TypeScript. Les 40 cas ciblés passent avant et après. L’inventaire
-préparé compte 1038 fichiers JavaScript actifs.
-Le premier passage de la sixième vague P09 a livré ses 50 offres.
-La revue envoie les corrections prévues. Le relais détaille aussi
-les blocages de structure sur les fichiers actifs et la sélection
-à privilégier après ces corrections.
+Le deuxième lot de 93 ports est publié sur `ea4532190`.
+Il reste 1043 fichiers JavaScript actifs sur `main`.
+[Qualification 52647769045](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52647769045) et
+[Pages 52651498120](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52651498120) sont verts.
+[Safari 52654753091](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52654753091) réutilise le
+[reçu du parcours iPhone 52477415632](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52477415632)
+pour un paquet et un pilote identiques. Les archives ont été vérifiées.
+Le reçu Safari est `18127775339`.
+
+La préparation P09 `migration/zero-js-prochain-lot-261230` est à
+`c30010a72`, avec 18 ports et 1025 fichiers JavaScript actifs.
+La rattacher à la publication vérifiée. Le report de style hérité
+a récupéré six suites de la sixième vague. Le dernier groupe de
+corrections de cette vague tourne. Les vagues 7 à 10 ont des
+sélections distinctes et attendent les reçus de la vague précédente.
 La branche des vagues `migration/zero-js-tools-ready-261229` pointe sur
 `bf48ba545`. Les types des
 fixtures réduisent de 657 les diagnostics sur 27 suites mobiles. Les
@@ -204,6 +198,30 @@ module de jeu émis octet pour octet.
 Le pré-commit accepte les
 deux extensions des scripts de contrôle pendant leur déplacement.
 Les six lots d’architecture attendent la clôture publiée de P10.
+
+## P08/P09 — report du style hérité
+
+Le contrôle mesure les diagnostics de style du JavaScript sous
+l’extension TypeScript virtuelle avant la passe mécanique ou la revue
+DeepSeek. La CI recalcule ce niveau depuis le prédécesseur actif,
+avec un renommage et un AST exécutable vérifiés. Après indexation des
+renommages, lancer depuis `tests/quality/` la commande
+`QUALITY_BASE=<base-du-lot> node check-browser-signals.mts --transfer-migration-style`.
+Indexer ensuite les références recalculées. Le total de style est
+comparé au total virtuel de la base et peut uniquement diminuer.
+Les nouveaux fichiers partent de zéro. Les règles propres aux
+annotations, les contrôles de sûreté et le rejeu exact restent bloquants.
+
+DeepSeek ajoute les types stricts, les types de retour explicites
+et les imports de types groupés. Les groupes font huit appels en
+parallèle dans le lanceur normal, avec au plus deux corrections par
+fichier. Rejouer les réponses avant toute nouvelle demande et ne pas
+reprendre les envois refusés par le contrôle automatique. Regrouper
+environ 150 à 200 ports validés par qualification et par publication.
+Mettre à jour le relais à la clôture du lot ou de la vague, puis
+vérifier GitHub Pages et Safari. Les offres qui passent le rejeu et
+les contrôles entrent dans le lot sur la foi de leurs résultats.
+
 
 ## Priorité du 29 décembre pour la suite P08 à P10
 

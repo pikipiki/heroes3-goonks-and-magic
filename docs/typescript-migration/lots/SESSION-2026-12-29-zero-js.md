@@ -2165,3 +2165,28 @@ et scripts embarqués, le strict, les signaux et G0 passent. Rejouer
 leurs deux preuves navigateur avec les trois variantes mobiles.
 Le [second groupe du premier tour de corrections P09](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52649732361)
 tourne après la fin du premier groupe.
+
+## Deuxième lot publié et vérifié
+
+Le deuxième lot de 93 ports est publié sur `ea4532190`.
+Il reste 1043 fichiers JavaScript actifs sur `main`.
+[Qualification 52647769045](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52647769045) et
+[Pages 52651498120](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52651498120) sont verts.
+[Safari 52654753091](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52654753091) réutilise le
+[reçu du parcours iPhone 52477415632](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52477415632)
+pour un paquet et un pilote identiques. Les archives ont été vérifiées.
+Le reçu Safari est `18127775339`.
+
+La préparation P09 `migration/zero-js-prochain-lot-261230` est à
+`c30010a72`, avec 18 ports et 1025 fichiers JavaScript actifs.
+La rattacher à la publication vérifiée. Le report de style hérité
+a récupéré six suites de la sixième vague. Le dernier groupe de
+corrections de cette vague tourne. Les vagues 7 à 10 ont des
+sélections distinctes et attendent les reçus de la vague précédente.
+
+Le reçu Pages `18199222714` et le reçu Safari historique
+ont été comparés sur l’empreinte `3524dada2f4bf63f0ae31fdd91690140a6017ea3ba1f5df414e923bedbf18efa`.
+Le workflow d’origine a exécuté le parcours sur iPhone. Le workflow
+du lot publié a vérifié l’égalité du paquet et du pilote. Le filtre
+de style et les 18 ports suivants restent dans la préparation du
+prochain lot. Regrouper 150 à 200 ports validés avant publication.
