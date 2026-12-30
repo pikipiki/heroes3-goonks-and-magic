@@ -3350,3 +3350,14 @@ réservations sont classées. Le
 a démarré avec 20 fichiers. Conserver cette taille tant que le
 seuil de 10 réussites sur 20 n’est pas atteint. Les règles et
 l’historique du registre sont conservés.
+
+Le port des gardes de commandes en ville a été récupéré parmi
+les cinq réponses attestées de la correction interrompue.
+Après report des quatre imports déjà migrés, ses six cas et
+30 assertions passent sur la préparation. La suite des actions
+de garnison conserve deux cas et 24 assertions. La suite des
+immunités de créatures conserve quatre cas et 32 assertions
+Node, avec le contrôle natif sous UBSan. La préparation atteint
+86 ports et 810 fichiers JavaScript actifs. Le signal navigateur
+hérité est reporté à quantité constante. Le nouveau lot de 20
+fichiers poursuit sa génération en parallèle.

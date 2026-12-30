@@ -19,11 +19,12 @@ import {
   topBar,
 } from './mobile-user-fixtures.mts'
 import { controlNetworkLimits } from './network-limit-fixture.mts'
+import { required } from '../../src/browser/required-value.mts'
 
-let env
-let root
-let player
-let navigation
+let env: ReturnType<typeof installMobileEnv>
+let root: ReturnType<typeof gameShell>
+let player: ReturnType<typeof playerControls>
+let navigation: ReturnType<typeof gameNavigation>
 
 const sheet = () => screen.queryByRole('dialog')
 
@@ -85,12 +86,17 @@ it('returns from a building detail to the list before closing the construction s
   const limits = controlNetworkLimits()
 
   await player.press('Construire')
+
+  if (limits[0] === undefined) {
+    throw new Error('Missing network limit')
+  }
+
   limits[0].expire()
   await vi.advanceTimersByTimeAsync(1700)
 
   expect(root.dataset.sheet).toBe('build')
 
-  const list = within(sheet())
+  const list = within(required(sheet(), 'sheet'))
 
   await player.user.click(list.getByRole('button', { name: /^Taverne/u }))
 
@@ -126,7 +132,7 @@ it('closes the exchange sheet with its cross alone after the construction sheet'
 
   expect(root.dataset.sheet).toBe('exchange-partner')
 
-  const exchange = within(sheet())
+  const exchange = within(required(sheet(), 'sheet'))
 
   expect(exchange.queryByRole('button', { name: 'Retour' })).toBeNull()
 
@@ -186,8 +192,12 @@ it('checks current availability before handling queued town and recruitment acti
     recruitUnit: { id: 1, name: 'Piquier' },
   }
 
-  const deliverControl = (previous) => {
+  const deliverControl = (previous: HTMLElement) => {
     const button = previous.cloneNode(false)
+
+    if (!(button instanceof HTMLButtonElement)) {
+      throw new Error('Missing button')
+    }
 
     button.disabled = false
     root.append(button)
@@ -205,6 +215,10 @@ it('checks current availability before handling queued town and recruitment acti
   const forge = within(navigation).getByRole('menuitem', {
     name: 'Machine de guerre',
   })
+
+  if (!(forge instanceof HTMLButtonElement)) {
+    throw new Error('Missing button')
+  }
 
   expect(forge.disabled).toBe(false)
 
@@ -254,14 +268,14 @@ it('does not focus the original adventure command after its owner removes it', a
 
   expect(root.dataset.sheet).toBe('army')
 
-  mountPreparedFixture(move.parentElement, '')
+  mountPreparedFixture(required(move.parentElement, 'host'), '')
 
   expect(move.isConnected).toBe(false)
 
   const restore = vi.spyOn(move, 'focus')
 
   await player.user.click(
-    within(sheet()).getByRole('button', { name: 'Fermer' }),
+    within(required(sheet(), 'sheet')).getByRole('button', { name: 'Fermer' }),
   )
 
   expect(root.dataset.sheet).toBeUndefined()
@@ -292,7 +306,7 @@ it('offers commander recruitment in both languages when the visiting hero is eli
     for (const [language, label] of [
       ['en', 'Hire a commander'],
       ['fr', 'Engager un commandant'],
-    ]) {
+    ] satisfies readonly (readonly [typeof localeSession.language, string])[]) {
       localeSession.language = language
       sendState(town, env)
       flushTownTransition()
@@ -305,10 +319,16 @@ it('offers commander recruitment in both languages when the visiting hero is eli
 
       if (!action()) await player.openMore(navigation)
 
-      expect(action().textContent).toBe(label)
+      const commanderAction = action()
+
+      if (commanderAction === null) {
+        throw new Error('Missing commander action')
+      }
+
+      expect(commanderAction.textContent).toBe(label)
 
       command.mockClear()
-      await player.user.click(action())
+      await player.user.click(required(action(), 'commander action'))
 
       expect(command).toHaveBeenCalledExactlyOnceWith(123, 0, 0, 0, 0, 0)
     }

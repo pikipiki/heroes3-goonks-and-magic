@@ -95,8 +95,11 @@ simultanés et deux corrections par fichier.
 
 ## Reprise immédiate de P08 et P09
 
-La préparation sur `379183283` réunit 83 ports et laisse
-813 fichiers JavaScript actifs. Les suites des fiches de
+La préparation sur `379183283` réunit 86 ports et laisse
+810 fichiers JavaScript actifs. Les suites des commandes et
+des actions de garnison conservent huit cas et 54 assertions
+Vitest. La suite des immunités de créatures garde quatre cas
+et 32 assertions Node avec son contrôle natif sous UBSan. Les suites des fiches de
 combat et du score conservent quatre cas et 23 assertions
 Node. Le contrôle des commentaires C++ conserve cinq cas
 et 21 assertions Vitest. Les suites des remplacements

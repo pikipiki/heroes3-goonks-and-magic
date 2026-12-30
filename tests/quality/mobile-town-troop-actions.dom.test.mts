@@ -1,27 +1,30 @@
 import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
+import { required } from '../../src/browser/required-value.mts'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mts'
 import { playerControls } from './mobile-user-fixtures.mts'
 
-const garrisonSlot = (number) =>
+import type { PlayerControls } from './mobile-user-fixtures.types.mts'
+
+const garrisonSlot = (number: number): HTMLElement | null =>
   screen.queryByRole('button', {
     name: new RegExp(`^Garnison, emplacement ${number} :`, 'u'),
   })
 
-const openArmies = async (player) => {
+const openArmies = async (player: PlayerControls): Promise<void> => {
   await player.press('Autres actions')
   await player.user.click(screen.getByRole('menuitem', { name: 'Armées' }))
 }
 
-const pressAction = (player, name) =>
+const pressAction = (player: PlayerControls, name: string): Promise<void> =>
   player.user.click(screen.getByRole('menuitem', { name }))
 
-const shownSheet = () =>
+const shownSheet = (): HTMLElement =>
   screen.getByRole('dialog', { name: 'Organiser les armées' })
 
-let environment
-let mobile
+let environment: ReturnType<typeof installMobileEnv>
+let mobile: HTMLElement
 
 beforeAll(async () => {
   vi.useFakeTimers()
@@ -66,7 +69,7 @@ it('opens garrison troop management and makes inspection a separate native comma
 
   expect(more.disabled).toBe(true)
 
-  await player.user.click(garrisonSlot(1))
+  await player.user.click(required(garrisonSlot(1), 'garrison slot'))
 
   expect(more.disabled).toBe(false)
 
@@ -79,9 +82,16 @@ it('opens garrison troop management and makes inspection a separate native comma
   expect(page.getByRole('heading', { level: 3 }).textContent).toBe(
     'Piquier × 8',
   )
-  expect(
-    page.getByRole('button', { name: /^Laisser sur la carte/u }).disabled,
-  ).toBe(true)
+
+  const leaveButton = page.getByRole('button', {
+    name: /^Laisser sur la carte/u,
+  })
+
+  if (!(leaveButton instanceof HTMLButtonElement)) {
+    throw new Error('Missing fixture leave button')
+  }
+
+  expect(leaveButton.disabled).toBe(true)
   expect(management.textContent).toContain('Ferme le château')
   expect(command).not.toHaveBeenCalled()
 
@@ -131,13 +141,22 @@ it('waits for the garrison roster and reconciles a split without replacing its c
 
   const originalSlot = garrisonSlot(2)
 
-  await player.user.click(garrisonSlot(1))
+  if (originalSlot === null) {
+    throw new Error('Missing fixture garrison slot')
+  }
+
+  await player.user.click(required(garrisonSlot(1), 'garrison slot'))
   await player.user.click(screen.getByRole('checkbox', { name: 'Scinder' }))
 
-  expect(
-    screen.getByRole('spinbutton', { name: 'Nombre de créatures à séparer' })
-      .value,
-  ).toBe('4')
+  const splitAmount = screen.getByRole('spinbutton', {
+    name: 'Nombre de créatures à séparer',
+  })
+
+  if (!(splitAmount instanceof HTMLInputElement)) {
+    throw new Error('Missing fixture split input')
+  }
+
+  expect(splitAmount.value).toBe('4')
 
   await player.user.click(originalSlot)
 

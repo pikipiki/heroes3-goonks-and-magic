@@ -13352,15 +13352,29 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-town-command-guards.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/mobile-town-command-guards.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 6 cas et 30 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-town-command-guards.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "36e174fdbbe82446db26ce4a2dcc4c551eb09f02d22a68b41c0729ca1e54673a",
+      "candidateSha256": "f71b9d7505dedc5f63b0c3da24514eb7cea4398ff3248df44513f44e2c417831",
+      "tests": 6,
+      "assertionTraceSha256": "5cd66d8555e0f06f7c79df4cb68724f9297c99eebf1887088c9f39b4827affe0"
+    }
   },
-  "tests/quality/mobile-town-troop-actions.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/mobile-town-troop-actions.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 2 cas et 24 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-town-troop-actions.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "cb693d2abf71deefc91cc0d7f7f68f671333c4c56fbf5c796cd11b40c5eb8628",
+      "candidateSha256": "cb2d0b61068a2069e0af5392040068e5ec574d083f485ca5a83c2945cebae935",
+      "tests": 2,
+      "assertionTraceSha256": "db5b6171ca8df7d37073dfa4041e313fc4707760da9ad2d01fbad98a053b9279"
+    }
   },
   "tests/quality/mobile-user-fixtures.mts": {
     "evidence": "Rejeu de 155 suites avec 719 cas et 4 827 assertions réellement comptées. Le double conserve ses deux signaux.",
@@ -21711,5 +21725,22 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Fichier migré vers tests/high-score-presentation.test.mts avec les mêmes cas et assertions Node."
+  },
+  "tests/era-creature-spell-immunity.test.mts": {
+    "evidence": "Rejeu Node avec 4 cas et 32 assertions préservés.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-creature-spell-immunity.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "a1285f5b86d82dde2bb9c00c862ad22db3e3968e4bdf1d73614ce6b9195037a3",
+      "candidateSha256": "4f409a7ba9e3347e520f2ec46638a3edc61867799496d8ede5a4210d097448c7",
+      "tests": 4,
+      "assertionTraceSha256": "e49e7f33c54bc3ea6f30689ff0ad0231cfc5f1ef9f0222c121b97cf8ee00f7b0"
+    }
+  },
+  "tests/era-creature-spell-immunity.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Fichier migré vers tests/era-creature-spell-immunity.test.mts avec les mêmes cas et assertions Node."
   }
 }

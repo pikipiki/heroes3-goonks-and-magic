@@ -2033,7 +2033,7 @@
       "count": 3
     }
   },
-  "tests/era-creature-spell-immunity.test.mjs": {
+  "tests/era-creature-spell-immunity.test.mts": {
     "id-length": {
       "count": 9
     }
