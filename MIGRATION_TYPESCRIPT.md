@@ -31,7 +31,10 @@ huit appels simultanés. Aucun port ne passe les contrôles. Les 58 cas
 de référence restent verts. La passe locale continue par les contrats
 partagés. Les déclarations jsdom épinglées à `28.0.3` débloquent la
 suite des détails de classes avancées. Les 42 cas ciblés gardent
-leurs noms et résultats.
+leurs noms et résultats. Parmi les 977 fichiers encore présents dans
+le dernier relevé mécanique, 610 ont un diagnostic lié à `unknown`
+et 527 aux valeurs nullables ou indexées. Ces groupes se recouvrent.
+Traiter les contrats partagés avant de reprendre les tests isolés.
 La branche des vagues `migration/zero-js-tools-ready-261229` pointe sur
 `bf48ba545`. Les types des
 fixtures réduisent de 657 les diagnostics sur 27 suites mobiles. Les

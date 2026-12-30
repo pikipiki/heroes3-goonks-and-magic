@@ -2478,3 +2478,21 @@ La suite des détails de classes avancées passe en TypeScript avec les
 42 cas ciblés identiques. La préparation compte 66 ports et 977
 fichiers JavaScript actifs. Continuer les ports locaux et les contrats
 partagés avant qualification du lot.
+
+La reprise locale a vérifié deux brouillons supplémentaires. La
+suite grimoire et compagnons passe le strict et conserve les mêmes
+42 cas ciblés. Prettier fait dépasser les limites de taille du fichier
+et de deux tests. Le rapport visuel conserve ses trois cas et passe
+`tsc`, mais le linter refuse la lecture du JSON sans validation.
+Ces deux ports sont différés. Les contrôles et les seuils restent
+bloquants. Les brouillons et les rapports avant/après sont conservés
+localement dans `/private/tmp/goonk-261230-jsdom-types`.
+
+La préparation reste à 66 ports vérifiés et 977 fichiers JavaScript
+actifs. Sur ces fichiers, le dernier relevé mécanique compte 610
+fichiers avec un diagnostic `unknown`, 527 avec un diagnostic de
+nullabilité ou d’indexation, 398 avec un diagnostic de type implicite
+et 23 avec des types de module introuvables. Les familles se
+recouvrent. Prioriser les déclarations et signatures partagées
+avant les suites dont le JSON ou les accès DOM demandent une
+validation d’exécution.
