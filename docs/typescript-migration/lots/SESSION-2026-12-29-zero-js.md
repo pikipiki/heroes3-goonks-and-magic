@@ -2138,3 +2138,13 @@ sont dans `/private/tmp/goonk-261230-tri-structure-p09-revue.ndjson`.
 Traiter en priorité les contrats partagés démontrables et les
 fichiers actifs qui passent les quatre règles, sans assouplir les
 portes ni reprendre les demandes refusées.
+
+Le [cas source127](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52647769045/job/162927960038)
+passe dans la qualification corrigée. Les autres contrôles tournent.
+Le lanceur des parcours de cycle de vie rejoint la préparation
+`migration/zero-js-prochain-lot-261230` sur `7cbe3c798`.
+Le strict, G0 et 22 cas de contrôle avant et après le port passent.
+L’audit de la branche confirme 95 AST identiques depuis `de105178`,
+aucun fichier gelé modifié et 1041 fichiers JavaScript actifs
+préparés. Rattacher la préparation au lot publié puis rejouer les
+parcours natifs dans le prochain lot complet.

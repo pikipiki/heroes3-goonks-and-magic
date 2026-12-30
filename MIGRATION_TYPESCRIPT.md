@@ -20,7 +20,12 @@ passent localement. Le [précontrôle public exact](https://github.com/pikipiki/
 est vert. La première qualification s’est achevée avec le seul
 échec de chemin source127 décrit ci-dessus. La
 [qualification corrigée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52647769045)
-tourne sur `5cc027d94`. Attendre son résultat avant de publier.
+tourne sur `5cc027d94`. Source127 y passe. Attendre la fin des
+autres contrôles avant de publier.
+La préparation suivante est poussée sur `7cbe3c798`. Le lanceur
+des parcours de cycle de vie y est en TypeScript. Les 22 cas
+ciblés passent avant et après. L’inventaire préparé compte 1041
+fichiers JavaScript actifs.
 Le premier passage de la sixième vague P09 a livré ses 50 offres.
 La revue envoie les corrections prévues. Le relais détaille aussi
 les blocages de structure sur les fichiers actifs et la sélection
