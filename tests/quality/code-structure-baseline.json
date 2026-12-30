@@ -688,5 +688,7 @@
   "tests/quality/cpp-coverage-ratchet.test.mts id-denylist": 2,
   "tests/quality/cpp-coverage-ratchet.test.mts id-length": 2,
   "tests/quality/import-guard-ast-v2-calibrated.test.mts goonk/namedFunctions": 1,
-  "tests/quality/lobby-map-request.dom.test.mts goonk/namedFunctions": 2
+  "tests/quality/lobby-map-request.dom.test.mts goonk/namedFunctions": 2,
+  "tests/quality/scripts-era-bridge-runtime-compilers.test.mts goonk/namedFunctions": 8,
+  "tests/quality/scripts-era-bridge-runtime-compilers.test.mts id-length": 2
 }

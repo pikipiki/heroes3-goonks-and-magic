@@ -11,7 +11,7 @@ import {
   compileRegenerationService,
 } from '../../scripts/era-bridge/runtime-policy.mjs'
 
-function sulfideConfigText() {
+function sulfideConfigText(): string {
   return [
     'ResGen_Type=3',
     'ResGen_Amount=1',
@@ -34,7 +34,7 @@ it('validates reviewed sulfide source contracts and rejects altered configs', ()
   const result = reviewedSulfide(sulfideConfigText(), {
     sourceId: 339,
     contract: SOURCE_SULFIDE_CONTRACT,
-    resolveSpell: (num) => `core:spell${num}`,
+    resolveSpell: (num: number) => `core:spell${num}`,
   })
 
   expect(result.featurePolicy.creature).toBe('tum-era:eraCreature339')
@@ -104,7 +104,7 @@ it('compiles imposed spells and daily resource runtime services', () => {
     'ImposedSpell1Number=0\nImposedSpell1Level=1\nImposedSpell2Number=48\nImposedSpell2Level=3\n',
     {
       target: 'core:angel',
-      resolveSpell: (num) => (num === 48 ? 'core:prayer' : undefined),
+      resolveSpell: (num: number) => (num === 48 ? 'core:prayer' : undefined),
     },
   )
 

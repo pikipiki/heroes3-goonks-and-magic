@@ -2616,3 +2616,9 @@ de ses fonctions de calcul et lie le lecteur aux chemins du test.
 Le strict qualité et les 83 AST cumulés passent. Les 11 cas rejoués
 gardent les mêmes noms et résultats. La préparation compte 960
 fichiers JavaScript actifs.
+
+La suite des compilateurs de services ERA passe en TypeScript. Les
+signatures déclarent le rejet sans cible, comme le fait le code
+existant. Les sept cas rejoués conservent les mêmes noms et résultats,
+dont les trois cas portés. Le strict et les 84 AST cumulés passent.
+La préparation compte 959 fichiers JavaScript actifs.
