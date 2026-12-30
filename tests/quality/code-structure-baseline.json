@@ -918,6 +918,7 @@
   "tests/quality/hosted-turn-notifications-limits.dom.test.mts id-length": 1,
   "tests/quality/hosted-turn-notifications-limits.dom.test.mts func-style": 1,
   "tests/quality/touch-geometry.test.mts goonk/namedFunctions": 2,
+  "tests/quality/ui-kingdom-chrome.dom.test.mts goonk/namedFunctions": 5,
   "tests/quality/worker-coverage.test.mts goonk/namedFunctions": 1,
   "tests/quality/worker-coverage.test.mts func-style": 2,
   "tests/quality/worker-coverage.test.mts id-length": 1

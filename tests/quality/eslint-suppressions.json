@@ -3176,7 +3176,7 @@
       "count": 1
     }
   },
-  "work/browser-tests/adventure-loading-screen-cases.mjs": {
+  "work/browser-tests/adventure-loading-screen-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 3
     },

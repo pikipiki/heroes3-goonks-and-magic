@@ -6732,7 +6732,7 @@
   },
   "src/browser/ui/kingdom-chrome.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/ui-kingdom-chrome.dom.test.mjs",
+    "evidence": "tests/quality/ui-kingdom-chrome.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -14687,11 +14687,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/ui-kingdom-chrome.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/ui-layout-adapters.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -15958,11 +15953,6 @@
     "owner": "quality",
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/adibou-native-fixture.mjs"
-  },
-  "work/browser-tests/adventure-loading-screen-cases.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:50 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
   },
   "work/browser-tests/adventure-spell-native-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/combat-1.txt; classification evidence, execution proof separate",
@@ -22307,6 +22297,30 @@
       "originalSha256": "5feee376588d9814de2c7a69095e8d1092003e066f4a2396557b49b4a3573510",
       "candidateSha256": "a240ceff0bca5291ae69481ebe246629125db701f6037536a32a9ace1dc3ec41",
       "assertionTraceSha256": "c71b946ddbb4e4fa34152a137f1b0bbb577b21954efb64028c919e782c45e385"
+    }
+  },
+  "tests/quality/ui-kingdom-chrome.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 2 cas et 11 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/ui-kingdom-chrome.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 2,
+      "originalSha256": "cf911ba3d8b6ee4690a44a24021878f602fa46eb47325d5e8128ca65fd5ca16d",
+      "candidateSha256": "0b6da1492e52692f954d791551beffcf9d3db1e840bb0c3a9bc83a551a0d66e8",
+      "assertionTraceSha256": "6d8f7a1f99a94aa7a1e55fb49fe335d05bd9134ac8cf448384fb096d44006be5"
+    }
+  },
+  "work/browser-tests/adventure-loading-screen-cases.mts": {
+    "evidence": "Chromium et WebKit, FR et EN à 430 px, 8 scénarios et 48 assertions du module identiques, rapports inchangés.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/adventure-loading-screen-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "9324c66d8b9f28fd2260b1452a4d5f45d056d23e16c017e066f076e0f557a663",
+      "candidateSha256": "b54efb6e720b5c831742fe3649e0880cef31c5a81acccef4d686d931c5e5d125",
+      "tests": 8,
+      "assertionTraceSha256": "200f2f6689ee01aa93ab861c9e7381222d175beff62e8e38e486b7a1f036c849"
     }
   }
 }

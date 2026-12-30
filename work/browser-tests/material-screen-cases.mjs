@@ -48,7 +48,7 @@ import {
 import {
   adventureLoadingScreenCases,
   assertAdventureLoadingScreen,
-} from './adventure-loading-screen-cases.mjs'
+} from './adventure-loading-screen-cases.mts'
 import {
   menuLaunchScreenCases,
   assertMenuLaunchScreen,

@@ -3816,3 +3816,22 @@ et les deux essais natifs sur les clones pour la taille des fonctions.
 Le contrôle sur pre-commit-quality confond les appels Git de command
 avec des ordres moteur. Aucun contrôle désactivé. Reprendre le groupe
 DeepSeek 52797383261 en dédupliquant les tests déjà convertis.
+
+## Préparation des tests de chargement et du bandeau du royaume
+
+Le lot suivant atteint 14 conversions et laisse 736 fichiers actifs.
+Le bandeau conserve deux cas et onze assertions. Le chargement conserve
+huit scénarios, 48 assertions du module et huit de la matrice sur
+Chromium et WebKit en français et anglais à 430 px. Rapports identiques.
+Les trois dépendances G2 incluent le contrat de page configurée.
+Les 105 tests ciblés passent avec les deux compilations strictes,
+le lint, le contrôle du transfert de style et le rapprochement.
+Aucune des 1 063 preuves gelées ne change.
+
+Différer hero-exchange-player-fixtures. La garde à la création du
+panneau casse le scénario où l’écran classique garde le panneau fermé.
+Conserver ce scénario et le montage d’origine. Reporter aussi la lecture
+du cache dans une assertion de temporary-assets-prefetch et le contrat
+de bindEvents pour le test de l’inventaire ERM. Rattacher `06f8b169a`
+après vérification de Pages et Safari, puis intégrer les prochains
+résultats du harnais après dédoublonnage et rejeu.

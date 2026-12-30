@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
 
+import type { ConfiguredPage } from './remaining-g2-actions.types.mts'
+
 const loading = { mode: 'dialog', sessionState: 5 }
 
 export const adventureLoadingScreenCases = [
@@ -7,7 +9,10 @@ export const adventureLoadingScreenCases = [
   ['adventure-loading-first-window', loading],
 ]
 
-async function waitForLoadingPhase(page, sessionState) {
+async function waitForLoadingPhase(
+  page: ConfiguredPage,
+  sessionState: number,
+): Promise<void> {
   await page.waitForFunction(
     (expected) => window.goonkMobileState?.sessionState === expected,
     sessionState,
@@ -18,13 +23,18 @@ async function waitForLoadingPhase(page, sessionState) {
       Array.from(container.querySelectorAll('img'), (image) => image.decode()),
     )
     await document.fonts.ready
-    const top = container.closest('.mobile-top')
+    const top = container.closest<HTMLElement>('.mobile-top')
+    if (top === null) {
+      throw new Error('Missing mobile header')
+    }
     delete top.dataset.matrixPosition
     delete top.dataset.matrixStableFrames
   })
   await page.waitForFunction(
     () => {
-      const top = document.querySelector('#mobile-app > .mobile-top')
+      const top = document.querySelector<HTMLElement>(
+        '#mobile-app > .mobile-top',
+      )
       const status = document.querySelector('.mobile-loading-status')
       if (!top || !status) return false
       const boxes = [
@@ -47,7 +57,11 @@ async function waitForLoadingPhase(page, sessionState) {
   )
 }
 
-export async function assertAdventureLoadingScreen(page, screen, language) {
+export async function assertAdventureLoadingScreen(
+  page: ConfiguredPage,
+  screen: string,
+  language: string,
+): Promise<void> {
   const root = page.locator('#mobile-app')
   const status = root.locator('.mobile-loading-status')
   await status.waitFor()

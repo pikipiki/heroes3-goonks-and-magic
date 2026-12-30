@@ -98,13 +98,13 @@ simultanés et deux corrections par fichier.
 Claude réalise la 3D sur une autre branche. Cette migration couvre
 le TypeScript et les anciens tests. Ne pas intervenir sur la 3D.
 
-Le précontrôle 52795812271 de `2288a2e4a` est vert. Suivre la
-qualification 52797500631 du même commit avant Pages et Safari.
-Sur la branche séparée `migration/p08-p09-apres-148-261230`,
-douze conversions supplémentaires laissent 738 fichiers actifs.
-Les huit suites Vitest conservent 40 cas et 170 assertions.
-Les quatre modules navigateur conservent 52 scénarios et 204 assertions
-propres. Les sept fichiers générés du jeu restent identiques. Rattacher la suite à la publication du lot de 146.
+La qualification 52797500631 est verte. La publication 52802475119
+du lot de 146 sur `06f8b169a` est à vérifier avec Safari. Sur
+`migration/p08-p09-apres-148-261230`, 14 conversions supplémentaires
+laissent 736 fichiers actifs. Les neuf suites Vitest conservent 42 cas
+et 181 assertions. Les cinq modules navigateur conservent 60 scénarios
+et 252 assertions propres. Les sept fichiers générés du jeu restent
+identiques. Rattacher la suite à la publication du lot de 146.
 
 La préparation sur `379183283` réunit 146 ports et laisse
 750 fichiers JavaScript actifs. Les suites du précontrôle 52793374385

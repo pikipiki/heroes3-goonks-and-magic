@@ -1,19 +1,25 @@
 import { afterEach, expect, it, vi } from 'vitest'
 
-const doubles = vi.hoisted(() => ({
+import type {
+  ChromeCalls,
+  MeasuredHeader,
+  MountedKingdom,
+} from './ui-kingdom-chrome.dom.test.types.mts'
+
+const doubles = vi.hoisted((): ChromeCalls => ({
   heroSummary: [],
   purchase: [],
   rail: [],
 }))
 
 vi.mock('../../web/ui/hero-summary.mjs', () => ({
-  useHeroSummary: (...args) => doubles.heroSummary.push(args),
+  useHeroSummary: (...args: HTMLElement[]) => doubles.heroSummary.push(args),
 }))
 vi.mock('../../web/ui/purchase-context.mjs', () => ({
-  usePurchaseContext: (root) => doubles.purchase.push(root),
+  usePurchaseContext: (root: HTMLElement) => doubles.purchase.push(root),
 }))
 vi.mock('../../web/ui/rail-chrome.mjs', () => ({
-  useRailChrome: (root) => doubles.rail.push(root),
+  useRailChrome: (root: HTMLElement) => doubles.rail.push(root),
 }))
 
 const { useKingdomChrome } = await import('../../web/ui/kingdom-chrome.mjs')
@@ -25,12 +31,12 @@ afterEach(() => {
   for (const list of Object.values(doubles)) list.length = 0
 })
 
-function mountApp(mode) {
+function mountApp(mode: string): MountedKingdom {
   const root = document.createElement('section')
 
   root.dataset.mode = mode
 
-  const header = document.createElement('header')
+  const header: MeasuredHeader = document.createElement('header')
   const resources = document.createElement('div')
   const calendar = document.createElement('div')
 
@@ -51,12 +57,12 @@ function mountApp(mode) {
 }
 
 it('moves the calendar to the map rail in short landscape views', () => {
-  const observers = []
+  const observers: Array<() => void> = []
 
   vi.stubGlobal(
     'ResizeObserver',
     class {
-      constructor(callback) {
+      constructor(callback: () => void) {
         observers.push(callback)
       }
       observe() {}
@@ -75,6 +81,11 @@ it('moves the calendar to the map rail in short landscape views', () => {
   expect(root.style.getPropertyValue('--ui-kingdom-chrome-height')).toBe('48px')
 
   size.height = 700
+
+  if (observers[0] === undefined) {
+    throw new Error('Missing resize observer')
+  }
+
   observers[0]()
 
   expect(root.dataset.uiMapRail).toBe('false')
