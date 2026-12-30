@@ -22,10 +22,11 @@ est vert. La première qualification s’est achevée avec le seul
 [qualification corrigée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52647769045)
 tourne sur `5cc027d94`. Source127 y passe. Attendre la fin des
 autres contrôles avant de publier.
-La préparation suivante est poussée sur `7163a0460`. Le lanceur
-des parcours de cycle de vie et la fixture des variantes mobiles
-y sont en TypeScript. Les 40 cas ciblés passent avant et après.
-L’inventaire préparé compte 1040 fichiers JavaScript actifs.
+La préparation suivante est poussée sur `f5528ce6e`. Le lanceur
+des parcours de cycle de vie et les fixtures des variantes mobiles,
+des réponses de campagne et des accusés de notification y sont en
+TypeScript. Les 40 cas ciblés passent avant et après. L’inventaire
+préparé compte 1038 fichiers JavaScript actifs.
 Le premier passage de la sixième vague P09 a livré ses 50 offres.
 La revue envoie les corrections prévues. Le relais détaille aussi
 les blocages de structure sur les fichiers actifs et la sélection

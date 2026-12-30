@@ -2156,3 +2156,12 @@ passent avant et après. L’audit confirme 96 AST identiques depuis
 actifs préparés. Le comparateur et les trois entrées G2 suivent
 la fixture typée. Les variantes multijoueur, combat stratégique
 et recrutement groupé restent à rejouer sur le lot complet.
+
+Les fixtures des réponses de campagne et des accusés de notification
+sont poussées sur `f5528ce6e` dans la même préparation. L’audit
+confirme 98 AST identiques depuis `de105178`, aucun fichier gelé
+modifié et 1038 fichiers JavaScript actifs préparés. Les 18 cas G2
+et scripts embarqués, le strict, les signaux et G0 passent. Rejouer
+leurs deux preuves navigateur avec les trois variantes mobiles.
+Le [second groupe du premier tour de corrections P09](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52649732361)
+tourne après la fin du premier groupe.
