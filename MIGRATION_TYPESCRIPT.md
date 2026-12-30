@@ -98,6 +98,12 @@ simultanés et deux corrections par fichier.
 Claude réalise la 3D sur une autre branche. Cette migration couvre
 le TypeScript et les anciens tests. Ne pas intervenir sur la 3D.
 
+Le lot de 146 conversions a passé le précontrôle 52795812271 et la
+[qualification 52797500631](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52797500631)
+sur `2288a2e4a`. La couverture des 1 121 modules est complète.
+Il reste 750 fichiers actifs sur ce lot. Vérifier Pages puis Safari
+sur le commit de publication avant de rattacher le lot suivant.
+
 La préparation sur `379183283` réunit 146 ports et laisse
 750 fichiers JavaScript actifs. Les suites du précontrôle 52793374385
 passent après correction des liaisons ERA, des signatures et des chemins
