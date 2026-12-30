@@ -1,8 +1,11 @@
+import { required } from '../../src/browser/required-value.mts'
 import { within } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
 import { createTurnNotifications } from '../../web/turn-notifications.mjs'
 import { createHostedCodeCopy } from '../../web/hosted-code-copy.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
+
+import type { TurnNotificationOptions } from '../../web/turn-notifications.mjs'
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -12,9 +15,14 @@ afterEach(() => {
   localStorage.clear()
 })
 
-const fallbackField = (widget) => within(widget.element).queryByRole('textbox')
+const fallbackField: (
+  widget: ReturnType<typeof createHostedCodeCopy>,
+) => HTMLInputElement | null = (widget) =>
+  within(widget.element).queryByRole<HTMLInputElement>('textbox')
 
-const message = (widget) =>
+const message: (
+  widget: ReturnType<typeof createHostedCodeCopy>,
+) => string | null = (widget) =>
   within(widget.element).getByRole('status').textContent
 
 it('manages turn notification permissions, persistence, languages and error paths', async () => {
@@ -34,16 +42,16 @@ it('manages turn notification permissions, persistence, languages and error path
       throw new Error('quota')
     },
   }
-  const shown = []
+  const shown: [string, TurnNotificationOptions][] = []
   let permission = 'default'
-  let resolvePerm = null
+  let resolvePerm: ((permission: string) => void) | null = null
   const notification = {
     get permission() {
       return permission
     },
     requestPermission: vi.fn(
       () =>
-        new Promise((resolve) => {
+        new Promise<string>((resolve) => {
           resolvePerm = resolve
         }),
     ),
@@ -52,7 +60,8 @@ it('manages turn notification permissions, persistence, languages and error path
   const serviceWorker = {
     getRegistration: vi.fn(async () => ({
       active: regActive,
-      showNotification: async (...args) => shown.push(args),
+      showNotification: async (...args: [string, TurnNotificationOptions]) =>
+        shown.push(args),
     })),
   }
   let isHidden = true
@@ -73,20 +82,26 @@ it('manages turn notification permissions, persistence, languages and error path
   expect(await api.toggle()).toBe(false)
 
   permission = 'granted'
-  resolvePerm('granted')
+  required<(permission: string) => void>(resolvePerm, 'resolvePerm')('granted')
 
   expect(await firstToggle).toBe(true)
   expect(api.enabled).toBe(true)
 
   expect(await api.update({ onlineGame: true, turn: true, day: 1 })).toBe(true)
-  expect(shown[0][1].body).toContain('your turn')
+
+  const englishTurn = required(shown[0], 'turn')
+
+  expect(englishTurn[1].body).toContain('your turn')
   expect(await api.update({ onlineGame: true, turn: true, day: 1 })).toBe(false)
 
   await api.update({ onlineGame: true, turn: false, day: 1 })
   lang = 'fr'
 
   expect(await api.update({ onlineGame: true, turn: true, day: 2 })).toBe(true)
-  expect(shown[1][1].body).toContain('à toi')
+
+  const frenchTurn = required(shown[1], 'turn')
+
+  expect(frenchTurn[1].body).toContain('à toi')
 
   await api.update({ onlineGame: true, turn: false, day: 2 })
   regActive = false
@@ -106,7 +121,7 @@ it('manages turn notification permissions, persistence, languages and error path
 })
 
 it('uses default hidden and language callbacks for turn notifications', async () => {
-  const shown = []
+  const shown: [string, TurnNotificationOptions][] = []
 
   Object.defineProperty(document, 'hidden', { configurable: true, value: true })
 
@@ -116,7 +131,8 @@ it('uses default hidden and language callbacks for turn notifications', async ()
     serviceWorker: {
       getRegistration: async () => ({
         active: true,
-        showNotification: async (...args) => shown.push(args),
+        showNotification: async (...args: [string, TurnNotificationOptions]) =>
+          shown.push(args),
       }),
     },
   })
@@ -124,7 +140,10 @@ it('uses default hidden and language callbacks for turn notifications', async ()
   expect(
     await defaultCbApi.update({ onlineGame: true, turn: true, day: 5 }),
   ).toBe(true)
-  expect(shown[0][1].body).toContain('your turn')
+
+  const defaultTurn = required(shown[0], 'turn')
+
+  expect(defaultTurn[1].body).toContain('your turn')
 
   const defaultOptsApi = createTurnNotifications()
 
@@ -165,11 +184,11 @@ it('copies hosted resume codes with clipboard success, fallback selection and ra
   expect(fallbackField(frWidget)).toBeNull()
   expect(message(frWidget)).toContain('copié')
 
-  let resolveSlow = null
+  let resolveSlow: (() => void) | null = null
 
   writeText.mockImplementationOnce(
     () =>
-      new Promise((resolve) => {
+      new Promise<void>((resolve) => {
         resolveSlow = resolve
       }),
   )
@@ -177,7 +196,7 @@ it('copies hosted resume codes with clipboard success, fallback selection and ra
   const staleCopy = frWidget.copy()
 
   frWidget.setCode('NEXT-9999')
-  resolveSlow()
+  required<() => void>(resolveSlow, 'resolveSlow')()
   await staleCopy
 
   expect(message(frWidget)).toBe('')
@@ -185,7 +204,7 @@ it('copies hosted resume codes with clipboard success, fallback selection and ra
   writeText.mockRejectedValueOnce(new Error('denied'))
   await frWidget.copy()
 
-  const fallback = fallbackField(frWidget)
+  const fallback = required(fallbackField(frWidget), 'code field')
 
   expect(document.activeElement).toBe(fallback)
   expect(fallback.value).toBe('NEXT-9999')
@@ -216,11 +235,11 @@ it('copies hosted resume codes with clipboard success, fallback selection and ra
 
   expect(fallbackField(enWidget)).toBeNull()
 
-  let rejectDetached = null
+  let rejectDetached: ((reason: Error) => void) | null = null
 
   writeText.mockImplementationOnce(
     () =>
-      new Promise((resolve, reject) => {
+      new Promise<void>((resolve, reject) => {
         rejectDetached = reject
       }),
   )
@@ -228,6 +247,9 @@ it('copies hosted resume codes with clipboard success, fallback selection and ra
   const detachedCopy = enWidget.copy()
 
   enWidget.element.remove()
-  rejectDetached(new Error('denied'))
+  required<(reason: Error) => void>(
+    rejectDetached,
+    'rejectDetached',
+  )(new Error('denied'))
   await detachedCopy
 })

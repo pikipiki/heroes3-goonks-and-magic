@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import { userEvent } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
 import { createPopupMenu, closeDetachedMenu } from '../../web/ui/menu.mjs'
@@ -8,6 +9,16 @@ import {
   signalWindow,
 } from './browser-signal-fixtures.mts'
 
+import type {
+  AnchorPair,
+  MenuDocument,
+  MenuSession,
+  ShieldListener,
+} from './ui-popup-menu.dom.test.types.mts'
+
+declare const document: MenuDocument
+declare const globalThis: { [key: symbol]: MenuSession | undefined }
+
 afterEach(() => {
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
@@ -16,9 +27,9 @@ afterEach(() => {
 })
 
 it('handles popup menu opening, keyboard navigation and focus scrolling', async () => {
-  const frames = []
+  const frames: (() => void)[] = []
 
-  vi.stubGlobal('requestAnimationFrame', (callback) => {
+  vi.stubGlobal('requestAnimationFrame', (callback: () => void) => {
     frames.push(callback)
 
     return frames.length
@@ -83,7 +94,7 @@ it('handles popup menu opening, keyboard navigation and focus scrolling', async 
     ['End', itemTwo],
     ['a', itemOne],
     ['z', itemOne],
-  ]) {
+  ] satisfies [string, HTMLButtonElement][]) {
     await userEvent.keyboard(key.length > 1 ? `{${key}}` : key)
 
     expect(document.activeElement).toBe(focused)
@@ -116,7 +127,7 @@ it('handles popup menu opening, keyboard navigation and focus scrolling', async 
 })
 
 it('preserves the option focused before the opening frame runs', () => {
-  const frames = vi.fn()
+  const frames = vi.fn<(frame: () => void) => number>()
 
   vi.stubGlobal('requestAnimationFrame', frames)
 
@@ -134,7 +145,7 @@ it('preserves the option focused before the opening frame runs', () => {
 
   manage.focus()
 
-  const [openingFrame] = frames.mock.calls.at(-1)
+  const [openingFrame] = required(frames.mock.calls.at(-1), 'opening frame')
 
   openingFrame()
 
@@ -152,7 +163,7 @@ it('preserves the option focused before the opening frame runs', () => {
   menu.dispose()
 })
 
-function makeAnchorPair() {
+function makeAnchorPair(): AnchorPair {
   const container = document.createElement('div')
   const anchor = document.createElement('button')
 
@@ -170,19 +181,21 @@ function makeAnchorPair() {
 it('closes popup menus on backdrop, shield, dialog, resize and detached events', async () => {
   const user = userEvent.setup()
 
-  const pressOn = (target) => user.pointer({ keys: '[MouseLeft>]', target })
+  const pressOn: (target: Element) => Promise<void> = (target) =>
+    user.pointer({ keys: '[MouseLeft>]', target })
 
   const sessionSymbol = Symbol.for('heroes-goonk.ui-menu')
 
   if (globalThis[sessionSymbol]) globalThis[sessionSymbol].installed = false
 
-  const visualListeners = []
+  const visualListeners: (() => void)[] = []
 
   vi.stubGlobal('visualViewport', {
-    addEventListener: (name, callback) => visualListeners.push(callback),
+    addEventListener: (name: string, callback: () => void) =>
+      visualListeners.push(callback),
   })
 
-  const capturedClickListeners = []
+  const capturedClickListeners: ShieldListener[] = []
   const origAddListener = document.addEventListener.bind(document)
 
   vi.spyOn(document, 'addEventListener').mockImplementation(
@@ -267,7 +280,7 @@ it('closes popup menus on backdrop, shield, dialog, resize and detached events',
   document.body.append(anchor)
   menuA.show()
   anchor.remove()
-  globalThis[sessionSymbol].active = null
+  required(globalThis[sessionSymbol], 'popup session').active = null
   menuA.close(true)
 
   expect(menuA.open).toBe(false)
@@ -282,7 +295,7 @@ it('closes a popup menu only with the dialog that holds it', () => {
 
   menu.show()
 
-  const dialogs = [
+  const dialogs: [HTMLElement, boolean][] = [
     [anchorTwo, true],
     [container, false],
   ]

@@ -65,6 +65,6 @@
   "tests/quality/town-portrait-fixtures.mts": 2,
   "tests/quality/ui-battle-losses.dom.test.mjs": 2,
   "tests/quality/ui-layout-adapters.dom.test.mjs": 2,
-  "tests/quality/ui-popup-menu.dom.test.mjs": 3,
+  "tests/quality/ui-popup-menu.dom.test.mts": 3,
   "tests/quality/ui-screen-composition.dom.test.mjs": 3
 }

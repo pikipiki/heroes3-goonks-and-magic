@@ -4383,3 +4383,33 @@ Le groupe 7 reste à un fichier accepté après la correction 52838963736.
 La dernière correction des 19 autres fichiers a démarré dans 52842715819.
 Conserver leurs sources jusqu’à la fin des envois. Continuer les tests
 hors sélection, puis qualifier et publier le lot groupé avec Safari.
+
+## Menus, notifications de tour et copie des codes
+
+Sur `migration/p08-p09-apres-148-261230`, 80 conversions laissent
+670 fichiers actifs. Les 50 suites Vitest conservent 252 cas et
+1 330 assertions. Quatre outils de test partagés sont aussi convertis.
+Les seize suites Node conservent 71 cas et 2 639 assertions.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre autres modules
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. Les 705 tests Vitest ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Le rejeu avant et après conversion conserve les noms et le nombre
+d’assertions de chaque cas. Les barres de commandes gardent 3 cas
+et 23 assertions, les menus contextuels 4 et 41, les notifications
+et la copie des codes 4 et 36. Les trois signaux navigateur du menu
+sont transférés à l’identique. Les 22 diagnostics de structure
+sont hérités de la mesure virtuelle. Les 80 renommages sont reconnus
+sur la base publiée. Aucun des 1 063 fichiers gelés n’a changé.
+
+Contrôle local sans envoi supplémentaire des 52 réponses rejetées
+pour divergence de l’AST sur les trois passages du groupe 6 et les deux
+premiers du groupe 7. Aucune ne passe avec le validateur actuel.
+Suivre la dernière correction 52842715819 puis le groupe suivant.
+Préserver les sources sélectionnées jusqu’à la fin des envois.
+Qualification groupée, Pages et Safari restent à faire.

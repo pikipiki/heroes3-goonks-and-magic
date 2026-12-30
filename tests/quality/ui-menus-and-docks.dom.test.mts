@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import { mountPreparedFixture } from './native-material-fixtures.mts'
 import { userEvent, within } from 'storybook/test'
 import { it, expect, vi, afterEach } from 'vitest'
@@ -17,9 +18,14 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-const inside = (area, name) => within(area).queryByRole('button', { name })
+const inside: (
+  area: HTMLElement,
+  name: string | RegExp,
+) => HTMLElement | null = (area, name) =>
+  within(area).queryByRole('button', { name })
 
-const moreIn = (area) => inside(area, /More actions|Autres actions/u)
+const moreIn: (area: HTMLElement) => HTMLElement | null = (area) =>
+  inside(area, /More actions|Autres actions/u)
 
 it('restores moved MUI action nodes and removes orphan docks during mountPreparedFixture', () => {
   const root = document.createElement('section')
@@ -37,15 +43,15 @@ it('restores moved MUI action nodes and removes orphan docks during mountPrepare
   const wrapper = document.createElement('div')
 
   root.append(wrapper)
-  wrapper.append(firstBtn)
+  wrapper.append(required(firstBtn, 'A'))
 
   mountPreparedFixture(
     root,
     '<div class="slot"><button class="a">A</button><button class="b">B</button></div>',
     { stable: true },
   )
-  wrapper.append(inside(root, 'A'))
-  inside(root, 'B').remove()
+  wrapper.append(required(inside(root, 'A'), 'A'))
+  required(inside(root, 'B'), 'B').remove()
 
   const orphanClose = document.createElement('span')
 
@@ -83,10 +89,10 @@ it('restores moved MUI action nodes and removes orphan docks during mountPrepare
   const movedY = inside(otherRoot, 'Y')
   const inner = document.createElement('div')
 
-  inner.append(movedX)
+  inner.append(required(movedX, 'X'))
   external.append(inner)
   restoreMovedActions(external)
-  inner.append(movedY)
+  inner.append(required(movedY, 'Y'))
   restoreMovedActions(external)
 
   expect(otherRoot.contains(movedX)).toBe(true)
@@ -107,7 +113,10 @@ it('manages action dock overflow menus, groups, replacement and restoration', as
 
   group.className = 'ui-action-group'
 
-  const makeBtn = (label, cls = '') => {
+  const makeBtn: (label: string, cls?: string) => HTMLButtonElement = (
+    label,
+    cls = '',
+  ) => {
     const btn = document.createElement('button')
 
     btn.textContent = label
@@ -131,9 +140,9 @@ it('manages action dock overflow menus, groups, replacement and restoration', as
 
   useActionDock(dock, { limit: 2, surface: 'panel' })
 
-  const overflowTrigger = () => moreIn(dock)
+  const overflowTrigger: () => HTMLElement | null = () => moreIn(dock)
 
-  const moreBtn = overflowTrigger()
+  const moreBtn = required(overflowTrigger(), 'More')
 
   expect(moreBtn.hidden).toBe(false)
   expect(midOne.getAttribute('role')).toBe('menuitem')
@@ -164,15 +173,18 @@ it('manages action dock overflow menus, groups, replacement and restoration', as
   expect(replacement).not.toBe(moreBtn)
 
   midTwo.setAttribute('role', 'switch')
-  replacement.remove()
+  required(replacement, 'replacement').remove()
   restoreActionDock(dock)
 
   expect(midTwo.parentElement).toBe(dock)
   expect(midTwo.getAttribute('role')).toBe('switch')
 
   useActionDock(dock, { limit: 2 })
-  overflowTrigger().remove()
-  useActionDock(dock, { limit: 1, keepButtons: (list) => [list[0]] })
+  required(overflowTrigger(), 'More').remove()
+  useActionDock(dock, {
+    limit: 1,
+    keepButtons: (list) => [required(list[0], 'action')],
+  })
 
   expect(overflowTrigger()).toBeTruthy()
 

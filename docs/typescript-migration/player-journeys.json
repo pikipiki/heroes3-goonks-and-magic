@@ -4192,7 +4192,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/notifications-and-code-copy.dom.test.mjs",
+            "file": "tests/quality/notifications-and-code-copy.dom.test.mts",
             "test": "manages turn notification permissions, persistence, languages and error paths"
           },
           {

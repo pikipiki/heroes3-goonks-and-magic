@@ -5082,7 +5082,7 @@
   },
   "src/browser/hosted-code-copy.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/notifications-and-code-copy.dom.test.mjs",
+    "evidence": "tests/quality/notifications-and-code-copy.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6618,7 +6618,7 @@
   },
   "src/browser/turn-notifications.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/notifications-and-code-copy.dom.test.mjs",
+    "evidence": "tests/quality/notifications-and-code-copy.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6630,7 +6630,7 @@
   },
   "src/browser/ui/action-dock.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/ui-menus-and-docks.dom.test.mjs",
+    "evidence": "tests/quality/ui-menus-and-docks.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6648,7 +6648,7 @@
   },
   "src/browser/ui/battle-controls.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/ui-menus-and-docks.dom.test.mjs",
+    "evidence": "tests/quality/ui-menus-and-docks.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6726,7 +6726,7 @@
   },
   "src/browser/ui/kept-commands.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/ui-menus-and-docks.dom.test.mjs",
+    "evidence": "tests/quality/ui-menus-and-docks.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6744,7 +6744,7 @@
   },
   "src/browser/ui/menu.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/ui-popup-menu.dom.test.mjs",
+    "evidence": "tests/quality/ui-popup-menu.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6816,7 +6816,7 @@
   },
   "src/browser/ui/render.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/ui-menus-and-docks.dom.test.mjs",
+    "evidence": "tests/quality/ui-menus-and-docks.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -13384,11 +13384,6 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/notifications-and-code-copy.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/offline-release-fixtures.mts": {
     "evidence": "tests/quality/offline-release-refresh.test.mjs:8 (import); tests/quality/offline-release-watch.test.mjs:7 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -14497,11 +14492,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/ui-menus-and-docks.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/ui-modal-boundary-paths.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -14514,11 +14504,6 @@
   },
   "tests/quality/ui-panel-mount.dom.test.mjs": {
     "evidence": "Vitest DOM coverage of panels unmounted with their controls retained",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/ui-popup-menu.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -22926,6 +22911,42 @@
       "originalSha256": "7d79b97dd494cae8caf4f2bf7718a72e46cd3f6525cdf2aea28fc8801a4bd037",
       "candidateSha256": "b8110acb6b05009fa0b339b4f5ed5b2c872f3b941597f2c5775f87d30702aa69",
       "assertionTraceSha256": "4efd77beb63f96f33bf6a371f4aff416b426e4decd85c178a71f4f0e325c35e3"
+    }
+  },
+  "tests/quality/ui-menus-and-docks.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 3 cas et 23 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/ui-menus-and-docks.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 3,
+      "originalSha256": "4b2e91cee8c7c881617e70fcd35db06fe925a673a0b3d41fcfed0a05f4830333",
+      "candidateSha256": "06c611b0847cfbb530bff6db24c5a1cf0516a6a06832c28714fc18c347c153d7",
+      "assertionTraceSha256": "aab811edda522f3fd1edd37e5e7a2a140ad92e6b7b566258873c979b48b3b025"
+    }
+  },
+  "tests/quality/ui-popup-menu.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 41 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/ui-popup-menu.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 4,
+      "originalSha256": "a0bdd6d90e73fbfa2e5a60bc61c71f88d76092ae3c6a30aae624f0b044d2cb8b",
+      "candidateSha256": "0b259cdee3814ae17f8afe3024aa51de1e7afe0df20807e05a294dd059e450a0",
+      "assertionTraceSha256": "cde8adbec780107d4226b618bc569333cb859cbf4490b61f1851e3a0eb22f0af"
+    }
+  },
+  "tests/quality/notifications-and-code-copy.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 36 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/notifications-and-code-copy.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 4,
+      "originalSha256": "cbbad79bb177a6e020169ac6469cd680632d56b85786435ea60e46136eac5ea7",
+      "candidateSha256": "d835c15f0d9d35c64071f220026403033f04ed04525b1cecf737cc1646571bab",
+      "assertionTraceSha256": "e7cbb8ad04905717f87983db099766fccdc2a4d2e7147ab68e7966edcc711dbf"
     }
   }
 }
