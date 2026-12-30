@@ -8,7 +8,7 @@ import {
   sampleTownState,
 } from './town-building-menu-fixtures.mts'
 import { editUnrelatedField, materialField } from './mobile-user-fixtures.mts'
-import { openTownMenu } from './town-menu-player-fixtures.mjs'
+import { openTownMenu } from './town-menu-player-fixtures.mts'
 
 beforeEach(() => {
   vi.useFakeTimers()

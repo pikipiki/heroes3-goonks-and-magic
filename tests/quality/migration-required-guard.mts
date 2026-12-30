@@ -23,6 +23,7 @@ const REPLAYED_TOOLS = new Set([
   'tests/quality/mobile-fixtures.mts',
   'tests/quality/mobile-user-fixtures.mts',
   'tests/quality/qualification-fixtures.mts',
+  'tests/quality/town-menu-player-fixtures.mts',
   'tests/quality/vitest.storybook.config.mts',
   'work/browser-tests/retry-browser-crash.mts',
 ])

@@ -3164,3 +3164,11 @@ du menu. Les champs du double et la méthode de décodage image
 facultative de JSDOM sont décrits sans ajout de code exécutable. Les
 neuf suites importatrices gardent 48 cas et 301 assertions. Utiliser
 ces types pour reprendre les suites du menu dans le lot suivant.
+
+Le double des commandes du menu de construction et le test de son
+actualisation au redimensionnement portent la préparation à 52 ports
+et 844 fichiers JavaScript actifs. Un garde vérifie que le bouton
+existe et un autre vérifie la première observation de taille. Le
+rejeu des six suites conserve 33 cas et 173 assertions. Le test
+converti en représente trois et huit respectivement. Continuer avec
+les autres suites du même menu.

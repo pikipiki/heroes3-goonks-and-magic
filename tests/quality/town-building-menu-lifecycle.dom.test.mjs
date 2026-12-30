@@ -8,7 +8,7 @@ import {
   restoreImageDecode,
   sampleTownState,
 } from './town-building-menu-fixtures.mts'
-import { openTownMenu } from './town-menu-player-fixtures.mjs'
+import { openTownMenu } from './town-menu-player-fixtures.mts'
 
 let limits
 

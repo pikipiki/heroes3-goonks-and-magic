@@ -7,9 +7,12 @@ import {
   restoreImageDecode,
   sampleTownState,
 } from './town-building-menu-fixtures.mts'
-import { openTownMenu } from './town-menu-player-fixtures.mjs'
+import { openTownMenu } from './town-menu-player-fixtures.mts'
 
-let observed
+import type { Language } from '../../src/browser/locale-state.mts'
+import type { ResizeFixture } from './town-building-menu-refresh.dom.test.types.mts'
+
+let observed: ResizeFixture[]
 
 afterAll(() => restoreImageDecode())
 
@@ -20,15 +23,17 @@ beforeEach(() => {
   vi.stubGlobal(
     'ResizeObserver',
     class {
-      constructor(resize) {
+      declare resize: () => void
+
+      constructor(resize: () => void) {
         this.resize = resize
       }
 
-      observe(target) {
+      observe(target: Element): void {
         observed.push({ target, resize: this.resize })
       }
 
-      disconnect() {}
+      disconnect(): void {}
     },
   )
 })
@@ -51,7 +56,7 @@ const fort = {
   cost: [],
 }
 
-it.each([
+it.each<[Language, string, string, string, string]>([
   [
     'fr',
     'Construits',
@@ -68,7 +73,7 @@ it.each([
   ],
 ])(
   'explains an empty list in %s',
-  async (language, built, noneBuilt, filter, noneFound) => {
+  async (language, built, noneBuilt, filter, noneFound): Promise<void> => {
     const view = await openTownMenu({
       language,
       initialState: sampleTownState({ buildings: [fort] }),
@@ -91,7 +96,7 @@ it.each([
   },
 )
 
-it('redraws the open menu when the screen changes size', async () => {
+it('redraws the open menu when the screen changes size', async (): Promise<void> => {
   const view = await openTownMenu({
     initialState: sampleTownState({ buildings: [fort] }),
   })
@@ -100,9 +105,13 @@ it('redraws the open menu when the screen changes size', async () => {
 
   await view.menu.open()
 
+  if (observed[0] === undefined) {
+    throw new Error('Missing town resize observation')
+  }
+
   const [{ resize }] = observed
 
-  const rename = (name) =>
+  const rename: (name: string) => void = (name) =>
     view.setState(sampleTownState({ buildings: [{ ...fort, name }] }))
 
   rename('Rempart')

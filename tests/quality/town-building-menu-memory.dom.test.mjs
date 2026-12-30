@@ -6,7 +6,7 @@ import {
   MockResizeObserver,
   restoreImageDecode,
 } from './town-building-menu-fixtures.mts'
-import { openTownMenu } from './town-menu-player-fixtures.mjs'
+import { openTownMenu } from './town-menu-player-fixtures.mts'
 
 let signals
 let timeout

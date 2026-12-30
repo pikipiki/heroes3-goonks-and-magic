@@ -14686,15 +14686,29 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/town-building-menu-refresh.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/town-building-menu-refresh.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 3 cas et 8 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/town-building-menu-refresh.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "8ca966a7296a5c5700074d72a4ef6bfb1d5cf601eefbe68ef5432b1abd5adf58",
+      "candidateSha256": "9196d5234f93979bbd31eb93b1ff2107a1c9bea6a6ef0ce01f164efa22ccd78e",
+      "tests": 3,
+      "assertionTraceSha256": "e09ac18029a12b6e80b494c51a6a7639670fc1438cc81a702c5700d3c93943b1"
+    }
   },
-  "tests/quality/town-menu-player-fixtures.mjs": {
-    "evidence": "tests/quality/lobby-choices.test.mts:4 (import); tests/quality/mage-guild.dom.test.mts:7 (import); classification evidence, execution proof separate",
+  "tests/quality/town-menu-player-fixtures.mts": {
+    "evidence": "Rejeu Vitest avec 33 cas et 173 assertions préservés.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/town-menu-player-fixtures.mjs",
+    "guardedReplay": {
+      "originalSha256": "0143ac34ec33b9ee8c731f003c6f25156eaa96c1c6f70104236c3168fc5aba72",
+      "candidateSha256": "01d41bcc89b379b058badc4fb02d49a5ec638258dfa5f65e9f84db40de1c9dbc",
+      "tests": 33,
+      "assertionTraceSha256": "aa28a38465067b3f2a00ef2c62d6cc030ad2e7f57a6dae0abecdc66ddfbbbd91"
+    }
   },
   "tests/quality/town-portrait-fixtures.mjs": {
     "evidence": "tests/quality/mobile-town-portrait-receipt.dom.test.mjs:9 (import); tests/quality/town-portrait-paint.dom.test.mjs:10 (import); classification evidence, execution proof separate",
