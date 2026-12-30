@@ -16247,11 +16247,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/battle-view-labels-e2e.mjs": {
-    "evidence": "work/browser-tests/lifecycle-suite.mts#journeys; classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "work/browser-tests/boot-screen-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
@@ -22041,5 +22036,34 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Migré vers work/browser-tests/map-exchange-overflow-e2e.mts avec rejeu des huit parcours."
+  },
+  "work/browser-tests/battle-view-labels-e2e.mts": {
+    "evidence": "Chromium et WebKit, français et anglais, 16 cas et 128 assertions Playwright identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/battle-view-labels-e2e.mjs",
+    "guardedReplay": {
+      "originalSha256": "93489c80d8dc70f361b44c9de6e1f36cff02dd44c8f96389d210a017e63aca3e",
+      "candidateSha256": "a31fecd023c1b549a855ae8966d281a01f8d2c001585e1f2dd7ec3c2b2f02c65",
+      "tests": 16,
+      "assertionTraceSha256": "7d0ae3500b4df54627fb797547d22a2eb14d1d1c23e8768d7a0a857cf0eba640"
+    }
+  },
+  "work/browser-tests/material-menu-lifecycle-e2e.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "work/browser-tests/material-menu-lifecycle-e2e.mjs",
+    "evidence": "Chromium et WebKit, français et anglais, 64 cas et 648 assertions Playwright identiques.",
+    "guardedReplay": {
+      "originalSha256": "4b7b857df89b8f8c92ffa81746ca64c8052c2405dc5b3a96cc047881d65a5a86",
+      "candidateSha256": "5f60ccb1d171410194100a61ea433ba3a6c0c5f1df61f58af937357155cac883",
+      "tests": 64,
+      "assertionTraceSha256": "cbcdc3ba5a9183b2fde7963175d0aafad57e616a88e478b632ed72964b7958b9"
+    }
+  },
+  "work/browser-tests/material-menu-lifecycle-e2e.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migré vers work/browser-tests/material-menu-lifecycle-e2e.mts avec rejeu sur deux moteurs."
   }
 }

@@ -95,8 +95,9 @@ simultanés et deux corrections par fichier.
 
 ## Reprise immédiate de P08 et P09
 
-La préparation sur `379183283` réunit 123 ports et laisse
-773 fichiers JavaScript actifs. Les 36 liaisons ERA ont été vérifiées,
+La préparation sur `379183283` réunit 125 ports et laisse
+771 fichiers JavaScript actifs. Les libellés de combat et les cycles du
+menu conservent 776 assertions sous Chromium et WebKit. Les 36 liaisons ERA ont été vérifiées,
 y compris les quatre références à `era-roster-options`. Les neuf tests
 de compatibilité passent avec les archives TUM. Les huit parcours du
 menu d’échange conservent 184 assertions dans Chromium et WebKit. Les services et la construction

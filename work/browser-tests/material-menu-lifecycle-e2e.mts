@@ -7,8 +7,11 @@ import { screenCases, stateFor } from './material-screen-cases.mjs'
 import { openShell } from './shell-fixture.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 
+import type { Browser, Locator, Page } from 'playwright'
+import type { MenuLabels } from './material-menu-lifecycle-e2e.types.mts'
+
 const rounds = 8
-const labels = {
+const labels: Record<string, MenuLabels> = {
   fr: {
     more: 'Autres actions',
     recruitAll: 'Tout recruter',
@@ -26,7 +29,11 @@ const map = stateFor(['map', { mode: 'map' }])
 const town = stateFor(['town', { mode: 'town' }])
 const hall = stateFor(screenCases.find(([name]) => name === 'hall'))
 
-const renamedHall = (round) => ({
+if (!('fortFamilies' in hall)) {
+  throw new Error('Missing recruitment families')
+}
+
+const renamedHall = (round: number): typeof hall => ({
   ...hall,
   fortFamilies: hall.fortFamilies.map((family) => ({
     ...family,
@@ -37,7 +44,7 @@ const renamedHall = (round) => ({
   })),
 })
 
-async function closeMenu(page, more) {
+async function closeMenu(page: Page, more: Locator): Promise<void> {
   const menu = page.getByRole('menu')
   await more.tap()
   await expect(menu.getByRole('menuitem').first()).toBeVisible()
@@ -46,7 +53,12 @@ async function closeMenu(page, more) {
   await expect(more).toHaveCount(1)
 }
 
-async function replaceRoster(page, show, round, languageLabels) {
+async function replaceRoster(
+  page: Page,
+  show: Awaited<ReturnType<typeof openShell>>,
+  round: number,
+  languageLabels: MenuLabels,
+): Promise<void> {
   const { recruitAll, pikeman, pikemanDescription } = languageLabels
   await show(hall)
   const dialog = page.getByRole('dialog')
@@ -69,10 +81,19 @@ async function replaceRoster(page, show, round, languageLabels) {
   await expect(dialog).toHaveCount(0)
 }
 
-async function exerciseCycles(browser, viewport, language) {
+async function exerciseCycles(
+  browser: Browser,
+  viewport: { width: number; height: number },
+  language: string,
+): Promise<void> {
   const languageLabels = labels[language]
+
+  if (languageLabels === undefined) {
+    throw new Error('Missing menu labels')
+  }
+
   const page = await browser.newPage({ viewport, hasTouch: true })
-  const errors = []
+  const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await silenceTestAudio(page)
   const show = await openShell(page, screenCases, language)

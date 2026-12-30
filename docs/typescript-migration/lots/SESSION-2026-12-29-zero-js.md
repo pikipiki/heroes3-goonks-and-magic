@@ -3616,3 +3616,18 @@ directes et 24 du pont. La référence des scripts de page conserve ses
 trois occurrences. Poursuivre les conversions et le suivi de la deuxième
 correction DeepSeek `52781364290`. Il manque 27 ports pour atteindre
 150 avant qualification, publication Pages et vérification Safari.
+
+### Parcours de combat et de recrutement du 30 décembre
+
+La préparation atteint 125 ports et 771 fichiers JavaScript actifs.
+Avant et après conversion, Chromium et WebKit reproduisent les 16 cas
+des libellés de combat (128 assertions) et les 64 cycles du menu
+(648 assertions) en français et anglais. Le contrat couvre les 146
+entrées de la matrice. TypeScript strict, lint, format et inventaire
+passent. Le commentaire de wasm-constant suit le renommage avec la
+même empreinte, le contrôle maintient 908 commentaires.
+
+La fermeture privée sur main utilise ubuntu-latest et 40 minutes
+depuis 2e09faa. Seuls ces deux réglages ont changé. Suivre la dernière
+correction 52781364290 et poursuivre par groupes de 20 sous 10 succès.
+Il manque 25 ports avant le seuil de qualification, Pages et Safari.
