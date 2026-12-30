@@ -3406,3 +3406,14 @@ de héros reste différée. Le mode classique accepte un panneau absent
 et le rejeu refuse la garde qui exigerait ce panneau dès le montage.
 Poursuivre les autres contrats et reprendre les résultats de la
 dernière correction DeepSeek après validation.
+
+La préparation atteint 93 ports et 803 fichiers JavaScript actifs.
+La déclaration du module ERA généré reprend les types de la source.
+Le test PAC garde trois cas et onze assertions Node. Le catalogue
+de ressources garde cinq cas et dix assertions Vitest. Une icône
+de mod peut omettre la clé réservée aux ressources de base.
+Le code exécutable reste identique après effacement des types.
+Les deux projets TypeScript stricts, la synchronisation navigateur
+et les treize cas Vitest ciblés passent. Le catalogue fait partie
+du groupe DeepSeek en cours. Écarter son éventuel doublon au
+rapprochement et continuer les autres tests de ressources.

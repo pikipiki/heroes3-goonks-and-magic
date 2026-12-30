@@ -812,6 +812,7 @@
   "tests/quality/no-hidden-native-ui.mts goonk/blankLines": 13,
   "tests/quality/no-hidden-native-ui.mts func-style": 3,
   "tests/quality/offline-release-refresh.test.mts goonk/namedFunctions": 2,
+  "tests/quality/resources-and-catalogue.dom.test.mts id-length": 2,
   "tests/quality/root-size.dom.test.mts goonk/namedFunctions": 2,
   "tests/quality/scope-reconcile-cli.test.mts id-length": 2,
   "tests/quality/scope-reconcile.test.mts id-length": 1,

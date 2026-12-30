@@ -14078,11 +14078,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/resources-and-catalogue.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/resources.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -21775,5 +21770,34 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Fichier migré vers tests/creature-preview-focus.test.mts avec les mêmes cas et assertions Node."
+  },
+  "tests/era-bridge-resources.test.mts": {
+    "evidence": "Rejeu Node avec 3 cas et 11 assertions préservés.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-bridge-resources.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "8363a120196703077a8dc046ac737a149167c8b4d8afbc7bbae3ef13d6d53c05",
+      "candidateSha256": "54d2db9efe435642a412eb33069a3646c48d2032339989d9580a375335970967",
+      "tests": 3,
+      "assertionTraceSha256": "9781c1f5c3875c7dc80abc68c6297d9636c5c0baa6c92a54da4b4e7635dd6ae6"
+    }
+  },
+  "tests/era-bridge-resources.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Fichier migré vers tests/era-bridge-resources.test.mts avec les mêmes cas et assertions Node."
+  },
+  "tests/quality/resources-and-catalogue.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec cinq cas et dix assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/resources-and-catalogue.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "d5f7a6d1e6d74c289ccd98a3675b0b88c693cfc1891c186210ddcca260217fec",
+      "candidateSha256": "769ef50e5536fe5c8eeed9b3a735318ac1dad9de4d27602d7920cafd0ef9430e",
+      "tests": 5,
+      "assertionTraceSha256": "4632b808e3f4d7250e60f9d54ae8ec01d8ffe7c5244f99b20398b7abacb31b3a"
+    }
   }
 }

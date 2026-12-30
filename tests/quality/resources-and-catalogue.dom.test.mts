@@ -7,6 +7,10 @@ import {
   resourceIconURL,
 } from '../../web/resources.mjs'
 
+import { required } from '../../src/browser/required-value.mts'
+
+import type { ModResourceIcon } from '../../src/browser/resources.types.mts'
+
 const amounts = [1, 2, 3, 4, 5, 6, 99_999]
 const language = localeSession.language
 
@@ -39,13 +43,17 @@ it('reports a resource row removed by the page', () => {
 
   document.body.append(bar)
   renderResources(bar, amounts)
-  screen.getAllByRole('listitem').at(-1).remove()
+  required(screen.getAllByRole('listitem').at(-1), 'last resource row').remove()
 
   expect(() => renderResources(bar, amounts)).toThrow(TypeError)
 })
 
 it('never looks for an icon outside the game files', () => {
-  const resource = { icon: 'a/../secret.png', scope: '', baseline: false }
+  const resource: ModResourceIcon = {
+    icon: 'a/../secret.png',
+    scope: '',
+    baseline: false,
+  }
   const entries = [{ path: 'sprites/a/../secret.png', url: 'blob:secret' }]
 
   expect(resourceIconURL(resource, entries)).toBe('')
@@ -53,7 +61,7 @@ it('never looks for an icon outside the game files', () => {
 })
 
 it('finds the icon of a mod written with Windows separators', () => {
-  const resource = {
+  const resource: ModResourceIcon = {
     icon: 'Icons\\Ruby.png',
     scope: 'goonk.gems',
     baseline: false,

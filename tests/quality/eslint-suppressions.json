@@ -1818,7 +1818,7 @@
       "count": 105
     }
   },
-  "tests/era-bridge-resources.test.mjs": {
+  "tests/era-bridge-resources.test.mts": {
     "id-length": {
       "count": 6
     }

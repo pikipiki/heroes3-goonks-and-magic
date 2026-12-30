@@ -95,8 +95,9 @@ simultanés et deux corrections par fichier.
 
 ## Reprise immédiate de P08 et P09
 
-La préparation sur `379183283` réunit 91 ports et laisse
-805 fichiers JavaScript actifs. Le test du cadrage des créatures
+La préparation sur `379183283` réunit 93 ports et laisse
+803 fichiers JavaScript actifs. Les tests des archives PAC et du
+catalogue de ressources gardent huit cas et 21 assertions. Le test du cadrage des créatures
 reprend le contrat TypeScript du script généré et garde trois
 cas et 12 assertions. Les contrats natifs de capture et
 de Storybook conservent leurs 52 assertions Node. Le comparateur
