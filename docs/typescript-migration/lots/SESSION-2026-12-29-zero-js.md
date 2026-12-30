@@ -2953,4 +2953,5 @@ Le 30 décembre, Franky a confié le rendu 3D à Claude Code sur
 `claude/project-thread-1qx2bw`. Codex garde la migration. Les fichiers du lot
 sont listés dans la [fiche R00](SESSION-2026-12-30-relief-r00.md). Ce lot ne
 change aucun écran du jeu et n’envoie rien à DeepSeek tant que le partage du
-circuit avec Codex n’est pas confirmé.
+circuit avec Codex n’est pas confirmé. Les tests et les missions
+de R01 sont prêts, hors Git.

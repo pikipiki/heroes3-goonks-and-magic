@@ -38,6 +38,19 @@ export interface QualityState {
   readonly settled: boolean
 }
 
+export interface ScreenBox {
+  readonly left: number
+  readonly right: number
+  readonly top: number
+  readonly bottom: number
+  readonly distance: number
+}
+
+export type ItemBox = (
+  item: SceneItem,
+  camera: CameraFrame,
+) => ScreenBox | undefined
+
 export type SolidTest = (item: SceneItem, point: ScreenPoint) => boolean
 
 export type Opacities = ReadonlyMap<string, number>

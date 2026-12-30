@@ -30,4 +30,10 @@ n’est encore chargé par le jeu.
   toutes les réservations réglées avant de rendre la main.
 - Les missions et les tests en attente sont dans
   `tools/migration-harness/relief-missions/` du checkout principal, hors Git.
+- Les 9 missions de R01 sont prêtes (les 8 modules du plan et `item-box`, le
+  cadre d’un objet à l’écran, commun à `picking` et `visibility`). Leurs tests
+  passent sur une référence tirée des démos. `build-missions.mts` régénère les
+  envois à partir des contrats de la branche.
+- Commit : le hook partagé est périmé, utiliser
+  `git -c core.hooksPath=.githooks commit`.
 - R01 ensuite, puis R02, R03 et R04.
