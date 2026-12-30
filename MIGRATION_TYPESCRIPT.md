@@ -95,8 +95,10 @@ simultanés et deux corrections par fichier.
 
 ## Reprise immédiate de P08 et P09
 
-La préparation sur `379183283` réunit 127 ports et laisse
-769 fichiers JavaScript actifs. Les en-têtes et la navigation au clavier
+La préparation sur `379183283` réunit 132 ports et laisse
+764 fichiers JavaScript actifs. Les quatre suites des banques et archives
+ERA et la réception des transferts de troupes conservent 17 cas et
+89 assertions. Les en-têtes et la navigation au clavier
 conservent 5 008 assertions sur 88 cas. DeepSeek a validé un fichier
 sur 20 au deuxième lot. Le troisième a démarré sous 52785797096. Les libellés de combat et les cycles du
 menu conservent 776 assertions sous Chromium et WebKit. Les 36 liaisons ERA ont été vérifiées,

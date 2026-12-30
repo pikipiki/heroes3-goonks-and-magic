@@ -5,19 +5,23 @@ import {
   parseTumBanks,
 } from '../../scripts/era-bridge/banks.mjs'
 
-function baseOptions(overrides = {}) {
+import type { BankOptions } from '../../scripts/era-bridge/banks.mjs'
+
+function baseOptions(overrides: BankOptions = {}): BankOptions {
   return {
     objectId: 'testBank',
     nativeTemplates: { main: { animation: 'BANK.DEF', mask: ['VB', 'BA'] } },
     guardsLayout: 'creatureBankNarrow',
-    resolveCreature: (num) => (num >= 0 ? `core:c${num}` : undefined),
-    resolveArtifact: (num) => `core:art${num}`,
-    resolveResource: (num) => (num === 7 ? 'wog:mithril' : undefined),
+    resolveCreature: (num: number) => (num >= 0 ? `core:c${num}` : undefined),
+    resolveArtifact: (num: number) => `core:art${num}`,
+    resolveResource: (num: number) => (num === 7 ? 'wog:mithril' : undefined),
     ...overrides,
   }
 }
 
-function baseState(overrides = {}) {
+function baseState(
+  overrides: Record<string, unknown> = {},
+): Record<string, unknown> {
   return {
     chance: 100,
     guardians: {
@@ -36,6 +40,17 @@ it('parses TUM bank JSON with source locations and rejects invalid or duplicate 
     '{\n  "a/b~c": [1, "x\\"y", true, null],\n  "n": 2\n}',
     { source: 'banks.json' },
   )
+
+  if (typeof parsed.document !== 'object' || parsed.document === null) {
+    throw new Error('Missing bank document')
+  }
+
+  if (
+    !('n' in parsed.document) ||
+    parsed.locations['/a~1b~0c/1'] === undefined
+  ) {
+    throw new Error('Missing bank field or source location')
+  }
 
   expect(parsed.document.n).toBe(2)
   expect(parsed.locations['/a~1b~0c/1'].line).toBe(2)
@@ -116,10 +131,14 @@ it('compiles full bank definitions with pointer, sounds, RMG, rewards, spells an
       emptyGuardMode: 'era-sentinel',
       resolveNullSound: () => ({ mode: 'silence', evidence: 'ref' }),
       appearanceMode: 'native-state-hook',
-      resolveAnimation: (name) => `anim/${name}`,
+      resolveAnimation: (name: string) => `anim/${name}`,
     }),
   )
   const bankDef = compiled.definition['core:creatureBank'].types.testBank
+
+  if (bankDef === undefined || bankDef.rewards[0].bonuses === undefined) {
+    throw new Error('Missing bank bonus')
+  }
 
   expect(bankDef.sounds).toEqual({ visit: ['ENTER.WAV'], ambient: [] })
   expect(bankDef.rewards).toHaveLength(2)
@@ -169,6 +188,10 @@ it('supports relative weights, era-fourth-state-remainder, disabled upgrades and
     }),
   )
   const relDef = rel.definition['core:creatureBank'].types.testBank
+
+  if (relDef === undefined || relDef.rewards[1] === undefined) {
+    throw new Error('Missing relative rewards')
+  }
 
   expect(relDef.eraBankGuardSlots).toEqual([1, 3])
   expect(relDef.rewards[0].appearChance).toEqual({ min: 0, max: 25 })

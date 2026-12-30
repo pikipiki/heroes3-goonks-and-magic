@@ -4,7 +4,12 @@ import {
   resolveEraBankGuardLayout,
 } from '../../scripts/era-bridge/objects/bank-guard-slots.mjs'
 
-function makeLayouts() {
+import type {
+  BankLayouts,
+  GuardState,
+} from '../../scripts/era-bridge/objects/bank-guard-slots.mjs'
+
+function makeLayouts(): BankLayouts {
   return {
     creatureBankNarrow: {
       attackerUnits: [1, 2, 3, 4, 5, 6, 7],
@@ -38,7 +43,7 @@ it('compiles sparse ERA bank guard slots and rejects invalid or inconsistent pat
     }),
   ).toBeUndefined()
 
-  const sparse = {
+  const sparse: { states: [GuardState] } = {
     states: [
       {
         guardians: {
@@ -96,6 +101,10 @@ it('resolves ERA bank guard layouts for custom placement, narrow and mixed guard
     { layouts },
   )
 
+  if (typeof custom !== 'object' || !('baseLayout' in custom)) {
+    throw new Error('Missing custom guard layout')
+  }
+
   expect(custom.layoutId).toBe('eraBank10OriginalLayout')
 
   const bank = {
@@ -118,14 +127,14 @@ it('resolves ERA bank guard layouts for custom placement, narrow and mixed guard
   ).toBe('creatureBankNarrow')
   expect(() =>
     resolveEraBankGuardLayout(10, bank, {
-      resolveCreature: (num) => `core:c${num}`,
+      resolveCreature: (num: number): string => `core:c${num}`,
       byNative: new Map(),
       layouts,
     }),
   ).toThrow(/metadata is absent/)
   expect(
     resolveEraBankGuardLayout(10, bank, {
-      resolveCreature: (num) => `core:c${num}`,
+      resolveCreature: (num: number): string => `core:c${num}`,
       byNative: new Map([
         ['core:c1', { doubleWide: false }],
         ['core:c2', { doubleWide: false }],
@@ -135,13 +144,17 @@ it('resolves ERA bank guard layouts for custom placement, narrow and mixed guard
   ).toBe('creatureBankNarrow')
 
   const mixed = resolveEraBankGuardLayout(10, bank, {
-    resolveCreature: (num) => `core:c${num}`,
+    resolveCreature: (num: number): string => `core:c${num}`,
     byNative: new Map([
       ['core:c1', { doubleWide: true }],
       ['core:c2', { doubleWide: false }],
     ]),
     layouts,
   })
+
+  if (typeof mixed !== 'object' || !('layout' in mixed)) {
+    throw new Error('Missing mixed guard layout')
+  }
 
   expect(mixed.layoutId).toBe('eraBank10MixedLayout')
   expect(mixed.layout.defenderUnits[0]).toBe(11)
@@ -168,7 +181,7 @@ it('returns undefined when state layouts conflict across double-wide and narrow 
 
   expect(
     resolveEraBankGuardLayout(10, conflict, {
-      resolveCreature: (num) => `core:c${num}`,
+      resolveCreature: (num: number): string => `core:c${num}`,
       byNative: new Map([
         ['core:c1', { doubleWide: true }],
         ['core:c2', { doubleWide: false }],
@@ -180,7 +193,10 @@ it('returns undefined when state layouts conflict across double-wide and narrow 
 
 it('names the option that a mixed guard layout needs and did not receive', () => {
   const state = {
-    guardians: { type: Array(7).fill(1), count: Array(7).fill(1) },
+    guardians: {
+      type: Array<number>(7).fill(1),
+      count: Array<number>(7).fill(1),
+    },
   }
 
   expect(() => resolveEraBankGuardLayout(10, { states: [] })).toThrow(

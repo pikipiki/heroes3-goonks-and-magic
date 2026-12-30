@@ -4,18 +4,22 @@ import {
   compileTumBank,
 } from '../../scripts/era-bridge/banks.mjs'
 
-function validOptions(overrides = {}) {
+import type { BankOptions } from '../../scripts/era-bridge/banks.mjs'
+
+function validOptions(overrides: BankOptions = {}): BankOptions {
   return {
     objectId: 'badBank',
     nativeTemplates: { main: { animation: 'A.DEF', mask: ['BA'] } },
     guardsLayout: 'creatureBankNarrow',
-    resolveCreature: (num) => (num === 1 ? 'core:c1' : undefined),
+    resolveCreature: (num: number) => (num === 1 ? 'core:c1' : undefined),
     resolveArtifact: () => 'core:art1',
     ...overrides,
   }
 }
 
-function minimalState(overrides = {}) {
+function minimalState(
+  overrides: Record<string, unknown> = {},
+): Record<string, unknown> {
   return {
     chance: 100,
     guardians: {

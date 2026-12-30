@@ -12549,11 +12549,6 @@
       "assertionTraceSha256": "07eadde0d8a4a0f4f0764a2aa3d565e3c5e21e3df87cb37ab41abf03fe145c73"
     }
   },
-  "tests/quality/hero-exchange-immediate-receipt.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/hero-exchange-joining-receipt.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -14255,32 +14250,12 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/scripts-era-bridge-bank-slots.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/scripts-era-bridge-banks-errors.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/scripts-era-bridge-banks-parse.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/scripts-era-bridge-erm-and-audit.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
   "tests/quality/scripts-era-bridge-erm-inventory.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/scripts-era-bridge-parsers.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -22078,6 +22053,66 @@
       "candidateSha256": "e6a992d809e403419946868a9dbb5b0273cece62149619056a7a8b66bd66879a",
       "tests": 72,
       "assertionTraceSha256": "3a24f8f1076c949123133cde6da49754f891ef528ea7c8a93ad6d84869e7bb7c"
+    }
+  },
+  "tests/quality/scripts-era-bridge-parsers.test.mts": {
+    "evidence": "Rejeu Vitest avec 3 cas et 22 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scripts-era-bridge-parsers.test.mjs",
+    "guardedReplay": {
+      "tests": 3,
+      "originalSha256": "f6cb14dec7b7cb5bddbc3f0f2180fc86448110c359ffd54513d6accdcb6dc6ea",
+      "candidateSha256": "a511833f3d29ce9c8c6f3500eb277755f1b59fe2f5c5e29d400ab62f7cfe0e50",
+      "assertionTraceSha256": "e93c7fe36bac9925f1fb846cbb731a14a52a1f8ce40fb4894dd3adceead7216a"
+    }
+  },
+  "tests/quality/scripts-era-bridge-bank-slots.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 17 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scripts-era-bridge-bank-slots.test.mjs",
+    "guardedReplay": {
+      "tests": 4,
+      "originalSha256": "23909c66ea9ec552834767dc5a45dd2ab2c00618c50ce361add3563295fb2ae2",
+      "candidateSha256": "33e8a97b6683cdb7aa007ae9ed8bb02697f8a2368c7b2cf9f3924cf4b14af9b9",
+      "assertionTraceSha256": "7c69c80c8595796dcccc24e549e9c768fa024bd9d8974ec41b6257089ed5e342"
+    }
+  },
+  "tests/quality/scripts-era-bridge-banks-parse.test.mts": {
+    "evidence": "Rejeu Vitest avec 3 cas et 20 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scripts-era-bridge-banks-parse.test.mjs",
+    "guardedReplay": {
+      "tests": 3,
+      "originalSha256": "3d4e9c65316f36d3dbd216ee0a04aa9d15dd9d9d64fdb5d73b8f126b12adf9f4",
+      "candidateSha256": "f2651c40edf6e5118041d8dc86926ec7d4e89759e12b09c765262695c7c76b87",
+      "assertionTraceSha256": "d4b49c67c3f06157b47e9cf3eef758d72824e3565153e29c03db33180dc4ec65"
+    }
+  },
+  "tests/quality/scripts-era-bridge-banks-errors.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 18 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scripts-era-bridge-banks-errors.test.mjs",
+    "guardedReplay": {
+      "tests": 4,
+      "originalSha256": "1132ed1d9baf994a7acfe4e8150eedbf89b3b356e8bb98adb9a58fe63f1a1813",
+      "candidateSha256": "50f7a8cd16bf163ba0bad470d3b1e09e8f75751a8d6ae0eefaa3b4780f408758",
+      "assertionTraceSha256": "b8f82ceef7b84d49e0bfee9bccc47fbaffabc721edbe6226463f75ebb48e04c4"
+    }
+  },
+  "tests/quality/hero-exchange-immediate-receipt.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 3 cas et 12 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hero-exchange-immediate-receipt.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 3,
+      "originalSha256": "60e432adebcb27d751fc5823dd9f4b91e5f9b31fca945ae67554e81a4632be5b",
+      "candidateSha256": "4476ee441e9ffea932135067c394c4a1ad1f1204843a8ea59951a40064857ecd",
+      "assertionTraceSha256": "ecf92530e76de9765e641e24cba4fef8e70b93276c46ffbc0171237a43325a89"
     }
   }
 }

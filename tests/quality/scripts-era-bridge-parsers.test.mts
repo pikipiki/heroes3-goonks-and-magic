@@ -12,9 +12,13 @@ import {
   sourceFingerprint,
 } from '../../scripts/era-bridge/resources.mjs'
 
-const temporaryDirs = []
+import { required } from '../../src/browser/required-value.mts'
 
-function makeTempDir() {
+import type { ArchiveEntry } from './scripts-era-bridge-parsers.test.types.mts'
+
+const temporaryDirs: string[] = []
+
+function makeTempDir(): string {
   const dir = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), 'goonk-era-test-'))
 
   temporaryDirs.push(dir)
@@ -22,9 +26,9 @@ function makeTempDir() {
   return dir
 }
 
-function buildArchive(entries) {
+function buildArchive(entries: ArchiveEntry[]): Buffer {
   const headerSize = 92 + entries.length * 32
-  const buffers = []
+  const buffers: Buffer[] = []
   const dir = Buffer.alloc(headerSize)
 
   dir.write('LOD\0', 0, 'latin1')
@@ -52,7 +56,10 @@ function buildArchive(entries) {
 
 afterEach(() => {
   while (temporaryDirs.length) {
-    nodeFs.rmSync(temporaryDirs.pop(), { recursive: true, force: true })
+    nodeFs.rmSync(required(temporaryDirs.pop(), 'temporary directory'), {
+      recursive: true,
+      force: true,
+    })
   }
 })
 
@@ -169,7 +176,7 @@ it('parses creature stats and rejects invalid rows', () => {
     'Big',
     'Bigs',
     '999999999999999999999999999',
-    ...Array(20).fill(0),
+    ...Array<number>(20).fill(0),
   ].join('\t')
 
   expect(() => readCreatureTable(hugeRow)).toThrow(/exact range/)
@@ -203,10 +210,18 @@ it('parses creature animations and computes source fingerprints', () => {
     2,
     'Archer',
   ].join('\t')
-  const meleeCols = [10, 1, 1, ...Array(21).fill(0)].join('\t')
+  const meleeCols = [10, 1, 1, ...Array<number>(21).fill(0)].join('\t')
   const anims = readCreatureAnimationTable(
     `\uFEFFh1\nh2\n${animCols}\n${meleeCols}\n`,
   )
+
+  if (anims[0] === undefined || anims[1] === undefined) {
+    throw new Error('Missing animation row')
+  }
+
+  if (anims[0].graphics.missile === undefined) {
+    throw new Error('Missing missile animation')
+  }
 
   expect(anims[0].graphics.missile.attackClimaxFrame).toBe(2)
   expect(anims[1].referenceName).toBe('')
@@ -216,7 +231,7 @@ it('parses creature animations and computes source fingerprints', () => {
   expect(() => readCreatureAnimationTable('h1\nh2\n1\t2')).toThrow(/24 numeric/)
   expect(() =>
     readCreatureAnimationTable(
-      `h1\nh2\n${[0, 0, 1, ...Array(21).fill(0)].join('\t')}`,
+      `h1\nh2\n${[0, 0, 1, ...Array<number>(21).fill(0)].join('\t')}`,
     ),
   ).toThrow(/Invalid animation timing/)
 

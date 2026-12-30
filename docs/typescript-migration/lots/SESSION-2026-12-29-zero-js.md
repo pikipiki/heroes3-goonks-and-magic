@@ -3648,3 +3648,27 @@ Le deuxième lot DeepSeek a terminé à 1/20 après 52781364290.
 Le seul succès est déjà intégré. Le troisième lot de 20 a démarré
 automatiquement sous 52785797096. Continuer les conversions en parallèle.
 Il manque 23 ports pour atteindre 150 avant qualification, Pages et Safari.
+
+### Banques, archives ERA et réception des transferts du 30 décembre
+
+La préparation atteint 132 conversions. Il reste 764 fichiers JavaScript
+actifs et 18 conversions avant le seuil de qualification. Les archives
+et emplacements de gardes conservent 7 cas et 39 assertions. Les deux
+suites de compilation des banques conservent 7 cas et 38 assertions.
+La réception immédiate des transferts entre héros conserve 3 cas et
+12 assertions. Le rejeu groupé confirme les mêmes 17 cas et 89 assertions.
+Les contrats de compilation décrivent les sorties après validation des
+poids et des gardes. Les déclarations ont aussi été contrôlées avec
+skipLibCheck désactivé. TypeScript strict, comparaison après retrait des
+gardes, lint, format, transfert du style hérité et inventaire passent.
+Aucun des 1 063 fichiers gelés ne change.
+
+Différer scripts-era-reports-100 et recruitment-summary pour la taille
+des fonctions. Sur touch-choice et touch-ghost-focus, le compteur Vitest
+seul ignore les assertions de storybook/test. La sonde locale séparée
+remet le compteur Storybook à zéro par cas et retrouve 10 et 7 assertions
+sur 7 et 4 cas. Les promesses de ces assertions manquent d’attente dans
+les originaux. Les deux brouillons sont écartés sans toucher au lint ni
+aux tests. Pour les imports mixtes comme mobile-hero-carousel, mesurer
+les deux compteurs séparément. Poursuivre le suivi de 52785797096 et
+les autres conversions avant qualification, Pages et Safari.
