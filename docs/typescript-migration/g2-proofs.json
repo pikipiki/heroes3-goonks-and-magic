@@ -1023,7 +1023,8 @@
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/hosted-castles-proof-fixture.mjs",
-        "work/browser-tests/hosted-castles-proof-scenarios.mjs",
+        "work/browser-tests/hosted-castles-proof-scenarios.mts",
+        "work/browser-tests/hosted-castles-proof-scenarios.types.mts",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
       ]

@@ -7385,7 +7385,7 @@
   },
   "src/components/game/FittedText/FittedText.tsx": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -7523,7 +7523,7 @@
   },
   "src/components/game/kit/controls.tsx": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -7534,37 +7534,37 @@
   },
   "src/components/game/kit/details.tsx": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/components/game/kit/layout.tsx": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/components/game/kit/reference-palette.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/components/game/kit/reference-theme-surfaces.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/components/game/kit/reference-theme.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/components/game/kit/resources.tsx": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -7593,7 +7593,7 @@
   },
   "src/components/game/shared.tsx": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-kit-and-fitted.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -14374,11 +14374,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/src-ui-kit-and-fitted.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/src-ui-runtime-interactions.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -16294,11 +16289,6 @@
     "role": "active_test"
   },
   "work/browser-tests/hosted-castles-proof-fixture.mjs": {
-    "evidence": "work/browser-tests/hosted-castles-proof-compare.mjs (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "work/browser-tests/hosted-castles-proof-scenarios.mjs": {
     "evidence": "work/browser-tests/hosted-castles-proof-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
@@ -22321,6 +22311,30 @@
       "candidateSha256": "b54efb6e720b5c831742fe3649e0880cef31c5a81acccef4d686d931c5e5d125",
       "tests": 8,
       "assertionTraceSha256": "200f2f6689ee01aa93ab861c9e7381222d175beff62e8e38e486b7a1f036c849"
+    }
+  },
+  "work/browser-tests/hosted-castles-proof-scenarios.mts": {
+    "evidence": "16 comparaisons en français et anglais sur Chromium et WebKit. 32 exécutions, 768 assertions Playwright et 48 paires d’images identiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/hosted-castles-proof-scenarios.mjs",
+    "guardedReplay": {
+      "originalSha256": "4c850b627375a2842b74782a3a42a4f1e3a13c64aa2bbaf1b51902baa6db6f2f",
+      "candidateSha256": "b1bc3f95edb903eb9e03ba8792e1a8807da70c3817d98fc6eb0269da44598035",
+      "tests": 32,
+      "assertionTraceSha256": "1a34395fbdfdfc8fee0c873dbfb0a348520c4472aa80f2389397b5e9371c5b2e"
+    }
+  },
+  "tests/quality/src-ui-kit-and-fitted.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 5 cas et 14 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/src-ui-kit-and-fitted.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 5,
+      "originalSha256": "666cd374d9ad4b647eaa2112ebb969e0cfeaa97d65c9394d58116369e7d48cea",
+      "candidateSha256": "78483c5f619fb893635c89282c58b3cef4ef649255d97990062c43a1f39c4c46",
+      "assertionTraceSha256": "02b22f43bc96f68e1fe3ffbd018df64ae28c236efebd5acd1b26cf260c809751"
     }
   }
 }

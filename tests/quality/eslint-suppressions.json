@@ -2957,7 +2957,7 @@
       "count": 2
     }
   },
-  "tests/quality/src-ui-kit-and-fitted.dom.test.mjs": {
+  "tests/quality/src-ui-kit-and-fitted.dom.test.mts": {
     "testing-library/no-unnecessary-act": {
       "count": 1
     },

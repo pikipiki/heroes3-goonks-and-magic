@@ -1,6 +1,12 @@
 import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { scenario } from './hosted-castles-proof-fixture.mjs'
 
+import type { Locator, Page } from 'playwright'
+import type {
+  CastleBridge,
+  CastleSnapshots,
+} from './hosted-castles-proof-scenarios.types.mts'
+
 const labels = {
   en: {
     multiplayer: 'Multiplayer',
@@ -39,9 +45,10 @@ const labels = {
     launch: 'Lancer la partie',
   },
 }
-const button = (parent, name) =>
+const button = (parent: Page | Locator, name: string | RegExp): Locator =>
   parent.getByRole('button', { name, exact: true })
-const dialog = (page, name) => page.getByRole('dialog', { name, exact: true })
+const dialog = (page: Page, name: string): Locator =>
+  page.getByRole('dialog', { name, exact: true })
 export const expectedSettings = {
   players: 2,
   scenario,
@@ -52,7 +59,12 @@ export const expectedSettings = {
   codeFormat: 'room',
 }
 
-export async function playCase(page, locale, bridge, capture) {
+export async function playCase<Snapshot>(
+  page: Page,
+  locale: keyof typeof labels,
+  bridge: CastleBridge,
+  capture: () => Promise<Snapshot>,
+): Promise<CastleSnapshots<Snapshot>> {
   const label = labels[locale]
   await button(page, label.multiplayer).press('Enter')
   await button(page, label.dedicated).press('Enter')

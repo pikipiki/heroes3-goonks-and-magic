@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import { screen, within } from 'storybook/test'
 import React, { act, createElement } from 'react'
 import { expect, it, vi } from 'vitest'
@@ -44,17 +45,17 @@ import {
 } from './src-ui-fixtures.mjs'
 
 it('fits overflowing FittedText on ResizeObserver and window resize fallbacks', async () => {
-  let observeCallback
+  let observeCallback: () => void
   const disconnect = vi.fn()
 
   vi.stubGlobal(
     'ResizeObserver',
     class MockResizeObserver {
-      constructor(callback) {
+      constructor(callback: () => void) {
         observeCallback = callback
       }
-      observe() {}
-      disconnect() {
+      observe(): void {}
+      disconnect(): void {
         disconnect()
       }
     },
@@ -91,8 +92,9 @@ it('fits overflowing FittedText on ResizeObserver and window resize fallbacks', 
 
   expect(disconnect).toHaveBeenCalledTimes(1)
 
-  const [, resizeListener] = added.mock.calls.find(
-    ([event]) => event === 'resize',
+  const [, resizeListener] = required(
+    added.mock.calls.find(([event]) => event === 'resize'),
+    'resize listener',
   )
 
   await act(async () => {
@@ -197,13 +199,25 @@ it('handles heroes-kit PurchaseSummary and QuantityControl numeric and slider in
   )
   const inputs = within(host).getAllByRole('spinbutton')
 
+  if (!(inputs[0] instanceof HTMLInputElement)) {
+    throw new Error('Missing quantity input inputs[0]')
+  }
+
   await setInputValue(inputs[0], '3')
 
   expect(onChange).toHaveBeenLastCalledWith(3)
 
+  if (!(inputs[1] instanceof HTMLInputElement)) {
+    throw new Error('Missing quantity input inputs[1]')
+  }
+
   await setInputValue(inputs[1], 'abc')
 
   const sliders = within(host).getAllByRole('slider')
+
+  if (!(sliders[0] instanceof HTMLInputElement)) {
+    throw new Error('Missing quantity input sliders[0]')
+  }
 
   await setInputValue(sliders[0], '4')
 

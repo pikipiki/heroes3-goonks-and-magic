@@ -98,13 +98,24 @@ simultanés et deux corrections par fichier.
 Claude réalise la 3D sur une autre branche. Cette migration couvre
 le TypeScript et les anciens tests. Ne pas intervenir sur la 3D.
 
-La qualification 52797500631 est verte. La publication 52802475119
-du lot de 146 sur `06f8b169a` est à vérifier avec Safari. Sur
-`migration/p08-p09-apres-148-261230`, 14 conversions supplémentaires
-laissent 736 fichiers actifs. Les neuf suites Vitest conservent 42 cas
-et 181 assertions. Les cinq modules navigateur conservent 60 scénarios
-et 252 assertions propres. Les sept fichiers générés du jeu restent
-identiques. Rattacher la suite à la publication du lot de 146.
+Le lot de 146 conversions est publié sur `06f8b169a`.
+Il reste 750 fichiers JavaScript actifs sur `main`. Les 1 063 preuves
+gelées sont intactes. La qualification 52797500631 de `2288a2e4a`
+couvre intégralement les 1 121 modules. Le déploiement 8965535453
+de [Pages 52802475119](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52802475119)
+est vert. Les cinq fichiers servis en HTTPS correspondent aux empreintes
+de l’archive 18261353689. [Safari 52806252204](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52806252204)
+réutilise l’essai iPhone 52477415632. Le reçu 18127775339 concorde
+avec le paquet 18260904642 et le pilote du commit publié.
+
+Sur `migration/p08-p09-apres-148-261230`, 16 conversions laissent
+734 fichiers actifs. Les dix suites Vitest conservent 47 cas et
+195 assertions. Les six modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les 110 tests ciblés,
+les deux compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
 
 La préparation sur `379183283` réunit 146 ports et laisse
 750 fichiers JavaScript actifs. Les suites du précontrôle 52793374385
