@@ -16407,7 +16407,7 @@
     "role": "active_test"
   },
   "work/browser-tests/battle-view-labels-e2e.mjs": {
-    "evidence": "work/browser-tests/lifecycle-suite.mjs#journeys; classification evidence, execution proof separate",
+    "evidence": "work/browser-tests/lifecycle-suite.mts#journeys; classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -16800,13 +16800,14 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/lifecycle-suite.mjs": {
-    "evidence": "tests/quality/package.json#test:lifecycle; classification evidence, execution proof separate",
+  "work/browser-tests/lifecycle-suite.mts": {
+    "evidence": "tests/quality/package.json#test:lifecycle; qualification en attente sur le prochain lot",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/lifecycle-suite.mjs"
   },
   "work/browser-tests/loading-artwork-e2e.mjs": {
-    "evidence": "work/browser-tests/lifecycle-suite.mjs#journeys; classification evidence, execution proof separate",
+    "evidence": "work/browser-tests/lifecycle-suite.mts#journeys; classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -17504,7 +17505,7 @@
     "role": "active_test"
   },
   "work/browser-tests/shell-accessibility-e2e.mjs": {
-    "evidence": "work/browser-tests/lifecycle-suite.mjs#journeys; classification evidence, execution proof separate",
+    "evidence": "work/browser-tests/lifecycle-suite.mts#journeys; classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },

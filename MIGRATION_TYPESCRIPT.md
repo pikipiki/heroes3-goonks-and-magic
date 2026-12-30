@@ -9,8 +9,10 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 Le budget de performance des combats et le harnais qui transmet
 les déclarations de fixtures sont intégrés sur la base de
 qualification `164ff9d0a`. Le projet qualité strict et les trois
-cas ciblés passent. Le registre G0 est réconcilié et compte 1042
-fichiers JavaScript actifs sur cette branche de préparation.
+cas ciblés passent. Le lanceur de cycle de vie passe en TypeScript,
+avec les mêmes parcours et les mêmes commandes après retrait des
+types. Les 22 cas de contrôle sont verts avant et après. G0 compte
+1041 fichiers JavaScript actifs sur cette branche de préparation.
 Attendre Pages et Safari pour le lot de 93 ports avant de rattacher
 ce travail à la révision publiée.
 

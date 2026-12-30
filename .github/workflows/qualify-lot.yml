@@ -1257,7 +1257,7 @@ jobs:
           if [ "$LIFECYCLE_PART" = lifecycle-1 ]; then
             pnpm --dir tests/quality run test:lifecycle
           else
-            node work/browser-tests/lifecycle-suite.mjs
+            node work/browser-tests/lifecycle-suite.mts
           fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ !cancelled() && matrix.part == 'storybook' }}

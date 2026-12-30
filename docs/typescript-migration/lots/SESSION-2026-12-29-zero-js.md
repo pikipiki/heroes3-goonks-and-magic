@@ -2221,3 +2221,13 @@ versionnés aux futures offres. Les trois cas ciblés, le strict
 qualité et G0 passent. La branche laisse 1042 fichiers JavaScript
 actifs. Rejouer le parcours natif et la qualification complète
 lorsque le prochain lot sera assemblé sur la version publiée.
+
+Le lanceur `work/browser-tests/lifecycle-suite.mts` précise la forme
+des entrées pour les parcours et les deux moteurs. Son AST exécutable
+est identique après retrait des types. La commande locale et la
+qualification utilisent le nouveau fichier. La preuve de découverte
+reconnaît aussi l’ancien chemin pour les références historiques.
+Les 22 cas ciblés passent avant et après le port, ainsi que TypeScript
+strict et G0. Aucun fichier gelé n’a changé. L’inventaire préparé
+compte 1041 fichiers JavaScript actifs. Les parcours réels restent
+à vérifier dans la qualification du prochain lot.

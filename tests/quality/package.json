@@ -23,7 +23,7 @@
     "check:types": "tsc -p ../../tsconfig.browser.json && tsc -p ../../tsconfig.worker.json && tsc -p ../../tsconfig.scripts.json && tsc -p ../../tsconfig.quality.json && tsc -p ../../tsconfig.ui.json && tsc -p ../../tsconfig.native-dom.json && tsc -p ../../tsconfig.native-worker.json && node ../../scripts/build-native-bridges.mts --check && node browser-modules.mjs --check",
     "storybook": "storybook dev --port 6006 --disable-telemetry",
     "build-storybook": "storybook build --output-dir storybook-static --disable-telemetry",
-    "test:lifecycle": "vitest run --maxWorkers=2 lifecycle lint-policy src-ui-runtime src-ui-kit-and-fitted ui-panel-mount ui-detached-panels scene-controls no-hidden hidden-rules react-hidden dom-visibility && node ../../work/browser-tests/lifecycle-suite.mjs",
+    "test:lifecycle": "vitest run --maxWorkers=2 lifecycle lint-policy src-ui-runtime src-ui-kit-and-fitted ui-panel-mount ui-detached-panels scene-controls no-hidden hidden-rules react-hidden dom-visibility && node ../../work/browser-tests/lifecycle-suite.mts",
     "test:storybook": "vitest run --config vitest.storybook.config.mjs",
     "visual:storybook": "node compare-storybook.mjs",
     "visual": "node visual-queue.mjs"
