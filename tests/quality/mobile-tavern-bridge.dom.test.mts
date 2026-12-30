@@ -9,7 +9,7 @@ import {
   sendState,
 } from './mobile-fixtures.mjs'
 
-let environment
+let environment: ReturnType<typeof installMobileEnv>
 
 beforeAll(async () => {
   vi.useFakeTimers()
@@ -53,10 +53,15 @@ it('provides a single tavern close action and restores the map controls on the n
     .getByRole('heading', { name: 'Taverne' })
     .closest('.mobile-tavern')
 
+  if (!(tavern instanceof HTMLElement)) {
+    throw new Error('Expected the tavern panel')
+  }
+
   expect(within(tavern).getByText(candidate.name)).toBeTruthy()
   expect(within(nav).queryByRole('button')).toBeNull()
 
   const player = playerControls(tavern)
+
   const closeActions = within(tavern).getAllByRole('button', {
     name: /^Fermer/u,
   })
@@ -66,6 +71,11 @@ it('provides a single tavern close action and restores the map controls on the n
   const command = environment.runtime._vcmiMobileCommand
 
   command.mockClear()
+
+  if (closeActions[0] === undefined) {
+    throw new Error('Expected fixture value')
+  }
+
   await player.user.click(closeActions[0])
 
   expect(command).toHaveBeenCalledExactlyOnceWith(40, 0, 0, 0, 0, 0)

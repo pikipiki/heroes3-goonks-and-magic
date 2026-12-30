@@ -715,5 +715,13 @@
   "tests/quality/ui-screen-repeat.dom.test.mts id-length": 1,
   "tests/quality/scripts-era-bridge-audit.test.mts id-length": 2,
   "tests/quality/scripts-era-bridge-audit.test.mts id-denylist": 3,
-  "tests/quality/visual-matrix-report.test.mts func-style": 1
+  "tests/quality/visual-matrix-report.test.mts func-style": 1,
+  "tests/quality/mobile-autosave-cancel-selection.dom.test.mts func-style": 4,
+  "tests/quality/mobile-tavern-bridge.dom.test.mts id-length": 1,
+  "tests/quality/mobile-tavern-bridge.dom.test.mts func-style": 1,
+  "tests/quality/pages-lifecycle-contract.test.mts id-length": 3,
+  "tests/quality/pages-lifecycle-contract.test.mts func-style": 2,
+  "tests/quality/qualification-fixtures.mts id-length": 4,
+  "tests/quality/qualification-fixtures.mts func-style": 1,
+  "tests/quality/src-ui-runtime-detached-panels.dom.test.mts func-style": 1
 }

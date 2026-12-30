@@ -11,6 +11,10 @@ import type { GuardEdit } from './migration-guard-aliases.types.mts'
 
 const REQUIRED_VALUE = '../../src/browser/required-value.mts'
 const QUALITY_TEST = /^tests\/quality\/[a-z\d_.-]+\.test\.mts$/u
+const REPLAYED_QUALITY_TOOLS = new Set([
+  'tests/quality/qualification-fixtures.mts',
+  'tests/quality/vitest.storybook.config.mts',
+])
 
 function requiredImport(
   statement: Node,
@@ -103,9 +107,9 @@ export function additionalRequiredGuardEdits(
   target: string,
   insideAssertion: (node: Node) => boolean,
 ): GuardEdit[] {
-  const storybookConfig = target === 'tests/quality/vitest.storybook.config.mts'
+  const replayedQualityTool = REPLAYED_QUALITY_TOOLS.has(target)
   const handoverTool = target === 'scripts/check-migration-handover.mts'
-  const testGate = QUALITY_TEST.test(target) || storybookConfig
+  const testGate = QUALITY_TEST.test(target) || replayedQualityTool
   if (!handoverTool && !testGate) {
     return []
   }

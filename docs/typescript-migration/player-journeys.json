@@ -1228,7 +1228,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-autosave-cancel-selection.dom.test.mjs",
+            "file": "tests/quality/mobile-autosave-cancel-selection.dom.test.mts",
             "test": "waits for the selected manual save before enabling a load"
           }
         ]
@@ -1246,7 +1246,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-autosave-cancel-selection.dom.test.mjs",
+            "file": "tests/quality/mobile-autosave-cancel-selection.dom.test.mts",
             "test": "preserves the manual save selection when cancelling an older autosave prompt"
           }
         ]
@@ -1300,7 +1300,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-autosave-cancel-selection.dom.test.mjs",
+            "file": "tests/quality/mobile-autosave-cancel-selection.dom.test.mts",
             "test": "preserves the manual save selection when cancelling an older autosave prompt"
           }
         ]
@@ -2906,7 +2906,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-tavern-bridge.dom.test.mjs",
+            "file": "tests/quality/mobile-tavern-bridge.dom.test.mts",
             "test": "provides a single tavern close action and restores the map controls on the native receipt"
           }
         ]

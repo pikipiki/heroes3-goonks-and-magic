@@ -2813,3 +2813,12 @@ hors contrat et permet de garder les quatre seuils à 100 %.
 La matrice de rapport visuel garde ses trois cas et 14 assertions.
 La garde s’exécute uniquement pour la preuve issue du cache.
 La préparation compte 112 conversions et 931 JavaScript actifs.
+
+Le groupe suivant porte le témoin de publication et la fixture de
+qualification, puis trois suites DOM sur l’annulation de sauvegarde,
+la taverne et les panneaux détachés. Le témoin de publication garde
+3 cas et 24 assertions. Les deux suites utilisatrices de la fixture
+gardent 15 cas et 97 assertions. Les trois suites DOM rejouent 5 cas
+et 63 assertions. Le regroupement atteint 117 ports et laisse
+926 fichiers JavaScript actifs. Les diagnostics d’ESLint et ceux du
+contrat typé des règles de qualification restent à traiter.

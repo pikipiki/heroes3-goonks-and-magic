@@ -1,12 +1,13 @@
+import { required } from '../../src/browser/required-value.mts'
 import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
 import { gameShell, playerControls } from './mobile-user-fixtures.mjs'
 
-let environment
+let environment: ReturnType<typeof installMobileEnv>
 let root
-let player
+let player: ReturnType<typeof playerControls>
 const autosave = {
   index: 2,
   name: 'goonk-auto',
@@ -45,12 +46,12 @@ const start = () => player.button('Load game')
 
 const removeAction = () => player.findButton('Delete autosave')
 
-async function show(state) {
+async function show(state: object) {
   sendState(state, environment)
   await vi.advanceTimersByTimeAsync(0)
 }
 
-async function chooseSave(name) {
+async function chooseSave(name: RegExp) {
   await player.user.click(saveCard())
   await player.user.click(
     within(screen.getByRole('dialog')).getByRole('button', { name }),
@@ -72,6 +73,10 @@ it('waits for the selected manual save before enabling a load', async () => {
 
   const removeSave = removeAction()
 
+  if (removeSave === null) {
+    throw new Error('Expected fixture value')
+  }
+
   expect(removeSave.disabled).toBe(false)
 
   command.mockClear()
@@ -79,6 +84,11 @@ it('waits for the selected manual save before enabling a load', async () => {
   await chooseSave(/Duel/u)
 
   expect(command).toHaveBeenCalledExactlyOnceWith(27, manual.index, 0, 0, 0, 0)
+
+  if (removeSave === null) {
+    throw new Error('Expected fixture value')
+  }
+
   expect(removeSave.isConnected).toBe(false)
 
   await show(list)
@@ -103,6 +113,10 @@ it('waits for the selected manual save before enabling a load', async () => {
 
   const resumedAction = removeAction()
 
+  if (resumedAction === null) {
+    throw new Error('Expected fixture value')
+  }
+
   expect(resumedAction.disabled).toBe(false)
   expect(resumedAction).not.toBe(removeSave)
   expect(start().disabled).toBe(false)
@@ -117,9 +131,17 @@ it('preserves the manual save selection when cancelling an older autosave prompt
 
   const removeSave = removeAction()
 
+  if (removeSave === null) {
+    throw new Error('Expected fixture value')
+  }
+
   await player.user.click(removeSave)
 
   await show({ ...list, selectedIndex: manual.index, selectedMap: manual.name })
+
+  if (removeSave === null) {
+    throw new Error('Expected fixture value')
+  }
 
   expect(removeSave.isConnected).toBe(false)
 
@@ -128,7 +150,9 @@ it('preserves the manual save selection when cancelling an older autosave prompt
   const dialog = () => screen.queryByRole('dialog')
 
   await player.user.click(
-    within(dialog()).getByRole('button', { name: 'Cancel' }),
+    within(required(dialog(), 'cancel dialog')).getByRole('button', {
+      name: 'Cancel',
+    }),
   )
   await vi.advanceTimersByTimeAsync(500)
 

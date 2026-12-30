@@ -1,20 +1,31 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
+import { required } from '../../src/browser/required-value.mts'
 import { expectedImages, isMatrixSuite } from './visual/matrix-plan.mjs'
+
+import type {
+  ComparisonFixture,
+  QualificationCheckFixture,
+  QualificationRunFixture,
+} from './qualification-fixtures.types.mts'
 
 export const repository = 'example/fixture'
 export const reference = 'b'.repeat(40)
 export const fingerprint = 'f'.repeat(64)
 
-export function qualifiedParts(workflow) {
-  const [, list] = /\n {8}parts:\n((?: {10}- .+\n)+)/.exec(workflow)
-  return list
+export function qualifiedParts(workflow: string): string[][] {
+  const [, list] = required(
+    /\n {8}parts:\n((?: {10}- .+\n)+)/.exec(workflow),
+    'qualification parts',
+  )
+
+  return required(list, 'qualification parts list')
     .trim()
     .split('\n')
     .map((line) => line.trim().slice(2).split(' '))
 }
 
-export function partsWithSharedHostedArtifact(workflow) {
+export function partsWithSharedHostedArtifact(workflow: string): string[][] {
   const shared = ['online-login', 'online-notices']
   const listed = qualifiedParts(workflow).flat()
   const separate = listed.filter((part) => !shared.includes(part))
@@ -25,11 +36,20 @@ export function partsWithSharedHostedArtifact(workflow) {
   return jobs
 }
 
-export function comparisonRecords(jobs, sha, changes = {}) {
+export function comparisonRecords(
+  jobs: readonly (readonly string[])[],
+  sha: string,
+  changes: Readonly<Record<string, object>> = {},
+): ComparisonFixture[] {
   return jobs.flatMap((parts, job) =>
     parts.map((part) => {
       const [suite, shard] = part.split(':')
+      if (suite === undefined) {
+        throw new Error('Part has no suite')
+      }
+
       const images = isMatrixSuite(suite) ? expectedImages(suite, shard) : []
+
       return {
         part,
         suite,
@@ -48,8 +68,13 @@ export function comparisonRecords(jobs, sha, changes = {}) {
   )
 }
 
-export function checkRecords(names, sha, engine = []) {
+export function checkRecords(
+  names: string[],
+  sha: string,
+  engine: string[] = [],
+): QualificationCheckFixture[] {
   const common = { revision: sha, reference, declared: [], fingerprint }
+
   return [
     {
       ...common,
@@ -79,7 +104,10 @@ export function checkRecords(names, sha, engine = []) {
   ]
 }
 
-export function qualificationRun(pin) {
+export function qualificationRun(pin: {
+  run: number
+  sha: string
+}): QualificationRunFixture {
   return {
     id: pin.run,
     head_sha: pin.sha,
@@ -104,7 +132,7 @@ export const inherited = Object.fromEntries(
   ),
 )
 
-export const write = (path, text) => {
+export const write = (path: string, text: string): void => {
   mkdirSync(dirname(path), { recursive: true })
   writeFileSync(path, text)
 }

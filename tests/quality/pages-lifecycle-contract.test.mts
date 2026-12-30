@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
+import { required } from '../../src/browser/required-value.mts'
 
 const workflow = readFileSync(
   new URL('../../.github/workflows/pages.yml', import.meta.url),
@@ -9,17 +10,26 @@ const jobs = Object.fromEntries(
   workflow
     .slice(workflow.indexOf('\njobs:\n') + '\njobs:\n'.length)
     .split(/^(?= {2}[a-z][\w-]*:$)/mu)
-    .map((job) => [job.trim().split(':', 1)[0], job]),
+    .map((job: string): [string, string] => [
+      required(job.trim().split(':', 1)[0], 'job name'),
+      job,
+    ]),
 )
 
-const stepsOf = (job) => job.split(/^(?= {6}- )/mu).slice(1)
+const stepsOf = (job: string): string[] => job.split(/^(?= {6}- )/mu).slice(1)
 
-const actionsOf = (job) =>
-  new Set(Array.from(job.matchAll(/uses: (\S+)/gu), ([, action]) => action))
+const actionsOf = (job: string): Set<string> =>
+  new Set(
+    Array.from(job.matchAll(/uses: (\S+)/gu), ([, action]) =>
+      required(action, 'action name'),
+    ),
+  )
 
 it('publishes only after every other job has passed', () => {
   const advisory = Object.keys(jobs).filter((name) =>
-    /^ {4}continue-on-error: true$/mu.test(jobs[name]),
+    /^ {4}continue-on-error: true$/mu.test(
+      required(jobs[name], 'workflow job'),
+    ),
   )
 
   expect(advisory).toEqual(['durations'])
@@ -36,8 +46,8 @@ it('runs the lifecycle journeys beside the other suites within fixed limits', ()
   expect(jobs.lifecycle).not.toMatch(/^ {4}(?:needs|if|continue-on-error):/mu)
   expect(jobs.lifecycle).toMatch(/^ {4}timeout-minutes: 25$/mu)
 
-  const commands = stepsOf(jobs.lifecycle).filter((step) =>
-    /^ {8}run:/mu.test(step),
+  const commands = stepsOf(required(jobs.lifecycle, 'lifecycle job')).filter(
+    (step) => /^ {8}run:/mu.test(step),
   )
 
   expect(commands.at(-1)).toContain(
@@ -51,16 +61,18 @@ it('runs the lifecycle journeys beside the other suites within fixed limits', ()
 })
 
 it('installs the lifecycle tools from the lock files with the pinned actions', () => {
-  const installs = jobs.lifecycle.match(/pnpm (?:--dir \S+ )?install.*/gu)
+  const installs = required(jobs.lifecycle, 'lifecycle job').match(
+    /pnpm (?:--dir \S+ )?install.*/gu,
+  )
 
   expect(installs).toHaveLength(3)
 
-  for (const install of installs)
+  for (const install of required(installs, 'install commands'))
     expect(install).toMatch(/ --frozen-lockfile --ignore-scripts$/u)
 
-  const pinned = actionsOf(jobs.build)
+  const pinned = actionsOf(required(jobs.build, 'build job'))
 
-  for (const action of actionsOf(jobs.lifecycle)) {
+  for (const action of actionsOf(required(jobs.lifecycle, 'lifecycle job'))) {
     expect(action).toMatch(/@[a-f\d]{40}$/u)
     expect(pinned).toContain(action)
   }

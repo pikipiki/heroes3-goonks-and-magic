@@ -13003,11 +13003,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-autosave-cancel-selection.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/mobile-battle-and-gestures.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -13276,11 +13271,6 @@
     "role": "active_test"
   },
   "tests/quality/mobile-spellbook.dom.test.mts": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/mobile-tavern-bridge.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -13620,11 +13610,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/pages-lifecycle-contract.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/pages-workflow.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -13725,11 +13710,6 @@
   },
   "tests/quality/qualification-browser-reuse.test.mts": {
     "evidence": "Vitest : réutilisation authentifiée des preuves navigateur et Safari.",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/qualification-fixtures.mjs": {
-    "evidence": "tests/quality/qualification-rules.test.mjs:3 (import); test fixture",
     "owner": "quality",
     "role": "active_test"
   },
@@ -14476,11 +14456,6 @@
   },
   "tests/quality/src-ui-kit-and-fitted.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/src-ui-runtime-detached-panels.dom.test.mjs": {
-    "evidence": "Vitest DOM coverage of panels unmounted with their controls retained",
     "owner": "quality",
     "role": "active_test"
   },
@@ -20628,5 +20603,65 @@
     "control": "native",
     "owner": "quality",
     "evidence": "Contrôle des blocs d’affinement qui conservent la branche et l’expression initiales."
+  },
+  "tests/quality/pages-lifecycle-contract.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/pages-lifecycle-contract.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "cc1e44389f14fb1bfc6369e770ced49d6533732150db08edeee2a045161f0317",
+      "candidateSha256": "7e5f89d9ffc47957ccf375ad0d2ed97d6c2025cfb18f37225841a74ee63a824b",
+      "tests": 3,
+      "assertionTraceSha256": "a2e5941cfb396fbbfdf3317b3132df5b76f74399996c2cc72e5298707bf938d1"
+    }
+  },
+  "tests/quality/qualification-fixtures.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/qualification-fixtures.mjs",
+    "guardedReplay": {
+      "originalSha256": "88ccd178fcf47916e4e35c0b4829dd7968433642c13f85f900927e739e9ffed1",
+      "candidateSha256": "04b3187375ff15fba410079c8f1ba15adce10ae34d4ae063281b3384f2d59052",
+      "tests": 15,
+      "assertionTraceSha256": "a3705e40bd42bfea0691d47ee58fbfba8ee1aaf16050ebec0d710c89de852c15"
+    }
+  },
+  "tests/quality/mobile-autosave-cancel-selection.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/mobile-autosave-cancel-selection.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "ceba2a9c71db9d765e4cff376f61fc2bfbf88f2ed80dea11e71ae922192ae8dd",
+      "candidateSha256": "9290dc682795de13fb450375b52ca30b2a5afe83055f0ea19f854c2a317fe2b7",
+      "tests": 2,
+      "assertionTraceSha256": "df0850f8e40aacb121924a01475eed5efc592733629ce64b8f2933e14e799bae"
+    }
+  },
+  "tests/quality/mobile-tavern-bridge.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/mobile-tavern-bridge.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "3c28816602b4e2ef89e5aefdf87d3a7866535080e16c19a9f7e06a3d55f83dee",
+      "candidateSha256": "350e3d4d5b11789369863905d2ec0097e48af15590cf92b08da12130433440e4",
+      "tests": 1,
+      "assertionTraceSha256": "5068a03add7d9a0d13a82d135c47eee2a4b7e6823c9cdf20aa498bb360dcdf37"
+    }
+  },
+  "tests/quality/src-ui-runtime-detached-panels.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/src-ui-runtime-detached-panels.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "e11369938c91b0a78992a67ce141f9dccc62105ae78dd3ece128f8e692c7b3a3",
+      "candidateSha256": "5863dd3ec6a4efb48505ef74c8a47b06ca61c23bafa67c426cd3d1478e4656a2",
+      "tests": 2,
+      "assertionTraceSha256": "31ec46002ae6b8f3a751f2dfc3de7a123908a4d5a7d0a7ba09d0c9b0787160ef"
+    }
   }
 }

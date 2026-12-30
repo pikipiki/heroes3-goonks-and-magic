@@ -6,7 +6,8 @@ import {
   isMaterialNodeAlive,
 } from '../../src/providers/material/runtime.mjs'
 
-const observersSettled = () => new Promise((resolve) => queueMicrotask(resolve))
+const observersSettled = () =>
+  new Promise<void>((resolve) => queueMicrotask(resolve))
 
 afterEach(() => document.body.replaceChildren())
 
@@ -23,6 +24,10 @@ it('retains the rendered content of a panel until it returns', async () => {
   detachMaterialPanel(panel, owner)
   detachMaterialPanel(save, owner)
   await observersSettled()
+
+  if (panel.firstElementChild === null) {
+    throw new Error('Expected fixture value')
+  }
 
   expect(isMaterialNodeAlive(panel.firstElementChild)).toBe(true)
   expect(panel.textContent).toBe('Seats')
