@@ -64,6 +64,10 @@ interface CreatureCompilation {
   definition: {
     abilities: Record<string, { type: string }>
     special?: boolean
+    doubleWide?: boolean
+    graphics?: {
+      readonly missile?: { readonly ray?: unknown }
+    }
   }
   policies: CreatureRuntimePolicy[]
   mappings: unknown[]

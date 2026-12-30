@@ -21492,5 +21492,73 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Fichier migré vers tests/era-round2-summon-source.test.mts avec les mêmes cas et assertions Node."
+  },
+  "tests/era-dungeon-source.test.mts": {
+    "evidence": "Rejeu Node avec 4 cas et 9 assertions préservés.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-dungeon-source.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "fdbe7a87694188ab4879e517f644d79f1f8e4578ec861ffd5f929a2ce46a1a7a",
+      "candidateSha256": "ffa8fd8ed9e7a0e6db556f6f2e4eb059718daa9e16d91a3e523355583152be4b",
+      "tests": 4,
+      "assertionTraceSha256": "e731ef2a9efa1e117e639b14e7bade5c9a503f783c514bbfd9656dfe43620679"
+    }
+  },
+  "tests/era-dungeon-source.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Fichier migré vers tests/era-dungeon-source.test.mts avec les mêmes cas et assertions Node."
+  },
+  "tests/era-gameplay-profiles.test.mts": {
+    "evidence": "Rejeu Node avec 3 cas et 19 assertions préservés.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-gameplay-profiles.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "9b65c1547c6b6252686afd11f642c84ad93ff03e7299b436ddd78ae9fb77e360",
+      "candidateSha256": "a21154fd5915387b3aeb21f28eb9d458396b79328e25b9515a107707005143d5",
+      "tests": 3,
+      "assertionTraceSha256": "cd8066a5b200f46d008f98591a5eff1a726f27c1b489779265cfc925b258978c"
+    }
+  },
+  "tests/era-gameplay-profiles.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Fichier migré vers tests/era-gameplay-profiles.test.mts avec les mêmes cas et assertions Node."
+  },
+  "tests/era-golem-source.test.mts": {
+    "evidence": "Rejeu Node avec 2 cas et 13 assertions préservés. Les 1 cas conditionnels restent dans la découverte.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-golem-source.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "9a54f59f8b4e8187337c1aa946fe6ea1123e06e41d60738fcc8fb142826e5b93",
+      "candidateSha256": "857dc55510f9297131c7d88fa01e52f6989b8903a4a76d0ba60dd9877f60dd86",
+      "tests": 2,
+      "assertionTraceSha256": "dd04928668dc3d13713acee6f99d76360556285ea7b6ffe8cce5b4040342b9d0"
+    }
+  },
+  "tests/era-golem-source.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Fichier migré vers tests/era-golem-source.test.mts avec les mêmes cas et assertions Node."
+  },
+  "tests/era-primal-faerie.test.mts": {
+    "evidence": "Rejeu Node avec 3 cas et 19 assertions préservés.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-primal-faerie.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "7b3fbdae006e5f76d5589394cc2a3b1c174c16d18d96ee4d209b7431f12d24f5",
+      "candidateSha256": "5ad2e9cebd46cd245390dffd0c5048c5134af97f15b10ec0c6f7127079a56723",
+      "tests": 3,
+      "assertionTraceSha256": "ee6472d222402b16607312ec8b1c9a017306e7e28381862c7b84c0e04d51f60a"
+    }
+  },
+  "tests/era-primal-faerie.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Fichier migré vers tests/era-primal-faerie.test.mts avec les mêmes cas et assertions Node."
   }
 }

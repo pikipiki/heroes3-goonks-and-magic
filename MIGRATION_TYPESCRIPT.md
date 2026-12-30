@@ -81,11 +81,16 @@ Poursuivre les ports locaux pendant la suspension des envois.
 
 ## Reprise immédiate de P09
 
-La préparation sur `379183283` réunit 68 ports et laisse
-828 fichiers JavaScript actifs. Les suites Node du démarrage, de
-l’ABI WebAssembly, du Pit Master et des portraits HD conservent
-10 cas et 155 assertions Node. Leurs résultats préservent aussi
-le contrôle C++ de la suite Pit Master.
+La préparation sur `379183283` réunit 72 ports et laisse
+824 fichiers JavaScript actifs. Les suites des profils ERA, du
+Golem, de la Fée et du Donjon gardent 12 cas exécutés et 60
+assertions Node. Le cas conditionnel du Golem garde son statut.
+Les types du lanceur de sorts et du rendu de projectile décrivent
+leurs résultats existants.
+
+Les suites du démarrage, de l’ABI WebAssembly, du Pit Master et
+des portraits HD conservent 10 cas et 155 assertions Node. Le
+contrôle C++ de la suite Pit Master passe aussi.
 
 Les suites des limites tactiles et du plan vertical conservent
 11 cas et 74 assertions, ainsi que leurs huit signaux hérités.

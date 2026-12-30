@@ -3249,3 +3249,11 @@ C++ embarqué dans la suite Pit Master passe aussi. Les trois sources
 de portraits ont été matérialisées dans la copie de préparation à
 partir des octets exacts de Git. Le rejeu final confirme les traces
 avec l’instrumentation versionnée. Poursuivre les suites Node ciblées.
+
+Les quatre suites Node des profils ERA, du Golem, de la Fée et du
+Donjon portent la préparation à 72 ports et 824 fichiers JavaScript
+actifs. Douze cas exécutés et 60 assertions Node sont préservés.
+Le cas conditionnel du Golem garde le statut de la référence. Les
+contrôles C++ du Donjon et de la Fée restent verts. Les déclarations
+du lanceur de sorts et de ses projectiles reflètent les données
+existantes. Poursuivre les suites de données et de contrats.

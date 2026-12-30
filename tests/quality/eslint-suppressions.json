@@ -2078,7 +2078,7 @@
       "count": 5
     }
   },
-  "tests/era-dungeon-source.test.mjs": {
+  "tests/era-dungeon-source.test.mts": {
     "id-length": {
       "count": 4
     }
@@ -2138,12 +2138,12 @@
       "count": 17
     }
   },
-  "tests/era-gameplay-profiles.test.mjs": {
+  "tests/era-gameplay-profiles.test.mts": {
     "id-length": {
       "count": 3
     }
   },
-  "tests/era-golem-source.test.mjs": {
+  "tests/era-golem-source.test.mts": {
     "id-length": {
       "count": 6
     }
@@ -2433,7 +2433,7 @@
       "count": 2
     }
   },
-  "tests/era-primal-faerie.test.mjs": {
+  "tests/era-primal-faerie.test.mts": {
     "id-length": {
       "count": 16
     }
