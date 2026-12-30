@@ -112,3 +112,50 @@ test.each([
 ])('rejects altered loop work in %s', (candidate) => {
   expect(guardedMigrationDifference(ORIGINAL, candidate)).toBeDefined()
 })
+
+const TARGET = 'tests/quality/menu-launch.test.mts'
+const VITEST = "import { expect } from 'vitest';"
+const HELPER =
+  "import { required } from '../../src/browser/required-value.mts';"
+const PENDING = VITEST + ' expect(launch.pending.action).toBe(47)'
+const ALIAS = "const currentLaunch = required(launch.pending, 'launch');"
+const EXPECTED = 'expect(currentLaunch.action).toBe(47)'
+const PROPOSAL = [VITEST, HELPER, ALIAS, EXPECTED].join(' ')
+
+test('checks a single pending launch read before its assertion', () => {
+  expect(guardedMigrationDifference(PENDING, PROPOSAL, TARGET)).toBeUndefined()
+})
+
+test.each([
+  PROPOSAL.replace(ALIAS, ALIAS + ' advance();'),
+  PROPOSAL.replace('const currentLaunch', 'export const currentLaunch'),
+  PROPOSAL.replace('const currentLaunch', 'let currentLaunch'),
+  PROPOSAL.replace('launch.pending', 'launch.other'),
+  PROPOSAL.replace(EXPECTED, EXPECTED + '; log(currentLaunch)'),
+  PROPOSAL.replace(EXPECTED, ''),
+  PROPOSAL.replace('47', '23'),
+  PROPOSAL.replace('required-value', 'unchecked-value'),
+  PROPOSAL.replace('{ required }', '* as required'),
+  PROPOSAL.replace('{ required }', '{ type required }'),
+  PROPOSAL.replace('{ required }', '{ unsafe as required }'),
+  PROPOSAL.replace('const currentLaunch', 'await using currentLaunch'),
+  PROPOSAL.replace('const currentLaunch', 'using currentLaunch'),
+  PROPOSAL.replace('const currentLaunch', 'for (const currentLaunch').replace(
+    EXPECTED,
+    'ready;) ' + EXPECTED,
+  ),
+])('refuses a different launch or execution order in %s', (candidate) => {
+  expect(guardedMigrationDifference(PENDING, candidate, TARGET)).toBeDefined()
+})
+
+test('checks a shared guard with the root test import path', () => {
+  const rootProposal = PROPOSAL.replace('../../src', '../src')
+
+  expect(
+    guardedMigrationDifference(
+      PENDING,
+      rootProposal,
+      'tests/menu-launch.test.mts',
+    ),
+  ).toBeUndefined()
+})

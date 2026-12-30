@@ -935,6 +935,7 @@
   "tests/quality/hosted-turn-notifications-join.dom.test.mts id-length": 4,
   "tests/quality/hosted-turn-notifications-limits.dom.test.mts id-length": 1,
   "tests/quality/hosted-turn-notifications-limits.dom.test.mts func-style": 1,
+  "tests/quality/menu-launch.test.mts goonk/namedFunctions": 1,
   "tests/quality/mobile-visibility-recovery.dom.test.mts func-style": 2,
   "tests/quality/mobile-visibility-recovery.dom.test.mts id-length": 1,
   "tests/quality/mobile-visibility-recovery.dom.test.mts goonk/blankLines": 1,

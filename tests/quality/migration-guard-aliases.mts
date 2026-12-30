@@ -150,7 +150,7 @@ function statementValue(statement: Statement): Expression | undefined {
 }
 
 function neighbouringStatements(
-  guard: IfStatement,
+  guard: IfStatement | typescript.VariableStatement,
   selected: ReadonlySet<IfStatement>,
 ):
   | readonly [
@@ -166,6 +166,12 @@ function neighbouringStatements(
   }
 
   const position = scope.statements.indexOf(guard)
+  if (typescript.isVariableStatement(guard)) {
+    const following = scope.statements[position + 1]
+
+    return following ? [guard, following, scope.statements, []] : undefined
+  }
+
   const prior = scope.statements[position - 1]
   const guards = [guard]
   let next = scope.statements[position + guards.length]
@@ -193,7 +199,10 @@ function localInitializer(
   }
 
   const { declarations, flags } = statement.declarationList
-  if (declarations.length !== 1 || !(flags & typescript.NodeFlags.Const)) {
+  if (
+    declarations.length !== 1 ||
+    (flags & typescript.NodeFlags.BlockScoped) !== typescript.NodeFlags.Const
+  ) {
     return undefined
   }
 
@@ -230,8 +239,9 @@ function guardUse(
 export function guardAliasEdits(
   original: SourceFile,
   proposed: SourceFile,
-  guard: IfStatement,
+  guard: IfStatement | typescript.VariableStatement,
   selected: ReadonlySet<IfStatement>,
+  guardedValue?: Expression,
 ): GuardEdit[] {
   const neighbours = neighbouringStatements(guard, selected)
   if (!neighbours) {
@@ -255,7 +265,7 @@ export function guardAliasEdits(
     return []
   }
 
-  const initializer = declaration.initializer
+  const initializer = guardedValue ?? declaration.initializer
   const preceding = statements
     .slice(0, statements.indexOf(prior))
     .map(localInitializer)

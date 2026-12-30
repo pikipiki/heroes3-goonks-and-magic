@@ -1255,7 +1255,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/menu-launch.test.mjs",
+            "file": "tests/quality/menu-launch.test.mts",
             "test": "restarts action %i with %s and keeps user preferences"
           }
         ]

@@ -4321,3 +4321,33 @@ sous Node 22 a réussi, sans cause initiale certaine. La reprise
 52838963736 porte sur les 19 autres fichiers. Préserver les sources
 jusqu’au dernier passage du pilote, puis intégrer les offres validées.
 La qualification groupée, Pages et Safari restent à faire.
+
+## Garde partagée devant une assertion et lancement du menu
+
+Sur `migration/p08-p09-apres-148-261230`, 75 conversions laissent
+675 fichiers actifs. Les 45 suites Vitest conservent 233 cas et
+1 175 assertions. Quatre outils de test partagés sont aussi convertis.
+Les seize suites Node conservent 71 cas et 2 639 assertions.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre autres modules
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. Les 690 tests Vitest ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Le validateur reconnaît une constante locale contrôlée par le vrai
+`required` avant son unique emploi en première position dans
+l’instruction suivante. Il reconstitue la lecture et compare l’AST.
+Les déclarations `using` restent exclues. Les 121 tests couvrent les
+trois modules contrôlés à 100 % (342 instructions, 364 branches,
+37 fonctions, 339 lignes). Les 16 cas ajoutés au validateur sont
+comptés séparément du rejeu de la suite du menu, identique sur les
+13 cas et les 33 assertions. Le diagnostic de style sur la fonction
+`clock` était présent sur la source sous extension TypeScript virtuelle.
+Les 75 renommages sont reconnus et les 1 063 preuves gelées intactes.
+
+Poursuivre les conversions hors sélection du groupe 7 jusqu’à la fin
+des corrections. Conserver les résultats du pilote entre les reprises.
+La qualification, Pages et Safari restent à faire sur le lot groupé.

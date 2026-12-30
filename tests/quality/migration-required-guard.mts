@@ -1,12 +1,9 @@
 import typescript from 'typescript'
+import { guardAliasEdits } from './migration-guard-aliases.mts'
 
-import type {
-  CallExpression,
-  ImportDeclaration,
-  Node,
-  SourceFile,
-} from 'typescript'
+import type { ImportDeclaration, Node, SourceFile } from 'typescript'
 
+import type { RequiredCall } from './migration-required-guard.types.mts'
 import type { GuardEdit } from './migration-guard-aliases.types.mts'
 
 const ROOT_NODE_TEST = /^tests\/[a-z\d_.-]+\.test\.mts$/u
@@ -34,13 +31,9 @@ const REPLAYED_TOOLS = new Set([
 ])
 
 function requiredImport(
-  statement: Node,
+  statement: ImportDeclaration,
   expectedSource: string,
 ): string | undefined {
-  if (!typescript.isImportDeclaration(statement)) {
-    return undefined
-  }
-
   const path = statement.moduleSpecifier
   const allowedPath =
     typescript.isStringLiteral(path) && path.text === expectedSource
@@ -66,7 +59,7 @@ function requiredImport(
   return importedName.text === 'required' ? binding.name.text : undefined
 }
 
-function directGuard(call: Node): call is CallExpression {
+function directGuard(call: Node): call is RequiredCall {
   if (!typescript.isCallExpression(call) || typescript.isOptionalChain(call)) {
     return false
   }
@@ -85,8 +78,8 @@ function guardCalls(
   declaration: ImportDeclaration,
   localName: string,
   insideAssertion: (node: Node) => boolean,
-): CallExpression[] {
-  const calls: CallExpression[] = []
+): RequiredCall[] {
+  const calls: RequiredCall[] = []
   let invalid = false
 
   function visitPrevious(node: Node): void {
@@ -119,6 +112,33 @@ function guardCalls(
   visitProposed(proposed)
 
   return invalid ? [] : calls
+}
+
+function singleUseBinding(
+  previous: SourceFile,
+  proposed: SourceFile,
+  call: RequiredCall,
+): GuardEdit[] {
+  const declaration = call.parent
+  if (
+    !typescript.isVariableDeclaration(declaration) ||
+    declaration.initializer !== call
+  ) {
+    return []
+  }
+
+  const statement = declaration.parent.parent
+  if (!typescript.isVariableStatement(statement) || statement.modifiers) {
+    return []
+  }
+
+  return guardAliasEdits(
+    previous,
+    proposed,
+    statement,
+    new Set(),
+    call.arguments[0],
+  )
 }
 
 export function additionalRequiredGuardEdits(
@@ -170,10 +190,12 @@ export function additionalRequiredGuardEdits(
     text: '',
   }
   const inlined = calls.flatMap((call): GuardEdit[] => {
-    const [value] = call.arguments
-    if (value === undefined) {
-      return []
+    const bindingEdits = singleUseBinding(previous, proposed, call)
+    if (bindingEdits.length) {
+      return bindingEdits
     }
+
+    const [value] = call.arguments
 
     return [
       {

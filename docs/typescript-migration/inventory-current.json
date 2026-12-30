@@ -12829,11 +12829,6 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "tests/quality/menu-launch.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/menu-press.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -22905,6 +22900,18 @@
       "originalSha256": "edca35bd2c2ad65310aefdf233928531ba6d18cb835cee5e13c376243cc14e31",
       "candidateSha256": "a8e52668c70aedb60835a1962d8a217eaaef18a86a1acd8de37531374273f164",
       "assertionTraceSha256": "95e756e306f6d88e1b225069da04f4cdd0cbd2f17753d02114f0307a52bc28c7"
+    }
+  },
+  "tests/quality/menu-launch.test.mts": {
+    "evidence": "Rejeu Vitest avec 13 cas et 33 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/menu-launch.test.mjs",
+    "guardedReplay": {
+      "tests": 13,
+      "originalSha256": "752098b3dc5309e79e67d535d0aa5d20d18b20e36ca72399740b02403732557f",
+      "candidateSha256": "ece141bb33e68c97c46a72a31065529f5b98cd057dda694bd1d05c0b8ed8f407",
+      "assertionTraceSha256": "0fcc518efa7c3e1a3aa37b980651003b16ff9d8ccc9c06e109a0f8d5dbbe7bc9"
     }
   }
 }
