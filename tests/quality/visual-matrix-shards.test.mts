@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, it } from 'vitest'
+import { required } from '../../src/browser/required-value.mts'
 import {
   capturedImages,
   captureUnits,
@@ -16,16 +17,23 @@ import {
   suiteFormats,
 } from './visual/matrix-plan.mjs'
 
-const workflow = (name) =>
+import type { ComparisonRecord, CaptureSample } from './visual/matrix-plan.mjs'
+
+const workflow: (name: string) => string = (name) =>
   readFileSync(
     new URL(`../../.github/workflows/${name}.yml`, import.meta.url),
     'utf8',
   )
 
-function qualifiedParts() {
-  const [, list] = /\n {8}parts:\n((?: {10}- .+\n)+)/.exec(
-    workflow('qualify-lot'),
+function qualifiedParts(): string[][] {
+  const [, list] = required(
+    /\n {8}parts:\n((?: {10}- .+\n)+)/.exec(workflow('qualify-lot')),
+    'qualification parts',
   )
+
+  if (list === undefined) {
+    throw new Error('Missing qualification list')
+  }
 
   return list
     .trim()
@@ -34,16 +42,21 @@ function qualifiedParts() {
     .map((part) => part.split(':'))
 }
 
-const matrixRecord = (suite, shard) => {
+const matrixRecord: (suite: string, shard?: string) => ComparisonRecord = (
+  suite,
+  shard,
+) => {
   const images = expectedImages(suite, shard)
 
   return { suite, images, captured: images }
 }
 
-const matrixRecords = (parts) =>
+const matrixRecords: (parts: string[][]) => ComparisonRecord[] = (parts) =>
   parts
     .filter(([suite]) => suite !== 'hosted-library')
-    .map(([suite, shard]) => matrixRecord(suite, shard))
+    .map(([suite, shard]) =>
+      matrixRecord(required(suite, 'matrix suite'), shard),
+    )
 
 it('reads a shard and refuses an impossible one', () => {
   expect(parseShard()).toEqual({ index: 1, count: 1 })
@@ -136,6 +149,11 @@ it('preserves all hosted library cases when distributing the two engines', () =>
 it('reports a lost part, a repeated part and a foreign screen', () => {
   const parts = qualifiedParts()
   const [gameplayPart] = parts.filter(([suite]) => suite === 'gameplay')
+
+  if (gameplayPart === undefined) {
+    throw new Error('Missing gameplay part')
+  }
+
   const [, shard] = gameplayPart
   const lost = parts.filter((part) => part !== gameplayPart)
 
@@ -163,7 +181,15 @@ it('reports a lost part, a repeated part and a foreign screen', () => {
 it('reports a screen copied from the reference instead of captured', () => {
   const [copied, ...images] = expectedImages('tavern')
 
-  const sample = (engine, language, width) => ({
+  if (copied === undefined) {
+    throw new Error('Missing tavern image')
+  }
+
+  const sample: (
+    engine: string,
+    language: string,
+    width: number,
+  ) => CaptureSample = (engine, language, width) => ({
     engine,
     case: 'tavern',
     language,

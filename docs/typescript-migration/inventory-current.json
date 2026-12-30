@@ -12718,11 +12718,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/hosted-turn-notifications-permissions.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/hosted-turn-notifications-presence.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -14987,19 +14982,9 @@
     "role": "active_test",
     "javascriptPredecessor": "tests/quality/visual-matrix-report-extra.test.mjs"
   },
-  "tests/quality/visual-matrix-shards.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/visual-pixel-tolerance.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/visual-planner-contract.test.mjs": {
-    "evidence": "generic characterization with independent CI proof; cumulative qualification pending",
-    "owner": "migration",
     "role": "active_test"
   },
   "tests/quality/visual-queue-optional-needs.test.mts": {
@@ -21875,6 +21860,42 @@
       "originalSha256": "1faf61a0a0b0262a847efd1aa536778c906ca4a8bf8d46e21f73d00a0077aeda",
       "candidateSha256": "117ff40bd216081889cfe88542241d1ed4ce6a18d3e6da7774303fab1279045e",
       "assertionTraceSha256": "3ef424264972b3dbbbc58dc1b739cb95c3747cdf76537b5fd561be4875f54f89"
+    }
+  },
+  "tests/quality/visual-matrix-shards.test.mts": {
+    "evidence": "Rejeu Vitest avec 16 cas et 94 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/visual-matrix-shards.test.mjs",
+    "guardedReplay": {
+      "tests": 16,
+      "originalSha256": "82bcd875643a66a967550ba80e8740b8ab746cf1dc89bf1a79ef138e463ae2bc",
+      "candidateSha256": "d93a63515d39c5ae5807a2bebff5da20253ebc6e46621995202a93ef7df28e60",
+      "assertionTraceSha256": "2a71dcd50c205fb65fc625dd0207fa4aec83273a405eb0ba6fa67650e7876351"
+    }
+  },
+  "tests/quality/visual-planner-contract.test.mts": {
+    "evidence": "Rejeu Vitest avec 5 cas et 29 assertions identiques.",
+    "owner": "migration",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/visual-planner-contract.test.mjs",
+    "guardedReplay": {
+      "tests": 5,
+      "originalSha256": "0a0aee9f9c096ca296a8621c75767ae42470476d146d16b87c4731dcc40ad324",
+      "candidateSha256": "10486936cd1026d407b147da182653815a33838c86a542f1e31ca827812a942c",
+      "assertionTraceSha256": "1cdf9233901ddaef3e9b749f78671db7d654f5a1a3555c3e44eb0971e46abd91"
+    }
+  },
+  "tests/quality/hosted-turn-notifications-permissions.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 2 cas et 22 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hosted-turn-notifications-permissions.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 2,
+      "originalSha256": "fd4525fed0afe18665043114a21fb18e589c41ed73670a68695a6bde716e8b78",
+      "candidateSha256": "5d4ca4fba4758aeee42df139eeaaa1eb1363610ca5c54f38f6bb073cd1e17d7e",
+      "assertionTraceSha256": "69d7387e594faf5221c93ab503a354e0797ef521a89ca15c48b8edb4fc10f43a"
     }
   }
 }

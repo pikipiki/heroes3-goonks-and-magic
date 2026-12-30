@@ -22,17 +22,17 @@ interface ScreenGroup {
   suffix: string
 }
 
-interface CaptureSample {
+export interface CaptureSample {
   engine: string
   case: string
   language: string
   viewport: Pick<Viewport, 'width'>
 }
 
-interface ComparisonRecord {
+export interface ComparisonRecord {
   suite: string
   images: readonly string[]
-  captured: readonly string[]
+  captured?: readonly string[]
 }
 
 export const gameplayScreens: readonly string[]

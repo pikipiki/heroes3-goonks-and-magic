@@ -3480,3 +3480,20 @@ Le test de la file visuelle reste en JavaScript. Le prochain travail
 sur son contrat doit traiter le résultat nullable de `nextJob` dans
 les assertions, sans les modifier. Poursuivre les conversions du
 deuxième groupe et des outils visuels avant la qualification groupée.
+
+## Planification des captures et consentement aux notifications
+
+Le lot en préparation sur `379183283` atteint 107 conversions et
+789 fichiers JavaScript actifs. Le rejeu groupé retrouve les mêmes
+noms, succès et comptes d’assertions par test. Les 16 cas de répartition
+des captures conservent 94 assertions. Les cinq cas du planificateur en
+conservent 29 et les deux cas de consentement en conservent 22.
+Le contrat de comparaison représente aussi une liste de captures absente,
+que le test vérifie comme non capturée. Aucun seuil ni scénario ne change.
+
+TypeScript strict, lint des candidats et G0 passent. Les 1 063 chemins
+gelés sont intacts. Le deuxième envoi de vingt est en cours de traitement
+sur GitHub Actions `52773064171`. Vérifier ses résultats et ses corrections
+avant l’intégration, en tenant compte des imports de fixtures migrés.
+Poursuivre la préparation vers 150 à 200 conversions puis qualifier,
+publier sur Pages et vérifier Safari.

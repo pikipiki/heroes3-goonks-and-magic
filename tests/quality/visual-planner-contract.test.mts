@@ -8,6 +8,7 @@ import {
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
+import { required } from '../../src/browser/required-value.mts'
 
 const hooks = vi.hoisted(() => ({
   cache: vi.fn(),
@@ -27,15 +28,20 @@ vi.mock('./visual/matrix-plan.mjs', () => ({
   languages: ['fr', 'en'],
   matrixSuites: ['demo', 'extra'],
   screenInventory: () => ({ demo: ['alpha', 'beta'], extra: ['gamma'] }),
-  suiteFormats: (suite) => ({
+  suiteFormats: (suite: string) => ({
     phone: {
       screens: suite === 'demo' ? ['alpha', 'beta'] : ['gamma'],
       widths: [320, 400],
     },
   }),
-  screenGroups: (screens) => (screens.length ? [{ screens, suffix: '' }] : []),
-  imageFile: (engine, screen, language, width) =>
-    `matrix-after-${engine}-${screen}-${language}-${width}.png`,
+  screenGroups: (screens: string[]) =>
+    screens.length ? [{ screens, suffix: '' }] : [],
+  imageFile: (
+    engine: string,
+    screen: string,
+    language: string,
+    width: number,
+  ) => `matrix-after-${engine}-${screen}-${language}-${width}.png`,
 }))
 vi.mock('./visual/workspace.mjs', () => ({
   cacheRoot: hooks.cache,
@@ -52,14 +58,14 @@ vi.mock('./visual/tooling-graph.mjs', () => ({
 
 import { loadCompleteMap, planRun, rebuildMap } from './visual/planner.mjs'
 
-const directories = []
+const directories: string[] = []
 
-function write(path, content) {
+function write(path: string, content: string): void {
   mkdirSync(dirname(path), { recursive: true })
   writeFileSync(path, content)
 }
 
-function fixture() {
+function fixture(): { root: string; fingerprint: string; baseline: string } {
   vi.clearAllMocks()
 
   const root = mkdtempSync(join(tmpdir(), 'planner-contract-'))
@@ -77,7 +83,7 @@ function fixture() {
   return { root, fingerprint, baseline: join(fingerprint, 'current') }
 }
 
-function images(screen) {
+function images(screen: string): string[] {
   return ['chromium', 'webkit'].flatMap((engine) =>
     ['fr', 'en'].flatMap((language) =>
       [320, 400].map(
@@ -87,19 +93,36 @@ function images(screen) {
   )
 }
 
-function dependencyFile(dir, suite, image, path) {
+function dependencyFile(
+  dir: string,
+  suite: string,
+  image: string,
+  path: string,
+): void {
   write(
     join(dir, suite, 'deps-' + image.replace(/\.png$/, '.json')),
     JSON.stringify({ files: [path], tokens: ['badge'] }),
   )
 }
 
-function seedMap(dir) {
+function seedMap(dir: string): ReturnType<typeof rebuildMap> {
   for (const [suite, screen, path] of [
     ['demo', 'alpha', 'web/a.mjs'],
     ['demo', 'beta', 'web/b.mjs'],
     ['extra', 'gamma', 'web/g.mjs'],
   ]) {
+    if (suite === undefined) {
+      throw new Error('Missing capture suite')
+    }
+
+    if (screen === undefined) {
+      throw new Error('Missing capture screen')
+    }
+
+    if (path === undefined) {
+      throw new Error('Missing dependency path')
+    }
+
     for (const image of images(screen)) dependencyFile(dir, suite, image, path)
   }
 
@@ -125,9 +148,22 @@ it('builds maps only from dependency records and excludes incomplete known scree
   for (const image of images('alpha'))
     dependencyFile(baseline, 'demo', image, 'web/a.mjs')
 
-  dependencyFile(baseline, 'demo', images('beta')[0], 'web/b.mjs')
+  dependencyFile(
+    baseline,
+    'demo',
+    required(images('beta')[0], 'beta image'),
+    'web/b.mjs',
+  )
 
   const map = rebuildMap(baseline, { revision: 'fixture' })
+
+  if (map.screens['demo/alpha'] === undefined) {
+    throw new Error('Missing alpha screen')
+  }
+
+  if (map.screens['demo/beta'] === undefined) {
+    throw new Error('Missing beta screen')
+  }
 
   expect(map.revision).toBe('fixture')
   expect(map.screens['demo/alpha'].variants).toBe(8)
@@ -137,6 +173,10 @@ it('builds maps only from dependency records and excludes incomplete known scree
   write(join(baseline, 'dependency-map.json'), JSON.stringify(map))
 
   const opened = loadCompleteMap(baseline)
+
+  if (opened === null) {
+    throw new Error('Missing dependency map')
+  }
 
   expect([...opened.screens.keys()]).toEqual(['demo/alpha', 'demo/unlisted'])
 })
@@ -160,6 +200,15 @@ it('schedules paired capture jobs for missing baselines and only candidate jobs 
     'reference',
     'candidate',
   ])
+
+  if (planned.jobs[0] === undefined) {
+    throw new Error('Missing reference job')
+  }
+
+  if (planned.jobs[1] === undefined) {
+    throw new Error('Missing comparison job')
+  }
+
   expect(planned.jobs[1].needs).toEqual([planned.jobs[0].id])
 
   write(join(baseline, 'demo', 'matrix-after-chromium-alpha-fr-320.png'), '')
@@ -167,6 +216,11 @@ it('schedules paired capture jobs for missing baselines and only candidate jobs 
   const cached = await planRun(root, options)
 
   expect(cached.jobs.map((job) => job.source)).toEqual(['candidate'])
+
+  if (cached.jobs[0] === undefined) {
+    throw new Error('Missing cached job')
+  }
+
   expect(cached.jobs[0].needs).toEqual([])
 
   const unfiltered = await planRun(root, { mode: 'full' })

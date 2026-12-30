@@ -13,6 +13,8 @@ import {
   simulateClock,
 } from './hosted-turn-notifications-fixtures.mts'
 
+declare const window: { Module?: unknown }
+
 beforeEach(() => {
   simulateClock()
   localStorage.clear()
@@ -55,7 +57,7 @@ it.each(['active registration', 'delayed service worker'])(
     })
     vi.stubGlobal('Notification', { permission: 'granted' })
 
-    const fetchMock = vi.fn((url, options) => {
+    const fetchMock = vi.fn((url: string | URL, options?: RequestInit) => {
       if (String(url).endsWith('?alerts=1')) return alertCheck.promise
 
       return Promise.resolve(
@@ -70,6 +72,10 @@ it.each(['active registration', 'delayed service worker'])(
     await flushAsync()
 
     const alerts = buttonByText(view.container, 'Alertes de tour')
+
+    if (alerts === undefined) {
+      throw new Error('Missing turn alerts button')
+    }
 
     view.controller.activate(alerts)
     view.controller.activate(alerts)
@@ -117,6 +123,11 @@ it.each(['active registration', 'delayed service worker'])(
     )
 
     expect(mutations).toHaveLength(1)
+
+    if (typeof mutations[0]?.[1]?.body !== 'string') {
+      throw new Error('Missing subscription body')
+    }
+
     expect(JSON.parse(mutations[0][1].body)).toEqual({
       subscription: savedSubscription,
       language: 'fr',
