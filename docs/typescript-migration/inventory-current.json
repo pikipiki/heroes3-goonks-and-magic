@@ -13135,11 +13135,6 @@
     "role": "active_test",
     "javascriptPredecessor": "tests/quality/mobile-battle-overview.dom.test.mjs"
   },
-  "tests/quality/mobile-battle-precision.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/mobile-battle-preview.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -20376,5 +20371,11 @@
     "owner": "migration",
     "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
     "javascriptPredecessor": "tests/quality/visual-duplicates-contract.test.mjs"
+  },
+  "tests/quality/mobile-battle-precision.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/mobile-battle-precision.dom.test.mjs"
   }
 }

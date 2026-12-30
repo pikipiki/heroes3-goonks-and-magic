@@ -3621,7 +3621,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-battle-precision.dom.test.mjs",
+            "file": "tests/quality/mobile-battle-precision.dom.test.mts",
             "test": "lets the catapult select a wall from the native siege cells outside the troop list"
           },
           {

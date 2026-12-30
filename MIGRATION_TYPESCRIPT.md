@@ -19,8 +19,8 @@ Il reste 1043 fichiers JavaScript actifs sur `main`.
 pour un paquet et un pilote identiques. Les archives ont été vérifiées.
 Le reçu Safari est `18127775339`.
 
-Le regroupement sur la publication vérifiée intègre 77 ports et
-compte 966 fichiers JavaScript actifs. Le report de style hérité
+Le regroupement sur la publication vérifiée intègre 78 ports et
+compte 965 fichiers JavaScript actifs. Le report de style hérité
 a récupéré sept suites de la sixième vague après rejeu. La septième
 vague valide cinq suites et 23 cas identiques, puis s’arrête sur
 le contrôle automatique du [groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52659517025).
@@ -30,7 +30,9 @@ a terminé sur `ubuntu-latest` avec `generate` limité à 40 minutes et
 huit appels simultanés. Aucun port ne passe les contrôles. Les 58 cas
 de référence restent verts. La passe locale continue par les contrats
 partagés. Les suites des règles d’écriture et des doublons visuels
-conservent leurs 53 cas. Les déclarations jsdom épinglées à `28.0.3` débloquent la
+conservent leurs 53 cas. La suite de précision des combats mobiles
+réutilise les types des fixtures de scène et de joueur. Les 56 cas
+du périmètre ciblé gardent leurs noms et résultats. Les déclarations jsdom épinglées à `28.0.3` débloquent la
 suite des détails de classes avancées. Les 42 cas ciblés gardent
 leurs noms et résultats. Les étapes du multijoueur local sont portées
 avec deux parcours Chromium identiques sur le moteur WebAssembly. Le

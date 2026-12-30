@@ -2578,3 +2578,12 @@ gelé. La préparation compte 966 fichiers JavaScript actifs. La suite
 des règles de qualification reste différée sur les contrats de ses
 fixtures et sur les accès indexés. Poursuivre les ports avant de
 qualifier le lot groupé.
+
+La suite de précision des combats mobiles réutilise les types de retour
+des fixtures de scène, de joueur et d’environnement. La découverte des
+parcours suit le nouveau chemin. Les 56 cas du rejeu groupé des dix
+suites gardent les mêmes noms et résultats, dont les trois cas portés.
+Le strict qualité et les 78 AST cumulés passent. Il reste 965 fichiers
+JavaScript actifs sur la préparation. Les neuf autres candidats sont
+différés sur les valeurs DOM absentes, les signatures de mocks et les
+contrats des états natifs. Poursuivre les ports avant qualification.

@@ -22,9 +22,9 @@ import {
   setElementSize,
 } from './mobile-fixtures.mjs'
 
-let env
-let root
-let player
+let env: ReturnType<typeof installMobileEnv>
+let root: ReturnType<typeof mobileShell>
+let player: ReturnType<typeof battlePlayer>
 
 beforeAll(async () => {
   vi.useFakeTimers()
