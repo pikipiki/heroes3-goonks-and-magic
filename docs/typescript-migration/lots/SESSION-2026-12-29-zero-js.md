@@ -2756,3 +2756,47 @@ ajouté respectivement 1, 0 et 2 suites. Il reste 10 blocages déclarés,
 125 tests et 896 assertions. Recalculer la sélection après ce groupe
 en vérifiant notamment town-views et les empreintes des fichiers restants.
 La qualification, Pages et Safari du lot en préparation restent à faire.
+
+## P08/P09 — Équipement et huitième groupe DeepSeek
+
+Sur `migration/p08-p09-apres-148-261230`, 101 conversions laissent
+649 fichiers actifs. Les 63 suites Vitest conservent 337 cas et
+1 830 assertions. Cinq outils de test partagés sont aussi convertis.
+Les dix-sept suites Node conservent 72 cas et 7 386 assertions.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre modules suivants
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. La galerie, le dialogue et les deux parcours de construction
+conservent 2 276 assertions sur Chromium et WebKit. Les parcours tactiles
+et le retour des sélecteurs en conservent 220. Le parcours de stockage
+conserve 37 assertions et une couverture Chromium identique.
+Les neuf suites du double d’équipement conservent 37 cas et 291 assertions.
+Les 788 tests Vitest ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Le groupe 8 a validé 2 suites sur 20. Les trois passages 52845851933,
+52849597123 et 52853475184 ont ajouté respectivement 1, 0 et 1 suite.
+Les tests split-button-opening-touch et ui-navigation-dock conservent
+8 cas et 34 assertions. Aucun changement de SplitButton. La vérification
+native source127 passe. Parmi les 18 refus, 8 blocages déclarés, 4 écarts
+de structure, 3 réponses tronquées, 2 refus TypeScript et lint, 1 refus
+lint seul. Ne pas renvoyer ces offres.
+
+Le groupe 9 (52857272790) réunit les 16 derniers tests admissibles
+encore inédits de cette sélection. Référence vérifiée de 105 tests et
+679 assertions. Le pilote attend au plus 80 minutes si le registre est
+occupé, avec une lecture par minute. La clôture au coût complet reste
+réservée aux expirations de plus d’une heure. Attendre les résultats
+enregistrés et vérifier les empreintes avant intégration.
+
+Le double des commandes de troupe utilise les types des écrans et
+les entrées partielles de test. La déclaration d’origine est toujours
+requise par deepseek-reference-signatures. Ne pas la supprimer.
+Les contrôles sur les deux premières cases de troupe précèdent les lectures.
+Les 1 063 preuves gelées restent intactes. Poursuivre les tests P08/P09
+avant la qualification groupée, Pages et Safari.
+
+Reprendre au commit `d8ce8e478` de la branche de préparation.

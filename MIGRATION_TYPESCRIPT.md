@@ -18,36 +18,47 @@ avec le paquet 18260904642 et le pilote du commit publié.
 
 ## Préparation en cours
 
-Sur `migration/p08-p09-apres-148-261230`, 85 conversions laissent
-665 fichiers actifs. Les 55 suites Vitest conservent 289 cas et
-1 578 assertions. Quatre outils de test partagés sont aussi convertis.
-Les seize suites Node conservent 71 cas et 2 639 assertions.
+Sur `migration/p08-p09-apres-148-261230`, 101 conversions laissent
+649 fichiers actifs. Les 63 suites Vitest conservent 337 cas et
+1 830 assertions. Cinq outils de test partagés sont aussi convertis.
+Les dix-sept suites Node conservent 72 cas et 7 386 assertions.
 Les six premiers modules navigateur conservent 60 scénarios
 de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
 de sélection de château conservent les 768 assertions Playwright,
-les requêtes et les 48 paires d’images. Les quatre autres modules
+les requêtes et les 48 paires d’images. Les quatre modules suivants
 couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
-hors ligne. Les 742 tests Vitest ciblés,
+hors ligne. La galerie, le dialogue et les deux parcours de construction
+conservent 2 276 assertions sur Chromium et WebKit. Les parcours tactiles
+et le retour des sélecteurs en conservent 220. Le parcours de stockage
+conserve 37 assertions et une couverture Chromium identique.
+Les neuf suites du double d’équipement conservent 37 cas et 291 assertions.
+Les 788 tests Vitest ciblés,
 les compilations strictes, le lint et le transfert de style
 passent. Poursuivre les anciens tests. La 3D reste chez Claude.
 
-Reprendre au commit `bba442adc` de la branche de préparation.
-Les groupes 4 et 5 sont terminés, une suite intégrée par groupe.
-Le sixième a terminé ses deux corrections sans acceptation.
-Le groupe 7 conserve 3 suites sur 20 et 14 tests à intégrer.
-Le groupe 8 a démarré avec 52845851933. Ne pas renvoyer les lots.
-Le pilote local attend au plus 80 minutes si le registre est occupé.
-Il le relit chaque minute. La clôture au coût complet reste réservée
-aux expirations de plus d’une heure.
-Le groupe 6 utilise la branche de préparation, avec 20 suites,
-221 cas et 1 833 assertions de référence. Les 11 brouillons retenus
-abaissent les diagnostics de 546 à 427. Avant envoi, vérifier les
-renommages, les signatures et le lint sur la révision active. Pour les
-brouillons dont le contrôle de structure passe et qui réduisent les
-diagnostics, ancrer les extraits sur le brouillon. Relire le résultat
-complet face au JS d’origine et comparer chaque cas et assertion.
-Dédoublonner les résultats et vérifier les traces sur la base courante.
-P08 et P09 restent ouverts.
+Reprendre au commit `d8ce8e478` de la branche de préparation.
+Le groupe 7 est intégré dans 712490b54 avec 14 tests et 67 assertions.
+Le groupe 8 a validé 2 suites sur 20. Les trois passages 52845851933,
+52849597123 et 52853475184 ont ajouté respectivement 1, 0 et 1 suite.
+Les tests split-button-opening-touch et ui-navigation-dock conservent
+8 cas et 34 assertions. Aucun changement de SplitButton. La vérification
+native source127 passe. Parmi les 18 refus, 8 blocages déclarés, 4 écarts
+de structure, 3 réponses tronquées, 2 refus TypeScript et lint, 1 refus
+lint seul. Ne pas renvoyer ces offres.
+
+Le groupe 9 (52857272790) réunit les 16 derniers tests admissibles
+encore inédits de cette sélection. Référence vérifiée de 105 tests et
+679 assertions. Le pilote attend au plus 80 minutes si le registre est
+occupé, avec une lecture par minute. La clôture au coût complet reste
+réservée aux expirations de plus d’une heure. Attendre les résultats
+enregistrés et vérifier les empreintes avant intégration.
+
+Le double des commandes de troupe utilise les types des écrans et
+les entrées partielles de test. La déclaration d’origine est toujours
+requise par deepseek-reference-signatures. Ne pas la supprimer.
+Les contrôles sur les deux premières cases de troupe précèdent les lectures.
+Les 1 063 preuves gelées restent intactes. Poursuivre les tests P08/P09
+avant la qualification groupée, Pages et Safari.
 
 ## Reprise immédiate de P09
 
