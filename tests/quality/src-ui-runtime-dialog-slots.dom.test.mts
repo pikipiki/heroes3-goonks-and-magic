@@ -6,11 +6,58 @@ import {
   createMaterialDialogBoundary,
   disposeMaterialRoot,
 } from '../../src/providers/material/runtime.mjs'
+import type { ComponentType, ForwardedRef, ReactElement, Ref } from 'react'
+
+interface DialogRootSlotProps {
+  readonly ref?: Ref<HTMLDivElement> | undefined
+}
+
+interface DialogPaperProps {
+  readonly className?: string | undefined
+  readonly role?: string | undefined
+  readonly tabIndex?: number | undefined
+  readonly title?: string | undefined
+  readonly 'data-active-paper'?: string | undefined
+}
+
+interface DialogSlotProps {
+  readonly root: DialogRootSlotProps
+  readonly paper: DialogPaperProps
+}
+
+interface DialogSlots {
+  readonly container: ComponentType<{
+    readonly style: { readonly opacity: string; readonly visibility: string }
+  }>
+  readonly paper: ComponentType<DialogPaperProps>
+}
+
+interface DialogWithoutFocusHandlerProps {
+  readonly open: boolean
+  readonly slots: DialogSlots
+  readonly slotProps: DialogSlotProps
+}
+
+interface DeferredButtonProps {
+  readonly 'data-test-button-slot'?: string | undefined
+}
+
+interface ButtonModule {
+  readonly default: ComponentType<
+    DeferredButtonProps & {
+      readonly ref?: ForwardedRef<HTMLButtonElement> | undefined
+    }
+  >
+}
 
 vi.mock('@mui/material/Dialog', async () => {
   const { createElement } = await import('react')
 
-  function DialogWithoutFocusHandler({ open, slots, slotProps }) {
+  function DialogWithoutFocusHandler({
+    open,
+    slots,
+    slotProps,
+  }: DialogWithoutFocusHandlerProps): ReactElement | null {
     if (!open) return null
 
     return createElement(
@@ -36,17 +83,22 @@ vi.mock('@mui/material/Dialog', async () => {
 
 vi.mock('@mui/material/Button', async (importOriginal) => {
   const { createElement, forwardRef } = await import('react')
-  const actual = await importOriginal()
-  const DeferredButton = forwardRef(function DeferredButton(props, ref) {
-    if (props['data-test-button-slot'] === 'pending') return null
+  const actual = await importOriginal<ButtonModule>()
+  const DeferredButton = forwardRef<HTMLButtonElement, DeferredButtonProps>(
+    function DeferredButton(
+      props: DeferredButtonProps,
+      ref: ForwardedRef<HTMLButtonElement>,
+    ): ReactElement | null {
+      if (props['data-test-button-slot'] === 'pending') return null
 
-    return createElement(actual.default, { ...props, ref })
-  })
+      return createElement(actual.default, { ...props, ref })
+    },
+  )
 
   return { ...actual, default: DeferredButton }
 })
 
-let boundary
+let boundary: ReturnType<typeof createMaterialDialogBoundary> | undefined
 
 afterEach(() => {
   boundary?.dispose()
@@ -122,6 +174,10 @@ it('restores the disabled state once a deferred button slot mounts', () => {
   )
 
   const button = screen.queryByRole('button', { name: 'Apply' })
+
+  if (!(button instanceof HTMLButtonElement)) {
+    throw new Error('Missing button')
+  }
 
   expect(button.disabled).toBe(false)
 

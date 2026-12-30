@@ -3497,3 +3497,20 @@ sur GitHub Actions `52773064171`. Vérifier ses résultats et ses corrections
 avant l’intégration, en tenant compte des imports de fixtures migrés.
 Poursuivre la préparation vers 150 à 200 conversions puis qualifier,
 publier sur Pages et vérifier Safari.
+
+## Montage des dialogues et remplacement du curseur
+
+La préparation atteint 109 conversions et 787 fichiers JavaScript actifs.
+Le premier passage du deuxième groupe, `52773064171`, a admis un fichier
+sur vingt. Le test de montage des dialogues reprend l’import déjà migré
+de la simulation des gestes. Sur la base du générateur le compteur
+cumulatif donnait 15 puis 20 pour les deux versions. Sur la préparation,
+le compteur remis à zéro entre les tests donne 15 puis 5 pour chacune.
+Le test du curseur retiré conserve les 13 assertions du cas initial.
+Le rejeu groupé retrouve trois cas et 33 assertions avec les mêmes noms.
+
+La première correction `52777231607` est en cours. Ne pas réintégrer
+la suite des dialogues. Rejouer les autres candidats admis sur les
+imports de la préparation. Poursuivre les lots de vingt tant que le
+groupe reste sous dix réussites. Qualification et publication groupées
+à partir de 150 conversions, puis Safari.

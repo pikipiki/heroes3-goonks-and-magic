@@ -14516,16 +14516,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/src-ui-runtime-detached-slider.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/src-ui-runtime-dialog-slots.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/src-ui-runtime-interactions.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -21896,6 +21886,30 @@
       "originalSha256": "fd4525fed0afe18665043114a21fb18e589c41ed73670a68695a6bde716e8b78",
       "candidateSha256": "5d4ca4fba4758aeee42df139eeaaa1eb1363610ca5c54f38f6bb073cd1e17d7e",
       "assertionTraceSha256": "69d7387e594faf5221c93ab503a354e0797ef521a89ca15c48b8edb4fc10f43a"
+    }
+  },
+  "tests/quality/src-ui-runtime-dialog-slots.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 2 cas et 20 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/src-ui-runtime-dialog-slots.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "85dc83681a623c35fb693be9131b1792219e8e110a8f7493afbfeb1219b9f680",
+      "candidateSha256": "b601f974b19c43664d9ad87f8f722ddf2353450e61ba8fa93dcf608a823e53dc",
+      "tests": 2,
+      "assertionTraceSha256": "53441db69d140d58d21e66f250c62550f001cd4eeaaf7b2aaeed17b525c6b303"
+    }
+  },
+  "tests/quality/src-ui-runtime-detached-slider.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 1 cas et 13 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/src-ui-runtime-detached-slider.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 1,
+      "originalSha256": "bdaf89f38e0ea7107ef2dd1cd546f281cc8f016e79d26038e9a2a4f03ac6d7d4",
+      "candidateSha256": "af616a1dbce1c262fe93bf4ce1c012a118bce9c10eebdeef3952d3624d3bc806",
+      "assertionTraceSha256": "a5286520cca1ec7188be494ee976847ddd18f5bcabf1d0ca8b7efa06b0e7c5b6"
     }
   }
 }

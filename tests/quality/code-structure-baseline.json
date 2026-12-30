@@ -837,6 +837,7 @@
   "tests/quality/scripts-tum-fixtures.mts id-length": 8,
   "tests/quality/scripts-tum-fixtures.mts id-denylist": 2,
   "tests/quality/session-recovery-custom.dom.test.mts id-length": 1,
+  "tests/quality/src-ui-runtime-dialog-slots.dom.test.mts id-length": 1,
   "tests/quality/stable-capture.test.mts goonk/namedFunctions": 4,
   "tests/quality/static-server.test.mts func-style": 1,
   "tests/quality/static-server.test.mts goonk/namedFunctions": 9,

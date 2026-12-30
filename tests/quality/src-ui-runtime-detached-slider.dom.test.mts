@@ -3,12 +3,24 @@ import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { disposeMaterialRoot } from '../../src/providers/material/runtime.mjs'
 
-const sliderBridge = vi.hoisted(() => ({ change: undefined }))
+import type { InputHTMLAttributes, ReactElement } from 'react'
+
+const sliderBridge: {
+  change: ((event: Event, value: number) => void) | undefined
+} = vi.hoisted(() => ({ change: undefined }))
 
 vi.mock('@mui/material/Slider', async () => {
   const { createElement } = await import('react')
 
-  function CallbackSlider({ slotProps, onChange, value }) {
+  function CallbackSlider({
+    slotProps,
+    onChange,
+    value,
+  }: {
+    slotProps: { input: InputHTMLAttributes<HTMLInputElement> }
+    onChange: NonNullable<typeof sliderBridge.change>
+    value: number
+  }): ReactElement {
     sliderBridge.change = onChange
 
     return createElement('input', {
@@ -21,7 +33,7 @@ vi.mock('@mui/material/Slider', async () => {
   return { default: CallbackSlider }
 })
 
-const nativeField = () =>
+const nativeField: () => HTMLElement | undefined = () =>
   screen
     .getAllByRole('slider', { hidden: true })
     .find((field) => field.id === 'volume')
@@ -43,10 +55,18 @@ it('ignores a delayed slider callback after the native field was replaced', () =
   const previousInput = vi.fn()
   const previousChange = vi.fn()
 
+  if (!(previous instanceof HTMLInputElement)) {
+    throw new Error('Missing initial volume slider')
+  }
+
   previous.addEventListener('input', previousInput)
   previous.addEventListener('change', previousChange)
 
   const delayedChange = sliderBridge.change
+
+  if (delayedChange === undefined) {
+    throw new Error('Missing initial slider handler')
+  }
 
   delayedChange(new Event('input'), 40)
 
@@ -59,6 +79,10 @@ it('ignores a delayed slider callback after the native field was replaced', () =
   const current = nativeField()
   const currentInput = vi.fn()
   const currentChange = vi.fn()
+
+  if (!(current instanceof HTMLInputElement)) {
+    throw new Error('Missing replacement volume slider')
+  }
 
   current.addEventListener('input', currentInput)
   current.addEventListener('change', currentChange)
@@ -73,6 +97,10 @@ it('ignores a delayed slider callback after the native field was replaced', () =
   expect(current.value).toBe('50')
   expect(currentInput).not.toHaveBeenCalled()
   expect(currentChange).not.toHaveBeenCalled()
+
+  if (sliderBridge.change === undefined) {
+    throw new Error('Missing replacement slider handler')
+  }
 
   sliderBridge.change(new Event('input'), 60)
 
