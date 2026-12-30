@@ -79,7 +79,10 @@ pour un paquet et un pilote identiques. Les archives ont été vérifiées.
 Le reçu Safari est `18127775339`.
 
 Le regroupement sur la publication vérifiée intègre 145 ports et
-compte 898 fichiers JavaScript actifs. Le report de style hérité
+compte 898 fichiers JavaScript actifs. Son [premier précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52709451295)
+a repéré un dépassement du délai dans le test d’inférence Playwright.
+Les deux variantes du test partagent le même projet TypeScript avant
+la vérification complète du candidat. Le report de style hérité
 a récupéré sept suites de la sixième vague après rejeu. La septième
 vague valide cinq suites et 23 cas identiques, puis s’arrête sur
 le contrôle automatique du [groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52659517025).

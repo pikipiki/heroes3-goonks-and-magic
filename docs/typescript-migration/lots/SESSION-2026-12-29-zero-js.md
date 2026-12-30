@@ -2906,3 +2906,10 @@ si ce premier contrôle passe. Le suivi des chemins CLI reconnaît
 le chemin relatif résolu avec `fileURLToPath` et `import.meta.url`.
 Il laisse intacts les chemins dont les liaisons sont masquées.
 Les 145 renommages sont reconnus face à la version publiée.
+
+Le premier précontrôle du commit `79054d86f` signale un dépassement
+du délai de 20 secondes dans le test d’inférence des types Playwright
+au groupe de couverture 3. Les sources positive et négative partagent
+maintenant un programme de diagnostic initial. Le candidat garde son
+programme indépendant et l’assertion sur tous ses diagnostics. Le même
+précontrôle doit passer sur le commit corrigé avant qualification.
