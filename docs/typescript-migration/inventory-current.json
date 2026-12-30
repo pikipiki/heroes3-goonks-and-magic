@@ -13799,11 +13799,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/react-player-fixtures.mjs": {
-    "evidence": "tests/quality/src-ui-controls.dom.test.mjs:12 (import); tests/quality/src-ui-game-forms-media.dom.test.mjs:14 (import); tests/quality/src-ui-game-services.dom.test.mjs:11 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "tests/quality/react-test-policy.test.mts": {
     "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
     "owner": "quality",
@@ -14242,11 +14237,6 @@
   "tests/quality/src-ui-controls.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/src-ui-fixtures.mjs": {
-    "evidence": "tests/quality/src-ui-game-battle.dom.test.mjs:20 (import); tests/quality/src-ui-game-forms-media.dom.test.mjs:15 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
     "role": "active_test"
   },
   "tests/quality/src-ui-game-battle.dom.test.mjs": {
@@ -22188,7 +22178,7 @@
     "guardedReplay": {
       "tests": 5,
       "originalSha256": "666cd374d9ad4b647eaa2112ebb969e0cfeaa97d65c9394d58116369e7d48cea",
-      "candidateSha256": "78483c5f619fb893635c89282c58b3cef4ef649255d97990062c43a1f39c4c46",
+      "candidateSha256": "ca1847406ef576045114c906cce92c4494c965a3d47da38ddbd0e419b3acfc81",
       "assertionTraceSha256": "02b22f43bc96f68e1fe3ffbd018df64ae28c236efebd5acd1b26cf260c809751"
     }
   },
@@ -22538,6 +22528,30 @@
       "originalSha256": "8b1c0ec9843ed897b3fb0abeb69bd39f2644e2a10e42239ad6a3998c8ea6e83d",
       "candidateSha256": "aa02673f9df4191b0ea334de402c0efcb5e3838300a662a89958229d64db54c2",
       "assertionTraceSha256": "ab7fcbe7e493aa12f0d8c512ea3896310af3c09357018fc438d13496b2370a6b"
+    }
+  },
+  "tests/quality/react-player-fixtures.mts": {
+    "evidence": "Rejeu des suites appelantes avec 20 cas et 157 assertions identiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/react-player-fixtures.mjs",
+    "guardedReplay": {
+      "tests": 20,
+      "originalSha256": "6560211b22cc19d1bfde5dccba3cfaf5c1fb482a0534b427f47cc3a5e325676b",
+      "candidateSha256": "7e1b30389193652578a45b938b1329d8d23bcd5797df7758a4242376b23bf3c3",
+      "assertionTraceSha256": "24c505c8d825639e3084dfec12a33c563de22879abc18b58e8c071150ce50f0e"
+    }
+  },
+  "tests/quality/src-ui-fixtures.mts": {
+    "evidence": "Rejeu des suites appelantes avec 20 cas et 141 assertions identiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/src-ui-fixtures.mjs",
+    "guardedReplay": {
+      "tests": 20,
+      "originalSha256": "7db1fe4949ab059470b65f2af0324a58d9c83392ad6364dd49de76607b99580d",
+      "candidateSha256": "b97364fab133bddb102552f409e5dd68be7c38ac7360abfc1d7e4bf73e2df34a",
+      "assertionTraceSha256": "0522a21972ad5909cd6a8f1454050413fa7ad1221a8c08c3f569a5831559fd21"
     }
   }
 }

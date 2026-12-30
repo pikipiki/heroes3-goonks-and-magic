@@ -2952,7 +2952,7 @@
       "count": 1
     }
   },
-  "tests/quality/src-ui-fixtures.mjs": {
+  "tests/quality/src-ui-fixtures.mts": {
     "testing-library/no-unnecessary-act": {
       "count": 2
     }

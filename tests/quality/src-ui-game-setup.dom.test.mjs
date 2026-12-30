@@ -11,8 +11,8 @@ import {
   SearchFilterBar,
   TransferPanel,
 } from '../../src/components/game/setup-hero.mts'
-import { reactPlayer } from './react-player-fixtures.mjs'
-import { iconURL, renderInGameTheme } from './src-ui-fixtures.mjs'
+import { reactPlayer } from './react-player-fixtures.mts'
+import { iconURL, renderInGameTheme } from './src-ui-fixtures.mts'
 
 const namedButton = (area, name) => within(area).getByRole('button', { name })
 

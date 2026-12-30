@@ -42,7 +42,7 @@ import {
   renderInGameTheme,
   rerenderInGameTheme,
   setInputValue,
-} from './src-ui-fixtures.mjs'
+} from './src-ui-fixtures.mts'
 
 it('fits overflowing FittedText on ResizeObserver and window resize fallbacks', async () => {
   let observeCallback: () => void

@@ -10,7 +10,7 @@ import UpwardSelect from '../../src/components/material/UpwardSelect/UpwardSelec
 import { VerticalTabs } from '../../src/components/material/VerticalTabs/VerticalTabs.js'
 import { SplitButton } from '../../src/components/material/SplitButton/SplitButton.js'
 import { signalWindow } from './browser-signal-fixtures.mts'
-import { reactPlayer, inReact } from './react-player-fixtures.mjs'
+import { reactPlayer, inReact } from './react-player-fixtures.mts'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 

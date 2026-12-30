@@ -3951,3 +3951,26 @@ groupée. Le cinquième groupe automatisé n’a rien validé au premier passage
 Vérifier ses corrections. Le test de démarrage des notifications dépasse
 300 lignes après typage. Le garder en attente avec les lectures JSON
 des tests de reprise et de création tardive.
+
+## P08 et P09 — outils de test React, 30 décembre
+
+Sur `migration/p08-p09-apres-148-261230`, 47 conversions laissent
+703 fichiers actifs. Les 39 suites Vitest conservent 191 cas et
+1 037 assertions. Deux outils React partagés ont aussi été convertis.
+Les six modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les 439 tests ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Les cinq suites utilisant react-player-fixtures conservent leurs
+20 tests et 157 assertions. Les cinq qui utilisent src-ui-fixtures
+conservent leurs 20 tests et 141 assertions en série. Les deux groupes
+se recoupent, ne pas additionner ces résultats. En parallèle les
+réessais de waitFor ont donné 135 puis 140 assertions. Le rejeu en
+série vérifie chaque cas avant et après, sans modifier les attentes.
+Le contrôle des imports ne change que les extensions des deux outils.
+Le test de montage Material reste à part car un cas atteint 83 lignes
+une fois typé. La limite reste de 80 lignes. Continuer les anciens tests
+et attendre les résultats du cinquième groupe avant de les intégrer.
