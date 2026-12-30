@@ -3190,3 +3190,15 @@ et une liste de bâtiments absente. La comparaison après effacement
 confirme l’identité du code exécutable des cinq modules concernés
 et du double de test. Les neuf suites conservent 48 cas et
 301 assertions. Poursuivre avec la suite de détail du menu.
+
+Le détail du menu de construction porte la préparation à 57 ports
+et 839 fichiers JavaScript actifs. Ses sept cas et 59 assertions
+restent identiques. Poursuivre avec les doubles de combat tactile.
+
+La suite `timed-wait` conserve sa source JavaScript. Le candidat
+retenait une référence forte après l’annulation du signal. Le test
+de collecte a détecté cette rétention. La conversion de sa fixture
+mémoire passe le rejeu, mais le lint refuse l’appel d’une valeur
+externe affinée seulement en `Function`. Les deux candidats sont
+différés le temps de décrire un garde d’appel sûr et de limiter la
+durée de vie du signal.

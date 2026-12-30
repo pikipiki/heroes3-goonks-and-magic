@@ -1,5 +1,6 @@
 import { screen, within } from 'storybook/test'
 import { afterAll, afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { required } from '../../src/browser/required-value.mts'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mts'
 import {
@@ -10,6 +11,16 @@ import {
 } from './town-building-menu-fixtures.mts'
 import { openTownMenu } from './town-menu-player-fixtures.mts'
 import { stubCanvasContext } from './dialog-presentation-fixtures.mts'
+
+import type { Improvement } from '../../src/browser/town-building-model.mts'
+import type { ButtonControl } from './mobile-user-fixtures.types.mts'
+import type {
+  AssetWindow,
+  ImprovementState,
+  UpdateImprovement,
+} from './town-building-menu-detail.dom.test.types.mts'
+
+declare const window: AssetWindow
 
 afterAll(() => {
   restoreImageDecode()
@@ -38,7 +49,7 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-it('shows town investment costs and keeps the selected improvement focused', async () => {
+it('shows town investment costs and keeps the selected improvement focused', async (): Promise<void> => {
   const improvement = {
     current: 0,
     amount: 1000,
@@ -47,7 +58,7 @@ it('shows town investment costs and keeps the selected improvement focused', asy
     cost: [5, 0, 5, 0, 0, 5, 5000],
   }
 
-  const withImprovement = (changes, turn = true) =>
+  const withImprovement: ImprovementState = (changes, turn = true) =>
     sampleTownState({
       turn,
       buildings: sampleTownState().buildings.map((item) => {
@@ -63,9 +74,9 @@ it('shows town investment costs and keeps the selected improvement focused', asy
 
   const view = await openTownMenu({ initialState: withImprovement() })
 
-  const improve = () => view.player.button('Améliorer')
+  const improve: () => ButtonControl = () => view.player.button('Améliorer')
 
-  const update = (changes, turn) => {
+  const update: UpdateImprovement = (changes, turn) => {
     const state = withImprovement(changes, turn)
 
     view.setState(state)
@@ -77,6 +88,10 @@ it('shows town investment costs and keeps the selected improvement focused', asy
     screen.getByRole('tab', { name: /^Construits/u }),
   )
   await view.openBuilding('Fort')
+
+  if (view.body.textContent === null) {
+    throw new Error('Missing town building costs')
+  }
 
   expect(view.body.textContent.replace(/\s/g, '')).toContain('5000')
 
@@ -94,14 +109,14 @@ it('shows town investment costs and keeps the selected improvement focused', asy
     [{ affordable: false }, true],
     [{ availableToday: false }, true],
     [{}, false],
-  ]) {
+  ] satisfies [Partial<Improvement>, boolean][]) {
     update(changes, turn)
 
     expect(improve().disabled).toBe(true)
   }
 })
 
-it('navigates project prerequisites, steps, scroll restoration and back()', async () => {
+it('navigates project prerequisites, steps, scroll restoration and back()', async (): Promise<void> => {
   const state = sampleTownState()
   const view = await openTownMenu({
     initialState: state,
@@ -111,7 +126,8 @@ it('navigates project prerequisites, steps, scroll restoration and back()', asyn
 
   await view.menu.open()
 
-  const buildingList = () => within(view.body).getByRole('tabpanel')
+  const buildingList: () => HTMLElement = () =>
+    within(view.body).getByRole('tabpanel')
 
   buildingList().scrollTop = 73
   await view.openBuilding('Château')
@@ -121,7 +137,8 @@ it('navigates project prerequisites, steps, scroll restoration and back()', asyn
   expect(view.body.textContent).toContain('Croissance de base des créatures')
   expect(view.body.textContent).toContain('+100 %')
 
-  const project = () => view.player.button('ObjectifChâteau')
+  const project: () => ButtonControl = () =>
+    view.player.button('ObjectifChâteau')
 
   expect(project().getAttribute('aria-expanded')).toBe('true')
 
@@ -165,7 +182,7 @@ it('navigates project prerequisites, steps, scroll restoration and back()', asyn
   expect(view.sheet.dataset.buildingView).toBe('list')
 })
 
-it('builds a building, handles completion, timeout, built view and Grail install', async () => {
+it('builds a building, handles completion, timeout, built view and Grail install', async (): Promise<void> => {
   const limits = controlNetworkLimits()
   const state = sampleTownState()
   const view = await openTownMenu({ initialState: state })
@@ -214,7 +231,7 @@ it('builds a building, handles completion, timeout, built view and Grail install
   expect(view.closeSheet).toHaveBeenCalledTimes(2)
 })
 
-it('renders unlock route in fort mode, variant descriptions, creature benefit and state reasons', async () => {
+it('renders unlock route in fort mode, variant descriptions, creature benefit and state reasons', async (): Promise<void> => {
   const fortState = sampleTownState({
     mode: 'fort',
     buildings: sampleTownState().buildings.map((item) =>
@@ -296,15 +313,19 @@ it('renders unlock route in fort mode, variant descriptions, creature benefit an
   expect(build.disabled).toBe(true)
 
   await townView.player.user.click(build)
-  await townView.player.user.click(townView.title('Guilde des mages 1'))
+  await townView.player.user.click(
+    required(townView.title('Guilde des mages 1'), 'mage guild heading'),
+  )
 
   townView.setState(sampleTownState({ mode: 'map' }))
-  await townView.player.user.click(townView.title('Guilde des mages 1'))
+  await townView.player.user.click(
+    required(townView.title('Guilde des mages 1'), 'mage guild heading'),
+  )
 
   expect(townView.command).not.toHaveBeenCalled()
 })
 
-it('ignores a construction action left over after the engine changes screens', async () => {
+it('ignores a construction action left over after the engine changes screens', async (): Promise<void> => {
   const view = await openTownMenu()
 
   await view.menu.open()
@@ -321,7 +342,7 @@ it('ignores a construction action left over after the engine changes screens', a
   expect(view.closeSheet).not.toHaveBeenCalled()
 })
 
-it('replaces construction with the building visit action after engine confirmation', async () => {
+it('replaces construction with the building visit action after engine confirmation', async (): Promise<void> => {
   const initialState = sampleTownState({
     buildings: sampleTownState().buildings.map((item) =>
       item.id === 1
@@ -365,7 +386,7 @@ it('replaces construction with the building visit action after engine confirmati
   expect(view.command).toHaveBeenLastCalledWith(39, 1)
 })
 
-it('clears a stale remembered project when reopening after external build', async () => {
+it('clears a stale remembered project when reopening after external build', async (): Promise<void> => {
   const state = sampleTownState()
   const view = await openTownMenu({ initialState: state })
 
