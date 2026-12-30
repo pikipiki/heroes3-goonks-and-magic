@@ -19,9 +19,9 @@ const REPLAYED_QUALITY_TOOLS = new Set([
 function requiredImport(
   statement: Node,
   expectedSource: string,
-): statement is ImportDeclaration {
+): string | undefined {
   if (!typescript.isImportDeclaration(statement)) {
-    return false
+    return undefined
   }
 
   const path = statement.moduleSpecifier
@@ -31,20 +31,22 @@ function requiredImport(
   const named = clause?.namedBindings
   const valueImport = clause && !clause.isTypeOnly && !clause.name
   if (!allowedPath || !valueImport) {
-    return false
+    return undefined
   }
 
   if (!named || !typescript.isNamedImports(named)) {
-    return false
+    return undefined
   }
 
   const [binding] = named.elements
   const singleBinding = named.elements.length === 1 && binding
   if (!singleBinding || binding.isTypeOnly) {
-    return false
+    return undefined
   }
 
-  return !binding.propertyName && binding.name.text === 'required'
+  const importedName = binding.propertyName ?? binding.name
+
+  return importedName.text === 'required' ? binding.name.text : undefined
 }
 
 function directGuard(call: Node): call is CallExpression {
@@ -64,13 +66,14 @@ function guardCalls(
   previous: SourceFile,
   proposed: SourceFile,
   declaration: ImportDeclaration,
+  localName: string,
   insideAssertion: (node: Node) => boolean,
 ): CallExpression[] {
   const calls: CallExpression[] = []
   let invalid = false
 
   function visitPrevious(node: Node): void {
-    if (typescript.isIdentifier(node) && node.text === 'required') {
+    if (typescript.isIdentifier(node) && node.text === localName) {
       invalid = true
     }
 
@@ -82,7 +85,7 @@ function guardCalls(
       return
     }
 
-    if (typescript.isIdentifier(node) && node.text === 'required') {
+    if (typescript.isIdentifier(node) && node.text === localName) {
       const parent = node.parent
       const directCall = directGuard(parent) && parent.expression === node
       if (directCall && !insideAssertion(parent)) {
@@ -108,24 +111,38 @@ export function additionalRequiredGuardEdits(
   insideAssertion: (node: Node) => boolean,
 ): GuardEdit[] {
   const replayedQualityTool = REPLAYED_QUALITY_TOOLS.has(target)
-  const handoverTool = target === 'scripts/check-migration-handover.mts'
+  const replayedScriptTool = target === 'scripts/check-migration-handover.mts'
   const testGate = QUALITY_TEST.test(target) || replayedQualityTool
-  if (!handoverTool && !testGate) {
+  if (!replayedScriptTool && !testGate) {
     return []
   }
 
-  const expectedSource = handoverTool
+  const expectedSource = replayedScriptTool
     ? '../src/browser/required-value.mts'
     : REQUIRED_VALUE
-  const imports = proposed.statements.filter((statement) =>
-    requiredImport(statement, expectedSource),
-  )
-  const [declaration] = imports
-  if (imports.length !== 1 || !declaration) {
+  const imports = new Map<string, ImportDeclaration>()
+  for (const statement of proposed.statements) {
+    if (typescript.isImportDeclaration(statement)) {
+      const localName = requiredImport(statement, expectedSource)
+      if (localName) {
+        imports.set(localName, statement)
+      }
+    }
+  }
+
+  const [binding] = imports
+  if (imports.size !== 1 || !binding) {
     return []
   }
 
-  const calls = guardCalls(previous, proposed, declaration, insideAssertion)
+  const [localName, declaration] = binding
+  const calls = guardCalls(
+    previous,
+    proposed,
+    declaration,
+    localName,
+    insideAssertion,
+  )
   if (calls.length === 0) {
     return []
   }

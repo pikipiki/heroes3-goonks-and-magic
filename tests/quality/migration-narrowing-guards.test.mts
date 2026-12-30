@@ -155,6 +155,34 @@ test('allows an in-place checked value from the shared test guard', () => {
   ).toBeUndefined()
 })
 
+test('allows an in-place checked value with a distinct local binding', () => {
+  const source = `
+    const required = ['result']
+    remove(paths.pop(), required)
+  `
+  const candidate = `
+    import { required as requiredValue } from '../../src/browser/required-value.mts'
+    const required = ['result']
+    remove(requiredValue(paths.pop(), 'temporary path'), required)
+  `
+
+  expect(
+    guardedMigrationDifference(source, candidate, QUALITY_GUARD_TARGET),
+  ).toBeUndefined()
+})
+
+test('rejects an alias whose original binding could be shadowed', () => {
+  const source = 'function remove(requiredValue) { cleanup(paths.pop()) }'
+  const candidate = `
+    import { required as requiredValue } from '../../src/browser/required-value.mts'
+    function remove(requiredValue) { cleanup(requiredValue(paths.pop(), 'path')) }
+  `
+
+  expect(
+    guardedMigrationDifference(source, candidate, QUALITY_GUARD_TARGET),
+  ).toBeDefined()
+})
+
 test('rejects moving an unapproved guard import into the original path', () => {
   expect(
     guardedMigrationDifference(

@@ -732,5 +732,7 @@
   "tests/quality/mobile-battle-initial-snapshot.dom.test.mts id-length": 1,
   "tests/quality/radar-runtime-pointer.dom.test.mts id-denylist": 1,
   "tests/quality/radar-runtime-pointer.dom.test.mts func-style": 2,
-  "tests/quality/radar-runtime-pointer.dom.test.mts id-length": 1
+  "tests/quality/radar-runtime-pointer.dom.test.mts id-length": 1,
+  "tests/quality/menu-launch-screens.test.mts func-style": 1,
+  "tests/quality/scripts-transports-and-audit.test.mts id-length": 3
 }

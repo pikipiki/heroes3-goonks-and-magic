@@ -2830,3 +2830,19 @@ Les huit résultats publiables du pilote sont intégrés à la préparation.
 Elle compte 125 conversions et 918 fichiers JavaScript actifs. Les
 12 refus restent séparés. Reprendre en priorité les gardes de nettoyage
 de fichiers temporaires et les signatures des doubles réutilisés.
+
+Le garde partagé peut conserver un résultat indexé ou retiré d’une
+liste exactement dans son appel d’origine. Un alias d’import distinct
+est reconnu si aucune liaison antérieure ne peut le masquer. Les
+reprises locales des ressources du mod, des transports et de l’écran
+de lancement passent leurs 13 cas et 33 assertions. Elles portent
+le regroupement à 128 conversions et 915 JavaScript actifs. Elles
+restent comptées à part du résultat DeepSeek de 8 sur 20.
+
+Le nouveau pilote 52702230855 utilise 20 sources distinctes avec le
+garde partagé, 133 tests et 2 895 assertions de référence. Le même
+seuil de reprise des vagues reste à dix. Le brouillon du serveur de
+catalogue reste dans le worktree initial avec sa couverture à 100 %
+et ses quatre cas et 20 assertions. ESLint bloque encore son ancien
+ternaire imbriqué. La préparation se poursuit dans le worktree
+`/private/tmp/goonk-261230-p09-apres-pilote`.

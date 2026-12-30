@@ -1,12 +1,13 @@
+import { required } from '../../src/browser/required-value.mts'
 import filesystem from 'node:fs'
 import system from 'node:os'
 import path from 'node:path'
 import { afterEach, expect, it } from 'vitest'
 import { copyModAssets, listModAssets } from '../../scripts/mod-assets.mjs'
 
-const temporaryDirs = []
+const temporaryDirs: Array<string> = []
 
-function fixture() {
+function fixture(): { root: string; source: string; destination: string } {
   const root = filesystem.mkdtempSync(path.join(system.tmpdir(), 'mod-assets-'))
 
   temporaryDirs.push(root)
@@ -19,12 +20,15 @@ function fixture() {
   return { root, source, destination }
 }
 
-afterEach(() => {
+afterEach((): void => {
   while (temporaryDirs.length)
-    filesystem.rmSync(temporaryDirs.pop(), { recursive: true, force: true })
+    filesystem.rmSync(required(temporaryDirs.pop(), 'temporary directory'), {
+      recursive: true,
+      force: true,
+    })
 })
 
-it('copies only supported files and keeps nested paths with unrelated existing files intact', () => {
+it('copies only supported files and keeps nested paths with unrelated existing files intact', (): void => {
   const { source, destination } = fixture()
   const nested = path.join(source, 'nested')
 
@@ -83,7 +87,7 @@ it('copies only supported files and keeps nested paths with unrelated existing f
   ).toBe('{"updated":true}')
 })
 
-it('refuses non-directory sources and unsupported source entries', () => {
+it('refuses non-directory sources and unsupported source entries', (): void => {
   const { root, source } = fixture()
   const ordinary = path.join(root, 'file.txt')
 
@@ -103,7 +107,7 @@ it('refuses non-directory sources and unsupported source entries', () => {
   expect(() => listModAssets(source)).toThrow(/Unsupported mod entry/)
 })
 
-it('refuses destination paths blocked by files and refuses symlink overwrite', () => {
+it('refuses destination paths blocked by files and refuses symlink overwrite', (): void => {
   const { source, destination } = fixture()
 
   filesystem.writeFileSync(path.join(source, 'valid.txt'), 'fixture')
@@ -128,7 +132,7 @@ it('refuses destination paths blocked by files and refuses symlink overwrite', (
   expect(filesystem.readFileSync(sentinel, 'utf8')).toBe('unchanged')
 })
 
-it('creates an absent destination root for a valid file', () => {
+it('creates an absent destination root for a valid file', (): void => {
   const { source, destination } = fixture()
 
   filesystem.writeFileSync(path.join(source, 'valid.txt'), 'fixture')

@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import crypto from 'node:crypto'
 import nodeFs from 'node:fs'
 import nodeOs from 'node:os'
@@ -5,10 +6,11 @@ import path from 'node:path'
 import { afterEach, expect, it } from 'vitest'
 import { auditUILanguages } from '../../scripts/audit/ui-languages.mjs'
 import { verifyAssetTransports } from '../../scripts/verify-asset-transports.mjs'
+import type { BinaryLike } from 'node:crypto'
 
-const temporaryDirs = []
+const temporaryDirs: Array<string> = []
 
-function makeTempDir() {
+function makeTempDir(): string {
   const dir = nodeFs.mkdtempSync(
     path.join(nodeOs.tmpdir(), 'goonk-transport-test-'),
   )
@@ -18,17 +20,20 @@ function makeTempDir() {
   return dir
 }
 
-function sha256(bytes) {
+function sha256(bytes: BinaryLike): string {
   return crypto.createHash('sha256').update(bytes).digest('hex')
 }
 
-afterEach(() => {
+afterEach((): void => {
   while (temporaryDirs.length) {
-    nodeFs.rmSync(temporaryDirs.pop(), { recursive: true, force: true })
+    nodeFs.rmSync(required(temporaryDirs.pop(), 'temporary directory'), {
+      recursive: true,
+      force: true,
+    })
   }
 })
 
-it('verifies direct, split, packed and >16-descriptor asset transports and detects mismatches', () => {
+it('verifies direct, split, packed and >16-descriptor asset transports and detects mismatches', (): void => {
   const dir = makeTempDir()
   const directBytes = Buffer.from('direct-data')
   const directHash = sha256(directBytes)
@@ -115,7 +120,7 @@ it('verifies direct, split, packed and >16-descriptor asset transports and detec
   expect(summary.logicalBytes).toBeGreaterThan(0)
 })
 
-it('verifies chunk-only transports and rejects path escape or conflicting direct aliases', () => {
+it('verifies chunk-only transports and rejects path escape or conflicting direct aliases', (): void => {
   const dir = makeTempDir()
   const directBytes = Buffer.from('direct-data')
   const directHash = sha256(directBytes)
@@ -192,7 +197,7 @@ it('verifies chunk-only transports and rejects path escape or conflicting direct
   ).toThrow(/Conflicting direct asset alias/)
 })
 
-it('runs UI language audit over frontend sources', () => {
+it('runs UI language audit over frontend sources', (): void => {
   const report = auditUILanguages()
 
   expect(report.files).toBeGreaterThan(100)

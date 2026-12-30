@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import { runInNewContext } from 'node:vm'
 import { afterEach, expect, it, vi } from 'vitest'
 import { createMenuLaunch } from '../../web/menu-launch.mjs'
@@ -5,15 +6,20 @@ import { fixtureMarkup } from '../../work/browser-tests/material-matrix-routes.m
 import { sendState } from './mobile-fixtures.mjs'
 import { finishLaunch } from '../../work/browser-tests/menu-launch-screen-cases.mjs'
 
-const connecting = (launchAction) => ({ mode: 'connecting', launchAction })
+const connecting = (
+  launchAction: number,
+): { mode: 'connecting'; launchAction: number } => ({
+  mode: 'connecting',
+  launchAction,
+})
 
-it.each([
+it.each<[20 | 23 | 47, 'load' | 'campaign' | 'map']>([
   [20, 'load'],
   [23, 'campaign'],
   [47, 'map'],
 ])(
   'ends launch %i as the engine does before showing %s',
-  (launchAction, mode) => {
+  (launchAction, mode): void => {
     const launch = createMenuLaunch()
     const previous = connecting(launchAction)
 
@@ -46,13 +52,23 @@ it('refuses a connection whose destination the engine never publishes', () => {
 it('lets the matrix page publish the missing screen before the requested one', () => {
   vi.stubGlobal('window', new EventTarget())
 
-  const shown = []
-  const [, script] = /<script>(.*?)<\/script>/su.exec(fixtureMarkup(false))
+  const shown: Array<string | undefined> = []
+  const match = /<script>(.*?)<\/script>/su.exec(fixtureMarkup(false))
 
-  runInNewContext(script, { window, CustomEvent })
-  window.addEventListener('goonk-state', ({ detail }) =>
-    shown.push(detail.mode),
-  )
+  if (match === null) {
+    throw new Error('Missing script markup')
+  }
+
+  const [, script] = match
+
+  runInNewContext(required(script, 'fixture script'), { window, CustomEvent })
+  window.addEventListener('goonk-state', ({ detail }): number => {
+    if (detail === null) {
+      throw new Error('Missing event detail')
+    }
+
+    return shown.push(detail.mode)
+  })
 
   for (const detail of [connecting(20), { mode: 'load' }, { mode: 'campaign' }])
     sendState(detail)
