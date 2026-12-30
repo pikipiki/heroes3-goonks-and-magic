@@ -19,7 +19,11 @@ export const phrases = {
   },
 }
 
-export function fixture(locale, state, acknowledgement) {
+export function fixture(
+  locale: string,
+  state: ReturnType<typeof scenario>['state'],
+  acknowledgement: string,
+): string {
   return `<!doctype html><html class="goonk-mobile" lang="${locale}">
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/web/mobile.css"><link rel="stylesheet" href="/web/h3-theme.css">
@@ -63,7 +67,7 @@ export function fixture(locale, state, acknowledgement) {
     </script>`
 }
 
-export function scenario(kind, names) {
+export function scenario(kind: string, names: typeof phrases.en) {
   if (kind === 'numeric-answer') {
     return {
       state: {

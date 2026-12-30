@@ -2241,3 +2241,13 @@ le strict qualité, les signaux du navigateur et G0. Aucun fichier
 gelé n’a changé. L’inventaire préparé compte 1040 fichiers JavaScript
 actifs. Rejouer les variantes multijoueur, combat stratégique et
 recrutement groupé sur le lot complet avant publication.
+
+Les fixtures des réponses de campagne et des accusés de notification
+passent en TypeScript avec leurs comparateurs existants. Les preuves
+G2 suivent les nouveaux fichiers et la déclaration du contrat de
+requête. Les deux AST exécutables et les cinq accès de script par
+fixture sont identiques. Les 18 cas G2 et scripts embarqués, le
+strict qualité, les signaux du navigateur et G0 passent. Aucun
+fichier gelé n’a changé. L’inventaire préparé compte 1038 fichiers
+JavaScript actifs. Rejouer les deux témoins visuels avec les trois
+variantes mobiles lors de la qualification de ce lot.

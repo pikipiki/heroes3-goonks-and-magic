@@ -967,7 +967,7 @@
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
-        "work/browser-tests/campaign-replies-fixture.mjs",
+        "work/browser-tests/campaign-replies-fixture.mts",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
       ]
@@ -1040,7 +1040,8 @@
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
-        "work/browser-tests/hosted-alert-ack-fixture.mjs",
+        "work/browser-tests/hosted-alert-ack-fixture.mts",
+        "work/browser-tests/hosted-alert-ack-fixture.types.mts",
         "work/browser-tests/settled-capture.mts",
         "work/browser-tests/stable-capture.mjs"
       ]

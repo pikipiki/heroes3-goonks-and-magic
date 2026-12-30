@@ -16458,10 +16458,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/campaign-replies-fixture.mjs": {
-    "evidence": "work/browser-tests/campaign-replies-compare.mjs (import); classification evidence, execution proof separate",
+  "work/browser-tests/campaign-replies-fixture.mts": {
+    "evidence": "work/browser-tests/campaign-replies-compare.mjs (import); qualification en attente sur le prochain lot",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/campaign-replies-fixture.mjs"
   },
   "work/browser-tests/campaign-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:6 (import); classification evidence, execution proof separate",
@@ -16629,10 +16630,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/hosted-alert-ack-fixture.mjs": {
-    "evidence": "work/browser-tests/hosted-alert-ack-compare.mjs (import); classification evidence, execution proof separate",
+  "work/browser-tests/hosted-alert-ack-fixture.mts": {
+    "evidence": "work/browser-tests/hosted-alert-ack-compare.mjs (import); qualification en attente sur le prochain lot",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/hosted-alert-ack-fixture.mjs"
   },
   "work/browser-tests/hosted-battle-native-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
