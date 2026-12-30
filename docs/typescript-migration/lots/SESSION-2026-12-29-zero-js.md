@@ -2190,3 +2190,15 @@ Le workflow d’origine a exécuté le parcours sur iPhone. Le workflow
 du lot publié a vérifié l’égalité du paquet et du pilote. Le filtre
 de style et les 18 ports suivants restent dans la préparation du
 prochain lot. Regrouper 150 à 200 ports validés avant publication.
+
+## Clôture de la sixième vague P09
+
+Sept suites et 43 cas sont validés au rejeu avec le report de style.
+Le port du témoin Sulfide est le dernier résultat accepté.
+Le regroupement `migration/zero-js-prochain-sur-publication-261230`
+pointe sur `d56f3fb66` depuis `ea4532190`. Les 19 renommages
+conservent leur AST, aucun fichier gelé n’a changé, et les 21 cas
+ciblés, le strict, les références et G0 passent. La branche prépare
+1024 fichiers JavaScript actifs. Le
+[premier groupe de la septième vague](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52655053064)
+est lancé après reçu de réconciliation.

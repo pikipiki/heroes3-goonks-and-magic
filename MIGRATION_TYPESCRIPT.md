@@ -19,12 +19,13 @@ Il reste 1043 fichiers JavaScript actifs sur `main`.
 pour un paquet et un pilote identiques. Les archives ont été vérifiées.
 Le reçu Safari est `18127775339`.
 
-La préparation P09 `migration/zero-js-prochain-lot-261230` est à
-`c30010a72`, avec 18 ports et 1025 fichiers JavaScript actifs.
-La rattacher à la publication vérifiée. Le report de style hérité
-a récupéré six suites de la sixième vague. Le dernier groupe de
-corrections de cette vague tourne. Les vagues 7 à 10 ont des
-sélections distinctes et attendent les reçus de la vague précédente.
+La préparation P09 `migration/zero-js-prochain-sur-publication-261230`
+est rattachée à `ea4532190`. Elle pointe sur `d56f3fb66` avec
+19 ports et 1024 fichiers JavaScript actifs. La sixième vague est
+close avec sept suites et 43 cas rejoués à l’identique.
+La [septième vague](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52655053064)
+tourne avec le nouveau prompt. Les vagues 8 à 10 attendent les reçus
+de leur vague précédente.
 La branche des vagues `migration/zero-js-tools-ready-261229` pointe sur
 `bf48ba545`. Les types des
 fixtures réduisent de 657 les diagnostics sur 27 suites mobiles. Les
