@@ -3559,3 +3559,29 @@ restent à traiter. Reprendre les contrats des autres parcours navigateur
 et les corrections du deuxième groupe DeepSeek, en cours sur `52777231607`
 au dernier contrôle. Il manque 31 conversions pour atteindre 150 avant
 qualification complète, publication groupée et vérification Safari.
+
+## Services de ville, construction et barre du héros
+
+La préparation atteint 122 ports et 774 fichiers JavaScript actifs.
+Sur Chromium en français à 430 px, les 17 scénarios de ville en mode
+stable, forge comprise, produisent des rapports identiques, sans
+anomalie. Les services gardent 25 assertions et la construction 22.
+Le parcours de la barre du héros garde ses 82 assertions sur les cinq
+formats paysage dans Chromium et WebKit. Le lanceur de reprise résout
+le nouveau chemin TypeScript. Les 29 références obsolètes de la matrice
+des parcours et le nouveau chemin de la barre sont à jour. Les 11 tests
+du contrat des parcours gardent 30 assertions avec la barre en JS puis
+en TS. Types stricts, style, formatage et inventaire vérifiés. Les
+1 063 chemins gelés restent intacts.
+
+Avant qualification, vérifier les liaisons historiques ERA. Le fichier
+`scripts/era-bridge/compatibility/source-bindings.json` cite encore
+`tests/era-roster-options.test.mjs`. Le port a deux gardes et sa preuve
+de rejeu est dans l’inventaire. Le reçu réservé au simple effacement des
+types ne le couvre pas. Préserver les empreintes historiques et vérifier
+les autres références des douze suites ERA avec gardes.
+
+La première correction DeepSeek `52777231607` n’a ajouté aucun port.
+La deuxième `52781364290` est en cours. Rejouer les candidats admis
+et poursuivre les groupes de vingt sous dix réussites. Il manque 28
+ports avant le seuil de 150 pour qualification, Pages et Safari.

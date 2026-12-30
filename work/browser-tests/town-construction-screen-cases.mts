@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
 
+import type { Locator, Page } from 'playwright'
+import type {} from './material-matrix-globals.d.mts'
+
 const nest = {
   id: 150,
   key: 'goonk:dwellingLvl8',
@@ -50,11 +53,11 @@ export const constructionScreenCases = [
 ]
 
 async function showRequiredBuilding(
-  menu,
-  available,
-  locked,
-  followPrerequisite,
-) {
+  menu: Locator,
+  available: Locator,
+  locked: Locator,
+  followPrerequisite: boolean,
+): Promise<void> {
   await available.waitFor()
   await menu.locator('.building-locked [data-ui-accordion-summary]').tap()
   await menu.locator('.building-locked .MuiCollapse-entered').waitFor()
@@ -79,15 +82,31 @@ async function showRequiredBuilding(
   assert(await menu.page().locator('[data-building-action]').isEnabled())
 }
 
-async function showProjectProgress(page, menu, available, locked, action) {
+async function showProjectProgress(
+  page: Page,
+  menu: Locator,
+  available: Locator,
+  locked: Locator,
+  action: Locator,
+): Promise<void> {
   await showRequiredBuilding(menu, available, locked, true)
   await action.tap()
   await page.waitForFunction(
     ({ nestId, royalNestId }) => {
       const snapshot = window.goonkMobileState
+
+      if (snapshot === undefined) {
+        throw new Error('Missing town state')
+      }
+
+      if (snapshot.buildings === undefined) {
+        throw new Error('Missing town buildings')
+      }
+
       if (
         snapshot.buildings.some(
-          (building) => building.id === nestId && building.built,
+          (building: Record<'id', number> & { built?: boolean }) =>
+            building.id === nestId && building.built,
         )
       )
         return true
@@ -133,7 +152,10 @@ async function showProjectProgress(page, menu, available, locked, action) {
   )
 }
 
-export async function showTownConstructionScreen(page, screen) {
+export async function showTownConstructionScreen(
+  page: Page,
+  screen: string,
+): Promise<void> {
   if (!screen.startsWith('town-construction-')) return
   const activeSheet = page.locator(
     '.mobile-sheet [data-ui=close-sheet]:visible',

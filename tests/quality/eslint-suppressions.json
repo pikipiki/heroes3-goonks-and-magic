@@ -6302,7 +6302,7 @@
       "count": 18
     }
   },
-  "work/browser-tests/town-construction-screen-cases.mjs": {
+  "work/browser-tests/town-construction-screen-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 5
     },
@@ -6366,7 +6366,7 @@
       "count": 9
     }
   },
-  "work/browser-tests/town-service-screen-cases.mjs": {
+  "work/browser-tests/town-service-screen-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 6
     },

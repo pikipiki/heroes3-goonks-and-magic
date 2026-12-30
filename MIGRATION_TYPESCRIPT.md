@@ -95,8 +95,12 @@ simultanés et deux corrections par fichier.
 
 ## Reprise immédiate de P08 et P09
 
-La préparation sur `379183283` réunit 119 ports et laisse
-777 fichiers JavaScript actifs. Les 18 scénarios des cinq modules
+La préparation sur `379183283` réunit 122 ports et laisse
+774 fichiers JavaScript actifs. Les services et la construction
+en ville conservent 47 assertions sur 17 scénarios Chromium.
+La barre du héros garde 82 assertions sur cinq formats dans deux
+navigateurs. Les 11 tests des parcours passent après correction des
+chemins. Vérifier la liaison ERA de `era-roster-options` avant publication. Les 18 scénarios des cinq modules
 de la matrice conservent 84 assertions sous Chromium en français
 à 430 px. Le mana conserve 5 cas Node et 22 assertions. Les quatre suites de lecture XHR,
 de décodage DEF, de génération de ressources et de compatibilité ERA

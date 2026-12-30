@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
-import { townServiceScreenCases } from './town-service-screen-cases.mjs'
+import { townServiceScreenCases } from './town-service-screen-cases.mts'
 import { assertScreenIdentity } from './screen-identity-cases.mts'
 import { assertTavernScreen, tavernScreenCases } from './tavern-screen-cases.mts'
 import { assertOnlineLobbyRemount, assertOnlineNotice, onlineNoticeScreenCases } from './online-notice-screen-cases.mts'
-import { constructionScreenCases, showTownConstructionScreen } from './town-construction-screen-cases.mjs'
+import { constructionScreenCases, showTownConstructionScreen } from './town-construction-screen-cases.mts'
 import { assertCampaignClose, assertCampaignDialog, assertCampaignDialogReceipt, assertCampaignScreen, campaignDialogScreenCases, campaignScreenCases } from './campaign-screen-cases.mjs'
 import {
   commanderLevelScreenCases,

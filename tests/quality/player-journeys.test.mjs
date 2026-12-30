@@ -16,7 +16,7 @@ const matrix = JSON.parse(
   context.read('docs/typescript-migration/player-journeys.json'),
 )
 const suitePath = 'tests/quality/quality-journeys.sh'
-const mapRail = 'work/browser-tests/map-rail-fit-e2e.mjs'
+const mapRail = 'work/browser-tests/map-rail-fit-e2e.mts'
 
 function altered(change) {
   const copy = structuredClone(matrix)

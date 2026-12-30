@@ -5,6 +5,9 @@ import {
   savedLanguage,
 } from './engine-bridge-fixture.mjs'
 
+import type { Locator, Page } from 'playwright-core'
+import type { FrameEdges } from './map-rail-fit-e2e.types.mts'
+
 const viewports = [
   { width: 716, height: 223 },
   { width: 716, height: 279 },
@@ -12,7 +15,11 @@ const viewports = [
   { width: 873, height: 430 },
   { width: 932, height: 430 },
 ]
-const heroNames = ['Gardien de Bubu', 'Gardien de DioupDioup', 'Gretchin']
+const heroNames: [string, string, string] = [
+  'Gardien de Bubu',
+  'Gardien de DioupDioup',
+  'Gretchin',
+]
 const mapState = {
   mode: 'map',
   turn: true,
@@ -33,8 +40,13 @@ const mapState = {
   })),
 }
 
-async function edges(locator) {
+async function edges(locator: Locator): Promise<FrameEdges> {
   const box = await locator.boundingBox()
+
+  if (box === null) {
+    throw new Error('Missing map control bounds')
+  }
+
   return {
     left: box.x,
     top: box.y,
@@ -43,7 +55,7 @@ async function edges(locator) {
   }
 }
 
-function overlaps(first, second) {
+function overlaps(first: FrameEdges, second: FrameEdges): boolean {
   const width =
     Math.min(first.right, second.right) - Math.max(first.left, second.left)
   const height =
@@ -51,7 +63,7 @@ function overlaps(first, second) {
   return width > 1 && height > 1
 }
 
-async function checkCalendar(page, size) {
+async function checkCalendar(page: Page, size: string): Promise<void> {
   const calendar = page.getByRole('button', { name: /^Jour 1 / })
   const frame = await edges(calendar)
   for (const text of ['1J 1S 1M', 'Recrues', '7 j']) {
@@ -63,7 +75,7 @@ async function checkCalendar(page, size) {
   }
 }
 
-async function checkHero(navigation, size) {
+async function checkHero(navigation: Locator, size: string): Promise<void> {
   const card = navigation.getByRole('button', {
     name: /^Gardien de Bubu/,
     pressed: true,

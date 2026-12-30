@@ -16762,11 +16762,6 @@
     "owner": "quality",
     "role": "removed"
   },
-  "work/browser-tests/map-rail-fit-e2e.mjs": {
-    "evidence": ".github/workflows/pages.yml:178 (explicit path); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "work/browser-tests/map-rail-layout-e2e.mjs": {
     "evidence": "Parcours de l’ancien menu déroulant des héros, retiré avec ce menu : lots/G4-styles-masquants-2026-12-22.md",
     "owner": "quality",
@@ -17516,11 +17511,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/town-construction-screen-cases.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:5 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "work/browser-tests/town-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
@@ -17549,11 +17539,6 @@
   "work/browser-tests/town-purchases-native-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/ville-1.txt; classification evidence, execution proof separate",
     "owner": "quality",
-    "role": "active_test"
-  },
-  "work/browser-tests/town-service-screen-cases.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:2 (import); work/browser-tests/material-screen-matrix-e2e.mjs:1 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
     "role": "active_test"
   },
   "work/browser-tests/troop-actions-layout-e2e.mjs": {
@@ -21990,6 +21975,42 @@
       "candidateSha256": "ae8ce2b24b96fa29cb5236c335eed3272762f8df5a026d526d018aa5a7c643aa",
       "tests": 3,
       "assertionTraceSha256": "5e7994a257d881722b91b44ee0adce4785ae6ee27dc2f081e255204344d4efa6"
+    }
+  },
+  "work/browser-tests/town-service-screen-cases.mts": {
+    "evidence": "Chromium FR 430 px, 10 scénarios, 25 assertions et géométrie identiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/town-service-screen-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "9f4c75ca3087e082cb99db754b04c828ce66de7798ba994046b2afa00669a465",
+      "candidateSha256": "571125864cfde2391eecce949cf11f0b95413020f5d6157e1a44046edf1b62f0",
+      "tests": 10,
+      "assertionTraceSha256": "96c945f97b71a9fda950b5f042ffbc4f107fa150f59f0852be703fe95b4346ee"
+    }
+  },
+  "work/browser-tests/town-construction-screen-cases.mts": {
+    "evidence": "Chromium FR 430 px, 7 scénarios, 22 assertions et géométrie identiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/town-construction-screen-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "fe01d50a997e2ac2abd6786ffccdc0bbd1d801438b4a1fcec464ca00b3bce2f2",
+      "candidateSha256": "b49d93be0d9ea05dd8e18ceacaf438102bafbe20b63caf9b947cab2dfaff48d0",
+      "tests": 7,
+      "assertionTraceSha256": "32ccccb7c5e5a45892fd82485fd1e962e7b1afe224c1ebf98821d4958991da4f"
+    }
+  },
+  "work/browser-tests/map-rail-fit-e2e.mts": {
+    "evidence": "Cinq formats paysage sous Chromium et WebKit, 82 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/map-rail-fit-e2e.mjs",
+    "guardedReplay": {
+      "originalSha256": "8be4c9a8bb20b41c9143e2bb5980858a87b621cb87b2cb02ee7fb40d5c317007",
+      "candidateSha256": "cb3ed437f226207d5c6611a6371a768cfed0f856ac2f7b265e26842a253fea9e",
+      "tests": 10,
+      "assertionTraceSha256": "c7aead1c6562786776ec7b9b227fb49e80c8584d2a96900323465dfe0029614d"
     }
   }
 }

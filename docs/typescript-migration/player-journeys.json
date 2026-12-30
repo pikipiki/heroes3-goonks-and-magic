@@ -175,7 +175,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/offline-release-refresh.test.mjs",
+            "file": "tests/quality/offline-release-refresh.test.mts",
             "test": "stays idle without service worker, isolation, network or controller"
           }
         ]
@@ -212,12 +212,12 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/offline-release-refresh.test.mjs",
+            "file": "tests/quality/offline-release-refresh.test.mts",
             "test": "asks a waiting release to activate and reloads when it takes control"
           },
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-mounted-shell.dom.test.mjs",
+            "file": "tests/quality/mobile-mounted-shell.dom.test.mts",
             "test": "keeps an update notice on screen until another message replaces it"
           }
         ]
@@ -226,7 +226,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/offline-release-refresh.test.mjs",
+            "file": "tests/quality/offline-release-refresh.test.mts",
             "test": "warns when registration fails and reports no update"
           }
         ]
@@ -235,7 +235,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/offline-release-refresh.test.mjs",
+            "file": "tests/quality/offline-release-refresh.test.mts",
             "test": "returns false or reloads when the release declines or does not answer"
           }
         ]
@@ -244,7 +244,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/offline-release-refresh.test.mjs",
+            "file": "tests/quality/offline-release-refresh.test.mts",
             "test": "waits for a downloading release, then reloads if it took control"
           }
         ]
@@ -544,7 +544,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-viewport-compatibility.dom.test.mjs",
+            "file": "tests/quality/mobile-viewport-compatibility.dom.test.mts",
             "test": "drops a held button press when the window is resized"
           }
         ]
@@ -579,7 +579,7 @@
         "proof": [
           {
             "job": "node",
-            "file": "tests/menu-launch.test.mjs",
+            "file": "tests/menu-launch.test.mts",
             "test": "Native error dialogs are shown and stop the loading indicator"
           },
           {
@@ -600,7 +600,7 @@
         "proof": [
           {
             "job": "node",
-            "file": "tests/menu-launch.test.mjs",
+            "file": "tests/menu-launch.test.mts",
             "test": "Explicit retries start fresh without losing hosting path or user preferences"
           }
         ]
@@ -702,7 +702,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-random-map.dom.test.mjs",
+            "file": "tests/quality/mobile-random-map.dom.test.mts",
             "test": "locks random map actions until native confirmation and recovers from timeout"
           },
           {
@@ -962,7 +962,7 @@
           },
           {
             "job": "node",
-            "file": "tests/menu-launch.test.mjs",
+            "file": "tests/menu-launch.test.mts",
             "test": "Completing a campaign mission can reconnect directly into scenario selection"
           }
         ]
@@ -1092,7 +1092,7 @@
         "proof": [
           {
             "job": "node",
-            "file": "tests/high-score-presentation.test.mjs",
+            "file": "tests/high-score-presentation.test.mts",
             "test": "campaign ending shows native completion, score and editable player name"
           }
         ]
@@ -1101,7 +1101,7 @@
         "proof": [
           {
             "job": "node",
-            "file": "tests/high-score-presentation.test.mjs",
+            "file": "tests/high-score-presentation.test.mts",
             "test": "defeat has one continue action and no score entry form"
           }
         ]
@@ -1405,7 +1405,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/locale-state.test.mjs",
+            "file": "tests/quality/locale-state.test.mts",
             "test": "initializes from localStorage when available and defaults to en on errors or other values"
           }
         ]
@@ -1499,7 +1499,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/map-settings.test.mjs",
+            "file": "tests/quality/map-settings.test.mts",
             "test": "syncs saved preferences, observes native updates and persists changes"
           }
         ]
@@ -1648,7 +1648,7 @@
           },
           {
             "job": "journeys",
-            "file": "work/browser-tests/map-rail-fit-e2e.mjs"
+            "file": "work/browser-tests/map-rail-fit-e2e.mts"
           }
         ]
       },
@@ -1656,7 +1656,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-map-accessibility.dom.test.mjs",
+            "file": "tests/quality/mobile-map-accessibility.dom.test.mts",
             "test": "ignores a tap in the minimap border and centers the playable region"
           }
         ]
@@ -1674,7 +1674,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-map-accessibility.dom.test.mjs",
+            "file": "tests/quality/mobile-map-accessibility.dom.test.mts",
             "test": "labels the English aerial view and restores hero centering after its receipt"
           }
         ]
@@ -1710,7 +1710,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-map-accessibility.dom.test.mjs",
+            "file": "tests/quality/mobile-map-accessibility.dom.test.mts",
             "test": "explains an empty town list before opening the first town on the map"
           }
         ]
@@ -1769,7 +1769,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-town-command-guards.dom.test.mjs",
+            "file": "tests/quality/mobile-town-command-guards.dom.test.mts",
             "test": "rejects a queued adventure action when the hero and castle disappear"
           },
           {
@@ -2487,7 +2487,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/dialog-presentation-commander-lifecycle.dom.test.mjs",
+            "file": "tests/quality/dialog-presentation-commander-lifecycle.dom.test.mts",
             "test": "removes the skill chooser in the tree and remounts it on return"
           }
         ]
@@ -2652,7 +2652,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/town-building-menu-detail.dom.test.mjs",
+            "file": "tests/quality/town-building-menu-detail.dom.test.mts",
             "test": "builds a building, handles completion, timeout, built view and Grail install"
           }
         ]
@@ -2675,7 +2675,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-town-command-guards.dom.test.mjs",
+            "file": "tests/quality/mobile-town-command-guards.dom.test.mts",
             "test": "returns from a building detail to the list before closing the construction sheet"
           }
         ]
@@ -2684,7 +2684,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/town-building-menu-lifecycle.dom.test.mjs",
+            "file": "tests/quality/town-building-menu-lifecycle.dom.test.mts",
             "test": "keeps an unfinished project in its own town across sheet closures"
           }
         ]
@@ -3361,7 +3361,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-battle-touch-boundary.dom.test.mjs",
+            "file": "tests/quality/mobile-battle-touch-boundary.dom.test.mts",
             "test": "explains the exhausted magic turn in English and sends nothing when an enemy is selected"
           }
         ]
@@ -3437,7 +3437,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-battle-touch-boundary.dom.test.mjs",
+            "file": "tests/quality/mobile-battle-touch-boundary.dom.test.mts",
             "test": "waits for the native tactics receipt before offering placement controls"
           }
         ]
@@ -3590,7 +3590,7 @@
         "proof": [
           {
             "job": "node",
-            "file": "tests/battle-autocombat.test.mjs",
+            "file": "tests/battle-autocombat.test.mts",
             "test": "Stopping autocombat is also idempotent and survives temporarily unavailable controls"
           }
         ]
@@ -3599,7 +3599,7 @@
         "proof": [
           {
             "job": "node",
-            "file": "tests/battle-autocombat.test.mjs",
+            "file": "tests/battle-autocombat.test.mts",
             "test": "A single press survives a native transition and retries the same desired state until acknowledged"
           }
         ]
@@ -3762,7 +3762,7 @@
         "proof": [
           {
             "job": "node",
-            "file": "tests/battle-inspection.test.mjs",
+            "file": "tests/battle-inspection.test.mts",
             "test": "inspection is available only in a stable manual battle phase"
           }
         ]
@@ -4215,7 +4215,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hosted-turn-notifications-permissions.dom.test.mjs",
+            "file": "tests/quality/hosted-turn-notifications-permissions.dom.test.mts",
             "test": "waits for explicit consent with %s and ignores repeat presses"
           }
         ]

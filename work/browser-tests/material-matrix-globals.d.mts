@@ -8,6 +8,6 @@ declare global {
   >[]
 
   interface Window {
-    readonly calls: typeof calls
+    readonly calls: typeof calls & { length: number }
   }
 }

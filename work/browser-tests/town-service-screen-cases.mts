@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
 
+import type { Page } from 'playwright'
+import type {} from './material-matrix-globals.d.mts'
+
 const players = Array.from({ length: 8 }, (_unused, color) => ({
   color,
   hero: color === 7 ? 'Solmyr' : 'Gardien de Maille Maille',
@@ -95,7 +98,10 @@ export const townServiceScreenCases = [
   ['town-army-split', armyTown],
 ]
 
-export async function showTownArmyScreen(page, screen) {
+export async function showTownArmyScreen(
+  page: Page,
+  screen: string,
+): Promise<void> {
   if (!screen.startsWith('town-army-')) return
 
   const command = page.locator('[data-ui=army]')
@@ -130,12 +136,15 @@ export async function showTownArmyScreen(page, screen) {
   }
 }
 
-export async function assertTownServiceScreen(page, screen) {
+export async function assertTownServiceScreen(
+  page: Page,
+  screen: string,
+): Promise<void> {
   if (screen.startsWith('thieves-')) {
     const tabs = page.locator(
       '.town-service[data-kind=thieves-guild] .guild-view-tabs',
     )
-    const activeTabs = {
+    const activeTabs: Record<string, string> = {
       'thieves-rankings': 'guild-tab-rankings',
       'thieves-profiles': 'guild-tab-intelligence',
       'thieves-radar': 'guild-tab-radar',
@@ -178,7 +187,11 @@ export async function assertTownServiceScreen(page, screen) {
   }
 }
 
-export async function assertTownServiceRemount(page, screen, state) {
+export async function assertTownServiceRemount(
+  page: Page,
+  screen: string,
+  state: object,
+): Promise<void> {
   const panel = page.locator('.town-service')
   const previousClose = await panel
     .getByRole('button', { name: /^(?:Close|Fermer)$/u })
@@ -188,6 +201,10 @@ export async function assertTownServiceRemount(page, screen, state) {
   })
   await panel.waitFor({ state: 'detached' })
   await previousClose.evaluate((button) => {
+    if (!(button instanceof HTMLElement)) {
+      throw new Error('Missing town service control')
+    }
+
     const callsBefore = window.calls.length
     button.click()
     if (window.calls.length !== callsBefore)

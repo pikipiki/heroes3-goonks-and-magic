@@ -1,5 +1,5 @@
-import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';import{assertScreenReceipt,assertSupplementalScreen,isSupplementalScreen,matrixCasesFor,matrixViewports,stateFor}from'./material-screen-cases.mjs';import{inspectMaterialPage,loadMatrixFixture,prepareStableMatrixCapture}from'./material-audit.mjs';import{silenceTestAudio}from'./silent-audio.mjs';import{assertTownServiceScreen,showTownArmyScreen}from'./town-service-screen-cases.mjs';import{recordScreenDependencies}from'./screen-dependency-recorder.mjs';
-import { assertTownServiceRemount } from './town-service-screen-cases.mjs'
+import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';import{assertScreenReceipt,assertSupplementalScreen,isSupplementalScreen,matrixCasesFor,matrixViewports,stateFor}from'./material-screen-cases.mjs';import{inspectMaterialPage,loadMatrixFixture,prepareStableMatrixCapture}from'./material-audit.mjs';import{silenceTestAudio}from'./silent-audio.mjs';import{assertTownServiceScreen,showTownArmyScreen}from'./town-service-screen-cases.mts';import{recordScreenDependencies}from'./screen-dependency-recorder.mjs';
+import { assertTownServiceRemount } from './town-service-screen-cases.mts'
 import { assertOnlineLoginRemount } from './online-login-screen-cases.mts'
 import { assertBattleResultRemount } from './battle-result-screen-cases.mts'
 import { closeGameMenu, installMatrixRoutes } from './material-matrix-routes.mjs'
