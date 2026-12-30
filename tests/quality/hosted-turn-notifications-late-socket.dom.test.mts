@@ -20,7 +20,18 @@ import {
   submitHostedCode,
 } from './hosted-player-fixtures.mts'
 
-let mounted
+import { required } from '../../src/browser/required-value.mts'
+import type {
+  DefaultHostedFixture,
+  MockHostedRuntime,
+} from './hosted-turn-notifications-fixtures.types.mts'
+
+declare const window: {
+  Module?: MockHostedRuntime
+  goonkGameMenuState?: { native: { sessionState: number } }
+}
+
+let mounted: DefaultHostedFixture
 
 afterEach(() => {
   mounted?.controller.dispose()
@@ -66,13 +77,20 @@ it('keeps a confirmed hosted session when stale socket callbacks arrive', async 
   })
   await flushAsync()
   mounted.controller.activate(
-    buttonByText(mounted.container, 'Reprendre la partie'),
+    required(
+      buttonByText(mounted.container, 'Reprendre la partie'),
+      'hosted action',
+    ),
   )
   await flushAsync()
 
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
 
   const { open: lateSocketOpen, error: lateSocketError } = listeners
+
+  if (listeners.open === undefined) {
+    throw new Error('Missing socket callback')
+  }
 
   listeners.open()
   dispatchEngineState({ mode: 'connecting' })
@@ -88,8 +106,8 @@ it('keeps a confirmed hosted session when stale socket callbacks arrive', async 
 
   runtime.websocket.url = 'ws://next-session'
   runtime.websocket.subprotocol = 'next-session'
-  lateSocketOpen()
-  lateSocketError()
+  required(lateSocketOpen, 'socket listener')()
+  required(lateSocketError, 'socket listener')()
 
   expect(loadingNotice(mounted.container)).toBeNull()
 
@@ -119,7 +137,9 @@ it.each(['ready', 'rejected'])(
 
     const { container, controller, onJoining } = mounted
 
-    controller.activate(buttonByText(container, 'Join with a code'))
+    controller.activate(
+      required(buttonByText(container, 'Join with a code'), 'hosted action'),
+    )
     await enterCode(container, legacyCode)
     await submitHostedCode(container)
     await flushAsync()
@@ -129,7 +149,14 @@ it.each(['ready', 'rejected'])(
 
     controller.dispose()
     container.remove()
-    Element.prototype.scrollIntoView.mockClear()
+
+    const scroll = Element.prototype.scrollIntoView
+
+    if (!vi.isMockFunction(scroll)) {
+      throw new Error('Missing scroll mock')
+    }
+
+    scroll.mockClear()
 
     if (result === 'ready')
       lookup.resolve(jsonResponse({ matchId, playable: true }))
@@ -163,19 +190,37 @@ it('ignores a socket opening after the loading screen is disposed and cancels re
 
   const { container, controller, onJoining } = mounted
 
-  controller.activate(buttonByText(container, 'Join with a code'))
+  controller.activate(
+    required(buttonByText(container, 'Join with a code'), 'hosted action'),
+  )
   await enterCode(container, legacyCode)
   await submitHostedCode(container)
   await flushAsync()
 
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
-  expect(loadingNotice(container).textContent).toContain('Connecting')
+
+  const notice = loadingNotice(container)
+
+  if (notice === null) {
+    throw new Error('Missing connection notice')
+  }
+
+  expect(notice.textContent).toContain('Connecting')
 
   controller.dispose()
   container.remove()
+
+  if (listeners.open === undefined) {
+    throw new Error('Missing socket callback')
+  }
+
   listeners.open()
 
   expect(loadingNotice(container)).toBeNull()
+
+  if (listeners.close === undefined) {
+    throw new Error('Missing socket callback')
+  }
 
   listeners.close()
   await flushAsync(6000)

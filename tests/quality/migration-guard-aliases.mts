@@ -52,7 +52,9 @@ function trustedInitialArgument(
     const isExpect = trusted.expect && callable.text === 'expect'
     const isWithin = trusted.within && callable.text === 'within'
 
-    return isExpect || isWithin
+    const isAssert = trusted.assert && callable.text === 'assert'
+
+    return isExpect || isWithin || isAssert
   }
 
   const method =
@@ -237,10 +239,14 @@ export function additionalGuardAliasEdits(
   }
 
   const originalExpression = initializer.getText(proposed)
+  const firstArgument =
+    typescript.isCallExpression(usage.parent) &&
+    usage.parent.arguments[0] === usage
+  const needsGrouping = directAwait && !firstArgument
   const replacement = {
     start: usage.getStart(proposed),
     end: usage.getEnd(),
-    text: directAwait ? '(' + originalExpression + ')' : originalExpression,
+    text: needsGrouping ? '(' + originalExpression + ')' : originalExpression,
   }
 
   return [before, replacement]

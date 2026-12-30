@@ -1495,7 +1495,6 @@
   "tests/quality/vitest-settings.mts goonk/namedSteps": 1,
   "tests/quality/vitest-settings.mts goonk/simpleReturns": 1,
   "tests/quality/wog-options.test.mts goonk/plainReturnedObjects": 1,
-  "tests/quality/worker-coverage.test.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/writing-rules.mjs goonk/namedSteps": 2,
   "tests/quality/written-words.mjs goonk/plainReturnedObjects": 3,
   "tests/recruitment-families.test.mjs goonk/namedSteps": 1,
@@ -1726,7 +1725,6 @@
   "work/browser-tests/hero-equipment-native-e2e.mjs goonk/namedConditions": 1,
   "work/browser-tests/hero-exchange-lifecycle-e2e.mjs goonk/plainReturnedObjects": 1,
   "work/browser-tests/hero-exchange-native-e2e.mjs goonk/namedConditions": 3,
-  "work/browser-tests/hero-exchange-split-screen-cases.mjs goonk/namedConditions": 1,
   "work/browser-tests/hero-growth-native-e2e.mjs goonk/explicitPredicates": 1,
   "work/browser-tests/hero-growth-native-e2e.mjs goonk/namedSteps": 1,
   "work/browser-tests/hero-map-composition-e2e.mjs goonk/namedConditions": 2,
@@ -1904,7 +1902,6 @@
   "work/browser-tests/spell-reuse-transition-e2e.mjs goonk/plainReturnedObjects": 3,
   "work/browser-tests/spellbook-menu-e2e.mjs goonk/plainReturnedObjects": 5,
   "work/browser-tests/spellbook-scroll-layout-e2e.mjs goonk/plainReturnedObjects": 5,
-  "work/browser-tests/spellbook-state-screen-cases.mjs goonk/plainReturnedObjects": 3,
   "work/browser-tests/stat-cards-e2e.mjs goonk/namedSteps": 1,
   "work/browser-tests/static-server.mjs goonk/explicitPredicates": 1,
   "work/browser-tests/static-server.mjs goonk/namedConditions": 2,
@@ -2475,5 +2472,8 @@
   "work/browser-tests/libopfs-bridge-flush-refusal.mts goonk/plainReturnedObjects": 1,
   "work/browser-tests/libopfs-bridge-reconcile-failures.mts goonk/plainReturnedObjects": 2,
   "work/browser-tests/libopfs-bridge-resynchronization.mts goonk/plainReturnedObjects": 1,
-  "work/browser-tests/opfs-bridge-metadata-race.mts goonk/plainReturnedObjects": 1
+  "work/browser-tests/opfs-bridge-metadata-race.mts goonk/plainReturnedObjects": 1,
+  "tests/quality/worker-coverage.test.mts goonk/plainReturnedObjects": 1,
+  "work/browser-tests/hero-exchange-split-screen-cases.mts goonk/namedConditions": 1,
+  "work/browser-tests/spellbook-state-screen-cases.mts goonk/plainReturnedObjects": 3
 }

@@ -129,3 +129,61 @@ test('keeps the original assertion as the only action of a guarded loop', () => 
     ),
   ).toBeDefined()
 })
+
+test('restores a direct awaited first argument without changing the assertion', () => {
+  const original = `
+    import assert from 'node:assert/strict'
+    async function check() { assert.match(await readText(), /ready/) }
+  `
+  const candidate = `
+    import assert from 'node:assert/strict'
+    async function check() {
+      const summary = await readText()
+      if (summary === null) { throw new Error('Missing summary') }
+      assert.match(summary, /ready/)
+    }
+  `
+
+  expect(guardedMigrationDifference(original, candidate)).toBeUndefined()
+  expect(
+    guardedMigrationDifference(
+      original,
+      candidate.replace('/ready/', '/other/'),
+    ),
+  ).toBeDefined()
+  expect(
+    guardedMigrationDifference(
+      original,
+      candidate.replace('await readText()', 'readText()'),
+    ),
+  ).toBeDefined()
+})
+
+test('keeps the awaited receiver inside a direct Node assertion', () => {
+  const original = `
+    import assert from 'node:assert/strict'
+    async function check() { assert((await readText()).includes('ready')) }
+  `
+  const candidate = `
+    import assert from 'node:assert/strict'
+    async function check() {
+      const label = await readText()
+      if (label === null) { throw new Error('Missing label') }
+      assert(label.includes('ready'))
+    }
+  `
+
+  expect(guardedMigrationDifference(original, candidate)).toBeUndefined()
+  expect(
+    guardedMigrationDifference(
+      original,
+      candidate.replace('includes', 'startsWith'),
+    ),
+  ).toBeDefined()
+  expect(
+    guardedMigrationDifference(
+      original.replace('node:assert/strict', './other'),
+      candidate.replace('node:assert/strict', './other'),
+    ),
+  ).toBeDefined()
+})

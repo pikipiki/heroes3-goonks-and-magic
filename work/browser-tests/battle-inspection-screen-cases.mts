@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
 
+import type { Locator, Page } from 'playwright'
+import type {} from './material-matrix-globals.d.mts'
+
 const ally = {
   id: 2,
   stackId: 12,
@@ -64,7 +67,7 @@ export const battleInspectionScreenCases = [
   ],
 ]
 
-async function openBattleTargetPicker(page) {
+async function openBattleTargetPicker(page: Page): Promise<Locator> {
   const nav = page.locator('.mobile-nav')
   const targets = nav.locator('[data-ui="targets"]')
   await targets.waitFor({ state: 'attached' })
@@ -75,13 +78,22 @@ async function openBattleTargetPicker(page) {
   return nav
 }
 
-async function assertIllegalSpellTarget(page, language) {
+async function assertIllegalSpellTarget(
+  page: Page,
+  language: string,
+): Promise<void> {
   const nav = await openBattleTargetPicker(page)
   const confirm = nav.locator('[data-ui="target-picker-confirm"]')
   await confirm.waitFor()
   assert(await confirm.isEnabled())
   const enemyName = language === 'fr' ? 'Gobelin' : 'Goblin'
-  assert((await confirm.textContent()).includes(enemyName))
+  const confirmLabel = await confirm.textContent()
+
+  if (confirmLabel === null) {
+    throw new Error('Missing battle target label')
+  }
+
+  assert(confirmLabel.includes(enemyName))
   assert.equal(
     await nav.locator('[data-target-select]').inputValue(),
     '450,366',
@@ -93,8 +105,14 @@ async function assertIllegalSpellTarget(page, language) {
   })
   await unavailable.waitFor()
   assert(await unavailable.isDisabled())
+  const unavailableLabel = await unavailable.textContent()
+
+  if (unavailableLabel === null) {
+    throw new Error('Missing battle target label')
+  }
+
   assert.match(
-    await unavailable.textContent(),
+    unavailableLabel,
     language === 'fr' ? /Sort impossible/ : /Cannot target/,
   )
   assert(
@@ -108,7 +126,7 @@ async function assertIllegalSpellTarget(page, language) {
   )
 }
 
-async function assertWallTarget(page, language) {
+async function assertWallTarget(page: Page, language: string): Promise<void> {
   const nav = await openBattleTargetPicker(page)
   const target = nav.locator('[data-target-select]')
   assert.equal(await target.inputValue(), '542,280')
@@ -123,8 +141,14 @@ async function assertWallTarget(page, language) {
   const confirm = nav.locator('[data-ui="target-picker-confirm"]')
   assert(await confirm.isEnabled())
   assert(await confirm.locator('.siege-target-icon').isVisible())
+  const wallLabel = await confirm.textContent()
+
+  if (wallLabel === null) {
+    throw new Error('Missing battle target label')
+  }
+
   assert.match(
-    await confirm.textContent(),
+    wallLabel,
     french ? /Attaquer.*Section de rempart 2/ : /Attack.*Wall section 2/,
   )
   assert.equal(
@@ -133,7 +157,11 @@ async function assertWallTarget(page, language) {
   )
 }
 
-export async function assertBattleInspectionScreen(page, screen, language) {
+export async function assertBattleInspectionScreen(
+  page: Page,
+  screen: string,
+  language: string,
+): Promise<void> {
   if (screen === 'battle-inspection-wall-target') {
     await assertWallTarget(page, language)
     return

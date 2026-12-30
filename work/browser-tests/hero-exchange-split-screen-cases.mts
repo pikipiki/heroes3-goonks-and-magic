@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
 
+import type { Locator, Page } from 'playwright'
+import type {} from './material-matrix-globals.d.mts'
+
 const pikemen = { id: 1, name: 'Pikeman', count: 6 }
 const emptyStack = { id: -1, name: '', count: 0 }
 const encounter = {
@@ -26,7 +29,12 @@ const encounter = {
   },
 }
 
-const creature = (identifier, name, count, stats) => ({
+const creature = (
+  identifier: number,
+  name: string,
+  count: number,
+  stats?: { level: number; aiValue: number },
+) => ({
   id: identifier,
   name,
   count,
@@ -84,7 +92,11 @@ export const heroExchangeSplitScreenCases = [
   ],
 ]
 
-async function assertFinishWithWaitingTroops(page, panel, language) {
+async function assertFinishWithWaitingTroops(
+  page: Page,
+  panel: Locator,
+  language: string,
+): Promise<void> {
   await panel.locator('[data-exchange-close]:visible').tap()
   await panel
     .getByRole('button', {
@@ -92,8 +104,14 @@ async function assertFinishWithWaitingTroops(page, panel, language) {
     })
     .waitFor()
   assert.equal(await panel.locator('[data-exchange-close]:visible').count(), 0)
+  const summary = await panel.locator('.exchange-summary').textContent()
+
+  if (summary === null) {
+    throw new Error('Missing exchange summary')
+  }
+
   assert.match(
-    await panel.locator('.exchange-summary').textContent(),
+    summary,
     language === 'fr'
       ? /Terminer sans ces troupes/
       : /Finish without these units/,
@@ -101,7 +119,7 @@ async function assertFinishWithWaitingTroops(page, panel, language) {
   assert.deepEqual(await page.evaluate(() => calls), [])
 }
 
-async function assertTroopTabs(panel) {
+async function assertTroopTabs(panel: Locator): Promise<void> {
   await panel.locator('[data-exchange-tab=troops]').click()
   const selected = panel.locator('.exchange-tabs [aria-selected=true]')
   assert.equal(await selected.getAttribute('data-exchange-tab'), 'troops')
@@ -111,6 +129,10 @@ async function assertTroopTabs(panel) {
   const advice = await panel
     .locator('[data-exchange-advice="0:0"]')
     .boundingBox()
+  if (card === null || advice === null) {
+    throw new Error('Missing troop card or advice bounds')
+  }
+
   const rightInset = card.x + card.width - advice.x - advice.width
   const topInset = advice.y - card.y
   assert(
@@ -119,7 +141,11 @@ async function assertTroopTabs(panel) {
   )
 }
 
-export async function assertHeroExchangeSplitScreen(page, screen, language) {
+export async function assertHeroExchangeSplitScreen(
+  page: Page,
+  screen: string,
+  language: string,
+): Promise<void> {
   const panel = page.locator('.hero-exchange-page')
   if (screen === 'hero-exchange-split-troop-tabs') {
     await assertTroopTabs(panel)

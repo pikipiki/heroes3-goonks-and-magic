@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
 
+import type { Locator, Page } from 'playwright'
+import type {} from './material-matrix-globals.d.mts'
+
 const spell = {
   id: 15,
   name: 'Magic Arrow',
@@ -51,7 +54,10 @@ export const spellbookStateScreenCases = [
   ],
 ]
 
-export async function assertSpellbookStateScreen(page, screen) {
+export async function assertSpellbookStateScreen(
+  page: Page,
+  screen: string,
+): Promise<void> {
   const book = page.locator('.mobile-spellbook')
   const cast = book.getByRole('button', {
     name: /^(?:Choose target|View spell|Choisir une cible|Voir le sort)/,
@@ -77,7 +83,11 @@ export async function assertSpellbookStateScreen(page, screen) {
   assert(await book.locator('.spell-selection h3').isVisible())
 }
 
-async function assertSpellReuse(page, book, cast) {
+async function assertSpellReuse(
+  page: Page,
+  book: Locator,
+  cast: Locator,
+): Promise<void> {
   await cast.tap()
   assert.deepEqual(
     await page.evaluate(() => calls.at(-1)?.slice(0, 2)),
@@ -85,7 +95,11 @@ async function assertSpellReuse(page, book, cast) {
   )
   await page.evaluate(() => {
     const state = window.goonkMobileState
-    const publish = (detail) =>
+    if (state === undefined) {
+      throw new Error('Missing mobile state')
+    }
+
+    const publish = (detail: unknown) =>
       dispatchEvent(new CustomEvent('goonk-state', { detail }))
     publish({ ...state, mode: 'battle', heroMana: 25, spellbook: undefined })
     publish({ ...state, spellbook: { ...state.spellbook, mana: 25 } })
@@ -97,7 +111,13 @@ async function assertSpellReuse(page, book, cast) {
   const spellName = reuse.locator('strong')
   const layout = await spellName.evaluate(async (label) => {
     await document.fonts.ready
-    const buttonBounds = label.closest('button').getBoundingClientRect()
+    const button = label.closest('button')
+
+    if (button === null) {
+      throw new Error('Missing spell button')
+    }
+
+    const buttonBounds = button.getBoundingClientRect()
     const labelBounds = label.getBoundingClientRect()
     return {
       wrapsAtWords: getComputedStyle(label).whiteSpace === 'normal',

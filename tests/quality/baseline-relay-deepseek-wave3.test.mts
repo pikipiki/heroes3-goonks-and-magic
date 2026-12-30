@@ -5,7 +5,7 @@ import { checkout, cli, copy, fixture, git, put } from './wave3-fixture.mts'
 
 const target = 'tests/quality/baseline.mjs'
 
-function relay(root, files) {
+function relay(root: string, files: Record<string, string>): string {
   copy(root, target)
   copy(root, 'tests/quality/c8.config.json')
   symlinkSync(
@@ -82,14 +82,54 @@ test('creates actual coverage for a root relay module', () => {
     expect(result.status, result.stderr).toBe(0)
 
     const dir = join(root, 'tests/quality/coverage-baseline/relay')
-    const inventory = JSON.parse(
+    const inventory: unknown = JSON.parse(
       readFileSync(join(dir, 'inventory.json'), 'utf8'),
     )
-    const summary = JSON.parse(
+    const summary: unknown = JSON.parse(
       readFileSync(join(dir, 'coverage-summary.json'), 'utf8'),
     )
 
+    if (typeof inventory !== 'object' || inventory === null) {
+      throw new Error('Missing object')
+    }
+
+    if (!('files' in inventory)) {
+      throw new Error('Missing files')
+    }
+
     expect(inventory.files).toEqual(['sample.mjs'])
+
+    if (typeof summary !== 'object' || summary === null) {
+      throw new Error('Missing object')
+    }
+
+    if (!('total' in summary)) {
+      throw new Error('Missing total')
+    }
+
+    if (typeof summary.total !== 'object' || summary.total === null) {
+      throw new Error('Missing object')
+    }
+
+    if (!('lines' in summary.total)) {
+      throw new Error('Missing lines')
+    }
+
+    if (
+      typeof summary.total.lines !== 'object' ||
+      summary.total.lines === null
+    ) {
+      throw new Error('Missing object')
+    }
+
+    if (!('total' in summary.total.lines)) {
+      throw new Error('Missing total')
+    }
+
+    if (!('pct' in summary.total.lines)) {
+      throw new Error('Missing percentage')
+    }
+
     expect(summary.total.lines.total).toBeGreaterThan(0)
     expect(summary.total.lines.pct).toBe(100)
   })
@@ -173,11 +213,19 @@ test('collects genuine reports for three synthetic input directory scopes', () =
       ['frontend', 1],
       ['scripts', 1],
       ['engine-bridge', 3],
-    ]) {
+    ] satisfies [string, number][]) {
       const directory = join(root, 'tests/quality/coverage-baseline', scope)
-      const report = JSON.parse(
+      const report: unknown = JSON.parse(
         readFileSync(join(directory, 'inventory.json'), 'utf8'),
       )
+
+      if (typeof report !== 'object' || report === null) {
+        throw new Error('Missing object')
+      }
+
+      if (!('files' in report)) {
+        throw new Error('Missing files')
+      }
 
       expect(report.files).toHaveLength(count)
     }

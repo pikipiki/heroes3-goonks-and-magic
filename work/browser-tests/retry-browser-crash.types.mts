@@ -4,4 +4,4 @@ export type BrowserRetrySpawn = (
   executable: string,
   argumentsList: readonly string[],
   options: SpawnSyncOptionsWithStringEncoding,
-) => { readonly stderr?: string; readonly status: number | null }
+) => { readonly stderr?: string | undefined; readonly status: number | null }

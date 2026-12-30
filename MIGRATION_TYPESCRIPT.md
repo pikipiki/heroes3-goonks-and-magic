@@ -98,6 +98,14 @@ simultanés et deux corrections par fichier.
 Claude réalise la 3D sur une autre branche. Cette migration couvre
 le TypeScript et les anciens tests. Ne pas intervenir sur la 3D.
 
+Le précontrôle 52795812271 de `2288a2e4a` est vert. Suivre la
+qualification 52797500631 du même commit avant Pages et Safari.
+Sur la branche séparée `migration/p08-p09-apres-148-261230`,
+huit conversions supplémentaires laissent 742 fichiers actifs.
+Les cinq suites Vitest conservent 19 cas et 120 assertions.
+Les trois modules navigateur conservent 44 scénarios et 172 assertions
+propres. Rattacher la suite à la publication du lot de 146.
+
 La préparation sur `379183283` réunit 146 ports et laisse
 750 fichiers JavaScript actifs. Les suites du précontrôle 52793374385
 passent après correction des liaisons ERA, des signatures et des chemins

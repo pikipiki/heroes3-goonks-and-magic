@@ -31,7 +31,7 @@ export interface HostedFixtureOptions {
 }
 
 export interface DefaultHostedFixtureOptions extends HostedFixtureOptions {
-  endpoint?: undefined
+  endpoint?: `http://${string}` | `https://${string}` | undefined
   key?: undefined
   onJoining?: undefined
 }

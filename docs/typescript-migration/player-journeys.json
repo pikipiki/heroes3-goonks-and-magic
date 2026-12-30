@@ -4065,7 +4065,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hosted-turn-notifications-limits.dom.test.mjs",
+            "file": "tests/quality/hosted-turn-notifications-limits.dom.test.mts",
             "test": "retries once when the socket never opens, then reports the limit once"
           }
         ]

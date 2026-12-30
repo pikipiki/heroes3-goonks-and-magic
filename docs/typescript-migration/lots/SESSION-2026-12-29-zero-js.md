@@ -3757,3 +3757,34 @@ fichiers gelés restent intacts. Reprendre le précontrôle de
 `preflight/p08-p09-146-261230`, puis qualifier le SHA exact après succès.
 Préparation suivante séparée sur `migration/p08-p09-apres-148-261230`.
 La rattacher à la version publiée avant de qualifier le prochain lot.
+
+## Préparation séparée après les 146 conversions
+
+Le précontrôle 52795812271 a réussi sur `2288a2e4a`. La qualification
+52797500631 a validé sa provenance. Vérifier sa conclusion avant
+tout changement sur main. Le quatrième groupe DeepSeek de vingt
+fichiers a démarré dans 52797383261. Écarter les doublons, notamment
+le test des limites de notifications, et rejouer les offres retenues.
+
+Huit conversions sur la branche suivante, avec 742 fichiers actifs
+restants. Les tests de notifications, de couverture des workers, du
+lanceur navigateur et des rapports de couverture gardent les mêmes
+19 cas et 120 assertions. Les 17 suites de la fixture de notifications
+gardent 75 cas et 754 assertions, dont les cas de notifications déjà
+comptés. Pour la couverture du relais fictif, employer le même TMPDIR
+dédié sous /private/tmp avant et après. Le premier rejeu JS dans le
+répertoire temporaire système ne retrouvait pas sample.mjs.
+
+Échange de troupes, grimoire et inspection du combat gardent les
+mêmes rapports sous Chromium et WebKit, français et anglais à 430 px.
+Les 44 scénarios ont 172 assertions propres et 64 assertions de la
+matrice et de l’audit. Le comparateur reconnaît le premier argument
+attendu de assert importé depuis node:assert/strict. Les tests refusent
+une autre provenance, une méthode ou une attente modifiée.
+Le contrôle strict, le lint indexé, le format et 81 tests ciblés passent.
+G0 concorde et aucun des 1 063 fichiers gelés ne change.
+Différer battle-presentation, recruitment-summary et menu-launch
+pour la taille des fonctions, ainsi que memory-fixture pour le type
+de la fonction obtenue par runInNewContext. Ne pas assouplir les règles.
+Continuer les groupes sur cette branche et intégrer le commit de
+publication des 146 avant la prochaine qualification.

@@ -11719,11 +11719,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/baseline-relay-deepseek-wave3.test.mjs": {
-    "evidence": "generic temporary-fixture characterization of baseline CLI; exact raw native evidence captured during cumulative qualification",
-    "owner": "migration",
-    "role": "active_test"
-  },
   "tests/quality/baseline.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/package.json:15 (explicit path); classification evidence, execution proof separate",
@@ -11859,11 +11854,6 @@
       "tests": 5,
       "assertionTraceSha256": "e18b6b33017fdc0435c770a0ab566270ec0992ec9fd1963034f73333d047f3ef"
     }
-  },
-  "tests/quality/browser-capture-contract.test.mjs": {
-    "evidence": "generic characterization with independent CI proof; cumulative qualification pending",
-    "owner": "migration",
-    "role": "active_test"
   },
   "tests/quality/browser-declarations.test.mjs": {
     "evidence": "tests/quality/browser-declarations.test.mjs (Vitest)",
@@ -12670,16 +12660,6 @@
   },
   "tests/quality/hosted-turn-notifications-late-creation.dom.test.mjs": {
     "evidence": "Vitest DOM coverage of panels unmounted with their controls retained",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/hosted-turn-notifications-late-socket.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/hosted-turn-notifications-limits.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -15041,11 +15021,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/worker-coverage.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/writing-rules.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/check-browser-signals.mjs:5 (import); classification evidence, execution proof separate",
@@ -16076,11 +16051,6 @@
     "owner": "quality",
     "role": "removed"
   },
-  "work/browser-tests/battle-inspection-screen-cases.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:38 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "work/browser-tests/battle-loss-settings-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
@@ -16295,11 +16265,6 @@
   "work/browser-tests/hero-exchange-lifecycle-e2e.mjs": {
     "evidence": "24 exact exchange lifecycle comparisons in GitHub Actions 50962862590",
     "owner": "quality",
-    "role": "active_test"
-  },
-  "work/browser-tests/hero-exchange-split-screen-cases.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:58 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
     "role": "active_test"
   },
   "work/browser-tests/hero-growth-native-e2e.mjs": {
@@ -17271,11 +17236,6 @@
   "work/browser-tests/spell-cancel-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
     "owner": "quality",
-    "role": "active_test"
-  },
-  "work/browser-tests/spellbook-state-screen-cases.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:78 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
     "role": "active_test"
   },
   "work/browser-tests/stable-capture.mjs": {
@@ -21612,9 +21572,9 @@
     "javascriptPredecessor": "tests/quality/hosted-turn-notifications-fixtures.mjs",
     "guardedReplay": {
       "originalSha256": "6a5870170a1413c91cb4625da639aac897add650cc79c888533ce9068d386364",
-      "candidateSha256": "5437d4dba29d264047e098e88f63fb8368b6d7ce909d72da330b7feb0abea7f1",
+      "candidateSha256": "032adf7d674cb3a3529509cdd1ef9009943780300c49841b1816f26b202772f2",
       "tests": 75,
-      "assertionTraceSha256": "e23df2cc60fca5341c10a3f9ee9b990739eb18c6666a43f274a2c4388da24d16"
+      "assertionTraceSha256": "4d5664345702ff1f3045e3158af4b3254369de2fa205a8fbb08bfcaf2fb56d85"
     }
   },
   "tests/quality/g2-coverage-fixture.mts": {
@@ -22224,5 +22184,101 @@
     "evidence": "tests/quality/compare-army-upgrade-quotes.mjs:8 (import); tests/quality/compare-hosted-library.mjs:8 (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
+  },
+  "work/browser-tests/hero-exchange-split-screen-cases.mts": {
+    "evidence": "Chromium et WebKit, FR et EN à 430 px, 16 scénarios et 40 assertions du module identiques, rapports inchangés.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/hero-exchange-split-screen-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "e48612a0326e8cd6b86a64614f69677e20c75353f8618b094054c7c31d22da4e",
+      "candidateSha256": "332e1b135f15bb553189bc9e4ee839c398a2ca5791c179149082caf3539f4d87",
+      "tests": 16,
+      "assertionTraceSha256": "b99581aec2942183726ef48d676960554b7e5494a018cae8ff30292b39e3df7e"
+    }
+  },
+  "work/browser-tests/spellbook-state-screen-cases.mts": {
+    "evidence": "Chromium et WebKit, FR et EN à 430 px, 12 scénarios et 32 assertions du module identiques, rapports inchangés.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/spellbook-state-screen-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "55124bfd969b55001011f54226a7a17cc1a834cfca3b618cf4b4576a97e11398",
+      "candidateSha256": "e98b93154badb2b8fb4abd613e1b6e9b1e27fc6c3aeb2afecfeae9b76670cb90",
+      "tests": 12,
+      "assertionTraceSha256": "d8059d416716baac9aaef0fb8838442cc7a61865515311456d8e2d42c1ddc3dc"
+    }
+  },
+  "tests/quality/hosted-turn-notifications-limits.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 3 cas et 20 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hosted-turn-notifications-limits.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 3,
+      "originalSha256": "7634e93dc74c58bd125b435bc37664072b153db3221cbaf35642ff59b79bdc35",
+      "candidateSha256": "523cb33f42def26578d6fef938ddaa4a78fc990a7c5765d321d350ac6f2cfc33",
+      "assertionTraceSha256": "e8811eb1983a71fd976ddc54eee06b457dc0c39d68a0f853fa287cd6fb80e8b4"
+    }
+  },
+  "tests/quality/hosted-turn-notifications-late-socket.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 34 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hosted-turn-notifications-late-socket.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 4,
+      "originalSha256": "76223830e365f1574b2515ba62b8ccadc0e1e533c8fc54c8c01b3591a7873ee7",
+      "candidateSha256": "e74e7e2bd5a326146db17992d79172b6c84531deceb40a89e66ce60d79ecbc9b",
+      "assertionTraceSha256": "bba6dca18b7c2652e2274027b9ffcdab600da03f19fbff9f6e850046bc4e9178"
+    }
+  },
+  "tests/quality/worker-coverage.test.mts": {
+    "evidence": "Rejeu Vitest avec 3 cas et 11 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/worker-coverage.test.mjs",
+    "guardedReplay": {
+      "tests": 3,
+      "originalSha256": "ca4f4a9b34642a033cba48896285b17e29e6f1b94e4b7436ecc85f7700d5718e",
+      "candidateSha256": "65a37adf27ae4ad2e2e09b283fef0d4fadf8b42a94b08559ff43aa1f323a8546",
+      "assertionTraceSha256": "2e6dea8d7d6df89e370d8b487ec08c21b768e94b4a2ab264c23a561f1e51320d"
+    }
+  },
+  "work/browser-tests/battle-inspection-screen-cases.mts": {
+    "evidence": "Chromium et WebKit, FR et EN à 430 px, 16 scénarios et 100 assertions du module identiques, rapports inchangés.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/battle-inspection-screen-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "29f4fa42ea352f9de35090c6b54a4487db7e44476788a35c8ded01fc39ad535d",
+      "candidateSha256": "bd9c9d27156772a89198e95181614079c4a394842b031a92dd4c2f1e5242191f",
+      "tests": 16,
+      "assertionTraceSha256": "5b9a88f1daca5c053ec12c28d3d3eb849f4db5095d3f63e6654c22ada30c9bbd"
+    }
+  },
+  "tests/quality/baseline-relay-deepseek-wave3.test.mts": {
+    "evidence": "Rejeu Vitest avec 5 cas et 42 assertions identiques.",
+    "owner": "migration",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/baseline-relay-deepseek-wave3.test.mjs",
+    "guardedReplay": {
+      "tests": 5,
+      "originalSha256": "d1eb4159f0d5399da8c2e326103fc3a3b69f3b04c8494a645bfed2c046a75d39",
+      "candidateSha256": "02c5c2870b68da2b630f6e279c6689fd13d4240f6c59aa1731f9f7f9c6d5baaa",
+      "assertionTraceSha256": "313da9884261df92008a906d61ebd3f05998f89b9a0606ae54da308866d2e7b3"
+    }
+  },
+  "tests/quality/browser-capture-contract.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 13 assertions identiques.",
+    "owner": "migration",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/browser-capture-contract.test.mjs",
+    "guardedReplay": {
+      "tests": 4,
+      "originalSha256": "43121d984949bce9d182f780cdf9a2552d28f0a69049ffca0e76d2ecd8e3e182",
+      "candidateSha256": "728d1670f42911b7d81248d2ae050d60f868a1a31ac3df19495c51859ad5a67b",
+      "assertionTraceSha256": "f73c97ac73ee2865020835fc91576029a653d5ceaeb5d00aa16517823c203436"
+    }
   }
 }

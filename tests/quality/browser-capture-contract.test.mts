@@ -19,9 +19,10 @@ import { runWithBrowserRetry } from '../../work/browser-tests/retry-browser-cras
 const sourceRoot = fileURLToPath(new URL('../..', import.meta.url))
 const retryPath = 'work/browser-tests/retry-browser-crash.mts'
 
-const digest = (bytes) => createHash('sha256').update(bytes).digest('hex')
+const digest = (bytes: Buffer): string =>
+  createHash('sha256').update(bytes).digest('hex')
 
-function put(path, bytes) {
+function put(path: string, bytes: string | Buffer): void {
   mkdirSync(dirname(path), { recursive: true })
   writeFileSync(path, bytes)
 }

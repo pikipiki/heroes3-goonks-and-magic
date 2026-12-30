@@ -2,36 +2,56 @@ import { EventEmitter } from 'node:events'
 import { expect, it, vi } from 'vitest'
 import { collectWorkerCoverage } from '../../work/browser-tests/worker-coverage.mjs'
 
-function fakeProtocol(respond) {
+import type {
+  WorkerCommand,
+  Respond,
+  WorkerProtocol,
+} from './worker-coverage.test.types.mts'
+
+function fakeProtocol(respond: Respond): WorkerProtocol {
   const session = new EventEmitter()
   const detach = vi.fn().mockResolvedValue(undefined)
-  const commands = []
-  const send = vi.fn(async (method, params) => {
-    if (method !== 'Target.sendMessageToTarget') return
+  const commands: (WorkerCommand & { sessionId: string })[] = []
+  const send = vi.fn(
+    async (method: string, params: { message: string; sessionId: string }) => {
+      if (method !== 'Target.sendMessageToTarget') return
 
-    const command = JSON.parse(params.message)
+      const command: unknown = JSON.parse(params.message)
 
-    commands.push({ ...command, sessionId: params.sessionId })
+      if (typeof command !== 'object' || command === null) {
+        throw new Error('Missing worker command')
+      }
 
-    const response = await respond(command)
+      if (!('id' in command) || !('method' in command)) {
+        throw new Error('Incomplete worker command')
+      }
 
-    session.emit('Target.receivedMessageFromTarget', {
-      message: JSON.stringify({ id: command.id, ...response }),
-    })
-  })
+      if (typeof command.method !== 'string') {
+        throw new Error('Invalid worker method')
+      }
+
+      commands.push({ ...command, sessionId: params.sessionId })
+
+      const response = await respond(command)
+
+      session.emit('Target.receivedMessageFromTarget', {
+        message: JSON.stringify({ id: command.id, ...response }),
+      })
+    },
+  )
 
   Object.assign(session, { detach, send })
 
   const newCDPSession = vi.fn().mockResolvedValue(session)
   const page = { context: () => ({ newCDPSession }) }
 
-  const attach = (type, url, sessionId) =>
+  const attach = (type: string, url: string, sessionId: string) =>
     session.emit('Target.attachedToTarget', {
       targetInfo: { type, url },
       sessionId,
     })
 
-  const unsolicitedReply = (replyId) =>
+  const unsolicitedReply = (replyId: number) =>
     session.emit('Target.receivedMessageFromTarget', {
       message: JSON.stringify({ id: replyId, result: {} }),
     })

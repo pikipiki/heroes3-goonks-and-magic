@@ -17,9 +17,20 @@ import {
   simulateClock,
 } from './hosted-turn-notifications-fixtures.mts'
 
-let limits
-let mounted
-let reports
+import { required } from '../../src/browser/required-value.mts'
+import type {
+  DefaultHostedFixture,
+  MockHostedRuntime,
+} from './hosted-turn-notifications-fixtures.types.mts'
+
+declare const window: {
+  Module?: MockHostedRuntime
+  goonkGameMenuState?: { native: { sessionState: number } }
+}
+
+let limits: ReturnType<typeof holdConnectionLimits>
+let mounted: DefaultHostedFixture
+let reports: (string | null)[]
 
 beforeEach(() => {
   simulateClock()
@@ -38,7 +49,7 @@ beforeEach(() => {
   )
   vi.stubGlobal(
     'fetch',
-    vi.fn(async (url, options = {}) => {
+    vi.fn(async (url: string, options: RequestInit = {}) => {
       if (options.method === 'POST')
         reports.push(new URL(url).searchParams.get('result'))
 
@@ -67,16 +78,20 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-const limitsOf = (duration) =>
+const limitsOf = (duration: number) =>
   limits.filter((limit) => limit.duration === duration)
 
-async function resumeMatch(onJoin) {
+async function resumeMatch(
+  onJoin?: Parameters<typeof createMockRuntime>[0],
+): Promise<MockHostedRuntime> {
   const { runtime } = createMockRuntime(onJoin)
 
   window.Module = runtime
   mounted = mountHosted({ language: 'en', requested: matchId })
   await flushAsync()
-  mounted.controller.activate(buttonByText(mounted.container, 'Resume match'))
+  mounted.controller.activate(
+    required(buttonByText(mounted.container, 'Resume match'), 'hosted action'),
+  )
   await flushAsync()
 
   return runtime
@@ -90,18 +105,18 @@ it('retries once when the socket never opens, then reports the limit once', asyn
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
   expect(limitsOf(30000)).toHaveLength(1)
 
-  limitsOf(30000)[0].expire()
+  required(limitsOf(30000)[0], 'connection limit').expire()
   await flushAsync(300)
 
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledTimes(2)
   expect(limitsOf(30000)).toHaveLength(2)
 
-  limitsOf(30000)[0].expire()
+  required(limitsOf(30000)[0], 'connection limit').expire()
   await flushAsync()
 
   expect(mounted.container.textContent).not.toContain('was interrupted')
 
-  limitsOf(30000)[1].expire()
+  required(limitsOf(30000)[1], 'connection limit').expire()
   await flushAsync()
 
   expect(mounted.container.textContent).toContain(
@@ -113,16 +128,22 @@ it('retries once when the socket never opens, then reports the limit once', asyn
 })
 
 it('replaces the socket limit after opening and ignores every limit once connected', async () => {
-  const runtime = await resumeMatch((listeners) => listeners.open())
+  const runtime = await resumeMatch((listeners) => {
+    if (listeners.open === undefined) {
+      throw new Error('Missing socket listener')
+    }
+
+    return listeners.open()
+  })
 
   expect(limitsOf(90000)).toHaveLength(1)
 
-  limitsOf(30000)[0].expire()
+  required(limitsOf(30000)[0], 'connection limit').expire()
   await flushAsync(300)
 
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
 
-  limitsOf(90000)[0].expire()
+  required(limitsOf(90000)[0], 'connection limit').expire()
   await flushAsync(300)
 
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledTimes(2)
@@ -142,13 +163,19 @@ it('replaces the socket limit after opening and ignores every limit once connect
 })
 
 it('reports a match that opens its socket but never finishes loading', async () => {
-  const runtime = await resumeMatch((listeners) => listeners.open())
+  const runtime = await resumeMatch((listeners) => {
+    if (listeners.open === undefined) {
+      throw new Error('Missing socket listener')
+    }
+
+    return listeners.open()
+  })
 
   expect(screen.getByText('Loading the match…')).toBeTruthy()
 
-  limitsOf(90000)[0].expire()
+  required(limitsOf(90000)[0], 'connection limit').expire()
   await flushAsync(300)
-  limitsOf(90000)[1].expire()
+  required(limitsOf(90000)[1], 'connection limit').expire()
   await flushAsync()
 
   expect(reports).toEqual(['load-timeout'])
