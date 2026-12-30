@@ -2432,3 +2432,13 @@ gardent les mêmes 19 cas réussis et le contrôle strict passe. Les
 composants et du linter d’identifiants restent différés sur la taille
 formatée et le contrat des positions de l’AST ESLint. Poursuivre
 les ports locaux jusqu’au reçu du deuxième groupe de la vague 8.
+
+Le parcours du code de partie enregistrée passe en TypeScript avec
+les types Playwright et le contrat de sauvegarde existant. Les deux
+cas locaux sur fixture Chrome gardent leurs résultats à la souris
+et au toucher. Le contrôle strict, le périmètre et les 59 AST
+passent. La préparation compte 984 fichiers JavaScript actifs.
+Le [deuxième reçu de la vague 8](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52667354049)
+est authentifié. La suite du catalogue de scénarios garde ses trois
+cas et était déjà incluse. Le [groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52669264778)
+a démarré.

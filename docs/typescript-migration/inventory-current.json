@@ -12719,10 +12719,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/hosted-library-code-interactions.mjs": {
+  "tests/quality/hosted-library-code-interactions.mts": {
     "evidence": "tests/quality/compare-hosted-library.mjs:10 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hosted-library-code-interactions.mjs"
   },
   "tests/quality/hosted-match-create-catalog.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",

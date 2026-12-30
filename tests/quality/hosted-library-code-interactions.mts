@@ -1,6 +1,14 @@
 import assert from 'node:assert/strict'
 
-export async function verifySavedGameCode(page, menu, savedGame, mobile) {
+import type { Locator, Page } from 'playwright-core'
+import type { SavedSeat } from '../../src/browser/hosted-seats.mts'
+
+export async function verifySavedGameCode(
+  page: Page,
+  menu: Locator,
+  savedGame: Pick<SavedSeat, 'matchId' | 'token'>,
+  mobile: boolean,
+): Promise<void> {
   await page.evaluate(() => {
     let attempts = 0
     Object.defineProperty(navigator, 'clipboard', {
@@ -35,7 +43,7 @@ export async function verifySavedGameCode(page, menu, savedGame, mobile) {
   await input.waitFor()
   assert.equal(await input.inputValue(), savedGame.token)
   assert(
-    await input.evaluate(
+    await input.evaluate<boolean, undefined, HTMLInputElement>(
       (field) =>
         document.activeElement === field &&
         field.selectionStart === 0 &&

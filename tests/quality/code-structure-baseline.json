@@ -653,5 +653,7 @@
   "tests/quality/visual-changes.mts goonk/blankLines": 3,
   "tests/quality/offline-release-fixtures.mts goonk/blankLines": 2,
   "tests/quality/offline-release-fixtures.mts id-length": 2,
-  "tests/quality/offline-release-fixtures.mts goonk/namedFunctions": 1
+  "tests/quality/offline-release-fixtures.mts goonk/namedFunctions": 1,
+  "tests/quality/hosted-library-code-interactions.mts goonk/namedFunctions": 1,
+  "tests/quality/hosted-library-code-interactions.mts goonk/blankLines": 1
 }

@@ -19,16 +19,18 @@ Il reste 1043 fichiers JavaScript actifs sur `main`.
 pour un paquet et un pilote identiques. Les archives ont été vérifiées.
 Le reçu Safari est `18127775339`.
 
-Le regroupement sur la publication vérifiée intègre 58 ports et
-compte 985 fichiers JavaScript actifs. Le report de style hérité
+Le regroupement sur la publication vérifiée intègre 59 ports et
+compte 984 fichiers JavaScript actifs. Le report de style hérité
 a récupéré sept suites de la sixième vague après rejeu. La septième
 vague valide cinq suites et 23 cas identiques, puis s’arrête sur
 le contrôle automatique du [groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52659517025).
 Les reprises écartées restent en attente. La
 [vague 8](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52664955486)
 traite une sélection indépendante après authentification du reçu
-terminal. Les vagues 9 et 10 attendent les reçus de la précédente.
-La passe locale reste ouverte.
+terminal. Le [deuxième groupe](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52667354049)
+valide trois cas d’une suite déjà portée sur la branche de préparation.
+Le groupe de corrections tourne. Les vagues 9 et 10 attendent les
+reçus de la précédente. La passe locale reste ouverte.
 La branche des vagues `migration/zero-js-tools-ready-261229` pointe sur
 `bf48ba545`. Les types des
 fixtures réduisent de 657 les diagnostics sur 27 suites mobiles. Les

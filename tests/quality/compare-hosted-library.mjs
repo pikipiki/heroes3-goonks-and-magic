@@ -14,7 +14,7 @@ import {
 } from './visual/matrix-plan.mjs'
 import { visualExitCode } from './visual-changes.mts'
 import { compareStorybookPixels } from './storybook-pixels.mjs'
-import { verifySavedGameCode } from './hosted-library-code-interactions.mjs'
+import { verifySavedGameCode } from './hosted-library-code-interactions.mts'
 import { launchForCapture } from '../../work/browser-tests/stable-capture.mjs'
 
 const repository = fileURLToPath(new URL('../..', import.meta.url))
