@@ -1888,9 +1888,6 @@
   "work/browser-tests/purchase-resources-e2e.mjs goonk/plainReturnedObjects": 3,
   "work/browser-tests/purchase-resources-e2e.mjs goonk/simpleReturns": 1,
   "work/browser-tests/purchase-resources-e2e.mjs no-implicit-coercion": 1,
-  "work/browser-tests/qualify-cave-demolition-action.mjs goonk/plainReturnedObjects": 2,
-  "work/browser-tests/qualify-city-scene-actions.mjs goonk/namedSteps": 1,
-  "work/browser-tests/qualify-city-scene-actions.mjs goonk/plainReturnedObjects": 3,
   "work/browser-tests/qualify-guild-population.mjs goonk/namedSteps": 1,
   "work/browser-tests/qualify-hosting-mobile.mjs goonk/namedSteps": 1,
   "work/browser-tests/qualify-hosting-mobile.mjs goonk/plainReturnedObjects": 1,
@@ -2477,5 +2474,8 @@
   "tests/quality/no-hidden-native-ui.mts goonk/plainReturnedObjects": 2,
   "tests/quality/no-hidden-native-ui.mts goonk/namedConditions": 4,
   "work/browser-tests/wog-four-lots-warehouse-h3m.mts goonk/simpleReturns": 1,
-  "work/browser-tests/wog-four-lots-warehouse-h3m.mts goonk/namedSteps": 2
+  "work/browser-tests/wog-four-lots-warehouse-h3m.mts goonk/namedSteps": 2,
+  "work/browser-tests/qualify-cave-demolition-action.mts goonk/plainReturnedObjects": 2,
+  "work/browser-tests/qualify-city-scene-actions.mts goonk/namedSteps": 1,
+  "work/browser-tests/qualify-city-scene-actions.mts goonk/plainReturnedObjects": 3
 }

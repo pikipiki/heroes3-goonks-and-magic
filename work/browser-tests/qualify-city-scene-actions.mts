@@ -1,7 +1,16 @@
 import assert from 'node:assert/strict'
 import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 
-function rankingsState() {
+import type { Page } from 'playwright'
+
+import type { CityRankingsState } from './qualify-city-scene-actions.types.mts'
+import type {
+  ScreenCapture,
+  ScreenCaptures,
+  ScreenCommandBoundary,
+} from './qualify-screen-capture.types.mts'
+
+function rankingsState(): CityRankingsState {
   const players = Array.from({ length: 2 }, (_unused, color) => ({
     color,
     hero: `Hero ${color + 1}`,
@@ -52,14 +61,22 @@ const weekFinal = {
   resources: [10, 11, 12, 13, 14, 15, 3000, 20],
 }
 
-export function cityState(scope) {
+export function cityState(
+  scope: string,
+):
+  | CityRankingsState
+  | { mode: string; mageGuild: typeof mageGuild }
+  | typeof weekFinal {
   if (scope === 'rankings-two') return rankingsState()
   if (scope === 'mage-open-shelves') return { mode: 'mage-guild', mageGuild }
   assert.equal(scope, 'calendar-rollover')
   return weekFinal
 }
 
-async function observeRankings(page, capture) {
+async function observeRankings(
+  page: Page,
+  capture: ScreenCapture,
+): Promise<ScreenCaptures> {
   const table = page.getByRole('table')
   await expect(table.getByRole('columnheader')).toHaveCount(3)
   await expect(table.getByRole('row')).toHaveCount(4)
@@ -70,7 +87,11 @@ async function observeRankings(page, capture) {
   return { 'rankings-two': await capture() }
 }
 
-async function observeMage(page, locale, capture) {
+async function observeMage(
+  page: Page,
+  locale: string,
+  capture: ScreenCapture,
+): Promise<ScreenCaptures> {
   const french = locale === 'fr'
   const selector = page.getByRole('combobox', {
     name: french ? 'Niveau de magie' : 'Spell level',
@@ -94,7 +115,12 @@ async function observeMage(page, locale, capture) {
   return { 'mage-level-one': levelOne, 'mage-level-two': await capture() }
 }
 
-async function observeCalendar(page, locale, boundary, capture) {
+async function observeCalendar(
+  page: Page,
+  locale: string,
+  boundary: ScreenCommandBoundary<number>,
+  capture: ScreenCapture,
+): Promise<ScreenCaptures> {
   const french = locale === 'fr'
   const previous = page.getByRole('button', {
     name: french
@@ -124,7 +150,13 @@ async function observeCalendar(page, locale, boundary, capture) {
   return { 'calendar-day-28': before, 'calendar-day-29': await capture() }
 }
 
-export function observeCityState(scope, page, locale, boundary, capture) {
+export function observeCityState(
+  scope: string,
+  page: Page,
+  locale: string,
+  boundary: ScreenCommandBoundary<number>,
+  capture: ScreenCapture,
+): Promise<ScreenCaptures> {
   if (scope === 'rankings-two') return observeRankings(page, capture)
   if (scope === 'mage-open-shelves') return observeMage(page, locale, capture)
   assert.equal(scope, 'calendar-rollover')

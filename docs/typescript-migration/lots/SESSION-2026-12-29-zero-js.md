@@ -2540,3 +2540,13 @@ sur le même paquet. Les 35 777 octets produits, le code exécutable et
 les imports des deux appelants restent équivalents. Le strict qualité
 et les 69 AST passent. Il reste 974 fichiers JavaScript actifs sur
 la préparation. Poursuivre les autres contrats partagés.
+
+Les helpers des scènes de ville et de démolition passent en TypeScript
+avec le même code exécutable. Les trois parcours de ville produisent
+40 captures et le parcours de démolition en produit 24. Les rapports
+avant/après sont identiques, y compris les empreintes des captures,
+sous Chromium et WebKit, en français et en anglais, aux deux tailles
+prévues. Le rejeu de démolition reprend la preuve moteur locale dont
+l’empreinte est celle de `attest-cave-demolition.py`. Le strict, les
+71 AST et le périmètre passent. La préparation compte 972 fichiers
+JavaScript actifs. Poursuivre les autres contrats partagés.

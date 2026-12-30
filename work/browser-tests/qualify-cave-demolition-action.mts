@@ -1,6 +1,18 @@
 import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 
-export function projectTown(snapshot) {
+import type { Page } from 'playwright'
+
+import type {
+  DemolitionTown,
+  DemolitionTownState,
+} from './qualify-cave-demolition-action.types.mts'
+import type {
+  ScreenCapture,
+  ScreenCaptures,
+  ScreenCommandBoundary,
+} from './qualify-screen-capture.types.mts'
+
+export function projectTown(snapshot: DemolitionTown): DemolitionTownState {
   const {
     mode,
     day,
@@ -25,7 +37,12 @@ export function projectTown(snapshot) {
   }
 }
 
-export async function observeDemolition(page, locale, boundary, capture) {
+export async function observeDemolition(
+  page: Page,
+  locale: string,
+  boundary: ScreenCommandBoundary<readonly number[]>,
+  capture: ScreenCapture,
+): Promise<ScreenCaptures> {
   const builder = page.getByRole('button', { name: /^(Bâtisseur|Builder)$/ })
   await builder.tap()
   const panel = page.getByRole('dialog', { name: /^(Bâtisseur|Builder)$/ })
