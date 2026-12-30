@@ -12375,11 +12375,6 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/g2-coverage.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs (project include); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/g2-evidence.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/g2-coverage.mjs (import); classification evidence, execution proof separate",
@@ -12387,11 +12382,6 @@
     "role": "active_tool"
   },
   "tests/quality/g2-proofs.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs (project include); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/g2-review.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs (project include); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -20372,5 +20362,17 @@
     "owner": "quality",
     "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
     "javascriptPredecessor": "tests/quality/hard-coded-values.test.mjs"
+  },
+  "tests/quality/g2-review.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/g2-review.test.mjs"
+  },
+  "tests/quality/g2-coverage.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/g2-coverage.test.mjs"
   }
 }

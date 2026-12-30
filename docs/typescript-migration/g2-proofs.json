@@ -755,7 +755,9 @@
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
-        "work/browser-tests/qualify-city-scene-actions.mjs",
+        "work/browser-tests/qualify-city-scene-actions.mts",
+        "work/browser-tests/qualify-city-scene-actions.types.mts",
+        "work/browser-tests/qualify-screen-capture.types.mts",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
       ]
@@ -768,7 +770,9 @@
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
-        "work/browser-tests/qualify-city-scene-actions.mjs",
+        "work/browser-tests/qualify-city-scene-actions.mts",
+        "work/browser-tests/qualify-city-scene-actions.types.mts",
+        "work/browser-tests/qualify-screen-capture.types.mts",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
       ]
@@ -781,7 +785,9 @@
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
-        "work/browser-tests/qualify-city-scene-actions.mjs",
+        "work/browser-tests/qualify-city-scene-actions.mts",
+        "work/browser-tests/qualify-city-scene-actions.types.mts",
+        "work/browser-tests/qualify-screen-capture.types.mts",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
       ]
@@ -986,7 +992,9 @@
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
         "work/browser-tests/attest-cave-demolition.py",
-        "work/browser-tests/qualify-cave-demolition-action.mjs",
+        "work/browser-tests/qualify-cave-demolition-action.mts",
+        "work/browser-tests/qualify-cave-demolition-action.types.mts",
+        "work/browser-tests/qualify-screen-capture.types.mts",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
       ]

@@ -129,7 +129,7 @@ describe('G2 coverage command', () => {
     ])
   })
   it('names failed, absent, undeclared and unknown proofs', () => {
-    const catalogueReader = (path) =>
+    const catalogueReader: Parameters<typeof runCoverage>[2] = (path) =>
       path.endsWith('g2-proofs.json')
         ? registry
         : { screens: [{ id: 'menu', variants: ['Open', 'New'] }] }
@@ -210,7 +210,8 @@ describe('G2 coverage entry point', () => {
       execFileSync: fakeCommands(runs),
     }))
     vi.doMock('node:fs', () => ({
-      readFileSync: (url) => JSON.stringify(readJson(url.pathname)),
+      readFileSync: (url: URL): string =>
+        JSON.stringify(readJson(url.pathname)),
     }))
 
     const output = vi.spyOn(console, 'log').mockImplementation(() => {})

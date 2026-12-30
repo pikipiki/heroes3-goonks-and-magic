@@ -2559,3 +2559,13 @@ actifs sur la branche de préparation. Le helper G2 de recrutement
 reste différé sur les types de l’import direct de PNG et le contrat
 des arguments de commande. Poursuivre les autres ports avant la
 qualification du lot.
+
+Les suites de couverture et de revue G2 passent en TypeScript avec les
+signatures du contrôle et de sa fixture. Les 29 cas des trois suites
+concernées gardent leurs noms et résultats. Le contrôle distinct du
+registre a relevé quatre témoins qui citaient les anciens chemins des
+helpers de ville et de démolition. Le registre suit leurs sources et
+leurs dépendances de types. Les six cas de cohérence passent. Le
+strict qualité, les 75 renommages vérifiés et le périmètre passent.
+La préparation compte 968 fichiers JavaScript actifs. Poursuivre les
+ports et vérifier les références de preuve de chaque renommage.

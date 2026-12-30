@@ -18,6 +18,8 @@ import {
   replayRun,
 } from './g2-coverage-fixture.mjs'
 
+import type { ProofReview } from './g2-coverage.mjs'
+
 const control = resolveControl(registry, { pages: 'menus' })
 const declaredRun = pagesRun(2, published, 'success', 'other menus')
 const accepted = {
@@ -46,7 +48,9 @@ describe('G2 declared visual changes', () => {
     expect(result.counts).toMatchObject({ proven: 0, review: 2 })
   })
   it('accepts the change once its images were read, and only then', () => {
-    const observe = (review) =>
+    const observe: (
+      review: ProofReview,
+    ) => ReturnType<typeof observeControl> = (review) =>
       observeControl(control, [declaredRun], { ...context, reviews: [review] })
 
     expect(observe(accepted)).toMatchObject({
@@ -125,7 +129,9 @@ describe('G2 Pages reference', () => {
       conclusion: 'refused, compared with itself',
     })
 
-    const expired = pagesRun(2, published, 'success')
+    const expired: Omit<ReturnType<typeof pagesRun>, 'log'> & {
+      log: string | undefined
+    } = pagesRun(2, published, 'success')
 
     expired.log = undefined
 
@@ -134,8 +140,10 @@ describe('G2 Pages reference', () => {
     )
   })
   it('stales a proof when its comparator changed', () => {
-    const isFresh = (sha, sources) =>
-      !sources.includes('tests/quality/pixels.mjs')
+    const isFresh: (sha: string, sources: readonly string[]) => boolean = (
+      sha,
+      sources,
+    ) => !sources.includes('tests/quality/pixels.mjs')
 
     const runs = [pagesRun(2, published, 'success')]
 
@@ -151,10 +159,15 @@ describe('G2 compared content', () => {
     replayRun(3, published, 'success'),
   ]
 
-  const report = (gitDiff) => {
+  const report: (
+    gitDiff: (args: readonly string[]) => string,
+  ) => ReturnType<typeof runCoverage> = (gitDiff) => {
     const fake = fakeCommands(runs)
 
-    const execute = (command, args) =>
+    const execute: (command: string, args: readonly string[]) => string = (
+      command,
+      args,
+    ) =>
       args.some((value) => value.startsWith(online))
         ? gitDiff(args)
         : fake(command, args)

@@ -19,8 +19,8 @@ Il reste 1043 fichiers JavaScript actifs sur `main`.
 pour un paquet et un pilote identiques. Les archives ont été vérifiées.
 Le reçu Safari est `18127775339`.
 
-Le regroupement sur la publication vérifiée intègre 73 ports et
-compte 970 fichiers JavaScript actifs. Le report de style hérité
+Le regroupement sur la publication vérifiée intègre 75 ports et
+compte 968 fichiers JavaScript actifs. Le report de style hérité
 a récupéré sept suites de la sixième vague après rejeu. La septième
 vague valide cinq suites et 23 cas identiques, puis s’arrête sur
 le contrôle automatique du [groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52659517025).
@@ -43,7 +43,10 @@ helpers des scènes de ville et de démolition partagent les types des
 captures et des acquittements. Les 64 captures gardent les mêmes
 empreintes sous Chromium et WebKit. Les tests de préchargement des
 illustrations facultatives et des valeurs en dur conservent leurs
-16 cas à l’identique.
+16 cas à l’identique. Les suites de couverture et de revue G2
+partagent des déclarations strictes et conservent leurs résultats. Le
+registre G2 suit les nouveaux chemins des témoins de ville et de
+démolition. Les 35 cas G2 vérifiés passent.
 Parmi les 977 fichiers encore présents dans
 le dernier relevé mécanique, 610 ont un diagnostic lié à `unknown`
 et 527 aux valeurs nullables ou indexées. Ces groupes se recouvrent.
