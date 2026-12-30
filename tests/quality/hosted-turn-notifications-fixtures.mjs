@@ -1,12 +1,12 @@
 import { vi } from 'vitest'
 import { mountHostedTurnNotifications } from '../../web/hosted-turn-notifications.mjs'
-import { flushAsync } from './simulated-clock-fixture.mjs'
+import { flushAsync } from './simulated-clock-fixture.mts'
 
 export {
   flushAsync,
   holdConnectionLimits,
   simulateClock,
-} from './simulated-clock-fixture.mjs'
+} from './simulated-clock-fixture.mts'
 
 export const matchId = '11111111-2222-3333-4444-555555555555'
 export const secondMatchId = 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'

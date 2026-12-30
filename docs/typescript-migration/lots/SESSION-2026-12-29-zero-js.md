@@ -2294,3 +2294,11 @@ préparation compte 1027 fichiers JavaScript actifs. Les deux
 comparaisons navigateur restent à rejouer sur le prochain lot complet.
 La dixième vague distincte est préparée avec 50 fichiers et 322 cas
 de référence. Elle attend la réconciliation de la neuvième.
+
+Les deux horloges de test passent en TypeScript. Les anciens
+fichiers de déclaration sont remplacés par les types de la source.
+Leurs AST exécutables sont identiques et les 233 cas des 42 suites
+gardent leurs noms et résultats. Le strict, G0 et le contrôle des
+références passent. La préparation compte 1025 fichiers JavaScript
+actifs. Lors de l’intégration des réponses déjà préparées, réécrire
+les imports de ces deux horloges sur les ports dont l’AST le permet.

@@ -12,7 +12,7 @@ import {
   mountExchange,
   pikemen,
 } from './hero-exchange-fixtures.mjs'
-import { passTime } from './simulated-time-fixture.mjs'
+import { passTime } from './simulated-time-fixture.mts'
 
 function buildEquipmentAndTroopState() {
   return heroExchangeState({

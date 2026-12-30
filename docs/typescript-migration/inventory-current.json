@@ -14524,15 +14524,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/simulated-clock-fixture.mjs": {
+  "tests/quality/simulated-clock-fixture.mts": {
     "evidence": "tests/quality/mobile-random-map.dom.test.mjs:7 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/simulated-clock-fixture.mjs"
   },
-  "tests/quality/simulated-time-fixture.mjs": {
+  "tests/quality/simulated-time-fixture.mts": {
     "evidence": "tests/quality/recruitment-hall.dom.test.mts (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/simulated-time-fixture.mjs"
   },
   "tests/quality/single-close-control.dom.test.mts": {
     "role": "active_test",

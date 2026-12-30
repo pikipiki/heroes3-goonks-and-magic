@@ -7,7 +7,7 @@ import {
 } from './hero-exchange-fixtures.mjs'
 import { sendLateEvent } from './browser-signal-fixtures.mjs'
 import { playExchange } from './hero-exchange-player-fixtures.mjs'
-import { passTime } from './simulated-time-fixture.mjs'
+import { passTime } from './simulated-time-fixture.mts'
 
 vi.mock(
   import('../../web/ui/material-components.mjs'),
