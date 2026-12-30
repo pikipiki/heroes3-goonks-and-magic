@@ -2148,3 +2148,11 @@ L’audit de la branche confirme 95 AST identiques depuis `de105178`,
 aucun fichier gelé modifié et 1041 fichiers JavaScript actifs
 préparés. Rattacher la préparation au lot publié puis rejouer les
 parcours natifs dans le prochain lot complet.
+
+La fixture des variantes mobiles rejoint la préparation sur
+`7163a0460`. Les 18 cas G2 et de contrôle des scripts embarqués
+passent avant et après. L’audit confirme 96 AST identiques depuis
+`de105178`, aucun fichier gelé modifié et 1040 fichiers JavaScript
+actifs préparés. Le comparateur et les trois entrées G2 suivent
+la fixture typée. Les variantes multijoueur, combat stratégique
+et recrutement groupé restent à rejouer sur le lot complet.
