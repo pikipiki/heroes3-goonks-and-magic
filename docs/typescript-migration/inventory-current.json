@@ -15273,10 +15273,17 @@
     "role": "active_tool",
     "javascriptPredecessor": "tools/migration-harness/child-coverage-merge/anonymous-coverage.mjs"
   },
-  "tools/migration-harness/child-coverage-merge/anonymous-coverage.test.mjs": {
-    "evidence": "generic characterization or authentic coverage replay contract; cumulative qualification pending",
+  "tools/migration-harness/child-coverage-merge/anonymous-coverage.test.mts": {
+    "evidence": "Rejeu Node ciblé. Un cas et huit assertions identiques.",
     "owner": "migration",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tools/migration-harness/child-coverage-merge/anonymous-coverage.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "57743dbb10b1a5d5ea179cc66ae13f10ae4191ad3b46bb0c9aec3d0b2e7acf34",
+      "candidateSha256": "eedbe0952cd4cd835b7ad0296bea6c6919b83921fcb61fb0fecb2998201aa7be",
+      "tests": 1,
+      "assertionTraceSha256": "64a90717e480b7b774dd948dcf21074b7da819eb6d0559358af2f009e9ea8614"
+    }
   },
   "tools/migration-harness/child-coverage-merge/child-merge.mjs": {
     "control": "vitest",
@@ -21612,5 +21619,22 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Fichier migré vers tests/era-native-closed-biology.test.mts avec les mêmes cas et assertions Node."
+  },
+  "tests/era-bridge-native.test.mts": {
+    "evidence": "Rejeu Node avec 1 cas et 1 assertions préservés.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-bridge-native.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "96204e406472cb9e2a4e72641fa921198b99e46a6fbae2230ae5f7bc5fd86d8e",
+      "candidateSha256": "ac71839d6397f0a65a6d6387d9e7a87fe3ae418e4afe130acec119b6d50fb3c3",
+      "tests": 1,
+      "assertionTraceSha256": "f231b655484d2d2123875fe995cb923dfa74aa4d5cf7b4d47f7d80d0f70a457f"
+    }
+  },
+  "tests/era-bridge-native.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Fichier migré vers tests/era-bridge-native.test.mts avec les mêmes cas et assertions Node."
   }
 }

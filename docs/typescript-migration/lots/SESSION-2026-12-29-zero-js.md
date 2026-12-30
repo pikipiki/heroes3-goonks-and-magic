@@ -3287,3 +3287,24 @@ le JavaScript actif à 820 fichiers. Le typage strict passe et
 l’AST exécutable est identique. Les 53 cas Node et les trois cas
 Vitest restent verts, avec 23 appels à `expect` dans ces derniers.
 Poursuivre les ports des contrats et de l’outillage de couverture.
+
+Le port de la suite du pont ERA porte la préparation à 77 ports
+et 819 fichiers JavaScript actifs. Son seul cas et son assertion
+Node sont identiques au rejeu. Les 30 sondes C++ compilent et
+passent avec ASan et UBSan. Le garde refuse un candidat de
+compilateur absent avant son exécution.
+
+Le recompositeur diagnostic des couvertures enfants référence
+encore trois anciennes cibles de commandes migrées. Le rejeu
+des chemins `.mts` montre que le protocole de preuve exige des
+modules `.mjs` sans transformation. Les anciennes listes sont
+conservées tant que la correspondance des compteurs et des
+sources TypeScript n’est pas prouvée. Le contrôle final de
+qualification continue d’utiliser la réconciliation publiée.
+
+Le témoin Node des scripts V8 anonymes passe aussi en TypeScript.
+Le rejeu garde un cas et huit assertions. Deux gardes vérifient
+la présence des preuves avant lecture. Le total de préparation
+atteint 78 ports, avec 818 fichiers JavaScript actifs. Les
+références des dossiers de tests et du harnais baissent du nombre
+de ports effectués.

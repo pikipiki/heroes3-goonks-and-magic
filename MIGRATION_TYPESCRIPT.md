@@ -81,8 +81,11 @@ Poursuivre les ports locaux pendant la suspension des envois.
 
 ## Reprise immédiate de P08 et P09
 
-La préparation sur `379183283` réunit 76 ports et laisse
-820 fichiers JavaScript actifs. L’outil de preuve des scripts V8
+La préparation sur `379183283` réunit 78 ports et laisse
+818 fichiers JavaScript actifs. Le témoin Node des scripts V8
+anonymes conserve un cas et huit assertions. La suite du pont ERA conserve
+son cas et compile puis exécute ses 30 sondes natives sous
+ASan et UBSan. L’outil de preuve des scripts V8
 anonymes est en TypeScript strict. Son AST exécutable est identique.
 Le rejeu conserve 53 cas Node et trois cas Vitest, avec 23 appels
 à `expect` dans ces derniers. Les trois suites de combat

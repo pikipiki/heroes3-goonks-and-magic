@@ -1808,7 +1808,7 @@
       "count": 16
     }
   },
-  "tests/era-bridge-native.test.mjs": {
+  "tests/era-bridge-native.test.mts": {
     "id-length": {
       "count": 2
     }
