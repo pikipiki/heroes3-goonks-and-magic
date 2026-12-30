@@ -2303,3 +2303,20 @@ contrôle des commentaires garde les 908 empreintes depuis
 aussi été rejouées. La première correction du troisième pilote
 est en cours sur 52706007708. Attendre le rapprochement et
 rejouer les résultats prouvés avant de regrouper la qualification.
+
+## Relais du lot de 145 conversions
+
+Le premier précontrôle 52709451295 a signalé un dépassement de délai
+sur le test des types Playwright et une installation annulée au délai
+du runner. Le correctif `55d03599b` partage le diagnostic initial des
+deux variantes du test. Le rejeu conserve 6 cas et 13 assertions.
+Le nouveau précontrôle 52710789212 est en cours. Les preuves exactes
+pour la qualification, Pages et Safari restent à recueillir.
+
+Le troisième pilote atteint quatre ports. Deux conversions de plus
+sont préparées avec 13 cas et 57 assertions identiques. La dernière
+correction 52709662428 est en cours. Le lanceur de reprise navigateur
+reste en brouillon dans `/private/tmp/goonk-261230-p09-apres-pilote`.
+La commande TypeScript conserve 19 cas et 60 assertions, mais le
+fusionneur natif ne traite que les sources `.mjs`. Il faut valider
+les offsets V8 TypeScript avant de produire le nouveau reçu Linux.

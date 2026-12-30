@@ -1,12 +1,12 @@
 # Point de reprise du 30 décembre
 
-La préparation P08/P09 est sur `migration/zero-js-prochain-sur-publication-261230` à `f76a5103abfcf5b6ea482e2d77beaa0a570e8a90`. Elle compte 143 conversions vérifiées et 900 fichiers JavaScript actifs. Sur `main`, la publication vérifiée est `ea4532190`, avec 1 043 fichiers actifs.
+Le lot P08/P09 de 145 conversions est sur `migration/zero-js-prochain-sur-publication-261230` à `55d03599b78ea7c36b661eedcb9b27c00b3d84fd`. Il laisse 898 fichiers JavaScript actifs. Sur `main`, la publication vérifiée est `ea4532190`, avec 1 043 fichiers actifs.
 
-Le pilote recalibré termine à 8 sur 20. Le suivant valide 2 fichiers, 12 cas et 153 assertions au premier envoi. La correction des 18 autres est en cours avec le seuil de 10 sur 20. [Suivi de la correction](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52706007708)
+Le premier précontrôle a détecté le dépassement du délai de 20 secondes dans le test d’inférence Playwright. Le test corrigé conserve 6 cas et 13 assertions. L’installation de Playwright du premier précontrôle a aussi atteint le délai du runner. Le [nouveau précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52710789212) couvre le commit corrigé. Qualifier ce commit après un précontrôle vert, puis vérifier sa publication et Safari.
 
-Le premier pilote corrigé clôture à six fichiers sur 20, avec 17 tests et 218 appels à `expect` identiques. Le pilote recalibré est en cours. Les vagues de 50 attendent dix réussites. Les deux stories TSX ont les mêmes identifiants, 10 cas et 72 assertions. G0 passe et le contrôle de commentaires C++ est couvert à 100  0x0p+0ux quatre mesures.
+Le troisième pilote DeepSeek atteint 4 sur 20. Les deux ports du dernier rejeu gardent 13 cas et 57 assertions et sont préparés pour le lot suivant. Les vagues de 50 attendent dix réussites. [Dernière correction](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52709662428)
 
-[Suivi de la préparation](https://github.com/pikipiki/heroes3-goonks-and-magic/blob/migration/zero-js-prochain-sur-publication-261230/MIGRATION_TYPESCRIPT.md) et [pilote DeepSeek](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52694418330).
+[Registre du lot candidat](https://github.com/pikipiki/heroes3-goonks-and-magic/blob/migration/zero-js-prochain-sur-publication-261230/MIGRATION_TYPESCRIPT.md)
 
 # Migration TypeScript et relais entre assistants
 
