@@ -1,21 +1,42 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
-import {execFileSync} from 'node:child_process';
-import {sourceScriptOrder,compileSourceReplacementPolicy,productionReplacementObjectResolver} from '../scripts/era-bridge/objects/source-replacements.mjs';
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { execFileSync } from 'node:child_process'
+import {
+  sourceScriptOrder,
+  compileSourceReplacementPolicy,
+  productionReplacementObjectResolver,
+} from '../scripts/era-bridge/objects/source-replacements.mjs'
 
-test('source replacement script priority requires an integer followed by a space',()=>{
-  assert.deepEqual(sourceScriptOrder(['144_Defunct.erm','143_Frigate.erm','-1000 last.erm','1000 first.erm','001_item.erm']),
-    ['1000 first.erm','001_item.erm','143_Frigate.erm','144_Defunct.erm','-1000 last.erm']);
-});
+test('source replacement script priority requires an integer followed by a space', () => {
+  assert.deepEqual(
+    sourceScriptOrder([
+      '144_Defunct.erm',
+      '143_Frigate.erm',
+      '-1000 last.erm',
+      '1000 first.erm',
+      '001_item.erm',
+    ]),
+    [
+      '1000 first.erm',
+      '001_item.erm',
+      '143_Frigate.erm',
+      '144_Defunct.erm',
+      '-1000 last.erm',
+    ],
+  )
+})
 
-test('native source replacement kernel preserves live coordinate cursor, draws and shared handlers under UBSan',()=>{
-  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'era-map-replace-'));
-  try{
-    const cpp=path.join(dir,'test.cpp'),binary=path.join(dir,'test');
-    fs.writeFileSync(cpp,`
+test('native source replacement kernel preserves live coordinate cursor, draws and shared handlers under UBSan', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'era-map-replace-'))
+  try {
+    const cpp = path.join(dir, 'test.cpp'),
+      binary = path.join(dir, 'test')
+    fs.writeFileSync(
+      cpp,
+      `
 #include "EraObjectReplacementRule.h"
 #include <optional>
 #include <map>
@@ -62,27 +83,89 @@ int main(){
  assert(runObjectReplacements(std::vector<ObjectReplacementPlan>{p},rejected,true,false).replaced==0);
  p.rules[0].percentage=101;bool threw=false;try{runObjectReplacements(std::vector<ObjectReplacementPlan>{p},rejected,true,false);}catch(const std::invalid_argument&){threw=true;}assert(threw);
 }
-`);
-    execFileSync('c++',['-std=c++17','-Wall','-Wextra','-Werror','-pedantic','-fsanitize=undefined','-I'+path.resolve('work/vcmi-wasm/lib/era'),cpp,'-o',binary]);
-    execFileSync(binary);
-  }finally{fs.rmSync(dir,{recursive:true,force:true});}
-});
+`,
+    )
+    execFileSync('c++', [
+      '-std=c++17',
+      '-Wall',
+      '-Wextra',
+      '-Werror',
+      '-pedantic',
+      '-fsanitize=undefined',
+      '-I' + path.resolve('work/vcmi-wasm/lib/era'),
+      cpp,
+      '-o',
+      binary,
+    ])
+    execFileSync(binary)
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
 
-const sourceRoot=path.resolve(process.env.TUM_SOURCE??'../Third-Upgrade-Mod-Full');
-test('full102 source generation retains143 collision and refuses incomplete production or private activation',
-  {skip:!fs.existsSync(path.join(sourceRoot,'Data/AmeCre.pac'))},()=>{
-    const resolveObject=productionReplacementObjectResolver(process.cwd());
-    const result=compileSourceReplacementPolicy({sourceRoot,resolveObject});
-    assert.equal(result.policy.enabled,false);
-    assert.equal(result.policy.plans.length,102);
-    assert.equal(result.review.shared143.functionHandlers,2);
-    const duplicate=result.policy.plans.filter(p=>p.parameterId==='143');
-    assert.equal(duplicate.length,2);
-    assert(duplicate.every(p=>p.targetSourceSubtype===130&&p.functionMultiplicity===2&&p.rules[0].sourceSubtype===67));
-    const evidence={passed:true,nativeValidated:true,sourceProgramSha256:result.review.sourceProgramSha256,
-      engineSha256:'1'.repeat(64),dayOneOnly:true,saveReloadIdempotent:true,shared143NativeValidated:true};
-    assert.throws(()=>compileSourceReplacementPolicy({sourceRoot,resolveObject:()=>null,admissionEvidence:evidence}),/Unclosed/);
-    const file=result.policy.plans.find(p=>p.parameterId==='173').sourceKey;
-    assert.throws(()=>compileSourceReplacementPolicy({sourceRoot,resolveObject,privateSelection:[file],admissionEvidence:evidence}),/private selection/);
-    assert.throws(()=>compileSourceReplacementPolicy({sourceRoot,resolveObject,privateSelection:['invented.erm']}),/exact existing/);
-  });
+const sourceRoot = path.resolve(
+  process.env.TUM_SOURCE ?? '../Third-Upgrade-Mod-Full',
+)
+test(
+  'full102 source generation retains143 collision and refuses incomplete production or private activation',
+  { skip: !fs.existsSync(path.join(sourceRoot, 'Data/AmeCre.pac')) },
+  () => {
+    const resolveObject = productionReplacementObjectResolver(process.cwd())
+    const result = compileSourceReplacementPolicy({ sourceRoot, resolveObject })
+    assert.equal(result.policy.enabled, false)
+    assert.equal(result.policy.plans.length, 102)
+    assert.equal(result.review.shared143.functionHandlers, 2)
+    const duplicate = result.policy.plans.filter((p) => p.parameterId === '143')
+    assert.equal(duplicate.length, 2)
+    assert(
+      duplicate.every(
+        (p) =>
+          p.targetSourceSubtype === 130 &&
+          p.functionMultiplicity === 2 &&
+          p.rules[0].sourceSubtype === 67,
+      ),
+    )
+    const evidence = {
+      passed: true,
+      nativeValidated: true,
+      sourceProgramSha256: result.review.sourceProgramSha256,
+      engineSha256: '1'.repeat(64),
+      dayOneOnly: true,
+      saveReloadIdempotent: true,
+      shared143NativeValidated: true,
+    }
+    assert.throws(
+      () =>
+        compileSourceReplacementPolicy({
+          sourceRoot,
+          resolveObject: () => null,
+          admissionEvidence: evidence,
+        }),
+      /Unclosed/,
+    )
+    const privatePlan = result.policy.plans.find((p) => p.parameterId === '173')
+    if (privatePlan === undefined) {
+      throw new Error('Missing fixture replacement plan')
+    }
+    const file = privatePlan.sourceKey
+    assert.throws(
+      () =>
+        compileSourceReplacementPolicy({
+          sourceRoot,
+          resolveObject,
+          privateSelection: [file],
+          admissionEvidence: evidence,
+        }),
+      /private selection/,
+    )
+    assert.throws(
+      () =>
+        compileSourceReplacementPolicy({
+          sourceRoot,
+          resolveObject,
+          privateSelection: ['invented.erm'],
+        }),
+      /exact existing/,
+    )
+  },
+)

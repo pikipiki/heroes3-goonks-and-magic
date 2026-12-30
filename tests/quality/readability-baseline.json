@@ -1247,7 +1247,7 @@
   "tests/era-mithril-weekly.test.mjs goonk/namedConditions": 1,
   "tests/era-native-closed-dataset.test.mjs goonk/namedConditions": 1,
   "tests/era-native-proof-index.test.mjs goonk/plainReturnedObjects": 1,
-  "tests/era-roster-options.test.mjs goonk/namedSteps": 1,
+  "tests/era-roster-options.test.mts goonk/namedSteps": 1,
   "tests/era-seminarium.test.mjs goonk/namedConditions": 1,
   "tests/era-source-clone-lifetime.test.mjs goonk/explicitPredicates": 1,
   "tests/era-source-clone-lifetime.test.mjs goonk/namedSteps": 1,

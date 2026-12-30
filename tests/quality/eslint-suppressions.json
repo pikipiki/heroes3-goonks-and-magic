@@ -2388,7 +2388,7 @@
       "count": 9
     }
   },
-  "tests/era-object-replacements.test.mjs": {
+  "tests/era-object-replacements.test.mts": {
     "id-length": {
       "count": 5
     }
@@ -2473,7 +2473,7 @@
       "count": 2
     }
   },
-  "tests/era-roster-options.test.mjs": {
+  "tests/era-roster-options.test.mts": {
     "id-length": {
       "count": 9
     }

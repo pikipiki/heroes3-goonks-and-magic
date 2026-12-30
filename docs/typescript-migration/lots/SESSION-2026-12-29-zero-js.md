@@ -3308,3 +3308,21 @@ la présence des preuves avant lecture. Le total de préparation
 atteint 78 ports, avec 818 fichiers JavaScript actifs. Les
 références des dossiers de tests et du harnais baissent du nombre
 de ports effectués.
+
+Les deux suites des remplacements ERA et des options de
+recrutement portent la préparation à 80 ports et 816 fichiers
+JavaScript actifs. Les contrats des compilateurs décrivent leurs
+résultats sans modifier les sources JavaScript. Le rejeu garde
+cinq cas, 13 assertions Node et le statut du cas conditionnel
+dépendant de l’archive source. La sonde native des remplacements
+est verte sous UBSan.
+
+Le serveur statique passe le rejeu de trois cas et 23 assertions.
+Les six réponses HTTP de ses deux configurations sont identiques.
+Le contrôle d’approbation a refusé la modification du vérificateur
+de renommage à cause de la protection du périmètre historique.
+Le candidat reste en attente avec sa preuve et les règles
+demeurent intactes. Les suites de confirmation mobile et de
+qualification conservent 24 cas au rejeu. Le formatage des
+candidats TypeScript dépasse toutefois la limite de taille. Le
+code JavaScript de ces deux suites reste actif.

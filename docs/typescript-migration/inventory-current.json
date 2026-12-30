@@ -21636,5 +21636,39 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Fichier migré vers tests/era-bridge-native.test.mts avec les mêmes cas et assertions Node."
+  },
+  "tests/era-object-replacements.test.mts": {
+    "evidence": "Rejeu Node avec 2 cas et 1 assertions préservés. Les 1 cas conditionnels restent dans la découverte.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-object-replacements.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "3ebffdda8681172c9d2b01268e6490e36212a2237f23f903bcd769ca079095d4",
+      "candidateSha256": "8febe7fb143fbbb06b5565ec26364a375dde17c6f1fa113564e0ad2a72231f44",
+      "tests": 2,
+      "assertionTraceSha256": "31df5ba0754b6f85b40dccb8fa074ef4a90276c1b8caecea84e1a8934acebd3b"
+    }
+  },
+  "tests/era-object-replacements.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Fichier migré vers tests/era-object-replacements.test.mts avec les mêmes cas et assertions Node."
+  },
+  "tests/era-roster-options.test.mts": {
+    "evidence": "Rejeu Node avec 3 cas et 12 assertions préservés.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-roster-options.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "ff8a848b3476df25a03dd7b3e189b62dd3b3123bc29029d6f860e36379aea324",
+      "candidateSha256": "4cb1175ed81df07aae81ba2e1d22205158f1b6f946f84ff6d6978bb81893cf15",
+      "tests": 3,
+      "assertionTraceSha256": "5a3693e0656fa5e0097034494dd08283eb71fb92add8c68382e5be2f8a48a2b4"
+    }
+  },
+  "tests/era-roster-options.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Fichier migré vers tests/era-roster-options.test.mts avec les mêmes cas et assertions Node."
   }
 }

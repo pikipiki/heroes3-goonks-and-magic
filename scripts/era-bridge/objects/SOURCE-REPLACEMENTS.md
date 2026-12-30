@@ -47,7 +47,7 @@ not changed by this placement adapter. Exact native behavior proofs are required
 production activation. The handling of a general Windows ERM error dialog is
 not reproduced by the portable interpreter.
 
-`tests/era-object-replacements.test.mjs` compiles the actual production kernel
+`tests/era-object-replacements.test.mts` compiles the actual production kernel
 with strict warnings and UBSan, covering chance boundaries, wrong subtypes,
 x bounds, coordinate order, shared handlers, source slot ordering and gates.
 The optional source test checks the supplied102 files and activation rejection.
