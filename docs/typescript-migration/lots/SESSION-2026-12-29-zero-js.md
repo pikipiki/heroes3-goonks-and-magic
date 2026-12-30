@@ -3631,3 +3631,20 @@ La fermeture privée sur main utilise ubuntu-latest et 40 minutes
 depuis 2e09faa. Seuls ces deux réglages ont changé. Suivre la dernière
 correction 52781364290 et poursuivre par groupes de 20 sous 10 succès.
 Il manque 25 ports avant le seuil de qualification, Pages et Safari.
+
+### En-têtes et navigation au clavier du 30 décembre
+
+La branche de préparation atteint 127 conversions et 769 fichiers
+JavaScript actifs. Chromium et WebKit reproduisent les 692 assertions
+des 16 cas d’en-têtes en français et anglais. Les 18 écrans, dans
+deux orientations sur les deux moteurs, conservent 4 316 assertions,
+dont 2 880 contrôles du focus. Le contrat partagé décrit les entrées
+de focus, les commandes et les états de la matrice. TypeScript strict,
+comparaison après retrait des gardes, format, lint et inventaire passent.
+Les trois entrées de lisibilité gardent leurs sept occurrences.
+Les 1 063 fichiers gelés restent intacts.
+
+Le deuxième lot DeepSeek a terminé à 1/20 après 52781364290.
+Le seul succès est déjà intégré. Le troisième lot de 20 a démarré
+automatiquement sous 52785797096. Continuer les conversions en parallèle.
+Il manque 23 ports pour atteindre 150 avant qualification, Pages et Safari.

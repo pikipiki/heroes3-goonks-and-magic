@@ -16416,11 +16416,6 @@
     "owner": "quality",
     "role": "removed"
   },
-  "work/browser-tests/header-titles-e2e.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs (import), run by hand; classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "work/browser-tests/henchman-banner-transfer.mjs": {
     "evidence": "work/browser-tests/qualify-henchman-banner.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -17381,11 +17376,6 @@
     "owner": "test-fixtures",
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/shared-device-steps.mjs"
-  },
-  "work/browser-tests/shell-accessibility-e2e.mjs": {
-    "evidence": "work/browser-tests/lifecycle-suite.mts#journeys; classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
   },
   "work/browser-tests/shell-fixture.mjs": {
     "evidence": "work/browser-tests/shell-accessibility-e2e.mjs, work/browser-tests/material-menu-lifecycle-e2e.mjs (imports); classification evidence, execution proof separate",
@@ -22065,5 +22055,29 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Migré vers work/browser-tests/material-menu-lifecycle-e2e.mts avec rejeu sur deux moteurs."
+  },
+  "work/browser-tests/header-titles-e2e.mts": {
+    "evidence": "Chromium et WebKit, français et anglais, 16 cas et 692 assertions Playwright identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/header-titles-e2e.mjs",
+    "guardedReplay": {
+      "originalSha256": "7f4c73a1a37ccd28b4016b0075a6a76296eb81c6f14b02693c28dd7ac1bbbe38",
+      "candidateSha256": "f045807a2f08fd7bedc5b42d5321b4158787a713c10ebbb267cdd65bcf246120",
+      "tests": 16,
+      "assertionTraceSha256": "e45de1701433d3ecae9f8a96ab7328b26624e7303c05fe24dd398e49b5cd25f5"
+    }
+  },
+  "work/browser-tests/shell-accessibility-e2e.mts": {
+    "evidence": "Chromium et WebKit, portrait et paysage, 72 cas et 4316 assertions Playwright identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/shell-accessibility-e2e.mjs",
+    "guardedReplay": {
+      "originalSha256": "4c6e44c9e960465c4a31cc456eaf16fcc70d9e8823b29d1108f854ea15f757b6",
+      "candidateSha256": "e6a992d809e403419946868a9dbb5b0273cece62149619056a7a8b66bd66879a",
+      "tests": 72,
+      "assertionTraceSha256": "3a24f8f1076c949123133cde6da49754f891ef528ea7c8a93ad6d84869e7bb7c"
+    }
   }
 }

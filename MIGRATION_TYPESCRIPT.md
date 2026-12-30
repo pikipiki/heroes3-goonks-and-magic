@@ -95,8 +95,10 @@ simultanés et deux corrections par fichier.
 
 ## Reprise immédiate de P08 et P09
 
-La préparation sur `379183283` réunit 125 ports et laisse
-771 fichiers JavaScript actifs. Les libellés de combat et les cycles du
+La préparation sur `379183283` réunit 127 ports et laisse
+769 fichiers JavaScript actifs. Les en-têtes et la navigation au clavier
+conservent 5 008 assertions sur 88 cas. DeepSeek a validé un fichier
+sur 20 au deuxième lot. Le troisième a démarré sous 52785797096. Les libellés de combat et les cycles du
 menu conservent 776 assertions sous Chromium et WebKit. Les 36 liaisons ERA ont été vérifiées,
 y compris les quatre références à `era-roster-options`. Les neuf tests
 de compatibilité passent avec les archives TUM. Les huit parcours du

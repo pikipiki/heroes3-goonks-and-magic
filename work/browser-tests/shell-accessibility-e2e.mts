@@ -7,9 +7,18 @@ import { stateFor, screenCases } from './material-screen-cases.mjs'
 import { openShell, readEntries } from './shell-fixture.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 
+import type { Browser, Page } from 'playwright'
+import type { MatrixCase } from './material-screen-cases.mjs'
+import type { FocusEntry } from './shell-fixture.mjs'
+import type {
+  ShellParts,
+  ShellState,
+  ShellViewport,
+} from './shell-accessibility-e2e.types.mts'
+
 const everyPart = ['menu', 'resources', 'calendar', 'navigation', 'scene']
 const kingdom = ['menu', 'resources', 'calendar']
-const screens = {
+const screens: Record<string, Record<string, string[]>> = {
   home: { portrait: ['menu'], landscape: ['menu'] },
   setup: { portrait: ['menu'], landscape: ['menu'] },
   load: { portrait: ['menu'], landscape: ['menu'] },
@@ -45,7 +54,9 @@ const outsideKingdom = new Set([
   'campaign',
   'connecting',
 ])
-const withoutControls = { connecting: 'Ouverture des options de partie' }
+const withoutControls: Record<string, string> = {
+  connecting: 'Ouverture des options de partie',
+}
 const modalScreens = new Set([
   'market',
   'hero-army',
@@ -56,8 +67,8 @@ const modalScreens = new Set([
   'message',
 ])
 
-function screenState(name) {
-  const entry = screenCases.find(([title]) => title === name) ?? [
+function screenState(name: string): ShellState {
+  const entry: MatrixCase = screenCases.find(([title]) => title === name) ?? [
     name,
     { mode: name },
   ]
@@ -67,7 +78,7 @@ function screenState(name) {
   return state
 }
 
-function partsOf(page) {
+function partsOf(page: Page): ShellParts {
   const navigation = page.getByRole('navigation', { name: 'Actions du jeu' })
   return {
     menu: page.getByRole('button', { name: 'Menu du jeu', exact: true }),
@@ -84,7 +95,11 @@ function partsOf(page) {
   }
 }
 
-async function expectParts(parts, present, context) {
+async function expectParts(
+  parts: ShellParts,
+  present: string[],
+  context: string,
+): Promise<void> {
   for (const [name, part] of Object.entries(parts)) {
     const message = `${context}: ${name}`
     if (present.includes(name)) {
@@ -94,7 +109,11 @@ async function expectParts(parts, present, context) {
   }
 }
 
-async function readTabOrder(page, engineName, context) {
+async function readTabOrder(
+  page: Page,
+  engineName: string,
+  context: string,
+): Promise<FocusEntry[]> {
   const key =
     engineName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab'
   const trail = page.getByLabel('Focus trail', { exact: true })
@@ -108,9 +127,18 @@ async function readTabOrder(page, engineName, context) {
   return readEntries(page, 'Focus trail')
 }
 
-async function expectReachableFocus(page, engineName, name, present, context) {
+async function expectReachableFocus(
+  page: Page,
+  engineName: string,
+  name: string,
+  present: string[],
+  context: string,
+): Promise<void> {
   const trail = await readTabOrder(page, engineName, context)
   if (Object.hasOwn(withoutControls, name)) {
+    if (withoutControls[name] === undefined) {
+      throw new Error('Missing screen heading')
+    }
     const heading = page.getByRole('heading', { name: withoutControls[name] })
     await expect(heading, context).toBeVisible()
     await expect(page.getByRole('button'), context).toHaveCount(0)
@@ -129,9 +157,14 @@ async function expectReachableFocus(page, engineName, name, present, context) {
   }
 }
 
-async function exerciseShell(browser, engineName, orientation, viewport) {
+async function exerciseShell(
+  browser: Browser,
+  engineName: string,
+  orientation: string,
+  viewport: ShellViewport,
+): Promise<void> {
   const page = await browser.newPage({ viewport, hasTouch: true })
-  const errors = []
+  const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await silenceTestAudio(page)
   const parts = partsOf(page)
@@ -141,6 +174,9 @@ async function exerciseShell(browser, engineName, orientation, viewport) {
   for (const [name, expected] of Object.entries(screens)) {
     const context = `${engineName} ${orientation} ${name}`
     const present = expected[orientation]
+    if (present === undefined) {
+      throw new Error('Missing shell orientation')
+    }
     await show(screenState(name))
     await expectParts(parts, present, context)
     await expectReachableFocus(page, engineName, name, present, context)
