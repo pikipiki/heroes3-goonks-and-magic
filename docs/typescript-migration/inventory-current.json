@@ -2974,6 +2974,36 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/relief-preferences.mjs": {
+    "evidence": "src/browser/relief-preferences.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/device-support.mjs": {
+    "evidence": "src/browser/relief/graphics/device-support.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/frame-rate.mjs": {
+    "evidence": "src/browser/relief/graphics/frame-rate.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/picture-size.mjs": {
+    "evidence": "src/browser/relief/graphics/picture-size.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/restart-policy.mjs": {
+    "evidence": "src/browser/relief/graphics/restart-policy.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/maths/week-hour.mjs": {
+    "evidence": "src/browser/relief/maths/week-hour.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/required-value.mjs": {
     "evidence": "src/browser/required-value.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -6096,6 +6126,42 @@
   "src/browser/release-styles.mts": {
     "control": "emitted",
     "evidence": "tests/quality/scene-labels.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief-preferences.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-preferences.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/device-support.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-graphics-choices.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/frame-rate.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-graphics-choices.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/picture-size.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-graphics-choices.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/restart-policy.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-graphics-choices.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/maths/week-hour.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-week-hour.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -13881,6 +13947,21 @@
     "role": "active_test"
   },
   "tests/quality/recruitment-summary.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-graphics-choices.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-preferences.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-week-hour.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"

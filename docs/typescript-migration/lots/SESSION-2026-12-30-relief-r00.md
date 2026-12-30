@@ -22,18 +22,17 @@ n’est encore chargé par le jeu.
 
 ## Reste à faire
 
-- Module d’essai `week-hour` : tests écrits, mission DeepSeek à envoyer. R00 se
-  termine quand ce module a passé tout le circuit.
-- L’envoi attend que Codex corrige l’attente de son pilote local, qui s’arrête
-  si une réservation d’un autre lot est ouverte. Un seul envoi court à la fois,
-  jamais si une exécution du groupe `real-v2-deepseek-wave` attend déjà, et
-  toutes les réservations réglées avant de rendre la main.
-- Les missions et les tests en attente sont dans
+- R00 est terminé : le module d’essai `week-hour`, écrit par DeepSeek, passe
+  tous les contrôles.
+- Décision de Franky du 30 décembre au soir : Claude Code écrit toute la suite
+  de la 3D, sans DeepSeek ni Codex. L’envoi des huit derniers calculs de R01
+  avait déjà commencé ; garder ceux qui passent les contrôles.
+- R02 est commencé : taille de l’image, mesure de la cadence, appareil
+  compatible et redémarrage dans `src/browser/relief/graphics/`. Restent les
+  programmes WebGL, les images, la boucle et le retour à la 2D.
+- R03 est commencé : `src/browser/relief-preferences.mts`. Le réglage ne sera
+  montré qu’avec le premier écran 3D utilisable.
+- Tests, références et scripts d’inventaire des calculs :
   `tools/migration-harness/relief-missions/` du checkout principal, hors Git.
-- Les 9 missions de R01 sont prêtes (les 8 modules du plan et `item-box`, le
-  cadre d’un objet à l’écran, commun à `picking` et `visibility`). Leurs tests
-  passent sur une référence tirée des démos. `build-missions.mts` régénère les
-  envois à partir des contrats de la branche.
 - Commit : le hook partagé est périmé, utiliser
   `git -c core.hooksPath=.githooks commit`.
-- R01 ensuite, puis R02, R03 et R04.

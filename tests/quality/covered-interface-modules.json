@@ -498,5 +498,11 @@
   "src/utils/thievesGuildView.ts",
   "src/utils/townTile.ts",
   "src/utils/weeklyRecruitsView.ts",
-  "src/utils/wogRuleChoices.ts"
+  "src/utils/wogRuleChoices.ts",
+  "generated/web/relief/graphics/device-support.mjs",
+  "generated/web/relief/graphics/frame-rate.mjs",
+  "generated/web/relief/graphics/picture-size.mjs",
+  "generated/web/relief/graphics/restart-policy.mjs",
+  "generated/web/relief/maths/week-hour.mjs",
+  "generated/web/relief-preferences.mjs"
 ]
