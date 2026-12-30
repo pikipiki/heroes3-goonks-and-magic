@@ -3217,3 +3217,10 @@ Les gardes vérifient les canvas, le double du rendu et les
 coordonnées du dernier dessin avant de rejouer le geste. Les quatre
 reçus concernés suivent l’import. Poursuivre les suites de combat
 qui utilisent les deux doubles typés.
+
+Les suites du shell mobile, de la zone de jeu et de la carte
+aléatoire portent la préparation à 62 ports et 834 fichiers
+JavaScript actifs. Le rejeu exact garde 8 cas et 56 assertions.
+La suite de compatibilité conserve ses deux signaux hérités de
+redimensionnement. Poursuivre les suites de combat liées aux deux
+doubles et préparer la qualification du lot après regroupement.

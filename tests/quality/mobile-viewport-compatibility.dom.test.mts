@@ -11,12 +11,14 @@ import {
 } from './mobile-fixtures.mts'
 import { closeGame, openGame } from './mobile-game-fixtures.mts'
 
-let environment
-let app
-let scene
-let player
+import type { GameFixture } from './mobile-game-fixtures.mts'
 
-beforeAll(async () => {
+let environment: GameFixture['env']
+let app: GameFixture['root']
+let scene: HTMLCanvasElement
+let player: GameFixture['player']
+
+beforeAll(async (): Promise<void> => {
   const game = await openGame({
     prepare() {
       localeSession.language = 'en'
@@ -26,6 +28,11 @@ beforeAll(async () => {
 
   environment = game.env
   app = game.root
+
+  if (!(game.scene instanceof HTMLCanvasElement)) {
+    throw new Error('Missing viewport canvas')
+  }
+
   scene = game.scene
   player = game.player
 })
@@ -39,7 +46,14 @@ it('paints at CSS size and follows a window resize without a reported pixel rati
 
   expect(scene.width).toBe(390)
   expect(scene.height).toBe(620)
-  expect(scene.getContext('2d').drawImage).toHaveBeenCalled()
+
+  const sceneDrawing = scene.getContext('2d')
+
+  if (sceneDrawing === null) {
+    throw new Error('Missing viewport drawing context')
+  }
+
+  expect(sceneDrawing.drawImage).toHaveBeenCalled()
 
   for (let time = 100; time <= 700; time += 200) {
     vi.advanceTimersByTime(200)
@@ -57,7 +71,14 @@ it('paints at CSS size and follows a window resize without a reported pixel rati
   expect(app.style.getPropertyValue('--mobile-top-height')).toBe('64px')
   expect(scene.width).toBe(620)
   expect(scene.height).toBe(300)
-  expect(scene.getContext('2d').setTransform).toHaveBeenLastCalledWith(
+
+  const landscapeDrawing = scene.getContext('2d')
+
+  if (landscapeDrawing === null) {
+    throw new Error('Missing viewport drawing context')
+  }
+
+  expect(landscapeDrawing.setTransform).toHaveBeenLastCalledWith(
     1,
     0,
     0,
@@ -67,17 +88,22 @@ it('paints at CSS size and follows a window resize without a reported pixel rati
   )
 })
 
-it('drops a held button press when the window is resized', async () => {
+it('drops a held button press when the window is resized', async (): Promise<void> => {
   sendState(sampleMapState, environment)
 
   const button = within(within(app).getByRole('navigation'))
-    .getAllByRole('button')
+    .getAllByRole<HTMLButtonElement>('button')
     .find((control) => !control.disabled)
   const { _vcmiMobileCommand: command } = environment.runtime
 
-  const hold = () => player.user.pointer({ keys: '[TouchA>]', target: button })
+  if (button === undefined) {
+    throw new Error('Missing available action')
+  }
 
-  const release = () =>
+  const hold: () => Promise<void> = () =>
+    player.user.pointer({ keys: '[TouchA>]', target: button })
+
+  const release: () => Promise<void> = () =>
     player.user.pointer({ keys: '[/TouchA]', target: button })
 
   command.mockClear()
@@ -93,7 +119,7 @@ it('drops a held button press when the window is resized', async () => {
   expect(command).toHaveBeenCalledOnce()
 })
 
-it('keeps painting at CSS size when switching to the portrait battle projection', async () => {
+it('keeps painting at CSS size when switching to the portrait battle projection', async (): Promise<void> => {
   sendState({ mode: 'map', turn: true }, environment)
   openBattleSurface(environment, app, 'portrait', buildRichBattleState())
 
@@ -118,7 +144,14 @@ it('keeps painting at CSS size when switching to the portrait battle projection'
 
   expect(scene.width).toBe(410)
   expect(scene.height).toBe(520)
-  expect(scene.getContext('2d').setTransform).toHaveBeenLastCalledWith(
+
+  const portraitDrawing = scene.getContext('2d')
+
+  if (portraitDrawing === null) {
+    throw new Error('Missing viewport drawing context')
+  }
+
+  expect(portraitDrawing.setTransform).toHaveBeenLastCalledWith(
     1,
     0,
     0,

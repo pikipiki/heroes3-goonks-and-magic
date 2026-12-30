@@ -1,15 +1,22 @@
 import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
+import { required } from '../../src/browser/required-value.mts'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { mobileShell } from './battle-player-fixtures.mts'
 import { playerControls } from './mobile-user-fixtures.mts'
 import { installMobileEnv, sendState } from './mobile-fixtures.mts'
 import { flushAsync, simulateClock } from './simulated-clock-fixture.mts'
 
-let environment
-let player
+import type { BrowserEnvironment } from './mobile-fixtures.mts'
+import type {
+  ButtonControl,
+  PlayerControls,
+} from './mobile-user-fixtures.types.mts'
 
-beforeAll(async () => {
+let environment: BrowserEnvironment
+let player: PlayerControls
+
+beforeAll(async (): Promise<void> => {
   simulateClock()
   environment = installMobileEnv({ language: 'en' })
   await import('../../web/mobile.mjs')
@@ -35,24 +42,25 @@ const lobby = {
   maps: [{ index: 0, name: 'Starter Map', width: 144 }],
 }
 
-async function receive(state) {
+async function receive(state: object): Promise<void> {
   sendState(state, environment)
   await vi.advanceTimersByTimeAsync(0)
 }
 
-async function click(control) {
+async function click(control: Element): Promise<void> {
   await player.user.click(control)
   await vi.advanceTimersByTimeAsync(0)
 }
 
-const start = () => player.button('Start adventure')
+const start: () => ButtonControl = () => player.button('Start adventure')
 
-it('locks random map actions until native confirmation and recovers from timeout', async () => {
+it('locks random map actions until native confirmation and recovers from timeout', async (): Promise<void> => {
   await receive(lobby)
 
   const command = environment.runtime._vcmiMobileCommand
 
-  const generate = () => player.button('Generate and start')
+  const generate: () => ButtonControl = () =>
+    player.button('Generate and start')
 
   expect(generate().disabled).toBe(false)
   expect(start().disabled).toBe(false)
@@ -105,7 +113,7 @@ it('locks random map actions until native confirmation and recovers from timeout
   expect(command).toHaveBeenCalledTimes(3)
 })
 
-it('keeps the adventure locked until a WoG rule is acknowledged by the engine', async () => {
+it('keeps the adventure locked until a WoG rule is acknowledged by the engine', async (): Promise<void> => {
   const wogLobby = {
     ...lobby,
     wogOptionsEditable: true,
@@ -116,16 +124,26 @@ it('keeps the adventure locked until a WoG rule is acknowledged by the engine', 
 
   const command = environment.runtime._vcmiMobileCommand
 
-  const choice = (rule, value) =>
+  const choice: (rule: string, value: string) => HTMLInputElement = (
+    rule,
+    value,
+  ) =>
     within(
-      screen.getByText(rule, { selector: 'legend' }).parentElement,
-    ).getByLabelText(value)
+      required(
+        screen.getByText(rule, { selector: 'legend' }).parentElement,
+        'WoG rule field group',
+      ),
+    ).getByLabelText<HTMLInputElement>(value)
 
   await player.press('Options WoG')
 
   const eightTiers = choice('Eighth creature families', 'On')
   const commander = choice('Commanders', 'Off')
   const form = eightTiers.closest('.wog-options')
+
+  if (form === null) {
+    throw new Error('Missing WoG options form')
+  }
 
   expect(start().disabled).toBe(false)
 

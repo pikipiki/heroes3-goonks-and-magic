@@ -13231,10 +13231,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-mounted-shell.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/mobile-mounted-shell.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 3 cas et 12 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-mounted-shell.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "f7c98d40839be53663f0216b5af8c6ac096a423d7c34fd34dd6b9217a1c95646",
+      "candidateSha256": "dc77cd75261e535a6e404068bd453367c203f4a91a6738db2bfd48e9384e42c4",
+      "tests": 3,
+      "assertionTraceSha256": "5d45be99cd0f63deeb1bdf03a68180cfb98e53427c00bb4bad52ebc8a74895ba"
+    }
   },
   "tests/quality/mobile-native-controls.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
@@ -13271,10 +13278,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-random-map.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/mobile-random-map.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 2 cas et 28 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-random-map.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "e21735fd646b91cf273e25566bfb1ef64425d312fa322d4792bbfdaf45e56328",
+      "candidateSha256": "09f643411cc7af810abb658bb9f718a1f83eb89d6d49874a93c42ed57542568b",
+      "tests": 2,
+      "assertionTraceSha256": "96f6029ca7184c6369a8f2195df9f5ea693be6f3dc00f0708aebfb65fd44458c"
+    }
   },
   "tests/quality/mobile-scene-input.dom.test.mts": {
     "evidence": "Vitest DOM : projection, routage des gestes et événements moteur.",
@@ -13339,10 +13353,17 @@
       "assertionTraceSha256": "8bb391fab9174d80455228fe1aa4104aaf0bbfec74c7e5ce0c499a237dacd690"
     }
   },
-  "tests/quality/mobile-viewport-compatibility.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/mobile-viewport-compatibility.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 3 cas et 16 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-viewport-compatibility.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "50fbf52ad6d78ecb8bfc76eb0ad769e7aa8416d5d8abfd5eb68e582847415175",
+      "candidateSha256": "6dd6da1f3a05a5d7c7ebb13147a865dfa01fd82501c82ce935552495b60acda6",
+      "tests": 3,
+      "assertionTraceSha256": "367bd6142d8ffc1cc6635edfed80d54183b6f42bf175fcfe89a10623b57741a2"
+    }
   },
   "tests/quality/mobile-viewport-edges.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
