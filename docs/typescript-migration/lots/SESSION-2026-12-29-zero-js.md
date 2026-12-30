@@ -2428,3 +2428,35 @@ Trois suites sont préparées séparément sur le Mac dans
 Les 28 scénarios du grimoire et de l’échange conservent 112 assertions.
 Les trois cas de délais de connexion conservent 20 assertions.
 La 3D est confiée à Claude sur une autre branche.
+
+## Contrôles de la publication et préparation suivante
+
+Le lot de 146 conversions est publié sur `06f8b169a`.
+Il reste 750 fichiers JavaScript actifs sur `main`. Les 1 063 preuves
+gelées sont intactes. La qualification 52797500631 de `2288a2e4a`
+couvre intégralement les 1 121 modules. Le déploiement 8965535453
+de [Pages 52802475119](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52802475119)
+est vert. Les cinq fichiers servis en HTTPS correspondent aux empreintes
+de l’archive 18261353689. [Safari 52806252204](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52806252204)
+réutilise l’essai iPhone 52477415632. Le reçu 18127775339 concorde
+avec le paquet 18260904642 et le pilote du commit publié.
+
+Sur `migration/p08-p09-apres-148-261230`, 16 conversions laissent
+734 fichiers actifs. Les dix suites Vitest conservent 47 cas et
+195 assertions. Les six modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les 110 tests ciblés,
+les deux compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Le contrôle du stockage reste bloqué par le type du résultat de
+node:events.once. Le parcours du joueur sans héros passe en JavaScript
+dans les deux moteurs. Sa conversion attend le typage des appels
+de native-battle-steps, qui utilise cinq ordres numériques du moteur.
+Le parcours après combat demande le serveur de partie local.
+Les brouillons restent hors du dépôt. Ne pas modifier les seuils.
+
+La branche de préparation est rattachée à `06f8b169a` dans `87afefad5`.
+Le dernier essai du troisième groupe n’ajoute aucun fichier.
+Reprendre le groupe de 20 suivant après dédoublonnage des résultats.

@@ -6,36 +6,32 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 
 ## Dernière publication vérifiée
 
-Le lot de 147 conversions P08/P09 est en ligne sur `379183283`.
-Il reste **896 fichiers JavaScript actifs** sur `main`. Les 1 063
-fichiers gelés sont préservés. Le code publié correspond au candidat
-qualifié `05601760d`. Les cinq empreintes publiques correspondent
-au paquet de GitHub Actions.
-[Qualification 52714697539](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52714697539)
-[Pages 52719158952](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52719158952)
-
-[Safari 52723888914](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52723888914)
-réutilise le [reçu iPhone 52477415632](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52477415632).
-L’artefact `18127775339` concorde avec l’empreinte intégrale du
-paquet et celle du pilote Safari du déploiement.
+Le lot de 146 conversions est publié sur `06f8b169a`.
+Il reste 750 fichiers JavaScript actifs sur `main`. Les 1 063 preuves
+gelées sont intactes. La qualification 52797500631 de `2288a2e4a`
+couvre intégralement les 1 121 modules. Le déploiement 8965535453
+de [Pages 52802475119](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52802475119)
+est vert. Les cinq fichiers servis en HTTPS correspondent aux empreintes
+de l’archive 18261353689. [Safari 52806252204](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52806252204)
+réutilise l’essai iPhone 52477415632. Le reçu 18127775339 concorde
+avec le paquet 18260904642 et le pilote du commit publié.
 
 ## Préparation en cours
 
-La [branche de préparation](https://github.com/pikipiki/heroes3-goonks-and-magic/tree/migration/p08-p09-apres-147-261230)
-pointe sur `2288a2e4a` avec 146 ports et 750 fichiers JavaScript actifs.
-Suivre le [précontrôle 52795812271](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52795812271)
-après report des deux outils qui demandent de nouvelles mesures natives.
-Une qualification conditionnelle vise le même SHA après succès.
-Vérifier sa présence avant de la lancer. Authentifier les preuves et
-vérifier Pages et Safari. La publication actuelle reste celle de
-`379183283`. Les 1 063 fichiers gelés sont intacts.
+Sur `migration/p08-p09-apres-148-261230`, 16 conversions laissent
+734 fichiers actifs. Les dix suites Vitest conservent 47 cas et
+195 assertions. Les six modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les 110 tests ciblés,
+les deux compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
 
-Claude réalise la 3D sur une autre branche. Continuer la migration
-TypeScript, anciens tests compris, sans intervenir sur la 3D.
-La première correction 52789410646 a validé un fichier déjà intégré.
-Suivre la dernière correction 52793838256 du troisième groupe.
-Le détail des conversions et des reports est dans la fiche de la
-branche de préparation. P08 et P09 restent ouverts.
+Reprendre au commit `87afefad5`, qui inclut la publication.
+La dernière correction du troisième groupe de 20 n’ajoute aucun
+nouveau fichier. Le quatrième groupe poursuit les corrections.
+Dédoublonner les résultats et vérifier les traces sur la base courante.
+P08 et P09 restent ouverts.
 
 ## Reprise immédiate de P09
 
