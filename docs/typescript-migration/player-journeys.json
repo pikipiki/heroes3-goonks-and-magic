@@ -939,7 +939,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/campaign-failures.dom.test.mjs",
+            "file": "tests/quality/campaign-failures.dom.test.mts",
             "test": "lets the player start again when a scenario fails %s"
           }
         ]
@@ -993,7 +993,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/campaign-failures.dom.test.mjs",
+            "file": "tests/quality/campaign-failures.dom.test.mts",
             "test": "continues past an introduction whose picture never comes"
           }
         ]
@@ -2147,7 +2147,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hero-exchange.dom.test.mjs",
+            "file": "tests/quality/hero-exchange.dom.test.mts",
             "test": "recovers a timed-out transfer and stops accepting actions when the exchange leaves the screen"
           }
         ]

@@ -4444,3 +4444,38 @@ La correction 52842715819 reste à suivre. Les 20 prochains candidats
 ont leur empreinte de départ. Après ce groupe, recalculer la sélection
 et vérifier les sources déjà modifiées, dont town-views. Préserver les
 envois antérieurs. Qualification groupée, Pages et Safari restent à faire.
+
+## Groupe 7 intégré et catalogue des scénarios
+
+Sur `migration/p08-p09-apres-148-261230`, 89 conversions laissent
+661 fichiers actifs. Les 58 suites Vitest conservent 303 cas et
+1 645 assertions. Quatre outils de test partagés sont aussi convertis.
+Les dix-sept suites Node conservent 72 cas et 7 386 assertions.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre autres modules
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. Les 748 tests Vitest ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Les envois 52835126644, 52838963736 et 52842715819 ont livré
+3 suites sur 20. Les empreintes des trois sources et des trois réponses
+concordent. Le rejeu par cas conserve 14 tests et 67 assertions.
+La sélection ciblée passe de 130 à 132 suites. Les 8 tests de
+hero-exchange figuraient déjà parmi les consommateurs des fixtures.
+Les aperçus des scénarios conservent un cas Node et 4 747 assertions.
+Les deux occurrences de noms courts et la condition complexe de ce test
+changent de chemin à effectif constant. Le contrôle reporte aussi les deux diagnostics
+func-style présents sur les originaux sous extension TypeScript virtuelle.
+Les 1 063 preuves restent gelées.
+
+Suivre le groupe 8 commencé par 52845851933. Les 20 empreintes et
+la référence du groupe 8 sont indépendantes des sources du groupe 7.
+En cas de reprise, partir des résultats du groupe 8 et exclure les groupes
+6 et 7 terminés. Ne pas relancer la sélection depuis le groupe 6.
+Après le groupe 8, 16 suites Vitest inédites restent prêtes avec 105 tests
+et 679 assertions. Traiter generic-cumulative-303 à part car il emploie
+aussi des assertions Node. Poursuivre les conversions avant qualification,
+publication Pages et vérification Safari groupées.

@@ -7,12 +7,27 @@ import {
 } from '../../web/ui/material-components.mjs'
 import { useModalBoundary } from '../../web/ui/modal-boundary.mjs'
 
-afterEach(() => {
+interface PanelElement {
+  readonly isConnected: boolean
+  readonly nextElementSibling: Element | null
+  getBoundingClientRect(): DOMRect
+  getClientRects: (() => DOMRect[]) | (() => DOMRectList)
+  setAttribute(name: string, value: string): void
+}
+
+interface MountedPanel {
+  readonly container: HTMLElement
+  readonly following: HTMLParagraphElement
+  readonly mount: ReturnType<typeof createPanelMount>
+  readonly panel: PanelElement
+}
+
+afterEach((): void => {
   installScreenComponents().dispose()
   document.body.replaceChildren()
 })
 
-function mountedPanel() {
+function mountedPanel(): MountedPanel {
   const container = document.createElement('main')
   const following = document.createElement('p')
   const panel = document.createElement('section')
@@ -28,7 +43,7 @@ function mountedPanel() {
   return { container, following, mount, panel }
 }
 
-it('keeps the same controls and position while a panel leaves and returns', async () => {
+it('keeps the same controls and position while a panel leaves and returns', async (): Promise<void> => {
   const { container, following, mount, panel } = mountedPanel()
 
   expect(mount.mounted).toBe(false)
@@ -44,7 +59,7 @@ it('keeps the same controls and position while a panel leaves and returns', asyn
   mount.toggle(false)
   mount.hide()
   container.append(document.createElement('hr'))
-  await waitFor(() => expect(screen.queryByRole('button')).toBeNull())
+  await waitFor((): void => expect(screen.queryByRole('button')).toBeNull())
 
   mount.show()
 
@@ -52,11 +67,16 @@ it('keeps the same controls and position while a panel leaves and returns', asyn
   expect(panel.nextElementSibling).toBe(following)
 })
 
-it('does not return a dismissed dialog when its closing animation ends', async () => {
+it('does not return a dismissed dialog when its closing animation ends', async (): Promise<void> => {
   const { mount, panel } = mountedPanel()
 
   panel.setAttribute('aria-modal', 'true')
-  panel.getClientRects = () => [panel.getBoundingClientRect()]
+  panel.getClientRects = (): DOMRect[] => [panel.getBoundingClientRect()]
+
+  if (!(panel instanceof HTMLElement)) {
+    throw new Error('Missing panel element')
+  }
+
   useModalBoundary(panel)
   mount.show()
   await screen.findByRole('dialog', { name: 'Orders' })
@@ -65,7 +85,7 @@ it('does not return a dismissed dialog when its closing animation ends', async (
 
   expect(panel.isConnected).toBe(false)
 
-  await waitFor(() =>
+  await waitFor((): void =>
     expect(screen.queryByRole('presentation', { hidden: true })).toBeNull(),
   )
 

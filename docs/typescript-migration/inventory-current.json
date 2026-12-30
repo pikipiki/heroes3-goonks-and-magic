@@ -4764,61 +4764,61 @@
   },
   "src/browser/exchange-actions.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "evidence": "tests/quality/hero-exchange.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/exchange-control-nodes.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "evidence": "tests/quality/hero-exchange.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/exchange-data.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "evidence": "tests/quality/hero-exchange.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/exchange-instruction.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "evidence": "tests/quality/hero-exchange.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/exchange-orders.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "evidence": "tests/quality/hero-exchange.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/exchange-receipts.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "evidence": "tests/quality/hero-exchange.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/exchange-sheet-markup.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "evidence": "tests/quality/hero-exchange.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/exchange-side-source.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "evidence": "tests/quality/hero-exchange.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/exchange-slot-markup.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "evidence": "tests/quality/hero-exchange.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/exchange-state.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "evidence": "tests/quality/hero-exchange.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4830,7 +4830,7 @@
   },
   "src/browser/exchange-view.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "evidence": "tests/quality/hero-exchange.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4938,7 +4938,7 @@
   },
   "src/browser/hero-army-slot-source.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "evidence": "tests/quality/hero-exchange.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4974,7 +4974,7 @@
   },
   "src/browser/hero-exchange.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hero-exchange.dom.test.mjs",
+    "evidence": "tests/quality/hero-exchange.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6786,7 +6786,7 @@
   },
   "src/browser/ui/panel-mount.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/ui-panel-mount.dom.test.mjs",
+    "evidence": "tests/quality/ui-panel-mount.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11905,11 +11905,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/campaign-failures.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/campaign-views.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -12492,11 +12487,6 @@
     }
   },
   "tests/quality/hero-exchange-viewport.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/hero-exchange.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -14474,11 +14464,6 @@
   },
   "tests/quality/ui-navigation-dock.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/ui-panel-mount.dom.test.mjs": {
-    "evidence": "Vitest DOM coverage of panels unmounted with their controls retained",
     "owner": "quality",
     "role": "active_test"
   },
@@ -22982,6 +22967,59 @@
       "originalSha256": "3bb875714c2461f2d5b11ec4c7fa035a8dc48925328dba08cd8b2ade5417961c",
       "candidateSha256": "3cac743110a5594b8a33bea6fe3e32342297d507036908884dc82c8e6493aad4",
       "assertionTraceSha256": "6a1c60167259cde22fd655e3a6cfd101e102415afaad52a4f07af38f18329530"
+    }
+  },
+  "tests/scenario-previews.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/scenario-previews.test.mts."
+  },
+  "tests/scenario-previews.test.mts": {
+    "guardedReplay": {
+      "tests": 1,
+      "originalSha256": "846e0e61877c193f74dbce12fe0c514d1bd0fe84b1437cce2cc7a4879dd4d50b",
+      "candidateSha256": "b6b14b805b6cbb8c55c3c57f432aa878fb971976fd37c02bea55a81a433004a5",
+      "assertionTraceSha256": "c9da92d02653adbc3d41e7e936d0134bfa4ebc72c158de46bf0cca67d6238696"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/scenario-previews.test.mjs",
+    "evidence": "1 cas Node et 4747 assertions identiques."
+  },
+  "tests/quality/campaign-failures.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 14 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/campaign-failures.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 4,
+      "originalSha256": "770183bee3319dd412ab5a09c975f7f41d350a4a2040634a79ca1e997086a100",
+      "candidateSha256": "7022c44e82b4413016e5e24cff6e8ef0d8994271b1b7676f0a64dc01b3bae3bf",
+      "assertionTraceSha256": "cb178abf0f2921ed89c981b1dd7f6713bbf6c646e11add4281fed55d33ac571d"
+    }
+  },
+  "tests/quality/ui-panel-mount.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 2 cas et 9 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/ui-panel-mount.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 2,
+      "originalSha256": "9c0e334004f2e27d498fb8d0fa1b899c1fc84ce9228f80a0de5ae5806286f43d",
+      "candidateSha256": "c3be1474bd770a02ffe9f7a2da5056671b96b068c006fb3592f01f31abc1cb80",
+      "assertionTraceSha256": "e27e7897373183e25e77d50c90846019466b13ecdc3a426a2e5e5fc2c3dcd4c9"
+    }
+  },
+  "tests/quality/hero-exchange.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 8 cas et 44 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hero-exchange.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 8,
+      "originalSha256": "73aac052894f8f890ffcc8928896bf67b8fceeefe142e28ff30b2435e45cc3a5",
+      "candidateSha256": "6189f7b80d9cb2f149aef51c79d98a99121814207a8830e8a29cc853b3191645",
+      "assertionTraceSha256": "c4dafcab402cec2ff28262f022927835f80cd8dec614c1ddaeb9fb8b230795b5"
     }
   }
 }

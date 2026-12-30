@@ -3013,7 +3013,7 @@
       "count": 16
     }
   },
-  "tests/scenario-previews.test.mjs": {
+  "tests/scenario-previews.test.mts": {
     "id-length": {
       "count": 2
     }

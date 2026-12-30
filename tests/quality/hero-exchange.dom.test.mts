@@ -10,7 +10,7 @@ import {
 } from './hero-exchange-fixtures.mts'
 import { passTime } from './simulated-time-fixture.mts'
 
-it('reveals only compatible equipment slots and waits for the destination artifact', async () => {
+it('reveals only compatible equipment slots and waits for the destination artifact', async (): Promise<void> => {
   const state = heroExchangeState()
   const menu = mountExchange(state)
   const player = exchangePlayer(menu.panel)
@@ -19,26 +19,50 @@ it('reveals only compatible equipment slots and waits for the destination artifa
 
   await player.pick('Lys <Rouge>', 'Hache')
 
-  expect(player.stack(1, 0).classList.contains('can-receive')).toBe(true)
+  const currentStackAfterPick = player.stack(1, 0)
+
+  if (currentStackAfterPick === undefined) {
+    throw new Error('Missing stack control')
+  }
+
+  expect(currentStackAfterPick.classList.contains('can-receive')).toBe(true)
 
   await player.tap(1, 0)
   await player.confirm()
 
   expect(menu.command).toHaveBeenCalledExactlyOnceWith(92, 0, 3, 3, 30, -1)
-  expect(player.stack(0, 0).disabled).toBe(true)
+
+  const currentStack28 = player.stack(0, 0)
+
+  if (currentStack28 === undefined) {
+    throw new Error('Missing stack control')
+  }
+
+  expect(currentStack28.disabled).toBe(true)
 
   const [origin, recipient] = state.heroExchange.heroes
   const artifact = origin.slots[0]
+
+  if (artifact === undefined) {
+    throw new Error('Missing artifact')
+  }
 
   origin.slots[0] = { ...artifact, id: -1, name: '' }
   recipient.slots[0] = artifact
   menu.exchange.update(state)
 
   expect(player.summary()).toContain('Transfert terminé.')
-  expect(player.stack(1, 0).disabled).toBe(false)
+
+  const currentStack38 = player.stack(1, 0)
+
+  if (currentStack38 === undefined) {
+    throw new Error('Missing stack control')
+  }
+
+  expect(currentStack38.disabled).toBe(false)
 })
 
-it('keeps the last creature and unlocks a pending merge only at the expected count', async () => {
+it('keeps the last creature and unlocks a pending merge only at the expected count', async (): Promise<void> => {
   const state = heroExchangeState()
   const menu = mountExchange(state, 'en')
   const player = exchangePlayer(menu.panel)
@@ -66,16 +90,29 @@ it('keeps the last creature and unlocks a pending merge only at the expected cou
   recipient.army.slots[0] = pikemen(6)
   menu.exchange.update(state)
 
-  expect(player.stack(1, 0).disabled).toBe(true)
+  const currentStack69 = player.stack(1, 0)
+
+  if (currentStack69 === undefined) {
+    throw new Error('Missing stack control')
+  }
+
+  expect(currentStack69.disabled).toBe(true)
 
   recipient.army.slots[0] = pikemen(7)
   menu.exchange.update(state)
 
   expect(player.summary()).toContain('Transfer complete.')
-  expect(player.stack(1, 0).disabled).toBe(false)
+
+  const currentStack75 = player.stack(1, 0)
+
+  if (currentStack75 === undefined) {
+    throw new Error('Missing stack control')
+  }
+
+  expect(currentStack75.disabled).toBe(false)
 })
 
-it('blocks withdrawal from an ally and allows donation to its own compatible stack', async () => {
+it('blocks withdrawal from an ally and allows donation to its own compatible stack', async (): Promise<void> => {
   const state = heroExchangeState({ troopsOnly: true })
 
   state.heroExchange.heroes[1].owned = false
@@ -83,11 +120,23 @@ it('blocks withdrawal from an ally and allows donation to its own compatible sta
   const menu = mountExchange(state)
   const player = exchangePlayer(menu.panel)
 
-  expect(player.stack(1, 0).disabled).toBe(true)
+  const currentStack86 = player.stack(1, 0)
+
+  if (currentStack86 === undefined) {
+    throw new Error('Missing stack control')
+  }
+
+  expect(currentStack86.disabled).toBe(true)
 
   await player.tap(0, 0)
 
-  expect(player.stack(1, 0).disabled).toBe(false)
+  const currentStack90 = player.stack(1, 0)
+
+  if (currentStack90 === undefined) {
+    throw new Error('Missing stack control')
+  }
+
+  expect(currentStack90.disabled).toBe(false)
 
   await player.tap(1, 0)
   await player.confirm()
@@ -102,7 +151,7 @@ it('blocks withdrawal from an ally and allows donation to its own compatible sta
   )
 })
 
-it('permits internal garrison moves while withdrawal is locked and replies with the native OK action', async () => {
+it('permits internal garrison moves while withdrawal is locked and replies with the native OK action', async (): Promise<void> => {
   const state = heroExchangeState({ troopsOnly: true, garrison: true })
 
   state.heroExchange.heroes[0].withdrawAllowed = false
@@ -112,8 +161,21 @@ it('permits internal garrison moves while withdrawal is locked and replies with 
 
   await player.tap(0, 0)
 
-  expect(player.stack(1, 0).disabled).toBe(true)
-  expect(player.stack(0, 1).disabled).toBe(false)
+  const currentStack115 = player.stack(1, 0)
+
+  if (currentStack115 === undefined) {
+    throw new Error('Missing stack control')
+  }
+
+  expect(currentStack115.disabled).toBe(true)
+
+  const currentStack116 = player.stack(0, 1)
+
+  if (currentStack116 === undefined) {
+    throw new Error('Missing stack control')
+  }
+
+  expect(currentStack116.disabled).toBe(false)
 
   await player.tap(0, 1)
   await player.confirm()
@@ -132,10 +194,17 @@ it('permits internal garrison moves while withdrawal is locked and replies with 
   await player.leave()
 
   expect(menu.command).toHaveBeenLastCalledWith(1)
-  expect(player.close().disabled).toBe(true)
+
+  const currentClose135 = player.close()
+
+  if (currentClose135 === null) {
+    throw new Error('Missing close control')
+  }
+
+  expect(currentClose135.disabled).toBe(true)
 })
 
-it('waits for the full native count when swapping two stacks in a garrison', async () => {
+it('waits for the full native count when swapping two stacks in a garrison', async (): Promise<void> => {
   const state = heroExchangeState({ troopsOnly: true, garrison: true })
   const archers = { id: 2, name: 'Archers', count: 3 }
   const garrison = state.heroExchange.heroes[0].army
@@ -154,14 +223,27 @@ it('waits for the full native count when swapping two stacks in a garrison', asy
   await player.confirm()
 
   expect(command).toHaveBeenCalledExactlyOnceWith(94, 2, 0, 1, 6, pikemen(6).id)
-  expect(player.close().disabled).toBe(true)
+
+  const currentClose157 = player.close()
+
+  if (currentClose157 === null) {
+    throw new Error('Missing close control')
+  }
+
+  expect(currentClose157.disabled).toBe(true)
 
   const partial = structuredClone(state)
 
   partial.heroExchange.heroes[0].army.slots = [archers, pikemen(5)]
   exchange.update(partial)
 
-  expect(player.close().disabled).toBe(true)
+  const currentClose164 = player.close()
+
+  if (currentClose164 === null) {
+    throw new Error('Missing close control')
+  }
+
+  expect(currentClose164.disabled).toBe(true)
 
   const complete = structuredClone(partial)
 
@@ -169,11 +251,18 @@ it('waits for the full native count when swapping two stacks in a garrison', asy
   exchange.update(complete)
 
   expect(player.summary()).toContain('Transfert terminé.')
-  expect(player.close().disabled).toBe(false)
+
+  const currentClose172 = player.close()
+
+  if (currentClose172 === null) {
+    throw new Error('Missing close control')
+  }
+
+  expect(currentClose172.disabled).toBe(false)
   expect(command).toHaveBeenCalledTimes(1)
 })
 
-it('recovers a timed-out transfer and stops accepting actions when the exchange leaves the screen', async () => {
+it('recovers a timed-out transfer and stops accepting actions when the exchange leaves the screen', async (): Promise<void> => {
   const state = heroExchangeState({ troopsOnly: true })
   const menu = mountExchange(state)
   const player = exchangePlayer(menu.panel)
@@ -184,21 +273,45 @@ it('recovers a timed-out transfer and stops accepting actions when the exchange 
   await passTime(8000)
 
   expect(player.summary()).toContain('Transfert non confirmé')
-  expect(player.confirmation().disabled).toBe(false)
+
+  const currentConfirmation187 = player.confirmation()
+
+  if (currentConfirmation187 === null) {
+    throw new Error('Missing confirmation control')
+  }
+
+  expect(currentConfirmation187.disabled).toBe(false)
   expect(menu.exchange.hold({ mode: 'map', campaignPending: true })).toBe(true)
-  expect(player.confirmation().disabled).toBe(true)
+
+  const currentConfirmation189 = player.confirmation()
+
+  if (currentConfirmation189 === null) {
+    throw new Error('Missing confirmation control')
+  }
+
+  expect(currentConfirmation189.disabled).toBe(true)
 
   menu.exchange.update(state)
 
-  expect(player.confirmation().disabled).toBe(false)
+  const currentConfirmation193 = player.confirmation()
+
+  if (currentConfirmation193 === null) {
+    throw new Error('Missing confirmation control')
+  }
+
+  expect(currentConfirmation193.disabled).toBe(false)
 
   menu.exchange.update({ mode: 'map' })
+
+  if (menu.panel === null) {
+    throw new Error('Missing exchange panel')
+  }
 
   expect(menu.panel.isConnected).toBe(false)
   expect(menu.root.dataset.exchangeView).toBeUndefined()
 })
 
-it('paints hero portraits and preserves the engine-owned classic exchange', async () => {
+it('paints hero portraits and preserves the engine-owned classic exchange', async (): Promise<void> => {
   const state = heroExchangeState()
 
   state.heroExchange.heroes[0].name = "Lys d'Erathia"
@@ -206,6 +319,10 @@ it('paints hero portraits and preserves the engine-owned classic exchange', asyn
 
   const menu = mountExchange(state)
   const player = exchangePlayer(menu.panel)
+
+  if (menu.panel === null) {
+    throw new Error('Missing exchange panel')
+  }
 
   expect(menu.panel.textContent).toContain("Lys d'Erathia")
 
@@ -236,33 +353,71 @@ it('paints hero portraits and preserves the engine-owned classic exchange', asyn
 
   menu.exchange.showMobile()
 
+  if (menu.panel === null) {
+    throw new Error('Missing exchange panel')
+  }
+
   expect(menu.panel.isConnected).toBe(false)
   expect(menu.exchange.paint(canvas)).toBe(false)
 })
 
-it('preserves scroll and focus across a refreshed army snapshot', async () => {
+it('preserves scroll and focus across a refreshed army snapshot', async (): Promise<void> => {
   const state = heroExchangeState()
   const menu = mountExchange(state)
   const player = exchangePlayer(menu.panel)
 
   await player.army()
 
-  const areas = () => {
-    const [hero] = within(menu.panel).getAllByRole('region')
+  const areas = (): Element[] => {
+    if (menu.panel === null) {
+      throw new Error('Missing exchange panel')
+    }
+
+    const [hero] = within(menu.panel).getAllByRole<HTMLElement>('region')
+
+    if (hero === undefined) {
+      throw new Error('Missing region')
+    }
+
+    if (hero.parentElement === null) {
+      throw new Error('Missing region parent')
+    }
+
+    if (hero.lastElementChild === null) {
+      throw new Error('Missing region content')
+    }
 
     return [hero.parentElement, hero, hero.lastElementChild]
   }
 
   const offsets = [90, 60, 40]
 
-  areas().forEach((area, index) => {
+  areas().forEach((area, index): void => {
+    if (offsets[index] === undefined) {
+      throw new Error('Missing scroll offset')
+    }
+
     area.scrollTop = offsets[index]
   })
-  player.stack(0, 0).focus()
+
+  const currentStack261 = player.stack(0, 0)
+
+  if (currentStack261 === undefined) {
+    throw new Error('Missing stack control')
+  }
+
+  currentStack261.focus()
   state.heroExchange.heroes[0].army.slots[0] = pikemen(7)
   menu.exchange.update(state)
 
   expect(document.activeElement).toBe(player.stack(0, 0))
-  expect(areas().map((area) => area.scrollTop)).toEqual(offsets)
-  expect(player.stack(0, 0).textContent).toContain('× 7')
+  expect(areas().map((area): number => area.scrollTop)).toEqual(offsets)
+
+  const currentStack267 = player.stack(0, 0)
+
+  if (currentStack267 === undefined) {
+    throw new Error('Missing stack control')
+  }
+
+  expect(currentStack267.textContent).toContain('× 7')
 })
