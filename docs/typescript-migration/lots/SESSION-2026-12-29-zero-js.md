@@ -2111,3 +2111,9 @@ passent. La préparation compte 1042 fichiers JavaScript actifs,
 avec 94 AST vérifiés depuis le dernier commit publié et aucun
 fichier gelé modifié. Rattacher la préparation à la base publiée
 après Pages et Safari.
+
+Le [précontrôle corrigé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52645636971)
+est vert sur `5cc027d94`. La première qualification s’est terminée
+avec l’unique échec source127 déjà corrigé. La
+[qualification suivante](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52647769045)
+vérifie ce commit. Attendre la qualification complète avant de publier.

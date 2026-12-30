@@ -17,8 +17,10 @@ a produit le rapport natif source127, puis s’est arrêtée sur
 le chemin de l’ancien test JavaScript. Le correctif utilise
 le témoin TypeScript. Le cas source127 et les 14 cas de contrat
 passent localement. Le [précontrôle public exact](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52645636971)
-est lancé. Le suivi attend aussi les autres résultats de la
-qualification précédente avant de relancer le lot.
+est vert. La première qualification s’est achevée avec le seul
+échec de chemin source127 décrit ci-dessus. La
+[qualification corrigée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52647769045)
+tourne sur `5cc027d94`. Attendre son résultat avant de publier.
 La branche des vagues `migration/zero-js-tools-ready-261229` pointe sur
 `bf48ba545`. Les types des
 fixtures réduisent de 657 les diagnostics sur 27 suites mobiles. Les
