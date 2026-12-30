@@ -12,6 +12,7 @@ import {copyPublicTree,copyPublicWeb} from './copy-public-tree.mjs';
 import {findBrowserModuleFile} from './browser-module-resolution.mts';
 import {stampOfflineWorker} from './offline-worker-source.mjs';
 import {bundlePagesWorker} from './build-pages-offline-worker.mts';
+import {isReliefFile} from './relief-files.mjs';
 import {copyModAssets} from './mod-assets.mjs';
 import {buildCreatureCombatProfiles} from './build-creature-combat-profiles.mjs';
 const root=path.resolve(process.env.GOONK_ENGINE_DIR||'work/vcmi-wasm/emscripten/html5'),data=path.resolve('work/game-data/homm3eng/home/web_user/.local/share/vcmi'),dist=process.env.GOONK_AUDIT_OUTPUT?path.resolve(process.env.GOONK_AUDIT_OUTPUT):path.resolve('dist');
@@ -92,7 +93,7 @@ const shellFiles=['index.html','game.html','storage.html','asset-manifest.json',
  ...hostingModules,'opfs-worker.js','mini-lz4.js','dialogs.js','dosvcmi.png',...Object.values(runtimeNames),
  ...fs.readdirSync(path.join(dist,'web'),{recursive:true,withFileTypes:true})
    .filter(entry=>entry.isFile()&&entry.name!=='coi-serviceworker.js'&&!entry.name.endsWith('.html'))
-   .map(entry=>path.relative(dist,path.join(entry.parentPath,entry.name)).split(path.sep).map(encodeURIComponent).join('/'))];
+   .map(entry=>path.relative(dist,path.join(entry.parentPath,entry.name)).split(path.sep).map(encodeURIComponent).join('/')).filter(file=>!isReliefFile(file))];
 const shellHashes=Object.fromEntries(shellFiles.sort().map(file=>[file,crypto.createHash('sha256').update(fs.readFileSync(path.join(dist,decodeURIComponent(file)))).digest('base64')]));
 const worker=bundlePagesWorker();
 const shellId=crypto.createHash('sha256').update(worker).update(JSON.stringify(shellHashes)).digest('hex').slice(0,24);

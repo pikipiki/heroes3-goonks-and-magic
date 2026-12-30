@@ -3789,6 +3789,11 @@
     "owner": "tooling",
     "role": "generated_reproducible"
   },
+  "scripts/relief-files.mjs": {
+    "evidence": "src/scripts/relief-files.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
+  },
   "scripts/register-browser-modules.mts": {
     "control": "vitest",
     "evidence": "tests/quality/generated-web.test.mts",
@@ -11158,6 +11163,12 @@
     "owner": "tooling",
     "role": "active_tool"
   },
+  "src/scripts/relief-files.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-files.test.mts",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
   "src/scripts/script-policy.mts": {
     "control": "emitted",
     "evidence": "tests/script-policy.test.mjs",
@@ -13454,6 +13465,11 @@
     "role": "active_test"
   },
   "tests/quality/offline-worker-source.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-files.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"

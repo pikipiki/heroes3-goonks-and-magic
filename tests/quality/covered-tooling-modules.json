@@ -68,6 +68,7 @@
   "scripts/package-site.mts",
   "scripts/page.mts",
   "scripts/prepare-web.mts",
+  "scripts/relief-files.mjs",
   "scripts/engine-archive-path.mts",
   "scripts/publish-campaign-media.mjs",
   "scripts/script-policy.mjs",
