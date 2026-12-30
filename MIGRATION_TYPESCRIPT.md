@@ -11,8 +11,10 @@ les déclarations de fixtures sont intégrés sur la base de
 qualification `164ff9d0a`. Le projet qualité strict et les trois
 cas ciblés passent. Le lanceur de cycle de vie passe en TypeScript,
 avec les mêmes parcours et les mêmes commandes après retrait des
-types. Les 22 cas de contrôle sont verts avant et après. G0 compte
-1041 fichiers JavaScript actifs sur cette branche de préparation.
+types. Les 22 cas de contrôle sont verts avant et après. La fixture
+des variantes mobiles est aussi portée à AST exécutable identique.
+Les 18 cas G2 et de contrôle des scripts embarqués sont verts.
+G0 compte 1040 fichiers JavaScript actifs sur cette préparation.
 Attendre Pages et Safari pour le lot de 93 ports avant de rattacher
 ce travail à la révision publiée.
 

@@ -16991,10 +16991,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/mobile-variant-fixture.mjs": {
-    "evidence": "work/browser-tests/mobile-variant-compare.mjs (import); classification evidence, execution proof separate",
+  "work/browser-tests/mobile-variant-fixture.mts": {
+    "evidence": "work/browser-tests/mobile-variant-compare.mjs (import); qualification en attente sur le prochain lot",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/mobile-variant-fixture.mjs"
   },
   "work/browser-tests/mobile-variant-scenarios.mjs": {
     "evidence": "work/browser-tests/mobile-variant-compare.mjs (import); classification evidence, execution proof separate",

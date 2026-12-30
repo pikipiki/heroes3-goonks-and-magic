@@ -2231,3 +2231,13 @@ Les 22 cas ciblés passent avant et après le port, ainsi que TypeScript
 strict et G0. Aucun fichier gelé n’a changé. L’inventaire préparé
 compte 1041 fichiers JavaScript actifs. Les parcours réels restent
 à vérifier dans la qualification du prochain lot.
+
+La fixture `work/browser-tests/mobile-variant-fixture.mts` précise les
+types de Playwright, des requêtes reçues et des erreurs remontées.
+Le comparateur et les trois entrées G2 suivent cette source et ses
+types. L’AST exécutable et les cinq accès de script historiques
+sont identiques. Les 18 cas de contrat passent avant et après, avec
+le strict qualité, les signaux du navigateur et G0. Aucun fichier
+gelé n’a changé. L’inventaire préparé compte 1040 fichiers JavaScript
+actifs. Rejouer les variantes multijoueur, combat stratégique et
+recrutement groupé sur le lot complet avant publication.
