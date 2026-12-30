@@ -11967,11 +11967,6 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/cloneable-event-fixtures.mjs": {
-    "evidence": "tests/quality/mithril-panel.dom.test.mts:9 (import); tests/quality/react-player-fixtures.mjs:3 (import); tests/quality/town-views.dom.test.mjs:13 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "tests/quality/code-structure.mts": {
     "control": "vitest",
     "evidence": "tests/quality/check-browser-signals.mjs:2 (import); classification evidence, execution proof separate",
@@ -22493,7 +22488,7 @@
     "guardedReplay": {
       "tests": 20,
       "originalSha256": "6560211b22cc19d1bfde5dccba3cfaf5c1fb482a0534b427f47cc3a5e325676b",
-      "candidateSha256": "7e1b30389193652578a45b938b1329d8d23bcd5797df7758a4242376b23bf3c3",
+      "candidateSha256": "4f413bdbccbe3fa0a44d92b1171ce5ce75d882d65c76a93ee37eff8f09126126",
       "assertionTraceSha256": "24c505c8d825639e3084dfec12a33c563de22879abc18b58e8c071150ce50f0e"
     }
   },
@@ -22621,5 +22616,28 @@
       "candidateSha256": "ea65395393d06e768a09b4bbd7cffe866d5d7d7f08c4dd446ef370ddbfc8e621",
       "assertionTraceSha256": "7744215ff4ee6825149e8f2f9bb0436bb295643f8fe1f36e8c071a656066bc13"
     }
+  },
+  "tests/quality/cloneable-event-fixtures.mts": {
+    "evidence": "Six suites appelantes avec 23 cas et 194 assertions identiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/cloneable-event-fixtures.mjs",
+    "guardedReplay": {
+      "tests": 23,
+      "originalSha256": "ee3f59a8586c1af8a4bcc5996693f39fc4cbe849d02a9d0fbb31eba4c7bfe259",
+      "candidateSha256": "8962b2bdad3ae368f3b8f61c1a4cc8bde51f43662cfc1e4016c728f92350a867",
+      "assertionTraceSha256": "0fec7736a7080b84effb913e1b9f40d4a3ebef91f28f0ce323e6e8c85a3a6249"
+    }
+  },
+  "tests/native-dialog.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/native-dialog.test.mts."
+  },
+  "tests/native-dialog.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/native-dialog.test.mjs",
+    "evidence": "Deux cas Node et 55 assertions identiques après effacement des types."
   }
 }

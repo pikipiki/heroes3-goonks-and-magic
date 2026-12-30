@@ -2848,7 +2848,7 @@
       "count": 17
     }
   },
-  "tests/native-dialog.test.mjs": {
+  "tests/native-dialog.test.mts": {
     "id-length": {
       "count": 2
     }

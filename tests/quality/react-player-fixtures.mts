@@ -1,6 +1,6 @@
 import { act } from 'react'
 import { configure, userEvent } from 'storybook/test'
-import './cloneable-event-fixtures.mjs'
+import './cloneable-event-fixtures.mts'
 
 declare const globalThis: { IS_REACT_ACT_ENVIRONMENT?: boolean | undefined }
 

@@ -4100,3 +4100,36 @@ era-dwelling-flat-health, l’indice de rang mutable laisse une lecture
 potentiellement absente. Garder les originaux tant que le contrôle
 complet du port ne passe pas. Les 1 063 preuves gelées sont intactes.
 La qualification groupée, Pages et Safari restent à faire.
+
+## Événements clonables et cible de fermeture native
+
+Sur `migration/p08-p09-apres-148-261230`, 58 conversions laissent
+692 fichiers actifs. Les 43 suites Vitest conservent 217 cas et
+1 115 assertions. Quatre outils de test partagés sont aussi convertis.
+Le port Node du dialogue conserve 2 cas et 55 assertions.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre autres modules
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. Les 590 tests Vitest ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Les six suites utilisatrices de cloneable-event-fixtures conservent
+23 cas et 194 assertions, avec la même trace par cas. Les imports de
+react-player-fixtures et de town-views suivent la nouvelle extension.
+Pour native-dialog, la surcharge ne permet une géométrie incomplète
+que lorsque l’état exclut la taverne. Sept contre-exemples refusés et
+trois états hors taverne acceptés par le compilateur. Le JavaScript émis
+est identique. Les deux tests Node conservent 51 appels directs
+à assert et 4 égalités. Les 1 063 preuves gelées restent inchangées.
+
+DeepSeek, lot 6. La première correction 52827841699 est terminée
+sans acceptation. La dernière correction 52831334801 a démarré.
+Reprendre les résultats enregistrés, sans renvoyer les mêmes requêtes.
+Si town-views est sélectionné pour une future vague, préparer sa source
+depuis le nouvel import et vérifier son empreinte avant envoi.
+Le contrat des doubles de battle-floor reste à traiter après un échec
+de compatibilité de surcharge. L’original est conservé.
+Poursuivre la préparation avant qualification groupée, Pages et Safari.
