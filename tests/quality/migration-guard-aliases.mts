@@ -61,42 +61,110 @@ function importedVitestExpect(root: SourceFile): boolean {
   })
 }
 
+function importedNodeAssert(root: SourceFile): boolean {
+  const names = identifiers(root, 'assert')
+  const bindings = names.filter((name) =>
+    typescript.isImportClause(name.parent),
+  )
+  const [binding] = bindings
+  if (bindings.length !== 1 || !binding) {
+    return false
+  }
+
+  const clause = binding.parent
+  if (!typescript.isImportClause(clause) || clause.name !== binding) {
+    return false
+  }
+
+  const path = clause.parent.moduleSpecifier
+  const strictModule =
+    typescript.isStringLiteral(path) && path.text === 'node:assert/strict'
+  if (clause.isTypeOnly || !strictModule) {
+    return false
+  }
+
+  return names.every((name) => {
+    if (name === binding) {
+      return true
+    }
+
+    const { parent } = name
+    const directCall =
+      typescript.isCallExpression(parent) && parent.expression === name
+    const access =
+      typescript.isPropertyAccessExpression(parent) &&
+      parent.expression === name
+    const invoked = access && typescript.isCallExpression(parent.parent)
+    const methodCall = invoked && parent.parent.expression === parent
+
+    return directCall || methodCall
+  })
+}
+
+function trustedAssertionCall(
+  callable: Expression,
+  trustedExpect: boolean,
+  trustedAssert: boolean,
+): boolean {
+  if (typescript.isIdentifier(callable)) {
+    return trustedExpect && callable.text === 'expect'
+  }
+
+  const method =
+    typescript.isPropertyAccessExpression(callable) &&
+    !typescript.isOptionalChain(callable)
+  if (!trustedAssert || !method) {
+    return false
+  }
+
+  const receiver = callable.expression
+
+  return typescript.isIdentifier(receiver) && receiver.text === 'assert'
+}
+
 function firstValue(
   expression: Expression,
   trustedExpect: boolean,
+  trustedAssert: boolean,
 ): Expression {
   if (
     typescript.isPropertyAccessExpression(expression) ||
     typescript.isElementAccessExpression(expression)
   ) {
-    return firstValue(expression.expression, trustedExpect)
+    return firstValue(expression.expression, trustedExpect, trustedAssert)
   }
 
   if (typescript.isParenthesizedExpression(expression)) {
-    return firstValue(expression.expression, trustedExpect)
+    return firstValue(expression.expression, trustedExpect, trustedAssert)
   }
 
   if (typescript.isArrayLiteralExpression(expression)) {
     const [first] = expression.elements
 
-    return first === undefined ? expression : firstValue(first, trustedExpect)
+    return first === undefined
+      ? expression
+      : firstValue(first, trustedExpect, trustedAssert)
   }
 
   if (typescript.isSpreadElement(expression)) {
-    return firstValue(expression.expression, trustedExpect)
+    return firstValue(expression.expression, trustedExpect, trustedAssert)
   }
 
   if (typescript.isCallExpression(expression)) {
     const callable = expression.expression
-    if (!typescript.isIdentifier(callable)) {
-      return firstValue(callable, trustedExpect)
-    }
-
     const [argument] = expression.arguments
-    const canReadArgument = trustedExpect && callable.text === 'expect'
+    const canReadArgument = trustedAssertionCall(
+      callable,
+      trustedExpect,
+      trustedAssert,
+    )
     const plainArgument = argument && !typescript.isSpreadElement(argument)
     if (canReadArgument && plainArgument) {
-      return firstValue(argument, trustedExpect)
+      return firstValue(argument, trustedExpect, trustedAssert)
+    }
+
+    if (!typescript.isIdentifier(callable)) {
+      return firstValue(callable, trustedExpect, trustedAssert)
     }
   }
 
@@ -174,7 +242,9 @@ function singleEarlyUse(
 
   const expression = statementValue(next)
   const trustedExpect = importedVitestExpect(proposed)
-  const firstUsage = expression && firstValue(expression, trustedExpect)
+  const trustedAssert = importedNodeAssert(proposed)
+  const firstUsage =
+    expression && firstValue(expression, trustedExpect, trustedAssert)
 
   return firstUsage === usage ? usage : undefined
 }

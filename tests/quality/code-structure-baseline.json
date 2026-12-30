@@ -736,5 +736,10 @@
   "tests/quality/menu-launch-screens.test.mts func-style": 1,
   "tests/quality/scripts-transports-and-audit.test.mts id-length": 3,
   "tests/quality/visual-impact.test.mts func-style": 2,
-  "tests/quality/visual-impact.test.mts id-length": 1
+  "tests/quality/visual-impact.test.mts id-length": 1,
+  "tests/quality/mobile-battle-tactics-picker.dom.test.mts func-style": 1,
+  "tests/quality/mobile-bootstrap-document.dom.test.mts func-style": 1,
+  "tests/quality/mobile-delayed-options.dom.test.mts id-length": 1,
+  "tests/quality/mobile-delayed-options.dom.test.mts func-style": 2,
+  "tests/quality/mobile-exchange-bridge.dom.test.mts func-style": 3
 }

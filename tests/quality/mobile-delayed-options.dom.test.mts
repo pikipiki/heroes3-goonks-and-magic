@@ -5,7 +5,7 @@ import { mobileActions } from './battle-player-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
 
-let environment
+let environment: ReturnType<typeof installMobileEnv>
 
 beforeAll(async () => {
   vi.useFakeTimers()
@@ -32,6 +32,10 @@ it('keeps the scenario list closed until the lobby catalogue arrives', async () 
     name: /Loading scenarios/u,
   })
 
+  if (!(waiting instanceof HTMLButtonElement)) {
+    throw new Error('Expected fixture element')
+  }
+
   expect(waiting.disabled).toBe(true)
 
   const selectedMap = 'The King and Queen'
@@ -43,6 +47,11 @@ it('keeps the scenario list closed until the lobby catalogue arrives', async () 
   const browse = screen.getByRole('button', { name: /Browse maps/u })
 
   expect(browse.textContent).toContain(selectedMap)
+
+  if (!(browse instanceof HTMLButtonElement)) {
+    throw new Error('Expected fixture element')
+  }
+
   expect(browse.disabled).toBe(false)
   expect(command).not.toHaveBeenCalled()
 })
@@ -63,7 +72,13 @@ it('keeps recruitment controls unavailable until stock arrives from the engine',
 
   const quantity = () => screen.getByLabelText('Quantité à recruter')
 
-  expect(quantity().disabled).toBe(true)
+  const domFixtureElement1 = quantity()
+
+  if (!(domFixtureElement1 instanceof HTMLInputElement)) {
+    throw new Error('Expected fixture element')
+  }
+
+  expect(domFixtureElement1.disabled).toBe(true)
   expect(buy().disabled).toBe(true)
 
   await player.user.click(buy())
@@ -81,8 +96,21 @@ it('keeps recruitment controls unavailable until stock arrives from the engine',
     environment,
   )
 
-  expect(quantity().disabled).toBe(false)
-  expect(quantity().max).toBe('4')
+  const domFixtureElement2 = quantity()
+
+  if (!(domFixtureElement2 instanceof HTMLInputElement)) {
+    throw new Error('Expected fixture element')
+  }
+
+  expect(domFixtureElement2.disabled).toBe(false)
+
+  const maximumQuantity = quantity()
+
+  if (!(maximumQuantity instanceof HTMLInputElement)) {
+    throw new Error('Expected the recruitment quantity input')
+  }
+
+  expect(maximumQuantity.max).toBe('4')
   expect(buy().disabled).toBe(false)
 
   await player.user.click(buy())

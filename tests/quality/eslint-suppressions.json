@@ -1653,7 +1653,7 @@
       "count": 6
     }
   },
-  "tests/boot-screen.test.mjs": {
+  "tests/boot-screen.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -1678,7 +1678,7 @@
       "count": 1
     }
   },
-  "tests/comment-ratchet.test.mjs": {
+  "tests/comment-ratchet.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2293,7 +2293,7 @@
       "count": 11
     }
   },
-  "tests/era-mass-hypnotize253.test.mjs": {
+  "tests/era-mass-hypnotize253.test.mts": {
     "id-length": {
       "count": 3
     }

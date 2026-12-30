@@ -13,6 +13,7 @@ const BASELINES = [
 ]
 const HANDWRITTEN = 'tests/quality/handwritten-javascript-baseline.json'
 const INVENTORY = 'docs/typescript-migration/inventory-current.json'
+const COMMENT_BASELINE = 'docs/typescript-migration/comment-baseline.json'
 const HISTORICAL = 'docs/typescript-migration/inventory-baseline.csv'
 const PLAYER_JOURNEYS = 'docs/typescript-migration/player-journeys.json'
 export const GUARD_PROOF = z.object({
@@ -45,6 +46,27 @@ function renameKey(
   const suffix = entryKey.slice(source.length)
 
   return target + suffix
+}
+
+function transferCommentReferences(
+  selected: ReadonlyMap<string, string>,
+): void {
+  const snapshot = z
+    .looseObject({ files: z.record(z.string(), z.unknown()) })
+    .parse(readJson(COMMENT_BASELINE))
+  const entries = Object.entries(snapshot.files)
+  const movedEntries = entries.map(([source, counts]): [string, unknown] => [
+    selected.get(source) ?? source,
+    counts,
+  ])
+  const files = Object.fromEntries(movedEntries)
+  if (Object.keys(files).length !== Object.keys(snapshot.files).length) {
+    throw new Error('A destination already has an independent comment baseline')
+  }
+
+  if (JSON.stringify(files) !== JSON.stringify(snapshot.files)) {
+    writeJson(COMMENT_BASELINE, { ...snapshot, files })
+  }
 }
 
 function transferJourneyReferences(
@@ -145,4 +167,5 @@ export function transferMechanicalTestMetadata(
 
   writeJson(HANDWRITTEN, handwritten)
   transferJourneyReferences(selected)
+  transferCommentReferences(selected)
 }

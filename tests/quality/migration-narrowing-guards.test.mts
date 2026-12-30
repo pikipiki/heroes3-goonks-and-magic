@@ -151,6 +151,38 @@ test('rejects moving a guarded value ahead of an earlier array element', () => {
   expect(guardedMigrationDifference(source, candidate)).toBeDefined()
 })
 
+test('keeps the first argument of an imported Node assertion', () => {
+  const source = `
+    import assert from 'node:assert/strict'
+    assert.equal(report.rows[0].quantity, 1)
+  `
+  const candidate = `
+    import assert from 'node:assert/strict'
+    const rowValue = report.rows[0]
+    if (rowValue === undefined) { throw new Error('Missing fixture row') }
+    assert.equal(rowValue.quantity, 1)
+  `
+
+  expect(guardedMigrationDifference(source, candidate)).toBeUndefined()
+})
+
+test('rejects moving an argument across a locally defined Node assertion receiver', () => {
+  const source = `
+    import assert from 'node:assert/strict'
+    function check(assert) { assert.equal(report.rows[0].quantity, 1) }
+  `
+  const candidate = `
+    import assert from 'node:assert/strict'
+    function check(assert) {
+      const rowValue = report.rows[0]
+      if (rowValue === undefined) { throw new Error('Missing fixture row') }
+      assert.equal(rowValue.quantity, 1)
+    }
+  `
+
+  expect(guardedMigrationDifference(source, candidate)).toBeDefined()
+})
+
 test('rejects moving a guarded value across a shadowed assertion binding', () => {
   const source = `
     import { expect } from 'vitest'

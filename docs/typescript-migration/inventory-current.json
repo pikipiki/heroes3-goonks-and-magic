@@ -11610,11 +11610,6 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "tests/comment-ratchet.test.mjs": {
-    "evidence": "package.json : node --test tests/*.test.mjs; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/fixtures/era-gameplay/assert-native-source-bindings.mjs": {
     "evidence": "tests/era-campaign-era3-calls.test.mjs:4 (import); tests/era-campaign-function-metadata.test.mjs:3 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -13062,11 +13057,6 @@
     "role": "active_test",
     "javascriptPredecessor": "tests/quality/mobile-battle-tactics-occupation.dom.test.mjs"
   },
-  "tests/quality/mobile-battle-tactics-picker.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/mobile-battle-touch-boundary.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -13078,11 +13068,6 @@
     "role": "active_test"
   },
   "tests/quality/mobile-bootstrap-bridge.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/mobile-bootstrap-document.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -13108,17 +13093,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-delayed-options.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/mobile-dialogs-and-town.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/mobile-exchange-bridge.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -20804,5 +20779,133 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Fichier migré vers tests/cheat-codes.test.mts avec les mêmes cas."
+  },
+  "tests/quality/mobile-battle-tactics-picker.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/mobile-battle-tactics-picker.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "1e91038712550f6fe8b7e7ea40b621d66f6f36518a43f888f0cde1b0a0d9cc58",
+      "candidateSha256": "0520882f32f2687104d98d81a71d42928b43a5feeab32266f6b2961b4930723e",
+      "tests": 4,
+      "assertionTraceSha256": "78dcf136f774eb1a3b2a0f2e33d11677c18b6c111eaf7983aee74c9e8cdb12a7"
+    }
+  },
+  "tests/quality/mobile-delayed-options.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/mobile-delayed-options.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "38048c0d477739b5431435a11ae56d562bc2600bfd6cdea324c104f42c24def1",
+      "candidateSha256": "7432a5f69caadf10418e17ee165687ebe91a6eefa37a141fbc25558fb3800639",
+      "tests": 2,
+      "assertionTraceSha256": "91e63939680ff5e91a9aef0d053f1410b3a6f4cc11ea658b4327b4093bd69b2a"
+    }
+  },
+  "tests/quality/mobile-exchange-bridge.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/mobile-exchange-bridge.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "7255f5271902051c6fa85a34695f80208f55c3824ce3ba4ef23f0e8d2bc4359c",
+      "candidateSha256": "e15be307ce146a9d38130356ca51a6e93aef9cd1fd46f152ba443314332a541d",
+      "tests": 2,
+      "assertionTraceSha256": "ecc33943523aea6262d9b47f6dd52711935b3fe21bfd60169c5f10c2f2a642ba"
+    }
+  },
+  "tests/quality/mobile-bootstrap-document.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/mobile-bootstrap-document.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "616442526f81855388dae803c1c8561adfce6ec9fa9dd43c347556f7339736e0",
+      "candidateSha256": "d7be29a2ae640ba232f65ae98e5a18fb8863f8462b8caa8846a853885595e27a",
+      "tests": 1,
+      "assertionTraceSha256": "1288c799d63412d905ed9b10c253eb1b4995add9cd6582d462b423f8a372fdfc"
+    }
+  },
+  "tests/boot-screen.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/boot-screen.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "6836aebb3b84eb096958fa624d00bfc01fe2fcca03597517426f73e319de82ee",
+      "candidateSha256": "7f7b3ca842ff9bd9847fbab99e661dab3b0d910333fba6ec90d66c0df87c442f",
+      "tests": 2,
+      "assertionTraceSha256": "20437db6bb177c8a55148dc0ff252e508a1fb1ae2b7c3fbb3c805cf012a91528"
+    }
+  },
+  "tests/boot-screen.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Fichier migré vers tests/boot-screen.test.mts avec les mêmes cas."
+  },
+  "tests/era-mass-hypnotize253.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-mass-hypnotize253.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "5fc5b785dcc0b4f3449cc4fc4574c7bae061e9df3d6879cc43489ccbbcde2d69",
+      "candidateSha256": "ef39a0306e59b850e4d89b0c7b61a32caa14543248d14d2c8bdc43d3edc6c70b",
+      "tests": 1,
+      "assertionTraceSha256": "94e705c83ff22bf4b59438402ce5e5e6e44acdbeca3f0f541ece3f2e02411f89"
+    }
+  },
+  "tests/era-mass-hypnotize253.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Fichier migré vers tests/era-mass-hypnotize253.test.mts avec les mêmes cas."
+  },
+  "tests/comment-ratchet.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/comment-ratchet.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "4a69beebfea5aeb5ed5e38e11119446e869272f5afbdce967ff02fab658a3c6a",
+      "candidateSha256": "fd32e247915292147d52b43fd5276cef356b2852aa1fef5398e1959cce0aae2b",
+      "tests": 6,
+      "assertionTraceSha256": "8dc967b657642ac7d076829f0a7d11cc1d85d2eaba7e47be89212a9edfd0bd31"
+    }
+  },
+  "tests/era-crexpbon-fearless.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/era-crexpbon-fearless.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "46b88104c1c2297bf0bd9af04c7565e08f2b03fd0c99773a152e7443ce7a2980",
+      "candidateSha256": "7b47dbbc8aaf146a7e3c47252b503de2823dc56c7d388991f85ff6960fb229d6",
+      "tests": 2,
+      "assertionTraceSha256": "8d86ac4fa92c77943e34d67bc197db00fff30cbdcd898b43dd5794a499b40f28"
+    }
+  },
+  "tests/era-crexpbon-fearless.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Fichier migré vers tests/era-crexpbon-fearless.test.mts avec les mêmes cas."
+  },
+  "tests/recruitment-summary.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/recruitment-summary.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "693129bf7c175d6c5d78447e4edec6ed675bad7730ff33ab34889cbab7b847ef",
+      "candidateSha256": "90fcb72696e17121cbbe4ad097b7898393b17d19527f7c82083ac416a8feee9d",
+      "tests": 6,
+      "assertionTraceSha256": "9da2e25126cee243705772abeed3c2749915ee8be07de8b406674d449dd3e267"
+    }
+  },
+  "tests/recruitment-summary.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Fichier migré vers tests/recruitment-summary.test.mts avec les mêmes cas."
   }
 }

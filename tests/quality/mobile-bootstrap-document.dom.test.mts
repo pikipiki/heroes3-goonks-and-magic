@@ -5,7 +5,7 @@ import { mobileShell } from './battle-player-fixtures.mjs'
 import { announceDocumentReady } from './browser-signal-fixtures.mjs'
 import { installMobileEnv } from './mobile-fixtures.mjs'
 
-let environment
+let environment: ReturnType<typeof installMobileEnv>
 
 afterEach(() => {
   vi.clearAllTimers()
@@ -22,7 +22,7 @@ it('mounts after the document is ready even without the optional town backdrop',
   environment = installMobileEnv()
 
   const { promise: assetsReady, resolve: finishLoading } =
-    Promise.withResolvers()
+    Promise.withResolvers<void>()
 
   vi.stubGlobal('goonkAssetsReady', assetsReady)
   vi.stubGlobal('goonkAssetURLs', undefined)
@@ -44,11 +44,17 @@ it('mounts after the document is ready even without the optional town backdrop',
   readiness.mockReturnValue('interactive')
   announceDocumentReady()
 
-  const action = (name) => within(mobileShell()).queryByRole('button', { name })
+  const action = (name: string) =>
+    within(mobileShell()).queryByRole('button', { name })
 
   const start = action('Nouvelle aventure')
 
   expect(mounted).toHaveBeenCalledOnce()
+
+  if (!(start instanceof HTMLButtonElement)) {
+    throw new Error('Expected fixture element')
+  }
+
   expect(start.disabled).toBe(false)
 
   finishLoading()
@@ -56,6 +62,17 @@ it('mounts after the document is ready even without the optional town backdrop',
 
   const menu = start.closest('.mobile-menu')
 
+  if (!(menu instanceof HTMLElement)) {
+    throw new Error('Missing mobile menu')
+  }
+
   expect(menu.style.getPropertyValue('--welcome-image')).toBe('')
-  expect(action('Charger une partie').disabled).toBe(false)
+
+  const domFixtureElement1 = action('Charger une partie')
+
+  if (!(domFixtureElement1 instanceof HTMLButtonElement)) {
+    throw new Error('Expected fixture element')
+  }
+
+  expect(domFixtureElement1.disabled).toBe(false)
 })

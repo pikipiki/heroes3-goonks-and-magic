@@ -2738,7 +2738,7 @@
         "proof": [
           {
             "job": "node",
-            "file": "tests/recruitment-summary.test.mjs",
+            "file": "tests/recruitment-summary.test.mts",
             "test": "Special-resource shortages and an empty stock have distinct explanations"
           }
         ]
@@ -3780,7 +3780,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-battle-tactics-picker.dom.test.mjs",
+            "file": "tests/quality/mobile-battle-tactics-picker.dom.test.mts",
             "test": "refreshes inspection rights and removes defeated stacks while the sheet is open"
           }
         ]

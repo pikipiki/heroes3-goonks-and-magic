@@ -2864,3 +2864,22 @@ déclaration de stockage des notifications accepte le retour
 `undefined` de la fixture. Le code exécutable reste identique après
 effacement des types. La préparation atteint 132 conversions et
 911 JavaScript actifs.
+
+Les quatre témoins DOM du démarrage, du recrutement différé, des
+placements de combat et de l’échange conservent 9 cas et
+110 assertions. Les gardes distinguent les boutons et les champs
+réels du navigateur. Les témoins Node de l’écran
+de démarrage et du sort 253 gardent 3 cas et 21 assertions. Le lot
+préparé atteint 141 conversions et 902 fichiers JavaScript actifs.
+Les trois suites Node des commentaires, de l’expérience et du
+recrutement ajoutent 14 cas et 58 assertions identiques. Le comparateur
+reconnaît le premier argument de l’assertion Node importée directement
+et refuse un argument déplacé devant un autre calcul ou un alias
+masqué. Le brouillon du lanceur de reprise
+navigateur porte ses signatures en TypeScript. Sa preuve Linux
+native doit être régénérée avant toute intégration.
+
+Le contrôle des commentaires compare les chemins reconnus depuis
+`ea4532190`. Les 908 commentaires ont les mêmes empreintes après
+rattachement des chemins, sans ajout ni retrait. L’outil de
+préparation reporte aussi ces entrées pour les prochaines conversions.

@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import {
   screen,
   uninstrumentedUserEvent as userEvent,
@@ -19,7 +20,7 @@ const heroes = sampleMapState.heroes.map((hero) => ({
   slots: [],
 }))
 const exchange = { mode: 'hero-exchange', turn: true, heroExchange: { heroes } }
-let environment
+let environment: ReturnType<typeof installMobileEnv>
 
 beforeAll(async () => {
   vi.useFakeTimers()
@@ -55,18 +56,22 @@ it('keeps the classic exchange until the engine allows the mobile view', async (
 
   command.mockClear()
 
-  await user.click(mobileView())
+  await user.click(required(mobileView(), 'mobile view'))
 
   expect(panel()).toBeNull()
 
   sendState(exchange, environment)
-  await user.click(mobileView())
+  await user.click(required(mobileView(), 'mobile view'))
 
   const active = panel()
 
   expect(active).not.toBeNull()
   expect(mobileView()).toBeNull()
   expect(command).not.toHaveBeenCalled()
+
+  if (active === null) {
+    throw new Error('Missing active exchange panel')
+  }
 
   await user.click(within(active).getByRole('button', { name: 'Close' }))
 
@@ -92,14 +97,27 @@ it('keeps a native garrison exchange on screen while the campaign is loading', a
   const close = () =>
     within(panel).getByRole('button', { name: 'Finish arranging army' })
 
-  expect(close().disabled).toBe(false)
+  const domFixtureElement1 = close()
+
+  if (!(domFixtureElement1 instanceof HTMLButtonElement)) {
+    throw new Error('Expected fixture element')
+  }
+
+  expect(domFixtureElement1.disabled).toBe(false)
 
   command.mockClear()
 
   sendState({ ...sampleMapState, campaignPending: true }, environment)
 
   expect(panel.isConnected).toBe(true)
-  expect(close().disabled).toBe(true)
+
+  const domFixtureElement2 = close()
+
+  if (!(domFixtureElement2 instanceof HTMLButtonElement)) {
+    throw new Error('Expected fixture element')
+  }
+
+  expect(domFixtureElement2.disabled).toBe(true)
 
   await user.click(close())
 
@@ -107,7 +125,13 @@ it('keeps a native garrison exchange on screen while the campaign is loading', a
 
   sendState(garrison, environment)
 
-  expect(close().disabled).toBe(false)
+  const domFixtureElement3 = close()
+
+  if (!(domFixtureElement3 instanceof HTMLButtonElement)) {
+    throw new Error('Expected fixture element')
+  }
+
+  expect(domFixtureElement3.disabled).toBe(false)
 
   await user.click(close())
 

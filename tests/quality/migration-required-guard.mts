@@ -9,6 +9,8 @@ import type {
 
 import type { GuardEdit } from './migration-guard-aliases.types.mts'
 
+const ROOT_NODE_TEST = /^tests\/[a-z\d_.-]+\.test\.mts$/u
+const ROOT_REQUIRED_VALUE = '../src/browser/required-value.mts'
 const REQUIRED_VALUE = '../../src/browser/required-value.mts'
 const QUALITY_TEST = /^tests\/quality\/[a-z\d_.-]+\.test\.mts$/u
 const REPLAYED_QUALITY_TOOLS = new Set([
@@ -112,14 +114,15 @@ export function additionalRequiredGuardEdits(
 ): GuardEdit[] {
   const replayedQualityTool = REPLAYED_QUALITY_TOOLS.has(target)
   const replayedScriptTool = target === 'scripts/check-migration-handover.mts'
-  const testGate = QUALITY_TEST.test(target) || replayedQualityTool
+  const rootNodeTest = ROOT_NODE_TEST.test(target)
+  const testGate =
+    QUALITY_TEST.test(target) || replayedQualityTool || rootNodeTest
   if (!replayedScriptTool && !testGate) {
     return []
   }
 
-  const expectedSource = replayedScriptTool
-    ? '../src/browser/required-value.mts'
-    : REQUIRED_VALUE
+  const rootScopedGuard = replayedScriptTool || rootNodeTest
+  const expectedSource = rootScopedGuard ? ROOT_REQUIRED_VALUE : REQUIRED_VALUE
   const imports = new Map<string, ImportDeclaration>()
   for (const statement of proposed.statements) {
     if (typescript.isImportDeclaration(statement)) {

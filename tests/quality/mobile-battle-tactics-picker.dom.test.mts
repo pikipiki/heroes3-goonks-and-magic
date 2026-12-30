@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import { screen } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
@@ -6,9 +7,9 @@ import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import { openBattleSurface } from './mobile-battle-surface-fixtures.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
 
-let environment
-let root
-let player
+let environment: ReturnType<typeof installMobileEnv>
+let root: ReturnType<typeof mobileShell>
+let player: ReturnType<typeof battlePlayer>
 
 beforeAll(async () => {
   vi.useFakeTimers()
@@ -101,7 +102,7 @@ it('refreshes inspection rights and removes defeated stacks while the sheet is o
 
   openBattleSurface(environment, root, 'landscape', battle)
 
-  const inspect = (stackId) =>
+  const inspect = (stackId: number) =>
     screen
       .queryAllByRole('button')
       .find((button) => button.dataset.inspectStack === String(stackId)) ?? null
@@ -109,6 +110,10 @@ it('refreshes inspection rights and removes defeated stacks while the sheet is o
   await player.pressMore('Inspect')
 
   const defeated = inspect(2)
+
+  if (!(defeated instanceof HTMLButtonElement)) {
+    throw new Error('Expected fixture element')
+  }
 
   expect(defeated.disabled).toBe(false)
 
@@ -119,17 +124,24 @@ it('refreshes inspection rights and removes defeated stacks while the sheet is o
   expect(root.dataset.sheet).toBe('battle-inspection')
   expect(inspect(2)).toBeNull()
   expect(defeated.isConnected).toBe(false)
-  expect(inspect(1).disabled).toBe(true)
+
+  const domFixtureElement1 = inspect(1)
+
+  if (!(domFixtureElement1 instanceof HTMLButtonElement)) {
+    throw new Error('Expected fixture element')
+  }
+
+  expect(domFixtureElement1.disabled).toBe(true)
 
   await player.user.click(defeated)
-  await player.user.click(inspect(1))
+  await player.user.click(required(inspect(1), 'inspection button'))
 
   const command = environment.runtime._vcmiMobileCommand
 
   expect(command).not.toHaveBeenCalled()
 
   sendState({ ...battle, battleUnits: remaining }, environment)
-  await player.user.click(inspect(1))
+  await player.user.click(required(inspect(1), 'inspection button'))
 
   expect(command).toHaveBeenCalledExactlyOnceWith(114, 1, 0, 0, 0, 0)
 })
