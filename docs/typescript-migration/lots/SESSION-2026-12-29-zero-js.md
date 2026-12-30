@@ -2632,3 +2632,38 @@ du harnais passent. Le renommage de la configuration ESLint reste
 différé car son chargement actuel et les témoins de couverture
 utilisent son chemin JavaScript. La préparation reste à 84 ports et
 959 fichiers JavaScript actifs.
+
+La passe mécanique sur les 959 candidats actifs du point de départ
+ne valide aucun port automatique. Les diagnostics se recoupent.
+845 fichiers touchent des signatures, 590 une valeur `unknown`
+et 563 une valeur potentiellement absente. La suite du plan de
+matrice visuelle passe ensuite avec un contrat partagé décrivant
+les formats et les groupes. Les 29 cas rejoués gardent leurs noms
+et résultats, dont les quatre cas portés. Le strict et les 85 AST
+cumulés passent. La préparation compte 958 fichiers JavaScript
+actifs. Les trois brouillons de compilateurs natifs restent différés
+car l’ajout d’une surcharge globale de filtre dégradait un autre
+contrat de tableau. Cette surcharge a été retirée.
+Le contrôle élargi a relevé trois diagnostics de style dans
+l’inférence des paramètres du lot précédent. Les séparations de
+blocs et la condition ont été corrigées sans ajouter de référence.
+
+La consigne P08/P09 autorise désormais les gardes d’affinement
+minimaux. Le prompt du pilote a été mis à jour. La génération de
+20 fichiers auparavant différés sur des valeurs optionnelles est en
+cours sur le workflow 52686403138. La référence instrumentée compte
+99 cas réussis et 590 appels à `expect`. Le rejeu confronte les noms,
+les résultats et le compte de chaque cas. La preuve porte les
+empreintes des deux versions et de la trace d’assertions. Deux
+corrections au plus restent possibles. L’enchaînement devient
+éligible à dix ports acceptés. Le registre de dépenses conserve son
+historique.
+
+La conversion locale des préférences de clic carte valide de bout en
+bout la nouvelle porte. Une garde vérifie que le double a reçu
+l’événement avant la lecture de son premier appel. Les deux tests et
+les neuf appels à `expect` sont identiques au rejeu. La preuve est
+rattachée aux deux fichiers dans l’inventaire. La préparation compte
+86 ports et 957 fichiers JavaScript actifs.
+Les fixtures de combat partagent le contrat des mocks de capture
+de pointeur. Le préparateur fournit ces signatures aux corrections.

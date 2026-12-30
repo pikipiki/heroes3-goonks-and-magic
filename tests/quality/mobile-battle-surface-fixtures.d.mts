@@ -1,3 +1,5 @@
+import type { PointerCaptureMocks } from './battle-player-fixtures.mjs'
+
 interface ResettableCommand {
   mockClear(): unknown
 }
@@ -22,7 +24,14 @@ export function readyStrategicSurface(
   height: number,
   top?: number,
   left?: number,
-): HTMLCanvasElement
+): HTMLCanvasElement & PointerCaptureMocks
+
+export function openBattleSurface(
+  environment: SceneEnvironment,
+  root: HTMLElement,
+  orientation: 'portrait',
+  state: object,
+): HTMLCanvasElement & PointerCaptureMocks
 
 export function openBattleSurface(
   environment: SceneEnvironment,

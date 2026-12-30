@@ -33,11 +33,13 @@ export const select = (name) => ${expression}
     .at(-1)
   const declaration = statement?.declarationList.declarations[0]
   const select = declaration?.initializer
+
   if (!select || !typescript.isArrowFunction(select)) {
     throw new Error('Missing forwarded parameter fixture')
   }
 
   const [parameter] = select.parameters
+
   if (!parameter) {
     throw new Error('Missing forwarded parameter')
   }

@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -8,6 +9,7 @@ import {
   sameErasedJsxModule,
   sameErasedModule,
 } from './check-erased-module.mts'
+import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
 import { rewriteMigrationImports } from './rewrite-migration-imports.mts'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
@@ -24,7 +26,16 @@ const ALLOWED = new Set([
   'active_test',
   'design_prototype',
 ])
-const REGISTRY_ENTRY = z.object({ role: z.string() })
+const guardedReplay = z.object({
+  originalSha256: z.string().regex(/^[\da-f]{64}$/u),
+  candidateSha256: z.string().regex(/^[\da-f]{64}$/u),
+  tests: z.number().int().positive(),
+  assertionTraceSha256: z.string().regex(/^[\da-f]{64}$/u),
+})
+const REGISTRY_ENTRY = z.object({
+  role: z.string(),
+  guardedReplay: guardedReplay.optional(),
+})
 const INVENTORY = z.record(z.string(), REGISTRY_ENTRY)
 const KEY_SEPARATOR = ' '
 
@@ -32,6 +43,7 @@ interface MigrationCandidate {
   readonly original: string
   readonly before: string
   readonly after: string
+  readonly guarded: z.infer<typeof guardedReplay> | undefined
 }
 
 function readGit(root: string, args: readonly string[]): string {
@@ -124,6 +136,11 @@ export function verifiedMigrationRenames(
   }
 
   const roles = configuredRoles(root, revision)
+  const registry = staged
+    ? readGit(root, ['show', ':' + REGISTRY])
+    : readFileSync(resolve(root, REGISTRY), 'utf8')
+  const decoded: unknown = JSON.parse(registry)
+  const current = INVENTORY.parse(decoded)
   const candidates = new Map<string, MigrationCandidate>()
   for (const [destination] of pairs) {
     const original = predecessor(destination)
@@ -136,10 +153,36 @@ export function verifiedMigrationRenames(
     const after = staged
       ? readGit(root, ['show', ':' + destination])
       : readFileSync(resolve(root, destination), 'utf8')
-    candidates.set(destination, { original, before, after })
+    const guarded =
+      role === 'active_test' ? current[destination]?.guardedReplay : undefined
+
+    candidates.set(destination, { original, before, after, guarded })
   }
 
   return executableRenames(root, candidates)
+}
+
+function contentHash(text: string): string {
+  return createHash('sha256').update(text).digest('hex')
+}
+
+function matchesGuardedReplay(
+  before: string,
+  rewritten: string,
+  after: string,
+  guarded: z.infer<typeof guardedReplay>,
+): boolean {
+  const prior = guarded.originalSha256
+  const knownOriginal = [contentHash(before), contentHash(rewritten)].includes(
+    prior,
+  )
+  const knownCandidate = guarded.candidateSha256 === contentHash(after)
+
+  return (
+    knownOriginal &&
+    knownCandidate &&
+    guardedMigrationDifference(rewritten, after) === undefined
+  )
 }
 
 function executableRenames(
@@ -154,7 +197,10 @@ function executableRenames(
       moves.set(resolve(root, original), resolve(root, destination))
     }
 
-    for (const [destination, { original, before, after }] of candidates) {
+    for (const [
+      destination,
+      { original, before, after, guarded },
+    ] of candidates) {
       const rewritten = rewriteMigrationImports(
         resolve(root, original),
         before,
@@ -163,7 +209,16 @@ function executableRenames(
       const compare = destination.endsWith('.tsx')
         ? sameErasedJsxModule
         : sameErasedModule
-      if (!compare(rewritten.text, after)) {
+      const equal = compare(rewritten.text, after)
+      const acceptedGuard = !equal && guarded !== undefined
+
+      if (
+        !equal &&
+        !(
+          acceptedGuard &&
+          matchesGuardedReplay(before, rewritten.text, after, guarded)
+        )
+      ) {
         candidates.delete(destination)
         changed = true
       }

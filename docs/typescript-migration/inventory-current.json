@@ -12948,11 +12948,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/map-click-preferences.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/map-presses.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -15037,11 +15032,6 @@
     "role": "active_test"
   },
   "tests/quality/visual-inspect-contract.test.mjs": {
-    "evidence": "generic characterization with independent CI proof; cumulative qualification pending",
-    "owner": "migration",
-    "role": "active_test"
-  },
-  "tests/quality/visual-matrix-plan-contract.test.mjs": {
     "evidence": "generic characterization with independent CI proof; cumulative qualification pending",
     "owner": "migration",
     "role": "active_test"
@@ -20383,5 +20373,23 @@
     "owner": "quality",
     "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
     "javascriptPredecessor": "tests/quality/scripts-era-bridge-runtime-compilers.test.mjs"
+  },
+  "tests/quality/visual-matrix-plan-contract.test.mts": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/visual-matrix-plan-contract.test.mjs"
+  },
+  "tests/quality/map-click-preferences.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/map-click-preferences.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "9df9c7d188f75d8e2718e30a00495242d0fd9b41b6f0708a2ba48ed284c05300",
+      "candidateSha256": "644e10d40e1419b6e985cdc299d83ba3753276d28225d52a9e77f24eb3582f4e",
+      "tests": 2,
+      "assertionTraceSha256": "8b28f83822d9d06bd745d6d6b3fdefc756a866f855159fddb583b4fde80c815c"
+    }
   }
 }

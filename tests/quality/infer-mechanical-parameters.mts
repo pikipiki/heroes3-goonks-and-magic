@@ -188,6 +188,7 @@ function fileEdits(
   const edits = new Map<number, string>()
   const program = service.getProgram()
   const source = program?.getSourceFile(filename)
+  const canAnnotate = source && program
   const diagnostics = service.getSemanticDiagnostics(filename)
   for (const { code, start, length } of diagnostics) {
     const usable = start !== undefined && length !== undefined
@@ -204,7 +205,7 @@ function fileEdits(
     }
 
     const useFallback = changes.length === 0 && IMPLICIT_PARAMETER.has(code)
-    if (source && program && useFallback) {
+    if (canAnnotate && useFallback) {
       annotateFallback(source, program.getTypeChecker(), start, edits)
     }
   }

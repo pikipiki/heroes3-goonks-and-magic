@@ -7,6 +7,7 @@ const NODE_MODULES = 'node_modules'
 export const LINT_FIXTURE_SOURCES = [
   'git-quality.mjs',
   'migration-renames.mts',
+  'migration-narrowing-guards.mts',
   'check-erased-module.mts',
   'executable-module-tree.mts',
   'rewrite-migration-imports.mts',

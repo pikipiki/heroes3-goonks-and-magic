@@ -4,6 +4,36 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+
+## Règle en vigueur pour P08 et P09
+
+Les conversions conservent le comportement, les assertions et les
+cas exécutés. Les seules additions exécutables admises sont des
+gardes d’affinement minimaux sur des valeurs absentes, indexées ou
+de type inconnu. Elles ne doivent ni changer les valeurs attendues,
+ni remplacer l’appel exercé par une assertion. Les types des doubles
+peuvent être décrits localement ou dans une fixture partagée.
+TypeScript strict, lint et contrôles de style restent bloquants.
+Les styles hérités se reportent à total constant ou décroissant.
+Les 1 063 fichiers gelés restent préservés. Aucun `any`, cast,
+assertion non nulle, directive de suppression, saut de test ou
+affaiblissement d’assertion n’est accepté.
+
+Le rejeu Vitest des offres gardées exige les mêmes noms et résultats,
+ainsi que le même nombre d’appels aux assertions par cas. La revue
+refuse toute différence du code exécutable au-delà des gardes
+reconnus. Les empreintes lient le rejeu aux deux fichiers exacts.
+La voie mécanique à code identique reste disponible. La suite des préférences de
+clic carte a validé cette voie avec deux cas et neuf assertions.
+
+DeepSeek Flash reçoit les diagnostics initiaux, avec le raisonnement
+`low`, huit appels simultanés, deux corrections par fichier et un
+délai de 40 minutes. Le pilote de 20 fichiers ciblant les accès
+optionnels a 99 cas et 590 appels à `expect` en référence.
+Les vagues de 50 reprennent à 10 ports validés sur 20. Regrouper
+environ 150 à 200 ports avant une qualification et une publication.
+[Exécution du pilote](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52686403138)
+
 ## Reprise immédiate de P09
 
 Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
@@ -19,8 +49,8 @@ Il reste 1043 fichiers JavaScript actifs sur `main`.
 pour un paquet et un pilote identiques. Les archives ont été vérifiées.
 Le reçu Safari est `18127775339`.
 
-Le regroupement sur la publication vérifiée intègre 84 ports et
-compte 959 fichiers JavaScript actifs. Le report de style hérité
+Le regroupement sur la publication vérifiée intègre 86 ports et
+compte 957 fichiers JavaScript actifs. Le report de style hérité
 a récupéré sept suites de la sixième vague après rejeu. La septième
 vague valide cinq suites et 23 cas identiques, puis s’arrête sur
 le contrôle automatique du [groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52659517025).
@@ -37,7 +67,10 @@ L’inférence mécanique conserve les retours des fabriques de fixtures
 avant les corrections génériques. Sur 59 candidats identiques, les
 diagnostics passent de 545 à 473. Les paramètres transmis directement
 à une API typée reprennent désormais ses types simples. Sur 49
-candidats, les diagnostics passent de 403 à 400. Les suites des changements Git et de la
+candidats, les diagnostics passent de 403 à 400. La passe mécanique
+suivante a examiné les 959 candidats du point de départ sans port
+automatique. Le contrat de la matrice visuelle débloque ensuite
+sa suite. Les 29 cas du rejeu ciblé restent identiques. Les suites des changements Git et de la
 référence visuelle partagent un contrat TypeScript. Les 30 cas ciblés gardent leurs résultats. Les suites de demande de carte,
 d’analyse des imports et de couverture C++ conservent leurs 11 cas.
 Le contrat des compilateurs ERA décrit aussi les appels rejetés

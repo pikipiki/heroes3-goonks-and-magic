@@ -23,12 +23,12 @@ it('remembers the last choice when the storage is blocked', () => {
 })
 
 it('stores the choice and announces it when the page can', () => {
-  const values = new Map()
+  const values = new Map<string, string>()
   const storage = {
-    getItem: (key) => values.get(key) ?? null,
-    setItem: (key, value) => values.set(key, value),
+    getItem: (key: string) => values.get(key) ?? null,
+    setItem: (key: string, value: string) => values.set(key, value),
   }
-  const announced = vi.fn()
+  const announced = vi.fn<(event: Event) => boolean>()
 
   vi.stubGlobal('dispatchEvent', announced)
 
@@ -37,6 +37,11 @@ it('stores the choice and announces it when the page can', () => {
   setMapTwoClicks(true, storage)
 
   expect(mapTwoClicks(storage)).toBe(true)
+
+  if (announced.mock.calls[0] === undefined) {
+    throw new Error('Expected the map click preference event')
+  }
+
   expect(announced.mock.calls[0][0].type).toBe('goonk-map-click-preference')
 
   vi.stubGlobal('dispatchEvent', undefined)

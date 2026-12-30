@@ -1,11 +1,14 @@
 import { expect, it, vi } from 'vitest'
 
 vi.mock('node:fs', async (importOriginal) => {
-  const actual = await importOriginal()
+  const actual = await importOriginal<typeof import('node:fs')>()
 
   return {
     ...actual,
-    readFileSync(path, ...args) {
+    readFileSync(
+      path: Parameters<typeof actual.readFileSync>[0],
+      ...args: [options?: Parameters<typeof actual.readFileSync>[1]]
+    ): ReturnType<typeof actual.readFileSync> {
       if (
         typeof path === 'string' &&
         path.endsWith('/tests/quality/compare-screen-matrix.mjs')
@@ -93,7 +96,12 @@ it('samples the affected preflight screens without changing the full comparison'
 })
 
 it('separates special labels and suppresses duplicate setup capture by default', () => {
-  const list = ['alpha', 'setup', 'town-army-split', 'hosted-recovery-fixture']
+  const list: [string, ...string[]] = [
+    'alpha',
+    'setup',
+    'town-army-split',
+    'hosted-recovery-fixture',
+  ]
 
   expect(screenGroups(list)).toEqual([
     { screens: ['alpha'], suffix: '' },
