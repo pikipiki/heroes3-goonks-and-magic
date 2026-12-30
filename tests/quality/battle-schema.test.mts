@@ -11,14 +11,21 @@ import {
 import { safeParse } from '../../web/engine/schema.mjs'
 import { config } from '../../web/engine/schema-runtime.mjs'
 
+import type { Mock } from 'vitest'
+
+declare const reportError: Mock<(error: TypeError) => void>
+
 const root = resolve(import.meta.dirname, '../..')
 
-const read = (file) => readFileSync(join(root, file), 'utf8')
+const read = (file: string): string => readFileSync(join(root, file), 'utf8')
 
-const isBattle = (value) =>
+const isBattle = (value: {
+  battleUnits?: unknown
+  battleCells?: unknown
+}): boolean =>
   Array.isArray(value.battleUnits) && Array.isArray(value.battleCells)
 
-function battlesIn(value) {
+function battlesIn(value: unknown): object[] {
   if (value === null || typeof value !== 'object') return []
 
   const nested = Object.values(value).flatMap(battlesIn)
@@ -28,7 +35,7 @@ function battlesIn(value) {
 
 const unit = { x: 1, y: 2, stackId: 7 }
 
-let checkBattleState
+let checkBattleState: typeof import('../../web/engine/state-check.mjs').checkBattleState
 
 beforeEach(async () => {
   vi.resetModules()
@@ -38,7 +45,13 @@ beforeEach(async () => {
 afterEach(() => vi.unstubAllGlobals())
 
 it('never compiles code from text', () => {
-  expect(config().jitless).toBe(true)
+  const schemaSettings: unknown = config()
+
+  if (!(schemaSettings instanceof Object) || !('jitless' in schemaSettings)) {
+    throw new Error('Missing schema runtime settings')
+  }
+
+  expect(schemaSettings.jitless).toBe(true)
 })
 
 it.each([

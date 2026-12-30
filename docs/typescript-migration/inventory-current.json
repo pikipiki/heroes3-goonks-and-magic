@@ -4560,7 +4560,7 @@
   },
   "src/browser/engine/battle-schema.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/battle-schema.test.mjs",
+    "evidence": "tests/quality/battle-schema.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4698,7 +4698,7 @@
   },
   "src/browser/engine/schema.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/battle-schema.test.mjs",
+    "evidence": "tests/quality/battle-schema.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4710,7 +4710,7 @@
   },
   "src/browser/engine/state-check.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/battle-schema.test.mjs",
+    "evidence": "tests/quality/battle-schema.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11787,11 +11787,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/battle-schema.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/battle-siege.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -14642,11 +14637,6 @@
     "evidence": "tests/quality/package.json:25 (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
-  },
-  "tests/quality/visual-queue.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
   },
   "tests/quality/visual-stability.test.mts": {
     "evidence": "Rejeu Vitest avec 4 cas et 15 assertions préservés.",
@@ -22607,5 +22597,29 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Vérifie que les gardes préservent l’ordre des opérations dans les objets et les chaînes interpolées."
+  },
+  "tests/quality/battle-schema.test.mts": {
+    "evidence": "Rejeu Vitest avec 9 cas et 12 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/battle-schema.test.mjs",
+    "guardedReplay": {
+      "tests": 9,
+      "originalSha256": "4627f9b360809463384e6ca1d0c2e7a84cb65965032aa1547d5238bad7b8276e",
+      "candidateSha256": "5858198c4a1d2e3b33edfeeaff42211eed80c3c863b278b794db1896e0c3cbd8",
+      "assertionTraceSha256": "1e52d07ef74a5120f80bce7db4b65b20725e404ad3309a946de74079ca9cec69"
+    }
+  },
+  "tests/quality/visual-queue.test.mts": {
+    "evidence": "Rejeu Vitest avec 9 cas et 23 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/visual-queue.test.mjs",
+    "guardedReplay": {
+      "tests": 9,
+      "originalSha256": "773233b56a38790eeb87cdbef2ae93485dd7df17dd928c6d91688a5866403664",
+      "candidateSha256": "ea65395393d06e768a09b4bbd7cffe866d5d7d7f08c4dd446ef370ddbfc8e621",
+      "assertionTraceSha256": "7744215ff4ee6825149e8f2f9bb0436bb295643f8fe1f36e8c071a656066bc13"
+    }
   }
 }

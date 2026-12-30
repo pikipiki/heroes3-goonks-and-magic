@@ -911,6 +911,7 @@
   "tests/quality/asset-cache-flow.test.mts id-length": 4,
   "tests/quality/baseline-relay-deepseek-wave3.test.mts id-length": 1,
   "tests/quality/battle-guidance.test.mts id-length": 2,
+  "tests/quality/battle-schema.test.mts func-style": 2,
   "tests/quality/battle-shown-unit.dom.test.mts id-length": 1,
   "tests/quality/battle-shown-unit.dom.test.mts func-style": 3,
   "tests/quality/browser-capture-contract.test.mts func-style": 1,
@@ -986,6 +987,8 @@
   "tests/quality/touch-interactions.dom.test.mts id-length": 4,
   "tests/quality/ui-kingdom-chrome.dom.test.mts goonk/namedFunctions": 5,
   "tests/quality/ui-menu-entries.dom.test.mts func-style": 1,
+  "tests/quality/visual-queue.test.mts id-length": 1,
+  "tests/quality/visual-queue.test.mts func-style": 1,
   "tests/quality/worker-coverage.test.mts goonk/namedFunctions": 1,
   "tests/quality/worker-coverage.test.mts func-style": 2,
   "tests/quality/worker-coverage.test.mts id-length": 1

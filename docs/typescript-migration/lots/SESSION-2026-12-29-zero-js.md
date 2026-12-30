@@ -4064,3 +4064,39 @@ devant une clé calculée ou une autre valeur. Les 79 cas des gardes
 couvrent les 138 branches du validateur d’alias. Les 54 renommages
 sont reconnus. Aucune des 1 063 preuves gelées ne change.
 La qualification groupée, Pages et Safari restent à faire.
+
+## Contrats de la file visuelle et schéma de combat
+
+Sur `migration/p08-p09-apres-148-261230`, 56 conversions laissent
+694 fichiers actifs. Les 43 suites Vitest conservent 217 cas et
+1 115 assertions. Trois outils de test partagés sont aussi convertis.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre autres modules
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. Les 573 tests ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Les deux suites converties conservent chacune 9 cas. Le schéma de
+combat garde 12 assertions, la file visuelle en garde 23. Le rejeu par
+cas compare tous les noms et compteurs. Trois déclarations décrivent
+la file, son exécution et les contrôles des parcours joueur. La dernière
+résout les six exports absents dans deux suites. Les 33 tests des six
+suites qui l'importent passent. Les modules JavaScript correspondants
+restent à convertir et à décompter séparément.
+
+Reprendre les propositions du groupe de 20 sur leur source d’origine.
+Le premier passage du sixième groupe n’a rien validé. La première
+correction est lancée, sans répétition des envois. Le pilote local relit
+le registre partagé chaque minute pendant 80 minutes au plus.
+Ne pas relancer un lot déjà enregistré.
+
+Deux pistes mises de côté. Le brouillon de qualification-workflow
+compile et conserve son exécution après effacement des types mais
+compte 314 lignes utiles pour une limite de 300. Dans le test Node
+era-dwelling-flat-health, l’indice de rang mutable laisse une lecture
+potentiellement absente. Garder les originaux tant que le contrôle
+complet du port ne passe pas. Les 1 063 preuves gelées sont intactes.
+La qualification groupée, Pages et Safari restent à faire.

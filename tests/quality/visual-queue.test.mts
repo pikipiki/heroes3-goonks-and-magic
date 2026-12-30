@@ -37,14 +37,14 @@ describe('matrix plan', () => {
 })
 
 describe('persistent queue', () => {
-  let directory
+  let directory: string
 
   beforeEach(() => {
     directory = mkdtempSync(join(tmpdir(), 'visual-queue-'))
   })
   afterEach(() => rmSync(directory, { recursive: true, force: true }))
 
-  const job = (jobId, status = 'pending', needs = []) => ({
+  const job = (jobId: string, status = 'pending', needs: string[] = []) => ({
     id: jobId,
     status,
     needs,
@@ -58,7 +58,14 @@ describe('persistent queue', () => {
     const queue = readQueue(directory)
 
     expect(recoverInterrupted(queue)).toBe(1)
-    expect(nextJob(queue).id).toBe('a')
+
+    const firstPending = nextJob(queue)
+
+    if (firstPending === null) {
+      throw new Error('Missing pending job')
+    }
+
+    expect(firstPending.id).toBe('a')
   })
 
   it('waits for dependencies and skips jobs whose dependency failed', () => {
@@ -70,10 +77,28 @@ describe('persistent queue', () => {
       ],
     }
 
-    expect(nextJob(queue).id).toBe('other')
+    const independentJob = nextJob(queue)
+
+    if (independentJob === null) {
+      throw new Error('Missing pending job')
+    }
+
+    expect(independentJob.id).toBe('other')
+
+    if (queue.jobs[1] === undefined) {
+      throw new Error('Missing dependent job')
+    }
+
     expect(queue.jobs[1].status).toBe('skipped')
     expect(requeue(queue, (entry) => entry.id === 'ref')).toBe(2)
-    expect(nextJob(queue).id).toBe('ref')
+
+    const retriedJob = nextJob(queue)
+
+    if (retriedJob === null) {
+      throw new Error('Missing pending job')
+    }
+
+    expect(retriedJob.id).toBe('ref')
   })
 
   it('refuses a second live runner but takes over a stale lock', () => {
@@ -153,12 +178,12 @@ describe('result analysis', () => {
 describe('CI impact switch', () => {
   it('captures every screen when the reused screenshots carry no commit', async () => {
     const directory = mkdtempSync(join(tmpdir(), 'visual-ci-'))
-    const messages = []
+    const messages: string[] = []
     const result = await screensToCapture(
       process.cwd(),
       'market',
       directory,
-      (message) => messages.push(message),
+      (message: string) => messages.push(message),
     )
 
     rmSync(directory, { recursive: true, force: true })
