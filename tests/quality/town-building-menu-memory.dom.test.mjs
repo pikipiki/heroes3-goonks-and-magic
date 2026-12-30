@@ -5,7 +5,7 @@ import {
   ControllableImage,
   MockResizeObserver,
   restoreImageDecode,
-} from './town-building-menu-fixtures.mjs'
+} from './town-building-menu-fixtures.mts'
 import { openTownMenu } from './town-menu-player-fixtures.mjs'
 
 let signals

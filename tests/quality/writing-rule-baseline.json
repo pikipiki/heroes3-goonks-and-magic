@@ -849,5 +849,6 @@
   "tests/quality/mobile-user-fixtures.mts curly": 6,
   "tests/quality/no-hidden-native-template.mts curly": 4,
   "tests/quality/no-hidden-native-ui.mts curly": 4,
+  "tests/quality/town-building-menu-fixtures.mts goonk/constantNames": 2,
   "tests/quality/visual-changes.mts curly": 2
 }

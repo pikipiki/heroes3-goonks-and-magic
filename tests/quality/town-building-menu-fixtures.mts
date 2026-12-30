@@ -1,10 +1,23 @@
 import { vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 
-let townMenuModule
-let originalDecode
+import type { TownBuildingMenuOptions } from '../../src/browser/town-building-session.mts'
+import type { ConstructionBuilding } from '../../src/browser/town-building-model.mts'
+import type {
+  TownFixture,
+  TownFixtureOptions,
+  TownFixtureState,
+  TownMenuModule,
+} from './town-building-menu-fixtures.types.mts'
 
-export async function loadTownBuildingMenuModule() {
+declare const HTMLImageElement: {
+  readonly prototype: Partial<Pick<HTMLImageElement, 'decode'>>
+}
+
+let townMenuModule: TownMenuModule | undefined
+let originalDecode: HTMLImageElement['decode'] | undefined
+
+export async function loadTownBuildingMenuModule(): Promise<TownMenuModule> {
   if (!townMenuModule) {
     originalDecode = HTMLImageElement.prototype.decode
     if (!originalDecode) {
@@ -15,7 +28,7 @@ export async function loadTownBuildingMenuModule() {
   return townMenuModule
 }
 
-export function restoreImageDecode() {
+export function restoreImageDecode(): void {
   if (originalDecode === undefined) {
     delete HTMLImageElement.prototype.decode
   } else {
@@ -25,7 +38,12 @@ export function restoreImageDecode() {
 
 export class ControllableImage {
   static mode = 'onload'
-  static instances = []
+  static instances: ControllableImage[] = []
+  declare complete: boolean
+  declare naturalWidth: number
+  declare _src: string
+  declare onload?: () => void
+  declare onerror?: () => void
 
   constructor() {
     this.complete = false
@@ -34,15 +52,15 @@ export class ControllableImage {
     ControllableImage.instances.push(this)
   }
 
-  get src() {
+  get src(): string {
     return this._src
   }
 
-  decode() {
+  decode(): Promise<void> {
     return Promise.resolve()
   }
 
-  set src(value) {
+  set src(value: string) {
     this._src = value
     if (ControllableImage.mode === 'complete') {
       this.complete = true
@@ -66,16 +84,17 @@ export class ControllableImage {
 }
 
 export class MockResizeObserver {
-  static callbacks = []
+  static callbacks: (() => void)[] = []
+  declare callback: () => void
 
-  constructor(callback) {
+  constructor(callback: () => void) {
     this.callback = callback
     MockResizeObserver.callbacks.push(callback)
   }
 
-  observe() {}
+  observe(): void {}
 
-  disconnect() {}
+  disconnect(): void {}
 }
 
 const defaultResourceTypes = [
@@ -88,7 +107,7 @@ const defaultResourceTypes = [
   { key: 'gold', name: 'Or' },
 ]
 
-const defaultBuildings = [
+const defaultBuildings: readonly ConstructionBuilding[] = [
   {
     id: 1,
     key: 'core:mageGuild1',
@@ -206,7 +225,9 @@ const defaultBuildings = [
   },
 ]
 
-export function sampleTownState(overrides = {}) {
+export function sampleTownState(
+  overrides: Partial<TownFixtureState> = {},
+): TownFixtureState {
   return {
     mode: 'town',
     turn: true,
@@ -226,7 +247,7 @@ export async function mountTownMenu({
   height = 500,
   canOpen = () => true,
   asset = (path) => (path ? `/assets/${path}` : ''),
-} = {}) {
+}: TownFixtureOptions = {}): Promise<TownFixture> {
   const { createTownBuildingMenu } = await loadTownBuildingMenuModule()
   localeSession.language = language
   let state = initialState
@@ -250,10 +271,10 @@ export async function mountTownMenu({
   app.append(sheet)
   document.body.append(app)
 
-  const openSheet = vi.fn()
-  const closeSheet = vi.fn()
-  const command = vi.fn()
-  const notify = vi.fn()
+  const openSheet = vi.fn<TownBuildingMenuOptions['openSheet']>()
+  const closeSheet = vi.fn<TownBuildingMenuOptions['closeSheet']>()
+  const command = vi.fn<TownBuildingMenuOptions['command']>()
+  const notify = vi.fn<TownBuildingMenuOptions['notify']>()
   const menu = createTownBuildingMenu({
     body,
     getState: () => state,
@@ -274,7 +295,7 @@ export async function mountTownMenu({
     closeSheet,
     command,
     notify,
-    setState(next) {
+    setState(next: TownFixtureState): void {
       state = next
     },
   }

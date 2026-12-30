@@ -7,7 +7,7 @@ import {
   MockResizeObserver,
   restoreImageDecode,
   sampleTownState,
-} from './town-building-menu-fixtures.mjs'
+} from './town-building-menu-fixtures.mts'
 import { openTownMenu } from './town-menu-player-fixtures.mjs'
 import { stubCanvasContext } from './dialog-presentation-fixtures.mts'
 

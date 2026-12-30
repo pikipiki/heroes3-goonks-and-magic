@@ -3157,3 +3157,10 @@ La commande ERA est différée. Son brouillon strict et ses rejeux
 Vitest et Node conservent cinq cas et 26 assertions. Le lint signale
 des écarts lorsque la source quitte `scripts/era-bridge`, à résoudre
 avant d’intégrer cette conversion.
+
+Le double du menu de construction porte la préparation à 50 ports
+et 846 fichiers JavaScript actifs. Ses types reprennent le contrat
+du menu. Les champs du double et la méthode de décodage image
+facultative de JSDOM sont décrits sans ajout de code exécutable. Les
+neuf suites importatrices gardent 48 cas et 301 assertions. Utiliser
+ces types pour reprendre les suites du menu dans le lot suivant.

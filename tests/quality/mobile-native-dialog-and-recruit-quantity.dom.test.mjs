@@ -15,7 +15,7 @@ import {
   playerControls,
   topBar,
 } from './mobile-user-fixtures.mts'
-import { sampleTownState } from './town-building-menu-fixtures.mjs'
+import { sampleTownState } from './town-building-menu-fixtures.mts'
 
 let env
 let root

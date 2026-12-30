@@ -17,7 +17,7 @@ import {
 } from './mobile-user-fixtures.mts'
 import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mts'
 import { creature, hallFrame } from './recruitment-fixtures.mts'
-import { sampleTownState } from './town-building-menu-fixtures.mjs'
+import { sampleTownState } from './town-building-menu-fixtures.mts'
 
 let env
 let root
