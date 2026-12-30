@@ -8,7 +8,15 @@ import {
 import { otherDialogs, playExchange } from './hero-exchange-player-fixtures.mjs'
 import { passTime } from './simulated-time-fixture.mts'
 
-function joiningExchange() {
+import type {
+  FixtureExchangeState,
+  FixturePair,
+} from './hero-exchange-fixtures.types.mts'
+
+function joiningExchange(): {
+  state: FixtureExchangeState<FixturePair>
+  menu: ReturnType<typeof playExchange>
+} {
   const state = heroExchangeState({ joining: true, troopsOnly: true })
 
   state.heroExchange.heroes[0].army.needsLastStack = false
@@ -16,7 +24,10 @@ function joiningExchange() {
   return { state, menu: playExchange(state, 'en') }
 }
 
-async function cancelConfirmation({ user, panel }) {
+async function cancelConfirmation({
+  user,
+  panel,
+}: ReturnType<typeof playExchange>): Promise<void> {
   expect(otherDialogs(panel)).toHaveLength(1)
 
   await user.click(screen.getByRole('button', { name: 'Cancel' }))
@@ -32,13 +43,31 @@ it('requires explicit confirmation to leave waiting troops behind when the trans
 
   await passTime(8000)
 
+  if (menu.panel === null) {
+    throw new Error('Missing exchange panel')
+  }
+
   expect(menu.panel.textContent).toContain('Transfer not confirmed.')
 
   await menu.press('reset')
 
   expect(menu.button('joined')).toBeNull()
-  expect(menu.button('skip').disabled).toBe(false)
-  expect(menu.slot(0, 0).textContent).toContain('Piquiers')
+
+  const resetSkip = menu.button('skip')
+
+  if (!(resetSkip instanceof HTMLButtonElement)) {
+    throw new Error('Missing resetSkip')
+  }
+
+  expect(resetSkip.disabled).toBe(false)
+
+  const waitingStack = menu.slot(0, 0)
+
+  if (waitingStack === undefined) {
+    throw new Error('Missing waitingStack')
+  }
+
+  expect(waitingStack.textContent).toContain('Piquiers')
   expect(menu.command).toHaveBeenCalledTimes(1)
 
   await menu.press('skip')
@@ -69,8 +98,28 @@ it('keeps waiting troops unconfirmed after rearranging the receiving army', asyn
   next.heroExchange.heroes[1].army.slots = [emptyStack(), pikemen(2)]
   menu.exchange.update(next)
 
-  expect(menu.slot(0, 0).textContent).toContain('Piquiers')
-  expect(menu.slot(1, 1).textContent).toContain('Piquiers')
+  const originalStack = menu.slot(0, 0)
+
+  if (originalStack === undefined) {
+    throw new Error('Missing originalStack')
+  }
+
+  expect(originalStack.textContent).toContain('Piquiers')
+
+  const receivingStack = menu.slot(1, 1)
+
+  if (receivingStack === undefined) {
+    throw new Error('Missing receivingStack')
+  }
+
+  expect(receivingStack.textContent).toContain('Piquiers')
   expect(menu.button('joined')).toBeNull()
-  expect(menu.button('skip').disabled).toBe(false)
+
+  const armySkip = menu.button('skip')
+
+  if (!(armySkip instanceof HTMLButtonElement)) {
+    throw new Error('Missing armySkip')
+  }
+
+  expect(armySkip.disabled).toBe(false)
 })

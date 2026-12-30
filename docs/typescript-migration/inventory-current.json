@@ -12456,11 +12456,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/hero-equipment-state-retention.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/hero-equipment-tabs.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -12548,11 +12543,6 @@
       "tests": 111,
       "assertionTraceSha256": "07eadde0d8a4a0f4f0764a2aa3d565e3c5e21e3df87cb37ab41abf03fe145c73"
     }
-  },
-  "tests/quality/hero-exchange-joining-receipt.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
   },
   "tests/quality/hero-exchange-joining.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
@@ -12854,11 +12844,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/lobby-return-state.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/lobby-schema.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -12950,11 +12935,6 @@
     "role": "active_test"
   },
   "tests/quality/marketplace.dom.test.mts": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/material-select.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -14497,11 +14477,6 @@
     "role": "active_test"
   },
   "tests/quality/src-ui-runtime-overlays.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/src-ui-runtime-rank-widgets.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -22113,6 +22088,66 @@
       "originalSha256": "60e432adebcb27d751fc5823dd9f4b91e5f9b31fca945ae67554e81a4632be5b",
       "candidateSha256": "4476ee441e9ffea932135067c394c4a1ad1f1204843a8ea59951a40064857ecd",
       "assertionTraceSha256": "ecf92530e76de9765e641e24cba4fef8e70b93276c46ffbc0171237a43325a89"
+    }
+  },
+  "tests/quality/hero-exchange-joining-receipt.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 2 cas et 13 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hero-exchange-joining-receipt.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 2,
+      "originalSha256": "7fb5f19fb0c4714ca57f36b49e9ebc0da980c5b34c289a3b67a7860c4812d488",
+      "candidateSha256": "cc24af5e55c2048203c8f8c6f2a7c6b53ef3dfc5bb13acd8bfaf6c082846513d",
+      "assertionTraceSha256": "960dbd937b711449a23fe314fc4a3b3fbb24187f4b2fde2a5c741ac9427072af"
+    }
+  },
+  "tests/quality/lobby-return-state.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 11 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/lobby-return-state.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 4,
+      "originalSha256": "2a00b4b4cf90e6c3c056a17a7c7a1ed45e501530161ec6788168ed37ee425bdb",
+      "candidateSha256": "f4c0c93efb662336d15d3d4b64966263dc368873b5c63bfdd18d0c7715353c02",
+      "assertionTraceSha256": "52180684d6f2adb4bef7041925aecb2af655346891ee0040942b729e9c284c70"
+    }
+  },
+  "tests/quality/hero-equipment-state-retention.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 25 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hero-equipment-state-retention.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 4,
+      "originalSha256": "dfcdfea66dbab257fc3e796fee259447fed6f59f5ba0e15b4c2ce475a5b37f52",
+      "candidateSha256": "852872748caf074c2786af1d4702c84e9036a764f960ef67b50dc5bd4e8d141e",
+      "assertionTraceSha256": "1d4773fc55e34e7841b5fad0ecafad91014c05347a3f40929bbbbb1e5ee644c8"
+    }
+  },
+  "tests/quality/src-ui-runtime-rank-widgets.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 3 cas et 11 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/src-ui-runtime-rank-widgets.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 3,
+      "originalSha256": "1f5aaee98f2c4a67d85293a0ce1d901dc86bb4fd246b915d6b345446332cede6",
+      "candidateSha256": "06d47d319097b70857cfc3f47400ecb2f35a54b68227b719b51c2054a5fd9720",
+      "assertionTraceSha256": "0c14e0e3bcc87a062815420cde1a056c99ad85db10c1f8ddae401c12be8d3d2d"
+    }
+  },
+  "tests/quality/material-select.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 6 cas et 21 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/material-select.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 6,
+      "originalSha256": "b091f5aed06f3103367fbeddcb7895cf9c7168d73a6bdc22cfff6f3cbdaac7c7",
+      "candidateSha256": "ad488260c13003bc8a931b6229ec518a1f16dc72f006e6360dcb9970f02f3390",
+      "assertionTraceSha256": "82281fa7908e2b94b17dc0f2bd2ffb8d3f3d52b9f356da29e909e9d3b313df3d"
     }
   }
 }

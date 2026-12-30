@@ -4,9 +4,9 @@ import { createMaterialSelects } from '../../web/material-select.mjs'
 
 const options =
   '<option value="s">Small</option><option value="l">Large</option>'
-let controls
+let controls: ReturnType<typeof createMaterialSelects>
 
-function show(markup) {
+function show(markup: string): HTMLElement {
   document.body.innerHTML = `<main>${markup}</main>`
 
   const root = screen.getByRole('main')
@@ -17,9 +17,9 @@ function show(markup) {
   return root
 }
 
-const field = (name) => screen.findByRole('combobox', { name })
+const field = (name: string) => screen.findByRole('combobox', { name })
 
-const native = (name) => screen.getByTestId(name)
+const native = (name: string) => screen.getByTestId<HTMLSelectElement>(name)
 
 const list = () => screen.findByRole('listbox')
 
@@ -86,12 +86,12 @@ it('reports a new choice once and stays silent for the same one', async () => {
   const root = show(
     `<select aria-label="Size" data-testid="size">${options}</select>`,
   )
-  const heard = vi.fn()
+  const heard = vi.fn<(kind: string, value: string) => void>()
 
   root.addEventListener('input', () => heard('input', native('size').value))
   root.addEventListener('change', () => heard('change', native('size').value))
 
-  const choose = async (name) => {
+  const choose = async (name: string) => {
     await userEvent.click(await field('Size'))
 
     const rows = within(await list())

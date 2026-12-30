@@ -95,8 +95,10 @@ simultanés et deux corrections par fichier.
 
 ## Reprise immédiate de P08 et P09
 
-La préparation sur `379183283` réunit 132 ports et laisse
-764 fichiers JavaScript actifs. Les quatre suites des banques et archives
+La préparation sur `379183283` réunit 137 ports et laisse
+759 fichiers JavaScript actifs. Les cinq suites DOM des renforts,
+de l’équipement, du salon, des listes et des jauges conservent 19 cas
+et 81 assertions. Les quatre suites des banques et archives
 ERA et la réception des transferts de troupes conservent 17 cas et
 89 assertions. Les en-têtes et la navigation au clavier
 conservent 5 008 assertions sur 88 cas. DeepSeek a validé un fichier

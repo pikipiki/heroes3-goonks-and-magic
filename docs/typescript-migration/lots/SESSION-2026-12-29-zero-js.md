@@ -3672,3 +3672,20 @@ les originaux. Les deux brouillons sont écartés sans toucher au lint ni
 aux tests. Pour les imports mixtes comme mobile-hero-carousel, mesurer
 les deux compteurs séparément. Poursuivre le suivi de 52785797096 et
 les autres conversions avant qualification, Pages et Safari.
+
+### Renforts, équipement, salon, listes et jauges du 30 décembre
+
+137 conversions sur la branche de préparation. Le registre compte
+642 tests, 69 outils, 37 sources et 11 prototypes, soit 759 fichiers
+JavaScript actifs. Le rejeu des cinq suites DOM conserve les 19 cas
+et 81 assertions. Les gardes de présence conservent les lectures
+d’origine. TypeScript strict, lint, format, comparaison du code après
+retrait des gardes, transfert des diagnostics hérités et inventaire
+passent. Aucun fichier gelé modifié.
+
+Différer ui-menu-entries pour le rôle explicitement indéfini. Reprendre
+les tests des permissions de partage, cartes des machines de guerre
+et actions des troupes. Références Vitest locales de ces suites dans
+le dossier temporaire goonk-army-D6cn4o. Suivre le troisième envoi
+52785797096. Il manque 13 conversions avant le seuil de qualification.
+La révision publique 379183283 reste verte sur Pages 52719158952.

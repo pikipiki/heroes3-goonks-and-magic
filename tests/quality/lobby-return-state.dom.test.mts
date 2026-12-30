@@ -7,9 +7,11 @@ import { createOnlineLobby } from '../../web/online-lobby.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { playerControls } from './mobile-user-fixtures.mts'
 
-let root
-let command
-let player
+import { required } from '../../src/browser/required-value.mts'
+
+let root: HTMLElement
+let command: Parameters<typeof createCampaignSetup>[0]['command']
+let player: ReturnType<typeof playerControls>
 
 beforeEach(() => {
   localeSession.language = 'en'
@@ -17,7 +19,7 @@ beforeEach(() => {
   root.innerHTML =
     '<div class="mobile-play"></div><nav class="mobile-nav"><button>Map</button></nav>'
   document.body.append(root)
-  command = vi.fn()
+  command = vi.fn<Parameters<typeof createCampaignSetup>[0]['command']>()
   player = playerControls(root)
 })
 
@@ -107,16 +109,28 @@ it('returns to the same place after the classic view, then to the top of a new p
   const list = () => screen.getByRole('region').children.item(1)
 
   lobby.update(browser)
-  list().scrollTop = 64
+  required(list(), 'lobby list').scrollTop = 64
   await player.choose(screen.getByRole('region'), 'Classic view')
 
   expect(screen.queryByRole('region')).toBeNull()
 
   lobby.show()
 
-  expect(list().scrollTop).toBe(64)
+  const restoredList = list()
+
+  if (restoredList === null) {
+    throw new Error('Missing lobby list')
+  }
+
+  expect(restoredList.scrollTop).toBe(64)
 
   lobby.update({ ...browser, onlinePage: 'create' })
 
-  expect(list().scrollTop).toBe(0)
+  const creationList = list()
+
+  if (creationList === null) {
+    throw new Error('Missing lobby list')
+  }
+
+  expect(creationList.scrollTop).toBe(0)
 })

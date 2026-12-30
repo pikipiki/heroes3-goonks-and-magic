@@ -4,6 +4,10 @@ import { afterEach, beforeEach, expect, it } from 'vitest'
 import { disposeMaterialRoot } from '../../src/providers/material/runtime.mjs'
 import { statComparisonMarkup } from '../../web/ui/data-display.mjs'
 
+import { required } from '../../src/browser/required-value.mts'
+
+declare const globalThis: { IS_REACT_ACT_ENVIRONMENT?: boolean }
+
 beforeEach(() => {
   globalThis.IS_REACT_ACT_ENVIRONMENT = true
 })
@@ -17,7 +21,7 @@ afterEach(() => {
   }
 })
 
-function mountMarkup(markup) {
+function mountMarkup(markup: string): HTMLDivElement {
   const host = document.createElement('div')
 
   document.body.append(host)
@@ -33,16 +37,18 @@ it('labels every slider step only when the step is finite', () => {
     <input type="range" min="0" max="4" step="1" value="2" data-marks="" aria-label="Dots">`,
   )
 
-  const track = (name) =>
-    screen.getByRole('slider', { name }).closest('.ui-native-slider')
+  const track = (name: string) =>
+    screen
+      .getByRole('slider', { name })
+      .closest<HTMLElement>('.ui-native-slider')
 
-  const labels = (name) =>
-    within(track(name))
+  const labels = (name: string) =>
+    within(required(track(name), 'slider track'))
       .queryAllByText(/^\d$/u)
       .map((mark) => mark.textContent)
 
-  const marks = (name) =>
-    [...track(name).children].filter((child) =>
+  const marks = (name: string) =>
+    [...required(track(name), 'slider track').children].filter((child) =>
       child.classList.contains('MuiSlider-mark'),
     )
 
@@ -66,14 +72,22 @@ it('draws a buffer gauge and colours toned chips', () => {
 
   expect(gain.className).toContain('MuiLinearProgress-buffer')
   expect(gain.getAttribute('aria-valuenow')).toBe('20')
+
+  if (!(gain.lastElementChild instanceof HTMLElement)) {
+    throw new Error('Missing gauge bar')
+  }
+
   expect(gain.lastElementChild.style.transform).toBe('translateX(-40%)')
   expect(busy.className).toContain('MuiLinearProgress-indeterminate')
 
-  const tone = (name) =>
-    screen
-      .getByText(name)
-      .closest('.MuiChip-root')
-      .className.match(/MuiChip-color(?!Primary)\w+/u)[0]
+  const tone = (name: string) =>
+    required(
+      required(
+        screen.getByText(name).closest('.MuiChip-root'),
+        'stat chip',
+      ).className.match(/MuiChip-color(?!Primary)\w+/u),
+      'chip colour',
+    )[0]
 
   expect(['Up', 'Down', 'Same'].map(tone)).toEqual([
     'MuiChip-colorSuccess',

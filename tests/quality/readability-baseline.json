@@ -1338,7 +1338,7 @@
   "tests/quality/git-quality.mjs goonk/simpleReturns": 1,
   "tests/quality/hero-equipment-edges.dom.test.mjs goonk/plainReturnedObjects": 6,
   "tests/quality/hero-equipment-tabs.dom.test.mjs goonk/plainReturnedObjects": 1,
-  "tests/quality/hero-exchange-joining-receipt.dom.test.mjs goonk/plainReturnedObjects": 1,
+  "tests/quality/hero-exchange-joining-receipt.dom.test.mts goonk/plainReturnedObjects": 1,
   "tests/quality/hero-exchange-joining.dom.test.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/hero-exchange-player-fixtures.mjs goonk/plainReturnedObjects": 6,
   "tests/quality/hill-fort.dom.test.mts goonk/plainReturnedObjects": 3,

@@ -8,9 +8,12 @@ import {
   splitToggle,
 } from './hero-equipment-army-fixtures.mjs'
 
+import { required } from '../../src/browser/required-value.mts'
+
 const user = userEvent.setup()
 
-const openTab = (name) => user.click(screen.getByRole('button', { name }))
+const openTab = (name: RegExp): Promise<void> =>
+  user.click(screen.getByRole('button', { name }))
 
 const armyTab = /^Army · /u
 const backpackTab = /^Backpack · /u
@@ -29,29 +32,59 @@ it('restores each tab’s scroll position after refreshing a hero’s army', asy
 
   equipment.update(state)
   await openTab(backpackTab)
-  grid().scrollTop = 42
+  required(grid(), 'equipment grid').scrollTop = 42
   await openTab(armyTab)
 
   const originalArmyGrid = grid()
+
+  if (originalArmyGrid === null) {
+    throw new Error('Missing army grid')
+  }
 
   originalArmyGrid.scrollTop = 73
 
   const receipt = structuredClone(state)
 
+  if (
+    receipt.armies[0] === undefined ||
+    receipt.armies[0].slots[0] === undefined
+  ) {
+    throw new Error('Missing archer stack')
+  }
+
   receipt.armies[0].slots[0].count = 3
   equipment.update(receipt)
 
   expect(grid()).toBe(originalArmyGrid)
-  expect(grid().scrollTop).toBe(73)
+
+  const updatedArmy = grid()
+
+  if (updatedArmy === null) {
+    throw new Error('Missing equipment grid')
+  }
+
+  expect(updatedArmy.scrollTop).toBe(73)
   expect(armySlots()[0]).toHaveAccessibleName('Archer × 3')
 
   await openTab(backpackTab)
 
-  expect(grid().scrollTop).toBe(42)
+  const restoredPack = grid()
+
+  if (restoredPack === null) {
+    throw new Error('Missing equipment grid')
+  }
+
+  expect(restoredPack.scrollTop).toBe(42)
 
   await openTab(armyTab)
 
-  expect(grid().scrollTop).toBe(73)
+  const restoredArmy = grid()
+
+  if (restoredArmy === null) {
+    throw new Error('Missing equipment grid')
+  }
+
+  expect(restoredArmy.scrollTop).toBe(73)
   expect(command).not.toHaveBeenCalled()
 })
 
@@ -76,7 +109,7 @@ it('releases troop controls while another native screen owns the view', async ()
   await openTab(armyTab)
   await user.click(slot())
   await user.click(splitToggle())
-  grid().scrollTop = 42
+  required(grid(), 'equipment grid').scrollTop = 42
 
   const oldInspect = inspect()
   const oldSplit = splitToggle()
@@ -95,7 +128,13 @@ it('releases troop controls while another native screen owns the view', async ()
 
   equipment.update(state)
 
-  expect(grid().scrollTop).toBe(42)
+  const reopenedArmy = grid()
+
+  if (reopenedArmy === null) {
+    throw new Error('Missing equipment grid')
+  }
+
+  expect(reopenedArmy.scrollTop).toBe(42)
   expect(slot().ariaPressed).toBe('true')
   expect(splitToggle().checked).toBe(true)
   expect(quantity().value).toBe('4')
@@ -120,7 +159,7 @@ it.each([
       armies: [{ id: 21, slots: [archer] }],
     }
 
-    const slot = (number) => armySlots()[number]
+    const slot = (number: 0 | 1): HTMLButtonElement => armySlots()[number]
 
     equipment.update(hero)
     await openTab(armyTab)
