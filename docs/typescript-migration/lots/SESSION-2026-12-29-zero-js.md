@@ -2940,3 +2940,9 @@ fixé à 10. Les refus restants sont consignés dans le point d’entrée.
 Le candidat de 147 passe TypeScript strict et garde les 908
 empreintes de commentaires. La suppression historique du comparateur
 de bibliothèque reste rattachée au fichier JavaScript différé.
+
+La qualification complète 52714697539 du commit `05601760d` passe.
+Le rapport intégral et son attestation GitHub ont été authentifiés.
+Le commit de publication rattache ces références à Pages. Le code
+applicatif, les tests et les outils sont identiques au commit qualifié.
+Vérifier maintenant GitHub Pages et le reçu Safari du même déploiement.

@@ -83,6 +83,10 @@ Il reste 1043 fichiers JavaScript actifs sur `main`.
 pour un paquet et un pilote identiques. Les archives ont été vérifiées.
 Le reçu Safari est `18127775339`.
 
+Le lot de 147 conversions est qualifié sur `05601760d`. [Qualification 52714697539](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52714697539)
+La publication Pages est lancée depuis le même arbre de code. Vérifier
+le déploiement et le reçu Safari sur `main`.
+
 Le candidat de publication regroupe 147 conversions et laisse 896
 fichiers JavaScript actifs. Le contrôle TypeScript et le rejeu sont verts. Les 145 conversions initiales restent
 sur le commit `55d03599b`. Son [précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52710789212)
