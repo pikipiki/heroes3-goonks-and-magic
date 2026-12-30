@@ -5,6 +5,8 @@ import {
   reconcileScope,
 } from './scope-reconcile.mjs'
 
+import type { ScopeCoverageRow } from './scope-reconcile.mjs'
+
 it('derives migration candidates from tracked roles and excludes immutable evidence', () => {
   const paths = [
     'scripts/archive.mjs',
@@ -146,6 +148,10 @@ describe('inventory inputs and role evidence', () => {
   it('rejects malformed or duplicate historical records', () => {
     const header = baseline.split('\n')[0]
     const row = baseline.split('\n')[1]
+
+    if (row === undefined) {
+      throw new Error('Expected the historical inventory row')
+    }
 
     expect(() => baselineEntries('invalid-header')).toThrow(
       /historical inventory/,
@@ -308,7 +314,7 @@ describe('coverage summary validation', () => {
 
   it('accepts empty branch and function counts but not empty statement counts', () => {
     const empty = { total: 0, covered: 0, pct: 100 }
-    const report = {
+    const report: Record<string, ScopeCoverageRow> = {
       ...base.report,
       'web/new.mjs': { ...complete, functions: empty, branches: empty },
     }

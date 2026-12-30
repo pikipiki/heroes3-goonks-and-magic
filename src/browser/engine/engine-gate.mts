@@ -1,5 +1,6 @@
 import type { HillFortCommand } from '../hill-fort.mjs'
 import type { SendOrder } from './order-codes.mjs'
+import type { EngineOrderSource } from './engine-gate.types.mts'
 
 export interface HostedSockets {
   url: string
@@ -20,7 +21,7 @@ interface ScenePoint {
 export const canSendOrders = () => Boolean(window.Module?._vcmiMobileCommand)
 
 export const orderSender =
-  (source: Window & typeof globalThis): SendOrder =>
+  (source: EngineOrderSource): SendOrder =>
   (code, ...[first = 0, second = 0, third = 0, fourth = 0, fifth = 0]) =>
     source.Module?._vcmiMobileCommand?.(
       code,

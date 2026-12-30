@@ -34,12 +34,11 @@ type HistoricalInventory = Readonly<Record<string, HistoricalEntry>>
 type CurrentInventory = Readonly<
   Record<string, InventoryEntry | null | undefined>
 >
-type CoverageReport = Readonly<
-  Record<
-    string,
-    Partial<Record<CoverageMetric, CoverageMeasurement | undefined>>
-  >
+export type ScopeCoverageRow = Partial<
+  Record<CoverageMetric, CoverageMeasurement | undefined>
 >
+
+type CoverageReport = Readonly<Record<string, ScopeCoverageRow>>
 
 interface ScopeInput {
   readonly tracked: readonly string[]

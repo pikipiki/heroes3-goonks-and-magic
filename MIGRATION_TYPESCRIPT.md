@@ -79,9 +79,14 @@ Poursuivre les ports locaux pendant la suspension des envois.
 
 ## Reprise immédiate de P09
 
-La préparation sur `379183283` réunit vingt et un ports et laisse
-875 fichiers JavaScript actifs. Le dernier groupe conserve 54 cas
-et 678 assertions dans les suites des doubles d’armée et de toucher,
+La préparation sur `379183283` réunit vingt-six ports et laisse
+870 fichiers JavaScript actifs. La reprise de session, les noms
+moteur et le démarrage mobile gardent les mêmes résultats. Le
+rejeu élargi garde 91 cas et 802 assertions. Les contrats du jeu
+sont vérifiés après effacement des types. La réconciliation du
+périmètre est verte. Le comparateur de clés est dans la sélection
+de couverture. Le groupe précédent conserve 54 cas et 678
+assertions dans les suites des doubles d’armée et de toucher,
 du rapprochement d’inventaire, du cache visuel, du paquet moteur et
 de l’activation hors ligne. Le compilateur strict, le lint et le
 report des styles hérités passent. Le menu reste différé à 81 lignes

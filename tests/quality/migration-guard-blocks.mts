@@ -38,7 +38,14 @@ export function unwrappedBranchEdits(
   const blocks = new Set<typescript.Block>()
   for (const guard of selected) {
     const body = guard.parent
-    if (typescript.isBlock(body) && typescript.isIfStatement(body.parent)) {
+    if (!typescript.isBlock(body)) {
+      continue
+    }
+
+    const singleStatementOwner =
+      typescript.isIfStatement(body.parent) ||
+      typescript.isForOfStatement(body.parent)
+    if (singleStatementOwner) {
       blocks.add(body)
     }
   }

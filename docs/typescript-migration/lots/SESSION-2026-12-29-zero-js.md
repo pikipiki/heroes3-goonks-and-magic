@@ -3018,3 +3018,16 @@ conservé dans `/private/tmp/goonk-261230-rejeu-commandes.IydFK7`.
 Le fichier JavaScript reste actif. La vérification en lecture seule
 des tâches DeepSeek confirme que la dernière correction demeure
 arrêtée. Continuer les ports locaux.
+
+Cinq suites de plus rejoignent la préparation, qui compte 26
+ports et 870 JavaScript actifs. Les 91 cas et 802 assertions
+du rejeu élargi conservent leurs résultats. Le contrat de reprise
+ne demande que les propriétés de fenêtre qu’il lit. Le code
+exécutable de la reprise et des deux adaptateurs d’événements et
+de commandes reste identique après effacement des types. Les
+gardes des boucles d’assertions conservent l’unique instruction
+d’origine. Le périmètre est vert après retrait des deux entrées
+de déclarations et sélection du comparateur de clés pour la
+couverture. Les vérifications strictes du navigateur et des outils
+qualité, le lint et le transfert des styles passent. Continuer les
+ports locaux et regrouper la prochaine qualification.

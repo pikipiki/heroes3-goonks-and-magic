@@ -11657,11 +11657,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/army-panel-fixtures.types.mts": {
-    "role": "active_test",
-    "owner": "test-fixtures",
-    "evidence": "Contrat du panneau d’armée et des doubles partagés par les deux suites."
-  },
   "tests/quality/army-panel-fixtures.mts": {
     "evidence": "Rejeu Vitest avec 15 cas et 543 assertions préservés.",
     "owner": "test-fixtures",
@@ -12256,10 +12251,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/engine-names.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/engine-names.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 172 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/engine-names.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "5850ab707cec98fe9052e9d3bd7624ce0ebbd51e29b527d50ae7eb7bdfe521d7",
+      "candidateSha256": "61f9824ecee078545de4448ea11d20b748d2002951d496e1721facc1dce5542f",
+      "tests": 4,
+      "assertionTraceSha256": "88a3614d4458ee41d48b500d4a573b34617d232012d45121d6acecf002dfed50"
+    }
   },
   "tests/quality/engine-orders.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -13036,10 +13038,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-bootstrap-bridge.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/mobile-bootstrap-bridge.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 1 cas et 7 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-bootstrap-bridge.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "8a1d060324141268fcb1b55731a705b778e172ae64946b93ae62bb9f3cdb0b88",
+      "candidateSha256": "a8a4e677c268f04d623e95ae5b0a2e977f03d157087a34ae274a12b1eb37d7a1",
+      "tests": 1,
+      "assertionTraceSha256": "bec1026059e555b10053d3a097c1fb1b44c5cfd824af966007230e4f3f362125"
+    }
   },
   "tests/quality/mobile-commander-dialog.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
@@ -14016,10 +14025,17 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/scope-reconcile.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+  "tests/quality/scope-reconcile.test.mts": {
+    "evidence": "Rejeu Vitest avec 17 cas et 51 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scope-reconcile.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "0b10467a5e250a77be3f3bad5256d3d9d5c3734a28ba34470987b776813406e7",
+      "candidateSha256": "8cddc5497ff140ddbd39588aa9abd16c3a1148c30bbe27b5e456380985c9aefa",
+      "tests": 17,
+      "assertionTraceSha256": "8292b13e163aa7341ce4d4dc11bddc05ba8e5888ba724773e5059cf27c299c5d"
+    }
   },
   "tests/quality/screen-capture-process.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -14225,10 +14241,17 @@
     "role": "active_test",
     "javascriptPredecessor": "tests/quality/scripts-wasm-and-ui-checks.test.mjs"
   },
-  "tests/quality/session-recovery-custom.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/session-recovery-custom.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 10 cas et 16 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/session-recovery-custom.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "0c8aacfdcdf329d7c01f1aa3c3b5b13099ce3ccea6d0ac97bd02bb452ccf3962",
+      "candidateSha256": "0c8aacfdcdf329d7c01f1aa3c3b5b13099ce3ccea6d0ac97bd02bb452ccf3962",
+      "tests": 10,
+      "assertionTraceSha256": "4aa29396a0c6108e4a576561863fcd05f759c4ca4e07faaec1371216340d2010"
+    }
   },
   "tests/quality/session-recovery-fixtures.mts": {
     "evidence": "tests/quality/hero-exchange-fixtures.mjs:7 (import); tests/quality/session-recovery-flows.dom.test.mjs:16 (import); classification evidence, execution proof separate",
@@ -14809,10 +14832,17 @@
     "owner": "migration",
     "role": "active_test"
   },
-  "tests/quality/visual-stability.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+  "tests/quality/visual-stability.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 15 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/visual-stability.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "7845ed201d3e422e052b32d71be0c40b93a063b67e981d6002601cce24254510",
+      "candidateSha256": "70f805c296cb9e8356f633c6043df05d41e4df59377d2d95a3bc19f290f88f9d",
+      "tests": 4,
+      "assertionTraceSha256": "add81c17b17f226c47524be11dbd192674baca6f030cc8410ffc6c45c59d94be"
+    }
   },
   "tests/quality/visual-tooling-graph-discovery.test.mts": {
     "evidence": "generic characterization or authentic coverage replay contract; cumulative qualification pending",
@@ -20410,11 +20440,6 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Témoins de parité du comparateur pour les clés calculées de façon constante."
-  },
-  "work/browser-tests/libopfs-bridge-fixture.types.mts": {
-    "role": "active_test",
-    "owner": "test-fixtures",
-    "evidence": "Déclarations du double de stockage utilisé par les parcours Chromium et WebKit."
   },
   "tests/quality/migration-guard-aliases.mts": {
     "role": "active_tool",

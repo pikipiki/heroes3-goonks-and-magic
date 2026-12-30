@@ -104,3 +104,28 @@ test('rejects moving an awaited value past an earlier call', () => {
 
   expect(guardedMigrationDifference(original, candidate)).toBeDefined()
 })
+
+test('keeps the original assertion as the only action of a guarded loop', () => {
+  const original = `
+    import { expect } from 'vitest'
+    for (const value of values) expect(lookup(value)).toBe(value)
+  `
+  const candidate = `
+    import { expect } from 'vitest'
+    for (const value of values) {
+      if (typeof value !== 'string') { throw new Error('Missing fixture name') }
+      expect(lookup(value)).toBe(value)
+    }
+  `
+
+  expect(guardedMigrationDifference(original, candidate)).toBeUndefined()
+  expect(
+    guardedMigrationDifference(
+      original,
+      candidate.replace(
+        'expect(lookup(value))',
+        'touch(value); expect(lookup(value))',
+      ),
+    ),
+  ).toBeDefined()
+})

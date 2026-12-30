@@ -8,7 +8,11 @@ import {
 import { closeGame } from './mobile-game-fixtures.mjs'
 import { gameScene, gameShell } from './mobile-user-fixtures.mjs'
 
-let environment
+declare const window: Omit<Window & typeof globalThis, 'Module'> & {
+  Module?: ReturnType<typeof installMobileEnv>['runtime']
+}
+
+let environment: ReturnType<typeof installMobileEnv>
 
 afterEach(() => closeGame(environment))
 
@@ -28,7 +32,15 @@ it('waits for the native runtime and a drawable framebuffer before presenting th
   setElementSize(app, 390, 844)
   setElementSize(scene, 390, 620, 48, 0)
 
+  if (!(scene instanceof HTMLCanvasElement)) {
+    throw new Error('Expected the mobile game canvas')
+  }
+
   const context = scene.getContext('2d')
+
+  if (context === null) {
+    throw new Error('Expected the mobile drawing context')
+  }
 
   vi.advanceTimersByTime(500)
   environment.runFrame(520)
@@ -50,8 +62,17 @@ it('waits for the native runtime and a drawable framebuffer before presenting th
   environment.runFrame(820)
 
   expect(app.dataset.mode).toBe('map')
+
+  const drawImageDouble = context.drawImage
+
+  if (!vi.isMockFunction(drawImageDouble)) {
+    throw new Error('Expected the mobile drawImage double')
+  }
+
   expect(
-    context.drawImage.mock.calls.some(([source]) => source === canvas),
+    drawImageDouble.mock.calls.some(
+      ([source]: readonly unknown[]) => source === canvas,
+    ),
   ).toBe(true)
 
   vi.advanceTimersByTime(250)

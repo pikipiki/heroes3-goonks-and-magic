@@ -1,12 +1,19 @@
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { beforeEach, afterEach, expect, it, vi } from 'vitest'
+import { required } from '../../src/browser/required-value.mts'
+
+import type { LocaleSession } from '../../src/browser/locale-state.mts'
 
 const session = Symbol.for('heroes-goonk.locale-session')
+
+declare const globalThis: typeof global & { readonly [session]?: LocaleSession }
+
 const root = resolve(import.meta.dirname, '../..')
 
-const readJson = async (file) =>
-  JSON.parse(await readFile(resolve(root, file), 'utf8'))
+const readJson: (file: string) => Promise<unknown> = async (
+  file,
+): Promise<unknown> => JSON.parse(await readFile(resolve(root, file), 'utf8'))
 
 const englishNames = [
   'Paladin',
@@ -17,7 +24,7 @@ const englishNames = [
 ]
 const frenchNames = ['Archers squelettes', 'Gremlin de Noël']
 
-const discardSession = () => {
+const discardSession: () => void = () => {
   globalThis[session]?.observer?.disconnect()
   Reflect.deleteProperty(globalThis, session)
 }
@@ -28,10 +35,14 @@ beforeEach(() => {
   localStorage.clear()
   vi.stubGlobal(
     'fetch',
-    vi.fn(async (address) => {
+    vi.fn(async (address: string | URL): Promise<Response> => {
       const file = new URL(address).pathname.split('/').at(-1)
 
-      return new Response(await readFile(resolve(root, 'web', file)))
+      return new Response(
+        await readFile(
+          resolve(root, 'web', required(file, 'local catalogue name')),
+        ),
+      )
     }),
   )
 })
@@ -78,11 +89,22 @@ it.each([
   const texts = await readJson(
     `mod/wake-of-gods/content/translation/${file}.json`,
   )
+
+  if (typeof texts !== 'object' || texts === null) {
+    throw new Error('Expected the Wake of Gods catalogue')
+  }
+
   const names = Object.entries(texts)
     .filter(([key]) => /^creatures\..*\.name\./.test(key))
-    .map(([, name]) => name)
+    .map(([, name]: readonly [string, unknown]) => name)
 
   expect(names).toContain('Paladin')
 
-  for (const name of names) expect(translate(name)).toBe(name)
+  for (const name of names) {
+    if (typeof name !== 'string') {
+      throw new Error('Expected a Wake of Gods creature name')
+    }
+
+    expect(translate(name)).toBe(name)
+  }
 })
