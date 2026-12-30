@@ -5,6 +5,8 @@ import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { runScreenCapture } from '../../work/browser-tests/screen-capture-process.mts'
 
+import type { CaptureProcess } from './screen-capture-process.test.types.mts'
+
 vi.mock(import('node:child_process'), () => ({ spawnSync: vi.fn() }))
 
 const closed = {
@@ -26,13 +28,13 @@ const succeeded = { status: 0, stderr: '' }
 const scenarioFailure = { status: 1, stderr: 'Scenario assertion failed\n' }
 const stopped = { status: null, signal: 'SIGTERM', stderr: '' }
 const startError = new Error('Node could not start the capture process')
-let destination
+let destination: string
 
 beforeEach(() => {
   destination = mkdtempSync(join(tmpdir(), 'goonk-capture-retry-'))
   vi.spyOn(process.stderr, 'write').mockReturnValue(true)
   vi.spyOn(console, 'warn').mockImplementation(() => {})
-  vi.mocked(spawnSync).mockReset()
+  vi.mocked<CaptureProcess>(spawnSync).mockReset()
 })
 
 afterEach(() => {
@@ -40,7 +42,7 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-function capture() {
+function capture(): void {
   runScreenCapture('browser-fixture.mjs', {
     cwd: destination,
     env: { UI_ENGINE: 'webkit' },
@@ -53,7 +55,7 @@ it.each([closed, crashed, frozen])(
   'restarts a failed browser once and discards the incomplete batch only',
   (browserFailure) => {
     writeFileSync(join(destination, 'previous-batch.png'), '')
-    vi.mocked(spawnSync)
+    vi.mocked<CaptureProcess>(spawnSync)
       .mockImplementationOnce(() => {
         writeFileSync(join(destination, 'incomplete-batch.png'), '')
 
@@ -74,6 +76,11 @@ it.each([closed, crashed, frozen])(
       browserFailure.stderr,
     )
     expect(spawnSync).toHaveBeenCalledTimes(2)
+
+    if (!vi.isMockFunction(spawnSync)) {
+      throw new Error('Missing capture process mock')
+    }
+
     expect(spawnSync.mock.calls[0]).toEqual(spawnSync.mock.calls[1])
     expect(readdirSync(destination).sort()).toEqual([
       'complete-batch.png',
@@ -94,7 +101,7 @@ it.each([
   'propagates the capture error after the allowed attempts',
   (results, attempts, message) => {
     for (const result of results)
-      vi.mocked(spawnSync).mockReturnValueOnce(result)
+      vi.mocked<CaptureProcess>(spawnSync).mockReturnValueOnce(result)
 
     expect(capture).toThrow(message)
     expect(spawnSync).toHaveBeenCalledTimes(attempts)

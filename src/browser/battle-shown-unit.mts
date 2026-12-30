@@ -75,7 +75,7 @@ function healthText(unit: ShownUnit | undefined, french: boolean): string {
 }
 
 export function unitSubtitle(
-  { shown, details }: ShownUnits,
+  { shown, details }: Pick<ShownUnits, 'shown' | 'details'>,
   placing: boolean,
   french: boolean,
 ): string {
@@ -108,7 +108,7 @@ export function damageText(
 }
 
 export function unitStats(
-  { shown, details }: ShownUnits,
+  { shown, details }: Pick<ShownUnits, 'shown' | 'details'>,
   french: boolean,
 ): UnitStat[] {
   const attack = details?.attack ?? shown?.attack

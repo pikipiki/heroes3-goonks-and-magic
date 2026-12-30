@@ -46,7 +46,7 @@ export interface BattlePanelView {
   readonly oneClick: boolean
   readonly french: boolean
   readonly pendingAuto: boolean | null
-  readonly pendingSpell: PendingSpellCancellation | null
+  readonly pendingSpell: Pick<PendingSpellCancellation, 'action'> | null
 }
 
 export interface BattlePanel {

@@ -385,7 +385,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-visibility-recovery.dom.test.mjs",
+            "file": "tests/quality/mobile-visibility-recovery.dom.test.mts",
             "test": "pauses map drawing and deferred viewport resets when the tab is hidden again"
           },
           {
@@ -410,7 +410,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-visibility-recovery.dom.test.mjs",
+            "file": "tests/quality/mobile-visibility-recovery.dom.test.mts",
             "test": "keeps a scroll made after the player %s"
           }
         ]

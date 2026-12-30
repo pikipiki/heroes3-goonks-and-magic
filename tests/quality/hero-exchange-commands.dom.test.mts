@@ -9,9 +9,17 @@ import {
 import { playExchange } from './hero-exchange-player-fixtures.mjs'
 import { passTime } from './simulated-time-fixture.mts'
 
-async function retype({ user, quantity }, value) {
-  await user.clear(quantity())
-  await user.type(quantity(), value)
+import { required } from '../../src/browser/required-value.mts'
+
+async function retype(
+  {
+    user,
+    quantity,
+  }: Pick<ReturnType<typeof playExchange>, 'user' | 'quantity'>,
+  value: string,
+): Promise<void> {
+  await user.clear(required(quantity(), 'quantity input'))
+  await user.type(required(quantity(), 'quantity input'), value)
 }
 
 it('shows occupied backpack slots by name and sends both artifact IDs for a swap', async () => {
@@ -41,8 +49,12 @@ it('shows occupied backpack slots by name and sends both artifact IDs for a swap
 
   const { slot, press, pick, command, panel } = playExchange(state, 'en')
 
-  const dagger = slot(0, 0)
-  const shield = slot(1, 0)
+  const dagger = required(slot(0, 0), 'dagger')
+  const shield = required(slot(1, 0), 'shield')
+
+  if (panel === null) {
+    throw new Error('Missing panel')
+  }
 
   expect(
     within(dagger).getByText('Dagger', { ignore: '.ui-visually-hidden *' }),
@@ -68,19 +80,51 @@ it('keeps the split quantity within the source army limit with a destination sel
   await act('split')
   await pick(1, 1)
 
-  expect(quantity().value).toBe('1')
-  expect(quantity().max).toBe('5')
+  const initialAmount = quantity()
+
+  if (!(initialAmount instanceof HTMLInputElement)) {
+    throw new Error('Missing initialAmount')
+  }
+
+  expect(initialAmount.value).toBe('1')
+
+  const maximumAmount = quantity()
+
+  if (!(maximumAmount instanceof HTMLInputElement)) {
+    throw new Error('Missing maximumAmount')
+  }
+
+  expect(maximumAmount.max).toBe('5')
 
   for (let increase = 0; increase < 4; increase++) {
     await press('more')
   }
 
-  expect(quantity().value).toBe('5')
-  expect(button('more').disabled).toBe(true)
+  const boundedAmount = quantity()
+
+  if (!(boundedAmount instanceof HTMLInputElement)) {
+    throw new Error('Missing boundedAmount')
+  }
+
+  expect(boundedAmount.value).toBe('5')
+
+  const increaseButton = button('more')
+
+  if (!(increaseButton instanceof HTMLButtonElement)) {
+    throw new Error('Missing increaseButton')
+  }
+
+  expect(increaseButton.disabled).toBe(true)
 
   await press('less')
 
-  expect(quantity().value).toBe('4')
+  const decreasedAmount = quantity()
+
+  if (!(decreasedAmount instanceof HTMLInputElement)) {
+    throw new Error('Missing decreasedAmount')
+  }
+
+  expect(decreasedAmount.value).toBe('4')
 
   await press('confirm')
 
@@ -104,11 +148,23 @@ it('waits for the requested destination count when a split joins an existing sta
   const partial = structuredClone(state)
   const [sender, receiver] = partial.heroExchange.heroes
 
-  sender.army.slots[0].count = 5
-  receiver.army.slots[0].count = 3
+  required(sender.army.slots[0], 'troop').count = 5
+
+  required(receiver.army.slots[0], 'troop').count = 3
   exchange.update(partial)
 
-  expect(button('confirm').disabled).toBe(true)
+  const transferConfirm = button('confirm')
+
+  if (!(transferConfirm instanceof HTMLButtonElement)) {
+    throw new Error('Missing transferConfirm')
+  }
+
+  expect(transferConfirm.disabled).toBe(true)
+
+  if (panel === null) {
+    throw new Error('Missing panel')
+  }
+
   expect(panel.textContent).not.toContain('Transfert terminé.')
 
   await press('confirm')
@@ -117,8 +173,9 @@ it('waits for the requested destination count when a split joins an existing sta
 
   const acknowledged = structuredClone(partial)
 
-  acknowledged.heroExchange.heroes[0].army.slots[0].count = 4
-  acknowledged.heroExchange.heroes[1].army.slots[0].count = 4
+  required(acknowledged.heroExchange.heroes[0].army.slots[0], 'troop').count = 4
+
+  required(acknowledged.heroExchange.heroes[1].army.slots[0], 'troop').count = 4
   exchange.update(acknowledged)
 
   expect(button('confirm')).toBeNull()
@@ -139,12 +196,31 @@ it('lets the player prepare a split of a stack when another stack can stay with 
   await pick(0, 0)
   await act('split')
 
-  expect(quantity().max).toBe('6')
+  const splitLimit = quantity()
+
+  if (!(splitLimit instanceof HTMLInputElement)) {
+    throw new Error('Missing splitLimit')
+  }
+
+  expect(splitLimit.max).toBe('6')
 
   await press('more')
 
-  expect(quantity().value).toBe('2')
-  expect(button('confirm').disabled).toBe(true)
+  const splitAmount = quantity()
+
+  if (!(splitAmount instanceof HTMLInputElement)) {
+    throw new Error('Missing splitAmount')
+  }
+
+  expect(splitAmount.value).toBe('2')
+
+  const splitConfirm = button('confirm')
+
+  if (!(splitConfirm instanceof HTMLButtonElement)) {
+    throw new Error('Missing splitConfirm')
+  }
+
+  expect(splitConfirm.disabled).toBe(true)
   expect(command).not.toHaveBeenCalled()
 
   await pick(1, 1)
@@ -169,14 +245,20 @@ it('retains inspection but drops dismissal when the selected army stops belongin
   readOnly.heroExchange.heroes[0].owned = false
   exchange.update(readOnly)
 
-  expect(slot(0, 0).getAttribute('aria-pressed')).toBe('true')
+  const selectedSlot = slot(0, 0)
+
+  if (selectedSlot === undefined) {
+    throw new Error('Missing selectedSlot')
+  }
+
+  expect(selectedSlot.getAttribute('aria-pressed')).toBe('true')
 
   await press('actions')
 
   expect(action('dismiss')).toBeNull()
   expect(action('split')).toBeNull()
 
-  await user.click(action('details'))
+  await user.click(required(action('details'), 'details menu item'))
 
   expect(command).toHaveBeenCalledExactlyOnceWith(41, 21, 0)
 })
@@ -193,11 +275,23 @@ it('keeps the only stack in the hero army when the player taps the completed rec
 
   await pick(1, 0)
 
-  expect(slot(0, 0).classList.contains('exchange-joining-done')).toBe(true)
+  const completedSlot = slot(0, 0)
+
+  if (completedSlot === undefined) {
+    throw new Error('Missing completedSlot')
+  }
+
+  expect(completedSlot.classList.contains('exchange-joining-done')).toBe(true)
 
   await pick(0, 0)
 
-  expect(slot(1, 0).getAttribute('aria-pressed')).toBe('true')
+  const joiningSlot = slot(1, 0)
+
+  if (joiningSlot === undefined) {
+    throw new Error('Missing joiningSlot')
+  }
+
+  expect(joiningSlot.getAttribute('aria-pressed')).toBe('true')
   expect(button('confirm')).toBeNull()
   expect(command).not.toHaveBeenCalled()
 
@@ -221,15 +315,34 @@ it.each([
     await press('close')
 
     expect(command).toHaveBeenCalledExactlyOnceWith(closeCommand)
-    expect(close().disabled).toBe(true)
+
+    const waitingClose = close()
+
+    if (!(waitingClose instanceof HTMLButtonElement)) {
+      throw new Error('Missing waitingClose')
+    }
+
+    expect(waitingClose.disabled).toBe(true)
 
     await passTime(3999)
 
-    expect(close().disabled).toBe(true)
+    const delayedClose = close()
+
+    if (!(delayedClose instanceof HTMLButtonElement)) {
+      throw new Error('Missing delayedClose')
+    }
+
+    expect(delayedClose.disabled).toBe(true)
 
     await passTime(1)
 
-    expect(close().disabled).toBe(false)
+    const restoredClose = close()
+
+    if (!(restoredClose instanceof HTMLButtonElement)) {
+      throw new Error('Missing restoredClose')
+    }
+
+    expect(restoredClose.disabled).toBe(false)
 
     await press('close')
 
@@ -238,11 +351,21 @@ it.each([
     exchange.update({ mode: 'map' })
     await passTime(4000)
 
+    if (panel === null) {
+      throw new Error('Missing panel')
+    }
+
     expect(panel.isConnected).toBe(false)
 
     exchange.update(state)
 
-    expect(close().disabled).toBe(false)
+    const reopenedClose = close()
+
+    if (!(reopenedClose instanceof HTMLButtonElement)) {
+      throw new Error('Missing reopenedClose')
+    }
+
+    expect(reopenedClose.disabled).toBe(false)
   },
 )
 
@@ -257,16 +380,32 @@ it('rejects invalid quantities and transfers only a valid split', async () => {
 
   const quantity = menu.quantity()
 
+  if (!(quantity instanceof HTMLInputElement)) {
+    throw new Error('Missing quantity')
+  }
+
   expect(quantity.max).toBe('5')
 
   await retype(menu, '6')
 
-  expect(menu.button('confirm').disabled).toBe(true)
+  const invalidConfirm = menu.button('confirm')
+
+  if (!(invalidConfirm instanceof HTMLButtonElement)) {
+    throw new Error('Missing invalidConfirm')
+  }
+
+  expect(invalidConfirm.disabled).toBe(true)
 
   await retype(menu, '3')
   await menu.press('more')
 
-  expect(menu.quantity().value).toBe('4')
+  const correctedAmount = menu.quantity()
+
+  if (!(correctedAmount instanceof HTMLInputElement)) {
+    throw new Error('Missing correctedAmount')
+  }
+
+  expect(correctedAmount.value).toBe('4')
 
   await menu.press('confirm')
 

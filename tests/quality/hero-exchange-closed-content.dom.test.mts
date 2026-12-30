@@ -17,10 +17,22 @@ it('releases closed inventories and preserves the campaign result until the map 
     panel,
   } = playExchange(state, 'en')
 
+  if (panel === null) {
+    throw new Error('Missing exchange panel')
+  }
+
   await pick(0, 0)
 
   const originalSlot = slot(0, 0)
   const originalInventory = inventory(0)
+
+  if (originalInventory === undefined) {
+    throw new Error('Missing inventory')
+  }
+
+  if (!(originalSlot instanceof HTMLButtonElement)) {
+    throw new Error('Missing original button')
+  }
 
   await press('actions')
 
@@ -42,12 +54,23 @@ it('releases closed inventories and preserves the campaign result until the map 
 
   const next = structuredClone(state)
 
+  if (next.heroExchange.heroes[0].army.slots[0] === undefined) {
+    throw new Error('Missing first troop')
+  }
+
   next.heroExchange.heroes[0].army.slots[0].count = 9
   exchange.update(next)
 
   expect(panel.isConnected).toBe(true)
   expect(slot(0, 0)).not.toBe(originalSlot)
-  expect(slot(0, 0).getAttribute('aria-label')).toContain('9')
+
+  const updatedSlot = slot(0, 0)
+
+  if (updatedSlot === undefined) {
+    throw new Error('Missing updatedSlot')
+  }
+
+  expect(updatedSlot.getAttribute('aria-label')).toContain('9')
   expect(selection()).toBeNull()
   expect(command).not.toHaveBeenCalled()
 })
@@ -59,6 +82,14 @@ it('releases the mobile tray when the native exchange takes over', async () => {
     'en',
   )
   const inventory = select('.exchange-inventories')
+
+  if (panel === null) {
+    throw new Error('Missing exchange panel')
+  }
+
+  if (inventory === null) {
+    throw new Error('Missing exchange inventories')
+  }
 
   inventory.scrollTop = 34
 
@@ -81,8 +112,22 @@ it('releases the mobile tray when the native exchange takes over', async () => {
 
   expect(panel.isConnected).toBe(true)
   expect(select('.exchange-inventories')).not.toBe(inventory)
-  expect(select('.exchange-inventories').scrollTop).toBe(34)
-  expect(button('close').disabled).toBe(false)
+
+  const reopenedInventory = select('.exchange-inventories')
+
+  if (reopenedInventory === null) {
+    throw new Error('Missing reopenedInventory')
+  }
+
+  expect(reopenedInventory.scrollTop).toBe(34)
+
+  const closeButton = button('close')
+
+  if (!(closeButton instanceof HTMLButtonElement)) {
+    throw new Error('Missing closeButton')
+  }
+
+  expect(closeButton.disabled).toBe(false)
 
   exchange.update({ mode: 'map' })
   exchange.showMobile()
@@ -96,12 +141,22 @@ it('keeps answering while the shared dialog hosts the exchange panel', async () 
   const { slot, openTab, exchange, panel } = playExchange(state, 'en')
   const dialogPaper = document.createElement('section')
 
+  if (panel === null) {
+    throw new Error('Missing exchange panel')
+  }
+
   document.body.append(dialogPaper)
   dialogPaper.append(panel)
 
   await openTab('troops')
 
-  expect(slot(0, 0).getAttribute('aria-label')).toContain('Piquiers')
+  const dialogSlot = slot(0, 0)
+
+  if (dialogSlot === undefined) {
+    throw new Error('Missing dialogSlot')
+  }
+
+  expect(dialogSlot.getAttribute('aria-label')).toContain('Piquiers')
 
   exchange.update(state)
 

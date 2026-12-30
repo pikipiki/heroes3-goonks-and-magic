@@ -10,21 +10,29 @@ import {
 } from './mobile-fixtures.mts'
 import { closeGame, openGame } from './mobile-game-fixtures.mts'
 import { topBar } from './mobile-user-fixtures.mts'
+import type { GameFixture } from './mobile-game-fixtures.mts'
 
-let environment
-let application
-let scene
-let player
+type MutableDocument = Omit<Document, 'hidden'> & { hidden?: boolean }
 
-const scrollPosition = (element) => [element.scrollTop, element.scrollLeft]
+declare const document: MutableDocument
 
-function scrollPage(element, top, left) {
+let environment: GameFixture['env']
+let application: HTMLElement
+let scene: GameFixture['scene']
+let player: GameFixture['player']
+
+const scrollPosition = (element: HTMLElement): number[] => [
+  element.scrollTop,
+  element.scrollLeft,
+]
+
+function scrollPage(element: HTMLElement, top: number, left: number): void {
   element.scrollTop = top
   element.scrollLeft = left
   reportScroll(element)
 }
 
-function leaveAndReturn(whileHidden = () => {}) {
+function leaveAndReturn(whileHidden: () => void = () => {}): void {
   changePageVisibility(true)
   whileHidden()
   changePageVisibility(false)
@@ -47,7 +55,15 @@ it('pauses map drawing and deferred viewport resets when the tab is hidden again
   setElementSize(application, 390, 844)
   setElementSize(scene, 390, 620, 48, 0)
 
+  if (!(scene instanceof HTMLCanvasElement)) {
+    throw new Error('Missing scene canvas')
+  }
+
   const context = scene.getContext('2d')
+
+  if (context === null) {
+    throw new Error('Missing canvas context')
+  }
 
   sendState(sampleMapState, environment)
   environment.runFrame(1000)
@@ -58,7 +74,13 @@ it('pauses map drawing and deferred viewport resets when the tab is hidden again
 
   const scrollTargets = [document.documentElement, document.body, application]
 
-  context.drawImage.mockClear()
+  const drawImageDouble = context.drawImage
+
+  if (!vi.isMockFunction(drawImageDouble)) {
+    throw new Error('Expected the mobile drawImage double')
+  }
+
+  drawImageDouble.mockClear()
   application.scrollTop = 8
   leaveAndReturn(() => {
     expect(scrollPosition(application)).toEqual([8, 0])
@@ -114,7 +136,7 @@ it.each([
   expect(scrollPosition(application)).toEqual([14, 6])
 })
 
-function addField(type = 'text') {
+function addField(type: string = 'text'): HTMLInputElement {
   const field = document.createElement('input')
 
   field.type = type
@@ -156,7 +178,7 @@ it('keeps the scroll above the keyboard for a field still in use on return', () 
 })
 
 it('follows a top bar that moved without changing size while the tab was hidden', () => {
-  const barBottom = () =>
+  const barBottom = (): string =>
     application.style.getPropertyValue('--mobile-top-height')
 
   environment.runFrame(3000)

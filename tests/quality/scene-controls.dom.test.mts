@@ -3,8 +3,8 @@ import { within } from 'storybook/test'
 import { createSceneControls } from '../../web/scene-controls.mjs'
 
 const rootSize = { width: 390, height: 844 }
-let root
-let controls
+let root: HTMLElement
+let controls: ReturnType<typeof createSceneControls>
 
 beforeEach(() => {
   document.body.innerHTML = `<section>
@@ -18,6 +18,11 @@ beforeEach(() => {
     </div>
     <p class="scene-hint">Aide</p>
   </section>`
+
+  if (!(document.body.firstElementChild instanceof HTMLElement)) {
+    throw new Error('Missing scene root')
+  }
+
   root = document.body.firstElementChild
   Object.assign(rootSize, { width: 390, height: 844 })
   controls = createSceneControls({ root, rootSize })
@@ -33,7 +38,7 @@ const labels = [
   'Aide',
 ]
 
-const shown = (mode) => {
+const shown = (mode: string): string[] => {
   controls.update({ mode })
 
   return labels.filter((label) => within(root).queryByText(label))

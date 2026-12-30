@@ -12,7 +12,7 @@ vi.hoisted(() => {
   vi.stubGlobal(
     'Image',
     class BattleFixtureImage {
-      decode() {
+      decode(): Promise<void> {
         return Promise.resolve()
       }
     },
@@ -118,7 +118,7 @@ function battleParts() {
 it('updates the lasting effects of the shown troop in place', () => {
   const battlePanel = createBattlePanel(battleParts())
 
-  const render = (turns) => {
+  const render = (turns: number | null): void => {
     const spellEffects = turns === null ? [] : [{ name: 'Haste', turns }]
     const battleUnits = [{ ...guard, spellEffects }]
     const state = { mode: 'battle', battleUnits, activeUnit: { stackId: 7 } }
@@ -162,7 +162,9 @@ it('blocks the team orders while a spell is being cancelled', () => {
     activeUnit: guard,
   }
 
-  const renderWith = (pendingSpell) => {
+  const renderWith = (
+    pendingSpell: Parameters<typeof battlePanel.render>[0]['pendingSpell'],
+  ): boolean[] => {
     battlePanel.render({
       state,
       effective: state,
@@ -175,7 +177,7 @@ it('blocks the team orders while a spell is being cancelled', () => {
     })
 
     return screen
-      .getAllByRole('button')
+      .getAllByRole<HTMLButtonElement>('button')
       .slice(1)
       .map(({ disabled }) => disabled)
   }

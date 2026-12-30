@@ -19,6 +19,10 @@ it.each([
 
     const advice = button('advice')
 
+    if (advice === null) {
+      throw new Error('Missing advice')
+    }
+
     expect(advice.getAttribute('aria-label')).toContain(heading)
 
     await press('advice')
@@ -26,14 +30,36 @@ it.each([
     const dialog = adviceDialog()
     const preselectButton = button('preselect')
 
+    if (preselectButton === null) {
+      throw new Error('Missing preselectButton')
+    }
+
+    if (!(dialog instanceof HTMLDialogElement)) {
+      throw new Error('Missing dialog')
+    }
+
     expect(preselectButton.textContent).toBe(preselect)
     expect(dialog.open).toBe(true)
 
     await press('preselect')
 
     expect(adviceDialog()).toBeNull()
-    expect(slot(1, 0).classList.contains('can-receive')).toBe(true)
-    expect(button('confirm').disabled).toBe(false)
+
+    const receivingSlot = slot(1, 0)
+
+    if (receivingSlot === undefined) {
+      throw new Error('Missing receivingSlot')
+    }
+
+    expect(receivingSlot.classList.contains('can-receive')).toBe(true)
+
+    const mergeConfirm = button('confirm')
+
+    if (!(mergeConfirm instanceof HTMLButtonElement)) {
+      throw new Error('Missing mergeConfirm')
+    }
+
+    expect(mergeConfirm.disabled).toBe(false)
     expect(command).not.toHaveBeenCalled()
 
     await press('confirm')
@@ -53,6 +79,10 @@ it('keeps the comparison readable on the opponent’s turn without a selection a
   await press('advice')
 
   const dialog = adviceDialog()
+
+  if (!(dialog instanceof HTMLDialogElement)) {
+    throw new Error('Missing dialog')
+  }
 
   expect(dialog.textContent).toContain('Recommended: merge')
   expect(button('preselect')).toBeNull()
@@ -79,8 +109,16 @@ it('reopens advice with the current number of troops after a native receipt', as
   const preselect = button('preselect')
   const updated = structuredClone(state)
 
+  if (updated.heroExchange.heroes[0].army.slots[0] === undefined) {
+    throw new Error('Missing updated.heroExchange.heroes[0].army.slots[0]')
+  }
+
   updated.heroExchange.heroes[0].army.slots[0].count = 3
   exchange.update(updated)
+
+  if (preselect === null) {
+    throw new Error('Missing preselect')
+  }
 
   expect(preselect.isConnected).toBe(false)
   expect(adviceDialog()).toBeNull()
@@ -90,12 +128,29 @@ it('reopens advice with the current number of troops after a native receipt', as
 
   const refreshed = adviceDialog()
 
+  if (!(refreshed instanceof HTMLDialogElement)) {
+    throw new Error('Missing refreshed')
+  }
+
   expect(refreshed.textContent).toContain('Piquiers × 3')
 
   await press('preselect')
 
-  expect(selection().textContent).toBe('Piquiers × 3')
-  expect(button('confirm').disabled).toBe(false)
+  const selectedName = selection()
+
+  if (selectedName === null) {
+    throw new Error('Missing selectedName')
+  }
+
+  expect(selectedName.textContent).toBe('Piquiers × 3')
+
+  const receiptConfirm = button('confirm')
+
+  if (!(receiptConfirm instanceof HTMLButtonElement)) {
+    throw new Error('Missing receiptConfirm')
+  }
+
+  expect(receiptConfirm.disabled).toBe(false)
   expect(command).not.toHaveBeenCalled()
 
   await press('confirm')
@@ -111,6 +166,10 @@ it.each([
   async (language, heading) => {
     const state = heroExchangeState()
 
+    if (state.heroExchange.heroes[0].army.slots[0] === undefined) {
+      throw new Error('Missing state.heroExchange.heroes[0].army.slots[0]')
+    }
+
     state.heroExchange.heroes[0].army.slots[0].count = 1
 
     const { button, adviceDialog, press, openTab, command, exchange } =
@@ -121,6 +180,10 @@ it.each([
 
     const advice = adviceDialog()
 
+    if (advice === null) {
+      throw new Error('Missing advice')
+    }
+
     expect(advice.textContent).toContain(heading)
     expect(button('preselect')).toBeNull()
 
@@ -129,6 +192,10 @@ it.each([
     expect(command).not.toHaveBeenCalled()
 
     const receipt = structuredClone(state)
+
+    if (receipt.heroExchange.heroes[0].army.slots[0] === undefined) {
+      throw new Error('Missing receipt.heroExchange.heroes[0].army.slots[0]')
+    }
 
     receipt.heroExchange.heroes[0].army.slots[0].count = 2
     exchange.update(receipt)
@@ -143,7 +210,7 @@ it.each([
   },
 )
 
-it.each([
+it.each<[string, { mode: string; turn: boolean; classicOnly?: boolean }]>([
   [
     'native exchange',
     { mode: 'hero-exchange', turn: false, classicOnly: true },
@@ -168,6 +235,14 @@ it.each([
 
     const dialog = adviceDialog()
     const preselect = button('preselect')
+
+    if (!(dialog instanceof HTMLDialogElement)) {
+      throw new Error('Missing dialog')
+    }
+
+    if (preselect === null) {
+      throw new Error('Missing preselect')
+    }
 
     expect(dialog.open).toBe(true)
 
@@ -194,6 +269,11 @@ it.each([
     const reopened = adviceDialog()
 
     expect(reopened).not.toBe(dialog)
+
+    if (!(reopened instanceof HTMLDialogElement)) {
+      throw new Error('Missing reopened')
+    }
+
     expect(reopened.open).toBe(true)
 
     announceDialogClosed(dialog)
@@ -216,11 +296,27 @@ it('removes the reopened advice when a campaign starts after a late close of the
   const former = adviceDialog()
   const refreshed = structuredClone(state)
 
+  if (refreshed.heroExchange.heroes[0].army.slots[0] === undefined) {
+    throw new Error('Missing refreshed.heroExchange.heroes[0].army.slots[0]')
+  }
+
   refreshed.heroExchange.heroes[0].army.slots[0].count = 3
   exchange.update(refreshed)
   await press('advice')
 
   const reopened = adviceDialog()
+
+  if (!(former instanceof HTMLDialogElement)) {
+    throw new Error('Missing former')
+  }
+
+  if (panel === null) {
+    throw new Error('Missing panel')
+  }
+
+  if (!(reopened instanceof HTMLDialogElement)) {
+    throw new Error('Missing reopened')
+  }
 
   announceDialogClosed(former)
 
@@ -244,6 +340,14 @@ it('keeps advice readable during a transfer and restores selection on receipt', 
 
   const pending = adviceDialog()
 
+  if (pending === null) {
+    throw new Error('Missing pending')
+  }
+
+  if (panel === null) {
+    throw new Error('Missing panel')
+  }
+
   expect(pending.textContent).toContain('Recommended: merge')
   expect(button('preselect')).toBeNull()
 
@@ -254,7 +358,16 @@ it('keeps advice readable during a transfer and restores selection on receipt', 
   const receipt = structuredClone(state)
   const [sender, recipient] = receipt.heroExchange.heroes
 
+  if (sender.army.slots[0] === undefined) {
+    throw new Error('Missing sender.army.slots[0]')
+  }
+
   sender.army.slots[0].count = 1
+
+  if (recipient.army.slots[0] === undefined) {
+    throw new Error('Missing recipient.army.slots[0]')
+  }
+
   recipient.army.slots[0].count = 7
   exchange.update(receipt)
 
@@ -267,7 +380,18 @@ it('keeps advice readable during a transfer and restores selection on receipt', 
 
   const refreshed = adviceDialog()
 
+  if (!(refreshed instanceof HTMLDialogElement)) {
+    throw new Error('Missing refreshed')
+  }
+
   expect(refreshed.open).toBe(true)
-  expect(button('preselect').disabled).toBe(false)
+
+  const preselectControl = button('preselect')
+
+  if (!(preselectControl instanceof HTMLButtonElement)) {
+    throw new Error('Missing preselectControl')
+  }
+
+  expect(preselectControl.disabled).toBe(false)
   expect(command).toHaveBeenCalledTimes(1)
 })

@@ -2,8 +2,21 @@ import { expect, it } from 'vitest'
 import { heroExchangeState, pikemen } from './hero-exchange-fixtures.mts'
 import { otherDialogs, playExchange } from './hero-exchange-player-fixtures.mjs'
 
-function deliverDeferredControl(panel, previousControl) {
+import { required } from '../../src/browser/required-value.mts'
+
+function deliverDeferredControl(
+  panel: HTMLElement | null,
+  previousControl: HTMLButtonElement,
+): void {
+  if (panel === null) {
+    throw new Error('Missing exchange panel')
+  }
+
   const button = previousControl.cloneNode(false)
+
+  if (!(button instanceof HTMLButtonElement)) {
+    throw new Error('Missing button')
+  }
 
   button.disabled = false
   panel.append(button)
@@ -25,6 +38,10 @@ it('ignores a deferred slot selection after the native roster removes that slot'
     'en',
   )
   const obsoleteSlot = slot(0, 1)
+
+  if (!(obsoleteSlot instanceof HTMLButtonElement)) {
+    throw new Error('Missing obsoleteSlot')
+  }
 
   expect(obsoleteSlot.disabled).toBe(false)
 
@@ -59,6 +76,18 @@ it('rejects deferred troop actions after the user switches to equipment', async 
   const details = action('details')
   const dismiss = action('dismiss')
 
+  if (!(details instanceof HTMLButtonElement)) {
+    throw new Error('Missing details')
+  }
+
+  if (!(dismiss instanceof HTMLButtonElement)) {
+    throw new Error('Missing dismiss')
+  }
+
+  if (!(advice instanceof HTMLButtonElement)) {
+    throw new Error('Missing advice')
+  }
+
   expect(details.disabled).toBe(false)
   expect(dismiss.disabled).toBe(false)
   expect(advice.disabled).toBe(false)
@@ -84,6 +113,10 @@ it('does not confirm a deferred transfer after the native destination disappears
 
   const confirm = button('confirm')
 
+  if (!(confirm instanceof HTMLButtonElement)) {
+    throw new Error('Missing confirm')
+  }
+
   expect(confirm.disabled).toBe(false)
 
   const updated = structuredClone(initial)
@@ -94,7 +127,14 @@ it('does not confirm a deferred transfer after the native destination disappears
   deliverDeferredControl(panel, confirm)
 
   expect(command).not.toHaveBeenCalled()
-  expect(selection().textContent).toContain('Piquiers')
+
+  const retainedSelection = selection()
+
+  if (retainedSelection === null) {
+    throw new Error('Missing retainedSelection')
+  }
+
+  expect(retainedSelection.textContent).toContain('Piquiers')
 
   await press('reset')
 
@@ -109,6 +149,10 @@ it('does not send an order for a delayed quantity change after clearing the sele
   await act('split')
 
   const increase = button('more')
+
+  if (!(increase instanceof HTMLButtonElement)) {
+    throw new Error('Missing increase')
+  }
 
   expect(increase.disabled).toBe(false)
 
@@ -137,8 +181,22 @@ it('preserves the current selection when ancillary controls bubble to the exchan
   deliverDeferredControl(panel, ancillaryButton)
 
   expect(command).not.toHaveBeenCalled()
-  expect(selection().textContent).toContain('Piquiers')
-  expect(slot(0, 0).ariaPressed).toBe('true')
+
+  const currentSelection = selection()
+
+  if (currentSelection === null) {
+    throw new Error('Missing currentSelection')
+  }
+
+  expect(currentSelection.textContent).toContain('Piquiers')
+
+  const selectedSlot = slot(0, 0)
+
+  if (selectedSlot === undefined) {
+    throw new Error('Missing selectedSlot')
+  }
+
+  expect(selectedSlot.ariaPressed).toBe('true')
 })
 
 it.each(['0', '99'])(
@@ -155,10 +213,14 @@ it.each(['0', '99'])(
 
     const confirm = button('confirm')
 
+    if (!(confirm instanceof HTMLButtonElement)) {
+      throw new Error('Missing confirm')
+    }
+
     expect(confirm.disabled).toBe(false)
 
-    await user.clear(quantity())
-    await user.type(quantity(), amount)
+    await user.clear(required(quantity(), 'quantity input'))
+    await user.type(required(quantity(), 'quantity input'), amount)
 
     expect(confirm.disabled).toBe(true)
 
