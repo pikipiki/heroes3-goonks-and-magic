@@ -2278,3 +2278,9 @@ La limite de 40 minutes est vérifiée sur le workflow réellement lancé.
 Les grosses vagues restent suspendues. Poursuivre localement les
 contrats qui débloquent plusieurs tests. La préparation reste à
 65 ports et `main` à 1043 fichiers JavaScript actifs.
+
+## Reprise après le pilote de gardes
+
+La préparation publique `06c12150b3dfef08b7ffc545deb50130fb833be1` intègre 108 conversions. Pages reste sur `ea4532190`. La prochaine qualification s’engage après regroupement d’environ 150 à 200 ports. Les preuves locales des gardes, des stories et de la couverture du script P08 sont recensées dans le relais de la branche de préparation.
+
+Le [pilote recalibré](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52694418330) traite 20 sources distinctes. Le seuil de reprise des vagues est de dix. Lire d’abord le [registre de la préparation](https://github.com/pikipiki/heroes3-goonks-and-magic/blob/migration/zero-js-prochain-sur-publication-261230/MIGRATION_TYPESCRIPT.md).

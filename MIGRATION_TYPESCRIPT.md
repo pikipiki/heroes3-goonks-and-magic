@@ -1,3 +1,11 @@
+# Point de reprise du 30 décembre
+
+La préparation P08/P09 est sur `migration/zero-js-prochain-sur-publication-261230` à `06c12150b3dfef08b7ffc545deb50130fb833be1`. Elle compte 108 conversions vérifiées et 935 fichiers JavaScript actifs. Sur `main`, la publication vérifiée est `ea4532190`, avec 1 043 fichiers actifs.
+
+Le premier pilote corrigé clôture à six fichiers sur 20, avec 17 tests et 218 appels à `expect` identiques. Le pilote recalibré est en cours. Les vagues de 50 attendent dix réussites. Les deux stories TSX ont les mêmes identifiants, 10 cas et 72 assertions. G0 passe et le contrôle de commentaires C++ est couvert à 100  0x0p+0ux quatre mesures.
+
+[Suivi de la préparation](https://github.com/pikipiki/heroes3-goonks-and-magic/blob/migration/zero-js-prochain-sur-publication-261230/MIGRATION_TYPESCRIPT.md) et [pilote DeepSeek](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52694418330).
+
 # Migration TypeScript et relais entre assistants
 
 Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et après toute reprise de contexte. Il porte l’état courant de la migration de Heroes Goonk. Les conversations et mémoires propres aux outils ne remplacent pas cet état versionné.
