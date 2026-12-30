@@ -3,7 +3,7 @@ import { expect, it } from 'vitest'
 import {
   announceDialogClosed,
   sendCompatibilityClick,
-} from './browser-signal-fixtures.mjs'
+} from './browser-signal-fixtures.mts'
 import { answerPrompt, exchangePlayer } from './exchange-player-fixtures.mjs'
 import { editUnrelatedField, playerControls } from './mobile-user-fixtures.mjs'
 import {

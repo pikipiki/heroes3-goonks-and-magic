@@ -1,7 +1,7 @@
 import { screen, waitFor } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
 import { createHostedMatchPage } from '../../generated/web/menu-hosted-match.mjs'
-import { announceGameEvent } from './browser-signal-fixtures.mjs'
+import { announceGameEvent } from './browser-signal-fixtures.mts'
 import {
   HOSTED_GAMES,
   mountGameMenu,

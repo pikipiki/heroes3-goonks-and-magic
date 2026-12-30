@@ -1,6 +1,6 @@
 import { afterEach, beforeAll, beforeEach, expect, it, vi } from 'vitest'
 import { createHallPictures } from '../../generated/web/recruitment-hall-pictures.mjs'
-import { reportScroll, signalWindow } from './browser-signal-fixtures.mjs'
+import { reportScroll, signalWindow } from './browser-signal-fixtures.mts'
 import {
   ARCHER_ID,
   HALBERDIER_ID,

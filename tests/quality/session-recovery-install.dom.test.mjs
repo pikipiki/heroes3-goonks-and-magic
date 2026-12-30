@@ -10,7 +10,7 @@ import {
   changePageVisibility,
   requestDialogCancel,
   signalWindow,
-} from './browser-signal-fixtures.mjs'
+} from './browser-signal-fixtures.mts'
 import { playerControls } from './mobile-user-fixtures.mjs'
 import {
   emitState,

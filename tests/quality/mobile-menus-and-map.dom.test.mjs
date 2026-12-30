@@ -6,7 +6,7 @@ import {
   setMapTwoClicks,
 } from '../../web/map-click-preferences.mjs'
 import { sampleMapState, sendState } from './mobile-fixtures.mjs'
-import { requestArmySheet, signalWindow } from './browser-signal-fixtures.mjs'
+import { requestArmySheet, signalWindow } from './browser-signal-fixtures.mts'
 import {
   controlPointerCapture,
   touchGestures,

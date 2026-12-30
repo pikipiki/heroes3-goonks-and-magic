@@ -2,7 +2,7 @@ import { expect, it, vi } from 'vitest'
 
 import { announceState } from '../../src/browser/engine/engine-state.mjs'
 import { required } from '../../src/browser/required-value.mjs'
-import { announceGameEvent } from './browser-signal-fixtures.mjs'
+import { announceGameEvent } from './browser-signal-fixtures.mts'
 
 import type { VerticalGeometry } from '../../src/browser/battle-vertical.mjs'
 

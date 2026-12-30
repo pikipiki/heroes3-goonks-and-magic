@@ -4,7 +4,7 @@ import { useCreatureOverview } from '../../web/ui/creature-overview.mjs'
 import { createNativeViewport } from '../../web/ui/native-viewport.mjs'
 import { createScrollAnchor } from '../../web/ui/scroll-anchor.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { moveTouches, turnWheel } from './browser-signal-fixtures.mjs'
+import { moveTouches, turnWheel } from './browser-signal-fixtures.mts'
 
 afterEach(() => {
   vi.unstubAllGlobals()

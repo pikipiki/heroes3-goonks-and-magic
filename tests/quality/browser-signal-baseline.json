@@ -3,7 +3,7 @@
   "tests/quality/autosave-runtime.test.mjs": 1,
   "tests/quality/battle-dual-view-pointer.dom.test.mjs": 4,
   "tests/quality/boot-screen.dom.test.mjs": 4,
-  "tests/quality/browser-signal-fixtures.mjs": 22,
+  "tests/quality/browser-signal-fixtures.mts": 22,
   "tests/quality/compare-hosted-library.mjs": 1,
   "tests/quality/compare-temporary-boot.mjs": 2,
   "tests/quality/creature-advice-dialog.dom.test.mjs": 1,

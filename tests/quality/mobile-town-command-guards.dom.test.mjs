@@ -3,7 +3,7 @@ import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/material-components.mjs'
-import { requestArmySheet } from './browser-signal-fixtures.mjs'
+import { requestArmySheet } from './browser-signal-fixtures.mts'
 import {
   installMobileEnv,
   sendState,

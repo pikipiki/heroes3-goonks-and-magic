@@ -3,7 +3,7 @@ import { heroExchangeState } from './hero-exchange-fixtures.mts'
 import {
   announceDialogClosed,
   sendLateEvent,
-} from './browser-signal-fixtures.mjs'
+} from './browser-signal-fixtures.mts'
 import { playExchange } from './hero-exchange-player-fixtures.mjs'
 
 it.each([

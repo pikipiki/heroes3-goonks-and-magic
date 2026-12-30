@@ -1,7 +1,7 @@
 import { expect as expectInteraction, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { reportScroll } from './browser-signal-fixtures.mjs'
+import { reportScroll } from './browser-signal-fixtures.mts'
 import { pressStaleButton } from './mobile-game-fixtures.mjs'
 import {
   installMobileEnv,

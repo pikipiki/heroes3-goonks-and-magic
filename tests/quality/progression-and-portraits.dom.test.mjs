@@ -18,7 +18,7 @@ import {
 } from '../../web/creature-portraits.mjs'
 import castlePortraits from '../../web/castle-hd-portraits-data.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
-import { announceGameEvent } from './browser-signal-fixtures.mjs'
+import { announceGameEvent } from './browser-signal-fixtures.mts'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 
 const defaultLanguage = localeSession.language

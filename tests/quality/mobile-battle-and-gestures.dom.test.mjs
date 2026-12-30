@@ -10,7 +10,7 @@ import {
   changePageVisibility,
   changeStorageElsewhere,
   signalWindow,
-} from './browser-signal-fixtures.mjs'
+} from './browser-signal-fixtures.mts'
 import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import { openBattleSurface } from './mobile-battle-surface-fixtures.mjs'
 import { sendState, setElementSize } from './mobile-fixtures.mjs'

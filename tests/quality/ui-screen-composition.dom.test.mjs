@@ -16,7 +16,7 @@ import {
   setClickHandler,
 } from '../../web/ui/controls.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
-import { announceGameEvent, signalWindow } from './browser-signal-fixtures.mjs'
+import { announceGameEvent, signalWindow } from './browser-signal-fixtures.mts'
 
 const defaultLanguage = localeSession.language
 

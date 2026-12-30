@@ -10,7 +10,7 @@ import {
   interruptPointer,
   losePointerCapture,
   sendCompatibilityClick,
-} from './browser-signal-fixtures.mjs'
+} from './browser-signal-fixtures.mts'
 import { setupUser, touchGestures } from './mobile-user-fixtures.mjs'
 
 afterEach(() => {

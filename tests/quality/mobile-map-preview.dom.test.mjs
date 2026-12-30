@@ -9,7 +9,7 @@ import {
   setElementSize,
   setOverviewSize,
 } from './mobile-fixtures.mjs'
-import { signalWindow } from './browser-signal-fixtures.mjs'
+import { signalWindow } from './browser-signal-fixtures.mts'
 import { setupUser, touchGestures } from './mobile-user-fixtures.mjs'
 
 let env

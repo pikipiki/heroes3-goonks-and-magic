@@ -3,7 +3,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
 import { createMarketplace } from '../../generated/web/marketplace.mjs'
 import { marketFrame } from './market-fixtures.mts'
-import { announceGameEvent } from './browser-signal-fixtures.mjs'
+import { announceGameEvent } from './browser-signal-fixtures.mts'
 import {
   materialField,
   readOptions,

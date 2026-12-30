@@ -5,7 +5,7 @@ import {
   heroExchangeState,
   pikemen,
 } from './hero-exchange-fixtures.mts'
-import { sendLateEvent } from './browser-signal-fixtures.mjs'
+import { sendLateEvent } from './browser-signal-fixtures.mts'
 import { playExchange } from './hero-exchange-player-fixtures.mjs'
 import { passTime } from './simulated-time-fixture.mts'
 

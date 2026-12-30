@@ -79,8 +79,15 @@ Poursuivre les ports locaux pendant la suspension des envois.
 
 ## Reprise immédiate de P09
 
-La préparation sur `379183283` réunit 37 ports et laisse
-859 fichiers JavaScript actifs. Le double partagé de l’échange de
+La préparation sur `379183283` réunit 38 ports et laisse
+858 fichiers JavaScript actifs. Le double des signaux navigateur
+conserve son code exécutable. Les 183 suites et 899 cas passent aux
+deux versions. Les relevés du grimoire sont identiques lors de trois
+rejeux isolés appariés. Les 22 signaux du double et les comptes
+des 68 fichiers surveillés restent identiques. Le contrôle global des
+styles reporte les six diagnostics de structure hérités.
+
+Le groupe précédent compte deux ports. Le double partagé de l’échange de
 héros et le test de portrait conservent 111 cas et 2 767 assertions.
 Le double laisse le panneau absent lors d’un échange réservé à la
 vue classique et vérifie le panneau au moment de la recherche.

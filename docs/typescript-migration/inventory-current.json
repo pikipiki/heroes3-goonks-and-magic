@@ -11884,10 +11884,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "tests/quality/browser-signal-fixtures.mjs": {
-    "evidence": "tests/quality/lobby-choices.test.mts:4 (import); tests/quality/mage-guild.dom.test.mts:7 (import); classification evidence, execution proof separate",
+  "tests/quality/browser-signal-fixtures.mts": {
+    "evidence": "AST identique. Rejeu de 183 suites et 899 cas, traces d’assertions identiques en conditions appariées. 22 signaux hérités préservés.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/browser-signal-fixtures.mjs"
   },
   "tests/quality/browser-signals.mjs": {
     "control": "vitest",

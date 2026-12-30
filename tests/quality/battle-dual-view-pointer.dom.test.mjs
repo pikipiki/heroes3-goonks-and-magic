@@ -11,7 +11,7 @@ import {
   changePageVisibility,
   losePointerCapture,
   signalWindow,
-} from './browser-signal-fixtures.mjs'
+} from './browser-signal-fixtures.mts'
 import { touchGestures } from './mobile-user-fixtures.mjs'
 
 const painters = vi.hoisted(() => ({

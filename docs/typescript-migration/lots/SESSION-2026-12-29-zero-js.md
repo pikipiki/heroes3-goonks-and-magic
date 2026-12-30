@@ -3077,3 +3077,15 @@ garde de la cible d’un clic est reconnue uniquement pour le double
 rejoué. La déclaration séparée du double est remplacée par les
 types de son implémentation. Continuer avec les autres doubles
 d’interaction et regrouper avant la qualification.
+
+Le double des signaux porte la préparation à 38 ports et
+858 fichiers JavaScript actifs. Les 62 importeurs passent au chemin
+TypeScript. L’AST du double reste identique après effacement des types.
+Les 183 suites conservent leurs 899 cas réussis. Une répétition
+supplémentaire d’une assertion du grimoire au rejeu initial se
+répercute sur trois relevés. Les trois rejeux isolés de chaque version
+produisent les mêmes résultats et les mêmes relevés. Le double conserve
+ses 22 signaux hérités et les comptes concordent sur les 68 fichiers
+surveillés. Les six diagnostics hérités de structure ont été reportés.
+Le strict, le lint et le périmètre passent. Le lot continue
+avec les doubles des interactions tactiles et des lecteurs.

@@ -2,7 +2,7 @@ import { mountMaterialFixture } from './native-material-fixtures.mts'
 import { screen, userEvent, waitFor, within } from 'storybook/test'
 import { act } from 'react'
 import { afterEach, expect, it, vi } from 'vitest'
-import { pressSliderKey } from './browser-signal-fixtures.mjs'
+import { pressSliderKey } from './browser-signal-fixtures.mts'
 import {
   createMaterialDialogBoundary,
   createMaterialField,

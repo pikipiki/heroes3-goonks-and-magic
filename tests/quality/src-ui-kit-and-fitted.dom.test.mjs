@@ -34,7 +34,7 @@ import {
   Status,
 } from '../../src/components/game/shared.js'
 import * as gameComponents from '../../src/components/game/game-components.mts'
-import { signalWindow } from './browser-signal-fixtures.mjs'
+import { signalWindow } from './browser-signal-fixtures.mts'
 import {
   chooseMuiSelectOption,
   iconURL,

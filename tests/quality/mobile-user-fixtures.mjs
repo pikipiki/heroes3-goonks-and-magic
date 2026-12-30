@@ -1,6 +1,6 @@
 import { screen, userEvent, waitFor, within } from 'storybook/test'
 import { vi } from 'vitest'
-import { interruptPointer, liftFinger } from './browser-signal-fixtures.mjs'
+import { interruptPointer, liftFinger } from './browser-signal-fixtures.mts'
 
 export function gameShell() {
   return screen.getByRole('region', { name: 'Heroes Goonk tactile' })

@@ -2,7 +2,7 @@ import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import {
   changePageVisibility,
   reportScroll,
-} from './browser-signal-fixtures.mjs'
+} from './browser-signal-fixtures.mts'
 import {
   sampleMapState,
   sendState,

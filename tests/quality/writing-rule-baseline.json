@@ -836,6 +836,8 @@
   "tests/quality/text-markup.mts curly": 2,
   "tests/quality/vitest-unit-transport.mts goonk/constantNames": 2,
   "tests/quality/vitest-unit-transport.mts curly": 1,
+  "tests/quality/browser-signal-fixtures.mts goonk/constantNames": 3,
+  "tests/quality/browser-signal-fixtures.mts curly": 4,
   "tests/quality/check-dom-css.mts goonk/constantNames": 1,
   "tests/quality/check-dom-css.mts curly": 2,
   "tests/quality/check-format.mts curly": 5,

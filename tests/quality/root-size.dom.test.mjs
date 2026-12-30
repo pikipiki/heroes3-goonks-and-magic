@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { createRootSize } from '../../web/root-size.mjs'
-import { signalWindow } from './browser-signal-fixtures.mjs'
+import { signalWindow } from './browser-signal-fixtures.mts'
 
 function countingRoot() {
   const root = { reads: 0, width: 360, height: 715 }

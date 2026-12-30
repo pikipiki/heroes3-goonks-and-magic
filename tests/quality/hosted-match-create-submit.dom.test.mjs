@@ -2,7 +2,7 @@ import { within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { mountHostedMatchCreation } from '../../web/hosted-match-create.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { announceDialogClosed } from './browser-signal-fixtures.mjs'
+import { announceDialogClosed } from './browser-signal-fixtures.mts'
 import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mts'
 
 class QuietImage {

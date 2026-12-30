@@ -8,7 +8,7 @@ import {
   SaveRecoveryPanel,
   StorageUsage,
 } from '../../src/components/game/services.mts'
-import { clearFilePick } from './browser-signal-fixtures.mjs'
+import { clearFilePick } from './browser-signal-fixtures.mts'
 import { inReact, reactPlayer } from './react-player-fixtures.mjs'
 import { iconURL, renderInGameTheme } from './src-ui-fixtures.mjs'
 

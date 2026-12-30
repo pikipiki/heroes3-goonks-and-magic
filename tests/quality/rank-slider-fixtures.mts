@@ -1,5 +1,5 @@
 import { waitFor, within } from 'storybook/test'
-import { pressSliderKey } from './browser-signal-fixtures.mjs'
+import { pressSliderKey } from './browser-signal-fixtures.mts'
 
 export function rankCells(area: HTMLElement): (string | null)[] {
   const definitions = within(area).queryAllByRole('definition')

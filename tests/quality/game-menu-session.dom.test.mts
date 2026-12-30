@@ -2,7 +2,7 @@ import { screen, waitFor } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
 import { watchState } from '../../generated/web/engine/engine-state.mjs'
 import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
-import { announceGameEvent } from './browser-signal-fixtures.mjs'
+import { announceGameEvent } from './browser-signal-fixtures.mts'
 import {
   PLAYING,
   mountGameMenu,

@@ -3,7 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
 import { setLanguage } from '../../generated/web/i18n.mjs'
 import { createMageGuild } from '../../generated/web/mage-guild.mjs'
-import { failImage } from './browser-signal-fixtures.mjs'
+import { failImage } from './browser-signal-fixtures.mts'
 import {
   chooseOption,
   materialField,

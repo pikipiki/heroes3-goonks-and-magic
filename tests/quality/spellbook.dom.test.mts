@@ -2,7 +2,7 @@ import { screen, waitFor, within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { setLanguage } from '../../generated/web/i18n.mjs'
 import { createMobileSpellbook } from '../../generated/web/spellbook.mjs'
-import { failImage } from './browser-signal-fixtures.mjs'
+import { failImage } from './browser-signal-fixtures.mts'
 import {
   chooseOption,
   materialField,

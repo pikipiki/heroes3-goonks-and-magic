@@ -1,7 +1,7 @@
 import { screen } from 'storybook/test'
 import { afterEach, expect, it } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
-import { sendLateEvent } from './browser-signal-fixtures.mjs'
+import { sendLateEvent } from './browser-signal-fixtures.mts'
 import { sendState } from './mobile-fixtures.mjs'
 import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { announceDialogClosed } from './browser-signal-fixtures.mjs'
+import { announceDialogClosed } from './browser-signal-fixtures.mts'
 import {
   adviceSelection,
   closeAdvice,
