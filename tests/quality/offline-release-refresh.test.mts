@@ -8,9 +8,10 @@ import {
   stubBrowser,
 } from './offline-release-fixtures.mts'
 
-const nextTurn = () => new Promise((resolve) => setImmediate(resolve))
+const nextTurn: () => Promise<void> = () =>
+  new Promise((resolve) => setImmediate(resolve))
 
-let limits
+let limits: ReturnType<typeof controlNetworkLimits>
 
 beforeEach(() => {
   limits = controlNetworkLimits()
@@ -142,7 +143,10 @@ it('asks a waiting release to activate and reloads when it takes control', async
   await nextTurn()
 
   expect(waiting.postMessage).toHaveBeenCalledWith(
-    { type: 'goonk.apply-offline-release', deadline: expect.any(Number) },
+    {
+      type: 'goonk.apply-offline-release',
+      deadline: expect.any(Number),
+    } satisfies { type: string; deadline: unknown },
     [expect.anything()],
   )
   expect(status).toHaveBeenLastCalledWith('Application de la mise à jour…')
@@ -169,13 +173,19 @@ it('ignores foreign controller events while waiting for the activation', async (
 
   acceptOn(waiting)
 
-  const result = refreshOfflineRelease(vi.fn()).catch((error) => error)
+  const result = refreshOfflineRelease(vi.fn()).catch((error: unknown) => error)
 
   await nextTurn()
   browser.serviceWorker.dispatchEvent(new Event('controllerchange'))
   await reachLimit(limits, 8000)
 
-  expect((await result).message).toBe(
+  const observedError = await result
+
+  if (!(observedError instanceof Error)) {
+    throw new Error('Expected a pending service worker activation error')
+  }
+
+  expect(observedError.message).toBe(
     'La mise à jour est prête mais le navigateur ne l’a pas encore activée.',
   )
 })
@@ -257,6 +267,10 @@ it('waits briefly for an update check when a release appears meanwhile', async (
   expect(limits.map((limit) => limit.duration)).toEqual([12000, 1500])
   expect(worker.postMessage).not.toHaveBeenCalled()
 
+  if (limits[1] === undefined) {
+    throw new Error('Expected the offline update limit')
+  }
+
   limits[1].expire()
   limits[1].expire()
 
@@ -279,6 +293,10 @@ it('applies the release as soon as the update check ends, without its limit', as
 
   expect(await refreshOfflineRelease(vi.fn())).toBe(false)
   expect(worker.postMessage).toHaveBeenCalledOnce()
+
+  if (limits[1] === undefined) {
+    throw new Error('Expected the offline update limit')
+  }
 
   limits[1].expire()
   await nextTurn()

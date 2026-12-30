@@ -14,6 +14,7 @@ const ROOT_REQUIRED_VALUE = '../src/browser/required-value.mts'
 const REQUIRED_VALUE = '../../src/browser/required-value.mts'
 const QUALITY_TEST = /^tests\/quality\/[a-z\d_.-]+\.test\.mts$/u
 const REPLAYED_TOOLS = new Set([
+  'tests/quality/army-panel-fixtures.mts',
   'tests/quality/check-dom-css.mts',
   'tests/quality/check-format.mts',
   'tests/quality/dialog-presentation-fixtures.mts',

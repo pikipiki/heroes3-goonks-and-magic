@@ -323,16 +323,19 @@ export function additionalGuardAliasEdits(
     typescript.isPropertyAccessExpression(initializer) ||
     typescript.isElementAccessExpression(initializer)
   const directValue = isCallOrAccess && !typescript.isOptionalChain(initializer)
+  const directAwait = typescript.isAwaitExpression(initializer)
   const localOrAccess = typescript.isIdentifier(initializer) || directValue
-  const primary = localOrAccess || safeKey
+  const firstValueInitializer = localOrAccess || directAwait
+  const primary = firstValueInitializer || safeKey
   if (!primary) {
     return []
   }
 
+  const originalExpression = initializer.getText(proposed)
   const replacement = {
     start: usage.getStart(proposed),
     end: usage.getEnd(),
-    text: initializer.getText(proposed),
+    text: directAwait ? '(' + originalExpression + ')' : originalExpression,
   }
 
   return [before, replacement]

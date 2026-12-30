@@ -11657,10 +11657,22 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/army-panel-fixtures.mjs": {
-    "evidence": "tests/quality/army-panel-moves.dom.test.mjs:5 (import); tests/quality/army-panel-refresh.dom.test.mjs:5 (import); classification evidence, execution proof separate",
+  "tests/quality/army-panel-fixtures.types.mts": {
+    "role": "active_test",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "evidence": "Contrat du panneau d’armée et des doubles partagés par les deux suites."
+  },
+  "tests/quality/army-panel-fixtures.mts": {
+    "evidence": "Rejeu Vitest avec 15 cas et 543 assertions préservés.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/army-panel-fixtures.mjs",
+    "guardedReplay": {
+      "originalSha256": "c8b145ef6ecf7a918eea581f9cfa1bd484ae863802f94fc18f8b9c8185e8fff0",
+      "candidateSha256": "3b99257139ae63c0413188d96a8b5f27d4801ca7f35f166dca7ab575509249ff",
+      "tests": 15,
+      "assertionTraceSha256": "9f779f6c34aafe839794faf79d6a36281aef9c08e954f754df6f1943848fb6c9"
+    }
   },
   "tests/quality/army-panel-moves.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
@@ -13431,10 +13443,17 @@
     "owner": "distribution",
     "role": "active_test"
   },
-  "tests/quality/offline-release-refresh.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+  "tests/quality/offline-release-refresh.test.mts": {
+    "evidence": "Rejeu Vitest avec 15 cas et 35 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/offline-release-refresh.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "7be9edb28bac48066fc26bfd8389386f53e16722f414e1c5d5a86ef6d08493f4",
+      "candidateSha256": "93ada55902bfc1143cb132d491727362710549393a92d401dde5fa241d76fdee",
+      "tests": 15,
+      "assertionTraceSha256": "db6a757cb38b1faa851581bc19fbe2666a679f60b896db6dfa8873cc9e49d2cf"
+    }
   },
   "tests/quality/offline-worker-source.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -13471,10 +13490,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/pack-engine-tool.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : Node project exact include; candidate remote execution proof separate",
+  "tests/quality/pack-engine-tool.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 18 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/pack-engine-tool.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "d984e0718087d623daab2bcc0ffafa7e5cc6bbecb2e47d3ee15a48f0ad627e7e",
+      "candidateSha256": "284073703f07b507e96cb2fa6a50977a16a5dce6c17a02e8095e96cbcae4dd2e",
+      "tests": 4,
+      "assertionTraceSha256": "21ffb477a5e8ca20b4339f9e46788e0dc470233127d5eb2d152055822eb72c73"
+    }
   },
   "tests/quality/page-scripts.mts": {
     "control": "vitest",
@@ -13972,10 +13998,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/scope-reconcile-cli.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : Node project exact include; candidate remote execution proof separate",
+  "tests/quality/scope-reconcile-cli.test.mts": {
+    "evidence": "Rejeu Vitest avec 9 cas et 28 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scope-reconcile-cli.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "b2273da9103291d06d30b3bc44476b31e34b813edadf4fc7519101a21a1bcac2",
+      "candidateSha256": "0b60c31b8aebdea58f27514f5bc79a1c6dc0be7fab18dbddfe16563e1dd79b25",
+      "tests": 9,
+      "assertionTraceSha256": "3c3ad563ca435e8b72efcb08c8f1b0cf9464cafe5e7c8d21fdda5f6cf28c6733"
+    }
   },
   "tests/quality/scope-reconcile.mjs": {
     "control": "vitest",
@@ -14787,10 +14820,17 @@
     "role": "active_test",
     "javascriptPredecessor": "tests/quality/visual-tooling-graph-discovery.test.mjs"
   },
-  "tests/quality/visual-workspace-cache-base.test.mjs": {
-    "evidence": "generic characterization with independent CI proof; cumulative qualification pending",
+  "tests/quality/visual-workspace-cache-base.test.mts": {
+    "evidence": "Rejeu Vitest avec 7 cas et 8 assertions préservés.",
     "owner": "migration",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/visual-workspace-cache-base.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "6753a075d502ec8cea70baeb61b29bc19d0a18ba78b68a4dfa0d7915f489ebc6",
+      "candidateSha256": "3f791538aa9b4b1c806cf9caf907cb2ac52ec032dc579fc73513e53d4cc3594a",
+      "tests": 7,
+      "assertionTraceSha256": "782649d4f70eb420efddefcfaeb6102f5a3a320eb5955ef56936829694d0b6af"
+    }
   },
   "tests/quality/visual/ci-impact.mjs": {
     "control": "vitest",
@@ -14899,10 +14939,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/vitest-touch-surface.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs (setupFiles); classification evidence, execution proof separate",
+  "tests/quality/vitest-touch-surface.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 46 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/vitest-touch-surface.mjs",
+    "guardedReplay": {
+      "originalSha256": "44204232805af2be804fc977b2b819d3cd88ae665c0ee9d97d92c21ef7956922",
+      "candidateSha256": "e6ee5bdebffc9c76ff779abaab3d1e3fc99182b4b536aaaaf4cea47e14885d8e",
+      "tests": 4,
+      "assertionTraceSha256": "fc22fd6cb91392a08f3fde4c952171432dc91ed74701cbfb10ff8b43835d6d97"
+    }
   },
   "tests/quality/vitest-unit-transport.mts": {
     "evidence": "tests/quality/vitest.config.mjs:70 (explicit config path); classification evidence, execution proof separate",

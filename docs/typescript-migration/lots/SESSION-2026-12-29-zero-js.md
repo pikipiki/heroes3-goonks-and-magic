@@ -3000,3 +3000,21 @@ son assertion, mais l’alias lu dans le bloc `try` vient d’un autre
 bloc. Les deux brouillons sont gardés dans
 `/private/tmp/goonk-261230-opfs-replay.RwkmCW`. Aucun transfert de
 baseline n’est appliqué à ces fichiers. Poursuivre les autres ports.
+
+Six conversions rejoignent la préparation, qui compte 21 ports et
+875 JavaScript actifs. Les doubles d’armée et de toucher gardent
+les mêmes résultats dans quatre suites. Avec le rapprochement
+d’inventaire, le cache visuel, le paquet moteur et la mise à jour
+hors ligne, le rejeu cumule 54 cas et 678 assertions à l’identique.
+Les gardes sur un résultat attendu conservent la position de la
+première lecture après `await`. Le comparateur refuse de déplacer
+cette lecture devant un autre appel. TypeScript strict et lint
+indexé passent. Le signal navigateur hérité de la suite hors ligne
+reste compté une fois sur son nouveau chemin.
+
+Le test du menu garde 13 cas et 33 assertions, mais son bloc principal
+atteint 81 lignes utiles après typage et gardes. Son brouillon est
+conservé dans `/private/tmp/goonk-261230-rejeu-commandes.IydFK7`.
+Le fichier JavaScript reste actif. La vérification en lecture seule
+des tâches DeepSeek confirme que la dernière correction demeure
+arrêtée. Continuer les ports locaux.

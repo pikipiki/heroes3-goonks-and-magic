@@ -70,3 +70,37 @@ test('rejects moving an unproven index into a returned array', () => {
 
   expect(guardedMigrationDifference(original, candidate)).toBeDefined()
 })
+
+test('keeps an awaited value in the first argument of the original assertion', () => {
+  const original = `
+    import { expect } from 'vitest'
+    async function check() { expect((await result).message).toBe(expected) }
+  `
+  const candidate = `
+    import { expect } from 'vitest'
+    async function check() {
+      const observed = await result
+      if (!(observed instanceof Error)) { throw new Error('Expected an error') }
+      expect(observed.message).toBe(expected)
+    }
+  `
+
+  expect(guardedMigrationDifference(original, candidate)).toBeUndefined()
+})
+
+test('rejects moving an awaited value past an earlier call', () => {
+  const original = `
+    import { expect } from 'vitest'
+    async function check() { expect([next(), (await result).message]).toEqual(expected) }
+  `
+  const candidate = `
+    import { expect } from 'vitest'
+    async function check() {
+      const observed = await result
+      if (!(observed instanceof Error)) { throw new Error('Expected an error') }
+      expect([next(), observed.message]).toEqual(expected)
+    }
+  `
+
+  expect(guardedMigrationDifference(original, candidate)).toBeDefined()
+})

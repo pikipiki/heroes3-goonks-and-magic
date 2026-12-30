@@ -47,4 +47,4 @@ afterAll(() => {
   )
 })
 
-if (typeof document !== 'undefined') await import('./vitest-touch-surface.mjs')
+if (typeof document !== 'undefined') await import('./vitest-touch-surface.mts')

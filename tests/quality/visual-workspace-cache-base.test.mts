@@ -3,24 +3,33 @@ import { execFileSync } from 'node:child_process'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { required } from '../../src/browser/required-value.mts'
 import { cacheRoot, git, resolveBase } from './visual/workspace.mjs'
 
 const originalCache = process.env.GOONK_VISUAL_CACHE
-const dirs = []
+const dirs: string[] = []
 
 afterEach(() => {
   if (originalCache === undefined) delete process.env.GOONK_VISUAL_CACHE
   else process.env.GOONK_VISUAL_CACHE = originalCache
 
-  while (dirs.length) rmSync(dirs.pop(), { recursive: true, force: true })
+  while (dirs.length)
+    rmSync(required(dirs.pop(), 'temporary workspace directory'), {
+      recursive: true,
+      force: true,
+    })
 })
 
-function makeRepo(branch = 'main') {
+function makeRepo(branch = 'main'): {
+  dir: string
+  run: (...args: string[]) => Buffer
+} {
   const dir = mkdtempSync(join(tmpdir(), 'goonk-ws-'))
 
   dirs.push(dir)
 
-  const run = (...args) => execFileSync('git', args, { cwd: dir })
+  const run: (...args: string[]) => Buffer = (...args) =>
+    execFileSync('git', args, { cwd: dir })
 
   run('init', '--quiet', `--initial-branch=${branch}`)
   run('config', 'user.email', 'test@example.com')

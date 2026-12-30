@@ -41,7 +41,7 @@ const complete = Object.fromEntries(
   ]),
 )
 
-async function runCli(args, tracked = [modulePath]) {
+async function runCli(args: string[], tracked = [modulePath]): Promise<object> {
   process.argv = [process.execPath, cliPath, ...args]
   process.exitCode = undefined
   vi.resetModules()
@@ -53,7 +53,7 @@ async function runCli(args, tracked = [modulePath]) {
     typedPreview,
   )
   const git = vi.fn(() => `${files.join('\0')}\0`)
-  const read = vi.fn((filename) => {
+  const read = vi.fn((filename: string) => {
     if (filename.endsWith('/inventory-baseline.csv')) return historical
 
     if (filename.endsWith('/inventory-current.json')) return facadeInventory
@@ -79,11 +79,28 @@ async function runCli(args, tracked = [modulePath]) {
   expect(git).toHaveBeenCalledWith(
     'git',
     ['ls-files', '-z', '*.[mc]js', '*.[jt]sx', '*.js', '*.[mc]ts', 'src/*.ts*'],
-    { cwd: expect.any(String), encoding: 'utf8' },
+    { cwd: expect.any(String), encoding: 'utf8' } satisfies {
+      cwd: unknown
+      encoding: string
+    },
   )
   expect(output).toHaveBeenCalledTimes(1)
 
-  return JSON.parse(output.mock.calls[0][0])
+  if (output.mock.calls[0] === undefined) {
+    throw new Error('Scope reconciliation did not write a report')
+  }
+
+  if (typeof output.mock.calls[0][0] !== 'string') {
+    throw new Error('Scope reconciliation did not write JSON text')
+  }
+
+  const report: unknown = JSON.parse(output.mock.calls[0][0])
+
+  if (typeof report !== 'object' || report === null) {
+    throw new Error('Scope reconciliation report was not an object')
+  }
+
+  return report
 }
 
 afterEach(() => {
@@ -121,6 +138,14 @@ it.each(
 it('prints a successful classification report when coverage is not requested', async () => {
   const result = await runCli([])
 
+  if (!('ok' in result) || !('coverageReportChecked' in result)) {
+    throw new Error('Expected scope report fields ok and coverageReportChecked')
+  }
+
+  if (!('otherProof' in result)) {
+    throw new Error('Expected scope report fields otherProof')
+  }
+
   expect(result.ok).toBe(true)
   expect(result.coverageReportChecked).toBe(false)
   expect(result.otherProof).toContainEqual({
@@ -133,6 +158,10 @@ it('prints a successful classification report when coverage is not requested', a
 it('reads the supplied report and proves full coverage for a classified module', async () => {
   const result = await runCli(['--coverage', 'fixture-coverage.json'])
 
+  if (!('ok' in result) || !('coverageReportChecked' in result)) {
+    throw new Error('Expected scope report fields ok and coverageReportChecked')
+  }
+
   expect(result.ok).toBe(true)
   expect(result.coverageReportChecked).toBe(true)
   expect(process.exitCode).toBeUndefined()
@@ -140,6 +169,10 @@ it('reads the supplied report and proves full coverage for a classified module',
 
 it('prints the unresolved inventory and sets a nonzero exit status', async () => {
   const result = await runCli([], [modulePath, 'new.mjs'])
+
+  if (!('ok' in result) || !('absentRegistry' in result)) {
+    throw new Error('Expected scope report fields ok and absentRegistry')
+  }
 
   expect(result.ok).toBe(false)
   expect(result.absentRegistry).toEqual([
@@ -150,6 +183,18 @@ it('prints the unresolved inventory and sets a nonzero exit status', async () =>
 
 it('prints the tracked JavaScript scope separately from coverage', async () => {
   const result = await runCli(['--javascript-scope'])
+
+  if (!('active_tool' in result) || !('generated_reproducible' in result)) {
+    throw new Error(
+      'Expected scope report fields active_tool and generated_reproducible',
+    )
+  }
+
+  if (!('active_source' in result) || !('active_test' in result)) {
+    throw new Error(
+      'Expected scope report fields active_source and active_test',
+    )
+  }
 
   expect(result.active_tool).toEqual([modulePath])
   expect(result.generated_reproducible).toEqual([facadeOutput])

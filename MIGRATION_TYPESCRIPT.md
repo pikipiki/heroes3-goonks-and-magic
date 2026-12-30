@@ -79,8 +79,14 @@ Poursuivre les ports locaux pendant la suspension des envois.
 
 ## Reprise immédiate de P09
 
-La préparation sur `379183283` réunit quinze ports et laisse 881 fichiers
-JavaScript actifs. Les 17 suites ciblées précédentes passent avec 154 tests.
+La préparation sur `379183283` réunit vingt et un ports et laisse
+875 fichiers JavaScript actifs. Le dernier groupe conserve 54 cas
+et 678 assertions dans les suites des doubles d’armée et de toucher,
+du rapprochement d’inventaire, du cache visuel, du paquet moteur et
+de l’activation hors ligne. Le compilateur strict, le lint et le
+report des styles hérités passent. Le menu reste différé à 81 lignes
+utiles après typage et gardes.
+Les 17 suites ciblées précédentes passent avec 154 tests.
 Les témoins gardent 34 cas et 954 assertions pour la fixture Canvas,
 19 cas et 60 assertions pour le lanceur navigateur, 6 cas et 577
 assertions pour le CLI CSS, 12 cas et 219 assertions pour Prettier et

@@ -757,6 +757,7 @@
   "tests/quality/wave3-fixture.mts id-length": 5,
   "tests/quality/wave3-fixture.mts id-denylist": 2,
   "tests/quality/writing-rules.test.mts goonk/namedFunctions": 2,
+  "tests/quality/army-panel-fixtures.mts goonk/blankLines": 3,
   "tests/quality/check-dom-css.mts id-length": 1,
   "tests/quality/check-dom-css.mts func-style": 1,
   "tests/quality/check-dom-css.mts goonk/blankLines": 2,
@@ -769,7 +770,11 @@
   "tests/quality/no-hidden-native-ui.mts goonk/namedFunctions": 3,
   "tests/quality/no-hidden-native-ui.mts goonk/blankLines": 13,
   "tests/quality/no-hidden-native-ui.mts func-style": 3,
+  "tests/quality/offline-release-refresh.test.mts goonk/namedFunctions": 2,
+  "tests/quality/scope-reconcile-cli.test.mts id-length": 2,
   "tests/quality/static-server.test.mts func-style": 1,
   "tests/quality/static-server.test.mts goonk/namedFunctions": 9,
-  "tests/quality/static-server.test.mts id-length": 1
+  "tests/quality/static-server.test.mts id-length": 1,
+  "tests/quality/visual-workspace-cache-base.test.mts id-length": 3,
+  "tests/quality/visual-workspace-cache-base.test.mts no-restricted-syntax": 6
 }
