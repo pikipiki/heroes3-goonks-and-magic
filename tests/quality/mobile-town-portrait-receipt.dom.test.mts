@@ -13,7 +13,7 @@ import {
 } from './mobile-user-fixtures.mts'
 import { controlNetworkLimits } from './network-limit-fixture.mts'
 import { sampleTownState } from './town-building-menu-fixtures.mts'
-import { FakeImage, loadAll } from './town-portrait-fixtures.mjs'
+import { FakeImage, loadAll } from './town-portrait-fixtures.mts'
 
 declare const window: {
   readonly goonkMobileState: {

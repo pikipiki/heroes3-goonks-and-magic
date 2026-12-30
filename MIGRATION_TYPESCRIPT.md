@@ -95,8 +95,10 @@ simultanés et deux corrections par fichier.
 
 ## Reprise immédiate de P08 et P09
 
-La préparation sur `379183283` réunit 86 ports et laisse
-810 fichiers JavaScript actifs. Les suites des commandes et
+La préparation sur `379183283` réunit 87 ports et laisse
+809 fichiers JavaScript actifs. Le double du portrait de
+ville et son contexte Canvas sont typés. Neuf cas et
+63 assertions sont préservés chez ses appelants. Les suites des commandes et
 des actions de garnison conservent huit cas et 54 assertions
 Vitest. La suite des immunités de créatures garde quatre cas
 et 32 assertions Node avec son contrôle natif sous UBSan. Les suites des fiches de

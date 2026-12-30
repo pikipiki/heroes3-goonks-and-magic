@@ -12,6 +12,8 @@ import {
 import { townBuildingArt } from './town/building-art.mjs'
 import { eighthTownArt } from './town/eighth/building-art.mjs'
 
+import type { TownPortraitPaintContext } from './town-portrait.types.mts'
+
 export { eighthTownRecruitment } from './town-portrait-labels.mjs'
 export {
   factionPortraitBuildings,
@@ -123,7 +125,7 @@ function createArtwork(
 }
 
 function drawHovered(
-  ctx: CanvasRenderingContext2D,
+  ctx: TownPortraitPaintContext,
   picture: HTMLImageElement,
   building: Artwork['building'],
   outline: HTMLImageElement | null,
@@ -142,7 +144,7 @@ function drawHovered(
 }
 
 const paintNewOutline = (
-  ctx: CanvasRenderingContext2D,
+  ctx: TownPortraitPaintContext,
   picture: HTMLImageElement,
   { x: left, y: top, w: width, h: height, crop }: Artwork['building'],
 ) =>
@@ -187,7 +189,7 @@ export function createTownPortrait(options: TownPortraitOptions) {
   }
 
   function drawArtwork(
-    ctx: CanvasRenderingContext2D,
+    ctx: TownPortraitPaintContext,
     { building, picture, outline }: Artwork,
   ) {
     const image = pictures.ready(picture)
@@ -218,7 +220,7 @@ export function createTownPortrait(options: TownPortraitOptions) {
       newBuilding = buildingId
     },
     paint(
-      ctx: CanvasRenderingContext2D,
+      ctx: TownPortraitPaintContext,
       width: number,
       height: number,
       state: TownState,

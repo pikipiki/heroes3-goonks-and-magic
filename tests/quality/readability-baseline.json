@@ -1443,7 +1443,7 @@
   "tests/quality/test-interaction-policy.mjs goonk/simpleReturns": 1,
   "tests/quality/thieves-guild-comparisons.dom.test.mts goonk/simpleReturns": 1,
   "tests/quality/timed-wait.test.mjs goonk/plainReturnedObjects": 1,
-  "tests/quality/town-portrait-fixtures.mjs goonk/plainReturnedObjects": 6,
+  "tests/quality/town-portrait-fixtures.mts goonk/plainReturnedObjects": 6,
   "tests/quality/town-views.dom.test.mjs goonk/namedSteps": 1,
   "tests/quality/troop-deployment-panel.dom.test.mjs goonk/plainReturnedObjects": 3,
   "tests/quality/troop-panels.dom.test.mjs goonk/plainReturnedObjects": 3,

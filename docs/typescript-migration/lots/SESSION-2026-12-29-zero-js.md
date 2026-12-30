@@ -3361,3 +3361,15 @@ Node, avec le contrôle natif sous UBSan. La préparation atteint
 86 ports et 810 fichiers JavaScript actifs. Le signal navigateur
 hérité est reporté à quantité constante. Le nouveau lot de 20
 fichiers poursuit sa génération en parallèle.
+
+Le double du portrait de ville passe en TypeScript. Le contexte
+Canvas décrit les seules méthodes et propriétés utilisées pour
+le dessin. Les trois suites appelantes gardent neuf cas et 63
+assertions. Les AST exécutables du dessin et du double ne
+changent pas. Les deux signaux hérités et les six diagnostics
+de lisibilité suivent le fichier. La préparation atteint 87
+ports et 809 fichiers JavaScript actifs.
+
+Le candidat du catalogue de sorts conserve ses trois cas au
+rejeu. Le ternaire imbriqué reste bloquant au lint. Cette
+source reste en JavaScript dans l’attente d’un port compatible.

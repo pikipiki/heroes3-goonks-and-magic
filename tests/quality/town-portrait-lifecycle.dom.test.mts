@@ -7,7 +7,9 @@ import {
   loadAll,
   mountPortrait,
   paintContext,
-} from './town-portrait-fixtures.mjs'
+} from './town-portrait-fixtures.mts'
+
+import type { TownState } from '../../src/browser/town-portrait-layout.mts'
 
 type PaintContext = ReturnType<typeof paintContext>
 
@@ -24,7 +26,7 @@ interface Portrait {
     context: PaintContext,
     width: number,
     height: number,
-    state: unknown,
+    state: TownState,
     enabled: boolean,
   ): boolean
 }
@@ -58,7 +60,7 @@ it('remounts the town controls without retaining listeners or replacing the canv
   ])
   const view: PortraitView = mountPortrait(createTownPortrait, town)
 
-  const draw = (state: unknown): boolean =>
+  const draw = (state: TownState): boolean =>
     view.portrait.paint(context, 390, 700, state, true)
 
   draw(town)

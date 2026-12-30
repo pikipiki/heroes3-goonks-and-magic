@@ -14815,10 +14815,11 @@
       "assertionTraceSha256": "aa28a38465067b3f2a00ef2c62d6cc030ad2e7f57a6dae0abecdc66ddfbbbd91"
     }
   },
-  "tests/quality/town-portrait-fixtures.mjs": {
-    "evidence": "tests/quality/mobile-town-portrait-receipt.dom.test.mjs:9 (import); tests/quality/town-portrait-paint.dom.test.mjs:10 (import); classification evidence, execution proof separate",
+  "tests/quality/town-portrait-fixtures.mts": {
+    "evidence": "Port mécanique avec AST identique. Neuf cas et 63 assertions Vitest préservés chez les appelants.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/town-portrait-fixtures.mjs"
   },
   "tests/quality/town-portrait-layout.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
@@ -21283,7 +21284,7 @@
     "javascriptPredecessor": "tests/quality/town-portrait-lifecycle.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "f7066bdf531b1a28735c34c62e970a2fadf63579acb96bdb72960302d7bb083d",
-      "candidateSha256": "ef2eca8d5c040e5de6f215a16d1d5838c88be87df9bb5729725f18d0ae0e3c1d",
+      "candidateSha256": "bccdb771991d15dd448a98c1ea7e5837fa62797f71cbcc5076ac80124ca76177",
       "tests": 1,
       "assertionTraceSha256": "50d8fa36accdfdab775ce87e93260b6001097240fbf0f36b035c694cedcfef01"
     }
