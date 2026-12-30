@@ -3788,3 +3788,7 @@ fichiers respectent maintenant les règles sans hausse d’aucune référence, e
 la matrice compte la fonction « Choisir l’affichage 3D des villes ». Les 544
 tests ciblés passent. Prochaine action : relancer le précontrôle, qualifier
 le même SHA, puis publier en un seul commit de fusion, 3D éteinte.
+
+Le précontrôle 52856986659 passe tout sauf `check:dom`, dernière étape des
+suites : il prenait la limite basse du cadrage de la caméra pour un élément
+caché. Cette limite s’appelle maintenant `ground`. Valeurs inchangées.

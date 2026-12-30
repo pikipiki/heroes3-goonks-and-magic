@@ -13,8 +13,8 @@ const LEAN_ACROSS = 105
 const LEAN_UPWARD = 70
 const LEAN_LIMIT = 1.2
 
-const PORTRAIT = { top: -150, bottom: PICTURE_HEIGHT, eye: 1, lean: 1 }
-const LANDSCAPE = { top: -262, bottom: 1478, eye: 0.56, lean: 0.5 }
+const PORTRAIT = { sky: -150, ground: PICTURE_HEIGHT, eye: 1, lean: 1 }
+const LANDSCAPE = { sky: -262, ground: 1478, eye: 0.56, lean: 0.5 }
 
 const RIGHT: Vector = [1, 0, 0]
 const UPWARD: Vector = [0, 1, 0]
@@ -26,8 +26,8 @@ function limitLean(lean: number): number {
 
 export function townCamera({ aspect, lean }: TownView): CameraFrame {
   const framing = aspect > 1 ? LANDSCAPE : PORTRAIT
-  const bottom = HORIZON + (framing.bottom - HORIZON) * framing.eye
-  const halfHeight = Math.max(HALF_WIDTH / aspect, (bottom - framing.top) / 2)
+  const bottom = HORIZON + (framing.ground - HORIZON) * framing.eye
+  const halfHeight = Math.max(HALF_WIDTH / aspect, (bottom - framing.sky) / 2)
   const halfWidth = halfHeight * aspect
   const across = limitLean(lean.x) * LEAN_ACROSS * framing.lean
   const upward = limitLean(lean.y) * LEAN_UPWARD * framing.lean
