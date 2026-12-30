@@ -40,8 +40,9 @@ Les fixtures des réponses de campagne et des accusés de notification
 sont également portées. Les 18 cas G2 et de contrôle des scripts
 embarqués passent avec les deux fixtures typées. Six suites de la sixième vague ont rejoint la préparation après rejeu.
 La passe mécanique en ajoute trois. Les 18 cas ciblés gardent
-les mêmes noms et résultats. G0 compte 1029 fichiers JavaScript
-actifs sur cette préparation.
+les mêmes noms et résultats. Deux témoins G2 de stockage et de
+transfert d’armée sont aussi portés. G0 compte 1027 fichiers
+JavaScript actifs sur cette préparation.
 Attendre Pages et Safari pour le lot de 93 ports avant de rattacher
 ce travail à la révision publiée.
 

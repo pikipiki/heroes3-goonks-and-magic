@@ -688,7 +688,7 @@
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
-        "work/browser-tests/qualify-storage-navigation-actions.mjs",
+        "work/browser-tests/qualify-storage-navigation-actions.mts",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
       ]
@@ -800,7 +800,8 @@
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
-        "work/browser-tests/qualify-town-transfer-action.mjs",
+        "work/browser-tests/qualify-town-transfer-action.mts",
+        "work/browser-tests/qualify-town-transfer-action.types.mts",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
       ]

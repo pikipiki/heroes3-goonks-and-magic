@@ -15,7 +15,7 @@ import {
   initialArmyTown,
   afterArmyTransfer,
   observeArmyTransfer,
-} from './qualify-town-transfer-action.mjs'
+} from './qualify-town-transfer-action.mts'
 
 const [workspace, reference, output] = process.argv.slice(2)
 const origin = 'http://localhost'

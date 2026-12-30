@@ -1,5 +1,9 @@
 import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 
+import type { Buffer } from 'node:buffer'
+import type { Page } from 'playwright'
+import type { ArmyTransferBoundary } from './qualify-town-transfer-action.types.mts'
+
 const royalPikeman = { id: 20, name: 'Royal Pikeman', count: 40 }
 const archer = { id: 21, name: 'Archer', count: 1 }
 const garrison = {
@@ -33,7 +37,11 @@ export const afterArmyTransfer = {
   ],
 }
 
-export async function observeArmyTransfer(page, boundary, capture) {
+export async function observeArmyTransfer(
+  page: Page,
+  boundary: ArmyTransferBoundary,
+  capture: () => Promise<Buffer>,
+): Promise<Record<string, Buffer>> {
   await expect(
     page.getByRole('button', { name: /^(Construire|Build)$/ }),
   ).toBeVisible()

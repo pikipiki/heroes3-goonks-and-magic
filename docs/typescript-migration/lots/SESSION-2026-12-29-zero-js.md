@@ -2284,3 +2284,13 @@ le transport TypeScript depuis sa configuration habituelle. G0 et
 le contrôle des références passent. La branche prépare 1029
 fichiers JavaScript actifs. Poursuivre les vagues et grouper la
 qualification après le lot déjà publié.
+
+Les actions des témoins G2 de navigation du stockage et de transfert
+d’armée passent en TypeScript avec les mêmes AST exécutables.
+Les 17 cas du registre G2 et de la qualification conservent leurs
+noms et résultats. Les scripts de comparaison et leurs dépendances
+G2 suivent les nouveaux chemins. Le strict et G0 passent. La
+préparation compte 1027 fichiers JavaScript actifs. Les deux
+comparaisons navigateur restent à rejouer sur le prochain lot complet.
+La dixième vague distincte est préparée avec 50 fichiers et 322 cas
+de référence. Elle attend la réconciliation de la neuvième.

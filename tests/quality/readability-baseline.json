@@ -1913,10 +1913,8 @@
   "work/browser-tests/qualify-hosting-mobile.mjs goonk/namedSteps": 1,
   "work/browser-tests/qualify-hosting-mobile.mjs goonk/plainReturnedObjects": 1,
   "work/browser-tests/qualify-sprite-outline.mjs goonk/namedConditions": 1,
-  "work/browser-tests/qualify-storage-navigation-actions.mjs goonk/plainReturnedObjects": 1,
   "work/browser-tests/qualify-town-recruitment-action.mjs goonk/plainReturnedObjects": 1,
   "work/browser-tests/qualify-town-recruitment-states.mts goonk/plainReturnedObjects": 1,
-  "work/browser-tests/qualify-town-transfer-action.mjs goonk/plainReturnedObjects": 1,
   "work/browser-tests/quick-gestures-e2e.mjs goonk/namedConditions": 1,
   "work/browser-tests/random-map-native-e2e.mjs no-implicit-coercion": 3,
   "work/browser-tests/recruitment-batch-native-e2e.mjs goonk/namedConditions": 3,
@@ -2477,5 +2475,7 @@
   "work/browser-tests/worker-coverage.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/verify-coverage-contract.test.mts goonk/plainReturnedObjects": 1,
   "tests/quality/visual-queue-store-extra.test.mts goonk/plainReturnedObjects": 1,
-  "tests/quality/vitest-unit-transport.mts goonk/namedConditions": 1
+  "tests/quality/vitest-unit-transport.mts goonk/namedConditions": 1,
+  "work/browser-tests/qualify-storage-navigation-actions.mts goonk/plainReturnedObjects": 1,
+  "work/browser-tests/qualify-town-transfer-action.mts goonk/plainReturnedObjects": 1
 }

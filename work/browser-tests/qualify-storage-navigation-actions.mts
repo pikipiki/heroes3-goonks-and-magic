@@ -1,5 +1,8 @@
 import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 
+import type { Buffer } from 'node:buffer'
+import type { Locator, Page } from 'playwright'
+
 const labels = {
   toggle: /^(Menu du jeu|Game menu)$/,
   storage: /^(Stockage du jeu|Game storage)$/,
@@ -11,14 +14,19 @@ const labels = {
   clear: /^(Libérer l’espace du jeu|Free up game storage)$/,
 }
 
-async function expectStorageSizes(root) {
+async function expectStorageSizes(root: Locator): Promise<void> {
   await expect(root.getByText(/^8\s(?:kB|Ko|ko|KB|KiB)$/i)).toBeVisible()
   await expect(
     root.getByText(/^2\s(?:kB|Ko|ko|KB|KiB) · 1 (?:fichier|file)$/i),
   ).toBeVisible()
 }
 
-export async function observeStorageNavigation(page, origin, reads, capture) {
+export async function observeStorageNavigation(
+  page: Page,
+  origin: string,
+  reads: readonly string[],
+  capture: () => Promise<Buffer>,
+): Promise<Record<string, Buffer>> {
   await page.getByRole('button', { name: labels.toggle }).tap()
   const menu = page.getByRole('dialog', { name: /^(?:Heroes|Héros) Goonk$/ })
   const storage = menu.getByRole('button', { name: labels.storage })
