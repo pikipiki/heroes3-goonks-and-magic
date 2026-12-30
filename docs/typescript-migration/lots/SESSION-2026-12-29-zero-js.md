@@ -2064,3 +2064,22 @@ Le parcours du joueur sans héros ni ville passe le strict après
 annotation des paramètres. Il reste refusé par le contrôle des
 types non sûrs aux frontières du jeu natif et des aides de prise
 de siège. Reprendre ces contrats avant de reproposer le parcours.
+
+Le [précontrôle public](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52642031706)
+est vert sur `164ff9d0a`, avec les suites, les huit mesures et
+le rapprochement G0. Le reçu de couverture préliminaire est
+`18195158673`. La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52643738720)
+tourne sur le même SHA, avec le contrôle du précontrôle déjà vert.
+Attendre la qualification et l’artefact exact avant publication.
+La dernière version vérifiée en ligne reste `de105178`.
+
+La neuvième vague P09 est prête localement dans
+`/private/tmp/goonk-261229-deepseek-flash-v3/vague50-lot-neuvieme`.
+Elle regroupe 50 suites disjointes et 266 cas sans saut.
+Les cinq suites ERA ajoutées conservent 46 cas et utilisent
+le pack TUM local au commit `120d8a6f` avec son archive vérifiée.
+Le contrôle d’archive du site réussit ses quatre cas après
+préparation du paquet moteur versionné. Le lanceur local
+`rejouer-avec-temoins.sh` prépare ces mêmes entrées au rejeu.
+Les diagnostics du compilateur et les signatures sont dans les
+offres préparées. Aucun envoi de cette vague n’a été déclenché.
