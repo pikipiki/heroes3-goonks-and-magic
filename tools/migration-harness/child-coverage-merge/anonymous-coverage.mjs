@@ -3,16 +3,11 @@
 // invocation may be explicitly accounted for. The shape does not prove origin.
 import { createHash } from 'node:crypto'
 
-import type { AnonymousRecord, ObservedScript } from './anonymous-coverage.types.mts'
-
-export function anonymousProof(
-  scripts: readonly ObservedScript[],
-  hasBoundLintContext: boolean,
-): AnonymousRecord[] {
+export function anonymousProof(scripts, hasBoundLintContext) {
   const anonymous = scripts.filter(script=>script.url==='')
   if (!anonymous.length) return []
   if (!hasBoundLintContext) throw new Error('anonymous script outside bound lint invocation')
-  const ids = new Set<string>()
+  const ids = new Set()
   return anonymous.map(script=>{
     const functions=script.functions
     if (typeof script.scriptId!=='string' || !/^\d+$/u.test(script.scriptId) || ids.has(script.scriptId) || scripts.filter(s=>s.scriptId===script.scriptId).length!==1 || !Array.isArray(functions) || functions.length!==3 || functions.map(f=>f.functionName).join('|')!=='||validate') throw new Error('unexpected anonymous validator shape')

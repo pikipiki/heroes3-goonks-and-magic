@@ -2878,7 +2878,7 @@
       "scripts/browser-module-resolution.mts",
       "tests/quality/compare-screen-matrix.mjs",
       "tests/quality/storybook-pixels.mjs",
-      "tests/quality/visual-changes.mts",
+      "tests/quality/visual-changes.mjs",
       "tests/quality/visual/ci-impact.mjs",
       "tests/quality/visual/css-impact.mjs",
       "tests/quality/visual/dependency-map.mjs",
@@ -2931,7 +2931,7 @@
     "compare-army-upgrade-quotes": [
       "tests/quality/compare-army-upgrade-quotes.mjs",
       "tests/quality/storybook-pixels.mjs",
-      "tests/quality/visual-changes.mts",
+      "tests/quality/visual-changes.mjs",
       "tests/quality/visual/pixel-tolerance.mjs",
       "work/browser-tests/silent-audio.mjs",
       "work/browser-tests/stable-capture.mjs"
@@ -2939,7 +2939,7 @@
     "compare-session-recovery": [
       "tests/quality/compare-session-recovery.mjs",
       "tests/quality/storybook-pixels.mjs",
-      "tests/quality/visual-changes.mts",
+      "tests/quality/visual-changes.mjs",
       "tests/quality/visual/pixel-tolerance.mjs",
       "work/browser-tests/adventure-loading-screen-cases.mjs",
       "work/browser-tests/battle-camera-screen-cases.mjs",
@@ -2979,7 +2979,7 @@
       "tests/quality/boot-install-fixture.mjs",
       "tests/quality/compare-temporary-boot.mjs",
       "tests/quality/storybook-pixels.mjs",
-      "tests/quality/visual-changes.mts",
+      "tests/quality/visual-changes.mjs",
       "tests/quality/visual/pixel-tolerance.mjs",
       "work/browser-tests/silent-audio.mjs",
       "work/browser-tests/stable-capture.mjs"

@@ -9,7 +9,7 @@ import libCoverage from 'istanbul-lib-coverage'
 import libReport from 'istanbul-lib-report'
 import reports from 'istanbul-reports'
 import { ignoredConfigAlias } from './eslint-config-alias.mjs'
-import { anonymousProof } from './anonymous-coverage.mts'
+import { anonymousProof } from './anonymous-coverage.mjs'
 
 const digest = value => createHash('sha256').update(value).digest('hex')
 const decoder = new TextDecoder('utf-8', { fatal: true })

@@ -15058,13 +15058,6 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tools/migration-harness/child-coverage-merge/anonymous-coverage.mts": {
-    "control": "vitest",
-    "evidence": "Port mécanique avec AST identique et rejeu ciblé des contrats de couverture.",
-    "owner": "migration",
-    "role": "active_tool",
-    "javascriptPredecessor": "tools/migration-harness/child-coverage-merge/anonymous-coverage.mjs"
-  },
   "tools/migration-harness/child-coverage-merge/anonymous-coverage.test.mts": {
     "evidence": "Rejeu Node ciblé. Un cas et huit assertions identiques.",
     "owner": "migration",
@@ -15072,9 +15065,9 @@
     "javascriptPredecessor": "tools/migration-harness/child-coverage-merge/anonymous-coverage.test.mjs",
     "guardedReplay": {
       "originalSha256": "57743dbb10b1a5d5ea179cc66ae13f10ae4191ad3b46bb0c9aec3d0b2e7acf34",
-      "candidateSha256": "eedbe0952cd4cd835b7ad0296bea6c6919b83921fcb61fb0fecb2998201aa7be",
+      "candidateSha256": "461a9e43d4e5f602c04e505f0debf062050a26cd2ca425ca297f06f9a2802ac6",
       "tests": 1,
-      "assertionTraceSha256": "64a90717e480b7b774dd948dcf21074b7da819eb6d0559358af2f009e9ea8614"
+      "assertionTraceSha256": "235aa1136661e579685a1ef633d2b8b29008891bf472fb58985d8a69c22d9cbc"
     }
   },
   "tools/migration-harness/child-coverage-merge/child-merge.mjs": {
@@ -20992,13 +20985,6 @@
       "assertionTraceSha256": "01b81c127ab9944a3e941391b3e7062cea748742dc94c29fca68ae4ba04b0684"
     }
   },
-  "tests/quality/visual-changes.mts": {
-    "control": "vitest",
-    "evidence": "AST identique après effacement des types. Rejeu des comparateurs et de la qualification visuelle à assertions constantes.",
-    "owner": "quality",
-    "role": "active_tool",
-    "javascriptPredecessor": "tests/quality/visual-changes.mjs"
-  },
   "tests/quality/hosted-library-code-interactions.mjs": {
     "evidence": "tests/quality/compare-hosted-library.mjs:10 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -22226,5 +22212,17 @@
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
+  },
+  "tools/migration-harness/child-coverage-merge/anonymous-coverage.mjs": {
+    "control": "vitest",
+    "evidence": "strict source-bound CLI coverage replay helper; remains measured in diagnostic backlog until independently qualified",
+    "owner": "migration",
+    "role": "active_tool"
+  },
+  "tests/quality/visual-changes.mjs": {
+    "control": "vitest",
+    "evidence": "tests/quality/compare-army-upgrade-quotes.mjs:8 (import); tests/quality/compare-hosted-library.mjs:8 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool"
   }
 }

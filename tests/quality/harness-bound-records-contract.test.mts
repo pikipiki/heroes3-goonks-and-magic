@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { expect, test } from 'vitest'
-import { anonymousProof } from '../../tools/migration-harness/child-coverage-merge/anonymous-coverage.mts'
+import { anonymousProof } from '../../tools/migration-harness/child-coverage-merge/anonymous-coverage.mjs'
 import { ignoredConfigAlias } from '../../tools/migration-harness/child-coverage-merge/eslint-config-alias.mjs'
 
 interface FunctionRecord {

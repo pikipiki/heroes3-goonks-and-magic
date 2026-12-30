@@ -3737,3 +3737,23 @@ huit renommages et l’import de progression-screen-cases.types.mts.
 Aucun contrôle ni témoin retiré. Les 17 tests des deux registres
 passent avec 816 assertions. Vérifier le nouveau précontrôle de la
 branche `preflight/p08-p09-148-261230` au SHA corrigé avant qualify.
+
+### Candidat de 146 conversions après rapprochement natif
+
+Claude prend en charge la 3D sur une branche distincte. Continuer P08
+et P09, anciens tests compris, sans intervenir sur la 3D.
+
+Le précontrôle 52793374385 passe les suites et les huit groupes Vitest.
+Le rapprochement 163417657065 refuse cinq comparateurs, child-merge,
+merge-actual-cli et rule-recompose. Les imports de visual-changes et
+anonymous-coverage avaient changé. Conserver leurs ports sur `4422a276c`
+pour une mesure native complète des consommateurs. Les sept premiers
+consommateurs retrouvent les octets qualifiés de `05601760d`. Le dernier
+correspond à la mesure native 52715100782. Aucun seuil modifié.
+Le test des scripts anonymes reste en TypeScript avec un cas et huit
+assertions identiques. Les 27 tests ciblés passent avec TypeScript
+strict et le lint. Le registre reconnaît les 146 renommages. Les 1 063
+fichiers gelés restent intacts. Reprendre le précontrôle de
+`preflight/p08-p09-146-261230`, puis qualifier le SHA exact après succès.
+Préparation suivante séparée sur `migration/p08-p09-apres-148-261230`.
+La rattacher à la version publiée avant de qualifier le prochain lot.
