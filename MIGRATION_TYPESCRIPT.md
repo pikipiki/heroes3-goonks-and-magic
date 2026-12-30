@@ -81,8 +81,12 @@ Poursuivre les ports locaux pendant la suspension des envois.
 
 ## Reprise immédiate de P09
 
-La préparation sur `379183283` réunit 47 ports et laisse
-849 fichiers JavaScript actifs. Le double de l’environnement mobile
+La préparation sur `379183283` réunit 49 ports et laisse
+847 fichiers JavaScript actifs. Les suites de carte et
+d’amélioration des troupes conservent 8 cas et 49 assertions.
+La CLI ERA est différée après des écarts de lint sur la source.
+
+Le double de l’environnement mobile
 conserve ses deux signaux. Les 75 importeurs passent au chemin
 TypeScript. Le rejeu des 77 suites garde 272 cas et 1 710 assertions.
 

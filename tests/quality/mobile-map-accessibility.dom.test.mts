@@ -21,12 +21,15 @@ import {
   topBar,
   touchGestures,
 } from './mobile-user-fixtures.mts'
+import { required } from '../../src/browser/required-value.mts'
 
-let env
-let root
-let scene
-let navigation
-let player
+import type { BrowserEnvironment } from './mobile-fixtures.mts'
+
+let env: BrowserEnvironment
+let root: HTMLElement
+let scene: HTMLElement
+let navigation: HTMLElement
+let player: ReturnType<typeof playerControls>
 
 beforeAll(async () => {
   vi.useFakeTimers()
@@ -54,10 +57,10 @@ afterAll(() => {
   document.body.replaceChildren()
 })
 
-const overview = () =>
+const overview: () => HTMLElement | null = () =>
   screen.queryByLabelText(/^(?:Vue d’ensemble|(?:Map|Town) overview)/u)
 
-it('labels the English aerial view and restores hero centering after its receipt', async () => {
+it('labels the English aerial view and restores hero centering after its receipt', async (): Promise<void> => {
   const command = env.runtime._vcmiMobileCommand
   const previousLanguage = localeSession.language
 
@@ -85,17 +88,17 @@ it('labels the English aerial view and restores hero centering after its receipt
   }
 })
 
-it('leaves overview keys alone until the map has a drawable region', async () => {
+it('leaves overview keys alone until the map has a drawable region', async (): Promise<void> => {
   const pointer = env.runtime._vcmiMobilePointer
-  const pageKeys = vi.fn()
+  const pageKeys = vi.fn<(event: KeyboardEvent) => void>()
 
-  const pressOverviewKey = async (key) => {
-    overview().focus()
+  const pressOverviewKey: (key: string) => Promise<boolean> = async (key) => {
+    required(overview(), 'map overview').focus()
     window.addEventListener('keydown', pageKeys, { capture: true })
     await player.user.keyboard(`{${key}}`)
     window.removeEventListener('keydown', pageKeys, { capture: true })
 
-    const [event] = pageKeys.mock.lastCall
+    const [event] = required(pageKeys.mock.lastCall, 'overview key event')
 
     return event.defaultPrevented
   }
@@ -108,7 +111,7 @@ it('leaves overview keys alone until the map has a drawable region', async () =>
   sendState(sampleMapState, env)
   env.runFrame(2300)
   pointer.mockClear()
-  overview().focus()
+  required(overview(), 'map overview').focus()
   setElementSize(scene, 844, 342, 48, 0)
   vi.advanceTimersByTime(450)
   sendState({ ...sampleMapState, mode: 'town' }, env)
@@ -142,7 +145,7 @@ it('leaves overview keys alone until the map has a drawable region', async () =>
   )
 })
 
-it('ignores a tap in the minimap border and centers the playable region', async () => {
+it('ignores a tap in the minimap border and centers the playable region', async (): Promise<void> => {
   const pointer = env.runtime._vcmiMobilePointer
   const mapOverview = {
     ...sampleMapState.mapOverview,
@@ -152,7 +155,10 @@ it('ignores a tap in the minimap border and centers the playable region', async 
   sendState({ ...sampleMapState, mapOverview }, env)
   pointer.mockClear()
 
-  const finger = touchGestures(player.user, overview())
+  const finger = touchGestures(
+    player.user,
+    required(overview(), 'map overview'),
+  )
 
   await finger.press(120, 54)
 
@@ -166,7 +172,7 @@ it('ignores a tap in the minimap border and centers the playable region', async 
   await finger.release(120, 168)
 })
 
-it('keeps the map canvas and hero focus when changing battle loss estimates', () => {
+it('keeps the map canvas and hero focus when changing battle loss estimates', (): void => {
   sendState(sampleMapState, env)
 
   const command = env.runtime._vcmiMobileCommand
@@ -189,12 +195,13 @@ it('keeps the map canvas and hero focus when changing battle loss estimates', ()
   }
 })
 
-it('explains an empty town list before opening the first town on the map', async () => {
+it('explains an empty town list before opening the first town on the map', async (): Promise<void> => {
   const command = env.runtime._vcmiMobileCommand
 
-  const openTowns = () => player.choose(navigation, 'Villes')
+  const openTowns: () => Promise<void> = () =>
+    player.choose(navigation, 'Villes')
 
-  const sheet = () => screen.queryByRole('dialog')
+  const sheet: () => HTMLElement | null = () => screen.queryByRole('dialog')
 
   const map = { ...sampleMapState, towns: undefined }
 
@@ -203,7 +210,16 @@ it('explains an empty town list before opening the first town on the map', async
   await openTowns()
 
   expect(root.dataset.sheet).toBe('towns')
-  expect(within(sheet()).getByText('Aucun élément disponible.')).toBeTruthy()
+
+  const visibleTownList = sheet()
+
+  if (visibleTownList === null) {
+    throw new Error('Missing fixture town list')
+  }
+
+  expect(
+    within(visibleTownList).getByText('Aucun élément disponible.'),
+  ).toBeTruthy()
   expect(command).not.toHaveBeenCalled()
 
   await player.press('Fermer')

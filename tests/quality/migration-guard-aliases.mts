@@ -9,7 +9,10 @@ import type {
   Statement,
 } from 'typescript'
 
-import type { GuardEdit } from './migration-guard-aliases.types.mts'
+import type {
+  GuardEdit,
+  TrustedInitialCalls,
+} from './migration-guard-aliases.types.mts'
 
 function identifiers(root: Node, name: string): typescript.Identifier[] {
   const matches: typescript.Identifier[] = []
@@ -36,7 +39,11 @@ function callsNamedMethod(name: typescript.Identifier): boolean {
   return invoked && parent.parent.expression === parent
 }
 
-function trustedVitestImport(root: SourceFile, symbol: string): boolean {
+function trustedNamedImport(
+  root: SourceFile,
+  symbol: string,
+  moduleName: string,
+): boolean {
   const names = identifiers(root, symbol)
   const bindings = names.filter((name) =>
     typescript.isImportSpecifier(name.parent),
@@ -53,11 +60,12 @@ function trustedVitestImport(root: SourceFile, symbol: string): boolean {
 
   const declaration = specifier.parent.parent.parent
   const path = declaration.moduleSpecifier
-  const fromVitest = typescript.isStringLiteral(path) && path.text === 'vitest'
+  const fromTrustedModule =
+    typescript.isStringLiteral(path) && path.text === moduleName
   const valueBinding =
     !specifier.isTypeOnly && !specifier.parent.parent.isTypeOnly
   const unaliased = !specifier.propertyName && specifier.name === binding
-  const validBinding = fromVitest && valueBinding && unaliased
+  const validBinding = fromTrustedModule && valueBinding && unaliased
   if (!validBinding) {
     return false
   }
@@ -134,23 +142,26 @@ export function checksVitestMock(
   }
 
   return (
-    isReference(value) && trustedVitestImport(expression.getSourceFile(), 'vi')
+    isReference(value) &&
+    trustedNamedImport(expression.getSourceFile(), 'vi', 'vitest')
   )
 }
 
-function trustedAssertionCall(
+function trustedInitialArgument(
   callable: Expression,
-  trustedExpect: boolean,
-  trustedAssert: boolean,
+  trusted: TrustedInitialCalls,
 ): boolean {
   if (typescript.isIdentifier(callable)) {
-    return trustedExpect && callable.text === 'expect'
+    const isExpect = trusted.expect && callable.text === 'expect'
+    const isWithin = trusted.within && callable.text === 'within'
+
+    return isExpect || isWithin
   }
 
   const method =
     typescript.isPropertyAccessExpression(callable) &&
     !typescript.isOptionalChain(callable)
-  if (!trustedAssert || !method) {
+  if (!trusted.assert || !method) {
     return false
   }
 
@@ -161,47 +172,42 @@ function trustedAssertionCall(
 
 function firstValue(
   expression: Expression,
-  trustedExpect: boolean,
-  trustedAssert: boolean,
+  trusted: TrustedInitialCalls,
 ): Expression {
   if (
     typescript.isPropertyAccessExpression(expression) ||
     typescript.isElementAccessExpression(expression)
   ) {
-    return firstValue(expression.expression, trustedExpect, trustedAssert)
+    return firstValue(expression.expression, trusted)
   }
 
   if (typescript.isParenthesizedExpression(expression)) {
-    return firstValue(expression.expression, trustedExpect, trustedAssert)
+    return firstValue(expression.expression, trusted)
   }
 
   if (typescript.isArrayLiteralExpression(expression)) {
     const [first] = expression.elements
 
-    return first === undefined
-      ? expression
-      : firstValue(first, trustedExpect, trustedAssert)
+    return first === undefined ? expression : firstValue(first, trusted)
   }
 
   if (typescript.isSpreadElement(expression)) {
-    return firstValue(expression.expression, trustedExpect, trustedAssert)
+    return firstValue(expression.expression, trusted)
   }
 
   if (typescript.isCallExpression(expression)) {
     const callable = expression.expression
     const [argument] = expression.arguments
-    const canReadArgument = trustedAssertionCall(
-      callable,
-      trustedExpect,
-      trustedAssert,
-    )
+    const canReadArgument =
+      !typescript.isOptionalChain(expression) &&
+      trustedInitialArgument(callable, trusted)
     const plainArgument = argument && !typescript.isSpreadElement(argument)
     if (canReadArgument && plainArgument) {
-      return firstValue(argument, trustedExpect, trustedAssert)
+      return firstValue(argument, trusted)
     }
 
     if (!typescript.isIdentifier(callable)) {
-      return firstValue(callable, trustedExpect, trustedAssert)
+      return firstValue(callable, trusted)
     }
   }
 
@@ -305,10 +311,12 @@ export function additionalGuardAliasEdits(
     .map(localInitializer)
   const safeKey = fixedStringKey(initializer, usage, next, preceding)
   const expression = statementValue(next)
-  const trustedExpect = trustedVitestImport(proposed, 'expect')
-  const trustedAssert = importedNodeAssert(proposed)
-  const firstUsage =
-    expression && firstValue(expression, trustedExpect, trustedAssert)
+  const trusted = {
+    expect: trustedNamedImport(proposed, 'expect', 'vitest'),
+    assert: importedNodeAssert(proposed),
+    within: trustedNamedImport(proposed, 'within', 'storybook/test'),
+  }
+  const firstUsage = expression && firstValue(expression, trusted)
   if (firstUsage !== usage && !safeKey) {
     return []
   }

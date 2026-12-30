@@ -13020,10 +13020,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-army-upgrade-entry.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/mobile-army-upgrade-entry.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 3 cas et 22 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-army-upgrade-entry.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "6376ee7b7917f3332e6d8b47763d37d740c90c5e34ab6fe417ee9f1341d18211",
+      "candidateSha256": "62caf0377b107c5cf2a35f621bd8622ba7e7416e1bcfe371ff988f992323d8cf",
+      "tests": 3,
+      "assertionTraceSha256": "14b4e9b79168f2817bd6abec1d68e32b7e1269c9f0e5b2842dbeec17a245743d"
+    }
   },
   "tests/quality/mobile-battle-and-gestures.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
@@ -13170,10 +13177,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-map-accessibility.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/mobile-map-accessibility.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 5 cas et 27 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-map-accessibility.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "8be83408c53233e475630c2f48431a91cb8236d8faf08d303b9892a8d671585d",
+      "candidateSha256": "f28963634725f4016a9b5d3becd61c32544a8a5df3c4264b9a5a0df021aaafa2",
+      "tests": 5,
+      "assertionTraceSha256": "1ab787964d53443f2e7a34c3463e7997e39f22331a278e518effb0ab76344096"
+    }
   },
   "tests/quality/mobile-map-pinch-release.dom.test.mts": {
     "evidence": "Rejeu Vitest avec 1 cas et 7 assertions préservés.",
@@ -20595,6 +20609,11 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Cas d’acceptation et de refus de gardes dans le harnais."
+  },
+  "tests/quality/migration-narrowing-query-guards.test.mts": {
+    "evidence": "Contrôle Vitest des gardes sur les requêtes Storybook, des appels facultatifs et des liaisons non reconnues.",
+    "owner": "quality",
+    "role": "active_test"
   },
   "tests/quality/cpp-comment-cli-guard.test.mts": {
     "role": "active_test",

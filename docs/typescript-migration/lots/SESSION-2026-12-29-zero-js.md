@@ -3145,3 +3145,15 @@ par les seules capacités utilisées par le double. Les 75 importeurs
 migrent par extension seule. Les reçus des tests déjà convertis
 suivent ce changement après le rejeu. Les deux signaux hérités,
 le strict, le lint et le périmètre restent verts.
+
+Les tests de carte et d’amélioration de troupes portent la
+préparation à 49 ports et 847 fichiers JavaScript actifs. Les deux
+suites Vitest conservent 8 cas et 49 assertions. Le validateur trace
+l’ordre d’évaluation jusque dans le premier argument de `within`
+importée depuis `storybook/test`. Ses 33 cas couvrent aussi les
+liaisons différentes et l’appel optionnel.
+
+La commande ERA est différée. Son brouillon strict et ses rejeux
+Vitest et Node conservent cinq cas et 26 assertions. Le lint signale
+des écarts lorsque la source quitte `scripts/era-bridge`, à résoudre
+avant d’intégrer cette conversion.
