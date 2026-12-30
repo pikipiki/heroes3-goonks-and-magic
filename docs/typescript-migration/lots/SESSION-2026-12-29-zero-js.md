@@ -3792,3 +3792,10 @@ le même SHA, puis publier en un seul commit de fusion, 3D éteinte.
 Le précontrôle 52856986659 passe tout sauf `check:dom`, dernière étape des
 suites : il prenait la limite basse du cadrage de la caméra pour un élément
 caché. Cette limite s’appelle maintenant `ground`. Valeurs inchangées.
+
+Le précontrôle 52858490981 et la qualification 52861628941 passent sur
+`65ce4d58a2a8554c21b13d7a6e9920f313cfcf44`, avec 1178 modules couverts. Franky a
+accordé la publication sur `main`, 3D éteinte. Elle tient en un seul commit
+de fusion : `git revert -m 1` suffit pour tout retirer. Prochaine action :
+vérifier Pages et l’essai iPhone, puis attendre l’essai de Franky sur ses
+téléphones avant R05 et R06.
