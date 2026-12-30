@@ -150,7 +150,7 @@ it('distinguishes the root Node discovery globs for JavaScript and TypeScript', 
 it('recognizes migrated browser journeys through the retry runner', () => {
   const file = 'work/browser-tests/map-rail-fit-e2e.mts'
   const wrapper = calledControls(
-    'node work/browser-tests/retry-browser-crash.mjs work/browser-tests/map-rail-fit-e2e.mjs',
+    'node work/browser-tests/retry-browser-crash.mts work/browser-tests/map-rail-fit-e2e.mjs',
     context,
   )
   const legacy = calledControls(

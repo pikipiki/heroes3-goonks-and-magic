@@ -2165,7 +2165,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hero-exchange-held-receipt.dom.test.mjs",
+            "file": "tests/quality/hero-exchange-held-receipt.dom.test.mts",
             "test": "keeps the original exchange locked while a campaign receipt is still pending"
           }
         ]
@@ -2604,7 +2604,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/town-portrait-lifecycle.dom.test.mjs",
+            "file": "tests/quality/town-portrait-lifecycle.dom.test.mts",
             "test": "remounts the town controls without retaining listeners or replacing the canvas"
           }
         ]

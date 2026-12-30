@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse } from '@typescript-eslint/parser'
-import { browserScript } from '../../work/browser-tests/retry-browser-crash.mjs'
+import { browserScript } from '../../work/browser-tests/retry-browser-crash.mts'
 
 export const states = ['success', 'failure', 'cancellation', 'resume', 'engine']
 const suitePath = 'tests/quality/quality-journeys.sh'
@@ -85,7 +85,7 @@ export function calledControls(command, context) {
     if (journey) {
       const [, name, extension] = journey
       const invokesTypeScript =
-        complete.includes('retry-browser-crash.mjs') || complete.includes(file)
+        complete.includes('retry-browser-crash.mts') || complete.includes(file)
       const hasEntry = extension === 'mjs' || invokesTypeScript
 
       return journeys.has(name) && hasEntry

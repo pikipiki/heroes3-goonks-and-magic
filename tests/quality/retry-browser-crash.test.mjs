@@ -3,7 +3,7 @@ import { expect, test, vi } from 'vitest'
 import {
   browserScript,
   runWithBrowserRetry,
-} from '../../work/browser-tests/retry-browser-crash.mjs'
+} from '../../work/browser-tests/retry-browser-crash.mts'
 
 const crash = {
   status: 1,
@@ -18,7 +18,7 @@ test('uses the migrated TypeScript path when an old shell entry point remains', 
   const legacy = typed.replace(/\.mts$/u, '.mjs')
   const existing = fileURLToPath(
     new URL(
-      '../../work/browser-tests/retry-browser-crash.mjs',
+      '../../work/browser-tests/retry-browser-crash.mts',
       import.meta.url,
     ),
   )
@@ -84,7 +84,7 @@ test('runs the test a second time only after a browser crash', () => {
 test('a direct CLI launch forwards the script, arguments and exit status', async () => {
   const script = fileURLToPath(
     new URL(
-      '../../work/browser-tests/retry-browser-crash.mjs',
+      '../../work/browser-tests/retry-browser-crash.mts',
       import.meta.url,
     ),
   )
@@ -97,7 +97,7 @@ test('a direct CLI launch forwards the script, arguments and exit status', async
   process.argv = [process.execPath, script, 'test.mjs', '--flag']
 
   try {
-    await import('../../work/browser-tests/retry-browser-crash.mjs')
+    await import('../../work/browser-tests/retry-browser-crash.mts')
 
     expect(spawnSync.mock.calls[0][1]).toEqual(['test.mjs', '--flag'])
     expect(process.exitCode).toBe(7)

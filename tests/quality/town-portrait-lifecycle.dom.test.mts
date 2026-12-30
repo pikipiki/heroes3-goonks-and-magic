@@ -9,34 +9,62 @@ import {
   paintContext,
 } from './town-portrait-fixtures.mjs'
 
-let context
+type PaintContext = ReturnType<typeof paintContext>
 
-beforeEach(() => {
+interface CanvasElementDouble {
+  prototype: {
+    getContext(): PaintContext | null
+  }
+}
+
+declare const HTMLCanvasElement: CanvasElementDouble
+
+interface Portrait {
+  paint(
+    context: PaintContext,
+    width: number,
+    height: number,
+    state: unknown,
+    enabled: boolean,
+  ): boolean
+}
+
+interface PortraitView {
+  root: HTMLDivElement
+  scene: HTMLCanvasElement
+  command: unknown
+  portrait: Portrait
+}
+
+let context: PaintContext
+
+beforeEach((): void => {
   FakeImage.all = []
   FakeImage.decodeMode = 'resolve'
   vi.stubGlobal('Image', FakeImage)
   context = paintContext()
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context)
 })
-afterEach(() => {
+afterEach((): void => {
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
   document.body.replaceChildren()
 })
 
-it('remounts the town controls without retaining listeners or replacing the canvas', async () => {
+it('remounts the town controls without retaining listeners or replacing the canvas', async (): Promise<void> => {
   const user = userEvent.setup()
   const town = goonkTown([
     { id: 1, key: 'goonk:fort', name: 'Fort', built: true },
   ])
-  const view = mountPortrait(createTownPortrait, town)
+  const view: PortraitView = mountPortrait(createTownPortrait, town)
 
-  const draw = (state) => view.portrait.paint(context, 390, 700, state, true)
+  const draw = (state: unknown): boolean =>
+    view.portrait.paint(context, 390, 700, state, true)
 
   draw(town)
   await loadAll()
 
-  let prior
+  let prior: Element | undefined
 
   for (let cycle = 0; cycle < 3; cycle++) {
     draw(town)

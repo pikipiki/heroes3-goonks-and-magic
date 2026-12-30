@@ -155,7 +155,8 @@ export function verifiedMigrationRenames(
       : readFileSync(resolve(root, destination), 'utf8')
     const supportedTool =
       original.startsWith('scripts/') ||
-      original === 'tests/quality/vitest.storybook.config.mjs'
+      original === 'tests/quality/vitest.storybook.config.mjs' ||
+      original === 'work/browser-tests/retry-browser-crash.mjs'
     const testedTool = role === 'active_tool' && supportedTool
     const acceptsProof = role === 'active_test' || testedTool
     const guarded = acceptsProof

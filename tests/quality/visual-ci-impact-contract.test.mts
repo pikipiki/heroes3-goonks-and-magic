@@ -18,7 +18,8 @@ vi.mock('../../work/browser-tests/material-screen-cases.mjs', () => ({
   supplementalScreenSuites: {},
 }))
 vi.mock('./visual/matrix-plan.mjs', async (importOriginal) => ({
-  pagesComparisons: (await importOriginal()).pagesComparisons,
+  pagesComparisons: (await importOriginal<{ pagesComparisons: unknown }>())
+    .pagesComparisons,
   engines: ['chromium', 'webkit'],
   languages: ['fr', 'en'],
   screenInventory: () => ({ demo: ['alpha', 'beta', 'gamma'] }),
@@ -42,28 +43,38 @@ const gitOptions = [
   '-c',
   'commit.gpgsign=false',
 ]
-let directory, source, shallow, baseline, missing, first
+let directory: string,
+  source: string,
+  shallow: string,
+  baseline: string,
+  missing: string,
+  first: string
 
-function git(root, ...args) {
+function git(root: string, ...args: string[]): string {
   return execFileSync('git', [...gitOptions, ...args], {
     cwd: root,
     encoding: 'utf8',
   }).trim()
 }
 
-function write(path, content) {
+function write(path: string, content: string): void {
   mkdirSync(dirname(path), { recursive: true })
   writeFileSync(path, content)
 }
 
-function commit(root, message) {
+function commit(root: string, message: string): string {
   git(root, 'add', '.')
   git(root, 'commit', '-qm', message)
 
   return git(root, 'rev-parse', 'HEAD')
 }
 
-function record(screen, engine, lang, files) {
+function record(
+  screen: string,
+  engine: string,
+  lang: string,
+  files: string[],
+): void {
   write(
     join(baseline, `deps-matrix-after-${engine}-${screen}-${lang}-320.json`),
     JSON.stringify({ files, tokens: ['badge'] }),
@@ -216,7 +227,22 @@ it('reuses the deployed screenshots only while the capture tools are unchanged',
     'Impact analysis off: commit invalid is unavailable.',
   )
 })
-it.each([
+it.each<
+  [
+    (
+      | 'package.json'
+      | 'pnpm-lock.yaml'
+      | 'tests/quality/pnpm-lock.yaml'
+      | 'work/browser-tests/fixture.json'
+    ),
+    (
+      | '{"devDependencies":{"playwright-core":"2.0.0"}}'
+      | 'playwright-core@2.0.0'
+      | 'playwright@2.0.0'
+      | '{}'
+    ),
+  ]
+>([
   ['package.json', '{"devDependencies":{"playwright-core":"2.0.0"}}'],
   ['pnpm-lock.yaml', 'playwright-core@2.0.0'],
   ['tests/quality/pnpm-lock.yaml', 'playwright@2.0.0'],
@@ -282,7 +308,7 @@ it('captures the reference again when a file its screens asked for in vain now e
   )
 })
 it('names the comparisons of a Pages suite whose deployed screenshots are outdated', async () => {
-  const comparison = (owner, folder) =>
+  const comparison = (owner: string, folder: string): string =>
     `
       - name: Compare ${folder}
         if: matrix.suite == '${owner}'
@@ -296,7 +322,11 @@ it('names the comparisons of a Pages suite whose deployed screenshots are outdat
 
   const log = vi.fn()
 
-  const inspect = (checkout, owner, folder = 'goonk-demo') =>
+  const inspect = (
+    checkout: string,
+    owner: string,
+    folder = 'goonk-demo',
+  ): Promise<string[]> =>
     outdatedReferences(
       checkout,
       {

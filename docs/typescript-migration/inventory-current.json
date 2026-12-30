@@ -12518,11 +12518,6 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "tests/quality/hero-exchange-held-receipt.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/hero-exchange-immediate-receipt.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -14590,11 +14585,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/town-portrait-lifecycle.dom.test.mjs": {
-    "evidence": "Vitest DOM strict coverage and installed hook, GitHub Actions 50923984728, exact test bytes",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/town-portrait-paint.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -14772,11 +14762,6 @@
   "tests/quality/verify-web-inputs.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/visual-ci-impact-contract.test.mjs": {
-    "evidence": "generic characterization with independent CI proof; cumulative qualification pending",
-    "owner": "migration",
     "role": "active_test"
   },
   "tests/quality/visual-css-impact-edge.test.mjs": {
@@ -17141,11 +17126,18 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/retry-browser-crash.mjs": {
+  "work/browser-tests/retry-browser-crash.mts": {
     "control": "vitest",
-    "evidence": ".github/workflows/pages.yml:150 (explicit path); .github/workflows/pages.yml:156 (explicit path); classification evidence, execution proof separate",
+    "evidence": "Rejeu de 19 cas et 60 assertions avec lancement natif de la commande.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "work/browser-tests/retry-browser-crash.mjs",
+    "guardedReplay": {
+      "originalSha256": "10785930bff34cde7cdb19ed90b3fc8c96a2a5ea18f6a59454efabbb6baa6589",
+      "candidateSha256": "908c364e8ac92c5bd4f8f0964c5cf33a25144b73612a71aa8850cce6560bb9b9",
+      "tests": 19,
+      "assertionTraceSha256": "fd40c24050ddb46a3c99c4c970fcd285a278c8b56e6adad8fa79c77c75982cd7"
+    }
   },
   "work/browser-tests/rotation-targets-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
@@ -20935,5 +20927,52 @@
       "tests": 1,
       "assertionTraceSha256": "01b81c127ab9944a3e941391b3e7062cea748742dc94c29fca68ae4ba04b0684"
     }
+  },
+  "tests/quality/town-portrait-lifecycle.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/town-portrait-lifecycle.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "f7066bdf531b1a28735c34c62e970a2fadf63579acb96bdb72960302d7bb083d",
+      "candidateSha256": "ef2eca8d5c040e5de6f215a16d1d5838c88be87df9bb5729725f18d0ae0e3c1d",
+      "tests": 1,
+      "assertionTraceSha256": "50d8fa36accdfdab775ce87e93260b6001097240fbf0f36b035c694cedcfef01"
+    }
+  },
+  "tests/quality/visual-ci-impact-contract.test.mts": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/visual-ci-impact-contract.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "d0cfb6cf3e45c2e2238ac1d7bf75789b037cc26f397a0d66e54ba8554a5e9cca",
+      "candidateSha256": "3d3b6d3cedd9c35e53364a916a5f73317037fdccb79f0752c67797f6f6340336",
+      "tests": 12,
+      "assertionTraceSha256": "83efab99a61373bd3a6406b736662cdd7f9826e62164c7babc35f6f66e25b986"
+    }
+  },
+  "tests/quality/hero-exchange-held-receipt.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/hero-exchange-held-receipt.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "ce169e39a854da3feacca029de4bb0afa6231d3faccfb1060b3bd7601df4bdf0",
+      "candidateSha256": "f6734dfdfd727ef0e4fc0d9a67302a75e60ce82c0fbe2dbb4cda02e52a5956fa",
+      "tests": 2,
+      "assertionTraceSha256": "5175df6a5aaa8d36b980fe90d275af9d1cb2297858bbc995ff1fd5f8a8dac8e8"
+    }
+  },
+  "tests/quality/measure-native-retry-coverage.mts": {
+    "role": "active_tool",
+    "control": "native",
+    "owner": "quality",
+    "evidence": "Convertit les plages V8 réelles du lanceur TypeScript exécuté dans un processus Node."
+  },
+  "tests/quality/native-fixtures/retry-browser-cli-probe.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vérifie le lancement CLI, les arguments, la reprise et les statuts dans le processus natif instrumenté."
   }
 }

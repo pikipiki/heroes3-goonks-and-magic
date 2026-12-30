@@ -210,7 +210,7 @@
   "generated/web/town-portrait-pictures.mjs",
   "generated/web/town-portrait-sites.mjs",
   "generated/web/ui/battle-loss-layout.mjs",
-  "work/browser-tests/retry-browser-crash.mjs",
+  "work/browser-tests/retry-browser-crash.mts",
   "work/browser-tests/screen-dependency-recorder.mjs",
   "work/browser-tests/stable-capture.mjs",
   "work/browser-tests/storage-worker-bootstrap.mts",

@@ -2906,3 +2906,19 @@ si ce premier contrôle passe. Le suivi des chemins CLI reconnaît
 le chemin relatif résolu avec `fileURLToPath` et `import.meta.url`.
 Il laisse intacts les chemins dont les liaisons sont masquées.
 Les 145 renommages sont reconnus face à la version publiée.
+
+Le précontrôle public 52709451295 du commit `79054d86f` couvre le
+lot de 145 ports. Deux conversions de la première correction du
+troisième pilote conservent 13 cas et 57 assertions au rejeu. Le pilote
+atteint 4 sur 20 et sa dernière correction 52709662428 est en cours.
+Le port du lanceur de reprise navigateur conserve les résultats des
+19 tests et leurs 60 assertions. Le nouvel import du garde partagé
+est copié dans la fixture du processus natif. La mesure Linux exacte
+reste à recueillir avant de qualifier le prochain lot.
+
+Le lanceur TypeScript a une mesure Node directe à 100 % aux quatre
+mesures. Le garde et le fichier de test natif proviennent de la même
+révision que la commande. La conversion utilise le même effacement
+des types que Node et contrôle les offsets capturés. Les 19 cas et
+60 assertions historiques conservent leurs résultats. Le reçu de
+la mesure Linux n’est pas encore rattaché au registre public.

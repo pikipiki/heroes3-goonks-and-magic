@@ -13,9 +13,10 @@ const ROOT_NODE_TEST = /^tests\/[a-z\d_.-]+\.test\.mts$/u
 const ROOT_REQUIRED_VALUE = '../src/browser/required-value.mts'
 const REQUIRED_VALUE = '../../src/browser/required-value.mts'
 const QUALITY_TEST = /^tests\/quality\/[a-z\d_.-]+\.test\.mts$/u
-const REPLAYED_QUALITY_TOOLS = new Set([
+const REPLAYED_TOOLS = new Set([
   'tests/quality/qualification-fixtures.mts',
   'tests/quality/vitest.storybook.config.mts',
+  'work/browser-tests/retry-browser-crash.mts',
 ])
 
 function requiredImport(
@@ -112,11 +113,10 @@ export function additionalRequiredGuardEdits(
   target: string,
   insideAssertion: (node: Node) => boolean,
 ): GuardEdit[] {
-  const replayedQualityTool = REPLAYED_QUALITY_TOOLS.has(target)
+  const replayedTool = REPLAYED_TOOLS.has(target)
   const replayedScriptTool = target === 'scripts/check-migration-handover.mts'
   const rootNodeTest = ROOT_NODE_TEST.test(target)
-  const testGate =
-    QUALITY_TEST.test(target) || replayedQualityTool || rootNodeTest
+  const testGate = QUALITY_TEST.test(target) || replayedTool || rootNodeTest
   if (!replayedScriptTool && !testGate) {
     return []
   }

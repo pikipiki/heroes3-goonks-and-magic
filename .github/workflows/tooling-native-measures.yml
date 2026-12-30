@@ -34,8 +34,7 @@ jobs:
             --coverage.include=tests/quality/check-format.mjs \
             --coverage.include=tests/quality/check-staged-lint.mjs \
             --coverage.include=tests/quality/git-quality.mjs \
-            --coverage.include=tests/quality/lint.mjs \
-            --coverage.include=work/browser-tests/retry-browser-crash.mjs
+            --coverage.include=tests/quality/lint.mjs
       - name: Measure the lint CLI against real Git history
         run: |
           set -euo pipefail
@@ -66,6 +65,11 @@ jobs:
               end
             ' "$native" > "$proof/direct/$lot.json"
           done
+      - name: Measure the TypeScript browser retry in native Node
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/tooling"
+          node tests/quality/measure-native-retry-coverage.mts "$proof/retry" "$proof/direct/retry.json"
       - name: Require complete coverage of all measured modules
         working-directory: tests/quality
         run: |

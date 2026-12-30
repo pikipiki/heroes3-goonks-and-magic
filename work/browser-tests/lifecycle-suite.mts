@@ -4,7 +4,7 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { runWithBrowserRetry } from './retry-browser-crash.mjs'
+import { runWithBrowserRetry } from './retry-browser-crash.mts'
 
 import type { LifecycleJourney } from './lifecycle-suite.types.mts'
 

@@ -1,6 +1,9 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync, realpathSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { required } from '../../src/browser/required-value.mts'
+
+import type { BrowserRetrySpawn } from './retry-browser-crash.types.mts'
 
 const migratedFixtures = new URL(
   './register-migrated-fixtures.mts',
@@ -10,7 +13,7 @@ const migratedFixtures = new URL(
 export const browserCrash =
   /Target page, context or browser has been closed|Target crashed|Browser has been disconnected/
 
-export function browserScript(script) {
+export function browserScript(script: string): string {
   const typed = script.replace(/\.mjs$/u, '.mts')
   const hasLegacy = typed === script || existsSync(script)
 
@@ -19,7 +22,11 @@ export function browserScript(script) {
   return useTyped ? typed : script
 }
 
-export function runWithBrowserRetry(script, args = [], spawn = spawnSync) {
+export function runWithBrowserRetry(
+  script: string,
+  args: readonly string[] = [],
+  spawn: BrowserRetrySpawn = spawnSync,
+): number | undefined {
   const entry = browserScript(script)
   const environment = { ...process.env }
   if (existsSync(migratedFixtures)) {
@@ -50,7 +57,14 @@ export function runWithBrowserRetry(script, args = [], spawn = spawnSync) {
 
 const entryPath = process.argv[1]
 const hasEntry = entryPath && existsSync(entryPath)
-if (hasEntry && realpathSync(entryPath) === fileURLToPath(import.meta.url)) {
+if (
+  hasEntry &&
+  realpathSync(required(entryPath, 'browser entry path')) ===
+    fileURLToPath(import.meta.url)
+) {
   const [script, ...args] = process.argv.slice(2)
-  process.exitCode = runWithBrowserRetry(script, args)
+  process.exitCode = runWithBrowserRetry(
+    required(script, 'browser script'),
+    args,
+  )
 }

@@ -14,10 +14,10 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { expect, test, vi } from 'vitest'
 import { launchForCapture } from '../../work/browser-tests/stable-capture.mjs'
-import { runWithBrowserRetry } from '../../work/browser-tests/retry-browser-crash.mjs'
+import { runWithBrowserRetry } from '../../work/browser-tests/retry-browser-crash.mts'
 
 const sourceRoot = fileURLToPath(new URL('../..', import.meta.url))
-const retryPath = 'work/browser-tests/retry-browser-crash.mjs'
+const retryPath = 'work/browser-tests/retry-browser-crash.mts'
 
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex')
 
@@ -70,6 +70,12 @@ test('real retry CLI forwards arguments and status to an original generic child 
 
     mkdirSync(dirname(cli), { recursive: true })
     copyFileSync(join(sourceRoot, retryPath), cli)
+
+    const helperPath = 'src/browser/required-value.mts'
+    const helper = join(dir, helperPath)
+
+    mkdirSync(dirname(helper), { recursive: true })
+    copyFileSync(join(sourceRoot, helperPath), helper)
 
     const child = join(dir, 'child.mjs')
 

@@ -17,7 +17,13 @@ it('keeps the original exchange locked while a campaign receipt is still pending
 
   exchange.showMobile()
 
-  expect(button('close').disabled).toBe(true)
+  const domFixtureElement1 = button('close')
+
+  if (!(domFixtureElement1 instanceof HTMLButtonElement)) {
+    throw new Error('Expected fixture element')
+  }
+
+  expect(domFixtureElement1.disabled).toBe(true)
 
   const heldMap = { mode: 'map', campaignPending: true }
 
@@ -25,22 +31,37 @@ it('keeps the original exchange locked while a campaign receipt is still pending
 
   const previous = button('close')
 
+  if (!(previous instanceof HTMLButtonElement)) {
+    throw new Error('Expected fixture element')
+  }
+
   expect(previous.disabled).toBe(true)
 
   exchange.showMobile()
 
-  expect(button('close').disabled).toBe(true)
+  const domFixtureElement2 = button('close')
+
+  if (!(domFixtureElement2 instanceof HTMLButtonElement)) {
+    throw new Error('Expected fixture element')
+  }
+
+  expect(domFixtureElement2.disabled).toBe(true)
 
   const original = inventory(0)
 
   await passTime(4_001)
 
   expect(inventory(0)).toBe(original)
+
+  if (panel === null) {
+    throw new Error('Missing exchange panel')
+  }
+
   expect(panel.isConnected).toBe(true)
 
   const controls = [
-    ...within(panel).queryAllByRole('button'),
-    ...within(panel).queryAllByRole('spinbutton'),
+    ...within(panel).queryAllByRole<HTMLButtonElement>('button'),
+    ...within(panel).queryAllByRole<HTMLInputElement>('spinbutton'),
   ]
 
   expect(controls.length).toBeGreaterThan(0)
@@ -52,7 +73,13 @@ it('keeps the original exchange locked while a campaign receipt is still pending
 
   exchange.update(state)
 
-  expect(button('close').disabled).toBe(false)
+  const domFixtureElement3 = button('close')
+
+  if (!(domFixtureElement3 instanceof HTMLButtonElement)) {
+    throw new Error('Expected fixture element')
+  }
+
+  expect(domFixtureElement3.disabled).toBe(false)
 
   await press('close')
 
@@ -79,8 +106,22 @@ it('keeps the in-flight troop transfer locked until the campaign map returns', a
   await passTime(8_001)
 
   expect(inventory(0)).toBe(original)
-  expect(button('confirm').disabled).toBe(true)
-  expect(button('close').disabled).toBe(true)
+
+  const domFixtureElement4 = button('confirm')
+
+  if (!(domFixtureElement4 instanceof HTMLButtonElement)) {
+    throw new Error('Expected fixture element')
+  }
+
+  expect(domFixtureElement4.disabled).toBe(true)
+
+  const domFixtureElement5 = button('close')
+
+  if (!(domFixtureElement5 instanceof HTMLButtonElement)) {
+    throw new Error('Expected fixture element')
+  }
+
+  expect(domFixtureElement5.disabled).toBe(true)
 
   await press('confirm')
 
@@ -88,7 +129,16 @@ it('keeps the in-flight troop transfer locked until the campaign map returns', a
 
   exchange.update({ mode: 'map' })
 
+  if (panel === null) {
+    throw new Error('Missing exchange panel')
+  }
+
   expect(panel.isConnected).toBe(false)
+
+  if (original === undefined) {
+    throw new Error('Missing exchange source')
+  }
+
   expect(original.isConnected).toBe(false)
   expect(command).toHaveBeenCalledTimes(1)
 })
