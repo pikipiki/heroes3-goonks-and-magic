@@ -2,6 +2,7 @@ import { Linter } from 'eslint'
 import typescriptParser from '@typescript-eslint/parser'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { git, repository } from './git-quality.mjs'
+import { inheritedStyleBaseline } from './migration-style.mts'
 import { restrictIdentifier } from './restrict-identifier.mjs'
 import {
   priorBaselineKeys,
@@ -148,12 +149,22 @@ export const currentSignals = (base) =>
 const readReference = (baseline) =>
   JSON.parse(readFileSync(repository + baseline, 'utf8'))
 
-function previousReference(baseline, base) {
+function previousReference(baseline, base, inheritedRules, renames) {
   if (!base || /^0+$/u.test(base)) return undefined
   if (!git(['ls-tree', '--name-only', base, '--', baseline])) return undefined
   const reference = JSON.parse(git(['show', `${base}:${baseline}`]))
+  const moves = renames ?? verifiedMigrationRenames(base)
+  let projected = priorBaselineKeys(reference, moves)
+  if (inheritedRules) {
+    for (const [target, original] of moves) {
+      if (!target.endsWith('.mts')) continue
+      const source = git(['show', `${base}:${original}`])
+      const diagnostics = inheritedRules(source, target)
+      projected = inheritedStyleBaseline(projected, target, diagnostics)
+    }
+  }
 
-  return priorBaselineKeys(reference, verifiedMigrationRenames(base))
+  return projected
 }
 
 function lowerReference(baseline, current) {
@@ -166,13 +177,44 @@ function lowerReference(baseline, current) {
   )
 }
 
-export function reportCounts({ baseline, label, current }, options, base) {
+function transferStyleReference(baseline, current, previous, renames) {
+  const styleMoves = [...renames].filter(([target]) => target.endsWith('.mts'))
+  const sources = new Set(styleMoves.map(([, original]) => original))
+  const targets = new Set(styleMoves.map(([target]) => target))
+  const migrated = Object.entries(current).filter(([key]) =>
+    targets.has(key.split(' ')[0]),
+  )
+  if (migrated.some(([key, count]) => count > (previous[key] ?? 0))) return
+
+  const entries = Object.entries(readReference(baseline)).filter(
+    ([key]) =>
+      !sources.has(key.split(' ')[0]) && !targets.has(key.split(' ')[0]),
+  )
+  const updated =
+    JSON.stringify(Object.fromEntries(entries.concat(migrated)), null, 2) + '\n'
+  if (updated !== readFileSync(repository + baseline, 'utf8')) {
+    writeFileSync(repository + baseline, updated)
+  }
+}
+
+export function reportCounts(settings, options, base) {
+  const { baseline, label, current, inheritedRules } = settings
+  const transfer =
+    inheritedRules && options.includes('--transfer-migration-style')
+  const canTransfer = transfer && base
+  const renames = canTransfer ? verifiedMigrationRenames(base) : undefined
+  const previous = previousReference(baseline, base, inheritedRules, renames)
+  if (transfer) {
+    if (!renames || !previous)
+      throw new Error('QUALITY_BASE is required to transfer inherited style')
+    transferStyleReference(baseline, current, previous, renames)
+  }
   if (options.includes('--prune-suppressions'))
     lowerReference(baseline, current)
   const problems = signalProblems(
     current,
     readReference(baseline),
-    previousReference(baseline, base),
+    previous,
     label,
   )
   for (const problem of problems) console.error(problem)

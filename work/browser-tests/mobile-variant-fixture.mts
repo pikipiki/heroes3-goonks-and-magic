@@ -3,7 +3,10 @@ import { extname } from 'node:path'
 import { silenceTestAudio } from './silent-audio.mjs'
 import { snapshots } from './mobile-variant-scenarios.mjs'
 
-const type = {
+import type { Page } from 'playwright'
+import type { MobileVariantFixture } from './mobile-variant-fixture.types.mts'
+
+const type: Readonly<Record<string, string | undefined>> = {
   '.mjs': 'text/javascript',
   '.js': 'text/javascript',
   '.css': 'text/css',
@@ -15,7 +18,7 @@ const type = {
   '.json': 'application/json',
 }
 
-function fixture(kind, locale) {
+function fixture(kind: string, locale: string): string {
   const sheets = [
     'mobile',
     'battle-result',
@@ -62,17 +65,22 @@ function fixture(kind, locale) {
     </script></html>`
 }
 
-export async function setup(page, source, kind, locale) {
+export async function setup(
+  page: Page,
+  source: string,
+  kind: string,
+  locale: string,
+): Promise<MobileVariantFixture> {
   await silenceTestAudio(page)
-  const errors = []
+  const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('console', (message) => {
     if (message.text().includes('Translation catalogue unavailable'))
       errors.push(message.text())
   })
-  const calls = []
-  let acknowledge
-  const ack = new Promise((complete) => {
+  const calls: unknown[] = []
+  let acknowledge: (() => void) | undefined
+  const ack = new Promise<void>((complete) => {
     acknowledge = complete
   })
   await page.route('**/*', async (route) => {

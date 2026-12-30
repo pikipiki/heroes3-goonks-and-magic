@@ -6,7 +6,7 @@ import {
   pikemen,
 } from './hero-exchange-fixtures.mjs'
 import { otherDialogs, playExchange } from './hero-exchange-player-fixtures.mjs'
-import { passTime } from './simulated-time-fixture.mjs'
+import { passTime } from './simulated-time-fixture.mts'
 
 function joiningExchange() {
   const state = heroExchangeState({ joining: true, troopsOnly: true })

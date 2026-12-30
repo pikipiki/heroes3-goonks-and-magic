@@ -1,10 +1,12 @@
 import { vi } from 'vitest'
 
-const connectionLimits = new Set([30000, 90000])
-let limits = []
-let heldLimits
+import type { HeldConnectionLimit } from './simulated-clock-fixture.types.mts'
 
-export function simulateClock() {
+const connectionLimits = new Set([30000, 90000])
+let limits: HeldConnectionLimit[] = []
+let heldLimits: HeldConnectionLimit[] | undefined
+
+export function simulateClock(): void {
   vi.useFakeTimers()
   limits = []
   heldLimits = undefined
@@ -22,22 +24,24 @@ export function simulateClock() {
   })
 }
 
-export function holdConnectionLimits() {
+export function holdConnectionLimits(): HeldConnectionLimit[] {
   heldLimits = []
   return heldLimits
 }
 
-const advanceTo = (time) =>
+const advanceTo: (
+  time: number,
+) => ReturnType<typeof vi.advanceTimersByTimeAsync> = (time) =>
   vi.advanceTimersByTimeAsync(Math.max(0, time - performance.now()))
 
-function takeLimit(end) {
+function takeLimit(end: number): HeldConnectionLimit | undefined {
   const [next] = limits.toSorted((one, two) => one.due - two.due)
   if (!next || next.due > end) return
   limits.splice(limits.indexOf(next), 1)
   return next
 }
 
-async function advanceUntil(end) {
+async function advanceUntil(end: number): Promise<void> {
   await advanceTo(performance.now())
   let next = takeLimit(end)
   if (!next) {
@@ -50,7 +54,7 @@ async function advanceUntil(end) {
   await advanceUntil(end)
 }
 
-export async function flushAsync(milliseconds = 50) {
+export async function flushAsync(milliseconds = 50): Promise<void> {
   await advanceUntil(performance.now() + milliseconds)
   await Promise.resolve()
   await Promise.resolve()

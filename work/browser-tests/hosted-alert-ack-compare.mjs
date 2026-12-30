@@ -13,7 +13,7 @@ import {
   origin,
   serveHostedGame,
   subscription,
-} from './hosted-alert-ack-fixture.mjs'
+} from './hosted-alert-ack-fixture.mts'
 import { launchForCapture } from './stable-capture.mjs'
 import { settledCapture } from './settled-capture.mts'
 

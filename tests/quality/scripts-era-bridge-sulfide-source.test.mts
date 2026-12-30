@@ -5,6 +5,18 @@ import {
   SULFIDE_REGENERATION,
 } from '../../scripts/era-bridge/roster8/sulfide-source.mjs'
 
+type SulfideOptions = {
+  sourceId: number
+  contract: string
+  resolveSpell: (spell: number) => string
+}
+
+type SulfideChanges = {
+  sourceId?: number | undefined
+  contract?: string | undefined
+  resolveSpell?: ((spell: number) => string) | undefined
+}
+
 const reviewedLines = [
   'ResGen_Type=3',
   'ResGen_Amount=1',
@@ -21,13 +33,16 @@ const reviewedLines = [
   'ParalyzeChance=3',
   'isHellHydra=1',
 ]
-const options = {
+const options: SulfideOptions = {
   sourceId: 339,
   contract: SOURCE_SULFIDE_CONTRACT,
-  resolveSpell: (spell) => `core:spell${spell}`,
+  resolveSpell: (spell: number): string => `core:spell${spell}`,
 }
 
-const read = (lines, changes) =>
+const read: (
+  lines: string[],
+  changes?: SulfideChanges,
+) => ReturnType<typeof reviewedSulfide> = (lines, changes) =>
   reviewedSulfide(lines.join('\r\n'), { ...options, ...changes })
 
 it('describes the reviewed dragon', () => {
@@ -62,7 +77,10 @@ it('asks for the explicit contract and creature', () => {
 it('refuses a configuration that was not reviewed', () => {
   const refusal = 'Unreviewed source339 CFG'
 
-  const replaceLast = (line) => [...reviewedLines.slice(0, -1), line]
+  const replaceLast: (line: string) => string[] = (line) => [
+    ...reviewedLines.slice(0, -1),
+    line,
+  ]
 
   expect(() => read(reviewedLines.slice(1))).toThrow(refusal)
   expect(() => read(replaceLast('Level=6'))).toThrow(refusal)
@@ -77,7 +95,7 @@ it('refuses a spell that cannot be named', () => {
   expect(() => read(reviewedLines, { resolveSpell: undefined })).toThrow(
     refusal,
   )
-  expect(() => read(reviewedLines, { resolveSpell: () => 'poison' })).toThrow(
-    refusal,
-  )
+  expect(() =>
+    read(reviewedLines, { resolveSpell: (): string => 'poison' }),
+  ).toThrow(refusal)
 })

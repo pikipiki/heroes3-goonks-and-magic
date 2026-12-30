@@ -1,8 +1,10 @@
 import { vi } from 'vitest'
 
-let waits = []
+import type { SimulatedWait } from './simulated-time-fixture.types.mts'
 
-export function simulateTime() {
+let waits: SimulatedWait[] = []
+
+export function simulateTime(): void {
   waits = []
   vi.useFakeTimers()
   vi.spyOn(AbortSignal, 'timeout').mockImplementation((duration) => {
@@ -12,7 +14,7 @@ export function simulateTime() {
   })
 }
 
-export async function passTime(duration) {
+export async function passTime(duration: number): Promise<void> {
   await vi.advanceTimersByTimeAsync(duration)
   const reached = waits.filter(({ due }) => due <= Date.now())
   waits = waits.filter((wait) => !reached.includes(wait))

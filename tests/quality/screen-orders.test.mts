@@ -5,10 +5,15 @@ import * as orders from '../../web/screen-orders.mjs'
 beforeEach(() => vi.useFakeTimers({ now: 1000 }))
 afterEach(() => vi.useRealTimers())
 
-const outcomeOf = (wait, state) => wait.settle(state)?.outcome ?? null
+const outcomeOf = (
+  wait: { settle(state: unknown): { outcome: string } | null },
+  state: unknown,
+): string | null => wait.settle(state)?.outcome ?? null
 
 it('keeps an order until the engine state shows its effect', () => {
-  const wait = createOrderWait({ isObserved: ({ done }) => done })
+  const wait = createOrderWait<{ id: number }, { done: boolean }>({
+    isObserved: ({ done }) => done,
+  })
 
   expect(wait.settle({ done: true })).toBeNull()
 
@@ -27,7 +32,7 @@ it('keeps an order until the engine state shows its effect', () => {
 })
 
 it('prefers abandoning, then expiring, to a late answer', () => {
-  const wait = createOrderWait({
+  const wait = createOrderWait<{}, { left: boolean }>({
     lifetime: 50,
     isAbandoned: ({ left }) => left,
     isObserved: () => true,

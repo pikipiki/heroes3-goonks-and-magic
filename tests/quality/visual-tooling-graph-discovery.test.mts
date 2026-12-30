@@ -8,14 +8,14 @@ import {
   toolingIndex,
 } from './visual/tooling-graph.mjs'
 
-function write(root, rel, text) {
+function write(root: string, rel: string, text: string): void {
   const file = join(root, rel)
 
   mkdirSync(join(file, '..'), { recursive: true })
   writeFileSync(file, text)
 }
 
-function writeRunnerAndCaseSources(root) {
+function writeRunnerAndCaseSources(root: string): void {
   write(
     root,
     'work/browser-tests/material-screen-matrix-e2e.mjs',
@@ -58,7 +58,7 @@ function writeRunnerAndCaseSources(root) {
   )
 }
 
-function writeDependencySources(root) {
+function writeDependencySources(root: string): void {
   write(
     root,
     'work/browser-tests/beta-cycle-a.mjs',
@@ -122,7 +122,7 @@ function writeDependencySources(root) {
   )
 }
 
-async function fixture(run) {
+async function fixture(run: (root: string) => Promise<void>): Promise<void> {
   const root = mkdtempSync(join(tmpdir(), 'mx-tooling-'))
 
   try {

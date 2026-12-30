@@ -119,7 +119,7 @@ it('runs each publication journey group once and keeps its artifacts', () => {
   expect(journeys).toContain('part: lifecycle-1')
   expect(journeys).toContain('part: lifecycle-2')
   expect(journeys).toContain('run test:lifecycle')
-  expect(journeys).toContain('node work/browser-tests/lifecycle-suite.mjs')
+  expect(journeys).toContain('node work/browser-tests/lifecycle-suite.mts')
 })
 
 it('limits checkout downloads and fetches the candidate archive for engine jobs', () => {

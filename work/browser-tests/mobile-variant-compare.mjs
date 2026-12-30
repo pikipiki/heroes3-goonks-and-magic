@@ -9,7 +9,7 @@ import {
 } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mjs'
 import { launchForCapture } from './stable-capture.mjs'
-import { setup } from './mobile-variant-fixture.mjs'
+import { setup } from './mobile-variant-fixture.mts'
 import { playCase } from './mobile-variant-scenarios.mjs'
 
 const [workspace, reference, output] = process.argv.slice(2)

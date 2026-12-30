@@ -7,7 +7,7 @@ import { browserScript } from '../../work/browser-tests/retry-browser-crash.mjs'
 export const states = ['success', 'failure', 'cancellation', 'resume', 'engine']
 const suitePath = 'tests/quality/quality-journeys.sh'
 const enginePath = 'tests/quality/engine-journeys.sh'
-const lifecyclePath = 'work/browser-tests/lifecycle-suite.mjs'
+const lifecyclePath = /work\/browser-tests\/lifecycle-suite\.m[jt]s/u
 const inactive = new Set(['skip', 'todo', 'fails', 'skipIf', 'runIf'])
 const gameModulePath = /^(?:generated\/)?(web\/[^/]+\.mjs)$/u
 
@@ -44,8 +44,9 @@ function followedTexts(text, { read, engineLists }) {
   const packages = [
     ...text.matchAll(/pnpm (?:--dir (\S+) )?(?:run )?([\w:-]+)/gu),
   ].map(([, folder = '.', name]) => packageScript(read, folder, name))
-  const lifecycle = text.includes(lifecyclePath)
-    ? [...read(lifecyclePath).matchAll(/^\s*\[?'([\w-]+)'[,\]]/gmu)].map(
+  const lifecycleEntry = lifecyclePath.exec(text)?.[0]
+  const lifecycle = lifecycleEntry
+    ? [...read(lifecycleEntry).matchAll(/^\s*\[?'([\w-]+)'[,\]]/gmu)].map(
         ([, name]) => `${name}-e2e`,
       )
     : []

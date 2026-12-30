@@ -81,6 +81,15 @@ export function currentStructureProblems(): Record<string, number> {
   return Object.fromEntries(counts)
 }
 
+export function inheritedStructureRules(
+  source: string,
+  filePath: string,
+): string[] {
+  const relevant = /^(?:src|tests\/quality)\//u.test(filePath)
+
+  return relevant ? structureProblems(source, filePath) : []
+}
+
 export function reportCodeStructure(
   options: readonly string[],
   base: string | undefined,
@@ -90,6 +99,7 @@ export function reportCodeStructure(
       baseline: STRUCTURE_BASELINE,
       label: 'code structure problems',
       current: currentStructureProblems(),
+      inheritedRules: inheritedStructureRules,
     },
     options,
     base,

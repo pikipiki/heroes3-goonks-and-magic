@@ -4,7 +4,7 @@ import { installScreenComponents } from '../../web/ui/components.mjs'
 import { mobileShell } from './battle-player-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
-import { flushAsync, simulateClock } from './simulated-clock-fixture.mjs'
+import { flushAsync, simulateClock } from './simulated-clock-fixture.mts'
 
 let environment
 let player

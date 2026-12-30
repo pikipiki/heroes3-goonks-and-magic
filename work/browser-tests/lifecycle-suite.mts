@@ -6,12 +6,14 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { runWithBrowserRetry } from './retry-browser-crash.mjs'
 
+import type { LifecycleJourney } from './lifecycle-suite.types.mts'
+
 const root = fileURLToPath(new URL('../../', import.meta.url))
 const port = process.env.LIFECYCLE_PORT ?? '8971'
 const engines = ['chromium', 'webkit']
 process.chdir(root)
 
-const journeys = [
+const journeys: LifecycleJourney[] = [
   ['shell-accessibility'],
   ['battle-view-labels'],
   ['loading-artwork'],
@@ -22,7 +24,7 @@ const journeys = [
   ['modal-boundary'],
   ['select-upward'],
   ['hero-exchange-lifecycle'],
-  ...engines.map((engine) => [
+  ...engines.map<LifecycleJourney>((engine) => [
     'native-dialog-interop',
     [],
     { TEST_BROWSER: engine },

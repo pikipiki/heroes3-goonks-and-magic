@@ -7,7 +7,7 @@ const webDirectory = resolve(
   '../../web',
 )
 const browserWebDirectory = new URL('http://localhost:3000/web/')
-const unexpectedRequests = []
+const unexpectedRequests: Array<string> = []
 const optionalCatalogues = [
   'i18n-aliases.json',
   'i18n-dictionary.json',

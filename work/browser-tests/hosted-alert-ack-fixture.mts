@@ -2,6 +2,9 @@ import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.m
 import assert from 'node:assert/strict'
 import path from 'node:path'
 
+import type { Page, Route } from 'playwright'
+import type { RelayRequest } from './hosted-alert-ack-fixture.types.mts'
+
 export const origin = 'http://localhost'
 export const endpoint = origin + '/relay'
 export const subscription = {
@@ -11,7 +14,7 @@ export const subscription = {
 const matchId = '11111111-2222-3333-4444-555555555555'
 const token = 'ABCD1234EFGH'
 
-function fixture(language) {
+function fixture(language: string): string {
   return `<!doctype html><html lang="${language}">
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="stylesheet" href="/web/mobile.css"><link rel="stylesheet" href="/web/game-menu.css"><link rel="stylesheet" href="/web/h3-theme.css">
@@ -39,7 +42,11 @@ function fixture(language) {
   </script></html>`
 }
 
-async function answerRelay(route, release, requests) {
+async function answerRelay(
+  route: Route,
+  release: Promise<unknown>,
+  requests: RelayRequest[],
+): Promise<void> {
   const request = route.request()
   assert.equal(request.headers().authorization, 'Bearer ' + token)
   if (request.method() === 'PUT') {
@@ -63,8 +70,13 @@ async function answerRelay(route, release, requests) {
   })
 }
 
-export async function serveHostedGame(page, language, source, release) {
-  const requests = []
+export async function serveHostedGame(
+  page: Page,
+  language: string,
+  source: string,
+  release: Promise<unknown>,
+): Promise<RelayRequest[]> {
+  const requests: RelayRequest[] = []
   const webRoot = path.resolve(source, 'web')
   await page.route(origin + '/**', async (route) => {
     const { pathname } = new URL(route.request().url())

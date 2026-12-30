@@ -35,10 +35,7 @@ function exportedType(
   return `${symbol.name}: ${rendered}`
 }
 
-function verifiedDeclaration(
-  filename: string,
-  working: string,
-): string | undefined {
+function committedDeclaration(filename: string): string | undefined {
   if (!trackedDeclaration.has(filename)) {
     const snapshot = spawnSync('git', ['show', 'HEAD:' + filename], {
       cwd: ROOT,
@@ -54,7 +51,14 @@ function verifiedDeclaration(
     )
   }
 
-  const committed = trackedDeclaration.get(filename)
+  return trackedDeclaration.get(filename)
+}
+
+function verifiedDeclaration(
+  filename: string,
+  working: string,
+): string | undefined {
+  const committed = committedDeclaration(filename)
 
   return committed === working ? committed : undefined
 }
@@ -153,6 +157,16 @@ export function referenceSignatures(
 ): Record<string, string> {
   const checker = project.getTypeChecker()
   const references = new Map<string, string>()
+  const sourcePath = relative(ROOT, source.fileName)
+  const declarationPath = sourcePath.replace(/\.mts$/u, '.d.mts')
+  const ownContract =
+    declarationPath === sourcePath
+      ? undefined
+      : committedDeclaration(declarationPath)
+  if (ownContract !== undefined && ownContract.length <= MAX_CONTRACT_LENGTH) {
+    references.set(declarationPath, portableTypeDiagnostic(ownContract))
+  }
+
   for (const statement of source.statements) {
     if (!typescript.isImportDeclaration(statement)) {
       continue

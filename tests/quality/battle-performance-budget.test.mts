@@ -2,7 +2,7 @@ import { expect, it } from 'vitest'
 import {
   battleBudget,
   frameStatistics,
-} from '../../work/browser-tests/battle-performance-budget.mjs'
+} from '../../work/browser-tests/battle-performance-budget.mts'
 
 it('summarises frame intervals against the battle budget', (): void => {
   const frames = [...Array<number>(18).fill(16), 60, 140]

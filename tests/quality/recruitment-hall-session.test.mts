@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
 import { createHallSession } from '../../generated/web/recruitment-hall-session.mjs'
-import { flushAsync, simulateClock } from './simulated-clock-fixture.mjs'
+import { flushAsync, simulateClock } from './simulated-clock-fixture.mts'
 import {
   ARCHER_ID,
   HALBERDIER_ID,

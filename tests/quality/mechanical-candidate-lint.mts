@@ -5,6 +5,7 @@ import typescriptPlugin from '@typescript-eslint/eslint-plugin'
 import { TSESLint } from '@typescript-eslint/utils'
 import { z as schema } from 'zod'
 import { structureMessages } from './code-structure.mts'
+import { inheritedStyleBaseline } from './migration-style.mts'
 import { readabilityMessages } from './readability.mts'
 import { writingProblems } from './writing-rules.mjs'
 
@@ -106,23 +107,52 @@ function structureDiagnostics(
   source: string,
   target: string,
   text: string,
+  original: string | undefined,
 ): string[] {
   const readability = readabilityMessages(text, target)
   const failures = excessDiagnostics(
     readability,
-    baseline.readability,
+    styleAllowance(
+      baseline.readability,
+      readabilityMessages,
+      source,
+      target,
+      original,
+    ),
     source,
     target,
   )
   if (QUALITY_MODULE.test(target)) {
     const structure = structureMessages(text, target)
     failures.push(
-      ...excessDiagnostics(structure, baseline.structure, source, target),
+      ...excessDiagnostics(
+        structure,
+        styleAllowance(
+          baseline.structure,
+          structureMessages,
+          source,
+          target,
+          original,
+        ),
+        source,
+        target,
+      ),
     )
     if (!WRITING_EXCLUSION.test(target)) {
       const writing = writingProblems(text, target)
       failures.push(
-        ...excessDiagnostics(writing, baseline.writing, source, target),
+        ...excessDiagnostics(
+          writing,
+          styleAllowance(
+            baseline.writing,
+            writingProblems,
+            source,
+            target,
+            original,
+          ),
+          source,
+          target,
+        ),
       )
     }
   }
@@ -130,11 +160,31 @@ function structureDiagnostics(
   return failures
 }
 
+function styleAllowance(
+  baseline: Readonly<Record<string, number>>,
+  messages: (
+    text: string,
+    path: string,
+  ) => readonly Pick<TSESLint.ESLint.LintMessage, 'ruleId'>[],
+  source: string,
+  target: string,
+  original: string | undefined,
+): Readonly<Record<string, number>> {
+  if (original === undefined) {
+    return baseline
+  }
+
+  const rules = messages(original, target).map(({ ruleId }) => ruleId)
+
+  return inheritedStyleBaseline(baseline, source, rules)
+}
+
 export async function lintMechanicalCandidate(
   lint: MechanicalLint,
   source: string,
   target: string,
   text: string,
+  original?: string,
 ): Promise<string[]> {
   const [results] = await lint.eslint.lintText(text, { filePath: target })
   if (!results) {
@@ -147,7 +197,13 @@ export async function lintMechanicalCandidate(
   )
   const historical = Object.fromEntries(pathAllowances)
   const excess = excessDiagnostics(results.messages, historical, source, target)
-  const structure = structureDiagnostics(lint.baseline, source, target, text)
+  const structure = structureDiagnostics(
+    lint.baseline,
+    source,
+    target,
+    text,
+    original,
+  )
 
   return excess.concat(structure)
 }

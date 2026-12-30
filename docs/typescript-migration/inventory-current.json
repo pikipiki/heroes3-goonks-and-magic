@@ -4686,7 +4686,7 @@
   },
   "src/browser/engine/order-wait.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/screen-orders.test.mjs",
+    "evidence": "tests/quality/screen-orders.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6246,7 +6246,7 @@
   },
   "src/browser/screen-orders.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/screen-orders.test.mjs",
+    "evidence": "tests/quality/screen-orders.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11148,7 +11148,7 @@
   },
   "src/scripts/era-bridge/roster8/sulfide-source.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/scripts-era-bridge-sulfide-source.test.mjs",
+    "evidence": "tests/quality/scripts-era-bridge-sulfide-source.test.mts",
     "owner": "tooling",
     "role": "active_tool"
   },
@@ -12107,10 +12107,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/concealment-review.test.mjs": {
+  "tests/quality/concealment-review.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/concealment-review.test.mjs"
   },
   "tests/quality/condition-rules.mts": {
     "control": "vitest",
@@ -13239,10 +13240,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-commander-dialog.dom.test.mjs": {
+  "tests/quality/mobile-commander-dialog.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-commander-dialog.dom.test.mjs"
   },
   "tests/quality/mobile-construction.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
@@ -13469,6 +13471,12 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/migration-style.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/mechanical-candidate-lint.test.mts",
+    "owner": "quality",
+    "role": "active_tool"
+  },
   "tests/quality/naming-rules.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/writing-rules.mjs:5 (import); classification evidence, execution proof separate",
@@ -13520,10 +13528,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/native-fixtures/screen-matrix-observer.mjs": {
+  "tests/quality/native-fixtures/screen-matrix-observer.mts": {
     "evidence": "Module hook of the native screen matrix comparator contract",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/native-fixtures/screen-matrix-observer.mjs"
   },
   "tests/quality/native-fixtures/storage-bootstrap-contract.mjs": {
     "evidence": "Native worker startup, queued message delivery and cleanup contract",
@@ -14263,10 +14272,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/screen-orders.test.mjs": {
+  "tests/quality/screen-orders.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/screen-orders.test.mjs"
   },
   "tests/quality/script-concealment.mjs": {
     "control": "vitest",
@@ -14384,10 +14394,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/scripts-era-bridge-sulfide-source.test.mjs": {
+  "tests/quality/scripts-era-bridge-sulfide-source.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scripts-era-bridge-sulfide-source.test.mjs"
   },
   "tests/quality/scripts-era-inventory-100.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -14514,15 +14525,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/simulated-clock-fixture.mjs": {
+  "tests/quality/simulated-clock-fixture.mts": {
     "evidence": "tests/quality/mobile-random-map.dom.test.mjs:7 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/simulated-clock-fixture.mjs"
   },
-  "tests/quality/simulated-time-fixture.mjs": {
+  "tests/quality/simulated-time-fixture.mts": {
     "evidence": "tests/quality/recruitment-hall.dom.test.mts (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/simulated-time-fixture.mjs"
   },
   "tests/quality/single-close-control.dom.test.mts": {
     "role": "active_test",
@@ -15026,10 +15039,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/verify-coverage-contract.test.mjs": {
+  "tests/quality/verify-coverage-contract.test.mts": {
     "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/verify-coverage-contract.test.mjs"
   },
   "tests/quality/verify-coverage.mjs": {
     "control": "vitest",
@@ -15088,10 +15102,11 @@
     "owner": "migration",
     "role": "active_test"
   },
-  "tests/quality/visual-matrix-report-extra.test.mjs": {
+  "tests/quality/visual-matrix-report-extra.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs Node discovery; targeted synthetic fixtures; remote execution pending",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/visual-matrix-report-extra.test.mjs"
   },
   "tests/quality/visual-matrix-report.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -15118,10 +15133,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/visual-queue-store-extra.test.mjs": {
+  "tests/quality/visual-queue-store-extra.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs Node discovery; targeted synthetic fixtures; remote execution pending",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/visual-queue-store-extra.test.mjs"
   },
   "tests/quality/visual-queue.mjs": {
     "control": "vitest",
@@ -15149,10 +15165,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/visual-tooling-graph-discovery.test.mjs": {
+  "tests/quality/visual-tooling-graph-discovery.test.mts": {
     "evidence": "generic characterization or authentic coverage replay contract; cumulative qualification pending",
     "owner": "migration",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/visual-tooling-graph-discovery.test.mjs"
   },
   "tests/quality/visual-workspace-cache-base.test.mjs": {
     "evidence": "generic characterization with independent CI proof; cumulative qualification pending",
@@ -15285,10 +15302,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/vitest-unit-transport.mjs": {
+  "tests/quality/vitest-unit-transport.mts": {
     "evidence": "tests/quality/vitest.config.mjs:70 (explicit config path); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/vitest-unit-transport.mjs"
   },
   "tests/quality/vitest.config.mts": {
     "control": "facade",
@@ -16369,11 +16387,12 @@
     "owner": "quality",
     "role": "removed"
   },
-  "work/browser-tests/battle-performance-budget.mjs": {
+  "work/browser-tests/battle-performance-budget.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/battle-performance-budget.test.mjs:5 (import); work/browser-tests/battle-performance-native-e2e.mjs:6 (import); classification evidence, execution proof separate",
+    "evidence": "Les deux cas de tests/quality/battle-performance-budget.test.mts conservent leurs noms et résultats. Le parcours work/browser-tests/battle-performance-native-e2e.mjs importe le module TypeScript.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "work/browser-tests/battle-performance-budget.mjs"
   },
   "work/browser-tests/battle-performance-native-e2e.mjs": {
     "evidence": ".github/workflows/pages.yml:586 (explicit path); classification evidence, execution proof separate",
@@ -16406,7 +16425,7 @@
     "role": "active_test"
   },
   "work/browser-tests/battle-view-labels-e2e.mjs": {
-    "evidence": "work/browser-tests/lifecycle-suite.mjs#journeys; classification evidence, execution proof separate",
+    "evidence": "work/browser-tests/lifecycle-suite.mts#journeys; classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -16457,10 +16476,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/campaign-replies-fixture.mjs": {
-    "evidence": "work/browser-tests/campaign-replies-compare.mjs (import); classification evidence, execution proof separate",
+  "work/browser-tests/campaign-replies-fixture.mts": {
+    "evidence": "work/browser-tests/campaign-replies-compare.mjs (import); qualification en attente sur le prochain lot",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/campaign-replies-fixture.mjs"
   },
   "work/browser-tests/campaign-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:6 (import); classification evidence, execution proof separate",
@@ -16628,10 +16648,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/hosted-alert-ack-fixture.mjs": {
-    "evidence": "work/browser-tests/hosted-alert-ack-compare.mjs (import); classification evidence, execution proof separate",
+  "work/browser-tests/hosted-alert-ack-fixture.mts": {
+    "evidence": "work/browser-tests/hosted-alert-ack-compare.mjs (import); qualification en attente sur le prochain lot",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/hosted-alert-ack-fixture.mjs"
   },
   "work/browser-tests/hosted-battle-native-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
@@ -16799,13 +16820,14 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/lifecycle-suite.mjs": {
-    "evidence": "tests/quality/package.json#test:lifecycle; classification evidence, execution proof separate",
+  "work/browser-tests/lifecycle-suite.mts": {
+    "evidence": "tests/quality/package.json#test:lifecycle; qualification en attente sur le prochain lot",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/lifecycle-suite.mjs"
   },
   "work/browser-tests/loading-artwork-e2e.mjs": {
-    "evidence": "work/browser-tests/lifecycle-suite.mjs#journeys; classification evidence, execution proof separate",
+    "evidence": "work/browser-tests/lifecycle-suite.mts#journeys; classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -16989,10 +17011,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/mobile-variant-fixture.mjs": {
-    "evidence": "work/browser-tests/mobile-variant-compare.mjs (import); classification evidence, execution proof separate",
+  "work/browser-tests/mobile-variant-fixture.mts": {
+    "evidence": "work/browser-tests/mobile-variant-compare.mjs (import); qualification en attente sur le prochain lot",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/mobile-variant-fixture.mjs"
   },
   "work/browser-tests/mobile-variant-scenarios.mjs": {
     "evidence": "work/browser-tests/mobile-variant-compare.mjs (import); classification evidence, execution proof separate",
@@ -17349,10 +17372,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/qualify-storage-navigation-actions.mjs": {
+  "work/browser-tests/qualify-storage-navigation-actions.mts": {
     "evidence": "work/browser-tests/qualify-storage-navigation.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/qualify-storage-navigation-actions.mjs"
   },
   "work/browser-tests/qualify-storage-navigation.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
@@ -17374,10 +17398,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/qualify-town-transfer-action.mjs": {
+  "work/browser-tests/qualify-town-transfer-action.mts": {
     "evidence": "work/browser-tests/qualify-town-transfer.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/qualify-town-transfer-action.mjs"
   },
   "work/browser-tests/qualify-town-transfer.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
@@ -17503,7 +17528,7 @@
     "role": "active_test"
   },
   "work/browser-tests/shell-accessibility-e2e.mjs": {
-    "evidence": "work/browser-tests/lifecycle-suite.mjs#journeys; classification evidence, execution proof separate",
+    "evidence": "work/browser-tests/lifecycle-suite.mts#journeys; classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
