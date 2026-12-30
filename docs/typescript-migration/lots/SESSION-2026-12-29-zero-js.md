@@ -2598,3 +2598,13 @@ diagnostic de plus sur un paramètre local resté `unknown`.
 Les 42 cas du harnais passent. Les deux groupes restent différés sur
 les contrôles stricts. La préparation reste à 78 ports et 965 fichiers
 JavaScript actifs.
+
+Deux suites passent en TypeScript avec les signatures des commandes
+Git et le contrat du dossier de référence visuelle. Les 30 cas rejoués
+gardent leurs noms et résultats, dont 17 cas portés. Le contrôle
+qualité strict et les 80 AST cumulés passent. Le test du pré-commit
+est différé car sa fixture ESLint a changé depuis la dernière
+publication. Son brouillon conserve le code de la version de
+préparation. Le test du cache visuel reste différé sur la valeur
+potentiellement absente renvoyée par `Array.pop`. La préparation
+compte 963 fichiers JavaScript actifs.

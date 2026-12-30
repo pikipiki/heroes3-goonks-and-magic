@@ -15141,16 +15141,6 @@
     "owner": "migration",
     "role": "active_test"
   },
-  "tests/quality/visual-workspace-file-changes.test.mjs": {
-    "evidence": "generic characterization with independent CI proof; cumulative qualification pending",
-    "owner": "migration",
-    "role": "active_test"
-  },
-  "tests/quality/visual-workspace-reference.test.mjs": {
-    "evidence": "generic characterization with independent CI proof; cumulative qualification pending",
-    "owner": "migration",
-    "role": "active_test"
-  },
   "tests/quality/visual/ci-impact.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/compare-screen-matrix.mjs:11 (import); tests/quality/visual-queue.test.mjs:14 (import); classification evidence, execution proof separate",
@@ -20377,5 +20367,17 @@
     "owner": "quality",
     "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
     "javascriptPredecessor": "tests/quality/mobile-battle-precision.dom.test.mjs"
+  },
+  "tests/quality/visual-workspace-reference.test.mts": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/visual-workspace-reference.test.mjs"
+  },
+  "tests/quality/visual-workspace-file-changes.test.mts": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/visual-workspace-file-changes.test.mjs"
   }
 }

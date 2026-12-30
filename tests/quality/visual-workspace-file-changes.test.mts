@@ -14,18 +14,18 @@ const gitArgs = [
   'commit.gpgsign=false',
 ]
 
-let root
-let first
-let second
+let root: string
+let first: string
+let second: string
 
-function git(...args) {
+function git(...args: string[]): string {
   return execFileSync('git', [...gitArgs, ...args], {
     cwd: root,
     encoding: 'utf8',
   }).trim()
 }
 
-function write(path, text) {
+function write(path: string, text: string): void {
   const target = join(root, path)
 
   mkdirSync(join(target, '..'), { recursive: true })

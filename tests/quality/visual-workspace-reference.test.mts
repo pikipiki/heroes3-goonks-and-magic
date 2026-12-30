@@ -17,9 +17,9 @@ import {
   resolveBase,
 } from './visual/workspace.mjs'
 
-let temp, root, cache, sha, commandLog
+let temp: string, root: string, cache: string, sha: string, commandLog: string
 
-const quietGit = (...args) =>
+const quietGit: (...args: string[]) => string = (...args) =>
   execFileSync(
     'git',
     [
@@ -34,7 +34,12 @@ const quietGit = (...args) =>
     { cwd: root, encoding: 'utf8' },
   ).trim()
 
-function put(relative, text, base = root, mode = 0o644) {
+function put(
+  relative: string,
+  text: string,
+  base = root,
+  mode = 0o644,
+): string {
   const path = join(base, relative)
 
   mkdirSync(dirname(path), { recursive: true })
@@ -128,7 +133,7 @@ it('hashes versions and source contents deterministically, independent of set or
     '{"version":"4.5.6"}',
   )
 
-  const files = ['src/placeholder.txt', 'web/placeholder.txt']
+  const files: [string, string] = ['src/placeholder.txt', 'web/placeholder.txt']
   const first = captureFingerprint(root, { full: new Set(files) })
 
   expect(first).toMatch(
@@ -177,7 +182,7 @@ it('archives relocated browser modules and the reference TypeScript build', () =
 })
 
 it('archives a clean fixture, shares equal-lock dependencies, and reuses a ready reference', () => {
-  const messages = []
+  const messages: string[] = []
   const path = prepareReference(root, sha, (message) => messages.push(message))
 
   expect(path).toBe(join(cache, 'reference', sha))
@@ -236,7 +241,7 @@ it('does not mark a failed archive or failed controlled build ready', () => {
   expect(existsSync(join(cache, 'reference', sha, '.ready'))).toBe(false)
 })
 
-function commitPnpm() {
+function commitPnpm(): string {
   rmSync(join(root, 'package-lock.json'))
   put('pnpm-lock.yaml', 'lockfileVersion: "9.0"\n')
   put('pnpm-workspace.yaml', 'nodeLinker: hoisted\n')

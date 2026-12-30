@@ -681,5 +681,8 @@
   "tests/quality/visual-duplicates-contract.test.mts goonk/namedFunctions": 4,
   "tests/quality/visual-duplicates-contract.test.mts id-length": 1,
   "tests/quality/writing-rules.test.mts goonk/namedFunctions": 2,
-  "tests/quality/mobile-battle-precision.dom.test.mts id-length": 1
+  "tests/quality/mobile-battle-precision.dom.test.mts id-length": 1,
+  "tests/quality/visual-workspace-file-changes.test.mts id-length": 1,
+  "tests/quality/visual-workspace-reference.test.mts id-denylist": 3,
+  "tests/quality/visual-workspace-reference.test.mts id-length": 3
 }
