@@ -18,6 +18,7 @@ const REPLAYED_TOOLS = new Set([
   'tests/quality/battle-player-fixtures.mts',
   'tests/quality/check-dom-css.mts',
   'tests/quality/check-format.mts',
+  'tests/quality/creature-presentation-fixtures.mts',
   'tests/quality/dialog-presentation-fixtures.mts',
   'tests/quality/exchange-player-fixtures.mts',
   'tests/quality/g2-coverage-fixture.mts',

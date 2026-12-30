@@ -1,6 +1,6 @@
 import { within } from 'storybook/test'
 import { expect, it } from 'vitest'
-import { pikeman } from './creature-presentation-fixtures.mjs'
+import { pikeman } from './creature-presentation-fixtures.mts'
 import {
   emptyStack,
   heroExchangeState,

@@ -856,5 +856,7 @@
   "tests/quality/no-hidden-native-template.mts curly": 4,
   "tests/quality/no-hidden-native-ui.mts curly": 4,
   "tests/quality/town-building-menu-fixtures.mts goonk/constantNames": 2,
-  "tests/quality/town-portrait-fixtures.mts curly": 2
+  "tests/quality/town-portrait-fixtures.mts curly": 2,
+  "tests/quality/creature-presentation-fixtures.mts curly": 1,
+  "tests/quality/creature-presentation-fixtures.mts goonk/constantNames": 2
 }

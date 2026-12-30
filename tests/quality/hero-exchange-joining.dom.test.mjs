@@ -7,7 +7,7 @@ import {
   exchangePlayer,
   openedAdvice,
 } from './exchange-player-fixtures.mts'
-import { pikeman } from './creature-presentation-fixtures.mjs'
+import { pikeman } from './creature-presentation-fixtures.mts'
 import {
   emptyStack,
   heroExchangeState,

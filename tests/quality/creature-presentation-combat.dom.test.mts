@@ -8,17 +8,21 @@ import {
   mountPresentation,
   pikeman,
   useStyleIterator,
-} from './creature-presentation-fixtures.mjs'
+} from './creature-presentation-fixtures.mts'
 
-const hall = vi.hoisted(() => {
-  globalThis.Image = class QuietImage {
-    decode() {
-      return Promise.resolve()
+declare const globalThis: { Image: new () => { decode(): Promise<void> } }
+
+const hall = vi.hoisted(
+  (): { current: ReturnType<typeof hallDouble> | null } => {
+    globalThis.Image = class QuietImage {
+      decode(): Promise<void> {
+        return Promise.resolve()
+      }
     }
-  }
 
-  return { current: null }
-})
+    return { current: null }
+  },
+)
 
 vi.mock('../../web/recruitment-hall.mjs', () => ({
   createRecruitmentHall: () => hall.current,
@@ -97,7 +101,8 @@ it.each([
 it('starts a new picture when the previous one was emptied', () => {
   const { presentation, panel } = mountPresentation(createCreaturePresentation)
 
-  const picture = () => within(panel).getByLabelText(/^Animated/u)
+  const picture = () =>
+    within(panel).getByLabelText<HTMLCanvasElement>(/^Animated/u)
 
   presentation.update({ mode: 'creature', creatureUnit: pikeman })
   picture().width = 0

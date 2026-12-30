@@ -12129,19 +12129,9 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/creature-presentation-combat.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/creature-presentation-details.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/creature-presentation-fixtures.mjs": {
-    "evidence": "tests/quality/creature-presentation-advice.dom.test.mjs:12 (import); tests/quality/creature-presentation-details.dom.test.mjs:10 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
     "role": "active_test"
   },
   "tests/quality/creature-presentation-paint.dom.test.mjs": {
@@ -12474,7 +12464,7 @@
     "javascriptPredecessor": "tests/quality/hero-exchange-fixtures.mjs",
     "guardedReplay": {
       "originalSha256": "66942bf5f72d417271447052a578bfdbc5d3af4fe32d84f702d4545ea62682b7",
-      "candidateSha256": "73619304ac9559b35e5c91e5f7b2e6015055502947c0b8702df8bb48f0431052",
+      "candidateSha256": "0d342fdc5513b661bb79b0b4d006bf426046d2c1b4ccac3ce16dfa409231b796",
       "tests": 111,
       "assertionTraceSha256": "07eadde0d8a4a0f4f0764a2aa3d565e3c5e21e3df87cb37ab41abf03fe145c73"
     }
@@ -19946,7 +19936,7 @@
     "javascriptPredecessor": "tests/quality/creature-detail-active-tab.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "d01056909aa36b5bf7241dffe8fc7ed2d556ff7afb819ed057ca694442ec7b4c",
-      "candidateSha256": "f7874f531158c221d1d2c3c7bf490754d9a2b75f5b1534be17aaaf3546ccc763",
+      "candidateSha256": "36682eb5e465dfb509e21d495c60fd1e068521d0f30c1a62694eb3630e03c9c6",
       "tests": 1,
       "assertionTraceSha256": "4e920ced43dbbf81b37c316206aed4a0dc9600140767ee3dfc9e73678382da5d"
     }
@@ -20810,7 +20800,7 @@
     "javascriptPredecessor": "tests/quality/creature-rank-preview.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "78d6c4afdf91d1b0b9dbe7bcf094c98b297f2fe7e6ee02a51baecb7431fd8711",
-      "candidateSha256": "1d49b043f1ce42fa881d8491c192768c0a272d68b5828a27fecadff77f4c96c6",
+      "candidateSha256": "26e620143bac61b19e67b0c65db6c85d04993a8b88d947d1459ae4977d09d874",
       "tests": 2,
       "assertionTraceSha256": "dd8463cd2d385c509607712f33c8f412a3cb92b9790bf37ae06ea8643ada3887"
     }
@@ -21305,7 +21295,7 @@
     "javascriptPredecessor": "tests/quality/creature-presentation-count.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "bca3654723a8d2aa5a236c53668e359bcb83d2d210b00c56a63999f2c4b9000a",
-      "candidateSha256": "4186176d460040b9cb16546fae59817e63f509577a02b5b43e8b87cd5b1125c8",
+      "candidateSha256": "8b497f9dee0228e77cd7ce6d5fa2c50ac4818f90192f59ef818071fbe7f39370",
       "tests": 3,
       "assertionTraceSha256": "48856682633094d20edb83960271bf41c077754cb9d53db0476c5c3cc2215379"
     }
@@ -22286,7 +22276,7 @@
     "guardedReplay": {
       "tests": 9,
       "originalSha256": "fffb0e44384864d5b90a9bc4c214a0e7dba2c4e48721fdf446c84a537ff5ad04",
-      "candidateSha256": "775459300f911622b26bbac0ffdcd5f2ab34cbebbcecfea14b6ded26c1b3d570",
+      "candidateSha256": "d5937dbac24d345439fcbf3157b6573e755800e2f7de1e0156bceb0e670896b0",
       "assertionTraceSha256": "48f6f61199eb6e9ce71cfa1dc6fd34ff8a1e0b7ea4e3a1ed3a1b3edb9d366de5"
     }
   },
@@ -22552,6 +22542,30 @@
       "originalSha256": "7db1fe4949ab059470b65f2af0324a58d9c83392ad6364dd49de76607b99580d",
       "candidateSha256": "b97364fab133bddb102552f409e5dd68be7c38ac7360abfc1d7e4bf73e2df34a",
       "assertionTraceSha256": "0522a21972ad5909cd6a8f1454050413fa7ad1221a8c08c3f569a5831559fd21"
+    }
+  },
+  "tests/quality/creature-presentation-fixtures.mts": {
+    "evidence": "Rejeu des suites appelantes avec 137 cas et 819 assertions identiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/creature-presentation-fixtures.mjs",
+    "guardedReplay": {
+      "tests": 137,
+      "originalSha256": "83cbd0fe72547eee6779369aa583a0c099cdcf7f5d0d0b6ed537e68b7848f140",
+      "candidateSha256": "1c1478362e06db786a5d8427ec4cb86a2eed5bfbf60f7346af156971459acabb",
+      "assertionTraceSha256": "e8d15c70d3554704b8c710b4ab846175394c8982feba218e8314f3bed190be28"
+    }
+  },
+  "tests/quality/creature-presentation-combat.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 3 cas et 7 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/creature-presentation-combat.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 3,
+      "originalSha256": "6800b577435eff4ace98eda9ce46431b35722105725ab1e0980692fe551eef29",
+      "candidateSha256": "4321423b7d97a73550ad3de768f456a649ff70b4d9ff4e5fced1f5dc1144e733",
+      "assertionTraceSha256": "bdabdcc2becbc0b2d90d835d94d13717dd941164b67758e4e905371744ffcca7"
     }
   }
 }

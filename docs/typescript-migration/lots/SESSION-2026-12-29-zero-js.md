@@ -3974,3 +3974,29 @@ Le contrôle des imports ne change que les extensions des deux outils.
 Le test de montage Material reste à part car un cas atteint 83 lignes
 une fois typé. La limite reste de 80 lignes. Continuer les anciens tests
 et attendre les résultats du cinquième groupe avant de les intégrer.
+
+## P08 et P09 — fiches de créatures, 30 décembre
+
+Sur `migration/p08-p09-apres-148-261230`, 49 conversions laissent
+701 fichiers actifs. Les 40 suites Vitest conservent 194 cas et
+1 044 assertions. Trois outils de test partagés sont aussi convertis.
+Les six modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les 473 tests ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+La fixture commune a été rejouée sur 27 suites. La comparaison par
+cas conserve les 137 tests et les 819 assertions avec le compteur actuel.
+Les 111 tests des échanges font partie de ce total. Garder les traces
+historiques des anciennes conversions, qui précèdent la correction
+du compteur. La suite du rang des créatures donne 14 puis 4 assertions
+sur ses deux cas avant et après le changement d’import. Le nouveau
+rejeu groupé est attaché à la fixture. La suite de combat conserve
+ses trois cas et sept assertions après la conversion de la fixture.
+Le garde partagé required vérifie le contrôle avant le clic.
+Les déclarations provisoires de ces trois outils ont été remplacées
+par les types stricts des sources. Les 1 063 preuves gelées sont intactes.
+La correction du cinquième groupe a démarré sur GitHub Actions.
+Poursuivre les conversions sans toucher à la branche 3D.

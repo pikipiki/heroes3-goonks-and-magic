@@ -1,10 +1,27 @@
 import { afterAll, beforeAll, vi } from 'vitest'
 import { firstPanel } from './first-panel.mts'
 
-export function useStyleIterator() {
+import { required } from '../../src/browser/required-value.mts'
+import type {
+  PresentationFactory,
+  CanvasDouble,
+  HallDouble,
+  CreatureFixture,
+  StyleList,
+} from './creature-presentation-fixtures.types.mts'
+import type { PreviewCreature } from '../../src/browser/creature-view-state.mts'
+
+declare const CSSStyleDeclaration: { prototype: StyleList }
+declare const HTMLCanvasElement: {
+  prototype: { getContext(): CanvasDouble | null }
+}
+
+export function useStyleIterator(): void {
   const original = CSSStyleDeclaration.prototype[Symbol.iterator]
   beforeAll(() => {
-    CSSStyleDeclaration.prototype[Symbol.iterator] ??= function* styles() {
+    CSSStyleDeclaration.prototype[Symbol.iterator] ??= function* styles(
+      this: StyleList,
+    ): Generator<string | undefined> {
       for (let index = 0; index < this.length; index++) yield this[index]
     }
   })
@@ -13,13 +30,13 @@ export function useStyleIterator() {
   })
 }
 
-export function canvasContext() {
+export function canvasContext(): CanvasDouble {
   const context = { drawImage: vi.fn(), clearRect: vi.fn(), fillRect: vi.fn() }
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context)
   return context
 }
 
-export function hallDouble() {
+export function hallDouble(): HallDouble {
   return {
     update: vi.fn(),
     panel: document.createElement('section'),
@@ -28,7 +45,10 @@ export function hallDouble() {
   }
 }
 
-export function mountPresentation(createCreaturePresentation, reduced = false) {
+export function mountPresentation(
+  createCreaturePresentation: PresentationFactory,
+  reduced = false,
+): CreatureFixture {
   vi.stubGlobal('matchMedia', () => ({
     matches: reduced,
     addEventListener: () => {},
@@ -50,11 +70,15 @@ export function mountPresentation(createCreaturePresentation, reduced = false) {
   const panel = firstPanel(presentation, root, '.creature-presentation', {
     mode: 'creature',
   })
-  const click = (selector) => panel.querySelector(selector).click()
+  const click = (selector: string): void =>
+    required(
+      panel.querySelector<HTMLElement>(selector),
+      'presentation control',
+    ).click()
   return { root, command, pointer, presentation, panel, click }
 }
 
-export const pikeman = {
+export const pikeman: PreviewCreature = {
   id: 1,
   name: 'Pikeman <A>',
   count: 12,
@@ -67,14 +91,14 @@ export const pikeman = {
   cost: [0, 0, 0, 0, 0, 0, 60],
 }
 
-export const halberdier = {
+export const halberdier: PreviewCreature = {
   ...pikeman,
   id: 2,
   name: 'Halberdier',
   upgradeRank: 2,
 }
 
-export const angelArmy = {
+export const angelArmy: { slots: PreviewCreature[] } = {
   slots: [
     {
       id: 5,

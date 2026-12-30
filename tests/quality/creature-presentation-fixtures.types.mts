@@ -1,11 +1,10 @@
 import type { Mock } from 'vitest'
 
 import type { createCreaturePresentation } from '../../src/browser/creature-presentation.mts'
-import type { PreviewCreature } from '../../src/browser/creature-view-state.mts'
 
 type FixtureMock = Mock<(...args: unknown[]) => unknown>
 
-interface CreatureFixture {
+export interface CreatureFixture {
   root: HTMLDivElement
   command: FixtureMock
   pointer: FixtureMock
@@ -14,26 +13,29 @@ interface CreatureFixture {
   click(selector: string): void
 }
 
-export function useStyleIterator(): void
-
-export function canvasContext(): {
+export interface CanvasDouble {
   drawImage: FixtureMock
   clearRect: FixtureMock
   fillRect: FixtureMock
 }
 
-export function hallDouble(): {
+export interface HallDouble {
   update: FixtureMock
   panel: HTMLElement
   focusUnit: FixtureMock
   paint: Mock<() => boolean>
 }
 
-export function mountPresentation(
-  create: typeof createCreaturePresentation,
-  reduced?: boolean,
-): CreatureFixture
+export interface StyleList {
+  readonly length: number
+  readonly [index: number]: string | undefined
+  [Symbol.iterator]?:
+    ((this: StyleList) => Iterator<string | undefined>) | undefined
+}
 
-export const pikeman: PreviewCreature
-export const halberdier: PreviewCreature
-export const angelArmy: { slots: PreviewCreature[] }
+export type PresentationFactory = (
+  options: Parameters<typeof createCreaturePresentation>[0] & {
+    buildingArt: FixtureMock
+    openBuildings: FixtureMock
+  },
+) => ReturnType<typeof createCreaturePresentation>
