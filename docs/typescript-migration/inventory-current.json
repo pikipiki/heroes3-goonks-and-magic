@@ -15051,11 +15051,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/visual-duplicates-contract.test.mjs": {
-    "evidence": "generic characterization with independent CI proof; cumulative qualification pending",
-    "owner": "migration",
-    "role": "active_test"
-  },
   "tests/quality/visual-helpers.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -15328,11 +15323,6 @@
     "evidence": "tests/quality/check-browser-signals.mjs:5 (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
-  },
-  "tests/quality/writing-rules.test.mjs": {
-    "evidence": "Vitest checks each writing rule and its reference in a disposable checkout with real ESLint parsing",
-    "owner": "quality",
-    "role": "active_test"
   },
   "tests/quality/written-words.mjs": {
     "control": "vitest",
@@ -20374,5 +20364,17 @@
     "owner": "quality",
     "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
     "javascriptPredecessor": "tests/quality/g2-coverage.test.mjs"
+  },
+  "tests/quality/writing-rules.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/writing-rules.test.mjs"
+  },
+  "tests/quality/visual-duplicates-contract.test.mts": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/visual-duplicates-contract.test.mjs"
   }
 }

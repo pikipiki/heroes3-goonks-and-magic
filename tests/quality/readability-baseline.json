@@ -1478,8 +1478,6 @@
   "tests/quality/ui-battle-losses.dom.test.mjs goonk/plainReturnedObjects": 11,
   "tests/quality/verify-coverage.mjs goonk/namedConditions": 1,
   "tests/quality/visual-dependency-map-edge.test.mjs goonk/plainReturnedObjects": 1,
-  "tests/quality/visual-duplicates-contract.test.mjs goonk/namedSteps": 1,
-  "tests/quality/visual-duplicates-contract.test.mjs goonk/plainReturnedObjects": 6,
   "tests/quality/visual-inspect-contract.test.mjs goonk/namedSteps": 2,
   "tests/quality/visual-matrix-plan-contract.test.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/visual-matrix-shards.test.mjs goonk/namedSteps": 1,
@@ -2477,5 +2475,7 @@
   "work/browser-tests/wog-four-lots-warehouse-h3m.mts goonk/namedSteps": 2,
   "work/browser-tests/qualify-cave-demolition-action.mts goonk/plainReturnedObjects": 2,
   "work/browser-tests/qualify-city-scene-actions.mts goonk/namedSteps": 1,
-  "work/browser-tests/qualify-city-scene-actions.mts goonk/plainReturnedObjects": 3
+  "work/browser-tests/qualify-city-scene-actions.mts goonk/plainReturnedObjects": 3,
+  "tests/quality/visual-duplicates-contract.test.mts goonk/plainReturnedObjects": 6,
+  "tests/quality/visual-duplicates-contract.test.mts goonk/namedSteps": 1
 }

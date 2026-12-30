@@ -2569,3 +2569,12 @@ leurs dépendances de types. Les six cas de cohérence passent. Le
 strict qualité, les 75 renommages vérifiés et le périmètre passent.
 La préparation compte 968 fichiers JavaScript actifs. Poursuivre les
 ports et vérifier les références de preuve de chaque renommage.
+
+Les suites des règles d’écriture et des doublons visuels passent en
+TypeScript. Le strict et le lint indexé passent. Les 53 cas ciblés
+gardent les mêmes noms et résultats. Le contrôle cumulé vérifie
+77 AST exécutables identiques et aucun changement sur le périmètre
+gelé. La préparation compte 966 fichiers JavaScript actifs. La suite
+des règles de qualification reste différée sur les contrats de ses
+fixtures et sur les accès indexés. Poursuivre les ports avant de
+qualifier le lot groupé.

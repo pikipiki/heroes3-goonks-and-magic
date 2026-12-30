@@ -17,7 +17,7 @@ vi.mock('../../work/browser-tests/material-screen-cases.mjs', () => ({
       ['missing', { value: 4 }],
     ],
   },
-  stateFor: (entry) => entry[1],
+  stateFor: (entry: readonly [string, { value: number }]) => entry[1],
 }))
 vi.mock('./visual/matrix-plan.mjs', () => {
   const formats = {
@@ -32,14 +32,18 @@ vi.mock('./visual/matrix-plan.mjs', () => {
     engines: ['chromium', 'webkit'],
     languages: ['en', 'fr'],
     matrixSuites: Object.keys(formats),
-    suiteFormats: (suite) => formats[suite],
-    suiteScreens: (suite) => [
+    suiteFormats: (suite: keyof typeof formats) => formats[suite],
+    suiteScreens: (suite: keyof typeof formats) => [
       ...new Set(
         Object.values(formats[suite]).flatMap((format) => format.screens),
       ),
     ],
-    imageFile: (engine, screen, language, width) =>
-      `${engine}-${screen}-${language}-${width}.png`,
+    imageFile: (
+      engine: string,
+      screen: string,
+      language: string,
+      width: number,
+    ) => `${engine}-${screen}-${language}-${width}.png`,
   }
 })
 
@@ -51,7 +55,13 @@ import {
   repeatedWorkflowSteps,
 } from './visual/duplicates.mjs'
 
-function image(root, suite, screen, width, tint) {
+function image(
+  root: string,
+  suite: string,
+  screen: string,
+  width: number,
+  tint: number,
+): void {
   mkdirSync(join(root, suite), { recursive: true })
 
   const png = new PNG({ width: 1, height: 1 })
@@ -93,7 +103,9 @@ it('distinguishes duplicate identifiers from duplicate definitions and excludes 
       ['gameplay/setup', 'extras/beta'],
     ],
   })
-  expect(discardedCaptures()).toEqual([
+  expect(discardedCaptures()).toEqual<
+    { suite: string; screen: string; captures: number; reason: unknown }[]
+  >([
     {
       suite: 'gameplay',
       screen: 'setup',

@@ -9,13 +9,16 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
-const checkout = vi.hoisted(() => ({ repository: '', files: [] }))
+const checkout = vi.hoisted<{ repository: string; files: string[] }>(() => ({
+  repository: '',
+  files: [],
+}))
 
 vi.mock('./git-quality.mjs', () => ({
   get repository() {
     return checkout.repository
   },
-  git: ([, , , folder]) =>
+  git: ([, , , folder]: readonly [string, string, string, string]): string =>
     checkout.files.filter((file) => file.startsWith(folder)).join('\0'),
 }))
 
@@ -27,10 +30,14 @@ const tidySource = 'src/browser/tidy.mts'
 const component = 'src/components/Scene.tsx'
 const hook = 'src/hooks/useScene.ts'
 
-const rulesOf = (code, file = source) =>
-  writingProblems(code, file).map(({ ruleId }) => ruleId)
+const rulesOf: (code: string, file?: string) => (string | null)[] = (
+  code,
+  file = source,
+) => writingProblems(code, file).map(({ ruleId }) => ruleId)
 
-const writeReference = (counts) =>
+const writeReference: (counts: Readonly<Record<string, number>>) => void = (
+  counts,
+) =>
   writeFileSync(checkout.repository + writingBaseline, JSON.stringify(counts))
 
 beforeEach(() => {

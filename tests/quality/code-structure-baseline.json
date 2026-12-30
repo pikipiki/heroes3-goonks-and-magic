@@ -677,5 +677,8 @@
   "tests/quality/mobile-optional-art-preload.dom.test.mts goonk/namedFunctions": 1,
   "tests/quality/g2-coverage.test.mts id-length": 2,
   "tests/quality/g2-coverage.test.mts goonk/namedFunctions": 1,
-  "tests/quality/g2-review.test.mts id-length": 1
+  "tests/quality/g2-review.test.mts id-length": 1,
+  "tests/quality/visual-duplicates-contract.test.mts goonk/namedFunctions": 4,
+  "tests/quality/visual-duplicates-contract.test.mts id-length": 1,
+  "tests/quality/writing-rules.test.mts goonk/namedFunctions": 2
 }
