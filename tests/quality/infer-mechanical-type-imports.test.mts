@@ -12,9 +12,9 @@ import {
 const FILENAME = resolve(import.meta.dirname, 'type-imports-probe.mts')
 const OPTIONS = compilerOptions()
 
-function annotate(text: string): string {
-  const project = virtualProject(new Map([[FILENAME, text]]), OPTIONS)
-  const source = project.getSourceFile(FILENAME)
+function annotate(text: string, filename = FILENAME): string {
+  const project = virtualProject(new Map([[filename, text]]), OPTIONS)
+  const source = project.getSourceFile(filename)
 
   if (!source) {
     throw new Error('Missing fixture source')
@@ -74,4 +74,29 @@ export function inspect(rule) {
   expect(candidate).toContain('import type { Rule } from "eslint"')
   expect(sameErasedModule(original, candidate)).toBe(true)
   expect(project.getSemanticDiagnostics()).toEqual([])
+})
+
+test('resolves Playwright types for a browser helper that uses the shared runner', () => {
+  const original = `import assert from 'node:assert/strict'
+export function inspect(page, control) {
+  assert(page)
+  return control.isVisible()
+}`
+  const inferred = original.replace(
+    '(page, control)',
+    '(page: Page, control: Locator)',
+  )
+  const filename = resolve(
+    import.meta.dirname,
+    '../../work/browser-tests/typed-probe.mts',
+  )
+  const candidate = annotate(inferred, filename)
+  const project = virtualProject(new Map([[filename, candidate]]), OPTIONS)
+
+  expect(candidate).toContain(
+    'import type { Locator, Page } from "playwright-core"',
+  )
+  expect(sameErasedModule(original, candidate)).toBe(true)
+  expect(project.getSemanticDiagnostics()).toEqual([])
+  expect(annotate(inferred)).toBe(inferred)
 })

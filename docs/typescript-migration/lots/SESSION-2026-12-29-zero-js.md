@@ -2516,3 +2516,17 @@ helper et le contrôle strict qualité passent. La préparation compte
 975 fichiers JavaScript actifs. La fixture d’armée reste en attente
 sur les champs optionnels des héros et les contrôles indexés de son
 test typé. Poursuivre les autres contrats partagés.
+
+La passe mécanique ajoute les imports effaçables de `Browser`,
+`Locator`, `Page` et `PageScreenshotOptions` dans les parcours qui
+passent par un helper Playwright. Elle privilégie les modules déjà
+importés et laisse les noms ambigus en revue. Sur la même sélection
+de 28 parcours, les noms de types Playwright introuvables passent de
+41 à 2. Les 28 fichiers restent différés sur d’autres contrôles.
+
+La fixture d’entrepôts passe le strict, conserve son AST et produit
+35 777 octets identiques. Le parcours de référence expire au
+chargement du moteur avec le paquet local. Le renommage reste dans
+`/private/tmp/goonk-261230-jsdom-types/entrepots-brouillon.patch`.
+La préparation reste à 68 ports vérifiés et 975 fichiers JavaScript
+actifs. Rejouer ce parcours sur un paquet dont le démarrage est validé.

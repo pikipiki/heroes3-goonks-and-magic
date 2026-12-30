@@ -34,7 +34,9 @@ suite des détails de classes avancées. Les 42 cas ciblés gardent
 leurs noms et résultats. Les étapes du multijoueur local sont portées
 avec deux parcours Chromium identiques sur le moteur WebAssembly. Le
 démarrage du worker de test OPFS conserve les résultats des parcours
-Chromium et WebKit et les compteurs de couverture. Parmi les 977
+Chromium et WebKit et les compteurs de couverture. Sur une sélection de 28 parcours, la passe
+mécanique ramène de 41 à 2 les noms de types Playwright introuvables.
+Les autres portes bloquent encore ces fichiers. Parmi les 977
 fichiers encore présents dans
 le dernier relevé mécanique, 610 ont un diagnostic lié à `unknown`
 et 527 aux valeurs nullables ou indexées. Ces groupes se recouvrent.
