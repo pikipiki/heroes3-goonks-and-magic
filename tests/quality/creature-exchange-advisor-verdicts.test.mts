@@ -16,7 +16,7 @@ const unit = (overrides = {}) => ({
   ...overrides,
 })
 
-const swordsmen = (count) =>
+const swordsmen = (count: number) =>
   unit({
     name: 'Swordsman',
     count,
@@ -28,7 +28,7 @@ const swordsmen = (count) =>
     speed: 6,
   })
 
-const zombies = (count) =>
+const zombies = (count: number) =>
   unit({
     id: 9,
     name: 'Zombie',
@@ -46,6 +46,11 @@ it('weighs an undead recruit against a living army in both languages', () => {
     targetSlot: 1,
     shortBadge: 'Mixed',
   })
+
+  if (mixed === null) {
+    throw new Error('Expected fixture value')
+  }
+
   expect(mixed.headline).toBe('Mixed: empty slot, but team trade-off')
 
   const avoided = adviseCreatureExchange(zombies(1), [swordsmen(7)], 'fr')
@@ -55,10 +60,19 @@ it('weighs an undead recruit against a living army in both languages', () => {
     targetSlot: 1,
     shortBadge: 'Éviter',
   })
+
+  if (avoided === null) {
+    throw new Error('Expected fixture value')
+  }
+
   expect(avoided.headline).toContain('Déconseillé')
 
   const undeadArmy = [swordsmen(5), unit({ ...zombies(5), id: 8, slot: 1 })]
   const alreadyPenalised = adviseCreatureExchange(zombies(2), undeadArmy, 'fr')
+
+  if (alreadyPenalised === null) {
+    throw new Error('Expected fixture value')
+  }
 
   expect(alreadyPenalised.teamNotes).toContainEqual({
     kind: 'neutral',
@@ -69,6 +83,10 @@ it('weighs an undead recruit against a living army in both languages', () => {
 it('announces the first ranged unit in English', () => {
   const archers = unit({ id: 5, name: 'Archer', shooter: true, shots: 12 })
   const advice = adviseCreatureExchange(archers, [unit()], 'en')
+
+  if (advice === null) {
+    throw new Error('Expected fixture value')
+  }
 
   expect(advice.teamNotes).toContainEqual({
     kind: 'good',
@@ -120,6 +138,11 @@ it('swaps out a powerless undead stack from a slotless army', () => {
   )
 
   expect(advice).toMatchObject({ action: 'swap', targetSlot: null })
+
+  if (advice === null) {
+    throw new Error('Expected fixture value')
+  }
+
   expect(advice.deltaPercent).toBe(100)
 })
 
@@ -142,6 +165,11 @@ it('swaps the stack with the best net gain wherever it stands', () => {
     verdict: 'recommended',
     targetSlot: 5,
   })
+
+  if (advice === null) {
+    throw new Error('Expected fixture value')
+  }
+
   expect(advice.targetUnit).toBe(guards[5])
 })
 
@@ -160,5 +188,10 @@ it('keeps the first of several stacks that offer the same net gain', () => {
   )
 
   expect(advice).toMatchObject({ action: 'swap', targetSlot: 2 })
+
+  if (advice === null) {
+    throw new Error('Expected fixture value')
+  }
+
   expect(advice.targetUnit).toBe(guards[2])
 })

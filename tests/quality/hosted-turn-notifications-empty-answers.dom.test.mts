@@ -20,13 +20,32 @@ import {
   submitHostedCode,
 } from './hosted-player-fixtures.mjs'
 
+interface AnswersFixture {
+  preview?: () => unknown
+  access?: unknown
+}
+
+interface MountedHost {
+  container: HTMLDivElement
+  controller: {
+    activate(button: HTMLElement | undefined): void
+    dispose(): void
+  }
+}
+
+interface TestWindow {
+  Module?: ReturnType<typeof createMockRuntime>['runtime']
+}
+
+declare const window: TestWindow
+
 const preview = {
   matchId,
   players: 2,
   connectedPlayers: 0,
   canDelete: true,
 }
-let mounted
+let mounted: MountedHost
 
 beforeEach(() => {
   simulateClock()
@@ -45,10 +64,14 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-function answerWith(answers) {
+function answerWith(answers: AnswersFixture): void {
   vi.stubGlobal(
     'fetch',
     vi.fn(async (url, { method } = {}) => {
+      if (answers.preview === undefined) {
+        throw new Error('Missing fixture entry')
+      }
+
       const address = String(url)
 
       if (address.includes('preview=1')) return answers.preview()
@@ -64,7 +87,7 @@ function answerWith(answers) {
   )
 }
 
-async function mountSaved(answers) {
+async function mountSaved(answers: AnswersFixture): Promise<MountedHost> {
   localStorage.setItem(
     storageKey,
     JSON.stringify({ endpoint: defaultPool, matchId, token: shortCode }),
@@ -104,6 +127,10 @@ it('keeps the game when the deletion answer is empty', async () => {
   controller.activate(confirm)
   await flushAsync()
 
+  if (dialog === null) {
+    throw new Error('Missing fixture entry')
+  }
+
   expect(dialog.open).toBe(false)
   expect(container.textContent).toContain('Could not confirm deletion.')
   expect(localStorage.getItem(storageKey)).toContain(matchId)
@@ -119,6 +146,11 @@ it.each([
   await flushAsync()
 
   expect(container.textContent).toContain(message)
+
+  if (window.Module === undefined) {
+    throw new Error('Missing fixture entry')
+  }
+
   expect(window.Module._vcmiJoinHostedMatch).not.toHaveBeenCalled()
 })
 

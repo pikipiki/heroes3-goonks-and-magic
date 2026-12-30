@@ -65,6 +65,7 @@ function transferJourneyReferences(
 export function transferMechanicalTestMetadata(
   selected: ReadonlyMap<string, string>,
   guardedProofs?: ReadonlyMap<string, GuardProof>,
+  role: 'active_test' | 'active_tool' = 'active_test',
 ): void {
   for (const name of BASELINES) {
     const path = 'tests/quality/' + name
@@ -95,13 +96,19 @@ export function transferMechanicalTestMetadata(
   )
   for (const [source, target] of selected) {
     const record = inventory[source]
-    const previous = z.object({ owner: z.string() }).safeParse(record)
+    const previous = z
+      .object({ owner: z.string(), control: z.string().optional() })
+      .safeParse(record)
     const owner = previous.success ? previous.data.owner : 'quality'
+    const control = previous.success ? previous.data.control : undefined
     inventory[target] = {
-      role: 'active_test',
+      role,
+      control: role === 'active_tool' ? control : undefined,
       owner,
       evidence:
-        'Découverte et parité des tests exécutés dans le lot TypeScript.',
+        role === 'active_test'
+          ? 'Découverte et parité des tests exécutés dans le lot TypeScript.'
+          : 'Rejeu des tests de commande avec les mêmes cas et assertions.',
       javascriptPredecessor: source,
       guardedReplay: guardedProofs?.get(source),
     }
@@ -109,7 +116,7 @@ export function transferMechanicalTestMetadata(
       inventory[source] = {
         role: 'removed',
         owner: 'quality',
-        evidence: 'Suite migrée vers ' + target + ' avec les mêmes cas.',
+        evidence: 'Fichier migré vers ' + target + ' avec les mêmes cas.',
       }
     } else {
       delete inventory[source]

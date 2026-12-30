@@ -171,7 +171,20 @@ it('merges compatible policies and rejects conflicting definitions', () => {
   }
   const merged = mergeRuntimePolicies([first, second])
 
+  if (merged.creatures['core:a'] === undefined) {
+    throw new Error('Expected fixture value')
+  }
+
+  if (merged.creatures['core:a'].regeneration === undefined) {
+    throw new Error('Expected fixture value')
+  }
+
   expect(merged.creatures['core:a'].regeneration.hitPoints).toBe(10)
+
+  if (merged.artifacts === undefined) {
+    throw new Error('Expected fixture value')
+  }
+
   expect(merged.artifacts['tum-era:artifact261']).toEqual({ exchangeCloak: {} })
 
   expect(() =>

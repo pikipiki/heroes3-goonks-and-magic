@@ -3,9 +3,21 @@ import { afterAll, beforeAll, expect, it } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { sendState } from './mobile-fixtures.mjs'
 import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+import type { GameFixture } from './mobile-game-fixtures.mjs'
 
-let environment
-let app
+interface BattleLabelsCase {
+  language: typeof localeSession.language
+  preparing: string
+  tactics: string
+  fighting: string
+  commander: string
+  health: string
+  damage: string
+  speed: string
+}
+
+let environment: GameFixture['env']
+let app: GameFixture['root']
 
 beforeAll(async () => {
   const game = await openGame({ wide: true })
@@ -16,7 +28,7 @@ beforeAll(async () => {
 
 afterAll(() => closeGame(environment))
 
-it.each([
+it.each<['fr' | 'en', 'tours' | 'rounds']>([
   ['fr', 'tours'],
   ['en', 'rounds'],
 ])(
@@ -66,6 +78,10 @@ it.each([
 
     const firstLine = effects()
 
+    if (firstLine === null) {
+      throw new Error('Missing spell-effects line')
+    }
+
     expect(firstLine.textContent).toBe(
       `Shield · 2 ${durationLabel} • Blind · permanent`,
     )
@@ -80,7 +96,13 @@ it.each([
 
     sendState(enchanted, environment)
 
-    expect(effects().textContent).toBe(firstLine.textContent)
+    const restoredLine = effects()
+
+    if (restoredLine === null) {
+      throw new Error('Missing restored spell-effects line')
+    }
+
+    expect(restoredLine.textContent).toBe(firstLine.textContent)
     expect(effects()).not.toBe(firstLine)
 
     sendState(battle, environment)
@@ -89,7 +111,7 @@ it.each([
   },
 )
 
-it.each([
+it.each<BattleLabelsCase>([
   {
     language: 'fr',
     preparing: 'Préparation du combat',
@@ -133,11 +155,11 @@ it.each([
       battleUnits: [],
     }
 
-    const titled = (name) =>
+    const titled = (name: string) =>
       within(app).queryAllByRole('heading', { level: 2, name }).length === 1
 
     const inspect = () =>
-      within(app).getByRole('button', {
+      within(app).getByRole<HTMLButtonElement>('button', {
         name: /^(?:View details|Voir la fiche)/u,
       })
 

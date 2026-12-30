@@ -19,7 +19,7 @@ import { installScreenComponents } from '../../web/ui/components.mjs'
 import { playerControls, statusMatching } from './mobile-user-fixtures.mjs'
 import { controlNetworkLimits, passLimits } from './network-limit-fixture.mts'
 
-const troopDialogs = () => screen.queryAllByRole('dialog')
+const troopDialogs = (): HTMLElement[] => screen.queryAllByRole('dialog')
 
 const defaultLanguage = localeSession.language
 
@@ -70,9 +70,9 @@ it('evaluates troop action capabilities and handles leave, dismiss and timeout f
   document.body.append(root, opener)
   opener.focus()
 
-  const commands = []
-  const leftSlots = []
-  const openPanelsAtDeployment = []
+  const commands: Array<[action: number, ...values: number[]]> = []
+  const leftSlots: Array<number> = []
+  const openPanelsAtDeployment: Array<number> = []
   const actions = createTroopActions({
     root,
     command: (...args) => commands.push(args),
@@ -87,6 +87,11 @@ it('evaluates troop action capabilities and handles leave, dismiss and timeout f
   actions.show(10, 0)
 
   const [panel] = troopDialogs()
+
+  if (panel === undefined) {
+    throw new Error('Missing dialog panel')
+  }
+
   const player = playerControls(panel)
 
   expect(panel.isConnected).toBe(true)
@@ -109,9 +114,13 @@ it('evaluates troop action capabilities and handles leave, dismiss and timeout f
 
   await passLimits(limits)
 
-  expect(statusMatching(panel, /./u).textContent).toContain(
-    'Renvoi non confirmé',
-  )
+  const status = statusMatching(panel, /./u)
+
+  if (status === undefined) {
+    throw new Error('Missing status message')
+  }
+
+  expect(status.textContent).toContain('Renvoi non confirmé')
 
   await player.press('Annuler')
   await player.press('Fermer')
@@ -120,7 +129,7 @@ it('evaluates troop action capabilities and handles leave, dismiss and timeout f
 
   localeSession.language = 'en'
 
-  const makeLastStack = (count) => ({
+  const makeLastStack = (count: number) => ({
     mode: 'town',
     turn: true,
     armies: [

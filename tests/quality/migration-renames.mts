@@ -153,8 +153,11 @@ export function verifiedMigrationRenames(
     const after = staged
       ? readGit(root, ['show', ':' + destination])
       : readFileSync(resolve(root, destination), 'utf8')
-    const guarded =
-      role === 'active_test' ? current[destination]?.guardedReplay : undefined
+    const testedTool = role === 'active_tool' && original.startsWith('scripts/')
+    const acceptsProof = role === 'active_test' || testedTool
+    const guarded = acceptsProof
+      ? current[destination]?.guardedReplay
+      : undefined
 
     candidates.set(destination, { original, before, after, guarded })
   }

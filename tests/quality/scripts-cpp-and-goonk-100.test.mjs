@@ -71,8 +71,8 @@ it('covers check-cpp-comments CLI baseline, valid/missing/invalid base, write an
         log('ok')
       },
     }))
-    process.argv = [originalArgv[0], 'check-cpp-comments.mjs', ...args]
-    await import('../../scripts/check-cpp-comments.mjs')
+    process.argv = [originalArgv[0], 'check-cpp-comments.mts', ...args]
+    await import('../../scripts/check-cpp-comments.mts')
   }
 
   await runCli(['check'], () => '{}', true)

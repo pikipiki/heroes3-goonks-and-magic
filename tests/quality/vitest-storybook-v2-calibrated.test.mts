@@ -14,8 +14,23 @@ describe('storybook vitest configuration', () => {
     const browser = config.test?.browser
 
     expect(browser).toBeTypeOf('object')
+
+    if (browser === undefined) {
+      throw new Error('Expected fixture value')
+    }
+
     expect(browser.enabled).toBe(true)
+
+    if (browser === undefined) {
+      throw new Error('Expected fixture value')
+    }
+
     expect(browser.headless).toBe(true)
+
+    if (browser === undefined) {
+      throw new Error('Expected fixture value')
+    }
+
     expect(browser.provider).toBeTruthy()
 
     const names = (browser.instances ?? []).map((instance) => instance.browser)

@@ -699,5 +699,18 @@
   "tests/quality/hero-equipment-empty-army.dom.test.mts goonk/namedFunctions": 4,
   "tests/quality/mobile-mage-guild-native-view.dom.test.mts func-style": 2,
   "tests/quality/hero-equipment-classic-wog.dom.test.mts func-style": 2,
-  "tests/quality/hero-equipment-command-guards.dom.test.mts func-style": 2
+  "tests/quality/hero-equipment-command-guards.dom.test.mts func-style": 2,
+  "tests/quality/creature-exchange-advisor-verdicts.test.mts func-style": 4,
+  "tests/quality/hero-equipment-henchman-transition.dom.test.mts no-restricted-syntax": 3,
+  "tests/quality/hero-equipment-henchman-transition.dom.test.mts func-style": 2,
+  "tests/quality/hosted-turn-notifications-empty-answers.dom.test.mts id-length": 1,
+  "tests/quality/hosted-turn-notifications-empty-answers.dom.test.mts goonk/namedFunctions": 3,
+  "tests/quality/mobile-battle-spell-effects.dom.test.mts id-length": 1,
+  "tests/quality/mobile-battle-spell-effects.dom.test.mts func-style": 3,
+  "tests/quality/mobile-battle-view-mount.dom.test.mts func-style": 1,
+  "tests/quality/mobile-town-classic-camera.dom.test.mts id-length": 1,
+  "tests/quality/scripts-era-bridge-runtime-policy.test.mts id-length": 3,
+  "tests/quality/troop-management.dom.test.mts func-style": 2,
+  "tests/quality/troop-management.dom.test.mts goonk/namedFunctions": 2,
+  "tests/quality/ui-screen-repeat.dom.test.mts id-length": 1
 }

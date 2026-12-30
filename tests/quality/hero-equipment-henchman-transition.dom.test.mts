@@ -17,13 +17,31 @@ const henchman = {
   canEquipHeldBanner: true,
 }
 
-function stateWithHeldBanner(heroId, heroName) {
+interface HeldBannerHeroWindow {
+  id: number
+  name: string
+  henchman?: typeof henchman
+}
+
+interface HeldBannerState {
+  heroWindow: HeldBannerHeroWindow
+  armies: { id: number; name: string }[]
+}
+
+function stateWithHeldBanner(
+  heroId: number,
+  heroName: string,
+): HeldBannerState {
   const state = armyState([pikemen], {
     id: heroId,
     name: heroName,
     henchman,
     picked: { name: 'Warlord’s Banner' },
   })
+
+  if (state.armies[0] === undefined) {
+    throw new Error('Missing army fixture')
+  }
 
   state.armies[0].id = heroId
   state.armies[0].name = heroName

@@ -10,7 +10,7 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-function mount(className, markup, kind) {
+function mount(className: string, markup: string, kind?: string): HTMLElement {
   const app = document.createElement('div')
 
   app.id = 'mobile-app'
@@ -35,7 +35,7 @@ it('ignores the synthetic close while its native exit is disabled or gone', () =
     '<header><h2>Commander</h2></header><footer><button data-dialog-confirm>OK</button></footer>',
     'commander',
   )
-  const clicks = []
+  const clicks: string[] = []
   const exit = screen.getByText('OK')
 
   exit.addEventListener('click', () => clicks.push('confirm'))
@@ -47,6 +47,10 @@ it('ignores the synthetic close while its native exit is disabled or gone', () =
   close.click()
 
   expect(clicks).toEqual(['confirm'])
+
+  if (!(exit instanceof HTMLButtonElement)) {
+    throw new Error('Expected button')
+  }
 
   exit.disabled = true
   close.click()
@@ -63,12 +67,21 @@ it('keeps a relabelled header return as the single close', () => {
   )
   const close = within(login).getAllByRole('button')[0]
 
+  if (close === undefined) {
+    throw new Error('Missing close button')
+  }
+
   expect(close.dataset.uiHeaderClose).toBe('true')
 
   close.textContent = 'Back'
   applyScreenComponents(login)
 
   expect(close.textContent).toBe('✕')
+
+  if (close.parentElement === null) {
+    throw new Error('Missing parent element')
+  }
+
   expect(close.parentElement.tagName).toBe('HEADER')
 })
 
@@ -90,6 +103,10 @@ it('leaves docked returns and statuses in place on repeat', () => {
   const dock = status.parentElement
 
   applyScreenComponents(tavern)
+
+  if (dock === null) {
+    throw new Error('Missing dock')
+  }
 
   expect(status.parentElement).toBe(dock)
   expect(dock.firstElementChild).toBe(status)

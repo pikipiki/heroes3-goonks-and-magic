@@ -2086,7 +2086,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/troop-management.dom.test.mjs",
+            "file": "tests/quality/troop-management.dom.test.mts",
             "test": "evaluates troop action capabilities and handles leave, dismiss and timeout flows"
           }
         ]
@@ -2541,7 +2541,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hero-equipment-henchman-transition.dom.test.mjs",
+            "file": "tests/quality/hero-equipment-henchman-transition.dom.test.mts",
             "test": "blocks a duplicate banner order before the native command returns"
           }
         ]

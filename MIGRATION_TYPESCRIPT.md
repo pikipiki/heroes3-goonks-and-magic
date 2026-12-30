@@ -35,16 +35,19 @@ Les vagues de 50 reprennent à 10 ports validés sur 20. Regrouper
 environ 150 à 200 ports avant une qualification et une publication.
 Le premier passage donne zéro port validé sur 20. Sur les 18
 réponses exploitables, onze échouent à la comparaison du code
-et sept au lint ou au strict. La première correction valide un
-fichier et laisse neuf blocages signalés par le modèle, six refus de
-lint et quatre écarts du code. La dernière correction des 19 autres
-fichiers est en cours. Le rejeu des réponses antérieures après
-affinement du harnais valide un deuxième fichier distinct. Les
-vagues de 50 attendent toujours dix réussites. Le reçu déjà scellé a été relu avec Python 3.10 ou plus
-après une incompatibilité de `zip(strict=True)` côté local.
+et sept au lint ou au strict. Après les deux corrections et le
+rejeu des réponses déjà reçues, six fichiers sur 20 passent avec
+17 cas et 218 appels à `expect` identiques. La vague 9 n’est pas
+partie. Les 14 autres fichiers restent différés. Recalibrer le
+pilote sur 20 fichiers distincts avec les exemples de gardes
+validées, les diagnostics initiaux et le même seuil.
 [Exécution du pilote](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52686403138)
 [Première correction](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52688881054)
 [Dernière correction](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52691387626)
+Le pilote recalibré porte sur 20 fichiers distincts et conserve
+101 cas et 2 919 appels à `expect` en référence. Le contrôleur ne
+reprend les vagues de 50 qu’à partir de dix réussites.
+[Pilote recalibré](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52694418330)
 
 ## Reprise immédiate de P09
 
@@ -61,8 +64,8 @@ Il reste 1043 fichiers JavaScript actifs sur `main`.
 pour un paquet et un pilote identiques. Les archives ont été vérifiées.
 Le reçu Safari est `18127775339`.
 
-Le regroupement sur la publication vérifiée intègre 95 ports et
-compte 948 fichiers JavaScript actifs. Le report de style hérité
+Le regroupement sur la publication vérifiée intègre 106 ports et
+compte 937 fichiers JavaScript actifs. Le report de style hérité
 a récupéré sept suites de la sixième vague après rejeu. La septième
 vague valide cinq suites et 23 cas identiques, puis s’arrête sur
 le contrôle automatique du [groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52659517025).

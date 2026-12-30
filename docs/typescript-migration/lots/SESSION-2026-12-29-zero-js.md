@@ -2730,3 +2730,44 @@ Les 50 références de la vague 9 sont prêtes avec 246 cas réussis et
 `vague-09/reference-0` sous le dossier du pilote. Aucun appel de la
 vague 9 n’est engagé avant le seuil. Le lot local de 95 ports passe
 le strict qualité, les 43 tests ciblés et les contrôles de style.
+
+Le harnais ajoute les lignes vides demandées autour des gardes
+avant de revérifier le code et de lancer le lint. Quatre nouveaux
+ports locaux passent, avec 13 cas et 56 appels à `expect` identiques.
+La préparation compte 99 ports et 944 JavaScript actifs.
+
+Les rejeux sans nouvel envoi valident six fichiers distincts du
+pilote au total. Le contrôleur `reunir-preuves.py` attend le dernier
+reçu 52691387626, associe les empreintes des fichiers aux preuves,
+déduplique les résultats et écrit `valides-regroupes.ndjson`. Il
+enchaîne la vague 9 si les preuves réunies atteignent dix alors que
+le contrôleur principal est resté sous ce seuil. Appliquer le lot
+DeepSeek après cette consolidation.
+
+Le pilote est clôturé à six réussites sur 20 après deux corrections.
+Les six conversions intégrées conservent 17 tests et 218 appels à
+`expect`. Les 14 autres candidats sont différés. Le groupe de 50
+reste soumis au seuil de dix réussites sur un pilote de 20. Le reçu
+de la dernière correction a été conservé et rejoué localement
+après correction de l’inventaire, sans réenvoyer la requête.
+Les preuves consolidées sont dans `valides-regroupes.ndjson` sous
+le dossier du pilote. Le nouveau pilote sélectionne des fichiers
+distincts et décrit les gardes acceptées par les contrôles.
+
+P08 inclut maintenant le contrôle des commentaires C++ en TypeScript.
+La commande garde sa sortie `PASS C++ comment ratchet` et ses 1 474
+commentaires recensés. Les trois cas et huit appels à `expect` de
+la suite de commande sont identiques. Les appels du workflow et
+l’inventaire pointent sur le chemin TypeScript. Le décompte de la
+préparation est à 106 conversions, soit 937 JavaScript actifs.
+
+Le pilote recalibré est lancé sur 52694418330. Les entrées, la
+référence des 101 cas et 2 919 appels à `expect`, le lanceur et
+le reçu sont dans `/private/tmp/goonk-261230-deepseek-pilote2.2KS8WT`.
+La demande décrit les garde-fous du harnais sur les flèches et les
+constantes locales. Les sources du premier pilote sont exclues.
+Le lanceur réutilise la même branche scellée après une interruption.
+Reprendre par `/opt/homebrew/bin/python3 lancer.py` dans le checkout
+de préparation si nécessaire. Les 37 cas ciblés et le strict qualité
+sont verts. Le fichier gelé du contrôle de commentaires C++ est
+identique à la référence et conserve son ancien libellé de commande.

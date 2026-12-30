@@ -20,7 +20,7 @@
   "scripts/build-ui-review.mjs",
   "scripts/build-ui.mts",
   "scripts/check-comments.mjs",
-  "scripts/check-cpp-comments.mjs",
+  "scripts/check-cpp-comments.mts",
   "scripts/check-cpp-coverage.mts",
   "scripts/check-cpp-quality.mts",
   "scripts/check-migration-handover.mjs",

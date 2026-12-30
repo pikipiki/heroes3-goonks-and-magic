@@ -9,6 +9,7 @@ import typescript from 'typescript'
 import { z } from 'zod'
 
 import { erasedModuleDifference } from './check-erased-module.mts'
+import { structureMessages } from './code-structure.mts'
 import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
 import { typedConsumers } from './deepseek-typescript-consumers.mts'
 import {
@@ -122,6 +123,24 @@ function activeFiles(): Set<string> {
   return new Set(paths)
 }
 
+function formatGuardSpacing(source: string, target: string): string {
+  const diagnostics = structureMessages(source, target)
+  const missing = diagnostics.filter(
+    ({ ruleId }) => ruleId === 'goonk/blankLines',
+  )
+  const locations = new Set(missing.map(({ line }) => line))
+  const lines = source.split('\n')
+
+  return lines
+    .flatMap((text, index) => {
+      const prior = lines[index - 1]
+      const missingBlank = locations.has(index + 1) && prior?.trim()
+
+      return missingBlank ? ['', text] : [text]
+    })
+    .join('\n')
+}
+
 async function candidate(
   entry: z.infer<typeof RESPONSES>[number],
   active: ReadonlySet<string>,
@@ -166,12 +185,15 @@ async function candidate(
 
   const config = await resolveConfig(output)
   const formatted = await format(offer.text, { ...config, filepath: output })
-  const formattedDifference = compare(original, formatted)
+  const candidateText = allowGuards
+    ? formatGuardSpacing(formatted, output)
+    : formatted
+  const formattedDifference = compare(original, candidateText)
   if (formattedDifference) {
     throw new Error('Après formatage : ' + formattedDifference)
   }
 
-  return formatted
+  return candidateText
 }
 
 async function review(

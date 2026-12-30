@@ -9,7 +9,19 @@ import {
   setElementSize,
 } from './mobile-fixtures.mjs'
 
-let environment
+interface Point {
+  x: number
+  y: number
+}
+
+interface DrawImageMock {
+  (image: CanvasImageSource, dx: number, dy: number): void
+  readonly mock?: {
+    readonly lastCall: readonly [unknown, number, unknown, number, ...unknown[]]
+  }
+}
+
+let environment: ReturnType<typeof installMobileEnv> | undefined
 
 afterEach(() => {
   vi.clearAllTimers()
@@ -20,7 +32,11 @@ afterEach(() => {
   document.body.replaceChildren()
 })
 
-async function dragTownCanvas(canvas, start, end) {
+async function dragTownCanvas(
+  canvas: HTMLCanvasElement,
+  start: Point,
+  end: Point,
+): Promise<void> {
   const finger = touchGestures(setupUser(), canvas)
 
   await finger.press(start.x, start.y)
@@ -40,7 +56,18 @@ it('pans a cropped native town and ignores drags or border taps in the whole vie
   setElementSize(root, 844, 390)
   setElementSize(scene, 604, 330, 48)
 
-  const draw = scene.getContext('2d').drawImage
+  const context = scene.getContext('2d')
+
+  if (context === null) {
+    throw new Error('Missing canvas context')
+  }
+
+  const draw: DrawImageMock = context.drawImage
+
+  if (draw.mock === undefined) {
+    throw new Error('Missing draw mock')
+  }
+
   const pointer = environment.runtime._vcmiMobilePointer
 
   sendState(

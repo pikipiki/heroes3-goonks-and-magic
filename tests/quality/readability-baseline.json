@@ -1320,7 +1320,6 @@
   "tests/quality/coverage-inventory.mjs goonk/namedConditions": 1,
   "tests/quality/coverage-inventory.mjs goonk/namedSteps": 4,
   "tests/quality/coverage-inventory.mjs goonk/simpleReturns": 1,
-  "tests/quality/creature-exchange-advisor-verdicts.test.mjs goonk/namedConditions": 1,
   "tests/quality/creature-exchange-advisor.test.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/creature-presentation-advice.dom.test.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/creature-presentation-fixtures.mjs goonk/plainReturnedObjects": 4,
@@ -2477,5 +2476,6 @@
   "work/browser-tests/qualify-city-scene-actions.mts goonk/plainReturnedObjects": 3,
   "tests/quality/visual-duplicates-contract.test.mts goonk/plainReturnedObjects": 6,
   "tests/quality/visual-duplicates-contract.test.mts goonk/namedSteps": 1,
-  "tests/quality/visual-matrix-plan-contract.test.mts goonk/plainReturnedObjects": 1
+  "tests/quality/visual-matrix-plan-contract.test.mts goonk/plainReturnedObjects": 1,
+  "tests/quality/creature-exchange-advisor-verdicts.test.mts goonk/namedConditions": 1
 }

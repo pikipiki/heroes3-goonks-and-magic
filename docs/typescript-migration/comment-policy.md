@@ -39,13 +39,13 @@ Ce contrôle n’efface rien et ne valide pas la qualité sémantique d’un com
 
 La même politique s'applique au C++ propre au projet : `work/vcmi-wasm/lib/era`, `server/era` et `test/era` (`.h`, `.hpp`, `.cpp`, `.cc`). Le code VCMI amont reste hors périmètre. On y applique les mêmes catégories Tautology, Excuse, Stale et Decision Record, le même passage par un ADR ou une issue, et le même nettoyage progressif sous tests.
 
-`scripts/check-cpp-comments.mjs` reprend le cliquet JS. Son analyseur lexical (`scripts/cpp-comment-scan.mjs`) ignore les marqueurs placés dans les chaînes, les caractères, les chaînes brutes `R"(...)"` et les séparateurs de chiffres `16'777'216`. Il prend en compte les commentaires `//` prolongés par `\`. La référence [cpp-comment-baseline.json](cpp-comment-baseline.json) autorise les commentaires existants, par chemin et empreinte avec multiplicité : 1 474 commentaires dans 311 fichiers, sur 347 sources au 4 décembre 2026. Un ajout, une modification ou un doublon est refusé. Une suppression doit aussi retirer l'entrée de la référence avec `shrink`. Les directives d'outils (`NOLINT`, `clang-format off`, `cppcheck-suppress`, licences) sont comptées à part dans `toolingLines` et ne deviennent pas des tautologies par défaut.
+`scripts/check-cpp-comments.mts` reprend le cliquet JS. Son analyseur lexical (`scripts/cpp-comment-scan.mjs`) ignore les marqueurs placés dans les chaînes, les caractères, les chaînes brutes `R"(...)"` et les séparateurs de chiffres `16'777'216`. Il prend en compte les commentaires `//` prolongés par `\`. La référence [cpp-comment-baseline.json](cpp-comment-baseline.json) autorise les commentaires existants, par chemin et empreinte avec multiplicité : 1 474 commentaires dans 311 fichiers, sur 347 sources au 4 décembre 2026. Un ajout, une modification ou un doublon est refusé. Une suppression doit aussi retirer l'entrée de la référence avec `shrink`. Les directives d'outils (`NOLINT`, `clang-format off`, `cppcheck-suppress`, licences) sont comptées à part dans `toolingLines` et ne deviennent pas des tautologies par défaut.
 
 ```sh
-node scripts/check-cpp-comments.mjs inventory
-node scripts/check-cpp-comments.mjs check
-node scripts/check-cpp-comments.mjs shrink
-node scripts/check-cpp-comments.mjs check --base <SHA_COMPLET_AVANT_LE_LOT>
+node scripts/check-cpp-comments.mts inventory
+node scripts/check-cpp-comments.mts check
+node scripts/check-cpp-comments.mts shrink
+node scripts/check-cpp-comments.mts check --base <SHA_COMPLET_AVANT_LE_LOT>
 ```
 
 Le hook pré-commit exécute `check`. Le workflow `C++ Quality Gate` exécute `check --base` avec le commit précédant le push, et refuse toute référence qui grossit.

@@ -6,7 +6,7 @@ import { openBattleSurface } from './mobile-battle-surface-fixtures.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
 
-let environment
+let environment: ReturnType<typeof installMobileEnv>
 
 afterEach(() => {
   vi.clearAllTimers()
@@ -35,9 +35,17 @@ it('mounts the camera button only in battle and discards presses from the previo
 
   const original = camera()
 
+  if (original === null) {
+    throw new Error('Expected fixture value')
+  }
+
   expect(original.textContent).toBe('Zoom in')
 
   await player.user.click(original)
+
+  if (original === null) {
+    throw new Error('Expected fixture value')
+  }
 
   expect(original.textContent).toBe('Full view')
 
@@ -47,6 +55,10 @@ it('mounts the camera button only in battle and discards presses from the previo
 
   sendState({ mode: 'map', turn: true }, environment)
 
+  if (original === null) {
+    throw new Error('Expected fixture value')
+  }
+
   expect(original.isConnected).toBe(false)
   expect(camera()).toBeNull()
 
@@ -55,13 +67,30 @@ it('mounts the camera button only in battle and discards presses from the previo
   const current = camera()
 
   expect(current).not.toBe(original)
+
+  if (current === null) {
+    throw new Error('Expected fixture value')
+  }
+
   expect(current.textContent).toBe('Zoom in')
 
+  if (original === null) {
+    throw new Error('Expected fixture value')
+  }
+
   original.click()
+
+  if (current === null) {
+    throw new Error('Expected fixture value')
+  }
 
   expect(current.textContent).toBe('Zoom in')
 
   await player.user.click(current)
+
+  if (current === null) {
+    throw new Error('Expected fixture value')
+  }
 
   expect(current.textContent).toBe('Full view')
   expect(environment.runtime._vcmiMobileCommand).not.toHaveBeenCalled()
