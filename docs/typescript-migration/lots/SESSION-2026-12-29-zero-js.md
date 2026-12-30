@@ -2284,3 +2284,12 @@ contrats qui débloquent plusieurs tests. La préparation reste à
 La préparation publique `06c12150b3dfef08b7ffc545deb50130fb833be1` intègre 108 conversions. Pages reste sur `ea4532190`. La prochaine qualification s’engage après regroupement d’environ 150 à 200 ports. Les preuves locales des gardes, des stories et de la couverture du script P08 sont recensées dans le relais de la branche de préparation.
 
 Le [pilote recalibré](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52694418330) traite 20 sources distinctes. Le seuil de reprise des vagues est de dix. Lire d’abord le [registre de la préparation](https://github.com/pikipiki/heroes3-goonks-and-magic/blob/migration/zero-js-prochain-sur-publication-261230/MIGRATION_TYPESCRIPT.md).
+
+## Relais des 128 conversions
+
+Le commit public `1e09c13805eaf3ace973e646ce4a6b0a78f3a4ce` inclut les huit ports DeepSeek rejoués,
+les trois reprises locales postérieures et leurs preuves. Le dernier
+pilote terminé reste à 8 sur 20. Le suivant 52702230855 est en cours
+et reprend les vagues à 10 sur 20. Suivre le registre de la branche
+de préparation et attendre le regroupement prévu avant qualification.
+Le brouillon du serveur de catalogue reste préservé en local.
