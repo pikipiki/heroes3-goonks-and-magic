@@ -3770,3 +3770,32 @@ Seuls les identifiants et empreintes de couverture, le nombre exact de
 modules et les deux documents de relais changent pour la publication.
 Vérifier Pages, les fichiers servis puis le reçu Safari sur le même SHA.
 La suite est préparée sur `migration/p08-p09-apres-148-261230`.
+
+## Rendu 3D facultatif sur une branche séparée
+
+Le 30 décembre, Franky a confié le rendu 3D à Claude Code sur
+`claude/project-thread-1qx2bw`. Codex garde la migration. Les fichiers du lot
+sont listés dans la [fiche R00](SESSION-2026-12-30-relief-r00.md). Il ajoute
+la ville Château en 3D et son réglage, éteint par défaut. À la demande
+de Franky, Claude Code écrit toute la suite de la 3D sans DeepSeek ni Codex. Le circuit DeepSeek reste à la migration.
+R00 à R04 sont écrits et testés. Restent le contrôle complet sur GitHub et
+l’essai de Franky sur ses téléphones.
+
+Le premier précontrôle, 52853942803, a refusé `f2a40189d` pour deux raisons :
+des règles d’écriture dans les fichiers de la 3D, et quatre modules absents
+de la matrice des fonctions du joueur. Les autres contrôles passent. Les
+fichiers respectent maintenant les règles sans hausse d’aucune référence, et
+la matrice compte la fonction « Choisir l’affichage 3D des villes ». Les 544
+tests ciblés passent. Prochaine action : relancer le précontrôle, qualifier
+le même SHA, puis publier en un seul commit de fusion, 3D éteinte.
+
+Le précontrôle 52856986659 passe tout sauf `check:dom`, dernière étape des
+suites : il prenait la limite basse du cadrage de la caméra pour un élément
+caché. Cette limite s’appelle maintenant `ground`. Valeurs inchangées.
+
+Le précontrôle 52858490981 et la qualification 52861628941 passent sur
+`65ce4d58a2a8554c21b13d7a6e9920f313cfcf44`, avec 1178 modules couverts. Franky a
+accordé la publication sur `main`, 3D éteinte. Elle tient en un seul commit
+de fusion : `git revert -m 1` suffit pour tout retirer. Prochaine action :
+vérifier Pages et l’essai iPhone, puis attendre l’essai de Franky sur ses
+téléphones avant R05 et R06.

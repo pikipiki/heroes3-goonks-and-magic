@@ -68,6 +68,9 @@
 /* Portrait town art is a real layered scene: native buildings remain independent. */
 #mobile-app[data-town-layout=portrait] #mobile-overview{display:none}
 .town-portrait-buildings{position:absolute;left:0;top:0;z-index:1;pointer-events:none}
+.town-relief{position:absolute;left:0;top:0;overflow:hidden}
+.relief-canvas{display:block;width:100%;height:100%;touch-action:none}
+#mobile-app[data-town-view=relief] .town-building-hit{touch-action:none}
 #mobile-app .town-building-hit{position:absolute;pointer-events:auto;min-height:44px;min-width:44px;padding:0;border:0;border-image:none;border-radius:0;background:transparent;box-shadow:none;text-shadow:none;touch-action:manipulation}
 #mobile-app .town-building-hit:disabled{opacity:1}
 #mobile-app .town-building-hit:focus-visible{outline:2px solid #ffe599;outline-offset:1px}

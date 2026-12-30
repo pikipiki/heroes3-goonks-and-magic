@@ -1,17 +1,19 @@
 import { getLanguage } from './i18n.mjs'
 import { paintBuildingOutline } from './image-outline.mjs'
+import { required } from './required-value.mjs'
 import { createLayout } from './town-portrait-labels.mjs'
 import { localKey } from './town-portrait-layout.mjs'
-import type { TownBuilding, TownState } from './town-portrait-layout.mjs'
 import { createTownOverlay } from './town-portrait-overlay.mjs'
 import {
   createPictures,
   drawBackground,
   drawTownBuilding,
 } from './town-portrait-pictures.mjs'
+import { createTownRelief } from './town-relief.mjs'
 import { townBuildingArt } from './town/building-art.mjs'
 import { eighthTownArt } from './town/eighth/building-art.mjs'
-
+import type { TownBuilding, TownState } from './town-portrait-layout.mjs'
+import type { TownBuildingTarget } from './town-portrait-overlay.mjs'
 import type { TownPortraitPaintContext } from './town-portrait.types.mts'
 
 export { eighthTownRecruitment } from './town-portrait-labels.mjs'
@@ -151,7 +153,7 @@ const paintNewOutline = (
   paintBuildingOutline(ctx, picture, left, top, width, height, undefined, crop)
 
 const overlayKey = (
-  buildings: readonly Artwork['building'][],
+  buildings: readonly TownBuildingTarget[],
   faction: string,
   width: number,
   height: number,
@@ -161,15 +163,67 @@ const overlayKey = (
     width,
     height,
     getLanguage(),
-    buildings.map((item) => [item.id, item.name, item.hit]),
+    buildings.map(({ id: buildingId, name, hit: area, labelTop }) => [
+      buildingId,
+      name,
+      area,
+      labelTop,
+    ]),
   ])
+
+function createMeasure(): (label: string) => number {
+  const canvas = document.createElement('canvas')
+  const brush = required(canvas.getContext('2d'), 'town name canvas')
+
+  brush.font = '10px Georgia'
+
+  return (label) => brush.measureText(label).width
+}
+
+function createFlatPainter(
+  pictures: ReturnType<typeof createPictures>,
+  overlay: ReturnType<typeof createTownOverlay>,
+) {
+  function drawArtwork(
+    context: TownPortraitPaintContext,
+    { building, picture, outline }: Artwork,
+    newBuilding: number | null | undefined,
+  ) {
+    const image = pictures.ready(picture)
+    if (!image) return
+
+    drawTownBuilding(context, image, building)
+    if (newBuilding === building.id) paintNewOutline(context, image, building)
+
+    if (overlay.hovered === building.id)
+      drawHovered(context, image, building, pictures.ready(outline))
+  }
+
+  return (
+    context: TownPortraitPaintContext,
+    shown: ReturnType<ReturnType<typeof createArtwork>>,
+    { width, height }: Pick<DOMRect, 'width' | 'height'>,
+    newBuilding: number | null | undefined,
+  ) => {
+    const background = pictures.ready(shown.background)
+    if (background) drawBackground(context, background, width, height)
+
+    for (const artwork of shown.artwork) {
+      drawArtwork(context, artwork, newBuilding)
+    }
+  }
+}
 
 export function createTownPortrait(options: TownPortraitOptions) {
   const { root, scene } = options
   const overlay = createTownOverlay(options)
   const pictures = createPictures()
   const artworkFor = createArtwork(options.asset, pictures)
+  const drawFlat = createFlatPainter(pictures, overlay)
+  const measure = createMeasure()
+  const relief = createTownRelief<Artwork['building']>({ root, measure })
   let activeFaction: string | undefined
+  let wasRelief = false
   let newBuilding: number | null | undefined = null
   pictures.load(townFile('portrait-v2.webp'))
   pictures.load(townFile('castle/portrait-v1.webp'))
@@ -186,20 +240,6 @@ export function createTownPortrait(options: TownPortraitOptions) {
     }
 
     return artworkFor(state, width, height, faction)
-  }
-
-  function drawArtwork(
-    ctx: TownPortraitPaintContext,
-    { building, picture, outline }: Artwork,
-  ) {
-    const image = pictures.ready(picture)
-    if (!image) return
-
-    drawTownBuilding(ctx, image, building)
-    if (newBuilding === building.id) paintNewOutline(ctx, image, building)
-
-    if (overlay.hovered === building.id)
-      drawHovered(ctx, image, building, pictures.ready(outline))
   }
 
   return {
@@ -229,6 +269,7 @@ export function createTownPortrait(options: TownPortraitOptions) {
       const faction = portraitTownFaction(state)
       if (!enabled || state.mode !== 'town' || !faction) {
         overlay.release()
+        relief.release()
         delete root.dataset.townLayout
 
         return false
@@ -242,16 +283,25 @@ export function createTownPortrait(options: TownPortraitOptions) {
       }
 
       overlay.show(faction, width, height)
-      const background = pictures.ready(shown.background)
-      if (background) drawBackground(ctx, background, width, height)
+      const hovered = overlay.hovered ?? newBuilding ?? undefined
+      const { buildings } = shown
+      const { day: gameDay } = state
+      const view = { faction, width, height, buildings, day: gameDay, hovered }
+      const placed = relief.follow(view)
 
-      for (const item of shown.artwork) drawArtwork(ctx, item)
+      const isRelief = placed !== undefined
+      if (isRelief !== wasRelief) {
+        wasRelief = isRelief
+        overlay.clear()
+      }
 
-      overlay.sync(
-        overlayKey(shown.buildings, faction, width, height),
-        shown.buildings,
-        faction,
-      )
+      if (!isRelief) {
+        drawFlat(ctx, shown, { width, height }, newBuilding)
+      }
+
+      const targets = placed ?? buildings
+      const key = overlayKey(targets, faction, width, height)
+      overlay.sync(key, targets, faction)
 
       return true
     },

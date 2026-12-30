@@ -2974,6 +2974,266 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/relief-device.mjs": {
+    "evidence": "src/browser/relief-device.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief-preferences.mjs": {
+    "evidence": "src/browser/relief-preferences.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/device-support.mjs": {
+    "evidence": "src/browser/relief/graphics/device-support.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/device-watch.mjs": {
+    "evidence": "src/browser/relief/graphics/device-watch.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/enlarge.mjs": {
+    "evidence": "src/browser/relief/graphics/enlarge.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/finish.mjs": {
+    "evidence": "src/browser/relief/graphics/finish.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/frame-rate.mjs": {
+    "evidence": "src/browser/relief/graphics/frame-rate.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/graphics.mjs": {
+    "evidence": "src/browser/relief/graphics/graphics.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/noise-picture.mjs": {
+    "evidence": "src/browser/relief/graphics/noise-picture.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/picture-atlas.mjs": {
+    "evidence": "src/browser/relief/graphics/picture-atlas.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/picture-loader.mjs": {
+    "evidence": "src/browser/relief/graphics/picture-loader.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/picture-relief.mjs": {
+    "evidence": "src/browser/relief/graphics/picture-relief.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/picture-size.mjs": {
+    "evidence": "src/browser/relief/graphics/picture-size.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/programs.mjs": {
+    "evidence": "src/browser/relief/graphics/programs.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/relief-display.mjs": {
+    "evidence": "src/browser/relief/graphics/relief-display.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/relief-loop.mjs": {
+    "evidence": "src/browser/relief/graphics/relief-loop.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/relief-screen.mjs": {
+    "evidence": "src/browser/relief/graphics/relief-screen.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/restart-policy.mjs": {
+    "evidence": "src/browser/relief/graphics/restart-policy.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/scene-block.mjs": {
+    "evidence": "src/browser/relief/graphics/scene-block.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/shaders/enlarge-shader.mjs": {
+    "evidence": "src/browser/relief/graphics/shaders/enlarge-shader.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/shaders/finish-shaders.mjs": {
+    "evidence": "src/browser/relief/graphics/shaders/finish-shaders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/shaders/scene-shader.mjs": {
+    "evidence": "src/browser/relief/graphics/shaders/scene-shader.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/textures.mjs": {
+    "evidence": "src/browser/relief/graphics/textures.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/maths/camera.mjs": {
+    "evidence": "src/browser/relief/maths/camera.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/maths/day-light.mjs": {
+    "evidence": "src/browser/relief/maths/day-light.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/maths/item-box.mjs": {
+    "evidence": "src/browser/relief/maths/item-box.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/maths/picking.mjs": {
+    "evidence": "src/browser/relief/maths/picking.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/maths/projection.mjs": {
+    "evidence": "src/browser/relief/maths/projection.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/maths/quality-choice.mjs": {
+    "evidence": "src/browser/relief/maths/quality-choice.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/maths/tilt.mjs": {
+    "evidence": "src/browser/relief/maths/tilt.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/maths/visibility.mjs": {
+    "evidence": "src/browser/relief/maths/visibility.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/maths/week-hour.mjs": {
+    "evidence": "src/browser/relief/maths/week-hour.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/castle-scenery.mjs": {
+    "evidence": "src/browser/relief/town/castle-scenery.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/castle-town.mjs": {
+    "evidence": "src/browser/relief/town/castle-town.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/castle-windows.mjs": {
+    "evidence": "src/browser/relief/town/castle-windows.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/drag-view.mjs": {
+    "evidence": "src/browser/relief/town/drag-view.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/shaders/town-air.mjs": {
+    "evidence": "src/browser/relief/town/shaders/town-air.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/shaders/town-building-shaders.mjs": {
+    "evidence": "src/browser/relief/town/shaders/town-building-shaders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/shaders/town-ground-shaders.mjs": {
+    "evidence": "src/browser/relief/town/shaders/town-ground-shaders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/town-batches.mjs": {
+    "evidence": "src/browser/relief/town/town-batches.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/town-camera.mjs": {
+    "evidence": "src/browser/relief/town/town-camera.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/town-growth.mjs": {
+    "evidence": "src/browser/relief/town/town-growth.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/town-light.mjs": {
+    "evidence": "src/browser/relief/town/town-light.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/town-painter.mjs": {
+    "evidence": "src/browser/relief/town/town-painter.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/town-passes.mjs": {
+    "evidence": "src/browser/relief/town/town-passes.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/town-pictures.mjs": {
+    "evidence": "src/browser/relief/town/town-pictures.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/town-places.mjs": {
+    "evidence": "src/browser/relief/town/town-places.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/town-plan.mjs": {
+    "evidence": "src/browser/relief/town/town-plan.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/town-space.mjs": {
+    "evidence": "src/browser/relief/town/town-space.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/town-sparks.mjs": {
+    "evidence": "src/browser/relief/town/town-sparks.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/town-textures.mjs": {
+    "evidence": "src/browser/relief/town/town-textures.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/town-windows.mjs": {
+    "evidence": "src/browser/relief/town/town-windows.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/required-value.mjs": {
     "evidence": "src/browser/required-value.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -3341,6 +3601,16 @@
   },
   "generated/web/town-recruitment.mjs": {
     "evidence": "src/browser/town-recruitment.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-relief-host.mjs": {
+    "evidence": "src/browser/town-relief-host.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/town-relief.mjs": {
+    "evidence": "src/browser/town-relief.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -3786,6 +4056,11 @@
   },
   "scripts/offline-worker-source.mjs": {
     "evidence": "src/scripts/offline-worker-source.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
+  },
+  "scripts/relief-files.mjs": {
+    "evidence": "src/scripts/relief-files.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "tooling",
     "role": "generated_reproducible"
   },
@@ -6094,6 +6369,318 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/relief-device.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-device.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief-preferences.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-preferences.test.mts, tests/quality/town-portrait-relief.dom.test.mts, tests/quality/town-relief.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/device-support.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-graphics-choices.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/device-watch.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/enlarge.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/finish.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-graphics.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/frame-rate.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-graphics-choices.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/graphics.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-graphics.test.mts, tests/quality/relief-town-painter.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/noise-picture.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-graphics.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/picture-atlas.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-pictures.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/picture-loader.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-pictures.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/picture-relief.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-pictures.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/picture-size.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-graphics-choices.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/programs.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-graphics.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/relief-display.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/relief-loop.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-loop.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/relief-screen.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-screen.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/restart-policy.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-graphics-choices.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/scene-block.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-town-scene.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/shaders/enlarge-shader.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/shaders/finish-shaders.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/shaders/scene-shader.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/textures.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-graphics.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/maths/camera.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-camera.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/maths/day-light.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-day-light.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/maths/item-box.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-item-box.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/maths/picking.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-picking.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/maths/projection.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-projection.test.mts, tests/quality/relief-town-scene.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/maths/quality-choice.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-quality-choice.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/maths/tilt.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-tilt.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/maths/visibility.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-visibility.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/maths/week-hour.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-week-hour.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/castle-scenery.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/castle-town.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-castle-town.test.mts, tests/quality/town-portrait-relief.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/castle-windows.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/drag-view.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-castle-town.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/shaders/town-air.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/shaders/town-building-shaders.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/shaders/town-ground-shaders.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/town-batches.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-town-scene.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/town-camera.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-town-painter.test.mts, tests/quality/relief-town-scene.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/town-growth.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-town-scene.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/town-light.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-town-painter.test.mts, tests/quality/relief-town-scene.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/town-painter.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-town-painter.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/town-passes.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-town-scene.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/town-pictures.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/town-places.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-town-scene.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/town-plan.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-town-scene.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/town-space.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-town-scene.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/town-sparks.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-town-scene.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/town-textures.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/town-windows.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-pictures.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/required-value.mts": {
     "control": "emitted",
     "evidence": "tests/quality/required-and-closest.dom.test.mjs",
@@ -6523,6 +7110,18 @@
   "src/browser/town-recruitment.mts": {
     "control": "emitted",
     "evidence": "tests/quality/town-views.dom.test.mjs",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/town-relief-host.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/town-relief.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/town-relief.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -10132,6 +10731,22 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/containers/menu/ReliefSettingsContainer/ReliefSettingsContainer.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/containers/menu/ReliefSettingsContainer/ReliefSettingsContainer.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/containers/menu/ReliefSettingsContainer/ReliefSettingsContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/menu/ReliefSettingsContainer/ReliefSettingsContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/containers/menu/SettingsContainer/SettingsContainer.tsx": {
     "control": "vitest",
     "evidence": "src/pages/GameMenuPage/GameMenuPage.test.tsx",
@@ -10295,6 +10910,12 @@
   "src/hooks/useOpeningCount.ts": {
     "control": "vitest",
     "evidence": "src/components/layout/GameDialog/GameDialog.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/hooks/useReliefChoice.ts": {
+    "control": "vitest",
+    "evidence": "src/containers/menu/ReliefSettingsContainer/ReliefSettingsContainer.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11155,6 +11776,12 @@
   "src/scripts/offline-worker-source.mts": {
     "control": "emitted",
     "evidence": "tests/quality/offline-worker-source.test.mts",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "src/scripts/relief-files.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-files.test.mts",
     "owner": "tooling",
     "role": "active_tool"
   },
@@ -13563,6 +14190,31 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/relief-camera.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-castle-town.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-day-light.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-device.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-files.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/online-lobby-match.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -13974,6 +14626,101 @@
   "tests/quality/recruitment-summary.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-graphics-choices.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-graphics.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-item-box.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-loop.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-picking.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-pictures.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-preferences.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-projection.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-quality-choice.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-screen.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-tilt.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-town-painter.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-town-scene.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-visibility.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-week-hour.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief/graphics-fixtures.mts": {
+    "evidence": "tests/quality/relief-*.test.mts (imports)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "tests/quality/relief/picture-fixtures.mts": {
+    "evidence": "tests/quality/relief-*.test.mts (imports)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "tests/quality/relief/scene-fixtures.mts": {
+    "evidence": "tests/quality/relief-*.test.mts (imports)",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "tests/quality/relief/town-fixtures.mts": {
+    "evidence": "tests/quality/relief-*.test.mts (imports)",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "tests/quality/report-storage-bridge-coverage.mjs": {
@@ -14646,7 +15393,17 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/town-portrait-relief.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/town-presses.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/town-relief.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"

@@ -4,6 +4,7 @@ import { useTranslation } from '../../../hooks/useTranslation'
 import { Stack, Typography } from '../../../components/material/components.mjs'
 import { BattleSettingsContainer } from '../BattleSettingsContainer/BattleSettingsContainer'
 import { MapSettingsContainer } from '../MapSettingsContainer/MapSettingsContainer'
+import { ReliefSettingsContainer } from '../ReliefSettingsContainer/ReliefSettingsContainer'
 import { SoundContainer } from '../SoundContainer/SoundContainer'
 import { TurnAlertsContainer } from '../TurnAlertsContainer/TurnAlertsContainer'
 import type { ReactNode } from 'react'
@@ -45,6 +46,7 @@ export function SettingsContainer({
         pictures={pictures}
         onChange={actions.changePreferences}
       />
+      <ReliefSettingsContainer />
       <SoundContainer
         sound={screen.sound}
         game={screen.game}
