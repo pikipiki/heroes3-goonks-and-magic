@@ -22,9 +22,10 @@ paquet et celle du pilote Safari du déploiement.
 ## Préparation en cours
 
 La [branche de préparation](https://github.com/pikipiki/heroes3-goonks-and-magic/tree/migration/p08-p09-apres-147-261230)
-pointe sur `431f760be` avec 149 ports et 747 fichiers JavaScript actifs.
-Le [précontrôle 52791675729](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52791675729)
-vise ce commit. Après succès, lancer qualify sur le SHA exact,
+pointe sur `4422a276c` avec 148 ports et 748 fichiers JavaScript actifs.
+Le [précontrôle 52793374385](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52793374385)
+vise ce commit après correction des liaisons ERA, des signatures et des
+chemins de preuves. Après succès, lancer qualify sur le SHA exact,
 authentifier les preuves et vérifier Pages et Safari. La publication
 actuelle reste celle de `379183283`. Le strict, le lint et les rejeux
 ciblés passent. Les 1 063 fichiers gelés sont intacts.

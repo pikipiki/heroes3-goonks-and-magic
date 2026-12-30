@@ -2402,3 +2402,13 @@ Les deux premiers groupes de 20 fichiers distincts ont validé
 trois puis un fichier. Le troisième a donné zéro au premier passage.
 Suivre la correction 52789410646. Reprendre le double de lecture
 de temporary-assets-prefetch lors du prochain lot.
+
+### Candidat corrigé de 148 conversions
+
+Suivre 52793374385 sur `4422a276c95fa5db06259f0bf06c78b18ef203fd`.
+Ce candidat remplace `431f760be` et `8bde07657`. La liaison source127
+est rétablie avec les fichiers publiés de SplitButton et son test.
+Le contrôle des signatures, les registres G2 et les parcours suivent
+les fichiers actuels. Les 20 tests ciblés passent. Le lot laisse 748
+JavaScript actifs. Attendre la qualification du SHA exact et ses preuves
+avant Pages et Safari. Le grimoire est préparé pour le lot suivant.
