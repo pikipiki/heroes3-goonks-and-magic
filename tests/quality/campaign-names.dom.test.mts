@@ -4,7 +4,7 @@ import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
+import { installMobileEnv, sendState } from './mobile-fixtures.mts'
 import { materialField, readOptions } from './mobile-user-fixtures.mts'
 
 const campaignScenario = {

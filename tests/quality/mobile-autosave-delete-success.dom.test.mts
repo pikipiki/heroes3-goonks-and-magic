@@ -1,6 +1,6 @@
 import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
-import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
+import { installMobileEnv, sendState } from './mobile-fixtures.mts'
 import { closeGame } from './mobile-game-fixtures.mts'
 import { gameShell, playerControls } from './mobile-user-fixtures.mts'
 

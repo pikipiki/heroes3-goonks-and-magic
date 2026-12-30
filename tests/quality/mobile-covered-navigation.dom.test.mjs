@@ -6,7 +6,7 @@ import {
   installMobileEnv,
   sendState,
   setElementSize,
-} from './mobile-fixtures.mjs'
+} from './mobile-fixtures.mts'
 import { marketFrame } from './market-fixtures.mts'
 
 let environment

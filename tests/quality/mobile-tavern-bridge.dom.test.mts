@@ -7,7 +7,7 @@ import {
   installMobileEnv,
   sampleMapState,
   sendState,
-} from './mobile-fixtures.mjs'
+} from './mobile-fixtures.mts'
 
 let environment: ReturnType<typeof installMobileEnv>
 

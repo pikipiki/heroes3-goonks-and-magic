@@ -4,7 +4,7 @@ import {
   sampleMapState,
   sendState,
   setElementSize,
-} from './mobile-fixtures.mjs'
+} from './mobile-fixtures.mts'
 import { closeGame } from './mobile-game-fixtures.mts'
 import { gameScene, gameShell } from './mobile-user-fixtures.mts'
 

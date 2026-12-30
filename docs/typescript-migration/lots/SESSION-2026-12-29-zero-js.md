@@ -3136,3 +3136,12 @@ d’accès ou de paramètres optionnels, deux avaient exclusivement
 ces diagnostics après inférence. Une seule proposition avec garde
 atteint le strict et elle reste bloquée au lint. Les ports locaux
 continuent. Le registre DeepSeek est inchangé en lecture seule.
+
+Le double de l’environnement mobile porte la préparation à 47 ports
+et 849 fichiers JavaScript actifs. Les 77 suites conservent 272 cas
+et 1 710 assertions. Les gardes couvrent la lecture des dimensions et
+l’itération des styles. Les formes navigateur et moteur sont décrites
+par les seules capacités utilisées par le double. Les 75 importeurs
+migrent par extension seule. Les reçus des tests déjà convertis
+suivent ce changement après le rejeu. Les deux signaux hérités,
+le strict, le lint et le périmètre restent verts.

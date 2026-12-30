@@ -1,6 +1,6 @@
 import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
-import { sendState } from './mobile-fixtures.mjs'
+import { sendState } from './mobile-fixtures.mts'
 import { marketFrame } from './market-fixtures.mts'
 import {
   closeGame,

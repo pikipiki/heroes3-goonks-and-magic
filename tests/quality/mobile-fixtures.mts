@@ -1,7 +1,18 @@
 import { vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
+import { required } from '../../src/browser/required-value.mts'
 
-function createCanvas2DContext(canvas) {
+import type * as Fixture from './mobile-fixtures.types.mts'
+import type { CanvasContext, ClientAxis } from './mobile-fixtures.types.mts'
+
+export type { BrowserEnvironment } from './mobile-fixtures.types.mts'
+
+declare const window: Fixture.BrowserFixtureWindow
+declare const HTMLImageElement: Fixture.FixtureImageElement
+declare const HTMLCanvasElement: Fixture.FixtureCanvasElement
+declare const CSSStyleDeclaration: Fixture.FixtureStyles
+
+function createCanvas2DContext(canvas: HTMLCanvasElement): CanvasContext {
   return {
     canvas,
     save: vi.fn(),
@@ -35,9 +46,15 @@ function createCanvas2DContext(canvas) {
   }
 }
 
-const observedElements = new Set()
+const observedElements = new Set<Fixture.FixtureObserver>()
 
-export function setElementSize(element, width, height, top = 0, left = 0) {
+export function setElementSize(
+  element: Fixture.FixtureMeasuredElement,
+  width: number,
+  height: number,
+  top = 0,
+  left = 0,
+): void {
   Object.defineProperty(element, 'clientWidth', {
     configurable: true,
     get: () => width,
@@ -60,36 +77,51 @@ export function setElementSize(element, width, height, top = 0, left = 0) {
     if (observer.targets.has(element)) observer.callback([])
 }
 
-export function announceInstallNotice(text) {
+export function announceInstallNotice(text: string): void {
   window.dispatchEvent(new CustomEvent('goonk-notice', { detail: text }))
 }
 
-export function setOverviewSize(width, height, top = 0, left = 0) {
+export function setOverviewSize(
+  width: number,
+  height: number,
+  top = 0,
+  left = 0,
+): void {
   const canvas = HTMLCanvasElement.prototype
   const sized = document.createElement('div')
   setElementSize(sized, width, height, top, left)
-  for (const name of ['clientWidth', 'clientHeight']) {
+  for (const name of ['clientWidth', 'clientHeight'] satisfies ClientAxis[]) {
     const inherited = Object.getOwnPropertyDescriptor(Element.prototype, name)
+
+    if (inherited === undefined) {
+      throw new Error('Missing fixture native element descriptor')
+    }
+
     Object.defineProperty(canvas, name, {
       configurable: true,
-      get() {
+      get(this: HTMLCanvasElement): unknown {
         return this.id === 'mobile-overview'
           ? sized[name]
-          : inherited.get.call(this)
+          : required(inherited.get, 'native element getter').call(this)
       },
     })
   }
-  canvas.getBoundingClientRect = function getBoundingClientRect() {
+  canvas.getBoundingClientRect = function getBoundingClientRect(
+    this: HTMLCanvasElement,
+  ): Fixture.FixtureRectangle {
     return this.id === 'mobile-overview'
       ? sized.getBoundingClientRect()
       : Element.prototype.getBoundingClientRect.call(this)
   }
 }
 
-function installBrowserGlobals(frames, resizeObservers) {
+function installBrowserGlobals(
+  frames: FrameRequestCallback[],
+  resizeObservers: Fixture.ResizeNotice[],
+): void {
   vi.stubGlobal(
     'fetch',
-    vi.fn(async (request) => {
+    vi.fn(async (request: unknown): Promise<Response> => {
       const resource = String(request)
       if (/\/i18n-(?:dictionary|aliases)\.json$/u.test(resource)) {
         return Response.json({})
@@ -97,10 +129,13 @@ function installBrowserGlobals(frames, resizeObservers) {
       throw new TypeError(`Unexpected request in mobile test: ${resource}`)
     }),
   )
-  vi.stubGlobal('requestAnimationFrame', (callback) => {
-    frames.push(callback)
-    return frames.length
-  })
+  vi.stubGlobal(
+    'requestAnimationFrame',
+    (callback: FrameRequestCallback): number => {
+      frames.push(callback)
+      return frames.length
+    },
+  )
   vi.stubGlobal('cancelAnimationFrame', vi.fn())
   vi.stubGlobal(
     'matchMedia',
@@ -115,18 +150,21 @@ function installBrowserGlobals(frames, resizeObservers) {
   vi.stubGlobal(
     'ResizeObserver',
     class MockResizeObserver {
-      constructor(callback) {
+      declare readonly callback: Fixture.ResizeNotice
+      declare readonly targets: Set<Fixture.FixtureMeasuredElement>
+
+      constructor(callback: Fixture.ResizeNotice) {
         this.callback = callback
-        this.targets = new Set()
+        this.targets = new Set<Fixture.FixtureMeasuredElement>()
         resizeObservers.push(callback)
         observedElements.add(this)
       }
 
-      observe(target) {
+      observe(target: Fixture.FixtureMeasuredElement): void {
         this.targets.add(target)
       }
 
-      disconnect() {
+      disconnect(): void {
         observedElements.delete(this)
       }
     },
@@ -134,25 +172,31 @@ function installBrowserGlobals(frames, resizeObservers) {
   vi.stubGlobal('scrollTo', vi.fn())
 }
 
-export function installMobileEnv({ language = 'fr' } = {}) {
+export function installMobileEnv({
+  language = 'fr',
+}: Fixture.EnvironmentOptions = {}): Fixture.BrowserEnvironment {
   localeSession.language = language
-  const frames = []
-  const resizeObservers = []
+  const frames: FrameRequestCallback[] = []
+  const resizeObservers: Fixture.ResizeNotice[] = []
   installBrowserGlobals(frames, resizeObservers)
 
   const originalStyleIterator = CSSStyleDeclaration.prototype[Symbol.iterator]
   if (!originalStyleIterator) {
-    CSSStyleDeclaration.prototype[Symbol.iterator] = function* iterateStyles() {
+    CSSStyleDeclaration.prototype[Symbol.iterator] = function* iterateStyles(
+      this: CSSStyleDeclaration,
+    ): IterableIterator<string> {
       for (let index = 0; index < this.length; index++) {
-        yield this[index]
+        yield required(this[index], 'iterated CSS field')
       }
     }
   }
   const originalDecode = HTMLImageElement.prototype.decode
   HTMLImageElement.prototype.decode = () => Promise.resolve()
   const originalGetContext = HTMLCanvasElement.prototype.getContext
-  const canvasContexts = new WeakMap()
-  HTMLCanvasElement.prototype.getContext = function getContext() {
+  const canvasContexts = new WeakMap<HTMLCanvasElement, CanvasContext>()
+  HTMLCanvasElement.prototype.getContext = function getContext(
+    this: HTMLCanvasElement,
+  ): CanvasContext | undefined {
     if (!canvasContexts.has(this))
       canvasContexts.set(this, createCanvas2DContext(this))
     return canvasContexts.get(this)
@@ -164,7 +208,7 @@ export function installMobileEnv({ language = 'fr' } = {}) {
   canvas.height = 600
   document.body.append(canvas)
 
-  const runtime = {
+  const runtime: Fixture.FixtureRuntime = {
     _vcmiMobileEnable: vi.fn(),
     _vcmiMobileCommand: vi.fn(),
     _vcmiMobilePointer: vi.fn(),
@@ -184,11 +228,11 @@ export function installMobileEnv({ language = 'fr' } = {}) {
     runtime,
     canvas,
     resizeObservers,
-    runFrame(timestamp = 16) {
+    runFrame(timestamp = 16): void {
       const queued = frames.splice(0, frames.length)
       for (const callback of queued) callback(timestamp)
     },
-    restore() {
+    restore(): void {
       if (originalStyleIterator === undefined) {
         delete CSSStyleDeclaration.prototype[Symbol.iterator]
       } else {
@@ -210,8 +254,11 @@ export function installMobileEnv({ language = 'fr' } = {}) {
   }
 }
 
-export function sendState(detail, env) {
-  const received = JSON.parse(JSON.stringify(detail))
+export function sendState(
+  detail: object,
+  env?: Pick<Fixture.BrowserEnvironment, 'runFrame'>,
+): void {
+  const received: unknown = JSON.parse(JSON.stringify(detail))
   window.dispatchEvent(new CustomEvent('goonk-state', { detail: received }))
   if (env) {
     env.runFrame(16)
@@ -220,7 +267,7 @@ export function sendState(detail, env) {
   }
 }
 
-export const sampleMapState = {
+export const sampleMapState: Fixture.SampleMapState = {
   mode: 'map',
   turn: true,
   heroId: 1,

@@ -7,7 +7,7 @@ import {
   installMobileEnv,
   sendState,
   setElementSize,
-} from './mobile-fixtures.mjs'
+} from './mobile-fixtures.mts'
 
 interface Point {
   x: number

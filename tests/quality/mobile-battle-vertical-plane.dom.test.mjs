@@ -4,7 +4,7 @@ import { verticalBattleGeometry } from '../../web/battle-vertical.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { battleHex } from '../../web/mobile-layout.mjs'
 import { interruptPointer } from './browser-signal-fixtures.mts'
-import { sendState, setElementSize } from './mobile-fixtures.mjs'
+import { sendState, setElementSize } from './mobile-fixtures.mts'
 import { closeGame, openGame } from './mobile-game-fixtures.mts'
 import {
   controlPointerCapture,

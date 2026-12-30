@@ -1,8 +1,9 @@
 import type { Mock } from 'vitest'
+import type { AssetLocation } from '../../src/browser/resources.mts'
 
 type NativeOperation = Mock<(...argumentsList: unknown[]) => unknown>
 
-interface FixtureRuntime {
+export interface FixtureRuntime {
   FS?: {
     readdir?: (path: string) => readonly string[]
     unlink?: (path: string) => void
@@ -14,12 +15,10 @@ interface FixtureRuntime {
   readonly _vcmiMobilePan: NativeOperation
 }
 
-interface BrowserEnvironment {
+export interface BrowserEnvironment {
   readonly runtime: FixtureRuntime
   readonly canvas: HTMLCanvasElement
-  readonly resizeObservers: readonly ((
-    entries?: readonly ResizeObserverEntry[],
-  ) => void)[]
+  readonly resizeObservers: readonly ResizeNotice[]
   runFrame(timestamp?: number): void
   restore(): void
 }
@@ -61,7 +60,7 @@ interface FixtureArmy extends FixtureOwner {
   ]
 }
 
-export declare const sampleMapState: {
+export interface SampleMapState {
   readonly mode: 'map'
   readonly turn: boolean
   readonly heroId: number
@@ -84,28 +83,57 @@ export declare const sampleMapState: {
   readonly armies: readonly [FixtureArmy]
 }
 
-export function setElementSize(
-  element: Element,
-  width: number,
-  height: number,
-  top?: number,
-  left?: number,
-): void
+export type FixtureRectangle = Omit<DOMRect, 'toJSON'>
 
-export function announceInstallNotice(text: string): void
+export interface FixtureMeasuredElement extends Omit<
+  Element,
+  'getBoundingClientRect'
+> {
+  getBoundingClientRect(): FixtureRectangle
+}
 
-export function setOverviewSize(
-  width: number,
-  height: number,
-  top?: number,
-  left?: number,
-): void
+export type ResizeNotice = (entries?: readonly ResizeObserverEntry[]) => void
 
-export function installMobileEnv(options?: {
-  readonly language?: string
-}): BrowserEnvironment
+export interface FixtureObserver {
+  readonly callback: ResizeNotice
+  readonly targets: Set<FixtureMeasuredElement>
+}
 
-export function sendState(
-  detail: object,
-  environment?: Pick<BrowserEnvironment, 'runFrame'>,
-): void
+export interface BrowserFixtureWindow extends Pick<Window, 'dispatchEvent'> {
+  Module?: FixtureRuntime
+  goonkMobileActive?: boolean
+  goonkOnlineConfigured?: boolean
+  goonkHostedAlerts?: boolean
+  goonkAssetURLs?: AssetLocation[]
+  goonkAssetsReady?: Promise<void>
+  goonkMobileState?: unknown
+  goonkBattlePlanes?: unknown
+  goonkBattleSpriteBounds?: unknown
+}
+
+export type CanvasContext = {
+  readonly canvas: HTMLCanvasElement
+} & Readonly<Record<string, unknown>>
+
+export interface FixtureImageElement {
+  readonly prototype: Partial<Pick<HTMLImageElement, 'decode'>>
+}
+
+export interface FixtureCanvasElement {
+  readonly prototype: {
+    getContext(this: HTMLCanvasElement): unknown
+    getBoundingClientRect(this: HTMLCanvasElement): FixtureRectangle
+  }
+}
+
+export interface FixtureStyles {
+  readonly prototype: {
+    [Symbol.iterator]?: (this: CSSStyleDeclaration) => IterableIterator<string>
+  }
+}
+
+export type ClientAxis = 'clientWidth' | 'clientHeight'
+
+export interface EnvironmentOptions {
+  readonly language?: 'en' | 'fr'
+}

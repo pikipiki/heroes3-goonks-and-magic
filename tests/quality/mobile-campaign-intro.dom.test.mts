@@ -6,7 +6,7 @@ import {
   sampleMapState,
   sendState,
   setElementSize,
-} from './mobile-fixtures.mjs'
+} from './mobile-fixtures.mts'
 import { closeGame, openGame } from './mobile-game-fixtures.mts'
 
 let environment: Awaited<ReturnType<typeof openGame>>['env']

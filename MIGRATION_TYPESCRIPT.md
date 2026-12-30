@@ -81,8 +81,12 @@ Poursuivre les ports locaux pendant la suspension des envois.
 
 ## Reprise immédiate de P09
 
-La préparation sur `379183283` réunit 46 ports et laisse
-850 fichiers JavaScript actifs. Les rejeux du démarrage, de l’échange
+La préparation sur `379183283` réunit 47 ports et laisse
+849 fichiers JavaScript actifs. Le double de l’environnement mobile
+conserve ses deux signaux. Les 75 importeurs passent au chemin
+TypeScript. Le rejeu des 77 suites garde 272 cas et 1 710 assertions.
+
+Le groupe précédent compte quatre ports. Les rejeux du démarrage, de l’échange
 de héros et du double de jeu mobile conservent 246 cas et 1 503
 assertions. Le double de jeu mobile conserve son AST et ses 35
 importeurs passent au chemin TypeScript.

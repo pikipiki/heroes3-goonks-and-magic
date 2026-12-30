@@ -3,7 +3,7 @@ import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { mobileShell } from './battle-player-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mts'
-import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
+import { installMobileEnv, sendState } from './mobile-fixtures.mts'
 import { flushAsync, simulateClock } from './simulated-clock-fixture.mts'
 
 let environment

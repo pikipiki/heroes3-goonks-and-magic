@@ -5,7 +5,7 @@ import {
   installMobileEnv,
   sendState,
   setElementSize,
-} from './mobile-fixtures.mjs'
+} from './mobile-fixtures.mts'
 import {
   controlPointerCapture,
   gameNavigation,

@@ -4,7 +4,7 @@ import {
   openBattleSurface,
   tapBattleCell,
 } from './mobile-battle-surface-fixtures.mjs'
-import { sendState } from './mobile-fixtures.mjs'
+import { sendState } from './mobile-fixtures.mts'
 import { closeGame, openGame } from './mobile-game-fixtures.mts'
 
 const battle = buildRichBattleState()

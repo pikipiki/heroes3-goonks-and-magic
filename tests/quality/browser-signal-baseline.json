@@ -30,7 +30,7 @@
   "tests/quality/mobile-battle-vertical-plane.dom.test.mjs": 1,
   "tests/quality/mobile-bootstrap-document.dom.test.mts": 1,
   "tests/quality/mobile-dialogs-and-town.dom.test.mjs": 3,
-  "tests/quality/mobile-fixtures.mjs": 2,
+  "tests/quality/mobile-fixtures.mts": 2,
   "tests/quality/mobile-hero-carousel.dom.test.mjs": 2,
   "tests/quality/mobile-map-preview.dom.test.mjs": 1,
   "tests/quality/mobile-menus-and-map.dom.test.mjs": 3,

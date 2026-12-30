@@ -7,7 +7,7 @@ import {
   sendState,
   setElementSize,
   setOverviewSize,
-} from './mobile-fixtures.mjs'
+} from './mobile-fixtures.mts'
 import {
   gameNavigation,
   gameScene,

@@ -1,7 +1,7 @@
 import { screen, within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { failImage } from './browser-signal-fixtures.mts'
-import { sendState } from './mobile-fixtures.mjs'
+import { sendState } from './mobile-fixtures.mts'
 import {
   closeGame,
   openGame,

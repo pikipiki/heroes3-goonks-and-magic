@@ -13116,7 +13116,7 @@
     "javascriptPredecessor": "tests/quality/mobile-bootstrap-bridge.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "8a1d060324141268fcb1b55731a705b778e172ae64946b93ae62bb9f3cdb0b88",
-      "candidateSha256": "93350811e56bdeb242c1bb6926ca4e8c9671f65e1609c468ca433951540a200d",
+      "candidateSha256": "2964e33ffbc272e8b6d4be2df821fc484fd32918328c3867ae5c3070edc17bef",
       "tests": 1,
       "assertionTraceSha256": "bec1026059e555b10053d3a097c1fb1b44c5cfd824af966007230e4f3f362125"
     }
@@ -13142,10 +13142,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-fixtures.mjs": {
-    "evidence": "tests/quality/mobile-adibou-royal-nest.dom.test.mjs:3 (import); tests/quality/mobile-army-and-exchange.dom.test.mjs:7 (import); classification evidence, execution proof separate",
+  "tests/quality/mobile-fixtures.mts": {
+    "evidence": "Rejeu Vitest de 77 suites avec 272 cas et 1 710 assertions préservés.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-fixtures.mjs",
+    "guardedReplay": {
+      "originalSha256": "72a240efe107e9548625583d7d3015df4f1dccdb8e3e8908c10d4d433ed3990d",
+      "candidateSha256": "c66fd1e43b6158f80296e40827bfd20325d5bb6d7424ff796ff00ce31d77aa98",
+      "tests": 272,
+      "assertionTraceSha256": "2993f44b3a47f9fe7687b36443b5104c94c66837f576bcdd26022b808f77d8a2"
+    }
   },
   "tests/quality/mobile-game-fixtures.mts": {
     "evidence": "Rejeu Vitest avec 116 cas et 813 assertions préservés.",
@@ -13175,7 +13182,7 @@
     "javascriptPredecessor": "tests/quality/mobile-map-pinch-release.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "38337e5c14a191da81a1fa7de69b92a18b10c7230d3141d81589e472bab85728",
-      "candidateSha256": "c93303eb4ce4a1c51de9698428fd2a6d9e3b41d4c75a88c3f36589cadaf48f3e",
+      "candidateSha256": "8d3dedbddd974a054ba1f6e6a3189dc8f54836724e3119d4316f3153a0bed648",
       "tests": 1,
       "assertionTraceSha256": "0aead5bcdda79da218c0da0d08f1b834be241fc145a70923c00c05b8aeec85dc"
     }
@@ -20347,7 +20354,7 @@
     "javascriptPredecessor": "tests/quality/mobile-mage-guild-native-view.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "44d312353e5eeb2a27caa598bec71e21f2ee8e6842e3bf4eb8c784fa841a0ea9",
-      "candidateSha256": "ad3ad7c95eae6bc9ee115331433a41549cb90bfeab0136400ba3197b49d5b2bc",
+      "candidateSha256": "f42e5ae08cf82fdaf5e1ff686bcadf3029e32d47ae066b0ee3bc246ca8476d38",
       "tests": 1,
       "assertionTraceSha256": "abb6badc7ea2965be712f43040bd84875a7e695447d24adee488aab1e1ccc6c3"
     }
@@ -20443,7 +20450,7 @@
     "javascriptPredecessor": "tests/quality/mobile-battle-view-mount.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "069833c331b91ddd7a30e8eb74cc4d0f3554cd0778bd2c6ec3195b9fd561769d",
-      "candidateSha256": "b6b3959db53557eb622296efabde1cea48977516c90d64179abc4c91672dbf9e",
+      "candidateSha256": "3a6c757eada3aa5b2fca88fe4f37a05610bb083e6367e8efb6fc082257a89fda",
       "tests": 1,
       "assertionTraceSha256": "1e2cb31d4c9020723200f8ac710b00e8eac260133bacecbe845f4e59be4d2ca0"
     }
@@ -20468,7 +20475,7 @@
     "javascriptPredecessor": "tests/quality/mobile-battle-spell-effects.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "514537bdd186721bbcc0972eaa0714d70f2806440cf5f19f4f623a863e600474",
-      "candidateSha256": "b0cfb6d658f21826b02277d5d3d3726edd595c896c2891ac8c5e0f375a6bb969",
+      "candidateSha256": "7374fbed15162c0798bc132398fa5be7deee88dff80298a7b5ddfd8436fea794",
       "tests": 4,
       "assertionTraceSha256": "4eb021cb1b2407cc721569d4bb3bc60ae471b80be0475bdadb07402532821130"
     }
@@ -20504,7 +20511,7 @@
     "javascriptPredecessor": "tests/quality/mobile-town-classic-camera.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "512005b6e5ccdb63e71f53fe454b77f0fd64f42e8fb4f60339d27343d940a5c8",
-      "candidateSha256": "504b2689e7ee78f6a8fe80a2cdc1635c8dce3f2ec65a32326514ad6b8b894672",
+      "candidateSha256": "e9d76964d5f12ee0ea6991a6e2a1a12f42e955e9dc66b806178ce21fc0f7c8c4",
       "tests": 1,
       "assertionTraceSha256": "da8e3555f58a3f3ce53677a5b930980768ca72f16e0bc7847ce6ecda65d8614e"
     }
@@ -20704,7 +20711,7 @@
     "javascriptPredecessor": "tests/quality/mobile-autosave-cancel-selection.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "ceba2a9c71db9d765e4cff376f61fc2bfbf88f2ed80dea11e71ae922192ae8dd",
-      "candidateSha256": "3f1b20fc16ed9b0574467314ca7c193937efec65ee5b2d5a7cadaeaebdb7a37b",
+      "candidateSha256": "a2c13b7d73f543b85f386b1e844c007efe69ad9c6dea827fae9185590af36706",
       "tests": 2,
       "assertionTraceSha256": "df0850f8e40aacb121924a01475eed5efc592733629ce64b8f2933e14e799bae"
     }
@@ -20716,7 +20723,7 @@
     "javascriptPredecessor": "tests/quality/mobile-tavern-bridge.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "3c28816602b4e2ef89e5aefdf87d3a7866535080e16c19a9f7e06a3d55f83dee",
-      "candidateSha256": "b49e970d3dad1cc2f99ae312d7396324d0b8fe0d52223d142ccf2c3be568f2b6",
+      "candidateSha256": "3348ddf3bcf0b9da64f0ffc9e464fb74361eedf6ace5b596492e137a79794e5f",
       "tests": 1,
       "assertionTraceSha256": "5068a03add7d9a0d13a82d135c47eee2a4b7e6823c9cdf20aa498bb360dcdf37"
     }
@@ -20776,7 +20783,7 @@
     "javascriptPredecessor": "tests/quality/campaign-names.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "b717b8df3a99ef8b64602aa6d9f428da15b29a6bdc4aaa4902a7cd5ab664705a",
-      "candidateSha256": "bef14ddf5173884fc25dadee24edc256d82a9384d7fe517ffa1de41a69c4b6d1",
+      "candidateSha256": "2c339d8b3bcc69088fcce7244617e0b260a1ba2706dc2c702eb8330204d1aa56",
       "tests": 1,
       "assertionTraceSha256": "6b08324febc00f6ac6d8342aafc2dbee5c569387538e8427a6997f285a1d0ba4"
     }
@@ -20800,7 +20807,7 @@
     "javascriptPredecessor": "tests/quality/mobile-battle-initial-snapshot.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "b8c9f0d20766a9e6a766639d226f5d783e9ad27a1e855c792107f26ed757b364",
-      "candidateSha256": "caa9516d0e3416820ac4353320cbe8722688182ae6139dad0cd6639c0ee1ce15",
+      "candidateSha256": "53df661c873a7787c89efe78e8fea752931ae790aa6701c7d540a1b9bfff2626",
       "tests": 4,
       "assertionTraceSha256": "32c3514c1eebddf60de68f25f946fbbb10cf208c61bc6860cc5071c709018317"
     }
@@ -20860,7 +20867,7 @@
     "javascriptPredecessor": "tests/quality/menu-launch-screens.test.mjs",
     "guardedReplay": {
       "originalSha256": "0628852dbb7609d5dcbff8b1e7f417832a3b2e67785ba85b7967067efa0a400c",
-      "candidateSha256": "dab0af453f8a863f6a8c190f005361b9479efbcec8b625d6892edb4606bc88dd",
+      "candidateSha256": "27d0fbeba8be064c876d245953ca1e34504e29773ceba2e5d045b26ab08a5566",
       "tests": 6,
       "assertionTraceSha256": "6ce1768d707f2f0d2633432e52608e1dbb8efd84116aaac7be8d752fb9ed8039"
     }
@@ -20941,7 +20948,7 @@
     "javascriptPredecessor": "tests/quality/mobile-battle-tactics-picker.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "1e91038712550f6fe8b7e7ea40b621d66f6f36518a43f888f0cde1b0a0d9cc58",
-      "candidateSha256": "0520882f32f2687104d98d81a71d42928b43a5feeab32266f6b2961b4930723e",
+      "candidateSha256": "b4cb1f3c053d899177abbe7c02930c294d4c3f3b607668963e60c44c7d1c6e1d",
       "tests": 4,
       "assertionTraceSha256": "78dcf136f774eb1a3b2a0f2e33d11677c18b6c111eaf7983aee74c9e8cdb12a7"
     }
@@ -20953,7 +20960,7 @@
     "javascriptPredecessor": "tests/quality/mobile-delayed-options.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "38048c0d477739b5431435a11ae56d562bc2600bfd6cdea324c104f42c24def1",
-      "candidateSha256": "ac805f83875f02ed8f3a8db85d906edddfd10ea090339fa1055d20bdd909a72f",
+      "candidateSha256": "c3d37a8b582e1b329745719c6e3eff98e0dfdaec0ec20997f363f4e5ce6ad425",
       "tests": 2,
       "assertionTraceSha256": "91e63939680ff5e91a9aef0d053f1410b3a6f4cc11ea658b4327b4093bd69b2a"
     }
@@ -20965,7 +20972,7 @@
     "javascriptPredecessor": "tests/quality/mobile-exchange-bridge.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "7255f5271902051c6fa85a34695f80208f55c3824ce3ba4ef23f0e8d2bc4359c",
-      "candidateSha256": "e15be307ce146a9d38130356ca51a6e93aef9cd1fd46f152ba443314332a541d",
+      "candidateSha256": "d9887dfdc67373c01d083d3f99af44e492371c1dbff300c9cf0b4c617858aaed",
       "tests": 2,
       "assertionTraceSha256": "ecc33943523aea6262d9b47f6dd52711935b3fe21bfd60169c5f10c2f2a642ba"
     }
@@ -20977,7 +20984,7 @@
     "javascriptPredecessor": "tests/quality/mobile-bootstrap-document.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "616442526f81855388dae803c1c8561adfce6ec9fa9dd43c347556f7339736e0",
-      "candidateSha256": "d7be29a2ae640ba232f65ae98e5a18fb8863f8462b8caa8846a853885595e27a",
+      "candidateSha256": "c2f8d3be79b07f08be13929a5427b14930b58b285fc21074dab3edc00a03d340",
       "tests": 1,
       "assertionTraceSha256": "1288c799d63412d905ed9b10c253eb1b4995add9cd6582d462b423f8a372fdfc"
     }
@@ -21069,7 +21076,7 @@
     "javascriptPredecessor": "tests/quality/mobile-battle-command-guards.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "1fb5384382cba3896d63b40d159d0d7e1a18d345c5375add306b88bd73b0f0a2",
-      "candidateSha256": "ccab2507f1cae46411396e906b4399a9a274db1dadb72952db64c6b82f778e26",
+      "candidateSha256": "2ba38d47c045e04903cf001e4df421ceb6afdce0b3cc0735d79e224c60cb9702",
       "tests": 6,
       "assertionTraceSha256": "29a35b74b79936d6ac088b24b308959ec69a013eee859f970b7c5140d9a97556"
     }
@@ -21093,7 +21100,7 @@
     "javascriptPredecessor": "tests/quality/mobile-map-gesture-owner.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "c932b594693e87dda10492474fbc528b7ff674311d0f3a865c00649ecd19874a",
-      "candidateSha256": "fb5881380979bc374bfcca4ad49fbf7cd49fd1be3b374e4cf2159bb12f41735e",
+      "candidateSha256": "5c1d47237bcfcaeb6fc55a1f0050a0cc2ce50aeb0c0a11531304cbac4a0582c5",
       "tests": 10,
       "assertionTraceSha256": "88ab10b8e7f5d70caeae17de9920f9dd9bc531421bfb8729664e97b76b2b009b"
     }
@@ -21105,7 +21112,7 @@
     "javascriptPredecessor": "tests/quality/mobile-campaign-intro.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "9a619504be926245cd8b1bc31601fc2fbf24dac6cf5e401d8d937f7b609b09a9",
-      "candidateSha256": "436b75c206117cbfb8f7e1b4ecabab98f7aa9ece2039005789ca37788b0368b3",
+      "candidateSha256": "19f71af5c7c98e4fb93363299d6a0b038c6cd1449b94e785137bf3e7c3c22ce9",
       "tests": 1,
       "assertionTraceSha256": "01b81c127ab9944a3e941391b3e7062cea748742dc94c29fca68ae4ba04b0684"
     }

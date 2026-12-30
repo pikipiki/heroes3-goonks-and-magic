@@ -6,8 +6,8 @@ import {
   openBattleSurface,
   tapBattleCell,
 } from './mobile-battle-surface-fixtures.mjs'
-import { installMobileEnv } from './mobile-fixtures.mjs'
-import type { BrowserEnvironment } from './mobile-fixtures.mjs'
+import { installMobileEnv } from './mobile-fixtures.mts'
+import type { BrowserEnvironment } from './mobile-fixtures.mts'
 
 let environment: BrowserEnvironment | undefined
 

@@ -5,7 +5,7 @@ import { installScreenComponents } from '../../web/ui/components.mjs'
 import { battlePlayer, mobileShell } from './battle-player-fixtures.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import { openBattleSurface } from './mobile-battle-surface-fixtures.mjs'
-import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
+import { installMobileEnv, sendState } from './mobile-fixtures.mts'
 
 let environment: ReturnType<typeof installMobileEnv>
 let root: ReturnType<typeof mobileShell>

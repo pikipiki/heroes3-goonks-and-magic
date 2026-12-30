@@ -9,7 +9,7 @@ import {
   sendState,
   setElementSize,
   setOverviewSize,
-} from './mobile-fixtures.mjs'
+} from './mobile-fixtures.mts'
 import { pressStaleButton } from './mobile-game-fixtures.mts'
 import {
   gameNavigation,

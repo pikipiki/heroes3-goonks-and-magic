@@ -7,7 +7,7 @@ import {
   openBattleSurface,
   tapBattleCell,
 } from './mobile-battle-surface-fixtures.mjs'
-import { installMobileEnv } from './mobile-fixtures.mjs'
+import { installMobileEnv } from './mobile-fixtures.mts'
 
 let environment: ReturnType<typeof installMobileEnv> | undefined
 

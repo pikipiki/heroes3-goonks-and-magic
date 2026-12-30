@@ -1,5 +1,5 @@
 import { expect, vi } from 'vitest'
-import { sendState, setElementSize } from './mobile-fixtures.mjs'
+import { sendState, setElementSize } from './mobile-fixtures.mts'
 
 export function readyStrategicSurface(root, width, height, top = 0, left = 0) {
   const surface = root.querySelector('#battle-strategic-scene')

@@ -2,7 +2,7 @@ import { screen } from 'storybook/test'
 import { afterAll, beforeAll, expect, it } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
+import { installMobileEnv, sendState } from './mobile-fixtures.mts'
 import { mobileShell } from './battle-player-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mts'
 

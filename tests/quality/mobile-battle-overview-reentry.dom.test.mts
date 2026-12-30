@@ -3,7 +3,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { fitNativeBattle } from '../../web/battle-scene.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { readyStrategicSurface } from './mobile-battle-surface-fixtures.mjs'
-import { sendState, setElementSize } from './mobile-fixtures.mjs'
+import { sendState, setElementSize } from './mobile-fixtures.mts'
 import { closeGame, openGame } from './mobile-game-fixtures.mts'
 import { touchGestures } from './mobile-user-fixtures.mts'
 

@@ -9,7 +9,7 @@ import {
   sampleMapState,
   sendState,
   setElementSize,
-} from './mobile-fixtures.mjs'
+} from './mobile-fixtures.mts'
 
 interface MobileSceneDouble extends HTMLCanvasElement {
   setPointerCapture: ((pointerId: number) => void) & {
