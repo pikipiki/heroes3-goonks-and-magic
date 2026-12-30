@@ -1180,7 +1180,7 @@
           },
           {
             "job": "node",
-            "file": "tests/autosave.test.mjs",
+            "file": "tests/autosave.test.mts",
             "test": "Autosave waits for an allowed engine state, prevents overlapping writes, and confirms persistence only"
           }
         ]
@@ -1201,7 +1201,7 @@
         "proof": [
           {
             "job": "node",
-            "file": "tests/autosave.test.mjs",
+            "file": "tests/autosave.test.mts",
             "test": "Combat defers periodic writes and checkpoints immediately on returning to the map"
           }
         ]
@@ -2661,7 +2661,7 @@
         "proof": [
           {
             "job": "node",
-            "file": "tests/mobile-layout.test.mjs",
+            "file": "tests/mobile-layout.test.mts",
             "test": "Construction explains exhausted daily allowance and missing resources"
           },
           {

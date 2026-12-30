@@ -1593,7 +1593,7 @@
       "count": 2
     }
   },
-  "tests/autosave.test.mjs": {
+  "tests/autosave.test.mts": {
     "id-length": {
       "count": 7
     }
@@ -1613,7 +1613,7 @@
       "count": 17
     }
   },
-  "tests/battle-dual-view.test.mjs": {
+  "tests/battle-dual-view.test.mts": {
     "id-length": {
       "count": 11
     }
@@ -2820,7 +2820,7 @@
       "count": 2
     }
   },
-  "tests/mobile-layout.test.mjs": {
+  "tests/mobile-layout.test.mts": {
     "id-length": {
       "count": 10
     }

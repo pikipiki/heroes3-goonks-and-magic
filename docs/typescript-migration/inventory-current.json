@@ -5598,7 +5598,7 @@
   },
   "src/browser/mobile-layout.mts": {
     "control": "emitted",
-    "evidence": "tests/mobile-layout.test.mjs",
+    "evidence": "tests/mobile-layout.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6372,7 +6372,7 @@
   },
   "src/browser/town-action-icons.mts": {
     "control": "emitted",
-    "evidence": "tests/mobile-layout.test.mjs",
+    "evidence": "tests/mobile-layout.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -22639,5 +22639,73 @@
     "owner": "quality",
     "javascriptPredecessor": "tests/native-dialog.test.mjs",
     "evidence": "Deux cas Node et 55 assertions identiques après effacement des types."
+  },
+  "tests/engine-startup.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/engine-startup.test.mts."
+  },
+  "tests/engine-startup.test.mts": {
+    "guardedReplay": {
+      "tests": 3,
+      "originalSha256": "da062fe1e6f2206fce75dfd36ace3702842ae52488169dac17afdd84a89a06e9",
+      "candidateSha256": "1049cf751b7c1fbb8970f9929cb2d30e84392d71dfdabefbb464b7491a9afa56",
+      "assertionTraceSha256": "0a0f3fa6b89bf90b9793501a33cc6f5adefc0b5f8e253675fd45783b659908c8"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/engine-startup.test.mjs",
+    "evidence": "3 cas Node et 9 assertions identiques."
+  },
+  "tests/battle-dual-view.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/battle-dual-view.test.mts."
+  },
+  "tests/battle-dual-view.test.mts": {
+    "guardedReplay": {
+      "tests": 4,
+      "originalSha256": "8d166c263277577fdf27f4670a2a70f5a6fdaadd96dcca6699bd1521e9402723",
+      "candidateSha256": "f8a43393f401dab57b2411a419709dace65f5936342fc34a529cc46b9d65aacc",
+      "assertionTraceSha256": "aeb85094fd1310d197471494d34450e49c4679721e043f5f926706f78a7fa20b"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/battle-dual-view.test.mjs",
+    "evidence": "4 cas Node et 71 assertions identiques."
+  },
+  "tests/mobile-layout.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/mobile-layout.test.mts."
+  },
+  "tests/mobile-layout.test.mts": {
+    "guardedReplay": {
+      "tests": 9,
+      "originalSha256": "5246a58e4d7890ec786f2772821aed76cdd7d8cb9990be267a75bd22917d893b",
+      "candidateSha256": "e6f42a5ad834c6dccca76a7a17bcebfa338cb66488c078ca7672cdf04dacedeb",
+      "assertionTraceSha256": "e08a78b566cf1e76e6460ccf01506779b660008e8fd0bdbe186e174b5cb5bdfd"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/mobile-layout.test.mjs",
+    "evidence": "9 cas Node et 220 assertions identiques."
+  },
+  "tests/autosave.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/autosave.test.mts."
+  },
+  "tests/autosave.test.mts": {
+    "guardedReplay": {
+      "tests": 4,
+      "originalSha256": "5e6f6197ed4bf2361dce0638d0046ffea7920908957bb92852367d1826f83573",
+      "candidateSha256": "e3c19821d9320920112ec9d624671b1ebc14977aba0d222faca50de14ce7d9c3",
+      "assertionTraceSha256": "8a0318ae443f15faf97db1ca0330057723fa190effb6f15f0ceae9794667492c"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/autosave.test.mjs",
+    "evidence": "4 cas Node et 19 assertions identiques."
   }
 }

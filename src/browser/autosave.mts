@@ -11,6 +11,8 @@ export interface AutosaveStatus {
 }
 
 interface AutosaveState {
+  readonly dialogKind?: string
+  readonly turn?: boolean
   readonly mode?: unknown
   readonly autosaveAllowed?: unknown
   readonly heroMoving?: unknown
