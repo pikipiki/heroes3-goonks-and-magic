@@ -18,18 +18,18 @@ avec le paquet 18260904642 et le pilote du commit publié.
 
 ## Préparation en cours
 
-Sur `migration/p08-p09-apres-148-261230`, 38 conversions laissent
-712 fichiers actifs. Les 32 suites Vitest conservent 167 cas et
-826 assertions. Les six modules navigateur conservent 60 scénarios
+Sur `migration/p08-p09-apres-148-261230`, 45 conversions laissent
+705 fichiers actifs. Les 39 suites Vitest conservent 191 cas et
+1 037 assertions. Les six modules navigateur conservent 60 scénarios
 de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
 de sélection de château conservent les 768 assertions Playwright,
-les requêtes et les 48 paires d’images. Les 386 tests ciblés,
+les requêtes et les 48 paires d’images. Les 418 tests ciblés,
 les compilations strictes, le lint et le transfert de style
 passent. Poursuivre les anciens tests. La 3D reste chez Claude.
 
-Reprendre au commit `7d8b55de8`, qui inclut la publication.
+Reprendre au commit `45ba1a9c4`, qui inclut la publication.
 Le quatrième groupe de 20 a livré une suite intégrée dans `c75fcf44d`.
-Le cinquième est lancé. Les suites de menus et de scripts passent.
+Le cinquième groupe attend les corrections après un premier passage sans port.
 Dédoublonner les résultats et vérifier les traces sur la base courante.
 P08 et P09 restent ouverts.
 

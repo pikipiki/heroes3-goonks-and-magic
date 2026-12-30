@@ -2511,3 +2511,28 @@ en JavaScript. Les tests de la commande de vérification des commentaires
 demandent encore un type sûr pour lstatSync.bind. Poursuivre les tests
 actifs avant la qualification groupée, sans toucher à la 3D.
 La préparation est poussée sur `7d8b55de8`.
+
+## P08 et P09 — sept suites supplémentaires, 30 décembre
+
+Sur `migration/p08-p09-apres-148-261230`, 45 conversions laissent
+705 fichiers actifs. Les 39 suites Vitest conservent 191 cas et
+1 037 assertions. Les six modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les 418 tests ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Les sept suites conservent 24 cas et 211 assertions, vérifiés par cas.
+Elles couvrent les gestes tactiles, les audits et profils, les apparences
+de créatures, les alertes et la connexion, les portraits et les composants.
+Le contexte de dessin des portraits ne requiert que les trois membres
+utilisés. La sortie JavaScript du module est identique après compilation.
+Le contrôle reconnaît le garde instanceof HTMLSelectElement et rejette
+un constructeur personnalisé. Deux nouveaux cas vérifient cette limite.
+Les 1 063 preuves gelées restent intactes. Le lot attend sa qualification
+groupée. Le cinquième groupe automatisé n’a rien validé au premier passage.
+Vérifier ses corrections. Le test de démarrage des notifications dépasse
+300 lignes après typage. Le garder en attente avec les lectures JSON
+des tests de reprise et de création tardive.
+La préparation est poussée sur `45ba1a9c4`.
