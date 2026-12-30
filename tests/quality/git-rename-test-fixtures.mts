@@ -1,8 +1,9 @@
-import { mkdirSync, symlinkSync } from 'node:fs'
-import { join } from 'node:path'
+import { copyFileSync, mkdirSync, symlinkSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 
 const QUALITY = 'tests/quality'
 const NODE_MODULES = 'node_modules'
+const REQUIRED_VALUE = 'src/browser/required-value.mts'
 
 export const LINT_FIXTURE_SOURCES = [
   'git-quality.mjs',
@@ -49,4 +50,19 @@ export function linkFixtureDependencies(
       'dir',
     )
   }
+}
+
+export function copyRequiredValueForFixture(
+  checkout: string,
+  fixtureRoot: string,
+  needsGuard = true,
+): void {
+  if (!needsGuard) {
+    return
+  }
+
+  const destination = join(fixtureRoot, REQUIRED_VALUE)
+
+  mkdirSync(dirname(destination), { recursive: true })
+  copyFileSync(join(checkout, REQUIRED_VALUE), destination)
 }

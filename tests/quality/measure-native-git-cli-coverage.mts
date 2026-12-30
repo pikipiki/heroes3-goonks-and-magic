@@ -13,7 +13,10 @@ import {
   writeFullNativeCoverage,
 } from './native-typescript-ranges.mts'
 
-const TARGET = 'tests/quality/check-dom-css.mts'
+const TARGETS = new Set([
+  'tests/quality/check-dom-css.mts',
+  'tests/quality/check-format.mts',
+])
 const INVOCATION = /^invocation-[a-zA-Z0-9_-]+$/u
 const ROOT = process.cwd()
 const COPIES = z.object({
@@ -32,17 +35,21 @@ function readJson(filename: string): unknown {
   return JSON.parse(readFileSync(filename, 'utf8'))
 }
 
-const [directory, reportFile] = process.argv.slice(2)
+const [target, directory, reportFile] = process.argv.slice(2)
 const revision = process.env['GITHUB_SHA']
+if (!target || !TARGETS.has(target)) {
+  throw new Error('Unsupported native Git CLI coverage target')
+}
+
 if (!directory || !reportFile) {
-  throw new Error('Expected the CSS CLI captures and coverage report path')
+  throw new Error('Expected the CLI captures and coverage report path')
 }
 
 const measured = coverage.createCoverageMap()
-const canonicalTarget = join(ROOT, TARGET)
+const canonicalTarget = join(ROOT, target)
 const source = readFileSync(canonicalTarget)
 if (revision) {
-  const committed = execFileSync('git', ['show', revision + ':' + TARGET], {
+  const committed = execFileSync('git', ['show', revision + ':' + target], {
     cwd: ROOT,
   })
 
@@ -54,7 +61,9 @@ for (const name of readdirSync(directory)) {
 
   const invocation = join(directory, name)
   const { files } = COPIES.parse(readJson(join(invocation, 'source-map.json')))
-  const matches = files.filter(({ projectPath }) => projectPath === TARGET)
+  const matches: z.infer<typeof COPIES>['files'] = files.filter(
+    ({ projectPath }) => projectPath === target,
+  )
 
   assert.ok(matches.length <= 1)
 
@@ -63,14 +72,14 @@ for (const name of readdirSync(directory)) {
     continue
   }
 
-  assert.equal(copy.snapshotPath, 'sources/' + TARGET)
+  assert.equal(copy.snapshotPath, 'sources/' + target)
 
   const captured = fileURLToPath(copy.fixtureUrl)
   const location = relative(ROOT, captured)
   const external = location.startsWith('..') || isAbsolute(location)
 
   assert.ok(external)
-  assert.ok(captured.endsWith('/' + TARGET))
+  assert.ok(captured.endsWith('/' + target))
   assert.equal(pathToFileURL(captured).href, copy.fixtureUrl)
 
   const snapshot = readFileSync(join(invocation, copy.snapshotPath))

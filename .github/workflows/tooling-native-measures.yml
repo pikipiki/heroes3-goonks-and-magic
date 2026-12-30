@@ -31,7 +31,6 @@ jobs:
             --coverage --coverage.reporter=json --coverage.reportsDirectory="$proof/unit" \
             --coverage.thresholds.lines=0 --coverage.thresholds.statements=0 \
             --coverage.thresholds.functions=0 --coverage.thresholds.branches=0 \
-            --coverage.include=tests/quality/check-format.mjs \
             --coverage.include=tests/quality/check-staged-lint.mjs \
             --coverage.include=tests/quality/git-quality.mjs \
             --coverage.include=tests/quality/lint.mjs
@@ -98,11 +97,12 @@ jobs:
             else error("Invalid native rule coverage source")
             end
           ' "$proof/recompose-report/coverage-final.json" > "$proof/direct/recompose.json"
-      - name: Measure the TypeScript CSS CLI from its real Git fixtures
+      - name: Measure the TypeScript CSS and format CLIs from their real Git fixtures
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/tooling"
-          node tests/quality/measure-native-css-coverage.mts "$proof/child-captures" "$proof/direct/css.json"
+          node tests/quality/measure-native-git-cli-coverage.mts tests/quality/check-dom-css.mts "$proof/child-captures" "$proof/direct/css.json"
+          node tests/quality/measure-native-git-cli-coverage.mts tests/quality/check-format.mts "$proof/child-captures" "$proof/direct/format.json"
       - name: Require complete coverage of all measured modules
         working-directory: tests/quality
         run: |

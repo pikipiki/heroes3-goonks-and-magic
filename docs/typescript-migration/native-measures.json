@@ -102,5 +102,13 @@
     "revision": "f143577d2c6a762a811b052f8723f39df7a982f3",
     "artifact": 18226525822,
     "artifact_sha256": "9d29a726308462f7d659ac4b1859cd84fdb3a479dec8a145ad76343991ed9744"
+  },
+  {
+    "path": "tests/quality/check-dom-css.mts",
+    "source_sha256": "d29971ef207bac3f2587d8b4bd4b22e757aa6510f25d96bf07faf37c9398e192",
+    "run": 52717469911,
+    "revision": "399372e2860b9985ca623a6e146c71c9c91dc0a0",
+    "artifact": 18227605978,
+    "artifact_sha256": "11e8fef5c91bd319c4022d5570a34a9e579da03f080ae60cc0b26af36679c810"
   }
 ]

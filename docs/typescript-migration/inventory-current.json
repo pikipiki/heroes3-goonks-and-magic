@@ -11973,12 +11973,6 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/check-format.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/package.json:19 (explicit path); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_tool"
-  },
   "tests/quality/check-staged-lint.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/package.json:18 (explicit path); classification evidence, execution proof separate",
@@ -20982,12 +20976,6 @@
     "owner": "quality",
     "evidence": "Réconcilie les plages V8 observées sur les outils TypeScript en Node natif."
   },
-  "tests/quality/measure-native-css-coverage.mts": {
-    "role": "active_tool",
-    "control": "native",
-    "owner": "quality",
-    "evidence": "Valide et mesure les exécutions du CLI CSS issues de ses fixtures Git."
-  },
   "tests/quality/check-dom-css.mts": {
     "role": "active_tool",
     "control": "vitest",
@@ -20999,6 +20987,25 @@
       "candidateSha256": "d29971ef207bac3f2587d8b4bd4b22e757aa6510f25d96bf07faf37c9398e192",
       "tests": 6,
       "assertionTraceSha256": "68e333fa293781bf177ea935f5087b2351ec80f8cbf2679a6b4c3c651b6dec66"
+    }
+  },
+  "tests/quality/measure-native-git-cli-coverage.mts": {
+    "role": "active_tool",
+    "control": "native",
+    "owner": "quality",
+    "evidence": "Valide et mesure les exécutions des CLI CSS et Prettier issues de leurs fixtures Git."
+  },
+  "tests/quality/check-format.mts": {
+    "role": "active_tool",
+    "control": "vitest",
+    "owner": "quality",
+    "evidence": "Rejeu des tests de commande avec les mêmes cas et assertions.",
+    "javascriptPredecessor": "tests/quality/check-format.mjs",
+    "guardedReplay": {
+      "originalSha256": "4ca0aa82a889e9e621cca4f52d4c0aae513075def9a6f521d0522684ec6aa784",
+      "candidateSha256": "6f49fe4116a905b6fc36b9ab793dfbe535c59c3bfdf53c68a27df9dab77edf4c",
+      "tests": 12,
+      "assertionTraceSha256": "ce2fff7f8c187eeba06b8ad959b85b5980a22e59256772a63c50758909798f39"
     }
   }
 }

@@ -13,6 +13,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { expect, test } from 'vitest'
 import {
+  copyRequiredValueForFixture,
   linkFixtureDependencies,
   LINT_FIXTURE_SOURCES,
 } from './git-rename-test-fixtures.mts'
@@ -61,11 +62,7 @@ function withFixture(sourcePaths, run) {
       return sourceRecord(root, projectPath)
     })
 
-    if (sourcePaths === cssSources) {
-      const helper = 'src/browser/required-value.mts'
-
-      put(root, helper, readFileSync(join(sourceRoot, helper)))
-    }
+    copyRequiredValueForFixture(sourceRoot, root, sourcePaths === cssSources)
 
     linkFixtureDependencies(sourceRoot, root)
 

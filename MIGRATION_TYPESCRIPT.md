@@ -89,7 +89,9 @@ est `unknown`. La fixture de dialogue reprend ce contrat, conserve
 34 cas et 954 assertions, et passe TypeScript strict. Le rapprochement
 des règles a 100 % aux quatre mesures sur [Linux](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52715100782).
 Le CLI CSS rejoint la préparation native avec 6 cas, 577 assertions
-et une première mesure locale à 100 % aux quatre mesures. Le report de style hérité
+et une première mesure locale à 100 % aux quatre mesures. La mesure
+[Linux du CLI CSS](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52717469911)
+est authentifiée. Le CLI Prettier conserve 12 cas et 219 assertions. Le report de style hérité
 a récupéré sept suites de la sixième vague après rejeu. La septième
 vague valide cinq suites et 23 cas identiques, puis s’arrête sur
 le contrôle automatique du [groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52659517025).

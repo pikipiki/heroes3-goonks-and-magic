@@ -584,6 +584,7 @@
   "tests/quality/check-dom-css.mts id-length": 1,
   "tests/quality/check-dom-css.mts func-style": 1,
   "tests/quality/check-dom-css.mts goonk/blankLines": 2,
+  "tests/quality/check-format.mts goonk/blankLines": 5,
   "tests/quality/concealment-review.test.mts id-length": 1,
   "tests/quality/cpp-coverage-ratchet.test.mts id-denylist": 2,
   "tests/quality/cpp-coverage-ratchet.test.mts id-length": 2,

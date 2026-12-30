@@ -16,7 +16,7 @@
     "ci:local": "node ci-local.mjs",
     "lint": "node lint.mjs && node check-browser-signals.mts",
     "lint:staged": "node check-staged-lint.mjs",
-    "check:format": "node check-format.mjs",
+    "check:format": "node check-format.mts",
     "check:dom": "node check-dom-css.mts && node check-concealment.mts",
     "build:browser": "node browser-modules.mjs",
     "precheck:types": "pnpm --dir ../.. run build:ui",

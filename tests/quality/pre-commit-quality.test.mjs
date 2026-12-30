@@ -11,6 +11,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { afterEach, beforeEach, expect, it } from 'vitest'
+import { copyRequiredValueForFixture } from './git-rename-test-fixtures.mts'
 
 const checkout = fileURLToPath(new URL('../..', import.meta.url))
 let fixtureRoot
@@ -27,7 +28,7 @@ function write(filename, source) {
 }
 
 function qualityCheck(script, environment = process.env) {
-  return spawnSync(process.execPath, [`tests/quality/${script}.mjs`], {
+  return spawnSync(process.execPath, [`tests/quality/${script}`], {
     cwd: fixtureRoot,
     encoding: 'utf8',
     env: environment,
@@ -37,6 +38,8 @@ function qualityCheck(script, environment = process.env) {
 beforeEach(() => {
   fixtureRoot = mkdtempSync(join(tmpdir(), 'goonk-precommit-'))
   command('init', '-q')
+
+  copyRequiredValueForFixture(checkout, fixtureRoot)
 
   const quality = 'tests/quality'
 
@@ -52,7 +55,7 @@ beforeEach(() => {
   for (const file of [
     'prettier.config.mts',
     quality + '/git-quality.mjs',
-    quality + '/check-format.mjs',
+    quality + '/check-format.mts',
     quality + '/check-staged-lint.mjs',
     quality + '/migration-renames.mts',
     quality + '/migration-narrowing-guards.mts',
@@ -99,7 +102,7 @@ it('rejects ESLint errors in the index even after the working copy is fixed', ()
   command('add', 'web/staged.mjs')
   write('web/staged.mjs', 'const roster = 1\n')
 
-  const failure = qualityCheck('check-staged-lint')
+  const failure = qualityCheck('check-staged-lint.mjs')
 
   expect(failure.status).toBe(1)
   expect(failure.stderr).toContain('(id-length)')
@@ -107,7 +110,7 @@ it('rejects ESLint errors in the index even after the working copy is fixed', ()
   command('add', 'web/staged.mjs')
   write('web/staged.mjs', 'const xx = 1\n')
 
-  expect(qualityCheck('check-staged-lint').status).toBe(0)
+  expect(qualityCheck('check-staged-lint.mjs').status).toBe(0)
 })
 
 it('blocks newly introduced suppressions', () => {
@@ -117,7 +120,7 @@ it('blocks newly introduced suppressions', () => {
   )
   command('add', 'tests/quality/eslint-suppressions.json')
 
-  const failure = qualityCheck('check-staged-lint')
+  const failure = qualityCheck('check-staged-lint.mjs')
 
   expect(failure.status).toBe(1)
   expect(failure.stderr).toContain('New lint suppression')
@@ -140,7 +143,7 @@ it('rejects new timers in staged React components and Node scripts', () => {
   write(script, 'import { setTimeout as delay } from "node:timers/promises"\n')
   command('add', component, script)
 
-  const failure = qualityCheck('check-staged-lint')
+  const failure = qualityCheck('check-staged-lint.mjs')
 
   expect(failure.status).toBe(1)
   expect(failure.stderr).toContain(component)
@@ -151,7 +154,7 @@ it('rejects new timers in staged React components and Node scripts', () => {
   write(script, 'export const deadline = AbortSignal.timeout(50)\n')
   command('add', component, script)
 
-  expect(qualityCheck('check-staged-lint').status).toBe(0)
+  expect(qualityCheck('check-staged-lint.mjs').status).toBe(0)
 })
 
 it('permits unchanged legacy timers and rejects a replacement at equal counts', () => {
@@ -193,8 +196,8 @@ it('permits unchanged legacy timers and rejects a replacement at equal counts', 
   )
   command('add', file)
 
-  expect(qualityCheck('check-staged-lint').status).toBe(0)
-  expect(qualityCheck('lint', environment).status).toBe(0)
+  expect(qualityCheck('check-staged-lint.mjs').status).toBe(0)
+  expect(qualityCheck('lint.mjs', environment).status).toBe(0)
 
   write(
     file,
@@ -203,8 +206,8 @@ it('permits unchanged legacy timers and rejects a replacement at equal counts', 
   command('add', file)
 
   for (const result of [
-    qualityCheck('check-staged-lint'),
-    qualityCheck('lint', environment),
+    qualityCheck('check-staged-lint.mjs'),
+    qualityCheck('lint.mjs', environment),
   ]) {
     expect(result.status).toBe(1)
     expect(result.stderr).toContain(`${file}:5:`)
@@ -218,8 +221,8 @@ it('permits unchanged legacy timers and rejects a replacement at equal counts', 
   command('add', file)
 
   for (const result of [
-    qualityCheck('check-staged-lint'),
-    qualityCheck('lint', environment),
+    qualityCheck('check-staged-lint.mjs'),
+    qualityCheck('lint.mjs', environment),
   ]) {
     expect(result.status).toBe(1)
     expect(result.stderr).toContain(`${file}:2:`)
@@ -238,12 +241,12 @@ it('allows initial native visibility suppressions only with unchanged applicatio
   )
   command('add', rule, baseline)
 
-  expect(qualityCheck('check-staged-lint').status).toBe(0)
+  expect(qualityCheck('check-staged-lint.mjs').status).toBe(0)
 
   write('web/staged.mjs', 'panel.hidden = true\n')
   command('add', 'web/staged.mjs')
 
-  const failure = qualityCheck('check-staged-lint')
+  const failure = qualityCheck('check-staged-lint.mjs')
 
   expect(failure.status).toBe(1)
   expect(failure.stderr).toContain('New lint suppression')
@@ -253,14 +256,14 @@ it('requires formatting for new and already clean files while allowing edits to 
   write('web/legacy.mjs', 'export const roster={alpha:2}\n')
   command('add', 'web/legacy.mjs')
 
-  expect(qualityCheck('check-format').status).toBe(0)
+  expect(qualityCheck('check-format.mts').status).toBe(0)
 
   write('web/formatted.mjs', 'export const roster={alpha:2}\n')
   write('web/new-layout.css', '.roster{color:red}\n')
   command('add', 'web/formatted.mjs', 'web/new-layout.css')
   write('web/new-layout.css', '.roster {\n  color: red;\n}\n')
 
-  const failure = qualityCheck('check-format')
+  const failure = qualityCheck('check-format.mts')
 
   expect(failure.status).toBe(1)
   expect(failure.stderr).toContain('Prettier: web/formatted.mjs')

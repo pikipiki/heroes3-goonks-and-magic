@@ -9,11 +9,10 @@ import { z as schema } from 'zod'
 const ROOT = process.cwd()
 const MERGE_CLI =
   'tools/migration-harness/child-coverage-merge/merge-actual-cli.mjs'
-const FORMAT = 'tests/quality/check-format.mjs'
 const STAGED = 'tests/quality/check-staged-lint.mjs'
 const GIT_QUALITY = 'tests/quality/git-quality.mjs'
 const LINT = 'tests/quality/lint.mjs'
-const TARGETS = [FORMAT, STAGED, GIT_QUALITY, LINT]
+const TARGETS = [STAGED, GIT_QUALITY, LINT]
 const TARGET_SET = new Set(TARGETS)
 const RAW_REPORT = /^coverage-\d+-\d+-\d+\.json$/u
 const INVOCATION = /^invocation-[a-zA-Z0-9_-]+$/u

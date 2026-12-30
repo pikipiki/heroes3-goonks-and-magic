@@ -2945,3 +2945,10 @@ et vérifications Git d’origine. La mesure partagée traite les
 captures exactes du lanceur navigateur et du CLI CSS. Les deux
 sorties locales sont à 100 % aux quatre mesures. Le reçu Linux du
 CLI CSS reste à produire et authentifier.
+
+La mesure Linux du CLI CSS 52717469911 est verte. L’artefact 18227605978
+et son empreinte sont liés à la source exacte `399372e28`. Le CLI
+Prettier et son hook gardent 12 cas et 219 assertions. La configuration
+utilise un type littéral pour la virgule finale, sans changement des
+options. La mesure native locale du CLI couvre les quatre métriques
+à 100 %. Renouveler les reçus du CLI et de la configuration sur Linux.
