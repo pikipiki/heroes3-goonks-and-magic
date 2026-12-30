@@ -2117,3 +2117,24 @@ est vert sur `5cc027d94`. La première qualification s’est terminée
 avec l’unique échec source127 déjà corrigé. La
 [qualification suivante](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52647769045)
 vérifie ce commit. Attendre la qualification complète avant de publier.
+
+Les deux groupes du premier passage de la sixième vague P09
+ont terminé. La revue des 50 offres relève 35 blocages explicites,
+neuf offres bloquées au lint seul et six au strict et au lint.
+Le [premier groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52647569141)
+tourne avec les mêmes limites et portes.
+
+Sur `891f2a1db`, le contrôle de structure du dépôt a été
+appliqué à l’extension TypeScript virtuelle de 511 fichiers
+JavaScript actifs dans `tests/quality/`, avec les références
+par chemin de leur source. Parmi eux, 403 dépassent la référence
+sur les noms courts, les noms interdits, les fonctions en valeur
+d’objet ou les raccourcis de déstructuration. Ces diagnostics
+portent sur le code exécutable existant. Les fichiers peuvent
+cumuler plusieurs règles. Après exclusion des offres déjà
+recensées, 12 fichiers passent ces quatre règles et aucun ne
+passe encore le contrôle mécanique complet. Leurs diagnostics
+sont dans `/private/tmp/goonk-261230-tri-structure-p09-revue.ndjson`.
+Traiter en priorité les contrats partagés démontrables et les
+fichiers actifs qui passent les quatre règles, sans assouplir les
+portes ni reprendre les demandes refusées.

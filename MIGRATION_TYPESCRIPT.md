@@ -21,6 +21,10 @@ est vert. La première qualification s’est achevée avec le seul
 échec de chemin source127 décrit ci-dessus. La
 [qualification corrigée](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52647769045)
 tourne sur `5cc027d94`. Attendre son résultat avant de publier.
+Le premier passage de la sixième vague P09 a livré ses 50 offres.
+La revue envoie les corrections prévues. Le relais détaille aussi
+les blocages de structure sur les fichiers actifs et la sélection
+à privilégier après ces corrections.
 La branche des vagues `migration/zero-js-tools-ready-261229` pointe sur
 `bf48ba545`. Les types des
 fixtures réduisent de 657 les diagnostics sur 27 suites mobiles. Les
