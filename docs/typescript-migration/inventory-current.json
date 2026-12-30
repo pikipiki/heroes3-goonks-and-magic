@@ -11992,11 +11992,12 @@
     "role": "active_tool",
     "javascriptPredecessor": "tests/quality/check-browser-signals.mjs"
   },
-  "tests/quality/check-concealment.mjs": {
+  "tests/quality/check-concealment.mts": {
     "control": "vitest",
     "evidence": "tests/quality/package.json:20 (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/check-concealment.mjs"
   },
   "tests/quality/check-dom-css.mjs": {
     "control": "vitest",
@@ -12371,11 +12372,6 @@
   "tests/quality/g2-coverage-fixture.mjs": {
     "evidence": "tests/quality/g2-coverage.test.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "tests/quality/g2-coverage-replay.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs (project include); classification evidence, execution proof separate",
-    "owner": "quality",
     "role": "active_test"
   },
   "tests/quality/g2-coverage.mjs": {
@@ -20349,5 +20345,11 @@
     "owner": "quality",
     "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
     "javascriptPredecessor": "tests/quality/hill-fort-bridge.test.mjs"
+  },
+  "tests/quality/g2-coverage-replay.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/g2-coverage-replay.test.mjs"
   }
 }

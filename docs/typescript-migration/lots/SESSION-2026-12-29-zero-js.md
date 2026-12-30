@@ -2378,3 +2378,11 @@ signature de la fabrique réelle. Le compilateur strict, le périmètre
 et les 50 AST passent. La préparation compte 993 fichiers JavaScript
 actifs. La configuration Storybook et les vagues DeepSeek restent
 différées. Continuer les ports locaux avant la qualification du lot.
+
+Le point d’entrée du contrôle de masquage et la suite de rejeu G2
+passent en TypeScript. Les 17 cas ciblés et l’exécution directe du
+contrôle gardent leurs résultats. Le point d’entrée conserve 100 %
+sur les quatre métriques de couverture. Le contrat du module de
+masquage représente ses diagnostics textuels pour les appelants.
+La préparation compte 52 ports et 991 fichiers JavaScript actifs.
+Poursuivre les conversions locales pendant l’attente DeepSeek.

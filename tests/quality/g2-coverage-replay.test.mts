@@ -36,7 +36,7 @@ describe('G2 replay reference', () => {
       { mode: 'published', reference: published, candidate: published },
     ],
   ])('refuses a green replay with %s', (reason, evidence) => {
-    const control = resolveControl(registry, { replay: 'alerts' })
+    const control: unknown = resolveControl(registry, { replay: 'alerts' })
     const run = { ...replayRun(3, published, 'success'), evidence }
 
     expect(observeControl(control, [run], context)).toEqual({
@@ -60,7 +60,7 @@ describe('G2 replay reference', () => {
     expect(replayRefusal(run, online)).toBe('refused, compared with itself')
   })
   it('keeps the failure of a replay whatever its reference', () => {
-    const control = resolveControl(registry, { replay: 'alerts' })
+    const control: unknown = resolveControl(registry, { replay: 'alerts' })
     const failed = {
       ...replayRun(3, published, 'failure'),
       evidence: undefined,

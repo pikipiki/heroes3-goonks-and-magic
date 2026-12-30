@@ -180,7 +180,7 @@ it.each([
     .spyOn(process.stderr, 'write')
     .mockImplementation(() => true)
 
-  await import('./check-concealment.mjs')
+  await import('./check-concealment.mts')
 
   expect(inspect).toHaveBeenCalledOnce()
   expect(written.mock.calls).toEqual(

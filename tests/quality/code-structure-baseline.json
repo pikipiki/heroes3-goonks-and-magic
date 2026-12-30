@@ -634,5 +634,7 @@
   "tests/quality/dom-concealment.test.mts func-style": 1,
   "tests/quality/dom-concealment.test.mts id-length": 3,
   "tests/quality/hill-fort-bridge.test.mts goonk/namedFunctions": 1,
-  "tests/quality/storybook-pixels.test.mts id-denylist": 1
+  "tests/quality/storybook-pixels.test.mts id-denylist": 1,
+  "tests/quality/check-concealment.mts goonk/blankLines": 1,
+  "tests/quality/g2-coverage-replay.test.mts id-length": 2
 }
