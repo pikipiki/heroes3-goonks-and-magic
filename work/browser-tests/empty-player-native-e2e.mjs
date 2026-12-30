@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { action } from './native-battle-steps.mjs'
 import { mapName, openNativeGame } from './native-game.mjs'
 import { buildServicesMap, placeHero, troops } from './native-services-map.mjs'
-import { localSeats, startForTwo, takeSeat } from './shared-device-steps.mjs'
+import { localSeats, startForTwo, takeSeat } from './shared-device-steps.mts'
 
 const kind = process.env.TEST_BROWSER || 'chromium'
 const portrait = { width: 390, height: 844 }

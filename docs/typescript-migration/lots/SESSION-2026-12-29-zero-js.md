@@ -2496,3 +2496,12 @@ et 23 avec des types de module introuvables. Les familles se
 recouvrent. Prioriser les déclarations et signatures partagées
 avant les suites dont le JSON ou les accès DOM demandent une
 validation d’exécution.
+
+Les étapes partagées du multijoueur local passent en TypeScript. Les
+deux parcours Chromium existants gardent exactement leur résultat
+sur le même paquet local avec le moteur WebAssembly `904f99baf5b1250b`.
+Le joueur sans héros ni ville termine son tour. La troupe hypnotisée
+obéit à l’autre joueur local. Le strict qualité, les 67 AST, les deux
+imports des parcours et le périmètre passent. Il reste 976 fichiers
+JavaScript actifs sur la branche de préparation. Poursuivre les
+contrats communs avant qualification du lot.

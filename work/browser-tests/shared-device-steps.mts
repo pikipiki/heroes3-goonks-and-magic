@@ -1,12 +1,25 @@
 import { mapName } from './native-game.mjs'
 
+import type { Locator, Page } from 'playwright-core'
+
+import type {
+  SharedDeviceGame,
+  SharedDeviceState,
+} from './shared-device-steps.types.mjs'
+
 const localPlayers = 2
 const openLobby = 20
-const button = (scope, name) => scope.getByRole('button', { name })
+const button: (scope: Page | Locator, name: string | RegExp) => Locator = (
+  scope,
+  name,
+) => scope.getByRole('button', { name })
 
 export const localSeats = { red: 'PlayerOrAI', blue: 'PlayerOrAI' }
 
-export async function takeSeat(game, previous) {
+export async function takeSeat(
+  game: SharedDeviceGame,
+  previous?: number,
+): Promise<SharedDeviceState> {
   const { page } = game
   await game.reach(
     'The call',
@@ -20,7 +33,10 @@ export async function takeSeat(game, previous) {
   return game.reach('The map', ({ mode, turn }) => mode === 'map' && turn)
 }
 
-export async function startForTwo(game, map) {
+export async function startForTwo(
+  game: SharedDeviceGame,
+  map: Buffer,
+): Promise<SharedDeviceState> {
   const { page } = game
   await game.prepare({ file: map.toString('base64') })
   await game.command(openLobby, localPlayers)
