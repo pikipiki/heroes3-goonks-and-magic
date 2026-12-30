@@ -2,7 +2,11 @@ import compiler from 'typescript'
 import { describe, expect, it } from 'vitest'
 import { scanImports } from '../../tools/migration-harness/import-guard-ast.mjs'
 
-const sorted = (pairs) =>
+import type { Node } from 'typescript'
+
+const sorted: (
+  pairs: readonly (readonly string[])[],
+) => (readonly string[])[] = (pairs) =>
   [...pairs].sort((left, right) =>
     `${left[0]}:${left[1]}`.localeCompare(`${right[0]}:${right[1]}`),
   )
@@ -49,7 +53,7 @@ describe('import-guard-ast scanImports', () => {
 it('counts each real parsed node once when the visitor reports it twice', () => {
   const repeatedVisitor = {
     ...compiler,
-    forEachChild(node, visit) {
+    forEachChild(node: Node, visit: (child: Node) => void): void {
       compiler.forEachChild(node, (child) => {
         visit(child)
         visit(child)

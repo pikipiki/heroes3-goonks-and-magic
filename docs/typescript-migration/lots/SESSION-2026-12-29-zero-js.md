@@ -2608,3 +2608,11 @@ publication. Son brouillon conserve le code de la version de
 préparation. Le test du cache visuel reste différé sur la valeur
 potentiellement absente renvoyée par `Array.pop`. La préparation
 compte 963 fichiers JavaScript actifs.
+
+Les suites de demande de carte au lobby, d’analyse des imports et de
+couverture C++ passent en TypeScript. La demande reprend le tuple et
+les types du lobby. Le contrôle de couverture expose les signatures
+de ses fonctions de calcul et lie le lecteur aux chemins du test.
+Le strict qualité et les 83 AST cumulés passent. Les 11 cas rejoués
+gardent les mêmes noms et résultats. La préparation compte 960
+fichiers JavaScript actifs.

@@ -2,7 +2,14 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { createMapRequest } from '../../web/lobby-map-request.mjs'
 import { controlNetworkLimits } from './network-limit-fixture.mts'
 
-const values = [2, 1, 72, 0, -1]
+import type {
+  LobbyCommand,
+  MapRequestState,
+  MapValues,
+} from '../../web/lobby-map-request.mjs'
+import type { Mock } from 'vitest'
+
+const values: MapValues = [2, 1, 72, 0, -1]
 const lobbyState = {
   mode: 'lobby',
   lobbyReady: true,
@@ -22,10 +29,13 @@ afterEach(() => {
   sessionStorage.clear()
 })
 
-function requestMap(state) {
+function requestMap(state: MapRequestState): {
+  command: Mock<LobbyCommand>
+  request: ReturnType<typeof createMapRequest<MapRequestState>>
+} {
   controlNetworkLimits()
 
-  const command = vi.fn()
+  const command = vi.fn<LobbyCommand>()
   const request = createMapRequest({
     getState: () => state,
     isBlocked: () => false,

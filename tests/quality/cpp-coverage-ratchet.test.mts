@@ -6,12 +6,22 @@ import {
   runCoverageCheck,
 } from '../../scripts/cpp-coverage-ratchet.mjs'
 
-const fileEntry = (filename, percent) => ({
+const fileEntry: (
+  filename: string,
+  percent: number,
+) => { filename: string; summary: { lines: { percent: number } } } = (
+  filename,
+  percent,
+) => ({
   filename,
   summary: { lines: { percent } },
 })
 
-const exportOf = (...files) => ({ data: [{ files }] })
+const exportOf: (
+  ...files: ReturnType<typeof fileEntry>[]
+) => Parameters<typeof collectLineCoverage>[0][number] = (...files) => ({
+  data: [{ files }],
+})
 
 it('keeps the vcmi-wasm relative sources and ignores the tests', () => {
   expect(relativeSource('C:\\ci\\work\\vcmi-wasm\\lib\\era\\Rules.h')).toBe(
@@ -60,7 +70,7 @@ it('reads the baseline and exports, then reports the result', () => {
     ),
   }
 
-  const read = (path) => files[path]
+  const read: (path: keyof typeof files) => string = (path) => files[path]
 
   const log = { log: vi.fn(), error: vi.fn() }
 
@@ -79,7 +89,8 @@ it('reads the baseline and exports, then reports the result', () => {
 it('refuses a baseline or an export that is not an object', () => {
   const files = { empty: 'null', valid: '{}' }
 
-  const run = (paths) => runCoverageCheck(paths, (path) => files[path], console)
+  const run: (paths: (keyof typeof files)[]) => boolean = (paths) =>
+    runCoverageCheck(paths, (path) => files[path], console)
 
   expect(() => run(['empty', 'valid'])).toThrow(
     'Invalid C++ coverage baseline.',

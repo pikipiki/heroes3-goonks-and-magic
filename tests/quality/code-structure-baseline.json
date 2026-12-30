@@ -684,5 +684,9 @@
   "tests/quality/mobile-battle-precision.dom.test.mts id-length": 1,
   "tests/quality/visual-workspace-file-changes.test.mts id-length": 1,
   "tests/quality/visual-workspace-reference.test.mts id-denylist": 3,
-  "tests/quality/visual-workspace-reference.test.mts id-length": 3
+  "tests/quality/visual-workspace-reference.test.mts id-length": 3,
+  "tests/quality/cpp-coverage-ratchet.test.mts id-denylist": 2,
+  "tests/quality/cpp-coverage-ratchet.test.mts id-length": 2,
+  "tests/quality/import-guard-ast-v2-calibrated.test.mts goonk/namedFunctions": 1,
+  "tests/quality/lobby-map-request.dom.test.mts goonk/namedFunctions": 2
 }
