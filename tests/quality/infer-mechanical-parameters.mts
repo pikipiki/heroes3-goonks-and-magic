@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url'
 
 import typescript from 'typescript'
 
+import { inferAssignmentAnnotations } from './infer-mechanical-assignments.mts'
 import { inferBrowserPageParameters } from './infer-mechanical-playwright-page.mts'
 import { portableTypeDiagnostic } from './type-diagnostic-paths.mts'
 
@@ -205,6 +206,33 @@ function fileEdits(
   return edits
 }
 
+function assignmentCandidates(
+  files: ReadonlyMap<string, string>,
+  service: LanguageService,
+): Map<string, string> {
+  const sources = new Map<string, string>()
+  const project = service.getProgram()
+  if (!project) {
+    return sources
+  }
+
+  const checker = project.getTypeChecker()
+  for (const filename of files.keys()) {
+    const source = project.getSourceFile(filename)
+    if (!source) {
+      continue
+    }
+
+    const diagnostics = project.getSemanticDiagnostics(source)
+    const candidate = inferAssignmentAnnotations(source, checker, diagnostics)
+    if (candidate !== source.text) {
+      sources.set(filename, candidate)
+    }
+  }
+
+  return sources
+}
+
 export function inferCandidates(
   files: ReadonlyMap<string, string>,
   options: CompilerOptions,
@@ -215,10 +243,17 @@ export function inferCandidates(
     withBrowserTypes.set(filename, candidate)
   }
 
-  const service = snapshots(withBrowserTypes, options)
+  let service = snapshots(withBrowserTypes, options)
   const annotated = new Map<string, string>()
   try {
-    for (const [filename, source] of withBrowserTypes) {
+    const assignmentTypes = assignmentCandidates(withBrowserTypes, service)
+    const withLocalTypes = new Map([...withBrowserTypes, ...assignmentTypes])
+    if (assignmentTypes.size > 0) {
+      service.dispose()
+      service = snapshots(withLocalTypes, options)
+    }
+
+    for (const [filename, source] of withLocalTypes) {
       const edits = [...fileEdits(service, filename)].sort(
         ([first], [second]) => second - first,
       )

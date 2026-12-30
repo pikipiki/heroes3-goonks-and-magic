@@ -2587,3 +2587,14 @@ Le strict qualité et les 78 AST cumulés passent. Il reste 965 fichiers
 JavaScript actifs sur la préparation. Les neuf autres candidats sont
 différés sur les valeurs DOM absentes, les signatures de mocks et les
 contrats des états natifs. Poursuivre les ports avant qualification.
+
+L’inférence mécanique applique les signatures des fabriques avant les
+corrections génériques du compilateur. Le test de régression vérifie
+qu’une fixture conserve son type de canvas, son AST exécutable et
+passe le strict. À révision et fichiers identiques, les neuf suites
+mobiles restantes passent de 93 à 65 diagnostics, et 50 autres
+candidats de 452 à 408. Trois suites du second groupe ont chacune un
+diagnostic de plus sur un paramètre local resté `unknown`.
+Les 42 cas du harnais passent. Les deux groupes restent différés sur
+les contrôles stricts. La préparation reste à 78 ports et 965 fichiers
+JavaScript actifs.

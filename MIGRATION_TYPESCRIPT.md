@@ -32,7 +32,10 @@ de référence restent verts. La passe locale continue par les contrats
 partagés. Les suites des règles d’écriture et des doublons visuels
 conservent leurs 53 cas. La suite de précision des combats mobiles
 réutilise les types des fixtures de scène et de joueur. Les 56 cas
-du périmètre ciblé gardent leurs noms et résultats. Les déclarations jsdom épinglées à `28.0.3` débloquent la
+du périmètre ciblé gardent leurs noms et résultats.
+L’inférence mécanique conserve les retours des fabriques de fixtures
+avant les corrections génériques. Sur 59 candidats identiques, les
+diagnostics passent de 545 à 473. Les déclarations jsdom épinglées à `28.0.3` débloquent la
 suite des détails de classes avancées. Les 42 cas ciblés gardent
 leurs noms et résultats. Les étapes du multijoueur local sont portées
 avec deux parcours Chromium identiques sur le moteur WebAssembly. Le

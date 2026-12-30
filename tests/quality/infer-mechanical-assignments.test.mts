@@ -6,6 +6,7 @@ import { expect, test } from 'vitest'
 
 import { sameErasedModule } from './check-erased-module.mts'
 import { inferAssignmentAnnotations } from './infer-mechanical-assignments.mts'
+import { inferCandidates } from './infer-mechanical-parameters.mts'
 import {
   compilerOptions,
   virtualProject,
@@ -69,6 +70,31 @@ test('uses the awaited factory return type without changing hook execution', () 
     'let capture: Awaited<ReturnType<typeof configureCapture>>',
   )
   expect(sameErasedModule(HOOKS, annotated)).toBe(true)
+  expect(project.getSemanticDiagnostics()).toEqual([])
+})
+
+test('keeps the factory type before the language service widens the fixture', () => {
+  const original = `
+function mountScene() {
+  return document.createElement('canvas')
+}
+let scene
+export function mount() {
+  scene = mountScene()
+}
+export function resize() {
+  scene.width = 640
+}
+export function bounds() {
+  return scene.getBoundingClientRect()
+}
+`
+  const annotated = inferCandidates(new Map([[FILENAME, original]]), OPTIONS)
+  const candidate = annotated.get(FILENAME) ?? original
+  const project = virtualProject(new Map([[FILENAME, candidate]]), OPTIONS)
+
+  expect(candidate).toContain('let scene: ReturnType<typeof mountScene>')
+  expect(sameErasedModule(original, candidate)).toBe(true)
   expect(project.getSemanticDiagnostics()).toEqual([])
 })
 
