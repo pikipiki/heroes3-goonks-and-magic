@@ -3,13 +3,13 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
 import { setLanguage } from '../../generated/web/i18n.mjs'
 import { createMageGuild } from '../../generated/web/mage-guild.mjs'
-import { failImage } from './browser-signal-fixtures.mjs'
+import { failImage } from './browser-signal-fixtures.mts'
 import {
   chooseOption,
   materialField,
   readOptions,
   setupUser,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 import type { MageGuildState } from '../../src/browser/engine/mage-guild-schema.mts'
 import type { MageGuildScreen } from '../../src/browser/mage-guild.mts'
 

@@ -3,15 +3,15 @@ import { expect, it } from 'vitest'
 import {
   announceDialogClosed,
   sendCompatibilityClick,
-} from './browser-signal-fixtures.mjs'
-import { answerPrompt, exchangePlayer } from './exchange-player-fixtures.mjs'
-import { editUnrelatedField, playerControls } from './mobile-user-fixtures.mjs'
+} from './browser-signal-fixtures.mts'
+import { answerPrompt, exchangePlayer } from './exchange-player-fixtures.mts'
+import { editUnrelatedField, playerControls } from './mobile-user-fixtures.mts'
 import {
   emptyStack,
   heroExchangeState,
   mountExchange,
   pikemen,
-} from './hero-exchange-fixtures.mjs'
+} from './hero-exchange-fixtures.mts'
 import { passTime } from './simulated-time-fixture.mts'
 
 function buildEquipmentAndTroopState() {

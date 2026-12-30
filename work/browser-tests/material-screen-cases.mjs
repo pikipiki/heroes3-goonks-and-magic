@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
-import { townServiceScreenCases } from './town-service-screen-cases.mjs'
+import { townServiceScreenCases } from './town-service-screen-cases.mts'
 import { assertScreenIdentity } from './screen-identity-cases.mts'
 import { assertTavernScreen, tavernScreenCases } from './tavern-screen-cases.mts'
-import { assertOnlineLobbyRemount, assertOnlineNotice, onlineNoticeScreenCases } from './online-notice-screen-cases.mjs'
-import { constructionScreenCases, showTownConstructionScreen } from './town-construction-screen-cases.mjs'
+import { assertOnlineLobbyRemount, assertOnlineNotice, onlineNoticeScreenCases } from './online-notice-screen-cases.mts'
+import { constructionScreenCases, showTownConstructionScreen } from './town-construction-screen-cases.mts'
 import { assertCampaignClose, assertCampaignDialog, assertCampaignDialogReceipt, assertCampaignScreen, campaignDialogScreenCases, campaignScreenCases } from './campaign-screen-cases.mjs'
 import {
   commanderLevelScreenCases,
@@ -17,7 +17,7 @@ import {
 import {
   troopManagementScreenCases,
   assertTroopManagementScreen,
-} from './troop-management-screen-cases.mjs'
+} from './troop-management-screen-cases.mts'
 import {
   hostedFlowScreenCases,
   assertHostedFlowScreen,
@@ -60,7 +60,7 @@ import {
 import {
   onlineLoginScreenCases,
   assertOnlineLoginScreen,
-} from './online-login-screen-cases.mjs'
+} from './online-login-screen-cases.mts'
 import { marketScreenCases, assertMarketScreen } from './market-screen-cases.mts'
 import {
   mageGuildScreenCases,
@@ -68,7 +68,7 @@ import {
 } from './mage-guild-screen-cases.mts'
 import {
   assertProgressionReceipt, assertProgressionScreen, progressionScreenCases,
-} from './progression-screen-cases.mjs'
+} from './progression-screen-cases.mts'
 import {
   mithrilPriceScreenCases,
   assertMithrilPriceScreen,
@@ -80,7 +80,7 @@ import {
 import {
   battleResultScreenCases,
   assertBattleResultScreen,
-} from './battle-result-screen-cases.mjs'
+} from './battle-result-screen-cases.mts'
 
 export const supplementalScreenSuites = {
   construction: constructionScreenCases,

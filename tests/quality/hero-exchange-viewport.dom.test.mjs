@@ -1,12 +1,12 @@
 import { within } from 'storybook/test'
 import { expect, it } from 'vitest'
-import { exchangePlayer } from './exchange-player-fixtures.mjs'
+import { exchangePlayer } from './exchange-player-fixtures.mts'
 import {
   emptyStack,
   guardedGarrisonExchange,
   heroExchangeState,
   mountExchange,
-} from './hero-exchange-fixtures.mjs'
+} from './hero-exchange-fixtures.mts'
 
 const scrollAreas = (panel) => {
   const heroes = within(panel).getAllByRole('region')

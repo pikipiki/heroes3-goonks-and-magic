@@ -5,13 +5,13 @@ import {
   mapTwoClicks,
   setMapTwoClicks,
 } from '../../web/map-click-preferences.mjs'
-import { sampleMapState, sendState } from './mobile-fixtures.mjs'
-import { requestArmySheet, signalWindow } from './browser-signal-fixtures.mjs'
+import { sampleMapState, sendState } from './mobile-fixtures.mts'
+import { requestArmySheet, signalWindow } from './browser-signal-fixtures.mts'
 import {
   controlPointerCapture,
   touchGestures,
-} from './mobile-user-fixtures.mjs'
-import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
+import { closeGame, openGame } from './mobile-game-fixtures.mts'
 
 let env
 let root

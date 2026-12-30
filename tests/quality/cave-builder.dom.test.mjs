@@ -2,7 +2,7 @@ import { it, expect, vi, afterEach } from 'vitest'
 import { screen, within } from 'storybook/test'
 import { createCaveBuilder } from '../../web/cave-builder.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { playerControls } from './mobile-user-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mts'
 import { controlNetworkLimits, passLimits } from './network-limit-fixture.mts'
 
 afterEach(() => {

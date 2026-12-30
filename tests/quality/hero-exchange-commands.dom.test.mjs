@@ -5,7 +5,7 @@ import {
   emptyStack,
   heroExchangeState,
   pikemen,
-} from './hero-exchange-fixtures.mjs'
+} from './hero-exchange-fixtures.mts'
 import { playExchange } from './hero-exchange-player-fixtures.mjs'
 import { passTime } from './simulated-time-fixture.mts'
 

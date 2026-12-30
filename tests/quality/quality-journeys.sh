@@ -3,7 +3,7 @@ set -euo pipefail
 journeys=(wog-setup storage-bridges spell-reuse weekly-recruits map-rail tight-phones cave-builder header-titles picker-layout stat-cards bounded-concealment online-rail choice-return tap-through creature-sheets recruitment-sheets battle-panels offline-play)
 
 browser() {
-  node work/browser-tests/retry-browser-crash.mjs "work/browser-tests/$1.mjs"
+  node work/browser-tests/retry-browser-crash.mts "work/browser-tests/$1.mjs"
 }
 
 storage_bridges() {

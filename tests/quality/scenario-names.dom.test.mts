@@ -2,7 +2,7 @@ import { screen } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { savedGameTitle } from '../../web/scenario-title.mjs'
-import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
+import { installMobileEnv, sendState } from './mobile-fixtures.mts'
 
 it('separates the names chosen by a player from the words of the game', () => {
   const save = { scenario: 'Old Map Game', name: 'Castle' }

@@ -1,5 +1,7 @@
 import { getLanguage } from './locale-state.mjs'
 
+import type { ModResourceIcon } from './resources.types.mts'
+
 export interface ResourceDescriptor {
   readonly index: number
   readonly id: number
@@ -140,7 +142,7 @@ function baselineIconURL(key: string) {
 }
 
 export function resourceIconURL(
-  resource: ResourceIcon,
+  resource: ResourceIcon | ModResourceIcon,
   entries: readonly AssetLocation[] = [],
 ): string {
   if (resource.baseline) return baselineIconURL(resource.key)
@@ -160,7 +162,7 @@ export function resourceIconURL(
 }
 
 function findResourceIcon(
-  { icon, scope }: ResourceIcon,
+  { icon, scope }: ResourceIcon | ModResourceIcon,
   entries: readonly AssetLocation[],
 ) {
   const file = icon.replace(/\\/g, '/').replace(/^\/+/, '').toLowerCase()

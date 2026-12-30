@@ -1,13 +1,13 @@
 import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { mobileActions } from './battle-player-fixtures.mjs'
-import { playerControls } from './mobile-user-fixtures.mjs'
+import { mobileActions } from './battle-player-fixtures.mts'
+import { playerControls } from './mobile-user-fixtures.mts'
 import {
   installMobileEnv,
   sampleMapState,
   sendState,
-} from './mobile-fixtures.mjs'
+} from './mobile-fixtures.mts'
 
 let environment: ReturnType<typeof installMobileEnv>
 

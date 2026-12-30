@@ -8,7 +8,7 @@ import {
   loadAll,
   mountPortrait,
   paintContext,
-} from './town-portrait-fixtures.mjs'
+} from './town-portrait-fixtures.mts'
 
 const outline = vi.hoisted(() => ({ paint: vi.fn() }))
 

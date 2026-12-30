@@ -8,7 +8,9 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 ## Règle en vigueur pour P08 et P09
 
 Les conversions conservent le comportement, les assertions et les
-cas exécutés. Les seules additions exécutables admises sont des
+cas exécutés. Le compteur Vitest enregistre les appels du cas courant,
+avec remise à zéro du compteur global avant ce cas. Les seules
+additions exécutables admises sont des
 gardes d’affinement minimaux sur des valeurs absentes, indexées ou
 de type inconnu. Elles ne doivent ni changer les valeurs attendues,
 ni remplacer l’appel exercé par une assertion. Les types des doubles
@@ -67,8 +69,228 @@ valide trois suites de plus avec 8 cas et 131 assertions. Le pilote
 termine à 7 sur 20. Sur les 13 refus, six touchent au code en dehors
 des gardes, trois échouent au lint, un au strict et trois côté modèle.
 Les vagues de 50 attendent toujours 10 résultats valides sur 20.
+Le quatrième pilote de 20 fichiers ciblés conserve 103 cas et
+2 587 assertions de référence. Le [premier reçu](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52713665775)
+est authentifié. Aucun port ne passe au premier envoi. Dix réponses
+modifient le code hors gardes, six sont refusées ou tronquées, deux
+contiennent des écritures interdites, une échoue au lint et une au
+typage strict. La [correction 52718344125](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52718344125)
+s’arrête sur des réservations encore ouvertes après rapprochement.
+La [clôture 52761515493](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52761515493)
+a fermé trois réservations expirées en 9 min 07 s sur
+`ubuntu-slim`. Le nombre de réservations ouvertes est revenu
+à zéro.
+Avant une reprise, vérifier le registre en lecture seule et
+utiliser cette tâche pour les réservations expirées depuis
+plus d’une heure. La tâche de clôture sur le `main` privé
+(`2e09faa`) utilise `ubuntu-latest` avec une limite de 40 minutes.
+L’ancienne correction du
+quatrième pilote a ouvert huit réservations. Cinq réponses
+ont une empreinte vérifiée dans le registre. Le même envoi
+reste clos. Un [lot distinct de 20 fichiers](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52763302801)
+a été lancé. En dessous de 10 réussites sur 20, poursuivre
+par lots de 20 pendant les ports locaux. Garder huit appels
+simultanés et deux corrections par fichier.
 
-## Reprise immédiate de P09
+
+## Reprise immédiate de P08 et P09
+
+Claude réalise la 3D sur une autre branche. Cette migration couvre
+le TypeScript et les anciens tests. Ne pas intervenir sur la 3D.
+
+Le lot de 146 conversions a passé le précontrôle 52795812271 et la
+[qualification 52797500631](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52797500631)
+sur `2288a2e4a`. La couverture des 1 121 modules est complète.
+Il reste 750 fichiers actifs sur ce lot. Vérifier Pages puis Safari
+sur le commit de publication avant de rattacher le lot suivant.
+
+La préparation sur `379183283` réunit 146 ports et laisse
+750 fichiers JavaScript actifs. Les suites du précontrôle 52793374385
+passent après correction des liaisons ERA, des signatures et des chemins
+G2. Le rapprochement de couverture refuse huit outils modifiés.
+Reporter visual-changes et anonymous-coverage, conservés dans
+`4422a276c`, avec les mesures natives de leurs consommateurs.
+Le test anonymous-coverage reste typé avec huit assertions identiques.
+Suivre `preflight/p08-p09-146-261230` avant toute qualification.
+Les 12 dernières suites conservent
+77 cas et 275 assertions. Le contrôle strict, le lint et le rapprochement
+de l’inventaire passent. Aucun des 1 063 fichiers gelés ne change.
+Prochaine étape sur ce candidat, précontrôle GitHub puis qualification
+du même commit avant Pages et Safari. Les cinq suites DOM des renforts,
+de l’équipement, du salon, des listes et des jauges conservent 19 cas
+et 81 assertions. Les quatre suites des banques et archives
+ERA et la réception des transferts de troupes conservent 17 cas et
+89 assertions. Les en-têtes et la navigation au clavier
+conservent 5 008 assertions sur 88 cas. DeepSeek a validé un fichier
+sur 20 au deuxième lot. Le troisième donne 0 sur 20 au premier passage 52785797096.
+Suivre la correction 52789410646. Les libellés de combat et les cycles du
+menu conservent 776 assertions sous Chromium et WebKit. Les 36 liaisons ERA ont été vérifiées,
+y compris les quatre références à `era-roster-options`. Les neuf tests
+de compatibilité passent avec les archives TUM. Les huit parcours du
+menu d’échange conservent 184 assertions dans Chromium et WebKit. Les services et la construction
+en ville conservent 47 assertions sur 17 scénarios Chromium.
+La barre du héros garde 82 assertions sur cinq formats dans deux
+navigateurs. Les 11 tests des parcours passent après correction des
+chemins. Les 18 scénarios des cinq modules
+de la matrice conservent 84 assertions sous Chromium en français
+à 430 px. Le mana conserve 5 cas Node et 22 assertions. Les quatre suites de lecture XHR,
+de décodage DEF, de génération de ressources et de compatibilité ERA
+conservent 10 cas et 53 assertions. Les tests de montage des dialogues
+et de remplacement du curseur conservent 3 cas et 33 assertions. Les suites de répartition des captures,
+de planification et de consentement aux notifications gardent
+23 cas et 145 assertions. Les trois suites G2 et les deux
+suites des rapports visuels gardent 40 cas et 155 assertions. Les quatre modules partagés de la
+vue de combat, des archives TUM, de l’inventaire ERA et des notifications
+gardent 93 tests et 863 assertions dans 23 suites. Les trois conversions du premier
+groupe de vingt et le test de capture stable conservent seize cas
+et 72 assertions. Le groupe suivant de vingt a démarré. Les tests des archives PAC et du
+catalogue de ressources gardent huit cas et 21 assertions. Le test du cadrage des créatures
+reprend le contrat TypeScript du script généré et garde trois
+cas et 12 assertions. Les contrats natifs de capture et
+de Storybook conservent leurs 52 assertions Node. Le comparateur
+garde 16 cas et 94 assertions Vitest. Les fixtures du joueur hébergé
+passent en TypeScript strict. Les 13 suites appelantes gardent
+71 cas et 716 assertions. Le double du portrait de
+ville et son contexte Canvas sont typés. Neuf cas et
+63 assertions sont préservés chez ses appelants. Les suites des commandes et
+des actions de garnison conservent huit cas et 54 assertions
+Vitest. La suite des immunités de créatures garde quatre cas
+et 32 assertions Node avec son contrôle natif sous UBSan. Les suites des fiches de
+combat et du score conservent quatre cas et 23 assertions
+Node. Le contrôle des commentaires C++ conserve cinq cas
+et 21 assertions Vitest. Les suites des remplacements
+ERA et des options de recrutement gardent cinq cas exécutés et
+13 assertions Node. Le cas qui exige l’archive source garde son
+statut conditionnel. Le témoin Node des scripts V8
+anonymes conserve un cas et huit assertions. La suite du pont ERA conserve
+son cas et compile puis exécute ses 30 sondes natives sous
+ASan et UBSan. L’outil de preuve des scripts V8
+anonymes est en TypeScript strict. Son AST exécutable est identique.
+Le rejeu conserve 53 cas Node et trois cas Vitest, avec 23 appels
+à `expect` dans ces derniers. Les trois suites de combat
+automatique, de catégories ERA et d’admission conservent 10 cas
+et 56 assertions Node. Les copies de contrôle du hook et du lint
+incluent le module de garde importé. Leurs 48 cas Vitest et cinq
+cas Node passent.
+
+Les suites des profils ERA, du Golem, de la Fée et du Donjon gardent
+12 cas exécutés et 60 assertions Node. Le cas conditionnel du Golem
+garde son statut.
+
+Les suites du démarrage, de l’ABI WebAssembly, du Pit Master et
+des portraits HD conservent 10 cas et 155 assertions Node. Le
+contrôle C++ de la suite Pit Master passe aussi.
+
+Les suites des limites tactiles et du plan vertical conservent
+11 cas et 74 assertions, ainsi que leurs huit signaux hérités.
+Le rejeu des commandes de combat conserve 76 cas et 467 assertions
+dans 24 suites.
+
+Les suites du shell mobile, de la zone de jeu et de la carte
+aléatoire gardent 8 cas et 56 assertions. Leurs deux signaux hérités
+de redimensionnement sont repris à quantité constante.
+
+Le double de surface de combat conserve son signal hérité.
+Ses 23 suites gardent 71 cas et 428 assertions. Quatre reçus
+suivent le changement d’import.
+
+Le double des commandes de combat tactile reprend les types communs.
+Ses 24 suites conservent 76 cas et 467 assertions. Onze reçus suivent
+le changement d’import. Les sept cas et 59 assertions du détail du
+menu de construction passent au rejeu.
+
+Les suites de liste et de projets du menu de construction
+conservent 10 cas et 59 assertions. Les contrats du menu reflètent
+les valeurs absentes déjà acceptées. Le code exécutable de ses cinq
+modules et du double reste identique. Le rejeu des neuf suites
+conserve 48 cas et 301 assertions.
+
+Les suites de cycle du menu de construction et de libération
+mémoire gardent 13 cas et 47 assertions. Les types des commandes
+acceptent les expressions régulières déjà utilisées par les suites.
+
+Les suites de carte et d’amélioration des troupes conservent 8 cas
+et 49 assertions. La CLI ERA est différée après des écarts de lint
+sur la source.
+
+Le double de l’environnement mobile
+conserve ses deux signaux. Les 75 importeurs passent au chemin
+TypeScript. Le rejeu des 77 suites garde 272 cas et 1 710 assertions.
+
+Le groupe précédent compte quatre ports. Les rejeux du démarrage, de l’échange
+de héros et du double de jeu mobile conservent 246 cas et 1 503
+assertions. Le double de jeu mobile conserve son AST et ses 35
+importeurs passent au chemin TypeScript.
+
+Le groupe précédent compte trois ports. Les suites de l’échange de héros
+et du suivi de taille conservent 133 cas et 732 assertions. Le
+lecteur de taille du jeu garde son AST après effacement des types.
+
+Le groupe précédent porte sur les interactions tactiles. Le double des interactions tactiles
+conserve ses deux signaux. Les 155 suites conservent leurs 719 cas et
+4 827 assertions. Le compteur Vitest repart de zéro pour chaque cas.
+
+Le groupe précédent porte sur les signaux navigateur. Le double des signaux navigateur
+conserve son code exécutable. Les 183 suites et 899 cas passent aux
+deux versions. Les relevés du grimoire sont identiques lors de trois
+rejeux isolés appariés. Les 22 signaux du double et les comptes
+des 68 fichiers surveillés restent identiques. Le contrôle global des
+styles reporte les six diagnostics de structure hérités.
+
+Le groupe précédent compte deux ports. Le double partagé de l’échange de
+héros et le test de portrait conservent 111 cas et 2 767 assertions.
+Le double laisse le panneau absent lors d’un échange réservé à la
+vue classique et vérifie le panneau au moment de la recherche.
+
+Le groupe précédent compte deux ports. Les suites du bouton à menu et du
+plein écran conservent 28 cas et 309 assertions dans le rejeu élargi.
+Leurs contrats navigateur gardent le même code exécutable après
+effacement des types.
+
+Le témoin natif de Prettier garde
+son cas, ses trois assertions et les mêmes compteurs V8. Le contrôle
+des écarts visuels garde son code exécutable et sa couverture à 100 %.
+Le rejeu élargi conserve 26 cas et 151 assertions.
+
+Le groupe précédent compte cinq conversions qui
+conservent 15 cas et 132 assertions. Le test du contrat de capture
+reste différé car son prédécesseur a changé depuis `main`.
+
+Le groupe précédent compte vingt-six ports. La reprise de session, les noms
+moteur et le démarrage mobile gardent les mêmes résultats. Le
+rejeu élargi garde 91 cas et 802 assertions. Les contrats du jeu
+sont vérifiés après effacement des types. La réconciliation du
+périmètre est verte. Le comparateur de clés est dans la sélection
+de couverture. Le groupe précédent conserve 54 cas et 678
+assertions dans les suites des doubles d’armée et de toucher,
+du rapprochement d’inventaire, du cache visuel, du paquet moteur et
+de l’activation hors ligne. Le compilateur strict, le lint et le
+report des styles hérités passent. Le menu reste différé à 81 lignes
+utiles après typage et gardes.
+Les 17 suites ciblées précédentes passent avec 154 tests.
+Les témoins gardent 34 cas et 954 assertions pour la fixture Canvas,
+19 cas et 60 assertions pour le lanceur navigateur, 6 cas et 577
+assertions pour le CLI CSS, 12 cas et 219 assertions pour Prettier et
+3 cas et 23 assertions pour le serveur statique. Les deux règles de
+visibilité rejoignent la préparation après authentification des
+mesures natives des outils Git et de rapprochement. Le [reçu Linux de
+Prettier](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52720088338)
+est authentifié sur les deux sources exactes, avec une couverture de
+100 %. Huit ports du stockage partagent les types du double navigateur.
+Le rejeu garde les 68 appels du pont natif et les 31 du pont autonome
+dans Chromium et WebKit, avec les mêmes résultats. Le comparateur
+reconnaît une clé formée par concaténation de chaînes constantes
+dans le même bloc du parcours. Les 89 tests ciblés du harnais et
+les cinq cas du hook passent. Le nouveau comparateur de clés atteint
+100 % aux quatre mesures. Les parcours de persistance des fichiers
+et de persistance automatique restent différés sur la taille de
+fonction et la portée de l’alias. Poursuivre les ports locaux.
+
+Le lot de 147 conversions est en ligne sur `379183283`. Il reste
+896 JavaScript actifs sur `main`. Les cinq empreintes publiques et
+le reçu iPhone réutilisé concordent avec ce déploiement.
+[Pages 52719158952](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52719158952)
+[Safari 52723888914](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52723888914)
 
 Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 1136 fichiers JavaScript actifs. Les preuves exactes sont
@@ -84,8 +306,7 @@ pour un paquet et un pilote identiques. Les archives ont été vérifiées.
 Le reçu Safari est `18127775339`.
 
 Le lot de 147 conversions est qualifié sur `05601760d`. [Qualification 52714697539](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52714697539)
-La publication Pages est lancée depuis le même arbre de code. Vérifier
-le déploiement et le reçu Safari sur `main`.
+La publication Pages et le reçu Safari sont vérifiés sur `main`.
 
 Le candidat de publication regroupe 147 conversions et laisse 896
 fichiers JavaScript actifs. Le contrôle TypeScript et le rejeu sont verts. Les 145 conversions initiales restent
@@ -372,12 +593,12 @@ comptabilisées. Si le service devient indisponible durablement ou que
 son solde est épuisé, le consigner et reprendre directement.
 
 Le budget GitHub Actions du dépôt privé est de 10 USD au maximum.
-La génération utilise `ubuntu-latest` avec une limite de 20 minutes.
+La génération utilise `ubuntu-latest` avec une limite de 40 minutes.
 Un lancement regroupe jusqu’à 32 fichiers, avec huit appels simultanés
 au plus et une seule vérification complète du registre au démarrage.
-Le code et l’historique du registre restent intacts. Le workflow
-`classify` reste sur `ubuntu-slim`, limité à dix minutes et déclenché
-à la demande. Les contrôles et les publications s’exécutent dans le
+Le code et l’historique du registre restent intacts. La clôture
+manuelle des réservations expirées tourne sur `ubuntu-latest` avec
+une limite de 40 minutes. Les contrôles et les publications s’exécutent dans le
 dépôt public.
 
 Le dernier [envoi slim](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52632964182)

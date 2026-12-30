@@ -12,7 +12,7 @@ export function watchState(receive: (state: EngineState) => void) {
 }
 
 export function interceptState(
-  source: Window,
+  source: Pick<Window, 'addEventListener'>,
   signal: AbortSignal,
   holds: (state: EngineState) => boolean,
 ) {
@@ -25,5 +25,7 @@ export function interceptState(
   )
 }
 
-export const announceState = (source: Window, state: EngineState) =>
-  source.dispatchEvent(new CustomEvent(stateEvent, { detail: state }))
+export const announceState = (
+  source: Pick<Window, 'dispatchEvent'>,
+  state: EngineState,
+) => source.dispatchEvent(new CustomEvent(stateEvent, { detail: state }))

@@ -6,8 +6,8 @@ import { firstPanel } from './first-panel.mts'
 import {
   announceGameEvent,
   startNativeDrag,
-} from './browser-signal-fixtures.mjs'
-import { playerControls } from './mobile-user-fixtures.mjs'
+} from './browser-signal-fixtures.mts'
+import { playerControls } from './mobile-user-fixtures.mts'
 
 const originalDecode = HTMLImageElement.prototype.decode
 let armySlotMarkup

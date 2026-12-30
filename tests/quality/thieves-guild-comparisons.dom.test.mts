@@ -7,7 +7,7 @@ import {
   chooseOption,
   materialField,
   setupUser,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 import type { ThievesGuildState } from '../../src/browser/engine/thieves-guild-schema.mts'
 import type { ThievesGuildScreen } from '../../src/browser/thieves-guild-view.mts'
 

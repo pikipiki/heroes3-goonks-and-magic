@@ -2,14 +2,14 @@ import { required } from '../../src/browser/required-value.mts'
 import { screen } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { mobileScene, mobileShell } from './battle-player-fixtures.mjs'
-import { setupUser, touchGestures } from './mobile-user-fixtures.mjs'
+import { mobileScene, mobileShell } from './battle-player-fixtures.mts'
+import { setupUser, touchGestures } from './mobile-user-fixtures.mts'
 import {
   installMobileEnv,
   sampleMapState,
   sendState,
   setElementSize,
-} from './mobile-fixtures.mjs'
+} from './mobile-fixtures.mts'
 
 interface MobileSceneDouble extends HTMLCanvasElement {
   setPointerCapture: ((pointerId: number) => void) & {

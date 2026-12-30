@@ -1,14 +1,14 @@
 import { screen, waitFor } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
 import { createHostedMatchPage } from '../../generated/web/menu-hosted-match.mjs'
-import { announceGameEvent } from './browser-signal-fixtures.mjs'
+import { announceGameEvent } from './browser-signal-fixtures.mts'
 import {
   HOSTED_GAMES,
   mountGameMenu,
   openMenuPage,
   press,
 } from './game-menu-fixtures.mts'
-import { setupUser } from './mobile-user-fixtures.mjs'
+import { setupUser } from './mobile-user-fixtures.mts'
 
 const HOSTED_PAGE = 'Multiplayer on a dedicated server'
 const JOIN_PAGE = 'Join with a code'

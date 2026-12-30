@@ -12,7 +12,7 @@ import {
   loadAll,
   mountPortrait,
   paintContext,
-} from './town-portrait-fixtures.mjs'
+} from './town-portrait-fixtures.mts'
 
 import type {
   CastleTownOptions,
@@ -24,19 +24,6 @@ interface CanvasElementDouble {
 }
 
 declare const HTMLCanvasElement: CanvasElementDouble
-
-interface PaintedTown {
-  readonly portrait: {
-    readonly prepare: (state: object) => void
-    readonly paint: (
-      pen: object,
-      width: number,
-      height: number,
-      state: object,
-      enabled: boolean,
-    ) => boolean
-  }
-}
 
 const { openCastleTown } = vi.hoisted(() => ({ openCastleTown: vi.fn() }))
 
@@ -88,8 +75,7 @@ it('places the names on the 3D town and leaves the usual picture', async () => {
 
     return { place, close: vi.fn() }
   })
-  const view: PaintedTown = mountPortrait(createTownPortrait, TOWN)
-  const { portrait } = view
+  const { portrait } = mountPortrait(createTownPortrait, TOWN)
 
   portrait.prepare(TOWN)
   await loadAll()

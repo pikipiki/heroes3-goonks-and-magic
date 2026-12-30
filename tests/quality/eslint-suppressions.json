@@ -1603,7 +1603,7 @@
       "count": 4
     }
   },
-  "tests/battle-autocombat.test.mjs": {
+  "tests/battle-autocombat.test.mts": {
     "id-length": {
       "count": 9
     }
@@ -1623,7 +1623,7 @@
       "count": 20
     }
   },
-  "tests/battle-inspection.test.mjs": {
+  "tests/battle-inspection.test.mts": {
     "id-length": {
       "count": 1
     }
@@ -1718,7 +1718,7 @@
       "count": 1
     }
   },
-  "tests/era-adventure-admission-binding.test.mjs": {
+  "tests/era-adventure-admission-binding.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -1808,7 +1808,7 @@
       "count": 16
     }
   },
-  "tests/era-bridge-native.test.mjs": {
+  "tests/era-bridge-native.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -1818,7 +1818,7 @@
       "count": 105
     }
   },
-  "tests/era-bridge-resources.test.mjs": {
+  "tests/era-bridge-resources.test.mts": {
     "id-length": {
       "count": 6
     }
@@ -2033,7 +2033,7 @@
       "count": 3
     }
   },
-  "tests/era-creature-spell-immunity.test.mjs": {
+  "tests/era-creature-spell-immunity.test.mts": {
     "id-length": {
       "count": 9
     }
@@ -2078,7 +2078,7 @@
       "count": 5
     }
   },
-  "tests/era-dungeon-source.test.mjs": {
+  "tests/era-dungeon-source.test.mts": {
     "id-length": {
       "count": 4
     }
@@ -2138,12 +2138,12 @@
       "count": 17
     }
   },
-  "tests/era-gameplay-profiles.test.mjs": {
+  "tests/era-gameplay-profiles.test.mts": {
     "id-length": {
       "count": 3
     }
   },
-  "tests/era-golem-source.test.mjs": {
+  "tests/era-golem-source.test.mts": {
     "id-length": {
       "count": 6
     }
@@ -2388,7 +2388,7 @@
       "count": 9
     }
   },
-  "tests/era-object-replacements.test.mjs": {
+  "tests/era-object-replacements.test.mts": {
     "id-length": {
       "count": 5
     }
@@ -2433,7 +2433,7 @@
       "count": 2
     }
   },
-  "tests/era-primal-faerie.test.mjs": {
+  "tests/era-primal-faerie.test.mts": {
     "id-length": {
       "count": 16
     }
@@ -2473,12 +2473,12 @@
       "count": 2
     }
   },
-  "tests/era-roster-options.test.mjs": {
+  "tests/era-roster-options.test.mts": {
     "id-length": {
       "count": 9
     }
   },
-  "tests/era-round2-summon-source.test.mjs": {
+  "tests/era-round2-summon-source.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2722,7 +2722,7 @@
       "count": 4
     }
   },
-  "tests/goonk-hd-portraits.test.mjs": {
+  "tests/goonk-hd-portraits.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2762,7 +2762,7 @@
       "count": 24
     }
   },
-  "tests/high-score-presentation.test.mjs": {
+  "tests/high-score-presentation.test.mts": {
     "id-length": {
       "count": 1
     }
@@ -2800,7 +2800,7 @@
       "count": 8
     }
   },
-  "tests/menu-launch.test.mjs": {
+  "tests/menu-launch.test.mts": {
     "id-length": {
       "count": 6
     }
@@ -2937,7 +2937,7 @@
       "count": 2
     }
   },
-  "tests/quality/scripts-era-bridge-compatibility-build.test.mjs": {
+  "tests/quality/scripts-era-bridge-compatibility-build.test.mts": {
     "testing-library/render-result-naming-convention": {
       "count": 1
     }
@@ -3107,7 +3107,7 @@
       "count": 8
     }
   },
-  "tests/wasm-constant.test.mjs": {
+  "tests/wasm-constant.test.mts": {
     "id-length": {
       "count": 1
     }
@@ -3501,7 +3501,7 @@
       "count": 4
     }
   },
-  "work/browser-tests/battle-result-screen-cases.mjs": {
+  "work/browser-tests/battle-result-screen-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 8
     },
@@ -5164,7 +5164,7 @@
       "count": 2
     }
   },
-  "work/browser-tests/libopfs-bridge-absolute-mount.mjs": {
+  "work/browser-tests/libopfs-bridge-absolute-mount.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 1
     }
@@ -5174,12 +5174,12 @@
       "count": 1
     }
   },
-  "work/browser-tests/libopfs-bridge-batches.mjs": {
+  "work/browser-tests/libopfs-bridge-batches.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 1
     }
   },
-  "work/browser-tests/libopfs-bridge-delete-refusal.mjs": {
+  "work/browser-tests/libopfs-bridge-delete-refusal.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 4
     }
@@ -5199,7 +5199,7 @@
       "count": 4
     }
   },
-  "work/browser-tests/libopfs-bridge-flush-refusal.mjs": {
+  "work/browser-tests/libopfs-bridge-flush-refusal.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 1
     }
@@ -5209,7 +5209,7 @@
       "count": 2
     }
   },
-  "work/browser-tests/libopfs-bridge-reconcile-failures.mjs": {
+  "work/browser-tests/libopfs-bridge-reconcile-failures.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 2
     }
@@ -5219,7 +5219,7 @@
       "count": 1
     }
   },
-  "work/browser-tests/libopfs-bridge-resynchronization.mjs": {
+  "work/browser-tests/libopfs-bridge-resynchronization.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 1
     }
@@ -5645,7 +5645,7 @@
       "count": 1
     }
   },
-  "work/browser-tests/online-login-screen-cases.mjs": {
+  "work/browser-tests/online-login-screen-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 8
     },
@@ -5656,7 +5656,7 @@
       "count": 8
     }
   },
-  "work/browser-tests/online-notice-screen-cases.mjs": {
+  "work/browser-tests/online-notice-screen-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 6
     },
@@ -5681,7 +5681,7 @@
       "count": 24
     }
   },
-  "work/browser-tests/opfs-bridge-contention.mjs": {
+  "work/browser-tests/opfs-bridge-contention.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 3
     }
@@ -5691,7 +5691,7 @@
       "count": 4
     }
   },
-  "work/browser-tests/opfs-bridge-metadata-race.mjs": {
+  "work/browser-tests/opfs-bridge-metadata-race.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 9
     }
@@ -5883,7 +5883,7 @@
       "count": 12
     }
   },
-  "work/browser-tests/progression-screen-cases.mjs": {
+  "work/browser-tests/progression-screen-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 6
     },
@@ -6302,7 +6302,7 @@
       "count": 18
     }
   },
-  "work/browser-tests/town-construction-screen-cases.mjs": {
+  "work/browser-tests/town-construction-screen-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 5
     },
@@ -6366,7 +6366,7 @@
       "count": 9
     }
   },
-  "work/browser-tests/town-service-screen-cases.mjs": {
+  "work/browser-tests/town-service-screen-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 6
     },
@@ -6385,7 +6385,7 @@
       "count": 7
     }
   },
-  "work/browser-tests/troop-management-screen-cases.mjs": {
+  "work/browser-tests/troop-management-screen-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 2
     },
@@ -9990,7 +9990,7 @@
       "count": 6
     }
   },
-  "tests/hero-mana.test.mjs": {
+  "tests/hero-mana.test.mts": {
     "id-length": {
       "count": 1
     }
@@ -10000,7 +10000,7 @@
       "count": 13
     }
   },
-  "tests/era-native-closed-biology.test.mjs": {
+  "tests/era-native-closed-biology.test.mts": {
     "id-length": {
       "count": 3
     }

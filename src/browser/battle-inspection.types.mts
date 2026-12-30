@@ -1,7 +1,34 @@
 import type { CreaturePortraitArtwork } from '../components/creature/CreaturePortrait/CreaturePortrait.types.js'
-import type { BattleUnit } from './battle-state.mjs'
+import type { BattleState, BattleUnit } from './battle-state.mjs'
 
-export type BattlePortraitSource = (unit: BattleUnit) => string | undefined
+export type BattleInspectionUnit = Pick<
+  BattleUnit,
+  | 'stackId'
+  | 'count'
+  | 'id'
+  | 'enemy'
+  | 'currentHealth'
+  | 'health'
+  | 'maximumHealth'
+> & {
+  readonly key?: string | undefined
+  readonly name?: string | null | undefined
+}
+
+export type BattleInspectionAvailability = Pick<
+  BattleState,
+  'mode' | 'manualControl' | 'autoCombat' | 'canAct' | 'canEndTactics'
+>
+
+export interface BattleInspectionState<
+  Unit extends BattleInspectionUnit,
+> extends BattleInspectionAvailability {
+  readonly battleUnits?: readonly Unit[] | undefined
+}
+
+export type BattlePortraitSource<
+  Unit extends BattleInspectionUnit = BattleUnit,
+> = (unit: Unit) => string | undefined
 
 export interface BattleInspectionEntryView {
   readonly stackId: number

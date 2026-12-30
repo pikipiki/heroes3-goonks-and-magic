@@ -1,14 +1,17 @@
-import { mkdirSync, symlinkSync } from 'node:fs'
-import { join } from 'node:path'
+import { copyFileSync, mkdirSync, symlinkSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 
 const QUALITY = 'tests/quality'
 const NODE_MODULES = 'node_modules'
+const REQUIRED_VALUE = 'src/browser/required-value.mts'
 
 export const LINT_FIXTURE_SOURCES = [
   'git-quality.mjs',
   'migration-renames.mts',
   'migration-narrowing-guards.mts',
   'migration-guard-aliases.mts',
+  'migration-guard-imports.mts',
+  'migration-guard-fixed-key.mts',
   'migration-required-guard.mts',
   'migration-guard-blocks.mts',
   'check-erased-module.mts',
@@ -23,10 +26,9 @@ export const LINT_FIXTURE_SOURCES = [
   'icon-button-name.mts',
   'no-hidden-native-markup.mjs',
   'no-hidden-native-markup.d.mts',
-  'no-hidden-native-template.mjs',
-  'no-hidden-native-ui.mjs',
-  'no-hidden-native-template.d.mts',
-  'no-hidden-native-ui.d.mts',
+  'no-hidden-native-template.mts',
+  'no-hidden-native-ui.mts',
+  'no-hidden-native-ui.types.mts',
   'no-hidden-react-ui.mjs',
   'no-fixed-test-wait.mjs',
   'no-set-timeout.mts',
@@ -50,4 +52,19 @@ export function linkFixtureDependencies(
       'dir',
     )
   }
+}
+
+export function copyRequiredValueForFixture(
+  checkout: string,
+  fixtureRoot: string,
+  needsGuard = true,
+): void {
+  if (!needsGuard) {
+    return
+  }
+
+  const destination = join(fixtureRoot, REQUIRED_VALUE)
+
+  mkdirSync(dirname(destination), { recursive: true })
+  copyFileSync(join(checkout, REQUIRED_VALUE), destination)
 }

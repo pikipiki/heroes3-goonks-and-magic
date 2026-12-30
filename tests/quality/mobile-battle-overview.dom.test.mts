@@ -5,13 +5,13 @@ import {
   mobileScene,
   mobileShell,
   tapAt,
-} from './battle-player-fixtures.mjs'
-import { readyStrategicSurface } from './mobile-battle-surface-fixtures.mjs'
+} from './battle-player-fixtures.mts'
+import { readyStrategicSurface } from './mobile-battle-surface-fixtures.mts'
 import {
   installMobileEnv,
   sendState,
   setElementSize,
-} from './mobile-fixtures.mjs'
+} from './mobile-fixtures.mts'
 
 let environment: ReturnType<typeof installMobileEnv>
 

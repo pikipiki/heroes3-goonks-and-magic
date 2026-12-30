@@ -6,7 +6,7 @@ import { inventoryErm } from '../../scripts/era-bridge/compatibility/erm-invento
 import {
   hashBytes,
   seedCompatibilityWorkspace,
-} from './scripts-era-inventory-fixtures.mjs'
+} from './scripts-era-inventory-fixtures.mts'
 
 const FRONTEND_REFERENCE = 'web/compatibility-fixture.mjs'
 const FRONTEND_SOURCE = 'export const fixture = true\n'

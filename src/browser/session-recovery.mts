@@ -6,14 +6,13 @@ import { listLocalSaves } from './recovery-saves.mjs'
 import { createSessionRecovery } from './recovery-session.mjs'
 import { required } from './required-value.mjs'
 import type { CustomGame } from './recovery-progress.mjs'
+import type {
+  RecoveryEnvironment,
+  RecoveryWindow,
+} from './session-recovery.types.mts'
 
 export { listLocalSaves } from './recovery-saves.mjs'
 export { createSessionRecovery } from './recovery-session.mjs'
-
-interface RecoveryEnvironment {
-  readonly win?: Window & typeof globalThis
-  readonly doc?: Document
-}
 
 const tickPeriod = 1000
 const mapSizes = [36, 72, 108, 144]
@@ -45,7 +44,10 @@ function parseCustomGame(text: string | null) {
   }
 }
 
-function readRequest({ location, history }: Window) {
+function readRequest({
+  location,
+  history,
+}: Pick<RecoveryWindow, 'location' | 'history'>) {
   const url = new URL(location.href)
   const { searchParams } = url
 
@@ -74,7 +76,7 @@ function readRequest({ location, history }: Window) {
   return { campaign, newGame, manual, custom, skipResume, search: url.search }
 }
 
-function restartWithoutResume({ location }: Window) {
+function restartWithoutResume({ location }: Pick<RecoveryWindow, 'location'>) {
   const next = new URL(location.href)
   next.searchParams.set('skip-autoresume', '1')
   location.replace(next.href)

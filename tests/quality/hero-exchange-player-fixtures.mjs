@@ -1,6 +1,6 @@
 import { screen, userEvent, within } from 'storybook/test'
 import { vi } from 'vitest'
-import { mountExchange } from './hero-exchange-fixtures.mjs'
+import { mountExchange } from './hero-exchange-fixtures.mts'
 
 const labels = {
   troops: /^(?:Army|Troupes)$/u,

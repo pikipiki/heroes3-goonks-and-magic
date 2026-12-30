@@ -3,7 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
 import { setLanguage } from '../../generated/web/i18n.mjs'
 import { createTownServices } from '../../generated/web/town-services.mjs'
-import { setupUser } from './mobile-user-fixtures.mjs'
+import { setupUser } from './mobile-user-fixtures.mts'
 import type {
   BlacksmithState,
   MachineFleet,

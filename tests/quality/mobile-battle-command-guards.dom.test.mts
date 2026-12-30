@@ -6,14 +6,14 @@ import {
   battlePlayer,
   mobileScene,
   mobileShell,
-} from './battle-player-fixtures.mjs'
+} from './battle-player-fixtures.mts'
 import { buildRichBattleState } from './mobile-battle-fixtures.mts'
-import { openBattleSurface } from './mobile-battle-surface-fixtures.mjs'
+import { openBattleSurface } from './mobile-battle-surface-fixtures.mts'
 import {
   installMobileEnv,
   sendState,
   setElementSize,
-} from './mobile-fixtures.mjs'
+} from './mobile-fixtures.mts'
 
 let env: ReturnType<typeof installMobileEnv>
 let root: ReturnType<typeof mobileShell>

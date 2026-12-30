@@ -1,6 +1,6 @@
 import { Linter } from 'eslint'
 import { expect, it } from 'vitest'
-import noHiddenNativeUi from './no-hidden-native-ui.mjs'
+import noHiddenNativeUi from './no-hidden-native-ui.mts'
 
 const linter = new Linter()
 const config: Linter.Config = {

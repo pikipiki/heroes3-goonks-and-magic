@@ -10,7 +10,7 @@ import {
   installMobileEnv,
   sampleMapState,
   sendState,
-} from './mobile-fixtures.mjs'
+} from './mobile-fixtures.mts'
 
 const heroes = sampleMapState.heroes.map((hero) => ({
   id: hero.index + 1,

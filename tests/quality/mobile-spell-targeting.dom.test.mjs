@@ -2,18 +2,18 @@ import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mts'
-import { sendState, setElementSize } from './mobile-fixtures.mjs'
+import { sendState, setElementSize } from './mobile-fixtures.mts'
 import {
   closeGame,
   finishTransition,
   openGame,
-} from './mobile-game-fixtures.mjs'
+} from './mobile-game-fixtures.mts'
 import {
   controlPointerCapture,
   playerControls,
   statusMatching,
   touchGestures,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 
 let environment
 let app

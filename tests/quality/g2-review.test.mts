@@ -16,7 +16,7 @@ import {
   readJson,
   registry,
   replayRun,
-} from './g2-coverage-fixture.mjs'
+} from './g2-coverage-fixture.mts'
 
 import type { ProofReview } from './g2-coverage.mjs'
 

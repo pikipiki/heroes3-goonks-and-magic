@@ -1,12 +1,12 @@
 import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
-import { failImage } from './browser-signal-fixtures.mjs'
-import { armySlot } from './mobile-user-fixtures.mjs'
+import { failImage } from './browser-signal-fixtures.mts'
+import { armySlot } from './mobile-user-fixtures.mts'
 import {
   closeGame,
   receiveGameState,
   openGame,
-} from './mobile-game-fixtures.mjs'
+} from './mobile-game-fixtures.mts'
 
 let env
 let root

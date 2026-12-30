@@ -29,6 +29,7 @@
   "exclude": ["tests/quality/node_modules"],
   "files": [
     "tests/quality/.storybook/preview.tsx",
+    "tools/migration-harness/child-coverage-merge/anonymous-coverage.test.mts",
     "tools/migration-harness/child-coverage-merge/eslint-config-alias.test.mts",
     "tools/migration-harness/native-coverage-fixtures/storybook-browser-smoke.mts",
     "tests/fixtures/era-gameplay/henchmen-math/test-math.cts",

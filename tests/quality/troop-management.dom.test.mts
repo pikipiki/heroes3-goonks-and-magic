@@ -16,7 +16,7 @@ import {
 } from '../../web/troop-actions.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { playerControls, statusMatching } from './mobile-user-fixtures.mjs'
+import { playerControls, statusMatching } from './mobile-user-fixtures.mts'
 import { controlNetworkLimits, passLimits } from './network-limit-fixture.mts'
 
 const troopDialogs = (): HTMLElement[] => screen.queryAllByRole('dialog')

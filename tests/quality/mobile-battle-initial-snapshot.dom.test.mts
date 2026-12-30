@@ -11,18 +11,18 @@ import {
   mobileScene,
   mobileShell,
   tapAt,
-} from './battle-player-fixtures.mjs'
-import { signalWindow } from './browser-signal-fixtures.mjs'
+} from './battle-player-fixtures.mts'
+import { signalWindow } from './browser-signal-fixtures.mts'
 import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import {
   openBattleSurface,
   tapBattleCell,
-} from './mobile-battle-surface-fixtures.mjs'
+} from './mobile-battle-surface-fixtures.mts'
 import {
   installMobileEnv,
   sendState,
   setElementSize,
-} from './mobile-fixtures.mjs'
+} from './mobile-fixtures.mts'
 
 interface SceneCanvasMock extends HTMLCanvasElement {
   setPointerCapture: ((pointerId: number) => void) & {

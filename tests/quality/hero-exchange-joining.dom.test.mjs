@@ -6,14 +6,14 @@ import {
   closeAdvice,
   exchangePlayer,
   openedAdvice,
-} from './exchange-player-fixtures.mjs'
+} from './exchange-player-fixtures.mts'
 import { pikeman } from './creature-presentation-fixtures.mjs'
 import {
   emptyStack,
   heroExchangeState,
   mountExchange,
   pikemen,
-} from './hero-exchange-fixtures.mjs'
+} from './hero-exchange-fixtures.mts'
 import { passTime } from './simulated-time-fixture.mts'
 
 function joiningExchange(language = 'fr') {

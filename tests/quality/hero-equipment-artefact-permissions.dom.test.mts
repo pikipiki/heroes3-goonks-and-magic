@@ -1,7 +1,7 @@
 import { screen, within } from 'storybook/test'
 import { expect, it } from 'vitest'
 import { setupArmyEquipment } from './hero-equipment-army-fixtures.mjs'
-import { playerControls } from './mobile-user-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mts'
 
 const player = playerControls(document.body)
 const confirmName = /^(?:Confirm|Valider)$/u

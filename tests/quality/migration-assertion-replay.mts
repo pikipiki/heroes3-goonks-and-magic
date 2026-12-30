@@ -4,6 +4,7 @@ import { aroundEach, expect } from 'vitest'
 
 function recordMigrationAssertions(destination: string): void {
   aroundEach(async (runTest, context) => {
+    expect.setState({ assertionCalls: 0 })
     await runTest()
 
     const globalCount = expect.getState().assertionCalls

@@ -2947,12 +2947,836 @@ Le commit de publication rattache ces références à Pages. Le code
 applicatif, les tests et les outils sont identiques au commit qualifié.
 Vérifier maintenant GitHub Pages et le reçu Safari du même déploiement.
 
+Le commit `379183283` a été poussé sur `main` après la qualification
+complète 52714697539. Pages 52719158952 vérifie le déploiement. La
+préparation suivante regroupe sept conversions et 889 JavaScript
+actifs. TypeScript strict et les 154 tests des 17 suites ciblées
+passent. Les preuves authentifiées rétablissent deux ports de règles
+de visibilité. Les mesures du CLI CSS, du lanceur navigateur, de
+l’outil Git et du rapprochement des règles restent liées aux sources
+exactes. La mesure dédiée Prettier 52719673466 reste à authentifier.
+
+La preuve [Prettier 52720088338](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52720088338)
+est authentifiée sur `e351107fe`, artefact `18228720415`, pour le CLI et
+la configuration. La configuration a six instructions couvertes et
+aucune fonction exécutable. Les quatre métriques de chaque source
+sont à 100 %.
+
+Quatre ports du pont OPFS rejoignent la préparation suivante avec
+un contrat partagé pour le double Chromium. Le rejeu du scénario
+complet conserve les 68 appels d’assertions, dont six dans les
+quatre fichiers convertis. La comparaison AST confirme les gardes
+et le report des suppressions historiques conserve les mêmes comptes.
+TypeScript strict, lint indexé et contrôles de style passent. La
+préparation compte onze ports et laisse 885 fichiers JavaScript
+actifs. Continuer les parcours du pont de stockage.
+
+Le quatrième pilote DeepSeek conserve 103 cas et 2 587 assertions
+de référence. Le reçu `52713665775` a été authentifié avec Python 3.13
+après une incompatibilité locale avec Python 3.9. Le rejeu donne
+zéro port accepté sur 20. La correction `52718344125` s’est arrêtée
+sur des réservations encore ouvertes après rapprochement. Aucun
+nouvel envoi n’a été relancé sur ces réservations.
+
+Pages 52719158952 et Safari 52723888914 sont verts sur `379183283`.
+Les cinq fichiers publics concordent avec l’artefact `18226823691`.
+L’artefact Safari `18127775339` a été authentifié sur le paquet et le
+pilote identiques. Il reste 896 JavaScript actifs sur `main`.
+
+Quatre scénarios de stockage rejoignent la préparation suivante, qui
+compte quinze ports et 881 JavaScript actifs. Les appels et résultats
+par fichier restent identiques. Le pont natif compte 68 appels et le
+pont autonome 31. Chaque parcours de concurrence garde son refus
+capturé par la course de promesses. Toutes les suites navigateur
+aboutissent. Le comparateur accepte le report d’une clé de chaînes
+constantes du même bloc dans une garde d’index. Ses cas couvrent
+aussi les clés dynamiques et les portées imbriquées refusées. Les
+89 cas ciblés, les cinq cas du hook et les quatre métriques du
+comparateur de clés à 100 % sont vérifiés.
+
+La persistance des fichiers atteint 81 lignes utiles après typage
+et gardes, au-dessus du lint. La persistance automatique conserve
+son assertion, mais l’alias lu dans le bloc `try` vient d’un autre
+bloc. Les deux brouillons sont gardés dans
+`/private/tmp/goonk-261230-opfs-replay.RwkmCW`. Aucun transfert de
+baseline n’est appliqué à ces fichiers. Poursuivre les autres ports.
+
+Six conversions rejoignent la préparation, qui compte 21 ports et
+875 JavaScript actifs. Les doubles d’armée et de toucher gardent
+les mêmes résultats dans quatre suites. Avec le rapprochement
+d’inventaire, le cache visuel, le paquet moteur et la mise à jour
+hors ligne, le rejeu cumule 54 cas et 678 assertions à l’identique.
+Les gardes sur un résultat attendu conservent la position de la
+première lecture après `await`. Le comparateur refuse de déplacer
+cette lecture devant un autre appel. TypeScript strict et lint
+indexé passent. Le signal navigateur hérité de la suite hors ligne
+reste compté une fois sur son nouveau chemin.
+
+Le test du menu garde 13 cas et 33 assertions, mais son bloc principal
+atteint 81 lignes utiles après typage et gardes. Son brouillon est
+conservé dans `/private/tmp/goonk-261230-rejeu-commandes.IydFK7`.
+Le fichier JavaScript reste actif. La vérification en lecture seule
+des tâches DeepSeek confirme que la dernière correction demeure
+arrêtée. Continuer les ports locaux.
+
+Cinq suites de plus rejoignent la préparation, qui compte 26
+ports et 870 JavaScript actifs. Les 91 cas et 802 assertions
+du rejeu élargi conservent leurs résultats. Le contrat de reprise
+ne demande que les propriétés de fenêtre qu’il lit. Le code
+exécutable de la reprise et des deux adaptateurs d’événements et
+de commandes reste identique après effacement des types. Les
+gardes des boucles d’assertions conservent l’unique instruction
+d’origine. Le périmètre est vert après retrait des deux entrées
+de déclarations et sélection du comparateur de clés pour la
+couverture. Les vérifications strictes du navigateur et des outils
+qualité, le lint et le transfert des styles passent. Continuer les
+ports locaux et regrouper la prochaine qualification.
+
+Cinq suites supplémentaires entrent en préparation. Le total est de
+31 ports et 865 fichiers JavaScript actifs. Le rejeu des suites de
+langue, réglages de carte, pincement, widgets et incidence CSS
+conserve les 15 cas exécutés et les 132 assertions. Le contrat de
+capture conserve 4 cas et 13 assertions dans son rejeu local. Son
+prédécesseur diffère de celui sur main et empêche le report des styles
+sur la base du lot. Son brouillon est conservé dans
+`/private/tmp/goonk-261230-capture-port.GsWpXL`. Continuer avec les
+outils P08 et les suites P09 avant le contrôle complet.
+
+Deux ports de l’outillage portent la préparation à 33 conversions et
+863 fichiers JavaScript actifs. Le témoin Prettier conserve un cas et
+trois assertions. La partition V8 native de la configuration produit
+des rapports avant et après identiques, avec une couverture à 100 %.
+Le module des écarts visuels conserve le même AST après effacement
+des types. Les comparateurs et la qualification visuelle gardent
+26 cas et 151 appels d’assertion. La couverture ciblée du module est
+à 100 %. Le strict, le lint et le périmètre passent. Les styles
+hérités sont comptés sur le nouveau chemin. Le test du validateur
+anonyme reste différé car son alias indexé ne passe pas encore le
+comparateur. Son brouillon est conservé dans
+`/private/tmp/goonk-261230-anonymous-proof.BjXxgA`.
+Le dernier contrôle en lecture seule du registre confirme que la
+correction DeepSeek demeure arrêtée. Poursuivre les ports locaux.
+
+Les tests du bouton à menu et du passage en plein écran portent la
+préparation à 35 ports et 861 fichiers JavaScript actifs. Les deux
+suites migrées conservent quatre cas et huit assertions. Leurs rejeux
+élargis conservent 28 cas et 309 appels. Les reçus lient chaque trace
+au JavaScript et au TypeScript exacts. La comparaison après effacement
+des types vérifie aussi le bouton et le passage en plein écran côté jeu.
+Les configurations strictes de l’interface, du navigateur et des outils
+qualité ainsi que le lint indexé passent. Le rapprochement du périmètre
+est vert. Le prochain groupe traite les doubles partagés de l’échange
+de héros. Le contrôle complet et la publication attendent le regroupement.
+
+Le double partagé de l’échange de héros et son test de portrait
+portent la préparation à 37 ports et 859 fichiers JavaScript actifs.
+Le rejeu des 19 suites conserve les 111 cas et 2 767 assertions.
+La vérification du panneau se fait à sa première recherche. Le cas
+réservé à la vue classique conserve ainsi son panneau absent. La
+garde de la cible d’un clic est reconnue uniquement pour le double
+rejoué. La déclaration séparée du double est remplacée par les
+types de son implémentation. Continuer avec les autres doubles
+d’interaction et regrouper avant la qualification.
+
+Le double des signaux porte la préparation à 38 ports et
+858 fichiers JavaScript actifs. Les 62 importeurs passent au chemin
+TypeScript. L’AST du double reste identique après effacement des types.
+Les 183 suites conservent leurs 899 cas réussis. Une répétition
+supplémentaire d’une assertion du grimoire au rejeu initial se
+répercute sur trois relevés. Les trois rejeux isolés de chaque version
+produisent les mêmes résultats et les mêmes relevés. Le double conserve
+ses 22 signaux hérités et les comptes concordent sur les 68 fichiers
+surveillés. Les six diagnostics hérités de structure ont été reportés.
+Le strict, le lint et le périmètre passent. Le lot continue
+avec les doubles des interactions tactiles et des lecteurs.
+
+Le double tactile porte la préparation à 39 ports et 857 fichiers
+JavaScript actifs. Les 116 importeurs passent au chemin TypeScript. Les empreintes
+de 19 tests déjà migrés suivent leurs seuls changements d’import.
+Le rejeu conserve 155 suites, 719 cas et 4 827 appels d’assertion.
+Les trois comparaisons isolées de la suite des sauvegardes reproduisent
+exactement ses 12 appels. Sa comparaison en parallèle donnait parfois
+un passage de moins dans l’assertion réessayée de mise au point.
+Les deux signaux hérités du double restent comptés.
+
+Le compteur Vitest est remis à zéro avant chaque cas. Selon la suite,
+le précédent relevé global pouvait cumuler les appels de plusieurs cas.
+Le rejeu des deux versions du double a été refait avec le compteur
+corrigé. Un test local démontre que trois cas avec 2, 1 et 3 assertions
+globales ou locales sont comptés séparément. Un cas qui promet deux
+assertions et n’en exécute qu’une échoue toujours. Employer ce compteur
+pour les prochains reçus et la qualification préparée.
+
+Le double d’interaction de l’échange, le test des droits de la
+garnison et le test de taille portent la préparation à 42 ports et
+854 fichiers JavaScript actifs. Les rejeux de l’échange de héros et
+du suivi de taille conservent 133 cas et 732 assertions. Les gardes
+s’appliquent aux contrôles et aux dimensions attendus par les doubles.
+Le code exécutable qui met les dimensions en cache reste identique.
+Les reçus identifient le prédécesseur exact sur la base de qualification.
+Les imports déjà migrés de ces prédécesseurs ont été vérifiés.
+Le seuil de qualification du lot reste inchangé.
+
+La nouvelle passe mécanique sur 96 suites dépendant des doubles
+typés n’a produit aucun port immédiatement validable. Les sources
+restent à reprendre par groupes de contrats partagés. Les diagnostics
+de la passe restent dans `/private/tmp/goonk-261230-mecanique-apres-doubles.awHfo3`.
+
+Le test de démarrage, deux suites de l’échange de héros et le double
+de jeu mobile portent la préparation à 46 ports et 850 fichiers
+JavaScript actifs. Les rejeux conservent 246 cas et 1 503 assertions
+avec le compteur par cas. Les gardes sont limitées aux données
+requises par les tests. Les globales de démarrage et le remplacement
+de la méthode de défilement gardent leur code exécutable. Les 35
+importeurs du double ne changent que d’extension. Trois empreintes
+de rejeu suivent ce déplacement après comparaison des assertions.
+
+Sur 89 suites du dernier échantillon avec des diagnostics
+d’accès ou de paramètres optionnels, deux avaient exclusivement
+ces diagnostics après inférence. Une seule proposition avec garde
+atteint le strict et elle reste bloquée au lint. Les ports locaux
+continuent. Le registre DeepSeek est inchangé en lecture seule.
+
+Le double de l’environnement mobile porte la préparation à 47 ports
+et 849 fichiers JavaScript actifs. Les 77 suites conservent 272 cas
+et 1 710 assertions. Les gardes couvrent la lecture des dimensions et
+l’itération des styles. Les formes navigateur et moteur sont décrites
+par les seules capacités utilisées par le double. Les 75 importeurs
+migrent par extension seule. Les reçus des tests déjà convertis
+suivent ce changement après le rejeu. Les deux signaux hérités,
+le strict, le lint et le périmètre restent verts.
+
+Les tests de carte et d’amélioration de troupes portent la
+préparation à 49 ports et 847 fichiers JavaScript actifs. Les deux
+suites Vitest conservent 8 cas et 49 assertions. Le validateur trace
+l’ordre d’évaluation jusque dans le premier argument de `within`
+importée depuis `storybook/test`. Ses 33 cas couvrent aussi les
+liaisons différentes et l’appel optionnel.
+
+La commande ERA est différée. Son brouillon strict et ses rejeux
+Vitest et Node conservent cinq cas et 26 assertions. Le lint signale
+des écarts lorsque la source quitte `scripts/era-bridge`, à résoudre
+avant d’intégrer cette conversion.
+
+Le double du menu de construction porte la préparation à 50 ports
+et 846 fichiers JavaScript actifs. Ses types reprennent le contrat
+du menu. Les champs du double et la méthode de décodage image
+facultative de JSDOM sont décrits sans ajout de code exécutable. Les
+neuf suites importatrices gardent 48 cas et 301 assertions. Utiliser
+ces types pour reprendre les suites du menu dans le lot suivant.
+
+Le double des commandes du menu de construction et le test de son
+actualisation au redimensionnement portent la préparation à 52 ports
+et 844 fichiers JavaScript actifs. Un garde vérifie que le bouton
+existe et un autre vérifie la première observation de taille. Le
+rejeu des six suites conserve 33 cas et 173 assertions. Le test
+converti en représente trois et huit respectivement. Continuer avec
+les autres suites du même menu.
+
+Les suites de cycle du menu de construction et de libération mémoire
+portent la préparation à 54 ports et 842 fichiers JavaScript actifs.
+Leurs 13 cas et 47 assertions passent au rejeu. Les six suites
+du menu conservent 33 cas et 173 assertions. Le double du minuteur
+décrit les deux opérations exercées. Le contrat des commandes accepte
+les expressions régulières déjà reçues par les requêtes accessibles.
+Ce changement de type préserve le code exécutable. Reprendre les
+suites d’inventaire et de projets du menu.
+
+Les suites de liste et de projets du menu de construction portent
+la préparation à 56 ports et 840 fichiers JavaScript actifs. Leurs
+10 cas et 59 assertions sont préservés. Les types reflètent les
+valeurs déjà traitées par le menu, dont une référence de ville nulle
+et une liste de bâtiments absente. La comparaison après effacement
+confirme l’identité du code exécutable des cinq modules concernés
+et du double de test. Les neuf suites conservent 48 cas et
+301 assertions. Poursuivre avec la suite de détail du menu.
+
+Le détail du menu de construction porte la préparation à 57 ports
+et 839 fichiers JavaScript actifs. Ses sept cas et 59 assertions
+restent identiques. Poursuivre avec les doubles de combat tactile.
+
+La suite `timed-wait` conserve sa source JavaScript. Le candidat
+retenait une référence forte après l’annulation du signal. Le test
+de collecte a détecté cette rétention. La conversion de sa fixture
+mémoire passe le rejeu, mais le lint refuse l’appel d’une valeur
+externe affinée seulement en `Function`. Les deux candidats sont
+différés le temps de décrire un garde d’appel sûr et de limiter la
+durée de vie du signal.
+
+Le double des commandes de combat tactile porte la préparation à 58
+ports et 838 fichiers JavaScript actifs. Ses 24 suites importatrices
+conservent 76 cas et 467 assertions. Les gardes imbriqués du groupe
+de confirmation conservent l’ordre de la requête et de l’index.
+Le contrôle du harnais vérifie aussi le refus d’un changement
+d’index. Reprendre le double de surface de combat et ses suites.
+
+Le double de surface de combat porte la préparation à 59 ports
+et 837 fichiers JavaScript actifs. Il garde le signal hérité.
+Les 23 suites importatrices gardent 71 cas et 428 assertions.
+Les gardes vérifient les canvas, le double du rendu et les
+coordonnées du dernier dessin avant de rejouer le geste. Les quatre
+reçus concernés suivent l’import. Poursuivre les suites de combat
+qui utilisent les deux doubles typés.
+
+Les suites du shell mobile, de la zone de jeu et de la carte
+aléatoire portent la préparation à 62 ports et 834 fichiers
+JavaScript actifs. Le rejeu exact garde 8 cas et 56 assertions.
+La suite de compatibilité conserve ses deux signaux hérités de
+redimensionnement. Poursuivre les suites de combat liées aux deux
+doubles et préparer la qualification du lot après regroupement.
+
+Les suites des limites tactiles et du plan vertical portent la
+préparation à 64 ports et 832 fichiers JavaScript actifs. Le rejeu
+garde 11 cas et 74 assertions. Les huit signaux hérités sont
+conservés. Les 24 suites qui utilisent le double des commandes
+gardent 76 cas et 467 assertions. L’affinement des doubles Vitest
+reconnaît la lecture de leur minuteur en propriété de rappel.
+Le contrôle du harnais vérifie aussi le refus d’une référence
+sortie de son contexte.
+
+La confirmation de combat est différée à cause de sa taille après
+typage. La prévisualisation attend un contrat précis pour ses
+doubles de canevas et de préférence de mouvement. Le double des
+commandes d’échange reste en JavaScript. Le rejeu a détecté que
+son candidat affirmait la présence d’un panneau que l’échange
+classique laisse volontairement absent.
+
+Les quatre suites Node du démarrage, de l’ABI WebAssembly, du Pit
+Master et des portraits HD portent la préparation à 68 ports et
+828 fichiers JavaScript actifs. Le rejeu par nom, résultat et
+méthode d’assertion garde 10 cas et 155 assertions Node. Le contrôle
+C++ embarqué dans la suite Pit Master passe aussi. Les trois sources
+de portraits ont été matérialisées dans la copie de préparation à
+partir des octets exacts de Git. Le rejeu final confirme les traces
+avec l’instrumentation versionnée. Poursuivre les suites Node ciblées.
+
+Les quatre suites Node des profils ERA, du Golem, de la Fée et du
+Donjon portent la préparation à 72 ports et 824 fichiers JavaScript
+actifs. Douze cas exécutés et 60 assertions Node sont préservés.
+Le cas conditionnel du Golem garde le statut de la référence. Les
+contrôles C++ du Donjon et de la Fée restent verts. Les déclarations
+du lanceur de sorts et de ses projectiles reflètent les données
+existantes. Poursuivre les suites de données et de contrats.
+
+Les trois suites de combat automatique, de catégories ERA et
+d’admission portent la préparation à 75 ports et 821 fichiers
+JavaScript actifs. Le rejeu garde les 10 cas et 56 assertions
+Node. La déclaration des paramètres ERA expose les bits résiduels
+déjà produits.
+
+Les deux sondes C++ de durée de vie des clones et du vampire
+gardent leur source JavaScript. Leurs candidats stricts conservent
+leurs deux cas et quatre assertions Node. Le formatage des
+fonctions imbriquant les sondes C++ dépasse toutefois la limite
+de 80 lignes. Garder la référence de rejeu pour reprendre le lot
+de sondes quand le périmètre de leurs fixtures sera résolu.
+
+Le contrôle de l’outillage a révélé une omission dans les copies
+isolées du hook et du lint après l’extraction des liaisons de garde.
+Le module est ajouté aux trois listes de copie. Les 48 cas Vitest
+et les cinq cas Node ciblés passent. La référence de lisibilité
+est remise aux chemins JavaScript des deux sondes différées.
+La préparation conserve ses 75 ports et 821 fichiers JavaScript
+actifs. Reprendre par la règle de restriction des identifiants.
+
+La règle de restriction des identifiants reste en JavaScript après
+deux essais. Ses sélecteurs ESLint exigent un contrat compatible
+avec `RuleListener`. Le port mécanique du module de preuve des
+scripts V8 anonymes porte la préparation à 76 ports et ramène
+le JavaScript actif à 820 fichiers. Le typage strict passe et
+l’AST exécutable est identique. Les 53 cas Node et les trois cas
+Vitest restent verts, avec 23 appels à `expect` dans ces derniers.
+Poursuivre les ports des contrats et de l’outillage de couverture.
+
+Le port de la suite du pont ERA porte la préparation à 77 ports
+et 819 fichiers JavaScript actifs. Son seul cas et son assertion
+Node sont identiques au rejeu. Les 30 sondes C++ compilent et
+passent avec ASan et UBSan. Le garde refuse un candidat de
+compilateur absent avant son exécution.
+
+Le recompositeur diagnostic des couvertures enfants référence
+encore trois anciennes cibles de commandes migrées. Le rejeu
+des chemins `.mts` montre que le protocole de preuve exige des
+modules `.mjs` sans transformation. Les anciennes listes sont
+conservées tant que la correspondance des compteurs et des
+sources TypeScript n’est pas prouvée. Le contrôle final de
+qualification continue d’utiliser la réconciliation publiée.
+
+Le témoin Node des scripts V8 anonymes passe aussi en TypeScript.
+Le rejeu garde un cas et huit assertions. Deux gardes vérifient
+la présence des preuves avant lecture. Le total de préparation
+atteint 78 ports, avec 818 fichiers JavaScript actifs. Les
+références des dossiers de tests et du harnais baissent du nombre
+de ports effectués.
+
+Les deux suites des remplacements ERA et des options de
+recrutement portent la préparation à 80 ports et 816 fichiers
+JavaScript actifs. Les contrats des compilateurs décrivent leurs
+résultats sans modifier les sources JavaScript. Le rejeu garde
+cinq cas, 13 assertions Node et le statut du cas conditionnel
+dépendant de l’archive source. La sonde native des remplacements
+est verte sous UBSan.
+
+Le serveur statique passe le rejeu de trois cas et 23 assertions.
+Les six réponses HTTP de ses deux configurations sont identiques.
+Le contrôle d’approbation a refusé la modification du vérificateur
+de renommage à cause de la protection du périmètre historique.
+Le candidat reste en attente avec sa preuve et les règles
+demeurent intactes. Les suites de confirmation mobile et de
+qualification conservent 24 cas au rejeu. Le formatage des
+candidats TypeScript dépasse toutefois la limite de taille. Le
+code JavaScript de ces deux suites reste actif.
+
+Les tests des fiches de combat, du score et du contrôle des
+commentaires C++ portent la préparation à 83 ports et 813
+fichiers JavaScript actifs. Les quatre cas et 23 assertions Node
+ainsi que les cinq cas et 21 assertions Vitest sont préservés.
+La projection d’inspection et le résultat de défaite sans requête
+ont des contrats TypeScript. Leurs AST exécutables sont identiques.
+Les suites du lancement de partie et de la présentation de combat
+restent en JavaScript à cause de la limite de taille après
+formatage.
+
+Le propriétaire a autorisé la clôture au coût maximal des réservations
+expirées depuis plus d’une heure. La tâche existante
+[52761515493](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52761515493)
+a fermé trois réservations en 9 min 07 s sur `ubuntu-slim`.
+Il reste zéro réservation ouverte après cette clôture. Le propriétaire
+a demandé de passer immédiatement la tâche de clôture sur
+`ubuntu-latest` avec une limite de 40 minutes. Le `main` privé
+`2e09faa` contient uniquement ces deux changements dans le workflow.
+Le déclenchement reste manuel. L’audit
+empêche de relancer l’ancienne correction, qui a ouvert huit
+réservations. L’artefact 18227602093 contient cinq réponses
+dont l’empreinte correspond au reçu durable. Les trois autres
+réservations sont classées. Le
+[lot distinct 52763302801](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52763302801)
+a démarré avec 20 fichiers. Conserver cette taille tant que le
+seuil de 10 réussites sur 20 n’est pas atteint. Les règles et
+l’historique du registre sont conservés.
+
+Le port des gardes de commandes en ville a été récupéré parmi
+les cinq réponses attestées de la correction interrompue.
+Après report des quatre imports déjà migrés, ses six cas et
+30 assertions passent sur la préparation. La suite des actions
+de garnison conserve deux cas et 24 assertions. La suite des
+immunités de créatures conserve quatre cas et 32 assertions
+Node, avec le contrôle natif sous UBSan. La préparation atteint
+86 ports et 810 fichiers JavaScript actifs. Le signal navigateur
+hérité est reporté à quantité constante. Le nouveau lot de 20
+fichiers poursuit sa génération en parallèle.
+
+Le double du portrait de ville passe en TypeScript. Le contexte
+Canvas décrit les seules méthodes et propriétés utilisées pour
+le dessin. Les trois suites appelantes gardent neuf cas et 63
+assertions. Les AST exécutables du dessin et du double ne
+changent pas. Les deux signaux hérités et les six diagnostics
+de lisibilité suivent le fichier. La préparation atteint 87
+ports et 809 fichiers JavaScript actifs.
+
+Les fixtures du joueur hébergé passent en TypeScript strict.
+Le dialogue de suppression affine sa référence après une garde
+explicite. Les 13 suites appelantes gardent les mêmes 71 cas
+et 716 assertions. La préparation atteint 88 ports et laisse
+808 fichiers JavaScript actifs. Poursuivre les contrats partagés
+et intégrer les réponses DeepSeek après rejeu.
+
+Le candidat du catalogue de sorts conserve ses trois cas au
+rejeu. Le ternaire imbriqué reste bloquant au lint. Cette
+source reste en JavaScript dans l’attente d’un port compatible.
+
+La préparation atteint 90 ports et 806 fichiers JavaScript actifs.
+La fixture de capture conserve 47 assertions du contrat Node et
+les 16 cas avec 94 assertions Vitest. Le contrat Storybook garde
+ses cinq assertions et cible la configuration TypeScript. La
+couverture native de cette configuration atteint 55 lignes sur
+55 et deux branches sur deux. Le contrôle strict passe.
+La première correction DeepSeek 52766906278 termine à 0 sur 20.
+Le dernier essai 52769731888 a démarré. Poursuivre les lots de
+20 et intégrer les réponses validées après rejeu. Le double du
+ramasse-miettes reste différé, le contrôle des appels non sûrs
+refuse le type Function renvoyé après la garde typeof.
+
+La préparation atteint 91 ports et 805 fichiers JavaScript actifs.
+Le test du cadrage de créatures réutilise les types du script source
+via la déclaration du module généré. Ses trois cas et 12 assertions
+Node sont identiques. Les quatre cas Node de cadrage et les quatre
+cas Vitest du script et de la commande passent. La fixture d’échange
+de héros reste différée. Le mode classique accepte un panneau absent
+et le rejeu refuse la garde qui exigerait ce panneau dès le montage.
+Poursuivre les autres contrats et reprendre les résultats de la
+dernière correction DeepSeek après validation.
+
+La préparation atteint 93 ports et 803 fichiers JavaScript actifs.
+La déclaration du module ERA généré reprend les types de la source.
+Le test PAC garde trois cas et onze assertions Node. Le catalogue
+de ressources garde cinq cas et dix assertions Vitest. Une icône
+de mod peut omettre la clé réservée aux ressources de base.
+Le code exécutable reste identique après effacement des types.
+Les deux projets TypeScript stricts, la synchronisation navigateur
+et les treize cas Vitest ciblés passent. Le catalogue fait partie
+du groupe DeepSeek en cours. Écarter son éventuel doublon au
+rapprochement et continuer les autres tests de ressources.
+
+## Capture stable et première série de vingt après reprise
+
+La préparation atteint 97 conversions et 799 fichiers JavaScript actifs.
+La dernière correction GitHub Actions `52769731888` a validé trois
+fichiers sur vingt. Le rejeu local sur les imports actualisés conserve
+dix cas et 60 assertions. Le contrat de capture stable accepte le double
+du navigateur et conserve six cas et douze assertions. Les noms, succès
+et comptes par cas concordent. TypeScript strict et G0 passent. Aucun
+des 1 063 fichiers gelés ne figure dans les changements depuis la base.
+
+Le deuxième groupe de vingt a démarré dans `52773064171`. Rapprocher
+les résultats après les corrections et poursuivre vers 150 à 200 ports.
+Reprendre `browser-capture-contract.test.mjs` après publication des
+changements de fixture du lanceur. Sa conversion conserve quatre cas
+et treize assertions sur la préparation, mais le contrôle cumulatif
+depuis main inclut aussi le changement de fixture. Le test des noms
+de sorts attend une validation du JSON lu par le traducteur.
+
+## Quatre modules partagés de P08
+
+La branche de préparation atteint 101 conversions reconnues depuis
+`379183283`. Le registre G0 recense 795 fichiers JavaScript actifs.
+La comparaison avec les 1 063 chemins gelés ne donne aucun changement.
+Les 23 suites appelantes conservent 93 cas réussis et 863 assertions,
+comparés par chemin et par nom de test. La double vue de combat garde
+8 cas et 63 assertions, les importations TUM et l’inventaire ERA en
+gardent 10 et 46, les notifications en ligne 75 et 754.
+
+La double vue vérifie que le canevas existe après synchronisation.
+La préparation des alertes vérifie le bouton de connexion avec
+`required`. Seul ce module supplémentaire rejoint la liste des
+modules rejoués dans `migration-required-guard.mts`. Les 30 tests du
+validateur passent. Cinq essais négatifs confirment le rejet d'un
+autre module, d'un appel supprimé, d'un texte modifié, d'un faux import
+et d'une étiquette calculée. Les deux signaux navigateur existants
+changent de chemin à nombre constant.
+
+Pour les prochaines propositions DeepSeek, tenir compte des imports
+de ces quatre modules maintenant en `.mts`, dont les suites de
+notifications tardives et d’inventaire ERA dans le deuxième groupe.
+Rejouer les propositions retenues sur cette branche et viser 150 à
+200 conversions avant qualification, publication Pages et Safari.
+
+## Preuves G2 et rapports de comparaison
+
+La préparation atteint 104 conversions et 792 fichiers JavaScript actifs.
+Les trois suites G2 conservent 29 tests et 74 assertions. Les deux
+suites des rapports conservent 11 tests et 81 assertions, dont les
+sept cas du rendu écarté par la dernière correction du premier groupe.
+Le contrat partagé de rapport distingue les résultats avec et sans
+mesure de pixels. Aucun seuil visuel ni texte de rapport ne change.
+
+La simulation des commandes GitHub rejoint la liste des modules
+rejoués qui utilisent la garde `required`. Les 30 tests du validateur
+et cinq contre-exemples passent. Le contrôle rejette les modifications
+des conditions, des textes et de la source de la garde. Les appels
+GitHub réels et les preuves publiées restent inchangés.
+
+Le test de la file visuelle reste en JavaScript. Le prochain travail
+sur son contrat doit traiter le résultat nullable de `nextJob` dans
+les assertions, sans les modifier. Poursuivre les conversions du
+deuxième groupe et des outils visuels avant la qualification groupée.
+
+## Planification des captures et consentement aux notifications
+
+Le lot en préparation sur `379183283` atteint 107 conversions et
+789 fichiers JavaScript actifs. Le rejeu groupé retrouve les mêmes
+noms, succès et comptes d’assertions par test. Les 16 cas de répartition
+des captures conservent 94 assertions. Les cinq cas du planificateur en
+conservent 29 et les deux cas de consentement en conservent 22.
+Le contrat de comparaison représente aussi une liste de captures absente,
+que le test vérifie comme non capturée. Aucun seuil ni scénario ne change.
+
+TypeScript strict, lint des candidats et G0 passent. Les 1 063 chemins
+gelés sont intacts. Le deuxième envoi de vingt est en cours de traitement
+sur GitHub Actions `52773064171`. Vérifier ses résultats et ses corrections
+avant l’intégration, en tenant compte des imports de fixtures migrés.
+Poursuivre la préparation vers 150 à 200 conversions puis qualifier,
+publier sur Pages et vérifier Safari.
+
+## Montage des dialogues et remplacement du curseur
+
+La préparation atteint 109 conversions et 787 fichiers JavaScript actifs.
+Le premier passage du deuxième groupe, `52773064171`, a admis un fichier
+sur vingt. Le test de montage des dialogues reprend l’import déjà migré
+de la simulation des gestes. Sur la base du générateur le compteur
+cumulatif donnait 15 puis 20 pour les deux versions. Sur la préparation,
+le compteur remis à zéro entre les tests donne 15 puis 5 pour chacune.
+Le test du curseur retiré conserve les 13 assertions du cas initial.
+Le rejeu groupé retrouve trois cas et 33 assertions avec les mêmes noms.
+
+La première correction `52777231607` est en cours. Ne pas réintégrer
+la suite des dialogues. Rejouer les autres candidats admis sur les
+imports de la préparation. Poursuivre les lots de vingt tant que le
+groupe reste sous dix réussites. Qualification et publication groupées
+à partir de 150 conversions, puis Safari.
+
+## Archives temporaires et contrats ERA
+
+La préparation atteint 113 conversions sur la base de `379183283`.
+Il reste 783 fichiers JavaScript actifs sur cette branche et 896 en ligne.
+Les quatre suites Vitest de lecture XHR, de décodage DEF, de génération
+de ressources et de compatibilité ERA conservent 10 cas et 53 assertions.
+Le rejeu compare les noms, résultats et compteurs individuels. Le contrôle
+des gardes, TypeScript strict, ESLint, le formatage et la réconciliation
+de l’inventaire passent. Aucun des 1 063 chemins gelés ne change.
+La règle de nommage du résultat de rendu garde son unique occurrence
+dans le test de compatibilité après changement d’extension.
+
+Le préchargement attend un contrat pour la lecture directe dans la Map.
+Les parseurs restent différés pour le retrait de répertoire par pop()
+dans l’appel de nettoyage et les tableaux numériques non typés.
+La correction `52777231607` est toujours en cours au dernier contrôle.
+Intégrer les prochains résultats après rejeu, sans doublon avec les
+dialogues. Viser 150 à 200 conversions avant qualification, Pages et Safari.
+
+## Mana et scénarios de la matrice mobile
+
+La branche de préparation atteint 119 conversions, avec 777 fichiers
+JavaScript actifs contre 896 publiés. Le test du mana utilise le type
+de JSDOM installé dans le dossier qualité. Le rejeu Node garde cinq cas
+et 22 assertions. Les appels du moteur dans la matrice reprennent les
+six paramètres de la commande déclarée dans les types du moteur.
+
+Sous Chromium en français à 430 px, les deux passages avant et après
+conversion donnent des rapports identiques, géométrie comprise, sans
+anomalie. Les scénarios des troupes gardent 23 assertions sur cinq cas,
+la connexion 18 sur trois, les avis du salon 17 sur quatre, les résultats
+de combat 14 sur trois et la progression 12 sur trois. Deux cas de
+chargement restés en JavaScript ont également servi de témoins.
+Les compteurs des modules excluent les assertions communes du lanceur.
+Les références de style ont conservé les diagnostics hérités.
+TypeScript strict, lint, formatage et inventaire passent. Aucun des
+1 063 fichiers gelés ne change.
+
+Le compagnon sans identifiants, les textes éventuellement absents dans
+les assertions du ciblage et la taille de fenêtre nullable du chargement
+restent à traiter. Reprendre les contrats des autres parcours navigateur
+et les corrections du deuxième groupe DeepSeek, en cours sur `52777231607`
+au dernier contrôle. Il manque 31 conversions pour atteindre 150 avant
+qualification complète, publication groupée et vérification Safari.
+
+## Services de ville, construction et barre du héros
+
+La préparation atteint 122 ports et 774 fichiers JavaScript actifs.
+Sur Chromium en français à 430 px, les 17 scénarios de ville en mode
+stable, forge comprise, produisent des rapports identiques, sans
+anomalie. Les services gardent 25 assertions et la construction 22.
+Le parcours de la barre du héros garde ses 82 assertions sur les cinq
+formats paysage dans Chromium et WebKit. Le lanceur de reprise résout
+le nouveau chemin TypeScript. Les 29 références obsolètes de la matrice
+des parcours et le nouveau chemin de la barre sont à jour. Les 11 tests
+du contrat des parcours gardent 30 assertions avec la barre en JS puis
+en TS. Types stricts, style, formatage et inventaire vérifiés. Les
+1 063 chemins gelés restent intacts.
+
+Avant qualification, vérifier les liaisons historiques ERA. Le fichier
+`scripts/era-bridge/compatibility/source-bindings.json` cite encore
+`tests/era-roster-options.test.mjs`. Le port a deux gardes et sa preuve
+de rejeu est dans l’inventaire. Le reçu réservé au simple effacement des
+types ne le couvre pas. Préserver les empreintes historiques et vérifier
+les autres références des douze suites ERA avec gardes.
+
+La première correction DeepSeek `52777231607` n’a ajouté aucun port.
+La deuxième `52781364290` est en cours. Rejouer les candidats admis
+et poursuivre les groupes de vingt sous dix réussites. Il manque 28
+ports avant le seuil de 150 pour qualification, Pages et Safari.
+
+## Liaisons ERA et menu d’échange de la carte
+
+La préparation atteint 123 conversions et laisse 773 fichiers JavaScript
+actifs, contre 896 en ligne. Sur les douze tests ERA migrés dans ce lot,
+seul `era-roster-options` apparaît dans les sources de l’inventaire ERA.
+Ses quatre références gardent l’empreinte historique de `379183283`.
+Le rejeu du JS et du TS avec deux gardes conserve 3 cas et 12 assertions.
+Les neuf tests de compatibilité passent avec les sources TUM, y compris
+la régénération à l’octet près. Les six cas Vitest des outils d’inventaire
+et de ligne de commande passent également.
+
+Le contrôle exhaustif des 35 anciens reçus a trouvé deux changements
+ultérieurs au port initial. Les suites des niveaux initiaux et des
+options WoG ont reçu des schémas Zod dans `2e8d05389`. Le JS antérieur
+à `08b2983a3`, le premier port et les suites actuelles gardent les mêmes
+4 cas et 34 assertions, avec exécution des sondes natives sous UBSan.
+Les 7 liaisons de calcul et les 15 des options mithril sont vérifiées.
+Le reçu `guarded-test-revalidation.json` complète les reçus de type
+inchangés et vérifie les empreintes, les compteurs par méthode et la
+correspondance avec l’inventaire. Les 36 couples sont vérifiés.
+Les essais négatifs rejettent notamment une cible altérée, un intermédiaire
+absent et un compte d’assertions modifié. Aucun chemin gelé ne change.
+
+Le menu d’échange a été rejoué en français et anglais sur Chromium et
+WebKit en portrait et paysage. Les huit rapports avant et après sont
+identiques. Les trois cycles par combinaison donnent 160 assertions
+directes et 24 du pont. La référence des scripts de page conserve ses
+trois occurrences. Poursuivre les conversions et le suivi de la deuxième
+correction DeepSeek `52781364290`. Il manque 27 ports pour atteindre
+150 avant qualification, publication Pages et vérification Safari.
+
+### Parcours de combat et de recrutement du 30 décembre
+
+La préparation atteint 125 ports et 771 fichiers JavaScript actifs.
+Avant et après conversion, Chromium et WebKit reproduisent les 16 cas
+des libellés de combat (128 assertions) et les 64 cycles du menu
+(648 assertions) en français et anglais. Le contrat couvre les 146
+entrées de la matrice. TypeScript strict, lint, format et inventaire
+passent. Le commentaire de wasm-constant suit le renommage avec la
+même empreinte, le contrôle maintient 908 commentaires.
+
+La fermeture privée sur main utilise ubuntu-latest et 40 minutes
+depuis 2e09faa. Seuls ces deux réglages ont changé. Suivre la dernière
+correction 52781364290 et poursuivre par groupes de 20 sous 10 succès.
+Il manque 25 ports avant le seuil de qualification, Pages et Safari.
+
+### En-têtes et navigation au clavier du 30 décembre
+
+La branche de préparation atteint 127 conversions et 769 fichiers
+JavaScript actifs. Chromium et WebKit reproduisent les 692 assertions
+des 16 cas d’en-têtes en français et anglais. Les 18 écrans, dans
+deux orientations sur les deux moteurs, conservent 4 316 assertions,
+dont 2 880 contrôles du focus. Le contrat partagé décrit les entrées
+de focus, les commandes et les états de la matrice. TypeScript strict,
+comparaison après retrait des gardes, format, lint et inventaire passent.
+Les trois entrées de lisibilité gardent leurs sept occurrences.
+Les 1 063 fichiers gelés restent intacts.
+
+Le deuxième lot DeepSeek a terminé à 1/20 après 52781364290.
+Le seul succès est déjà intégré. Le troisième lot de 20 a démarré
+automatiquement sous 52785797096. Continuer les conversions en parallèle.
+Il manque 23 ports pour atteindre 150 avant qualification, Pages et Safari.
+
+### Banques, archives ERA et réception des transferts du 30 décembre
+
+La préparation atteint 132 conversions. Il reste 764 fichiers JavaScript
+actifs et 18 conversions avant le seuil de qualification. Les archives
+et emplacements de gardes conservent 7 cas et 39 assertions. Les deux
+suites de compilation des banques conservent 7 cas et 38 assertions.
+La réception immédiate des transferts entre héros conserve 3 cas et
+12 assertions. Le rejeu groupé confirme les mêmes 17 cas et 89 assertions.
+Les contrats de compilation décrivent les sorties après validation des
+poids et des gardes. Les déclarations ont aussi été contrôlées avec
+skipLibCheck désactivé. TypeScript strict, comparaison après retrait des
+gardes, lint, format, transfert du style hérité et inventaire passent.
+Aucun des 1 063 fichiers gelés ne change.
+
+Différer scripts-era-reports-100 et recruitment-summary pour la taille
+des fonctions. Sur touch-choice et touch-ghost-focus, le compteur Vitest
+seul ignore les assertions de storybook/test. La sonde locale séparée
+remet le compteur Storybook à zéro par cas et retrouve 10 et 7 assertions
+sur 7 et 4 cas. Les promesses de ces assertions manquent d’attente dans
+les originaux. Les deux brouillons sont écartés sans toucher au lint ni
+aux tests. Pour les imports mixtes comme mobile-hero-carousel, mesurer
+les deux compteurs séparément. Poursuivre le suivi de 52785797096 et
+les autres conversions avant qualification, Pages et Safari.
+
+### Renforts, équipement, salon, listes et jauges du 30 décembre
+
+137 conversions sur la branche de préparation. Le registre compte
+642 tests, 69 outils, 37 sources et 11 prototypes, soit 759 fichiers
+JavaScript actifs. Le rejeu des cinq suites DOM conserve les 19 cas
+et 81 assertions. Les gardes de présence conservent les lectures
+d’origine. TypeScript strict, lint, format, comparaison du code après
+retrait des gardes, transfert des diagnostics hérités et inventaire
+passent. Aucun fichier gelé modifié.
+
+Différer ui-menu-entries pour le rôle explicitement indéfini. Reprendre
+les tests des permissions de partage, cartes des machines de guerre
+et actions des troupes. Références Vitest locales de ces suites dans
+le dossier temporaire goonk-army-D6cn4o. Suivre le troisième envoi
+52785797096. Il manque 13 conversions avant le seuil de qualification.
+La révision publique 379183283 reste verte sur Pages 52719158952.
+
+## 30 décembre — Candidat P08 et P09 de 149 conversions
+
+Base publiée `379183283`, branche `migration/p08-p09-apres-147-261230`.
+L’inventaire passe de 896 à 747 fichiers actifs. Les 12 dernières suites
+gardent les noms, résultats et nombres d’assertions par cas. Armées et
+machines de guerre, 16 cas et 131 assertions. Archives et rapports
+visuels, 7 et 26. Portraits, 4 et 13. Relances et scripts de page,
+16 et 47. Balisage et signaux navigateur, 34 et 58. L’unique signal
+des portraits mobiles suit le renommage à plafond identique.
+TypeScript strict, lint, format, rapprochement G0 et contrôle des
+908 commentaires passent. Aucun changement dans les 1 063 fichiers gelés.
+
+Différer temporary-assets-prefetch pour le contrat de lecture du système
+de fichiers. Conserver les assertions d’origine. Le troisième groupe
+DeepSeek de 20 fichiers n’a rien validé au premier passage 52785797096.
+Suivre la correction 52789410646 puis le rejeu du groupe suivant.
+Lancer le précontrôle du candidat, puis sa qualification au même SHA.
+Publier après authentification des preuves et vérifier Pages et Safari.
+
+### Correction du candidat après le précontrôle 52791675729
+
+Le contrôle natif source127 détecte une différence d’empreinte sur
+SplitButton.tsx. Le composant, son contrat et son test tactile sont
+rétablis à l’identique de `379183283`. Le port différé reste dans
+`431f760be`. Les liaisons ERA et les fichiers gelés restent inchangés.
+Le contrôle des signatures DeepSeek interroge maintenant une déclaration
+suivie de hero-equipment-army-fixtures, puisque mobile-fixtures est
+déjà typé. Les cinq assertions passent, dont la signature complète
+de setupArmyEquipment. Les quatre assertions tactiles et le témoin
+natif source127 passent également. TypeScript strict et lint passent.
+
+Candidat corrigé de 148 conversions, 748 fichiers actifs. Relancer
+le précontrôle sur cette révision et attendre son succès avant qualify.
+Le grimoire est préparé séparément pour le prochain lot dans
+`goonk-spell-vidKhc`. Les 12 scénarios Chromium et WebKit à 430 px
+en français et anglais donnent 56 assertions et des rapports identiques.
+
+### Dépendances G2 et parcours joueur du lot de 148 conversions
+
+Le dernier groupe de couverture du précontrôle 52791675729 signale
+des chemins JavaScript périmés. Le candidat intermédiaire `8bde07657`
+n’intégrait pas ce résultat. Les deux parcours de partage et de gestion
+d’armée désignent les suites TypeScript. Les dépendances G2 suivent
+huit renommages et l’import de progression-screen-cases.types.mts.
+Aucun contrôle ni témoin retiré. Les 17 tests des deux registres
+passent avec 816 assertions. Vérifier le nouveau précontrôle de la
+branche `preflight/p08-p09-148-261230` au SHA corrigé avant qualify.
+
+### Candidat de 146 conversions après rapprochement natif
+
+Claude prend en charge la 3D sur une branche distincte. Continuer P08
+et P09, anciens tests compris, sans intervenir sur la 3D.
+
+Le précontrôle 52793374385 passe les suites et les huit groupes Vitest.
+Le rapprochement 163417657065 refuse cinq comparateurs, child-merge,
+merge-actual-cli et rule-recompose. Les imports de visual-changes et
+anonymous-coverage avaient changé. Conserver leurs ports sur `4422a276c`
+pour une mesure native complète des consommateurs. Les sept premiers
+consommateurs retrouvent les octets qualifiés de `05601760d`. Le dernier
+correspond à la mesure native 52715100782. Aucun seuil modifié.
+Le test des scripts anonymes reste en TypeScript avec un cas et huit
+assertions identiques. Les 27 tests ciblés passent avec TypeScript
+strict et le lint. Le registre reconnaît les 146 renommages. Les 1 063
+fichiers gelés restent intacts. Reprendre le précontrôle de
+`preflight/p08-p09-146-261230`, puis qualifier le SHA exact après succès.
+Préparation suivante séparée sur `migration/p08-p09-apres-148-261230`.
+La rattacher à la version publiée avant de qualifier le prochain lot.
+
+## Publication des 146 conversions
+
+Le précontrôle 52795812271 et la qualification 52797500631 passent
+sur `2288a2e4ac871ddc04f4db1823578c0b3738bdd6`. Le job reconcile
+163430078396 a produit l’archive 18260354181. Son empreinte vérifiée
+est `edad6f6127244197185bad2bbe1dd52cba073b3dae25dd8fe20be7eb6cc9cca0`.
+Le rapport couvre les 33 659 lignes, 38 418 instructions, 8 557 fonctions
+et 23 041 branches des 1 121 modules. Le rapprochement G0 est vert.
+Seuls les identifiants et empreintes de couverture, le nombre exact de
+modules et les deux documents de relais changent pour la publication.
+Vérifier Pages, les fichiers servis puis le reçu Safari sur le même SHA.
+La suite est préparée sur `migration/p08-p09-apres-148-261230`.
+
 ## Rendu 3D facultatif sur une branche séparée
 
 Le 30 décembre, Franky a confié le rendu 3D à Claude Code sur
 `claude/project-thread-1qx2bw`. Codex garde la migration. Les fichiers du lot
 sont listés dans la [fiche R00](SESSION-2026-12-30-relief-r00.md). Il ajoute
-la ville Château en 3D et son réglage, éteint par défaut. À la demande de Franky, Claude Code écrit toute la
-suite de la 3D sans DeepSeek ni Codex. Le circuit DeepSeek reste à la migration.
+la ville Château en 3D et son réglage, éteint par défaut. À la demande
+de Franky, Claude Code écrit toute la suite de la 3D sans DeepSeek ni Codex. Le circuit DeepSeek reste à la migration.
 R00 à R04 sont écrits et testés. Restent le contrôle complet sur GitHub et
 l’essai de Franky sur ses téléphones.

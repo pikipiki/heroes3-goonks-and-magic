@@ -1,20 +1,20 @@
 import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { battlePlayer } from './battle-player-fixtures.mjs'
+import { battlePlayer } from './battle-player-fixtures.mts'
 import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import {
   installMobileEnv,
   sendState,
   setElementSize,
-} from './mobile-fixtures.mjs'
+} from './mobile-fixtures.mts'
 import {
   controlPointerCapture,
   gameScene,
   gameShell,
   playerControls,
   touchGestures,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 
 let env
 let root

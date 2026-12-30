@@ -1,12 +1,12 @@
 import { screen } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
-import { battlePlayer } from './battle-player-fixtures.mjs'
+import { battlePlayer } from './battle-player-fixtures.mts'
 import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import {
   openBattleSurface,
   tapBattleCell,
-} from './mobile-battle-surface-fixtures.mjs'
-import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+} from './mobile-battle-surface-fixtures.mts'
+import { closeGame, openGame } from './mobile-game-fixtures.mts'
 
 const destination = { hex: 56, x: 256, y: 238, reachable: true }
 const wall = {

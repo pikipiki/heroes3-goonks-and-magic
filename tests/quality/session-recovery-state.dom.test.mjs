@@ -4,7 +4,7 @@ import {
   installSessionRecovery,
   listLocalSaves,
 } from '../../web/session-recovery.mjs'
-import { announceDocumentReady } from './browser-signal-fixtures.mjs'
+import { announceDocumentReady } from './browser-signal-fixtures.mts'
 import { localeSession } from '../../web/locale-state.mjs'
 import {
   emitState,

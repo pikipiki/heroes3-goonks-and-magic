@@ -4,7 +4,7 @@ import { guardOnlineNameKeyboard } from '../../web/online-login.mjs'
 import { createTranslator, translate, setLanguage } from '../../web/i18n.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { announceDocumentReady } from './browser-signal-fixtures.mjs'
+import { announceDocumentReady } from './browser-signal-fixtures.mts'
 
 const defaultLanguage = localeSession.language
 

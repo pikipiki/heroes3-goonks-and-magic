@@ -1,10 +1,10 @@
 import { expect, it } from 'vitest'
-import { answerPrompt, exchangePlayer } from './exchange-player-fixtures.mjs'
+import { answerPrompt, exchangePlayer } from './exchange-player-fixtures.mts'
 import {
   heroExchangeState,
   mountExchange,
   pikemen,
-} from './hero-exchange-fixtures.mjs'
+} from './hero-exchange-fixtures.mts'
 
 it('requires a new dismissal confirmation after the army owner changes', async () => {
   const initial = heroExchangeState({ troopsOnly: true })

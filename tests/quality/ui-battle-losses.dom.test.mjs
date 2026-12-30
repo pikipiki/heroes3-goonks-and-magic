@@ -13,7 +13,7 @@ import { localeSession } from '../../web/locale-state.mjs'
 import {
   announceGameEvent,
   changeStorageElsewhere,
-} from './browser-signal-fixtures.mjs'
+} from './browser-signal-fixtures.mts'
 
 const defaultLanguage = localeSession.language
 

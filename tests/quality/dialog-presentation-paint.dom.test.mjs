@@ -7,7 +7,7 @@ import {
   messageState,
   mountDialog,
   stubCanvasContext,
-} from './dialog-presentation-fixtures.mjs'
+} from './dialog-presentation-fixtures.mts'
 
 const progression = vi.hoisted(() => ({ paint: vi.fn(() => false) }))
 

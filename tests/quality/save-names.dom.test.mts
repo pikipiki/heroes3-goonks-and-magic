@@ -1,6 +1,6 @@
 import { screen } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
-import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
+import { installMobileEnv, sendState } from './mobile-fixtures.mts'
 
 it('keeps a save name as the player wrote it', async () => {
   vi.useFakeTimers()

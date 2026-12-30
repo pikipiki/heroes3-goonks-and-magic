@@ -1,13 +1,13 @@
 import { screen } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { setupUser, touchGestures } from './mobile-user-fixtures.mjs'
+import { setupUser, touchGestures } from './mobile-user-fixtures.mts'
 import {
   context,
   mountView as mountWith,
   releaseViews,
   readyCanvas,
   size,
-} from './battle-dual-view-fixtures.mjs'
+} from './battle-dual-view-fixtures.mts'
 
 const painters = vi.hoisted(() => ({
   floor: vi.fn(),

@@ -2,7 +2,7 @@ import { getLanguage } from './i18n.mjs'
 import { paintBuildingOutline } from './image-outline.mjs'
 import { createLayout } from './town-portrait-labels.mjs'
 import { localKey } from './town-portrait-layout.mjs'
-import type { TownState } from './town-portrait-layout.mjs'
+import type { TownBuilding, TownState } from './town-portrait-layout.mjs'
 import { createTownOverlay } from './town-portrait-overlay.mjs'
 import type { TownBuildingTarget } from './town-portrait-overlay.mjs'
 import {
@@ -14,6 +14,8 @@ import { required } from './required-value.mjs'
 import { createTownRelief } from './town-relief.mjs'
 import { townBuildingArt } from './town/building-art.mjs'
 import { eighthTownArt } from './town/eighth/building-art.mjs'
+
+import type { TownPortraitPaintContext } from './town-portrait.types.mts'
 
 export { eighthTownRecruitment } from './town-portrait-labels.mjs'
 export {
@@ -68,7 +70,7 @@ function buildingSprite(faction: string, key: string) {
 
 export function townBuildingCardImage(
   state: TownState,
-  building: { readonly key?: string },
+  building: Pick<TownBuilding, 'key'>,
   asset: TownAsset,
 ) {
   const key = localKey(building)
@@ -126,7 +128,7 @@ function createArtwork(
 }
 
 function drawHovered(
-  ctx: CanvasRenderingContext2D,
+  ctx: TownPortraitPaintContext,
   picture: HTMLImageElement,
   building: Artwork['building'],
   outline: HTMLImageElement | null,
@@ -145,7 +147,7 @@ function drawHovered(
 }
 
 const paintNewOutline = (
-  ctx: CanvasRenderingContext2D,
+  ctx: TownPortraitPaintContext,
   picture: HTMLImageElement,
   { x: left, y: top, w: width, h: height, crop }: Artwork['building'],
 ) =>
@@ -179,7 +181,7 @@ function createFlatPainter(
   overlay: ReturnType<typeof createTownOverlay>,
 ) {
   function drawArtwork(
-    ctx: CanvasRenderingContext2D,
+    ctx: TownPortraitPaintContext,
     { building, picture, outline }: Artwork,
     newBuilding: number | null | undefined,
   ) {
@@ -194,7 +196,7 @@ function createFlatPainter(
   }
 
   return (
-    ctx: CanvasRenderingContext2D,
+    ctx: TownPortraitPaintContext,
     shown: ReturnType<ReturnType<typeof createArtwork>>,
     { width, height }: Pick<DOMRect, 'width' | 'height'>,
     newBuilding: number | null | undefined,
@@ -254,7 +256,7 @@ export function createTownPortrait(options: TownPortraitOptions) {
       newBuilding = buildingId
     },
     paint(
-      ctx: CanvasRenderingContext2D,
+      ctx: TownPortraitPaintContext,
       width: number,
       height: number,
       state: TownState,

@@ -6,7 +6,7 @@ import {
   announceDialogClosed,
   requestDialogCancel,
   signalWindow,
-} from './browser-signal-fixtures.mjs'
+} from './browser-signal-fixtures.mts'
 
 afterEach(() => {
   vi.unstubAllGlobals()

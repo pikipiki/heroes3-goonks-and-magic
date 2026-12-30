@@ -2,14 +2,14 @@ import { screen, waitFor } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
 import { watchState } from '../../generated/web/engine/engine-state.mjs'
 import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
-import { announceGameEvent } from './browser-signal-fixtures.mjs'
+import { announceGameEvent } from './browser-signal-fixtures.mts'
 import {
   PLAYING,
   mountGameMenu,
   openMenuPage,
   press,
 } from './game-menu-fixtures.mts'
-import { setupUser } from './mobile-user-fixtures.mjs'
+import { setupUser } from './mobile-user-fixtures.mts'
 import type { AutosaveStatus } from '../../src/browser/autosave.mts'
 import type { StoredEntries } from '../../src/browser/storage-platform.mjs'
 

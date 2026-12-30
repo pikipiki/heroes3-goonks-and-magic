@@ -2,7 +2,7 @@ import { within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { mountHostedCastles } from '../../web/hosted-castles.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { announceDialogClosed } from './browser-signal-fixtures.mjs'
+import { announceDialogClosed } from './browser-signal-fixtures.mts'
 
 class QuietImage {
   static count = 0

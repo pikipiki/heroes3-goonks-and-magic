@@ -1,13 +1,13 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { mobileShell } from './battle-player-fixtures.mjs'
+import { mobileShell } from './battle-player-fixtures.mts'
 import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import {
   openBattleSurface,
   tapBattleCell,
-} from './mobile-battle-surface-fixtures.mjs'
-import { installMobileEnv } from './mobile-fixtures.mjs'
-import type { BrowserEnvironment } from './mobile-fixtures.mjs'
+} from './mobile-battle-surface-fixtures.mts'
+import { installMobileEnv } from './mobile-fixtures.mts'
+import type { BrowserEnvironment } from './mobile-fixtures.mts'
 
 let environment: BrowserEnvironment | undefined
 

@@ -7,15 +7,15 @@ import {
   sendState,
   setElementSize,
   setOverviewSize,
-} from './mobile-fixtures.mjs'
+} from './mobile-fixtures.mts'
 import {
   gameNavigation,
   gameScene,
   gameShell,
   playerControls,
   topBar,
-} from './mobile-user-fixtures.mjs'
-import { sampleTownState } from './town-building-menu-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
+import { sampleTownState } from './town-building-menu-fixtures.mts'
 
 let env
 let root

@@ -5,7 +5,7 @@ import { createCampaignCatalogue } from '../../generated/web/campaign-catalogue.
 import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
 import { setLanguage } from '../../generated/web/i18n.mjs'
 import { disposeMaterialRoot } from '../../web/ui/mui-runtime.mjs'
-import { setupUser } from './mobile-user-fixtures.mjs'
+import { setupUser } from './mobile-user-fixtures.mts'
 
 const CAMPAIGNS = [{ index: 2, name: 'Dungeons and Devils' }]
 const menu = document.createElement('main')

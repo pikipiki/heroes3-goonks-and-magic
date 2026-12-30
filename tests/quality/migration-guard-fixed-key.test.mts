@@ -1,0 +1,131 @@
+import { expect, test } from 'vitest'
+
+import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
+
+test('keeps a guarded fixed string key at its original property read', () => {
+  const declaration = "const base = '/unused'; const root = '/fixture'"
+  const original = `function inspect() {
+    ${declaration}
+    return { previous: next(), parent: entries[root + '/Saves'].isDir }
+  }`
+  const candidate = `function inspect() {
+    ${declaration}
+    const parentKey = root + '/Saves'
+    if (entries[parentKey] === undefined) { throw new Error('Missing fixture parent') }
+    return { previous: next(), parent: entries[parentKey].isDir }
+  }`
+
+  expect(guardedMigrationDifference(original, candidate)).toBeUndefined()
+})
+
+test.each([
+  ['const root = readRoot()', "root + '/Saves'"],
+  ["let root = '/fixture'", "root + '/Saves'"],
+  ["const root = '/fixture'", 'root + suffix'],
+  ["const root = '/fixture'", 'root.length + 2'],
+  ["const root = '/fixture'", "'/Saves' + root"],
+  ["const root = '/fixture'", "'/literal' + '/Saves'"],
+  ["const root = '/fixture'", 'root.length - 2'],
+])('rejects moving an unproven key for %s and %s', (declaration, indexKey) => {
+  const original = `function inspect() {
+    ${declaration}
+    return { previous: next(), parent: entries[${indexKey}].isDir }
+  }`
+  const candidate = `function inspect() {
+    ${declaration}
+    const parentKey = ${indexKey}
+    if (entries[parentKey] === undefined) { throw new Error('Missing fixture parent') }
+    return { previous: next(), parent: entries[parentKey].isDir }
+  }`
+
+  expect(guardedMigrationDifference(original, candidate)).toBeDefined()
+})
+
+test('rejects substituting a guarded key inside a nested scope', () => {
+  const original = `function inspect() {
+    const root = '/fixture'
+    return { inspect: (root) => entries[root + '/Saves'].isDir }
+  }`
+  const candidate = `function inspect() {
+    const root = '/fixture'
+    const parentKey = root + '/Saves'
+    if (entries[parentKey] === undefined) { throw new Error('Missing fixture parent') }
+    return { inspect: (root) => entries[parentKey].isDir }
+  }`
+
+  expect(guardedMigrationDifference(original, candidate)).toBeDefined()
+})
+
+test('rejects moving an unproven index into a returned array', () => {
+  const original = `function inspect() {
+    const root = '/fixture'
+    return [next(), entries[root + '/Saves']]
+  }`
+  const candidate = `function inspect() {
+    const root = '/fixture'
+    const parentKey = root + '/Saves'
+    if (entries[parentKey] === undefined) { throw new Error('Missing fixture parent') }
+    return [next(), entries[parentKey]]
+  }`
+
+  expect(guardedMigrationDifference(original, candidate)).toBeDefined()
+})
+
+test('keeps an awaited value in the first argument of the original assertion', () => {
+  const original = `
+    import { expect } from 'vitest'
+    async function check() { expect((await result).message).toBe(expected) }
+  `
+  const candidate = `
+    import { expect } from 'vitest'
+    async function check() {
+      const observed = await result
+      if (!(observed instanceof Error)) { throw new Error('Expected an error') }
+      expect(observed.message).toBe(expected)
+    }
+  `
+
+  expect(guardedMigrationDifference(original, candidate)).toBeUndefined()
+})
+
+test('rejects moving an awaited value past an earlier call', () => {
+  const original = `
+    import { expect } from 'vitest'
+    async function check() { expect([next(), (await result).message]).toEqual(expected) }
+  `
+  const candidate = `
+    import { expect } from 'vitest'
+    async function check() {
+      const observed = await result
+      if (!(observed instanceof Error)) { throw new Error('Expected an error') }
+      expect([next(), observed.message]).toEqual(expected)
+    }
+  `
+
+  expect(guardedMigrationDifference(original, candidate)).toBeDefined()
+})
+
+test('keeps the original assertion as the only action of a guarded loop', () => {
+  const original = `
+    import { expect } from 'vitest'
+    for (const value of values) expect(lookup(value)).toBe(value)
+  `
+  const candidate = `
+    import { expect } from 'vitest'
+    for (const value of values) {
+      if (typeof value !== 'string') { throw new Error('Missing fixture name') }
+      expect(lookup(value)).toBe(value)
+    }
+  `
+
+  expect(guardedMigrationDifference(original, candidate)).toBeUndefined()
+  expect(
+    guardedMigrationDifference(
+      original,
+      candidate.replace(
+        'expect(lookup(value))',
+        'touch(value); expect(lookup(value))',
+      ),
+    ),
+  ).toBeDefined()
+})

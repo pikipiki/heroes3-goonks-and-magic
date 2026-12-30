@@ -1,14 +1,14 @@
 import { expect as expectInteraction, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { reportScroll } from './browser-signal-fixtures.mjs'
-import { pressStaleButton } from './mobile-game-fixtures.mjs'
+import { reportScroll } from './browser-signal-fixtures.mts'
+import { pressStaleButton } from './mobile-game-fixtures.mts'
 import {
   installMobileEnv,
   sampleMapState,
   sendState,
   setElementSize,
-} from './mobile-fixtures.mjs'
+} from './mobile-fixtures.mts'
 import {
   controlPointerCapture,
   gameNavigation,
@@ -16,7 +16,7 @@ import {
   gameShell,
   playerControls,
   touchGestures,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 
 let environment
 let app

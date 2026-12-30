@@ -13,12 +13,12 @@ import {
   shortCode,
   simulateClock,
   storageKey,
-} from './hosted-turn-notifications-fixtures.mjs'
+} from './hosted-turn-notifications-fixtures.mts'
 import {
   deletionDialog,
   enterCode,
   submitHostedCode,
-} from './hosted-player-fixtures.mjs'
+} from './hosted-player-fixtures.mts'
 
 interface AnswersFixture {
   preview?: () => unknown

@@ -3,3 +3,9 @@ export interface GuardEdit {
   readonly end: number
   readonly text: string
 }
+
+export interface TrustedInitialCalls {
+  readonly expect: boolean
+  readonly assert: boolean
+  readonly within: boolean
+}

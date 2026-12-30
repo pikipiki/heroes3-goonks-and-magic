@@ -4,7 +4,7 @@ import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
 import { setLanguage } from '../../generated/web/i18n.mjs'
 import { createSavedGames } from '../../generated/web/saved-games.mjs'
 import { disposeMaterialRoot } from '../../web/ui/mui-runtime.mjs'
-import { setupUser } from './mobile-user-fixtures.mjs'
+import { setupUser } from './mobile-user-fixtures.mts'
 import type { SavedGamesScreen } from '../../src/browser/saved-games.types.mjs'
 
 const SAVES = {

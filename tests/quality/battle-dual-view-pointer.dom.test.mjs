@@ -6,13 +6,13 @@ import {
   releaseViews,
   readyCanvas,
   size,
-} from './battle-dual-view-fixtures.mjs'
+} from './battle-dual-view-fixtures.mts'
 import {
   changePageVisibility,
   losePointerCapture,
   signalWindow,
-} from './browser-signal-fixtures.mjs'
-import { touchGestures } from './mobile-user-fixtures.mjs'
+} from './browser-signal-fixtures.mts'
+import { touchGestures } from './mobile-user-fixtures.mts'
 
 const painters = vi.hoisted(() => ({
   floor: vi.fn(),

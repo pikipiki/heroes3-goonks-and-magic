@@ -1,0 +1,31 @@
+{
+  "tests/era-roster-options.test.mjs": {
+    "sourceSha256": "ff8a848b3476df25a03dd7b3e189b62dd3b3123bc29029d6f860e36379aea324",
+    "targetSha256": "4cb1175ed81df07aae81ba2e1d22205158f1b6f946f84ff6d6978bb81893cf15",
+    "tests": 3,
+    "assertions": {
+      "strict.default": 2,
+      "strict.equal": 3,
+      "strict.deepEqual": 1,
+      "strict.throws": 6
+    }
+  },
+  "tests/era-starting-level-rules-native.test.mjs": {
+    "sourceSha256": "17b9d135bab494939db7b92d2c834e0d2e63f7a38d4c06202cc1c414725d0217",
+    "previousTypedSha256": "5eaafc0b2c7b906c1641708184f7596c15b88e8cf0255c1544c8e062a93a66db",
+    "targetSha256": "194037cda4fcf9b17db6559f6d8147dd1a050c44cc62a2c29eeaf84eb2f881b9",
+    "tests": 1,
+    "assertions": {
+      "strict.equal": 7
+    }
+  },
+  "tests/era-wog-options-native.test.mjs": {
+    "sourceSha256": "1ae28580b56670d1c7de6671efdde54cf3e7911eb7e147b1550a8965abdef2bc",
+    "previousTypedSha256": "61dc4b93b64bee84e29e0ea3b0e8519d2543399c0610b9f18267969484bc8a30",
+    "targetSha256": "4fb67136b30ea4e7b2d9a4457d7714090eb7a1cbbef792be72894d2269e2adb1",
+    "tests": 3,
+    "assertions": {
+      "strict.default": 27
+    }
+  }
+}

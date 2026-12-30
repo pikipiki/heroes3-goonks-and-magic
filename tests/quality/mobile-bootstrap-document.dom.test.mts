@@ -1,9 +1,9 @@
 import { screen, within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { mobileShell } from './battle-player-fixtures.mjs'
-import { announceDocumentReady } from './browser-signal-fixtures.mjs'
-import { installMobileEnv } from './mobile-fixtures.mjs'
+import { mobileShell } from './battle-player-fixtures.mts'
+import { announceDocumentReady } from './browser-signal-fixtures.mts'
+import { installMobileEnv } from './mobile-fixtures.mts'
 
 let environment: ReturnType<typeof installMobileEnv>
 

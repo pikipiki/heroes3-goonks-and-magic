@@ -1,7 +1,7 @@
 import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
-import { sendState } from './mobile-fixtures.mjs'
-import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+import { sendState } from './mobile-fixtures.mts'
+import { closeGame, openGame } from './mobile-game-fixtures.mts'
 
 let environment: Awaited<ReturnType<typeof openGame>>['env']
 let app: HTMLElement

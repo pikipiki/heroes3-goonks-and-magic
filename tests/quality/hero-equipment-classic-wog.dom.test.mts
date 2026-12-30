@@ -5,7 +5,7 @@ import {
   mountEquipment,
   pikemen,
 } from './hero-equipment-variant-fixtures.mjs'
-import { playerControls } from './mobile-user-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mts'
 
 const actionNames: [RegExp, undefined, RegExp] = [
   /^(?:Hold in reserve|Garder en réserve)/u,

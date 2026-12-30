@@ -9,7 +9,7 @@ import * as uiComponents from '../../src/components/material/components.mjs'
 import UpwardSelect from '../../src/components/material/UpwardSelect/UpwardSelect.mjs'
 import { VerticalTabs } from '../../src/components/material/VerticalTabs/VerticalTabs.js'
 import { SplitButton } from '../../src/components/material/SplitButton/SplitButton.js'
-import { signalWindow } from './browser-signal-fixtures.mjs'
+import { signalWindow } from './browser-signal-fixtures.mts'
 import { reactPlayer, inReact } from './react-player-fixtures.mjs'
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true

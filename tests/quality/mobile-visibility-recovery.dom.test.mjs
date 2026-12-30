@@ -2,14 +2,14 @@ import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import {
   changePageVisibility,
   reportScroll,
-} from './browser-signal-fixtures.mjs'
+} from './browser-signal-fixtures.mts'
 import {
   sampleMapState,
   sendState,
   setElementSize,
-} from './mobile-fixtures.mjs'
-import { closeGame, openGame } from './mobile-game-fixtures.mjs'
-import { topBar } from './mobile-user-fixtures.mjs'
+} from './mobile-fixtures.mts'
+import { closeGame, openGame } from './mobile-game-fixtures.mts'
+import { topBar } from './mobile-user-fixtures.mts'
 
 let environment
 let application

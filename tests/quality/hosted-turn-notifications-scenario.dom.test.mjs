@@ -15,8 +15,8 @@ import {
   shortCode,
   storageKey,
   simulateClock,
-} from './hosted-turn-notifications-fixtures.mjs'
-import { enterCode, submitHostedCode } from './hosted-player-fixtures.mjs'
+} from './hosted-turn-notifications-fixtures.mts'
+import { enterCode, submitHostedCode } from './hosted-player-fixtures.mts'
 
 beforeEach(() => {
   simulateClock()

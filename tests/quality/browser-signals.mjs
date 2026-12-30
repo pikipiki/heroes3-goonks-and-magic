@@ -11,7 +11,7 @@ import {
 
 export const signalBaseline = 'tests/quality/browser-signal-baseline.json'
 const migrationRegistry = 'docs/typescript-migration/inventory-current.json'
-const signalModule = /(?:^|\/)browser-signal-fixtures\.mjs$/u
+const signalModule = /(?:^|\/)browser-signal-fixtures\.m[jt]s$/u
 const lintedTest = /\.dom\.test\.m[jt]s$/u
 const linter = new Linter()
 

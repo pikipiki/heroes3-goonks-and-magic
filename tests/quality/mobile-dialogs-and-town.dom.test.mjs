@@ -1,13 +1,13 @@
 import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
-import { sendState } from './mobile-fixtures.mjs'
-import { failImage, requestArmySheet } from './browser-signal-fixtures.mjs'
+import { sendState } from './mobile-fixtures.mts'
+import { failImage, requestArmySheet } from './browser-signal-fixtures.mts'
 import {
   closeGame,
   finishTransition,
   openGame,
   pressStaleButton,
-} from './mobile-game-fixtures.mjs'
+} from './mobile-game-fixtures.mts'
 import { creature, hallFrame } from './recruitment-fixtures.mts'
 
 let env

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { heroExchangeState, pikemen } from './hero-exchange-fixtures.mjs'
+import { heroExchangeState, pikemen } from './hero-exchange-fixtures.mts'
 import { otherDialogs, playExchange } from './hero-exchange-player-fixtures.mjs'
 
 function deliverDeferredControl(panel, previousControl) {

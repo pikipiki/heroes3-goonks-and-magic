@@ -3,7 +3,7 @@ import goonkPortraits from '../../web/goonk-hd-portraits-data.mjs'
 import castlePortraits from '../../web/castle-hd-portraits-data.mjs'
 import factionPortraits from '../../web/faction-hd-portraits-data.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
-import { announceGameEvent } from './browser-signal-fixtures.mjs'
+import { announceGameEvent } from './browser-signal-fixtures.mts'
 
 const defaultLanguage = localeSession.language
 

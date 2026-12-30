@@ -12,7 +12,7 @@ import {
   createNoopSharpMock,
   writeJsonFile,
   writeTextFile,
-} from './scripts-tum-fixtures.mjs'
+} from './scripts-tum-fixtures.mts'
 
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
 

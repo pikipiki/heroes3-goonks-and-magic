@@ -7,7 +7,7 @@ import {
   messageState,
   mountDialog,
   stubCanvasContext,
-} from './dialog-presentation-fixtures.mjs'
+} from './dialog-presentation-fixtures.mts'
 
 const mocks = vi.hoisted(() => ({
   progressionUpdate: vi.fn(() => false),

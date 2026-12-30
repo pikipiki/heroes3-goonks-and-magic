@@ -1,7 +1,7 @@
 import { userEvent, within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { reportScroll, signalWindow } from './browser-signal-fixtures.mjs'
+import { reportScroll, signalWindow } from './browser-signal-fixtures.mts'
 import {
   canvasContext,
   hallDouble,

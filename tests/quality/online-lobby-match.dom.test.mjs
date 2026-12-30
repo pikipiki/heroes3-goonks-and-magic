@@ -3,12 +3,12 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { createOnlineLobby } from '../../web/online-lobby.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
-import { sendLateEvent } from './browser-signal-fixtures.mjs'
+import { sendLateEvent } from './browser-signal-fixtures.mts'
 import {
   chooseOption,
   materialField,
   playerControls,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 
 afterEach(() => {
   vi.useRealTimers()

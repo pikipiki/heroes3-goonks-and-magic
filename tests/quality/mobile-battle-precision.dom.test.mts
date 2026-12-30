@@ -9,18 +9,18 @@ import {
   captureTouches,
   mobileScene,
   mobileShell,
-} from './battle-player-fixtures.mjs'
+} from './battle-player-fixtures.mts'
 import {
   openBattleSurface,
   tapBattleCell,
-} from './mobile-battle-surface-fixtures.mjs'
+} from './mobile-battle-surface-fixtures.mts'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import {
   installMobileEnv,
   sendState,
   setElementSize,
-} from './mobile-fixtures.mjs'
+} from './mobile-fixtures.mts'
 
 let env: ReturnType<typeof installMobileEnv>
 let root: ReturnType<typeof mobileShell>

@@ -17,11 +17,11 @@ import {
 import { verifyStorageBoundaries } from './opfs-bridge-worker-cases.mts'
 import { verifyStorageMetadata } from './opfs-bridge-metadata.mjs'
 import { verifyStorageMount } from './opfs-bridge-mount-cases.mjs'
-import { verifyStorageContention } from './opfs-bridge-contention.mjs'
+import { verifyStorageContention } from './opfs-bridge-contention.mts'
 import { verifyStorageProtocol } from './opfs-bridge-protocol.mjs'
 import { verifyStoragePersistedFiles } from './opfs-bridge-persisted-files.mjs'
 import { verifyStoragePermissionLoss } from './opfs-bridge-permission-loss.mjs'
-import { verifyStorageMetadataRace } from './opfs-bridge-metadata-race.mjs'
+import { verifyStorageMetadataRace } from './opfs-bridge-metadata-race.mts'
 
 const workerPath = fileURLToPath(
   new URL('../vcmi-wasm/lib/html5/opfs-worker.js', import.meta.url),

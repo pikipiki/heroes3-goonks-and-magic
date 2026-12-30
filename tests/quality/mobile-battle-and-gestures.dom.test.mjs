@@ -10,20 +10,20 @@ import {
   changePageVisibility,
   changeStorageElsewhere,
   signalWindow,
-} from './browser-signal-fixtures.mjs'
+} from './browser-signal-fixtures.mts'
 import { buildRichBattleState } from './mobile-battle-fixtures.mts'
-import { openBattleSurface } from './mobile-battle-surface-fixtures.mjs'
-import { sendState, setElementSize } from './mobile-fixtures.mjs'
+import { openBattleSurface } from './mobile-battle-surface-fixtures.mts'
+import { sendState, setElementSize } from './mobile-fixtures.mts'
 import {
   editUnrelatedField,
   controlPointerCapture,
   touchGestures,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 import {
   closeGame,
   openGame,
   pressStaleButton,
-} from './mobile-game-fixtures.mjs'
+} from './mobile-game-fixtures.mts'
 
 let env
 let root

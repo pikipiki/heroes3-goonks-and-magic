@@ -1,12 +1,12 @@
 import { afterAll, beforeAll, expect, it } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mts'
-import { openBattleSurface } from './mobile-battle-surface-fixtures.mjs'
-import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+import { openBattleSurface } from './mobile-battle-surface-fixtures.mts'
+import { closeGame, openGame } from './mobile-game-fixtures.mts'
 import {
   controlPointerCapture,
   touchGestures,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 
 let environment: Awaited<ReturnType<typeof openGame>>['env']
 let app: HTMLElement

@@ -1,9 +1,9 @@
 import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
-import { sendState } from './mobile-fixtures.mjs'
-import { closeGame, openGame } from './mobile-game-fixtures.mjs'
-import { playerControls } from './mobile-user-fixtures.mjs'
+import { sendState } from './mobile-fixtures.mts'
+import { closeGame, openGame } from './mobile-game-fixtures.mts'
+import { playerControls } from './mobile-user-fixtures.mts'
 import { controlNetworkLimits } from './network-limit-fixture.mts'
 import { creature } from './recruitment-fixtures.mts'
 

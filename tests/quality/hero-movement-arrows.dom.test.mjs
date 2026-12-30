@@ -4,7 +4,7 @@ import {
   heroMovementNode,
   watchHeroMovement,
 } from '../../web/hero-movement.mjs'
-import { setElementSize } from './mobile-fixtures.mjs'
+import { setElementSize } from './mobile-fixtures.mts'
 
 const available = 323
 const arrowsWidth = 80

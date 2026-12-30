@@ -1,5 +1,5 @@
 import { screen, userEvent } from 'storybook/test'
-import { setElementSize } from './mobile-fixtures.mjs'
+import { setElementSize } from './mobile-fixtures.mts'
 import { it, expect, vi, afterEach } from 'vitest'
 import { useRailChrome } from '../../web/ui/rail-chrome.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'

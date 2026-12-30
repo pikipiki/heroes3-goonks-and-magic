@@ -5,8 +5,8 @@ import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import {
   openBattleSurface,
   tapBattleCell,
-} from './mobile-battle-surface-fixtures.mjs'
-import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+} from './mobile-battle-surface-fixtures.mts'
+import { closeGame, openGame } from './mobile-game-fixtures.mts'
 
 let environment: Awaited<ReturnType<typeof openGame>>['env']
 

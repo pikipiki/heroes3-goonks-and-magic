@@ -51,7 +51,7 @@ function tintedMask(
 }
 
 export function paintBuildingOutline(
-  ctx: CanvasRenderingContext2D,
+  ctx: Pick<CanvasRenderingContext2D, 'drawImage'>,
   picture: OutlinedPicture,
   left: number,
   top: number,

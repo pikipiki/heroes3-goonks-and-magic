@@ -1140,7 +1140,7 @@
     "tests/tum-browser-fixtures.test.mts": {
       "80a6592243fa95f306e4c8aef50950bcc9e15ee963d51ee537d56699898bfa40": 1
     },
-    "tests/wasm-constant.test.mjs": {
+    "tests/wasm-constant.test.mts": {
       "49986e33fa68851ba608382f3fc5bbdbd44c17cab099c0ee7f2d8de11aae0cb3": 1
     },
     "work/browser-tests/adibou-dwelling-native-e2e.mjs": {

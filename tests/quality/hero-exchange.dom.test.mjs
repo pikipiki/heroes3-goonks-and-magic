@@ -1,13 +1,13 @@
 import { screen, within } from 'storybook/test'
 import { expect, it } from 'vitest'
-import { exchangePlayer } from './exchange-player-fixtures.mjs'
+import { exchangePlayer } from './exchange-player-fixtures.mts'
 import { canvasContext, pikeman } from './creature-presentation-fixtures.mjs'
 import {
   emptyStack,
   heroExchangeState,
   mountExchange,
   pikemen,
-} from './hero-exchange-fixtures.mjs'
+} from './hero-exchange-fixtures.mts'
 import { passTime } from './simulated-time-fixture.mts'
 
 it('reveals only compatible equipment slots and waits for the destination artifact', async () => {

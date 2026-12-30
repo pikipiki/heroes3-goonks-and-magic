@@ -8,13 +8,13 @@ import {
   mountJoinWithAlerts,
   shortCode,
   simulateClock,
-} from './hosted-turn-notifications-fixtures.mjs'
+} from './hosted-turn-notifications-fixtures.mts'
 import {
   enterCode,
   invitationCode,
   personalCode,
-} from './hosted-player-fixtures.mjs'
-import { playerControls } from './mobile-user-fixtures.mjs'
+} from './hosted-player-fixtures.mts'
+import { playerControls } from './mobile-user-fixtures.mts'
 
 const wording = {
   fr: {

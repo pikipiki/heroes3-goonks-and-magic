@@ -13,9 +13,23 @@ const ROOT_NODE_TEST = /^tests\/[a-z\d_.-]+\.test\.mts$/u
 const ROOT_REQUIRED_VALUE = '../src/browser/required-value.mts'
 const REQUIRED_VALUE = '../../src/browser/required-value.mts'
 const QUALITY_TEST = /^tests\/quality\/[a-z\d_.-]+\.test\.mts$/u
-const REPLAYED_QUALITY_TOOLS = new Set([
+const REPLAYED_TOOLS = new Set([
+  'tests/quality/army-panel-fixtures.mts',
+  'tests/quality/battle-player-fixtures.mts',
+  'tests/quality/check-dom-css.mts',
+  'tests/quality/check-format.mts',
+  'tests/quality/dialog-presentation-fixtures.mts',
+  'tests/quality/exchange-player-fixtures.mts',
+  'tests/quality/g2-coverage-fixture.mts',
+  'tests/quality/hero-exchange-fixtures.mts',
+  'tests/quality/hosted-turn-notifications-fixtures.mts',
+  'tests/quality/mobile-battle-surface-fixtures.mts',
+  'tests/quality/mobile-fixtures.mts',
+  'tests/quality/mobile-user-fixtures.mts',
   'tests/quality/qualification-fixtures.mts',
+  'tests/quality/town-menu-player-fixtures.mts',
   'tests/quality/vitest.storybook.config.mts',
+  'work/browser-tests/retry-browser-crash.mts',
 ])
 
 function requiredImport(
@@ -112,11 +126,10 @@ export function additionalRequiredGuardEdits(
   target: string,
   insideAssertion: (node: Node) => boolean,
 ): GuardEdit[] {
-  const replayedQualityTool = REPLAYED_QUALITY_TOOLS.has(target)
+  const replayedTool = REPLAYED_TOOLS.has(target)
   const replayedScriptTool = target === 'scripts/check-migration-handover.mts'
   const rootNodeTest = ROOT_NODE_TEST.test(target)
-  const testGate =
-    QUALITY_TEST.test(target) || replayedQualityTool || rootNodeTest
+  const testGate = QUALITY_TEST.test(target) || replayedTool || rootNodeTest
   if (!replayedScriptTool && !testGate) {
     return []
   }
@@ -155,14 +168,20 @@ export function additionalRequiredGuardEdits(
     end: declaration.getEnd(),
     text: '',
   }
-  const inlined = calls.map((call) => {
+  const inlined = calls.flatMap((call): GuardEdit[] => {
     const [value] = call.arguments
-    const text = value?.getText(proposed) ?? ''
+    if (value === undefined) {
+      return []
+    }
 
-    const start = call.getStart(proposed)
-    const finish = call.getEnd()
-
-    return { start, end: finish, text }
+    return [
+      {
+        start: call.getStart(proposed),
+        end: value.getStart(proposed),
+        text: '',
+      },
+      { start: value.getEnd(), end: call.getEnd(), text: '' },
+    ]
   })
 
   return [strip, ...inlined]

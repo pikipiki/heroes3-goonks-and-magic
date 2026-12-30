@@ -13,12 +13,12 @@ import {
   shortCode,
   storageKey,
   simulateClock,
-} from './hosted-turn-notifications-fixtures.mjs'
+} from './hosted-turn-notifications-fixtures.mts'
 import {
   enterCode,
   loadingNotice,
   submitHostedCode,
-} from './hosted-player-fixtures.mjs'
+} from './hosted-player-fixtures.mts'
 
 let mounted
 

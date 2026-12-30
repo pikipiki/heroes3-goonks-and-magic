@@ -8,7 +8,7 @@ import {
   buildLodArchive,
   writeJsonFile,
   writeTextFile,
-} from './scripts-tum-fixtures.mjs'
+} from './scripts-tum-fixtures.mts'
 
 function buildFormat1Data() {
   const rowOffsets = Buffer.alloc(4)

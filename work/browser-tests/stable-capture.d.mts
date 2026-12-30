@@ -1,15 +1,23 @@
-import type { Browser, BrowserType, LaunchOptions, Page } from 'playwright-core'
+import type { LaunchOptions, Page } from 'playwright-core'
 
 export declare const stableCaptureArgs: Readonly<
   Record<string, readonly string[]>
 >
 export declare const hoveredControl: string
-export function launchForCapture(
-  engine: BrowserType,
+export interface CapturePage<Image> {
+  mouse: Pick<Page['mouse'], 'move'>
+  getByTestId(identifier: RegExp): {
+    getAttribute(name: string): Promise<string | null>
+  }
+  screenshot(options?: Parameters<Page['screenshot']>[0]): Promise<Image>
+}
+
+export function launchForCapture<Result>(
+  engine: { name(): string; launch(options: LaunchOptions): Result },
   options?: LaunchOptions,
-): Promise<Browser>
-export function captureWithoutHover(
-  page: Page,
-  options: Parameters<Page['screenshot']>[0],
+): Result
+export function captureWithoutHover<Image>(
+  page: CapturePage<Image>,
+  options?: Parameters<Page['screenshot']>[0],
   attempts?: number,
-): Promise<Buffer>
+): Promise<Image>

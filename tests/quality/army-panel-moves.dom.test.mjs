@@ -3,7 +3,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { renderArmyPanel } from '../../web/army-panel.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
-import { mountArmy } from './army-panel-fixtures.mjs'
+import { mountArmy } from './army-panel-fixtures.mts'
 
 afterEach(() => {
   vi.useRealTimers()

@@ -9,8 +9,8 @@ from native_partition_reconcile import map_metrics, reconcile_empty, reconcile_m
 
 LOTS = {
     'vitest-config': ('tests/quality/vitest.config.mts', 'generic-vitest-config-native.test.mjs', ('tests/quality/covered-modules.mts',)),
-    'storybook': ('tests/quality/vitest.storybook.config.mjs', 'storybook-config-native.mjs', ('tests/quality/.storybook/main.mjs',)),
-    'config': ('prettier.config.mts', 'generic-config-coverage.test.mjs', ()),
+    'storybook': ('tests/quality/vitest.storybook.config.mts', 'storybook-config-native.mts', ('tests/quality/.storybook/main.mjs',)),
+    'config': ('prettier.config.mts', 'generic-config-coverage.test.mts', ()),
     'rule-timeout': ('tests/quality/no-set-timeout.mts', 'generic-coverage-rule.test.mjs', ('tests/quality/restrict-identifier.mjs',)),
     'rule-effect': ('tests/quality/no-use-effect.mts', 'generic-coverage-rule.test.mjs', ('tests/quality/restrict-identifier.mjs',)),
 }

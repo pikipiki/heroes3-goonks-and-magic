@@ -46,7 +46,7 @@ export function createPictures() {
 }
 
 export function drawTownBuilding(
-  ctx: CanvasRenderingContext2D,
+  ctx: Pick<CanvasRenderingContext2D, 'drawImage'>,
   picture: HTMLImageElement,
   building: Rect & { readonly crop: SpriteCrop | undefined },
 ) {
@@ -72,7 +72,7 @@ export function drawTownBuilding(
 }
 
 export function drawBackground(
-  ctx: CanvasRenderingContext2D,
+  ctx: Pick<CanvasRenderingContext2D, 'drawImage'>,
   picture: HTMLImageElement,
   width: number,
   height: number,
