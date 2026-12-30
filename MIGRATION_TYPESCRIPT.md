@@ -19,11 +19,12 @@ Il reste 1043 fichiers JavaScript actifs sur `main`.
 pour un paquet et un pilote identiques. Les archives ont été vérifiées.
 Le reçu Safari est `18127775339`.
 
-Le regroupement sur la publication vérifiée intègre 31 ports et
-compte 1012 fichiers JavaScript actifs. Le report de style hérité
-a récupéré sept suites de la sixième vague après rejeu. La
-[septième vague](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52655053064)
-est lancée. Les vagues 8 à 10 ont des sélections distinctes et
+Le regroupement sur la publication vérifiée intègre 44 ports et
+compte 999 fichiers JavaScript actifs. Le report de style hérité
+a récupéré sept suites de la sixième vague après rejeu. Le premier
+passage de la septième vague valide quatre suites et 22 cas identiques.
+[Le premier groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52659517025)
+est lancé. Les vagues 8 à 10 ont des sélections distinctes et
 attendent les reçus de la vague précédente.
 La branche des vagues `migration/zero-js-tools-ready-261229` pointe sur
 `bf48ba545`. Les types des

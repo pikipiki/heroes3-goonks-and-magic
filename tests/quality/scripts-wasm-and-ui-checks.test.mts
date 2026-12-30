@@ -9,8 +9,8 @@ import {
 } from '../../scripts/check-ui-components.mjs'
 import { exportedI32Constant } from '../../scripts/wasm-constant.mjs'
 
-function encodeLebUnsigned(value) {
-  const out = []
+function encodeLebUnsigned(value: number): number[] {
+  const out: number[] = []
   let remaining = value
 
   do {
@@ -26,11 +26,11 @@ function encodeLebUnsigned(value) {
   return out
 }
 
-function section(kind, payload) {
+function section(kind: number, payload: number[]): number[] {
   return [kind, ...encodeLebUnsigned(payload.length), ...payload]
 }
 
-function wasmModule(sections) {
+function wasmModule(sections: number[][]): Uint8Array {
   return Uint8Array.from([
     0x00,
     0x61,
@@ -44,7 +44,7 @@ function wasmModule(sections) {
   ])
 }
 
-function exportSection(entries) {
+function exportSection(entries: [string, number, number][]): number[] {
   const payload = [...encodeLebUnsigned(entries.length)]
 
   for (const [name, kind, index] of entries) {
@@ -61,7 +61,7 @@ function exportSection(entries) {
   return section(7, payload)
 }
 
-function codeSection(bodies) {
+function codeSection(bodies: number[][]): number[] {
   const payload = [...encodeLebUnsigned(bodies.length)]
 
   for (const body of bodies) {
@@ -234,7 +234,7 @@ it('detects UI library, MUI-only, native action and !important violations', () =
     'scripts/other.mjs': 'const ok = true',
   }
 
-  const read = (file) => files[file]
+  const read: (file: keyof typeof files) => string = (file) => files[file]
 
   const list = Object.keys(files)
 
@@ -274,7 +274,8 @@ it('checks native JSX in TypeScript without mistaking type parameters for markup
       'export const Modal = () => <Dialog><Box value={useState<number>(0)} /></Dialog>',
   }
 
-  const readSource = (file) => sources[file]
+  const readSource: (file: keyof typeof sources) => string = (file) =>
+    sources[file]
 
   expect(muiOnlyViolations(Object.keys(sources), readSource)).toEqual([
     'src/components/game/Box/Box.tsx',

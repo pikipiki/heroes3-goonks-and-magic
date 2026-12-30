@@ -7,7 +7,7 @@ import { sendState, setElementSize } from './mobile-fixtures.mjs'
 import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 import { touchGestures } from './mobile-user-fixtures.mjs'
 
-let environment
+let environment: Awaited<ReturnType<typeof openGame>>['env']
 
 afterEach(() => closeGame(environment))
 

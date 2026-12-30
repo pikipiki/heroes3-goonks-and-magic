@@ -3,16 +3,17 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { bindPress, protectTouchClicks } from '../../web/mobile-press.mjs'
 import { guardOnlineNameKeyboard } from '../../web/online-login.mjs'
 import { setupUser } from './mobile-user-fixtures.mjs'
+import type { Mock } from 'vitest'
 
 afterEach(() => {
   vi.restoreAllMocks()
   document.body.replaceChildren()
 })
 
-async function pressKey(button, key) {
-  const strokes = []
+async function pressKey(button: HTMLElement, key: string): Promise<Event[]> {
+  const strokes: Event[] = []
 
-  const record = (stroke) => strokes.push(stroke)
+  const record: (stroke: Event) => number = (stroke) => strokes.push(stroke)
 
   for (const type of ['keydown', 'keyup'])
     window.addEventListener(type, record, true)
@@ -28,10 +29,13 @@ async function pressKey(button, key) {
   return strokes
 }
 
-const reachButton = (strokes) =>
+const reachButton: (strokes: Event[]) => boolean = (strokes) =>
   strokes.every(({ defaultPrevented }) => !defaultPrevented)
 
-function mountKeyboardBoundary(markup) {
+function mountKeyboardBoundary(markup: string): {
+  root: HTMLElement
+  engineKeys: Mock<(event: Event) => void>
+} {
   const root = document.createElement('main')
 
   root.id = 'mobile-app'
@@ -39,11 +43,13 @@ function mountKeyboardBoundary(markup) {
   document.body.append(root)
   guardOnlineNameKeyboard({
     document,
-    addEventListener: (type, handler) =>
-      root.addEventListener(type, handler, true),
+    addEventListener: (
+      type: string,
+      handler: EventListenerOrEventListenerObject,
+    ): void => root.addEventListener(type, handler, true),
   })
 
-  const engineKeys = vi.fn((event) => event.preventDefault())
+  const engineKeys = vi.fn((event: Event): void => event.preventDefault())
 
   root.addEventListener('keydown', engineKeys, true)
   root.addEventListener('keyup', engineKeys, true)
@@ -72,12 +78,12 @@ it('keeps focused army actions independent of the engine key handler', async () 
   const { root, engineKeys } = mountKeyboardBoundary(
     '<div class="hero-army-dock-tools"><button>More</button></div><button>Other</button>',
   )
-  const more = screen.getByRole('button', { name: 'More' })
+  const more = screen.getByRole<HTMLButtonElement>('button', { name: 'More' })
   const outside = screen.getByRole('button', { name: 'Other' })
 
   protectTouchClicks(root)
 
-  const opened = vi.fn()
+  const opened = vi.fn<() => void>()
 
   bindPress(more, opened)
 

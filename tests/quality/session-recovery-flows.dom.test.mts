@@ -226,7 +226,14 @@ it('uses no-op restart and menu callbacks by default', () => {
     clock: () => now,
   })
 
-  const state = (extra) => ({
+  const state = (extra?: {
+    selectedIndex: number
+  }): {
+    mode: string
+    lobbyReady: boolean
+    maps: { index: number; name: string }[]
+    selectedIndex?: number
+  } => ({
     mode: 'load',
     lobbyReady: true,
     maps: [{ index: 2, name: 'quest.vsgm1' }],

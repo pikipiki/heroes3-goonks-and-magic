@@ -10,7 +10,7 @@ import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 const battle = buildRichBattleState()
 const actor = battle.activeUnit
 const destination = { hex: 56, x: 256, y: 238, reachable: true }
-let environment
+let environment: Awaited<ReturnType<typeof openGame>>['env']
 
 afterEach(() => closeGame(environment))
 

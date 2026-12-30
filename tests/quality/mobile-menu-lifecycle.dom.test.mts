@@ -3,8 +3,8 @@ import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { sendState } from './mobile-fixtures.mjs'
 import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 
-let environment
-let app
+let environment: Awaited<ReturnType<typeof openGame>>['env']
+let app: HTMLElement
 
 beforeAll(async () => {
   const game = await openGame()
@@ -15,13 +15,13 @@ beforeAll(async () => {
 
 afterAll(() => closeGame(environment))
 
-const difficulties = () =>
+const difficulties: () => HTMLElement[] = () =>
   within(app).queryAllByRole('radio', {
     hidden: true,
     name: /^(?:Facile|Normale|Difficile|Expert|Impossible)/u,
   })
 
-const newGame = () =>
+const newGame: () => HTMLElement[] = () =>
   screen.queryAllByRole('button', { name: 'Nouvelle aventure' })
 
 it('unmounts the scenario controls during play and rebuilds them on return', async () => {

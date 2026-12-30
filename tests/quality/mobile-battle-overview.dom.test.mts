@@ -13,7 +13,7 @@ import {
   setElementSize,
 } from './mobile-fixtures.mjs'
 
-let environment
+let environment: ReturnType<typeof installMobileEnv>
 
 afterEach(() => {
   installScreenComponents().dispose()

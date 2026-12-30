@@ -7,7 +7,7 @@ import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
 
 const CONFIRM = '✓ Confirm'
-let environment
+let environment: Awaited<ReturnType<typeof openGame>>['env']
 
 afterEach(() => closeGame(environment))
 
@@ -20,7 +20,8 @@ it('confirms the battle result once and returns to the map after the native rece
 
   const command = environment.runtime._vcmiMobileCommand
 
-  const result = () => screen.queryByRole('heading', { name: 'Victory' })
+  const result: () => HTMLElement | null = () =>
+    screen.queryByRole('heading', { name: 'Victory' })
 
   const confirm = () => player.button(/Confirm|Sending|Waiting/u)
 

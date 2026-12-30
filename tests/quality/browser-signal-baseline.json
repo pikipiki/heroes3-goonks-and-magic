@@ -24,7 +24,7 @@
   "tests/quality/mobile-battle-and-gestures.dom.test.mjs": 6,
   "tests/quality/mobile-battle-blur-move.dom.test.mts": 1,
   "tests/quality/mobile-battle-initial-snapshot.dom.test.mjs": 3,
-  "tests/quality/mobile-battle-result-receipt.dom.test.mjs": 1,
+  "tests/quality/mobile-battle-result-receipt.dom.test.mts": 1,
   "tests/quality/mobile-battle-surface-fixtures.mjs": 1,
   "tests/quality/mobile-battle-touch-boundary.dom.test.mjs": 7,
   "tests/quality/mobile-battle-vertical-plane.dom.test.mjs": 1,

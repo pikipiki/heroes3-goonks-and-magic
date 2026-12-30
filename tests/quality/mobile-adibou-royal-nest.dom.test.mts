@@ -7,7 +7,7 @@ import { playerControls } from './mobile-user-fixtures.mjs'
 import { controlNetworkLimits } from './network-limit-fixture.mjs'
 import { creature } from './recruitment-fixtures.mts'
 
-let environment
+let environment: Awaited<ReturnType<typeof openGame>>['env']
 
 afterEach(() => closeGame(environment))
 

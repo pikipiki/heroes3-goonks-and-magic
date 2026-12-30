@@ -1463,7 +1463,6 @@
   "tests/quality/scripts-tum-fixtures.mjs goonk/simpleReturns": 2,
   "tests/quality/scripts-ui-review.test.mjs goonk/namedConditions": 1,
   "tests/quality/scripts-ui-review.test.mjs goonk/namedSteps": 1,
-  "tests/quality/scripts-wasm-and-ui-checks.test.mjs goonk/simpleReturns": 1,
   "tests/quality/session-recovery-fixtures.mjs goonk/plainReturnedObjects": 4,
   "tests/quality/spell-names.dom.test.mjs goonk/namedSteps": 4,
   "tests/quality/spell-names.dom.test.mjs goonk/plainReturnedObjects": 1,
@@ -2477,5 +2476,6 @@
   "work/browser-tests/qualify-campaign-bonus-action.mts goonk/plainReturnedObjects": 1,
   "work/browser-tests/remaining-g2-actions.mts goonk/simpleReturns": 1,
   "work/browser-tests/remaining-g2-actions.mts goonk/plainReturnedObjects": 2,
-  "tests/quality/scripts-era-bridge-bank-helpers.test.mts goonk/plainReturnedObjects": 2
+  "tests/quality/scripts-era-bridge-bank-helpers.test.mts goonk/plainReturnedObjects": 2,
+  "tests/quality/scripts-wasm-and-ui-checks.test.mts goonk/simpleReturns": 1
 }

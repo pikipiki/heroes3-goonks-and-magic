@@ -2336,3 +2336,12 @@ sur cette préparation. Quatre essais d’anciens candidats des échanges
 de héros restent différés sur des erreurs strictes, dont la nullabilité
 du DOM et des doublures Canvas partielles. Attendre les résultats de
 la septième vague pour la consolidation.
+
+Le premier passage de la septième vague a terminé ses 50 réponses
+avec [le dernier groupe réconcilié](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52657269790).
+Quatre suites et 22 cas passent. Le témoin tactile avait déjà rejoint
+la branche. Les trois autres suites ont rejoué 20 cas identiques sur
+la base de regroupement. Dix suites mobiles de la passe mécanique
+gardent chacune leur cas. La préparation compte 44 ports et
+999 fichiers JavaScript actifs. Le [premier groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52659517025)
+tourne. Le lot complet reste à regrouper et à qualifier.

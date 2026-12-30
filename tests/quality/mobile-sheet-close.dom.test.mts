@@ -9,7 +9,7 @@ import {
   sendState,
 } from './mobile-fixtures.mjs'
 
-let environment
+let environment: ReturnType<typeof installMobileEnv>
 
 afterEach(() => {
   vi.clearAllTimers()
