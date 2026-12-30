@@ -8,7 +8,10 @@ import {
   virtualProject,
 } from './mechanical-typescript-project.mts'
 
-const FILENAME = resolve(import.meta.dirname, 'mobile-fixtures.mts')
+const FILENAME = resolve(
+  import.meta.dirname,
+  'hero-equipment-army-fixtures.mts',
+)
 const SOURCE = `import { createMapSettings } from '../../web/map-settings.mjs'
 void createMapSettings
 `
@@ -24,8 +27,10 @@ test('includes the tracked local declaration behind an imported signature', () =
 
   const references = referenceSignatures(source, project)
 
-  expect(references['tests/quality/mobile-fixtures.d.mts']).toContain(
-    'export function setElementSize(',
+  expect(
+    references['tests/quality/hero-equipment-army-fixtures.d.mts'],
+  ).toContain(
+    'export function setupArmyEquipment(language?: string): ArmyEquipmentFixture',
   )
   expect(references['../../web/map-settings.mjs']).toContain(
     'PreferenceStorage',

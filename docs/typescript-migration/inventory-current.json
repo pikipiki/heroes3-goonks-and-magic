@@ -14379,18 +14379,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/split-button-opening-touch.dom.test.mts": {
-    "evidence": "Rejeu Vitest avec 1 cas et 4 assertions préservés.",
-    "owner": "quality",
-    "role": "active_test",
-    "javascriptPredecessor": "tests/quality/split-button-opening-touch.dom.test.mjs",
-    "guardedReplay": {
-      "originalSha256": "ae71aa30a4e82a239caf4c91c9b6b29fb309b34f5903babe29735a3e95035257",
-      "candidateSha256": "1371e8e74849de521703f63d73df43f5b498a43bdc31f14e8661c23563643137",
-      "tests": 1,
-      "assertionTraceSha256": "dd4de7c77caf73808cbd5bca8dd709536e48fe1b56f15b9dafb90f49b3e61472"
-    }
-  },
   "tests/quality/src-ui-controls.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -22233,5 +22221,10 @@
       "candidateSha256": "f7eefd1034e157d1eeb58ab4e7f68953234629662c3bc7f429c284ad1a820480",
       "assertionTraceSha256": "45a8642c53187c846a70d344c6e18cad147ee75bad9385bc041625eb92d366c2"
     }
+  },
+  "tests/quality/split-button-opening-touch.dom.test.mjs": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   }
 }

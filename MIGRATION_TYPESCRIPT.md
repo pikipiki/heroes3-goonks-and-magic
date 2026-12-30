@@ -95,8 +95,12 @@ simultanés et deux corrections par fichier.
 
 ## Reprise immédiate de P08 et P09
 
-La préparation sur `379183283` réunit 149 ports et laisse
-747 fichiers JavaScript actifs. Les 12 dernières suites conservent
+La préparation sur `379183283` réunit 148 ports et laisse
+748 fichiers JavaScript actifs. Le précontrôle 52791675729 a détecté
+deux écarts. SplitButton et son test tactile retrouvent les octets publiés
+pour conserver la liaison native. Le test des signatures DeepSeek
+vérifie la déclaration suivie de setupArmyEquipment après la migration
+de mobile-fixtures. Les trois tests ciblés passent localement. Les 12 dernières suites conservent
 77 cas et 275 assertions. Le contrôle strict, le lint et le rapprochement
 de l’inventaire passent. Aucun des 1 063 fichiers gelés ne change.
 Prochaine étape sur ce candidat, précontrôle GitHub puis qualification

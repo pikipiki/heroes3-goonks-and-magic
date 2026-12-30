@@ -3708,3 +3708,21 @@ DeepSeek de 20 fichiers n’a rien validé au premier passage 52785797096.
 Suivre la correction 52789410646 puis le rejeu du groupe suivant.
 Lancer le précontrôle du candidat, puis sa qualification au même SHA.
 Publier après authentification des preuves et vérifier Pages et Safari.
+
+### Correction du candidat après le précontrôle 52791675729
+
+Le contrôle natif source127 détecte une différence d’empreinte sur
+SplitButton.tsx. Le composant, son contrat et son test tactile sont
+rétablis à l’identique de `379183283`. Le port différé reste dans
+`431f760be`. Les liaisons ERA et les fichiers gelés restent inchangés.
+Le contrôle des signatures DeepSeek interroge maintenant une déclaration
+suivie de hero-equipment-army-fixtures, puisque mobile-fixtures est
+déjà typé. Les cinq assertions passent, dont la signature complète
+de setupArmyEquipment. Les quatre assertions tactiles et le témoin
+natif source127 passent également. TypeScript strict et lint passent.
+
+Candidat corrigé de 148 conversions, 748 fichiers actifs. Relancer
+le précontrôle sur cette révision et attendre son succès avant qualify.
+Le grimoire est préparé séparément pour le prochain lot dans
+`goonk-spell-vidKhc`. Les 12 scénarios Chromium et WebKit à 430 px
+en français et anglais donnent 56 assertions et des rapports identiques.

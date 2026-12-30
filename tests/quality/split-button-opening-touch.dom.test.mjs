@@ -5,9 +5,9 @@ import { expect, it, vi } from 'vitest'
 import { useMenuPressAfterOpeningTouch } from '../../src/components/material/SplitButton/SplitButton.js'
 
 it('ignores a pointer click that did not start in the menu', () => {
-  let press: ReturnType<typeof useMenuPressAfterOpeningTouch> | undefined
+  let press
 
-  function Probe(): null {
+  function Probe() {
     press = useMenuPressAfterOpeningTouch()
 
     return null
@@ -17,11 +17,7 @@ it('ignores a pointer click that did not start in the menu', () => {
 
   flushSync(() => root.render(createElement(Probe)))
 
-  const isIgnored: (detail: number) => boolean = (detail) => {
-    if (press === undefined) {
-      throw new Error('Missing mounted menu handlers')
-    }
-
+  const isIgnored = (detail) => {
     const stopPropagation = vi.fn()
 
     press.onClickCapture({ nativeEvent: { detail }, stopPropagation })
@@ -30,10 +26,6 @@ it('ignores a pointer click that did not start in the menu', () => {
   }
 
   expect(isIgnored(1)).toBe(true)
-
-  if (press === undefined) {
-    throw new Error('Missing mounted menu handlers')
-  }
 
   press.onPointerDownCapture()
 
