@@ -4,7 +4,7 @@ import {
   heroExchangeState,
   mountExchange,
   pikemen,
-} from './hero-exchange-fixtures.mjs'
+} from './hero-exchange-fixtures.mts'
 
 async function prepareTransfer() {
   const state = heroExchangeState({ troopsOnly: true })

@@ -11,7 +11,7 @@ import {
   heroExchangeState,
   mountExchange,
   pikemen,
-} from './hero-exchange-fixtures.mjs'
+} from './hero-exchange-fixtures.mts'
 
 it('waits for the native receiving slot before preselecting a recommended donation', async () => {
   const state = heroExchangeState({ troopsOnly: true })

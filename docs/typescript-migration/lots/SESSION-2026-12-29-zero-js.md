@@ -3067,3 +3067,13 @@ Les configurations strictes de l’interface, du navigateur et des outils
 qualité ainsi que le lint indexé passent. Le rapprochement du périmètre
 est vert. Le prochain groupe traite les doubles partagés de l’échange
 de héros. Le contrôle complet et la publication attendent le regroupement.
+
+Le double partagé de l’échange de héros et son test de portrait
+portent la préparation à 37 ports et 859 fichiers JavaScript actifs.
+Le rejeu des 19 suites conserve les 111 cas et 2 767 assertions.
+La vérification du panneau se fait à sa première recherche. Le cas
+réservé à la vue classique conserve ainsi son panneau absent. La
+garde de la cible d’un clic est reconnue uniquement pour le double
+rejoué. La déclaration séparée du double est remplacée par les
+types de son implémentation. Continuer avec les autres doubles
+d’interaction et regrouper avant la qualification.

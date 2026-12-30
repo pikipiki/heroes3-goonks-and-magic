@@ -7,7 +7,7 @@ import {
   heroExchangeState,
   mountExchange,
   pikemen,
-} from './hero-exchange-fixtures.mjs'
+} from './hero-exchange-fixtures.mts'
 import { passTime } from './simulated-time-fixture.mts'
 
 it('reveals only compatible equipment slots and waits for the destination artifact', async () => {

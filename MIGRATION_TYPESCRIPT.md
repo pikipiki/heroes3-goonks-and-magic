@@ -79,8 +79,13 @@ Poursuivre les ports locaux pendant la suspension des envois.
 
 ## Reprise immédiate de P09
 
-La préparation sur `379183283` réunit 35 ports et laisse
-861 fichiers JavaScript actifs. Les suites du bouton à menu et du
+La préparation sur `379183283` réunit 37 ports et laisse
+859 fichiers JavaScript actifs. Le double partagé de l’échange de
+héros et le test de portrait conservent 111 cas et 2 767 assertions.
+Le double laisse le panneau absent lors d’un échange réservé à la
+vue classique et vérifie le panneau au moment de la recherche.
+
+Le groupe précédent compte deux ports. Les suites du bouton à menu et du
 plein écran conservent 28 cas et 309 assertions dans le rejeu élargi.
 Leurs contrats navigateur gardent le même code exécutable après
 effacement des types.

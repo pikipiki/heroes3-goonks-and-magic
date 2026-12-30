@@ -6,7 +6,7 @@ import {
   guardedGarrisonExchange,
   heroExchangeState,
   mountExchange,
-} from './hero-exchange-fixtures.mjs'
+} from './hero-exchange-fixtures.mts'
 
 const scrollAreas = (panel) => {
   const heroes = within(panel).getAllByRole('region')

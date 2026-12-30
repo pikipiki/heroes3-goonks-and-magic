@@ -767,6 +767,8 @@
   "tests/quality/dialog-presentation-fixtures.mts id-length": 1,
   "tests/quality/engine-names.dom.test.mts id-length": 1,
   "tests/quality/fullscreen-gesture.dom.test.mts goonk/namedFunctions": 7,
+  "tests/quality/hero-exchange-fixtures.mts id-length": 1,
+  "tests/quality/hero-exchange-fixtures.mts goonk/blankLines": 5,
   "tests/quality/locale-state.test.mts goonk/namedFunctions": 3,
   "tests/quality/map-settings.test.mts goonk/namedFunctions": 7,
   "tests/quality/map-settings.test.mts id-length": 2,

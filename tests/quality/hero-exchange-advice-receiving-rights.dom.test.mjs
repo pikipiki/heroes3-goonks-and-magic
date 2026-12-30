@@ -6,7 +6,7 @@ import {
   exchangePlayer,
   openedAdvice,
 } from './exchange-player-fixtures.mjs'
-import { heroExchangeState, mountExchange } from './hero-exchange-fixtures.mjs'
+import { heroExchangeState, mountExchange } from './hero-exchange-fixtures.mts'
 
 it('explains a swap with a full garrison without offering to remove its guards', async () => {
   const state = heroExchangeState({ troopsOnly: true, garrison: true })

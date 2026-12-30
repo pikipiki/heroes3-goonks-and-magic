@@ -13,7 +13,7 @@ import {
   heroExchangeState,
   mountExchange,
   pikemen,
-} from './hero-exchange-fixtures.mjs'
+} from './hero-exchange-fixtures.mts'
 import { passTime } from './simulated-time-fixture.mts'
 
 function joiningExchange(language = 'fr') {

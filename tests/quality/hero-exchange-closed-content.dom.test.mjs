@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { heroExchangeState } from './hero-exchange-fixtures.mjs'
+import { heroExchangeState } from './hero-exchange-fixtures.mts'
 import { playExchange } from './hero-exchange-player-fixtures.mjs'
 import { passTime } from './simulated-time-fixture.mts'
 

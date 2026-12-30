@@ -5,7 +5,7 @@ import {
   exchangePlayer,
   openedAdvice,
 } from './exchange-player-fixtures.mjs'
-import { heroExchangeState, mountExchange } from './hero-exchange-fixtures.mjs'
+import { heroExchangeState, mountExchange } from './hero-exchange-fixtures.mts'
 
 const adviceMode = vi.hoisted(() => ({ value: 'ready' }))
 

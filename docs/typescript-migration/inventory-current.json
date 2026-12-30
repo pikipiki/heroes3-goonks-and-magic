@@ -12507,10 +12507,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/hero-exchange-fixtures.mjs": {
-    "evidence": "tests/quality/hero-exchange-advice-boundary.dom.test.mjs:2 (import); tests/quality/hero-exchange-advice-receiving-rights.dom.test.mjs:2 (import); classification evidence, execution proof separate",
+  "tests/quality/hero-exchange-fixtures.mts": {
+    "evidence": "Rejeu de l’échange de héros avec 111 cas et 2767 assertions préservés.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hero-exchange-fixtures.mjs",
+    "guardedReplay": {
+      "originalSha256": "66942bf5f72d417271447052a578bfdbc5d3af4fe32d84f702d4545ea62682b7",
+      "candidateSha256": "73619304ac9559b35e5c91e5f7b2e6015055502947c0b8702df8bb48f0431052",
+      "tests": 111,
+      "assertionTraceSha256": "07eadde0d8a4a0f4f0764a2aa3d565e3c5e21e3df87cb37ab41abf03fe145c73"
+    }
   },
   "tests/quality/hero-exchange-immediate-receipt.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
@@ -12542,10 +12549,17 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "tests/quality/hero-exchange-portrait-frame.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/hero-exchange-portrait-frame.dom.test.mts": {
+    "evidence": "Rejeu de l’échange de héros avec 2 cas et 7 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hero-exchange-portrait-frame.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "e673165ebd0c8c02d014466a54e0f65fa07c12faf6a8882ce47a9e92423bee58",
+      "candidateSha256": "0bbec579837572ff8babaadc3e1365d54ec7392a56007d1c02a9636d13642874",
+      "tests": 2,
+      "assertionTraceSha256": "33703e7b9f1b4fe56045f8c2756dfb76a6082e0cdeb1d24d688f165e4723193c"
+    }
   },
   "tests/quality/hero-exchange-transfer-receipt.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",

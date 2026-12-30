@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { heroExchangeState } from './hero-exchange-fixtures.mjs'
+import { heroExchangeState } from './hero-exchange-fixtures.mts'
 import {
   announceDialogClosed,
   sendLateEvent,

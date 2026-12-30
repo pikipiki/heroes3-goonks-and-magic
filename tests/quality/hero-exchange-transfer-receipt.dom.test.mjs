@@ -4,7 +4,7 @@ import {
   heroExchangeState,
   mountExchange,
   pikemen,
-} from './hero-exchange-fixtures.mjs'
+} from './hero-exchange-fixtures.mts'
 
 it('keeps the French transfer pending until the received stack has the requested count', () => {
   const state = heroExchangeState({ troopsOnly: true })
