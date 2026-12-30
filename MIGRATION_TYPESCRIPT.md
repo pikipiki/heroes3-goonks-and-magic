@@ -116,6 +116,7 @@ de sélection de château conservent les 768 assertions Playwright,
 les requêtes et les 48 paires d’images. Les 110 tests ciblés,
 les deux compilations strictes, le lint et le transfert de style
 passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+La branche inclut désormais la publication `06f8b169a`.
 
 La préparation sur `379183283` réunit 146 ports et laisse
 750 fichiers JavaScript actifs. Les suites du précontrôle 52793374385

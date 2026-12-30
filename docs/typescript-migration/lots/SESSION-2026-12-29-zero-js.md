@@ -3758,6 +3758,19 @@ fichiers gelés restent intacts. Reprendre le précontrôle de
 Préparation suivante séparée sur `migration/p08-p09-apres-148-261230`.
 La rattacher à la version publiée avant de qualifier le prochain lot.
 
+## Publication des 146 conversions
+
+Le précontrôle 52795812271 et la qualification 52797500631 passent
+sur `2288a2e4ac871ddc04f4db1823578c0b3738bdd6`. Le job reconcile
+163430078396 a produit l’archive 18260354181. Son empreinte vérifiée
+est `edad6f6127244197185bad2bbe1dd52cba073b3dae25dd8fe20be7eb6cc9cca0`.
+Le rapport couvre les 33 659 lignes, 38 418 instructions, 8 557 fonctions
+et 23 041 branches des 1 121 modules. Le rapprochement G0 est vert.
+Seuls les identifiants et empreintes de couverture, le nombre exact de
+modules et les deux documents de relais changent pour la publication.
+Vérifier Pages, les fichiers servis puis le reçu Safari sur le même SHA.
+La suite est préparée sur `migration/p08-p09-apres-148-261230`.
+
 ## Préparation séparée après les 146 conversions
 
 Le précontrôle 52795812271 a réussi sur `2288a2e4a`. La qualification
@@ -3863,3 +3876,5 @@ dans les deux moteurs. Sa conversion attend le typage des appels
 de native-battle-steps, qui utilise cinq ordres numériques du moteur.
 Le parcours après combat demande le serveur de partie local.
 Les brouillons restent hors du dépôt. Ne pas modifier les seuils.
+
+La préparation inclut `06f8b169a` sans modifier les sources publiées.
