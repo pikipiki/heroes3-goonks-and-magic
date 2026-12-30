@@ -712,5 +712,8 @@
   "tests/quality/scripts-era-bridge-runtime-policy.test.mts id-length": 3,
   "tests/quality/troop-management.dom.test.mts func-style": 2,
   "tests/quality/troop-management.dom.test.mts goonk/namedFunctions": 2,
-  "tests/quality/ui-screen-repeat.dom.test.mts id-length": 1
+  "tests/quality/ui-screen-repeat.dom.test.mts id-length": 1,
+  "tests/quality/scripts-era-bridge-audit.test.mts id-length": 2,
+  "tests/quality/scripts-era-bridge-audit.test.mts id-denylist": 3,
+  "tests/quality/visual-matrix-report.test.mts func-style": 1
 }

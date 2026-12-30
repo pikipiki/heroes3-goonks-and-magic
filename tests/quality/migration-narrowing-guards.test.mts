@@ -137,3 +137,54 @@ test('rejects moving a guarded value across a shadowed assertion binding', () =>
 
   expect(guardedMigrationDifference(source, candidate)).toBeDefined()
 })
+
+const REQUIRED_GUARD_SOURCE = 'remove(paths.pop(), options)'
+const REQUIRED_GUARD_OFFER = `
+  import { required } from '../../src/browser/required-value.mts'
+  remove(required(paths.pop(), 'temporary path'), options)
+`
+const QUALITY_GUARD_TARGET = 'tests/quality/paths.test.mts'
+
+test('allows an in-place checked value from the shared test guard', () => {
+  expect(
+    guardedMigrationDifference(
+      REQUIRED_GUARD_SOURCE,
+      REQUIRED_GUARD_OFFER,
+      QUALITY_GUARD_TARGET,
+    ),
+  ).toBeUndefined()
+})
+
+test('rejects moving an unapproved guard import into the original path', () => {
+  expect(
+    guardedMigrationDifference(
+      REQUIRED_GUARD_SOURCE,
+      REQUIRED_GUARD_OFFER,
+      'scripts/paths.mts',
+    ),
+  ).toBeDefined()
+})
+
+test('rejects running the shared guard inside an assertion', () => {
+  const source = 'expect(paths.pop()).toBe(expected)'
+  const candidate = `
+    import { required } from '../../src/browser/required-value.mts'
+    expect(required(paths.pop(), 'temporary path')).toBe(expected)
+  `
+
+  expect(
+    guardedMigrationDifference(source, candidate, QUALITY_GUARD_TARGET),
+  ).toBeDefined()
+})
+
+test('allows keeping a new guard inside an existing conditional branch', () => {
+  const source = 'if (cached) expect(report.results[0].pixels).toBe(5)'
+  const candidate = `
+    if (cached) {
+      if (report.results[0] === undefined) { throw new Error('Missing fixture') }
+      expect(report.results[0].pixels).toBe(5)
+    }
+  `
+
+  expect(guardedMigrationDifference(source, candidate)).toBeUndefined()
+})

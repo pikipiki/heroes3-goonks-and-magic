@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 
 const script = fileURLToPath(
-  new URL('../../scripts/check-migration-handover.mjs', import.meta.url),
+  new URL('../../scripts/check-migration-handover.mts', import.meta.url),
 )
 const entryPath = 'MIGRATION_TYPESCRIPT.md'
 const lotDirectory = 'docs/typescript-migration/lots'

@@ -3,10 +3,11 @@ import nodeOs from 'node:os'
 import path from 'node:path'
 import { afterEach, expect, it } from 'vitest'
 import { auditTum } from '../../scripts/era-bridge/audit.mjs'
+import { required } from '../../src/browser/required-value.mts'
 
-const temporaryDirs = []
+const temporaryDirs: string[] = []
 
-function makeTempDir() {
+function makeTempDir(): string {
   const dir = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), 'goonk-audit-'))
 
   temporaryDirs.push(dir)
@@ -14,7 +15,7 @@ function makeTempDir() {
   return dir
 }
 
-function buildArchive(name, text) {
+function buildArchive(name: string, text: string): Buffer {
   const data = Buffer.from(text, 'latin1')
   const header = Buffer.alloc(124)
 
@@ -29,7 +30,10 @@ function buildArchive(name, text) {
 
 afterEach(() => {
   while (temporaryDirs.length) {
-    nodeFs.rmSync(temporaryDirs.pop(), { recursive: true, force: true })
+    nodeFs.rmSync(required(temporaryDirs.pop(), 'temporary audit path'), {
+      recursive: true,
+      force: true,
+    })
   }
 })
 
@@ -101,5 +105,14 @@ it('audits a synthetic TUM directory with ready and invalid creatures, ERM scrip
   expect(report.counts.artifactConfigs).toBe(1)
   expect(report.counts.creatureBanks).toBe(1)
   expect(report.counts.ermScripts).toBe(1)
+
+  if (report.scripts[0] === undefined) {
+    throw new Error('Missing audit script')
+  }
+
+  if (!('MA:U' in report.scripts[0].instructions)) {
+    throw new Error('Missing audit instruction count')
+  }
+
   expect(report.scripts[0].instructions['MA:U']).toBe(2)
 })

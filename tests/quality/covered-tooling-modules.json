@@ -23,7 +23,7 @@
   "scripts/check-cpp-comments.mts",
   "scripts/check-cpp-coverage.mts",
   "scripts/check-cpp-quality.mts",
-  "scripts/check-migration-handover.mjs",
+  "scripts/check-migration-handover.mts",
   "scripts/check-ui-components.mjs",
   "scripts/copy-public-tree.mjs",
   "scripts/cpp-comment-ratchet.mjs",

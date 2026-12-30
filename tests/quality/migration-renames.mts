@@ -153,7 +153,10 @@ export function verifiedMigrationRenames(
     const after = staged
       ? readGit(root, ['show', ':' + destination])
       : readFileSync(resolve(root, destination), 'utf8')
-    const testedTool = role === 'active_tool' && original.startsWith('scripts/')
+    const supportedTool =
+      original.startsWith('scripts/') ||
+      original === 'tests/quality/vitest.storybook.config.mjs'
+    const testedTool = role === 'active_tool' && supportedTool
     const acceptsProof = role === 'active_test' || testedTool
     const guarded = acceptsProof
       ? current[destination]?.guardedReplay
@@ -174,6 +177,7 @@ function matchesGuardedReplay(
   rewritten: string,
   after: string,
   guarded: z.infer<typeof guardedReplay>,
+  destination: string,
 ): boolean {
   const prior = guarded.originalSha256
   const knownOriginal = [contentHash(before), contentHash(rewritten)].includes(
@@ -184,7 +188,7 @@ function matchesGuardedReplay(
   return (
     knownOriginal &&
     knownCandidate &&
-    guardedMigrationDifference(rewritten, after) === undefined
+    guardedMigrationDifference(rewritten, after, destination) === undefined
   )
 }
 
@@ -219,7 +223,13 @@ function executableRenames(
         !equal &&
         !(
           acceptedGuard &&
-          matchesGuardedReplay(before, rewritten.text, after, guarded)
+          matchesGuardedReplay(
+            before,
+            rewritten.text,
+            after,
+            guarded,
+            destination,
+          )
         )
       ) {
         candidates.delete(destination)

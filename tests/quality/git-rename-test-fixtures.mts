@@ -9,6 +9,8 @@ export const LINT_FIXTURE_SOURCES = [
   'migration-renames.mts',
   'migration-narrowing-guards.mts',
   'migration-guard-aliases.mts',
+  'migration-required-guard.mts',
+  'migration-guard-blocks.mts',
   'check-erased-module.mts',
   'executable-module-tree.mts',
   'rewrite-migration-imports.mts',

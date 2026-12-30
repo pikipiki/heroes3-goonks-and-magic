@@ -14,7 +14,7 @@ import { reportMatrixComparison } from './visual/matrix-report.mjs'
 
 const filename = 'matrix-after-chromium-mithril-prices-open-en-430.png'
 
-function screenshot(color) {
+function screenshot(color: number): Buffer {
   const snapshot = new PNG({ width: 20, height: 20 })
 
   snapshot.data.fill(color)
@@ -49,18 +49,20 @@ test.each([
 
       if (cached) await writeFile(join(expected, '.reused'), 'cached captures')
 
-      const recaptureCandidate = async (directory) => {
+      const recaptureCandidate = async (directory: string): Promise<void> => {
         await mkdir(directory)
         await copyFile(join(actual, filename), join(directory, filename))
       }
 
-      const recaptureReference = vi.fn(async (directory) => {
-        await mkdir(directory)
-        await writeFile(
-          join(directory, filename),
-          screenshot(freshMatches ? 255 : 0),
-        )
-      })
+      const recaptureReference = vi.fn(
+        async (directory: string): Promise<void> => {
+          await mkdir(directory)
+          await writeFile(
+            join(directory, filename),
+            screenshot(freshMatches ? 255 : 0),
+          )
+        },
+      )
 
       expect(
         await reportMatrixComparison({
@@ -74,13 +76,46 @@ test.each([
       expect(recaptureReference).toHaveBeenCalledTimes(cached ? 1 : 0)
       expect(await readFile(join(expected, filename))).toEqual(screenshot(0))
 
-      const result = JSON.parse(
+      const result: unknown = JSON.parse(
         await readFile(join(output, 'comparison.json'), 'utf8'),
       )
 
+      if (typeof result !== 'object' || result === null) {
+        throw new Error('Missing comparison report')
+      }
+
+      if (!('failures' in result)) {
+        throw new Error('Missing comparison results')
+      }
+
       expect(result.failures).toHaveLength(expectedExit)
 
-      if (cached) expect(result.results[0].cachedChangedPixels).toBe(400)
+      if (cached) {
+        if (!('results' in result)) {
+          throw new Error('Missing detailed comparison results')
+        }
+
+        if (typeof result.results !== 'object' || result.results === null) {
+          throw new Error('Missing visual results')
+        }
+
+        if (!('0' in result.results)) {
+          throw new Error('Missing first visual result')
+        }
+
+        if (
+          typeof result.results[0] !== 'object' ||
+          result.results[0] === null
+        ) {
+          throw new Error('Invalid visual result')
+        }
+
+        if (!('cachedChangedPixels' in result.results[0])) {
+          throw new Error('Missing changed pixel count')
+        }
+
+        expect(result.results[0].cachedChangedPixels).toBe(400)
+      }
     } finally {
       vi.unstubAllEnvs()
       await rm(output, { recursive: true, force: true })

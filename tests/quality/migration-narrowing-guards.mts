@@ -2,6 +2,12 @@ import typescript from 'typescript'
 
 import { erasedModuleDifference } from './check-erased-module.mts'
 import { additionalGuardAliasEdits } from './migration-guard-aliases.mts'
+import {
+  restoredArrowExpression,
+  unwrappedBranchEdits,
+} from './migration-guard-blocks.mts'
+
+import { additionalRequiredGuardEdits } from './migration-required-guard.mts'
 
 import type {
   BinaryExpression,
@@ -10,6 +16,7 @@ import type {
   Node,
   SourceFile,
 } from 'typescript'
+import type { GuardEdit } from './migration-guard-aliases.types.mts'
 
 const INTRINSIC_TYPES = new Set([
   'Array',
@@ -217,35 +224,10 @@ function parseSource(source: string): SourceFile {
   )
 }
 
-function restoredArrowExpression(
-  guards: ReadonlySet<IfStatement>,
-  clause: IfStatement,
-): { body: typescript.Block; expression: Expression } | undefined {
-  const block = clause.parent
-  if (!typescript.isBlock(block) || !typescript.isArrowFunction(block.parent)) {
-    return undefined
-  }
-
-  const statements = block.statements.filter((statement) => {
-    const removable =
-      typescript.isIfStatement(statement) && guards.has(statement)
-
-    return !removable
-  })
-  const [returned] = statements
-  const singleReturn = statements.length === 1 && returned
-  const canRestore = singleReturn && typescript.isReturnStatement(returned)
-
-  if (!canRestore || !returned.expression) {
-    return undefined
-  }
-
-  return { body: block, expression: returned.expression }
-}
-
 export function guardedMigrationDifference(
   before: string,
   after: string,
+  target = '',
 ): string | undefined {
   const originalDifference = erasedModuleDifference(before, after)
   if (!originalDifference) {
@@ -295,21 +277,49 @@ export function guardedMigrationDifference(
 
     return [strip, ...aliases]
   })
-  edits.sort((first, second) => second.start - first.start)
+  const sharedGuards = additionalRequiredGuardEdits(
+    original,
+    proposed,
+    target,
+    insideAssertion,
+  )
+  edits.push(...sharedGuards)
+  const withoutGuards = applyGuardEdits(after, edits)
+  if (withoutGuards === undefined) {
+    return originalDifference
+  }
 
-  let withoutGuards = after
+  const difference = erasedModuleDifference(before, withoutGuards)
+  if (!difference) {
+    return undefined
+  }
+
+  const branches = unwrappedBranchEdits(selected)
+  const unwrapped = applyGuardEdits(after, [...edits, ...branches])
+
+  return unwrapped === undefined
+    ? difference
+    : erasedModuleDifference(before, unwrapped)
+}
+
+function applyGuardEdits(
+  after: string,
+  edits: readonly GuardEdit[],
+): string | undefined {
+  const sorted = edits.toSorted((first, second) => second.start - first.start)
+  let result = after
   let nextStart = after.length
-  for (const edit of edits) {
+  for (const edit of sorted) {
     const { start, end: stop, text } = edit
     if (stop > nextStart) {
-      return originalDifference
+      return undefined
     }
 
-    const prefix = withoutGuards.slice(0, start)
-    const suffix = withoutGuards.slice(stop)
-    withoutGuards = prefix + text + suffix
+    const prefix = result.slice(0, start)
+    const suffix = result.slice(stop)
+    result = prefix + text + suffix
     nextStart = start
   }
 
-  return erasedModuleDifference(before, withoutGuards)
+  return result
 }

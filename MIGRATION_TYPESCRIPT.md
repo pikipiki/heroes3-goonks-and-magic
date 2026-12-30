@@ -45,9 +45,13 @@ validées, les diagnostics initiaux et le même seuil.
 [Première correction](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52688881054)
 [Dernière correction](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52691387626)
 Le pilote recalibré porte sur 20 fichiers distincts et conserve
-101 cas et 2 919 appels à `expect` en référence. Le contrôleur ne
-reprend les vagues de 50 qu’à partir de dix réussites.
+101 cas et 2 919 appels à `expect` en référence. Cinq fichiers
+passent au premier envoi et un sixième après correction. La dernière
+correction traite les 14 fichiers restants.
+Le contrôleur reprend les vagues de 50 à partir de dix réussites.
 [Pilote recalibré](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52694418330)
+[Première correction](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52696871367)
+[Dernière correction](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52698982045)
 
 ## Reprise immédiate de P09
 
@@ -64,8 +68,8 @@ Il reste 1043 fichiers JavaScript actifs sur `main`.
 pour un paquet et un pilote identiques. Les archives ont été vérifiées.
 Le reçu Safari est `18127775339`.
 
-Le regroupement sur la publication vérifiée intègre 108 ports et
-compte 935 fichiers JavaScript actifs. Le report de style hérité
+Le regroupement sur la publication vérifiée intègre 112 ports et
+compte 931 fichiers JavaScript actifs. Le report de style hérité
 a récupéré sept suites de la sixième vague après rejeu. La septième
 vague valide cinq suites et 23 cas identiques, puis s’arrête sur
 le contrôle automatique du [groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52659517025).

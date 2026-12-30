@@ -182,7 +182,10 @@ function verifiedCandidate(
   }
 
   const text = checked.source
-  if (text === undefined || guardedMigrationDifference(offer.source, text)) {
+  if (
+    text === undefined ||
+    guardedMigrationDifference(offer.source, text, target)
+  ) {
     return undefined
   }
 

@@ -84,7 +84,7 @@ it('covers check-migration-handover missing entry, missing lot, and valid pass',
     process.exitCode = undefined
     vi.resetModules()
     vi.doMock('node:child_process', () => ({ execFileSync: execImpl }))
-    await import('../../scripts/check-migration-handover.mjs')
+    await import('../../scripts/check-migration-handover.mts')
   }
 
   await runCheck(() => '')

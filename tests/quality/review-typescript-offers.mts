@@ -178,7 +178,7 @@ async function candidate(
   const compare = allowGuards
     ? guardedMigrationDifference
     : erasedModuleDifference
-  const difference = compare(original, offer.text)
+  const difference = compare(original, offer.text, output)
   if (difference) {
     throw new Error(difference)
   }
@@ -188,7 +188,7 @@ async function candidate(
   const candidateText = allowGuards
     ? formatGuardSpacing(formatted, output)
     : formatted
-  const formattedDifference = compare(original, candidateText)
+  const formattedDifference = compare(original, candidateText, output)
   if (formattedDifference) {
     throw new Error('Après formatage : ' + formattedDifference)
   }

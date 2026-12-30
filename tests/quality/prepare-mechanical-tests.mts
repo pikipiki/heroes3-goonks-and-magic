@@ -161,7 +161,7 @@ function moveTests(
     const original = readFileSync(source, 'utf8')
     const candidate = text ?? original
     const equivalent = allowGuards
-      ? guardedMigrationDifference(original, candidate) === undefined
+      ? guardedMigrationDifference(original, candidate, target) === undefined
       : sameErasedModule(original, candidate)
     if (existsSync(target) || !equivalent) {
       throw new Error(

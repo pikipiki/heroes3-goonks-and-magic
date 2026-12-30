@@ -3,7 +3,7 @@ import { expect, it } from 'vitest'
 
 import { workflowJob } from './player-journeys-fixtures.mjs'
 import { runRefusals } from './qualification/reuse-rules.mjs'
-import storybook from './vitest.storybook.config.mjs'
+import storybook from './vitest.storybook.config.mts'
 
 function read(file: string): string {
   return readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8')

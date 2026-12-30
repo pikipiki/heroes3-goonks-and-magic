@@ -2789,3 +2789,27 @@ et WebKit. Les preuves sont dans
 utilisait une configuration de rejeu temporaire pour les dépendances
 installées hors du checkout. La préparation compte 108 conversions
 et 935 JavaScript actifs.
+
+Le pilote recalibré valide cinq ports au premier envoi. La
+correction 52696871367 valide un sixième port. La dernière correction
+52698982045 traite les 14 fichiers restants. Les vagues de 50 attendent
+dix réussites.
+
+Le garde partagé `required` conserve le point d’évaluation de la
+valeur. Le harnais reconnaît seulement son import connu pour les
+suites qualité et les deux outils concernés. Une substitution
+dans une assertion ou un autre import est refusée. Le test d’audit
+ERA conserve un cas et six assertions. La configuration Vitest
+Storybook conserve sept cas et 51 assertions, dont les deux cas
+et neuf assertions rejoués après leur changement d’import. Les
+stories exécutées avec la configuration TypeScript conservent
+10 cas et 72 assertions. La configuration est à 100 % aux quatre
+mesures.
+
+Le vérificateur de relais est repris avec le garde réutilisable.
+Les neuf cas historiques, leurs 22 assertions et les sorties
+de commande sont identiques. Le témoin séparé couvre un rejet
+hors contrat et permet de garder les quatre seuils à 100 %.
+La matrice de rapport visuel garde ses trois cas et 14 assertions.
+La garde s’exécute uniquement pour la preuve issue du cache.
+La préparation compte 112 conversions et 931 JavaScript actifs.

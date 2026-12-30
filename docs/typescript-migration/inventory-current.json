@@ -3693,12 +3693,6 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "scripts/check-migration-handover.mjs": {
-    "control": "vitest",
-    "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174",
-    "owner": "quality",
-    "role": "active_tool"
-  },
   "scripts/check-ui-components.mjs": {
     "evidence": "src/scripts/check-ui-components.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "tooling",
@@ -14218,11 +14212,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/scripts-era-bridge-audit.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/scripts-era-bridge-bank-slots.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -14936,11 +14925,6 @@
     "role": "active_test",
     "javascriptPredecessor": "tests/quality/visual-matrix-report-extra.test.mjs"
   },
-  "tests/quality/visual-matrix-report.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/visual-matrix-shards.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -15129,12 +15113,6 @@
     "owner": "quality",
     "role": "active_tool",
     "javascriptPredecessor": "tests/quality/vitest.config.mjs"
-  },
-  "tests/quality/vitest.storybook.config.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/package.json:23 (explicit path); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_tool"
   },
   "tests/quality/war-machine-cards.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
@@ -20408,7 +20386,7 @@
     "javascriptPredecessor": "tests/quality/vitest-storybook-v2-calibrated.test.mjs",
     "guardedReplay": {
       "originalSha256": "8394c503b7ce18c1d70b57c7ef0e33366da66472e1a24f987c827783af062f92",
-      "candidateSha256": "91494eb2f5cbce1ff77b6c5aff7e23d0dc885115935fd838d45c356cae98972b",
+      "candidateSha256": "322412866cd6f4856fa70f1bd3031dd39613b4b6efa25cf1ff91b43865b25416",
       "tests": 2,
       "assertionTraceSha256": "8cebfec99d2a0b7ae882865d184d791b33016d41477d70ab6c0fde2a333b4849"
     }
@@ -20583,5 +20561,72 @@
     "owner": "test-fixtures",
     "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
     "javascriptPredecessor": "tests/quality/stories/quantity-control.stories.jsx"
+  },
+  "tests/quality/vitest.storybook.config.mts": {
+    "role": "active_tool",
+    "control": "vitest",
+    "owner": "quality",
+    "evidence": "Rejeu des tests de commande avec les mêmes cas et assertions.",
+    "javascriptPredecessor": "tests/quality/vitest.storybook.config.mjs",
+    "guardedReplay": {
+      "originalSha256": "e07beee24c8cd1ba2dc8981ca7c91c9ed854a8ccb5d42a66ff1f4e32c9bf64fe",
+      "candidateSha256": "c7df574000401dc406e4d118968bb959d04aa31ce471d6bcc5ede3e883d75547",
+      "tests": 7,
+      "assertionTraceSha256": "a7f3c08a6e7265a7f52991f518dd8fd7a443d7e5b997686b410050c1534dc5b6"
+    }
+  },
+  "tests/quality/migration-required-guard.mts": {
+    "role": "active_tool",
+    "control": "native",
+    "owner": "quality",
+    "evidence": "Validation du garde partagé par empreinte, comparaison du code et rejeu des tests."
+  },
+  "tests/quality/scripts-era-bridge-audit.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/scripts-era-bridge-audit.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "cd569e9d29856ae7e815b4662a21a9d1b6fc99fca8b0d989e28a8d5f258ba3c9",
+      "candidateSha256": "3b2f322d92b855d9e1b486c317686e65ceaeb01e320d21385ae856dc52028531",
+      "tests": 1,
+      "assertionTraceSha256": "c089fa3490fbd7b7004dc4d3d95a8ccd34c913cbf3cdfc99f80a1b49aa51cbff"
+    }
+  },
+  "scripts/check-migration-handover.mts": {
+    "role": "active_tool",
+    "control": "vitest",
+    "owner": "quality",
+    "evidence": "Rejeu des tests de commande avec les mêmes cas et assertions.",
+    "javascriptPredecessor": "scripts/check-migration-handover.mjs",
+    "guardedReplay": {
+      "originalSha256": "87077d4333530688667fe4054ccf9011a9f1ce248399bb6e0294957356fbc108",
+      "candidateSha256": "fd2eba6f89d669dc440b57491783dbaf1e1f62f9d4cdc47e9e641d8fafc82691",
+      "tests": 9,
+      "assertionTraceSha256": "0b37eae56bfc54b55cd2b2d57a73ed9fad38924124b64e806d0b9355f3e316bf"
+    }
+  },
+  "tests/quality/migration-handover-cli-guard.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Témoin indépendant de la garde de type du vérificateur de relais."
+  },
+  "tests/quality/visual-matrix-report.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/visual-matrix-report.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "6bcc826a00426bd7dda316b94614c1c192f3011ff5f317eb01e67fcdc0e6435a",
+      "candidateSha256": "5f15840175a850cc8ec3a2a24ed4f50d4fde16ab962001c05c0530b3e4f00278",
+      "tests": 3,
+      "assertionTraceSha256": "3c68e56a292d91cdf437ea1cbd38df408d6899c3b0496cc5f3bc74e929947407"
+    }
+  },
+  "tests/quality/migration-guard-blocks.mts": {
+    "role": "active_tool",
+    "control": "native",
+    "owner": "quality",
+    "evidence": "Contrôle des blocs d’affinement qui conservent la branche et l’expression initiales."
   }
 }

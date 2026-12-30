@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import config from './vitest.storybook.config.mjs'
+import config from './vitest.storybook.config.mts'
 
 describe('storybook vitest configuration', () => {
   it('dedupes react and react-dom for a single resolved copy', () => {
