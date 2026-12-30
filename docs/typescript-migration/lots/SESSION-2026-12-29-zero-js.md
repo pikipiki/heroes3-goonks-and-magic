@@ -3041,3 +3041,18 @@ prédécesseur diffère de celui sur main et empêche le report des styles
 sur la base du lot. Son brouillon est conservé dans
 `/private/tmp/goonk-261230-capture-port.GsWpXL`. Continuer avec les
 outils P08 et les suites P09 avant le contrôle complet.
+
+Deux ports de l’outillage portent la préparation à 33 conversions et
+863 fichiers JavaScript actifs. Le témoin Prettier conserve un cas et
+trois assertions. La partition V8 native de la configuration produit
+des rapports avant et après identiques, avec une couverture à 100 %.
+Le module des écarts visuels conserve le même AST après effacement
+des types. Les comparateurs et la qualification visuelle gardent
+26 cas et 151 appels d’assertion. La couverture ciblée du module est
+à 100 %. Le strict, le lint et le périmètre passent. Les styles
+hérités sont comptés sur le nouveau chemin. Le test du validateur
+anonyme reste différé car son alias indexé ne passe pas encore le
+comparateur. Son brouillon est conservé dans
+`/private/tmp/goonk-261230-anonymous-proof.BjXxgA`.
+Le dernier contrôle en lecture seule du registre confirme que la
+correction DeepSeek demeure arrêtée. Poursuivre les ports locaux.

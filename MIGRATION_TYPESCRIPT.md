@@ -79,8 +79,13 @@ Poursuivre les ports locaux pendant la suspension des envois.
 
 ## Reprise immédiate de P09
 
-La préparation sur `379183283` réunit 31 ports et laisse
-865 fichiers JavaScript actifs. Les cinq dernières conversions
+La préparation sur `379183283` réunit 33 ports et laisse
+863 fichiers JavaScript actifs. Le témoin natif de Prettier garde
+son cas, ses trois assertions et les mêmes compteurs V8. Le contrôle
+des écarts visuels garde son code exécutable et sa couverture à 100 %.
+Le rejeu élargi conserve 26 cas et 151 assertions.
+
+Le groupe précédent compte cinq conversions qui
 conservent 15 cas et 132 assertions. Le test du contrat de capture
 reste différé car son prédécesseur a changé depuis `main`.
 

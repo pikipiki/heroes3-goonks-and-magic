@@ -5,7 +5,7 @@ import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PNG } from 'pngjs'
 import { silenceTestAudio } from '../../work/browser-tests/silent-audio.mjs'
-import { visualExitCode } from './visual-changes.mjs'
+import { visualExitCode } from './visual-changes.mts'
 import { compareStorybookPixels } from './storybook-pixels.mjs'
 import { launchForCapture } from '../../work/browser-tests/stable-capture.mjs'
 

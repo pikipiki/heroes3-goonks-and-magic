@@ -142,7 +142,7 @@
   "tests/quality/text-markup.mts",
   "tests/quality/type-file-rules.mts",
   "tests/quality/verify-coverage.mjs",
-  "tests/quality/visual-changes.mjs",
+  "tests/quality/visual-changes.mts",
   "tests/quality/visual-queue.mjs",
   "tests/quality/visual/ci-impact.mjs",
   "tests/quality/visual/css-impact.mjs",

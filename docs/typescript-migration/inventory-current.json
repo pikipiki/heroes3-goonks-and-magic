@@ -15164,10 +15164,11 @@
     "owner": "migration",
     "role": "active_test"
   },
-  "tools/migration-harness/native-coverage-fixtures/generic-config-coverage.test.mjs": {
-    "evidence": "migration-control-qualification.yml: standalone source-bound native partition or parser equivalence, not Vitest discovery",
+  "tools/migration-harness/native-coverage-fixtures/generic-config-coverage.test.mts": {
+    "evidence": "Rejeu Node natif avec un cas et trois assertions identiques. La partition Prettier garde les mêmes compteurs V8.",
     "owner": "migration",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tools/migration-harness/native-coverage-fixtures/generic-config-coverage.test.mjs"
   },
   "tools/migration-harness/native-coverage-fixtures/generic-coverage-rule.test.mjs": {
     "evidence": "migration-control-qualification.yml: standalone source-bound native partition or parser equivalence, not Vitest discovery",
@@ -21030,11 +21031,12 @@
       "assertionTraceSha256": "01b81c127ab9944a3e941391b3e7062cea748742dc94c29fca68ae4ba04b0684"
     }
   },
-  "tests/quality/visual-changes.mjs": {
+  "tests/quality/visual-changes.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/compare-army-upgrade-quotes.mjs:8 (import); tests/quality/compare-hosted-library.mjs:8 (import); classification evidence, execution proof separate",
+    "evidence": "AST identique après effacement des types. Rejeu des comparateurs et de la qualification visuelle à assertions constantes.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/visual-changes.mjs"
   },
   "tests/quality/hosted-library-code-interactions.mjs": {
     "evidence": "tests/quality/compare-hosted-library.mjs:10 (import); classification evidence, execution proof separate",
