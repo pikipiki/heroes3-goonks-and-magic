@@ -3240,3 +3240,12 @@ doubles de canevas et de préférence de mouvement. Le double des
 commandes d’échange reste en JavaScript. Le rejeu a détecté que
 son candidat affirmait la présence d’un panneau que l’échange
 classique laisse volontairement absent.
+
+Les quatre suites Node du démarrage, de l’ABI WebAssembly, du Pit
+Master et des portraits HD portent la préparation à 68 ports et
+828 fichiers JavaScript actifs. Le rejeu par nom, résultat et
+méthode d’assertion garde 10 cas et 155 assertions Node. Le contrôle
+C++ embarqué dans la suite Pit Master passe aussi. Les trois sources
+de portraits ont été matérialisées dans la copie de préparation à
+partir des octets exacts de Git. Le rejeu final confirme les traces
+avec l’instrumentation versionnée. Poursuivre les suites Node ciblées.

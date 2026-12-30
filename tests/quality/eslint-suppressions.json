@@ -2478,7 +2478,7 @@
       "count": 9
     }
   },
-  "tests/era-round2-summon-source.test.mjs": {
+  "tests/era-round2-summon-source.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2722,7 +2722,7 @@
       "count": 4
     }
   },
-  "tests/goonk-hd-portraits.test.mjs": {
+  "tests/goonk-hd-portraits.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2800,7 +2800,7 @@
       "count": 8
     }
   },
-  "tests/menu-launch.test.mjs": {
+  "tests/menu-launch.test.mts": {
     "id-length": {
       "count": 6
     }
@@ -3107,7 +3107,7 @@
       "count": 8
     }
   },
-  "tests/wasm-constant.test.mjs": {
+  "tests/wasm-constant.test.mts": {
     "id-length": {
       "count": 1
     }

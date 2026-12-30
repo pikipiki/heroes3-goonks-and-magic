@@ -81,11 +81,16 @@ Poursuivre les ports locaux pendant la suspension des envois.
 
 ## Reprise immédiate de P09
 
-La préparation sur `379183283` réunit 64 ports et laisse
-832 fichiers JavaScript actifs. Les suites des limites tactiles et
-du plan vertical conservent 11 cas et 74 assertions, ainsi que leurs
-huit signaux hérités. Le rejeu des commandes de combat conserve
-76 cas et 467 assertions dans 24 suites.
+La préparation sur `379183283` réunit 68 ports et laisse
+828 fichiers JavaScript actifs. Les suites Node du démarrage, de
+l’ABI WebAssembly, du Pit Master et des portraits HD conservent
+10 cas et 155 assertions Node. Leurs résultats préservent aussi
+le contrôle C++ de la suite Pit Master.
+
+Les suites des limites tactiles et du plan vertical conservent
+11 cas et 74 assertions, ainsi que leurs huit signaux hérités.
+Le rejeu des commandes de combat conserve 76 cas et 467 assertions
+dans 24 suites.
 
 Les suites du shell mobile, de la zone de jeu et de la carte
 aléatoire gardent 8 cas et 56 assertions. Leurs deux signaux hérités

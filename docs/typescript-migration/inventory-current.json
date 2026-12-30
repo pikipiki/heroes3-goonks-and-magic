@@ -5478,7 +5478,7 @@
   },
   "src/browser/menu-launch.mts": {
     "control": "emitted",
-    "evidence": "tests/menu-launch.test.mjs",
+    "evidence": "tests/menu-launch.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11184,7 +11184,7 @@
   },
   "src/scripts/wasm-constant.mts": {
     "control": "emitted",
-    "evidence": "tests/wasm-constant.test.mjs",
+    "evidence": "tests/wasm-constant.test.mts",
     "owner": "tooling",
     "role": "active_tool"
   },
@@ -21424,5 +21424,73 @@
     "control": "native",
     "owner": "quality",
     "evidence": "Les témoins du harnais vérifient les liaisons importées, les appels d’assertion et la lecture du minuteur Vitest."
+  },
+  "tests/wasm-constant.test.mts": {
+    "evidence": "Rejeu Node avec 1 cas et 6 assertions préservés.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/wasm-constant.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "694eb22a722fa7eadf71fa29fe26bfbef304ff40ebc531cee10143485c5f374d",
+      "candidateSha256": "47b71e4dd0accb00ebc8a6dcd9b648e6b9fdfa87baa10eb49f32915d840d0ede",
+      "tests": 1,
+      "assertionTraceSha256": "c1e0c794a8b73dc2eebe21b24ef902c9a1400cfc96c5f7d24787a82900d56c87"
+    }
+  },
+  "tests/menu-launch.test.mts": {
+    "evidence": "Rejeu Node avec 6 cas et 34 assertions préservés.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/menu-launch.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "4615a96bfbf2678ba7076e64ca8d28828db08c38537a84f1c57e9ea87e073190",
+      "candidateSha256": "61090d3d7fa6a69629ef42d37768775bb6737960e35fca128a41957b21f6d0bb",
+      "tests": 6,
+      "assertionTraceSha256": "cee2cc7adb06ff893716197cff5478e4159caa540c5d082811a3839b069b3a76"
+    }
+  },
+  "tests/goonk-hd-portraits.test.mts": {
+    "evidence": "Rejeu Node avec 1 cas et 108 assertions préservés.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/goonk-hd-portraits.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "dcc74ba4556fcaa92547675afcd26955dd2dbe48d58259278772fb27ba626b61",
+      "candidateSha256": "8b8c8162d20c71339b8d4b010f4a4da065e1ab38413bdbea84c416c8792f893d",
+      "tests": 1,
+      "assertionTraceSha256": "76a763ab8af5e6a6ed220366c98195f589c0706ff83ea76251f7327cf6abbcc8"
+    }
+  },
+  "tests/era-round2-summon-source.test.mts": {
+    "evidence": "Rejeu Node avec 2 cas et 7 assertions préservés.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-round2-summon-source.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "10371155344d857c4320f37d8a199694c2d12df2cefdfbce9ec6cc10baf0b580",
+      "candidateSha256": "c799c957110864a6d19e4329ee92988b70dec7e4d337c9fb40d1e8bcea5123f1",
+      "tests": 2,
+      "assertionTraceSha256": "f6351658d6dce33aa4ab69a0dca327bc6b2c12b8fd07785103dfcc225b3ea603"
+    }
+  },
+  "tests/menu-launch.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Fichier migré vers tests/menu-launch.test.mts avec les mêmes cas et assertions Node."
+  },
+  "tests/wasm-constant.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Fichier migré vers tests/wasm-constant.test.mts avec les mêmes cas et assertions Node."
+  },
+  "tests/goonk-hd-portraits.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Fichier migré vers tests/goonk-hd-portraits.test.mts avec les mêmes cas et assertions Node."
+  },
+  "tests/era-round2-summon-source.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Fichier migré vers tests/era-round2-summon-source.test.mts avec les mêmes cas et assertions Node."
   }
 }
