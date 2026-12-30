@@ -79,8 +79,12 @@ Poursuivre les ports locaux pendant la suspension des envois.
 
 ## Reprise immédiate de P09
 
-La préparation sur `379183283` réunit vingt-six ports et laisse
-870 fichiers JavaScript actifs. La reprise de session, les noms
+La préparation sur `379183283` réunit 31 ports et laisse
+865 fichiers JavaScript actifs. Les cinq dernières conversions
+conservent 15 cas et 132 assertions. Le test du contrat de capture
+reste différé car son prédécesseur a changé depuis `main`.
+
+Le groupe précédent compte vingt-six ports. La reprise de session, les noms
 moteur et le démarrage mobile gardent les mêmes résultats. Le
 rejeu élargi garde 91 cas et 802 assertions. Les contrats du jeu
 sont vérifiés après effacement des types. La réconciliation du

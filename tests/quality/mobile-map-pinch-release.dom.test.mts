@@ -1,4 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
+import { required } from '../../src/browser/required-value.mts'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { mobileScene, mobileShell, tapAt } from './battle-player-fixtures.mjs'
 import { setupUser, touchGestures } from './mobile-user-fixtures.mjs'
@@ -9,7 +10,7 @@ import {
   setElementSize,
 } from './mobile-fixtures.mjs'
 
-let environment
+let environment: ReturnType<typeof installMobileEnv>
 
 afterEach(() => {
   vi.clearAllTimers()
@@ -37,17 +38,34 @@ it('waits for separated pinch points and sends each fresh tap to the open screen
     environment.runtime
   const context = scene.getContext('2d')
 
-  const drawAt = (time) => {
+  if (context === null) {
+    throw new Error('Expected the mobile drawing context')
+  }
+
+  const drawAt: (time: number) => readonly unknown[] = (time) => {
     environment.runFrame(time)
 
-    return context.drawImage.mock.calls.findLast(
-      ([canvas]) => canvas === environment.canvas,
+    const drawImageDouble = context.drawImage
+
+    if (!vi.isMockFunction(drawImageDouble)) {
+      throw new Error('Expected the mobile drawImage double')
+    }
+
+    return required(
+      drawImageDouble.mock.calls.findLast(
+        ([canvas]: readonly unknown[]) => canvas === environment.canvas,
+      ),
+      'drawn mobile frame',
     )
   }
 
   const fingers = touchGestures(setupUser(), scene)
 
   const initialWidth = drawAt(500)[3]
+
+  if (typeof initialWidth !== 'number') {
+    throw new Error('Expected the drawn mobile frame width')
+  }
 
   await fingers.press(200, 224)
   await fingers.press(200, 224, 'TouchB')
@@ -58,6 +76,10 @@ it('waits for separated pinch points and sends each fresh tap to the open screen
   await fingers.move(240, 224, 'TouchB')
 
   const pinchedWidth = drawAt(540)[3]
+
+  if (typeof pinchedWidth !== 'number') {
+    throw new Error('Expected the drawn mobile frame width')
+  }
 
   expect(pinchedWidth).toBeLessThan(initialWidth)
 

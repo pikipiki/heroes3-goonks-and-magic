@@ -19,7 +19,7 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-function paragraph(text) {
+function paragraph(text: string | null): HTMLParagraphElement {
   const content = document.createElement('p')
 
   content.textContent = text
@@ -62,6 +62,11 @@ it('creates accordion and action tiles with and without cells or document', asyn
 
   expect(renewed.textContent).toContain('New')
   expect(renewed.textContent).toContain('Three')
+
+  if (existingHost === null) {
+    throw new Error('Expected the existing accordion host')
+  }
+
   expect(existingHost.parentElement).toBe(parent)
 
   const clicked = vi.fn()
@@ -143,6 +148,10 @@ it('mounts the last acknowledged spell only on the battlefield', async () => {
 
   const original = status()
 
+  if (original === null) {
+    throw new Error('Expected the last spell status')
+  }
+
   expect(original.textContent).toContain('Last spell : Magic Arrow')
 
   banner.update({
@@ -155,7 +164,13 @@ it('mounts the last acknowledged spell only on the battlefield', async () => {
   localeSession.language = 'fr'
   banner.update({ mode: 'battle' }, { inBattle: true })
 
-  expect(status().textContent).toContain('Dernier sort : Magic Arrow')
+  const translatedStatus = status()
+
+  if (translatedStatus === null) {
+    throw new Error('Expected the translated last spell status')
+  }
+
+  expect(translatedStatus.textContent).toContain('Dernier sort : Magic Arrow')
 
   for (let cycle = 0; cycle < 3; cycle += 1) {
     const previous = status()
@@ -163,12 +178,24 @@ it('mounts the last acknowledged spell only on the battlefield', async () => {
     banner.update({ mode: 'spellbook' }, { inBattle: true })
 
     expect(status()).toBeNull()
+
+    if (previous === null) {
+      throw new Error('Expected the previous last spell status')
+    }
+
     expect(previous.isConnected).toBe(false)
 
     banner.update({ mode: 'battle' })
 
     expect(status()).not.toBe(previous)
-    expect(status().textContent).toContain('Magic Arrow')
+
+    const restoredStatus = status()
+
+    if (restoredStatus === null) {
+      throw new Error('Expected the current last spell status')
+    }
+
+    expect(restoredStatus.textContent).toContain('Magic Arrow')
   }
 
   banner.update({ mode: 'map' })
@@ -247,7 +274,7 @@ it('positions hero summary by orientation and synchronizes hero navigation selec
   useHeroNavigation(null)
 
   const nav = document.createElement('nav')
-  const clicks = []
+  const clicks: Array<string> = []
   const tabBtn = document.createElement('button')
 
   tabBtn.dataset.heroTab = 'worn'

@@ -3031,3 +3031,13 @@ de déclarations et sélection du comparateur de clés pour la
 couverture. Les vérifications strictes du navigateur et des outils
 qualité, le lint et le transfert des styles passent. Continuer les
 ports locaux et regrouper la prochaine qualification.
+
+Cinq suites supplémentaires entrent en préparation. Le total est de
+31 ports et 865 fichiers JavaScript actifs. Le rejeu des suites de
+langue, réglages de carte, pincement, widgets et incidence CSS
+conserve les 15 cas exécutés et les 132 assertions. Le contrat de
+capture conserve 4 cas et 13 assertions dans son rejeu local. Son
+prédécesseur diffère de celui sur main et empêche le report des styles
+sur la base du lot. Son brouillon est conservé dans
+`/private/tmp/goonk-261230-capture-port.GsWpXL`. Continuer avec les
+outils P08 et les suites P09 avant le contrôle complet.

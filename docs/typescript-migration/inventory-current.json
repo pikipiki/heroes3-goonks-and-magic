@@ -12837,10 +12837,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/locale-state.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+  "tests/quality/locale-state.test.mts": {
+    "evidence": "Rejeu Vitest avec 1 cas et 6 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/locale-state.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "7cfbe6c4a216ea4e71799d368dad5d4f588aaca507cdeb23b4003f8eba054255",
+      "candidateSha256": "88ee985b962631fdd482ab05d379e2c7add078cb192148ffc1ecc589a9038ad0",
+      "tests": 1,
+      "assertionTraceSha256": "ab6bd7729c6a451772df353edfe91cc929cd153c483ab37c1f80decbc3004227"
+    }
   },
   "tests/quality/mage-guild.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
@@ -12852,10 +12859,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/map-settings.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+  "tests/quality/map-settings.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 27 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/map-settings.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "746dccaa16be08aa585279fa84ec46d85c2abe023a7578a589234134e2ced656",
+      "candidateSha256": "d3e368f793b03e947e976f1333a663d654d2f69b9a65e4808ff693c77696b412",
+      "tests": 4,
+      "assertionTraceSha256": "a22e3a4edfe10822089bfddcad223a037feef132c9f928d7839935dee60ac7c3"
+    }
   },
   "tests/quality/market-actions.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
@@ -13096,10 +13110,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-map-pinch-release.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/mobile-map-pinch-release.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 1 cas et 7 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-map-pinch-release.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "38337e5c14a191da81a1fa7de69b92a18b10c7230d3141d81589e472bab85728",
+      "candidateSha256": "93f60ed6d8f74fcc7a676b4c2c59c2e85a84ccd48a5197874eccd017e29f0abc",
+      "tests": 1,
+      "assertionTraceSha256": "0aead5bcdda79da218c0da0d08f1b834be241fc145a70923c00c05b8aeec85dc"
+    }
   },
   "tests/quality/mobile-map-preview.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
@@ -14730,10 +14751,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/ui-widgets.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/ui-widgets.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 3 cas et 79 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/ui-widgets.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "b737cf3f54e2d22c71f3da41edcce4b9f60bf2c698948688ec42823e7aaafb4d",
+      "candidateSha256": "db348c5c030fcd91dbdb1d578d1497f54cdd6c19e972e6315cc508c0aee210c1",
+      "tests": 3,
+      "assertionTraceSha256": "f076c81487c2e7603740901bc3e4f8d4233ba4f2831fdad6f2beff55e8fcf767"
+    }
   },
   "tests/quality/upgrade-confirmation-disabled.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -14763,10 +14791,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/visual-css-impact-edge.test.mjs": {
-    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending",
+  "tests/quality/visual-css-impact-edge.test.mts": {
+    "evidence": "Rejeu Vitest avec 6 cas et 13 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/visual-css-impact-edge.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "876c32c580785766d7d65df76ebd645592aa5b48f38c1d387f7dae51e5bfec5a",
+      "candidateSha256": "36f0246f9a1d7b7b4c00bba332ba375dae42678d1251e37d6f126742a5550fb3",
+      "tests": 6,
+      "assertionTraceSha256": "a58c6c2d44d2a8ba438a9cad6abe45e619d7f2c533c977df71e41a3c6f793ab9"
+    }
   },
   "tests/quality/visual-helpers.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",

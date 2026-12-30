@@ -6,6 +6,13 @@ import {
   createMapSettings,
 } from '../../web/map-settings.mjs'
 
+import type { MapSettings } from '../../src/browser/map-settings.mts'
+
+declare const JSON: {
+  parse(text: string | undefined): unknown
+  stringify(value: unknown): string
+}
+
 afterEach(() => {
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
@@ -31,10 +38,11 @@ it('syncs saved preferences, observes native updates and persists changes', () =
     [MAP_SETTINGS_KEY, JSON.stringify({ moveTime: 25, hideEnemyMoves: true })],
   ])
   const storage = {
-    getItem: (key) => storeMap.get(key) ?? null,
-    setItem: (key, value) => storeMap.set(key, value),
+    getItem: (key: string): string | null => storeMap.get(key) ?? null,
+    setItem: (key: string, value: string): Map<string, string> =>
+      storeMap.set(key, value),
   }
-  const sent = []
+  const sent: MapSettings[] = []
   const settings = createMapSettings({
     send: (payload) => sent.push(payload),
     storage,
@@ -98,7 +106,7 @@ it('handles unavailable or failing storage gracefully', () => {
 
   vi.stubGlobal('localStorage', brokenStorage)
 
-  const sent = []
+  const sent: MapSettings[] = []
   const settings = createMapSettings({ send: (payload) => sent.push(payload) })
 
   settings.observe({ moveTime: 50, enemyMoveTime: -1 })

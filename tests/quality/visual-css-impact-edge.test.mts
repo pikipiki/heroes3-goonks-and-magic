@@ -47,8 +47,22 @@ test('preserves declarations inside nested media rules and tracks important chan
 
   const result = stylesheetImpact(before, after, dependentScreens())
 
+  if (result === null) {
+    throw new Error('Expected a stylesheet impact report')
+  }
+
   expect(result.changedRules).toBe(2)
+
+  if (result === null) {
+    throw new Error('Expected a stylesheet impact report')
+  }
+
   expect([...result.impacted.keys()]).toEqual(['visible/one'])
+
+  if (result === null) {
+    throw new Error('Expected a stylesheet impact report')
+  }
+
   expect(result.impacted.get('visible/one')).toContain(
     '>.panel@media (width > 20px)|decl color:blue!',
   )
@@ -66,18 +80,30 @@ test('retains a global fallback for declarations parsed without selectors', () =
       parents: [],
     },
   ])
-  expect([
-    ...stylesheetImpact(before, after, dependentScreens()).impacted.keys(),
-  ]).toEqual(['visible/one', 'visible/two'])
+
+  const fixtureValue1 = stylesheetImpact(before, after, dependentScreens())
+
+  if (fixtureValue1 === null) {
+    throw new Error('Expected a stylesheet impact report')
+  }
+
+  expect([...fixtureValue1.impacted.keys()]).toEqual([
+    'visible/one',
+    'visible/two',
+  ])
 })
 
 test('treats a nested starting-style as scoped and a stylesheet import as global', () => {
   const before = '.panel { @starting-style { opacity: 0 } }'
   const after = '.panel { @starting-style { opacity: 0.5 } }'
 
-  expect([
-    ...stylesheetImpact(before, after, dependentScreens()).impacted.keys(),
-  ]).toEqual(['visible/one'])
+  const fixtureValue2 = stylesheetImpact(before, after, dependentScreens())
+
+  if (fixtureValue2 === null) {
+    throw new Error('Expected a stylesheet impact report')
+  }
+
+  expect([...fixtureValue2.impacted.keys()]).toEqual(['visible/one'])
   expect(flattenStylesheet('@import url("new.css");')).toEqual([
     {
       signature: '@import url("new.css"){}',
@@ -86,13 +112,21 @@ test('treats a nested starting-style as scoped and a stylesheet import as global
       parents: [],
     },
   ])
-  expect([
-    ...stylesheetImpact(
-      '@import url("old.css");',
-      '@import url("new.css");',
-      dependentScreens(),
-    ).impacted.keys(),
-  ]).toEqual(['visible/one', 'visible/two'])
+
+  const fixtureValue3 = stylesheetImpact(
+    '@import url("old.css");',
+    '@import url("new.css");',
+    dependentScreens(),
+  )
+
+  if (fixtureValue3 === null) {
+    throw new Error('Expected a stylesheet impact report')
+  }
+
+  expect([...fixtureValue3.impacted.keys()]).toEqual([
+    'visible/one',
+    'visible/two',
+  ])
 })
 
 test('handles important declarations in ordinary rules and keeps unchanged rules out of differences', () => {
@@ -101,8 +135,9 @@ test('handles important declarations in ordinary rules and keeps unchanged rules
     '.c { color: green !important } .a { color: red }',
   )
 
-  expect(changedItems(before, after).map((item) => item.signature)).toEqual([
-    '>.c{color:green!}',
-    '>.b{color:blue}',
-  ])
+  expect(
+    changedItems(before, after).map(
+      (item: { signature: string }) => item.signature,
+    ),
+  ).toEqual(['>.c{color:green!}', '>.b{color:blue}'])
 })
