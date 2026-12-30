@@ -18,20 +18,28 @@ avec le paquet 18260904642 et le pilote du commit publié.
 
 ## Préparation en cours
 
-Sur `migration/p08-p09-apres-148-261230`, 51 conversions laissent
-699 fichiers actifs. Les 40 suites Vitest conservent 194 cas et
-1 044 assertions. Trois outils de test partagés sont aussi convertis.
+Sur `migration/p08-p09-apres-148-261230`, 54 conversions laissent
+696 fichiers actifs. Les 41 suites Vitest conservent 199 cas et
+1 080 assertions. Trois outils de test partagés sont aussi convertis.
 Les six premiers modules navigateur conservent 60 scénarios
 de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
 de sélection de château conservent les 768 assertions Playwright,
-les requêtes et les 48 paires d’images. Les deux autres modules
-couvrent les gestes tactiles et la persistance OPFS. Les 487 tests ciblés,
+les requêtes et les 48 paires d’images. Les quatre autres modules
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. Les 510 tests ciblés,
 les compilations strictes, le lint et le transfert de style
 passent. Poursuivre les anciens tests. La 3D reste chez Claude.
 
-Reprendre au commit `1854f1579`, qui inclut la publication.
+Reprendre au commit `4312b8f16`, qui inclut la publication.
 Le quatrième groupe de 20 a livré une suite intégrée dans `c75fcf44d`.
-La première correction du cinquième groupe est en cours.
+Une suite du cinquième groupe est intégrée. Terminer son classement.
+Le groupe suivant utilise la branche de préparation, avec 20 suites,
+221 cas et 1 833 assertions de référence. Les 11 brouillons retenus
+abaissent les diagnostics de 546 à 427. Avant envoi, vérifier les
+renommages, les signatures et le lint sur la révision active. Pour les
+brouillons dont le contrôle de structure passe et qui réduisent les
+diagnostics, ancrer les extraits sur le brouillon. Relire le résultat
+complet face au JS d’origine et comparer chaque cas et assertion.
 Dédoublonner les résultats et vérifier les traces sur la base courante.
 P08 et P09 restent ouverts.
 

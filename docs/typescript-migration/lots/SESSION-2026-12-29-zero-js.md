@@ -2621,3 +2621,35 @@ octets et 29 passent le comparateur du projet sans écart bloquant.
 La préparation attend toujours une qualification groupée, Pages et Safari.
 Poursuivre les tests P09 et vérifier les résultats du cinquième groupe.
 La préparation est poussée sur `1854f1579`.
+
+## Stockage et reprise du salon en ligne
+
+Sur `migration/p08-p09-apres-148-261230`, 54 conversions laissent
+696 fichiers actifs. Les 41 suites Vitest conservent 199 cas et
+1 080 assertions. Trois outils de test partagés sont aussi convertis.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre autres modules
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. Les 510 tests ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Les cinq cas du salon conservent leurs 36 assertions. Libopfs et OPFS
+conservent leurs 99 appels aux assertions pour trois exécutions.
+Les six cas d’installation hors ligne ont un résultat JSON identique.
+Avec les deux parcours de mise à jour et de retour du réseau sous
+Chromium et WebKit, ils conservent leurs 26 assertions. Le chargeur
+existant résout le serveur typé sans modifier les deux parcours gelés.
+La déclaration du script gelé de préparation du worker reprend le contrat
+OfflineRelease, avec la valeur nulle utilisée par le serveur local.
+
+Le validateur reconnaît le premier accès dans la première propriété
+statique d’un objet et la première interpolation, sans déplacer un appel
+devant une clé calculée ou une autre valeur. Les 79 cas des gardes
+couvrent les 138 branches du validateur d’alias. Les 54 renommages
+sont reconnus. Aucune des 1 063 preuves gelées ne change.
+La qualification groupée, Pages et Safari restent à faire.
+La préparation est poussée sur `4312b8f16`. La boucle locale sélectionne
+les tests sur cette branche et prépare des brouillons contrôlés avant envoi.
