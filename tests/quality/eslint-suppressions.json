@@ -5721,7 +5721,7 @@
       "count": 1
     }
   },
-  "work/browser-tests/opfs-bridge-worker-cases.mjs": {
+  "work/browser-tests/opfs-bridge-worker-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 1
     }

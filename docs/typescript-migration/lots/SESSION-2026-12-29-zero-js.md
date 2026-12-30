@@ -2345,3 +2345,13 @@ la base de regroupement. Dix suites mobiles de la passe mécanique
 gardent chacune leur cas. La préparation compte 44 ports et
 999 fichiers JavaScript actifs. Le [premier groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52659517025)
 tourne. Le lot complet reste à regrouper et à qualifier.
+
+Les témoins du recrutement hebdomadaire et des limites OPFS sont
+portés. Les deux cas du recrutement et les parcours OPFS Chromium
+et WebKit gardent les mêmes résultats. Le projet qualité résout
+l’URL publiée du worker vers son contrat source. Les paramètres de
+lecture facultatifs reflètent le protocole et les fichiers natifs
+générés sont identiques octet pour octet. La configuration Storybook
+reste différée à cause du retour non typé de `mergeConfig` dans le
+test utilisateur. La préparation compte 46 ports et 997 fichiers
+JavaScript actifs.

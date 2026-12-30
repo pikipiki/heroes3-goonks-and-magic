@@ -1,14 +1,16 @@
 import assert from 'node:assert/strict'
 
-export async function verifyStorageBoundaries(page) {
+import type { Page } from 'playwright-core'
+
+export async function verifyStorageBoundaries(page: Page): Promise<void> {
   const result = await page.evaluate(async () => {
     const root = '/worker-boundaries'
     const file = '/Saves/boundary.vsgm1'
     const worker = await import('/opfs-worker.js')
-    const errorName = (operation) =>
+    const errorName = (operation: Promise<unknown>): Promise<string | null> =>
       operation.then(
         () => null,
-        (error) => error.name,
+        (error: Error) => error.name,
       )
 
     const unavailableRoot = await errorName(worker.opfsFlush(root))

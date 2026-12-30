@@ -13474,10 +13474,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-weekly-recruits.dom.test.mjs": {
+  "tests/quality/mobile-weekly-recruits.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-weekly-recruits.dom.test.mjs"
   },
   "tests/quality/mod-assets-tool.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : Node project exact include; candidate remote execution proof separate",
@@ -17251,10 +17252,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/opfs-bridge-worker-cases.mjs": {
+  "work/browser-tests/opfs-bridge-worker-cases.mts": {
     "evidence": "work/browser-tests/opfs-bridge-e2e.mjs:17 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/opfs-bridge-worker-cases.mjs"
   },
   "work/browser-tests/phone-shared-chrome-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",

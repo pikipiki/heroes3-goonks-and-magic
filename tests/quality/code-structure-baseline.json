@@ -625,5 +625,7 @@
   "tests/quality/scripts-wasm-and-ui-checks.test.mts id-length": 1,
   "tests/quality/session-recovery-flows.dom.test.mts id-length": 12,
   "tests/quality/session-recovery-flows.dom.test.mts goonk/namedFunctions": 5,
-  "tests/quality/session-recovery-flows.dom.test.mts func-style": 1
+  "tests/quality/session-recovery-flows.dom.test.mts func-style": 1,
+  "tests/quality/mobile-weekly-recruits.dom.test.mts id-length": 2,
+  "tests/quality/mobile-weekly-recruits.dom.test.mts goonk/namedFunctions": 1
 }

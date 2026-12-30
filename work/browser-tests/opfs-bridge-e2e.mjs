@@ -14,7 +14,7 @@ import {
   startStorageWorkerScript,
   installStorageWorkerBootstrap,
 } from './storage-worker-bootstrap.mjs'
-import { verifyStorageBoundaries } from './opfs-bridge-worker-cases.mjs'
+import { verifyStorageBoundaries } from './opfs-bridge-worker-cases.mts'
 import { verifyStorageMetadata } from './opfs-bridge-metadata.mjs'
 import { verifyStorageMount } from './opfs-bridge-mount-cases.mjs'
 import { verifyStorageContention } from './opfs-bridge-contention.mjs'

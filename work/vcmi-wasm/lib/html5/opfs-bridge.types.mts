@@ -13,8 +13,8 @@ export interface OpfsReadResult {
 
 export interface OpfsReadPart {
 	readonly path: string
-	readonly offset: number
-	readonly length: number
+	readonly offset?: number
+	readonly length?: number
 }
 
 export interface OpfsWritePart {

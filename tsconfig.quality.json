@@ -13,7 +13,8 @@
     "rootDirs": ["./web", "./src/browser"],
     "paths": {
       "playwright": ["./tests/quality/node_modules/playwright"],
-      "/web/ui/*": ["./src/browser/ui/*"]
+      "/web/ui/*": ["./src/browser/ui/*"],
+      "/opfs-worker.js": ["./work/vcmi-wasm/lib/html5/opfs-bridge.mts"]
     }
   },
   "include": [

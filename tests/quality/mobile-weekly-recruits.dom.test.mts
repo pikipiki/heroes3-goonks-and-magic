@@ -5,11 +5,11 @@ import { sampleMapState, sendState } from './mobile-fixtures.mjs'
 import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
 
-let environment
-let app
-let player
-let navigation
-let navigationArea
+let environment: Awaited<ReturnType<typeof openGame>>['env']
+let app: HTMLElement
+let player: Awaited<ReturnType<typeof openGame>>['player']
+let navigation: ReturnType<typeof playerControls>
+let navigationArea: HTMLElement
 
 beforeAll(async () => {
   const game = await openGame({
@@ -27,7 +27,7 @@ afterAll(() => closeGame(environment))
 
 const calendarName = /recruit/iu
 
-const closeSheet = () =>
+const closeSheet: () => Promise<void> = () =>
   playerControls(screen.getByRole('dialog')).press('Close')
 
 it('keeps the weekly forecast subscribed while open and restores focus on close', async () => {
