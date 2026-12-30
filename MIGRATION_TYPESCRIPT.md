@@ -20,16 +20,18 @@ pour un paquet et un pilote identiques. Les archives ont été vérifiées.
 Le reçu Safari est `18127775339`.
 
 La préparation P09 `migration/zero-js-prochain-sur-publication-261230`
-est rattachée à `ea4532190`. Elle pointe sur `3c949f1ab` avec
-54 ports et 989 fichiers JavaScript actifs. La sixième vague est
-close avec sept suites et 43 cas rejoués à l’identique. La septième
-vague valide cinq suites et 23 cas. La reprise des requêtes
-écartées reste suspendue après le
-[groupe de corrections 52659517025](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52659517025).
-Le reçu terminal de ce groupe est authentifié. La
-[vague 8](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52664955486)
-est lancée sur une sélection distincte de 50 fichiers. Les vagues
-suivantes attendent leurs reçus. La passe locale se poursuit.
+est rattachée à `ea4532190`. Elle pointe sur `d80477a9b` avec
+65 ports et 978 fichiers JavaScript actifs. Les sixième et septième
+vagues ont validé respectivement 7 suites et 43 cas, puis 5 suites
+et 23 cas. La huitième vague clôture à 1 fichier accepté sur 50,
+déjà intégré sur la branche de préparation. Le
+[deuxième groupe](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52667354049)
+et les [corrections finales](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52671957244)
+ont des reçus authentifiés et rejoués. Les grosses vagues sont
+suspendues. Le [pilote de dix fichiers](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52673686743)
+tourne sur `ubuntu-latest` avec une limite de 40 minutes et huit
+appels simultanés. Il a 58 cas de référence verts. Rejouer le pilote
+au reçu avant de décider de la suite. Poursuivre la passe locale.
 La branche des vagues `migration/zero-js-tools-ready-261229` pointe sur
 `bf48ba545`. Les types des
 fixtures réduisent de 657 les diagnostics sur 27 suites mobiles. Les
@@ -221,8 +223,12 @@ DeepSeek ajoute les types stricts, les types de retour explicites
 et les imports de types groupés. Les groupes font huit appels en
 parallèle dans le lanceur normal, avec au plus deux corrections par
 fichier. Rejouer les réponses avant toute nouvelle demande et ne pas
-reprendre les envois refusés par le contrôle automatique. Regrouper
-environ 150 à 200 ports validés par qualification et par publication.
+reprendre les envois refusés par le contrôle automatique. La génération
+`ubuntu-latest` a une limite de 40 minutes. Sous 15 acceptations sur
+50, suspendre les grosses vagues, classer les refus, ajuster la
+demande et vérifier un pilote sur dix fichiers avant de reprendre.
+Regrouper environ 150 à 200 ports validés par qualification et par
+publication.
 Mettre à jour le relais à la clôture du lot ou de la vague, puis
 vérifier GitHub Pages et Safari. Les offres qui passent le rejeu et
 les contrôles entrent dans le lot sur la foi de leurs résultats.

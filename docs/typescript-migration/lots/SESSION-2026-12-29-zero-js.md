@@ -2242,3 +2242,29 @@ Le même diagnostic jsdom préexistant apparaît avant et après
 sur le rejeu réseau. Le compilateur strict, le périmètre et les
 54 AST passent. `main` est toujours sur `ea4532190`. Continuer
 les ports locaux avant la qualification du lot complet.
+
+## Clôture de la vague 8 et pilote ciblé
+
+La [préparation `d80477a9b`](https://github.com/pikipiki/heroes3-goonks-and-magic/tree/d80477a9b)
+regroupe 65 ports et 978 fichiers JavaScript actifs. Les derniers
+ports couvrent les comparateurs, les règles de lint et les fixtures
+natives ou navigateur. Le code effacé, le compilateur strict, le
+périmètre et les rejeux ciblés ont été vérifiés. `main` reste à
+1043 fichiers actifs sur `ea4532190`.
+
+La vague 8 valide 1 suite et 3 cas sur 50 fichiers après authentification
+des quatre reçus. La suite était déjà portée dans la préparation.
+Les deux groupes de corrections n’ajoutent aucun port. Les 49 refus
+combinent des valeurs optionnelles ou indexées (40), des signatures
+incomplètes ou incompatibles (38) et des doubles partiels (16).
+Les autres motifs sont la parité ou le format (10), les données
+non validées ou le typage implicite (6), la taille (3), une réponse
+incomplète (1) et une promesse non attendue (1). Un fichier peut
+relever de plusieurs motifs. Les vagues 9 et 10 restent suspendues.
+
+Le délai est passé à 40 minutes à la fin de l’envoi 52671957244.
+Le [pilote 52673686743](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52673686743)
+passe une demande recalibrée sur dix suites non soumises dans les
+archives examinées. Sa référence compte 58 cas réussis. Le registre
+et les contrôles conservent leurs règles. Rejouer le reçu et publier
+le résultat du pilote avant toute reprise de grosse vague.
