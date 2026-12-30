@@ -2460,3 +2460,28 @@ Les brouillons restent hors du dépôt. Ne pas modifier les seuils.
 La branche de préparation est rattachée à `06f8b169a` dans `87afefad5`.
 Le dernier essai du troisième groupe n’ajoute aucun fichier.
 Reprendre le groupe de 20 suivant après dédoublonnage des résultats.
+
+## P08 et P09 — combat, canevas et échanges entre héros
+
+Sur `migration/p08-p09-apres-148-261230`, 26 conversions laissent
+724 fichiers actifs. Les vingt suites Vitest conservent 113 cas et
+513 assertions. Les six modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les 243 tests ciblés,
+les deux compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Les dix dernières suites ajoutent 66 cas et 318 assertions vérifiés
+avant et après, par cas. Les contrats des panneaux de combat et
+du reçu d’échange acceptent les propriétés effectivement utilisées.
+Les trois sorties JavaScript correspondent octet pour octet aux
+modules générés. Les 1 063 preuves gelées restent intactes.
+
+Le quatrième groupe DeepSeek a fourni la récupération du canevas.
+Le contrôle du double utilise vi.isMockFunction. La suite du défilement
+reste en JavaScript après deux corrections et un écart de structure.
+Le typage des JSON de traduction demande une validation vérifiable.
+Poursuivre les suites actives avant la qualification groupée.
+La version publique reste `06f8b169a`.
+La préparation est poussée sur `c75fcf44d`.
