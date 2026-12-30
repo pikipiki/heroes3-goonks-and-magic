@@ -2369,13 +2369,19 @@ le groupe de parcours de stockage et poursuivre P08/P09.
 ## Préparation du groupe après les 147 conversions publiées
 
 La branche `migration/p08-p09-apres-147-261230` est poussée à
-`fd53ea377`. Elle contient 46 ports et compte 850 fichiers JavaScript
-actifs. Chaque commit de préparation porte le détail de ses rejeux.
-Le contrôle complet reste à lancer au regroupement du lot. La base
+`588f41a92`. Elle contient 50 ports et compte 846 fichiers
+JavaScript actifs. Les 75 importeurs du double de l’environnement
+mobile passent avec 272 cas et 1 710 assertions dans 77 suites.
+Les tests de carte et d’amélioration de troupes gardent 8 cas et
+49 assertions. Le double du menu de construction conserve son
+code exécutable après effacement des types. Ses neuf suites
+gardent 48 cas et 301 assertions.
+
+Reprendre les suites du menu de construction sur la branche de
+préparation. La CLI ERA reste différée après des écarts de lint.
+La qualification complète attend le regroupement du lot. La base
 en ligne et vérifiée reste `379183283`, avec 896 fichiers actifs.
 
-Reprendre sur la branche de préparation. Le prochain groupe traite
-les capacités de l’environnement mobile utilisées par les doubles.
 Les 1 063 fichiers gelés restent intacts. Le compteur Vitest remet
 le compte global à zéro avant chaque cas. La correction DeepSeek
 demeure suspendue au rapprochement du registre. C01 à C04 et P10

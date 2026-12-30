@@ -22,15 +22,15 @@ paquet et celle du pilote Safari du déploiement.
 ## Préparation en cours
 
 La [branche de préparation](https://github.com/pikipiki/heroes3-goonks-and-magic/tree/migration/p08-p09-apres-147-261230)
-pointe sur `fd53ea377` avec 46 ports préparés et 850 fichiers
+pointe sur `588f41a92` avec 50 ports préparés et 846 fichiers
 JavaScript actifs. Le strict, le lint et les rejeux ciblés passent.
 La prochaine qualification regroupera environ 150 à 200 ports.
 La publication actuelle reste celle de `379183283`.
 
-Les doubles de signaux, de jeu mobile et d’échange sont typés.
-Le compteur Vitest est remis à zéro avant chaque cas. Continuer
-avec le double partagé de l’environnement mobile et les tests qui
-l’utilisent. Le quatrième pilote DeepSeek authentifié donne zéro
+Les doubles de l’environnement mobile et du menu de construction
+sont typés. Continuer avec les suites qui les utilisent. Le compteur
+Vitest est remis à zéro avant chaque cas. Le quatrième pilote
+DeepSeek authentifié donne zéro
 port accepté sur 20. Sa correction `52718344125` demeure arrêtée
 sur des réservations ouvertes après rapprochement. Continuer les
 ports locaux pendant la suspension.
