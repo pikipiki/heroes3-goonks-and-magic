@@ -2028,7 +2028,7 @@
       "count": 10
     }
   },
-  "tests/era-creature-properties-review.test.mjs": {
+  "tests/era-creature-properties-review.test.mts": {
     "id-length": {
       "count": 3
     }
@@ -2383,7 +2383,7 @@
       "count": 30
     }
   },
-  "tests/era-neutral-transform-source.test.mjs": {
+  "tests/era-neutral-transform-source.test.mts": {
     "id-length": {
       "count": 9
     }

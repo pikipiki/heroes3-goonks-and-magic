@@ -108,10 +108,10 @@ de l’archive 18261353689. [Safari 52806252204](https://github.com/pikipiki/her
 réutilise l’essai iPhone 52477415632. Le reçu 18127775339 concorde
 avec le paquet 18260904642 et le pilote du commit publié.
 
-Sur `migration/p08-p09-apres-148-261230`, 65 conversions laissent
-685 fichiers actifs. Les 43 suites Vitest conservent 217 cas et
+Sur `migration/p08-p09-apres-148-261230`, 67 conversions laissent
+683 fichiers actifs. Les 43 suites Vitest conservent 217 cas et
 1 115 assertions. Quatre outils de test partagés sont aussi convertis.
-Les huit suites Node conservent 47 cas et 550 assertions.
+Les dix suites Node conservent 52 cas et 598 assertions.
 Les six premiers modules navigateur conservent 60 scénarios
 de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
 de sélection de château conservent les 768 assertions Playwright,

@@ -4202,3 +4202,34 @@ renommages. Aucun des 1 063 fichiers gelés n’a changé.
 Poursuivre les ports avec les résultats classés du lot DeepSeek 6
 et les groupes suivants. Ne pas répéter les envois déjà enregistrés.
 La qualification groupée, Pages et Safari restent à faire.
+
+## P08 et P09 — fin du groupe 6 et reprise partagée
+
+Sur `migration/p08-p09-apres-148-261230`, 67 conversions laissent
+683 fichiers actifs. Les 43 suites Vitest conservent 217 cas et
+1 115 assertions. Quatre outils de test partagés sont aussi convertis.
+Les dix suites Node conservent 52 cas et 598 assertions.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre autres modules
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. Les 611 tests Vitest ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Les tests ERA des propriétés de créatures et des transformations neutres
+conservent respectivement 2 cas et 30 assertions, puis 3 cas et 18
+assertions. Les 67 renommages sont reconnus et les 1 063 preuves
+gelées sont intactes.
+
+Le groupe 6 a terminé ses trois passages (52824419156, 52827841699,
+52831334801). Aucun des 20 fichiers n’est accepté. Au dernier tour,
+7 blocages déclarés, 10 écarts de structure, 2 refus TypeScript et
+1 refus lint. Les résultats sont enregistrés. Le pilote local relit le
+registre occupé chaque minute pendant 80 minutes au plus. Huit contrôles
+locaux passent. La clôture au coût complet reste réservée aux expirations
+de plus d’une heure. Aucun changement de registre ou de workflow.
+
+Suivre le groupe 7 commencé par 52835126644 sans réémettre les offres.
+La qualification groupée, Pages et Safari restent à faire.

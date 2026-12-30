@@ -22758,5 +22758,39 @@
     "owner": "quality",
     "javascriptPredecessor": "tests/battle-director.test.mjs",
     "evidence": "8 cas Node et 41 assertions identiques."
+  },
+  "tests/era-creature-properties-review.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-creature-properties-review.test.mts."
+  },
+  "tests/era-creature-properties-review.test.mts": {
+    "guardedReplay": {
+      "tests": 2,
+      "originalSha256": "4bbdcb9cb942e8b8d9b874f7bad61f3755bba596e1daa4dcf98aff7a7b56afcb",
+      "candidateSha256": "e668c2192b0236f07ca033c383b095eb4215c52a3f55b726fcc2cdc6ffa79629",
+      "assertionTraceSha256": "0954d380a6c7457dec2b81950a32bbb43316123f561838a33749487fdf4ae16e"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-creature-properties-review.test.mjs",
+    "evidence": "2 cas Node et 30 assertions identiques."
+  },
+  "tests/era-neutral-transform-source.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-neutral-transform-source.test.mts."
+  },
+  "tests/era-neutral-transform-source.test.mts": {
+    "guardedReplay": {
+      "tests": 3,
+      "originalSha256": "ed0f415495915b7881baf71544955e66fe4bc119ecb9ca75a81e0b7b4d43fcdc",
+      "candidateSha256": "f19b47015e590457704151ca687dded45f3b268336af2ddb0ae1ef32b78de2fb",
+      "assertionTraceSha256": "dbcf0d48419578af5c0e6a341df1075c0874870d1621cf3d025d303876b079ff"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-neutral-transform-source.test.mjs",
+    "evidence": "3 cas Node et 18 assertions identiques."
   }
 }
