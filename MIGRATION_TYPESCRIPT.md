@@ -81,10 +81,13 @@ Poursuivre les ports locaux pendant la suspension des envois.
 
 ## Reprise immédiate de P09
 
-La préparation sur `379183283` réunit 52 ports et laisse
-844 fichiers JavaScript actifs. Le double des commandes de
-construction et le test de leur actualisation au redimensionnement
-conservent 33 cas et 173 assertions dans six suites. Le double du
+La préparation sur `379183283` réunit 54 ports et laisse
+842 fichiers JavaScript actifs. Les suites de cycle du menu de
+construction et de libération mémoire gardent 13 cas et 47
+assertions. Le rejeu des six suites conserve 33 cas et 173
+assertions. Les types des commandes du menu acceptent les
+expressions régulières déjà utilisées par les suites.
+Le double du
 menu de construction conserve son code exécutable après effacement
 des types. Ses neuf suites conservent 48 cas et 301 assertions.
 

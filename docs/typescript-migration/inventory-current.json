@@ -14666,20 +14666,34 @@
     "role": "active_test",
     "javascriptPredecessor": "tests/quality/town-building-menu-fixtures.mjs"
   },
-  "tests/quality/town-building-menu-lifecycle.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/town-building-menu-lifecycle.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 11 cas et 42 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/town-building-menu-lifecycle.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "571e0753db31d285d38b7a4368651058671b73498760142f38c430e336bf7f3b",
+      "candidateSha256": "d2b628d66242429e0c8afe10a477cb0d09f1f81ddfcbb5d3819661d04b2c2adc",
+      "tests": 11,
+      "assertionTraceSha256": "da6fd117f676f85237a723d24c62d7f05fe8360a5d6fb7369d19dc7188c72fd1"
+    }
   },
   "tests/quality/town-building-menu-list.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/town-building-menu-memory.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/town-building-menu-memory.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 2 cas et 5 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/town-building-menu-memory.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "6c38b06bd64f1f94245b76698d3e864700ac3bfb015e6f920d1421523f74a04c",
+      "candidateSha256": "f92957496351d56d0ff42312ce265503fb451a7d06ff126c37cc6e227c8ff218",
+      "tests": 2,
+      "assertionTraceSha256": "733d2093b35574971174ddcc3cb4ae18380db4760ba44531b7b490b49e935a5f"
+    }
   },
   "tests/quality/town-building-menu-projects.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
@@ -14705,7 +14719,7 @@
     "javascriptPredecessor": "tests/quality/town-menu-player-fixtures.mjs",
     "guardedReplay": {
       "originalSha256": "0143ac34ec33b9ee8c731f003c6f25156eaa96c1c6f70104236c3168fc5aba72",
-      "candidateSha256": "01d41bcc89b379b058badc4fb02d49a5ec638258dfa5f65e9f84db40de1c9dbc",
+      "candidateSha256": "2c5cbcbe47c2371a9d7661998ada53a8ac2fc09f49a0ed1a8ded97b6c57af426",
       "tests": 33,
       "assertionTraceSha256": "aa28a38465067b3f2a00ef2c62d6cc030ad2e7f57a6dae0abecdc66ddfbbbd91"
     }

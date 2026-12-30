@@ -3172,3 +3172,12 @@ existe et un autre vérifie la première observation de taille. Le
 rejeu des six suites conserve 33 cas et 173 assertions. Le test
 converti en représente trois et huit respectivement. Continuer avec
 les autres suites du même menu.
+
+Les suites de cycle du menu de construction et de libération mémoire
+portent la préparation à 54 ports et 842 fichiers JavaScript actifs.
+Leurs 13 cas et 47 assertions passent au rejeu. Les six suites
+du menu conservent 33 cas et 173 assertions. Le double du minuteur
+décrit les deux opérations exercées. Le contrat des commandes accepte
+les expressions régulières déjà reçues par les requêtes accessibles.
+Ce changement de type préserve le code exécutable. Reprendre les
+suites d’inventaire et de projets du menu.

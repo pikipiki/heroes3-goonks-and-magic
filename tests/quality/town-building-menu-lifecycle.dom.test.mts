@@ -1,5 +1,6 @@
 import { within } from 'storybook/test'
 import { afterAll, afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { required } from '../../src/browser/required-value.mts'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { controlNetworkLimits, passLimits } from './network-limit-fixture.mts'
 import {
@@ -10,7 +11,11 @@ import {
 } from './town-building-menu-fixtures.mts'
 import { openTownMenu } from './town-menu-player-fixtures.mts'
 
-let limits
+import type { ConstructionBuilding } from '../../src/browser/town-building-model.mts'
+import type { NetworkLimit } from './network-limit-fixture.types.mts'
+import type { TownFixtureState } from './town-building-menu-fixtures.types.mts'
+
+let limits: NetworkLimit[]
 
 beforeEach(() => {
   vi.useFakeTimers()
@@ -32,7 +37,11 @@ afterEach(() => {
 
 afterAll(restoreImageDecode)
 
-function replaceBuilding(state, buildingId, changes) {
+function replaceBuilding(
+  state: TownFixtureState,
+  buildingId: number,
+  changes: Partial<ConstructionBuilding>,
+): TownFixtureState {
   return {
     ...state,
     buildings: state.buildings.map((building) =>
@@ -41,7 +50,7 @@ function replaceBuilding(state, buildingId, changes) {
   }
 }
 
-it('drops an unlock request if there is another sheet by the time its artwork finishes', async () => {
+it('drops an unlock request if there is another sheet by the time its artwork finishes', async (): Promise<void> => {
   ControllableImage.mode = 'never'
 
   let canOpen = true
@@ -53,7 +62,7 @@ it('drops an unlock request if there is another sheet by the time its artwork fi
   const opening = view.menu.open(route)
 
   canOpen = false
-  limits[0].expire()
+  required(limits[0], 'town loading limit').expire()
   await opening
 
   expect(view.openSheet).not.toHaveBeenCalled()
@@ -63,14 +72,14 @@ it('drops an unlock request if there is another sheet by the time its artwork fi
 
   const retry = view.menu.open(route)
 
-  limits[1].expire()
+  required(limits[1], 'town loading limit').expire()
   await retry
 
   expect(view.openSheet).toHaveBeenCalledOnce()
   expect(view.title('Caserne')).toBeTruthy()
 })
 
-it('discards an old preload after cancelling and opening a different town', async () => {
+it('discards an old preload after cancelling and opening a different town', async (): Promise<void> => {
   ControllableImage.mode = 'never'
 
   const view = await openTownMenu()
@@ -83,19 +92,19 @@ it('discards an old preload after cancelling and opening a different town', asyn
 
   expect(limits.map((limit) => limit.duration)).toEqual([1600, 1600])
 
-  limits[0].expire()
+  required(limits[0], 'town loading limit').expire()
   await previous
 
   expect(view.openSheet).not.toHaveBeenCalled()
 
-  limits[1].expire()
+  required(limits[1], 'town loading limit').expire()
   await current
 
   expect(view.openSheet).toHaveBeenCalledOnce()
   expect(view.sheet.dataset.buildingView).toBe('list')
 })
 
-it('opens once when the artwork is ready and ignores its later loading limit', async () => {
+it('opens once when the artwork is ready and ignores its later loading limit', async (): Promise<void> => {
   ControllableImage.mode = 'never'
 
   const view = await openTownMenu()
@@ -107,13 +116,13 @@ it('opens once when the artwork is ready and ignores its later loading limit', a
 
   expect(view.openSheet).toHaveBeenCalledOnce()
 
-  limits[0].expire()
+  required(limits[0], 'town loading limit').expire()
   await vi.advanceTimersByTimeAsync(0)
 
   expect(view.openSheet).toHaveBeenCalledOnce()
 })
 
-it('keeps an unfinished project in its own town across sheet closures', async () => {
+it('keeps an unfinished project in its own town across sheet closures', async (): Promise<void> => {
   const initialState = sampleTownState()
   const view = await openTownMenu({ initialState })
 
@@ -136,7 +145,7 @@ it('keeps an unfinished project in its own town across sheet closures', async ()
   expect(view.player.button('Aller à Fort ›')).toBeTruthy()
 })
 
-it('ignores a prerequisite action when the engine has already built it', async () => {
+it('ignores a prerequisite action when the engine has already built it', async (): Promise<void> => {
   const initialState = sampleTownState()
   const view = await openTownMenu({ initialState })
 
@@ -158,7 +167,7 @@ it('ignores a prerequisite action when the engine has already built it', async (
   expect(view.player.button('Aller à Citadelle ›')).toBeTruthy()
 })
 
-it('ignores a project step removed by the engine before the displayed route updates', async () => {
+it('ignores a project step removed by the engine before the displayed route updates', async (): Promise<void> => {
   const initialState = sampleTownState()
   const view = await openTownMenu({ initialState })
 
@@ -182,7 +191,7 @@ it('ignores a project step removed by the engine before the displayed route upda
   expect(view.title('Citadelle')).toBeTruthy()
 })
 
-it('keeps the previous accordion state during a detached native sheet update', async () => {
+it('keeps the previous accordion state during a detached native sheet update', async (): Promise<void> => {
   const initialState = sampleTownState()
   const view = await openTownMenu({ initialState })
 
@@ -203,7 +212,7 @@ it('keeps the previous accordion state during a detached native sheet update', a
   expect(view.body.textContent).toContain('Citadelle II')
 })
 
-it('waits for the dwelling built from recruitment and keeps the selected creature as the return route', async () => {
+it('waits for the dwelling built from recruitment and keeps the selected creature as the return route', async (): Promise<void> => {
   const initialState = replaceBuilding(sampleTownState({ mode: 'fort' }), 7, {
     allowed: true,
     state: 0,
@@ -241,7 +250,7 @@ it('waits for the dwelling built from recruitment and keeps the selected creatur
   expect(view.menu.cancel()).toEqual(route)
 })
 
-it('clears construction feedback on close even if native confirmation arrives later', async () => {
+it('clears construction feedback on close even if native confirmation arrives later', async (): Promise<void> => {
   const initialState = sampleTownState()
   const view = await openTownMenu({ initialState })
 
@@ -268,10 +277,10 @@ it('clears construction feedback on close even if native confirmation arrives la
   expect(view.notify).not.toHaveBeenCalled()
 })
 
-it('keeps a project usable when the engine no longer lists its buildings', async () => {
+it('keeps a project usable when the engine no longer lists its buildings', async (): Promise<void> => {
   const initialState = sampleTownState()
 
-  const without = (removed) => ({
+  const without: (removed: number) => TownFixtureState = (removed) => ({
     ...initialState,
     buildings: initialState.buildings.filter((item) => item.id !== removed),
   })
@@ -296,12 +305,18 @@ it('keeps a project usable when the engine no longer lists its buildings', async
   expect(within(view.body).queryByRole('tab', { name: 'Citadelle' })).toBeNull()
 })
 
-it('lists a constructed building that only has a description', async () => {
+it('lists a constructed building that only has a description', async (): Promise<void> => {
   const initialState = replaceBuilding(sampleTownState(), 11, { built: true })
   const view = await openTownMenu({ initialState })
 
   await view.menu.open()
   await view.openStep(/^Construits/u)
 
-  expect(view.tile('Bâtiment sans nom').textContent).not.toContain('variantes')
+  const describedBuilding = view.tile('Bâtiment sans nom')
+
+  if (describedBuilding === null) {
+    throw new Error('Missing described building tile')
+  }
+
+  expect(describedBuilding.textContent).not.toContain('variantes')
 })

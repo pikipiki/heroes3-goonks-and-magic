@@ -8,8 +8,16 @@ import {
 } from './town-building-menu-fixtures.mts'
 import { openTownMenu } from './town-menu-player-fixtures.mts'
 
-let signals
-let timeout
+import type { MockInstance } from 'vitest'
+
+import type { LoadSignal } from './town-building-menu-memory.dom.test.types.mts'
+
+declare const AbortSignal: {
+  timeout(milliseconds: number): LoadSignal
+}
+
+let signals: WeakRef<LoadSignal>[]
+let timeout: MockInstance<typeof AbortSignal.timeout>
 
 beforeEach(() => {
   signals = []
@@ -18,8 +26,8 @@ beforeEach(() => {
   vi.stubGlobal('Image', ControllableImage)
   vi.stubGlobal('ResizeObserver', MockResizeObserver)
   timeout = vi.spyOn(AbortSignal, 'timeout').mockImplementation(() => {
-    const signal = {
-      addEventListener(name, listener) {
+    const signal: LoadSignal = {
+      addEventListener(name: 'abort', listener: () => void): void {
         this[name] = listener
       },
     }
@@ -39,17 +47,25 @@ afterEach(() => {
 
 afterAll(restoreImageDecode)
 
-it('opens after the loading limit even if the browser freed memory meanwhile', async () => {
+it('opens after the loading limit even if the browser freed memory meanwhile', async (): Promise<void> => {
   const view = await openTownMenu()
   const opening = view.menu.open()
 
   timeout.mockClear()
   await freeMemory()
 
+  if (signals[0] === undefined) {
+    throw new Error('Missing town loading signal reference')
+  }
+
   const signal = signals[0].deref()
 
   expect(signal).toBeDefined()
   expect(view.openSheet).not.toHaveBeenCalled()
+
+  if (signal === undefined || typeof signal.abort !== 'function') {
+    throw new Error('Missing active town loading limit')
+  }
 
   signal.abort()
   await opening
@@ -57,7 +73,7 @@ it('opens after the loading limit even if the browser freed memory meanwhile', a
   expect(view.openSheet).toHaveBeenCalledOnce()
 })
 
-it('lets the browser free the loading limit once the artwork is ready', async () => {
+it('lets the browser free the loading limit once the artwork is ready', async (): Promise<void> => {
   const view = await openTownMenu()
   const opening = view.menu.open()
 
@@ -66,6 +82,10 @@ it('lets the browser free the loading limit once the artwork is ready', async ()
   await opening
   timeout.mockClear()
   await freeMemory()
+
+  if (signals[0] === undefined) {
+    throw new Error('Missing town loading signal reference')
+  }
 
   expect(signals[0].deref()).toBeUndefined()
   expect(view.openSheet).toHaveBeenCalledOnce()

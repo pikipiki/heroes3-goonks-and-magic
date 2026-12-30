@@ -18,9 +18,9 @@ export async function openTownMenu(
     body.queryByRole('button', { name: new RegExp(`^${name}`, 'u') })
   const openBuilding: (name: string) => Promise<void> = (name) =>
     player.user.click(required(tile(name), 'town building button'))
-  const step: (name: string) => HTMLElement = (name) =>
+  const step: (name: string | RegExp) => HTMLElement = (name) =>
     body.getByRole('tab', { name })
-  const openStep: (name: string) => Promise<void> = (name) =>
+  const openStep: (name: string | RegExp) => Promise<void> = (name) =>
     player.user.click(step(name))
   const lockedGroup: () => HTMLElement = () =>
     body.getByRole('button', { name: /^À débloquer/u })
