@@ -819,5 +819,7 @@
   "src/scripts/verify-asset-transports.mts goonk/groupedTypeImports": 1,
   "src/scripts/verify-asset-transports.mts goonk/writtenWords": 13,
   "src/scripts/version-runtime.mts curly": 1,
-  "src/scripts/wasm-constant.mts curly": 14
+  "src/scripts/wasm-constant.mts curly": 14,
+  "tests/quality/vitest-unit-transport.mts goonk/constantNames": 2,
+  "tests/quality/vitest-unit-transport.mts curly": 1
 }

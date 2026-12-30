@@ -1537,7 +1537,6 @@
   "tests/quality/visual/workspace.mjs goonk/plainReturnedObjects": 2,
   "tests/quality/vitest-settings.mts goonk/namedSteps": 1,
   "tests/quality/vitest-settings.mts goonk/simpleReturns": 1,
-  "tests/quality/vitest-unit-transport.mjs goonk/namedConditions": 1,
   "tests/quality/wave3-fixture.mjs goonk/namedSteps": 1,
   "tests/quality/wave3-fixture.mjs goonk/plainReturnedObjects": 2,
   "tests/quality/wog-options.test.mts goonk/plainReturnedObjects": 1,
@@ -2477,5 +2476,6 @@
   "work/browser-tests/wog-xp-active-power-native-e2e.mjs goonk/plainReturnedObjects": 2,
   "work/browser-tests/worker-coverage.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/verify-coverage-contract.test.mts goonk/plainReturnedObjects": 1,
-  "tests/quality/visual-queue-store-extra.test.mts goonk/plainReturnedObjects": 1
+  "tests/quality/visual-queue-store-extra.test.mts goonk/plainReturnedObjects": 1,
+  "tests/quality/vitest-unit-transport.mts goonk/namedConditions": 1
 }

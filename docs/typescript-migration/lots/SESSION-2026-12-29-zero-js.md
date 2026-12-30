@@ -2274,3 +2274,13 @@ nouvelle règle. Les cinq modules touchés par le report ont leurs
 quatre mesures de couverture à 100 % dans les suites ciblées.
 La qualification du lot de 93 ports est verte et la publication
 Pages tourne. Le prochain lot conserve les six suites récupérées.
+
+La passe mécanique, avec le report de style, a examiné 158 fichiers
+hors des demandes recensées. Elle accepte trois ports qui passent
+le strict et l’AST exécutable. Les 18 cas de la boîte de dialogue du
+commandant et du comparateur natif gardent leurs noms et résultats.
+Le comparateur charge son observateur TypeScript et Vitest charge
+le transport TypeScript depuis sa configuration habituelle. G0 et
+le contrôle des références passent. La branche prépare 1029
+fichiers JavaScript actifs. Poursuivre les vagues et grouper la
+qualification après le lot déjà publié.

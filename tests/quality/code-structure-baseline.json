@@ -579,5 +579,11 @@
   "tests/quality/visual-matrix-report-extra.test.mts id-length": 1,
   "tests/quality/visual-queue-store-extra.test.mts id-length": 2,
   "tests/quality/visual-tooling-graph-discovery.test.mts id-length": 2,
-  "tests/quality/concealment-review.test.mts id-length": 1
+  "tests/quality/concealment-review.test.mts id-length": 1,
+  "tests/quality/mobile-commander-dialog.dom.test.mts id-length": 1,
+  "tests/quality/mobile-commander-dialog.dom.test.mts goonk/namedFunctions": 1,
+  "tests/quality/native-fixtures/screen-matrix-observer.mts goonk/namedFunctions": 1,
+  "tests/quality/native-fixtures/screen-matrix-observer.mts goonk/blankLines": 1,
+  "tests/quality/vitest-unit-transport.mts id-length": 1,
+  "tests/quality/vitest-unit-transport.mts goonk/blankLines": 1
 }

@@ -9,9 +9,9 @@ import {
   playerControls,
 } from './mobile-user-fixtures.mjs'
 
-let env
-let player
-let navigation
+let env: Awaited<ReturnType<typeof openGame>>['env']
+let player: Awaited<ReturnType<typeof openGame>>['player']
+let navigation: ReturnType<typeof playerControls>
 
 beforeAll(async () => {
   const game = await openGame({
@@ -25,7 +25,8 @@ beforeAll(async () => {
 
 afterAll(() => closeGame(env))
 
-const commander = () => screen.queryByRole('heading', { name: 'Commander' })
+const commander: () => HTMLElement | null = () =>
+  screen.queryByRole('heading', { name: 'Commander' })
 
 it('routes commander choices and closing to the native engine across view changes', async () => {
   const command = env.runtime._vcmiMobileCommand

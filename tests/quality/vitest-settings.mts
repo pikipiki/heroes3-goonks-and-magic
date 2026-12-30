@@ -267,7 +267,7 @@ export default defineConfig({
   plugins: [publicRuntimeAliases],
   test: {
     testTimeout: 20000,
-    setupFiles: ['tests/quality/vitest-unit-transport.mjs'],
+    setupFiles: ['tests/quality/vitest-unit-transport.mts'],
     projects: [
       {
         extends: true,
