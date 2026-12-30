@@ -2223,3 +2223,22 @@ Le registre conserve son historique. Les 44 suites de la réserve
 suivante ont 259 cas de référence verts. Continuer les ports
 locaux et regrouper 150 à 200 ports avant la qualification.
 `main` reste publié sur `ea4532190` avec 1043 fichiers actifs.
+
+## Reprise DeepSeek sur une sélection distincte
+
+Le [reçu 52659517025](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52659517025)
+est authentifié avec zéro réservation en cours. Les demandes écartées
+de la vague 7 restent en attente. La
+[vague 8](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52664955486)
+utilise le lanceur normal et les mêmes contrôles pour 50 fichiers
+distincts des sélections 1 à 7 et 10. Les sources sont identiques
+au commit scellé et absentes du périmètre gelé. Les vagues 9 et 10
+attendent les reçus de la vague précédente.
+
+La [préparation `3c949f1ab`](https://github.com/pikipiki/heroes3-goonks-and-magic/tree/3c949f1ab)
+regroupe 54 conversions et 989 fichiers JavaScript actifs.
+Les fixtures réseau et de reprise conservent 340 cas verts.
+Le même diagnostic jsdom préexistant apparaît avant et après
+sur le rejeu réseau. Le compilateur strict, le périmètre et les
+54 AST passent. `main` est toujours sur `ea4532190`. Continuer
+les ports locaux avant la qualification du lot complet.
