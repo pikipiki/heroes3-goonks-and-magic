@@ -1,7 +1,15 @@
+import { required } from '../../src/browser/required-value.mts'
 import nodeFs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, expect, it, vi } from 'vitest'
+
+import type {
+  AuditPatch,
+  AuditFileSystem,
+  OutputFiles,
+  ProfileResult,
+} from './scripts-audits-and-profiles-100.test.types.mts'
 
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
 const originalArgv = process.argv
@@ -20,8 +28,8 @@ afterEach(() => {
 it('covers audit-ui-components happy path and all validation failure guards', async () => {
   const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
 
-  const runAudit = async (patch = {}) => {
-    const writes = []
+  const runAudit = async (patch: AuditPatch = {}) => {
+    const writes: OutputFiles = []
 
     vi.resetModules()
     vi.doMock('../../docs/ui-audit/component-needs.mjs', () => ({
@@ -43,9 +51,9 @@ it('covers audit-ui-components happy path and all validation failure guards', as
       },
     }))
     vi.doMock('node:fs', async (importOriginal) => ({
-      ...(await importOriginal()),
+      ...(await importOriginal<typeof import('node:fs')>()),
       default: {
-        readFileSync: (file) => {
+        readFileSync: (file: string | URL) => {
           const text = String(file)
 
           if (text === 'docs/ui-audit/inventory.json') {
@@ -72,7 +80,7 @@ it('covers audit-ui-components happy path and all validation failure guards', as
           return 'export function render() {\nconst node = document.createElement("div")\nreturn "<button>Go</button>"\n}\n'
         },
         writeFileSync: (target, body) => writes.push([String(target), body]),
-      },
+      } satisfies AuditFileSystem,
     }))
     await import('../../scripts/audit-ui-components.mjs')
 
@@ -111,7 +119,7 @@ it('covers audit/ui-languages AST scanning, FR/EN findings, and CLI exit code', 
   const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
   const scriptPath = path.resolve(repoRoot, 'scripts/audit/ui-languages.mjs')
 
-  const runLangAudit = async (sampleSource, asCli = false) => {
+  const runLangAudit = async (sampleSource: string, asCli = false) => {
     process.exitCode = undefined
 
     const realRead = nodeFs.readFileSync.bind(nodeFs)
@@ -119,7 +127,7 @@ it('covers audit/ui-languages AST scanning, FR/EN findings, and CLI exit code', 
     vi.resetModules()
     vi.doMock('node:fs', () => ({
       default: {
-        readdirSync: (dir) => {
+        readdirSync: (dir: string | URL) => {
           const text = String(dir)
 
           if (text.endsWith('/web')) {
@@ -136,7 +144,7 @@ it('covers audit/ui-languages AST scanning, FR/EN findings, and CLI exit code', 
 
           return []
         },
-        readFileSync: (file, encoding) => {
+        readFileSync: (file: string | URL, encoding: BufferEncoding) => {
           const text = String(file)
 
           if (text.endsWith('i18n-dictionary.json')) return '{}'
@@ -151,7 +159,10 @@ it('covers audit/ui-languages AST scanning, FR/EN findings, and CLI exit code', 
         },
       },
     }))
-    process.argv = [originalArgv[0], asCli ? scriptPath : 'other.mjs']
+    process.argv = [
+      required(originalArgv[0], 'runtime path'),
+      asCli ? scriptPath : 'other.mjs',
+    ]
 
     return import('../../scripts/audit/ui-languages.mjs')
   }
@@ -168,7 +179,7 @@ it('covers audit/ui-languages AST scanning, FR/EN findings, and CLI exit code', 
   ].join('\n')
 
   const mod = await runLangAudit(richSource, false)
-  const report = mod.auditUILanguages()
+  const report: { findings: { language: string }[] } = mod.auditUILanguages()
 
   expect(report.findings.some((item) => item.language === 'en')).toBe(true)
   expect(report.findings.some((item) => item.language === 'fr')).toBe(true)
@@ -183,7 +194,7 @@ it('covers audit/ui-languages AST scanning, FR/EN findings, and CLI exit code', 
   expect(logSpy).toHaveBeenCalled()
 })
 
-function readProfileFixture(file) {
+function readProfileFixture(file: string | URL): string | Buffer {
   const text = String(file)
 
   if (text.endsWith('castle.json')) {
@@ -256,12 +267,12 @@ function readProfileFixture(file) {
 async function runProfilesBuilder({
   missingResource = false,
   asCli = false,
-} = {}) {
+} = {}): Promise<ProfileResult> {
   const scriptPath = path.resolve(
     repoRoot,
     'scripts/build-creature-combat-profiles.mjs',
   )
-  const writes = []
+  const writes: OutputFiles = []
 
   vi.resetModules()
   vi.doMock('../../scripts/era-bridge/resources.mjs', () => ({
@@ -282,7 +293,7 @@ async function runProfilesBuilder({
   }))
   vi.doMock('node:fs', () => ({
     default: {
-      readdirSync: (dir) => {
+      readdirSync: (dir: string | URL) => {
         const text = String(dir)
 
         if (text.endsWith('config/creatures'))
@@ -298,10 +309,14 @@ async function runProfilesBuilder({
         return ['content']
       },
       readFileSync: readProfileFixture,
-      writeFileSync: (target, body) => writes.push([String(target), body]),
+      writeFileSync: (target: string | URL, body: string) =>
+        writes.push([String(target), body]),
     },
   }))
-  process.argv = [originalArgv[0], asCli ? scriptPath : 'other.mjs']
+  process.argv = [
+    required(originalArgv[0], 'runtime path'),
+    asCli ? scriptPath : 'other.mjs',
+  ]
 
   const mod = await import('../../scripts/build-creature-combat-profiles.mjs')
 
@@ -314,6 +329,11 @@ it('covers build-creature-combat-profiles merging, abilities, spells, missing re
   const stats = mod.buildCreatureCombatProfiles()
 
   expect(stats).toEqual({ creatures: 3, damageSpells: 1 })
+
+  if (writes[0] === undefined) {
+    throw new Error('Missing profile file')
+  }
+
   expect(writes[0][1]).toContain('creatureCombatProfiles')
 
   await runProfilesBuilder({ asCli: true })

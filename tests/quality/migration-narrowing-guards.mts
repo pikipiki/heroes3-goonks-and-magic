@@ -31,6 +31,7 @@ const INTRINSIC_TYPES = new Set([
   'HTMLCanvasElement',
   'HTMLDialogElement',
   'HTMLInputElement',
+  'HTMLSelectElement',
   'PointerEvent',
   'MouseEvent',
   'Object',

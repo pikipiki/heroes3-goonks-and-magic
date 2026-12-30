@@ -34,6 +34,8 @@ import { splitButtonNode } from '../../web/ui/split-button.mjs'
 import { verticalTabsMarkup } from '../../web/ui/vertical-tabs.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 
+declare const window: { goonkAssetURLs?: { resources: { gold: string } } }
+
 const defaultLanguage = localeSession.language
 
 afterEach(() => {
@@ -266,7 +268,20 @@ it('keeps the commander prompt and unavailable choices in the native field', () 
     prompt: 'Choose a skill',
   })
   const [select] = field.children
+
+  if (!(select instanceof HTMLSelectElement)) {
+    throw new Error('Missing commander skill select')
+  }
+
   const [prompt, attack, unavailable] = select.options
+
+  if (prompt === undefined || attack === undefined) {
+    throw new Error('Missing skill prompt or attack')
+  }
+
+  if (unavailable === undefined) {
+    throw new Error('Missing unavailable skill')
+  }
 
   expect(select.getAttribute('aria-label')).toBe('Commander skill')
   expect(prompt.disabled).toBe(true)

@@ -1,5 +1,8 @@
+import { required } from '../../src/browser/required-value.mts'
 import { it, expect, vi, afterEach } from 'vitest'
 import { bindPress, protectTouchClicks } from '../../web/mobile-press.mjs'
+
+import type { ClickEventLike } from './touch-interactions.dom.test.types.mts'
 
 afterEach(() => {
   document.body.innerHTML = ''
@@ -7,7 +10,7 @@ afterEach(() => {
 })
 
 function stubButtonGeometry(
-  button,
+  button: HTMLButtonElement,
   rect = {
     x: 10,
     y: 10,
@@ -18,14 +21,18 @@ function stubButtonGeometry(
     width: 100,
     height: 48,
   },
-) {
+): void {
   Object.defineProperty(button, 'getBoundingClientRect', {
     configurable: true,
     value: () => rect,
   })
 }
 
-function dispatchPointer(target, type, props = {}) {
+function dispatchPointer(
+  target: HTMLElement,
+  type: string,
+  props: Record<string, unknown> = {},
+): Event {
   const event = new Event(type, { bubbles: true, cancelable: true })
 
   Object.assign(event, {
@@ -50,10 +57,15 @@ it('binds direct pointer release, keyboard fallback and guards compatibility cli
   button.hasPointerCapture = vi.fn(() => true)
   button.releasePointerCapture = vi.fn()
 
-  let clickHandler = null
+  let clickHandler: ((event: ClickEventLike) => void) | null = null
   const origAdd = button.addEventListener.bind(button)
 
-  button.addEventListener = (type, listener, options) => {
+  button.addEventListener = (
+    type: string,
+    listener: ((event: ClickEventLike) => void) &
+      EventListenerOrEventListenerObject,
+    options?: boolean | AddEventListenerOptions,
+  ): void => {
     if (type === 'click') clickHandler = listener
 
     return origAdd(type, listener, options)
@@ -82,7 +94,10 @@ it('binds direct pointer release, keyboard fallback and guards compatibility cli
   button.dispatchEvent(
     new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 }),
   )
-  clickHandler({ detail: 0, isTrusted: true, stopPropagation: vi.fn() })
+  required<(event: ClickEventLike) => void>(
+    clickHandler,
+    'click handler',
+  )({ detail: 0, isTrusted: true, stopPropagation: vi.fn() })
 
   expect(count).toBe(1)
 

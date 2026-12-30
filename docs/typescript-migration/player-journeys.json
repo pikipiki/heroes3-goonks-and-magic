@@ -4056,7 +4056,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+            "file": "tests/quality/hosted-turn-notifications-join.dom.test.mts",
             "test": "gates the native connection on hosted match readiness in $language"
           }
         ]
@@ -4206,7 +4206,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hosted-turn-notifications-alerts.dom.test.mjs",
+            "file": "tests/quality/hosted-turn-notifications-alerts.dom.test.mts",
             "test": "retries an unverified alert status after an endpoint fallback and a network failure"
           }
         ]

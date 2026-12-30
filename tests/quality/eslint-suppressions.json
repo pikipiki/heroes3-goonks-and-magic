@@ -2973,7 +2973,7 @@
       "count": 1
     }
   },
-  "tests/quality/touch-interactions.dom.test.mjs": {
+  "tests/quality/touch-interactions.dom.test.mts": {
     "goonk/no-dom-test-bypass": {
       "count": 10
     }

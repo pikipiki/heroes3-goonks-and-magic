@@ -5,6 +5,13 @@ import factionPortraits from '../../web/faction-hd-portraits-data.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { announceGameEvent } from './browser-signal-fixtures.mts'
 
+import type { PreviewCatalogue } from './portraits-and-previews.dom.test.types.mts'
+
+declare const globalThis: { Module?: unknown }
+declare const window: Pick<Window, 'addEventListener'> & {
+  goonkPortraitVersion?: number
+}
+
 const defaultLanguage = localeSession.language
 
 afterEach(() => {
@@ -39,11 +46,14 @@ it('maps castle and faction HD portrait atlases and paints scaled portraits', as
   let decoded = 0
 
   class StubImage {
+    declare complete: boolean
+    declare naturalWidth: number
+    declare loadedSrc: unknown
     constructor() {
       this.complete = true
       this.naturalWidth = 256
     }
-    set src(value) {
+    set src(value: unknown) {
       this.loadedSrc = value
     }
     decode() {
@@ -74,11 +84,15 @@ it('maps castle and faction HD portrait atlases and paints scaled portraits', as
   expect(castleCached?.image).toBe(castleHit?.image)
   expect(factionHit?.image).toBeInstanceOf(StubImage)
 
-  const calls = []
-  const fakeCtx = {
+  const calls: unknown[][] = []
+  const fakeCtx: Parameters<typeof portraitMod.paintHDCreature>[0] = {
     imageSmoothingEnabled: false,
     imageSmoothingQuality: 'low',
-    drawImage: (...args) => calls.push(args),
+    drawImage: (...args: unknown[]) => calls.push(args),
+  }
+
+  if (castleHit === null) {
+    throw new Error('Missing castle portrait')
   }
 
   portraitMod.paintHDCreature(fakeCtx, castleHit, 100, 80)
@@ -123,7 +137,7 @@ it('loads scenario preview catalogue, falls back to native preview and updates i
   expect(await previewMod.scenarioPreview('maps/missing.h3m')).toEqual([])
 
   globalThis.Module = {
-    lengthBytesUTF8: (text) => text.length,
+    lengthBytesUTF8: (text: string) => text.length,
     _malloc: vi.fn(() => 64),
     stringToUTF8: vi.fn(),
     _vcmiMobilePreviewMap: vi.fn(),
@@ -196,7 +210,7 @@ it('loads scenario preview catalogue, falls back to native preview and updates i
 it('handles empty, pre-cached and failed preview catalogue fetches cleanly', async () => {
   vi.resetModules()
 
-  let resolveFetch
+  let resolveFetch: ((value: unknown) => void) | undefined
 
   vi.stubGlobal(
     'fetch',
@@ -214,6 +228,11 @@ it('handles empty, pre-cached and failed preview catalogue fetches cleanly', asy
     key: 'MAPS/PRE.H3M',
     images: ['data:image/webp;base64,PRE'],
   })
+
+  if (resolveFetch === undefined) {
+    throw new Error('Missing fetch resolver')
+  }
+
   resolveFetch({
     ok: true,
     json: async () => ({
@@ -271,7 +290,7 @@ it('ignores unreadable preview messages and catalogues', async () => {
   vi.resetModules()
 
   const listen = vi.spyOn(window, 'addEventListener')
-  let catalogue = null
+  let catalogue: PreviewCatalogue | null = null
 
   vi.stubGlobal(
     'fetch',
@@ -282,9 +301,19 @@ it('ignores unreadable preview messages and catalogues', async () => {
 
   expect(await emptyMod.warmScenarioPreviews()).toBe(false)
 
-  const receive = listen.mock.calls.find(
+  const listenerCall = listen.mock.calls.find(
     ([name]) => name === 'goonk-map-preview',
-  )[1]
+  )
+
+  if (listenerCall === undefined) {
+    throw new Error('Missing map preview listener')
+  }
+
+  const receive = listenerCall[1]
+
+  if (typeof receive !== 'function') {
+    throw new Error('Expected map preview listener')
+  }
 
   receive(new Event('goonk-map-preview'))
   receive(new CustomEvent('goonk-map-preview'))

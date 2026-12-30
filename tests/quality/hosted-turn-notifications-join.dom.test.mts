@@ -21,6 +21,10 @@ import {
   submitHostedCode,
 } from './hosted-player-fixtures.mts'
 
+import { required } from '../../src/browser/required-value.mts'
+
+declare const window: { Module?: unknown; goonkGameMenuState?: unknown }
+
 beforeEach(() => {
   simulateClock()
   localStorage.clear()
@@ -89,19 +93,29 @@ it.each([
       jsonResponse({ matchId, playable: false }),
     ]
     let callIndex = 0
-    const fetchMock = vi.fn((url, options = {}) => {
-      if (options.method === 'POST' && String(url).includes('attempt=')) {
-        return Promise.resolve(jsonResponse({ ok: true }))
-      }
+    const fetchMock = vi.fn(
+      (
+        url: string,
+        options: { method?: string; signal?: AbortSignal } = {},
+      ) => {
+        if (options.method === 'POST' && String(url).includes('attempt=')) {
+          return Promise.resolve(jsonResponse({ ok: true }))
+        }
 
-      return Promise.resolve(responses[callIndex++] ?? jsonResponse({}, 404))
-    })
+        return Promise.resolve(responses[callIndex++] ?? jsonResponse({}, 404))
+      },
+    )
 
     vi.stubGlobal('fetch', fetchMock)
 
     const view = mountHosted({ language: scenario.language })
 
-    view.controller.activate(buttonByText(view.container, scenario.joinLabel))
+    view.controller.activate(
+      required(
+        buttonByText(view.container, scenario.joinLabel),
+        'hosted button',
+      ),
+    )
 
     await submitHostedCode(view.container)
 
@@ -140,7 +154,10 @@ it.each([
 
     expect(view.container.textContent).toContain(scenario.mapChoice)
 
-    const startButton = buttonByText(view.container, scenario.startLabel)
+    const startButton = required(
+      buttonByText(view.container, scenario.startLabel),
+      'hosted button',
+    )
 
     view.controller.activate(startButton)
     await flushAsync()
@@ -180,44 +197,46 @@ it('cancels the alert lookup before polling readiness and retrying a socket fail
   )
 
   let readinessCalls = 0
-  let alertSignal
+  let alertSignal: AbortSignal | undefined
   const alertLookup = Promise.withResolvers()
-  const fetchMock = vi.fn((url, options = {}) => {
-    const query = String(url)
+  const fetchMock = vi.fn(
+    (url: string, options: { method?: string; signal?: AbortSignal } = {}) => {
+      const query = String(url)
 
-    if (options.method === 'POST') return Promise.resolve(jsonResponse({}))
+      if (options.method === 'POST') return Promise.resolve(jsonResponse({}))
 
-    if (query.includes('preview=1'))
-      return Promise.resolve(jsonResponse({}, 500))
+      if (query.includes('preview=1'))
+        return Promise.resolve(jsonResponse({}, 500))
 
-    if (query.includes('alerts=1')) {
-      alertSignal = options.signal
-      alertSignal.addEventListener(
-        'abort',
-        () => alertLookup.reject(alertSignal.reason),
-        { once: true },
+      if (query.includes('alerts=1')) {
+        alertSignal = required(options.signal, 'signal')
+        alertSignal.addEventListener(
+          'abort',
+          () => alertLookup.reject(required(alertSignal, 'signal').reason),
+          { once: true },
+        )
+
+        return alertLookup.promise
+      }
+
+      expect(alertSignal?.aborted).toBe(true)
+
+      readinessCalls++
+
+      if (readinessCalls === 1) {
+        return Promise.resolve(jsonResponse({ poolStatus: 'starting' }))
+      }
+
+      return Promise.resolve(
+        jsonResponse({
+          matchId,
+          name: 'Hosted Match',
+          players: 2,
+          playable: true,
+        }),
       )
-
-      return alertLookup.promise
-    }
-
-    expect(alertSignal?.aborted).toBe(true)
-
-    readinessCalls++
-
-    if (readinessCalls === 1) {
-      return Promise.resolve(jsonResponse({ poolStatus: 'starting' }))
-    }
-
-    return Promise.resolve(
-      jsonResponse({
-        matchId,
-        name: 'Hosted Match',
-        players: 2,
-        playable: true,
-      }),
-    )
-  })
+    },
+  )
 
   vi.stubGlobal('fetch', fetchMock)
 
@@ -247,7 +266,14 @@ it('cancels the alert lookup before polling readiness and retrying a socket fail
 
   expect(alertSignal?.aborted).toBe(false)
 
-  const resumeButton = buttonByText(view.container, 'Resume match')
+  const resumeButton = required(
+    buttonByText(view.container, 'Resume match'),
+    'hosted button',
+  )
+
+  if (view.controller === undefined) {
+    throw new Error('Missing controller')
+  }
 
   view.controller.activate(resumeButton)
   await flushAsync(2000)
@@ -270,17 +296,19 @@ it('handles expired remembered seat, startup timeout and interrupted connection'
     }),
   )
 
-  const fetchMock = vi.fn((url, options = {}) => {
-    const query = String(url)
+  const fetchMock = vi.fn(
+    (url: string, options: { method?: string; signal?: AbortSignal } = {}) => {
+      const query = String(url)
 
-    if (options.method === 'POST') return Promise.resolve(jsonResponse({}))
+      if (options.method === 'POST') return Promise.resolve(jsonResponse({}))
 
-    if (query.includes('preview=1') || query.includes('alerts=1')) {
-      return Promise.resolve(jsonResponse({}, 500))
-    }
+      if (query.includes('preview=1') || query.includes('alerts=1')) {
+        return Promise.resolve(jsonResponse({}, 500))
+      }
 
-    return Promise.resolve(jsonResponse({}, 401))
-  })
+      return Promise.resolve(jsonResponse({}, 401))
+    },
+  )
 
   vi.stubGlobal('fetch', fetchMock)
 
@@ -293,25 +321,31 @@ it('handles expired remembered seat, startup timeout and interrupted connection'
   const view = mountHosted({ language: 'en', requested: matchId })
 
   await flushAsync()
-  view.controller.activate(buttonByText(view.container, 'Resume match'))
+  view.controller.activate(
+    required(buttonByText(view.container, 'Resume match'), 'hosted button'),
+  )
   await flushAsync()
 
   expect(view.container.textContent).toContain('This access has expired.')
 
-  fetchMock.mockImplementation((url, options = {}) => {
-    if (options.method === 'POST') return Promise.resolve(jsonResponse({}))
+  fetchMock.mockImplementation(
+    (url: string, options: { method?: string; signal?: AbortSignal } = {}) => {
+      if (options.method === 'POST') return Promise.resolve(jsonResponse({}))
 
-    return Promise.resolve(
-      jsonResponse({
-        matchId,
-        name: 'Broken',
-        players: 2,
-        playable: true,
-      }),
-    )
-  })
+      return Promise.resolve(
+        jsonResponse({
+          matchId,
+          name: 'Broken',
+          players: 2,
+          playable: true,
+        }),
+      )
+    },
+  )
   view.controller.back()
-  view.controller.activate(buttonByText(view.container, 'Join with a code'))
+  view.controller.activate(
+    required(buttonByText(view.container, 'Join with a code'), 'hosted button'),
+  )
   await enterCode(view.container, shortCode)
   dispatchEngineState({ sessionState: 2 })
   await submitHostedCode(view.container)

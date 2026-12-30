@@ -1,9 +1,10 @@
+import { required } from '../../src/browser/required-value.mts'
 import nodeFs from 'node:fs'
 import nodeOs from 'node:os'
 import path from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-function buildMinimalDef(pixelIndex, extraPadding = 0) {
+function buildMinimalDef(pixelIndex: number, extraPadding = 0): Buffer {
   const header = Buffer.alloc(784)
 
   header.writeUInt32LE(1, 12)
@@ -37,7 +38,7 @@ function buildMinimalDef(pixelIndex, extraPadding = 0) {
   ])
 }
 
-function buildLodArchive(entries) {
+function buildLodArchive(entries: { name: string; bytes: Buffer }[]): Buffer {
   const header = Buffer.alloc(92)
 
   header.write('LOD\0', 0, 'ascii')
@@ -45,7 +46,7 @@ function buildLodArchive(entries) {
 
   const table = Buffer.alloc(entries.length * 32)
   let offset = 92 + table.length
-  const bodies = []
+  const bodies: Buffer[] = []
 
   entries.forEach((entry, idx) => {
     const pos = idx * 32
@@ -61,12 +62,12 @@ function buildLodArchive(entries) {
   return Buffer.concat([header, table, ...bodies])
 }
 
-function writeJson(filePath, value) {
+function writeJson(filePath: string, value: unknown): void {
   nodeFs.mkdirSync(path.dirname(filePath), { recursive: true })
   nodeFs.writeFileSync(filePath, JSON.stringify(value))
 }
 
-function seedCoreAssets(tmpDir, defOrig8) {
+function seedCoreAssets(tmpDir: string, defOrig8: Buffer): void {
   const dataDir = path.join(
     tmpDir,
     'work/game-data/homm3eng/home/web_user/.local/share/vcmi/Data',
@@ -119,7 +120,7 @@ function seedCoreAssets(tmpDir, defOrig8) {
   })
 }
 
-function seedModOverlays(tmpDir, defOrig8) {
+function seedModOverlays(tmpDir: string, defOrig8: Buffer): void {
   writeJson(path.join(tmpDir, 'mod/wake-of-gods/Mods/level8Units/mod.json'), {
     creatures: ['config/creatures/lv8Unit', 'config/creatures/lv8NoOrig'],
   })
@@ -190,7 +191,7 @@ function seedModOverlays(tmpDir, defOrig8) {
 
 describe('scripts/audit/creature-skins.mjs coverage', () => {
   const originalCwd = process.cwd()
-  const tempDirs = []
+  const tempDirs: string[] = []
 
   afterEach(() => {
     process.chdir(originalCwd)
@@ -199,7 +200,10 @@ describe('scripts/audit/creature-skins.mjs coverage', () => {
     vi.resetModules()
 
     while (tempDirs.length > 0) {
-      nodeFs.rmSync(tempDirs.pop(), { recursive: true, force: true })
+      nodeFs.rmSync(required(tempDirs.pop(), 'temporary directory'), {
+        recursive: true,
+        force: true,
+      })
     }
   })
 
@@ -216,7 +220,9 @@ describe('scripts/audit/creature-skins.mjs coverage', () => {
     seedModOverlays(tmpDir, defOrig8)
 
     vi.doMock('node:module', () => ({
-      createRequire: () => () => ({ parse: (text) => JSON.parse(text) }),
+      createRequire: () => () => ({
+        parse: (text: string): unknown => JSON.parse(text),
+      }),
     }))
 
     const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
@@ -225,18 +231,52 @@ describe('scripts/audit/creature-skins.mjs coverage', () => {
 
     await import('../../scripts/audit/creature-skins.mjs')
 
-    const report = JSON.parse(
+    const report: unknown = JSON.parse(
       nodeFs.readFileSync(
         path.join(tmpDir, 'outputs/creature-skin-audit/report.json'),
         'utf8',
       ),
     )
 
+    if (typeof report !== 'object') {
+      throw new Error('Expected a creature skin report object')
+    }
+
+    if (report === null) {
+      throw new Error('Missing creature skin report')
+    }
+
+    if (!('families' in report)) {
+      throw new Error('Missing family count')
+    }
+
+    if (!('duplicates' in report)) {
+      throw new Error('Missing duplicates')
+    }
+
+    if (!('originalGraphicFixDuplicates' in report)) {
+      throw new Error('Missing original graphic fix duplicates')
+    }
+
+    if (!('unresolved' in report)) {
+      throw new Error('Missing unresolved skins')
+    }
+
+    if (!(report.duplicates instanceof Array)) {
+      throw new Error('Expected a list of duplicates')
+    }
+
     expect(report.families).toBe(2)
-    expect(report.duplicates.some((dup) => dup.identicalAnimation)).toBe(true)
     expect(
       report.duplicates.some(
-        (dup) => !dup.identicalAnimation && dup.identicalFirstFrame,
+        (dup: { identicalAnimation: boolean; identicalFirstFrame: boolean }) =>
+          dup.identicalAnimation,
+      ),
+    ).toBe(true)
+    expect(
+      report.duplicates.some(
+        (dup: { identicalAnimation: boolean; identicalFirstFrame: boolean }) =>
+          !dup.identicalAnimation && dup.identicalFirstFrame,
       ),
     ).toBe(true)
     expect(report.originalGraphicFixDuplicates).toHaveLength(1)

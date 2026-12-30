@@ -4908,7 +4908,7 @@
   },
   "src/browser/goonk-hd-portraits.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/portraits-and-previews.dom.test.mjs",
+    "evidence": "tests/quality/portraits-and-previews.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5058,7 +5058,7 @@
   },
   "src/browser/hosted-alerts.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5076,7 +5076,7 @@
   },
   "src/browser/hosted-claim.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5088,19 +5088,19 @@
   },
   "src/browser/hosted-connection.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/hosted-delete-dialog.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/hosted-deletion.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5118,7 +5118,7 @@
   },
   "src/browser/hosted-join-access.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5130,7 +5130,7 @@
   },
   "src/browser/hosted-join-field.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5142,7 +5142,7 @@
   },
   "src/browser/hosted-join-trial.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5154,25 +5154,25 @@
   },
   "src/browser/hosted-lobby-actions.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/hosted-lobby-render.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/hosted-lobby-views.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/hosted-lobby.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5226,43 +5226,43 @@
   },
   "src/browser/hosted-mode-buttons.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/hosted-presence.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/hosted-requests.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/hosted-saved-actions.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/hosted-scenario-controls.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/hosted-seats.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/hosted-turn-notifications.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "evidence": "tests/quality/hosted-turn-notifications-join.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6168,7 +6168,7 @@
   },
   "src/browser/scenario-preview.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/portraits-and-previews.dom.test.mjs",
+    "evidence": "tests/quality/portraits-and-previews.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6672,7 +6672,7 @@
   },
   "src/browser/ui/commander-skill.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/ui-markup-primitives.dom.test.mjs",
+    "evidence": "tests/quality/ui-markup-primitives.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6684,7 +6684,7 @@
   },
   "src/browser/ui/contracts.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/ui-markup-primitives.dom.test.mjs",
+    "evidence": "tests/quality/ui-markup-primitives.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6708,7 +6708,7 @@
   },
   "src/browser/ui/data-display.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/ui-markup-primitives.dom.test.mjs",
+    "evidence": "tests/quality/ui-markup-primitives.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6792,7 +6792,7 @@
   },
   "src/browser/ui/primitives.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/ui-markup-primitives.dom.test.mjs",
+    "evidence": "tests/quality/ui-markup-primitives.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6840,13 +6840,13 @@
   },
   "src/browser/ui/split-button.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/ui-markup-primitives.dom.test.mjs",
+    "evidence": "tests/quality/ui-markup-primitives.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/ui/vertical-tabs.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/ui-markup-primitives.dom.test.mjs",
+    "evidence": "tests/quality/ui-markup-primitives.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -12588,11 +12588,6 @@
       "assertionTraceSha256": "0f4635dc33ab2e33827a764caed4c0b73ad067e7bb9e2e8e74232393e10ae8e7"
     }
   },
-  "tests/quality/hosted-turn-notifications-alerts.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/hosted-turn-notifications-delete-retry.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -12604,11 +12599,6 @@
     "role": "active_test"
   },
   "tests/quality/hosted-turn-notifications-invitations.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/hosted-turn-notifications-join.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -13568,11 +13558,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/portraits-and-previews.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/pre-commit-quality.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -14065,22 +14050,12 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/scripts-audits-and-profiles-100.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/scripts-build-site-100.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
   "tests/quality/scripts-check-comments-100.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/scripts-creature-skins-100.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -14370,11 +14345,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/touch-interactions.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/town-building-detail-content.test.mts": {
     "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
     "owner": "quality",
@@ -14578,11 +14548,6 @@
     "role": "active_test"
   },
   "tests/quality/ui-layout-adapters.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/ui-markup-primitives.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -22489,6 +22454,90 @@
       "originalSha256": "30694fc411e3049792da419e114a5ee6a0005daff013ff3c9c99419e7f359560",
       "candidateSha256": "0025d9460b8b3977a33b4c4baba2d8f824f1a78a100d35385a3dbef03a5c073d",
       "assertionTraceSha256": "c6d63f5e5f696fc0f616ad567d70687c6fa13ab48135643882c793b5eb495fdc"
+    }
+  },
+  "tests/quality/touch-interactions.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 2 cas et 10 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/touch-interactions.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 2,
+      "originalSha256": "f4227e05037bb02363c886fcd9ffb25be9b8a53dfb1b324351eb599be9d163da",
+      "candidateSha256": "ba7537b94b37718d4d6ac66b35320af006e5a5d664af96f9ea8e11bd552c46c6",
+      "assertionTraceSha256": "bfe9e14ce94a39ef7024f0a1f07b35d07a7c359a32af01e9df03204c79e61aa9"
+    }
+  },
+  "tests/quality/scripts-audits-and-profiles-100.test.mts": {
+    "evidence": "Rejeu Vitest avec 3 cas et 18 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scripts-audits-and-profiles-100.test.mjs",
+    "guardedReplay": {
+      "tests": 3,
+      "originalSha256": "a18dc8064298dc23a6f7cf2a43c9cb6401f74ffa7f8a8b321d53e64c89e27332",
+      "candidateSha256": "5a0615b035c6545c3e9fc818b9fa7459216bb66d45a5b2dba65a9661b1ab0cc1",
+      "assertionTraceSha256": "de2088e0438a7becebb69ff695132e1ea16b2453c2eeb60f5f5a1616f2834b98"
+    }
+  },
+  "tests/quality/scripts-creature-skins-100.test.mts": {
+    "evidence": "Rejeu Vitest avec 1 cas et 6 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scripts-creature-skins-100.test.mjs",
+    "guardedReplay": {
+      "tests": 1,
+      "originalSha256": "0753b1c9f6d3df6b3034bdc555a97a560e8ac398cf53cb03647fdf86bceaba0c",
+      "candidateSha256": "f4fd960a8a84e31b9f21d997b6594575af18b335c2e2184aca436a8a952090c0",
+      "assertionTraceSha256": "a8753f1b9ccf7accc245d9977b53bd2c4541b6c659c2625e783854f6f93359b9"
+    }
+  },
+  "tests/quality/hosted-turn-notifications-join.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 38 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 4,
+      "originalSha256": "424913491dfe61eccde7e867adbae43a75cfe3e8b3b9f9e13ca6419438e8122e",
+      "candidateSha256": "3644d7ee4201f72b415f1a839c469cfa6490a0d7612b4d2412af8162134499ce",
+      "assertionTraceSha256": "7f9e7e4bc0a7e5f2ddc0a2d080febde1c57fbfb026c65f8800595d3eb8a03709"
+    }
+  },
+  "tests/quality/hosted-turn-notifications-alerts.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 5 cas et 40 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hosted-turn-notifications-alerts.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 5,
+      "originalSha256": "044a18bef7d2d68244081a5ab0c32b5ec15af16e4b965a0b8083d43f70121c8c",
+      "candidateSha256": "fdc9d0cc4a92e8329915d6afdcbf0e6acefc79b74cb9449addafe6e60e05440f",
+      "assertionTraceSha256": "1bd382555af6bac326826d06b94003a2d49ad7ada3a9618a4f0ed1049dd83d49"
+    }
+  },
+  "tests/quality/portraits-and-previews.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 39 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/portraits-and-previews.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 4,
+      "originalSha256": "517cc9d33ad9fb080d038d5f10de6d524a01b9090440a1f147cb6a72d8244ce7",
+      "candidateSha256": "0195a871dfd3638d8eeac804af06382e6e42ba54429d88f8b6f9a50784b1fbd2",
+      "assertionTraceSha256": "1a40cc52381dabff7b2186e6bac0c092ee8813f8d1496c7f22f08f95a90d83ce"
+    }
+  },
+  "tests/quality/ui-markup-primitives.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 5 cas et 60 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/ui-markup-primitives.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 5,
+      "originalSha256": "8b1c0ec9843ed897b3fb0abeb69bd39f2644e2a10e42239ad6a3998c8ea6e83d",
+      "candidateSha256": "aa02673f9df4191b0ea334de402c0efcb5e3838300a662a89958229d64db54c2",
+      "assertionTraceSha256": "ab7fcbe7e493aa12f0d8c512ea3896310af3c09357018fc438d13496b2370a6b"
     }
   }
 }
