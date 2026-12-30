@@ -3278,3 +3278,12 @@ et les cinq cas Node ciblés passent. La référence de lisibilité
 est remise aux chemins JavaScript des deux sondes différées.
 La préparation conserve ses 75 ports et 821 fichiers JavaScript
 actifs. Reprendre par la règle de restriction des identifiants.
+
+La règle de restriction des identifiants reste en JavaScript après
+deux essais. Ses sélecteurs ESLint exigent un contrat compatible
+avec `RuleListener`. Le port mécanique du module de preuve des
+scripts V8 anonymes porte la préparation à 76 ports et ramène
+le JavaScript actif à 820 fichiers. Le typage strict passe et
+l’AST exécutable est identique. Les 53 cas Node et les trois cas
+Vitest restent verts, avec 23 appels à `expect` dans ces derniers.
+Poursuivre les ports des contrats et de l’outillage de couverture.

@@ -15266,11 +15266,12 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tools/migration-harness/child-coverage-merge/anonymous-coverage.mjs": {
+  "tools/migration-harness/child-coverage-merge/anonymous-coverage.mts": {
     "control": "vitest",
-    "evidence": "strict source-bound CLI coverage replay helper; remains measured in diagnostic backlog until independently qualified",
+    "evidence": "Port mécanique avec AST identique et rejeu ciblé des contrats de couverture.",
     "owner": "migration",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tools/migration-harness/child-coverage-merge/anonymous-coverage.mjs"
   },
   "tools/migration-harness/child-coverage-merge/anonymous-coverage.test.mjs": {
     "evidence": "generic characterization or authentic coverage replay contract; cumulative qualification pending",

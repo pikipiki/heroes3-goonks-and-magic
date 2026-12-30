@@ -79,10 +79,13 @@ s’arrête sur des réservations encore ouvertes après rapprochement.
 Poursuivre les ports locaux pendant la suspension des envois.
 
 
-## Reprise immédiate de P09
+## Reprise immédiate de P08 et P09
 
-La préparation sur `379183283` réunit 75 ports et laisse
-821 fichiers JavaScript actifs. Les trois suites de combat
+La préparation sur `379183283` réunit 76 ports et laisse
+820 fichiers JavaScript actifs. L’outil de preuve des scripts V8
+anonymes est en TypeScript strict. Son AST exécutable est identique.
+Le rejeu conserve 53 cas Node et trois cas Vitest, avec 23 appels
+à `expect` dans ces derniers. Les trois suites de combat
 automatique, de catégories ERA et d’admission conservent 10 cas
 et 56 assertions Node. Les copies de contrôle du hook et du lint
 incluent le module de garde importé. Leurs 48 cas Vitest et cinq

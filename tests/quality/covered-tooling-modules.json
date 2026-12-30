@@ -161,7 +161,7 @@
   "tests/quality/visual/workspace.mjs",
   "tests/quality/writing-rules.mjs",
   "tests/quality/written-words.mjs",
-  "tools/migration-harness/child-coverage-merge/anonymous-coverage.mjs",
+  "tools/migration-harness/child-coverage-merge/anonymous-coverage.mts",
   "tools/migration-harness/child-coverage-merge/child-merge.mjs",
   "tools/migration-harness/child-coverage-merge/eslint-config-alias.mjs",
   "tools/migration-harness/child-coverage-merge/merge-actual-cli.mjs",

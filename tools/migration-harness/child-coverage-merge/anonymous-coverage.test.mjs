@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { anonymousProof } from './anonymous-coverage.mjs'
+import { anonymousProof } from './anonymous-coverage.mts'
 const f=(functionName,startOffset,endOffset)=>({functionName,isBlockCoverage:true,ranges:[{startOffset,endOffset,count:1}]})
 const script={scriptId:'12',url:'',functions:[f('',0,1000),f('',1,999),f('validate',132,980)]}
 test('only accounts for anonymous records in a bound lint context; never emits counters',()=>{
