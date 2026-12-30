@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { refreshOfflineRelease } from '../../web/offline-release.mjs'
-import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mjs'
+import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mts'
 import {
   FakeWorker,
   acceptOn,
   fakeRegistration,
   stubBrowser,
-} from './offline-release-fixtures.mjs'
+} from './offline-release-fixtures.mts'
 
 const nextTurn = () => new Promise((resolve) => setImmediate(resolve))
 

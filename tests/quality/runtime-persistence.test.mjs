@@ -1,6 +1,6 @@
 import {afterEach, beforeEach, expect, it, vi} from 'vitest';
 import {createSaveScheduler, deleteSoloAutosave, installRuntimeScheduling, persistSaveFiles} from '../../web/runtime-scheduling.mjs';
-import {controlNetworkLimits} from './network-limit-fixture.mjs';
+import {controlNetworkLimits} from './network-limit-fixture.mts';
 
 const storageRoot = '/home/web_user/.local/share/vcmi';
 const saveDirectory = storageRoot + '/Saves';

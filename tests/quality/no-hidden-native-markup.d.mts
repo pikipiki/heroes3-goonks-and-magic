@@ -1,11 +1,12 @@
 import type { Rule } from 'eslint'
+import type { Node } from 'estree'
 
-type ReadStaticMarkup = (
-  expression: Rule.Node,
+export type ReadStaticMarkup = (
+  expression: Node,
 ) => { readonly value: unknown } | null
 
 type HiddenMarkupCheck = (
-  expression: Rule.Node | undefined,
+  expression: Node | undefined,
   readStatic: ReadStaticMarkup,
 ) => boolean
 

@@ -279,7 +279,13 @@ async function typecheck(
     const text = formatted.get(target)
     if (text !== undefined) {
       const name = relative(REPOSITORY, target)
-      const problems = await lintMechanicalCandidate(lint, path, name, text)
+      const problems = await lintMechanicalCandidate(
+        lint,
+        path,
+        name,
+        text,
+        virtual.get(target),
+      )
       if (problems.length > 0) {
         diagnostics.set(target, problems)
       }

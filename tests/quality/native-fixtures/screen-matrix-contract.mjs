@@ -16,7 +16,7 @@ const [workspace, fixture, rawDir] = process.argv.slice(2)
 const quality = join(workspace, 'tests/quality')
 const { PNG } = createRequire(join(quality, 'package.json'))('pngjs')
 const cli = join(quality, 'compare-screen-matrix.mjs')
-const observer = join(quality, 'native-fixtures/screen-matrix-observer.mjs')
+const observer = join(quality, 'native-fixtures/screen-matrix-observer.mts')
 const reference = join(fixture, 'reference')
 
 function invoke(args, status, match, changes = {}) {

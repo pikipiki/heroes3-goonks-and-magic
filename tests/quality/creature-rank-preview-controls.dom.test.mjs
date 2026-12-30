@@ -2,7 +2,7 @@ import { userEvent, within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { disposeMaterialRoot } from '../../src/providers/material/runtime.mjs'
 import { pressSliderKey } from './browser-signal-fixtures.mjs'
-import { rankCells, slideTo } from './rank-slider-fixtures.mjs'
+import { rankCells, slideTo } from './rank-slider-fixtures.mts'
 
 const radar = vi.hoisted(() => ({ models: [], dispose: null }))
 

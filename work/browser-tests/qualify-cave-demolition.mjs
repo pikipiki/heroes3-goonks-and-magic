@@ -14,7 +14,7 @@ import { silenceTestAudio } from './silent-audio.mjs'
 import {
   observeDemolition,
   projectTown,
-} from './qualify-cave-demolition-action.mjs'
+} from './qualify-cave-demolition-action.mts'
 
 const [workspace, reference, output, nativePath] = process.argv.slice(2)
 const origin = 'http://localhost'

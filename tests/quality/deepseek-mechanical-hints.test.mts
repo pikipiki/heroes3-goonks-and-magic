@@ -13,6 +13,9 @@ import {
 const INCREMENT = resolve(import.meta.dirname, 'increment-probe.mts')
 const UNKNOWN_INPUT = resolve(import.meta.dirname, 'unknown-input-probe.mts')
 const RECORDED = resolve(import.meta.dirname, 'recorded-probe.mts')
+const ARROW = resolve(import.meta.dirname, 'multi-parameter-probe.mts')
+const ARROW_SOURCE =
+  'export const wrap = (primary, secondary) => ({ primary, secondary })'
 const OUTSIDE_BROWSER = resolve(
   import.meta.dirname,
   'outside-browser-probe.mts',
@@ -42,6 +45,7 @@ const BROWSER_SOURCES = BROWSER_CASES.map(
 )
 const CORE_SOURCES = new Map([
   [INCREMENT, INCREMENT_SOURCE],
+  [ARROW, ARROW_SOURCE],
   [UNKNOWN_INPUT, 'export function read(input) { return input.whatever }'],
   [
     RECORDED,
@@ -134,4 +138,14 @@ test('does not apply the Playwright contract outside the browser scripts', () =>
   const { results } = reviewCore()
 
   expect(results.has(OUTSIDE_BROWSER)).toBe(false)
+})
+
+test('keeps multiple arrow parameters inside the existing parenthesis pair', () => {
+  const { results } = reviewCore()
+  const result = results.get(ARROW)
+  const annotation = result?.annotations[0]
+
+  expect(annotation?.after).toContain('(primary: unknown, secondary: unknown)')
+  expect(sameErasedModule(ARROW_SOURCE, annotation?.after ?? '')).toBe(true)
+  expect(result?.remainingDiagnostics).toEqual([])
 })

@@ -4,7 +4,7 @@ import { createTroopDeployment } from '../../generated/web/troop-deployment.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { editUnrelatedField, playerControls } from './mobile-user-fixtures.mjs'
-import { passTime, simulateTime } from './simulated-time-fixture.mjs'
+import { passTime, simulateTime } from './simulated-time-fixture.mts'
 
 const defaultLanguage = localeSession.language
 

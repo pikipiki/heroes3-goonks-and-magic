@@ -9,7 +9,7 @@ import {
   qualifiedParts,
   reference,
   repository,
-} from './qualification-fixtures.mjs'
+} from './qualification-fixtures.mts'
 import {
   changeRefusals,
   comparisonRefusals,

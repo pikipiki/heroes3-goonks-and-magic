@@ -15,7 +15,7 @@ import {
   statusMatching,
   touchGestures,
 } from './mobile-user-fixtures.mjs'
-import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mjs'
+import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mts'
 import { creature, hallFrame } from './recruitment-fixtures.mts'
 import { sampleTownState } from './town-building-menu-fixtures.mjs'
 

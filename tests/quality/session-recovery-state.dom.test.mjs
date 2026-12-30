@@ -14,7 +14,7 @@ import {
   recoveryWith,
   resetRecoveryTest,
   stubDialog,
-} from './session-recovery-fixtures.mjs'
+} from './session-recovery-fixtures.mts'
 
 const dialogs = () =>
   [...document.body.children].filter(({ tagName }) => tagName === 'DIALOG')

@@ -2,7 +2,7 @@ import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {cheatCodes, cheatObstacle} from '../../web/cheat-codes.mjs';
 import {requestHostedMatch} from '../../web/hosted-match-request.mjs';
 import {createActionFeedback} from '../../web/action-feedback.mjs';
-import {controlNetworkLimits, reachLimit} from './network-limit-fixture.mjs';
+import {controlNetworkLimits, reachLimit} from './network-limit-fixture.mts';
 
 let limits;
 

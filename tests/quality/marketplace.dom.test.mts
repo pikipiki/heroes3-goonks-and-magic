@@ -5,7 +5,7 @@ import { setLanguage } from '../../generated/web/i18n.mjs'
 import { createMarketplace } from '../../generated/web/marketplace.mjs'
 import { RESOURCE_TYPES, marketFrame } from './market-fixtures.mts'
 import { setupUser } from './mobile-user-fixtures.mjs'
-import { controlNetworkLimits, passLimits } from './network-limit-fixture.mjs'
+import { controlNetworkLimits, passLimits } from './network-limit-fixture.mts'
 import type { Marketplace } from '../../src/browser/marketplace.mts'
 import type { MarketFrame } from './market-fixtures.mts'
 

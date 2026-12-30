@@ -1073,7 +1073,7 @@
       "f6265f9d303df5d58b9a9011e41fe3be9f1a595c0cfaf28525922574dcf0b995": 1,
       "8a0d7471dc53bc7e91f069030edb2e64c609373cb12c25cde36364c70bd4d6f7": 1
     },
-    "tests/era-crexpbon-fearless.test.mjs": {
+    "tests/era-crexpbon-fearless.test.mts": {
       "a1989cc2a6f9aa56e8f4dbf6d5383c8836db063b8294eb80f47fc51c6f2cafac": 1
     },
     "tests/era-dwelling-flat-health.test.mjs": {

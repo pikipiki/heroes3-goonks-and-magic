@@ -4,7 +4,7 @@ import {
   enginePackageLoaderSource,
   fetchEnginePackage,
 } from '../../web/engine-startup.mjs'
-import { controlNetworkLimits } from './network-limit-fixture.mjs'
+import { controlNetworkLimits } from './network-limit-fixture.mts'
 
 afterEach(() => {
   vi.restoreAllMocks()

@@ -9,6 +9,8 @@ import typescript from 'typescript'
 import { z } from 'zod'
 
 import { erasedModuleDifference } from './check-erased-module.mts'
+import { structureMessages } from './code-structure.mts'
+import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
 import { typedConsumers } from './deepseek-typescript-consumers.mts'
 import {
   lintMechanicalCandidate,
@@ -121,9 +123,28 @@ function activeFiles(): Set<string> {
   return new Set(paths)
 }
 
+function formatGuardSpacing(source: string, target: string): string {
+  const diagnostics = structureMessages(source, target)
+  const missing = diagnostics.filter(
+    ({ ruleId }) => ruleId === 'goonk/blankLines',
+  )
+  const locations = new Set(missing.map(({ line }) => line))
+  const lines = source.split('\n')
+
+  return lines
+    .flatMap((text, index) => {
+      const prior = lines[index - 1]
+      const missingBlank = locations.has(index + 1) && prior?.trim()
+
+      return missingBlank ? ['', text] : [text]
+    })
+    .join('\n')
+}
+
 async function candidate(
   entry: z.infer<typeof RESPONSES>[number],
   active: ReadonlySet<string>,
+  allowGuards: boolean,
 ): Promise<string> {
   const { input_path: input, output_path: output } = entry
   const pathAllowed = input.endsWith('.mjs') && active.has(input)
@@ -154,22 +175,32 @@ async function candidate(
     throw new Error(syntax)
   }
 
-  const difference = erasedModuleDifference(original, offer.text)
+  const compare = allowGuards
+    ? guardedMigrationDifference
+    : erasedModuleDifference
+  const difference = compare(original, offer.text, output)
   if (difference) {
     throw new Error(difference)
   }
 
   const config = await resolveConfig(output)
   const formatted = await format(offer.text, { ...config, filepath: output })
-  const formattedDifference = erasedModuleDifference(original, formatted)
+  const candidateText = allowGuards
+    ? formatGuardSpacing(formatted, output)
+    : formatted
+  const formattedDifference = compare(original, candidateText, output)
   if (formattedDifference) {
     throw new Error('Après formatage : ' + formattedDifference)
   }
 
-  return formatted
+  return candidateText
 }
 
-async function review(input: string, output: string): Promise<void> {
+async function review(
+  input: string,
+  output: string,
+  allowGuards: boolean,
+): Promise<void> {
   const responses = RESPONSES.parse(readJson(input))
   const modules = new Set(responses.map(({ module }) => module))
   const destinations = new Set(responses.map(({ output_path }) => output_path))
@@ -185,7 +216,7 @@ async function review(input: string, output: string): Promise<void> {
   const syntaxFailures = new Map<string, string>()
   for (const entry of responses) {
     try {
-      const text = await candidate(entry, active)
+      const text = await candidate(entry, active, allowGuards)
       offers.set(resolve(ROOT, entry.output_path), text)
     } catch (error) {
       syntaxFailures.set(entry.module, String(error))
@@ -222,6 +253,7 @@ async function review(input: string, output: string): Promise<void> {
             entry.input_path,
             entry.output_path,
             source,
+            entry.source,
           )
     reviewed.push({
       module: entry.module,
@@ -235,11 +267,13 @@ async function review(input: string, output: string): Promise<void> {
   writeFileSync(output, JSON.stringify(reviewed, null, 2) + '\n')
 }
 
-const [, , input, output] = process.argv
-if (!input || !output) {
+const [, , input, output, mode] = process.argv
+const missingPaths = !input || !output
+const invalidMode = mode !== undefined && mode !== '--guards'
+if (missingPaths || invalidMode) {
   throw new Error(
-    'Usage: review-typescript-offers.mts OFFERS.json RESULTS.json',
+    'Usage: review-typescript-offers.mts OFFERS.json RESULTS.json [--guards]',
   )
 }
 
-await review(input, output)
+await review(input, output, mode === '--guards')

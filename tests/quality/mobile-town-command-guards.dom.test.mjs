@@ -18,7 +18,7 @@ import {
   playerControls,
   topBar,
 } from './mobile-user-fixtures.mjs'
-import { controlNetworkLimits } from './network-limit-fixture.mjs'
+import { controlNetworkLimits } from './network-limit-fixture.mts'
 
 let env
 let root

@@ -1598,7 +1598,7 @@
       "count": 7
     }
   },
-  "tests/base-game.test.mjs": {
+  "tests/base-game.test.mts": {
     "id-length": {
       "count": 4
     }
@@ -1653,7 +1653,7 @@
       "count": 6
     }
   },
-  "tests/boot-screen.test.mjs": {
+  "tests/boot-screen.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -1668,7 +1668,7 @@
       "count": 2
     }
   },
-  "tests/cheat-codes.test.mjs": {
+  "tests/cheat-codes.test.mts": {
     "id-length": {
       "count": 3
     }
@@ -1678,7 +1678,7 @@
       "count": 1
     }
   },
-  "tests/comment-ratchet.test.mjs": {
+  "tests/comment-ratchet.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2293,7 +2293,7 @@
       "count": 11
     }
   },
-  "tests/era-mass-hypnotize253.test.mjs": {
+  "tests/era-mass-hypnotize253.test.mts": {
     "id-length": {
       "count": 3
     }
@@ -2932,7 +2932,7 @@
       "count": 1
     }
   },
-  "tests/quality/native-dialog.test.mjs": {
+  "tests/quality/native-dialog.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2965,7 +2965,7 @@
       "count": 5
     }
   },
-  "tests/quality/stories/quantity-control.stories.jsx": {
+  "tests/quality/stories/quantity-control.stories.tsx": {
     "testing-library/no-await-sync-events": {
       "count": 1
     },
@@ -5721,7 +5721,7 @@
       "count": 1
     }
   },
-  "work/browser-tests/opfs-bridge-worker-cases.mjs": {
+  "work/browser-tests/opfs-bridge-worker-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 1
     }
@@ -6262,7 +6262,7 @@
       "count": 15
     }
   },
-  "work/browser-tests/storage-worker-bootstrap.mjs": {
+  "work/browser-tests/storage-worker-bootstrap.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 1
     }
@@ -8476,7 +8476,7 @@
       "count": 3
     }
   },
-  "work/browser-tests/wog-four-lots-warehouse-h3m.mjs": {
+  "work/browser-tests/wog-four-lots-warehouse-h3m.mts": {
     "goonk/no-unawaited-browser-action": {
       "count": 1
     }

@@ -1,6 +1,6 @@
 # Diagnostic recomposition of four isolated ESLint rule maps
 
-Scope is fixed: `tests/quality/dom-visibility.mjs`, `tests/quality/no-hidden-native-markup.mjs`, `tests/quality/no-hidden-native-template.mjs`, `tests/quality/no-hidden-native-ui.mjs`. The tool is not a coverage gate and does not modify the source or original reports. It requires the already-qualified global CLI recomposition report from the same commit, and a separate actual isolated Vitest coverage report. It replaces exactly those four **raw objects**, not just counters; no summing, clamping, rounding, map guessing or scope reduction.
+Scope is fixed: `tests/quality/dom-visibility.mjs`, `tests/quality/no-hidden-native-markup.mjs`, `tests/quality/no-hidden-native-template.mts`, `tests/quality/no-hidden-native-ui.mts`. The tool is not a coverage gate and does not modify the source or original reports. It requires the already-qualified global CLI recomposition report from the same commit, and a separate actual isolated Vitest coverage report. It replaces exactly those four **raw objects**, not just counters; no summing, clamping, rounding, map guessing or scope reduction.
 
 ## Trusted capture/binding in each upstream job
 

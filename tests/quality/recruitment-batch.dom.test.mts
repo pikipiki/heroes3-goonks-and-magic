@@ -6,7 +6,7 @@ import { createRecruitmentBatch } from '../../generated/web/recruitment-batch.mj
 import { disposeMaterialRoot } from '../../web/ui/mui-runtime.mjs'
 import { requestGroupRecruitment } from './browser-signal-fixtures.mjs'
 import { creature, hallFrame, stockOf } from './recruitment-fixtures.mts'
-import { flushAsync, simulateClock } from './simulated-clock-fixture.mjs'
+import { flushAsync, simulateClock } from './simulated-clock-fixture.mts'
 import type { RecruitmentBatch } from '../../src/browser/recruitment-batch.mts'
 import type { HallFrame } from './recruitment-fixtures.mts'
 

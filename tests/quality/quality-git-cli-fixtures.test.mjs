@@ -14,7 +14,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { expect, test } from 'vitest'
 import {
   linkFixtureDependencies,
-  RENAME_PROOF_SOURCES,
+  LINT_FIXTURE_SOURCES,
 } from './git-rename-test-fixtures.mts'
 
 const sourceRoot = fileURLToPath(new URL('../..', import.meta.url))
@@ -23,26 +23,9 @@ const quality = 'tests/quality/'
 const cssSources = ['check-dom-css.mjs', 'dom-visibility.mjs'].map(
   (name) => quality + name,
 )
-const lintSources = [
-  'check-staged-lint.mjs',
-  ...RENAME_PROOF_SOURCES,
-  'git-quality.mjs',
-  'eslint.config.mjs',
-  'dom-visibility.mjs',
-  'jsx-a11y-props.mts',
-  'require-image-alt.mts',
-  'no-click-only-static-control.mts',
-  'icon-button-name.mts',
-  'no-hidden-native-markup.mjs',
-  'no-hidden-native-template.mjs',
-  'no-hidden-native-ui.mjs',
-  'no-hidden-react-ui.mjs',
-  'no-fixed-test-wait.mjs',
-  'no-set-timeout.mts',
-  'no-use-effect.mts',
-  'test-interaction-policy.mjs',
-  'restrict-identifier.mjs',
-].map((name) => quality + name)
+const lintSources = ['check-staged-lint.mjs', ...LINT_FIXTURE_SOURCES].map(
+  (name) => quality + name,
+)
 const suppressions = quality + 'eslint-suppressions.json'
 const fixedWait = 'goonk/no-fixed-test-wait'
 const interaction = 'goonk/no-dom-test-bypass'
@@ -343,6 +326,20 @@ test('staged lint accepts visibility suppressions only for the rule added on its
 
     const file = 'src/fixture.mjs'
 
+    put(
+      root,
+      'tsconfig.quality.json',
+      JSON.stringify({
+        compilerOptions: {
+          strict: true,
+          module: 'NodeNext',
+          allowImportingTsExtensions: true,
+          noEmit: true,
+          skipLibCheck: true,
+        },
+        include: ['tests/quality/**/*.mts'],
+      }),
+    )
     setSuppressions(root, { [file]: { [visibility]: { count: 1 } } })
     git(root, 'add', '--', suppressions, quality + 'no-hidden-native-ui.mjs')
     assertClean(execute(fixture, lintSources[0]))

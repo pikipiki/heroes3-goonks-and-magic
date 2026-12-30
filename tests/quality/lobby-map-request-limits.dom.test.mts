@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
 import { createMapRequest } from '../../generated/web/lobby-map-request.mjs'
-import { controlNetworkLimits } from './network-limit-fixture.mjs'
+import { controlNetworkLimits } from './network-limit-fixture.mts'
 
 const TOWN = 3
 const NO_TOWN = -1

@@ -8,7 +8,7 @@ import {
 } from './native-battle-steps.mjs'
 import { mapName, openNativeGame } from './native-game.mjs'
 import { buildServicesMap, placeHero, troops } from './native-services-map.mjs'
-import { localSeats, startForTwo } from './shared-device-steps.mjs'
+import { localSeats, startForTwo } from './shared-device-steps.mts'
 
 const kind = process.env.TEST_BROWSER || 'chromium'
 const landscape = { width: 844, height: 390 }

@@ -5,7 +5,7 @@ import { setLanguage } from '../../generated/web/i18n.mjs'
 import { createLobbySetup } from '../../generated/web/lobby-setup.mjs'
 import { disposeMaterialRoot } from '../../web/ui/mui-runtime.mjs'
 import { setupUser } from './mobile-user-fixtures.mjs'
-import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mjs'
+import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mts'
 
 const CASTLE = { id: 0, name: 'Castle', key: 'core:castle' }
 const RAMPART = { id: 1, name: 'Rampart', key: 'core:rampart' }

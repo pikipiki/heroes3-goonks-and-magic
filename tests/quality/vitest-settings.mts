@@ -119,7 +119,7 @@ export function replaceImageTools(
     )
     .replace(
       "import JSON5 from 'json5';",
-      "import JSON5 from '../../tests/quality/vitest-json5-stub.mjs';",
+      "import JSON5 from '../../tests/quality/vitest-json5-stub.mts';",
     )
 }
 
@@ -254,6 +254,10 @@ const publicRuntimeAliases: Plugin = {
   transform: transformRuntime,
 }
 
+const ASSERTION_REPLAY_SETUP = process.env['GOONK_MIGRATION_ASSERTIONS']
+  ? ['tests/quality/migration-assertion-replay.mts']
+  : []
+
 export default defineConfig({
   root: pathOf(''),
   resolve: {
@@ -267,7 +271,10 @@ export default defineConfig({
   plugins: [publicRuntimeAliases],
   test: {
     testTimeout: 20000,
-    setupFiles: ['tests/quality/vitest-unit-transport.mjs'],
+    setupFiles: [
+      'tests/quality/vitest-unit-transport.mts',
+      ...ASSERTION_REPLAY_SETUP,
+    ],
     projects: [
       {
         extends: true,

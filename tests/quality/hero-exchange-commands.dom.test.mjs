@@ -7,7 +7,7 @@ import {
   pikemen,
 } from './hero-exchange-fixtures.mjs'
 import { playExchange } from './hero-exchange-player-fixtures.mjs'
-import { passTime } from './simulated-time-fixture.mjs'
+import { passTime } from './simulated-time-fixture.mts'
 
 async function retype({ user, quantity }, value) {
   await user.clear(quantity())

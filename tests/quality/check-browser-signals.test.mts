@@ -10,9 +10,9 @@ const javascript = vi.hoisted(() => vi.fn())
 const readability = vi.hoisted(() => vi.fn())
 
 vi.mock('./browser-signals.mjs', () => ({ reportBrowserSignals: signals }))
-vi.mock('./page-scripts.mjs', () => ({ reportPageScripts: scripts }))
-vi.mock('./hard-coded-values.mjs', () => ({ reportHardCodedValues: values }))
-vi.mock('./text-markup.mjs', () => ({ reportTextMarkup: markup }))
+vi.mock('./page-scripts.mts', () => ({ reportPageScripts: scripts }))
+vi.mock('./hard-coded-values.mts', () => ({ reportHardCodedValues: values }))
+vi.mock('./text-markup.mts', () => ({ reportTextMarkup: markup }))
 vi.mock('./writing-rules.mjs', () => ({ reportWritingRules: writing }))
 vi.mock('./code-structure.mts', () => ({ reportCodeStructure: structure }))
 vi.mock('./handwritten-javascript.mts', () => ({

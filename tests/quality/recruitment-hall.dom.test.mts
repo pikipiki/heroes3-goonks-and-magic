@@ -13,7 +13,7 @@ import {
   hallFrame,
   stockOf,
 } from './recruitment-fixtures.mts'
-import { flushAsync, simulateClock } from './simulated-clock-fixture.mjs'
+import { flushAsync, simulateClock } from './simulated-clock-fixture.mts'
 import type { RecruitmentHall } from '../../src/browser/recruitment-hall.types.mjs'
 import type { HallFrame } from './recruitment-fixtures.mts'
 

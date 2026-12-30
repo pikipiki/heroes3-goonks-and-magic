@@ -11,7 +11,7 @@ import {
 import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mjs'
 import { launchForCapture } from './stable-capture.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
-import { cityState, observeCityState } from './qualify-city-scene-actions.mjs'
+import { cityState, observeCityState } from './qualify-city-scene-actions.mts'
 
 const [workspace, reference, output, scope] = process.argv.slice(2)
 const origin = 'http://localhost'

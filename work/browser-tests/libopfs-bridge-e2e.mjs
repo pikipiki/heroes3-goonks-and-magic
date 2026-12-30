@@ -14,7 +14,7 @@ import { collectWorkerCoverage } from './worker-coverage.mjs'
 import {
   startStorageWorkerScript,
   installStorageWorkerBootstrap,
-} from './storage-worker-bootstrap.mjs'
+} from './storage-worker-bootstrap.mts'
 import { verifyStorageMetadata } from './opfs-bridge-metadata.mjs'
 import { verifyStorageMount } from './opfs-bridge-mount-cases.mjs'
 import { verifyStorageContention } from './opfs-bridge-contention.mjs'

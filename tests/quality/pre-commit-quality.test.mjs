@@ -46,7 +46,7 @@ beforeEach(() => {
   write('web/formatted.mjs', 'export const roster = { alpha: 1 }\n')
   write(
     quality + '/eslint.config.mjs',
-    'export default [{files:["**/*.mjs"],rules:{"id-length":["error",{min:3}]}}]\n',
+    'export default [{files:["**/*.{mjs,mts}"],rules:{"id-length":["error",{min:3}]}}]\n',
   )
 
   for (const file of [
@@ -55,6 +55,10 @@ beforeEach(() => {
     quality + '/check-format.mjs',
     quality + '/check-staged-lint.mjs',
     quality + '/migration-renames.mts',
+    quality + '/migration-narrowing-guards.mts',
+    quality + '/migration-guard-aliases.mts',
+    quality + '/migration-required-guard.mts',
+    quality + '/migration-guard-blocks.mts',
     quality + '/check-erased-module.mts',
     quality + '/executable-module-tree.mts',
     quality + '/rewrite-migration-imports.mts',

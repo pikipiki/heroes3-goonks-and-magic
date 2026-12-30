@@ -11,7 +11,7 @@ import {
   gameShell,
   playerControls,
 } from './mobile-user-fixtures.mjs'
-import { controlNetworkLimits } from './network-limit-fixture.mjs'
+import { controlNetworkLimits } from './network-limit-fixture.mts'
 import { sampleTownState } from './town-building-menu-fixtures.mjs'
 import { FakeImage, loadAll } from './town-portrait-fixtures.mjs'
 

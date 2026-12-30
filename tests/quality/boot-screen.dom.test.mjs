@@ -8,7 +8,7 @@ import {
 } from '../../web/boot-screen.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { announceGameEvent } from './browser-signal-fixtures.mjs'
-import { controlNetworkLimits, passLimits } from './network-limit-fixture.mjs'
+import { controlNetworkLimits, passLimits } from './network-limit-fixture.mts'
 
 const notices = () =>
   screen

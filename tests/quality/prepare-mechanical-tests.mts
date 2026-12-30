@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import {
   existsSync,
   readFileSync,
@@ -6,34 +7,28 @@ import {
   statSync,
   writeFileSync,
 } from 'node:fs'
-import { dirname, resolve } from 'node:path'
+import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { z } from 'zod'
 import { sameErasedModule } from './check-erased-module.mts'
+import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
 import { recordEraTestBindings } from './mechanical-era-bindings.mts'
+import {
+  GUARD_PROOF,
+  transferMechanicalTestMetadata,
+} from './mechanical-test-metadata.mts'
 import { planMechanicalImports } from './mechanical-import-plan.mts'
 import { sameNodeTestOutcomes } from './mechanical-node-outcomes.mts'
 
 const REPOSITORY = fileURLToPath(new URL('../..', import.meta.url))
-const BASELINES = [
-  'eslint-suppressions.json',
-  'writing-rule-baseline.json',
-  'code-structure-baseline.json',
-  'readability-baseline.json',
-  'hard-coded-value-baseline.json',
-  'browser-signal-baseline.json',
-]
-const HANDWRITTEN = 'tests/quality/handwritten-javascript-baseline.json'
-const INVENTORY = 'docs/typescript-migration/inventory-current.json'
-const HISTORICAL = 'docs/typescript-migration/inventory-baseline.csv'
-const PLAYER_JOURNEYS = 'docs/typescript-migration/player-journeys.json'
 const SCOPED_TESTS = z.object({ active_test: z.array(z.string()) })
 const QUALITY_CONTROL = z.object({
   source: z.string(),
   target: z.string(),
   diagnostics: z.array(z.string()),
   candidate: z.string().optional(),
+  proof: GUARD_PROOF.optional(),
 })
 const BASELINE_REPORT = z.object({
   testResults: z.array(
@@ -47,10 +42,6 @@ const BASELINE_REPORT = z.object({
 
 function readJson(path: string): unknown {
   return JSON.parse(readFileSync(path, 'utf8'))
-}
-
-function writeJson(path: string, value: unknown): void {
-  writeFileSync(path, JSON.stringify(value, null, 2) + '\n')
 }
 
 function activeTests(): Set<string> {
@@ -98,6 +89,7 @@ function matchesTapReplay(
 function changes(
   plan: string,
   report: string,
+  guardedProofs?: Map<string, z.infer<typeof GUARD_PROOF>>,
 ): Map<string, { target: string; text: string | undefined }> {
   const selected = new Map<
     string,
@@ -114,7 +106,7 @@ function changes(
   const lines = readFileSync(plan, 'utf8').trim().split('\n')
   for (const line of lines) {
     const decoded: unknown = JSON.parse(line)
-    const { source, target, diagnostics, candidate } =
+    const { source, target, diagnostics, candidate, proof } =
       QUALITY_CONTROL.parse(decoded)
     const eligible = existing.has(source) && diagnostics.length === 0
     const movesOnlyExtension =
@@ -130,6 +122,18 @@ function changes(
       ? matchesTapReplay(report, source, target)
       : baselinePassed(vitestResults, source)
     if (passed) {
+      if (guardedProofs) {
+        const original = readFileSync(source, 'utf8')
+        const complete = proof !== undefined && candidate !== undefined
+        if (!complete || !matchesGuardProof(original, candidate, proof)) {
+          throw new Error(
+            'Missing matching guarded replay evidence for ' + source,
+          )
+        }
+
+        guardedProofs.set(source, proof)
+      }
+
       selected.set(source, { target, text: candidate })
     }
   }
@@ -137,118 +141,29 @@ function changes(
   return selected
 }
 
-function renameKey(
-  entryKey: string,
-  selected: ReadonlyMap<string, string>,
-): string {
-  const separator = entryKey.indexOf(' ')
-  const source = separator < 0 ? entryKey : entryKey.slice(0, separator)
-  const target = selected.get(source)
-  if (target === undefined) {
-    return entryKey
-  }
+function matchesGuardProof(
+  original: string,
+  candidate: string,
+  proof: z.infer<typeof GUARD_PROOF>,
+): boolean {
+  const before = createHash('sha256').update(original).digest('hex')
+  const after = createHash('sha256').update(candidate).digest('hex')
 
-  const suffix = entryKey.slice(source.length)
-
-  return target + suffix
-}
-
-function transferJourneyReferences(
-  selected: ReadonlyMap<string, string>,
-): void {
-  const before = readFileSync(PLAYER_JOURNEYS, 'utf8')
-  let after = before
-
-  for (const [source, target] of selected) {
-    after = after.replaceAll(JSON.stringify(source), JSON.stringify(target))
-  }
-
-  if (before !== after) {
-    writeFileSync(PLAYER_JOURNEYS, after)
-  }
-}
-
-function transferMetadata(selected: ReadonlyMap<string, string>): void {
-  for (const name of BASELINES) {
-    const path = 'tests/quality/' + name
-    const before = z.record(z.string(), z.unknown()).parse(readJson(path))
-    const entries = Object.entries(before)
-    const after = Object.fromEntries(
-      entries.map(([entryKey, value]) => [
-        renameKey(entryKey, selected),
-        value,
-      ]),
-    )
-    if (Object.keys(after).length !== Object.keys(before).length) {
-      throw new Error(
-        'A destination already has an independent baseline in ' + path,
-      )
-    }
-
-    if (JSON.stringify(before) !== JSON.stringify(after)) {
-      writeJson(path, after)
-    }
-  }
-
-  const inventory = z.record(z.string(), z.unknown()).parse(readJson(INVENTORY))
-  const historical = new Set(
-    readFileSync(HISTORICAL, 'utf8')
-      .split('\n')
-      .map((line) => line.split(',')[0]),
-  )
-  for (const [source, target] of selected) {
-    const record = inventory[source]
-    const previous = z.object({ owner: z.string() }).safeParse(record)
-    const owner = previous.success ? previous.data.owner : 'quality'
-    inventory[target] = {
-      role: 'active_test',
-      owner,
-      evidence:
-        'Découverte et parité des tests exécutés dans le lot TypeScript.',
-      javascriptPredecessor: source,
-    }
-    if (historical.has(source)) {
-      inventory[source] = {
-        role: 'removed',
-        owner: 'quality',
-        evidence: 'Suite migrée vers ' + target + ' avec les mêmes cas.',
-      }
-    } else {
-      delete inventory[source]
-    }
-  }
-
-  writeJson(INVENTORY, inventory)
-  const handwritten = z
-    .record(z.string(), z.number())
-    .parse(readJson(HANDWRITTEN))
-  for (const source of selected.keys()) {
-    const folder = dirname(source)
-    const amount = handwritten[folder]
-    if (amount === undefined || amount < 1) {
-      throw new Error(
-        'The previous test is missing from the count for ' + folder,
-      )
-    }
-
-    if (amount === 1) {
-      delete handwritten[folder]
-    } else {
-      handwritten[folder] = amount - 1
-    }
-  }
-
-  writeJson(HANDWRITTEN, handwritten)
-  transferJourneyReferences(selected)
+  return before === proof.originalSha256 && after === proof.candidateSha256
 }
 
 function moveTests(
   selected: ReadonlyMap<string, { target: string; text: string | undefined }>,
+  allowGuards: boolean,
 ): Map<string, string> {
   const moved = new Map<string, string>()
   for (const [source, { target, text }] of selected) {
     const original = readFileSync(source, 'utf8')
-    if (existsSync(target) || !sameErasedModule(original, text ?? original)) {
+    const candidate = text ?? original
+    const equivalent = allowGuards
+      ? guardedMigrationDifference(original, candidate, target) === undefined
+      : sameErasedModule(original, candidate)
+    if (existsSync(target) || !equivalent) {
       throw new Error(
         'Cannot prepare an unchanged TypeScript candidate for ' + source,
       )
@@ -289,17 +204,27 @@ function moveTests(
   return moved
 }
 
-const [, , plan, report] = process.argv
-if (!plan || !report) {
+const [, , plan, report, mode] = process.argv
+const allowGuards = mode === '--guards'
+const missingPaths = !plan || !report
+const invalidMode = mode !== undefined && !allowGuards
+if (missingPaths || invalidMode) {
   throw new Error(
-    'Usage: prepare-mechanical-tests.mts PLAN.ndjson BASELINE.json|TAP_DIRECTORY',
+    'Usage: prepare-mechanical-tests.mts PLAN.ndjson BASELINE.json|TAP_DIRECTORY [--guards]',
   )
 }
 
-const selected = changes(plan, report)
+const guardedProofs = allowGuards
+  ? new Map<string, z.infer<typeof GUARD_PROOF>>()
+  : undefined
+if (guardedProofs && statSync(report).isDirectory()) {
+  throw new Error('This guarded replay currently requires a Vitest report')
+}
+
+const selected = changes(plan, report, guardedProofs)
 if (selected.size > 0) {
-  const moved = moveTests(selected)
-  transferMetadata(moved)
+  const moved = moveTests(selected, allowGuards)
+  transferMechanicalTestMetadata(moved, guardedProofs)
   if (statSync(report).isDirectory()) {
     recordEraTestBindings(moved)
   }

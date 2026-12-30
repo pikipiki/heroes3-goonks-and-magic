@@ -12,6 +12,13 @@ import type {
 } from 'typescript'
 
 const MISSING_TYPE_NAME = new Set([2304, 2503, 2552])
+const BROWSER_TEST_PATH = /(?:^|[/\\])work[/\\]browser-tests[/\\]/u
+const PLAYWRIGHT_TYPES = new Set([
+  'Browser',
+  'Locator',
+  'Page',
+  'PageScreenshotOptions',
+])
 
 function typeRoot(name: typescript.EntityName): typescript.Identifier {
   return typescript.isQualifiedName(name) ? typeRoot(name.left) : name
@@ -78,6 +85,14 @@ function typePaths(
       const paths = pathsByName.get(symbol.name) ?? new Set<string>()
       paths.add(specifier.text)
       pathsByName.set(symbol.name, paths)
+    }
+  }
+
+  if (BROWSER_TEST_PATH.test(source.fileName)) {
+    for (const name of names) {
+      if (PLAYWRIGHT_TYPES.has(name) && !pathsByName.has(name)) {
+        pathsByName.set(name, new Set(['playwright-core']))
+      }
     }
   }
 

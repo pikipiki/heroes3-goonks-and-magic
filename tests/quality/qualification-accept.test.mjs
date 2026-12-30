@@ -25,7 +25,7 @@ import {
   reference,
   repository,
   write,
-} from './qualification-fixtures.mjs'
+} from './qualification-fixtures.mts'
 import { acceptQualifiedResults } from './qualification/accept-results.mjs'
 import { readEvidencePin } from './qualification/reuse-rules.mjs'
 import { expectedImages, pagesComparisons } from './visual/matrix-plan.mjs'

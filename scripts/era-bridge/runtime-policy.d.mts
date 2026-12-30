@@ -127,15 +127,27 @@ export function validateRuntimePolicy(policy: unknown): RuntimePolicy
 
 export function mergeRuntimePolicies(policies: Iterable<unknown>): RuntimePolicy
 
+export function compileRegenerationService(
+  text: string,
+  options?: undefined,
+): never
+
 export function compileRegenerationService<Target extends string>(
   text: string,
   options: CompileServiceOptions<Target>,
 ): CompiledService<Target, 'regeneration', Pick<SourceEntry, 'key' | 'line'>>
 
+export function compileRebirthService(text: string, options?: undefined): never
+
 export function compileRebirthService<Target extends string>(
   text: string,
   options: CompileServiceOptions<Target>,
 ): CompiledService<Target, 'rebirth'>
+
+export function compileImposedSpellsService(
+  text: string,
+  options?: undefined,
+): never
 
 export function compileImposedSpellsService<Target extends string>(
   text: string,
@@ -143,6 +155,11 @@ export function compileImposedSpellsService<Target extends string>(
     readonly resolveSpell?: ServiceResolver
   },
 ): CompiledService<Target, 'imposedSpells'>
+
+export function compileDailyResourceService(
+  text: string,
+  options?: undefined,
+): never
 
 export function compileDailyResourceService<Target extends string>(
   text: string,

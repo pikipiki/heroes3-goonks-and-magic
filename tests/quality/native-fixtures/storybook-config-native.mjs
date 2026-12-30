@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import config from '../vitest.storybook.config.mjs'
+import config from '../vitest.storybook.config.mts'
 assert.deepEqual(config.resolve.dedupe, ['react', 'react-dom'])
 assert.equal(config.test.browser.enabled, true)
 assert.equal(config.test.browser.headless, true)

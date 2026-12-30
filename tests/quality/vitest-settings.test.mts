@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import { coveredModules } from './covered-modules.mts'
 import publicConfig from './vitest.config.mts'
 import config, {
@@ -19,6 +19,22 @@ const BUILDER = '/fixture/work/browser-tests/build-goonk.mjs'
 
 it('is the configuration that Vitest reads', () => {
   expect(publicConfig).toBe(config)
+})
+
+it('loads assertion tracing when requested for a migration replay', async () => {
+  vi.stubEnv('GOONK_MIGRATION_ASSERTIONS', 'assertions.ndjson')
+  vi.resetModules()
+
+  try {
+    const { default: replayConfig } = await import('./vitest-settings.mts')
+
+    expect(replayConfig.test?.setupFiles).toContain(
+      'tests/quality/migration-assertion-replay.mts',
+    )
+  } finally {
+    vi.unstubAllEnvs()
+    vi.resetModules()
+  }
 })
 
 it('asks for complete coverage of every listed module', () => {
@@ -77,7 +93,7 @@ it.each([
 it('replaces the image tools of the site builder only', () => {
   const code = "import sharp from 'sharp';\nimport JSON5 from 'json5';\n"
   const replaced =
-    "import sharp from '../../tests/quality/vitest-sharp-stub.mts';\nimport JSON5 from '../../tests/quality/vitest-json5-stub.mjs';\n"
+    "import sharp from '../../tests/quality/vitest-sharp-stub.mts';\nimport JSON5 from '../../tests/quality/vitest-json5-stub.mts';\n"
 
   expect(replaceImageTools(code, `${BUILDER}?source`)).toBe(replaced)
   expect(transformRuntime(code, `${BUILDER}?source`)).toBe(replaced)

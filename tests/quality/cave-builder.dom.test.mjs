@@ -3,7 +3,7 @@ import { screen, within } from 'storybook/test'
 import { createCaveBuilder } from '../../web/cave-builder.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
-import { controlNetworkLimits, passLimits } from './network-limit-fixture.mjs'
+import { controlNetworkLimits, passLimits } from './network-limit-fixture.mts'
 
 afterEach(() => {
   installScreenComponents().dispose()

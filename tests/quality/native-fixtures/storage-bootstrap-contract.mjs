@@ -5,7 +5,7 @@ import { join } from 'node:path'
 const [workspace] = process.argv.slice(2)
 const source = join(
   workspace,
-  'work/browser-tests/storage-worker-bootstrap.mjs',
+  'work/browser-tests/storage-worker-bootstrap.mts',
 )
 const { installStorageWorkerBootstrap, startStorageWorkerScript } =
   await import(pathToFileURL(source).href)

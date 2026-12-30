@@ -8,7 +8,7 @@ import {
   mountExchange,
   pikemen,
 } from './hero-exchange-fixtures.mjs'
-import { passTime } from './simulated-time-fixture.mjs'
+import { passTime } from './simulated-time-fixture.mts'
 
 it('reveals only compatible equipment slots and waits for the destination artifact', async () => {
   const state = heroExchangeState()

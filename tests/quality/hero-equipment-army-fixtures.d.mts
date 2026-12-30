@@ -5,19 +5,21 @@ import type {
   HeroWindow,
 } from '../../src/browser/hero-sheet-data.mts'
 
-type FixtureHeroWindow = Omit<
+export type FixtureHeroWindow = Omit<
   HeroWindow,
-  'backpack' | 'id' | 'picked' | 'slots'
+  'backpack' | 'henchman' | 'id' | 'picked' | 'slots'
 > &
   Partial<Pick<HeroWindow, 'backpack' | 'id' | 'slots'>> & {
-    readonly picked?: { readonly id?: number; readonly name?: string } | null
+    readonly picked?:
+      { readonly id?: number; readonly name?: string } | null | undefined
+    readonly henchman?: HeroWindow['henchman']
   }
 
 type EquipmentSnapshot = Omit<HeroState, 'heroWindow'> & {
   readonly heroWindow?: FixtureHeroWindow | null
 }
 
-type FixtureEquipment = Omit<
+export type FixtureEquipment = Omit<
   ReturnType<typeof createHeroEquipment>,
   'update'
 > & {
@@ -25,7 +27,7 @@ type FixtureEquipment = Omit<
 }
 
 interface ArmyEquipmentFixture {
-  panel: Element | null
+  panel: HTMLElement
   equipment: FixtureEquipment
   command: Mock<(...args: unknown[]) => unknown>
   notify: Mock<(...args: unknown[]) => unknown>

@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import { existsSync, readFileSync, symlinkSync } from 'node:fs'
 import { join } from 'node:path'
-import { checkout, cli, copy, fixture, git, put } from './wave3-fixture.mjs'
+import { checkout, cli, copy, fixture, git, put } from './wave3-fixture.mts'
 
 const target = 'tests/quality/baseline.mjs'
 

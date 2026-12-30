@@ -2,7 +2,7 @@ export {
   flushAsync,
   holdConnectionLimits,
   simulateClock,
-} from './simulated-clock-fixture.mjs'
+} from './simulated-clock-fixture.mts'
 
 import type { Mock } from 'vitest'
 import type { HostedRuntime } from '../../src/browser/engine/engine-gate.mts'

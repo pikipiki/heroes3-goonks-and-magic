@@ -2,6 +2,8 @@ import { fileURLToPath } from 'node:url'
 
 import typescript from 'typescript'
 
+import { forwardedParameterType } from './infer-forwarded-parameter.mts'
+import { inferAssignmentAnnotations } from './infer-mechanical-assignments.mts'
 import { inferBrowserPageParameters } from './infer-mechanical-playwright-page.mts'
 import { portableTypeDiagnostic } from './type-diagnostic-paths.mts'
 
@@ -14,6 +16,7 @@ import type {
   ParameterDeclaration,
   SourceFile,
   TextChange,
+  TypeChecker,
 } from 'typescript'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
@@ -147,8 +150,9 @@ function parameterAt(
   return typescript.forEachChild(node, (child) => parameterAt(child, offset))
 }
 
-function annotateUnknown(
+function annotateFallback(
   source: SourceFile,
+  checker: TypeChecker,
   offset: number,
   edits: Map<number, string>,
 ): void {
@@ -157,13 +161,17 @@ function annotateUnknown(
     return
   }
 
-  const arrow = typescript.isArrowFunction(parameter.parent)
-  const start = parameter.getStart(source)
-  const prefix = source.text.slice(parameter.parent.getStart(source), start)
-  const unwrapped = arrow && !prefix.trimEnd().endsWith('(')
-  const annotation = parameter.dotDotDotToken ? ': unknown[]' : ': unknown'
+  const owner = parameter.parent
+  const arrow = typescript.isArrowFunction(owner)
+  const hasParentheses = owner
+    .getChildren(source)
+    .some((child) => child.kind === typescript.SyntaxKind.OpenParenToken)
+  const unwrapped = arrow && !hasParentheses
+  const forwarded = forwardedParameterType(parameter, checker)
+  const fallback = parameter.dotDotDotToken ? 'unknown[]' : 'unknown'
+  const annotation = ': ' + (forwarded ?? fallback)
   if (unwrapped) {
-    edits.set(start, '(')
+    edits.set(parameter.getStart(source), '(')
     edits.set(parameter.name.getEnd(), annotation + ')')
 
     return
@@ -178,7 +186,9 @@ function fileEdits(
   filename: string,
 ): Map<number, string> {
   const edits = new Map<number, string>()
-  const source = service.getProgram()?.getSourceFile(filename)
+  const program = service.getProgram()
+  const source = program?.getSourceFile(filename)
+  const canAnnotate = source && program
   const diagnostics = service.getSemanticDiagnostics(filename)
   for (const { code, start, length } of diagnostics) {
     const usable = start !== undefined && length !== undefined
@@ -195,12 +205,39 @@ function fileEdits(
     }
 
     const useFallback = changes.length === 0 && IMPLICIT_PARAMETER.has(code)
-    if (source && useFallback) {
-      annotateUnknown(source, start, edits)
+    if (canAnnotate && useFallback) {
+      annotateFallback(source, program.getTypeChecker(), start, edits)
     }
   }
 
   return edits
+}
+
+function assignmentCandidates(
+  files: ReadonlyMap<string, string>,
+  service: LanguageService,
+): Map<string, string> {
+  const sources = new Map<string, string>()
+  const project = service.getProgram()
+  if (!project) {
+    return sources
+  }
+
+  const checker = project.getTypeChecker()
+  for (const filename of files.keys()) {
+    const source = project.getSourceFile(filename)
+    if (!source) {
+      continue
+    }
+
+    const diagnostics = project.getSemanticDiagnostics(source)
+    const candidate = inferAssignmentAnnotations(source, checker, diagnostics)
+    if (candidate !== source.text) {
+      sources.set(filename, candidate)
+    }
+  }
+
+  return sources
 }
 
 export function inferCandidates(
@@ -213,10 +250,17 @@ export function inferCandidates(
     withBrowserTypes.set(filename, candidate)
   }
 
-  const service = snapshots(withBrowserTypes, options)
+  let service = snapshots(withBrowserTypes, options)
   const annotated = new Map<string, string>()
   try {
-    for (const [filename, source] of withBrowserTypes) {
+    const assignmentTypes = assignmentCandidates(withBrowserTypes, service)
+    const withLocalTypes = new Map([...withBrowserTypes, ...assignmentTypes])
+    if (assignmentTypes.size > 0) {
+      service.dispose()
+      service = snapshots(withLocalTypes, options)
+    }
+
+    for (const [filename, source] of withLocalTypes) {
       const edits = [...fileEdits(service, filename)].sort(
         ([first], [second]) => second - first,
       )

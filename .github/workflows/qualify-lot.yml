@@ -308,6 +308,17 @@ jobs:
         with:
           name: measure-previous
           path: ${{ runner.temp }}/measures/measure-previous
+      - name: Measure the TypeScript storage worker bootstrap in native Node
+        run: |
+          set -euo pipefail
+          target=work/browser-tests/storage-worker-bootstrap.mts
+          fixture=tests/quality/native-fixtures/storage-bootstrap-contract.mjs
+          git diff --exit-code HEAD -- "$target" "$fixture"
+          tests/quality/node_modules/.bin/c8 --all --include="$target" --extension=.mts \
+            --reporter=json --reports-dir="$RUNNER_TEMP/storage-coverage" \
+            --check-coverage --lines=100 --statements=100 --functions=100 --branches=100 \
+            node "$fixture" "$GITHUB_WORKSPACE"
+          git diff --exit-code HEAD -- "$target" "$fixture"
       - name: Combine current measures with the authenticated native measures of unchanged modules
         run: |
           set -euo pipefail
@@ -341,7 +352,8 @@ jobs:
             unzip -q -o "$RUNNER_TEMP/native.zip" -d "$RUNNER_TEMP/native/$(field .artifact)"
             printf '%s\t%s\n' "$source" "$RUNNER_TEMP/native/$(field .artifact)/coverage-final.json" >> "$RUNNER_TEMP/native/reports.txt"
           done
-          touch "$RUNNER_TEMP/native/reports.txt"
+          printf '%s\t%s\n' work/browser-tests/storage-worker-bootstrap.mts \
+            "$RUNNER_TEMP/storage-coverage/coverage-final.json" >> "$RUNNER_TEMP/native/reports.txt"
           cat > "$RUNNER_TEMP/combine.mjs" <<'JS'
           import assert from 'node:assert/strict'
           import {createRequire} from 'node:module'
@@ -1257,7 +1269,7 @@ jobs:
           if [ "$LIFECYCLE_PART" = lifecycle-1 ]; then
             pnpm --dir tests/quality run test:lifecycle
           else
-            node work/browser-tests/lifecycle-suite.mjs
+            node work/browser-tests/lifecycle-suite.mts
           fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ !cancelled() && matrix.part == 'storybook' }}

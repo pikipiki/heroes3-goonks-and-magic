@@ -83,8 +83,8 @@ function callWorker<Result>(
 export function opfsRead(
 	root: string,
 	path: string,
-	offset: number,
-	length: number,
+	offset?: number,
+	length?: number,
 ): Promise<OpfsReadResult> {
 	return callWorker('read', { root, path, offset, length }, readOpfsResult)
 }

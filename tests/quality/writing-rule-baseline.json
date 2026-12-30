@@ -819,5 +819,21 @@
   "src/scripts/verify-asset-transports.mts goonk/groupedTypeImports": 1,
   "src/scripts/verify-asset-transports.mts goonk/writtenWords": 13,
   "src/scripts/version-runtime.mts curly": 1,
-  "src/scripts/wasm-constant.mts curly": 14
+  "src/scripts/wasm-constant.mts curly": 14,
+  "tests/quality/check-concealment.mts curly": 2,
+  "tests/quality/hard-coded-values.mts goonk/constantNames": 5,
+  "tests/quality/hard-coded-values.mts curly": 4,
+  "tests/quality/network-limit-fixture.mts curly": 4,
+  "tests/quality/page-scripts.mts goonk/constantNames": 3,
+  "tests/quality/page-scripts.mts curly": 3,
+  "tests/quality/qualification-fixtures.mts goonk/constantNames": 2,
+  "tests/quality/rank-slider-fixtures.mts curly": 2,
+  "tests/quality/session-recovery-fixtures.mts curly": 2,
+  "tests/quality/simulated-clock-fixture.mts goonk/constantNames": 1,
+  "tests/quality/simulated-clock-fixture.mts curly": 4,
+  "tests/quality/simulated-time-fixture.mts curly": 1,
+  "tests/quality/text-markup.mts goonk/constantNames": 5,
+  "tests/quality/text-markup.mts curly": 2,
+  "tests/quality/vitest-unit-transport.mts goonk/constantNames": 2,
+  "tests/quality/vitest-unit-transport.mts curly": 1
 }

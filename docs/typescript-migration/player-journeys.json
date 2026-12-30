@@ -334,7 +334,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/session-recovery-flows.dom.test.mjs",
+            "file": "tests/quality/session-recovery-flows.dom.test.mts",
             "test": "reloads after a started load failed"
           },
           {
@@ -357,7 +357,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/session-recovery-flows.dom.test.mjs",
+            "file": "tests/quality/session-recovery-flows.dom.test.mts",
             "test": "times out stalled phases and keeps progress after wake"
           }
         ]
@@ -823,7 +823,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/session-recovery-flows.dom.test.mjs",
+            "file": "tests/quality/session-recovery-flows.dom.test.mts",
             "test": "configures a custom game once the lobby is ready"
           }
         ]
@@ -984,7 +984,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-campaign-intro.dom.test.mjs",
+            "file": "tests/quality/mobile-campaign-intro.dom.test.mts",
             "test": "gives the campaign introduction the native video frame before restoring the adventure map"
           }
         ]
@@ -1011,7 +1011,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-campaign-intro.dom.test.mjs",
+            "file": "tests/quality/mobile-campaign-intro.dom.test.mts",
             "test": "gives the campaign introduction the native video frame before restoring the adventure map"
           }
         ]
@@ -1052,7 +1052,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/dialog-presentation-campaign.dom.test.mjs",
+            "file": "tests/quality/dialog-presentation-campaign.dom.test.mts",
             "test": "replies to scripted campaign dialogs and restores controls when the reply fails"
           }
         ]
@@ -1061,7 +1061,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/dialog-presentation-campaign.dom.test.mjs",
+            "file": "tests/quality/dialog-presentation-campaign.dom.test.mts",
             "test": "replies to scripted campaign dialogs and restores controls when the reply fails"
           }
         ]
@@ -1228,7 +1228,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-autosave-cancel-selection.dom.test.mjs",
+            "file": "tests/quality/mobile-autosave-cancel-selection.dom.test.mts",
             "test": "waits for the selected manual save before enabling a load"
           }
         ]
@@ -1246,7 +1246,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-autosave-cancel-selection.dom.test.mjs",
+            "file": "tests/quality/mobile-autosave-cancel-selection.dom.test.mts",
             "test": "preserves the manual save selection when cancelling an older autosave prompt"
           }
         ]
@@ -1300,7 +1300,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-autosave-cancel-selection.dom.test.mjs",
+            "file": "tests/quality/mobile-autosave-cancel-selection.dom.test.mts",
             "test": "preserves the manual save selection when cancelling an older autosave prompt"
           }
         ]
@@ -1556,7 +1556,7 @@
           },
           {
             "job": "node",
-            "file": "tests/cheat-codes.test.mjs",
+            "file": "tests/cheat-codes.test.mts",
             "test": "Cheats respect game options, turns and selected targets"
           }
         ]
@@ -1607,7 +1607,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-map-gesture-owner.dom.test.mjs",
+            "file": "tests/quality/mobile-map-gesture-owner.dom.test.mts",
             "test": "cancels the map contact when the canvas collapses before release"
           }
         ]
@@ -1728,7 +1728,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-sheet-close.dom.test.mjs",
+            "file": "tests/quality/mobile-sheet-close.dom.test.mts",
             "test": "removes closed town selection content and restores focus on repeated opens"
           }
         ]
@@ -1830,7 +1830,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/native-dialog.test.mjs",
+            "file": "tests/quality/native-dialog.test.mts",
             "test": "rejects unavailable or invalid native geometry (%j)"
           },
           {
@@ -1893,7 +1893,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/dialog-refusals.dom.test.mjs",
+            "file": "tests/quality/dialog-refusals.dom.test.mts",
             "test": "closes the shipyard without building a boat"
           }
         ]
@@ -2086,7 +2086,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/troop-management.dom.test.mjs",
+            "file": "tests/quality/troop-management.dom.test.mts",
             "test": "evaluates troop action capabilities and handles leave, dismiss and timeout flows"
           }
         ]
@@ -2165,7 +2165,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hero-exchange-held-receipt.dom.test.mjs",
+            "file": "tests/quality/hero-exchange-held-receipt.dom.test.mts",
             "test": "keeps the original exchange locked while a campaign receipt is still pending"
           }
         ]
@@ -2532,7 +2532,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/dialog-refusals.dom.test.mjs",
+            "file": "tests/quality/dialog-refusals.dom.test.mts",
             "test": "lets the player decline the %s question"
           }
         ]
@@ -2541,7 +2541,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hero-equipment-henchman-transition.dom.test.mjs",
+            "file": "tests/quality/hero-equipment-henchman-transition.dom.test.mts",
             "test": "blocks a duplicate banner order before the native command returns"
           }
         ]
@@ -2604,7 +2604,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/town-portrait-lifecycle.dom.test.mjs",
+            "file": "tests/quality/town-portrait-lifecycle.dom.test.mts",
             "test": "remounts the town controls without retaining listeners or replacing the canvas"
           }
         ]
@@ -2738,7 +2738,7 @@
         "proof": [
           {
             "job": "node",
-            "file": "tests/recruitment-summary.test.mjs",
+            "file": "tests/recruitment-summary.test.mts",
             "test": "Special-resource shortages and an empty stock have distinct explanations"
           }
         ]
@@ -2839,7 +2839,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-weekly-recruits.dom.test.mjs",
+            "file": "tests/quality/mobile-weekly-recruits.dom.test.mts",
             "test": "keeps the weekly forecast subscribed while open and restores focus on close"
           }
         ]
@@ -2857,7 +2857,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-weekly-recruits.dom.test.mjs",
+            "file": "tests/quality/mobile-weekly-recruits.dom.test.mts",
             "test": "keeps the weekly forecast subscribed while open and restores focus on close"
           }
         ]
@@ -2866,7 +2866,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-weekly-recruits.dom.test.mjs",
+            "file": "tests/quality/mobile-weekly-recruits.dom.test.mts",
             "test": "preserves the town selection sheet when the forecast shortcut is activated"
           }
         ]
@@ -2906,7 +2906,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-tavern-bridge.dom.test.mjs",
+            "file": "tests/quality/mobile-tavern-bridge.dom.test.mts",
             "test": "provides a single tavern close action and restores the map controls on the native receipt"
           }
         ]
@@ -3090,7 +3090,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-mage-guild-native-view.dom.test.mjs",
+            "file": "tests/quality/mobile-mage-guild-native-view.dom.test.mts",
             "test": "reparents the same native mage guild surface and restores it on the next town state"
           }
         ]
@@ -3375,7 +3375,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-battle-command-guards.dom.test.mjs",
+            "file": "tests/quality/mobile-battle-command-guards.dom.test.mts",
             "test": "cancels a targeted spell from the folded magic action"
           }
         ]
@@ -3419,7 +3419,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-battle-tactics-occupation.dom.test.mjs",
+            "file": "tests/quality/mobile-battle-tactics-occupation.dom.test.mts",
             "test": "holds tactical placement when a native update occupies the previewed cell"
           }
         ]
@@ -3489,7 +3489,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-battle-row-confirmation.dom.test.mjs",
+            "file": "tests/quality/mobile-battle-row-confirmation.dom.test.mts",
             "test": "requires a second tap on the same row before moving a troop"
           }
         ]
@@ -3581,7 +3581,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-battle-autocombat-timeout.dom.test.mjs",
+            "file": "tests/quality/mobile-battle-autocombat-timeout.dom.test.mts",
             "test": "restores the autocombat button after the engine fails to acknowledge it"
           }
         ]
@@ -3621,7 +3621,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-battle-precision.dom.test.mjs",
+            "file": "tests/quality/mobile-battle-precision.dom.test.mts",
             "test": "lets the catapult select a wall from the native siege cells outside the troop list"
           },
           {
@@ -3771,7 +3771,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-battle-command-guards.dom.test.mjs",
+            "file": "tests/quality/mobile-battle-command-guards.dom.test.mts",
             "test": "closes inspection before cancelling an active spell for a deferred wait action"
           }
         ]
@@ -3780,7 +3780,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-battle-tactics-picker.dom.test.mjs",
+            "file": "tests/quality/mobile-battle-tactics-picker.dom.test.mts",
             "test": "refreshes inspection rights and removes defeated stacks while the sheet is open"
           }
         ]
@@ -3827,7 +3827,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-battle-result-receipt.dom.test.mjs",
+            "file": "tests/quality/mobile-battle-result-receipt.dom.test.mts",
             "test": "confirms the battle result once and returns to the map after the native receipt"
           }
         ]
@@ -4197,7 +4197,7 @@
           },
           {
             "job": "node",
-            "file": "tests/turn-notifications.test.mjs",
+            "file": "tests/turn-notifications.test.mts",
             "test": "Online turns notify once in the background after consent"
           }
         ]

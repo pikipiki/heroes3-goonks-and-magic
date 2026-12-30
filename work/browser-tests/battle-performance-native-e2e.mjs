@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import filesystem from 'node:fs'
 import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
-import { battleBudget, frameStatistics } from './battle-performance-budget.mjs'
+import { battleBudget, frameStatistics } from './battle-performance-budget.mts'
 import {
   chooseAction,
   openNativeJourney,

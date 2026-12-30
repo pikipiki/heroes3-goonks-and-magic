@@ -15,7 +15,7 @@ import {
 } from './hosted-turn-notifications-fixtures.mjs'
 import { requestDialogCancel } from './browser-signal-fixtures.mjs'
 import { deletionDialog } from './hosted-player-fixtures.mjs'
-import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mjs'
+import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mts'
 
 afterEach(() => {
   vi.useRealTimers()
