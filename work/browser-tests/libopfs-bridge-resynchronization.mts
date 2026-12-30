@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict'
 
-async function retryInterruptedWrite(page, failureStage) {
+import type { Page } from 'playwright-core'
+import type { FixtureRetryResult } from './libopfs-bridge-fixture.types.mts'
+
+async function retryInterruptedWrite(
+  page: Page,
+  failureStage: 'local' | 'remote',
+): Promise<FixtureRetryResult> {
   return page.evaluate(async (stage) => {
     const root = '/sync-recovery-' + stage
     const path = '/saves/retry.sav'
@@ -9,6 +15,10 @@ async function retryInterruptedWrite(page, failureStage) {
       mountpoint: '/saves',
     }
     const bridge = window.OPFS
+    if (bridge === undefined) {
+      throw new Error('OPFS fixture was not installed')
+    }
+
     window.resetFakeFs()
     const filesystem = window.FS
     const stat = filesystem.stat
@@ -31,7 +41,7 @@ async function retryInterruptedWrite(page, failureStage) {
         mount.opts.root = root + conflictingPath
       }
 
-      const sync = () =>
+      const sync: () => Promise<string | undefined> = () =>
         new Promise((resolve) => {
           bridge.syncfs(mount, false, (error) => resolve(error?.message))
         })
@@ -52,7 +62,9 @@ async function retryInterruptedWrite(page, failureStage) {
   }, failureStage)
 }
 
-export async function verifyStorageResynchronization(page) {
+export async function verifyStorageResynchronization(
+  page: Page,
+): Promise<void> {
   assert.deepEqual(await retryInterruptedWrite(page, 'local'), {
     initialError: 'Save changed during enumeration',
     started: true,

@@ -16355,10 +16355,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/libopfs-bridge-absolute-mount.mjs": {
-    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:30 (import); classification evidence, execution proof separate",
+  "work/browser-tests/libopfs-bridge-absolute-mount.mts": {
+    "evidence": "Parcours Chromium libopfs. Un appel à une assertion à l’identique.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/libopfs-bridge-absolute-mount.mjs",
+    "guardedReplay": {
+      "originalSha256": "996a8a477533f0805a6abead77fbe4eee3ffb3a64519825c3bef66f13ba29c55",
+      "candidateSha256": "49771654fde29d99501351e2c15d108624b84adf9eaf706e590360fd542bb9d4",
+      "tests": 1,
+      "assertionTraceSha256": "258c9145fe0e2c00e69a2a1c426fa1a01bb3a824d69a09178ce156f4c84d4320"
+    }
   },
   "work/browser-tests/libopfs-bridge-autopersist.mjs": {
     "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:23 (import); classification evidence, execution proof separate",
@@ -16370,10 +16377,17 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/libopfs-bridge-delete-refusal.mjs": {
-    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:33 (import); classification evidence, execution proof separate",
+  "work/browser-tests/libopfs-bridge-delete-refusal.mts": {
+    "evidence": "Parcours Chromium libopfs. Deux appels aux assertions à l’identique.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/libopfs-bridge-delete-refusal.mjs",
+    "guardedReplay": {
+      "originalSha256": "14bd7b0031df96e7821f8afd4f0c73ccedc980440d8bddfee79db35fd81a91bb",
+      "candidateSha256": "a71e5fce79a0f8c50b21707cf4e71e739743c2201786ea6fcfa8f3869c724d9d",
+      "tests": 1,
+      "assertionTraceSha256": "65f2b6e7e587a2e797a31206d15e908ddf68ba0b9e5ccfd6ede70381041ee880"
+    }
   },
   "work/browser-tests/libopfs-bridge-e2e.mjs": {
     "evidence": ".github/workflows/pages.yml:157 (explicit path); classification evidence, execution proof separate",
@@ -16390,10 +16404,17 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/libopfs-bridge-flush-refusal.mjs": {
-    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:32 (import); classification evidence, execution proof separate",
+  "work/browser-tests/libopfs-bridge-flush-refusal.mts": {
+    "evidence": "Parcours Chromium libopfs. Un appel à une assertion à l’identique.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/libopfs-bridge-flush-refusal.mjs",
+    "guardedReplay": {
+      "originalSha256": "a1874760f89e1b80e56334dae7b7d7f11c3cf1aa688be6410f4df8b7388176ed",
+      "candidateSha256": "0840c5d4746e4270612a98adf12c88d37ca987267b1965efd76c87a356a10139",
+      "tests": 1,
+      "assertionTraceSha256": "258c9145fe0e2c00e69a2a1c426fa1a01bb3a824d69a09178ce156f4c84d4320"
+    }
   },
   "work/browser-tests/libopfs-bridge-imports.mjs": {
     "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:24 (import); classification evidence, execution proof separate",
@@ -16410,10 +16431,17 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/libopfs-bridge-resynchronization.mjs": {
-    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:21 (import); classification evidence, execution proof separate",
+  "work/browser-tests/libopfs-bridge-resynchronization.mts": {
+    "evidence": "Parcours Chromium libopfs. Deux appels aux assertions à l’identique.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/libopfs-bridge-resynchronization.mjs",
+    "guardedReplay": {
+      "originalSha256": "f4ef85f344df31a774a1aaec34784302520fb70f662956785bed911ab700aa26",
+      "candidateSha256": "3800493c4c1ab97eb5dcea9f71daee8d842f9a763e684ca7513f6b0751de2148",
+      "tests": 2,
+      "assertionTraceSha256": "05c2062ff27b185e06d9e0a660798b264c4bcc58532355748f0fc5dbd06a5779"
+    }
   },
   "work/browser-tests/lifecycle-suite.mts": {
     "evidence": "tests/quality/package.json#test:lifecycle; qualification en attente sur le prochain lot",

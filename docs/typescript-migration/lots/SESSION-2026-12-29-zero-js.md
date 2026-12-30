@@ -2955,3 +2955,25 @@ passent. Les preuves authentifiées rétablissent deux ports de règles
 de visibilité. Les mesures du CLI CSS, du lanceur navigateur, de
 l’outil Git et du rapprochement des règles restent liées aux sources
 exactes. La mesure dédiée Prettier 52719673466 reste à authentifier.
+
+La preuve [Prettier 52720088338](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52720088338)
+est authentifiée sur `e351107fe`, artefact `18228720415`, pour le CLI et
+la configuration. La configuration a six instructions couvertes et
+aucune fonction exécutable. Les quatre métriques de chaque source
+sont à 100 %.
+
+Quatre ports du pont OPFS rejoignent la préparation suivante avec
+un contrat partagé pour le double Chromium. Le rejeu du scénario
+complet conserve les 68 appels d’assertions, dont six dans les
+quatre fichiers convertis. La comparaison AST confirme les gardes
+et le report des suppressions historiques conserve les mêmes comptes.
+TypeScript strict, lint indexé et contrôles de style passent. La
+préparation compte onze ports et laisse 885 fichiers JavaScript
+actifs. Continuer les parcours du pont de stockage.
+
+Le quatrième pilote DeepSeek conserve 103 cas et 2 587 assertions
+de référence. Le reçu `52713665775` a été authentifié avec Python 3.13
+après une incompatibilité locale avec Python 3.9. Le rejeu donne
+zéro port accepté sur 20. La correction `52718344125` s’est arrêtée
+sur des réservations encore ouvertes après rapprochement. Aucun
+nouvel envoi n’a été relancé sur ces réservations.

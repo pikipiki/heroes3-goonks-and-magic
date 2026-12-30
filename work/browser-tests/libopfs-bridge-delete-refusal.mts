@@ -1,11 +1,17 @@
 import assert from 'node:assert/strict'
 
-export async function verifyStorageDeleteRefusal(page) {
+import type { Page } from 'playwright-core'
+
+export async function verifyStorageDeleteRefusal(page: Page): Promise<void> {
   const [worker] = page.workers()
   assert(worker, 'Expected one active application worker')
   await page.evaluate(async () => {
     const root = '/delete-refusal'
     const bridge = window.OPFS
+    if (bridge === undefined) {
+      throw new Error('OPFS fixture was not installed')
+    }
+
     await bridge.opfsList(root)
     await bridge.opfsWrite(root, '/protected.sav', 0, Uint8Array.of(74), 1)
     await bridge.opfsWrite(root, '/busy.sav', 0, Uint8Array.of(39), 1)
@@ -22,6 +28,10 @@ export async function verifyStorageDeleteRefusal(page) {
         )
       }
       if (name === 'busy.sav') return Promise.reject()
+      if (self.fixtureRemoveEntry === undefined) {
+        throw new Error('Original directory entry removal was not saved')
+      }
+
       return self.fixtureRemoveEntry.call(this, name, options)
     }
   })
@@ -31,6 +41,10 @@ export async function verifyStorageDeleteRefusal(page) {
     observed = await page.evaluate(async () => {
       const root = '/delete-refusal'
       const bridge = window.OPFS
+      if (bridge === undefined) {
+        throw new Error('OPFS fixture was not installed')
+      }
+
       const result = await bridge.opfsUnlink(root, [
         '/protected.sav',
         '/busy.sav',
@@ -47,6 +61,10 @@ export async function verifyStorageDeleteRefusal(page) {
     })
   } finally {
     await worker.evaluate(() => {
+      if (self.fixtureRemoveEntry === undefined) {
+        throw new Error('Original directory entry removal was not saved')
+      }
+
       FileSystemDirectoryHandle.prototype.removeEntry = self.fixtureRemoveEntry
       delete self.fixtureRemoveEntry
     })

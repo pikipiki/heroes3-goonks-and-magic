@@ -67,20 +67,35 @@ valide trois suites de plus avec 8 cas et 131 assertions. Le pilote
 termine à 7 sur 20. Sur les 13 refus, six touchent au code en dehors
 des gardes, trois échouent au lint, un au strict et trois côté modèle.
 Les vagues de 50 attendent toujours 10 résultats valides sur 20.
+Le quatrième pilote de 20 fichiers ciblés conserve 103 cas et
+2 587 assertions de référence. Le [premier reçu](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52713665775)
+est authentifié. Aucun port ne passe au premier envoi. Dix réponses
+modifient le code hors gardes, six sont refusées ou tronquées, deux
+contiennent des écritures interdites, une échoue au lint et une au
+typage strict. La [correction 52718344125](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52718344125)
+s’arrête sur des réservations encore ouvertes après rapprochement.
+Poursuivre les ports locaux pendant la suspension des envois.
+
 
 ## Reprise immédiate de P09
 
-La préparation sur `379183283` réunit sept ports et laisse 889 fichiers
+La préparation sur `379183283` réunit onze ports et laisse 885 fichiers
 JavaScript actifs. Les 17 suites ciblées passent avec 154 tests.
 Les témoins gardent 34 cas et 954 assertions pour la fixture Canvas,
 19 cas et 60 assertions pour le lanceur navigateur, 6 cas et 577
 assertions pour le CLI CSS, 12 cas et 219 assertions pour Prettier et
 3 cas et 23 assertions pour le serveur statique. Les deux règles de
 visibilité rejoignent la préparation après authentification des
-mesures natives des outils Git et de rapprochement. Le reçu Linux
-[Prettier 52719673466](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52719673466)
-reste à authentifier. Le lot précédent est en cours de publication
-sur [Pages 52719158952](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52719158952).
+mesures natives des outils Git et de rapprochement. Le [reçu Linux de
+Prettier](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52720088338)
+est authentifié sur les deux sources exactes, avec une couverture de
+100 %. Les quatre ports de stockage partagent le contrat du double
+navigateur. Le parcours Chromium garde les 68 appels à l’identique,
+dont six dans les fichiers convertis. TypeScript strict, le lint
+indexé et le contrôle de transfert des règles héritées passent.
+Le lot précédent est en cours de publication sur
+[Pages 52719158952](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52719158952).
+Poursuivre les parcours du pont de stockage pendant ce contrôle.
 
 Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 1136 fichiers JavaScript actifs. Les preuves exactes sont

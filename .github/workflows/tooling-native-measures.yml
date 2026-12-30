@@ -163,7 +163,7 @@ jobs:
           report="$RUNNER_TEMP/format-config/coverage/coverage-final.json"
           receipt="$RUNNER_TEMP/format-config/coverage/proof.json"
           jq -e --arg sha "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" \
-            '.revision == $sha and .run == $run and all(.metrics[]; .total > 0 and .covered == .total)' "$receipt"
+            '.revision == $sha and .run == $run and .metrics.lines.total > 0 and .metrics.statements.total > 0 and all(.metrics[]; .covered == .total and .pct == 100)' "$receipt"
           printf '%s  %s\n' "$(jq -er '.source_sha256' "$receipt")" prettier.config.mts | sha256sum --check
           printf '%s  %s\n' "$(jq -er '.raw_sha256' "$receipt")" "$report" | sha256sum --check
           jq -e --arg target "$GITHUB_WORKSPACE/prettier.config.mts" '

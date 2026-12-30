@@ -33,19 +33,19 @@
   },
   {
     "path": "prettier.config.mts",
-    "source_sha256": "c3bca656b3e586875b2b05887eebebdcd55d3e45fcd59dac90d6d5b148c74e53",
-    "run": 52483763491,
-    "revision": "eccb7952e16dda247787003c981453844d55958e",
-    "artifact": 18129835053,
-    "artifact_sha256": "afd273652eaa9963cbfc735baeffac9dab3569f88a871f3b19522c5a6b867967"
+    "source_sha256": "247666cc27bb8e924aef2400f9b67f2c7a86fab1b5c984c03232826e93563324",
+    "run": 52720088338,
+    "revision": "e351107fe1f6c0720badf148286c16d984660e77",
+    "artifact": 18228720415,
+    "artifact_sha256": "3241d3311ed7bd4027d72f8b4b8076c2b23a84cc13261673686ca18c16293285"
   },
   {
-    "path": "tests/quality/check-format.mjs",
-    "source_sha256": "4ca0aa82a889e9e621cca4f52d4c0aae513075def9a6f521d0522684ec6aa784",
-    "run": 52483763491,
-    "revision": "eccb7952e16dda247787003c981453844d55958e",
-    "artifact": 18129835053,
-    "artifact_sha256": "afd273652eaa9963cbfc735baeffac9dab3569f88a871f3b19522c5a6b867967"
+    "path": "tests/quality/check-format.mts",
+    "source_sha256": "6f49fe4116a905b6fc36b9ab793dfbe535c59c3bfdf53c68a27df9dab77edf4c",
+    "run": 52720088338,
+    "revision": "e351107fe1f6c0720badf148286c16d984660e77",
+    "artifact": 18228720415,
+    "artifact_sha256": "3241d3311ed7bd4027d72f8b4b8076c2b23a84cc13261673686ca18c16293285"
   },
   {
     "path": "tests/quality/check-staged-lint.mjs",

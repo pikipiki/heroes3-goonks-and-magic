@@ -5164,7 +5164,7 @@
       "count": 2
     }
   },
-  "work/browser-tests/libopfs-bridge-absolute-mount.mjs": {
+  "work/browser-tests/libopfs-bridge-absolute-mount.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 1
     }
@@ -5179,7 +5179,7 @@
       "count": 1
     }
   },
-  "work/browser-tests/libopfs-bridge-delete-refusal.mjs": {
+  "work/browser-tests/libopfs-bridge-delete-refusal.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 4
     }
@@ -5199,7 +5199,7 @@
       "count": 4
     }
   },
-  "work/browser-tests/libopfs-bridge-flush-refusal.mjs": {
+  "work/browser-tests/libopfs-bridge-flush-refusal.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 1
     }
@@ -5219,7 +5219,7 @@
       "count": 1
     }
   },
-  "work/browser-tests/libopfs-bridge-resynchronization.mjs": {
+  "work/browser-tests/libopfs-bridge-resynchronization.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 1
     }

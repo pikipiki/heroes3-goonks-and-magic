@@ -1,10 +1,16 @@
 import assert from 'node:assert/strict'
 
-export async function verifyStorageFlushRefusal(page) {
+import type { Page } from 'playwright-core'
+
+export async function verifyStorageFlushRefusal(page: Page): Promise<void> {
   const result = await page.evaluate(async () => {
     const root = '/flush-refusal'
     const mount = { opts: { root }, mountpoint: '/saves' }
     const bridge = window.OPFS
+    if (bridge === undefined) {
+      throw new Error('OPFS fixture was not installed')
+    }
+
     const callWorker = bridge.callWorker
     let failed = false
     window.resetFakeFs()
@@ -21,9 +27,9 @@ export async function verifyStorageFlushRefusal(page) {
       }
     }
 
-    let rejection
+    let rejection: string | null
     try {
-      rejection = await new Promise((resolve) => {
+      rejection = await new Promise<string | null>((resolve) => {
         bridge.reconcile(
           mount,
           {
