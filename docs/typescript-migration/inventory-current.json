@@ -3966,7 +3966,7 @@
   },
   "src/browser/battle-autocombat.mts": {
     "control": "emitted",
-    "evidence": "tests/battle-autocombat.test.mjs",
+    "evidence": "tests/battle-autocombat.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -21560,5 +21560,56 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Fichier migré vers tests/era-primal-faerie.test.mts avec les mêmes cas et assertions Node."
+  },
+  "tests/battle-autocombat.test.mts": {
+    "evidence": "Rejeu Node avec 4 cas et 25 assertions préservés.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/battle-autocombat.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "232b4e9782a9ab39b323380d95c5b3348d5b299c5d10de24bb63c04d2ff621a5",
+      "candidateSha256": "3f18210cc83b146c48e5cc43d66a9e8bfd6b3883eb32bb19b3d846d3bc85206f",
+      "tests": 4,
+      "assertionTraceSha256": "3240fa211f9acdcd8fea51abe79998bbda18870602ca34001e98904d68168715"
+    }
+  },
+  "tests/battle-autocombat.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Fichier migré vers tests/battle-autocombat.test.mts avec les mêmes cas et assertions Node."
+  },
+  "tests/era-adventure-admission-binding.test.mts": {
+    "evidence": "Rejeu Node avec 1 cas et 2 assertions préservés.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-adventure-admission-binding.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "a13c19599a1254df056dd51916670ac1846d5d45b1238d1c35a68479bbdf2718",
+      "candidateSha256": "2bd20217d3f65e4d0f93867ce6720297b944609403405fbb60fa725f7d94b60c",
+      "tests": 1,
+      "assertionTraceSha256": "90e132f66763db7d95ea20632aedff872628fbc3d2fe3a0514364ba77b8ed926"
+    }
+  },
+  "tests/era-adventure-admission-binding.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Fichier migré vers tests/era-adventure-admission-binding.test.mts avec les mêmes cas et assertions Node."
+  },
+  "tests/era-native-closed-biology.test.mts": {
+    "evidence": "Rejeu Node avec 5 cas et 29 assertions préservés.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-native-closed-biology.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "579b3603e957f0a3a9069397e08007abffb1f14e06fd790428edcd8068752063",
+      "candidateSha256": "6b0e364eab95bb89c71dab9c2b4b50600ca8995be248ab15e322d76f3a6027c7",
+      "tests": 5,
+      "assertionTraceSha256": "64803728223d91a63a43bdce0268db98618ddbdf2834f63584ce963741b16915"
+    }
+  },
+  "tests/era-native-closed-biology.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Fichier migré vers tests/era-native-closed-biology.test.mts avec les mêmes cas et assertions Node."
   }
 }

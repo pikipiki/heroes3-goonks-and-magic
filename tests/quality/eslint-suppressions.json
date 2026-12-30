@@ -1603,7 +1603,7 @@
       "count": 4
     }
   },
-  "tests/battle-autocombat.test.mjs": {
+  "tests/battle-autocombat.test.mts": {
     "id-length": {
       "count": 9
     }
@@ -1718,7 +1718,7 @@
       "count": 1
     }
   },
-  "tests/era-adventure-admission-binding.test.mjs": {
+  "tests/era-adventure-admission-binding.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -10000,7 +10000,7 @@
       "count": 13
     }
   },
-  "tests/era-native-closed-biology.test.mjs": {
+  "tests/era-native-closed-biology.test.mts": {
     "id-length": {
       "count": 3
     }

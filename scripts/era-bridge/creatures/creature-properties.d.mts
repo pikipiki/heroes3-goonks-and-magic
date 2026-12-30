@@ -16,7 +16,9 @@ interface CreaturePropertyDiagnostic {
 interface CreatureRuntimePolicy {
   kind: string
   keys: string[]
-  parameters: Record<string, unknown>
+  parameters: Record<string, unknown> & {
+    readonly residualBits?: readonly number[]
+  }
   reason: string
   evidence: Record<string, unknown>
   bound: boolean

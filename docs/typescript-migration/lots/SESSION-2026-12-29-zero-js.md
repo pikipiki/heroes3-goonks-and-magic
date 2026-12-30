@@ -3257,3 +3257,16 @@ Le cas conditionnel du Golem garde le statut de la référence. Les
 contrôles C++ du Donjon et de la Fée restent verts. Les déclarations
 du lanceur de sorts et de ses projectiles reflètent les données
 existantes. Poursuivre les suites de données et de contrats.
+
+Les trois suites de combat automatique, de catégories ERA et
+d’admission portent la préparation à 75 ports et 821 fichiers
+JavaScript actifs. Le rejeu garde les 10 cas et 56 assertions
+Node. La déclaration des paramètres ERA expose les bits résiduels
+déjà produits.
+
+Les deux sondes C++ de durée de vie des clones et du vampire
+gardent leur source JavaScript. Leurs candidats stricts conservent
+leurs deux cas et quatre assertions Node. Le formatage des
+fonctions imbriquant les sondes C++ dépasse toutefois la limite
+de 80 lignes. Garder la référence de rejeu pour reprendre le lot
+de sondes quand le périmètre de leurs fixtures sera résolu.

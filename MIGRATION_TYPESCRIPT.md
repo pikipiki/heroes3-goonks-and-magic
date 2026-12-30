@@ -81,12 +81,14 @@ Poursuivre les ports locaux pendant la suspension des envois.
 
 ## Reprise immédiate de P09
 
-La préparation sur `379183283` réunit 72 ports et laisse
-824 fichiers JavaScript actifs. Les suites des profils ERA, du
-Golem, de la Fée et du Donjon gardent 12 cas exécutés et 60
-assertions Node. Le cas conditionnel du Golem garde son statut.
-Les types du lanceur de sorts et du rendu de projectile décrivent
-leurs résultats existants.
+La préparation sur `379183283` réunit 75 ports et laisse
+821 fichiers JavaScript actifs. Les trois suites de combat
+automatique, de catégories ERA et d’admission conservent 10 cas
+et 56 assertions Node.
+
+Les suites des profils ERA, du Golem, de la Fée et du Donjon gardent
+12 cas exécutés et 60 assertions Node. Le cas conditionnel du Golem
+garde son statut.
 
 Les suites du démarrage, de l’ABI WebAssembly, du Pit Master et
 des portraits HD conservent 10 cas et 155 assertions Node. Le
