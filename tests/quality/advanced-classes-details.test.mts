@@ -12,7 +12,16 @@ const pieces = [
   { name: 'Staff', equipped: false, owned: false },
 ]
 
-it.each([
+it.each<
+  [
+    false | true,
+    'Equipped' | 'Équipé',
+    'In backpack' | 'Dans le sac',
+    'Missing' | 'À trouver',
+    'Changed totals at 4 pieces' | 'Nouveaux totaux à 4 pièces',
+    'No active set' | 'Aucun bonus',
+  ]
+>([
   [
     false,
     'Equipped',

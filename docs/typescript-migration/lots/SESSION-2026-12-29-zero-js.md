@@ -2467,3 +2467,14 @@ des vagues suivantes sont suspendus. Le [groupe déjà en cours](https://github.
 continue de tourner. Dès sa fin, passer à 40 minutes. Sous 15 ports
 acceptés sur 50, classer les refus et évaluer la demande retouchée
 sur dix fichiers avant toute reprise des grosses vagues.
+
+La vague 8 clôture à un fichier accepté sur 50. Les grosses vagues
+sont suspendues. Le pilote de dix après classement des refus a
+terminé avec la limite `generate` de 40 minutes. Les 58 cas de
+référence passent, aucune offre ne satisfait les portes de conversion.
+
+Les déclarations jsdom `28.0.3` sont épinglées dans le paquet qualité.
+La suite des détails de classes avancées passe en TypeScript avec les
+42 cas ciblés identiques. La préparation compte 66 ports et 977
+fichiers JavaScript actifs. Continuer les ports locaux et les contrats
+partagés avant qualification du lot.
