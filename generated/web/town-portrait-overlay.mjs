@@ -12,11 +12,13 @@ function placeButton(button, building, faction) {
   )
   button.title = name
   const label = required(button.querySelector('span'), 'town building name')
+  const { labelWidth = hit.w, labelLeft = 0, labelTop } = building
   const caption = (building.labelLines || [name]).join('\n')
   if (label.textContent !== caption) label.textContent = caption
-  label.style.width = `${hit.w}px`
+  label.style.width = `${labelWidth}px`
   label.style.height = `${building.labelHeight || 14}px`
-  label.style.left = '0px'
+  label.style.left = `${labelLeft}px`
+  label.style.top = labelTop === undefined ? '' : `${labelTop}px`
   Object.assign(button.style, {
     left: `${hit.x}px`,
     top: `${hit.y}px`,

@@ -2951,8 +2951,8 @@ Vérifier maintenant GitHub Pages et le reçu Safari du même déploiement.
 
 Le 30 décembre, Franky a confié le rendu 3D à Claude Code sur
 `claude/project-thread-1qx2bw`. Codex garde la migration. Les fichiers du lot
-sont listés dans la [fiche R00](SESSION-2026-12-30-relief-r00.md). Ce lot ne
-change aucun écran du jeu. À la demande de Franky, Claude Code écrit toute la
+sont listés dans la [fiche R00](SESSION-2026-12-30-relief-r00.md). Il ajoute
+la ville Château en 3D et son réglage, éteint par défaut. À la demande de Franky, Claude Code écrit toute la
 suite de la 3D sans DeepSeek ni Codex. Le circuit DeepSeek reste à la migration.
-Les neuf calculs communs sont en place et testés. La couche graphique et
-le retour automatique à la 2D sont écrits et testés.
+R00 à R04 sont écrits et testés. Restent le contrôle complet sur GitHub et
+l’essai de Franky sur ses téléphones.

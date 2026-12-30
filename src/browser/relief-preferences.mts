@@ -28,14 +28,14 @@ function readValue(
   }
 }
 
-function choiceOf(value: unknown): ReliefChoice {
+export function reliefChoiceOf(value: unknown): ReliefChoice {
   return value === 'light' || value === 'high' ? value : 'off'
 }
 
 export function reliefPreferences(
   storage?: PreferenceReader,
 ): ReliefPreferences {
-  const choice = choiceOf(readValue(storage, CHOICE_KEY))
+  const choice = reliefChoiceOf(readValue(storage, CHOICE_KEY))
   const places = {
     town: readValue(storage, PLACE_KEYS.town) !== 'false',
     battle: readValue(storage, PLACE_KEYS.battle) !== 'false',

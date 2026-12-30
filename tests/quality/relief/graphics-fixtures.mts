@@ -89,6 +89,11 @@ export interface FakeFrames {
 
 type Listener = (event: object) => void
 
+export interface PictureSize {
+  readonly width: number
+  readonly height: number
+}
+
 export interface FakePage extends FakeFrames {
   readonly host: { readonly append: (canvas: object) => void }
   readonly isShown: () => boolean
@@ -145,14 +150,18 @@ function createListeners() {
   return { listeners, addEventListener }
 }
 
-export function createFakePage(context: () => object | null): FakePage {
+export function createFakePage(
+  context: (kind: string, canvas: PictureSize) => object | null,
+): FakePage {
   const clock = createFakeFrames()
   const { listeners, addEventListener } = createListeners()
   let isShown = false
   let followSize: (() => void) | undefined
   const canvas = {
+    width: 0,
+    height: 0,
     addEventListener,
-    getContext: context,
+    getContext: (kind: string) => context(kind, canvas),
     setAttribute: vi.fn(),
     remove: () => {
       isShown = false

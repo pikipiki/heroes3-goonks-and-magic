@@ -25,6 +25,7 @@ export interface TownBuilding {
 export interface TownState {
   readonly mode?: string
   readonly townFaction?: string | undefined
+  readonly day?: unknown
   readonly buildings?: readonly TownBuilding[]
   readonly recruits?: readonly TownCreature[]
 }
