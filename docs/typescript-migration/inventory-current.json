@@ -13102,10 +13102,17 @@
     "role": "active_test",
     "javascriptPredecessor": "tests/quality/mobile-battle-second-finger.dom.test.mjs"
   },
-  "tests/quality/mobile-battle-surface-fixtures.mjs": {
-    "evidence": "tests/quality/mobile-battle-and-gestures.dom.test.mjs:5 (import); tests/quality/mobile-battle-autocombat-timeout.dom.test.mjs:4 (import); classification evidence, execution proof separate",
+  "tests/quality/mobile-battle-surface-fixtures.mts": {
+    "evidence": "Rejeu Vitest avec 23 suites, 71 cas et 428 assertions préservés.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-battle-surface-fixtures.mjs",
+    "guardedReplay": {
+      "originalSha256": "47037f18310e6cfdaa9868579727a4f6a9071e1fa19c7305618fdf0c85c530ff",
+      "candidateSha256": "a5a3d63f9e4ac3d9f726ab922c54bbb0e6351282d351e94b022a7e5fca7450ba",
+      "tests": 71,
+      "assertionTraceSha256": "a2f1e1c4d78fe9c45dc7640b07dbdfa9e3c6e05d410f502aaa13406bd7e0e8d9"
+    }
   },
   "tests/quality/mobile-battle-tactics-occupation.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
@@ -20521,7 +20528,7 @@
     "javascriptPredecessor": "tests/quality/mobile-battle-view-mount.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "069833c331b91ddd7a30e8eb74cc4d0f3554cd0778bd2c6ec3195b9fd561769d",
-      "candidateSha256": "ff11f5e7daf33190e2bd548bf78deaae688ddf66b4a03cbebc2f00081ed90a08",
+      "candidateSha256": "da2872030df267fd17468553a6d204b6a8562cfe1c785ce72f69da1aa3ae3407",
       "tests": 1,
       "assertionTraceSha256": "1e2cb31d4c9020723200f8ac710b00e8eac260133bacecbe845f4e59be4d2ca0"
     }
@@ -20883,7 +20890,7 @@
     "javascriptPredecessor": "tests/quality/mobile-battle-initial-snapshot.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "b8c9f0d20766a9e6a766639d226f5d783e9ad27a1e855c792107f26ed757b364",
-      "candidateSha256": "119d562b7909707c976eea6fa42e418a5981d9123e4b249ecc29de47697ec9d6",
+      "candidateSha256": "f791af3bdba16def3bc74e00affc0f4e96517b919a66d8c36bd5180a70a4543f",
       "tests": 4,
       "assertionTraceSha256": "32c3514c1eebddf60de68f25f946fbbb10cf208c61bc6860cc5071c709018317"
     }
@@ -21024,7 +21031,7 @@
     "javascriptPredecessor": "tests/quality/mobile-battle-tactics-picker.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "1e91038712550f6fe8b7e7ea40b621d66f6f36518a43f888f0cde1b0a0d9cc58",
-      "candidateSha256": "13f7fe3a3d3d667c446d086918568905f0417286da3dcb783409f32f09d05370",
+      "candidateSha256": "d114544c8a37690d600ec6eb5e230216f077a0f8e92b7723da1bae349f2bf940",
       "tests": 4,
       "assertionTraceSha256": "78dcf136f774eb1a3b2a0f2e33d11677c18b6c111eaf7983aee74c9e8cdb12a7"
     }
@@ -21152,7 +21159,7 @@
     "javascriptPredecessor": "tests/quality/mobile-battle-command-guards.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "1fb5384382cba3896d63b40d159d0d7e1a18d345c5375add306b88bd73b0f0a2",
-      "candidateSha256": "ab61ddb59ea889df0f179b7036d56c78c601d394dc2a2592868b830813580995",
+      "candidateSha256": "f90844db1a1cb24806ec8fbab422bd99bb085cac47e5dbc7aac4ceef63cecba8",
       "tests": 6,
       "assertionTraceSha256": "29a35b74b79936d6ac088b24b308959ec69a013eee859f970b7c5140d9a97556"
     }

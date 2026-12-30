@@ -3,7 +3,7 @@ import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { signalWindow } from './browser-signal-fixtures.mts'
 import { buildRichBattleState } from './mobile-battle-fixtures.mts'
-import { openBattleSurface } from './mobile-battle-surface-fixtures.mjs'
+import { openBattleSurface } from './mobile-battle-surface-fixtures.mts'
 import {
   sampleMapState,
   sendState,

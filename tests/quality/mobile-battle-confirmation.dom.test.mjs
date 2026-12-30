@@ -12,7 +12,7 @@ import {
 import {
   openBattleSurface,
   tapBattleCell,
-} from './mobile-battle-surface-fixtures.mjs'
+} from './mobile-battle-surface-fixtures.mts'
 import { installMobileEnv, sendState } from './mobile-fixtures.mts'
 
 const actor = { stackId: 7, id: 1, name: 'Archer', count: 10, x: 124, y: 238 }

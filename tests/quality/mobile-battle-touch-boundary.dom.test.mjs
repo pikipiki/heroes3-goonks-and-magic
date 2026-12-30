@@ -12,7 +12,7 @@ import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import {
   openBattleSurface,
   tapBattleCell,
-} from './mobile-battle-surface-fixtures.mjs'
+} from './mobile-battle-surface-fixtures.mts'
 import { installMobileEnv, sendState } from './mobile-fixtures.mts'
 import {
   controlPointerCapture,

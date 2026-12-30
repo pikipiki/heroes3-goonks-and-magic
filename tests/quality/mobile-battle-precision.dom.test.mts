@@ -13,7 +13,7 @@ import {
 import {
   openBattleSurface,
   tapBattleCell,
-} from './mobile-battle-surface-fixtures.mjs'
+} from './mobile-battle-surface-fixtures.mts'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import {

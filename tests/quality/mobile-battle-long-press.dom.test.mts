@@ -5,7 +5,7 @@ import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import {
   openBattleSurface,
   tapBattleCell,
-} from './mobile-battle-surface-fixtures.mjs'
+} from './mobile-battle-surface-fixtures.mts'
 import { installMobileEnv } from './mobile-fixtures.mts'
 import type { BrowserEnvironment } from './mobile-fixtures.mts'
 

@@ -3,7 +3,7 @@ import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import {
   openBattleSurface,
   tapBattleCell,
-} from './mobile-battle-surface-fixtures.mjs'
+} from './mobile-battle-surface-fixtures.mts'
 import { sendState } from './mobile-fixtures.mts'
 import { closeGame, openGame } from './mobile-game-fixtures.mts'
 

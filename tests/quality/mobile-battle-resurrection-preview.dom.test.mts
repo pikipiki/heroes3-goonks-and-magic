@@ -3,7 +3,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { battlePlayer, mobileShell } from './battle-player-fixtures.mts'
 import { buildRichBattleState } from './mobile-battle-fixtures.mts'
-import { openBattleSurface } from './mobile-battle-surface-fixtures.mjs'
+import { openBattleSurface } from './mobile-battle-surface-fixtures.mts'
 import { installMobileEnv, sendState } from './mobile-fixtures.mts'
 
 let environment: ReturnType<typeof installMobileEnv> | undefined

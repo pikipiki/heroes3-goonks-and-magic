@@ -6,7 +6,7 @@ import {
   mobileShell,
   tapAt,
 } from './battle-player-fixtures.mts'
-import { readyStrategicSurface } from './mobile-battle-surface-fixtures.mjs'
+import { readyStrategicSurface } from './mobile-battle-surface-fixtures.mts'
 import {
   installMobileEnv,
   sendState,

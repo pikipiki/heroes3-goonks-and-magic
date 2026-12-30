@@ -12,7 +12,7 @@ import {
   signalWindow,
 } from './browser-signal-fixtures.mts'
 import { buildRichBattleState } from './mobile-battle-fixtures.mts'
-import { openBattleSurface } from './mobile-battle-surface-fixtures.mjs'
+import { openBattleSurface } from './mobile-battle-surface-fixtures.mts'
 import { sendState, setElementSize } from './mobile-fixtures.mts'
 import {
   editUnrelatedField,

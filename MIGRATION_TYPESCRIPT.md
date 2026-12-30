@@ -81,12 +81,15 @@ Poursuivre les ports locaux pendant la suspension des envois.
 
 ## Reprise immédiate de P09
 
-La préparation sur `379183283` réunit 58 ports et laisse
-838 fichiers JavaScript actifs. Le double des commandes de combat
-tactile reprend les types communs. Ses 24 suites conservent 76
-cas et 467 assertions. Onze reçus suivent le changement d’import.
-Les sept cas et 59 assertions du détail du menu de construction
-passent au rejeu.
+La préparation sur `379183283` réunit 59 ports et laisse
+837 fichiers JavaScript actifs. Le double de surface de combat
+conserve son signal hérité. Ses 23 suites gardent 71 cas et 428
+assertions. Quatre reçus suivent le changement d’import.
+
+Le double des commandes de combat tactile reprend les types communs.
+Ses 24 suites conservent 76 cas et 467 assertions. Onze reçus suivent
+le changement d’import. Les sept cas et 59 assertions du détail du
+menu de construction passent au rejeu.
 
 Les suites de liste et de projets du menu de construction
 conservent 10 cas et 59 assertions. Les contrats du menu reflètent

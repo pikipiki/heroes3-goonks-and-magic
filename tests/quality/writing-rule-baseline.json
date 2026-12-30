@@ -842,6 +842,7 @@
   "tests/quality/check-dom-css.mts curly": 2,
   "tests/quality/check-format.mts curly": 5,
   "tests/quality/exchange-player-fixtures.mts goonk/constantNames": 2,
+  "tests/quality/mobile-battle-surface-fixtures.mts curly": 1,
   "tests/quality/mobile-fixtures.mts curly": 6,
   "tests/quality/mobile-fixtures.mts goonk/constantNames": 1,
   "tests/quality/mobile-game-fixtures.mts goonk/constantNames": 2,

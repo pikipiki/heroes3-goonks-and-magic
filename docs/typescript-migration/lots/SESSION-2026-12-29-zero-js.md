@@ -3209,3 +3209,11 @@ conservent 76 cas et 467 assertions. Les gardes imbriqués du groupe
 de confirmation conservent l’ordre de la requête et de l’index.
 Le contrôle du harnais vérifie aussi le refus d’un changement
 d’index. Reprendre le double de surface de combat et ses suites.
+
+Le double de surface de combat porte la préparation à 59 ports
+et 837 fichiers JavaScript actifs. Il garde le signal hérité.
+Les 23 suites importatrices gardent 71 cas et 428 assertions.
+Les gardes vérifient les canvas, le double du rendu et les
+coordonnées du dernier dessin avant de rejouer le geste. Les quatre
+reçus concernés suivent l’import. Poursuivre les suites de combat
+qui utilisent les deux doubles typés.
