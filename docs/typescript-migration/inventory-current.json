@@ -13477,11 +13477,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/native-fixtures/screen-matrix-capture-fixture.mjs": {
-    "evidence": "Capture stand-in of the native screen matrix comparator contract",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/native-fixtures/screen-matrix-contract.mjs": {
     "evidence": "Native screen matrix comparator contract, whole, shared and reused captures",
     "owner": "quality",
@@ -13501,11 +13496,6 @@
   "tests/quality/native-fixtures/storybook-compare-replay.mjs": {
     "evidence": "Source-bound replay of Node and Chromium Storybook coverage",
     "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/native-fixtures/storybook-config-native.mjs": {
-    "evidence": "generic 305 isolated QA workflow; actual AST or browser configuration contract, no product changes",
-    "owner": "migration",
     "role": "active_test"
   },
   "tests/quality/native-fixtures/visual-queue-contract.mjs": {
@@ -21750,5 +21740,23 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Fichier migré vers tests/era-creature-spell-immunity.test.mts avec les mêmes cas et assertions Node."
+  },
+  "tests/quality/native-fixtures/screen-matrix-capture-fixture.mts": {
+    "evidence": "Rejeu du contrat de capture avec 47 assertions Node et 16 cas Vitest, 94 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/native-fixtures/screen-matrix-capture-fixture.mjs"
+  },
+  "tests/quality/native-fixtures/storybook-config-native.mts": {
+    "evidence": "Contrat natif Storybook exécuté avec les cinq assertions Node identiques.",
+    "owner": "migration",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/native-fixtures/storybook-config-native.mjs",
+    "guardedReplay": {
+      "originalSha256": "1c993cbf468f34500eeb1b4a9613250cb3f89ba77d36a1a9bd606e4ad364beef",
+      "candidateSha256": "6cf76e7d18bbf274bac4eca8473aa5926199efd669e726cb2633f55c420d87a2",
+      "tests": 1,
+      "assertionTraceSha256": "c6e1a5d9384eadf16806d252105f8f8ff5db2b1587a420520ffecd0b1f326667"
+    }
   }
 }

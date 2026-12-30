@@ -3384,3 +3384,15 @@ et intégrer les réponses DeepSeek après rejeu.
 Le candidat du catalogue de sorts conserve ses trois cas au
 rejeu. Le ternaire imbriqué reste bloquant au lint. Cette
 source reste en JavaScript dans l’attente d’un port compatible.
+
+La préparation atteint 90 ports et 806 fichiers JavaScript actifs.
+La fixture de capture conserve 47 assertions du contrat Node et
+les 16 cas avec 94 assertions Vitest. Le contrat Storybook garde
+ses cinq assertions et cible la configuration TypeScript. La
+couverture native de cette configuration atteint 55 lignes sur
+55 et deux branches sur deux. Le contrôle strict passe.
+La première correction DeepSeek 52766906278 termine à 0 sur 20.
+Le dernier essai 52769731888 a démarré. Poursuivre les lots de
+20 et intégrer les réponses validées après rejeu. Le double du
+ramasse-miettes reste différé, le contrôle des appels non sûrs
+refuse le type Function renvoyé après la garde typeof.

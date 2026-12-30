@@ -3,7 +3,9 @@ import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { PNG } from 'pngjs'
 
-function plainCapture(color) {
+import type { ScreenCaptureOptions } from './screen-matrix-capture-fixture.types.mts'
+
+function plainCapture(color: readonly [number, number, number]): Buffer {
   const image = new PNG({ width: 10, height: 10 })
   for (let index = 0; index < image.data.length; index += 4) {
     image.data.set([...color, 255], index)
@@ -11,7 +13,10 @@ function plainCapture(color) {
   return PNG.sync.write(image)
 }
 
-export function runScreenCapture(runner, { cwd, env, label, destination }) {
+export function runScreenCapture(
+  runner: string,
+  { cwd, env, label, destination }: ScreenCaptureOptions,
+): void {
   assert.ok(runner.endsWith('/material-screen-matrix-e2e.mjs'))
   assert.ok(cwd && label)
   assert.equal(destination, env.UI_CAPTURE_DIR)

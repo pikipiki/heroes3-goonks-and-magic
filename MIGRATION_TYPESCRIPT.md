@@ -95,8 +95,10 @@ simultanés et deux corrections par fichier.
 
 ## Reprise immédiate de P08 et P09
 
-La préparation sur `379183283` réunit 88 ports et laisse
-808 fichiers JavaScript actifs. Les fixtures du joueur hébergé
+La préparation sur `379183283` réunit 90 ports et laisse
+806 fichiers JavaScript actifs. Les contrats natifs de capture et
+de Storybook conservent leurs 52 assertions Node. Le comparateur
+garde 16 cas et 94 assertions Vitest. Les fixtures du joueur hébergé
 passent en TypeScript strict. Les 13 suites appelantes gardent
 71 cas et 716 assertions. Le double du portrait de
 ville et son contexte Canvas sont typés. Neuf cas et

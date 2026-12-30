@@ -30,7 +30,7 @@
   "tests/fixtures/package-manager-proof": 1,
   "tests/quality/.storybook": 1,
   "tests/quality": 305,
-  "tests/quality/native-fixtures": 12,
+  "tests/quality/native-fixtures": 10,
   "tests/quality/qualification": 2,
   "tests/quality/visual": 15,
   "tools/migration-harness/child-coverage-merge": 9,

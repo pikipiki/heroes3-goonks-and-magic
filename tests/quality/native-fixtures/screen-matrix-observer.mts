@@ -1,7 +1,7 @@
 import { registerHooks } from 'node:module'
 
 const comparator = new URL('../compare-screen-matrix.mjs', import.meta.url).href
-const fixture = new URL('./screen-matrix-capture-fixture.mjs', import.meta.url)
+const fixture = new URL('./screen-matrix-capture-fixture.mts', import.meta.url)
 registerHooks({
   resolve(specifier, context, nextResolve) {
     if (
