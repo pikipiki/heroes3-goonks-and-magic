@@ -121,6 +121,36 @@ test('guards the original first argument of an imported Vitest assertion', () =>
   expect(guardedMigrationDifference(source, candidate)).toBeUndefined()
 })
 
+test('allows checking the first value spread inside a Vitest expectation', () => {
+  const source = `
+    import { expect } from 'vitest'
+    expect([...reports[index].entries.keys()]).toEqual(expected)
+  `
+  const candidate = `
+    import { expect } from 'vitest'
+    const report = reports[index]
+    if (report === undefined) { throw new Error('Missing fixture report') }
+    expect([...report.entries.keys()]).toEqual(expected)
+  `
+
+  expect(guardedMigrationDifference(source, candidate)).toBeUndefined()
+})
+
+test('rejects moving a guarded value ahead of an earlier array element', () => {
+  const source = `
+    import { expect } from 'vitest'
+    expect([next(), ...reports[index].entries.keys()]).toEqual(expected)
+  `
+  const candidate = `
+    import { expect } from 'vitest'
+    const report = reports[index]
+    if (report === undefined) { throw new Error('Missing fixture report') }
+    expect([next(), ...report.entries.keys()]).toEqual(expected)
+  `
+
+  expect(guardedMigrationDifference(source, candidate)).toBeDefined()
+})
+
 test('rejects moving a guarded value across a shadowed assertion binding', () => {
   const source = `
     import { expect } from 'vitest'

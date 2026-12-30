@@ -13,7 +13,9 @@ import {
 } from './visual/dependency-map.mjs'
 import { classifyTooling } from './visual/tooling-graph.mjs'
 
-const tokens = (...list) => new Set(list)
+import type { ToolingIndex } from './visual/tooling-graph.d.mts'
+
+const tokens = (...list: string[]): Set<string> => new Set(list)
 
 describe('selector analysis', () => {
   it('extracts classes, ids, tags and attribute names', () => {
@@ -54,9 +56,13 @@ describe('stylesheet diff', () => {
     const before = '.market{color:red}.tavern{color:blue}'
     const after = '.market{color:green}.tavern{color:blue}'
 
-    expect([
-      ...stylesheetImpact(before, after, dependents).impacted.keys(),
-    ]).toEqual(['suite/market'])
+    const changedStyles = stylesheetImpact(before, after, dependents)
+
+    if (changedStyles === null) {
+      throw new Error('Expected changedStyles')
+    }
+
+    expect([...changedStyles.impacted.keys()]).toEqual(['suite/market'])
   })
 
   it('ignores comments and formatting', () => {
@@ -65,6 +71,10 @@ describe('stylesheet diff', () => {
       '/* x */\n.a {\n  color: red;\n}',
       dependents,
     )
+
+    if (impact === null) {
+      throw new Error('Expected fixture value')
+    }
 
     expect(impact.impacted.size).toBe(0)
   })
@@ -80,15 +90,23 @@ describe('stylesheet diff', () => {
     const before = '@media (width>500px){.market{color:red}}'
     const after = '@media (width>600px){.market{color:red}}'
 
-    expect([
-      ...stylesheetImpact(before, after, dependents).impacted.keys(),
-    ]).toEqual(['suite/market'])
+    const mediaChanges = stylesheetImpact(before, after, dependents)
+
+    if (mediaChanges === null) {
+      throw new Error('Expected mediaChanges')
+    }
+
+    expect([...mediaChanges.impacted.keys()]).toEqual(['suite/market'])
 
     const nested = stylesheetImpact(
       '.tavern{& .x{color:red}}',
       '.tavern{& .x{color:blue}}',
       dependents,
     )
+
+    if (nested === null) {
+      throw new Error('Expected fixture value')
+    }
 
     expect(nested.impacted.size).toBe(0)
   })
@@ -99,7 +117,13 @@ describe('stylesheet diff', () => {
       '@font-face{font-family:x}',
       ':root{--gap:1px}',
     ]) {
-      expect(stylesheetImpact('', after, dependents).impacted.size).toBe(2)
+      const globalStyles = stylesheetImpact('', after, dependents)
+
+      if (globalStyles === null) {
+        throw new Error('Expected globalStyles')
+      }
+
+      expect(globalStyles.impacted.size).toBe(2)
     }
   })
 
@@ -136,8 +160,9 @@ describe('impact analysis', () => {
     ]),
   }
 
-  const impact = (...changes) =>
-    analyzeImpact({ map, changes, inventory, tooling })
+  const impact = (
+    ...changes: { path: string; before: string; after: string }[]
+  ) => analyzeImpact({ map, changes, inventory, tooling })
 
   it('skips screens that never loaded a changed file', () => {
     const result = impact({ path: 'web/tavern.mjs', before: 'a', after: 'b' })
@@ -192,7 +217,7 @@ describe('impact analysis', () => {
 
 describe('tooling classification', () => {
   it('classifies tooling outside the graph', () => {
-    const index = { full: new Set(), suitesByFile: new Map() }
+    const index: ToolingIndex = { full: new Set(), suitesByFile: new Map() }
 
     expect(classifyTooling('package.json', index)).toBe('full')
     expect(classifyTooling('work/browser-tests/fixture.png', index)).toBe(

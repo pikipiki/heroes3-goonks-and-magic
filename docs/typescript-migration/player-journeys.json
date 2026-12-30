@@ -334,7 +334,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/session-recovery-flows.dom.test.mjs",
+            "file": "tests/quality/session-recovery-flows.dom.test.mts",
             "test": "reloads after a started load failed"
           },
           {
@@ -357,7 +357,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/session-recovery-flows.dom.test.mjs",
+            "file": "tests/quality/session-recovery-flows.dom.test.mts",
             "test": "times out stalled phases and keeps progress after wake"
           }
         ]
@@ -823,7 +823,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/session-recovery-flows.dom.test.mjs",
+            "file": "tests/quality/session-recovery-flows.dom.test.mts",
             "test": "configures a custom game once the lobby is ready"
           }
         ]
@@ -1556,7 +1556,7 @@
           },
           {
             "job": "node",
-            "file": "tests/cheat-codes.test.mjs",
+            "file": "tests/cheat-codes.test.mts",
             "test": "Cheats respect game options, turns and selected targets"
           }
         ]
@@ -1728,7 +1728,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-sheet-close.dom.test.mjs",
+            "file": "tests/quality/mobile-sheet-close.dom.test.mts",
             "test": "removes closed town selection content and restores focus on repeated opens"
           }
         ]
@@ -1830,7 +1830,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/native-dialog.test.mjs",
+            "file": "tests/quality/native-dialog.test.mts",
             "test": "rejects unavailable or invalid native geometry (%j)"
           },
           {
@@ -2839,7 +2839,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-weekly-recruits.dom.test.mjs",
+            "file": "tests/quality/mobile-weekly-recruits.dom.test.mts",
             "test": "keeps the weekly forecast subscribed while open and restores focus on close"
           }
         ]
@@ -2857,7 +2857,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-weekly-recruits.dom.test.mjs",
+            "file": "tests/quality/mobile-weekly-recruits.dom.test.mts",
             "test": "keeps the weekly forecast subscribed while open and restores focus on close"
           }
         ]
@@ -2866,7 +2866,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-weekly-recruits.dom.test.mjs",
+            "file": "tests/quality/mobile-weekly-recruits.dom.test.mts",
             "test": "preserves the town selection sheet when the forecast shortcut is activated"
           }
         ]
@@ -3419,7 +3419,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-battle-tactics-occupation.dom.test.mjs",
+            "file": "tests/quality/mobile-battle-tactics-occupation.dom.test.mts",
             "test": "holds tactical placement when a native update occupies the previewed cell"
           }
         ]
@@ -3489,7 +3489,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-battle-row-confirmation.dom.test.mjs",
+            "file": "tests/quality/mobile-battle-row-confirmation.dom.test.mts",
             "test": "requires a second tap on the same row before moving a troop"
           }
         ]
@@ -3581,7 +3581,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-battle-autocombat-timeout.dom.test.mjs",
+            "file": "tests/quality/mobile-battle-autocombat-timeout.dom.test.mts",
             "test": "restores the autocombat button after the engine fails to acknowledge it"
           }
         ]
@@ -3827,7 +3827,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-battle-result-receipt.dom.test.mjs",
+            "file": "tests/quality/mobile-battle-result-receipt.dom.test.mts",
             "test": "confirms the battle result once and returns to the map after the native receipt"
           }
         ]
@@ -4197,7 +4197,7 @@
           },
           {
             "job": "node",
-            "file": "tests/turn-notifications.test.mjs",
+            "file": "tests/turn-notifications.test.mts",
             "test": "Online turns notify once in the background after consent"
           }
         ]

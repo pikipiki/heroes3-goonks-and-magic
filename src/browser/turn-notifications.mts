@@ -1,5 +1,5 @@
 interface TurnStorage {
-  getItem(key: string): string | null
+  getItem(key: string): string | null | undefined
   setItem(key: string, value: string): void
 }
 
@@ -24,7 +24,7 @@ interface TurnServiceWorker {
     | undefined
 }
 
-interface TurnNotificationOptions {
+export interface TurnNotificationOptions {
   body: string
   icon: string
   tag: string

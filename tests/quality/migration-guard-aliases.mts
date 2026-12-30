@@ -76,6 +76,16 @@ function firstValue(
     return firstValue(expression.expression, trustedExpect)
   }
 
+  if (typescript.isArrayLiteralExpression(expression)) {
+    const [first] = expression.elements
+
+    return first === undefined ? expression : firstValue(first, trustedExpect)
+  }
+
+  if (typescript.isSpreadElement(expression)) {
+    return firstValue(expression.expression, trustedExpect)
+  }
+
   if (typescript.isCallExpression(expression)) {
     const callable = expression.expression
     if (!typescript.isIdentifier(callable)) {
@@ -202,9 +212,12 @@ export function additionalGuardAliasEdits(
     text: '',
   }
   const initializer = declaration.initializer
-  const isCall = typescript.isCallExpression(initializer)
-  const simpleCall = isCall && !typescript.isOptionalChain(initializer)
-  const primary = typescript.isIdentifier(initializer) || simpleCall
+  const isCallOrAccess =
+    typescript.isCallExpression(initializer) ||
+    typescript.isPropertyAccessExpression(initializer) ||
+    typescript.isElementAccessExpression(initializer)
+  const directValue = isCallOrAccess && !typescript.isOptionalChain(initializer)
+  const primary = typescript.isIdentifier(initializer) || directValue
   if (!primary) {
     return []
   }

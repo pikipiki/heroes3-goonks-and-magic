@@ -1598,7 +1598,7 @@
       "count": 7
     }
   },
-  "tests/base-game.test.mjs": {
+  "tests/base-game.test.mts": {
     "id-length": {
       "count": 4
     }
@@ -1668,7 +1668,7 @@
       "count": 2
     }
   },
-  "tests/cheat-codes.test.mjs": {
+  "tests/cheat-codes.test.mts": {
     "id-length": {
       "count": 3
     }

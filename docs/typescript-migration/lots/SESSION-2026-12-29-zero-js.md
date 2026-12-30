@@ -2846,3 +2846,21 @@ catalogue reste dans le worktree initial avec sa couverture à 100 %
 et ses quatre cas et 20 assertions. ESLint bloque encore son ancien
 ternaire imbriqué. La préparation se poursuit dans le worktree
 `/private/tmp/goonk-261230-p09-apres-pilote`.
+
+Huit chemins de témoins déjà portés ont été recollés dans la matrice
+des parcours. Ses onze cas et les huit cas voisins passent. Le
+témoin d’impact visuel conserve 15 tests et 26 assertions. Le garde
+peut désormais vérifier la première valeur d’un tableau attendu
+quand sa réinsertion garde l’ordre d’évaluation. Une valeur qui
+suivait un autre calcul reste refusée.
+
+Les ports Node des archives de données, des notifications et
+des commandes de jeu gardent 4 cas et 22 assertions. Le nouveau préchargement
+`tests/quality/node-assertion-replay.mts` compte les appels à
+`node:assert` par fichier, pour les imports ESM des tests du dépôt.
+Le vérificateur compare ces comptes et les résultats des cas.
+L’essai négatif refuse une assertion ajoutée au compteur. La
+déclaration de stockage des notifications accepte le retour
+`undefined` de la fixture. Le code exécutable reste identique après
+effacement des types. La préparation atteint 132 conversions et
+911 JavaScript actifs.
