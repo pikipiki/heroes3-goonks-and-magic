@@ -4351,3 +4351,35 @@ Les 75 renommages sont reconnus et les 1 063 preuves gelées intactes.
 Poursuivre les conversions hors sélection du groupe 7 jusqu’à la fin
 des corrections. Conserver les résultats du pilote entre les reprises.
 La qualification, Pages et Safari restent à faire sur le lot groupé.
+
+## Tests de préparation de partie et de commandes
+
+Sur `migration/p08-p09-apres-148-261230`, 77 conversions laissent
+673 fichiers actifs. Les 47 suites Vitest conservent 241 cas et
+1 230 assertions. Quatre outils de test partagés sont aussi convertis.
+Les seize suites Node conservent 71 cas et 2 639 assertions.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre autres modules
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. Les 694 tests Vitest ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Les deux suites converties gardent respectivement 4 cas et 26 assertions
+pour la préparation de partie, 4 cas et 29 assertions pour les commandes.
+Le contrôle de quantité désactive déjà la saisie sans gestionnaire.
+Le type de TransferPanel accepte donc le mode lecture seule testé.
+La liste des huit codes est un tuple en lecture seule. La compilation
+produit les mêmes instructions pour ces deux sources. Le double de clic
+du test garde l’écouteur réel et le contrat de cible de createActionFeedback.
+Les 7 diagnostics de structure hérités du test des commandes ont été
+vérifiés sous extension virtuelle, puis transférés. Le signal navigateur
+reste unique. Les 77 renommages sont reconnus et les 1 063 preuves
+gelées sont intactes.
+
+Le groupe 7 reste à un fichier accepté après la correction 52838963736.
+La dernière correction des 19 autres fichiers a démarré dans 52842715819.
+Conserver leurs sources jusqu’à la fin des envois. Continuer les tests
+hors sélection, puis qualifier et publier le lot groupé avec Safari.

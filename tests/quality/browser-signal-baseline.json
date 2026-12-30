@@ -51,7 +51,7 @@
   "tests/quality/progression-and-portraits.dom.test.mjs": 3,
   "tests/quality/rank-slider-fixtures.mts": 1,
   "tests/quality/root-size.dom.test.mts": 3,
-  "tests/quality/runtime-controls.test.mjs": 1,
+  "tests/quality/runtime-controls.test.mts": 1,
   "tests/quality/session-recovery-fixtures.mts": 3,
   "tests/quality/session-recovery-install.dom.test.mjs": 7,
   "tests/quality/session-recovery-state.dom.test.mjs": 1,

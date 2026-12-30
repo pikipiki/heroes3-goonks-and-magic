@@ -1551,7 +1551,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/runtime-controls.test.mjs",
+            "file": "tests/quality/runtime-controls.test.mts",
             "test": "explains why cheats are unavailable and allows valid player, hero, and town targets"
           },
           {

@@ -1,3 +1,4 @@
+import { required as need } from '../../src/browser/required-value.mts'
 import React, { createElement } from 'react'
 import { screen, waitFor, within } from 'storybook/test'
 import { expect, it, vi } from 'vitest'
@@ -14,12 +15,16 @@ import {
 import { reactPlayer } from './react-player-fixtures.mts'
 import { iconURL, renderInGameTheme } from './src-ui-fixtures.mts'
 
-const namedButton = (area, name) => within(area).getByRole('button', { name })
+const namedButton: (
+  area: HTMLElement | null | undefined,
+  name: string | RegExp,
+) => HTMLElement = (area, name) =>
+  within(need(area, 'button group')).getByRole('button', { name })
 
-const component = (heading) =>
+const component: (heading: string) => HTMLElement | null = (heading) =>
   screen
     .getByRole('heading', { name: heading })
-    .closest('[data-game-component]')
+    .closest<HTMLElement>('[data-game-component]')
 
 it('renders KingdomChrome, SearchFilterBar, ScenarioCard and HeroIdentityCard', async () => {
   const onQuery = vi.fn()
@@ -136,7 +141,7 @@ it('handles PlayerSetup faction, team and control changes', async () => {
     ['Faction · Red', 'Tower'],
     ['Team · Red', 'Team 2'],
     ['Control · Red', 'Computer'],
-  ]) {
+  ] satisfies [string, string][]) {
     await user.click(screen.getByRole('combobox', { name: field }))
     await user.click(screen.getByRole('option', { name: option }))
   }
@@ -210,9 +215,11 @@ it('handles ArmyGrid upgrade cancel/confirm, InventoryGrid and TransferPanel mod
   await user.click(screen.getByRole('button', { name: 'Imp · 1' }))
   await user.click(screen.getByRole('button', { name: /Ring/u }))
   await user.click(
-    screen.getAllByRole('checkbox', { name: 'Split the troop' })[0],
+    need(screen.getAllByRole('checkbox', { name: 'Split the troop' })[0], '☑'),
   )
-  await user.click(screen.getAllByRole('button', { name: 'Transfer' })[0])
+  await user.click(
+    need(screen.getAllByRole('button', { name: 'Transfer' })[0], 'Transfer'),
+  )
 
   for (const answer of ['Back', 'Confirm']) {
     await user.click(namedButton(army, 'Upgrade all'))
@@ -252,13 +259,15 @@ it('renders read-only TransferPanel in army and inventory modes without onSelect
     ]),
   )
 
-  const troops = screen.getAllByRole('button', { name: /^Empty · \d$/u })
+  const troops = screen.getAllByRole<HTMLButtonElement>('button', {
+    name: /^Empty · \d$/u,
+  })
 
   expect(troops.map((troop) => troop.disabled)).toEqual(Array(14).fill(true))
   expect(screen.getAllByRole('group', { name: 'Inventory' })).toHaveLength(2)
   expect(
     screen
-      .getAllByRole('button', { name: 'Transfer' })
+      .getAllByRole<HTMLButtonElement>('button', { name: 'Transfer' })
       .map((transfer) => transfer.disabled),
   ).toEqual([true, true])
 })

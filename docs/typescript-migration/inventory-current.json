@@ -3822,7 +3822,7 @@
   },
   "src/browser/action-feedback.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/runtime-controls.test.mjs",
+    "evidence": "tests/quality/runtime-controls.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5208,7 +5208,7 @@
   },
   "src/browser/hosted-match-request.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/runtime-controls.test.mjs",
+    "evidence": "tests/quality/runtime-controls.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -7332,7 +7332,7 @@
   },
   "src/components/game/ArmyGrid/ArmyGrid.tsx": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-game-setup.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-game-setup.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -7397,19 +7397,19 @@
   },
   "src/components/game/HeroIdentityCard/HeroIdentityCard.tsx": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-game-setup.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-game-setup.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/components/game/InventoryGrid/InventoryGrid.tsx": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-game-setup.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-game-setup.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/components/game/KingdomChrome/KingdomChrome.tsx": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-game-setup.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-game-setup.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -7445,7 +7445,7 @@
   },
   "src/components/game/PlayerSetup/PlayerSetup.tsx": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-game-setup.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-game-setup.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -7469,13 +7469,13 @@
   },
   "src/components/game/ScenarioCard/ScenarioCard.tsx": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-game-setup.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-game-setup.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/components/game/SearchFilterBar/SearchFilterBar.tsx": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-game-setup.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-game-setup.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -7499,7 +7499,7 @@
   },
   "src/components/game/TransferPanel/TransferPanel.tsx": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-game-setup.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-game-setup.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -13903,11 +13903,6 @@
       "assertionTraceSha256": "8a2a82b5cf8050176b954092cd12d4b58d4d41b5b60dca1412454b69d23b3946"
     }
   },
-  "tests/quality/runtime-controls.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/runtime-pages.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -14210,11 +14205,6 @@
     "role": "active_test"
   },
   "tests/quality/src-ui-game-forms-media.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/src-ui-game-setup.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -22912,6 +22902,30 @@
       "originalSha256": "752098b3dc5309e79e67d535d0aa5d20d18b20e36ca72399740b02403732557f",
       "candidateSha256": "ece141bb33e68c97c46a72a31065529f5b98cd057dda694bd1d05c0b8ed8f407",
       "assertionTraceSha256": "0fcc518efa7c3e1a3aa37b980651003b16ff9d8ccc9c06e109a0f8d5dbbe7bc9"
+    }
+  },
+  "tests/quality/src-ui-game-setup.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 26 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/src-ui-game-setup.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 4,
+      "originalSha256": "5744f34acc6e6279a23c4e7581bfb4a1bc3e1040ad7bec22ceada91d75dadd05",
+      "candidateSha256": "279f42ab19d12b0d8d672c610870e378f088cefc9f99c734a70bdada56a2f9e6",
+      "assertionTraceSha256": "94d532c227faaa0a4411c287d269c63407e57c1b570c4c8bfb5de727795e72cf"
+    }
+  },
+  "tests/quality/runtime-controls.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 29 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/runtime-controls.test.mjs",
+    "guardedReplay": {
+      "tests": 4,
+      "originalSha256": "7d79b97dd494cae8caf4f2bf7718a72e46cd3f6525cdf2aea28fc8801a4bd037",
+      "candidateSha256": "b8110acb6b05009fa0b339b4f5ed5b2c872f3b941597f2c5775f87d30702aa69",
+      "assertionTraceSha256": "4efd77beb63f96f33bf6a371f4aff416b426e4decd85c178a71f4f0e325c35e3"
     }
   }
 }

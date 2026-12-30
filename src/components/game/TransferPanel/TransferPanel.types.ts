@@ -12,7 +12,7 @@ export type TransferPanelProps = {
   selected?: SetupHeroSelection
   route?: SetupHeroRoute
   quantity: SetupHeroQuantity
-  onQuantity: (value: SetupHeroQuantity) => void
+  onQuantity?: (value: SetupHeroQuantity) => void
   onSelect?: (selection: {
     side: SetupHeroSide
     index: string | number

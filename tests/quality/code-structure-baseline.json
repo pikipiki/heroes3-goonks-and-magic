@@ -946,6 +946,8 @@
   "tests/quality/react-player-fixtures.mts goonk/blankLines": 2,
   "tests/quality/react-player-fixtures.mts goonk/namedFunctions": 1,
   "tests/quality/react-player-fixtures.mts func-style": 2,
+  "tests/quality/runtime-controls.test.mts id-length": 2,
+  "tests/quality/runtime-controls.test.mts goonk/namedFunctions": 5,
   "tests/quality/scene-controls.dom.test.mts func-style": 1,
   "tests/quality/scripts-audits-and-profiles-100.test.mts func-style": 2,
   "tests/quality/scripts-audits-and-profiles-100.test.mts goonk/namedFunctions": 12,
