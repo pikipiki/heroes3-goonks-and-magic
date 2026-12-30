@@ -1,15 +1,16 @@
 import type { ButtonProps } from '@mui/material/Button'
 import type { ButtonGroupProps } from '@mui/material/ButtonGroup'
-import type {
-  Key,
-  MouseEventHandler,
-  PointerEventHandler,
-  ReactNode,
-} from 'react'
+import type { Key, MouseEventHandler, PointerEvent, ReactNode } from 'react'
+import type { isPointerClick } from '../../../browser/touch-geometry.mjs'
+
+export interface MenuPressEvent {
+  readonly nativeEvent: Parameters<typeof isPointerClick>[0]
+  stopPropagation(): void
+}
 
 export interface MenuPressHandlers {
-  readonly onPointerDownCapture: PointerEventHandler<HTMLElement>
-  readonly onClickCapture: MouseEventHandler<HTMLElement>
+  readonly onPointerDownCapture: (event?: PointerEvent<HTMLElement>) => void
+  readonly onClickCapture: (event: MenuPressEvent) => void
 }
 
 export interface SplitButtonOption {

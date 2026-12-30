@@ -1,4 +1,7 @@
-import type { FullscreenWindow } from './mobile-viewport.types.mjs'
+import type {
+  FullscreenEvents,
+  FullscreenWindow,
+} from './mobile-viewport.types.mjs'
 
 const PLAY_BUTTON =
   'button:is([data-ui="begin"],[data-start-game],[data-campaign-start],[data-room-action="start"],[data-hosted-play])'
@@ -19,7 +22,7 @@ function isPlayControl(
 }
 
 function playButton(
-  event: Event,
+  event: FullscreenEvents['pointerdown'],
 ): Pick<HTMLButtonElement, 'disabled'> | null | undefined {
   const target = event.target
   const hasClosest = target && 'closest' in target
@@ -59,7 +62,7 @@ export function enableFullscreenOnPlay(
   let requested = false
   let gesture: { button: ReturnType<typeof playButton> } | null = null
 
-  function rememberPress(event: PointerEvent): void {
+  function rememberPress(event: FullscreenEvents['pointerdown']): void {
     const button = playButton(event)
     gesture = { button }
   }
@@ -72,7 +75,7 @@ export function enableFullscreenOnPlay(
     requested = false
   }
 
-  function requestOnPlay(event: MouseEvent): void {
+  function requestOnPlay(event: FullscreenEvents['click']): void {
     const canRequest = event.isTrusted && !document.fullscreenElement
     if (requested || !canRequest) {
       return

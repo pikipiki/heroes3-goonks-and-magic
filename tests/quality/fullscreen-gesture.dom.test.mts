@@ -1,13 +1,15 @@
 import { expect, it, vi } from 'vitest'
 import { enableFullscreenOnPlay } from '../../web/mobile-viewport.mjs'
 
+import type { FullscreenFixture } from './fullscreen-gesture.types.mts'
+
 const other = { closest: () => null }
 const playButton = { disabled: false }
 const play = { closest: () => playButton }
 
-function openPage() {
-  const handlers = {}
-  const requestFullscreen = vi.fn().mockResolvedValue()
+function openPage(): FullscreenFixture {
+  const handlers: FullscreenFixture['handlers'] = {}
+  const requestFullscreen = vi.fn<() => Promise<void>>().mockResolvedValue()
 
   enableFullscreenOnPlay({
     navigator: {},
@@ -21,9 +23,21 @@ function openPage() {
     },
   })
 
-  const press = (target) => handlers.pointerdown({ target })
+  const press: FullscreenFixture['press'] = (target) => {
+    if (handlers.pointerdown === undefined) {
+      throw new Error('Missing fullscreen pointer handler')
+    }
 
-  const click = (target) => handlers.click({ isTrusted: true, target })
+    return handlers.pointerdown({ target })
+  }
+
+  const click: FullscreenFixture['click'] = (target) => {
+    if (handlers.click === undefined) {
+      throw new Error('Missing fullscreen click handler')
+    }
+
+    return handlers.click({ isTrusted: true, target })
+  }
 
   return { click, handlers, press, requestFullscreen }
 }
@@ -46,6 +60,11 @@ it('lets the keyboard start in fullscreen after a tap elsewhere', () => {
   const { click, handlers, press, requestFullscreen } = openPage()
 
   press(other)
+
+  if (handlers.keydown === undefined) {
+    throw new Error('Missing fullscreen keyboard handler')
+  }
+
   handlers.keydown({ key: 'Enter' })
   click(play)
 

@@ -79,8 +79,13 @@ Poursuivre les ports locaux pendant la suspension des envois.
 
 ## Reprise immédiate de P09
 
-La préparation sur `379183283` réunit 33 ports et laisse
-863 fichiers JavaScript actifs. Le témoin natif de Prettier garde
+La préparation sur `379183283` réunit 35 ports et laisse
+861 fichiers JavaScript actifs. Les suites du bouton à menu et du
+plein écran conservent 28 cas et 309 assertions dans le rejeu élargi.
+Leurs contrats navigateur gardent le même code exécutable après
+effacement des types.
+
+Le témoin natif de Prettier garde
 son cas, ses trois assertions et les mêmes compteurs V8. Le contrôle
 des écarts visuels garde son code exécutable et sa couverture à 100 %.
 Le rejeu élargi conserve 26 cas et 151 assertions.

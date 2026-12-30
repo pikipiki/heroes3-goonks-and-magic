@@ -43,8 +43,36 @@ export type ViewportEventBinding = [
   string,
   EventListener,
 ]
-export type FullscreenWindow = Window & {
-  navigator: Navigator & { standalone?: boolean }
+export interface FullscreenEvents {
+  readonly pointerdown: { readonly target: object | null }
+  readonly click: {
+    readonly target: object | null
+    readonly isTrusted: boolean
+  }
+  readonly keydown: { readonly key: string }
+}
+
+export type FullscreenListeners = {
+  -readonly [Name in keyof FullscreenEvents]: (
+    event: FullscreenEvents[Name],
+  ) => void
+}
+
+export interface FullscreenWindow {
+  readonly navigator: Partial<Navigator> & { readonly standalone?: boolean }
+  matchMedia(query: string): { readonly matches: boolean }
+  readonly document: {
+    readonly fullscreenEnabled: boolean
+    readonly fullscreenElement?: object | null
+    readonly documentElement: {
+      requestFullscreen(options?: FullscreenOptions): Promise<void>
+    }
+    addEventListener<Name extends keyof FullscreenEvents>(
+      event: Name,
+      listener: FullscreenListeners[Name],
+      options: AddEventListenerOptions,
+    ): void
+  }
 }
 
 export type ViewportHandlers = {

@@ -4,8 +4,9 @@ import ButtonGroup from '@mui/material/ButtonGroup'
 import Menu from '@mui/material/Menu'
 import MenuItem from '@mui/material/MenuItem'
 import { isPointerClick } from '../../../browser/touch-geometry.mjs'
-import type { MouseEvent, PointerEvent } from 'react'
+import type { PointerEvent } from 'react'
 import type {
+  MenuPressEvent,
   MenuPressHandlers,
   SplitButtonProps,
   SplitButtonOption,
@@ -14,11 +15,11 @@ import type {
 export function useMenuPressAfterOpeningTouch(): MenuPressHandlers {
   const pressed = useRef(false)
 
-  function onPointerDownCapture(_event: PointerEvent<HTMLElement>): void {
+  function onPointerDownCapture(_event?: PointerEvent<HTMLElement>): void {
     pressed.current = true
   }
 
-  function onClickCapture(event: MouseEvent<HTMLElement>): void {
+  function onClickCapture(event: MenuPressEvent): void {
     if (isPointerClick(event.nativeEvent) && !pressed.current) {
       event.stopPropagation()
     }

@@ -3056,3 +3056,14 @@ comparateur. Son brouillon est conservé dans
 `/private/tmp/goonk-261230-anonymous-proof.BjXxgA`.
 Le dernier contrôle en lecture seule du registre confirme que la
 correction DeepSeek demeure arrêtée. Poursuivre les ports locaux.
+
+Les tests du bouton à menu et du passage en plein écran portent la
+préparation à 35 ports et 861 fichiers JavaScript actifs. Les deux
+suites migrées conservent quatre cas et huit assertions. Leurs rejeux
+élargis conservent 28 cas et 309 appels. Les reçus lient chaque trace
+au JavaScript et au TypeScript exacts. La comparaison après effacement
+des types vérifie aussi le bouton et le passage en plein écran côté jeu.
+Les configurations strictes de l’interface, du navigateur et des outils
+qualité ainsi que le lint indexé passent. Le rapprochement du périmètre
+est vert. Le prochain groupe traite les doubles partagés de l’échange
+de héros. Le contrôle complet et la publication attendent le regroupement.
