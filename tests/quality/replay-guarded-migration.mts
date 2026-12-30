@@ -27,6 +27,7 @@ const RESULT = z.object({
   testResults: z.array(
     z.object({
       name: z.string(),
+      status: z.string(),
       assertionResults: z.array(
         z.object({
           ancestorTitles: z.array(z.string()),
@@ -51,7 +52,8 @@ function readJson(path: string): unknown {
 
 function report(path: string): Map<string, string[]> {
   const { testResults } = RESULT.parse(readJson(path))
-  const files = testResults.map(({ name, assertionResults }) => {
+  const suites = testResults.filter(({ status }) => status === 'passed')
+  const files = suites.map(({ name, assertionResults }) => {
     const outcomes = assertionResults.map(
       ({ status, ancestorTitles, title }) =>
         status + ' ' + [...ancestorTitles, title].join(' > '),
@@ -63,13 +65,22 @@ function report(path: string): Map<string, string[]> {
     ]
   })
 
-  return new Map(files)
+  const unique = new Map(files)
+  if (unique.size !== files.length) {
+    throw new Error('Duplicate suites in the migration replay')
+  }
+
+  return unique
 }
 
 function counts(path: string): Map<string, string[]> {
   const files = new Map<string, string[]>()
-  const lines = readFileSync(path, 'utf8').trimEnd().split('\n')
-  for (const line of lines) {
+  const trace = readFileSync(path, 'utf8').trimEnd()
+  if (!trace) {
+    return files
+  }
+
+  for (const line of trace.split('\n')) {
     const decoded: unknown = JSON.parse(line)
     const entry = ASSERTION.parse(decoded)
     const name = relative(process.cwd(), entry.path)

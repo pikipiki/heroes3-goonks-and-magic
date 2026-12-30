@@ -3,8 +3,18 @@ import { screen } from 'storybook/test'
 import { setupArmyEquipment } from './hero-equipment-army-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
 
-function deliverDeferredControl(panel, oldControl) {
+function deliverDeferredControl(
+  panel: HTMLElement,
+  oldControl: HTMLElement,
+): void {
   const currentControl = oldControl.cloneNode(false)
+
+  if (
+    !(currentControl instanceof HTMLButtonElement) &&
+    !(currentControl instanceof HTMLInputElement)
+  ) {
+    throw new Error('Missing deferred form control')
+  }
 
   currentControl.disabled = false
   panel.append(currentControl)
@@ -101,7 +111,7 @@ it('rejects a deferred combination of an artefact that is now being moved', asyn
   expect(player.button(/: Empty$/u).disabled).toBe(false)
 })
 
-const armedHero = (count) => ({
+const armedHero = (count: number) => ({
   mode: 'hero',
   turn: true,
   heroWindow: {

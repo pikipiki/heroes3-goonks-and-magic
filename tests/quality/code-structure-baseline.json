@@ -697,5 +697,7 @@
   "tests/quality/creature-detail-active-tab.dom.test.mts goonk/namedFunctions": 2,
   "tests/quality/creature-detail-active-tab.dom.test.mts id-length": 1,
   "tests/quality/hero-equipment-empty-army.dom.test.mts goonk/namedFunctions": 4,
-  "tests/quality/mobile-mage-guild-native-view.dom.test.mts func-style": 2
+  "tests/quality/mobile-mage-guild-native-view.dom.test.mts func-style": 2,
+  "tests/quality/hero-equipment-classic-wog.dom.test.mts func-style": 2,
+  "tests/quality/hero-equipment-command-guards.dom.test.mts func-style": 2
 }

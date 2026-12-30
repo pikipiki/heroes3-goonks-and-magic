@@ -35,9 +35,16 @@ Les vagues de 50 reprennent à 10 ports validés sur 20. Regrouper
 environ 150 à 200 ports avant une qualification et une publication.
 Le premier passage donne zéro port validé sur 20. Sur les 18
 réponses exploitables, onze échouent à la comparaison du code
-et sept au lint ou au strict. La première correction est lancée.
+et sept au lint ou au strict. La première correction valide un
+fichier et laisse neuf blocages signalés par le modèle, six refus de
+lint et quatre écarts du code. La dernière correction des 19 autres
+fichiers est en cours. Le rejeu des réponses antérieures après
+affinement du harnais valide un deuxième fichier distinct. Les
+vagues de 50 attendent toujours dix réussites. Le reçu déjà scellé a été relu avec Python 3.10 ou plus
+après une incompatibilité de `zip(strict=True)` côté local.
 [Exécution du pilote](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52686403138)
 [Première correction](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52688881054)
+[Dernière correction](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52691387626)
 
 ## Reprise immédiate de P09
 
@@ -54,8 +61,8 @@ Il reste 1043 fichiers JavaScript actifs sur `main`.
 pour un paquet et un pilote identiques. Les archives ont été vérifiées.
 Le reçu Safari est `18127775339`.
 
-Le regroupement sur la publication vérifiée intègre 91 ports et
-compte 952 fichiers JavaScript actifs. Le report de style hérité
+Le regroupement sur la publication vérifiée intègre 95 ports et
+compte 948 fichiers JavaScript actifs. Le report de style hérité
 a récupéré sept suites de la sixième vague après rejeu. La septième
 vague valide cinq suites et 23 cas identiques, puis s’arrête sur
 le contrôle automatique du [groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52659517025).
@@ -375,15 +382,12 @@ rejoués avec le pack TUM local authentifié. Le rejeu vérifie la
 même empreinte d’archive et prépare la source native avant
 d’exécuter les ports retenus. Cette vague n’a pas été envoyée.
 
-Déclencher les vagues de 50 à partir de huit réussites sur 20.
-Le troisième essai a confirmé neuf ports sur 20. Effectuer une
-passe mécanique gratuite en amont. Au terme de deux corrections
-au maximum, intégrer les ports vérifiés et reporter les autres
-jusqu’au typage des aides partagées. Pour chaque port,
-vérifier le strict, le lint et ses références, l’AST effacé et le
-nombre exact des tests exécutés et réussis. Qualifier et publier
-des lots de 150 à 300 avec une seule vérification complète, une
-publication et Safari quand l’empreinte publique le requiert.
+Pour les prochains envois, suivre la règle P08/P09 en tête du
+registre. Elle fixe le seuil à dix réussites sur 20 et les lots
+de qualification à environ 150 à 200 ports. Vérifier le strict,
+le lint, le code hors gardes et la parité des tests et assertions.
+Au terme de deux corrections par fichier, intégrer les ports
+vérifiés et reporter les autres jusqu’au typage des aides partagées.
 
 Préserver les 1063 fichiers gelés, toutes les branches, les sauvegardes,
 les tests et les seuils. B00–B06 reste prêt sur la branche vérifiée

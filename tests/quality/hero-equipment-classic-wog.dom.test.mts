@@ -7,7 +7,7 @@ import {
 } from './hero-equipment-variant-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
 
-const actionNames = [
+const actionNames: [RegExp, undefined, RegExp] = [
   /^(?:Hold in reserve|Garder en réserve)/u,
   undefined,
   /^(?:Destroy war machine|Détruire la machine)$/u,
@@ -73,7 +73,8 @@ it('retains the focused destroy control separately from reserve', async () => {
 
   const player = playerControls(view.panel)
 
-  const action = (kind) => player.button(actionNames[kind])
+  const action = (kind: 0 | 2): ReturnType<typeof player.button> =>
+    player.button(actionNames[kind])
 
   const destroy = action(2)
 

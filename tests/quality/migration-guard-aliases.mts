@@ -26,22 +26,67 @@ function identifiers(root: Node, name: string): typescript.Identifier[] {
   return matches
 }
 
-function firstValue(expression: Expression): Expression {
+function importedVitestExpect(root: SourceFile): boolean {
+  const expectNames = identifiers(root, 'expect')
+  const bindings = expectNames.filter((name) =>
+    typescript.isImportSpecifier(name.parent),
+  )
+  const [binding] = bindings
+  if (bindings.length !== 1 || !binding) {
+    return false
+  }
+
+  const specifier = binding.parent
+  if (!typescript.isImportSpecifier(specifier)) {
+    return false
+  }
+
+  const declaration = specifier.parent.parent.parent
+  const path = declaration.moduleSpecifier
+  const fromVitest = typescript.isStringLiteral(path) && path.text === 'vitest'
+  const valueBinding =
+    !specifier.isTypeOnly && !specifier.parent.parent.isTypeOnly
+  const unaliased = !specifier.propertyName && specifier.name === binding
+  const validBinding = fromVitest && valueBinding && unaliased
+  if (!validBinding) {
+    return false
+  }
+
+  return expectNames.every((name) => {
+    const parent = name.parent
+    const directCall =
+      typescript.isCallExpression(parent) && parent.expression === name
+
+    return binding === name || directCall
+  })
+}
+
+function firstValue(
+  expression: Expression,
+  trustedExpect: boolean,
+): Expression {
   if (
     typescript.isPropertyAccessExpression(expression) ||
     typescript.isElementAccessExpression(expression)
   ) {
-    return firstValue(expression.expression)
+    return firstValue(expression.expression, trustedExpect)
   }
 
   if (typescript.isParenthesizedExpression(expression)) {
-    return firstValue(expression.expression)
+    return firstValue(expression.expression, trustedExpect)
   }
 
   if (typescript.isCallExpression(expression)) {
     const callable = expression.expression
     if (!typescript.isIdentifier(callable)) {
-      return firstValue(callable)
+      return firstValue(callable, trustedExpect)
+    }
+
+    const [argument] = expression.arguments
+    const canReadArgument = trustedExpect && callable.text === 'expect'
+    const plainArgument = argument && !typescript.isSpreadElement(argument)
+    if (canReadArgument && plainArgument) {
+      return firstValue(argument, trustedExpect)
     }
   }
 
@@ -118,7 +163,8 @@ function singleEarlyUse(
   }
 
   const expression = statementValue(next)
-  const firstUsage = expression && firstValue(expression)
+  const trustedExpect = importedVitestExpect(proposed)
+  const firstUsage = expression && firstValue(expression, trustedExpect)
 
   return firstUsage === usage ? usage : undefined
 }

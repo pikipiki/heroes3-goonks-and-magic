@@ -2685,3 +2685,48 @@ fixtures conservent 5 214 appels à `expect`. Les cinq conversions
 conservent leurs 10 cas et 113 appels. La préparation compte
 91 ports et 952 JavaScript actifs. Continuer les corrections
 du pilote et les suites qui partagent les mêmes fixtures.
+
+La première correction DeepSeek valide un port sur 20. Le reçu
+52688881054 est conservé. Le lecteur local a été repris avec
+`/opt/homebrew/bin/python3` pour `zip(strict=True)` et a retrouvé
+le lancement exact sans nouvelle requête. La dernière correction
+des 19 fichiers restants est en cours sur 52691387626. Le pilote
+et ses preuves restent dans `/private/tmp/goonk-261230-deepseek-gardes-20`.
+Le contrôleur `enchainement.py` reprend les lancements scellés dans
+ce dossier. Il déclenche les groupes de 50 à partir de dix
+réussites. Conserver le port reçu en réserve jusqu’à son bilan
+groupé pour que le contrôleur puisse vérifier son original.
+
+La passe locale a examiné 191 tests actifs sur des diagnostics de
+nullabilité et vérifié la suite de relance des téléchargements.
+Les commandes d’équipement différées et la configuration TypeScript
+stricte passent aussi. Les trois suites conservent 14 cas et 84
+appels à `expect`. Le rejeu écarte les suites en échec, y compris si
+leurs cas sont individuellement réussis. Une flèche peut prendre un
+bloc pour une garde que le harnais retire avant de comparer son
+expression identique. Le serveur du catalogue reste différé sur
+son ternaire imbriqué. La préparation est à 94 ports et 949 fichiers
+JavaScript actifs. Continuer les contrats partagés et conserver la
+cible de 150 à 200 ports avant la qualification et Pages.
+
+Le contrat des fixtures d’équipement établit le type du panneau et
+des états partiels utilisés par les tests. La suite WoG rejoint le
+lot avec trois cas et 26 appels à `expect` identiques. La préparation
+compte 95 conversions et 948 JavaScript actifs. Le cas du compagnon
+est validé localement et attend le résultat du pilote pour laisser
+son fichier d’origine disponible au contrôleur.
+
+Le harnais reconnaît un alias de garde appliqué au premier argument
+d’un `expect` importé de Vitest. Une liaison redéfinie dans une portée
+locale bloque cette transformation. Un rejeu des reçus déjà obtenus
+valide un deuxième fichier distinct du pilote, en réserve. Les deux
+preuves se trouvent dans `essai-1/valides.ndjson` sous le dossier du
+pilote et dans `goonk-261230-rejeu-garde-observation.LzGfVn/0/valides.ndjson`
+sous `/private/tmp`. Réunir les preuves sans doublons après la dernière
+correction et compter le total avant de déclencher les vagues.
+
+Les 50 références de la vague 9 sont prêtes avec 246 cas réussis et
+4 566 appels à `expect`. Elles sont disponibles dans
+`vague-09/reference-0` sous le dossier du pilote. Aucun appel de la
+vague 9 n’est engagé avant le seuil. Le lot local de 95 ports passe
+le strict qualité, les 43 tests ciblés et les contrôles de style.

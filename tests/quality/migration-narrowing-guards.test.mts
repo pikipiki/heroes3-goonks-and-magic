@@ -81,3 +81,59 @@ test('rejects extracting a method and losing its receiver', () => {
 
   expect(guardedMigrationDifference(source, candidate)).toBeDefined()
 })
+
+test('allows an expression arrow to gain a block for a narrowing guard', () => {
+  const source = 'const lengthOf = (entry) => entry.length'
+  const candidate = `
+    const lengthOf = (entry: unknown): number => {
+      if (typeof entry !== 'string') { throw new Error('Missing fixture name') }
+      return entry.length
+    }
+  `
+
+  expect(guardedMigrationDifference(source, candidate)).toBeUndefined()
+})
+
+test('keeps the existing value returned by an arrow with a guard', () => {
+  const source = 'const lengthOf = (entry) => entry.length'
+  const candidate = `
+    const lengthOf = (entry: unknown): number => {
+      if (typeof entry !== 'string') { throw new Error('Missing fixture name') }
+      return entry.length + 1
+    }
+  `
+
+  expect(guardedMigrationDifference(source, candidate)).toBeDefined()
+})
+
+test('guards the original first argument of an imported Vitest assertion', () => {
+  const source = `
+    import { expect } from 'vitest'
+    expect(store.get(key).value).toBe(expected)
+  `
+  const candidate = `
+    import { expect } from 'vitest'
+    const stored = store.get(key)
+    if (stored === undefined) { throw new Error('Missing fixture') }
+    expect(stored.value).toBe(expected)
+  `
+
+  expect(guardedMigrationDifference(source, candidate)).toBeUndefined()
+})
+
+test('rejects moving a guarded value across a shadowed assertion binding', () => {
+  const source = `
+    import { expect } from 'vitest'
+    function check(expect) { expect(store.get(key).value).toBe(expected) }
+  `
+  const candidate = `
+    import { expect } from 'vitest'
+    function check(expect) {
+      const stored = store.get(key)
+      if (stored === undefined) { throw new Error('Missing fixture') }
+      expect(stored.value).toBe(expected)
+    }
+  `
+
+  expect(guardedMigrationDifference(source, candidate)).toBeDefined()
+})

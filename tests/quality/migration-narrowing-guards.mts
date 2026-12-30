@@ -217,6 +217,32 @@ function parseSource(source: string): SourceFile {
   )
 }
 
+function restoredArrowExpression(
+  guards: ReadonlySet<IfStatement>,
+  clause: IfStatement,
+): { body: typescript.Block; expression: Expression } | undefined {
+  const block = clause.parent
+  if (!typescript.isBlock(block) || !typescript.isArrowFunction(block.parent)) {
+    return undefined
+  }
+
+  const statements = block.statements.filter((statement) => {
+    const removable =
+      typescript.isIfStatement(statement) && guards.has(statement)
+
+    return !removable
+  })
+  const [returned] = statements
+  const singleReturn = statements.length === 1 && returned
+  const canRestore = singleReturn && typescript.isReturnStatement(returned)
+
+  if (!canRestore || !returned.expression) {
+    return undefined
+  }
+
+  return { body: block, expression: returned.expression }
+}
+
 export function guardedMigrationDifference(
   before: string,
   after: string,
@@ -240,7 +266,26 @@ export function guardedMigrationDifference(
 
     return !priorGuards.includes(source)
   })
+  const selected = new Set(newGuards)
+  const restored = new Set<typescript.Block>()
   const edits = newGuards.flatMap((guard) => {
+    const arrow = restoredArrowExpression(selected, guard)
+    if (arrow) {
+      if (restored.has(arrow.body)) {
+        return []
+      }
+
+      restored.add(arrow.body)
+      const expression = arrow.expression.getText(proposed)
+      const text = typescript.isObjectLiteralExpression(arrow.expression)
+        ? '(' + expression + ')'
+        : expression
+      const start = arrow.body.getStart(proposed)
+      const finish = arrow.body.getEnd()
+
+      return [{ start, end: finish, text }]
+    }
+
     const strip = {
       start: guard.getStart(proposed),
       end: guard.getEnd(),
