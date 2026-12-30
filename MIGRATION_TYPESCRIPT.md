@@ -1,15 +1,3 @@
-# Point de reprise du 30 décembre
-
-Le candidat de 147 conversions est sur `migration/zero-js-147-a-qualifier-261230` à `05601760d8f93d05f1bf5043360488687bf1a628`. Il laisse 896 fichiers JavaScript actifs. Sur `main`, la publication vérifiée est `ea4532190`, avec 1 043 fichiers actifs.
-
-Le précontrôle précédent avait neuf couvertures à remettre à jour. Quatre conversions liées aux comparateurs et aux règles de visibilité restent conservées sur `55d03599b`, en attente de leurs preuves. La configuration Vitest a 100 % avec son témoin de rejeu. Le démarrage du worker de stockage a aussi 100 % en mesure Node locale et sera mesuré sur Linux pendant le rapprochement. [Précontrôle du candidat](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52713434330)
-
-Le troisième pilote Flash termine à 7 sur 20. Les vagues de 50 attendent toujours dix réussites. Le pilote suivant cible 20 suites distinctes, 103 tests et 2 587 assertions de référence. [Quatrième pilote](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52713665775)
-
-Le port du lanceur navigateur garde 19 tests et 60 assertions. Sa mesure directe à 100 % est en vérification sur Linux. [Mesure du lanceur](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52714028800)
-
-[Registre du lot candidat](https://github.com/pikipiki/heroes3-goonks-and-magic/blob/migration/zero-js-147-a-qualifier-261230/MIGRATION_TYPESCRIPT.md)
-
 # Migration TypeScript et relais entre assistants
 
 Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et après toute reprise de contexte. Il porte l’état courant de la migration de Heroes Goonk. Les conversations et mémoires propres aux outils ne remplacent pas cet état versionné.
@@ -31,13 +19,21 @@ réutilise le [reçu iPhone 52477415632](https://github.com/pikipiki/heroes3-goo
 L’artefact `18127775339` concorde avec l’empreinte intégrale du
 paquet et celle du pilote Safari du déploiement.
 
-La [branche de préparation suivante](https://github.com/pikipiki/heroes3-goonks-and-magic/tree/migration/p08-p09-apres-147-261230)
-pointe sur `55d7dfc97` avec onze ports vérifiés et 885 fichiers
-JavaScript actifs. TypeScript strict, lint et le rejeu sont verts.
-Poursuivre les parcours du pont de stockage. Le quatrième pilote
-DeepSeek authentifié donne zéro port accepté sur 20. Sa correction
-`52718344125` s’est arrêtée sur des réservations ouvertes après
-rapprochement. Continuer les ports locaux pendant la suspension.
+## Préparation en cours
+
+La [branche de préparation](https://github.com/pikipiki/heroes3-goonks-and-magic/tree/migration/p08-p09-apres-147-261230)
+pointe sur `fd53ea377` avec 46 ports préparés et 850 fichiers
+JavaScript actifs. Le strict, le lint et les rejeux ciblés passent.
+La prochaine qualification regroupera environ 150 à 200 ports.
+La publication actuelle reste celle de `379183283`.
+
+Les doubles de signaux, de jeu mobile et d’échange sont typés.
+Le compteur Vitest est remis à zéro avant chaque cas. Continuer
+avec le double partagé de l’environnement mobile et les tests qui
+l’utilisent. Le quatrième pilote DeepSeek authentifié donne zéro
+port accepté sur 20. Sa correction `52718344125` demeure arrêtée
+sur des réservations ouvertes après rapprochement. Continuer les
+ports locaux pendant la suspension.
 
 ## Reprise immédiate de P09
 

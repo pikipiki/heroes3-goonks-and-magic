@@ -2365,3 +2365,18 @@ dans Chromium, dont six dans les fichiers convertis.
 Les deux mesures Prettier exactes sont authentifiées par
 `52720088338`, artefact `18228720415`. Prochaine action, terminer
 le groupe de parcours de stockage et poursuivre P08/P09.
+
+## Préparation du groupe après les 147 conversions publiées
+
+La branche `migration/p08-p09-apres-147-261230` est poussée à
+`fd53ea377`. Elle contient 46 ports et compte 850 fichiers JavaScript
+actifs. Chaque commit de préparation porte le détail de ses rejeux.
+Le contrôle complet reste à lancer au regroupement du lot. La base
+en ligne et vérifiée reste `379183283`, avec 896 fichiers actifs.
+
+Reprendre sur la branche de préparation. Le prochain groupe traite
+les capacités de l’environnement mobile utilisées par les doubles.
+Les 1 063 fichiers gelés restent intacts. Le compteur Vitest remet
+le compte global à zéro avant chaque cas. La correction DeepSeek
+demeure suspendue au rapprochement du registre. C01 à C04 et P10
+attendent la fin des migrations P08/P09.
