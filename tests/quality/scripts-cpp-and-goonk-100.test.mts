@@ -1,12 +1,13 @@
+import { required } from '../../src/browser/required-value.mts'
 import nodeFs from 'node:fs'
 import nodeOs from 'node:os'
 import path from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
 
-const temporaryDirs = []
+const temporaryDirs: string[] = []
 const originalArgv = process.argv
 
-function makeTempDir(prefix) {
+function makeTempDir(prefix: string): string {
   const dir = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), prefix))
 
   temporaryDirs.push(dir)
@@ -24,7 +25,10 @@ afterEach(() => {
   vi.restoreAllMocks()
 
   while (temporaryDirs.length) {
-    nodeFs.rmSync(temporaryDirs.pop(), { recursive: true, force: true })
+    nodeFs.rmSync(required(temporaryDirs.pop(), 'temporary directory'), {
+      recursive: true,
+      force: true,
+    })
   }
 })
 
@@ -45,11 +49,15 @@ it('covers check-cpp-comments CLI baseline, valid/missing/invalid base, write an
 
   nodeFs.mkdirSync(path.dirname(path.join(tmp, basePath)), { recursive: true })
 
-  const runCli = async (args, showImpl, writeNow = false) => {
+  const runCli = async (
+    args: string[],
+    showImpl: () => string,
+    writeNow = false,
+  ) => {
     process.exitCode = undefined
     vi.resetModules()
     vi.doMock('node:child_process', () => ({
-      execFileSync: (_cmd, gitArgs) => {
+      execFileSync: (_cmd: string, gitArgs: string[]) => {
         if (gitArgs[0] === 'rev-parse') return `${tmp}\n`
 
         if (gitArgs.includes('ls-files'))
@@ -60,18 +68,33 @@ it('covers check-cpp-comments CLI baseline, valid/missing/invalid base, write an
     }))
     vi.doMock('../../scripts/cpp-comment-ratchet.mjs', () => ({
       cppCommentBaselinePath: basePath,
-      inventoryCppComments: (names, read) => {
+      inventoryCppComments: (
+        names: [string, ...string[]],
+        read: (file: string) => string,
+      ) => {
         read(names[0])
 
         return { total: 1 }
       },
-      runCppCommentRatchet: ({ writeBaseline, log, report }) => {
+      runCppCommentRatchet: ({
+        writeBaseline,
+        log,
+        report,
+      }: {
+        writeBaseline: (report: unknown) => void
+        log: (message: string) => void
+        report: unknown
+      }) => {
         if (writeNow) writeBaseline(report)
 
         log('ok')
       },
     }))
-    process.argv = [originalArgv[0], 'check-cpp-comments.mts', ...args]
+    process.argv = [
+      required(originalArgv[0], 'runtime path'),
+      'check-cpp-comments.mts',
+      ...args,
+    ]
     await import('../../scripts/check-cpp-comments.mts')
   }
 
@@ -93,13 +116,13 @@ it('covers check-cpp-comments CLI baseline, valid/missing/invalid base, write an
 })
 
 it('covers build-goonk-hero-portraits merge, translations, and missing artwork error', async () => {
-  const writes = []
+  const writes: [string, string][] = []
 
-  const runHeroPortraits = async (artName) => {
+  const runHeroPortraits = async (artName: string) => {
     vi.resetModules()
     vi.doMock('node:fs', () => ({
       default: {
-        readFileSync: (url) => {
+        readFileSync: (url: URL | string) => {
           const text = String(url)
 
           if (text.endsWith('mod.json')) {
@@ -124,7 +147,8 @@ it('covers build-goonk-hero-portraits merge, translations, and missing artwork e
 
           return JSON.stringify({ 'hero.goonk.hero1.name': 'Héros FR' })
         },
-        writeFileSync: (target, body) => writes.push([String(target), body]),
+        writeFileSync: (target: URL | string, body: string) =>
+          writes.push([String(target), body]),
       },
     }))
     await import('../../scripts/build-goonk-hero-portraits.mjs')
@@ -132,19 +156,23 @@ it('covers build-goonk-hero-portraits merge, translations, and missing artwork e
 
   await runHeroPortraits('pink')
 
+  if (writes[0] === undefined) {
+    throw new Error('Missing portrait mapping')
+  }
+
   expect(writes[0][1]).toContain('"Héros FR": "goonk:paingpaing"')
   await expect(runHeroPortraits('unknown')).rejects.toThrow(/Missing HD hero/)
 })
 
 it('covers localize-goonk with fresh and existing French translation files', async () => {
-  const runLocalize = async (hasFrench, hasTranslations) => {
-    const out = new Map()
+  const runLocalize = async (hasFrench: boolean, hasTranslations: boolean) => {
+    const out = new Map<string, string>()
 
     vi.resetModules()
     vi.doMock('node:fs', () => ({
       default: {
         mkdirSync: vi.fn(),
-        readFileSync: (url) => {
+        readFileSync: (url: URL | string) => {
           const text = String(url)
 
           if (text.endsWith('i18n-dictionary.json')) {
@@ -202,7 +230,8 @@ it('covers localize-goonk with fresh and existing French translation files', asy
             french: hasTranslations ? { translations: ['a.json'] } : undefined,
           })
         },
-        writeFileSync: (target, body) => out.set(String(target), body),
+        writeFileSync: (target: URL | string, body: string) =>
+          out.set(String(target), body),
       },
     }))
     await import('../../scripts/localize-goonk.mjs')

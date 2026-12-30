@@ -8,7 +8,7 @@ afterEach(() => {
   document.body.replaceChildren()
 })
 
-function entry(label, role) {
+function entry(label: string, role?: string): HTMLButtonElement {
   const button = document.createElement('button')
 
   button.textContent = label
@@ -18,7 +18,10 @@ function entry(label, role) {
   return button
 }
 
-async function openEntries(role, entries) {
+async function openEntries(
+  role: string | undefined,
+  entries: HTMLButtonElement[],
+): Promise<ReturnType<typeof createPopupMenu>> {
   const anchor = entry('Actions')
 
   document.body.append(anchor)
@@ -31,7 +34,8 @@ async function openEntries(role, entries) {
   return menu
 }
 
-const labels = (controls) => controls.map((control) => control.textContent)
+const labels = (controls: HTMLElement[]) =>
+  controls.map((control) => control.textContent)
 
 it('announces every action of a menu as a menu entry', async () => {
   const menu = await openEntries(undefined, [
@@ -86,11 +90,17 @@ it('takes the focus from the previous control before the menu opens', async () =
   menu.setItems([entry('Manage')])
   previous.focus()
 
-  const focused = []
+  const focused: (string | null)[] = []
 
   document.addEventListener(
     'focusin',
-    ({ target }) => focused.push(target.textContent),
+    ({ target }) => {
+      if (!(target instanceof Element)) {
+        throw new Error('Missing focus target')
+      }
+
+      return focused.push(target.textContent)
+    },
     { once: true },
   )
   menu.show()

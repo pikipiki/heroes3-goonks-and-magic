@@ -7,8 +7,8 @@ import {
   renderMaterialSelect,
 } from '../../src/providers/material/runtime.mjs'
 
-let errors
-let host
+let errors: string[]
+let host: HTMLDivElement
 
 beforeEach(() => {
   errors = []
@@ -27,21 +27,23 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-function recordError(event) {
+function recordError(event: ErrorEvent): void {
   event.preventDefault()
   errors.push(event.message)
 }
 
-const show = (markup) => mountMaterialFixture(host, markup, { stable: true })
+const show = (markup: string) =>
+  mountMaterialFixture(host, markup, { stable: true })
 
-const texts = (role) =>
+const texts = (role: string) =>
   screen.queryAllByRole(role).map((row) => row.textContent)
 
-const row = ([band, name]) => `<li data-band="${band}">${name}</li>`
+const row = ([band, name]: [string, string]) =>
+  `<li data-band="${band}">${name}</li>`
 
-const list = (rows) => `<ul>${rows.map(row).join('')}</ul>`
+const list = (rows: [string, string][]) => `<ul>${rows.map(row).join('')}</ul>`
 
-const updates = {
+const updates: Record<string, [string, string][]> = {
   'a shared first attribute': [
     ['high', 'Gem'],
     ['high', 'Solmyr'],
@@ -88,7 +90,7 @@ it.each(Object.entries(updates))(
 )
 
 it('keeps the element of a row with its own identifier', () => {
-  const rows = (names) =>
+  const rows = (names: string[]) =>
     `<ul>${names.map((name) => `<li data-hero="${name}">${name}</li>`).join('')}</ul>`
 
   show(rows(['Gem', 'Solmyr']))
@@ -102,7 +104,7 @@ it('keeps the element of a row with its own identifier', () => {
 })
 
 it('keeps two controls that share an identifier', () => {
-  const controls = (names) =>
+  const controls = (names: string[]) =>
     names.map((name) => `<button id="same">${name}</button>`).join('')
 
   show(controls(['Save', 'Load', 'Leave']))
@@ -115,6 +117,10 @@ it('keeps two controls that share an identifier', () => {
 it('disables a pressed button after its label was replaced', async () => {
   const button = createMaterialElement('button')
 
+  if (!(button instanceof HTMLButtonElement)) {
+    throw new Error('Missing recruit button')
+  }
+
   button.textContent = 'Recruit 1'
   host.append(button)
   await userEvent.pointer({ keys: '[MouseLeft>]', target: button })
@@ -123,7 +129,9 @@ it('disables a pressed button after its label was replaced', async () => {
   button.disabled = true
   button.className = 'primary'
 
-  const control = within(host).getByRole('button', { name: 'Recruiting…' })
+  const control = within(host).getByRole<HTMLButtonElement>('button', {
+    name: 'Recruiting…',
+  })
 
   expect(control).toBe(button)
   expect(control.disabled).toBe(true)
@@ -168,9 +176,11 @@ it('leaves a control where the game moved it', () => {
 })
 
 it('keeps names literal and choices single in a refreshed selector', async () => {
-  const choice = (label) => ({ value: '0', label, literal: true })
+  const choice = (label: string) => ({ value: '0', label, literal: true })
 
-  const update = (options) =>
+  const update = (
+    options: Parameters<typeof renderMaterialSelect>[1]['options'],
+  ) =>
     renderMaterialSelect(host, {
       select: document.createElement('select'),
       label: 'Save',

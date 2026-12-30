@@ -3902,3 +3902,28 @@ reste en JavaScript après deux corrections et un écart de structure.
 Le typage des JSON de traduction demande une validation vérifiable.
 Poursuivre les suites actives avant la qualification groupée.
 La version publique reste `06f8b169a`.
+
+## P08 et P09 — salons, composants Material et outils de construction
+
+Sur `migration/p08-p09-apres-148-261230`, 38 conversions laissent
+712 fichiers actifs. Les 32 suites Vitest conservent 167 cas et
+826 assertions. Les six modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les 386 tests ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Depuis `c75fcf44d`, douze suites de plus conservent 54 cas et 313
+assertions. Les contrôles comparent la trace de chaque cas avant et
+après. Les champs et menus acceptent les paramètres facultatifs déjà
+pris en charge par le rendu. Le module du menu conserve exactement
+les octets publiés. Les 1 063 fichiers gelés restent inchangés.
+
+Le quatrième groupe de 20 se termine à une acceptation, déjà intégrée.
+Le cinquième a démarré. Vérifier les traces de chaque résultat sur la
+branche courante et dédupliquer avant de compter une conversion.
+Le défilement du carrousel et les données de héros incomplètes restent
+en JavaScript. Les tests de la commande de vérification des commentaires
+demandent encore un type sûr pour lstatSync.bind. Poursuivre les tests
+actifs avant la qualification groupée, sans toucher à la 3D.

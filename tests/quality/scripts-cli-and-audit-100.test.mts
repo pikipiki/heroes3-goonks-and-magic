@@ -1,15 +1,18 @@
+import { required } from '../../src/browser/required-value.mts'
 import nodeFs from 'node:fs'
 import nodeOs from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, expect, it, vi } from 'vitest'
 
+import type { CreatureAudit } from './scripts-cli-and-audit-100.test.types.mts'
+
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
-const temporaryDirs = []
+const temporaryDirs: string[] = []
 const originalArgv = process.argv
 const originalCwd = process.cwd()
 
-function makeTempDir(prefix) {
+function makeTempDir(prefix: string): string {
   const dir = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), prefix))
 
   temporaryDirs.push(dir)
@@ -17,7 +20,7 @@ function makeTempDir(prefix) {
   return dir
 }
 
-function buildArchive(name, text) {
+function buildArchive(name: string, text: string): Buffer {
   const data = Buffer.from(text, 'latin1')
   const header = Buffer.alloc(124)
 
@@ -30,7 +33,7 @@ function buildArchive(name, text) {
   return Buffer.concat([header, data])
 }
 
-function makeMinimalReport() {
+function makeMinimalReport(): object {
   return {
     reference: {
       tumMetadata: { mod_version: '3.5' },
@@ -96,7 +99,10 @@ afterEach(() => {
   vi.restoreAllMocks()
 
   while (temporaryDirs.length) {
-    nodeFs.rmSync(temporaryDirs.pop(), { recursive: true, force: true })
+    nodeFs.rmSync(required(temporaryDirs.pop(), 'temporary directory'), {
+      recursive: true,
+      force: true,
+    })
   }
 })
 
@@ -107,7 +113,7 @@ it('covers check-ui-components CLI in staged violation and clean working-tree mo
 
   vi.resetModules()
   vi.doMock('node:child_process', () => ({
-    execFileSync: (_cmd, args) => {
+    execFileSync: (_cmd: string, args: string[]) => {
       if (args[0] === 'diff') return 'web/bad.mjs\0web/bad.css\0'
 
       if (args[1] === ':web/bad.mjs') return 'el.innerHTML="<button>x</button>"'
@@ -115,7 +121,11 @@ it('covers check-ui-components CLI in staged violation and clean working-tree mo
       return '.x{color:red !important}'
     },
   }))
-  process.argv = [originalArgv[0], scriptPath, '--staged']
+  process.argv = [
+    required(originalArgv[0], 'runtime path'),
+    scriptPath,
+    '--staged',
+  ]
   await import('../../scripts/check-ui-components.mjs')
 
   expect(process.exitCode).toBe(1)
@@ -132,7 +142,7 @@ it('covers check-ui-components CLI in staged violation and clean working-tree mo
   vi.doMock('node:child_process', () => ({
     execFileSync: () => 'web/ok.mjs\0',
   }))
-  process.argv = [originalArgv[0], scriptPath]
+  process.argv = [required(originalArgv[0], 'runtime path'), scriptPath]
   await import('../../scripts/check-ui-components.mjs')
 
   expect(process.exitCode).toBeUndefined()
@@ -196,7 +206,7 @@ it('covers era-bridge audit error fallbacks without diagnostics or code', async 
       callCount += 1
 
       if (callCount === 1) {
-        const coded = new Error('coded failure')
+        const coded: NodeJS.ErrnoException = new Error('coded failure')
 
         coded.code = 'CUSTOM_ERR'
 
@@ -208,9 +218,18 @@ it('covers era-bridge audit error fallbacks without diagnostics or code', async 
   }))
 
   const { auditTum } = await import('../../scripts/era-bridge/audit.mjs')
-  const report = auditTum(dir)
+  const report: CreatureAudit = auditTum(dir)
+
+  if (report.creatures[0]?.diagnostics?.[0] === undefined) {
+    throw new Error('Missing first creature diagnostic')
+  }
 
   expect(report.creatures[0].diagnostics[0].code).toBe('CUSTOM_ERR')
+
+  if (report.creatures[1]?.diagnostics?.[0] === undefined) {
+    throw new Error('Missing second creature diagnostic')
+  }
+
   expect(report.creatures[1].diagnostics[0].code).toBe('INVALID_SOURCE')
 })
 
@@ -225,12 +244,16 @@ it('covers compatibility build CLI write, check pass, stale and missing file err
 
   process.chdir(tmp)
 
-  const runCli = async (extraArgs) => {
+  const runCli = async (extraArgs: string[]) => {
     vi.resetModules()
     vi.doMock('../../scripts/era-bridge/compatibility/inventory.mjs', () => ({
       buildCompatibilityInventory: () => report,
     }))
-    process.argv = [originalArgv[0], scriptPath, ...extraArgs]
+    process.argv = [
+      required(originalArgv[0], 'runtime path'),
+      scriptPath,
+      ...extraArgs,
+    ]
     await import('../../scripts/era-bridge/compatibility/build.mjs')
   }
 
@@ -277,9 +300,9 @@ it('covers build-ui export and both CLI entrypoint path formats', async () => {
   )
   process.chdir(tmp)
 
-  const runImport = async (arg1) => {
+  const runImport = async (arg1: string) => {
     vi.resetModules()
-    process.argv = [originalArgv[0], arg1]
+    process.argv = [required(originalArgv[0], 'runtime path'), arg1]
 
     return import('../../scripts/build-ui.mts')
   }

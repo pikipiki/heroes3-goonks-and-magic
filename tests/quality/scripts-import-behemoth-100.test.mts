@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import nodeFs from 'node:fs'
 import nodeOs from 'node:os'
 import path from 'node:path'
@@ -14,6 +15,8 @@ import {
   writeTextFile,
 } from './scripts-tum-fixtures.mts'
 
+import type { BehemothOptions } from './scripts-import-tum.types.mts'
+
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
 
 const validBehemothCfg = [
@@ -27,7 +30,7 @@ const validBehemothCfg = [
   'Fearless=1',
 ].join('\n')
 
-function seedBehemothProject(projectDir) {
+function seedBehemothProject(projectDir: string): void {
   nodeFs.mkdirSync(projectDir, { recursive: true })
   nodeFs.symlinkSync(
     path.join(repoRoot, 'scripts'),
@@ -77,7 +80,7 @@ function seedBehemothProject(projectDir) {
   )
 }
 
-function seedBehemothTum(tumDir, opts) {
+function seedBehemothTum(tumDir: string, opts: BehemothOptions): void {
   const xpBon =
     opts.xpBon ??
     'Mon\tB\tMod\t0\t1\t2\t3\t4\t5\t6\t7\t8\t9\t10\n238\tA\t+\t0\t1\t2\t3\t4\t5\t6\t7\t8\t9\t10\n238\tw\tR\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t1'
@@ -117,7 +120,11 @@ function seedBehemothTum(tumDir, opts) {
   )
 }
 
-async function runBehemothImport(tempDirs, opts = {}, customArgv) {
+async function runBehemothImport(
+  tempDirs: string[],
+  opts: BehemothOptions = {},
+  customArgv?: string[],
+): Promise<string> {
   vi.resetModules()
 
   const base = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), 'goonk-beh-'))
@@ -133,13 +140,15 @@ async function runBehemothImport(tempDirs, opts = {}, customArgv) {
     seedBehemothTum(tumDir, opts)
   }
 
-  const writtenImages = []
+  const writtenImages: string[] = []
   const fakeSharp = createNoopSharpMock(writtenImages)
 
   process.argv = customArgv ?? ['node', 'script', projectDir, tumDir, outDir]
   vi.doMock('node:module', () => ({
-    createRequire: () => (modName) =>
-      modName === 'sharp' ? fakeSharp : { parse: (txt) => JSON.parse(txt) },
+    createRequire: () => (modName: string) =>
+      modName === 'sharp'
+        ? fakeSharp
+        : { parse: (txt: string): unknown => JSON.parse(txt) },
   }))
   vi.spyOn(console, 'log').mockImplementation(() => {})
   await import('../../scripts/import-ancestral-behemoth.mjs')
@@ -150,7 +159,7 @@ async function runBehemothImport(tempDirs, opts = {}, customArgv) {
 describe('scripts/import-ancestral-behemoth.mjs coverage', () => {
   const originalArgv = [...process.argv]
   const originalEnv = process.env.TUM_NATIVE_DEATH_BLOW
-  const tempDirs = []
+  const tempDirs: string[] = []
 
   afterEach(() => {
     process.argv = [...originalArgv]
@@ -166,7 +175,10 @@ describe('scripts/import-ancestral-behemoth.mjs coverage', () => {
     vi.resetModules()
 
     while (tempDirs.length > 0) {
-      nodeFs.rmSync(tempDirs.pop(), { recursive: true, force: true })
+      nodeFs.rmSync(required(tempDirs.pop(), 'temporary directory'), {
+        recursive: true,
+        force: true,
+      })
     }
   })
 

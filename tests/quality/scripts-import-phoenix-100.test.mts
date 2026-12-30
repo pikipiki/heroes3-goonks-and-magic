@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import nodeFs from 'node:fs'
 import nodeOs from 'node:os'
 import path from 'node:path'
@@ -11,6 +12,8 @@ import {
   writeJsonFile,
   writeTextFile,
 } from './scripts-tum-fixtures.mts'
+
+import type { PhoenixOptions } from './scripts-import-tum.types.mts'
 
 const validPhoenixCfg = [
   'Flags=16539',
@@ -28,7 +31,7 @@ const validPhoenixCfg = [
   'rebirth sure=0.2',
 ].join('\n')
 
-function seedPhoenixTum(tumDir, opts) {
+function seedPhoenixTum(tumDir: string, opts: PhoenixOptions): void {
   const xpBon =
     opts.xpBon ??
     'Mon\tB\tMod\t0\t1\t2\t3\t4\t5\t6\t7\t8\t9\t10\n252\tA\t+\t0\t1\t2\t3\t4\t5\t6\t7\t8\t9\t10\n252\tw\tR\t0\t0\t0\t0\t0\t0\t0\t0\t0\t0\t1'
@@ -67,7 +70,7 @@ function seedPhoenixTum(tumDir, opts) {
   })
 }
 
-function seedPhoenixRepo(baseDir, opts) {
+function seedPhoenixRepo(baseDir: string, opts: PhoenixOptions): void {
   writeJsonFile(
     path.join(baseDir, 'work/vcmi-wasm/config/spells/spells.json'),
     {
@@ -117,7 +120,11 @@ function seedPhoenixRepo(baseDir, opts) {
   )
 }
 
-async function runPhoenixImport(tempDirs, opts = {}, useDefaultTum = false) {
+async function runPhoenixImport(
+  tempDirs: string[],
+  opts: PhoenixOptions = {},
+  useDefaultTum = false,
+): Promise<string> {
   vi.resetModules()
 
   const parent = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), 'goonk-phx-'))
@@ -143,14 +150,16 @@ async function runPhoenixImport(tempDirs, opts = {}, useDefaultTum = false) {
     )
   }
 
-  const writtenImages = []
+  const writtenImages: string[] = []
   const fakeSharp = createNoopSharpMock(writtenImages)
 
   process.chdir(workDir)
   process.argv = useDefaultTum ? ['node', 'script'] : ['node', 'script', tumDir]
   vi.doMock('node:module', () => ({
-    createRequire: () => (modName) =>
-      modName === 'sharp' ? fakeSharp : { parse: (txt) => JSON.parse(txt) },
+    createRequire: () => (modName: string) =>
+      modName === 'sharp'
+        ? fakeSharp
+        : { parse: (txt: string): unknown => JSON.parse(txt) },
   }))
   vi.spyOn(console, 'log').mockImplementation(() => {})
   await import('../../scripts/import-divine-phoenix.mjs')
@@ -161,7 +170,7 @@ async function runPhoenixImport(tempDirs, opts = {}, useDefaultTum = false) {
 describe('scripts/import-divine-phoenix.mjs coverage', () => {
   const originalCwd = process.cwd()
   const originalArgv = [...process.argv]
-  const tempDirs = []
+  const tempDirs: string[] = []
 
   afterEach(() => {
     process.chdir(originalCwd)
@@ -171,7 +180,10 @@ describe('scripts/import-divine-phoenix.mjs coverage', () => {
     vi.resetModules()
 
     while (tempDirs.length > 0) {
-      nodeFs.rmSync(tempDirs.pop(), { recursive: true, force: true })
+      nodeFs.rmSync(required(tempDirs.pop(), 'temporary directory'), {
+        recursive: true,
+        force: true,
+      })
     }
   })
 

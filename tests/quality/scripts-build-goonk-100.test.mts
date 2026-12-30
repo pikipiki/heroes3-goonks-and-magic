@@ -1,16 +1,23 @@
+import { required } from '../../src/browser/required-value.mts'
 import nodeFs from 'node:fs'
 import nodeOs from 'node:os'
 import path from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-function writeJson(filePath, value) {
+import type {
+  ImagePipeline,
+  BuildingTable,
+  CastleFaction,
+} from './scripts-build-goonk-100.test.types.mts'
+
+function writeJson(filePath: string, value: unknown): void {
   nodeFs.mkdirSync(path.dirname(filePath), { recursive: true })
   nodeFs.writeFileSync(filePath, JSON.stringify(value))
 }
 
-function createFakeSharp(writtenImages) {
-  return function sharpMock() {
-    const chain = {
+function createFakeSharp(writtenImages: string[]): () => ImagePipeline {
+  return function sharpMock(): ImagePipeline {
+    const chain: ImagePipeline = {
       metadata: async () => ({ width: 400, height: 400 }),
       extract: () => chain,
       trim: () => chain,
@@ -28,8 +35,8 @@ function createFakeSharp(writtenImages) {
   }
 }
 
-function buildCastleFaction() {
-  const buildings = {
+function buildCastleFaction(): CastleFaction {
+  const buildings: BuildingTable = {
     villageHall: { cost: {} },
     townHall: {},
     cityHall: {},
@@ -55,7 +62,7 @@ function buildCastleFaction() {
   }
 }
 
-function seedGoonkWorkspace(tmpRoot, withSounds) {
+function seedGoonkWorkspace(tmpRoot: string, withSounds: boolean): string {
   const workDir = path.join(tmpRoot, 'work')
   const browserTestsDir = path.join(workDir, 'browser-tests')
   const artOutDir = path.join(tmpRoot, 'outputs/goonk-art')
@@ -128,7 +135,10 @@ function seedGoonkWorkspace(tmpRoot, withSounds) {
   return browserTestsDir
 }
 
-async function runBuildGoonk(tempDirs, withSounds) {
+async function runBuildGoonk(
+  tempDirs: string[],
+  withSounds: boolean,
+): Promise<{ tmpRoot: string; writtenImages: string[] }> {
   vi.resetModules()
 
   const tmpRoot = nodeFs.realpathSync(
@@ -138,16 +148,16 @@ async function runBuildGoonk(tempDirs, withSounds) {
   tempDirs.push(tmpRoot)
 
   const browserTestsDir = seedGoonkWorkspace(tmpRoot, withSounds)
-  const writtenImages = []
+  const writtenImages: string[] = []
   const fakeSharp = createFakeSharp(writtenImages)
 
   process.chdir(browserTestsDir)
   vi.doMock('./vitest-sharp-stub.mts', () => ({ default: fakeSharp }))
   vi.doMock('./vitest-json5-stub.mts', () => ({
-    default: { parse: (txt) => JSON.parse(txt) },
+    default: { parse: (txt: string): unknown => JSON.parse(txt) },
   }))
   vi.doMock('node:child_process', () => ({
-    execFileSync: (bin) => (bin === 'python3' ? '[]' : ''),
+    execFileSync: (bin: string) => (bin === 'python3' ? '[]' : ''),
   }))
   vi.doMock('../../work/browser-tests/goonk-animation-profiles.mjs', () => ({
     applyCreatureTiming: () => {},
@@ -169,7 +179,7 @@ async function runBuildGoonk(tempDirs, withSounds) {
 
 describe('work/browser-tests/build-goonk.mjs coverage', () => {
   const originalCwd = process.cwd()
-  const tempDirs = []
+  const tempDirs: string[] = []
 
   afterEach(() => {
     process.chdir(originalCwd)
@@ -185,7 +195,10 @@ describe('work/browser-tests/build-goonk.mjs coverage', () => {
     vi.resetModules()
 
     while (tempDirs.length > 0) {
-      nodeFs.rmSync(tempDirs.pop(), { recursive: true, force: true })
+      nodeFs.rmSync(required(tempDirs.pop(), 'temporary workspace'), {
+        recursive: true,
+        force: true,
+      })
     }
   })
 

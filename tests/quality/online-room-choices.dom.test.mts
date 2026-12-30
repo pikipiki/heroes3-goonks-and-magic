@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import { screen } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
@@ -5,9 +6,9 @@ import { createOnlineLobby } from '../../web/online-lobby.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { playerControls } from './mobile-user-fixtures.mts'
 
-let command
-let lobby
-let player
+let command: ReturnType<typeof vi.fn<Parameters<typeof createOnlineLobby>[1]>>
+let lobby: ReturnType<typeof createOnlineLobby>
+let player: ReturnType<typeof playerControls>
 
 beforeEach(() => {
   localeSession.language = 'en'
@@ -28,10 +29,12 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-const openPage = (onlinePage, state) =>
-  lobby.update({ mode: 'online-lobby', onlinePage, ...state })
+const openPage = (
+  onlinePage: string,
+  state?: Parameters<typeof lobby.update>[0],
+) => lobby.update({ mode: 'online-lobby', onlinePage, ...state })
 
-const isPressed = (name) =>
+const isPressed = (name: string) =>
   player.button(name).getAttribute('aria-pressed') === 'true'
 
 it('creates the chosen room, then proposes the usual choices again', async () => {
@@ -91,7 +94,14 @@ it.each([
 it('returns to the room when the current scenario is chosen again', async () => {
   openPage('match', hostedRoom)
 
-  const place = () => screen.getAllByRole('region').at(0).children.item(1)
+  const place = () =>
+    required(
+      required(
+        screen.getAllByRole('region').at(0),
+        'room region',
+      ).children.item(1),
+      'room content',
+    )
 
   place().scrollTop = 48
   await player.press('Choose a scenario')

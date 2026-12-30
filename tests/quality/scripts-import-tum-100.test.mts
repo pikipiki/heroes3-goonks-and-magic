@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import nodeFs from 'node:fs'
 import nodeOs from 'node:os'
 import path from 'node:path'
@@ -10,7 +11,9 @@ import {
   writeTextFile,
 } from './scripts-tum-fixtures.mts'
 
-function buildFormat1Data() {
+import type { ArchiveFixture } from './scripts-import-tum-100.test.types.mts'
+
+function buildFormat1Data(): Buffer<ArrayBuffer> {
   const rowOffsets = Buffer.alloc(4)
 
   rowOffsets.writeUInt32LE(4, 0)
@@ -18,7 +21,7 @@ function buildFormat1Data() {
   return Buffer.concat([rowOffsets, Buffer.from([255, 0, 10, 2, 0])])
 }
 
-function buildFormat2Data() {
+function buildFormat2Data(): Buffer<ArrayBuffer> {
   const rowOffsets = Buffer.alloc(2)
 
   rowOffsets.writeUInt16LE(2, 0)
@@ -29,7 +32,7 @@ function buildFormat2Data() {
   ])
 }
 
-function buildFormat3Data() {
+function buildFormat3Data(): Buffer<ArrayBuffer> {
   const rowOffsets = Buffer.alloc(2)
 
   rowOffsets.writeUInt16LE(2, 0)
@@ -40,7 +43,7 @@ function buildFormat3Data() {
   ])
 }
 
-function seedTumWorkspace(baseDir, opts = {}) {
+function seedTumWorkspace(baseDir: string, opts: ArchiveFixture = {}): string {
   const sourcesDir = opts.sourcesDir ?? path.join(baseDir, 'sources')
   const eraDir = path.join(sourcesDir, 'Third-Upgrade-Mod-Full')
   const vcmiDir = path.join(sourcesDir, 'third-upgrades/third-upgrades')
@@ -110,7 +113,11 @@ function seedTumWorkspace(baseDir, opts = {}) {
   return sourcesDir
 }
 
-async function runTumImport(tempDirs, opts = {}, useDefaultSources = false) {
+async function runTumImport(
+  tempDirs: string[],
+  opts: ArchiveFixture = {},
+  useDefaultSources = false,
+): Promise<string> {
   vi.resetModules()
 
   const parent = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), 'goonk-tum-'))
@@ -154,8 +161,10 @@ async function runTumImport(tempDirs, opts = {}, useDefaultSources = false) {
     ? ['node', 'script']
     : ['node', 'script', sourcesDir]
   vi.doMock('node:module', () => ({
-    createRequire: () => (modName) =>
-      modName === 'sharp' ? fakeSharp : { parse: (txt) => JSON.parse(txt) },
+    createRequire: () => (modName: string) =>
+      modName === 'sharp'
+        ? fakeSharp
+        : { parse: (txt: string): unknown => JSON.parse(txt) },
   }))
   vi.doMock('node:child_process', () => ({ execFileSync: () => 'deadbeef\n' }))
 
@@ -163,11 +172,17 @@ async function runTumImport(tempDirs, opts = {}, useDefaultSources = false) {
     vi.doMock(
       '../../scripts/era-bridge/resources.mjs',
       async (importOriginal) => {
-        const actual = await importOriginal()
+        const actual =
+          await importOriginal<
+            typeof import('../../scripts/era-bridge/resources.mjs')
+          >()
 
         return {
           ...actual,
-          readEraArchive(bytes, options) {
+          readEraArchive(
+            bytes: Buffer,
+            options: Parameters<typeof actual.readEraArchive>[1],
+          ): ReturnType<typeof actual.readEraArchive> {
             return {
               ...actual.readEraArchive(bytes, options),
               sha256:
@@ -190,7 +205,7 @@ async function runTumImport(tempDirs, opts = {}, useDefaultSources = false) {
 
 const originalCwd = process.cwd()
 const originalArgv = [...process.argv]
-const tempDirs = []
+const tempDirs: string[] = []
 
 afterEach(() => {
   process.chdir(originalCwd)
@@ -203,7 +218,10 @@ afterEach(() => {
   vi.resetModules()
 
   while (tempDirs.length > 0) {
-    nodeFs.rmSync(tempDirs.pop(), { recursive: true, force: true })
+    nodeFs.rmSync(required(tempDirs.pop(), 'temporary directory'), {
+      recursive: true,
+      force: true,
+    })
   }
 })
 

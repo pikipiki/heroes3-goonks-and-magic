@@ -10938,73 +10938,73 @@
   },
   "src/providers/material/material-prompt.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/providers/material/native-button.tsx": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/providers/material/native-dialog-slots.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/providers/material/native-dialog.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/providers/material/native-disclosure.tsx": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/providers/material/native-element.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/providers/material/native-fields.tsx": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/providers/material/native-menus.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/providers/material/native-navigation.tsx": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/providers/material/native-nodes.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/providers/material/native-widgets.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/providers/material/root-mount.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-runtime-lifecycle.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11507,7 +11507,7 @@
   },
   "src/utils/rendered-nodes.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/src-ui-runtime-live-lists.dom.test.mjs",
+    "evidence": "tests/quality/src-ui-runtime-live-lists.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -13518,11 +13518,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/online-room-choices.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/pack-engine-tool.test.mts": {
     "evidence": "Rejeu Vitest avec 4 cas et 18 assertions préservés.",
     "owner": "quality",
@@ -14075,27 +14070,12 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/scripts-build-goonk-100.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/scripts-build-site-100.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
   "tests/quality/scripts-check-comments-100.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/scripts-cli-and-audit-100.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/scripts-cpp-and-goonk-100.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -14147,21 +14127,6 @@
     "role": "active_test"
   },
   "tests/quality/scripts-goonk-experience-profiles.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/scripts-import-behemoth-100.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/scripts-import-phoenix-100.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/scripts-import-tum-100.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -14324,27 +14289,7 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/src-ui-runtime-interactions.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/src-ui-runtime-live-lists.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/src-ui-runtime-markup.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/src-ui-runtime-overlays.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -14638,11 +14583,6 @@
     "role": "active_test"
   },
   "tests/quality/ui-markup-primitives.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/ui-menu-entries.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -22405,6 +22345,150 @@
       "originalSha256": "d8841038047ed31552cc7cd902358b08cb433ee00ffcd3f20674461940cab90e",
       "candidateSha256": "5a752dd38ef5af95231f80079ed239dacad8dd2411edf1f2bf4b49976f271c3e",
       "assertionTraceSha256": "c11a8cc147015cb92886dc859d4244aac23786e448aa0004a935e3083bb30422"
+    }
+  },
+  "tests/quality/online-room-choices.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 6 cas et 12 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/online-room-choices.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 6,
+      "originalSha256": "bf48a5be7400d2169cd541dcb6286c58a6c0f02c35dfd281570d258281c41b07",
+      "candidateSha256": "c9d8975de466a892dc8197af268b6f156f37dfa8f44c78102aef0be9457beca3",
+      "assertionTraceSha256": "ad1c0b6cba290069f20ee7a9b0f21db6f579bda706fe2484775d3750a250af2f"
+    }
+  },
+  "tests/quality/ui-menu-entries.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 3 cas et 8 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/ui-menu-entries.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 3,
+      "originalSha256": "662b6ab65a911cb41299840a6d2076ba4967990edebe33003d34a778b5fb7129",
+      "candidateSha256": "44606b9053134f8961d43459c4f1a92d1197ffa3f175839cacaa0ec3465d090f",
+      "assertionTraceSha256": "45aa4d9efdf73f0ee2ca1c56ca0937cd37ff7c1fb2d5a9abb9d2668ddb50b92d"
+    }
+  },
+  "tests/quality/src-ui-runtime-lifecycle.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 5 cas et 33 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/src-ui-runtime-lifecycle.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 5,
+      "originalSha256": "613cf40a65edb9e4c7834c576f39b0326e53cd1f81ec2df338c46d2362e74e51",
+      "candidateSha256": "9f1e628681c8ee36dac4d1e0c45569e8215295edfa3f117b7461820820784f9a",
+      "assertionTraceSha256": "027687dc73ec184ab02e1f4ca4004342dbb1bb4557be0b33f99bec6fc4ce0f7e"
+    }
+  },
+  "tests/quality/src-ui-runtime-live-lists.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 12 cas et 98 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/src-ui-runtime-live-lists.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 12,
+      "originalSha256": "27f5fe44b7ce1901b24cb1bebf8c2fe3ff2cd03f0a81e6d17541762fd76afb82",
+      "candidateSha256": "76c6c88272439262b7ae387498bbdeac6eaff9cf78b79cac90c2f1eab5214cf3",
+      "assertionTraceSha256": "1aaa3b75a419602b4e7e85e028675eab14366adbe6dc8e62bf5dfaef6529c90b"
+    }
+  },
+  "tests/quality/src-ui-runtime-overlays.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 36 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/src-ui-runtime-overlays.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 4,
+      "originalSha256": "1fe229f10c83f2920c969f6c99a7b2363a6df09cfd6fb3c222b9ef7c270808f4",
+      "candidateSha256": "6025534f0ac0f6d1dec049dca15c8b24eda6d277935c12cdadd1f03a06c1dc8e",
+      "assertionTraceSha256": "d2bb433882464b1a97b2ad389deff1918974c634aacbd2e6e47c58a8c1c6002d"
+    }
+  },
+  "tests/quality/src-ui-runtime-interactions.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 8 cas et 76 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/src-ui-runtime-interactions.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 8,
+      "originalSha256": "5da3e6c13f3b3423393327384e164c4be59e677d4a52149dce9e5729d8e20158",
+      "candidateSha256": "dcaec0aec205d7874c013516149e75d4ded1ede5c3d0dfa20d4f85fd769de5f7",
+      "assertionTraceSha256": "1ed84f0b46a53c6edd2cb6ee362f15cbebba93d64f9d1891cdc20f0db723cefe"
+    }
+  },
+  "tests/quality/scripts-build-goonk-100.test.mts": {
+    "evidence": "Rejeu Vitest avec 1 cas et 3 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scripts-build-goonk-100.test.mjs",
+    "guardedReplay": {
+      "tests": 1,
+      "originalSha256": "1886173ea00465b894c5de2e13eb47fbd29f05b3fbe9abdc18ba0d7f67437c96",
+      "candidateSha256": "fa4f5160e0744547e381579b3808c11e9d7ba262ed7939d55ed5765d1401ea5e",
+      "assertionTraceSha256": "ccc80b96712d324cf94b6a337a39917cc0f0618b5183f7317e7aa6a7ba5bac7e"
+    }
+  },
+  "tests/quality/scripts-import-behemoth-100.test.mts": {
+    "evidence": "Rejeu Vitest avec 2 cas et 10 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scripts-import-behemoth-100.test.mjs",
+    "guardedReplay": {
+      "tests": 2,
+      "originalSha256": "8e6c289fee89c2513503618dbc8bb7409e6691b090c0280976ab84afb494a2bc",
+      "candidateSha256": "b04baf92ae20ce4b86c9fb2f9feab6f748a2a2a380c0e1fa033c54b402076f4b",
+      "assertionTraceSha256": "b43900bb3d4d4394f78a833f0e3a4fa92251699836d0f290b3ea014d11bd3f41"
+    }
+  },
+  "tests/quality/scripts-import-phoenix-100.test.mts": {
+    "evidence": "Rejeu Vitest avec 2 cas et 7 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scripts-import-phoenix-100.test.mjs",
+    "guardedReplay": {
+      "tests": 2,
+      "originalSha256": "36e0320ce27b1ceba6491e4c096f729eacf28028e69abf90bc8138b70908acb2",
+      "candidateSha256": "92ef0f1def8fae265dfbe926af1e6af59999ce5578618b365f3a57650519ff3d",
+      "assertionTraceSha256": "84daaf02e2d58ac9f9d4bf2e2e67b149ee6947596321b80fc290bd74d8879b25"
+    }
+  },
+  "tests/quality/scripts-cpp-and-goonk-100.test.mts": {
+    "evidence": "Rejeu Vitest avec 3 cas et 8 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scripts-cpp-and-goonk-100.test.mjs",
+    "guardedReplay": {
+      "tests": 3,
+      "originalSha256": "6051477bba81e1a5bdde4accfe776d00aebc093d987e2430981092039d29133b",
+      "candidateSha256": "61fa1d4e32094e6a5ae1aaa4eec16e7703a1a64e120b6369dcd13256e6bc7a25",
+      "assertionTraceSha256": "13fcb084a12a8cfe63b4c5617f713abf82e41f1623eceef4bc94fbf0e1a1ba81"
+    }
+  },
+  "tests/quality/scripts-import-tum-100.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 10 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scripts-import-tum-100.test.mjs",
+    "guardedReplay": {
+      "tests": 4,
+      "originalSha256": "d4f958ba45e2d497d321bc43bb393015d04d30cbf12d872398d613173ceed9a6",
+      "candidateSha256": "5b6e7e58a323d0a39edfa34574c9303724889457d9a681a8c86c345c3d0dbc42",
+      "assertionTraceSha256": "306913b6f72bdaf421e0afba004590d1ceb42e5afb11cd693ffd25ef72b7ec13"
+    }
+  },
+  "tests/quality/scripts-cli-and-audit-100.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 12 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scripts-cli-and-audit-100.test.mjs",
+    "guardedReplay": {
+      "tests": 4,
+      "originalSha256": "30694fc411e3049792da419e114a5ee6a0005daff013ff3c9c99419e7f359560",
+      "candidateSha256": "0025d9460b8b3977a33b4c4baba2d8f824f1a78a100d35385a3dbef03a5c073d",
+      "assertionTraceSha256": "c6d63f5e5f696fc0f616ad567d70687c6fa13ab48135643882c793b5eb495fdc"
     }
   }
 }

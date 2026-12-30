@@ -109,7 +109,16 @@ it('renders material selects, popup menus, isolated elements and fields', async 
     emptyField.element,
   )
 
+  if (textField.input === null) {
+    throw new Error('Missing textField.input')
+  }
+
   expect(textField.input.value).toBe('hello')
+
+  if (checkField.input === null) {
+    throw new Error('Missing checkField.input')
+  }
+
   expect(checkField.input.checked).toBe(true)
   expect(emptyField.input).toBeTruthy()
 })
@@ -261,6 +270,10 @@ it('restores a native dialog between its siblings and retains its existing paper
 
   try {
     dialog.setOpen(true)
+
+    if (dialog.dialogRoot === null) {
+      throw new Error('Missing dialog.dialogRoot')
+    }
 
     expect(dialog.dialogRoot.contains(sheet)).toBe(true)
     expect(sheet.getAttribute('role')).toBe('dialog')

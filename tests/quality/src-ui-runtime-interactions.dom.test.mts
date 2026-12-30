@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import { mountMaterialFixture } from './native-material-fixtures.mts'
 import { screen, userEvent, waitFor, within } from 'storybook/test'
 import { act } from 'react'
@@ -25,9 +26,13 @@ it('relays one native change per checkbox activation and accepts engine updates'
 
   document.body.append(field.element)
 
-  const values = []
+  const values: boolean[] = []
 
   field.element.addEventListener('change', (event) => {
+    if (!(event.target instanceof HTMLInputElement)) {
+      throw new Error('Missing checkbox')
+    }
+
     values.push(event.target.checked)
   })
 
@@ -35,10 +40,18 @@ it('relays one native change per checkbox activation and accepts engine updates'
 
   await user.click(screen.getByRole('checkbox'))
 
+  if (field.input === null) {
+    throw new Error('Missing input')
+  }
+
   expect(field.input.checked).toBe(true)
   expect(values).toEqual([true])
 
   act(() => {
+    if (field.input === null) {
+      throw new Error('Missing input')
+    }
+
     field.input.checked = false
     field.input.disabled = true
     syncMaterialFields(field.element)
@@ -47,7 +60,9 @@ it('relays one native change per checkbox activation and accepts engine updates'
   expect(field.input.checked).toBe(false)
   expect(field.input.disabled).toBe(true)
 
-  await waitFor(() => expect(screen.getByRole('checkbox').disabled).toBe(true))
+  await waitFor(() =>
+    expect(screen.getByRole<HTMLInputElement>('checkbox').disabled).toBe(true),
+  )
   await user.click(screen.getByRole('checkbox'))
 
   expect(values).toEqual([true])
@@ -62,11 +77,17 @@ it('reports a new slider value through both native bridge events', () => {
     '<input type="range" min="0" max="10" value="4" aria-label="Volume">',
   )
 
-  const slider = screen.getByRole('slider', { name: 'Volume' })
-  const changes = []
+  const slider = screen.getByRole<HTMLInputElement>('slider', {
+    name: 'Volume',
+  })
+  const changes: [string, string][] = []
 
   for (const name of ['input', 'change']) {
     host.addEventListener(name, (event) => {
+      if (!(event.target instanceof HTMLInputElement)) {
+        throw new Error('Missing slider')
+      }
+
       changes.push([event.type, event.target.value])
     })
   }
@@ -110,9 +131,13 @@ it('passes the chosen option from the real MUI list to the native select adapter
 
   const list = screen.getByRole('listbox')
 
-  expect(
-    list.closest('[data-ui-select-direction]').dataset.uiSelectDirection,
-  ).toBe('down')
+  const directionHost = list.closest('[data-ui-select-direction]')
+
+  if (!(directionHost instanceof HTMLElement)) {
+    throw new Error('Missing select direction')
+  }
+
+  expect(directionHost.dataset.uiSelectDirection).toBe('down')
 
   screen.getByRole('option', { name: 'Tower' }).click()
 
@@ -188,7 +213,9 @@ it('keeps the original native listener after a stable button style and state upd
   )
 
   const user = userEvent.setup()
-  const button = screen.getByRole('button', { name: 'Choose' })
+  const button = screen.getByRole<HTMLButtonElement>('button', {
+    name: 'Choose',
+  })
   const onChoice = vi.fn()
 
   button.addEventListener('click', onChoice)
@@ -312,13 +339,27 @@ it('releases closed modal portals and keeps the original native control and list
       boundary.setOpen(true)
 
       expect(dialogs()).toHaveLength(1)
-      expect(dialogs()[0].getAttribute('aria-label')).toBe('Troop details')
+
+      const openedDialog = dialogs()[0]
+
+      if (openedDialog === undefined) {
+        throw new Error('Missing dialog')
+      }
+
+      expect(openedDialog.getAttribute('aria-label')).toBe('Troop details')
+
+      if (nativeRoot.parentElement === null) {
+        throw new Error('Missing dialog paper')
+      }
+
       expect(
         nativeRoot.parentElement.hasAttribute('data-ui-dialog-paper-host'),
       ).toBe(true)
 
       await user.click(
-        within(dialogs()[0]).getByRole('button', { name: 'Dismiss troop' }),
+        within(required(dialogs()[0], 'dialog')).getByRole('button', {
+          name: 'Dismiss troop',
+        }),
       )
 
       expect(onNativeClick).toHaveBeenCalledTimes(cycle)

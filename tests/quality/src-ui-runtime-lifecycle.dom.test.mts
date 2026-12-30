@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import { mountMaterialFixture } from './native-material-fixtures.mts'
 import { screen, userEvent, within } from 'storybook/test'
 import { act } from 'react'
@@ -70,11 +71,20 @@ it('handles default range/progress/rating/split-button/select/tooltip fallbacks'
   const [bareRange, anyRange] = screen.getAllByRole('slider')
 
   act(() => {
+    if (!(bareRange instanceof HTMLInputElement)) {
+      throw new Error('Missing bare slider')
+    }
+
     bareRange.removeAttribute('min')
     bareRange.removeAttribute('max')
     bareRange.removeAttribute('step')
     syncMaterialFields(host)
     syncMaterialFields(host)
+
+    if (!(anyRange instanceof HTMLInputElement)) {
+      throw new Error('Missing slider with fractional steps')
+    }
+
     anyRange.value = '4'
     syncMaterialFields(host)
   })
@@ -83,8 +93,12 @@ it('handles default range/progress/rating/split-button/select/tooltip fallbacks'
   expect(screen.getByRole('button', { name: 'Swap troop' })).toBeTruthy()
 
   const [emptySelect] = screen
-    .getAllByRole('combobox', { hidden: true })
+    .getAllByRole<HTMLSelectElement>('combobox', { hidden: true })
     .filter((field) => field.id === 'empty-select')
+
+  if (emptySelect === undefined) {
+    throw new Error('Missing empty selector')
+  }
 
   expect(emptySelect.options).toHaveLength(0)
 })
@@ -140,7 +154,7 @@ it('forwards Escape on dialog boundaries, ignores nested modals and supports fal
 
     nestedModal.className = 'MuiModal-root'
 
-    const nestedKeys = []
+    const nestedKeys: KeyboardEvent[] = []
 
     nestedModal.addEventListener('keydown', (event) => {
       nestedKeys.push(event)
@@ -155,6 +169,11 @@ it('forwards Escape on dialog boundaries, ignores nested modals and supports fal
     await user.keyboard('{Escape}')
 
     expect(nestedKeys).toHaveLength(1)
+
+    if (nestedKeys[0] === undefined) {
+      throw new Error('Missing Escape event')
+    }
+
     expect(nestedKeys[0].defaultPrevented).toBe(false)
     expect(onClose).not.toHaveBeenCalled()
 
@@ -177,7 +196,13 @@ it('ignores backdrop clicks and duplicate confirmations in prompts and cleans up
   })
   const user = userEvent.setup()
 
-  await user.click(screen.getAllByRole('presentation')[0].firstElementChild)
+  await user.click(
+    required(
+      required(screen.getAllByRole('presentation')[0], 'presentation')
+        .firstElementChild,
+      'backdrop',
+    ),
+  )
 
   const accept = screen.getByRole('button', { name: 'Yes' })
 
