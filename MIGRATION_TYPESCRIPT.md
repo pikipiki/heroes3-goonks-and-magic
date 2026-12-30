@@ -244,9 +244,12 @@ La préparation P09 `f8b039b21` retire aussi le JavaScript du
 budget de performance des combats. Les deux cas gardent les mêmes
 noms et résultats et le module atteint 100 % aux quatre mesures.
 Le parcours natif reste à rejouer dans le prochain lot public.
-La première correction des 50 offres P09 n’a ajouté aucun port.
-Le [dernier tour](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52641132611)
-est en cours. La neuvième vague est préparée avec 50 suites et 266 cas
+La cinquième vague a terminé ses deux corrections, avec
+zéro port admissible et 50 fichiers différés. Après rapprochement,
+la [sixième vague de 50](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52644290145)
+a démarré sur le runner normal. Elle conserve les 349 cas de
+référence de sa sélection distincte.
+La neuvième vague est préparée avec 50 suites et 266 cas
 de référence sans saut. Les 46 cas ERA supplémentaires sont
 rejoués avec le pack TUM local authentifié. Le rejeu vérifie la
 même empreinte d’archive et prépare la source native avant

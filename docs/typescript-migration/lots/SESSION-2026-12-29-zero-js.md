@@ -2083,3 +2083,11 @@ préparation du paquet moteur versionné. Le lanceur local
 `rejouer-avec-temoins.sh` prépare ces mêmes entrées au rejeu.
 Les diagnostics du compilateur et les signatures sont dans les
 offres préparées. Aucun envoi de cette vague n’a été déclenché.
+
+La cinquième vague est clôturée après deux corrections.
+Le dernier tour totalise 31 blocages déclarés, 12 refus au lint,
+six au strict et un écart d’AST. Les 50 fichiers sont différés.
+Le registre a réconcilié le dernier groupe avant le
+[premier lancement de la sixième vague](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52644290145).
+Cette nouvelle sélection a 50 fichiers distincts et 349 cas
+de référence. Le lot public de 93 ports poursuit sa qualification.
