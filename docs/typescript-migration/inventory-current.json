@@ -3924,7 +3924,7 @@
   },
   "src/browser/asset-transfer.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/asset-cache-flow.test.mjs",
+    "evidence": "tests/quality/asset-cache-flow.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4008,7 +4008,7 @@
   },
   "src/browser/battle-guidance.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/battle-guidance.test.mjs",
+    "evidence": "tests/quality/battle-guidance.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4092,7 +4092,7 @@
   },
   "src/browser/battle-selection-marks.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/battle-guidance.test.mjs",
+    "evidence": "tests/quality/battle-guidance.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4116,7 +4116,7 @@
   },
   "src/browser/battle-target-marks.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/battle-guidance.test.mjs",
+    "evidence": "tests/quality/battle-guidance.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6366,7 +6366,7 @@
   },
   "src/browser/touch-geometry.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/touch-geometry.test.mjs",
+    "evidence": "tests/quality/touch-geometry.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11699,11 +11699,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/asset-cache-flow.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/asset-cache.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -11747,11 +11742,6 @@
   },
   "tests/quality/battle-dual-view-pointer.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/battle-guidance.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -14485,11 +14475,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/touch-geometry.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/touch-ghost-focus.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -16626,11 +16611,6 @@
   "work/browser-tests/media-viewer-lifecycle-e2e.mjs": {
     "evidence": "docs/typescript-migration/g0-scope-registry.md:121 (named active test); docs/typescript-migration/lots/P01-04.md:27 (manual scenario); classification evidence, execution proof separate",
     "owner": "quality",
-    "role": "active_test"
-  },
-  "work/browser-tests/menu-launch-screen-cases.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:54 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
     "role": "active_test"
   },
   "work/browser-tests/mithril-price-screen-cases.mjs": {
@@ -20695,7 +20675,7 @@
     "javascriptPredecessor": "tests/quality/menu-launch-screens.test.mjs",
     "guardedReplay": {
       "originalSha256": "0628852dbb7609d5dcbff8b1e7f417832a3b2e67785ba85b7967067efa0a400c",
-      "candidateSha256": "27d0fbeba8be064c876d245953ca1e34504e29773ceba2e5d045b26ab08a5566",
+      "candidateSha256": "972c571ad40ad4356eb971367eff4a7a8d6850472aa90216316348e11cb234c1",
       "tests": 6,
       "assertionTraceSha256": "6ce1768d707f2f0d2633432e52608e1dbb8efd84116aaac7be8d752fb9ed8039"
     }
@@ -22279,6 +22259,54 @@
       "originalSha256": "43121d984949bce9d182f780cdf9a2552d28f0a69049ffca0e76d2ecd8e3e182",
       "candidateSha256": "728d1670f42911b7d81248d2ae050d60f868a1a31ac3df19495c51859ad5a67b",
       "assertionTraceSha256": "f73c97ac73ee2865020835fc91576029a653d5ceaeb5d00aa16517823c203436"
+    }
+  },
+  "work/browser-tests/menu-launch-screen-cases.mts": {
+    "evidence": "Chromium et WebKit, FR et EN à 430 px, 8 scénarios et 32 assertions du module identiques, rapports inchangés.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/menu-launch-screen-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "51ee60d7dc2945d71f9401a3df2c179c27bfb9fb3cf070c374caa6c6184f2206",
+      "candidateSha256": "6b5fecd4a1c7e6ed5fa30df8777d9714e6cf49bc063982be5bc489ad21c7a926",
+      "tests": 8,
+      "assertionTraceSha256": "7e977699c74667fc6245d8e6c130f782d10143d2c06b1b9aaee3f4356980832f"
+    }
+  },
+  "tests/quality/touch-geometry.test.mts": {
+    "evidence": "Rejeu Vitest avec 11 cas et 15 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/touch-geometry.test.mjs",
+    "guardedReplay": {
+      "tests": 11,
+      "originalSha256": "ef84f8e80ac4478bde3bda5fbefb2e73f231d363f7136c1e800d2aad61e212e3",
+      "candidateSha256": "1aecb51367a9acc44427132d15c8498c3e44a900c60f6d2447134227ce6799ed",
+      "assertionTraceSha256": "1104a371bb2409864fa56cbf19c6d4ecf99b3f0ba4e41eb54e3784f527661581"
+    }
+  },
+  "tests/quality/battle-guidance.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 19 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/battle-guidance.test.mjs",
+    "guardedReplay": {
+      "tests": 4,
+      "originalSha256": "ce6e7c4979382081f53575b08bda2e0cc9e48db9fdff0351b473f47a232097ec",
+      "candidateSha256": "8d97103dbde67ae02615f9f7cd8bf7ad8f28b2fddac2a6f2d04fa9a8a7259f02",
+      "assertionTraceSha256": "13ccad36d416d38d09987dcab3fe737cf235776d086954b7293933e939a4670e"
+    }
+  },
+  "tests/quality/asset-cache-flow.test.mts": {
+    "evidence": "Rejeu Vitest avec 6 cas et 16 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/asset-cache-flow.test.mjs",
+    "guardedReplay": {
+      "tests": 6,
+      "originalSha256": "5feee376588d9814de2c7a69095e8d1092003e066f4a2396557b49b4a3573510",
+      "candidateSha256": "a240ceff0bca5291ae69481ebe246629125db701f6037536a32a9ace1dc3ec41",
+      "assertionTraceSha256": "c71b946ddbb4e4fa34152a137f1b0bbb577b21954efb64028c919e782c45e385"
     }
   }
 }

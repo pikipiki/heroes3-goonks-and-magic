@@ -6,23 +6,25 @@ afterEach(() => {
 })
 
 const memoryStorage = () => {
-  const values = new Map()
+  const values = new Map<string, string>()
 
   return {
-    getItem: (key) => values.get(key) ?? null,
-    setItem: (key, value) => values.set(key, value),
+    getItem: (key: string) => values.get(key) ?? null,
+    setItem: (key: string, value: string) => values.set(key, value),
   }
 }
 
-const digest = async (bytes) => Array.from(bytes).join('-')
+const digest = async (bytes: Uint8Array) => Array.from(bytes).join('-')
 
-const okResponse = (bytes) => ({
+const okResponse = (bytes: number[]) => ({
   ok: true,
   status: 206,
   arrayBuffer: async () => Uint8Array.from(bytes).buffer,
 })
 
-const memoryDisk = (write = async () => {}) => ({
+const memoryDisk = (
+  write: (root: string, path: string) => Promise<void> = async () => {},
+) => ({
   list: vi.fn(async () => ({})),
   write: vi.fn(write),
   flush: vi.fn(async () => {}),
@@ -36,7 +38,7 @@ it('checkpoints every 64 empty files with a single worker', async () => {
     chunks: [],
   }))
   const opfs = memoryDisk()
-  const progress = []
+  const progress: number[] = []
   const result = await syncAssets({
     manifest: { files },
     opfs,
@@ -56,7 +58,7 @@ it('stops other downloads after a failed write', async () => {
   const opfs = memoryDisk(async (root, path) => {
     if (path === 'Data/broken.bin') throw new Error('disk full')
   })
-  const fetcher = vi.fn(async (url) =>
+  const fetcher = vi.fn(async (url: string) =>
     okResponse(url === '/two-b' ? [3, 4] : [1, 2]),
   )
   const manifest = {
@@ -102,8 +104,8 @@ it('stops other downloads after a failed write', async () => {
 it('reports progress on its own while a download waits', async () => {
   vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] })
 
-  let release
-  const waiting = new Promise((resolve) => {
+  let release: ((response: ReturnType<typeof okResponse>) => void) | undefined
+  const waiting = new Promise<ReturnType<typeof okResponse>>((resolve) => {
     release = resolve
   })
   const progress = vi.fn()
@@ -133,12 +135,16 @@ it('reports progress on its own while a download waits', async () => {
 
   expect(progress.mock.calls.length).toBe(before + 1)
 
+  if (release === undefined) {
+    throw new Error('Missing download resolver')
+  }
+
   release(okResponse([5, 6]))
 
   await expect(sync).resolves.toMatchObject({ downloaded: 2 })
 })
 
-const plainFile = (name, extra = {}) => ({
+const plainFile = (name: string, extra: { url?: string | undefined } = {}) => ({
   path: `Data/${name}.bin`,
   url: `/${name}`,
   size: 2,
@@ -177,7 +183,12 @@ it('names a file that has no address', async () => {
 
 it('keeps the first failure when several downloads fail', async () => {
   const files = ['one', 'two', 'three'].map((name) => plainFile(name))
-  const fetcher = vi.fn(async (url) => ({ ok: false, status: url.length }))
+  const fetcher = vi.fn(
+    async (url: string): Promise<{ ok: false; status: number }> => ({
+      ok: false,
+      status: url.length,
+    }),
+  )
 
   await expect(
     syncAssets({

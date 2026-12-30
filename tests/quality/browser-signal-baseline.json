@@ -61,7 +61,7 @@
   "tests/quality/src-ui-game-services.dom.test.mts": 1,
   "tests/quality/src-ui-kit-and-fitted.dom.test.mjs": 1,
   "tests/quality/src-ui-runtime-interactions.dom.test.mjs": 1,
-  "tests/quality/touch-geometry.test.mjs": 3,
+  "tests/quality/touch-geometry.test.mts": 3,
   "tests/quality/town-portrait-fixtures.mts": 2,
   "tests/quality/ui-battle-losses.dom.test.mjs": 2,
   "tests/quality/ui-layout-adapters.dom.test.mjs": 2,

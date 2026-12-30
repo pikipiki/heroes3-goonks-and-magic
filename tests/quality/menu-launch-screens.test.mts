@@ -4,11 +4,11 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { createMenuLaunch } from '../../web/menu-launch.mjs'
 import { fixtureMarkup } from '../../work/browser-tests/material-matrix-routes.mjs'
 import { sendState } from './mobile-fixtures.mts'
-import { finishLaunch } from '../../work/browser-tests/menu-launch-screen-cases.mjs'
+import { finishLaunch } from '../../work/browser-tests/menu-launch-screen-cases.mts'
 
 const connecting = (
-  launchAction: number,
-): { mode: 'connecting'; launchAction: number } => ({
+  launchAction: 20 | 23 | 47,
+): { mode: 'connecting'; launchAction: 20 | 23 | 47 } => ({
   mode: 'connecting',
   launchAction,
 })

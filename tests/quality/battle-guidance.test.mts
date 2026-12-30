@@ -8,7 +8,10 @@ import {
   paintSpellTargets,
 } from '../../web/battle-guidance.mjs'
 
-function makeMockCtx() {
+import type { Mock } from 'vitest'
+import type { BattleMarkMethods } from '../../src/browser/battle-mark-context.types.mts'
+
+function makeMockCtx(): Record<BattleMarkMethods, Mock> {
   return {
     save: vi.fn(),
     restore: vi.fn(),

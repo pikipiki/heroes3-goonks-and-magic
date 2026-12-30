@@ -5365,7 +5365,7 @@
       "count": 5
     }
   },
-  "work/browser-tests/menu-launch-screen-cases.mjs": {
+  "work/browser-tests/menu-launch-screen-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 4
     },

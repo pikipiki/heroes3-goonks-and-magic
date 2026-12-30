@@ -3788,3 +3788,31 @@ pour la taille des fonctions, ainsi que memory-fixture pour le type
 de la fonction obtenue par runInNewContext. Ne pas assouplir les règles.
 Continuer les groupes sur cette branche et intégrer le commit de
 publication des 146 avant la prochaine qualification.
+
+## Contrats de test du navigateur, du tactile et du cache
+
+Le groupe suivant complète les huit conversions de `355f1b6e0`.
+Sur les écrans de lancement, 8 scénarios en français et anglais sur
+Chromium et WebKit à 430 px gardent les mêmes rapports, 32 assertions
+du module et 8 de la matrice. La suite qui appelle finishLaunch garde
+6 cas et 11 assertions. Les autres ports gardent les mêmes résultats
+par cas, 11 cas et 15 assertions pour la géométrie tactile, 4 et 19
+pour les repères de combat, 6 et 16 pour les flux du cache.
+
+Le contrat de dessin décrit uniquement les méthodes utilisées et les
+propriétés écrites. Le contrat tactile accepte les surfaces mesurables
+et les fenêtres sans VisualViewport. Les réponses HTTP en erreur ne
+nécessitent pas de contenu. Le manifeste et ses deux consommateurs
+acceptent une URL explicitement absente. La réémission des sept modules
+correspond octet pour octet aux fichiers générés. Les deux compilations
+strictes, le lint et le format passent avec 103 tests ciblés. Le contrôle
+des styles exigeait la baisse de groupedTypeImports de battle-guidance,
+appliquée. Les 1 063 archives sont intactes. G0 laisse 738 fichiers
+sur cette préparation, contre 750 sur le candidat de qualification.
+
+Attendre le résultat de 52797500631 et vérifier Pages et Safari avant
+de rattacher la préparation. Garder de côté campaign-media-screen-cases
+et les deux essais natifs sur les clones pour la taille des fonctions.
+Le contrôle sur pre-commit-quality confond les appels Git de command
+avec des ordres moteur. Aucun contrôle désactivé. Reprendre le groupe
+DeepSeek 52797383261 en dédupliquant les tests déjà convertis.

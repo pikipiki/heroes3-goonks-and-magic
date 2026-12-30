@@ -52,7 +52,7 @@ import {
 import {
   menuLaunchScreenCases,
   assertMenuLaunchScreen,
-} from './menu-launch-screen-cases.mjs'
+} from './menu-launch-screen-cases.mts'
 import {
   heroExchangeSplitScreenCases,
   assertHeroExchangeSplitScreen,

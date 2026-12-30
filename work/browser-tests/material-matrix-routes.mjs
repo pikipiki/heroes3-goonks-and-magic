@@ -3,7 +3,7 @@ import { relative, resolve } from 'node:path'
 import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import { readBrowserModuleFromRevision } from './git-browser-reference.mts'
 import { routeSupplementalScreenAssets } from './material-screen-cases.mjs'
-import { finishLaunch } from './menu-launch-screen-cases.mjs'
+import { finishLaunch } from './menu-launch-screen-cases.mts'
 
 const styles = [
   'mobile',

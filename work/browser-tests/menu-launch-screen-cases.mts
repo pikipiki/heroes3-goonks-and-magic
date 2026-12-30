@@ -1,12 +1,23 @@
 import assert from 'node:assert/strict'
 
+import type { Page } from 'playwright'
+import type {} from './material-matrix-globals.d.mts'
+
 export const menuLaunchScreenCases = [
   ['menu-launch-opening', { mode: 'menu' }],
   ['menu-launch-retry', { mode: 'menu' }],
 ]
 
-export function finishLaunch(previous, next) {
+export function finishLaunch(
+  previous: { mode: string; launchAction?: 20 | 23 | 47 } | undefined,
+  next: { mode: string },
+): { mode: string; lobbyReady: boolean }[] {
   if (previous?.mode !== 'connecting') return []
+
+  if (previous.launchAction === undefined) {
+    throw new Error('The engine always names the screen it is opening')
+  }
+
   const mode = { 20: 'lobby', 23: 'load', 47: 'campaign' }[
     previous.launchAction
   ]
@@ -14,7 +25,10 @@ export function finishLaunch(previous, next) {
   return next.mode === mode ? [] : [{ mode, lobbyReady: true }]
 }
 
-export async function assertMenuLaunchScreen(page, screen) {
+export async function assertMenuLaunchScreen(
+  page: Page,
+  screen: string,
+): Promise<void> {
   const menu = page.locator('#mobile-app .mobile-menu')
   const start = menu.getByRole('button', {
     name: /^(?:Nouvelle aventure|New adventure)$/u,
