@@ -3106,3 +3106,18 @@ corrigé. Un test local démontre que trois cas avec 2, 1 et 3 assertions
 globales ou locales sont comptés séparément. Un cas qui promet deux
 assertions et n’en exécute qu’une échoue toujours. Employer ce compteur
 pour les prochains reçus et la qualification préparée.
+
+Le double d’interaction de l’échange, le test des droits de la
+garnison et le test de taille portent la préparation à 42 ports et
+854 fichiers JavaScript actifs. Les rejeux de l’échange de héros et
+du suivi de taille conservent 133 cas et 732 assertions. Les gardes
+s’appliquent aux contrôles et aux dimensions attendus par les doubles.
+Le code exécutable qui met les dimensions en cache reste identique.
+Les reçus identifient le prédécesseur exact sur la base de qualification.
+Les imports déjà migrés de ces prédécesseurs ont été vérifiés.
+Le seuil de qualification du lot reste inchangé.
+
+La nouvelle passe mécanique sur 96 suites dépendant des doubles
+typés n’a produit aucun port immédiatement validable. Les sources
+restent à reprendre par groupes de contrats partagés. Les diagnostics
+de la passe restent dans `/private/tmp/goonk-261230-mecanique-apres-doubles.awHfo3`.

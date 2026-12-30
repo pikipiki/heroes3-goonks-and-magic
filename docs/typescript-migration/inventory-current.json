@@ -6114,7 +6114,7 @@
   },
   "src/browser/root-size.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/root-size.dom.test.mjs",
+    "evidence": "tests/quality/root-size.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -12290,10 +12290,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/exchange-player-fixtures.mjs": {
-    "evidence": "tests/quality/hero-exchange-advice-boundary.dom.test.mjs:7 (import); tests/quality/hero-exchange-advice-receiving-rights.dom.test.mjs:8 (import); tests/quality/hero-exchange-dismissal-owner.dom.test.mjs:2 (import); classification evidence, execution proof separate",
+  "tests/quality/exchange-player-fixtures.mts": {
+    "evidence": "Rejeu Vitest avec 111 cas et 633 assertions préservés.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/exchange-player-fixtures.mjs",
+    "guardedReplay": {
+      "originalSha256": "3542e75ce8f093b42fb69e1bcfc5310c9fe8c4b61c750b2014ad33a9fee510d7",
+      "candidateSha256": "5c0334780fa6f168db415316de2496149c44d7c72a705975f457634542f3b839",
+      "tests": 111,
+      "assertionTraceSha256": "879b424228f4c5783c2287f9e1fc72b82a8dd992a1ba09b3e4233e7c96692030"
+    }
   },
   "tests/quality/fullscreen-gesture.dom.test.mts": {
     "evidence": "Rejeu Vitest avec 3 cas et 4 assertions préservés.",
@@ -12473,10 +12480,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/hero-exchange-advice-receiving-rights.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/hero-exchange-advice-receiving-rights.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 2 cas et 13 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hero-exchange-advice-receiving-rights.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "ce9321820291a5d94b51681531e6e031650dbbda34b8f8026fbdf180f6daaf03",
+      "candidateSha256": "90aaa5cc6b04ee02940bbf430c63aabab98bb28b35ca913cb6508c8fa280b12b",
+      "tests": 2,
+      "assertionTraceSha256": "fc5672acce6e2e1229e604d4b586d44855eb375727e53d304ced233f75e2eb78"
+    }
   },
   "tests/quality/hero-exchange-advice.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
@@ -13992,10 +14006,17 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/root-size.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/root-size.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 13 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/root-size.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "6cc80226953f6d1abb391685db2dde20312a420eb5506a1219aae401578008b7",
+      "candidateSha256": "553def65b88ef05f013e9b7b32389d61162a8f16b58b84c2e899f1fcb6d263ae",
+      "tests": 4,
+      "assertionTraceSha256": "8a2a82b5cf8050176b954092cd12d4b58d4d41b5b60dca1412454b69d23b3946"
+    }
   },
   "tests/quality/runtime-controls.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",

@@ -18,6 +18,7 @@ const REPLAYED_TOOLS = new Set([
   'tests/quality/check-dom-css.mts',
   'tests/quality/check-format.mts',
   'tests/quality/dialog-presentation-fixtures.mts',
+  'tests/quality/exchange-player-fixtures.mts',
   'tests/quality/hero-exchange-fixtures.mts',
   'tests/quality/mobile-user-fixtures.mts',
   'tests/quality/qualification-fixtures.mts',

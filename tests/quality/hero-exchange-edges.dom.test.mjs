@@ -4,7 +4,7 @@ import {
   announceDialogClosed,
   sendCompatibilityClick,
 } from './browser-signal-fixtures.mts'
-import { answerPrompt, exchangePlayer } from './exchange-player-fixtures.mjs'
+import { answerPrompt, exchangePlayer } from './exchange-player-fixtures.mts'
 import { editUnrelatedField, playerControls } from './mobile-user-fixtures.mts'
 import {
   emptyStack,

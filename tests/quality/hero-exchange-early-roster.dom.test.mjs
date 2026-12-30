@@ -5,7 +5,7 @@ import {
   closeAdvice,
   exchangePlayer,
   openedAdvice,
-} from './exchange-player-fixtures.mjs'
+} from './exchange-player-fixtures.mts'
 import {
   emptyStack,
   heroExchangeState,

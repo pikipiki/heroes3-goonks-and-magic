@@ -5,10 +5,10 @@ import {
   closeAdvice,
   exchangePlayer,
   openedAdvice,
-} from './exchange-player-fixtures.mjs'
+} from './exchange-player-fixtures.mts'
 import { heroExchangeState, mountExchange } from './hero-exchange-fixtures.mts'
 
-it('explains a swap with a full garrison without offering to remove its guards', async () => {
+it('explains a swap with a full garrison without offering to remove its guards', async (): Promise<void> => {
   const state = heroExchangeState({ troopsOnly: true, garrison: true })
   const garrison = state.heroExchange.heroes[1]
 
@@ -37,6 +37,10 @@ it('explains a swap with a full garrison without offering to remove its guards',
 
   const comparison = openedAdvice()
 
+  if (comparison === null) {
+    throw new Error('Missing fixture exchange comparison')
+  }
+
   expect(comparison.textContent).toContain('Piquiers × 6')
   expect(adviceSelection()).toBeNull()
 
@@ -46,13 +50,19 @@ it('explains a swap with a full garrison without offering to remove its guards',
   await player.tap(0, 0)
 
   for (let index = 0; index < 7; index += 1) {
-    expect(player.stack(1, index).disabled).toBe(true)
+    const guardStack = player.stack(1, index)
+
+    if (guardStack === undefined) {
+      throw new Error('Missing fixture garrison stack')
+    }
+
+    expect(guardStack.disabled).toBe(true)
   }
 
   expect(command).not.toHaveBeenCalled()
 })
 
-it('shows a comparison for an allied army without choosing its troops', async () => {
+it('shows a comparison for an allied army without choosing its troops', async (): Promise<void> => {
   const state = heroExchangeState()
 
   state.heroExchange.heroes[1].owned = false
@@ -64,6 +74,10 @@ it('shows a comparison for an allied army without choosing its troops', async ()
   await player.askAdvice()
 
   const comparison = openedAdvice()
+
+  if (comparison === null) {
+    throw new Error('Missing fixture exchange comparison')
+  }
 
   expect(comparison.textContent).toContain('Conseillé : fusionner')
   expect(adviceSelection()).toBeNull()

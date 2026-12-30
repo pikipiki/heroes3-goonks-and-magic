@@ -841,6 +841,7 @@
   "tests/quality/check-dom-css.mts goonk/constantNames": 1,
   "tests/quality/check-dom-css.mts curly": 2,
   "tests/quality/check-format.mts curly": 5,
+  "tests/quality/exchange-player-fixtures.mts goonk/constantNames": 2,
   "tests/quality/mobile-user-fixtures.mts curly": 6,
   "tests/quality/no-hidden-native-template.mts curly": 4,
   "tests/quality/no-hidden-native-ui.mts curly": 4,

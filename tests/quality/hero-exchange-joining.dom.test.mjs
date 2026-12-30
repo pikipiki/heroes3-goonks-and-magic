@@ -6,7 +6,7 @@ import {
   closeAdvice,
   exchangePlayer,
   openedAdvice,
-} from './exchange-player-fixtures.mjs'
+} from './exchange-player-fixtures.mts'
 import { pikeman } from './creature-presentation-fixtures.mjs'
 import {
   emptyStack,

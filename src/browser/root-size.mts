@@ -1,16 +1,13 @@
-interface MeasuredSize {
-  readonly width: number
-  readonly height: number
-}
-
-interface ViewportEvents {
-  readonly addEventListener?: (type: string, listener: () => void) => void
-  readonly visualViewport?: Pick<EventTarget, 'addEventListener'> | null
-}
+import type {
+  MeasuredSize,
+  RootSizeObserver,
+  RootSizeTarget,
+  ViewportEvents,
+} from './root-size.types.mjs'
 
 export function createRootSize(
-  root: Element,
-  Observer: typeof ResizeObserver | undefined = globalThis.ResizeObserver,
+  root: RootSizeTarget,
+  Observer: RootSizeObserver | undefined = globalThis.ResizeObserver,
   events: ViewportEvents = globalThis,
 ): MeasuredSize {
   let measured: MeasuredSize | null = null

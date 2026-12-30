@@ -81,8 +81,12 @@ Poursuivre les ports locaux pendant la suspension des envois.
 
 ## Reprise immédiate de P09
 
-La préparation sur `379183283` réunit 39 ports et laisse
-857 fichiers JavaScript actifs. Le double des interactions tactiles
+La préparation sur `379183283` réunit 42 ports et laisse
+854 fichiers JavaScript actifs. Les suites de l’échange de héros
+et du suivi de taille conservent 133 cas et 732 assertions. Le
+lecteur de taille du jeu garde son AST après effacement des types.
+
+Le groupe précédent porte sur les interactions tactiles. Le double des interactions tactiles
 conserve ses deux signaux. Les 155 suites conservent leurs 719 cas et
 4 827 assertions. Le compteur Vitest repart de zéro pour chaque cas.
 

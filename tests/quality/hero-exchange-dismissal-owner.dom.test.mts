@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { answerPrompt, exchangePlayer } from './exchange-player-fixtures.mjs'
+import { answerPrompt, exchangePlayer } from './exchange-player-fixtures.mts'
 import {
   heroExchangeState,
   mountExchange,

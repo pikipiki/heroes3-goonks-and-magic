@@ -1,6 +1,6 @@
 import { within } from 'storybook/test'
 import { expect, it } from 'vitest'
-import { exchangePlayer } from './exchange-player-fixtures.mjs'
+import { exchangePlayer } from './exchange-player-fixtures.mts'
 import {
   emptyStack,
   guardedGarrisonExchange,

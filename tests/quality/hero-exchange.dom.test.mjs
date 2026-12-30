@@ -1,6 +1,6 @@
 import { screen, within } from 'storybook/test'
 import { expect, it } from 'vitest'
-import { exchangePlayer } from './exchange-player-fixtures.mjs'
+import { exchangePlayer } from './exchange-player-fixtures.mts'
 import { canvasContext, pikeman } from './creature-presentation-fixtures.mjs'
 import {
   emptyStack,
