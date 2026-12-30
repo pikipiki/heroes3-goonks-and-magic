@@ -22792,5 +22792,39 @@
     "owner": "quality",
     "javascriptPredecessor": "tests/era-neutral-transform-source.test.mjs",
     "evidence": "3 cas Node et 18 assertions identiques."
+  },
+  "tests/action-feedback.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/action-feedback.test.mts."
+  },
+  "tests/action-feedback.test.mts": {
+    "guardedReplay": {
+      "tests": 4,
+      "originalSha256": "7321759ac30b0ea9a304c3fb2c51277234099635b1d1af51b600ae676462c440",
+      "candidateSha256": "48af54ed76b4df64a0dcc3aedccd3f5a632051e4599651edca4212e1430b81de",
+      "assertionTraceSha256": "1f43e60d5d34e6060a57da62955aa40568a611aed285bbbb76b2eaf9f833afbb"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/action-feedback.test.mjs",
+    "evidence": "4 cas Node et 15 assertions identiques."
+  },
+  "tests/town-portrait.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/town-portrait.test.mts."
+  },
+  "tests/town-portrait.test.mts": {
+    "guardedReplay": {
+      "tests": 6,
+      "originalSha256": "70b7dc5ee5b439283e8d9e76b4f626ed4a0be6d382955828701148ea9a2d01f0",
+      "candidateSha256": "eb6f5c2dc614d993b54fdc7ba9cb92fa275c1449d8f96806bce1d18e35892873",
+      "assertionTraceSha256": "6582c3bffe5486fc7fadd5efcbfab75f9da37d88a279f7beb6ee5de0a8a850a0"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/town-portrait.test.mjs",
+    "evidence": "6 cas Node et 1816 assertions identiques."
   }
 }

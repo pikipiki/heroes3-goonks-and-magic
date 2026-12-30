@@ -1527,7 +1527,7 @@
       "count": 16
     }
   },
-  "tests/action-feedback.test.mjs": {
+  "tests/action-feedback.test.mts": {
     "id-length": {
       "count": 5
     }
@@ -3082,7 +3082,7 @@
       "count": 5
     }
   },
-  "tests/town-portrait.test.mjs": {
+  "tests/town-portrait.test.mts": {
     "id-length": {
       "count": 8
     }

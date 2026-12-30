@@ -12,7 +12,10 @@ import {
 import { townBuildingArt } from './town/building-art.mjs'
 import { eighthTownArt } from './town/eighth/building-art.mjs'
 
-import type { TownPortraitPaintContext } from './town-portrait.types.mts'
+import type {
+  TownIdentity,
+  TownPortraitPaintContext,
+} from './town-portrait.types.mts'
 
 export { eighthTownRecruitment } from './town-portrait-labels.mjs'
 export {
@@ -33,7 +36,7 @@ interface TownPortraitOptions {
 
 const isEighthDwelling = /^dwelling(?:Up)?Lvl8$/
 
-export function isGoonkTown(state: TownState) {
+export function isGoonkTown(state: TownIdentity) {
   return (
     state.townFaction === 'goonk:goonk' ||
     (state.buildings || []).some(({ key }) => String(key).startsWith('goonk:'))

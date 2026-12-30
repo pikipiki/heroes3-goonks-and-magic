@@ -4233,3 +4233,29 @@ de plus d’une heure. Aucun changement de registre ou de workflow.
 
 Suivre le groupe 7 commencé par 52835126644 sans réémettre les offres.
 La qualification groupée, Pages et Safari restent à faire.
+
+## P08 et P09 — commandes et portraits de ville
+
+Sur `migration/p08-p09-apres-148-261230`, 69 conversions laissent
+681 fichiers actifs. Les 43 suites Vitest conservent 217 cas et
+1 115 assertions. Quatre outils de test partagés sont aussi convertis.
+Les douze suites Node conservent 62 cas et 2 429 assertions.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre autres modules
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. Les 627 tests Vitest ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Les commandes conservent 4 cas et 15 assertions. Les portraits de ville
+conservent 6 cas et 1 816 assertions. Les trois modules de portrait
+produisent le même JavaScript octet pour octet. La détection d’une ville
+ne lit que la faction et les clés des bâtiments. Une famille sans base
+explicite conserve le bâtiment lui-même. Les cinq diagnostics de lisibilité
+du test sont transférés sans augmentation. Les 69 renommages sont reconnus,
+les 117 suites Vitest ciblées passent et les 1 063 preuves sont intactes.
+
+Poursuivre le groupe 7 à partir de ses résultats enregistrés.
+La qualification groupée, Pages et Safari restent à faire.
