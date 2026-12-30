@@ -18,7 +18,7 @@ import {
   deletionDialog,
   enterCode,
   submitHostedCode,
-} from './hosted-player-fixtures.mjs'
+} from './hosted-player-fixtures.mts'
 
 interface AnswersFixture {
   preview?: () => unknown

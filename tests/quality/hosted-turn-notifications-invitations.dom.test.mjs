@@ -13,7 +13,7 @@ import {
   enterCode,
   invitationCode,
   personalCode,
-} from './hosted-player-fixtures.mjs'
+} from './hosted-player-fixtures.mts'
 import { playerControls } from './mobile-user-fixtures.mts'
 
 const wording = {

@@ -15,7 +15,7 @@ import {
   storageKey,
   simulateClock,
 } from './hosted-turn-notifications-fixtures.mjs'
-import { emptyLibrary, savedGameButton } from './hosted-player-fixtures.mjs'
+import { emptyLibrary, savedGameButton } from './hosted-player-fixtures.mts'
 
 const secondCode = 'WXYZ1234ABCD'
 const savedGames = [

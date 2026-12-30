@@ -1344,7 +1344,7 @@
   "tests/quality/hill-fort.dom.test.mts goonk/plainReturnedObjects": 3,
   "tests/quality/hosted-match-create-catalog.dom.test.mjs goonk/plainReturnedObjects": 2,
   "tests/quality/hosted-match-create-submit.dom.test.mjs goonk/plainReturnedObjects": 2,
-  "tests/quality/hosted-player-fixtures.mjs goonk/plainReturnedObjects": 2,
+  "tests/quality/hosted-player-fixtures.mts goonk/plainReturnedObjects": 2,
   "tests/quality/hosted-turn-notifications-fixtures.mjs goonk/plainReturnedObjects": 3,
   "tests/quality/hosted-turn-notifications-fixtures.mjs goonk/simpleReturns": 1,
   "tests/quality/import-guard.test.mts goonk/plainReturnedObjects": 1,

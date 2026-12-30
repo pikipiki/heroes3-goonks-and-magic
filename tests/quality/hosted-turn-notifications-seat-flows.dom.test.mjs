@@ -21,7 +21,7 @@ import {
   enterCode,
   savedGameButton,
   submitHostedCode,
-} from './hosted-player-fixtures.mjs'
+} from './hosted-player-fixtures.mts'
 import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mts'
 
 beforeEach(() => {

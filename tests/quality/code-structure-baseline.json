@@ -778,6 +778,7 @@
   "tests/quality/hero-exchange-advice-boundary.dom.test.mts goonk/namedFunctions": 1,
   "tests/quality/hero-exchange-fixtures.mts id-length": 1,
   "tests/quality/hero-exchange-fixtures.mts goonk/blankLines": 5,
+  "tests/quality/hosted-player-fixtures.mts goonk/blankLines": 2,
   "tests/quality/locale-state.test.mts goonk/namedFunctions": 3,
   "tests/quality/map-settings.test.mts goonk/namedFunctions": 7,
   "tests/quality/map-settings.test.mts id-length": 2,

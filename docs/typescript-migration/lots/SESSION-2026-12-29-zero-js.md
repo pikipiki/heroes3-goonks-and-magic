@@ -3370,6 +3370,13 @@ changent pas. Les deux signaux hérités et les six diagnostics
 de lisibilité suivent le fichier. La préparation atteint 87
 ports et 809 fichiers JavaScript actifs.
 
+Les fixtures du joueur hébergé passent en TypeScript strict.
+Le dialogue de suppression affine sa référence après une garde
+explicite. Les 13 suites appelantes gardent les mêmes 71 cas
+et 716 assertions. La préparation atteint 88 ports et laisse
+808 fichiers JavaScript actifs. Poursuivre les contrats partagés
+et intégrer les réponses DeepSeek après rejeu.
+
 Le candidat du catalogue de sorts conserve ses trois cas au
 rejeu. Le ternaire imbriqué reste bloquant au lint. Cette
 source reste en JavaScript dans l’attente d’un port compatible.

@@ -95,8 +95,10 @@ simultanés et deux corrections par fichier.
 
 ## Reprise immédiate de P08 et P09
 
-La préparation sur `379183283` réunit 87 ports et laisse
-809 fichiers JavaScript actifs. Le double du portrait de
+La préparation sur `379183283` réunit 88 ports et laisse
+808 fichiers JavaScript actifs. Les fixtures du joueur hébergé
+passent en TypeScript strict. Les 13 suites appelantes gardent
+71 cas et 716 assertions. Le double du portrait de
 ville et son contexte Canvas sont typés. Neuf cas et
 63 assertions sont préservés chez ses appelants. Les suites des commandes et
 des actions de garnison conservent huit cas et 54 assertions

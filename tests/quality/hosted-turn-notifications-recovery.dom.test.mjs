@@ -22,7 +22,7 @@ import {
   joinControl,
   savedGameButton,
   submitHostedCode,
-} from './hosted-player-fixtures.mjs'
+} from './hosted-player-fixtures.mts'
 
 let mounted
 

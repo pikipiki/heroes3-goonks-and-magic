@@ -22,7 +22,7 @@ import {
   loadingNotice,
   personalCode,
   submitHostedCode,
-} from './hosted-player-fixtures.mjs'
+} from './hosted-player-fixtures.mts'
 import { playerControls } from './mobile-user-fixtures.mts'
 
 let mounted

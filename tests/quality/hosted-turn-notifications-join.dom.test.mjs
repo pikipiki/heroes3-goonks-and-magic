@@ -19,7 +19,7 @@ import {
   enterCode,
   joinControl,
   submitHostedCode,
-} from './hosted-player-fixtures.mjs'
+} from './hosted-player-fixtures.mts'
 
 beforeEach(() => {
   simulateClock()

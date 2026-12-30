@@ -12686,10 +12686,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/hosted-player-fixtures.mjs": {
-    "evidence": "tests/quality/lobby-choices.test.mts:4 (import); tests/quality/mage-guild.dom.test.mts:7 (import); classification evidence, execution proof separate",
+  "tests/quality/hosted-player-fixtures.mts": {
+    "evidence": "Rejeu des 13 suites appelantes avec 71 cas et 716 assertions à l’identique.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hosted-player-fixtures.mjs",
+    "guardedReplay": {
+      "originalSha256": "e88f0918f48cf7c0ad88da88b4498279cd1cd7c44c8351aa83e29a89175c11df",
+      "candidateSha256": "a50157b2f91f0d51ac72f76d60ea31de0c5eeca2c31f64a5f1ad023f242fd396",
+      "tests": 71,
+      "assertionTraceSha256": "0f4635dc33ab2e33827a764caed4c0b73ad067e7bb9e2e8e74232393e10ae8e7"
+    }
   },
   "tests/quality/hosted-turn-notifications-alerts.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
@@ -20630,7 +20637,7 @@
     "javascriptPredecessor": "tests/quality/hosted-turn-notifications-empty-answers.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "81775390877da6a49acc8172e5fb1d571727f07140df6484d2a4aab3dfccc4bf",
-      "candidateSha256": "bf3e6d9e3d37bb90a16d6d1ba615473eadeab43c2ef76baa476b5c7fe74eee83",
+      "candidateSha256": "2d795819ba42671f4d6a565992e366fc6ee566a6903eb1c8b6f92389cd897aa1",
       "tests": 5,
       "assertionTraceSha256": "3adb87b00014b6fcfdb75b7d1c98d8d678ac65fc1fdfbeca0c635a7b09808fd3"
     }
