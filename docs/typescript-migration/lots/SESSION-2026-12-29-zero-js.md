@@ -2396,3 +2396,12 @@ strict valide le typage de la sélection de partie personnalisée.
 Les 54 AST de conversion et le registre du périmètre passent.
 La préparation compte 989 fichiers JavaScript actifs. Continuer les
 ports locaux et regrouper la qualification avant publication.
+
+La suite des lignes du catalogue de scénarios passe en TypeScript.
+Ses trois cas gardent leurs noms et résultats. Le contrôle strict
+global diffère la suite du scanner d’imports après trois diagnostics
+dans ses appelants existants. La préparation compte 55 ports et
+988 fichiers JavaScript actifs. La
+[vague 8](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52664955486)
+tourne sur 50 nouvelles suites, après vérification du reçu terminal
+de la vague 7. Poursuivre les ports locaux pendant la génération.

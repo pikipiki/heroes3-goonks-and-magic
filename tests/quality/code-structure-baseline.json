@@ -642,5 +642,8 @@
   "tests/quality/session-recovery-fixtures.mts goonk/blankLines": 5,
   "tests/quality/session-recovery-fixtures.mts goonk/namedFunctions": 6,
   "tests/quality/session-recovery-fixtures.mts id-length": 4,
-  "tests/quality/session-recovery-fixtures.mts func-style": 1
+  "tests/quality/session-recovery-fixtures.mts func-style": 1,
+  "tests/quality/scenario-filter-rows.dom.test.mts id-length": 4,
+  "tests/quality/scenario-filter-rows.dom.test.mts no-restricted-syntax": 2,
+  "tests/quality/scenario-filter-rows.dom.test.mts func-style": 1
 }

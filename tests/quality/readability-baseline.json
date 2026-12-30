@@ -1429,7 +1429,6 @@
   "tests/quality/resources.test.mjs goonk/plainReturnedObjects": 9,
   "tests/quality/restrict-identifier.mjs goonk/plainReturnedObjects": 8,
   "tests/quality/runtime-pages.dom.test.mjs goonk/plainReturnedObjects": 1,
-  "tests/quality/scenario-filter-rows.dom.test.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/scenario-filters.dom.test.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/scope-reconcile.mjs goonk/explicitPredicates": 1,
   "tests/quality/scope-reconcile.mjs goonk/namedConditions": 4,
@@ -2477,5 +2476,6 @@
   "tests/quality/scripts-era-bridge-bank-helpers.test.mts goonk/plainReturnedObjects": 2,
   "tests/quality/scripts-wasm-and-ui-checks.test.mts goonk/simpleReturns": 1,
   "work/browser-tests/opfs-bridge-worker-cases.mts goonk/plainReturnedObjects": 4,
-  "tests/quality/session-recovery-fixtures.mts goonk/plainReturnedObjects": 4
+  "tests/quality/session-recovery-fixtures.mts goonk/plainReturnedObjects": 4,
+  "tests/quality/scenario-filter-rows.dom.test.mts goonk/plainReturnedObjects": 1
 }

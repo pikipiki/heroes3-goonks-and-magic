@@ -14205,11 +14205,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/scenario-filter-rows.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/scenario-filters.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -20353,5 +20348,11 @@
     "owner": "quality",
     "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
     "javascriptPredecessor": "tests/quality/g2-coverage-replay.test.mjs"
+  },
+  "tests/quality/scenario-filter-rows.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/scenario-filter-rows.dom.test.mjs"
   }
 }

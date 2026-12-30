@@ -4,9 +4,11 @@ import { afterEach, expect, it } from 'vitest'
 import { mountScenarioFilters } from '../../web/scenario-filters.mjs'
 import { createUIElement } from '../../web/ui/material-components.mjs'
 
+import type { ScenarioFilterRowsFixture } from './scenario-filter-rows.types.mts'
+
 afterEach(() => document.body.replaceChildren())
 
-function mountRows(names) {
+function mountRows(names: readonly string[]): ScenarioFilterRowsFixture {
   const root = document.createElement('section')
   const label = document.createElement('label')
   const search = document.createElement('input')
@@ -22,7 +24,7 @@ function mountRows(names) {
 
   const filters = mountScenarioFilters(root)
 
-  const update = (labels) => {
+  const update: ScenarioFilterRowsFixture['update'] = (labels) => {
     const rows = labels.map((name) => {
       const row = createUIElement('button')
 
@@ -40,7 +42,8 @@ function mountRows(names) {
   return { search, list, update, rows: update(names) }
 }
 
-const order = (list) => [...list.children].map((row) => row.textContent)
+const order = (list: HTMLElement): (string | null)[] =>
+  [...list.children].map((row) => row.textContent)
 
 it('returns retained native rows to their place after a search', async () => {
   const { search, list, rows } = mountRows(['Alpha', 'Beta', 'Gamma', 'Delta'])
