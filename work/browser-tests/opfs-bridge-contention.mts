@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 
-async function openFileInSecondWorker(page) {
+import type { Page } from 'playwright-core'
+
+async function openFileInSecondWorker(page: Page): Promise<void> {
   await page.evaluate(async () => {
     const root = '/contention-fixture'
     const file = 'locked.bin'
@@ -35,7 +37,7 @@ async function openFileInSecondWorker(page) {
   })
 }
 
-export async function verifyStorageContention(page) {
+export async function verifyStorageContention(page: Page): Promise<void> {
   await openFileInSecondWorker(page)
 
   const retry = page.waitForEvent('console', {
@@ -44,6 +46,10 @@ export async function verifyStorageContention(page) {
     timeout: 5000,
   })
   const reading = page.evaluate(async () => {
+    if (window.fixtureContention === undefined) {
+      throw new Error('OPFS contention fixture was not installed')
+    }
+
     const { bridge, root, file } = window.fixtureContention
     const result = await bridge.opfsRead(root, '/' + file, 0, 2)
     return [...result.contents]
@@ -58,6 +64,10 @@ export async function verifyStorageContention(page) {
     ])
   } finally {
     await page.evaluate(async () => {
+      if (window.fixtureContention === undefined) {
+        throw new Error('OPFS contention fixture was not installed')
+      }
+
       const { holder } = window.fixtureContention
       await new Promise((resolve) => {
         holder.addEventListener('message', resolve, { once: true })

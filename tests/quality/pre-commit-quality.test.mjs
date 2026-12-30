@@ -60,6 +60,7 @@ beforeEach(() => {
     quality + '/migration-renames.mts',
     quality + '/migration-narrowing-guards.mts',
     quality + '/migration-guard-aliases.mts',
+    quality + '/migration-guard-fixed-key.mts',
     quality + '/migration-required-guard.mts',
     quality + '/migration-guard-blocks.mts',
     quality + '/check-erased-module.mts',

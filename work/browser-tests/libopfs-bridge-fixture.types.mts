@@ -6,14 +6,22 @@ interface FixtureFileSystem {
   writeFile: (pathname: string, contents: Uint8Array<ArrayBufferLike>) => void
 }
 
+export interface FixtureMountOptions {
+  root: string
+  folder?: string
+}
+
 interface FixtureMount {
   mountpoint: string
-  opts: { root: string; folder?: string }
+  opts: FixtureMountOptions
 }
 
 interface FixtureEntry {
   timestamp: Date
   isDir?: boolean
+  length?: number
+  mode?: number
+  path?: string
 }
 
 export interface FixtureSnapshot {
@@ -28,17 +36,30 @@ export interface FixtureRetryResult {
   bytes?: number[]
 }
 
-type FixtureCompletion = (error?: Error) => void
+type FixtureSnapshotResult = (
+  ...reply:
+    | [error: Error, snapshot: undefined]
+    | [error: null, snapshot: FixtureSnapshot]
+) => void
+
+type FixtureCompletion = (error?: Error | null) => void
 
 interface FixtureOpfs {
   syncFsIgnore: ((...args: unknown[]) => boolean) | null
-  syncFsOnProgress: ((...args: unknown[]) => void) | null
+  syncFsOnProgress:
+    | ((
+        progress: number,
+        destination: FixtureSnapshot['type'],
+        pathname: string | null,
+      ) => void)
+    | null
   mount: (mount: FixtureMount) => unknown
   syncfs: (
     mount: FixtureMount,
     populate: boolean,
     callback: FixtureCompletion,
   ) => void
+  getRemoteSet: (mount: FixtureMount, callback: FixtureSnapshotResult) => void
   reconcile: (
     mount: FixtureMount,
     source: FixtureSnapshot,
@@ -48,7 +69,7 @@ interface FixtureOpfs {
   callWorker: (
     operation: string,
     payload: object,
-    callback: (error?: Error, result?: unknown) => void,
+    callback: (error?: Error | null, result?: unknown) => void,
   ) => void
   opfsList: (root: string) => Promise<Record<string, FixtureEntry>>
   opfsRead: (
@@ -64,15 +85,37 @@ interface FixtureOpfs {
     contents: Uint8Array<ArrayBufferLike>,
     fileSize: number,
   ) => Promise<unknown>
-  opfsUnlink: (root: string, paths: readonly string[]) => Promise<unknown>
+  opfsUnlink: (
+    root: string,
+    paths: string | readonly string[],
+  ) => Promise<unknown>
   opfsFlush: (root: string) => Promise<unknown>
 }
 
+export interface FixtureDirectoryMetadata {
+  t: number
+  m: number
+  d: boolean
+  l: number
+}
+
+interface FixtureContention {
+  holder: Worker
+  bridge: FixtureOpfs | typeof import('../vcmi-wasm/lib/html5/opfs-bridge.mts')
+  root: string
+  file: string
+}
+
 declare global {
+  var recoveryListing: Promise<Record<string, FixtureEntry>> | undefined
   interface Window {
     OPFS?: FixtureOpfs
     FS: FixtureFileSystem
     resetFakeFs: () => void
+    fixtureContention?: FixtureContention
+    fixtureGetFile?: FileSystemFileHandle['getFile']
+    fixtureReading?: PromiseWithResolvers<void>
+    fixtureResume?: PromiseWithResolvers<void>
     fixtureRemoveEntry?: FileSystemDirectoryHandle['removeEntry']
   }
 }

@@ -2977,3 +2977,26 @@ après une incompatibilité locale avec Python 3.9. Le rejeu donne
 zéro port accepté sur 20. La correction `52718344125` s’est arrêtée
 sur des réservations encore ouvertes après rapprochement. Aucun
 nouvel envoi n’a été relancé sur ces réservations.
+
+Pages 52719158952 et Safari 52723888914 sont verts sur `379183283`.
+Les cinq fichiers publics concordent avec l’artefact `18226823691`.
+L’artefact Safari `18127775339` a été authentifié sur le paquet et le
+pilote identiques. Il reste 896 JavaScript actifs sur `main`.
+
+Quatre scénarios de stockage rejoignent la préparation suivante, qui
+compte quinze ports et 881 JavaScript actifs. Les appels et résultats
+par fichier restent identiques. Le pont natif compte 68 appels et le
+pont autonome 31. Chaque parcours de concurrence garde son refus
+capturé par la course de promesses. Toutes les suites navigateur
+aboutissent. Le comparateur accepte le report d’une clé de chaînes
+constantes du même bloc dans une garde d’index. Ses cas couvrent
+aussi les clés dynamiques et les portées imbriquées refusées. Les
+89 cas ciblés, les cinq cas du hook et les quatre métriques du
+comparateur de clés à 100 % sont vérifiés.
+
+La persistance des fichiers atteint 81 lignes utiles après typage
+et gardes, au-dessus du lint. La persistance automatique conserve
+son assertion, mais l’alias lu dans le bloc `try` vient d’un autre
+bloc. Les deux brouillons sont gardés dans
+`/private/tmp/goonk-261230-opfs-replay.RwkmCW`. Aucun transfert de
+baseline n’est appliqué à ces fichiers. Poursuivre les autres ports.

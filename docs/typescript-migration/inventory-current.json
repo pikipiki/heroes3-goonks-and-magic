@@ -16372,10 +16372,17 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/libopfs-bridge-batches.mjs": {
-    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:22 (import); classification evidence, execution proof separate",
+  "work/browser-tests/libopfs-bridge-batches.mts": {
+    "evidence": "Parcours de stockage Chromium et WebKit. Nombre d’appels aux assertions conservé (1).",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/libopfs-bridge-batches.mjs",
+    "guardedReplay": {
+      "originalSha256": "116fad6e0ea99f4fe8fce4ae57e5ae0962abdb7438cd52b812e9506aa283d393",
+      "candidateSha256": "d18ea914992edc7b3bddfa995c9029a8d130e9c0bc37da40656696ef9f1245d7",
+      "tests": 1,
+      "assertionTraceSha256": "cb109e46c4bf8887c5f0dbc8fbfd3c31a8d3a88b362e464e84d90660d5ca8eb8"
+    }
   },
   "work/browser-tests/libopfs-bridge-delete-refusal.mts": {
     "evidence": "Parcours Chromium libopfs. Deux appels aux assertions à l’identique.",
@@ -16421,10 +16428,17 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/libopfs-bridge-reconcile-failures.mjs": {
-    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:28 (import); classification evidence, execution proof separate",
+  "work/browser-tests/libopfs-bridge-reconcile-failures.mts": {
+    "evidence": "Parcours de stockage Chromium et WebKit. Nombre d’appels aux assertions conservé (9).",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/libopfs-bridge-reconcile-failures.mjs",
+    "guardedReplay": {
+      "originalSha256": "3f7bb6c7ce4e6dfeaee63a2b36bbfa03fd94a1ce600aa065851069bc1a130d48",
+      "candidateSha256": "bde90fbc1a9fc212e14bf7b17389e3cf64c7e454df3bfaeb813055b4df98ed9c",
+      "tests": 2,
+      "assertionTraceSha256": "2a3e2afb5eef4a3814825c6653e1348a6a57aa6627ed2e56c8617231ea26565a"
+    }
   },
   "work/browser-tests/libopfs-bridge-restore.mjs": {
     "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:34 (import); classification evidence, execution proof separate",
@@ -16812,20 +16826,34 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/opfs-bridge-contention.mjs": {
-    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:20 (import); classification evidence, execution proof separate",
+  "work/browser-tests/opfs-bridge-contention.mts": {
+    "evidence": "Parcours de stockage Chromium et WebKit. Nombre d’appels aux assertions conservé (4).",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/opfs-bridge-contention.mjs",
+    "guardedReplay": {
+      "originalSha256": "6bb253a539f9e49a2d9adc2085301814da5e458aa4dd08e976f23a95f0c28775",
+      "candidateSha256": "891a735c3327b1a1ee50bf68f6174ef3139c5d4526002c9962909e0f5b727538",
+      "tests": 2,
+      "assertionTraceSha256": "166b180409cfab12edc67ede20310ea0237eaaa61dec4cf75757d9c523b5301c"
+    }
   },
   "work/browser-tests/opfs-bridge-e2e.mjs": {
     "evidence": ".github/workflows/pages.yml:156 (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/opfs-bridge-metadata-race.mjs": {
-    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:31 (import); work/browser-tests/opfs-bridge-e2e.mjs:24 (import); classification evidence, execution proof separate",
+  "work/browser-tests/opfs-bridge-metadata-race.mts": {
+    "evidence": "Parcours de stockage Chromium et WebKit. Nombre d’appels aux assertions conservé (4).",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/opfs-bridge-metadata-race.mjs",
+    "guardedReplay": {
+      "originalSha256": "98a303df81c35b2732098477c7d9b540b62ff8fc6cf1a09be7257462ec1973e2",
+      "candidateSha256": "263791d34343c4a9c1d835d63d05c2b128da208c0ff16fac1a320bad05473cf5",
+      "tests": 2,
+      "assertionTraceSha256": "576ce9fc2c88d6e5052a7c5e9b571fe9ed7bbd8d4f26783c3cdd5cc967a53baf"
+    }
   },
   "work/browser-tests/opfs-bridge-metadata.mjs": {
     "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:18 (import); work/browser-tests/opfs-bridge-e2e.mjs:18 (import); classification evidence, execution proof separate",
@@ -20324,6 +20352,22 @@
     "control": "native",
     "owner": "quality",
     "evidence": "Transfert des chemins et des preuves vérifié sur les lots P08/P09."
+  },
+  "tests/quality/migration-guard-fixed-key.mts": {
+    "role": "active_tool",
+    "control": "vitest",
+    "owner": "quality",
+    "evidence": "Validation des clés constantes avec mesure Vitest des gardes acceptées et refusées."
+  },
+  "tests/quality/migration-guard-fixed-key.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Témoins de parité du comparateur pour les clés calculées de façon constante."
+  },
+  "work/browser-tests/libopfs-bridge-fixture.types.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Déclarations du double de stockage utilisé par les parcours Chromium et WebKit."
   },
   "tests/quality/migration-guard-aliases.mts": {
     "role": "active_tool",

@@ -79,8 +79,8 @@ Poursuivre les ports locaux pendant la suspension des envois.
 
 ## Reprise immédiate de P09
 
-La préparation sur `379183283` réunit onze ports et laisse 885 fichiers
-JavaScript actifs. Les 17 suites ciblées passent avec 154 tests.
+La préparation sur `379183283` réunit quinze ports et laisse 881 fichiers
+JavaScript actifs. Les 17 suites ciblées précédentes passent avec 154 tests.
 Les témoins gardent 34 cas et 954 assertions pour la fixture Canvas,
 19 cas et 60 assertions pour le lanceur navigateur, 6 cas et 577
 assertions pour le CLI CSS, 12 cas et 219 assertions pour Prettier et
@@ -89,13 +89,21 @@ visibilité rejoignent la préparation après authentification des
 mesures natives des outils Git et de rapprochement. Le [reçu Linux de
 Prettier](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52720088338)
 est authentifié sur les deux sources exactes, avec une couverture de
-100 %. Les quatre ports de stockage partagent le contrat du double
-navigateur. Le parcours Chromium garde les 68 appels à l’identique,
-dont six dans les fichiers convertis. TypeScript strict, le lint
-indexé et le contrôle de transfert des règles héritées passent.
-Le lot précédent est en cours de publication sur
-[Pages 52719158952](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52719158952).
-Poursuivre les parcours du pont de stockage pendant ce contrôle.
+100 %. Huit ports du stockage partagent les types du double navigateur.
+Le rejeu garde les 68 appels du pont natif et les 31 du pont autonome
+dans Chromium et WebKit, avec les mêmes résultats. Le comparateur
+reconnaît une clé formée par concaténation de chaînes constantes
+dans le même bloc du parcours. Les 89 tests ciblés du harnais et
+les cinq cas du hook passent. Le nouveau comparateur de clés atteint
+100 % aux quatre mesures. Les parcours de persistance des fichiers
+et de persistance automatique restent différés sur la taille de
+fonction et la portée de l’alias. Poursuivre les ports locaux.
+
+Le lot de 147 conversions est en ligne sur `379183283`. Il reste
+896 JavaScript actifs sur `main`. Les cinq empreintes publiques et
+le reçu iPhone réutilisé concordent avec ce déploiement.
+[Pages 52719158952](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52719158952)
+[Safari 52723888914](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52723888914)
 
 Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 1136 fichiers JavaScript actifs. Les preuves exactes sont
@@ -111,8 +119,7 @@ pour un paquet et un pilote identiques. Les archives ont été vérifiées.
 Le reçu Safari est `18127775339`.
 
 Le lot de 147 conversions est qualifié sur `05601760d`. [Qualification 52714697539](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52714697539)
-La publication Pages est lancée depuis le même arbre de code. Vérifier
-le déploiement et le reçu Safari sur `main`.
+La publication Pages et le reçu Safari sont vérifiés sur `main`.
 
 Le candidat de publication regroupe 147 conversions et laisse 896
 fichiers JavaScript actifs. Le contrôle TypeScript et le rejeu sont verts. Les 145 conversions initiales restent

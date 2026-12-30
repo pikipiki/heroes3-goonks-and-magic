@@ -1,18 +1,28 @@
 import assert from 'node:assert/strict'
 
-export async function verifyStorageBatches(page) {
+import type { Page } from 'playwright-core'
+import type {
+  FixtureMountOptions,
+  FixtureSnapshot,
+} from './libopfs-bridge-fixture.types.mts'
+
+export async function verifyStorageBatches(page: Page): Promise<void> {
   const result = await page.evaluate(async () => {
     const root = '/batch-fixture'
     const folder = root + '/saves'
     const mount = { opts: { root, folder }, mountpoint: '/saves' }
     const bridge = window.OPFS
+    if (bridge === undefined) {
+      throw new Error('OPFS fixture was not installed')
+    }
+
     window.resetFakeFs()
     bridge.mount(mount)
     bridge.syncFsIgnore = null
-    const progress = []
+    const progress: number[] = []
     bridge.syncFsOnProgress = (percent) => progress.push(percent)
 
-    const sync = () =>
+    const sync: () => Promise<void> = () =>
       new Promise((resolve, reject) => {
         bridge.syncfs(mount, false, (error) =>
           error ? reject(error) : resolve(),
@@ -33,7 +43,9 @@ export async function verifyStorageBatches(page) {
     await bridge.opfsWrite(root, '/outside.dat', 0, Uint8Array.of(81), 1)
     await bridge.opfsFlush(root)
 
-    const remoteEntries = (options) =>
+    const remoteEntries: (
+      options: FixtureMountOptions,
+    ) => Promise<FixtureSnapshot['entries']> = (options) =>
       new Promise((resolve, reject) => {
         bridge.getRemoteSet(
           { opts: options, mountpoint: '/mount' },
@@ -42,6 +54,13 @@ export async function verifyStorageBatches(page) {
       })
     const scoped = await remoteEntries({ root, folder })
     const unscoped = await remoteEntries({ root })
+    if (
+      scoped['/mount/save-104.dat'] === undefined ||
+      unscoped['/mount/outside.dat'] === undefined
+    ) {
+      throw new Error('Expected the saved batch and the unscoped OPFS entry')
+    }
+
     return {
       initiallyEmpty,
       batchFiles: Object.values(listed).filter((entry) => !entry.isDir).length,

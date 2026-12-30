@@ -1,4 +1,5 @@
 import typescript from 'typescript'
+import { fixedStringKey } from './migration-guard-fixed-key.mts'
 
 import type {
   Expression,
@@ -227,7 +228,7 @@ function statementValue(statement: Statement): Expression | undefined {
 
 function neighbouringStatements(
   guard: IfStatement,
-): readonly [Statement, Statement] | undefined {
+): readonly [Statement, Statement, readonly Statement[]] | undefined {
   const scope = guard.parent
   if (!typescript.isBlock(scope) && !typescript.isSourceFile(scope)) {
     return undefined
@@ -239,7 +240,7 @@ function neighbouringStatements(
 
   const hasNeighbours = prior && next
 
-  return hasNeighbours ? [prior, next] : undefined
+  return hasNeighbours ? [prior, next, scope.statements] : undefined
 }
 
 function localInitializer(
@@ -257,7 +258,7 @@ function localInitializer(
   return declarations[0]
 }
 
-function singleEarlyUse(
+function guardUse(
   original: SourceFile,
   proposed: SourceFile,
   guard: IfStatement,
@@ -272,17 +273,9 @@ function singleEarlyUse(
   const guardUses = identifiers(guard.expression, name).length
   const uses = identifiers(proposed, name).length
   const safeUseCount = guardUses > 0 && uses === guardUses + 2
-  if (!safeUseCount || repeated) {
-    return undefined
-  }
+  const isSingleUse = safeUseCount && !repeated
 
-  const expression = statementValue(next)
-  const trustedExpect = trustedVitestImport(proposed, 'expect')
-  const trustedAssert = importedNodeAssert(proposed)
-  const firstUsage =
-    expression && firstValue(expression, trustedExpect, trustedAssert)
-
-  return firstUsage === usage ? usage : undefined
+  return isSingleUse ? usage : undefined
 }
 
 export function additionalGuardAliasEdits(
@@ -295,20 +288,28 @@ export function additionalGuardAliasEdits(
     return []
   }
 
-  const [prior, next] = neighbours
+  const [prior, next, statements] = neighbours
   const declaration = localInitializer(prior)
   if (!declaration?.initializer || !typescript.isIdentifier(declaration.name)) {
     return []
   }
 
-  const usage = singleEarlyUse(
-    original,
-    proposed,
-    guard,
-    next,
-    declaration.name.text,
-  )
+  const usage = guardUse(original, proposed, guard, next, declaration.name.text)
   if (!usage) {
+    return []
+  }
+
+  const initializer = declaration.initializer
+  const preceding = statements
+    .slice(0, statements.indexOf(prior))
+    .map(localInitializer)
+  const safeKey = fixedStringKey(initializer, usage, next, preceding)
+  const expression = statementValue(next)
+  const trustedExpect = trustedVitestImport(proposed, 'expect')
+  const trustedAssert = importedNodeAssert(proposed)
+  const firstUsage =
+    expression && firstValue(expression, trustedExpect, trustedAssert)
+  if (firstUsage !== usage && !safeKey) {
     return []
   }
 
@@ -317,13 +318,13 @@ export function additionalGuardAliasEdits(
     end: prior.getEnd(),
     text: '',
   }
-  const initializer = declaration.initializer
   const isCallOrAccess =
     typescript.isCallExpression(initializer) ||
     typescript.isPropertyAccessExpression(initializer) ||
     typescript.isElementAccessExpression(initializer)
   const directValue = isCallOrAccess && !typescript.isOptionalChain(initializer)
-  const primary = typescript.isIdentifier(initializer) || directValue
+  const localOrAccess = typescript.isIdentifier(initializer) || directValue
+  const primary = localOrAccess || safeKey
   if (!primary) {
     return []
   }

@@ -5174,7 +5174,7 @@
       "count": 1
     }
   },
-  "work/browser-tests/libopfs-bridge-batches.mjs": {
+  "work/browser-tests/libopfs-bridge-batches.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 1
     }
@@ -5209,7 +5209,7 @@
       "count": 2
     }
   },
-  "work/browser-tests/libopfs-bridge-reconcile-failures.mjs": {
+  "work/browser-tests/libopfs-bridge-reconcile-failures.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 2
     }
@@ -5681,7 +5681,7 @@
       "count": 24
     }
   },
-  "work/browser-tests/opfs-bridge-contention.mjs": {
+  "work/browser-tests/opfs-bridge-contention.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 3
     }
@@ -5691,7 +5691,7 @@
       "count": 4
     }
   },
-  "work/browser-tests/opfs-bridge-metadata-race.mjs": {
+  "work/browser-tests/opfs-bridge-metadata-race.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 9
     }

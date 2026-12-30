@@ -1,20 +1,36 @@
 import assert from 'node:assert/strict'
 
-export async function verifyStorageReconcileFailures(page) {
+import type { Page } from 'playwright-core'
+import type { FixtureSnapshot } from './libopfs-bridge-fixture.types.mts'
+
+export async function verifyStorageReconcileFailures(
+  page: Page,
+): Promise<void> {
   const result = await page.evaluate(async () => {
     const root = '/reconcile-errors'
     const mount = { opts: { root }, mountpoint: '/saves' }
     const timestamp = new Date(5000)
     const remotePath = root + '/saves/existing.dat'
     const bridge = window.OPFS
-    const remote = (entries) => ({ type: 'remote', entries })
-    const local = (entries) => ({ type: 'local', entries })
+    if (bridge === undefined) {
+      throw new Error('OPFS fixture was not installed')
+    }
+
+    const remote: (entries: FixtureSnapshot['entries']) => FixtureSnapshot = (
+      entries,
+    ) => ({ type: 'remote', entries })
+    const local: (entries: FixtureSnapshot['entries']) => FixtureSnapshot = (
+      entries,
+    ) => ({ type: 'local', entries })
     const skip = {}
     window.resetFakeFs()
     bridge.syncFsIgnore = null
     bridge.syncFsOnProgress = null
 
-    const reconcile = (source, destination) =>
+    const reconcile: (
+      source: FixtureSnapshot,
+      destination: FixtureSnapshot,
+    ) => Promise<string | null> = (source, destination) =>
       new Promise((resolve) => {
         bridge.reconcile(mount, source, destination, (error) =>
           resolve(error?.message ?? null),
@@ -54,6 +70,14 @@ export async function verifyStorageReconcileFailures(page) {
     return { missingLocal, missingRemote, missingRemoval, failedRestore }
   })
 
+  if (result.missingLocal === null || result.missingRemote === null) {
+    throw new Error('Expected local and remote OPFS reconciliation errors')
+  }
+
+  if (result.missingRemoval === null) {
+    throw new Error('Expected an OPFS removal error')
+  }
+
   assert.match(result.missingLocal, /ENOENT \/saves\/vanished\.dat/)
   assert.equal(typeof result.missingRemote, 'string')
   assert(result.missingRemote.length > 0)
@@ -62,18 +86,29 @@ export async function verifyStorageReconcileFailures(page) {
   await verifyStorageWriteFailures(page)
 }
 
-async function verifyStorageWriteFailures(page) {
+async function verifyStorageWriteFailures(page: Page): Promise<void> {
   const result = await page.evaluate(async () => {
     const root = '/reconcile-write-errors'
     const mount = { opts: { root }, mountpoint: '/saves' }
     const timestamp = new Date(5000)
     const remotePath = root + '/saves/existing.dat'
     const bridge = window.OPFS
-    const remote = (entries) => ({ type: 'remote', entries })
-    const local = (entries) => ({ type: 'local', entries })
+    if (bridge === undefined) {
+      throw new Error('OPFS fixture was not installed')
+    }
+
+    const remote: (entries: FixtureSnapshot['entries']) => FixtureSnapshot = (
+      entries,
+    ) => ({ type: 'remote', entries })
+    const local: (entries: FixtureSnapshot['entries']) => FixtureSnapshot = (
+      entries,
+    ) => ({ type: 'local', entries })
     const skip = {}
     window.resetFakeFs()
-    const reconcile = (source, destination) =>
+    const reconcile: (
+      source: FixtureSnapshot,
+      destination: FixtureSnapshot,
+    ) => Promise<string | null> = (source, destination) =>
       new Promise((resolve) => {
         bridge.reconcile(mount, source, destination, (error) =>
           resolve(error?.message ?? null),
@@ -113,6 +148,10 @@ async function verifyStorageWriteFailures(page) {
       rootOwned: Object.hasOwn(await bridge.opfsList(root), remotePath),
     }
   })
+
+  if (result.failedWrite === null || result.refusedRemoval === null) {
+    throw new Error('Expected two OPFS reconciliation errors')
+  }
 
   assert.match(result.failedWrite, /not an entry of requested type/i)
   assert.match(result.refusedRemoval, /directory not found/)
