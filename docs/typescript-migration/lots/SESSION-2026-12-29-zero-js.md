@@ -2952,3 +2952,12 @@ Prettier et son hook gardent 12 cas et 219 assertions. La configuration
 utilise un type littéral pour la virgule finale, sans changement des
 options. La mesure native locale du CLI couvre les quatre métriques
 à 100 %. Renouveler les reçus du CLI et de la configuration sur Linux.
+
+La mesure groupée 52718715121 s’arrête au refus d’un doublon de
+captures dans l’ancien groupe de CLI. Le contrôle de doublons reste
+bloquant. Le CLI Prettier et sa configuration reprennent la mesure
+native dédiée, avec leurs deux rapports à vérifier séparément.
+
+Le test de serveur statique garde 3 cas et 23 assertions en
+TypeScript. Les types des doubles HTTP et la garde sur la réponse
+indexée conservent le code exécutable après projection.

@@ -1,11 +1,12 @@
 name: Measure tooling in native Node processes
 on:
   push:
-    branches: ['native-evidence/zero-js-tools-*']
+    branches: ['native-evidence/zero-js-tools-*', 'native-evidence/zero-js-format-*']
 permissions:
   contents: read
 jobs:
   toolbox:
+    if: ${{ startsWith(github.ref_name, 'native-evidence/zero-js-tools-') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
@@ -129,4 +130,54 @@ jobs:
         with:
           name: tooling-native-coverage
           path: ${{ runner.temp }}/tooling/result
+          if-no-files-found: error
+  format:
+    if: ${{ startsWith(github.ref_name, 'native-evidence/zero-js-format-') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Record actual formatting commands
+        working-directory: tests/quality
+        run: |
+          set -euo pipefail
+          export GOONK_CLI_V8_DIR="$RUNNER_TEMP/format-captures"
+          mkdir "$GOONK_CLI_V8_DIR"
+          node_modules/.bin/vitest run --maxWorkers=2 quality-cli-fixtures.test pre-commit-quality.test
+      - name: Verify the full native coverage of the formatter and its configuration
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/format-result"
+          mkdir "$proof"
+          node tests/quality/measure-native-git-cli-coverage.mts tests/quality/check-format.mts \
+            "$RUNNER_TEMP/format-captures" "$proof/format.json"
+          python3 tools/migration-harness/native_partition_ci.py measure "$GITHUB_WORKSPACE" "$RUNNER_TEMP/format-config" config
+          report="$RUNNER_TEMP/format-config/coverage/coverage-final.json"
+          receipt="$RUNNER_TEMP/format-config/coverage/proof.json"
+          jq -e --arg sha "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" \
+            '.revision == $sha and .run == $run and all(.metrics[]; .total > 0 and .covered == .total)' "$receipt"
+          printf '%s  %s\n' "$(jq -er '.source_sha256' "$receipt")" prettier.config.mts | sha256sum --check
+          printf '%s  %s\n' "$(jq -er '.raw_sha256' "$receipt")" "$report" | sha256sum --check
+          jq -e --arg target "$GITHUB_WORKSPACE/prettier.config.mts" '
+            to_entries |
+            if length == 1 and (.[0].key | endswith("/prettier.config.mts"))
+            then {($target): (.[0].value | .path = $target)}
+            else error("Invalid native Prettier configuration source")
+            end
+          ' "$report" > "$proof/config.json"
+          jq -s 'add' "$proof/format.json" "$proof/config.json" > "$proof/coverage-final.json"
+          printf '%s\n' "$GITHUB_SHA" > "$proof/qualification-sha.txt"
+          sha256sum "$proof/coverage-final.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: format-native-coverage
+          path: ${{ runner.temp }}/format-result
           if-no-files-found: error

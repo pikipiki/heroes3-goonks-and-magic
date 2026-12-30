@@ -113,6 +113,13 @@ function boundReports(
 
 function projectInvocation(origin: string, destination: string): void {
   const sourceMap = COPIES.parse(readJson(join(origin, 'source-map.json')))
+  const formatRun = sourceMap.files.some(
+    ({ projectPath }) => projectPath === 'tests/quality/check-format.mts',
+  )
+  if (formatRun) {
+    return
+  }
+
   const selected = sourceMap.files.filter(({ projectPath }) =>
     TARGET_SET.has(projectPath),
   )

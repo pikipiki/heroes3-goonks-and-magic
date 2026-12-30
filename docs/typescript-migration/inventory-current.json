@@ -14397,11 +14397,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/static-server.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/storage-page.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -21006,6 +21001,18 @@
       "candidateSha256": "6f49fe4116a905b6fc36b9ab793dfbe535c59c3bfdf53c68a27df9dab77edf4c",
       "tests": 12,
       "assertionTraceSha256": "ce2fff7f8c187eeba06b8ad959b85b5980a22e59256772a63c50758909798f39"
+    }
+  },
+  "tests/quality/static-server.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/static-server.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "188feab706bb4bb2c74e3989b9db47001c3ec6fcf4f06dce705d5615327a9643",
+      "candidateSha256": "de9547237d4270802d74d529c27cd7f50a8e7e3d3a91778c60aa4369c5ee128e",
+      "tests": 3,
+      "assertionTraceSha256": "22d19b5ff5e425bcd118628d5f5c725a2ac2e02052ac6665a842dc8c1b7d1769"
     }
   }
 }
