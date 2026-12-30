@@ -4,12 +4,14 @@ import {
   readDefFrame,
 } from '../../scripts/era-bridge/def-frame.mjs'
 
-function buildDef(frames) {
+import type { DefFrame } from './scripts-era-bridge-def-frame.test.types.mts'
+
+function buildDef(frames: DefFrame[]): Buffer {
   const header = Buffer.alloc(784)
 
   header.writeUInt32LE(1, 12)
 
-  const reserved = [
+  const reserved: [number, number, number][] = [
     [0, 255, 255],
     [255, 150, 255],
     [255, 100, 255],
@@ -34,7 +36,7 @@ function buildDef(frames) {
   groupHeader.writeUInt32LE(frames.length, 4)
 
   let offset = 784 + groupHeader.length
-  const bodyBuffers = []
+  const bodyBuffers: Buffer[] = []
 
   frames.forEach((frame, index) => {
     groupHeader.write(frame.name, 16 + index * 13, 13, 'latin1')
@@ -59,7 +61,7 @@ function buildDef(frames) {
   return Buffer.concat([header, groupHeader, ...bodyBuffers])
 }
 
-function sampleFrames() {
+function sampleFrames(): [DefFrame, DefFrame, DefFrame, DefFrame] {
   const fmt0 = {
     name: 'f0.pcx',
     format: 0,

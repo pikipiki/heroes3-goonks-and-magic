@@ -3514,3 +3514,22 @@ la suite des dialogues. Rejouer les autres candidats admis sur les
 imports de la préparation. Poursuivre les lots de vingt tant que le
 groupe reste sous dix réussites. Qualification et publication groupées
 à partir de 150 conversions, puis Safari.
+
+## Archives temporaires et contrats ERA
+
+La préparation atteint 113 conversions sur la base de `379183283`.
+Il reste 783 fichiers JavaScript actifs sur cette branche et 896 en ligne.
+Les quatre suites Vitest de lecture XHR, de décodage DEF, de génération
+de ressources et de compatibilité ERA conservent 10 cas et 53 assertions.
+Le rejeu compare les noms, résultats et compteurs individuels. Le contrôle
+des gardes, TypeScript strict, ESLint, le formatage et la réconciliation
+de l’inventaire passent. Aucun des 1 063 chemins gelés ne change.
+La règle de nommage du résultat de rendu garde son unique occurrence
+dans le test de compatibilité après changement d’extension.
+
+Le préchargement attend un contrat pour la lecture directe dans la Map.
+Les parseurs restent différés pour le retrait de répertoire par pop()
+dans l’appel de nettoyage et les tableaux numériques non typés.
+La correction `52777231607` est toujours en cours au dernier contrôle.
+Intégrer les prochains résultats après rejeu, sans doublon avec les
+dialogues. Viser 150 à 200 conversions avant qualification, Pages et Safari.

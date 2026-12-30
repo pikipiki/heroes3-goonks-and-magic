@@ -14270,16 +14270,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/scripts-era-bridge-compatibility-build.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/scripts-era-bridge-def-frame.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/scripts-era-bridge-erm-and-audit.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -14307,11 +14297,6 @@
     "role": "active_test"
   },
   "tests/quality/scripts-era-reports-100.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/scripts-era-resource-generation.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -14575,11 +14560,6 @@
     "role": "active_test"
   },
   "tests/quality/temporary-assets-prefetch.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/temporary-assets-read.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -21910,6 +21890,54 @@
       "originalSha256": "bdaf89f38e0ea7107ef2dd1cd546f281cc8f016e79d26038e9a2a4f03ac6d7d4",
       "candidateSha256": "af616a1dbce1c262fe93bf4ce1c012a118bce9c10eebdeef3952d3624d3bc806",
       "assertionTraceSha256": "a5286520cca1ec7188be494ee976847ddd18f5bcabf1d0ca8b7efa06b0e7c5b6"
+    }
+  },
+  "tests/quality/temporary-assets-read.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 3 cas et 16 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/temporary-assets-read.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 3,
+      "originalSha256": "0f23fbb64a3e6efcc814d6029ea5351d358509ef8187b392326db7ca0db9ed4d",
+      "candidateSha256": "bd7808b61d69f3134ac2a9d26c06c60b49015e71ee62558f2fe241c0c3f33fcb",
+      "assertionTraceSha256": "8f199d92b7fcd6e8bb06a3bb67943ff64317951c1c07460220b63ce792c3e8bc"
+    }
+  },
+  "tests/quality/scripts-era-bridge-def-frame.test.mts": {
+    "evidence": "Rejeu Vitest avec 5 cas et 28 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scripts-era-bridge-def-frame.test.mjs",
+    "guardedReplay": {
+      "tests": 5,
+      "originalSha256": "cfade47c1eefb57bf640bd5d22859828ce2408a971587554751c1729dd915862",
+      "candidateSha256": "524e9bdd03d336b2daa5a8f0eda2256d2db92641194f322ff7133b8242df7013",
+      "assertionTraceSha256": "7a78eed82f702d94c388f67189bb0e5ae24fcae269268559f43865ac1e98474d"
+    }
+  },
+  "tests/quality/scripts-era-resource-generation.test.mts": {
+    "evidence": "Rejeu Vitest avec 1 cas et 2 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scripts-era-resource-generation.test.mjs",
+    "guardedReplay": {
+      "tests": 1,
+      "originalSha256": "66b8340a025efe2d26cfb66bfbc3552cde5e69827448a6f0b577c40fbc545c0c",
+      "candidateSha256": "78e0ad853bac6ac21d8790a6f32689efba5b519698acf21c6a0a6f15c886287c",
+      "assertionTraceSha256": "89c436ea93cdd064629c19c5728c4a866e4f2dcb06235bd61961961863f29a07"
+    }
+  },
+  "tests/quality/scripts-era-bridge-compatibility-build.test.mts": {
+    "evidence": "Rejeu Vitest avec 1 cas et 7 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scripts-era-bridge-compatibility-build.test.mjs",
+    "guardedReplay": {
+      "tests": 1,
+      "originalSha256": "830e7e19e7b17ab79b3ae054c1e3c90be440aff3d24e33e2bf788ca45e236409",
+      "candidateSha256": "4380875ea12a472aba53a7abb37604b9bec9531c1730e265aa44b4d2e52def6e",
+      "assertionTraceSha256": "fe24d8b43d2a61ea11571c0d502dfca8e71abfb101ee8212b4042f029ea6a2df"
     }
   }
 }

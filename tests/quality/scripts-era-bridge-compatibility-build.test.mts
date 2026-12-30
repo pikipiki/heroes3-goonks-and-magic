@@ -4,7 +4,14 @@ import {
   renderCompatibilityReport,
 } from '../../scripts/era-bridge/compatibility/build.mjs'
 
-function makeSummary(overrides = {}) {
+import type {
+  CompatibilityReport,
+  CompatibilitySummary,
+} from './scripts-era-bridge-compatibility-build.test.types.mts'
+
+function makeSummary(
+  overrides: Partial<CompatibilitySummary> = {},
+): CompatibilitySummary {
   return {
     sourceScripts: 2,
     triggerDeclarations: 3,
@@ -33,7 +40,9 @@ function makeSummary(overrides = {}) {
   }
 }
 
-function makeReport(overrides = {}) {
+function makeReport(
+  overrides: Partial<CompatibilityReport> = {},
+): CompatibilityReport {
   return {
     reference: {
       tumMetadata: { mod_version: '3.5' },

@@ -5,7 +5,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 const originalArgv = process.argv
 const originalCwd = process.cwd()
-let temporaryDirectory
+let temporaryDirectory: string
 
 beforeEach(() => {
   temporaryDirectory = nodeFs.mkdtempSync(
@@ -21,7 +21,7 @@ afterEach(() => {
   nodeFs.rmSync(temporaryDirectory, { recursive: true, force: true })
 })
 
-function writeTreeFile(root, rel, content) {
+function writeTreeFile(root: string, rel: string, content: unknown): void {
   const file = path.join(root, rel)
 
   nodeFs.mkdirSync(path.dirname(file), { recursive: true })
@@ -74,6 +74,11 @@ it('covers import-era-resource-generation explicit args and default arg fallback
   process.chdir(tmp)
 
   vi.resetModules()
+
+  if (originalArgv[0] === undefined) {
+    throw new Error('Missing Node executable')
+  }
+
   process.argv = [originalArgv[0], 'import.mjs', srcDir, dstDir]
   await import('../../scripts/import-era-resource-generation.mjs')
   vi.resetModules()

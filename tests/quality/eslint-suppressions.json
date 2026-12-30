@@ -2937,7 +2937,7 @@
       "count": 2
     }
   },
-  "tests/quality/scripts-era-bridge-compatibility-build.test.mjs": {
+  "tests/quality/scripts-era-bridge-compatibility-build.test.mts": {
     "testing-library/render-result-naming-convention": {
       "count": 1
     }

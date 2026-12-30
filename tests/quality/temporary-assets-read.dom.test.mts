@@ -1,27 +1,37 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { createTemporaryAssetReader } from '../../web/temporary-assets.mjs'
 
+import type { XhrResponse } from './temporary-assets-read.dom.test.types.mts'
+
 afterEach(() => {
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
 })
 
-function stubXhr(responses) {
+function stubXhr(responses: XhrResponse[]): void {
   let callIndex = 0
 
   vi.stubGlobal(
     'XMLHttpRequest',
     class MockXhr {
-      open(method, url) {
+      declare responseHeaders: Record<string, string>
+      declare status: number
+      declare responseText: string
+
+      open(this: Record<'url', string>, method: string, url: string): void {
         this.url = url
       }
-      overrideMimeType() {}
-      setRequestHeader() {}
-      getResponseHeader(name) {
+      overrideMimeType(): void {}
+      setRequestHeader(): void {}
+      getResponseHeader(name: string): string | null {
         return this.responseHeaders?.[name] ?? null
       }
-      send() {
+      send(): void {
         const next = responses[Math.min(callIndex, responses.length - 1)]
+
+        if (next === undefined) {
+          throw new Error('Missing XHR response')
+        }
 
         callIndex += 1
         this.status = next.status
@@ -106,7 +116,7 @@ it('caches blocks with LRU eviction, validates archive bounds and handles whole-
     size: 4,
     chunks: [{ offset: 0, size: 4, url: 'https://game.test/chunk.bin' }],
   }
-  const read = vi.fn((url, size, start, end) =>
+  const read = vi.fn((url: string, size: number, start: number, end: number) =>
     url.includes('chunk') ? raw.subarray(0, 4) : raw.subarray(start, end),
   )
   const reader = createTemporaryAssetReader({

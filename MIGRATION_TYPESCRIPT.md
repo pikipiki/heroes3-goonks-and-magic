@@ -95,8 +95,10 @@ simultanés et deux corrections par fichier.
 
 ## Reprise immédiate de P08 et P09
 
-La préparation sur `379183283` réunit 109 ports et laisse
-787 fichiers JavaScript actifs. Les tests de montage des dialogues
+La préparation sur `379183283` réunit 113 ports et laisse
+783 fichiers JavaScript actifs. Les quatre suites de lecture XHR,
+de décodage DEF, de génération de ressources et de compatibilité ERA
+conservent 10 cas et 53 assertions. Les tests de montage des dialogues
 et de remplacement du curseur conservent 3 cas et 33 assertions. Les suites de répartition des captures,
 de planification et de consentement aux notifications gardent
 23 cas et 145 assertions. Les trois suites G2 et les deux
