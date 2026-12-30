@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
 
+import type { Page } from 'playwright'
+import type {} from './material-matrix-globals.d.mts'
+
 const room = {
   mode: 'online-lobby',
   onlinePage: 'scenario',
@@ -25,7 +28,11 @@ export const onlineNoticeScreenCases = [
   ],
 ]
 
-export async function assertOnlineNotice(page, screen, language) {
+export async function assertOnlineNotice(
+  page: Page,
+  screen: string,
+  language: 'fr' | 'en',
+): Promise<void> {
   const lobby = page.locator('.online-lobby:visible')
   const loading = lobby.locator('[data-online-scenario-loading]')
   const empty = lobby.locator('.lobby-picker-empty')
@@ -63,7 +70,10 @@ export async function assertOnlineNotice(page, screen, language) {
   }
 }
 
-export async function assertOnlineLobbyRemount(page, screenState) {
+export async function assertOnlineLobbyRemount(
+  page: Page,
+  screenState: object,
+): Promise<void> {
   const lobby = page.locator('.online-lobby')
   const fourPlayers = lobby.locator(
     '[data-room-action=limit][data-room-id="4"]',
@@ -84,7 +94,13 @@ export async function assertOnlineLobbyRemount(page, screenState) {
     } else await publishOnlineState(page, { mode: 'map' })
 
     await lobby.waitFor({ state: 'detached' })
-    await previousConfirm.evaluate((button) => button.click())
+    await previousConfirm.evaluate((button) => {
+      if (!(button instanceof HTMLElement)) {
+        throw new Error('Missing lobby control')
+      }
+
+      return button.click()
+    })
     assert.equal(await page.evaluate(() => calls.length), orders)
     await previousConfirm.dispose()
     await publishOnlineState(page, screenState)
@@ -99,7 +115,7 @@ export async function assertOnlineLobbyRemount(page, screenState) {
   }
 }
 
-async function publishOnlineState(page, detail) {
+async function publishOnlineState(page: Page, detail: object): Promise<void> {
   await page.evaluate(
     (snapshot) =>
       dispatchEvent(new CustomEvent('goonk-state', { detail: snapshot })),

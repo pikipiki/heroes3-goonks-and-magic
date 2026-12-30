@@ -16237,11 +16237,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/battle-result-screen-cases.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:82 (import); work/browser-tests/material-screen-matrix-e2e.mjs:5 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "work/browser-tests/battle-tactics-native-interaction.mjs": {
     "evidence": "work/browser-tests/battle-target-picker-native-e2e.mjs:5 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -17040,16 +17035,6 @@
     "owner": "quality",
     "role": "removed"
   },
-  "work/browser-tests/online-login-screen-cases.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:62 (import); work/browser-tests/material-screen-matrix-e2e.mjs:4 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "work/browser-tests/online-notice-screen-cases.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:4 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "work/browser-tests/online-room-native-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/online-1.txt (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
@@ -17144,11 +17129,6 @@
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
     "role": "removed"
-  },
-  "work/browser-tests/progression-screen-cases.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:70 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
   },
   "work/browser-tests/prototypes/troop-sheet/approaches/approaches.mjs": {
     "evidence": "work/browser-tests/prototypes/troop-sheet/approaches/index.html:10 (html src/href); docs/typescript-migration/lots/SESSION-2026-12-13-fiche-mui-autonome.md:20 (isolated bundle); classification evidence, execution proof separate",
@@ -17589,11 +17569,6 @@
   "work/browser-tests/troop-equipment-native-e2e.mjs": {
     "evidence": ".github/workflows/pages.yml:584 (explicit path); .github/workflows/pages.yml:585 (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
-    "role": "active_test"
-  },
-  "work/browser-tests/troop-management-screen-cases.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:19 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
     "role": "active_test"
   },
   "work/browser-tests/troop-rank-native-check.mjs": {
@@ -21938,6 +21913,83 @@
       "originalSha256": "830e7e19e7b17ab79b3ae054c1e3c90be440aff3d24e33e2bf788ca45e236409",
       "candidateSha256": "4380875ea12a472aba53a7abb37604b9bec9531c1730e265aa44b4d2e52def6e",
       "assertionTraceSha256": "fe24d8b43d2a61ea11571c0d502dfca8e71abfb101ee8212b4042f029ea6a2df"
+    }
+  },
+  "tests/hero-mana.test.mts": {
+    "evidence": "Rejeu Node avec 5 cas et 22 assertions préservés.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/hero-mana.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "c9417cd104b65af1bec80d1d21d1033c25bfd10c09ed72597dab535a2a68831e",
+      "candidateSha256": "e8cd9ef1601af600fdd575d3ba3e1bdd1d409091b8d0eb58f5d9aea69f48f582",
+      "tests": 5,
+      "assertionTraceSha256": "5414585a3c677813e7d9edd7a299b3b1c0cca3fc15c34b51194eb4f8d01a2fd6"
+    }
+  },
+  "tests/hero-mana.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Fichier migré vers tests/hero-mana.test.mts avec les mêmes cas et assertions Node."
+  },
+  "work/browser-tests/troop-management-screen-cases.mts": {
+    "evidence": "Chromium FR 430 px, 5 scénarios, 23 assertions et géométrie identiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/troop-management-screen-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "289015121e99a6b21a2061b05941433b0133a643a0f4a16f12f8cc34438160fc",
+      "candidateSha256": "795fcff77119aab6d3182ff51009a61908b7395723a068bbd21950b5f5ffd69d",
+      "tests": 5,
+      "assertionTraceSha256": "c98e8fe01ebb1a5f59805d71bf75fb15b893ffa6e0226124fad1f8897e7c3e8e"
+    }
+  },
+  "work/browser-tests/online-login-screen-cases.mts": {
+    "evidence": "Chromium FR 430 px, 3 scénarios, 18 assertions et géométrie identiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/online-login-screen-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "1a38139cde56bf5017b1f306236060d056ed5447734ee56d62fe276c80b85ad7",
+      "candidateSha256": "d15c705bb25f867f981ffd14b392df3077085198ab7cff8ee0f5ad7db5b655dc",
+      "tests": 3,
+      "assertionTraceSha256": "edffc7d708a8186dc593ba9436ef6f05fc9e656cf97b8515d8c75089f6a3fd3e"
+    }
+  },
+  "work/browser-tests/online-notice-screen-cases.mts": {
+    "evidence": "Chromium FR 430 px, 4 scénarios, 17 assertions et géométrie identiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/online-notice-screen-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "498157ec7b2541b2dd0e0f5adbf514cf8979a46ad550f6be30dad8e0bdaae121",
+      "candidateSha256": "f5394d5957f3bac2814ae5be81f95ad3d00a8ad209a72387ebf223b7f5db5f1e",
+      "tests": 4,
+      "assertionTraceSha256": "456075226cae11a24966c1a78614298673909f954d7b6222d5342415b04ab67c"
+    }
+  },
+  "work/browser-tests/battle-result-screen-cases.mts": {
+    "evidence": "Chromium FR 430 px, 3 scénarios, 14 assertions et géométrie identiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/battle-result-screen-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "55442c794eea1ea6d4d4554de60cc3d88f912f513dd4fc878e228e6c310e3132",
+      "candidateSha256": "92e8daa03a4568999ac4c38cdac9e67d8049303e78083e60c7f9ccefb38ef8e6",
+      "tests": 3,
+      "assertionTraceSha256": "4a53293d7bf5be98493ad95952923bdb5032d273621e119c4d359c6e3ca3ae50"
+    }
+  },
+  "work/browser-tests/progression-screen-cases.mts": {
+    "evidence": "Chromium FR 430 px, 3 scénarios, 12 assertions et géométrie identiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/progression-screen-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "e6ed573ff298974308786e028b7f39f1abfb8da1517fc8aed1e590e5e0e21ecc",
+      "candidateSha256": "ae8ce2b24b96fa29cb5236c335eed3272762f8df5a026d526d018aa5a7c643aa",
+      "tests": 3,
+      "assertionTraceSha256": "5e7994a257d881722b91b44ee0adce4785ae6ee27dc2f081e255204344d4efa6"
     }
   }
 }

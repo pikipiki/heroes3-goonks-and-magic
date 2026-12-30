@@ -95,8 +95,10 @@ simultanés et deux corrections par fichier.
 
 ## Reprise immédiate de P08 et P09
 
-La préparation sur `379183283` réunit 113 ports et laisse
-783 fichiers JavaScript actifs. Les quatre suites de lecture XHR,
+La préparation sur `379183283` réunit 119 ports et laisse
+777 fichiers JavaScript actifs. Les 18 scénarios des cinq modules
+de la matrice conservent 84 assertions sous Chromium en français
+à 430 px. Le mana conserve 5 cas Node et 22 assertions. Les quatre suites de lecture XHR,
 de décodage DEF, de génération de ressources et de compatibilité ERA
 conservent 10 cas et 53 assertions. Les tests de montage des dialogues
 et de remplacement du curseur conservent 3 cas et 33 assertions. Les suites de répartition des captures,

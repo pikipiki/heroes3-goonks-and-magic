@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
 
+import type { Page } from 'playwright'
+import type {} from './material-matrix-globals.d.mts'
+
 const rememberedAccount = {
   mode: 'online-login',
   onlineHasAccount: true,
@@ -19,7 +22,11 @@ export const onlineLoginScreenCases = [
   ],
 ]
 
-export async function assertOnlineLoginScreen(page, screen, language) {
+export async function assertOnlineLoginScreen(
+  page: Page,
+  screen: string,
+  language: 'fr' | 'en',
+): Promise<void> {
   const panel = page.locator('.online-login')
   const submit = panel.locator('[type=submit]')
   const close = panel.locator('header [data-close]')
@@ -39,7 +46,10 @@ export async function assertOnlineLoginScreen(page, screen, language) {
   }
 }
 
-export async function assertOnlineLoginRemount(page, state) {
+export async function assertOnlineLoginRemount(
+  page: Page,
+  state: object,
+): Promise<void> {
   const panel = page.locator('.online-login')
   const playerName = panel.locator('[data-online-name]')
   await playerName.fill('Player123')
@@ -59,6 +69,10 @@ export async function assertOnlineLoginRemount(page, state) {
   })
   await panel.waitFor({ state: 'detached' })
   await previousClose.evaluate((button) => {
+    if (!(button instanceof HTMLElement)) {
+      throw new Error('Missing login control')
+    }
+
     const callsBefore = window.calls.length
     button.click()
     if (window.calls.length !== callsBefore)

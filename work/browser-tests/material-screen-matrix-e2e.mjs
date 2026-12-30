@@ -1,7 +1,7 @@
 import fs from'node:fs';import path from'node:path';import assert from'node:assert/strict';import{assertScreenReceipt,assertSupplementalScreen,isSupplementalScreen,matrixCasesFor,matrixViewports,stateFor}from'./material-screen-cases.mjs';import{inspectMaterialPage,loadMatrixFixture,prepareStableMatrixCapture}from'./material-audit.mjs';import{silenceTestAudio}from'./silent-audio.mjs';import{assertTownServiceScreen,showTownArmyScreen}from'./town-service-screen-cases.mjs';import{recordScreenDependencies}from'./screen-dependency-recorder.mjs';
 import { assertTownServiceRemount } from './town-service-screen-cases.mjs'
-import { assertOnlineLoginRemount } from './online-login-screen-cases.mjs'
-import { assertBattleResultRemount } from './battle-result-screen-cases.mjs'
+import { assertOnlineLoginRemount } from './online-login-screen-cases.mts'
+import { assertBattleResultRemount } from './battle-result-screen-cases.mts'
 import { closeGameMenu, installMatrixRoutes } from './material-matrix-routes.mjs'
 import { captureWithoutHover, launchForCapture } from './stable-capture.mjs'
 const before=process.env.UI_COMPARE_BASELINE==='1',reference=process.env.UI_COMPARE_REF||'7e7633ea31754d40959fa16eceb2ac69b747164f',report={reference,before,samples:[]},reportPrefix=process.env.UI_REPORT_PREFIX||'/tmp/mui-screen-matrix';

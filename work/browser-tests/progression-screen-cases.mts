@@ -1,5 +1,12 @@
 import assert from 'node:assert/strict'
 
+import type { Page } from 'playwright'
+import type {} from './material-matrix-globals.d.mts'
+import type {
+  ProgressionState,
+  ProgressionChoice,
+} from './progression-screen-cases.types.mts'
+
 const towerChoices = [
   {
     label: 'Paingpaing\nVitality\n3 000 gold',
@@ -24,7 +31,11 @@ const towerChoices = [
   },
 ]
 
-function progressionState(progression, title, choices) {
+function progressionState(
+  progression: string,
+  title: string,
+  choices: ProgressionChoice[],
+): ProgressionState {
   return {
     mode: 'dialog',
     windowToken: 100,
@@ -56,7 +67,10 @@ export const progressionScreenCases = [
   ],
 ]
 
-export async function assertProgressionScreen(page, screen) {
+export async function assertProgressionScreen(
+  page: Page,
+  screen: string,
+): Promise<void> {
   const panel = page.locator('.progression-choices')
   const confirm = panel.locator('[data-progression-confirm]')
   await panel.waitFor()
@@ -93,7 +107,10 @@ export async function assertProgressionScreen(page, screen) {
   assert(await confirm.isEnabled())
 }
 
-export async function assertProgressionReceipt(page, state) {
+export async function assertProgressionReceipt(
+  page: Page,
+  state: ProgressionState,
+): Promise<void> {
   const panel = page.locator('.progression-choices')
   const confirm = panel.locator('[data-progression-confirm]')
   const accepted = {
@@ -112,6 +129,10 @@ export async function assertProgressionReceipt(page, state) {
     const choice = section.querySelector(option)
     const select = section.querySelector(field)
     const scroller = section.querySelector('.progression-scroll')
+    if (scroller === null) {
+      throw new Error('Missing progression scroll area')
+    }
+
     const top = scroller.scrollTop
     for (let count = 0; count < 40; count++) {
       dispatchEvent(new CustomEvent('goonk-state', { detail: current }))

@@ -3501,7 +3501,7 @@
       "count": 4
     }
   },
-  "work/browser-tests/battle-result-screen-cases.mjs": {
+  "work/browser-tests/battle-result-screen-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 8
     },
@@ -5645,7 +5645,7 @@
       "count": 1
     }
   },
-  "work/browser-tests/online-login-screen-cases.mjs": {
+  "work/browser-tests/online-login-screen-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 8
     },
@@ -5656,7 +5656,7 @@
       "count": 8
     }
   },
-  "work/browser-tests/online-notice-screen-cases.mjs": {
+  "work/browser-tests/online-notice-screen-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 6
     },
@@ -5883,7 +5883,7 @@
       "count": 12
     }
   },
-  "work/browser-tests/progression-screen-cases.mjs": {
+  "work/browser-tests/progression-screen-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 6
     },
@@ -6385,7 +6385,7 @@
       "count": 7
     }
   },
-  "work/browser-tests/troop-management-screen-cases.mjs": {
+  "work/browser-tests/troop-management-screen-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 2
     },
@@ -9990,7 +9990,7 @@
       "count": 6
     }
   },
-  "tests/hero-mana.test.mjs": {
+  "tests/hero-mana.test.mts": {
     "id-length": {
       "count": 1
     }

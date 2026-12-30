@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
 
+import type { Locator, Page } from 'playwright'
+import type {} from './material-matrix-globals.d.mts'
+
 const heroId = 1
 const unit = {
   id: 0,
@@ -70,7 +73,11 @@ export const troopManagementScreenCases = [
   '[data-army-slot="0"] .hero-army-slot-name',
 ])
 
-export async function assertTroopManagementScreen(page, screen, language) {
+export async function assertTroopManagementScreen(
+  page: Page,
+  screen: string,
+  language: 'fr' | 'en',
+): Promise<void> {
   const firstSlot = page.locator('[data-army-slot="0"]')
   if ((await firstSlot.getAttribute('aria-pressed')) !== 'true') {
     await firstSlot.locator('.hero-army-slot-name').tap()
@@ -139,7 +146,11 @@ export async function assertTroopManagementScreen(page, screen, language) {
   )
 }
 
-async function focusPanel(page, panel, selector) {
+async function focusPanel(
+  page: Page,
+  panel: Locator,
+  selector: string,
+): Promise<void> {
   await page.mouse.move(2, 2)
   await page.keyboard.press('Tab')
   await panel.locator(selector).focus()

@@ -3533,3 +3533,29 @@ dans l’appel de nettoyage et les tableaux numériques non typés.
 La correction `52777231607` est toujours en cours au dernier contrôle.
 Intégrer les prochains résultats après rejeu, sans doublon avec les
 dialogues. Viser 150 à 200 conversions avant qualification, Pages et Safari.
+
+## Mana et scénarios de la matrice mobile
+
+La branche de préparation atteint 119 conversions, avec 777 fichiers
+JavaScript actifs contre 896 publiés. Le test du mana utilise le type
+de JSDOM installé dans le dossier qualité. Le rejeu Node garde cinq cas
+et 22 assertions. Les appels du moteur dans la matrice reprennent les
+six paramètres de la commande déclarée dans les types du moteur.
+
+Sous Chromium en français à 430 px, les deux passages avant et après
+conversion donnent des rapports identiques, géométrie comprise, sans
+anomalie. Les scénarios des troupes gardent 23 assertions sur cinq cas,
+la connexion 18 sur trois, les avis du salon 17 sur quatre, les résultats
+de combat 14 sur trois et la progression 12 sur trois. Deux cas de
+chargement restés en JavaScript ont également servi de témoins.
+Les compteurs des modules excluent les assertions communes du lanceur.
+Les références de style ont conservé les diagnostics hérités.
+TypeScript strict, lint, formatage et inventaire passent. Aucun des
+1 063 fichiers gelés ne change.
+
+Le compagnon sans identifiants, les textes éventuellement absents dans
+les assertions du ciblage et la taille de fenêtre nullable du chargement
+restent à traiter. Reprendre les contrats des autres parcours navigateur
+et les corrections du deuxième groupe DeepSeek, en cours sur `52777231607`
+au dernier contrôle. Il manque 31 conversions pour atteindre 150 avant
+qualification complète, publication groupée et vérification Safari.

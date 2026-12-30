@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
 
+import type { Page } from 'playwright'
+import type {} from './material-matrix-globals.d.mts'
+
 const attacker = { name: 'Sylvia', winner: false }
 const defender = { name: 'Orrin', winner: true }
 const loss = { id: 0, name: 'Pikeman', count: 15 }
@@ -37,7 +40,10 @@ export const battleResultScreenCases = [
   ],
 ]
 
-export async function assertBattleResultScreen(page, screen) {
+export async function assertBattleResultScreen(
+  page: Page,
+  screen: string,
+): Promise<void> {
   const result = page.locator('.battle-result')
   const losses = result.locator('.result-losses')
   await result.waitFor()
@@ -60,7 +66,10 @@ export async function assertBattleResultScreen(page, screen) {
   assert(await result.locator('[data-result-confirm]').isEnabled())
 }
 
-export async function assertBattleResultRemount(page, state) {
+export async function assertBattleResultRemount(
+  page: Page,
+  state: object,
+): Promise<void> {
   const panel = page.locator('.battle-result')
   const confirm = panel.locator('[data-result-confirm]')
   await confirm.tap()
@@ -74,6 +83,10 @@ export async function assertBattleResultRemount(page, state) {
   })
   await panel.waitFor({ state: 'detached' })
   await former.evaluate((button) => {
+    if (!(button instanceof HTMLButtonElement)) {
+      throw new Error('Missing confirmation button')
+    }
+
     button.disabled = false
     button.click()
   })

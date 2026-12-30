@@ -1842,7 +1842,7 @@
   "work/browser-tests/private-freeze-profile-e2e.mjs goonk/namedSteps": 1,
   "work/browser-tests/private-freeze-profile-e2e.mjs goonk/plainReturnedObjects": 14,
   "work/browser-tests/progression-layout-e2e.mjs goonk/plainReturnedObjects": 3,
-  "work/browser-tests/progression-screen-cases.mjs goonk/plainReturnedObjects": 1,
+  "work/browser-tests/progression-screen-cases.mts goonk/plainReturnedObjects": 1,
   "work/browser-tests/prototypes/troop-sheet/approaches/approaches.mjs goonk/namedConditions": 1,
   "work/browser-tests/prototypes/troop-sheet/approaches/layouts.mjs goonk/simpleReturns": 1,
   "work/browser-tests/purchase-resources-e2e.mjs goonk/namedConditions": 2,
