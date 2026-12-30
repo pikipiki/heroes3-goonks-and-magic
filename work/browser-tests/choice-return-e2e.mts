@@ -6,7 +6,10 @@ import {
 } from './engine-bridge-fixture.mjs'
 import { lobby, openLobby } from './lobby-visual-journey.mjs'
 
-const recordPresses = (context) =>
+import type { Browser, BrowserContext, Locator } from 'playwright-core'
+import type { LobbyJourney } from './lobby-visual-journey.mjs'
+
+const recordPresses = (context: BrowserContext) =>
   context.addInitScript(() => {
     let clicks = 0
     let requests = 0
@@ -31,7 +34,10 @@ const recordPresses = (context) =>
     )
   })
 
-function sharedPoint(first, second) {
+function sharedPoint(
+  first: Awaited<ReturnType<typeof visibleBox>>,
+  second: Awaited<ReturnType<typeof visibleBox>>,
+): { x: number; y: number } {
   const left = Math.max(first.x, second.x)
   const top = Math.max(first.y, second.y)
   const right = Math.min(first.right, second.right)
@@ -40,8 +46,12 @@ function sharedPoint(first, second) {
   return { x: (left + right) / 2, y: (top + bottom) / 2 }
 }
 
-async function returnFrom({ page, picker, start }, opener, language) {
-  const press = async (action) => {
+async function returnFrom(
+  { page, picker, start }: LobbyJourney,
+  opener: Locator,
+  language: string,
+): Promise<void> {
+  const press = async (action: () => Promise<void>): Promise<string> => {
     const before = await page.title()
     await action()
     return eventually(
@@ -62,15 +72,21 @@ async function returnFrom({ page, picker, start }, opener, language) {
   assert.match(report, / 0 fullscreen$/, 'Back only goes back')
 }
 
-const recordingBrowser = (browser) => ({
-  async newContext(options) {
+const recordingBrowser: (browser: Browser) => Pick<Browser, 'newContext'> = (
+  browser,
+) => ({
+  async newContext(options): Promise<BrowserContext> {
     const context = await browser.newContext(options)
     await recordPresses(context)
     return context
   },
 })
 
-async function run(browser, language, engine) {
+async function run(
+  browser: Browser,
+  language: string,
+  engine: string,
+): Promise<void> {
   const journey = await openLobby(recordingBrowser(browser), language)
   const { bridge, maps, own, page, start } = journey
   await bridge.replace({

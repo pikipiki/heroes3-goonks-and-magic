@@ -7,6 +7,9 @@ import {
   visibleBox,
 } from './engine-bridge-fixture.mjs'
 
+import type { Browser, Page, ViewportSize } from 'playwright-core'
+import type {} from '../../src/browser/engine-globals.d.mts'
+
 const viewports = [
   { width: 844, height: 390 },
   { width: 390, height: 844 },
@@ -29,7 +32,7 @@ const wording = {
 }
 const places = [0.1, 0.3, 0.5, 0.7, 0.9]
 
-const prepare = (page) =>
+const prepare = (page: Page) =>
   page.addInitScript(() => {
     sessionStorage.setItem('heroes-goonk.storage-failed', 'true')
     window.goonkHostedAlerts = {
@@ -49,7 +52,11 @@ const prepare = (page) =>
     )
   })
 
-async function openMenu(browser, viewport, language) {
+async function openMenu(
+  browser: Browser,
+  viewport: ViewportSize,
+  language: keyof typeof wording,
+): Promise<Page> {
   const context = await browser.newContext({
     viewport,
     hasTouch: true,
@@ -66,7 +73,10 @@ async function openMenu(browser, viewport, language) {
   return page
 }
 
-async function untilClicked(page, action) {
+async function untilClicked(
+  page: Page,
+  action: () => Promise<void>,
+): Promise<void> {
   const before = await page.title()
   await action()
   await eventually(
@@ -76,10 +86,15 @@ async function untilClicked(page, action) {
   )
 }
 
-async function run(browser, viewport, language) {
+async function run(
+  browser: Browser,
+  viewport: ViewportSize,
+  language: keyof typeof wording,
+): Promise<void> {
   const page = await openMenu(browser, viewport, language)
   const names = wording[language]
-  const button = (name) => page.getByRole('button', { name, exact: true })
+  const button = (name: string) =>
+    page.getByRole('button', { name, exact: true })
   const dialog = page.getByRole('dialog')
   const opener = button(names.server)
   await untilClicked(page, () => button(names.multiplayer).tap())
@@ -109,7 +124,7 @@ async function run(browser, viewport, language) {
 
 await forEachBrowser(async ({ name, browser }) => {
   for (const viewport of viewports)
-    for (const language of ['fr', 'en']) {
+    for (const language of ['fr', 'en'] satisfies (keyof typeof wording)[]) {
       const label = `${name} ${viewport.width}x${viewport.height} ${language}`
       await run(browser, viewport, language)
       console.log('PASS', label, 'one tap opens one panel')

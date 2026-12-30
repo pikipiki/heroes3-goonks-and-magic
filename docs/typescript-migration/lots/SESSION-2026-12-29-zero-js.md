@@ -4544,3 +4544,29 @@ split-button-opening-touch conserve sa référence d’un test et quatre
 assertions. Le contrôle source127 passe sans modifier SplitButton.
 Attendre la fin du groupe pour intégrer ses résultats sans doublon.
 Qualification, Pages et Safari restent à faire sur le lot complet.
+
+## P08/P09 — Gestes et retour au salon
+
+Sur `migration/p08-p09-apres-148-261230`, 96 conversions laissent
+654 fichiers actifs. Les 60 suites Vitest conservent 323 cas et
+1 755 assertions. Quatre outils de test partagés sont aussi convertis.
+Les dix-sept suites Node conservent 72 cas et 7 386 assertions.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre modules suivants
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. La galerie, le dialogue et les deux parcours de construction
+conservent 2 276 assertions sur Chromium et WebKit. Les parcours tactiles
+et le retour des sélecteurs en conservent 220. Les 768 tests Vitest ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Les sélecteurs restent en JavaScript. Le port de lobby-picker-layout-e2e
+conserve 1 792 assertions mais 37 images sur 84 dépassent les seuils.
+Deux exécutions du seul original divergent sur 67 images sur 84.
+Identifier l’état stable avant de reprendre ce port. Le test original
+lobby-visual-e2e échoue deux fois dans loadInFrench, bouton de chargement
+désactivé après la sélection. Aucun seuil ni scénario modifié.
+Le groupe 8 poursuit ses corrections dans 52849597123. Qualification,
+publication et Safari restent à faire après assemblage du lot.

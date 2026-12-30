@@ -15861,11 +15861,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/choice-return-e2e.mjs": {
-    "evidence": "work/browser-tests/lobby-visual-journey.mjs (import), run by hand; classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "work/browser-tests/combat-controls-hosted-cheats-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
@@ -16956,11 +16951,6 @@
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
     "role": "removed"
-  },
-  "work/browser-tests/tap-through-e2e.mjs": {
-    "evidence": "tests/quality/quality-journeys.sh (tap-through journey); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
   },
   "work/browser-tests/tavern-actions.mts": {
     "evidence": "work/browser-tests/tavern-screen-cases.mjs (import); classification evidence, execution proof separate",
@@ -23075,6 +23065,30 @@
       "originalSha256": "28de7034e40d5a1ec7565e19f4abd53a53ed4b61fce016224d94034caf11590f",
       "candidateSha256": "9976db1ec22bfee069573a8f394ba167ef41649cca535aa8c3d64ee484ac4f9a",
       "assertionTraceSha256": "fbc428e8e3368218fd95c1172835cc9de6189df93f4c6009997c1544ce902805"
+    }
+  },
+  "work/browser-tests/tap-through-e2e.mts": {
+    "evidence": "Rejeu Chromium et WebKit en français et anglais, 84 assertions identiques par navigateur.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/tap-through-e2e.mjs",
+    "guardedReplay": {
+      "tests": 2,
+      "originalSha256": "5053d16a900eeccc4c8cc5d660cc2e0f079680360ce8f30311492b92157f8940",
+      "candidateSha256": "fe8395b7b7850e24a5beeb76980853c315521390fc8c50aa1f9482bfb9ed2dd3",
+      "assertionTraceSha256": "9eae1f19ea3f8d62ced37fc961beeabd915f0be77a573e033888c0f950630ac5"
+    }
+  },
+  "work/browser-tests/choice-return-e2e.mts": {
+    "evidence": "Rejeu Chromium et WebKit en français et anglais, 26 assertions identiques par navigateur.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/choice-return-e2e.mjs",
+    "guardedReplay": {
+      "tests": 2,
+      "originalSha256": "057ff867d59991ef8c8adec0eeb9fa5bdc2274b9b1f15796ec288a0e96a408a7",
+      "candidateSha256": "cfc9e012c9b0c08d9b39522a05248362f9155d239c82aeea388a07b404c0eba4",
+      "assertionTraceSha256": "360c338949e08bfd82b79659cfdf248080fabdfe30c2abd9285b898beded400a"
     }
   }
 }
