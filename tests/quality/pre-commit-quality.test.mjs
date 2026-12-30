@@ -46,7 +46,7 @@ beforeEach(() => {
   write('web/formatted.mjs', 'export const roster = { alpha: 1 }\n')
   write(
     quality + '/eslint.config.mjs',
-    'export default [{files:["**/*.mjs"],rules:{"id-length":["error",{min:3}]}}]\n',
+    'export default [{files:["**/*.{mjs,mts}"],rules:{"id-length":["error",{min:3}]}}]\n',
   )
 
   for (const file of [
@@ -224,7 +224,7 @@ it('permits unchanged legacy timers and rejects a replacement at equal counts', 
 })
 
 it('allows initial native visibility suppressions only with unchanged application sources', () => {
-  const rule = 'tests/quality/no-hidden-native-ui.mjs'
+  const rule = 'tests/quality/no-hidden-native-ui.mts'
   const baseline = 'tests/quality/eslint-suppressions.json'
 
   write(rule, 'export default {}\n')

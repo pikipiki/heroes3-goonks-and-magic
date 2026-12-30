@@ -1391,9 +1391,6 @@
   "tests/quality/no-hidden-native-markup.mjs goonk/namedConditions": 1,
   "tests/quality/no-hidden-native-markup.mjs goonk/plainReturnedObjects": 4,
   "tests/quality/no-hidden-native-markup.mjs goonk/simpleReturns": 1,
-  "tests/quality/no-hidden-native-template.mjs goonk/simpleReturns": 1,
-  "tests/quality/no-hidden-native-ui.mjs goonk/namedConditions": 4,
-  "tests/quality/no-hidden-native-ui.mjs goonk/plainReturnedObjects": 2,
   "tests/quality/no-hidden-react-ui.mjs goonk/namedConditions": 3,
   "tests/quality/no-hidden-react-ui.mjs goonk/plainReturnedObjects": 5,
   "tests/quality/no-hidden-react-ui.mjs goonk/simpleReturns": 1,
@@ -2477,5 +2474,8 @@
   "tests/quality/visual-changes.mts goonk/explicitPredicates": 1,
   "tests/quality/offline-release-fixtures.mts goonk/plainReturnedObjects": 1,
   "tests/quality/hard-coded-values.mts goonk/plainReturnedObjects": 2,
-  "tests/quality/page-scripts.mts goonk/plainReturnedObjects": 2
+  "tests/quality/page-scripts.mts goonk/plainReturnedObjects": 2,
+  "tests/quality/no-hidden-native-template.mts goonk/simpleReturns": 1,
+  "tests/quality/no-hidden-native-ui.mts goonk/plainReturnedObjects": 2,
+  "tests/quality/no-hidden-native-ui.mts goonk/namedConditions": 4
 }

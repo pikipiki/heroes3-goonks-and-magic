@@ -3,7 +3,10 @@ import {
   createNativeMarkupRule,
 } from './no-hidden-native-markup.mjs'
 
-function branches(expression) {
+import type { Expression, Node } from 'estree'
+import type { ReadStaticMarkup } from './no-hidden-native-markup.mjs'
+
+function branches(expression: Node): Expression[] {
   if (expression.type === 'ConditionalExpression') {
     return [expression.consequent, expression.alternate]
   }
@@ -15,7 +18,10 @@ function branches(expression) {
   return []
 }
 
-function possibleText(expression, staticValue) {
+function possibleText(
+  expression: Expression,
+  staticValue: ReadStaticMarkup,
+): string[] {
   const result = staticValue(expression)
   if (result) return [String(result.value)]
   return branches(expression).flatMap((alternative) =>
@@ -23,7 +29,10 @@ function possibleText(expression, staticValue) {
   )
 }
 
-function hidesInterpolatedMarkup(expression, staticValue) {
+function hidesInterpolatedMarkup(
+  expression: Node | undefined,
+  staticValue: ReadStaticMarkup,
+): boolean {
   if (!expression || expression.type === 'SpreadElement') return false
   if (staticValue(expression)) return false
   if (expression.type !== 'TemplateLiteral') {
@@ -37,8 +46,8 @@ function hidesInterpolatedMarkup(expression, staticValue) {
     possibleText(part, staticValue),
   )
   const fixed = values.map((texts) => texts[0] ?? 'goonk-unknown')
-  const render = (replacements) =>
-    segments.reduce(
+  const render = (replacements: readonly string[]): string =>
+    segments.reduce<string>(
       (markup, segment, position) =>
         markup + segment + (replacements[position] ?? ''),
       '',

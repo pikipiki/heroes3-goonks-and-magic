@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { copyFileSync, mkdirSync, symlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { LINT_FIXTURE_SOURCES } from '../git-rename-test-fixtures.mts'
 
 const [workspace, rawDir] = process.argv.slice(2)
 const fixture = join(rawDir, 'checkout')
@@ -10,7 +11,7 @@ const baseline = quality + '/eslint-suppressions.json'
 const timer = quality + '/no-set-timeout.mts'
 const waits = quality + '/no-fixed-test-wait.mjs'
 const interactions = quality + '/test-interaction-policy.mjs'
-const visibility = quality + '/no-hidden-native-ui.mjs'
+const visibility = quality + '/no-hidden-native-ui.mts'
 const source = 'web/probe.mjs'
 const test = 'tests/probe.dom.test.mjs'
 const timerRule = 'goonk/no-set-timeout'
@@ -70,30 +71,7 @@ function run({ base, status, match, extra = [], loader }) {
 function setup() {
   mkdirSync(join(fixture, quality), { recursive: true })
   mkdirSync(join(fixture, 'web'))
-  for (const file of [
-    'lint.mjs',
-    'git-quality.mjs',
-    'migration-renames.mts',
-    'check-erased-module.mts',
-    'executable-module-tree.mts',
-    'rewrite-migration-imports.mts',
-    'eslint.config.mjs',
-    'jsx-a11y-props.mts',
-    'require-image-alt.mts',
-    'no-click-only-static-control.mts',
-    'icon-button-name.mts',
-    'test-interaction-policy.mjs',
-    'no-hidden-native-ui.mjs',
-    'no-hidden-native-markup.mjs',
-    'no-hidden-native-template.mjs',
-    'no-hidden-react-ui.mjs',
-    'dom-visibility.mjs',
-    'no-use-effect.mts',
-    'no-fixed-test-wait.mjs',
-    'no-set-timeout.mts',
-    'restrict-identifier.mjs',
-    'restrict-identifier.d.mts',
-  ]) {
+  for (const file of ['lint.mjs', ...LINT_FIXTURE_SOURCES]) {
     copyFileSync(join(workspace, quality, file), join(fixture, quality, file))
   }
   symlinkSync(

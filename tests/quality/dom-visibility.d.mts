@@ -5,7 +5,10 @@ interface HiddenDeclaration {
   line: number
 }
 
-export function isHiddenDeclaration(property: string, value: string): boolean
+export function isHiddenDeclaration(
+  property: string | null | undefined,
+  value: unknown,
+): boolean
 
 export function isHiddenStyleText(value: unknown): boolean
 

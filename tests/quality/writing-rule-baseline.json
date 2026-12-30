@@ -836,5 +836,7 @@
   "tests/quality/page-scripts.mts goonk/constantNames": 3,
   "tests/quality/page-scripts.mts curly": 3,
   "tests/quality/text-markup.mts goonk/constantNames": 5,
-  "tests/quality/text-markup.mts curly": 2
+  "tests/quality/text-markup.mts curly": 2,
+  "tests/quality/no-hidden-native-template.mts curly": 4,
+  "tests/quality/no-hidden-native-ui.mts curly": 4
 }

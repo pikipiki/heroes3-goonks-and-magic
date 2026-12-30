@@ -4,11 +4,31 @@ import { join } from 'node:path'
 const QUALITY = 'tests/quality'
 const NODE_MODULES = 'node_modules'
 
-export const RENAME_PROOF_SOURCES = [
+export const LINT_FIXTURE_SOURCES = [
+  'git-quality.mjs',
   'migration-renames.mts',
   'check-erased-module.mts',
   'executable-module-tree.mts',
   'rewrite-migration-imports.mts',
+  'eslint.config.mjs',
+  'dom-visibility.mjs',
+  'dom-visibility.d.mts',
+  'jsx-a11y-props.mts',
+  'require-image-alt.mts',
+  'no-click-only-static-control.mts',
+  'icon-button-name.mts',
+  'no-hidden-native-markup.mjs',
+  'no-hidden-native-markup.d.mts',
+  'no-hidden-native-template.mts',
+  'no-hidden-native-ui.mts',
+  'no-hidden-native-ui.types.mts',
+  'no-hidden-react-ui.mjs',
+  'no-fixed-test-wait.mjs',
+  'no-set-timeout.mts',
+  'no-use-effect.mts',
+  'test-interaction-policy.mjs',
+  'restrict-identifier.mjs',
+  'restrict-identifier.d.mts',
 ]
 
 export function linkFixtureDependencies(

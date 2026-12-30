@@ -11,8 +11,8 @@ import { ensure,bytes,sha256,hashFile,readJson,record,exactKeys,hashValid,canoni
 export const RULE_TARGETS=Object.freeze([
   'tests/quality/dom-visibility.mjs',
   'tests/quality/no-hidden-native-markup.mjs',
-  'tests/quality/no-hidden-native-template.mjs',
-  'tests/quality/no-hidden-native-ui.mjs',
+  'tests/quality/no-hidden-native-template.mts',
+  'tests/quality/no-hidden-native-ui.mts',
   'tests/quality/no-hidden-react-ui.mjs',
   'tests/quality/restrict-identifier.mjs',
   'tests/quality/test-interaction-policy.mjs',

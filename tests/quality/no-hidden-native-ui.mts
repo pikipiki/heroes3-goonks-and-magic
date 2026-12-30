@@ -1,21 +1,27 @@
 import { getPropertyName, getStaticValue } from '@eslint-community/eslint-utils'
 import { isHiddenDeclaration, isHiddenStyleText } from './dom-visibility.mjs'
 
+import type { Rule, Scope } from 'eslint'
+import type { Expression, MemberExpression, Node } from 'estree'
+import type { ReadStaticMarkup as ReadStatic } from './no-hidden-native-markup.mjs'
+import type { Report, StyleName } from './no-hidden-native-ui.types.mts'
+
 export default {
   meta: {
     type: 'problem',
     schema: [],
     messages: { hide: 'Remove inactive UI through the owner of the DOM node.' },
   },
-  create(context) {
-    const report = (node) => context.report({ node, messageId: 'hide' })
-    const scope = (node) => context.sourceCode.getScope(node)
-    const staticValue = (node) => getStaticValue(node, scope(node))
-    const propertyName = (node) => getPropertyName(node, scope(node))
-    const couldBeTruthy = (node) =>
+  create(context: Rule.RuleContext): Rule.RuleListener {
+    const report: Report = (node) => context.report({ node, messageId: 'hide' })
+    const scope = (node: Node): Scope.Scope => context.sourceCode.getScope(node)
+    const staticValue: ReadStatic = (node) => getStaticValue(node, scope(node))
+    const propertyName = (node: MemberExpression): StyleName =>
+      getPropertyName(node, scope(node))
+    const couldBeTruthy = (node: Node): boolean =>
       Boolean((staticValue(node) ?? { value: true }).value)
 
-    function mayHideWithStyle(property, value) {
+    function mayHideWithStyle(property: StyleName, value: Expression): boolean {
       const constant = staticValue(value)
       if (constant) {
         return property === 'cssText'
@@ -37,12 +43,12 @@ export default {
       return false
     }
 
-    function isStyle(node) {
+    function isStyle(node: Node): boolean {
       return node.type === 'MemberExpression' && propertyName(node) === 'style'
     }
 
     return {
-      AssignmentExpression(node) {
+      AssignmentExpression(node): void {
         if (node.left.type !== 'MemberExpression') return
         const property = propertyName(node.left)
         if (
@@ -53,7 +59,7 @@ export default {
           report(node)
         }
       },
-      CallExpression(node) {
+      CallExpression(node): void {
         if (node.callee.type !== 'MemberExpression') return
         const method = propertyName(node.callee)
         const [name, value] = node.arguments
@@ -89,4 +95,4 @@ export default {
       },
     }
   },
-}
+} satisfies Rule.RuleModule

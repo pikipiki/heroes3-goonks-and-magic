@@ -664,5 +664,10 @@
   "tests/quality/page-scripts.mts goonk/blankLines": 2,
   "tests/quality/text-markup.mts goonk/namedFunctions": 2,
   "tests/quality/text-markup.mts goonk/blankLines": 1,
-  "tests/quality/text-markup.mts func-style": 5
+  "tests/quality/text-markup.mts func-style": 5,
+  "tests/quality/no-hidden-native-template.mts goonk/blankLines": 8,
+  "tests/quality/no-hidden-native-template.mts func-style": 1,
+  "tests/quality/no-hidden-native-ui.mts goonk/namedFunctions": 3,
+  "tests/quality/no-hidden-native-ui.mts goonk/blankLines": 13,
+  "tests/quality/no-hidden-native-ui.mts func-style": 3
 }

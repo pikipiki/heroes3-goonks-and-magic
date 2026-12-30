@@ -16,11 +16,11 @@ export function signalProblems(
   previous?: Readonly<DiagnosticCounts>,
   label?: string,
 ): string[]
-export function countedFiles(
+export function countedFiles<Value>(
   directory: string,
-  count: CountDiagnostics,
+  count: (source: string, filePath: string) => Value,
   pattern?: RegExp,
-): DiagnosticCounts
+): Record<string, Value>
 export function countMigratedFiles(
   directory: string,
   count: CountDiagnostics,

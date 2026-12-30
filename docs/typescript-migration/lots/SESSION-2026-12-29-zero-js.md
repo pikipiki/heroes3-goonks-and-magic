@@ -2450,3 +2450,11 @@ quatre mesures de couverture atteignent 100 % pour chacun des trois
 modules. Le strict, les 62 AST et le périmètre passent. La préparation
 compte 981 fichiers JavaScript actifs. Les corrections DeepSeek de la
 vague 8 sont en cours.
+
+Deux règles de masquage natif passent en TypeScript. Les 241 cas
+concernés gardent leurs noms et résultats, avec 100 % de couverture
+sur les deux règles. Le cliquet tient compte de l’ancien chemin pour
+distinguer un renommage d’une première installation. Le test natif
+exerce les deux chemins. La préparation compte 64 ports et 979
+fichiers JavaScript actifs. Le rejeu authentifié du premier groupe
+de corrections de la vague 8 est en attente du reçu.

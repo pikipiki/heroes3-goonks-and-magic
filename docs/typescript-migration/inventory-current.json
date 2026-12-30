@@ -13613,17 +13613,19 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/no-hidden-native-template.mjs": {
+  "tests/quality/no-hidden-native-template.mts": {
     "control": "vitest",
     "evidence": "tests/quality/eslint.config.mjs:3 (import); tests/quality/no-hidden-native-template.test.mjs:3 (import); classification evidence, execution proof separate",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/no-hidden-native-template.mjs"
   },
-  "tests/quality/no-hidden-native-ui.mjs": {
+  "tests/quality/no-hidden-native-ui.mts": {
     "control": "vitest",
     "evidence": "tests/quality/eslint.config.mjs:4 (import); tests/quality/no-hidden-native-ui.test.mjs:3 (import); classification evidence, execution proof separate",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/no-hidden-native-ui.mjs"
   },
   "tests/quality/no-hidden-react-ui.mjs": {
     "control": "vitest",
