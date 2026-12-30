@@ -4,7 +4,20 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { expect, test, vi } from 'vitest'
 
-function completeMetrics() {
+interface CoverageMetric {
+  total: number
+  covered: number
+  pct: number
+}
+
+interface CoverageMetrics {
+  lines: CoverageMetric | undefined
+  statements: CoverageMetric | undefined
+  functions: CoverageMetric | undefined
+  branches: CoverageMetric | undefined
+}
+
+function completeMetrics(): CoverageMetrics {
   return {
     lines: { total: 1, covered: 1, pct: 100 },
     statements: { total: 1, covered: 1, pct: 100 },
@@ -13,7 +26,11 @@ function completeMetrics() {
   }
 }
 
-async function withFixture(metrics, verify, { useDefault = false } = {}) {
+async function withFixture(
+  metrics: CoverageMetrics,
+  verify: (load: () => Promise<unknown>) => Promise<void>,
+  { useDefault = false }: { useDefault?: boolean } = {},
+): Promise<void> {
   const directory = mkdtempSync(join(tmpdir(), 'coverage-contract-'))
   const previousArgv = process.argv
 
@@ -39,11 +56,14 @@ async function withFixture(metrics, verify, { useDefault = false } = {}) {
       )
 
       vi.doMock('node:fs', async (importOriginal) => {
-        const actual = await importOriginal()
+        const actual = await importOriginal<typeof import('node:fs')>()
 
         return {
           ...actual,
-          readFileSync(filename, encoding) {
+          readFileSync(
+            filename: Parameters<typeof actual.readFileSync>[0],
+            encoding: Parameters<typeof actual.readFileSync>[1],
+          ) {
             expect(filename).toEqual(expected)
             expect(encoding).toBe('utf8')
 

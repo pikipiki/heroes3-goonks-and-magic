@@ -87,6 +87,14 @@ export function currentReadabilityProblems(): Record<string, number> {
   return Object.fromEntries(counts)
 }
 
+function inheritedReadabilityRules(source: string, filePath: string): string[] {
+  const relevant = WRITTEN_DIRECTORIES.some((directory) =>
+    filePath.startsWith(directory + '/'),
+  )
+
+  return relevant ? readabilityProblems(source, filePath) : []
+}
+
 export function reportReadability(
   options: readonly string[],
   base: string | undefined,
@@ -96,6 +104,7 @@ export function reportReadability(
       baseline: READABILITY_BASELINE,
       label: 'readability problems',
       current: currentReadabilityProblems(),
+      inheritedRules: inheritedReadabilityRules,
     },
     options,
     base,

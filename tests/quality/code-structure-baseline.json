@@ -572,5 +572,11 @@
   "tests/quality/mobile-menus-and-map.dom.test.mjs goonk/blankLines": 1,
   "tests/quality/mobile-town-and-battle.dom.test.mjs goonk/blankLines": 1,
   "tests/quality/mobile-visibility-recovery.dom.test.mjs goonk/blankLines": 1,
-  "tests/quality/town-building-menu-list.dom.test.mjs goonk/blankLines": 1
+  "tests/quality/town-building-menu-list.dom.test.mjs goonk/blankLines": 1,
+  "tests/quality/screen-orders.test.mts func-style": 1,
+  "tests/quality/screen-orders.test.mts goonk/namedFunctions": 3,
+  "tests/quality/verify-coverage-contract.test.mts goonk/namedFunctions": 1,
+  "tests/quality/visual-matrix-report-extra.test.mts id-length": 1,
+  "tests/quality/visual-queue-store-extra.test.mts id-length": 2,
+  "tests/quality/visual-tooling-graph-discovery.test.mts id-length": 2
 }

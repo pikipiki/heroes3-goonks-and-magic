@@ -10,11 +10,29 @@ import { join } from 'node:path'
 import { expect, test, vi } from 'vitest'
 import { lockRun, nextJob, requeue } from './visual/queue-store.mjs'
 
-function job(jobId, status = 'pending', needs = []) {
+type Job = {
+  id: string
+  status: string
+  needs: string[]
+  history: never[]
+  attempts: number
+}
+
+type LockScenario = (
+  directory: string,
+  filename: string,
+  otherProcess: number,
+) => void
+
+function job(
+  jobId: string,
+  status: string = 'pending',
+  needs: string[] = [],
+): Job {
   return { id: jobId, status, needs, history: [], attempts: 2 }
 }
 
-function withLock(run) {
+function withLock(run: LockScenario): void {
   const directory = mkdtempSync(join(tmpdir(), 'quality-queue-extra-'))
 
   try {
@@ -89,7 +107,7 @@ test('requeue propagates downstream through skipped jobs in reverse order', () =
   const unrelated = job('unrelated', 'skipped')
   const queue = { jobs: [third, second, first, unrelated] }
 
-  expect(requeue(queue, (entry) => entry.id === 'first')).toBe(3)
+  expect(requeue(queue, (entry: Job) => entry.id === 'first')).toBe(3)
 
   for (const entry of [first, second, third]) {
     expect(entry.status).toBe('pending')

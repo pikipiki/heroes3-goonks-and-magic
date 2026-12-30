@@ -222,6 +222,7 @@ async function review(input: string, output: string): Promise<void> {
             entry.input_path,
             entry.output_path,
             source,
+            entry.source,
           )
     reviewed.push({
       module: entry.module,

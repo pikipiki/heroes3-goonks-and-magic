@@ -23,7 +23,9 @@ function screenshot() {
   return PNG.sync.write(image)
 }
 
-async function withOutput(run) {
+async function withOutput(
+  run: (output: string) => Promise<void> | void,
+): Promise<void> {
   const output = await mkdtemp(join(tmpdir(), 'quality-matrix-extra-'))
 
   try {
@@ -36,7 +38,7 @@ async function withOutput(run) {
 }
 
 test('rejects missing and unexpected matrix screenshots before comparison', async () => {
-  await withOutput(async (output) => {
+  await withOutput(async (output: string) => {
     const recaptureCandidate = vi.fn()
     const recaptureReference = vi.fn()
     const image = screenshot()
@@ -61,7 +63,7 @@ test('rejects missing and unexpected matrix screenshots before comparison', asyn
 })
 
 test('records matching screenshots without differences or fresh captures', async () => {
-  await withOutput(async (output) => {
+  await withOutput(async (output: string) => {
     const recaptureCandidate = vi.fn()
     const recaptureReference = vi.fn()
     const image = screenshot()

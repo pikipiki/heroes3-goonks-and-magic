@@ -2251,3 +2251,18 @@ strict qualité, les signaux du navigateur et G0 passent. Aucun
 fichier gelé n’a changé. L’inventaire préparé compte 1038 fichiers
 JavaScript actifs. Rejouer les deux témoins visuels avec les trois
 variantes mobiles lors de la qualification de ce lot.
+
+## Report de style P08/P09
+
+La mesure du prédécesseur actif sous l’extension TypeScript virtuelle
+sert aux passes mécanique et DeepSeek. Le contrôle Git recalcule les
+droits de report sur les seules paires à AST exécutable vérifié.
+La commande du registre de style est dans le point d’entrée.
+Le premier passage de la sixième vague a été relu avec ce filtre
+sans nouvel envoi. Sept offres franchissent les contrôles statiques.
+Le rejeu exact conserve cinq ports et écarte les deux autres.
+Les cinq ports sont intégrés dans la branche de préparation. La
+sixième vague poursuit la réconciliation des groupes existants.
+Le prompt des trois vagues suivantes demande le typage strict et
+laisse le style hérité au contrôle public. Le relais est groupé
+et les prochaines publications visent 150 à 200 ports validés.

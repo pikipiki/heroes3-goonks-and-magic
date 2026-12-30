@@ -4,6 +4,29 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## P08/P09 — report du style hérité
+
+Le contrôle mesure les diagnostics de style du JavaScript sous
+l’extension TypeScript virtuelle avant la passe mécanique ou la revue
+DeepSeek. La CI recalcule ce niveau depuis le prédécesseur actif,
+avec un renommage et un AST exécutable vérifiés. Après indexation des
+renommages, lancer depuis `tests/quality/` la commande
+`QUALITY_BASE=<base-du-lot> node check-browser-signals.mts --transfer-migration-style`.
+Indexer ensuite les références recalculées. Le total de style est
+comparé au total virtuel de la base et peut uniquement diminuer.
+Les nouveaux fichiers partent de zéro. Les règles propres aux
+annotations, les contrôles de sûreté et le rejeu exact restent bloquants.
+
+DeepSeek ajoute les types stricts, les types de retour explicites
+et les imports de types groupés. Les groupes font huit appels en
+parallèle dans le lanceur normal, avec au plus deux corrections par
+fichier. Rejouer les réponses avant toute nouvelle demande et ne pas
+reprendre les envois refusés par le contrôle automatique. Regrouper
+environ 150 à 200 ports validés par qualification et par publication.
+Mettre à jour le relais à la clôture du lot ou de la vague, puis
+vérifier GitHub Pages et Safari. Les offres qui passent le rejeu et
+les contrôles entrent dans le lot sur la foi de leurs résultats.
+
 ## Préparation du prochain lot P09
 
 Le budget de performance des combats et le harnais qui transmet

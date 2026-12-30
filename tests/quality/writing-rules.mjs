@@ -94,12 +94,22 @@ export const currentWritingProblems = () =>
       ),
   )
 
+function inheritedWritingRules(source, filePath) {
+  const relevantFolder = writtenFolders.some((folder) =>
+    filePath.startsWith(folder + '/'),
+  )
+  if (!typedSource.test(filePath) || !relevantFolder) return []
+
+  return writingProblems(source, filePath).map(({ ruleId }) => ruleId)
+}
+
 export const reportWritingRules = (options, base) =>
   reportCounts(
     {
       baseline: writingBaseline,
       label: 'writing rule problems',
       current: currentWritingProblems(),
+      inheritedRules: inheritedWritingRules,
     },
     options,
     base,

@@ -6,6 +6,7 @@ import {
   lintMechanicalCandidate,
   mechanicalLint,
 } from './mechanical-candidate-lint.mts'
+import { inheritedStyleBaseline } from './migration-style.mts'
 import { virtualProject } from './mechanical-typescript-project.mts'
 
 import type { CompilerOptions } from 'typescript'
@@ -117,6 +118,15 @@ test('locates repository rule failures without changing historical allowances', 
     candidate,
   )
 
+  const migrated = await lintMechanicalCandidate(
+    lint,
+    SOURCE,
+    TARGET,
+    candidate,
+    candidate,
+  )
+
+  expect(migrated).toEqual([])
   expect(problems).toContain(
     SOURCE + ' goonk/namedFunctions: 1 lint problems, 0 allowed',
   )
@@ -126,4 +136,23 @@ test('locates repository rule failures without changing historical allowances', 
   expect(historical).not.toContainEqual(
     expect.stringContaining('goonk/namedFunctions'),
   )
+})
+
+test('caps inherited style by rule and maintains the TypeScript requirements', () => {
+  const prior = {
+    [SOURCE + ' id-length']: 2,
+    [SOURCE + ' goonk/blankLines']: 1,
+  }
+  const virtual = [
+    'id-length',
+    'goonk/namedFunctions',
+    'goonk/groupedTypeImports',
+    '@typescript-eslint/explicit-function-return-type',
+    null,
+  ]
+
+  expect(inheritedStyleBaseline(prior, SOURCE, virtual)).toEqual({
+    ...prior,
+    [SOURCE + ' goonk/namedFunctions']: 1,
+  })
 })

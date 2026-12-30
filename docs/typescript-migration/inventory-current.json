@@ -4686,7 +4686,7 @@
   },
   "src/browser/engine/order-wait.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/screen-orders.test.mjs",
+    "evidence": "tests/quality/screen-orders.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6246,7 +6246,7 @@
   },
   "src/browser/screen-orders.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/screen-orders.test.mjs",
+    "evidence": "tests/quality/screen-orders.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -13469,6 +13469,12 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/migration-style.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/mechanical-candidate-lint.test.mts",
+    "owner": "quality",
+    "role": "active_tool"
+  },
   "tests/quality/naming-rules.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/writing-rules.mjs:5 (import); classification evidence, execution proof separate",
@@ -14263,10 +14269,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/screen-orders.test.mjs": {
+  "tests/quality/screen-orders.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/screen-orders.test.mjs"
   },
   "tests/quality/script-concealment.mjs": {
     "control": "vitest",
@@ -15026,10 +15033,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/verify-coverage-contract.test.mjs": {
+  "tests/quality/verify-coverage-contract.test.mts": {
     "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/verify-coverage-contract.test.mjs"
   },
   "tests/quality/verify-coverage.mjs": {
     "control": "vitest",
@@ -15088,10 +15096,11 @@
     "owner": "migration",
     "role": "active_test"
   },
-  "tests/quality/visual-matrix-report-extra.test.mjs": {
+  "tests/quality/visual-matrix-report-extra.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs Node discovery; targeted synthetic fixtures; remote execution pending",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/visual-matrix-report-extra.test.mjs"
   },
   "tests/quality/visual-matrix-report.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -15118,10 +15127,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/visual-queue-store-extra.test.mjs": {
+  "tests/quality/visual-queue-store-extra.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs Node discovery; targeted synthetic fixtures; remote execution pending",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/visual-queue-store-extra.test.mjs"
   },
   "tests/quality/visual-queue.mjs": {
     "control": "vitest",
@@ -15149,10 +15159,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/visual-tooling-graph-discovery.test.mjs": {
+  "tests/quality/visual-tooling-graph-discovery.test.mts": {
     "evidence": "generic characterization or authentic coverage replay contract; cumulative qualification pending",
     "owner": "migration",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/visual-tooling-graph-discovery.test.mjs"
   },
   "tests/quality/visual-workspace-cache-base.test.mjs": {
     "evidence": "generic characterization with independent CI proof; cumulative qualification pending",

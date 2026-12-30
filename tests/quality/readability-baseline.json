@@ -1486,7 +1486,6 @@
   "tests/quality/troop-deployment-panel.dom.test.mjs goonk/plainReturnedObjects": 3,
   "tests/quality/troop-panels.dom.test.mjs goonk/plainReturnedObjects": 3,
   "tests/quality/ui-battle-losses.dom.test.mjs goonk/plainReturnedObjects": 11,
-  "tests/quality/verify-coverage-contract.test.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/verify-coverage.mjs goonk/namedConditions": 1,
   "tests/quality/visual-changes.mjs goonk/explicitPredicates": 1,
   "tests/quality/visual-dependency-map-edge.test.mjs goonk/plainReturnedObjects": 1,
@@ -1500,7 +1499,6 @@
   "tests/quality/visual-planner-contract.test.mjs goonk/namedSteps": 1,
   "tests/quality/visual-planner-contract.test.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/visual-planner-contract.test.mjs goonk/simpleReturns": 1,
-  "tests/quality/visual-queue-store-extra.test.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/visual-queue.mjs goonk/explicitPredicates": 2,
   "tests/quality/visual-queue.mjs goonk/namedSteps": 1,
   "tests/quality/visual-queue.mjs goonk/simpleReturns": 1,
@@ -2477,5 +2475,7 @@
   "work/browser-tests/wog-whirlpool-exit-native-e2e.mjs goonk/namedConditions": 4,
   "work/browser-tests/wog-xp-active-power-native-e2e.mjs goonk/namedConditions": 2,
   "work/browser-tests/wog-xp-active-power-native-e2e.mjs goonk/plainReturnedObjects": 2,
-  "work/browser-tests/worker-coverage.mjs goonk/plainReturnedObjects": 1
+  "work/browser-tests/worker-coverage.mjs goonk/plainReturnedObjects": 1,
+  "tests/quality/verify-coverage-contract.test.mts goonk/plainReturnedObjects": 1,
+  "tests/quality/visual-queue-store-extra.test.mts goonk/plainReturnedObjects": 1
 }

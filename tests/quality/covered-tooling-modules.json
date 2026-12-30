@@ -113,6 +113,7 @@
   "tests/quality/mechanical-node-outcomes.mts",
   "tests/quality/lint.mjs",
   "tests/quality/local-check-workspace.mts",
+  "tests/quality/migration-style.mts",
   "tests/quality/naming-rules.mjs",
   "tests/quality/nested-function-rules.mts",
   "tests/quality/no-fixed-test-wait.mjs",
