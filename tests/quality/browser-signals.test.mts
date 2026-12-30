@@ -9,7 +9,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
-const checkout = vi.hoisted(() => ({
+import { required } from '../../src/browser/required-value.mts'
+import type { SignalCheckout } from './browser-signals.test.types.mts'
+import type { GitArguments } from './page-scripts.test.types.mts'
+
+const checkout = vi.hoisted((): SignalCheckout => ({
   repository: '',
   git: undefined,
   renames: new Map(),
@@ -19,7 +23,7 @@ vi.mock('./git-quality.mjs', () => ({
   get repository() {
     return checkout.repository
   },
-  git: (args) => checkout.git(args),
+  git: (args: GitArguments) => required(checkout.git, 'git')(args),
 }))
 
 vi.mock(import('./migration-renames.mts'), async (load) => ({
@@ -40,10 +44,10 @@ const quiet = 'tests/quality/quiet.mjs'
 const base = 'a'.repeat(40)
 const migrationRegistry = 'docs/typescript-migration/inventory-current.json'
 
-const writeReference = (counts) =>
+const writeReference = (counts: Record<string, number>) =>
   writeFileSync(checkout.repository + signalBaseline, JSON.stringify(counts))
 
-const readReference = () =>
+const readReference = (): unknown =>
   JSON.parse(readFileSync(checkout.repository + signalBaseline, 'utf8'))
 
 beforeEach(() => {
@@ -56,7 +60,7 @@ beforeEach(() => {
   writeFileSync(checkout.repository + migrationRegistry, '{}')
   writeFileSync(checkout.repository + dispatching, 'icon.dispatchEvent(load)\n')
   writeFileSync(checkout.repository + quiet, 'export const quiet = 1\n')
-  checkout.git = vi.fn(([action]) =>
+  checkout.git = vi.fn(([action]: GitArguments) =>
     action === 'ls-files'
       ? `${dispatching}\0${quiet}\0${signalBaseline}\0`
       : '',
@@ -140,7 +144,7 @@ it('reports a new signal and accepts the recorded count', () => {
 it('compares the reference with the previous revision', () => {
   writeReference({ [dispatching]: 1 })
 
-  const listFiles = checkout.git
+  const listFiles = required(checkout.git, 'git')
 
   checkout.git = ([action, target]) => {
     if (action === 'show') return '{}'
@@ -223,7 +227,7 @@ it('writes only measured style for verified renames and rejects new debt', () =>
   }
   writeReference({ [original + ' goonk/blankLines']: 1 })
 
-  function inheritedRules(source, path) {
+  function inheritedRules(source: string, path: string): string[] {
     const expectedSource = source.includes('app') && path === target
 
     return expectedSource ? ['id-length'] : []

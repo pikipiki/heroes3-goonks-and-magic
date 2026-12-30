@@ -34,7 +34,7 @@
   "tests/quality/mobile-hero-carousel.dom.test.mjs": 2,
   "tests/quality/mobile-map-preview.dom.test.mjs": 1,
   "tests/quality/mobile-menus-and-map.dom.test.mjs": 3,
-  "tests/quality/mobile-portrait-assets.dom.test.mjs": 1,
+  "tests/quality/mobile-portrait-assets.dom.test.mts": 1,
   "tests/quality/mobile-town-command-guards.dom.test.mts": 1,
   "tests/quality/mobile-user-fixtures.mts": 2,
   "tests/quality/mobile-viewport-compatibility.dom.test.mts": 2,

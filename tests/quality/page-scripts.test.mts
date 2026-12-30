@@ -9,17 +9,23 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
-const checkout = vi.hoisted(() => ({ repository: '', git: undefined }))
+import { required } from '../../src/browser/required-value.mts'
+import type { Checkout, GitArguments } from './page-scripts.test.types.mts'
+
+const checkout = vi.hoisted((): Checkout => ({
+  repository: '',
+  git: undefined,
+}))
 
 vi.mock('./git-quality.mjs', () => ({
   get repository() {
     return checkout.repository
   },
-  git: (args) => checkout.git(args),
+  git: (args: GitArguments) => required(checkout.git, 'git')(args),
 }))
 
 vi.mock('./migration-renames.mts', async (importOriginal) => ({
-  ...(await importOriginal()),
+  ...(await importOriginal<typeof import('./migration-renames.mts')>()),
   verifiedMigrationRenames: () => new Map(),
 }))
 
@@ -31,10 +37,10 @@ const registry = 'docs/typescript-migration/inventory-current.json'
 const typed = 'work/browser-tests/scripted-e2e.mts'
 const base = 'a'.repeat(40)
 
-const writeReference = (counts) =>
+const writeReference = (counts: Record<string, number>) =>
   writeFileSync(checkout.repository + scriptBaseline, JSON.stringify(counts))
 
-const readReference = () =>
+const readReference = (): unknown =>
   JSON.parse(readFileSync(checkout.repository + scriptBaseline, 'utf8'))
 
 beforeEach(() => {
@@ -52,7 +58,7 @@ beforeEach(() => {
     "const markup = '<script>document.title</script>'\n",
   )
   writeFileSync(checkout.repository + registry, '{}')
-  checkout.git = vi.fn(([action]) =>
+  checkout.git = vi.fn(([action]: GitArguments) =>
     action === 'ls-files' ? `${scripted}\0` : '',
   )
   vi.spyOn(console, 'error').mockImplementation(() => {})

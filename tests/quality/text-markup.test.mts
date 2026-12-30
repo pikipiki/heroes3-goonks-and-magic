@@ -9,13 +9,20 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
-const checkout = vi.hoisted(() => ({ repository: '', files: [] }))
+import type { Mock } from 'vitest'
+
+declare const console: { error: Mock<(...values: unknown[]) => void> }
+
+const checkout = vi.hoisted((): { repository: string; files: string[] } => ({
+  repository: '',
+  files: [],
+}))
 
 vi.mock('./git-quality.mjs', () => ({
   get repository() {
     return checkout.repository
   },
-  git: ([, , , directory]) =>
+  git: ([, , , directory]: [string, string, string, string]) =>
     checkout.files.filter((file) => file.startsWith(directory)).join('\0'),
 }))
 
@@ -25,7 +32,7 @@ const { countTextMarkup, markupBaseline, reportTextMarkup } =
 const source = 'src/browser/tavern.mts'
 const handwritten = 'web/mobile.mjs'
 
-const writeReference = (counts) =>
+const writeReference = (counts: Record<string, number>) =>
   writeFileSync(checkout.repository + markupBaseline, JSON.stringify(counts))
 
 beforeEach(() => {

@@ -4,6 +4,8 @@ import { screen } from 'storybook/test'
 import { setupArmyEquipment } from './hero-equipment-army-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mts'
 
+import { required } from '../../src/browser/required-value.mts'
+
 const armyTab = /^(?:Army|Armée) · /u
 const detailsButton = /(?:Details|Fiche)$/u
 const manageButton = /^(?:Manage troop|Gérer la troupe)$/u
@@ -18,7 +20,11 @@ it.each(['en', 'fr'])(
     const { panel, equipment, command, onManage, onUpgradeAll } =
       setupArmyEquipment(language)
 
-    const makeState = (owned, turn, slots) => ({
+    const makeState = (
+      owned: boolean,
+      turn: boolean,
+      slots: (typeof pikeman)[],
+    ) => ({
       mode: 'hero',
       turn,
       heroWindow: { id: 5, name: 'Orrin', owned },
@@ -29,10 +35,12 @@ it.each(['en', 'fr'])(
     const archer = { id: 2, name: 'Archer', count: 4 }
     const player = playerControls(panel)
 
-    const slot = (number) => armySlots()[number]
+    const slot = (number: number) => required(armySlots()[number], 'army slot')
 
     const split = () =>
-      screen.getByRole('checkbox', { name: /^(?:Split|Scinder)$/u })
+      screen.getByRole<HTMLInputElement>('checkbox', {
+        name: /^(?:Split|Scinder)$/u,
+      })
 
     const manage = () => player.findButton(manageButton)
 
@@ -55,7 +63,14 @@ it.each(['en', 'fr'])(
     equipment.update(makeState(true, false, [pikeman, archer]))
 
     expect(slot(0).getAttribute('aria-pressed')).toBe('true')
-    expect(manage().disabled).toBe(true)
+
+    const readOnlyControl = manage()
+
+    if (readOnlyControl === null) {
+      throw new Error('Missing management button')
+    }
+
+    expect(readOnlyControl.disabled).toBe(true)
     expect(split().disabled).toBe(true)
 
     await player.user.click(slot(1))
@@ -67,14 +82,20 @@ it.each(['en', 'fr'])(
 
     equipment.update(makeState(true, true, [pikeman, archer]))
 
-    expect(manage().disabled).toBe(false)
+    const ownedControl = manage()
+
+    if (ownedControl === null) {
+      throw new Error('Missing management button')
+    }
+
+    expect(ownedControl.disabled).toBe(false)
     expect(split().disabled).toBe(false)
 
-    await player.user.click(manage())
+    await player.user.click(required(manage(), 'management button'))
 
     expect(onManage).toHaveBeenCalledExactlyOnceWith(5, 1)
 
-    const oldManage = manage()
+    const oldManage = required(manage(), 'previous management button')
 
     expect(document.activeElement).toBe(oldManage)
 
@@ -95,7 +116,14 @@ it.each(['en', 'fr'])(
     equipment.update(makeState(true, true, []))
 
     expect(inspect().disabled).toBe(true)
-    expect(manage().disabled).toBe(true)
+
+    const emptyControl = manage()
+
+    if (emptyControl === null) {
+      throw new Error('Missing management button')
+    }
+
+    expect(emptyControl.disabled).toBe(true)
     expect(split().disabled).toBe(true)
     expect(slot(1)).toHaveAccessibleName(
       language === 'fr' ? 'Emplacement libre #2' : 'Empty slot #2',
@@ -119,6 +147,11 @@ it('waits for the native army before offering inspection and troop management', 
   await player.press(armyTab)
 
   const [firstSlot] = armySlots()
+
+  if (firstSlot === undefined) {
+    throw new Error('Missing army slot')
+  }
+
   const inspect = player.button(detailsButton)
   const manage = player.button(manageButton)
   const upgrade = player.button(upgradeButton)
@@ -168,6 +201,10 @@ it('moves a selected troop into a free slot in the owned army', async () => {
 
   const [source, destination] = armySlots()
 
+  if (source === undefined || destination === undefined) {
+    throw new Error('Missing army slot')
+  }
+
   await player.user.click(source)
   await player.user.click(destination)
 
@@ -199,6 +236,10 @@ it('restores the original army after an unchanged native response rejects a move
 
   const [source, destination] = armySlots()
 
+  if (source === undefined || destination === undefined) {
+    throw new Error('Missing army slot')
+  }
+
   await player.user.click(source)
   await player.user.click(destination)
 
@@ -225,6 +266,10 @@ it('shows empty army slots while waiting for the hero record', async () => {
 
   const [slot] = armySlots()
 
+  if (slot === undefined) {
+    throw new Error('Missing army slot')
+  }
+
   await player.user.click(slot)
 
   expect(slot).toHaveAccessibleName('Empty slot #1')
@@ -238,6 +283,10 @@ it('shows empty army slots while waiting for the hero record', async () => {
   })
 
   const [readySlot] = armySlots()
+
+  if (readySlot === undefined) {
+    throw new Error('Missing army slot')
+  }
 
   expect(readySlot).toHaveAccessibleName('Pikeman × 10')
   expect(readySlot.ariaPressed).toBe('false')

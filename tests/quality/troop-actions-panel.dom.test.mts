@@ -2,9 +2,9 @@ import { screen, userEvent, within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 
 const decodes = vi.hoisted(() => {
-  const failures = []
+  const failures: Promise<never>[] = []
 
-  HTMLImageElement.prototype.decode = function decode() {
+  HTMLImageElement.prototype.decode = function decode(): Promise<never> {
     const failure = Promise.reject(new Error('decode'))
 
     failures.push(failure)
@@ -19,6 +19,8 @@ import { createTroopActions } from '../../web/troop-actions.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { controlNetworkLimits, passLimits } from './network-limit-fixture.mts'
 
+import type { TroopState } from './troop-actions-panel.dom.test.types.mts'
+
 afterEach(() => {
   vi.restoreAllMocks()
   installScreenComponents().dispose()
@@ -28,7 +30,7 @@ afterEach(() => {
 const troopDialogs = () =>
   screen.queryAllByRole('dialog', { name: 'Manage troop' })
 
-const state = (turn = true) => ({
+const state = (turn = true): TroopState => ({
   mode: 'hero',
   turn,
   armies: [
@@ -65,6 +67,11 @@ it('keeps an unchanged panel, ignores stray clicks and closes on turn end', asyn
   actions.show(4, 1)
 
   const [panel] = troopDialogs()
+
+  if (panel === undefined) {
+    throw new Error('Missing troop panel')
+  }
+
   const unit = within(panel).getByRole('article')
 
   expect(unit.textContent).toContain('× 3')
@@ -107,14 +114,20 @@ it('ends dismissal on a synchronous engine receipt before opening the next confi
 
   const user = userEvent.setup()
 
-  const confirmDismissal = async (slot) => {
+  const confirmDismissal = async (slot: number): Promise<HTMLElement> => {
     actions.show(4, slot)
 
     const [panel] = troopDialogs()
 
+    if (panel === undefined) {
+      throw new Error('Missing dismissal panel')
+    }
+
     await user.click(within(panel).getByRole('button', { name: /^Dismiss/u }))
     await user.click(
-      within(panel).getByRole('button', { name: 'Dismiss permanently' }),
+      within(panel).getByRole<HTMLButtonElement>('button', {
+        name: 'Dismiss permanently',
+      }),
     )
 
     return panel
@@ -135,7 +148,9 @@ it('ends dismissal on a synchronous engine receipt before opening the next confi
     'Waiting for the game…',
   )
   expect(
-    within(panel).getByRole('button', { name: 'Dismiss permanently' }).disabled,
+    within(panel).getByRole<HTMLButtonElement>('button', {
+      name: 'Dismiss permanently',
+    }).disabled,
   ).toBe(true)
 
   await passLimits(limits)

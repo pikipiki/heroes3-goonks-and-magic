@@ -9,6 +9,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
 
+import type {
+  InspectionFixture,
+  ScreenMap,
+} from './visual-inspect-contract.test.types.mts'
+
 const hooks = vi.hoisted(() => ({
   plan: vi.fn(),
   cache: vi.fn(),
@@ -18,7 +23,7 @@ const hooks = vi.hoisted(() => ({
 vi.mock('./visual/planner.mjs', () => ({ planRun: hooks.plan }))
 vi.mock('./visual/workspace.mjs', () => ({ cacheRoot: hooks.cache }))
 vi.mock('./visual/dependency-map.mjs', () => ({
-  openDependencyMap: (data) => ({
+  openDependencyMap: (data: ScreenMap) => ({
     screens: new Map(
       data.screens.map((entry) => [
         entry.key,
@@ -36,14 +41,14 @@ vi.mock('./visual/duplicates.mjs', () => ({
   discardedCaptures: () => ['discarded'],
   pixelDuplicates: hooks.pixels,
   renderDuplicates: () => '# Report',
-  repeatedWorkflowSteps: (content) => [content],
+  repeatedWorkflowSteps: (content: string) => [content],
 }))
 
 import { duplicates, explain, show } from './visual/inspect.mjs'
 
-const directories = []
+const directories: string[] = []
 
-function fixture() {
+function fixture(): InspectionFixture {
   const root = mkdtempSync(join(tmpdir(), 'inspect-contract-'))
 
   directories.push(root)
@@ -58,11 +63,11 @@ function fixture() {
   return { root, baselineDir, output }
 }
 
-function queue(root, data) {
+function queue(root: string, data: unknown): void {
   writeFileSync(join(root, 'queue.json'), JSON.stringify(data))
 }
 
-function messages(output) {
+function messages(output: InspectionFixture['output']): string {
   return output.mock.calls.flat().join('\n')
 }
 
@@ -205,8 +210,14 @@ it('writes equivalent machine-readable and human-readable duplicate reports with
   })
   await duplicates({}, root)
 
-  expect(
-    JSON.parse(readFileSync(join(root, 'duplicates.json'), 'utf8')).pixels,
-  ).toBeNull()
+  const duplicateReport: unknown = JSON.parse(
+    readFileSync(join(root, 'duplicates.json'), 'utf8'),
+  )
+
+  if (!(duplicateReport instanceof Object) || !('pixels' in duplicateReport)) {
+    throw new Error('Missing duplicate pixel report')
+  }
+
+  expect(duplicateReport.pixels).toBeNull()
   expect(messages(output)).toContain('Rapport :')
 })

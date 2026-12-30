@@ -5,6 +5,8 @@ import {
   runWithBrowserRetry,
 } from '../../work/browser-tests/retry-browser-crash.mts'
 
+import type { BrowserRetrySpawn } from '../../work/browser-tests/retry-browser-crash.types.mts'
+
 const crash = {
   status: 1,
   stderr:
@@ -22,9 +24,13 @@ test('uses the migrated TypeScript path when an old shell entry point remains', 
       import.meta.url,
     ),
   )
-  const spawn = vi.fn(() => ({ status: 0 }))
+  const spawn = vi.fn<BrowserRetrySpawn>(() => ({ status: 0 }))
 
   runWithBrowserRetry(legacy, [], spawn)
+
+  if (spawn.mock.calls[0] === undefined) {
+    throw new Error('Missing browser invocation')
+  }
 
   expect(spawn.mock.calls[0][1]).toEqual([typed])
   expect(browserScript(typed)).toBe(typed)
@@ -32,7 +38,7 @@ test('uses the migrated TypeScript path when an old shell entry point remains', 
 })
 
 test('runs a passing browser test once', () => {
-  const spawn = vi.fn(() => ({ status: 0, stderr: '' }))
+  const spawn = vi.fn<BrowserRetrySpawn>(() => ({ status: 0, stderr: '' }))
 
   const previous = process.env.NODE_OPTIONS
 
@@ -41,7 +47,17 @@ test('runs a passing browser test once', () => {
   try {
     expect(runWithBrowserRetry('test.mjs', ['--flag'], spawn)).toBe(0)
     expect(spawn).toHaveBeenCalledOnce()
+
+    if (spawn.mock.calls[0] === undefined) {
+      throw new Error('Missing browser invocation')
+    }
+
     expect(spawn.mock.calls[0][1]).toEqual(['test.mjs', '--flag'])
+
+    if (spawn.mock.calls[0][2].env === undefined) {
+      throw new Error('Missing browser environment')
+    }
+
     expect(spawn.mock.calls[0][2].env.NODE_OPTIONS).toMatch(
       /^--no-warnings --import=file:.*register-migrated-fixtures\.mts$/u,
     )
@@ -68,12 +84,15 @@ test('runs the test a second time only after a browser crash', () => {
   expect(runWithBrowserRetry('test.mjs', [], twice)).toBe(1)
   expect(twice).toHaveBeenCalledTimes(2)
 
-  const assertion = vi.fn(() => ({ status: 1, stderr: 'AssertionError' }))
+  const assertion = vi.fn<BrowserRetrySpawn>(() => ({
+    status: 1,
+    stderr: 'AssertionError',
+  }))
 
   expect(runWithBrowserRetry('test.mjs', [], assertion)).toBe(1)
   expect(assertion).toHaveBeenCalledOnce()
 
-  const killed = vi.fn(() => ({ status: null, stderr: '' }))
+  const killed = vi.fn<BrowserRetrySpawn>(() => ({ status: null, stderr: '' }))
 
   expect(runWithBrowserRetry('test.mjs', undefined, killed)).toBe(1)
 
@@ -90,7 +109,7 @@ test('a direct CLI launch forwards the script, arguments and exit status', async
   )
   const savedArguments = process.argv
   const savedExitCode = process.exitCode
-  const spawnSync = vi.fn(() => ({ status: 7 }))
+  const spawnSync = vi.fn<BrowserRetrySpawn>(() => ({ status: 7 }))
 
   vi.doMock('node:child_process', () => ({ spawnSync }))
   vi.resetModules()
@@ -98,6 +117,10 @@ test('a direct CLI launch forwards the script, arguments and exit status', async
 
   try {
     await import('../../work/browser-tests/retry-browser-crash.mts')
+
+    if (spawnSync.mock.calls[0] === undefined) {
+      throw new Error('Missing browser invocation')
+    }
 
     expect(spawnSync.mock.calls[0][1]).toEqual(['test.mjs', '--flag'])
     expect(process.exitCode).toBe(7)

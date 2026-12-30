@@ -9,7 +9,10 @@ import {
 } from './mobile-game-fixtures.mts'
 import { playerControls } from './mobile-user-fixtures.mts'
 
-let environment
+import type { GameEnvironment } from './mobile-game-fixtures.types.mts'
+import type { PortraitFallbacks } from './mobile-portrait-assets.dom.test.types.mts'
+
+let environment: GameEnvironment
 
 afterEach(() => closeGame(environment))
 
@@ -21,16 +24,20 @@ async function verifyPhotoFallbacks({
   portrait,
   silhouettes,
   highResolution,
-}) {
-  async function showHeroSilhouette() {
+}: PortraitFallbacks): Promise<void> {
+  async function showHeroSilhouette(): Promise<HTMLElement> {
     await openTab(/^(?:Équipement|Equipment)/u)
 
     const [image] = silhouettes()
 
+    if (image === undefined) {
+      throw new Error('Missing hero silhouette')
+    }
+
     return image
   }
 
-  async function showGarrisonPortrait() {
+  async function showGarrisonPortrait(): Promise<HTMLElement> {
     receiveGameState(environment, {
       mode: 'town',
       turn: true,
@@ -44,7 +51,9 @@ async function verifyPhotoFallbacks({
     return within(garrison).getByAltText('Guard')
   }
 
-  async function verifySilhouetteAndHenchman(image) {
+  async function verifySilhouetteAndHenchman(
+    image: HTMLElement,
+  ): Promise<void> {
     expect(silhouettes()).toEqual([image])
 
     sendState(
@@ -64,7 +73,7 @@ async function verifyPhotoFallbacks({
     expect(portrait().getAttribute('src')).toBe(highResolution.url)
   }
 
-  function verifyGarrisonCanvas() {
+  function verifyGarrisonCanvas(): void {
     const garrison = screen.getByRole('region', { name: 'Garnison' })
 
     expect(within(garrison).getByLabelText('Guard')).toBeInstanceOf(
@@ -108,7 +117,7 @@ it('refreshes army portraits after the asset registry becomes available', async 
   const sheet = screen.getByRole('region', { name: 'Hero equipment' })
   const { user } = playerControls(sheet)
 
-  const openTab = (name) =>
+  const openTab = (name: RegExp) =>
     user.click(within(sheet).getByRole('button', { name }))
 
   const portrait = () =>
@@ -122,7 +131,7 @@ it('refreshes army portraits after the asset registry becomes available', async 
 
   const silhouettes = () =>
     within(sheet)
-      .getAllByRole('presentation')
+      .getAllByRole<HTMLElement & { src?: string }>('presentation')
       .filter((image) => image.src?.endsWith('/hero-silhouette.svg'))
 
   await openTab(/^(?:Armée|Army)/u)

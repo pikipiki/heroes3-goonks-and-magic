@@ -3689,3 +3689,22 @@ et actions des troupes. Références Vitest locales de ces suites dans
 le dossier temporaire goonk-army-D6cn4o. Suivre le troisième envoi
 52785797096. Il manque 13 conversions avant le seuil de qualification.
 La révision publique 379183283 reste verte sur Pages 52719158952.
+
+## 30 décembre — Candidat P08 et P09 de 149 conversions
+
+Base publiée `379183283`, branche `migration/p08-p09-apres-147-261230`.
+L’inventaire passe de 896 à 747 fichiers actifs. Les 12 dernières suites
+gardent les noms, résultats et nombres d’assertions par cas. Armées et
+machines de guerre, 16 cas et 131 assertions. Archives et rapports
+visuels, 7 et 26. Portraits, 4 et 13. Relances et scripts de page,
+16 et 47. Balisage et signaux navigateur, 34 et 58. L’unique signal
+des portraits mobiles suit le renommage à plafond identique.
+TypeScript strict, lint, format, rapprochement G0 et contrôle des
+908 commentaires passent. Aucun changement dans les 1 063 fichiers gelés.
+
+Différer temporary-assets-prefetch pour le contrat de lecture du système
+de fichiers. Conserver les assertions d’origine. Le troisième groupe
+DeepSeek de 20 fichiers n’a rien validé au premier passage 52785797096.
+Suivre la correction 52789410646 puis le rejeu du groupe suivant.
+Lancer le précontrôle du candidat, puis sa qualification au même SHA.
+Publier après authentification des preuves et vérifier Pages et Safari.

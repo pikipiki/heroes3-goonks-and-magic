@@ -4,14 +4,31 @@ import { expect, it } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { warMachineSources } from '../../web/war-machine-stats.mjs'
 
-const machine = (panel, name) =>
-  within(panel).getByRole('heading', { name }).closest('.war-machine-card')
+import { required } from '../../src/browser/required-value.mts'
 
-const artwork = (panel, name) =>
-  within(machine(panel, name)).getByRole('heading').closest('header')
-    .children[0]
+import type { MachineHeader } from './war-machine-cards.dom.test.types.mts'
 
-const button = (panel, name) => within(panel).getByRole('button', { name })
+const machine = (panel: HTMLElement, name: string) =>
+  required(
+    within(panel)
+      .getByRole('heading', { name })
+      .closest<HTMLElement>('.war-machine-card'),
+    'machine card',
+  )
+
+const artwork = (panel: HTMLElement, name: string) =>
+  required(
+    required(
+      within(machine(panel, name))
+        .getByRole('heading')
+        .closest<MachineHeader>('header'),
+      'machine header',
+    ).children[0],
+    'machine artwork',
+  )
+
+const button = (panel: HTMLElement, name: string | RegExp) =>
+  within(panel).getByRole<HTMLButtonElement>('button', { name })
 
 it('matches machine art to equipped slots and keeps the service action accessible', () => {
   const panel = document.createElement('div')
@@ -47,10 +64,17 @@ it('matches machine art to equipped slots and keeps the service action accessibl
     undefined,
     '34',
   ])
+
+  if (pictures[0] === undefined || pictures[3] === undefined) {
+    throw new Error('Missing ballista or catapult image')
+  }
+
   expect(pictures[0].ariaHidden).toBe('true')
   expect(pictures[3].ariaHidden).toBe('true')
 
-  const catapult = within(machine(panel, 'Catapult')).getByRole('button')
+  const catapult = within(
+    machine(panel, 'Catapult'),
+  ).getByRole<HTMLButtonElement>('button')
 
   expect(catapult.disabled).toBe(false)
   expect(catapult.getAttribute('aria-label')).toContain('Catapult')
@@ -69,6 +93,7 @@ it('keeps service controls read-only when equipped slot data is absent', () => {
 
 it('offers a separate destruction action for a capturable machine', () => {
   const card = document.createElement('div')
+
   const machines = [
     { name: 'Ballista', artifact: 4, active: true, discard: 4 },
     { name: 'Catapult', artifact: 3, active: true },

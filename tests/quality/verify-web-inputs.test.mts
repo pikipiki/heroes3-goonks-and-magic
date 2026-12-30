@@ -3,16 +3,27 @@ import system from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
+import { required } from '../../src/browser/required-value.mts'
+
 const repository = path.resolve(import.meta.dirname, '../..')
 const preparer = 'scripts/prepare-web.mts'
 const originalCwd = process.cwd()
-const archive = /const archive\s*=\s*'(?<name>[^']+)'/u.exec(
-  filesystem.readFileSync(path.join(repository, preparer), 'utf8'),
-).groups.name
+const archive = required(
+  required(
+    required(
+      /const archive\s*=\s*'(?<name>[^']+)'/u.exec(
+        filesystem.readFileSync(path.join(repository, preparer), 'utf8'),
+      ),
+      'archive declaration',
+    ).groups,
+    'archive groups',
+  ).name,
+  'archive name',
+)
 
 const verify = () => import('../../scripts/verify-web-inputs.mts')
 
-let folder
+let folder: string
 
 beforeEach(() => {
   folder = filesystem.mkdtempSync(path.join(system.tmpdir(), 'web-inputs-'))

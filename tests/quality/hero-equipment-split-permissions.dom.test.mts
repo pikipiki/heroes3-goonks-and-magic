@@ -4,14 +4,20 @@ import { screen } from 'storybook/test'
 import { setupArmyEquipment } from './hero-equipment-army-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mts'
 
-const split = () => screen.getByRole('checkbox', { name: 'Scinder' })
+import { required } from '../../src/browser/required-value.mts'
 
-const quantity = () => screen.queryByRole('spinbutton')
+const split = () =>
+  screen.getByRole<HTMLInputElement>('checkbox', { name: 'Scinder' })
 
-const slot = (index) =>
-  screen.getAllByRole('button', { name: / × |Emplacement libre/u })[index]
+const quantity = () => screen.queryByRole<HTMLInputElement>('spinbutton')
 
-const openArmy = async (panel) => {
+const slot = (index: number) =>
+  required(
+    screen.getAllByRole('button', { name: / × |Emplacement libre/u })[index],
+    'army slot',
+  )
+
+const openArmy = async (panel: HTMLElement) => {
   const player = playerControls(panel)
 
   await player.press(/^Armée · /u)
@@ -42,7 +48,7 @@ it.each([
 
   expect(split().checked).toBe(true)
 
-  await user.click(quantity())
+  await user.click(required(quantity(), 'split amount'))
 
   equipment.update({
     ...ready,
@@ -65,7 +71,13 @@ it.each([
 
   await user.click(split())
 
-  expect(quantity().value).toBe('4')
+  const splitAmount = quantity()
+
+  if (splitAmount === null) {
+    throw new Error('Missing split amount')
+  }
+
+  expect(splitAmount.value).toBe('4')
 })
 
 it('waits for the native army after splitting into a matching stack', async () => {
@@ -91,8 +103,8 @@ it('waits for the native army after splitting into a matching stack', async () =
 
   await user.click(slot(0))
   await user.click(split())
-  await user.clear(quantity())
-  await user.type(quantity(), '3')
+  await user.clear(required(quantity(), 'split amount'))
+  await user.type(required(quantity(), 'split amount'), '3')
 
   expect(command).not.toHaveBeenCalled()
 
@@ -104,6 +116,17 @@ it('waits for the native army after splitting into a matching stack', async () =
   expect(quantity()).toBeNull()
 
   const receipt = structuredClone(ready)
+
+  if (receipt.armies[0] === undefined) {
+    throw new Error('Missing army')
+  }
+
+  if (
+    receipt.armies[0].slots[0] === undefined ||
+    receipt.armies[0].slots[1] === undefined
+  ) {
+    throw new Error('Missing split stacks')
+  }
 
   receipt.armies[0].slots[0].count = 5
   receipt.armies[0].slots[1].count = 5

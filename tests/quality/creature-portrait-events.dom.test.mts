@@ -1,9 +1,19 @@
 import { screen } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
-const listeners = {}
-let context
-let portraits
+import { required } from '../../src/browser/required-value.mts'
+
+import type {
+  DrawingContext,
+  PortraitCanvas,
+  PortraitWindow,
+} from './creature-portrait-events.dom.test.types.mts'
+
+declare const window: PortraitWindow
+
+const listeners: Record<string, () => void> = {}
+let context: DrawingContext | null
+let portraits: typeof import('../../web/creature-portraits.mjs')
 
 beforeEach(async () => {
   HTMLImageElement.prototype.decode = () => new Promise(() => {})
@@ -17,7 +27,7 @@ beforeEach(async () => {
     name: 'Archer',
   })
   context = { clearRect: vi.fn(), drawImage: vi.fn() }
-  screen.getByLabelText('Archer').getContext = () => context
+  screen.getByLabelText<PortraitCanvas>('Archer').getContext = () => context
   window.goonkPortraitAtlas = { name: 'atlas' }
   window.goonkPortraitIds = new Map([[5, 10]])
 })
@@ -31,22 +41,32 @@ afterEach(() => {
 })
 
 it('repaints every portrait when the engine publishes a new atlas', () => {
-  listeners['goonk-portraits']()
+  required(listeners['goonk-portraits'], 'portrait listener')()
 
   expect(window.goonkPortraitVersion).toBe(1)
 
-  listeners['goonk-portraits']()
+  required(listeners['goonk-portraits'], 'portrait listener')()
 
   expect(window.goonkPortraitVersion).toBe(2)
+
+  if (context === null) {
+    throw new Error('Missing drawing context')
+  }
+
   expect(context.drawImage.mock.calls).toEqual(
     Array(2).fill([window.goonkPortraitAtlas, 192, 96, 96, 96, 0, 0, 96, 96]),
   )
 })
 
 it('paints without a new version when a detailed sheet is ready', () => {
-  listeners['goonk-hd-portraits']()
+  required(listeners['goonk-hd-portraits'], 'HD portrait listener')()
 
   expect(window.goonkPortraitVersion).toBeUndefined()
+
+  if (context === null) {
+    throw new Error('Missing drawing context')
+  }
+
   expect(context.drawImage).toHaveBeenCalledOnce()
 })
 
@@ -59,6 +79,10 @@ it('fails visibly when the browser refuses a drawing context', () => {
 
   context = drawing
   portraits.paintCreaturePortraits(document)
+
+  if (context === null) {
+    throw new Error('Missing drawing context')
+  }
 
   expect(context.drawImage).toHaveBeenCalledOnce()
 })

@@ -95,14 +95,19 @@ simultanés et deux corrections par fichier.
 
 ## Reprise immédiate de P08 et P09
 
-La préparation sur `379183283` réunit 137 ports et laisse
-759 fichiers JavaScript actifs. Les cinq suites DOM des renforts,
+La préparation sur `379183283` réunit 149 ports et laisse
+747 fichiers JavaScript actifs. Les 12 dernières suites conservent
+77 cas et 275 assertions. Le contrôle strict, le lint et le rapprochement
+de l’inventaire passent. Aucun des 1 063 fichiers gelés ne change.
+Prochaine étape sur ce candidat, précontrôle GitHub puis qualification
+du même commit avant Pages et Safari. Les cinq suites DOM des renforts,
 de l’équipement, du salon, des listes et des jauges conservent 19 cas
 et 81 assertions. Les quatre suites des banques et archives
 ERA et la réception des transferts de troupes conservent 17 cas et
 89 assertions. Les en-têtes et la navigation au clavier
 conservent 5 008 assertions sur 88 cas. DeepSeek a validé un fichier
-sur 20 au deuxième lot. Le troisième a démarré sous 52785797096. Les libellés de combat et les cycles du
+sur 20 au deuxième lot. Le troisième donne 0 sur 20 au premier passage 52785797096.
+Suivre la correction 52789410646. Les libellés de combat et les cycles du
 menu conservent 776 assertions sous Chromium et WebKit. Les 36 liaisons ERA ont été vérifiées,
 y compris les quatre références à `era-roster-options`. Les neuf tests
 de compatibilité passent avec les archives TUM. Les huit parcours du
