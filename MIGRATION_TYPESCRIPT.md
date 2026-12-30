@@ -1,12 +1,14 @@
 # Point de reprise du 30 décembre
 
-Le lot P08/P09 de 145 conversions est sur `migration/zero-js-prochain-sur-publication-261230` à `55d03599b78ea7c36b661eedcb9b27c00b3d84fd`. Il laisse 898 fichiers JavaScript actifs. Sur `main`, la publication vérifiée est `ea4532190`, avec 1 043 fichiers actifs.
+Le candidat de 147 conversions est sur `migration/zero-js-147-a-qualifier-261230` à `05601760d8f93d05f1bf5043360488687bf1a628`. Il laisse 896 fichiers JavaScript actifs. Sur `main`, la publication vérifiée est `ea4532190`, avec 1 043 fichiers actifs.
 
-Le premier précontrôle a détecté le dépassement du délai de 20 secondes dans le test d’inférence Playwright. Le test corrigé conserve 6 cas et 13 assertions. L’installation de Playwright du premier précontrôle a aussi atteint le délai du runner. Le [nouveau précontrôle](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52710789212) couvre le commit corrigé. Qualifier ce commit après un précontrôle vert, puis vérifier sa publication et Safari.
+Le précontrôle précédent avait neuf couvertures à remettre à jour. Quatre conversions liées aux comparateurs et aux règles de visibilité restent conservées sur `55d03599b`, en attente de leurs preuves. La configuration Vitest a 100 % avec son témoin de rejeu. Le démarrage du worker de stockage a aussi 100 % en mesure Node locale et sera mesuré sur Linux pendant le rapprochement. [Précontrôle du candidat](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52713434330)
 
-Le troisième pilote DeepSeek atteint 4 sur 20. Les deux ports du dernier rejeu gardent 13 cas et 57 assertions et sont préparés pour le lot suivant. Les vagues de 50 attendent dix réussites. [Dernière correction](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52709662428)
+Le troisième pilote Flash termine à 7 sur 20. Les vagues de 50 attendent toujours dix réussites. Le pilote suivant cible 20 suites distinctes, 103 tests et 2 587 assertions de référence. [Quatrième pilote](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52713665775)
 
-[Registre du lot candidat](https://github.com/pikipiki/heroes3-goonks-and-magic/blob/migration/zero-js-prochain-sur-publication-261230/MIGRATION_TYPESCRIPT.md)
+Le port du lanceur navigateur garde 19 tests et 60 assertions. Sa mesure directe à 100 % est en vérification sur Linux. [Mesure du lanceur](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52714028800)
+
+[Registre du lot candidat](https://github.com/pikipiki/heroes3-goonks-and-magic/blob/migration/zero-js-147-a-qualifier-261230/MIGRATION_TYPESCRIPT.md)
 
 # Migration TypeScript et relais entre assistants
 

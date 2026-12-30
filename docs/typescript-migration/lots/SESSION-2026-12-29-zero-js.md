@@ -2320,3 +2320,19 @@ reste en brouillon dans `/private/tmp/goonk-261230-p09-apres-pilote`.
 La commande TypeScript conserve 19 cas et 60 assertions, mais le
 fusionneur natif ne traite que les sources `.mjs`. Il faut valider
 les offsets V8 TypeScript avant de produire le nouveau reçu Linux.
+
+## Relais du candidat de 147 conversions
+
+Le candidat `05601760d8f93d05f1bf5043360488687bf1a628` laisse 896 fichiers
+JavaScript actifs. Main reste sur `ea4532190`, avec 1 043 fichiers actifs.
+Les quatre ports dont les dépendants attendent une mesure native
+restent conservés au commit `55d03599b`. Six suites éprouvées rejoignent
+le regroupement. Le précontrôle 52713434330 porte sur le candidat exact.
+Après sa réussite, qualifier ce commit, puis vérifier Pages et Safari.
+
+Le troisième pilote termine à 7 sur 20. Le suivant 52713665775
+porte sur 20 nouveaux fichiers, 103 tests et 2 587 assertions. Ses
+exemples conservent les expressions d’assertion et ciblent les
+gardes nulles et les signatures de doubles. Le seuil des vagues
+reste dix. Le lanceur navigateur est mesuré par 52714028800
+après le rejeu de ses 19 tests et 60 assertions.
