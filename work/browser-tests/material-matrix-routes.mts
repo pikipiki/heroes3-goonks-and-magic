@@ -5,6 +5,9 @@ import { readBrowserModuleFromRevision } from './git-browser-reference.mts'
 import { routeSupplementalScreenAssets } from './material-screen-cases.mjs'
 import { finishLaunch } from './menu-launch-screen-cases.mts'
 
+import type { Page } from 'playwright'
+import type { MatrixRouteOptions } from './material-matrix-routes.types.mts'
+
 const styles = [
   'mobile',
   'battle-result',
@@ -32,7 +35,7 @@ window.addEventListener('goonk-state',({detail})=>{
 const gameMenuTitles =
   /^(?:Héros Goonk|Heroes Goonk|Réglages|Settings|Codes de triche|Cheat codes|Stockage du jeu|Game storage|Aide au stockage|Storage help|Nouvelle partie|New game|Multijoueur sur serveur dédié|Multiplayer on a dedicated server)$/u
 
-export async function closeGameMenu(page) {
+export async function closeGameMenu(page: Page): Promise<void> {
   const menu = page.getByRole('dialog', { name: gameMenuTitles })
 
   if (await menu.count()) {
@@ -43,7 +46,7 @@ export async function closeGameMenu(page) {
   }
 }
 
-export function fixtureMarkup(desktop) {
+export function fixtureMarkup(desktop: boolean): string {
   const sheets = styles
     .map((name) => `<link rel=stylesheet href=/web/${name}.css>`)
     .join('')
@@ -57,11 +60,15 @@ export function fixtureMarkup(desktop) {
 }
 
 export async function installMatrixRoutes(
-  page,
-  { fixtureUrl, desktop, before, reference, matrixCases },
-) {
+  page: Page,
+  { fixtureUrl, desktop, before, reference, matrixCases }: MatrixRouteOptions,
+): Promise<void> {
   await page.route('**/web/**', (route) => {
     const resource = new URL(route.request().url()).pathname.split('/web/')[1]
+    if (resource === undefined) {
+      throw new Error('Missing web resource in the matrix route')
+    }
+
     const file = resolve('web', resource)
     if (before && /\.(mjs|css)$/.test(file)) {
       try {

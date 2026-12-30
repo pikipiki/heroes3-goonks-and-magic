@@ -1780,7 +1780,6 @@
   "work/browser-tests/mobile-upgrade-native-e2e.mjs goonk/namedConditions": 1,
   "work/browser-tests/mobile-variant-compare.mjs goonk/plainReturnedObjects": 3,
   "work/browser-tests/mobile-variant-scenarios.mjs goonk/plainReturnedObjects": 8,
-  "work/browser-tests/modal-boundary-stack.mjs goonk/plainReturnedObjects": 3,
   "work/browser-tests/native-action-journal.mjs goonk/namedConditions": 1,
   "work/browser-tests/native-battle-e2e.mjs goonk/plainReturnedObjects": 1,
   "work/browser-tests/native-battle-layout-e2e.mjs goonk/namedConditions": 2,
@@ -2473,6 +2472,7 @@
   "work/browser-tests/construction-menu-fixture.mts goonk/plainReturnedObjects": 4,
   "work/browser-tests/hero-exchange-split-screen-cases.mts goonk/namedConditions": 1,
   "work/browser-tests/libopfs-bridge-autopersist.mts goonk/plainReturnedObjects": 3,
+  "work/browser-tests/modal-boundary-stack.mts goonk/plainReturnedObjects": 3,
   "work/browser-tests/offline-server-fixture.mts goonk/plainReturnedObjects": 2,
   "work/browser-tests/opfs-bridge-persisted-files.mts goonk/plainReturnedObjects": 3,
   "work/browser-tests/spellbook-state-screen-cases.mts goonk/plainReturnedObjects": 3

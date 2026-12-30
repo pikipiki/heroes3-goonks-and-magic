@@ -4654,3 +4654,53 @@ requise par deepseek-reference-signatures. Ne pas la supprimer.
 Les contrôles sur les deux premières cases de troupe précèdent les lectures.
 Les 1 063 preuves gelées restent intactes. Poursuivre les tests P08/P09
 avant la qualification groupée, Pages et Safari.
+
+## P08/P09 — Routes de la matrice, dialogues et réveil mobile
+
+Sur `migration/p08-p09-apres-148-261230`, 104 conversions laissent
+646 fichiers actifs. Les 63 suites Vitest conservent 337 cas et
+1 830 assertions. Cinq outils de test partagés sont aussi convertis.
+Les dix-sept suites Node conservent 72 cas et 7 386 assertions.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre modules suivants
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. La galerie, le dialogue et les deux parcours de construction
+conservent 2 276 assertions sur Chromium et WebKit. Les parcours tactiles
+et le retour des sélecteurs en conservent 220. Le parcours de stockage
+conserve 37 assertions et une couverture Chromium identique.
+Les neuf suites du double d’équipement conservent 37 cas et 291 assertions.
+Les routes de la matrice conservent quatre captures et le menu de
+lancement six tests avec onze assertions. Les seize compositions de
+dialogues conservent 1 468 assertions. Les contrôles après réveil
+en conservent 472 sur cinq tailles dans Chromium et WebKit.
+Les 788 tests Vitest ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Les quatre cas setup en 568 × 280 ont les mêmes images et les mêmes
+quatre assertions en français et anglais. Le premier passage G2 a
+détecté l’ancien chemin dans la liste des dépendances de la matrice.
+Le module et son fichier de types sont désormais suivis ensemble.
+Le test gelé modal-boundary-e2e charge le module typé par le résolveur
+existant. Les seize comparaisons passent avec trois pixels tolérés au
+total. Les cas de réveil couvrent la taverne, le coffre, le commandant
+et le menu. Les trois diagnostics de lisibilité du module de dialogue
+sont transférés à nombre constant. Aucun changement de seuil.
+
+Le groupe 9 a enregistré les seize offres de 52857272790. La revue
+locale a d’abord échoué pendant le renommage du module de dialogue.
+L’index et l’inventaire concordent à nouveau. Reprise depuis les offres
+sans nouvel envoi initial. Dix blocages déclarés et six écarts de
+structure, zéro accepté au premier passage. La première correction
+est 52860060949. Vérifier les reçus du pilote avant toute relance.
+
+Deux points à reprendre. Le parcours JavaScript mobile-upgrade-e2e
+échoue déjà sur la commande 95 avec trois zéros supplémentaires.
+Ne pas changer la valeur attendue. La conversion du contrôle du code
+des parties a passé 80 comparaisons et 880 assertions identiques,
+mais le changement d’import du comparateur invalide la mesure native
+51939327140. Garder la version d’origine jusqu’à une nouvelle mesure
+authentifiée. Brouillon et preuves locales dans `/private/tmp/goonk-hostlib31-4y1qVI`.
+Poursuivre les ports avant qualification, Pages et Safari.

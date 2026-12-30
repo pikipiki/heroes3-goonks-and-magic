@@ -93,7 +93,7 @@ export function containerBox(
   levels?: number,
 ): Promise<Box>
 
-export function focusedElement(scope: Locator): Promise<string>
+export function focusedElement(scope: Locator | Page): Promise<string>
 
 export function openEngineBridge(
   page: Page,

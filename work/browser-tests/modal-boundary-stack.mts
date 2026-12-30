@@ -5,19 +5,24 @@ import {
   focusedElement,
 } from './engine-bridge-fixture.mjs'
 
-export function createJourney(page, bridge) {
-  const panel = (name) => page.getByRole('dialog', { name, exact: true })
-  const button = (name, label) =>
+import type { Page } from 'playwright-core'
+import type { EngineBridge } from './engine-bridge-fixture.mjs'
+import type { ModalJourney } from './modal-boundary-stack.types.mts'
+
+export function createJourney(page: Page, bridge: EngineBridge): ModalJourney {
+  const panel: ModalJourney['panel'] = (name) =>
+    page.getByRole('dialog', { name, exact: true })
+  const button: ModalJourney['button'] = (name, label) =>
     panel(name).getByRole('button', { name: label, exact: true })
   const background = page.getByRole('button', { name: 'Map action' })
   const permanent = page.getByRole('complementary', { includeHidden: true })
-  const focused = (expected, message) =>
+  const focused: ModalJourney['focused'] = (expected, message) =>
     eventually(
       () => focusedElement(page),
       (value) => value.startsWith(expected),
       message,
     )
-  const inside = (name, message) =>
+  const inside: ModalJourney['inside'] = (name, message) =>
     eventually(
       () => panel(name).ariaSnapshot({ mode: 'ai' }),
       (tree) => tree.includes('[active]'),
@@ -50,7 +55,10 @@ export function createJourney(page, bridge) {
   }
 }
 
-export async function expectMaterial({ page, panel }, name) {
+export async function expectMaterial(
+  { page, panel }: ModalJourney,
+  name: string,
+): Promise<void> {
   await panel(name).waitFor()
   await expectClass(
     panel(name),
@@ -68,7 +76,11 @@ export async function expectMaterial({ page, panel }, name) {
   )
 }
 
-async function expectTop(journey, name, covered) {
+async function expectTop(
+  journey: ModalJourney,
+  name: string,
+  covered: readonly string[],
+): Promise<void> {
   const { panel, preserved, background } = journey
   await expectMaterial(journey, name)
   await preserved()
@@ -77,7 +89,10 @@ async function expectTop(journey, name, covered) {
     assert.equal(await panel(lower).count(), 0, lower + ' is excluded')
 }
 
-export async function stackThreeLevels(journey, nested) {
+export async function stackThreeLevels(
+  journey: ModalJourney,
+  nested: boolean,
+): Promise<void> {
   const { button, run } = journey
   await run(['compose', nested])
   await journey.preserved()
@@ -93,12 +108,16 @@ export async function stackThreeLevels(journey, nested) {
   await expectTop(journey, 'confirm', ['upgrade', 'army'])
 }
 
-export async function trapInput(journey) {
+export async function trapInput(journey: ModalJourney): Promise<void> {
   const { page, bridge, button, focused, inside, counted } = journey
   const covered = page.getByText('Map action')
   await covered.focus()
   await inside('confirm', 'MUI returns focus to the top dialog')
   const box = await covered.boundingBox()
+  if (box === null) {
+    throw new Error('Missing bounds for the covered map action')
+  }
+
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
   await counted('background', [])
   await bridge.clear()
@@ -116,7 +135,7 @@ export async function trapInput(journey) {
   await counted('choose', [['confirm']])
 }
 
-export async function closeInOrder(journey) {
+export async function closeInOrder(journey: ModalJourney): Promise<void> {
   const { run, focused, inside, panel, background, preserved } = journey
   await run(['close', 'confirm'])
   await expectTop(journey, 'upgrade', ['army'])
@@ -133,7 +152,10 @@ export async function closeInOrder(journey) {
   await focused('button "Open army"', 'Focus returns to the launcher')
 }
 
-export async function closeOutOfOrder(journey, nested) {
+export async function closeOutOfOrder(
+  journey: ModalJourney,
+  nested: boolean,
+): Promise<void> {
   const { run, button, inside, panel, background, preserved } = journey
   await run(['compose', nested], ['open', 'army'])
   await button('army', 'Close').focus()

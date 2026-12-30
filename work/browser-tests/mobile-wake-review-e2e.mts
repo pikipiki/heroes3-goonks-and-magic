@@ -7,6 +7,9 @@ import {
   visibleBox,
 } from './engine-bridge-fixture.mjs'
 
+import type { Locator, Page, ViewportSize } from 'playwright-core'
+import type { EngineBridge } from './engine-bridge-fixture.mjs'
+
 const viewports = [
   { width: 844, height: 390 },
   { width: 568, height: 320 },
@@ -49,7 +52,7 @@ const chest = {
   })),
 }
 const skills = ['Attaque', 'Défense', 'Santé', 'Dégâts', 'Vitesse', 'Magie']
-const commanderLevel = (selected, description) => ({
+const commanderLevel = (selected: number, description: string) => ({
   ...base,
   mode: 'dialog',
   dialogKind: 'commander-level-up',
@@ -66,16 +69,25 @@ const commanderLevel = (selected, description) => ({
   },
 })
 
-async function checkReachable(control, size, message) {
+async function checkReachable(
+  control: Locator,
+  size: ViewportSize,
+  message: string,
+): Promise<void> {
   const box = await visibleBox(control, message)
   assertInside(box, { x: 0, y: 0, ...size }, message)
   assert(box.width >= 43 && box.height >= 43, 'Touch target ' + message)
   if (await control.isEnabled()) await control.tap({ trial: true })
 }
 
-async function checkTavern(page, bridge, size) {
+async function checkTavern(
+  page: Page,
+  bridge: EngineBridge,
+  size: ViewportSize,
+): Promise<void> {
   await bridge.replace(tavern)
-  const button = (name) => page.getByRole('button', { name, exact: true })
+  const button = (name: string): Locator =>
+    page.getByRole('button', { name, exact: true })
   for (const name of ['Sorsha', 'Labetha']) {
     await checkReachable(button('Équipement de ' + name), size, name)
     await checkReachable(button('Recruter ' + name), size, name)
@@ -87,7 +99,11 @@ async function checkTavern(page, bridge, size) {
   await bridge.replace({ ...base, mode: 'map' })
 }
 
-async function checkChest(page, bridge, size) {
+async function checkChest(
+  page: Page,
+  bridge: EngineBridge,
+  size: ViewportSize,
+): Promise<void> {
   await bridge.replace({ ...base, mode: 'dialog', dialogPresentation: chest })
   const dialog = page.getByRole('dialog', { name: 'Coffre au trésor' })
   const choices = dialog.getByRole('button', { name: /or$|expérience$/ })
@@ -108,7 +124,11 @@ async function checkChest(page, bridge, size) {
   await bridge.lastCommand([accept])
 }
 
-async function checkCommander(page, bridge, size) {
+async function checkCommander(
+  page: Page,
+  bridge: EngineBridge,
+  size: ViewportSize,
+): Promise<void> {
   await bridge.replace(commanderLevel(0, 'Renforce le commandant.'))
   const field = page.getByRole('combobox', { name: 'Compétence du commandant' })
   const confirm = page.getByRole('button', { name: 'Valider la compétence' })
@@ -121,7 +141,11 @@ async function checkCommander(page, bridge, size) {
   await checkReachable(confirm, size, 'confirmation after waking up')
 }
 
-async function checkCheats(page, bridge, size) {
+async function checkCheats(
+  page: Page,
+  bridge: EngineBridge,
+  size: ViewportSize,
+): Promise<void> {
   await bridge.replace({ ...base, mode: 'map' })
   await page.getByRole('button', { name: 'Menu du jeu', exact: true }).tap()
   const dialog = page.getByRole('dialog')

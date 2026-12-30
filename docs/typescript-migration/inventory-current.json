@@ -16278,11 +16278,6 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/material-matrix-routes.mjs": {
-    "evidence": "work/browser-tests/map-rail-fit-e2e.mjs:4 (import); work/browser-tests/material-screen-matrix-e2e.mjs:6 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "work/browser-tests/material-select-state-compare.mjs": {
     "evidence": "docs/typescript-migration/g2-proofs.json (witness script); classification evidence, execution proof separate",
     "owner": "quality",
@@ -16376,11 +16371,6 @@
   },
   "work/browser-tests/modal-boundary-fixture.mjs": {
     "evidence": "work/browser-tests/modal-boundary-stack.mjs (served by); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "work/browser-tests/modal-boundary-stack.mjs": {
-    "evidence": "work/browser-tests/modal-boundary-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -20330,7 +20320,7 @@
     "javascriptPredecessor": "tests/quality/menu-launch-screens.test.mjs",
     "guardedReplay": {
       "originalSha256": "0628852dbb7609d5dcbff8b1e7f417832a3b2e67785ba85b7967067efa0a400c",
-      "candidateSha256": "972c571ad40ad4356eb971367eff4a7a8d6850472aa90216316348e11cb234c1",
+      "candidateSha256": "e9593a1c111c414408c8b26bbb878d618b2147922734a7c1f2d33a5f95b1b92d",
       "tests": 6,
       "assertionTraceSha256": "6ce1768d707f2f0d2633432e52608e1dbb8efd84116aaac7be8d752fb9ed8039"
     }
@@ -23125,5 +23115,46 @@
       "candidateSha256": "5b2c33f631bf8235bfa7f221b3c13d01a26dc8b7891c915f5253bd3d2e187e0b",
       "assertionTraceSha256": "9b81097b5312402a401db8e4906734536d626f49ed60fb59f96fcbe87bfc5308"
     }
+  },
+  "work/browser-tests/material-matrix-routes.mts": {
+    "evidence": "Matrice setup 568 x 280, Chromium et WebKit, fr et en. Quatre captures identiques et quatre assertions. Menu de lancement, six tests et onze assertions identiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/material-matrix-routes.mjs",
+    "guardedReplay": {
+      "tests": 4,
+      "originalSha256": "b97820d92cf8eaf9aaad99834beb6f69269b1b47122ce67a5809338818547613",
+      "candidateSha256": "c418d9fcfe96b9e8fa87b6f93b9784a672aa58fd8fc43183f3764dd74f128d6a",
+      "assertionTraceSha256": "0fcdb58d6f9247eb8b7553a5daf53ea83d9900496dcf0659c7bb1cc5050e8b90"
+    }
+  },
+  "work/browser-tests/modal-boundary-stack.mts": {
+    "evidence": "Seize compositions dans modal-boundary-e2e gelé, Chromium et WebKit, français et anglais. 1 468 assertions identiques. Les 16 paires de captures passent le comparateur du dépôt, trois pixels tolérés au total.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/modal-boundary-stack.mjs",
+    "guardedReplay": {
+      "tests": 16,
+      "originalSha256": "8bc21de1c5d49d3fd2b197dc9c391857cdf30ded33fb4528f4c269646c7456f8",
+      "candidateSha256": "7290469f007fbe64e96834603500ee56dfa92d5bddd4b9b46c44bd86ba2c1ea9",
+      "assertionTraceSha256": "25fd8da3312835f95efc170a160f65882710ec74d7b68818500aa56d0fbf28a6"
+    }
+  },
+  "work/browser-tests/mobile-wake-review-e2e.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers work/browser-tests/mobile-wake-review-e2e.mts."
+  },
+  "work/browser-tests/mobile-wake-review-e2e.mts": {
+    "guardedReplay": {
+      "tests": 2,
+      "originalSha256": "169a8cfc68972efc411b1c88d478da6cde1e9e62638f8be798ef41d44797f535",
+      "candidateSha256": "eb5db9576a5e43cbec4dcb496928a9714baff719bae20ed0a86bbc29ce4a7976",
+      "assertionTraceSha256": "959a35aa1767e76de4dcb962d4d3d769a2dfba372679833655ca1c4c44869e7b"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "work/browser-tests/mobile-wake-review-e2e.mjs",
+    "evidence": "Taverne, coffre, commandant et menu sur cinq tailles, 236 assertions identiques par navigateur sur Chromium et WebKit."
   }
 }

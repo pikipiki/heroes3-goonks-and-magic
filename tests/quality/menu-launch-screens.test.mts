@@ -2,7 +2,7 @@ import { required } from '../../src/browser/required-value.mts'
 import { runInNewContext } from 'node:vm'
 import { afterEach, expect, it, vi } from 'vitest'
 import { createMenuLaunch } from '../../web/menu-launch.mjs'
-import { fixtureMarkup } from '../../work/browser-tests/material-matrix-routes.mjs'
+import { fixtureMarkup } from '../../work/browser-tests/material-matrix-routes.mts'
 import { sendState } from './mobile-fixtures.mts'
 import { finishLaunch } from '../../work/browser-tests/menu-launch-screen-cases.mts'
 
