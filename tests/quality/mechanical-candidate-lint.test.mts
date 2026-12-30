@@ -6,7 +6,7 @@ import {
   lintMechanicalCandidate,
   mechanicalLint,
 } from './mechanical-candidate-lint.mts'
-import { virtualProject } from './plan-mechanical-typescript.mts'
+import { virtualProject } from './mechanical-typescript-project.mts'
 
 import type { CompilerOptions } from 'typescript'
 
@@ -18,46 +18,42 @@ const OPTIONS: CompilerOptions = {
   target: typescript.ScriptTarget.ESNext,
   strict: true,
   skipLibCheck: true,
+  types: [],
 }
 
 test('rejects unsafe library types in a virtual candidate that compiles', async () => {
   const clean = 'export const WEIGHT = 10\n'
   const unsafe = "export const COUNT = JSON.parse('{}').count\n"
+  const cleanTarget = 'tests/quality/mechanical-lint-clean-probe.mts'
+  const cleanSource = 'tests/quality/mechanical-lint-clean-probe.mjs'
+  const rootTest = 'tests/mechanical-lint-probe.test.mts'
+  const rootSource = 'tests/mechanical-lint-probe.test.mjs'
   const filename = resolve(ROOT, TARGET)
-  const cleanProject = virtualProject(new Map([[filename, clean]]), OPTIONS)
-  const unsafeProject = virtualProject(new Map([[filename, unsafe]]), OPTIONS)
-  const types = unsafeProject.getSemanticDiagnostics(
-    unsafeProject.getSourceFile(filename),
+  const project = virtualProject(
+    new Map([
+      [resolve(ROOT, cleanTarget), clean],
+      [filename, unsafe],
+      [resolve(ROOT, rootTest), unsafe],
+    ]),
+    OPTIONS,
   )
+  const lint = mechanicalLint(ROOT, project)
+  const types = project.getSemanticDiagnostics(project.getSourceFile(filename))
 
   expect(types).toEqual([])
   await expect(
-    lintMechanicalCandidate(
-      mechanicalLint(ROOT, cleanProject),
-      SOURCE,
-      TARGET,
-      clean,
-    ),
+    lintMechanicalCandidate(lint, cleanSource, cleanTarget, clean),
   ).resolves.toEqual([])
   await expect(
-    lintMechanicalCandidate(
-      mechanicalLint(ROOT, unsafeProject),
-      SOURCE,
-      TARGET,
-      unsafe,
-    ),
+    lintMechanicalCandidate(lint, SOURCE, TARGET, unsafe),
   ).resolves.toEqual(
     expect.arrayContaining([
       expect.stringContaining('@typescript-eslint/no-unsafe-member-access'),
     ]),
   )
 
-  const rootTest = 'tests/mechanical-lint-probe.test.mts'
-  const rootSource = 'tests/mechanical-lint-probe.test.mjs'
-  const rootFilename = resolve(ROOT, rootTest)
-  const rootProject = virtualProject(new Map([[rootFilename, unsafe]]), OPTIONS)
   const rootProblems = await lintMechanicalCandidate(
-    mechanicalLint(ROOT, rootProject),
+    lint,
     rootSource,
     rootTest,
     unsafe,

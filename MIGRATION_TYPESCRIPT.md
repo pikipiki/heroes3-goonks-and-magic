@@ -23,6 +23,11 @@ rapprochement a révélé trois modules sans mesure complète. Le
 registre G0 est réconcilié, le comparateur a un reçu natif vérifié
 et les tests locaux couvrent le chemin d’archive du build TypeScript
 ainsi que les cas de refus du préparateur.
+Le dernier rejeu public a isolé trois espacements du témoin visuel
+et un dépassement de délai du test de lint virtuel. Les espacements
+sont corrigés et les trois sondes de ce témoin partagent un projet
+TypeScript. Les 27 cas ciblés et le contrôle des signaux du navigateur
+passent localement.
 
 ## Priorité du 29 décembre pour la suite P08 à P10
 

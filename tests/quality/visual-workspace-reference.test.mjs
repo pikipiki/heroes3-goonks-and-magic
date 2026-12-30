@@ -155,10 +155,13 @@ it('archives relocated browser modules and the reference TypeScript build', () =
   ]
 
   put(output, moduleSource)
+
   for (const file of buildFiles) {
     put(file, 'export {}\n')
   }
+
   quietGit('add', output, ...buildFiles)
+
   quietGit('commit', '-qm', 'relocated browser output and TypeScript build')
 
   const revision = quietGit('rev-parse', 'HEAD')
@@ -167,6 +170,7 @@ it('archives relocated browser modules and the reference TypeScript build', () =
   expect(readFileSync(join(directory, output), 'utf8')).toBe(moduleSource)
   expect(existsSync(join(directory, 'web/example.mjs'))).toBe(false)
   expect(existsSync(join(directory, 'scripts/build-ui.mjs'))).toBe(false)
+
   for (const file of buildFiles) {
     expect(readFileSync(join(directory, file), 'utf8')).toBe('export {}\n')
   }

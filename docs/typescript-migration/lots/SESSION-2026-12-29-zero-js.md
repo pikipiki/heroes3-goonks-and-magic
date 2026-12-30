@@ -2202,3 +2202,13 @@ fabrique exploitable et des annotations incompatibles avec leurs
 cibles. Le module atteint 100 % aux quatre mesures. Le projet
 qualité strict passe. Rejouer le précontrôle public sur l’arbre
 exact avec cette couverture, le nouveau reçu natif et G0 réconcilié.
+
+Les [suites publiques de `f4c77aefa`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52640870454)
+conservent leurs 981 réussites Node et 55 sauts existants. Le
+lint de structure a détecté trois lignes vides manquantes dans
+le témoin de l’archive. Le shard 6 a dépassé le délai dans le
+premier cas du lint virtuel. Les espacements sont corrigés et
+les trois sondes du cas utilisent le même projet TypeScript, avec
+les mêmes assertions. Le cas dure 1,86 s sous couverture locale.
+Les 27 cas ciblés et le contrôle des signaux du navigateur passent.
+Rejouer les contrôles publics sur le correctif avant qualification.
