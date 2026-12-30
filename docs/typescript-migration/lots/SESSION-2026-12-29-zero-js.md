@@ -2961,3 +2961,9 @@ native dédiée, avec leurs deux rapports à vérifier séparément.
 Le test de serveur statique garde 3 cas et 23 assertions en
 TypeScript. Les types des doubles HTTP et la garde sur la réponse
 indexée conservent le code exécutable après projection.
+
+La mesure dédiée 52719673466 a validé le CLI et exécuté toute la
+configuration. Le contrôle de publication du reçu exigeait à tort
+une fonction dans le module de configuration. Son prédicat reprend
+la règle existante, qui exige du code mesuré et chaque compteur à
+100 %. Rejouer la mesure Linux avant de rattacher le reçu.
