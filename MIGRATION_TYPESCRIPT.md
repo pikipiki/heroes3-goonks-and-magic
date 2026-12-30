@@ -82,9 +82,9 @@ a fermé trois réservations expirées en 9 min 07 s sur
 à zéro.
 Avant une reprise, vérifier le registre en lecture seule et
 utiliser cette tâche pour les réservations expirées depuis
-plus d’une heure. Si sa tâche sur `ubuntu-slim` atteint
-dix minutes, passer la tâche de clôture à `ubuntu-latest`
-avec une limite de 40 minutes. L’ancienne correction du
+plus d’une heure. La tâche de clôture sur le `main` privé
+(`2e09faa`) utilise `ubuntu-latest` avec une limite de 40 minutes.
+L’ancienne correction du
 quatrième pilote a ouvert huit réservations. Cinq réponses
 ont une empreinte vérifiée dans le registre. Le même envoi
 reste clos. Un [lot distinct de 20 fichiers](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52763302801)
@@ -541,12 +541,12 @@ comptabilisées. Si le service devient indisponible durablement ou que
 son solde est épuisé, le consigner et reprendre directement.
 
 Le budget GitHub Actions du dépôt privé est de 10 USD au maximum.
-La génération utilise `ubuntu-latest` avec une limite de 20 minutes.
+La génération utilise `ubuntu-latest` avec une limite de 40 minutes.
 Un lancement regroupe jusqu’à 32 fichiers, avec huit appels simultanés
 au plus et une seule vérification complète du registre au démarrage.
-Le code et l’historique du registre restent intacts. Le workflow
-`classify` reste sur `ubuntu-slim`, limité à dix minutes et déclenché
-à la demande. Les contrôles et les publications s’exécutent dans le
+Le code et l’historique du registre restent intacts. La clôture
+manuelle des réservations expirées tourne sur `ubuntu-latest` avec
+une limite de 40 minutes. Les contrôles et les publications s’exécutent dans le
 dépôt public.
 
 Le dernier [envoi slim](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52632964182)

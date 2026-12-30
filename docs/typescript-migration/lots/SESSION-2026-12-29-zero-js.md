@@ -3341,7 +3341,11 @@ Le propriétaire a autorisé la clôture au coût maximal des réservations
 expirées depuis plus d’une heure. La tâche existante
 [52761515493](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52761515493)
 a fermé trois réservations en 9 min 07 s sur `ubuntu-slim`.
-Il reste zéro réservation ouverte après cette clôture. L’audit
+Il reste zéro réservation ouverte après cette clôture. Le propriétaire
+a demandé de passer immédiatement la tâche de clôture sur
+`ubuntu-latest` avec une limite de 40 minutes. Le `main` privé
+`2e09faa` contient uniquement ces deux changements dans le workflow.
+Le déclenchement reste manuel. L’audit
 empêche de relancer l’ancienne correction, qui a ouvert huit
 réservations. L’artefact 18227602093 contient cinq réponses
 dont l’empreinte correspond au reçu durable. Les trois autres
