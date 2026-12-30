@@ -1,11 +1,22 @@
 import { vi } from 'vitest'
 import { parseVisualRecord } from './g2-evidence.mjs'
+import { required } from '../../src/browser/required-value.mts'
+
+import type { Mock } from 'vitest'
+import type {
+  ProofChecks,
+  ProofRegistry,
+  ProofReview,
+  ProofRun,
+  Variant,
+  runCoverage,
+} from './g2-coverage.mjs'
 
 export const published = 'a'.repeat(40)
 export const older = 'b'.repeat(40)
 export const absent = 'c'.repeat(40)
 export const online = 'd'.repeat(40)
-export const registry = {
+export const registry: ProofRegistry = {
   sources: ['web'],
   reviews: [],
   comparators: { matrix: ['tests/quality/pixels.mjs'] },
@@ -35,11 +46,21 @@ export const registry = {
     },
   ],
 }
-export const catalogue = [
+export const catalogue: readonly Variant[] = [
   { entry: 'menu', variant: 'Open' },
   { entry: 'menu', variant: 'Alerts' },
 ]
-export const pagesRun = (number, sha, conclusion, declared = 'none') => ({
+export const pagesRun: (
+  id: number,
+  sha: string,
+  conclusion: string,
+  declared?: string,
+) => ProofRun & { readonly log: string; readonly conclusion: string } = (
+  number,
+  sha,
+  conclusion,
+  declared = 'none',
+) => ({
   id: number,
   sha,
   conclusion,
@@ -52,14 +73,22 @@ export const pagesRun = (number, sha, conclusion, declared = 'none') => ({
     },
   ],
 })
-export const replayRun = (number, sha, conclusion) => ({
+export const replayRun: (
+  id: number,
+  sha: string,
+  conclusion: string,
+) => Omit<ProofRun, 'evidence'> & {
+  readonly evidence: { mode: string; reference: string; candidate: string }
+} = (number, sha, conclusion) => ({
   id: number,
   sha,
   evidence: { mode: 'published', reference: online, candidate: sha },
   jobs: [{ name: 'added / Replay alerts', conclusion, steps: [] }],
 })
-export const isFresh = (sha) => sha === published
-export const context = {
+export const isFresh: (sha: string) => boolean = (sha) => sha === published
+export const context: ProofChecks & {
+  readonly reviews: readonly ProofReview[]
+} = {
   isFresh,
   revision: published,
   reviews: [],
@@ -67,31 +96,49 @@ export const context = {
   compareContent: () => 'different',
 }
 
-export function fakeCommands(runs) {
-  return vi.fn((command, args) => {
+export function fakeCommands(
+  runs: readonly ProofRun[],
+): Mock<(command: string, args: readonly string[]) => string> {
+  return vi.fn((command: string, args: readonly string[]) => {
     if (command === 'gh' && args[0] === 'run') {
-      const { log } = runs.find(({ jobs }) =>
-        jobs.some((job) => job.id === Number(args[3])),
+      const { log } = required(
+        runs.find(({ jobs }) => jobs.some((job) => job.id === Number(args[3]))),
+        'job log',
       )
       if (!log) throw new Error('log expired')
       return log
     }
     if (command === 'gh') {
-      const path = args[1].split('/actions/')[1]
+      const path = required(
+        required(args[1], 'API URL').split('/actions/')[1],
+        'actions path',
+      )
       const jobs = path.match(/^runs\/(\d+)\/jobs/u)
       if (jobs)
         return JSON.stringify({
-          jobs: runs.find((run) => run.id === Number(jobs[1])).jobs,
+          jobs: required(
+            runs.find((run) => run.id === Number(jobs[1])),
+            'jobs run',
+          ).jobs,
         })
       const single = path.match(/^runs\/(\d+)$/u)
-      const describeRun = (run) => ({
+      const describeRun: (run: ProofRun) => {
+        id: number
+        head_sha: string
+        conclusion: string | undefined
+      } = (run) => ({
         id: run.id,
         head_sha: run.sha,
         conclusion: run.conclusion,
       })
       if (single)
         return JSON.stringify(
-          describeRun(runs.find((run) => run.id === Number(single[1]))),
+          describeRun(
+            required(
+              runs.find((run) => run.id === Number(single[1])),
+              'single run',
+            ),
+          ),
         )
       return JSON.stringify({
         workflow_runs: path.includes('pages.yml')
@@ -100,15 +147,24 @@ export function fakeCommands(runs) {
       })
     }
     if (command === 'sh') {
-      const { evidence } = runs.find((run) => run.id === Number(args.at(-1)))
+      const { evidence } = required(
+        runs.find((run) => run.id === Number(args.at(-1))),
+        'evidence run',
+      )
       if (!evidence) throw new Error('no valid artifacts found')
       return JSON.stringify(evidence)
     }
     if (args[0] === 'rev-parse') return `${published}\n`
     if (args.includes(absent)) throw new Error('unknown revision')
-    if (args[0] === 'cat-file' && args[2].startsWith(older))
+    if (
+      args[0] === 'cat-file' &&
+      required(args[2], 'object name').startsWith(older)
+    )
       throw new Error('not fetched yet')
-    if (args[0] === 'cat-file' && args[2].startsWith(absent))
+    if (
+      args[0] === 'cat-file' &&
+      required(args[2], 'object name').startsWith(absent)
+    )
       throw new Error('not fetched yet')
     if (
       args[0] === 'diff' &&
@@ -118,7 +174,7 @@ export function fakeCommands(runs) {
     return ''
   })
 }
-export const readJson = (path) =>
+export const readJson: Parameters<typeof runCoverage>[2] = (path) =>
   path.endsWith('g2-proofs.json')
     ? registry
     : { screens: [{ id: 'menu', variants: ['Open', 'Alerts'] }] }

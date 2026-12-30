@@ -4,7 +4,9 @@ import { join } from 'node:path'
 import { expect, it } from 'vitest'
 import { analyzeRun } from './visual/report.mjs'
 
-function job(overrides) {
+import type { VisualJob, VisualQueue } from './visual/report.mjs'
+
+function job(overrides: Partial<VisualJob>): VisualJob {
   return {
     id: 'job-1',
     suite: 'login',
@@ -22,7 +24,13 @@ function job(overrides) {
   }
 }
 
-function makeQueue(jobs, extra = {}) {
+function makeQueue(
+  jobs: VisualJob[],
+  extra: {
+    context?: Partial<VisualQueue['context']>
+    impact?: Partial<VisualQueue['impact']>
+  } = {},
+): VisualQueue {
   return {
     context: {
       mode: 'full',
@@ -36,7 +44,7 @@ function makeQueue(jobs, extra = {}) {
   }
 }
 
-function tempRun() {
+function tempRun(): string {
   return mkdtempSync(join(tmpdir(), 'visual-report-'))
 }
 
@@ -80,6 +88,15 @@ it('collects differences, unreferenced images and counts totals', () => {
       'home.png',
       'cart.png',
     ])
+
+    if (summary.differences[0] === undefined) {
+      throw new Error('Missing home difference')
+    }
+
+    if (summary.differences[1] === undefined) {
+      throw new Error('Missing cart difference')
+    }
+
     expect(summary.differences[0].changedPixels).toBe(120)
     expect(summary.differences[0].expected).toBe('/baselines/login/home.png')
     expect(summary.differences[0].diff).toBe(
@@ -132,6 +149,10 @@ it('reports failed, pending and running jobs and marks run incomplete', () => {
     expect(summary.failures).toHaveLength(1)
 
     const failure = summary.failures[0]
+
+    if (failure === undefined) {
+      throw new Error('Missing failed capture')
+    }
 
     expect(failure.job).toBe('j-fail')
     expect(failure.classification).toBe('assertion')

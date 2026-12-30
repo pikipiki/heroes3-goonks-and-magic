@@ -3460,3 +3460,23 @@ de ces quatre modules maintenant en `.mts`, dont les suites de
 notifications tardives et d’inventaire ERA dans le deuxième groupe.
 Rejouer les propositions retenues sur cette branche et viser 150 à
 200 conversions avant qualification, publication Pages et Safari.
+
+## Preuves G2 et rapports de comparaison
+
+La préparation atteint 104 conversions et 792 fichiers JavaScript actifs.
+Les trois suites G2 conservent 29 tests et 74 assertions. Les deux
+suites des rapports conservent 11 tests et 81 assertions, dont les
+sept cas du rendu écarté par la dernière correction du premier groupe.
+Le contrat partagé de rapport distingue les résultats avec et sans
+mesure de pixels. Aucun seuil visuel ni texte de rapport ne change.
+
+La simulation des commandes GitHub rejoint la liste des modules
+rejoués qui utilisent la garde `required`. Les 30 tests du validateur
+et cinq contre-exemples passent. Le contrôle rejette les modifications
+des conditions, des textes et de la source de la garde. Les appels
+GitHub réels et les preuves publiées restent inchangés.
+
+Le test de la file visuelle reste en JavaScript. Le prochain travail
+sur son contrat doit traiter le résultat nullable de `nextJob` dans
+les assertions, sans les modifier. Poursuivre les conversions du
+deuxième groupe et des outils visuels avant la qualification groupée.

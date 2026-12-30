@@ -95,8 +95,9 @@ simultanés et deux corrections par fichier.
 
 ## Reprise immédiate de P08 et P09
 
-La préparation sur `379183283` réunit 101 ports et laisse
-795 fichiers JavaScript actifs. Les quatre modules partagés de la
+La préparation sur `379183283` réunit 104 ports et laisse
+792 fichiers JavaScript actifs. Les trois suites G2 et les deux
+suites des rapports visuels gardent 40 cas et 155 assertions. Les quatre modules partagés de la
 vue de combat, des archives TUM, de l’inventaire ERA et des notifications
 gardent 93 tests et 863 assertions dans 23 suites. Les trois conversions du premier
 groupe de vingt et le test de capture stable conservent seize cas

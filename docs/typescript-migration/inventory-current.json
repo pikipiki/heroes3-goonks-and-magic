@@ -12320,11 +12320,6 @@
       "assertionTraceSha256": "d73ba38bea307e3f5500563cc20944ad2fc17c0040abd3290db7d2cd329bdc78"
     }
   },
-  "tests/quality/g2-coverage-fixture.mjs": {
-    "evidence": "tests/quality/g2-coverage.test.mjs (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "tests/quality/g2-coverage.mjs": {
     "control": "vitest",
     "evidence": ".github/workflows/g2-replay.yml (coverage job); classification evidence, execution proof separate",
@@ -15028,16 +15023,6 @@
   "tests/quality/visual-queue.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/visual-report-deepseek-wave1.test.mjs": {
-    "evidence": "generic characterization or authentic coverage replay contract; cumulative qualification pending",
-    "owner": "migration",
-    "role": "active_test"
-  },
-  "tests/quality/visual-report-render-contract.test.mjs": {
-    "evidence": "Generic report output and CLI guidance tests split from existing report suite for strict lint; isolated proof 50694229388.",
-    "owner": "migration",
     "role": "active_test"
   },
   "tests/quality/visual-stability.test.mts": {
@@ -21854,6 +21839,42 @@
       "candidateSha256": "5437d4dba29d264047e098e88f63fb8368b6d7ce909d72da330b7feb0abea7f1",
       "tests": 75,
       "assertionTraceSha256": "e23df2cc60fca5341c10a3f9ee9b990739eb18c6666a43f274a2c4388da24d16"
+    }
+  },
+  "tests/quality/g2-coverage-fixture.mts": {
+    "evidence": "Rejeu des suites appelantes avec 29 cas et 74 assertions identiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/g2-coverage-fixture.mjs",
+    "guardedReplay": {
+      "originalSha256": "d5a6bbe8ad61da9ab9977c4f3cf669a121cc0f62d8f10df9f49c6b5744b040cf",
+      "candidateSha256": "b7007045aa9815832e1ee466d152452d7d5a02d966cf066c4bf786c6ee9a16ab",
+      "tests": 29,
+      "assertionTraceSha256": "91560990935e01b880617872a9b44a616b455fbf24718ef60633e28fc3f81981"
+    }
+  },
+  "tests/quality/visual-report-deepseek-wave1.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 33 assertions identiques.",
+    "owner": "migration",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/visual-report-deepseek-wave1.test.mjs",
+    "guardedReplay": {
+      "tests": 4,
+      "originalSha256": "1b40e5e454f5d7942352efa7eca28afa014ba8dd97f5021d57fcc655def3ba84",
+      "candidateSha256": "5a4571631441e425fd03b571deba315b5a0640e260688bb0ed5b01500358ba54",
+      "assertionTraceSha256": "b6523b80acc1b84f33368373920e31dc3d7287df56ce15651d725ac6194f3fdd"
+    }
+  },
+  "tests/quality/visual-report-render-contract.test.mts": {
+    "evidence": "Rejeu Vitest avec 7 cas et 48 assertions identiques.",
+    "owner": "migration",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/visual-report-render-contract.test.mjs",
+    "guardedReplay": {
+      "tests": 7,
+      "originalSha256": "1faf61a0a0b0262a847efd1aa536778c906ca4a8bf8d46e21f73d00a0077aeda",
+      "candidateSha256": "117ff40bd216081889cfe88542241d1ed4ce6a18d3e6da7774303fab1279045e",
+      "assertionTraceSha256": "3ef424264972b3dbbbc58dc1b739cb95c3747cdf76537b5fd561be4875f54f89"
     }
   }
 }

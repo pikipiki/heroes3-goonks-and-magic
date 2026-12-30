@@ -11,7 +11,9 @@ import { join } from 'node:path'
 import { expect, it } from 'vitest'
 import { analyzeRun, renderMarkdown, writeReport } from './visual/report.mjs'
 
-function job(overrides) {
+import type { VisualJob, VisualQueue } from './visual/report.mjs'
+
+function job(overrides?: Partial<VisualJob>): VisualJob {
   return {
     id: 'job-1',
     suite: 'login',
@@ -29,7 +31,13 @@ function job(overrides) {
   }
 }
 
-function makeQueue(jobs, extra = {}) {
+function makeQueue(
+  jobs: VisualJob[],
+  extra: {
+    context?: Partial<VisualQueue['context']>
+    impact?: Partial<VisualQueue['impact']>
+  } = {},
+): VisualQueue {
   return {
     context: {
       mode: 'full',
@@ -43,7 +51,7 @@ function makeQueue(jobs, extra = {}) {
   }
 }
 
-function tempRun() {
+function tempRun(): string {
   return mkdtempSync(join(tmpdir(), 'visual-report-'))
 }
 
@@ -197,7 +205,7 @@ it('writes summary.json and summary.md into the run directory', () => {
     expect(existsSync(join(runDir, 'summary.json'))).toBe(true)
     expect(existsSync(join(runDir, 'summary.md'))).toBe(true)
 
-    const stored = JSON.parse(
+    const stored: unknown = JSON.parse(
       readFileSync(join(runDir, 'summary.json'), 'utf8'),
     )
 
@@ -232,6 +240,11 @@ it('keeps declared differences out of the undeclared count', () => {
 
     expect(summary.undeclared).toBe(0)
     expect(summary.verdict).toBe('réussi')
+
+    if (summary.differences[0] === undefined) {
+      throw new Error('Missing declared difference')
+    }
+
     expect(summary.differences[0].declared).toBe(true)
     expect(markdown).toContain('- Suites déclarées (Visual-change) : login')
     expect(markdown).toContain('déclaré')

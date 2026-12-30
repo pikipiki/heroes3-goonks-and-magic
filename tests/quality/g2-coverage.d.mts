@@ -62,6 +62,7 @@ export interface ProofRun {
   readonly sha: string
   readonly conclusion?: string
   readonly jobs: readonly {
+    readonly id?: number
     readonly name: string
     readonly conclusion?: string
     readonly steps: readonly {

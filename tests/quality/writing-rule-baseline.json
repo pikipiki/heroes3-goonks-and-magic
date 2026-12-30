@@ -843,6 +843,8 @@
   "tests/quality/check-dom-css.mts curly": 2,
   "tests/quality/check-format.mts curly": 5,
   "tests/quality/exchange-player-fixtures.mts goonk/constantNames": 2,
+  "tests/quality/g2-coverage-fixture.mts goonk/constantNames": 2,
+  "tests/quality/g2-coverage-fixture.mts curly": 9,
   "tests/quality/hosted-player-fixtures.mts goonk/constantNames": 1,
   "tests/quality/hosted-player-fixtures.mts curly": 2,
   "tests/quality/hosted-turn-notifications-fixtures.mts goonk/constantNames": 8,

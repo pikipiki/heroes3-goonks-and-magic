@@ -17,7 +17,7 @@ import {
   readJson,
   registry,
   replayRun,
-} from './g2-coverage-fixture.mjs'
+} from './g2-coverage-fixture.mts'
 
 describe('G2 variant coverage', () => {
   it('accepts a variant only when each declared control is green on the same sources', () => {
