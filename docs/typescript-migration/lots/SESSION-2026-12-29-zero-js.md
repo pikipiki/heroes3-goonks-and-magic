@@ -2550,3 +2550,12 @@ prévues. Le rejeu de démolition reprend la preuve moteur locale dont
 l’empreinte est celle de `attest-cave-demolition.py`. Le strict, les
 71 AST et le périmètre passent. La préparation compte 972 fichiers
 JavaScript actifs. Poursuivre les autres contrats partagés.
+
+Les suites du préchargement des illustrations facultatives et des
+valeurs en dur passent en TypeScript. Les 16 cas ciblés gardent leurs
+noms et leurs résultats. Le contrôle strict qualité, les 73 preuves
+d’AST et le périmètre passent. Il reste 970 fichiers JavaScript
+actifs sur la branche de préparation. Le helper G2 de recrutement
+reste différé sur les types de l’import direct de PNG et le contrat
+des arguments de commande. Poursuivre les autres ports avant la
+qualification du lot.

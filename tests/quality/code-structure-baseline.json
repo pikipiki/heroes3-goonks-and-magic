@@ -670,5 +670,9 @@
   "tests/quality/no-hidden-native-ui.mts goonk/namedFunctions": 3,
   "tests/quality/no-hidden-native-ui.mts goonk/blankLines": 13,
   "tests/quality/no-hidden-native-ui.mts func-style": 3,
-  "tests/quality/advanced-classes-details.test.mts id-length": 3
+  "tests/quality/advanced-classes-details.test.mts id-length": 3,
+  "tests/quality/hard-coded-values.test.mts goonk/namedFunctions": 2,
+  "tests/quality/mobile-optional-art-preload.dom.test.mts func-style": 1,
+  "tests/quality/mobile-optional-art-preload.dom.test.mts no-restricted-syntax": 1,
+  "tests/quality/mobile-optional-art-preload.dom.test.mts goonk/namedFunctions": 1
 }

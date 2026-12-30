@@ -4,12 +4,14 @@ import { localeSession } from '../../web/locale-state.mjs'
 import { sendState } from './mobile-fixtures.mjs'
 import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 
-let environment
+import type { GameFixture } from './mobile-game-fixtures.mjs'
+
+let environment: GameFixture['env']
 
 afterEach(() => closeGame(environment))
 
 it('keeps the mobile menu and hero sheet usable when their optional art cannot be decoded', async () => {
-  const failedPaths = []
+  const failedPaths: string[] = []
   const magicIcon = new URL(
     '../../web/h3-theme/commander/magic.svg',
     import.meta.url,
@@ -20,17 +22,17 @@ it('keeps the mobile menu and hero sheet usable when their optional art cannot b
   ).href
 
   const failOptionalArt = () =>
-    vi
-      .spyOn(HTMLImageElement.prototype, 'decode')
-      .mockImplementation(function () {
-        if ([magicIcon, silhouette].includes(this.src)) {
-          failedPaths.push(this.src)
+    vi.spyOn(HTMLImageElement.prototype, 'decode').mockImplementation(function (
+      this: HTMLImageElement,
+    ): Promise<void> {
+      if ([magicIcon, silhouette].includes(this.src)) {
+        failedPaths.push(this.src)
 
-          return Promise.reject(new Error('Optional art unavailable'))
-        }
+        return Promise.reject(new Error('Optional art unavailable'))
+      }
 
-        return Promise.resolve()
-      })
+      return Promise.resolve()
+    })
 
   const { env, root, player } = await openGame({
     prepare() {

@@ -9,7 +9,10 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
-const checkout = vi.hoisted(() => ({ repository: '', files: [] }))
+const checkout = vi.hoisted<{ repository: string; files: string[] }>(() => ({
+  repository: '',
+  files: [],
+}))
 
 vi.mock('./git-quality.mjs', () => ({
   get repository() {
@@ -24,8 +27,9 @@ const { countHardCodedValues, reportHardCodedValues, valueBaseline } =
 const source = 'src/browser/battle.mts'
 const declaration = 'src/browser/battle.d.mts'
 
-const writeReference = (counts) =>
-  writeFileSync(checkout.repository + valueBaseline, JSON.stringify(counts))
+const writeReference: (counts: Readonly<Record<string, number>>) => void = (
+  counts,
+) => writeFileSync(checkout.repository + valueBaseline, JSON.stringify(counts))
 
 beforeEach(() => {
   checkout.repository = mkdtempSync(join(tmpdir(), 'hard-coded-')) + '/'

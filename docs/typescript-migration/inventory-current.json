@@ -12475,11 +12475,6 @@
     "role": "active_tool",
     "javascriptPredecessor": "tests/quality/hard-coded-values.mjs"
   },
-  "tests/quality/hard-coded-values.test.mjs": {
-    "evidence": "Vitest checks the hard-coded value counter in a disposable checkout with real ESLint parsing",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/hero-army-dock-fixtures.mts": {
     "evidence": "src/components/hero/HeroArmyDock/HeroArmyDock.test.tsx and tests/quality/react-entry.dom.test.mts (imports)",
     "owner": "test-fixtures",
@@ -13337,11 +13332,6 @@
     "role": "active_test"
   },
   "tests/quality/mobile-online-controls.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/mobile-optional-art-preload.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -20370,5 +20360,17 @@
     "owner": "quality",
     "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
     "javascriptPredecessor": "tests/quality/advanced-classes-details.test.mjs"
+  },
+  "tests/quality/mobile-optional-art-preload.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/mobile-optional-art-preload.dom.test.mjs"
+  },
+  "tests/quality/hard-coded-values.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/hard-coded-values.test.mjs"
   }
 }
