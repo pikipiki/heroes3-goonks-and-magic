@@ -28,3 +28,21 @@ test.each([
     expect(matches).toBe(accepted)
   },
 )
+
+test('keeps the query and indexing order when two guards are nested', () => {
+  const source = `
+    const queryButton = () => within(panel()).getAllByRole('button')[0]
+  `
+  const candidate = `
+    import { required } from '../../src/browser/required-value.mts'
+    const queryButton = () =>
+      required(within(required(panel(), 'panel')).getAllByRole('button')[0], 'button')
+  `
+  const candidateWithDifferentIndex = candidate.replace('[0]', '[1]')
+  const target = 'tests/quality/battle-player-fixtures.mts'
+
+  expect(guardedMigrationDifference(source, candidate, target)).toBeUndefined()
+  expect(
+    guardedMigrationDifference(source, candidateWithDifferentIndex, target),
+  ).toBeDefined()
+})

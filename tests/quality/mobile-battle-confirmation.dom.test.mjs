@@ -8,7 +8,7 @@ import {
   captureTouches,
   mobileScene,
   mobileShell,
-} from './battle-player-fixtures.mjs'
+} from './battle-player-fixtures.mts'
 import {
   openBattleSurface,
   tapBattleCell,

@@ -11,7 +11,7 @@ import {
   mobileScene,
   mobileShell,
   tapAt,
-} from './battle-player-fixtures.mjs'
+} from './battle-player-fixtures.mts'
 import { signalWindow } from './browser-signal-fixtures.mts'
 import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import {

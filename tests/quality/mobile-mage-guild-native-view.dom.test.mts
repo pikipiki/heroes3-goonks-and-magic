@@ -5,7 +5,7 @@ import {
   battlePlayer,
   mobileScene,
   mobileShell,
-} from './battle-player-fixtures.mjs'
+} from './battle-player-fixtures.mts'
 import { playerControls } from './mobile-user-fixtures.mts'
 import { installMobileEnv, sendState } from './mobile-fixtures.mts'
 

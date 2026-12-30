@@ -6,7 +6,7 @@ import {
 } from '../../web/battle-preferences.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { battlePlayer } from './battle-player-fixtures.mjs'
+import { battlePlayer } from './battle-player-fixtures.mts'
 import { changeStorageElsewhere } from './browser-signal-fixtures.mts'
 import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import {

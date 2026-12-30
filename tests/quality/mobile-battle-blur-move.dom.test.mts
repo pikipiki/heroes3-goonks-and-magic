@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { battlePlayer, mobileShell } from './battle-player-fixtures.mjs'
+import { battlePlayer, mobileShell } from './battle-player-fixtures.mts'
 import { signalWindow } from './browser-signal-fixtures.mts'
 import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import {

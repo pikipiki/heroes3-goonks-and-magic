@@ -3202,3 +3202,10 @@ mémoire passe le rejeu, mais le lint refuse l’appel d’une valeur
 externe affinée seulement en `Function`. Les deux candidats sont
 différés le temps de décrire un garde d’appel sûr et de limiter la
 durée de vie du signal.
+
+Le double des commandes de combat tactile porte la préparation à 58
+ports et 838 fichiers JavaScript actifs. Ses 24 suites importatrices
+conservent 76 cas et 467 assertions. Les gardes imbriqués du groupe
+de confirmation conservent l’ordre de la requête et de l’index.
+Le contrôle du harnais vérifie aussi le refus d’un changement
+d’index. Reprendre le double de surface de combat et ses suites.

@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { mobileShell } from './battle-player-fixtures.mjs'
+import { mobileShell } from './battle-player-fixtures.mts'
 import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import {
   openBattleSurface,

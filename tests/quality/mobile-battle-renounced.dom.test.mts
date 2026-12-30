@@ -1,6 +1,6 @@
 import { screen } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
-import { battlePlayer } from './battle-player-fixtures.mjs'
+import { battlePlayer } from './battle-player-fixtures.mts'
 import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import {
   openBattleSurface,

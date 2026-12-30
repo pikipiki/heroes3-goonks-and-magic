@@ -15,6 +15,7 @@ const REQUIRED_VALUE = '../../src/browser/required-value.mts'
 const QUALITY_TEST = /^tests\/quality\/[a-z\d_.-]+\.test\.mts$/u
 const REPLAYED_TOOLS = new Set([
   'tests/quality/army-panel-fixtures.mts',
+  'tests/quality/battle-player-fixtures.mts',
   'tests/quality/check-dom-css.mts',
   'tests/quality/check-format.mts',
   'tests/quality/dialog-presentation-fixtures.mts',
@@ -164,14 +165,20 @@ export function additionalRequiredGuardEdits(
     end: declaration.getEnd(),
     text: '',
   }
-  const inlined = calls.map((call) => {
+  const inlined = calls.flatMap((call): GuardEdit[] => {
     const [value] = call.arguments
-    const text = value?.getText(proposed) ?? ''
+    if (value === undefined) {
+      return []
+    }
 
-    const start = call.getStart(proposed)
-    const finish = call.getEnd()
-
-    return { start, end: finish, text }
+    return [
+      {
+        start: call.getStart(proposed),
+        end: value.getStart(proposed),
+        text: '',
+      },
+      { start: value.getEnd(), end: call.getEnd(), text: '' },
+    ]
   })
 
   return [strip, ...inlined]

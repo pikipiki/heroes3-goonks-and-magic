@@ -2,7 +2,7 @@ import { required } from '../../src/browser/required-value.mts'
 import { screen } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { mobileScene, mobileShell } from './battle-player-fixtures.mjs'
+import { mobileScene, mobileShell } from './battle-player-fixtures.mts'
 import { setupUser, touchGestures } from './mobile-user-fixtures.mts'
 import {
   installMobileEnv,

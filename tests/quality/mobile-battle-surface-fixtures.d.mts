@@ -1,4 +1,4 @@
-import type { PointerCaptureMocks } from './battle-player-fixtures.mjs'
+import type { PointerCaptureMocks } from './battle-player-fixtures.mts'
 
 interface ResettableCommand {
   mockClear(): unknown

@@ -6,7 +6,7 @@ import {
   battlePlayer,
   mobileScene,
   mobileShell,
-} from './battle-player-fixtures.mjs'
+} from './battle-player-fixtures.mts'
 import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import { openBattleSurface } from './mobile-battle-surface-fixtures.mjs'
 import {

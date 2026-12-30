@@ -1,7 +1,7 @@
 import { screen } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { mobileActions } from './battle-player-fixtures.mjs'
+import { mobileActions } from './battle-player-fixtures.mts'
 import { playerControls } from './mobile-user-fixtures.mts'
 import { installMobileEnv, sendState } from './mobile-fixtures.mts'
 

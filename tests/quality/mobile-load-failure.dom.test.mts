@@ -3,7 +3,7 @@ import { afterAll, beforeAll, expect, it } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mts'
-import { mobileShell } from './battle-player-fixtures.mjs'
+import { mobileShell } from './battle-player-fixtures.mts'
 import { playerControls } from './mobile-user-fixtures.mts'
 
 const launch = 22
