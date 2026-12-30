@@ -2067,7 +2067,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hero-equipment-army-permissions.dom.test.mjs",
+            "file": "tests/quality/hero-equipment-army-permissions.dom.test.mts",
             "test": "restores the original army after an unchanged native response rejects a move"
           },
           {
@@ -2081,7 +2081,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hero-equipment-split-permissions.dom.test.mjs",
+            "file": "tests/quality/hero-equipment-split-permissions.dom.test.mts",
             "test": "disarms splitting when $reason"
           },
           {

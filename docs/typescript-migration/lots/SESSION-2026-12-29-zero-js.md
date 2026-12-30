@@ -3726,3 +3726,14 @@ le précontrôle sur cette révision et attendre son succès avant qualify.
 Le grimoire est préparé séparément pour le prochain lot dans
 `goonk-spell-vidKhc`. Les 12 scénarios Chromium et WebKit à 430 px
 en français et anglais donnent 56 assertions et des rapports identiques.
+
+### Dépendances G2 et parcours joueur du lot de 148 conversions
+
+Le dernier groupe de couverture du précontrôle 52791675729 signale
+des chemins JavaScript périmés. Le candidat intermédiaire `8bde07657`
+n’intégrait pas ce résultat. Les deux parcours de partage et de gestion
+d’armée désignent les suites TypeScript. Les dépendances G2 suivent
+huit renommages et l’import de progression-screen-cases.types.mts.
+Aucun contrôle ni témoin retiré. Les 17 tests des deux registres
+passent avec 816 assertions. Vérifier le nouveau précontrôle de la
+branche `preflight/p08-p09-148-261230` au SHA corrigé avant qualify.
