@@ -38,8 +38,8 @@ types. Les 22 cas de contrôle sont verts avant et après. La fixture
 des variantes mobiles est aussi portée à AST exécutable identique.
 Les fixtures des réponses de campagne et des accusés de notification
 sont également portées. Les 18 cas G2 et de contrôle des scripts
-embarqués passent avec les deux fixtures typées. G0 compte 1038
-fichiers JavaScript actifs sur cette préparation.
+embarqués passent avec les deux fixtures typées. Six suites de la sixième vague ont rejoint la préparation après rejeu.
+G0 compte 1032 fichiers JavaScript actifs sur cette préparation.
 Attendre Pages et Safari pour le lot de 93 ports avant de rattacher
 ce travail à la révision publiée.
 

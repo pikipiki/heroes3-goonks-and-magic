@@ -181,16 +181,17 @@ function transferStyleReference(baseline, current, previous, renames) {
   const styleMoves = [...renames].filter(([target]) => target.endsWith('.mts'))
   const sources = new Set(styleMoves.map(([, original]) => original))
   const targets = new Set(styleMoves.map(([target]) => target))
+  const migrated = Object.entries(current).filter(([key]) =>
+    targets.has(key.split(' ')[0]),
+  )
+  if (migrated.some(([key, count]) => count > (previous[key] ?? 0))) return
+
   const entries = Object.entries(readReference(baseline)).filter(
     ([key]) =>
       !sources.has(key.split(' ')[0]) && !targets.has(key.split(' ')[0]),
   )
-  for (const [key, count] of Object.entries(current)) {
-    if (targets.has(key.split(' ')[0]) && count <= (previous[key] ?? 0)) {
-      entries.push([key, count])
-    }
-  }
-  const updated = JSON.stringify(Object.fromEntries(entries), null, 2) + '\n'
+  const updated =
+    JSON.stringify(Object.fromEntries(entries.concat(migrated)), null, 2) + '\n'
   if (updated !== readFileSync(repository + baseline, 'utf8')) {
     writeFileSync(repository + baseline, updated)
   }

@@ -16,9 +16,9 @@ const hint = {
 }
 const allowed = { ...hint, reason: 'Read aloud only.' }
 const finding = { ...hint, line: 3 }
-let root
+let root: string
 
-const git = (...args) =>
+const git: (...args: string[]) => string = (...args) =>
   execFileSync(
     'git',
     [
@@ -30,13 +30,13 @@ const git = (...args) =>
     { cwd: root, encoding: 'utf8' },
   ).trim()
 
-function save(path, content) {
+function save(path: string, content: string): void {
   mkdirSync(dirname(join(root, path)), { recursive: true })
   writeFileSync(join(root, path), content)
   git('add', path)
 }
 
-function commit() {
+function commit(): string {
   git('commit', '-q', '--no-verify', '-m', 'state')
 
   return git('rev-parse', 'HEAD')
@@ -112,7 +112,7 @@ it('compares the tracked stylesheets with the exceptions of the base commit', ()
   expect(inspectConcealments(root, withList)).toEqual([
     'src/card.css .card opacity: 0: the exception list may only shrink.',
   ])
-  expect(() => inspectConcealments(root, 'main')).toThrow(
+  expect((): unknown => inspectConcealments(root, 'main')).toThrow(
     'QUALITY_BASE requires a full commit hash.',
   )
 })

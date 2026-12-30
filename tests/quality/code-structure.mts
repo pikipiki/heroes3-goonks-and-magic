@@ -81,7 +81,10 @@ export function currentStructureProblems(): Record<string, number> {
   return Object.fromEntries(counts)
 }
 
-function inheritedStructureRules(source: string, filePath: string): string[] {
+export function inheritedStructureRules(
+  source: string,
+  filePath: string,
+): string[] {
   const relevant = /^(?:src|tests\/quality)\//u.test(filePath)
 
   return relevant ? structureProblems(source, filePath) : []

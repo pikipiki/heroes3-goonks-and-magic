@@ -9,7 +9,11 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
-const checkout = vi.hoisted(() => ({ repository: '', git: undefined }))
+const checkout = vi.hoisted(() => ({
+  repository: '',
+  git: undefined,
+  renames: new Map(),
+}))
 
 vi.mock('./git-quality.mjs', () => ({
   get repository() {
@@ -20,11 +24,16 @@ vi.mock('./git-quality.mjs', () => ({
 
 vi.mock(import('./migration-renames.mts'), async (load) => ({
   ...(await load()),
-  verifiedMigrationRenames: () => new Map(),
+  verifiedMigrationRenames: () => checkout.renames,
 }))
 
-const { countSignals, reportBrowserSignals, signalBaseline, signalProblems } =
-  await import('./browser-signals.mjs')
+const {
+  countSignals,
+  reportBrowserSignals,
+  reportCounts,
+  signalBaseline,
+  signalProblems,
+} = await import('./browser-signals.mjs')
 
 const dispatching = 'tests/quality/dispatching.mjs'
 const quiet = 'tests/quality/quiet.mjs'
@@ -38,6 +47,7 @@ const readReference = () =>
   JSON.parse(readFileSync(checkout.repository + signalBaseline, 'utf8'))
 
 beforeEach(() => {
+  checkout.renames.clear()
   checkout.repository = mkdtempSync(join(tmpdir(), 'browser-signals-')) + '/'
   mkdirSync(checkout.repository + 'tests/quality', { recursive: true })
   mkdirSync(checkout.repository + 'docs/typescript-migration', {
@@ -192,5 +202,66 @@ it('counts a migrated suite and rejects removing its registration', () => {
 
   expect(() => reportBrowserSignals([], base)).toThrow(
     'Missing browser signal coverage',
+  )
+})
+
+it('writes only measured style for verified renames and rejects new debt', () => {
+  const target = 'tests/quality/converted.test.mts'
+  const original = 'tests/quality/converted.test.mjs'
+  const legacy = 'tests/quality/legacy.cjs'
+  const common = ' id-length'
+  const added = quiet.replace('.mjs', '.mts')
+
+  checkout.renames.set(target, original)
+  checkout.renames.set(legacy.replace('.cjs', '.cts'), legacy)
+  checkout.git = ([action, request]) => {
+    if (action === 'ls-tree') return signalBaseline
+
+    if (request === base + ':' + original) return 'const app = 1'
+
+    return JSON.stringify({ [original + ' goonk/blankLines']: 1 })
+  }
+  writeReference({ [original + ' goonk/blankLines']: 1 })
+
+  function inheritedRules(source, path) {
+    const expectedSource = source.includes('app') && path === target
+
+    return expectedSource ? ['id-length'] : []
+  }
+
+  const settings = {
+    baseline: signalBaseline,
+    label: 'style',
+    current: { [target + common]: 1 },
+    inheritedRules,
+  }
+  const transfer = ['--transfer-migration-style']
+
+  expect(() => reportCounts(settings, transfer, undefined)).toThrow(
+    'QUALITY_BASE',
+  )
+  expect(reportCounts(settings, transfer, base)).toBe(0)
+  expect(reportCounts(settings, transfer, base)).toBe(0)
+  expect(readReference()).toEqual({ [target + common]: 1 })
+
+  const introduced = {
+    [target + common]: 1,
+    [added + common]: 1,
+    [target + ' curly']: 1,
+  }
+
+  expect(
+    reportCounts({ ...settings, current: introduced }, transfer, base),
+  ).toBe(1)
+  expect(readReference()).toEqual({ [target + common]: 1 })
+
+  const current = { [target + common]: 2, [added + common]: 1 }
+
+  expect(reportCounts({ ...settings, current }, [], base)).toBe(1)
+  expect(console.error).toHaveBeenCalledWith(
+    target + common + ': 2 style, 1 allowed',
+  )
+  expect(console.error).toHaveBeenCalledWith(
+    added + common + ': 1 style, 0 allowed',
   )
 })

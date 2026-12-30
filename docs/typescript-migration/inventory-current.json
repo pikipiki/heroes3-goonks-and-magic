@@ -12107,10 +12107,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/concealment-review.test.mjs": {
+  "tests/quality/concealment-review.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/concealment-review.test.mjs"
   },
   "tests/quality/condition-rules.mts": {
     "control": "vitest",

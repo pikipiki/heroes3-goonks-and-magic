@@ -2266,3 +2266,11 @@ sixième vague poursuit la réconciliation des groupes existants.
 Le prompt des trois vagues suivantes demande le typage strict et
 laisse le style hérité au contrôle public. Le relais est groupé
 et les prochaines publications visent 150 à 200 ports validés.
+
+La relecture automatique du premier tour de corrections récupère
+une sixième suite après rejeu. Le contrôle des références couvre
+la borne du prédécesseur, un nouveau fichier et le refus d’une
+nouvelle règle. Les cinq modules touchés par le report ont leurs
+quatre mesures de couverture à 100 % dans les suites ciblées.
+La qualification du lot de 93 ports est verte et la publication
+Pages tourne. Le prochain lot conserve les six suites récupérées.

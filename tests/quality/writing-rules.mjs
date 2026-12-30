@@ -94,7 +94,7 @@ export const currentWritingProblems = () =>
       ),
   )
 
-function inheritedWritingRules(source, filePath) {
+export function inheritedWritingRules(source, filePath) {
   const relevantFolder = writtenFolders.some((folder) =>
     filePath.startsWith(folder + '/'),
   )

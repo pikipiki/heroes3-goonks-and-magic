@@ -2,11 +2,14 @@ import { resolve } from 'node:path'
 
 import typescript from 'typescript'
 import { expect, test } from 'vitest'
+import { inheritedStructureRules } from './code-structure.mts'
 import {
   lintMechanicalCandidate,
   mechanicalLint,
 } from './mechanical-candidate-lint.mts'
 import { inheritedStyleBaseline } from './migration-style.mts'
+import { inheritedReadabilityRules } from './readability.mts'
+import { inheritedWritingRules } from './writing-rules.mjs'
 import { virtualProject } from './mechanical-typescript-project.mts'
 
 import type { CompilerOptions } from 'typescript'
@@ -146,6 +149,7 @@ test('caps inherited style by rule and maintains the TypeScript requirements', (
   const virtual = [
     'id-length',
     'goonk/namedFunctions',
+    'goonk/namedFunctions',
     'goonk/groupedTypeImports',
     '@typescript-eslint/explicit-function-return-type',
     null,
@@ -153,6 +157,27 @@ test('caps inherited style by rule and maintains the TypeScript requirements', (
 
   expect(inheritedStyleBaseline(prior, SOURCE, virtual)).toEqual({
     ...prior,
-    [SOURCE + ' goonk/namedFunctions']: 1,
+    [SOURCE + ' goonk/namedFunctions']: 2,
   })
+})
+
+test('measures inherited style only inside each rule family’s scope', () => {
+  const script = 'work/browser-tests/probe.mts'
+  const shortName = 'const app = 1'
+  const braces = 'if (open) close()'
+  const predicates = 'units.filter(Boolean)'
+
+  expect(inheritedStructureRules(shortName, TARGET)).toContain('id-length')
+  expect(inheritedStructureRules(shortName, script)).toEqual([])
+  expect(inheritedReadabilityRules(predicates, script)).toContain(
+    'goonk/explicitPredicates',
+  )
+  expect(inheritedReadabilityRules(predicates, 'examples/probe.mts')).toEqual(
+    [],
+  )
+  expect(inheritedWritingRules(braces, TARGET)).toContain('curly')
+  expect(inheritedWritingRules(braces, script)).toEqual([])
+  expect(
+    inheritedWritingRules(braces, TARGET.replace('.mts', '.test.mts')),
+  ).toEqual([])
 })

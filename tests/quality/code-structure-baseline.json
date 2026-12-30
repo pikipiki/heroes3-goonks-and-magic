@@ -578,5 +578,6 @@
   "tests/quality/verify-coverage-contract.test.mts goonk/namedFunctions": 1,
   "tests/quality/visual-matrix-report-extra.test.mts id-length": 1,
   "tests/quality/visual-queue-store-extra.test.mts id-length": 2,
-  "tests/quality/visual-tooling-graph-discovery.test.mts id-length": 2
+  "tests/quality/visual-tooling-graph-discovery.test.mts id-length": 2,
+  "tests/quality/concealment-review.test.mts id-length": 1
 }
