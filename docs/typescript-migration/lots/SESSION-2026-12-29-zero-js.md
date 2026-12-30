@@ -2091,3 +2091,23 @@ Le registre a réconcilié le dernier groupe avant le
 [premier lancement de la sixième vague](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52644290145).
 Cette nouvelle sélection a 50 fichiers distincts et 349 cas
 de référence. Le lot public de 93 ports poursuit sa qualification.
+
+La [première qualification publique](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52643738720)
+a exécuté source127 et produit le rapport natif vérifié
+`18196791588`. Le parcours passe, avec zéro erreur du moteur.
+Le job a ensuite cherché l’ancien chemin du témoin Node.
+Le correctif `5cc027d94` appelle le témoin TypeScript et garde les
+deux extensions dans le contrôle de réutilisation. Le témoin, les
+14 cas de contrat et le strict qualité passent. Le
+[précontrôle corrigé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52645636971)
+attend GitHub. Le suivi conditionnel recueille les autres résultats
+de la première qualification avant de relancer sur le SHA exact.
+
+La branche `migration/zero-js-prochain-lot-261230` est poussée sur
+`891f2a1db`. Le budget de performance et les déclarations de
+fixtures P09 sont appliqués à la base de qualification précédente.
+Les trois cas ciblés, le strict, les signaux du navigateur et G0
+passent. La préparation compte 1042 fichiers JavaScript actifs,
+avec 94 AST vérifiés depuis le dernier commit publié et aucun
+fichier gelé modifié. Rattacher la préparation à la base publiée
+après Pages et Safari.

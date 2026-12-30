@@ -12,11 +12,13 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
 Le deuxième lot contient 93 ports et ramènera le total actif à
 1043 fichiers. La branche de préparation `migration/zero-js-build-ui-261229`
-pointe sur `164ff9d0a`. Le [précontrôle public exact](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52642031706)
-est vert, avec les huit mesures de couverture, leur rapprochement
-et G0. La [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52643738720)
-est lancée sur le même commit. Le lot attend son résultat avant
-publication et contrôle Safari.
+pointe sur `5cc027d94`. La [qualification de la révision précédente](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52643738720)
+a produit le rapport natif source127, puis s’est arrêtée sur
+le chemin de l’ancien test JavaScript. Le correctif utilise
+le témoin TypeScript. Le cas source127 et les 14 cas de contrat
+passent localement. Le [précontrôle public exact](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52645636971)
+est lancé. Le suivi attend aussi les autres résultats de la
+qualification précédente avant de relancer le lot.
 La branche des vagues `migration/zero-js-tools-ready-261229` pointe sur
 `bf48ba545`. Les types des
 fixtures réduisent de 657 les diagnostics sur 27 suites mobiles. Les
@@ -244,6 +246,11 @@ La préparation P09 `f8b039b21` retire aussi le JavaScript du
 budget de performance des combats. Les deux cas gardent les mêmes
 noms et résultats et le module atteint 100 % aux quatre mesures.
 Le parcours natif reste à rejouer dans le prochain lot public.
+La branche `migration/zero-js-prochain-lot-261230` reprend ces
+travaux sur la base de qualification des 93 ports. Sur
+`891f2a1db`, G0 et le strict qualité passent, les trois cas ciblés
+sont verts et l’inventaire de préparation compte 1042 fichiers
+JavaScript actifs.
 La cinquième vague a terminé ses deux corrections, avec
 zéro port admissible et 50 fichiers différés. Après rapprochement,
 la [sixième vague de 50](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52644290145)
