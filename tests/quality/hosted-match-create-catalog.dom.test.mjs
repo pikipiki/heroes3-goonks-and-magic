@@ -5,7 +5,7 @@ import { installScreenComponents } from '../../web/ui/components.mjs'
 import { announceDialogClosed } from './browser-signal-fixtures.mjs'
 import { flushAsync } from './hosted-turn-notifications-fixtures.mjs'
 import { chooseOption, playerControls } from './mobile-user-fixtures.mjs'
-import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mjs'
+import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mts'
 
 class QuietImage {
   decode() {

@@ -22,7 +22,7 @@ import {
   savedGameButton,
   submitHostedCode,
 } from './hosted-player-fixtures.mjs'
-import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mjs'
+import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mts'
 
 beforeEach(() => {
   simulateClock()

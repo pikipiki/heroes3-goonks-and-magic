@@ -12,7 +12,7 @@ import {
   controlNetworkLimits,
   passLimits,
   reachLimit,
-} from './network-limit-fixture.mjs'
+} from './network-limit-fixture.mts'
 
 const form = vi.hoisted(() => ({
   draft: vi.fn((model) => ({

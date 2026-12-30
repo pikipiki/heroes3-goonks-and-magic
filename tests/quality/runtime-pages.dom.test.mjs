@@ -4,7 +4,7 @@ import { it, expect, vi, afterEach } from 'vitest'
 import { batchGameMount } from '../../web/game-mount.mjs'
 import { ROOT } from '../../web/asset-cache.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { controlNetworkLimits } from './network-limit-fixture.mjs'
+import { controlNetworkLimits } from './network-limit-fixture.mts'
 import { installHostingMessages } from './hosting-entry-fixture.mts'
 
 afterEach(() => {

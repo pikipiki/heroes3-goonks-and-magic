@@ -13582,10 +13582,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/network-limit-fixture.mjs": {
+  "tests/quality/network-limit-fixture.mts": {
     "evidence": "tests/quality/engine-startup.test.mjs:3 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/network-limit-fixture.mjs"
   },
   "tests/quality/no-click-only-static-control.mts": {
     "control": "vitest",
@@ -14499,10 +14500,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/session-recovery-fixtures.mjs": {
+  "tests/quality/session-recovery-fixtures.mts": {
     "evidence": "tests/quality/hero-exchange-fixtures.mjs:7 (import); tests/quality/session-recovery-flows.dom.test.mjs:16 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/session-recovery-fixtures.mjs"
   },
   "tests/quality/session-recovery-flows.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",

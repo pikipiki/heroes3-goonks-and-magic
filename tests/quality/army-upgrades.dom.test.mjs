@@ -18,7 +18,7 @@ import {
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
-import { controlNetworkLimits, passLimits } from './network-limit-fixture.mjs'
+import { controlNetworkLimits, passLimits } from './network-limit-fixture.mts'
 
 const player = playerControls(document.body)
 

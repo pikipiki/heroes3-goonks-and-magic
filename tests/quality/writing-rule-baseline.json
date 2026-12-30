@@ -826,5 +826,7 @@
   "tests/quality/vitest-unit-transport.mts goonk/constantNames": 2,
   "tests/quality/vitest-unit-transport.mts curly": 1,
   "tests/quality/rank-slider-fixtures.mts curly": 2,
-  "tests/quality/check-concealment.mts curly": 2
+  "tests/quality/check-concealment.mts curly": 2,
+  "tests/quality/network-limit-fixture.mts curly": 4,
+  "tests/quality/session-recovery-fixtures.mts curly": 2
 }

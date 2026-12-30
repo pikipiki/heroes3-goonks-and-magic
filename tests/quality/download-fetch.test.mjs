@@ -1,6 +1,6 @@
 import {afterEach, describe, expect, test, vi} from 'vitest';
 import {downloadFetch} from '../../web/download-fetch.mjs';
-import {controlNetworkLimits} from './network-limit-fixture.mjs';
+import {controlNetworkLimits} from './network-limit-fixture.mts';
 
 afterEach(() => {
   vi.restoreAllMocks();

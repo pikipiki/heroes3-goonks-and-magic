@@ -4,7 +4,7 @@ import { localeSession } from '../../web/locale-state.mjs'
 import { sendState } from './mobile-fixtures.mjs'
 import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
-import { controlNetworkLimits } from './network-limit-fixture.mjs'
+import { controlNetworkLimits } from './network-limit-fixture.mts'
 import { creature } from './recruitment-fixtures.mts'
 
 let environment: Awaited<ReturnType<typeof openGame>>['env']

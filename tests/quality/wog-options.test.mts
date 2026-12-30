@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
 import { createWogOptions } from '../../generated/web/wog-options.mjs'
-import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mjs'
+import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mts'
 
 const ANSWER_LIMIT = 10_000
 const SETTLED = { requestedRule: null, ruleFailed: false }

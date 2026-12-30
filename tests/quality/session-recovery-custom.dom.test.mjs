@@ -6,7 +6,7 @@ import {
   fakeWindow,
   resetRecoveryTest,
   stubDialog,
-} from './session-recovery-fixtures.mjs'
+} from './session-recovery-fixtures.mts'
 
 afterEach(resetRecoveryTest)
 

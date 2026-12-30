@@ -4,7 +4,7 @@ import frenchCatalogue from '../../web/i18n-dictionary.json'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { pikeman, useStyleIterator } from './creature-presentation-fixtures.mjs'
-import { stubDialog } from './session-recovery-fixtures.mjs'
+import { stubDialog } from './session-recovery-fixtures.mts'
 import { simulateTime } from './simulated-time-fixture.mts'
 
 useStyleIterator()

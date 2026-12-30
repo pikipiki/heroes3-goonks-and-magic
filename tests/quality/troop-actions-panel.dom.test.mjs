@@ -17,7 +17,7 @@ const decodes = vi.hoisted(() => {
 
 import { createTroopActions } from '../../web/troop-actions.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { controlNetworkLimits, passLimits } from './network-limit-fixture.mjs'
+import { controlNetworkLimits, passLimits } from './network-limit-fixture.mts'
 
 afterEach(() => {
   vi.restoreAllMocks()

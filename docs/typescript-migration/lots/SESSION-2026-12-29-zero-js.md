@@ -2386,3 +2386,13 @@ sur les quatre métriques de couverture. Le contrat du module de
 masquage représente ses diagnostics textuels pour les appelants.
 La préparation compte 52 ports et 991 fichiers JavaScript actifs.
 Poursuivre les conversions locales pendant l’attente DeepSeek.
+
+Les fixtures des limites réseau et de la reprise de session passent
+en TypeScript. Les 32 suites du réseau et les 23 suites de reprise
+gardent les mêmes 340 cas réussis. Les deux rejeux réseau affichent
+le même diagnostic préexistant de jsdom sur `Node`. Les adaptateurs
+de test utilisent les signatures de reprise existantes. Le contrôle
+strict valide le typage de la sélection de partie personnalisée.
+Les 54 AST de conversion et le registre du périmètre passent.
+La préparation compte 989 fichiers JavaScript actifs. Continuer les
+ports locaux et regrouper la qualification avant publication.

@@ -11,7 +11,7 @@ import {
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { createBuildingArtwork } from '../../web/town-building-artwork.mjs'
 import { chooseOption, materialField } from './mobile-user-fixtures.mjs'
-import { controlNetworkLimits } from './network-limit-fixture.mjs'
+import { controlNetworkLimits } from './network-limit-fixture.mts'
 import {
   ControllableImage,
   MockResizeObserver,

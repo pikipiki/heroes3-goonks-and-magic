@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { createMapRequest } from '../../web/lobby-map-request.mjs'
-import { controlNetworkLimits } from './network-limit-fixture.mjs'
+import { controlNetworkLimits } from './network-limit-fixture.mts'
 
 const values = [2, 1, 72, 0, -1]
 const lobbyState = {

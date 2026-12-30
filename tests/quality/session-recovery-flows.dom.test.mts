@@ -13,7 +13,9 @@ import {
   recoveryWith,
   resetRecoveryTest,
   stubDialog,
-} from './session-recovery-fixtures.mjs'
+} from './session-recovery-fixtures.mts'
+
+import type { CustomGame } from '../../src/browser/recovery-progress.mts'
 
 afterEach(resetRecoveryTest)
 
@@ -31,7 +33,7 @@ it.each([
 })
 
 it('configures a custom game once the lobby is ready', () => {
-  const custom = [4, 2, 108, 1, 0]
+  const custom: CustomGame = [4, 2, 108, 1, 0]
   const run = recoveryWith({ custom })
 
   run.recovery.update({ mode: 'menu' })
