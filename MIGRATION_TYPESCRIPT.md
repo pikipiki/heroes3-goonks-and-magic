@@ -18,23 +18,24 @@ avec le paquet 18260904642 et le pilote du commit publié.
 
 ## Préparation en cours
 
-Sur `migration/p08-p09-apres-148-261230`, 67 conversions laissent
-683 fichiers actifs. Les 43 suites Vitest conservent 217 cas et
-1 115 assertions. Quatre outils de test partagés sont aussi convertis.
-Les dix suites Node conservent 52 cas et 598 assertions.
+Sur `migration/p08-p09-apres-148-261230`, 85 conversions laissent
+665 fichiers actifs. Les 55 suites Vitest conservent 289 cas et
+1 578 assertions. Quatre outils de test partagés sont aussi convertis.
+Les seize suites Node conservent 71 cas et 2 639 assertions.
 Les six premiers modules navigateur conservent 60 scénarios
 de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
 de sélection de château conservent les 768 assertions Playwright,
 les requêtes et les 48 paires d’images. Les quatre autres modules
 couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
-hors ligne. Les 611 tests Vitest ciblés,
+hors ligne. Les 742 tests Vitest ciblés,
 les compilations strictes, le lint et le transfert de style
 passent. Poursuivre les anciens tests. La 3D reste chez Claude.
 
-Reprendre au commit `5d4b40e92` de la branche de préparation.
+Reprendre au commit `bba442adc` de la branche de préparation.
 Les groupes 4 et 5 sont terminés, une suite intégrée par groupe.
 Le sixième a terminé ses deux corrections sans acceptation.
-Suivre le groupe 7 commencé par 52835126644, sans renvoi.
+Le groupe 7 conserve 3 suites sur 20 et 14 tests à intégrer.
+Le groupe 8 a démarré avec 52845851933. Ne pas renvoyer les lots.
 Le pilote local attend au plus 80 minutes si le registre est occupé.
 Il le relit chaque minute. La clôture au coût complet reste réservée
 aux expirations de plus d’une heure.

@@ -2732,3 +2732,27 @@ de plus d’une heure. Aucun changement de registre ou de workflow.
 Suivre le groupe 7 commencé par 52835126644 sans réémettre les offres.
 La qualification groupée, Pages et Safari restent à faire.
 La préparation est enregistrée au commit `5d4b40e92`.
+
+## Groupe 7 et préparation de 85 conversions
+
+Sur `migration/p08-p09-apres-148-261230`, 85 conversions laissent
+665 fichiers actifs. Les 55 suites Vitest conservent 289 cas et
+1 578 assertions. Quatre outils de test partagés sont aussi convertis.
+Les seize suites Node conservent 71 cas et 2 639 assertions.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre autres modules
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. Les 742 tests Vitest ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Le groupe 7 conserve 3 suites sur 20 et 14 tests à intégrer.
+Le groupe 8 a démarré avec 52845851933. Ne pas renvoyer les lots.
+Les trois passages 52835126644, 52838963736 et 52842715819 ont
+ajouté respectivement 1, 0 et 2 suites. Il reste 10 blocages déclarés,
+6 écarts de structure et 1 refus TypeScript. Le groupe 8 part de
+125 tests et 896 assertions. Recalculer la sélection après ce groupe
+en vérifiant notamment town-views et les empreintes des fichiers restants.
+La qualification, Pages et Safari du lot en préparation restent à faire.
