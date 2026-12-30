@@ -1,7 +1,7 @@
 import { screen } from 'storybook/test'
 import { afterEach, expect, it } from 'vitest'
 import { sendState } from './mobile-fixtures.mjs'
-import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mts'
 import { ARROW, frameOf } from './spellbook-fixtures.mts'
 
 const CAST = 49

@@ -10,11 +10,16 @@ import { heroExchangeState, mountExchange } from './hero-exchange-fixtures.mts'
 const adviceMode = vi.hoisted(() => ({ value: 'ready' }))
 
 vi.mock('../../web/creature-exchange-advisor.mjs', async (importOriginal) => {
-  const actual = await importOriginal()
+  const actual =
+    await importOriginal<
+      typeof import('../../src/browser/creature-exchange-advisor.mts')
+    >()
 
   return {
     ...actual,
-    adviseCreatureExchange(...argumentsList) {
+    adviseCreatureExchange(
+      ...argumentsList: Parameters<typeof actual.adviseCreatureExchange>
+    ) {
       if (adviceMode.value === 'unavailable') return null
 
       const result = actual.adviseCreatureExchange(...argumentsList)
@@ -26,7 +31,7 @@ vi.mock('../../web/creature-exchange-advisor.mjs', async (importOriginal) => {
   }
 })
 
-it('keeps manual transfers available when a recommendation becomes unavailable', async () => {
+it('keeps manual transfers available when a recommendation becomes unavailable', async (): Promise<void> => {
   adviceMode.value = 'unavailable'
 
   const state = heroExchangeState({ troopsOnly: true })
@@ -34,11 +39,22 @@ it('keeps manual transfers available when a recommendation becomes unavailable',
   const player = exchangePlayer(panel)
 
   expect(player.adviceButton()).toBeNull()
-  expect(player.stack(0, 0).disabled).toBe(false)
+
+  const availableStack = player.stack(0, 0)
+
+  if (availableStack === undefined) {
+    throw new Error('Missing fixture exchange stack')
+  }
+
+  expect(availableStack.disabled).toBe(false)
 
   adviceMode.value = 'ready'
 
   const ready = structuredClone(state)
+
+  if (ready.heroExchange.heroes[0].army.slots[0] === undefined) {
+    throw new Error('Missing fixture troop count')
+  }
 
   ready.heroExchange.heroes[0].army.slots[0].count = 8
   exchange.update(ready)
@@ -58,7 +74,7 @@ it('keeps manual transfers available when a recommendation becomes unavailable',
   expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 0, 7, 1)
 })
 
-it('shows comparison information when the advisor has no destination to preselect', async () => {
+it('shows comparison information when the advisor has no destination to preselect', async (): Promise<void> => {
   adviceMode.value = 'information'
 
   const state = heroExchangeState({ troopsOnly: true })
@@ -68,6 +84,10 @@ it('shows comparison information when the advisor has no destination to preselec
   await player.askAdvice()
 
   const prompt = openedAdvice()
+
+  if (prompt === null) {
+    throw new Error('Missing fixture exchange prompt')
+  }
 
   expect(prompt.textContent).toContain('Piquiers × 6')
   expect(adviceSelection()).toBeNull()

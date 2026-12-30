@@ -2,7 +2,7 @@ import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { sendState } from './mobile-fixtures.mjs'
-import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mts'
 import {
   chooseOption,
   materialField,

@@ -5,7 +5,7 @@ import {
   sendState,
   setElementSize,
 } from './mobile-fixtures.mjs'
-import { closeGame } from './mobile-game-fixtures.mjs'
+import { closeGame } from './mobile-game-fixtures.mts'
 import { gameScene, gameShell } from './mobile-user-fixtures.mts'
 
 declare const window: Omit<Window & typeof globalThis, 'Module'> & {

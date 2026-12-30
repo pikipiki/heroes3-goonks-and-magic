@@ -9,7 +9,7 @@ import {
   sendState,
   setElementSize,
 } from './mobile-fixtures.mjs'
-import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mts'
 
 let environment
 let app

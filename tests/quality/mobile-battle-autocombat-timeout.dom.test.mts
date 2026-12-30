@@ -4,7 +4,7 @@ import { localeSession } from '../../web/locale-state.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import { openBattleSurface } from './mobile-battle-surface-fixtures.mjs'
 import { sendState } from './mobile-fixtures.mjs'
-import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mts'
 
 let environment: Awaited<ReturnType<typeof openGame>>['env']
 

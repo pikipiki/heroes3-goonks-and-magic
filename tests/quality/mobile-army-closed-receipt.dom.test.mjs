@@ -1,7 +1,7 @@
 import { screen } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { sendState } from './mobile-fixtures.mjs'
-import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mts'
 import { armySlot, playerControls } from './mobile-user-fixtures.mts'
 
 let environment

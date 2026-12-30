@@ -3,7 +3,7 @@ import { afterEach, expect, it } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { sendLateEvent } from './browser-signal-fixtures.mts'
 import { sendState } from './mobile-fixtures.mjs'
-import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mts'
 import { playerControls } from './mobile-user-fixtures.mts'
 
 const CONFIRM = '✓ Confirm'

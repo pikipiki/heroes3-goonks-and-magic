@@ -7,7 +7,7 @@ import {
   closeGame,
   finishTransition,
   openGame,
-} from './mobile-game-fixtures.mjs'
+} from './mobile-game-fixtures.mts'
 import {
   controlPointerCapture,
   playerControls,

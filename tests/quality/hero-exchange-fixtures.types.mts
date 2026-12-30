@@ -12,7 +12,7 @@ type Mutable<Value> = { -readonly [Key in keyof Value]: Value[Key] }
 type FixtureHero = Mutable<Omit<NativeExchangeHero, 'army' | 'slots'>> & {
   army: {
     needsLastStack?: boolean
-    slots: Mutable<Omit<ExchangeItem, 'slot'>>[]
+    slots: (Mutable<Omit<ExchangeItem, 'slot'>> & { experienceRank?: number })[]
   }
   slots: Mutable<ExchangeItem>[]
 }

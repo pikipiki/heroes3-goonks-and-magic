@@ -9,11 +9,22 @@ import {
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { announceGameEvent } from './browser-signal-fixtures.mts'
 import { controlNetworkLimits, passLimits } from './network-limit-fixture.mts'
+import { required } from '../../src/browser/required-value.mts'
 
-const notices = () =>
+import type {
+  BootFixtureGlobals,
+  BootFixtureWindow,
+} from './boot-screen-fixture.types.mts'
+
+declare const globalThis: BootFixtureGlobals
+declare const window: BootFixtureWindow
+
+const notices: () => HTMLElement[] = () =>
   screen
     .queryAllByRole('status')
-    .filter((status) => /prêt à jouer/u.test(status.textContent))
+    .filter((status) =>
+      /prêt à jouer/u.test(required(status.textContent, 'boot notice text')),
+    )
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -27,12 +38,12 @@ afterEach(() => {
   delete window.goonkTemporaryBoot
 })
 
-it('drives temporary boot progress, monitor, watchdog, ready dismissal and errors', async () => {
+it('drives temporary boot progress, monitor, watchdog, ready dismissal and errors', async (): Promise<void> => {
   vi.useFakeTimers()
 
   const limits = controlNetworkLimits()
 
-  vi.stubGlobal('requestAnimationFrame', (callback) => {
+  vi.stubGlobal('requestAnimationFrame', (callback: () => void): number => {
     callback()
 
     return 1
@@ -114,8 +125,8 @@ it('drives temporary boot progress, monitor, watchdog, ready dismissal and error
   expect(statusThree.textContent).toContain('could not finish loading')
 })
 
-it('completes boot handoff and removes the spinner when boot attribute is present', async () => {
-  vi.stubGlobal('requestAnimationFrame', (callback) => {
+it('completes boot handoff and removes the spinner when boot attribute is present', async (): Promise<void> => {
+  vi.stubGlobal('requestAnimationFrame', (callback: () => void): number => {
     callback()
 
     return 1
@@ -150,9 +161,9 @@ it('completes boot handoff and removes the spinner when boot attribute is presen
   expect(readySpy).toHaveBeenCalledTimes(1)
 })
 
-it('keeps the failure notice when loading resumes, without a progress bar', async () => {
+it('keeps the failure notice when loading resumes, without a progress bar', async (): Promise<void> => {
   vi.useFakeTimers()
-  vi.stubGlobal('requestAnimationFrame', (callback) => {
+  vi.stubGlobal('requestAnimationFrame', (callback: () => void): number => {
     callback()
 
     return 1
@@ -185,8 +196,8 @@ it('keeps the failure notice when loading resumes, without a progress bar', asyn
   expect(notices()).toHaveLength(1)
 })
 
-it('hands off without a spinner element', async () => {
-  vi.stubGlobal('requestAnimationFrame', (callback) => {
+it('hands off without a spinner element', async (): Promise<void> => {
+  vi.stubGlobal('requestAnimationFrame', (callback: () => void): number => {
     callback()
 
     return 1
@@ -199,7 +210,7 @@ it('hands off without a spinner element', async () => {
   expect(document.body.hasAttribute('data-goonk-boot')).toBe(false)
 })
 
-it('creates the ready notice only on handoff and never extends it after a duplicate receipt', async () => {
+it('creates the ready notice only on handoff and never extends it after a duplicate receipt', async (): Promise<void> => {
   const limits = controlNetworkLimits()
   const status = document.createElement('div')
 
@@ -207,7 +218,7 @@ it('creates the ready notice only on handoff and never extends it after a duplic
 
   const boot = createTemporaryBoot(status)
 
-  const notice = () => notices()[0]
+  const notice: () => HTMLElement | undefined = () => notices()[0]
 
   expect(notices()).toEqual([])
 
@@ -216,6 +227,11 @@ it('creates the ready notice only on handoff and never extends it after a duplic
   const displayed = notice()
 
   expect(notices()).toEqual([displayed])
+
+  if (displayed === undefined) {
+    throw new Error('Missing fixture boot notice')
+  }
+
   expect(displayed.textContent).toContain('prêt à jouer')
 
   boot.ready()

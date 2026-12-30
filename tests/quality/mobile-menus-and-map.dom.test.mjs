@@ -11,7 +11,7 @@ import {
   controlPointerCapture,
   touchGestures,
 } from './mobile-user-fixtures.mts'
-import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mts'
 
 let env
 let root

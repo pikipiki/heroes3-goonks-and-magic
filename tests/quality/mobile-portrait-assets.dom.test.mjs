@@ -6,7 +6,7 @@ import {
   closeGame,
   openGame,
   receiveGameState,
-} from './mobile-game-fixtures.mjs'
+} from './mobile-game-fixtures.mts'
 import { playerControls } from './mobile-user-fixtures.mts'
 
 let environment

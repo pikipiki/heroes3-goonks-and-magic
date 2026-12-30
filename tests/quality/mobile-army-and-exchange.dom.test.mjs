@@ -6,7 +6,7 @@ import {
   closeGame,
   receiveGameState,
   openGame,
-} from './mobile-game-fixtures.mjs'
+} from './mobile-game-fixtures.mts'
 
 let env
 let root

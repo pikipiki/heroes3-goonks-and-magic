@@ -6,7 +6,7 @@ import {
   openBattleSurface,
   tapBattleCell,
 } from './mobile-battle-surface-fixtures.mjs'
-import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mts'
 
 const destination = { hex: 56, x: 256, y: 238, reachable: true }
 const wall = {

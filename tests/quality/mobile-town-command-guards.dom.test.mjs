@@ -10,7 +10,7 @@ import {
   setElementSize,
   setOverviewSize,
 } from './mobile-fixtures.mjs'
-import { pressStaleButton } from './mobile-game-fixtures.mjs'
+import { pressStaleButton } from './mobile-game-fixtures.mts'
 import {
   gameNavigation,
   gameScene,

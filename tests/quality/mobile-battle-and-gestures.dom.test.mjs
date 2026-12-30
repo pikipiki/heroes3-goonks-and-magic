@@ -23,7 +23,7 @@ import {
   closeGame,
   openGame,
   pressStaleButton,
-} from './mobile-game-fixtures.mjs'
+} from './mobile-game-fixtures.mts'
 
 let env
 let root

@@ -7,7 +7,7 @@ import {
   finishTransition,
   openGame,
   pressStaleButton,
-} from './mobile-game-fixtures.mjs'
+} from './mobile-game-fixtures.mts'
 import { creature, hallFrame } from './recruitment-fixtures.mts'
 
 let env

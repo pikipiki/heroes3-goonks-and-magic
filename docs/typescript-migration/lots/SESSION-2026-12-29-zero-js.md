@@ -3121,3 +3121,18 @@ La nouvelle passe mécanique sur 96 suites dépendant des doubles
 typés n’a produit aucun port immédiatement validable. Les sources
 restent à reprendre par groupes de contrats partagés. Les diagnostics
 de la passe restent dans `/private/tmp/goonk-261230-mecanique-apres-doubles.awHfo3`.
+
+Le test de démarrage, deux suites de l’échange de héros et le double
+de jeu mobile portent la préparation à 46 ports et 850 fichiers
+JavaScript actifs. Les rejeux conservent 246 cas et 1 503 assertions
+avec le compteur par cas. Les gardes sont limitées aux données
+requises par les tests. Les globales de démarrage et le remplacement
+de la méthode de défilement gardent leur code exécutable. Les 35
+importeurs du double ne changent que d’extension. Trois empreintes
+de rejeu suivent ce déplacement après comparaison des assertions.
+
+Sur 89 suites du dernier échantillon avec des diagnostics
+d’accès ou de paramètres optionnels, deux avaient exclusivement
+ces diagnostics après inférence. Une seule proposition avec garde
+atteint le strict et elle reste bloquée au lint. Les ports locaux
+continuent. Le registre DeepSeek est inchangé en lecture seule.

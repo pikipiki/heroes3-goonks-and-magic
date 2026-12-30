@@ -4,7 +4,7 @@ import { localeSession } from '../../web/locale-state.mjs'
 import { buildRichBattleState } from './mobile-battle-fixtures.mts'
 import { sendState, setElementSize } from './mobile-fixtures.mjs'
 import { marketFrame } from './market-fixtures.mts'
-import { closeGame, openGame } from './mobile-game-fixtures.mjs'
+import { closeGame, openGame } from './mobile-game-fixtures.mts'
 import { gameNavigation, playerControls } from './mobile-user-fixtures.mts'
 
 let environment
