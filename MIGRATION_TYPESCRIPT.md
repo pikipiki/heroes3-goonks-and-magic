@@ -22,16 +22,18 @@ paquet et celle du pilote Safari du déploiement.
 ## Préparation en cours
 
 La [branche de préparation](https://github.com/pikipiki/heroes3-goonks-and-magic/tree/migration/p08-p09-apres-147-261230)
-pointe sur `4422a276c` avec 148 ports et 748 fichiers JavaScript actifs.
-Le [précontrôle 52793374385](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52793374385)
-vise ce commit après correction des liaisons ERA, des signatures et des
-chemins de preuves. Après succès, lancer qualify sur le SHA exact,
-authentifier les preuves et vérifier Pages et Safari. La publication
-actuelle reste celle de `379183283`. Le strict, le lint et les rejeux
-ciblés passent. Les 1 063 fichiers gelés sont intacts.
+pointe sur `2288a2e4a` avec 146 ports et 750 fichiers JavaScript actifs.
+Suivre le [précontrôle 52795812271](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52795812271)
+après report des deux outils qui demandent de nouvelles mesures natives.
+Une qualification conditionnelle vise le même SHA après succès.
+Vérifier sa présence avant de la lancer. Authentifier les preuves et
+vérifier Pages et Safari. La publication actuelle reste celle de
+`379183283`. Les 1 063 fichiers gelés sont intacts.
 
-Le rapprochement des réservations a réussi. Le troisième groupe de
-20 fichiers distincts attend sa première correction 52789410646.
+Claude réalise la 3D sur une autre branche. Continuer la migration
+TypeScript, anciens tests compris, sans intervenir sur la 3D.
+La première correction 52789410646 a validé un fichier déjà intégré.
+Suivre la dernière correction 52793838256 du troisième groupe.
 Le détail des conversions et des reports est dans la fiche de la
 branche de préparation. P08 et P09 restent ouverts.
 

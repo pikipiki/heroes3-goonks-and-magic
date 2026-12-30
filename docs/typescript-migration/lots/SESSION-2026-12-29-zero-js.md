@@ -2412,3 +2412,19 @@ Le contrôle des signatures, les registres G2 et les parcours suivent
 les fichiers actuels. Les 20 tests ciblés passent. Le lot laisse 748
 JavaScript actifs. Attendre la qualification du SHA exact et ses preuves
 avant Pages et Safari. Le grimoire est préparé pour le lot suivant.
+
+### Précontrôle du candidat de 146 conversions
+
+Suivre 52795812271 sur `2288a2e4ac871ddc04f4db1823578c0b3738bdd6`.
+Le rapprochement de couverture de 52793374385 a refusé huit outils.
+Les ports visual-changes et anonymous-coverage sont conservés dans
+`4422a276c` pour une mesure des consommateurs modifiés. Le test
+anonymous-coverage reste typé. Les 27 tests ciblés, le strict et les
+146 renommages passent localement. Attendre la qualification du même
+SHA, puis les preuves, Pages et Safari.
+
+Trois suites sont préparées séparément sur le Mac dans
+`/private/tmp/goonk-261230-apres-148` sur la nouvelle base de 146 ports.
+Les 28 scénarios du grimoire et de l’échange conservent 112 assertions.
+Les trois cas de délais de connexion conservent 20 assertions.
+La 3D est confiée à Claude sur une autre branche.
