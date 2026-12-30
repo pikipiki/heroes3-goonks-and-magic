@@ -2,7 +2,7 @@ import typescript from 'typescript'
 
 import { erasedModuleDifference } from './check-erased-module.mts'
 import {
-  additionalGuardAliasEdits,
+  guardAliasEdits,
   checksVitestMock,
 } from './migration-guard-aliases.mts'
 import {
@@ -303,7 +303,7 @@ export function guardedMigrationDifference(
       end: guard.getEnd(),
       text: '',
     }
-    const aliases = additionalGuardAliasEdits(original, proposed, guard)
+    const aliases = guardAliasEdits(original, proposed, guard, selected)
 
     return [strip, ...aliases]
   })
@@ -328,7 +328,7 @@ export function guardedMigrationDifference(
     }
   }
 
-  const branches = unwrappedBranchEdits(selected)
+  const branches = unwrappedBranchEdits(edits, selected)
   const unwrapped = applyGuardEdits(withoutSharedGuards, [
     ...edits,
     ...branches,

@@ -46,7 +46,7 @@
   "tests/quality/offline-release-watch.test.mts": 11,
   "tests/quality/online-lobby-match.dom.test.mjs": 2,
   "tests/quality/online-login-and-i18n.dom.test.mjs": 1,
-  "tests/quality/online-login-submission.dom.test.mjs": 3,
+  "tests/quality/online-login-submission.dom.test.mts": 3,
   "tests/quality/portraits-and-previews.dom.test.mts": 3,
   "tests/quality/progression-and-portraits.dom.test.mjs": 3,
   "tests/quality/rank-slider-fixtures.mts": 1,

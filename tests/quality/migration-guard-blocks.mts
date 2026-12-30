@@ -33,6 +33,7 @@ export function restoredArrowExpression(
 }
 
 export function unwrappedBranchEdits(
+  editsToApply: readonly GuardEdit[],
   selected: ReadonlySet<IfStatement>,
 ): GuardEdit[] {
   const blocks = new Set<typescript.Block>()
@@ -42,9 +43,10 @@ export function unwrappedBranchEdits(
       continue
     }
 
-    const singleStatementOwner =
-      typescript.isIfStatement(body.parent) ||
-      typescript.isForOfStatement(body.parent)
+    const loop =
+      typescript.isForOfStatement(body.parent) ||
+      typescript.isForStatement(body.parent)
+    const singleStatementOwner = typescript.isIfStatement(body.parent) || loop
     if (singleStatementOwner) {
       blocks.add(body)
     }
@@ -55,7 +57,17 @@ export function unwrappedBranchEdits(
       const knownGuard =
         typescript.isIfStatement(statement) && selected.has(statement)
 
-      return !knownGuard
+      const removedBinding =
+        typescript.isVariableStatement(statement) &&
+        editsToApply.some((edit) => {
+          const coversStatement =
+            edit.start === statement.getStart() &&
+            edit.end === statement.getEnd()
+
+          return coversStatement && !edit.text
+        })
+
+      return !knownGuard && !removedBinding
     })
     const [statement] = remaining
     const singleStatement = remaining.length === 1 && statement

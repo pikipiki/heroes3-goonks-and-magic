@@ -151,7 +151,15 @@ function statementValue(statement: Statement): Expression | undefined {
 
 function neighbouringStatements(
   guard: IfStatement,
-): readonly [Statement, Statement, readonly Statement[]] | undefined {
+  selected: ReadonlySet<IfStatement>,
+):
+  | readonly [
+      Statement,
+      Statement,
+      readonly Statement[],
+      readonly IfStatement[],
+    ]
+  | undefined {
   const scope = guard.parent
   if (!typescript.isBlock(scope) && !typescript.isSourceFile(scope)) {
     return undefined
@@ -159,11 +167,22 @@ function neighbouringStatements(
 
   const position = scope.statements.indexOf(guard)
   const prior = scope.statements[position - 1]
-  const next = scope.statements[position + 1]
+  const guards = [guard]
+  let next = scope.statements[position + guards.length]
+  while (next && typescript.isIfStatement(next)) {
+    if (!selected.has(next)) {
+      break
+    }
 
-  const hasNeighbours = prior && next
+    guards.push(next)
+    next = scope.statements[position + guards.length]
+  }
 
-  return hasNeighbours ? [prior, next, scope.statements] : undefined
+  if (!prior || !next) {
+    return undefined
+  }
+
+  return [prior, next, scope.statements, guards]
 }
 
 function localInitializer(
@@ -184,7 +203,7 @@ function localInitializer(
 function guardUse(
   original: SourceFile,
   proposed: SourceFile,
-  guard: IfStatement,
+  guards: readonly IfStatement[],
   next: Statement,
   name: string,
 ): typescript.Identifier | undefined {
@@ -193,31 +212,45 @@ function guardUse(
   }
 
   const [usage, repeated] = identifiers(next, name)
-  const guardUses = identifiers(guard.expression, name).length
+  const references = guards.map(
+    (guard) => identifiers(guard.expression, name).length,
+  )
+  if (references.includes(0)) {
+    return undefined
+  }
+
+  const guardUses = references.reduce((total, count) => total + count, 0)
   const uses = identifiers(proposed, name).length
-  const safeUseCount = guardUses > 0 && uses === guardUses + 2
+  const safeUseCount = uses === guardUses + 2
   const isSingleUse = safeUseCount && !repeated
 
   return isSingleUse ? usage : undefined
 }
 
-export function additionalGuardAliasEdits(
+export function guardAliasEdits(
   original: SourceFile,
   proposed: SourceFile,
   guard: IfStatement,
+  selected: ReadonlySet<IfStatement>,
 ): GuardEdit[] {
-  const neighbours = neighbouringStatements(guard)
+  const neighbours = neighbouringStatements(guard, selected)
   if (!neighbours) {
     return []
   }
 
-  const [prior, next, statements] = neighbours
+  const [prior, next, statements, guards] = neighbours
   const declaration = localInitializer(prior)
   if (!declaration?.initializer || !typescript.isIdentifier(declaration.name)) {
     return []
   }
 
-  const usage = guardUse(original, proposed, guard, next, declaration.name.text)
+  const usage = guardUse(
+    original,
+    proposed,
+    guards,
+    next,
+    declaration.name.text,
+  )
   if (!usage) {
     return []
   }

@@ -6,6 +6,8 @@ import { installScreenComponents } from '../../web/ui/components.mjs'
 import { announceGameEvent, sendLateEvent } from './browser-signal-fixtures.mts'
 import { playerControls } from './mobile-user-fixtures.mts'
 
+declare const window: { Module?: unknown }
+
 const defaultLanguage = localeSession.language
 
 afterEach(() => {
@@ -31,24 +33,24 @@ function mountLogin() {
   document.body.append(root)
 
   const command = vi.fn()
-  const calls = []
+  const calls: [number, number][] = []
   const engine = {
     HEAPU8: new Uint8Array(256),
     _malloc: vi.fn(() => 32),
     _free: vi.fn(),
-    _vcmiOnlineLogin: (...args) => calls.push(args),
+    _vcmiOnlineLogin: (...args: [number, number]) => calls.push(args),
   }
   const player = playerControls(play)
 
-  const nameField = () =>
+  const nameField: () => HTMLElement | null = () =>
     within(play).queryByRole('textbox', {
       name: /^(?:Nom de joueur|Player name)/u,
     })
 
-  const connect = () =>
+  const connect: () => ReturnType<typeof player.button> = () =>
     player.button(/^(?:Se connecter|Connexion…|Connect|Connecting…)$/u)
 
-  const press = () => player.user.click(connect())
+  const press: () => Promise<void> = () => player.user.click(connect())
 
   const login = createOnlineLogin(root, command)
 
@@ -80,7 +82,16 @@ it('validates names before calling the engine and accepts Enter', async () => {
   expect(login.active).toBe(true)
 
   const input = view.nameField()
+
+  if (input === null) {
+    throw new Error('Missing player name field')
+  }
+
   const form = input.closest('form')
+
+  if (form === null) {
+    throw new Error('Missing login form')
+  }
 
   await player.user.click(input)
 
@@ -137,7 +148,16 @@ it('gives control back on a new login snapshot from WASM and keeps the typed nam
   login.update(readyState)
 
   const input = view.nameField()
+
+  if (input === null) {
+    throw new Error('Missing player name field')
+  }
+
   const form = input.closest('form')
+
+  if (form === null) {
+    throw new Error('Missing login form')
+  }
 
   await player.user.type(input, 'Hero1234')
   await view.press()
@@ -189,7 +209,14 @@ it('gives control back on a new login snapshot from WASM and keeps the typed nam
   login.update(readyState)
 
   expect(view.nameField()).not.toBe(input)
-  expect(view.nameField().value).toBe('Hero1234')
+
+  const reopened = view.nameField()
+
+  if (!(reopened instanceof HTMLInputElement)) {
+    throw new Error('Missing reopened name field')
+  }
+
+  expect(reopened.value).toBe('Hero1234')
 
   login.update({ mode: 'map' })
 })

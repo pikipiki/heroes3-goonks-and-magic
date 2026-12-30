@@ -4287,3 +4287,37 @@ Aucun fichier gelé n’a changé.
 
 Suivre le groupe 7 sans refaire un envoi enregistré. La qualification
 groupée, Pages et Safari restent à faire.
+
+## P08 et P09 — niveaux, animations, artefact et connexion
+
+Sur `migration/p08-p09-apres-148-261230`, 74 conversions laissent
+676 fichiers actifs. Les 44 suites Vitest conservent 220 cas et
+1 142 assertions. Quatre outils de test partagés sont aussi convertis.
+Les seize suites Node conservent 71 cas et 2 639 assertions.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre autres modules
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. Les 661 tests Vitest ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Les trois suites ERA conservent 7 cas et 202 assertions. Le test
+de connexion garde ses 3 cas et ses 27 assertions, y compris au second
+rejeu après typage des fonctions. Le module de connexion produit le
+même JavaScript. Les trois signaux navigateur changent de chemin.
+Il reste un diagnostic de structure sur les quatre mesurés en .mts
+virtuel avant conversion, la fonction de simulation du moteur.
+Les 105 tests des gardes couvrent à 100 % les trois modules modifiés.
+Le contrôle d’une lecture indexée dans une boucle conserve le nombre
+d’itérations, l’ordre et la valeur de l’index. Les 74 renommages sont
+reconnus et les 1 063 preuves gelées sont intactes.
+
+Le groupe 7 a enregistré un premier résultat accepté sur 20 dans
+52835126644 (campagne, quatre tests). Le pilote s’est arrêté avant
+l’envoi de correction pendant le recalcul local des contrats. Le recalcul
+sous Node 22 a réussi, sans cause initiale certaine. La reprise
+52838963736 porte sur les 19 autres fichiers. Préserver les sources
+jusqu’au dernier passage du pilote, puis intégrer les offres validées.
+La qualification groupée, Pages et Safari restent à faire.

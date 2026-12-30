@@ -3849,7 +3849,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/online-login-submission.dom.test.mjs",
+            "file": "tests/quality/online-login-submission.dom.test.mts",
             "test": "validates names before calling the engine and accepts Enter"
           }
         ]
@@ -3858,7 +3858,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/online-login-submission.dom.test.mjs",
+            "file": "tests/quality/online-login-submission.dom.test.mts",
             "test": "validates names before calling the engine and accepts Enter"
           }
         ]
@@ -3867,7 +3867,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/online-login-submission.dom.test.mjs",
+            "file": "tests/quality/online-login-submission.dom.test.mts",
             "test": "validates names before calling the engine and accepts Enter"
           }
         ]
@@ -3876,7 +3876,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/online-login-submission.dom.test.mjs",
+            "file": "tests/quality/online-login-submission.dom.test.mts",
             "test": "gives control back on a new login snapshot from WASM and keeps the typed name"
           }
         ]

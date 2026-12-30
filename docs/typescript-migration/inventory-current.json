@@ -4662,7 +4662,7 @@
   },
   "src/browser/engine/online-login-schema.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/online-login-submission.dom.test.mjs",
+    "evidence": "tests/quality/online-login-submission.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5898,7 +5898,7 @@
   },
   "src/browser/online-login.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/online-login-submission.dom.test.mjs",
+    "evidence": "tests/quality/online-login-submission.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -13474,11 +13474,6 @@
     "role": "active_test"
   },
   "tests/quality/online-login-and-i18n.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/online-login-submission.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -22848,5 +22843,68 @@
     "owner": "quality",
     "javascriptPredecessor": "tests/era-crexpbon-defense.test.mjs",
     "evidence": "2 cas Node et 8 assertions identiques."
+  },
+  "tests/era-oblivion-artifact.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-oblivion-artifact.test.mts."
+  },
+  "tests/era-oblivion-artifact.test.mts": {
+    "guardedReplay": {
+      "tests": 2,
+      "originalSha256": "cb1ada25c6ed639719e0bc5fb542f529e8fd84a1e85bdb0a8a08bf458e9052e6",
+      "candidateSha256": "387e246f8dcf94e75133384997d12468ea5ebfd3b391d0104fca55cf47672045",
+      "assertionTraceSha256": "b9461dd5068d74305a84f938ee2648415aaa2cc53551a95426e4f77d4cb4cdb3"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-oblivion-artifact.test.mjs",
+    "evidence": "2 cas Node et 13 assertions identiques."
+  },
+  "tests/era-bridge-animation.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-bridge-animation.test.mts."
+  },
+  "tests/era-bridge-animation.test.mts": {
+    "guardedReplay": {
+      "tests": 3,
+      "originalSha256": "46e3fcd716d38ae8fc74362c7237060f01982db81901935728e4502380a72d4f",
+      "candidateSha256": "d6e036cb8eb5b87874a6b8d87da254f46f68c271bfc6a7c9064fd39e4010521a",
+      "assertionTraceSha256": "35ad2a80f3fd63f8e6b95cb923e2dd39fe7b7b365d674fbed1c8d7c877923d99"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-bridge-animation.test.mjs",
+    "evidence": "3 cas Node et 17 assertions identiques."
+  },
+  "tests/era-source-creature-levels.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-source-creature-levels.test.mts."
+  },
+  "tests/era-source-creature-levels.test.mts": {
+    "guardedReplay": {
+      "tests": 2,
+      "originalSha256": "faba7b6df203b76f9377e1d47bf0be97695996f273f93f96762934122eec1b72",
+      "candidateSha256": "054c94221970f9a423580545bc2ebccf6772023fdecec260297b497d2eab59e1",
+      "assertionTraceSha256": "e71207688331de8e38433b5f677af9e7c61564d269ae234cab8cc7e1f57e0e63"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-source-creature-levels.test.mjs",
+    "evidence": "2 cas Node et 172 assertions identiques."
+  },
+  "tests/quality/online-login-submission.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 3 cas et 27 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/online-login-submission.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 3,
+      "originalSha256": "edca35bd2c2ad65310aefdf233928531ba6d18cb835cee5e13c376243cc14e31",
+      "candidateSha256": "a8e52668c70aedb60835a1962d8a217eaaef18a86a1acd8de37531374273f164",
+      "assertionTraceSha256": "95e756e306f6d88e1b225069da04f4cdd0cbd2f17753d02114f0307a52bc28c7"
+    }
   }
 }

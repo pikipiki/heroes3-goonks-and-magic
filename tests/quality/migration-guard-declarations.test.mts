@@ -89,3 +89,26 @@ test('rejects overlapping edits at each stage of the guard proof', () => {
     vi.restoreAllMocks()
   }
 })
+
+const LOOP = 'for (let index = 0; index < count; index++)'
+const ASSERTION = 'assert.equal(entry.value, 1)'
+const READ = 'const entry: unknown = rows[index]'
+const IMPORT = "import assert from 'node:assert/strict'"
+const ORIGINAL = `${IMPORT}; ${LOOP} assert.equal(rows[index].value, 1)`
+const CHECKED = `${IMPORT}; ${LOOP} { ${READ}; ${GUARD} ${VALIDATE} ${ASSERTION} }`
+
+test('retains the single indexed read and all iterations when validating an unknown entry', () => {
+  expect(guardedMigrationDifference(ORIGINAL, CHECKED)).toBeUndefined()
+})
+
+test.each([
+  CHECKED.replace('rows[index]', 'rows[index++]'),
+  CHECKED.replace('index < count', 'index < count - 1'),
+  CHECKED.replace(VALIDATE, VALIDATE.replace('entry', 'other')),
+  CHECKED.replace(VALIDATE, 'touch(); ' + VALIDATE),
+  CHECKED.replace(ASSERTION, 'const duplicate = entry; ' + ASSERTION),
+  CHECKED.replace(ASSERTION, 'const duplicate = rows[index]; ' + ASSERTION),
+  CHECKED.replace(ASSERTION, ''),
+])('rejects altered loop work in %s', (candidate) => {
+  expect(guardedMigrationDifference(ORIGINAL, candidate)).toBeDefined()
+})

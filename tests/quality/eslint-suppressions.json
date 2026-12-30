@@ -1753,7 +1753,7 @@
       "count": 6
     }
   },
-  "tests/era-bridge-animation.test.mjs": {
+  "tests/era-bridge-animation.test.mts": {
     "id-length": {
       "count": 6
     }
@@ -2393,7 +2393,7 @@
       "count": 5
     }
   },
-  "tests/era-oblivion-artifact.test.mjs": {
+  "tests/era-oblivion-artifact.test.mts": {
     "id-length": {
       "count": 4
     }
@@ -2513,7 +2513,7 @@
       "count": 2
     }
   },
-  "tests/era-source-creature-levels.test.mjs": {
+  "tests/era-source-creature-levels.test.mts": {
     "id-length": {
       "count": 3
     }

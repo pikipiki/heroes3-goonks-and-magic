@@ -938,6 +938,7 @@
   "tests/quality/mobile-visibility-recovery.dom.test.mts func-style": 2,
   "tests/quality/mobile-visibility-recovery.dom.test.mts id-length": 1,
   "tests/quality/mobile-visibility-recovery.dom.test.mts goonk/blankLines": 1,
+  "tests/quality/online-login-submission.dom.test.mts goonk/namedFunctions": 1,
   "tests/quality/online-room-choices.dom.test.mts func-style": 3,
   "tests/quality/portraits-and-previews.dom.test.mts id-length": 2,
   "tests/quality/portraits-and-previews.dom.test.mts goonk/namedFunctions": 6,
