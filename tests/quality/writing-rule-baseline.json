@@ -824,5 +824,6 @@
   "tests/quality/simulated-clock-fixture.mts curly": 4,
   "tests/quality/simulated-time-fixture.mts curly": 1,
   "tests/quality/vitest-unit-transport.mts goonk/constantNames": 2,
-  "tests/quality/vitest-unit-transport.mts curly": 1
+  "tests/quality/vitest-unit-transport.mts curly": 1,
+  "tests/quality/rank-slider-fixtures.mts curly": 2
 }

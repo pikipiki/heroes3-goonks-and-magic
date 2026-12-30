@@ -13185,10 +13185,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-battle-second-finger.dom.test.mjs": {
+  "tests/quality/mobile-battle-second-finger.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-battle-second-finger.dom.test.mjs"
   },
   "tests/quality/mobile-battle-spell-effects.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
@@ -13914,10 +13915,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/rank-slider-fixtures.mjs": {
+  "tests/quality/rank-slider-fixtures.mts": {
     "evidence": "tests/quality/creature-rank-preview-controls.dom.test.mjs:5 (import); tests/quality/creature-rank-preview.dom.test.mjs:13 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/rank-slider-fixtures.mjs"
   },
   "tests/quality/react-entry-adventure-battle-controls.dom.test.mts": {
     "evidence": "tests/quality/vitest-settings.mts (découverte des tests DOM)",

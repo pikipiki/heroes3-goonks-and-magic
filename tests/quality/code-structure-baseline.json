@@ -591,5 +591,9 @@
   "tests/quality/visual-queue-store-extra.test.mts id-length": 2,
   "tests/quality/visual-tooling-graph-discovery.test.mts id-length": 2,
   "tests/quality/vitest-unit-transport.mts id-length": 1,
-  "tests/quality/vitest-unit-transport.mts goonk/blankLines": 1
+  "tests/quality/vitest-unit-transport.mts goonk/blankLines": 1,
+  "tests/quality/mobile-battle-second-finger.dom.test.mts id-length": 1,
+  "tests/quality/mobile-battle-second-finger.dom.test.mts goonk/namedFunctions": 1,
+  "tests/quality/mobile-battle-second-finger.dom.test.mts func-style": 1,
+  "tests/quality/rank-slider-fixtures.mts id-length": 2
 }

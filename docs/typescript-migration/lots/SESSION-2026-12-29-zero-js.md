@@ -2318,3 +2318,11 @@ les modules et leurs types, et les parcours restent à rejouer
 sur le lot complet. La préparation compte 23 ports et 1020 fichiers
 JavaScript actifs. Le premier groupe de la septième vague est
 terminé et le second groupe tourne.
+
+La fixture du curseur de rang et le témoin mobile du deuxième doigt
+rejoignent la préparation. Les deux AST sont identiques après
+effacement des types. Les sept cas de rang gardent leurs noms et
+résultats. Les deux cas mobiles du premier groupe de la septième vague
+sont rejoués à l’identique. Le strict et le registre de périmètre passent.
+La préparation compte 25 ports et 1018 fichiers JavaScript actifs.
+Poursuivre les corrections de la vague avant de regrouper la qualification.

@@ -1,7 +1,7 @@
 import { waitFor, within } from 'storybook/test'
 import { pressSliderKey } from './browser-signal-fixtures.mjs'
 
-export function rankCells(area) {
+export function rankCells(area: HTMLElement): (string | null)[] {
   const definitions = within(area).queryAllByRole('definition')
   const values = definitions.filter(
     (cell) => within(cell).queryByRole('progressbar') === null,
@@ -10,7 +10,11 @@ export function rankCells(area) {
   return values.map((cell) => cell.textContent)
 }
 
-async function stepTo(slider, rank, key) {
+async function stepTo(
+  slider: HTMLInputElement,
+  rank: number,
+  key: string,
+): Promise<void> {
   pressSliderKey(slider, key)
   await waitFor(() => {
     if (Number(slider.value) !== rank)
@@ -18,7 +22,10 @@ async function stepTo(slider, rank, key) {
   })
 }
 
-export async function slideTo(slider, target) {
+export async function slideTo(
+  slider: HTMLInputElement,
+  target: number,
+): Promise<void> {
   const direction = Math.sign(target - Number(slider.value))
   const key = direction > 0 ? 'ArrowRight' : 'ArrowLeft'
   while (Number(slider.value) !== target)

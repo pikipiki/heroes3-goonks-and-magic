@@ -8,9 +8,9 @@ import {
   touchGestures,
 } from './mobile-user-fixtures.mjs'
 
-let environment
-let app
-let player
+let environment: Awaited<ReturnType<typeof openGame>>['env']
+let app: HTMLElement
+let player: Awaited<ReturnType<typeof openGame>>['player']
 
 beforeAll(async () => {
   const game = await openGame({
@@ -25,7 +25,7 @@ beforeAll(async () => {
 
 afterAll(() => closeGame(environment))
 
-it.each(['landscape', 'portrait'])(
+it.each<'landscape' | 'portrait'>(['landscape', 'portrait'])(
   'ignores the still first finger of a pair on the %s battlefield',
   async (orientation) => {
     const battle = buildRichBattleState()
@@ -33,7 +33,10 @@ it.each(['landscape', 'portrait'])(
     const { _vcmiMobileCommand: command, _vcmiMobilePointer: pointer } =
       environment.runtime
 
-    const orders = () => [...pointer.mock.calls, ...command.mock.calls]
+    const orders = (): unknown[] => [
+      ...pointer.mock.calls,
+      ...command.mock.calls,
+    ]
 
     const gestures = touchGestures(player.user, surface)
 

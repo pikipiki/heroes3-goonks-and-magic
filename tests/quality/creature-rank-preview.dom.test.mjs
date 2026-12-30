@@ -10,7 +10,7 @@ import {
   useStyleIterator,
 } from './creature-presentation-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
-import { rankCells, slideTo } from './rank-slider-fixtures.mjs'
+import { rankCells, slideTo } from './rank-slider-fixtures.mts'
 
 const hall = vi.hoisted(() => {
   globalThis.Image = class QuietImage {
