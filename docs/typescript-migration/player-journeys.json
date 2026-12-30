@@ -61,7 +61,7 @@
           },
           {
             "job": "journeys",
-            "file": "work/browser-tests/storage-progress-e2e.mjs"
+            "file": "work/browser-tests/storage-progress-e2e.mts"
           },
           {
             "job": "node",
@@ -3546,7 +3546,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-town-and-battle.dom.test.mjs",
+            "file": "tests/quality/mobile-town-and-battle.dom.test.mts",
             "test": "discards a queued stance when a spell cancellation crosses a round boundary"
           }
         ]
@@ -3568,7 +3568,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-town-and-battle.dom.test.mjs",
+            "file": "tests/quality/mobile-town-and-battle.dom.test.mts",
             "test": "waits for spell cancellation and native readiness before switching to autocombat"
           },
           {

@@ -303,7 +303,9 @@ export function guardAliasEdits(
   const firstArgument =
     typescript.isCallExpression(usage.parent) &&
     usage.parent.arguments[0] === usage
-  const needsGrouping = directAwait && !firstArgument
+  const initializerUse = typescript.isVariableDeclaration(usage.parent)
+  const standalone = firstArgument || initializerUse
+  const needsGrouping = directAwait && !standalone
   const replacement = {
     start: usage.getStart(proposed),
     end: usage.getEnd(),

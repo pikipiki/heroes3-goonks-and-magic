@@ -4570,3 +4570,45 @@ lobby-visual-e2e échoue deux fois dans loadInFrench, bouton de chargement
 désactivé après la sélection. Aucun seuil ni scénario modifié.
 Le groupe 8 poursuit ses corrections dans 52849597123. Qualification,
 publication et Safari restent à faire après assemblage du lot.
+
+## P08/P09 — Événements de stockage et commandes tactiles
+
+Sur `migration/p08-p09-apres-148-261230`, 98 conversions laissent
+652 fichiers actifs. Les 61 suites Vitest conservent 329 cas et
+1 796 assertions. Quatre outils de test partagés sont aussi convertis.
+Les dix-sept suites Node conservent 72 cas et 7 386 assertions.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre modules suivants
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. La galerie, le dialogue et les deux parcours de construction
+conservent 2 276 assertions sur Chromium et WebKit. Les parcours tactiles
+et le retour des sélecteurs en conservent 220. Le parcours de stockage
+conserve 37 assertions et une couverture Chromium identique.
+Les 776 tests Vitest ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Le contrôle des gardes conserve la syntaxe de l’attente quand son résultat
+initialise directement une déstructuration. Le regroupement des déclarations
+ignore les variables déjà retirées avec la garde. Les deux nouveaux tests
+vérifient aussi le refus d’un autre événement et d’un autre argument.
+Les 123 tests du validateur couvrent à 100 % les quatre modules mesurés.
+Le lanceur CI retrouve le parcours de stockage depuis son ancienne adresse.
+Les traces et le rapport de couverture de dialogs.js sont identiques.
+
+Le port mobile-town-and-battle reprend une proposition du groupe 6.
+Il conserve six cas et 41 assertions. Le lint structurel sous extension
+virtuelle mesure huit diagnostics identiques avant et après conversion.
+
+L’ancien chemin du parcours dans player-journeys est corrigé. Au premier
+passage, hero-exchange-joining a reçu une seule commande au lieu de deux.
+Le rejeu des 776 tests passe sans changement du scénario.
+Surveiller ce scénario lors de la qualification sans affaiblir son contrôle.
+
+Le groupe 8 a terminé sa première correction 52849597123 sans nouveau
+fichier accepté. La seconde correction des 19 autres tests est lancée
+dans 52853475184. Attendre les résultats enregistrés avant l’intégration.
+La sélection résiduelle de 16 tests distincts a une référence de 105 cas
+et 679 assertions. Qualification, Pages et Safari restent à faire.

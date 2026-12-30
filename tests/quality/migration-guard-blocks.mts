@@ -32,6 +32,18 @@ export function restoredArrowExpression(
   return { body: block, expression }
 }
 
+function bindingRemoved(
+  statement: typescript.VariableStatement,
+  edits: readonly GuardEdit[],
+): boolean {
+  return edits.some((edit) => {
+    const coversStatement =
+      edit.start === statement.getStart() && edit.end === statement.getEnd()
+
+    return coversStatement && !edit.text
+  })
+}
+
 export function unwrappedBranchEdits(
   editsToApply: readonly GuardEdit[],
   selected: ReadonlySet<IfStatement>,
@@ -59,13 +71,7 @@ export function unwrappedBranchEdits(
 
       const removedBinding =
         typescript.isVariableStatement(statement) &&
-        editsToApply.some((edit) => {
-          const coversStatement =
-            edit.start === statement.getStart() &&
-            edit.end === statement.getEnd()
-
-          return coversStatement && !edit.text
-        })
+        bindingRemoved(statement, editsToApply)
 
       return !knownGuard && !removedBinding
     })
@@ -103,6 +109,7 @@ function plainConstant(
 }
 
 export function guardedDeclarationEdits(
+  editsToApply: readonly GuardEdit[],
   selected: ReadonlySet<IfStatement>,
 ): GuardEdit[] {
   const edits: GuardEdit[] = []
@@ -115,7 +122,7 @@ export function guardedDeclarationEdits(
     const { statements } = owner
     const index = statements.indexOf(guard)
     const previous = statements[index - 1]
-    if (!plainConstant(previous)) {
+    if (!plainConstant(previous) || bindingRemoved(previous, editsToApply)) {
       continue
     }
 
@@ -125,7 +132,7 @@ export function guardedDeclarationEdits(
         !typescript.isIfStatement(statement) || !selected.has(statement),
     )
 
-    if (plainConstant(following)) {
+    if (plainConstant(following) && !bindingRemoved(following, editsToApply)) {
       const start = previous.declarationList.getEnd()
       const keyword = following.getStart()
       const afterKeyword = keyword + 'const'.length

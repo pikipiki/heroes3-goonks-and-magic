@@ -159,3 +159,36 @@ test('checks a shared guard with the root test import path', () => {
     ),
   ).toBeUndefined()
 })
+
+test('keeps an awaited event as the initializer of a guarded binding', () => {
+  const original = `async function next() {
+    const [step] = await once(steps, 'step')
+    return step
+  }`
+  const proposed = `async function next() {
+    const payload: unknown[] = await once(steps, 'step')
+    if (payload[0] === undefined) { throw new Error('Empty event') }
+    const [step] = payload
+    return step
+  }`
+
+  expect(guardedMigrationDifference(original, proposed)).toBeUndefined()
+  expect(
+    guardedMigrationDifference(original, proposed.replace("'step'", "'done'")),
+  ).toBeDefined()
+})
+
+test('keeps a removed event binding separate from a preceding guard', () => {
+  const original =
+    'const emitter = new Source(); const [step] = read(emitter); display(step)'
+  const proposed = `
+    const emitter = new Source()
+    if (emitter === undefined) { throw new Error('Missing emitter') }
+    const payload = read(emitter)
+    if (payload[0] === undefined) { throw new Error('Missing step') }
+    const [step] = payload
+    display(other)
+  `
+
+  expect(guardedMigrationDifference(original, proposed)).toBeDefined()
+})

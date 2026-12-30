@@ -8,27 +8,30 @@ import {
   pressStaleButton,
 } from './mobile-game-fixtures.mts'
 
-let env
-let root
-let navigation
-let player
+let env: Awaited<ReturnType<typeof openGame>>['env']
+let root: Awaited<ReturnType<typeof openGame>>['root']
+let navigation: Awaited<ReturnType<typeof openGame>>['navigation']
+let player: Awaited<ReturnType<typeof openGame>>['player']
 
-const act = (name) => player.choose(navigation, name)
+const act = (name: string | RegExp): Promise<void> =>
+  player.choose(navigation, name)
 
-const team = () => screen.getByRole('group', { name: 'Commandes de l’équipe' })
+const team = (): HTMLElement =>
+  screen.getByRole('group', { name: 'Commandes de l’équipe' })
 
-const autocombat = () => player.button(/ l’autocombat$/u)
+const autocombat = (): ReturnType<typeof player.button> =>
+  player.button(/ l’autocombat$/u)
 
-const confirmation = () =>
+const confirmation = (): HTMLButtonElement =>
   within(navigation).getByRole('button', { name: /^(?:Attaquer|Lancer) · / })
 
-beforeAll(async () => {
+beforeAll(async (): Promise<void> => {
   ;({ env, root, navigation, player } = await openGame({ wide: true }))
 })
 
-afterAll(() => closeGame(env))
+afterAll((): void => closeGame(env))
 
-it('opens town services for the buildings confirmed by the engine', async () => {
+it('opens town services for the buildings confirmed by the engine', async (): Promise<void> => {
   sendState(
     {
       mode: 'town',
@@ -76,7 +79,7 @@ it('opens town services for the buildings confirmed by the engine', async () => 
   }
 })
 
-it('handles recruitment, online lobby and dialog controls', async () => {
+it('handles recruitment, online lobby and dialog controls', async (): Promise<void> => {
   sendState(
     {
       mode: 'recruit',
@@ -92,12 +95,12 @@ it('handles recruitment, online lobby and dialog controls', async () => {
     env,
   )
 
-  const numberInput = within(root).getByRole('spinbutton', {
+  const numberInput = within(root).getByRole<HTMLInputElement>('spinbutton', {
     name: 'Quantité à recruter',
   })
   const actions = within(navigation).getAllByRole('button')
 
-  expect(actions.map((action) => action.textContent)).toEqual([
+  expect(actions.map((action): string | null => action.textContent)).toEqual([
     'Recruter',
     'Tout',
     'Retour',
@@ -205,7 +208,7 @@ const sampleBattleState = {
   ],
 }
 
-it('handles battle tactics, combat panel, target picker, inspection and stances', async () => {
+it('handles battle tactics, combat panel, target picker, inspection and stances', async (): Promise<void> => {
   sendState(
     { ...sampleBattleState, tacticsMode: true, canEndTactics: true },
     env,
@@ -258,7 +261,7 @@ it('handles battle tactics, combat panel, target picker, inspection and stances'
   await player.choose(team(), 'Retraite')
 })
 
-it('waits for spell cancellation and native readiness before switching to autocombat', async () => {
+it('waits for spell cancellation and native readiness before switching to autocombat', async (): Promise<void> => {
   sendState({ mode: 'map', turn: false }, env)
 
   const command = env.runtime._vcmiMobileCommand
@@ -302,7 +305,7 @@ it('waits for spell cancellation and native readiness before switching to autoco
   sendState(readyBattle, env)
 })
 
-it('blocks an invalid spell selection and confirms a legal target without duplicating the command', async () => {
+it('blocks an invalid spell selection and confirms a legal target without duplicating the command', async (): Promise<void> => {
   vi.advanceTimersByTime(600)
   sendState({ mode: 'map', turn: true }, env)
 
@@ -355,7 +358,7 @@ it('blocks an invalid spell selection and confirms a legal target without duplic
   expect(root.dataset.targetPicker).toBeUndefined()
 })
 
-it('discards a queued stance when a spell cancellation crosses a round boundary', async () => {
+it('discards a queued stance when a spell cancellation crosses a round boundary', async (): Promise<void> => {
   const manualBattle = { ...sampleBattleState, round: 3 }
 
   sendState({ ...manualBattle, spellTargeting: true }, env)
@@ -368,7 +371,9 @@ it('discards a queued stance when a spell cancellation crosses a round boundary'
 
   expect(command.mock.calls).toEqual([[14, 2, 0, 0, 0, 0]])
   expect(
-    within(navigation).getByRole('button', { name: /Défendre/u }).disabled,
+    within(navigation).getByRole<HTMLButtonElement>('button', {
+      name: /Défendre/u,
+    }).disabled,
   ).toBe(true)
 
   sendState({ ...manualBattle, round: 4 }, env)

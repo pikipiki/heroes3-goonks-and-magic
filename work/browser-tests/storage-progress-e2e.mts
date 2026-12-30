@@ -7,6 +7,9 @@ import { fileURLToPath } from 'node:url'
 import { chromium, webkit } from 'playwright-core'
 import { silenceTestAudio } from './silent-audio.mjs'
 
+import type { Page } from 'playwright-core'
+import type { ProgressCall } from './storage-progress-e2e.types.mts'
+
 const origin = 'http://127.0.0.1:8767'
 const dialogSource = fileURLToPath(
   new URL('../vcmi-wasm/lib/html5/dialogs.js', import.meta.url),
@@ -19,26 +22,31 @@ for(;;){
 }
 </script>`
 
-async function connectProgress(page) {
+async function connectProgress(page: Page): Promise<ProgressCall> {
   const steps = new EventEmitter()
   page.on('pageerror', (error) => steps.emit('error', error))
   await page.exposeFunction('nextProgressStep', async () => {
-    const [step] = await once(steps, 'step')
+    const payload: unknown[] = await once(steps, 'step')
+    if (payload[0] === undefined) {
+      throw new Error('Missing storage progress step')
+    }
+
+    const [step] = payload
     return step
   })
-  await page.exposeFunction('reportProgressStep', (result) =>
+  await page.exposeFunction('reportProgressStep', (result: unknown) =>
     steps.emit('done', result),
   )
   return async (target, ...values) => {
     while (!steps.listenerCount('step')) await nextTurn()
-    const done = once(steps, 'done')
+    const done: Promise<unknown[]> = once(steps, 'done')
     steps.emit('step', { target, values })
     const [result] = await done
     return result
   }
 }
 
-async function exerciseProgress(page, call) {
+async function exerciseProgress(page: Page, call: ProgressCall): Promise<void> {
   assert.deepEqual(
     [
       await call('name', undefined),
@@ -48,7 +56,8 @@ async function exerciseProgress(page, call) {
     ['', 'checkpoint.dat', 'checkpoint.dat'],
   )
   const overlay = page.getByRole('dialog')
-  const shown = (text) => overlay.getByText(text, { exact: true }).isVisible()
+  const shown = (text: string) =>
+    overlay.getByText(text, { exact: true }).isVisible()
   assert.equal(await overlay.count(), 0)
   await call('begin')
   await page.clock.runFor(500)
@@ -111,7 +120,13 @@ for (const [browserName, engine] of Object.entries({ chromium, webkit })) {
           ranges.some(({ count }) => count > 0),
         ),
       )
+      if (result === undefined) {
+        throw new Error('Missing dialog coverage')
+      }
       const { source, ...ranges } = result
+      if (source === undefined) {
+        throw new Error('Missing dialog source')
+      }
       const sourceSha256 = createHash('sha256').update(source).digest('hex')
       await writeFile(
         output,

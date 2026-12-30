@@ -13129,11 +13129,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-town-and-battle.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/mobile-town-command-guards.dom.test.mts": {
     "evidence": "Rejeu Vitest avec 6 cas et 30 assertions préservés.",
     "owner": "quality",
@@ -16929,11 +16924,6 @@
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
     "role": "removed"
-  },
-  "work/browser-tests/storage-progress-e2e.mjs": {
-    "evidence": ".github/workflows/pages.yml:158 (explicit path); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
   },
   "work/browser-tests/storage-state-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
@@ -23089,6 +23079,30 @@
       "originalSha256": "057ff867d59991ef8c8adec0eeb9fa5bdc2274b9b1f15796ec288a0e96a408a7",
       "candidateSha256": "cfc9e012c9b0c08d9b39522a05248362f9155d239c82aeea388a07b404c0eba4",
       "assertionTraceSha256": "360c338949e08bfd82b79659cfdf248080fabdfe30c2abd9285b898beded400a"
+    }
+  },
+  "tests/quality/mobile-town-and-battle.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 6 cas et 41 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-town-and-battle.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 6,
+      "originalSha256": "9bfec4715bf716efc0c4486be71b13f858e9a095478b7e9502e372701367789d",
+      "candidateSha256": "176634dd5ff75feacc8ac366d292ae44c2879255c2124c11ad989ee3b4a850d5",
+      "assertionTraceSha256": "4f68a36bf6f00697067d13e839546a293c02ddd2cfe6390b93565bc916bb6887"
+    }
+  },
+  "work/browser-tests/storage-progress-e2e.mts": {
+    "evidence": "Chromium et WebKit, 37 assertions et rapport de couverture Chromium de dialogs.js identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/storage-progress-e2e.mjs",
+    "guardedReplay": {
+      "tests": 2,
+      "originalSha256": "83789fd12bb6825c11c4be0658ffba3932379583a13f8d54cb0a5892188ec8c6",
+      "candidateSha256": "a592c2e4883aa31698f22accaab27feb9e339a47ab9e43f4f1dde3874f144d8c",
+      "assertionTraceSha256": "99e234eee12754b12298c1e67a89ed512d646dd8997c34bc1c2a84ae32151f59"
     }
   }
 }

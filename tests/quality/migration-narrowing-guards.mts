@@ -317,7 +317,7 @@ export function guardedMigrationDifference(
     return undefined
   }
 
-  const declarations = guardedDeclarationEdits(selected)
+  const declarations = guardedDeclarationEdits(edits, selected)
   if (declarations.length) {
     const joined = applyGuardEdits(withoutSharedGuards, [
       ...edits,
