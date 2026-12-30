@@ -41,7 +41,7 @@
   "tests/quality/mobile-visibility-recovery.dom.test.mjs": 3,
   "tests/quality/native-fixtures/hill-bridge-contract.mjs": 1,
   "tests/quality/native-fixtures/storage-bootstrap-contract.mjs": 1,
-  "tests/quality/offline-release-fixtures.mjs": 2,
+  "tests/quality/offline-release-fixtures.mts": 2,
   "tests/quality/offline-release-refresh.test.mjs": 1,
   "tests/quality/offline-release-watch.test.mts": 11,
   "tests/quality/online-lobby-match.dom.test.mjs": 2,

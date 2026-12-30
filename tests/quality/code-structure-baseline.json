@@ -650,5 +650,8 @@
   "tests/quality/wave3-fixture.mts func-style": 1,
   "tests/quality/wave3-fixture.mts id-length": 5,
   "tests/quality/wave3-fixture.mts id-denylist": 2,
-  "tests/quality/visual-changes.mts goonk/blankLines": 3
+  "tests/quality/visual-changes.mts goonk/blankLines": 3,
+  "tests/quality/offline-release-fixtures.mts goonk/blankLines": 2,
+  "tests/quality/offline-release-fixtures.mts id-length": 2,
+  "tests/quality/offline-release-fixtures.mts goonk/namedFunctions": 1
 }

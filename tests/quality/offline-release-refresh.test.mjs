@@ -6,7 +6,7 @@ import {
   acceptOn,
   fakeRegistration,
   stubBrowser,
-} from './offline-release-fixtures.mjs'
+} from './offline-release-fixtures.mts'
 
 const nextTurn = () => new Promise((resolve) => setImmediate(resolve))
 

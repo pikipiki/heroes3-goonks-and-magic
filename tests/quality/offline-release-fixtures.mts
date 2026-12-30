@@ -1,25 +1,50 @@
 import { vi } from 'vitest'
 
+import type {
+  FakeBrowser,
+  FakeBrowserDraft,
+  FakeBrowserOptions,
+  FakeDocument,
+  FakeRegistration,
+  FakeRegistrationOptions,
+  FakeServiceWorker,
+  WorkerMessage,
+} from './offline-release-fixtures.types.mts'
+import type { Mock } from 'vitest'
+
 export class FakeWorker extends EventTarget {
-  constructor(state) {
+  declare state: ServiceWorkerState
+  declare postMessage: Mock<WorkerMessage>
+
+  constructor(state: ServiceWorkerState) {
     super()
     this.state = state
-    this.postMessage = vi.fn()
+    this.postMessage = vi.fn<WorkerMessage>()
   }
 
-  become(state) {
+  become(state: ServiceWorkerState): void {
     this.state = state
     this.dispatchEvent(new Event('statechange'))
   }
 }
 
-export function fakeRegistration({ waiting = null, installing = null } = {}) {
-  const registration = new EventTarget()
+export function fakeRegistration(
+  options?: FakeRegistrationOptions,
+): FakeRegistration
+
+export function fakeRegistration({
+  waiting = null,
+  installing = null,
+}: FakeRegistrationOptions = {}): EventTarget & Partial<FakeRegistration> {
+  const registration: EventTarget & Partial<FakeRegistration> =
+    new EventTarget()
   registration.waiting = waiting
   registration.installing = installing
   registration.update = vi.fn(() => Promise.resolve())
   return registration
 }
+
+export function stubBrowser(options?: FakeBrowserOptions): FakeBrowser
 
 export function stubBrowser({
   registration,
@@ -27,8 +52,9 @@ export function stubBrowser({
   online = true,
   isolated = true,
   getRegistration,
-} = {}) {
-  const serviceWorker = new EventTarget()
+}: FakeBrowserOptions = {}): FakeBrowserDraft {
+  const serviceWorker: EventTarget & Partial<FakeServiceWorker> =
+    new EventTarget()
   serviceWorker.controller = controller
   serviceWorker.register = vi.fn(() =>
     registration instanceof Error
@@ -37,8 +63,8 @@ export function stubBrowser({
   )
   serviceWorker.getRegistration =
     getRegistration ?? vi.fn(() => Promise.resolve(registration))
-  const reload = vi.fn()
-  const doc = new EventTarget()
+  const reload = vi.fn<() => void>()
+  const doc: EventTarget & Partial<FakeDocument> = new EventTarget()
   doc.visibilityState = 'visible'
   const win = new EventTarget()
   vi.stubGlobal('navigator', { serviceWorker, onLine: online })
@@ -51,14 +77,14 @@ export function stubBrowser({
     reload,
     doc,
     win,
-    switchController() {
+    switchController(): void {
       serviceWorker.controller = { id: 'new' }
       serviceWorker.dispatchEvent(new Event('controllerchange'))
     },
   }
 }
 
-export function acceptOn(worker, answer = true) {
+export function acceptOn(worker: FakeWorker, answer = true): void {
   worker.postMessage.mockImplementation((message, [port]) => {
     port.postMessage(answer)
   })

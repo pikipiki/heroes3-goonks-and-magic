@@ -2423,3 +2423,12 @@ fixture de capture reste différée car le changement du chemin du
 chargeur `new URL` invalide l’AST déjà vérifié de l’observateur.
 Le groupe initial de la vague 8 a achevé ses 32 envois sans port
 accepté. Rejouer le deuxième groupe après authentification du reçu.
+
+La fixture commune des mises à jour hors ligne décrit les doubles
+du worker, de son enregistrement et du navigateur. Les deux suites
+gardent les mêmes 19 cas réussis et le contrôle strict passe. Les
+58 AST et le registre de périmètre passent. La préparation compte
+985 fichiers JavaScript actifs. Les brouillons du catalogue de
+composants et du linter d’identifiants restent différés sur la taille
+formatée et le contrat des positions de l’AST ESLint. Poursuivre
+les ports locaux jusqu’au reçu du deuxième groupe de la vague 8.

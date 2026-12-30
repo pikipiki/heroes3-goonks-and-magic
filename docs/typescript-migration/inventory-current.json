@@ -13634,10 +13634,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/offline-release-fixtures.mjs": {
+  "tests/quality/offline-release-fixtures.mts": {
     "evidence": "tests/quality/offline-release-refresh.test.mjs:8 (import); tests/quality/offline-release-watch.test.mjs:7 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/offline-release-fixtures.mjs"
   },
   "tests/quality/offline-release-helpers.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",

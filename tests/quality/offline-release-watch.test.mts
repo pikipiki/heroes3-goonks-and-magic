@@ -4,7 +4,7 @@ import {
   FakeWorker,
   fakeRegistration,
   stubBrowser,
-} from './offline-release-fixtures.mjs'
+} from './offline-release-fixtures.mts'
 
 declare const navigator: { onLine: boolean }
 

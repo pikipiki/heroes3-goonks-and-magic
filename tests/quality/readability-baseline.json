@@ -1399,7 +1399,6 @@
   "tests/quality/no-hidden-react-ui.mjs goonk/plainReturnedObjects": 5,
   "tests/quality/no-hidden-react-ui.mjs goonk/simpleReturns": 1,
   "tests/quality/no-hidden-react-ui.mjs no-implicit-coercion": 1,
-  "tests/quality/offline-release-fixtures.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/online-lobby-match.dom.test.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/page-scripts.mjs goonk/plainReturnedObjects": 2,
   "tests/quality/pages-workflow.test.mjs goonk/explicitPredicates": 1,
@@ -2477,5 +2476,6 @@
   "tests/quality/scenario-filter-rows.dom.test.mts goonk/plainReturnedObjects": 1,
   "tests/quality/wave3-fixture.mts goonk/plainReturnedObjects": 2,
   "tests/quality/wave3-fixture.mts goonk/namedSteps": 1,
-  "tests/quality/visual-changes.mts goonk/explicitPredicates": 1
+  "tests/quality/visual-changes.mts goonk/explicitPredicates": 1,
+  "tests/quality/offline-release-fixtures.mts goonk/plainReturnedObjects": 1
 }
