@@ -1,6 +1,6 @@
 import { Linter } from 'eslint'
 import { expect, it } from 'vitest'
-import noHiddenNativeTemplate from './no-hidden-native-template.mjs'
+import noHiddenNativeTemplate from './no-hidden-native-template.mts'
 
 const linter = new Linter()
 const ruleId = 'goonk/no-hidden-native-template'

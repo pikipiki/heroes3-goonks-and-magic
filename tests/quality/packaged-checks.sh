@@ -39,7 +39,7 @@ run_check() {
 browser_check() {
   local part="$1" check_name="$2" script="$3"
   shift 3
-  run_check "$part" "$check_name" env "$@" node work/browser-tests/retry-browser-crash.mjs "work/browser-tests/$script.mjs"
+  run_check "$part" "$check_name" env "$@" node work/browser-tests/retry-browser-crash.mts "work/browser-tests/$script.mjs"
 }
 
 if [ "$list_only" = no ]; then start_server; fi

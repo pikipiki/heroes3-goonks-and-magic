@@ -11967,21 +11967,9 @@
     "role": "active_tool",
     "javascriptPredecessor": "tests/quality/check-concealment.mjs"
   },
-  "tests/quality/check-dom-css.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/package.json:20 (explicit path); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_tool"
-  },
   "tests/quality/check-erased-module.mts": {
     "control": "native",
     "evidence": "Contrôles automatisés de comparaison, typage et exécution des migrations P08/P09",
-    "owner": "quality",
-    "role": "active_tool"
-  },
-  "tests/quality/check-format.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/package.json:19 (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
   },
@@ -12205,11 +12193,6 @@
   "tests/quality/dialog-presentation-commander.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/dialog-presentation-fixtures.mjs": {
-    "evidence": "tests/quality/dialog-presentation-campaign.dom.test.mjs:8 (import); tests/quality/dialog-presentation-commander.dom.test.mjs:7 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
     "role": "active_test"
   },
   "tests/quality/dialog-presentation-message.dom.test.mjs": {
@@ -14376,11 +14359,6 @@
   },
   "tests/quality/stable-capture.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs (test discovery); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/static-server.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -17090,12 +17068,6 @@
     "evidence": "tests/quality/engine-journeys/combat-2.txt; classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
-  },
-  "work/browser-tests/retry-browser-crash.mjs": {
-    "control": "vitest",
-    "evidence": ".github/workflows/pages.yml:150 (explicit path); .github/workflows/pages.yml:156 (explicit path); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_tool"
   },
   "work/browser-tests/rotation-targets-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
@@ -20885,18 +20857,6 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/no-hidden-native-template.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/eslint.config.mjs:3 (import); tests/quality/no-hidden-native-template.test.mjs:3 (import); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_tool"
-  },
-  "tests/quality/no-hidden-native-ui.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/eslint.config.mjs:4 (import); tests/quality/no-hidden-native-ui.test.mjs:3 (import); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_tool"
-  },
   "tests/quality/hosted-library-code-interactions.mjs": {
     "evidence": "tests/quality/compare-hosted-library.mjs:10 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -20973,5 +20933,105 @@
       "tests": 4,
       "assertionTraceSha256": "c417b9bd73be0c692e61daa8a07f0b742a739b4d54259865c3fae7e5e0414b19"
     }
+  },
+  "tests/quality/check-dom-css.mts": {
+    "role": "active_tool",
+    "control": "vitest",
+    "owner": "quality",
+    "evidence": "Rejeu des tests de commande avec les mêmes cas et assertions.",
+    "javascriptPredecessor": "tests/quality/check-dom-css.mjs",
+    "guardedReplay": {
+      "originalSha256": "f2801a2aff828cd169a585da101811b10a5ef7b3943a9f7045bc0daee15dacd0",
+      "candidateSha256": "d29971ef207bac3f2587d8b4bd4b22e757aa6510f25d96bf07faf37c9398e192",
+      "tests": 6,
+      "assertionTraceSha256": "68e333fa293781bf177ea935f5087b2351ec80f8cbf2679a6b4c3c651b6dec66"
+    }
+  },
+  "tests/quality/check-format.mts": {
+    "role": "active_tool",
+    "control": "vitest",
+    "owner": "quality",
+    "evidence": "Rejeu des tests de commande avec les mêmes cas et assertions.",
+    "javascriptPredecessor": "tests/quality/check-format.mjs",
+    "guardedReplay": {
+      "originalSha256": "4ca0aa82a889e9e621cca4f52d4c0aae513075def9a6f521d0522684ec6aa784",
+      "candidateSha256": "6f49fe4116a905b6fc36b9ab793dfbe535c59c3bfdf53c68a27df9dab77edf4c",
+      "tests": 12,
+      "assertionTraceSha256": "ce2fff7f8c187eeba06b8ad959b85b5980a22e59256772a63c50758909798f39"
+    }
+  },
+  "tests/quality/dialog-presentation-fixtures.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/dialog-presentation-fixtures.mjs",
+    "guardedReplay": {
+      "originalSha256": "ef029ff6ca2ddf48949c1330241bf9241ea6a650375beed2ecb602f825188ae5",
+      "candidateSha256": "06224e11643cad9934d7d6925f2c5b3706f9049983f0d65b249f4a3e63f9d280",
+      "tests": 34,
+      "assertionTraceSha256": "f0ad296ab6b3ad3c5ca0dd1838027f3cee8adcf5514a8c8f23e8729dae88befd"
+    }
+  },
+  "tests/quality/static-server.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/static-server.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "188feab706bb4bb2c74e3989b9db47001c3ec6fcf4f06dce705d5615327a9643",
+      "candidateSha256": "de9547237d4270802d74d529c27cd7f50a8e7e3d3a91778c60aa4369c5ee128e",
+      "tests": 3,
+      "assertionTraceSha256": "22d19b5ff5e425bcd118628d5f5c725a2ac2e02052ac6665a842dc8c1b7d1769"
+    }
+  },
+  "work/browser-tests/retry-browser-crash.mts": {
+    "control": "vitest",
+    "evidence": "Rejeu de 19 cas et 60 assertions avec lancement natif de la commande.",
+    "owner": "quality",
+    "role": "active_tool",
+    "javascriptPredecessor": "work/browser-tests/retry-browser-crash.mjs",
+    "guardedReplay": {
+      "originalSha256": "10785930bff34cde7cdb19ed90b3fc8c96a2a5ea18f6a59454efabbb6baa6589",
+      "candidateSha256": "908c364e8ac92c5bd4f8f0964c5cf33a25144b73612a71aa8850cce6560bb9b9",
+      "tests": 19,
+      "assertionTraceSha256": "fd40c24050ddb46a3c99c4c970fcd285a278c8b56e6adad8fa79c77c75982cd7"
+    }
+  },
+  "tests/quality/no-hidden-native-template.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/eslint.config.mjs:3 (import); tests/quality/no-hidden-native-template.test.mjs:3 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/no-hidden-native-template.mjs"
+  },
+  "tests/quality/no-hidden-native-ui.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/eslint.config.mjs:4 (import); tests/quality/no-hidden-native-ui.test.mjs:3 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/no-hidden-native-ui.mjs"
+  },
+  "tests/quality/measure-native-git-cli-coverage.mts": {
+    "role": "active_tool",
+    "control": "native",
+    "owner": "quality",
+    "evidence": "Valide et mesure les exécutions des CLI CSS et Prettier issues de leurs fixtures Git."
+  },
+  "tests/quality/measure-native-retry-coverage.mts": {
+    "role": "active_tool",
+    "control": "native",
+    "owner": "quality",
+    "evidence": "Convertit les plages V8 réelles du lanceur TypeScript exécuté dans un processus Node."
+  },
+  "tests/quality/native-fixtures/retry-browser-cli-probe.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vérifie le lancement CLI, les arguments, la reprise et les statuts dans le processus natif instrumenté."
+  },
+  "tests/quality/native-typescript-ranges.mts": {
+    "role": "active_tool",
+    "control": "native",
+    "owner": "quality",
+    "evidence": "Réconcilie les plages V8 observées sur les outils TypeScript en Node natif."
   }
 }

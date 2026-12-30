@@ -13,6 +13,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { expect, test } from 'vitest'
 import {
+  copyRequiredValueForFixture,
   linkFixtureDependencies,
   LINT_FIXTURE_SOURCES,
 } from './git-rename-test-fixtures.mts'
@@ -20,7 +21,7 @@ import {
 const sourceRoot = fileURLToPath(new URL('../..', import.meta.url))
 const quality = 'tests/quality/'
 
-const cssSources = ['check-dom-css.mjs', 'dom-visibility.mjs'].map(
+const cssSources = ['check-dom-css.mts', 'dom-visibility.mjs'].map(
   (name) => quality + name,
 )
 const lintSources = ['check-staged-lint.mjs', ...LINT_FIXTURE_SOURCES].map(
@@ -60,6 +61,8 @@ function withFixture(sourcePaths, run) {
 
       return sourceRecord(root, projectPath)
     })
+
+    copyRequiredValueForFixture(sourceRoot, root, sourcePaths === cssSources)
 
     linkFixtureDependencies(sourceRoot, root)
 
@@ -341,7 +344,7 @@ test('staged lint accepts visibility suppressions only for the rule added on its
       }),
     )
     setSuppressions(root, { [file]: { [visibility]: { count: 1 } } })
-    git(root, 'add', '--', suppressions, quality + 'no-hidden-native-ui.mjs')
+    git(root, 'add', '--', suppressions, quality + 'no-hidden-native-ui.mts')
     assertClean(execute(fixture, lintSources[0]))
     put(root, file, 'export const fixtureValue = 1\n')
     git(root, 'add', '--', file)

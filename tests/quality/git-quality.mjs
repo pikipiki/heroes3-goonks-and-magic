@@ -66,13 +66,13 @@ export function isFixedWaitRuleNew(base) {
   ]).trim()
 }
 const nativeVisibilityRuleFiles = new Map([
-  ['tests/quality/no-hidden-native-ui.mjs', 'goonk/no-hidden-native-ui'],
+  ['tests/quality/no-hidden-native-ui.mts', 'goonk/no-hidden-native-ui'],
   [
     'tests/quality/no-hidden-native-markup.mjs',
     'goonk/no-hidden-native-markup',
   ],
   [
-    'tests/quality/no-hidden-native-template.mjs',
+    'tests/quality/no-hidden-native-template.mts',
     'goonk/no-hidden-native-template',
   ],
 ])
@@ -86,6 +86,8 @@ export function git(args) {
 }
 
 export function newNativeVisibilityRules(base, staged = false) {
+  const rulePaths = [...nativeVisibilityRuleFiles.keys()]
+  const legacyPaths = rulePaths.map((file) => file.replace(/\.mts$/u, '.mjs'))
   const [status, file, ...additionalChanges] = git([
     'diff',
     ...(staged ? ['--cached'] : []),
@@ -94,16 +96,22 @@ export function newNativeVisibilityRules(base, staged = false) {
     '-z',
     base,
     '--',
-    ...nativeVisibilityRuleFiles.keys(),
+    ...rulePaths,
+    ...legacyPaths,
     'src',
     'web',
   ])
     .split('\0')
     .filter(Boolean)
   const rule = nativeVisibilityRuleFiles.get(file)
-  return new Set(
-    status === 'A' && rule && !additionalChanges.length ? [rule] : [],
-  )
+  if (status !== 'A' || !rule || additionalChanges.length) {
+    return new Set()
+  }
+
+  const predecessor = file.replace(/\.mts$/u, '.mjs')
+  const exists = git(['ls-tree', '--name-only', base, '--', predecessor]).trim()
+
+  return new Set(exists ? [] : [rule])
 }
 
 export function changedSources(comparison) {

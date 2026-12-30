@@ -1,7 +1,7 @@
 import { Linter } from 'eslint'
 import { expect, it } from 'vitest'
 import nativeMarkupRule from './no-hidden-native-markup.mjs'
-import nativeUiRule from './no-hidden-native-ui.mjs'
+import nativeUiRule from './no-hidden-native-ui.mts'
 import reactUiRule from './no-hidden-react-ui.mjs'
 
 const linter = new Linter()

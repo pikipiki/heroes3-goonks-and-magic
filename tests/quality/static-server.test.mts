@@ -1,6 +1,14 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, expect, it, vi } from 'vitest'
+import { required } from '../../src/browser/required-value.mts'
+
+import type {
+  FixtureHandler,
+  FixtureRange,
+  FixtureResponse,
+  FixtureServerOptions,
+} from './static-server-fixture.types.mts'
 
 const directory = fileURLToPath(new URL('../../dist', import.meta.url))
 const checkout = path.join(directory, 'checkout')
@@ -12,8 +20,10 @@ const files = new Map([
   [path.join(checkout, 'generated/web/ui/native-dialog.mjs'), 'export {}'],
 ])
 
-async function loadServer(options = {}) {
-  const existsSync = (file) => files.has(file)
+async function loadServer(
+  options: FixtureServerOptions = {},
+): Promise<{ listen: ReturnType<typeof vi.fn>; handler: FixtureHandler }> {
+  const existsSync = (file: string): boolean => files.has(file)
 
   vi.stubEnv('PORT', options.port)
   vi.stubEnv('BASE_PATH', options.prefix)
@@ -24,7 +34,7 @@ async function loadServer(options = {}) {
     ...path,
     default: {
       ...path,
-      resolve: (...parts) =>
+      resolve: (...parts: string[]): string =>
         parts.at(-1) === 'outside-entry'
           ? path.resolve('another-directory', 'example.txt')
           : path.resolve(...parts),
@@ -34,26 +44,31 @@ async function loadServer(options = {}) {
     existsSync,
     default: {
       existsSync,
-      statSync: (file) => ({
+      statSync: (file: string) => ({
         isFile: () => files.get(file) !== null,
         size: files.get(file)?.length ?? 0,
       }),
-      createReadStream: (file, range) => ({
-        pipe(response) {
+      createReadStream: (file: string, range?: FixtureRange) => ({
+        pipe(response: FixtureResponse): void {
           response.body = range
-            ? files.get(file).slice(range.start, range.end + 1)
+            ? required(files.get(file), 'ranged file').slice(
+                range.start,
+                range.end + 1,
+              )
             : files.get(file)
         },
       }),
     },
   }))
 
-  let handler
-  const listen = vi.fn((_port, _host, ready) => ready())
+  let handler: FixtureHandler | undefined
+  const listen = vi.fn(
+    (_port: number, _host: string, ready: () => void): void => ready(),
+  )
 
   vi.doMock('node:http', () => ({
     default: {
-      createServer(callback) {
+      createServer(callback: FixtureHandler) {
         handler = callback
 
         return { listen }
@@ -62,23 +77,34 @@ async function loadServer(options = {}) {
   }))
   await import('../../work/browser-tests/static-server.mjs')
 
+  if (handler === undefined) {
+    throw new Error('Missing server request callback')
+  }
+
   return { listen, handler }
 }
 
-function request(handler, url, headers = {}) {
-  const response = {
+function request(
+  handler: FixtureHandler,
+  url: string,
+  headers: Readonly<Record<string, string>> = {},
+): FixtureResponse {
+  const response: FixtureResponse = {
     headers: {},
     status: 200,
-    writeHead(status, headers = {}) {
+    writeHead(
+      status: number,
+      headers: Readonly<Record<string, string | number>> = {},
+    ): FixtureResponse {
       this.status = status
       Object.assign(this.headers, headers)
 
       return this
     },
-    setHeader(name, value) {
+    setHeader(name: string, value: string | number): void {
       this.headers[name] = value
     },
-    end() {},
+    end(): void {},
   }
 
   handler({ url, headers }, response)

@@ -92,8 +92,19 @@ async function assertHistoricalRuleDebt(base) {
 
 function assertRuleRegistration(base) {
   assert.deepEqual([...quality.newNativeVisibilityRules(base)], [])
-  put('tests/quality/no-hidden-native-ui.mjs', 'export {}\n')
-  git('add', 'tests/quality/no-hidden-native-ui.mjs')
+  const legacy = 'tests/quality/no-hidden-native-ui.mjs'
+  const migrated = 'tests/quality/no-hidden-native-ui.mts'
+
+  put(legacy, 'export {}\n')
+  git('add', legacy)
+  git('commit', '--no-gpg-sign', '-qm', 'legacy visibility rule')
+  const legacyBase = git('rev-parse', 'HEAD')
+
+  put(migrated, 'export {}\n')
+  git('add', migrated)
+  assert.deepEqual([...quality.newNativeVisibilityRules(legacyBase, true)], [])
+  git('rm', '--', legacy)
+  assert.deepEqual([...quality.newNativeVisibilityRules(legacyBase, true)], [])
   assert.deepEqual(
     [...quality.newNativeVisibilityRules(base, true)],
     ['goonk/no-hidden-native-ui'],

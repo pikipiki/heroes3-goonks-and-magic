@@ -7,7 +7,7 @@ import {
   messageState,
   mountDialog,
   stubCanvasContext,
-} from './dialog-presentation-fixtures.mjs'
+} from './dialog-presentation-fixtures.mts'
 import { playerControls } from './mobile-user-fixtures.mjs'
 
 const refuse = 0

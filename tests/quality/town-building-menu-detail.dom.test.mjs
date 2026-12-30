@@ -9,7 +9,7 @@ import {
   sampleTownState,
 } from './town-building-menu-fixtures.mjs'
 import { openTownMenu } from './town-menu-player-fixtures.mjs'
-import { stubCanvasContext } from './dialog-presentation-fixtures.mjs'
+import { stubCanvasContext } from './dialog-presentation-fixtures.mts'
 
 afterAll(() => {
   restoreImageDecode()

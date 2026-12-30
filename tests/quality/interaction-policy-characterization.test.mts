@@ -1,7 +1,7 @@
 import { Linter } from 'eslint'
 import { expect, it } from 'vitest'
 import noHiddenNativeMarkup from './no-hidden-native-markup.mjs'
-import noHiddenNativeTemplate from './no-hidden-native-template.mjs'
+import noHiddenNativeTemplate from './no-hidden-native-template.mts'
 import {
   interactionPolicy,
   testInteractionRules,

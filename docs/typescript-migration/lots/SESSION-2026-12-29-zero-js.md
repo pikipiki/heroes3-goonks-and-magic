@@ -2946,3 +2946,12 @@ Le rapport intégral et son attestation GitHub ont été authentifiés.
 Le commit de publication rattache ces références à Pages. Le code
 applicatif, les tests et les outils sont identiques au commit qualifié.
 Vérifier maintenant GitHub Pages et le reçu Safari du même déploiement.
+
+Le commit `379183283` a été poussé sur `main` après la qualification
+complète 52714697539. Pages 52719158952 vérifie le déploiement. La
+préparation suivante regroupe sept conversions et 889 JavaScript
+actifs. TypeScript strict et les 154 tests des 17 suites ciblées
+passent. Les preuves authentifiées rétablissent deux ports de règles
+de visibilité. Les mesures du CLI CSS, du lanceur navigateur, de
+l’outil Git et du rapprochement des règles restent liées aux sources
+exactes. La mesure dédiée Prettier 52719673466 reste à authentifier.

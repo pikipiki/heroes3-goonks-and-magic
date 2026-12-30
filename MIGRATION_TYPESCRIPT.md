@@ -70,6 +70,18 @@ Les vagues de 50 attendent toujours 10 résultats valides sur 20.
 
 ## Reprise immédiate de P09
 
+La préparation sur `379183283` réunit sept ports et laisse 889 fichiers
+JavaScript actifs. Les 17 suites ciblées passent avec 154 tests.
+Les témoins gardent 34 cas et 954 assertions pour la fixture Canvas,
+19 cas et 60 assertions pour le lanceur navigateur, 6 cas et 577
+assertions pour le CLI CSS, 12 cas et 219 assertions pour Prettier et
+3 cas et 23 assertions pour le serveur statique. Les deux règles de
+visibilité rejoignent la préparation après authentification des
+mesures natives des outils Git et de rapprochement. Le reçu Linux
+[Prettier 52719673466](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52719673466)
+reste à authentifier. Le lot précédent est en cours de publication
+sur [Pages 52719158952](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52719158952).
+
 Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 1136 fichiers JavaScript actifs. Les preuves exactes sont
 [Pages 52497103698](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52497103698)

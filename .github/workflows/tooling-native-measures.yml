@@ -1,11 +1,12 @@
 name: Measure tooling in native Node processes
 on:
   push:
-    branches: ['native-evidence/zero-js-tools-*']
+    branches: ['native-evidence/zero-js-tools-*', 'native-evidence/zero-js-format-*']
 permissions:
   contents: read
 jobs:
   toolbox:
+    if: ${{ startsWith(github.ref_name, 'native-evidence/zero-js-tools-') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
@@ -31,11 +32,9 @@ jobs:
             --coverage --coverage.reporter=json --coverage.reportsDirectory="$proof/unit" \
             --coverage.thresholds.lines=0 --coverage.thresholds.statements=0 \
             --coverage.thresholds.functions=0 --coverage.thresholds.branches=0 \
-            --coverage.include=tests/quality/check-format.mjs \
             --coverage.include=tests/quality/check-staged-lint.mjs \
             --coverage.include=tests/quality/git-quality.mjs \
-            --coverage.include=tests/quality/lint.mjs \
-            --coverage.include=work/browser-tests/retry-browser-crash.mjs
+            --coverage.include=tests/quality/lint.mjs
       - name: Measure the lint CLI against real Git history
         run: |
           set -euo pipefail
@@ -66,6 +65,45 @@ jobs:
               end
             ' "$native" > "$proof/direct/$lot.json"
           done
+      - name: Measure the TypeScript browser retry in native Node
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/tooling"
+          node tests/quality/measure-native-retry-coverage.mts "$proof/retry" "$proof/direct/retry.json"
+      - name: Measure the native coverage recomposition with the audited fixture
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/tooling"
+          tool=tools/migration-harness/child-coverage-merge
+          target="$tool/rule-recompose.mjs"
+          fixture="$proof/recompose"
+          audited_revision=78cfe6e1be62ec5b8728a0957b81c3aa0ca6709e
+          mkdir "$fixture"
+          git fetch origin --depth=1 --no-tags "$audited_revision"
+          git show "$audited_revision:tests/quality/.storybook/main.mjs" > "$fixture/audited-storybook.mjs"
+          cp "$tool/"*.mjs "$fixture/"
+          ln -s "$GITHUB_WORKSPACE/tests/quality/node_modules" "$fixture/node_modules"
+          (
+            cd "$fixture"
+            AUDITED_CONFIG="$fixture/audited-storybook.mjs" "$GITHUB_WORKSPACE/tests/quality/node_modules/.bin/c8" \
+              --include=rule-recompose.mjs --reporter=json --reports-dir="$proof/recompose-report" \
+              --check-coverage --lines=100 --statements=100 --functions=100 --branches=100 \
+              node --test rule-recompose.test.mjs
+          )
+          cmp "$target" "$fixture/rule-recompose.mjs"
+          jq -e --arg source "$fixture/rule-recompose.mjs" --arg target "$GITHUB_WORKSPACE/$target" '
+            to_entries |
+            if length == 1 and .[0].key == $source and .[0].value.path == $source
+            then {($target): (.[0].value | .path = $target)}
+            else error("Invalid native rule coverage source")
+            end
+          ' "$proof/recompose-report/coverage-final.json" > "$proof/direct/recompose.json"
+      - name: Measure the TypeScript CSS and format CLIs from their real Git fixtures
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/tooling"
+          node tests/quality/measure-native-git-cli-coverage.mts tests/quality/check-dom-css.mts "$proof/child-captures" "$proof/direct/css.json"
+          node tests/quality/measure-native-git-cli-coverage.mts tests/quality/check-format.mts "$proof/child-captures" "$proof/direct/format.json"
       - name: Require complete coverage of all measured modules
         working-directory: tests/quality
         run: |
@@ -79,7 +117,7 @@ jobs:
           import { readFileSync } from 'node:fs'
           import libCoverage from 'istanbul-lib-coverage'
           const coverage = libCoverage.createCoverageMap(JSON.parse(readFileSync(process.argv[2], 'utf8')))
-          assert.equal(coverage.files().length, 8)
+          assert.equal(coverage.files().length, 10)
           for (const file of coverage.files()) {
             const {lines, statements, branches, functions} = coverage.fileCoverageFor(file).toSummary().toJSON()
             assert(lines.total > 0 && statements.total > 0, file)
@@ -92,4 +130,54 @@ jobs:
         with:
           name: tooling-native-coverage
           path: ${{ runner.temp }}/tooling/result
+          if-no-files-found: error
+  format:
+    if: ${{ startsWith(github.ref_name, 'native-evidence/zero-js-format-') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@12.3.4 --ignore-scripts
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir tests/quality install --frozen-lockfile --ignore-scripts
+      - name: Record actual formatting commands
+        working-directory: tests/quality
+        run: |
+          set -euo pipefail
+          export GOONK_CLI_V8_DIR="$RUNNER_TEMP/format-captures"
+          mkdir "$GOONK_CLI_V8_DIR"
+          node_modules/.bin/vitest run --maxWorkers=2 quality-cli-fixtures.test pre-commit-quality.test
+      - name: Verify the full native coverage of the formatter and its configuration
+        run: |
+          set -euo pipefail
+          proof="$RUNNER_TEMP/format-result"
+          mkdir "$proof"
+          node tests/quality/measure-native-git-cli-coverage.mts tests/quality/check-format.mts \
+            "$RUNNER_TEMP/format-captures" "$proof/format.json"
+          python3 tools/migration-harness/native_partition_ci.py measure "$GITHUB_WORKSPACE" "$RUNNER_TEMP/format-config" config
+          report="$RUNNER_TEMP/format-config/coverage/coverage-final.json"
+          receipt="$RUNNER_TEMP/format-config/coverage/proof.json"
+          jq -e --arg sha "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" \
+            '.revision == $sha and .run == $run and all(.metrics[]; .total > 0 and .covered == .total)' "$receipt"
+          printf '%s  %s\n' "$(jq -er '.source_sha256' "$receipt")" prettier.config.mts | sha256sum --check
+          printf '%s  %s\n' "$(jq -er '.raw_sha256' "$receipt")" "$report" | sha256sum --check
+          jq -e --arg target "$GITHUB_WORKSPACE/prettier.config.mts" '
+            to_entries |
+            if length == 1 and (.[0].key | endswith("/prettier.config.mts"))
+            then {($target): (.[0].value | .path = $target)}
+            else error("Invalid native Prettier configuration source")
+            end
+          ' "$report" > "$proof/config.json"
+          jq -s 'add' "$proof/format.json" "$proof/config.json" > "$proof/coverage-final.json"
+          printf '%s\n' "$GITHUB_SHA" > "$proof/qualification-sha.txt"
+          sha256sum "$proof/coverage-final.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: format-native-coverage
+          path: ${{ runner.temp }}/format-result
           if-no-files-found: error

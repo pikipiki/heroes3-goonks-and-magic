@@ -1,7 +1,6 @@
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import {
-  copyFileSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
@@ -15,6 +14,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { expect, test } from 'vitest'
+import { copyRequiredValueForFixture } from './git-rename-test-fixtures.mts'
 
 const sourceRoot = fileURLToPath(new URL('../..', import.meta.url))
 const quality = 'tests/quality/'
@@ -70,7 +70,7 @@ function withFixture(kind, run) {
       ? [
           'prettier.config.mts',
           `${quality}git-quality.mjs`,
-          `${quality}check-format.mjs`,
+          `${quality}check-format.mts`,
         ]
       : [`${quality}coverage-inventory.mjs`, `${quality}verify-coverage.mjs`]
   const directory = mkdtempSync(join(tmpdir(), 'quality-cli-fixture-'))
@@ -86,14 +86,15 @@ function withFixture(kind, run) {
     for (const projectPath of sourcePaths) {
       const target = join(root, projectPath)
 
-      mkdirSync(dirname(target), { recursive: true })
-      copyFileSync(join(sourceRoot, projectPath), target)
+      put(root, projectPath, readFileSync(join(sourceRoot, projectPath)))
       files.push({
         projectPath,
         fixtureUrl: pathToFileURL(realpathSync(target)).href,
         sha256: sha256(readFileSync(target)),
       })
     }
+
+    copyRequiredValueForFixture(sourceRoot, root, kind === 'format')
 
     symlinkSync(
       join(sourceRoot, quality, 'node_modules'),
@@ -197,7 +198,7 @@ test('format gate accepts staged formatted additions and preserves only prior fo
     git(root, 'add', 'src')
     put(root, 'src/clean.mjs', 'export const clean=1;\n')
 
-    const result = runCli(fixture, 'check-format.mjs')
+    const result = runCli(fixture, 'check-format.mts')
 
     expect(result.status, result.stderr).toBe(0)
   })
@@ -214,7 +215,7 @@ test('format gate rejects new staged debt and regression of a formatted file', (
     git(root, 'add', 'src')
     put(root, 'src/new.mjs', 'export const newer = 1\n')
 
-    const result = runCli(fixture, 'check-format.mjs')
+    const result = runCli(fixture, 'check-format.mts')
 
     expect(result.status).toBe(1)
     expect(result.stderr).toContain('Prettier: src/existing.mjs')
@@ -232,7 +233,7 @@ test('format gate supports explicit commit comparison and an all-zero base fallb
     commit(root)
 
     for (const sha of [base, '0'.repeat(40)]) {
-      const result = runCli(fixture, 'check-format.mjs', ['--base', sha])
+      const result = runCli(fixture, 'check-format.mts', ['--base', sha])
 
       expect(result.status).toBe(1)
       expect(result.stderr).toContain('Prettier: src/new.mjs')
@@ -241,7 +242,7 @@ test('format gate supports explicit commit comparison and an all-zero base fallb
     put(root, 'src/new.mjs', 'export const newer = 1\n')
     commit(root)
 
-    const result = runCli(fixture, 'check-format.mjs', ['--base', base])
+    const result = runCli(fixture, 'check-format.mts', ['--base', base])
 
     expect(result.status, result.stderr).toBe(0)
 
@@ -250,7 +251,7 @@ test('format gate supports explicit commit comparison and an all-zero base fallb
       ['--invalid', 'a'.repeat(40)],
       ['--base', 'not-a-sha'],
     ]) {
-      const result = runCli(fixture, 'check-format.mjs', args)
+      const result = runCli(fixture, 'check-format.mts', args)
 
       expect(result.status).toBe(1)
       expect(result.stderr).toContain('Usage: node check-format.mjs')

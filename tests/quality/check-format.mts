@@ -1,14 +1,19 @@
 import { check } from 'prettier'
+import { required } from '../../src/browser/required-value.mts'
 import config from '../../prettier.config.mts'
 import { changedSources, git, lintable } from './git-quality.mjs'
 
-function comparisonBase(args) {
+function comparisonBase(args: readonly string[]): string {
   if (!args.length) return 'HEAD'
   const [flag, base] = args
-  if (args.length !== 2 || flag !== '--base' || !/^[a-f0-9]{40}$/u.test(base)) {
+  if (
+    args.length !== 2 ||
+    flag !== '--base' ||
+    !/^[a-f0-9]{40}$/u.test(required(base, 'format base'))
+  ) {
     throw new Error('Usage: node check-format.mjs [--base <commit SHA>]')
   }
-  return base === '0'.repeat(40) ? 'HEAD^' : base
+  return base === '0'.repeat(40) ? 'HEAD^' : required(base, 'format base')
 }
 
 const args = process.argv.slice(2)

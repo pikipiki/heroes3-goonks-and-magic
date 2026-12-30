@@ -9,12 +9,10 @@ import { z as schema } from 'zod'
 const ROOT = process.cwd()
 const MERGE_CLI =
   'tools/migration-harness/child-coverage-merge/merge-actual-cli.mjs'
-const FORMAT = 'tests/quality/check-format.mjs'
 const STAGED = 'tests/quality/check-staged-lint.mjs'
 const GIT_QUALITY = 'tests/quality/git-quality.mjs'
 const LINT = 'tests/quality/lint.mjs'
-const RETRY = 'work/browser-tests/retry-browser-crash.mjs'
-const TARGETS = [FORMAT, STAGED, GIT_QUALITY, LINT, RETRY]
+const TARGETS = [STAGED, GIT_QUALITY, LINT]
 const TARGET_SET = new Set(TARGETS)
 const RAW_REPORT = /^coverage-\d+-\d+-\d+\.json$/u
 const INVOCATION = /^invocation-[a-zA-Z0-9_-]+$/u
@@ -115,6 +113,13 @@ function boundReports(
 
 function projectInvocation(origin: string, destination: string): void {
   const sourceMap = COPIES.parse(readJson(join(origin, 'source-map.json')))
+  const formatRun = sourceMap.files.some(
+    ({ projectPath }) => projectPath === 'tests/quality/check-format.mts',
+  )
+  if (formatRun) {
+    return
+  }
+
   const selected = sourceMap.files.filter(({ projectPath }) =>
     TARGET_SET.has(projectPath),
   )
