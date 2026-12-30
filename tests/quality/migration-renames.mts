@@ -156,6 +156,7 @@ export function verifiedMigrationRenames(
     const supportedTool =
       original.startsWith('scripts/') ||
       original === 'tests/quality/vitest.storybook.config.mjs' ||
+      original === 'tests/quality/check-dom-css.mjs' ||
       original === 'work/browser-tests/retry-browser-crash.mjs'
     const testedTool = role === 'active_tool' && supportedTool
     const acceptsProof = role === 'active_test' || testedTool

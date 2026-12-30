@@ -85,7 +85,7 @@
   "tests/quality/browser-signals.mjs",
   "tests/quality/check-browser-signals.mts",
   "tests/quality/check-concealment.mts",
-  "tests/quality/check-dom-css.mjs",
+  "tests/quality/check-dom-css.mts",
   "tests/quality/check-format.mjs",
   "tests/quality/check-staged-lint.mjs",
   "tests/quality/ci-local.mjs",

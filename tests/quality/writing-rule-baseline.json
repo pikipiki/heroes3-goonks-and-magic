@@ -821,6 +821,8 @@
   "src/scripts/version-runtime.mts curly": 1,
   "src/scripts/wasm-constant.mts curly": 14,
   "tests/quality/check-concealment.mts curly": 2,
+  "tests/quality/check-dom-css.mts goonk/constantNames": 1,
+  "tests/quality/check-dom-css.mts curly": 2,
   "tests/quality/hard-coded-values.mts goonk/constantNames": 5,
   "tests/quality/hard-coded-values.mts curly": 4,
   "tests/quality/hosted-library-code-interactions.mts curly": 3,

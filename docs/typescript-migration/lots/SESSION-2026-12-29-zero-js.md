@@ -2938,3 +2938,10 @@ consommatrices gardent 34 cas et 954 assertions. Les gardes sur les
 Le rapprochement des règles dispose du reçu Linux 52715100782 et de
 l’artefact authentifié 18226525822. Les quatre mesures sont complètes
 sur le fichier exact de `f143577d2`.
+
+Le CLI CSS TypeScript conserve 6 cas et 577 assertions, y compris
+avec la capture native active. Son code effacé garde les opérations
+et vérifications Git d’origine. La mesure partagée traite les
+captures exactes du lanceur navigateur et du CLI CSS. Les deux
+sorties locales sont à 100 % aux quatre mesures. Le reçu Linux du
+CLI CSS reste à produire et authentifier.

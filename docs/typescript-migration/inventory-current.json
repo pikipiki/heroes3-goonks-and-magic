@@ -11967,12 +11967,6 @@
     "role": "active_tool",
     "javascriptPredecessor": "tests/quality/check-concealment.mjs"
   },
-  "tests/quality/check-dom-css.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/package.json:20 (explicit path); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_tool"
-  },
   "tests/quality/check-erased-module.mts": {
     "control": "native",
     "evidence": "Contrôles automatisés de comparaison, typage et exécution des migrations P08/P09",
@@ -20980,6 +20974,31 @@
       "candidateSha256": "06224e11643cad9934d7d6925f2c5b3706f9049983f0d65b249f4a3e63f9d280",
       "tests": 34,
       "assertionTraceSha256": "f0ad296ab6b3ad3c5ca0dd1838027f3cee8adcf5514a8c8f23e8729dae88befd"
+    }
+  },
+  "tests/quality/native-typescript-ranges.mts": {
+    "role": "active_tool",
+    "control": "native",
+    "owner": "quality",
+    "evidence": "Réconcilie les plages V8 observées sur les outils TypeScript en Node natif."
+  },
+  "tests/quality/measure-native-css-coverage.mts": {
+    "role": "active_tool",
+    "control": "native",
+    "owner": "quality",
+    "evidence": "Valide et mesure les exécutions du CLI CSS issues de ses fixtures Git."
+  },
+  "tests/quality/check-dom-css.mts": {
+    "role": "active_tool",
+    "control": "vitest",
+    "owner": "quality",
+    "evidence": "Rejeu des tests de commande avec les mêmes cas et assertions.",
+    "javascriptPredecessor": "tests/quality/check-dom-css.mjs",
+    "guardedReplay": {
+      "originalSha256": "f2801a2aff828cd169a585da101811b10a5ef7b3943a9f7045bc0daee15dacd0",
+      "candidateSha256": "d29971ef207bac3f2587d8b4bd4b22e757aa6510f25d96bf07faf37c9398e192",
+      "tests": 6,
+      "assertionTraceSha256": "68e333fa293781bf177ea935f5087b2351ec80f8cbf2679a6b4c3c651b6dec66"
     }
   }
 }

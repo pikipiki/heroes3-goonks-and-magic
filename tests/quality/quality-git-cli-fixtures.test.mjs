@@ -20,7 +20,7 @@ import {
 const sourceRoot = fileURLToPath(new URL('../..', import.meta.url))
 const quality = 'tests/quality/'
 
-const cssSources = ['check-dom-css.mjs', 'dom-visibility.mjs'].map(
+const cssSources = ['check-dom-css.mts', 'dom-visibility.mjs'].map(
   (name) => quality + name,
 )
 const lintSources = ['check-staged-lint.mjs', ...LINT_FIXTURE_SOURCES].map(
@@ -60,6 +60,12 @@ function withFixture(sourcePaths, run) {
 
       return sourceRecord(root, projectPath)
     })
+
+    if (sourcePaths === cssSources) {
+      const helper = 'src/browser/required-value.mts'
+
+      put(root, helper, readFileSync(join(sourceRoot, helper)))
+    }
 
     linkFixtureDependencies(sourceRoot, root)
 

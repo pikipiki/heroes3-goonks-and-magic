@@ -17,7 +17,7 @@
     "lint": "node lint.mjs && node check-browser-signals.mts",
     "lint:staged": "node check-staged-lint.mjs",
     "check:format": "node check-format.mjs",
-    "check:dom": "node check-dom-css.mjs && node check-concealment.mts",
+    "check:dom": "node check-dom-css.mts && node check-concealment.mts",
     "build:browser": "node browser-modules.mjs",
     "precheck:types": "pnpm --dir ../.. run build:ui",
     "check:types": "tsc -p ../../tsconfig.browser.json && tsc -p ../../tsconfig.worker.json && tsc -p ../../tsconfig.scripts.json && tsc -p ../../tsconfig.quality.json && tsc -p ../../tsconfig.ui.json && tsc -p ../../tsconfig.native-dom.json && tsc -p ../../tsconfig.native-worker.json && node ../../scripts/build-native-bridges.mts --check && node browser-modules.mjs --check",
