@@ -3585,3 +3585,34 @@ La première correction DeepSeek `52777231607` n’a ajouté aucun port.
 La deuxième `52781364290` est en cours. Rejouer les candidats admis
 et poursuivre les groupes de vingt sous dix réussites. Il manque 28
 ports avant le seuil de 150 pour qualification, Pages et Safari.
+
+## Liaisons ERA et menu d’échange de la carte
+
+La préparation atteint 123 conversions et laisse 773 fichiers JavaScript
+actifs, contre 896 en ligne. Sur les douze tests ERA migrés dans ce lot,
+seul `era-roster-options` apparaît dans les sources de l’inventaire ERA.
+Ses quatre références gardent l’empreinte historique de `379183283`.
+Le rejeu du JS et du TS avec deux gardes conserve 3 cas et 12 assertions.
+Les neuf tests de compatibilité passent avec les sources TUM, y compris
+la régénération à l’octet près. Les six cas Vitest des outils d’inventaire
+et de ligne de commande passent également.
+
+Le contrôle exhaustif des 35 anciens reçus a trouvé deux changements
+ultérieurs au port initial. Les suites des niveaux initiaux et des
+options WoG ont reçu des schémas Zod dans `2e8d05389`. Le JS antérieur
+à `08b2983a3`, le premier port et les suites actuelles gardent les mêmes
+4 cas et 34 assertions, avec exécution des sondes natives sous UBSan.
+Les 7 liaisons de calcul et les 15 des options mithril sont vérifiées.
+Le reçu `guarded-test-revalidation.json` complète les reçus de type
+inchangés et vérifie les empreintes, les compteurs par méthode et la
+correspondance avec l’inventaire. Les 36 couples sont vérifiés.
+Les essais négatifs rejettent notamment une cible altérée, un intermédiaire
+absent et un compte d’assertions modifié. Aucun chemin gelé ne change.
+
+Le menu d’échange a été rejoué en français et anglais sur Chromium et
+WebKit en portrait et paysage. Les huit rapports avant et après sont
+identiques. Les trois cycles par combinaison donnent 160 assertions
+directes et 24 du pont. La référence des scripts de page conserve ses
+trois occurrences. Poursuivre les conversions et le suivi de la deuxième
+correction DeepSeek `52781364290`. Il manque 27 ports pour atteindre
+150 avant qualification, publication Pages et vérification Safari.

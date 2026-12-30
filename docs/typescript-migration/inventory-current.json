@@ -18989,7 +18989,13 @@
     "role": "active_test",
     "owner": "quality",
     "javascriptPredecessor": "tests/era-starting-level-rules-native.test.mjs",
-    "evidence": "Contrôle strict et parité du code exécutable et des cas Node avant et après le port."
+    "evidence": "Rejeu Node des trois versions, avant et après ajout des contrôles Zod, avec 1 cas et 7 assertions identiques.",
+    "fixtureReplay": {
+      "originalSha256": "17b9d135bab494939db7b92d2c834e0d2e63f7a38d4c06202cc1c414725d0217",
+      "candidateSha256": "194037cda4fcf9b17db6559f6d8147dd1a050c44cc62a2c29eeaf84eb2f881b9",
+      "tests": 1,
+      "assertionTraceSha256": "249d0809c0b4a725f140dc970364ed0fef0ff75f94752969feba56ce93357ca9"
+    }
   },
   "tests/era-tile-number-rules-native.test.mjs": {
     "role": "removed",
@@ -19022,12 +19028,18 @@
     "role": "active_test",
     "owner": "quality",
     "javascriptPredecessor": "tests/era-wog-options-native.test.mjs",
-    "evidence": "Contrôle strict et parité du code exécutable et des cas Node avant et après le port."
+    "evidence": "Rejeu Node des trois versions, avant et après ajout des contrôles Zod, avec 3 cas et 27 assertions identiques.",
+    "fixtureReplay": {
+      "originalSha256": "1ae28580b56670d1c7de6671efdde54cf3e7911eb7e147b1550a8965abdef2bc",
+      "candidateSha256": "4fb67136b30ea4e7b2d9a4457d7714090eb7a1cbbef792be72894d2269e2adb1",
+      "tests": 3,
+      "assertionTraceSha256": "f78f250398729d79a66f48c704930c2e15773dd1efc176c799593c0c916c45a1"
+    }
   },
   "tests/fixtures/era-gameplay/assert-typed-test-binding.mts": {
     "role": "active_test",
     "owner": "quality",
-    "evidence": "Contrôle des quatorze empreintes de suites Node ERA après migration de type."
+    "evidence": "Vérification des empreintes des suites ERA et des relectures après ajout de gardes ou de schémas Zod."
   },
   "tests/quality/git-rename-test-fixtures.mts": {
     "role": "active_test",
@@ -22012,5 +22024,22 @@
       "tests": 10,
       "assertionTraceSha256": "c7aead1c6562786776ec7b9b227fb49e80c8584d2a96900323465dfe0029614d"
     }
+  },
+  "work/browser-tests/map-exchange-overflow-e2e.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "work/browser-tests/map-exchange-overflow-e2e.mjs",
+    "evidence": "Chromium et WebKit, 8 parcours du menu d’échange, 184 assertions identiques dont 24 du pont.",
+    "guardedReplay": {
+      "originalSha256": "c94cb2f39f7fcaefa99c698e9575779e8163976470df01dd6fc148290b2ea6ba",
+      "candidateSha256": "cc91c1c02e03de4131e2f56cacc00eb924682e3e3207a864564c85b5110439ac",
+      "tests": 8,
+      "assertionTraceSha256": "5bd4f5d2de18130593ec2cee0711a175ca808c8a81978205c604d467a6ada466"
+    }
+  },
+  "work/browser-tests/map-exchange-overflow-e2e.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Migré vers work/browser-tests/map-exchange-overflow-e2e.mts avec rejeu des huit parcours."
   }
 }

@@ -8,15 +8,25 @@ import {
   savedLanguage,
 } from './engine-bridge-fixture.mjs'
 
-const exchangeLabel = { fr: 'Échanger', en: 'Exchange' }
+import type {
+  ExchangeCycle,
+  ExchangeResult,
+} from './map-exchange-overflow-e2e.types.mts'
+
+const exchangeLabel: Record<string, string> = { fr: 'Échanger', en: 'Exchange' }
 const overrides = process.env.TEST_CONTROLS
   ? { 'ui/controls.mjs': process.env.TEST_CONTROLS }
   : {}
-const results = []
-const markup = (label) =>
+const results: ExchangeResult[] = []
+const markup = (label: string): string =>
   `<style>html,body{margin:0;background:#241a10}#mobile-app{position:fixed;inset:0;container:goonk-viewport/size}.mobile-nav{position:absolute;bottom:8px;left:8px;right:8px;display:flex;gap:8px}.ui-map-compact{left:auto;width:280px}</style><div id="mobile-app" data-mode="map"><nav class="mobile-nav"></nav></div><script type="module">import{renderPreparedNodes}from"/web/ui/material-components.mjs";${MATERIAL_FIXTURE_NODES};const mountFixture=(host,fixture,options)=>renderPreparedNodes(host,materialFixtureNodes(host,fixture),options);import{useNavigation}from"/web/ui/controls.mjs";const nav=document.querySelector("nav");nav.addEventListener("click",event=>{const action=event.target.closest("[data-ui]");if(action)reportEngineCall("press",[action.dataset.ui]);});addEventListener("dock",event=>{const{exchange,refreshes}=event.detail;if(exchange!==undefined)mountFixture(nav,'<button data-ui="move" class="primary">Move</button><button data-ui="heroes">Troops</button><button data-ui="towns">Towns</button>'+(exchange?'<button data-ui="hero-exchange" class="primary">${label}</button>':'')+'<button data-ui="endturn">End turn</button>');for(let count=0;count<refreshes;count+=1)useNavigation(nav);});</script>`
 
-async function runCycle({ page, bridge, label, cycle }) {
+async function runCycle({
+  page,
+  bridge,
+  label,
+  cycle,
+}: ExchangeCycle): Promise<void> {
   const more = page
     .getByRole('navigation')
     .getByRole('button', { name: /^(More actions|Autres actions|Plus)/ })
@@ -34,6 +44,11 @@ async function runCycle({ page, bridge, label, cycle }) {
     'Dynamic exchange remains inside closed More after repeated snapshots',
   )
   const before = await more.boundingBox()
+
+  if (before === null) {
+    throw new Error('Missing overflow menu bounds')
+  }
+
   await more.tap()
   await exchange.waitFor()
   await expectClass(menu, 'MuiMenu-list', 'Actual MUI Menu')
@@ -51,6 +66,11 @@ async function runCycle({ page, bridge, label, cycle }) {
     'Original command fires exactly once',
   )
   const after = await more.boundingBox()
+
+  if (after === null) {
+    throw new Error('Missing overflow menu bounds')
+  }
+
   assert(
     Math.abs(before.x - after.x) <= 1 && Math.abs(before.y - after.y) <= 1,
     'Action does not shift dock',
@@ -76,6 +96,11 @@ await forEachBrowser(async ({ name: kind, browser }) => {
       })
       const page = await context.newPage()
       const label = exchangeLabel[language]
+
+      if (label === undefined) {
+        throw new Error('Missing exchange label')
+      }
+
       const bridge = await openEngineBridge(page, {
         styles: ['ui/components.css'],
         modules: [],

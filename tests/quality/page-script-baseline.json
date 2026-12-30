@@ -31,7 +31,7 @@
   "work/browser-tests/ios-standalone-body-clip-e2e.mjs": 5,
   "work/browser-tests/lobby-choice-proof-fixture.mjs": 3,
   "work/browser-tests/map-empty-hero-e2e.mjs": 1,
-  "work/browser-tests/map-exchange-overflow-e2e.mjs": 3,
+  "work/browser-tests/map-exchange-overflow-e2e.mts": 3,
   "work/browser-tests/map-town-transition-e2e.mjs": 12,
   "work/browser-tests/marketplace-layout-e2e.mjs": 1,
   "work/browser-tests/material-dialog-adoption-e2e.mjs": 11,
