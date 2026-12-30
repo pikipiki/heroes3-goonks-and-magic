@@ -35,7 +35,9 @@ réutilise les types des fixtures de scène et de joueur. Les 56 cas
 du périmètre ciblé gardent leurs noms et résultats.
 L’inférence mécanique conserve les retours des fabriques de fixtures
 avant les corrections génériques. Sur 59 candidats identiques, les
-diagnostics passent de 545 à 473. Les suites des changements Git et de la
+diagnostics passent de 545 à 473. Les paramètres transmis directement
+à une API typée reprennent désormais ses types simples. Sur 49
+candidats, les diagnostics passent de 403 à 400. Les suites des changements Git et de la
 référence visuelle partagent un contrat TypeScript. Les 30 cas ciblés gardent leurs résultats. Les suites de demande de carte,
 d’analyse des imports et de couverture C++ conservent leurs 11 cas.
 Le contrat des compilateurs ERA décrit aussi les appels rejetés

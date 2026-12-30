@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url'
 
 import typescript from 'typescript'
 
+import { forwardedParameterType } from './infer-forwarded-parameter.mts'
 import { inferAssignmentAnnotations } from './infer-mechanical-assignments.mts'
 import { inferBrowserPageParameters } from './infer-mechanical-playwright-page.mts'
 import { portableTypeDiagnostic } from './type-diagnostic-paths.mts'
@@ -15,6 +16,7 @@ import type {
   ParameterDeclaration,
   SourceFile,
   TextChange,
+  TypeChecker,
 } from 'typescript'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
@@ -148,8 +150,9 @@ function parameterAt(
   return typescript.forEachChild(node, (child) => parameterAt(child, offset))
 }
 
-function annotateUnknown(
+function annotateFallback(
   source: SourceFile,
+  checker: TypeChecker,
   offset: number,
   edits: Map<number, string>,
 ): void {
@@ -164,7 +167,9 @@ function annotateUnknown(
     .getChildren(source)
     .some((child) => child.kind === typescript.SyntaxKind.OpenParenToken)
   const unwrapped = arrow && !hasParentheses
-  const annotation = parameter.dotDotDotToken ? ': unknown[]' : ': unknown'
+  const forwarded = forwardedParameterType(parameter, checker)
+  const fallback = parameter.dotDotDotToken ? 'unknown[]' : 'unknown'
+  const annotation = ': ' + (forwarded ?? fallback)
   if (unwrapped) {
     edits.set(parameter.getStart(source), '(')
     edits.set(parameter.name.getEnd(), annotation + ')')
@@ -181,7 +186,8 @@ function fileEdits(
   filename: string,
 ): Map<number, string> {
   const edits = new Map<number, string>()
-  const source = service.getProgram()?.getSourceFile(filename)
+  const program = service.getProgram()
+  const source = program?.getSourceFile(filename)
   const diagnostics = service.getSemanticDiagnostics(filename)
   for (const { code, start, length } of diagnostics) {
     const usable = start !== undefined && length !== undefined
@@ -198,8 +204,8 @@ function fileEdits(
     }
 
     const useFallback = changes.length === 0 && IMPLICIT_PARAMETER.has(code)
-    if (source && useFallback) {
-      annotateUnknown(source, start, edits)
+    if (source && program && useFallback) {
+      annotateFallback(source, program.getTypeChecker(), start, edits)
     }
   }
 

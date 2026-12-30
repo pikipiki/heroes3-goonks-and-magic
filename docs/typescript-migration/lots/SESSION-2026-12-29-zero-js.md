@@ -2622,3 +2622,13 @@ signatures déclarent le rejet sans cible, comme le fait le code
 existant. Les sept cas rejoués conservent les mêmes noms et résultats,
 dont les trois cas portés. Le strict et les 84 AST cumulés passent.
 La préparation compte 959 fichiers JavaScript actifs.
+
+Quand une fonction fléchée transmet directement un paramètre à une
+API typée, le convertisseur peut reprendre les types simples de
+l’argument. Sur les mêmes 49 candidats, il retire trois diagnostics,
+de 403 à 400, dans les suites des dialogues, de la ville et du menu
+mobile. Ces candidats restent sous les mêmes contrôles. Les 45 cas
+du harnais passent. Le renommage de la configuration ESLint reste
+différé car son chargement actuel et les témoins de couverture
+utilisent son chemin JavaScript. La préparation reste à 84 ports et
+959 fichiers JavaScript actifs.
