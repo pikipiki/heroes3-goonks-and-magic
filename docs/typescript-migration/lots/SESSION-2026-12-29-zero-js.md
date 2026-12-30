@@ -2653,3 +2653,50 @@ sont reconnus. Aucune des 1 063 preuves gelées ne change.
 La qualification groupée, Pages et Safari restent à faire.
 La préparation est poussée sur `4312b8f16`. La boucle locale sélectionne
 les tests sur cette branche et prépare des brouillons contrôlés avant envoi.
+
+## Téléchargement du moteur, sauvegardes et vues mobiles
+
+Sur `migration/p08-p09-apres-148-261230`, 62 conversions laissent
+688 fichiers actifs. Les 43 suites Vitest conservent 217 cas et
+1 115 assertions. Quatre outils de test partagés sont aussi convertis.
+Les cinq suites Node conservent 22 cas et 374 assertions.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre autres modules
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. Les 606 tests Vitest ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+La série Node ajoute 20 cas et 319 assertions. Le téléchargement
+conserve 3 cas et 9 assertions, les sauvegardes 4 et 19, la double vue
+de combat 4 et 71, la mise en page mobile 9 et 220. Les titres, résultats
+et comptes par méthode d’assertion concordent. Les types des flux
+réseau décrivent les opérations réellement lues par le moteur.
+L’état de sauvegarde accepte les informations de tour et de dialogue.
+JavaScript émis identique pour les deux modules. Les références des
+parcours et de l’inventaire suivent les nouveaux chemins. Les 112 suites
+Vitest ciblées passent après correction des chemins des parcours.
+Les 1 063 preuves gelées sont intactes.
+
+Conserver les originaux de quatre suites mises de côté. Le contrôle
+strict refuse l’appel d’une fonction de signature inconnue dans la VM
+du test Vitest de démarrage et le double de fenêtre de touch-geometry.
+Le test Node du conseiller dépasse 300 lignes après formatage.
+Pour src-ui-game-battle, le code et les contrôles statiques passent
+mais trois rejeux appariés donnent 44/43, 43/44 et 43/44 assertions
+JS/TS. Les réessais de waitFor varient aussi sur l’original. Rechercher
+une exécution déterministe sans retirer d’assertion ni changer de seuil.
+
+Le pilote DeepSeek poursuit le lot 6 avec la deuxième correction
+52831334801. Reprendre sur les reçus du pilote, sans doublon.
+Continuer les conversions avant qualification groupée, Pages et Safari.
+
+Les huit dernières conversions sont sur la branche de préparation aux commits
+`eafb6cbf2`, `e0ed28677` et `968bac890`. Ce dernier est la base
+de reprise vérifiée. Le pilote local relit le registre toutes les 60 secondes
+pendant 80 minutes maximum. Après expiration depuis plus d’une heure,
+conserver la clôture autorisée au coût complet. Si le pilote indique une
+réservation au bout de 80 minutes, signaler son identifiant et l’arrêt.
+Ne toucher ni aux branches ni aux envois 3D.

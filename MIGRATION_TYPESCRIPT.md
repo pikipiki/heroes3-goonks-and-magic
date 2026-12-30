@@ -18,22 +18,25 @@ avec le paquet 18260904642 et le pilote du commit publié.
 
 ## Préparation en cours
 
-Sur `migration/p08-p09-apres-148-261230`, 54 conversions laissent
-696 fichiers actifs. Les 41 suites Vitest conservent 199 cas et
-1 080 assertions. Trois outils de test partagés sont aussi convertis.
+Sur `migration/p08-p09-apres-148-261230`, 62 conversions laissent
+688 fichiers actifs. Les 43 suites Vitest conservent 217 cas et
+1 115 assertions. Quatre outils de test partagés sont aussi convertis.
+Les cinq suites Node conservent 22 cas et 374 assertions.
 Les six premiers modules navigateur conservent 60 scénarios
 de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
 de sélection de château conservent les 768 assertions Playwright,
 les requêtes et les 48 paires d’images. Les quatre autres modules
 couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
-hors ligne. Les 510 tests ciblés,
+hors ligne. Les 606 tests Vitest ciblés,
 les compilations strictes, le lint et le transfert de style
 passent. Poursuivre les anciens tests. La 3D reste chez Claude.
 
-Reprendre au commit `4312b8f16`, qui inclut la publication.
-Le quatrième groupe de 20 a livré une suite intégrée dans `c75fcf44d`.
-Une suite du cinquième groupe est intégrée. Terminer son classement.
-Le groupe suivant utilise la branche de préparation, avec 20 suites,
+Reprendre au commit `968bac890` de la branche de préparation.
+Les groupes 4 et 5 sont terminés, une suite intégrée par groupe.
+Le sixième a terminé l’envoi initial et la première correction sans
+acceptation. Suivre la dernière correction 52831334801, sans renvoi.
+Le pilote local attend au plus 80 minutes si le registre est occupé.
+Le groupe 6 utilise la branche de préparation, avec 20 suites,
 221 cas et 1 833 assertions de référence. Les 11 brouillons retenus
 abaissent les diagnostics de 546 à 427. Avant envoi, vérifier les
 renommages, les signatures et le lint sur la révision active. Pour les
