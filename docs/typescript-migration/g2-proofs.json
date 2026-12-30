@@ -824,8 +824,9 @@
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
-        "work/browser-tests/battle-action-proof-fixture.mjs",
-        "work/browser-tests/battle-action-proof-scenarios.mjs",
+        "work/browser-tests/battle-action-proof-fixture.mts",
+        "work/browser-tests/battle-action-proof-fixture.types.mts",
+        "work/browser-tests/battle-action-proof-scenarios.mts",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
       ]
@@ -838,8 +839,9 @@
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mjs",
         "tests/quality/visual/pixel-tolerance.mjs",
-        "work/browser-tests/battle-action-proof-fixture.mjs",
-        "work/browser-tests/battle-action-proof-scenarios.mjs",
+        "work/browser-tests/battle-action-proof-fixture.mts",
+        "work/browser-tests/battle-action-proof-fixture.types.mts",
+        "work/browser-tests/battle-action-proof-scenarios.mts",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
       ]

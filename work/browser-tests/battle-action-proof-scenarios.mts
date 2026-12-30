@@ -2,6 +2,10 @@ import assert from 'node:assert/strict'
 import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mjs'
 
+import type { Buffer } from 'node:buffer'
+import type { Page } from 'playwright'
+import type { BattleActionBridge } from './battle-action-proof-fixture.types.mts'
+
 const moving = {
   id: 2,
   stackId: 12,
@@ -73,7 +77,8 @@ const targeted = {
   description: 'Deals damage to an enemy creature.',
 }
 
-export function snapshots(kind) {
+export function snapshots(kind: string, locale?: string): object
+export function snapshots(kind: string): object {
   if (kind === 'spell-confirmation')
     return {
       initial: {
@@ -110,7 +115,12 @@ export function snapshots(kind) {
   }
 }
 
-async function spellConfirmation(page, _locale, bridge, capture) {
+async function spellConfirmation(
+  page: Page,
+  _locale: string,
+  bridge: BattleActionBridge,
+  capture: () => Promise<Buffer>,
+): Promise<Record<string, Buffer>> {
   const panel = page.getByRole('dialog', {
     name: /^(?:spellbook|livre de sorts|grimoire)$/i,
   })
@@ -151,7 +161,12 @@ async function spellConfirmation(page, _locale, bridge, capture) {
   return { selected, cast: await capture() }
 }
 
-async function actionView(page, locale, bridge, capture) {
+async function actionView(
+  page: Page,
+  locale: string,
+  bridge: BattleActionBridge,
+  capture: () => Promise<Buffer>,
+): Promise<Record<string, Buffer>> {
   const action = page
     .getByRole('region', {
       name: /strategic battle view|vue stratégique du combat/i,
@@ -221,6 +236,12 @@ const cases = {
   'spell-confirmation': spellConfirmation,
   'action-view': actionView,
 }
-export async function playCase(kind, page, locale, bridge, capture) {
+export async function playCase(
+  kind: keyof typeof cases,
+  page: Page,
+  locale: string,
+  bridge: BattleActionBridge,
+  capture: () => Promise<Buffer>,
+): Promise<Record<string, Buffer>> {
   return cases[kind](page, locale, bridge, capture)
 }

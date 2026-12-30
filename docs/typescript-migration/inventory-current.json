@@ -16357,15 +16357,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/battle-action-proof-fixture.mjs": {
+  "work/browser-tests/battle-action-proof-fixture.mts": {
     "evidence": "work/browser-tests/battle-action-proof-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/battle-action-proof-fixture.mjs"
   },
-  "work/browser-tests/battle-action-proof-scenarios.mjs": {
+  "work/browser-tests/battle-action-proof-scenarios.mts": {
     "evidence": "work/browser-tests/battle-action-proof-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/battle-action-proof-scenarios.mjs"
   },
   "work/browser-tests/battle-camera-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:42 (import); classification evidence, execution proof separate",

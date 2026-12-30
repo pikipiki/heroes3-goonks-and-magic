@@ -2301,3 +2301,11 @@ diagnostics. D’autres révèlent des erreurs strictes jusque-là
 masquées par l’annotation invalide. Aucun port supplémentaire ne
 franchit encore toutes les portes. Les vagues déjà scellées
 conservent leur copie source.
+
+Les deux modules des témoins de confirmation de sort et de mouvement
+stratégique sont en TypeScript. Leurs AST exécutables sont identiques
+avec la réécriture de l’import entre ces modules. Les 18 cas G2 et
+scripts embarqués gardent les mêmes noms et résultats. Le strict,
+G0 et le contrôle des références passent. Les deux comparaisons
+navigateur restent à jouer avec le lot complet. La préparation
+compte 21 ports et 1022 fichiers JavaScript actifs.
