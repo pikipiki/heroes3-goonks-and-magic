@@ -3396,3 +3396,13 @@ Le dernier essai 52769731888 a démarré. Poursuivre les lots de
 20 et intégrer les réponses validées après rejeu. Le double du
 ramasse-miettes reste différé, le contrôle des appels non sûrs
 refuse le type Function renvoyé après la garde typeof.
+
+La préparation atteint 91 ports et 805 fichiers JavaScript actifs.
+Le test du cadrage de créatures réutilise les types du script source
+via la déclaration du module généré. Ses trois cas et 12 assertions
+Node sont identiques. Les quatre cas Node de cadrage et les quatre
+cas Vitest du script et de la commande passent. La fixture d’échange
+de héros reste différée. Le mode classique accepte un panneau absent
+et le rejeu refuse la garde qui exigerait ce panneau dès le montage.
+Poursuivre les autres contrats et reprendre les résultats de la
+dernière correction DeepSeek après validation.

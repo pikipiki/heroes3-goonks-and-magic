@@ -95,8 +95,10 @@ simultanés et deux corrections par fichier.
 
 ## Reprise immédiate de P08 et P09
 
-La préparation sur `379183283` réunit 90 ports et laisse
-806 fichiers JavaScript actifs. Les contrats natifs de capture et
+La préparation sur `379183283` réunit 91 ports et laisse
+805 fichiers JavaScript actifs. Le test du cadrage des créatures
+reprend le contrat TypeScript du script généré et garde trois
+cas et 12 assertions. Les contrats natifs de capture et
 de Storybook conservent leurs 52 assertions Node. Le comparateur
 garde 16 cas et 94 assertions Vitest. Les fixtures du joueur hébergé
 passent en TypeScript strict. Les 13 suites appelantes gardent

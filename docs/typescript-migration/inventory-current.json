@@ -21758,5 +21758,22 @@
       "tests": 1,
       "assertionTraceSha256": "c6e1a5d9384eadf16806d252105f8f8ff5db2b1587a420520ffecd0b1f326667"
     }
+  },
+  "tests/creature-preview-focus.test.mts": {
+    "evidence": "Rejeu Node avec 3 cas et 12 assertions préservés.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/creature-preview-focus.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "149c4cdb1bcdf2e51dee1aeac61319ce6d7282f536213272188db90fa4bf732e",
+      "candidateSha256": "158a99dd1a57b81f9955b179b0219ab99e064e5c84e1e4a70a0f11ded9536004",
+      "tests": 3,
+      "assertionTraceSha256": "279890f2d78c6ffeca4ccc4ac3e464ddc65cac5fd071bca5dd535a08f444ab3f"
+    }
+  },
+  "tests/creature-preview-focus.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Fichier migré vers tests/creature-preview-focus.test.mts avec les mêmes cas et assertions Node."
   }
 }
