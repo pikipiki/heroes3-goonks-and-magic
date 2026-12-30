@@ -272,7 +272,7 @@ export const coveredModules = [
   'generated/web/war-machine-stats.mjs',
   'generated/web/weekly-recruits.mjs',
   'generated/web/wog-options.mjs',
-  'work/browser-tests/battle-performance-budget.mjs',
+  'work/browser-tests/battle-performance-budget.mts',
   'work/browser-tests/build-goonk.mjs',
   'work/browser-tests/git-browser-reference.mts',
   'work/browser-tests/server.mjs',

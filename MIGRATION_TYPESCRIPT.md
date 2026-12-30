@@ -4,6 +4,16 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## Préparation du prochain lot P09
+
+Le budget de performance des combats et le harnais qui transmet
+les déclarations de fixtures sont intégrés sur la base de
+qualification `164ff9d0a`. Le projet qualité strict et les trois
+cas ciblés passent. Le registre G0 est réconcilié et compte 1042
+fichiers JavaScript actifs sur cette branche de préparation.
+Attendre Pages et Safari pour le lot de 93 ports avant de rattacher
+ce travail à la révision publiée.
+
 ## Contrôle du lot séparé de 93 ports
 
 Le lot séparé de 93 ports ramènera l’inventaire à 1043 fichiers

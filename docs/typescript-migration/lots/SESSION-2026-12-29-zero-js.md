@@ -2212,3 +2212,12 @@ les trois sondes du cas utilisent le même projet TypeScript, avec
 les mêmes assertions. Le cas dure 1,86 s sous couverture locale.
 Les 27 cas ciblés et le contrôle des signaux du navigateur passent.
 Rejouer les contrôles publics sur le correctif avant qualification.
+
+La branche `migration/zero-js-prochain-lot-261230` réintègre les
+travaux P09 de `f8b039b21` au candidat `164ff9d0a`.
+Le port du budget de performance maintient son AST, ses seuils
+et ses deux cas. Le témoin des déclarations joint les contrats
+versionnés aux futures offres. Les trois cas ciblés, le strict
+qualité et G0 passent. La branche laisse 1042 fichiers JavaScript
+actifs. Rejouer le parcours natif et la qualification complète
+lorsque le prochain lot sera assemblé sur la version publiée.

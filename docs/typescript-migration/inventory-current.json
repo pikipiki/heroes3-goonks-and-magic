@@ -16369,11 +16369,12 @@
     "owner": "quality",
     "role": "removed"
   },
-  "work/browser-tests/battle-performance-budget.mjs": {
+  "work/browser-tests/battle-performance-budget.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/battle-performance-budget.test.mjs:5 (import); work/browser-tests/battle-performance-native-e2e.mjs:6 (import); classification evidence, execution proof separate",
+    "evidence": "Les deux cas de tests/quality/battle-performance-budget.test.mts conservent leurs noms et résultats. Le parcours work/browser-tests/battle-performance-native-e2e.mjs importe le module TypeScript.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "work/browser-tests/battle-performance-budget.mjs"
   },
   "work/browser-tests/battle-performance-native-e2e.mjs": {
     "evidence": ".github/workflows/pages.yml:586 (explicit path); classification evidence, execution proof separate",
