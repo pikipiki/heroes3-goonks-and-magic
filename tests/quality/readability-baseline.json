@@ -1902,7 +1902,6 @@
   "work/browser-tests/purchase-resources-e2e.mjs goonk/plainReturnedObjects": 3,
   "work/browser-tests/purchase-resources-e2e.mjs goonk/simpleReturns": 1,
   "work/browser-tests/purchase-resources-e2e.mjs no-implicit-coercion": 1,
-  "work/browser-tests/qualify-campaign-bonus-action.mjs goonk/plainReturnedObjects": 1,
   "work/browser-tests/qualify-cave-demolition-action.mjs goonk/plainReturnedObjects": 2,
   "work/browser-tests/qualify-city-scene-actions.mjs goonk/namedSteps": 1,
   "work/browser-tests/qualify-city-scene-actions.mjs goonk/plainReturnedObjects": 3,
@@ -1935,8 +1934,6 @@
   "work/browser-tests/registry-save-compatibility-cases.mjs goonk/namedSteps": 2,
   "work/browser-tests/registry-save-compatibility-cases.mjs goonk/plainReturnedObjects": 11,
   "work/browser-tests/registry-save-compatibility-cases.mjs no-implicit-coercion": 1,
-  "work/browser-tests/remaining-g2-actions.mjs goonk/plainReturnedObjects": 2,
-  "work/browser-tests/remaining-g2-actions.mjs goonk/simpleReturns": 1,
   "work/browser-tests/resource-rows-compare.mjs goonk/namedConditions": 1,
   "work/browser-tests/screen-capture-process.mts goonk/namedConditions": 1,
   "work/browser-tests/screen-dependency-recorder.mjs goonk/plainReturnedObjects": 1,
@@ -2477,5 +2474,8 @@
   "work/browser-tests/campaign-replies-fixture.mts goonk/plainReturnedObjects": 3,
   "work/browser-tests/qualify-storage-navigation-actions.mts goonk/plainReturnedObjects": 1,
   "work/browser-tests/qualify-town-transfer-action.mts goonk/plainReturnedObjects": 1,
-  "work/browser-tests/battle-action-proof-scenarios.mts goonk/plainReturnedObjects": 7
+  "work/browser-tests/battle-action-proof-scenarios.mts goonk/plainReturnedObjects": 7,
+  "work/browser-tests/qualify-campaign-bonus-action.mts goonk/plainReturnedObjects": 1,
+  "work/browser-tests/remaining-g2-actions.mts goonk/simpleReturns": 1,
+  "work/browser-tests/remaining-g2-actions.mts goonk/plainReturnedObjects": 2
 }

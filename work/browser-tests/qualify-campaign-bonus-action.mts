@@ -1,6 +1,14 @@
 import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 
-export async function observeBonus(page, boundary, capture) {
+import type { Buffer } from 'node:buffer'
+import type { Page } from 'playwright'
+import type { CampaignBonusBoundary } from './qualify-campaign-bonus-action.types.mts'
+
+export async function observeBonus(
+  page: Page,
+  boundary: CampaignBonusBoundary,
+  capture: () => Promise<Buffer>,
+): Promise<Record<string, Buffer>> {
   const panel = page.getByRole('region', {
     name: /^(Campaign setup|Préparer la campagne)$/,
   })

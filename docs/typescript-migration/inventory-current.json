@@ -17319,10 +17319,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/qualify-campaign-bonus-action.mjs": {
+  "work/browser-tests/qualify-campaign-bonus-action.mts": {
     "evidence": "work/browser-tests/qualify-campaign-bonus.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/qualify-campaign-bonus-action.mjs"
   },
   "work/browser-tests/qualify-campaign-bonus.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
@@ -17441,10 +17442,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/remaining-g2-actions.mjs": {
+  "work/browser-tests/remaining-g2-actions.mts": {
     "evidence": "work/browser-tests/remaining-g2-compare.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/remaining-g2-actions.mjs"
   },
   "work/browser-tests/remaining-g2-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",

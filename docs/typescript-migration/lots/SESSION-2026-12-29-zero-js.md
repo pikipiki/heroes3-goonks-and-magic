@@ -2309,3 +2309,12 @@ scripts embarqués gardent les mêmes noms et résultats. Le strict,
 G0 et le contrôle des références passent. Les deux comparaisons
 navigateur restent à jouer avec le lot complet. La préparation
 compte 21 ports et 1022 fichiers JavaScript actifs.
+
+Les actions des témoins du bonus de campagne, des listes et du
+menu passent en TypeScript avec les mêmes AST exécutables. Les 17
+cas G2 et qualification gardent leurs noms et résultats. Le strict,
+G0 et le contrôle de références passent. Les preuves G2 suivent
+les modules et leurs types, et les parcours restent à rejouer
+sur le lot complet. La préparation compte 23 ports et 1020 fichiers
+JavaScript actifs. Le premier groupe de la septième vague est
+terminé et le second groupe tourne.

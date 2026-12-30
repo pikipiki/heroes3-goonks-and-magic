@@ -11,7 +11,7 @@ import {
 import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 import { launchForCapture } from './stable-capture.mjs'
-import { exerciseLists, exerciseMenu } from './remaining-g2-actions.mjs'
+import { exerciseLists, exerciseMenu } from './remaining-g2-actions.mts'
 
 const [workspace, reference, output, theme] = process.argv.slice(2)
 const origin = 'http://localhost'

@@ -1,17 +1,33 @@
 import assert from 'node:assert/strict'
 import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 
-const button = (page, name) => page.getByRole('button', { name })
-const native = (boundary, action) =>
+import type { Buffer } from 'node:buffer'
+import type { Locator, Page } from 'playwright'
+import type {
+  Capture,
+  ConfiguredPage,
+  ListOptions,
+  MenuBoundary,
+  MenuOptions,
+} from './remaining-g2-actions.types.mts'
+
+const button = (page: Page, name: string | RegExp) =>
+  page.getByRole('button', { name })
+const native = (boundary: MenuBoundary, action: number) =>
   boundary.commands.filter(([code]) => code === action)
 
-async function refreshViewport(page) {
+async function refreshViewport(page: ConfiguredPage): Promise<void> {
   const { width, height } = page.viewportSize()
   await page.setViewportSize({ width: width + 1, height })
   await page.setViewportSize({ width, height })
 }
 
-export async function exerciseLists(page, boundary, capture, { focusedLists }) {
+export async function exerciseLists(
+  page: ConfiguredPage,
+  boundary: MenuBoundary,
+  capture: Capture,
+  { focusedLists }: ListOptions,
+): Promise<Record<string, Buffer | undefined>> {
   const picker = button(page, /^(Choisir le héros|Choose hero)$/)
   const before = button(page, /^Christian(?:\s|$)/)
   const after = button(page, /^Catherine(?:\s|$)/)
@@ -63,7 +79,7 @@ export async function exerciseLists(page, boundary, capture, { focusedLists }) {
   }
 }
 
-async function openSettings(page) {
+async function openSettings(page: Page): Promise<Locator> {
   const menuToggle = button(page, /^(Menu du jeu|Game menu)$/)
   await menuToggle.tap()
   const menu = page.getByRole('dialog', { name: 'Heroes Goonk' })
@@ -71,7 +87,10 @@ async function openSettings(page) {
   return menu
 }
 
-async function captureAtAudioEnd(page, capture) {
+async function captureAtAudioEnd(
+  page: Page,
+  capture: Capture,
+): Promise<Buffer> {
   const notifications = page.getByRole('switch', { name: /notifications/i })
   await notifications.scrollIntoViewIfNeeded()
   const anchor = await notifications.boundingBox()
@@ -93,7 +112,12 @@ async function captureAtAudioEnd(page, capture) {
   return capture()
 }
 
-export async function exerciseMenu(page, boundary, capture, { menuState }) {
+export async function exerciseMenu(
+  page: Page,
+  boundary: MenuBoundary,
+  capture: Capture,
+  { menuState }: MenuOptions,
+): Promise<Record<string, Buffer | null | undefined>> {
   await openSettings(page)
   const sound = page.getByRole('switch', { name: /^(Son|Sound)$/ })
   await sound.scrollIntoViewIfNeeded()
