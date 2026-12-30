@@ -2965,7 +2965,7 @@
       "count": 5
     }
   },
-  "tests/quality/stories/quantity-control.stories.jsx": {
+  "tests/quality/stories/quantity-control.stories.tsx": {
     "testing-library/no-await-sync-events": {
       "count": 1
     },

@@ -14555,16 +14555,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/stories/confirm-dialog.stories.jsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:5 (exact stories glob); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "tests/quality/stories/quantity-control.stories.jsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:5 (exact stories glob); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "tests/quality/storybook-config-contract.test.mts": {
     "role": "active_test",
     "owner": "migration",
@@ -20531,5 +20521,67 @@
       "tests": 3,
       "assertionTraceSha256": "22842bc9a0ddab5c7f9fa22a23546952c74862f1542410399a456291abd457d1"
     }
+  },
+  "tests/quality/infer-forwarded-parameter.mts": {
+    "role": "active_tool",
+    "control": "native",
+    "owner": "quality",
+    "evidence": "Inférence des paramètres d’API vérifiée avec le compilateur TypeScript."
+  },
+  "tests/quality/mechanical-test-metadata.mts": {
+    "role": "active_tool",
+    "control": "native",
+    "owner": "quality",
+    "evidence": "Transfert des chemins et des preuves vérifié sur les lots P08/P09."
+  },
+  "tests/quality/migration-guard-aliases.mts": {
+    "role": "active_tool",
+    "control": "native",
+    "owner": "quality",
+    "evidence": "Les témoins du harnais vérifient la portée et l’ordre des lectures."
+  },
+  "tests/quality/migration-narrowing-guards.mts": {
+    "role": "active_tool",
+    "control": "native",
+    "owner": "quality",
+    "evidence": "Vérification des gardes et du code hors gardes au rejeu P08/P09."
+  },
+  "tests/quality/replay-guarded-migration.mts": {
+    "role": "active_tool",
+    "control": "native",
+    "owner": "quality",
+    "evidence": "Rejeu des suites Vitest avec rapprochement des nombres d’assertions."
+  },
+  "tests/quality/infer-forwarded-parameter.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Cas du compilateur TypeScript pour les paramètres transmis aux API."
+  },
+  "tests/quality/migration-assertion-replay.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Fixture de rejeu des compteurs Vitest par cas."
+  },
+  "tests/quality/migration-narrowing-guards.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Cas d’acceptation et de refus de gardes dans le harnais."
+  },
+  "tests/quality/cpp-comment-cli-guard.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Témoin indépendant de la garde de type du contrôle de commentaires C++."
+  },
+  "tests/quality/stories/confirm-dialog.stories.tsx": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/stories/confirm-dialog.stories.jsx"
+  },
+  "tests/quality/stories/quantity-control.stories.tsx": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/stories/quantity-control.stories.jsx"
   }
 }

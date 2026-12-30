@@ -3,7 +3,7 @@ import {mergeConfig} from 'vite';
 export default {
   framework: '@storybook/react-vite',
   stories: [
-    '../stories/*.stories.jsx',
+    '../stories/*.stories.tsx',
     '../../../src/{components,containers}/**/*.stories.tsx',
     '../../../src/pages/**/*.stories.tsx',
   ],

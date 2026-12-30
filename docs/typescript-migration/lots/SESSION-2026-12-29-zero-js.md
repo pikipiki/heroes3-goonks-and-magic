@@ -2771,3 +2771,21 @@ Reprendre par `/opt/homebrew/bin/python3 lancer.py` dans le checkout
 de préparation si nécessaire. Les 37 cas ciblés et le strict qualité
 sont verts. Le fichier gelé du contrôle de commentaires C++ est
 identique à la référence et conserve son ancien libellé de commande.
+
+Le contrôle G0 complet est vert après inscription des huit modules
+de harnais et du témoin de couverture C++. Un cas indépendant
+couvre le rejet d’une erreur hors contrat. Les trois cas et huit
+assertions historiques du contrôle C++ sont conservés. Le script
+`check-cpp-comments.mts` revient à 100 % aux quatre mesures. Le
+brouillon du vérificateur de relais reste différé sur la couverture
+des gardes. Son rejeu est conservé dans
+`/private/tmp/goonk-261230-p08-relais.wlL5w6`.
+
+Les deux stories de confirmation et de quantité passent en TSX.
+L’AST après effacement des types, les cinq identifiants Storybook,
+les dix cas et les 72 appels à `expect` sont identiques sous Chromium
+et WebKit. Les preuves sont dans
+`/private/tmp/goonk-261230-stories-strict.RoofP6`. Le serveur local
+utilisait une configuration de rejeu temporaire pour les dépendances
+installées hors du checkout. La préparation compte 108 conversions
+et 935 JavaScript actifs.
