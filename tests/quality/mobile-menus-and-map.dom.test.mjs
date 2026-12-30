@@ -10,7 +10,7 @@ import { requestArmySheet, signalWindow } from './browser-signal-fixtures.mts'
 import {
   controlPointerCapture,
   touchGestures,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 
 let env

@@ -4,7 +4,7 @@ import { createOnlineLogin } from '../../web/online-login.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { announceGameEvent, sendLateEvent } from './browser-signal-fixtures.mts'
-import { playerControls } from './mobile-user-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mts'
 
 const defaultLanguage = localeSession.language
 

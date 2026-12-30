@@ -9,7 +9,7 @@ import {
   setElementSize,
 } from './mobile-fixtures.mjs'
 import { closeGame, openGame } from './mobile-game-fixtures.mjs'
-import { topBar } from './mobile-user-fixtures.mjs'
+import { topBar } from './mobile-user-fixtures.mts'
 
 let environment
 let application

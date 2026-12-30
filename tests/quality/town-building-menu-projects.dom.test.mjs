@@ -7,7 +7,7 @@ import {
   restoreImageDecode,
   sampleTownState,
 } from './town-building-menu-fixtures.mjs'
-import { editUnrelatedField, materialField } from './mobile-user-fixtures.mjs'
+import { editUnrelatedField, materialField } from './mobile-user-fixtures.mts'
 import { openTownMenu } from './town-menu-player-fixtures.mjs'
 
 beforeEach(() => {

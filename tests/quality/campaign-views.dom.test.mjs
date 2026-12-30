@@ -14,7 +14,7 @@ import {
   editUnrelatedField,
   materialField,
   playerControls,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 
 const defaultLanguage = localeSession.language
 

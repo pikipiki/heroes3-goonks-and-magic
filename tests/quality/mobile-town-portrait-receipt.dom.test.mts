@@ -10,7 +10,7 @@ import {
   gameScene,
   gameShell,
   playerControls,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 import { controlNetworkLimits } from './network-limit-fixture.mts'
 import { sampleTownState } from './town-building-menu-fixtures.mjs'
 import { FakeImage, loadAll } from './town-portrait-fixtures.mjs'

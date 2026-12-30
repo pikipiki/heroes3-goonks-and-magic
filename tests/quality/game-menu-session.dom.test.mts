@@ -9,7 +9,7 @@ import {
   openMenuPage,
   press,
 } from './game-menu-fixtures.mts'
-import { setupUser } from './mobile-user-fixtures.mjs'
+import { setupUser } from './mobile-user-fixtures.mts'
 import type { AutosaveStatus } from '../../src/browser/autosave.mts'
 import type { StoredEntries } from '../../src/browser/storage-platform.mjs'
 

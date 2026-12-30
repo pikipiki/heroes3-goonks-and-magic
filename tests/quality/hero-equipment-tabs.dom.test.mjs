@@ -7,7 +7,7 @@ import {
   announceGameEvent,
   startNativeDrag,
 } from './browser-signal-fixtures.mts'
-import { playerControls } from './mobile-user-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mts'
 
 const originalDecode = HTMLImageElement.prototype.decode
 let armySlotMarkup

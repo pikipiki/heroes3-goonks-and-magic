@@ -18,7 +18,7 @@ import {
   editUnrelatedField,
   controlPointerCapture,
   touchGestures,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 import {
   closeGame,
   openGame,

@@ -6,7 +6,7 @@ import {
   setElementSize,
 } from './mobile-fixtures.mjs'
 import { closeGame } from './mobile-game-fixtures.mjs'
-import { gameScene, gameShell } from './mobile-user-fixtures.mjs'
+import { gameScene, gameShell } from './mobile-user-fixtures.mts'
 
 declare const window: Omit<Window & typeof globalThis, 'Module'> & {
   Module?: ReturnType<typeof installMobileEnv>['runtime']

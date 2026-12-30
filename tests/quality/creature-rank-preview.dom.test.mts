@@ -9,7 +9,7 @@ import {
   pikeman,
   useStyleIterator,
 } from './creature-presentation-fixtures.mjs'
-import { playerControls } from './mobile-user-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mts'
 import { rankCells, slideTo } from './rank-slider-fixtures.mts'
 import { required } from '../../src/browser/required-value.mts'
 import type {

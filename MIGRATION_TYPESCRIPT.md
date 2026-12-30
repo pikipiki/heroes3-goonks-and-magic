@@ -8,7 +8,9 @@ La cible de l’interface est **React avec TypeScript strict et MUI**. Les écra
 ## Règle en vigueur pour P08 et P09
 
 Les conversions conservent le comportement, les assertions et les
-cas exécutés. Les seules additions exécutables admises sont des
+cas exécutés. Le compteur Vitest enregistre les appels du cas courant,
+avec remise à zéro du compteur global avant ce cas. Les seules
+additions exécutables admises sont des
 gardes d’affinement minimaux sur des valeurs absentes, indexées ou
 de type inconnu. Elles ne doivent ni changer les valeurs attendues,
 ni remplacer l’appel exercé par une assertion. Les types des doubles
@@ -79,8 +81,12 @@ Poursuivre les ports locaux pendant la suspension des envois.
 
 ## Reprise immédiate de P09
 
-La préparation sur `379183283` réunit 38 ports et laisse
-858 fichiers JavaScript actifs. Le double des signaux navigateur
+La préparation sur `379183283` réunit 39 ports et laisse
+857 fichiers JavaScript actifs. Le double des interactions tactiles
+conserve ses deux signaux. Les 155 suites conservent leurs 719 cas et
+4 827 assertions. Le compteur Vitest repart de zéro pour chaque cas.
+
+Le groupe précédent porte sur les signaux navigateur. Le double des signaux navigateur
 conserve son code exécutable. Les 183 suites et 899 cas passent aux
 deux versions. Les relevés du grimoire sont identiques lors de trois
 rejeux isolés appariés. Les 22 signaux du double et les comptes

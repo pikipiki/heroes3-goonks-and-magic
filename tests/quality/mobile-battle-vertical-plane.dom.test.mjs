@@ -9,7 +9,7 @@ import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 import {
   controlPointerCapture,
   touchGestures,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 
 let environment
 const ally = { stackId: 1, id: 1, name: 'Archer', count: 10, x: 160, y: 260 }

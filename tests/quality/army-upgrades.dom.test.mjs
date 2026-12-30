@@ -17,7 +17,7 @@ import {
 } from '../../web/army-upgrades.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { playerControls } from './mobile-user-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mts'
 import { controlNetworkLimits, passLimits } from './network-limit-fixture.mts'
 
 const player = playerControls(document.body)

@@ -1,6 +1,6 @@
 import { screen } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { setupUser, touchGestures } from './mobile-user-fixtures.mjs'
+import { setupUser, touchGestures } from './mobile-user-fixtures.mts'
 import {
   context,
   mountView as mountWith,

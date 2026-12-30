@@ -5,7 +5,7 @@ import { orderCodes } from '../../generated/web/engine/order-codes.mjs'
 import { createHomeScreen } from '../../generated/web/home-screen.mjs'
 import { setLanguage } from '../../generated/web/i18n.mjs'
 import { disposeMaterialRoot } from '../../web/ui/mui-runtime.mjs'
-import { setupUser } from './mobile-user-fixtures.mjs'
+import { setupUser } from './mobile-user-fixtures.mts'
 import type { HomeScreen } from '../../src/browser/home-screen.types.mjs'
 
 const LAUNCH = { action: orderCodes.openSavedGames, at: 0, failed: false }

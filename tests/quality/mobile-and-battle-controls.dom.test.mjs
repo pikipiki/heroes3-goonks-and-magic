@@ -11,7 +11,7 @@ import {
   losePointerCapture,
   sendCompatibilityClick,
 } from './browser-signal-fixtures.mts'
-import { setupUser, touchGestures } from './mobile-user-fixtures.mjs'
+import { setupUser, touchGestures } from './mobile-user-fixtures.mts'
 
 afterEach(() => {
   document.body.innerHTML = ''

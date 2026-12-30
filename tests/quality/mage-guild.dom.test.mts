@@ -9,7 +9,7 @@ import {
   materialField,
   readOptions,
   setupUser,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 import type { MageGuildState } from '../../src/browser/engine/mage-guild-schema.mts'
 import type { MageGuildScreen } from '../../src/browser/mage-guild.mts'
 

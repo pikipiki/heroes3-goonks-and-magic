@@ -13,7 +13,7 @@ import {
   playerControls,
   statusMatching,
   touchGestures,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 
 let environment
 let app

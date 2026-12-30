@@ -2,7 +2,7 @@ import { screen, userEvent, within } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { mountScenarioFilters } from '../../web/scenario-filters.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { chooseOption, readOptions } from './mobile-user-fixtures.mjs'
+import { chooseOption, readOptions } from './mobile-user-fixtures.mts'
 
 afterEach(() => {
   vi.restoreAllMocks()

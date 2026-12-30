@@ -1,5 +1,5 @@
 import type { installMobileEnv } from './mobile-fixtures.mjs'
-import type { playerControls } from './mobile-user-fixtures.mjs'
+import type { playerControls } from './mobile-user-fixtures.mts'
 
 type GameEnvironment = ReturnType<typeof installMobileEnv>
 

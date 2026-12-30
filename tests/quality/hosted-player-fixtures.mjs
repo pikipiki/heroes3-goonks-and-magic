@@ -1,5 +1,5 @@
 import { within } from 'storybook/test'
-import { playerControls } from './mobile-user-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mts'
 
 const loadingMessages = [
   'Vérification de l’accès…',

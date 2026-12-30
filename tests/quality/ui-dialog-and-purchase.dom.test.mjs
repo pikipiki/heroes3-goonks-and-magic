@@ -9,7 +9,7 @@ import {
 import { useModalBoundary } from '../../web/ui/modal-boundary.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { setupUser } from './mobile-user-fixtures.mjs'
+import { setupUser } from './mobile-user-fixtures.mts'
 
 const defaultLanguage = localeSession.language
 

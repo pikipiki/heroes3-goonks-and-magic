@@ -14,7 +14,7 @@ import {
   gameShell,
   playerControls,
   touchGestures,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 
 let env
 let root

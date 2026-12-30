@@ -2,7 +2,7 @@ import { screen, within } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createHillFort } from '../../generated/web/hill-fort.mjs'
 import { setLanguage } from '../../generated/web/i18n.mjs'
-import { setupUser } from './mobile-user-fixtures.mjs'
+import { setupUser } from './mobile-user-fixtures.mts'
 import type {
   FortOperation,
   FortQuote,

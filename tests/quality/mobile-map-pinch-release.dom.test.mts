@@ -2,7 +2,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { required } from '../../src/browser/required-value.mts'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { mobileScene, mobileShell, tapAt } from './battle-player-fixtures.mjs'
-import { setupUser, touchGestures } from './mobile-user-fixtures.mjs'
+import { setupUser, touchGestures } from './mobile-user-fixtures.mts'
 import {
   installMobileEnv,
   sampleMapState,

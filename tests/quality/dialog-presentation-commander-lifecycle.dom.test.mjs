@@ -3,7 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { createDialogPresentation } from '../../web/dialog-presentation.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { chooseOption, materialField } from './mobile-user-fixtures.mjs'
+import { chooseOption, materialField } from './mobile-user-fixtures.mts'
 import {
   mountDialog,
   stubCanvasContext,

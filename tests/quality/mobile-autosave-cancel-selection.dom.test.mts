@@ -3,7 +3,7 @@ import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
-import { gameShell, playerControls } from './mobile-user-fixtures.mjs'
+import { gameShell, playerControls } from './mobile-user-fixtures.mts'
 
 let environment: ReturnType<typeof installMobileEnv>
 let root

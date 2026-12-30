@@ -4,7 +4,7 @@ import { renderArmyPanel } from '../../web/army-panel.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { armies, mountArmy, unit } from './army-panel-fixtures.mts'
-import { playerControls } from './mobile-user-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mts'
 
 afterEach(() => {
   vi.unstubAllGlobals()

@@ -7,7 +7,7 @@ import {
   openGame,
   receiveGameState,
 } from './mobile-game-fixtures.mjs'
-import { playerControls } from './mobile-user-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mts'
 
 let environment
 

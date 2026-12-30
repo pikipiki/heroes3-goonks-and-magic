@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import { setupUser, touchGestures } from './mobile-user-fixtures.mjs'
+import { setupUser, touchGestures } from './mobile-user-fixtures.mts'
 import { protectBattleControls } from '../../web/battle-controls.mjs'
 import { connectSceneGestures } from '../../web/scene-gestures.mjs'
 import { touchGeometry } from '../../web/touch-geometry.mjs'

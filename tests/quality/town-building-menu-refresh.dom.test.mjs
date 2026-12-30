@@ -1,7 +1,7 @@
 import { within } from 'storybook/test'
 import { afterAll, afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { chooseOption, materialField } from './mobile-user-fixtures.mjs'
+import { chooseOption, materialField } from './mobile-user-fixtures.mts'
 import {
   ControllableImage,
   restoreImageDecode,

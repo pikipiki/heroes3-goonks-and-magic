@@ -1,7 +1,7 @@
 import { mountMaterialFixture } from './native-material-fixtures.mts'
 import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
-import { setupUser } from './mobile-user-fixtures.mjs'
+import { setupUser } from './mobile-user-fixtures.mts'
 import {
   createMaterialDialogBoundary,
   disposeMaterialRoot,

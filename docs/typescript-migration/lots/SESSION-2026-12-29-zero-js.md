@@ -3089,3 +3089,20 @@ ses 22 signaux hérités et les comptes concordent sur les 68 fichiers
 surveillés. Les six diagnostics hérités de structure ont été reportés.
 Le strict, le lint et le périmètre passent. Le lot continue
 avec les doubles des interactions tactiles et des lecteurs.
+
+Le double tactile porte la préparation à 39 ports et 857 fichiers
+JavaScript actifs. Les 116 importeurs passent au chemin TypeScript. Les empreintes
+de 19 tests déjà migrés suivent leurs seuls changements d’import.
+Le rejeu conserve 155 suites, 719 cas et 4 827 appels d’assertion.
+Les trois comparaisons isolées de la suite des sauvegardes reproduisent
+exactement ses 12 appels. Sa comparaison en parallèle donnait parfois
+un passage de moins dans l’assertion réessayée de mise au point.
+Les deux signaux hérités du double restent comptés.
+
+Le compteur Vitest est remis à zéro avant chaque cas. Selon la suite,
+le précédent relevé global pouvait cumuler les appels de plusieurs cas.
+Le rejeu des deux versions du double a été refait avec le compteur
+corrigé. Un test local démontre que trois cas avec 2, 1 et 3 assertions
+globales ou locales sont comptés séparément. Un cas qui promet deux
+assertions et n’en exécute qu’une échoue toujours. Employer ce compteur
+pour les prochains reçus et la qualification préparée.

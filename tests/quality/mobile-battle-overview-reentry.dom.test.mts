@@ -5,7 +5,7 @@ import { localeSession } from '../../web/locale-state.mjs'
 import { readyStrategicSurface } from './mobile-battle-surface-fixtures.mjs'
 import { sendState, setElementSize } from './mobile-fixtures.mjs'
 import { closeGame, openGame } from './mobile-game-fixtures.mjs'
-import { touchGestures } from './mobile-user-fixtures.mjs'
+import { touchGestures } from './mobile-user-fixtures.mts'
 
 let environment: Awaited<ReturnType<typeof openGame>>['env']
 

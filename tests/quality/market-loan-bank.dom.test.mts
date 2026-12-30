@@ -8,7 +8,7 @@ import {
   materialField,
   readOptions,
   setupUser,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 import type { Marketplace } from '../../src/browser/marketplace.mts'
 import type { MarketFrame } from './market-fixtures.mts'
 

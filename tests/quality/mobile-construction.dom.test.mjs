@@ -14,7 +14,7 @@ import {
   playerControls,
   statusMatching,
   touchGestures,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mts'
 import { creature, hallFrame } from './recruitment-fixtures.mts'
 import { sampleTownState } from './town-building-menu-fixtures.mjs'

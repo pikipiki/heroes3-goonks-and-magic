@@ -6,7 +6,7 @@ import {
   mobileScene,
   mobileShell,
 } from './battle-player-fixtures.mjs'
-import { playerControls } from './mobile-user-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mts'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
 
 let environment: ReturnType<typeof installMobileEnv>

@@ -8,7 +8,7 @@ import {
   openMenuPage,
   press,
 } from './game-menu-fixtures.mts'
-import { setupUser } from './mobile-user-fixtures.mjs'
+import { setupUser } from './mobile-user-fixtures.mts'
 
 const HOSTED_PAGE = 'Multiplayer on a dedicated server'
 const JOIN_PAGE = 'Join with a code'

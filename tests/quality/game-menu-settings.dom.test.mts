@@ -6,7 +6,7 @@ import {
   chooseOption,
   materialField,
   setupUser,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 
 const SETTINGS = /^(?:Réglages|Settings)$/u
 const SOUND = /^(?:Son|Sound)$/u

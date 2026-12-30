@@ -2,7 +2,7 @@ import '@testing-library/jest-dom/vitest'
 import { expect, it } from 'vitest'
 import { screen } from 'storybook/test'
 import { setupArmyEquipment } from './hero-equipment-army-fixtures.mjs'
-import { playerControls } from './mobile-user-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mts'
 
 const split = () => screen.getByRole('checkbox', { name: 'Scinder' })
 

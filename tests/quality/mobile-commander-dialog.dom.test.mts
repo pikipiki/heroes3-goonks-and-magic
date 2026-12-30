@@ -7,7 +7,7 @@ import {
   chooseOption,
   materialField,
   playerControls,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 
 let env: Awaited<ReturnType<typeof openGame>>['env']
 let player: Awaited<ReturnType<typeof openGame>>['player']

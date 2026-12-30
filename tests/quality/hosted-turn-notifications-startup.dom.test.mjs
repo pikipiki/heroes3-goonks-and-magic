@@ -23,7 +23,7 @@ import {
   personalCode,
   submitHostedCode,
 } from './hosted-player-fixtures.mjs'
-import { playerControls } from './mobile-user-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mts'
 
 let mounted
 

@@ -5,7 +5,7 @@ import {
   sendCompatibilityClick,
 } from './browser-signal-fixtures.mts'
 import { answerPrompt, exchangePlayer } from './exchange-player-fixtures.mjs'
-import { editUnrelatedField, playerControls } from './mobile-user-fixtures.mjs'
+import { editUnrelatedField, playerControls } from './mobile-user-fixtures.mts'
 import {
   emptyStack,
   heroExchangeState,

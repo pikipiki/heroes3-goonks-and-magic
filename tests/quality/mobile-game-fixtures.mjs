@@ -12,7 +12,7 @@ import {
   gameShell,
   playerControls,
   topBar,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 
 const portrait = {
   root: [390, 844],

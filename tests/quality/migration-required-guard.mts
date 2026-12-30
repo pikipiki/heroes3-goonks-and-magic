@@ -19,6 +19,7 @@ const REPLAYED_TOOLS = new Set([
   'tests/quality/check-format.mts',
   'tests/quality/dialog-presentation-fixtures.mts',
   'tests/quality/hero-exchange-fixtures.mts',
+  'tests/quality/mobile-user-fixtures.mts',
   'tests/quality/qualification-fixtures.mts',
   'tests/quality/vitest.storybook.config.mts',
   'work/browser-tests/retry-browser-crash.mts',

@@ -1,6 +1,6 @@
 import { screen, within } from 'storybook/test'
 import { vi } from 'vitest'
-import { playerControls } from './mobile-user-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mts'
 
 const confirmLabel =
   /^(?:Confirm(?: exchange| transfer)?|Confirmer(?: l’échange| le transfert)?|Transferring…|Transfert en cours…)$/u

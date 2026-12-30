@@ -12,7 +12,7 @@ import {
   losePointerCapture,
   signalWindow,
 } from './browser-signal-fixtures.mts'
-import { touchGestures } from './mobile-user-fixtures.mjs'
+import { touchGestures } from './mobile-user-fixtures.mts'
 
 const painters = vi.hoisted(() => ({
   floor: vi.fn(),

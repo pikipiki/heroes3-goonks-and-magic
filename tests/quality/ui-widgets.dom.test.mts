@@ -7,7 +7,7 @@ import { useHeroSummary } from '../../web/ui/hero-summary.mjs'
 import { useHeroNavigation } from '../../web/ui/hero-navigation.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { chooseOption, materialField } from './mobile-user-fixtures.mjs'
+import { chooseOption, materialField } from './mobile-user-fixtures.mts'
 
 const defaultLanguage = localeSession.language
 

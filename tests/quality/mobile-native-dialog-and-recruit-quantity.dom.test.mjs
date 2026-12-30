@@ -14,7 +14,7 @@ import {
   gameShell,
   playerControls,
   topBar,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 import { sampleTownState } from './town-building-menu-fixtures.mjs'
 
 let env

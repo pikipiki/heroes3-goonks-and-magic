@@ -17,7 +17,7 @@ import {
   gameShell,
   playerControls,
   topBar,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 import { controlNetworkLimits } from './network-limit-fixture.mts'
 
 let env

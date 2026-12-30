@@ -4,7 +4,7 @@ import {
   playerControls,
   setupUser,
   touchGestures,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 
 export const mobileShell = () =>
   screen.getByRole('region', { name: 'Heroes Goonk tactile' })

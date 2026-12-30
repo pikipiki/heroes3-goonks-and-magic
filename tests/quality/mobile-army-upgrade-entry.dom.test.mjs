@@ -2,7 +2,7 @@ import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it } from 'vitest'
 import { sendState } from './mobile-fixtures.mjs'
 import { closeGame, openGame } from './mobile-game-fixtures.mjs'
-import { playerControls } from './mobile-user-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mts'
 
 let environment
 let player

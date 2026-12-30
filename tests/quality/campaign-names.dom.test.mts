@@ -5,7 +5,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
-import { materialField, readOptions } from './mobile-user-fixtures.mjs'
+import { materialField, readOptions } from './mobile-user-fixtures.mts'
 
 const campaignScenario = {
   name: 'Castle',

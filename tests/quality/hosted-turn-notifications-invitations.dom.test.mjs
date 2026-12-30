@@ -14,7 +14,7 @@ import {
   invitationCode,
   personalCode,
 } from './hosted-player-fixtures.mjs'
-import { playerControls } from './mobile-user-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mts'
 
 const wording = {
   fr: {

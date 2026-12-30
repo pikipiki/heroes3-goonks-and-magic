@@ -3,7 +3,7 @@ import { it, expect, vi, afterEach } from 'vitest'
 import { createTroopEquipment } from '../../web/troop-equipment.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { editUnrelatedField, playerControls } from './mobile-user-fixtures.mjs'
+import { editUnrelatedField, playerControls } from './mobile-user-fixtures.mts'
 import { controlNetworkLimits, passLimits } from './network-limit-fixture.mts'
 
 const defaultLanguage = localeSession.language

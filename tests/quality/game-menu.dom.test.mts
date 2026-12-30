@@ -4,7 +4,7 @@ import {
   announceDocumentReady,
   announceGameEvent,
 } from './browser-signal-fixtures.mts'
-import { setupUser } from './mobile-user-fixtures.mjs'
+import { setupUser } from './mobile-user-fixtures.mts'
 import type { MockInstance } from 'vitest'
 
 const MENU_BUTTON = /^(?:Menu du jeu|Game menu)$/u

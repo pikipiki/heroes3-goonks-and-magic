@@ -7,7 +7,7 @@ import {
   chooseOption,
   materialField,
   setupUser,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 import { ARROW, BLESS, frameOf } from './spellbook-fixtures.mts'
 import type { MobileSpellbook } from '../../src/browser/spellbook.mts'
 

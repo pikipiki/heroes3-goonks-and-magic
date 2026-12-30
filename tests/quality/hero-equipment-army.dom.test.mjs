@@ -8,7 +8,7 @@ import {
   splitToggle,
 } from './hero-equipment-army-fixtures.mjs'
 import { armyState } from './hero-equipment-variant-fixtures.mjs'
-import { playerControls } from './mobile-user-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mts'
 
 const button = (name) => screen.getByRole('button', { name })
 

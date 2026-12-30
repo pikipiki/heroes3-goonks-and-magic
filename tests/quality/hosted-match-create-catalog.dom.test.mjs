@@ -4,7 +4,7 @@ import { mountHostedMatchCreation } from '../../web/hosted-match-create.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { announceDialogClosed } from './browser-signal-fixtures.mts'
 import { flushAsync } from './hosted-turn-notifications-fixtures.mjs'
-import { chooseOption, playerControls } from './mobile-user-fixtures.mjs'
+import { chooseOption, playerControls } from './mobile-user-fixtures.mts'
 import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mts'
 
 class QuietImage {

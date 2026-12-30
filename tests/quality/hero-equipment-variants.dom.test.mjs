@@ -6,7 +6,7 @@ import {
   mountEquipment,
   pikemen,
 } from './hero-equipment-variant-fixtures.mjs'
-import { playerControls } from './mobile-user-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mts'
 
 const tabNames = {
   sets: /^(?:Ensembles|Artifact sets|Panoplies)/u,

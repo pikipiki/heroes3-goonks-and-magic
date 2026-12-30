@@ -8,7 +8,7 @@ import {
   chooseOption,
   materialField,
   playerControls,
-} from './mobile-user-fixtures.mjs'
+} from './mobile-user-fixtures.mts'
 
 afterEach(() => {
   vi.useRealTimers()

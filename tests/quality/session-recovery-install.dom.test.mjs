@@ -11,7 +11,7 @@ import {
   requestDialogCancel,
   signalWindow,
 } from './browser-signal-fixtures.mts'
-import { playerControls } from './mobile-user-fixtures.mjs'
+import { playerControls } from './mobile-user-fixtures.mts'
 import {
   emitState,
   fakeFs,

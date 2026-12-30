@@ -11,7 +11,7 @@ import {
   requestMaterialConfirmation,
   requestMaterialNotice,
 } from '../../src/providers/material/runtime.mjs'
-import { playerControls, setupUser } from './mobile-user-fixtures.mjs'
+import { playerControls, setupUser } from './mobile-user-fixtures.mts'
 
 afterEach(() => {
   vi.useRealTimers()
