@@ -2250,8 +2250,6 @@
   "work/browser-tests/wog-four-lots-turns.mjs goonk/namedConditions": 2,
   "work/browser-tests/wog-four-lots-turns.mjs goonk/plainReturnedObjects": 5,
   "work/browser-tests/wog-four-lots-turns.mjs goonk/simpleReturns": 1,
-  "work/browser-tests/wog-four-lots-warehouse-h3m.mjs goonk/namedSteps": 2,
-  "work/browser-tests/wog-four-lots-warehouse-h3m.mjs goonk/simpleReturns": 1,
   "work/browser-tests/wog-henchmen-ai-no-actor-cases.mjs goonk/namedConditions": 1,
   "work/browser-tests/wog-henchmen-banner-block-cases.mjs goonk/namedConditions": 1,
   "work/browser-tests/wog-henchmen-campaign-native-e2e.mjs goonk/namedConditions": 2,
@@ -2477,5 +2475,7 @@
   "tests/quality/page-scripts.mts goonk/plainReturnedObjects": 2,
   "tests/quality/no-hidden-native-template.mts goonk/simpleReturns": 1,
   "tests/quality/no-hidden-native-ui.mts goonk/plainReturnedObjects": 2,
-  "tests/quality/no-hidden-native-ui.mts goonk/namedConditions": 4
+  "tests/quality/no-hidden-native-ui.mts goonk/namedConditions": 4,
+  "work/browser-tests/wog-four-lots-warehouse-h3m.mts goonk/simpleReturns": 1,
+  "work/browser-tests/wog-four-lots-warehouse-h3m.mts goonk/namedSteps": 2
 }

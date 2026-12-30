@@ -19,8 +19,8 @@ Il reste 1043 fichiers JavaScript actifs sur `main`.
 pour un paquet et un pilote identiques. Les archives ont été vérifiées.
 Le reçu Safari est `18127775339`.
 
-Le regroupement sur la publication vérifiée intègre 68 ports et
-compte 975 fichiers JavaScript actifs. Le report de style hérité
+Le regroupement sur la publication vérifiée intègre 69 ports et
+compte 974 fichiers JavaScript actifs. Le report de style hérité
 a récupéré sept suites de la sixième vague après rejeu. La septième
 vague valide cinq suites et 23 cas identiques, puis s’arrête sur
 le contrôle automatique du [groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52659517025).
@@ -36,8 +36,10 @@ avec deux parcours Chromium identiques sur le moteur WebAssembly. Le
 démarrage du worker de test OPFS conserve les résultats des parcours
 Chromium et WebKit et les compteurs de couverture. Sur une sélection de 28 parcours, la passe
 mécanique ramène de 41 à 2 les noms de types Playwright introuvables.
-Les autres portes bloquent encore ces fichiers. Parmi les 977
-fichiers encore présents dans
+Les autres portes bloquent encore ces fichiers. La fixture des
+entrepôts est portée. Le paquet de test reconstruit avec son origine
+locale permet le même parcours Chromium avant et après conversion.
+Parmi les 977 fichiers encore présents dans
 le dernier relevé mécanique, 610 ont un diagnostic lié à `unknown`
 et 527 aux valeurs nullables ou indexées. Ces groupes se recouvrent.
 Traiter les contrats partagés avant de reprendre les tests isolés.

@@ -2530,3 +2530,13 @@ chargement du moteur avec le paquet local. Le renommage reste dans
 `/private/tmp/goonk-261230-jsdom-types/entrepots-brouillon.patch`.
 La préparation reste à 68 ports vérifiés et 975 fichiers JavaScript
 actifs. Rejouer ce parcours sur un paquet dont le démarrage est validé.
+
+Le parcours des entrepôts est vérifié sur un paquet reconstruit en
+copie de contrôle avec l’étape `prepare:web`, l’archive moteur
+vérifiée et `GOONK_TEST_ORIGIN`. L’ancienne copie portait la politique
+de scripts du site publié sans l’origine de test, ce qui bloquait le
+démarrage. Chromium passe le même scénario avant et après renommage
+sur le même paquet. Les 35 777 octets produits, le code exécutable et
+les imports des deux appelants restent équivalents. Le strict qualité
+et les 69 AST passent. Il reste 974 fichiers JavaScript actifs sur
+la préparation. Poursuivre les autres contrats partagés.

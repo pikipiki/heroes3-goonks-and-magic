@@ -17942,10 +17942,11 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/wog-four-lots-warehouse-h3m.mjs": {
+  "work/browser-tests/wog-four-lots-warehouse-h3m.mts": {
     "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:29 (import); work/browser-tests/wog-four-lots-remote.mjs:3 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-four-lots-warehouse-h3m.mjs"
   },
   "work/browser-tests/wog-four-lots-wizardry.mjs": {
     "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:19 (import); classification evidence, execution proof separate",

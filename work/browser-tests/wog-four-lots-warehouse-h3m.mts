@@ -2,9 +2,11 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { gzipSync, gunzipSync } from 'node:zlib'
 
+import type { WarehouseSite } from './wog-four-lots-warehouse-h3m.types.mts'
+
 export const warehouseH3mTitle = 'Native WoG warehouses'
 export const warehouseH3mFile = '002-WoG-Warehouses.h3m'
-export const warehouseH3mSites = [
+export const warehouseH3mSites: readonly WarehouseSite[] = [
   {
     x: 13,
     y: 26,
@@ -23,13 +25,13 @@ export const warehouseH3mSites = [
   },
 ]
 
-function uint32(value) {
+function uint32(value: number): Buffer {
   const buffer = Buffer.alloc(4)
   buffer.writeUInt32LE(value)
   return buffer
 }
 
-function warehouseTemplate({ def, sourceSubtype }) {
+function warehouseTemplate({ def, sourceSubtype }: WarehouseSite): Buffer {
   const name = Buffer.from(def)
   const data = Buffer.alloc(42)
   data.fill(255, 0, 6)
@@ -42,7 +44,7 @@ function warehouseTemplate({ def, sourceSubtype }) {
   return Buffer.concat([uint32(name.length), name, data])
 }
 
-function warehouseInstance(site, index) {
+function warehouseInstance(site: WarehouseSite, index: number): Buffer {
   return Buffer.concat([
     Buffer.from([site.x, site.y, 0]),
     uint32(index),
@@ -50,7 +52,7 @@ function warehouseInstance(site, index) {
   ])
 }
 
-export function warehouseH3mFixture() {
+export function warehouseH3mFixture(): Buffer {
   const source = gunzipSync(
     readFileSync('mod/wake-of-gods/Mods/maps/content/maps/Cave of Gerfrex.h3m'),
   )

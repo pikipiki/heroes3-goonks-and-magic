@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { expectDialog, mapTile, waitForMap } from './wog-four-lots-turns.mjs'
-import { warehouseH3mSites } from './wog-four-lots-warehouse-h3m.mjs'
+import { warehouseH3mSites } from './wog-four-lots-warehouse-h3m.mts'
 
 async function remoteVisit(page, language, targetX, targetY, reward) {
   await mapTile(page, targetX, targetY, 2)

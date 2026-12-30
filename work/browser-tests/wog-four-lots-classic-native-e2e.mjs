@@ -26,7 +26,7 @@ import {
   warehouseH3mFile,
   warehouseH3mFixture,
   warehouseH3mTitle,
-} from './wog-four-lots-warehouse-h3m.mjs'
+} from './wog-four-lots-warehouse-h3m.mts'
 import { chooseScenario, startAdventure } from './lobby-setup-actions.mts'
 
 const origin = process.env.GOONK_TEST_ORIGIN ?? 'http://127.0.0.1:8777'
