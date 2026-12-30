@@ -2954,3 +2954,5 @@ Le 30 décembre, Franky a confié le rendu 3D à Claude Code sur
 sont listés dans la [fiche R00](SESSION-2026-12-30-relief-r00.md). Ce lot ne
 change aucun écran du jeu. À la demande de Franky, Claude Code écrit toute la
 suite de la 3D sans DeepSeek ni Codex. Le circuit DeepSeek reste à la migration.
+Les neuf calculs communs sont en place et testés. La couche graphique est
+commencée.

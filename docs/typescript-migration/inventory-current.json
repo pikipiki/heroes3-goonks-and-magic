@@ -2999,6 +2999,46 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/relief/maths/camera.mjs": {
+    "evidence": "src/browser/relief/maths/camera.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/maths/day-light.mjs": {
+    "evidence": "src/browser/relief/maths/day-light.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/maths/item-box.mjs": {
+    "evidence": "src/browser/relief/maths/item-box.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/maths/picking.mjs": {
+    "evidence": "src/browser/relief/maths/picking.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/maths/projection.mjs": {
+    "evidence": "src/browser/relief/maths/projection.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/maths/quality-choice.mjs": {
+    "evidence": "src/browser/relief/maths/quality-choice.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/maths/tilt.mjs": {
+    "evidence": "src/browser/relief/maths/tilt.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/maths/visibility.mjs": {
+    "evidence": "src/browser/relief/maths/visibility.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/relief/maths/week-hour.mjs": {
     "evidence": "src/browser/relief/maths/week-hour.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -6156,6 +6196,54 @@
   "src/browser/relief/graphics/restart-policy.mts": {
     "control": "emitted",
     "evidence": "tests/quality/relief-graphics-choices.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/maths/camera.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-camera.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/maths/day-light.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-day-light.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/maths/item-box.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-item-box.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/maths/picking.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-picking.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/maths/projection.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-projection.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/maths/quality-choice.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-quality-choice.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/maths/tilt.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-tilt.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/maths/visibility.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-visibility.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -13535,6 +13623,16 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/relief-camera.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-day-light.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/relief-files.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -13956,7 +14054,37 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/relief-item-box.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-picking.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/relief-preferences.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-projection.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-quality-choice.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-tilt.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-visibility.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -13964,6 +14092,11 @@
   "tests/quality/relief-week-hour.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief/scene-fixtures.mts": {
+    "evidence": "tests/quality/relief-*.test.mts (imports)",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "tests/quality/report-storage-bridge-coverage.mjs": {

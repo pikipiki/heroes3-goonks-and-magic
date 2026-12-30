@@ -504,5 +504,13 @@
   "generated/web/relief/graphics/picture-size.mjs",
   "generated/web/relief/graphics/restart-policy.mjs",
   "generated/web/relief/maths/week-hour.mjs",
-  "generated/web/relief-preferences.mjs"
+  "generated/web/relief-preferences.mjs",
+  "generated/web/relief/maths/camera.mjs",
+  "generated/web/relief/maths/day-light.mjs",
+  "generated/web/relief/maths/item-box.mjs",
+  "generated/web/relief/maths/picking.mjs",
+  "generated/web/relief/maths/projection.mjs",
+  "generated/web/relief/maths/quality-choice.mjs",
+  "generated/web/relief/maths/tilt.mjs",
+  "generated/web/relief/maths/visibility.mjs"
 ]

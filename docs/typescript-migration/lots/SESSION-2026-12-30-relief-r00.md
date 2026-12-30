@@ -26,7 +26,8 @@ n’est encore chargé par le jeu.
   tous les contrôles.
 - Décision de Franky du 30 décembre au soir : Claude Code écrit toute la suite
   de la 3D, sans DeepSeek ni Codex. L’envoi des huit derniers calculs de R01
-  avait déjà commencé ; garder ceux qui passent les contrôles.
+  avait déjà commencé. Les neuf modules passent 127 tests et sont couverts à
+  100 %. `quality-choice` a été réécrit pour rester lisible. R01 est terminé.
 - R02 est commencé : taille de l’image, mesure de la cadence, appareil
   compatible et redémarrage dans `src/browser/relief/graphics/`. Restent les
   programmes WebGL, les images, la boucle et le retour à la 2D.
