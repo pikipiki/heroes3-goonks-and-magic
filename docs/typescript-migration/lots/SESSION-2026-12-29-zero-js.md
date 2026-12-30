@@ -2291,3 +2291,13 @@ septième vague tourne avec le prompt ajusté et le runner normal.
 Le regroupement prépare 19 ports et compte 1024 fichiers
 JavaScript actifs. Poursuivre les vagues pour former le prochain
 lot complet, puis le qualifier avant publication.
+
+La passe mécanique a révélé une annotation invalide sur le deuxième
+paramètre de certaines fonctions fléchées. L’inférence utilise
+désormais les parenthèses de l’AST. Le test ciblé échoue avant le
+correctif et passe après, avec les huit autres cas du préparateur
+et le strict. Sur 291 fichiers réexaminés, 46 ont moins de
+diagnostics. D’autres révèlent des erreurs strictes jusque-là
+masquées par l’annotation invalide. Aucun port supplémentaire ne
+franchit encore toutes les portes. Les vagues déjà scellées
+conservent leur copie source.

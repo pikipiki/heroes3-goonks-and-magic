@@ -157,13 +157,15 @@ function annotateUnknown(
     return
   }
 
-  const arrow = typescript.isArrowFunction(parameter.parent)
-  const start = parameter.getStart(source)
-  const prefix = source.text.slice(parameter.parent.getStart(source), start)
-  const unwrapped = arrow && !prefix.trimEnd().endsWith('(')
+  const owner = parameter.parent
+  const arrow = typescript.isArrowFunction(owner)
+  const hasParentheses = owner
+    .getChildren(source)
+    .some((child) => child.kind === typescript.SyntaxKind.OpenParenToken)
+  const unwrapped = arrow && !hasParentheses
   const annotation = parameter.dotDotDotToken ? ': unknown[]' : ': unknown'
   if (unwrapped) {
-    edits.set(start, '(')
+    edits.set(parameter.getStart(source), '(')
     edits.set(parameter.name.getEnd(), annotation + ')')
 
     return

@@ -211,6 +211,8 @@ Indexer ensuite les références recalculées. Le total de style est
 comparé au total virtuel de la base et peut uniquement diminuer.
 Les nouveaux fichiers partent de zéro. Les règles propres aux
 annotations, les contrôles de sûreté et le rejeu exact restent bloquants.
+L’inférence mécanique conserve les parenthèses des fonctions
+fléchées lors de l’annotation de leurs paramètres.
 
 DeepSeek ajoute les types stricts, les types de retour explicites
 et les imports de types groupés. Les groupes font huit appels en
