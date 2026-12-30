@@ -6,7 +6,7 @@ import {
   quantity,
   setupArmyEquipment,
   splitToggle,
-} from './hero-equipment-army-fixtures.mjs'
+} from './hero-equipment-army-fixtures.mts'
 
 import { required } from '../../src/browser/required-value.mts'
 
@@ -101,7 +101,8 @@ it('releases troop controls while another native screen owns the view', async ()
   const grid = () =>
     screen.queryByRole('region', { name: /^(?:Army|Backpack artefacts)$/u })
 
-  const slot = () => armySlots()[0]
+  const slot = (): HTMLButtonElement =>
+    required(armySlots()[0], 'first army slot')
 
   const inspect = () => screen.getByRole('button', { name: /Details$/u })
 
@@ -159,7 +160,8 @@ it.each([
       armies: [{ id: 21, slots: [archer] }],
     }
 
-    const slot = (number: 0 | 1): HTMLButtonElement => armySlots()[number]
+    const slot = (number: 0 | 1): HTMLButtonElement =>
+      required(armySlots()[number], 'army slot')
 
     equipment.update(hero)
     await openTab(armyTab)

@@ -6,7 +6,7 @@ import {
   quantity,
   setupArmyEquipment,
   splitToggle,
-} from './hero-equipment-army-fixtures.mjs'
+} from './hero-equipment-army-fixtures.mts'
 import { armyState } from './hero-equipment-variant-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mts'
 

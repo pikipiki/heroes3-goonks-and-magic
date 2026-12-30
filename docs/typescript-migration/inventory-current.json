@@ -6696,7 +6696,7 @@
   },
   "src/browser/ui/controls.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/ui-navigation-dock.dom.test.mjs",
+    "evidence": "tests/quality/ui-navigation-dock.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6750,7 +6750,7 @@
   },
   "src/browser/ui/mithril-action.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/ui-navigation-dock.dom.test.mjs",
+    "evidence": "tests/quality/ui-navigation-dock.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6780,7 +6780,7 @@
   },
   "src/browser/ui/navigation.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/ui-navigation-dock.dom.test.mjs",
+    "evidence": "tests/quality/ui-navigation-dock.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -12366,11 +12366,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/hero-equipment-army-fixtures.mjs": {
-    "evidence": "tests/quality/hero-equipment-army-owner.dom.test.mjs:2 (import); tests/quality/hero-equipment-army-permissions.dom.test.mjs:2 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "tests/quality/hero-equipment-army-selection.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -14443,11 +14438,6 @@
     "role": "active_test"
   },
   "tests/quality/ui-modal-boundary-paths.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/ui-navigation-dock.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -21813,11 +21803,6 @@
       "assertionTraceSha256": "45a8642c53187c846a70d344c6e18cad147ee75bad9385bc041625eb92d366c2"
     }
   },
-  "tests/quality/split-button-opening-touch.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tools/migration-harness/child-coverage-merge/anonymous-coverage.mjs": {
     "control": "vitest",
     "evidence": "strict source-bound CLI coverage replay helper; remains measured in diagnostic backlog until independently qualified",
@@ -23103,6 +23088,42 @@
       "originalSha256": "83789fd12bb6825c11c4be0658ffba3932379583a13f8d54cb0a5892188ec8c6",
       "candidateSha256": "a592c2e4883aa31698f22accaab27feb9e339a47ab9e43f4f1dde3874f144d8c",
       "assertionTraceSha256": "99e234eee12754b12298c1e67a89ed512d646dd8997c34bc1c2a84ae32151f59"
+    }
+  },
+  "tests/quality/hero-equipment-army-fixtures.mts": {
+    "evidence": "Rejeu des neuf suites de la garnison, 37 cas et 291 assertions identiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hero-equipment-army-fixtures.mjs",
+    "guardedReplay": {
+      "tests": 37,
+      "originalSha256": "09870ce4f019d8ab733d01a2908a28073f28ec8c1f17959ff8437a52c87187fb",
+      "candidateSha256": "fe8190ae423fef530b9cf4d237dcbcf05b2c532e7133d99b69dad413f545dcb9",
+      "assertionTraceSha256": "c6247f841537f843da3826e6ce1b9307d135ddbc3be934c3d5208c7f5946430b"
+    }
+  },
+  "tests/quality/split-button-opening-touch.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 1 cas et 4 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/split-button-opening-touch.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 1,
+      "originalSha256": "ae71aa30a4e82a239caf4c91c9b6b29fb309b34f5903babe29735a3e95035257",
+      "candidateSha256": "7ca72345dc11ec379135b90fddacdfbfb5b485c7e80fa7a6074b7cfdcb6d701d",
+      "assertionTraceSha256": "dd4de7c77caf73808cbd5bca8dd709536e48fe1b56f15b9dafb90f49b3e61472"
+    }
+  },
+  "tests/quality/ui-navigation-dock.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 7 cas et 30 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/ui-navigation-dock.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 7,
+      "originalSha256": "0521fcd89907aea7a2bd72b2b9343815c9cb93fedeed1a88429f24eb0e6e7025",
+      "candidateSha256": "5b2c33f631bf8235bfa7f221b3c13d01a26dc8b7891c915f5253bd3d2e187e0b",
+      "assertionTraceSha256": "9b81097b5312402a401db8e4906734536d626f49ed60fb59f96fcbe87bfc5308"
     }
   }
 }

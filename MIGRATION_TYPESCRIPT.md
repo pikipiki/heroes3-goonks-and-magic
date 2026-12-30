@@ -108,9 +108,9 @@ de l’archive 18261353689. [Safari 52806252204](https://github.com/pikipiki/her
 réutilise l’essai iPhone 52477415632. Le reçu 18127775339 concorde
 avec le paquet 18260904642 et le pilote du commit publié.
 
-Sur `migration/p08-p09-apres-148-261230`, 98 conversions laissent
-652 fichiers actifs. Les 61 suites Vitest conservent 329 cas et
-1 796 assertions. Quatre outils de test partagés sont aussi convertis.
+Sur `migration/p08-p09-apres-148-261230`, 101 conversions laissent
+649 fichiers actifs. Les 63 suites Vitest conservent 337 cas et
+1 830 assertions. Cinq outils de test partagés sont aussi convertis.
 Les dix-sept suites Node conservent 72 cas et 7 386 assertions.
 Les six premiers modules navigateur conservent 60 scénarios
 de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
@@ -121,7 +121,8 @@ hors ligne. La galerie, le dialogue et les deux parcours de construction
 conservent 2 276 assertions sur Chromium et WebKit. Les parcours tactiles
 et le retour des sélecteurs en conservent 220. Le parcours de stockage
 conserve 37 assertions et une couverture Chromium identique.
-Les 776 tests Vitest ciblés,
+Les neuf suites du double d’équipement conservent 37 cas et 291 assertions.
+Les 788 tests Vitest ciblés,
 les compilations strictes, le lint et le transfert de style
 passent. Poursuivre les anciens tests. La 3D reste chez Claude.
 La branche inclut désormais la publication `06f8b169a`.
