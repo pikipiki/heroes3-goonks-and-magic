@@ -2212,3 +2212,14 @@ les trois sondes du cas utilisent le même projet TypeScript, avec
 les mêmes assertions. Le cas dure 1,86 s sous couverture locale.
 Les 27 cas ciblés et le contrôle des signaux du navigateur passent.
 Rejouer les contrôles publics sur le correctif avant qualification.
+
+La [qualification de `164ff9d0a`](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52643738720)
+a produit le rapport natif source127. L’artefact `18196791588`
+correspond à ce SHA, avec un parcours réussi et aucune erreur
+moteur. Le job échoue ensuite sur le chemin JavaScript retiré
+du témoin Node. Il appelle désormais le témoin `.mts` avec
+le chargeur du projet. Les deux extensions déclenchent encore
+le refus de réutilisation quand ce témoin change. Le cas source127,
+les 14 cas de contrat et le strict qualité passent localement.
+Les comparaisons restantes de l’exécution publique sont suivies
+avant de relancer la qualification sur le correctif exact.

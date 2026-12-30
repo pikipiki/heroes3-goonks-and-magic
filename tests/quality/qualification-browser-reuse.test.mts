@@ -15,6 +15,7 @@ const QUALIFICATION = readWorkflow('qualify-lot')
 
 it('authenticates the donor against the deployed SHA and binds the candidate package separately', () => {
   const plan = workflowJob(QUALIFICATION, 'browser-plan')
+  const sourceProof = workflowJob(QUALIFICATION, 'source127')
 
   expect(plan).toContain('relevant = changes(sha, deployed)')
   expect(plan).toContain(
@@ -26,6 +27,9 @@ it('authenticates the donor against the deployed SHA and binds the candidate pac
   expect(plan).toContain('public-fingerprint.txt')
   expect(plan).toContain('process.versions.node')
   expect(plan).toContain('.runner == $image')
+  expect(sourceProof).toContain(
+    'node --import ./scripts/register-browser-modules.mts --test tests/era-rogue-ambush-native.test.mts',
+  )
 })
 
 it('keeps new unit tests outside the browser evidence and refuses changed drivers', () => {
@@ -35,6 +39,7 @@ it('keeps new unit tests outside the browser evidence and refuses changed driver
     'scripts/browser-module-resolution.mts',
     'work/browser-tests/army-management-native-e2e.mjs',
     'tests/era-rogue-ambush-native.test.mjs',
+    'tests/era-rogue-ambush-native.test.mts',
     'src/pages/Town/Town.stories.tsx',
   ]
 

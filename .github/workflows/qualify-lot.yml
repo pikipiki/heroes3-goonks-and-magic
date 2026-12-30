@@ -1537,7 +1537,7 @@ jobs:
           const serialized=JSON.stringify(result,null,2)+'\n'
           writeFileSync(join(output,'rogue-ambush-frontend-revalidation.json'),serialized)
           JS
-          node --test tests/era-rogue-ambush-native.test.mjs | tee "$REVIEW_OUTPUT/source127-binding.log"
+          node --import ./scripts/register-browser-modules.mts --test tests/era-rogue-ambush-native.test.mts | tee "$REVIEW_OUTPUT/source127-binding.log"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

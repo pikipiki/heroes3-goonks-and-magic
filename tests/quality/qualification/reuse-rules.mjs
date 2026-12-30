@@ -18,7 +18,10 @@ const coverageGateJobs = [
 ]
 const browserDriverPath =
   /^(?:\.github\/|work\/browser-tests\/|tests\/fixtures\/|tests\/quality\/(?![^/]+\.test\.(?:mjs|mts)$))/u
-const browserContractTest = 'tests/era-rogue-ambush-native.test.mjs'
+const browserContractTests = new Set([
+  'tests/era-rogue-ambush-native.test.mjs',
+  'tests/era-rogue-ambush-native.test.mts',
+])
 const outsideDriverScript =
   /^(?:scripts|src\/scripts|tools)\/.+\.(?:[cm]?[jt]sx?|sh|py)$/u
 const browserConfiguration =
@@ -27,7 +30,7 @@ const browserConfiguration =
 export function browserDriverRefusals(paths, referencesDriver) {
   return paths.flatMap((path) => {
     const changesDriver =
-      path === browserContractTest ||
+      browserContractTests.has(path) ||
       browserDriverPath.test(path) ||
       browserConfiguration.test(path)
     const changesDependency =

@@ -28,6 +28,11 @@ et un dépassement de délai du test de lint virtuel. Les espacements
 sont corrigés et les trois sondes de ce témoin partagent un projet
 TypeScript. Les 27 cas ciblés et le contrôle des signaux du navigateur
 passent localement.
+La qualification a rejoué le parcours natif source127, puis
+échoué en cherchant son ancien test JavaScript. Le workflow
+appelle l’entrée TypeScript et protège les deux chemins dans
+la décision de réutilisation des preuves. Le cas source127 et
+les 14 cas de contrat passent localement.
 
 ## Priorité du 29 décembre pour la suite P08 à P10
 
