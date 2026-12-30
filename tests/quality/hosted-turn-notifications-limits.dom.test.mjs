@@ -15,7 +15,7 @@ import {
   storageKey,
   holdConnectionLimits,
   simulateClock,
-} from './hosted-turn-notifications-fixtures.mjs'
+} from './hosted-turn-notifications-fixtures.mts'
 
 let limits
 let mounted

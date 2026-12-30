@@ -6,7 +6,7 @@ import {
   releaseViews,
   readyCanvas,
   size,
-} from './battle-dual-view-fixtures.mjs'
+} from './battle-dual-view-fixtures.mts'
 import {
   changePageVisibility,
   losePointerCapture,

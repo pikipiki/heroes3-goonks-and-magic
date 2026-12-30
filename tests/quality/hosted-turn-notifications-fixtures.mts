@@ -1,6 +1,25 @@
 import { vi } from 'vitest'
 import { mountHostedTurnNotifications } from '../../web/hosted-turn-notifications.mjs'
 import { flushAsync } from './simulated-clock-fixture.mts'
+import { required } from '../../src/browser/required-value.mts'
+
+import type { EngineSession } from '../../src/browser/hosted-connection.mts'
+import type {
+  HostedListeners,
+  MockHostedRuntime,
+  RuntimeFixture,
+  MockJsonResponse,
+  HostedFixtureOptions,
+  DefaultHostedFixtureOptions,
+  HostedFixture,
+  DefaultHostedFixture,
+  HostedAlertsFixture,
+  PresenceLabels,
+} from './hosted-turn-notifications-fixtures.types.mts'
+
+declare const window: Pick<Window, 'dispatchEvent'> & {
+  goonkGameMenuState: { native: EngineSession }
+}
 
 export {
   flushAsync,
@@ -19,12 +38,15 @@ export const defaultPool = 'https://pool.example/hosted/turn'
 export const storageKey = 'heroes-goonk.hosted-seat'
 
 export class QuietImage {
-  decode() {
+  decode(): Promise<never> {
     return Promise.reject(new Error('offline'))
   }
 }
 
-export function jsonResponse(payload, status = 200) {
+export function jsonResponse<Payload>(
+  payload: Payload,
+  status = 200,
+): MockJsonResponse<Payload> {
   return {
     ok: status >= 200 && status < 300,
     status,
@@ -33,28 +55,30 @@ export function jsonResponse(payload, status = 200) {
   }
 }
 
-export function installDomStubs() {
+export function installDomStubs(): void {
   vi.stubGlobal('Image', QuietImage)
   Element.prototype.scrollIntoView = vi.fn()
-  HTMLDialogElement.prototype.showModal = function showModal() {
+  HTMLDialogElement.prototype.showModal = function showModal(): void {
     this.open = true
   }
-  HTMLDialogElement.prototype.close = function close() {
+  HTMLDialogElement.prototype.close = function close(): void {
     this.open = false
     this.dispatchEvent(new Event('close'))
   }
 }
 
-export function createMockRuntime(onJoin) {
-  const listeners = {}
+export function createMockRuntime(
+  onJoin?: (listeners: HostedListeners, runtime: MockHostedRuntime) => void,
+): RuntimeFixture {
+  const listeners: HostedListeners = {}
   const websocket = {
     url: 'ws://default',
     subprotocol: 'binary',
-    on(event, handler) {
+    on(event: string, handler: HostedListeners[string]): void {
       listeners[event] = handler
     },
   }
-  const runtime = {
+  const runtime: MockHostedRuntime = {
     websocket,
     _vcmiJoinHostedMatch: vi.fn(() => {
       onJoin?.(listeners, runtime)
@@ -63,11 +87,15 @@ export function createMockRuntime(onJoin) {
   return { runtime, listeners }
 }
 
-export function dispatchEngineState(detail) {
+export function dispatchEngineState(detail: EngineSession): void {
   window.goonkGameMenuState = { native: detail }
   window.dispatchEvent(new CustomEvent('goonk-state', { detail }))
 }
 
+export function mountHosted(
+  options?: DefaultHostedFixtureOptions,
+): DefaultHostedFixture
+export function mountHosted(options: HostedFixtureOptions): HostedFixture
 export function mountHosted({
   endpoint = defaultEndpoint,
   poolEndpoint = defaultPool,
@@ -75,7 +103,7 @@ export function mountHosted({
   language = 'fr',
   onJoining = vi.fn(),
   requested = null,
-} = {}) {
+}: HostedFixtureOptions = {}): HostedFixture {
   const container = document.createElement('div')
   document.body.append(container)
   const controller = mountHostedTurnNotifications(
@@ -88,13 +116,19 @@ export function mountHosted({
   return { container, controller, onJoining }
 }
 
-export function buttonByText(container, text) {
+export function buttonByText(
+  container: ParentNode,
+  text: string,
+): HTMLButtonElement | undefined {
   return [...container.querySelectorAll('button')].find(
     (button) => button.textContent === text,
   )
 }
 
-export async function mountJoinWithAlerts({ language, ...options }) {
+export async function mountJoinWithAlerts({
+  language,
+  ...options
+}: DefaultHostedFixtureOptions): Promise<HostedAlertsFixture> {
   const requests = globalThis.fetch
   vi.stubGlobal(
     'fetch',
@@ -116,15 +150,18 @@ export async function mountJoinWithAlerts({ language, ...options }) {
   view.controller.back()
   vi.stubGlobal('fetch', requests)
   view.controller.activate(
-    buttonByText(
-      view.container,
-      french ? 'Rejoindre avec un code' : 'Join with a code',
+    required(
+      buttonByText(
+        view.container,
+        french ? 'Rejoindre avec un code' : 'Join with a code',
+      ),
+      'join button',
     ),
   )
   return { ...view, alerts }
 }
 
-export const presenceLabels = {
+export const presenceLabels: Record<'fr' | 'en', PresenceLabels> = {
   fr: {
     connected: 'joueurs connectés',
     computers: '2 ordinateurs',

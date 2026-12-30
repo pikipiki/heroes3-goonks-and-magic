@@ -15,7 +15,7 @@ import {
   shortCode,
   storageKey,
   simulateClock,
-} from './hosted-turn-notifications-fixtures.mjs'
+} from './hosted-turn-notifications-fixtures.mts'
 import {
   enterCode,
   joinControl,

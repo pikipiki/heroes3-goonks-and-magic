@@ -6,12 +6,17 @@ import {
   buildLodArchive,
   writeJsonFile,
   writeTextFile,
-} from './scripts-tum-fixtures.mjs'
+} from './scripts-tum-fixtures.mts'
 
-export const hashBytes = (value) =>
+import type {
+  ExperienceFixture,
+  InventoryOptions,
+} from './scripts-era-inventory-fixtures.types.mts'
+
+export const hashBytes: (value: string | Buffer) => string = (value) =>
   crypto.createHash('sha256').update(value).digest('hex')
 
-export function buildXpFixture(validCount) {
+export function buildXpFixture(validCount: number): ExperienceFixture {
   const lines = ['Mon\tB\tMod\t0\t1\t2\t3\t4\t5\t6\t7\t8\t9\t10']
   const policyRows = []
   const contractRows = []
@@ -36,7 +41,11 @@ export function buildXpFixture(validCount) {
   return { xpText: lines.join('\n'), policyRows, contractRows }
 }
 
-function seedInventorySourceTree(sourceRoot, opts, pacBytes) {
+function seedInventorySourceTree(
+  sourceRoot: string,
+  opts: InventoryOptions,
+  pacBytes: Buffer,
+): string {
   writeJsonFile(path.join(sourceRoot, 'mod.json'), {
     name: 'TUM',
     version: '3.5',
@@ -92,7 +101,10 @@ function seedInventorySourceTree(sourceRoot, opts, pacBytes) {
   return cfg252
 }
 
-export function seedCompatibilityWorkspace(baseDir, opts = {}) {
+export function seedCompatibilityWorkspace(
+  baseDir: string,
+  opts: InventoryOptions = {},
+): { projectRoot: string; sourceRoot: string } {
   const projectRoot = path.join(baseDir, 'project')
   const sourceRoot = path.join(baseDir, 'source')
   const xpData = buildXpFixture(opts.validXpCount ?? 43)
@@ -164,7 +176,10 @@ export function seedCompatibilityWorkspace(baseDir, opts = {}) {
   return { projectRoot, sourceRoot }
 }
 
-function seedProjectModsAndStubs(projectRoot, opts) {
+function seedProjectModsAndStubs(
+  projectRoot: string,
+  opts: InventoryOptions,
+): void {
   writeJsonFile(path.join(projectRoot, 'mod/tum-era/mod.json'), {
     artifacts: ['config/artifacts.json'],
     ...(opts.omitObjects ? {} : { objects: ['config/objects.json'] }),

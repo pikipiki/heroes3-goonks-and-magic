@@ -1,8 +1,16 @@
 import { vi } from 'vitest'
 
-const cleanup = []
+import type { createBattleDualView as BattleFactory } from '../../src/browser/battle-dual-view.mts'
+import type {
+  FixtureLayout,
+  MountedView,
+  PointerSample,
+  OverviewFixture,
+} from './battle-dual-view-fixtures.types.mts'
 
-export function releaseViews() {
+const cleanup: (() => void)[] = []
+
+export function releaseViews(): void {
   cleanup.splice(0).forEach((dispose) => dispose())
 }
 
@@ -12,7 +20,7 @@ export const context = {
   drawImage: vi.fn(),
 }
 
-export function size(element, width, height) {
+export function size(element: object, width: number, height: number): void {
   Object.defineProperty(element, 'clientWidth', {
     configurable: true,
     value: width,
@@ -24,9 +32,9 @@ export function size(element, width, height) {
 }
 
 export function mountView(
-  createBattleDualView,
-  { mode = 'battle', view = 'whole', play = 700 } = {},
-) {
+  createBattleDualView: typeof BattleFactory,
+  { mode = 'battle', view = 'whole', play = 700 }: FixtureLayout = {},
+): MountedView {
   const root = document.createElement('div')
   const scene = document.createElement('canvas')
   root.append(scene)
@@ -52,8 +60,9 @@ export function mountView(
     state.mode = 'map'
     dual.sync()
   })
-  const currentCanvas = () => root.querySelector('#battle-strategic-scene')
-  let canvas
+  const currentCanvas: () => HTMLCanvasElement | null = () =>
+    root.querySelector<HTMLCanvasElement>('#battle-strategic-scene')
+  let canvas: HTMLCanvasElement | null | undefined
   return {
     root,
     scene,
@@ -67,13 +76,16 @@ export function mountView(
       return currentCanvas()
     },
     onFocus,
-    setView(next) {
+    setView(next: string): void {
       currentView = next
     },
   }
 }
 
-export function pointer(type, extra = {}) {
+export function pointer(
+  type: string,
+  extra: PointerEventInit = {},
+): PointerSample {
   const event = new Event(type, { bubbles: true, cancelable: true })
   return Object.assign(event, {
     pointerId: 1,
@@ -85,8 +97,12 @@ export function pointer(type, extra = {}) {
   })
 }
 
-export function readyCanvas(view) {
+export function readyCanvas(view: OverviewFixture): void {
   view.dual.sync()
+  if (view.canvas === null) {
+    throw new Error('Missing strategic canvas after sync')
+  }
+
   size(view.canvas, 390, 271)
   view.canvas.setPointerCapture = vi.fn()
   vi.spyOn(view.canvas, 'getBoundingClientRect').mockReturnValue({

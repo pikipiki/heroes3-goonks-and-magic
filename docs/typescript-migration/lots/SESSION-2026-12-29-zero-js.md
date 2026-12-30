@@ -3435,3 +3435,28 @@ changements de fixture du lanceur. Sa conversion conserve quatre cas
 et treize assertions sur la préparation, mais le contrôle cumulatif
 depuis main inclut aussi le changement de fixture. Le test des noms
 de sorts attend une validation du JSON lu par le traducteur.
+
+## Quatre modules partagés de P08
+
+La branche de préparation atteint 101 conversions reconnues depuis
+`379183283`. Le registre G0 recense 795 fichiers JavaScript actifs.
+La comparaison avec les 1 063 chemins gelés ne donne aucun changement.
+Les 23 suites appelantes conservent 93 cas réussis et 863 assertions,
+comparés par chemin et par nom de test. La double vue de combat garde
+8 cas et 63 assertions, les importations TUM et l’inventaire ERA en
+gardent 10 et 46, les notifications en ligne 75 et 754.
+
+La double vue vérifie que le canevas existe après synchronisation.
+La préparation des alertes vérifie le bouton de connexion avec
+`required`. Seul ce module supplémentaire rejoint la liste des
+modules rejoués dans `migration-required-guard.mts`. Les 30 tests du
+validateur passent. Cinq essais négatifs confirment le rejet d'un
+autre module, d'un appel supprimé, d'un texte modifié, d'un faux import
+et d'une étiquette calculée. Les deux signaux navigateur existants
+changent de chemin à nombre constant.
+
+Pour les prochaines propositions DeepSeek, tenir compte des imports
+de ces quatre modules maintenant en `.mts`, dont les suites de
+notifications tardives et d’inventaire ERA dans le deuxième groupe.
+Rejouer les propositions retenues sur cette branche et viser 150 à
+200 conversions avant qualification, publication Pages et Safari.

@@ -7,7 +7,7 @@ import {
   releaseViews,
   readyCanvas,
   size,
-} from './battle-dual-view-fixtures.mjs'
+} from './battle-dual-view-fixtures.mts'
 
 const painters = vi.hoisted(() => ({
   floor: vi.fn(),

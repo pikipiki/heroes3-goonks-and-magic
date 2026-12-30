@@ -11745,11 +11745,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/battle-dual-view-fixtures.mjs": {
-    "evidence": "tests/quality/battle-dual-view-layout.dom.test.mjs:8 (import); tests/quality/battle-dual-view-pointer.dom.test.mjs:8 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "tests/quality/battle-dual-view-layout.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -12701,11 +12696,6 @@
   "tests/quality/hosted-turn-notifications-edges.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/hosted-turn-notifications-fixtures.mjs": {
-    "evidence": "tests/quality/hosted-turn-notifications-alerts.dom.test.mjs:15 (import); tests/quality/hosted-turn-notifications-delete-retry.dom.test.mjs:14 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
     "role": "active_test"
   },
   "tests/quality/hosted-turn-notifications-invitations.dom.test.mjs": {
@@ -14326,11 +14316,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/scripts-era-inventory-fixtures.mjs": {
-    "evidence": "tests/quality/scripts-era-inventory-100.test.mjs:6 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "tests/quality/scripts-era-reports-100.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -14389,11 +14374,6 @@
   "tests/quality/scripts-tools-and-site-100.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/scripts-tum-fixtures.mjs": {
-    "evidence": "tests/quality/scripts-era-inventory-fixtures.mjs:9 (import); tests/quality/scripts-import-behemoth-100.test.mjs:15 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
     "role": "active_test"
   },
   "tests/quality/scripts-ui-review.test.mjs": {
@@ -21826,6 +21806,54 @@
       "candidateSha256": "0cc5473c6f36881d3dc155f288bd463c3b0580cb00e81cb7e727f59124959195",
       "tests": 4,
       "assertionTraceSha256": "0da9c280e1207cda99b2fe42b2c96f5556960094c11d71e546e84430dbac2388"
+    }
+  },
+  "tests/quality/battle-dual-view-fixtures.mts": {
+    "evidence": "Rejeu des suites appelantes avec 8 cas et 63 assertions identiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/battle-dual-view-fixtures.mjs",
+    "guardedReplay": {
+      "originalSha256": "30af62ea39aa036b2f36bd19d1de06479899d7eebe71ce20216fd6d07ee1f078",
+      "candidateSha256": "d37127a82bdf9b5d28615745bcbece684cd106768bbc49df7c09fe61cf563dfb",
+      "tests": 8,
+      "assertionTraceSha256": "dffcc6b9a390570238b10c90c8fad5d3249532b65bd366382ca08af51d71c958"
+    }
+  },
+  "tests/quality/scripts-tum-fixtures.mts": {
+    "evidence": "Rejeu des suites appelantes avec 10 cas et 46 assertions identiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scripts-tum-fixtures.mjs",
+    "guardedReplay": {
+      "originalSha256": "3047e41fb0100551c7458645650f84e9091f297b251f2c88c08b027e34a6b008",
+      "candidateSha256": "b8281c31e0b2a1ebc634d309f2d3cbbb6e2c6ab45d8c7bb01f76d492becdc41e",
+      "tests": 10,
+      "assertionTraceSha256": "4417343c3d52c53942d2662550cc9ba15849c7886a26a666f0d3dbba5f28b5a9"
+    }
+  },
+  "tests/quality/scripts-era-inventory-fixtures.mts": {
+    "evidence": "Rejeu des suites appelantes avec 2 cas et 19 assertions identiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scripts-era-inventory-fixtures.mjs",
+    "guardedReplay": {
+      "originalSha256": "213ba74b79b352293ac7bd50f53b547016bf6a7791f47a72c4a3797bc447d566",
+      "candidateSha256": "888508507c11a93bd19de3cf95c0a940603c34c6ce89e273f0b785717e48fb10",
+      "tests": 2,
+      "assertionTraceSha256": "d71383d29b14a1a217e76f6f88de32867d2a9ef736b1c4bb344db83a987feac3"
+    }
+  },
+  "tests/quality/hosted-turn-notifications-fixtures.mts": {
+    "evidence": "Rejeu des suites appelantes avec 75 cas et 754 assertions identiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hosted-turn-notifications-fixtures.mjs",
+    "guardedReplay": {
+      "originalSha256": "6a5870170a1413c91cb4625da639aac897add650cc79c888533ce9068d386364",
+      "candidateSha256": "5437d4dba29d264047e098e88f63fb8368b6d7ce909d72da330b7feb0abea7f1",
+      "tests": 75,
+      "assertionTraceSha256": "e23df2cc60fca5341c10a3f9ee9b990739eb18c6666a43f274a2c4388da24d16"
     }
   }
 }

@@ -2,19 +2,25 @@ import nodeFs from 'node:fs'
 import path from 'node:path'
 import zlib from 'node:zlib'
 
-export function writeJsonFile(filePath, value) {
+import type {
+  ImageChain,
+  LodEntry,
+  SoundEntry,
+} from './scripts-tum-fixtures.types.mts'
+
+export function writeJsonFile(filePath: string, value: unknown): void {
   nodeFs.mkdirSync(path.dirname(filePath), { recursive: true })
   nodeFs.writeFileSync(filePath, JSON.stringify(value))
 }
 
-export function writeTextFile(filePath, text) {
+export function writeTextFile(filePath: string, text: string): void {
   nodeFs.mkdirSync(path.dirname(filePath), { recursive: true })
   nodeFs.writeFileSync(filePath, text)
 }
 
-export function createNoopSharpMock(writtenImages) {
-  return function sharpMock() {
-    const chain = {
+export function createNoopSharpMock(writtenImages: string[]): () => ImageChain {
+  return function sharpMock(): ImageChain {
+    const chain: ImageChain = {
       png: () => chain,
       toFile: async (dest) => {
         writtenImages.push(dest)
@@ -24,13 +30,13 @@ export function createNoopSharpMock(writtenImages) {
   }
 }
 
-export function buildLodArchive(entries) {
+export function buildLodArchive(entries: readonly LodEntry[]): Buffer {
   const header = Buffer.alloc(92)
   header.write('LOD\0', 0, 'ascii')
   header.writeUInt32LE(entries.length, 8)
   const table = Buffer.alloc(entries.length * 32)
   let offset = 92 + table.length
-  const bodies = []
+  const bodies: Buffer[] = []
   entries.forEach((entry, idx) => {
     const pos = idx * 32
     const rawBytes = Buffer.isBuffer(entry.bytes)
@@ -56,7 +62,7 @@ export function buildFrameBlock({
   left = 0,
   top = 0,
   data = Buffer.from([0, 10]),
-} = {}) {
+} = {}): Buffer {
   const frameHead = Buffer.alloc(32)
   frameHead.writeUInt32LE(format, 4)
   frameHead.writeUInt32LE(fullWidth, 8)
@@ -69,11 +75,11 @@ export function buildFrameBlock({
 }
 
 export function buildIndexedDef(
-  totalFrames,
-  targetIndex,
-  targetName,
-  frameOpt,
-) {
+  totalFrames: number,
+  targetIndex: number,
+  targetName: string,
+  frameOpt?: Parameters<typeof buildFrameBlock>[0],
+): Buffer {
   const header = Buffer.alloc(784)
   header.writeUInt32LE(1, 12)
   header[16 + 10 * 3] = 100
@@ -90,7 +96,7 @@ export function buildIndexedDef(
   return Buffer.concat([header, groupHeader, buildFrameBlock(frameOpt)])
 }
 
-export function buildCrtraits(rowCount) {
+export function buildCrtraits(rowCount: number): string {
   const rows = []
   for (let idx = 0; idx < rowCount; idx += 1) {
     rows.push(
@@ -100,7 +106,7 @@ export function buildCrtraits(rowCount) {
   return rows.join('\n')
 }
 
-export function buildCranim(rowCount) {
+export function buildCranim(rowCount: number): string {
   const rows = ['Header1', 'Header2']
   const cols = [
     1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -111,12 +117,12 @@ export function buildCranim(rowCount) {
   return rows.join('\n')
 }
 
-export function buildSndArchive(entries) {
+export function buildSndArchive(entries: readonly SoundEntry[]): Buffer {
   const header = Buffer.alloc(4)
   header.writeUInt32LE(entries.length, 0)
   const table = Buffer.alloc(entries.length * 48)
   let offset = 4 + table.length
-  const bodies = []
+  const bodies: Buffer[] = []
   entries.forEach((entry, idx) => {
     const pos = idx * 48
     table.write(entry.name, pos, 40, 'latin1')

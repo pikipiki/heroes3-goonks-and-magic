@@ -8,7 +8,7 @@ import {
   mountJoinWithAlerts,
   shortCode,
   simulateClock,
-} from './hosted-turn-notifications-fixtures.mjs'
+} from './hosted-turn-notifications-fixtures.mts'
 import {
   enterCode,
   invitationCode,

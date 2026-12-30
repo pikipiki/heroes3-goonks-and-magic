@@ -20,7 +20,7 @@ import {
   shortCode,
   storageKey,
   simulateClock,
-} from './hosted-turn-notifications-fixtures.mjs'
+} from './hosted-turn-notifications-fixtures.mts'
 import { requestDialogCancel } from './browser-signal-fixtures.mts'
 import { deletionDialog, savedGameButton } from './hosted-player-fixtures.mts'
 
