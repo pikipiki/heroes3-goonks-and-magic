@@ -16,6 +16,29 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## Dernière publication vérifiée
+
+Le lot de 147 conversions P08/P09 est en ligne sur `379183283`.
+Il reste **896 fichiers JavaScript actifs** sur `main`. Les 1 063
+fichiers gelés sont préservés. Le code publié correspond au candidat
+qualifié `05601760d`. Les cinq empreintes publiques correspondent
+au paquet de GitHub Actions.
+[Qualification 52714697539](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52714697539)
+[Pages 52719158952](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52719158952)
+
+[Safari 52723888914](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52723888914)
+réutilise le [reçu iPhone 52477415632](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52477415632).
+L’artefact `18127775339` concorde avec l’empreinte intégrale du
+paquet et celle du pilote Safari du déploiement.
+
+La [branche de préparation suivante](https://github.com/pikipiki/heroes3-goonks-and-magic/tree/migration/p08-p09-apres-147-261230)
+pointe sur `55d7dfc97` avec onze ports vérifiés et 885 fichiers
+JavaScript actifs. TypeScript strict, lint et le rejeu sont verts.
+Poursuivre les parcours du pont de stockage. Le quatrième pilote
+DeepSeek authentifié donne zéro port accepté sur 20. Sa correction
+`52718344125` s’est arrêtée sur des réservations ouvertes après
+rapprochement. Continuer les ports locaux pendant la suspension.
+
 ## Reprise immédiate de P09
 
 Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec

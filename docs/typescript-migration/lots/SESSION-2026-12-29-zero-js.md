@@ -2336,3 +2336,32 @@ exemples conservent les expressions d’assertion et ciblent les
 gardes nulles et les signatures de doubles. Le seuil des vagues
 reste dix. Le lanceur navigateur est mesuré par 52714028800
 après le rejeu de ses 19 tests et 60 assertions.
+
+## Clôture de la publication des 147 conversions
+
+[Qualification 52714697539](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52714697539)
+verte sur `05601760d8f93d05f1bf5043360488687bf1a628`. Le lot est
+publié sur `379183283868cfe86f2a891bfd407e97e08e3210`.
+[Pages 52719158952](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52719158952)
+est vert, déploiement `8955248808`. Les cinq fichiers publics concordent
+avec les empreintes de l’artefact `18226823691`. L’empreinte intégrale
+du paquet est `3524dada2f4bf63f0ae31fdd91690140a6017ea3ba1f5df414e923bedbf18efa`.
+
+[Safari 52723888914](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52723888914)
+réutilise le reçu `18127775339` de `52477415632`.
+Le paquet et le pilote du reçu et de la publication concordent.
+Il reste 896 JavaScript actifs sur `main`. Aucun des 1 063 fichiers
+gelés ne figure dans les changements du lot.
+
+Le quatrième pilote de 20 fichiers garde 103 cas et 2 587 assertions
+de référence. Le reçu `52713665775` est authentifié. Le rejeu conclut
+à zéro port accepté. La correction `52718344125` s’arrête sur
+des réservations ouvertes après rapprochement. Poursuivre localement.
+
+La branche `migration/p08-p09-apres-147-261230` à `55d7dfc97`
+compte onze ports et 885 JavaScript actifs. Les 154 tests ciblés
+passent. Quatre parcours OPFS gardent les 68 appels aux assertions
+dans Chromium, dont six dans les fichiers convertis.
+Les deux mesures Prettier exactes sont authentifiées par
+`52720088338`, artefact `18228720415`. Prochaine action, terminer
+le groupe de parcours de stockage et poursuivre P08/P09.
