@@ -11724,11 +11724,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/asset-pack-memory.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/audio-recovery.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -20345,5 +20340,11 @@
     "owner": "quality",
     "role": "active_tool",
     "javascriptPredecessor": "scripts/build-ui.mjs"
+  },
+  "tests/quality/asset-pack-memory.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/asset-pack-memory.test.mjs"
   }
 }

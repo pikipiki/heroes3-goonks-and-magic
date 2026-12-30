@@ -2355,3 +2355,18 @@ générés sont identiques octet pour octet. La configuration Storybook
 reste différée à cause du retour non typé de `mergeConfig` dans le
 test utilisateur. La préparation compte 46 ports et 997 fichiers
 JavaScript actifs.
+
+## Arrêt du premier tour de corrections de la vague 7
+
+Le [reçu 52659517025](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52659517025)
+authentifie le groupe de 32 demandes. Le contrôle automatique refuse
+la reprise de huit requêtes qui avaient déjà acquis une réservation.
+Les 24 autres résultats du reçu ont repassé les contrôles automatiques.
+Le test mémoire du paquet d’assets conserve son cas à l’identique et
+rejoint la branche. La vague 7 totalise cinq ports et 23 cas identiques.
+Quatorze corrections prévues restent en attente avec les vagues 8 à 10.
+Le registre conserve son historique. La réserve suivante a 44 suites
+avec une référence exacte de 259 cas verts, en attente d’un lot complet.
+La branche prépare 47 ports et 996 fichiers JavaScript actifs.
+Poursuivre la passe locale et vérifier le reçu avant toute nouvelle
+action sur la file DeepSeek.

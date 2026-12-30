@@ -2,12 +2,57 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { syncAssets } from '../../web/asset-cache.mjs'
 import { freeMemory } from './memory-fixture.mjs'
 
+type PackedChunk = {
+  url: string
+  offset: number
+  size: number
+  packOffset: number
+  packSize: number
+  hash: string
+}
+
+type SimpleChunk = {
+  offset: number
+  size: number
+  hash: string
+}
+
+type PackedFile = {
+  path: string
+  size: number
+  hash: string
+  chunks: PackedChunk[]
+}
+
+type WaitingFile = {
+  path: string
+  url: string
+  size: number
+  hash: string
+  chunks: SimpleChunk[]
+}
+
+type ManifestFile = PackedFile | WaitingFile
+
+type Slice = (
+  this: Uint8Array,
+  start?: number,
+  end?: number,
+) => Uint8Array<ArrayBuffer>
+
+declare const Uint8Array: {
+  new (length: number): Uint8Array<ArrayBuffer>
+  prototype: {
+    slice: Slice & { mockClear: () => void }
+  }
+}
+
 const packSize = 1000
 const nativeSlice = Uint8Array.prototype.slice
 
 afterEach(() => vi.restoreAllMocks())
 
-const packedFile = (index) => ({
+const packedFile = (index: number): ManifestFile => ({
   path: `Maps/${index}.h3m`,
   size: 10,
   hash: 'v1',
@@ -23,12 +68,16 @@ const packedFile = (index) => ({
   ],
 })
 
-function watchPack() {
-  const packs = []
+function watchPack(): WeakRef<Uint8Array>[] {
+  const packs: WeakRef<Uint8Array>[] = []
 
-  vi.spyOn(Uint8Array.prototype, 'slice').mockImplementation(function (
-    ...range
-  ) {
+  vi.spyOn<{ slice: Slice }, 'slice'>(
+    Uint8Array.prototype,
+    'slice',
+  ).mockImplementation(function (
+    this: Uint8Array,
+    ...range: Parameters<Slice>
+  ): Uint8Array<ArrayBuffer> {
     if (this.length === packSize) packs.push(new WeakRef(this))
 
     return nativeSlice.apply(this, range)
@@ -39,8 +88,9 @@ function watchPack() {
 
 it('forgets a pack once its last file has been read', async () => {
   const packs = watchPack()
-  const { promise: lastAnswer, resolve: answerLast } = Promise.withResolvers()
-  const waiting = {
+  const { promise: lastAnswer, resolve: answerLast } =
+    Promise.withResolvers<Response>()
+  const waiting: WaitingFile = {
     path: 'Data/last.bin',
     url: '/last',
     size: 1,
