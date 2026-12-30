@@ -2984,8 +2984,28 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/relief/graphics/device-watch.mjs": {
+    "evidence": "src/browser/relief/graphics/device-watch.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/finish.mjs": {
+    "evidence": "src/browser/relief/graphics/finish.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/relief/graphics/frame-rate.mjs": {
     "evidence": "src/browser/relief/graphics/frame-rate.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/graphics.mjs": {
+    "evidence": "src/browser/relief/graphics/graphics.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/noise-picture.mjs": {
+    "evidence": "src/browser/relief/graphics/noise-picture.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -2994,8 +3014,38 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/relief/graphics/programs.mjs": {
+    "evidence": "src/browser/relief/graphics/programs.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/relief-display.mjs": {
+    "evidence": "src/browser/relief/graphics/relief-display.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/relief-loop.mjs": {
+    "evidence": "src/browser/relief/graphics/relief-loop.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/relief-screen.mjs": {
+    "evidence": "src/browser/relief/graphics/relief-screen.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/relief/graphics/restart-policy.mjs": {
     "evidence": "src/browser/relief/graphics/restart-policy.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/shaders/finish-shaders.mjs": {
+    "evidence": "src/browser/relief/graphics/shaders/finish-shaders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/textures.mjs": {
+    "evidence": "src/browser/relief/graphics/textures.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -6181,9 +6231,33 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/relief/graphics/device-watch.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/finish.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-graphics.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/relief/graphics/frame-rate.mts": {
     "control": "emitted",
     "evidence": "tests/quality/relief-graphics-choices.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/graphics.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-graphics.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/noise-picture.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-graphics.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6193,9 +6267,45 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "src/browser/relief/graphics/programs.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-graphics.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/relief-display.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/relief-loop.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-loop.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/relief-screen.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-screen.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "src/browser/relief/graphics/restart-policy.mts": {
     "control": "emitted",
     "evidence": "tests/quality/relief-graphics-choices.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/shaders/finish-shaders.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/textures.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-graphics.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -14054,7 +14164,17 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/relief-graphics.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/relief-item-box.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-loop.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -14079,6 +14199,11 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/relief-screen.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/relief-tilt.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -14092,6 +14217,11 @@
   "tests/quality/relief-week-hour.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief/graphics-fixtures.mts": {
+    "evidence": "tests/quality/relief-*.test.mts (imports)",
+    "owner": "test-fixtures",
     "role": "active_test"
   },
   "tests/quality/relief/scene-fixtures.mts": {

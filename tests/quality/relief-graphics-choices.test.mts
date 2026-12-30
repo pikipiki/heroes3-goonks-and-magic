@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { reliefObstacle } from '../../generated/web/relief/graphics/device-support.mjs'
+import { canShowRelief } from '../../generated/web/relief/graphics/device-support.mjs'
 import {
   countPicture,
   startCount,
@@ -88,21 +88,16 @@ describe('frame rate', () => {
   })
 })
 
-describe('device support', () => {
-  const PHONE_CARD = { webgl: true, largestTexture: 4096, sceneTextures: 16 }
-
-  it('accepts a phone with WebGL 2', () => {
-    expect(reliefObstacle(PHONE_CARD)).toBeUndefined()
-  })
-
-  it.each([
-    { change: { webgl: false }, obstacle: 'webgl' },
-    { change: { largestTexture: 2048 }, obstacle: 'memory' },
-    { change: { sceneTextures: 8 }, obstacle: 'memory' },
-  ])('names the obstacle $obstacle', ({ change, obstacle }) => {
-    expect(reliefObstacle({ ...PHONE_CARD, ...change })).toBe(obstacle)
-  })
-})
+it.each([
+  { largestTexture: 4096, sceneTextures: 16, isAccepted: true },
+  { largestTexture: 2048, sceneTextures: 16, isAccepted: false },
+  { largestTexture: 4096, sceneTextures: 8, isAccepted: false },
+])(
+  'accepts $largestTexture points and $sceneTextures pictures: $isAccepted',
+  ({ isAccepted, ...abilities }) => {
+    expect(canShowRelief(abilities)).toBe(isAccepted)
+  },
+)
 
 it.each([
   { losses: 1, choice: 'restart' },

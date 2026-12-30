@@ -28,9 +28,10 @@ n’est encore chargé par le jeu.
   de la 3D, sans DeepSeek ni Codex. L’envoi des huit derniers calculs de R01
   avait déjà commencé. Les neuf modules passent 127 tests et sont couverts à
   100 %. `quality-choice` a été réécrit pour rester lisible. R01 est terminé.
-- R02 est commencé : taille de l’image, mesure de la cadence, appareil
-  compatible et redémarrage dans `src/browser/relief/graphics/`. Restent les
-  programmes WebGL, les images, la boucle et le retour à la 2D.
+- R02 : programmes WebGL, images, halo, rayons, image finale, boucle, perte
+  de la carte graphique et retour à la 2D sont écrits et testés avec une fausse
+  carte graphique. Restent le relief des images, l’agrandissement et l’essai
+  dans un vrai navigateur, faits avec la ville (R04).
 - R03 est commencé : `src/browser/relief-preferences.mts`. Le réglage ne sera
   montré qu’avec le premier écran 3D utilisable.
 - Tests, références et scripts d’inventaire des calculs :

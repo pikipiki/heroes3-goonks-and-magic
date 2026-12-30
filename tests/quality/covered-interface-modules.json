@@ -512,5 +512,15 @@
   "generated/web/relief/maths/projection.mjs",
   "generated/web/relief/maths/quality-choice.mjs",
   "generated/web/relief/maths/tilt.mjs",
-  "generated/web/relief/maths/visibility.mjs"
+  "generated/web/relief/maths/visibility.mjs",
+  "generated/web/relief/graphics/device-watch.mjs",
+  "generated/web/relief/graphics/finish.mjs",
+  "generated/web/relief/graphics/graphics.mjs",
+  "generated/web/relief/graphics/noise-picture.mjs",
+  "generated/web/relief/graphics/programs.mjs",
+  "generated/web/relief/graphics/relief-display.mjs",
+  "generated/web/relief/graphics/relief-loop.mjs",
+  "generated/web/relief/graphics/relief-screen.mjs",
+  "generated/web/relief/graphics/shaders/finish-shaders.mjs",
+  "generated/web/relief/graphics/textures.mjs"
 ]
