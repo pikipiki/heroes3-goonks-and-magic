@@ -2040,3 +2040,27 @@ l’AST, les limites et les deux cas, avec 100 % aux quatre mesures.
 Le parcours natif vérifie le nouveau chemin à la prochaine
 qualification. Le [deuxième groupe de corrections P09](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52639897923)
 est en cours après le succès du groupe précédent.
+
+Les contrôles publics de `f4c77aefa` ont conservé les 981
+réussites Node et les 55 cas ignorés par la sélection existante.
+Le lint a signalé trois lignes vides dans le témoin visuel et
+le shard 6 a dépassé le délai sur un cas du lint virtuel.
+Le correctif réunit les trois sondes dans un seul projet.
+Les 27 cas ciblés et les signaux du navigateur passent localement.
+Le [précontrôle public](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52642031706)
+est lancé sur `164ff9d0a`, avec le même inventaire de 93 ports.
+
+Le premier tour de corrections P09 a livré ses 50 résultats.
+Le modèle a déclaré 34 blocages. Le lint a écarté 13 résultats,
+le strict deux et l’AST un. Le
+[dernier tour](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52641132611)
+est en cours. La réserve locale de la neuvième vague contient
+42 suites et 205 cas sur des sources vérifiées à l’octet près.
+La sélection écarte les violations de nommage et d’accolades
+déjà détectées. Compléter cette réserve avant son premier envoi.
+
+La passe mécanique de 40 parcours actifs n’a validé aucun port.
+Le parcours du joueur sans héros ni ville passe le strict après
+annotation des paramètres. Il reste refusé par le contrôle des
+types non sûrs aux frontières du jeu natif et des aides de prise
+de siège. Reprendre ces contrats avant de reproposer le parcours.

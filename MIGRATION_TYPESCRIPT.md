@@ -12,13 +12,14 @@ Le premier lot de 150 ports P08/P09 est publié sur `de105178`, avec
 et [Safari 52500457728](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52500457728).
 Le deuxième lot contient 93 ports et ramènera le total actif à
 1043 fichiers. La branche de préparation `migration/zero-js-build-ui-261229`
-pointe sur `f4c77aefa`. Les suites et les huit shards de
-couverture passent sur la révision précédente. Le rapprochement
-a demandé trois mesures complètes et la réconciliation G0.
-Le comparateur a un reçu natif vérifié. Les 44 cas de l’inférence
-des affectations et de l’espace visuel passent, avec 100 % aux quatre
-mesures pour les deux modules. Le [précontrôle public exact](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52640870454)
-précède la qualification, puis la publication Pages et Safari.
+pointe sur `164ff9d0a`. Le registre G0 est réconcilié et les
+mesures requises restent à 100 % aux quatre niveaux. Le dernier
+rejeu a détecté trois espacements du témoin visuel et un délai du
+test de lint virtuel. Les espacements sont corrigés et les trois
+sondes de lint partagent un projet TypeScript. Les 27 cas ciblés
+et le contrôle des signaux du navigateur passent localement.
+Le [précontrôle public exact](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52642031706)
+précède la qualification, puis Pages et Safari.
 La branche des vagues `migration/zero-js-tools-ready-261229` pointe sur
 `bf48ba545`. Les types des
 fixtures réduisent de 657 les diagnostics sur 27 suites mobiles. Les
@@ -246,6 +247,11 @@ La préparation P09 `f8b039b21` retire aussi le JavaScript du
 budget de performance des combats. Les deux cas gardent les mêmes
 noms et résultats et le module atteint 100 % aux quatre mesures.
 Le parcours natif reste à rejouer dans le prochain lot public.
+La première correction des 50 offres P09 n’a ajouté aucun port.
+Le [dernier tour](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52641132611)
+est en cours. La réserve de la neuvième vague contient 42 suites
+sur leurs sources exactes, avec 205 cas de référence. Elle écarte
+les violations de nommage et d’accolades déjà détectées.
 
 Déclencher les vagues de 50 à partir de huit réussites sur 20.
 Le troisième essai a confirmé neuf ports sur 20. Effectuer une
