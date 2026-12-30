@@ -9,7 +9,7 @@ import {
 import { playerControls } from './mobile-user-fixtures.mjs'
 import { installMobileEnv, sendState } from './mobile-fixtures.mjs'
 
-let environment
+let environment: ReturnType<typeof installMobileEnv>
 
 beforeAll(async () => {
   vi.useFakeTimers()
@@ -62,6 +62,11 @@ it('reparents the same native mage guild surface and restores it on the next tow
   const guildView = () => screen.queryByLabelText('Tour de magie')
 
   const guild = guildView()
+
+  if (!(guild instanceof HTMLElement)) {
+    throw new Error('Mage guild panel is unavailable')
+  }
+
   const player = playerControls(guild)
 
   const spell = () => player.findButton(/Projectile magique/u)

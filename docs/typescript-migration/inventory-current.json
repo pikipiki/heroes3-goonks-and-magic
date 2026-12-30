@@ -12159,11 +12159,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/creature-detail-active-tab.dom.test.mjs": {
-    "evidence": "Vitest dom project; accessible active-tab interaction",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/creature-exchange-advisor-verdicts.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -12265,11 +12260,6 @@
     "role": "active_test"
   },
   "tests/quality/dialog-presentation-paint.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/dialog-refusals.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -12501,11 +12491,6 @@
     "role": "active_test"
   },
   "tests/quality/hero-equipment-edges.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/hero-equipment-empty-army.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -13236,11 +13221,6 @@
     "role": "active_test"
   },
   "tests/quality/mobile-lobby-settings.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/mobile-mage-guild-native-view.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -14784,11 +14764,6 @@
   },
   "tests/quality/town-building-menu-refresh.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/town-buildings.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -20390,6 +20365,66 @@
       "candidateSha256": "644e10d40e1419b6e985cdc299d83ba3753276d28225d52a9e77f24eb3582f4e",
       "tests": 2,
       "assertionTraceSha256": "8b28f83822d9d06bd745d6d6b3fdefc756a866f855159fddb583b4fde80c815c"
+    }
+  },
+  "tests/quality/town-buildings.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/town-buildings.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "b43882dd571db5a39f0e2c94845f7a1b94fb22ac9f742735df5b17db8839498a",
+      "candidateSha256": "ca3a9a6602fd962f6af2934a4da78150e1be6c53846fbc4dc92d08d246c33c80",
+      "tests": 2,
+      "assertionTraceSha256": "c0c5f9eb3d3cc6dbc6af695b76947af1aa282f9803848e6f7e27c01bbaf892ee"
+    }
+  },
+  "tests/quality/creature-detail-active-tab.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/creature-detail-active-tab.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "d01056909aa36b5bf7241dffe8fc7ed2d556ff7afb819ed057ca694442ec7b4c",
+      "candidateSha256": "f7874f531158c221d1d2c3c7bf490754d9a2b75f5b1534be17aaaf3546ccc763",
+      "tests": 1,
+      "assertionTraceSha256": "4e920ced43dbbf81b37c316206aed4a0dc9600140767ee3dfc9e73678382da5d"
+    }
+  },
+  "tests/quality/dialog-refusals.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/dialog-refusals.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "4a0157e3fceacfcf0c44ff1191548249dc6b2af391397c73d157ad3c5c811a8f",
+      "candidateSha256": "4a0157e3fceacfcf0c44ff1191548249dc6b2af391397c73d157ad3c5c811a8f",
+      "tests": 4,
+      "assertionTraceSha256": "bc7c429f0899306facce6770c6cbc27567a2670e3b6786a4c31dbcc1240bf34c"
+    }
+  },
+  "tests/quality/hero-equipment-empty-army.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/hero-equipment-empty-army.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "a253ee6f9591f2f47b52466ead2cea8832a2bb0802685431054c68553ec0ebfa",
+      "candidateSha256": "44550511c5c3440596ffff672a0402e52ed666797b4092f4cd829bb5a15ff34a",
+      "tests": 2,
+      "assertionTraceSha256": "3380250650be0aacf3584dd39d0181a168dad0b66a45193032182cc5bcb4d431"
+    }
+  },
+  "tests/quality/mobile-mage-guild-native-view.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/mobile-mage-guild-native-view.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "44d312353e5eeb2a27caa598bec71e21f2ee8e6842e3bf4eb8c784fa841a0ea9",
+      "candidateSha256": "c0b8e0a974dc91478259617e7d8e01f0273fd9b0778bb99ed19e77a2c5324d32",
+      "tests": 1,
+      "assertionTraceSha256": "abb6badc7ea2965be712f43040bd84875a7e695447d24adee488aab1e1ccc6c3"
     }
   }
 }

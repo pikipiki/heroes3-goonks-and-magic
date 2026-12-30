@@ -1,6 +1,7 @@
 import typescript from 'typescript'
 
 import { erasedModuleDifference } from './check-erased-module.mts'
+import { additionalGuardAliasEdits } from './migration-guard-aliases.mts'
 
 import type {
   BinaryExpression,
@@ -239,11 +240,30 @@ export function guardedMigrationDifference(
 
     return !priorGuards.includes(source)
   })
+  const edits = newGuards.flatMap((guard) => {
+    const strip = {
+      start: guard.getStart(proposed),
+      end: guard.getEnd(),
+      text: '',
+    }
+    const aliases = additionalGuardAliasEdits(original, proposed, guard)
+
+    return [strip, ...aliases]
+  })
+  edits.sort((first, second) => second.start - first.start)
+
   let withoutGuards = after
-  for (const guard of newGuards.reverse()) {
-    withoutGuards =
-      withoutGuards.slice(0, guard.getStart(proposed)) +
-      withoutGuards.slice(guard.getEnd())
+  let nextStart = after.length
+  for (const edit of edits) {
+    const { start, end: stop, text } = edit
+    if (stop > nextStart) {
+      return originalDifference
+    }
+
+    const prefix = withoutGuards.slice(0, start)
+    const suffix = withoutGuards.slice(stop)
+    withoutGuards = prefix + text + suffix
+    nextStart = start
   }
 
   return erasedModuleDifference(before, withoutGuards)

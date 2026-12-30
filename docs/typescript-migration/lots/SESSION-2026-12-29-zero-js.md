@@ -2667,3 +2667,21 @@ rattachée aux deux fichiers dans l’inventaire. La préparation compte
 86 ports et 957 fichiers JavaScript actifs.
 Les fixtures de combat partagent le contrat des mocks de capture
 de pointeur. Le préparateur fournit ces signatures aux corrections.
+
+Le reçu du pilote 52686403138 a été vérifié après récupération de
+son artefact. Au premier passage, zéro fichier est accepté sur 20.
+La première correction tourne sur 52688881054 avec les diagnostics
+individuels. Les vagues de 50 attendent toujours dix réussites.
+Le rejeu exige désormais que chaque cas du rapport possède une
+mesure à son nom. Les nouveaux alias de garde sont limités à une
+valeur évaluée une fois au même point et utilisée immédiatement.
+
+Cinq suites supplémentaires passent en local. Les bâtiments
+et la guilde des mages utilisent des gardes d’affinement.
+Les suites de créature, de refus de dialogue et d’armée reprennent
+les contrats des fixtures. Le montage de fixture vérifie le panneau
+HTML après le retour à l’état carte. Les 172 tests concernés par les
+fixtures conservent 5 214 appels à `expect`. Les cinq conversions
+conservent leurs 10 cas et 113 appels. La préparation compte
+91 ports et 952 JavaScript actifs. Continuer les corrections
+du pilote et les suites qui partagent les mêmes fixtures.

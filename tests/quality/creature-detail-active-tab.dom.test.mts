@@ -33,7 +33,7 @@ it('keeps the active creature description when clicking its tab or its text', as
   vi.stubGlobal(
     'Image',
     class QuietImage {
-      decode() {
+      decode(): Promise<void> {
         return Promise.resolve()
       }
     },

@@ -1893,7 +1893,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/dialog-refusals.dom.test.mjs",
+            "file": "tests/quality/dialog-refusals.dom.test.mts",
             "test": "closes the shipyard without building a boat"
           }
         ]
@@ -2532,7 +2532,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/dialog-refusals.dom.test.mjs",
+            "file": "tests/quality/dialog-refusals.dom.test.mts",
             "test": "lets the player decline the %s question"
           }
         ]
@@ -3090,7 +3090,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-mage-guild-native-view.dom.test.mjs",
+            "file": "tests/quality/mobile-mage-guild-native-view.dom.test.mts",
             "test": "reparents the same native mage guild surface and restores it on the next town state"
           }
         ]

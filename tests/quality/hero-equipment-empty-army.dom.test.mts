@@ -3,7 +3,7 @@ import { expect, it } from 'vitest'
 import { setupArmyEquipment } from './hero-equipment-army-fixtures.mjs'
 import { playerControls } from './mobile-user-fixtures.mjs'
 
-async function openArmy(panel) {
+async function openArmy(panel: HTMLElement) {
   const player = playerControls(panel)
 
   await player.press(/^Army · /u)

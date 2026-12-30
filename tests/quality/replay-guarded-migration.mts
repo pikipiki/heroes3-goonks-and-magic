@@ -28,7 +28,11 @@ const RESULT = z.object({
     z.object({
       name: z.string(),
       assertionResults: z.array(
-        z.object({ fullName: z.string(), status: z.string() }),
+        z.object({
+          ancestorTitles: z.array(z.string()),
+          title: z.string(),
+          status: z.string(),
+        }),
       ),
     }),
   ),
@@ -39,6 +43,8 @@ const ASSERTION = z.object({
   count: z.number().int().nonnegative(),
 })
 
+const ASSERTION_RESULT = z.tuple([z.string(), z.number().int().nonnegative()])
+
 function readJson(path: string): unknown {
   return JSON.parse(readFileSync(path, 'utf8'))
 }
@@ -47,7 +53,8 @@ function report(path: string): Map<string, string[]> {
   const { testResults } = RESULT.parse(readJson(path))
   const files = testResults.map(({ name, assertionResults }) => {
     const outcomes = assertionResults.map(
-      ({ status, fullName }) => status + ' ' + fullName,
+      ({ status, ancestorTitles, title }) =>
+        status + ' ' + [...ancestorTitles, title].join(' > '),
     )
 
     return [relative(process.cwd(), name), outcomes.sort()] satisfies [
@@ -76,6 +83,28 @@ function counts(path: string): Map<string, string[]> {
   }
 
   return files
+}
+
+function allAssertionsRecorded(
+  outcomes: readonly string[],
+  assertions: readonly string[] | undefined,
+): boolean {
+  if (!assertions || assertions.length !== outcomes.length) {
+    return false
+  }
+
+  const recorded = assertions.map((entry) => {
+    const decoded: unknown = JSON.parse(entry)
+    const [name] = ASSERTION_RESULT.parse(decoded)
+
+    return name
+  })
+  const passed = outcomes.map((entry) => entry.slice('passed '.length))
+
+  passed.sort()
+  recorded.sort()
+
+  return equalNonempty(passed, recorded)
 }
 
 function equalNonempty(
@@ -203,7 +232,8 @@ try {
       const testsPreserved = passed && sameTests
       const originals = expectedCounts.get(source)
       const sameAssertions = equalNonempty(originals, actualCounts.get(target))
-      const allCasesCounted = originals?.length === outcomes?.length
+      const allCasesCounted =
+        outcomes && allAssertionsRecorded(outcomes, originals)
       const assertionsPreserved = sameAssertions && allCasesCounted
       if (testsPreserved && assertionsPreserved) {
         accepted.push({

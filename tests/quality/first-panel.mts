@@ -3,10 +3,14 @@ export function firstPanel<State>(
   root: ParentNode,
   selector: string,
   opened: State,
-): Element | null {
+): HTMLElement {
   view.update(opened)
   const panel = root.querySelector(selector)
   view.update({ mode: 'map' })
+
+  if (!(panel instanceof HTMLElement)) {
+    throw new Error('Missing fixture panel: ' + selector)
+  }
 
   return panel
 }

@@ -693,5 +693,9 @@
   "tests/quality/scripts-era-bridge-runtime-compilers.test.mts id-length": 2,
   "tests/quality/map-click-preferences.test.mts goonk/namedFunctions": 4,
   "tests/quality/map-click-preferences.test.mts id-length": 2,
-  "tests/quality/visual-matrix-plan-contract.test.mts goonk/namedFunctions": 1
+  "tests/quality/visual-matrix-plan-contract.test.mts goonk/namedFunctions": 1,
+  "tests/quality/creature-detail-active-tab.dom.test.mts goonk/namedFunctions": 2,
+  "tests/quality/creature-detail-active-tab.dom.test.mts id-length": 1,
+  "tests/quality/hero-equipment-empty-army.dom.test.mts goonk/namedFunctions": 4,
+  "tests/quality/mobile-mage-guild-native-view.dom.test.mts func-style": 2
 }

@@ -23,8 +23,9 @@ Le rejeu Vitest des offres gardées exige les mêmes noms et résultats,
 ainsi que le même nombre d’appels aux assertions par cas. La revue
 refuse toute différence du code exécutable au-delà des gardes
 reconnus. Les empreintes lient le rejeu aux deux fichiers exacts.
-La voie mécanique à code identique reste disponible. La suite des préférences de
-clic carte a validé cette voie avec deux cas et neuf assertions.
+La voie mécanique à code identique reste disponible. Les gardes
+locales des préférences de clic, des bâtiments et de la guilde des
+mages passent le rejeu instrumenté.
 
 DeepSeek Flash reçoit les diagnostics initiaux, avec le raisonnement
 `low`, huit appels simultanés, deux corrections par fichier et un
@@ -32,7 +33,11 @@ délai de 40 minutes. Le pilote de 20 fichiers ciblant les accès
 optionnels a 99 cas et 590 appels à `expect` en référence.
 Les vagues de 50 reprennent à 10 ports validés sur 20. Regrouper
 environ 150 à 200 ports avant une qualification et une publication.
+Le premier passage donne zéro port validé sur 20. Sur les 18
+réponses exploitables, onze échouent à la comparaison du code
+et sept au lint ou au strict. La première correction est lancée.
 [Exécution du pilote](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52686403138)
+[Première correction](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52688881054)
 
 ## Reprise immédiate de P09
 
@@ -49,8 +54,8 @@ Il reste 1043 fichiers JavaScript actifs sur `main`.
 pour un paquet et un pilote identiques. Les archives ont été vérifiées.
 Le reçu Safari est `18127775339`.
 
-Le regroupement sur la publication vérifiée intègre 86 ports et
-compte 957 fichiers JavaScript actifs. Le report de style hérité
+Le regroupement sur la publication vérifiée intègre 91 ports et
+compte 952 fichiers JavaScript actifs. Le report de style hérité
 a récupéré sept suites de la sixième vague après rejeu. La septième
 vague valide cinq suites et 23 cas identiques, puis s’arrête sur
 le contrôle automatique du [groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52659517025).

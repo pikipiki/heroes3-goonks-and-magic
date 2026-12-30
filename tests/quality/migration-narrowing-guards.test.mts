@@ -44,3 +44,40 @@ test('does not let a guard replace the error exercised by an assertion', () => {
 
   expect(guardedMigrationDifference(original, candidate)).toBeDefined()
 })
+
+test('allows a new local to guard a value without evaluating it twice', () => {
+  const source = 'function read() { return store.get(key).value }'
+  const candidate = `
+    function read() {
+      const stored = store.get(key)
+      if (stored === undefined) { throw new Error('Missing fixture') }
+      return stored.value
+    }
+  `
+
+  expect(guardedMigrationDifference(source, candidate)).toBeUndefined()
+})
+
+test('rejects introducing a local that reorders an existing observation', () => {
+  const source = 'function read() { return verify(record(), store.get(key)) }'
+  const candidate = `
+    function read() {
+      const stored = store.get(key)
+      if (stored === undefined) { throw new Error('Missing fixture') }
+      return verify(record(), stored)
+    }
+  `
+
+  expect(guardedMigrationDifference(source, candidate)).toBeDefined()
+})
+
+test('rejects extracting a method and losing its receiver', () => {
+  const source = 'service.method()'
+  const candidate = `
+    const method = service.method
+    if (method === undefined) { throw new Error('Missing fixture') }
+    method()
+  `
+
+  expect(guardedMigrationDifference(source, candidate)).toBeDefined()
+})

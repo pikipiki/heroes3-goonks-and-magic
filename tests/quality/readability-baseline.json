@@ -1351,7 +1351,7 @@
   "tests/quality/git-quality.mjs goonk/simpleReturns": 1,
   "tests/quality/harness-bound-records-contract.test.mjs goonk/plainReturnedObjects": 2,
   "tests/quality/hero-equipment-edges.dom.test.mjs goonk/plainReturnedObjects": 6,
-  "tests/quality/hero-equipment-empty-army.dom.test.mjs goonk/plainReturnedObjects": 4,
+  "tests/quality/hero-equipment-empty-army.dom.test.mts goonk/plainReturnedObjects": 4,
   "tests/quality/hero-equipment-tabs.dom.test.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/hero-exchange-advice-boundary.dom.test.mjs goonk/namedConditions": 1,
   "tests/quality/hero-exchange-advice-boundary.dom.test.mjs goonk/plainReturnedObjects": 1,

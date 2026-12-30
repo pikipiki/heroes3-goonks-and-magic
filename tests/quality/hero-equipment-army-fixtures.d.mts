@@ -25,7 +25,7 @@ type FixtureEquipment = Omit<
 }
 
 interface ArmyEquipmentFixture {
-  panel: Element | null
+  panel: HTMLElement
   equipment: FixtureEquipment
   command: Mock<(...args: unknown[]) => unknown>
   notify: Mock<(...args: unknown[]) => unknown>
