@@ -4704,3 +4704,42 @@ mais le changement d’import du comparateur invalide la mesure native
 51939327140. Garder la version d’origine jusqu’à une nouvelle mesure
 authentifiée. Brouillon et preuves locales dans `/private/tmp/goonk-hostlib31-4y1qVI`.
 Poursuivre les ports avant qualification, Pages et Safari.
+
+## 31 décembre 2026 — P08/P09, trois parcours moteur
+
+Sur `migration/p08-p09-apres-148-261230`, 107 conversions laissent
+643 fichiers actifs. Les 63 suites Vitest conservent 337 cas et
+1 830 assertions. Cinq outils de test partagés sont aussi convertis.
+Les dix-sept suites Node conservent 72 cas et 7 386 assertions.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre modules suivants
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. La galerie, le dialogue et les deux parcours de construction
+conservent 2 276 assertions sur Chromium et WebKit. Les parcours tactiles
+et le retour des sélecteurs en conservent 220. Le parcours de stockage
+conserve 37 assertions et une couverture Chromium identique.
+Les neuf suites du double d’équipement conservent 37 cas et 291 assertions.
+Les routes de la matrice conservent quatre captures et le menu de
+lancement six tests avec onze assertions. Les seize compositions de
+dialogues conservent 1 468 assertions. Les contrôles après réveil
+en conservent 472 sur cinq tailles dans Chromium et WebKit.
+Les trois parcours natifs du menu, du joueur sans héros et des archers
+hypnotisés conservent 50 assertions sur les deux navigateurs.
+Les 792 tests Vitest ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Le menu du jeu et les sauvegardes conservent 40 assertions, le passage
+de tour sans héros en conserve six et le combat partagé quatre. Le moteur
+WebAssembly est celui de la publication. Le site local `ed6958114226d413`
+est commun aux deux relectures et distinct de la publication `8a9def6db2065cbe`.
+Les cinq entrées des listes `services-2`, `online-1` et `combat-2` passent
+aussi via `packaged-checks.sh`. Le contrôle des parcours résout les entrées
+avec le même lanceur que la CI. Trois références du menu ont été actualisées.
+Quatre nouveaux tests couvrent la présence du parcours et trois ruptures du
+lancement. Les quinze lignes, les six branches et les trois fonctions du
+nouveau module sont couvertes. Aucune modification du workflow, des assertions existantes ou
+des 1 063 preuves gelées. Attendre la fin de la correction 52863327053 avant
+de reprendre les résultats du groupe 9, sans nouvel envoi.

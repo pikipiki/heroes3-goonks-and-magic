@@ -553,7 +553,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/game-menu-dialog-native-e2e.mjs"
+            "file": "work/browser-tests/game-menu-dialog-native-e2e.mts"
           }
         ]
       }
@@ -1163,7 +1163,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/game-menu-dialog-native-e2e.mjs"
+            "file": "work/browser-tests/game-menu-dialog-native-e2e.mts"
           }
         ]
       }
@@ -1367,7 +1367,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/game-menu-dialog-native-e2e.mjs"
+            "file": "work/browser-tests/game-menu-dialog-native-e2e.mts"
           }
         ]
       }

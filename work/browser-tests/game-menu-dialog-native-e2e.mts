@@ -3,12 +3,21 @@ import { eventually, focusedElement } from './engine-bridge-fixture.mjs'
 import { startAdventure } from './native-battle-steps.mjs'
 import { openNativeGame } from './native-game.mjs'
 
+import type { Locator, Page } from 'playwright-core'
+import type {
+  MenuGame,
+  MenuState,
+} from './game-menu-dialog-native-e2e.types.mjs'
+
 const portrait = { width: 360, height: 740 }
 const landscape = { width: 716, height: 279 }
-const button = (scope, name) => scope.getByRole('button', { name, exact: true })
+const button: (scope: Page | Locator, name: string) => Locator = (
+  scope,
+  name,
+) => scope.getByRole('button', { name, exact: true })
 const automatic = 'SAVES/Goonk-auto'
 
-async function openMenu({ page }) {
+async function openMenu({ page }: MenuGame): Promise<Locator> {
   await button(page, 'Game menu').tap()
   const menu = page.getByRole('dialog')
   await menu.getByRole('heading', { name: 'Heroes Goonk' }).waitFor()
@@ -17,12 +26,12 @@ async function openMenu({ page }) {
   return menu
 }
 
-async function assertClosed({ page }, menu) {
+async function assertClosed({ page }: MenuGame, menu: Locator): Promise<void> {
   await menu.waitFor({ state: 'hidden' })
   assert.match(await focusedElement(page), /button "Game menu"/u)
 }
 
-async function checkNestedList(game, menu) {
+async function checkNestedList(game: MenuGame, menu: Locator): Promise<void> {
   const { page } = game
   await button(menu, 'Settings').tap()
   await menu.getByRole('combobox', { name: 'Language' }).tap()
@@ -35,7 +44,10 @@ async function checkNestedList(game, menu) {
   await menu.getByRole('heading', { name: 'Heroes Goonk' }).waitFor()
 }
 
-async function checkMenu(game, { save }) {
+async function checkMenu(
+  game: MenuGame,
+  { save }: { save: boolean },
+): Promise<void> {
   const menu = await openMenu(game)
   await checkNestedList(game, menu)
   if (save) {
@@ -49,7 +61,7 @@ async function checkMenu(game, { save }) {
   await assertClosed(game, menu)
 }
 
-async function returnToSaves(game) {
+async function returnToSaves(game: MenuGame): Promise<void> {
   const menu = await openMenu(game)
   await button(menu, 'New game').tap()
   await button(menu, 'Return to main menu').tap()
@@ -57,10 +69,10 @@ async function returnToSaves(game) {
   await button(game.page, 'Load game').tap()
 }
 
-const listed = ({ mode, maps }) =>
+const listed: (state: MenuState) => boolean | undefined = ({ mode, maps }) =>
   mode === 'load' && maps?.some(({ file }) => file === automatic)
 
-async function checkKeptSave(game) {
+async function checkKeptSave(game: MenuGame): Promise<void> {
   const { page } = game
   await returnToSaves(game)
   await game.reach('The automatic save', listed)
@@ -83,8 +95,11 @@ async function checkKeptSave(game) {
 }
 
 for (const kind of ['chromium', 'webkit']) {
-  const game = await openNativeGame(kind, { viewport: portrait, changes: {} })
-  const prompts = []
+  const game: MenuGame = await openNativeGame(kind, {
+    viewport: portrait,
+    changes: {},
+  })
+  const prompts: string[] = []
   game.page.on('dialog', (prompt) => {
     prompts.push(prompt.type())
     return prompt.dismiss()

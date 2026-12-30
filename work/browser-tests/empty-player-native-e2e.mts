@@ -4,6 +4,8 @@ import { mapName, openNativeGame } from './native-game.mjs'
 import { buildServicesMap, placeHero, troops } from './native-services-map.mjs'
 import { localSeats, startForTwo, takeSeat } from './shared-device-steps.mts'
 
+import type { EmptyPlayerGame } from './empty-player-native-e2e.types.mjs'
+
 const kind = process.env.TEST_BROWSER || 'chromium'
 const portrait = { width: 390, height: 844 }
 const hero = placeHero('christian', [7, 9], {
@@ -12,9 +14,12 @@ const hero = placeHero('christian', [7, 9], {
 })
 const map = buildServicesMap(mapName, [hero], [], localSeats, 'red')
 
-const game = await openNativeGame(kind, { viewport: portrait, changes: {} })
-const endTurn = () => action(game.page, 'End turn').tap()
-async function confirm(text) {
+const game: EmptyPlayerGame = await openNativeGame(kind, {
+  viewport: portrait,
+  changes: {},
+})
+const endTurn: () => Promise<void> = () => action(game.page, 'End turn').tap()
+async function confirm(text: string): Promise<void> {
   const message = game.page.getByRole('dialog', { name: 'Game message' })
   await message.getByText(text).waitFor()
   await message.getByRole('button', { name: /Confirm$/u }).tap()
@@ -32,6 +37,10 @@ try {
     'The first player again',
     ({ turn, currentPlayer }) => turn && currentPlayer === first.currentPlayer,
   )
+  if (first.day === undefined) {
+    throw new Error('Missing starting day')
+  }
+
   assert.equal(again.day, first.day + 1, 'The other player goes on')
   await confirm("Player 1's turn")
   game.finish()

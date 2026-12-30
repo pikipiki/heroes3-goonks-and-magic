@@ -15881,11 +15881,6 @@
     "owner": "quality",
     "role": "removed"
   },
-  "work/browser-tests/empty-player-native-e2e.mjs": {
-    "evidence": "tests/quality/engine-journeys/online-1.txt (explicit path); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "work/browser-tests/engine-bridge-fixture.mjs": {
     "evidence": "work/browser-tests/quick-gestures-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -16836,11 +16831,6 @@
     "owner": "test-fixtures",
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/screen-identity-cases.mjs"
-  },
-  "work/browser-tests/shared-battle-native-e2e.mjs": {
-    "evidence": "tests/quality/engine-journeys/combat-2.txt (explicit path); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
   },
   "work/browser-tests/shared-device-native-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/online-1.txt (explicit path); classification evidence, execution proof separate",
@@ -23156,5 +23146,56 @@
     "owner": "quality",
     "javascriptPredecessor": "work/browser-tests/mobile-wake-review-e2e.mjs",
     "evidence": "Taverne, coffre, commandant et menu sur cinq tailles, 236 assertions identiques par navigateur sur Chromium et WebKit."
+  },
+  "work/browser-tests/game-menu-dialog-native-e2e.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers work/browser-tests/game-menu-dialog-native-e2e.mts."
+  },
+  "work/browser-tests/game-menu-dialog-native-e2e.mts": {
+    "guardedReplay": {
+      "tests": 2,
+      "originalSha256": "9abd41596675f8438ba5feb4aa15b8cb3d93f8b548b90be8b98a83eb450bd965",
+      "candidateSha256": "3c7f2e972c5815f49eb49318472d5c1d834fe0d2911e7bd1976fd5047a5e6845",
+      "assertionTraceSha256": "c6edc4728e56b2e703c25cd6f35adb3ba91eccea7c4b23124572bcbf55f15bd5"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "work/browser-tests/game-menu-dialog-native-e2e.mjs",
+    "evidence": "Menu et sauvegarde sur Chromium et WebKit, 40 assertions identiques."
+  },
+  "work/browser-tests/empty-player-native-e2e.mts": {
+    "guardedReplay": {
+      "tests": 2,
+      "originalSha256": "1effd1c813e875388abdd7c19cbae31444035d4ce0109acf22b63523ce0d3467",
+      "candidateSha256": "a0cffdeb66b941eb0e6f17595a00c1fd218e148b3e2451615b86068f76dfedeb",
+      "assertionTraceSha256": "e381290180891bc7ed09a49d88f2a9dec2c70fdb3224d420a4e62b5aef1ebb65"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "work/browser-tests/empty-player-native-e2e.mjs",
+    "evidence": "Tour sans héros ni ville, élimination et passage au jour suivant. Trois assertions identiques par navigateur sur Chromium et WebKit."
+  },
+  "tests/quality/engine-journey-resolution.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Résolution des fichiers des parcours moteur par player-journeys-fixtures.mjs et le lanceur de reprise."
+  },
+  "tests/quality/engine-journey-resolution.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Contrôle du parcours moteur migré et de trois ruptures du lancement."
+  },
+  "work/browser-tests/shared-battle-native-e2e.mts": {
+    "guardedReplay": {
+      "tests": 2,
+      "originalSha256": "19fcccc3fb2fb51b351cd7ad990a90c38c482782170dc3f7e9b4ea4c222a996e",
+      "candidateSha256": "9e4316948e453cad1f2bfa21b56d153932b559eb2d306486cf4687426cbeefc1",
+      "assertionTraceSha256": "d634e3c0761f8301a570c2a64859e0071fd509173f9c004e0e80f9cb1d84be3f"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "work/browser-tests/shared-battle-native-e2e.mjs",
+    "evidence": "Contrôle des archers hypnotisés en combat local. Deux assertions par navigateur sur Chromium et WebKit."
   }
 }
