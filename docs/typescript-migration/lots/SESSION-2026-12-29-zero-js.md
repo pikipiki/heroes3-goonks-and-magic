@@ -2223,3 +2223,8 @@ le refus de réutilisation quand ce témoin change. Le cas source127,
 les 14 cas de contrat et le strict qualité passent localement.
 Les comparaisons restantes de l’exécution publique sont suivies
 avant de relancer la qualification sur le correctif exact.
+
+Le lot P08/P09-02 a passé la [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52647769045)
+sur `5cc027d9`. Le commit de publication rattache à Pages la couverture
+vérifiée des 1119 modules de ce même arbre applicatif. Pages et Safari
+restent à confirmer après publication.

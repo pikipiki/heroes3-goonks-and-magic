@@ -2019,3 +2019,8 @@ contrat du compilateur de propriétés de créature. Les deux
 cas conservent leurs noms, résultats et AST exécutable. Le
 compilateur JavaScript gelé garde les mêmes octets. La
 préparation compte 93 ports et 1043 fichiers JavaScript actifs.
+
+Le lot P08/P09-02 a passé la [qualification complète](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52647769045)
+sur `5cc027d9`. Le commit de publication rattache à Pages la couverture
+vérifiée des 1119 modules de ce même arbre applicatif. Pages et Safari
+restent à confirmer après publication.
