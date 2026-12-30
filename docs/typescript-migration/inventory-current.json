@@ -12217,11 +12217,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/dialog-presentation-fixtures.mjs": {
-    "evidence": "tests/quality/dialog-presentation-campaign.dom.test.mjs:8 (import); tests/quality/dialog-presentation-commander.dom.test.mjs:7 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "tests/quality/dialog-presentation-message.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -20974,5 +20969,17 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Vérifie le lancement CLI, les arguments, la reprise et les statuts dans le processus natif instrumenté."
+  },
+  "tests/quality/dialog-presentation-fixtures.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/dialog-presentation-fixtures.mjs",
+    "guardedReplay": {
+      "originalSha256": "ef029ff6ca2ddf48949c1330241bf9241ea6a650375beed2ecb602f825188ae5",
+      "candidateSha256": "06224e11643cad9934d7d6925f2c5b3706f9049983f0d65b249f4a3e63f9d280",
+      "tests": 34,
+      "assertionTraceSha256": "f0ad296ab6b3ad3c5ca0dd1838027f3cee8adcf5514a8c8f23e8729dae88befd"
+    }
   }
 }

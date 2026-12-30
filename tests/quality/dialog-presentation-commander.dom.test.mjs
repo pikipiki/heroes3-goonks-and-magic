@@ -5,7 +5,7 @@ import { localeSession } from '../../web/locale-state.mjs'
 import {
   mountDialog,
   stubCanvasContext,
-} from './dialog-presentation-fixtures.mjs'
+} from './dialog-presentation-fixtures.mts'
 import { editUnrelatedField } from './mobile-user-fixtures.mjs'
 
 const mocks = vi.hoisted(() => ({

@@ -2928,3 +2928,13 @@ vérifié sur le commit `b83075679` et couvre exactement le lanceur
 TypeScript et l’outil Git. Le test natif du rapprochement des règles
 atteint 100 % aux quatre mesures en local avec ses 19 cas et la
 configuration Storybook auditée. Son reçu Linux reste à mesurer.
+
+La fixture de dialogue réutilise le contrat structurel du double
+Canvas. Les arguments suivent la signature de `getContext` et le
+retour du double reste `unknown` à sa frontière. Les sept suites
+consommatrices gardent 34 cas et 954 assertions. Les gardes sur les
+éléments absents préservent l’AST exécutable après projection.
+
+Le rapprochement des règles dispose du reçu Linux 52715100782 et de
+l’artefact authentifié 18226525822. Les quatre mesures sont complètes
+sur le fichier exact de `f143577d2`.

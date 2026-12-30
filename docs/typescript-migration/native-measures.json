@@ -94,5 +94,13 @@
     "revision": "b8307567912b7c50bd1a6c0b9f26a735d224c54d",
     "artifact": 18224628317,
     "artifact_sha256": "6f48735c718400ca22b1b4fac29695520655847bc8ac459a46f7147b7d5869c8"
+  },
+  {
+    "path": "tools/migration-harness/child-coverage-merge/rule-recompose.mjs",
+    "source_sha256": "604cebca3b2115077faf1369d95917a37f1c1c16f831b813d14e8b77537ae490",
+    "run": 52715100782,
+    "revision": "f143577d2c6a762a811b052f8723f39df7a982f3",
+    "artifact": 18226525822,
+    "artifact_sha256": "9d29a726308462f7d659ac4b1859cd84fdb3a479dec8a145ad76343991ed9744"
   }
 ]

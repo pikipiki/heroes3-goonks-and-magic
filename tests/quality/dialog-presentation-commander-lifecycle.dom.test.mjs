@@ -7,7 +7,7 @@ import { chooseOption, materialField } from './mobile-user-fixtures.mjs'
 import {
   mountDialog,
   stubCanvasContext,
-} from './dialog-presentation-fixtures.mjs'
+} from './dialog-presentation-fixtures.mts'
 
 beforeEach(() => {
   localeSession.language = 'en'
