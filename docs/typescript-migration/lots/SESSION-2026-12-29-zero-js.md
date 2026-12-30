@@ -2922,3 +2922,9 @@ révision que la commande. La conversion utilise le même effacement
 des types que Node et contrôle les offsets capturés. Les 19 cas et
 60 assertions historiques conservent leurs résultats. Le reçu de
 la mesure Linux n’est pas encore rattaché au registre public.
+
+La mesure Linux 52714028800 est verte. L’artefact 18224628317 est
+vérifié sur le commit `b83075679` et couvre exactement le lanceur
+TypeScript et l’outil Git. Le test natif du rapprochement des règles
+atteint 100 % aux quatre mesures en local avec ses 19 cas et la
+configuration Storybook auditée. Son reçu Linux reste à mesurer.

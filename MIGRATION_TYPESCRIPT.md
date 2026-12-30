@@ -83,7 +83,7 @@ Le lot de 145 ports laisse 898 fichiers JavaScript actifs. Le
 porte sur le commit `79054d86f`. La préparation suivante valide deux
 ports de plus après rejeu du troisième pilote. Le port du lanceur de
 reprise navigateur garde 19 tests et 60 assertions. La mesure Node locale atteint 100 % aux quatre mesures. Le reçu
-Linux de cette source doit encore être authentifié. Le report de style hérité
+Linux [52714028800](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52714028800) est authentifié et valide aussi l’outil Git. Le report de style hérité
 a récupéré sept suites de la sixième vague après rejeu. La septième
 vague valide cinq suites et 23 cas identiques, puis s’arrête sur
 le contrôle automatique du [groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52659517025).
