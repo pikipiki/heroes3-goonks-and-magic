@@ -11773,11 +11773,6 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "tests/quality/battle-point-choice.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/battle-presentation.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -11934,11 +11929,6 @@
     "role": "active_test"
   },
   "tests/quality/campaign-failures.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/campaign-names.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -12603,11 +12593,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/hero-movement.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/hero-sheet-rail-ownership.dom.test.mts": {
     "evidence": "tests/quality/vitest-settings.mts (projet DOM, géométrie simulée du raccord natif)",
     "owner": "quality",
@@ -13035,11 +13020,6 @@
     "owner": "quality",
     "role": "active_test",
     "javascriptPredecessor": "tests/quality/mobile-battle-ground-spell.dom.test.mjs"
-  },
-  "tests/quality/mobile-battle-initial-snapshot.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
   },
   "tests/quality/mobile-battle-overview-reentry.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
@@ -13759,11 +13739,6 @@
   "tests/quality/quality-git-cli-fixtures.test.mjs": {
     "evidence": "generic characterization or authentic coverage replay contract; cumulative qualification pending",
     "owner": "migration",
-    "role": "active_test"
-  },
-  "tests/quality/radar-runtime-pointer.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
     "role": "active_test"
   },
   "tests/quality/random-map-draft.dom.test.mts": {
@@ -14504,11 +14479,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/static-data-catalogs.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/static-server.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -14870,11 +14840,6 @@
     "role": "active_test"
   },
   "tests/quality/visual-css-impact-edge.test.mjs": {
-    "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/visual-dependency-map-edge.test.mjs": {
     "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending",
     "owner": "quality",
     "role": "active_test"
@@ -18962,11 +18927,6 @@
     "owner": "quality",
     "evidence": "Les fixtures CLI exercent les contrôles du pré-commit sur un dépôt temporaire."
   },
-  "tests/quality/harness-bound-records-contract.test.mjs": {
-    "evidence": "generic characterization with independent CI proof; cumulative qualification pending",
-    "owner": "migration",
-    "role": "active_test"
-  },
   "tests/quality/scripts-era-bridge-bank-helpers.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -20662,6 +20622,102 @@
       "candidateSha256": "5863dd3ec6a4efb48505ef74c8a47b06ca61c23bafa67c426cd3d1478e4656a2",
       "tests": 2,
       "assertionTraceSha256": "31ec46002ae6b8f3a751f2dfc3de7a123908a4d5a7d0a7ba09d0c9b0787160ef"
+    }
+  },
+  "tests/quality/harness-bound-records-contract.test.mts": {
+    "role": "active_test",
+    "owner": "migration",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/harness-bound-records-contract.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "cd32fafe2e5d9597273537c5832c9bd65c5a9937c5a73b4fc754ad7d50f13d60",
+      "candidateSha256": "71d5731296d5d7d56f5dcbc83bf0398f5a61666e3c78733f64a1ee991ee982b6",
+      "tests": 3,
+      "assertionTraceSha256": "701a0321dbf57efe67d0a07b2ca962e6291d2f1ac991a8ddd35ad010dba975ec"
+    }
+  },
+  "tests/quality/radar-runtime-pointer.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/radar-runtime-pointer.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "18fece349243ebbcc7399beed85d3afd744b3ff744f458820aa9d653cad2a5cc",
+      "candidateSha256": "6666ef1f1f644ec0a055447153d75ffbdb73809232cc263ef902d3ac17e771ca",
+      "tests": 2,
+      "assertionTraceSha256": "b8a0ecd4a643ec9dbc411707c7fde1bf23049286f494fa4d9ef770de48f67569"
+    }
+  },
+  "tests/quality/hero-movement.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/hero-movement.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "afc5f0b2cc79099a5fd7d9ed85c76620acc542b1b7d22551fdcc4c184ebe519f",
+      "candidateSha256": "41bb388f5398799c57f7c427da13b101e0b40799da7d8a54e54efd124f535fb0",
+      "tests": 2,
+      "assertionTraceSha256": "a4eedbfc43d7c30a470398f8c0520f2344f40639217baef02609b21f56bd3e49"
+    }
+  },
+  "tests/quality/campaign-names.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/campaign-names.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "b717b8df3a99ef8b64602aa6d9f428da15b29a6bdc4aaa4902a7cd5ab664705a",
+      "candidateSha256": "27d0dbd3587cd9df8d59db50bb2de1ed8ac7b175546056146b302f36d9bfc2b4",
+      "tests": 1,
+      "assertionTraceSha256": "6b08324febc00f6ac6d8342aafc2dbee5c569387538e8427a6997f285a1d0ba4"
+    }
+  },
+  "tests/quality/static-data-catalogs.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/static-data-catalogs.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "958bd6a09d93470f76a8af9c22ca6f99b2cd2ff77faed5572663ea146e33a6c5",
+      "candidateSha256": "041a954286d5aef673c5959575d7261ad7f0b23fb62aa4d2859d86f25f90f0f6",
+      "tests": 2,
+      "assertionTraceSha256": "5be53b53dfe4a947de5f582e4854dbcb89e81e0dcfb5ee3b9e69114be981e281"
+    }
+  },
+  "tests/quality/mobile-battle-initial-snapshot.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/mobile-battle-initial-snapshot.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "b8c9f0d20766a9e6a766639d226f5d783e9ad27a1e855c792107f26ed757b364",
+      "candidateSha256": "caa9516d0e3416820ac4353320cbe8722688182ae6139dad0cd6639c0ee1ce15",
+      "tests": 4,
+      "assertionTraceSha256": "32c3514c1eebddf60de68f25f946fbbb10cf208c61bc6860cc5071c709018317"
+    }
+  },
+  "tests/quality/visual-dependency-map-edge.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/visual-dependency-map-edge.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "baecc51943c36fcd3b5a732ecfdb6d57a4004d1c56b8e19134bc90f7642fc6fe",
+      "candidateSha256": "cd21ee322ab71209fed0e3f91622b8a42d0ac1490f400afbbd3565c0e401af45",
+      "tests": 7,
+      "assertionTraceSha256": "22d3817b7c211ddf98c25e7f5f8a7c1d4d487093a6996bdf050a4775a88d48ad"
+    }
+  },
+  "tests/quality/battle-point-choice.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/battle-point-choice.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "996cbc67643f8d62a5b3b18dc37f63c951589a0b1981ebe977943a408f1e7853",
+      "candidateSha256": "588853a1ea172dbb03f048a71db830f648ff039e5e1b66ee08cb8a46d298a41b",
+      "tests": 12,
+      "assertionTraceSha256": "db7a846ce22646f04c1c0e82a49a3db1094f27bada880dda76771b1399a6a0ff"
     }
   }
 }

@@ -6,9 +6,16 @@ import {
   parseImageName,
 } from './visual/dependency-map.mjs'
 
+import type { ToolingIndex } from './visual/tooling-graph.mjs'
+
 const inventory = { fixture: ['one', 'two'] }
 
-function record(screen, files, tokens, engine = 'chromium') {
+function record(
+  screen: string,
+  files: string[],
+  tokens: string[],
+  engine = 'chromium',
+): { suite: string; image: string; files: string[]; tokens: string[] } {
   return {
     suite: 'fixture',
     image: `matrix-after-${engine}-${screen}-fr-800.png`,
@@ -17,7 +24,9 @@ function record(screen, files, tokens, engine = 'chromium') {
   }
 }
 
-function openedMap(files = ['web/example.css', 'web/example.mjs']) {
+function openedMap(
+  files: string[] = ['web/example.css', 'web/example.mjs'],
+): ReturnType<typeof openDependencyMap> {
   return openDependencyMap(
     buildDependencyMap(
       [
@@ -29,10 +38,19 @@ function openedMap(files = ['web/example.css', 'web/example.mjs']) {
   )
 }
 
+interface VisualChange {
+  readonly path: string
+  readonly before?: string | null
+  readonly after?: string | null
+}
+
 function impact(
-  changes,
-  tooling = { full: new Set(), suitesByFile: new Map() },
-) {
+  changes: Iterable<VisualChange>,
+  tooling: ToolingIndex = {
+    full: new Set<string>(),
+    suitesByFile: new Map<string, readonly string[]>(),
+  },
+): ReturnType<typeof analyzeImpact> {
   return analyzeImpact({ map: openedMap(), changes, inventory, tooling })
 }
 
@@ -59,9 +77,15 @@ test('rejects unrelated filenames and out-of-inventory screens and deduplicates 
   expect(result.screens).toEqual({
     'fixture/one': { files: [0, 1], tokens: [0, 1], variants: 2 },
   })
-  expect(openDependencyMap(result).screens.get('fixture/one').tokens).toEqual(
-    new Set(['class:a', 'tag:article']),
-  )
+
+  const screenDependencies =
+    openDependencyMap(result).screens.get('fixture/one')
+
+  if (screenDependencies === undefined) {
+    throw new Error('Missing fixture screen')
+  }
+
+  expect(screenDependencies.tokens).toEqual(new Set(['class:a', 'tag:article']))
 })
 
 test('classifies neutral additions, unknown tooling and unavailable suite owners without invalidating screens', () => {
@@ -88,7 +112,14 @@ test('uses CSS selectors for a targeted edit, then falls back to loaded files fo
   const targeted = impact([{ path, before, after: '.panel { color: blue }' }])
 
   expect([...targeted.screens.keys()]).toEqual(['fixture/one'])
-  expect(targeted.screens.get('fixture/one')[0]).toContain('color:blue')
+
+  const screenReasons = targeted.screens.get('fixture/one')
+
+  if (screenReasons === undefined) {
+    throw new Error('Missing fixture reasons')
+  }
+
+  expect(screenReasons[0]).toContain('color:blue')
 
   for (const after of ['.panel {', null]) {
     const result = impact([{ path, before, after }])

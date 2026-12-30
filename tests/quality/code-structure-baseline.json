@@ -723,5 +723,14 @@
   "tests/quality/pages-lifecycle-contract.test.mts func-style": 2,
   "tests/quality/qualification-fixtures.mts id-length": 4,
   "tests/quality/qualification-fixtures.mts func-style": 1,
-  "tests/quality/src-ui-runtime-detached-panels.dom.test.mts func-style": 1
+  "tests/quality/src-ui-runtime-detached-panels.dom.test.mts func-style": 1,
+  "tests/quality/battle-point-choice.test.mts id-length": 1,
+  "tests/quality/battle-point-choice.test.mts func-style": 1,
+  "tests/quality/campaign-names.dom.test.mts func-style": 2,
+  "tests/quality/harness-bound-records-contract.test.mts func-style": 1,
+  "tests/quality/harness-bound-records-contract.test.mts id-length": 1,
+  "tests/quality/mobile-battle-initial-snapshot.dom.test.mts id-length": 1,
+  "tests/quality/radar-runtime-pointer.dom.test.mts id-denylist": 1,
+  "tests/quality/radar-runtime-pointer.dom.test.mts func-style": 2,
+  "tests/quality/radar-runtime-pointer.dom.test.mts id-length": 1
 }

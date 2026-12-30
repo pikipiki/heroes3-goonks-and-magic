@@ -12,7 +12,13 @@ const manual = {
 }
 const enemy = { ...place, stackId: 7, enemy: true }
 
-function choose(state, options = {}) {
+function choose(
+  state: object,
+  options: object = {},
+): ReturnType<typeof chooseBattlePoint> & {
+  readonly point?: { readonly x: number; readonly y: number } | null
+  readonly moving?: boolean
+} {
   const battle = { ...manual, ...state }
 
   return chooseBattlePoint({
@@ -136,7 +142,10 @@ test('confirms a move with a second touch unless one touch is enough', () => {
 test('touches the drawn body of a unit', () => {
   const battleUnits = [enemy]
 
-  const kindAt = (point, vertical) =>
+  const kindAt = (
+    point: { x: number; y: number },
+    vertical: boolean,
+  ): { readonly x: number; readonly y: number } | null | undefined =>
     choose({ battleUnits }, { point, vertical }).point
 
   expect(kindAt({ x: 300, y: 270 }, false)).toEqual(place)

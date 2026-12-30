@@ -2792,8 +2792,11 @@ et 935 JavaScript actifs.
 
 Le pilote recalibré valide cinq ports au premier envoi. La
 correction 52696871367 valide un sixième port. La dernière correction
-52698982045 traite les 14 fichiers restants. Les vagues de 50 attendent
-dix réussites.
+52698982045 valide deux fichiers de plus. Le pilote termine à 8 sur
+20, avec 33 cas et 2 315 assertions préservés. Les vagues de 50
+attendent dix réussites. Sur les 12 refus, six touchent au code hors
+gardes reconnues, trois échouent au lint, un au strict et deux sont
+bloqués côté modèle.
 
 Le garde partagé `required` conserve le point d’évaluation de la
 valeur. Le harnais reconnaît seulement son import connu pour les
@@ -2822,3 +2825,8 @@ gardent 15 cas et 97 assertions. Les trois suites DOM rejouent 5 cas
 et 63 assertions. Le regroupement atteint 117 ports et laisse
 926 fichiers JavaScript actifs. Les diagnostics d’ESLint et ceux du
 contrat typé des règles de qualification restent à traiter.
+
+Les huit résultats publiables du pilote sont intégrés à la préparation.
+Elle compte 125 conversions et 918 fichiers JavaScript actifs. Les
+12 refus restent séparés. Reprendre en priorité les gardes de nettoyage
+de fichiers temporaires et les signatures des doubles réutilisés.

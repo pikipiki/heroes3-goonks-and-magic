@@ -27,7 +27,7 @@ describe('heroMovementNode', () => {
   it('renders empty, fallback solo, full multi-hero, and compact summaries in EN and FR', () => {
     expect(heroMovementNode({})).toBeNull()
 
-    const soloFallback = heroMovementNode(
+    const soloNode = heroMovementNode(
       {
         heroName: 'Sandro <Necro>',
         movement: 0,
@@ -37,7 +37,13 @@ describe('heroMovementNode', () => {
         turn: true,
       },
       'fr',
-    ).outerHTML
+    )
+
+    if (soloNode === null) {
+      throw new Error('Missing hero movement node')
+    }
+
+    const soloFallback = soloNode.outerHTML
 
     expect(soloFallback).toContain('data-hero-solo="true"')
     expect(soloFallback).toContain('Sandro &lt;Necro&gt;')
@@ -45,18 +51,24 @@ describe('heroMovementNode', () => {
     expect(soloFallback).toContain('Sans grimoire')
     expect(soloFallback).toContain('disabled')
 
-    const rested = heroMovementNode({
+    const restedNode = heroMovementNode({
       turn: true,
       heroes: [
         { index: 3, name: 'Gem', movement: 1500 },
         { name: 'Solmyr', movement: 1500 },
       ],
-    }).outerHTML
+    })
+
+    if (restedNode === null) {
+      throw new Error('Missing hero movement node')
+    }
+
+    const rested = restedNode.outerHTML
 
     expect(rested).toContain('data-hero-row="3" data-movement-band="high"')
     expect(rested).toContain('data-hero-row="1" data-movement-band="high"')
 
-    const fullMulti = heroMovementNode(
+    const fullMultiNode = heroMovementNode(
       {
         turn: true,
         heroId: 2,
@@ -87,7 +99,13 @@ describe('heroMovementNode', () => {
         ],
       },
       'en',
-    ).outerHTML
+    )
+
+    if (fullMultiNode === null) {
+      throw new Error('Missing hero movement node')
+    }
+
+    const fullMulti = fullMultiNode.outerHTML
 
     expect(fullMulti).toContain('data-hero-solo="false"')
     expect(fullMulti).toContain('data-hero-index="4"')

@@ -22,12 +22,12 @@ const campaignScenario = {
 }
 const literal = [['BDI', 'no']]
 
-const protection = (text) =>
+const protection = (text: string): (string | null)[][] =>
   screen
     .getAllByText(text, { ignore: 'option' })
     .map((node) => [node.tagName, node.getAttribute('translate')])
 
-afterEach(() => {
+afterEach((): void => {
   localeSession.observer?.disconnect()
   localeSession.observer = null
   installScreenComponents().dispose()
@@ -35,15 +35,20 @@ afterEach(() => {
   document.body.replaceChildren()
 })
 
-const listChoices = async (name) => readOptions(await materialField(name))
+const listChoices = async (name: string | RegExp): Promise<(string | null)[]> =>
+  readOptions(await materialField(name))
 
-it('keeps campaign and scenario names while the game words follow the language', async () => {
+it('keeps campaign and scenario names while the game words follow the language', async (): Promise<void> => {
   const environment = installMobileEnv({ language: 'fr' })
 
   vi.stubGlobal(
     'fetch',
-    vi.fn(async (address) => {
+    vi.fn(async (address: string | URL): Promise<Response> => {
       const file = new URL(address).pathname.split('/').at(-1)
+
+      if (file === undefined) {
+        throw new Error('Missing file name')
+      }
 
       return new Response(
         await readFile(resolve(import.meta.dirname, '../../web', file)),

@@ -1348,7 +1348,6 @@
   "tests/quality/git-quality.mjs goonk/namedConditions": 1,
   "tests/quality/git-quality.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/git-quality.mjs goonk/simpleReturns": 1,
-  "tests/quality/harness-bound-records-contract.test.mjs goonk/plainReturnedObjects": 2,
   "tests/quality/hero-equipment-edges.dom.test.mjs goonk/plainReturnedObjects": 6,
   "tests/quality/hero-equipment-empty-army.dom.test.mts goonk/plainReturnedObjects": 4,
   "tests/quality/hero-equipment-tabs.dom.test.mjs goonk/plainReturnedObjects": 1,
@@ -1405,9 +1404,6 @@
   "tests/quality/progression-choices.dom.test.mts goonk/plainReturnedObjects": 1,
   "tests/quality/progression-fixtures.mts goonk/plainReturnedObjects": 3,
   "tests/quality/qualification-accept.test.mjs goonk/namedSteps": 1,
-  "tests/quality/qualification-fixtures.mts goonk/namedSteps": 1,
-  "tests/quality/qualification-fixtures.mts goonk/plainReturnedObjects": 2,
-  "tests/quality/qualification-fixtures.mts goonk/simpleReturns": 1,
   "tests/quality/qualification/accept-results.mjs goonk/explicitPredicates": 2,
   "tests/quality/qualification/accept-results.mjs goonk/plainReturnedObjects": 6,
   "tests/quality/qualification/reuse-rules.mjs goonk/namedSteps": 3,
@@ -1476,7 +1472,6 @@
   "tests/quality/troop-panels.dom.test.mjs goonk/plainReturnedObjects": 3,
   "tests/quality/ui-battle-losses.dom.test.mjs goonk/plainReturnedObjects": 11,
   "tests/quality/verify-coverage.mjs goonk/namedConditions": 1,
-  "tests/quality/visual-dependency-map-edge.test.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/visual-inspect-contract.test.mjs goonk/namedSteps": 2,
   "tests/quality/visual-matrix-shards.test.mjs goonk/namedSteps": 1,
   "tests/quality/visual-matrix-shards.test.mjs goonk/simpleReturns": 1,
@@ -2477,5 +2472,10 @@
   "tests/quality/visual-duplicates-contract.test.mts goonk/plainReturnedObjects": 6,
   "tests/quality/visual-duplicates-contract.test.mts goonk/namedSteps": 1,
   "tests/quality/visual-matrix-plan-contract.test.mts goonk/plainReturnedObjects": 1,
-  "tests/quality/creature-exchange-advisor-verdicts.test.mts goonk/namedConditions": 1
+  "tests/quality/creature-exchange-advisor-verdicts.test.mts goonk/namedConditions": 1,
+  "tests/quality/qualification-fixtures.mts goonk/simpleReturns": 1,
+  "tests/quality/qualification-fixtures.mts goonk/plainReturnedObjects": 2,
+  "tests/quality/qualification-fixtures.mts goonk/namedSteps": 1,
+  "tests/quality/harness-bound-records-contract.test.mts goonk/plainReturnedObjects": 2,
+  "tests/quality/visual-dependency-map-edge.test.mts goonk/plainReturnedObjects": 1
 }

@@ -24,9 +24,15 @@ import {
   setElementSize,
 } from './mobile-fixtures.mjs'
 
-let environment
-let app
-let scene
+interface SceneCanvasMock extends HTMLCanvasElement {
+  setPointerCapture: ((pointerId: number) => void) & {
+    mockClear?: () => void
+  }
+}
+
+let environment: ReturnType<typeof installMobileEnv>
+let app: ReturnType<typeof mobileShell>
+let scene: SceneCanvasMock
 
 beforeAll(async () => {
   vi.useFakeTimers()
@@ -103,6 +109,10 @@ it('leaves the portrait follow camera passive during the native animation', asyn
   const { _vcmiMobileCommand: command, _vcmiMobilePointer: pointer } =
     environment.runtime
 
+  if (scene.setPointerCapture.mockClear === undefined) {
+    throw new Error('Missing pointer capture mock')
+  }
+
   scene.setPointerCapture.mockClear()
   await tapAt(scene, 120, 210)
 
@@ -131,6 +141,10 @@ it('preserves the battle panel scroll when the header changes without a viewport
   setElementSize(header, 844, 48)
   signalWindow('resize')
   environment.runFrame(550)
+
+  if (panel === null) {
+    throw new Error('Missing battle panel')
+  }
 
   panel.scrollTop = 73
   setElementSize(header, 844, 64)

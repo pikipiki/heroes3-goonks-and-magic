@@ -21,7 +21,10 @@ const nextFrame = () =>
 async function hoverRadar() {
   const target = screen.getByLabelText('Kingdom radar')
 
-  const over = (clientX, clientY) => ({ target, coords: { clientX, clientY } })
+  const over = (clientX: number, clientY: number) => ({
+    target,
+    coords: { clientX, clientY },
+  })
 
   await userEvent.pointer([over(198, 95), over(200, 100)])
   await nextFrame()
@@ -72,7 +75,15 @@ it.each([
   expect(tooltip !== null).toBe(precise)
 
   if (precise) {
+    if (tooltip === null) {
+      throw new Error('Missing tooltip')
+    }
+
     const [row] = within(tooltip).getAllByRole('row')
+
+    if (row === undefined) {
+      throw new Error('Missing tooltip row')
+    }
 
     expect(within(tooltip).getByText('Gold')).toBeTruthy()
     expect(row.textContent).toBe('Red5')

@@ -3,11 +3,27 @@ import { expect, test } from 'vitest'
 import { anonymousProof } from '../../tools/migration-harness/child-coverage-merge/anonymous-coverage.mjs'
 import { ignoredConfigAlias } from '../../tools/migration-harness/child-coverage-merge/eslint-config-alias.mjs'
 
+interface FunctionRecord {
+  functionName: string
+  isBlockCoverage: boolean
+  ranges: { startOffset: number; endOffset: number; count: number }[]
+}
+
+interface ScriptRecord {
+  scriptId: string
+  url: string
+  functions: FunctionRecord[]
+}
+
 const config = 'file:///tmp/fixture/repo/tests/quality/eslint.config.mjs'
 
-const bound = (base) => base === config
+const bound = (base: string): boolean => base === config
 
-function functionRecord(functionName, startOffset, endOffset) {
+function functionRecord(
+  functionName: string,
+  startOffset: number,
+  endOffset: number,
+): FunctionRecord {
   return {
     functionName,
     isBlockCoverage: true,
@@ -15,7 +31,7 @@ function functionRecord(functionName, startOffset, endOffset) {
   }
 }
 
-function scriptRecord(scriptId) {
+function scriptRecord(scriptId: string): ScriptRecord {
   return {
     scriptId,
     url: '',
@@ -27,7 +43,7 @@ function scriptRecord(scriptId) {
   }
 }
 
-function hashRecord(script) {
+function hashRecord(script: unknown): string {
   return createHash('sha256').update(JSON.stringify(script)).digest('hex')
 }
 
@@ -109,18 +125,23 @@ test('anonymous records outside the exact bound shape are rejected', () => {
       true,
     ),
   ).toThrow('boundaries')
-  expect(
-    anonymousProof(
-      [
-        {
-          ...script,
-          functions: [
-            ...script.functions.slice(0, 2),
-            functionRecord('validate', 132, 981),
-          ],
-        },
-      ],
-      true,
-    )[0].sha256,
-  ).not.toBe(hashRecord(script))
+
+  const proof = anonymousProof(
+    [
+      {
+        ...script,
+        functions: [
+          ...script.functions.slice(0, 2),
+          functionRecord('validate', 132, 981),
+        ],
+      },
+    ],
+    true,
+  )
+
+  if (proof[0] === undefined) {
+    throw new Error('Missing anonymous proof entry')
+  }
+
+  expect(proof[0].sha256).not.toBe(hashRecord(script))
 })
