@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { sendState } from './mobile-fixtures.mts'
@@ -10,12 +11,17 @@ import {
 } from './mobile-game-fixtures.mts'
 import { creature, hallFrame } from './recruitment-fixtures.mts'
 
-let env
-let root
-let navigation
-let player
+import type { GameFixture } from './mobile-game-fixtures.mts'
+import type { BrowserFixtureWindow } from './mobile-fixtures.types.mts'
 
-const act = (name) => player.choose(navigation, name)
+declare const window: BrowserFixtureWindow
+
+let env: GameFixture['env']
+let root: GameFixture['root']
+let navigation: GameFixture['navigation']
+let player: GameFixture['player']
+
+const act = (name: string): Promise<void> => player.choose(navigation, name)
 
 const confirmation = () => screen.getByRole('dialog')
 
@@ -25,14 +31,14 @@ const toast = () =>
     .map((status) => status.textContent)
     .join(' ')
 
-async function clickDialogButton(label) {
+async function clickDialogButton(label: string): Promise<void> {
   await player.user.click(
     within(confirmation()).getByRole('button', { name: label }),
   )
   await vi.advanceTimersByTimeAsync(500)
 }
 
-async function writeRecruits(amount) {
+async function writeRecruits(amount: string): Promise<void> {
   const field = within(root).getByRole('spinbutton', {
     name: 'Quantité à recruter',
   })
@@ -44,7 +50,7 @@ async function writeRecruits(amount) {
 beforeAll(async () => {
   ;({ env, root, navigation, player } = await openGame({
     prepare: () =>
-      window.goonkAssetURLs.push({
+      required(window.goonkAssetURLs, 'assets').push({
         path: '/sprites/archer.png',
         url: '/assets/sprites/archer.png',
       }),

@@ -4413,3 +4413,34 @@ premiers du groupe 7. Aucune ne passe avec le validateur actuel.
 Suivre la dernière correction 52842715819 puis le groupe suivant.
 Préserver les sources sélectionnées jusqu’à la fin des envois.
 Qualification groupée, Pages et Safari restent à faire.
+
+## Navigation mobile, réglages, dialogues et transferts
+
+Sur `migration/p08-p09-apres-148-261230`, 85 conversions laissent
+665 fichiers actifs. Les 55 suites Vitest conservent 289 cas et
+1 578 assertions. Quatre outils de test partagés sont aussi convertis.
+Les seize suites Node conservent 71 cas et 2 639 assertions.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre autres modules
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. Les 742 tests Vitest ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Les cinq suites gardent 37 cas et 248 assertions à l’identique.
+La navigation couverte en compte 15 et 69, les réglages de partie 6
+et 57, les menus et la carte 7 et 58, les dialogues et la ville 4 et 30,
+les transferts d’armée 5 et 34. Le double du moteur reprend les trois
+paramètres de la commande de salle en ligne. Les six signaux navigateur
+des menus et des dialogues sont transférés sans augmentation.
+Les 85 renommages sont reconnus et les 1 063 preuves gelées intactes.
+
+Après deux corrections, laisser mobile-native-controls en JavaScript.
+La lecture de drawImage avant mockClear ne passe pas la comparaison
+de l’AST. Reprendre avec un contrat partagé du contexte de dessin simulé.
+La correction 52842715819 reste à suivre. Les 20 prochains candidats
+ont leur empreinte de départ. Après ce groupe, recalculer la sélection
+et vérifier les sources déjà modifiées, dont town-views. Préserver les
+envois antérieurs. Qualification groupée, Pages et Safari restent à faire.

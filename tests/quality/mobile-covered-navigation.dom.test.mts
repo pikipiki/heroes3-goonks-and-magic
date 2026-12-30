@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import { userEvent, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
@@ -9,7 +10,11 @@ import {
 } from './mobile-fixtures.mts'
 import { marketFrame } from './market-fixtures.mts'
 
-let environment
+declare const window: Partial<
+  Pick<typeof globalThis, 'goonkNativeWindowToken' | 'goonkMobileState'>
+>
+
+let environment: ReturnType<typeof installMobileEnv>
 const screen = within(document.body)
 const user = userEvent.setup()
 
@@ -33,7 +38,7 @@ const labels = () =>
 it.each([
   ['en', 'Classic', 'Mobile view'],
   ['fr', 'Classique', 'Vue mobile'],
-])(
+] satisfies ['fr' | 'en', string, string][])(
   'leaves no game action under the mobile marketplace in %s',
   async (language, classicView, mobileView) => {
     localeSession.language = language
@@ -113,7 +118,7 @@ it.each(['menu', 'lobby', 'load', 'campaign'])(
 
     sendState({ mode: 'map', turn: true }, environment)
 
-    const scene = screen.getByLabelText(label)
+    const scene = screen.getByLabelText<HTMLCanvasElement>(label)
 
     expect(scene.isConnected).toBe(true)
 
@@ -181,8 +186,12 @@ const launchLobby = {
 it('draws the loading artwork as soon as the launch button is pressed', async () => {
   sendState({ mode: 'map', turn: true, sessionState: 6 }, environment)
 
-  const scene = screen.getByLabelText('Touch game scene')
-  const { drawImage } = scene.getContext('2d')
+  const scene = screen.getByLabelText<HTMLCanvasElement>('Touch game scene')
+  const { drawImage } = required(scene.getContext('2d'), 'scene context')
+
+  if (!vi.isMockFunction(drawImage)) {
+    throw new Error('Missing drawImage mock')
+  }
 
   setElementSize(scene, 390, 844)
   sendState({ mode: 'menu', sessionState: 0 }, environment)
@@ -201,7 +210,10 @@ it('draws the loading artwork as soon as the launch button is pressed', async ()
 
     expect(scene.isConnected).toBe(true)
     expect(drawImage).toHaveBeenCalled()
-    expect(drawImage.mock.calls[0][0]).toBe(environment.canvas)
+
+    const firstDraw = required(drawImage.mock.calls[0], 'loading artwork')
+
+    expect(firstDraw[0]).toBe(environment.canvas)
   } finally {
     delete window.goonkNativeWindowToken
     sendState({ mode: 'map', turn: true, sessionState: 6 }, environment)
@@ -211,7 +223,7 @@ it('draws the loading artwork as soon as the launch button is pressed', async ()
 it.each([
   ['en', 'Start adventure', /could not start.*back at the menu/u],
   ['fr', 'Commencer l’aventure', /n’a pas pu démarrer.*retour au menu/u],
-])(
+] satisfies ['fr' | 'en', string, RegExp][])(
   'gives the menu back with a message when a launch fails in %s',
   async (language, start, message) => {
     localeSession.language = language
@@ -230,11 +242,16 @@ it.each([
 
     expect(screen.queryByRole('progressbar')).toBeNull()
     expect(screen.getByText(message).isConnected).toBe(true)
-    expect(window.goonkMobileState.mode).toBe('menu')
+
+    const menuState = required(window.goonkMobileState, 'menu state')
+
+    expect(menuState.mode).toBe('menu')
 
     sendState({ ...launchLobby, sessionState: 3, windowToken: 4 }, environment)
 
-    const restart = await screen.findByRole('button', { name: start })
+    const restart = await screen.findByRole<HTMLButtonElement>('button', {
+      name: start,
+    })
 
     expect(restart.disabled).toBe(false)
 
@@ -247,7 +264,9 @@ it('frees the map generator when a random map fails to launch', async () => {
   const lobby = { ...launchLobby, sessionState: 3, windowToken: 2 }
 
   const generate = () =>
-    screen.findByRole('button', { name: 'Generate and start' })
+    screen.findByRole<HTMLButtonElement>('button', {
+      name: 'Generate and start',
+    })
 
   sendState(menu, environment)
   sendState(lobby, environment)
@@ -264,7 +283,12 @@ it('frees the map generator when a random map fails to launch', async () => {
     environment,
   )
 
-  expect(environment.runtime._vcmiMobileCommand.mock.lastCall[0]).toBe(22)
+  const lastOrder = required(
+    environment.runtime._vcmiMobileCommand.mock.lastCall,
+    'last order',
+  )
+
+  expect(lastOrder[0]).toBe(22)
 
   sendState({ ...menu, sessionState: 3, windowToken: 3 }, environment)
 

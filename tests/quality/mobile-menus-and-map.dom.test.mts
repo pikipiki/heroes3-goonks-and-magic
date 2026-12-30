@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { screen, within } from 'storybook/test'
 import { localeSession } from '../../web/locale-state.mjs'
@@ -13,13 +14,16 @@ import {
 } from './mobile-user-fixtures.mts'
 import { closeGame, openGame } from './mobile-game-fixtures.mts'
 
-let env
-let root
-let navigation
-let scene
-let player
+import type { GameFixture } from './mobile-game-fixtures.mts'
 
-const act = (name) => player.choose(navigation, name)
+let env: GameFixture['env']
+let root: GameFixture['root']
+let navigation: GameFixture['navigation']
+let scene: GameFixture['scene']
+let player: GameFixture['player']
+
+const act: (name: string) => Promise<void> = (name) =>
+  player.choose(navigation, name)
 
 beforeAll(async () => {
   ;({ env, root, navigation, scene, player } = await openGame())
@@ -48,7 +52,7 @@ it.each([
     exchange: 'Use Exchange to transfer items or troops.',
     preview: 'Tap a hex to preview the path, then tap it again to move.',
   },
-])(
+] satisfies (Record<string, string> & { language: 'en' | 'fr' })[])(
   'announces the native turn, remaining time and route in $language',
   ({ language, waiting, route, routeWithoutDuration, preview, exchange }) => {
     const previousLanguage = localeSession.language
@@ -103,7 +107,7 @@ it.each([
 )
 
 const menuButtons = () =>
-  within(scene.parentElement)
+  within(required(scene.parentElement, 'menu'))
     .queryAllByRole('button')
     .map((button) => button.textContent)
 
@@ -353,7 +357,9 @@ it('ends only the active turn and restores the map from the world view', async (
   command.mockClear()
 
   const endTurn = () =>
-    within(navigation).getByRole('button', { name: 'Fin tour' })
+    within(navigation).getByRole<HTMLButtonElement>('button', {
+      name: 'Fin tour',
+    })
 
   expect(endTurn().disabled).toBe(true)
 
@@ -402,7 +408,7 @@ it('centers directly on a single castle and waits for a choice when there are tw
     'Brettonia',
   ])
 
-  await player.pressKey(towns[1])
+  await player.pressKey(required(towns[1], 'second town'))
 
   expect(command).toHaveBeenCalledExactlyOnceWith(56, 1, 0, 0, 0, 0)
   expect(root.dataset.sheet).not.toBe('town-focus')

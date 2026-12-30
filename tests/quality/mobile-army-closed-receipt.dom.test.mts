@@ -1,12 +1,19 @@
+import { required } from '../../src/browser/required-value.mts'
 import { screen } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { sendState } from './mobile-fixtures.mts'
 import { closeGame, openGame } from './mobile-game-fixtures.mts'
 import { armySlot, playerControls } from './mobile-user-fixtures.mts'
 
-let environment
-let navigation
-let navigationArea
+import type { GameFixture } from './mobile-game-fixtures.mts'
+import type {
+  ArmyUnit,
+  TownSnapshot,
+} from './mobile-army-closed-receipt.dom.test.types.mts'
+
+let environment: GameFixture['env']
+let navigation: GameFixture['player']
+let navigationArea: GameFixture['navigation']
 
 beforeAll(async () => {
   const game = await openGame()
@@ -24,7 +31,7 @@ const openArmy = async () => {
   return screen.getByRole('dialog')
 }
 
-const transferAll = (panel) =>
+const transferAll: (panel: HTMLElement) => Promise<void> = (panel) =>
   playerControls(panel).press('Tout transférer : Garnison → Catherine')
 
 it.each([
@@ -34,7 +41,7 @@ it.each([
   'forgets the $name receipt when its panel closes',
   async ({ name, expected }) => {
     const unit = { id: 1, name: 'Piquier', count: 8 }
-    const state = {
+    const state: TownSnapshot = {
       mode: 'town',
       turn: true,
       armyTownId: 7,
@@ -55,8 +62,12 @@ it.each([
     if (name === 'bulk transfer') {
       await transferAll(panel)
     } else {
-      await panelControls.user.click(armySlot('Garnison', 1))
-      await panelControls.user.click(armySlot('Catherine', 3))
+      await panelControls.user.click(
+        required(armySlot('Garnison', 1), 'army slot'),
+      )
+      await panelControls.user.click(
+        required(armySlot('Catherine', 3), 'army slot'),
+      )
     }
 
     expect(command).toHaveBeenCalledExactlyOnceWith(...expected)
@@ -73,7 +84,13 @@ it.each([
     await openArmy()
     sendState(state, environment)
 
-    expect(armySlot('Garnison', 1).disabled).toBe(false)
+    const reopenedSlot = armySlot('Garnison', 1)
+
+    if (!(reopenedSlot instanceof HTMLButtonElement)) {
+      throw new Error('Missing garrison button')
+    }
+
+    expect(reopenedSlot.disabled).toBe(false)
     expect(screen.queryByText(/^Aucun changement confirmé/u)).toBeNull()
 
     await panelControls.press('Fermer')
@@ -87,7 +104,7 @@ it.each([
   'clears the $name receipt when the native reply is synchronous',
   async ({ name, expected, position }) => {
     const unit = { id: 1, name: 'Piquier', count: 8 }
-    const state = {
+    const state: TownSnapshot = {
       mode: 'town',
       turn: true,
       armyTownId: 7,
@@ -108,20 +125,27 @@ it.each([
     const receipt = structuredClone(state)
 
     receipt.armies[0].slots[0] = null
-    receipt.armies[1].slots = Array(position + 1).fill(null)
+    receipt.armies[1].slots = Array<ArmyUnit | null>(position + 1).fill(null)
     receipt.armies[1].slots[position] = unit
     command.mockImplementationOnce(() => sendState(receipt, environment))
 
     if (name === 'bulk transfer') {
       await transferAll(panel)
     } else {
-      await panelControls.user.click(armySlot('Garnison', 1))
-      await panelControls.user.click(armySlot('Catherine', 3))
+      await panelControls.user.click(
+        required(armySlot('Garnison', 1), 'army slot'),
+      )
+      await panelControls.user.click(
+        required(armySlot('Catherine', 3), 'army slot'),
+      )
     }
 
     expect(command).toHaveBeenCalledExactlyOnceWith(...expected)
     expect(panel.hasAttribute('aria-busy')).toBe(false)
-    expect(armySlot('Catherine', position + 1).textContent).toContain('Piquier')
+
+    const received = required(armySlot('Catherine', position + 1), 'moved unit')
+
+    expect(received.textContent).toContain('Piquier')
 
     vi.advanceTimersByTime(8000)
     sendState(receipt, environment)
@@ -133,7 +157,7 @@ it.each([
 )
 
 it('releases the army and reports an unconfirmed transfer or move at the same moment', async () => {
-  const state = {
+  const state: TownSnapshot = {
     mode: 'town',
     turn: true,
     armyTownId: 7,
@@ -147,7 +171,7 @@ it('releases the army and reports an unconfirmed transfer or move at the same mo
     ],
   }
 
-  const publishAfter = (milliseconds) => {
+  const publishAfter: (milliseconds: number) => void = (milliseconds) => {
     vi.advanceTimersByTime(milliseconds)
     sendState(state, environment)
   }
@@ -166,7 +190,14 @@ it('releases the army and reports an unconfirmed transfer or move at the same mo
   publishAfter(7999)
 
   expect(panel.getAttribute('aria-busy')).toBe('true')
-  expect(armySlot('Garnison', 1).disabled).toBe(true)
+
+  const busySlot = armySlot('Garnison', 1)
+
+  if (!(busySlot instanceof HTMLButtonElement)) {
+    throw new Error('Missing garrison button')
+  }
+
+  expect(busySlot.disabled).toBe(true)
   expect(screen.queryByText(/^Aucun changement confirmé/u)).toBeNull()
 
   publishAfter(1)
@@ -174,12 +205,14 @@ it('releases the army and reports an unconfirmed transfer or move at the same mo
   expect(panel.hasAttribute('aria-busy')).toBe(false)
   expect(screen.getByText(/Vérifie les emplacements disponibles/u)).toBeTruthy()
 
-  await user.click(armySlot('Garnison', 1))
+  await user.click(required(armySlot('Garnison', 1), 'army slot'))
   publishAfter(8000)
 
-  expect(armySlot('Garnison', 1).getAttribute('aria-pressed')).toBe('true')
+  const selected = required(armySlot('Garnison', 1), 'selected slot')
 
-  await user.click(armySlot('Catherine', 4))
+  expect(selected.getAttribute('aria-pressed')).toBe('true')
+
+  await user.click(required(armySlot('Catherine', 4), 'army slot'))
 
   expect(command).toHaveBeenLastCalledWith(10, 0, 0, 1, 3, 0)
 

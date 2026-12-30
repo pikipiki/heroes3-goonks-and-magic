@@ -1,14 +1,17 @@
+import { required } from '../../src/browser/required-value.mts'
 import { screen, within } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
 import { sendState } from './mobile-fixtures.mts'
 import { closeGame, openGame } from './mobile-game-fixtures.mts'
 
-let environment
-let application
-let player
+import type { GameFixture } from './mobile-game-fixtures.mts'
 
-async function receive(state) {
+let environment: GameFixture['env']
+let application: GameFixture['root']
+let player: GameFixture['player']
+
+async function receive(state: object): Promise<void> {
   sendState(state, environment)
   await vi.advanceTimersByTimeAsync(0)
 }
@@ -18,9 +21,10 @@ const start = () => player.button(/^(?:Start adventure|Load game)$/u)
 const mapCard = () =>
   player.button(/(?:Browse maps|Choose save) ›$|Please wait…$/u)
 
-const setting = (control) => control.closest('[aria-busy]')
+const setting: (control: HTMLElement) => Element = (control) =>
+  required(control.closest('[aria-busy]'), 'setting')
 
-async function pickFrom(card, name) {
+async function pickFrom(card: HTMLElement, name: RegExp): Promise<void> {
   await player.user.click(card)
   await vi.advanceTimersByTimeAsync(100)
   await player.user.click(
@@ -92,7 +96,8 @@ it('waits for the native difficulty and faction receipts independently', async (
 
   await receive(lobby)
 
-  const hard = () => screen.getByRole('radio', { name: 'Hard' })
+  const hard = () =>
+    screen.getByRole<HTMLInputElement>('radio', { name: 'Hard' })
 
   const castle = () => player.button(/^Starting faction/u)
 
@@ -158,7 +163,10 @@ it('keeps the random map form on screen during native hotseat setup', async () =
 
   await player.press(/^Increase Human players/u)
 
-  const humans = player.button(/^Increase Human players/u).parentElement
+  const humans = required(
+    player.button(/^Increase Human players/u).parentElement,
+    'human player controls',
+  )
 
   expect(within(humans).getByRole('status').textContent).toMatch(/^2/u)
 
@@ -220,15 +228,19 @@ it('keeps the save picker usable after an automatic save cannot be deleted', asy
 
   const dialog = () => screen.queryByRole('dialog')
 
-  const answer = (name) =>
-    player.user.click(within(dialog()).getByRole('button', { name }))
+  const answer: (name: string) => Promise<void> = (name) =>
+    player.user.click(
+      within(required(dialog(), 'dialog')).getByRole('button', { name }),
+    )
 
   try {
     await player.user.click(removeSave)
     await answer('Delete')
     await vi.advanceTimersByTimeAsync(500)
 
-    expect(dialog().textContent).toContain('Could not delete this autosave.')
+    const failure = required(dialog(), 'failure')
+
+    expect(failure.textContent).toContain('Could not delete this autosave.')
     expect(runtime.FS.unlink).toHaveBeenCalledExactlyOnceWith(
       expect.stringMatching(/\/goonk-auto\.vsgm1$/),
     )
@@ -312,7 +324,7 @@ it('offers a single restart for a stalled menu launch once the game is visible a
 
   vi.advanceTimersByTime(500)
 
-  const restart = await screen.findByRole('button', {
+  const restart = await screen.findByRole<HTMLButtonElement>('button', {
     name: 'Restart and try again',
   })
   const assign = vi.fn()
