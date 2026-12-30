@@ -2268,3 +2268,13 @@ passe une demande recalibrée sur dix suites non soumises dans les
 archives examinées. Sa référence compte 58 cas réussis. Le registre
 et les contrôles conservent leurs règles. Rejouer le reçu et publier
 le résultat du pilote avant toute reprise de grosse vague.
+
+Le pilote a terminé. Son reçu est authentifié et contient dix réponses.
+Six réponses déclarent un blocage de contrat, de valeur optionnelle ou
+de double de navigateur, et une atteint la limite de génération. Deux
+propositions échouent au typage strict, dont une aussi au lint, et la
+dernière échoue au lint. Le résultat est de 0 port accepté sur 10.
+La limite de 40 minutes est vérifiée sur le workflow réellement lancé.
+Les grosses vagues restent suspendues. Poursuivre localement les
+contrats qui débloquent plusieurs tests. La préparation reste à
+65 ports et `main` à 1043 fichiers JavaScript actifs.

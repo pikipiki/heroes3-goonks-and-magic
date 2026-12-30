@@ -29,9 +29,10 @@ déjà intégré sur la branche de préparation. Le
 et les [corrections finales](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52671957244)
 ont des reçus authentifiés et rejoués. Les grosses vagues sont
 suspendues. Le [pilote de dix fichiers](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52673686743)
-tourne sur `ubuntu-latest` avec une limite de 40 minutes et huit
-appels simultanés. Il a 58 cas de référence verts. Rejouer le pilote
-au reçu avant de décider de la suite. Poursuivre la passe locale.
+a terminé sur `ubuntu-latest` avec une limite de 40 minutes et huit
+appels simultanés. Son reçu est authentifié. Aucun des dix fichiers
+ne passe les portes de conversion. Les 58 cas de référence restent
+verts. Poursuivre le typage des contrats partagés et les ports locaux.
 La branche des vagues `migration/zero-js-tools-ready-261229` pointe sur
 `bf48ba545`. Les types des
 fixtures réduisent de 657 les diagnostics sur 27 suites mobiles. Les
