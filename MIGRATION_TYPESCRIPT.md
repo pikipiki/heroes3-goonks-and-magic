@@ -1,8 +1,8 @@
 # Point de reprise du 30 décembre
 
-La préparation P08/P09 est sur `migration/zero-js-prochain-sur-publication-261230` à `1e09c13805eaf3ace973e646ce4a6b0a78f3a4ce`. Elle compte 128 conversions vérifiées et 915 fichiers JavaScript actifs. Sur `main`, la publication vérifiée est `ea4532190`, avec 1 043 fichiers actifs.
+La préparation P08/P09 est sur `migration/zero-js-prochain-sur-publication-261230` à `f76a5103abfcf5b6ea482e2d77beaa0a570e8a90`. Elle compte 143 conversions vérifiées et 900 fichiers JavaScript actifs. Sur `main`, la publication vérifiée est `ea4532190`, avec 1 043 fichiers actifs.
 
-Le pilote recalibré termine à 8 sur 20, avec 33 tests et 2 315 assertions préservés. Un nouveau pilote de 20 sources distinctes est en cours avec le garde réutilisable. [Nouveau pilote](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52702230855)
+Le pilote recalibré termine à 8 sur 20. Le suivant valide 2 fichiers, 12 cas et 153 assertions au premier envoi. La correction des 18 autres est en cours avec le seuil de 10 sur 20. [Suivi de la correction](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52706007708)
 
 Le premier pilote corrigé clôture à six fichiers sur 20, avec 17 tests et 218 appels à `expect` identiques. Le pilote recalibré est en cours. Les vagues de 50 attendent dix réussites. Les deux stories TSX ont les mêmes identifiants, 10 cas et 72 assertions. G0 passe et le contrôle de commentaires C++ est couvert à 100  0x0p+0ux quatre mesures.
 

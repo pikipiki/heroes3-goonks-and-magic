@@ -2293,3 +2293,13 @@ pilote terminé reste à 8 sur 20. Le suivant 52702230855 est en cours
 et reprend les vagues à 10 sur 20. Suivre le registre de la branche
 de préparation et attendre le regroupement prévu avant qualification.
 Le brouillon du serveur de catalogue reste préservé en local.
+
+## Relais des 143 conversions
+
+La branche de préparation est confirmée à `f76a5103abfcf5b6ea482e2d77beaa0a570e8a90`, avec 900 JavaScript
+actifs. Son contrôle TypeScript et son lint complet passent. Le
+contrôle des commentaires garde les 908 empreintes depuis
+`ea4532190`. La matrice des parcours et les assertions Node ont
+aussi été rejouées. La première correction du troisième pilote
+est en cours sur 52706007708. Attendre le rapprochement et
+rejouer les résultats prouvés avant de regrouper la qualification.
