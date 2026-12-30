@@ -2893,3 +2893,16 @@ déclarations temporaires remplacées par leur source TypeScript.
 Elles sont retirées du périmètre versionné et conservées avec les
 preuves locales. Le témoin des signatures garde ses contrôles avec
 la déclaration encore active de la fixture mobile.
+
+Les deux dernières reprises locales couvrent les gestes de la
+carte et l’introduction de campagne. Elles gardent 11 cas et
+234 assertions. Le harnais reconnaît une garde sur un double
+Vitest uniquement avec l’import connu. Il conserve aussi l’ordre
+d’évaluation quand deux gardes validées contrôlent une même
+valeur. Le regroupement atteint 145 ports et laisse 898 fichiers
+JavaScript actifs. Ce volume entre dans l’objectif d’environ
+150 ports pour lancer le précontrôle exact, puis la qualification
+si ce premier contrôle passe. Le suivi des chemins CLI reconnaît
+le chemin relatif résolu avec `fileURLToPath` et `import.meta.url`.
+Il laisse intacts les chemins dont les liaisons sont masquées.
+Les 145 renommages sont reconnus face à la version publiée.

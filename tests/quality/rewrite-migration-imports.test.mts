@@ -76,3 +76,30 @@ other.doMock('./fixture.mjs')`
   expect(text).toContain("other.doMock('./fixture.mjs')")
   expect(sameErasedModule(source, text, approvals)).toBe(true)
 })
+
+test('moves a local CLI path resolved through the imported Node URL converter', () => {
+  const source = `import { fileURLToPath as localPath } from 'node:url'
+const script = localPath(new URL('./fixture.mjs', import.meta.url))
+const label = new URL('./fixture.mjs', import.meta.url)
+function check(URL) { return localPath(new URL('./fixture.mjs', import.meta.url)) }
+function convert(localPath) { return localPath(new URL('./fixture.mjs', import.meta.url)) }`
+  const suite = resolve('tests/example.test.mts')
+  const moves = new Map([
+    [resolve('tests/fixture.mjs'), resolve('tests/fixture.mts')],
+  ])
+
+  const { text } = rewriteMigrationImports(suite, source, moves)
+
+  expect(text).toContain(
+    "const script = localPath(new URL('./fixture.mts', import.meta.url))",
+  )
+  expect(text).toContain(
+    "const label = new URL('./fixture.mjs', import.meta.url)",
+  )
+  expect(text).toContain(
+    "function check(URL) { return localPath(new URL('./fixture.mjs', import.meta.url)) }",
+  )
+  expect(text).toContain(
+    "function convert(localPath) { return localPath(new URL('./fixture.mjs', import.meta.url)) }",
+  )
+})

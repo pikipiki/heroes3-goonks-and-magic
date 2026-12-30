@@ -984,7 +984,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-campaign-intro.dom.test.mjs",
+            "file": "tests/quality/mobile-campaign-intro.dom.test.mts",
             "test": "gives the campaign introduction the native video frame before restoring the adventure map"
           }
         ]
@@ -1011,7 +1011,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-campaign-intro.dom.test.mjs",
+            "file": "tests/quality/mobile-campaign-intro.dom.test.mts",
             "test": "gives the campaign introduction the native video frame before restoring the adventure map"
           }
         ]
@@ -1607,7 +1607,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-map-gesture-owner.dom.test.mjs",
+            "file": "tests/quality/mobile-map-gesture-owner.dom.test.mts",
             "test": "cancels the map contact when the canvas collapses before release"
           }
         ]

@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import { screen } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
@@ -10,10 +11,16 @@ import {
   setElementSize,
 } from './mobile-fixtures.mjs'
 
-let environment
-let scene
-let fingers
-let user
+interface MobileSceneDouble extends HTMLCanvasElement {
+  setPointerCapture: ((pointerId: number) => void) & {
+    mockClear?: () => void
+  }
+}
+
+let environment: ReturnType<typeof installMobileEnv>
+let scene: MobileSceneDouble
+let fingers: ReturnType<typeof touchGestures>
+let user: ReturnType<typeof setupUser>
 
 beforeAll(async () => {
   vi.useFakeTimers()
@@ -25,7 +32,7 @@ beforeAll(async () => {
   scene = mobileScene()
   setElementSize(root, 390, 844)
   setElementSize(scene, 390, 620, 48, 0)
-  scene.setPointerCapture = vi.fn()
+  scene.setPointerCapture = vi.fn<(pointerId: number) => void>()
   user = setupUser()
   fingers = touchGestures(user, scene)
 })
@@ -41,12 +48,12 @@ afterAll(() => {
 
 const height = 224
 
-async function tapMap() {
+async function tapMap(): Promise<void> {
   await fingers.press(200, height, 'TouchC')
   await fingers.release(200, height, 'TouchC')
 }
 
-it.each(['release', 'cancel'])(
+it.each<'release' | 'cancel'>(['release', 'cancel'])(
   'ignores a %s from a finger that started outside the scene',
   async (unrelated) => {
     sendState({ mode: 'menu' }, environment)
@@ -86,7 +93,7 @@ it.each(['release', 'cancel'])(
   },
 )
 
-it.each(['move', 'release'])(
+it.each<'move' | 'release'>(['move', 'release'])(
   'discards a contact when the viewport changes before %s',
   async (nextEvent) => {
     sendState({ mode: 'menu' }, environment)
@@ -244,6 +251,11 @@ it('cancels the map contact when the canvas collapses before release', async () 
 
     pointer.mockClear()
     pan.mockClear()
+
+    if (scene.setPointerCapture.mockClear === undefined) {
+      throw new Error('Missing pointer capture mock clear')
+    }
+
     scene.setPointerCapture.mockClear()
 
     renderedHeight = 0
@@ -286,16 +298,27 @@ it('opens the native map context action from the overview without panning', asyn
   const pointer = environment.runtime._vcmiMobilePointer
   const mapOverview = { rect: { x: 610, y: 26, w: 144, h: 144 } }
   const overviewName = /^(?:Vue d’ensemble|Map overview|Town overview)/u
-  const browserMenu = vi.fn((event) => event.defaultPrevented)
+  const browserMenu = vi.fn<(event: Event) => boolean>(
+    (event) => event.defaultPrevented,
+  )
 
   window.addEventListener('contextmenu', browserMenu)
 
-  const openContext = async () => {
+  const openContext = async (): Promise<boolean> => {
     const overview = screen.getByLabelText(overviewName)
 
     await setupUser().pointer({ keys: '[MouseRight]', target: overview })
 
-    return browserMenu.mock.results.at(-1).value
+    const acceptedMenu: unknown = required(
+      browserMenu.mock.results.at(-1),
+      'browser menu result',
+    ).value
+
+    if (typeof acceptedMenu !== 'boolean') {
+      throw new Error('Expected the browser menu decision')
+    }
+
+    return acceptedMenu
   }
 
   try {

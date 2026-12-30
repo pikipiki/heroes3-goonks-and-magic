@@ -13067,11 +13067,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-campaign-intro.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/mobile-commander-dialog.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -13114,11 +13109,6 @@
     "role": "active_test"
   },
   "tests/quality/mobile-map-accessibility.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/mobile-map-gesture-owner.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -20920,6 +20910,30 @@
       "candidateSha256": "e0288e280c39f76a274ab67386aec6c1023a86031ad8d37e5315139fbfc68447",
       "tests": 6,
       "assertionTraceSha256": "7fd06c3df986f83247b0e9444ae4364cebefb919adf7f54b25816550f57e9fcf"
+    }
+  },
+  "tests/quality/mobile-map-gesture-owner.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/mobile-map-gesture-owner.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "c932b594693e87dda10492474fbc528b7ff674311d0f3a865c00649ecd19874a",
+      "candidateSha256": "dc4de15792953988feb45e020268f26cff77b42aa0593e973465c4a91f74d7a6",
+      "tests": 10,
+      "assertionTraceSha256": "88ab10b8e7f5d70caeae17de9920f9dd9bc531421bfb8729664e97b76b2b009b"
+    }
+  },
+  "tests/quality/mobile-campaign-intro.dom.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/mobile-campaign-intro.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "9a619504be926245cd8b1bc31601fc2fbf24dac6cf5e401d8d937f7b609b09a9",
+      "candidateSha256": "ceeabc9583e8c97167cf30e471e8760339423026ed84e38f8d73ceb054f49287",
+      "tests": 1,
+      "assertionTraceSha256": "01b81c127ab9944a3e941391b3e7062cea748742dc94c29fca68ae4ba04b0684"
     }
   }
 }

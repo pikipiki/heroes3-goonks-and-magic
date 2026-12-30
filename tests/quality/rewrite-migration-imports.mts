@@ -8,6 +8,7 @@ import type {
   Node,
   SourceFile,
   StringLiteral,
+  Symbol,
   TypeChecker,
 } from 'typescript'
 
@@ -21,10 +22,10 @@ interface Replacement {
 const MOCK_CHECKERS = new WeakMap<SourceFile, TypeChecker>()
 const MOCK_OPTIONS = { allowJs: true, noLib: true, noResolve: true, types: [] }
 
-function importedMockBinding(
+function bindingFor(
   identifier: Identifier,
   source: SourceFile,
-): boolean {
+): Symbol | undefined {
   let checker = MOCK_CHECKERS.get(source)
   if (checker === undefined) {
     const host = typescript.createCompilerHost(MOCK_OPTIONS)
@@ -36,9 +37,7 @@ function importedMockBinding(
     MOCK_CHECKERS.set(source, checker)
   }
 
-  const binding = checker.getSymbolAtLocation(identifier)
-
-  return binding?.declarations?.some(typescript.isImportSpecifier) === true
+  return checker.getSymbolAtLocation(identifier)
 }
 
 export function vitestFixtureSpecifier(
@@ -91,11 +90,89 @@ export function vitestFixtureSpecifier(
     return undefined
   }
 
-  if (deferredMock && !importedMockBinding(expression, source)) {
+  const binding = deferredMock ? bindingFor(expression, source) : undefined
+  const importedBinding = binding?.declarations?.some(
+    typescript.isImportSpecifier,
+  )
+  if (deferredMock && !importedBinding) {
     return undefined
   }
 
   return node.arguments[0]
+}
+
+function importedFileUrlConverter(
+  identifier: Identifier,
+  source: SourceFile,
+): boolean {
+  const binding = bindingFor(identifier, source)
+  const [specifier] = binding?.declarations ?? []
+  if (!specifier || !typescript.isImportSpecifier(specifier)) {
+    return false
+  }
+
+  const clause = specifier.parent.parent
+  const path = clause.parent.moduleSpecifier
+  const imported = specifier.propertyName ?? specifier.name
+  const nativeModule =
+    typescript.isStringLiteral(path) && path.text === 'node:url'
+  const valueBinding = !clause.isTypeOnly && !specifier.isTypeOnly
+
+  return nativeModule && valueBinding && imported.text === 'fileURLToPath'
+}
+
+function moduleUrl(expression: Expression): boolean {
+  if (
+    !typescript.isPropertyAccessExpression(expression) ||
+    expression.name.text !== 'url'
+  ) {
+    return false
+  }
+
+  const { expression: meta } = expression
+
+  return (
+    typescript.isMetaProperty(meta) &&
+    meta.keywordToken === typescript.SyntaxKind.ImportKeyword &&
+    meta.name.text === 'meta'
+  )
+}
+
+function fileUrlSpecifier(
+  node: Node,
+  source: SourceFile,
+): Expression | undefined {
+  if (
+    !typescript.isNewExpression(node) ||
+    !typescript.isIdentifier(node.expression)
+  ) {
+    return undefined
+  }
+
+  const { parent } = node
+  if (!typescript.isCallExpression(parent) || parent.arguments[0] !== node) {
+    return undefined
+  }
+
+  const oneArgument = parent.arguments.length === 1
+  const globalConstructor =
+    node.expression.text === 'URL' && !bindingFor(node.expression, source)
+  if (!oneArgument || !globalConstructor) {
+    return undefined
+  }
+
+  const converter = parent.expression
+  const nativeConverter =
+    typescript.isIdentifier(converter) &&
+    importedFileUrlConverter(converter, source)
+  const [filename, base] = node.arguments ?? []
+  const hasArguments = filename && base && node.arguments?.length === 2
+  const relativeModule = hasArguments && moduleUrl(base)
+  if (!nativeConverter || !relativeModule) {
+    return undefined
+  }
+
+  return filename
 }
 
 function importedPath(node: Node, source: SourceFile): Expression | undefined {
@@ -113,7 +190,7 @@ function importedPath(node: Node, source: SourceFile): Expression | undefined {
     return node.arguments[0]
   }
 
-  return vitestFixtureSpecifier(node, source)
+  return vitestFixtureSpecifier(node, source) ?? fileUrlSpecifier(node, source)
 }
 
 function replacement(

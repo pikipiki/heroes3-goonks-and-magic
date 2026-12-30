@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import { screen } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
@@ -8,7 +9,7 @@ import {
 } from './mobile-fixtures.mjs'
 import { closeGame, openGame } from './mobile-game-fixtures.mjs'
 
-let environment
+let environment: Awaited<ReturnType<typeof openGame>>['env']
 
 afterEach(() => closeGame(environment))
 
@@ -21,7 +22,14 @@ it('gives the campaign introduction the native video frame before restoring the 
 
   const overview = () => screen.queryByLabelText(/de la carte|map overview/iu)
 
-  const scenePaint = scene.getContext('2d').drawImage
+  if (!(scene instanceof HTMLCanvasElement)) {
+    throw new Error('Expected fixture element')
+  }
+
+  const scenePaint = required(
+    scene.getContext('2d'),
+    'map drawing context',
+  ).drawImage
   const engine = environment.runtime._vcmiMobileCommand
 
   setElementSize(root, 390, 844)
@@ -30,6 +38,10 @@ it('gives the campaign introduction the native video frame before restoring the 
 
   expect(scenePaint).toHaveBeenCalled()
   expect(overview()).toBeTruthy()
+
+  if (!vi.isMockFunction(scenePaint)) {
+    throw new Error('Missing canvas drawing mock')
+  }
 
   scenePaint.mockClear()
   sendState(
@@ -41,13 +53,24 @@ it('gives the campaign introduction the native video frame before restoring the 
 
   const video = introduction()
 
+  if (!(video instanceof HTMLCanvasElement)) {
+    throw new Error('Expected fixture element')
+  }
+
   setElementSize(video, 300, 240)
   vi.advanceTimersByTime(450)
   environment.runFrame(500)
 
   expect(overview()).toBeNull()
   expect(scenePaint).not.toHaveBeenCalled()
-  expect(video.getContext('2d').drawImage).toHaveBeenLastCalledWith(
+
+  const videoContext = video.getContext('2d')
+
+  if (videoContext === null) {
+    throw new Error('Missing campaign drawing context')
+  }
+
+  expect(videoContext.drawImage).toHaveBeenLastCalledWith(
     environment.canvas,
     120,
     80,

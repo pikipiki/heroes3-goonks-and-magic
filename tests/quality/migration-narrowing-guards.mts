@@ -1,7 +1,10 @@
 import typescript from 'typescript'
 
 import { erasedModuleDifference } from './check-erased-module.mts'
-import { additionalGuardAliasEdits } from './migration-guard-aliases.mts'
+import {
+  additionalGuardAliasEdits,
+  checksVitestMock,
+} from './migration-guard-aliases.mts'
 import {
   restoredArrowExpression,
   unwrappedBranchEdits,
@@ -130,6 +133,10 @@ function narrowingCondition(expression: Expression, negated = false): boolean {
     return validNegation && narrowingCondition(expression.operand, true)
   }
 
+  if (negated && checksVitestMock(expression, reference)) {
+    return true
+  }
+
   return (
     typescript.isBinaryExpression(expression) &&
     binaryCheck(expression, negated)
@@ -238,7 +245,19 @@ export function guardedMigrationDifference(
   const priorGuards = guardNodes(original).map((guard) =>
     printer.printNode(typescript.EmitHint.Unspecified, guard, original),
   )
-  const proposed = parseSource(after)
+  const withSharedGuards = parseSource(after)
+  const sharedGuards = additionalRequiredGuardEdits(
+    original,
+    withSharedGuards,
+    target,
+    insideAssertion,
+  )
+  const withoutSharedGuards = applyGuardEdits(after, sharedGuards)
+  if (withoutSharedGuards === undefined) {
+    return originalDifference
+  }
+
+  const proposed = parseSource(withoutSharedGuards)
   const newGuards = guardNodes(proposed).filter((guard) => {
     const source = printer.printNode(
       typescript.EmitHint.Unspecified,
@@ -277,14 +296,7 @@ export function guardedMigrationDifference(
 
     return [strip, ...aliases]
   })
-  const sharedGuards = additionalRequiredGuardEdits(
-    original,
-    proposed,
-    target,
-    insideAssertion,
-  )
-  edits.push(...sharedGuards)
-  const withoutGuards = applyGuardEdits(after, edits)
+  const withoutGuards = applyGuardEdits(withoutSharedGuards, edits)
   if (withoutGuards === undefined) {
     return originalDifference
   }
@@ -295,7 +307,10 @@ export function guardedMigrationDifference(
   }
 
   const branches = unwrappedBranchEdits(selected)
-  const unwrapped = applyGuardEdits(after, [...edits, ...branches])
+  const unwrapped = applyGuardEdits(withoutSharedGuards, [
+    ...edits,
+    ...branches,
+  ])
 
   return unwrapped === undefined
     ? difference

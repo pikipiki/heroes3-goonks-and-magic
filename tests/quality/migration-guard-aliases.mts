@@ -26,9 +26,18 @@ function identifiers(root: Node, name: string): typescript.Identifier[] {
   return matches
 }
 
-function importedVitestExpect(root: SourceFile): boolean {
-  const expectNames = identifiers(root, 'expect')
-  const bindings = expectNames.filter((name) =>
+function callsNamedMethod(name: typescript.Identifier): boolean {
+  const { parent } = name
+  const access =
+    typescript.isPropertyAccessExpression(parent) && parent.expression === name
+  const invoked = access && typescript.isCallExpression(parent.parent)
+
+  return invoked && parent.parent.expression === parent
+}
+
+function trustedVitestImport(root: SourceFile, symbol: string): boolean {
+  const names = identifiers(root, symbol)
+  const bindings = names.filter((name) =>
     typescript.isImportSpecifier(name.parent),
   )
   const [binding] = bindings
@@ -52,12 +61,14 @@ function importedVitestExpect(root: SourceFile): boolean {
     return false
   }
 
-  return expectNames.every((name) => {
+  return names.every((name) => {
     const parent = name.parent
     const directCall =
       typescript.isCallExpression(parent) && parent.expression === name
 
-    return binding === name || directCall
+    const knownReference = binding === name || directCall
+
+    return knownReference || callsNamedMethod(name)
   })
 }
 
@@ -91,14 +102,39 @@ function importedNodeAssert(root: SourceFile): boolean {
     const { parent } = name
     const directCall =
       typescript.isCallExpression(parent) && parent.expression === name
-    const access =
-      typescript.isPropertyAccessExpression(parent) &&
-      parent.expression === name
-    const invoked = access && typescript.isCallExpression(parent.parent)
-    const methodCall = invoked && parent.parent.expression === parent
 
-    return directCall || methodCall
+    return directCall || callsNamedMethod(name)
   })
+}
+
+export function checksVitestMock(
+  expression: Expression,
+  isReference: (expression: Expression) => boolean,
+): boolean {
+  if (
+    !typescript.isCallExpression(expression) ||
+    typescript.isOptionalChain(expression)
+  ) {
+    return false
+  }
+
+  const method = expression.expression
+  const access = typescript.isPropertyAccessExpression(method)
+  if (!access || method.name.text !== 'isMockFunction') {
+    return false
+  }
+
+  const receiver = method.expression
+  const [value] = expression.arguments
+  const usesVitest = typescript.isIdentifier(receiver) && receiver.text === 'vi'
+  const checksReference = expression.arguments.length === 1 && value
+  if (!usesVitest || !checksReference) {
+    return false
+  }
+
+  return (
+    isReference(value) && trustedVitestImport(expression.getSourceFile(), 'vi')
+  )
 }
 
 function trustedAssertionCall(
@@ -241,7 +277,7 @@ function singleEarlyUse(
   }
 
   const expression = statementValue(next)
-  const trustedExpect = importedVitestExpect(proposed)
+  const trustedExpect = trustedVitestImport(proposed, 'expect')
   const trustedAssert = importedNodeAssert(proposed)
   const firstUsage =
     expression && firstValue(expression, trustedExpect, trustedAssert)

@@ -136,6 +136,23 @@ test('allows checking the first value spread inside a Vitest expectation', () =>
   expect(guardedMigrationDifference(source, candidate)).toBeUndefined()
 })
 
+test('keeps guarding the first argument when another assertion uses expect.any', () => {
+  const source = `
+    import { expect } from 'vitest'
+    expect(readRow()[3]).toBe(expected)
+    expect(pointer).toHaveBeenCalledWith(expect.any(Number))
+  `
+  const candidate = `
+    import { expect } from 'vitest'
+    const result = readRow()
+    if (result === undefined) { throw new Error('Missing fixture row') }
+    expect(result[3]).toBe(expected)
+    expect(pointer).toHaveBeenCalledWith(expect.any(Number))
+  `
+
+  expect(guardedMigrationDifference(source, candidate)).toBeUndefined()
+})
+
 test('rejects moving a guarded value ahead of an earlier array element', () => {
   const source = `
     import { expect } from 'vitest'
@@ -245,6 +262,24 @@ test('rejects an alias whose original binding could be shadowed', () => {
   ).toBeDefined()
 })
 
+test('allows a shared guard within a checked first value', () => {
+  const source = `
+    function selected() { return notices.at(-1).value }
+  `
+  const candidate = `
+    import { required } from '../../src/browser/required-value.mts'
+    function selected(): boolean {
+      const result: unknown = required(notices.at(-1), 'notice').value
+      if (typeof result !== 'boolean') { throw new Error('Expected notice state') }
+      return result
+    }
+  `
+
+  expect(
+    guardedMigrationDifference(source, candidate, QUALITY_GUARD_TARGET),
+  ).toBeUndefined()
+})
+
 test('rejects moving an unapproved guard import into the original path', () => {
   expect(
     guardedMigrationDifference(
@@ -277,4 +312,24 @@ test('allows keeping a new guard inside an existing conditional branch', () => {
   `
 
   expect(guardedMigrationDifference(source, candidate)).toBeUndefined()
+})
+
+test('recognizes the Vitest mock guard without accepting a shadowed method', () => {
+  const source = `
+    import { vi } from 'vitest'
+    draw.mockClear()
+  `
+  const candidate = `
+    import { vi } from 'vitest'
+    if (!vi.isMockFunction(draw)) { throw new Error('Expected drawing mock') }
+    draw.mockClear()
+  `
+
+  expect(guardedMigrationDifference(source, candidate)).toBeUndefined()
+  expect(
+    guardedMigrationDifference(
+      source.replace("from 'vitest'", "from './fixture.mts'"),
+      candidate.replace("from 'vitest'", "from './fixture.mts'"),
+    ),
+  ).toBeDefined()
 })
