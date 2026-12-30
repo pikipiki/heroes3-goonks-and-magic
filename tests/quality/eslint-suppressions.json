@@ -5169,7 +5169,7 @@
       "count": 1
     }
   },
-  "work/browser-tests/libopfs-bridge-autopersist.mjs": {
+  "work/browser-tests/libopfs-bridge-autopersist.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 1
     }

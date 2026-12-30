@@ -1,18 +1,26 @@
 import assert from 'node:assert/strict'
 
-export async function verifyStorageAutopersist(page) {
+import type { Page } from 'playwright'
+import type { AutoPersistMount } from './libopfs-bridge-fixture.types.mts'
+
+export async function verifyStorageAutopersist(page: Page): Promise<void> {
   const result = await page.evaluate(async () => {
     const root = '/autopersist-fixture'
-    const mount = {
+    const mount: AutoPersistMount = {
       opts: { root, folder: root + '/saves', autoPersist: true },
       mountpoint: '/saves',
     }
     const bridge = window.OPFS
+
+    if (bridge === undefined) {
+      throw new Error('OPFS was not installed')
+    }
+
     const originalSync = bridge.syncfs
-    const firstPersisted = Promise.withResolvers()
-    const completed = Promise.withResolvers()
+    const firstPersisted = Promise.withResolvers<void>()
+    const completed = Promise.withResolvers<void>()
     let activeRuns = 0
-    let completeFirst
+    let completeFirst: (() => void) | undefined
 
     window.resetFakeFs()
     bridge.syncfs = (target, populate, onComplete) => {
@@ -46,12 +54,23 @@ export async function verifyStorageAutopersist(page) {
       node.stream_ops.write(stream, payload, 0, payload.length, 0, false)
       node.mtime = new Date(node.mtime.getTime() + 1000)
       node.stream_ops.close(stream)
+
+      if (completeFirst === undefined) {
+        throw new Error('Missing first persistence callback')
+      }
+
       completeFirst()
       await completed.promise
       const saved = await bridge.opfsRead(root, '/saves/checkpoint.bin', 0, 3)
+      const checkpointKey = root + '/saves/checkpoint.bin'
+
+      if (before[checkpointKey] === undefined) {
+        throw new Error('Missing persisted checkpoint')
+      }
+
       return {
         runs: activeRuns,
-        initialLength: before[root + '/saves/checkpoint.bin'].length,
+        initialLength: before[checkpointKey].length,
         idle: mount.opfsPersistState === 0,
         saved: [...saved.contents],
       }

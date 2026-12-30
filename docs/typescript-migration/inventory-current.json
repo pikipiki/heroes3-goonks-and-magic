@@ -16222,11 +16222,6 @@
       "assertionTraceSha256": "258c9145fe0e2c00e69a2a1c426fa1a01bb3a824d69a09178ce156f4c84d4320"
     }
   },
-  "work/browser-tests/libopfs-bridge-autopersist.mjs": {
-    "evidence": "work/browser-tests/libopfs-bridge-e2e.mjs:23 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "work/browser-tests/libopfs-bridge-batches.mts": {
     "evidence": "Parcours de stockage Chromium et WebKit. Nombre d’appels aux assertions conservé (1).",
     "owner": "test-fixtures",
@@ -17105,11 +17100,6 @@
   "work/browser-tests/tight-phone-layouts-e2e.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs (import), run by hand; classification evidence, execution proof separate",
     "owner": "quality",
-    "role": "active_test"
-  },
-  "work/browser-tests/touch-gestures.mjs": {
-    "evidence": "work/browser-tests/campaign-catalogue-layout-e2e.mjs (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
     "role": "active_test"
   },
   "work/browser-tests/town-army-transfer-packaged-e2e.mjs": {
@@ -22566,6 +22556,30 @@
       "originalSha256": "6800b577435eff4ace98eda9ce46431b35722105725ab1e0980692fe551eef29",
       "candidateSha256": "4321423b7d97a73550ad3de768f456a649ff70b4d9ff4e5fced1f5dc1144e733",
       "assertionTraceSha256": "bdabdcc2becbc0b2d90d835d94d13717dd941164b67758e4e905371744ffcca7"
+    }
+  },
+  "work/browser-tests/libopfs-bridge-autopersist.mts": {
+    "evidence": "Rejeu du pont libopfs sous Chromium avec 68 appels aux assertions identiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/libopfs-bridge-autopersist.mjs",
+    "guardedReplay": {
+      "originalSha256": "32a2f3d040bcf3aefc738f013871c7e89186408abe14f2453e48c164d8b6bc6c",
+      "candidateSha256": "27a36e89ad9e982b6dec94c9a10abeed9c93b865b047aa1d64b3be442277c1aa",
+      "tests": 1,
+      "assertionTraceSha256": "5813b34198f5e824180ebfa7f25ce3e3c97958522fb74c22f848b9c9a3de4f84"
+    }
+  },
+  "work/browser-tests/touch-gestures.mts": {
+    "evidence": "Rejeu Chromium et WebKit des huit parcours gelés via register-migrated-fixtures, 15319 assertions identiques et 74 paires de captures sans écart bloquant selon compareStorybookPixels.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/touch-gestures.mjs",
+    "guardedReplay": {
+      "originalSha256": "4c81a529217dbd5b2a9f80bb662e9fe8fbcf478d0d6b46a47ec38ec27c7006ee",
+      "candidateSha256": "9e8114e764140f8fa614fda1f5c035a9485807ab47bf59dbebcb0b48f7d0c892",
+      "tests": 8,
+      "assertionTraceSha256": "d153b53c465f50c06c9133f5d6ed1a34bc3ca11ce6b814c3ff45fe1dec8b88b5"
     }
   }
 }

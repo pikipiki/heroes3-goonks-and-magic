@@ -4000,3 +4000,37 @@ Les déclarations provisoires de ces trois outils ont été remplacées
 par les types stricts des sources. Les 1 063 preuves gelées sont intactes.
 La correction du cinquième groupe a démarré sur GitHub Actions.
 Poursuivre les conversions sans toucher à la branche 3D.
+
+## P08 et P09 — gestes tactiles et persistance OPFS, 30 décembre
+
+Sur `migration/p08-p09-apres-148-261230`, 51 conversions laissent
+699 fichiers actifs. Les 40 suites Vitest conservent 194 cas et
+1 044 assertions. Trois outils de test partagés sont aussi convertis.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les deux autres modules
+couvrent les gestes tactiles et la persistance OPFS. Les 487 tests ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Le pont libopfs a rejoué 68 appels aux assertions sous Chromium.
+La fixture de persistance déclare les opérations de flux utilisées.
+Le validateur reconnaît une clé fixe dans un bloc try si son préfixe
+est une constante littérale déjà déclarée dans le bloc parent direct,
+sans redéclaration locale. Les dix cas supplémentaires couvrent aussi
+les refus. Le fichier du validateur atteint 100 % sur les 53 instructions,
+58 branches, deux fonctions et 53 lignes avec V8.
+
+Les huit parcours qui importent touch-gestures sont gelés.
+Deux imports ont été modifiés le temps d’un essai local puis rétablis
+à l’octet près. Aucune modification des 1 063 archives sur la branche.
+Le rejeu final utilise les huit sources inchangées avec le résolveur
+du dépôt. Lancer les parcours via work/browser-tests/retry-browser-crash.mts
+ou avec node --import ./work/browser-tests/register-migrated-fixtures.mts.
+Un appel direct sans ce résolveur chercherait encore touch-gestures.mjs.
+Chromium et WebKit conservent 15 319 appels aux assertions par comparaison
+des traces de chaque suite. Sur 74 paires PNG, 45 sont identiques en
+octets et 29 passent le comparateur du projet sans écart bloquant.
+La préparation attend toujours une qualification groupée, Pages et Safari.
+Poursuivre les tests P09 et vérifier les résultats du cinquième groupe.

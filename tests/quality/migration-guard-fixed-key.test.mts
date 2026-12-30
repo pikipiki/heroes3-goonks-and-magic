@@ -187,3 +187,45 @@ test('keeps the awaited receiver inside a direct Node assertion', () => {
     ),
   ).toBeDefined()
 })
+
+test.each([
+  ["const root = '/files'", '', true],
+  ["init(); const other = '/files'; const root = '/files'", 'read();', true],
+  ['const {root} = configuration', '', false],
+  ["const root = '/files'", 'function root() {}', false],
+  ["let root = '/files'", '', false],
+  ['const root = readRoot()', '', false],
+  ["const root = '/files'", 'let root = readRoot();', false],
+  ["const root = '/files'", 'const {root} = configuration;', false],
+])(
+  'checks the literal outside a try block with %s and %s',
+  (outer, inner, accepted) => {
+    const start = `function inspect() { ${outer}; try { ${inner} const entries = readEntries()`
+    const ending = '} finally { close() } }'
+    const original = `${start}; return { size: entries[root + '/save'].length } ${ending}`
+    const candidate = `${start}; const key = root + '/save'
+    if (entries[key] === undefined) { throw new Error('Missing save') }
+    return { size: entries[key].length } ${ending}`
+    const difference = guardedMigrationDifference(original, candidate)
+
+    expect(difference === undefined).toBe(accepted)
+  },
+)
+
+test.each([
+  ["function inspect() { const root = '/files'; {", '} }'],
+  [
+    "function inspect() { const root = '/files'; if (enabled) try {",
+    '} finally { close() } }',
+  ],
+])(
+  'rejects a fixed key without a direct enclosing block in %s',
+  (opening, closing) => {
+    const original = `${opening} return { size: entries[root + '/save'].length } ${closing}`
+    const candidate = `${opening} const key = root + '/save'
+    if (entries[key] === undefined) { throw new Error('Missing save') }
+    return { size: entries[key].length } ${closing}`
+
+    expect(guardedMigrationDifference(original, candidate)).toBeDefined()
+  },
+)
