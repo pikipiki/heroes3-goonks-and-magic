@@ -7,6 +7,8 @@ import {
   eventually,
 } from './engine-bridge-fixture.mjs'
 
+import type { DialogScene } from './material-dialog-select-e2e.types.mts'
+
 const markup = `<style>body{margin:0}canvas{position:absolute;top:0;visibility:hidden}#mobile-app{position:relative;width:100vw;height:100vh}.native-pane{position:absolute;inset:16px;margin:0;width:auto;max-width:none;background:#302318;color:white}.native-pane[hidden]{display:none!important}</style><section id="mobile-app"></section><script type="module">
 import{renderMaterialNodes,renderMaterialSelect,createMaterialDialogBoundary,createMaterialElement}from"/web/ui/mui-runtime.mjs";${MATERIAL_FIXTURE_NODES};const mountFixture=(host,fixture,options)=>renderMaterialNodes(host,materialFixtureNodes(host,fixture),options);
 import{createPopupMenu}from"/web/ui/material-components.mjs";
@@ -23,7 +25,11 @@ addEventListener("inspect",()=>reportEngineCall("pane",[pane.getAttribute("aria-
 addEventListener("dispose",()=>{popup.dispose();boundary.dispose();});
 </script>`
 
-async function checkSelect({ page, bridge, settings }) {
+async function checkSelect({
+  page,
+  bridge,
+  settings,
+}: DialogScene): Promise<void> {
   const filter = settings.getByRole('combobox', { name: 'Army filter' })
   const list = page.getByRole('listbox')
   const closes = bridge.recorded('close').length
@@ -61,7 +67,11 @@ async function checkSelect({ page, bridge, settings }) {
   )
 }
 
-async function checkNestedMenu({ page, bridge, settings }) {
+async function checkNestedMenu({
+  page,
+  bridge,
+  settings,
+}: DialogScene): Promise<void> {
   const closes = bridge.recorded('close').length
   await settings
     .getByRole('button', { name: 'More actions', exact: true })
@@ -71,7 +81,13 @@ async function checkNestedMenu({ page, bridge, settings }) {
   await page.keyboard.press('Escape')
   await menu.waitFor({ state: 'hidden' })
   await bridge.emit('inspect')
-  const [paneHidden, menuOpen] = bridge.recorded('pane').at(-1)
+  const inspectedPane = bridge.recorded('pane').at(-1)
+
+  if (inspectedPane === undefined) {
+    throw new Error('Missing menu inspection')
+  }
+
+  const [paneHidden, menuOpen] = inspectedPane
   assert.equal(menuOpen, false, 'Nested actual popup menu receives Escape')
   assert.notEqual(paneHidden, 'true', 'The active pane stays accessible')
   assert.equal(
@@ -107,7 +123,13 @@ await forEachBrowser(async ({ name, browser }) => {
     await eventually(
       async () => {
         await bridge.emit('inspect')
-        return bridge.recorded('pane').at(-1)[0]
+        const closedPane = bridge.recorded('pane').at(-1)
+
+        if (closedPane === undefined) {
+          throw new Error('Missing dialog inspection')
+        }
+
+        return closedPane[0]
       },
       (paneHidden) => paneHidden === 'true',
       'Original native aria-hidden is restored on close',

@@ -4510,3 +4510,37 @@ Les 1 063 preuves gelées restent intactes.
 Poursuivre le groupe 8 commencé par 52845851933 sans le renvoyer.
 Les 16 suites Vitest suivantes sont séparées des suites à assertions
 mixtes. Qualification groupée, Pages et Safari restent à faire.
+
+## Galerie, dialogue et construction
+
+Sur `migration/p08-p09-apres-148-261230`, 94 conversions laissent
+656 fichiers actifs. Les 60 suites Vitest conservent 323 cas et
+1 755 assertions. Quatre outils de test partagés sont aussi convertis.
+Les dix-sept suites Node conservent 72 cas et 7 386 assertions.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre modules suivants
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. La galerie, le dialogue et les deux parcours de construction
+conservent 2 276 assertions sur Chromium et WebKit. Les 768 tests Vitest ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+La galerie ouvre les 96 captures dans les quatre formats, avec 387
+assertions par navigateur. La vérification du dialogue et de son menu
+en conserve 19 par navigateur. La déclaration du pont autorise un événement
+sans détail, comme inspect et dispose. Les deux parcours de construction
+gelés utilisent le module typé via register-migrated-fixtures. La chaîne
+de 26 étapes conserve 242 assertions par navigateur et le défilement
+510 dans Chromium et 470 dans WebKit. Les dix factions sont couvertes
+en français et en anglais. Le contrôle compare les traces par méthode et
+par navigateur. Les trois chemins de la référence des scripts de page
+conservent leurs 37 occurrences. Les 1 063 preuves sont intactes.
+
+Le groupe 8 a retenu une suite sur 20 au premier passage 52845851933.
+Les 19 corrections ont démarré dans 52849597123. La suite tactile
+split-button-opening-touch conserve sa référence d’un test et quatre
+assertions. Le contrôle source127 passe sans modifier SplitButton.
+Attendre la fin du groupe pour intégrer ses résultats sans doublon.
+Qualification, Pages et Safari restent à faire sur le lot complet.

@@ -1,6 +1,12 @@
 import { constructionCatalogue } from './construction-catalogue.mjs'
 import { openEngineBridge, savedLanguage } from './engine-bridge-fixture.mjs'
 
+import type { Browser } from 'playwright-core'
+import type {
+  ConstructionProject,
+  ConstructionScene,
+} from './construction-menu-fixture.types.mts'
+
 const markup = `<style>canvas#canvas{display:none}html,body{margin:0;width:100%;height:100%;overflow:hidden}#mobile-app{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;container:goonk-viewport / size!important;display:block!important}#mobile-app .mobile-sheet{position:absolute!important}</style><div id="mobile-app" data-active="true" data-sheet="build"><section class="mobile-sheet" role="dialog" aria-label="Construction"><header class="sheet-head"><h2>Bâtiments</h2><button data-ui="close-sheet">×</button></header><div class="sheet-body"></div></section></div><script type="module">
 import"/web/i18n.mjs";import{createTownBuildingMenu}from"/web/town-building-menu.mjs";
 let model={mode:"town",buildings:[]};
@@ -24,14 +30,27 @@ addEventListener("inspect",()=>{const dock=sheet.querySelector(":scope>.building
 }]);});
 </script>`
 
-export function projectOf(faction, language) {
+export function projectOf(
+  faction: string,
+  language: string,
+): ConstructionProject {
   const catalogue = constructionCatalogue(faction, language)
   const [target] = catalogue.routes.sort(
     (first, second) => second.steps.length - first.steps.length,
   )
+
+  if (target === undefined) {
+    throw new Error('Missing construction route')
+  }
+
   const goal = catalogue.buildings.find(({ key }) =>
     key.endsWith(`:${target.key}`),
   )
+
+  if (goal === undefined) {
+    throw new Error('Missing target building')
+  }
+
   const state = {
     mode: 'fort',
     turn: true,
@@ -44,7 +63,10 @@ export function projectOf(faction, language) {
   return { state, target: { id: goal.id, name: target.name }, target26: target }
 }
 
-export async function openConstruction(browser, language) {
+export async function openConstruction(
+  browser: Browser,
+  language: string,
+): Promise<ConstructionScene> {
   const page = await browser.newPage({
     hasTouch: true,
     storageState: savedLanguage(language),
@@ -69,7 +91,13 @@ export async function openConstruction(browser, language) {
       .getByRole('tab'),
     layout: async () => {
       await bridge.emit('inspect')
-      return bridge.recorded('layout').at(-1)[0]
+      const inspectedLayout = bridge.recorded('layout').at(-1)
+
+      if (inspectedLayout === undefined) {
+        throw new Error('Missing construction layout')
+      }
+
+      return inspectedLayout[0]
     },
     openProject: async ({ state, target }) => {
       await bridge.emit('open', { state, target })

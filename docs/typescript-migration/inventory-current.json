@@ -15881,11 +15881,6 @@
     "owner": "quality",
     "role": "removed"
   },
-  "work/browser-tests/construction-menu-fixture.mjs": {
-    "evidence": "work/browser-tests/construction-flow-e2e.mjs:3 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "work/browser-tests/construction-purchase-header-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
@@ -23034,6 +23029,52 @@
       "originalSha256": "179e79e7058b7e3805eccab20df30c4f3a73832856e0d35cbcc01899d0d1a803",
       "candidateSha256": "9b35af205f3575d6a47f5b115b7f52a8b334c284e6e59feec583d3a9567f5de0",
       "assertionTraceSha256": "5d3f1502f4606cc326bf93be6f8754d7a348a8401a63f2c587cfbb1e70b4bf4f"
+    }
+  },
+  "work/browser-tests/material-real-gallery-e2e.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers work/browser-tests/material-real-gallery-e2e.mts."
+  },
+  "work/browser-tests/material-real-gallery-e2e.mts": {
+    "guardedReplay": {
+      "tests": 2,
+      "originalSha256": "e87951744e27048cb82efb76653f2e25e56c7bea50c501f99be326a18c319f5d",
+      "candidateSha256": "e88a25a3a3ccea33a6e5a5f73160832570797047f0374da11ac0ebf351facbe5",
+      "assertionTraceSha256": "857fe79eb830420f8c6cbb000582b7e2aa53181adfc9c74c6c261e6f1d2d6e04"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "work/browser-tests/material-real-gallery-e2e.mjs",
+    "evidence": "Galerie de 96 captures sur Chromium et WebKit, 387 assertions identiques par navigateur."
+  },
+  "work/browser-tests/material-dialog-select-e2e.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers work/browser-tests/material-dialog-select-e2e.mts."
+  },
+  "work/browser-tests/material-dialog-select-e2e.mts": {
+    "guardedReplay": {
+      "tests": 2,
+      "originalSha256": "21049a2d4aff4683cdf4617f146bfd0d9de590a1935e1b72a11e16431bcd63c6",
+      "candidateSha256": "9df289d4f363ea5e8ed1668c6e3fa0331b1847e82e954220e246a6794a6c2461",
+      "assertionTraceSha256": "1e687ad32b698e61230676d4bb5b2837a553ac15b997bab072fac5dd23940e23"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "work/browser-tests/material-dialog-select-e2e.mjs",
+    "evidence": "Dialogue natif et menu imbriqué dans deux formats sur Chromium et WebKit, 19 assertions identiques par navigateur."
+  },
+  "work/browser-tests/construction-menu-fixture.mts": {
+    "evidence": "Deux parcours de construction gelés rejoués dans Chromium et WebKit via register-migrated-fixtures, 1 464 assertions identiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/construction-menu-fixture.mjs",
+    "guardedReplay": {
+      "tests": 2,
+      "originalSha256": "28de7034e40d5a1ec7565e19f4abd53a53ed4b61fce016224d94034caf11590f",
+      "candidateSha256": "9976db1ec22bfee069573a8f394ba167ef41649cca535aa8c3d64ee484ac4f9a",
+      "assertionTraceSha256": "fbc428e8e3368218fd95c1172835cc9de6189df93f4c6009997c1544ce902805"
     }
   }
 }

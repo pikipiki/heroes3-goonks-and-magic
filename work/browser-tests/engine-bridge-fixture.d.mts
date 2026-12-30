@@ -34,7 +34,7 @@ type EngineCall = unknown[]
 export interface EngineBridge {
   readonly errors: readonly string[]
   settle(): Promise<void>
-  emit(name: string, detail: unknown): Promise<void>
+  emit(name: string, detail?: unknown): Promise<void>
   recorded(kind: string, code?: unknown): EngineCall[]
   replace(next: object): Promise<void>
   patch(change: object): Promise<void>

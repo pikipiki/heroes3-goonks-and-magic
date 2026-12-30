@@ -4,6 +4,12 @@ import path from 'node:path'
 import { forEachBrowser, eventually } from './engine-bridge-fixture.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 
+import type { Browser } from 'playwright-core'
+import type {
+  GalleryReport,
+  GalleryScene,
+} from './material-real-gallery-e2e.types.mts'
+
 const prototypes = path.resolve('docs/design-prototypes/material3')
 const gallery = await readFile(`${prototypes}/prototypes.html`, 'utf8')
 const formats = ['360x640', '320x568', '640x360', '568x280']
@@ -11,13 +17,15 @@ const measure = `<button>Measure the captures</button><script>
 document.querySelector("body>button:last-of-type").onclick=async()=>{const root=document.querySelector("#heroes-real-gallery"),images=[...root.querySelectorAll("img")];await Promise.all(images.map(image=>image.decode()));reportCaptures({samples:root.realCaptureGallery.data.samples.length,images:images.map(({naturalWidth,naturalHeight,alt})=>({width:naturalWidth,height:naturalHeight,alt}))});};
 </script>`
 
-async function openGallery(browser) {
+async function openGallery(browser: Browser): Promise<GalleryScene> {
   const page = await browser.newPage({ viewport: { width: 760, height: 1000 } })
-  const errors = []
-  const reports = []
+  const errors: string[] = []
+  const reports: GalleryReport[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await silenceTestAudio(page)
-  await page.exposeFunction('reportCaptures', (report) => reports.push(report))
+  await page.exposeFunction('reportCaptures', (report: GalleryReport) =>
+    reports.push(report),
+  )
   await page.route('https://cdn.jsdelivr.net/**/captures/*.jpg', (route) => {
     const name = path.basename(new URL(route.request().url()).pathname)
     return route.fulfill({
@@ -31,7 +39,10 @@ async function openGallery(browser) {
   return { page, errors, reports }
 }
 
-async function captures({ page, reports }) {
+async function captures({
+  page,
+  reports,
+}: GalleryScene): Promise<GalleryReport> {
   const seen = reports.length
   await page.getByRole('button', { name: 'Measure the captures' }).click()
   await eventually(
@@ -39,7 +50,13 @@ async function captures({ page, reports }) {
     (count) => count === seen + 1,
     'The captures are decoded',
   )
-  return reports.at(-1)
+  const decoded = reports.at(-1)
+
+  if (decoded === undefined) {
+    throw new Error('Missing capture report')
+  }
+
+  return decoded
 }
 
 await forEachBrowser(async ({ name, browser }) => {
