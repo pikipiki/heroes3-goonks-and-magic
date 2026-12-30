@@ -630,5 +630,9 @@
   "tests/quality/mobile-weekly-recruits.dom.test.mts goonk/namedFunctions": 1,
   "tests/quality/asset-pack-memory.test.mts func-style": 1,
   "tests/quality/asset-pack-memory.test.mts goonk/namedFunctions": 7,
-  "tests/quality/asset-pack-memory.test.mts id-length": 1
+  "tests/quality/asset-pack-memory.test.mts id-length": 1,
+  "tests/quality/dom-concealment.test.mts func-style": 1,
+  "tests/quality/dom-concealment.test.mts id-length": 3,
+  "tests/quality/hill-fort-bridge.test.mts goonk/namedFunctions": 1,
+  "tests/quality/storybook-pixels.test.mts id-denylist": 1
 }

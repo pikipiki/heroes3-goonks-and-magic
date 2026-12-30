@@ -12289,11 +12289,6 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/dom-concealment.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/dom-visibility.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/check-dom-css.mjs:5 (import); tests/quality/dom-visibility.test.mjs:2 (import); classification evidence, execution proof separate",
@@ -12700,11 +12695,6 @@
   },
   "tests/quality/hero-war-machines.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/hill-fort-bridge.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -14718,11 +14708,6 @@
     "evidence": "tests/quality/compare-army-upgrade-quotes.mjs:9 (import); tests/quality/compare-hosted-library.mjs:9 (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
-  },
-  "tests/quality/storybook-pixels.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
   },
   "tests/quality/structure-rules.mts": {
     "control": "vitest",
@@ -20346,5 +20331,23 @@
     "owner": "quality",
     "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
     "javascriptPredecessor": "tests/quality/asset-pack-memory.test.mjs"
+  },
+  "tests/quality/storybook-pixels.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/storybook-pixels.test.mjs"
+  },
+  "tests/quality/dom-concealment.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/dom-concealment.test.mjs"
+  },
+  "tests/quality/hill-fort-bridge.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/quality/hill-fort-bridge.test.mjs"
   }
 }

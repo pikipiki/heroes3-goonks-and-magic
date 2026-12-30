@@ -1,8 +1,10 @@
 import { expect, it } from 'vitest'
 import { concealments, possibleValues } from './dom-concealment.mjs'
 
-const found = (css) =>
-  concealments(css, 'web/panel.css').map(({ declaration }) => declaration)
+const found = (css: string): string[] =>
+  concealments(css, 'web/panel.css').map(
+    ({ declaration }: { declaration: string }) => declaration,
+  )
 
 it.each([
   'opacity: 0',

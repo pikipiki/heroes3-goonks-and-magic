@@ -1,8 +1,13 @@
 import { fileURLToPath } from 'node:url'
 import { afterEach, expect, it, vi } from 'vitest'
 
+import type { HillFortContractView } from './native-fixtures/hill-fort-contract-view.d.mts'
+
 vi.mock('../../generated/web/hill-fort.mjs', () => ({
-  createHillFort: (options) => globalThis.hillFortContractView(options),
+  createHillFort: (
+    options: Parameters<HillFortContractView>[0],
+  ): ReturnType<HillFortContractView> =>
+    globalThis.hillFortContractView(options),
 }))
 
 const launch = process.argv

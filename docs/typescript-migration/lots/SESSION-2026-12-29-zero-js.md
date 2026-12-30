@@ -2370,3 +2370,11 @@ avec une référence exacte de 259 cas verts, en attente d’un lot complet.
 La branche prépare 47 ports et 996 fichiers JavaScript actifs.
 Poursuivre la passe locale et vérifier le reçu avant toute nouvelle
 action sur la file DeepSeek.
+
+La passe locale porte les suites du masquage CSS, du pont de la
+colline fortifiée et du comparateur Storybook. Les 72 cas gardent
+leurs noms et résultats. Le contrat du double du pont utilise la
+signature de la fabrique réelle. Le compilateur strict, le périmètre
+et les 50 AST passent. La préparation compte 993 fichiers JavaScript
+actifs. La configuration Storybook et les vagues DeepSeek restent
+différées. Continuer les ports locaux avant la qualification du lot.
