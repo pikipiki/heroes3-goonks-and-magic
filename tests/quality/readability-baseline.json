@@ -1483,7 +1483,6 @@
   "tests/quality/troop-panels.dom.test.mjs goonk/plainReturnedObjects": 3,
   "tests/quality/ui-battle-losses.dom.test.mjs goonk/plainReturnedObjects": 11,
   "tests/quality/verify-coverage.mjs goonk/namedConditions": 1,
-  "tests/quality/visual-changes.mjs goonk/explicitPredicates": 1,
   "tests/quality/visual-dependency-map-edge.test.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/visual-duplicates-contract.test.mjs goonk/namedSteps": 1,
   "tests/quality/visual-duplicates-contract.test.mjs goonk/plainReturnedObjects": 6,
@@ -2477,5 +2476,6 @@
   "tests/quality/session-recovery-fixtures.mts goonk/plainReturnedObjects": 4,
   "tests/quality/scenario-filter-rows.dom.test.mts goonk/plainReturnedObjects": 1,
   "tests/quality/wave3-fixture.mts goonk/plainReturnedObjects": 2,
-  "tests/quality/wave3-fixture.mts goonk/namedSteps": 1
+  "tests/quality/wave3-fixture.mts goonk/namedSteps": 1,
+  "tests/quality/visual-changes.mts goonk/explicitPredicates": 1
 }

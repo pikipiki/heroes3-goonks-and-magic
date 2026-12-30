@@ -2412,3 +2412,14 @@ réussis avec Node 22 et un chemin temporaire canonique sur macOS.
 Le contrôle strict passe. La préparation compte 56 ports et 987
 fichiers JavaScript actifs. Intégrer le rejeu de la vague 8 à
 réception des résultats.
+
+Le contrôle des changements visuels passe en TypeScript avec ses
+chemins de comparateurs et de preuves G2. Les 82 cas ciblés gardent
+leurs résultats et les quatre métriques de couverture du module
+atteignent 100 %. Le strict et les 57 AST passent. La préparation
+compte 986 fichiers JavaScript actifs. Le contrôle CSS reste différé
+sur trois accès indexés que TypeScript considère optionnels. La
+fixture de capture reste différée car le changement du chemin du
+chargeur `new URL` invalide l’AST déjà vérifié de l’observateur.
+Le groupe initial de la vague 8 a achevé ses 32 envois sans port
+accepté. Rejouer le deuxième groupe après authentification du reçu.

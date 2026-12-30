@@ -19247,11 +19247,12 @@
     "role": "active_test",
     "javascriptPredecessor": "tests/quality/vitest-sharp-stub.mjs"
   },
-  "tests/quality/visual-changes.mjs": {
+  "tests/quality/visual-changes.mts": {
     "control": "vitest",
     "evidence": "tests/quality/compare-army-upgrade-quotes.mjs:8 (import); tests/quality/compare-hosted-library.mjs:8 (import); classification evidence, execution proof separate",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/visual-changes.mjs"
   },
   "scripts/verify-web-inputs.mts": {
     "control": "vitest",
