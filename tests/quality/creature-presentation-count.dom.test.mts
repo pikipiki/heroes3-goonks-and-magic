@@ -10,6 +10,14 @@ import {
   useStyleIterator,
 } from './creature-presentation-fixtures.mjs'
 
+interface QuietImageDouble {
+  decode(): Promise<void>
+}
+
+declare const globalThis: {
+  Image: new () => QuietImageDouble
+}
+
 vi.hoisted(() => {
   globalThis.Image = class QuietImage {
     decode() {
@@ -42,15 +50,16 @@ afterEach(() => {
 
 const mount = () => mountPresentation(createCreaturePresentation)
 
-const creatureState = (creatureUnit, extra = {}) => ({
+const creatureState = (creatureUnit: typeof pikeman, extra = {}) => ({
   mode: 'creature',
   creatureUnit,
   ...extra,
 })
 
-const title = (view) => within(view.panel).getByRole('heading', { level: 2 })
+const title = (view: ReturnType<typeof mount>) =>
+  within(view.panel).getByRole('heading', { level: 2 })
 
-it.each([
+it.each<['fr' | 'en', 1 | 123456]>([
   ['fr', 1],
   ['en', 123456],
 ])('counts a troop without upgrades in %s', (language, count) => {

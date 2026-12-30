@@ -4,14 +4,23 @@ import { useRailChrome } from '../../web/ui/rail-chrome.mjs'
 
 const label = /^(Close|Fermer)$/
 
-const setViewport = (app, width, height) => {
+interface RectElement {
+  getBoundingClientRect: () => { height: number }
+}
+
+interface MountControls {
+  getByRole(role: string, options: { name: string }): RectElement
+  getByLabelText(text: string): RectElement
+}
+
+const setViewport = (app: HTMLElement, width: number, height: number): void => {
   Object.defineProperties(app, {
     clientWidth: { configurable: true, value: width },
     clientHeight: { configurable: true, value: height },
   })
 }
 
-function mountRail(withDialog = true) {
+function mountRail(withDialog = true): HTMLElement {
   const app = document.createElement('main')
 
   app.dataset.mode = 'town'
@@ -27,7 +36,7 @@ function mountRail(withDialog = true) {
   }`
   document.body.append(app)
 
-  const controls = within(app)
+  const controls: MountControls = within(app)
 
   controls.getByRole('navigation', { name: 'Kingdom' }).getBoundingClientRect =
     () => ({ height: 45 })
@@ -142,6 +151,10 @@ it('mounts the recruitment calendar only while the rail has no exit', () => {
 
   const mounted = cue()
 
+  if (mounted === null) {
+    throw new Error('Missing mounted cue')
+  }
+
   expect(dialog.getByText(/^2\s?(d|j)$/)).not.toBeNull()
 
   useRailChrome(app)
@@ -164,6 +177,10 @@ it('mounts the recruitment calendar only while the rail has no exit', () => {
 
   const remounted = cue()
 
+  if (remounted === null) {
+    throw new Error('Missing remounted cue')
+  }
+
   expect(remounted).not.toBe(mounted)
 
   kingdom.remove()
@@ -176,7 +193,9 @@ it('mounts the recruitment calendar only while the rail has no exit', () => {
 it('waits for a visible kingdom bar and a page with a rail header', () => {
   const app = mountRail(false)
   const controls = within(app)
-  const kingdom = controls.getByRole('navigation', { name: 'Kingdom' })
+  const kingdom: RectElement = controls.getByRole('navigation', {
+    name: 'Kingdom',
+  })
 
   const railClose = () =>
     controls.queryByRole('button', { name: label, hidden: true })

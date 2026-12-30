@@ -4,18 +4,21 @@ import {
   launchForCapture,
 } from '../../work/browser-tests/stable-capture.mjs'
 
-let warning
+import type { MockInstance } from 'vitest'
+import type { CapturePage } from '../../work/browser-tests/stable-capture.mjs'
+
+let warning: MockInstance<typeof console.warn>
 
 beforeEach(() => {
   warning = vi.spyOn(console, 'warn').mockImplementation(() => {})
 })
 afterEach(() => vi.restoreAllMocks())
 
-function hoverPage(states) {
+function hoverPage(states: string[]): CapturePage<string> {
   let image = 0
 
   return {
-    mouse: { move: vi.fn() },
+    mouse: { move: vi.fn<CapturePage<string>['mouse']['move']>() },
     getByTestId: () => ({
       getAttribute: async () => `capture-${states.shift()}`,
     }),
@@ -67,7 +70,7 @@ it.each([
   ['chromium', ['--disable-lcd-text', '--mute-audio']],
   ['webkit', ['--mute-audio']],
 ])('launches %s with its capture options', async (name, args) => {
-  const launch = vi.fn()
+  const launch = vi.fn<(options: { args?: string[] }) => void>()
 
   launchForCapture({ name: () => name, launch }, { args: ['--mute-audio'] })
   launchForCapture({ name: () => name, launch })

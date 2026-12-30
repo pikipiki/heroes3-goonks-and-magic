@@ -9,6 +9,21 @@ import {
   stubCanvasContext,
 } from './dialog-presentation-fixtures.mts'
 
+interface DialogScreen {
+  getByRole(
+    role: string,
+    options?: { name?: string | RegExp; exact?: boolean },
+  ): HTMLElement
+  queryByRole(
+    role: string,
+    options?: { name?: string | RegExp },
+  ): HTMLElement | null
+  queryAllByLabelText(text: string | RegExp): HTMLElement[]
+  getByText(text: string | RegExp): HTMLElement
+  findByText(text: string | RegExp): Promise<HTMLElement>
+  queryByText(text: string | RegExp): HTMLElement | null
+}
+
 beforeEach(() => {
   localeSession.language = 'en'
   stubCanvasContext()
@@ -51,7 +66,7 @@ it('removes the skill chooser in the tree and remounts it on return', async () =
   })
 
   const user = userEvent.setup()
-  const screen = within(view.root)
+  const screen: DialogScreen = within(view.root)
   const choiceName = 'Commander skill'
   let before
 
@@ -83,7 +98,7 @@ it('removes the skill chooser in the tree and remounts it on return', async () =
 it('keeps the scroll position of the tree when the engine updates the commander', async () => {
   const view = mountDialog(createDialogPresentation)
 
-  const state = (health) => ({
+  const state = (health: number) => ({
     mode: 'dialog',
     dialogKind: 'commander',
     windowToken: 4,
@@ -96,7 +111,7 @@ it('keeps the scroll position of the tree when the engine updates the commander'
     },
   })
 
-  const screen = within(view.root)
+  const screen: DialogScreen = within(view.root)
 
   const tree = () =>
     screen.getByRole('region', { name: 'Commander specialization tree' })
@@ -118,7 +133,7 @@ it('keeps the scroll position of the tree when the engine updates the commander'
 it('shows the description of the skill that the player chooses', async () => {
   const view = mountDialog(createDialogPresentation)
 
-  const skill = (label, skillId) => ({
+  const skill = (label: string, skillId: number) => ({
     label,
     description: `More ${label}`,
     inspectable: true,
@@ -136,7 +151,7 @@ it('shows the description of the skill that the player chooses', async () => {
     },
   })
 
-  const screen = within(view.root)
+  const screen: DialogScreen = within(view.root)
 
   expect(screen.getByText('More Attack')).toBeTruthy()
 

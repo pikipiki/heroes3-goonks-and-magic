@@ -3417,3 +3417,21 @@ Les deux projets TypeScript stricts, la synchronisation navigateur
 et les treize cas Vitest ciblés passent. Le catalogue fait partie
 du groupe DeepSeek en cours. Écarter son éventuel doublon au
 rapprochement et continuer les autres tests de ressources.
+
+## Capture stable et première série de vingt après reprise
+
+La préparation atteint 97 conversions et 799 fichiers JavaScript actifs.
+La dernière correction GitHub Actions `52769731888` a validé trois
+fichiers sur vingt. Le rejeu local sur les imports actualisés conserve
+dix cas et 60 assertions. Le contrat de capture stable accepte le double
+du navigateur et conserve six cas et douze assertions. Les noms, succès
+et comptes par cas concordent. TypeScript strict et G0 passent. Aucun
+des 1 063 fichiers gelés ne figure dans les changements depuis la base.
+
+Le deuxième groupe de vingt a démarré dans `52773064171`. Rapprocher
+les résultats après les corrections et poursuivre vers 150 à 200 ports.
+Reprendre `browser-capture-contract.test.mjs` après publication des
+changements de fixture du lanceur. Sa conversion conserve quatre cas
+et treize assertions sur la préparation, mais le contrôle cumulatif
+depuis main inclut aussi le changement de fixture. Le test des noms
+de sorts attend une validation du JSON lu par le traducteur.

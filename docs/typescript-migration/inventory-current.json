@@ -12174,11 +12174,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/creature-presentation-count.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/creature-presentation-details.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -12211,11 +12206,6 @@
   },
   "tests/quality/creature-stack-count.test.mts": {
     "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/dialog-presentation-commander-lifecycle.dom.test.mjs": {
-    "evidence": "Vitest DOM teardown coverage and hook, GitHub Actions 50930572990",
     "owner": "quality",
     "role": "active_test"
   },
@@ -14596,11 +14586,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/stable-capture.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs (test discovery); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/storage-page.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -14951,11 +14936,6 @@
   },
   "tests/quality/ui-rail-chrome.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/ui-rail-close-lifecycle.dom.test.mjs": {
-    "evidence": "Vitest DOM teardown coverage and hook in GitHub Actions 50925817871 and 50926931329",
     "owner": "quality",
     "role": "active_test"
   },
@@ -21798,6 +21778,54 @@
       "candidateSha256": "769ef50e5536fe5c8eeed9b3a735318ac1dad9de4d27602d7920cafd0ef9430e",
       "tests": 5,
       "assertionTraceSha256": "4632b808e3f4d7250e60f9d54ae8ec01d8ffe7c5244f99b20398b7abacb31b3a"
+    }
+  },
+  "tests/quality/stable-capture.test.mts": {
+    "evidence": "Rejeu Vitest avec six cas et douze assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/stable-capture.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "af7c5ce46e9c509f597491a180f29de3551f5b8de820bbf4b45fae3a1eb2551e",
+      "candidateSha256": "af9857f98870aae960446075f075bb82ce2e0d4de108632a114552530dc1e109",
+      "tests": 6,
+      "assertionTraceSha256": "a593d665bb0643b60df65d2bd1560c6f7e73bf66b3047a05306e3d71d0e460a0"
+    }
+  },
+  "tests/quality/creature-presentation-count.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 3 cas et 7 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/creature-presentation-count.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "bca3654723a8d2aa5a236c53668e359bcb83d2d210b00c56a63999f2c4b9000a",
+      "candidateSha256": "4186176d460040b9cb16546fae59817e63f509577a02b5b43e8b87cd5b1125c8",
+      "tests": 3,
+      "assertionTraceSha256": "48856682633094d20edb83960271bf41c077754cb9d53db0476c5c3cc2215379"
+    }
+  },
+  "tests/quality/dialog-presentation-commander-lifecycle.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 3 cas et 18 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/dialog-presentation-commander-lifecycle.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "379459575a3df5d52b2e4c2f47559ce62e02d33e90c6af7db4802a68d649cbb0",
+      "candidateSha256": "4b5686f8d58796992e3ad22e7188a2461d2af99310d9de29fcedecc107b68f81",
+      "tests": 3,
+      "assertionTraceSha256": "b83c37a585cbb56b7dc2984ef4e3c9882082a01e578a80baeb644b2c1375bda0"
+    }
+  },
+  "tests/quality/ui-rail-close-lifecycle.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 35 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/ui-rail-close-lifecycle.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "622fea83c4795d0e8d0b29a0ddb586219fb6431531cdd142b22b55bdb333a436",
+      "candidateSha256": "0cc5473c6f36881d3dc155f288bd463c3b0580cb00e81cb7e727f59124959195",
+      "tests": 4,
+      "assertionTraceSha256": "0da9c280e1207cda99b2fe42b2c96f5556960094c11d71e546e84430dbac2388"
     }
   }
 }

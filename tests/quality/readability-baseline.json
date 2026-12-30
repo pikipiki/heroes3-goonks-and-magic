@@ -1435,7 +1435,7 @@
   "tests/quality/spell-names.dom.test.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/spellbook-fixtures.mts goonk/plainReturnedObjects": 3,
   "tests/quality/spellbook.dom.test.mts goonk/plainReturnedObjects": 1,
-  "tests/quality/stable-capture.test.mjs goonk/plainReturnedObjects": 3,
+  "tests/quality/stable-capture.test.mts goonk/plainReturnedObjects": 3,
   "tests/quality/storybook-pixels.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/structure-rules.mts goonk/namedConditions": 1,
   "tests/quality/test-interaction-policy.mjs goonk/namedSteps": 2,
