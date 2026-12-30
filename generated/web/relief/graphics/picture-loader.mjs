@@ -4,16 +4,17 @@ export function openPen({ width, height }) {
   const canvas = document.createElement('canvas')
   canvas.width = width
   canvas.height = height
-  const pen = canvas.getContext('2d', { willReadFrequently: true })
-  if (!pen) {
+  const brush = canvas.getContext('2d', { willReadFrequently: true })
+  if (!brush) {
     throw new Error('The browser gave no drawing surface')
   }
-  return pen
+  return brush
 }
-export function pixelsOf(pen) {
-  const { width, height } = pen.canvas
-  const { data: colours } = pen.getImageData(0, 0, width, height)
-  return { width, height, pixels: new Uint8Array(colours.buffer) }
+export function pixelsOf(brush) {
+  const { width, height } = brush.canvas
+  const { data: colours } = brush.getImageData(0, 0, width, height)
+  const pixels = new Uint8Array(colours.buffer)
+  return { width, height, pixels }
 }
 export async function loadBitmap(address) {
   const answer = await fetch(address)
@@ -26,18 +27,18 @@ export async function loadBitmap(address) {
 }
 export async function loadPixels(address) {
   const bitmap = await loadBitmap(address)
-  const pen = openPen(bitmap)
-  pen.drawImage(bitmap, 0, 0)
+  const brush = openPen(bitmap)
+  brush.drawImage(bitmap, 0, 0)
   bitmap.close()
-  return pixelsOf(pen)
+  return pixelsOf(brush)
 }
 export function withShape({ width, height, pixels }, shape) {
   const shaped = pixels.slice()
   const reduction = width / shape.width
   for (let index = 0; index < width * height; index += 1) {
     const column = Math.floor((index % width) / reduction)
-    const row = Math.floor(Math.floor(index / width) / reduction)
-    const place = (row * shape.width + column) * COLOURS
+    const rowIndex = Math.floor(Math.floor(index / width) / reduction)
+    const place = (rowIndex * shape.width + column) * COLOURS
     shaped[index * COLOURS + ALPHA] = Number(shape.pixels[place])
   }
   return { width, height, pixels: shaped }

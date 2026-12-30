@@ -23,6 +23,7 @@ it('asks for the tilt only where the phone requires it', async () => {
   await expect(askForTilt()).resolves.toBeUndefined()
 
   vi.stubGlobal('DeviceOrientationEvent', vi.fn())
+
   await expect(askForTilt()).resolves.toBeUndefined()
 
   vi.stubGlobal(

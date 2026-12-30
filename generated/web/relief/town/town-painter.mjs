@@ -33,20 +33,22 @@ export function lookOf({ camera, light, items }) {
   const middle = items.find(({ site }) => site === 'villageHall')
   const target = middle?.place ?? [0, 0, SUN_DISTANCE]
   const sharpPoint = projectPoint([0, 0, target[2]], camera)
-  const sun = projectPoint(
+  const sunPoint = projectPoint(
     [across * SUN_DISTANCE, upward * SUN_DISTANCE, away * SUN_DISTANCE],
     camera,
   )
   const sunPlace = {
-    x: between(sun.x, SUN_LIMITS.left, SUN_LIMITS.right),
-    y: between(1 - sun.y, SUN_LIMITS.bottom, SUN_LIMITS.top),
+    x: between(sunPoint.x, SUN_LIMITS.left, SUN_LIMITS.right),
+    y: between(1 - sunPoint.y, SUN_LIMITS.bottom, SUN_LIMITS.top),
   }
+  const sharpHeight = 1 - sharpPoint.y
+  const raysFrom = away > LOWEST_AWAY ? sunPlace : HIDDEN_SUN
   return {
     night: light.night,
     sunColour: light.sunColour,
-    sharpHeight: 1 - sharpPoint.y,
+    sharpHeight,
     sharpSpan: SHARP_SPAN,
-    raysFrom: away > LOWEST_AWAY ? sunPlace : HIDDEN_SUN,
+    raysFrom,
   }
 }
 export function leanOf({ tilt, time }, isCalm) {
@@ -55,11 +57,13 @@ export function leanOf({ tilt, time }, isCalm) {
   }
   const across = Math.sin(time * SWAY.across) * SWAY.size
   const upward = Math.sin(time * SWAY.upward + 1) * SWAY.size * SWAY.flatness
-  return { x: tilt.x + across, y: tilt.y + upward }
+  const lean = { x: tilt.x + across, y: tilt.y + upward }
+  return lean
 }
 function artKeysOf({ buildings }) {
   const artKeys = new Set(buildings.map(({ artKey }) => artKey))
-  return [...artKeys].sort()
+  const orderedKeys = [...artKeys].sort()
+  return orderedKeys
 }
 export async function createTownPainter(
   graphics,
@@ -105,36 +109,33 @@ export async function createTownPainter(
     const { width, height } = context.canvas
     const lean = leanOf(moment, isCalm)
     const items = planTown(reading.buildings, scenery, town.areas)
-    return {
-      camera: townCamera({ aspect: width / height, lean }),
-      light: townLightAt(weekHour(reading.weekday)),
-      lamps: lampsOf(items, scenery),
-      items,
+    const camera = townCamera({ aspect: width / height, lean })
+    const light = townLightAt(weekHour(reading.weekday))
+    const lamps = lampsOf(items, scenery)
+    return { camera, light, lamps, items }
+  }
+  function resize(size, quality) {
+    if (targets) {
+      deleteFinishTargets(graphics, targets)
     }
+    targets = createFinishTargets(graphics, size, quality)
   }
-  return {
-    resize: (size, quality) => {
-      if (targets) {
-        deleteFinishTargets(graphics, targets)
-      }
-      targets = createFinishTargets(graphics, size, quality)
-    },
-    paint: (moment) => {
-      if (!targets) {
-        return
-      }
-      const { time } = moment
-      const reading = read()
-      followBuildings(reading)
-      const scene = describe(reading, moment)
-      const { items } = scene
-      const states = growth.step(items, reading.hovered, moment.elapsed)
-      const frame = { scene, states }
-      const sparks = sparksOf(scene, scenery, time)
-      const isHigh = moment.quality === 'high'
-      sendScene({ ...scene, time, isHigh })
-      drawTown(targets.scene, frame, { land, town }, sparks)
-      drawFinish(targets, lookOf(scene))
-    },
+  function paint(moment) {
+    if (!targets) {
+      return
+    }
+    const { time } = moment
+    const reading = read()
+    followBuildings(reading)
+    const scene = describe(reading, moment)
+    const { items } = scene
+    const states = growth.step(items, reading.hovered, moment.elapsed)
+    const frame = { scene, states }
+    const sparks = sparksOf(scene, scenery, time)
+    const isHigh = moment.quality === 'high'
+    sendScene({ ...scene, time, isHigh })
+    drawTown(targets.scene, frame, { land, town }, sparks)
+    drawFinish(targets, lookOf(scene))
   }
+  return { resize, paint }
 }

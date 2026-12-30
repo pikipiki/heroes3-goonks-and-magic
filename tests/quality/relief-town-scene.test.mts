@@ -27,7 +27,7 @@ import {
 } from './relief/town-fixtures.mts'
 
 import type { ScreenPoint } from '../../src/browser/relief/contracts/relief.types.mts'
-import type * as Growth from '../../src/browser/relief/town/town-growth.mts'
+import type * as Growth from '../../src/browser/relief/town/town-growth.types.mts'
 import type * as Places from '../../src/browser/relief/town/town-places.mts'
 import type * as Plan from '../../src/browser/relief/town/town-plan.mts'
 import type {
@@ -160,14 +160,14 @@ describe('the numbers sent to the graphics card', () => {
       time: 4,
       isHigh: true,
     })
-    const low: Float32Array = packScene({ ...scene, time: 4, isHigh: false })
+    const plain: Float32Array = packScene({ ...scene, time: 4, isHigh: false })
 
     expect(high).toHaveLength(88)
     expect(high[3]).toBe(4)
     expect(high[11]).toBe(1)
-    expect(low[11]).toBe(0)
+    expect(plain[11]).toBe(0)
     expect(high[63]).toBeGreaterThan(0)
-    expect(low[63]).toBe(0)
+    expect(plain[63]).toBe(0)
   })
 
   it('packs each building with its kind and its state', () => {
@@ -196,7 +196,9 @@ describe('the numbers sent to the graphics card', () => {
 })
 
 describe('the buttons of the buildings', () => {
-  const measure = (label: string): number => label.length * 6
+  function measure(label: string): number {
+    return label.length * 6
+  }
 
   it('covers each building and keeps the names apart', () => {
     const near = { ...HALL, id: 77, site: 'fort', artKey: 'castle' }
@@ -208,11 +210,15 @@ describe('the buttons of the buildings', () => {
 
     const targets = placeButtons(buildings, size, SCENERY, AREAS)
 
-    const tops = targets.map(({ hit, labelTop }) => hit.y + labelTop)
-    const [, first, second] = tops
+    const [, first, second] = targets.map(
+      ({ hit: touchBox, labelTop }) => touchBox.y + labelTop,
+    )
+    const sizes = targets.map(({ hit: touchBox }) =>
+      Math.min(touchBox.w, touchBox.h),
+    )
 
     expect(targets).toHaveLength(4)
-    expect(targets.every(({ hit }) => hit.w >= 44 && hit.h >= 44)).toBe(true)
+    expect(Math.min(...sizes)).toBeGreaterThanOrEqual(44)
     expect(Number(first) - Number(second)).toBeCloseTo(14)
   })
 

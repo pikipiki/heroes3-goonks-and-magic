@@ -3780,3 +3780,11 @@ la ville Château en 3D et son réglage, éteint par défaut. À la demande
 de Franky, Claude Code écrit toute la suite de la 3D sans DeepSeek ni Codex. Le circuit DeepSeek reste à la migration.
 R00 à R04 sont écrits et testés. Restent le contrôle complet sur GitHub et
 l’essai de Franky sur ses téléphones.
+
+Le premier précontrôle, 52853942803, a refusé `f2a40189d` pour deux raisons :
+des règles d’écriture dans les fichiers de la 3D, et quatre modules absents
+de la matrice des fonctions du joueur. Les autres contrôles passent. Les
+fichiers respectent maintenant les règles sans hausse d’aucune référence, et
+la matrice compte la fonction « Choisir l’affichage 3D des villes ». Les 544
+tests ciblés passent. Prochaine action : relancer le précontrôle, qualifier
+le même SHA, puis publier en un seul commit de fusion, 3D éteinte.

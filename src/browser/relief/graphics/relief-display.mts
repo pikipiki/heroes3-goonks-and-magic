@@ -1,25 +1,31 @@
+import { pictureSizes } from './picture-size.mjs'
+import { startReliefLoop } from './relief-loop.mjs'
+import type { ReliefQuality, ScreenPoint } from '../contracts/relief.types.mjs'
+import type { ActiveDisplay } from './relief-display.types.mjs'
 import type {
   ReliefDisplay,
   ReliefDisplayOptions,
   ReliefFrames,
-  ReliefLoop,
   ReliefPainter,
   SizedQuality,
 } from '../contracts/graphics.types.mjs'
-import { pictureSizes } from './picture-size.mjs'
-import { startReliefLoop } from './relief-loop.mjs'
 
-const BROWSER_FRAMES: ReliefFrames = {
-  request: (draw) => requestAnimationFrame(draw),
-  cancel: (request) => {
-    cancelAnimationFrame(request)
-  },
-  now: () => performance.now(),
+function request(draw: (moment: number) => void): number {
+  return requestAnimationFrame(draw)
 }
 
-interface ActiveDisplay {
-  readonly painter: ReliefPainter
-  readonly loop: ReliefLoop
+function cancel(frame: number): void {
+  cancelAnimationFrame(frame)
+}
+
+function readClock(): number {
+  return performance.now()
+}
+
+const BROWSER_FRAMES: ReliefFrames = {
+  request,
+  cancel,
+  now: readClock,
 }
 
 export function createReliefDisplay({
@@ -32,7 +38,7 @@ export function createReliefDisplay({
   let active: ActiveDisplay | undefined
   let sized: SizedQuality = { quality: 'light', scale: 1 }
 
-  function resize(painter: ReliefPainter, next: SizedQuality): void {
+  function resizePicture(painter: ReliefPainter, next: SizedQuality): void {
     const { clientWidth: width, clientHeight: height } = host
     const screen = { width, height, density: devicePixelRatio }
     const sizes = pictureSizes(screen, next)
@@ -50,35 +56,39 @@ export function createReliefDisplay({
     onShown(false)
   }
 
-  return {
-    hide,
-    show: (painter, quality) => {
-      host.append(canvas)
-      const loop = startReliefLoop({
-        frames: BROWSER_FRAMES,
-        quality,
-        readGravity,
-        resize: (next) => {
-          resize(painter, next)
-        },
-        paint: painter.paint,
-        leave: onSlow,
-      })
+  function show(painter: ReliefPainter, quality: ReliefQuality): void {
+    function resize(next: SizedQuality): void {
+      resizePicture(painter, next)
+    }
 
-      active = { painter, loop }
-      onShown(true)
-    },
-    refresh: () => {
-      if (active) {
-        resize(active.painter, sized)
-        active.loop.settle()
-      }
-    },
-    settle: () => {
-      active?.loop.settle()
-    },
-    push: (push) => {
-      active?.loop.push(push)
-    },
+    host.append(canvas)
+    const loop = startReliefLoop({
+      frames: BROWSER_FRAMES,
+      quality,
+      readGravity,
+      resize,
+      paint: painter.paint,
+      leave: onSlow,
+    })
+
+    active = { painter, loop }
+    onShown(true)
   }
+
+  function refresh(): void {
+    if (active) {
+      resizePicture(active.painter, sized)
+      active.loop.settle()
+    }
+  }
+
+  function settle(): void {
+    active?.loop.settle()
+  }
+
+  function push(gesture: ScreenPoint): void {
+    active?.loop.push(gesture)
+  }
+
+  return { hide, show, refresh, settle, push }
 }

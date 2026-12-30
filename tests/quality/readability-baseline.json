@@ -25,7 +25,7 @@
   "scripts/build-goonk-progression.mjs goonk/namedSteps": 2,
   "scripts/build-goonk-progression.mjs goonk/plainReturnedObjects": 5,
   "scripts/build-site.mjs goonk/namedConditions": 1,
-  "scripts/build-site.mjs goonk/namedSteps": 4,
+  "scripts/build-site.mjs goonk/namedSteps": 3,
   "scripts/build-ui-review.mjs goonk/namedConditions": 2,
   "scripts/build-ui-review.mjs goonk/namedSteps": 2,
   "scripts/check-comments.mjs goonk/namedConditions": 1,

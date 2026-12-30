@@ -49,27 +49,33 @@ function runScreen(options, canvas, context) {
     quality = choice === 'restart-light' ? 'light' : quality
     display.hide()
   }
+  function onRestored() {
+    void start()
+  }
+  function onSize() {
+    display.refresh()
+  }
+  function onVisible() {
+    display.settle()
+  }
   const readGravity = watchDevice({
     canvas,
     host,
     signal,
     onLost: restartLater,
-    onRestored: () => void start(),
-    onSize: () => {
-      display.refresh()
-    },
-    onVisible: () => {
-      display.settle()
-    },
+    onRestored,
+    onSize,
+    onVisible,
   })
+  function onSlow() {
+    leave('slow')
+  }
   const display = createReliefDisplay({
     canvas,
     host,
     readGravity,
     onShown,
-    onSlow: () => {
-      leave('slow')
-    },
+    onSlow,
   })
   void start()
   return { canvas, push: display.push, close }

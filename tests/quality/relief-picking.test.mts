@@ -56,14 +56,15 @@ it.each([
   { mirrored: false, across: 5 },
   { mirrored: true, across: 15 },
 ])('asks for the touched pixel, mirrored $mirrored', ({ mirrored, across }) => {
-  const isSolid = vi.fn<(item: SceneItem, pixel: ScreenPoint) => boolean>(solid)
-  const item = { ...BACK, mirrored }
-  const scene = { camera: FRONT_CAMERA, items: [item] }
+  const isSolid =
+    vi.fn<(sceneItem: SceneItem, pixel: ScreenPoint) => boolean>(solid)
+  const touched = { ...BACK, mirrored }
+  const scene = { camera: FRONT_CAMERA, items: [touched] }
 
   pickItem({ x: 0.475, y: 0.35 }, scene, isSolid)
 
   expect(isSolid).toHaveBeenCalledTimes(1)
-  expect(isSolid.mock.lastCall?.[0]).toBe(item)
+  expect(isSolid.mock.lastCall?.[0]).toBe(touched)
   expect(isSolid.mock.lastCall?.[1].x).toBeCloseTo(across, 6)
   expect(isSolid.mock.lastCall?.[1].y).toBeCloseTo(10, 6)
 })

@@ -67,21 +67,20 @@ export function createTownBatches(context) {
     context.enableVertexAttribArray(index)
     context.vertexAttribPointer(index, FOUR, float, false, stride, start)
   }
-  return {
-    fill: (frame) => {
-      context.bindBuffer(kind, itemNumbers)
-      context.bufferData(kind, packItems(frame), context.DYNAMIC_DRAW)
-    },
-    drawItems: (first, count) => {
-      context.bindVertexArray(itemList)
-      readItems(first)
-      context.drawArraysInstanced(context.TRIANGLE_STRIP, 0, CORNERS, count)
-    },
-    drawSparks: (sparks) => {
-      context.bindVertexArray(sparkList)
-      context.bindBuffer(kind, sparkNumbers)
-      context.bufferData(kind, sparks, context.DYNAMIC_DRAW)
-      context.drawArrays(context.POINTS, 0, sparks.length / SPARK_NUMBERS)
-    },
+  function fill(frame) {
+    context.bindBuffer(kind, itemNumbers)
+    context.bufferData(kind, packItems(frame), context.DYNAMIC_DRAW)
   }
+  function drawItems(first, count) {
+    context.bindVertexArray(itemList)
+    readItems(first)
+    context.drawArraysInstanced(context.TRIANGLE_STRIP, 0, CORNERS, count)
+  }
+  function drawSparks(sparks) {
+    context.bindVertexArray(sparkList)
+    context.bindBuffer(kind, sparkNumbers)
+    context.bufferData(kind, sparks, context.DYNAMIC_DRAW)
+    context.drawArrays(context.POINTS, 0, sparks.length / SPARK_NUMBERS)
+  }
+  return { fill, drawItems, drawSparks }
 }

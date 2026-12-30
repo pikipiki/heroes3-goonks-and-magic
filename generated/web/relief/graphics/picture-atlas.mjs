@@ -1,4 +1,4 @@
-const GAP = 4
+const SPACING = 4
 const ROUNDING = 64
 const COLOURS = 4
 const ALPHA = 3
@@ -8,33 +8,33 @@ export function planAtlas(pictures, width) {
   )
   const areas = new Map()
   let left = 0
-  let top = 0
+  let upperEdge = 0
   let rowHeight = 0
   for (const [name, picture] of tallestFirst) {
-    const across = picture.width + 2 * GAP
+    const across = picture.width + 2 * SPACING
     if (left + across > width) {
       left = 0
-      top += rowHeight
+      upperEdge += rowHeight
       rowHeight = 0
     }
     const { width: areaWidth, height: areaHeight } = picture
     areas.set(name, {
-      x: left + GAP,
-      y: top + GAP,
+      x: left + SPACING,
+      y: upperEdge + SPACING,
       w: areaWidth,
       h: areaHeight,
     })
     left += across
-    rowHeight = Math.max(rowHeight, areaHeight + 2 * GAP)
+    rowHeight = Math.max(rowHeight, areaHeight + 2 * SPACING)
   }
-  const height = Math.ceil((top + rowHeight) / ROUNDING) * ROUNDING
+  const height = Math.ceil((upperEdge + rowHeight) / ROUNDING) * ROUNDING
   return { width, height, areas }
 }
 function copyInto(atlas, area, { pixels }) {
   const rowLength = area.w * COLOURS
-  for (let row = 0; row < area.h; row += 1) {
-    const start = row * rowLength
-    const target = ((area.y + row) * atlas.width + area.x) * COLOURS
+  for (let rowIndex = 0; rowIndex < area.h; rowIndex += 1) {
+    const start = rowIndex * rowLength
+    const target = ((area.y + rowIndex) * atlas.width + area.x) * COLOURS
     atlas.pixels.set(pixels.subarray(start, start + rowLength), target)
   }
 }
@@ -64,10 +64,10 @@ function spreadOnce({ width, pixels }, known) {
     return count > 0 ? total / count : undefined
   }
   for (let index = 0; index < before.length; index += 1) {
-    const red = before[index] === 0 ? average(index, 0) : undefined
-    if (red !== undefined) {
+    const redPart = before[index] === 0 ? average(index, 0) : undefined
+    if (redPart !== undefined) {
       const start = index * COLOURS
-      pixels[start] = red
+      pixels[start] = redPart
       pixels[start + 1] = Number(average(index, 1))
       pixels[start + 2] = Number(average(index, 2))
       known[index] = 1
@@ -79,7 +79,7 @@ export function spreadColours(atlas) {
     { length: atlas.width * atlas.height },
     (_empty, index) => (atlas.pixels[index * COLOURS + ALPHA] ? 1 : 0),
   )
-  for (let turn = 0; turn < GAP; turn += 1) {
+  for (let turn = 0; turn < SPACING; turn += 1) {
     spreadOnce(atlas, known)
   }
 }

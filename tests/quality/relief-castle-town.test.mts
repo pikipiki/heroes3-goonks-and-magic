@@ -9,7 +9,10 @@ import {
 import { createFakePen, stubPictures } from './relief/picture-fixtures.mts'
 import { FORT, HALL } from './relief/town-fixtures.mts'
 
-import type { CastleTown } from '../../src/browser/relief/contracts/town.types.mts'
+import type {
+  CastleTown,
+  TownReading,
+} from '../../src/browser/relief/contracts/town.types.mts'
 
 const EIGHTH = { id: 88, site: 'dwellingLvl8', artKey: 'dwellingUpLvl8' }
 
@@ -17,6 +20,16 @@ afterEach(() => {
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
 })
+
+function readTown(): TownReading {
+  const buildings = [HALL, FORT, EIGHTH]
+
+  return { buildings, weekday: 1, hovered: undefined }
+}
+
+function measure(): number {
+  return 40
+}
 
 function openTown({ hasGraphics = true, hasPictures = true } = {}) {
   const asked = stubPictures(() => Promise.resolve(hasPictures))
@@ -43,11 +56,7 @@ function openTown({ hasGraphics = true, hasPictures = true } = {}) {
   const town: CastleTown | undefined = openCastleTown({
     host: { ...page.host, addEventListener },
     quality: 'light',
-    read: () => ({
-      buildings: [HALL, FORT, EIGHTH],
-      weekday: 1,
-      hovered: undefined,
-    }),
+    read: readTown,
     onShown,
     onLeave,
   })
@@ -65,13 +74,14 @@ it('shows the Castle town, names its buildings and closes', async () => {
   await vi.waitFor(() => {
     expect(onShown).toHaveBeenCalledWith(true)
   })
+
   const placed = town?.place(
     [
       { ...HALL, label: 'Capitol' },
       { ...EIGHTH, label: 'Eighth' },
       { ...FORT, artKey: 'unknown', label: 'Unknown' },
     ],
-    { width: 390, height: 844, measure: () => 40 },
+    { width: 390, height: 844, measure },
   )
 
   expect(placed?.map(({ label }) => label).sort()).toEqual([
@@ -88,11 +98,13 @@ it('shows the Castle town, names its buildings and closes', async () => {
 
 it('stops following the finger when a picture is missing', async () => {
   vi.spyOn(console, 'error').mockReturnValue(undefined)
+
   const { onLeave, isFollowed } = openTown({ hasPictures: false })
 
   await vi.waitFor(() => {
     expect(onLeave).toHaveBeenCalledOnce()
   })
+
   expect(isFollowed()).toBe(false)
 })
 
@@ -106,11 +118,15 @@ it('leans with a drag and ignores the click that ends it', () => {
   const listeners = new Map<string, (event: object) => void>()
   const push = vi.fn()
   const stopPropagation = vi.fn()
-  const host = {
-    addEventListener: (name: string, listener: (event: object) => void) => {
-      listeners.set(name, listener)
-    },
+
+  function addEventListener(
+    name: string,
+    listener: (event: object) => void,
+  ): void {
+    listeners.set(name, listener)
   }
+
+  const host = { addEventListener }
 
   followDrag(host, push, new AbortController().signal)
   listeners.get('pointerdown')?.({})

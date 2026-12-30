@@ -13,6 +13,30 @@ export interface FakeContext {
 
 type Answers = Readonly<Record<string, unknown>>
 
+function accept(): boolean {
+  return true
+}
+
+function refuse(): boolean {
+  return false
+}
+
+function describeExtension(): object {
+  return {}
+}
+
+function largestTexture(): number {
+  return 8192
+}
+
+function shaderReport(): string {
+  return 'shader report'
+}
+
+function programReport(): string {
+  return 'program report'
+}
+
 const CREATED = /^create|^getUniformLocation$/u
 const CONSTANT = /^[A-Z][A-Z\d_]+$/u
 
@@ -20,12 +44,12 @@ export function createFakeContext(answers: Answers = {}): FakeContext {
   const calls: GraphicsCall[] = []
   const usual: Answers = {
     canvas: { width: 300, height: 600 },
-    getProgramParameter: () => true,
-    getExtension: () => ({}),
-    getParameter: () => 8192,
-    isContextLost: () => false,
-    getShaderInfoLog: () => 'shader report',
-    getProgramInfoLog: () => 'program report',
+    getProgramParameter: accept,
+    getExtension: describeExtension,
+    getParameter: largestTexture,
+    isContextLost: refuse,
+    getShaderInfoLog: shaderReport,
+    getProgramInfoLog: programReport,
     TEXTURE0: 0,
     ...answers,
   }
@@ -42,8 +66,8 @@ export function createFakeContext(answers: Answers = {}): FakeContext {
     return CREATED.test(name) ? { name, order: calls.length } : undefined
   }
 
-  function read(_target: object, key: string | symbol): unknown {
-    const name = String(key)
+  function read(_target: object, member: string | symbol): unknown {
+    const name = String(member)
     const known = members.get(name)
     const isValue = members.has(name) && typeof known !== 'function'
 
@@ -54,22 +78,32 @@ export function createFakeContext(answers: Answers = {}): FakeContext {
     return (...values: readonly unknown[]) => answer(name, values)
   }
 
-  function write(_target: object, key: string | symbol, value: unknown) {
-    members.set(String(key), value)
+  function write(
+    _target: object,
+    member: string | symbol,
+    value: unknown,
+  ): boolean {
+    members.set(String(member), value)
 
     return true
   }
 
-  const context = new Proxy(
-    {},
-    { get: read, set: write, has: (_target, key) => members.has(String(key)) },
-  )
+  function hasMember(_target: object, member: string | symbol): boolean {
+    return members.has(String(member))
+  }
+
+  function named(name: string): readonly (readonly unknown[])[] {
+    const sameCalls = calls.filter((call) => call.name === name)
+
+    return sameCalls.map(({ values }) => values)
+  }
+
+  const context = new Proxy({}, { get: read, set: write, has: hasMember })
 
   return {
     context,
     calls,
-    named: (name) =>
-      calls.filter((call) => call.name === name).map(({ values }) => values),
+    named,
   }
 }
 
@@ -79,7 +113,7 @@ export function stubScreen(isWide = false): void {
 
 export interface FakeFrames {
   readonly frames: {
-    readonly request: (draw: (now: number) => void) => number
+    readonly request: (draw: (moment: number) => void) => number
     readonly cancel: () => void
     readonly now: () => number
   }
@@ -88,6 +122,15 @@ export interface FakeFrames {
 }
 
 type Listener = (event: object) => void
+
+interface FakeListeners {
+  readonly listeners: Map<string, Listener>
+  readonly addEventListener: (
+    name: string,
+    listener: Listener,
+    options: { readonly signal: AbortSignal },
+  ) => void
+}
 
 export interface PictureSize {
   readonly width: number
@@ -104,36 +147,44 @@ export interface FakePage extends FakeFrames {
 
 export function createFakeFrames(): FakeFrames {
   let clock = 0
-  let waiting: ((now: number) => void) | undefined
+  let waiting: ((moment: number) => void) | undefined
 
-  return {
-    frames: {
-      request: (draw) => {
-        waiting = draw
+  function request(draw: (moment: number) => void): number {
+    waiting = draw
 
-        return 1
-      },
-      cancel: () => {
-        waiting = undefined
-      },
-      now: () => clock,
-    },
-    advance: (milliseconds, step) => {
-      const end = clock + milliseconds
-
-      while (clock < end) {
-        const draw = waiting
-
-        clock += step
-        waiting = undefined
-        draw?.(clock)
-      }
-    },
-    isWaiting: () => waiting !== undefined,
+    return 1
   }
+
+  function cancel(): void {
+    waiting = undefined
+  }
+
+  function readClock(): number {
+    return clock
+  }
+
+  function advance(milliseconds: number, step: number): void {
+    const finish = clock + milliseconds
+
+    while (clock < finish) {
+      const draw = waiting
+
+      clock += step
+      waiting = undefined
+      draw?.(clock)
+    }
+  }
+
+  function isWaiting(): boolean {
+    return waiting !== undefined
+  }
+
+  const frames = { request, cancel, now: readClock }
+
+  return { frames, advance, isWaiting }
 }
 
-function createListeners() {
+function createListeners(): FakeListeners {
   const listeners = new Map<string, Listener>()
 
   function addEventListener(
@@ -155,17 +206,24 @@ export function createFakePage(
 ): FakePage {
   const clock = createFakeFrames()
   const { listeners, addEventListener } = createListeners()
-  let isShown = false
+  let isVisible = false
   let followSize: (() => void) | undefined
+
+  function getContext(kind: string): object | null {
+    return context(kind, canvas)
+  }
+
+  function remove(): void {
+    isVisible = false
+  }
+
   const canvas = {
     width: 0,
     height: 0,
     addEventListener,
-    getContext: (kind: string) => context(kind, canvas),
+    getContext,
     setAttribute: vi.fn(),
-    remove: () => {
-      isShown = false
-    },
+    remove,
   }
 
   class FakeResizeObserver {
@@ -181,11 +239,34 @@ export function createFakePage(
   }
 
   function append(added: object): void {
-    isShown = added === canvas
+    isVisible = added === canvas
+  }
+
+  function createElement(): object {
+    return canvas
+  }
+
+  function isShown(): boolean {
+    return isVisible
+  }
+
+  function announce(
+    name: string,
+    event: object = { preventDefault: vi.fn() },
+  ): void {
+    listeners.get(name)?.(event)
+  }
+
+  function changeSize(): void {
+    followSize?.()
+  }
+
+  function isFollowed(): boolean {
+    return listeners.size > 0 || followSize !== undefined
   }
 
   stubScreen()
-  vi.stubGlobal('document', { addEventListener, createElement: () => canvas })
+  vi.stubGlobal('document', { addEventListener, createElement })
   vi.stubGlobal('addEventListener', addEventListener)
   vi.stubGlobal('devicePixelRatio', 1)
   vi.stubGlobal('ResizeObserver', FakeResizeObserver)
@@ -196,13 +277,9 @@ export function createFakePage(
   return {
     ...clock,
     host: { append },
-    isShown: () => isShown,
-    announce: (name, event = { preventDefault: vi.fn() }) => {
-      listeners.get(name)?.(event)
-    },
-    changeSize: () => {
-      followSize?.()
-    },
-    isFollowed: () => listeners.size > 0 || followSize !== undefined,
+    isShown,
+    announce,
+    changeSize,
+    isFollowed,
   }
 }

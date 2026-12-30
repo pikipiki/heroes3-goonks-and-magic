@@ -53,12 +53,15 @@ export function createTownRelief<Building extends NamedBuilding>({
   let hasFailed = false
   let placedFor: TownReliefView<Building> | undefined
   let placed: PlacedBuildings<Building> | undefined
+
+  function onFailure(): void {
+    hasFailed = true
+  }
+
   const host = createTownReliefHost({
     root,
     load,
-    onFailure: () => {
-      hasFailed = true
-    },
+    onFailure,
   })
 
   function changePreference(): void {
@@ -73,7 +76,9 @@ export function createTownRelief<Building extends NamedBuilding>({
     const { width, height, buildings } = view
     const town = host.shownTown()
 
-    if (town && (!placedFor || !isSamePlace(placedFor, view))) {
+    const isPlaced = placedFor !== undefined && isSamePlace(placedFor, view)
+
+    if (town && !isPlaced) {
       placedFor = view
       placed = town.place(buildings, { width, height, measure })
     }
@@ -89,23 +94,29 @@ export function createTownRelief<Building extends NamedBuilding>({
 
   globalThis.addEventListener(RELIEF_PREFERENCE_EVENT, changePreference)
 
+  function follow(
+    view: TownReliefView<Building>,
+  ): PlacedBuildings<Building> | undefined {
+    const isPossible = !hasFailed && view.faction === RELIEF_FACTION
+
+    if (!quality || !isPossible) {
+      host.close()
+
+      return undefined
+    }
+
+    reading = readingOf(view)
+    host.resize(view.width, view.height)
+
+    if (!host.isOpen()) {
+      void host.open(quality, () => reading)
+    }
+
+    return place(view)
+  }
+
   return {
     release: host.close,
-    follow: (view) => {
-      if (!quality || hasFailed || view.faction !== RELIEF_FACTION) {
-        host.close()
-
-        return undefined
-      }
-
-      reading = readingOf(view)
-      host.resize(view.width, view.height)
-
-      if (!host.isOpen()) {
-        void host.open(quality, () => reading)
-      }
-
-      return place(view)
-    },
+    follow,
   }
 }

@@ -6,6 +6,10 @@ import { createFakeFrames } from './relief/graphics-fixtures.mts'
 import type { ReliefLoop } from '../../src/browser/relief/contracts/graphics.types.mts'
 import type { SceneMoment } from '../../src/browser/relief/contracts/relief.types.mts'
 
+function readGravity(): undefined {
+  return undefined
+}
+
 function createLoop(quality = 'high') {
   const clock = createFakeFrames()
   const resize = vi.fn()
@@ -14,7 +18,7 @@ function createLoop(quality = 'high') {
   const loop: ReliefLoop = startReliefLoop({
     frames: clock.frames,
     quality,
-    readGravity: () => undefined,
+    readGravity,
     resize,
     paint,
     leave,

@@ -451,7 +451,6 @@
   "src/browser/town-portrait.mts no-restricted-syntax": 1,
   "src/browser/town-portrait.mts id-length": 8,
   "src/browser/town-portrait.mts func-style": 4,
-  "src/browser/town-portrait.mts id-denylist": 5,
   "src/browser/town-portrait.mts goonk/namedFunctions": 3,
   "src/browser/town-presses.mts func-style": 6,
   "src/browser/town-presses.mts no-restricted-syntax": 1,

@@ -1,7 +1,3 @@
-import type {
-  PixelPicture,
-  ReliefGraphics,
-} from '../contracts/graphics.types.mjs'
 import { createProgram } from './programs.mjs'
 import { ENLARGE_SHADER } from './shaders/enlarge-shader.mjs'
 import {
@@ -10,11 +6,11 @@ import {
   drawInto,
   readPicture,
 } from './textures.mjs'
-
-export interface EnlargeOptions {
-  readonly crisp: number
-  readonly wrap?: GLenum
-}
+import type { EnlargeOptions } from './enlarge.types.mjs'
+import type {
+  PixelPicture,
+  ReliefGraphics,
+} from '../contracts/graphics.types.mjs'
 
 export function createEnlarge({
   context,

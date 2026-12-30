@@ -1,5 +1,4 @@
 import { itemBox } from './item-box.mjs'
-
 import type { ScreenBox, SolidTest } from '../contracts/maths.types.mjs'
 import type {
   CameraFrame,

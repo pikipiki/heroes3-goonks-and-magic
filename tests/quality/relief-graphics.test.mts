@@ -35,6 +35,14 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
+function refuse(): boolean {
+  return false
+}
+
+function giveNothing(): null {
+  return null
+}
+
 describe('programs', () => {
   it('compiles both shaders once and remembers each place', () => {
     const { context, named } = createFakeContext()
@@ -50,7 +58,7 @@ describe('programs', () => {
   })
 
   it('reports why a program is refused', () => {
-    const { context } = createFakeContext({ getProgramParameter: () => false })
+    const { context } = createFakeContext({ getProgramParameter: refuse })
 
     expect(() => createProgram(context, SHADER)).toThrow(
       'program report\nshader report\nshader report',
@@ -58,7 +66,7 @@ describe('programs', () => {
   })
 
   it('stops when the graphics card gives no shader', () => {
-    const { context } = createFakeContext({ createShader: () => null })
+    const { context } = createFakeContext({ createShader: giveNothing })
 
     expect(() => createProgram(context, SHADER)).toThrow('refused a shader')
   })
@@ -135,7 +143,7 @@ describe('graphics card', () => {
   })
 
   it('uses bright and wide colours only when the device has them', () => {
-    const plain = createFakeContext({ getExtension: () => null })
+    const plain = createFakeContext({ getExtension: giveNothing })
     const wide = createFakeContext({ drawingBufferColorSpace: 'srgb' })
 
     expect(createGraphics(plain.context)).toMatchObject({
@@ -161,6 +169,7 @@ describe('final picture', () => {
     'blurs, adds the halo and shows the scene in $quality quality',
     ({ quality, targets: count, squares, isWide }) => {
       stubScreen(isWide)
+
       const { context, named } = createFakeContext({
         drawingBufferColorSpace: 'srgb',
       })

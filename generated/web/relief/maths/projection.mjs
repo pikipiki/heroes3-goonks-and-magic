@@ -1,6 +1,6 @@
 const HALF = 0.5
 const MINIMUM_DROP = -0.02
-function dot(first, second) {
+function dotProduct(first, second) {
   return first[0] * second[0] + first[1] * second[1] + first[2] * second[2]
 }
 function subtract(point, place) {
@@ -11,9 +11,9 @@ function subtract(point, place) {
 }
 export function projectPoint(point, camera) {
   const offset = subtract(point, camera.place)
-  const distance = dot(camera.forward, offset)
-  const across = dot(camera.right, offset)
-  const rise = dot(camera.upward, offset)
+  const distance = dotProduct(camera.forward, offset)
+  const across = dotProduct(camera.right, offset)
+  const rise = dotProduct(camera.upward, offset)
   const acrossScaled = (across * camera.lens.x) / distance
   const acrossShifted = acrossScaled + camera.shift.x
   const screenX = acrossShifted / 2 + HALF

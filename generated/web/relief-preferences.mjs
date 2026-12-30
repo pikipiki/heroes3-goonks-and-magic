@@ -5,15 +5,18 @@ const PLACE_KEYS = {
   battle: 'heroes-goonk.relief-battle',
   map: 'heroes-goonk.relief-map',
 }
-function readValue(storage, key) {
+function readValue(storage, entryKey) {
   try {
-    return (storage ?? globalThis.localStorage).getItem(key)
+    return (storage ?? globalThis.localStorage).getItem(entryKey)
   } catch {
     return null
   }
 }
 export function reliefChoiceOf(value) {
-  return value === 'light' || value === 'high' ? value : 'off'
+  if (value === 'light' || value === 'high') {
+    return value
+  }
+  return 'off'
 }
 export function reliefPreferences(storage) {
   const choice = reliefChoiceOf(readValue(storage, CHOICE_KEY))
@@ -37,5 +40,8 @@ export function saveReliefPreferences({ choice, places }, storage) {
   globalThis.dispatchEvent(new Event(RELIEF_PREFERENCE_EVENT))
 }
 export function reliefQualityIn({ choice, places }, place) {
-  return choice === 'off' || !places[place] ? undefined : choice
+  if (choice === 'off' || !places[place]) {
+    return undefined
+  }
+  return choice
 }

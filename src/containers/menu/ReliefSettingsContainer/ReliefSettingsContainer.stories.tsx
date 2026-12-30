@@ -32,38 +32,43 @@ const meta: Meta<typeof ReliefSettingsContainer> = {
 export default meta
 
 type Story = StoryObj<typeof ReliefSettingsContainer>
+type ReliefPlay = Pick<Parameters<NonNullable<Story['play']>>[0], 'canvas'>
+type ReliefCanvas = ReliefPlay['canvas']
+type ReliefMessage = Parameters<typeof readMessage>[0]
 
-export const Off: Story = {
-  beforeEach: startWith('off'),
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('combobox')).toHaveTextContent(
-      readMessage('reliefSettings.off', getLanguage()),
-    )
-  },
+async function expectChoice(
+  canvas: ReliefCanvas,
+  message: ReliefMessage,
+): Promise<void> {
+  const text = readMessage(message, getLanguage())
+
+  await expect(canvas.getByRole('combobox')).toHaveTextContent(text)
 }
 
-export const Light: Story = {
-  beforeEach: startWith('light'),
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('combobox')).toHaveTextContent(
-      readMessage('reliefSettings.light', getLanguage()),
-    )
-  },
+async function playFlat({ canvas }: ReliefPlay): Promise<void> {
+  await expectChoice(canvas, 'reliefSettings.off')
 }
 
-export const High: Story = {
-  beforeEach: startWith('high'),
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('combobox')).toHaveTextContent(
-      readMessage('reliefSettings.high', getLanguage()),
-    )
-  },
+async function playLight({ canvas }: ReliefPlay): Promise<void> {
+  await expectChoice(canvas, 'reliefSettings.light')
 }
+
+async function playHigh({ canvas }: ReliefPlay): Promise<void> {
+  await expectChoice(canvas, 'reliefSettings.high')
+}
+
+async function playUnsupported({ canvas }: ReliefPlay): Promise<void> {
+  await expect(canvas.queryByRole('combobox')).not.toBeInTheDocument()
+}
+
+export const Flat: Story = { beforeEach: startWith('off'), play: playFlat }
+
+export const Light: Story = { beforeEach: startWith('light'), play: playLight }
+
+export const High: Story = { beforeEach: startWith('high'), play: playHigh }
 
 export const Unsupported: Story = {
   beforeEach: startWith('off'),
   args: { isSupported: false },
-  play: async ({ canvas }) => {
-    await expect(canvas.queryByRole('combobox')).not.toBeInTheDocument()
-  },
+  play: playUnsupported,
 }

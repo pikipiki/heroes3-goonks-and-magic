@@ -1,10 +1,6 @@
-import type { Colour, DayLight, Vector } from '../contracts/relief.types.mjs'
 import { dayLightAt } from '../maths/day-light.mjs'
-
-interface SunStep {
-  readonly hour: number
-  readonly direction: Vector
-}
+import type { SunStep } from './town-light.types.mjs'
+import type { Colour, DayLight, Vector } from '../contracts/relief.types.mjs'
 
 const MORNING: SunStep = { hour: 0, direction: [-0.55, 0.62, -0.55] }
 const SUN_STEPS: readonly SunStep[] = [
@@ -26,7 +22,7 @@ const CHANGE_DURATION = 0.05
 const LEAST_SUN = 0.25
 const HALF_NIGHT = 0.5
 
-function mix(first: number, second: number, share: number): number {
+function blend(first: number, second: number, share: number): number {
   return first + (second - first) * share
 }
 
@@ -35,9 +31,9 @@ function limit(share: number): number {
 }
 
 function direction(first: Vector, second: Vector, share: number): Vector {
-  const across = mix(first[0], second[0], share)
-  const upward = mix(first[1], second[1], share)
-  const away = mix(first[2], second[2], share)
+  const across = blend(first[0], second[0], share)
+  const upward = blend(first[1], second[1], share)
+  const away = blend(first[2], second[2], share)
   const length = Math.hypot(across, upward, away)
 
   return [across / length, upward / length, away / length]
@@ -63,29 +59,29 @@ function directionAt(
   return direction(previous.direction, previous.direction, 0)
 }
 
-function sunColourAt(hour: number, [red, green, blue]: Colour): Colour {
+function sunColourAt(hour: number, [redPart, green, blue]: Colour): Colour {
   const warmth = limit((hour - COOL_UNTIL) * WARMING_SPEED)
   const awayFromChange = limit(
     Math.abs(hour - MOON_RISE.hour) / CHANGE_DURATION,
   )
-  const strength = mix(LEAST_SUN, 1, awayFromChange)
+  const strength = blend(LEAST_SUN, 1, awayFromChange)
 
   return [
-    red * mix(DAY_COLOUR[0], 1, warmth) * strength,
-    green * mix(DAY_COLOUR[1], 1, warmth) * strength,
-    blue * mix(DAY_COLOUR[2], 1, warmth) * strength,
+    redPart * blend(DAY_COLOUR[0], 1, warmth) * strength,
+    green * blend(DAY_COLOUR[1], 1, warmth) * strength,
+    blue * blend(DAY_COLOUR[2], 1, warmth) * strength,
   ]
 }
 
 export function townLightAt(hour: number): DayLight {
   const light = dayLightAt(hour, 0)
-  const [red, green, blue] = light.shadeColour
+  const [redPart, green, blue] = light.shadeColour
   const moon = Math.max(0, light.night - HALF_NIGHT)
   const isDay = hour < MOON_RISE.hour
   const start = isDay ? MORNING : MOON_RISE
   const towardsSun = directionAt(hour, start, isDay ? SUN_STEPS : MOON_STEPS)
   const shadeColour: Colour = [
-    red + MOON_SHADE[0] * moon,
+    redPart + MOON_SHADE[0] * moon,
     green + MOON_SHADE[1] * moon,
     blue + MOON_SHADE[2] * moon,
   ]

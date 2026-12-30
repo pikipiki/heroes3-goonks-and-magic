@@ -1,7 +1,7 @@
 import type { PixelSize } from '../contracts/graphics.types.mjs'
 import type { PictureArea } from '../contracts/relief.types.mjs'
 import type { TownWindows } from '../contracts/town.types.mjs'
-import type { OffscreenPen } from '../graphics/picture-loader.mjs'
+import type { OffscreenPen } from '../graphics/picture-loader.types.mjs'
 
 const NUMBER_STEP = 0.618
 const FULL = 255
@@ -15,11 +15,14 @@ const LOOKS = {
 export const WINDOW_DETAIL = 2
 
 export function windowsSize({ width, height }: PixelSize): PixelSize {
-  return { width: width * WINDOW_DETAIL, height: height * WINDOW_DETAIL }
+  const detailedWidth = width * WINDOW_DETAIL
+  const detailedHeight = height * WINDOW_DETAIL
+
+  return { width: detailedWidth, height: detailedHeight }
 }
 
 function drawOutlines(
-  pen: OffscreenPen,
+  brush: OffscreenPen,
   outlines: string,
   { force, bars }: (typeof LOOKS)['glass'],
 ): void {
@@ -29,20 +32,20 @@ function drawOutlines(
     const number = (index * NUMBER_STEP) % 1
     const colours = [force, number, bars].map((share) => share * FULL)
 
-    pen.fillStyle = `rgb(${colours.join(' ')})`
-    pen.fill(new Path2D(`${outline}Z`))
+    brush.fillStyle = `rgb(${colours.join(' ')})`
+    brush.fill(new Path2D(`${outline}Z`))
   }
 }
 
 export function drawWindows(
-  pen: OffscreenPen,
+  brush: OffscreenPen,
   area: PictureArea,
   windows: TownWindows,
 ): void {
   const left = area.x * WINDOW_DETAIL
-  const top = area.y * WINDOW_DETAIL
+  const upperEdge = area.y * WINDOW_DETAIL
 
-  pen.setTransform(WINDOW_DETAIL, 0, 0, WINDOW_DETAIL, left, top)
+  brush.setTransform(WINDOW_DETAIL, 0, 0, WINDOW_DETAIL, left, upperEdge)
 
   for (const kind of [
     'glass',
@@ -53,7 +56,7 @@ export function drawWindows(
     const outlines = windows[kind]
 
     if (outlines) {
-      drawOutlines(pen, outlines, LOOKS[kind])
+      drawOutlines(brush, outlines, LOOKS[kind])
     }
   }
 }

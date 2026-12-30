@@ -1,10 +1,11 @@
+import { chooseQuality, START_QUALITY } from '../maths/quality-choice.mjs'
+import { pushTilt, START_TILT, stepTilt } from '../maths/tilt.mjs'
+import { countPicture, startCount } from './frame-rate.mjs'
+import type { ScreenPoint } from '../contracts/relief.types.mjs'
 import type {
   ReliefLoop,
   ReliefLoopOptions,
 } from '../contracts/graphics.types.mjs'
-import { chooseQuality, START_QUALITY } from '../maths/quality-choice.mjs'
-import { pushTilt, START_TILT, stepTilt } from '../maths/tilt.mjs'
-import { countPicture, startCount } from './frame-rate.mjs'
 
 const LONGEST_STEP = 0.1
 const MILLISECONDS_PER_SECOND = 1000
@@ -44,12 +45,12 @@ export function startReliefLoop({
     return true
   }
 
-  function draw(now: number): void {
-    const passed = Math.max(0, now - previous) / MILLISECONDS_PER_SECOND
+  function draw(moment: number): void {
+    const passed = Math.max(0, moment - previous) / MILLISECONDS_PER_SECOND
     const elapsed = Math.min(passed, LONGEST_STEP)
-    const reading = countPicture(count, now)
+    const reading = countPicture(count, moment)
 
-    previous = now
+    previous = moment
     count = reading.count
     time += elapsed
 
@@ -65,17 +66,19 @@ export function startReliefLoop({
   resize({ quality: state.quality, scale: state.scale })
   request = frames.request(draw)
 
-  return {
-    settle: () => {
-      previous = frames.now()
-      count = startCount(previous)
-      tilt = { ...START_TILT, lean: tilt.lean }
-    },
-    push: (push) => {
-      tilt = pushTilt(tilt, push)
-    },
-    stop: () => {
-      frames.cancel(request)
-    },
+  function settle(): void {
+    previous = frames.now()
+    count = startCount(previous)
+    tilt = { ...START_TILT, lean: tilt.lean }
   }
+
+  function push(gesture: ScreenPoint): void {
+    tilt = pushTilt(tilt, gesture)
+  }
+
+  function stop(): void {
+    frames.cancel(request)
+  }
+
+  return { settle, push, stop }
 }

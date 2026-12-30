@@ -1,8 +1,5 @@
-type LightRow = Omit<DayLight, 'towardsSun'> & {
-  readonly hour: number
-  readonly elevation: number
-}
-
+import type { LightRow } from './day-light.types.mjs'
+import type { Colour, DayLight, Vector } from '../contracts/relief.types.mjs'
 const FIRST_ROW: LightRow = {
   hour: 0,
   sunColour: [2.45, 1.55, 0.86],
@@ -143,5 +140,3 @@ export function dayLightAt(hour: number, azimuth: number): DayLight {
 
   return light
 }
-
-import type { Colour, DayLight, Vector } from '../contracts/relief.types.mjs'

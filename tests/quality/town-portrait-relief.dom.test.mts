@@ -65,6 +65,7 @@ afterEach(() => {
 it('places the names on the 3D town and leaves the usual picture', async () => {
   const context = paintContext()
   const opened: CastleTownOptions[] = []
+  const close = vi.fn()
   const place = vi.fn((buildings: readonly object[], _size: PlacedTargets) =>
     buildings.map((building) => ({ ...building, ...PLACED })),
   )
@@ -73,8 +74,9 @@ it('places the names on the 3D town and leaves the usual picture', async () => {
   openCastleTown.mockImplementation((options: CastleTownOptions) => {
     opened.push(options)
 
-    return { place, close: vi.fn() }
+    return { place, close }
   })
+
   const { portrait } = mountPortrait(createTownPortrait, TOWN)
 
   portrait.prepare(TOWN)
@@ -83,6 +85,7 @@ it('places the names on the 3D town and leaves the usual picture', async () => {
   await vi.waitFor(() => {
     expect(opened).toHaveLength(1)
   })
+
   expect(context.drawImage).toHaveBeenCalled()
 
   opened[0]?.onShown(true)
@@ -98,6 +101,7 @@ it('places the names on the 3D town and leaves the usual picture', async () => {
     top: '36px',
     width: '40px',
   })
+
   const size = place.mock.lastCall?.[1]
 
   expect(size?.width).toBe(390)

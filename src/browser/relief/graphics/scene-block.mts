@@ -1,19 +1,11 @@
-import type { DayLight, Lamp, Vector } from '../contracts/relief.types.mjs'
-import type { CameraFrame } from '../contracts/relief.types.mjs'
+import type { SceneNumbers } from './scene-block.types.mjs'
+import type { Vector } from '../contracts/relief.types.mjs'
 
 export const LAMP_LIMIT = 6
 
 const NUMBERS_PER_ROW = 4
 const FIXED_ROWS = 10
 const LAST = 3
-
-export interface SceneNumbers {
-  readonly camera: CameraFrame
-  readonly light: DayLight
-  readonly lamps: readonly Lamp[]
-  readonly time: number
-  readonly isHigh: boolean
-}
 
 export function packScene({
   camera,
@@ -38,13 +30,13 @@ export function packScene({
     [light.hazeColour, 0],
   ]
 
-  function writeRow(row: number, values: Vector, last: number): void {
-    numbers.set(values, row * NUMBERS_PER_ROW)
-    numbers[row * NUMBERS_PER_ROW + LAST] = last
+  function writeRow(rowIndex: number, values: Vector, last: number): void {
+    numbers.set(values, rowIndex * NUMBERS_PER_ROW)
+    numbers[rowIndex * NUMBERS_PER_ROW + LAST] = last
   }
 
-  for (const [row, [values, last]] of fixed.entries()) {
-    writeRow(row, values, last)
+  for (const [rowIndex, [values, last]] of fixed.entries()) {
+    writeRow(rowIndex, values, last)
   }
 
   for (const [index, lamp] of lamps.slice(0, LAMP_LIMIT).entries()) {

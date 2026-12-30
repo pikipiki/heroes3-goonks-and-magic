@@ -47,11 +47,11 @@ export interface ScreenBox {
 }
 
 export type ItemBox = (
-  item: SceneItem,
+  sceneItem: SceneItem,
   camera: CameraFrame,
 ) => ScreenBox | undefined
 
-export type SolidTest = (item: SceneItem, point: ScreenPoint) => boolean
+export type SolidTest = (sceneItem: SceneItem, point: ScreenPoint) => boolean
 
 export type Opacities = ReadonlyMap<string, number>
 

@@ -16,14 +16,16 @@ function itemAt(
 ) {
   const distance = distanceAt(distanceFoot)
   const enlargement = distance / EYE_HEIGHT
+  const shownScale = scale * enlargement
+  const place = placeInTown({ x: middle, y: foot }, distance)
   return {
     id: building.id,
     site: building.site,
     kind,
     name: building.artKey,
     picture: 'town',
-    place: placeInTown({ x: middle, y: foot }, distance),
-    scale: scale * enlargement,
+    place,
+    scale: shownScale,
     area,
     mirrored: false,
     opacity: 1,

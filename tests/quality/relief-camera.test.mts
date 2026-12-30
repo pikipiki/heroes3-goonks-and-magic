@@ -15,6 +15,7 @@ it.each(demo.camera)(
       expect(camera.upward[axis]).toBeCloseTo(frame.upward[axis] ?? NaN, 9)
       expect(camera.forward[axis]).toBeCloseTo(frame.forward[axis] ?? NaN, 9)
     }
+
     expect(camera.lens.x).toBeCloseTo(frame.lens.x, 9)
     expect(camera.lens.y).toBeCloseTo(frame.lens.y, 9)
     expect(camera.shift.x).toBeCloseTo(frame.shift.x, 9)

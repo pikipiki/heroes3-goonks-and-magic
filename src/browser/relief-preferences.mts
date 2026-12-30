@@ -19,17 +19,21 @@ const PLACE_KEYS: Readonly<Record<ReliefPlace, string>> = {
 
 function readValue(
   storage: PreferenceReader | undefined,
-  key: string,
+  entryKey: string,
 ): unknown {
   try {
-    return (storage ?? globalThis.localStorage).getItem(key)
+    return (storage ?? globalThis.localStorage).getItem(entryKey)
   } catch {
     return null
   }
 }
 
 export function reliefChoiceOf(value: unknown): ReliefChoice {
-  return value === 'light' || value === 'high' ? value : 'off'
+  if (value === 'light' || value === 'high') {
+    return value
+  }
+
+  return 'off'
 }
 
 export function reliefPreferences(
@@ -67,5 +71,9 @@ export function reliefQualityIn(
   { choice, places }: ReliefPreferences,
   place: ReliefPlace,
 ): 'light' | 'high' | undefined {
-  return choice === 'off' || !places[place] ? undefined : choice
+  if (choice === 'off' || !places[place]) {
+    return undefined
+  }
+
+  return choice
 }

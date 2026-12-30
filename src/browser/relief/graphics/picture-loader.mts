@@ -1,43 +1,30 @@
+import type { OffscreenPen } from './picture-loader.types.mjs'
 import type { PixelPicture, PixelSize } from '../contracts/graphics.types.mjs'
 
 const COLOURS = 4
 const ALPHA = 3
-
-export type OpenPen = (size: PixelSize) => OffscreenPen
-
-export type OffscreenPen = Pick<
-  CanvasRenderingContext2D,
-  | 'canvas'
-  | 'clearRect'
-  | 'createLinearGradient'
-  | 'drawImage'
-  | 'fill'
-  | 'fillStyle'
-  | 'getImageData'
-  | 'restore'
-  | 'save'
-  | 'setTransform'
->
 
 export function openPen({ width, height }: PixelSize): OffscreenPen {
   const canvas = document.createElement('canvas')
 
   canvas.width = width
   canvas.height = height
-  const pen = canvas.getContext('2d', { willReadFrequently: true })
+  const brush = canvas.getContext('2d', { willReadFrequently: true })
 
-  if (!pen) {
+  if (!brush) {
     throw new Error('The browser gave no drawing surface')
   }
 
-  return pen
+  return brush
 }
 
-export function pixelsOf(pen: OffscreenPen): PixelPicture {
-  const { width, height } = pen.canvas
-  const { data: colours } = pen.getImageData(0, 0, width, height)
+export function pixelsOf(brush: OffscreenPen): PixelPicture {
+  const { width, height } = brush.canvas
+  const { data: colours } = brush.getImageData(0, 0, width, height)
 
-  return { width, height, pixels: new Uint8Array(colours.buffer) }
+  const pixels = new Uint8Array(colours.buffer)
+
+  return { width, height, pixels }
 }
 
 export async function loadBitmap(address: string): Promise<ImageBitmap> {
@@ -54,12 +41,12 @@ export async function loadBitmap(address: string): Promise<ImageBitmap> {
 
 export async function loadPixels(address: string): Promise<PixelPicture> {
   const bitmap = await loadBitmap(address)
-  const pen = openPen(bitmap)
+  const brush = openPen(bitmap)
 
-  pen.drawImage(bitmap, 0, 0)
+  brush.drawImage(bitmap, 0, 0)
   bitmap.close()
 
-  return pixelsOf(pen)
+  return pixelsOf(brush)
 }
 
 export function withShape(
@@ -71,8 +58,8 @@ export function withShape(
 
   for (let index = 0; index < width * height; index += 1) {
     const column = Math.floor((index % width) / reduction)
-    const row = Math.floor(Math.floor(index / width) / reduction)
-    const place = (row * shape.width + column) * COLOURS
+    const rowIndex = Math.floor(Math.floor(index / width) / reduction)
+    const place = (rowIndex * shape.width + column) * COLOURS
 
     shaped[index * COLOURS + ALPHA] = Number(shape.pixels[place])
   }

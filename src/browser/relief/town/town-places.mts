@@ -1,3 +1,7 @@
+import { projectPoint } from '../maths/projection.mjs'
+import { townCamera } from './town-camera.mjs'
+import { byDistance, placeBuilding, pointOn } from './town-plan.mjs'
+import type { PlacedLabel } from './town-places.types.mjs'
 import type { PictureArea } from '../contracts/relief.types.mjs'
 import type {
   NamedBuilding,
@@ -7,20 +11,11 @@ import type {
   TownPlacedTarget,
   TownScenery,
 } from '../contracts/town.types.mjs'
-import { projectPoint } from '../maths/projection.mjs'
-import { townCamera } from './town-camera.mjs'
-import { byDistance, placeBuilding, pointOn } from './town-plan.mjs'
 
 const SMALLEST_TARGET = 44
 const LABEL_HEIGHT = 14
 const LABEL_MARGIN = 6
 const STILL = { x: 0, y: 0 }
-
-interface PlacedLabel {
-  readonly left: number
-  readonly top: number
-  readonly width: number
-}
 
 function limit(place: number, most: number): number {
   return Math.max(0, Math.min(most, place))
@@ -38,14 +33,12 @@ function boxOf(
   const across = Math.max(SMALLEST_TARGET, shownWidth)
   const down = Math.max(SMALLEST_TARGET, shownHeight)
   const left = corner.x * width + (shownWidth - across) / 2
-  const top = corner.y * height + (shownHeight - down) / 2
+  const upperEdge = corner.y * height + (shownHeight - down) / 2
 
-  return {
-    x: limit(left, width - across),
-    y: limit(top, height - down),
-    w: across,
-    h: down,
-  }
+  const shownLeft = limit(left, width - across)
+  const shownTop = limit(upperEdge, height - down)
+
+  return { x: shownLeft, y: shownTop, w: across, h: down }
 }
 
 function overlaps(first: PlacedLabel, second: PlacedLabel): boolean {
@@ -85,13 +78,13 @@ export function placeTargets<Building extends NamedBuilding>(
   placed.sort((first, second) => byDistance(first.shown, second.shown))
 
   return placed.map(({ building, shown }) => {
-    const hit = boxOf(shown, size)
+    const touchBox = boxOf(shown, size)
     const labelWidth = size.measure(building.label) + LABEL_MARGIN
-    const middle = hit.x + (hit.w - labelWidth) / 2
+    const middle = touchBox.x + (touchBox.w - labelWidth) / 2
     const label = placeLabel(
       {
         left: limit(middle, size.width - labelWidth),
-        top: hit.y + hit.h - LABEL_HEIGHT,
+        top: touchBox.y + touchBox.h - LABEL_HEIGHT,
         width: labelWidth,
       },
       labels,
@@ -99,14 +92,18 @@ export function placeTargets<Building extends NamedBuilding>(
 
     labels.push(label)
 
+    const labelLines = [building.label]
+    const labelLeft = label.left - touchBox.x
+    const labelTop = label.top - touchBox.y
+
     return {
       ...building,
-      hit,
-      labelLines: [building.label],
+      hit: touchBox,
+      labelLines,
       labelHeight: LABEL_HEIGHT,
       labelWidth,
-      labelLeft: label.left - hit.x,
-      labelTop: label.top - hit.y,
+      labelLeft,
+      labelTop,
     }
   })
 }

@@ -1,5 +1,4 @@
 import { projectPoint } from './projection.mjs'
-
 import type { ProjectedPoint, ScreenBox } from '../contracts/maths.types.mjs'
 import type { CameraFrame, SceneItem } from '../contracts/relief.types.mjs'
 

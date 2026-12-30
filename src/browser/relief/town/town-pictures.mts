@@ -1,9 +1,3 @@
-import type { PixelPicture, PixelSize } from '../contracts/graphics.types.mjs'
-import type {
-  NamedPicture,
-  TownAtlas,
-  TownScenery,
-} from '../contracts/town.types.mjs'
 import {
   fillAtlas,
   planAtlas,
@@ -19,29 +13,24 @@ import {
 import { reliefOf } from '../graphics/picture-relief.mjs'
 import { CLIFF_NAME } from './town-plan.mjs'
 import { drawWindows, windowsSize } from './town-windows.mjs'
+import type { TownFiles, TownGround } from './town-pictures.types.mjs'
+import type { PixelPicture, PixelSize } from '../contracts/graphics.types.mjs'
+import type {
+  NamedPicture,
+  TownAtlas,
+  TownScenery,
+} from '../contracts/town.types.mjs'
 
 const ATLAS_WIDTH = 1024
 const GATE_FORCE = 0.2
 const CLIFF_PLACE = { x: 371, y: 77 }
 const GATES = /^dwelling(?:Up2?)?Lvl7$/u
 
-export interface TownFiles {
-  readonly portrait: string
-  readonly scenery: (name: string) => string
-  readonly building: (artKey: string) => string
-}
-
-export interface TownGround {
-  readonly ground: PixelPicture
-  readonly far: PixelPicture
-  readonly cliff: PixelPicture
-}
-
 export async function loadGround({
   portrait,
   scenery,
 }: TownFiles): Promise<TownGround> {
-  const [picture, backdrop, water, far, farShape, cliffShape] =
+  const [picture, backdrop, water, farPicture, farShape, cliffShape] =
     await Promise.all([
       loadBitmap(portrait),
       loadBitmap(scenery('backdrop.webp')),
@@ -50,20 +39,24 @@ export async function loadGround({
       loadPixels(scenery('far-shape.png')),
       loadPixels(scenery('cliff.png')),
     ])
-  const pen = openPen(picture)
+  const brush = openPen(picture)
   const cliffPen = openPen(cliffShape)
-  const land = { ...water, pixels: water.pixels.map((wet) => ~wet) }
+  const landShape = { ...water, pixels: water.pixels.map((level) => ~level) }
 
-  pen.drawImage(picture, 0, 0)
-  pen.drawImage(backdrop, 0, 0)
+  brush.drawImage(picture, 0, 0)
+  brush.drawImage(backdrop, 0, 0)
   cliffPen.drawImage(picture, -CLIFF_PLACE.x, -CLIFF_PLACE.y)
   picture.close()
   backdrop.close()
 
+  const ground = withShape(pixelsOf(brush), landShape)
+  const distant = withShape(farPicture, farShape)
+  const cliff = withShape(pixelsOf(cliffPen), cliffShape)
+
   return {
-    ground: withShape(pixelsOf(pen), land),
-    far: withShape(far, farShape),
-    cliff: withShape(pixelsOf(cliffPen), cliffShape),
+    ground,
+    far: distant,
+    cliff,
   }
 }
 
@@ -101,7 +94,9 @@ export function buildAtlas(
 
   spreadColours(colours)
 
-  return { colours, relief: fillAtlas(plan, reliefs), areas: plan.areas }
+  const relief = fillAtlas(plan, reliefs)
+
+  return { colours, relief, areas: plan.areas }
 }
 
 export function drawAtlasWindows(
@@ -109,15 +104,15 @@ export function drawAtlasWindows(
   { windows }: TownScenery,
 ): PixelPicture {
   const size: PixelSize = windowsSize(colours)
-  const pen = openPen(size)
+  const brush = openPen(size)
 
   for (const [name, area] of areas) {
     const outlines = windows[name]
 
     if (outlines) {
-      drawWindows(pen, area, outlines)
+      drawWindows(brush, area, outlines)
     }
   }
 
-  return pixelsOf(pen)
+  return pixelsOf(brush)
 }

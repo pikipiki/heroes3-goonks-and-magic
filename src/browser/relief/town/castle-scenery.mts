@@ -1,5 +1,5 @@
-import type { TownScenery } from '../contracts/town.types.mjs'
 import { CASTLE_WINDOWS } from './castle-windows.mjs'
+import type { TownScenery } from '../contracts/town.types.mjs'
 
 const TAVERN = { middle: 96, foot: 1167, scale: 2.0885 }
 

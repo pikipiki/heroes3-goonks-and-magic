@@ -19,10 +19,18 @@ import type { ReliefPainter } from '../../src/browser/relief/contracts/graphics.
 import type { SceneMoment } from '../../src/browser/relief/contracts/relief.types.mts'
 import type { TownReading } from '../../src/browser/relief/contracts/town.types.mts'
 
+function sceneryAddress(name: string): string {
+  return `relief/${name}`
+}
+
+function buildingAddress(artKey: string): string {
+  return `structures/${artKey}.webp`
+}
+
 const FILES = {
   portrait: 'castle/portrait-v1.webp',
-  scenery: (name: string) => `relief/${name}`,
-  building: (artKey: string) => `structures/${artKey}.webp`,
+  scenery: sceneryAddress,
+  building: buildingAddress,
 }
 const MOMENT: SceneMoment = {
   time: 1,
@@ -48,9 +56,14 @@ afterEach(() => {
 async function openTown() {
   const { context, named } = createFakeContext()
   let reading = TOWN
+
+  function read(): TownReading {
+    return reading
+  }
+
   const painter: ReliefPainter = await createTownPainter(
     createGraphics(context),
-    { files: FILES, scenery: SCENERY, read: () => reading, isCalm: false },
+    { files: FILES, scenery: SCENERY, read, isCalm: false },
   )
 
   function change(changes: Partial<TownReading>): void {
@@ -85,6 +98,7 @@ describe('the painted town', () => {
     const { painter, named, change } = await openTown()
 
     painter.resize({ width: 300, height: 600 }, 'high')
+
     const before = named('deleteTexture').length
 
     change({ buildings: [GATE, FORT, HALL, TAVERN] })
@@ -92,6 +106,7 @@ describe('the painted town', () => {
     await vi.waitFor(() => {
       expect(named('deleteTexture')).toHaveLength(before + 4)
     })
+
     expect(asked).toContain('structures/tavern.webp')
   })
 
@@ -110,10 +125,12 @@ describe('the painted town', () => {
 
       return Promise.resolve(true)
     })
+
     const { painter, named, change } = await openTown()
 
     painter.resize({ width: 300, height: 600 }, 'high')
     isSlow = true
+
     const before = named('deleteTexture').length
 
     change({ buildings: [GATE, TAVERN] })
@@ -136,6 +153,7 @@ describe('the painted town', () => {
     const report = vi.spyOn(console, 'error').mockReturnValue(undefined)
 
     stubPictures((address) => Promise.resolve(!address.includes('tavern')))
+
     const { painter, change } = await openTown()
 
     painter.resize({ width: 300, height: 600 }, 'high')

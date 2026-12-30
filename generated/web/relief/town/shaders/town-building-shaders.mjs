@@ -53,7 +53,7 @@ flat out vec4 v_area;
 flat out vec4 v_state;
 void main() {
   v_point = a_place.xyz + vec3((a_corner.x - .5) * a_size.x, a_corner.y * a_size.y, 0.);
-  if (a_place.w > 1.5 && a_place.w < 2.5) v_point.y += sin(TIME * .5) * 10.;
+  if (1.5 < a_place.w && a_place.w < 2.5) v_point.y += sin(TIME * .5) * 10.;
   v_corner = a_corner;
   v_pixel = a_area.xy + vec2(a_corner.x, 1. - a_corner.y) * a_area.zw;
   v_area = vec4(a_area.xy, a_area.xy + a_area.zw);
@@ -112,8 +112,8 @@ float outlineAt() {
 
 void main() {
   float kind = v_state.x;
-  bool isBuilding = kind < .5 || kind > 2.5;
-  bool isGate = kind > 1.5 && kind < 2.5;
+  bool isBuilding = kind < .5 || 2.5 < kind;
+  bool isGate = 1.5 < kind && kind < 2.5;
   vec4 paint = colourAt(v_pixel);
   float cloth = smoothstep(.1, .24, paint.b - paint.r) * smoothstep(.2, .05, abs(paint.r - paint.g));
   cloth *= kind < .5 ? 1. : 0.;
@@ -131,7 +131,7 @@ void main() {
   if (shape < .02) discard;
 
   vec3 colour = paint.rgb * paint.rgb;
-  if (kind > .5 && kind < 1.5) {
+  if (.5 < kind && kind < 1.5) {
     colour = mix(vec3(dot(colour, vec3(.35, .5, .15))), colour, .74) * vec3(.9, .82, .86);
   }
   vec3 raw = colour;
@@ -148,12 +148,12 @@ void main() {
     colour += windowLight(paint.rgb) * (1. - cloth);
     colour *= mix(.62, 1., smoothstep(0., .1, v_corner.y));
   }
-  if (kind > 2.5) {
+  if (2.5 < kind) {
     float crystal = smoothstep(.04, .16, min(paint.g, paint.b) - paint.r) * smoothstep(.55, .8, paint.b);
     colour += vec3(.25, 1.5, 1.9) * crystal * (.25 + 1.3 * NIGHT) * (.8 + .2 * sin(TIME * 2.4 + v_point.x));
   }
   if (built < 1.) colour += vec3(4.2, 2., .45) * smoothstep(.09, 0., missing);
-  if (v_state.z > .01) {
+  if (.01 < v_state.z) {
     colour += vec3(1.7, 1.1, .32) * outlineAt() * v_state.z + raw * vec3(.5, .36, .14) * v_state.z;
   }
   o_colour = vec4(withHaze(colour, v_distance) * shape, shape);

@@ -8,25 +8,27 @@ const LOOKS = {
 }
 export const WINDOW_DETAIL = 2
 export function windowsSize({ width, height }) {
-  return { width: width * WINDOW_DETAIL, height: height * WINDOW_DETAIL }
+  const detailedWidth = width * WINDOW_DETAIL
+  const detailedHeight = height * WINDOW_DETAIL
+  return { width: detailedWidth, height: detailedHeight }
 }
-function drawOutlines(pen, outlines, { force, bars }) {
+function drawOutlines(brush, outlines, { force, bars }) {
   const windows = outlines.split('Z').filter((outline) => outline !== '')
   for (const [index, outline] of windows.entries()) {
     const number = (index * NUMBER_STEP) % 1
     const colours = [force, number, bars].map((share) => share * FULL)
-    pen.fillStyle = `rgb(${colours.join(' ')})`
-    pen.fill(new Path2D(`${outline}Z`))
+    brush.fillStyle = `rgb(${colours.join(' ')})`
+    brush.fill(new Path2D(`${outline}Z`))
   }
 }
-export function drawWindows(pen, area, windows) {
+export function drawWindows(brush, area, windows) {
   const left = area.x * WINDOW_DETAIL
-  const top = area.y * WINDOW_DETAIL
-  pen.setTransform(WINDOW_DETAIL, 0, 0, WINDOW_DETAIL, left, top)
+  const upperEdge = area.y * WINDOW_DETAIL
+  brush.setTransform(WINDOW_DETAIL, 0, 0, WINDOW_DETAIL, left, upperEdge)
   for (const kind of ['glass', 'opening', 'gate', 'lamp']) {
     const outlines = windows[kind]
     if (outlines) {
-      drawOutlines(pen, outlines, LOOKS[kind])
+      drawOutlines(brush, outlines, LOOKS[kind])
     }
   }
 }

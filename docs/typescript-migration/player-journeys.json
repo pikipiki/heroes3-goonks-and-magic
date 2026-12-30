@@ -1482,6 +1482,50 @@
       }
     },
     {
+      "name": "Choisir l’affichage 3D des villes",
+      "area": "Menu du jeu et réglages",
+      "code": ["web/relief-preferences.mjs", "web/relief-device.mjs"],
+      "success": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/relief-preferences.test.mts",
+            "test": "remembers the quality and the screens, and tells the game"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/relief-preferences.test.mts",
+            "test": "stays off when the browser refuses its storage"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/town-relief.dom.test.mts",
+            "test": "returns to the usual town when the player turns the display off"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/relief-preferences.test.mts",
+            "test": "uses the storage of the browser by default"
+          }
+        ]
+      },
+      "engine": {
+        "notApplicable": "Ce réglage reste dans le navigateur et n’envoie aucun ordre au moteur."
+      }
+    },
+    {
       "name": "Régler les déplacements et le combat",
       "area": "Menu du jeu et réglages",
       "code": [
@@ -2296,7 +2340,13 @@
     {
       "name": "Faire évoluer ses troupes en ville",
       "area": "Héros et armées",
-      "code": ["web/army-upgrades.mjs", "web/army-upgrade-page.mjs", "web/evolution-display-tier.mjs", "web/upgrade-confirmation-disabled.mjs", "web/evolution-card-disabled.mjs"],
+      "code": [
+        "web/army-upgrades.mjs",
+        "web/army-upgrade-page.mjs",
+        "web/evolution-display-tier.mjs",
+        "web/upgrade-confirmation-disabled.mjs",
+        "web/evolution-card-disabled.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -2565,6 +2615,8 @@
         "web/town-portrait-overlay.mjs",
         "web/town-portrait-pictures.mjs",
         "web/town-portrait-sites.mjs",
+        "web/town-relief.mjs",
+        "web/town-relief-host.mjs",
         "web/hero-transition.mjs",
         "web/town-services.mjs",
         "web/town-action-icons.mjs"
@@ -2883,7 +2935,12 @@
     {
       "name": "Engager un héros à la taverne",
       "area": "Ville",
-      "code": ["web/mobile-tavern.mjs", "web/tavern-portraits.mjs", "web/hero-hire-disabled.mjs", "web/hero-hire-inspection-tab.mjs"],
+      "code": [
+        "web/mobile-tavern.mjs",
+        "web/tavern-portraits.mjs",
+        "web/hero-hire-disabled.mjs",
+        "web/hero-hire-inspection-tab.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -3107,7 +3164,12 @@
     {
       "name": "Consulter la guilde des voleurs",
       "area": "Ville",
-      "code": ["web/thieves-guild-view.mjs", "web/kingdom-ranking-player.mjs", "web/kingdom-ranking-player-options.mjs", "web/kingdom-ranking-rank-label.mjs"],
+      "code": [
+        "web/thieves-guild-view.mjs",
+        "web/kingdom-ranking-player.mjs",
+        "web/kingdom-ranking-player-options.mjs",
+        "web/kingdom-ranking-rank-label.mjs"
+      ],
       "success": {
         "proof": [
           {

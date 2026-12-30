@@ -1,3 +1,5 @@
+import type { ScreenPoint, Vector } from '../contracts/relief.types.mjs'
+import type { TiltState } from '../contracts/maths.types.mjs'
 const DEGREES_PER_HALF_TURN = 180
 const RADIANS_PER_DEGREE = Math.PI / DEGREES_PER_HALF_TURN
 const REST_TAU = 20
@@ -134,6 +136,3 @@ function clampValue(value: number, limit: number): number {
 
   return value
 }
-
-import type { ScreenPoint, Vector } from '../contracts/relief.types.mjs'
-import type { TiltState } from '../contracts/maths.types.mjs'

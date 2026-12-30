@@ -1,3 +1,8 @@
+import { canShowRelief } from './device-support.mjs'
+import { watchDevice } from './device-watch.mjs'
+import { createGraphics, openContext, readAbilities } from './graphics.mjs'
+import { createReliefDisplay } from './relief-display.mjs'
+import { choiceAfterLoss } from './restart-policy.mjs'
 import type {
   ReliefDisplay,
   ReliefLeave,
@@ -5,11 +10,6 @@ import type {
   ReliefSession,
 } from '../contracts/graphics.types.mjs'
 import type { ReliefQuality } from '../contracts/relief.types.mjs'
-import { canShowRelief } from './device-support.mjs'
-import { watchDevice } from './device-watch.mjs'
-import { createGraphics, openContext, readAbilities } from './graphics.mjs'
-import { createReliefDisplay } from './relief-display.mjs'
-import { choiceAfterLoss } from './restart-policy.mjs'
 
 function createCanvas(): HTMLCanvasElement {
   const canvas = document.createElement('canvas')
@@ -75,27 +75,38 @@ function runScreen(
     display.hide()
   }
 
+  function onRestored(): void {
+    void start()
+  }
+
+  function onSize(): void {
+    display.refresh()
+  }
+
+  function onVisible(): void {
+    display.settle()
+  }
+
   const readGravity = watchDevice({
     canvas,
     host,
     signal,
     onLost: restartLater,
-    onRestored: () => void start(),
-    onSize: () => {
-      display.refresh()
-    },
-    onVisible: () => {
-      display.settle()
-    },
+    onRestored,
+    onSize,
+    onVisible,
   })
+
+  function onSlow(): void {
+    leave('slow')
+  }
+
   const display: ReliefDisplay = createReliefDisplay({
     canvas,
     host,
     readGravity,
     onShown,
-    onSlow: () => {
-      leave('slow')
-    },
+    onSlow,
   })
 
   void start()

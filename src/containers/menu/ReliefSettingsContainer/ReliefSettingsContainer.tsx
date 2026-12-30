@@ -15,7 +15,7 @@ import type { ReactNode } from 'react'
 import type { ReliefChoice } from '../../../browser/relief-preferences.types.mjs'
 import type { ReliefSettingsContainerProps } from './ReliefSettingsContainer.types'
 
-const OFF: ReliefChoice = 'off'
+const FLAT: ReliefChoice = 'off'
 const LIGHT: ReliefChoice = 'light'
 const HIGH: ReliefChoice = 'high'
 
@@ -23,7 +23,7 @@ function changeChoice(value: string): void {
   const choice = reliefChoiceOf(value)
   const { places } = reliefPreferences()
 
-  if (choice !== OFF) {
+  if (choice !== FLAT) {
     void askForTilt()
   }
 
@@ -50,7 +50,7 @@ export function ReliefSettingsContainer({
         <MenuSelect
           label={translate('reliefSettings.display')}
           choices={[
-            { value: OFF, label: translate('reliefSettings.off') },
+            { value: FLAT, label: translate('reliefSettings.off') },
             { value: LIGHT, label: translate('reliefSettings.light') },
             { value: HIGH, label: translate('reliefSettings.high') },
           ]}

@@ -18,12 +18,12 @@ export function packScene({ camera, light, lamps, time, isHigh }) {
     [light.skyColour, 0],
     [light.hazeColour, 0],
   ]
-  function writeRow(row, values, last) {
-    numbers.set(values, row * NUMBERS_PER_ROW)
-    numbers[row * NUMBERS_PER_ROW + LAST] = last
+  function writeRow(rowIndex, values, last) {
+    numbers.set(values, rowIndex * NUMBERS_PER_ROW)
+    numbers[rowIndex * NUMBERS_PER_ROW + LAST] = last
   }
-  for (const [row, [values, last]] of fixed.entries()) {
-    writeRow(row, values, last)
+  for (const [rowIndex, [values, last]] of fixed.entries()) {
+    writeRow(rowIndex, values, last)
   }
   for (const [index, lamp] of lamps.slice(0, LAMP_LIMIT).entries()) {
     writeRow(FIXED_ROWS + index, lamp.place, lamp.reach)

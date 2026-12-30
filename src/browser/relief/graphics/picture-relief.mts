@@ -1,3 +1,4 @@
+import type { Field } from './picture-relief.types.mjs'
 import type { PixelPicture } from '../contracts/graphics.types.mjs'
 
 const COLOURS = 4
@@ -22,19 +23,13 @@ const FACING = 1.15
 const SMALLEST = 1e-3
 const HALF = 0.5
 
-interface Field {
-  readonly width: number
-  readonly height: number
-  readonly values: Float32Array
-}
-
 function kernelOf(radius: number): Float32Array {
   const reach = Math.floor(radius * REACH) + 1
   const weights = Float32Array.from(
     { length: 2 * reach + 1 },
     (_empty, index) => Math.exp(-HALF * ((index - reach) / radius) ** 2),
   )
-  const total = weights.reduce((sum, weight) => sum + weight, 0)
+  const total = weights.reduce((current, weight) => current + weight, 0)
 
   return weights.map((weight) => weight / total)
 }
@@ -107,10 +102,10 @@ function fieldOf(
   const values = new Float32Array(wide * tall)
 
   for (let index = 0; index < pixels.length / COLOURS; index += 1) {
-    const row = Math.floor(index / width) + MARGIN
+    const rowIndex = Math.floor(index / width) + MARGIN
     const column = (index % width) + MARGIN
 
-    values[row * wide + column] = read(index * COLOURS)
+    values[rowIndex * wide + column] = read(index * COLOURS)
   }
 
   return { width: wide, height: tall, values }
@@ -123,10 +118,10 @@ function heightsOf(shape: Field, light: Field): Field {
   }
 
   for (const { radius, height } of SWELLINGS) {
-    heights = combine(heights, soften(shape, radius), (sum, inside) => {
+    heights = combine(heights, soften(shape, radius), (current, inside) => {
       const swelling = Math.max(0, (inside - HALF) * 2)
 
-      return sum + height * Math.min(1, swelling)
+      return current + height * Math.min(1, swelling)
     })
   }
 
@@ -140,7 +135,7 @@ function heightsOf(shape: Field, light: Field): Field {
   heights = combine(
     heights,
     soften(detail, DETAIL_SOFTNESS),
-    (sum, value) => sum + value * DETAIL_HEIGHT,
+    (current, value) => current + value * DETAIL_HEIGHT,
   )
 
   return softenInside(heights, shape, FINAL_SOFTNESS)
@@ -156,25 +151,27 @@ export function reliefOf(picture: PixelPicture, force = 1): PixelPicture {
     Number(pixels[start + ALPHA]) > 0 ? 1 : 0,
   )
   const light = fieldOf(picture, (start) => {
-    const red = Number(pixels[start]) * GREY.red
+    const redPart = Number(pixels[start]) * GREY.red
     const green = Number(pixels[start + 1]) * GREY.green
 
-    return (red + green + Number(pixels[start + 2]) * GREY.blue) / FULL
+    return (redPart + green + Number(pixels[start + 2]) * GREY.blue) / FULL
   })
   const heights = heightsOf(shape, light)
   const around = softenInside(heights, shape, HOLLOW_RADIUS)
   const relief = new Uint8Array(pixels.length)
 
   for (let index = 0; index < width * height; index += 1) {
-    const row = Math.floor(index / width) + MARGIN
-    const place = row * heights.width + (index % width) + MARGIN
-    const heightAt = (step: number): number =>
-      Number(heights.values[place + step])
-    const across = ((heightAt(-1) - heightAt(1)) * force) / 2
-    const below = heightAt(heights.width)
-    const upward = ((below - heightAt(-heights.width)) * force) / 2
+    const rowIndex = Math.floor(index / width) + MARGIN
+    const place = rowIndex * heights.width + (index % width) + MARGIN
+    const before = Number(heights.values[place - 1])
+    const after = Number(heights.values[place + 1])
+    const above = Number(heights.values[place - heights.width])
+    const below = Number(heights.values[place + heights.width])
+    const middle = Number(heights.values[place])
+    const across = ((before - after) * force) / 2
+    const upward = ((below - above) * force) / 2
     const length = Math.hypot(across, upward, FACING)
-    const depth = Math.max(0, Number(around.values[place]) - heightAt(0))
+    const depth = Math.max(0, Number(around.values[place]) - middle)
     const hollow = Math.max(LEAST_HOLLOW, 1 - depth * HOLLOW_STRENGTH)
     const start = index * COLOURS
 

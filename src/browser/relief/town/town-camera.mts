@@ -1,11 +1,11 @@
-import type { CameraFrame, Vector } from '../contracts/relief.types.mjs'
-import type { TownView } from '../contracts/town.types.mjs'
 import {
   distanceAt,
   EYE_HEIGHT,
   HORIZON,
   PICTURE_HEIGHT,
 } from './town-space.mjs'
+import type { CameraFrame, Vector } from '../contracts/relief.types.mjs'
+import type { TownView } from '../contracts/town.types.mjs'
 
 const HALF_WIDTH = 498
 const TURNING_FOOT = 760

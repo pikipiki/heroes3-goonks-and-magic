@@ -10,6 +10,14 @@ import type { ReliefSession } from '../../src/browser/relief/contracts/graphics.
 
 const LOSSES = ['high', 'high', 'light', 'light']
 
+function smallTexture(): number {
+  return 1024
+}
+
+function accept(): boolean {
+  return true
+}
+
 afterEach(() => {
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
@@ -76,7 +84,7 @@ it('leaves nothing behind once closed', async () => {
 })
 
 it('names the obstacle on a device that cannot show the scene', () => {
-  const { onLeave, session } = openScreen({ getParameter: () => 1024 })
+  const { onLeave, session } = openScreen({ getParameter: smallTexture })
 
   expect(session).toBeUndefined()
   expect(onLeave).toHaveBeenCalledWith('memory')
@@ -115,12 +123,13 @@ it('goes back to the usual picture when the scene fails', async () => {
   await vi.waitFor(() => {
     expect(onLeave).toHaveBeenCalledWith('failed')
   })
+
   expect(report).toHaveBeenCalledOnce()
 })
 
 it('waits quietly when the loss itself interrupts the preparation', async () => {
   const { onLeave, prepare } = openScreen(
-    { isContextLost: () => true },
+    { isContextLost: accept },
     new Error('interrupted'),
   )
 

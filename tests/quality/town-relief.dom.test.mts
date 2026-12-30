@@ -25,6 +25,10 @@ const VIEW = {
   hovered: 13,
 }
 
+function measure(): number {
+  return 40
+}
+
 function choose(choice: ReliefChoice): void {
   saveReliefPreferences({ ...reliefPreferences(), choice })
 }
@@ -59,7 +63,8 @@ function openRelief(failure?: Error) {
   area.className = 'mobile-play'
   root.append(area)
   document.body.append(root)
-  const relief = createTownRelief({ root, load, measure: () => 40 })
+
+  const relief = createTownRelief({ root, load, measure })
 
   async function ready(): Promise<CastleTownOptions> {
     return vi.waitFor(() => {
@@ -78,6 +83,7 @@ function openRelief(failure?: Error) {
 
 it('loads nothing while the display is off or for another town', () => {
   choose('off')
+
   const { relief, load } = openRelief()
 
   expect(relief.follow(VIEW)).toBeUndefined()
@@ -121,6 +127,7 @@ it('returns to the usual town when the player turns the display off', async () =
   const { root, area, relief, close, ready } = openRelief()
 
   relief.follow(VIEW)
+
   const { onShown } = await ready()
 
   onShown(true)

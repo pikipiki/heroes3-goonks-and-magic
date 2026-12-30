@@ -40,14 +40,21 @@ export function createTownReliefHost({ root, load, onFailure }) {
       leave()
     }
   }
+  function resize(width, height) {
+    host.style.width = `${width}px`
+    host.style.height = `${height}px`
+  }
+  function hasOpened() {
+    return isOpen
+  }
+  function shownTown() {
+    return isShown ? town : undefined
+  }
   return {
     open,
     close,
-    resize: (width, height) => {
-      host.style.width = `${width}px`
-      host.style.height = `${height}px`
-    },
-    isOpen: () => isOpen,
-    shownTown: () => (isShown ? town : undefined),
+    resize,
+    isOpen: hasOpened,
+    shownTown,
   }
 }

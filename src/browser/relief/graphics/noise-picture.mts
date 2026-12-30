@@ -33,10 +33,14 @@ function between(first: number, second: number, share: number): number {
   return first + (second - first) * share
 }
 
-function heightIn(grid: Float32Array, row: number, column: number): number {
+function heightIn(
+  grid: Float32Array,
+  rowIndex: number,
+  column: number,
+): number {
   const cells = Math.sqrt(grid.length)
 
-  return Number(grid[(row % cells) * cells + (column % cells)])
+  return Number(grid[(rowIndex % cells) * cells + (column % cells)])
 }
 
 function addGrid(
@@ -49,20 +53,20 @@ function addGrid(
   for (let index = 0; index < heights.length; index += 1) {
     const down = Math.floor(index / NOISE_SIZE) / cellSize
     const across = (index % NOISE_SIZE) / cellSize
-    const row = Math.floor(down)
+    const rowIndex = Math.floor(down)
     const column = Math.floor(across)
     const share = smooth(across - column)
     const upper = between(
-      heightIn(grid, row, column),
-      heightIn(grid, row, column + 1),
+      heightIn(grid, rowIndex, column),
+      heightIn(grid, rowIndex, column + 1),
       share,
     )
     const lower = between(
-      heightIn(grid, row + 1, column),
-      heightIn(grid, row + 1, column + 1),
+      heightIn(grid, rowIndex + 1, column),
+      heightIn(grid, rowIndex + 1, column + 1),
       share,
     )
-    const height = between(upper, lower, smooth(down - row))
+    const height = between(upper, lower, smooth(down - rowIndex))
 
     heights[index] = Number(heights[index]) + weight * height
   }
@@ -92,27 +96,36 @@ function slopeColour(difference: number): number {
   return Math.min(FULL_COLOUR, Math.max(0, colour))
 }
 
+function wrappedHeight(
+  heights: Float32Array,
+  column: number,
+  rowIndex: number,
+): number {
+  const wrappedColumn = (column + NOISE_SIZE) % NOISE_SIZE
+  const wrappedRow = (rowIndex + NOISE_SIZE) % NOISE_SIZE
+
+  return Number(heights[wrappedRow * NOISE_SIZE + wrappedColumn])
+}
+
 export function createNoisePicture(): PixelPicture {
   const heights = createHeights()
   const pixels = new Uint8Array(heights.length * COLOURS_PER_PIXEL)
 
-  function heightAt(column: number, row: number): number {
-    const wrappedColumn = (column + NOISE_SIZE) % NOISE_SIZE
-    const wrappedRow = (row + NOISE_SIZE) % NOISE_SIZE
-
-    return Number(heights[wrappedRow * NOISE_SIZE + wrappedColumn])
-  }
-
   for (let index = 0; index < heights.length; index += 1) {
     const column = index % NOISE_SIZE
-    const row = Math.floor(index / NOISE_SIZE)
+    const rowIndex = Math.floor(index / NOISE_SIZE)
     const start = index * COLOURS_PER_PIXEL
-    const across = heightAt(column + 1, row) - heightAt(column - 1, row)
-    const down = heightAt(column, row + 1) - heightAt(column, row - 1)
+    const across =
+      wrappedHeight(heights, column + 1, rowIndex) -
+      wrappedHeight(heights, column - 1, rowIndex)
+    const down =
+      wrappedHeight(heights, column, rowIndex + 1) -
+      wrappedHeight(heights, column, rowIndex - 1)
 
     pixels[start] = slopeColour(across)
     pixels[start + 1] = slopeColour(down)
-    pixels[start + HEIGHT_CHANNEL] = heightAt(column, row) * FULL_COLOUR
+    pixels[start + HEIGHT_CHANNEL] =
+      wrappedHeight(heights, column, rowIndex) * FULL_COLOUR
     pixels[start + ALPHA_CHANNEL] = FULL_COLOUR
   }
 

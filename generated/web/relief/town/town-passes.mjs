@@ -27,12 +27,12 @@ function limit(length, longest) {
 export function shadowCast({ towardsSun, night }) {
   const [across, upward, away] = towardsSun
   const height = Math.max(upward, LOWEST_SUN)
-  const { day, night: atNight } = SHADOW_DARKNESS
+  const { day: byDay, night: atNight } = SHADOW_DARKNESS
   const castAway = limit(-away / height, LONGEST_SHADOW.away)
   return [
     limit(-across / height, LONGEST_SHADOW.across),
     castAway || LEAST_SHADOW,
-    day + (atNight - day) * night,
+    byDay + (atNight - byDay) * night,
   ]
 }
 function lastOf(items, { distance }) {
@@ -41,7 +41,7 @@ function lastOf(items, { distance }) {
 export function createTownPasses(graphics) {
   const { context, drawSquare } = graphics
   const batches = createTownBatches(context)
-  const sky = createProgram(context, SKY_SHADER)
+  const skyProgram = createProgram(context, SKY_SHADER)
   const ground = createProgram(context, GROUND_SHADER)
   const mist = createProgram(context, MIST_SHADER)
   const shadow = createProgram(context, SHADOW_SHADER)
@@ -53,8 +53,8 @@ export function createTownPasses(graphics) {
   }
   function drawLand(land) {
     context.disable(context.BLEND)
-    start(sky, land)
-    readPicture(context, sky, 'u_far', UNITS.far, land.far)
+    start(skyProgram, land)
+    readPicture(context, skyProgram, 'u_far', UNITS.far, land.far)
     drawSquare()
     context.enable(context.BLEND)
     context.blendFunc(context.ONE, context.ONE_MINUS_SRC_ALPHA)

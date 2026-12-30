@@ -28,6 +28,7 @@ it('leans like the demo, reading after reading', () => {
       )
       expect(state.rest?.[axis]).toBeCloseTo(expected?.rest[axis] ?? NaN, 9)
     }
+
     expect(state.push.x).toBeCloseTo(expected?.push.x ?? NaN, 9)
     expect(state.push.y).toBeCloseTo(expected?.push.y ?? NaN, 9)
     expect(state.lean.x).toBeCloseTo(expected?.lean.x ?? NaN, 9)

@@ -4,24 +4,24 @@ import { itemBox } from '../../generated/web/relief/maths/item-box.mjs'
 import { FRONT_CAMERA, sceneItem } from './relief/scene-fixtures.mts'
 
 it('surrounds a picture standing on its place', () => {
-  const box = itemBox(sceneItem({ place: [0, 0, 100] }), FRONT_CAMERA)
+  const shown = itemBox(sceneItem({ place: [0, 0, 100] }), FRONT_CAMERA)
 
-  expect(box?.left).toBeCloseTo(0.45, 9)
-  expect(box?.right).toBeCloseTo(0.55, 9)
-  expect(box?.top).toBeCloseTo(0.3, 9)
-  expect(box?.bottom).toBeCloseTo(0.5, 9)
-  expect(box?.distance).toBeCloseTo(100, 9)
+  expect(shown?.left).toBeCloseTo(0.45, 9)
+  expect(shown?.right).toBeCloseTo(0.55, 9)
+  expect(shown?.top).toBeCloseTo(0.3, 9)
+  expect(shown?.bottom).toBeCloseTo(0.5, 9)
+  expect(shown?.distance).toBeCloseTo(100, 9)
 })
 
 it('makes a farther picture smaller and a larger scale bigger', () => {
-  const far = itemBox(sceneItem({ place: [0, 0, 200] }), FRONT_CAMERA)
+  const distant = itemBox(sceneItem({ place: [0, 0, 200] }), FRONT_CAMERA)
   const large = itemBox(
     sceneItem({ place: [0, 0, 200], scale: 2 }),
     FRONT_CAMERA,
   )
 
-  expect(far?.left).toBeCloseTo(0.475, 9)
-  expect(far?.top).toBeCloseTo(0.4, 9)
+  expect(distant?.left).toBeCloseTo(0.475, 9)
+  expect(distant?.top).toBeCloseTo(0.4, 9)
   expect(large?.left).toBeCloseTo(0.45, 9)
   expect(large?.top).toBeCloseTo(0.3, 9)
 })

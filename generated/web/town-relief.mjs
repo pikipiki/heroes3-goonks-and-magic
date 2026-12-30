@@ -24,12 +24,13 @@ export function createTownRelief({ root, measure, load = loadCastle }) {
   let hasFailed = false
   let placedFor
   let placed
+  function onFailure() {
+    hasFailed = true
+  }
   const host = createTownReliefHost({
     root,
     load,
-    onFailure: () => {
-      hasFailed = true
-    },
+    onFailure,
   })
   function changePreference() {
     quality = reliefQualityIn(reliefPreferences(), 'town')
@@ -39,7 +40,8 @@ export function createTownRelief({ root, measure, load = loadCastle }) {
   function place(view) {
     const { width, height, buildings } = view
     const town = host.shownTown()
-    if (town && (!placedFor || !isSamePlace(placedFor, view))) {
+    const isPlaced = placedFor !== undefined && isSamePlace(placedFor, view)
+    if (town && !isPlaced) {
       placedFor = view
       placed = town.place(buildings, { width, height, measure })
     }
@@ -51,19 +53,21 @@ export function createTownRelief({ root, measure, load = loadCastle }) {
     hovered: undefined,
   }
   globalThis.addEventListener(RELIEF_PREFERENCE_EVENT, changePreference)
+  function follow(view) {
+    const isPossible = !hasFailed && view.faction === RELIEF_FACTION
+    if (!quality || !isPossible) {
+      host.close()
+      return undefined
+    }
+    reading = readingOf(view)
+    host.resize(view.width, view.height)
+    if (!host.isOpen()) {
+      void host.open(quality, () => reading)
+    }
+    return place(view)
+  }
   return {
     release: host.close,
-    follow: (view) => {
-      if (!quality || hasFailed || view.faction !== RELIEF_FACTION) {
-        host.close()
-        return undefined
-      }
-      reading = readingOf(view)
-      host.resize(view.width, view.height)
-      if (!host.isOpen()) {
-        void host.open(quality, () => reading)
-      }
-      return place(view)
-    },
+    follow,
   }
 }

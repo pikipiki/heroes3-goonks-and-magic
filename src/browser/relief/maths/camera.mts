@@ -1,3 +1,5 @@
+import type { CameraFrame, Vector } from '../contracts/relief.types.mjs'
+import type { CameraView } from '../contracts/maths.types.mjs'
 const HALF_TURN_DEGREES = 180
 const DEGREE_TO_RADIAN = Math.PI / HALF_TURN_DEGREES
 
@@ -51,6 +53,3 @@ export function aimCamera(view: CameraView): CameraFrame {
 
   return frame
 }
-
-import type { CameraFrame, Vector } from '../contracts/relief.types.mjs'
-import type { CameraView } from '../contracts/maths.types.mjs'

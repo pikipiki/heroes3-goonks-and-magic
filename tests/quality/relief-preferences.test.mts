@@ -15,12 +15,15 @@ const TOWN_ONLY: ReliefPreferences = {
 }
 
 function memory(values = new Map<string, string>()) {
-  return {
-    getItem: (key: string) => values.get(key) ?? null,
-    setItem: (key: string, value: string) => {
-      values.set(key, value)
-    },
+  function getItem(entryKey: string): string | null {
+    return values.get(entryKey) ?? null
   }
+
+  function setItem(entryKey: string, value: string): void {
+    values.set(entryKey, value)
+  }
+
+  return { getItem, setItem }
 }
 
 function refuse(): never {
@@ -44,6 +47,7 @@ it('remembers the quality and the screens, and tells the game', () => {
 
   vi.stubGlobal('dispatchEvent', announce)
   saveReliefPreferences(TOWN_ONLY, storage)
+
   const preferences = reliefPreferences(storage)
 
   expect(preferences).toEqual(TOWN_ONLY)

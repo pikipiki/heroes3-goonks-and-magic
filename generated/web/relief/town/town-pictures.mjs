@@ -18,7 +18,7 @@ const GATE_FORCE = 0.2
 const CLIFF_PLACE = { x: 371, y: 77 }
 const GATES = /^dwelling(?:Up2?)?Lvl7$/u
 export async function loadGround({ portrait, scenery }) {
-  const [picture, backdrop, water, far, farShape, cliffShape] =
+  const [picture, backdrop, water, farPicture, farShape, cliffShape] =
     await Promise.all([
       loadBitmap(portrait),
       loadBitmap(scenery('backdrop.webp')),
@@ -27,18 +27,21 @@ export async function loadGround({ portrait, scenery }) {
       loadPixels(scenery('far-shape.png')),
       loadPixels(scenery('cliff.png')),
     ])
-  const pen = openPen(picture)
+  const brush = openPen(picture)
   const cliffPen = openPen(cliffShape)
-  const land = { ...water, pixels: water.pixels.map((wet) => ~wet) }
-  pen.drawImage(picture, 0, 0)
-  pen.drawImage(backdrop, 0, 0)
+  const landShape = { ...water, pixels: water.pixels.map((level) => ~level) }
+  brush.drawImage(picture, 0, 0)
+  brush.drawImage(backdrop, 0, 0)
   cliffPen.drawImage(picture, -CLIFF_PLACE.x, -CLIFF_PLACE.y)
   picture.close()
   backdrop.close()
+  const ground = withShape(pixelsOf(brush), landShape)
+  const distant = withShape(farPicture, farShape)
+  const cliff = withShape(pixelsOf(cliffPen), cliffShape)
   return {
-    ground: withShape(pixelsOf(pen), land),
-    far: withShape(far, farShape),
-    cliff: withShape(pixelsOf(cliffPen), cliffShape),
+    ground,
+    far: distant,
+    cliff,
   }
 }
 export async function loadBuildings(artKeys, { building }) {
@@ -61,16 +64,17 @@ export function buildAtlas(buildings, cliff) {
   const plan = planAtlas(pictures, ATLAS_WIDTH)
   const colours = fillAtlas(plan, pictures)
   spreadColours(colours)
-  return { colours, relief: fillAtlas(plan, reliefs), areas: plan.areas }
+  const relief = fillAtlas(plan, reliefs)
+  return { colours, relief, areas: plan.areas }
 }
 export function drawAtlasWindows({ areas, colours }, { windows }) {
   const size = windowsSize(colours)
-  const pen = openPen(size)
+  const brush = openPen(size)
   for (const [name, area] of areas) {
     const outlines = windows[name]
     if (outlines) {
-      drawWindows(pen, area, outlines)
+      drawWindows(brush, area, outlines)
     }
   }
-  return pixelsOf(pen)
+  return pixelsOf(brush)
 }

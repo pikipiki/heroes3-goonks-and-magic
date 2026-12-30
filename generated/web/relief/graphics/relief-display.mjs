@@ -1,11 +1,18 @@
 import { pictureSizes } from './picture-size.mjs'
 import { startReliefLoop } from './relief-loop.mjs'
+function request(draw) {
+  return requestAnimationFrame(draw)
+}
+function cancel(frame) {
+  cancelAnimationFrame(frame)
+}
+function readClock() {
+  return performance.now()
+}
 const BROWSER_FRAMES = {
-  request: (draw) => requestAnimationFrame(draw),
-  cancel: (request) => {
-    cancelAnimationFrame(request)
-  },
-  now: () => performance.now(),
+  request,
+  cancel,
+  now: readClock,
 }
 export function createReliefDisplay({
   canvas,
@@ -16,7 +23,7 @@ export function createReliefDisplay({
 }) {
   let active
   let sized = { quality: 'light', scale: 1 }
-  function resize(painter, next) {
+  function resizePicture(painter, next) {
     const { clientWidth: width, clientHeight: height } = host
     const screen = { width, height, density: devicePixelRatio }
     const sizes = pictureSizes(screen, next)
@@ -31,34 +38,33 @@ export function createReliefDisplay({
     canvas.remove()
     onShown(false)
   }
-  return {
-    hide,
-    show: (painter, quality) => {
-      host.append(canvas)
-      const loop = startReliefLoop({
-        frames: BROWSER_FRAMES,
-        quality,
-        readGravity,
-        resize: (next) => {
-          resize(painter, next)
-        },
-        paint: painter.paint,
-        leave: onSlow,
-      })
-      active = { painter, loop }
-      onShown(true)
-    },
-    refresh: () => {
-      if (active) {
-        resize(active.painter, sized)
-        active.loop.settle()
-      }
-    },
-    settle: () => {
-      active?.loop.settle()
-    },
-    push: (push) => {
-      active?.loop.push(push)
-    },
+  function show(painter, quality) {
+    function resize(next) {
+      resizePicture(painter, next)
+    }
+    host.append(canvas)
+    const loop = startReliefLoop({
+      frames: BROWSER_FRAMES,
+      quality,
+      readGravity,
+      resize,
+      paint: painter.paint,
+      leave: onSlow,
+    })
+    active = { painter, loop }
+    onShown(true)
   }
+  function refresh() {
+    if (active) {
+      resizePicture(active.painter, sized)
+      active.loop.settle()
+    }
+  }
+  function settle() {
+    active?.loop.settle()
+  }
+  function push(gesture) {
+    active?.loop.push(gesture)
+  }
+  return { hide, show, refresh, settle, push }
 }

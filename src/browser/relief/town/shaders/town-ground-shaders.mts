@@ -1,6 +1,6 @@
-import type { ShaderSource } from '../../contracts/graphics.types.mjs'
 import { SCENE_HEADER } from '../../graphics/shaders/scene-shader.mjs'
 import { TOWN_AIR } from './town-air.mjs'
+import type { ShaderSource } from '../../contracts/graphics.types.mjs'
 
 const SKY_VERTEX = `${SCENE_HEADER}
 layout(location = 0) in vec2 a_corner;

@@ -1,12 +1,3 @@
-import type {
-  DrawFinish,
-  FinishLook,
-  FinishTargets,
-  PixelSize,
-  ReliefGraphics,
-  RenderTarget,
-} from '../contracts/graphics.types.mjs'
-import type { ReliefQuality } from '../contracts/relief.types.mjs'
 import { createProgram } from './programs.mjs'
 import {
   BLUR_SHADER,
@@ -19,6 +10,15 @@ import {
   drawInto,
   readPicture,
 } from './textures.mjs'
+import type {
+  DrawFinish,
+  FinishLook,
+  FinishTargets,
+  PixelSize,
+  ReliefGraphics,
+  RenderTarget,
+} from '../contracts/graphics.types.mjs'
+import type { ReliefQuality } from '../contracts/relief.types.mjs'
 
 const SOFT_REDUCTION = 4
 const NEAR_REDUCTION = 8
@@ -55,16 +55,15 @@ export function createFinishTargets(
 
   const rays = quality === 'high' ? part(SOFT_REDUCTION) : undefined
 
-  return {
-    scene: part(1),
-    soft: part(SOFT_REDUCTION),
-    spare: part(SOFT_REDUCTION),
-    nearHalo: part(NEAR_REDUCTION),
-    nearSpare: part(NEAR_REDUCTION),
-    farHalo: part(FAR_REDUCTION),
-    farSpare: part(FAR_REDUCTION),
-    rays,
-  }
+  const scene = part(1)
+  const soft = part(SOFT_REDUCTION)
+  const spare = part(SOFT_REDUCTION)
+  const nearHalo = part(NEAR_REDUCTION)
+  const nearSpare = part(NEAR_REDUCTION)
+  const farHalo = part(FAR_REDUCTION)
+  const farSpare = part(FAR_REDUCTION)
+
+  return { scene, soft, spare, nearHalo, nearSpare, farHalo, farSpare, rays }
 }
 
 export function deleteFinishTargets(
@@ -89,7 +88,7 @@ function createShow({
 
   return (targets, look) => {
     const { scene, soft, nearHalo, farHalo, rays } = targets
-    const [red, green, blue] = look.sunColour
+    const [redPart, green, blue] = look.sunColour
     const { locate } = showing
 
     context.useProgram(showing.program)
@@ -101,7 +100,7 @@ function createShow({
     readPicture(context, showing, 'u_rays', RAY_UNIT, (rays ?? soft).texture)
     context.uniform3f(
       locate('u_rayColour'),
-      red * RAY_STRENGTH,
+      redPart * RAY_STRENGTH,
       green * RAY_STRENGTH,
       blue * RAY_STRENGTH,
     )

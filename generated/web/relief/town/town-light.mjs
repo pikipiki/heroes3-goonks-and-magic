@@ -16,16 +16,16 @@ const WARMING_SPEED = 5
 const CHANGE_DURATION = 0.05
 const LEAST_SUN = 0.25
 const HALF_NIGHT = 0.5
-function mix(first, second, share) {
+function blend(first, second, share) {
   return first + (second - first) * share
 }
 function limit(share) {
   return Math.min(1, Math.max(0, share))
 }
 function direction(first, second, share) {
-  const across = mix(first[0], second[0], share)
-  const upward = mix(first[1], second[1], share)
-  const away = mix(first[2], second[2], share)
+  const across = blend(first[0], second[0], share)
+  const upward = blend(first[1], second[1], share)
+  const away = blend(first[2], second[2], share)
   const length = Math.hypot(across, upward, away)
   return [across / length, upward / length, away / length]
 }
@@ -40,27 +40,27 @@ function directionAt(hour, start, steps) {
   }
   return direction(previous.direction, previous.direction, 0)
 }
-function sunColourAt(hour, [red, green, blue]) {
+function sunColourAt(hour, [redPart, green, blue]) {
   const warmth = limit((hour - COOL_UNTIL) * WARMING_SPEED)
   const awayFromChange = limit(
     Math.abs(hour - MOON_RISE.hour) / CHANGE_DURATION,
   )
-  const strength = mix(LEAST_SUN, 1, awayFromChange)
+  const strength = blend(LEAST_SUN, 1, awayFromChange)
   return [
-    red * mix(DAY_COLOUR[0], 1, warmth) * strength,
-    green * mix(DAY_COLOUR[1], 1, warmth) * strength,
-    blue * mix(DAY_COLOUR[2], 1, warmth) * strength,
+    redPart * blend(DAY_COLOUR[0], 1, warmth) * strength,
+    green * blend(DAY_COLOUR[1], 1, warmth) * strength,
+    blue * blend(DAY_COLOUR[2], 1, warmth) * strength,
   ]
 }
 export function townLightAt(hour) {
   const light = dayLightAt(hour, 0)
-  const [red, green, blue] = light.shadeColour
+  const [redPart, green, blue] = light.shadeColour
   const moon = Math.max(0, light.night - HALF_NIGHT)
   const isDay = hour < MOON_RISE.hour
   const start = isDay ? MORNING : MOON_RISE
   const towardsSun = directionAt(hour, start, isDay ? SUN_STEPS : MOON_STEPS)
   const shadeColour = [
-    red + MOON_SHADE[0] * moon,
+    redPart + MOON_SHADE[0] * moon,
     green + MOON_SHADE[1] * moon,
     blue + MOON_SHADE[2] * moon,
   ]

@@ -1,5 +1,4 @@
 import { itemBox } from './item-box.mjs'
-
 import type {
   FadeScene,
   Opacities,

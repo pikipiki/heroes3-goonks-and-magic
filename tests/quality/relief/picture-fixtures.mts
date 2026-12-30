@@ -1,5 +1,20 @@
 import { vi } from 'vitest'
+import type { Mock } from 'vitest'
 import type { PictureSize } from './graphics-fixtures.mts'
+
+interface FakePen {
+  readonly canvas: PictureSize
+  readonly fillStyle: string
+  readonly drawImage: Mock
+  readonly fill: Mock
+  readonly setTransform: Mock
+  readonly getImageData: () => object
+}
+
+interface FakeResponse {
+  readonly ok: boolean
+  readonly blob: () => Promise<string>
+}
 
 const COLOURS = 4
 const LIGHT_GREY = 200
@@ -13,16 +28,25 @@ const SIZES = new Map([
   ['cliff.png', { width: 4, height: 4 }],
 ])
 
-export function createFakePen({ width, height }: PictureSize) {
+export function createFakePen({ width, height }: PictureSize): FakePen {
   const pixels = new Uint8ClampedArray(width * height * COLOURS)
+  const drawImage = vi.fn()
+  const fill = vi.fn()
+  const setTransform = vi.fn()
+
+  const greyPicture = Object.fromEntries([['data', pixels.fill(LIGHT_GREY)]])
+
+  function getImageData(): object {
+    return greyPicture
+  }
 
   return {
     canvas: { width, height },
     fillStyle: '',
-    drawImage: vi.fn(),
-    fill: vi.fn(),
-    setTransform: vi.fn(),
-    getImageData: () => ({ data: pixels.fill(LIGHT_GREY) }),
+    drawImage,
+    fill,
+    setTransform,
+    getImageData,
   }
 }
 
@@ -31,14 +55,18 @@ export function stubPictures(
 ): readonly string[] {
   const asked: string[] = []
 
-  async function load(address: string) {
+  async function load(address: string): Promise<FakeResponse> {
     asked.push(address)
     const isFound = await answer(address)
 
-    return { ok: isFound, blob: () => Promise.resolve(address) }
+    function blob(): Promise<string> {
+      return Promise.resolve(address)
+    }
+
+    return { ok: isFound, blob }
   }
 
-  function decode(address: string) {
+  function decode(address: string): Promise<object> {
     const name = address.slice(address.lastIndexOf('/') + 1)
     const size = SIZES.get(name) ?? BUILDING_SIZE
 

@@ -1,16 +1,3 @@
-import type {
-  ReliefGraphics,
-  ReliefProgram,
-  RenderTarget,
-} from '../contracts/graphics.types.mjs'
-import type { DayLight } from '../contracts/relief.types.mjs'
-import type {
-  TownFrame,
-  TownItem,
-  TownLandTextures,
-  TownMist,
-  TownTextures,
-} from '../contracts/town.types.mjs'
 import { createProgram } from '../graphics/programs.mjs'
 import { drawInto, readPicture } from '../graphics/textures.mjs'
 import {
@@ -24,6 +11,19 @@ import {
   SKY_SHADER,
 } from './shaders/town-ground-shaders.mjs'
 import { createTownBatches } from './town-batches.mjs'
+import type { TownPictures, DrawTown } from './town-passes.types.mjs'
+import type {
+  ReliefGraphics,
+  ReliefProgram,
+} from '../contracts/graphics.types.mjs'
+import type { DayLight } from '../contracts/relief.types.mjs'
+import type {
+  TownFrame,
+  TownItem,
+  TownLandTextures,
+  TownMist,
+  TownTextures,
+} from '../contracts/town.types.mjs'
 
 const UNITS = { noise: 0, far: 1, ground: 1, colours: 1, relief: 2, windows: 3 }
 const LOWEST_SUN = 0.22
@@ -37,18 +37,6 @@ const MISTS: readonly TownMist[] = [
   { distance: 3100, height: 620, strength: 0.045 },
 ]
 
-export interface TownPictures {
-  readonly land: TownLandTextures
-  readonly town: TownTextures
-}
-
-export type DrawTown = (
-  target: RenderTarget,
-  frame: TownFrame,
-  pictures: TownPictures,
-  sparks: Float32Array,
-) => void
-
 function limit(length: number, longest: number): number {
   return Math.min(longest, Math.max(-longest, length)) * SHADOW_STRETCH
 }
@@ -59,13 +47,13 @@ export function shadowCast({
 }: DayLight): readonly [number, number, number] {
   const [across, upward, away] = towardsSun
   const height = Math.max(upward, LOWEST_SUN)
-  const { day, night: atNight } = SHADOW_DARKNESS
+  const { day: byDay, night: atNight } = SHADOW_DARKNESS
   const castAway = limit(-away / height, LONGEST_SHADOW.away)
 
   return [
     limit(-across / height, LONGEST_SHADOW.across),
     castAway || LEAST_SHADOW,
-    day + (atNight - day) * night,
+    byDay + (atNight - byDay) * night,
   ]
 }
 
@@ -76,7 +64,7 @@ function lastOf(items: readonly TownItem[], { distance }: TownMist): number {
 export function createTownPasses(graphics: ReliefGraphics): DrawTown {
   const { context, drawSquare } = graphics
   const batches = createTownBatches(context)
-  const sky = createProgram(context, SKY_SHADER)
+  const skyProgram = createProgram(context, SKY_SHADER)
   const ground = createProgram(context, GROUND_SHADER)
   const mist = createProgram(context, MIST_SHADER)
   const shadow = createProgram(context, SHADOW_SHADER)
@@ -90,8 +78,8 @@ export function createTownPasses(graphics: ReliefGraphics): DrawTown {
 
   function drawLand(land: TownLandTextures): void {
     context.disable(context.BLEND)
-    start(sky, land)
-    readPicture(context, sky, 'u_far', UNITS.far, land.far)
+    start(skyProgram, land)
+    readPicture(context, skyProgram, 'u_far', UNITS.far, land.far)
     drawSquare()
     context.enable(context.BLEND)
     context.blendFunc(context.ONE, context.ONE_MINUS_SRC_ALPHA)

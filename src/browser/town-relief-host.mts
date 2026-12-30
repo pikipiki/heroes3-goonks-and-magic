@@ -1,6 +1,6 @@
+import { required } from './required-value.mjs'
 import type { ReliefQuality } from './relief/contracts/relief.types.mjs'
 import type { CastleTown, TownReading } from './relief/contracts/town.types.mjs'
-import { required } from './required-value.mjs'
 import type {
   TownReliefHost,
   TownReliefHostOptions,
@@ -64,14 +64,24 @@ export function createTownReliefHost({
     }
   }
 
+  function resize(width: number, height: number): void {
+    host.style.width = `${width}px`
+    host.style.height = `${height}px`
+  }
+
+  function hasOpened(): boolean {
+    return isOpen
+  }
+
+  function shownTown(): CastleTown | undefined {
+    return isShown ? town : undefined
+  }
+
   return {
     open,
     close,
-    resize: (width, height) => {
-      host.style.width = `${width}px`
-      host.style.height = `${height}px`
-    },
-    isOpen: () => isOpen,
-    shownTown: () => (isShown ? town : undefined),
+    resize,
+    isOpen: hasOpened,
+    shownTown,
   }
 }

@@ -1,5 +1,5 @@
-import type { ShaderSource } from '../../contracts/graphics.types.mjs'
 import { WHOLE_SCREEN } from './finish-shaders.mjs'
+import type { ShaderSource } from '../../contracts/graphics.types.mjs'
 
 const ENLARGE = `#version 300 es
 precision highp float;

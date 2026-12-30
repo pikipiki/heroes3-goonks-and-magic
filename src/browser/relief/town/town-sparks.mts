@@ -1,11 +1,12 @@
+import { pointOn } from './town-plan.mjs'
+import { EYE_HEIGHT } from './town-space.mjs'
+import type { Spark } from './town-sparks.types.mjs'
 import type { Colour, DayLight, Vector } from '../contracts/relief.types.mjs'
 import type {
   TownItem,
   TownScene,
   TownScenery,
 } from '../contracts/town.types.mjs'
-import { pointOn } from './town-plan.mjs'
-import { EYE_HEIGHT } from './town-space.mjs'
 
 const NUMBERS_PER_SPARK = 8
 const COLOUR_PLACE = 4
@@ -33,20 +34,14 @@ const DUST_LIGHT = 0.2
 const FLY_COLOUR: Colour = [1.5, 2.1, 0.3]
 const SHUFFLES = { across: 12.9898, away: 78.233, upward: 37.719 }
 const HALF = 0.5
-
-interface Spark {
-  readonly place: Vector
-  readonly size: number
-  readonly colour: Colour
-  readonly solid: number
-}
+const SUN_IN_SMOKE = 0.1
 
 function shuffle(index: number, factor: number): number {
   return (index * factor) % 1
 }
 
-function tint([red, green, blue]: Colour, strength: number): Colour {
-  return [red * strength, green * strength, blue * strength]
+function tint([redPart, green, blue]: Colour, strength: number): Colour {
+  return [redPart * strength, green * strength, blue * strength]
 }
 
 function puffs(
@@ -57,29 +52,33 @@ function puffs(
 ): readonly Spark[] {
   const [across, upward, away] = pointOn(building, chimney)
   const enlargement = away / EYE_HEIGHT
-  const [red, green, blue] = shadeColour
+  const [redPart, green, blue] = shadeColour
 
   return Array.from({ length: PUFF_COUNT }, (_empty, index) => {
-    const age = (time / PUFF_LIFE + index / PUFF_COUNT) % 1
-    const rise = age * PUFF_LIFE * enlargement
+    const progress = (time / PUFF_LIFE + index / PUFF_COUNT) % 1
+    const rise = progress * PUFF_LIFE * enlargement
     const fade =
-      Math.min(1, (1 - age) * PUFF_FADE) * Math.min(1, age * PUFF_FADE)
+      Math.min(1, (1 - progress) * PUFF_FADE) *
+      Math.min(1, progress * PUFF_FADE)
     const smoke: Colour = [
-      red * HALF + sunColour[0] / 10,
-      green * HALF + sunColour[1] / 10,
-      blue * HALF + sunColour[2] / 10,
+      redPart * HALF + sunColour[0] * SUN_IN_SMOKE,
+      green * HALF + sunColour[1] * SUN_IN_SMOKE,
+      blue * HALF + sunColour[2] * SUN_IN_SMOKE,
     ]
+    const place: Vector = [
+      across + rise * PUFF_ACROSS,
+      upward + rise * PUFF_RISE,
+      away - 2,
+    ]
+    const size = PUFF_SIZE * enlargement * (1 + progress * PUFF_GROWTH)
+    const colour = tint(smoke, fade)
+    const solid = PUFF_STRENGTH * fade
 
-    return {
-      place: [across + rise * PUFF_ACROSS, upward + rise * PUFF_RISE, away - 2],
-      size: PUFF_SIZE * enlargement * (1 + age * PUFF_GROWTH),
-      colour: tint(smoke, fade),
-      solid: PUFF_STRENGTH * fade,
-    }
+    return { place, size, colour, solid }
   })
 }
 
-function fly(
+function firefly(
   index: number,
   { night, sunColour }: DayLight,
   time: number,
@@ -92,10 +91,12 @@ function fly(
   const upward = FLY_LOW + shuffle(index, SHUFFLES.upward) * FLY_HEIGHT
   const blink = Math.max(0, Math.sin(time * FLY_BLINK + index))
   const colour = isNight ? tint(FLY_COLOUR, blink) : tint(sunColour, DUST_LIGHT)
+  const place: Vector = [across * away * FLY_WIDTH + sway, upward + sway, away]
+  const size = isNight ? FLY_NIGHT_SIZE : FLY_DAY_SIZE
 
   return {
-    place: [across * away * FLY_WIDTH + sway, upward + sway, away],
-    size: isNight ? FLY_NIGHT_SIZE : FLY_DAY_SIZE,
+    place,
+    size,
     colour,
     solid: 0,
   }
@@ -107,7 +108,7 @@ export function sparksOf(
   time: number,
 ): Float32Array {
   const flies = Array.from({ length: FLY_COUNT }, (_empty, index) =>
-    fly(index, light, time),
+    firefly(index, light, time),
   )
   const smokes = items.flatMap((building) => {
     const chimney = smoke[building.site]

@@ -30,11 +30,11 @@ export function startReliefLoop({
     }
     return true
   }
-  function draw(now) {
-    const passed = Math.max(0, now - previous) / MILLISECONDS_PER_SECOND
+  function draw(moment) {
+    const passed = Math.max(0, moment - previous) / MILLISECONDS_PER_SECOND
     const elapsed = Math.min(passed, LONGEST_STEP)
-    const reading = countPicture(count, now)
-    previous = now
+    const reading = countPicture(count, moment)
+    previous = moment
     count = reading.count
     time += elapsed
     if (reading.rate !== undefined && !adapt(reading.rate)) {
@@ -46,17 +46,16 @@ export function startReliefLoop({
   }
   resize({ quality: state.quality, scale: state.scale })
   request = frames.request(draw)
-  return {
-    settle: () => {
-      previous = frames.now()
-      count = startCount(previous)
-      tilt = { ...START_TILT, lean: tilt.lean }
-    },
-    push: (push) => {
-      tilt = pushTilt(tilt, push)
-    },
-    stop: () => {
-      frames.cancel(request)
-    },
+  function settle() {
+    previous = frames.now()
+    count = startCount(previous)
+    tilt = { ...START_TILT, lean: tilt.lean }
   }
+  function push(gesture) {
+    tilt = pushTilt(tilt, gesture)
+  }
+  function stop() {
+    frames.cancel(request)
+  }
+  return { settle, push, stop }
 }

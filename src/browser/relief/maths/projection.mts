@@ -1,7 +1,13 @@
+import type {
+  CameraFrame,
+  ScreenPoint,
+  Vector,
+} from '../contracts/relief.types.mjs'
+import type { ProjectedPoint } from '../contracts/maths.types.mjs'
 const HALF = 0.5
 const MINIMUM_DROP = -0.02
 
-function dot(first: Vector, second: Vector): number {
+function dotProduct(first: Vector, second: Vector): number {
   return first[0] * second[0] + first[1] * second[1] + first[2] * second[2]
 }
 
@@ -18,9 +24,9 @@ export function projectPoint(
   camera: CameraFrame,
 ): ProjectedPoint {
   const offset = subtract(point, camera.place)
-  const distance = dot(camera.forward, offset)
-  const across = dot(camera.right, offset)
-  const rise = dot(camera.upward, offset)
+  const distance = dotProduct(camera.forward, offset)
+  const across = dotProduct(camera.right, offset)
+  const rise = dotProduct(camera.upward, offset)
   const acrossScaled = (across * camera.lens.x) / distance
   const acrossShifted = acrossScaled + camera.shift.x
   const screenX = acrossShifted / 2 + HALF
@@ -57,10 +63,3 @@ export function groundAt(
 
   return [acrossGround, 0, awayGround]
 }
-
-import type {
-  CameraFrame,
-  ScreenPoint,
-  Vector,
-} from '../contracts/relief.types.mjs'
-import type { ProjectedPoint } from '../contracts/maths.types.mjs'

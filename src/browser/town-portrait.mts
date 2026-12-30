@@ -1,20 +1,19 @@
 import { getLanguage } from './i18n.mjs'
 import { paintBuildingOutline } from './image-outline.mjs'
+import { required } from './required-value.mjs'
 import { createLayout } from './town-portrait-labels.mjs'
 import { localKey } from './town-portrait-layout.mjs'
-import type { TownBuilding, TownState } from './town-portrait-layout.mjs'
 import { createTownOverlay } from './town-portrait-overlay.mjs'
-import type { TownBuildingTarget } from './town-portrait-overlay.mjs'
 import {
   createPictures,
   drawBackground,
   drawTownBuilding,
 } from './town-portrait-pictures.mjs'
-import { required } from './required-value.mjs'
 import { createTownRelief } from './town-relief.mjs'
 import { townBuildingArt } from './town/building-art.mjs'
 import { eighthTownArt } from './town/eighth/building-art.mjs'
-
+import type { TownBuilding, TownState } from './town-portrait-layout.mjs'
+import type { TownBuildingTarget } from './town-portrait-overlay.mjs'
 import type { TownPortraitPaintContext } from './town-portrait.types.mts'
 
 export { eighthTownRecruitment } from './town-portrait-labels.mjs'
@@ -164,16 +163,21 @@ const overlayKey = (
     width,
     height,
     getLanguage(),
-    buildings.map((item) => [item.id, item.name, item.hit, item.labelTop]),
+    buildings.map(({ id: buildingId, name, hit: area, labelTop }) => [
+      buildingId,
+      name,
+      area,
+      labelTop,
+    ]),
   ])
 
 function createMeasure(): (label: string) => number {
   const canvas = document.createElement('canvas')
-  const pen = required(canvas.getContext('2d'), 'town name canvas')
+  const brush = required(canvas.getContext('2d'), 'town name canvas')
 
-  pen.font = '10px Georgia'
+  brush.font = '10px Georgia'
 
-  return (label) => pen.measureText(label).width
+  return (label) => brush.measureText(label).width
 }
 
 function createFlatPainter(
@@ -181,30 +185,32 @@ function createFlatPainter(
   overlay: ReturnType<typeof createTownOverlay>,
 ) {
   function drawArtwork(
-    ctx: TownPortraitPaintContext,
+    context: TownPortraitPaintContext,
     { building, picture, outline }: Artwork,
     newBuilding: number | null | undefined,
   ) {
     const image = pictures.ready(picture)
     if (!image) return
 
-    drawTownBuilding(ctx, image, building)
-    if (newBuilding === building.id) paintNewOutline(ctx, image, building)
+    drawTownBuilding(context, image, building)
+    if (newBuilding === building.id) paintNewOutline(context, image, building)
 
     if (overlay.hovered === building.id)
-      drawHovered(ctx, image, building, pictures.ready(outline))
+      drawHovered(context, image, building, pictures.ready(outline))
   }
 
   return (
-    ctx: TownPortraitPaintContext,
+    context: TownPortraitPaintContext,
     shown: ReturnType<ReturnType<typeof createArtwork>>,
     { width, height }: Pick<DOMRect, 'width' | 'height'>,
     newBuilding: number | null | undefined,
   ) => {
     const background = pictures.ready(shown.background)
-    if (background) drawBackground(ctx, background, width, height)
+    if (background) drawBackground(context, background, width, height)
 
-    for (const item of shown.artwork) drawArtwork(ctx, item, newBuilding)
+    for (const artwork of shown.artwork) {
+      drawArtwork(context, artwork, newBuilding)
+    }
   }
 }
 
@@ -214,10 +220,8 @@ export function createTownPortrait(options: TownPortraitOptions) {
   const pictures = createPictures()
   const artworkFor = createArtwork(options.asset, pictures)
   const drawFlat = createFlatPainter(pictures, overlay)
-  const relief = createTownRelief<Artwork['building']>({
-    root,
-    measure: createMeasure(),
-  })
+  const measure = createMeasure()
+  const relief = createTownRelief<Artwork['building']>({ root, measure })
   let activeFaction: string | undefined
   let wasRelief = false
   let newBuilding: number | null | undefined = null
@@ -291,7 +295,9 @@ export function createTownPortrait(options: TownPortraitOptions) {
         overlay.clear()
       }
 
-      if (!isRelief) drawFlat(ctx, shown, { width, height }, newBuilding)
+      if (!isRelief) {
+        drawFlat(ctx, shown, { width, height }, newBuilding)
+      }
 
       const targets = placed ?? buildings
       const key = overlayKey(targets, faction, width, height)

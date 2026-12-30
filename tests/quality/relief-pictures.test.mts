@@ -17,7 +17,7 @@ import { createFakePen, stubPictures } from './relief/picture-fixtures.mts'
 
 import type { PixelPicture } from '../../src/browser/relief/contracts/graphics.types.mts'
 
-const RED = [200, 0, 0, 255]
+const RUBY = [200, 0, 0, 255]
 const CLEAR = [0, 0, 0, 0]
 
 function picture(
@@ -26,7 +26,9 @@ function picture(
 ): PixelPicture {
   const pixels = Uint8Array.from(colours.flat())
 
-  return { width, height: colours.length / width, pixels }
+  const height = colours.length / width
+
+  return { width, height, pixels }
 }
 
 afterEach(() => {
@@ -50,28 +52,28 @@ describe('the common picture of the buildings', () => {
   })
 
   it('copies each planned picture and spreads its edge colours', () => {
-    const red = picture(1, [RED])
-    const pictures = new Map([['red', red]])
+    const ruby = picture(1, [RUBY])
+    const pictures = new Map([['red', ruby]])
     const plan = planAtlas(pictures, 64)
-    const unplanned = new Map([...pictures, ['other', red]])
+    const unplanned = new Map([...pictures, ['other', ruby]])
 
     const atlas: PixelPicture = fillAtlas(plan, unplanned)
     const inside = (4 * 64 + 4) * 4
     const beside = inside + 4
-    const far = inside + 5 * 4
+    const distant = inside + 5 * 4
 
     spreadColours(atlas)
 
-    expect([...atlas.pixels.slice(inside, inside + 4)]).toEqual(RED)
+    expect([...atlas.pixels.slice(inside, inside + 4)]).toEqual(RUBY)
     expect([...atlas.pixels.slice(beside, beside + 4)]).toEqual([200, 0, 0, 0])
-    expect([...atlas.pixels.slice(far, far + 4)]).toEqual(CLEAR)
+    expect([...atlas.pixels.slice(distant, distant + 4)]).toEqual(CLEAR)
   })
 })
 
 describe('the relief drawn from a picture', () => {
   it('turns the sides of a shape away from its middle', () => {
-    const row = Array.from({ length: 16 }, () => RED)
-    const block = picture(16, Array.from({ length: 16 }, () => row).flat())
+    const colours = Array.from({ length: 256 }, () => RUBY)
+    const block = picture(16, colours)
 
     const relief: PixelPicture = reliefOf(block)
     const middleRow = 8 * 16
@@ -93,14 +95,14 @@ describe('the relief drawn from a picture', () => {
 
 describe('the loaded pictures', () => {
   it('cuts a picture with a smaller shape', () => {
-    const large = picture(2, [RED, RED, RED, RED])
+    const large = picture(2, [RUBY, RUBY, RUBY, RUBY])
     const shape = picture(1, [[90, 0, 0, 255]])
 
-    const cut: PixelPicture = withShape(large, shape)
+    const trimmed: PixelPicture = withShape(large, shape)
 
-    expect(cut.pixels[3]).toBe(90)
-    expect(cut.pixels[15]).toBe(90)
-    expect(cut.pixels[0]).toBe(200)
+    expect(trimmed.pixels[3]).toBe(90)
+    expect(trimmed.pixels[15]).toBe(90)
+    expect(trimmed.pixels[0]).toBe(200)
   })
 
   it('names the picture that is missing', async () => {
@@ -117,20 +119,20 @@ describe('the loaded pictures', () => {
 
   it('paints each kind of window with its own strength', () => {
     const outlines: string[] = []
-    const pen = createFakePen({ width: 8, height: 8 })
+    const brush = createFakePen({ width: 8, height: 8 })
 
     vi.stubGlobal('Path2D', function rememberOutline(outline: string) {
       outlines.push(outline)
     })
 
     drawWindows(
-      pen,
+      brush,
       { x: 3, y: 5, w: 8, h: 8 },
       { glass: 'M1 1L2 2ZM3 3L4 4Z', lamp: 'M5 5L6 6Z' },
     )
 
     expect(outlines).toEqual(['M1 1L2 2Z', 'M3 3L4 4Z', 'M5 5L6 6Z'])
-    expect(pen.setTransform).toHaveBeenCalledWith(2, 0, 0, 2, 6, 10)
-    expect(pen.fillStyle).toBe('rgb(255 0 0)')
+    expect(brush.setTransform).toHaveBeenCalledWith(2, 0, 0, 2, 6, 10)
+    expect(brush.fillStyle).toBe('rgb(255 0 0)')
   })
 })

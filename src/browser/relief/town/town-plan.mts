@@ -1,3 +1,5 @@
+import { distanceAt, EYE_HEIGHT, placeInTown } from './town-space.mjs'
+import type { PictureAreas } from './town-plan.types.mjs'
 import type {
   Lamp,
   PictureArea,
@@ -10,7 +12,6 @@ import type {
   TownScenery,
   TownSite,
 } from '../contracts/town.types.mjs'
-import { distanceAt, EYE_HEIGHT, placeInTown } from './town-space.mjs'
 
 const CLIFF_SITE: TownSite = {
   middle: 629,
@@ -24,8 +25,6 @@ const LAMP_COLOUR: Vector = [2.7, 1.25, 0.35]
 
 export const CLIFF_NAME = 'cliff'
 
-type PictureAreas = ReadonlyMap<string, PictureArea>
-
 function itemAt(
   building: Omit<ShownBuilding, 'id'> & Partial<ShownBuilding>,
   { middle, foot, distanceFoot = foot, scale, kind = 'building' }: TownSite,
@@ -33,6 +32,8 @@ function itemAt(
 ): TownItem {
   const distance = distanceAt(distanceFoot)
   const enlargement = distance / EYE_HEIGHT
+  const shownScale = scale * enlargement
+  const place = placeInTown({ x: middle, y: foot }, distance)
 
   return {
     id: building.id,
@@ -40,8 +41,8 @@ function itemAt(
     kind,
     name: building.artKey,
     picture: 'town',
-    place: placeInTown({ x: middle, y: foot }, distance),
-    scale: scale * enlargement,
+    place,
+    scale: shownScale,
     area,
     mirrored: false,
     opacity: 1,

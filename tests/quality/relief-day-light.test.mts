@@ -25,6 +25,7 @@ it.each(demo.light)('lights hour $hour like the demo', (expected) => {
       9,
     )
   }
+
   expect(light.night).toBeCloseTo(expected.night, 9)
   expect(light.towardsSun[0]).toBeCloseTo(Math.sin(0.5) * level, 9)
   expect(light.towardsSun[1]).toBeCloseTo(Math.sin(expected.elevation), 9)

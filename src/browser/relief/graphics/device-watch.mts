@@ -1,6 +1,6 @@
+import { readGravity } from '../maths/tilt.mjs'
 import type { DeviceWatch } from '../contracts/graphics.types.mjs'
 import type { Vector } from '../contracts/relief.types.mjs'
-import { readGravity } from '../maths/tilt.mjs'
 
 export function watchDevice({
   canvas,

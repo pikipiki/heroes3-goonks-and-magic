@@ -16,54 +16,63 @@ function buildingAddress(artKey) {
     ? addressOf(`../../town/eighth/${eighth.file}`)
     : addressOf(`../../town/castle/structures/${artKey}.webp`)
 }
+function scenery(name) {
+  return addressOf(`../castle/${name}`)
+}
 const FILES = {
   portrait: addressOf('../../town/castle/portrait-v1.webp'),
-  scenery: (name) => addressOf(`../castle/${name}`),
+  scenery,
   building: buildingAddress,
 }
 function areaOf(artKey) {
-  const art = EIGHTH_DWELLING.test(artKey)
+  const artwork = EIGHTH_DWELLING.test(artKey)
     ? eighthTownArt.castle
     : townBuildingArt.castle?.[artKey]
-  return art && { x: 0, y: 0, w: art.width, h: art.height }
+  return artwork && { x: 0, y: 0, w: artwork.width, h: artwork.height }
+}
+function placeBuildings(buildings, size) {
+  const areas = new Map()
+  for (const { artKey } of buildings) {
+    const area = areaOf(artKey)
+    if (area) {
+      areas.set(artKey, area)
+    }
+  }
+  return placeTargets(buildings, size, CASTLE_SCENERY, areas)
 }
 export function openCastleTown({ host, quality, read, onShown, onLeave }) {
   const listeners = new AbortController()
   const isCalm = globalThis.matchMedia(CALM_SCREEN).matches
+  function prepare(graphics) {
+    return createTownPainter(graphics, {
+      files: FILES,
+      scenery: CASTLE_SCENERY,
+      read,
+      isCalm,
+    })
+  }
+  function leave(reason) {
+    listeners.abort()
+    onLeave(reason)
+  }
   const session = openReliefScreen({
     host,
     quality,
     onShown,
-    onLeave: (reason) => {
-      listeners.abort()
-      onLeave(reason)
-    },
-    prepare: (graphics) =>
-      createTownPainter(graphics, {
-        files: FILES,
-        scenery: CASTLE_SCENERY,
-        read,
-        isCalm,
-      }),
+    onLeave: leave,
+    prepare,
   })
   if (!session) {
     return undefined
   }
   followDrag(host, session.push, listeners.signal)
+  const { close: closeSession } = session
+  function close() {
+    listeners.abort()
+    closeSession()
+  }
   return {
-    place: (buildings, size) => {
-      const areas = new Map()
-      for (const { artKey } of buildings) {
-        const area = areaOf(artKey)
-        if (area) {
-          areas.set(artKey, area)
-        }
-      }
-      return placeTargets(buildings, size, CASTLE_SCENERY, areas)
-    },
-    close: () => {
-      listeners.abort()
-      session.close()
-    },
+    place: placeBuildings,
+    close,
   }
 }

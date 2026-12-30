@@ -61,13 +61,13 @@ describe('frame rate', () => {
   ): FirstRate | undefined {
     let count = start
 
-    for (let now = from + step; now < from + 10_000; now += step) {
-      const reading: FrameReading = countPicture(count, now)
+    for (let moment = from + step; moment < from + 10_000; moment += step) {
+      const reading: FrameReading = countPicture(count, moment)
 
       count = reading.count
 
       if (reading.rate !== undefined) {
-        return { rate: reading.rate, now }
+        return { rate: reading.rate, now: moment }
       }
     }
 

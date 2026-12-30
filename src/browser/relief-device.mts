@@ -9,14 +9,14 @@ export async function askForTilt(): Promise<void> {
     return
   }
 
-  const ask: unknown = Reflect.get(tilt, 'requestPermission')
+  const request: unknown = Reflect.get(tilt, 'requestPermission')
 
-  if (typeof ask !== 'function') {
+  if (typeof request !== 'function') {
     return
   }
 
   try {
-    await Reflect.apply(ask, tilt, [])
+    await Reflect.apply(request, tilt, [])
   } catch {
     return
   }
