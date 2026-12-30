@@ -4172,3 +4172,33 @@ une exécution déterministe sans retirer d’assertion ni changer de seuil.
 Le pilote DeepSeek poursuit le lot 6 avec la deuxième correction
 52831334801. Reprendre sur les reçus du pilote, sans doublon.
 Continuer les conversions avant qualification groupée, Pages et Safari.
+
+## Planification des sauvegardes, transitions et caméra de combat
+
+Sur `migration/p08-p09-apres-148-261230`, 65 conversions laissent
+685 fichiers actifs. Les 43 suites Vitest conservent 217 cas et
+1 115 assertions. Quatre outils de test partagés sont aussi convertis.
+Les huit suites Node conservent 47 cas et 550 assertions.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre autres modules
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. Les 611 tests Vitest ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Les trois suites ajoutées conservent leurs titres, résultats et nombres
+d’assertions par méthode. La planification des sauvegardes compte 5 cas
+et 15 assertions, les transitions entre écrans 12 et 120, la caméra de
+combat 8 et 41. Les doubles de stockage reprennent les paramètres de
+persistSaveFiles. Le type des images de transition précise les champs
+des instantanés. La caméra accepte une pile active explicitement absente
+sans modifier le schéma de validation des événements du moteur.
+La transpilation de battle-director donne le même JavaScript.
+Les 113 suites Vitest ciblées passent. Le contrôle reconnaît les 65
+renommages. Aucun des 1 063 fichiers gelés n’a changé.
+
+Poursuivre les ports avec les résultats classés du lot DeepSeek 6
+et les groupes suivants. Ne pas répéter les envois déjà enregistrés.
+La qualification groupée, Pages et Safari restent à faire.

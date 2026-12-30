@@ -1,10 +1,6 @@
 import { isPlaced, type PreparedAction } from './battle-action-paint.mjs'
-import type {
-  BattlePoint,
-  BattleState,
-  BattleTarget,
-  BattleUnit,
-} from './battle-state.mjs'
+import type { BattlePoint, BattleTarget, BattleUnit } from './battle-state.mjs'
+import type { DirectorState } from './battle-director.types.mts'
 
 export { paintBattleAction } from './battle-action-paint.mjs'
 
@@ -36,14 +32,14 @@ function centerOf(points: readonly BattlePoint[]): BattlePoint {
   }
 }
 
-const findActor = (state: BattleState): BattleUnit =>
+const findActor = (state: DirectorState): BattleUnit =>
   (state.battleUnits || []).find(
     (unit) => unit.stackId === state.activeStack,
   ) ||
   state.focus || { x: 400, y: 277 }
 
 function describeAction(
-  state: BattleState,
+  state: DirectorState,
   point: BattlePoint | null | undefined,
 ): PreparedAction {
   const actor = findActor(state)
@@ -70,7 +66,7 @@ function describeAction(
 
 function resolveActor(
   action: PreparedAction,
-  state: BattleState,
+  state: DirectorState,
   live: boolean | undefined,
 ) {
   if (isPlaced(action.actor)) return action.actor
@@ -80,7 +76,7 @@ function resolveActor(
 
 const resolveAction = (
   action: PreparedAction,
-  state: BattleState,
+  state: DirectorState,
   live: boolean | undefined,
 ): ResolvedAction => ({
   ...action,
@@ -148,7 +144,7 @@ function describeView(
 }
 
 function createView(
-  state: BattleState,
+  state: DirectorState,
   action: ResolvedAction | null,
   manual: BattlePoint | null,
 ): BattleView {
@@ -184,7 +180,7 @@ export function createBattleDirector({
     wasBattle = false
   }
 
-  function dropExpired(state: BattleState) {
+  function dropExpired(state: DirectorState) {
     if (
       pending &&
       state.activeStack !== undefined &&
@@ -196,7 +192,7 @@ export function createBattleDirector({
   }
 
   function frame(
-    state: BattleState,
+    state: DirectorState,
     selected?: BattlePoint | null,
   ): BattleView {
     if (state.mode !== 'battle') {
@@ -244,7 +240,7 @@ export function createBattleDirector({
       manual = null
     },
     reset,
-    confirm(state: BattleState, point?: BattlePoint | null) {
+    confirm(state: DirectorState, point?: BattlePoint | null) {
       manual = null
       pending = {
         ...describeAction(state, point),

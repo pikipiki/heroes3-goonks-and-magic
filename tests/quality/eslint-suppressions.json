@@ -1608,7 +1608,7 @@
       "count": 9
     }
   },
-  "tests/battle-director.test.mjs": {
+  "tests/battle-director.test.mts": {
     "id-length": {
       "count": 17
     }
@@ -2757,7 +2757,7 @@
       "count": 5
     }
   },
-  "tests/hero-transition.test.mjs": {
+  "tests/hero-transition.test.mts": {
     "id-length": {
       "count": 24
     }
@@ -3008,7 +3008,7 @@
       "count": 3
     }
   },
-  "tests/save-scheduler.test.mjs": {
+  "tests/save-scheduler.test.mts": {
     "id-length": {
       "count": 16
     }

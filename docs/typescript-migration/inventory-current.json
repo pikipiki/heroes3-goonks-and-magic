@@ -5022,7 +5022,7 @@
   },
   "src/browser/hero-transition.mts": {
     "control": "emitted",
-    "evidence": "tests/hero-transition.test.mjs",
+    "evidence": "tests/hero-transition.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -22707,5 +22707,56 @@
     "owner": "quality",
     "javascriptPredecessor": "tests/autosave.test.mjs",
     "evidence": "4 cas Node et 19 assertions identiques."
+  },
+  "tests/save-scheduler.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/save-scheduler.test.mts."
+  },
+  "tests/save-scheduler.test.mts": {
+    "guardedReplay": {
+      "tests": 5,
+      "originalSha256": "6572a4152abd42fd19ef184b34b7154f6e734c823ff8fa8367404e68c2403af9",
+      "candidateSha256": "7d24281fc32d250aaf3562040a26cf9b8bd03cdcebb8fc356b7a836dd7755fc0",
+      "assertionTraceSha256": "5e6795a0776dc5110f8da4a7222ce9552d7ef3c3d97950e3ab305408afaaccbf"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/save-scheduler.test.mjs",
+    "evidence": "5 cas Node et 15 assertions identiques."
+  },
+  "tests/hero-transition.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/hero-transition.test.mts."
+  },
+  "tests/hero-transition.test.mts": {
+    "guardedReplay": {
+      "tests": 12,
+      "originalSha256": "de67c45a6eae57de4340b911451352b152466d41b161437b61c1f5b43ac8436b",
+      "candidateSha256": "5b948ab8d047ae27c8f50421cc835227acce571ad0d0a82fe5688c8fdc24e843",
+      "assertionTraceSha256": "0cf88a212bc5a73c46d4bef3a2a01d6a64855d521591dab97ca2969fadedcbff"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/hero-transition.test.mjs",
+    "evidence": "12 cas Node et 120 assertions identiques."
+  },
+  "tests/battle-director.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/battle-director.test.mts."
+  },
+  "tests/battle-director.test.mts": {
+    "guardedReplay": {
+      "tests": 8,
+      "originalSha256": "6c807b44aba0bdc59f234a6da5282c2751b20d71154a4ecad203baa423595e99",
+      "candidateSha256": "b954d3c2417e8034d46952aa42244ad1b145fadf07fbf955fe7b0d5538ce5c3b",
+      "assertionTraceSha256": "5b50d034f2d847c34d02bf438a46e15bd96883857855af287a48bc8833075541"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/battle-director.test.mjs",
+    "evidence": "8 cas Node et 41 assertions identiques."
   }
 }

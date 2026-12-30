@@ -2595,7 +2595,7 @@
         "proof": [
           {
             "job": "node",
-            "file": "tests/hero-transition.test.mjs",
+            "file": "tests/hero-transition.test.mts",
             "test": "Leaving or cancelling during entry cannot reopen a stale hero window"
           }
         ]
