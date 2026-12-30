@@ -7,7 +7,7 @@ import type {
 
 export interface BattlePlayer extends Omit<PlayerControls, 'openMore'> {
   readonly action: () => ButtonControl
-  readonly openMore: (name: ControlName) => Promise<HTMLElement>
+  readonly openMore: (name: ControlName) => Promise<ButtonControl>
   readonly pressMore: (name: ControlName) => Promise<void>
   readonly openChoices: () => Promise<HTMLElement[]>
   readonly chooseTarget: (name: ControlName) => Promise<void>

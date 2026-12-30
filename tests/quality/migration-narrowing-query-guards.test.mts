@@ -46,3 +46,28 @@ test('keeps the query and indexing order when two guards are nested', () => {
     guardedMigrationDifference(source, candidateWithDifferentIndex, target),
   ).toBeDefined()
 })
+
+test('recognizes a Vitest mock guard alongside a timer callback property', () => {
+  const source = `
+    import { vi } from 'vitest'
+    userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+    scene.setPointerCapture.mock.lastCall
+  `
+  const candidate = source.replace(
+    '    scene.setPointerCapture.mock.lastCall',
+    `    if (!vi.isMockFunction(scene.setPointerCapture)) {
+      throw new Error('Missing fixture pointer capture mock')
+    }
+    scene.setPointerCapture.mock.lastCall`,
+  )
+  const sourceEscapingVitest = source.replace('vi.advanceTimersByTime', 'vi')
+  const candidateEscapingVitest = candidate.replace(
+    'vi.advanceTimersByTime',
+    'vi',
+  )
+
+  expect(guardedMigrationDifference(source, candidate)).toBeUndefined()
+  expect(
+    guardedMigrationDifference(sourceEscapingVitest, candidateEscapingVitest),
+  ).toBeDefined()
+})

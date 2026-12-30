@@ -81,11 +81,15 @@ Poursuivre les ports locaux pendant la suspension des envois.
 
 ## Reprise immédiate de P09
 
-La préparation sur `379183283` réunit 62 ports et laisse
-834 fichiers JavaScript actifs. Les suites du shell mobile, de la
-zone de jeu et de la carte aléatoire conservent 8 cas et 56
-assertions. Les deux signaux hérités de redimensionnement sont
-repris à quantité constante.
+La préparation sur `379183283` réunit 64 ports et laisse
+832 fichiers JavaScript actifs. Les suites des limites tactiles et
+du plan vertical conservent 11 cas et 74 assertions, ainsi que leurs
+huit signaux hérités. Le rejeu des commandes de combat conserve
+76 cas et 467 assertions dans 24 suites.
+
+Les suites du shell mobile, de la zone de jeu et de la carte
+aléatoire gardent 8 cas et 56 assertions. Leurs deux signaux hérités
+de redimensionnement sont repris à quantité constante.
 
 Le double de surface de combat conserve son signal hérité.
 Ses 23 suites gardent 71 cas et 428 assertions. Quatre reçus

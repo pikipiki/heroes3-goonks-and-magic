@@ -15,8 +15,8 @@ export function gameShell(): HTMLElement {
   return screen.getByRole('region', { name: 'Heroes Goonk tactile' })
 }
 
-export function gameScene(root: HTMLElement): HTMLElement {
-  return within(root).getByLabelText('Scène de jeu tactile')
+export function gameScene(root: HTMLElement): HTMLCanvasElement {
+  return within(root).getByLabelText<HTMLCanvasElement>('Scène de jeu tactile')
 }
 
 export function gameNavigation(root: HTMLElement): HTMLElement {

@@ -3224,3 +3224,19 @@ JavaScript actifs. Le rejeu exact garde 8 cas et 56 assertions.
 La suite de compatibilité conserve ses deux signaux hérités de
 redimensionnement. Poursuivre les suites de combat liées aux deux
 doubles et préparer la qualification du lot après regroupement.
+
+Les suites des limites tactiles et du plan vertical portent la
+préparation à 64 ports et 832 fichiers JavaScript actifs. Le rejeu
+garde 11 cas et 74 assertions. Les huit signaux hérités sont
+conservés. Les 24 suites qui utilisent le double des commandes
+gardent 76 cas et 467 assertions. L’affinement des doubles Vitest
+reconnaît la lecture de leur minuteur en propriété de rappel.
+Le contrôle du harnais vérifie aussi le refus d’une référence
+sortie de son contexte.
+
+La confirmation de combat est différée à cause de sa taille après
+typage. La prévisualisation attend un contrat précis pour ses
+doubles de canevas et de préférence de mouvement. Le double des
+commandes d’échange reste en JavaScript. Le rejeu a détecté que
+son candidat affirmait la présence d’un panneau que l’échange
+classique laisse volontairement absent.

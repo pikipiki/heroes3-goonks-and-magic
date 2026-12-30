@@ -7,7 +7,7 @@ export interface GameFixture {
   readonly env: GameEnvironment
   readonly root: HTMLElement
   readonly navigation: HTMLElement
-  readonly scene: HTMLElement
+  readonly scene: HTMLCanvasElement
   readonly player: ReturnType<typeof playerControls>
 }
 

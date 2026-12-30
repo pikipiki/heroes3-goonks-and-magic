@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
+import { required } from '../../src/browser/required-value.mts'
 import { screen, within } from 'storybook/test'
 import {
   battleOneClick,
@@ -20,12 +21,15 @@ import {
   gameShell,
 } from './mobile-user-fixtures.mts'
 
-let environment
-let app
-let scene
-let player
+import type { Language } from '../../src/browser/locale-state.mts'
+import type { BrowserEnvironment } from './mobile-fixtures.mts'
 
-beforeAll(async () => {
+let environment: BrowserEnvironment
+let app: HTMLElement
+let scene: HTMLElement
+let player: ReturnType<typeof battlePlayer>
+
+beforeAll(async (): Promise<void> => {
   vi.useFakeTimers()
   environment = installMobileEnv({ language: 'en' })
   await import('../../web/mobile.mjs')
@@ -44,7 +48,7 @@ afterAll(() => {
   document.body.replaceChildren()
 })
 
-it('keeps native border controls outside the spell targeting area', async () => {
+it('keeps native border controls outside the spell targeting area', async (): Promise<void> => {
   const battle = buildRichBattleState()
   const surface = openBattleSurface(environment, app, 'landscape', battle)
   const { _vcmiMobileCommand: command, _vcmiMobilePointer: pointer } =
@@ -67,15 +71,30 @@ it('keeps native border controls outside the spell targeting area', async () => 
   expect(pointer).not.toHaveBeenCalled()
   expect(command).not.toHaveBeenCalled()
 
-  const cancelSpell = () =>
-    within(app).queryByRole('button', { name: 'Cancel spell' })
+  const cancelSpell: () => HTMLButtonElement | null = () =>
+    within(app).queryByRole<HTMLButtonElement>('button', {
+      name: 'Cancel spell',
+    })
 
-  expect(cancelSpell().disabled).toBe(false)
+  const readyCancel = cancelSpell()
 
-  await player.user.click(cancelSpell())
+  if (readyCancel === null) {
+    throw new Error('Missing ready cancel spell action')
+  }
+
+  expect(readyCancel.disabled).toBe(false)
+
+  await player.user.click(required(cancelSpell(), 'cancel spell action'))
 
   expect(command).toHaveBeenCalledExactlyOnceWith(14, 2, 0, 0, 0, 0)
-  expect(cancelSpell().disabled).toBe(true)
+
+  const pendingCancel = cancelSpell()
+
+  if (pendingCancel === null) {
+    throw new Error('Missing pending cancel spell action')
+  }
+
+  expect(pendingCancel.disabled).toBe(true)
 
   sendState(battle, environment)
 
@@ -83,13 +102,17 @@ it('keeps native border controls outside the spell targeting area', async () => 
   expect(command).toHaveBeenCalledOnce()
 })
 
-it('does not send a hex selection while the enemy turn is playing', async () => {
+it('does not send a hex selection while the enemy turn is playing', async (): Promise<void> => {
   const battle = buildRichBattleState({ turn: false, canAct: false })
   const surface = openBattleSurface(environment, app, 'landscape', battle)
   const { _vcmiMobileCommand: command, _vcmiMobilePointer: pointer } =
     environment.runtime
 
-  tapBattleCell(environment, surface, battle.battleCells[0])
+  tapBattleCell(
+    environment,
+    surface,
+    required(battle.battleCells[0], 'first battle cell'),
+  )
 
   expect(pointer).not.toHaveBeenCalled()
   expect(command).not.toHaveBeenCalled()
@@ -120,12 +143,12 @@ it('explains the exhausted magic turn in English and sends nothing when an enemy
   }
 })
 
-it.each([
+it.each<[Language, string, string]>([
   ['en', 'Heal / Buff', 'Target'],
   ['fr', 'Soin / Bénéfique', 'Cibler'],
 ])(
   'marks an allied target with a native healing action in %s',
-  async (language, badge, targetLabel) => {
+  async (language, badge, targetLabel): Promise<void> => {
     const previousLanguage = localeSession.language
 
     localeSession.language = language
@@ -163,7 +186,7 @@ it.each([
   },
 )
 
-it('waits for the native tactics receipt before offering placement controls', async () => {
+it('waits for the native tactics receipt before offering placement controls', async (): Promise<void> => {
   const pending = buildRichBattleState({
     round: 0,
     tacticsMode: true,
@@ -172,7 +195,8 @@ it('waits for the native tactics receipt before offering placement controls', as
 
   openBattleSurface(environment, app, 'landscape', pending)
 
-  const endPlacement = () => player.button('⚔ Fight')
+  const endPlacement: () => ReturnType<typeof player.button> = () =>
+    player.button('⚔ Fight')
 
   expect(
     within(app).getByText(/Placement en cours de validation/u),
@@ -194,7 +218,7 @@ it('waits for the native tactics receipt before offering placement controls', as
   expect(command).toHaveBeenCalledExactlyOnceWith(35, 0, 0, 0, 0, 0)
 })
 
-it('marks a clear archery target in English and sends a single native attack', async () => {
+it('marks a clear archery target in English and sends a single native attack', async (): Promise<void> => {
   const previousLanguage = localeSession.language
 
   localeSession.language = 'en'
@@ -231,7 +255,7 @@ it('marks a clear archery target in English and sends a single native attack', a
   }
 })
 
-it('distinguishes English ally spells from unavailable targets before casting', async () => {
+it('distinguishes English ally spells from unavailable targets before casting', async (): Promise<void> => {
   const previousLanguage = localeSession.language
 
   localeSession.language = 'en'
@@ -271,7 +295,7 @@ it('distinguishes English ally spells from unavailable targets before casting', 
   }
 })
 
-it('labels an English enemy spell target and preserves its native hex', async () => {
+it('labels an English enemy spell target and preserves its native hex', async (): Promise<void> => {
   const previousLanguage = localeSession.language
 
   localeSession.language = 'en'

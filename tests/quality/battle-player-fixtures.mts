@@ -7,7 +7,10 @@ import {
   touchGestures,
 } from './mobile-user-fixtures.mts'
 
-import type { ControlName } from './mobile-user-fixtures.types.mts'
+import type {
+  ButtonControl,
+  ControlName,
+} from './mobile-user-fixtures.types.mts'
 import type {
   BattlePlayer,
   PointerCaptureMocks,
@@ -49,11 +52,11 @@ export function battlePlayer(): BattlePlayer {
     await vi.advanceTimersByTimeAsync(220)
     return screen.getAllByRole('menuitem')
   }
-  const openMore: (name: ControlName) => Promise<HTMLElement> = async (
+  const openMore: (name: ControlName) => Promise<ButtonControl> = async (
     name,
   ) => {
     await player.press(/^(?:More actions|Autres actions)$/u)
-    return screen.getByRole('menuitem', { name })
+    return screen.getByRole<ButtonControl>('menuitem', { name })
   }
   return {
     ...player,

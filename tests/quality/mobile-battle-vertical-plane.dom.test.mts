@@ -1,5 +1,6 @@
 import { screen, userEvent } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
+import { required } from '../../src/browser/required-value.mts'
 import { verticalBattleGeometry } from '../../web/battle-vertical.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { battleHex } from '../../web/mobile-layout.mjs'
@@ -11,7 +12,11 @@ import {
   touchGestures,
 } from './mobile-user-fixtures.mts'
 
-let environment
+import type { BattlePoint } from './mobile-battle-surface-fixtures.types.mts'
+import type { BrowserEnvironment } from './mobile-fixtures.mts'
+import type { TouchGestures } from './mobile-user-fixtures.types.mts'
+
+let environment: BrowserEnvironment
 const ally = { stackId: 1, id: 1, name: 'Archer', count: 10, x: 160, y: 260 }
 const enemy = {
   stackId: 2,
@@ -26,16 +31,25 @@ const enemy = {
 
 afterEach(() => closeGame(environment))
 
-async function touch(hand, step, point) {
+async function touch(
+  hand: TouchGestures,
+  step: 'press' | 'move' | 'release',
+  point: BattlePoint,
+): Promise<void> {
   await hand[step](point.x, point.y + 48)
 }
 
-async function tapProjectedCell(hand, point) {
+async function tapProjectedCell(
+  hand: TouchGestures,
+  point: BattlePoint,
+): Promise<void> {
   await touch(hand, 'press', point)
   await touch(hand, 'release', point)
 }
 
-function deliverNativePlanes(units) {
+function deliverNativePlanes(
+  units: readonly (BattlePoint & { readonly stackId: number })[],
+): HTMLCanvasElement {
   const ground = document.createElement('canvas')
 
   ground.width = 800
@@ -68,13 +82,13 @@ function deliverNativePlanes(units) {
 }
 
 async function expectGesturesToLeaveBattleUntouched(
-  scene,
-  hand,
-  enemyPoint,
-  movePoint,
-  pointer,
-  command,
-) {
+  scene: HTMLCanvasElement,
+  hand: TouchGestures,
+  enemyPoint: BattlePoint,
+  movePoint: BattlePoint,
+  pointer: BrowserEnvironment['runtime']['_vcmiMobilePointer'],
+  command: BrowserEnvironment['runtime']['_vcmiMobileCommand'],
+): Promise<void> {
   const dragStart = { x: enemyPoint.x - 25, y: enemyPoint.y }
 
   await touch(hand, 'press', dragStart)
@@ -94,7 +108,20 @@ async function expectGesturesToLeaveBattleUntouched(
     coords: { clientX: movePoint.x, clientY: movePoint.y + 48 },
   })
 
-  const [pointerId] = scene.setPointerCapture.mock.lastCall
+  const capturePointer = scene.setPointerCapture
+
+  if (!vi.isMockFunction(capturePointer)) {
+    throw new Error('Missing pointer capture mock')
+  }
+
+  const [pointerId] = required<readonly unknown[]>(
+    capturePointer.mock.lastCall,
+    'last pointer capture',
+  )
+
+  if (typeof pointerId !== 'number') {
+    throw new Error('Missing pointer capture identifier')
+  }
 
   interruptPointer(scene, pointerId)
   await touch(hand, 'move', enemyPoint)
@@ -112,15 +139,22 @@ async function expectGesturesToLeaveBattleUntouched(
 }
 
 async function expectCollapsedBattleToIgnoreTouch(
-  scene,
-  hand,
-  enemyPoint,
-  pointer,
-  command,
-) {
+  scene: HTMLCanvasElement,
+  hand: TouchGestures,
+  enemyPoint: BattlePoint,
+  pointer: BrowserEnvironment['runtime']['_vcmiMobilePointer'],
+  command: BrowserEnvironment['runtime']['_vcmiMobileCommand'],
+): Promise<void> {
   const { clientWidth: width, clientHeight: height } = scene
-  const canvas = scene.getContext('2d')
-  const drawn = canvas.drawImage.mock.calls.length
+  const canvas = required(scene.getContext('2d'), 'battle canvas')
+
+  const paintedImage = canvas.drawImage
+
+  if (!vi.isMockFunction(paintedImage)) {
+    throw new Error('Missing vertical battle drawing mock')
+  }
+
+  const drawn = paintedImage.mock.calls.length
 
   setElementSize(scene, 0, height, 48, 0)
   await tapProjectedCell(hand, enemyPoint)
@@ -132,7 +166,7 @@ async function expectCollapsedBattleToIgnoreTouch(
   setElementSize(scene, width, height, 48, 0)
 }
 
-it('waits for the native battle planes before accepting targets on the vertical field', async () => {
+it('waits for the native battle planes before accepting targets on the vertical field', async (): Promise<void> => {
   const { env, root, scene, player } = await openGame({
     prepare: () => (localeSession.language = 'en'),
   })
@@ -140,7 +174,7 @@ it('waits for the native battle planes before accepting targets on the vertical 
   environment = env
 
   const hand = touchGestures(player.user, scene)
-  const canvas = scene.getContext('2d')
+  const canvas = required(scene.getContext('2d'), 'battle canvas')
   const width = 390
   const height = 620
 
@@ -149,7 +183,7 @@ it('waits for the native battle planes before accepting targets on the vertical 
   controlPointerCapture(scene, true)
 
   const moveCell = {
-    ...battleHex({ x: 250, y: 340 }),
+    ...required(battleHex({ x: 250, y: 340 }), 'projected battle cell'),
     hex: 12,
     reachable: true,
   }
@@ -173,7 +207,14 @@ it('waits for the native battle planes before accepting targets on the vertical 
   const pointer = environment.runtime._vcmiMobilePointer
 
   command.mockClear()
-  canvas.fillRect.mockClear()
+
+  const fillDrawing = canvas.fillRect
+
+  if (!vi.isMockFunction(fillDrawing)) {
+    throw new Error('Missing vertical battle fill mock')
+  }
+
+  fillDrawing.mockClear()
   await player.press('Changer la vue du combat')
 
   expect(command).toHaveBeenLastCalledWith(95, 1, 0, 0, 0, 0)

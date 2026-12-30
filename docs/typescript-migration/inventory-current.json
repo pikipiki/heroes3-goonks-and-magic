@@ -11777,7 +11777,7 @@
     "javascriptPredecessor": "tests/quality/battle-player-fixtures.mjs",
     "guardedReplay": {
       "originalSha256": "1f16d323d954230fc840f92972e115c6a872e2a2c01a3a6711993fce15002b5d",
-      "candidateSha256": "4ca74320b02bbe84c8786517e8d476aac7219a830933e65f0af1799cd0af33cd",
+      "candidateSha256": "052722ddbdd0fd2825ee9a6cba890866140948294038cd28c8c09de81006201a",
       "tests": 76,
       "assertionTraceSha256": "80a4805282888c6c321022487016c20cd128dff136ee7db95846f52c3122a776"
     }
@@ -13120,15 +13120,29 @@
     "role": "active_test",
     "javascriptPredecessor": "tests/quality/mobile-battle-tactics-occupation.dom.test.mjs"
   },
-  "tests/quality/mobile-battle-touch-boundary.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/mobile-battle-touch-boundary.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 10 cas et 55 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-battle-touch-boundary.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "a118bce36e89a2d3bf84d4523d867fdb7217bf610197e23b71fd44b830e706dd",
+      "candidateSha256": "8b8e8ee6a5117597bf5b584c3ed11122d021002202479d72e3926971ee8eab26",
+      "tests": 10,
+      "assertionTraceSha256": "4791dc433493d023cd063588a7c58c61c01c698f3f440dd4ca8d4e1468b51d2e"
+    }
   },
-  "tests/quality/mobile-battle-vertical-plane.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/mobile-battle-vertical-plane.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 1 cas et 19 assertions préservés.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-battle-vertical-plane.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "fccec6a7691ed870e590ab97e29c12096c71e1ab88d0054f234c00836cb62512",
+      "candidateSha256": "a1db5a149f56fdfcbd059853c8decf5dc184b0f12a969121f10b7e67041809c2",
+      "tests": 1,
+      "assertionTraceSha256": "7e90378f3851061ee1fbe81684c393949951ec54ad006e05d8d9610810ca0b77"
+    }
   },
   "tests/quality/mobile-bootstrap-bridge.dom.test.mts": {
     "evidence": "Rejeu Vitest avec 1 cas et 7 assertions préservés.",
@@ -13348,7 +13362,7 @@
     "javascriptPredecessor": "tests/quality/mobile-user-fixtures.mjs",
     "guardedReplay": {
       "originalSha256": "158d88fb119964c23db0c7ae60cbede6bc0e1f7466934a30ce8af9042123069d",
-      "candidateSha256": "cbb6e64fb14427aca037c145bb29b5553ca5bb8a302f7417d07b64d21a2dc127",
+      "candidateSha256": "bc328a072dab34b564b51ec454efedc64de43c3f0915a24fc770cd8c0dd35688",
       "tests": 719,
       "assertionTraceSha256": "8bb391fab9174d80455228fe1aa4104aaf0bbfec74c7e5ce0c499a237dacd690"
     }
@@ -21404,5 +21418,11 @@
     "control": "native",
     "owner": "quality",
     "evidence": "Réconcilie les plages V8 observées sur les outils TypeScript en Node natif."
+  },
+  "tests/quality/migration-guard-imports.mts": {
+    "role": "active_tool",
+    "control": "native",
+    "owner": "quality",
+    "evidence": "Les témoins du harnais vérifient les liaisons importées, les appels d’assertion et la lecture du minuteur Vitest."
   }
 }
