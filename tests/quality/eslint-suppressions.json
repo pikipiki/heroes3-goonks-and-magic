@@ -2043,7 +2043,7 @@
       "count": 6
     }
   },
-  "tests/era-crexpbon-defense.test.mjs": {
+  "tests/era-crexpbon-defense.test.mts": {
     "id-length": {
       "count": 6
     }

@@ -22588,6 +22588,11 @@
       "assertionTraceSha256": "f480fbd0f9ac1184da86e83bc10e76d775cdb8818bab8148b838270d52257d8d"
     }
   },
+  "tests/quality/migration-guard-declarations.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vérifie l’ordre des initialisations et le maintien des assertions lorsqu’une garde sépare deux constantes."
+  },
   "tests/quality/migration-guard-first-value.test.mts": {
     "role": "active_test",
     "owner": "quality",
@@ -22826,5 +22831,22 @@
     "owner": "quality",
     "javascriptPredecessor": "tests/town-portrait.test.mjs",
     "evidence": "6 cas Node et 1816 assertions identiques."
+  },
+  "tests/era-crexpbon-defense.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-crexpbon-defense.test.mts."
+  },
+  "tests/era-crexpbon-defense.test.mts": {
+    "guardedReplay": {
+      "tests": 2,
+      "originalSha256": "89d9d3d278c374c30888a03fc16e230b7bdd880c07faca1d9706844bfbe70fe6",
+      "candidateSha256": "5f3ccfec268bc68ad25995b41d96f0688127cb117a544596df1fb2f37cda173d",
+      "assertionTraceSha256": "89d04bc2b0d1babf1a151742b4311e94f17c79ed238f558064f70e8745872f74"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-crexpbon-defense.test.mjs",
+    "evidence": "2 cas Node et 8 assertions identiques."
   }
 }

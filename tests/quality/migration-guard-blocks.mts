@@ -76,3 +76,51 @@ export function unwrappedBranchEdits(
 
   return edits
 }
+
+function plainConstant(
+  statement: typescript.Statement | undefined,
+): statement is typescript.VariableStatement {
+  if (!statement || !typescript.isVariableStatement(statement)) {
+    return false
+  }
+
+  const flags =
+    statement.declarationList.flags & typescript.NodeFlags.BlockScoped
+
+  return !statement.modifiers && flags === typescript.NodeFlags.Const
+}
+
+export function guardedDeclarationEdits(
+  selected: ReadonlySet<IfStatement>,
+): GuardEdit[] {
+  const edits: GuardEdit[] = []
+  for (const guard of selected) {
+    const owner = guard.parent
+    if (!typescript.isBlock(owner) && !typescript.isSourceFile(owner)) {
+      continue
+    }
+
+    const { statements } = owner
+    const index = statements.indexOf(guard)
+    const previous = statements[index - 1]
+    if (!plainConstant(previous)) {
+      continue
+    }
+
+    const remaining = statements.slice(index + 1)
+    const following = remaining.find(
+      (statement) =>
+        !typescript.isIfStatement(statement) || !selected.has(statement),
+    )
+
+    if (plainConstant(following)) {
+      const start = previous.declarationList.getEnd()
+      const keyword = following.getStart()
+      const afterKeyword = keyword + 'const'.length
+      edits.push({ start, end: previous.getEnd(), text: ',' })
+      edits.push({ start: keyword, end: afterKeyword, text: '' })
+    }
+  }
+
+  return edits
+}

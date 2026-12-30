@@ -4259,3 +4259,31 @@ les 117 suites Vitest ciblées passent et les 1 063 preuves sont intactes.
 
 Poursuivre le groupe 7 à partir de ses résultats enregistrés.
 La qualification groupée, Pages et Safari restent à faire.
+
+## P08 et P09 — expérience défensive et déclarations groupées
+
+Sur `migration/p08-p09-apres-148-261230`, 70 conversions laissent
+680 fichiers actifs. Les 43 suites Vitest conservent 217 cas et
+1 115 assertions. Quatre outils de test partagés sont aussi convertis.
+Les treize suites Node conservent 64 cas et 2 437 assertions.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre autres modules
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. Les 645 tests Vitest ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+La suite ERA de défense conserve deux tests et huit assertions.
+La comparaison réunit les déclarations const séparées par des gardes
+validées dans un même bloc avant de comparer l’arbre exécutable. Elle
+préserve les initialisations, leur ordre et les assertions. Les 18
+nouveaux cas incluent les refus en cas de changement de valeur, d’effet
+de bord ou de suppression d’assertion. Les 97 tests ciblant les gardes
+couvrent les deux modules modifiés à 100 % sur les quatre mesures.
+Les 118 suites ciblées passent. Le contrôle reconnaît les 70 conversions.
+Aucun fichier gelé n’a changé.
+
+Suivre le groupe 7 sans refaire un envoi enregistré. La qualification
+groupée, Pages et Safari restent à faire.
