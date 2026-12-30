@@ -20,7 +20,7 @@ vi.mock('./git-quality.mjs', () => ({
 }))
 
 const { countTextMarkup, markupBaseline, reportTextMarkup } =
-  await import('./text-markup.mjs')
+  await import('./text-markup.mts')
 
 const source = 'src/browser/tavern.mts'
 const handwritten = 'web/mobile.mjs'

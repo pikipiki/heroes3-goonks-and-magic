@@ -19,7 +19,7 @@ vi.mock('./git-quality.mjs', () => ({
 }))
 
 const { countHardCodedValues, reportHardCodedValues, valueBaseline } =
-  await import('./hard-coded-values.mjs')
+  await import('./hard-coded-values.mts')
 
 const source = 'src/browser/battle.mts'
 const declaration = 'src/browser/battle.d.mts'

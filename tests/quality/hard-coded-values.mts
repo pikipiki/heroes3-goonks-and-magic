@@ -2,6 +2,8 @@ import typescriptParser from '@typescript-eslint/parser'
 import { Linter } from 'eslint'
 import { countedFiles, reportCounts } from './browser-signals.mjs'
 
+import type { Rule } from 'eslint'
+
 export const valueBaseline = 'tests/quality/hard-coded-value-baseline.json'
 const typedSource = /(?<!\.d)\.mts$/u
 const plainNumbers = new Set([0, 1, 2])
@@ -10,22 +12,27 @@ const functionType =
   /^(?:FunctionDeclaration|FunctionExpression|ArrowFunctionExpression)$/u
 const linter = new Linter()
 
-const isHardCoded = (value) =>
+const isHardCoded = (value: unknown): boolean =>
   typeof value === 'number'
     ? !plainNumbers.has(value)
     : typeof value === 'string' && webAddress.test(value)
 
-const isNamedConstant = (ancestors) =>
+const isNamedConstant = (
+  ancestors: readonly { type: string; kind?: string }[],
+): boolean =>
   ancestors.some(({ kind }) => kind === 'const') &&
   !ancestors.some(({ type }) => functionType.test(type))
 
-const namedValues = {
+const namedValues: Rule.RuleModule = {
   meta: { type: 'problem', schema: [], messages: { value: 'Name this value' } },
-  create(context) {
-    const check = (node, value) => {
+  create(context: Rule.RuleContext): Rule.RuleListener {
+    const check = (node: Rule.Node, value: unknown): void => {
       if (!isHardCoded(value)) return
       const ancestors = context.sourceCode.getAncestors(node)
-      if (ancestors.some(({ type }) => type === 'TSLiteralType')) return
+      if (
+        ancestors.some(({ type }: { type: string }) => type === 'TSLiteralType')
+      )
+        return
       if (!isNamedConstant(ancestors))
         context.report({ node, messageId: 'value' })
     }
@@ -36,7 +43,7 @@ const namedValues = {
   },
 }
 
-export function countHardCodedValues(source, filePath) {
+export function countHardCodedValues(source: string, filePath: string): number {
   const messages = linter.verify(
     source,
     [
@@ -55,10 +62,13 @@ export function countHardCodedValues(source, filePath) {
   return messages.filter(({ ruleId }) => ruleId).length
 }
 
-export const currentHardCodedValues = () =>
+export const currentHardCodedValues = (): Record<string, number> =>
   countedFiles('src', countHardCodedValues, typedSource)
 
-export const reportHardCodedValues = (options, base) =>
+export const reportHardCodedValues = (
+  options: readonly string[],
+  base?: string,
+): number =>
   reportCounts(
     {
       baseline: valueBaseline,

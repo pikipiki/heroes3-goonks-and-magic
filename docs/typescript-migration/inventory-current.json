@@ -12473,11 +12473,12 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/hard-coded-values.mjs": {
+  "tests/quality/hard-coded-values.mts": {
     "control": "vitest",
     "evidence": "tests/quality/check-browser-signals.mjs:2 (import); classification evidence, execution proof separate",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/hard-coded-values.mjs"
   },
   "tests/quality/hard-coded-values.test.mjs": {
     "evidence": "Vitest checks the hard-coded value counter in a disposable checkout with real ESLint parsing",
@@ -13732,11 +13733,12 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/page-scripts.mjs": {
+  "tests/quality/page-scripts.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/lint.mjs:12 (import); classification evidence, execution proof separate",
+    "evidence": "tests/quality/check-browser-signals.mts:5 (import); classification evidence, execution proof separate",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/page-scripts.mjs"
   },
   "tests/quality/page-scripts.test.mjs": {
     "evidence": "Vitest checks the page script counter in a disposable checkout with real ESLint parsing",
@@ -14736,11 +14738,12 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/text-markup.mjs": {
+  "tests/quality/text-markup.mts": {
     "control": "vitest",
     "evidence": "tests/quality/check-browser-signals.mjs:2 (import); classification evidence, execution proof separate",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/text-markup.mjs"
   },
   "tests/quality/text-markup.test.mjs": {
     "evidence": "Vitest checks the text markup counter in a disposable checkout with real ESLint parsing",

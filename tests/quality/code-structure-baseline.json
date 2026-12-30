@@ -655,5 +655,14 @@
   "tests/quality/offline-release-fixtures.mts id-length": 2,
   "tests/quality/offline-release-fixtures.mts goonk/namedFunctions": 1,
   "tests/quality/hosted-library-code-interactions.mts goonk/namedFunctions": 1,
-  "tests/quality/hosted-library-code-interactions.mts goonk/blankLines": 1
+  "tests/quality/hosted-library-code-interactions.mts goonk/blankLines": 1,
+  "tests/quality/hard-coded-values.mts func-style": 5,
+  "tests/quality/hard-coded-values.mts goonk/namedFunctions": 3,
+  "tests/quality/hard-coded-values.mts goonk/blankLines": 4,
+  "tests/quality/page-scripts.mts func-style": 4,
+  "tests/quality/page-scripts.mts goonk/namedFunctions": 3,
+  "tests/quality/page-scripts.mts goonk/blankLines": 2,
+  "tests/quality/text-markup.mts goonk/namedFunctions": 2,
+  "tests/quality/text-markup.mts goonk/blankLines": 1,
+  "tests/quality/text-markup.mts func-style": 5
 }

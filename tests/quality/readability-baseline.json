@@ -1349,7 +1349,6 @@
   "tests/quality/git-quality.mjs goonk/namedConditions": 1,
   "tests/quality/git-quality.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/git-quality.mjs goonk/simpleReturns": 1,
-  "tests/quality/hard-coded-values.mjs goonk/plainReturnedObjects": 2,
   "tests/quality/harness-bound-records-contract.test.mjs goonk/plainReturnedObjects": 2,
   "tests/quality/hero-equipment-edges.dom.test.mjs goonk/plainReturnedObjects": 6,
   "tests/quality/hero-equipment-empty-army.dom.test.mjs goonk/plainReturnedObjects": 4,
@@ -1400,7 +1399,6 @@
   "tests/quality/no-hidden-react-ui.mjs goonk/simpleReturns": 1,
   "tests/quality/no-hidden-react-ui.mjs no-implicit-coercion": 1,
   "tests/quality/online-lobby-match.dom.test.mjs goonk/plainReturnedObjects": 1,
-  "tests/quality/page-scripts.mjs goonk/plainReturnedObjects": 2,
   "tests/quality/pages-workflow.test.mjs goonk/explicitPredicates": 1,
   "tests/quality/pages-workflow.test.mjs goonk/namedSteps": 1,
   "tests/quality/player-journeys-fixtures.mjs goonk/explicitPredicates": 4,
@@ -2477,5 +2475,7 @@
   "tests/quality/wave3-fixture.mts goonk/plainReturnedObjects": 2,
   "tests/quality/wave3-fixture.mts goonk/namedSteps": 1,
   "tests/quality/visual-changes.mts goonk/explicitPredicates": 1,
-  "tests/quality/offline-release-fixtures.mts goonk/plainReturnedObjects": 1
+  "tests/quality/offline-release-fixtures.mts goonk/plainReturnedObjects": 1,
+  "tests/quality/hard-coded-values.mts goonk/plainReturnedObjects": 2,
+  "tests/quality/page-scripts.mts goonk/plainReturnedObjects": 2
 }

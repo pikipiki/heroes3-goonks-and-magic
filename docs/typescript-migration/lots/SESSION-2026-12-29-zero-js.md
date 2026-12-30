@@ -2442,3 +2442,11 @@ Le [deuxième reçu de la vague 8](https://github.com/pikipiki/heroes-goonk-budg
 est authentifié. La suite du catalogue de scénarios garde ses trois
 cas et était déjà incluse. Le [groupe de corrections](https://github.com/pikipiki/heroes-goonk-budget-ledger/actions/runs/52669264778)
 a démarré.
+
+Les contrôles des scripts intégrés, des valeurs en dur et du
+balisage textuel passent en TypeScript avec le contrat commun de
+comptage. Les 70 cas ciblés gardent leurs noms et résultats. Les
+quatre mesures de couverture atteignent 100 % pour chacun des trois
+modules. Le strict, les 62 AST et le périmètre passent. La préparation
+compte 981 fichiers JavaScript actifs. Les corrections DeepSeek de la
+vague 8 sont en cours.

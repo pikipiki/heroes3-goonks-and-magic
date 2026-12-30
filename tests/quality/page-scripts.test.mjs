@@ -24,7 +24,7 @@ vi.mock('./migration-renames.mts', async (importOriginal) => ({
 }))
 
 const { countPageScripts, reportPageScripts, scriptBaseline } =
-  await import('./page-scripts.mjs')
+  await import('./page-scripts.mts')
 
 const scripted = 'work/browser-tests/scripted-e2e.mjs'
 const registry = 'docs/typescript-migration/inventory-current.json'
