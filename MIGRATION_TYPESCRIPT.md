@@ -84,7 +84,9 @@ Poursuivre les ports locaux pendant la suspension des envois.
 La préparation sur `379183283` réunit 75 ports et laisse
 821 fichiers JavaScript actifs. Les trois suites de combat
 automatique, de catégories ERA et d’admission conservent 10 cas
-et 56 assertions Node.
+et 56 assertions Node. Les copies de contrôle du hook et du lint
+incluent le module de garde importé. Leurs 48 cas Vitest et cinq
+cas Node passent.
 
 Les suites des profils ERA, du Golem, de la Fée et du Donjon gardent
 12 cas exécutés et 60 assertions Node. Le cas conditionnel du Golem

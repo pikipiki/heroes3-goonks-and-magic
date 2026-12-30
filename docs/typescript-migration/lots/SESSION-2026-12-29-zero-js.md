@@ -3270,3 +3270,11 @@ leurs deux cas et quatre assertions Node. Le formatage des
 fonctions imbriquant les sondes C++ dépasse toutefois la limite
 de 80 lignes. Garder la référence de rejeu pour reprendre le lot
 de sondes quand le périmètre de leurs fixtures sera résolu.
+
+Le contrôle de l’outillage a révélé une omission dans les copies
+isolées du hook et du lint après l’extraction des liaisons de garde.
+Le module est ajouté aux trois listes de copie. Les 48 cas Vitest
+et les cinq cas Node ciblés passent. La référence de lisibilité
+est remise aux chemins JavaScript des deux sondes différées.
+La préparation conserve ses 75 ports et 821 fichiers JavaScript
+actifs. Reprendre par la règle de restriction des identifiants.
