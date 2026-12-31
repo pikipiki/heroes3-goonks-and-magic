@@ -18,9 +18,9 @@ avec le paquet 18260904642 et le pilote du commit publié.
 
 ## Préparation en cours
 
-Sur `migration/p08-p09-apres-148-261230`, 143 conversions laissent
-607 fichiers actifs. Les 66 suites Vitest conservent 357 cas et
-1 970 assertions. Onze outils de test partagés sont aussi convertis.
+Sur `migration/p08-p09-apres-148-261230`, 145 conversions laissent
+605 fichiers actifs. Les 66 suites Vitest conservent 357 cas et
+1 970 assertions. Douze outils de test partagés sont aussi convertis.
 Les 39 suites Node conservent 114 cas et 9 636 assertions lors des comparaisons initiales.
 Les six premiers modules navigateur conservent 60 scénarios
 de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
@@ -51,21 +51,25 @@ une couverture locale complète sur les quatre mesures. Les 37 nouveaux
 cas s’ajoutent aux 803 tests Vitest ciblés. Avec les 24 tests de validation JSON et les deux suites de traduction,
 ces 873 tests,
 les compilations strictes, le lint et le transfert de style
-passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+passent. Les huit parcours de shell-journey conservent 4 734 assertions
+Node et 7 912 assertions Playwright sur Chromium et WebKit. Les sept suites de commandes
+d’échange de héros conservent 44 cas et 267 assertions. Poursuivre les anciens tests. La 3D reste chez Claude.
 
-Reprendre au commit `fa4f8fa26` de la branche de préparation.
+Reprendre au commit `1fcff92aa` de la branche de préparation.
 
 La qualification OPFS 52874274741 est verte sur 03c3d3b81 après
-rejeu des seules tâches en échec. La couverture Pages compare encore
-sept fichiers à 65ce4d58a. Ne pas modifier les workflows, publier sur
-main ni intervenir dans la 3D tant que ces restrictions s’appliquent.
+rejeu des seules tâches en échec. La couverture Pages sur 30c252018
+impose cfa21f05d et le rapport 52883435612. Les sources diffèrent.
+Ne modifier aucun workflow, ne pas publier ce lot sur main tant que
+la preuve reste incompatible. Laisser la 3D à Claude.
 
 DeepSeek Node 01 a fini avec zéro sur vingt, envois 52867967152,
-52871640573 et 52874760703 enregistrés. Les deux corrections sont
-épuisées. Ne pas renvoyer les mêmes fichiers. Le pilote attend au plus
-80 minutes avec relecture du registre chaque minute. Pour les tests
-navigateur, suivre la correction 52884304021 et attendre le bilan
-du premier groupe. Le deuxième groupe est préparé.
+52871640573 et 52874760703 enregistrés. Pour navigateur 01,
+quatre sur vingt ont passé la présélection et un est intégré.
+Les deux corrections sont épuisées pour les refus. Suivre navigateur
+02, envoi 52890957582. Le groupe 03 attend le résultat du 02.
+Ne renvoyer aucun lot. Le pilote attend au plus 80 minutes avec
+relecture du registre chaque minute.
 
 ## Reprise immédiate de P09
 
