@@ -4945,3 +4945,4 @@ Demande de Franky du 31 décembre, 18 h 40 UTC : la 3D doit suivre les réglages
 - Vu dans le vrai jeu, en portrait : carte, déplacement et tir en deux touchers, tir en un toucher avec le réglage. Le sort et l'attaque d'un rempart sont prouvés par les tests seulement.
 - Le premier contrôle sur GitHub (`937016f16`) s'est arrêté sur `deepseek-mechanical-hints`, un test sans rapport avec la 3D qui a dépassé 20 secondes.
 - Reste : contrôle complet sur GitHub, publication.
+- [Contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53031749369) sur `165b9f090`, couverture épinglée. Il couvre aussi les sorts en volume et l'écran noir. Reste : publication et vérification en ligne.
