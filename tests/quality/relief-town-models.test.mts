@@ -32,14 +32,7 @@ const FAMILIES = new Map([
   ['cityHall', 'villageHall'],
   ['capitol', 'villageHall'],
 ])
-const PICTURES = [
-  'buildings.webp',
-  'relief.webp',
-  'windows.png',
-  'shape.png',
-  'land.png',
-  'far-shape.png',
-]
+const PICTURES = ['buildings.webp', 'relief.webp', 'windows.png', 'shape.png']
 
 const GOONK_SITES = new Map<string, string>()
 

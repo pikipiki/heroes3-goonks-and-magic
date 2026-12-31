@@ -16,6 +16,6 @@ export type SunRow = readonly [number, number, number, number]
 export interface SunPicture {
   readonly texture: WebGLTexture
   readonly turnTo: (light: DayLight) => void
-  readonly draw: (drawing: LandDrawing) => void
+  readonly draw: (drawing: Pick<LandDrawing, 'draw'>) => void
   readonly rows: () => readonly SunRow[]
 }

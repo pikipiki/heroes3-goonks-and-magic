@@ -1,3 +1,13 @@
+import { CASTLE_LAND } from './lands/castle-land.mjs'
+import { CONFLUX_LAND } from './lands/conflux-land.mjs'
+import { DUNGEON_LAND } from './lands/dungeon-land.mjs'
+import { FORTRESS_LAND } from './lands/fortress-land.mjs'
+import { GOONK_LAND } from './lands/goonk-land.mjs'
+import { INFERNO_LAND } from './lands/inferno-land.mjs'
+import { NECROPOLIS_LAND } from './lands/necropolis-land.mjs'
+import { RAMPART_LAND } from './lands/rampart-land.mjs'
+import { STRONGHOLD_LAND } from './lands/stronghold-land.mjs'
+import { TOWER_LAND } from './lands/tower-land.mjs'
 import { CASTLE_SCENERY } from './sceneries/castle-scenery.mjs'
 import { CONFLUX_SCENERY } from './sceneries/conflux-scenery.mjs'
 import { DUNGEON_SCENERY } from './sceneries/dungeon-scenery.mjs'
@@ -19,31 +29,54 @@ import { RAMPART_SHEET } from './sheets/rampart-sheet.mjs'
 import { STRONGHOLD_SHEET } from './sheets/stronghold-sheet.mjs'
 import { TOWER_SHEET } from './sheets/tower-sheet.mjs'
 export const TOWN_MODELS = {
-  castle: { scenery: CASTLE_SCENERY, sheet: CASTLE_SHEET, hasOwnFar: true },
-  conflux: { scenery: CONFLUX_SCENERY, sheet: CONFLUX_SHEET, hasOwnFar: false },
-  dungeon: { scenery: DUNGEON_SCENERY, sheet: DUNGEON_SHEET, hasOwnFar: false },
+  castle: {
+    scenery: CASTLE_SCENERY,
+    sheet: CASTLE_SHEET,
+    land: CASTLE_LAND,
+  },
+  conflux: {
+    scenery: CONFLUX_SCENERY,
+    sheet: CONFLUX_SHEET,
+    land: CONFLUX_LAND,
+  },
+  dungeon: {
+    scenery: DUNGEON_SCENERY,
+    sheet: DUNGEON_SHEET,
+    land: DUNGEON_LAND,
+  },
   fortress: {
     scenery: FORTRESS_SCENERY,
     sheet: FORTRESS_SHEET,
-    hasOwnFar: false,
+    land: FORTRESS_LAND,
   },
   goonk: {
     scenery: GOONK_SCENERY,
     sheet: GOONK_SHEET,
-    hasOwnFar: false,
-    portrait: 'portrait-v2.webp',
+    land: GOONK_LAND,
   },
-  inferno: { scenery: INFERNO_SCENERY, sheet: INFERNO_SHEET, hasOwnFar: false },
+  inferno: {
+    scenery: INFERNO_SCENERY,
+    sheet: INFERNO_SHEET,
+    land: INFERNO_LAND,
+  },
   necropolis: {
     scenery: NECROPOLIS_SCENERY,
     sheet: NECROPOLIS_SHEET,
-    hasOwnFar: false,
+    land: NECROPOLIS_LAND,
   },
-  rampart: { scenery: RAMPART_SCENERY, sheet: RAMPART_SHEET, hasOwnFar: false },
+  rampart: {
+    scenery: RAMPART_SCENERY,
+    sheet: RAMPART_SHEET,
+    land: RAMPART_LAND,
+  },
   stronghold: {
     scenery: STRONGHOLD_SCENERY,
     sheet: STRONGHOLD_SHEET,
-    hasOwnFar: false,
+    land: STRONGHOLD_LAND,
   },
-  tower: { scenery: TOWER_SCENERY, sheet: TOWER_SHEET, hasOwnFar: false },
+  tower: {
+    scenery: TOWER_SCENERY,
+    sheet: TOWER_SHEET,
+    land: TOWER_LAND,
+  },
 }
