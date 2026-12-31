@@ -38,5 +38,15 @@
       "strict.equal": 8,
       "strict.default": 2
     }
+  },
+  "tests/era-henchmen-signed-experience.test.mjs": {
+    "sourceSha256": "ab36ba8c6740952c65dc65cc7983cd55e9ed24f80e646dfa448e4ba003832604",
+    "targetSha256": "92a151792d3278219110a307d37373383db5143a336fe190b6781fe68e3522e3",
+    "tests": 1,
+    "assertions": {
+      "strict.equal": 107,
+      "strict.deepEqual": 12,
+      "strict.default": 25
+    }
   }
 }

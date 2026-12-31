@@ -1537,7 +1537,7 @@
       "count": 3
     }
   },
-  "tests/adibou.test.mjs": {
+  "tests/adibou.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2163,7 +2163,7 @@
       "count": 7
     }
   },
-  "tests/era-henchmen-battle-outcomes.test.mjs": {
+  "tests/era-henchmen-battle-outcomes.test.mts": {
     "id-length": {
       "count": 6
     }
@@ -2183,7 +2183,7 @@
       "count": 4
     }
   },
-  "tests/era-henchmen-signed-experience.test.mjs": {
+  "tests/era-henchmen-signed-experience.test.mts": {
     "id-length": {
       "count": 2
     }

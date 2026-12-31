@@ -34,6 +34,7 @@ const REPLAYED_TOOLS = new Set([
 function requiredImport(
   statement: ImportDeclaration,
   expectedSource: string,
+  expectedName = 'required',
 ): string | undefined {
   const path = statement.moduleSpecifier
   const allowedPath =
@@ -57,7 +58,7 @@ function requiredImport(
 
   const importedName = binding.propertyName ?? binding.name
 
-  return importedName.text === 'required' ? binding.name.text : undefined
+  return importedName.text === expectedName ? binding.name.text : undefined
 }
 
 function directGuard(call: Node): call is RequiredCall {
@@ -142,7 +143,7 @@ function singleUseBinding(
   )
 }
 
-export function additionalRequiredGuardEdits(
+function requiredValueEdits(
   previous: SourceFile,
   proposed: SourceFile,
   target: string,
@@ -209,4 +210,97 @@ export function additionalRequiredGuardEdits(
   })
 
   return [strip, ...inlined]
+}
+
+const FIXTURE_MODULE = './quality/node-fixture.mts'
+const FIXTURE_GUARD = 'requireFixture'
+
+function parsedFixture(call: RequiredCall): boolean {
+  const [value] = call.arguments
+  if (
+    !typescript.isCallExpression(value) ||
+    typescript.isOptionalChain(value)
+  ) {
+    return false
+  }
+
+  const parser = value.expression
+  if (
+    !typescript.isPropertyAccessExpression(parser) ||
+    typescript.isOptionalChain(parser)
+  ) {
+    return false
+  }
+
+  const receiver = parser.expression
+  const json = typescript.isIdentifier(receiver) && receiver.text === 'JSON'
+
+  return json && parser.name.text === 'parse'
+}
+
+function fixtureEdits(
+  previous: SourceFile,
+  proposed: SourceFile,
+  target: string,
+  insideAssertion: (node: Node) => boolean,
+): GuardEdit[] {
+  if (!ROOT_NODE_TEST.test(target)) {
+    return []
+  }
+
+  const declarations = proposed.statements.filter(
+    typescript.isImportDeclaration,
+  )
+  const guards = declarations.filter(
+    (statement) =>
+      requiredImport(statement, FIXTURE_MODULE, FIXTURE_GUARD) ===
+      FIXTURE_GUARD,
+  )
+  const [declaration] = guards
+  const singleGuard = guards.length === 1 && declaration
+  if (!singleGuard || declaration.attributes) {
+    return []
+  }
+
+  const calls = guardCalls(
+    previous,
+    proposed,
+    declaration,
+    FIXTURE_GUARD,
+    insideAssertion,
+  )
+  if (!calls.length || !calls.every(parsedFixture)) {
+    return []
+  }
+
+  const edits: GuardEdit[] = [
+    {
+      start: declaration.getStart(proposed),
+      end: declaration.getEnd(),
+      text: '',
+    },
+  ]
+  for (const call of calls) {
+    const [value] = call.arguments
+    edits.push({
+      start: call.getStart(proposed),
+      end: value.getStart(proposed),
+      text: '',
+    })
+    edits.push({ start: value.getEnd(), end: call.getEnd(), text: '' })
+  }
+
+  return edits
+}
+
+export function additionalRequiredGuardEdits(
+  previous: SourceFile,
+  proposed: SourceFile,
+  target: string,
+  insideAssertion: (node: Node) => boolean,
+): GuardEdit[] {
+  const values = requiredValueEdits(previous, proposed, target, insideAssertion)
+  const fixtures = fixtureEdits(previous, proposed, target, insideAssertion)
+
+  return [...values, ...fixtures]
 }

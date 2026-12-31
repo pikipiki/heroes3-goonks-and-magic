@@ -23304,5 +23304,66 @@
     "evidence": "tests/quality/vitest-settings.mts (node). Entrées invalides des appels de comparaison.",
     "role": "active_test",
     "owner": "quality"
+  },
+  "tests/adibou.test.mts": {
+    "evidence": "Rejeu Node, 12 assertions identiques y compris au chargement.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/adibou.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "d9b358068a4d250fd278e0b84fa835da5a1dda5f2b0296b5638dad8f7029c19d",
+      "candidateSha256": "72f958eff74105c4eb67394c20332f3086ad768ac257339001f59248a6aecf3e",
+      "tests": 1,
+      "assertionTraceSha256": "fb81e7bc3dce39c46b6fbedcb0702555ee852636b18baed80929e27b5c5cc3a0"
+    }
+  },
+  "tests/era-henchmen-signed-experience.test.mts": {
+    "evidence": "Rejeu Node, 144 assertions identiques y compris au chargement.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-henchmen-signed-experience.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "ab36ba8c6740952c65dc65cc7983cd55e9ed24f80e646dfa448e4ba003832604",
+      "candidateSha256": "92a151792d3278219110a307d37373383db5143a336fe190b6781fe68e3522e3",
+      "tests": 1,
+      "assertionTraceSha256": "9051dc19e59d58224b6ca42305f012c328a8ddd51481a5aa232c15c56ed1ef11"
+    }
+  },
+  "tests/era-henchmen-battle-outcomes.test.mts": {
+    "evidence": "Rejeu Node, 90 assertions identiques y compris au chargement.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-henchmen-battle-outcomes.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "7028ee56644d4bfb5a7804e35f1f3026a13249ef4620ce281703f7a6fca65058",
+      "candidateSha256": "88b3bd4cf1a60727a99abfd9967a7557beacc0de1493d44b91728f29fd625727",
+      "tests": 1,
+      "assertionTraceSha256": "b70f750f7d6d79cc6408f44c4801aea13ff8b1f1f3682b59ffb000eb83787c1b"
+    }
+  },
+  "tests/quality/node-fixture.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Validation des objets lus par les tests Node, couverte par node-fixture-guards.test.mts et les trois suites."
+  },
+  "tests/quality/node-fixture-guards.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/quality/vitest-settings.mts, projet node."
+  },
+  "tests/adibou.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/adibou.test.mts."
+  },
+  "tests/era-henchmen-signed-experience.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-henchmen-signed-experience.test.mts."
+  },
+  "tests/era-henchmen-battle-outcomes.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-henchmen-battle-outcomes.test.mts."
   }
 }
