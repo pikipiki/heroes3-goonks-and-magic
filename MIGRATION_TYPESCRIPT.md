@@ -46,24 +46,24 @@ Le portail conserve seize assertions sur Chromium et le chariot WoG
 deux sur Chromium. Les cinq outils suivants couvrent la mémoire
 (neuf cas, 23 assertions), la bibliothèque et le démarrage (144 comparaisons,
 500 assertions), les déclarations visuelles et la stabilité (21 cas,
-107 assertions). Les 803 tests Vitest ciblés,
+107 assertions). Les six comparateurs et trois modules associés ont
+une couverture locale complète sur les quatre mesures. Les 37 nouveaux
+cas s’ajoutent aux 803 tests Vitest ciblés. Ces 840 tests,
 les compilations strictes, le lint et le transfert de style
 passent. Poursuivre les anciens tests. La 3D reste chez Claude.
 
-Reprendre au commit `aa9afefd8` de la branche de préparation.
+Reprendre au commit `091796f82` de la branche de préparation.
 
-Le précontrôle OPFS 52872960829 est vert. Suivre la qualification
-52874274741 de 03c3d3b81. Pages bloque les sept fichiers différents de
-65ce4d58a. Attendre la levée de l’interdiction de modifier les workflows
-pour actualiser les références de couverture. Ne pas publier sur main
-avant cette vérification. La branche 3D et son document restent à part.
+La qualification OPFS 52874274741 est verte sur 03c3d3b81 après
+rejeu des seules tâches en échec. La couverture Pages compare encore
+sept fichiers à 65ce4d58a. Ne pas modifier les workflows, publier sur
+main ni intervenir dans la 3D tant que ces restrictions s’appliquent.
 
-DeepSeek Node 01 a rendu 20 offres initiales, aucune acceptée sur le
-premier passage 52867967152. Premier correctif 52871640573 sans succès.
-Dernier correctif 52874760703 lancé.
-Lire les reçus avant toute reprise. Le pilote attend au plus 80 minutes
-si le registre est occupé et relit son état toutes les minutes. Ne pas
-réexpédier les offres du groupe 9 ni les envois déjà enregistrés.
+DeepSeek Node 01 a fini avec zéro sur vingt, envois 52867967152,
+52871640573 et 52874760703 enregistrés. Les deux corrections sont
+épuisées. Ne pas renvoyer les mêmes fichiers. Le pilote attend au plus
+80 minutes avec relecture du registre chaque minute. Préparer les
+prochains candidats distincts et les contrats de lecture des fixtures.
 
 ## Reprise immédiate de P09
 
