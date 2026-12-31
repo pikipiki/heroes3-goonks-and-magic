@@ -1,12 +1,23 @@
 import { projectPoint } from '../maths/projection.mjs'
 import { LARGEST_CREATURE, TILE_BORDER, TILE_PICTURE } from './battle-space.mjs'
-export const NUMBERS_PER_TROOP = 12
+export const NUMBERS_PER_TROOP = 16
 const CREATURE = 0
 const WHOLE_OBJECT = 1
 const RAGGED_OBJECT = 2
+const LOOK_PLACE = 12
+const PLAIN_LOOK = {
+  opacity: 1,
+  outline: [0, 0, 0],
+  strength: 0,
+  isTurned: false,
+}
+const MIRRORED_FROM = -0.05
 const FADED = 0.22
 const COVERED_SHARE = 0.12
 const FADE_SPEED = 9
+export function isMirrored({ right }) {
+  return right[0] < MIRRORED_FROM
+}
 export function troopBox({ foot, area }, camera) {
   const {
     x: across,
@@ -15,7 +26,8 @@ export function troopBox({ foot, area }, camera) {
   } = projectPoint([foot.x, 0, foot.y], camera)
   const acrossScale = camera.lens.x / (2 * distance)
   const downScale = camera.lens.y / (2 * distance)
-  const left = across + area.x * acrossScale
+  const nearest = isMirrored(camera) ? -(area.x + area.w) : area.x
+  const left = across + nearest * acrossScale
   const upper = down + area.y * downScale
   const right = left + area.w * acrossScale
   const bottom = upper + area.h * downScale
@@ -45,17 +57,24 @@ export function showTroops(troops, kept, camera, opacities, elapsed) {
     const isKept = kept.includes(troop.name)
     const isHiding =
       !isKept && keptBoxes.some(([, keptBox]) => isCovering(shape, keptBox))
-    const opacity = fadeOpacity(opacities, troop.name, isHiding, elapsed)
+    const wanted = troop.look?.opacity ?? 1
+    const opacity =
+      fadeOpacity(opacities, troop.name, isHiding, elapsed) * wanted
     return { troop, opacity, distance: shape.distance }
   })
   return shown.sort((first, second) => second.distance - first.distance)
 }
-function troopNumbers({ foot, area, tile }, opacity) {
+function troopNumbers(
+  { foot, area, tile, look = PLAIN_LOOK },
+  opacity,
+  facing,
+) {
+  const side = look.isTurned ? -facing : facing
   const size = (Math.max(area.w, area.h) * TILE_PICTURE) / LARGEST_CREATURE
   const left = area.x + (area.w - size) / 2
   const bottom = -(area.y + (area.h + size) / 2)
   const place = [foot.x, CREATURE, foot.y, opacity]
-  const frame = [left, bottom, size, size]
+  const frame = [left * side, bottom, size * side, size]
   const corner = [tile.x + TILE_BORDER, tile.y + TILE_BORDER]
   return [...place, ...frame, ...corner, TILE_PICTURE, TILE_PICTURE]
 }
@@ -63,20 +82,25 @@ function sceneryNumbers(
   { foot, area, tile },
   { w: width, h: height, isRagged },
   opacity,
+  facing,
 ) {
   const kind = isRagged ? RAGGED_OBJECT : WHOLE_OBJECT
   const bottom = -(area.y + area.h)
   const place = [foot.x, kind, foot.y, opacity]
-  const frame = [area.x, bottom, area.w, area.h]
+  const frame = [area.x * facing, bottom, area.w * facing, area.h]
   return [...place, ...frame, tile.x, tile.y, width, height]
 }
-export function packTroops(shown) {
+export function packTroops(shown, camera) {
+  const facing = isMirrored(camera) ? -1 : 1
   const numbers = new Float32Array(shown.length * NUMBERS_PER_TROOP)
   for (const [index, { troop, opacity }] of shown.entries()) {
-    const sprite = troop.cut
-      ? sceneryNumbers(troop, troop.cut, opacity)
-      : troopNumbers(troop, opacity)
-    numbers.set(sprite, index * NUMBERS_PER_TROOP)
+    const { cut: slice, look = PLAIN_LOOK } = troop
+    const start = index * NUMBERS_PER_TROOP
+    const sprite = slice
+      ? sceneryNumbers(troop, slice, opacity, facing)
+      : troopNumbers(troop, opacity, facing)
+    numbers.set(sprite, start)
+    numbers.set([...look.outline, look.strength], start + LOOK_PLACE)
   }
   return numbers
 }

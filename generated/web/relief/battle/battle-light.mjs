@@ -1,6 +1,23 @@
 import { dayLightAt } from '../maths/day-light.mjs'
 import { FIELD } from './battle-space.mjs'
-const SUN_AZIMUTH = 2.25
+const SUN_PATHS = {
+  field: { dawn: -0.15, dusk: 1.25 },
+  siege: { dawn: -1.45, dusk: -0.35 },
+}
+const MOODS = {
+  swamp: { sun: [0.72, 0.72, 0.72], haze: [0.62, 0.8, 0.66], sky: [1, 1, 1] },
+  lava: {
+    sun: [0.8, 0.62, 0.55],
+    haze: [0.55, 0.32, 0.28],
+    sky: [0.42, 0.24, 0.25],
+  },
+}
+const CAVE_SUN = { share: 0.27, lamp: [0.4, 0.24, 0.13] }
+const CAVE = {
+  shadeColour: [0.3, 0.2, 0.15],
+  skyColour: [0.05, 0.028, 0.018],
+  hazeColour: [0.07, 0.038, 0.022],
+}
 const NIGHT_SHADE = 0.11
 const PIXEL_STEP = 6
 const CHANNELS = 4
@@ -21,12 +38,37 @@ const UNLIT = {
   blue: 0,
   force: 0,
 }
-export function battleLightAt(hour) {
-  const light = dayLightAt(hour, SUN_AZIMUTH)
+function tinted([redPart, green, blue], [redShare, greenShare, blueShare]) {
+  return [redPart * redShare, green * greenShare, blue * blueShare]
+}
+function caveLight(light) {
+  const { share, lamp } = CAVE_SUN
+  const [redLamp = 0, greenLamp = 0, blueLamp = 0] = lamp
+  const [redPart, green, blue] = light.sunColour
+  const sunColour = [
+    redPart * share + redLamp,
+    green * share + greenLamp,
+    blue * share + blueLamp,
+  ]
+  return { ...light, ...CAVE, sunColour }
+}
+export function battleLightAt(hour, land, isSiege = false) {
+  const { dawn, dusk } = isSiege ? SUN_PATHS.siege : SUN_PATHS.field
+  const light = dayLightAt(hour, dawn + (dusk - dawn) * hour)
+  if (land === 'cave') {
+    return caveLight(light)
+  }
   const [redPart, green, blue] = light.shadeColour
   const help = light.night * NIGHT_SHADE
   const shadeColour = [redPart + help, green + help, blue + help]
-  return { ...light, shadeColour }
+  const mood = land && MOODS[land]
+  if (!mood) {
+    return { ...light, shadeColour }
+  }
+  const sunColour = tinted(light.sunColour, mood.sun)
+  const hazeColour = tinted(light.hazeColour, mood.haze)
+  const skyColour = tinted(light.skyColour, mood.sky)
+  return { ...light, shadeColour, sunColour, hazeColour, skyColour }
 }
 function addPixel(zones, { width, height, data: pixels }, across, down) {
   const start = (down * width + across) * CHANNELS

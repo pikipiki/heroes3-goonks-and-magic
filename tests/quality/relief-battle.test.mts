@@ -14,7 +14,7 @@ import {
   createFakeContext,
   createFakePage,
 } from './relief/graphics-fixtures.mts'
-import { createFakePen } from './relief/picture-fixtures.mts'
+import { createPaper } from './relief/paper-fixtures.mts'
 
 import type {
   BattleReading,
@@ -34,9 +34,9 @@ function paintSpell(): readonly number[] {
 
 function openBattle({ hasGraphics = true } = {}) {
   const { context, named } = createFakeContext()
-  const page = createFakePage((kind, canvas) => {
+  const page = createFakePage((kind) => {
     if (kind === '2d') {
-      return createFakePen(canvas)
+      return createPaper({ width: 256, height: 256 }).context
     }
 
     return hasGraphics ? context : null

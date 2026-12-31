@@ -1,8 +1,9 @@
-import { createBattleReliefMarks } from './battle-relief-marks.mjs'
+import { landKindOf } from './battle-land-kinds.mjs'
 import { battlePicturesOf, troopOf } from './battle-relief-reading.mjs'
 import { createBattleScenery } from './battle-scenery.mjs'
+import { aimedTroops } from './battle-aim-troops.mjs'
 import { createSiegeReading } from './battle-siege-reading.mjs'
-import { createBattleZoom } from './battle-relief-zoom.mjs'
+import { createBattleWatch } from './battle-relief-watch.mjs'
 import {
   RELIEF_PREFERENCE_EVENT,
   reliefPreferences,
@@ -14,15 +15,6 @@ const FORGOTTEN_AFTER = 20
 const HOST_NAME = 'battle'
 function loadBattles() {
   return import('./relief/battle/relief-battle.mjs')
-}
-function showsFighters({ width, height, fighting }, { areas }) {
-  const names = new Set(fighting.map(String))
-  const fighters = areas.filter(({ name }) => names.has(name))
-  return fighters.every(({ left, right, top: upper, bottom }) => {
-    const isAcross = left >= 0 && right <= width
-    const isUpright = upper >= 0 && bottom <= height
-    return isAcross && isUpright
-  })
 }
 function createOpeningWait({ giveUp, resume }) {
   let since
@@ -42,43 +34,18 @@ function createOpeningWait({ giveUp, resume }) {
   return { forget, next }
 }
 function readingOf(
-  { sprites, fighting, state, selected, isWide },
+  { sprites, fighting, isWide },
   pictures,
-  marksOf,
-  zoom,
+  { marks, sight, duel, isFacingRight = true },
   scenery,
 ) {
   const troops = sprites.map(troopOf)
   const kept = fighting.map(String)
-  const marks = marksOf(state, selected)
-  return { ...pictures, troops, kept, marks, zoom, isWide, scenery }
-}
-function createCloserView(zoom) {
-  let closeStack
-  function forget() {
-    closeStack = undefined
-  }
-  function follow(view, placement) {
-    const { width, height, state, isClose } = view
-    if (view.isActing && !showsFighters(view, placement)) {
-      zoom.showWhole()
-    }
-    const wanted = isClose ? state.activeStack : undefined
-    if (wanted === closeStack) {
-      return
-    }
-    closeStack = wanted
-    const active = state.battleUnits?.find(({ stackId }) => stackId === wanted)
-    if (isClose && active) {
-      const place = placement.project(active)
-      const across = (place.x / width) * 2 - 1
-      const upward = 1 - (place.y / height) * 2
-      zoom.approach({ x: across, y: upward })
-    } else {
-      zoom.showWhole()
-    }
-  }
-  return { forget, follow }
+  const shown = duel
+    ? aimedTroops(troops, duel, isFacingRight)
+    : { troops, kept }
+  const land = landKindOf(scenery?.field)
+  return { ...pictures, ...shown, marks, sight, isWide, scenery, land }
 }
 function createOpening(load) {
   return async (request, { isWanted, ...place }) => {
@@ -88,12 +55,10 @@ function createOpening(load) {
 }
 export function createBattleRelief(load = loadBattles) {
   let quality = reliefQualityIn(reliefPreferences(), 'battle')
-  const zoom = createBattleZoom()
-  let marks
+  const watch = createBattleWatch()
   let scene
   let reading
   let unseen = 0
-  const closer = createCloserView(zoom)
   const scenery = createBattleScenery()
   const wait = createOpeningWait(scenery)
   const fort = createSiegeReading()
@@ -114,6 +79,7 @@ export function createBattleRelief(load = loadBattles) {
   function onView(view) {
     if (view === 'none') {
       reading = undefined
+      watch.rest()
     }
   }
   const host = createReliefHost({
@@ -132,8 +98,7 @@ export function createBattleRelief(load = loadBattles) {
     wait.forget()
     fort.forget()
     scenery.close()
-    zoom.reset()
-    closer.forget()
+    watch.forget()
     if (quality) {
       host.prepare(HOST_NAME, { quality, read })
     }
@@ -143,13 +108,12 @@ export function createBattleRelief(load = loadBattles) {
     if (!quality || !pictures) {
       host.rest()
       scenery.close()
+      watch.rest()
       return { view: 'flat' }
     }
-    marks ??= createBattleReliefMarks()
     scene = view.scene
-    zoom.follow(scene)
-    const objects = scenery.read(view.isWide)
-    reading = readingOf(view, pictures, marks, zoom.next(), objects)
+    const aimed = watch.follow(view, pictures.siege)
+    reading = readingOf(view, pictures, aimed, scenery.read(view.isWide))
     unseen = 0
     host.prepare(HOST_NAME, { quality, read })
     host.show(view.width, view.height)
@@ -158,7 +122,7 @@ export function createBattleRelief(load = loadBattles) {
       return wait.next()
     }
     wait.forget()
-    closer.follow(view, placement)
+    watch.approach(view, placement)
     return { view: 'relief', placement }
   }
   function isWanted() {

@@ -3,33 +3,15 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
 import { createBattleRelief } from '../../generated/web/battle-relief.mjs'
 import {
-  reliefPreferences,
-  saveReliefPreferences,
-} from '../../generated/web/relief-preferences.mjs'
-import { createPixels } from './relief/battle-fixtures.mts'
-import { createFakeContext } from './relief/graphics-fixtures.mts'
+  choose,
+  clearBattle,
+  openRelief,
+  PLACEMENT,
+  prepareBattle,
+  STATE,
+} from './relief/battle-relief-fixtures.mts'
 
-import type { BattlePoint } from '../../src/browser/battle-state.mts'
 import type { BattleReliefView } from '../../src/browser/battle-relief.types.mts'
-import type {
-  BattleArea,
-  ReliefBattleOptions,
-} from '../../src/browser/relief/contracts/battle.types.mts'
-import type { ReliefChoice } from '../../src/browser/relief-preferences.types.mts'
-
-const openShippedBattle = vi.hoisted(() => vi.fn())
-
-vi.mock('../../generated/web/relief/battle/relief-battle.mjs', () => ({
-  openReliefBattle: openShippedBattle,
-}))
-
-interface ShownPlacement {
-  readonly scale: number
-  readonly left: number
-  readonly top: number
-  readonly areas: readonly BattleArea[]
-  readonly project: (point: BattlePoint) => BattlePoint
-}
 
 interface CanvasElementDouble {
   readonly prototype: { getContext(): object | null }
@@ -37,138 +19,14 @@ interface CanvasElementDouble {
 
 declare const HTMLCanvasElement: CanvasElementDouble
 
-function keepPoint(point: BattlePoint): BattlePoint {
-  return point
-}
+const openShippedBattle = vi.hoisted(() => vi.fn())
 
-const PLACEMENT: ShownPlacement = {
-  scale: 0.7,
-  left: 0,
-  top: 0,
-  areas: [],
-  project: keepPoint,
-}
-const STATE = {
-  day: 9,
-  activeStack: 4,
-  battleCells: [
-    { hex: 5, x: 102, y: 280, reachable: true },
-    { hex: 6, x: 146, y: 280 },
-  ],
-  battleUnits: [{ stackId: 4, x: 102, y: 280, occupied: [5] }],
-}
+vi.mock('../../generated/web/relief/battle/relief-battle.mjs', () => ({
+  openReliefBattle: openShippedBattle,
+}))
 
-function choose(choice: ReliefChoice): void {
-  saveReliefPreferences({ ...reliefPreferences(), choice })
-}
-
-function createCanvas(pixels?: ImageData): HTMLCanvasElement {
-  const canvas = document.createElement('canvas')
-
-  return pixels ? Object.assign(canvas, { goonkPixels: pixels }) : canvas
-}
-
-function paintNothing(): readonly number[] {
-  return [0, 0, 0, 0]
-}
-
-function readDensity(): object {
-  return { a: 2, d: 2 }
-}
-
-beforeEach(() => {
-  const { context } = createFakeContext({
-    canvas: { ownerDocument: document },
-    getTransform: readDensity,
-  })
-
-  choose('high')
-  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context)
-})
-
-afterEach(() => {
-  vi.restoreAllMocks()
-  vi.unstubAllGlobals()
-  localStorage.clear()
-  document.body.replaceChildren()
-})
-
-function openRelief(failure?: Error) {
-  const area = document.createElement('div')
-  const scene = createCanvas()
-  const opened: ReliefBattleOptions[] = []
-  const wake = vi.fn()
-  const rest = vi.fn()
-  const close = vi.fn()
-  const place = vi.fn(() => PLACEMENT)
-
-  function isReady(): boolean {
-    return true
-  }
-
-  function openReliefBattle(options: ReliefBattleOptions) {
-    opened.push(options)
-
-    return { place, wake, rest, close, isReady }
-  }
-
-  const load = vi.fn(() =>
-    failure ? Promise.reject(failure) : Promise.resolve({ openReliefBattle }),
-  )
-
-  area.append(scene)
-  document.body.append(area)
-
-  const view: BattleReliefView = {
-    scene,
-    width: 390,
-    height: 656,
-    state: STATE,
-    selected: null,
-    planes: {
-      background: createCanvas(),
-      ground: createCanvas(),
-      effects: createCanvas(createPixels(4, 3, paintNothing)),
-      version: 7,
-    },
-    atlas: createCanvas(),
-    atlasVersion: 1,
-    sprites: [
-      {
-        bounds: {
-          stackId: 4,
-          x: 90,
-          y: 210,
-          w: 40,
-          h: 76,
-          renderX: 102,
-          renderY: 280,
-        },
-        place: { x: 104, y: 280 },
-        index: 9,
-      },
-    ],
-    isActing: false,
-    isWide: false,
-    isClose: false,
-    fighting: [4, undefined],
-  }
-  const relief = createBattleRelief(load)
-
-  async function ready(): Promise<ReliefBattleOptions> {
-    return vi.waitFor(() => {
-      const [options] = opened
-
-      if (!options) {
-        throw new Error('The 3D battle is not open yet')
-      }
-
-      return options
-    })
-  }
-
-  return { area, scene, view, relief, load, place, rest, close, ready }
-}
+beforeEach(prepareBattle)
+afterEach(clearBattle)
 
 it('loads nothing while the display is off', () => {
   choose('off')
@@ -242,7 +100,7 @@ it('keeps missing walls and pictures in the usual view', () => {
   const { view, relief, load } = openRelief()
   const wall = { hex: 5, x: 102, y: 280, siegeWall: true }
   const siege = { ...STATE, battleCells: [wall] }
-  const { ground } = view.planes
+  const { ground = null } = view.planes
 
   expect(relief.follow({ ...view, state: siege })).toEqual({ view: 'flat' })
   expect(relief.follow({ ...view, planes: { ground } })).toEqual({
@@ -360,7 +218,7 @@ it('comes closer to the active troop, then shows the whole field', async () => {
     relief.follow({ ...view, ...changes })
     relief.follow({ ...view, ...changes })
 
-    return read()?.zoom.scale ?? 0
+    return read()?.sight.scale ?? 0
   }
 
   const near = scaleAfter({ isClose: true })
@@ -374,7 +232,7 @@ it('comes closer to the active troop, then shows the whole field', async () => {
     relief.follow(view)
   }
 
-  expect(read()?.zoom.scale).toBe(1)
+  expect(read()?.sight.scale).toBe(1)
 })
 
 it('forgets a 3D field asked for before the choice changed', async () => {

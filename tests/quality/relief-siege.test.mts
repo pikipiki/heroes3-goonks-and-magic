@@ -32,8 +32,9 @@ const STILL = { x: 0, y: 0 }
 const camera = battleCamera({
   aspect: 0.6,
   lean: STILL,
-  zoom: WHOLE,
+  sight: WHOLE,
   isWide: false,
+  isSiege: true,
 })
 
 function pieceNamed(name: string, cells = SIEGE_CELLS): SiegePiece | undefined {
@@ -165,8 +166,9 @@ describe('the walls on a phone held sideways', () => {
     const wide = battleCamera({
       aspect: 1.44,
       lean: STILL,
-      zoom: WHOLE,
+      sight: WHOLE,
       isWide: true,
+      isSiege: true,
     })
     const foot = { x: 600, y: 420 }
     const shown: readonly ShownPiece[] = showPieces(

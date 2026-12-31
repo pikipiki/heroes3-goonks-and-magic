@@ -1,5 +1,16 @@
-export const BATTLE_AIR = `
+export const FIELD_AIR = `
 uniform sampler2D u_noise;
+
+vec4 toField(vec3 point) {
+  vec4 place = toScreen(point);
+  place.z = place.w - 24.;
+  return place;
+}
+
+vec3 fieldHaze(vec3 colour, float distance) {
+  float share = clamp((distance - 1150.) / 2450., 0., 1.);
+  return mix(colour, u_hazeColour.rgb * .5, smoothstep(0., 1., share) * .8);
+}
 
 float cloudShade(vec2 ground) {
   float cloud = texture(u_noise, ground / 1500. + vec2(TIME * .006, TIME * .002)).b;

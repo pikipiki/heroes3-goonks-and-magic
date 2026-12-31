@@ -1,5 +1,5 @@
 import { SCENE_HEADER } from '../../graphics/shaders/scene-shader.mjs'
-import { BATTLE_AIR } from './battle-air.mjs'
+import { FIELD_AIR } from '../../nature/shaders/field-air.mjs'
 import type { ShaderSource } from '../../contracts/graphics.types.mjs'
 
 const TROOP_INPUTS = `
@@ -13,20 +13,23 @@ flat out vec4 v_tile;
 flat out float v_kind;
 `
 
-const TROOP_VERTEX = `${SCENE_HEADER}${TROOP_INPUTS}
+const TROOP_VERTEX = `${SCENE_HEADER}${FIELD_AIR}${TROOP_INPUTS}
+layout(location = 4) in vec4 a_look;
 out vec3 v_point;
 out float v_height;
+flat out vec4 v_look;
 void main() {
   vec2 local = a_box.xy + a_corner * a_box.zw;
   vec3 foot = vec3(a_foot.x, 0., a_foot.z);
   vec3 point = foot + u_right.xyz * local.x + u_upward.xyz * local.y;
   v_point = point;
   v_height = local.y;
+  v_look = a_look;
   v_pixel = a_tile.xy + vec2(a_corner.x, 1. - a_corner.y) * a_tile.zw;
   v_tile = vec4(a_tile.xy, a_tile.xy + a_tile.zw);
   v_kind = a_foot.y;
   v_opacity = a_foot.w;
-  gl_Position = toScreen(point);
+  gl_Position = toField(point);
 }`
 
 const BODY = `
@@ -59,17 +62,27 @@ float bodyOf(vec2 pixel) {
 }
 `
 
-const TROOP_FRAGMENT = `${SCENE_HEADER}${BATTLE_AIR}
+const TROOP_FRAGMENT = `${SCENE_HEADER}${FIELD_AIR}
 in vec2 v_pixel;
 in vec3 v_point;
 in float v_height, v_opacity;
-flat in vec4 v_tile;
+flat in vec4 v_tile, v_look;
 out vec4 o_colour;
 ${BODY}
+float rimAround(float body) {
+  if (v_look.a == 0.) return 0.;
+  float rim = 0.;
+  for (int count = 0; count < 8; count++) {
+    float turn = float(count) * .7854;
+    rim = max(rim, bodyOf(v_pixel + vec2(cos(turn), sin(turn)) * 2.4));
+  }
+  return rim * v_look.a * (1. - body);
+}
 void main() {
   vec4 paint = softPaintOf(v_pixel);
   float body = bodyOf(v_pixel) * smoothstep(.36, .68, paint.a);
-  if (body < .02) discard;
+  float rim = rimAround(body);
+  if (body + rim < .02) discard;
   vec3 colour = paint.rgb / max(paint.a, .01);
   vec3 raw = colour * colour;
   vec2 slope = vec2(0.);
@@ -89,10 +102,10 @@ void main() {
   float edge = 1. - bodyOf(v_pixel + towards);
   colour = raw * light + u_sunColour.rgb * edge * (raw + .1) * .4;
   float shown = body * raggedAt(v_pixel) * v_opacity;
-  o_colour = vec4(colour * shown, shown);
+  o_colour = vec4(colour * shown + v_look.rgb * rim, shown + rim);
 }`
 
-const SHADOW_VERTEX = `${SCENE_HEADER}${TROOP_INPUTS}
+const SHADOW_VERTEX = `${SCENE_HEADER}${FIELD_AIR}${TROOP_INPUTS}
 uniform vec3 u_cast;
 void main() {
   vec2 local = a_box.xy + a_corner * a_box.zw;
@@ -103,7 +116,7 @@ void main() {
   v_tile = vec4(a_tile.xy, a_tile.xy + a_tile.zw);
   v_kind = a_foot.y;
   v_opacity = a_foot.w * u_cast.z * mix(1., .55, a_corner.y);
-  gl_Position = toScreen(point);
+  gl_Position = toField(point);
 }`
 
 const SHADOW_FRAGMENT = `${SCENE_HEADER}

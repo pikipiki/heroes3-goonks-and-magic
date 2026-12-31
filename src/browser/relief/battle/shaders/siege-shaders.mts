@@ -1,5 +1,5 @@
 import { SCENE_HEADER } from '../../graphics/shaders/scene-shader.mjs'
-import { BATTLE_AIR } from './battle-air.mjs'
+import { FIELD_AIR } from '../../nature/shaders/field-air.mjs'
 import type { ShaderSource } from '../../contracts/graphics.types.mjs'
 
 const PIECE_INPUTS = `
@@ -26,20 +26,20 @@ vec3 pointOf() {
 }
 `
 
-const PIECE_VERTEX = `${SCENE_HEADER}${PIECE_INPUTS}
+const PIECE_VERTEX = `${SCENE_HEADER}${FIELD_AIR}${PIECE_INPUTS}
 void main() {
   v_point = pointOf();
-  gl_Position = toScreen(v_point);
+  gl_Position = toField(v_point);
 }`
 
-const SHADOW_VERTEX = `${SCENE_HEADER}${PIECE_INPUTS}
+const SHADOW_VERTEX = `${SCENE_HEADER}${FIELD_AIR}${PIECE_INPUTS}
 uniform vec3 u_cast;
 out float v_dark;
 void main() {
   v_point = pointOf();
   vec3 ground = vec3(v_point.x + u_cast.x * v_point.y, 0., v_point.z + u_cast.y * v_point.y);
   v_dark = u_cast.z * a_state.z * (a_state.w > 2.5 ? 0. : mix(1., .6, a_corner.y));
-  gl_Position = toScreen(ground);
+  gl_Position = toField(ground);
 }`
 
 const PIECE_PAINT = `
@@ -88,7 +88,7 @@ vec4 paintOf() {
 }
 `
 
-const PIECE_FRAGMENT = `${SCENE_HEADER}${BATTLE_AIR}
+const PIECE_FRAGMENT = `${SCENE_HEADER}${FIELD_AIR}
 flat in vec3 v_facing;
 out vec4 o_colour;
 ${PIECE_PAINT}

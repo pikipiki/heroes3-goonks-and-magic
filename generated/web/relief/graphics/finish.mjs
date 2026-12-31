@@ -26,18 +26,26 @@ const SOFT_UNIT = 1
 const NEAR_UNIT = 2
 const FAR_UNIT = 3
 const RAY_UNIT = 4
-export function createFinishTargets({ context, brightFormat }, size, quality) {
-  function part(reduction) {
+export function createFinishTargets(
+  { context, brightFormat },
+  size,
+  quality,
+  hasDepth = false,
+) {
+  function part(reduction, isDeep = false) {
     const width = Math.floor(size.width / reduction)
     const height = Math.floor(size.height / reduction)
     const reduced = {
       width: Math.max(SMALLEST_PART, width),
       height: Math.max(SMALLEST_PART, height),
     }
-    return createTarget(context, reduced, { format: brightFormat })
+    return createTarget(context, reduced, {
+      format: brightFormat,
+      hasDepth: isDeep,
+    })
   }
   const rays = quality === 'high' ? part(SOFT_REDUCTION) : undefined
-  const scene = part(1)
+  const scene = part(1, hasDepth)
   const soft = part(SOFT_REDUCTION)
   const spare = part(SOFT_REDUCTION)
   const nearHalo = part(NEAR_REDUCTION)

@@ -3984,3 +3984,65 @@ paysage.
 - Non essayé : bateau, champ sans obstacle, sort qui retire un obstacle.
 - Reste : contrôles GitHub, publication, essai sur un vrai téléphone.
 - Prochaine action : lancer le contrôle complet avec la branche.
+
+## Mer, volcans et météo de la carte 3D
+
+- Delta de la mer : vagues en relief, écume le long des côtes, hauts-fonds plus
+  clairs et reflets du soleil. Un réglage « Vagues de la mer » propose calmes,
+  moyennes ou fortes, dans les réglages de la vue de la carte.
+- La profondeur vient des cases voisines déjà connues. Une côte encore cachée ne
+  change pas la mer.
+- Rivières : même eau que la mer, plus calme. Les embouchures et les lacs sont
+  posés à plat, reconnus à la forme de leurs lignes du bas. Le moteur ne change
+  pas.
+- Volcans : les cinq dessins du jeu sont reconnus à la forme de leur base. Une
+  fumée en bouffées sort du cratère, éclairée par le soleil et la lave, avec son
+  ombre. La fumée dessinée d’origine, au-dessus du cratère, est retirée. La fumée
+  s’efface devant le héros et avec un volcan qui le cache.
+- Météo : neige sur les terres enneigées, averses sur l’herbe et le marais, brume
+  sur le marais et la neige. Le réglage « Pluie, neige et brume » propose Aucune,
+  Légères (au départ) ou Fortes. Rien ne tombe sur une case cachée ni sous terre,
+  et tout s’éclaircit autour du héros. Le sol sous l’eau du bord est aussi plus
+  net.
+
+- Contrôle complet vert : run 52944084839 sur `cef7d5d7b`, 1 255 modules à 100 %.
+- Reste : publication, essai sur un vrai téléphone. Les obstacles en relief et la
+  mer, les volcans et la météo s’écrivent dans deux copies séparées.
+- Prochaine action : vérifier la publication Pages, puis relire ces deux lots.
+
+## Décor en volume du combat 3D
+
+- Demande de Franky du 31 décembre à 11 h 27 : le combat 3D en portrait doit
+  ressembler au prototype du 25 décembre.
+- Paysage publié sur `9da33614f` : Pages 52947665437 et iPhone simulé 52950453620
+  verts, 647 fichiers servis identiques, vraie bataille vérifiée sur le site.
+- Delta : `relief/nature/` fabrique en volume les arbres, rochers, plantes,
+  cristaux et champignons de huit terrains. Le combat s’en entoure, avec ombres
+  portées, horizon peint, ciel, soleil de face et caméra basse en portrait. Tout
+  le champ reste visible. Un volume placé devant une troupe active s’efface.
+- Le terrain est « herbe » tant que le moteur n’envoie pas le nom du champ de
+  bataille. Ce nom arrive avec le lot des obstacles en relief.
+- Sièges en portrait : même décor autour des murs, avec l’horizon visible.
+- Contrôles locaux : style, types, tests et couverture des modules touchés.
+- Reste : essai dans de vraies parties, puis contrôle complet et pull request.
+- Aucune publication sur `main` avant celle du lot de migration de Codex, à la
+  demande transmise par le coordinateur le 31 décembre.
+- Prochaine action : essayer le combat dans le vrai jeu.
+
+## Gestes du prototype dans le combat 3D
+
+- Demande de Franky du 31 décembre à 11 h 45 : tourner autour des créatures vues
+  de près et voir où l’unité va frapper, comme dans le prototype.
+- Delta : un doigt tourne et incline la caméra, deux doigts zooment. Un premier
+  toucher sur un ennemi approche la caméra, cerne l’ennemi en rouge et montre
+  l’unité transparente à sa place d’attaque. Glisser sur l’ennemi, toucher une
+  case ou les flèches change le côté. Un panneau donne les pertes prévues,
+  « Annuler » et « Attaquer ». Un second toucher frappe aussi.
+- Le côté choisi passe par le pointeur déjà connu du moteur, puis par l’ordre
+  d’attaque habituel. Le moteur n’est pas modifié. Hors 3D, rien ne change.
+- Contrôles locaux : style, types et tests des modules touchés.
+- Reste : couverture complète, essais en portrait, paysage et siège, puis pull
+  request. La publication attend toujours celle de la migration.
+- Prochaine action : essayer ces gestes dans le vrai jeu.
+- Couverture complétée : annulation, tir, siège en paysage, caméra retournée et
+  formes du décor. La caméra tourne bien dans une vraie partie en portrait.

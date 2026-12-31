@@ -41,8 +41,9 @@ export function createFinishTargets(
   { context, brightFormat }: ReliefGraphics,
   size: PixelSize,
   quality: ReliefQuality,
+  hasDepth = false,
 ): FinishTargets {
-  function part(reduction: number): RenderTarget {
+  function part(reduction: number, isDeep = false): RenderTarget {
     const width = Math.floor(size.width / reduction)
     const height = Math.floor(size.height / reduction)
     const reduced = {
@@ -50,12 +51,15 @@ export function createFinishTargets(
       height: Math.max(SMALLEST_PART, height),
     }
 
-    return createTarget(context, reduced, { format: brightFormat })
+    return createTarget(context, reduced, {
+      format: brightFormat,
+      hasDepth: isDeep,
+    })
   }
 
   const rays = quality === 'high' ? part(SOFT_REDUCTION) : undefined
 
-  const scene = part(1)
+  const scene = part(1, hasDepth)
   const soft = part(SOFT_REDUCTION)
   const spare = part(SOFT_REDUCTION)
   const nearHalo = part(NEAR_REDUCTION)

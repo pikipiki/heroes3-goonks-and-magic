@@ -8,13 +8,32 @@
     "engine": "Preuve avec le vrai moteur"
   },
   "jobs": {
-    "vitest": ["qualify-lot.yml/measure", "pages.yml/build"],
-    "node": ["qualify-lot.yml/suites"],
-    "journeys": ["qualify-lot.yml/journeys", "pages.yml/build"],
-    "lifecycle": ["qualify-lot.yml/journeys", "g3-lifecycle.yml/lifecycle"],
-    "packaged": ["qualify-lot.yml/packaged", "pages.yml/build"],
-    "henchmen": ["qualify-lot.yml/source127"],
-    "engine": ["qualify-lot.yml/engine", "pages.yml/build"]
+    "vitest": [
+      "qualify-lot.yml/measure",
+      "pages.yml/build"
+    ],
+    "node": [
+      "qualify-lot.yml/suites"
+    ],
+    "journeys": [
+      "qualify-lot.yml/journeys",
+      "pages.yml/build"
+    ],
+    "lifecycle": [
+      "qualify-lot.yml/journeys",
+      "g3-lifecycle.yml/lifecycle"
+    ],
+    "packaged": [
+      "qualify-lot.yml/packaged",
+      "pages.yml/build"
+    ],
+    "henchmen": [
+      "qualify-lot.yml/source127"
+    ],
+    "engine": [
+      "qualify-lot.yml/engine",
+      "pages.yml/build"
+    ]
   },
   "sharedModules": {
     "web/castle-hd-portraits-data.mjs": "Portraits et contours partagés par plusieurs écrans.",
@@ -158,7 +177,9 @@
     {
       "name": "Rejouer sans réseau",
       "area": "Démarrage et stockage",
-      "code": ["web/offline-release.mjs"],
+      "code": [
+        "web/offline-release.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -207,7 +228,9 @@
     {
       "name": "Recevoir une nouvelle version",
       "area": "Démarrage et stockage",
-      "code": ["web/offline-release.mjs"],
+      "code": [
+        "web/offline-release.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -566,7 +589,9 @@
     {
       "name": "Lancer une action du menu principal",
       "area": "Menu principal et préparation",
-      "code": ["web/menu-launch.mjs"],
+      "code": [
+        "web/menu-launch.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -756,7 +781,9 @@
     {
       "name": "Régler les options WoG de la partie",
       "area": "Menu principal et préparation",
-      "code": ["web/wog-options.mjs"],
+      "code": [
+        "web/wog-options.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -984,7 +1011,9 @@
     {
       "name": "Suivre l’introduction d’une campagne",
       "area": "Campagnes",
-      "code": ["web/mobile.mjs"],
+      "code": [
+        "web/mobile.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -1092,7 +1121,9 @@
     {
       "name": "Terminer une partie et enregistrer son score",
       "area": "Campagnes",
-      "code": ["web/high-score-presentation.mjs"],
+      "code": [
+        "web/high-score-presentation.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -1176,7 +1207,10 @@
     {
       "name": "Garder une sauvegarde automatique",
       "area": "Sauvegardes",
-      "code": ["web/autosave.mjs", "web/runtime-scheduling.mjs"],
+      "code": [
+        "web/autosave.mjs",
+        "web/runtime-scheduling.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -1223,7 +1257,10 @@
     {
       "name": "Charger une partie enregistrée",
       "area": "Sauvegardes",
-      "code": ["web/saved-games.mjs", "web/scenario-title.mjs"],
+      "code": [
+        "web/saved-games.mjs",
+        "web/scenario-title.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -1277,7 +1314,10 @@
     {
       "name": "Supprimer la sauvegarde automatique",
       "area": "Sauvegardes",
-      "code": ["web/mobile.mjs", "web/runtime-scheduling.mjs"],
+      "code": [
+        "web/mobile.mjs",
+        "web/runtime-scheduling.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -1590,7 +1630,9 @@
     {
       "name": "Utiliser les codes de triche",
       "area": "Menu du jeu et réglages",
-      "code": ["web/cheat-codes.mjs"],
+      "code": [
+        "web/cheat-codes.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -1632,7 +1674,10 @@
     {
       "name": "Déplacer un héros",
       "area": "Carte d’aventure",
-      "code": ["web/hero-movement.mjs", "web/mobile.mjs"],
+      "code": [
+        "web/hero-movement.mjs",
+        "web/mobile.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -1686,7 +1731,10 @@
     {
       "name": "Explorer la carte et la vue d’ensemble",
       "area": "Carte d’aventure",
-      "code": ["web/map-overview.mjs", "web/scene-controls.mjs"],
+      "code": [
+        "web/map-overview.mjs",
+        "web/scene-controls.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -1744,7 +1792,10 @@
     {
       "name": "Choisir un héros ou une ville",
       "area": "Carte d’aventure",
-      "code": ["web/hero-movement.mjs", "web/mobile.mjs"],
+      "code": [
+        "web/hero-movement.mjs",
+        "web/mobile.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -1923,7 +1974,9 @@
     {
       "name": "Construire un bateau",
       "area": "Carte d’aventure",
-      "code": ["web/dialog-presentation.mjs"],
+      "code": [
+        "web/dialog-presentation.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -2563,7 +2616,9 @@
     {
       "name": "Gérer le compagnon",
       "area": "Héros et armées",
-      "code": ["web/henchman-sheet.mjs"],
+      "code": [
+        "web/henchman-sheet.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -2891,7 +2946,9 @@
     {
       "name": "Consulter les recrues de la semaine",
       "area": "Ville",
-      "code": ["web/weekly-recruits.mjs"],
+      "code": [
+        "web/weekly-recruits.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -3119,7 +3176,9 @@
     {
       "name": "Consulter la guilde des mages",
       "area": "Ville",
-      "code": ["web/mage-guild.mjs"],
+      "code": [
+        "web/mage-guild.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -3289,7 +3348,9 @@
     {
       "name": "Acheter des améliorations avec le mithril",
       "area": "Ville",
-      "code": ["web/mithril-enhancements.mjs"],
+      "code": [
+        "web/mithril-enhancements.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -3476,7 +3537,10 @@
     {
       "name": "Placer ses troupes avant le combat",
       "area": "Combat",
-      "code": ["web/battle-phase.mjs", "web/battle-guidance.mjs"],
+      "code": [
+        "web/battle-phase.mjs",
+        "web/battle-guidance.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -3586,7 +3650,10 @@
     {
       "name": "Attendre, défendre ou battre en retraite",
       "area": "Combat",
-      "code": ["web/battle-phase.mjs", "web/battle-controls.mjs"],
+      "code": [
+        "web/battle-phase.mjs",
+        "web/battle-controls.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -3634,7 +3701,9 @@
     {
       "name": "Laisser jouer le combat automatique",
       "area": "Combat",
-      "code": ["web/battle-autocombat.mjs"],
+      "code": [
+        "web/battle-autocombat.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -3687,7 +3756,10 @@
     {
       "name": "Attaquer ou défendre un château",
       "area": "Combat",
-      "code": ["web/battle-siege.mjs", "web/battle-siege-gate.mjs"],
+      "code": [
+        "web/battle-siege.mjs",
+        "web/battle-siege-gate.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -3830,7 +3902,10 @@
     {
       "name": "Inspecter une troupe et prévoir les pertes",
       "area": "Combat",
-      "code": ["web/battle-inspection.mjs", "web/battle-preferences.mjs"],
+      "code": [
+        "web/battle-inspection.mjs",
+        "web/battle-preferences.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -3883,7 +3958,10 @@
     {
       "name": "Lire le résultat du combat et revenir",
       "area": "Combat",
-      "code": ["web/battle-result.mjs", "web/battle-result-stats-label.mjs"],
+      "code": [
+        "web/battle-result.mjs",
+        "web/battle-result-stats-label.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -3930,7 +4008,9 @@
     {
       "name": "Se connecter au salon en ligne",
       "area": "Multijoueur en ligne",
-      "code": ["web/online-login.mjs"],
+      "code": [
+        "web/online-login.mjs"
+      ],
       "success": {
         "proof": [
           {
@@ -4317,6 +4397,106 @@
       },
       "engine": {
         "notApplicable": "L’alerte vient du navigateur ou du serveur, pas du moteur."
+      }
+    },
+    {
+      "name": "Changer de vue pendant le combat",
+      "area": "Combat",
+      "code": [
+        "web/mobile-battle-camera.mjs",
+        "web/mobile-battle-display.mjs",
+        "web/mobile-battle-selection.mjs",
+        "web/mobile-battle-view.mjs",
+        "web/mobile-combat-orders.mjs",
+        "web/mobile-combat-panel.mjs",
+        "web/mobile-engine-controls.mjs",
+        "web/mobile-engine-events.mjs",
+        "web/mobile-orders.mjs",
+        "web/mobile-pointer.mjs",
+        "web/mobile-portrait-battle.mjs",
+        "web/mobile-scene-actions.mjs",
+        "web/mobile-scene-input.mjs",
+        "web/mobile-scene-layout.mjs",
+        "web/mobile-scene-renderer.mjs",
+        "web/battle-dual-view.mjs",
+        "web/battle-dual-geometry.mjs",
+        "web/battle-dual-input.mjs",
+        "web/battle-scene.mjs",
+        "web/battle-vertical-sprites.mjs",
+        "web/battle-relief.mjs",
+        "web/battle-relief-marks.mjs",
+        "web/battle-relief-reading.mjs",
+        "web/battle-relief-sight.mjs",
+        "web/battle-relief-watch.mjs",
+        "web/battle-aim.mjs",
+        "web/battle-aim-sides.mjs",
+        "web/battle-aim-troops.mjs",
+        "web/battle-aim-panel.mjs",
+        "web/battle-duel.mjs",
+        "web/battle-sight-space.mjs",
+        "web/battle-siege-reading.mjs",
+        "web/battle-siege-sheet.mjs",
+        "web/battle-siege-space.mjs",
+        "web/battle-land-kinds.mjs",
+        "web/battle-wide-field.mjs",
+        "web/battle-wide-shown.mjs",
+        "web/shown-wide-field.mjs",
+        "web/battle-vertical-flat.mjs",
+        "web/battle-vertical.mjs",
+        "web/battle-vertical-geometry.mjs",
+        "web/battle-vertical-grid.mjs",
+        "web/battle-vertical-marks.mjs",
+        "web/battle-director.mjs",
+        "web/battle-action-paint.mjs",
+        "web/battle-floor.mjs"
+      ],
+      "success": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/battle-target-picker-native-e2e.mjs"
+          },
+          {
+            "job": "vitest",
+            "file": "tests/quality/battle-dual-view-layout.dom.test.mjs",
+            "test": "switches between the dual portrait layout and the native layout"
+          }
+        ]
+      },
+      "failure": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/battle-vertical-paint.dom.test.mjs",
+            "test": "returns nothing until planes, atlas, ids and bounds are ready"
+          }
+        ]
+      },
+      "cancellation": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/battle-dual-view-pointer.dom.test.mjs",
+            "test": "cancels presses and ignores stale geometry"
+          }
+        ]
+      },
+      "resume": {
+        "proof": [
+          {
+            "job": "vitest",
+            "file": "tests/quality/mobile-battle-rotation.dom.test.mts",
+            "test": "restores the dual portrait view after a landscape zoom and keeps that zoom for landscape"
+          }
+        ]
+      },
+      "engine": {
+        "proof": [
+          {
+            "job": "packaged",
+            "file": "work/browser-tests/battle-target-picker-native-e2e.mjs"
+          }
+        ]
       }
     }
   ],

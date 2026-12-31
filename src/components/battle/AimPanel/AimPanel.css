@@ -1,0 +1,41 @@
+@layer components {
+  .battle-aim {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 5;
+  }
+
+  .aim-panel {
+    padding: 8px;
+    color: #f6e7c1;
+    background: #1b0f0ce6;
+    border-top: 1px solid #ba974b;
+  }
+
+  .aim-panel__losses {
+    color: #ffb4ab;
+  }
+
+  .aim-panel__row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 6px;
+  }
+
+  .aim-panel__row .ui-button {
+    min-width: 56px;
+    min-height: 44px;
+  }
+
+  .aim-panel__row--orders .ui-button {
+    flex: 1;
+  }
+
+  .aim-panel__side {
+    flex: 1;
+    text-align: center;
+  }
+}

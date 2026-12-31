@@ -60,6 +60,12 @@ Ces fonctions de `flamacore/heroes3-hd2d` ne s’appliquent pas directement au m
 - **Hooks DirectDraw (`ddraw.dll`), HD Mod 32 bits et installeur ERA Mod Browser** : Heroes Goonk s’exécute directement via le moteur VCMI compilé en WebAssembly.
 - **Branche VCMI `flamacore/Heroes3D` (`3d-graphics`)** : référence technique utile en lecture seule (carte, combat et sièges en 3D sans RT/DLSS/villes), sous réserve de vérification de licence et d’absence de copie directe.
 
+## Décor en volume
+
+`relief/nature/` fabrique les arbres, rochers et plantes par calcul, sans fichier
+d’image. Le principe est adapté de `heroes3-hd2d` (flamacore, licence MIT). Le
+combat et les villes partagent ces modules.
+
 ## Lots
 
 | Lot | Objet | Dépend de |
@@ -100,4 +106,6 @@ Les portes de la migration restent valables. La 3D ajoute celles-ci.
 - La barre des ressources garde le fond de pierre marron du jeu.
 - En paysage, les commandes prennent un tiers de l’écran au plus et vont jusqu’aux bords. Le relief y est deux fois plus faible qu’en portrait.
 - Pincer pour zoomer fonctionne sur la carte et en combat.
+- En combat, un doigt tourne la caméra autour du champ. Un premier toucher sur un
+  ennemi montre l’unité transparente à sa place d’attaque, un second frappe.
 - Chaque sort a sa lumière, qui éclaire le décor et les troupes, avec intensité et bloom réglables. Les ombres des sorts partagent l’image de l’ombre du soleil : une image séparée doublait le coût du météore sur le Mac.
