@@ -3871,3 +3871,10 @@ Le premier précontrôle du combat ([52900292560](https://github.com/pikipiki/he
 a refusé deux modules sans couverture complète, `battle-vertical` et
 `battle-vertical-flat`. Les deux cas manquants sont testés. Prochaine action :
 refaire le précontrôle et le contrôle complet, puis publier.
+
+Le [contrôle complet 52904309498](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52904309498) est vert sur `2bed7a190` : 1214 modules
+couverts. Au premier passage, une partie sans 3D avait échoué : un héros de
+l’ordinateur n’avait pas pu finir son trajet. Les étapes refusées, relancées
+sans changer le code, passent. La preuve de couverture de `pages.yml` pointe
+sur ce contrôle. Prochaine action : vérifier la publication Pages, puis tester
+et contrôler la carte en 3D, déjà essayée dans une vraie partie sur le Mac.
