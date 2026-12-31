@@ -36,6 +36,7 @@ interface OriginalCampaign {
 
 export interface Operand {
   kind: string
+  index?: Operand
   access: string
   number?: number
   name?: string
@@ -70,6 +71,7 @@ export interface Initializer extends Command {
 }
 
 export interface Trigger extends Statement {
+  kind: 'trigger' | 'post-trigger'
   commands: Command[]
 }
 

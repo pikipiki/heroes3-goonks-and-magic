@@ -1868,7 +1868,7 @@
       "count": 12
     }
   },
-  "tests/era-campaign-era3-calls.test.mjs": {
+  "tests/era-campaign-era3-calls.test.mts": {
     "id-length": {
       "count": 7
     }
@@ -1893,12 +1893,12 @@
       "count": 11
     }
   },
-  "tests/era-campaign-local-arrays.test.mjs": {
+  "tests/era-campaign-local-arrays.test.mts": {
     "id-length": {
       "count": 11
     }
   },
-  "tests/era-campaign-locals.test.mjs": {
+  "tests/era-campaign-locals.test.mts": {
     "id-length": {
       "count": 12
     }
@@ -1933,7 +1933,7 @@
       "count": 2
     }
   },
-  "tests/era-campaign-skill-levels.test.mjs": {
+  "tests/era-campaign-skill-levels.test.mts": {
     "id-length": {
       "count": 10
     }
@@ -3031,7 +3031,7 @@
       "count": 36
     }
   },
-  "tests/source-level8-visuals.test.mjs": {
+  "tests/source-level8-visuals.test.mts": {
     "id-length": {
       "count": 6
     }
@@ -9995,7 +9995,7 @@
       "count": 1
     }
   },
-  "tests/tum.test.mjs": {
+  "tests/tum.test.mts": {
     "id-length": {
       "count": 13
     }

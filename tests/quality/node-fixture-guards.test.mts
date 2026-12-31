@@ -207,3 +207,96 @@ it('rejects missing graphics and empty sprite sequences', () => {
     'Invalid test fixture',
   )
 })
+
+const COMPILER =
+  "import {compileErm} from '../scripts/era-bridge/campaigns/parser.mjs'; "
+const PROGRAM = "compileErm('ZVSE2')"
+const ORIGINAL_PROGRAM = COMPILER + BEFORE.replace(INPUT, PROGRAM)
+const GUARDED_PROGRAM =
+  COMPILER +
+  VALID.replace(INPUT, PROGRAM).replace("'roster'", "'localArrayProgram'")
+
+it('checks the program returned by the imported campaign parser', () => {
+  expect(
+    guardedMigrationDifference(ORIGINAL_PROGRAM, GUARDED_PROGRAM, TARGET),
+  ).toBeUndefined()
+  expect(() => requireFixture({ blocks: [] }, 'localArrayProgram')).toThrow(
+    'Invalid test fixture',
+  )
+  expect(() => requireFixture({ reports: {} }, 'localArrayProof')).toThrow(
+    'Invalid test fixture',
+  )
+})
+
+it.each([
+  GUARDED_PROGRAM.replace('ZVSE2', 'ZVSE'),
+  GUARDED_PROGRAM.replace('assert.equal', 'assert.notEqual'),
+  GUARDED_PROGRAM.replace('creatures.count, 1', 'creatures.count, 0'),
+])('rejects a changed campaign or assertion in %s', (candidate) => {
+  expect(
+    guardedMigrationDifference(ORIGINAL_PROGRAM, candidate, TARGET),
+  ).toBeDefined()
+})
+
+it.each([
+  COMPILER.replace('parser.mjs', 'other.mjs'),
+  COMPILER.replace('{compileErm}', '{other as compileErm}'),
+  COMPILER + 'function shadow(compileErm){return compileErm()} ',
+])('rejects a substituted campaign compiler in %s', (header) => {
+  const prior = ORIGINAL_PROGRAM.replace(COMPILER, header)
+  const candidate = GUARDED_PROGRAM.replace(COMPILER, header)
+
+  expect(guardedMigrationDifference(prior, candidate, TARGET)).toBeDefined()
+})
+
+const IDENTITY_IMPORT =
+  "const {compileAdvancedClassIdentity}=await import('../scripts/era-bridge/gameplay/advanced-class-identity.mjs'); "
+const IDENTITY_CALL = 'compileAdvancedClassIdentity(bytes)'
+const IDENTITY_BEFORE =
+  'async function run(){' +
+  IDENTITY_IMPORT +
+  BEFORE.replace(INPUT, IDENTITY_CALL) +
+  '}'
+const IDENTITY_AFTER =
+  IMPORT +
+  IDENTITY_BEFORE.replace(
+    IDENTITY_CALL,
+    "requireFixture(compileAdvancedClassIdentity(bytes),'identityProgram')",
+  )
+
+it('checks the class compiler result without changing its input', () => {
+  const changed = IDENTITY_AFTER.replace('(bytes)', '(changed)')
+
+  expect(
+    guardedMigrationDifference(IDENTITY_BEFORE, IDENTITY_AFTER, TARGET),
+  ).toBeUndefined()
+  expect(
+    guardedMigrationDifference(IDENTITY_BEFORE, changed, TARGET),
+  ).toBeDefined()
+})
+
+it.each([
+  IDENTITY_IMPORT.replace('identity.mjs', 'alias.mjs'),
+  IDENTITY_IMPORT.replace('{compile', '{other:compile'),
+  IDENTITY_IMPORT.replace('const', 'let'),
+  IDENTITY_IMPORT.replace('await import', 'await substitute'),
+  IDENTITY_IMPORT +
+    'function shadow(compileAdvancedClassIdentity){return compileAdvancedClassIdentity(bytes)} ',
+])('rejects a replaced or shadowed class compiler in %s', (header) => {
+  const prior = IDENTITY_BEFORE.replace(IDENTITY_IMPORT, header)
+  const proposed = IDENTITY_AFTER.replace(IDENTITY_IMPORT, header)
+
+  expect(guardedMigrationDifference(prior, proposed, TARGET)).toBeDefined()
+})
+
+it('requires a final conditional command in the class program', () => {
+  const selectors = [{ space: 'x', index: { number: 1 } }]
+  const operations = [{ args: [{ number: 1 }] }]
+  const command = { selectors, operations }
+  const commands = [command, command, command]
+  const program = { initializers: [], blocks: [{ commands }] }
+
+  expect(() => requireFixture(program, 'identityProgram')).toThrow(
+    'Invalid test fixture',
+  )
+})

@@ -1,6 +1,7 @@
 import typescript from 'typescript'
 import {
   identifiers,
+  trustedNamedImport,
   usesOnlyMethods,
   readsCollector,
   readsTerrainCatalogue,
@@ -155,6 +156,97 @@ function readsJsonFile(call: CallExpression): boolean {
   })
 }
 
+const IDENTITY_COMPILER = 'compileAdvancedClassIdentity'
+const IDENTITY_MODULE =
+  '../scripts/era-bridge/gameplay/advanced-class-identity.mjs'
+
+function importsIdentityCompiler(name: Identifier): boolean {
+  const binding = name.parent
+  if (!typescript.isBindingElement(binding) || binding.name !== name) {
+    return false
+  }
+
+  if (binding.dotDotDotToken) {
+    return false
+  }
+
+  if (binding.propertyName || binding.initializer) {
+    return false
+  }
+
+  const pattern = binding.parent
+  if (
+    !typescript.isObjectBindingPattern(pattern) ||
+    pattern.elements.length !== 1
+  ) {
+    return false
+  }
+
+  const declaration = pattern.parent
+  if (!typescript.isVariableDeclaration(declaration)) {
+    return false
+  }
+
+  const list = declaration.parent
+  if (
+    !typescript.isVariableDeclarationList(list) ||
+    !(list.flags & typescript.NodeFlags.Const)
+  ) {
+    return false
+  }
+
+  const initializer = declaration.initializer
+  if (!initializer || !typescript.isAwaitExpression(initializer)) {
+    return false
+  }
+
+  const request = initializer.expression
+  if (!typescript.isCallExpression(request) || request.arguments.length !== 1) {
+    return false
+  }
+
+  const [path] = request.arguments
+  if (!path || !typescript.isStringLiteral(path)) {
+    return false
+  }
+
+  return (
+    request.expression.kind === typescript.SyntaxKind.ImportKeyword &&
+    path.text === IDENTITY_MODULE
+  )
+}
+
+function readsClassIdentity(value: CallExpression): boolean {
+  const callee = value.expression
+  if (!typescript.isIdentifier(callee) || callee.text !== IDENTITY_COMPILER) {
+    return false
+  }
+
+  const names = identifiers(value.getSourceFile(), IDENTITY_COMPILER)
+  const imports = names.filter(importsIdentityCompiler)
+  const [binding] = imports
+  if (imports.length !== 1 || !binding) {
+    return false
+  }
+
+  const scope = typescript.findAncestor(binding, typescript.isBlock)
+  if (!scope || value.arguments.length !== 1) {
+    return false
+  }
+
+  const local = binding.end < value.pos && value.end < scope.end
+  if (!local) {
+    return false
+  }
+
+  return names.every((name) => {
+    const call = name.parent
+    const direct = typescript.isCallExpression(call) && call.expression === name
+
+    return binding === name || direct
+  })
+}
+
 export function parsedFixture(call: RequiredCall): boolean {
   const [value] = call.arguments
   if (
@@ -171,6 +263,44 @@ export function parsedFixture(call: RequiredCall): boolean {
 
   if (call.arguments[1].text === 'garbageCollector') {
     return readsCollector(value)
+  }
+
+  const schema = call.arguments[1].text
+  if (schema === 'skillProgram' || schema === 'advancedCore') {
+    const compiler = schema === 'skillProgram'
+    const name = compiler
+      ? 'compileAdvancedClassSkillLevels'
+      : 'advancedCoreFixture'
+    const path = compiler
+      ? '../scripts/era-bridge/gameplay/advanced-class-skill-levels.mjs'
+      : '../work/browser-tests/wog-advanced-core-cases.mjs'
+    const count = compiler ? 1 : 0
+    if (!typescript.isIdentifier(parser) || parser.text !== name) {
+      return false
+    }
+
+    return (
+      value.arguments.length === count &&
+      trustedNamedImport(value.getSourceFile(), name, path)
+    )
+  }
+
+  if (schema === 'identityProgram') {
+    return readsClassIdentity(value)
+  }
+
+  if (schema === 'localArrayProgram' || schema === 'scalarProgram') {
+    const direct =
+      typescript.isIdentifier(parser) && parser.text === 'compileErm'
+    if (!direct || !value.arguments.length) {
+      return false
+    }
+
+    return trustedNamedImport(
+      value.getSourceFile(),
+      'compileErm',
+      '../scripts/era-bridge/campaigns/parser.mjs',
+    )
   }
 
   if (readsJsonFile(value)) {

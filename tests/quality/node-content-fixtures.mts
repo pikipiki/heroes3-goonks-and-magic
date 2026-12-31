@@ -96,7 +96,116 @@ const SPRITE_SEQUENCE = z.object({
 })
 const SPRITE_GRAPHICS = z.object({ animation: z.string(), map: z.string() })
 
+const TOWN_ROW = z.array(z.string())
+const SLOT_ROW = z.tuple([z.unknown(), z.unknown(), TOWN_ROW]).rest(z.unknown())
+const NECROPOLIS = z.object({
+  creatures: z
+    .tuple([
+      z.unknown(),
+      z.unknown(),
+      z.unknown(),
+      z.unknown(),
+      z.unknown(),
+      z.unknown(),
+      TOWN_ROW,
+    ])
+    .rest(z.unknown()),
+  buildings: z.object({
+    dwellingUp3Lvl7: z.looseObject({ upgrades: z.string() }),
+  }),
+  hallSlots: z
+    .tuple([z.unknown(), z.unknown(), z.unknown(), z.unknown(), SLOT_ROW])
+    .rest(z.unknown()),
+})
+const DRAGON = z.object({
+  hitPoints: z.number(),
+  speed: z.number(),
+  attack: z.number(),
+  defense: z.number(),
+  damage: z.object({ min: z.number(), max: z.number() }),
+  cost: z.object({ gold: z.number(), mercury: z.number() }),
+  abilities: z.object({
+    regeneration: z.object({ val: z.number() }),
+    noRetaliation: z.object({ type: z.string() }),
+  }),
+})
+const BOOK = z.object({
+  bonuses: z.unknown(),
+  graphics: z.looseObject({ scenarioBonus: z.string() }),
+})
+const HALL_ICON = z.object({ frame: z.number(), file: z.string().optional() })
+
+const CALL_SCENARIO = z.looseObject({
+  kind: z.string(),
+  cases: z.array(z.unknown()).optional(),
+})
+const CALL_REPORT = z.object({
+  passed: z.boolean(),
+  errors: z.array(z.unknown()),
+  engineSha256: z.string(),
+  scenarios: z.array(CALL_SCENARIO),
+})
+const CALL_CONTROL = z.object({
+  scenarios: z.tuple([z.object({ text: z.string() })]).rest(z.unknown()),
+})
+
+const EVOLUTION = z.enum([
+  'guardianOfZeus',
+  'antichrist',
+  'redBonesDragon',
+  'nightmareHydra',
+])
+const CREATURE_ART = z.object({
+  graphics: z.object({ animation: z.string() }).catchall(z.string()),
+})
+const EVOLVED_ART = z
+  .object({ graphics: z.object({ animation: z.string() }) })
+  .optional()
+const ART_REPORT = z.object({
+  key: z.string(),
+  final: EVOLUTION,
+  assets: z.array(
+    z.object({ field: z.string(), sha256: z.string().optional() }),
+  ),
+})
+
 export const CONTENT_FIXTURES = {
+  levelEightEvolution: z.object({
+    guardianOfZeus: EVOLVED_ART,
+    antichrist: EVOLVED_ART,
+    redBonesDragon: EVOLVED_ART,
+    nightmareHydra: EVOLVED_ART,
+  }),
+  levelEightPatch: z.record(z.string(), CREATURE_ART),
+  levelEightReport: z.object({ creatures: z.array(ART_REPORT) }),
+  levelEightManifest: z.object({ creatures: z.array(z.string()) }),
+  numericCalls: z.looseObject({
+    engineSha256: z.string(),
+    sourceBindings: z.record(z.string(), z.string()),
+    oldReaderControl: z.object({
+      v4RejectedBeforeScriptExecution: z.boolean(),
+    }),
+    legacyConventionBefore: CALL_CONTROL,
+    legacyConventionAfter: CALL_CONTROL,
+    reports: z.record(z.string(), CALL_REPORT),
+    previousEngineSave: z.object({ passed: z.boolean() }),
+  }),
+  upgradeManifest: z.object({
+    depends: z.array(z.string()),
+    compatibility: z.object({ min: z.string() }),
+    settings: z.object({
+      combat: z.object({ badLuckChance: z.array(z.number()) }),
+    }),
+  }),
+  upgradeBooks: z.record(z.string(), BOOK),
+  upgradeDragon: z.object({
+    redBonesDragon: DRAGON,
+    'wake-of-gods.level8units:bloodDragon': z.object({ upgrades: TOWN_ROW }),
+  }),
+  upgradeNecropolis: z.object({
+    'core:necropolis': z.object({ town: NECROPOLIS }),
+  }),
+  hallIcons: z.object({ images: z.array(HALL_ICON) }),
   goonkGraphics: z.record(z.string(), z.object({ graphics: SPRITE_GRAPHICS })),
   anatomyPolicy: z.object({
     maxArms: z.number(),
