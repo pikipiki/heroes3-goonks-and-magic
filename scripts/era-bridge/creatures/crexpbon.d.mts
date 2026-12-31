@@ -70,7 +70,7 @@ export interface ExperienceCompileOptions {
   readonly experienceSulfide?: string
   readonly experienceBeforeAttack?: string
   readonly experienceDefenseReduction?: string
-  readonly experienceCrystal?: string
+  readonly experienceCrystal?: string | null
   readonly experienceWerewolf?: string
   readonly experienceGolem?: string
   readonly experienceSpring?: string

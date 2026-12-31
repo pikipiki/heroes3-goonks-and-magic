@@ -1788,7 +1788,7 @@
       "count": 3
     }
   },
-  "tests/era-bridge-creature-properties.test.mjs": {
+  "tests/era-bridge-creature-properties.test.mts": {
     "id-length": {
       "count": 13
     }
@@ -2048,7 +2048,7 @@
       "count": 6
     }
   },
-  "tests/era-crystal-experience.test.mjs": {
+  "tests/era-crystal-experience.test.mts": {
     "id-length": {
       "count": 20
     }
@@ -2133,7 +2133,7 @@
       "count": 8
     }
   },
-  "tests/era-fortress-counterstrikes.test.mjs": {
+  "tests/era-fortress-counterstrikes.test.mts": {
     "id-length": {
       "count": 17
     }
@@ -2538,7 +2538,7 @@
       "count": 5
     }
   },
-  "tests/era-source-experience-defaults.test.mjs": {
+  "tests/era-source-experience-defaults.test.mts": {
     "id-length": {
       "count": 16
     }

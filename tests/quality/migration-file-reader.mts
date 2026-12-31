@@ -217,7 +217,9 @@ function parsesFile(body: typescript.ConciseBody, input: string): boolean {
       const base = prefix.left
       const folder =
         typescript.isStringLiteral(base) &&
-        base.text === 'mod/goonk/Content/config/'
+        ['mod/goonk/Content/config/', 'mod/tum-era/content/config/'].includes(
+          base.text,
+        )
       const suffix = path.right.text === '.json'
       const joined =
         prefix.operatorToken.kind === typescript.SyntaxKind.PlusToken

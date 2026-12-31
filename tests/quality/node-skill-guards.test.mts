@@ -214,3 +214,21 @@ it('accepts a repository-relative fixture without changing its file name', () =>
   expect(guardedMigrationDifference(original, changed, TARGET)).toBeDefined()
   expect(guardedMigrationDifference(outer, redirected, TARGET)).toBeDefined()
 })
+
+it('accepts a TUM configuration and rejects changes of directory or file', () => {
+  const reader = CONFIG_READER.replace('goonk/Content', 'tum-era/content')
+  const original = reader + "const chain=read('complete-crystal-chain')"
+  const checked =
+    IMPORT +
+    reader +
+    "const chain=requireFixture(read('complete-crystal-chain'),'crystalChain')"
+  const redirected = checked.replace('tum-era/content', 'goonk/Content')
+  const other = checked.replace(
+    'complete-crystal-chain',
+    'reviewed-crystal-chain',
+  )
+
+  expect(guardedMigrationDifference(original, checked, TARGET)).toBeUndefined()
+  expect(guardedMigrationDifference(original, redirected, TARGET)).toBeDefined()
+  expect(guardedMigrationDifference(original, other, TARGET)).toBeDefined()
+})

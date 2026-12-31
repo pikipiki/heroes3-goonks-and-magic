@@ -117,7 +117,49 @@ const DEFINITIONS = z.record(
   }),
 )
 
+const CRYSTAL_BASE = z.object({ hitPoints: z.number() })
+const CRYSTAL_RESOURCES = z.object({
+  dailyResources: z.object({
+    resource: z.string(),
+    amount: z.number(),
+    goldPerCreature: z.number(),
+  }),
+})
+const CRYSTAL_TIERS = z.object({
+  'tum-era:eraCreature267': CRYSTAL_RESOURCES,
+  'tum-era:eraCreature268': CRYSTAL_RESOURCES.extend({
+    physicalBlock: z.object({ values: z.array(z.number()) }),
+  }),
+})
+
 export const PROGRESSION_FIXTURES = {
+  creatureCorpus: z.record(z.string(), z.string()),
+  reviewedCrystal: z.object({
+    eraCreature265: CRYSTAL_BASE,
+    eraCreature266: CRYSTAL_BASE,
+  }),
+  crystalChain: z.object({
+    'core:crystalDragon': CRYSTAL_BASE.extend({
+      abilities: z.object({ magicResistance: z.unknown() }),
+      upgrades: z.array(z.string()),
+    }),
+    eraCreature267: z.object({ upgrades: z.array(z.string()) }),
+    eraCreature268: z.object({ upgrades: z.array(z.string()).nullish() }),
+  }),
+  crystalRuntime: z.object({
+    creatures: CRYSTAL_TIERS.catchall(
+      z.object({ dailyResources: z.unknown().optional() }),
+    ),
+  }),
+  battleMapping: z.object({
+    ac_mapping: z.array(z.object({ id: z.number() })),
+  }),
+  landingEffects: z.object({ creatures: z.record(z.string(), z.unknown()) }),
+  landingArchive: z.object({ sourceArchiveSha256: z.string() }),
+  experienceCorpus: z.object({ source: z.string(), installed: z.string() }),
+  creatureConfigs: z.object({
+    cfg: z.record(z.string(), z.object({ text: z.string() })),
+  }),
   progressionManifest: z.object({
     objects: NAMES,
     french: z.object({ translations: NAMES }),

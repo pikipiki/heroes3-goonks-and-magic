@@ -25300,5 +25300,73 @@
       "tests": 54,
       "assertionTraceSha256": "1e822fd348fc7f369e8d9fd884c9cb62bdb08de69430e9dc3475233fecf5adaa"
     }
+  },
+  "tests/era-fortress-counterstrikes.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-fortress-counterstrikes.test.mts."
+  },
+  "tests/era-fortress-counterstrikes.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Rejeu Node, 20 assertions identiques y compris au chargement.",
+    "javascriptPredecessor": "tests/era-fortress-counterstrikes.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "b7bd480f226414176ba5a5dc1af59a74a1634c5b8a73b187c5698a03b2a0d20e",
+      "candidateSha256": "06a481bc94c53202991b3b4a62775d0e66af75ad55fd488b58deabf7fa9aa02d",
+      "tests": 3,
+      "assertionTraceSha256": "a986884b65485570820ef7a9972ca0d6db34a076d544152a3c4ce76d5f204ad5"
+    }
+  },
+  "tests/era-source-experience-defaults.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-source-experience-defaults.test.mts."
+  },
+  "tests/era-source-experience-defaults.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Rejeu Node, 30 assertions identiques y compris au chargement.",
+    "javascriptPredecessor": "tests/era-source-experience-defaults.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "51ba7d5b8432b4d33aae13bc554a1f14c20e2bc928e5e0e3383ac97b9723966f",
+      "candidateSha256": "3d1293c6790d8a8fc2c027db7969b9aa22f44fc0969bf5794eb83abb18ad9f1d",
+      "tests": 5,
+      "assertionTraceSha256": "e8b3802e86bc113589ee9569b88b67e740b48ae55eb7fe65892638bbc0032b9d"
+    }
+  },
+  "tests/era-crystal-experience.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-crystal-experience.test.mts."
+  },
+  "tests/era-crystal-experience.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Rejeu Node, 33 assertions identiques y compris au chargement.",
+    "javascriptPredecessor": "tests/era-crystal-experience.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "6f93975f12e81457db6edc3ae446ce7105e9dc6ba267ffb343123db17f7d2b50",
+      "candidateSha256": "c3e8cb877411f5ca9a95048c5cc5d94e502f7db6718a63101bae32fbd50b6426",
+      "tests": 6,
+      "assertionTraceSha256": "fd6288ef8997b8620761026b0159d86c536ccaf714cbf0b72a7e6778fb176af1"
+    }
+  },
+  "tests/era-bridge-creature-properties.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-bridge-creature-properties.test.mts."
+  },
+  "tests/era-bridge-creature-properties.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Rejeu Node, 291 assertions identiques y compris au chargement.",
+    "javascriptPredecessor": "tests/era-bridge-creature-properties.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "fb95b9180dcdff281509732f8cdf99966a8d1968f565671b9371080f8d1ce4bd",
+      "candidateSha256": "b6213993effaf030a4bdef74d4cfa36bb697765e87072afc6e1145fb25d75a56",
+      "tests": 11,
+      "assertionTraceSha256": "40149cf80155c638b4c371059211d864b4035b37327b2e3f1834b0b18393c7ba"
+    }
   }
 }
