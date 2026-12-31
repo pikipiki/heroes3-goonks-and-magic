@@ -3041,3 +3041,23 @@ gelées inchangées. Préparation toujours à 119 conversions, 631 fichiers
 restants. Poursuivre les ports avant qualification groupée.
 
 Reprendre au commit `091796f82` de la branche de préparation.
+
+## P08 · Contrats JSON des tests Node
+
+122 conversions en préparation, 628 fichiers actifs restants, 1 063 gelés
+intacts. Adibou, expérience signée et résultats de combat des compagnons
+sont distincts des vingt fichiers du pilote Node 01. Aucun de ces vingt
+ne doit être renvoyé. Le contrat local de lecture JSON accepte un tampon
+et renvoie une valeur inconnue. La garde vérifie sa structure et renvoie
+l’objet original. Aucun changement de lecture, de scénario ou d’attente.
+
+Les trois tests conservent 12, 144 et 90 assertions. Après ajout du reçu
+de revalidation de l’expérience signée, la comparaison répétée à reçus
+identiques donne 12, 147 et 92 dans les deux langages, soit 251 assertions.
+Les cinq contrôles supplémentaires portent sur les preuves natives.
+Les 862 tests Vitest ciblés passent dans 148 suites, dont 22 cas sur
+les gardes et les refus. Typage strict, transfert de style, lint et
+contrôles des renommages vérifiés localement. Continuer les contrats
+communs du pilote, puis regrouper la qualification. Aucune publication.
+
+Reprendre au commit `8c080730a` de la branche de préparation.
