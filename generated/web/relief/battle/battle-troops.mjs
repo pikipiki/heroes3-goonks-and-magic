@@ -1,10 +1,16 @@
 import { projectPoint } from '../maths/projection.mjs'
-import { LARGEST_CREATURE, TILE_BORDER, TILE_PICTURE } from './battle-space.mjs'
-export const NUMBERS_PER_TROOP = 16
+import {
+  LARGEST_CREATURE,
+  TILE,
+  TILE_BORDER,
+  TILE_PICTURE,
+} from './battle-space.mjs'
+export const NUMBERS_PER_TROOP = 20
 const CREATURE = 0
 const WHOLE_OBJECT = 1
 const RAGGED_OBJECT = 2
 const LOOK_PLACE = 12
+const GRAIN_PLACE = 16
 const PLAIN_LOOK = {
   opacity: 1,
   outline: [0, 0, 0],
@@ -112,6 +118,20 @@ function sceneryNumbers(
   const frame = [area.x * facing, bottom, area.w * facing, area.h]
   return [...place, ...frame, tile.x, tile.y, width, height]
 }
+function grainNumbers({ area, tile, cut: slice, look = PLAIN_LOOK }, facing) {
+  const side = look.isTurned ? -facing : facing
+  const enlargement = LARGEST_CREATURE / Math.max(area.w, area.h)
+  if (slice || enlargement < 1) {
+    return [tile.x, tile.y, side, 1]
+  }
+  const width = Math.floor(area.w * enlargement)
+  const height = Math.floor(area.h * enlargement)
+  const left = tile.x + Math.floor((TILE - width) / 2)
+  const upper = tile.y + Math.floor((TILE - height) / 2)
+  const across = (side * width) / area.w
+  const down = height / area.h
+  return [left, upper, across, down]
+}
 export function packTroops(shown, camera) {
   const facing = isMirrored(camera) ? -1 : 1
   const numbers = new Float32Array(shown.length * NUMBERS_PER_TROOP)
@@ -123,6 +143,7 @@ export function packTroops(shown, camera) {
       : troopNumbers(troop, opacity, facing)
     numbers.set(sprite, start)
     numbers.set([...look.outline, look.strength], start + LOOK_PLACE)
+    numbers.set(grainNumbers(troop, facing), start + GRAIN_PLACE)
   }
   return numbers
 }

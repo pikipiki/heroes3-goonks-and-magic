@@ -22,7 +22,7 @@ const { battleCamera } = await vi.importActual<typeof Cameras>(
 const { placeBattle } = await vi.importActual<typeof Places>(
   '../../generated/web/relief/battle/battle-placement.mjs',
 )
-const { showTroops } = await vi.importActual<typeof Troops>(
+const { packTroops, showTroops } = await vi.importActual<typeof Troops>(
   '../../generated/web/relief/battle/battle-troops.mjs',
 )
 const PHONE = { width: 390, height: 656 }
@@ -34,13 +34,13 @@ const PLAIN_LOOK: TroopLook = {
 }
 const FREELY = { kept: [], isFilmed: false }
 
-function cameraFor() {
+function cameraFor(turn = 0) {
   const still = { x: 0, y: 0 }
 
   return battleCamera({
     screen: SCREEN,
     lean: still,
-    sight: WHOLE,
+    sight: { ...WHOLE, turn },
     isSiege: false,
   })
 }
@@ -99,5 +99,79 @@ describe('a troop in front of the active one', () => {
     const shown = showTroops([troop], FREELY, cameraFor(), new Map(), 1000)
 
     expect(shown[0]?.opacity).toBe(0.5)
+  })
+})
+
+describe('the fine details of a creature', () => {
+  it('finds each point that the engine enlarged in its picture', () => {
+    const packed = packTroops([{ troop: PIKEMAN, opacity: 1 }], cameraFor())
+    const [left, upper, across, down] = packed.slice(16)
+
+    expect([left, upper]).toEqual([35, 9])
+    expect(across).toBeCloseTo(57 / 40)
+    expect(down).toBeCloseTo(110 / 76)
+  })
+
+  it('reads the picture of a huge creature as it is', () => {
+    const area = { x: -80, y: -100, w: 160, h: 104 }
+    const troop = { ...PIKEMAN, area }
+    const packed = packTroops([{ troop, opacity: 1 }], cameraFor())
+
+    expect([...packed.slice(16)]).toEqual([0, 0, 1, 1])
+  })
+
+  it('packs an obstacle with its own picture', () => {
+    const whole = { ...GOBLIN, cut: { w: 30, h: 50, isRagged: false } }
+    const ragged = { ...GOBLIN, cut: { w: 30, h: 50, isRagged: true } }
+    const shown = [
+      { troop: whole, opacity: 1 },
+      { troop: ragged, opacity: 0.5 },
+    ]
+    const behind = cameraFor(180)
+    const grain = [128, 0, 1, 1]
+    const packed = packTroops(shown, cameraFor())
+    const mirrored = packTroops(shown, behind)
+
+    expect([...packed]).toEqual([
+      ...[
+        146,
+        1,
+        300,
+        1,
+        -20,
+        -6,
+        40,
+        76,
+        128,
+        0,
+        30,
+        50,
+        0,
+        0,
+        0,
+        0,
+        ...grain,
+      ],
+      ...[
+        146,
+        2,
+        300,
+        0.5,
+        -20,
+        -6,
+        40,
+        76,
+        128,
+        0,
+        30,
+        50,
+        0,
+        0,
+        0,
+        0,
+        ...grain,
+      ],
+    ])
+    expect([...mirrored.slice(4, 8)]).toEqual([20, -6, -40, 76])
   })
 })

@@ -245,7 +245,7 @@ describe('the drawing of each troop', () => {
     expect(left).toBeLessThan(0)
     expect(bottom).toBeLessThan(0)
     expect(width).toBeGreaterThan(76)
-    expect([...packed.slice(12)]).toEqual([0, 0, 0, 0])
+    expect([...packed.slice(12, 16)]).toEqual([0, 0, 0, 0])
   })
 
   it('turns the drawings with the camera, and the troop that looks back', () => {
@@ -270,31 +270,13 @@ describe('the drawing of each troop', () => {
     expect(turned[6]).toBeLessThan(0)
     expect(mirrored[6]).toBeLessThan(0)
     expect(both[6]).toBeGreaterThan(0)
-    expect([...turned.slice(12)]).toEqual([1, 0, 0, 0.75])
+    expect([...turned.slice(12, 16)]).toEqual([1, 0, 0, 0.75])
 
     const front: ScreenBox = troopBox(PIKEMAN, cameraFor())
     const back: ScreenBox = troopBox(PIKEMAN, behind)
 
     expect(front.right).toBeGreaterThan(front.left)
     expect(back.right).toBeGreaterThan(back.left)
-  })
-
-  it('packs an obstacle with its own picture', () => {
-    const whole = { ...GOBLIN, cut: { w: 30, h: 50, isRagged: false } }
-    const ragged = { ...GOBLIN, cut: { w: 30, h: 50, isRagged: true } }
-    const shown = [
-      { troop: whole, opacity: 1 },
-      { troop: ragged, opacity: 0.5 },
-    ]
-    const behind = cameraFor({ ...WHOLE, turn: 180 })
-    const packed: Float32Array = packTroops(shown, cameraFor())
-    const mirrored: Float32Array = packTroops(shown, behind)
-
-    expect([...packed]).toEqual([
-      ...[146, 1, 300, 1, -20, -6, 40, 76, 128, 0, 30, 50, 0, 0, 0, 0],
-      ...[146, 2, 300, 0.5, -20, -6, 40, 76, 128, 0, 30, 50, 0, 0, 0, 0],
-    ])
-    expect([...mirrored.slice(4, 8)]).toEqual([20, -6, -40, 76])
   })
 })
 
