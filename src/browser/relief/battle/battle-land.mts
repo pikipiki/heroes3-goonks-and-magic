@@ -7,7 +7,6 @@ import { LAND_COUNTS } from './land-counts.mjs'
 import { PLANTERS, within } from './land-planters.mjs'
 import type { Chance, LandMesh, LandSpot } from '../nature/nature.types.mjs'
 import type { LandChoice, LandRing, PlantName } from './battle-land.types.mjs'
-import type { PictureArea } from '../contracts/relief.types.mjs'
 
 const SEED = 4898
 const CENTRE = { across: 399, away: 322 }
@@ -17,7 +16,13 @@ const NEARNESS = 1.25
 const FORMER_VIEW = 1.9
 const WHOLE_TURN = Math.PI / FORMER_VIEW
 const ROOM_SHARE = 0.5
-const FORT_AREA: PictureArea = { x: 400, y: 20, w: 620, h: 610 }
+const FORT = {
+  near: 395,
+  far: 1230,
+  away: 322,
+  reach: 430,
+  roomShare: 0.4,
+}
 const RINGS: readonly (readonly [PlantName, LandRing])[] = [
   ['cliffs', { nearest: 1.95, farthest: 2.9, room: 260 }],
   ['oaks', { nearest: 1.42, farthest: 2.75, room: 104 }],
@@ -52,10 +57,10 @@ function spotIn(
   return { across, away }
 }
 
-function isInFort({ across, away }: LandSpot): boolean {
-  const { x: left, y: upper, w: width, h: height } = FORT_AREA
-  const isAcross = across > left && across < left + width
-  const isAway = away > upper && away < upper + height
+function isInFort({ across, away }: LandSpot, room: number): boolean {
+  const isAcross = across > FORT.near && across < FORT.far
+  const reach = FORT.reach + room * FORT.roomShare
+  const isAway = Math.abs(away - FORT.away) < reach
 
   return isAcross && isAway
 }
@@ -72,7 +77,7 @@ export function createBattleLand({
   const taken: (LandSpot & { readonly room: number })[] = []
 
   function isFree(spot: LandSpot, room: number): boolean {
-    if (isSiege && isInFort(spot)) {
+    if (isSiege && isInFort(spot, room)) {
       return false
     }
 
@@ -113,7 +118,7 @@ export function createBattleLand({
     for (let index = 0; index < Math.round(count * share); index += 1) {
       const spot = spotIn(chance, ring, 1 / 2, chance(0, FULL_TURN))
 
-      if (!isSiege || !isInFort(spot)) {
+      if (!isSiege || !isInFort(spot, ring.room)) {
         draw(spot)
       }
     }

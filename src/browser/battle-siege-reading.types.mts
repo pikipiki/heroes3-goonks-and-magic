@@ -5,11 +5,3 @@ export interface SiegeReader {
   readonly forget: () => void
   readonly read: (state: BattleState) => SiegeReading | undefined
 }
-
-export interface SheetPiece {
-  readonly index: number
-  readonly left: number
-  readonly top: number
-  readonly width: number
-  readonly height: number
-}

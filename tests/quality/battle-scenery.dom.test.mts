@@ -66,6 +66,7 @@ it('names the field where nothing stands', () => {
 it('forgets the obstacles that the engine takes back', () => {
   const { read }: BattleScenery = createBattleScenery()
 
+  read()
   publish([ROCK])
 
   expect(read()?.pieces).toHaveLength(1)

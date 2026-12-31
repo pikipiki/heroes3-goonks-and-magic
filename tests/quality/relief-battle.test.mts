@@ -7,7 +7,7 @@ import {
   createReading,
   DRAGON,
   PIKEMAN,
-  SIEGE_CELLS,
+  SIEGE,
 } from './relief/battle-fixtures.mts'
 import {
   createFakeContext,
@@ -21,6 +21,9 @@ import type {
 } from '../../src/browser/relief/contracts/battle.types.mts'
 
 const PHONE = { width: 390, height: 656 }
+
+const TORCH_LIGHT = Math.fround(3.6)
+const SCENE_LIMIT = 200
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -124,28 +127,43 @@ it('draws the standing obstacles with the troops', async () => {
   ])
 })
 
-it('draws the walls between the troops', async () => {
+it('shows the troops through the castle', async () => {
   const { battle, page, named, change } = openBattle()
-  const picture = { picture: createPixels(8, 6, paintSpell), version: 5 }
-  const cells = SIEGE_CELLS
 
   await vi.waitFor(() => {
     expect(battle?.isReady()).toBe(true)
   })
   battle?.wake()
-  change(
-    createReading({
-      kept: ['1', '3'],
-      siege: { cells, picture },
-    }),
-  )
+  change(createReading({ kept: ['1', '3'], siege: SIEGE }))
   page.advance(16, 16)
 
   const counts = named('drawArraysInstanced').map((order) => order.at(-1))
-  const [walls] = counts
+  const orders = named('depthFunc').map(([order]) => order)
 
-  expect(counts).toEqual([walls, 1, 2, 1, walls, 2])
-  expect(walls).toBeGreaterThan(9)
+  expect(counts).toEqual([3, 3, 3])
+  expect(new Set(orders).size).toBe(2)
+})
+
+it.each([
+  ['lights a torch at the gate when night falls', 7, true],
+  ['leaves the gate without a torch by day', 2, false],
+])('%s', async (_title, weekday, isLit) => {
+  const { battle, page, named, change } = openBattle()
+
+  await vi.waitFor(() => {
+    expect(battle?.isReady()).toBe(true)
+  })
+  battle?.wake()
+  change(createReading({ weekday, siege: SIEGE }))
+  page.advance(16, 16)
+
+  const blocks = named('bufferData').map(([, block]) => block)
+  const scenes = blocks
+    .filter((block) => block instanceof Float32Array)
+    .filter(({ length }) => length < SCENE_LIMIT)
+  const hasTorch = scenes.some((scene) => scene.includes(TORCH_LIGHT))
+
+  expect(hasTorch).toBe(isLit)
 })
 
 it('gives up at once without 3D graphics', () => {

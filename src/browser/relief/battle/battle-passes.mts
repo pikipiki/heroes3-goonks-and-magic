@@ -4,7 +4,6 @@ import { createSpriteList } from '../graphics/sprite-list.mjs'
 import { createPicture, drawInto, readPicture } from '../graphics/textures.mjs'
 import { createBattlePictures } from './battle-pictures.mjs'
 import { createGroundPass } from './ground-pass.mjs'
-import { createSiegePasses } from './siege-passes.mjs'
 import { NUMBERS_PER_TROOP } from './battle-troops.mjs'
 import { BATTLE_EFFECT_SHADER } from './shaders/battle-ground-shaders.mjs'
 import {
@@ -41,9 +40,7 @@ export function createBattlePasses(graphics: ReliefGraphics): DrawBattle {
   const effect = createProgram(context, BATTLE_EFFECT_SHADER)
   const troop = createProgram(context, TROOP_SHADER)
   const shadow = createProgram(context, TROOP_SHADOW_SHADER)
-  const beyond = createSpriteList(context, NUMBERS_PER_TROOP)
-  const near = createSpriteList(context, NUMBERS_PER_TROOP)
-  const siege = createSiegePasses(graphics)
+  const troops = createSpriteList(context, NUMBERS_PER_TROOP)
   const pictures = createBattlePictures(context)
   const noise = createPicture(context, createNoisePicture(), {
     wrap: context.REPEAT,
@@ -86,24 +83,26 @@ export function createBattlePasses(graphics: ReliefGraphics): DrawBattle {
     const cast = battleShadow(light)
 
     pictures.send(reading)
-    beyond.fill(sprites.beyond)
-    near.fill(sprites.near)
+    troops.fill(sprites)
     ground.follow(view, light)
     drawInto(context, target)
     ground.draw(view, pictures)
     context.enable(context.BLEND)
     context.blendFunc(context.ONE, context.ONE_MINUS_SRC_ALPHA)
-    siege.fill(reading.siege, sprites.fort)
-    siege.drawShadows(cast)
     drawTroops(shadow, reading)
     context.uniform3f(shadow.locate('u_cast'), ...cast)
-    beyond.draw()
-    near.draw()
+    troops.draw()
     drawTroops(troop, reading)
-    beyond.draw()
-    siege.draw()
-    drawTroops(troop, reading)
-    near.draw()
+
+    if (reading.siege) {
+      context.depthFunc(context.GREATER)
+      context.uniform1f(troop.locate('u_behind'), 1)
+      troops.draw()
+      context.depthFunc(context.LEQUAL)
+    }
+
+    context.uniform1f(troop.locate('u_behind'), 0)
+    troops.draw()
     context.disable(context.DEPTH_TEST)
     context.depthMask(true)
 

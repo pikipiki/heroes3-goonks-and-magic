@@ -1,4 +1,5 @@
 import type { LandKind } from '../contracts/battle.types.mjs'
+import type { SiegeReading } from '../contracts/siege.types.mjs'
 import type { ReliefProgram } from '../contracts/graphics.types.mjs'
 import type {
   CameraFrame,
@@ -13,7 +14,7 @@ export interface KeptPlace {
 
 export interface LandView {
   readonly kind: LandKind | undefined
-  readonly isSiege: boolean
+  readonly siege: SiegeReading | undefined
   readonly isHigh: boolean
   readonly camera: CameraFrame
   readonly target: Vector

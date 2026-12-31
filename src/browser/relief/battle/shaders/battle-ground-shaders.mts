@@ -15,7 +15,7 @@ void main() {
 
 const SKY_LIGHT = `
 uniform sampler2D u_landscape;
-uniform float u_land;
+uniform float u_land, u_siege;
 #define SNOW (abs(u_land - 1.) < .5)
 #define LAVA (abs(u_land - 2.) < .5)
 #define CAVE (2.5 < u_land)
@@ -33,6 +33,25 @@ vec3 starsAt(float turn, float rise, float cloud) {
   float shine = (.65 + .35 * sin(TIME * 2. + chance * 900.)) * fract(chance * 91.);
   float share = step(.955, chance) * spot * shine * max(NIGHT - .4, 0.) * (1. - cloud);
   return vec3(1.1, 1.25, 1.6) * share * 1.6 * smoothstep(.06, .2, rise);
+}
+
+vec3 hillsAt(vec3 colour, float turn, float rise) {
+  vec3 field = textureLod(u_landscape, vec2(.5, .6), 6.).rgb;
+  vec3 light = u_shadeColour.rgb * 1.2 + u_sunColour.rgb * .55;
+  for (int row = 0; row < 3; row++) {
+    float near = float(row) / 2.;
+    float place = turn * mix(.34, .62, near) + near * .37;
+    float swell = texture(u_noise, vec2(place, .21 + near * .3)).b;
+    float woods = texture(u_noise, vec2(place * 9., .6)).g;
+    float crest = mix(.052, -.012, near) + swell * .085 + woods * .006 * near;
+    float inside = smoothstep(0., .004, crest - rise);
+    float grain = texture(u_noise, vec2(turn * 3., rise * 14.)).b;
+    vec3 slope = field * field * light * (.65 + .6 * grain);
+    vec3 hill = mix(slope, u_hazeColour.rgb * .5, mix(.62, .22, near));
+    float foot = smoothstep(crest, crest - .09, rise);
+    colour = mix(colour, mix(hill, u_hazeColour.rgb * .55, foot * .45), inside);
+  }
+  return colour;
 }
 
 vec3 horizonAt(vec3 colour, float turn, float rise) {
@@ -70,7 +89,7 @@ vec3 skyAt(vec3 ray) {
     vec3 roof = vec3(.03, .016, .01) * (.8 + .3 * stone);
     return mix(colour * .5, roof, smoothstep(.02, .32, rise));
   }
-  return horizonAt(colour, turn, rise);
+  return u_siege > .5 ? hillsAt(colour, turn, rise) : horizonAt(colour, turn, rise);
 }
 `
 

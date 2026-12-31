@@ -17,6 +17,7 @@ export function createGroundPass({ context, drawSquare }, noise) {
     context.clear(context.DEPTH_BUFFER_BIT)
     context.useProgram(ground.program)
     context.uniform1f(ground.locate('u_land'), look)
+    context.uniform1f(ground.locate('u_siege'), Number(Boolean(view.siege)))
     readPicture(context, ground, 'u_noise', UNITS.noise, noise)
     readPicture(
       context,

@@ -7,6 +7,12 @@ export const LAND_MATERIALS = [
   'grass',
   'reed',
   'plain',
+  'bricks',
+  'tiles',
+  'planks',
+  'window',
+  'cobbles',
+  'water',
 ]
 export const NUMBERS_PER_POINT = 15
 export const BYTES_PER_POINT = 32

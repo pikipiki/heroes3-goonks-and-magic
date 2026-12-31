@@ -4183,3 +4183,23 @@ la couverture 52890959507 de `be1166b5c`. Les références de couverture Pages s
   champ libre. « Annuler » les rend.
 - `siege-wide.mts` est supprimé : le siège en paysage a les murs du portrait.
 - Prochaine action : contrôle complet sur GitHub, puis publication.
+
+## Châteaux de siège du prototype
+
+- Franky a demandé les châteaux du prototype. Le jeu n’avait qu’un mur plat et
+  une tour. `src/browser/relief/siege/` construit le château entier : courtine,
+  tours, porte, pont, douves, donjon, maisons et rempart du fond.
+- Les neuf villes ont leurs pierres, leurs toits et leurs douves. L’Enfer a de la
+  lave. Une ville inconnue, comme Goonk, prend le Château.
+- `battle-siege-castles.mts` reconnaît la ville à la place de ses murs, sans
+  changer le moteur. Le donjon tombe quand son sommet disparaît du dessin.
+- Seul le morceau touché est reconstruit. Les douves suivent la citadelle.
+- Les quatre maisons du prototype posées sur des cases de troupes sont écartées.
+  Une troupe derrière un mur reste visible, en transparence.
+- Pendant un siège, des collines dessinées remplacent la bande d’herbe à
+  l’horizon. Une torche éclaire la porte la nuit.
+- Limite : le moteur ne donne pas l’image des archers des tours. Ils ne sont pas
+  dessinés sur les tours.
+- `forgets the obstacles that the engine takes back` avait échoué sur GitHub dans
+  le contrôle de la caméra. Le test est corrigé.
+- Prochaine action : contrôle complet sur GitHub, puis publication.

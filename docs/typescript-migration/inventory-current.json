@@ -23187,61 +23187,6 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "generated/web/relief/battle/shaders/siege-shaders.mjs": {
-    "evidence": "src/browser/relief/battle/shaders/siege-shaders.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "generated/web/relief/battle/siege-drawing.mjs": {
-    "evidence": "src/browser/relief/battle/siege-drawing.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "generated/web/relief/battle/siege-passes.mjs": {
-    "evidence": "src/browser/relief/battle/siege-passes.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "generated/web/relief/battle/siege-pieces.mjs": {
-    "evidence": "src/browser/relief/battle/siege-pieces.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "generated/web/battle-siege-space.mjs": {
-    "evidence": "src/browser/battle-siege-space.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "src/browser/relief/battle/shaders/siege-shaders.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/relief-*.test.mts",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/relief/battle/siege-drawing.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/relief-*.test.mts",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/relief/battle/siege-passes.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/relief-*.test.mts",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/relief/battle/siege-pieces.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/relief-*.test.mts",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/battle-siege-space.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/relief-*.test.mts",
-    "owner": "frontend",
-    "role": "active_source"
-  },
   "tests/quality/relief-siege.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -23252,18 +23197,7 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
-  "generated/web/battle-siege-sheet.mjs": {
-    "evidence": "src/browser/battle-siege-sheet.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
   "src/browser/battle-siege-reading.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/relief-*.test.mts",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/battle-siege-sheet.mts": {
     "control": "emitted",
     "evidence": "tests/quality/relief-*.test.mts",
     "owner": "frontend",
@@ -26351,5 +26285,159 @@
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
+  },
+  "generated/web/battle-siege-castles.mjs": {
+    "evidence": "src/browser/battle-siege-castles.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/battle-siege-castles.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "generated/web/relief/nature/building-pictures.mjs": {
+    "evidence": "src/browser/relief/nature/building-pictures.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/nature/building-pictures.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "generated/web/relief/nature/shaders/moat-shade.mjs": {
+    "evidence": "src/browser/relief/nature/shaders/moat-shade.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/nature/shaders/moat-shade.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "generated/web/relief/siege/castle-drawing.mjs": {
+    "evidence": "src/browser/relief/siege/castle-drawing.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/siege/castle-drawing.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "generated/web/relief/siege/castle-gate.mjs": {
+    "evidence": "src/browser/relief/siege/castle-gate.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/siege/castle-gate.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "generated/web/relief/siege/castle-mesh.mjs": {
+    "evidence": "src/browser/relief/siege/castle-mesh.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/siege/castle-mesh.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "generated/web/relief/siege/castle-styles.mjs": {
+    "evidence": "src/browser/relief/siege/castle-styles.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/siege/castle-styles.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "generated/web/relief/siege/castle-towers.mjs": {
+    "evidence": "src/browser/relief/siege/castle-towers.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/siege/castle-towers.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "generated/web/relief/siege/castle-walls.mjs": {
+    "evidence": "src/browser/relief/siege/castle-walls.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/siege/castle-walls.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "generated/web/relief/siege/masonry.mjs": {
+    "evidence": "src/browser/relief/siege/masonry.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/siege/masonry.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "generated/web/relief/siege/wall-line.mjs": {
+    "evidence": "src/browser/relief/siege/wall-line.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/siege/wall-line.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "generated/web/relief/siege/castle-keep.mjs": {
+    "evidence": "src/browser/relief/siege/castle-keep.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/siege/castle-houses.mjs": {
+    "evidence": "src/browser/relief/siege/castle-houses.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/siege/castle-back-wall.mjs": {
+    "evidence": "src/browser/relief/siege/castle-back-wall.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/siege/castle-keep.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/siege/castle-houses.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/siege/castle-back-wall.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
   }
 }

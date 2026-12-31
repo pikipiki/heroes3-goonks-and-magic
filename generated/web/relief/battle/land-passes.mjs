@@ -5,6 +5,7 @@ import { createMaterialTexture } from '../nature/material-texture.mjs'
 import { LAND_SHADER } from '../nature/shaders/land-shaders.mjs'
 import { createSunPicture, sendSunRows } from '../nature/sun-picture.mjs'
 import { addVector, dotVector } from '../nature/vectors.mjs'
+import { createCastleDrawing } from '../siege/castle-drawing.mjs'
 import { createBattleLand } from './battle-land.mjs'
 const NOISE_UNIT = 0
 const MATERIAL_UNIT = 5
@@ -13,6 +14,7 @@ const KEPT_LIMIT = 4
 const NUMBERS_PER_PLACE = 4
 const LIGHT_SHARE = 0.5
 const NEAR_FADE = { hidden: 0.58, shown: 0.74 }
+const CASTLE_FADE = { hidden: 0.3, shown: 0.42 }
 const NO_LAND = {
   points: new ArrayBuffer(0),
   triangles: new Uint32Array(0),
@@ -46,10 +48,16 @@ export function createLandPasses(context, noise) {
   const materials = createMaterialTexture(context)
   const sunlight = createSunPicture(context, materials, SUN_VIEW)
   let drawing = createLandDrawing(context, NO_LAND)
+  const castle = createCastleDrawing(context)
   let shown = ''
   let shownSun = ''
+  function drawSolids() {
+    drawing.draw()
+    castle.draw()
+  }
   function follow(view, light) {
-    const { kind, isSiege, isHigh } = view
+    const { kind, siege, isHigh } = view
+    const isSiege = siege !== undefined
     const wanted = `${kind}-${isSiege}-${isHigh}`
     const wantedSun = `${wanted}-${light.towardsSun.join()}`
     if (wanted !== shown) {
@@ -60,15 +68,21 @@ export function createLandPasses(context, noise) {
       drawing = createLandDrawing(context, mesh)
       shown = wanted
     }
-    if (wantedSun !== shownSun) {
+    const hasCastleChanged = castle.follow(siege)
+    if (wantedSun !== shownSun || hasCastleChanged) {
       sunlight.turnTo(light)
-      sunlight.draw(drawing)
+      sunlight.draw({ draw: drawSolids })
       shownSun = wantedSun
     }
   }
   function readSun(program) {
     readPicture(context, program, 'u_sunPicture', SUN_UNIT, sunlight.texture)
     sendSunRows(context, program, sunlight.rows())
+  }
+  function fadeNear(distance, share) {
+    const hidden = distance * share.hidden
+    const whole = distance * share.shown
+    context.uniform2f(land.locate('u_nearFade'), hidden, whole)
   }
   function draw({ kind, camera, kept, target }) {
     if (!kind) {
@@ -83,13 +97,11 @@ export function createLandPasses(context, noise) {
     context.uniform1i(land.locate('u_materials'), MATERIAL_UNIT)
     readSun(land)
     context.uniform4f(land.locate('u_cover'), ...COVERS[kind])
-    context.uniform2f(
-      land.locate('u_nearFade'),
-      distance * NEAR_FADE.hidden,
-      distance * NEAR_FADE.shown,
-    )
     context.uniform1f(land.locate('u_lava'), kind === 'lava' ? 1 : 0)
     context.uniform4fv(land.locate('u_kept'), keptNumbers(kept))
+    fadeNear(distance, CASTLE_FADE)
+    castle.draw()
+    fadeNear(distance, NEAR_FADE)
     drawing.draw()
   }
   return { follow, readSun, draw }

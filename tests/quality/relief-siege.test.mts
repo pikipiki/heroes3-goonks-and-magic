@@ -1,150 +1,169 @@
 import { describe, expect, it } from 'vitest'
 
-import { battleCamera } from '../../generated/web/relief/battle/battle-camera.mjs'
-import {
-  packPieces,
-  showPieces,
-} from '../../generated/web/relief/battle/siege-drawing.mjs'
-import {
-  isBehindWall,
-  siegePieces,
-} from '../../generated/web/relief/battle/siege-pieces.mjs'
-import { NUMBERS_PER_PIECE } from '../../generated/web/battle-siege-space.mjs'
-import {
-  DRAGON,
-  SCREEN,
-  SIEGE_CELLS,
-  WHOLE,
-} from './relief/battle-fixtures.mts'
+import { createCastlePart } from '../../generated/web/relief/siege/castle-mesh.mjs'
+import { createCastleDrawing } from '../../generated/web/relief/siege/castle-drawing.mjs'
+import { CASTLE_STYLES } from '../../generated/web/relief/siege/castle-styles.mjs'
+import { wallAcross } from '../../generated/web/relief/siege/wall-line.mjs'
+import { BYTES_PER_POINT } from '../../generated/web/relief/nature/land-pack.mjs'
+import { SIEGE } from './relief/battle-fixtures.mts'
+import { createFakeContext } from './relief/graphics-fixtures.mts'
 
 import type {
-  ShownPiece,
-  SiegeCell,
-  SiegePiece,
+  CastleName,
+  SiegeReading,
+  SiegeStrengths,
 } from '../../src/browser/relief/contracts/siege.types.mts'
+import type { LandMesh } from '../../src/browser/relief/nature/nature.types.mts'
+import type { CastleDrawing } from '../../src/browser/relief/siege/castle-drawing.types.mts'
+import type { CastlePart } from '../../src/browser/relief/siege/castle.types.mts'
 
-const GATE = 7
-const STILL = { x: 0, y: 0 }
-const camera = battleCamera({
-  screen: SCREEN,
-  lean: STILL,
-  sight: WHOLE,
-  isSiege: true,
-})
+const NUMBERS_PER_POINT = BYTES_PER_POINT / 4
+const LAST_CELL = { across: 740, highest: 112, lowest: 532 }
+const CASTLES: readonly CastleName[] = [
+  'castle',
+  'rampart',
+  'tower',
+  'inferno',
+  'necropolis',
+  'dungeon',
+  'stronghold',
+  'fortress',
+  'conflux',
+]
+const WALLS: readonly CastlePart[] = [
+  'upperWall',
+  'aboveGate',
+  'belowGate',
+  'lowerWall',
+]
+const TOWERS: readonly CastlePart[] = ['upperTower', 'lowerTower', 'keep']
+const PARTS: readonly CastlePart[] = ['grounds', 'gate', ...WALLS, ...TOWERS]
 
-function pieceNamed(name: string, cells = SIEGE_CELLS): SiegePiece | undefined {
-  const pieces: readonly SiegePiece[] = siegePieces(cells)
+function castleWith(
+  changes: Partial<SiegeStrengths>,
+  others: Partial<SiegeReading> = {},
+): SiegeReading {
+  const strengths = { ...SIEGE.strengths, ...changes }
 
-  return pieces.find((piece) => piece.name === name)
+  return { ...SIEGE, ...others, strengths }
 }
 
-function changeGate(change: Partial<SiegeCell>): readonly SiegeCell[] {
-  return SIEGE_CELLS.map((cell) =>
-    cell.part === GATE ? { ...cell, ...change } : cell,
-  )
+function partOf(part: CastlePart, siege = SIEGE): LandMesh {
+  const style = CASTLE_STYLES[siege.castle]
+
+  return createCastlePart(part, { ...siege, style })
 }
 
-describe('the walls of a siege', () => {
-  it('stands each wall as the engine says', () => {
-    const breach = pieceNamed('wall-154')
-    const damaged = pieceNamed('wall-280')
-    const whole = pieceNamed('wall-532')
+function placesOf({ points }: LandMesh): readonly (readonly number[])[] {
+  const numbers = new Float32Array(points)
+  const count = numbers.length / NUMBERS_PER_POINT
 
-    expect(breach?.standing).toBeLessThan(damaged?.standing ?? 0)
-    expect(damaged?.standing).toBeLessThan(1)
-    expect(whole?.standing).toBe(1)
+  return Array.from({ length: count }, (_place, index) => {
+    const start = index * NUMBERS_PER_POINT
+
+    return [...numbers.subarray(start, start + 3)]
+  })
+}
+
+function highestOf(mesh: LandMesh): number {
+  const places = placesOf(mesh)
+
+  return places.reduce((most, [, height = 0]) => Math.max(most, height), 0)
+}
+
+describe('the castle under siege', () => {
+  it.each(CASTLES)('builds every part of its castle: %s', (castle) => {
+    const siege = castleWith({}, { castle })
+
+    for (const part of PARTS) {
+      const mesh = partOf(part, siege)
+      const places = placesOf(mesh)
+      const largest = mesh.triangles.reduce(
+        (most, corner) => Math.max(most, corner),
+        0,
+      )
+
+      expect(places.flat().every(Number.isFinite)).toBe(true)
+      expect(largest).toBeLessThan(places.length)
+    }
   })
 
-  it('joins each wall to the next one', () => {
-    expect(pieceNamed('wall-112')?.finish).toEqual(
-      pieceNamed('wall-154')?.origin,
+  it.each(WALLS)('lowers a wall as it breaks: %s', (part) => {
+    const whole = partOf(part)
+    const cracked = partOf(part, castleWith({ [part]: 1 }))
+    const broken = partOf(part, castleWith({ [part]: 0 }))
+
+    expect(highestOf(whole)).toBeCloseTo(98)
+    expect(placesOf(cracked)).not.toEqual(placesOf(whole))
+    expect(highestOf(broken)).toBeLessThan(highestOf(whole))
+  })
+
+  it.each(TOWERS)('leaves the ruin of a tower: %s', (part) => {
+    const whole = highestOf(partOf(part))
+    const ruin = highestOf(partOf(part, castleWith({ [part]: 0 })))
+
+    expect(ruin).toBeLessThan(whole * 0.6)
+    expect(ruin).toBeGreaterThan(20)
+  })
+
+  it('shows the gate closed, damaged, open or broken', () => {
+    const closed = placesOf(partOf('gate')).length
+    const damaged = placesOf(partOf('gate', castleWith({ gate: 1 }))).length
+    const opened = placesOf(
+      partOf('gate', castleWith({}, { isGateOpen: true })),
+    ).length
+    const broken = highestOf(partOf('gate', castleWith({ gate: 0 })))
+
+    expect(damaged).toBeLessThan(closed)
+    expect(opened).toBeLessThan(damaged)
+    expect(broken).toBeLessThan(highestOf(partOf('gate')))
+  })
+
+  it('digs the moat only around a citadel', () => {
+    const withoutMoat = partOf('grounds', castleWith({}, { hasMoat: false }))
+
+    expect(placesOf(withoutMoat).length).toBeLessThan(
+      placesOf(partOf('grounds')).length,
     )
   })
 
-  it('shows the gate closed, lowered or broken', () => {
-    const broken = pieceNamed('door', changeGate({ strength: 0 }))
-    const lowered = pieceNamed('door', changeGate({ isOpen: true }))
+  it('leaves every cell of the troops free', () => {
+    const inside = placesOf(partOf('grounds')).filter(
+      ([across = 0, height = 0, away = 0]) => {
+        const isAway = away > LAST_CELL.highest && away < LAST_CELL.lowest
+        const isBeforeCells = across < wallAcross(away) + 40
+        const isAfterCells = across > LAST_CELL.across
 
-    expect(pieceNamed('door')?.kind).toBe('door')
-    expect(lowered).toMatchObject({ kind: 'bridge', standing: 1 })
-    expect(broken?.kind).toBe('bridge')
-    expect(broken?.standing).toBeLessThan(1)
+        return height > 1 && isAway && !isBeforeCells && !isAfterCells
+      },
+    )
+
+    expect(inside).toHaveLength(0)
   })
 
-  it('has no corner tower without its cell', () => {
-    const wall = SIEGE_CELLS.filter(({ part }) => part === 2)
-    const pieces: readonly SiegePiece[] = siegePieces(wall)
-
-    expect(pieces.map(({ name }) => name)).toEqual(['keep', 'wall-532'])
-  })
-
-  it('tells who stands behind the wall', () => {
-    expect(isBehindWall({ x: 700, y: 330 }, SIEGE_CELLS)).toBe(true)
-    expect(isBehindWall({ x: 300, y: 330 }, SIEGE_CELLS)).toBe(false)
-    expect(isBehindWall({ x: 700, y: 330 }, [])).toBe(false)
+  it('keeps the line of the wall far from the field', () => {
+    expect(wallAcross(-2000)).toBeCloseTo(1010)
+    expect(wallAcross(322)).toBeCloseTo(504)
+    expect(wallAcross(3000)).toBeCloseTo(1010)
   })
 })
 
-describe('the drawing of the walls', () => {
-  it('starts with the lowered bridge, then goes nearer', () => {
-    const pieces = siegePieces(changeGate({ isOpen: true }))
-    const shown: readonly ShownPiece[] = showPieces(
-      pieces,
-      [],
-      [],
-      camera,
-      new Map(),
-      1,
-    )
-    const [first, second] = shown
+describe('the drawing of the castle', () => {
+  it('builds again only the part that changes', () => {
+    const { context, named } = createFakeContext()
+    const { follow, draw }: CastleDrawing = createCastleDrawing(context)
 
-    expect(first?.piece.kind).toBe('bridge')
-    expect(second?.piece.name).toBe('keep')
-  })
+    expect(follow(undefined)).toBe(false)
+    expect(follow(SIEGE)).toBe(true)
+    expect(follow(SIEGE)).toBe(false)
+    expect(named('createVertexArray')).toHaveLength(PARTS.length)
 
-  it('lets the active troop be seen through the wall', () => {
-    const hidden = { ...DRAGON, foot: { x: 600, y: 490 } }
-    const pieces = siegePieces(SIEGE_CELLS)
-    const shown: readonly ShownPiece[] = showPieces(
-      pieces,
-      [hidden],
-      [hidden.name],
-      camera,
-      new Map(),
-      10,
-    )
-    const clear = shown.filter(({ opacity }) => opacity < 0.5)
-    const names = clear.map(({ piece }) => piece.name)
+    draw()
 
-    expect(names).toContain('wall-532')
-    expect(names).not.toContain('keep')
-  })
-
-  it.each([
-    ['clears the wall that hides a waiting troop', { x: 600, y: 490 }, true],
-    ['leaves the walls whole far from every troop', { x: 780, y: 100 }, false],
-  ])('%s', (_title, foot, isCleared) => {
-    const waiting = { ...DRAGON, foot }
-    const pieces = siegePieces(SIEGE_CELLS)
-    const shown: readonly ShownPiece[] = showPieces(
-      pieces,
-      [waiting],
-      [],
-      camera,
-      new Map(),
-      10,
-    )
-    const hasClearWall = shown.some(({ opacity }) => opacity < 0.5)
-
-    expect(hasClearWall).toBe(isCleared)
-  })
-
-  it('packs a piece for the graphics card', () => {
-    const piece = pieceNamed('door')
-    const packed = packPieces(piece ? [{ piece, opacity: 0.5 }] : [])
-    const [, , , , height, standing, opacity, kind] = packed
-
-    expect(packed).toHaveLength(NUMBERS_PER_PIECE)
-    expect([height, standing, opacity, kind]).toEqual([66, 1, 0.5, 2])
+    expect(named('drawElements')).toHaveLength(PARTS.length)
+    expect(follow(castleWith({ belowGate: 1 }))).toBe(true)
+    expect(named('deleteVertexArray')).toHaveLength(1)
+    expect(follow(undefined)).toBe(true)
+    expect(named('deleteVertexArray')).toHaveLength(PARTS.length + 1)
   })
 })

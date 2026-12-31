@@ -1,7 +1,20 @@
 import type { Colour, Vector } from '../contracts/relief.types.mjs'
 
 export type LandMaterial =
-  'leaves' | 'needles' | 'palm' | 'bark' | 'rock' | 'grass' | 'reed' | 'plain'
+  | 'leaves'
+  | 'needles'
+  | 'palm'
+  | 'bark'
+  | 'rock'
+  | 'grass'
+  | 'reed'
+  | 'plain'
+  | 'bricks'
+  | 'tiles'
+  | 'planks'
+  | 'window'
+  | 'cobbles'
+  | 'water'
 
 export type Chance = (least?: number, most?: number) => number
 

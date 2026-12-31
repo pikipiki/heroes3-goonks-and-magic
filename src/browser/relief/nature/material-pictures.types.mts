@@ -13,3 +13,10 @@ export interface Leaf {
   readonly breadth: number
   readonly level: number
 }
+
+export interface Specks {
+  readonly least: number
+  readonly most: number
+  readonly opacity: number
+  readonly darkest: number
+}

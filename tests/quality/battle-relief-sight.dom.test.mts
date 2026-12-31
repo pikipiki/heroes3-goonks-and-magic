@@ -10,6 +10,7 @@ import {
   openRelief,
   prepareBattle,
 } from './relief/battle-relief-fixtures.mts'
+import { SIEGE } from './relief/battle-fixtures.mts'
 import {
   controlPointerCapture,
   touchGestures,
@@ -238,12 +239,10 @@ it('keeps the walls in front', async () => {
   const { view } = openRelief()
   const { scene } = view
   const watch: BattleWatch = createBattleWatch()
-  const picture = { picture: scene, version: 1 }
-  const siege = { cells: [], picture }
 
   setElementSize(scene, 200, 400)
   controlPointerCapture(scene, false)
-  watch.follow(view, siege)
+  watch.follow(view, SIEGE)
 
   const hand = touchGestures(userEvent.setup(), scene)
 
@@ -253,7 +252,7 @@ it('keeps the walls in front', async () => {
     await hand.release(190, 200, 'TouchA')
   }
 
-  const { sight } = watch.follow(view, siege)
+  const { sight } = watch.follow(view, SIEGE)
 
   expect(sight.turn).toBe(-88)
 

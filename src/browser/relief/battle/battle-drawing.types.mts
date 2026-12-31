@@ -1,6 +1,5 @@
 import type { LandView } from './land-passes.types.mjs'
 import type { BattleReading, LivePicture } from '../contracts/battle.types.mjs'
-import type { SiegeReading } from '../contracts/siege.types.mjs'
 import type { RenderTarget } from '../contracts/graphics.types.mjs'
 import type {
   CameraFrame,
@@ -16,24 +15,12 @@ export interface LiveTexture {
   readonly send: (live: LivePicture) => void
 }
 
-export interface BattleSprites {
-  readonly beyond: Float32Array
-  readonly near: Float32Array
-  readonly fort: Float32Array
-}
-
-export interface SiegePasses {
-  readonly fill: (siege: SiegeReading | undefined, pieces: Float32Array) => void
-  readonly drawShadows: (cast: readonly [number, number, number]) => void
-  readonly draw: () => void
-}
-
 export type DrawBattle = (
   target: RenderTarget,
   reading: BattleReading,
   light: DayLight,
   view: LandView,
-  sprites: BattleSprites,
+  sprites: Float32Array,
 ) => void
 
 export interface BattlePainterOptions {

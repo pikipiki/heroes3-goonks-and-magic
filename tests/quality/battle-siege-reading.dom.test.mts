@@ -1,27 +1,21 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
+import { castleNameOf } from '../../generated/web/battle-siege-castles.mjs'
 import { createSiegeReading } from '../../generated/web/battle-siege-reading.mjs'
-import { createFakeContext } from './relief/graphics-fixtures.mts'
 
-import type { SiegeReader } from '../../src/browser/battle-siege-sheet.types.mts'
 import type { BattleState } from '../../src/browser/battle-state.mts'
 
-interface CanvasElementDouble {
-  readonly prototype: { getContext(): object | null }
-}
-
-declare const HTMLCanvasElement: CanvasElementDouble
-
-const PIECES = [
-  { index: 2, x: 720, y: 158, w: 80, h: 300 },
-  { index: 4, x: 528, y: 350, w: 150, h: 206 },
-  { index: 8, x: 569, y: 35, w: 50, h: 126 },
-  { index: 17, x: 557, y: 24, w: 90, h: 110 },
-]
+const LOWER_WALL = { index: 11, x: 522, y: 376 }
+const UPPER_WALL = { index: 12, x: 502, y: 92 }
+const KEEP_CREST = { index: 15, x: 730, y: 150 }
+const PIECES = [LOWER_WALL, UPPER_WALL, KEEP_CREST]
 const GATE = { hex: 96, x: 520, y: 322, siegeWall: true, wallPart: 7 }
 const STATE: BattleState = {
   battleCells: [
-    { ...GATE, wallState: 2, kind: 0 },
+    { ...GATE, wallState: 1, kind: 0 },
+    { ...GATE, hex: 29, wallPart: 5, wallState: 0 },
+    { ...GATE, hex: 12, wallPart: 6, wallState: -1 },
+    { ...GATE, hex: 78, wallPart: 4, wallState: 3 },
     { hex: 5, x: 102, y: 280 },
   ],
 }
@@ -32,61 +26,65 @@ beforeEach(() => {
 })
 
 afterEach(() => {
-  vi.restoreAllMocks()
   vi.unstubAllGlobals()
 })
 
-function drawWith(isAble = true) {
-  const { context, named } = createFakeContext()
+it('reads the castle and the strength of its walls', () => {
+  const { read } = createSiegeReading()
 
-  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
-    isAble ? context : null,
-  )
+  expect(read(STATE)).toEqual({
+    castle: 'inferno',
+    strengths: {
+      keep: 2,
+      lowerTower: 2,
+      lowerWall: 2,
+      belowGate: 2,
+      aboveGate: 2,
+      upperWall: 0,
+      upperTower: 2,
+      gate: 1,
+    },
+    hasMoat: true,
+    isGateOpen: true,
+  })
+})
 
-  return named
-}
+it('sees the keep fall, but not a keep that was never built', () => {
+  const { read, forget } = createSiegeReading()
 
-it('reads the walls and keeps their first picture', () => {
-  const named = drawWith()
-  const { read, forget }: SiegeReader = createSiegeReading()
-  const first = read(STATE)
+  vi.stubGlobal('goonkSiegePieces', [LOWER_WALL, UPPER_WALL])
 
-  expect(first?.cells).toEqual([
-    { x: 520, y: 322, part: 7, strength: 2, isOpen: true },
-  ])
-  expect(named('drawImage')).toHaveLength(7)
+  const village = read({})
 
-  const second = read(STATE)
+  expect(village?.hasMoat).toBe(false)
+  expect(village?.strengths.keep).toBe(2)
 
-  expect(second?.picture.version).toBe(first?.picture.version)
+  vi.stubGlobal('goonkSiegePieces', PIECES)
+  read(STATE)
+  vi.stubGlobal('goonkSiegePieces', [LOWER_WALL, UPPER_WALL])
+
+  const fallen = read(STATE)
+
+  expect(fallen?.hasMoat).toBe(true)
+  expect(fallen?.strengths.keep).toBe(0)
 
   forget()
 
-  const later = read(STATE)
-
-  expect(later?.picture.version).not.toBe(first?.picture.version)
+  expect(read(STATE)?.strengths.keep).toBe(2)
 })
 
-it('draws what the engine gives', () => {
-  const named = drawWith()
-
-  vi.stubGlobal('goonkSiegePieces', [{ index: 4, w: 150, h: 206 }])
-
-  const { read }: SiegeReader = createSiegeReading()
-
-  read(STATE)
-
-  expect(named('drawImage')).toHaveLength(3)
-})
-
-it('reads nothing outside a siege or without a picture', () => {
-  drawWith(false)
-
-  const { read }: SiegeReader = createSiegeReading()
-
-  expect(read(STATE)).toBeUndefined()
-
+it('reads nothing outside a siege', () => {
   vi.stubGlobal('goonkSiegeAtlas', undefined)
 
-  expect(read({})).toBeUndefined()
+  const { read } = createSiegeReading()
+
+  expect(read(STATE)).toBeUndefined()
+})
+
+it.each([
+  ['an unknown town', [{ index: 11, x: 1, y: 1 }, UPPER_WALL]],
+  ['a wall without a place', [{ index: 11 }, { index: 12, x: 502 }]],
+  ['no wall at all', []],
+])('takes the first castle for %s', (_title, pieces) => {
+  expect(castleNameOf(pieces)).toBe('castle')
 })

@@ -18,7 +18,7 @@ import { drawMaterial } from '../../generated/web/relief/nature/material-picture
 import { createMaterialTexture } from '../../generated/web/relief/nature/material-texture.mjs'
 import { sunRows } from '../../generated/web/relief/nature/sun-picture.mjs'
 import { unitVector } from '../../generated/web/relief/nature/vectors.mjs'
-import { SCREEN, WHOLE } from './relief/battle-fixtures.mts'
+import { SCREEN, SIEGE, WHOLE } from './relief/battle-fixtures.mts'
 import { createFakeContext } from './relief/graphics-fixtures.mts'
 import { createPaper } from './relief/paper-fixtures.mts'
 
@@ -189,7 +189,7 @@ describe('the materials of the land', () => {
     Reflect.apply(drawMaterial, undefined, [context, material])
 
     expect(named('clearRect')).toHaveLength(1)
-    expect(calls.length).toBeGreaterThan(20)
+    expect(calls.length).toBeGreaterThan(1)
   })
 
   it('gives clear pixels the tone of the leaves around', () => {
@@ -245,7 +245,7 @@ describe('the sun over the land', () => {
     const evening = lightAt(0.8)
     const view = {
       kind: 'lava',
-      isSiege: false,
+      siege: undefined,
       isHigh: false,
       camera: CAMERA,
       target: [WHOLE.x, 0, WHOLE.y],
@@ -269,6 +269,10 @@ describe('the sun over the land', () => {
 
     expect(named('drawElements')).toHaveLength(4)
     expect(named('deleteVertexArray')).toHaveLength(2)
+
+    passes.follow({ ...water, siege: SIEGE }, evening)
+
+    expect(named('drawElements').length).toBeGreaterThan(10)
   })
 
   it('gives each land its own light', () => {

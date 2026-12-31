@@ -1,5 +1,15 @@
-import type { LivePicture } from './battle.types.mjs'
-import type { PictureArea, ScreenPoint } from './relief.types.mjs'
+import type { ScreenPoint } from './relief.types.mjs'
+
+export type CastleName =
+  | 'castle'
+  | 'rampart'
+  | 'tower'
+  | 'inferno'
+  | 'necropolis'
+  | 'dungeon'
+  | 'stronghold'
+  | 'fortress'
+  | 'conflux'
 
 export interface SiegeCell extends ScreenPoint {
   readonly part: number
@@ -7,24 +17,20 @@ export interface SiegeCell extends ScreenPoint {
   readonly isOpen: boolean
 }
 
+export interface SiegeStrengths {
+  readonly keep: number
+  readonly lowerTower: number
+  readonly lowerWall: number
+  readonly belowGate: number
+  readonly aboveGate: number
+  readonly upperWall: number
+  readonly upperTower: number
+  readonly gate: number
+}
+
 export interface SiegeReading {
-  readonly cells: readonly SiegeCell[]
-  readonly picture: LivePicture
-}
-
-export type SiegeKind = 'wall' | 'tower' | 'door' | 'bridge'
-
-export interface SiegePiece {
-  readonly name: string
-  readonly kind: SiegeKind
-  readonly origin: ScreenPoint
-  readonly finish: ScreenPoint
-  readonly height: number
-  readonly standing: number
-  readonly tile: PictureArea
-}
-
-export interface ShownPiece {
-  readonly piece: SiegePiece
-  readonly opacity: number
+  readonly castle: CastleName
+  readonly strengths: SiegeStrengths
+  readonly hasMoat: boolean
+  readonly isGateOpen: boolean
 }

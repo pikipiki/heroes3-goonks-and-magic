@@ -63,6 +63,7 @@ in vec3 v_point;
 in float v_height, v_opacity;
 flat in vec4 v_tile, v_look;
 out vec4 o_colour;
+uniform float u_behind;
 ${BODY}
 float rimAround(float body) {
   if (v_look.a == 0.) return 0.;
@@ -80,6 +81,12 @@ void main() {
   if (body + rim < .02) discard;
   vec3 colour = paint.rgb / max(paint.a, .01);
   vec3 raw = colour * colour;
+  if (.5 < u_behind) {
+    if (.5 < v_kind) discard;
+    float seen = body * v_opacity * .55;
+    o_colour = vec4((raw * .55 + vec3(.13, .11, .06)) * seen, seen);
+    return;
+  }
   vec2 slope = vec2(0.);
   for (int count = 1; count < 4; count++) {
     float reach = float(count) * 3.;

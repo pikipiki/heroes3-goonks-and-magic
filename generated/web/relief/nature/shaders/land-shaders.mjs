@@ -1,5 +1,6 @@
 import { SCENE_HEADER } from '../../graphics/shaders/scene-shader.mjs'
 import { FIELD_AIR } from './field-air.mjs'
+import { MOAT_SHADE } from './moat-shade.mjs'
 import { SUN_SHADE } from './sun-shade.mjs'
 const LAND_VERTEX = `${SCENE_HEADER}${FIELD_AIR}
 layout(location = 0) in vec3 a_place;
@@ -30,6 +31,7 @@ uniform vec2 u_nearFade;
 uniform float u_lava;
 uniform vec4 u_kept[4];
 
+${MOAT_SHADE}
 float keepClear(float shown) {
   for (int index = 0; index < 4; index++) {
     if (u_kept[index].w < 1.) continue;
@@ -64,13 +66,18 @@ void main() {
   float distance = dot(v_point - u_place.xyz, u_forward.xyz);
   float shown = keepClear(smoothstep(u_nearFade.x, u_nearFade.y, distance));
   if (shown < 1. && shown <= sieve()) discard;
+  vec3 towardsEye = normalize(u_place.xyz - v_point);
+  if (12.5 < v_picture.z) {
+    vec3 water = moatColour(v_tint, v_look.x, v_picture.x, towardsEye);
+    o_colour = vec4(fieldHaze(water, distance), 1.);
+    return;
+  }
   vec4 paint = texture(u_materials, v_picture);
   vec2 spread = fwidth(v_picture.xy);
   float level = max(0., log2(max(spread.x, spread.y) * 256.));
   if (paint.a * (1. + .22 * level) < .5) discard;
   bool isPlant = v_picture.z < 2.5 || abs(v_picture.z - 5.5) < 1.;
   vec3 facing = normalize(v_facing);
-  vec3 towardsEye = normalize(u_place.xyz - v_point);
   vec3 raw = paint.rgb * v_tint;
   raw *= raw;
   if (!isPlant) facing = roughen(facing, paint.g, level);
@@ -93,6 +100,8 @@ void main() {
   light += vec3(1.5, .24, .03) * heat * u_lava;
   vec3 colour = raw * light;
   float glow = (.5 + 1.3 * NIGHT) * (.55 + .45 * max(dot(facing, towardsEye), 0.));
+  float pane = smoothstep(.45, .8, paint.g) * (.06 + 6.5 * NIGHT);
+  glow = abs(v_picture.z - 11.) < .5 ? pane : glow;
   colour += v_tint * v_tint * v_look.x * glow * (1. + .12 * sin(TIME * 7. + v_point.x));
   o_colour = vec4(fieldHaze(colour, distance), 1.);
 }`

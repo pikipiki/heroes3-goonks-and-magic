@@ -4,7 +4,7 @@ import type {
   BattleSight,
   BattleTroop,
 } from '../../../src/browser/relief/contracts/battle.types.mts'
-import type { SiegeCell } from '../../../src/browser/relief/contracts/siege.types.mts'
+import type { SiegeReading } from '../../../src/browser/relief/contracts/siege.types.mts'
 
 export const PIKEMAN: BattleTroop = {
   name: '1',
@@ -25,17 +25,21 @@ export const DRAGON: BattleTroop = {
   tile: { x: 256, y: 0 },
 }
 
-export const SIEGE_CELLS: readonly SiegeCell[] = [
-  { x: 586, y: 112, part: 6, strength: 2, isOpen: false },
-  { x: 564, y: 154, part: 5, strength: 0, isOpen: true },
-  { x: 520, y: 238, part: -2, strength: 2, isOpen: false },
-  { x: 498, y: 280, part: 4, strength: 1, isOpen: false },
-  { x: 476, y: 322, part: -3, strength: 2, isOpen: false },
-  { x: 520, y: 322, part: 7, strength: 2, isOpen: false },
-  { x: 498, y: 364, part: -2, strength: 2, isOpen: false },
-  { x: 586, y: 532, part: 2, strength: 3, isOpen: false },
-  { x: 630, y: 532, part: 1, strength: 2, isOpen: false },
-]
+export const SIEGE: SiegeReading = {
+  castle: 'castle',
+  strengths: {
+    keep: 2,
+    lowerTower: 2,
+    lowerWall: 2,
+    belowGate: 2,
+    aboveGate: 2,
+    upperWall: 2,
+    upperTower: 2,
+    gate: 2,
+  },
+  hasMoat: true,
+  isGateOpen: false,
+}
 const PICTURE_BYTES = 'data'
 
 export const WHOLE: BattleSight = {

@@ -1,9 +1,16 @@
 import { createChance, FULL_TURN } from './seeded-chance.mjs'
 import { drawLeaves, drawNeedles, drawPalmLeaf } from './leaf-pictures.mjs'
-import { fill, grey, MATERIAL_SIZE as SIZE } from './paper.mjs'
+import {
+  drawBricks,
+  drawCobbles,
+  drawPlanks,
+  drawTiles,
+  drawWater,
+  drawWindow,
+} from './building-pictures.mjs'
+import { fill, grey, MATERIAL_SIZE as SIZE, speckle } from './paper.mjs'
 const HALF = SIZE / 2
 const FIRST_SEED = 5
-const LARGEST = 255
 const BARK = {
   level: 150,
   lines: 130,
@@ -27,7 +34,6 @@ const ROCK = {
   thin: 1,
   wide: 3.4,
 }
-const SPECK = { least: 4, most: 26, opacity: 0.16, darkest: 60 }
 const GRASS = {
   blades: 46,
   spread: 46,
@@ -59,24 +65,6 @@ const REED = {
   headLength: 32,
 }
 const PLAIN = { level: 205, specks: 200 }
-function speckle(paper, chance, count) {
-  const { least, most, opacity, darkest } = SPECK
-  for (let index = 0; index < count; index += 1) {
-    const radius = chance(least, most)
-    paper.fillStyle = grey(chance(darkest, LARGEST), opacity)
-    paper.beginPath()
-    paper.ellipse(
-      chance(0, SIZE),
-      chance(0, SIZE),
-      radius,
-      radius * chance(1 / 2, 1),
-      chance(0, Math.PI),
-      0,
-      FULL_TURN,
-    )
-    paper.fill()
-  }
-}
 function drawBark(paper, chance) {
   const { lines, darkest, lightest, opacity, stride, sway } = BARK
   fill(paper, BARK.level)
@@ -174,6 +162,12 @@ const DRAWINGS = {
   grass: drawGrass,
   reed: drawReeds,
   plain: drawPlain,
+  bricks: drawBricks,
+  tiles: drawTiles,
+  planks: drawPlanks,
+  window: drawWindow,
+  cobbles: drawCobbles,
+  water: drawWater,
 }
 export function drawMaterial(paper, material) {
   paper.clearRect(0, 0, SIZE, SIZE)

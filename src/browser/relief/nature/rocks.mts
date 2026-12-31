@@ -83,7 +83,7 @@ export function drawBoulder(
   { chance, useInk, shape }: LandPen,
   { across, away }: LandSpot,
   { radius, height }: RockSize,
-  flora: Flora,
+  flora: Pick<Flora, 'rock'>,
 ): void {
   const { bump, grain, cutRise, picture, around, along } = BOULDER
   const start = chance(0, LARGEST_SEED)
@@ -149,7 +149,7 @@ function drawCliffPart(
   { chance, useInk, shape }: LandPen,
   { across, away }: LandSpot,
   { radius, height }: RockSize,
-  flora: Flora,
+  flora: Pick<Flora, 'rock'>,
 ): void {
   const { around, along, picture, roof } = CLIFF
   const { bump, grain } = CLIFF_FORM
@@ -233,7 +233,7 @@ export function drawCliff(
   brush: LandPen,
   spot: LandSpot,
   size: RockSize,
-  flora: Flora,
+  flora: Pick<Flora, 'rock'>,
 ): void {
   const { chance } = brush
   const { radius, height } = size

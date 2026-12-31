@@ -11,8 +11,6 @@ import { dotVector } from '../nature/vectors.mjs'
 import { battleLightAt, spellLamps } from './battle-light.mjs'
 import { createBattlePasses } from './battle-passes.mjs'
 import { packTroops, showTroops } from './battle-troops.mjs'
-import { packPieces, showPieces } from './siege-drawing.mjs'
-import { isBehindWall, siegePieces } from './siege-pieces.mjs'
 import type {
   BattlePainterOptions,
   TroopOpacities,
@@ -28,6 +26,7 @@ import type {
 import type {
   CameraFrame,
   DayLight,
+  Lamp,
   ReliefQuality,
   SceneMoment,
   ScreenPoint,
@@ -38,6 +37,12 @@ const FOCUS_HEIGHT = 30
 const SHARP_SPAN = 0.4
 const KEPT_HEIGHT = 34
 const KEPT_RADIUS = 46
+const TORCH_NIGHT = 0.3
+const GATE_TORCH: Lamp = {
+  place: [464, 70, 323],
+  reach: 300,
+  colour: [3.6, 1.7, 0.5],
+}
 const RAYS = { spread: 0.8, height: 1.05 }
 
 function keptPlace({ foot }: BattleTroop): KeptPlace {
@@ -91,15 +96,11 @@ export function createBattlePainter(
       isSiege,
     })
     const light = battleLightAt(weekHour(reading.weekday), kind, isSiege)
-    const lamps = spellLamps(reading.effectPixels)
+    const spells = spellLamps(reading.effectPixels)
+    const isTorchLit = isSiege && light.night > TORCH_NIGHT
+    const lamps = isTorchLit ? [...spells, GATE_TORCH] : spells
     const standing = [...troops, ...(reading.scenery?.pieces ?? [])]
     const shown = showTroops(standing, kept, camera, opacities, elapsed)
-    const cells = reading.siege?.cells ?? []
-    const beyond = shown.filter(({ troop }) => isBehindWall(troop.foot, cells))
-    const near = shown.filter((troop) => !beyond.includes(troop))
-    const hidden = troops.filter(({ foot }) => isBehindWall(foot, cells))
-    const walls = reading.siege ? siegePieces(cells) : []
-    const fort = showPieces(walls, hidden, kept, camera, opacities, elapsed)
     const isHigh = quality === 'high'
 
     const fighting = troops.filter(({ name }) => kept.includes(name))
@@ -108,7 +109,7 @@ export function createBattlePainter(
     const land = {
       target,
       kind,
-      isSiege,
+      siege: reading.siege,
       isHigh,
       camera,
       kept: fighting.map(keptPlace),
@@ -116,11 +117,7 @@ export function createBattlePainter(
 
     onCamera(camera)
     sendScene({ camera, light, lamps, time, isHigh })
-    drawBattle(targets.scene, reading, light, land, {
-      beyond: packTroops(beyond, camera),
-      near: packTroops(near, camera),
-      fort: packPieces(fort),
-    })
+    drawBattle(targets.scene, reading, light, land, packTroops(shown, camera))
     drawFinish(targets, {
       night: light.night,
       sunColour: light.sunColour,
