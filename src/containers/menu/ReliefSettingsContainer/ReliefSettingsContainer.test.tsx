@@ -15,7 +15,9 @@ beforeEach(() => {
 it('starts with the 3D display off', () => {
   render(<ReliefSettingsContainer isSupported />)
 
-  expect(screen.getByRole('combobox')).toHaveTextContent('Off')
+  expect(screen.getByRole('combobox', { name: /Display/u })).toHaveTextContent(
+    'Off',
+  )
 })
 
 it('saves the chosen display and asks the phone for its tilt', async () => {
@@ -26,12 +28,14 @@ it('saves the chosen display and asks the phone for its tilt', async () => {
   vi.stubGlobal('DeviceOrientationEvent', tiltEvent)
   render(<ReliefSettingsContainer isSupported />)
 
-  await user.click(screen.getByRole('combobox'))
+  await user.click(screen.getByRole('combobox', { name: /Display/u }))
   await user.click(screen.getByRole('option', { name: 'High 3D' }))
 
   expect(reliefPreferences().choice).toBe('high')
   expect(requestPermission).toHaveBeenCalledOnce()
-  expect(screen.getByRole('combobox')).toHaveTextContent('High 3D')
+  expect(screen.getByRole('combobox', { name: /Display/u })).toHaveTextContent(
+    'High 3D',
+  )
 })
 
 it('returns to the usual display without asking for the tilt', async () => {
@@ -43,7 +47,7 @@ it('returns to the usual display without asking for the tilt', async () => {
   saveReliefPreferences({ ...reliefPreferences(), choice: 'light' })
   render(<ReliefSettingsContainer isSupported />)
 
-  await user.click(screen.getByRole('combobox'))
+  await user.click(screen.getByRole('combobox', { name: /Display/u }))
   await user.click(screen.getByRole('option', { name: 'Off' }))
 
   expect(reliefPreferences().choice).toBe('off')

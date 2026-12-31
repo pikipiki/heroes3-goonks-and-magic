@@ -1,4 +1,5 @@
 import { fitBattleDetail } from './battle-dual-geometry.mjs'
+import { mapRelief } from './shown-map-relief.mjs'
 const zoomLimits = { least: 0.5, most: 4 }
 const portraitScale = { least: 0.8, most: 1.4, width: 320, height: 420 }
 const followSpeed = 0.28
@@ -16,7 +17,7 @@ export function mapZoom({ width, height }, region, zoom, landscape) {
     ),
   )
   const scale = landscape ? Math.max(across, down) : portrait
-  return (zoom * scale) / Math.min(across, down)
+  return mapRelief.zoomFor(zoom * scale, Math.min(across, down))
 }
 export function followTarget(camera, target, still) {
   if (!camera) return { ...target }

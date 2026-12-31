@@ -1,3 +1,4 @@
+import { mapRelief } from './shown-map-relief.mjs'
 import {
   localPointer,
   sameTouchGeometry,
@@ -128,7 +129,11 @@ function drag(
   if (!canDrag()) return
 
   gesture.last = point
-  if (gesture.moved) onDrag(point.x - last.x, point.y - last.y)
+  if (gesture.moved) {
+    const distance = mapRelief.drag(last, point)
+
+    onDrag(distance.x, distance.y)
+  }
 }
 
 function move(session: TouchSession, event: PointerEvent) {
@@ -165,7 +170,9 @@ function lift(session: TouchSession, event: PointerEvent) {
   }
 
   session.gesture = null
-  if (!gesture.moved) options.onTap(point, Date.now() - gesture.time > holdTime)
+  if (!gesture.moved) {
+    mapRelief.tapAt(point, Date.now() - gesture.time > holdTime, options)
+  }
 }
 
 export function connectSceneGestures(

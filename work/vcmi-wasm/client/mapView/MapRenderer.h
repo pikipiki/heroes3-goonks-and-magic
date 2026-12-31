@@ -84,10 +84,12 @@ class MapRendererObjects
 
 	std::shared_ptr<IImage> getImageToRender(const IMapRendererContext & context, const CGObjectInstance * obj, const std::shared_ptr<CAnimation> & animation) const;
 
+	void colorForOwner(const CGObjectInstance * object, IImage & image) const;
 	void renderImage(IMapRendererContext & context, Canvas & target, const int3 & coordinates, const CGObjectInstance * object, const std::shared_ptr<IImage> & image);
 	void renderObject(IMapRendererContext & context, Canvas & target, const int3 & coordinates, const CGObjectInstance * obj);
 
 public:
+	std::vector<std::shared_ptr<IImage>> imagesOf(const IMapRendererContext & context, const CGObjectInstance & object);
 	uint8_t checksum(IMapRendererContext & context, const int3 & coordinates);
 	void renderTile(IMapRendererContext & context, Canvas & target, const int3 & coordinates);
 };
@@ -129,6 +131,8 @@ class MapRendererPath
 public:
 	MapRendererPath();
 
+	std::shared_ptr<IImage> imageAt(IMapRendererContext & context, const int3 & coordinates);
+
 	uint8_t checksum(IMapRendererContext & context, const int3 & coordinates);
 	void renderTile(IMapRendererContext & context, Canvas & target, const int3 & coordinates);
 };
@@ -163,6 +167,10 @@ class MapRenderer
 
 public:
 	using TileChecksum = std::array<uint8_t, 8>;
+
+	void renderGround(IMapRendererContext & context, Canvas & target, const int3 & coordinates);
+	std::vector<std::shared_ptr<IImage>> objectImages(const IMapRendererContext & context, const CGObjectInstance & object);
+	std::shared_ptr<IImage> pathImage(IMapRendererContext & context, const int3 & coordinates);
 
 	TileChecksum getTileChecksum(IMapRendererContext & context, const int3 & coordinates);
 

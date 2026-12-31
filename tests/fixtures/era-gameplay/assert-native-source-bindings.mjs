@@ -20,6 +20,10 @@ const storageArchive = {
   path: 'outputs/vcmi-wasm-goonk-0.4.337-storage-bridges.tar.gz',
   sha256: 'c5f379a60b8d5753f349373ed93f6267ffd4552c13b53f2601bdf29a380e6918',
 }
+const reliefArchive = {
+  path: 'outputs/vcmi-wasm-goonk-0.4.338-map-relief.tar.gz',
+  sha256: '07ff5a1d0aaf998514394c34ce72c8614316e550b3e64b3688867bcb3698127c',
+}
 const MAX_ARCHIVE_BYTES = 64 * 1024 * 1024
 
 function archiveBytes(file) {
@@ -206,6 +210,11 @@ function assertCurrentEngineArchives() {
     storageArchive.sha256,
     storageArchive.path,
   )
+  assert.equal(
+    sha256(archiveBytes(reliefArchive.path)),
+    reliefArchive.sha256,
+    reliefArchive.path,
+  )
 }
 
 export function assertNativeSourceBindings(bindings) {
@@ -263,9 +272,9 @@ export function assertNativeSourceBindings(bindings) {
     }
 
     const source = bytes.toString('utf8')
-    assert.equal(source.split(storageArchive.path).length, 2, file)
+    assert.equal(source.split(reliefArchive.path).length, 2, file)
     const historicalSource = source.replace(
-      storageArchive.path,
+      reliefArchive.path,
       archiveUpgrade.previous,
     )
     assert.equal(sha256(historicalSource), hash, file)

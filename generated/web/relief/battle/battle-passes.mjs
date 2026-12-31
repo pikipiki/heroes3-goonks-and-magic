@@ -1,8 +1,9 @@
 import { createNoisePicture } from '../graphics/noise-picture.mjs'
 import { createProgram } from '../graphics/programs.mjs'
+import { createSpriteList } from '../graphics/sprite-list.mjs'
 import { createPicture, drawInto, readPicture } from '../graphics/textures.mjs'
 import { createLiveTexture } from './live-texture.mjs'
-import { createTroopList } from './troop-list.mjs'
+import { NUMBERS_PER_TROOP } from './battle-troops.mjs'
 import {
   BATTLE_EFFECT_SHADER,
   BATTLE_GROUND_SHADER,
@@ -26,7 +27,7 @@ export function createBattlePasses({ context, drawSquare }) {
   const effect = createProgram(context, BATTLE_EFFECT_SHADER)
   const troop = createProgram(context, TROOP_SHADER)
   const shadow = createProgram(context, TROOP_SHADOW_SHADER)
-  const list = createTroopList(context)
+  const list = createSpriteList(context, NUMBERS_PER_TROOP)
   const wrap = context.MIRRORED_REPEAT
   const landscape = createLiveTexture(context, { mipmaps: true, wrap })
   const obstacles = createLiveTexture(context)

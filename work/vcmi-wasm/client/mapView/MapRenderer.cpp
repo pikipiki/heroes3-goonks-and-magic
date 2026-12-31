@@ -505,6 +505,32 @@ std::shared_ptr<IImage> MapRendererObjects::getImageToRender(const IMapRendererC
 	return animation->getImage(frameIndex, groupIndex);
 }
 
+void MapRendererObjects::colorForOwner(const CGObjectInstance * object, IImage & image) const
+{
+	if (object->ID != Obj::HERO) // heroes use separate image with flag instead of player-colored palette
+	{
+		if (object->getOwner().isValidPlayer())
+			image.setOverlayColor(graphics->playerColors[object->getOwner().getNum()]);
+
+		if (object->getOwner() == PlayerColor::NEUTRAL)
+			image.setOverlayColor(graphics->neutralColor);
+	}
+}
+
+std::vector<std::shared_ptr<IImage>> MapRendererObjects::imagesOf(const IMapRendererContext & context, const CGObjectInstance & object)
+{
+	std::vector<std::shared_ptr<IImage>> found;
+	for(const auto & animation : {getBaseAnimation(&object), getFlagAnimation(&object), getOverlayAnimation(&object)})
+	{
+		const auto image = getImageToRender(context, &object, animation);
+		if(!image)
+			continue;
+		colorForOwner(&object, *image);
+		found.push_back(image);
+	}
+	return found;
+}
+
 void MapRendererObjects::renderImage(IMapRendererContext & context, Canvas & target, const int3 & coordinates, const CGObjectInstance * object, const std::shared_ptr<IImage>& image)
 {
 	if(!image)
@@ -516,14 +542,7 @@ void MapRendererObjects::renderImage(IMapRendererContext & context, Canvas & tar
 		return;
 
 	image->setAlpha(transparency);
-	if (object->ID != Obj::HERO) // heroes use separate image with flag instead of player-colored palette
-	{
-		if (object->getOwner().isValidPlayer())
-			image->setOverlayColor(graphics->playerColors[object->getOwner().getNum()]);
-
-		if (object->getOwner() == PlayerColor::NEUTRAL)
-			image->setOverlayColor(graphics->neutralColor);
-	}
+	colorForOwner(object, *image);
 
 	Point offsetPixels = context.objectImageOffset(object->id, coordinates);
 
@@ -753,6 +772,14 @@ void MapRendererPath::renderTile(IMapRendererContext & context, Canvas & target,
 		target.draw(pathNodes->getImage(imageID), Point(0,0));
 }
 
+std::shared_ptr<IImage> MapRendererPath::imageAt(IMapRendererContext & context, const int3 & coordinates)
+{
+	const auto index = selectImage(context, coordinates);
+	if(index >= pathNodes->size() || !settings["adventure"]["showMovePath"].Bool())
+		return nullptr;
+	return pathNodes->getImage(index);
+}
+
 size_t MapRendererPath::selectImage(IMapRendererContext & context, const int3 & coordinates)
 {
 	const auto & functor = [&](const CGPathNode & node)
@@ -792,6 +819,25 @@ size_t MapRendererPath::selectImage(IMapRendererContext & context, const int3 & 
 uint8_t MapRendererPath::checksum(IMapRendererContext & context, const int3 & coordinates)
 {
 	return selectImage(context, coordinates) & 0xff;
+}
+
+void MapRenderer::renderGround(IMapRendererContext & context, Canvas & target, const int3 & coordinates)
+{
+	rendererTerrain.renderTile(context, target, coordinates);
+	if(context.showRivers())
+		rendererRiver.renderTile(context, target, coordinates);
+	if(context.showRoads())
+		rendererRoad.renderTile(context, target, coordinates);
+}
+
+std::vector<std::shared_ptr<IImage>> MapRenderer::objectImages(const IMapRendererContext & context, const CGObjectInstance & object)
+{
+	return rendererObjects.imagesOf(context, object);
+}
+
+std::shared_ptr<IImage> MapRenderer::pathImage(IMapRendererContext & context, const int3 & coordinates)
+{
+	return rendererPath.imageAt(context, coordinates);
 }
 
 MapRenderer::TileChecksum MapRenderer::getTileChecksum(IMapRendererContext & context, const int3 & coordinates)

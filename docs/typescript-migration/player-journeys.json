@@ -456,6 +456,11 @@
         "web/scene-camera.mjs",
         "web/battle-marks.mjs",
         "web/scene-overview.mjs",
+        "web/map-relief.mjs",
+        "web/map-relief-reading.mjs",
+        "web/map-relief-taps.mjs",
+        "web/map-relief-touch.mjs",
+        "web/shown-map-relief.mjs",
         "web/scene-gestures.mjs",
         "web/battle-point-choice.mjs",
         "web/battle-presses.mjs",
@@ -1484,7 +1489,11 @@
     {
       "name": "Choisir l’affichage 3D des villes",
       "area": "Menu du jeu et réglages",
-      "code": ["web/relief-preferences.mjs", "web/relief-device.mjs"],
+      "code": [
+        "web/relief-preferences.mjs",
+        "web/relief-device.mjs",
+        "web/map-view-preferences.mjs"
+      ],
       "success": {
         "proof": [
           {

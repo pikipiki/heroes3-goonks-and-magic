@@ -3878,3 +3878,18 @@ l’ordinateur n’avait pas pu finir son trajet. Les étapes refusées, relanc�
 sans changer le code, passent. La preuve de couverture de `pages.yml` pointe
 sur ce contrôle. Prochaine action : vérifier la publication Pages, puis tester
 et contrôler la carte en 3D, déjà essayée dans une vraie partie sur le Mac.
+
+Carte en 3D (R07 et R08), relais du 31 décembre. Le moteur 0.4.338 ajoute
+`MapReliefPublisher` : il envoie le sol, les objets, le chemin et les cases vues,
+seulement quand la 3D de la carte est allumée. `MobileBridge.cpp` ne change pas.
+La page dessine la carte dans `src/browser/relief/map/`. Un toucher ou un
+glissement est ramené à la carte habituelle, donc les ordres restent les mêmes.
+Réglages ajoutés : terres inconnues en nuages, noir ou ciel étoilé, et hauteur
+de la vue basse, moyenne ou presque de dessus.
+
+Essayé dans de vraies parties sur le Mac avec Chrome : déplacement, zoom, jours
+de la semaine, retour d’une ville et d’un combat, sous-sol, paysage, 60 images
+par seconde. 3D éteinte, aucun fichier 3D n’est demandé et le moteur n’envoie
+rien. Réussis sur le Mac : types, linter, 785 tests, couverture complète des
+modules de la carte, contrôle C++ avec ASan et UBSan. Non essayé sur un vrai
+téléphone ni dans Safari. Prochaine action : contrôles GitHub, puis publication.

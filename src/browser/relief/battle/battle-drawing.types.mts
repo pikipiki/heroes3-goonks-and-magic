@@ -10,11 +10,6 @@ export interface LiveTexture {
   readonly send: (live: LivePicture) => void
 }
 
-export interface TroopList {
-  readonly fill: (numbers: Float32Array) => void
-  readonly draw: () => void
-}
-
 export type DrawBattle = (
   target: RenderTarget,
   reading: BattleReading,

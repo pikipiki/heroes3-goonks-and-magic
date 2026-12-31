@@ -84,6 +84,8 @@ declare global {
             action: number,
           ) => void
           readonly _vcmiMobilePan?: (right: number, down: number) => void
+          readonly _vcmiMapRelief?: (wanted: number) => void
+          readonly _vcmiMapReliefAck?: () => void
           readonly _vcmiJoinHostedMatch?: () => void
           readonly goonkTemporaryStorage?: boolean
           readonly _vcmiMobileHillFort?: HillFortCommand
@@ -131,6 +133,7 @@ declare global {
   var goonkHeroIconAtlas: HTMLCanvasElement | undefined
   var goonkMinimapAtlas: HTMLCanvasElement | undefined
   var goonkMinimapLevel: number | undefined
+  var goonkMapRelief: ArrayBuffer[] | undefined
   var goonkMobileActive: boolean | undefined
   var goonkMobileState: (NativeWindow & { readonly mode: string }) | undefined
   var goonkPortraitAtlas: HTMLCanvasElement | undefined

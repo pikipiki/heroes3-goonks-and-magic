@@ -12,7 +12,7 @@ function overlapUpward(coverBox, hiddenBox) {
   const bottomEdge = Math.min(coverBox.bottom, hiddenBox.bottom)
   return bottomEdge - topEdge
 }
-function coversBox(coverBox, hiddenBox) {
+export function coversBox(coverBox, hiddenBox) {
   if (coverBox.distance >= hiddenBox.distance) {
     return false
   }

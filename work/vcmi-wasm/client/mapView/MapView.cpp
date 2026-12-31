@@ -11,6 +11,7 @@
 #include "StdInc.h"
 #include "MapView.h"
 
+#include "MapReliefPublisher.h"
 #include "MapViewActions.h"
 #include "MapViewCache.h"
 #include "MapViewController.h"
@@ -94,6 +95,7 @@ void MapView::tick(uint32_t msPassed)
 		postSwipe(msPassed);
 
 	BasicMapView::tick(msPassed);
+	relief->publish(tilesCache->getRenderer(), controller->getContext(), *model);
 }
 
 void MapView::show(Canvas & to)
@@ -143,6 +145,7 @@ void MapView::paintExchangeMarkers(Canvas & to, const std::vector<int3> & tiles)
 
 MapView::MapView(const Point & offset, const Point & dimensions)
 	: BasicMapView(offset, dimensions)
+	, relief(std::make_unique<MapReliefPublisher>())
 {
 	OBJECT_CONSTRUCTION;
 	actions = std::make_shared<MapViewActions>(*this, model);
@@ -151,6 +154,8 @@ MapView::MapView(const Point & offset, const Point & dimensions)
 	// catch min 6 frames
 	postSwipeCatchIntervalMs = std::max(100, static_cast<int>(6.0 * 1000.0 * (1.0 / settings["video"]["targetfps"].Float())));
 }
+
+MapView::~MapView() = default;
 
 void MapView::onMapLevelSwitched()
 {

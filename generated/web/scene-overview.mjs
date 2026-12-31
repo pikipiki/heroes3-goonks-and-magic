@@ -1,4 +1,5 @@
 import { paintMapOverview } from './map-overview.mjs'
+import { mapRelief } from './shown-map-relief.mjs'
 const engineSize = { width: 800, height: 600 }
 const town = { width: 800, height: 374 }
 const mapPicture = { width: 240, height: 240 }
@@ -30,6 +31,9 @@ export function paintTownPicture(ctx, original, layout) {
   )
 }
 export function paintScene(ctx, original, layout) {
+  if (mapRelief.follow(ctx.canvas, layout) === 'relief') {
+    return
+  }
   const across = original.width / engineSize.width
   const down = original.height / engineSize.height
   ctx.drawImage(
