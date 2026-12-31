@@ -4976,3 +4976,5 @@ Signalé par Franky le 31 décembre à 21 h 31 UTC, sur Huawei P30 Pro et sur iP
 - Reste : contrôle complet sur GitHub, publication, vérification en ligne.
 
 Le contrôle de `00fce9531` s'est arrêté sur `infer-mechanical-assignments` et `infer-mechanical-type-imports`, sans rapport avec la 3D. Sur GitHub, avec la mesure de couverture, chacun de leurs tests prend 16 à 22 secondes pour une limite de 20. Le délai de sécurité de Vitest passe à 60 secondes. Aucune assertion ne change.
+
+[Contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53050555215) sur `a85087377`, couverture épinglée. Une comparaison d'écrans figée sur un téléchargement de GitHub a été relancée seule. Reste : publication et vérification en ligne.
