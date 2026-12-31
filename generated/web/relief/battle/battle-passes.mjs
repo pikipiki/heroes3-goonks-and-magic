@@ -3,6 +3,7 @@ import { createProgram } from '../graphics/programs.mjs'
 import { createSpriteList } from '../graphics/sprite-list.mjs'
 import { createPicture, drawInto, readPicture } from '../graphics/textures.mjs'
 import { createLiveTexture } from './live-texture.mjs'
+import { createSiegePasses } from './siege-passes.mjs'
 import { NUMBERS_PER_TROOP } from './battle-troops.mjs'
 import {
   BATTLE_EFFECT_SHADER,
@@ -22,12 +23,15 @@ export function battleShadow({ towardsSun, night }) {
   const { day: byDay, night: atNight } = SHADOW_DARKNESS
   return [-across * stretch, -away * stretch, byDay + (atNight - byDay) * night]
 }
-export function createBattlePasses({ context, drawSquare }) {
+export function createBattlePasses(graphics) {
+  const { context, drawSquare } = graphics
   const ground = createProgram(context, BATTLE_GROUND_SHADER)
   const effect = createProgram(context, BATTLE_EFFECT_SHADER)
   const troop = createProgram(context, TROOP_SHADER)
   const shadow = createProgram(context, TROOP_SHADOW_SHADER)
-  const list = createSpriteList(context, NUMBERS_PER_TROOP)
+  const beyond = createSpriteList(context, NUMBERS_PER_TROOP)
+  const near = createSpriteList(context, NUMBERS_PER_TROOP)
+  const siege = createSiegePasses(graphics)
   const wrap = context.MIRRORED_REPEAT
   const landscape = createLiveTexture(context, { mipmaps: true, wrap })
   const obstacles = createLiveTexture(context)
@@ -67,18 +71,26 @@ export function createBattlePasses({ context, drawSquare }) {
     bind(program, 'u_creatures', UNITS.creatures, creatures)
     context.uniform2f(program.locate('u_sheet'), width, height)
   }
-  return (target, reading, light, troops) => {
+  return (target, reading, light, sprites) => {
+    const cast = battleShadow(light)
     sendPictures(reading)
-    list.fill(troops)
+    beyond.fill(sprites.beyond)
+    near.fill(sprites.near)
     drawInto(context, target)
     drawGround()
     context.enable(context.BLEND)
     context.blendFunc(context.ONE, context.ONE_MINUS_SRC_ALPHA)
+    siege.fill(reading.siege, sprites.fort)
+    siege.drawShadows(cast)
     drawTroops(shadow, reading)
-    context.uniform3f(shadow.locate('u_cast'), ...battleShadow(light))
-    list.draw()
+    context.uniform3f(shadow.locate('u_cast'), ...cast)
+    beyond.draw()
+    near.draw()
     drawTroops(troop, reading)
-    list.draw()
+    beyond.draw()
+    siege.draw()
+    drawTroops(troop, reading)
+    near.draw()
     if (reading.effects) {
       context.useProgram(effect.program)
       bind(effect, 'u_effects', 0, effects)

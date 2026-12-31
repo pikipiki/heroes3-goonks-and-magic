@@ -46,6 +46,10 @@ export function createSpriteList(
   }
 
   function draw(): void {
+    if (count === 0) {
+      return
+    }
+
     context.bindVertexArray(list)
     context.drawArraysInstanced(context.TRIANGLE_STRIP, 0, CORNERS, count)
   }

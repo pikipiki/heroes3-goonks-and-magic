@@ -23761,5 +23761,92 @@
     "evidence": "src/containers/menu/MapViewSettingsContainer/MapViewSettingsContainer.test.tsx",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "generated/web/relief/battle/shaders/siege-shaders.mjs": {
+    "evidence": "src/browser/relief/battle/shaders/siege-shaders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/battle/siege-drawing.mjs": {
+    "evidence": "src/browser/relief/battle/siege-drawing.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/battle/siege-passes.mjs": {
+    "evidence": "src/browser/relief/battle/siege-passes.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/battle/siege-pieces.mjs": {
+    "evidence": "src/browser/relief/battle/siege-pieces.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-siege-space.mjs": {
+    "evidence": "src/browser/battle-siege-space.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/battle/shaders/siege-shaders.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/battle/siege-drawing.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/battle/siege-passes.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/battle/siege-pieces.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-siege-space.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "tests/quality/relief-siege.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "generated/web/battle-siege-reading.mjs": {
+    "evidence": "src/browser/battle-siege-reading.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-siege-sheet.mjs": {
+    "evidence": "src/browser/battle-siege-sheet.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/battle-siege-reading.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-siege-sheet.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "tests/quality/battle-siege-reading.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   }
 }

@@ -208,7 +208,7 @@ it('shows the usual field when the 3D takes too long', () => {
   expect(relief.follow(view)).toEqual({ view: 'flat' })
 })
 
-it('keeps sieges and missing pictures in the usual view', () => {
+it('keeps missing walls and pictures in the usual view', () => {
   const { view, relief, load } = openRelief()
   const wall = { hex: 5, x: 102, y: 280, siegeWall: true }
   const siege = { ...STATE, battleCells: [wall] }

@@ -3903,3 +3903,31 @@ précontrôle et le contrôle complet de la carte, puis publier.
 Le [contrôle complet 52912755079](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52912755079) de la carte est vert sur `3f7dca7a8`,
 1243 modules couverts. La preuve de couverture de `pages.yml` pointe sur ce
 contrôle. Prochaine action : vérifier la publication Pages, puis les sièges.
+
+La carte en 3D est [en ligne](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52915536174) sur `b046964bc` : 635 fichiers servis
+identiques, vraie partie démarrée sur le site et [essai iPhone](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52919121420) réussi.
+
+Sièges en 3D (R10), relais du 31 décembre. Le moteur ne change pas : la page lit
+les cases de mur et les dessins de fortification qu’il donne déjà.
+`battle-siege-sheet.mts` redresse la pierre du mur de chaque ville,
+`siege-pieces.mts` place murs, tours, porte et donjon sur les cases, et
+`siege-passes.mts` les dessine entre les défenseurs et les assaillants. Un mur
+touché s’abîme, un mur détruit ouvre une brèche, la porte ouverte ou tombée
+devient un pont. Un mur qui cache la troupe active devient transparent.
+
+Essayé sur le Mac dans de vrais sièges des neuf villes d’origine et de la ville
+Goonk : catapulte, brèches, porte tombée, tours en ruine, simple fort, qualité
+légère. 3D éteinte, le siège garde son dessin d’avant. Les douves ne sont pas
+dessinées, comme dans la vue actuelle. Non essayé sur un vrai téléphone.
+Prochaine action : contrôles GitHub, puis publication.
+
+Première qualification des sièges refusée : le jeu ne démarrait plus sans
+connexion. `battle-siege-sheet.mts`, chargé par tous, lisait un module du dossier
+`relief/`, que l’installation hors connexion laisse de côté. Défaut reproduit sur
+le Mac, constantes déplacées dans `battle-siege-space.mts`. Un test refuse
+désormais qu’un module installé importe un fichier de `relief/`.
+
+Le [contrôle complet 52933728769](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52933728769) des sièges est vert sur `e21ee3bfb`,
+1250 modules couverts. La preuve de couverture de `pages.yml` pointe sur ce
+contrôle. Prochaine action : vérifier la publication Pages, puis le combat en
+paysage.

@@ -35,6 +35,9 @@ export function createSpriteList(context, numbersPerSprite) {
     context.bufferData(kind, numbers, context.DYNAMIC_DRAW)
   }
   function draw() {
+    if (count === 0) {
+      return
+    }
     context.bindVertexArray(list)
     context.drawArraysInstanced(context.TRIANGLE_STRIP, 0, CORNERS, count)
   }

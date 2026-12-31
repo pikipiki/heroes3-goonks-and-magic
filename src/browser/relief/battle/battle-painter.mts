@@ -9,6 +9,8 @@ import { battleCamera } from './battle-camera.mjs'
 import { battleLightAt, spellLamps } from './battle-light.mjs'
 import { createBattlePasses } from './battle-passes.mjs'
 import { packTroops, showTroops } from './battle-troops.mjs'
+import { packPieces, showPieces } from './siege-drawing.mjs'
+import { isBehindWall, siegePieces } from './siege-pieces.mjs'
 import type {
   BattlePainterOptions,
   TroopOpacities,
@@ -61,11 +63,22 @@ export function createBattlePainter(
     const light = battleLightAt(weekHour(reading.weekday))
     const lamps = spellLamps(reading.effectPixels)
     const shown = showTroops(troops, kept, camera, opacities, elapsed)
+    const cells = reading.siege?.cells ?? []
+    const beyond = shown.filter(({ troop }) => isBehindWall(troop.foot, cells))
+    const near = shown.filter((troop) => !beyond.includes(troop))
+    const hidden = beyond.map(({ troop }) => troop)
+    const guarded = hidden.filter(({ name }) => kept.includes(name))
+    const pieces = reading.siege ? siegePieces(cells) : []
+    const fort = showPieces(pieces, guarded, camera, opacities, elapsed)
     const isHigh = quality === 'high'
 
     onCamera(camera)
     sendScene({ camera, light, lamps, time, isHigh })
-    drawBattle(targets.scene, reading, light, packTroops(shown))
+    drawBattle(targets.scene, reading, light, {
+      beyond: packTroops(beyond),
+      near: packTroops(near),
+      fort: packPieces(fort),
+    })
     drawFinish(targets, {
       night: light.night,
       sunColour: light.sunColour,

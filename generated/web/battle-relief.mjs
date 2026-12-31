@@ -1,9 +1,6 @@
 import { createBattleReliefMarks } from './battle-relief-marks.mjs'
-import {
-  battlePicturesOf,
-  troopOf,
-  weekdayOf,
-} from './battle-relief-reading.mjs'
+import { battlePicturesOf, troopOf } from './battle-relief-reading.mjs'
+import { createSiegeReading } from './battle-siege-reading.mjs'
 import { createBattleZoom } from './battle-relief-zoom.mjs'
 import {
   RELIEF_PREFERENCE_EVENT,
@@ -53,6 +50,7 @@ export function createBattleRelief(load = loadBattles) {
   let reading
   let unseen = 0
   const wait = createOpeningWait()
+  const fort = createSiegeReading()
   function read() {
     unseen += 1
     if (unseen > FORGOTTEN_AFTER) {
@@ -86,13 +84,14 @@ export function createBattleRelief(load = loadBattles) {
   globalThis.window?.addEventListener(RELIEF_PREFERENCE_EVENT, changePreference)
   function warm() {
     wait.forget()
+    fort.forget()
     zoom.reset()
     if (quality) {
       host.prepare(HOST_NAME, { quality, read })
     }
   }
   function follow(view) {
-    const pictures = battlePicturesOf(view)
+    const pictures = battlePicturesOf(view, fort.read(view.state))
     if (!quality || !pictures) {
       host.rest()
       return { view: 'flat' }
@@ -105,7 +104,6 @@ export function createBattleRelief(load = loadBattles) {
       ...pictures,
       troops,
       kept: view.fighting.map(String),
-      weekday: weekdayOf(view),
       marks: marks(view.state, view.selected),
       zoom: zoom.next(),
     }
