@@ -56,6 +56,51 @@ Node et 7 912 assertions Playwright sur Chromium et WebKit. Les sept suites de c
 d’échange de héros conservent 44 cas et 267 assertions. Cinq suites de notifications
 conservent leurs 19 cas et 262 assertions.
 
+## 31 décembre 2026 à 12 h 09 — reprise Claude, point des 10 %
+
+Codex a consigné la mesure dans la fiche locale de reprise.
+Actualiser cette fiche à 5 %, 3 %, 2 % et 1 % si ces seuils sont observés.
+À 5 %, figer le code. À partir de 3 %, ne faire que préserver le relais
+et les éventuels résultats tardifs. Si plusieurs seuils passent entre deux
+lectures, consigner la dernière mesure réelle. Ne pas attendre la coupure.
+
+**Reprendre le code sur `migration/p08-p09-apres-qualification-150-261231`**
+au commit `635623bd9123166398b5c326e7301ebaebe80272`. Cette fiche se
+trouve sur `relay/zero-js-261229`. Le lot en cours ajoute 74 conversions
+à `3f782cffc`, avec 526 JS actifs restants et 1 063 gelés intacts.
+Les entrées suivantes détaillent chaque étape. Pour le delta complet,
+lancer `git diff --stat 3f782cffc 635623bd9`. Aucun changement suivi
+en attente dans le checkout du lot. Préserver les liens node_modules.
+Le checkout de départ contient du travail 3D à laisser intact.
+
+1. Vérifier en premier l’exécution DeepSeek `52952675699`, en cours
+   à 12 h 09 pour les 20 fichiers de helpers 07. Vérifier le pilote et les
+   résultats locaux avant toute relance, y compris les deux corrections
+   automatiques. Ne pas rejouer un envoi enregistré. La reprise détaillée
+   sur le Mac est dans `/private/tmp/goonk-reprise-claude-261231-SnQrI3/REPRISE.md`.
+   La récupération locale des annotations fonctionne sans appel réseau.
+   Sur les 22 refus AST des trois passes outils 06, elle a rétabli
+   18 propositions, toutes encore refusées par TypeScript. Aucun doublon
+   à compter avec le seul outil accepté du groupe.
+2. Finir le rejeu de `wog-four-lots-wizardry` et `wog-four-lots-loot`.
+   Le pilote `wog-four-lots-classic-native-e2e.mjs` en Chromium a réussi
+   en JS avec `GOONK_CASES=wizardry-scroll` puis `en`, 8 et 60 assertions.
+   Exiger les mêmes résultats en TypeScript. Les trois essais de compagnon
+   (magie, perte, dégâts) sont conservés hors Git, 20 assertions JS vertes.
+   Typage strict réussi mais huit ordres moteur numériques refusés au lint.
+   Aucun de ces cinq fichiers ne compte encore dans les 74.
+3. Poursuivre P08/P09 par groupes de 20 tant que le seuil de 10 réussites
+   n’est pas atteint, puis 50. Huit en parallèle, deux corrections maximum.
+   Conserver le registre partagé et les workflows. Ne pas intervenir sur
+   la 3D. Regrouper 150 à 200 conversions par qualification et publication.
+4. Le lot précédent de 150 est qualifié (`52896914340`) et le correctif
+   OPFS `03c3d3b81` aussi (`52874274741`). Les références de couverture
+   dans Pages bloquent leur publication. Ne pas les modifier sans accord.
+   Revalider le code exact après intégration avec main, puis Pages et Safari.
+   Le relais Node préparé reste hors ligne. Finir les commentaires actifs,
+   C01 à C04, puis P10. Les six lots d’architecture attendent leur clôture
+   et leur publication verte sur main.
+
 ## 31 décembre 2026 — trois parcours et comptage Storybook
 
 Le lot est poussé et vérifié sur GitHub au commit 635623bd9123166398b5c326e7301ebaebe80272.
