@@ -3926,3 +3926,8 @@ connexion. `battle-siege-sheet.mts`, chargé par tous, lisait un module du dossi
 `relief/`, que l’installation hors connexion laisse de côté. Défaut reproduit sur
 le Mac, constantes déplacées dans `battle-siege-space.mts`. Un test refuse
 désormais qu’un module installé importe un fichier de `relief/`.
+
+Le [contrôle complet 52933728769](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52933728769) des sièges est vert sur `e21ee3bfb`,
+1250 modules couverts. La preuve de couverture de `pages.yml` pointe sur ce
+contrôle. Prochaine action : vérifier la publication Pages, puis le combat en
+paysage.
