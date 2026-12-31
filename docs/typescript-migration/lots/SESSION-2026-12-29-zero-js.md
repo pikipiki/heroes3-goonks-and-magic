@@ -3350,6 +3350,38 @@ Sur 19 demandes, 7 réponses enregistrées, une réservation sans reçu et
 après une heure d’expiration. Le groupe navigateur 03 attend la libération
 et le bilan du groupe 02. Ne toucher ni aux envois 3D ni au registre.
 
+## 31 décembre 2026 — démarrage du moteur et contrats navigateur
+
+Le lot est poussé et vérifié sur GitHub au commit 92e8f6dcb1c1ecc49aff9cd5a29963962474a6b2.
+Sur `migration/p08-p09-apres-qualification-150-261231`, 59 conversions
+sont vérifiées depuis `3f782cffc`. Il reste **541 JavaScript actifs** dont
+37 sources, 62 outils, 432 tests et 10 prototypes. Les 1 063 fichiers gelés
+restent identiques à `24fab513d`.
+
+- Le test de démarrage du moteur conserve 4 cas et 23 assertions. La garde
+  du chargeur Node conserve la fonction originale. Elle refuse les
+  substitutions de module, de script et de contexte. Les trois modules
+  de contrôle atteignent 100 % sur les quatre mesures avec 308 tests.
+- Deux annotations de doubles de chargement gardent un code émis et une
+  trace identiques (2 tests, 10 assertions). Elles retirent deux diagnostics
+  de style. Le transfert des deux méthodes du lecteur de flux garde ainsi
+  le total constant. Les trois diagnostics de lisibilité changent de chemin.
+- Le premier passage navigateur 05 (`52928772017`) a proposé 9 fichiers
+  sur 20, aucun présélectionné. Ajout du contrat des tours WoG et du
+  fichier de déclaration de pngjs 7.0.0 par correctif pnpm. Aucun fichier
+  exécutable de pngjs modifié. Les sondes vérifient les bons et mauvais
+  appels. Sur 17 scripts vérifiés en TypeScript virtuel, aucun diagnostic
+  d’import pngjs ou de délai manquant, mais 547 autres diagnostics.
+- 638 tests réussis dans 55 suites, TypeScript strict, lint, format,
+  inventaire et contrôle des renommages verts. Les deux sorties de sources
+  comparées restent identiques.
+
+Suivre la correction `52933297603` sur sa base initiale, puis outils 06
+sans doublon. Installer les dépendances depuis le verrou actualisé pour
+les prochaines vagues. Ne pas modifier le registre, les workflows ni la
+3D. Ces conversions ne sont pas publiées. Les 150 et le correctif OPFS
+attendent toujours les références de couverture Pages.
+
 ## 31 décembre 2026 — 58 conversions après la qualification des 150
 
 Le lot est poussé et vérifié sur GitHub au commit ceef468be1145ec4d58446c8ec28fa9ed266dc00.
