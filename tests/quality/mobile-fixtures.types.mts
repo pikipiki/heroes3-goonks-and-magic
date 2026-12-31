@@ -9,6 +9,9 @@ export interface FixtureRuntime {
     unlink?: (path: string) => void
   }
   goonkTemporaryStorage?: boolean
+  _vcmiOnlineRoomAction?: Mock<
+    (action: number, pointer: number, length: number) => void
+  >
   readonly _vcmiMobileEnable: NativeOperation
   readonly _vcmiMobileCommand: NativeOperation
   readonly _vcmiMobilePointer: NativeOperation
@@ -111,7 +114,13 @@ export interface BrowserFixtureWindow extends Pick<Window, 'dispatchEvent'> {
   goonkBattleSpriteBounds?: unknown
 }
 
-export type CanvasContext = {
+export interface SceneDrawing {
+  readonly drawImage: CanvasRenderingContext2D['drawImage'] &
+    Partial<Pick<NativeOperation, 'mockClear' | 'mock'>>
+  readonly fillRect: CanvasRenderingContext2D['fillRect']
+}
+
+export type CanvasContext = SceneDrawing & {
   readonly canvas: HTMLCanvasElement
 } & Readonly<Record<string, unknown>>
 

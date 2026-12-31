@@ -1,7 +1,7 @@
 import {
   fixtureMarkup,
   installMatrixRoutes,
-} from './material-matrix-routes.mjs'
+} from './material-matrix-routes.mts'
 
 const creaturePreview = 60
 const fixtureUrl = 'http://localhost/shell?mobile=1'

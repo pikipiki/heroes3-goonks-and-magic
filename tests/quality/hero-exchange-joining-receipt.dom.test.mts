@@ -5,7 +5,7 @@ import {
   heroExchangeState,
   pikemen,
 } from './hero-exchange-fixtures.mts'
-import { otherDialogs, playExchange } from './hero-exchange-player-fixtures.mjs'
+import { otherDialogs, playExchange } from './hero-exchange-player-fixtures.mts'
 import { passTime } from './simulated-time-fixture.mts'
 
 import type {

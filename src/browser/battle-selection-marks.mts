@@ -1,8 +1,9 @@
 import { BATTLE_HEX_VERTICES } from './battle-scene.mjs'
+import type { BattleMarkContext } from './battle-mark-context.types.mts'
 import type { BattlePoint } from './battle-state.mjs'
 
 export function paintOrderArrow(
-  ctx: CanvasRenderingContext2D,
+  ctx: BattleMarkContext,
   from: BattlePoint,
   point: BattlePoint,
   scale: number,
@@ -40,7 +41,7 @@ export function paintOrderArrow(
 }
 
 export function paintSelectionHex(
-  ctx: CanvasRenderingContext2D,
+  ctx: BattleMarkContext,
   point: BattlePoint,
   scale: number,
   fillColor: string,
@@ -65,7 +66,7 @@ export function paintSelectionHex(
 }
 
 export function paintReticle(
-  ctx: CanvasRenderingContext2D,
+  ctx: BattleMarkContext,
   point: BattlePoint,
   scale: number,
   strokeColor: string,

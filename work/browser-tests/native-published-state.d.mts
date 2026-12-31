@@ -3,6 +3,12 @@ import type { EngineState } from '../../src/browser/engine/engine-state.mts'
 import type { MapRequestState } from '../../src/browser/lobby-map-request.mts'
 import type { OnlineLobbyState } from '../../src/browser/online-lobby-state.mts'
 
+import type { MapOverview, MapRegion } from '../../src/browser/map-overview.mts'
+
+export interface PublishedMap {
+  readonly mapOverview: MapOverview & { readonly viewport: MapRegion }
+}
+
 interface WornArtifact {
   readonly slot: number
   readonly name: string
@@ -10,11 +16,13 @@ interface WornArtifact {
   readonly icon: number
 }
 
-export type PublishedState = NonNullable<EngineState> &
+type PublishedFrame = Omit<NonNullable<EngineState>, 'mapOverview'> &
   Pick<MapRequestState, 'wogOptions'> &
   Pick<OnlineLobbyState, 'mapsLoading' | 'selectedMap'> & {
     readonly equipment?: readonly WornArtifact[]
   }
+
+export type PublishedState = PublishedFrame | (PublishedFrame & PublishedMap)
 
 export interface PublishedStateObserver {
   current(): PublishedState | null

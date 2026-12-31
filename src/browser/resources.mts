@@ -15,7 +15,7 @@ export interface ResourceDescriptor {
 
 export interface AssetLocation {
   readonly path: string
-  readonly url?: string
+  readonly url?: string | undefined
 }
 
 interface ResourceIcon {

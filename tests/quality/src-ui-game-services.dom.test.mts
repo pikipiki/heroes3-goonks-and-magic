@@ -9,8 +9,8 @@ import {
   StorageUsage,
 } from '../../src/components/game/services.mts'
 import { clearFilePick } from './browser-signal-fixtures.mts'
-import { inReact, reactPlayer } from './react-player-fixtures.mjs'
-import { iconURL, renderInGameTheme } from './src-ui-fixtures.mjs'
+import { inReact, reactPlayer } from './react-player-fixtures.mts'
+import { iconURL, renderInGameTheme } from './src-ui-fixtures.mts'
 
 const button: (name: string) => HTMLElement = (name) =>
   screen.getByRole('button', { name })

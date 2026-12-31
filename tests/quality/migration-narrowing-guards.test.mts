@@ -9,6 +9,7 @@ test.each([
   "if (entry === null || typeof entry !== 'object') { throw new Error('Invalid entry') }",
   "if (!('name' in entry)) { throw new Error('Missing name') }",
   "if (!(entry instanceof HTMLElement)) { throw new Error('Invalid element') }",
+  "if (!(entry instanceof HTMLSelectElement)) { throw new Error('Invalid element') }",
 ])('recognizes the added narrowing guard %s', (guard) => {
   const candidate = `function read(entry: unknown) { ${guard} return entry.name }`
 
@@ -17,6 +18,7 @@ test.each([
 
 test.each([
   "if (entry !== undefined) { throw new Error('Inverted') }",
+  "if (!(entry instanceof CustomSelect)) { throw new Error('Invalid element') }",
   "if (readEntry() === undefined) { throw new Error('Calls a function') }",
   "if (entry === undefined) { return 'fallback' }",
   "if (entry === undefined) { record(); throw new Error('Side effect') }",

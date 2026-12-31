@@ -2,10 +2,11 @@ import typescript from 'typescript'
 
 import { erasedModuleDifference } from './check-erased-module.mts'
 import {
-  additionalGuardAliasEdits,
+  guardAliasEdits,
   checksVitestMock,
 } from './migration-guard-aliases.mts'
 import {
+  guardedDeclarationEdits,
   restoredArrowExpression,
   unwrappedBranchEdits,
 } from './migration-guard-blocks.mts'
@@ -31,6 +32,7 @@ const INTRINSIC_TYPES = new Set([
   'HTMLCanvasElement',
   'HTMLDialogElement',
   'HTMLInputElement',
+  'HTMLSelectElement',
   'PointerEvent',
   'MouseEvent',
   'Object',
@@ -231,6 +233,22 @@ function parseSource(source: string): SourceFile {
   )
 }
 
+function removeSharedGuards(
+  original: SourceFile,
+  after: string,
+  target: string,
+): string | undefined {
+  const withSharedGuards = parseSource(after)
+  const sharedGuards = additionalRequiredGuardEdits(
+    original,
+    withSharedGuards,
+    target,
+    insideAssertion,
+  )
+
+  return applyGuardEdits(after, sharedGuards)
+}
+
 export function guardedMigrationDifference(
   before: string,
   after: string,
@@ -245,14 +263,7 @@ export function guardedMigrationDifference(
   const priorGuards = guardNodes(original).map((guard) =>
     printer.printNode(typescript.EmitHint.Unspecified, guard, original),
   )
-  const withSharedGuards = parseSource(after)
-  const sharedGuards = additionalRequiredGuardEdits(
-    original,
-    withSharedGuards,
-    target,
-    insideAssertion,
-  )
-  const withoutSharedGuards = applyGuardEdits(after, sharedGuards)
+  const withoutSharedGuards = removeSharedGuards(original, after, target)
   if (withoutSharedGuards === undefined) {
     return originalDifference
   }
@@ -292,7 +303,7 @@ export function guardedMigrationDifference(
       end: guard.getEnd(),
       text: '',
     }
-    const aliases = additionalGuardAliasEdits(original, proposed, guard)
+    const aliases = guardAliasEdits(original, proposed, guard, selected)
 
     return [strip, ...aliases]
   })
@@ -306,7 +317,18 @@ export function guardedMigrationDifference(
     return undefined
   }
 
-  const branches = unwrappedBranchEdits(selected)
+  const declarations = guardedDeclarationEdits(edits, selected)
+  if (declarations.length) {
+    const joined = applyGuardEdits(withoutSharedGuards, [
+      ...edits,
+      ...declarations,
+    ])
+    if (joined !== undefined && !erasedModuleDifference(before, joined)) {
+      return undefined
+    }
+  }
+
+  const branches = unwrappedBranchEdits(edits, selected)
   const unwrapped = applyGuardEdits(withoutSharedGuards, [
     ...edits,
     ...branches,

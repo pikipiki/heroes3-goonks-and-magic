@@ -16,6 +16,35 @@ interface FixtureMount {
   opts: FixtureMountOptions
 }
 
+export interface AutoPersistMount extends FixtureMount {
+  opts: FixtureMountOptions & { autoPersist: true }
+  opfsPersistState?: number
+}
+
+interface PersistStream {
+  node: PersistNode
+}
+
+interface PersistNode {
+  mtime: Date
+  memfs_stream_ops: { close?: (stream: PersistStream) => void }
+  stream_ops: {
+    close(stream: PersistStream): void
+    write(
+      stream: PersistStream,
+      buffer: Uint8Array,
+      offset: number,
+      length: number,
+      position: number,
+      canOwn: boolean,
+    ): number
+  }
+}
+
+interface PersistRoot {
+  node_ops: { mknod(parent: string, name: string, mode: number): PersistNode }
+}
+
 interface FixtureEntry {
   timestamp: Date
   isDir?: boolean
@@ -53,7 +82,8 @@ interface FixtureOpfs {
         pathname: string | null,
       ) => void)
     | null
-  mount: (mount: FixtureMount) => unknown
+  mount(mount: AutoPersistMount): PersistRoot
+  mount(mount: FixtureMount): unknown
   syncfs: (
     mount: FixtureMount,
     populate: boolean,
@@ -76,7 +106,7 @@ interface FixtureOpfs {
     root: string,
     pathname: string,
     offset: number,
-    length: number,
+    length?: number,
   ) => Promise<OpfsReadResult>
   opfsWrite: (
     root: string,

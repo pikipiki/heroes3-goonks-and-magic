@@ -7,6 +7,71 @@ import type {
   VariableDeclaration,
 } from 'typescript'
 
+function fixedOutsideTry(statement: Statement, prefix: string): boolean {
+  const block = statement.parent
+  const attempt = block.parent
+  if (!typescript.isTryStatement(attempt) || attempt.tryBlock !== block) {
+    return false
+  }
+
+  const scope = attempt.parent
+  if (!typescript.isBlock(scope)) {
+    return false
+  }
+
+  for (const child of attempt.tryBlock.statements) {
+    if (
+      typescript.isExpressionStatement(child) ||
+      typescript.isIfStatement(child)
+    ) {
+      continue
+    }
+
+    if (child === statement) {
+      continue
+    }
+
+    if (!typescript.isVariableStatement(child)) {
+      return false
+    }
+
+    for (const binding of child.declarationList.declarations) {
+      if (
+        !typescript.isIdentifier(binding.name) ||
+        binding.name.text === prefix
+      ) {
+        return false
+      }
+    }
+  }
+
+  for (const sibling of scope.statements) {
+    if (sibling === attempt) {
+      break
+    }
+
+    if (!typescript.isVariableStatement(sibling)) {
+      continue
+    }
+
+    const { declarations, flags } = sibling.declarationList
+    if (!(flags & typescript.NodeFlags.Const) || declarations.length !== 1) {
+      continue
+    }
+
+    const [binding] = declarations
+    if (!binding?.initializer || !typescript.isIdentifier(binding.name)) {
+      continue
+    }
+
+    if (binding.name.text === prefix) {
+      return typescript.isStringLiteral(binding.initializer)
+    }
+  }
+
+  return false
+}
+
 export function fixedStringKey(
   initializer: Expression,
   usage: Identifier,
@@ -56,5 +121,5 @@ export function fixedStringKey(
     }
   }
 
-  return false
+  return fixedOutsideTry(statement, prefix.text)
 }

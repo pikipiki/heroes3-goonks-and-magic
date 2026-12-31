@@ -17,7 +17,7 @@ export interface TownBuilding {
   readonly key?: string | undefined
   readonly name?: string
   readonly built?: boolean
-  readonly baseId?: number
+  readonly baseId?: number | undefined
   readonly upgradeId?: number
   readonly unlocksCreature?: TownCreature | null
 }

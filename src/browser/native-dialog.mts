@@ -1,3 +1,5 @@
+import type { OutsideTavern } from './native-dialog.types.mts'
+
 export interface NativeRect {
   readonly x: number
   readonly y: number
@@ -25,6 +27,20 @@ export const canCloseTavern = (
   state: NativeDialogState | null | undefined,
 ): boolean => state?.mode === 'dialog' && state.dialogKind === 'tavern'
 
+export function nativeCloseTarget<const State extends NativeDialogState>(
+  state: State,
+  layout: [State] extends [OutsideTavern<State>]
+    ? Partial<SceneLayout>
+    : SceneLayout,
+  width: number,
+  height: number,
+): NativeRect | null
+export function nativeCloseTarget(
+  state: NativeDialogState | null | undefined,
+  layout: SceneLayout | null | undefined,
+  width: number,
+  height: number,
+): NativeRect | null
 export function nativeCloseTarget(
   state: NativeDialogState | null | undefined,
   layout: SceneLayout | null | undefined,

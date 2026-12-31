@@ -9,7 +9,7 @@ import {
   webkit,
 } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mjs'
-import { battleInspectionScreenCases } from './battle-inspection-screen-cases.mjs'
+import { battleInspectionScreenCases } from './battle-inspection-screen-cases.mts'
 import { silenceTestAudio } from './silent-audio.mjs'
 import { launchForCapture } from './stable-capture.mjs'
 

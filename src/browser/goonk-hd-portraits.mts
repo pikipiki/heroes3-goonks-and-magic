@@ -56,7 +56,10 @@ export function hdCreaturePortrait(
 }
 
 export function paintHDCreature(
-  context: CanvasRenderingContext2D,
+  context: Pick<
+    CanvasRenderingContext2D,
+    'imageSmoothingEnabled' | 'imageSmoothingQuality' | 'drawImage'
+  >,
   portrait: CreaturePortrait,
   width: number,
   height: number,

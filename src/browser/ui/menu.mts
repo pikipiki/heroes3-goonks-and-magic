@@ -5,7 +5,7 @@ import { required } from '../required-value.mjs'
 export interface PopupMenuOptions {
   readonly anchor: HTMLButtonElement
   readonly container?: Element | null | undefined
-  readonly role?: string
+  readonly role?: string | undefined
   readonly className?: string
   readonly label?: string | null | (() => string | null)
   readonly bindAnchor?: boolean

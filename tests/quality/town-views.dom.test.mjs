@@ -10,7 +10,7 @@ vi.hoisted(() => {
   }
 })
 
-import './cloneable-event-fixtures.mjs'
+import './cloneable-event-fixtures.mts'
 import { isNativeFort, createNativeFort } from '../../web/town-recruitment.mjs'
 import { createMaterialSelects } from '../../web/material-select.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'

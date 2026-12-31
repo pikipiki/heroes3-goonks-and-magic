@@ -1527,17 +1527,17 @@
       "count": 16
     }
   },
-  "tests/action-feedback.test.mjs": {
+  "tests/action-feedback.test.mts": {
     "id-length": {
       "count": 5
     }
   },
-  "tests/adibou-preview-focus.test.mjs": {
+  "tests/adibou-preview-focus.test.mts": {
     "id-length": {
       "count": 3
     }
   },
-  "tests/adibou.test.mjs": {
+  "tests/adibou.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -1593,7 +1593,7 @@
       "count": 2
     }
   },
-  "tests/autosave.test.mjs": {
+  "tests/autosave.test.mts": {
     "id-length": {
       "count": 7
     }
@@ -1608,12 +1608,12 @@
       "count": 9
     }
   },
-  "tests/battle-director.test.mjs": {
+  "tests/battle-director.test.mts": {
     "id-length": {
       "count": 17
     }
   },
-  "tests/battle-dual-view.test.mjs": {
+  "tests/battle-dual-view.test.mts": {
     "id-length": {
       "count": 11
     }
@@ -1723,7 +1723,7 @@
       "count": 2
     }
   },
-  "tests/era-adventure-fear.test.mjs": {
+  "tests/era-adventure-fear.test.mts": {
     "id-length": {
       "count": 4
     }
@@ -1753,7 +1753,7 @@
       "count": 6
     }
   },
-  "tests/era-bridge-animation.test.mjs": {
+  "tests/era-bridge-animation.test.mts": {
     "id-length": {
       "count": 6
     }
@@ -1993,7 +1993,7 @@
       "count": 2
     }
   },
-  "tests/era-commander-choice-native.test.mjs": {
+  "tests/era-commander-choice-native.test.mts": {
     "id-length": {
       "count": 9
     }
@@ -2023,12 +2023,12 @@
       "count": 2
     }
   },
-  "tests/era-creature-prices.test.mjs": {
+  "tests/era-creature-prices.test.mts": {
     "id-length": {
       "count": 10
     }
   },
-  "tests/era-creature-properties-review.test.mjs": {
+  "tests/era-creature-properties-review.test.mts": {
     "id-length": {
       "count": 3
     }
@@ -2043,7 +2043,7 @@
       "count": 6
     }
   },
-  "tests/era-crexpbon-defense.test.mjs": {
+  "tests/era-crexpbon-defense.test.mts": {
     "id-length": {
       "count": 6
     }
@@ -2068,7 +2068,7 @@
       "count": 6
     }
   },
-  "tests/era-dragonling-evolution-validation.test.mjs": {
+  "tests/era-dragonling-evolution-validation.test.mts": {
     "id-length": {
       "count": 8
     }
@@ -2123,7 +2123,7 @@
       "count": 5
     }
   },
-  "tests/era-eyes275276-validation.test.mjs": {
+  "tests/era-eyes275276-validation.test.mts": {
     "id-length": {
       "count": 11
     }
@@ -2163,7 +2163,7 @@
       "count": 7
     }
   },
-  "tests/era-henchmen-battle-outcomes.test.mjs": {
+  "tests/era-henchmen-battle-outcomes.test.mts": {
     "id-length": {
       "count": 6
     }
@@ -2183,7 +2183,7 @@
       "count": 4
     }
   },
-  "tests/era-henchmen-signed-experience.test.mjs": {
+  "tests/era-henchmen-signed-experience.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2323,7 +2323,7 @@
       "count": 2
     }
   },
-  "tests/era-mithril-mine-tiles.test.mjs": {
+  "tests/era-mithril-mine-tiles.test.mts": {
     "id-length": {
       "count": 9
     }
@@ -2343,7 +2343,7 @@
       "count": 19
     }
   },
-  "tests/era-mithril-source-options.test.mjs": {
+  "tests/era-mithril-source-options.test.mts": {
     "id-length": {
       "count": 5
     }
@@ -2383,7 +2383,7 @@
       "count": 30
     }
   },
-  "tests/era-neutral-transform-source.test.mjs": {
+  "tests/era-neutral-transform-source.test.mts": {
     "id-length": {
       "count": 9
     }
@@ -2393,7 +2393,7 @@
       "count": 5
     }
   },
-  "tests/era-oblivion-artifact.test.mjs": {
+  "tests/era-oblivion-artifact.test.mts": {
     "id-length": {
       "count": 4
     }
@@ -2418,7 +2418,7 @@
       "count": 2
     }
   },
-  "tests/era-original-faerie.test.mjs": {
+  "tests/era-original-faerie.test.mts": {
     "id-length": {
       "count": 1
     }
@@ -2488,7 +2488,7 @@
       "count": 3
     }
   },
-  "tests/era-seminarium.test.mjs": {
+  "tests/era-seminarium.test.mts": {
     "id-length": {
       "count": 3
     }
@@ -2503,7 +2503,7 @@
       "count": 3
     }
   },
-  "tests/era-source-bank-xp.test.mjs": {
+  "tests/era-source-bank-xp.test.mts": {
     "id-length": {
       "count": 5
     }
@@ -2513,7 +2513,7 @@
       "count": 2
     }
   },
-  "tests/era-source-creature-levels.test.mjs": {
+  "tests/era-source-creature-levels.test.mts": {
     "id-length": {
       "count": 3
     }
@@ -2533,7 +2533,7 @@
       "count": 2
     }
   },
-  "tests/era-source-dwelling-xp.test.mjs": {
+  "tests/era-source-dwelling-xp.test.mts": {
     "id-length": {
       "count": 5
     }
@@ -2638,7 +2638,7 @@
       "count": 15
     }
   },
-  "tests/era-temporary-battle-armies.test.mjs": {
+  "tests/era-temporary-battle-armies.test.mts": {
     "id-length": {
       "count": 10
     }
@@ -2653,7 +2653,7 @@
       "count": 2
     }
   },
-  "tests/era-tile-properties.test.mjs": {
+  "tests/era-tile-properties.test.mts": {
     "id-length": {
       "count": 6
     }
@@ -2742,22 +2742,22 @@
       "count": 14
     }
   },
-  "tests/goonk-sounds.test.mjs": {
+  "tests/goonk-sounds.test.mts": {
     "id-length": {
       "count": 4
     }
   },
-  "tests/goonks-map.test.mjs": {
+  "tests/goonks-map.test.mts": {
     "id-length": {
       "count": 24
     }
   },
-  "tests/hero-paths-withdrawal.test.mjs": {
+  "tests/hero-paths-withdrawal.test.mts": {
     "id-length": {
       "count": 5
     }
   },
-  "tests/hero-transition.test.mjs": {
+  "tests/hero-transition.test.mts": {
     "id-length": {
       "count": 24
     }
@@ -2820,7 +2820,7 @@
       "count": 2
     }
   },
-  "tests/mobile-layout.test.mjs": {
+  "tests/mobile-layout.test.mts": {
     "id-length": {
       "count": 10
     }
@@ -2848,7 +2848,7 @@
       "count": 17
     }
   },
-  "tests/native-dialog.test.mjs": {
+  "tests/native-dialog.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2868,7 +2868,7 @@
       "count": 2
     }
   },
-  "tests/quality/boot-install-fixture.mjs": {
+  "tests/quality/boot-install-fixture.mts": {
     "testing-library/prefer-screen-queries": {
       "count": 2
     }
@@ -2927,7 +2927,7 @@
       "count": 1
     }
   },
-  "tests/quality/hosted-library-code-interactions.mjs": {
+  "tests/quality/hosted-library-code-interactions.mts": {
     "testing-library/prefer-screen-queries": {
       "count": 1
     }
@@ -2952,12 +2952,12 @@
       "count": 1
     }
   },
-  "tests/quality/src-ui-fixtures.mjs": {
+  "tests/quality/src-ui-fixtures.mts": {
     "testing-library/no-unnecessary-act": {
       "count": 2
     }
   },
-  "tests/quality/src-ui-kit-and-fitted.dom.test.mjs": {
+  "tests/quality/src-ui-kit-and-fitted.dom.test.mts": {
     "testing-library/no-unnecessary-act": {
       "count": 1
     },
@@ -2973,7 +2973,7 @@
       "count": 1
     }
   },
-  "tests/quality/touch-interactions.dom.test.mjs": {
+  "tests/quality/touch-interactions.dom.test.mts": {
     "goonk/no-dom-test-bypass": {
       "count": 10
     }
@@ -3008,12 +3008,12 @@
       "count": 3
     }
   },
-  "tests/save-scheduler.test.mjs": {
+  "tests/save-scheduler.test.mts": {
     "id-length": {
       "count": 16
     }
   },
-  "tests/scenario-previews.test.mjs": {
+  "tests/scenario-previews.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -3082,7 +3082,7 @@
       "count": 5
     }
   },
-  "tests/town-portrait.test.mjs": {
+  "tests/town-portrait.test.mts": {
     "id-length": {
       "count": 8
     }
@@ -3176,7 +3176,7 @@
       "count": 1
     }
   },
-  "work/browser-tests/adventure-loading-screen-cases.mjs": {
+  "work/browser-tests/adventure-loading-screen-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 3
     },
@@ -3449,7 +3449,7 @@
       "count": 1
     }
   },
-  "work/browser-tests/battle-inspection-screen-cases.mjs": {
+  "work/browser-tests/battle-inspection-screen-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 5
     },
@@ -5037,7 +5037,7 @@
       "count": 12
     }
   },
-  "work/browser-tests/hero-exchange-split-screen-cases.mjs": {
+  "work/browser-tests/hero-exchange-split-screen-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 3
     },
@@ -5169,7 +5169,7 @@
       "count": 1
     }
   },
-  "work/browser-tests/libopfs-bridge-autopersist.mjs": {
+  "work/browser-tests/libopfs-bridge-autopersist.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 1
     }
@@ -5365,7 +5365,7 @@
       "count": 5
     }
   },
-  "work/browser-tests/menu-launch-screen-cases.mjs": {
+  "work/browser-tests/menu-launch-screen-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 4
     },
@@ -5711,7 +5711,7 @@
       "count": 5
     }
   },
-  "work/browser-tests/opfs-bridge-persisted-files.mjs": {
+  "work/browser-tests/opfs-bridge-persisted-files.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 1
     }
@@ -6244,7 +6244,7 @@
       "count": 7
     }
   },
-  "work/browser-tests/spellbook-state-screen-cases.mjs": {
+  "work/browser-tests/spellbook-state-screen-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 4
     },
@@ -9965,12 +9965,12 @@
       "count": 2
     }
   },
-  "tests/era-mithril-random.test.mjs": {
+  "tests/era-mithril-random.test.mts": {
     "id-length": {
       "count": 2
     }
   },
-  "tests/era-gameplay-reference.test.mjs": {
+  "tests/era-gameplay-reference.test.mts": {
     "id-length": {
       "count": 2
     }

@@ -76,7 +76,9 @@ export function openTown(
 export function separateRouteAndMove(journey: JourneyControls): Promise<void>
 
 export function tapBesideHero(
-  journey: AdventureControls,
+  journey: JourneyControls & {
+    readonly engine: Pick<PublishedStateObserver, 'current'>
+  },
   offset: { readonly right: number; readonly down: number },
 ): Promise<void>
 

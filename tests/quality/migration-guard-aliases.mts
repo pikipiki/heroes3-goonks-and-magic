@@ -3,6 +3,7 @@ import { fixedStringKey } from './migration-guard-fixed-key.mts'
 import {
   identifiers,
   importedNodeAssert,
+  unshadowedJson,
   trustedNamedImport,
 } from './migration-guard-imports.mts'
 
@@ -52,19 +53,29 @@ function trustedInitialArgument(
     const isExpect = trusted.expect && callable.text === 'expect'
     const isWithin = trusted.within && callable.text === 'within'
 
-    return isExpect || isWithin
+    const isAssert = trusted.assert && callable.text === 'assert'
+
+    return isExpect || isWithin || isAssert
   }
 
   const method =
     typescript.isPropertyAccessExpression(callable) &&
     !typescript.isOptionalChain(callable)
-  if (!trusted.assert || !method) {
+  if (!method) {
     return false
   }
 
   const receiver = callable.expression
 
-  return typescript.isIdentifier(receiver) && receiver.text === 'assert'
+  if (!typescript.isIdentifier(receiver)) {
+    return false
+  }
+
+  const trustedAssert = trusted.assert && receiver.text === 'assert'
+  const nativeJson = trusted.json && receiver.text === 'JSON'
+  const trustedParser = nativeJson && callable.name.text === 'parse'
+
+  return trustedAssert || trustedParser
 }
 
 function firstValue(
@@ -82,10 +93,28 @@ function firstValue(
     return firstValue(expression.expression, trusted)
   }
 
-  if (typescript.isArrayLiteralExpression(expression)) {
-    const [first] = expression.elements
+  if (typescript.isObjectLiteralExpression(expression)) {
+    const [property] = expression.properties
+    const assignment = property && typescript.isPropertyAssignment(property)
+    if (assignment && typescript.isIdentifier(property.name)) {
+      return firstValue(property.initializer, trusted)
+    }
+  }
 
-    return first === undefined ? expression : firstValue(first, trusted)
+  if (
+    typescript.isTemplateExpression(expression) ||
+    typescript.isArrayLiteralExpression(expression)
+  ) {
+    const [first] = typescript.isTemplateExpression(expression)
+      ? expression.templateSpans
+      : expression.elements
+    if (!first) {
+      return expression
+    }
+
+    const initial = typescript.isTemplateSpan(first) ? first.expression : first
+
+    return firstValue(initial, trusted)
   }
 
   if (typescript.isSpreadElement(expression)) {
@@ -130,20 +159,45 @@ function statementValue(statement: Statement): Expression | undefined {
 }
 
 function neighbouringStatements(
-  guard: IfStatement,
-): readonly [Statement, Statement, readonly Statement[]] | undefined {
+  guard: IfStatement | typescript.VariableStatement,
+  selected: ReadonlySet<IfStatement>,
+):
+  | readonly [
+      Statement,
+      Statement,
+      readonly Statement[],
+      readonly IfStatement[],
+    ]
+  | undefined {
   const scope = guard.parent
   if (!typescript.isBlock(scope) && !typescript.isSourceFile(scope)) {
     return undefined
   }
 
   const position = scope.statements.indexOf(guard)
+  if (typescript.isVariableStatement(guard)) {
+    const following = scope.statements[position + 1]
+
+    return following ? [guard, following, scope.statements, []] : undefined
+  }
+
   const prior = scope.statements[position - 1]
-  const next = scope.statements[position + 1]
+  const guards = [guard]
+  let next = scope.statements[position + guards.length]
+  while (next && typescript.isIfStatement(next)) {
+    if (!selected.has(next)) {
+      break
+    }
 
-  const hasNeighbours = prior && next
+    guards.push(next)
+    next = scope.statements[position + guards.length]
+  }
 
-  return hasNeighbours ? [prior, next, scope.statements] : undefined
+  if (!prior || !next) {
+    return undefined
+  }
+
+  return [prior, next, scope.statements, guards]
 }
 
 function localInitializer(
@@ -154,7 +208,10 @@ function localInitializer(
   }
 
   const { declarations, flags } = statement.declarationList
-  if (declarations.length !== 1 || !(flags & typescript.NodeFlags.Const)) {
+  if (
+    declarations.length !== 1 ||
+    (flags & typescript.NodeFlags.BlockScoped) !== typescript.NodeFlags.Const
+  ) {
     return undefined
   }
 
@@ -164,7 +221,7 @@ function localInitializer(
 function guardUse(
   original: SourceFile,
   proposed: SourceFile,
-  guard: IfStatement,
+  guards: readonly IfStatement[],
   next: Statement,
   name: string,
 ): typescript.Identifier | undefined {
@@ -173,36 +230,51 @@ function guardUse(
   }
 
   const [usage, repeated] = identifiers(next, name)
-  const guardUses = identifiers(guard.expression, name).length
+  const references = guards.map(
+    (guard) => identifiers(guard.expression, name).length,
+  )
+  if (references.includes(0)) {
+    return undefined
+  }
+
+  const guardUses = references.reduce((total, count) => total + count, 0)
   const uses = identifiers(proposed, name).length
-  const safeUseCount = guardUses > 0 && uses === guardUses + 2
+  const safeUseCount = uses === guardUses + 2
   const isSingleUse = safeUseCount && !repeated
 
   return isSingleUse ? usage : undefined
 }
 
-export function additionalGuardAliasEdits(
+export function guardAliasEdits(
   original: SourceFile,
   proposed: SourceFile,
-  guard: IfStatement,
+  guard: IfStatement | typescript.VariableStatement,
+  selected: ReadonlySet<IfStatement>,
+  guardedValue?: Expression,
 ): GuardEdit[] {
-  const neighbours = neighbouringStatements(guard)
+  const neighbours = neighbouringStatements(guard, selected)
   if (!neighbours) {
     return []
   }
 
-  const [prior, next, statements] = neighbours
+  const [prior, next, statements, guards] = neighbours
   const declaration = localInitializer(prior)
   if (!declaration?.initializer || !typescript.isIdentifier(declaration.name)) {
     return []
   }
 
-  const usage = guardUse(original, proposed, guard, next, declaration.name.text)
+  const usage = guardUse(
+    original,
+    proposed,
+    guards,
+    next,
+    declaration.name.text,
+  )
   if (!usage) {
     return []
   }
 
-  const initializer = declaration.initializer
+  const initializer = guardedValue ?? declaration.initializer
   const preceding = statements
     .slice(0, statements.indexOf(prior))
     .map(localInitializer)
@@ -211,6 +283,7 @@ export function additionalGuardAliasEdits(
   const trusted = {
     expect: trustedNamedImport(proposed, 'expect', 'vitest'),
     assert: importedNodeAssert(proposed),
+    json: unshadowedJson(proposed),
     within: trustedNamedImport(proposed, 'within', 'storybook/test'),
   }
   const firstUsage = expression && firstValue(expression, trusted)
@@ -237,10 +310,16 @@ export function additionalGuardAliasEdits(
   }
 
   const originalExpression = initializer.getText(proposed)
+  const firstArgument =
+    typescript.isCallExpression(usage.parent) &&
+    usage.parent.arguments[0] === usage
+  const initializerUse = typescript.isVariableDeclaration(usage.parent)
+  const standalone = firstArgument || initializerUse
+  const needsGrouping = directAwait && !standalone
   const replacement = {
     start: usage.getStart(proposed),
     end: usage.getEnd(),
-    text: directAwait ? '(' + originalExpression + ')' : originalExpression,
+    text: needsGrouping ? '(' + originalExpression + ')' : originalExpression,
   }
 
   return [before, replacement]

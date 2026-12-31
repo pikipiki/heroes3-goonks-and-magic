@@ -4,6 +4,11 @@ import { join } from 'node:path'
 import { parse } from '@typescript-eslint/parser'
 import { browserScript } from '../../work/browser-tests/retry-browser-crash.mts'
 
+import {
+  engineEntries,
+  resolveEngineList,
+} from './engine-journey-resolution.mts'
+
 export const states = ['success', 'failure', 'cancellation', 'resume', 'engine']
 const suitePath = 'tests/quality/quality-journeys.sh'
 const enginePath = 'tests/quality/engine-journeys.sh'
@@ -37,7 +42,7 @@ function followedTexts(text, { read, engineLists }) {
   const scripts = [
     ...text.matchAll(/(?:tests\/quality|work\/browser-tests)\/[\w-]+\.sh/gu),
   ].map(([path]) => {
-    if (path === enginePath) return engineLists()
+    if (path === enginePath) return engineEntries(path, read, engineLists())
     const source = uncommented(read(path))
     return path === suitePath ? keepListedJourneys(source) : source
   })
@@ -180,9 +185,12 @@ export function repositoryContext(root) {
   return {
     read,
     engineLists: () =>
-      readdirSync(join(root, engineFolder))
-        .map((name) => read(`${engineFolder}/${name}`))
-        .join(''),
+      resolveEngineList(
+        root,
+        readdirSync(join(root, engineFolder))
+          .map((name) => read(`${engineFolder}/${name}`))
+          .join('\n'),
+      ),
     exists: (path) => existsSync(join(root, path)),
     modules: gameModules(root),
     titles(file) {

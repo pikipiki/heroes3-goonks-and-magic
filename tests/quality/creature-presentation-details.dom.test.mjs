@@ -8,7 +8,7 @@ import {
   mountPresentation,
   pikeman,
   useStyleIterator,
-} from './creature-presentation-fixtures.mjs'
+} from './creature-presentation-fixtures.mts'
 
 const hall = vi.hoisted(() => {
   globalThis.Image = class QuietImage {

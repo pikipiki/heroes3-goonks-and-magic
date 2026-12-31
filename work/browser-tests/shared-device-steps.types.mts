@@ -2,6 +2,8 @@ import type { Page } from 'playwright-core'
 
 export interface SharedDeviceState {
   readonly mode?: string
+  readonly day?: number
+  readonly heroName?: string
   readonly turn?: boolean
   readonly currentPlayer?: number
   readonly lobbyReady?: boolean
