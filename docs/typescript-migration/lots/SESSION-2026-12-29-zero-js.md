@@ -10,6 +10,24 @@ Le seuil courant de reprise est de dix réussites sur 20.
 Si DeepSeek ne répond plus ou si le solde est vide, poursuivre directement.
 La publication du serveur du relais requiert un accord distinct.
 
+## 31 décembre 2026 — publication qualifiée des 74 conversions
+
+Le précontrôle 52972696108 et la qualification 52974524690 ont réussi sur
+`2a67219be3c4f8559a55863d23330736e037c896`. La tâche 164020874900 a produit
+l’archive 18332913932. Empreinte SHA-256 vérifiée sur l’archive téléchargée
+`f487f88dc61b3bac8a62ac15ee6406241eb796cbd0a1088bae2c41550f0ba211`.
+Les deux rapports sont authentifiés, les quatre métriques à 100 % et
+le rapprochement du périmètre vert. Les 1 255 entrées représentent 1 248
+chemins distincts. Aucune modification du nombre de modules ni des contrôles.
+Seules les références de couverture autorisées dans pages.yml et les deux
+fiches changent après qualification. Les 1 063 preuves gelées restent intactes.
+
+Vérifier Pages et Safari, puis pousser le relais du lot. Reste sur ce candidat
+526 fichiers JavaScript actifs. Garder DeepSeek suspendu jusqu’au typage
+des contrats partagés puis limiter la reprise à un pilote dépendant de 20
+fichiers avec au moins 10 réussites avant toute suite. La PR 258 propose
+séparément la recherche automatique de la preuve.
+
 ## 31 décembre 2026 — contrôle de structure des nouvelles suites
 
 La tâche 164008586914 du précontrôle 52971572798 a signalé quatre

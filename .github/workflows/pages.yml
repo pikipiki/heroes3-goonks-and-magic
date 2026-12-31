@@ -129,8 +129,8 @@ jobs:
         if: matrix.suite == 'quality'
         env:
           GH_TOKEN: ${{ github.token }}
-          COVERAGE_EVIDENCE_RUN: '52956534983'
-          COVERAGE_EVIDENCE_SHA: cfbc83ab7a86ad3d419eab4b525fb6a3a8bcdf57
+          COVERAGE_EVIDENCE_RUN: '52974524690'
+          COVERAGE_EVIDENCE_SHA: 2a67219be3c4f8559a55863d23330736e037c896
         run: |
           set -euo pipefail
           proof="$RUNNER_TEMP/exact-quality-coverage"
@@ -148,17 +148,17 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$COVERAGE_EVIDENCE_RUN" > "$proof/run.json"
           gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$COVERAGE_EVIDENCE_RUN/jobs?per_page=30" |
             jq '[.[].jobs[] | {databaseId: .id, name, conclusion}]' > "$proof/jobs.json"
-          jq -e --arg revision "$COVERAGE_EVIDENCE_SHA" --slurpfile jobs "$proof/jobs.json" '.head_sha == $revision and .conclusion == "success" and any($jobs[0][]; .databaseId == 163961727283 and .name == "reconcile" and .conclusion == "success")' "$proof/run.json"
-          gh api --allow-escape-sequences "repos/$GITHUB_REPOSITORY/actions/jobs/163961727283/logs" > "$proof/producer.log"
-          grep -Fq "Artifact ID 18325659357" "$proof/producer.log"
-          grep -Fq "SHA256 digest of uploaded artifact zip is 90e5d76244fef0ca6a3d36fecb975e8d0855895a271fa2a40285ade877862a2d" "$proof/producer.log"
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18325659357/zip" > "$proof/coverage.zip"
-          printf '%s  %s\n' 90e5d76244fef0ca6a3d36fecb975e8d0855895a271fa2a40285ade877862a2d "$proof/coverage.zip" | sha256sum --check
+          jq -e --arg revision "$COVERAGE_EVIDENCE_SHA" --slurpfile jobs "$proof/jobs.json" '.head_sha == $revision and .conclusion == "success" and any($jobs[0][]; .databaseId == 164020874900 and .name == "reconcile" and .conclusion == "success")' "$proof/run.json"
+          gh api --allow-escape-sequences "repos/$GITHUB_REPOSITORY/actions/jobs/164020874900/logs" > "$proof/producer.log"
+          grep -Fq "Artifact ID 18332913932" "$proof/producer.log"
+          grep -Fq "SHA256 digest of uploaded artifact zip is f487f88dc61b3bac8a62ac15ee6406241eb796cbd0a1088bae2c41550f0ba211" "$proof/producer.log"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18332913932/zip" > "$proof/coverage.zip"
+          printf '%s  %s\n' f487f88dc61b3bac8a62ac15ee6406241eb796cbd0a1088bae2c41550f0ba211 "$proof/coverage.zip" | sha256sum --check
           mkdir -p tests/quality/coverage
           unzip -q "$proof/coverage.zip" -d tests/quality/coverage
           test "$(cat tests/quality/coverage/qualification-sha.txt)" = "$COVERAGE_EVIDENCE_SHA"
-          printf '%s  %s\n' f73cb08fd7c409068318f671f8a46bfd6bec0e46eb0c514b671ced2f68efa85c tests/quality/coverage/coverage-final.json | sha256sum --check
-          printf '%s  %s\n' b42f66445c8da9222cbee8ae91004387e524d3ec5e8dd702b944a2bf10e4a941 tests/quality/coverage/coverage-summary.json | sha256sum --check
+          printf '%s  %s\n' ef340074438727c1a104e064c1da321e02f7df9c13fbd8c87546416b54b922ef tests/quality/coverage/coverage-final.json | sha256sum --check
+          printf '%s  %s\n' 953da0e71379647960d1374f07a4118b7526d8f3cdfab8d4b6e6528e62ae2d70 tests/quality/coverage/coverage-summary.json | sha256sum --check
           node tests/quality/verify-coverage.mjs tests/quality/coverage/coverage-summary.json
           node tests/quality/scope-reconcile.mjs --coverage tests/quality/coverage/coverage-summary.json > tests/quality/coverage/scope-reconciliation.json || { cat tests/quality/coverage/scope-reconciliation.json; exit 1; }
           jq -e '.ok and .coverageReportChecked' tests/quality/coverage/scope-reconciliation.json
