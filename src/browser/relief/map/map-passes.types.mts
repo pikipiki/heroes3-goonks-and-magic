@@ -1,0 +1,21 @@
+import type { RenderTarget } from '../contracts/graphics.types.mjs'
+import type { MapMist } from '../contracts/map.types.mjs'
+import type { DayLight, ScreenPoint } from '../contracts/relief.types.mjs'
+
+export interface MapDrawing {
+  readonly scene: RenderTarget
+  readonly shade: RenderTarget
+  readonly light: DayLight
+  readonly corner: ScreenPoint
+  readonly mist: MapMist
+  readonly flat: Float32Array
+  readonly standing: Float32Array
+}
+
+export interface MapPictures {
+  readonly ground: WebGLTexture
+  readonly tiles: WebGLTexture
+  readonly bindSprites: (unit: number) => void
+}
+
+export type DrawMap = (drawing: MapDrawing) => void

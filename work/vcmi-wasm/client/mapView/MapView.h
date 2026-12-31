@@ -21,6 +21,7 @@ class MapViewActions;
 class MapViewController;
 class MapViewModel;
 class MapViewCache;
+class MapReliefPublisher;
 
 /// Internal class that contains logic shared between all map views
 class BasicMapView : public CIntObject
@@ -49,6 +50,7 @@ public:
 /// Contains all public interface of view and translates calls to internal model
 class MapView : public BasicMapView
 {
+	std::unique_ptr<MapReliefPublisher> relief;
 	std::vector<int3> paintedExchangeTiles;
 	void paintExchangeMarkers(Canvas & to, const std::vector<int3> & tiles);
 	std::shared_ptr<MapViewActions> actions;
@@ -69,6 +71,7 @@ public:
 	void showAll(Canvas & to) override;
 
 	MapView(const Point & offset, const Point & dimensions);
+	~MapView() override;
 
 	/// Moves current view to another level, preserving position
 	void onMapLevelSwitched();

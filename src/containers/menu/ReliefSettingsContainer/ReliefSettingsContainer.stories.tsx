@@ -41,8 +41,9 @@ async function expectChoice(
   message: ReliefMessage,
 ): Promise<void> {
   const text = readMessage(message, getLanguage())
+  const name = new RegExp(readMessage('reliefSettings.display', getLanguage()))
 
-  await expect(canvas.getByRole('combobox')).toHaveTextContent(text)
+  await expect(canvas.getByRole('combobox', { name })).toHaveTextContent(text)
 }
 
 async function playFlat({ canvas }: ReliefPlay): Promise<void> {

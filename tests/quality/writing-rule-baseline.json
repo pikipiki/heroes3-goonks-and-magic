@@ -591,7 +591,7 @@
   "src/browser/scene-controls.mts curly": 1,
   "src/browser/scene-controls.mts goonk/constantNames": 3,
   "src/browser/scene-gestures.mts @typescript-eslint/explicit-function-return-type": 9,
-  "src/browser/scene-gestures.mts curly": 16,
+  "src/browser/scene-gestures.mts curly": 14,
   "src/browser/scene-gestures.mts goonk/constantNames": 3,
   "src/browser/scene-gestures.mts goonk/groupedTypeImports": 1,
   "src/browser/scene-labels.mts @typescript-eslint/explicit-function-return-type": 3,

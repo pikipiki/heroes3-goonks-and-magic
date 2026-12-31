@@ -1,4 +1,5 @@
 import { paintMapOverview } from './map-overview.mjs'
+import { mapRelief } from './shown-map-relief.mjs'
 import type { FittedLayout } from './mobile-layout.mjs'
 
 type OverviewMap = Parameters<typeof paintMapOverview>[2]
@@ -55,6 +56,10 @@ export function paintScene(
   original: HTMLCanvasElement,
   layout: FittedLayout,
 ): void {
+  if (mapRelief.follow(ctx.canvas, layout) === 'relief') {
+    return
+  }
+
   const across = original.width / engineSize.width
   const down = original.height / engineSize.height
   ctx.drawImage(

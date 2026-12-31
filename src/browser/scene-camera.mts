@@ -1,4 +1,5 @@
 import { fitBattleDetail } from './battle-dual-geometry.mjs'
+import { mapRelief } from './shown-map-relief.mjs'
 import type { BattlePoint } from './battle-state.mjs'
 import type { FittedLayout, LayoutRegion } from './mobile-layout.mjs'
 
@@ -37,7 +38,7 @@ export function mapZoom(
   )
   const scale = landscape ? Math.max(across, down) : portrait
 
-  return (zoom * scale) / Math.min(across, down)
+  return mapRelief.zoomFor(zoom * scale, Math.min(across, down))
 }
 
 export function followTarget(

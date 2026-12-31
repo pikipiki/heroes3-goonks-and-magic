@@ -1,0 +1,85 @@
+import {
+  createFinish,
+  createFinishTargets,
+  deleteFinishTargets,
+} from '../graphics/finish.mjs'
+import { createSceneSender } from '../graphics/scene-block.mjs'
+import { createTarget, deleteTarget } from '../graphics/textures.mjs'
+import { createMapPitch, mapCamera } from './map-camera.mjs'
+import { createMapGlide } from './map-glide.mjs'
+import { heroLamps, mapLightAt } from './map-light.mjs'
+import { createMapPasses } from './map-passes.mjs'
+import { fadeThings, hidingThings, packThings } from './map-things.mjs'
+import { createMapWorld } from './map-world.mjs'
+const SHARP_HEIGHT = 0.48
+const SHARP_SPAN = 0.42
+const RAYS_FROM = { x: 0.1, y: 1.2 }
+const CENTRE = 'centre'
+const SHADE_REDUCTION = 2
+const ALWAYS_SHOWN = new Map()
+export function createMapPainter(graphics, { read, onPicture }) {
+  const { context } = graphics
+  const world = createMapWorld(context)
+  const drawMap = createMapPasses(graphics, world.pictures)
+  const drawFinish = createFinish(graphics)
+  const sendScene = createSceneSender(context)
+  const glide = createMapGlide()
+  const pitchOf = createMapPitch()
+  let opacities = new Map()
+  let isHidden = false
+  let shownLevel = 0
+  let surfaces
+  function resize(size, quality) {
+    if (surfaces) {
+      deleteFinishTargets(graphics, surfaces.targets)
+      deleteTarget(context, surfaces.shade)
+    }
+    const width = Math.ceil(size.width / SHADE_REDUCTION)
+    const height = Math.ceil(size.height / SHADE_REDUCTION)
+    const targets = createFinishTargets(graphics, size, quality)
+    const shade = createTarget(context, { width, height })
+    surfaces = { targets, shade }
+  }
+  function paint({ time, elapsed, quality }) {
+    const reading = read()
+    if (!surfaces || !reading) {
+      return
+    }
+    for (const packet of reading.packets) {
+      world.receive(packet)
+    }
+    const { view, level, centre: target, corner, things } = world.read()
+    if (level !== shownLevel) {
+      shownLevel = level
+      glide.forget()
+    }
+    glide.advance(elapsed)
+    const centre = glide.follow(CENTRE, target)
+    const standing = glide.move(things.standing)
+    const { width, height } = context.canvas
+    const { span, isWide, mist, tilt } = reading
+    const pitch = pitchOf({ isWide, isHidden, tilt, elapsed })
+    const camera = mapCamera({ centre, span, aspect: width / height, pitch })
+    const hiding = hidingThings(standing, camera)
+    isHidden = hiding.size > 0
+    opacities = fadeThings(standing, hiding, opacities, elapsed)
+    const light = mapLightAt(reading.weekday)
+    const lamps = heroLamps(standing)
+    const isHigh = quality === 'high'
+    const { targets, shade } = surfaces
+    const { scene } = targets
+    const flat = packThings(things.flat, ALWAYS_SHOWN)
+    const upright = packThings(standing, opacities)
+    sendScene({ camera, light, lamps, time, isHigh })
+    drawMap({ scene, shade, light, corner, mist, flat, standing: upright })
+    drawFinish(targets, {
+      night: light.night,
+      sunColour: light.sunColour,
+      sharpHeight: SHARP_HEIGHT,
+      sharpSpan: SHARP_SPAN,
+      raysFrom: RAYS_FROM,
+    })
+    onPicture({ view, centre: target, camera, standing, opacities })
+  }
+  return { resize, paint }
+}

@@ -23221,11 +23221,6 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
-  "generated/web/relief/battle/troop-list.mjs": {
-    "evidence": "src/browser/relief/battle/troop-list.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
   "src/browser/battle-relief-marks.mts": {
     "control": "emitted",
     "evidence": "tests/quality/relief-*.test.mts",
@@ -23322,12 +23317,6 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/browser/relief/battle/troop-list.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/relief-*.test.mts",
-    "owner": "frontend",
-    "role": "active_source"
-  },
   "tests/quality/battle-relief.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -23410,6 +23399,366 @@
   "src/browser/relief/town/sheets/goonk-sheet.mts": {
     "control": "emitted",
     "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "generated/web/engine/engine-map.mjs": {
+    "evidence": "src/browser/engine/engine-map.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/map-relief-reading.mjs": {
+    "evidence": "src/browser/map-relief-reading.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/map-relief-taps.mjs": {
+    "evidence": "src/browser/map-relief-taps.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/map-relief-touch.mjs": {
+    "evidence": "src/browser/map-relief-touch.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/map-relief.mjs": {
+    "evidence": "src/browser/map-relief.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/map-view-preferences.mjs": {
+    "evidence": "src/browser/map-view-preferences.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/sprite-list.mjs": {
+    "evidence": "src/browser/relief/graphics/sprite-list.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/map/ground-chunks.mjs": {
+    "evidence": "src/browser/relief/map/ground-chunks.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/map/map-bindings.mjs": {
+    "evidence": "src/browser/relief/map/map-bindings.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/map/map-camera.mjs": {
+    "evidence": "src/browser/relief/map/map-camera.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/map/map-glide.mjs": {
+    "evidence": "src/browser/relief/map/map-glide.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/map/map-light.mjs": {
+    "evidence": "src/browser/relief/map/map-light.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/map/map-packet.mjs": {
+    "evidence": "src/browser/relief/map/map-packet.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/map/map-painter.mjs": {
+    "evidence": "src/browser/relief/map/map-painter.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/map/map-passes.mjs": {
+    "evidence": "src/browser/relief/map/map-passes.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/map/map-picking.mjs": {
+    "evidence": "src/browser/relief/map/map-picking.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/map/map-space.mjs": {
+    "evidence": "src/browser/relief/map/map-space.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/map/map-things.mjs": {
+    "evidence": "src/browser/relief/map/map-things.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/map/map-world.mjs": {
+    "evidence": "src/browser/relief/map/map-world.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/map/relief-map.mjs": {
+    "evidence": "src/browser/relief/map/relief-map.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/map/shaders/map-air.mjs": {
+    "evidence": "src/browser/relief/map/shaders/map-air.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/map/shaders/map-ground-shaders.mjs": {
+    "evidence": "src/browser/relief/map/shaders/map-ground-shaders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/map/shaders/map-thing-shaders.mjs": {
+    "evidence": "src/browser/relief/map/shaders/map-thing-shaders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/map/shaders/map-water.mjs": {
+    "evidence": "src/browser/relief/map/shaders/map-water.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/map/sprite-atlas.mjs": {
+    "evidence": "src/browser/relief/map/sprite-atlas.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/map/sprite-shelves.mjs": {
+    "evidence": "src/browser/relief/map/sprite-shelves.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/map/tile-picture.mjs": {
+    "evidence": "src/browser/relief/map/tile-picture.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/shown-map-relief.mjs": {
+    "evidence": "src/browser/shown-map-relief.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/engine/engine-map.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/map-relief-reading.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/map-relief-taps.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/map-relief-touch.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/map-relief.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/map-view-preferences.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/sprite-list.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/map/ground-chunks.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/map/map-bindings.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/map/map-camera.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/map/map-glide.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/map/map-light.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/map/map-packet.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/map/map-painter.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/map/map-passes.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/map/map-picking.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/map/map-space.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/map/map-things.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/map/map-world.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/map/relief-map.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/map/shaders/map-air.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/map/shaders/map-ground-shaders.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/map/shaders/map-thing-shaders.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/map/shaders/map-water.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/map/sprite-atlas.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/map/sprite-shelves.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/map/tile-picture.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/shown-map-relief.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "tests/quality/map-relief.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/map-view-preferences.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-map-scene.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-map-world.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-map.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief/map-fixtures.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/containers/menu/MapViewSettingsContainer/MapViewSettingsContainer.stories.tsx": {
+    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "src/containers/menu/MapViewSettingsContainer/MapViewSettingsContainer.test.tsx": {
+    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "src/containers/menu/MapViewSettingsContainer/MapViewSettingsContainer.tsx": {
+    "control": "vitest",
+    "evidence": "src/containers/menu/MapViewSettingsContainer/MapViewSettingsContainer.test.tsx",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/hooks/useMapView.ts": {
+    "control": "vitest",
+    "evidence": "src/containers/menu/MapViewSettingsContainer/MapViewSettingsContainer.test.tsx",
     "owner": "frontend",
     "role": "active_source"
   }

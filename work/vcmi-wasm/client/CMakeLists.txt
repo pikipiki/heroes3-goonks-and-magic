@@ -75,6 +75,7 @@ set(vcmiclientcommon_SRCS
 	mainmenu/CHighScoreScreen.cpp
 	mainmenu/CStatisticScreen.cpp
 
+	mapView/MapReliefPublisher.cpp
 	mapView/MapRenderer.cpp
 	mapView/MapRendererContext.cpp
 	mapView/MapRendererContextState.cpp
@@ -293,6 +294,7 @@ set(vcmiclientcommon_HEADERS
 
 	mapView/IMapRendererContext.h
 	mapView/IMapRendererObserver.h
+	mapView/MapReliefPublisher.h
 	mapView/MapRenderer.h
 	mapView/MapRendererContext.h
 	mapView/MapRendererContextState.h

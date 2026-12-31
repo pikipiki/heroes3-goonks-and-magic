@@ -24,7 +24,7 @@ function overlapUpward(coverBox: ScreenBox, hiddenBox: ScreenBox): number {
   return bottomEdge - topEdge
 }
 
-function coversBox(coverBox: ScreenBox, hiddenBox: ScreenBox): boolean {
+export function coversBox(coverBox: ScreenBox, hiddenBox: ScreenBox): boolean {
   if (coverBox.distance >= hiddenBox.distance) {
     return false
   }

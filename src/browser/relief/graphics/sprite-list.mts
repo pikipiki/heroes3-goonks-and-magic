@@ -1,18 +1,20 @@
-import { NUMBERS_PER_TROOP } from './battle-troops.mjs'
-import type { TroopList } from './battle-drawing.types.mjs'
+import type { SpriteList } from './sprite-list.types.mjs'
 
 const FOUR = 4
 const BYTES = 4
 const CORNERS = 4
-const PLACE_COUNT = 3
 const SQUARE = new Float32Array([0, 0, 1, 0, 0, 1, 1, 1])
 
-export function createTroopList(context: WebGL2RenderingContext): TroopList {
+export function createSpriteList(
+  context: WebGL2RenderingContext,
+  numbersPerSprite: number,
+): SpriteList {
   const list = context.createVertexArray()
   const corners = context.createBuffer()
-  const troops = context.createBuffer()
+  const sprites = context.createBuffer()
   const { ARRAY_BUFFER: kind, FLOAT: float } = context
-  const stride = NUMBERS_PER_TROOP * BYTES
+  const stride = numbersPerSprite * BYTES
+  const placeCount = numbersPerSprite / FOUR
   let count = 0
 
   context.bindVertexArray(list)
@@ -20,9 +22,9 @@ export function createTroopList(context: WebGL2RenderingContext): TroopList {
   context.bufferData(kind, SQUARE, context.STATIC_DRAW)
   context.enableVertexAttribArray(0)
   context.vertexAttribPointer(0, 2, float, false, 0, 0)
-  context.bindBuffer(kind, troops)
+  context.bindBuffer(kind, sprites)
 
-  for (let index = 0; index < PLACE_COUNT; index += 1) {
+  for (let index = 0; index < placeCount; index += 1) {
     const place = index + 1
 
     context.enableVertexAttribArray(place)
@@ -38,8 +40,8 @@ export function createTroopList(context: WebGL2RenderingContext): TroopList {
   }
 
   function fill(numbers: Float32Array): void {
-    count = numbers.length / NUMBERS_PER_TROOP
-    context.bindBuffer(kind, troops)
+    count = numbers.length / numbersPerSprite
+    context.bindBuffer(kind, sprites)
     context.bufferData(kind, numbers, context.DYNAMIC_DRAW)
   }
 

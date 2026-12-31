@@ -9,6 +9,7 @@ import {
 } from '../../../browser/relief-preferences.mjs'
 import { Stack, Typography } from '../../../components/material/components.mjs'
 import { MenuSelect } from '../../../components/menu/MenuSelect/MenuSelect'
+import { MapViewSettingsContainer } from '../MapViewSettingsContainer/MapViewSettingsContainer'
 import { useReliefChoice } from '../../../hooks/useReliefChoice'
 import { useTranslation } from '../../../hooks/useTranslation'
 import type { ReactNode } from 'react'
@@ -58,6 +59,7 @@ export function ReliefSettingsContainer({
           onChange={changeChoice}
         />
       )}
+      {isSupported && choice !== FLAT && <MapViewSettingsContainer />}
       <Typography component="p" variant="body2">
         {translate(
           isSupported ? 'reliefSettings.help' : 'reliefSettings.unsupported',
