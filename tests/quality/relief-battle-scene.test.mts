@@ -197,6 +197,20 @@ describe('the place of each troop', () => {
     expect(bottom).toBeLessThan(0)
     expect(width).toBeGreaterThan(76)
   })
+
+  it('packs an obstacle with its own picture', () => {
+    const whole = { ...GOBLIN, cut: { w: 30, h: 50, isRagged: false } }
+    const ragged = { ...GOBLIN, cut: { w: 30, h: 50, isRagged: true } }
+    const packed: Float32Array = packTroops([
+      { troop: whole, opacity: 1 },
+      { troop: ragged, opacity: 0.5 },
+    ])
+
+    expect([...packed]).toEqual([
+      ...[146, 1, 300, 1, -20, -6, 40, 76, 128, 0, 30, 50],
+      ...[146, 2, 300, 0.5, -20, -6, 40, 76, 128, 0, 30, 50],
+    ])
+  })
 })
 
 describe('the light of the battle', () => {

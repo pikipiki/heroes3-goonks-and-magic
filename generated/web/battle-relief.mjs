@@ -1,5 +1,6 @@
 import { createBattleReliefMarks } from './battle-relief-marks.mjs'
 import { battlePicturesOf, troopOf } from './battle-relief-reading.mjs'
+import { createBattleScenery } from './battle-scenery.mjs'
 import { createSiegeReading } from './battle-siege-reading.mjs'
 import { createBattleZoom } from './battle-relief-zoom.mjs'
 import {
@@ -23,15 +24,19 @@ function showsFighters({ width, height, fighting }, { areas }) {
     return isAcross && isUpright
   })
 }
-function createOpeningWait() {
+function createOpeningWait({ giveUp, resume }) {
   let since
   function forget() {
     since = undefined
+    resume()
   }
   function next() {
     const moment = performance.now()
     since ??= moment
     const view = moment - since < LONGEST_WAIT ? 'loading' : 'flat'
+    if (view === 'flat') {
+      giveUp()
+    }
     return { view }
   }
   return { forget, next }
@@ -41,11 +46,12 @@ function readingOf(
   pictures,
   marksOf,
   zoom,
+  scenery,
 ) {
   const troops = sprites.map(troopOf)
   const kept = fighting.map(String)
   const marks = marksOf(state, selected)
-  return { ...pictures, troops, kept, marks, zoom, isWide }
+  return { ...pictures, troops, kept, marks, zoom, isWide, scenery }
 }
 function createCloserView(zoom) {
   let closeStack
@@ -88,7 +94,8 @@ export function createBattleRelief(load = loadBattles) {
   let reading
   let unseen = 0
   const closer = createCloserView(zoom)
-  const wait = createOpeningWait()
+  const scenery = createBattleScenery()
+  const wait = createOpeningWait(scenery)
   const fort = createSiegeReading()
   function read() {
     unseen += 1
@@ -124,6 +131,7 @@ export function createBattleRelief(load = loadBattles) {
   function warm() {
     wait.forget()
     fort.forget()
+    scenery.close()
     zoom.reset()
     closer.forget()
     if (quality) {
@@ -134,12 +142,14 @@ export function createBattleRelief(load = loadBattles) {
     const pictures = battlePicturesOf(view, fort.read(view.state, view.isWide))
     if (!quality || !pictures) {
       host.rest()
+      scenery.close()
       return { view: 'flat' }
     }
     marks ??= createBattleReliefMarks()
     scene = view.scene
     zoom.follow(scene)
-    reading = readingOf(view, pictures, marks, zoom.next())
+    const objects = scenery.read(view.isWide)
+    reading = readingOf(view, pictures, marks, zoom.next(), objects)
     unseen = 0
     host.prepare(HOST_NAME, { quality, read })
     host.show(view.width, view.height)

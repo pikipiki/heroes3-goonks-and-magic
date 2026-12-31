@@ -7,16 +7,29 @@ import type {
   ScreenPoint,
 } from './relief.types.mjs'
 
+export interface SceneryCut {
+  readonly w: number
+  readonly h: number
+  readonly isRagged: boolean
+}
+
 export interface BattleTroop {
   readonly name: string
   readonly foot: ScreenPoint
   readonly area: PictureArea
   readonly tile: ScreenPoint
+  readonly cut?: SceneryCut
 }
 
 export interface LivePicture {
   readonly picture: HTMLCanvasElement | ImageData
   readonly version: unknown
+}
+
+export interface SceneryReading {
+  readonly field: string
+  readonly pieces: readonly BattleTroop[]
+  readonly picture: LivePicture
 }
 
 export interface BattleZoom extends ScreenPoint {
@@ -36,6 +49,7 @@ export interface BattleReading {
   readonly effects: LivePicture | undefined
   readonly effectPixels: ImageData | undefined
   readonly siege: SiegeReading | undefined
+  readonly scenery: SceneryReading | undefined
 }
 
 export interface ShownTroop {

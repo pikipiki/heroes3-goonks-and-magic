@@ -1,5 +1,6 @@
 import { createBattleReliefMarks } from './battle-relief-marks.mjs'
 import { battlePicturesOf, troopOf } from './battle-relief-reading.mjs'
+import { createBattleScenery } from './battle-scenery.mjs'
 import { createSiegeReading } from './battle-siege-reading.mjs'
 import { createBattleZoom } from './battle-relief-zoom.mjs'
 import {
@@ -20,12 +21,14 @@ import type {
   CloserView,
   OpeningWait,
 } from './battle-relief.types.mjs'
+import type { BattleScenery } from './battle-scenery.types.mjs'
 import type { ReliefHostPlace, ShownReliefView } from './relief-host.types.mjs'
 import type {
   BattlePlacement,
   BattleReading,
   BattleZoom,
   ReliefBattle,
+  SceneryReading,
 } from './relief/contracts/battle.types.mjs'
 
 const LONGEST_WAIT = 1500
@@ -51,11 +54,12 @@ function showsFighters(
   })
 }
 
-function createOpeningWait(): OpeningWait {
+function createOpeningWait({ giveUp, resume }: BattleScenery): OpeningWait {
   let since: number | undefined
 
   function forget(): void {
     since = undefined
+    resume()
   }
 
   function next(): BattleReliefFrame {
@@ -64,6 +68,10 @@ function createOpeningWait(): OpeningWait {
     since ??= moment
 
     const view = moment - since < LONGEST_WAIT ? 'loading' : 'flat'
+
+    if (view === 'flat') {
+      giveUp()
+    }
 
     return { view }
   }
@@ -76,12 +84,13 @@ function readingOf(
   pictures: BattleReliefPictures,
   marksOf: BattleReliefMarks,
   zoom: BattleZoom,
+  scenery: SceneryReading | undefined,
 ): BattleReading {
   const troops = sprites.map(troopOf)
   const kept = fighting.map(String)
   const marks = marksOf(state, selected)
 
-  return { ...pictures, troops, kept, marks, zoom, isWide }
+  return { ...pictures, troops, kept, marks, zoom, isWide, scenery }
 }
 
 function createCloserView(zoom: BattleZoomView): CloserView {
@@ -142,7 +151,8 @@ export function createBattleRelief(load = loadBattles): BattleRelief {
   let reading: BattleReading | undefined
   let unseen = 0
   const closer = createCloserView(zoom)
-  const wait = createOpeningWait()
+  const scenery = createBattleScenery()
+  const wait = createOpeningWait(scenery)
   const fort = createSiegeReading()
 
   function read(): BattleReading | undefined {
@@ -189,6 +199,7 @@ export function createBattleRelief(load = loadBattles): BattleRelief {
   function warm(): void {
     wait.forget()
     fort.forget()
+    scenery.close()
     zoom.reset()
     closer.forget()
 
@@ -202,6 +213,7 @@ export function createBattleRelief(load = loadBattles): BattleRelief {
 
     if (!quality || !pictures) {
       host.rest()
+      scenery.close()
 
       return { view: 'flat' }
     }
@@ -210,7 +222,9 @@ export function createBattleRelief(load = loadBattles): BattleRelief {
     scene = view.scene
     zoom.follow(scene)
 
-    reading = readingOf(view, pictures, marks, zoom.next())
+    const objects = scenery.read(view.isWide)
+
+    reading = readingOf(view, pictures, marks, zoom.next(), objects)
     unseen = 0
     host.prepare(HOST_NAME, { quality, read })
     host.show(view.width, view.height)

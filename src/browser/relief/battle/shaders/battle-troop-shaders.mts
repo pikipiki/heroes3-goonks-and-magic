@@ -10,6 +10,7 @@ layout(location = 3) in vec4 a_tile;
 out vec2 v_pixel;
 out float v_opacity;
 flat out vec4 v_tile;
+flat out float v_kind;
 `
 
 const TROOP_VERTEX = `${SCENE_HEADER}${TROOP_INPUTS}
@@ -17,20 +18,33 @@ out vec3 v_point;
 out float v_height;
 void main() {
   vec2 local = a_box.xy + a_corner * a_box.zw;
-  vec3 point = a_foot.xyz + u_right.xyz * local.x + u_upward.xyz * local.y;
+  vec3 foot = vec3(a_foot.x, 0., a_foot.z);
+  vec3 point = foot + u_right.xyz * local.x + u_upward.xyz * local.y;
   v_point = point;
   v_height = local.y;
   v_pixel = a_tile.xy + vec2(a_corner.x, 1. - a_corner.y) * a_tile.zw;
   v_tile = vec4(a_tile.xy, a_tile.xy + a_tile.zw);
+  v_kind = a_foot.y;
   v_opacity = a_foot.w;
   gl_Position = toScreen(point);
 }`
 
 const BODY = `
-uniform sampler2D u_creatures;
-uniform vec2 u_sheet;
+flat in float v_kind;
+uniform sampler2D u_creatures, u_scenery;
+uniform vec2 u_sheet, u_scenerySheet;
 vec4 paintOf(vec2 pixel) {
-  return texture(u_creatures, clamp(pixel, v_tile.xy, v_tile.zw) / u_sheet);
+  vec2 edge = vec2(.5 * step(.5, v_kind));
+  vec2 place = clamp(pixel, v_tile.xy + edge, v_tile.zw - edge);
+  bool isObject = v_kind > .5;
+  return isObject ? textureLod(u_scenery, place / u_scenerySheet, 0.) : textureLod(u_creatures, place / u_sheet, 0.);
+}
+float raggedAt(vec2 pixel) {
+  float across = (pixel.x - v_tile.x) / (v_tile.z - v_tile.x);
+  float side = min(across, 1. - across) * 9. - .3 * sin(pixel.y * .8) - .15 * sin(pixel.y * 1.9);
+  float teeth = 4. + 3. * sin(pixel.x * .55) + 2.5 * sin(pixel.x * 1.3 + v_tile.x);
+  float upper = (pixel.y - v_tile.y - teeth) * .3;
+  return v_kind > 1.5 ? smoothstep(0., 1., min(side, upper)) : 1.;
 }
 vec4 softPaintOf(vec2 pixel) {
   vec4 paint = paintOf(pixel + vec2(.45, .2)) + paintOf(pixel + vec2(-.45, -.2));
@@ -40,6 +54,7 @@ float bodyOf(vec2 pixel) {
   vec4 paint = paintOf(pixel);
   float ink = max(paint.r, max(paint.g, paint.b));
   float low = smoothstep(.66, .74, (pixel.y - v_tile.y) / (v_tile.w - v_tile.y));
+  low *= 1. - step(.5, v_kind);
   return smoothstep(.45, .8, paint.a) * (1. - low * smoothstep(.035, .012, ink));
 }
 `
@@ -73,7 +88,7 @@ void main() {
   vec2 towards = vec2(sign(dot(u_sun.xyz, u_right.xyz)) * 1.6, -1.5);
   float edge = 1. - bodyOf(v_pixel + towards);
   colour = raw * light + u_sunColour.rgb * edge * (raw + .1) * .4;
-  float shown = body * v_opacity;
+  float shown = body * raggedAt(v_pixel) * v_opacity;
   o_colour = vec4(colour * shown, shown);
 }`
 
@@ -82,10 +97,11 @@ uniform vec3 u_cast;
 void main() {
   vec2 local = a_box.xy + a_corner * a_box.zw;
   float height = max(local.y + 9., 0.);
-  vec3 point = a_foot.xyz + u_right.xyz * local.x;
+  vec3 point = vec3(a_foot.x, 0., a_foot.z) + u_right.xyz * local.x;
   point.xz += u_cast.xy * height;
   v_pixel = a_tile.xy + vec2(a_corner.x, 1. - a_corner.y) * a_tile.zw;
   v_tile = vec4(a_tile.xy, a_tile.xy + a_tile.zw);
+  v_kind = a_foot.y;
   v_opacity = a_foot.w * u_cast.z * mix(1., .55, a_corner.y);
   gl_Position = toScreen(point);
 }`
@@ -102,7 +118,7 @@ void main() {
     vec2 step = vec2(count < 2 ? -1.3 : 1.3, count % 2 == 0 ? -1.3 : 1.3);
     shade += bodyOf(v_pixel + step) * .25;
   }
-  o_colour = vec4(vec3(0.), shade * v_opacity);
+  o_colour = vec4(vec3(0.), shade * raggedAt(v_pixel) * v_opacity);
 }`
 
 export const TROOP_SHADER: ShaderSource = {

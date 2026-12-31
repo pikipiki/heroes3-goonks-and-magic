@@ -3951,3 +3951,36 @@ paysage.
   couverture de GitHub.
 - Reste : contrôles GitHub, publication, essai sur un vrai téléphone.
 - Prochaine action : ouvrir la pull request et lancer le contrôle complet.
+
+## Obstacles debout en combat 3D
+
+- Delta : rochers, arbres, souches, buissons et troncs se dressent avec leur
+  ombre, en portrait et en paysage. Ils passent devant ou derrière les troupes
+  selon leur case, et deviennent transparents quand ils cachent la troupe active
+  ou celle qui combat. Mares, lave, fossés, sables mouvants et effets de sorts
+  restent au sol. Un objet long est découpé en un morceau par case.
+- Moteur 0.4.340 : `vcmiShareObstacles` donne à la page les dessins et les cases
+  des obstacles, en lecture seule. `vcmiRaiseObstacles` retire du sol ceux que la
+  3D dresse. Le code est dans `BattleObstacleController.cpp`. Les règles du jeu,
+  les ordres et `MobileBridge.cpp` ne changent pas.
+- `battle-obstacle-kinds.mts` dit ce qui est plat, entier ou découpé. Un obstacle
+  inconnu, d’un mod par exemple, se dresse si le moteur le classe au premier
+  plan, sinon il reste au sol.
+- Le moteur donne aussi le nom du champ de bataille, `field`, par exemple
+  `core:grass_hills`, repris dans `SceneryReading` pour le décor à venir.
+- Essais dans de vraies parties sur le Mac : herbe, terre, sable, neige, marais,
+  rocaille, lave et sous-sol, en portrait et en paysage, et un siège en portrait.
+  Une troupe envoyée derrière un rocher arrive bien sur la case visée. 3D éteinte
+  en portrait, aucun fichier 3D n’est demandé et le sol du moteur est identique à
+  celui du 0.4.339.
+  La butte du marais devient transparente au passage d’une troupe, puis redevient
+  pleine.
+- Contrôles sur le Mac : types, lint, commentaires, 1 030 tests ciblés et
+  couverture complète des modules touchés. Tests Node du combat : 135 réussis,
+  1 ignoré.
+- Limites : en portrait, un objet long découpé garde des bandes visibles, surtout
+  la butte du marais et les cactus du sable. Une mare bordée de plantes reste
+  entièrement plate.
+- Non essayé : bateau, champ sans obstacle, sort qui retire un obstacle.
+- Reste : contrôles GitHub, publication, essai sur un vrai téléphone.
+- Prochaine action : lancer le contrôle complet avec la branche.

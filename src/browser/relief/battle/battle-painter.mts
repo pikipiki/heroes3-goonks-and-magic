@@ -64,7 +64,8 @@ export function createBattlePainter(
     const camera = battleCamera({ aspect, lean: tilt, zoom, isWide })
     const light = battleLightAt(weekHour(reading.weekday))
     const lamps = spellLamps(reading.effectPixels)
-    const shown = showTroops(troops, kept, camera, opacities, elapsed)
+    const standing = [...troops, ...(reading.scenery?.pieces ?? [])]
+    const shown = showTroops(standing, kept, camera, opacities, elapsed)
     const cells = reading.siege?.cells ?? []
     const isBeyond = isWide ? isAboveWall : isBehindWall
     const beyond = shown.filter(({ troop }) => isBeyond(troop.foot, cells))

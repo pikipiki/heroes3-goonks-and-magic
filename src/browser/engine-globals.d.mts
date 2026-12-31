@@ -4,6 +4,7 @@ import type { EngineDownloadModule } from './engine-startup.types.mjs'
 import type { AudioModule } from './audio-recovery.mjs'
 import type { AutosaveStatus } from './autosave.mjs'
 import type { CampaignModule } from './engine/engine-texts.mjs'
+import type { BattleObstacles } from './engine/engine-battle-obstacles.types.mjs'
 import type { BattlePlanes } from './engine/engine-pictures.mjs'
 import type { SyncResult } from './asset-cache.mjs'
 import type { DialogRect } from './dialog-state.mjs'
@@ -87,6 +88,8 @@ declare global {
           readonly _vcmiMapRelief?: (wanted: number) => void
           readonly _vcmiMapReliefAck?: () => void
           readonly _vcmiWideBattle?: (wanted: number) => void
+          readonly _vcmiShareObstacles?: (wanted: number) => void
+          readonly _vcmiRaiseObstacles?: (first: number, second: number) => void
           readonly _vcmiJoinHostedMatch?: () => void
           readonly goonkTemporaryStorage?: boolean
           readonly _vcmiMobileHillFort?: HillFortCommand
@@ -106,6 +109,7 @@ declare global {
   var goonkCacheStats: SyncResult | undefined
   var goonkBattleAtlas: CanvasImageSource | undefined
   var goonkBattleAtlasIds: ReadonlyMap<number, number> | undefined
+  var goonkBattleObstacles: BattleObstacles | undefined
   var goonkBattlePlanes: BattlePlanes | null | undefined
   var goonkNativeWindowToken: number | undefined
   var goonkAutosaveStatus: AutosaveStatus | undefined

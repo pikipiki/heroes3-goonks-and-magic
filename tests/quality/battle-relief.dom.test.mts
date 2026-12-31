@@ -88,6 +88,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.restoreAllMocks()
+  vi.unstubAllGlobals()
   localStorage.clear()
   document.body.replaceChildren()
 })
@@ -212,15 +213,29 @@ it('waits for the 3D field, then gives its places', async () => {
   expect(reading?.obstacles.version).toBe(7)
 })
 
-it('shows the usual field when the 3D takes too long', () => {
-  const { view, relief } = openRelief()
+it('shows the usual field when the 3D takes too long', async () => {
+  const share = vi.fn()
+
+  vi.stubGlobal('Module', { _vcmiShareObstacles: share })
+
+  const { view, relief, ready } = openRelief()
   const clock = vi.spyOn(performance, 'now').mockReturnValue(100)
 
   expect(relief.follow(view)).toEqual({ view: 'loading' })
+  expect(share).toHaveBeenLastCalledWith(1)
 
   clock.mockReturnValue(1700)
 
   expect(relief.follow(view)).toEqual({ view: 'flat' })
+  expect(share).toHaveBeenLastCalledWith(0)
+
+  const { onShown } = await ready()
+
+  onShown(true)
+  relief.follow(view)
+  relief.follow(view)
+
+  expect(share).toHaveBeenLastCalledWith(1)
 })
 
 it('keeps missing walls and pictures in the usual view', () => {

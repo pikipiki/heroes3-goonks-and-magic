@@ -2,7 +2,7 @@ import { createNoisePicture } from '../graphics/noise-picture.mjs'
 import { createProgram } from '../graphics/programs.mjs'
 import { createSpriteList } from '../graphics/sprite-list.mjs'
 import { createPicture, drawInto, readPicture } from '../graphics/textures.mjs'
-import { createLiveTexture } from './live-texture.mjs'
+import { createBattlePictures } from './battle-pictures.mjs'
 import { createSiegePasses } from './siege-passes.mjs'
 import { NUMBERS_PER_TROOP } from './battle-troops.mjs'
 import {
@@ -13,7 +13,14 @@ import {
   TROOP_SHADER,
   TROOP_SHADOW_SHADER,
 } from './shaders/battle-troop-shaders.mjs'
-const UNITS = { noise: 0, landscape: 1, obstacles: 2, marks: 3, creatures: 1 }
+const UNITS = {
+  noise: 0,
+  landscape: 1,
+  obstacles: 2,
+  marks: 3,
+  creatures: 1,
+  scenery: 2,
+}
 const LOWEST_SUN = 0.5
 const SHADOW_STRETCH = 0.62
 const SHADOW_DARKNESS = { day: 0.58, night: 0.4 }
@@ -32,24 +39,10 @@ export function createBattlePasses(graphics) {
   const beyond = createSpriteList(context, NUMBERS_PER_TROOP)
   const near = createSpriteList(context, NUMBERS_PER_TROOP)
   const siege = createSiegePasses(graphics)
-  const wrap = context.MIRRORED_REPEAT
-  const landscape = createLiveTexture(context, { mipmaps: true, wrap })
-  const obstacles = createLiveTexture(context)
-  const marks = createLiveTexture(context, { mipmaps: true })
-  const creatures = createLiveTexture(context)
-  const effects = createLiveTexture(context)
+  const pictures = createBattlePictures(context)
   const noise = createPicture(context, createNoisePicture(), {
     wrap: context.REPEAT,
   })
-  function sendPictures(reading) {
-    landscape.send(reading.landscape)
-    obstacles.send(reading.obstacles)
-    marks.send(reading.marks)
-    creatures.send(reading.creatures)
-    if (reading.effects) {
-      effects.send(reading.effects)
-    }
-  }
   function bind(program, name, unit, { texture }) {
     readPicture(context, program, name, unit, texture)
   }
@@ -60,20 +53,29 @@ export function createBattlePasses(graphics) {
   function drawGround() {
     context.disable(context.BLEND)
     start(ground)
-    bind(ground, 'u_landscape', UNITS.landscape, landscape)
-    bind(ground, 'u_obstacles', UNITS.obstacles, obstacles)
-    bind(ground, 'u_marks', UNITS.marks, marks)
+    bind(ground, 'u_landscape', UNITS.landscape, pictures.landscape)
+    bind(ground, 'u_obstacles', UNITS.obstacles, pictures.obstacles)
+    bind(ground, 'u_marks', UNITS.marks, pictures.marks)
     drawSquare()
   }
   function drawTroops(program, reading) {
     const { width, height } = reading.creatures.picture
+    const { creatures, scenery } = pictures
+    const objects = reading.scenery ? scenery : creatures
+    const { picture } = reading.scenery?.picture ?? reading.creatures
     start(program)
     bind(program, 'u_creatures', UNITS.creatures, creatures)
+    bind(program, 'u_scenery', UNITS.scenery, objects)
     context.uniform2f(program.locate('u_sheet'), width, height)
+    context.uniform2f(
+      program.locate('u_scenerySheet'),
+      picture.width,
+      picture.height,
+    )
   }
   return (target, reading, light, sprites) => {
     const cast = battleShadow(light)
-    sendPictures(reading)
+    pictures.send(reading)
     beyond.fill(sprites.beyond)
     near.fill(sprites.near)
     drawInto(context, target)
@@ -93,7 +95,7 @@ export function createBattlePasses(graphics) {
     near.draw()
     if (reading.effects) {
       context.useProgram(effect.program)
-      bind(effect, 'u_effects', 0, effects)
+      bind(effect, 'u_effects', 0, pictures.effects)
       drawSquare()
     }
   }

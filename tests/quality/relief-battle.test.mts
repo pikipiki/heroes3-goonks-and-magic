@@ -5,6 +5,7 @@ import { openReliefBattle } from '../../generated/web/relief/battle/relief-battl
 import {
   createPixels,
   createReading,
+  DRAGON,
   DRAWN_PIECES,
   PIKEMAN,
   SIEGE_CELLS,
@@ -99,6 +100,29 @@ it('draws the field, the shadows, the troops and the spells', async () => {
   battle?.close()
 
   expect(page.isShown()).toBe(false)
+})
+
+it('draws the standing obstacles with the troops', async () => {
+  const { battle, page, named, change } = openBattle()
+  const picture = { picture: createPixels(40, 20, paintSpell), version: 5 }
+  const shape = { w: 30, h: 20, isRagged: false }
+  const pieces = [{ ...DRAGON, name: 'scenery-1', cut: shape }]
+
+  await vi.waitFor(() => {
+    expect(battle?.isReady()).toBe(true)
+  })
+  battle?.wake()
+  change(
+    createReading({ scenery: { field: 'core:grass_hills', pieces, picture } }),
+  )
+  page.advance(16, 16)
+
+  const counts = named('drawArraysInstanced').map((order) => order.at(-1))
+
+  expect(counts).toEqual([4, 4])
+  expect(named('uniform2f').map((order) => order.slice(1))).toContainEqual([
+    40, 20,
+  ])
 })
 
 it('draws the walls between the troops', async () => {

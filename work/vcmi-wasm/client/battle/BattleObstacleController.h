@@ -48,6 +48,9 @@ class BattleObstacleController
 	Point getObstaclePosition(std::shared_ptr<IImage> image, const CObstacleInstance & obstacle);
 	Point getObstaclePosition(std::shared_ptr<IImage> image, const JsonNode & obstacle);
 
+	/// gives the pictures of the obstacles placed by the map to the 3D battle, when it asked for them
+	void shareObstacles();
+
 public:
 	BattleObstacleController(BattleInterface & owner);
 

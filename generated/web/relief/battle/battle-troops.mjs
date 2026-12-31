@@ -1,7 +1,9 @@
 import { projectPoint } from '../maths/projection.mjs'
 import { LARGEST_CREATURE, TILE_BORDER, TILE_PICTURE } from './battle-space.mjs'
 export const NUMBERS_PER_TROOP = 12
-const TILE_PLACE = 8
+const CREATURE = 0
+const WHOLE_OBJECT = 1
+const RAGGED_OBJECT = 2
 const FADED = 0.22
 const COVERED_SHARE = 0.12
 const FADE_SPEED = 9
@@ -48,21 +50,33 @@ export function showTroops(troops, kept, camera, opacities, elapsed) {
   })
   return shown.sort((first, second) => second.distance - first.distance)
 }
+function troopNumbers({ foot, area, tile }, opacity) {
+  const size = (Math.max(area.w, area.h) * TILE_PICTURE) / LARGEST_CREATURE
+  const left = area.x + (area.w - size) / 2
+  const bottom = -(area.y + (area.h + size) / 2)
+  const place = [foot.x, CREATURE, foot.y, opacity]
+  const frame = [left, bottom, size, size]
+  const corner = [tile.x + TILE_BORDER, tile.y + TILE_BORDER]
+  return [...place, ...frame, ...corner, TILE_PICTURE, TILE_PICTURE]
+}
+function sceneryNumbers(
+  { foot, area, tile },
+  { w: width, h: height, isRagged },
+  opacity,
+) {
+  const kind = isRagged ? RAGGED_OBJECT : WHOLE_OBJECT
+  const bottom = -(area.y + area.h)
+  const place = [foot.x, kind, foot.y, opacity]
+  const frame = [area.x, bottom, area.w, area.h]
+  return [...place, ...frame, tile.x, tile.y, width, height]
+}
 export function packTroops(shown) {
   const numbers = new Float32Array(shown.length * NUMBERS_PER_TROOP)
   for (const [index, { troop, opacity }] of shown.entries()) {
-    const { foot, area, tile } = troop
-    const size = (Math.max(area.w, area.h) * TILE_PICTURE) / LARGEST_CREATURE
-    const left = area.x + (area.w - size) / 2
-    const bottom = -(area.y + (area.h + size) / 2)
-    numbers.set(
-      [foot.x, 0, foot.y, opacity, left, bottom, size, size],
-      index * NUMBERS_PER_TROOP,
-    )
-    numbers.set(
-      [tile.x + TILE_BORDER, tile.y + TILE_BORDER, TILE_PICTURE, TILE_PICTURE],
-      index * NUMBERS_PER_TROOP + TILE_PLACE,
-    )
+    const sprite = troop.cut
+      ? sceneryNumbers(troop, troop.cut, opacity)
+      : troopNumbers(troop, opacity)
+    numbers.set(sprite, index * NUMBERS_PER_TROOP)
   }
   return numbers
 }

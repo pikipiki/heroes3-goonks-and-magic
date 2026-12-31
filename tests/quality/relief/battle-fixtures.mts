@@ -93,6 +93,7 @@ export function createReading(
     effects: undefined,
     effectPixels: undefined,
     siege: undefined,
+    scenery: undefined,
     ...changes,
   }
 
