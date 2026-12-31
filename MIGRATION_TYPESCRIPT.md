@@ -56,6 +56,40 @@ Node et 7 912 assertions Playwright sur Chromium et WebKit. Les sept suites de c
 d’échange de héros conservent 44 cas et 267 assertions. Cinq suites de notifications
 conservent leurs 19 cas et 262 assertions.
 
+## 31 décembre 2026 — 51 conversions après la qualification des 150
+
+Le lot est poussé et vérifié sur GitHub au commit 9c1cc3cdfc3fa54e75ecd81991c51340805c1e83.
+Sur `migration/p08-p09-apres-qualification-150-261231`, quatre conversions
+depuis `4ace1ff23` portent à 51 les renommages vérifiés depuis `3f782cffc`.
+Il reste **549 JavaScript actifs** dont 37 sources, 62 outils, 440 tests et
+10 prototypes. Les 1 063 fichiers gelés restent identiques à `24fab513d`.
+
+- Empaquetage des ressources et textes natifs avec cadrage des créatures.
+  Les 7 cas gardent leurs 34 assertions. La garde des arguments Node
+  conserve le tableau original et refuse les sources masquées ou indirectes.
+  Le contrat du double du système de fichiers débloque la suite différée.
+  Les rapports ERA restent différés (fonctions de 82 et 83 lignes sur 80
+  et deux retours JSON non vérifiés dans les doubles).
+- Comparateur de captures et calcul de tolérance en TypeScript. Les modules
+  qui les appellent changent uniquement de chemin. G2 inclut le fichier de
+  types du calcul et couvre déjà src en commun. Les seuils restent intacts.
+  Rejeu des 54 cas et 914 assertions avant et après chaque conversion,
+  couverture complète des deux outils et 512 paires PNG identiques dans
+  les décomptes et les octets de différence. Les portraits de ville sous
+  Chromium et WebKit donnent 160 comparaisons sans aucun pixel différent,
+  320 PNG identiques, le même rapport, les mêmes assertions Node et les
+  mêmes 2 432 appels Playwright par méthode, dans un ordre variable.
+- 589 tests ciblés verts dans 51 suites. Typage strict, inventaire,
+  contrôle des renommages, lint indexé, format et transfert de style verts.
+  Les deux sorties de sources contrôlées restent identiques.
+
+Suivre la deuxième correction du groupe navigateur 04 (`52925948493`)
+puis le groupe 05 automatique sans doubler les envois. Les candidats de
+comparaison préparés sur la base antérieure doivent reprendre uniquement
+le nouvel import du comparateur et repasser les contrôles avant intégration.
+Continuer P08/P09 sans toucher à la 3D, au registre ni aux workflows.
+Publication des 150 et du correctif OPFS toujours en attente des références
+de couverture Pages. Aucun de ces 51 ports n’est publié.
 ## 31 décembre 2026 — 47 conversions après la qualification des 150
 
 Le lot est poussé et vérifié sur GitHub au commit 4ace1ff23e3cb5ef199761d5311fd7d279b8173b.
