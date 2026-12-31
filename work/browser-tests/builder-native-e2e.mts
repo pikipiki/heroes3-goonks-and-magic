@@ -9,6 +9,12 @@ import {
   tapBesideHero,
 } from './native-journey.mjs'
 
+import type {
+  BuilderGame,
+  BuilderState,
+  WalkOffset,
+} from './builder-native-e2e.types.mjs'
+
 const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8777'
 const landscape = { width: 844, height: 390 }
 const seedOfBuilderWeek = 35
@@ -43,7 +49,7 @@ const changes = {
   },
 }
 
-function drawBuilderWeek(published) {
+function drawBuilderWeek(published: string): string {
   assert(published.includes(settingsStart), 'The page writes engine settings')
   return published.replace(
     settingsStart,
@@ -51,31 +57,36 @@ function drawBuilderWeek(published) {
   )
 }
 
-async function walk(game, offset) {
+async function walk(game: BuilderGame, offset: WalkOffset): Promise<void> {
   const { page, reach, state } = game
   await tapBesideHero({ page, engine: { current: state }, words }, offset)
   await reach('The path', ({ hasPath }) => hasPath)
   await action(page, 'Move').tap()
 }
 
-async function confirmMessage({ page }, text) {
+async function confirmMessage(
+  { page }: BuilderGame,
+  text: string,
+): Promise<void> {
   const message = page.getByRole('dialog', { name: 'Game message' })
   await message.getByText(text).waitFor()
   await message.getByRole('button', { name: /Confirm$/u }).tap()
 }
 
-async function becomeBuilder(game) {
+async function becomeBuilder(game: BuilderGame): Promise<void> {
   await walk(game, { right: -1, down: 1 })
   await game.reach('The cave', ({ mode }) => mode === 'dialog')
-  await confirmMessage(game, 'Become a Builder temporarily?').catch((cause) => {
-    const message = `Seed ${seedOfBuilderWeek} no longer draws the Builder`
-    throw new Error(message, { cause })
-  })
+  await confirmMessage(game, 'Become a Builder temporarily?').catch(
+    (cause: unknown) => {
+      const message = `Seed ${seedOfBuilderWeek} no longer draws the Builder`
+      throw new Error(message, { cause })
+    },
+  )
   await confirmMessage(game, 'Temporary Builder specialty')
   await game.reach('The map', ({ mode }) => mode === 'map')
 }
 
-async function enterTown(game) {
+async function enterTown(game: BuilderGame): Promise<BuilderState> {
   await walk(game, { right: 2, down: -1 })
   return game.reach(
     'The town of the Builder',
@@ -83,11 +94,22 @@ async function enterTown(game) {
   )
 }
 
-async function demolish(game, before) {
+async function demolish(
+  game: BuilderGame,
+  before: BuilderState,
+): Promise<void> {
   const { page, reach } = game
+  if (before.caveBuilder === undefined) {
+    throw new Error('Missing Builder offer list')
+  }
+
   const offer = before.caveBuilder.buildings.find(
     ({ name }) => name === demolished,
   )
+  if (offer === undefined) {
+    throw new Error('Missing Blacksmith offer')
+  }
+
   await page.getByRole('button', { name: 'Builder', exact: true }).tap()
   const panel = page.getByRole('dialog', { name: 'Builder', exact: true })
   const confirm = panel.getByRole('button', { name: 'Confirm', exact: true })
@@ -97,11 +119,13 @@ async function demolish(game, before) {
     .tap()
   assert.deepEqual(game.state().caveBuilder, before.caveBuilder)
   await confirm.tap()
-  const after = await reach(
-    'The demolition',
-    ({ caveBuilder }) =>
-      caveBuilder?.remaining === before.caveBuilder.remaining - 1,
-  )
+  const after = await reach('The demolition', ({ caveBuilder }) => {
+    if (before.caveBuilder === undefined) {
+      throw new Error('Missing Builder offer list')
+    }
+
+    return caveBuilder?.remaining === before.caveBuilder.remaining - 1
+  })
   assert.deepEqual(
     after.resources,
     before.resources.map((amount, resource) =>
@@ -111,6 +135,10 @@ async function demolish(game, before) {
     ),
     'The engine charges the gold and returns the materials',
   )
+  if (after.caveBuilder === undefined) {
+    throw new Error('Missing Builder after demolition')
+  }
+
   assert(!after.caveBuilder.buildings.some(({ name }) => name === demolished))
   await panel
     .getByRole('heading', { name: demolished })
@@ -120,7 +148,7 @@ async function demolish(game, before) {
 const site = await openLocalSite({ origin, rewritePage: drawBuilderWeek })
 try {
   for (const kind of ['chromium', 'webkit']) {
-    const game = await openNativeGame(kind, {
+    const game: BuilderGame = await openNativeGame(kind, {
       viewport: landscape,
       changes,
       site: site.origin,

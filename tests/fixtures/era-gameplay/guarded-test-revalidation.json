@@ -27,5 +27,16 @@
     "assertions": {
       "strict.default": 27
     }
+  },
+  "tests/era-oblivion-artifact.test.mjs": {
+    "sourceSha256": "cb1ada25c6ed639719e0bc5fb542f529e8fd84a1e85bdb0a8a08bf458e9052e6",
+    "targetSha256": "387e246f8dcf94e75133384997d12468ea5ebfd3b391d0104fca55cf47672045",
+    "tests": 2,
+    "assertions": {
+      "strict.notEqual": 1,
+      "strict.match": 2,
+      "strict.equal": 8,
+      "strict.default": 2
+    }
   }
 }

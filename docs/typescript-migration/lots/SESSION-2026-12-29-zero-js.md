@@ -4796,3 +4796,37 @@ la valeur attendue ni les délais. Poursuivre avec builder-native-e2e,
 dont la référence locale passe sur les deux navigateurs. Vérifier le contrat
 de lecture de la carte et la présence du constructeur dans le rappel.
 Qualification groupée, Pages et Safari restent à faire.
+
+### 31 décembre 2026 — P08 et P09, constructeur, portail et chariot
+
+Sur la branche de préparation, 114 conversions et 636 fichiers restant
+dans le périmètre. Aucun changement dans les 1 063 preuves gelées.
+Les trois nouveaux modules passent le lanceur natif ou le parcours WoG.
+La démolition conserve dix assertions Node et deux Playwright sur les deux
+navigateurs. Le portail conserve onze assertions Node et cinq Playwright sur
+Chromium, le navigateur de combat-1. La mana après rechargement est identique
+à la valeur du deuxième jour de chaque partie. L’essai WebKit supplémentaire
+de la version JavaScript avait expiré au choix de la carte. Le coût de
+déplacement du chariot reste de 100 puis 90, avec les deux mêmes assertions.
+
+Le parcours du portail a aussi révélé les rejets OPFS du moteur publié.
+Correctif distinct sur `03c3d3b81`, précontrôle public `52872960829` vert.
+Intégrer la branche publiée et ses empreintes avant qualification groupée.
+La preuve ERA d’Oblivion relie l’ancien fichier et son port. Rejeu des
+deux cas avec quatre puis neuf assertions. Les 43 suites liées aux
+empreintes donnent 104 succès et quatre exclusions existantes sur Mac.
+
+Les modules henchman-magic, henchman-loss et henchman-spell-damage ont
+conservé leurs rapports et 20 assertions sur Chromium. Le lint refuse
+les numéros de commande hérités. Garder les sources JavaScript et les
+brouillons locaux à part tant que les commandes ne peuvent pas être nommées
+sans enfreindre la règle de conservation du code exécutable. Aucun seuil
+modifié. Poursuivre les conversions des tests et outils.
+
+La qualification OPFS `52874274741` vise le SHA précontrôlé. Pages compare
+encore sept fichiers du lot à `65ce4d58a` et bloquera leur publication tant
+que les références de couverture ne seront pas actualisées. Aucun workflow
+ne doit être modifié sans nouvelle instruction. Ne pas pousser sur main.
+DeepSeek Node 01 a enregistré les vingt offres de `52867967152`, aucune
+acceptée au premier passage. La première correction est `52871640573`.
+Ne pas renvoyer ces offres. Le pilote gère les deux corrections autorisées.

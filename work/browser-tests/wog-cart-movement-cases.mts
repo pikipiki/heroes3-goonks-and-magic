@@ -1,5 +1,12 @@
 import assert from 'node:assert/strict'
 
+import type {
+  CartScenario,
+  AdventureFrame,
+} from './wog-cart-movement-cases.types.mjs'
+
+declare const goonkMobileState: AdventureFrame
+
 export async function testCartMovement({
   boot,
   state,
@@ -7,8 +14,8 @@ export async function testCartMovement({
   wait,
   page,
   report,
-}) {
-  const movementCosts = []
+}: CartScenario): Promise<void> {
+  const movementCosts: number[] = []
   for (const value of [0, 1]) {
     await boot({
       enabled: false,
@@ -28,6 +35,10 @@ export async function testCartMovement({
     movementCosts.push(before - (await state()).movement)
     await page().close()
   }
+  if (movementCosts[0] === undefined || movementCosts[1] === undefined) {
+    throw new Error('Missing travel cost')
+  }
+
   assert.equal(movementCosts[0] - movementCosts[1], 10)
   report.scenarios.push({ movementCosts, landStepBonus: 10 })
 }

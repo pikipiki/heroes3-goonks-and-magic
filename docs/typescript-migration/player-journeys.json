@@ -1312,7 +1312,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/adventure-spell-native-e2e.mjs"
+            "file": "work/browser-tests/adventure-spell-native-e2e.mts"
           }
         ]
       }
@@ -3210,7 +3210,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/builder-native-e2e.mjs"
+            "file": "work/browser-tests/builder-native-e2e.mts"
           }
         ]
       }
@@ -3323,7 +3323,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/adventure-spell-native-e2e.mjs"
+            "file": "work/browser-tests/adventure-spell-native-e2e.mts"
           }
         ]
       }

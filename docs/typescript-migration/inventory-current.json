@@ -15654,11 +15654,6 @@
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/adibou-native-fixture.mjs"
   },
-  "work/browser-tests/adventure-spell-native-e2e.mjs": {
-    "evidence": "tests/quality/engine-journeys/combat-1.txt; classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "work/browser-tests/army-transfer-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
@@ -15776,11 +15771,6 @@
   },
   "work/browser-tests/bounded-concealment-e2e.mjs": {
     "evidence": "tests/quality/quality-journeys.sh (bounded-concealment journey); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "work/browser-tests/builder-native-e2e.mjs": {
-    "evidence": "tests/quality/engine-journeys/services-2.txt (explicit path); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -17040,11 +17030,6 @@
   },
   "work/browser-tests/wog-adventure-services-cases.mjs": {
     "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:937 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
-  "work/browser-tests/wog-cart-movement-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1053 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -22694,12 +22679,12 @@
       "tests": 2,
       "originalSha256": "cb1ada25c6ed639719e0bc5fb542f529e8fd84a1e85bdb0a8a08bf458e9052e6",
       "candidateSha256": "387e246f8dcf94e75133384997d12468ea5ebfd3b391d0104fca55cf47672045",
-      "assertionTraceSha256": "b9461dd5068d74305a84f938ee2648415aaa2cc53551a95426e4f77d4cb4cdb3"
+      "assertionTraceSha256": "d684117ef4c3cdc4fba02560026f49cd999d69ffa1485b179276128b7c068e6e"
     },
     "role": "active_test",
     "owner": "quality",
     "javascriptPredecessor": "tests/era-oblivion-artifact.test.mjs",
-    "evidence": "2 cas Node et 13 assertions identiques."
+    "evidence": "2 cas Node et 13 assertions identiques. Rejeu par cas (4 puis 9) et empreinte normalisée par méthode pour le contrôle ERA."
   },
   "tests/era-bridge-animation.test.mjs": {
     "role": "removed",
@@ -23225,5 +23210,41 @@
       "candidateSha256": "0035ccf187264ef366206d7d00f7c579a6888a1467b25b142123963b80175b2d",
       "assertionTraceSha256": "ae940e3cd6fd7fe84965f686c159f73c3deea2e0b10421d8018f32c2e61aea29"
     }
+  },
+  "work/browser-tests/builder-native-e2e.mts": {
+    "guardedReplay": {
+      "tests": 2,
+      "originalSha256": "40a78eadffc8e62098bfdc1951cc2c24b32f94e745e7148c44c560c82bdc6ed5",
+      "candidateSha256": "e92046f2e2f45a51d88cf9f1bd2f2ea85fd6a423005ed9c2bdba96ac6c94aebd",
+      "assertionTraceSha256": "ba9e0518ceba58f06898e359b58ea025df6bdfa3d332756828233d82c9c31b98"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "work/browser-tests/builder-native-e2e.mjs",
+    "evidence": "Démolition de la forge par le constructeur. Dix assertions Node et deux assertions Playwright sur Chromium et WebKit."
+  },
+  "work/browser-tests/adventure-spell-native-e2e.mts": {
+    "guardedReplay": {
+      "tests": 1,
+      "originalSha256": "16f1a03fd5a9ad4c78ac1a331406e3dbf07eecdb5489d121b210829e6c85e7cd",
+      "candidateSha256": "23617a7b3780de292ecfaa88b51c4500d6c375df1cea627887944f23bfea4f86",
+      "assertionTraceSha256": "561a0780dbb83f886a43602771734d5dbb2d53899266c33e40e1d284f4e4286c"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "work/browser-tests/adventure-spell-native-e2e.mjs",
+    "evidence": "Portail et sauvegarde du jour 2 sur Chromium. Onze assertions Node et cinq assertions Playwright avant et après conversion."
+  },
+  "work/browser-tests/wog-cart-movement-cases.mts": {
+    "guardedReplay": {
+      "tests": 1,
+      "originalSha256": "3cd8e2cf09606c7cc7b3bae2dadb83f25b1e069e67f8312219a3556609067d7d",
+      "candidateSha256": "a04a23077fa0abd7fe0d4cfaa55b48e01565e493660d2fcb8a8c15e58e3820e8",
+      "assertionTraceSha256": "3f9b144efa245d91dc953b14f552f2deb5007a24075efced71b9f66ec0d0a34c"
+    },
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "javascriptPredecessor": "work/browser-tests/wog-cart-movement-cases.mjs",
+    "evidence": "Chromium natif, CASES=cart-travel. Rapport identique et 2 assertions avant et après conversion."
   }
 }

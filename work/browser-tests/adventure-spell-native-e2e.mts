@@ -8,6 +8,9 @@ import {
 import { openSpellbook } from './native-hero-sheet.mjs'
 import { buildScenario, troops } from './native-scenario.mts'
 
+import type { NativeJourney } from './native-journey.mjs'
+import type { PublishedMap } from './native-published-state.mjs'
+
 const browserName = process.env.TEST_BROWSER || 'chromium'
 const scenario = '000 - Town Portal verification'
 const fixture = buildScenario(scenario, {
@@ -27,16 +30,30 @@ const fixture = buildScenario(scenario, {
 })
 const savedGame = /Town Portal verification/
 
-const centre = ({ mapOverview: { viewport } }) => ({
+const centre = ({
+  mapOverview: { viewport },
+}: PublishedMap): { column: number; row: number } => ({
   column: viewport.x + viewport.w / 2,
   row: viewport.y + viewport.h / 2,
 })
 
-async function castTownPortal(journey) {
+async function castTownPortal(journey: NativeJourney): Promise<number> {
   const { page, engine } = journey
   const before = engine.current()
   const book = await openSpellbook(journey, 'en')
+  if (book.spells === undefined) {
+    throw new Error('The spellbook has no spells')
+  }
+
   const spell = book.spells.find(({ name }) => name === 'Town Portal')
+  if (before === null) {
+    throw new Error('Missing hero state')
+  }
+
+  if (spell === undefined) {
+    throw new Error('Town Portal is missing')
+  }
+
   assert.equal(book.mana, before.heroMana)
   assert(spell.enabled && spell.cost > 0)
   await page
@@ -51,25 +68,36 @@ async function castTownPortal(journey) {
     ({ mode, turn }) => mode === 'map' && turn,
     'The hero leaves the town',
   )
+  if (before.heroMana === undefined) {
+    throw new Error('Missing mana before the spell')
+  }
+
   assert.equal(after.heroMana, before.heroMana - spell.cost)
   await page.getByRole('button', { name: 'Center on hero' }).tap()
-  await engine.until(
-    (state) => centre(state).column < 15 && centre(state).row < 15,
-    'The hero stands at the gate of Goonkbourg',
-  )
+  await engine.until((state): boolean => {
+    if (!('mapOverview' in state)) {
+      throw new Error('Missing adventure map overview')
+    }
+
+    return centre(state).column < 15 && centre(state).row < 15
+  }, 'The hero stands at the gate of Goonkbourg')
   return after.heroMana
 }
 
-async function finishDay(journey) {
+async function finishDay(journey: NativeJourney): Promise<number> {
   await chooseAction(journey, 'End turn')
   const { heroMana } = await journey.engine.until(
     ({ mode, turn, day }) => mode === 'map' && turn && day === 2,
     'The second day starts',
   )
+  if (heroMana === undefined) {
+    throw new Error('Missing mana on the second day')
+  }
+
   return heroMana
 }
 
-async function restart({ page, engine }) {
+async function restart({ page, engine }: NativeJourney): Promise<void> {
   const restarted = engine.until(
     ({ mode, day }) => mode !== 'load' && !day,
     'The game starts again without any adventure',
@@ -78,7 +106,7 @@ async function restart({ page, engine }) {
   await restarted
 }
 
-async function reloadGame(journey, mana) {
+async function reloadGame(journey: NativeJourney, mana: number): Promise<void> {
   const { page, engine } = journey
   await page.getByRole('button', { name: 'Game menu' }).tap()
   await page.getByRole('button', { name: 'Save', exact: true }).tap()
@@ -91,7 +119,7 @@ async function reloadGame(journey, mana) {
   assert.equal(resumed.heroMana, mana)
 }
 
-async function openSaves({ page, engine }) {
+async function openSaves({ page, engine }: NativeJourney): Promise<void> {
   await page.getByRole('button', { name: 'Load game' }).tap()
   await engine.until(
     ({ mode, lobbyReady }) => mode === 'load' && lobbyReady,
@@ -99,7 +127,7 @@ async function openSaves({ page, engine }) {
   )
 }
 
-async function deleteAutosave(journey) {
+async function deleteAutosave(journey: NativeJourney): Promise<void> {
   const { page, engine } = journey
   await page.getByRole('button', { name: 'Game menu' }).tap()
   await page.getByRole('button', { name: 'New game' }).tap()
@@ -118,7 +146,7 @@ async function deleteAutosave(journey) {
   await assertNoSave(journey)
 }
 
-async function assertNoSave({ page, engine }) {
+async function assertNoSave({ page, engine }: NativeJourney): Promise<void> {
   await engine.until(
     ({ mode, lobbyReady, maps }) =>
       mode === 'load' && lobbyReady && !maps?.length,
@@ -128,7 +156,7 @@ async function assertNoSave({ page, engine }) {
   await expect(page.getByText(savedGame)).toHaveCount(0)
 }
 
-async function verifyNothingResumes(journey) {
+async function verifyNothingResumes(journey: NativeJourney): Promise<void> {
   await restart(journey)
   await journey.engine.untilMode('menu')
   await openSaves(journey)
