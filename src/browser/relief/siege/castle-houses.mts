@@ -1,9 +1,11 @@
 import { unitVector } from '../nature/vectors.mjs'
+import { drawCap } from './castle-crowns.mjs'
+import { castleInk } from './castle-inks.mjs'
 import { drawWindow } from './castle-towers.mjs'
 import { drawBox, drawFace, shaded } from './masonry.mjs'
 import type { LandPen } from '../nature/nature.types.mjs'
-import type { Vector } from '../contracts/relief.types.mjs'
-import type { CastleHouse, CastleStyle } from './castle.types.mjs'
+import type { HouseName } from './castle-shape.types.mjs'
+import type { CastleHouse, CastleStyle, HousePlace } from './castle.types.mjs'
 
 const DEPTH = -3
 const HOUSES: readonly (readonly [
@@ -42,12 +44,14 @@ const HOUSE = {
   windowRise: 14,
   proud: 0.8,
 }
+const TERRACE = { ledge: 6, rise: 20, share: 0.55 }
+const ROUND_ROOF = { reach: 1.12, dome: 1.35, spire: 2.6 }
 const ENDS = [-1, 1]
 
 function drawHouseWindows(
   brush: LandPen,
   { turn, halfAcross, halfAway, height }: CastleHouse,
-  placeAt: (aside: number, along: number, upward: number) => Vector,
+  placeAt: HousePlace,
 ): void {
   const { proud, windowAt, windowHeight, windowWidth, windowRise } = HOUSE
 
@@ -73,30 +77,29 @@ function drawHouseWindows(
   }
 }
 
-function drawHouse(
+function placer({ across, away, turn }: CastleHouse): HousePlace {
+  const cosine = Math.cos(turn)
+  const sine = Math.sin(turn)
+
+  return (aside, along, upward) => [
+    across + aside * cosine - along * sine,
+    upward,
+    away + aside * sine + along * cosine,
+  ]
+}
+
+function drawGableRoof(
   brush: LandPen,
   house: CastleHouse,
   { stone, roof }: CastleStyle,
 ): void {
-  const { across, away, turn, halfAcross, halfAway, height } = house
+  const { turn, halfAcross, halfAway, height } = house
   const { chance } = brush
   const cosine = Math.cos(turn)
   const sine = Math.sin(turn)
   const ridge = height + house.roof
+  const placeAt = placer(house)
 
-  function placeAt(aside: number, along: number, upward: number): Vector {
-    return [
-      across + aside * cosine - along * sine,
-      upward,
-      away + aside * sine + along * cosine,
-    ]
-  }
-
-  const material = chance() > 1 / 2 ? 'bricks' : 'plain'
-  const level = chance(HOUSE.least, HOUSE.most)
-
-  brush.useInk({ material, colour: shaded(stone, level) })
-  drawBox(brush, { ...house, lower: DEPTH, upper: height, isOpen: true })
   brush.useInk({ material: 'plain', colour: shaded(stone, HOUSE.gable) })
 
   for (const face of ENDS) {
@@ -143,8 +146,98 @@ function drawHouse(
       [roofShade, 1],
     )
   }
+}
 
-  drawHouseWindows(brush, house, placeAt)
+function drawRoundRoof(
+  brush: LandPen,
+  { across, away, halfAway, height }: CastleHouse,
+  style: CastleStyle,
+): void {
+  const { reach, dome, spire } = ROUND_ROOF
+  const isDome = style.shape.house === 'dome'
+  const roofName = isDome ? 'dome' : 'spire'
+  const rise = isDome ? dome : spire
+  const crown = { across, away, radius: halfAway * reach, height }
+
+  drawCap(
+    brush,
+    { ...crown, isSquare: false },
+    { slope: 1, crown: 'plain', cap: roofName, capInk: 'roof', rise },
+    style,
+  )
+}
+
+function drawTerrace(
+  brush: LandPen,
+  house: CastleHouse,
+  style: CastleStyle,
+): void {
+  const { across, away, turn, halfAcross, halfAway, height } = house
+  const { ledge, rise, share } = TERRACE
+
+  brush.useInk(castleInk(style, 'timber'))
+  drawBox(brush, {
+    ...house,
+    lower: height - ledge,
+    upper: height,
+    flare: ledge,
+  })
+  brush.useInk(castleInk(style, 'stone'))
+  drawBox(brush, {
+    across,
+    away,
+    turn,
+    halfAcross: halfAcross * share,
+    halfAway: halfAway * share,
+    lower: height,
+    upper: height + rise,
+  })
+}
+
+function drawHipRoof(
+  brush: LandPen,
+  house: CastleHouse,
+  style: CastleStyle,
+): void {
+  const { halfAcross, halfAway, height, roof } = house
+  const { eaves } = HOUSE
+
+  brush.useInk(castleInk(style, 'roof'))
+  drawBox(brush, {
+    ...house,
+    halfAcross: halfAcross + eaves,
+    halfAway: halfAway + eaves,
+    lower: height - eaves,
+    upper: height + roof,
+    flare: -halfAway - eaves,
+    isOpen: true,
+  })
+}
+
+const ROOFS = {
+  gable: drawGableRoof,
+  hip: drawHipRoof,
+  terrace: drawTerrace,
+  dome: drawRoundRoof,
+  spire: drawRoundRoof,
+} satisfies Record<HouseName, typeof drawGableRoof>
+
+function drawHouse(
+  brush: LandPen,
+  house: CastleHouse,
+  style: CastleStyle,
+): void {
+  const { chance } = brush
+  const isRound = style.shape.house === 'dome' || style.shape.house === 'spire'
+  const halfAcross = isRound ? house.halfAway : house.halfAcross
+  const shown = { ...house, halfAcross }
+  const material = chance() > 1 / 2 ? 'bricks' : 'plain'
+  const colour = shaded(style.stone, chance(HOUSE.least, HOUSE.most))
+
+  brush.useInk({ material, colour })
+  drawBox(brush, { ...shown, lower: DEPTH, upper: house.height, isOpen: true })
+  ROOFS[style.shape.house](brush, shown, style)
+  drawHouseWindows(brush, shown, placer(shown))
 }
 
 export function drawHouses(brush: LandPen, style: CastleStyle): void {

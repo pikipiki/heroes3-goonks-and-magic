@@ -23,10 +23,9 @@ export function shaded(colour, level) {
   const shownBlue = Math.min(1, bluePart * level)
   return [shownRed, shownGreen, shownBlue]
 }
-export function stoneInk({ stone, isWooden = false }, level = 1) {
+export function stoneInk({ stone }, level = 1) {
   const colour = shaded(stone, level)
-  const material = isWooden ? 'planks' : 'bricks'
-  return { material, colour }
+  return { material: 'bricks', colour }
 }
 function pictureDepth(place, foot, isFlat) {
   const length = isFlat ? Math.hypot(...addVector(place, foot, -1)) : 0
@@ -109,13 +108,13 @@ function ringPoint({ across, away }, { radius, height }, turn, slope, widest) {
   return { place, facing, across: around, down, shade }
 }
 function drawRing(brush, form, lower, upper, heightAt) {
-  const { sides } = form
+  const { sides, begin = 0 } = form
   const { radius: widest } = required(form.rings[0], 'foot of the tower')
   const rise = Math.max(1, Math.abs(upper.height - lower.height))
   const slope = (lower.radius - upper.radius) / rise
   for (let side = 0; side < sides; side += 1) {
-    const turn = (side / sides) * FULL_TURN
-    const next = ((side + 1) / sides) * FULL_TURN
+    const turn = begin + (side / sides) * FULL_TURN
+    const next = begin + ((side + 1) / sides) * FULL_TURN
     const peak = { radius: upper.radius, height: heightAt(turn) }
     const nextPeak = { radius: upper.radius, height: heightAt(next) }
     brush.quad([

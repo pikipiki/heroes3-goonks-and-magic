@@ -1,13 +1,6 @@
 import { drawWall } from './castle-walls.mjs'
 import { drawTower } from './castle-towers.mjs'
-import {
-  drawBox,
-  drawFace,
-  drawRubble,
-  PICTURE_LENGTH,
-  shaded,
-  stoneInk,
-} from './masonry.mjs'
+import { drawBox, drawFace, drawRubble, shaded, stoneInk } from './masonry.mjs'
 import { wallPoint } from './wall-line.mjs'
 const GATE_AWAY = 322
 const DOOR_AWAY = 323
@@ -15,11 +8,8 @@ const WHOLE = 2
 const TURRETS = {
   places: [289, 357],
   outward: 4,
-  radius: 19,
-  height: 116,
-  roof: 52,
-  opening: { turn: Math.PI, height: 74, halfWidth: 3.4, rise: 15 },
 }
+const WALL_TURRETS = { places: [190, 471], outward: 3, radius: 20, height: 112 }
 const ARCH = {
   halfAcross: 13,
   halfAway: 22,
@@ -65,25 +55,6 @@ const BARS = {
   rise: 4,
 }
 const RUBBLE = { before: 14, reach: 22, count: 9 }
-const BRIDGE = {
-  planks: 7,
-  before: 22,
-  stride: 9.4,
-  sway: 0.02,
-  halfAcross: 4.3,
-  halfAway: 21,
-  lower: 1,
-  upper: 4.4,
-  rough: 0.8,
-  level: 0.85,
-}
-const MOAT = { start: -334, finish: 976, stride: 12 }
-const BANKS = [
-  { near: 28, distant: 34, height: 0.4, shade: 0.42 },
-  { near: 74, distant: 80, height: 0.4, shade: 0.6 },
-]
-const WATER = { near: 33, distant: 75, height: 0.8, shade: 1 }
-const UPRIGHT = [0, 1, 0]
 function upright(across, start, finish, heights) {
   const [atStart, atFinish] = heights
   return [
@@ -94,15 +65,16 @@ function upright(across, start, finish, heights) {
   ]
 }
 export function drawTurrets(brush, style) {
-  const { outward, opening, places, ...form } = TURRETS
+  const { forms, gate } = style.shape
+  const { places, outward, ...size } = WALL_TURRETS
+  for (const place of TURRETS.places) {
+    const [across, , away] = wallPoint(place, TURRETS.outward, 0)
+    const spot = { across, away, form: forms.gate, hasFlag: true }
+    drawTower(brush, { ...spot, ...gate }, style)
+  }
   for (const place of places) {
     const [across, , away] = wallPoint(place, outward, 0)
-    const windows = [opening]
-    drawTower(
-      brush,
-      { across, away, ...form, windows, isPlain: true, hasFlag: true },
-      style,
-    )
+    drawTower(brush, { across, away, ...size, form: forms.turret }, style)
   }
 }
 function drawArch(brush, across, isBroken, style) {
@@ -165,48 +137,6 @@ export function drawGate(brush, { strengths, style, isGateOpen }) {
   } else if (!isGateOpen) {
     drawDoor(brush, across, gate < WHOLE, style)
   }
-}
-function drawBand(brush, paint, { near, distant, height, shade }) {
-  const facing = UPRIGHT
-  brush.useInk(paint)
-  for (let start = MOAT.start; start < MOAT.finish; start += MOAT.stride) {
-    const finish = start + MOAT.stride
-    const first = { facing, shade, down: start / PICTURE_LENGTH }
-    const last = { facing, shade, down: finish / PICTURE_LENGTH }
-    brush.quad([
-      { ...first, place: wallPoint(start, near, height), across: 0 },
-      { ...last, place: wallPoint(finish, near, height), across: 0 },
-      { ...last, place: wallPoint(finish, distant, height), across: 1 },
-      { ...first, place: wallPoint(start, distant, height), across: 1 },
-    ])
-  }
-}
-function drawBridge(brush, { wood }) {
-  const { chance } = brush
-  const [across] = wallPoint(GATE_AWAY, 0, 0)
-  const { before, stride, sway, halfAcross, halfAway, lower } = BRIDGE
-  const colour = shaded(wood, BRIDGE.level)
-  brush.useInk({ material: 'planks', colour, cover: 0 })
-  for (let plank = 0; plank < BRIDGE.planks; plank += 1) {
-    drawBox(brush, {
-      across: across - before - plank * stride,
-      away: DOOR_AWAY,
-      turn: chance(-sway, sway),
-      halfAcross,
-      halfAway,
-      lower,
-      upper: BRIDGE.upper + chance(0, BRIDGE.rough),
-    })
-  }
-}
-export function drawMoat(brush, style) {
-  const { stone, water, isBurning = false } = style
-  for (const bank of BANKS) {
-    drawBand(brush, { material: 'rock', colour: stone, cover: 0 }, bank)
-  }
-  const glow = isBurning ? 1 : 0
-  drawBand(brush, { material: 'water', colour: water, glow, cover: 0 }, WATER)
-  drawBridge(brush, style)
 }
 export function drawCurtain(brush, spans, style) {
   for (const [start, finish] of spans) {

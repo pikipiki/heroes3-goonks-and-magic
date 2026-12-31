@@ -1,4 +1,6 @@
 import { unitVector } from '../nature/vectors.mjs'
+import { drawCap } from './castle-crowns.mjs'
+import { castleInk } from './castle-inks.mjs'
 import { drawWindow } from './castle-towers.mjs'
 import { drawBox, drawFace, shaded } from './masonry.mjs'
 const DEPTH = -3
@@ -30,6 +32,8 @@ const HOUSE = {
   windowRise: 14,
   proud: 0.8,
 }
+const TERRACE = { ledge: 6, rise: 20, share: 0.55 }
+const ROUND_ROOF = { reach: 1.12, dome: 1.35, spire: 2.6 }
 const ENDS = [-1, 1]
 function drawHouseWindows(
   brush,
@@ -57,23 +61,22 @@ function drawHouseWindows(
     }
   }
 }
-function drawHouse(brush, house, { stone, roof }) {
-  const { across, away, turn, halfAcross, halfAway, height } = house
+function placer({ across, away, turn }) {
+  const cosine = Math.cos(turn)
+  const sine = Math.sin(turn)
+  return (aside, along, upward) => [
+    across + aside * cosine - along * sine,
+    upward,
+    away + aside * sine + along * cosine,
+  ]
+}
+function drawGableRoof(brush, house, { stone, roof }) {
+  const { turn, halfAcross, halfAway, height } = house
   const { chance } = brush
   const cosine = Math.cos(turn)
   const sine = Math.sin(turn)
   const ridge = height + house.roof
-  function placeAt(aside, along, upward) {
-    return [
-      across + aside * cosine - along * sine,
-      upward,
-      away + aside * sine + along * cosine,
-    ]
-  }
-  const material = chance() > 1 / 2 ? 'bricks' : 'plain'
-  const level = chance(HOUSE.least, HOUSE.most)
-  brush.useInk({ material, colour: shaded(stone, level) })
-  drawBox(brush, { ...house, lower: DEPTH, upper: height, isOpen: true })
+  const placeAt = placer(house)
   brush.useInk({ material: 'plain', colour: shaded(stone, HOUSE.gable) })
   for (const face of ENDS) {
     const facing = unitVector([face * cosine, 0, face * sine])
@@ -115,7 +118,73 @@ function drawHouse(brush, house, { stone, roof }) {
       [roofShade, 1],
     )
   }
-  drawHouseWindows(brush, house, placeAt)
+}
+function drawRoundRoof(brush, { across, away, halfAway, height }, style) {
+  const { reach, dome, spire } = ROUND_ROOF
+  const isDome = style.shape.house === 'dome'
+  const roofName = isDome ? 'dome' : 'spire'
+  const rise = isDome ? dome : spire
+  const crown = { across, away, radius: halfAway * reach, height }
+  drawCap(
+    brush,
+    { ...crown, isSquare: false },
+    { slope: 1, crown: 'plain', cap: roofName, capInk: 'roof', rise },
+    style,
+  )
+}
+function drawTerrace(brush, house, style) {
+  const { across, away, turn, halfAcross, halfAway, height } = house
+  const { ledge, rise, share } = TERRACE
+  brush.useInk(castleInk(style, 'timber'))
+  drawBox(brush, {
+    ...house,
+    lower: height - ledge,
+    upper: height,
+    flare: ledge,
+  })
+  brush.useInk(castleInk(style, 'stone'))
+  drawBox(brush, {
+    across,
+    away,
+    turn,
+    halfAcross: halfAcross * share,
+    halfAway: halfAway * share,
+    lower: height,
+    upper: height + rise,
+  })
+}
+function drawHipRoof(brush, house, style) {
+  const { halfAcross, halfAway, height, roof } = house
+  const { eaves } = HOUSE
+  brush.useInk(castleInk(style, 'roof'))
+  drawBox(brush, {
+    ...house,
+    halfAcross: halfAcross + eaves,
+    halfAway: halfAway + eaves,
+    lower: height - eaves,
+    upper: height + roof,
+    flare: -halfAway - eaves,
+    isOpen: true,
+  })
+}
+const ROOFS = {
+  gable: drawGableRoof,
+  hip: drawHipRoof,
+  terrace: drawTerrace,
+  dome: drawRoundRoof,
+  spire: drawRoundRoof,
+}
+function drawHouse(brush, house, style) {
+  const { chance } = brush
+  const isRound = style.shape.house === 'dome' || style.shape.house === 'spire'
+  const halfAcross = isRound ? house.halfAway : house.halfAcross
+  const shown = { ...house, halfAcross }
+  const material = chance() > 1 / 2 ? 'bricks' : 'plain'
+  const colour = shaded(style.stone, chance(HOUSE.least, HOUSE.most))
+  brush.useInk({ material, colour })
+  drawBox(brush, { ...shown, lower: DEPTH, upper: house.height, isOpen: true })
+  ROOFS[style.shape.house](brush, shown, style)
+  drawHouseWindows(brush, shown, placer(shown))
 }
 export function drawHouses(brush, style) {
   for (const [

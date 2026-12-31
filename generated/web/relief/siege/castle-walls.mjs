@@ -1,21 +1,9 @@
 import { spaceNoise } from '../nature/seeded-chance.mjs'
 import { addVector, crossVector, unitVector } from '../nature/vectors.mjs'
-import {
-  drawBox,
-  drawFace,
-  drawRubble,
-  PICTURE_LENGTH,
-  stoneInk,
-} from './masonry.mjs'
+import { CREST_SPACING, drawCrestPiece } from './castle-crest.mjs'
+import { drawFace, drawRubble, PICTURE_LENGTH, stoneInk } from './masonry.mjs'
 import { wallPoint } from './wall-line.mjs'
 export const WALL_HEIGHT = 84
-export const WALL_MERLON = {
-  level: 1.05,
-  halfAcross: 5.2,
-  halfAway: 3.4,
-  sunk: 1,
-  rise: 14,
-}
 const WHOLE = 2
 const STEP = 8
 const DEPTH = -3
@@ -40,7 +28,7 @@ const BREACH = {
   floor: 5,
   floorMore: 17,
 }
-const MERLONS = { start: 8, end: 4, spacing: 17, outward: 7, tolerance: 3 }
+const CREST = { start: 8, end: 4, outward: 7, tolerance: 3 }
 const FALLEN = {
   damaged: [{ outward: 24, reach: 16, count: 5 }],
   broken: [
@@ -86,28 +74,19 @@ function drawBand({ quad }, corners, start, finish, [lower, upper]) {
     { ...left, place: upperLeft, down: depthOf(upperLeft), shade: upper },
   ])
 }
-function drawMerlons(brush, { start, finish }, topAt, style) {
-  const { level, halfAcross, halfAway, sunk, rise } = WALL_MERLON
-  const { spacing, outward, tolerance } = MERLONS
-  brush.useInk(stoneInk(style, level))
+function drawCrest(brush, { start, finish }, topAt, style) {
+  const { outward, tolerance } = CREST
+  const height = WALL_HEIGHT
   for (
-    let away = start + MERLONS.start;
-    away < finish - MERLONS.end;
-    away += spacing
+    let place = start + CREST.start;
+    place < finish - CREST.end;
+    place += CREST_SPACING
   ) {
-    if (topAt(away) > WALL_HEIGHT - tolerance) {
-      const [across, , middle] = wallPoint(away, outward, 0)
-      const [nextAcross, , nextMiddle] = wallPoint(away + 1, outward, 0)
-      const turn = Math.atan2(nextAcross - across, middle - nextMiddle)
-      drawBox(brush, {
-        across,
-        away: middle,
-        turn: turn + Math.PI,
-        halfAcross,
-        halfAway,
-        lower: WALL_HEIGHT - sunk,
-        upper: WALL_HEIGHT + rise,
-      })
+    if (topAt(place) > height - tolerance) {
+      const [across, , away] = wallPoint(place, outward, 0)
+      const [nextAcross, , nextAway] = wallPoint(place + 1, outward, 0)
+      const turn = Math.atan2(across - nextAcross, nextAway - away)
+      drawCrestPiece(brush, { across, away, height, turn }, style)
     }
   }
 }
@@ -155,7 +134,7 @@ export function drawWall(brush, span, style) {
     const crest = [leftFront, rightFront, rightBack, leftBack]
     drawFace(brush, crest, [crestShade, crestShade])
   }
-  drawMerlons(brush, span, topAt, style)
+  drawCrest(brush, span, topAt, style)
   const fallen = strength === 1 ? FALLEN.damaged : FALLEN.broken
   for (const { outward, reach, count: stones } of isBroken ? fallen : []) {
     const [across, , away] = wallPoint((start + finish) / 2, outward, 0)

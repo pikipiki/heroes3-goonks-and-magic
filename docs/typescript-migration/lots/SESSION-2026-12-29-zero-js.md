@@ -4214,3 +4214,14 @@ Demande de Franky du 31 décembre : sur un petit écran, le combat s'ouvre avec 
 - Vu dans de vrais combats en portrait et en paysage, et dans un siège.
 - Reste : contrôle complet sur GitHub, publication, essai sur l'iPhone simulé.
 - Le premier contrôle GitHub demandait un test direct du chargement des images 3D : ajouté dans `relief-pictures.test.mts`.
+
+## Une forme de château par faction
+
+Demande de Franky du 31 décembre : pendant un siège, chaque château a la forme et l'aspect de celui de sa faction.
+
+- `castle-shapes.mts` donne à chaque ville ses tours, ses créneaux, sa douve et ses maisons. `castle-keeps.mts` décrit les neuf donjons.
+- Château : tours rondes crénelées. Rempart : grange de bois et ronces. Tour : flèches bleues, sans douve. Enfer : tours à griffes et lave. Nécropole : clochers violets et os.
+- Donjon : grande tour effilée. Bastion : tours carrées, défenses et pieux. Forteresse : pyramide à étages. Conflux : dômes dorés et bleu-vert.
+- Les formes suivent les images de siège et de ville du jeu, regardées sur le Mac et jamais ajoutées au dépôt.
+- Vu dans un vrai siège des neuf villes en portrait, et de la Forteresse en paysage avec ses murs brisés. Un siège du Rempart tourne à 60 images par seconde sur le Mac.
+- Reste : contrôle complet sur GitHub, publication, essai sur l'iPhone simulé.

@@ -1,40 +1,39 @@
-import { FULL_TURN, spaceNoise } from '../nature/seeded-chance.mjs'
+import { spaceNoise } from '../nature/seeded-chance.mjs'
+import { drawCap, drawCrown } from './castle-crowns.mjs'
 import {
   drawBox,
   drawDisc,
   drawRubble,
   drawTurned,
-  shaded,
   stoneInk,
 } from './masonry.mjs'
 import type { LandPen, LandPoint, LandSpot } from '../nature/nature.types.mjs'
-import type { Vector } from '../contracts/relief.types.mjs'
+import type { Colour, Vector } from '../contracts/relief.types.mjs'
+import type { CrownName } from './castle-shape.types.mjs'
 import type { CastleStyle, CastleTower, CastleWindow } from './castle.types.mjs'
 
 const SIDES = 18
-const ROOF_SIDES = 16
+const SQUARE = { sides: 4, begin: Math.PI / 4, corner: Math.SQRT2 }
 const DEPTH = -3
 const FOOT = { wider: 1.16, height: 18 }
-const NECK = { share: 0.96, below: 20 }
-const CROWN = { wider: 1.14, below: 6, floor: 1.13, floorLevel: 0.85 }
+const NECK_BELOW = 22
+const CROWN = { wider: 1.16, below: 6, floor: 0.99, floorLevel: 0.85 }
 const STONE_LEVEL = 0.96
-const BATTLEMENT = {
-  level: 1.05,
-  least: 6,
-  spacing: 24,
-  away: 1.03,
-  halfDepth: 4,
-  halfWidth: 1.9,
-  sunk: 1,
-  rise: 13,
+const CAP_RAISED = {
+  plain: 0,
+  battlements: 8,
+  timber: 21,
+  claws: 2,
+  gallery: 14,
+} satisfies Record<CrownName, number>
+const OPENING = {
+  below: 50,
+  stride: 58,
+  lowest: 40,
+  halfWidth: 3.8,
+  rise: 18,
 }
-const ROOF = {
-  raised: 8,
-  eaves: { share: 1.28, below: 3 },
-  middle: { share: 0.72, rise: 0.42 },
-  upper: { share: 0.3, rise: 0.78 },
-  point: 0.6,
-}
+const TOWARDS_FIELD = Math.PI
 const RUIN = {
   share: 0.97,
   height: 0.42,
@@ -45,11 +44,8 @@ const RUIN = {
   rubbleReach: 1.4,
   rubble: 9,
 }
-const WINDOW = { colour: [1, 0.72, 0.34], reach: 0.985 } satisfies {
-  colour: readonly [number, number, number]
-  reach: number
-}
-const FLAG_ASIDE = 0.7
+const WINDOW_COLOUR: Colour = [1, 0.72, 0.34]
+const FLAG_SUNK = 3
 const POLE = { height: 46, lower: 1.6, upper: 1.2, sides: 5 }
 const POLE_INK = {
   material: 'plain',
@@ -86,7 +82,7 @@ export function drawWindow(
     return [across - sine * aside, upward, away + cosine * aside]
   }
 
-  useInk({ material: 'window', colour: WINDOW.colour, glow: 1, cover: 0 })
+  useInk({ material: 'window', colour: WINDOW_COLOUR, glow: 1, cover: 0 })
   card({
     corners: [
       placeAt(-halfWidth, height),
@@ -150,9 +146,12 @@ export function drawFlag(
 
 function drawRuin(
   brush: LandPen,
-  { across, away, radius, height }: CastleTower,
+  { across, away, radius, height, form }: CastleTower,
   style: CastleStyle,
 ): void {
+  const { corner, begin } = SQUARE
+  const sides = form.isSquare ? SQUARE.sides : SIDES
+  const wide = form.isSquare ? radius * corner : radius
   const start = brush.chance(0, RUIN.largestSeed)
 
   function crestAt(turn: number): number {
@@ -166,12 +165,12 @@ function drawRuin(
   }
 
   const rings = [
-    { radius: radius * FOOT.wider, height: DEPTH },
-    { radius, height: FOOT.height },
-    { radius: radius * RUIN.share, height: height * RUIN.height },
+    { radius: wide * FOOT.wider, height: DEPTH },
+    { radius: wide, height: FOOT.height },
+    { radius: wide * RUIN.share, height: height * RUIN.height },
   ]
 
-  drawTurned(brush, { across, away, rings, sides: SIDES, crestAt })
+  drawTurned(brush, { across, away, rings, sides, begin, crestAt })
   drawRubble(
     brush,
     { across, away },
@@ -181,49 +180,84 @@ function drawRuin(
   )
 }
 
-function drawBattlements(
+function drawSquareShaft(
   brush: LandPen,
   { across, away, radius, height }: CastleTower,
-  style: CastleStyle,
+  neck: number,
 ): void {
-  const { least, spacing, halfDepth, halfWidth, sunk, rise } = BATTLEMENT
-  const count = Math.max(least, Math.round((radius * FULL_TURN) / spacing))
-  const reach = radius * BATTLEMENT.away
+  const foot = radius * FOOT.wider
+  const wide = neck * CROWN.wider
+  const spot = { across, away }
+  const below = height - NECK_BELOW
 
-  brush.useInk(stoneInk(style, BATTLEMENT.level))
-
-  for (let index = 0; index < count; index += 1) {
-    const turn = ((index + 1 / 2) / count) * FULL_TURN
-
-    drawBox(brush, {
-      across: across + Math.cos(turn) * reach,
-      away: away + Math.sin(turn) * reach,
-      turn,
-      halfAcross: halfDepth,
-      halfAway: (radius * halfWidth) / count,
-      lower: height - sunk,
-      upper: height + rise,
-    })
-  }
+  drawBox(brush, {
+    ...spot,
+    halfAcross: foot,
+    halfAway: foot,
+    lower: DEPTH,
+    upper: FOOT.height,
+    flare: radius - foot,
+  })
+  drawBox(brush, {
+    ...spot,
+    halfAcross: radius,
+    halfAway: radius,
+    lower: FOOT.height,
+    upper: below,
+    flare: neck - radius,
+  })
+  drawBox(brush, {
+    ...spot,
+    halfAcross: neck,
+    halfAway: neck,
+    lower: below,
+    upper: height,
+    flare: wide - neck,
+  })
 }
 
-function drawRoof(
+function drawRoundShaft(
   brush: LandPen,
-  { across, away, radius }: CastleTower,
-  foot: number,
-  rise: number,
-  { roof }: CastleStyle,
+  { across, away, radius, height }: CastleTower,
+  neck: number,
+  style: CastleStyle,
 ): void {
-  const { eaves, middle, upper, point } = ROOF
+  const wide = neck * CROWN.wider
   const rings = [
-    { radius: radius * eaves.share, height: foot - eaves.below },
-    { radius: radius * middle.share, height: foot + rise * middle.rise },
-    { radius: radius * upper.share, height: foot + rise * upper.rise },
-    { radius: point, height: foot + rise },
+    { radius: radius * FOOT.wider, height: DEPTH },
+    { radius, height: FOOT.height },
+    { radius: neck, height: height - NECK_BELOW },
+    { radius: wide, height: height - CROWN.below },
+    { radius: wide, height },
   ]
 
-  brush.useInk({ material: 'tiles', colour: shaded(roof, 1) })
-  drawTurned(brush, { across, away, rings, sides: ROOF_SIDES })
+  drawTurned(brush, { across, away, rings, sides: SIDES })
+  brush.useInk(stoneInk(style, CROWN.floorLevel))
+  drawDisc(
+    brush,
+    { across, away },
+    { radius: wide * CROWN.floor, height },
+    SIDES,
+  )
+}
+
+function drawOpenings(
+  brush: LandPen,
+  { across, away, radius, height, form }: CastleTower,
+): void {
+  const { below, stride, lowest, halfWidth, rise } = OPENING
+
+  for (let level = height - below; level > lowest; level -= stride) {
+    const narrowing = 1 + (form.slope - 1) * (level / height)
+    const spot = { across: across - radius * narrowing - 1, away }
+
+    drawWindow(brush, spot, {
+      turn: TOWARDS_FIELD,
+      height: level,
+      halfWidth,
+      rise,
+    })
+  }
 }
 
 export function drawTower(
@@ -231,7 +265,8 @@ export function drawTower(
   tower: CastleTower,
   style: CastleStyle,
 ): void {
-  const { across, away, radius, height, roof = 0, isPlain = false } = tower
+  const { across, away, radius, height, form } = tower
+  const { isSquare = false, slope, crown: name } = form
 
   brush.useInk(stoneInk(style, STONE_LEVEL))
 
@@ -241,43 +276,24 @@ export function drawTower(
     return
   }
 
-  const rings = [
-    { radius: radius * FOOT.wider, height: DEPTH },
-    { radius, height: FOOT.height },
-    { radius: radius * NECK.share, height: height - NECK.below },
-    { radius: radius * CROWN.wider, height: height - CROWN.below },
-    { radius: radius * CROWN.wider, height },
-  ]
+  const neck = radius * slope
 
-  drawTurned(brush, { across, away, rings, sides: SIDES })
-  brush.useInk(stoneInk(style, CROWN.floorLevel))
-  drawDisc(brush, tower, { radius: radius * CROWN.floor, height }, SIDES)
-
-  if (!isPlain) {
-    drawBattlements(brush, tower, style)
+  if (isSquare) {
+    drawSquareShaft(brush, tower, neck)
+  } else {
+    drawRoundShaft(brush, tower, neck, style)
   }
 
-  for (const opening of tower.windows) {
-    const reach = radius * WINDOW.reach + 1
-    const spot = {
-      across: across + Math.cos(opening.turn) * reach,
-      away: away + Math.sin(opening.turn) * reach,
-    }
+  const wide = neck * CROWN.wider
+  const crown = { across, away, radius: wide, height, isSquare }
+  const foot = height + CAP_RAISED[name]
 
-    drawWindow(brush, spot, opening)
-  }
+  drawCrown(brush, crown, form, style)
+  drawOpenings(brush, tower)
 
-  const foot = height + (isPlain ? 0 : ROOF.raised)
-  const rise = roof * style.spire
-
-  if (roof) {
-    drawRoof(brush, tower, foot, rise, style)
-  }
+  const crest = drawCap(brush, { ...crown, height: foot }, form, style)
 
   if (tower.hasFlag) {
-    const aside = roof ? 0 : radius * FLAG_ASIDE
-    const pole = roof ? foot + rise - ROOF.eaves.below : height
-
-    drawFlag(brush, { across: across + aside, away }, pole)
+    drawFlag(brush, { across, away }, crest - FLAG_SUNK)
   }
 }

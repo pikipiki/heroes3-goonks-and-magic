@@ -1,7 +1,8 @@
+import { CREST_SPACING, drawCrestPiece } from './castle-crest.mjs'
+import { castleInk } from './castle-inks.mjs'
 import { drawTower, drawWindow } from './castle-towers.mjs'
-import { drawBox, PICTURE_LENGTH, shaded, stoneInk } from './masonry.mjs'
+import { drawBox, drawFace, PICTURE_LENGTH, shaded } from './masonry.mjs'
 import { wallAcross } from './wall-line.mjs'
-const DEPTH = -3
 const TOWARDS_FIELD = Math.PI
 const STREET = {
   away: 322,
@@ -11,66 +12,30 @@ const STREET = {
   start: 303,
   finishAway: 343,
   height: 0.5,
-  level: 0.8,
+  level: 1.1,
   cover: 0.4,
   repeat: 0.62,
 }
-const KEEP = {
-  across: 890,
-  away: 322,
-  halfAcross: 56,
-  halfAway: 74,
-  height: 150,
-  ledge: 158,
-  flare: 4,
-  level: 0.98,
-}
-const KEEP_FRONT = { count: 11, start: 70, stride: 14, outward: 57 }
-const KEEP_SIDE = { count: 8, start: 52, stride: 15, outward: 75 }
-const KEEP_MERLON = { thin: 3, wide: 4, lower: 157, upper: 169 }
-const KEEP_WINDOWS = {
-  outward: 57.5,
-  start: 52,
-  stride: 26,
-  columns: 5,
-  heights: [48, 100],
-  halfWidth: 5,
-  rise: 22,
-}
-const KEEP_TOWER = { radius: 19, isPlain: true }
-const KEEP_OPENING = {
-  turn: TOWARDS_FIELD,
-  below: 48,
-  halfWidth: 3.4,
-  rise: 16,
-}
-const KEEP_TOWERS = [
-  { across: 834, away: 248, height: 196, roof: 66 },
-  { across: 834, away: 396, height: 188, roof: 66 },
-  { across: 946, away: 248, height: 212, roof: 70 },
-  { across: 946, away: 396, height: 206, roof: 70 },
-]
-const HIGH_TOWER = {
-  across: 916,
-  away: 330,
-  radius: 27,
-  height: 292,
-  roof: 96,
-  isPlain: true,
-  hasFlag: true,
-  windows: [
-    { turn: TOWARDS_FIELD, height: 240, halfWidth: 4.4, rise: 22 },
-    { turn: TOWARDS_FIELD, height: 196, halfWidth: 4.4, rise: 22 },
-  ],
+const LEVEL = 0.98
+const CREST_INSET = 3
+const WINDOW = { proud: 1.5, breadth: 0.78, halfWidth: 4.4, rise: 19 }
+const GABLE = { eaves: 8, overhang: 8, below: 6, shade: 0.8, wall: 0.9 }
+const TUSK = {
+  bend: { outward: 26, height: 88 },
+  point: { outward: 12, height: 168 },
+  widths: [9, 6.5, 0.6],
+  sides: 6,
+  colour: [0.9, 0.85, 0.72],
 }
 const ENDS = [-1, 1]
-export function drawStreet(brush, { stone }) {
+const QUARTER = Math.PI / 2
+export function drawStreet(brush, { path }) {
   const { start, finishAway, height, stride, cover, repeat } = STREET
   const begin = wallAcross(STREET.away) + STREET.before
   const facing = [0, 1, 0]
   brush.useInk({
     material: 'cobbles',
-    colour: shaded(stone, STREET.level),
+    colour: shaded(path, STREET.level),
     cover,
   })
   for (let left = begin; left < STREET.finish; left += stride) {
@@ -85,55 +50,116 @@ export function drawStreet(brush, { stone }) {
     ])
   }
 }
-function drawKeepMerlons(brush) {
-  const { thin, wide, lower, upper } = KEEP_MERLON
+function drawBlockCrest(
+  brush,
+  { across, away, halfAcross, halfAway, upper, flare = 0 },
+  style,
+) {
+  const reachAcross = halfAcross + flare - CREST_INSET
+  const reachAway = halfAway + flare - CREST_INSET
+  const frontCount = Math.floor((reachAway * 2) / CREST_SPACING)
+  const sideCount = Math.floor((reachAcross * 2) / CREST_SPACING)
   for (const side of ENDS) {
-    for (let index = 0; index < KEEP_FRONT.count; index += 1) {
-      drawBox(brush, {
-        across: KEEP.across + side * KEEP_FRONT.outward,
-        away: KEEP.away - KEEP_FRONT.start + index * KEEP_FRONT.stride,
-        halfAcross: thin,
-        halfAway: wide,
-        lower,
-        upper,
-      })
+    const turn = side < 0 ? 0 : Math.PI
+    for (let index = 0; index <= frontCount; index += 1) {
+      const place = away + reachAway * ((index * 2) / frontCount - 1)
+      const spot = { across: across + side * reachAcross, away: place }
+      drawCrestPiece(brush, { ...spot, height: upper, turn }, style)
     }
-    for (let index = 0; index < KEEP_SIDE.count; index += 1) {
-      drawBox(brush, {
-        across: KEEP.across - KEEP_SIDE.start + index * KEEP_SIDE.stride,
-        away: KEEP.away + side * KEEP_SIDE.outward,
-        halfAcross: wide,
-        halfAway: thin,
-        lower,
-        upper,
+    for (let index = 1; index < sideCount; index += 1) {
+      const place = across + reachAcross * ((index * 2) / sideCount - 1)
+      const spot = { across: place, away: away + side * reachAway }
+      drawCrestPiece(
+        brush,
+        { ...spot, height: upper, turn: -side * QUARTER },
+        style,
+      )
+    }
+  }
+}
+function drawBlockWindows(brush, block) {
+  const { across, away, halfAcross, halfAway, lower, upper } = block
+  const { flare = 0, columns = 0, openings = [] } = block
+  const { proud, breadth, halfWidth, rise } = WINDOW
+  for (const height of openings) {
+    const share = (height - lower) / (upper - lower)
+    const front = across - halfAcross - flare * share - proud
+    for (let column = 0; column < columns; column += 1) {
+      const place = ((column * 2 + 1) / columns - 1) * halfAway * breadth
+      const spot = { across: front, away: away + place }
+      drawWindow(brush, spot, {
+        turn: TOWARDS_FIELD,
+        height,
+        halfWidth,
+        rise,
       })
     }
   }
 }
-export function drawKeep(brush, style) {
-  const { across, away, halfAcross, halfAway, height, ledge, flare } = KEEP
-  const base = { across, away, halfAcross, halfAway }
-  brush.useInk(stoneInk(style, KEEP.level))
-  drawBox(brush, { ...base, lower: DEPTH, upper: height })
-  drawBox(brush, { ...base, lower: height, upper: ledge, flare })
-  drawKeepMerlons(brush)
-  const { start, stride, columns, heights, ...opening } = KEEP_WINDOWS
-  const front = across - KEEP_WINDOWS.outward
-  for (let column = 0; column < columns; column += 1) {
-    const spot = { across: front, away: away - start + column * stride }
-    for (const foot of heights) {
-      drawWindow(brush, spot, {
-        turn: TOWARDS_FIELD,
-        height: foot,
-        halfWidth: opening.halfWidth,
-        rise: opening.rise,
-      })
+function drawGable(
+  brush,
+  { across, away, halfAcross, halfAway, lower, rise },
+  style,
+) {
+  const { eaves, overhang, below, shade, wall } = GABLE
+  const ridge = lower + rise
+  const front = halfAcross + overhang
+  const edge = halfAway + eaves
+  brush.useInk(castleInk(style, 'roof'))
+  for (const side of ENDS) {
+    const corners = [
+      [across + side * front, lower - below, away + side * edge],
+      [across - side * front, lower - below, away + side * edge],
+      [across - side * front, ridge, away],
+      [across + side * front, ridge, away],
+    ]
+    drawFace(brush, corners, [shade, 1])
+  }
+  const paint = style.shape.crest === 'timber' ? 'timber' : 'stone'
+  brush.useInk(castleInk(style, paint, wall))
+  for (const side of ENDS) {
+    const face = across + side * halfAcross
+    drawFace(brush, [
+      [face, lower - below, away - side * halfAway],
+      [face, lower - below, away + side * halfAway],
+      [face, ridge - below, away],
+      [face, ridge - below, away],
+    ])
+  }
+}
+function drawTusk(brush, { across, away }) {
+  const { bend, point, widths, sides, colour } = TUSK
+  brush.useInk({ material: 'plain', colour })
+  brush.tube({
+    line: [
+      [across, 0, away],
+      [across - bend.outward, bend.height, away],
+      [across - point.outward, point.height, away],
+    ],
+    widths,
+    sides,
+  })
+}
+export function drawKeep(
+  brush,
+  { blocks, gables = [], towers, tusks = [] },
+  style,
+) {
+  for (const block of blocks) {
+    brush.useInk(castleInk(style, block.paint ?? 'stone', LEVEL))
+    drawBox(brush, block)
+    if (block.hasCrest) {
+      drawBlockCrest(brush, block, style)
     }
+    drawBlockWindows(brush, block)
   }
-  for (const place of KEEP_TOWERS) {
-    const { below, ...shape } = KEEP_OPENING
-    const windows = [{ ...shape, height: place.height - below }]
-    drawTower(brush, { ...place, ...KEEP_TOWER, windows }, style)
+  for (const gable of gables) {
+    drawGable(brush, gable, style)
   }
-  drawTower(brush, HIGH_TOWER, style)
+  for (const { role, ...tower } of towers) {
+    drawTower(brush, { ...tower, form: style.shape.forms[role] }, style)
+  }
+  for (const tusk of tusks) {
+    drawTusk(brush, tusk)
+  }
 }

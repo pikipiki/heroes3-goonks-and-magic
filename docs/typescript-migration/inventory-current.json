@@ -26346,6 +26346,83 @@
     "owner": "frontend",
     "role": "active_source"
   },
+  "generated/web/relief/siege/castle-shapes.mjs": {
+    "evidence": "src/browser/relief/siege/castle-shapes.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/siege/castle-shapes.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "generated/web/relief/siege/castle-keeps.mjs": {
+    "evidence": "src/browser/relief/siege/castle-keeps.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/siege/castle-keeps.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "generated/web/relief/siege/keep-pieces.mjs": {
+    "evidence": "src/browser/relief/siege/keep-pieces.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/siege/keep-pieces.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "generated/web/relief/siege/castle-inks.mjs": {
+    "evidence": "src/browser/relief/siege/castle-inks.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/siege/castle-inks.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "generated/web/relief/siege/castle-crowns.mjs": {
+    "evidence": "src/browser/relief/siege/castle-crowns.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/siege/castle-crowns.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "generated/web/relief/siege/castle-crest.mjs": {
+    "evidence": "src/browser/relief/siege/castle-crest.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/siege/castle-crest.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "generated/web/relief/siege/castle-moat.mjs": {
+    "evidence": "src/browser/relief/siege/castle-moat.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/siege/castle-moat.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
   "generated/web/relief/siege/castle-gate.mjs": {
     "evidence": "src/browser/relief/siege/castle-gate.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",

@@ -88,6 +88,38 @@ describe('the castle under siege', () => {
     }
   })
 
+  it('gives every town its own outline', () => {
+    const outlines = CASTLES.map((castle) => {
+      const grounds = partOf('grounds', castleWith({}, { castle }))
+
+      return `${highestOf(grounds)} ${grounds.triangles.length}`
+    })
+
+    expect(new Set(outlines).size).toBe(CASTLES.length)
+  })
+
+  it.each(CASTLES)('leaves a low ruin of every tower: %s', (castle) => {
+    for (const part of TOWERS) {
+      const whole = highestOf(partOf(part, castleWith({}, { castle })))
+      const broken = castleWith({ [part]: 0 }, { castle })
+
+      expect(highestOf(partOf(part, broken))).toBeLessThan(whole * 0.6)
+    }
+  })
+
+  it('digs no moat around the castle of the snow', () => {
+    const castle = 'tower'
+    const withMoat = partOf('grounds', castleWith({}, { castle }))
+    const without = partOf(
+      'grounds',
+      castleWith({}, { castle, hasMoat: false }),
+    )
+
+    expect(placesOf(withMoat)).toEqual(placesOf(without))
+  })
+})
+
+describe('the damage of a siege', () => {
   it.each(WALLS)('lowers a wall as it breaks: %s', (part) => {
     const whole = partOf(part)
     const cracked = partOf(part, castleWith({ [part]: 1 }))
@@ -127,8 +159,9 @@ describe('the castle under siege', () => {
     )
   })
 
-  it('leaves every cell of the troops free', () => {
-    const inside = placesOf(partOf('grounds')).filter(
+  it.each(CASTLES)('leaves every cell of the troops free: %s', (castle) => {
+    const grounds = partOf('grounds', castleWith({}, { castle }))
+    const inside = placesOf(grounds).filter(
       ([across = 0, height = 0, away = 0]) => {
         const isAway = away > LAST_CELL.highest && away < LAST_CELL.lowest
         const isBeforeCells = across < wallAcross(away) + 40

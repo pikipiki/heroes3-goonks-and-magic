@@ -38,14 +38,10 @@ export function shaded(colour: Colour, level: number): Colour {
   return [shownRed, shownGreen, shownBlue]
 }
 
-export function stoneInk(
-  { stone, isWooden = false }: CastleStyle,
-  level = 1,
-): LandInk {
+export function stoneInk({ stone }: CastleStyle, level = 1): LandInk {
   const colour = shaded(stone, level)
-  const material = isWooden ? 'planks' : 'bricks'
 
-  return { material, colour }
+  return { material: 'bricks', colour }
 }
 
 function pictureDepth(place: Vector, foot: Vector, isFlat: boolean): number {
@@ -156,14 +152,14 @@ function drawRing(
   upper: TurnedRing,
   heightAt: (turn: number) => number,
 ): void {
-  const { sides } = form
+  const { sides, begin = 0 } = form
   const { radius: widest } = required(form.rings[0], 'foot of the tower')
   const rise = Math.max(1, Math.abs(upper.height - lower.height))
   const slope = (lower.radius - upper.radius) / rise
 
   for (let side = 0; side < sides; side += 1) {
-    const turn = (side / sides) * FULL_TURN
-    const next = ((side + 1) / sides) * FULL_TURN
+    const turn = begin + (side / sides) * FULL_TURN
+    const next = begin + ((side + 1) / sides) * FULL_TURN
     const peak = { radius: upper.radius, height: heightAt(turn) }
     const nextPeak = { radius: upper.radius, height: heightAt(next) }
 

@@ -1,15 +1,21 @@
 import type { LandSpot } from '../nature/nature.types.mjs'
 import type { Colour, Vector } from '../contracts/relief.types.mjs'
+import type {
+  CastleShape,
+  TowerForm,
+  TowerSize,
+} from './castle-shape.types.mjs'
 import type { SiegeStrengths } from '../contracts/siege.types.mjs'
 
 export interface CastleStyle {
   readonly stone: Colour
   readonly roof: Colour
+  readonly trim: Colour
   readonly wood: Colour
   readonly water: Colour
-  readonly spire: number
-  readonly isWooden?: boolean
+  readonly path: Colour
   readonly isBurning?: boolean
+  readonly shape: CastleShape
 }
 
 export type CastlePart = 'grounds' | keyof SiegeStrengths
@@ -43,6 +49,7 @@ export interface TurnedRing {
 export interface TurnedForm extends LandSpot {
   readonly rings: readonly TurnedRing[]
   readonly sides: number
+  readonly begin?: number
   readonly crestAt?: (turn: number) => number
 }
 
@@ -53,14 +60,16 @@ export interface CastleWindow {
   readonly rise: number
 }
 
-export interface CastleTower extends LandSpot {
-  readonly radius: number
-  readonly height: number
-  readonly roof?: number
-  readonly isPlain?: boolean
+export type CornerPlace = LandSpot & TowerSize
+
+export interface CastleTower extends CornerPlace {
+  readonly form: TowerForm
   readonly hasFlag?: boolean
   readonly isBroken?: boolean
-  readonly windows: readonly CastleWindow[]
+}
+
+export interface TowerCrown extends CornerPlace {
+  readonly isSquare: boolean
 }
 
 export interface CastleHouse extends LandSpot {
@@ -82,4 +91,22 @@ export interface MoatBand {
   readonly distant: number
   readonly height: number
   readonly shade: number
+}
+
+export type HousePlace = (
+  aside: number,
+  along: number,
+  upward: number,
+) => Vector
+
+export interface CrestSize {
+  readonly halfAcross: number
+  readonly halfAway: number
+  readonly sunk: number
+  readonly rise: number
+}
+
+export interface CrestSpot extends LandSpot {
+  readonly height: number
+  readonly turn: number
 }

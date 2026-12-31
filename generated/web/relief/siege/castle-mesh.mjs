@@ -1,6 +1,7 @@
 import { createLandPen } from '../nature/land-pen.mjs'
 import { packLand } from '../nature/land-pack.mjs'
-import { drawCurtain, drawGate, drawMoat, drawTurrets } from './castle-gate.mjs'
+import { drawMoat } from './castle-moat.mjs'
+import { drawCurtain, drawGate, drawTurrets } from './castle-gate.mjs'
 import { drawTower } from './castle-towers.mjs'
 import { drawBackWall } from './castle-back-wall.mjs'
 import { drawHouses } from './castle-houses.mjs'
@@ -19,8 +20,7 @@ export const CASTLE_PARTS = [
 ]
 const FIRST_SEED = 3
 const SEED_STEP = 977
-const TOWARDS_FIELD = Math.PI
-const RUINED_KEEP_HEIGHT = 200
+const RUINED_KEEP_SHARE = 0.76
 const CURTAIN = [
   [-64, 16],
   [16, 104],
@@ -34,39 +34,11 @@ const WALLS = {
   belowGate: { start: 364, finish: 452 },
   lowerWall: { start: 490, finish: 574 },
 }
-const TOWERS = {
-  upperTower: {
-    across: 612,
-    away: 72,
-    radius: 33,
-    height: 158,
-    windows: [
-      { turn: TOWARDS_FIELD, height: 86, halfWidth: 4, rise: 19 },
-      { turn: TOWARDS_FIELD * 0.8, height: 50, halfWidth: 3.4, rise: 15 },
-    ],
-  },
-  lowerTower: {
-    across: 618,
-    away: 574,
-    radius: 33,
-    height: 152,
-    windows: [
-      { turn: TOWARDS_FIELD, height: 80, halfWidth: 4, rise: 19 },
-      { turn: TOWARDS_FIELD * 1.2, height: 46, halfWidth: 3.4, rise: 15 },
-    ],
-  },
-  keep: {
-    across: 846,
-    away: 336,
-    radius: 30,
-    height: 262,
-    windows: [
-      { turn: TOWARDS_FIELD, height: 206, halfWidth: 4, rise: 20 },
-      { turn: TOWARDS_FIELD, height: 150, halfWidth: 4, rise: 20 },
-      { turn: TOWARDS_FIELD * 0.75, height: 176, halfWidth: 4, rise: 20 },
-    ],
-  },
+const CORNERS = {
+  upperTower: { across: 612, away: 72, radius: 33, height: 158 },
+  lowerTower: { across: 618, away: 574, radius: 33, height: 152 },
 }
+const KEEP_PLACE = { across: 846, away: 336 }
 function drawGrounds(brush, { style, hasMoat }) {
   drawCurtain(brush, CURTAIN, style)
   drawTurrets(brush, style)
@@ -74,16 +46,20 @@ function drawGrounds(brush, { style, hasMoat }) {
     drawMoat(brush, style)
   }
   drawStreet(brush, style)
-  drawKeep(brush, style)
+  drawKeep(brush, style.shape.keep, style)
   drawHouses(brush, style)
   drawBackWall(brush, style)
 }
 function drawCornerTower(brush, part, { strengths, style }) {
-  const tower = TOWERS[part]
+  const { great, forms } = style.shape
+  const isKeep = part === 'keep'
+  const place = isKeep ? { ...KEEP_PLACE, ...great } : CORNERS[part]
   const isBroken = strengths[part] === 0
-  const isRuinedKeep = isBroken && part === 'keep'
-  const height = isRuinedKeep ? RUINED_KEEP_HEIGHT : tower.height
-  drawTower(brush, { ...tower, height, isBroken, hasFlag: true }, style)
+  const isRuinedKeep = isBroken && isKeep
+  const share = isRuinedKeep ? RUINED_KEEP_SHARE : 1
+  const height = place.height * share
+  const form = forms.tower
+  drawTower(brush, { ...place, height, form, isBroken, hasFlag: true }, style)
 }
 export function createCastlePart(part, plan) {
   const seed = FIRST_SEED + CASTLE_PARTS.indexOf(part) * SEED_STEP
