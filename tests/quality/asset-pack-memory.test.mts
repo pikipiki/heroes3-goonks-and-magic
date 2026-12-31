@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { syncAssets } from '../../web/asset-cache.mjs'
-import { freeMemory } from './memory-fixture.mjs'
+import { freeMemory } from './memory-fixture.mts'
 
 type PackedChunk = {
   url: string

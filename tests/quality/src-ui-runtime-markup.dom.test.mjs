@@ -6,7 +6,7 @@ import {
   disposeMaterialRoot,
   syncMaterialFields,
 } from '../../src/providers/material/runtime.mjs'
-import { reactPlayer } from './react-player-fixtures.mjs'
+import { reactPlayer } from './react-player-fixtures.mts'
 
 let originalStyleIterator
 const user = reactPlayer()

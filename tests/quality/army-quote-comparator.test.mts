@@ -32,7 +32,7 @@ vi.mock('pngjs', () => ({ PNG: { sync: { write: doubles.png } } }))
 vi.mock('./storybook-pixels.mjs', () => ({
   compareStorybookPixels: doubles.compare,
 }))
-vi.mock('./visual-changes.mjs', () => ({ visualExitCode: doubles.exit }))
+vi.mock('./visual-changes.mts', () => ({ visualExitCode: doubles.exit }))
 vi.mock('../../work/browser-tests/silent-audio.mjs', () => ({
   silenceTestAudio: vi.fn(),
 }))

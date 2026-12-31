@@ -27,5 +27,77 @@
     "assertions": {
       "strict.default": 27
     }
+  },
+  "tests/era-oblivion-artifact.test.mjs": {
+    "sourceSha256": "cb1ada25c6ed639719e0bc5fb542f529e8fd84a1e85bdb0a8a08bf458e9052e6",
+    "targetSha256": "387e246f8dcf94e75133384997d12468ea5ebfd3b391d0104fca55cf47672045",
+    "tests": 2,
+    "assertions": {
+      "strict.notEqual": 1,
+      "strict.match": 2,
+      "strict.equal": 8,
+      "strict.default": 2
+    }
+  },
+  "tests/era-henchmen-signed-experience.test.mjs": {
+    "sourceSha256": "ab36ba8c6740952c65dc65cc7983cd55e9ed24f80e646dfa448e4ba003832604",
+    "targetSha256": "92a151792d3278219110a307d37373383db5143a336fe190b6781fe68e3522e3",
+    "tests": 1,
+    "assertions": {
+      "strict.equal": 107,
+      "strict.deepEqual": 12,
+      "strict.default": 25
+    }
+  },
+  "tests/era-commander-choice-native.test.mjs": {
+    "sourceSha256": "c635bb4f8b4a970e401b68f3ca661d108d3056408d133dbfee21f6b7dc404496",
+    "targetSha256": "b21f30eb34628a9cf41980723d87204b1b35910a532e26000d2931036bdbb363",
+    "tests": 1,
+    "assertions": {
+      "strict.equal": 116,
+      "strict.default": 60,
+      "strict.deepEqual": 37
+    }
+  },
+  "tests/era-creature-prices.test.mjs": {
+    "sourceSha256": "efc5ae1f34f001f224955751bae4b28dabf5c0c4b952adf83739fec7558976ce",
+    "targetSha256": "464ca6dd74a8685a3924904e1bb102cd8788d845acba012c6e32db84ffeccfd9",
+    "tests": 2,
+    "assertions": {
+      "strict.equal": 110,
+      "strict.deepEqual": 23,
+      "strict.default": 22
+    }
+  },
+  "tests/era-temporary-battle-armies.test.mjs": {
+    "sourceSha256": "5e2a9fb4882543d6d4837592b04414777dfc1d8e039df088a4c1fb5c90aff697",
+    "targetSha256": "b74b2327576e5aac38616c828fb37133a3f857aacef8803cb77f9594376670e3",
+    "tests": 2,
+    "assertions": {
+      "strict.equal": 132,
+      "strict.deepEqual": 42,
+      "strict.default": 79,
+      "strict.notEqual": 1
+    }
+  },
+  "tests/era-tile-properties.test.mjs": {
+    "sourceSha256": "c6b2ccdbdefdf3c2be369a2b954cdb1bbc801631468e12ee737ffc4b352b8ac7",
+    "targetSha256": "880780ade2ec6e22c37af5e2ba6da4d4e2ea2d3c3d3e361892775dbd9dabb134",
+    "tests": 2,
+    "assertions": {
+      "strict.equal": 86,
+      "strict.deepEqual": 17,
+      "strict.default": 8
+    }
+  },
+  "tests/era-mithril-mine-tiles.test.mjs": {
+    "sourceSha256": "e1999cddf07a13cd05ae03a52a5fc9118e4e4fafffaa7375458233d1dc4d5349",
+    "targetSha256": "f2c349e0db4da1cb1896f26d3625af13faafa8589abc25e36fa372a4a477da28",
+    "tests": 2,
+    "assertions": {
+      "strict.equal": 122,
+      "strict.deepEqual": 14,
+      "strict.default": 9
+    }
   }
 }

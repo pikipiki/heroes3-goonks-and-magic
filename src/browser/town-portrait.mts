@@ -16,6 +16,7 @@ import type { TownBuilding, TownState } from './town-portrait-layout.mjs'
 import type { TownBuildingTarget } from './town-portrait-overlay.mjs'
 import type {
   ShownSize,
+  TownIdentity,
   TownPortraitPaintContext,
 } from './town-portrait.types.mts'
 import type { TownOpening } from './town-relief.types.mjs'
@@ -39,7 +40,7 @@ interface TownPortraitOptions {
 
 const isEighthDwelling = /^dwelling(?:Up)?Lvl8$/
 
-export function isGoonkTown(state: TownState) {
+export function isGoonkTown(state: TownIdentity) {
   return (
     state.townFaction === 'goonk:goonk' ||
     (state.buildings || []).some(({ key }) => String(key).startsWith('goonk:'))

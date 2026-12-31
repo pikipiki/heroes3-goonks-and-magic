@@ -3846,3 +3846,47 @@ Le [contrôle complet 52890959507](https://github.com/pikipiki/heroes3-goonks-an
 couverts. La preuve de couverture de `pages.yml` pointe sur ce contrôle.
 Prochaine action : vérifier la publication Pages, puis terminer les tests du
 combat en 3D, déjà essayé dans un vrai combat sur le Mac.
+
+## 31 décembre — 150 conversions en préparation
+
+Les cinq suites de notifications (création tardive, invitations, nouvelle
+tentative de suppression, démarrage et présence) conservent les 19 tests
+et 262 assertions par cas. Les gardes valident les requêtes et les parties
+mémorisées sans modifier les valeurs. Le validateur vérifie le premier
+argument de JSON.parse et l’ordre des activations. Ses 130 tests passent.
+Le contrôle du panneau a rejoint migration-guard-imports pour être présent
+dans les copies de contrôle Git. Après reproduction de la dépendance
+manquante, les six tests pré-commit passent avec 32 assertions.
+Le transfert conserve les deux signaux navigateur de suppression.
+
+Les trois échecs sur 958 tests de préparation renvoyaient à quatre chemins
+devenus obsolètes dans player-journeys.json. Après leur correction, les
+onze cas de la matrice passent. Inventaire de 600 fichiers JavaScript
+actifs et 1 063 gelés. Aucun changement de workflow, de registre ou de 3D.
+La reprise de partie reste à traiter après refus de la comparaison
+structurelle. Conserver les trois suites de présentation trop longues
+pour le formatage et la suite pré-commit dont les appels Git command
+sont classés comme ordres moteur. Aucun seuil relevé.
+
+Intégration depuis 30c252018, avec conservation du rendu actuel de la
+ville. La comparaison de 28 sources confirme le même JavaScript émis
+et quatre fichiers de types sans logique. Les 150 conversions sont
+reconnues. Le premier essai dans le nouveau dossier manquait du module
+MUI local. Exécuter build:ui avant les essais. Pages 52886323442 et
+iPhone 52889703765 sont verts pour la base seule. La preuve de couverture
+de pages.yml exige toujours cfa21f05d. Ne pas publier sur main avec
+une preuve incompatible. Poursuivre les contrôles du lot et les conversions.
+Le deuxième groupe navigateur est lancé sous 52890957582. Ne pas le renvoyer.
+
+Le [détail des preuves de préparation](https://github.com/pikipiki/heroes3-goonks-and-magic/blob/0ea420c5cdd69f369ef0b3265865f1de1d08bc0a/docs/typescript-migration/lots/SESSION-2026-12-29-zero-js.md) reste sur `0ea420c5c`. Les 171 changements d’inventaire intervenus sur main depuis `06f8b169a` sont conservés. Les contrôles TypeScript navigateur, interface et qualité, le lint et le transfert de style sont verts. Les deux versions gardent les 180 signaux navigateur historiques.
+
+Le précontrôle 52893427048 a échoué sur le chemin du commentaire
+de hero-transition et la lecture de creatures.json depuis tests/quality.
+La reprise sur `d755846e1` conserve les 908 commentaires et leurs empreintes.
+Les 24 contrôles de fixtures passent depuis les deux répertoires.
+Le projet de qualité inclut explicitement les trois déclarations que
+les nouveaux modules de même nom masquaient pour ESLint. Les 167 suites
+Vitest ciblées passent avec leurs 959 tests. Relancer le précontrôle
+puis la qualification sur le même commit. Pages référence encore
+la couverture 52890959507 de `be1166b5c`. Conserver les workflows
+intacts et attendre une référence compatible avant publication et Safari.

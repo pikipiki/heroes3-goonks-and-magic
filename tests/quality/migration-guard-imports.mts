@@ -2,6 +2,12 @@ import typescript from 'typescript'
 
 import type { Node, SourceFile } from 'typescript'
 
+import type { RequiredCall } from './migration-required-guard.types.mts'
+import type {
+  ActionAliasEdits,
+  GuardEdit,
+} from './migration-guard-aliases.types.mts'
+
 export function identifiers(root: Node, name: string): typescript.Identifier[] {
   const matches: typescript.Identifier[] = []
 
@@ -115,4 +121,131 @@ export function importedNodeAssert(root: SourceFile): boolean {
 
     return directCall || usesTrustedMember(name)
   })
+}
+
+export function unshadowedJson(root: SourceFile): boolean {
+  const names = identifiers(root, 'JSON')
+
+  return names.every((name) => {
+    const member = name.parent
+    if (
+      !typescript.isPropertyAccessExpression(member) ||
+      member.expression !== name
+    ) {
+      return false
+    }
+
+    const call = member.parent
+    const knownMethod =
+      member.name.text === 'parse' || member.name.text === 'stringify'
+
+    return (
+      knownMethod &&
+      typescript.isCallExpression(call) &&
+      call.expression === member
+    )
+  })
+}
+
+const PLAYER_FIXTURE = 'tests/quality/hero-exchange-player-fixtures.mts'
+const PANEL_BINDING = 'menu.panel === null ? null : within(menu.panel)'
+
+export function guardedPanelEdits(
+  proposed: SourceFile,
+  target: string,
+  calls: readonly RequiredCall[],
+): GuardEdit[] {
+  if (
+    target !== PLAYER_FIXTURE ||
+    !trustedNamedImport(proposed, 'within', 'storybook/test')
+  ) {
+    return []
+  }
+
+  const [binding, ...references] = identifiers(proposed, 'area')
+  if (!binding || !references.length) {
+    return []
+  }
+
+  const declaration = binding.parent
+  if (
+    !typescript.isVariableDeclaration(declaration) ||
+    declaration.name !== binding
+  ) {
+    return []
+  }
+
+  const initializer = declaration.initializer
+  if (!initializer || !typescript.isConditionalExpression(initializer)) {
+    return []
+  }
+
+  if (initializer.getText(proposed) !== PANEL_BINDING) {
+    return []
+  }
+
+  const guardedValues = new Set(calls.map((call) => call.arguments[0]))
+  if (!references.every((reference) => guardedValues.has(reference))) {
+    return []
+  }
+
+  const start = initializer.getStart(proposed)
+  const stop = initializer.whenFalse.getStart(proposed)
+
+  return [{ start, end: stop, text: '' }]
+}
+
+export function guardedActionBinding(
+  previous: SourceFile,
+  proposed: SourceFile,
+  guard: RequiredCall,
+  aliasEdits: ActionAliasEdits,
+): GuardEdit[] {
+  const action = guard.parent
+  if (
+    !typescript.isCallExpression(action) ||
+    typescript.isOptionalChain(action)
+  ) {
+    return []
+  }
+
+  const method = action.expression
+  if (
+    !typescript.isPropertyAccessExpression(method) ||
+    method.name.text !== 'activate'
+  ) {
+    return []
+  }
+
+  if (action.arguments.length !== 1 || action.arguments[0] !== guard) {
+    return []
+  }
+
+  const binding = action.parent
+  if (
+    !typescript.isVariableDeclaration(binding) ||
+    binding.initializer !== action
+  ) {
+    return []
+  }
+
+  const statement = binding.parent.parent
+  if (!typescript.isVariableStatement(statement) || statement.modifiers) {
+    return []
+  }
+
+  const edits = aliasEdits(previous, proposed, statement, new Set(), action)
+  const [remove, replace] = edits
+  if (!remove || !replace) {
+    return []
+  }
+
+  const prefix = proposed.text.slice(
+    action.getStart(proposed),
+    guard.getStart(proposed),
+  )
+  const suffix = proposed.text.slice(guard.getEnd(), action.getEnd())
+  const text = prefix + guard.arguments[0].getText(proposed) + suffix
+
+  return [remove, { ...replace, text }]
 }

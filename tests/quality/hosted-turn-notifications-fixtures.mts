@@ -87,7 +87,9 @@ export function createMockRuntime(
   return { runtime, listeners }
 }
 
-export function dispatchEngineState(detail: EngineSession): void {
+export function dispatchEngineState(
+  detail: EngineSession & { readonly mode?: 'connecting' },
+): void {
   window.goonkGameMenuState = { native: detail }
   window.dispatchEvent(new CustomEvent('goonk-state', { detail }))
 }

@@ -1,3 +1,4 @@
+import type { BattleMarkContext } from './battle-mark-context.types.mts'
 import type { BattlePoint } from './battle-state.mjs'
 import type { FittedLayout } from './mobile-layout.mjs'
 
@@ -11,10 +12,7 @@ interface PlacedTarget<Target> {
   readonly sceneY: number
 }
 
-function clipToScene(
-  ctx: CanvasRenderingContext2D,
-  layout: FittedLayout,
-): void {
+function clipToScene(ctx: BattleMarkContext, layout: FittedLayout): void {
   ctx.save()
   ctx.beginPath()
   ctx.rect(
@@ -52,7 +50,7 @@ function visiblePoints<Target extends MarkedTarget>(
 }
 
 export function paintShotTargets(
-  ctx: CanvasRenderingContext2D,
+  ctx: BattleMarkContext,
   targets: readonly MarkedTarget[],
   layout: FittedLayout,
 ): void {
@@ -83,11 +81,7 @@ export function paintShotTargets(
   ctx.restore()
 }
 
-function paintSword(
-  ctx: CanvasRenderingContext2D,
-  size: number,
-  angle: number,
-): void {
+function paintSword(ctx: BattleMarkContext, size: number, angle: number): void {
   ctx.save()
   ctx.rotate(angle)
   ctx.beginPath()
@@ -119,7 +113,7 @@ function paintSword(
 }
 
 export function paintMeleeTargets(
-  ctx: CanvasRenderingContext2D,
+  ctx: BattleMarkContext,
   targets: readonly MarkedTarget[],
   layout: FittedLayout,
 ): void {
@@ -147,7 +141,7 @@ export function paintMeleeTargets(
 }
 
 function traceSpellMark(
-  ctx: CanvasRenderingContext2D,
+  ctx: BattleMarkContext,
   sceneX: number,
   sceneY: number,
   radius: number,
@@ -173,7 +167,7 @@ function traceSpellMark(
 }
 
 export function paintSpellTargets(
-  ctx: CanvasRenderingContext2D,
+  ctx: BattleMarkContext,
   targets: readonly MarkedTarget[],
   layout: FittedLayout,
   invalid = false,

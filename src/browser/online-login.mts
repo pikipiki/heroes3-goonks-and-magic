@@ -31,7 +31,9 @@ export interface OnlineLoginScreen {
 
 interface OnlineFrame {
   readonly mode?: string
+  readonly onlineHasAccount?: unknown
   readonly onlinePending?: unknown
+  readonly onlineStatus?: unknown
 }
 
 const LOGIN_MODE = 'online-login'

@@ -98,11 +98,56 @@ simultanés et deux corrections par fichier.
 Claude réalise la 3D sur une autre branche. Cette migration couvre
 le TypeScript et les anciens tests. Ne pas intervenir sur la 3D.
 
-Le lot de 146 conversions a passé le précontrôle 52795812271 et la
-[qualification 52797500631](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52797500631)
-sur `2288a2e4a`. La couverture des 1 121 modules est complète.
-Il reste 750 fichiers actifs sur ce lot. Vérifier Pages puis Safari
-sur le commit de publication avant de rattacher le lot suivant.
+Le lot de 146 conversions est publié sur `06f8b169a`.
+Il reste 750 fichiers JavaScript actifs sur `main`. Les 1 063 preuves
+gelées sont intactes. La qualification 52797500631 de `2288a2e4a`
+couvre intégralement les 1 121 modules. Le déploiement 8965535453
+de [Pages 52802475119](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52802475119)
+est vert. Les cinq fichiers servis en HTTPS correspondent aux empreintes
+de l’archive 18261353689. [Safari 52806252204](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52806252204)
+réutilise l’essai iPhone 52477415632. Le reçu 18127775339 concorde
+avec le paquet 18260904642 et le pilote du commit publié.
+
+Sur `migration/p08-p09-apres-148-261230`, 150 conversions laissent
+600 fichiers actifs. Les 71 suites Vitest conservent 376 cas et
+2 232 assertions. Douze outils de test partagés sont aussi convertis.
+Les 39 suites Node conservent 114 cas et 9 636 assertions lors des comparaisons initiales.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre modules suivants
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. La galerie, le dialogue et les deux parcours de construction
+conservent 2 276 assertions sur Chromium et WebKit. Les parcours tactiles
+et le retour des sélecteurs en conservent 220. Le parcours de stockage
+conserve 37 assertions et une couverture Chromium identique.
+Les neuf suites du double d’équipement conservent 37 cas et 291 assertions.
+Les routes de la matrice conservent quatre captures et le menu de
+lancement six tests avec onze assertions. Les seize compositions de
+dialogues conservent 1 468 assertions. Les contrôles après réveil
+en conservent 472 sur cinq tailles dans Chromium et WebKit.
+Les trois parcours natifs du menu, du joueur sans héros et des archers
+hypnotisés conservent 50 assertions sur les deux navigateurs.
+Le tour à deux et les réglages de combat conservent 28 assertions Node
+et huit assertions Playwright. Les six suites de variantes d’équipement
+conservent 37 tests et 251 assertions.
+Le constructeur garde douze assertions sur les deux navigateurs.
+Le portail conserve seize assertions sur Chromium et le chariot WoG
+deux sur Chromium. Les cinq outils suivants couvrent la mémoire
+(neuf cas, 23 assertions), la bibliothèque et le démarrage (144 comparaisons,
+500 assertions), les déclarations visuelles et la stabilité (21 cas,
+107 assertions). Les six comparateurs et trois modules associés ont
+une couverture locale complète sur les quatre mesures. Les 37 nouveaux
+cas s’ajoutent aux 803 tests Vitest ciblés. Avec les 24 tests de validation JSON et les deux suites de traduction,
+les 873 premiers tests,
+les compilations strictes, le lint et le transfert de style
+passent. Les huit parcours de shell-journey conservent 4 734 assertions
+Node et 7 912 assertions Playwright sur Chromium et WebKit. Les sept suites de commandes
+d’échange de héros conservent 44 cas et 267 assertions. Cinq suites de notifications
+conservent leurs 19 cas et 262 assertions. La branche d’intégration
+`migration/p08-p09-integration-150b-261231` part de `d755846e1`.
+La publication reste en attente d’une preuve de couverture compatible. La 3D reste chez Claude.
+La branche inclut désormais la publication `06f8b169a`.
 
 La préparation sur `379183283` réunit 146 ports et laisse
 750 fichiers JavaScript actifs. Les suites du précontrôle 52793374385

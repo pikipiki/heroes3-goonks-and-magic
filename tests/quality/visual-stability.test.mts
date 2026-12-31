@@ -4,7 +4,7 @@ import {
   classifyFailures,
   describeFailure,
   recheckCachedReference,
-} from './visual/stability.mjs'
+} from './visual/stability.mts'
 
 test('skips the second capture when nothing failed', async () => {
   const recapture = vi.fn<(screens: ReadonlySet<string>) => void>()

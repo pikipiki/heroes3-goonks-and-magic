@@ -1113,7 +1113,7 @@
     "tests/goonk-motion.test.mjs": {
       "fb4a1b72f4b8e3f88ae035da7671e92f26ff1056ca836f984b91b57025f4fb61": 1
     },
-    "tests/hero-transition.test.mjs": {
+    "tests/hero-transition.test.mts": {
       "2b99b00d4b2c063bbe070747cd2b560a01c5d67696284d444977fc587b95a450": 1
     },
     "tests/mobile-viewport.test.mjs": {
