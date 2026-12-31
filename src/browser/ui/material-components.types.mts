@@ -9,6 +9,7 @@ export interface FieldOptions {
   readonly value?: string | number
   readonly min?: number
   readonly disabled?: boolean
+  readonly checked?: boolean
   readonly defaultChecked?: boolean
 }
 

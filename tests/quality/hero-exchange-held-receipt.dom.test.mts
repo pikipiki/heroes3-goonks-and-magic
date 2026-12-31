@@ -1,7 +1,7 @@
 import { within } from 'storybook/test'
 import { expect, it } from 'vitest'
 import { heroExchangeState } from './hero-exchange-fixtures.mts'
-import { playExchange } from './hero-exchange-player-fixtures.mjs'
+import { playExchange } from './hero-exchange-player-fixtures.mts'
 import { passTime } from './simulated-time-fixture.mts'
 
 it('keeps the original exchange locked while a campaign receipt is still pending', async () => {

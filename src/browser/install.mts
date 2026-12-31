@@ -67,7 +67,7 @@ const useGameStorage =
     }
   }
 
-const locate = <Located extends { readonly url?: string }>(
+const locate = <Located extends { readonly url?: string | undefined }>(
   item: Located,
   base: URL,
 ): Located => (item.url ? { ...item, url: new URL(item.url, base).href } : item)

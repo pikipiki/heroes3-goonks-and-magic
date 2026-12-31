@@ -71,3 +71,32 @@ test('recognizes a Vitest mock guard alongside a timer callback property', () =>
     guardedMigrationDifference(sourceEscapingVitest, candidateEscapingVitest),
   ).toBeDefined()
 })
+
+test('allows an absent exchange panel only when every query checks its scope', () => {
+  const target = 'tests/quality/hero-exchange-player-fixtures.mts'
+  const source = `
+    import { within } from 'storybook/test'
+    const area = within(menu.panel)
+    const lookup = () => area.queryByRole('menu')
+  `
+  const guarded = `
+    import { required } from '../../src/browser/required-value.mts'
+    import { within } from 'storybook/test'
+    const area = menu.panel === null ? null : within(menu.panel)
+    const lookup = () => required(area, 'exchange panel').queryByRole('menu')
+  `
+  const changedScope = guarded.replace(
+    'within(menu.panel)',
+    'within(menu.root)',
+  )
+  const unchecked = guarded.replace("required(area, 'exchange panel')", 'area')
+  const changedQuery = guarded.replace("'menu'", "'button'")
+  const inverted = guarded.replace('===', '!==')
+
+  expect(guardedMigrationDifference(source, guarded, target)).toBeUndefined()
+  expect(guardedMigrationDifference(source, guarded)).toBeDefined()
+  expect(guardedMigrationDifference(source, changedScope, target)).toBeDefined()
+  expect(guardedMigrationDifference(source, unchecked, target)).toBeDefined()
+  expect(guardedMigrationDifference(source, changedQuery, target)).toBeDefined()
+  expect(guardedMigrationDifference(source, inverted, target)).toBeDefined()
+})

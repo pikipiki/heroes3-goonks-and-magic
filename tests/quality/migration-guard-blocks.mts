@@ -32,7 +32,20 @@ export function restoredArrowExpression(
   return { body: block, expression }
 }
 
+function bindingRemoved(
+  statement: typescript.VariableStatement,
+  edits: readonly GuardEdit[],
+): boolean {
+  return edits.some((edit) => {
+    const coversStatement =
+      edit.start === statement.getStart() && edit.end === statement.getEnd()
+
+    return coversStatement && !edit.text
+  })
+}
+
 export function unwrappedBranchEdits(
+  editsToApply: readonly GuardEdit[],
   selected: ReadonlySet<IfStatement>,
 ): GuardEdit[] {
   const blocks = new Set<typescript.Block>()
@@ -42,9 +55,10 @@ export function unwrappedBranchEdits(
       continue
     }
 
-    const singleStatementOwner =
-      typescript.isIfStatement(body.parent) ||
-      typescript.isForOfStatement(body.parent)
+    const loop =
+      typescript.isForOfStatement(body.parent) ||
+      typescript.isForStatement(body.parent)
+    const singleStatementOwner = typescript.isIfStatement(body.parent) || loop
     if (singleStatementOwner) {
       blocks.add(body)
     }
@@ -55,7 +69,11 @@ export function unwrappedBranchEdits(
       const knownGuard =
         typescript.isIfStatement(statement) && selected.has(statement)
 
-      return !knownGuard
+      const removedBinding =
+        typescript.isVariableStatement(statement) &&
+        bindingRemoved(statement, editsToApply)
+
+      return !knownGuard && !removedBinding
     })
     const [statement] = remaining
     const singleStatement = remaining.length === 1 && statement
@@ -73,6 +91,55 @@ export function unwrappedBranchEdits(
       { start: closing, end: afterClosing, text: '' },
     ]
   })
+
+  return edits
+}
+
+function plainConstant(
+  statement: typescript.Statement | undefined,
+): statement is typescript.VariableStatement {
+  if (!statement || !typescript.isVariableStatement(statement)) {
+    return false
+  }
+
+  const flags =
+    statement.declarationList.flags & typescript.NodeFlags.BlockScoped
+
+  return !statement.modifiers && flags === typescript.NodeFlags.Const
+}
+
+export function guardedDeclarationEdits(
+  editsToApply: readonly GuardEdit[],
+  selected: ReadonlySet<IfStatement>,
+): GuardEdit[] {
+  const edits: GuardEdit[] = []
+  for (const guard of selected) {
+    const owner = guard.parent
+    if (!typescript.isBlock(owner) && !typescript.isSourceFile(owner)) {
+      continue
+    }
+
+    const { statements } = owner
+    const index = statements.indexOf(guard)
+    const previous = statements[index - 1]
+    if (!plainConstant(previous) || bindingRemoved(previous, editsToApply)) {
+      continue
+    }
+
+    const remaining = statements.slice(index + 1)
+    const following = remaining.find(
+      (statement) =>
+        !typescript.isIfStatement(statement) || !selected.has(statement),
+    )
+
+    if (plainConstant(following) && !bindingRemoved(following, editsToApply)) {
+      const start = previous.declarationList.getEnd()
+      const keyword = following.getStart()
+      const afterKeyword = keyword + 'const'.length
+      edits.push({ start, end: previous.getEnd(), text: ',' })
+      edits.push({ start: keyword, end: afterKeyword, text: '' })
+    }
+  }
 
   return edits
 }

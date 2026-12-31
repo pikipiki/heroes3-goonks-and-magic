@@ -25,7 +25,16 @@ export interface CheatState {
   readonly selectedTownName?: string
 }
 
-export const cheatCodes: readonly CheatCode[] = [
+export const cheatCodes: readonly [
+  CheatCode,
+  CheatCode,
+  CheatCode,
+  CheatCode,
+  CheatCode,
+  CheatCode,
+  CheatCode,
+  CheatCode,
+] = [
   { id: 0, name: 'resources', code: 'vcmiresources 100', target: 'player' },
   { id: 1, name: 'movement', code: 'vcmimove', target: 'hero' },
   { id: 2, name: 'reveal', code: 'vcmimap', target: 'player' },

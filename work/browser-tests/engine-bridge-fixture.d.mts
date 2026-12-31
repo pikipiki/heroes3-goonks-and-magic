@@ -34,7 +34,7 @@ type EngineCall = unknown[]
 export interface EngineBridge {
   readonly errors: readonly string[]
   settle(): Promise<void>
-  emit(name: string, detail: unknown): Promise<void>
+  emit(name: string, detail?: unknown): Promise<void>
   recorded(kind: string, code?: unknown): EngineCall[]
   replace(next: object): Promise<void>
   patch(change: object): Promise<void>
@@ -93,7 +93,7 @@ export function containerBox(
   levels?: number,
 ): Promise<Box>
 
-export function focusedElement(scope: Locator): Promise<string>
+export function focusedElement(scope: Locator | Page): Promise<string>
 
 export function openEngineBridge(
   page: Page,

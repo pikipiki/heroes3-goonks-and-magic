@@ -36,7 +36,7 @@ import {
 import {
   battleInspectionScreenCases,
   assertBattleInspectionScreen,
-} from './battle-inspection-screen-cases.mjs'
+} from './battle-inspection-screen-cases.mts'
 import {
   battleCameraScreenCases,
   assertBattleCameraScreen,
@@ -48,15 +48,15 @@ import {
 import {
   adventureLoadingScreenCases,
   assertAdventureLoadingScreen,
-} from './adventure-loading-screen-cases.mjs'
+} from './adventure-loading-screen-cases.mts'
 import {
   menuLaunchScreenCases,
   assertMenuLaunchScreen,
-} from './menu-launch-screen-cases.mjs'
+} from './menu-launch-screen-cases.mts'
 import {
   heroExchangeSplitScreenCases,
   assertHeroExchangeSplitScreen,
-} from './hero-exchange-split-screen-cases.mjs'
+} from './hero-exchange-split-screen-cases.mts'
 import {
   onlineLoginScreenCases,
   assertOnlineLoginScreen,
@@ -76,7 +76,7 @@ import {
 import {
   assertSpellbookStateScreen,
   spellbookStateScreenCases,
-} from './spellbook-state-screen-cases.mjs'
+} from './spellbook-state-screen-cases.mts'
 import {
   battleResultScreenCases,
   assertBattleResultScreen,

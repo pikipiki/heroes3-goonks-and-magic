@@ -13,6 +13,7 @@
     "rootDirs": ["./web", "./src/browser"],
     "paths": {
       "playwright": ["./tests/quality/node_modules/playwright"],
+      "/web/install.mjs": ["./src/browser/install.mts"],
       "/web/ui/*": ["./src/browser/ui/*"],
       "/opfs-worker.js": ["./work/vcmi-wasm/lib/html5/opfs-bridge.mts"]
     }
@@ -28,6 +29,9 @@
   ],
   "exclude": ["tests/quality/node_modules"],
   "files": [
+    "tests/quality/hero-equipment-army-fixtures.d.mts",
+    "tests/quality/hero-equipment-variant-fixtures.d.mts",
+    "tests/quality/visual/stability.d.mts",
     "tests/quality/.storybook/preview.tsx",
     "tools/migration-harness/child-coverage-merge/anonymous-coverage.test.mts",
     "tools/migration-harness/child-coverage-merge/eslint-config-alias.test.mts",

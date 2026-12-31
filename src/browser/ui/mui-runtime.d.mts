@@ -123,17 +123,17 @@ export declare function requestMaterialNotice(options: {
 }): Promise<void>
 
 export interface MaterialSelectOptions {
-  readonly select: HTMLSelectElement
+  readonly select?: HTMLSelectElement
   readonly label: string
   readonly value: string
-  readonly disabled: boolean
-  readonly direction: 'auto' | 'down' | 'up'
+  readonly disabled?: boolean
+  readonly direction?: 'auto' | 'down' | 'up'
   readonly options: readonly {
     readonly value: string
     readonly label: string
-    readonly icon: string
-    readonly literal: boolean
-    readonly disabled: boolean
+    readonly icon?: string
+    readonly literal?: boolean
+    readonly disabled?: boolean
   }[]
   readonly onChange: (value: string) => void
 }
@@ -148,8 +148,8 @@ export interface MaterialMenuOptions {
   readonly container: Element | null
   readonly role: string
   readonly label: string | null | (() => string | null)
-  readonly className: string
-  readonly placement: string | undefined
+  readonly className?: string
+  readonly placement?: string | undefined
   readonly onClose: () => void
 }
 

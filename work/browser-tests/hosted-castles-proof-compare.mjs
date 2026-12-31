@@ -10,7 +10,7 @@ import {
 import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mjs'
 import { launchForCapture } from './stable-capture.mjs'
 import { setup } from './hosted-castles-proof-fixture.mjs'
-import { playCase } from './hosted-castles-proof-scenarios.mjs'
+import { playCase } from './hosted-castles-proof-scenarios.mts'
 
 const [workspace, reference, output] = process.argv.slice(2)
 const portrait = [

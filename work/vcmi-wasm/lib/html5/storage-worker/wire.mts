@@ -46,6 +46,10 @@ function contents(value: unknown): Uint8Array<ArrayBufferLike> | null {
 		return null
 	}
 
+	if (value instanceof Int8Array) {
+		return new Uint8Array(value.buffer, value.byteOffset, value.byteLength)
+	}
+
 	if (!(value instanceof Uint8Array)) {
 		throw new Error('Expected bytes to write to OPFS')
 	}

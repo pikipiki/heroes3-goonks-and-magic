@@ -6,7 +6,9 @@ import {
   quantity,
   setupArmyEquipment,
   splitToggle,
-} from './hero-equipment-army-fixtures.mjs'
+} from './hero-equipment-army-fixtures.mts'
+
+import { required } from '../../src/browser/required-value.mts'
 
 it.each([
   {
@@ -44,7 +46,7 @@ it.each([
 
     equipment.update(hero)
     await press(screen.getByRole('button', { name: /^Army/u }))
-    await press(armySlots()[0])
+    await press(required(armySlots()[0], 'first army slot'))
     await press(splitToggle())
 
     expect(quantity().value).toBe('4')
@@ -58,20 +60,23 @@ it.each([
     equipment.update({ ...hero, heroWindow: otherHero })
 
     expect(armySlots()[0]).toHaveAccessibleName('Griffin × 12')
-    expect(armySlots()[0].ariaPressed).toBe('false')
+
+    const firstSlot = required(armySlots()[0], 'first army slot')
+
+    expect(firstSlot.ariaPressed).toBe('false')
     expect(splitToggle().checked).toBe(false)
     expect(amounts()).toEqual([])
 
-    await press(armySlots()[1])
+    await press(required(armySlots()[1], 'second army slot'))
 
     expect(command).not.toHaveBeenCalled()
 
-    await press(armySlots()[0])
+    await press(required(armySlots()[0], 'first army slot'))
     await press(splitToggle())
 
     expect(quantity().value).toBe('6')
 
-    await press(armySlots()[1])
+    await press(required(armySlots()[1], 'second army slot'))
 
     expect(command).toHaveBeenCalledExactlyOnceWith(11, 24, 0, 24, 1, 6)
   },

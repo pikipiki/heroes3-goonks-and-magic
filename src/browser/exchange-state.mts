@@ -15,7 +15,7 @@ export interface NativeExchange {
   readonly joining?: boolean
   readonly troopsOnly?: boolean
   readonly garrison?: boolean
-  readonly classicOnly?: boolean
+  readonly classicOnly?: boolean | undefined
 }
 
 export interface ExchangeState {

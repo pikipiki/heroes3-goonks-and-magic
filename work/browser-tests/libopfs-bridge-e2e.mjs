@@ -81,7 +81,7 @@ async function exerciseDirectApi(page) {
       '/vcmi-direct',
       '/sub/second.lazy',
       0,
-      new Uint8Array([5, 6]),
+      new Int8Array([5, 6]),
       2,
     )
     await window.OPFS.opfsFlush('/vcmi-direct')

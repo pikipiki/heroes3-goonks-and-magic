@@ -458,6 +458,8 @@ function getOpfsWorker() {
   function contents(value) {
     if (value == null)
       return null;
+    if (value instanceof Int8Array)
+      return new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
     if (!(value instanceof Uint8Array))
       throw new Error("Expected bytes to write to OPFS");
     return value;

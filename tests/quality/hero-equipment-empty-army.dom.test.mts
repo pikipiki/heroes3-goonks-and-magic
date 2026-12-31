@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom/vitest'
 import { expect, it } from 'vitest'
-import { setupArmyEquipment } from './hero-equipment-army-fixtures.mjs'
+import { setupArmyEquipment } from './hero-equipment-army-fixtures.mts'
 import { playerControls } from './mobile-user-fixtures.mts'
 
 async function openArmy(panel: HTMLElement) {

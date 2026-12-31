@@ -28,6 +28,10 @@ const wideBattleArchive = {
   path: 'outputs/vcmi-wasm-goonk-0.4.339-wide-battle.tar.gz',
   sha256: 'dbe5c037b4c369c7c250a82ad41f81b9b3ee8eb2ee06725167a6eb39dec0e918',
 }
+const signedStorageArchive = {
+  path: 'outputs/vcmi-wasm-goonk-0.4.340-opfs-signed.tar.gz',
+  sha256: 'd0d89fa6564e8523a73b7109b5caee1402820d9ba4915e0c0f5edc2036b10d31',
+}
 const MAX_ARCHIVE_BYTES = 64 * 1024 * 1024
 
 function archiveBytes(file) {
@@ -224,6 +228,11 @@ function assertCurrentEngineArchives() {
     wideBattleArchive.sha256,
     wideBattleArchive.path,
   )
+  assert.equal(
+    sha256(archiveBytes(signedStorageArchive.path)),
+    signedStorageArchive.sha256,
+    signedStorageArchive.path,
+  )
 }
 
 export function assertNativeSourceBindings(bindings) {
@@ -281,9 +290,9 @@ export function assertNativeSourceBindings(bindings) {
     }
 
     const source = bytes.toString('utf8')
-    assert.equal(source.split(wideBattleArchive.path).length, 2, file)
+    assert.equal(source.split(signedStorageArchive.path).length, 2, file)
     const historicalSource = source.replace(
-      wideBattleArchive.path,
+      signedStorageArchive.path,
       archiveUpgrade.previous,
     )
     assert.equal(sha256(historicalSource), hash, file)

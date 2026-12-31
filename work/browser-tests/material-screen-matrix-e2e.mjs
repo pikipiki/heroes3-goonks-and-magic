@@ -2,7 +2,7 @@ import fs from'node:fs';import path from'node:path';import assert from'node:asse
 import { assertTownServiceRemount } from './town-service-screen-cases.mts'
 import { assertOnlineLoginRemount } from './online-login-screen-cases.mts'
 import { assertBattleResultRemount } from './battle-result-screen-cases.mts'
-import { closeGameMenu, installMatrixRoutes } from './material-matrix-routes.mjs'
+import { closeGameMenu, installMatrixRoutes } from './material-matrix-routes.mts'
 import { captureWithoutHover, launchForCapture } from './stable-capture.mjs'
 const before=process.env.UI_COMPARE_BASELINE==='1',reference=process.env.UI_COMPARE_REF||'7e7633ea31754d40959fa16eceb2ac69b747164f',report={reference,before,samples:[]},reportPrefix=process.env.UI_REPORT_PREFIX||'/tmp/mui-screen-matrix';
 const desktop=process.env.UI_FORMAT==='desktop';

@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { createTimer, startWait } from '../../web/timed-wait.mjs'
-import { freeMemory, nextTurn } from './memory-fixture.mjs'
+import { freeMemory, nextTurn } from './memory-fixture.mts'
 import { controlNetworkLimits, passLimits } from './network-limit-fixture.mts'
 
 afterEach(() => vi.restoreAllMocks())

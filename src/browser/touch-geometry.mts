@@ -1,3 +1,5 @@
+import type { PointerSurface, TouchViewport } from './touch-geometry.types.mts'
+
 export interface TouchGeometry {
   readonly left: number
   readonly top: number
@@ -16,7 +18,7 @@ interface TouchBounds {
 }
 
 interface TouchTarget {
-  readonly ownerDocument?: { readonly defaultView: Window | null }
+  readonly ownerDocument?: { readonly defaultView: TouchViewport | null }
   getBoundingClientRect(): TouchBounds
 }
 
@@ -31,7 +33,7 @@ interface ViewportState {
   value: number
 }
 
-const viewports = new WeakMap<Window, ViewportState>()
+const viewports = new WeakMap<TouchViewport, ViewportState>()
 const comparedEdges: readonly ('left' | 'top' | 'width' | 'height')[] = [
   'left',
   'top',
@@ -39,7 +41,7 @@ const comparedEdges: readonly ('left' | 'top' | 'width' | 'height')[] = [
   'height',
 ]
 
-function viewportKey(view: Window): string {
+function viewportKey(view: TouchViewport): string {
   const visual = view.visualViewport
 
   return [
@@ -53,7 +55,7 @@ function viewportKey(view: Window): string {
   ].join(':')
 }
 
-function refresh(view: Window, state: ViewportState): void {
+function refresh(view: TouchViewport, state: ViewportState): void {
   const next = viewportKey(view)
   if (next === state.key) return
 
@@ -61,7 +63,7 @@ function refresh(view: Window, state: ViewportState): void {
   state.value++
 }
 
-function watchViewport(view: Window): ViewportState {
+function watchViewport(view: TouchViewport): ViewportState {
   const state = { key: viewportKey(view), value: 0 }
 
   const changed = () => refresh(view, state)
@@ -78,7 +80,7 @@ function watchViewport(view: Window): ViewportState {
   return state
 }
 
-function revision(view: Window | null | undefined): number {
+function revision(view: TouchViewport | null | undefined): number {
   if (!view) return 0
 
   const state = viewports.get(view) ?? watchViewport(view)
@@ -114,7 +116,7 @@ export function sameTouchGeometry(
 }
 
 export function localPointer(
-  element: Element,
+  element: PointerSurface,
   event: Pick<MouseEvent, 'clientX' | 'clientY'>,
 ): { x: number; y: number } | null {
   const bounds = element.getBoundingClientRect()
