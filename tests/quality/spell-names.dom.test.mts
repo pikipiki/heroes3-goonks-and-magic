@@ -3,13 +3,25 @@ import { resolve } from 'node:path'
 import { expect, it } from 'vitest'
 import { createTranslator } from '../../web/i18n.mjs'
 
+import { required } from '../../src/browser/required-value.mts'
+import { requireFixture } from './node-fixture.mts'
+import type { NodeFixtureJson } from './node-fixture.types.mts'
+
+declare const JSON: NodeFixtureJson
+
 const root = resolve(import.meta.dirname, '../..')
 
-const readText = (file) => readFile(resolve(root, file), 'utf8')
+const readText: (file: string) => Promise<string> = (file: string) =>
+  readFile(resolve(root, file), 'utf8')
 
-const readJson = async (file) => JSON.parse(await readText(file))
+const readJson: (file: string) => Promise<Record<string, string>> = async (
+  file: string,
+) => requireFixture(JSON.parse(await readText(file)), 'phrases')
 
-async function loadTranslator() {
+async function loadTranslator(): Promise<{
+  known: Set<string>
+  translate: ReturnType<typeof createTranslator>
+}> {
   const [dictionary, aliases] = await Promise.all([
     readJson('web/i18n-dictionary.json'),
     readJson('web/i18n-aliases.json'),
@@ -24,9 +36,9 @@ async function loadTranslator() {
   return { known, translate: createTranslator(dictionary, aliases) }
 }
 
-const spellNames = (texts) =>
+const spellNames: (texts: string) => string[] = (texts: string) =>
   [...texts.matchAll(/"spell\.[\w:.-]+\.name"\s*:\s*"([^"]+)"/g)].map(
-    ([, name]) => name,
+    ([, name]) => required(name, 'spell name'),
   )
 
 it('translates a spell name whole or leaves it whole', async () => {

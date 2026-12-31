@@ -62,7 +62,49 @@ const BATTLE_OUTCOMES = NATIVE_PROOF.extend({
   regressions: z.record(z.string(), REPORT),
   previousEngineSave: z.looseObject({ passed: z.boolean() }),
 })
+const MITHRIL_SCENARIO = z.looseObject({
+  choice: z.number(),
+  globalModule: z.boolean(),
+  active: z.boolean(),
+  viewport: z.object({ width: z.number() }),
+})
+const MITHRIL_REPORT = REPORT.extend({ scenarios: z.array(MITHRIL_SCENARIO) })
+const MITHRIL_OPTIONS = NATIVE_PROOF.extend({
+  reports: z
+    .object({
+      touchLandscape: MITHRIL_REPORT,
+      touchPortrait: MITHRIL_REPORT,
+      desktopMouse: MITHRIL_REPORT,
+    })
+    .catchall(MITHRIL_REPORT),
+  oldEngineControl: REPORT.extend({
+    scenarios: z
+      .tuple([z.looseObject({ error: z.string() })])
+      .rest(z.unknown()),
+  }),
+  previousEngineSave: z.object({ passed: z.boolean() }),
+})
+const RANDOM_VECTORS = z.object({
+  source: z.object({ commit: z.string() }),
+  vectors: z.array(
+    z.looseObject({ seed: z.number(), shuffle: z.array(z.number()) }),
+  ),
+  startupVectors: z.array(
+    z.object({ state: z.array(z.number()), sequence: z.array(z.number()) }),
+  ),
+})
+const FEAR_BONUS = z.looseObject({ stacking: z.string().optional() })
+const FEAR_ACTOR = z.object({
+  stackExperience: z.array(z.object({ bonus: FEAR_BONUS })).optional(),
+})
+const CLASS_LABEL = z.object({ text: z.object({ name: z.string() }) })
 const FIXTURES = {
+  classLabels: z.record(z.string(), z.union([z.string(), CLASS_LABEL])),
+  phrases: z.record(z.string(), z.string()),
+  fearActors: z.record(z.string(), FEAR_ACTOR),
+  mithrilOptions: MITHRIL_OPTIONS,
+  randomVectors: RANDOM_VECTORS,
+  randomResult: z.looseObject({ choice: z.number() }),
   roster: ROSTER,
   signedExperience: SIGNED_EXPERIENCE,
   battleOutcomes: BATTLE_OUTCOMES,

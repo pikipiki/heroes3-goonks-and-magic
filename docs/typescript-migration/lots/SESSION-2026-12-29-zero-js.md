@@ -4905,3 +4905,36 @@ Les 862 tests Vitest ciblés passent dans 148 suites, dont 22 cas sur
 les gardes et les refus. Typage strict, transfert de style, lint et
 contrôles des renommages vérifiés localement. Continuer les contrats
 communs du pilote, puis regrouper la qualification. Aucune publication.
+
+## P08 · Contrats JSON pour Mithril, Peur et les traductions
+
+127 conversions en préparation depuis 06f8b169a. Restent 623 fichiers
+JavaScript actifs sur cette branche. Les 1 063 chemins gelés restent
+intacts. Les tests Node des options Mithril, des tirages natifs et de
+Peur conservent respectivement 127, 124 et 9 assertions après retrait
+des originaux. Les deux suites de traduction conservent 9 cas et
+100 assertions. Le rejeu des 30 suites associées confirme les 369 tests
+réussis et 1 413 assertions, comparées cas par cas. Les 150 suites
+Vitest ciblées passent avec 873 cas. Ces deux campagnes se recoupent.
+
+Les gardes des fichiers de langue vérifient les données sans modifier
+les objets. Le contrôle n’accepte que le module de test attendu et un
+appel JSON.parse direct hors assertion. Le typage des fonctions réduit
+les six diagnostics de structure des deux anciens fichiers relus comme
+TypeScript à deux noms courts hérités. Les tests de rejet, les trois
+compilations strictes, le lint et les 127 renommages passent.
+
+Deux brouillons des cartes (double artefact et interdiction de tirer)
+gardent leurs quatre cas et 352 assertions. Le formatage porterait deux
+fonctions à 101 et 90 lignes. Les laisser de côté sans relever le seuil.
+Autres reports pour les doubles de signaux, les promesses non suivies,
+les ordres Git confondus avec le moteur et les contrats de campagnes
+gelés. Le dépôt ne contient aucun de ces brouillons.
+
+Navigateur 01, vingt modules inédits, génération 52881269789. Vérifier
+son état et les résultats enregistrés avant toute reprise. Ne pas
+réexpédier les entrées. Le contrôle statique ne suffit pas pour accepter
+un module navigateur. Rejouer chaque parcours et ses assertions. Le
+groupe navigateur 02 est préparé séparément, sans recouvrement. Garder
+la qualification groupée et le verrou Pages sur les preuves OPFS.
+Aucun workflow modifié, aucune mise en ligne.

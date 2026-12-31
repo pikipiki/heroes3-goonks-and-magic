@@ -11647,11 +11647,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/advanced-classes-locales.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/army-mount-contract.dom.test.mts": {
     "evidence": "tests/quality/vitest-settings.mts (montage DOM du devis d’armée et de son panneau)",
     "owner": "quality",
@@ -14081,11 +14076,6 @@
   },
   "tests/quality/skill-tree-subtitle.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/spell-names.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
@@ -23344,7 +23334,7 @@
   "tests/quality/node-fixture.mts": {
     "role": "active_test",
     "owner": "test-fixtures",
-    "evidence": "Validation des objets lus par les tests Node, couverte par node-fixture-guards.test.mts et les trois suites."
+    "evidence": "Validation des objets lus par les tests Node, couverte par node-fixture-guards.test.mts et les suites Node."
   },
   "tests/quality/node-fixture-guards.test.mts": {
     "role": "active_test",
@@ -23365,5 +23355,80 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Rejeu Node avant et après conversion vers tests/era-henchmen-battle-outcomes.test.mts."
+  },
+  "tests/era-mithril-source-options.test.mts": {
+    "evidence": "Rejeu Node, 127 assertions identiques y compris au chargement.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-mithril-source-options.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "c8a86e3ff98dcd26aa4bbd1ca49d1ae762b3f9e231bd36359a726b171dbc12ae",
+      "candidateSha256": "7018feba3f291e08487275ebc5fc7a9c37a5843abb553395e37dda11aa758364",
+      "tests": 1,
+      "assertionTraceSha256": "fdf5e5d88f4407e43f9bd11a1ddfa475999950e1c8267f577136424ee6de00c5"
+    }
+  },
+  "tests/era-mithril-random.test.mts": {
+    "evidence": "Rejeu Node, 124 assertions identiques y compris au chargement.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-mithril-random.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "9bf12ba052de04df36a7ad9cfb228d95d8fcc5b299a1cf33a89cdd342ca5e422",
+      "candidateSha256": "1f5fd6d3a20849526fc752d31050df84e610bd0eb537b8dabe2f695ddfde79d6",
+      "tests": 1,
+      "assertionTraceSha256": "ff256a3beb20e9dc4c085e6f85d6fe576bac2148cd8630950db78a676d89544d"
+    }
+  },
+  "tests/era-adventure-fear.test.mts": {
+    "evidence": "Rejeu Node, 9 assertions identiques y compris au chargement.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-adventure-fear.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "338762ef3fc864cedd3d375375c7d7493c2cb6d5ef1e3974f48f9afa8c0e8207",
+      "candidateSha256": "080af4e3f5e2b8e6cc04d0a2731baf7bf17ca571a35fc83423523bbd8e496500",
+      "tests": 1,
+      "assertionTraceSha256": "0fa75432cd97b273ea700c596f3f8a973741b138ae62195d8318898f62d99f27"
+    }
+  },
+  "tests/era-mithril-source-options.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-mithril-source-options.test.mts."
+  },
+  "tests/era-mithril-random.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-mithril-random.test.mts."
+  },
+  "tests/era-adventure-fear.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-adventure-fear.test.mts."
+  },
+  "tests/quality/spell-names.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 7 cas et 20 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/spell-names.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "d2344bbbbda081d56e2811384c36be00747eed83fbb2f2c91497bcf094d870db",
+      "candidateSha256": "74ed72ff325cd20dc16bc73f6bd603aa4d1350a441059aa88641c3a05c0c01be",
+      "tests": 7,
+      "assertionTraceSha256": "77216bea45dcaf25446de33574f166905e449d2f90ec9beb2201f9ca57a3a0de"
+    }
+  },
+  "tests/quality/advanced-classes-locales.test.mts": {
+    "evidence": "Rejeu Vitest avec 2 cas et 80 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/advanced-classes-locales.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "5a0ef37b21051c22760701ae66e5bdd6206543ac6cedc65e38ea19cf7e9184f0",
+      "candidateSha256": "e7a3c4598f61f2198e6e934370a6c655e6a469e193dd91efe4361ae2caa38116",
+      "tests": 2,
+      "assertionTraceSha256": "e8474f33b0bcef8870586ec5bff8281859225456a8fa29a23204ec4bddc98f2e"
+    }
   }
 }

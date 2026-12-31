@@ -212,7 +212,14 @@ function requiredValueEdits(
   return [strip, ...inlined]
 }
 
-const FIXTURE_MODULE = './quality/node-fixture.mts'
+function fixtureModule(target: string): string | undefined {
+  if (ROOT_NODE_TEST.test(target)) {
+    return './quality/node-fixture.mts'
+  }
+
+  return QUALITY_TEST.test(target) ? './node-fixture.mts' : undefined
+}
+
 const FIXTURE_GUARD = 'requireFixture'
 
 function parsedFixture(call: RequiredCall): boolean {
@@ -244,7 +251,8 @@ function fixtureEdits(
   target: string,
   insideAssertion: (node: Node) => boolean,
 ): GuardEdit[] {
-  if (!ROOT_NODE_TEST.test(target)) {
+  const modulePath = fixtureModule(target)
+  if (!modulePath) {
     return []
   }
 
@@ -253,8 +261,7 @@ function fixtureEdits(
   )
   const guards = declarations.filter(
     (statement) =>
-      requiredImport(statement, FIXTURE_MODULE, FIXTURE_GUARD) ===
-      FIXTURE_GUARD,
+      requiredImport(statement, modulePath, FIXTURE_GUARD) === FIXTURE_GUARD,
   )
   const [declaration] = guards
   const singleGuard = guards.length === 1 && declaration

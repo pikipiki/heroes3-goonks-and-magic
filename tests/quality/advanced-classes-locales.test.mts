@@ -5,9 +5,20 @@ import {
   careerChoiceName,
 } from '../../web/advanced-classes-locales.mjs'
 
+import { requireFixture } from './node-fixture.mts'
+import type { NodeFixtureJson } from './node-fixture.types.mts'
+
+declare const JSON: NodeFixtureJson
+
 const content = new URL('../../mod/tum-era/content/', import.meta.url)
 
-const read = (file) => JSON.parse(readFileSync(new URL(file, content), 'utf8'))
+const read: (
+  file: string,
+) => Record<string, string | { text: { name: string } }> = (file: string) =>
+  requireFixture(
+    JSON.parse(readFileSync(new URL(file, content), 'utf8')),
+    'classLabels',
+  )
 
 const prefix = 'tum-era.commander.role.'
 
@@ -17,11 +28,14 @@ it.each([
 ])('matches the native %s career and artefact labels', (language, french) => {
   const careers = read(`translation/tum-era-ui-${language}.json`)
 
-  const messages = JSON.parse(
-    readFileSync(
-      new URL(`../../src/i18n/${french ? 'fr' : 'en'}.json`, import.meta.url),
-      'utf8',
+  const messages = requireFixture(
+    JSON.parse(
+      readFileSync(
+        new URL(`../../src/i18n/${french ? 'fr' : 'en'}.json`, import.meta.url),
+        'utf8',
+      ),
     ),
+    'phrases',
   )
 
   expect(messages['progression.career']).toBe(careers[prefix + 'title'])
@@ -42,8 +56,16 @@ it.each([
   const frenchNames = read('translation/acm-class-artifacts-french.json')
 
   for (const [key, artifact] of Object.entries(artifacts)) {
+    if (typeof artifact !== 'object') {
+      throw new Error('Missing artifact details')
+    }
+
     const name = artifact.text.name
     const translated = frenchNames[`artifact.tum-era.${key}.name`]
+
+    if (typeof translated !== 'string') {
+      throw new Error('Missing artifact name')
+    }
 
     expect(artifactPieceName(french ? name : translated, french)).toBe(
       french ? translated : name,

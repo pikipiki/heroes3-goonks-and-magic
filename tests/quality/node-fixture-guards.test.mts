@@ -76,3 +76,26 @@ it('does not strip wrappers around other calls', () => {
 
   expect(guardedMigrationDifference(source, altered, TARGET)).toBeDefined()
 })
+
+it('accepts a translation dictionary without changing the parsed object', () => {
+  const phrases = { spell: 'Magic Arrow' }
+
+  expect(requireFixture(phrases, 'phrases')).toBe(phrases)
+  expect(() => requireFixture({ spell: 42 }, 'phrases')).toThrow(
+    'Invalid test fixture',
+  )
+})
+
+it('requires the local fixture module when replaying a Vitest suite', () => {
+  const target = 'tests/quality/spell-names.dom.test.mts'
+  const local = VALID.replace(
+    './quality/node-fixture.mts',
+    './node-fixture.mts',
+  )
+  const changed = local.replace('assert.equal', 'assert.notEqual')
+
+  expect(guardedMigrationDifference(BEFORE, local, target)).toBeUndefined()
+  expect(guardedMigrationDifference(BEFORE, VALID, target)).toBeDefined()
+  expect(guardedMigrationDifference(BEFORE, changed, target)).toBeDefined()
+  expect(guardedMigrationDifference(BEFORE, local, TARGET)).toBeDefined()
+})
