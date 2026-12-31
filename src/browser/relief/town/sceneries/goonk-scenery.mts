@@ -17,10 +17,10 @@ export const GOONK_SCENERY: TownScenery = {
     dwelling6: { middle: 795, foot: 1165, scale: 1.15 },
     stable: { middle: 170, foot: 1300, scale: 1.65 },
     grail: { middle: 475, foot: 1335, scale: 1.9 },
-    dwelling8: { middle: 800, foot: 1372, scale: 0.95 },
+    dwelling8: { middle: 800, foot: 1338, scale: 0.95 },
     lighthouse: { middle: 500, foot: 1470, scale: 1.7 },
     dwelling3: { middle: 220, foot: 1475, scale: 1.45 },
-    dwelling1: { middle: 770, foot: 1525, scale: 1.2 },
+    dwelling1: { middle: 770, foot: 1488, scale: 1.2 },
   },
   lamps: {
     hall: { x: 0.5, y: 0.2, reach: 240 },

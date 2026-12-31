@@ -3864,8 +3864,8 @@ restent à passer. Prochaine action : contrôles GitHub, publication, ville Goon
 Ville Goonk en 3D : `prepare-sheets.py goonk` lit les dessins du mod
 (`mod/goonk/`) et le paysage `portrait-v2.webp`. Il retire le morceau d’un autre
 dessin resté au-dessus de la guilde des mages et de la demeure de niveau 7. Les
-19 emplacements sont dans `goonk-scenery.mts`. Essayée avec le vrai peintre de
-ville sur le Mac, pas encore dans une partie.
+19 emplacements sont dans `goonk-scenery.mts`. Essayée dans une vraie partie
+sur le Mac : ouverture directe en 3D, et la taverne s’ouvre au toucher.
 
 Le premier précontrôle du combat ([52900292560](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52900292560))
 a refusé deux modules sans couverture complète, `battle-vertical` et
