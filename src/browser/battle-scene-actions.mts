@@ -1,10 +1,14 @@
 import { contextualBattleAction } from './battle-action.mjs'
+import { battleAim } from './battle-aim.mjs'
 import { canInspectBattle } from './battle-inspection.mjs'
+import { spellOneClick } from './battle-preferences.mjs'
+import { getLanguage, translate } from './i18n.mjs'
+import { canCancelSpell, spellTargetCell } from './spell-targeting.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
+
 import type { BattleCapabilities } from './battle-phase.mjs'
 import type { BattlePoint, BattleState } from './battle-state.mjs'
-import { translate } from './i18n.mjs'
 import type { SceneAction, Wording } from './scene-action.mjs'
-import { canCancelSpell } from './spell-targeting.mjs'
 
 export interface HeroMagicState {
   readonly canWait?: boolean
@@ -83,8 +87,36 @@ function cannotCast({ state, capabilities, spellPending }: BattleActionsView) {
   )
 }
 
+function spellActions(view: BattleActionsView): readonly SceneAction[] {
+  const { state, selectedPoint, spellPending } = view
+  const cell = selectedPoint && spellTargetCell(state, selectedPoint)
+  const isReady = cell?.spellTarget === true && !spellPending
+  const targets = {
+    action: 'targets',
+    label: readMessage('battleAim.targets', getLanguage()),
+    disabled: spellPending,
+  }
+  const confirm = {
+    action: 'battle-spell-confirm',
+    label: readMessage('battleAim.confirm', getLanguage()),
+    disabled: !isReady,
+  }
+
+  return [mainAction(view), targets, confirm]
+}
+
+function keepLanguage(button: SceneAction): SceneAction {
+  return { ...button, keepLanguage: true }
+}
+
 export function battleActions(view: BattleActionsView): readonly SceneAction[] {
   const { state, capabilities, spellPending, wording } = view
+  const isAimed = battleAim.isShown() && !spellOneClick()
+
+  if (isAimed && canCancelSpell(state)) {
+    return spellActions(view).map(keepLanguage)
+  }
+
   const waited = state.canWait === false
   const cannotHold =
     !(capabilities.combatReady || capabilities.targeting) || spellPending
@@ -119,5 +151,5 @@ export function battleActions(view: BattleActionsView): readonly SceneAction[] {
     },
   ]
 
-  return buttons.map((button) => ({ ...button, keepLanguage: true }))
+  return buttons.map(keepLanguage)
 }

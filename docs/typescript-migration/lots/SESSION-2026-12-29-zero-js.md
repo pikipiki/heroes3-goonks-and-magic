@@ -4948,3 +4948,13 @@ Demande de Franky du 31 décembre, 18 h 40 UTC : la 3D doit suivre les réglages
 - [Contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53031749369) sur `165b9f090`, couverture épinglée. Il couvre aussi les sorts en volume et l'écran noir. Reste : publication et vérification en ligne.
 
 Sorts en volume, écran noir et clics publiés : [Pages verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53034617331) sur `6df0c38fd`, 762 fichiers servis identiques. Combat 3D vu sur le site en ligne, sans écran vide. Essai iPhone simulé : [exécution](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53037858940). Un essai sur le site doit autoriser le service worker, sinon le jeu ne démarre pas. Reste : avis de Franky sur un vrai P30 Pro.
+
+## Sorts bloqués en 3D
+
+Signalé par Franky le 31 décembre à 21 h 31 UTC : le deuxième toucher sur l'ennemi ne lançait aucun sort, et il manquait un bouton pour confirmer.
+
+- Cause : le deuxième toucher était comparé à `previous`, vide pendant la visée d'un sort. Le sort restait donc au premier toucher. L'attaque d'un rempart avait le même défaut.
+- `battle-point-choice.mts` compare maintenant au point affiché par `battle-aim.mts` (`isAimedAt`, `keepAimed`). Un doigt posé un peu à côté garde la cible visée.
+- Pendant la visée en deux touchers, la barre montre « Annuler le sort », « Cibles » et « Confirmer » à la place de « Plus ». « Confirmer » reste grisé sans cible.
+- Vu dans le vrai jeu, en portrait : Boule de feu lancée au deuxième toucher, puis par « Confirmer ». Mana de 900 à 885, pertes ennemies affichées.
+- Reste : contrôle complet sur GitHub, publication. Puis la carte vide après une perte de mémoire graphique, les ralentissements sur P30 Pro et le retour en 2D.

@@ -11,6 +11,7 @@ import { createStateStore } from './engine/state-store.mjs'
 const HOVER = 0
 const FINGER = 24
 const SAME_UNIT = 16
+const SAME_CELL = 30
 const CANCELLED = { kind: 'aimed', point: null }
 const HIDDEN = {
   isShown: false,
@@ -98,6 +99,15 @@ export function createBattleAim(hover = hoverEngine) {
   function isShown() {
     return shown.isShown
   }
+  function isAimedAt(point) {
+    const { point: aimed } = shown
+    return aimed?.x === point.x && aimed.y === point.y
+  }
+  function keepAimed(point) {
+    const aimed = shown.point ?? point
+    const distance = Math.hypot(aimed.x - point.x, aimed.y - point.y)
+    return distance < SAME_CELL ? aimed : point
+  }
   function step(distance) {
     const { sides, rank } = source.read() ?? { sides: [], rank: 0 }
     chooseRank((rank + distance + sides.length) % sides.length)
@@ -122,6 +132,8 @@ export function createBattleAim(hover = hoverEngine) {
     follow,
     rest,
     isShown,
+    isAimedAt,
+    keepAimed,
     choose,
     lead,
     step,

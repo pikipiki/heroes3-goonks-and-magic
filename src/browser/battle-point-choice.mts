@@ -79,28 +79,22 @@ function isTouched(unit: BattleUnit, point: BattlePoint, vertical: boolean) {
   )
 }
 
-function needsSecondTap(
-  previous: BattlePoint | null | undefined,
-  target: BattlePoint,
-  oneClick: boolean,
-): boolean {
-  const isRepeated = previous?.x === target.x && previous.y === target.y
-
-  return battleAim.isShown() && !oneClick && !isRepeated
+function needsSecondTap(target: BattlePoint, oneClick: boolean): boolean {
+  return battleAim.isShown() && !oneClick && !battleAim.isAimedAt(target)
 }
 
 function chooseSpellPoint(
-  { state, previous }: BattlePointView,
+  state: BattleState,
   point: BattlePoint,
 ): BattlePointChoice {
-  const cell = spellTargetCell(state, point)
+  const cell = spellTargetCell(state, battleAim.keepAimed(point))
   if (!cell) return { kind: 'aimed', point: null, notice: notices.spell }
 
   const target = { x: cell.x, y: cell.y }
   if (cell.spellTarget !== true || !Number.isInteger(cell.hex))
     return { kind: 'aimed', point: target }
 
-  if (needsSecondTap(previous, target, spellOneClick())) {
+  if (needsSecondTap(target, spellOneClick())) {
     const notice = readMessage('battleAim.secondTap', getLanguage())
 
     return { kind: 'aimed', point: target, notice }
@@ -145,7 +139,7 @@ function chooseUnitOrCell(
   const moving = !attacksWall && (!unit || unit.stackId === state.activeStack)
   const confirmed =
     !!previous && previous.x === selected.x && previous.y === selected.y
-  const isAiming = !moving && needsSecondTap(previous, selected, oneClick)
+  const isAiming = !moving && needsSecondTap(selected, oneClick)
   const action = contextualBattleAction(state, selected)
   const isWalking = moving && !oneClick && !confirmed
   if (!action.enabled || isAiming || isWalking)
@@ -180,7 +174,7 @@ export function chooseBattlePoint(view: BattlePointView): BattlePointChoice {
     isTouched(candidate, point, vertical),
   )
   const place = unit && { x: unit.x, y: unit.y }
-  if (state.spellTargeting) return chooseSpellPoint(view, place ?? point)
+  if (state.spellTargeting) return chooseSpellPoint(state, place ?? point)
 
   if (state.tacticsMode && unit && place)
     return unit.enemy ? ignored : { kind: 'pressed', point: place }

@@ -20,6 +20,7 @@ import type { BattlePoint, BattleState } from './battle-state.mjs'
 const HOVER = 0
 const FINGER = 24
 const SAME_UNIT = 16
+const SAME_CELL = 30
 const CANCELLED: BattlePointChoice = { kind: 'aimed', point: null }
 const HIDDEN: ShownDuel = {
   isShown: false,
@@ -146,6 +147,19 @@ export function createBattleAim(hover = hoverEngine): BattleAimTool {
     return shown.isShown
   }
 
+  function isAimedAt(point: BattlePoint): boolean {
+    const { point: aimed } = shown
+
+    return aimed?.x === point.x && aimed.y === point.y
+  }
+
+  function keepAimed(point: BattlePoint): BattlePoint {
+    const aimed = shown.point ?? point
+    const distance = Math.hypot(aimed.x - point.x, aimed.y - point.y)
+
+    return distance < SAME_CELL ? aimed : point
+  }
+
   function step(distance: number): void {
     const { sides, rank } = source.read() ?? { sides: [], rank: 0 }
 
@@ -183,6 +197,8 @@ export function createBattleAim(hover = hoverEngine): BattleAimTool {
     follow,
     rest,
     isShown,
+    isAimedAt,
+    keepAimed,
     choose,
     lead,
     step,

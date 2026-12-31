@@ -23,7 +23,14 @@ const spellPresses = (options) => {
     closeSheet()
     order(send)
   }
+  function confirmSpell() {
+    const point = options.getSelected()
+    if (point && canCancelSpell(getState())) {
+      options.choosePoint(point)
+    }
+  }
   return {
+    'battle-spell-confirm': confirmSpell,
     'battle-magic': () => {
       const state = getState()
       if (canCancelSpell(state)) options.cancelSpell()
