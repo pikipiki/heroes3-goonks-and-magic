@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { anonymousProof } from './anonymous-coverage.mjs'
+import { anonymousProof } from './anonymous-coverage.mts'
 const f = (functionName: string, startOffset: number, endOffset: number) => ({
   functionName,
   isBlockCoverage: true,

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
-import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mjs'
+import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mts'
 
 import type { Buffer } from 'node:buffer'
 import type { Page } from 'playwright'

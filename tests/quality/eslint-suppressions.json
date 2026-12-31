@@ -1,5 +1,5 @@
 {
-  "docs/design-prototypes/material3/build.mjs": {
+  "docs/design-prototypes/material3/build.mts": {
     "id-length": {
       "count": 3
     }
@@ -536,7 +536,7 @@
       "count": 2
     }
   },
-  "scripts/era-bridge/cli.mjs": {
+  "scripts/era-bridge/cli.mts": {
     "id-length": {
       "count": 1
     }
@@ -1758,7 +1758,7 @@
       "count": 6
     }
   },
-  "tests/era-bridge-artifact-importer.test.mjs": {
+  "tests/era-bridge-artifact-importer.test.mts": {
     "id-length": {
       "count": 12
     }
@@ -1783,12 +1783,12 @@
       "count": 22
     }
   },
-  "tests/era-bridge-cli.test.mjs": {
+  "tests/era-bridge-cli.test.mts": {
     "id-length": {
       "count": 3
     }
   },
-  "tests/era-bridge-creature-properties.test.mjs": {
+  "tests/era-bridge-creature-properties.test.mts": {
     "id-length": {
       "count": 13
     }
@@ -1868,7 +1868,7 @@
       "count": 12
     }
   },
-  "tests/era-campaign-era3-calls.test.mjs": {
+  "tests/era-campaign-era3-calls.test.mts": {
     "id-length": {
       "count": 7
     }
@@ -1888,17 +1888,17 @@
       "count": 6
     }
   },
-  "tests/era-campaign-legacy.test.mjs": {
+  "tests/era-campaign-legacy.test.mts": {
     "id-length": {
       "count": 11
     }
   },
-  "tests/era-campaign-local-arrays.test.mjs": {
+  "tests/era-campaign-local-arrays.test.mts": {
     "id-length": {
       "count": 11
     }
   },
-  "tests/era-campaign-locals.test.mjs": {
+  "tests/era-campaign-locals.test.mts": {
     "id-length": {
       "count": 12
     }
@@ -1933,7 +1933,7 @@
       "count": 2
     }
   },
-  "tests/era-campaign-skill-levels.test.mjs": {
+  "tests/era-campaign-skill-levels.test.mts": {
     "id-length": {
       "count": 10
     }
@@ -1958,7 +1958,7 @@
       "count": 12
     }
   },
-  "tests/era-campaign-structured.test.mjs": {
+  "tests/era-campaign-structured.test.mts": {
     "id-length": {
       "count": 15
     }
@@ -2048,12 +2048,12 @@
       "count": 6
     }
   },
-  "tests/era-crystal-experience.test.mjs": {
+  "tests/era-crystal-experience.test.mts": {
     "id-length": {
       "count": 20
     }
   },
-  "tests/era-death-blow-contract.test.mjs": {
+  "tests/era-death-blow-contract.test.mts": {
     "id-length": {
       "count": 10
     }
@@ -2063,7 +2063,7 @@
       "count": 1
     }
   },
-  "tests/era-dragon-eyes275-276.test.mjs": {
+  "tests/era-dragon-eyes275-276.test.mts": {
     "id-length": {
       "count": 6
     }
@@ -2088,12 +2088,12 @@
       "count": 22
     }
   },
-  "tests/era-dwelling-extra-services.test.mjs": {
+  "tests/era-dwelling-extra-services.test.mts": {
     "id-length": {
       "count": 14
     }
   },
-  "tests/era-dwelling-flat-health.test.mjs": {
+  "tests/era-dwelling-flat-health.test.mts": {
     "id-length": {
       "count": 5
     }
@@ -2118,7 +2118,7 @@
       "count": 3
     }
   },
-  "tests/era-experience-magic-reduction.test.mjs": {
+  "tests/era-experience-magic-reduction.test.mts": {
     "id-length": {
       "count": 5
     }
@@ -2133,7 +2133,7 @@
       "count": 8
     }
   },
-  "tests/era-fortress-counterstrikes.test.mjs": {
+  "tests/era-fortress-counterstrikes.test.mts": {
     "id-length": {
       "count": 17
     }
@@ -2403,7 +2403,7 @@
       "count": 2
     }
   },
-  "tests/era-opening-summons.test.mjs": {
+  "tests/era-opening-summons.test.mts": {
     "id-length": {
       "count": 4
     }
@@ -2538,7 +2538,7 @@
       "count": 5
     }
   },
-  "tests/era-source-experience-defaults.test.mjs": {
+  "tests/era-source-experience-defaults.test.mts": {
     "id-length": {
       "count": 16
     }
@@ -2573,7 +2573,7 @@
       "count": 14
     }
   },
-  "tests/era-source-xp-cache14.test.mjs": {
+  "tests/era-source-xp-cache14.test.mts": {
     "id-length": {
       "count": 16
     }
@@ -2613,7 +2613,7 @@
       "count": 8
     }
   },
-  "tests/era-spring-spirit.test.mjs": {
+  "tests/era-spring-spirit.test.mts": {
     "id-length": {
       "count": 6
     }
@@ -2633,7 +2633,7 @@
       "count": 8
     }
   },
-  "tests/era-templar-caster.test.mjs": {
+  "tests/era-templar-caster.test.mts": {
     "id-length": {
       "count": 15
     }
@@ -2678,7 +2678,7 @@
       "count": 3
     }
   },
-  "tests/faction-hd-portraits.test.mjs": {
+  "tests/faction-hd-portraits.test.mts": {
     "id-length": {
       "count": 1
     },
@@ -2709,12 +2709,12 @@
       "count": 17
     }
   },
-  "tests/goonk-anatomy.test.mjs": {
+  "tests/goonk-anatomy.test.mts": {
     "id-length": {
       "count": 7
     }
   },
-  "tests/goonk-animation.test.mjs": {
+  "tests/goonk-animation.test.mts": {
     "id-length": {
       "count": 5
     },
@@ -2727,7 +2727,7 @@
       "count": 2
     }
   },
-  "tests/goonk-hero-portraits.test.mjs": {
+  "tests/goonk-hero-portraits.test.mts": {
     "id-length": {
       "count": 3
     }
@@ -2737,7 +2737,7 @@
       "count": 18
     }
   },
-  "tests/goonk-progression.test.mjs": {
+  "tests/goonk-progression.test.mts": {
     "id-length": {
       "count": 14
     }
@@ -3031,17 +3031,17 @@
       "count": 36
     }
   },
-  "tests/source-level8-visuals.test.mjs": {
+  "tests/source-level8-visuals.test.mts": {
     "id-length": {
       "count": 6
     }
   },
-  "tests/source35-data.test.mjs": {
+  "tests/source35-data.test.mts": {
     "id-length": {
       "count": 11
     }
   },
-  "tests/spell-icons.test.mjs": {
+  "tests/spell-icons.test.mts": {
     "id-length": {
       "count": 1
     }
@@ -3069,7 +3069,7 @@
       "count": 12
     }
   },
-  "tests/touch-geometry.test.mjs": {
+  "tests/touch-geometry.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -3087,12 +3087,12 @@
       "count": 8
     }
   },
-  "tests/towns-stabilization.test.mjs": {
+  "tests/towns-stabilization.test.mts": {
     "id-length": {
       "count": 16
     }
   },
-  "tests/tum-content-links.test.mjs": {
+  "tests/tum-content-links.test.mts": {
     "id-length": {
       "count": 1
     }
@@ -9975,7 +9975,7 @@
       "count": 2
     }
   },
-  "tests/era-campaign-native-compiler.test.mjs": {
+  "tests/era-campaign-native-compiler.test.mts": {
     "id-length": {
       "count": 11
     }
@@ -9995,7 +9995,7 @@
       "count": 1
     }
   },
-  "tests/tum.test.mjs": {
+  "tests/tum.test.mts": {
     "id-length": {
       "count": 13
     }

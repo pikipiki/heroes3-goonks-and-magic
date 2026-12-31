@@ -14,7 +14,7 @@ export const RULE_TARGETS=Object.freeze([
   'tests/quality/no-hidden-native-template.mts',
   'tests/quality/no-hidden-native-ui.mts',
   'tests/quality/no-hidden-react-ui.mjs',
-  'tests/quality/restrict-identifier.mjs',
+  'tests/quality/restrict-identifier.mts',
   'tests/quality/test-interaction-policy.mjs',
   'tests/quality/visual/report.mjs',
   'tests/quality/visual/tooling-graph.mjs',
@@ -25,8 +25,8 @@ export const RULE_TARGETS=Object.freeze([
   'tests/quality/visual/matrix-plan.mjs',
   'tests/quality/visual/inspect.mjs',
   'tests/quality/visual/ci-impact.mjs',
-  'tools/migration-harness/child-coverage-merge/anonymous-coverage.mjs',
-  'tools/migration-harness/child-coverage-merge/eslint-config-alias.mjs',
+  'tools/migration-harness/child-coverage-merge/anonymous-coverage.mts',
+  'tools/migration-harness/child-coverage-merge/eslint-config-alias.mts',
   'tests/quality/visual/planner.mjs',
 ])
 const metrics=['lines','statements','functions','branches']

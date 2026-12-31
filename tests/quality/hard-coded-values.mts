@@ -5,37 +5,43 @@ import { countedFiles, reportCounts } from './browser-signals.mjs'
 import type { Rule } from 'eslint'
 
 export const valueBaseline = 'tests/quality/hard-coded-value-baseline.json'
-const typedSource = /(?<!\.d)\.mts$/u
-const plainNumbers = new Set([0, 1, 2])
-const webAddress = /https?:\/\/(?!www\.w3\.org\/)/u
-const functionType =
+const TYPED_SOURCE = /(?<!\.d)\.mts$/u
+const PLAIN_NUMBERS = new Set([0, 1, 2])
+const WEB_ADDRESS = /https?:\/\/(?!www\.w3\.org\/)/u
+const FUNCTION_TYPE =
   /^(?:FunctionDeclaration|FunctionExpression|ArrowFunctionExpression)$/u
 const linter = new Linter()
 
-const isHardCoded = (value: unknown): boolean =>
+const isHardCoded: (value: unknown) => boolean = (value) =>
   typeof value === 'number'
-    ? !plainNumbers.has(value)
-    : typeof value === 'string' && webAddress.test(value)
+    ? !PLAIN_NUMBERS.has(value)
+    : typeof value === 'string' && WEB_ADDRESS.test(value)
 
-const isNamedConstant = (
+const isNamedConstant: (
   ancestors: readonly { type: string; kind?: string }[],
-): boolean =>
+) => boolean = (ancestors) =>
   ancestors.some(({ kind }) => kind === 'const') &&
-  !ancestors.some(({ type }) => functionType.test(type))
+  !ancestors.some(({ type }) => FUNCTION_TYPE.test(type))
 
 const namedValues: Rule.RuleModule = {
   meta: { type: 'problem', schema: [], messages: { value: 'Name this value' } },
   create(context: Rule.RuleContext): Rule.RuleListener {
     const check = (node: Rule.Node, value: unknown): void => {
-      if (!isHardCoded(value)) return
+      if (!isHardCoded(value)) {
+        return
+      }
+
       const ancestors = context.sourceCode.getAncestors(node)
+
       if (
         ancestors.some(({ type }: { type: string }) => type === 'TSLiteralType')
       )
         return
+
       if (!isNamedConstant(ancestors))
         context.report({ node, messageId: 'value' })
     }
+
     return {
       Literal: (node) => check(node, node.value),
       TemplateElement: (node) => check(node, node.value.raw),
@@ -59,11 +65,12 @@ export function countHardCodedValues(source: string, filePath: string): number {
   )
   const broken = messages.find(({ fatal }) => fatal)
   if (broken) throw new Error(`${filePath}: ${broken.message}`)
+
   return messages.filter(({ ruleId }) => ruleId).length
 }
 
 export const currentHardCodedValues = (): Record<string, number> =>
-  countedFiles('src', countHardCodedValues, typedSource)
+  countedFiles('src', countHardCodedValues, TYPED_SOURCE)
 
 export const reportHardCodedValues = (
   options: readonly string[],

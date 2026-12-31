@@ -1,13 +1,13 @@
 import { PNG } from 'pngjs'
 import { expect, test } from 'vitest'
-import { compareStorybookPixels } from './storybook-pixels.mjs'
+import { compareStorybookPixels } from './storybook-pixels.mts'
 import {
   isAntialiasingPixel,
   isWithinTolerance,
   largestCluster,
   toleratedClusterSize,
   toleratedPixelBudget,
-} from './visual/pixel-tolerance.mjs'
+} from './visual/pixel-tolerance.mts'
 
 const dark = [20, 20, 20, 255]
 const light = [240, 240, 240, 255]

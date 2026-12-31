@@ -4,6 +4,7 @@ import { localeSession } from '../../web/locale-state.mjs'
 import { sendState } from './mobile-fixtures.mts'
 import { closeGame, openGame } from './mobile-game-fixtures.mts'
 
+import type { MockInstance } from 'vitest'
 import type { GameFixture } from './mobile-game-fixtures.mts'
 
 let environment: GameFixture['env']
@@ -21,7 +22,7 @@ it('keeps the mobile menu and hero sheet usable when their optional art cannot b
     import.meta.url,
   ).href
 
-  const failOptionalArt = () =>
+  const failOptionalArt: () => MockInstance<HTMLImageElement['decode']> = () =>
     vi.spyOn(HTMLImageElement.prototype, 'decode').mockImplementation(function (
       this: HTMLImageElement,
     ): Promise<void> {

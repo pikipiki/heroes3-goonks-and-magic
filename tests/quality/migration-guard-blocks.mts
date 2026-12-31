@@ -1,6 +1,9 @@
 import typescript from 'typescript'
 
-import type { Expression, IfStatement } from 'typescript'
+import { sameErasedModule } from './check-erased-module.mts'
+import { identifiers, importedNodeAssert } from './migration-guard-imports.mts'
+
+import type { Expression, IfStatement, Node } from 'typescript'
 
 import type { GuardEdit } from './migration-guard-aliases.types.mts'
 
@@ -142,4 +145,205 @@ export function guardedDeclarationEdits(
   }
 
   return edits
+}
+
+const CONFIG_TEST =
+  'tools/migration-harness/native-coverage-fixtures/generic-vitest-config-native.test.mts'
+const SETTINGS = '../../../tests/quality/vitest.config.mts'
+const PROJECT_CHECK = `!config.test.projects.every(project =>
+  typeof project === 'object' && project !== null &&
+  'test' in project && project.test !== undefined)`
+
+export function checksInlineProjects(
+  expression: Expression,
+  target: string,
+): boolean {
+  if (
+    target !== CONFIG_TEST ||
+    !typescript.isPrefixUnaryExpression(expression)
+  ) {
+    return false
+  }
+
+  const source = expression.getSourceFile()
+  const names = identifiers(source, 'config')
+  const [binding, ...references] = names
+  if (!binding || !typescript.isImportClause(binding.parent)) {
+    return false
+  }
+
+  const clause = binding.parent
+  const path = clause.parent.moduleSpecifier
+  const direct = clause.name === binding && !clause.isTypeOnly
+  const trusted = typescript.isStringLiteral(path) && path.text === SETTINGS
+  if (!direct || !trusted) {
+    return false
+  }
+
+  for (const name of references) {
+    const parent = name.parent
+    if (
+      !typescript.isPropertyAccessExpression(parent) ||
+      parent.expression !== name
+    ) {
+      return false
+    }
+  }
+
+  return sameErasedModule(PROJECT_CHECK, expression.getText(source))
+}
+
+export function ordinaryError(expression: Expression): boolean {
+  if (!typescript.isNewExpression(expression)) {
+    return false
+  }
+
+  const { expression: constructor, arguments: args } = expression
+  const [message] = args ?? []
+  const hasMessage = args?.length === 1 && message !== undefined
+  const nativeError =
+    typescript.isIdentifier(constructor) && constructor.text === 'Error'
+
+  const literalMessage = hasMessage && typescript.isStringLiteral(message)
+
+  return nativeError && literalMessage
+}
+
+function checkedTuple(
+  name: string,
+  condition: Expression,
+  member: Expression,
+): boolean {
+  if (
+    !typescript.isBinaryExpression(condition) ||
+    !typescript.isArrayLiteralExpression(member)
+  ) {
+    return false
+  }
+
+  const field = condition.left
+  if (
+    !typescript.isPropertyAccessExpression(field) ||
+    typescript.isOptionalChain(field)
+  ) {
+    return false
+  }
+
+  const owner = field.expression.getText() === name
+  const absent = sameErasedModule(
+    field.getText() + ' === undefined',
+    condition.getText(),
+  )
+  if (!owner || !absent) {
+    return false
+  }
+
+  const [keyField, fallback] = member.elements
+  const missingField = !keyField || !fallback
+  if (missingField || member.elements.length !== 2) {
+    return false
+  }
+
+  const keyRead =
+    typescript.isPropertyAccessExpression(keyField) &&
+    keyField.expression.getText() === name
+  if (!keyRead || !typescript.isBinaryExpression(fallback)) {
+    return false
+  }
+
+  const coalesced =
+    fallback.operatorToken.kind === typescript.SyntaxKind.QuestionQuestionToken
+
+  return (
+    coalesced &&
+    [fallback.left, fallback.right].every((access) => {
+      if (
+        !typescript.isPropertyAccessExpression(access) ||
+        typescript.isOptionalChain(access)
+      ) {
+        return false
+      }
+
+      return access.expression.getText() === field.getText()
+    })
+  )
+}
+
+export function checksMappedRecord(
+  guard: IfStatement,
+  target: string,
+  insideAssertion: (node: Node) => boolean,
+): boolean {
+  const block = guard.parent
+  if (!typescript.isBlock(block) || block.statements[0] !== guard) {
+    return false
+  }
+
+  const arrow = block.parent
+  if (!typescript.isArrowFunction(arrow) || arrow.parameters.length !== 1) {
+    return false
+  }
+
+  const [parameter] = arrow.parameters
+  const condition = guard.expression
+  if (!parameter || !typescript.isIdentifier(parameter.name)) {
+    return false
+  }
+
+  const simple = !parameter.initializer && !parameter.dotDotDotToken
+  const name = parameter.name.getText()
+  if (!simple) {
+    return false
+  }
+
+  const [, returned] = block.statements
+  if (block.statements.length !== 2 || !returned) {
+    return false
+  }
+
+  if (!typescript.isReturnStatement(returned)) {
+    return false
+  }
+
+  const member = returned.expression
+  if (!member) {
+    return false
+  }
+
+  const directRead =
+    typescript.isPropertyAccessExpression(member) &&
+    !typescript.isOptionalChain(member) &&
+    member.expression.getText() === name
+  const direct = directRead
+    ? sameErasedModule(name + ' === null', condition.getText())
+    : checkedTuple(name, condition, member)
+  const mapping = arrow.parent
+  if (!direct || !typescript.isCallExpression(mapping)) {
+    return false
+  }
+
+  const method = mapping.expression
+  if (
+    !typescript.isPropertyAccessExpression(method) ||
+    method.name.text !== 'map'
+  ) {
+    return false
+  }
+
+  const assertion = mapping.parent
+  if (
+    !typescript.isCallExpression(assertion) ||
+    assertion.arguments[0] !== mapping
+  ) {
+    return false
+  }
+
+  const strict = assertion.expression.getText() === 'assert.deepEqual'
+  const statement = typescript.isExpressionStatement(assertion.parent)
+  const standalone = statement && !insideAssertion(assertion)
+  const directAssertion = strict && standalone
+  const nodeTest = /^tests\/[\w-]+\.test\.mts$/u.test(target)
+  const trusted = nodeTest && importedNodeAssert(guard.getSourceFile())
+
+  return directAssertion && trusted
 }

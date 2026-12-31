@@ -39,7 +39,7 @@ node work/browser-tests/material-real-prototypes-e2e.mjs
 Après revue et ajout des captures vérifiées au dépôt, reconstruire la galerie :
 
 ```sh
-node docs/design-prototypes/material3/build.mjs
+node docs/design-prototypes/material3/build.mts
 ```
 
 Les deux premières images des machines de guerre sont intégrées au fragment pour être visibles immédiatement. Les autres captures sont chargées depuis leur commit immuable. L’aperçu jouable est nécessaire pour interagir avec les véritables contrôles ; les images de la galerie servent à comparer les dispositions.

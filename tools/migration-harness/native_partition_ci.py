@@ -8,11 +8,11 @@ from pathlib import Path
 from native_partition_reconcile import map_metrics, reconcile_empty, reconcile_missing_config, require, sha
 
 LOTS = {
-    'vitest-config': ('tests/quality/vitest.config.mts', 'generic-vitest-config-native.test.mjs', ('tests/quality/covered-modules.mts',)),
+    'vitest-config': ('tests/quality/vitest.config.mts', 'generic-vitest-config-native.test.mts', ('tests/quality/covered-modules.mts',)),
     'storybook': ('tests/quality/vitest.storybook.config.mts', 'storybook-config-native.mts', ('tests/quality/.storybook/main.mjs',)),
     'config': ('prettier.config.mts', 'generic-config-coverage.test.mts', ()),
-    'rule-timeout': ('tests/quality/no-set-timeout.mts', 'generic-coverage-rule.test.mjs', ('tests/quality/restrict-identifier.mjs',)),
-    'rule-effect': ('tests/quality/no-use-effect.mts', 'generic-coverage-rule.test.mjs', ('tests/quality/restrict-identifier.mjs',)),
+    'rule-timeout': ('tests/quality/no-set-timeout.mts', 'generic-coverage-rule.test.mts', ('tests/quality/restrict-identifier.mts',)),
+    'rule-effect': ('tests/quality/no-use-effect.mts', 'generic-coverage-rule.test.mts', ('tests/quality/restrict-identifier.mts',)),
 }
 
 

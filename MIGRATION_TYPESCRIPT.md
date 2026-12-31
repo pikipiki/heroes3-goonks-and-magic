@@ -5,6 +5,87 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
 
+## 31 décembre 2026 — publication qualifiée des 74 conversions
+
+Le précontrôle 52972696108 et la qualification 52974524690 ont réussi sur
+`2a67219be3c4f8559a55863d23330736e037c896`. La tâche 164020874900 a produit
+l’archive 18332913932. Empreinte SHA-256 vérifiée sur l’archive téléchargée
+`f487f88dc61b3bac8a62ac15ee6406241eb796cbd0a1088bae2c41550f0ba211`.
+Les deux rapports sont authentifiés, les quatre métriques à 100 % et
+le rapprochement du périmètre vert. Les 1 255 entrées représentent 1 248
+chemins distincts. Aucune modification du nombre de modules ni des contrôles.
+Seules les références de couverture autorisées dans pages.yml et les deux
+fiches changent après qualification. Les 1 063 preuves gelées restent intactes.
+
+Vérifier Pages et Safari, puis pousser le relais du lot. Reste sur ce candidat
+526 fichiers JavaScript actifs. Garder DeepSeek suspendu jusqu’au typage
+des contrats partagés puis limiter la reprise à un pilote dépendant de 20
+fichiers avec au moins 10 réussites avant toute suite. La PR 258 propose
+séparément la recherche automatique de la preuve.
+
+## 31 décembre 2026 — contrôle de structure des nouvelles suites
+
+La tâche 164008586914 du précontrôle 52971572798 a signalé quatre
+identifiants courts et quatre séparations dans les tests. Corrections
+limitées à ces noms et lignes vides. Le contrôle complet des règles
+d’écriture et de structure passe en local, ainsi que Prettier et les
+76 tests à 100 % sur les sept modules. Aucune référence de dette modifiée.
+Relancer le précontrôle des 74 puis qualifier son commit exact si vert.
+
+## 31 décembre 2026 — mesures effectives des sept outils du lot de 74
+
+Le précontrôle 52968711684 passe les suites mais refuse sept modules au
+rapprochement 164003417150. Les contrats du rapport initial, du processus
+visuel et des règles ESLint sont exercés sous Vitest. Les deux règles
+nomment leur export pour que V8 compte l’appel. La suite des processus
+enfants rejoue les tests Node dans des répertoires isolés, compare les
+rapports CLI et utilise des captures V8 des exemples de test avec Ajv.
+La configuration Storybook témoin provient de 78cfe6e1, avec son empreinte
+vérifiée par la suite historique. Aucun compteur de test ni seuil réduit.
+
+Localement les 76 tests passent avec les limites de temps habituelles.
+Les sept modules couvrent 624 lignes, 830 instructions, 116 fonctions
+et 504 branches sur autant. TypeScript strict et ESLint ciblé passent.
+Prochaine étape, précontrôle puis qualification sur le même commit.
+DeepSeek suspendu. La proposition de recherche est isolée dans la PR 258.
+
+## 31 décembre 2026 — contrôle des déclarations de comparaison visuelle
+
+Le précontrôle 52967514765 a passé les tests Node puis ESLint a refusé
+deux déclarations masquées par les modules homonymes. Ajout explicite de
+`storybook-pixels.d.mts` et `visual/pixel-tolerance.d.mts` aux fichiers du
+projet qualité. TypeScript sans émission et ESLint ciblé passent en local.
+Aucune exclusion ni modification des seuils. Refaire le précontrôle des
+74 conversions puis qualifier le même commit avant de référencer la preuve.
+
+## 31 décembre 2026 — preuve des variables de campagne
+
+Le précontrôle `52966800603` a signalé un fichier introuvable dans
+la preuve native des chaînes locales. Le registre de transitions ERA
+relie désormais les deux empreintes JS déjà connues à l’empreinte
+exacte de `tests/era-campaign-locals.test.mts`. Les preuves historiques
+sont inchangées. Le rejeu des cinq tests retrouve les 101 assertions
+et la même empreinte détaillée par cas. Les deux références légitimes
+passent et une altération d’un octet est refusée pour chacune.
+Le test qui échouait passe localement, avec quatre réussites et un cas
+Linux et Boost ignoré par sa propre condition. Reprendre le précontrôle
+complet, puis la qualification du même commit et la publication des 74.
+
+## 31 décembre 2026 — première publication verte, intégration des 74
+
+Les 150 conversions et OPFS sont publiés sur `e454b4a2f`.
+Pages `52960294020` et C++ `52960293879` sont verts. L’essai réel
+du jeu en Safari sur simulateur iPhone `52963502922` a réussi.
+La preuve `18331065060` lie l’essai au SHA publié et à cette exécution Pages.
+
+La fusion de `635623bd9` sur ce main conserve les deux historiques.
+Les cinq fichiers JSON communs ont été comparés clé par clé. Les 74
+renommages sont vérifiés et les six modules applicatifs émettent le
+même JavaScript. Inventaire valide, 526 JS actifs restants, aucun gelé
+modifié. Lancer le précontrôle et la qualification sur le commit de
+fusion, vérifier la couverture puis publier et contrôler Pages et Safari.
+Aucune reprise de DeepSeek avant les modules partagés et le pilote prévu.
+
 ## 31 décembre 2026 — première publication, preuves de couverture
 
 Précontrôle `52955119044` et qualification `52956534983` réussis sur
@@ -133,6 +214,574 @@ a été lancé. En dessous de 10 réussites sur 20, poursuivre
 par lots de 20 pendant les ports locaux. Garder huit appels
 simultanés et deux corrections par fichier.
 
+
+## 31 décembre 2026 — trois parcours et comptage Storybook
+
+Sur `migration/p08-p09-apres-qualification-150-261231`, 74 conversions
+depuis `3f782cffc`. Reste **526 JavaScript actifs** dont 36 sources,
+61 outils, 419 tests et 10 prototypes. Les 1 063 gelés restent intacts.
+
+- Outils 06 terminé, dernière correction `52948147431`. Aucun ajout sur
+  19, dont sept écarts exécutables, sept blocages et cinq refus ESLint.
+  Bilan 1/20 déjà intégré. Ne pas renvoyer. Le contrat de lecture des
+  variables CSS supprime les erreurs ESLint et une erreur TypeScript sur
+  la première correction de script-concealment. Trois diagnostics stricts
+  restent. Les 108 tests de dissimulation passent.
+- Annotations récupérées localement sur trois refus. Dialogues, surfaces
+  et lecteur de médias conservent 98, 408 et 20 assertions Node sur
+  Chromium et WebKit. Premier essai WebKit du lecteur TypeScript en échec
+  sur la recherche à 11 secondes, puis deux paires JS et TS vertes sans
+  modification du test ou des délais.
+- Le rejeu compte aussi les assertions Storybook et déduplique les états
+  communs. Deux traces identiques de 29 tests et 67 assertions dont 19
+  précédemment omises. TypeScript strict, lint, format, inventaire et
+  844 tests de 72 suites verts localement.
+
+Terminer le seul envoi déjà lancé de helpers 07. Publication des 150 et OPFS
+toujours bloquée par la référence de couverture Pages. Conserver le registre et la 3D intacts.
+
+## 31 décembre 2026 — rejeu hors ligne et couverture initiale
+
+Sur `migration/p08-p09-apres-qualification-150-261231`, 71 conversions
+depuis `3f782cffc`. Reste **529 JavaScript actifs** dont 36 sources,
+61 outils, 422 tests et 10 prototypes. Les 1 063 gelés restent intacts.
+
+- Outils 06, première correction `52943907141`, une présélection sur
+  vingt, `tests/quality/baseline.mts`. Même empreinte à la nouvelle
+  revue, cinq tests et 42 assertions identiques. Les copies temporaires
+  utilisent le chemin réel pour comparer les chemins de couverture sur
+  Mac. Les 22 tests de fusion gardent leurs propres exemples JS.
+- Dernière correction des 19 autres fichiers en cours, `52948147431`.
+  Attendre son résultat, ne pas renvoyer le groupe. Helpers 07 attend
+  automatiquement la fin de cette vague. Les nouveaux diagnostics
+  indiquent les extraits de code après effacement des types. Rejeu
+  des 20 offres initiales, mêmes décisions et huit écarts localisés.
+  Le contrat de découverte des écrans accepte les scénarios ou les noms.
+  Trois entrées invalides rejetées. Restent 25 et 38 diagnostics dans
+  ci-impact et planner, à recalculer avant tout autre envoi.
+- Reprise locale d’une proposition antérieure pour le jeu hors ligne.
+  Le rechargement échoue explicitement si la réponse manque. Seule la
+  séquence vérifiée avant la lecture de fromServiceWorker est reconnue.
+  Installation, coupure, partie puis tour suivant après reconnexion
+  sur Chromium, quatre assertions Node et un toPass avant et après.
+  La liste installation-2 résout le fichier .mts. Aide ERA corrigée
+  sur les deux commandes, audit TUM identique octet pour octet.
+- Sur ce delta, références écriture et lisibilité constantes, structure
+  en baisse de un. Quatre constantes privées, signatures et mise en
+  forme du contrôle des valeurs en dur, 15 cas et 18 assertions identiques.
+  TypeScript strict, lint, format, inventaire et 844 tests de 72 suites
+  verts en local. Utiliser le Git de Xcode directement et TMPDIR=/private/tmp
+  pour éviter les expirations de git init sans relever le délai.
+
+Continuer P08/P09. Lot hors main, couverture Pages bloquée pour les
+150 et OPFS. Ne toucher ni au registre ni à la 3D.
+
+## 31 décembre 2026 — rapports Istanbul et commande ERA
+
+Sur `migration/p08-p09-apres-qualification-150-261231`, 69 conversions
+depuis `3f782cffc`. Il reste **531 JavaScript actifs** dont 36 sources,
+62 outils, 423 tests et 10 prototypes. Les 1 063 fichiers gelés restent
+identiques à `24fab513d`.
+
+- Outils 06, envoi `52940243501`, 13 propositions, 7 blocages, 8 écarts
+  de code exécutable et 5 refus du lint. Aucune présélection à ce stade.
+  Première correction `52943907141` en cours. Laisser finir les deux
+  corrections puis helpers 07, sans renvoyer les mêmes fichiers.
+- Déclarations Istanbul ajoutées au paquet de qualité. Les deux erreurs
+  TS7016 disparaissent dans les rapports OPFS et de couverture enfant.
+  Les formats inconnus et répertoires numériques sont rejetés. Il reste
+  respectivement 12 et 29 diagnostics. Régénérer les diagnostics dans
+  ce checkout avant tout nouveau lot. Les requêtes déjà parties gardent
+  le contexte initial.
+- La commande `pnpm run audit:era` charge `scripts/era-bridge/cli.mts`.
+  Sur les données TUM, audit avant et après identique octet pour octet,
+  sortie et code 2 identiques (compatibilité totale non déclarée).
+  Le texte historique affiché sans arguments cite encore `cli.mjs`,
+  conservé pour la parité stricte. Utiliser le chemin en `.mts`.
+  Rejeu des 6 assertions Node et 20 assertions Vitest sans variation.
+  Cinq cas supplémentaires couvrent les arguments absents.
+- Le contrôle des renommages vérifie le premier argument de script
+  de `spawnSync(process.execPath, …)` importé de Node, la destination
+  et la preuve de rejeu de la commande. Le manifeste rejette les trois
+  mutations testées. Couverture à 100 % de la commande et du module
+  de réécriture, TypeScript strict, lint, format, inventaire et
+  792 tests dans 67 suites verts en local.
+
+Continuer les conversions P08/P09. Lot hors main. Les références Pages
+bloquent toujours la publication des 150 et du correctif OPFS. Préserver
+le registre et la 3D.
+
+## 31 décembre 2026 — rotation, import des artefacts et Templiers
+
+Sur `migration/p08-p09-apres-qualification-150-261231`, 68 conversions
+depuis `3f782cffc`. Il reste **532 JavaScript actifs** dont 37 sources,
+62 outils, 423 tests et 10 prototypes. Les 1 063 fichiers gelés restent
+identiques à `24fab513d`.
+
+- Récupération locale du test de rotation refusé par DeepSeek, avec le
+  type de la première commande fourni par le moteur. Chromium et WebKit
+  conservent 76 assertions Node au total. Le témoin diffère du CSV ancien
+  mais ses octets sont identiques sur `24fab513d`, `3f782cffc` et le
+  parent du lot. CSV préservé.
+- Import des artefacts et Templiers avec les sources TUM, 13 cas et
+  88 assertions identiques, sans saut. Déclarations pour l’importateur
+  et la validation des liens. Le harnais reconnaît une garde sur le
+  champ requis des deux lectures dans une paire projetée par `map`,
+  en premier argument d’un `assert.deepEqual` Node direct. Les valeurs
+  et le reste du code exécutable restent comparés après effacement.
+- TypeScript strict, lint, format, inventaire et 387 tests du harnais
+  passent. Les deux modules contrôlés atteignent 100 % aux quatre mesures.
+  La suite élargie passe également, 746 tests dans 62 fichiers.
+  Les six sorties compilées comparées restent identiques.
+- Outils 06 (`52940243501`) a réservé ses 20 envois. Au dernier relevé,
+  quatre restaient ouverts. Le pilote local attend ses résultats avant
+  de lancer helpers 07, 20 modules distincts, diagnostics frais et
+  consignes adaptées aux codes TypeScript. Les 20 mutations exécutables
+  ont été rejetées en contrôle négatif. Ne pas doubler les lancements.
+
+Continuer P08/P09. Lot hors main, publication des 150 et du correctif
+OPFS toujours bloquée par les références de couverture Pages. Conserver
+le registre et la 3D intacts.
+
+## 31 décembre 2026 — artefacts et fin du groupe navigateur 05
+
+Sur `migration/p08-p09-apres-qualification-150-261231`, 65 conversions
+sont vérifiées depuis `3f782cffc`. Il reste **535 JavaScript actifs** dont
+37 sources, 62 outils, 426 tests et 10 prototypes. Les 1 063 fichiers
+gelés restent identiques à `24fab513d`.
+
+- Yeux de dragon et invocations conservent 7 cas Node et 37 assertions,
+  sans saut avec `TUM_SOURCE`. Pour les Yeux, le fichier original diffère
+  de l’empreinte du CSV historique. Les octets rejoués sont identiques
+  sur `24fab513d`, `3f782cffc` et le parent du lot. CSV préservé.
+- Le contrat de `assert.throws` couvre le message sans prédicat et refuse
+  trois appels invalides. Le validateur distingue les lectures par
+  `Object.entries` des remplacements de méthode. TypeScript strict,
+  lint, format, inventaire et 360 tests dans 13 suites passent localement.
+  Les deux modules du harnais atteignent 100 % aux quatre mesures.
+- Navigateur 05 termine à 2 présélections sur 20, aucune intégrée.
+  La deuxième correction `52936666108` donne 8 propositions sur 19.
+  Les options WoG restent bloquées sur le témoin JavaScript. Le port
+  `spell-cancel-compare` avec le nouvel import passe la revue et les deux
+  navigateurs, avec 96 PNG identiques octet pour octet, 160 assertions
+  Playwright dans le même ordre et 98 assertions Node. Candidat conservé
+  localement sous l’empreinte
+  `27d13943e4bb35babccf7ea6cc82adb19c5cc96df3bfc3a06d3d74652b8f5cad`.
+  La commande G2 exige encore le chemin en `.mjs`. Ne pas le renvoyer.
+
+Suivre outils 06, démarré automatiquement sur 20 fichiers distincts
+(`52940243501`). Continuer les ports ERA. Les 65 conversions restent
+hors de main. Les références de couverture Pages bloquent la publication
+des 150 et du correctif OPFS. Préserver le registre et la 3D.
+
+## 31 décembre 2026 — sol de combat, points de vie et Spring Spirit
+
+Sur `migration/p08-p09-apres-qualification-150-261231`, 63 conversions
+sont vérifiées depuis `3f782cffc`. Il reste **537 JavaScript actifs** dont
+37 sources, 62 outils, 428 tests et 10 prototypes. Les 1 063 fichiers
+gelés restent identiques à `24fab513d`.
+
+- Trois tests Node conservent 7 cas et 57 assertions, sans saut. Utiliser
+  `TUM_SOURCE` pour la vérification des données d’origine de Spring Spirit.
+  Le test du sol de combat n’exige un canevas complet que si le dessin
+  reste possible. Cinq contre-exemples où il manquerait sont refusés.
+  La vérification des modules navigateur confirme le même code produit.
+- Les termes indexés d’une somme attendue dans `assert.equal` acceptent
+  une garde de présence sur place. Toute modification du calcul échoue.
+  Les deux modules contrôlés ont 100 % de couverture aux quatre mesures.
+  Le contrôle des commentaires passe avec 908 commentaires. Les chemins
+  de quatre tests ont changé sans modifier les empreintes.
+- TypeScript strict, lint, format, inventaire et 708 tests Vitest dans
+  60 suites passent localement. Les options WoG présélectionnées passent
+  la revue statique avec le nouvel import. Le témoin JavaScript appelle
+  encore `options.update`, absent du contrat actuel. Aucun port compté
+  pour ce parcours.
+
+Suivre la deuxième correction navigateur 05 puis outils 06, sans nouvel
+envoi d’un fichier déjà traité. Poursuivre les tests ERA avec les contrats
+d’expérience. La publication des 150 et du correctif OPFS dépend des
+références de couverture Pages. Aucun changement de workflow, du registre
+ou de la 3D.
+
+## 31 décembre 2026 — sauvegardes et réglages de migration
+
+Sur `migration/p08-p09-apres-qualification-150-261231`, 60 conversions
+sont vérifiées depuis `3f782cffc`. Il reste **540 JavaScript actifs** dont
+37 sources, 62 outils, 431 tests et 10 prototypes. Les 1 063 fichiers
+gelés restent identiques à `24fab513d`.
+
+- Le test de sauvegarde conserve 9 cas et 29 assertions. Le validateur
+  reconnaît le contrôle de présence d’un écouteur dans une vérification
+  Vitest qui exige une exécution sans exception. Les deux modules de
+  contrôle ont 100 % de couverture sur les quatre mesures.
+- Les annotations des sauvegardes conservent le code émis et les traces de
+  30 cas avec 92 assertions. Le total de structure reste constant et les
+  retours sans type diminuent de six. TypeScript strict, lint, format,
+  inventaire et 680 tests de 57 suites passent localement.
+- Pour Codex, la consigne est désormais 6.3 Astra, effort moyen.
+  Avant de préparer un prochain groupe DeepSeek, recalculer les diagnostics
+  sur la branche qui contient les derniers contrats. Sur navigateur 05,
+  cinq refus initiaux citent les contrats pngjs ou waitForMap déjà corrigés.
+  Le rejeu local de 65 offres refusées des groupes 03 à 05 ne suffit pas
+  à en valider de nouvelles. Ne pas les renvoyer.
+- Première correction navigateur 05 (`52933297603`), 11 propositions et
+  une présélection sur 20. Le parcours des options WoG échouait déjà
+  en JavaScript. Refaire le contrôle avec les imports actuels et résoudre
+  ce blocage avant intégration. Deuxième correction `52936666108` pour
+  les 19 autres. Outils 06 attend la fin du groupe.
+
+Les 60 conversions ne sont pas publiées. Les 150 et le correctif OPFS
+attendent les références de couverture Pages. Préserver le registre et la branche 3D.
+
+## 31 décembre 2026 — démarrage du moteur et contrats navigateur
+
+Sur `migration/p08-p09-apres-qualification-150-261231`, 59 conversions
+sont vérifiées depuis `3f782cffc`. Il reste **541 JavaScript actifs** dont
+37 sources, 62 outils, 432 tests et 10 prototypes. Les 1 063 fichiers gelés
+restent identiques à `24fab513d`.
+
+- Le test de démarrage du moteur conserve 4 cas et 23 assertions. La garde
+  du chargeur Node conserve la fonction originale. Elle refuse les
+  substitutions de module, de script et de contexte. Les trois modules
+  de contrôle atteignent 100 % sur les quatre mesures avec 308 tests.
+- Deux annotations de doubles de chargement gardent un code émis et une
+  trace identiques (2 tests, 10 assertions). Elles retirent deux diagnostics
+  de style. Le transfert des deux méthodes du lecteur de flux garde ainsi
+  le total constant. Les trois diagnostics de lisibilité changent de chemin.
+- Le premier passage navigateur 05 (`52928772017`) a proposé 9 fichiers
+  sur 20, aucun présélectionné. Ajout du contrat des tours WoG et du
+  fichier de déclaration de pngjs 7.0.0 par correctif pnpm. Aucun fichier
+  exécutable de pngjs modifié. Les sondes vérifient les bons et mauvais
+  appels. Sur 17 scripts vérifiés en TypeScript virtuel, aucun diagnostic
+  d’import pngjs ou de délai manquant, mais 547 autres diagnostics.
+- 638 tests réussis dans 55 suites, TypeScript strict, lint, format,
+  inventaire et contrôle des renommages verts. Les deux sorties de sources
+  comparées restent identiques.
+
+Suivre la correction `52933297603` sur sa base initiale, puis outils 06
+sans doublon. Installer les dépendances depuis le verrou actualisé pour
+les prochaines vagues. Ne pas modifier le registre ni la
+3D. Ces conversions ne sont pas publiées. Les 150 et le correctif OPFS
+attendent toujours les références de couverture Pages.
+
+## 31 décembre 2026 — 58 conversions après la qualification des 150
+
+Sur `migration/p08-p09-apres-qualification-150-261231`, trois suites ERA
+depuis `09b3b684d` portent à 58 les conversions depuis `3f782cffc`.
+Il reste **542 JavaScript actifs** dont 37 sources, 62 outils, 433 tests et
+10 prototypes. Les 1 063 fichiers gelés restent identiques à `24fab513d`.
+
+- Cache de 14 entrées, services des créatures et DeathBlow. Les 12 tests
+  Node gardent leurs 73 assertions après retrait des trois originaux.
+- Le validateur reconnaît le rejet de null avant la lecture directe
+  d’une propriété dans le map du premier argument de assert.deepEqual.
+  Le nouveau cas négatif sous assert.throws a échoué avant correction.
+  Les 289 tests ciblés couvrent entièrement les deux modules modifiés
+  (262 instructions, 264 branches, 31 fonctions, 260 lignes).
+- 611 tests réussis dans 51 suites Vitest. Typage strict, inventaire,
+  format, lint et renommages vérifiés. Les deux sorties de sources
+  comparées restent identiques.
+
+Reprendre le groupe navigateur 05 (`52928772017`) puis outils 06 déjà
+en attente sans dupliquer les envois. Différés sur ce passage, le registre
+des campagnes dépasse 80 lignes par fonction, le gain de vie par rang
+garde un index potentiellement absent et le catalogue des sorts contient
+un ternaire imbriqué. Conserver les seuils. Poursuivre P08/P09 sans toucher
+à la 3D, au registre. Les 150 et le correctif OPFS attendent
+les références de couverture Pages. Ces 58 ports restent sur la branche.
+
+## 31 décembre 2026 — 55 conversions après la qualification des 150
+
+Sur `migration/p08-p09-apres-qualification-150-261231`, quatre suites ERA
+depuis `9c1cc3cdf` portent à 55 les conversions depuis `3f782cffc`.
+Il reste **545 JavaScript actifs** dont 37 sources, 62 outils, 436 tests et
+10 prototypes. Les 1 063 fichiers gelés restent identiques à `24fab513d`.
+
+- Créatures, contre-attaques et expérience. Les 25 cas Node conservent
+  leurs 374 assertions, y compris les contrôles natifs. Les lectures de
+  configurations TUM refusent une substitution du chemin ou du fichier.
+- 590 tests Vitest réussis dans 51 suites.
+- Typage strict, inventaire, renommages, lint indexé et format vérifiés.
+  Un diagnostic de lisibilité transféré à total constant. Les deux sorties
+  de sources contrôlées restent identiques.
+- Groupe navigateur 04 terminé. La seconde correction `52925948493`
+  n’ajoute aucun candidat aux trois présélectionnés sur vingt. Deux
+  nécessitent le serveur natif et la comparaison des portraits reste
+  référencée en .mjs dans le workflow G2. Aucun intégré.
+
+Suivre navigateur 05 (`52928772017`) puis outils 06 déjà en attente.
+Revalider les imports du comparateur avant toute intégration. Continuer
+P08/P09 sans toucher à la 3D, au registre. Les 150 et
+le correctif OPFS attendent les références de couverture Pages.
+Ces 55 conversions restent sur la branche de travail.
+
+## 31 décembre 2026 — 51 conversions après la qualification des 150
+
+Sur `migration/p08-p09-apres-qualification-150-261231`, quatre conversions
+depuis `4ace1ff23` portent à 51 les renommages vérifiés depuis `3f782cffc`.
+Il reste **549 JavaScript actifs** dont 37 sources, 62 outils, 440 tests et
+10 prototypes. Les 1 063 fichiers gelés restent identiques à `24fab513d`.
+
+- Empaquetage des ressources et textes natifs avec cadrage des créatures.
+  Les 7 cas gardent leurs 34 assertions. La garde des arguments Node
+  conserve le tableau original et refuse les sources masquées ou indirectes.
+  Le contrat du double du système de fichiers débloque la suite différée.
+  Les rapports ERA restent différés (fonctions de 82 et 83 lignes sur 80
+  et deux retours JSON non vérifiés dans les doubles).
+- Comparateur de captures et calcul de tolérance en TypeScript. Les modules
+  qui les appellent changent uniquement de chemin. G2 inclut le fichier de
+  types du calcul et couvre déjà src en commun. Les seuils restent intacts.
+  Rejeu des 54 cas et 914 assertions avant et après chaque conversion,
+  couverture complète des deux outils et 512 paires PNG identiques dans
+  les décomptes et les octets de différence. Les portraits de ville sous
+  Chromium et WebKit donnent 160 comparaisons sans aucun pixel différent,
+  320 PNG identiques, le même rapport, les mêmes assertions Node et les
+  mêmes 2 432 appels Playwright par méthode, dans un ordre variable.
+- 589 tests ciblés verts dans 51 suites. Typage strict, inventaire,
+  contrôle des renommages, lint indexé, format et transfert de style verts.
+  Les deux sorties de sources contrôlées restent identiques.
+
+Suivre la deuxième correction du groupe navigateur 04 (`52925948493`)
+puis le groupe 05 automatique sans doubler les envois. Les candidats de
+comparaison préparés sur la base antérieure doivent reprendre uniquement
+le nouvel import du comparateur et repasser les contrôles avant intégration.
+Continuer P08/P09 sans toucher à la 3D, au registre.
+Publication des 150 et du correctif OPFS toujours en attente des références
+de couverture Pages. Aucun de ces 51 ports n’est publié.
+## 31 décembre 2026 — 47 conversions après la qualification des 150
+
+Sur `migration/p08-p09-apres-qualification-150-261231`, quatre suites de
+scripts supplémentaires depuis `b7b958202` portent à 47 les conversions
+vérifiées depuis `3f782cffc`. Il reste **553 JavaScript actifs** dont
+37 sources, 64 outils, 442 tests et 10 prototypes. Aucune différence
+sur les 1 063 fichiers gelés par rapport à `24fab513d`.
+
+- Inventaire de compatibilité ERA, déduplication, préparation du jeu et
+  relais, contrôle des commentaires et mutations de fichiers. Les quatre
+  suites conservent leurs 15 cas et 88 assertions, vérifiés par cas.
+  La déclaration de déduplication réutilise le type du script source.
+- Sous Node, la liaison de statSync et lstatSync perdait les surcharges
+  de lecture. Le projet virtuel et le projet qualité utilisent désormais
+  le même contrat. Avant correction, le test négatif ne détectait pas
+  deux erreurs, un entier long affecté à un nombre et un résultat
+  potentiellement absent. Les deux erreurs sont désormais détectées.
+  Le candidat inchangé du contrôle des commentaires passe après ce
+  correctif partagé, sans nouvelle demande à DeepSeek.
+- Les neuf suites ciblées passent (106 cas). Typage strict, format,
+  lint indexé, diagnostics de style hérités, inventaire et contrôle des
+  47 renommages passent. Les textes natifs et le cadrage des créatures
+  restent différés, la fonction de test formatée atteint 84 lignes sur 80.
+
+Suivre la première correction du groupe navigateur 04 (`52922431181`,
+17 réservations constatées) puis la deuxième et le groupe 05 automatiques.
+Ne pas doubler les envois. Continuer P08/P09 sans toucher à la 3D,
+au registre. Les références de couverture Pages restent
+à résoudre avant la publication des 150 conversions et du correctif OPFS.
+
+## 31 décembre 2026 — 43 conversions après la qualification des 150
+
+Sur `migration/p08-p09-apres-qualification-150-261231`, cinq conversions
+depuis `8e10657ae` portent à 43 les renommages vérifiés depuis
+`3f782cffc`. La branche garde **557 fichiers JavaScript actifs** dont
+37 sources, 64 outils, 446 tests et 10 prototypes. Les 1 063 fichiers
+gelés sont identiques à ceux de `24fab513d`.
+
+- Les statistiques, les évolutions des villes et la réduction des
+  dégâts magiques conservent 8 cas et 1 788 assertions Node. Le lecteur
+  vérifie les chemins relatifs et la fusion des définitions de villes.
+- La règle des textes affichés conserve 63 cas et 154 assertions.
+  Le générateur des modules conserve 16 cas et 52 assertions. Les deux
+  outils ont une couverture Vitest complète. Le contrôle direct des
+  modules produits passe, ainsi que la comparaison des traces par cas.
+  Les sorties des doubles de journalisation ont leur signature d’appel.
+- TypeScript strict, lint indexé, format et inventaire passent.
+  Les diagnostics hérités sont comparés à la source JavaScript
+  sous extension virtuelle. Les 39 suites de contrôle passent (513 cas).
+- Groupe navigateur 04, premier envoi `52918513454` terminé.
+  Trois propositions présélectionnées sur vingt, aucune intégrée ici.
+  Pour les portraits de ville, 160 comparaisons et 320 images identiques,
+  66 assertions Node et 2 432 Playwright par version. Les totaux par
+  méthode concordent mais l’ordre Playwright diffère. Le workflow G2
+  lance directement le chemin .mjs. Conserver le candidat à part.
+  Les deux autres demandent le serveur de partie natif.
+
+Suivre la correction `52922431181` et le groupe 05 déjà programmé.
+Poursuivre P08 et P09 sans renvoyer ces groupes. Ne modifier ni le registre privé ni la 3D. Le lot de 150 et le correctif
+OPFS qualifiés restent à publier après résolution du blocage des
+références de couverture Pages.
+
+## 31 décembre 2026 — 38 conversions après la qualification des 150
+
+Sur `migration/p08-p09-apres-qualification-150-261231`, les cinq suites
+suivant `0ffaf2540` portent à 38 les renommages vérifiés depuis
+`3f782cffc`. La branche de travail garde **562 JavaScript actifs** dont
+37 sources, 66 outils, 449 tests et 10 prototypes. Aucun changement
+dans les 1 063 preuves gelées par rapport à `24fab513d`.
+
+- Les conditions de campagne, les portraits des héros et des factions,
+  les poses des créatures et la progression conservent 16 cas et
+  3 665 assertions Node. Les traces restent identiques par cas et au
+  chargement après retrait des anciens fichiers. Les tests de rejet
+  des paramètres de compilation passent aussi pour les tableaux et
+  la valeur nulle explicitement contrôlés par le parseur.
+- La lecture des configurations locales est vérifiée séparément des
+  imports des compilateurs. Les tests du hook emportent le nouveau
+  module. Les cinq cas Node du hook passent. Le contrôle qualité
+  TypeScript strict, le lint indexé, le format, la vérification des
+  styles et la réconciliation passent. Vitest valide 504 cas dans
+  39 suites. Les diagnostics de style sont transférés à total constant.
+- Sur la référence JavaScript du groupe navigateur 04, huit des neuf
+  comparateurs passent. Le téléchargement initial passe sur Chromium
+  mais WebKit attend deux fois en vain la fin du premier enregistrement.
+  Sur WebKit, le choix de cible reste au salon sans la carte de test.
+  Chromium réussit. Ces deux parcours restent à vérifier avant tout port.
+
+Suivre l’envoi `52918513454` et ses corrections automatiques. Ne pas
+relancer le groupe 04 ni le 05 déjà en attente. Continuer P08/P09
+sans modifier le registre privé ou la 3D. Les 150
+conversions qualifiées et le correctif OPFS restent à publier après
+résolution du blocage des références de couverture Pages.
+
+## 31 décembre 2026 — 33 conversions après la qualification des 150
+
+Sur `migration/p08-p09-apres-qualification-150-261231`, six tests Node
+s’ajoutent aux 27 conversions de `29272db16`. La branche de travail
+compte **567 fichiers JavaScript actifs** dont 37 sources, 66 outils,
+454 tests et 10 prototypes. Les 1 063 fichiers gelés restent identiques
+à `24fab513d`. Ces chiffres concernent la préparation locale du lot.
+
+- TUM, illustrations de niveau 8, appels ERA3, tableaux locaux,
+  variables locales et compétences avancées conservent 24 cas et
+  987 assertions. Les traces par cas et au chargement sont identiques
+  avant et après conversion, y compris après retrait des anciens fichiers.
+- Les nouvelles gardes vérifient les structures lues par les tests.
+  Les contrôles refusent un import détourné, des arguments modifiés
+  et une commande de compétence sans opération.
+- Les 33 renommages depuis `3f782cffc` sont reconnus. Inventaire,
+  typage strict qualité, lint indexé, format et contrôle du style passent.
+  Vitest a exécuté 487 cas dans 38 suites, tous réussis.
+
+DeepSeek navigateur 03 termine à 2/20 intégrés au lot. La dernière
+correction `52914613632` a rendu 7 propositions sur les 18 restantes,
+dont 3 refusées par le contrôle du code exécutable et 4 par le typage
+ou le lint. Aucun nouvel envoi de ces 18 fichiers. Le groupe 04 a
+démarré automatiquement avec `52918513454`. Suivre ce lancement et
+le groupe 05 déjà en attente. Continuer les conversions P08/P09 et
+regrouper les lots pour la qualification. Les publications des 150
+et du correctif OPFS attendent toujours les références de couverture
+Pages. Aucun changement de workflow, de registre privé ni de branche 3D.
+
+## 31 décembre 2026 — 27 conversions après la qualification des 150
+
+Sur `migration/p08-p09-apres-qualification-150-261231`, sept tests
+supplémentaires rejoignent les vingt de `7f52dbb2c`. Le registre
+compte **573 fichiers JavaScript actifs** sur la branche de travail,
+dont 37 sources, 66 outils, 460 tests et 10 prototypes. Les 27 paires
+depuis `3f782cffc` sont reconnues. Les 1 063 preuves gelées restent
+identiques à `24fab513d`. Ces chiffres ne décrivent pas la publication.
+
+- Les deux parcours DeepSeek rejoués dans Chromium et WebKit conservent
+  les 976 assertions du chantier de la grotte en français et anglais
+  et les dix assertions du salon local. Les anciennes commandes passent
+  encore par le lanceur après retrait des sources JavaScript.
+- La partition de configuration Vitest conserve trois cas, 24 assertions
+  et les compteurs c8. Le contrat CI locale conserve 62 assertions
+  et les compteurs V8 des onze exécutions. Le contrôle CSS conserve
+  372 assertions, dont 289 comparaisons avec le parseur antérieur
+  à `f056cbd8d`. PostCSS utilise ses déclarations ES dans le projet qualité.
+- Les commandes du moteur gardent 110 cas et 216 assertions. Deux
+  erreurs de paramètres injectées en mémoire ont bien été refusées.
+  Les trois cas des créatures gardent leurs 1 188 assertions. Le harnais
+  reconnaît maintenant les lectures JSON locales directes et vérifie
+  les liaisons. Les dépôts temporaires copient le nouveau module.
+- Les 37 suites ciblées passent avec 470 tests, ainsi que les cinq
+  tests du hook UI. TypeScript strict, lint, format, inventaire et
+  transfert des diagnostics hérités passent. Le contrat Git reste
+  différé pour promesse non attendue et accès non typé.
+
+Le groupe navigateur 03 a fourni un candidat validé au premier envoi
+`52907460664` et un autre à la première correction `52911054929`.
+Suivre la dernière correction `52914613632` des 18 autres fichiers.
+Les groupes 04 et 05 sont en attente séquentielle avec 20 fichiers
+distincts chacun. Vérifier leurs pilotes avant toute reprise et ne pas
+renvoyer les mêmes fichiers. Continuer les tests à lecteur JSON partagé.
+La publication des 150 et du correctif OPFS dépend toujours des
+références de couverture Pages. Aucun workflow ni registre privé modifié.
+
+## 31 décembre 2026 — 20 conversions après la qualification des 150
+
+Sur `migration/p08-p09-apres-qualification-150-261231`, les 16 ports
+de `faddacb44` sont complétés par la règle des identifiants interdits,
+le contrôle des alias ESLint, le test commun aux règles des délais
+et de useEffect, et le générateur de galerie. L’inventaire passe à
+**580 fichiers JavaScript actifs** sur cette branche, soit 37 sources,
+66 outils, 467 tests et 10 prototypes. Les 1 063 preuves gelées sont
+intactes. Les 20 paires sont reconnues depuis `3f782cffc`.
+Le comparateur accepte les parenthèses de mise en forme des expressions
+logiques et refuse les changements de priorité, d’opérateur ou d’ordre.
+
+Les 35 suites ciblées passent avec 332 cas. Les vérifications strictes
+TypeScript, ESLint, format, registre et transfert du style hérité
+passent. La règle des identifiants conserve 42 cas et 72 assertions,
+l’alias quatre cas Node avec 30 assertions et trois cas Vitest avec
+23 assertions. Couverture intégrale des deux outils, avec deux tests
+supplémentaires pour les gardes. Les partitions rule-effect et
+rule-timeout gardent chacune neuf assertions et les mêmes compteurs c8.
+Les deux générations des 96 captures de la galerie donnent le même
+HTML de 152 331 octets pour chaque révision comparée. Les sorties
+publiées et les URL sont inchangées.
+
+DeepSeek navigateur 03, exécution `52907460664`, a ouvert les 20
+réservations. Attendre la classification et les corrections automatiques
+sans doubler l’envoi. Le test des fortifications reste différé car son
+reçu de substitution ajoute trois assertions au total de 246.
+La qualification des 150 et celle du correctif OPFS restent à publier.
+Depuis `d6a8a78b9` sur main, Pages exige la preuve `52904309498`
+de `2bed7a190` avec 1 214 entrées. Aucun workflow modifié.
+Avant la prochaine qualification, rapprocher les deux relais, le
+registre, les parcours et les trois références de style de main.
+Continuer les conversions actives par lots sans modifier la 3D.
+
+## 31 décembre 2026 — P08 et P09 après les 150 conversions qualifiées
+
+La qualification 52896914340 de `3f782cffc` et le précontrôle
+52895049274 sont verts au deuxième passage. Les 150 conversions
+restent à publier. La publication sur Pages requiert une nouvelle
+référence de couverture dans le workflow que le propriétaire demande
+de laisser intact. Le correctif OPFS qualifié séparément sur
+`03c3d3b81` attend aussi sa publication. Le dernier relais de ces
+qualifications est `d48092ecf`. Aucun essai Safari de publication
+ne peut encore être attribué à ces révisions.
+
+Le lot suivant sur `migration/p08-p09-apres-qualification-150-261231`
+reprend les neuf conversions de la préparation précédente et en ajoute
+sept. Le décompte local donne **584 fichiers JavaScript actifs**,
+dont 468 tests, 68 outils, 37 sources et 11 prototypes. Le contrôle
+des chemins confirme que les 1 063 preuves gelées restent intactes.
+Les huit suites Vitest conservent 39 cas et 215 assertions, les six
+suites Node 14 cas et 1 658 assertions. Le parcours des sélecteurs du
+salon sur Chromium et WebKit conserve 1 792 assertions. L’outil de
+fusion de couverture anonyme conserve le code exécutable et ses tests
+Node et Vitest. Le registre des parcours pointe désormais vers le test
+TypeScript de géométrie tactile.
+
+Le contrôle des renommages vérifie les 16 paires. Il ne réutilise un
+résultat que si le contenu et les preuves concordent. Les tests de
+campagne couvrent les dépendances des cartes, les données gzip et
+137 sources. Le contrôle de l’indice de corruption vérifie l’accès au
+tampon créé localement et refuse les changements de décalage. Le module
+de contrôle des clés atteint 100 % sur les quatre mesures. Les 27 suites
+ciblées totalisent 276 réussites. TypeScript strict, lint des fichiers
+indexés, format, transfert du style et inventaire passent localement.
+Les deux fichiers du jeu touchés émettent le même JavaScript.
+
+Garder les refus hors du décompte, dont les tests de qualification,
+de construction du site et de rapports ERA qui dépassent les limites
+de taille. Les essais de typage des surfaces de combat et de la fiche du
+compagnon n’ont pas été retenus. Accumuler les prochaines conversions
+avant la qualification groupée, sans relancer les envois déjà effectués.
+Poursuivre C02, C04 et P10 après les tests et outils. Ne pas publier
+le relais Node ni intervenir sur la 3D.
 
 ## Reprise immédiate de P08 et P09
 
@@ -1548,6 +2197,8 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
 Chaque phase devient plusieurs lots, par exemple `P06-01`. Les dépendances sont des portes de validation ; le temps passé et le nombre de fichiers renommés ne prouvent pas l’achèvement d’une phase.
 
 ## Estimation de durée, modèles et effort par phase
+
+Pour toutes les tâches de migration confiées à Codex, utiliser **6.3 Astra, effort moyen**. Les réglages de DeepSeek Flash et de Claude restent distincts.
 
 La [fourchette du 4 décembre](https://github.com/pikipiki/heroes3-goonks-and-magic/blob/69f5ec1c270787cb3d78c8314d3d1a31505d3bbd/MIGRATION_TYPESCRIPT.md#estimation-de-durée-modèles-et-effort-par-phase) de 125 à 280 heures d’agent incluait le backend et les commentaires. Elle précède les nouveaux parcours. Refaire le calcul après trois lots vérifiés puis le pilote P02, en séparant travail, revue, CI et attentes de quota. Les [réglages et mesures proposés](docs/typescript-migration/coordination.md) se fondent sur le risque de chaque lot.
 

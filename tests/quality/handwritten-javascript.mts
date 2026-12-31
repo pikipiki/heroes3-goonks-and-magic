@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url'
 import { NATIVE_BRIDGE_OUTPUTS } from '../../scripts/build-native-bridges.mts'
 import { TEMPORARY_STARTUP_OUTPUT } from '../../src/scripts/temporary-startup-catalogue.mts'
 import { storedModule } from './browser-module-paths.mts'
-import { browserSources } from './browser-modules.mjs'
+import { browserSources } from './browser-modules.mts'
 import { reportCounts } from './browser-signals.mjs'
 import { git } from './git-quality.mjs'
 

@@ -91,7 +91,10 @@
     "current": "8bd1a90becb77028a9ad23c3a40d96b9c4992d92dfaa546e2e2d154f0d2fdb80",
     "previous": [
       "81ccbd66d4313ae19d916eb4509a948e1e113915efcc194a92348ac8b03041ee"
-    ]
+    ],
+    "replacementSources": {
+      "tests/era-campaign-locals.test.mts": "f3f750bd1cc4fc72c56cc64e9ad4a0b2f23eab8aa3f71ec55e48be99a5b2c1d2"
+    }
   },
   "tests/era-campaign-random-ranges.test.mjs": {
     "current": "a35a31af90ab0db8fc9c31f185f0abefd794684397ec7df7c7047372140c176d",

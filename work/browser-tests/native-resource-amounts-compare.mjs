@@ -10,7 +10,7 @@ import {
 } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { launchForCapture } from './stable-capture.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
-import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mjs'
+import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mts'
 
 const [workspace, reference, output] = process.argv.slice(2)
 const origin = 'http://localhost'

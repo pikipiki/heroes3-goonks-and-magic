@@ -84,7 +84,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/engine-startup.test.mjs",
+            "file": "tests/quality/engine-startup.test.mts",
             "test": "reports incomplete downloads, timeouts and default globals on failure"
           }
         ]
@@ -122,7 +122,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/temporary-assets-prefetch.dom.test.mjs",
+            "file": "tests/quality/temporary-assets-prefetch.dom.test.mts",
             "test": "uses default fetchBinary for 200/206/error responses and mounts files via mountTemporaryAssets"
           },
           {
@@ -167,7 +167,7 @@
           },
           {
             "job": "engine",
-            "file": "work/browser-tests/offline-game-native-e2e.mjs"
+            "file": "work/browser-tests/offline-game-native-e2e.mts"
           }
         ]
       },
@@ -191,7 +191,7 @@
           },
           {
             "job": "engine",
-            "file": "work/browser-tests/offline-game-native-e2e.mjs"
+            "file": "work/browser-tests/offline-game-native-e2e.mts"
           }
         ]
       },
@@ -199,7 +199,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/offline-game-native-e2e.mjs"
+            "file": "work/browser-tests/offline-game-native-e2e.mts"
           }
         ]
       }
@@ -540,7 +540,7 @@
         "proof": [
           {
             "job": "node",
-            "file": "tests/touch-geometry.test.mjs",
+            "file": "tests/touch-geometry.test.mts",
             "test": "A gesture started before a round trip through landscape stays invalid"
           }
         ]
@@ -1194,7 +1194,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/autosave-runtime.test.mjs",
+            "file": "tests/quality/autosave-runtime.test.mts",
             "test": "coordinates battle deferral, timeouts, online filenames and persistence"
           }
         ]
@@ -3241,7 +3241,7 @@
         "proof": [
           {
             "job": "journeys",
-            "file": "work/browser-tests/cave-builder-opening-e2e.mjs"
+            "file": "work/browser-tests/cave-builder-opening-e2e.mts"
           },
           {
             "job": "vitest",
@@ -3981,7 +3981,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/online-room-native-e2e.mjs"
+            "file": "work/browser-tests/online-room-native-e2e.mts"
           }
         ]
       }
@@ -4043,7 +4043,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/online-room-native-e2e.mjs"
+            "file": "work/browser-tests/online-room-native-e2e.mts"
           }
         ]
       }
@@ -4179,7 +4179,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hosted-turn-notifications-recovery.dom.test.mjs",
+            "file": "tests/quality/hosted-turn-notifications-recovery.dom.test.mts",
             "test": "allows retrying when the native join export is ready before the socket bridge"
           }
         ]
@@ -4231,7 +4231,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hosted-turn-notifications-edges.dom.test.mjs",
+            "file": "tests/quality/hosted-turn-notifications-edges.dom.test.mts",
             "test": "handles invitation claim errors, delete non-json failure, personal code copy and create mode"
           }
         ]

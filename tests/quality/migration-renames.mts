@@ -12,6 +12,8 @@ import {
 import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
 import { rewriteMigrationImports } from './rewrite-migration-imports.mts'
 
+const ERA_CLI_ORIGINAL =
+  '36e90bbd290b19bf1fb9358a9dc69ad52f108c74eb0783945aa409e4c78ec3ab'
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
 const REGISTRY = 'docs/typescript-migration/inventory-current.json'
 const HISTORICAL = 'docs/typescript-migration/inventory-baseline.csv'
@@ -38,6 +40,25 @@ const REGISTRY_ENTRY = z.object({
 })
 const INVENTORY = z.record(z.string(), REGISTRY_ENTRY)
 const KEY_SEPARATOR = ' '
+
+const ORIGINAL_FILES = new Map<string, string>()
+
+function readOriginal(root: string, revision: string, path: string): string {
+  const cacheKey = JSON.stringify([root, revision, path])
+  const prior = ORIGINAL_FILES.get(cacheKey)
+
+  if (prior !== undefined) {
+    return prior
+  }
+
+  const source = readGit(root, ['show', revision + ':' + path])
+
+  if (/^[a-f0-9]{40}$/u.test(revision)) {
+    ORIGINAL_FILES.set(cacheKey, source)
+  }
+
+  return source
+}
 
 interface MigrationCandidate {
   readonly original: string
@@ -88,6 +109,28 @@ function predecessor(destination: string): string {
   }
 
   return destination.replace(/\.mts$/u, '.mjs')
+}
+
+function acceptsReplay(role: string, original: string): boolean {
+  const supportedTool =
+    original.startsWith('scripts/') ||
+    original ===
+      'tools/migration-harness/child-coverage-merge/eslint-config-alias.mjs' ||
+    original === 'tests/quality/restrict-identifier.mjs' ||
+    original === 'tests/quality/storybook-pixels.mjs' ||
+    original === 'tests/quality/vitest.storybook.config.mjs' ||
+    original === 'tests/quality/check-dom-css.mjs' ||
+    original === 'tests/quality/check-format.mjs' ||
+    original === 'tests/quality/baseline.mjs' ||
+    original === 'tests/quality/visual/pixel-tolerance.mjs' ||
+    original === 'tests/quality/visual/stability.mjs' ||
+    original === 'work/browser-tests/retry-browser-crash.mjs'
+  const testedTool = role === 'active_tool' && supportedTool
+  const eraCommand =
+    role === 'active_source' && original === 'scripts/era-bridge/cli.mjs'
+  const testOrTool = role === 'active_test' || testedTool
+
+  return testOrTool || eraCommand
 }
 
 export function verifiedMigrationRenames(
@@ -149,19 +192,11 @@ export function verifiedMigrationRenames(
       continue
     }
 
-    const before = readGit(root, ['show', revision + ':' + original])
+    const before = readOriginal(root, revision, original)
     const after = staged
       ? readGit(root, ['show', ':' + destination])
       : readFileSync(resolve(root, destination), 'utf8')
-    const supportedTool =
-      original.startsWith('scripts/') ||
-      original === 'tests/quality/vitest.storybook.config.mjs' ||
-      original === 'tests/quality/check-dom-css.mjs' ||
-      original === 'tests/quality/check-format.mjs' ||
-      original === 'tests/quality/visual/stability.mjs' ||
-      original === 'work/browser-tests/retry-browser-crash.mjs'
-    const testedTool = role === 'active_tool' && supportedTool
-    const acceptsProof = role === 'active_test' || testedTool
+    const acceptsProof = acceptsReplay(role, original)
     const guarded = acceptsProof
       ? current[destination]?.guardedReplay
       : undefined
@@ -169,7 +204,28 @@ export function verifiedMigrationRenames(
     candidates.set(destination, { original, before, after, guarded })
   }
 
-  return executableRenames(root, candidates)
+  return checkCandidates(root, candidates)
+}
+
+let previousInputs: string | undefined
+let previousRenames: ReadonlyMap<string, string> | undefined
+
+function checkCandidates(
+  root: string,
+  candidates: Map<string, MigrationCandidate>,
+): ReadonlyMap<string, string> {
+  const inputs = JSON.stringify([root, ...candidates])
+
+  if (inputs === previousInputs && previousRenames) {
+    return new Map(previousRenames)
+  }
+
+  const verified = executableRenames(root, candidates)
+
+  previousInputs = inputs
+  previousRenames = new Map(verified)
+
+  return verified
 }
 
 function contentHash(text: string): string {
@@ -183,6 +239,15 @@ function matchesGuardedReplay(
   guarded: z.infer<typeof guardedReplay>,
   destination: string,
 ): boolean {
+  const legacyHelp =
+    destination === 'scripts/era-bridge/cli.mts' &&
+    contentHash(before) === ERA_CLI_ORIGINAL
+  const expected = legacyHelp
+    ? rewritten.replaceAll(
+        'node scripts/era-bridge/cli.mjs ',
+        'node scripts/era-bridge/cli.mts ',
+      )
+    : rewritten
   const prior = guarded.originalSha256
   const knownOriginal = [contentHash(before), contentHash(rewritten)].includes(
     prior,
@@ -192,7 +257,7 @@ function matchesGuardedReplay(
   return (
     knownOriginal &&
     knownCandidate &&
-    guardedMigrationDifference(rewritten, after, destination) === undefined
+    guardedMigrationDifference(expected, after, destination) === undefined
   )
 }
 

@@ -49,25 +49,33 @@ export interface AutosaveController {
   persisted(result: PersistedSave): void
 }
 
-const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
+const isRecord: (
+  value: unknown,
+) => value is Readonly<Record<string, unknown>> = (
+  value,
+): value is Readonly<Record<string, unknown>> =>
   typeof value === 'object' && value !== null
 
-const isAccepted = (value: unknown): value is AcceptedSave =>
+const isAccepted: (value: unknown) => value is AcceptedSave = (
+  value,
+): value is AcceptedSave =>
   isRecord(value) &&
   typeof value['id'] === 'number' &&
   typeof value['accepted'] === 'boolean'
 
-const isPersisted = (value: unknown): value is PersistedSave =>
+const isPersisted: (value: unknown) => value is PersistedSave = (
+  value,
+): value is PersistedSave =>
   isRecord(value) &&
   typeof value['path'] === 'string' &&
   typeof value['ok'] === 'boolean' &&
   (value['error'] === undefined || typeof value['error'] === 'string')
 
-const listenFor = <Detail,>(
+const listenFor: <Detail>(
   type: string,
   accepts: (value: unknown) => value is Detail,
   receive: (detail: Detail) => void,
-) =>
+) => void = (type, accepts, receive) =>
   window.addEventListener(type, (event) => {
     if ('detail' in event && accepts(event.detail)) receive(event.detail)
   })
@@ -83,7 +91,10 @@ export function createAutosave({
   let lastSaved: number | null = null
   let afterBattle = false
 
-  const status = (phase: AutosaveStatus['phase'], error?: string) =>
+  const status: (phase: AutosaveStatus['phase'], error?: string) => void = (
+    phase,
+    error,
+  ) =>
     onStatus({
       phase,
       lastSaved,

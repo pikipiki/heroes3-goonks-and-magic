@@ -1062,7 +1062,7 @@
     "tests/era-bridge-objects.test.mjs": {
       "46c11985de9e79cf617401888a8461c2826e0de0b4d69da9942cc037ce7f2855": 1
     },
-    "tests/era-campaign-local-arrays.test.mjs": {
+    "tests/era-campaign-local-arrays.test.mts": {
       "567138c34ed37ac91394fef21b15770768521fc3646650e0e0ab76bc9551594a": 1
     },
     "tests/era-campaign-source-execution.test.mjs": {
@@ -1076,7 +1076,7 @@
     "tests/era-crexpbon-fearless.test.mts": {
       "a1989cc2a6f9aa56e8f4dbf6d5383c8836db063b8294eb80f47fc51c6f2cafac": 1
     },
-    "tests/era-dwelling-flat-health.test.mjs": {
+    "tests/era-dwelling-flat-health.test.mts": {
       "89795bff9fedd4941311385a44bae294da80c792ac577161b8280d91daba0ca8": 1,
       "f9c2329391300b3b613c57799accc5b07d102efd1094b479289515f3747785e9": 1
     },
@@ -1107,7 +1107,7 @@
       "a3934bf0bc904fe6b7887dcf6a1de9653342e9418212d8aefb6ffdcb89b3f6e5": 1,
       "0002ff6b5b75030c3a1dd313dc54714a1ae9292dfbdb7711178328335c108563": 1
     },
-    "tests/goonk-animation.test.mjs": {
+    "tests/goonk-animation.test.mts": {
       "fb4a1b72f4b8e3f88ae035da7671e92f26ff1056ca836f984b91b57025f4fb61": 1
     },
     "tests/goonk-motion.test.mjs": {
@@ -1133,7 +1133,7 @@
       "4fa4c5e5c9507accaaf1860f5f6fd8d47687d97f50603be0ae051aecc6b29490": 1,
       "baf305897929c134856842e51b32f044f76365e5077c416cc97adc72a09d36e2": 1
     },
-    "tests/towns-stabilization.test.mjs": {
+    "tests/towns-stabilization.test.mts": {
       "ecb57e2a8cc10acf13b3e008633eadc2dd7efd1a62120611b22e61d847c34b1e": 1,
       "64fb95f43de4e8551bea899d567de744b603356cc0e2dcb596a78e892b4bad2a": 1
     },

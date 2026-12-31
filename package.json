@@ -11,7 +11,7 @@
     "verify:web": "node scripts/verify-site.mjs",
     "package:web": "pnpm run prepare:web && pnpm run build:web && pnpm run verify:web && node scripts/package-site.mts",
     "pack:game-data": "node scripts/pack-game-data.mts",
-    "audit:era": "node scripts/era-bridge/cli.mjs audit ../Third-Upgrade-Mod-Full outputs/era-bridge-audit.json",
+    "audit:era": "node scripts/era-bridge/cli.mts audit ../Third-Upgrade-Mod-Full outputs/era-bridge-audit.json",
     "audit:compatibility": "node scripts/era-bridge/compatibility/build.mjs",
     "check:ui": "node scripts/check-ui-components.mjs --staged",
     "install:ui-hook": "node scripts/install-ui-hook.mts",

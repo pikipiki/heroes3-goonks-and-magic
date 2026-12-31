@@ -8,7 +8,7 @@ import {
   expect,
   webkit,
 } from '../../tests/quality/node_modules/playwright/test.mjs'
-import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mjs'
+import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mts'
 import { silenceTestAudio } from './silent-audio.mjs'
 import { launchForCapture } from './stable-capture.mjs'
 

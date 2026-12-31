@@ -1,9 +1,9 @@
 import typescript from 'typescript'
-import { fixedStringKey } from './migration-guard-fixed-key.mts'
+import { fixedAccessKey } from './migration-guard-fixed-key.mts'
 import {
   identifiers,
   importedNodeAssert,
-  unshadowedJson,
+  usesOnlyMethods,
   trustedNamedImport,
 } from './migration-guard-imports.mts'
 
@@ -13,6 +13,8 @@ import type {
   GuardEdit,
   TrustedInitialCalls,
 } from './migration-guard-aliases.types.mts'
+
+const OBJECT_READ_METHODS = ['keys', 'hasOwn', 'values', 'entries', 'assign']
 
 export function checksVitestMock(
   expression: Expression,
@@ -74,8 +76,14 @@ function trustedInitialArgument(
   const trustedAssert = trusted.assert && receiver.text === 'assert'
   const nativeJson = trusted.json && receiver.text === 'JSON'
   const trustedParser = nativeJson && callable.name.text === 'parse'
+  const nativeBuffer = trusted.buffer && receiver.text === 'Buffer'
+  const trustedDecoder = nativeBuffer && callable.name.text === 'from'
 
-  return trustedAssert || trustedParser
+  const nativeObject = trusted.objectKeys && receiver.text === 'Object'
+  const trustedKeys = nativeObject && callable.name.text === 'keys'
+  const trustedRead = trustedKeys || trustedDecoder
+
+  return trustedAssert || trustedParser || trustedRead
 }
 
 function firstValue(
@@ -278,12 +286,14 @@ export function guardAliasEdits(
   const preceding = statements
     .slice(0, statements.indexOf(prior))
     .map(localInitializer)
-  const safeKey = fixedStringKey(initializer, usage, next, preceding)
+  const safeKey = fixedAccessKey(initializer, usage, next, preceding)
   const expression = statementValue(next)
   const trusted = {
     expect: trustedNamedImport(proposed, 'expect', 'vitest'),
     assert: importedNodeAssert(proposed),
-    json: unshadowedJson(proposed),
+    json: usesOnlyMethods(proposed, 'JSON', ['parse', 'stringify']),
+    buffer: usesOnlyMethods(proposed, 'Buffer', ['from']),
+    objectKeys: usesOnlyMethods(proposed, 'Object', OBJECT_READ_METHODS),
     within: trustedNamedImport(proposed, 'within', 'storybook/test'),
   }
   const firstUsage = expression && firstValue(expression, trusted)

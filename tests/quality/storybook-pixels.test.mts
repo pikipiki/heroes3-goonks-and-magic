@@ -1,6 +1,6 @@
 import { PNG } from 'pngjs'
 import { expect, test } from 'vitest'
-import { compareStorybookPixels } from './storybook-pixels.mjs'
+import { compareStorybookPixels } from './storybook-pixels.mts'
 
 function image(pixels: readonly (readonly number[])[]): Buffer {
   const picture = new PNG({ width: pixels.length, height: 1 })

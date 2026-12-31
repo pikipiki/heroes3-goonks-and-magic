@@ -1,8 +1,15 @@
 import typescript from 'typescript'
+import { sameErasedModule } from './check-erased-module.mts'
+import {
+  importedNodeAssert,
+  trustedNamedImport,
+  usesOnlyMethods,
+} from './migration-guard-imports.mts'
 
 import type {
   Expression,
   Identifier,
+  Node,
   Statement,
   VariableDeclaration,
 } from 'typescript'
@@ -72,7 +79,65 @@ function fixedOutsideTry(statement: Statement, prefix: string): boolean {
   return false
 }
 
-export function fixedStringKey(
+function checkedByteOffset(
+  initializer: Expression,
+  access: typescript.ElementAccessExpression,
+  statement: Statement,
+  buffer: VariableDeclaration | undefined,
+): boolean {
+  const write = access.parent
+  if (!typescript.isBinaryExpression(write) || write.left !== access) {
+    return false
+  }
+
+  const direct =
+    typescript.isExpressionStatement(statement) &&
+    statement.expression === write
+  if (
+    !direct ||
+    write.operatorToken.kind !== typescript.SyntaxKind.CaretEqualsToken
+  ) {
+    return false
+  }
+
+  if (!typescript.isIdentifier(access.expression) || !buffer?.initializer) {
+    return false
+  }
+
+  const name = access.expression.text
+  if (!typescript.isIdentifier(buffer.name) || buffer.name.text !== name) {
+    return false
+  }
+
+  const source = buffer.initializer
+  const directCall =
+    typescript.isCallExpression(source) && !typescript.isOptionalChain(source)
+  if (!directCall || source.expression.getText() !== 'Buffer.from') {
+    return false
+  }
+
+  if (
+    !usesOnlyMethods(statement.getSourceFile(), 'Buffer', ['from', 'concat'])
+  ) {
+    return false
+  }
+
+  const offset =
+    typescript.isBinaryExpression(initializer) &&
+    initializer.operatorToken.kind === typescript.SyntaxKind.MinusToken
+  if (!offset || !typescript.isNumericLiteral(initializer.right)) {
+    return false
+  }
+
+  const length = initializer.left
+
+  return (
+    typescript.isPropertyAccessExpression(length) &&
+    length.getText() === name + '.length'
+  )
+}
+
+export function fixedAccessKey(
   initializer: Expression,
   usage: Identifier,
   statement: Statement,
@@ -86,10 +151,11 @@ export function fixedStringKey(
     return false
   }
 
-  const property = parent.parent
-  if (!typescript.isPropertyAccessExpression(property)) {
-    return false
+  if (!typescript.isPropertyAccessExpression(parent.parent)) {
+    return checkedByteOffset(initializer, parent, statement, preceding.at(-1))
   }
+
+  const property = parent.parent
 
   const entry = property.parent
   const propertyInReturn =
@@ -122,4 +188,112 @@ export function fixedStringKey(
   }
 
   return fixedOutsideTry(statement, prefix.text)
+}
+
+export function checksListenerCall(
+  guard: Node,
+  insideAssertion: (node: Node) => boolean,
+): boolean {
+  const action = guard.parent
+  if (!typescript.isCallExpression(action) || action.expression !== guard) {
+    return false
+  }
+
+  if (
+    !typescript.isCallExpression(guard) ||
+    typescript.isOptionalChain(action)
+  ) {
+    return false
+  }
+
+  const [lookup] = guard.arguments
+  if (!lookup || !typescript.isCallExpression(lookup)) {
+    return false
+  }
+
+  const method = lookup.expression
+  if (
+    !typescript.isPropertyAccessExpression(method) ||
+    method.name.text !== 'get'
+  ) {
+    return false
+  }
+
+  const optional =
+    typescript.isOptionalChain(lookup) || typescript.isOptionalChain(method)
+  const receiver = typescript.isIdentifier(method.expression)
+  if (optional || !receiver) {
+    return false
+  }
+
+  const [eventName] = lookup.arguments
+  const literalName = eventName && typescript.isStringLiteral(eventName)
+  if (!literalName || lookup.arguments.length !== 1) {
+    return false
+  }
+
+  const statement = typescript.findAncestor(
+    action,
+    typescript.isExpressionStatement,
+  )
+  if (!statement || insideAssertion(statement)) {
+    return false
+  }
+
+  const root = guard.getSourceFile()
+  const expected = 'expect(() => ' + action.getText(root) + ').not.toThrow()'
+
+  return (
+    trustedNamedImport(root, 'expect', 'vitest') &&
+    sameErasedModule(expected, statement.expression.getText(root))
+  )
+}
+
+export function checksIndexedSum(
+  guard: Node,
+  insideAssertion: (node: Node) => boolean,
+): boolean {
+  const addition = guard.parent
+  if (!typescript.isBinaryExpression(addition) || addition.right !== guard) {
+    return false
+  }
+
+  const plus = addition.operatorToken.kind === typescript.SyntaxKind.PlusToken
+  if (!plus || !typescript.isNumericLiteral(addition.left)) {
+    return false
+  }
+
+  const comparison = addition.parent
+  if (
+    !typescript.isCallExpression(comparison) ||
+    comparison.arguments[1] !== addition
+  ) {
+    return false
+  }
+
+  const statement = comparison.parent
+  if (
+    !typescript.isExpressionStatement(statement) ||
+    insideAssertion(statement)
+  ) {
+    return false
+  }
+
+  const root = guard.getSourceFile()
+  const strict =
+    importedNodeAssert(root) &&
+    comparison.expression.getText(root) === 'assert.equal'
+  if (!strict || !typescript.isCallExpression(guard)) {
+    return false
+  }
+
+  const [lookup] = guard.arguments
+  if (!lookup || !typescript.isElementAccessExpression(lookup)) {
+    return false
+  }
+
+  return (
+    typescript.isIdentifier(lookup.expression) &&
+    typescript.isIdentifier(lookup.argumentExpression)
+  )
 }

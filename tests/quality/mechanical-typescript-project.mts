@@ -84,6 +84,8 @@ export function virtualProject(
 
   const runtimeContracts = [
     resolve(REPOSITORY, 'scripts/fs-directory-names.d.mts'),
+    resolve(REPOSITORY, 'tests/quality/stat-sync-binding.d.mts'),
+    resolve(REPOSITORY, 'tests/quality/node-assert-throws.d.mts'),
     resolve(REPOSITORY, 'src/browser/battle-sprite-bounds.d.mts'),
     resolve(REPOSITORY, 'src/browser/engine-globals.d.mts'),
     resolve(REPOSITORY, 'work/browser-tests/material-matrix-globals.d.mts'),

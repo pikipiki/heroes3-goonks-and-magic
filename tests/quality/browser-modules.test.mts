@@ -16,10 +16,11 @@ import {
   emitBrowserModule,
   main,
   syncBrowserModules,
-} from './browser-modules.mjs'
+} from './browser-modules.mts'
 import { required } from '../../src/browser/required-value.mts'
 
 interface MockDouble {
+  (message: string): void
   mock: {
     calls: unknown[][]
   }
@@ -34,7 +35,7 @@ interface OutputDouble {
 const FULL_REPOSITORY_TIMEOUT_MS = 60_000
 const projectRoot = resolve(import.meta.dirname, '../..')
 const toolPath = fileURLToPath(
-  new URL('./browser-modules.mjs', import.meta.url),
+  new URL('./browser-modules.mts', import.meta.url),
 )
 const originalArgv = process.argv
 const originalExitCode = process.exitCode
@@ -43,7 +44,11 @@ let output: OutputDouble
 
 beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), 'browser-modules-'))
-  output = { root, log: vi.fn(), error: vi.fn() }
+  output = {
+    root,
+    log: vi.fn<(message: string) => void>(),
+    error: vi.fn<(message: string) => void>(),
+  }
   mkdirSync(join(root, 'src/browser/town'), { recursive: true })
   mkdirSync(join(root, 'web'))
   writeFileSync(
@@ -154,7 +159,7 @@ it(
 it('checks the repository when executed directly', async () => {
   process.argv = [process.execPath, toolPath, '--check']
   vi.resetModules()
-  await import('./browser-modules.mjs')
+  await import('./browser-modules.mts')
 
   expect(process.exitCode).toBe(0)
 })

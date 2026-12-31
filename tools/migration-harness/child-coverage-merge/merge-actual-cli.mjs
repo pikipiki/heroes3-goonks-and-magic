@@ -7,8 +7,8 @@ import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync, writeFi
 import { basename, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { mergeChildCoverage, emitReports } from './child-merge.mjs'
-import { ignoredConfigAlias } from './eslint-config-alias.mjs'
-import { anonymousProof } from './anonymous-coverage.mjs'
+import { ignoredConfigAlias } from './eslint-config-alias.mts'
+import { anonymousProof } from './anonymous-coverage.mts'
 
 const digest = value=>createHash('sha256').update(value).digest('hex')
 const bytes = path=>readFileSync(path)

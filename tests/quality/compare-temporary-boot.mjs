@@ -11,7 +11,7 @@ import {
   showInstallPhase,
 } from './boot-install-fixture.mts'
 import { visualExitCode } from './visual-changes.mts'
-import { compareStorybookPixels } from './storybook-pixels.mjs'
+import { compareStorybookPixels } from './storybook-pixels.mts'
 import { launchForCapture } from '../../work/browser-tests/stable-capture.mjs'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))

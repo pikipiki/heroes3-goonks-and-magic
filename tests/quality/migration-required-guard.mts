@@ -1,8 +1,13 @@
 import {
+  checksIndexedSum,
+  checksListenerCall,
+} from './migration-guard-fixed-key.mts'
+import {
   guardedActionBinding,
   guardedPanelEdits,
 } from './migration-guard-imports.mts'
 import typescript from 'typescript'
+import { parsedFixture } from './migration-json-reader.mts'
 import { guardAliasEdits } from './migration-guard-aliases.mts'
 
 import type { ImportDeclaration, Node, SourceFile } from 'typescript'
@@ -14,7 +19,10 @@ const ROOT_NODE_TEST = /^tests\/[a-z\d_.-]+\.test\.mts$/u
 const ROOT_REQUIRED_VALUE = '../src/browser/required-value.mts'
 const REQUIRED_VALUE = '../../src/browser/required-value.mts'
 const QUALITY_TEST = /^tests\/quality\/[a-z\d_.-]+\.test\.mts$/u
+const PIXEL_TOLERANCE = 'tests/quality/visual/pixel-tolerance.mts'
+const VISUAL_REQUIRED_VALUE = '../../../src/browser/required-value.mts'
 const REPLAYED_TOOLS = new Set([
+  PIXEL_TOLERANCE,
   'tests/quality/army-panel-fixtures.mts',
   'tests/quality/battle-player-fixtures.mts',
   'tests/quality/check-dom-css.mts',
@@ -31,6 +39,7 @@ const REPLAYED_TOOLS = new Set([
   'tests/quality/mobile-fixtures.mts',
   'tests/quality/mobile-user-fixtures.mts',
   'tests/quality/qualification-fixtures.mts',
+  'tests/quality/storybook-pixels.mts',
   'tests/quality/town-menu-player-fixtures.mts',
   'tests/quality/vitest.storybook.config.mts',
   'work/browser-tests/retry-browser-crash.mts',
@@ -163,7 +172,9 @@ function requiredValueEdits(
   }
 
   const rootScopedGuard = replayedScriptTool || rootNodeTest
-  const expectedSource = rootScopedGuard ? ROOT_REQUIRED_VALUE : REQUIRED_VALUE
+  const localSource =
+    target === PIXEL_TOLERANCE ? VISUAL_REQUIRED_VALUE : REQUIRED_VALUE
+  const expectedSource = rootScopedGuard ? ROOT_REQUIRED_VALUE : localSource
   const imports = new Map<string, ImportDeclaration>()
   for (const statement of proposed.statements) {
     if (typescript.isImportDeclaration(statement)) {
@@ -185,7 +196,10 @@ function requiredValueEdits(
     proposed,
     declaration,
     localName,
-    insideAssertion,
+    (node) =>
+      insideAssertion(node) &&
+      !checksListenerCall(node, insideAssertion) &&
+      !checksIndexedSum(node, insideAssertion),
   )
   if (calls.length === 0) {
     return []
@@ -238,29 +252,6 @@ function fixtureModule(target: string): string | undefined {
 }
 
 const FIXTURE_GUARD = 'requireFixture'
-
-function parsedFixture(call: RequiredCall): boolean {
-  const [value] = call.arguments
-  if (
-    !typescript.isCallExpression(value) ||
-    typescript.isOptionalChain(value)
-  ) {
-    return false
-  }
-
-  const parser = value.expression
-  if (
-    !typescript.isPropertyAccessExpression(parser) ||
-    typescript.isOptionalChain(parser)
-  ) {
-    return false
-  }
-
-  const receiver = parser.expression
-  const json = typescript.isIdentifier(receiver) && receiver.text === 'JSON'
-
-  return json && parser.name.text === 'parse'
-}
 
 function fixtureEdits(
   previous: SourceFile,

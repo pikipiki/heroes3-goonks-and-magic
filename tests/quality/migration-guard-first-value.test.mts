@@ -101,6 +101,27 @@ test.each([
   ['JSON.stringify', '', false],
   ['JSON.parse?.', '', false],
   ['other.parse', '', false],
+  ['Buffer.from', '', true],
+  ['Buffer.from', 'const Buffer = decoder', false],
+  ['Buffer.from', 'Buffer.from = decoder', false],
+  ['Buffer.from', 'window.Buffer.from = decoder', false],
+  ['Buffer.from?.', '', false],
+  ['Buffer.alloc', '', false],
+  ['other.from', '', false],
+  ['Object.keys', '', true],
+  ['Object.keys', 'Object.values(catalogue)', true],
+  ['Object.keys', 'Object.hasOwn(catalogue, key)', true],
+  ['Object.keys', 'Object.assign({}, ...sources)', true],
+  ['Object.keys', 'Object.assign(Object, replacement)', false],
+  ['Object.keys', 'Object.assign = override', false],
+  ['Object.keys', 'Object.values(Object)', false],
+  ['Object.assign', '', false],
+  ['Object.hasOwn', '', false],
+  ['Object.keys', 'const Object = library', false],
+  ['Object.keys', 'Object.keys = enumerate', false],
+  ['Object.keys?.', '', false],
+  ['Object.values', '', false],
+  ['other.keys', '', false],
 ])('checks first input for %s with binding %s', (method, binding, accepted) => {
   const header = `import { expect } from 'vitest'
     ${binding}
@@ -166,4 +187,110 @@ test('keeps activation with a checked control as the first assertion input', () 
   expect(guardedMigrationDifference(original, repeated, target)).toBeDefined()
   expect(guardedMigrationDifference(original, changed, target)).toBeDefined()
   expect(guardedMigrationDifference(original, inverted, target)).toBeDefined()
+})
+
+test.each([
+  ['tests/quality/storybook-pixels.mts', '../../', true],
+  ['tests/quality/visual/pixel-tolerance.mts', '../../../', true],
+  ['tests/quality/visual/pixel-tolerance.mts', '../../', false],
+  ['tests/quality/storybook-pixels.mts', '../../../', false],
+  ['tests/quality/visual/unknown.mts', '../../../', false],
+])('checks the guard import for %s from %s', (target, prefix, allowed) => {
+  const original = 'const red = image.data[offset]'
+  const binding =
+    "import { required } from '" + prefix + "src/browser/required-value.mts'"
+  const guarded = binding + "\nconst red = required(image.data[offset], 'red')"
+  const changed = guarded.replace('[offset]', '[offset + 1]')
+
+  expect(
+    guardedMigrationDifference(original, guarded, target) === undefined,
+  ).toBe(allowed)
+  expect(guardedMigrationDifference(original, changed, target)).toBeDefined()
+})
+
+const LISTENER_TEST = 'tests/quality/autosave-runtime.test.mts'
+const VITEST_IMPORT = "import {expect} from 'vitest';"
+const READ_LISTENER = "listeners.get('ready')"
+const CHECK_LISTENER = "required(listeners.get('ready'), 'ready')"
+const REQUIRED_IMPORT =
+  "import {required} from '../../src/browser/required-value.mts';"
+const LISTENER_CALL =
+  "expect(() => listeners.get('ready')({detail:null})).not.toThrow()"
+
+test('a missing listener still fails the original no-throw assertion', () => {
+  const prior = VITEST_IMPORT + LISTENER_CALL
+  const checked = REQUIRED_IMPORT + prior.replace(READ_LISTENER, CHECK_LISTENER)
+  const changed = checked.replace('detail:null', 'detail:true')
+
+  expect(
+    guardedMigrationDifference(prior, checked, LISTENER_TEST),
+  ).toBeUndefined()
+  expect(
+    guardedMigrationDifference(prior, changed, LISTENER_TEST),
+  ).toBeDefined()
+})
+
+test.each([
+  LISTENER_CALL.replace('({detail:null})', '?.({detail:null})'),
+  LISTENER_CALL.replace(READ_LISTENER, 'listeners'),
+  LISTENER_CALL.replace('.not', ''),
+  LISTENER_CALL.replace('not.toThrow()', "not.toThrow('specific')"),
+  LISTENER_CALL.replace('listeners.get', 'listeners.remove'),
+  LISTENER_CALL.replace('listeners.get', 'listeners?.get'),
+  LISTENER_CALL.replace('listeners.get', 'other.listeners.get'),
+  LISTENER_CALL.replace("get('ready')", "get('ready', action)"),
+  LISTENER_CALL.replace('({detail:null})', ''),
+  'expect(() => {' + LISTENER_CALL + '}).toThrow()',
+  "expect(() => listeners.get('ready').call(null)).not.toThrow()",
+])('refuses to relocate or weaken the assertion in %s', (body) => {
+  const prior = VITEST_IMPORT + body
+  const checked =
+    REQUIRED_IMPORT +
+    prior.replace(
+      /(?:other\.)?listeners(?:\??\.\w+\([^)]*\))?/u,
+      "required($&, 'ready')",
+    )
+
+  expect(
+    guardedMigrationDifference(prior, checked, LISTENER_TEST),
+  ).toBeDefined()
+})
+
+const OBJECT_READ =
+  "import assert from 'node:assert/strict';function verify(){assert.deepEqual(Object.keys(merge().artifacts),['first']);}"
+const CHECKED_READ =
+  "import {required} from '../src/browser/required-value.mts';import assert from 'node:assert/strict';function verify(){const mergedArtifacts=required(merge().artifacts,'artifacts');assert.deepEqual(Object.keys(mergedArtifacts),['first']);}"
+const NODE_TARGET = 'tests/era-opening-summons.test.mts'
+
+test.each([
+  ['Object.entries(services)', true],
+  ['Object.keys=other', false],
+  ['Object.entries=other', false],
+  ['consume(Object)', false],
+  ['Object.replace(services)', false],
+])(
+  'checks Object bindings before moving an artifact read with %s',
+  (operation, allowed) => {
+    const original = OBJECT_READ + operation
+    const candidate = CHECKED_READ + operation
+    const difference = guardedMigrationDifference(
+      original,
+      candidate,
+      NODE_TARGET,
+    )
+
+    expect(difference === undefined).toBe(allowed)
+  },
+)
+
+test('refuses to move a read ahead of a dynamically selected method', () => {
+  const original = OBJECT_READ.replace('assert.deepEqual', 'handlers[choose()]')
+  const candidate = CHECKED_READ.replace(
+    'assert.deepEqual',
+    'handlers[choose()]',
+  )
+
+  expect(
+    guardedMigrationDifference(original, candidate, NODE_TARGET),
+  ).toBeDefined()
 })

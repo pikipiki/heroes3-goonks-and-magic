@@ -1,3 +1,6 @@
+import { RUNTIME_FIXTURES } from './node-runtime-fixtures.mts'
+import { PROGRESSION_FIXTURES } from './node-progression-fixtures.mts'
+import { CAMPAIGN_FIXTURES } from './node-campaign-fixtures.mts'
 import { z } from 'zod'
 import { CONTENT_FIXTURES } from './node-content-fixtures.mts'
 import {
@@ -237,7 +240,10 @@ const TILE_PROOF = MAP_VALIDATION.extend({
   regressions: z.record(z.string(), REPORT),
 })
 const FIXTURES = {
+  ...RUNTIME_FIXTURES,
+  ...CAMPAIGN_FIXTURES,
   ...CONTENT_FIXTURES,
+  ...PROGRESSION_FIXTURES,
   hostedClaim: z.looseObject({ code: z.string(), claimId: z.string() }),
   hostedGames: z
     .tuple([z.looseObject({ matchId: z.string() })])

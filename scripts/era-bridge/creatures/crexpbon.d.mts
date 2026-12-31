@@ -70,7 +70,7 @@ export interface ExperienceCompileOptions {
   readonly experienceSulfide?: string
   readonly experienceBeforeAttack?: string
   readonly experienceDefenseReduction?: string
-  readonly experienceCrystal?: string
+  readonly experienceCrystal?: string | null
   readonly experienceWerewolf?: string
   readonly experienceGolem?: string
   readonly experienceSpring?: string
@@ -81,20 +81,32 @@ export interface ExperienceCompileOptions {
   readonly throwOnError?: boolean
 }
 
+type SpellTiming = (2 | 3) & { readonly contract?: never }
+interface SourceMetadata {
+  readonly contract: string
+  readonly sourceCreatureId: number
+}
+
 interface ExperienceBonus {
   readonly type: string
   readonly subtype?: string
   readonly val?: number
   readonly valueType?: string
-  readonly addInfo?: unknown
+  readonly addInfo?: SpellTiming | SourceMetadata
 }
 
 interface ExperienceDefinition {
-  readonly abilities: Readonly<Record<string, ExperienceBonus | undefined>>
+  readonly abilities: Readonly<Record<string, ExperienceBonus>>
   readonly stackExperience: readonly {
     readonly bonus: ExperienceBonus
     readonly values: readonly (number | boolean)[]
   }[]
+}
+
+interface ExperienceService {
+  readonly values: readonly number[]
+  readonly chancePercent?: number
+  readonly modifier?: number
 }
 
 interface ExperienceRuntimeBinding {
@@ -104,7 +116,7 @@ interface ExperienceRuntimeBinding {
   readonly spell?: string
   readonly source?: string
   readonly line?: number
-  readonly service?: Readonly<Record<string, unknown>>
+  readonly service?: ExperienceService
   readonly [field: string]: unknown
 }
 
