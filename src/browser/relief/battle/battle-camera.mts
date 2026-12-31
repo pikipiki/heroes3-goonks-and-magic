@@ -2,7 +2,10 @@ import { aimCamera } from '../maths/camera.mjs'
 import { projectPoint } from '../maths/projection.mjs'
 import { FIELD_CENTRE } from './battle-space.mjs'
 import type { FieldSide, FieldSpan, Framing } from './battle-drawing.types.mjs'
-import type { BattleCameraView } from '../contracts/battle.types.mjs'
+import type {
+  BattleCameraView,
+  BattleSight,
+} from '../contracts/battle.types.mjs'
 import type { CameraFrame, Vector } from '../contracts/relief.types.mjs'
 
 const LEAN_LIMIT = 1.2
@@ -10,7 +13,13 @@ const FIELD_BOTTOM = 0.945
 const FITTING_STEPS = 12
 const FIRST_WIDTH = 500
 const SCREEN_CENTRE = { x: 0, y: 0 }
-const TARGET: Vector = [FIELD_CENTRE.x, 0, FIELD_CENTRE.y]
+const WHOLE_FIELD: BattleSight = {
+  ...FIELD_CENTRE,
+  scale: 1,
+  turn: 0,
+  tilt: 0,
+}
+const PITCHES = { lowest: 14, highest: 84 }
 const FAR_TROOP = 90
 const CORNERS: readonly Vector[] = [
   [14, 0, 86],
@@ -62,12 +71,18 @@ function frameOf(
   aspect: number,
   { turn, halfAngle }: FieldSide,
   offset = SCREEN_CENTRE,
+  sight = WHOLE_FIELD,
 ): CameraFrame {
+  const target: Vector = [sight.x, 0, sight.y]
+  const facing = turn + sight.turn
+  const wantedPitch = pitch + sight.tilt
+  const heldPitch = Math.max(PITCHES.lowest, wantedPitch)
+
   return aimCamera({
-    target: TARGET,
-    width,
-    yaw: turn,
-    pitch,
+    target,
+    width: width / sight.scale,
+    yaw: facing,
+    pitch: Math.min(PITCHES.highest, heldPitch),
     halfAngle,
     aspect,
     headroom: 0,
@@ -167,25 +182,21 @@ export function fieldSide(isWide: boolean, isSiege: boolean): FieldSide {
 export function battleCamera({
   aspect,
   lean,
-  zoom,
+  sight,
   isWide,
   isSiege,
 }: BattleCameraView): CameraFrame {
   const side = fieldSide(isWide, isSiege)
   const framing = framingFor(aspect, side)
   const offset = {
-    x: limitLean(lean.x) * side.lean.x,
-    y: limitLean(lean.y) * side.lean.y,
+    x: (limitLean(lean.x) * side.lean.x) / sight.scale,
+    y: (limitLean(lean.y) * side.lean.y) / sight.scale,
   }
-  const camera = frameOf(framing, aspect, side, offset)
-  const lens = {
-    x: camera.lens.x * zoom.scale,
-    y: camera.lens.y * zoom.scale,
-  }
+  const camera = frameOf(framing, aspect, side, offset, sight)
   const shift = {
-    x: (camera.shift.x + framing.slide) * zoom.scale + zoom.x,
-    y: (camera.shift.y + framing.lift) * zoom.scale + zoom.y,
+    x: camera.shift.x + framing.slide,
+    y: camera.shift.y + framing.lift,
   }
 
-  return { ...camera, lens, shift }
+  return { ...camera, shift }
 }

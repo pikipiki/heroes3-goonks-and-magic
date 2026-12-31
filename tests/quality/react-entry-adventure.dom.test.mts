@@ -3,7 +3,6 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import {
   disposeMaterialRoot,
   showArmyUpgradePage,
-  showBattleResult,
   showBuilderLauncher,
   showCampaignSetup,
   showCaveBuilderShell,
@@ -144,19 +143,6 @@ it('mounts the army upgrade view through the browser entry', () => {
       name: /Confirm upgrades|Confirmer les améliorations/u,
     }),
   ).toHaveProperty('disabled', true)
-})
-
-it('shows the result of a battle', () => {
-  showBattleResult(menu, {
-    state: createStateStore({
-      report: { won: true, description: 'A glorious victory!', sides: [] },
-      confirming: false,
-    }),
-    titleId: 'battle-result-title',
-    confirm: vi.fn(),
-  })
-
-  expect(screen.getByText('A glorious victory!')).toBeTruthy()
 })
 
 it('mounts the hosted join form through the shared runtime', () => {

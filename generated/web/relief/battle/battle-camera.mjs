@@ -6,7 +6,13 @@ const FIELD_BOTTOM = 0.945
 const FITTING_STEPS = 12
 const FIRST_WIDTH = 500
 const SCREEN_CENTRE = { x: 0, y: 0 }
-const TARGET = [FIELD_CENTRE.x, 0, FIELD_CENTRE.y]
+const WHOLE_FIELD = {
+  ...FIELD_CENTRE,
+  scale: 1,
+  turn: 0,
+  tilt: 0,
+}
+const PITCHES = { lowest: 14, highest: 84 }
 const FAR_TROOP = 90
 const CORNERS = [
   [14, 0, 86],
@@ -56,12 +62,17 @@ function frameOf(
   aspect,
   { turn, halfAngle },
   offset = SCREEN_CENTRE,
+  sight = WHOLE_FIELD,
 ) {
+  const target = [sight.x, 0, sight.y]
+  const facing = turn + sight.turn
+  const wantedPitch = pitch + sight.tilt
+  const heldPitch = Math.max(PITCHES.lowest, wantedPitch)
   return aimCamera({
-    target: TARGET,
-    width,
-    yaw: turn,
-    pitch,
+    target,
+    width: width / sight.scale,
+    yaw: facing,
+    pitch: Math.min(PITCHES.highest, heldPitch),
     halfAngle,
     aspect,
     headroom: 0,
@@ -130,21 +141,17 @@ export function fieldSide(isWide, isSiege) {
   }
   return isSiege ? TALL_SIEGE : TALL_FIELD
 }
-export function battleCamera({ aspect, lean, zoom, isWide, isSiege }) {
+export function battleCamera({ aspect, lean, sight, isWide, isSiege }) {
   const side = fieldSide(isWide, isSiege)
   const framing = framingFor(aspect, side)
   const offset = {
-    x: limitLean(lean.x) * side.lean.x,
-    y: limitLean(lean.y) * side.lean.y,
+    x: (limitLean(lean.x) * side.lean.x) / sight.scale,
+    y: (limitLean(lean.y) * side.lean.y) / sight.scale,
   }
-  const camera = frameOf(framing, aspect, side, offset)
-  const lens = {
-    x: camera.lens.x * zoom.scale,
-    y: camera.lens.y * zoom.scale,
-  }
+  const camera = frameOf(framing, aspect, side, offset, sight)
   const shift = {
-    x: (camera.shift.x + framing.slide) * zoom.scale + zoom.x,
-    y: (camera.shift.y + framing.lift) * zoom.scale + zoom.y,
+    x: camera.shift.x + framing.slide,
+    y: camera.shift.y + framing.lift,
   }
-  return { ...camera, lens, shift }
+  return { ...camera, shift }
 }

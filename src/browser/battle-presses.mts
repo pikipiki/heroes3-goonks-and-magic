@@ -1,4 +1,5 @@
 import { contextualBattleAction } from './battle-action.mjs'
+import { battleAim } from './battle-aim.mjs'
 import { canInspectBattle, inspectionUnits } from './battle-inspection.mjs'
 import {
   battleTeamCapabilities,
@@ -44,6 +45,7 @@ export interface BattlePressOptions {
 }
 
 const reach = 16
+const AWAY: BattlePoint = { x: 0, y: 0 }
 const cannotCast = {
   fr: 'Ton héros ne peut pas lancer de sort maintenant.',
   en: 'Your hero cannot cast a spell right now.',
@@ -163,6 +165,12 @@ function inTactics(
 const movePresses = (options: BattlePressOptions): PressTable => {
   const { getState, getCapabilities, getSelected, send } = options
 
+  function cancelAim(): void {
+    if (battleAim.source.read()) {
+      options.choosePoint(AWAY)
+    }
+  }
+
   const canMove = () => !options.isCancellingSpell() && getCapabilities().move
 
   return {
@@ -178,9 +186,12 @@ const movePresses = (options: BattlePressOptions): PressTable => {
       const action = contextualBattleAction(state, point)
       if (!canMove() || !point || !action.enabled) return
 
+      const aimedHex = battleAim.prepareStrike()
+
       options.confirmSelection(point)
-      battleOrders.actOnHex(send, action.hex)
+      battleOrders.actOnHex(send, aimedHex ?? action.hex)
     },
+    'battle-aim-cancel': cancelAim,
     target: () => {
       const state = getState()
       const point = getSelected()

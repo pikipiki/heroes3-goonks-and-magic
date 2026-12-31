@@ -14,8 +14,8 @@ const CENTRE = { across: 355, away: 322 }
 const REACH = { across: 400, away: 330 }
 const TRIES = 40
 const NEARNESS = 1.25
-const HALF_VIEW = 1.9
-const WIDE_VIEW = -Math.PI / 2
+const FORMER_VIEW = 1.9
+const WHOLE_TURN = Math.PI / FORMER_VIEW
 const ROOM_SHARE = 0.5
 const FORT_AREA: PictureArea = { x: 400, y: 20, w: 620, h: 610 }
 const RINGS: readonly (readonly [PlantName, LandRing])[] = [
@@ -72,13 +72,6 @@ export function createBattleLand({
   const counts = LAND_COUNTS[kind]
   const taken: (LandSpot & { readonly room: number })[] = []
 
-  function plantSpot(ring: LandRing): LandSpot {
-    const middle = isWide ? WIDE_VIEW : 0
-    const turn = middle + chance(-HALF_VIEW, HALF_VIEW)
-
-    return spotIn(chance, ring, NEARNESS, turn)
-  }
-
   function isFree(spot: LandSpot, room: number): boolean {
     if (isSiege && isInFort(spot)) {
       return false
@@ -99,10 +92,10 @@ export function createBattleLand({
   ): void {
     for (let index = 0; index < Math.round(count * share); index += 1) {
       let tries = TRIES
-      let spot = plantSpot(ring)
+      let spot = spotIn(chance, ring, NEARNESS, chance(0, FULL_TURN))
 
       while (tries > 0 && !isFree(spot, ring.room)) {
-        spot = plantSpot(ring)
+        spot = spotIn(chance, ring, NEARNESS, chance(0, FULL_TURN))
         tries -= 1
       }
 
@@ -128,7 +121,7 @@ export function createBattleLand({
   }
 
   for (const [name, ring] of RINGS) {
-    plant(counts[name] ?? 0, ring, (spot) => {
+    plant((counts[name] ?? 0) * WHOLE_TURN, ring, (spot) => {
       PLANTERS[name](brush, spot, flora)
     })
   }

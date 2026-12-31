@@ -576,7 +576,7 @@
   "generated/web/battle-relief.mjs",
   "generated/web/battle-relief-marks.mjs",
   "generated/web/battle-relief-reading.mjs",
-  "generated/web/battle-relief-zoom.mjs",
+  "generated/web/battle-relief-sight.mjs",
   "generated/web/battle-siege-reading.mjs",
   "generated/web/battle-siege-sheet.mjs",
   "generated/web/battle-siege-space.mjs",
@@ -658,5 +658,15 @@
   "generated/web/relief/map/sprite-shelves.mjs",
   "generated/web/relief/map/tile-picture.mjs",
   "generated/web/shown-map-relief.mjs",
-  "generated/web/relief/graphics/sprite-list.mjs"
+  "generated/web/relief/graphics/sprite-list.mjs",
+  "generated/web/battle-aim.mjs",
+  "generated/web/battle-aim-sides.mjs",
+  "generated/web/battle-aim-troops.mjs",
+  "generated/web/battle-aim-panel.mjs",
+  "generated/web/battle-duel.mjs",
+  "generated/web/battle-sight-space.mjs",
+  "src/components/battle/AimPanel/AimPanel.tsx",
+  "src/containers/battle/BattleAimContainer/BattleAimContainer.tsx",
+  "generated/web/battle-relief-watch.mjs",
+  "src/pages/BattlePresentation/mountBattlePresentation.tsx"
 ]

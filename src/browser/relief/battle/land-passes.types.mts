@@ -17,6 +17,7 @@ export interface LandView {
   readonly isWide: boolean
   readonly isHigh: boolean
   readonly camera: CameraFrame
+  readonly target: Vector
   readonly kept: readonly KeptPlace[]
 }
 

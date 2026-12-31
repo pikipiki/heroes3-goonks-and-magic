@@ -70,14 +70,14 @@ export function createBattlePainter(
     }
 
     const { width, height } = context.canvas
-    const { zoom, isWide, troops, kept } = reading
+    const { sight, isWide, troops, kept } = reading
     const aspect = width / height
     const isSiege = reading.siege !== undefined
     const kind = reading.land
     const camera = battleCamera({
       aspect,
       lean: tilt,
-      zoom,
+      sight,
       isWide,
       isSiege,
     })
@@ -97,7 +97,9 @@ export function createBattlePainter(
     const isHigh = quality === 'high'
 
     const fighting = troops.filter(({ name }) => kept.includes(name))
+    const target: Vector = [sight.x, 0, sight.y]
     const land = {
+      target,
       kind,
       isSiege,
       isWide,
@@ -109,8 +111,8 @@ export function createBattlePainter(
     onCamera(camera)
     sendScene({ camera, light, lamps, time, isHigh })
     drawBattle(targets.scene, reading, light, land, {
-      beyond: packTroops(beyond),
-      near: packTroops(near),
+      beyond: packTroops(beyond, camera),
+      near: packTroops(near, camera),
       fort: packPieces(fort),
     })
     drawFinish(targets, {

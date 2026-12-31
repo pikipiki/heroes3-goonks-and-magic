@@ -9,7 +9,7 @@ import type { LandDrawing, SunView } from '../nature/land-graphics.types.mjs'
 import type { LandMesh } from '../nature/nature.types.mjs'
 import type { LandKind } from '../contracts/battle.types.mjs'
 import type { ReliefProgram } from '../contracts/graphics.types.mjs'
-import type { DayLight, Vector } from '../contracts/relief.types.mjs'
+import type { DayLight } from '../contracts/relief.types.mjs'
 import type { KeptPlace, LandPasses, LandView } from './land-passes.types.mjs'
 
 const NOISE_UNIT = 0
@@ -19,7 +19,6 @@ const KEPT_LIMIT = 4
 const NUMBERS_PER_PLACE = 4
 const LIGHT_SHARE = 0.5
 const NEAR_FADE = { hidden: 0.58, shown: 0.74 }
-const TARGET_DISTANCE: Vector = [400, 0, 312]
 const NO_LAND: LandMesh = {
   points: new ArrayBuffer(0),
   triangles: new Uint32Array(0),
@@ -92,14 +91,14 @@ export function createLandPasses(
     sendSunRows(context, program, sunlight.rows())
   }
 
-  function draw({ kind, camera, kept }: LandView): void {
+  function draw({ kind, camera, kept, target }: LandView): void {
     if (!kind) {
       return
     }
 
     const { place, forward } = camera
     const distance = forward.reduce((total, part, axis) => {
-      return total + part * ((TARGET_DISTANCE[axis] ?? 0) - (place[axis] ?? 0))
+      return total + part * ((target[axis] ?? 0) - (place[axis] ?? 0))
     }, 0)
 
     context.useProgram(land.program)

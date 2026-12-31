@@ -45,7 +45,7 @@ export const DRAWN_PIECES: readonly DrawnPiece[] = [
 ]
 const PICTURE_BYTES = 'data'
 
-export const WHOLE = { scale: 1, x: 0, y: 0 }
+export const WHOLE = { scale: 1, x: 400, y: 312, turn: 0, tilt: 0 }
 
 export function createPixels(
   width: number,
@@ -84,7 +84,7 @@ export function createReading(
     troops: [PIKEMAN, GOBLIN, DRAGON],
     kept: ['1'],
     weekday: 2,
-    zoom: WHOLE,
+    sight: WHOLE,
     isWide: false,
     landscape: live,
     obstacles: live,

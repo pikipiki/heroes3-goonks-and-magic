@@ -106,4 +106,6 @@ Les portes de la migration restent valables. La 3D ajoute celles-ci.
 - La barre des ressources garde le fond de pierre marron du jeu.
 - En paysage, les commandes prennent un tiers de l’écran au plus et vont jusqu’aux bords. Le relief y est deux fois plus faible qu’en portrait.
 - Pincer pour zoomer fonctionne sur la carte et en combat.
+- En combat, un doigt tourne la caméra autour du champ. Un premier toucher sur un
+  ennemi montre l’unité transparente à sa place d’attaque, un second frappe.
 - Chaque sort a sa lumière, qui éclaire le décor et les troupes, avec intensité et bloom réglables. Les ombres des sorts partagent l’image de l’ombre du soleil : une image séparée doublait le coût du météore sur le Mac.

@@ -49,7 +49,7 @@ const OPEN = { isSiege: false, isWide: false, share: 0.3 }
 const CAMERA = battleCamera({
   aspect: 0.6,
   lean: { x: 0, y: 0 },
-  zoom: WHOLE,
+  sight: WHOLE,
   isWide: false,
   isSiege: false,
 })
@@ -244,6 +244,7 @@ describe('the sun over the land', () => {
       isWide: false,
       isHigh: false,
       camera: CAMERA,
+      target: [WHOLE.x, 0, WHOLE.y],
       kept: [{ place: [100, 30, 300], radius: 40 }],
     }
 

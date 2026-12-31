@@ -3972,3 +3972,19 @@ paysage.
 - Aucune publication sur `main` avant celle du lot de migration de Codex, à la
   demande transmise par le coordinateur le 31 décembre.
 - Prochaine action : essayer le combat dans le vrai jeu.
+
+## Gestes du prototype dans le combat 3D
+
+- Demande de Franky du 31 décembre à 11 h 45 : tourner autour des créatures vues
+  de près et voir où l’unité va frapper, comme dans le prototype.
+- Delta : un doigt tourne et incline la caméra, deux doigts zooment. Un premier
+  toucher sur un ennemi approche la caméra, cerne l’ennemi en rouge et montre
+  l’unité transparente à sa place d’attaque. Glisser sur l’ennemi, toucher une
+  case ou les flèches change le côté. Un panneau donne les pertes prévues,
+  « Annuler » et « Attaquer ». Un second toucher frappe aussi.
+- Le côté choisi passe par le pointeur déjà connu du moteur, puis par l’ordre
+  d’attaque habituel. Le moteur n’est pas modifié. Hors 3D, rien ne change.
+- Contrôles locaux : style, types et tests des modules touchés.
+- Reste : couverture complète, essais en portrait, paysage et siège, puis pull
+  request. La publication attend toujours celle de la migration.
+- Prochaine action : essayer ces gestes dans le vrai jeu.

@@ -30,6 +30,7 @@ import type { DayLight } from '../../src/browser/relief/contracts/relief.types.m
 import type {
   BattlePlacement,
   ShownTroop,
+  TroopLook,
 } from '../../src/browser/relief/contracts/battle.types.mts'
 
 const STILL = { x: 0, y: 0 }
@@ -53,11 +54,11 @@ function paintFire(across: number, down: number): readonly number[] {
 function cameraFor(
   aspect = PHONE_ASPECT,
   lean = STILL,
-  zoom = WHOLE,
+  sight = WHOLE,
   isWide = false,
   isSiege = false,
 ) {
-  return battleCamera({ aspect, lean, zoom, isWide, isSiege })
+  return battleCamera({ aspect, lean, sight, isWide, isSiege })
 }
 
 describe('the battle camera', () => {
@@ -132,11 +133,26 @@ describe('the battle camera', () => {
   })
 
   it('brings the field closer', () => {
-    const near = cameraFor(PHONE_ASPECT, STILL, { scale: 2, x: 0.1, y: -0.2 })
-    const { lens } = cameraFor()
+    const sight = { ...WHOLE, x: 500, y: 200, scale: 2 }
+    const near = cameraFor(PHONE_ASPECT, STILL, sight)
+    const distant = cameraFor()
+    const nearCentre = projectPoint([500, 0, 200], near)
+    const farCentre = projectPoint([WHOLE.x, 0, WHOLE.y], distant)
 
-    expect(near.lens.x).toBeCloseTo(lens.x * 2)
-    expect(near.lens.y).toBeCloseTo(lens.y * 2)
+    expect(nearCentre.distance).toBeLessThan(farCentre.distance)
+    expect(nearCentre.x).toBeCloseTo(farCentre.x)
+  })
+
+  it('turns around the field and tilts within limits', () => {
+    const behind = cameraFor(PHONE_ASPECT, STILL, { ...WHOLE, turn: 180 })
+    const lowest = cameraFor(PHONE_ASPECT, STILL, { ...WHOLE, tilt: -900 })
+    const lower = cameraFor(PHONE_ASPECT, STILL, { ...WHOLE, tilt: -999 })
+    const [front = 0] = cameraFor().right
+    const [back = 0] = behind.right
+
+    expect(Math.sign(front)).toBe(-Math.sign(back))
+    expect(lowest.place).toEqual(lower.place)
+    expect(lowest.place[1]).toBeGreaterThan(0)
   })
 })
 
@@ -198,7 +214,7 @@ describe('the place of each troop', () => {
   })
 
   it('packs a troop on its feet', () => {
-    const packed = packTroops([{ troop: PIKEMAN, opacity: 0.5 }])
+    const packed = packTroops([{ troop: PIKEMAN, opacity: 0.5 }], cameraFor())
     const [along, height, away, opacity, left, bottom, width] = packed
 
     expect(packed).toHaveLength(NUMBERS_PER_TROOP)
@@ -206,6 +222,28 @@ describe('the place of each troop', () => {
     expect(left).toBeLessThan(0)
     expect(bottom).toBeLessThan(0)
     expect(width).toBeGreaterThan(76)
+    expect([...packed.slice(12)]).toEqual([0, 0, 0, 0])
+  })
+
+  it('turns the drawings with the camera, and the troop that looks back', () => {
+    const behind = cameraFor(PHONE_ASPECT, STILL, { ...WHOLE, turn: 180 })
+    const look: TroopLook = {
+      opacity: 0.5,
+      outline: [1, 0, 0],
+      strength: 0.75,
+      isTurned: true,
+    }
+    const troop = { ...PIKEMAN, look }
+    const turned = packTroops([{ troop, opacity: 1 }], cameraFor())
+    const mirrored = packTroops([{ troop: PIKEMAN, opacity: 1 }], behind)
+    const both = packTroops([{ troop, opacity: 1 }], behind)
+    const shown = showTroops([troop], ['1'], cameraFor(), new Map(), 1000)
+
+    expect(turned[6]).toBeLessThan(0)
+    expect(mirrored[6]).toBeLessThan(0)
+    expect(both[6]).toBeGreaterThan(0)
+    expect([...turned.slice(12)]).toEqual([1, 0, 0, 0.75])
+    expect(shown[0]?.opacity).toBe(0.5)
   })
 })
 

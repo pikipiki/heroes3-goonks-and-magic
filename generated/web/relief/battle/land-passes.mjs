@@ -12,7 +12,6 @@ const KEPT_LIMIT = 4
 const NUMBERS_PER_PLACE = 4
 const LIGHT_SHARE = 0.5
 const NEAR_FADE = { hidden: 0.58, shown: 0.74 }
-const TARGET_DISTANCE = [400, 0, 312]
 const NO_LAND = {
   points: new ArrayBuffer(0),
   triangles: new Uint32Array(0),
@@ -70,13 +69,13 @@ export function createLandPasses(context, noise) {
     readPicture(context, program, 'u_sunPicture', SUN_UNIT, sunlight.texture)
     sendSunRows(context, program, sunlight.rows())
   }
-  function draw({ kind, camera, kept }) {
+  function draw({ kind, camera, kept, target }) {
     if (!kind) {
       return
     }
     const { place, forward } = camera
     const distance = forward.reduce((total, part, axis) => {
-      return total + part * ((TARGET_DISTANCE[axis] ?? 0) - (place[axis] ?? 0))
+      return total + part * ((target[axis] ?? 0) - (place[axis] ?? 0))
     }, 0)
     context.useProgram(land.program)
     readPicture(context, land, 'u_noise', NOISE_UNIT, noise)
