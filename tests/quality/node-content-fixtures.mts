@@ -169,7 +169,49 @@ const ART_REPORT = z.object({
   ),
 })
 
+const HERO_PORTRAIT = z.object({
+  texts: z.object({ name: z.string().optional() }).optional(),
+  images: z.object({ large: z.string() }).optional(),
+})
+export type HeroPortraitFixture = z.output<typeof HERO_PORTRAIT>
+
+const ROSTER_FAMILY = z.object({ units: z.array(z.object({ id: z.string() })) })
+const TIER = z.array(z.unknown())
+const TOWN_ROSTER = z.object({
+  town: z.object({
+    creatures: z.tuple([
+      TIER,
+      TIER,
+      TIER,
+      TIER,
+      TIER,
+      TIER,
+      TIER,
+      z.array(z.string()),
+    ]),
+  }),
+})
+
+const ANIMATED_CREATURE = z.object({
+  name: z.object({ singular: z.string() }),
+  graphics: z.object({
+    animation: z.string(),
+    animationTime: z.object({ idle: z.number() }),
+    iconSmall: z.string(),
+    iconLarge: z.string(),
+  }),
+})
+
 export const CONTENT_FIXTURES = {
+  animatedCreatures: z.record(z.string(), ANIMATED_CREATURE),
+  portraitAudit: z.object({ rosters: z.array(ROSTER_FAMILY) }),
+  portraitTowns: z.record(z.string(), TOWN_ROSTER),
+  portraitManifest: z.object({
+    heroes: z.array(z.string()),
+    french: z.object({ translations: z.array(z.string()) }),
+  }),
+  portraitTranslations: z.record(z.string(), z.string()),
+  portraitHeroes: z.record(z.string(), HERO_PORTRAIT),
   levelEightEvolution: z.object({
     guardianOfZeus: EVOLVED_ART,
     antichrist: EVOLVED_ART,

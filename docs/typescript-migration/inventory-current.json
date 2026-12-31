@@ -25078,5 +25078,101 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "tests/quality/vitest-settings.mts, projet node."
+  },
+  "tests/era-campaign-structured.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-campaign-structured.test.mts."
+  },
+  "tests/era-campaign-structured.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Rejeu Node, 108 assertions identiques y compris au chargement.",
+    "javascriptPredecessor": "tests/era-campaign-structured.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "5a5f7bf6629e95a09d9078bb7bf09b8a78638ee958e6c7406b96329e50a9c07b",
+      "candidateSha256": "d8636b828d3eff498828d442de96fe3c7d26beeecb1257cbf87134218ed88f33",
+      "tests": 6,
+      "assertionTraceSha256": "9505721d79e5a8fde888cb74b73966d533f571476a37d555e20b82d106257808"
+    }
+  },
+  "tests/quality/migration-file-reader.mts": {
+    "role": "active_tool",
+    "control": "native",
+    "owner": "quality",
+    "evidence": "Contrôle du chemin des ressources, du lecteur JSON local et de la portée des liaisons dans les tests des gardes."
+  },
+  "tests/goonk-hero-portraits.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/goonk-hero-portraits.test.mts."
+  },
+  "tests/goonk-hero-portraits.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Rejeu Node, 30 assertions identiques y compris au chargement.",
+    "javascriptPredecessor": "tests/goonk-hero-portraits.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "75e856d89599a457b941122d1c0cdd5662538ddfbdd7bfff62a0d737453af8e2",
+      "candidateSha256": "7b47311a9dc51f3ab7c5a6162d7d8530f7e23428cb08cf0d83d18fa522285f3e",
+      "tests": 1,
+      "assertionTraceSha256": "25882c3abb175e6f706d1be4ca28a8e95873745940c709efa7a63afb778fd7bf"
+    }
+  },
+  "tests/faction-hd-portraits.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/faction-hd-portraits.test.mts."
+  },
+  "tests/faction-hd-portraits.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Rejeu Node, 705 assertions identiques y compris au chargement.",
+    "javascriptPredecessor": "tests/faction-hd-portraits.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "416c09ebcaa7237656644ff3c8c51f23083b4f63957a113fbb5cbc8eeef60066",
+      "candidateSha256": "f484f9e34077d6298cbce1755cc6e50aef88ad95215a21cf595e8afdeb295645",
+      "tests": 3,
+      "assertionTraceSha256": "d3d46f4c571b720ae33f7f2a678ffd42e22ac37f9d6b88f42224927c0f0e15da"
+    }
+  },
+  "tests/goonk-animation.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/goonk-animation.test.mts."
+  },
+  "tests/goonk-animation.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Rejeu Node, 2616 assertions identiques y compris au chargement.",
+    "javascriptPredecessor": "tests/goonk-animation.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "c4c56a28321181af4322a1ae7a59ae722c562c80d3245b227b1b2fff07d30315",
+      "candidateSha256": "892f75cfffe2c7ea9e25438d2ce07b7eea18ef2c47f812edd954edf2d0ec6725",
+      "tests": 2,
+      "assertionTraceSha256": "18c78b7dbd68390549f743bb8123e1dab0b27ad5f0409764f4561d2eb54dab92"
+    }
+  },
+  "tests/quality/node-progression-fixtures.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Contrats des données de progression et des spécialistes relus par Node."
+  },
+  "tests/goonk-progression.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/goonk-progression.test.mts."
+  },
+  "tests/goonk-progression.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Rejeu Node, 206 assertions identiques y compris au chargement.",
+    "javascriptPredecessor": "tests/goonk-progression.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "910d0ad9fbb5b54c2f3bb3c52699661b4c30d295ca7446f97a6f96bfe6b45d83",
+      "candidateSha256": "aeb249fe73ca807217df6af438d074b2aaba19400f578f376d2c088ea4198af0",
+      "tests": 4,
+      "assertionTraceSha256": "9df10efb2dc0a1feb4635d8c3ab8f55d04b46ff980cb0820d3a96692a8beb9b7"
+    }
   }
 }

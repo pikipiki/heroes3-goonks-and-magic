@@ -5,7 +5,7 @@ interface SourceOptions {
   encoding?: string
 }
 interface CompilerOptions extends SourceOptions {
-  bindings?: Record<string, number>
+  bindings?: Record<string, number> | null | readonly unknown[]
   dialect?: string
 }
 interface ScriptToken {

@@ -162,7 +162,79 @@ const SKILL_PROOF = IDENTITY_PROOF.extend({
   previousEngineSave: z.object({ passed: z.boolean() }),
 })
 
+const FLOW_OPERATION = z.object({
+  code: z.string(),
+  args: z.tuple([REGISTER]).rest(z.unknown()),
+})
+const BRANCH = z.object({
+  receiver: z.literal('__flow'),
+  operations: z.tuple([FLOW_OPERATION]).rest(z.unknown()),
+})
+const NORMAL_COMMAND = z.object({
+  receiver: z.enum(['IF', 'VR']),
+  operations: z.tuple([SKILL_OPERATION]).rest(z.unknown()),
+})
+const STRUCTURED_COMMAND = z.union([BRANCH, NORMAL_COMMAND])
+const STRUCTURED_COMMANDS = z
+  .tuple([STRUCTURED_COMMAND])
+  .rest(STRUCTURED_COMMAND)
+type StructuredCommands = {
+  at(index: -1): z.output<typeof STRUCTURED_COMMAND>
+} & z.output<typeof STRUCTURED_COMMANDS>
+
+function hasStructuredCommands(value: unknown): value is StructuredCommands {
+  return STRUCTURED_COMMANDS.safeParse(value).success
+}
+
+const STRUCTURED_BLOCK = z.object({
+  commands: z.custom<StructuredCommands>(hasStructuredCommands),
+})
+const STRUCTURED_PROGRAM = z.object({
+  blocks: z.tuple([STRUCTURED_BLOCK]).rest(z.unknown()),
+  schemaVersion: z.number(),
+  contract: z.string(),
+  sha256: z.string(),
+})
+const BOUND_COMMAND = z.object({
+  source: z.unknown(),
+  operations: z.tuple([OPERATION]).rest(z.unknown()),
+})
+const BOUND_BLOCK = FUNCTION_BLOCK.extend({
+  commands: z.tuple([BOUND_COMMAND, BOUND_COMMAND]).rest(z.unknown()),
+})
+const BOUND_PROGRAM = z.object({
+  sourceSha256: z.string(),
+  sha256: z.string(),
+  blocks: z
+    .tuple([BOUND_BLOCK, FUNCTION_BLOCK.extend({ kind: z.string() })])
+    .rest(z.unknown()),
+})
+const POINTS_ACTION = z.object({
+  receiver: z.enum(['VR', 'HE', 'SN', '__flow']),
+})
+const POINTS_CALL = FUNCTION_BLOCK.extend({ receiver: z.literal('FU') })
+const POINTS_BLOCK = z.object({
+  commands: z.array(z.union([POINTS_ACTION, POINTS_CALL])),
+})
+const POINTS_PROGRAM = z.object({
+  sourceSha256: z.string(),
+  blocks: z.tuple([POINTS_BLOCK]).rest(z.unknown()),
+})
+const POINTS_PROOF = IDENTITY_PROOF.extend({
+  legacyAst: z.object({
+    checked: z.number(),
+    byteIdenticalLegacyAst: z.boolean(),
+  }),
+  reports: z.record(z.string(), CLASS_RUN.omit({ scenarios: true })),
+})
+
 export const CAMPAIGN_FIXTURES = {
+  structuredProgram: STRUCTURED_PROGRAM,
+  boundProgram: BOUND_PROGRAM,
+  scriptTokens: z.tuple([z.unknown(), z.looseObject({})]).rest(z.unknown()),
+  pointsProgram: POINTS_PROGRAM,
+  pointsProof: POINTS_PROOF,
+  mergedSteps: z.array(z.union([FLOW_STEP, ACTION_STEP])),
   skillProgram: SKILL_PROGRAM,
   advancedCore: ADVANCED_CORE,
   skillProof: SKILL_PROOF,

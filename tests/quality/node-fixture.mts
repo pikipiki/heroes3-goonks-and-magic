@@ -1,3 +1,4 @@
+import { PROGRESSION_FIXTURES } from './node-progression-fixtures.mts'
 import { CAMPAIGN_FIXTURES } from './node-campaign-fixtures.mts'
 import { z } from 'zod'
 import { CONTENT_FIXTURES } from './node-content-fixtures.mts'
@@ -240,6 +241,7 @@ const TILE_PROOF = MAP_VALIDATION.extend({
 const FIXTURES = {
   ...CAMPAIGN_FIXTURES,
   ...CONTENT_FIXTURES,
+  ...PROGRESSION_FIXTURES,
   garbageCollector: z.function({ input: [], output: z.unknown() }),
   hostedClaim: z.looseObject({ code: z.string(), claimId: z.string() }),
   hostedGames: z

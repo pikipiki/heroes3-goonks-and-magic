@@ -1958,7 +1958,7 @@
       "count": 12
     }
   },
-  "tests/era-campaign-structured.test.mjs": {
+  "tests/era-campaign-structured.test.mts": {
     "id-length": {
       "count": 15
     }
@@ -2678,7 +2678,7 @@
       "count": 3
     }
   },
-  "tests/faction-hd-portraits.test.mjs": {
+  "tests/faction-hd-portraits.test.mts": {
     "id-length": {
       "count": 1
     },
@@ -2714,7 +2714,7 @@
       "count": 7
     }
   },
-  "tests/goonk-animation.test.mjs": {
+  "tests/goonk-animation.test.mts": {
     "id-length": {
       "count": 5
     },
@@ -2727,7 +2727,7 @@
       "count": 2
     }
   },
-  "tests/goonk-hero-portraits.test.mjs": {
+  "tests/goonk-hero-portraits.test.mts": {
     "id-length": {
       "count": 3
     }
@@ -2737,7 +2737,7 @@
       "count": 18
     }
   },
-  "tests/goonk-progression.test.mjs": {
+  "tests/goonk-progression.test.mts": {
     "id-length": {
       "count": 14
     }

@@ -11,6 +11,7 @@ export const LINT_FIXTURE_SOURCES = [
   'migration-narrowing-guards.mts',
   'migration-guard-aliases.mts',
   'migration-guard-imports.mts',
+  'migration-file-reader.mts',
   'migration-json-reader.mts',
   'migration-guard-fixed-key.mts',
   'migration-required-guard.mts',

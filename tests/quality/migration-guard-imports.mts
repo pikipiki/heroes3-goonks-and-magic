@@ -285,3 +285,27 @@ export function readsTerrainCatalogue(value: CallExpression): boolean {
     )
   )
 }
+
+export function readsSkillFixture(
+  value: CallExpression,
+  schema: 'skillProgram' | 'advancedCore',
+): boolean {
+  const parser = value.expression
+
+  const compiler = schema === 'skillProgram'
+  const name = compiler
+    ? 'compileAdvancedClassSkillLevels'
+    : 'advancedCoreFixture'
+  const path = compiler
+    ? '../scripts/era-bridge/gameplay/advanced-class-skill-levels.mjs'
+    : '../work/browser-tests/wog-advanced-core-cases.mjs'
+  const count = compiler ? 1 : 0
+  if (!typescript.isIdentifier(parser) || parser.text !== name) {
+    return false
+  }
+
+  return (
+    value.arguments.length === count &&
+    trustedNamedImport(value.getSourceFile(), name, path)
+  )
+}
