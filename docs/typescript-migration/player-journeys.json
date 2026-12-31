@@ -122,7 +122,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/temporary-assets-prefetch.dom.test.mjs",
+            "file": "tests/quality/temporary-assets-prefetch.dom.test.mts",
             "test": "uses default fetchBinary for 200/206/error responses and mounts files via mountTemporaryAssets"
           },
           {
@@ -535,7 +535,7 @@
         "proof": [
           {
             "job": "node",
-            "file": "tests/touch-geometry.test.mjs",
+            "file": "tests/touch-geometry.test.mts",
             "test": "A gesture started before a round trip through landscape stays invalid"
           }
         ]
@@ -4145,7 +4145,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hosted-turn-notifications-recovery.dom.test.mjs",
+            "file": "tests/quality/hosted-turn-notifications-recovery.dom.test.mts",
             "test": "allows retrying when the native join export is ready before the socket bridge"
           }
         ]
@@ -4197,7 +4197,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hosted-turn-notifications-edges.dom.test.mjs",
+            "file": "tests/quality/hosted-turn-notifications-edges.dom.test.mts",
             "test": "handles invitation claim errors, delete non-json failure, personal code copy and create mode"
           }
         ]

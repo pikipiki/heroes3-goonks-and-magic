@@ -43,7 +43,66 @@ const MINE_CONTROL = z.looseObject({
   scenarios: z.tuple([z.looseObject({})]).rest(z.unknown()),
 })
 const SOURCE_REGION = z.object({ text: z.string(), textSha256: z.string() })
+const TERRAIN_TEMPLATE = z.looseObject({
+  allowedTerrains: z.array(z.string()).optional(),
+})
+const TEMPLATE_GROUP = z.looseObject({
+  templates: z.record(z.string(), TERRAIN_TEMPLATE).optional(),
+})
+const OBJECT_GROUP = z.looseObject({
+  types: z.record(z.string(), TEMPLATE_GROUP).optional(),
+})
+const PROFILE_CREATURE = z.object({
+  faction: z.string(),
+  level: z.literal([1, 2, 3, 4, 5, 6, 7]),
+  upgrades: z.exactOptional(z.array(z.string()).nullable()),
+  stackExperience: z.array(z.unknown()),
+})
+const EXPERIENCE_CONFIG = z.union([
+  z.record(z.string(), PROFILE_CREATURE),
+  z.object({ creatures: z.record(z.string(), z.unknown()) }),
+])
+
+const JOURNEY_PROOF = z.looseObject({
+  job: z.string(),
+  file: z.string(),
+  test: z.exactOptional(z.string()),
+})
+const JOURNEY_STATE = z.looseObject({
+  proof: z.exactOptional(z.array(JOURNEY_PROOF)),
+  notApplicable: z.exactOptional(z.string()),
+  missing: z.exactOptional(z.string()),
+  candidates: z.exactOptional(z.array(z.string())),
+})
+const PLAYER_JOURNEY = z.looseObject({
+  name: z.string(),
+  area: z.string(),
+  code: z.array(z.string()),
+  success: z.exactOptional(JOURNEY_STATE),
+  failure: z.exactOptional(JOURNEY_STATE),
+  cancellation: z.exactOptional(JOURNEY_STATE),
+  resume: z.exactOptional(JOURNEY_STATE),
+  engine: z.exactOptional(JOURNEY_STATE),
+})
+const FIRST_PLAYER_JOURNEY = PLAYER_JOURNEY.extend({
+  success: JOURNEY_STATE.extend({
+    proof: z.tuple([JOURNEY_PROOF], JOURNEY_PROOF),
+  }),
+})
+
 export const CONTENT_FIXTURES = {
+  playerJourneys: z.looseObject({
+    jobs: z.record(z.string(), z.array(z.string())),
+    sharedModules: z.record(z.string(), z.string()),
+    journeys: z.tuple([FIRST_PLAYER_JOURNEY], PLAYER_JOURNEY),
+    acceptedGaps: z.array(z.string()),
+  }),
+  experienceConfig: EXPERIENCE_CONFIG,
+  terrainCatalogue: z.record(z.string(), z.unknown()),
+  terrainTemplates: z.record(z.string(), OBJECT_GROUP),
+  runtimePolicy: z.looseObject({
+    creatures: z.record(z.string(), z.unknown()),
+  }),
   sourcePacks: z.object({
     packs: z.array(SOURCE_PACK),
     reborn: z.looseObject({}),

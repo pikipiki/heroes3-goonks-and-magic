@@ -238,6 +238,7 @@ const TILE_PROOF = MAP_VALIDATION.extend({
 })
 const FIXTURES = {
   ...CONTENT_FIXTURES,
+  garbageCollector: z.function({ input: [], output: z.unknown() }),
   hostedClaim: z.looseObject({ code: z.string(), claimId: z.string() }),
   hostedGames: z
     .tuple([z.looseObject({ matchId: z.string() })])

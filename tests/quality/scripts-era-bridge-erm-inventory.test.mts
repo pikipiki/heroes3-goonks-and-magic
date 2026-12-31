@@ -30,11 +30,26 @@ it('inventories ERM bytes, BOM, caret strings, triggers, post-triggers and diagn
   expect(result.triggerCount).toBe(1)
   expect(result.postTriggerCount).toBe(1)
   expect(result.events).toHaveLength(3)
+
+  if (result.events[0] === undefined) {
+    throw new Error('Missing result.events[0]')
+  }
+
   expect(result.events[0].kind).toBe('initialization')
+
+  if (result.events[1] === undefined) {
+    throw new Error('Missing result.events[1]')
+  }
+
   expect(result.events[1].kind).toBe('trigger')
   expect(result.events[1].receivers).toEqual({ VR: 2, FU: 1, UN: 1, '?': 1 })
   expect(result.events[1].calls).toEqual(['Beta'])
   expect(result.events[1].platformDependencies).toEqual(['windows-memory'])
+
+  if (result.events[2] === undefined) {
+    throw new Error('Missing result.events[2]')
+  }
+
   expect(result.events[2].kind).toBe('post-trigger')
   expect(result.events[2].platformDependencies).toEqual([
     'native-call-or-memory-copy',
@@ -46,11 +61,21 @@ it('inventories ERM bytes, BOM, caret strings, triggers, post-triggers and diagn
   const noInit = inventoryErm('!?FU(Only);\n!!VRy1:S1;\n', 'only.erm')
 
   expect(noInit.events).toHaveLength(1)
+
+  if (noInit.events[0] === undefined) {
+    throw new Error('Missing noInit.events[0]')
+  }
+
   expect(noInit.events[0].kind).toBe('trigger')
 
   const emptyTriggers = inventoryErm('plain comment line', 'empty.erm')
 
   expect(emptyTriggers.events).toHaveLength(1)
+
+  if (emptyTriggers.events[0] === undefined) {
+    throw new Error('Missing emptyTriggers.events[0]')
+  }
+
   expect(emptyTriggers.events[0].kind).toBe('initialization')
 })
 
@@ -58,7 +83,11 @@ it('binds verified event evidence and rejects stale or incomplete bindings', () 
   const inv = inventoryErm('!?FU(Test);\n!!VRy1:S1;\n', 'test.erm')
   const target = inv.events[0]
 
-  const resolveFile = (file) => ({ file, sha: 'ok' })
+  if (target === undefined) {
+    throw new Error('Missing ERM event')
+  }
+
+  const resolveFile = (file: string) => ({ file, sha: 'ok' })
 
   const bound = bindEvents(
     inv.events,
@@ -97,6 +126,10 @@ it('binds verified event evidence and rejects stale or incomplete bindings', () 
     resolveFile,
   )
 
+  if (bound[0] === undefined) {
+    throw new Error('Missing bound[0]')
+  }
+
   expect(bound[0].status).toBe('validated')
   expect(bound[0].bindings).toHaveLength(3)
 })
@@ -105,7 +138,11 @@ it('rejects stale, invalid or incomplete event bindings', () => {
   const inv = inventoryErm('!?FU(Test);\n!!VRy1:S1;\n', 'test.erm')
   const target = inv.events[0]
 
-  const resolveFile = (file) => ({ file, sha: 'ok' })
+  if (target === undefined) {
+    throw new Error('Missing ERM event')
+  }
+
+  const resolveFile = (file: string) => ({ file, sha: 'ok' })
 
   const base = {
     id: 'bad',

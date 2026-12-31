@@ -1,6 +1,6 @@
 import typescript from 'typescript'
 
-import type { Node, SourceFile } from 'typescript'
+import type { CallExpression, Node, SourceFile } from 'typescript'
 
 import type { RequiredCall } from './migration-required-guard.types.mts'
 import type {
@@ -123,8 +123,12 @@ export function importedNodeAssert(root: SourceFile): boolean {
   })
 }
 
-export function unshadowedJson(root: SourceFile): boolean {
-  const names = identifiers(root, 'JSON')
+export function usesOnlyMethods(
+  root: SourceFile,
+  receiver: string,
+  methods: readonly string[],
+): boolean {
+  const names = identifiers(root, receiver)
 
   return names.every((name) => {
     const member = name.parent
@@ -136,8 +140,7 @@ export function unshadowedJson(root: SourceFile): boolean {
     }
 
     const call = member.parent
-    const knownMethod =
-      member.name.text === 'parse' || member.name.text === 'stringify'
+    const knownMethod = methods.includes(member.name.text)
 
     return (
       knownMethod &&
@@ -248,4 +251,37 @@ export function guardedActionBinding(
   const text = prefix + guard.arguments[0].getText(proposed) + suffix
 
   return [remove, { ...replace, text }]
+}
+
+export function readsCollector(value: CallExpression): boolean {
+  const imported = trustedNamedImport(
+    value.getSourceFile(),
+    'runInNewContext',
+    'node:vm',
+  )
+  const [identifier] = value.arguments
+  const singleArgument = value.arguments.length === 1 && identifier
+  if (!singleArgument || !typescript.isStringLiteral(identifier)) {
+    return false
+  }
+
+  const parser = value.expression
+  const namedCall =
+    typescript.isIdentifier(parser) && parser.text === 'runInNewContext'
+
+  return imported && namedCall && identifier.text === 'gc'
+}
+
+export function readsTerrainCatalogue(value: CallExpression): boolean {
+  const parser = value.expression
+  const direct = typescript.isIdentifier(parser) && parser.text === 'parseJsonc'
+
+  return (
+    direct &&
+    trustedNamedImport(
+      value.getSourceFile(),
+      'parseJsonc',
+      '../scripts/era-bridge/artifacts/importer.mjs',
+    )
+  )
 }

@@ -10,6 +10,47 @@ Le seuil courant d’ouverture des vagues est de huit réussites sur 20.
 Si DeepSeek ne répond plus ou si le solde est vide, poursuivre directement.
 La publication du serveur du relais requiert un accord distinct.
 
+## 31 décembre 2026 — P08 et P09 après les 150 conversions qualifiées
+
+La qualification 52896914340 de `3f782cffc` et le précontrôle
+52895049274 sont verts au deuxième passage. Les 150 conversions
+restent à publier. La publication sur Pages requiert une nouvelle
+référence de couverture dans le workflow que le propriétaire demande
+de laisser intact. Le correctif OPFS qualifié séparément sur
+`03c3d3b81` attend aussi sa publication. Le dernier relais de ces
+qualifications est `d48092ecf`. Aucun essai Safari de publication
+ne peut encore être attribué à ces révisions.
+
+Le lot suivant sur `migration/p08-p09-apres-qualification-150-261231`
+reprend les neuf conversions de la préparation précédente et en ajoute
+sept. Le décompte local donne **584 fichiers JavaScript actifs**,
+dont 468 tests, 68 outils, 37 sources et 11 prototypes. Le contrôle
+des chemins confirme que les 1 063 preuves gelées restent intactes.
+Les huit suites Vitest conservent 39 cas et 215 assertions, les six
+suites Node 14 cas et 1 658 assertions. Le parcours des sélecteurs du
+salon sur Chromium et WebKit conserve 1 792 assertions. L’outil de
+fusion de couverture anonyme conserve le code exécutable et ses tests
+Node et Vitest. Le registre des parcours pointe désormais vers le test
+TypeScript de géométrie tactile.
+
+Le contrôle des renommages vérifie les 16 paires. Il ne réutilise un
+résultat que si le contenu et les preuves concordent. Les tests de
+campagne couvrent les dépendances des cartes, les données gzip et
+137 sources. Le contrôle de l’indice de corruption vérifie l’accès au
+tampon créé localement et refuse les changements de décalage. Le module
+de contrôle des clés atteint 100 % sur les quatre mesures. Les 27 suites
+ciblées totalisent 276 réussites. TypeScript strict, lint des fichiers
+indexés, format, transfert du style et inventaire passent localement.
+Les deux fichiers du jeu touchés émettent le même JavaScript.
+
+Garder les refus hors du décompte, dont les tests de qualification,
+de construction du site et de rapports ERA qui dépassent les limites
+de taille. Les essais de typage des surfaces de combat et de la fiche du
+compagnon n’ont pas été retenus. Accumuler les prochaines conversions
+avant la qualification groupée, sans relancer les envois déjà effectués.
+Poursuivre C02, C04 et P10 après les tests et outils. Ne pas publier
+le relais Node ni intervenir sur la 3D.
+
 ## Reprise de l’objectif P04 à P10
 
 L’étape 0 du plan optimisé utilise `c169a061` comme point de reprise mobile.

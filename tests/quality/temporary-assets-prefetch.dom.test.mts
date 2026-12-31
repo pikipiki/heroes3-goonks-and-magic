@@ -1,8 +1,12 @@
+import { required } from '../../src/browser/required-value.mts'
 import { afterEach, expect, it, vi } from 'vitest'
 import {
   createTemporaryAssetReader,
   mountTemporaryAssets,
 } from '../../web/temporary-assets.mjs'
+
+import type { FetchRange } from '../../src/browser/temporary-asset-transport.mts'
+import type { EngineFileSystem } from '../../src/browser/lazy-assets.mts'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -31,7 +35,7 @@ it('prefetches blocks concurrently with reserve budgets, range fallbacks, dedupl
   const files = [archive, second, third]
   const onPlan = vi.fn()
   const onFetch = vi.fn()
-  const fetchBlock = vi.fn(async (url, size, start, end) => {
+  const fetchBlock = vi.fn<FetchRange>(async (url, size, start, end) => {
     if (url.includes('main')) return new Uint8Array(size)
 
     if (url.includes('other')) return new Uint8Array(end - start)
@@ -124,16 +128,21 @@ it('uses default fetchBinary for 200/206/error responses and mounts files via mo
       }),
   )
 
-  const nodes = new Map()
+  const nodes = new Map<
+    string,
+    ReturnType<EngineFileSystem['lookupPath']>['node']
+  >()
   const fakeFs = {
     mkdirTree: vi.fn(),
-    writeFile(path) {
+    writeFile(path: string) {
       nodes.set(path, {
         stream_ops: { read: vi.fn(), write: vi.fn(), mmap: vi.fn() },
         node_ops: { setattr: vi.fn() },
       })
     },
-    lookupPath: (path) => ({ node: nodes.get(path) }),
+    lookupPath: (path: string) => ({
+      node: required(nodes.get(path), 'mounted file'),
+    }),
   }
   const files = [
     {
@@ -169,16 +178,17 @@ it('uses default fetchBinary for 200/206/error responses and mounts files via mo
 
   const out = new Uint8Array(4)
 
-  expect(
-    nodes
-      .get('/home/web_user/.local/share/vcmi/Data/a.txt')
-      .stream_ops.read({}, out, 0, 4, 0),
-  ).toBe(4)
+  const mountedText = required(
+    nodes.get('/home/web_user/.local/share/vcmi/Data/a.txt'),
+    'mounted text',
+  )
+
+  expect(mountedText.stream_ops.read({}, out, 0, 4, 0)).toBe(4)
   expect([...out]).toEqual([1, 2, 3, 4])
 })
 
 it('replaces cached part blocks with whole packs, handles rejected chained downloads and mid-flight cache growth', async () => {
-  const makeArchive = (name) => ({
+  const makeArchive = (name: string) => ({
     path: `Data/${name}.lod`,
     url: `https://game.test/${name}.lod`,
     size: 10,
@@ -195,7 +205,7 @@ it('replaces cached part blocks with whole packs, handles rejected chained downl
   }
 
   let nestedDone = false
-  let reader
+  let reader: ReturnType<typeof createTemporaryAssetReader>
 
   reader = createTemporaryAssetReader({
     maxBytes: 20,

@@ -1,5 +1,7 @@
 import {
   guardedActionBinding,
+  readsCollector,
+  readsTerrainCatalogue,
   guardedPanelEdits,
 } from './migration-guard-imports.mts'
 import typescript from 'typescript'
@@ -249,6 +251,14 @@ function parsedFixture(call: RequiredCall): boolean {
   }
 
   const parser = value.expression
+  if (call.arguments[1].text === 'terrainCatalogue') {
+    return readsTerrainCatalogue(value)
+  }
+
+  if (call.arguments[1].text === 'garbageCollector') {
+    return readsCollector(value)
+  }
+
   if (
     !typescript.isPropertyAccessExpression(parser) ||
     typescript.isOptionalChain(parser)

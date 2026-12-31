@@ -1020,7 +1020,7 @@
   "src/browser/timed-wait.mts goonk/plainReturnedObjects": 4,
   "src/browser/timed-wait.mts goonk/typesInOwnFile": 1,
   "src/browser/touch-geometry.mts goonk/plainReturnedObjects": 5,
-  "src/browser/touch-geometry.mts goonk/typesInOwnFile": 5,
+  "src/browser/touch-geometry.mts goonk/typesInOwnFile": 4,
   "src/browser/touch-geometry.mts no-implicit-coercion": 2,
   "src/browser/town-action-icons.mts goonk/namedSteps": 1,
   "src/browser/town-action-icons.mts goonk/simpleReturns": 1,
@@ -1210,7 +1210,6 @@
   "tests/era-bridge-artifacts.test.mjs goonk/namedConditions": 1,
   "tests/era-bridge-crexpbon.test.mjs goonk/explicitPredicates": 4,
   "tests/era-bridge-objects.test.mjs goonk/namedSteps": 3,
-  "tests/era-campaign-legacy.test.mjs goonk/namedSteps": 1,
   "tests/era-campaign-quick-vars.test.mjs goonk/namedConditions": 1,
   "tests/era-campaign-random-ranges.test.mjs goonk/namedConditions": 3,
   "tests/era-campaign-source-execution.test.mjs goonk/plainReturnedObjects": 3,
@@ -1479,7 +1478,6 @@
   "tests/shared-asset-transports.test.mjs goonk/namedSteps": 1,
   "tests/source35-data.test.mjs goonk/namedConditions": 1,
   "tests/spell-targeting.test.mts goonk/plainReturnedObjects": 2,
-  "tests/touch-geometry.test.mjs goonk/plainReturnedObjects": 1,
   "tests/town-building-layout.test.mjs goonk/namedConditions": 2,
   "tests/town-building-layout.test.mjs goonk/namedSteps": 1,
   "tests/town-building-layout.test.mjs goonk/plainReturnedObjects": 3,
@@ -2475,5 +2473,7 @@
   "work/browser-tests/modal-boundary-stack.mts goonk/plainReturnedObjects": 3,
   "work/browser-tests/offline-server-fixture.mts goonk/plainReturnedObjects": 2,
   "work/browser-tests/opfs-bridge-persisted-files.mts goonk/plainReturnedObjects": 3,
-  "work/browser-tests/spellbook-state-screen-cases.mts goonk/plainReturnedObjects": 3
+  "work/browser-tests/spellbook-state-screen-cases.mts goonk/plainReturnedObjects": 3,
+  "tests/era-campaign-legacy.test.mts goonk/namedSteps": 1,
+  "tests/touch-geometry.test.mts goonk/plainReturnedObjects": 1
 }

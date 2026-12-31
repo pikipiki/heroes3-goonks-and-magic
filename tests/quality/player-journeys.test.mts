@@ -1,3 +1,4 @@
+import { requireFixture } from './node-fixture.mts'
 import { fileURLToPath } from 'node:url'
 import { expect, it } from 'vitest'
 import {
@@ -9,16 +10,22 @@ import {
   workflowJob,
 } from './player-journeys-fixtures.mjs'
 
+import type { JourneyProof } from './player-journeys-fixtures.mjs'
+import type { NodeFixtureJson } from './node-fixture.types.mts'
+
+declare const JSON: NodeFixtureJson
+
 const context = repositoryContext(
   fileURLToPath(new URL('../..', import.meta.url)),
 )
-const matrix = JSON.parse(
-  context.read('docs/typescript-migration/player-journeys.json'),
+const matrix = requireFixture(
+  JSON.parse(context.read('docs/typescript-migration/player-journeys.json')),
+  'playerJourneys',
 )
 const suitePath = 'tests/quality/quality-journeys.sh'
 const mapRail = 'work/browser-tests/map-rail-fit-e2e.mts'
 
-function altered(change) {
+function altered(change: (copy: typeof matrix) => void): string[] {
   const copy = structuredClone(matrix)
 
   change(copy)
@@ -26,8 +33,11 @@ function altered(change) {
   return matrixProblems(copy, context)
 }
 
-function alteredFile(path, change) {
-  const read = (name) =>
+function alteredFile(
+  path: string,
+  change: (source: string) => string,
+): string[] {
+  const read = (name: string) =>
     name === path ? change(context.read(name)) : context.read(name)
 
   return matrixProblems(matrix, { ...context, read })
@@ -44,7 +54,7 @@ it('never opens more gaps than the reviewed ones', () => {
 it('refuses a missing file, an unknown test and a journey outside the CI', () => {
   const [{ success }] = matrix.journeys
 
-  const replace = (proof) =>
+  const replace = (proof: Partial<JourneyProof>) =>
     altered(({ journeys: [journey] }) => {
       journey.success = { proof: [{ ...success.proof[0], ...proof }] }
     }).join('\n')
@@ -168,7 +178,7 @@ it('finds a real engine journey only in the lists of the engine job', () => {
   const file = 'work/browser-tests/new-game-in-session-e2e.mjs'
   const workflow = context.read('.github/workflows/qualify-lot.yml')
 
-  const calls = (job, change = {}) =>
+  const calls = (job: string, change: Partial<typeof context> = {}) =>
     calledControls(workflowJob(workflow, job), { ...context, ...change })(file)
 
   expect(calls('engine')).toBe(true)

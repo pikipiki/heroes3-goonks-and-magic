@@ -101,6 +101,19 @@ test.each([
   ['JSON.stringify', '', false],
   ['JSON.parse?.', '', false],
   ['other.parse', '', false],
+  ['Buffer.from', '', true],
+  ['Buffer.from', 'const Buffer = decoder', false],
+  ['Buffer.from', 'Buffer.from = decoder', false],
+  ['Buffer.from', 'window.Buffer.from = decoder', false],
+  ['Buffer.from?.', '', false],
+  ['Buffer.alloc', '', false],
+  ['other.from', '', false],
+  ['Object.keys', '', true],
+  ['Object.keys', 'const Object = library', false],
+  ['Object.keys', 'Object.keys = enumerate', false],
+  ['Object.keys?.', '', false],
+  ['Object.values', '', false],
+  ['other.keys', '', false],
 ])('checks first input for %s with binding %s', (method, binding, accepted) => {
   const header = `import { expect } from 'vitest'
     ${binding}

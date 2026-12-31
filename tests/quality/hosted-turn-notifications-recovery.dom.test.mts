@@ -1,3 +1,8 @@
+import { required as need } from '../../src/browser/required-value.mts'
+import { requireFixture } from './node-fixture.mts'
+
+declare const window: { Module?: unknown; goonkGameMenuState?: unknown }
+
 import { screen } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
@@ -24,7 +29,12 @@ import {
   submitHostedCode,
 } from './hosted-player-fixtures.mts'
 
-let mounted
+import type {
+  DefaultHostedFixture,
+  CreationRequest,
+} from './hosted-turn-notifications-fixtures.types.mts'
+
+let mounted: DefaultHostedFixture | undefined
 
 beforeEach(() => {
   simulateClock()
@@ -47,11 +57,20 @@ afterEach(() => {
 })
 
 it('allows retrying when the native join export is ready before the socket bridge', async () => {
-  const fetchMatch = vi.fn(async (_url, options) => {
-    expect(options.headers.Authorization).toBe(`Bearer ${shortCode}`)
+  const fetchMatch = vi.fn(
+    async (
+      _url: string | URL,
+      options: {
+        method: string
+        body: string
+        headers: Record<string, string>
+      },
+    ) => {
+      expect(options.headers.Authorization).toBe(`Bearer ${shortCode}`)
 
-    return jsonResponse({ matchId, playable: true, name: 'Pending bridge' })
-  })
+      return jsonResponse({ matchId, playable: true, name: 'Pending bridge' })
+    },
+  )
 
   vi.stubGlobal('fetch', fetchMatch)
 
@@ -66,7 +85,7 @@ it('allows retrying when the native join export is ready before the socket bridg
 
   const { container, controller, onJoining } = mounted
 
-  controller.activate(buttonByText(container, 'Join with a code'))
+  controller.activate(need(buttonByText(container, 'Join with a code'), 'play'))
   await enterCode(container, shortCode)
 
   const join = joinControl(container)
@@ -108,13 +127,15 @@ it('keeps the saved list open when another tab removes the selected seat', async
   const { container, controller, onJoining } = mountHosted({ language: 'en' })
 
   try {
-    expect(controller.activate(buttonByText(container, 'My games (1)'))).toBe(
-      true,
+    const activated = controller.activate(
+      need(buttonByText(container, 'My games (1)'), 'games control'),
     )
+
+    expect(activated).toBe(true)
 
     await flushAsync()
 
-    const staleSeat = savedGameButton(container, matchId)
+    const staleSeat = need(savedGameButton(container, matchId), 'play')
 
     expect(staleSeat.textContent).toContain('Erathia')
 
@@ -141,7 +162,7 @@ it('ignores a queued resume action after the saved seat expires', async () => {
   )
 
   const presence = Promise.withResolvers()
-  const fetchMatch = vi.fn(async (url) =>
+  const fetchMatch = vi.fn(async (url: string | URL) =>
     new URL(url).searchParams.has('preview')
       ? presence.promise
       : jsonResponse({ matchId, alertsEnabled: false }),
@@ -158,7 +179,7 @@ it('ignores a queued resume action after the saved seat expires', async () => {
 
   await flushAsync()
 
-  const resume = buttonByText(container, 'Resume match')
+  const resume = need(buttonByText(container, 'Resume match'), 'play')
 
   expect(resume.isConnected).toBe(true)
   expect(resume.disabled).toBe(false)
@@ -220,48 +241,64 @@ it('refuses to launch when creation returns an invalid personal code', async () 
 })
 
 it('retains a newly created game when the engine is still starting', async () => {
-  const fetchMatch = vi.fn(async (url, options = {}) => {
-    const request = new URL(url)
+  const fetchMatch = vi.fn(
+    async (url: string | URL, options: CreationRequest = {}) => {
+      const request = new URL(url)
 
-    if (request.pathname === '/hosted/matches') {
-      if (options.method === 'POST') {
-        expect(JSON.parse(options.body).scenario).toBe('duel')
+      if (request.pathname === '/hosted/matches') {
+        if (options.method === 'POST') {
+          const payload = requireFixture(
+            JSON.parse(options.body),
+            'hostedCreation',
+          )
 
-        return jsonResponse({ matchId, hostToken: shortCode, roomCode: 'DUEL' })
+          expect(payload.scenario).toBe('duel')
+
+          return jsonResponse({
+            matchId,
+            hostToken: shortCode,
+            roomCode: 'DUEL',
+          })
+        }
+
+        return jsonResponse({
+          scenarios: [
+            {
+              id: 'duel',
+              name: 'Duel',
+              castles: [[{ id: 0, name: 'Castle' }], []],
+              seats: [
+                { color: 0, human: true, computer: true },
+                { color: 1, human: true, computer: true },
+              ],
+            },
+          ],
+        })
       }
 
-      return jsonResponse({
-        scenarios: [
-          {
-            id: 'duel',
-            name: 'Duel',
-            castles: [[{ id: 0, name: 'Castle' }], []],
-            seats: [
-              { color: 0, human: true, computer: true },
-              { color: 1, human: true, computer: true },
-            ],
-          },
-        ],
-      })
-    }
+      expect(request.pathname).toBe('/hosted/turn')
 
-    expect(request.pathname).toBe('/hosted/turn')
-    expect(options.headers.Authorization).toBe(`Bearer ${shortCode}`)
+      const turnHeaders = need(options.headers, 'headers')
 
-    return jsonResponse({ matchId, playable: true, name: 'Duel' })
-  })
+      expect(turnHeaders.Authorization).toBe(`Bearer ${shortCode}`)
+
+      return jsonResponse({ matchId, playable: true, name: 'Duel' })
+    },
+  )
 
   vi.stubGlobal('fetch', fetchMatch)
   mounted = mountHosted({ language: 'en' })
 
   const { container, controller, onJoining } = mounted
 
-  controller.activate(buttonByText(container, 'Create new game'))
+  controller.activate(need(buttonByText(container, 'Create new game'), 'play'))
   await flushAsync()
-  controller.activate(buttonByText(container, 'Create match and get code'))
+  controller.activate(
+    need(buttonByText(container, 'Create match and get code'), 'play'),
+  )
   await flushAsync()
 
-  const launch = buttonByText(container, 'Launch game')
+  const launch = need(buttonByText(container, 'Launch game'), 'play')
 
   expect(launch.disabled).toBe(false)
 
@@ -276,7 +313,16 @@ it('retains a newly created game when the engine is still starting', async () =>
   expect(launch.disabled).toBe(false)
   expect(fetchMatch).not.toHaveBeenCalled()
   expect(onJoining).not.toHaveBeenCalled()
-  expect(JSON.parse(localStorage.getItem(storageKey))[0].matchId).toBe(matchId)
+
+  const stored = localStorage.getItem(storageKey)
+
+  if (stored === null) {
+    throw new Error('Missing saved games')
+  }
+
+  const createdGames = requireFixture(JSON.parse(stored), 'hostedGames')
+
+  expect(createdGames[0].matchId).toBe(matchId)
 
   const { runtime } = createMockRuntime((listeners) => {
     listeners.open?.()

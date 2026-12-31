@@ -1,4 +1,8 @@
-import type { PointerSurface, TouchViewport } from './touch-geometry.types.mts'
+import type {
+  PointerSurface,
+  TouchBounds,
+  TouchViewport,
+} from './touch-geometry.types.mts'
 
 export interface TouchGeometry {
   readonly left: number
@@ -6,15 +10,6 @@ export interface TouchGeometry {
   readonly width: number
   readonly height: number
   readonly revision: number
-}
-
-interface TouchBounds {
-  readonly left: number
-  readonly top: number
-  readonly right: number
-  readonly bottom: number
-  readonly width?: number
-  readonly height?: number
 }
 
 interface TouchTarget {

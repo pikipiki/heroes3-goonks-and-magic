@@ -102,3 +102,59 @@ it('requires the local fixture module when replaying a Vitest suite', () => {
   expect(guardedMigrationDifference(BEFORE, changed, target)).toBeDefined()
   expect(guardedMigrationDifference(BEFORE, local, TARGET)).toBeDefined()
 })
+
+it('retains the collector and rejects values that cannot be called', () => {
+  const collector: () => void = () => {}
+
+  expect(requireFixture(collector, 'garbageCollector')).toBe(collector)
+  expect(() => requireFixture({}, 'garbageCollector')).toThrow(
+    'Invalid test fixture',
+  )
+})
+
+it('only checks the collector from the original Node VM call', () => {
+  const target = 'tests/quality/download-fetch-memory.test.mts'
+  const source = `import { runInNewContext } from 'node:vm'
+    const collect = runInNewContext('gc')
+    collect()
+  `
+  const checked = `import { requireFixture } from './node-fixture.mts'
+    import { runInNewContext } from 'node:vm'
+    const collect = requireFixture(runInNewContext('gc'), 'garbageCollector')
+    collect()
+  `
+  const otherSource = source.replace('node:vm', './custom.mts')
+  const otherImport = checked.replace('node:vm', './custom.mts')
+  const otherInput = source.replace("'gc'", "'other'")
+  const otherCheck = checked.replace("'gc'", "'other'")
+
+  expect(guardedMigrationDifference(source, checked, target)).toBeUndefined()
+  expect(
+    guardedMigrationDifference(otherSource, otherImport, target),
+  ).toBeDefined()
+  expect(
+    guardedMigrationDifference(otherInput, otherCheck, target),
+  ).toBeDefined()
+})
+
+it('requires a direct terrain parser import and identical input', () => {
+  const header =
+    "import { parseJsonc } from '../scripts/era-bridge/artifacts/importer.mjs'; "
+  const original = header + 'const names = Object.keys(parseJsonc(text))'
+  const converted =
+    IMPORT +
+    header +
+    "const names = Object.keys(requireFixture(parseJsonc(text), 'terrainCatalogue'))"
+  const otherInput = converted.replace('parseJsonc(text)', 'parseJsonc(other)')
+  const replaced = header.replace('importer.mjs', 'unknown.mjs')
+  const otherSource = original.replace(header, replaced)
+  const otherTarget = converted.replace(header, replaced)
+
+  expect(
+    guardedMigrationDifference(original, converted, TARGET),
+  ).toBeUndefined()
+  expect(guardedMigrationDifference(original, otherInput, TARGET)).toBeDefined()
+  expect(
+    guardedMigrationDifference(otherSource, otherTarget, TARGET),
+  ).toBeDefined()
+})

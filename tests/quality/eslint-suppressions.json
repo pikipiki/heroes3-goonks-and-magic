@@ -1783,7 +1783,7 @@
       "count": 22
     }
   },
-  "tests/era-bridge-cli.test.mjs": {
+  "tests/era-bridge-cli.test.mts": {
     "id-length": {
       "count": 3
     }
@@ -1888,7 +1888,7 @@
       "count": 6
     }
   },
-  "tests/era-campaign-legacy.test.mjs": {
+  "tests/era-campaign-legacy.test.mts": {
     "id-length": {
       "count": 11
     }
@@ -3041,7 +3041,7 @@
       "count": 11
     }
   },
-  "tests/spell-icons.test.mjs": {
+  "tests/spell-icons.test.mts": {
     "id-length": {
       "count": 1
     }
@@ -3069,7 +3069,7 @@
       "count": 12
     }
   },
-  "tests/touch-geometry.test.mjs": {
+  "tests/touch-geometry.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -3092,7 +3092,7 @@
       "count": 16
     }
   },
-  "tests/tum-content-links.test.mjs": {
+  "tests/tum-content-links.test.mts": {
     "id-length": {
       "count": 1
     }
@@ -9975,7 +9975,7 @@
       "count": 2
     }
   },
-  "tests/era-campaign-native-compiler.test.mjs": {
+  "tests/era-campaign-native-compiler.test.mts": {
     "id-length": {
       "count": 11
     }

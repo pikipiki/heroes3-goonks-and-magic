@@ -8,7 +8,7 @@ type CatalogProgram = {
   id: string
   enabled: boolean
   resource: string
-  programSha256: unknown
+  programSha256: string
   reason: string
 }
 interface CatalogProgramArray extends Array<CatalogProgram> {

@@ -39,6 +39,25 @@ const REGISTRY_ENTRY = z.object({
 const INVENTORY = z.record(z.string(), REGISTRY_ENTRY)
 const KEY_SEPARATOR = ' '
 
+const ORIGINAL_FILES = new Map<string, string>()
+
+function readOriginal(root: string, revision: string, path: string): string {
+  const cacheKey = JSON.stringify([root, revision, path])
+  const prior = ORIGINAL_FILES.get(cacheKey)
+
+  if (prior !== undefined) {
+    return prior
+  }
+
+  const source = readGit(root, ['show', revision + ':' + path])
+
+  if (/^[a-f0-9]{40}$/u.test(revision)) {
+    ORIGINAL_FILES.set(cacheKey, source)
+  }
+
+  return source
+}
+
 interface MigrationCandidate {
   readonly original: string
   readonly before: string
@@ -149,7 +168,7 @@ export function verifiedMigrationRenames(
       continue
     }
 
-    const before = readGit(root, ['show', revision + ':' + original])
+    const before = readOriginal(root, revision, original)
     const after = staged
       ? readGit(root, ['show', ':' + destination])
       : readFileSync(resolve(root, destination), 'utf8')
@@ -169,7 +188,28 @@ export function verifiedMigrationRenames(
     candidates.set(destination, { original, before, after, guarded })
   }
 
-  return executableRenames(root, candidates)
+  return checkCandidates(root, candidates)
+}
+
+let previousInputs: string | undefined
+let previousRenames: ReadonlyMap<string, string> | undefined
+
+function checkCandidates(
+  root: string,
+  candidates: Map<string, MigrationCandidate>,
+): ReadonlyMap<string, string> {
+  const inputs = JSON.stringify([root, ...candidates])
+
+  if (inputs === previousInputs && previousRenames) {
+    return new Map(previousRenames)
+  }
+
+  const verified = executableRenames(root, candidates)
+
+  previousInputs = inputs
+  previousRenames = new Map(verified)
+
+  return verified
 }
 
 function contentHash(text: string): string {

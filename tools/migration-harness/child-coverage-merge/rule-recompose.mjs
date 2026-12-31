@@ -25,7 +25,7 @@ export const RULE_TARGETS=Object.freeze([
   'tests/quality/visual/matrix-plan.mjs',
   'tests/quality/visual/inspect.mjs',
   'tests/quality/visual/ci-impact.mjs',
-  'tools/migration-harness/child-coverage-merge/anonymous-coverage.mjs',
+  'tools/migration-harness/child-coverage-merge/anonymous-coverage.mts',
   'tools/migration-harness/child-coverage-merge/eslint-config-alias.mjs',
   'tests/quality/visual/planner.mjs',
 ])

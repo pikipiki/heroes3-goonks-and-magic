@@ -1,3 +1,7 @@
+import { required } from '../../src/browser/required-value.mts'
+
+declare const window: { Module?: unknown; goonkGameMenuState?: unknown }
+
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { disposeMaterialRoot } from '../../src/providers/material/runtime.mjs'
 import {
@@ -21,6 +25,11 @@ import {
   enterCode,
   submitHostedCode,
 } from './hosted-player-fixtures.mts'
+
+import type {
+  AlertCheck,
+  ErrorFetch,
+} from './hosted-turn-notifications-fixtures.types.mts'
 
 beforeEach(() => {
   simulateClock()
@@ -61,7 +70,7 @@ it.each([
     )
 
     let alertChecks = 0
-    const fetchMock = vi.fn(async (url) => {
+    const fetchMock = vi.fn<AlertCheck>(async (url: string | URL) => {
       if (!String(url).includes('alerts=1')) return jsonResponse({}, 404)
 
       alertChecks++
@@ -77,7 +86,7 @@ it.each([
 
     await flushAsync()
 
-    const alerts = buttonByText(view.container, label)
+    const alerts = required(buttonByText(view.container, label), 'alerts')
 
     expect(alerts.hasAttribute('aria-checked')).toBe(false)
 
@@ -107,7 +116,7 @@ it('keeps the previous occupancy when a refreshed summary does not match the sav
     { matchId, players: 8, connectedPlayers: '7' },
     { matchId, players: 2, connectedPlayers: 0 },
   ]
-  const fetchMock = vi.fn((url) =>
+  const fetchMock = vi.fn((url: string | URL) =>
     Promise.resolve(
       jsonResponse(
         new URL(url).searchParams.has('preview')
@@ -137,7 +146,10 @@ it('keeps the previous occupancy when a refreshed summary does not match the sav
   await flushAsync(15000)
 
   expect(container.textContent).toContain('0/2 joueurs connectés')
-  expect(JSON.parse(localStorage.getItem(storageKey))).toEqual(saved)
+
+  const storedGames1 = required(localStorage.getItem(storageKey), 'saved games')
+
+  expect(JSON.parse(storedGames1)).toEqual(saved)
 
   controller.dispose()
 })
@@ -173,7 +185,7 @@ it('handles connectHostedMatch socket-close, engine-ended, load-timeout and repo
   window.goonkGameMenuState = { native: { sessionState: 0 } }
   vi.stubGlobal(
     'fetch',
-    vi.fn((url, init) => {
+    vi.fn((url: string | URL, init?: RequestInit) => {
       if (init?.method === 'POST') return Promise.reject(new Error('report'))
 
       return Promise.resolve(
@@ -184,7 +196,9 @@ it('handles connectHostedMatch socket-close, engine-ended, load-timeout and repo
 
   const { container, controller } = mountHosted({ language: 'en' })
 
-  controller.activate(buttonByText(container, 'Join with a code'))
+  controller.activate(
+    required(buttonByText(container, 'Join with a code'), 'game control'),
+  )
 
   await enterCode(container, shortCode)
   await submitHostedCode(container)
@@ -195,12 +209,18 @@ it('handles connectHostedMatch socket-close, engine-ended, load-timeout and repo
   await enterCode(container, shortCode)
   await submitHostedCode(container)
   await flushAsync()
-  limits.find((limit) => limit.duration === 90000).expire()
+  required(
+    limits.find((limit) => limit.duration === 90000),
+    'timer',
+  ).expire()
   await flushAsync(6500)
 
   expect(attemptCount).toBe(4)
 
-  limits.findLast((limit) => limit.duration === 30000).expire()
+  required(
+    limits.findLast((limit) => limit.duration === 30000),
+    'timer',
+  ).expire()
   await flushAsync()
 
   expect(container.textContent).toContain('The game connection was interrupted')
@@ -215,7 +235,7 @@ it('handles server-timeout, invalid matchId, rejected scenario, 401 fallback and
 
   vi.stubGlobal(
     'fetch',
-    vi.fn((url, init) => {
+    vi.fn((url: string | URL, init?: RequestInit) => {
       callIndex++
 
       if (init?.method === 'POST' && String(url).includes('relay.example')) {
@@ -236,7 +256,9 @@ it('handles server-timeout, invalid matchId, rejected scenario, 401 fallback and
 
   const { container, controller } = mountHosted({ language: 'en' })
 
-  controller.activate(buttonByText(container, 'Join with a code'))
+  controller.activate(
+    required(buttonByText(container, 'Join with a code'), 'game control'),
+  )
 
   await enterCode(container, shortCode)
   await submitHostedCode(container)
@@ -251,8 +273,8 @@ it('handles server-timeout, invalid matchId, rejected scenario, 401 fallback and
   expect(container.textContent).toContain('taking too long to start')
 })
 
-function makeNonJsonFetch() {
-  return vi.fn((url, init) => {
+function makeNonJsonFetch(): ErrorFetch {
+  return vi.fn((url: string | URL, init?: RequestInit) => {
     if (init?.method === 'DELETE' || String(url).includes('/claim')) {
       return Promise.resolve({
         ok: false,
@@ -296,7 +318,7 @@ it('handles invitation claim errors, delete non-json failure, personal code copy
   window.Module = runtime
   vi.stubGlobal('navigator', {
     ...navigator,
-    clipboard: { writeText: vi.fn().mockResolvedValue() },
+    clipboard: { writeText: vi.fn<() => Promise<void>>().mockResolvedValue() },
   })
   vi.stubGlobal('fetch', makeNonJsonFetch())
 
@@ -307,13 +329,18 @@ it('handles invitation claim errors, delete non-json failure, personal code copy
 
   await flushAsync(100)
 
-  controller.activate(buttonByText(container, 'Copy my personal code'))
+  controller.activate(
+    required(buttonByText(container, 'Copy my personal code'), 'game control'),
+  )
 
   expect(navigator.clipboard.writeText).toHaveBeenCalledExactlyOnceWith(
     shortCode,
   )
 
-  const removeBtn = buttonByText(container, 'Delete game from server')
+  const removeBtn = required(
+    buttonByText(container, 'Delete game from server'),
+    'remove',
+  )
 
   expect(removeBtn.disabled).toBe(false)
 
@@ -325,9 +352,13 @@ it('handles invitation claim errors, delete non-json failure, personal code copy
 
   controller.back()
   controller.back()
-  controller.activate(buttonByText(container, 'Create new game'))
+  controller.activate(
+    required(buttonByText(container, 'Create new game'), 'game control'),
+  )
   controller.back()
-  controller.activate(buttonByText(container, 'Join with a code'))
+  controller.activate(
+    required(buttonByText(container, 'Join with a code'), 'game control'),
+  )
 
   await enterCode(container, 'WXYZ')
   await submitHostedCode(container)

@@ -1053,5 +1053,20 @@
   "tests/quality/visual-queue.test.mts func-style": 1,
   "tests/quality/worker-coverage.test.mts goonk/namedFunctions": 1,
   "tests/quality/worker-coverage.test.mts func-style": 2,
-  "tests/quality/worker-coverage.test.mts id-length": 1
+  "tests/quality/worker-coverage.test.mts id-length": 1,
+  "tests/quality/download-fetch-memory.test.mts func-style": 1,
+  "tests/quality/download-fetch-memory.test.mts goonk/namedFunctions": 1,
+  "tests/quality/hosted-turn-notifications-edges.dom.test.mts id-length": 5,
+  "tests/quality/hosted-turn-notifications-edges.dom.test.mts goonk/namedFunctions": 1,
+  "tests/quality/hosted-turn-notifications-recovery.dom.test.mts id-length": 2,
+  "tests/quality/player-journeys.test.mts func-style": 3,
+  "tests/quality/player-journeys.test.mts id-length": 1,
+  "tests/quality/player-journeys.test.mts goonk/namedFunctions": 1,
+  "tests/quality/scene-labels.dom.test.mts no-restricted-syntax": 1,
+  "tests/quality/scripts-era-bridge-erm-inventory.test.mts id-length": 2,
+  "tests/quality/scripts-era-bridge-erm-inventory.test.mts func-style": 2,
+  "tests/quality/scripts-goonk-experience-profiles.test.mts func-style": 1,
+  "tests/quality/temporary-assets-prefetch.dom.test.mts id-length": 13,
+  "tests/quality/temporary-assets-prefetch.dom.test.mts goonk/namedFunctions": 10,
+  "tests/quality/temporary-assets-prefetch.dom.test.mts func-style": 1
 }
