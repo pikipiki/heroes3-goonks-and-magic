@@ -1,8 +1,13 @@
+import { reliefPreferences, reliefQualityIn } from './relief-preferences.mjs'
 const key = 'heroes-goonk.map-two-clicks'
 let fallback = false
+function isMapInRelief() {
+  return reliefQualityIn(reliefPreferences(), 'map') !== undefined
+}
 export function mapTwoClicks(storage) {
   try {
-    return (storage ?? globalThis.localStorage)?.getItem(key) === 'true'
+    const saved = (storage ?? globalThis.localStorage)?.getItem(key)
+    return saved ? saved === 'true' : isMapInRelief()
   } catch {
     return fallback
   }

@@ -1,7 +1,10 @@
 import { contextualBattleAction } from './battle-action.mjs'
 import { battleAim } from './battle-aim.mjs'
+import { spellOneClick } from './battle-preferences.mjs'
+import { getLanguage } from './locale-state.mjs'
 import { battleHex } from './mobile-layout.mjs'
 import { spellTargetCell } from './spell-targeting.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
 const board = { left: 58, right: 742, top: 86, bottom: 558 }
 const verticalReach = 22
 const unitTouch = { side: 25, above: 58, below: 16 }
@@ -25,12 +28,20 @@ function isTouched(unit, point, vertical) {
     point.y <= unit.y + unitTouch.below
   )
 }
-function chooseSpellPoint(state, point) {
+function needsSecondTap(previous, target, oneClick) {
+  const isRepeated = previous?.x === target.x && previous.y === target.y
+  return battleAim.isShown() && !oneClick && !isRepeated
+}
+function chooseSpellPoint({ state, previous }, point) {
   const cell = spellTargetCell(state, point)
   if (!cell) return { kind: 'aimed', point: null, notice: notices.spell }
   const target = { x: cell.x, y: cell.y }
   if (cell.spellTarget !== true || !Number.isInteger(cell.hex))
     return { kind: 'aimed', point: target }
+  if (needsSecondTap(previous, target, spellOneClick())) {
+    const notice = readMessage('battleAim.secondTap', getLanguage())
+    return { kind: 'aimed', point: target, notice }
+  }
   return {
     kind: 'ordered',
     order: 'spell',
@@ -57,8 +68,10 @@ function chooseUnitOrCell(view, unit, selected) {
   const moving = !attacksWall && (!unit || unit.stackId === state.activeStack)
   const confirmed =
     !!previous && previous.x === selected.x && previous.y === selected.y
+  const isAiming = !moving && needsSecondTap(previous, selected, oneClick)
   const action = contextualBattleAction(state, selected)
-  if (!action.enabled || (moving && !oneClick && !confirmed))
+  const isWalking = moving && !oneClick && !confirmed
+  if (!action.enabled || isAiming || isWalking)
     return { kind: 'selected', point: selected, moving }
   return {
     kind: 'ordered',
@@ -69,9 +82,11 @@ function chooseUnitOrCell(view, unit, selected) {
   }
 }
 export function chooseBattlePoint(view) {
-  const { state, capabilities, point, vertical } = view
+  const { state, capabilities, point, vertical, oneClick } = view
   const isAimPossible = capabilities.move && !capabilities.tactics
-  const aimed = isAimPossible ? battleAim.choose(state, point) : undefined
+  const aimed = isAimPossible
+    ? battleAim.choose(state, point, oneClick)
+    : undefined
   if (aimed) {
     return aimed
   }
@@ -82,7 +97,7 @@ export function chooseBattlePoint(view) {
     isTouched(candidate, point, vertical),
   )
   const place = unit && { x: unit.x, y: unit.y }
-  if (state.spellTargeting) return chooseSpellPoint(state, place ?? point)
+  if (state.spellTargeting) return chooseSpellPoint(view, place ?? point)
   if (state.tacticsMode && unit && place)
     return unit.enemy ? ignored : { kind: 'pressed', point: place }
   const selected = place ?? battleHex(point)

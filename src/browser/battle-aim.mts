@@ -94,9 +94,14 @@ function chooseAround(
 
 function chooseEnemy(
   next: BattleAim,
-  { source, pointAtSide }: AimStore,
+  { source, receive, pointAtSide }: AimStore,
+  isDirect: boolean,
 ): BattlePointChoice {
   const place = { x: next.target.x, y: next.target.y }
+
+  if (isDirect) {
+    receive(next)
+  }
 
   if (!isSameDuel(source.read(), next)) {
     return { kind: 'aimed', point: place }
@@ -137,6 +142,10 @@ export function createBattleAim(hover = hoverEngine): BattleAimTool {
     receive(undefined)
   }
 
+  function isShown(): boolean {
+    return shown.isShown
+  }
+
   function step(distance: number): void {
     const { sides, rank } = source.read() ?? { sides: [], rank: 0 }
 
@@ -150,6 +159,7 @@ export function createBattleAim(hover = hoverEngine): BattleAimTool {
   function choose(
     state: BattleState,
     point: BattlePoint,
+    isDirect = false,
   ): BattlePointChoice | undefined {
     if (!shown.isShown) {
       return undefined
@@ -160,7 +170,7 @@ export function createBattleAim(hover = hoverEngine): BattleAimTool {
     if (target) {
       const next = duelWith(state, target)
 
-      return next && chooseEnemy(next, store)
+      return next && chooseEnemy(next, store, isDirect)
     }
 
     const duel = source.read()
@@ -172,6 +182,7 @@ export function createBattleAim(hover = hoverEngine): BattleAimTool {
     source,
     follow,
     rest,
+    isShown,
     choose,
     lead,
     step,

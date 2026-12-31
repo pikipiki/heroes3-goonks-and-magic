@@ -1,7 +1,8 @@
+import { createSecondTap } from './battle-second-tap.mjs'
 import { paintBattleAction } from './battle-director.mjs'
 import { createBattleWounds } from './battle-wounds.mjs'
 import { battleGuidance } from './battle-guidance.mjs'
-import { createBattleRelief } from './battle-relief.mjs'
+import { battleRelief } from './shown-battle-relief.mjs'
 import { paintSiegeTargets } from './battle-siege.mjs'
 import { paintFlatBattle } from './battle-vertical-flat.mjs'
 import {
@@ -24,8 +25,8 @@ export {
   verticalBattleGeometry,
 } from './battle-vertical-geometry.mjs'
 const grid = createVerticalGrid()
-const battleRelief = createBattleRelief()
 const wounds = createBattleWounds()
+const secondTap = createSecondTap()
 export function resetVerticalBattle() {
   forgetSprites()
   grid.reset()
@@ -168,7 +169,10 @@ function paintReliefLabels(brush, size, view, { placed, placement }) {
   const shownWounds = wounds.follow(view.state, performance.now())
   paintWounds(brush, shownWounds, { ...geometry, width: size.width })
   brush.restore()
-  return geometry
+  function pick(point) {
+    return secondTap(point) ?? geometry.pick(point)
+  }
+  return { ...geometry, pick }
 }
 export function wantsReliefBattle() {
   return battleRelief.isWanted()

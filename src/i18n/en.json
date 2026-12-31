@@ -40,6 +40,7 @@
   "battleAim.losses": "Expected enemy losses: {losses}",
   "battleAim.next": "Next side",
   "battleAim.previous": "Previous side",
+  "battleAim.secondTap": "Tap the target again to cast the spell.",
   "battleAim.shot": "{actor} shoots {target}",
   "battleAim.side": "Side {rank} of {count}",
   "battleAim.strike": "{actor} attacks {target}",

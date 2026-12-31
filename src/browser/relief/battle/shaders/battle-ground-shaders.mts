@@ -183,29 +183,7 @@ void main() {
   o_colour = vec4(mix(sky, fieldHaze(colour, distance), shown), 1.);
 }`
 
-const EFFECT_FRAGMENT = `${SCENE_HEADER}
-in vec3 v_ray;
-out vec4 o_colour;
-uniform sampler2D u_effects;
-void main() {
-  if (v_ray.y > -1e-3) discard;
-  vec3 point = u_place.xyz - v_ray * u_place.y / v_ray.y;
-  vec2 place = point.xz / vec2(800., 600.);
-  vec2 inside = step(vec2(0.), place) * step(place, vec2(1.));
-  vec4 paint = texture(u_effects, place) * inside.x * inside.y;
-  if (.01 > paint.a) discard;
-  vec3 colour = paint.rgb / paint.a;
-  float strongest = max(colour.r, max(colour.g, colour.b));
-  float glow = pow(strongest, 6.);
-  o_colour = vec4(colour * colour * (.7 + 3.4 * glow) * paint.a, paint.a * (1. - .3 * glow));
-}`
-
 export const BATTLE_GROUND_SHADER: ShaderSource = {
   vertex: VIEW_VERTEX,
   fragment: GROUND_FRAGMENT,
-}
-
-export const BATTLE_EFFECT_SHADER: ShaderSource = {
-  vertex: VIEW_VERTEX,
-  fragment: EFFECT_FRAGMENT,
 }

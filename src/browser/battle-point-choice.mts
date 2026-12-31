@@ -1,5 +1,11 @@
 import { contextualBattleAction } from './battle-action.mjs'
 import { battleAim } from './battle-aim.mjs'
+import { spellOneClick } from './battle-preferences.mjs'
+import { getLanguage } from './locale-state.mjs'
+import { battleHex } from './mobile-layout.mjs'
+import { spellTargetCell } from './spell-targeting.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
+
 import type { BattleCapabilities } from './battle-phase.mjs'
 import type {
   BattleCell,
@@ -7,8 +13,6 @@ import type {
   BattleState,
   BattleUnit,
 } from './battle-state.mjs'
-import { battleHex } from './mobile-layout.mjs'
-import { spellTargetCell } from './spell-targeting.mjs'
 
 export interface BattlePointView {
   readonly state: BattleState
@@ -75,8 +79,18 @@ function isTouched(unit: BattleUnit, point: BattlePoint, vertical: boolean) {
   )
 }
 
+function needsSecondTap(
+  previous: BattlePoint | null | undefined,
+  target: BattlePoint,
+  oneClick: boolean,
+): boolean {
+  const isRepeated = previous?.x === target.x && previous.y === target.y
+
+  return battleAim.isShown() && !oneClick && !isRepeated
+}
+
 function chooseSpellPoint(
-  state: BattleState,
+  { state, previous }: BattlePointView,
   point: BattlePoint,
 ): BattlePointChoice {
   const cell = spellTargetCell(state, point)
@@ -85,6 +99,12 @@ function chooseSpellPoint(
   const target = { x: cell.x, y: cell.y }
   if (cell.spellTarget !== true || !Number.isInteger(cell.hex))
     return { kind: 'aimed', point: target }
+
+  if (needsSecondTap(previous, target, spellOneClick())) {
+    const notice = readMessage('battleAim.secondTap', getLanguage())
+
+    return { kind: 'aimed', point: target, notice }
+  }
 
   return {
     kind: 'ordered',
@@ -125,8 +145,10 @@ function chooseUnitOrCell(
   const moving = !attacksWall && (!unit || unit.stackId === state.activeStack)
   const confirmed =
     !!previous && previous.x === selected.x && previous.y === selected.y
+  const isAiming = !moving && needsSecondTap(previous, selected, oneClick)
   const action = contextualBattleAction(state, selected)
-  if (!action.enabled || (moving && !oneClick && !confirmed))
+  const isWalking = moving && !oneClick && !confirmed
+  if (!action.enabled || isAiming || isWalking)
     return { kind: 'selected', point: selected, moving }
 
   return {
@@ -139,9 +161,11 @@ function chooseUnitOrCell(
 }
 
 export function chooseBattlePoint(view: BattlePointView): BattlePointChoice {
-  const { state, capabilities, point, vertical } = view
+  const { state, capabilities, point, vertical, oneClick } = view
   const isAimPossible = capabilities.move && !capabilities.tactics
-  const aimed = isAimPossible ? battleAim.choose(state, point) : undefined
+  const aimed = isAimPossible
+    ? battleAim.choose(state, point, oneClick)
+    : undefined
 
   if (aimed) {
     return aimed
@@ -156,7 +180,7 @@ export function chooseBattlePoint(view: BattlePointView): BattlePointChoice {
     isTouched(candidate, point, vertical),
   )
   const place = unit && { x: unit.x, y: unit.y }
-  if (state.spellTargeting) return chooseSpellPoint(state, place ?? point)
+  if (state.spellTargeting) return chooseSpellPoint(view, place ?? point)
 
   if (state.tacticsMode && unit && place)
     return unit.enemy ? ignored : { kind: 'pressed', point: place }

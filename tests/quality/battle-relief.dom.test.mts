@@ -42,6 +42,37 @@ it('loads nothing while the display is off', () => {
   expect(area).toContainElement(scene)
 })
 
+it('opens the 3D field early, after a quiet moment on the map', () => {
+  const { relief, load } = openRelief()
+  const clock = vi.spyOn(performance, 'now').mockReturnValue(100)
+
+  relief.openEarly()
+  clock.mockReturnValue(1500)
+  relief.openEarly()
+
+  expect(load).not.toHaveBeenCalled()
+
+  clock.mockReturnValue(1700)
+  relief.openEarly()
+  relief.openEarly()
+  relief.warm()
+
+  expect(load).toHaveBeenCalledOnce()
+})
+
+it('opens nothing early while the display is off', () => {
+  choose('off')
+
+  const { relief, load } = openRelief()
+  const clock = vi.spyOn(performance, 'now').mockReturnValue(100)
+
+  relief.openEarly()
+  clock.mockReturnValue(9000)
+  relief.openEarly()
+
+  expect(load).not.toHaveBeenCalled()
+})
+
 it('waits for the 3D field, then gives its places', async () => {
   const { scene, view, relief, ready } = openRelief()
 

@@ -22,6 +22,30 @@ it('remembers the last choice when the storage is blocked', () => {
   expect(mapTwoClicks(blocked)).toBe(false)
 })
 
+function storageOf(values: Map<string, string>): object {
+  function getItem(name: string): string | null {
+    return values.get(name) ?? null
+  }
+
+  function setItem(name: string, value: string): void {
+    values.set(name, value)
+  }
+
+  return { getItem, setItem }
+}
+
+it('asks for two clicks on the 3D map until the player chooses', () => {
+  const values = new Map<string, string>([['heroes-goonk.relief', 'high']])
+
+  vi.stubGlobal('localStorage', storageOf(values))
+
+  expect(mapTwoClicks()).toBe(true)
+
+  setMapTwoClicks(false)
+
+  expect(mapTwoClicks()).toBe(false)
+})
+
 it('stores the choice and announces it when the page can', () => {
   const values = new Map<string, string>()
   const storage = {

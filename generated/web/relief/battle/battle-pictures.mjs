@@ -12,7 +12,7 @@ export function createBattlePictures(context) {
     obstacles.send(reading.obstacles)
     marks.send(reading.marks)
     creatures.send(reading.creatures)
-    if (reading.effects) {
+    if (reading.effects && !reading.spell) {
       effects.send(reading.effects)
     }
     if (reading.scenery) {

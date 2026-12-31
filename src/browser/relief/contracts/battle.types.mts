@@ -1,4 +1,5 @@
 import type { SiegeReading } from './siege.types.mjs'
+import type { BattleStrike, CastSpell } from './spells.types.mjs'
 import type { PixelSize, ReliefLeave } from './graphics.types.mjs'
 import type {
   CameraFrame,
@@ -70,6 +71,8 @@ export interface BattleReading {
   readonly creatures: LivePicture
   readonly effects: LivePicture | undefined
   readonly effectPixels: ImageData | undefined
+  readonly spell: CastSpell | undefined
+  readonly strike: BattleStrike | undefined
   readonly siege: SiegeReading | undefined
   readonly scenery: SceneryReading | undefined
   readonly land: LandKind | undefined

@@ -42,9 +42,11 @@ export interface BattleAimTool {
     selected: BattlePoint | null | undefined,
   ) => BattleAim | undefined
   readonly rest: () => void
+  readonly isShown: () => boolean
   readonly choose: (
     state: BattleState,
     point: BattlePoint,
+    isDirect?: boolean,
   ) => BattlePointChoice | undefined
   readonly lead: (point: BattlePoint) => void
   readonly step: (distance: number) => void

@@ -8,7 +8,10 @@ import { weekHour } from '../maths/week-hour.mjs'
 import { projectPoint } from '../maths/projection.mjs'
 import { battleCamera } from './battle-camera.mjs'
 import { dotVector } from '../nature/vectors.mjs'
-import { battleLightAt, spellLamps } from './battle-light.mjs'
+import { createEffectReader, NO_EFFECT } from '../spells/effect-sight.mjs'
+import { drawnSpell } from '../spells/spell-looks.mjs'
+import { createSpellStage } from '../spells/spell-stage.mjs'
+import { battleLightAt } from './battle-light.mjs'
 import { createBattlePasses } from './battle-passes.mjs'
 import { packTroops, showTroops } from './battle-troops.mjs'
 const FOCUS_HEIGHT = 30
@@ -36,6 +39,8 @@ export function createBattlePainter(graphics, { read, onCamera }) {
   const drawFinish = createFinish(graphics)
   const sendScene = createSceneSender(context)
   const opacities = new Map()
+  const stage = createSpellStage()
+  const readEffects = createEffectReader()
   let targets
   function resize(size, quality) {
     if (targets) {
@@ -44,10 +49,11 @@ export function createBattlePainter(graphics, { read, onCamera }) {
     targets = createFinishTargets(graphics, size, quality, true)
   }
   function paint({ time, elapsed, tilt, quality }) {
-    const reading = read()
-    if (!targets || !reading) {
+    const seen = read()
+    if (!targets || !seen) {
       return
     }
+    const reading = { ...seen, spell: drawnSpell(seen.spell) }
     const { sight, screen, troops, kept } = reading
     const isSiege = reading.siege !== undefined
     const kind = reading.land
@@ -57,10 +63,13 @@ export function createBattlePainter(graphics, { read, onCamera }) {
       sight,
       isSiege,
     })
-    const light = battleLightAt(weekHour(reading.weekday), kind, isSiege)
-    const spells = spellLamps(reading.effectPixels)
+    const daylight = battleLightAt(weekHour(reading.weekday), kind, isSiege)
+    const spells = stage.follow(reading.spell, { time, quality })
+    const light = stage.dimmed(daylight, time)
+    const effects = reading.spell ? NO_EFFECT : readEffects(reading)
+    const burning = [...stage.lamps(time), ...effects.lamps]
     const isTorchLit = isSiege && light.night > TORCH_NIGHT
-    const lamps = isTorchLit ? [...spells, GATE_TORCH] : spells
+    const lamps = isTorchLit ? [...burning, GATE_TORCH] : burning
     const standing = [...troops, ...(reading.scenery?.pieces ?? [])]
     const shown = showTroops(standing, reading, camera, opacities, elapsed)
     const isHigh = quality === 'high'
@@ -77,7 +86,9 @@ export function createBattlePainter(graphics, { read, onCamera }) {
     }
     onCamera(camera)
     sendScene({ camera, light, lamps, time, isHigh })
-    drawBattle(targets.scene, reading, light, land, packTroops(shown, camera))
+    const sprites = packTroops(shown, camera)
+    const magic = { spells, cards: effects.cards }
+    drawBattle(targets.scene, reading, light, land, sprites, magic)
     drawFinish(targets, {
       night: light.night,
       sunColour: light.sunColour,

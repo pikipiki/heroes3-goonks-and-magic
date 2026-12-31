@@ -4910,3 +4910,39 @@ Demande de Franky du 31 décembre, 17 h 53 UTC, avec une capture de son iPhone :
 - [Contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53017775776) sur `fbba027c1`, couverture épinglée. Son premier passage avait un seul échec, « Own spell » du serveur multijoueur natif, qui n'exécute pas la 3D. Le même essai a réussi au second passage.
 - Le commit précédent a oublié `pages.yml` : la preuve de couverture est ajoutée ici.
 - Reste : publication, puis les sorts de combat en volume.
+
+Couleurs publiées : [Pages verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53022219195) sur `3cc649699`, 737 fichiers servis identiques.
+
+## Sorts de combat en volume
+
+Demande de Franky du 31 décembre, 17 h 51 UTC : les sorts étaient plats, il les veut tous en 3D et fluides, surtout sur son Huawei.
+
+- `battle-spells.mts` lit le sort lancé dans l'état du moteur, sans nouvel ordre ni changement du C++.
+- `relief/spells/` dessine 25 formes en volume pour tous les sorts de combat, avec leurs lumières. Les tirs et les sorts inconnus gardent l'image du moteur, debout face à la caméra.
+- Vu dans le vrai jeu : 27 sorts en portrait, quatre en paysage et quatre en qualité légère. Quinze ont été lancés pour de bon, douze rejoués par un état simulé, comme les essais en paysage et en qualité légère.
+- Fluidité sur le Mac, processeur ralenti quatre fois : 59 à 60 images par seconde pendant Boule de feu, Armageddon et Chaîne d'éclairs, 60 au repos. Ce ralenti ne touche pas la carte graphique. Non mesuré sur un vrai Huawei.
+- Reste : contrôle complet sur GitHub, publication, essai sur l'iPhone simulé.
+
+## Écran noir à l'entrée du combat
+
+Signalé par Franky le 31 décembre à 18 h 02 UTC.
+
+- Cause : la page 3D du combat s'ouvrait à l'entrée du combat. Le champ restait vide pendant ce temps. Mesure sur le Mac, processeur ralenti quatre fois : environ 1,4 seconde de vide.
+- `battle-relief.mts` ouvre maintenant cette page après 1,5 seconde passée sur la carte (`openEarly`, appelé par `town-portrait.mts`). Dans le même essai, la carte reste affichée puis le combat apparaît, sans écran vide.
+- `shown-battle-relief.mts` partage une seule vue 3D du combat, comme `shown-map-relief.mts` pour la carte.
+- `battle-spells.mts` ne lit plus de module de `relief/` : la 3D éteinte ne demande aucun de ses fichiers. Un sort inconnu est écarté dans la 3D, par `drawnSpell`.
+- Limite : un combat lancé dans la première seconde et demie de la partie peut encore attendre la 3D. Non mesuré sur un vrai téléphone.
+- Reste : contrôle complet sur GitHub, publication.
+
+## Un clic ou deux clics en 3D
+
+Demande de Franky du 31 décembre, 18 h 40 UTC : la 3D doit suivre les réglages de clic, et demander deux clics.
+
+- Trois écarts trouvés : une attaque demandait toujours deux touchers, un sort partait toujours au premier, et la carte marchait en un clic tant que rien n'était réglé.
+- En 3D, la carte, les déplacements, les attaques, les tirs sur un rempart et la cible d'un sort demandent deux touchers. Chacun part au premier si son réglage « en un clic » est activé. Un choix déjà enregistré par le joueur est gardé.
+- `battle-second-tap.mts` garde le deuxième toucher sur l'ennemi visé, même si la caméra a bougé après le premier.
+- Sans 3D, rien ne change.
+- Vu dans le vrai jeu, en portrait : carte, déplacement et tir en deux touchers, tir en un toucher avec le réglage. Le sort et l'attaque d'un rempart sont prouvés par les tests seulement.
+- Le premier contrôle sur GitHub (`937016f16`) s'est arrêté sur `deepseek-mechanical-hints`, un test sans rapport avec la 3D qui a dépassé 20 secondes.
+- Reste : contrôle complet sur GitHub, publication.
+- [Contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53031749369) sur `165b9f090`, couverture épinglée. Il couvre aussi les sorts en volume et l'écran noir. Reste : publication et vérification en ligne.
