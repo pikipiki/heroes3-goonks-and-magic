@@ -56,6 +56,42 @@ Node et 7 912 assertions Playwright sur Chromium et WebKit. Les sept suites de c
 d’échange de héros conservent 44 cas et 267 assertions. Cinq suites de notifications
 conservent leurs 19 cas et 262 assertions.
 
+## 31 décembre 2026 — rapports Istanbul et commande ERA
+
+Le lot est poussé et vérifié sur GitHub au commit c4e7d51a70381564bbc0cdecc4936d125a5061a2.
+Sur `migration/p08-p09-apres-qualification-150-261231`, 69 conversions
+depuis `3f782cffc`. Il reste **531 JavaScript actifs** dont 36 sources,
+62 outils, 423 tests et 10 prototypes. Les 1 063 fichiers gelés restent
+identiques à `24fab513d`.
+
+- Outils 06, envoi `52940243501`, 13 propositions, 7 blocages, 8 écarts
+  de code exécutable et 5 refus du lint. Aucune présélection à ce stade.
+  Première correction `52943907141` en cours. Laisser finir les deux
+  corrections puis helpers 07, sans renvoyer les mêmes fichiers.
+- Déclarations Istanbul ajoutées au paquet de qualité. Les deux erreurs
+  TS7016 disparaissent dans les rapports OPFS et de couverture enfant.
+  Les formats inconnus et répertoires numériques sont rejetés. Il reste
+  respectivement 12 et 29 diagnostics. Régénérer les diagnostics dans
+  ce checkout avant tout nouveau lot. Les requêtes déjà parties gardent
+  le contexte initial.
+- La commande `pnpm run audit:era` charge `scripts/era-bridge/cli.mts`.
+  Sur les données TUM, audit avant et après identique octet pour octet,
+  sortie et code 2 identiques (compatibilité totale non déclarée).
+  Le texte historique affiché sans arguments cite encore `cli.mjs`,
+  conservé pour la parité stricte. Utiliser le chemin en `.mts`.
+  Rejeu des 6 assertions Node et 20 assertions Vitest sans variation.
+  Cinq cas supplémentaires couvrent les arguments absents.
+- Le contrôle des renommages vérifie le premier argument de script
+  de `spawnSync(process.execPath, …)` importé de Node, la destination
+  et la preuve de rejeu de la commande. Le manifeste rejette les trois
+  mutations testées. Couverture à 100 % de la commande et du module
+  de réécriture, TypeScript strict, lint, format, inventaire et
+  792 tests dans 67 suites verts en local.
+
+Continuer les conversions P08/P09. Lot hors main. Les références Pages
+bloquent toujours la publication des 150 et du correctif OPFS. Préserver
+les workflows, le registre et la 3D.
+
 ## 31 décembre 2026 — rotation, import des artefacts et Templiers
 
 Le lot est poussé et vérifié sur GitHub au commit da1169dcb75e91fb826cba4e6459ff4b559dd165.
