@@ -35,7 +35,7 @@
   "scripts/era-bridge/audit.mjs",
   "scripts/era-bridge/banks.mjs",
   "scripts/era-bridge/bridge-error.mjs",
-  "scripts/era-bridge/cli.mjs",
+  "scripts/era-bridge/cli.mts",
   "scripts/era-bridge/compatibility/build.mjs",
   "scripts/era-bridge/compatibility/erm-inventory.mjs",
   "scripts/era-bridge/compatibility/erm-tokens.mjs",

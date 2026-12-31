@@ -536,7 +536,7 @@
       "count": 2
     }
   },
-  "scripts/era-bridge/cli.mjs": {
+  "scripts/era-bridge/cli.mts": {
     "id-length": {
       "count": 1
     }

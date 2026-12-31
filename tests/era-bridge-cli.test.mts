@@ -34,7 +34,7 @@ test('The CLI preserves existing services and leaves the complete policy unchang
       spawnSync(
         process.execPath,
         [
-          'scripts/era-bridge/cli.mjs',
+          'scripts/era-bridge/cli.mts',
           'regeneration',
           cfg,
           'tum-era:hydra',

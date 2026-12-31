@@ -109,6 +109,27 @@ function predecessor(destination: string): string {
   return destination.replace(/\.mts$/u, '.mjs')
 }
 
+function acceptsReplay(role: string, original: string): boolean {
+  const supportedTool =
+    original.startsWith('scripts/') ||
+    original ===
+      'tools/migration-harness/child-coverage-merge/eslint-config-alias.mjs' ||
+    original === 'tests/quality/restrict-identifier.mjs' ||
+    original === 'tests/quality/storybook-pixels.mjs' ||
+    original === 'tests/quality/vitest.storybook.config.mjs' ||
+    original === 'tests/quality/check-dom-css.mjs' ||
+    original === 'tests/quality/check-format.mjs' ||
+    original === 'tests/quality/visual/pixel-tolerance.mjs' ||
+    original === 'tests/quality/visual/stability.mjs' ||
+    original === 'work/browser-tests/retry-browser-crash.mjs'
+  const testedTool = role === 'active_tool' && supportedTool
+  const eraCommand =
+    role === 'active_source' && original === 'scripts/era-bridge/cli.mjs'
+  const testOrTool = role === 'active_test' || testedTool
+
+  return testOrTool || eraCommand
+}
+
 export function verifiedMigrationRenames(
   revision: string,
   staged = false,
@@ -172,20 +193,7 @@ export function verifiedMigrationRenames(
     const after = staged
       ? readGit(root, ['show', ':' + destination])
       : readFileSync(resolve(root, destination), 'utf8')
-    const supportedTool =
-      original.startsWith('scripts/') ||
-      original ===
-        'tools/migration-harness/child-coverage-merge/eslint-config-alias.mjs' ||
-      original === 'tests/quality/restrict-identifier.mjs' ||
-      original === 'tests/quality/storybook-pixels.mjs' ||
-      original === 'tests/quality/vitest.storybook.config.mjs' ||
-      original === 'tests/quality/check-dom-css.mjs' ||
-      original === 'tests/quality/check-format.mjs' ||
-      original === 'tests/quality/visual/pixel-tolerance.mjs' ||
-      original === 'tests/quality/visual/stability.mjs' ||
-      original === 'work/browser-tests/retry-browser-crash.mjs'
-    const testedTool = role === 'active_tool' && supportedTool
-    const acceptsProof = role === 'active_test' || testedTool
+    const acceptsProof = acceptsReplay(role, original)
     const guarded = acceptsProof
       ? current[destination]?.guardedReplay
       : undefined

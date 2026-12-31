@@ -101,7 +101,9 @@ export function vitestFixtureSpecifier(
   return node.arguments[0]
 }
 
-function importedFileUrlConverter(
+function nativeImport(
+  moduleName: string,
+  importedName: string,
   identifier: Identifier,
   source: SourceFile,
 ): boolean {
@@ -115,10 +117,10 @@ function importedFileUrlConverter(
   const path = clause.parent.moduleSpecifier
   const imported = specifier.propertyName ?? specifier.name
   const nativeModule =
-    typescript.isStringLiteral(path) && path.text === 'node:url'
+    typescript.isStringLiteral(path) && path.text === moduleName
   const valueBinding = !clause.isTypeOnly && !specifier.isTypeOnly
 
-  return nativeModule && valueBinding && imported.text === 'fileURLToPath'
+  return nativeModule && valueBinding && imported.text === importedName
 }
 
 function moduleUrl(expression: Expression): boolean {
@@ -164,7 +166,7 @@ function fileUrlSpecifier(
   const converter = parent.expression
   const nativeConverter =
     typescript.isIdentifier(converter) &&
-    importedFileUrlConverter(converter, source)
+    nativeImport('node:url', 'fileURLToPath', converter, source)
   const [filename, base] = node.arguments ?? []
   const hasArguments = filename && base && node.arguments?.length === 2
   const relativeModule = hasArguments && moduleUrl(base)
@@ -191,6 +193,60 @@ function importedPath(node: Node, source: SourceFile): Expression | undefined {
   }
 
   return vitestFixtureSpecifier(node, source) ?? fileUrlSpecifier(node, source)
+}
+
+function launchedScript(
+  literal: StringLiteral,
+  file: SourceFile,
+  moves: ReadonlyMap<string, string>,
+): Replacement | undefined {
+  const parameters = literal.parent
+  if (
+    !typescript.isArrayLiteralExpression(parameters) ||
+    parameters.elements[0] !== literal
+  ) {
+    return undefined
+  }
+
+  const call = parameters.parent
+  if (!typescript.isCallExpression(call) || call.arguments[1] !== parameters) {
+    return undefined
+  }
+
+  const [runtime] = call.arguments
+  if (!runtime || !typescript.isPropertyAccessExpression(runtime)) {
+    return undefined
+  }
+
+  const launcher = call.expression
+  const nodeRuntime =
+    runtime.getText() === 'process.execPath' &&
+    typescript.isIdentifier(runtime.expression)
+  if (!nodeRuntime || bindingFor(runtime.expression, file)) {
+    return undefined
+  }
+
+  const nativeSpawn =
+    typescript.isIdentifier(launcher) &&
+    nativeImport('node:child_process', 'spawnSync', launcher, file)
+  if (
+    !nativeSpawn ||
+    !/[/\\]tests[/\\][\w-]+\.test\.m[jt]s$/u.test(file.fileName)
+  ) {
+    return undefined
+  }
+
+  const predecessor = literal.text
+  const successor = predecessor.slice(0, -3) + 'mts'
+  const root = resolve(dirname(file.fileName), '..')
+  if (moves.get(resolve(root, predecessor)) !== resolve(root, successor)) {
+    return undefined
+  }
+
+  const start = literal.getStart(file) + 1
+  const finish = literal.getEnd() - 1
+
+  return { start, finish, successor, predecessor }
 }
 
 function replacement(
@@ -232,9 +288,14 @@ export function rewriteMigrationImports(
   const occurrences: Replacement[] = []
 
   function collect(node: Node): void {
-    const path = importedPath(node, file)
+    const argument =
+      typescript.isStringLiteral(node) &&
+      /^scripts\/(?:[\w-]+\/)*[\w-]+\.mjs$/u.test(node.text)
+    const path = argument ? node : importedPath(node, file)
     if (path && typescript.isStringLiteral(path)) {
-      const edit = replacement(path, file, moves)
+      const edit = argument
+        ? launchedScript(path, file, moves)
+        : replacement(path, file, moves)
       if (edit) {
         occurrences.push(edit)
       }

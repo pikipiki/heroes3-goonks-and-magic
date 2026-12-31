@@ -16,7 +16,7 @@
   "outputs/wog-priorities-0.4.147": 2,
   "scripts": 22,
   "scripts/audit": 2,
-  "scripts/era-bridge": 10,
+  "scripts/era-bridge": 9,
   "scripts/era-bridge/artifacts": 71,
   "scripts/era-bridge/campaigns": 14,
   "scripts/era-bridge/compatibility": 2,

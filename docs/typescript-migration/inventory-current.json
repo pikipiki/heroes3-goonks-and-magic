@@ -24638,7 +24638,7 @@
     "javascriptPredecessor": "tests/era-bridge-cli.test.mjs",
     "guardedReplay": {
       "originalSha256": "f61d91ac61652a4201ad0bdd422a956d9dccb2deda09373ab82a10a90c88c026",
-      "candidateSha256": "65c1ecf4f4f3339bbb58628b2fccaa4f983c305a02f125d74a61a0dbf51f1fa9",
+      "candidateSha256": "cb545ec20a4696e7e62de97c4fd5d9dd5a2c299f87bb8bf8e0ffe04172748d99",
       "tests": 1,
       "assertionTraceSha256": "dd62734776c8c81bef4c7836628fa7be330c4d9d074447e35650adf30ce61976"
     }
@@ -25589,5 +25589,33 @@
       "tests": 5,
       "assertionTraceSha256": "39c59d17498555c71ef995f5ab45c5cb553f16e9833cf7689e29283e5877e7bc"
     }
+  },
+  "scripts/era-bridge/cli.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Commande ERA portée vers scripts/era-bridge/cli.mts."
+  },
+  "scripts/era-bridge/cli.mts": {
+    "role": "active_source",
+    "owner": "quality",
+    "control": "vitest",
+    "javascriptPredecessor": "scripts/era-bridge/cli.mjs",
+    "guardedReplay": {
+      "originalSha256": "36e90bbd290b19bf1fb9358a9dc69ad52f108c74eb0783945aa409e4c78ec3ab",
+      "candidateSha256": "b5acfe5e763898140ebfd22352008bd8060ec88549c1d6eba2c4ee72f919b3f6",
+      "tests": 5,
+      "assertionTraceSha256": "883c7329d2f10886c5786fbcf0add6bb0fb1eacd35ae322fe0630605d56e6c3f"
+    },
+    "evidence": "Rejeu identique des 6 assertions Node et 20 assertions Vitest. Cinq tests supplémentaires couvrent les arguments absents."
+  },
+  "tests/quality/era-cli-arguments.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Couvre les cinq positions des arguments absents pour audit et regeneration."
+  },
+  "tests/quality/coverage-report-types.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vérifie les types des rapports Istanbul dans le projet TypeScript virtuel et refuse un chemin ou format invalide."
   }
 }
