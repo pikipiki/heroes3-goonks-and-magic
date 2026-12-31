@@ -4884,6 +4884,7 @@ Le zoom de départ et les neuf châteaux sont [en ligne](https://github.com/piki
 Quatre demandes de Franky du 31 décembre, 15 h 52 UTC.
 
 - Troupes pleines : seule l'ombre dessinée d'origine, en noir pur sous les pieds, est retirée. Avant, les teintes sombres du corps devenaient transparentes.
+- Teintes sombres : Franky les trouvait trop sombres. Elles sont éclaircies, avec une ombre plus légère vers les pieds. Comparé aux dessins d'origine, de jour et de nuit.
 - Troupe qui en cache une autre : elle disparaît entièrement, compteur compris, pendant une action ou une visée. Pendant le choix, il reste un contour fin et le compteur, pour pouvoir la toucher.
 - Pertes : `battle-wounds.mts` compare les troupes d'un état à l'autre et `ui/battle-wound-labels.mts` affiche le nombre de créatures perdues, par exemple « −3 ». Sans mort, il affiche les points de vie perdus. La vue 2D ne change pas.
 - Villes : chaque faction retrouve sa peinture détaillée, projetée sur un terrain en volume. Les plantes, stalactites et îlots en volume restent.

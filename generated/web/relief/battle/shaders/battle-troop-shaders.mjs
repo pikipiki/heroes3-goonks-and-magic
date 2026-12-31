@@ -73,6 +73,10 @@ flat in vec4 v_tile, v_look;
 out vec4 o_colour;
 uniform float u_behind;
 ${BODY}
+vec3 liftDark(vec3 raw) {
+  float tone = sqrt(dot(raw, vec3(.3, .59, .11)));
+  return raw * mix(2.9, 1., smoothstep(.04, .66, tone));
+}
 float rimAround(float body) {
   if (v_look.a == 0.) return 0.;
   float rim = 0.;
@@ -90,7 +94,7 @@ void main() {
   float rim = rimAround(body);
   if (body + rim < .02) discard;
   vec3 colour = paint.rgb / max(paint.a, .01);
-  vec3 raw = colour * colour;
+  vec3 raw = liftDark(colour * colour);
   if (.5 < u_behind) {
     if (.5 < v_kind) discard;
     float seen = body * v_opacity * .55;
@@ -107,7 +111,7 @@ void main() {
   float front = sqrt(max(.08, 1. - dot(slope, slope)));
   vec3 facing = normalize(u_right.xyz * slope.x + u_upward.xyz * slope.y - u_forward.xyz * front);
   float sun = smoothstep(-.35, .9, dot(facing, u_sun.xyz)) * cloudShade(v_point.xz);
-  float foot = mix(.66, 1., smoothstep(-4., 26., v_height));
+  float foot = mix(.82, 1., smoothstep(-4., 26., v_height));
   vec3 light = u_shadeColour.rgb * (1.25 + .3 * facing.y) + u_sunColour.rgb * sun * .86;
   light = light * foot + spellLight(v_point, facing, .3);
   vec2 towards = vec2(sign(dot(u_sun.xyz, u_right.xyz)) * 1.6, -1.5);
