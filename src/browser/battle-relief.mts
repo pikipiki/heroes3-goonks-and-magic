@@ -3,6 +3,7 @@ import { battlePicturesOf, troopOf } from './battle-relief-reading.mjs'
 import { createBattleScenery } from './battle-scenery.mjs'
 import { aimedTroops } from './battle-aim-troops.mjs'
 import { createSiegeReading } from './battle-siege-reading.mjs'
+import { createBattleSpells } from './battle-spells.mjs'
 import { createBattleWatch } from './battle-relief-watch.mjs'
 import {
   RELIEF_PREFERENCE_EVENT,
@@ -18,8 +19,10 @@ import type {
   BattleReliefRequest,
   BattleReliefView,
   ShownAim,
+  LiveReading,
   OpeningWait,
 } from './battle-relief.types.mjs'
+import type { ShownMagic } from './battle-spells.types.mjs'
 import type { BattleScenery } from './battle-scenery.types.mjs'
 import type { ReliefHostPlace, ShownReliefView } from './relief-host.types.mjs'
 import type {
@@ -29,6 +32,7 @@ import type {
 } from './relief/contracts/battle.types.mjs'
 
 const LONGEST_WAIT = 1500
+const QUIET_MAP_TIME = 1500
 const FORGOTTEN_AFTER = 20
 const HOST_NAME = 'battle'
 
@@ -61,11 +65,48 @@ function createOpeningWait({ giveUp, resume }: BattleScenery): OpeningWait {
   return { forget, next }
 }
 
+function createLiveReading(onForgotten: () => void): LiveReading {
+  let reading: BattleReading | undefined
+  let unseen = 0
+
+  function read(): BattleReading | undefined {
+    unseen += 1
+
+    if (unseen > FORGOTTEN_AFTER) {
+      queueMicrotask(onForgotten)
+
+      return undefined
+    }
+
+    return reading
+  }
+
+  function show(next: BattleReading | undefined): void {
+    reading = next
+    unseen = 0
+  }
+
+  return { read, show }
+}
+
+function createQuietMap(): () => boolean {
+  let since: number | undefined
+
+  return () => {
+    const moment = performance.now()
+
+    since ??= moment
+
+    return moment - since > QUIET_MAP_TIME
+  }
+}
+
 function readingOf(
   { sprites, fighting, isActing, width, height }: BattleReliefView,
   pictures: BattleReliefPictures,
   { marks, sight, duel, isFacingRight = true }: ShownAim,
   scenery: SceneryReading | undefined,
+  magic: ShownMagic,
 ): BattleReading {
   const troops = sprites.map(troopOf)
   const kept = fighting.map(String)
@@ -81,6 +122,7 @@ function readingOf(
   return {
     ...pictures,
     ...shown,
+    ...magic,
     isFilmed,
     marks,
     sight,
@@ -107,22 +149,14 @@ export function createBattleRelief(load = loadBattles): BattleRelief {
   let quality = reliefQualityIn(reliefPreferences(), 'battle')
   const watch = createBattleWatch()
   let scene: HTMLCanvasElement | undefined
-  let reading: BattleReading | undefined
-  let unseen = 0
   const scenery = createBattleScenery()
   const wait = createOpeningWait(scenery)
   const fort = createSiegeReading()
+  const magic = createBattleSpells()
+  const isMapQuiet = createQuietMap()
 
-  function read(): BattleReading | undefined {
-    unseen += 1
-
-    if (unseen > FORGOTTEN_AFTER) {
-      queueMicrotask(host.rest)
-
-      return undefined
-    }
-
-    return reading
+  function rest(): void {
+    host.rest()
   }
 
   function onFailure(): void {
@@ -135,11 +169,12 @@ export function createBattleRelief(load = loadBattles): BattleRelief {
 
   function onView(view: ShownReliefView): void {
     if (view === 'none') {
-      reading = undefined
+      live.show(undefined)
       watch.rest()
     }
   }
 
+  const live = createLiveReading(rest)
   const host = createReliefHost({
     className: 'battle-relief',
     attach,
@@ -158,11 +193,18 @@ export function createBattleRelief(load = loadBattles): BattleRelief {
   function warm(): void {
     wait.forget()
     fort.forget()
+    magic.forget()
     scenery.close()
     watch.forget()
 
     if (quality) {
-      host.prepare(HOST_NAME, { quality, read })
+      host.prepare(HOST_NAME, { quality, read: live.read })
+    }
+  }
+
+  function openEarly(): void {
+    if (quality && isMapQuiet()) {
+      host.prepare(HOST_NAME, { quality, read: live.read })
     }
   }
 
@@ -180,10 +222,12 @@ export function createBattleRelief(load = loadBattles): BattleRelief {
     scene = view.scene
 
     const aimed = watch.follow(view, pictures.siege)
+    const cast = magic.follow(view)
 
-    reading = readingOf(view, pictures, aimed, scenery.read())
-    unseen = 0
-    host.prepare(HOST_NAME, { quality, read })
+    const reading = readingOf(view, pictures, aimed, scenery.read(), cast)
+
+    live.show(reading)
+    host.prepare(HOST_NAME, { quality, read: live.read })
     host.show(view.width, view.height)
     const placement = host.shownView()?.place(reading, view)
 
@@ -201,5 +245,5 @@ export function createBattleRelief(load = loadBattles): BattleRelief {
     return quality !== undefined
   }
 
-  return { warm, isWanted, follow }
+  return { warm, openEarly, isWanted, follow }
 }

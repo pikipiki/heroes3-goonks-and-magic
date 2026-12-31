@@ -85,7 +85,7 @@ it('draws the field, the shadows, the troops and the spells', async () => {
 
   const drawn = named('drawArraysInstanced')
 
-  expect(drawn.map((order) => order.at(-1))).toEqual([3, 3])
+  expect(drawn.map((order) => order.at(-1))).toEqual([3, 3, 1, 1, 1])
   expect(battle?.place(ONLY_PIKEMAN, PHONE)?.areas).toHaveLength(1)
 
   const effectPixels = createPixels(400, 300, paintSpell)
@@ -99,11 +99,74 @@ it('draws the field, the shadows, the troops and the spells', async () => {
   page.changeSize()
   page.advance(16, 16)
 
-  expect(named('drawArraysInstanced')).toHaveLength(4)
+  expect(named('drawArraysInstanced')).toHaveLength(8)
+
+  page.advance(16, 16)
+
+  expect(named('drawArraysInstanced').length).toBeGreaterThan(8)
 
   battle?.close()
 
   expect(page.isShown()).toBe(false)
+})
+
+it('draws a known spell in volume and leaves its flat picture out', async () => {
+  const { battle, page, named, change } = openBattle()
+  const effectPixels = createPixels(400, 300, paintSpell)
+  const spell = {
+    name: 'Frost Ring',
+    centre: { x: 146, y: 300 },
+    places: [{ x: 146, y: 300 }],
+  }
+
+  await vi.waitFor(() => {
+    expect(battle?.isReady()).toBe(true)
+  })
+  battle?.wake()
+  change(
+    createReading({
+      spell,
+      effects: { picture: effectPixels, version: 2 },
+      effectPixels,
+    }),
+  )
+  page.advance(16, 16)
+  page.advance(16, 16)
+
+  const counts = named('drawArraysInstanced').map((order) =>
+    Number(order.at(-1)),
+  )
+  const [crystals = 0, glows = 0, sparks = 0] = counts.slice(-3)
+
+  expect(crystals).toBeGreaterThan(1)
+  expect(glows).toBeGreaterThan(1)
+  expect(sparks).toBeGreaterThan(1)
+  expect(named('texImage2D')).not.toContainEqual(
+    expect.arrayContaining([effectPixels]),
+  )
+})
+
+it('keeps the usual picture of a spell without a shape', async () => {
+  const { battle, page, named, change } = openBattle()
+  const effectPixels = createPixels(400, 300, paintSpell)
+  const spell = { name: 'Unwritten spell', centre: undefined, places: [] }
+
+  await vi.waitFor(() => {
+    expect(battle?.isReady()).toBe(true)
+  })
+  battle?.wake()
+  change(
+    createReading({
+      spell,
+      effects: { picture: effectPixels, version: 2 },
+      effectPixels,
+    }),
+  )
+  page.advance(16, 16)
+
+  expect(named('texImage2D')).toContainEqual(
+    expect.arrayContaining([effectPixels]),
+  )
 })
 
 it('draws the standing obstacles with the troops', async () => {
@@ -123,7 +186,7 @@ it('draws the standing obstacles with the troops', async () => {
 
   const counts = named('drawArraysInstanced').map((order) => order.at(-1))
 
-  expect(counts).toEqual([4, 4])
+  expect(counts.slice(0, 2)).toEqual([4, 4])
   expect(named('uniform2f').map((order) => order.slice(1))).toContainEqual([
     40, 20,
   ])
@@ -142,7 +205,7 @@ it('shows the troops through the castle', async () => {
   const counts = named('drawArraysInstanced').map((order) => order.at(-1))
   const orders = named('depthFunc').map(([order]) => order)
 
-  expect(counts).toEqual([3, 3, 3])
+  expect(counts).toEqual([3, 3, 3, 1, 1, 1])
   expect(new Set(orders).size).toBe(2)
 })
 

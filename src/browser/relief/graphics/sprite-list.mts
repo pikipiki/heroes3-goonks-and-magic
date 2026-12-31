@@ -2,12 +2,12 @@ import type { SpriteList } from './sprite-list.types.mjs'
 
 const FOUR = 4
 const BYTES = 4
-const CORNERS = 4
 const SQUARE = new Float32Array([0, 0, 1, 0, 0, 1, 1, 1])
 
 export function createSpriteList(
   context: WebGL2RenderingContext,
   numbersPerSprite: number,
+  shape: Float32Array = SQUARE,
 ): SpriteList {
   const list = context.createVertexArray()
   const corners = context.createBuffer()
@@ -15,11 +15,12 @@ export function createSpriteList(
   const { ARRAY_BUFFER: kind, FLOAT: float } = context
   const stride = numbersPerSprite * BYTES
   const placeCount = numbersPerSprite / FOUR
+  const cornerCount = shape.length / 2
   let count = 0
 
   context.bindVertexArray(list)
   context.bindBuffer(kind, corners)
-  context.bufferData(kind, SQUARE, context.STATIC_DRAW)
+  context.bufferData(kind, shape, context.STATIC_DRAW)
   context.enableVertexAttribArray(0)
   context.vertexAttribPointer(0, 2, float, false, 0, 0)
   context.bindBuffer(kind, sprites)
@@ -51,7 +52,7 @@ export function createSpriteList(
     }
 
     context.bindVertexArray(list)
-    context.drawArraysInstanced(context.TRIANGLE_STRIP, 0, CORNERS, count)
+    context.drawArraysInstanced(context.TRIANGLE_STRIP, 0, cornerCount, count)
   }
 
   return { fill, draw }

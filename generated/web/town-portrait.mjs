@@ -1,6 +1,7 @@
 import { getLanguage } from './i18n.mjs'
 import { paintBuildingOutline } from './image-outline.mjs'
 import { required } from './required-value.mjs'
+import { battleRelief } from './shown-battle-relief.mjs'
 import { createLayout } from './town-portrait-labels.mjs'
 import { localKey } from './town-portrait-layout.mjs'
 import { createTownOverlay } from './town-portrait-overlay.mjs'
@@ -143,6 +144,12 @@ function isTownReady(opening, { settled }, { background, artwork }) {
   }
   return settled(background) && artwork.every(({ picture }) => settled(picture))
 }
+function openEarly({ mode }, openTown) {
+  if (mode === 'map') {
+    battleRelief.openEarly()
+    openTown?.()
+  }
+}
 export function createTownPortrait(options) {
   const { root, scene } = options
   const overlay = createTownOverlay(options)
@@ -166,9 +173,7 @@ export function createTownPortrait(options) {
   return {
     prepare(state, enabled = true) {
       const faction = portraitTownFaction(state)
-      if (enabled && state.mode === 'map') {
-        relief.warm()
-      }
+      openEarly(state, enabled ? relief.warm : undefined)
       if (!enabled || state.mode !== 'town' || !faction) return true
       const { width, height } = shownSize(scene, root)
       const shown = assets(state, { width, height }, faction)

@@ -104,6 +104,8 @@ export function createReading(
     creatures: live,
     effects: undefined,
     effectPixels: undefined,
+    spell: undefined,
+    strike: undefined,
     siege: undefined,
     scenery: undefined,
     land: 'grass',

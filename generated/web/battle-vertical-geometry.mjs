@@ -34,11 +34,12 @@ export function pickVerticalUnit(point, units, markers = []) {
     .filter((item) => item.distance <= item.r)
     .sort((first, second) => first.distance - second.distance)
   if (marker) return marker.unit
-  return units.findLast(
+  const touched = units.filter(
     (area) =>
       point.x >= area.left &&
       point.x <= area.right &&
       point.y >= area.top &&
       point.y <= area.bottom,
-  )?.unit
+  )
+  return touched.at(-1)?.unit
 }

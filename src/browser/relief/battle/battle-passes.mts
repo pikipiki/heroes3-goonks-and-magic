@@ -3,9 +3,9 @@ import { createProgram } from '../graphics/programs.mjs'
 import { createSpriteList } from '../graphics/sprite-list.mjs'
 import { createPicture, drawInto, readPicture } from '../graphics/textures.mjs'
 import { createBattlePictures } from './battle-pictures.mjs'
+import { createSpellPasses } from '../spells/spell-passes.mjs'
 import { createGroundPass } from './ground-pass.mjs'
 import { NUMBERS_PER_TROOP } from './battle-troops.mjs'
-import { BATTLE_EFFECT_SHADER } from './shaders/battle-ground-shaders.mjs'
 import {
   TROOP_SHADER,
   TROOP_SHADOW_SHADER,
@@ -36,8 +36,7 @@ export function battleShadow({
 }
 
 export function createBattlePasses(graphics: ReliefGraphics): DrawBattle {
-  const { context, drawSquare } = graphics
-  const effect = createProgram(context, BATTLE_EFFECT_SHADER)
+  const { context } = graphics
   const troop = createProgram(context, TROOP_SHADER)
   const shadow = createProgram(context, TROOP_SHADOW_SHADER)
   const troops = createSpriteList(context, NUMBERS_PER_TROOP)
@@ -47,6 +46,8 @@ export function createBattlePasses(graphics: ReliefGraphics): DrawBattle {
   })
 
   const ground = createGroundPass(graphics, noise)
+  const magic = createSpellPasses(context, noise)
+  let isWarm = false
 
   function bind(
     program: ReliefProgram,
@@ -79,7 +80,7 @@ export function createBattlePasses(graphics: ReliefGraphics): DrawBattle {
     )
   }
 
-  return (target, reading, light, view, sprites) => {
+  return (target, reading, light, view, sprites, { spells, cards }) => {
     const cast = battleShadow(light)
 
     pictures.send(reading)
@@ -102,14 +103,24 @@ export function createBattlePasses(graphics: ReliefGraphics): DrawBattle {
     }
 
     context.uniform1f(troop.locate('u_behind'), 0)
+    context.depthMask(spells !== undefined)
     troops.draw()
+    context.depthMask(false)
+
+    if (!isWarm) {
+      magic.warm()
+      isWarm = true
+    }
+
+    if (spells) {
+      magic.draw(spells)
+    }
+
+    if (cards.length > 0) {
+      magic.drawCards(cards, pictures.effects.texture)
+    }
+
     context.disable(context.DEPTH_TEST)
     context.depthMask(true)
-
-    if (reading.effects) {
-      context.useProgram(effect.program)
-      bind(effect, 'u_effects', 0, pictures.effects)
-      drawSquare()
-    }
   }
 }

@@ -19,7 +19,7 @@ export function createBattlePictures(
     marks.send(reading.marks)
     creatures.send(reading.creatures)
 
-    if (reading.effects) {
+    if (reading.effects && !reading.spell) {
       effects.send(reading.effects)
     }
 
