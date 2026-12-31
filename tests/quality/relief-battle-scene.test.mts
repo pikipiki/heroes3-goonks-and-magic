@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   battleCamera,
+  fieldSide,
   frameField,
 } from '../../generated/web/relief/battle/battle-camera.mjs'
 import {
@@ -24,6 +25,8 @@ import {
   WHOLE,
 } from './relief/battle-fixtures.mts'
 
+import type { Framing } from '../../src/browser/relief/battle/battle-drawing.types.mts'
+import type { DayLight } from '../../src/browser/relief/contracts/relief.types.mts'
 import type {
   BattlePlacement,
   ShownTroop,
@@ -39,6 +42,8 @@ const CORNERS: readonly (readonly [number, number])[] = [
   [745, 540],
 ]
 
+const lightAt: (hour: number) => DayLight = battleLightAt
+
 function paintFire(across: number, down: number): readonly number[] {
   const isBurning = across < 60 && down < 60
 
@@ -50,8 +55,9 @@ function cameraFor(
   lean = STILL,
   zoom = WHOLE,
   isWide = false,
+  isSiege = false,
 ) {
-  return battleCamera({ aspect, lean, zoom, isWide })
+  return battleCamera({ aspect, lean, zoom, isWide, isSiege })
 }
 
 describe('the battle camera', () => {
@@ -108,7 +114,11 @@ describe('the battle camera', () => {
   })
 
   it('looks from higher above on a tall screen', () => {
-    expect(frameField(0.5).pitch).toBeGreaterThan(frameField(0.8).pitch)
+    const side = fieldSide(false, false)
+    const tall: Framing = frameField(0.5, side)
+    const broad: Framing = frameField(0.8, side)
+
+    expect(tall.pitch).toBeGreaterThan(broad.pitch)
   })
 
   it('leans with the phone, within a limit', () => {
@@ -201,8 +211,8 @@ describe('the place of each troop', () => {
 
 describe('the light of the battle', () => {
   it('keeps the troops readable at night', () => {
-    const night = battleLightAt(1)
-    const noon = battleLightAt(0.3)
+    const night = lightAt(1)
+    const noon = lightAt(0.3)
     const nightShade: readonly number[] = night.shadeColour
     const nightShadow: readonly number[] = battleShadow(night)
     const noonShadow: readonly number[] = battleShadow(noon)

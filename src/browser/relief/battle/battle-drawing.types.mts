@@ -1,8 +1,10 @@
+import type { LandView } from './land-passes.types.mjs'
 import type { BattleReading, LivePicture } from '../contracts/battle.types.mjs'
 import type { SiegeReading } from '../contracts/siege.types.mjs'
 import type { RenderTarget } from '../contracts/graphics.types.mjs'
 import type {
   CameraFrame,
+  Colour,
   DayLight,
   ScreenPoint,
   Vector,
@@ -32,6 +34,7 @@ export type DrawBattle = (
   target: RenderTarget,
   reading: BattleReading,
   light: DayLight,
+  view: LandView,
   sprites: BattleSprites,
 ) => void
 
@@ -49,13 +52,26 @@ export interface Glow {
   force: number
 }
 
+export interface LandMood {
+  readonly sun: Colour
+  readonly haze: Colour
+  readonly sky: Colour
+}
+
+export interface FieldSpan {
+  readonly left: number
+  readonly right: number
+  readonly upper: number
+  readonly lower: number
+}
+
 export interface FieldSide {
   readonly turn: number
+  readonly halfAngle: number
   readonly pitches: { readonly lowest: number; readonly highest: number }
-  readonly halfBreadth: number
-  readonly depth: number
-  readonly nearest: Vector
-  readonly farthest: Vector
+  readonly upper: number
+  readonly breadth: number
+  readonly corners: readonly Vector[]
   readonly lean: ScreenPoint
 }
 
@@ -63,4 +79,5 @@ export interface Framing {
   readonly pitch: number
   readonly width: number
   readonly lift: number
+  readonly slide: number
 }

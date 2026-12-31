@@ -3763,6 +3763,7 @@
         "web/battle-siege-reading.mjs",
         "web/battle-siege-sheet.mjs",
         "web/battle-siege-space.mjs",
+        "web/battle-land-kinds.mjs",
         "web/battle-wide-field.mjs",
         "web/battle-wide-shown.mjs",
         "web/shown-wide-field.mjs",

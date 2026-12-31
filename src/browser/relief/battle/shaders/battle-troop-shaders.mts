@@ -1,5 +1,5 @@
 import { SCENE_HEADER } from '../../graphics/shaders/scene-shader.mjs'
-import { BATTLE_AIR } from './battle-air.mjs'
+import { FIELD_AIR } from '../../nature/shaders/field-air.mjs'
 import type { ShaderSource } from '../../contracts/graphics.types.mjs'
 
 const TROOP_INPUTS = `
@@ -12,7 +12,7 @@ out float v_opacity;
 flat out vec4 v_tile;
 `
 
-const TROOP_VERTEX = `${SCENE_HEADER}${TROOP_INPUTS}
+const TROOP_VERTEX = `${SCENE_HEADER}${FIELD_AIR}${TROOP_INPUTS}
 out vec3 v_point;
 out float v_height;
 void main() {
@@ -23,7 +23,7 @@ void main() {
   v_pixel = a_tile.xy + vec2(a_corner.x, 1. - a_corner.y) * a_tile.zw;
   v_tile = vec4(a_tile.xy, a_tile.xy + a_tile.zw);
   v_opacity = a_foot.w;
-  gl_Position = toScreen(point);
+  gl_Position = toField(point);
 }`
 
 const BODY = `
@@ -44,7 +44,7 @@ float bodyOf(vec2 pixel) {
 }
 `
 
-const TROOP_FRAGMENT = `${SCENE_HEADER}${BATTLE_AIR}
+const TROOP_FRAGMENT = `${SCENE_HEADER}${FIELD_AIR}
 in vec2 v_pixel;
 in vec3 v_point;
 in float v_height, v_opacity;
@@ -77,7 +77,7 @@ void main() {
   o_colour = vec4(colour * shown, shown);
 }`
 
-const SHADOW_VERTEX = `${SCENE_HEADER}${TROOP_INPUTS}
+const SHADOW_VERTEX = `${SCENE_HEADER}${FIELD_AIR}${TROOP_INPUTS}
 uniform vec3 u_cast;
 void main() {
   vec2 local = a_box.xy + a_corner * a_box.zw;
@@ -87,7 +87,7 @@ void main() {
   v_pixel = a_tile.xy + vec2(a_corner.x, 1. - a_corner.y) * a_tile.zw;
   v_tile = vec4(a_tile.xy, a_tile.xy + a_tile.zw);
   v_opacity = a_foot.w * u_cast.z * mix(1., .55, a_corner.y);
-  gl_Position = toScreen(point);
+  gl_Position = toField(point);
 }`
 
 const SHADOW_FRAGMENT = `${SCENE_HEADER}

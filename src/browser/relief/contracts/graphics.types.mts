@@ -67,11 +67,13 @@ export interface PictureOptions {
 export interface TargetOptions {
   readonly format?: GLenum
   readonly mipmaps?: boolean
+  readonly hasDepth?: boolean
 }
 
 export interface RenderTarget extends PixelSize {
   readonly texture: WebGLTexture
   readonly frame: WebGLFramebuffer
+  readonly depth?: WebGLRenderbuffer | undefined
 }
 
 export interface ReliefGraphics {

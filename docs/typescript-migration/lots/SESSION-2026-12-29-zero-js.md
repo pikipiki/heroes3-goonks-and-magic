@@ -3953,3 +3953,21 @@ paysage.
 - Reste : publication, essai sur un vrai téléphone. Les obstacles en relief et la
   mer, les volcans et la météo s’écrivent dans deux copies séparées.
 - Prochaine action : vérifier la publication Pages, puis relire ces deux lots.
+
+## Décor en volume du combat 3D
+
+- Demande de Franky du 31 décembre à 11 h 27 : le combat 3D en portrait doit
+  ressembler au prototype du 25 décembre.
+- Paysage publié sur `9da33614f` : Pages 52947665437 et iPhone simulé 52950453620
+  verts, 647 fichiers servis identiques, vraie bataille vérifiée sur le site.
+- Delta : `relief/nature/` fabrique en volume les arbres, rochers, plantes,
+  cristaux et champignons de huit terrains. Le combat s’en entoure, avec ombres
+  portées, horizon peint, ciel, soleil de face et caméra basse en portrait. Tout
+  le champ reste visible. Un volume placé devant une troupe active s’efface.
+- Le terrain est « herbe » tant que le moteur n’envoie pas le nom du champ de
+  bataille. Ce nom arrive avec le lot des obstacles en relief.
+- Contrôles locaux : style, types, tests et couverture des modules touchés.
+- Reste : essai dans de vraies parties, puis contrôle complet et pull request.
+- Aucune publication sur `main` avant celle du lot de migration de Codex, à la
+  demande transmise par le coordinateur le 31 décembre.
+- Prochaine action : essayer le combat dans le vrai jeu.

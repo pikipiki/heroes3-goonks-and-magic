@@ -23206,11 +23206,6 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
-  "generated/web/relief/battle/shaders/battle-air.mjs": {
-    "evidence": "src/browser/relief/battle/shaders/battle-air.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
   "generated/web/relief/battle/shaders/battle-ground-shaders.mjs": {
     "evidence": "src/browser/relief/battle/shaders/battle-ground-shaders.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -23294,12 +23289,6 @@
     "role": "active_source"
   },
   "src/browser/relief/battle/relief-battle.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/relief-*.test.mts",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/relief/battle/shaders/battle-air.mts": {
     "control": "emitted",
     "evidence": "tests/quality/relief-*.test.mts",
     "owner": "frontend",
@@ -23913,5 +23902,323 @@
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
+  },
+  "generated/web/relief/battle/battle-land.mjs": {
+    "evidence": "src/browser/relief/battle/battle-land.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/battle/ground-pass.mjs": {
+    "evidence": "src/browser/relief/battle/ground-pass.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/battle/land-counts.mjs": {
+    "evidence": "src/browser/relief/battle/land-counts.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/battle/land-passes.mjs": {
+    "evidence": "src/browser/relief/battle/land-passes.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/battle/land-planters.mjs": {
+    "evidence": "src/browser/relief/battle/land-planters.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/nature/firs-and-palms.mjs": {
+    "evidence": "src/browser/relief/nature/firs-and-palms.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/nature/floras.mjs": {
+    "evidence": "src/browser/relief/nature/floras.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/nature/foliage.mjs": {
+    "evidence": "src/browser/relief/nature/foliage.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/nature/land-drawing.mjs": {
+    "evidence": "src/browser/relief/nature/land-drawing.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/nature/land-forms.mjs": {
+    "evidence": "src/browser/relief/nature/land-forms.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/nature/land-pack.mjs": {
+    "evidence": "src/browser/relief/nature/land-pack.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/nature/land-pen.mjs": {
+    "evidence": "src/browser/relief/nature/land-pen.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/nature/land-tints.mjs": {
+    "evidence": "src/browser/relief/nature/land-tints.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/nature/leaf-pictures.mjs": {
+    "evidence": "src/browser/relief/nature/leaf-pictures.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/nature/low-plants.mjs": {
+    "evidence": "src/browser/relief/nature/low-plants.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/nature/material-pictures.mjs": {
+    "evidence": "src/browser/relief/nature/material-pictures.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/nature/material-texture.mjs": {
+    "evidence": "src/browser/relief/nature/material-texture.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/nature/oaks.mjs": {
+    "evidence": "src/browser/relief/nature/oaks.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/nature/paper.mjs": {
+    "evidence": "src/browser/relief/nature/paper.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/nature/peaks.mjs": {
+    "evidence": "src/browser/relief/nature/peaks.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/nature/rocks.mjs": {
+    "evidence": "src/browser/relief/nature/rocks.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/nature/seeded-chance.mjs": {
+    "evidence": "src/browser/relief/nature/seeded-chance.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/nature/shaders/field-air.mjs": {
+    "evidence": "src/browser/relief/nature/shaders/field-air.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/nature/shaders/land-shaders.mjs": {
+    "evidence": "src/browser/relief/nature/shaders/land-shaders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/nature/shaders/sun-shade.mjs": {
+    "evidence": "src/browser/relief/nature/shaders/sun-shade.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/nature/sun-picture.mjs": {
+    "evidence": "src/browser/relief/nature/sun-picture.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/nature/vectors.mjs": {
+    "evidence": "src/browser/relief/nature/vectors.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/battle/battle-land.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/battle/ground-pass.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/battle/land-counts.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/battle/land-passes.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/battle/land-planters.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/nature/firs-and-palms.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/nature/floras.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/nature/foliage.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/nature/land-drawing.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/nature/land-forms.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/nature/land-pack.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/nature/land-pen.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/nature/land-tints.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/nature/leaf-pictures.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/nature/low-plants.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/nature/material-pictures.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/nature/material-texture.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/nature/oaks.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/nature/paper.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/nature/peaks.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/nature/rocks.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/nature/seeded-chance.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/nature/shaders/field-air.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/nature/shaders/land-shaders.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/nature/shaders/sun-shade.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/nature/sun-picture.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/nature/vectors.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "tests/quality/relief-land.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief/paper-fixtures.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "generated/web/battle-land-kinds.mjs": {
+    "evidence": "src/browser/battle-land-kinds.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/battle-land-kinds.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
   }
 }

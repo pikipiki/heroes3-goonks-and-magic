@@ -1,3 +1,4 @@
+import { landKindOf } from './battle-land-kinds.mjs'
 import { battlePixels } from './engine/engine-pictures.mjs'
 import { gameDate } from './game-calendar.mjs'
 const MIDWEEK = 3
@@ -39,6 +40,7 @@ export function battlePicturesOf(
     return undefined
   }
   const weekday = gameDate(state.day)?.weekday ?? MIDWEEK
+  const land = landKindOf()
   const landscape = liveCanvas(background, background)
   const obstacles = liveCanvas(ground, version)
   const creatures = liveCanvas(atlas, atlasVersion)
@@ -52,5 +54,6 @@ export function battlePicturesOf(
     effectPixels,
     siege,
     weekday,
+    land,
   }
 }

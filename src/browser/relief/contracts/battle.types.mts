@@ -19,6 +19,9 @@ export interface LivePicture {
   readonly version: unknown
 }
 
+export type LandKind =
+  'grass' | 'dirt' | 'sand' | 'snow' | 'swamp' | 'rough' | 'cave' | 'lava'
+
 export interface BattleZoom extends ScreenPoint {
   readonly scale: number
 }
@@ -36,6 +39,7 @@ export interface BattleReading {
   readonly effects: LivePicture | undefined
   readonly effectPixels: ImageData | undefined
   readonly siege: SiegeReading | undefined
+  readonly land: LandKind | undefined
 }
 
 export interface ShownTroop {
@@ -48,6 +52,7 @@ export interface BattleCameraView {
   readonly lean: ScreenPoint
   readonly zoom: BattleZoom
   readonly isWide: boolean
+  readonly isSiege: boolean
 }
 
 export interface BattleArea {

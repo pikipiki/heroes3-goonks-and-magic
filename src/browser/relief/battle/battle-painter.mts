@@ -16,6 +16,8 @@ import type {
   BattlePainterOptions,
   TroopOpacities,
 } from './battle-drawing.types.mjs'
+import type { KeptPlace } from './land-passes.types.mjs'
+import type { BattleTroop } from '../contracts/battle.types.mjs'
 import type {
   FinishTargets,
   PixelSize,
@@ -26,11 +28,20 @@ import type {
   CameraFrame,
   ReliefQuality,
   SceneMoment,
+  Vector,
 } from '../contracts/relief.types.mjs'
 
 const SHARP_HEIGHT = 0.45
 const SHARP_SPAN = 0.4
+const KEPT_HEIGHT = 34
+const KEPT_RADIUS = 46
 const RAYS_FROM = { x: 0.8, y: 1.2 }
+
+function keptPlace({ foot }: BattleTroop): KeptPlace {
+  const place: Vector = [foot.x, KEPT_HEIGHT, foot.y]
+
+  return { place, radius: KEPT_RADIUS }
+}
 
 export function createBattlePainter(
   graphics: ReliefGraphics,
@@ -48,7 +59,7 @@ export function createBattlePainter(
       deleteFinishTargets(graphics, targets)
     }
 
-    targets = createFinishTargets(graphics, size, quality)
+    targets = createFinishTargets(graphics, size, quality, true)
   }
 
   function paint({ time, elapsed, tilt, quality }: SceneMoment): void {
@@ -61,8 +72,16 @@ export function createBattlePainter(
     const { width, height } = context.canvas
     const { zoom, isWide, troops, kept } = reading
     const aspect = width / height
-    const camera = battleCamera({ aspect, lean: tilt, zoom, isWide })
-    const light = battleLightAt(weekHour(reading.weekday))
+    const isSiege = reading.siege !== undefined
+    const kind = reading.land
+    const camera = battleCamera({
+      aspect,
+      lean: tilt,
+      zoom,
+      isWide,
+      isSiege,
+    })
+    const light = battleLightAt(weekHour(reading.weekday), kind, isSiege)
     const lamps = spellLamps(reading.effectPixels)
     const shown = showTroops(troops, kept, camera, opacities, elapsed)
     const cells = reading.siege?.cells ?? []
@@ -77,9 +96,19 @@ export function createBattlePainter(
     const fort = showPieces(walls, guarded, camera, opacities, elapsed)
     const isHigh = quality === 'high'
 
+    const fighting = troops.filter(({ name }) => kept.includes(name))
+    const land = {
+      kind,
+      isSiege,
+      isWide,
+      isHigh,
+      camera,
+      kept: fighting.map(keptPlace),
+    }
+
     onCamera(camera)
     sendScene({ camera, light, lamps, time, isHigh })
-    drawBattle(targets.scene, reading, light, {
+    drawBattle(targets.scene, reading, light, land, {
       beyond: packTroops(beyond),
       near: packTroops(near),
       fort: packPieces(fort),

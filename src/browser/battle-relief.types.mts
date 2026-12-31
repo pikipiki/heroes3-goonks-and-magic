@@ -16,6 +16,7 @@ export type BattleReliefMarks = (
 
 export type BattleReliefPictures = Pick<
   BattleReading,
+  | 'land'
   | 'landscape'
   | 'obstacles'
   | 'creatures'
