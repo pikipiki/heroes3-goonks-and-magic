@@ -3949,5 +3949,7 @@ paysage.
   avaient bloqué la première publication des sièges, sans défaut du jeu.
 - `shown-wide-field` a aussi un test sans page, demandé par le contrôle de
   couverture de GitHub.
-- Reste : contrôles GitHub, publication, essai sur un vrai téléphone.
-- Prochaine action : ouvrir la pull request et lancer le contrôle complet.
+- Contrôle complet vert : run 52944084839 sur `cef7d5d7b`, 1 255 modules à 100 %.
+- Reste : publication, essai sur un vrai téléphone. Les obstacles en relief et la
+  mer, les volcans et la météo s’écrivent dans deux copies séparées.
+- Prochaine action : vérifier la publication Pages, puis relire ces deux lots.
