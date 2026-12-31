@@ -19,6 +19,7 @@ const REPLAYED_TOOLS = new Set([
   'tests/quality/dialog-presentation-fixtures.mts',
   'tests/quality/exchange-player-fixtures.mts',
   'tests/quality/g2-coverage-fixture.mts',
+  'tests/quality/hero-equipment-variant-fixtures.mts',
   'tests/quality/hero-exchange-fixtures.mts',
   'tests/quality/hosted-turn-notifications-fixtures.mts',
   'tests/quality/mobile-battle-surface-fixtures.mts',

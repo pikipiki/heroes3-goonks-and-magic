@@ -17,6 +17,19 @@ import {
   main,
   syncBrowserModules,
 } from './browser-modules.mjs'
+import { required } from '../../src/browser/required-value.mts'
+
+interface MockDouble {
+  mock: {
+    calls: unknown[][]
+  }
+}
+
+interface OutputDouble {
+  root: string
+  log: MockDouble
+  error: MockDouble
+}
 
 const FULL_REPOSITORY_TIMEOUT_MS = 60_000
 const projectRoot = resolve(import.meta.dirname, '../..')
@@ -25,8 +38,8 @@ const toolPath = fileURLToPath(
 )
 const originalArgv = process.argv
 const originalExitCode = process.exitCode
-let root
-let output
+let root: string
+let output: OutputDouble
 
 beforeEach(() => {
   root = mkdtempSync(join(tmpdir(), 'browser-modules-'))
@@ -146,7 +159,9 @@ it('checks the repository when executed directly', async () => {
   expect(process.exitCode).toBe(0)
 })
 
-const typeConfig = (family) =>
+const typeConfig = (
+  family: string,
+): ReturnType<typeof typescript.getParsedCommandLineOfConfigFile> =>
   typescript.getParsedCommandLineOfConfigFile(
     join(projectRoot, `tsconfig.${family}.json`),
     {},
@@ -154,7 +169,7 @@ const typeConfig = (family) =>
   )
 
 it.each(['browser', 'scripts'])('type checks every %s source', (family) => {
-  const { options, fileNames } = typeConfig(family)
+  const { options, fileNames } = required(typeConfig(family), 'type config')
 
   expect(options).toMatchObject({
     strict: true,
@@ -173,10 +188,11 @@ it.each(['browser', 'scripts'])('type checks every %s source', (family) => {
 })
 
 it('refuses invalid calls between typed modules', () => {
-  const config = typeConfig('browser')
+  const config = required(typeConfig('browser'), 'type config')
   const probe = join(root, 'src/browser/probe.mts')
 
-  const pilot = (name) => join(projectRoot, 'src/browser', `${name}.mjs`)
+  const pilot = (name: string): string =>
+    join(projectRoot, 'src/browser', `${name}.mjs`)
 
   writeFileSync(
     probe,
@@ -193,9 +209,13 @@ export const { count } = bulkTransferSummary(null, null)
   const program = typescript.createProgram([probe], config.options)
   const lines = typescript
     .getPreEmitDiagnostics(program)
-    .map(
-      ({ file, start }) => file.getLineAndCharacterOfPosition(start).line + 1,
-    )
+    .map(({ file, start }): number => {
+      if (file === undefined || start === undefined) {
+        throw new Error('Missing diagnostic location')
+      }
+
+      return file.getLineAndCharacterOfPosition(start).line + 1
+    })
 
   expect(lines).toEqual([4, 5, 6])
 })

@@ -844,7 +844,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/shared-device-native-e2e.mjs"
+            "file": "work/browser-tests/shared-device-native-e2e.mts"
           }
         ]
       },
@@ -852,7 +852,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/shared-device-native-e2e.mjs"
+            "file": "work/browser-tests/shared-device-native-e2e.mts"
           }
         ]
       }
@@ -1529,7 +1529,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/play-settings-native-e2e.mjs"
+            "file": "work/browser-tests/play-settings-native-e2e.mts"
           }
         ]
       }

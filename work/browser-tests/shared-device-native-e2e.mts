@@ -3,15 +3,24 @@ import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { action, actionsOf } from './native-battle-steps.mjs'
 import { openNativeGame } from './native-game.mjs'
 
-const portrait = { width: 390, height: 844 }
-const button = (scope, name) => scope.getByRole('button', { name, exact: true })
+import type { Locator, Page } from 'playwright-core'
+import type {
+  LocalGame,
+  LocalState,
+} from './shared-device-native-e2e.types.mjs'
 
-async function select(choice) {
+const portrait = { width: 390, height: 844 }
+const button: (scope: Locator | Page, name: string) => Locator = (
+  scope,
+  name,
+) => scope.getByRole('button', { name, exact: true })
+
+async function select(choice: Locator): Promise<void> {
   await choice.tap()
   await expect(choice).toBeChecked()
 }
 
-async function startForTwo(game) {
+async function startForTwo(game: LocalGame): Promise<void> {
   const { page } = game
   await button(page, 'New adventure').tap()
   await game.reach(
@@ -29,7 +38,11 @@ async function startForTwo(game) {
   await button(generator, 'Generate and start').tap()
 }
 
-async function takeSeat(game, label, previous) {
+async function takeSeat(
+  game: LocalGame,
+  label: string,
+  previous?: number,
+): Promise<LocalState> {
   const { page } = game
   const question = page.getByRole('dialog', { name: 'Game message' })
   const waiting = await game.reach(
@@ -38,9 +51,14 @@ async function takeSeat(game, label, previous) {
       mode === 'dialog' && turn && currentPlayer !== previous,
   )
   assert.equal(waiting.players.filter(({ human }) => human).length, 2)
-  const { name } = waiting.players.find(
+  const player = waiting.players.find(
     ({ color }) => color === waiting.currentPlayer,
   )
+  if (player === undefined) {
+    throw new Error('Missing local player')
+  }
+
+  const { name } = player
   await question.getByText(`${name}'s turn`).waitFor()
   await question.getByRole('button', { name: /Confirm$/ }).tap()
   const state = await game.reach(
@@ -52,12 +70,15 @@ async function takeSeat(game, label, previous) {
   return state
 }
 
-async function endTurn(game) {
+async function endTurn(game: LocalGame): Promise<void> {
   await action(game.page, 'End turn').tap()
 }
 
 for (const kind of ['chromium', 'webkit']) {
-  const game = await openNativeGame(kind, { viewport: portrait, changes: {} })
+  const game: LocalGame = await openNativeGame(kind, {
+    viewport: portrait,
+    changes: {},
+  })
   try {
     await startForTwo(game)
     const first = await takeSeat(game, 'The first player')
@@ -75,6 +96,10 @@ for (const kind of ['chromium', 'webkit']) {
       second.currentPlayer,
     )
     assert.equal(again.currentPlayer, first.currentPlayer)
+    if (first.day === undefined) {
+      throw new Error('Missing starting day')
+    }
+
     assert.equal(again.day, first.day + 1, 'The next day starts')
     assert.equal(again.heroName, first.heroName, 'His own hero is back')
     game.finish()

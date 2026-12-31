@@ -11858,11 +11858,6 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/browser-modules.test.mjs": {
-    "evidence": "tests/quality/browser-modules.test.mjs (Vitest)",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "tests/quality/browser-signal-fixtures.mts": {
     "evidence": "AST identique. Rejeu de 183 suites et 899 cas, traces d’assertions identiques en conditions appariées. 22 signaux hérités préservés.",
     "owner": "test-fixtures",
@@ -12384,11 +12379,6 @@
   "tests/quality/hero-equipment-tabs.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/hero-equipment-variant-fixtures.mjs": {
-    "evidence": "tests/quality/hero-equipment-army-selection.dom.test.mjs:7 (import); tests/quality/hero-equipment-classic-wog.dom.test.mjs:7 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
     "role": "active_test"
   },
   "tests/quality/hero-equipment-variants.dom.test.mjs": {
@@ -16566,11 +16556,6 @@
     "owner": "quality",
     "role": "removed"
   },
-  "work/browser-tests/play-settings-native-e2e.mjs": {
-    "evidence": "tests/quality/engine-journeys/online-1.txt (explicit path); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "work/browser-tests/portrait-cameras-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
@@ -16831,11 +16816,6 @@
     "owner": "test-fixtures",
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/screen-identity-cases.mjs"
-  },
-  "work/browser-tests/shared-device-native-e2e.mjs": {
-    "evidence": "tests/quality/engine-journeys/online-1.txt (explicit path); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
   },
   "work/browser-tests/shared-device-steps.mts": {
     "evidence": "work/browser-tests/shared-battle-native-e2e.mjs (import); classification evidence, execution proof separate",
@@ -19840,7 +19820,7 @@
     "javascriptPredecessor": "tests/quality/hero-equipment-classic-wog.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "c70a3851e5909e3682b6ec40e30893ebf753fe699c932c88d2334e55f7fc533f",
-      "candidateSha256": "c357cebe08a72f98950632eb9a803621ce23c8745e3ee228d33ce48f3fbfdc27",
+      "candidateSha256": "986e8e89cbefa9b5cabb7ccd8eda07cba584aa410798991ee9d646a18cb8380b",
       "tests": 3,
       "assertionTraceSha256": "cce6cea75ee7e05821ce50213b8ce28cef10329248604ffd806a2523a9833527"
     }
@@ -19937,7 +19917,7 @@
     "javascriptPredecessor": "tests/quality/hero-equipment-henchman-transition.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "9fb86187f4f37ee5b417d262495b00941ade7afd8a619e666d7c849cdc40558d",
-      "candidateSha256": "aef7b386fdc6e20c17c1df0fab873c00a5bf287109ac15c6574f0617b288f1b7",
+      "candidateSha256": "2ee518425cd8ef2eac6a8718f279400ff3e958df53795ca143b1b974bc3f250d",
       "tests": 3,
       "assertionTraceSha256": "41a58aade3e9d0247d22c082072026e4489924c1dd72ec4037b58f303cfde409"
     }
@@ -23197,5 +23177,53 @@
     "owner": "quality",
     "javascriptPredecessor": "work/browser-tests/shared-battle-native-e2e.mjs",
     "evidence": "Contrôle des archers hypnotisés en combat local. Deux assertions par navigateur sur Chromium et WebKit."
+  },
+  "work/browser-tests/shared-device-native-e2e.mts": {
+    "guardedReplay": {
+      "tests": 2,
+      "originalSha256": "e34d8a84d6c98d8e64b83b0d50acf80f341e89e9dbaa476a571ba1c6b0786e35",
+      "candidateSha256": "cce7e3f2b58ee109adc36fa5aaa7439c8ac2ecfe2379bbdbacdb0a732dde1171",
+      "assertionTraceSha256": "226f8526b91d37c3c721f1e0669248c3b1ae1f6de910d5375c813df4b8de3f89"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "work/browser-tests/shared-device-native-e2e.mjs",
+    "evidence": "Deux joueurs sur un appareil, trois tours. 22 assertions Node et deux assertions Playwright sur Chromium et WebKit."
+  },
+  "work/browser-tests/play-settings-native-e2e.mts": {
+    "guardedReplay": {
+      "tests": 2,
+      "originalSha256": "c1aa7778fa12c15a0f3e6beabf643325ab2b2993cc7d2594cab75ad9558329fa",
+      "candidateSha256": "be73dcbaf46e5023423cef03d0d8dc03f7ce3d92cae4f5dfdbe02b0c75337510",
+      "assertionTraceSha256": "3c3a4a9fba4b440e2e74b5ccd7bac61659098a0a2a814d4790973142b33f78ad"
+    },
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "work/browser-tests/play-settings-native-e2e.mjs",
+    "evidence": "Réglages de mouvement et combat à une touche. Six assertions Node et six assertions Playwright sur Chromium et WebKit."
+  },
+  "tests/quality/browser-modules.test.mts": {
+    "evidence": "Rejeu Vitest avec 11 cas et 40 assertions identiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/browser-modules.test.mjs",
+    "guardedReplay": {
+      "tests": 11,
+      "originalSha256": "5e858d619141121c849d0ac25fc1fa6cfd73a55d1e195c00521f7243c39f8f39",
+      "candidateSha256": "b59726309e543c0c3950275500a24377c1717e166c3768d2747561c3c94eddd6",
+      "assertionTraceSha256": "fe65041dd3e722d6ed43866609178d5f21ce80343109daf0e289b6a5a5563613"
+    }
+  },
+  "tests/quality/hero-equipment-variant-fixtures.mts": {
+    "evidence": "Six suites Vitest sur les variantes d’équipement et la fermeture. 37 tests et 251 assertions identiques.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hero-equipment-variant-fixtures.mjs",
+    "guardedReplay": {
+      "tests": 37,
+      "originalSha256": "80190f6a41368dafa187d7b106331393410c4a8f8b1c9a9002aae8f18a0ca598",
+      "candidateSha256": "0035ccf187264ef366206d7d00f7c579a6888a1467b25b142123963b80175b2d",
+      "assertionTraceSha256": "ae940e3cd6fd7fe84965f686c159f73c3deea2e0b10421d8018f32c2e61aea29"
+    }
   }
 }

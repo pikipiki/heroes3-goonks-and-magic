@@ -32,3 +32,29 @@ export function endTurn(
   game: SharedBattleGame,
   act: () => Promise<void>,
 ): Promise<BattleTurn>
+
+export const castle: {
+  readonly subtype: string
+  readonly template: { readonly animation: string }
+  readonly options: {
+    readonly name: string
+    readonly buildings: { readonly allOf: readonly string[] }
+  }
+}
+
+export function hero(army: readonly (readonly [string, number])[]): {
+  readonly x: number
+  readonly y: number
+  readonly options: {
+    readonly type: string
+    readonly army: readonly { readonly type: string; readonly amount: number }[]
+  }
+}
+
+export function guard(amount: number): {
+  readonly x: number
+  readonly y: number
+  readonly options: { readonly amount: number }
+}
+
+export function meetGuard(game: SharedBattleGame): Promise<void>

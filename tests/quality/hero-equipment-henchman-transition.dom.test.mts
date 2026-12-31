@@ -4,7 +4,7 @@ import {
   armyState,
   mountEquipment,
   pikemen,
-} from './hero-equipment-variant-fixtures.mjs'
+} from './hero-equipment-variant-fixtures.mts'
 import { playerControls } from './mobile-user-fixtures.mts'
 
 const henchman = {

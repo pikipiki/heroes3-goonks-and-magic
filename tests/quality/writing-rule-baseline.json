@@ -859,5 +859,6 @@
   "tests/quality/town-portrait-fixtures.mts curly": 2,
   "tests/quality/cloneable-event-fixtures.mts curly": 1,
   "tests/quality/creature-presentation-fixtures.mts curly": 1,
-  "tests/quality/creature-presentation-fixtures.mts goonk/constantNames": 2
+  "tests/quality/creature-presentation-fixtures.mts goonk/constantNames": 2,
+  "tests/quality/hero-equipment-variant-fixtures.mts goonk/constantNames": 1
 }

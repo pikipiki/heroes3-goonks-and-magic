@@ -10,17 +10,30 @@ import {
 } from './native-battle-steps.mjs'
 import { openNativeGame } from './native-game.mjs'
 
+import type { Locator, Page } from 'playwright-core'
+import type {
+  BattleCell,
+  BattlePoint,
+} from '../../src/browser/battle-state.mjs'
+import type {
+  SettingsGame,
+  SettingsState,
+} from './play-settings-native-e2e.types.mjs'
+
 const landscape = { width: 844, height: 390 }
 const changes = {
   goonkTown: castle,
   goonkHero: hero([['archangel', 1]]),
   trainingGuard: guard(50),
 }
-const button = (scope, name) => scope.getByRole('button', { name, exact: true })
-const fastAndHidden = ({ mapSettings }) =>
+const button: (scope: Locator | Page, name: string) => Locator = (
+  scope,
+  name,
+) => scope.getByRole('button', { name, exact: true })
+const fastAndHidden: (state: SettingsState) => boolean = ({ mapSettings }) =>
   mapSettings?.moveTime === 100 && mapSettings.enemyMoveTime === -1
 
-async function openSettings({ page }) {
+async function openSettings({ page }: SettingsGame): Promise<Locator> {
   await button(page, 'Game menu').tap()
   await button(page.getByRole('dialog'), 'Settings').tap()
   const settings = page.getByRole('dialog', { name: 'Settings' })
@@ -28,14 +41,15 @@ async function openSettings({ page }) {
   return settings
 }
 
-async function closeSettings(settings) {
+async function closeSettings(settings: Locator): Promise<void> {
   await button(settings, 'Close').tap()
   await settings.waitFor({ state: 'hidden' })
 }
 
-const toggle = (settings, name) => settings.getByLabel(name, { exact: true })
+const toggle: (settings: Locator, name: string) => Locator = (settings, name) =>
+  settings.getByLabel(name, { exact: true })
 
-async function changeSettings(game) {
+async function changeSettings(game: SettingsGame): Promise<void> {
   const { page } = game
   const before = await game.reach('The engine settings', ({ mapSettings }) =>
     Number.isFinite(mapSettings?.moveTime),
@@ -55,7 +69,7 @@ async function changeSettings(game) {
   await closeSettings(settings)
 }
 
-async function checkKept(game) {
+async function checkKept(game: SettingsGame): Promise<void> {
   await game.reload()
   await game.reach('The settings after a reload', fastAndHidden)
   const settings = await openSettings(game)
@@ -64,10 +78,20 @@ async function checkKept(game) {
   await closeSettings(settings)
 }
 
-function freeCell({ battleCells, battleUnits }) {
+function freeCell({ battleCells, battleUnits }: SettingsState): BattleCell {
+  if (battleCells === undefined) {
+    throw new Error('Missing battle cells')
+  }
+
+  if (battleUnits === undefined) {
+    throw new Error('Missing battle units')
+  }
+
   const occupied = new Set(battleUnits.flatMap((unit) => unit.occupied))
-  const away = (cell, unit) =>
-    Math.abs(cell.x - unit.x) > 66 || Math.abs(cell.y - unit.y) > 114
+  const away: (cell: BattlePoint, unit: BattlePoint) => boolean = (
+    cell,
+    unit,
+  ) => Math.abs(cell.x - unit.x) > 66 || Math.abs(cell.y - unit.y) > 114
   const cell = battleCells.find(
     (entry) =>
       entry.reachable &&
@@ -78,13 +102,17 @@ function freeCell({ battleCells, battleUnits }) {
   return cell
 }
 
-async function moveWithOneTouch(game) {
+async function moveWithOneTouch(game: SettingsGame): Promise<void> {
   const { page } = game
   await meetGuard(game)
   await game.settle()
   const state = game.state()
   const cell = freeCell(state)
   const scene = await page.getByRole('main').boundingBox()
+  if (scene === null) {
+    throw new Error('Missing battle scene')
+  }
+
   const layout = fitNativeBattle(
     scene.width,
     scene.height,
@@ -104,7 +132,10 @@ async function moveWithOneTouch(game) {
 }
 
 for (const kind of ['chromium', 'webkit']) {
-  const game = await openNativeGame(kind, { viewport: landscape, changes })
+  const game: SettingsGame = await openNativeGame(kind, {
+    viewport: landscape,
+    changes,
+  })
   try {
     await changeSettings(game)
     await checkKept(game)

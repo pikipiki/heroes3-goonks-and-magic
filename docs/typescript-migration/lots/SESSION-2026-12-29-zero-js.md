@@ -4743,3 +4743,56 @@ lancement. Les quinze lignes, les six branches et les trois fonctions du
 nouveau module sont couvertes. Aucune modification du workflow, des assertions existantes ou
 des 1 063 preuves gelées. Attendre la fin de la correction 52863327053 avant
 de reprendre les résultats du groupe 9, sans nouvel envoi.
+
+## 31 décembre 2026 — P08/P09, groupe 9 et variantes d’équipement
+
+Sur `migration/p08-p09-apres-148-261230`, 111 conversions laissent
+639 fichiers actifs. Les 64 suites Vitest conservent 348 cas et
+1 870 assertions. Six outils de test partagés sont aussi convertis.
+Les dix-sept suites Node conservent 72 cas et 7 386 assertions.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre modules suivants
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. La galerie, le dialogue et les deux parcours de construction
+conservent 2 276 assertions sur Chromium et WebKit. Les parcours tactiles
+et le retour des sélecteurs en conservent 220. Le parcours de stockage
+conserve 37 assertions et une couverture Chromium identique.
+Les neuf suites du double d’équipement conservent 37 cas et 291 assertions.
+Les routes de la matrice conservent quatre captures et le menu de
+lancement six tests avec onze assertions. Les seize compositions de
+dialogues conservent 1 468 assertions. Les contrôles après réveil
+en conservent 472 sur cinq tailles dans Chromium et WebKit.
+Les trois parcours natifs du menu, du joueur sans héros et des archers
+hypnotisés conservent 50 assertions sur les deux navigateurs.
+Le tour à deux et les réglages de combat conservent 28 assertions Node
+et huit assertions Playwright. Les six suites de variantes d’équipement
+conservent 37 tests et 251 assertions.
+Les 803 tests Vitest ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Le groupe 9 a épuisé les 16 derniers tests Vitest admissibles et inédits
+de la sélection courante. Sur les 105 cas et 679 assertions de référence,
+une suite a été acceptée, browser-modules, avec 11 cas et 40 assertions.
+Les envois 52857272790, 52860060949 et 52863327053 ont validé respectivement
+0, 1 et 0 fichier. Les 15 reports se répartissent en 6 réponses tronquées,
+5 blocages déclarés, 2 écarts de structure et 2 refus ESLint. Les trois
+reçus sont enregistrés. Ne pas relancer ces envois. Le pilote local a fini
+normalement. Conserver la lecture du registre chaque minute pendant
+80 minutes et la clôture au coût complet après plus d’une heure d’expiration.
+Préparer une nouvelle sélection sur les contrats communs sans rejouer les
+offres déjà closes. Aucun changement de registre ou de workflow.
+
+Les deux parcours passent aussi via le lanceur du lot online-1. Les huit
+diagnostics de structure et le diagnostic de nommage reportés sont identiques
+aux diagnostics virtuels des deux prédécesseurs. Les trois types de retour
+manquants du double sont corrigés. Les 1 063 preuves gelées restent intactes.
+La confirmation de renvoi après changement de propriétaire a échoué une
+fois sur l’absence de commande 113, puis a réussi trois fois seule et dans
+les 803 cas avec trois processus Vitest. Cause non établie. Ne pas modifier
+la valeur attendue ni les délais. Poursuivre avec builder-native-e2e,
+dont la référence locale passe sur les deux navigateurs. Vérifier le contrat
+de lecture de la carte et la présence du constructeur dans le rappel.
+Qualification groupée, Pages et Safari restent à faire.

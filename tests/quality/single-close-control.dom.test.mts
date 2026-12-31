@@ -9,7 +9,7 @@ import { mountHostedCastles } from '../../web/hosted-castles.mjs'
 import { createTownServices } from '../../web/town-services.mjs'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import { setupArmyEquipment } from './hero-equipment-army-fixtures.mts'
-import { armyState } from './hero-equipment-variant-fixtures.mjs'
+import { armyState } from './hero-equipment-variant-fixtures.mts'
 
 const exits = /^(back|retour|close|fermer)/i
 
