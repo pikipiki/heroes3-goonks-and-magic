@@ -4213,3 +4213,4 @@ Demande de Franky du 31 décembre : sur un petit écran, le combat s'ouvre avec 
 - Le pincement garde la main sur le zoom entre deux tours.
 - Vu dans de vrais combats en portrait et en paysage, et dans un siège.
 - Reste : contrôle complet sur GitHub, publication, essai sur l'iPhone simulé.
+- Le premier contrôle GitHub demandait un test direct du chargement des images 3D : ajouté dans `relief-pictures.test.mts`.
