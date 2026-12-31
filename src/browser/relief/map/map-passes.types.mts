@@ -1,5 +1,6 @@
 import type { RenderTarget } from '../contracts/graphics.types.mjs'
 import type { MapMist, MapWaves } from '../contracts/map.types.mjs'
+import type { HeroSpot } from './hero-spot.types.mjs'
 import type { DayLight, ScreenPoint } from '../contracts/relief.types.mjs'
 
 export interface MapDrawing {
@@ -11,6 +12,8 @@ export interface MapDrawing {
   readonly waves: MapWaves
   readonly flat: Float32Array
   readonly standing: Float32Array
+  readonly smoke: Float32Array
+  readonly hero: HeroSpot
 }
 
 export interface MapPictures {

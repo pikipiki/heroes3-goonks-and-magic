@@ -9,7 +9,7 @@ import {
   heroLamps,
   mapLightAt,
 } from '../../generated/web/relief/map/map-light.mjs'
-import { mapShadow } from '../../generated/web/relief/map/map-passes.mjs'
+import { mapShadow } from '../../generated/web/relief/map/map-shadow.mjs'
 import {
   mapGroundAt,
   pickMapPlace,

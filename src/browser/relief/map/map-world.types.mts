@@ -1,4 +1,5 @@
 import type { PixelSize } from '../contracts/graphics.types.mjs'
+import type { VolcanoVent } from './volcanoes.types.mjs'
 import type { PictureArea, ScreenPoint } from '../contracts/relief.types.mjs'
 
 export interface MapThing {
@@ -37,6 +38,7 @@ export interface PlacedSprite extends MapSprite {
   readonly area: PictureArea
   readonly layer: number
   readonly isLying: boolean
+  readonly vent?: VolcanoVent | undefined
 }
 
 export interface PlacedThing {

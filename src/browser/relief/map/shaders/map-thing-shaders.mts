@@ -14,6 +14,7 @@ out vec2 v_flat;
 out float v_opacity;
 flat out vec4 v_tile;
 flat out float v_page;
+flat out float v_cut;
 
 void sendPicture() {
   vec2 share = vec2(a_corner.x, 1. - a_corner.y);
@@ -22,6 +23,7 @@ void sendPicture() {
   v_tile = vec4(a_tile.xy + .5, a_tile.xy + a_tile.zw - .5);
   v_page = a_foot.w;
   v_opacity = a_foot.z;
+  v_cut = a_flat.w;
 }
 `
 
@@ -30,9 +32,17 @@ in vec2 v_pixel, v_flat;
 in float v_opacity;
 flat in vec4 v_tile;
 flat in float v_page;
+flat in float v_cut;
 uniform highp sampler2DArray u_sprites;
 vec4 paintOf(vec2 pixel) {
   return texture(u_sprites, vec3(clamp(pixel, v_tile.xy, v_tile.zw) / 2048., v_page));
+}
+`
+
+const PAINTED_SMOKE = `
+in float v_height;
+float underSmoke() {
+  return 1. - step(1., v_cut) * smoothstep(v_cut, v_cut + 9., v_height);
 }
 `
 
@@ -47,9 +57,8 @@ void main() {
   gl_Position = toScreen(v_point);
 }`
 
-const STANDING_FRAGMENT = `${SCENE_HEADER}${MAP_AIR}${PICTURE}
+const STANDING_FRAGMENT = `${SCENE_HEADER}${MAP_AIR}${PICTURE}${PAINTED_SMOKE}
 in vec3 v_point;
-in float v_height;
 out vec4 o_colour;
 
 vec2 slopeAt() {
@@ -64,7 +73,7 @@ vec2 slopeAt() {
 
 void main() {
   vec4 paint = paintOf(v_pixel);
-  float body = smoothstep(.25, .7, paint.a) * seenAt(v_flat);
+  float body = smoothstep(.25, .7, paint.a) * seenAt(v_flat) * underSmoke();
   if (.02 > body) discard;
   vec3 colour = paint.rgb / max(paint.a, .01);
   vec3 raw = colour * colour;
@@ -88,17 +97,14 @@ void main() {
 
 const FLAT_VERTEX = `${SCENE_HEADER}${THING_INPUTS}
 flat out float v_bright;
-flat out float v_wet;
 void main() {
   sendPicture();
   v_bright = a_flat.z;
-  v_wet = a_flat.w;
   gl_Position = toScreen(vec3(v_flat.x, 0., v_flat.y));
 }`
 
 const FLAT_FRAGMENT = `${SCENE_HEADER}${MAP_AIR}${PICTURE}
 flat in float v_bright;
-flat in float v_wet;
 out vec4 o_colour;
 uniform sampler2D u_shade;
 uniform vec2 u_size;
@@ -120,7 +126,7 @@ void main() {
   vec3 lamp = lampLight(point, vec3(0., 1., 0.), .5);
   light = mix(light + lamp, vec3(1.7), v_bright);
   vec3 lit = colour * colour * light;
-  float water = v_wet * waterIn(colour);
+  float water = v_cut * waterIn(colour);
   if (water > .01) {
     vec4 tiles = shoreTiles(v_flat);
     tiles.g = max(tiles.g, .5);
@@ -131,16 +137,18 @@ void main() {
 
 const SHADOW_VERTEX = `${SCENE_HEADER}${THING_INPUTS}
 uniform vec3 u_cast;
+out float v_height;
 void main() {
   sendPicture();
   vec2 local = a_box.xy + a_corner * a_box.zw;
+  v_height = local.y;
   vec3 point = vec3(a_foot.x + local.x, 0., a_foot.y);
   point.xz += u_cast.xy * max(local.y, 0.);
   v_opacity *= u_cast.z * mix(1., .6, a_corner.y);
   gl_Position = toScreen(point);
 }`
 
-const SHADOW_FRAGMENT = `${SCENE_HEADER}${MAP_AIR}${PICTURE}
+const SHADOW_FRAGMENT = `${SCENE_HEADER}${MAP_AIR}${PICTURE}${PAINTED_SMOKE}
 out vec4 o_colour;
 void main() {
   float shade = 0.;
@@ -148,7 +156,7 @@ void main() {
     vec2 offset = vec2(count < 2 ? -1.2 : 1.2, count % 2 == 0 ? -1.2 : 1.2);
     shade += paintOf(v_pixel + offset).a * .25;
   }
-  o_colour = vec4(shade * v_opacity * seenAt(v_flat));
+  o_colour = vec4(shade * v_opacity * seenAt(v_flat) * underSmoke());
 }`
 
 export const STANDING_SHADER: ShaderSource = {

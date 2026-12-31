@@ -5,18 +5,19 @@ import {
 } from '../graphics/finish.mjs'
 import { createSceneSender } from '../graphics/scene-block.mjs'
 import { createTarget, deleteTarget } from '../graphics/textures.mjs'
+import { heroSpotIn } from './hero-spot.mjs'
 import { createMapPitch, mapCamera } from './map-camera.mjs'
 import { createMapGlide } from './map-glide.mjs'
 import { heroLamps, mapLightAt } from './map-light.mjs'
+import { packMap } from './map-packing.mjs'
 import { createMapPasses } from './map-passes.mjs'
-import { fadeThings, hidingThings, packThings } from './map-things.mjs'
+import { fadeThings, hidingThings } from './map-things.mjs'
 import { createMapWorld } from './map-world.mjs'
 const SHARP_HEIGHT = 0.48
 const SHARP_SPAN = 0.42
 const RAYS_FROM = { x: 0.1, y: 1.2 }
 const CENTRE = 'centre'
 const SHADE_REDUCTION = 2
-const ALWAYS_SHOWN = new Map()
 export function createMapPainter(graphics, { read, onPicture }) {
   const { context } = graphics
   const world = createMapWorld(context)
@@ -68,8 +69,9 @@ export function createMapPainter(graphics, { read, onPicture }) {
     const isHigh = quality === 'high'
     const { targets, shade } = surfaces
     const { scene } = targets
-    const flat = packThings(things.flat, ALWAYS_SHOWN)
-    const upright = packThings(standing, opacities)
+    const { flat } = things
+    const packed = packMap({ flat, standing, opacities, quality })
+    const hero = heroSpotIn(standing, camera, scene)
     sendScene({ camera, light, lamps, time, isHigh })
     drawMap({
       scene,
@@ -78,8 +80,8 @@ export function createMapPainter(graphics, { read, onPicture }) {
       corner,
       mist,
       waves,
-      flat,
-      standing: upright,
+      hero,
+      ...packed,
     })
     drawFinish(targets, {
       night: light.night,

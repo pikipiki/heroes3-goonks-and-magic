@@ -53,10 +53,10 @@ vec3 waterAt(vec2 ground, vec4 tiles, float sun, vec3 lamp) {
   float lace = broad.b * .3 + small.b * .7;
   float froth = 1. - smoothstep(.02, .16, abs(small.r - .5 + (broad.g - .5) * .3));
   float reach = tiles.g * 30. + time * .9 + broad.r * 5.;
-  float line = pow(.5 + .5 * sin(reach), 9.) * (1. - smoothstep(.5, .72, tiles.g));
+  float line = pow(.5 + .5 * sin(reach), 9.) * (1. - smoothstep(.44, .6, tiles.g));
   float foam = max(line * smoothstep(.4, .6, lace), (1. - smoothstep(.33, .47, tiles.g)) * smoothstep(.36, .56, lace));
   foam += deep * smoothstep(1.2, 1.8, swell.z * (.5 + .3 * u_window.w)) * smoothstep(.48, .62, small.b) * .5;
-  colour = mix(colour, day * .62, clamp(foam * (.22 + 1.1 * froth), 0., 1.) * tiles.b * .7);
+  colour = mix(colour, day * .62, clamp(foam * (.12 + 1.2 * froth), 0., 1.) * tiles.b * .7);
   return colour + lamp * (.1 + .5 * pow(spark, 12.));
 }
 

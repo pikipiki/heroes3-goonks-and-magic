@@ -56,5 +56,11 @@ export function createMapBindings(
     context.uniform2f(program.locate('u_size'), scene.width, scene.height)
   }
 
-  return { start, useSprites, useGround, useShade }
+  function useHero(program: ReliefProgram, { hero }: MapDrawing): void {
+    const place = program.locate('u_hero')
+
+    context.uniform3f(place, hero.across, hero.upward, hero.radius)
+  }
+
+  return { start, useSprites, useGround, useHero, useShade }
 }

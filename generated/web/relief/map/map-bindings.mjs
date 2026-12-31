@@ -35,5 +35,9 @@ export function createMapBindings(context, pictures) {
     readPicture(context, program, 'u_shade', UNITS.shade, shade.texture)
     context.uniform2f(program.locate('u_size'), scene.width, scene.height)
   }
-  return { start, useSprites, useGround, useShade }
+  function useHero(program, { hero }) {
+    const place = program.locate('u_hero')
+    context.uniform3f(place, hero.across, hero.upward, hero.radius)
+  }
+  return { start, useSprites, useGround, useHero, useShade }
 }

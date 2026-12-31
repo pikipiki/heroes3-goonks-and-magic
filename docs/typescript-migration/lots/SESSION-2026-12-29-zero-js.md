@@ -3962,3 +3962,7 @@ paysage.
 - Rivières : même eau que la mer, plus calme. Les embouchures et les lacs sont
   posés à plat, reconnus à la forme de leurs lignes du bas. Le moteur ne change
   pas.
+- Volcans : les cinq dessins du jeu sont reconnus à la forme de leur base. Une
+  fumée en bouffées sort du cratère, éclairée par le soleil et la lave, avec son
+  ombre. La fumée dessinée d’origine, au-dessus du cratère, est retirée. La fumée
+  s’efface devant le héros et avec un volcan qui le cache.
