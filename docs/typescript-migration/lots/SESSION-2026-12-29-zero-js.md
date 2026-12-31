@@ -3835,3 +3835,9 @@ le raccord du ciel. Chaque ville a ses places, ses lumières et son air dans
 fermé. `relief-town-models.test.mts` vérifie que chaque bâtiment a une image et
 une place. Les 696 tests ciblés passent. Prochaine action : contrôles GitHub,
 publication, puis le combat et la ville Goonk.
+
+Le précontrôle 52888139926 échoue sur `8555d9857` : deux témoins du moteur
+lient l’empreinte de `mobile-session.mjs`, que l’ouverture en 3D modifiait. Le
+module et ses témoins restent identiques à `main`. L’attente propre aux villes
+est lue par `hero-transition.mts`, hors de ces témoins. Prochaine action :
+relancer les contrôles GitHub, puis publier les villes.

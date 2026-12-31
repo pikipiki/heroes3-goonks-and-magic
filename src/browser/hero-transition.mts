@@ -1,4 +1,5 @@
 import { orderCodes } from './engine/order-codes.mjs'
+import { townOpeningWait } from './town-relief.mjs'
 
 export interface PreviewUnit {
   readonly id: number
@@ -21,7 +22,6 @@ export interface HeroTransitionOptions<State extends WindowState> {
   readonly now?: () => number
   readonly timeout?: number
   readonly ready?: (state: State) => boolean
-  readonly longestWait?: (state: State) => number
 }
 
 export interface HeroTransition<State extends WindowState> {
@@ -51,7 +51,6 @@ const adapted: ReadonlySet<string> = new Set([
   'dialog',
 ])
 
-const USUAL_WAIT = 350
 const spellbookSlot = 17
 const openingOrders: ReadonlySet<number> = new Set([
   orderCodes.cancel,
@@ -103,17 +102,12 @@ export function creaturePreviewsReady(
   )
 }
 
-function usualWait(): number {
-  return USUAL_WAIT
-}
-
 export function createHeroTransition<State extends WindowState>(
   apply: (state: State) => void,
   {
     now = () => performance.now(),
     timeout = 2000,
     ready = () => true,
-    longestWait = usualWait,
   }: HeroTransitionOptions<State> = {},
 ): HeroTransition<State> {
   let pending: State | null = null
@@ -142,7 +136,7 @@ export function createHeroTransition<State extends WindowState>(
       ) {
         if (pending?.mode !== next.mode) {
           frames = 0
-          pendingUntil = now() + Math.min(timeout, longestWait(next))
+          pendingUntil = now() + Math.min(timeout, townOpeningWait(next))
         }
 
         pending = next

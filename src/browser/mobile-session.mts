@@ -14,7 +14,6 @@ import {
 import { createMobileStateUpdate } from './mobile-state-update.mjs'
 import { createTownBuildingMenu } from './town-building-menu.mjs'
 
-import { townOpeningWait } from './town-relief.mjs'
 import type { MobileEngineState } from './mobile-engine-events.types.mjs'
 import type {
   MobileSession,
@@ -296,7 +295,6 @@ export function createMobileSession(
 
   const heroTransition = createHeroTransition(update, {
     ready,
-    longestWait: townOpeningWait,
   })
 
   const currentMode: Parameters<
