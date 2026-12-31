@@ -4,7 +4,7 @@ import { createSpriteList } from '../graphics/sprite-list.mjs'
 import { createPicture, readPicture } from '../graphics/textures.mjs'
 import { createLiveTexture } from './live-texture.mjs'
 import { SIEGE_SHADER, SIEGE_SHADOW_SHADER } from './shaders/siege-shaders.mjs'
-import { NUMBERS_PER_PIECE, SIEGE_SHEET } from './siege-space.mjs'
+import { NUMBERS_PER_PIECE, SIEGE_SHEET } from '../../battle-siege-space.mjs'
 const NOISE_UNIT = 0
 const FORT_UNIT = 1
 export function createSiegePasses({ context }) {

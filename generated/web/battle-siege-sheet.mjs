@@ -3,7 +3,7 @@ import {
   SIEGE_SHEET,
   TOWER_TILE,
   WALL_TILE,
-} from './relief/battle/siege-space.mjs'
+} from './battle-siege-space.mjs'
 const CELL = 256
 const DRAWN = 248
 const CELLS_PER_ROW = 4

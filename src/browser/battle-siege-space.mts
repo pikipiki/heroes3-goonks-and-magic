@@ -1,4 +1,4 @@
-import type { PictureArea } from '../contracts/relief.types.mjs'
+import type { PictureArea } from './relief/contracts/relief.types.mjs'
 
 export const SIEGE_SHEET = { width: 512, height: 320 }
 export const WALL_TILE: PictureArea = { x: 0, y: 0, w: 52, h: 110 }

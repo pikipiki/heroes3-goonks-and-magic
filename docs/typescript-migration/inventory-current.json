@@ -23782,8 +23782,8 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
-  "generated/web/relief/battle/siege-space.mjs": {
-    "evidence": "src/browser/relief/battle/siege-space.mts (pnpm --dir tests/quality run build:browser)",
+  "generated/web/battle-siege-space.mjs": {
+    "evidence": "src/browser/battle-siege-space.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -23811,7 +23811,7 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/browser/relief/battle/siege-space.mts": {
+  "src/browser/battle-siege-space.mts": {
     "control": "emitted",
     "evidence": "tests/quality/relief-*.test.mts",
     "owner": "frontend",

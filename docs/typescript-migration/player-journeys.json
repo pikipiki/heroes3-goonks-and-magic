@@ -3762,6 +3762,7 @@
         "web/battle-relief-zoom.mjs",
         "web/battle-siege-reading.mjs",
         "web/battle-siege-sheet.mjs",
+        "web/battle-siege-space.mjs",
         "web/battle-vertical-flat.mjs",
         "web/battle-vertical.mjs",
         "web/battle-vertical-geometry.mjs",

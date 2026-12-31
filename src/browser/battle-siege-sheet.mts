@@ -3,7 +3,7 @@ import {
   SIEGE_SHEET,
   TOWER_TILE,
   WALL_TILE,
-} from './relief/battle/siege-space.mjs'
+} from './battle-siege-space.mjs'
 import type { PlacedPiece, SheetPiece } from './battle-siege-sheet.types.mjs'
 
 const CELL = 256

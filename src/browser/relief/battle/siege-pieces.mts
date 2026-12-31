@@ -1,4 +1,4 @@
-import { KEEP_TILE, TOWER_TILE, WALL_TILE } from './siege-space.mjs'
+import { KEEP_TILE, TOWER_TILE, WALL_TILE } from '../../battle-siege-space.mjs'
 import type { PictureArea, ScreenPoint } from '../contracts/relief.types.mjs'
 import type { SiegeCell, SiegePiece } from '../contracts/siege.types.mjs'
 

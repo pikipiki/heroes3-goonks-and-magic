@@ -3920,3 +3920,9 @@ Goonk : catapulte, brèches, porte tombée, tours en ruine, simple fort, qualit�
 légère. 3D éteinte, le siège garde son dessin d’avant. Les douves ne sont pas
 dessinées, comme dans la vue actuelle. Non essayé sur un vrai téléphone.
 Prochaine action : contrôles GitHub, puis publication.
+
+Première qualification des sièges refusée : le jeu ne démarrait plus sans
+connexion. `battle-siege-sheet.mts`, chargé par tous, lisait un module du dossier
+`relief/`, que l’installation hors connexion laisse de côté. Défaut reproduit sur
+le Mac, constantes déplacées dans `battle-siege-space.mts`. Un test refuse
+désormais qu’un module installé importe un fichier de `relief/`.

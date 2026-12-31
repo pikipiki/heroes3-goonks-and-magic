@@ -9,7 +9,7 @@ import {
   isBehindWall,
   siegePieces,
 } from '../../generated/web/relief/battle/siege-pieces.mjs'
-import { NUMBERS_PER_PIECE } from '../../generated/web/relief/battle/siege-space.mjs'
+import { NUMBERS_PER_PIECE } from '../../generated/web/battle-siege-space.mjs'
 import { DRAGON, SIEGE_CELLS, WHOLE } from './relief/battle-fixtures.mts'
 
 import type {

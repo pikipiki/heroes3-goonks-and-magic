@@ -1,6 +1,6 @@
 import { projectPoint } from '../maths/projection.mjs'
 import { fadeOpacity, isCovering, troopBox } from './battle-troops.mjs'
-import { NUMBERS_PER_PIECE } from './siege-space.mjs'
+import { NUMBERS_PER_PIECE } from '../../battle-siege-space.mjs'
 import type { TroopOpacities } from './battle-drawing.types.mjs'
 import type { BattleTroop } from '../contracts/battle.types.mjs'
 import type { ScreenBox } from '../contracts/maths.types.mjs'

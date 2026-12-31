@@ -1,6 +1,6 @@
 import { projectPoint } from '../maths/projection.mjs'
 import { fadeOpacity, isCovering, troopBox } from './battle-troops.mjs'
-import { NUMBERS_PER_PIECE } from './siege-space.mjs'
+import { NUMBERS_PER_PIECE } from '../../battle-siege-space.mjs'
 const KINDS = { wall: 0, tower: 1, door: 2, bridge: 3 }
 const STATE_PLACE = 4
 const TILE_PLACE = 8

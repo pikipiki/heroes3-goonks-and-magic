@@ -1,4 +1,4 @@
-import { KEEP_TILE, TOWER_TILE, WALL_TILE } from './siege-space.mjs'
+import { KEEP_TILE, TOWER_TILE, WALL_TILE } from '../../battle-siege-space.mjs'
 const PARTS = { lowerTower: 1, upperTower: 6, gate: 7, gateOuter: -3 }
 const WALL_FRONT = 9
 const TOWER_FRONT = 14
