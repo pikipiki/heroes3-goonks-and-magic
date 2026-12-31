@@ -1,13 +1,24 @@
-import type { PixelPicture } from '../contracts/graphics.types.mjs'
+import type { ShownPicture } from '../contracts/graphics.types.mjs'
 
 export interface TownFiles {
   readonly portrait: string
-  readonly scenery: (name: string) => string
-  readonly building: (artKey: string) => string
+  readonly backdrop: string | undefined
+  readonly far: string | undefined
+  readonly farShape: string
+  readonly land: string
+  readonly buildings: string
+  readonly relief: string
+  readonly shape: string
 }
 
-export interface TownGround {
-  readonly ground: PixelPicture
-  readonly far: PixelPicture
-  readonly cliff: PixelPicture
+export interface ShapedPicture {
+  readonly picture: ShownPicture
+  readonly shape: ShownPicture
+}
+
+export interface TownPictures {
+  readonly ground: ShapedPicture
+  readonly far: ShapedPicture
+  readonly buildings: ShapedPicture
+  readonly relief: ShownPicture
 }

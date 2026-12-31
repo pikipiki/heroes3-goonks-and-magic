@@ -57,6 +57,8 @@ export interface PixelPicture extends PixelSize {
   readonly pixels: Uint8Array
 }
 
+export type ShownPicture = ImageBitmap | HTMLCanvasElement
+
 export interface PictureOptions {
   readonly wrap?: GLenum
   readonly mipmaps?: boolean
@@ -139,6 +141,9 @@ export interface ReliefScreenOptions {
 export interface ReliefSession {
   readonly canvas: HTMLCanvasElement
   readonly push: (push: ScreenPoint) => void
+  readonly isReady: () => boolean
+  readonly wake: () => void
+  readonly rest: () => void
   readonly close: () => void
 }
 

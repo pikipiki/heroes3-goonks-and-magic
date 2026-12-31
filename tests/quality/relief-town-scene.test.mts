@@ -32,6 +32,7 @@ import type * as Places from '../../src/browser/relief/town/town-places.mts'
 import type * as Plan from '../../src/browser/relief/town/town-plan.mts'
 import type {
   ShownBuilding,
+  TownAir,
   TownItem,
 } from '../../src/browser/relief/contracts/town.types.mts'
 
@@ -81,6 +82,20 @@ describe('the light of the week', () => {
     expect(night?.night).toBeGreaterThan(0.5)
   })
 
+  it('keeps the sky of a town, darker in the evening', () => {
+    const townAir = {
+      skyColour: [0.4, 0.2, 0.1],
+      hazeColour: [0.8, 0.4, 0.2],
+    } satisfies TownAir
+
+    const noon = townLightAt(0.3, townAir)
+    const night = townLightAt(1, townAir)
+
+    expect(noon.skyColour).toEqual(townAir.skyColour)
+    expect(noon.hazeColour).toEqual(townAir.hazeColour)
+    expect(night.skyColour[0]).toBeLessThan(0.3)
+  })
+
   it('draws the shadows away from the light, never too long', () => {
     const light = townLightAt(0.7)
     const towardsSun = [-1, 0, 0]
@@ -111,7 +126,8 @@ describe('the buildings', () => {
   })
 
   it('shows no cliff without its picture', () => {
-    const withoutCliff = new Map([...AREAS].slice(1))
+    const { castle } = AREAS
+    const withoutCliff = castle ? { castle } : {}
 
     const items: readonly TownItem[] = planTown([FORT], SCENERY, withoutCliff)
 

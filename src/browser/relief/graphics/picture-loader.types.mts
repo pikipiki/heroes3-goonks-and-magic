@@ -10,7 +10,6 @@ export type OffscreenPen = Pick<
   | 'drawImage'
   | 'fill'
   | 'fillStyle'
-  | 'getImageData'
   | 'restore'
   | 'save'
   | 'setTransform'

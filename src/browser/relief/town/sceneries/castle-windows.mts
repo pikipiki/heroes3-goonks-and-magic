@@ -1,4 +1,4 @@
-import type { TownWindows } from '../contracts/town.types.mjs'
+import type { TownWindows } from '../../contracts/town.types.mjs'
 
 export const CASTLE_WINDOWS: Readonly<Record<string, TownWindows>> = {
   blacksmith: {

@@ -13,6 +13,7 @@ const adapted = new Set([
   'hero-exchange',
   'dialog',
 ])
+const USUAL_WAIT = 350
 const spellbookSlot = 17
 const openingOrders = new Set([
   orderCodes.cancel,
@@ -54,9 +55,17 @@ export function creaturePreviewsReady(state, rects) {
     (unit) => !unit.previewAtlas || rects?.has(unit.previewKey ?? unit.id),
   )
 }
+function usualWait() {
+  return USUAL_WAIT
+}
 export function createHeroTransition(
   apply,
-  { now = () => performance.now(), timeout = 2000, ready = () => true } = {},
+  {
+    now = () => performance.now(),
+    timeout = 2000,
+    ready = () => true,
+    longestWait = usualWait,
+  } = {},
 ) {
   let pending = null
   let frames = 0
@@ -82,7 +91,7 @@ export function createHeroTransition(
       ) {
         if (pending?.mode !== next.mode) {
           frames = 0
-          pendingUntil = now() + Math.min(timeout, 350)
+          pendingUntil = now() + Math.min(timeout, longestWait(next))
         }
         pending = next
         return

@@ -1,4 +1,5 @@
 import { dayLightAt } from '../maths/day-light.mjs'
+import type { TownAir } from '../contracts/town.types.mjs'
 import type { SunStep } from './town-light.types.mjs'
 import type { Colour, DayLight, Vector } from '../contracts/relief.types.mjs'
 
@@ -21,6 +22,7 @@ const WARMING_SPEED = 5
 const CHANGE_DURATION = 0.05
 const LEAST_SUN = 0.25
 const HALF_NIGHT = 0.5
+const EVENING_AIR = 0.45
 
 function blend(first: number, second: number, share: number): number {
   return first + (second - first) * share
@@ -73,7 +75,13 @@ function sunColourAt(hour: number, [redPart, green, blue]: Colour): Colour {
   ]
 }
 
-export function townLightAt(hour: number): DayLight {
+function darken(colour: Colour, share: number): Colour {
+  const [redPart, green, blue] = colour
+
+  return [redPart * share, green * share, blue * share]
+}
+
+export function townLightAt(hour: number, townAir?: TownAir): DayLight {
   const light = dayLightAt(hour, 0)
   const [redPart, green, blue] = light.shadeColour
   const moon = Math.max(0, light.night - HALF_NIGHT)
@@ -87,5 +95,15 @@ export function townLightAt(hour: number): DayLight {
   ]
   const sunColour = sunColourAt(hour, light.sunColour)
 
-  return { ...light, towardsSun, shadeColour, sunColour }
+  const usual = { ...light, towardsSun, shadeColour, sunColour }
+
+  if (!townAir) {
+    return usual
+  }
+
+  const share = 1 - light.night * EVENING_AIR
+  const skyColour = darken(townAir.skyColour, share)
+  const hazeColour = darken(townAir.hazeColour, share)
+
+  return { ...usual, skyColour, hazeColour }
 }

@@ -4,6 +4,7 @@ import type {
   PixelSize,
   ReliefProgram,
   RenderTarget,
+  ShownPicture,
   TargetOptions,
 } from '../contracts/graphics.types.mjs'
 
@@ -23,7 +24,7 @@ function setSampling(
 
 export function createPicture(
   context: WebGL2RenderingContext,
-  picture: ImageBitmap | PixelPicture,
+  picture: ShownPicture | PixelPicture,
   { wrap = context.CLAMP_TO_EDGE, mipmaps = true }: PictureOptions = {},
 ): WebGLTexture {
   const texture = context.createTexture()

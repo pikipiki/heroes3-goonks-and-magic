@@ -64,7 +64,7 @@ export function startReliefLoop({
   }
 
   resize({ quality: state.quality, scale: state.scale })
-  request = frames.request(draw)
+  draw(previous)
 
   function settle(): void {
     previous = frames.now()

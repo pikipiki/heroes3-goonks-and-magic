@@ -133,7 +133,7 @@ def main():
     save_colours("backdrop", backdrop[:BACKDROP_HEIGHT])
     save_colours("far", far)
     save_mask("far-shape", np.clip(rows - skyline[None], 0, 1)[:FAR_HEIGHT])
-    save_mask("water", water, 2)
+    save_mask("land", 1 - water, 2)
     save_mask("cliff", edge[upper:upper + down, left:left + across])
 
 

@@ -5,10 +5,19 @@ import {
   reliefQualityIn,
 } from './relief-preferences.mjs'
 import { createTownReliefHost } from './town-relief-host.mjs'
-const RELIEF_FACTION = 'castle'
+const RELIEF_FACTIONS = new Set(['castle'])
+const LAST_TOWN = 'heroes-goonk.relief-last-town'
+const FIRST_TOWN = 'castle'
 const MIDWEEK = 3
-function loadCastle() {
-  return import('./relief/town/castle-town.mjs')
+const FLAT_WAIT = 350
+const RELIEF_WAIT = 1500
+function loadTowns() {
+  return import('./relief/town/relief-town.mjs')
+}
+export function townOpeningWait({ mode }) {
+  const quality = reliefQualityIn(reliefPreferences(), 'town')
+  const isReliefTown = mode === 'town' && quality !== undefined
+  return isReliefTown ? RELIEF_WAIT : FLAT_WAIT
 }
 function readingOf({ buildings, day: gameDay, hovered }) {
   const weekday = gameDate(gameDay)?.weekday ?? MIDWEEK
@@ -19,13 +28,33 @@ function isSamePlace(first, second) {
   const isSameSize = width === second.width && height === second.height
   return isSameSize && buildings === second.buildings
 }
-export function createTownRelief({ root, measure, load = loadCastle }) {
-  let quality = reliefQualityIn(reliefPreferences(), 'town')
-  let hasFailed = false
+function createPlacement(measure) {
   let placedFor
-  let placed
+  let placed = []
+  return (town, view) => {
+    const { width, height, buildings } = view
+    if (!placedFor || !isSamePlace(placedFor, view)) {
+      placedFor = view
+      placed = town.place(buildings, { width, height, measure })
+    }
+    return placed
+  }
+}
+export function createTownRelief({ root, measure, load = loadTowns }) {
+  const place = createPlacement(measure)
+  let quality = reliefQualityIn(reliefPreferences(), 'town')
+  let isWarm = false
+  let shownFaction
+  let reading = {
+    buildings: [],
+    weekday: MIDWEEK,
+    hovered: undefined,
+  }
+  function read() {
+    return reading
+  }
   function onFailure() {
-    hasFailed = true
+    quality = undefined
   }
   const host = createTownReliefHost({
     root,
@@ -34,40 +63,45 @@ export function createTownRelief({ root, measure, load = loadCastle }) {
   })
   function changePreference() {
     quality = reliefQualityIn(reliefPreferences(), 'town')
-    hasFailed = false
+    isWarm = false
     host.close()
   }
-  function place(view) {
-    const { width, height, buildings } = view
-    const town = host.shownTown()
-    const isPlaced = placedFor !== undefined && isSamePlace(placedFor, view)
-    if (town && !isPlaced) {
-      placedFor = view
-      placed = town.place(buildings, { width, height, measure })
-    }
-    return town ? placed : undefined
-  }
-  let reading = {
-    buildings: [],
-    weekday: MIDWEEK,
-    hovered: undefined,
-  }
   globalThis.addEventListener(RELIEF_PREFERENCE_EVENT, changePreference)
+  function open(faction) {
+    if (!quality || !RELIEF_FACTIONS.has(faction)) {
+      return 'flat'
+    }
+    isWarm = true
+    const isReady = host.prepare({ faction, quality, read })
+    return isReady ? 'ready' : 'loading'
+  }
+  function warm() {
+    if (!isWarm) {
+      open(localStorage.getItem(LAST_TOWN) ?? FIRST_TOWN)
+    }
+  }
+  function prepare(view) {
+    reading = readingOf(view)
+    return open(view.faction)
+  }
   function follow(view) {
-    const isPossible = !hasFailed && view.faction === RELIEF_FACTION
-    if (!quality || !isPossible) {
-      host.close()
+    const { faction, width, height } = view
+    if (prepare(view) === 'flat') {
+      host.rest()
       return undefined
     }
-    reading = readingOf(view)
-    host.resize(view.width, view.height)
-    if (!host.isOpen()) {
-      void host.open(quality, () => reading)
+    if (shownFaction !== faction) {
+      shownFaction = faction
+      localStorage.setItem(LAST_TOWN, faction)
     }
-    return place(view)
+    host.show(width, height)
+    const town = host.shownTown()
+    return town && place(town, view)
   }
   return {
-    release: host.close,
+    warm,
+    prepare,
+    release: host.rest,
     follow,
   }
 }

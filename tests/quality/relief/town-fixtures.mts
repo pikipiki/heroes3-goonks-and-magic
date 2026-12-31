@@ -2,6 +2,7 @@ import type { PictureArea } from '../../../src/browser/relief/contracts/relief.t
 import type {
   ShownBuilding,
   TownScenery,
+  TownSheet,
 } from '../../../src/browser/relief/contracts/town.types.mts'
 
 const TAVERN_SITE = { middle: 96, foot: 1167, scale: 2 }
@@ -43,10 +44,12 @@ export const GATE: ShownBuilding = {
   artKey: 'dwellingUpLvl7',
 }
 
-export const AREAS: ReadonlyMap<string, PictureArea> = new Map([
-  ['cliff', { x: 0, y: 0, w: 516, h: 312 }],
-  ['castle', { x: 520, y: 0, w: 205, h: 153 }],
-  ['capitol', { x: 0, y: 320, w: 208, h: 179 }],
-  ['tavern', { x: 220, y: 320, w: 73, h: 118 }],
-  ['dwellingUpLvl7', { x: 300, y: 320, w: 192, h: 82 }],
-])
+export const AREAS: Readonly<Record<string, PictureArea>> = {
+  cliff: { x: 0, y: 0, w: 516, h: 312 },
+  castle: { x: 520, y: 0, w: 205, h: 153 },
+  capitol: { x: 0, y: 320, w: 208, h: 179 },
+  tavern: { x: 220, y: 320, w: 73, h: 118 },
+  dwellingUpLvl7: { x: 300, y: 320, w: 192, h: 82 },
+}
+
+export const SHEET: TownSheet = { width: 512, height: 512, areas: AREAS }

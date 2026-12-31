@@ -13,6 +13,7 @@ import {
 } from './mobile-screen-presentations.mjs'
 import { createMobileStateUpdate } from './mobile-state-update.mjs'
 import { createTownBuildingMenu } from './town-building-menu.mjs'
+import { townOpeningWait } from './town-relief.mjs'
 function updateViewsOf(options) {
   const { mounted, model, views, menus } = options
   const { battleResult, dialogPresentation } = mounted
@@ -202,6 +203,7 @@ export function createMobileSession(options) {
   }
   const heroTransition = createHeroTransition(update, {
     ready,
+    longestWait: townOpeningWait,
   })
   const currentMode = () => model.engine.mode
   const warmTown = (next) => townBuildings.warm(next)

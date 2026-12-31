@@ -3019,18 +3019,8 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
-  "generated/web/relief/graphics/picture-atlas.mjs": {
-    "evidence": "src/browser/relief/graphics/picture-atlas.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
   "generated/web/relief/graphics/picture-loader.mjs": {
     "evidence": "src/browser/relief/graphics/picture-loader.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "generated/web/relief/graphics/picture-relief.mjs": {
-    "evidence": "src/browser/relief/graphics/picture-relief.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -3131,21 +3121,6 @@
   },
   "generated/web/relief/maths/week-hour.mjs": {
     "evidence": "src/browser/relief/maths/week-hour.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "generated/web/relief/town/castle-scenery.mjs": {
-    "evidence": "src/browser/relief/town/castle-scenery.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "generated/web/relief/town/castle-town.mjs": {
-    "evidence": "src/browser/relief/town/castle-town.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
-  "generated/web/relief/town/castle-windows.mjs": {
-    "evidence": "src/browser/relief/town/castle-windows.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
     "role": "generated_reproducible"
   },
@@ -6423,19 +6398,7 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/browser/relief/graphics/picture-atlas.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/relief-pictures.test.mts",
-    "owner": "frontend",
-    "role": "active_source"
-  },
   "src/browser/relief/graphics/picture-loader.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/relief-pictures.test.mts",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/relief/graphics/picture-relief.mts": {
     "control": "emitted",
     "evidence": "tests/quality/relief-pictures.test.mts",
     "owner": "frontend",
@@ -6561,27 +6524,9 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/browser/relief/town/castle-scenery.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/relief-*.test.mts",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/relief/town/castle-town.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/relief-castle-town.test.mts, tests/quality/town-portrait-relief.dom.test.mts",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/relief/town/castle-windows.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/relief-*.test.mts",
-    "owner": "frontend",
-    "role": "active_source"
-  },
   "src/browser/relief/town/drag-view.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/relief-castle-town.test.mts",
+    "evidence": "tests/quality/relief-town.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -14191,11 +14136,6 @@
     "role": "active_test"
   },
   "tests/quality/relief-camera.test.mts": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/relief-castle-town.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -22981,5 +22921,76 @@
     "evidence": "tests/quality/compare-army-upgrade-quotes.mjs:8 (import); tests/quality/compare-hosted-library.mjs:8 (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
+  },
+  "generated/web/relief/graphics/relief-presence.mjs": {
+    "evidence": "src/browser/relief/graphics/relief-presence.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/relief-town.mjs": {
+    "evidence": "src/browser/relief/town/relief-town.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/sceneries/castle-scenery.mjs": {
+    "evidence": "src/browser/relief/town/sceneries/castle-scenery.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/sceneries/castle-windows.mjs": {
+    "evidence": "src/browser/relief/town/sceneries/castle-windows.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/sheets/castle-sheet.mjs": {
+    "evidence": "src/browser/relief/town/sheets/castle-sheet.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/town-models.mjs": {
+    "evidence": "src/browser/relief/town/town-models.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/graphics/relief-presence.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/relief-town.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/sceneries/castle-scenery.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/sceneries/castle-windows.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/sheets/castle-sheet.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/town-models.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "tests/quality/relief-town.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   }
 }

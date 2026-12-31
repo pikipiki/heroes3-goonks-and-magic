@@ -3813,3 +3813,11 @@ clair. Ciel, lointain, herbe et brume sont assombris dans les shaders de
 `src/browser/relief/town/shaders`, les bâtiments gardent leur lumière. Comparé
 aux jours 1, 3, 5 et 7, sans changement de l’affichage habituel. Prochaine
 action : contrôles GitHub, publication, puis nouvel avis de Franky.
+
+Demandes de Franky, essai fluide sur son P30 Pro : supprimer le passage
+visible de la 2D à la 3D et raccourcir l’ouverture, puis porter la 3D dans les
+autres villes et le combat. Le relief des bâtiments était recalculé à chaque
+ouverture, 1,4 s sur un processeur ralenti quatre fois. Il est maintenant
+préparé par `scripts/relief/prepare-sheets.py`. La ville se charge depuis la
+carte, reste prête entre deux visites et s’affiche dès l’ouverture. Prochaine
+action : autres villes, contrôles GitHub, publication, puis combat.

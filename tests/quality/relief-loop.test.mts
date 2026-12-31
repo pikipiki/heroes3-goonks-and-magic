@@ -34,8 +34,8 @@ it('paints each picture with a limited step', () => {
   advance(3000, 3000)
 
   expect(resize).toHaveBeenCalledExactlyOnceWith({ quality: 'high', scale: 1 })
-  expect(paint.mock.calls[0]?.[0].elapsed).toBeCloseTo(0.02, 9)
-  expect(paint.mock.calls[1]?.[0].time).toBeCloseTo(0.12, 9)
+  expect(paint.mock.calls[1]?.[0].elapsed).toBeCloseTo(0.02, 9)
+  expect(paint.mock.calls[2]?.[0].time).toBeCloseTo(0.12, 9)
 })
 
 it('leans the view when the finger slides', () => {

@@ -1,6 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest'
 
-import { openCastleTown } from '../../generated/web/relief/town/castle-town.mjs'
+import { openReliefTown } from '../../generated/web/relief/town/relief-town.mjs'
 import { followDrag } from '../../generated/web/relief/town/drag-view.mjs'
 import {
   createFakeContext,
@@ -10,7 +10,7 @@ import { createFakePen, stubPictures } from './relief/picture-fixtures.mts'
 import { FORT, HALL } from './relief/town-fixtures.mts'
 
 import type {
-  CastleTown,
+  ReliefTown,
   TownReading,
 } from '../../src/browser/relief/contracts/town.types.mts'
 
@@ -31,7 +31,11 @@ function measure(): number {
   return 40
 }
 
-function openTown({ hasGraphics = true, hasPictures = true } = {}) {
+function openTown({
+  hasGraphics = true,
+  hasPictures = true,
+  faction = 'castle',
+} = {}) {
   const asked = stubPictures(() => Promise.resolve(hasPictures))
   const { context } = createFakeContext()
   const page = createFakePage((kind, canvas) => {
@@ -53,8 +57,9 @@ function openTown({ hasGraphics = true, hasPictures = true } = {}) {
     listeners.set(name, signal)
   }
 
-  const town: CastleTown | undefined = openCastleTown({
+  const town: ReliefTown | undefined = openReliefTown({
     host: { ...page.host, addEventListener },
+    faction,
     quality: 'light',
     read: readTown,
     onShown,
@@ -72,8 +77,14 @@ it('shows the Castle town, names its buildings and closes', async () => {
   const { asked, town, onShown, isFollowed } = openTown()
 
   await vi.waitFor(() => {
-    expect(onShown).toHaveBeenCalledWith(true)
+    expect(town?.isReady()).toBe(true)
   })
+
+  expect(onShown).not.toHaveBeenCalled()
+
+  town?.wake()
+
+  expect(onShown).toHaveBeenCalledWith(true)
 
   const placed = town?.place(
     [
@@ -88,7 +99,7 @@ it('shows the Castle town, names its buildings and closes', async () => {
     'Capitol',
     'Eighth',
   ])
-  expect(asked.some((address) => address.includes('/town/eighth/'))).toBe(true)
+  expect(asked).toHaveLength(8)
   expect(isFollowed()).toBe(true)
 
   town?.close()
@@ -112,6 +123,13 @@ it('gives up at once without 3D graphics', () => {
   const { town } = openTown({ hasGraphics: false })
 
   expect(town).toBeUndefined()
+})
+
+it('gives up at once for a town without a 3D view', () => {
+  const { town, onLeave } = openTown({ faction: 'unknown' })
+
+  expect(town).toBeUndefined()
+  expect(onLeave).toHaveBeenCalledWith('failed')
 })
 
 it('leans with a drag and ignores the click that ends it', () => {

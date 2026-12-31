@@ -4,6 +4,7 @@ import type { ShaderSource } from '../../contracts/graphics.types.mjs'
 const ENLARGE = `#version 300 es
 precision highp float;
 uniform highp sampler2D u_picture;
+uniform sampler2D u_shape;
 uniform float u_crisp;
 out vec4 o_colour;
 
@@ -27,12 +28,13 @@ vec4 enlarge(vec2 place) {
   vec2 corner = floor(place - .5);
   vec2 inner = place - .5 - corner;
   ivec2 last = textureSize(u_picture, 0) - 1;
+  vec2 size = vec2(last + 1);
   vec4 colours[12];
   float lights[12];
   for (int index = 0; index < 12; index++) {
     ivec2 pixel = clamp(ivec2(corner) + STEPS[index], ivec2(0), last);
-    vec4 colour = texelFetch(u_picture, pixel, 0);
-    colour.rgb *= colour.a;
+    float shape = texture(u_shape, (vec2(pixel) + .5) / size).r;
+    vec4 colour = vec4(texelFetch(u_picture, pixel, 0).rgb * shape, shape);
     colours[index] = colour;
     lights[index] = dot(colour, vec4(.3, .6, .1, .5));
   }
@@ -46,8 +48,8 @@ vec4 enlarge(vec2 place) {
     lights[3], lights[6], lights[7], lights[8], lights[10]);
   followEdge(direction, strength, inner.x * inner.y,
     lights[4], lights[7], lights[8], lights[9], lights[11]);
-  float size = dot(direction, direction);
-  direction = size < 3e-5 ? vec2(1., 0.) : direction * inversesqrt(size);
+  float force = dot(direction, direction);
+  direction = force < 3e-5 ? vec2(1., 0.) : direction * inversesqrt(force);
   strength *= .5;
   strength *= strength;
   float stretch = 1. / max(abs(direction.x), abs(direction.y));

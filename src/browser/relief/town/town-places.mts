@@ -1,8 +1,8 @@
 import { projectPoint } from '../maths/projection.mjs'
 import { townCamera } from './town-camera.mjs'
 import { byDistance, placeBuilding, pointOn } from './town-plan.mjs'
+import type { PictureAreas } from './town-plan.types.mjs'
 import type { PlacedLabel } from './town-places.types.mjs'
-import type { PictureArea } from '../contracts/relief.types.mjs'
 import type {
   NamedBuilding,
   PlacedTargets,
@@ -66,7 +66,7 @@ export function placeTargets<Building extends NamedBuilding>(
   buildings: readonly Building[],
   size: PlacedTargets,
   scenery: TownScenery,
-  areas: ReadonlyMap<string, PictureArea>,
+  areas: PictureAreas,
 ): readonly (Building & TownPlacedTarget)[] {
   const labels: PlacedLabel[] = []
   const placed = buildings.flatMap((building) => {
