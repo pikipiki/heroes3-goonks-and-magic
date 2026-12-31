@@ -20,17 +20,30 @@ import type { TownFiles } from './town-pictures.types.mjs'
 
 const CALM_SCREEN = '(prefers-reduced-motion: reduce)'
 
-function filesOf(faction: string): TownFiles {
+function filesOf(
+  faction: string,
+  { hasOwnFar, portrait: shared }: TownModel,
+): TownFiles {
   function sceneryFile(name: string): string {
     return new URL(`../${faction}/${name}`, import.meta.url).href
   }
 
+  const portraitFile = shared ?? `${faction}/portrait-v1.webp`
+  const { href: portrait } = new URL(
+    `../../town/${portraitFile}`,
+    import.meta.url,
+  )
+  const backdrop = hasOwnFar ? sceneryFile('backdrop.webp') : undefined
+  const distantView = hasOwnFar ? sceneryFile('far.webp') : undefined
+  const farShape = sceneryFile('far-shape.png')
+  const land = sceneryFile('land.png')
   const buildings = sceneryFile('buildings.webp')
   const relief = sceneryFile('relief.webp')
   const windows = sceneryFile('windows.png')
   const shape = sceneryFile('shape.png')
+  const landscape = { portrait, backdrop, far: distantView, farShape, land }
 
-  return { buildings, relief, windows, shape }
+  return { ...landscape, buildings, relief, windows, shape }
 }
 
 export function openReliefTown({
@@ -51,7 +64,7 @@ export function openReliefTown({
 
   const model: TownModel = known
   const { scenery, sheet } = model
-  const files = filesOf(faction)
+  const files = filesOf(faction, model)
   const listeners = new AbortController()
   const isCalm = globalThis.matchMedia(CALM_SCREEN).matches
 

@@ -101,7 +101,7 @@ it('shows the Castle town, names its buildings and closes', async () => {
     'Capitol',
     'Eighth',
   ])
-  expect(asked).toHaveLength(4)
+  expect(asked).toHaveLength(9)
   expect(isFollowed()).toBe(true)
 
   town?.close()
@@ -164,27 +164,30 @@ it('leans with a drag and ignores the click that ends it', () => {
   expect(stopPropagation).toHaveBeenCalledOnce()
 })
 
-it.each(['tower', 'goonk'])(
-  'asks only the four pictures of %s',
-  async (faction) => {
-    const { asked, town } = openTown({ faction })
+it('takes the distant view of another town from its portrait', async () => {
+  const { asked, town } = openTown({ faction: 'tower' })
 
-    await vi.waitFor(() => {
-      expect(town?.isReady()).toBe(true)
-    })
+  await vi.waitFor(() => {
+    expect(town?.isReady()).toBe(true)
+  })
 
-    const names = asked.map((address) => address.split('/').at(-1))
+  expect(asked).toHaveLength(7)
+  expect(asked.some((address) => address.endsWith('far.webp'))).toBe(false)
 
-    expect(names.sort()).toEqual([
-      'buildings.webp',
-      'relief.webp',
-      'shape.png',
-      'windows.png',
-    ])
-    expect(asked.every((address) => address.includes(`/${faction}/`))).toBe(
-      true,
-    )
+  town?.close()
+})
 
-    town?.close()
-  },
-)
+it('reads the Goonk landscape already used by the flat town', async () => {
+  const { asked, town } = openTown({ faction: 'goonk' })
+
+  await vi.waitFor(() => {
+    expect(town?.isReady()).toBe(true)
+  })
+
+  const landscapes = asked.filter((address) => address.includes('portrait'))
+
+  expect(landscapes).toHaveLength(1)
+  expect(landscapes[0]).toMatch(/\/town\/portrait-v2\.webp$/)
+
+  town?.close()
+})

@@ -1,10 +1,11 @@
 import { groundAt, projectPoint } from '../maths/projection.mjs'
 import { FIELD_CENTRE } from './battle-space.mjs'
-import { troopBox } from './battle-troops.mjs'
+import { hidingTroops, troopBox } from './battle-troops.mjs'
 import type {
   BattleArea,
   BattlePlacement,
   BattleTroop,
+  PlacedReading,
 } from '../contracts/battle.types.mjs'
 import type { PixelSize } from '../contracts/graphics.types.mjs'
 import type {
@@ -24,12 +25,13 @@ function distanceTo(troop: BattleTroop, camera: CameraFrame): number {
 
 export function placeBattle(
   camera: CameraFrame,
-  troops: readonly BattleTroop[],
+  { troops, kept, isFilmed }: PlacedReading,
   { width, height }: PixelSize,
 ): BattlePlacement {
   const seen = groundAt(SCREEN_CENTRE, camera) ?? CENTRE
   const { distance: centreDistance } = projectPoint(seen, camera)
   const wanted = (camera.lens.x * width) / (2 * centreDistance)
+  const hiding = hidingTroops(troops, kept, camera)
   const scale = Math.min(SCALES.highest, Math.max(SCALES.lowest, wanted))
 
   function project(point: ScreenPoint): ScreenPoint {
@@ -56,12 +58,13 @@ export function placeBattle(
   function areaOf(troop: BattleTroop): BattleArea {
     const shape = troopBox(troop, camera)
     const { name } = troop
+    const isHidden = isFilmed && hiding.has(troop)
     const left = shape.left * width
     const right = shape.right * width
     const upper = shape.top * height
     const bottom = shape.bottom * height
 
-    return { name, left, right, top: upper, bottom }
+    return { name, isHidden, left, right, top: upper, bottom }
   }
 
   const nearestLast = [...troops].sort(

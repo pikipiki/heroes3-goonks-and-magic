@@ -25,6 +25,7 @@ import {
 
 import type { ReliefPainter } from '../../src/browser/relief/contracts/graphics.types.mts'
 import type * as Castle from '../../src/browser/relief/town/lands/castle-land.mts'
+import type { TownFiles } from '../../src/browser/relief/town/town-pictures.types.mts'
 import type { SceneMoment } from '../../src/browser/relief/contracts/relief.types.mts'
 import type {
   TownModel,
@@ -35,21 +36,25 @@ const { CASTLE_LAND } = await vi.importActual<typeof Castle>(
   '../../generated/web/relief/town/lands/castle-land.mjs',
 )
 const PAPER_SIZE = { width: 256, height: 256 }
-const FILES = {
+const BUILDING_FILES = {
   buildings: 'relief/buildings.webp',
   relief: 'relief/relief.webp',
   windows: 'relief/windows.png',
   shape: 'relief/shape.png',
 }
+const FILES: TownFiles = {
+  ...BUILDING_FILES,
+  backdrop: 'relief/backdrop.webp',
+  portrait: 'town/portrait.webp',
+  far: 'relief/far.webp',
+  farShape: 'relief/far-shape.png',
+  land: 'relief/land.png',
+}
 const MODEL: TownModel = {
   scenery: SCENERY,
   sheet: SHEET,
   land: CASTLE_LAND,
-}
-const { form, paint, paths } = CASTLE_LAND.ground
-const DRY_LAND: TownModel['land'] = {
-  ...CASTLE_LAND,
-  ground: { form, paint, paths },
+  hasOwnFar: true,
 }
 const MOMENT: SceneMoment = {
   time: 1,
@@ -72,7 +77,7 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-async function openTown(model = MODEL) {
+async function openTown(model = MODEL, files = FILES) {
   const { context, named } = createFakeContext()
   let reading = TOWN
 
@@ -82,7 +87,7 @@ async function openTown(model = MODEL) {
 
   const painter: ReliefPainter = await createTownPainter(
     createGraphics(context),
-    { files: FILES, model, read, isCalm: false, quality: 'high' },
+    { files, model, read, isCalm: false, quality: 'high' },
   )
 
   function change(changes: Partial<TownReading>): void {
@@ -109,7 +114,7 @@ describe('the painted town', () => {
 
     expect(named('drawArraysInstanced').length).toBeGreaterThan(before)
     expect(named('deleteFramebuffer').length).toBeGreaterThan(0)
-    expect(asked).toHaveLength(4)
+    expect(asked).toHaveLength(9)
   })
 
   it('shows a new building without loading anything more', async () => {
@@ -127,7 +132,7 @@ describe('the painted town', () => {
       .slice(before.length)
       .map((order) => order.at(-1))
 
-    expect(asked).toHaveLength(4)
+    expect(asked).toHaveLength(9)
     expect(before).not.toContain(5)
     expect(after).toContain(5)
   })
@@ -151,17 +156,20 @@ describe('the painted town', () => {
     expect(removed).toBeGreaterThan(0)
   })
 
-  it('paints a dry land without any liquid', async () => {
-    stubPictures()
+  it('paints a town without any distant land of its own', async () => {
+    const asked = stubPictures()
+    const files = { ...FILES, backdrop: undefined, far: undefined }
 
-    const { painter, named } = await openTown({ ...MODEL, land: DRY_LAND })
+    const { painter, named } = await openTown(
+      { ...MODEL, hasOwnFar: false },
+      files,
+    )
 
     painter.resize({ width: 300, height: 600 }, 'high')
     painter.paint(MOMENT)
 
-    const kinds = named('uniform4f').map((values) => values.at(-1))
-
-    expect(kinds).toContain(-1)
+    expect(asked).toHaveLength(7)
+    expect(named('drawArraysInstanced').length).toBeGreaterThan(0)
   })
 })
 

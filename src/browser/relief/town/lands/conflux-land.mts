@@ -1,41 +1,8 @@
 import { FLORAS } from '../../nature/floras.mjs'
-import { hills, blend, smooth } from '../land/land-noise.mjs'
-import type { LandPlace, TownLand } from '../land/town-land.types.mjs'
-
-const ISLANDS = { size: 480, from: 0.46, until: 0.53, seed: 610 }
-const ROOF = { size: 260, height: 26, fall: 8 }
-const ABYSS = -230
-const RANGE = { from: 3300, until: 3500 }
-
-function islandsInTheSky({ across, along }: LandPlace): number {
-  const shape = hills(across + ISLANDS.seed, along, ISLANDS.size)
-  const land = smooth(ISLANDS.from, ISLANDS.until, shape)
-  const near = land * (1 - smooth(RANGE.from, RANGE.until, along))
-  const roof = hills(across, along, ROOF.size) * ROOF.height - ROOF.fall
-
-  return blend(ABYSS, roof, near)
-}
+import type { TownLand } from '../land/town-land.types.mjs'
 
 export const CONFLUX_LAND: TownLand = {
-  ground: {
-    form: islandsInTheSky,
-    paint: {
-      lower: [0.3, 0.45, 0.3],
-      upper: [0.44, 0.55, 0.34],
-      cliff: [0.56, 0.47, 0.46],
-      crest: [0.5, 0.6, 0.4],
-      path: [0.74, 0.68, 0.58],
-      crestFrom: 300,
-      bands: 0.5,
-      cracks: 0.1,
-    },
-    liquid: { kind: 'cloud', rise: -120, colour: [0.72, 0.8, 0.98] },
-    paths: [
-      ['fort', 'villageHall'],
-      ['villageHall', 'dwellingLvl3'],
-      ['dwellingLvl3', 'marketplace'],
-    ],
-  },
+  slopes: { size: 480, height: 40, sides: 110, seed: 610 },
   flora: {
     ...FLORAS.grass,
     leaves: [
@@ -59,13 +26,18 @@ export const CONFLUX_LAND: TownLand = {
   stands: [
     {
       plant: 'crystals',
-      count: 44,
-      height: { least: 40, most: 116 },
-      room: 70,
+      count: 16,
+      height: { least: 34, most: 84 },
+      edge: 380,
+      room: 80,
     },
-    { plant: 'oak', count: 34, height: { least: 80, most: 150 }, room: 70 },
-    { plant: 'bush', count: 40, height: { least: 22, most: 42 }, room: 40 },
-    { plant: 'grass', count: 130, height: { least: 14, most: 26 } },
-    { plant: 'boulder', count: 22, height: { least: 14, most: 34 }, room: 30 },
+    {
+      plant: 'oak',
+      count: 8,
+      height: { least: 80, most: 140 },
+      edge: 440,
+      room: 80,
+    },
+    { plant: 'grass', count: 60, height: { least: 12, most: 22 } },
   ],
 }

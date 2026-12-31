@@ -3758,6 +3758,7 @@
         "web/battle-vertical-sprites.mjs",
         "web/battle-relief.mjs",
         "web/battle-relief-marks.mjs",
+        "web/battle-wounds.mjs",
         "web/battle-relief-reading.mjs",
         "web/battle-relief-sight.mjs",
         "web/battle-shots.mjs",

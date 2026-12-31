@@ -18,7 +18,7 @@ import { createTownPasses } from './town-passes.mjs'
 import { loadTownPictures } from './town-pictures.mjs'
 import { lampsOf, planTown } from './town-plan.mjs'
 import { sparksOf } from './town-sparks.mjs'
-import { createTownTextures } from './town-textures.mjs'
+import { createPaintings, createTownTextures } from './town-textures.mjs'
 const HALLS = new Set(['villageHall', 'hall'])
 const SHARP_SPAN = 0.42
 const SUN_DISTANCE = 1e6
@@ -80,6 +80,7 @@ export async function createTownPainter(
   let grownQuality = firstQuality
   growLand(firstQuality)
   const pictures = await loading
+  const paintings = createPaintings(graphics, enlarge, pictures)
   const town = createTownTextures(graphics, enlarge, pictures, sheet)
   let targets
   function growLand(quality) {
@@ -118,7 +119,7 @@ export async function createTownPainter(
     const isHigh = moment.quality === 'high'
     sendScene({ ...scene, time, isHigh })
     land.follow(scene.light)
-    drawTown(targets.scene, frame, town, sparks)
+    drawTown(targets.scene, frame, { paintings, town }, sparks)
     drawFinish(targets, lookOf(scene))
   }
   return { resize, paint }

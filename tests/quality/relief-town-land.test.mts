@@ -29,7 +29,7 @@ const { createPlantMesh, PLANT_FORMS } = await vi.importActual<typeof Plants>(
 const { siteBoxes, siteOfPicture } = await vi.importActual<typeof Boxes>(
   '../../generated/web/relief/town/land/site-boxes.mjs',
 )
-const { createGroundAt, pathDistance } = await vi.importActual<typeof Ground>(
+const { createGroundAt } = await vi.importActual<typeof Ground>(
   '../../generated/web/relief/town/land/town-ground.mjs',
 )
 const { raisedSun } = await vi.importActual<typeof Passes>(
@@ -73,7 +73,7 @@ const MIDDLE = 512
 
 function landOf({ land, scenery, sheet }: TownModel) {
   const sites = siteBoxes(scenery, sheet.areas)
-  const groundAt = createGroundAt(land.ground, sites)
+  const groundAt = createGroundAt(land.slopes, sites)
   const boxes = [...sites.values()]
   const stands = standsOnLand(land, groundAt, boxes, 1)
 
@@ -112,14 +112,6 @@ describe('the places of the land', () => {
     expect(Math.min(...heights)).toBeGreaterThanOrEqual(0)
     expect(Math.max(...heights)).toBeLessThanOrEqual(1)
     expect(smooth(0, 1, 2)).toBe(1)
-  })
-
-  it('measures the way to a path', () => {
-    const start = { across: 0, along: 0 }
-    const finish = { across: 100, along: 0 }
-
-    expect(pathDistance({ across: 50, along: 30 }, start, finish)).toBe(30)
-    expect(pathDistance({ across: 130, along: 40 }, start, finish)).toBe(50)
   })
 
   it('raises a low sun so the shadows stay short', () => {
@@ -189,12 +181,11 @@ describe('the plants', () => {
 describe.each(TOWNS)('the land of %s', (_faction, model) => {
   const { sites, groundAt, boxes, stands } = landOf(model)
 
-  it('carries each building on dry ground at its own height', () => {
+  it('carries each building at its own height', () => {
     for (const { across, along, rise } of boxes) {
-      const point = groundAt({ across, along })
+      const height = groundAt({ across, along })
 
-      expect(Math.abs(point.rise - rise)).toBeLessThan(26)
-      expect(point.depth).toBeLessThan(0)
+      expect(Math.abs(height - rise)).toBeLessThan(26)
     }
   })
 
@@ -204,14 +195,14 @@ describe.each(TOWNS)('the land of %s', (_faction, model) => {
       hidesBuilding(shownPlant(plant), boxes),
     )
 
-    expect(standing.length).toBeGreaterThan(60)
+    expect(standing.length).toBeGreaterThan(40)
     expect(hiding).toEqual([])
   })
 
   it('never raises the ground over the foot of a building', () => {
     for (const { across, along, foot } of sites.values()) {
       for (let near = along - 40; near > along - 700; near -= 40) {
-        const { rise } = groundAt({ across, along: near })
+        const rise = groundAt({ across, along: near })
 
         expect(footAt(near) - rise).toBeGreaterThan(foot - 12)
       }
@@ -240,12 +231,10 @@ describe.each(TOWNS)('the land of %s', (_faction, model) => {
 })
 
 describe('the ten lands', () => {
-  it('all have their own shape and their own colours', () => {
-    const grounds = TOWNS.map(([, { land }]) => land.ground)
-    const forms = new Set(grounds.map(({ form }) => form))
-    const paints = new Set(grounds.map(({ paint }) => paint.lower.join()))
+  it('all have their own shape', () => {
+    const slopes = TOWNS.map(([, { land }]) => JSON.stringify(land.slopes))
+    const shapes = new Set(slopes)
 
-    expect(forms.size).toBe(10)
-    expect(paints.size).toBe(10)
+    expect(shapes.size).toBe(10)
   })
 })

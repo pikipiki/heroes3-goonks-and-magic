@@ -66,6 +66,8 @@ function openBattle({ hasGraphics = true } = {}) {
   return { battle, page, named, change, onShown, onLeave }
 }
 
+const ONLY_PIKEMAN = { troops: [PIKEMAN], kept: [], isFilmed: false }
+
 it('draws the field, the shadows, the troops and the spells', async () => {
   const { battle, page, named, change, onShown } = openBattle()
 
@@ -76,7 +78,7 @@ it('draws the field, the shadows, the troops and the spells', async () => {
 
   expect(onShown).toHaveBeenCalledWith(true)
   expect(named('drawArraysInstanced')).toHaveLength(0)
-  expect(battle?.place([PIKEMAN], PHONE)).toBeUndefined()
+  expect(battle?.place(ONLY_PIKEMAN, PHONE)).toBeUndefined()
 
   change(createReading())
   page.advance(16, 16)
@@ -84,7 +86,7 @@ it('draws the field, the shadows, the troops and the spells', async () => {
   const drawn = named('drawArraysInstanced')
 
   expect(drawn.map((order) => order.at(-1))).toEqual([3, 3])
-  expect(battle?.place([PIKEMAN], PHONE)?.areas).toHaveLength(1)
+  expect(battle?.place(ONLY_PIKEMAN, PHONE)?.areas).toHaveLength(1)
 
   const effectPixels = createPixels(400, 300, paintSpell)
 

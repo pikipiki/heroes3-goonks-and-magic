@@ -8,7 +8,7 @@ import {
   TOWN_LAND_SHADER,
   TOWN_PLANT_SHADER,
 } from '../shaders/town-land-shaders.mjs'
-const UNITS = { noise: 0, materials: 5, sun: 6 }
+const UNITS = { noise: 0, ground: 1, materials: 5, sun: 6 }
 const SUN_VIEW = {
   centre: [0, 200, 4700],
   breadth: 4300,
@@ -16,28 +16,10 @@ const SUN_VIEW = {
 }
 const OPEN_AIR = { heat: 0, openness: 1, cloudTint: 0 }
 const LOWEST_SUN = 0.42
-const LIQUIDS = {
-  water: 0,
-  lava: 1,
-  cloud: 2,
-}
-const NO_LIQUID = -1
 export function raisedSun([across, upward, away]) {
   const height = Math.max(LOWEST_SUN, upward)
   const length = Math.hypot(across, height, away)
   return [across / length, height / length, away / length]
-}
-function sendGround(context, { locate }, { paint, liquid }) {
-  function sendColour(name, colour, extra = 0) {
-    context.uniform4f(locate(name), ...colour, extra)
-  }
-  const kind = liquid ? LIQUIDS[liquid.kind] : NO_LIQUID
-  sendColour('u_lower', paint.lower, paint.cracks)
-  sendColour('u_upper', paint.upper)
-  sendColour('u_cliff', paint.cliff, paint.bands)
-  sendColour('u_crest', paint.crest, paint.crestFrom)
-  sendColour('u_path', paint.path)
-  sendColour('u_liquid', liquid?.colour ?? paint.lower, kind)
 }
 function drawEach(drawings) {
   for (const drawing of drawings) {
@@ -45,7 +27,8 @@ function drawEach(drawings) {
   }
 }
 function startDepth(context) {
-  context.disable(context.BLEND)
+  context.enable(context.BLEND)
+  context.blendFunc(context.ONE, context.ONE_MINUS_SRC_ALPHA)
   context.enable(context.DEPTH_TEST)
   context.depthFunc(context.LEQUAL)
   context.depthMask(true)
@@ -54,13 +37,11 @@ function startDepth(context) {
 function leaveDepth(context) {
   context.disable(context.DEPTH_TEST)
   context.depthMask(false)
-  context.enable(context.BLEND)
-  context.blendFunc(context.ONE, context.ONE_MINUS_SRC_ALPHA)
 }
 export function createTownLandPasses(
   context,
   noise,
-  { ground, cover },
+  { cover },
   { heat, openness, cloudTint } = OPEN_AIR,
 ) {
   const plantProgram = createProgram(context, TOWN_PLANT_SHADER)
@@ -108,10 +89,10 @@ export function createTownLandPasses(
     readPicture(context, program, 'u_sunPicture', UNITS.sun, sunlight.texture)
     sendSunRows(context, program, sunlight.rows())
   }
-  function draw() {
+  function draw(painting) {
     startDepth(context)
     start(landProgram)
-    sendGround(context, landProgram, ground)
+    readPicture(context, landProgram, 'u_ground', UNITS.ground, painting)
     drawEach(grounds)
     start(plantProgram)
     context.uniform4f(

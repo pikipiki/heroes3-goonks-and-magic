@@ -100,7 +100,7 @@ export function createBattlePainter(
     const isTorchLit = isSiege && light.night > TORCH_NIGHT
     const lamps = isTorchLit ? [...spells, GATE_TORCH] : spells
     const standing = [...troops, ...(reading.scenery?.pieces ?? [])]
-    const shown = showTroops(standing, kept, camera, opacities, elapsed)
+    const shown = showTroops(standing, reading, camera, opacities, elapsed)
     const isHigh = quality === 'high'
 
     const fighting = troops.filter(({ name }) => kept.includes(name))

@@ -4876,3 +4876,21 @@ Demande de Franky du 31 décembre : pendant un siège, chaque château a la form
 - Le premier contrôle GitHub de `fee9943ee` est vert. `main` a avancé pendant ce temps (`cf1e92fee`, 74 conversions) : les deux travaux sont réunis ici, puis contrôlés ensemble.
 - Le [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52983367484) de l'ensemble est vert sur `616427385`. Au premier passage, `infer-mechanical-assignments.test.mts` a dépassé 20 secondes. La relance de cette partie a réussi, sans changement du test.
 - Reste : vérifier la publication Pages, puis l'essai sur l'iPhone simulé.
+
+Le zoom de départ et les neuf châteaux sont [en ligne](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52986628394) sur `03d4c81de`. L'essai sur l'iPhone simulé est vert à la relance.
+
+## Troupes pleines, pertes affichées et villes peintes
+
+Quatre demandes de Franky du 31 décembre, 15 h 52 UTC.
+
+- Troupes pleines : seule l'ombre dessinée d'origine, en noir pur sous les pieds, est retirée. Avant, les teintes sombres du corps devenaient transparentes.
+- Teintes sombres : Franky les trouvait trop sombres. Elles sont éclaircies, avec une ombre plus légère vers les pieds. Comparé aux dessins d'origine, de jour et de nuit.
+- Détails : Franky trouvait les créatures moins fines que dans le prototype. Le moteur agrandit chaque dessin en répétant des points. Le dessin 3D relit maintenant les points d'origine, sans flou, et retrouve le modelé des plis et des plumes. 60 images par seconde sur le Mac.
+- Troupe qui en cache une autre : elle disparaît entièrement, compteur compris, pendant une action ou une visée. Pendant le choix, il reste un contour fin et le compteur, pour pouvoir la toucher.
+- Pertes : `battle-wounds.mts` compare les troupes d'un état à l'autre et `ui/battle-wound-labels.mts` affiche le nombre de créatures perdues, par exemple « −3 ». Sans mort, il affiche les points de vie perdus. La vue 2D ne change pas.
+- Villes : chaque faction retrouve sa peinture détaillée, projetée sur un terrain en volume. Les plantes, stalactites et îlots en volume restent.
+- Vu dans de vrais combats en portrait et en paysage, dans un siège et dans les dix villes.
+- Vérifié sur le Mac : lint, types et 211 fichiers de tests. Les modules du lot sont couverts en entier.
+- [Contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53001217477) sur `00504eee0`, couverture épinglée.
+- Reste : publication, essai sur l'iPhone simulé.
+- `main` (`03d4c81de`) est réuni à la branche avant le contrôle complet. Il ne contenait rien de nouveau.

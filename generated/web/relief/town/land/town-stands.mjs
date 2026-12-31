@@ -13,7 +13,6 @@ const STEEP = { step: 16, most: 20 }
 const ROOM_AHEAD = 5
 const NO_ROOF = { least: 0, most: 0 }
 const YARD_DEPTH = 0.8
-const SHORE = { dry: -26, wet: 9 }
 const STRETCH = { least: 0.88, most: 1.16 }
 const TINT = { least: 0.82, most: 1.12 }
 const ROCKS = new Set(['boulder', 'crag', 'spire', 'crystals'])
@@ -67,17 +66,10 @@ function isFree({ across, along }, room, taken) {
     return aside > (other.room + room) / 2
   })
 }
-function isFit({ plant, isWet = false }, place, groundAt) {
-  const { depth, rise, pathway } = groundAt(place)
-  if (isWet) {
-    return depth > SHORE.dry && depth < SHORE.wet
-  }
-  if (depth > -SHORE.wet || pathway > 1 / 2) {
-    return false
-  }
+function isFit({ plant }, place, groundAt) {
   const across = place.across + STEEP.step
-  const beside = groundAt({ ...place, across })
-  return ROCKS.has(plant) || Math.abs(beside.rise - rise) < STEEP.most
+  const slope = Math.abs(groundAt({ ...place, across }) - groundAt(place))
+  return ROCKS.has(plant) || slope < STEEP.most
 }
 function hangOne(chance, wanted) {
   const { plant, height, hangs = NO_ROOF } = wanted
@@ -98,7 +90,7 @@ export function standsOnLand({ stands: wantedStands }, groundAt, sites, share) {
       const nearness = nearnessAt(place)
       const shown = chance(height.least, height.most) * nearness
       const ownRoom = room * nearness
-      const { rise } = groundAt(place)
+      const rise = groundAt(place)
       const standing = { ...place, plant, rise, shown }
       const hasRoom = isFree(place, ownRoom, taken)
       const isWelcome = hasRoom && isFit(wanted, place, groundAt)
