@@ -5,13 +5,9 @@ import {
   SHADOW_SHADER,
   SPARK_SHADER,
 } from './shaders/town-building-shaders.mjs'
-import {
-  GROUND_SHADER,
-  MIST_SHADER,
-  SKY_SHADER,
-} from './shaders/town-ground-shaders.mjs'
+import { MIST_SHADER, SKY_SHADER } from './shaders/town-sky-shaders.mjs'
 import { createTownBatches } from './town-batches.mjs'
-const UNITS = { noise: 0, far: 1, ground: 1, colours: 1, relief: 2, windows: 3 }
+const UNITS = { noise: 0, colours: 1, relief: 2, windows: 3 }
 const LOWEST_SUN = 0.22
 const LONGEST_SHADOW = { across: 1.5, away: 2.2 }
 const SHADOW_STRETCH = 0.55
@@ -41,30 +37,24 @@ function lastOf(items, { distance }) {
 }
 export function createTownPasses(
   graphics,
+  { land, noise },
   { heat, openness, cloudTint } = OPEN_AIR,
 ) {
   const { context, drawSquare } = graphics
   const batches = createTownBatches(context)
   const skyProgram = createProgram(context, SKY_SHADER)
-  const ground = createProgram(context, GROUND_SHADER)
   const mist = createProgram(context, MIST_SHADER)
   const shadow = createProgram(context, SHADOW_SHADER)
   const building = createProgram(context, BUILDING_SHADER)
   const spark = createProgram(context, SPARK_SHADER)
-  function start(program, land) {
+  function start(program) {
     context.useProgram(program.program)
     context.uniform3f(program.locate('u_air'), heat, openness, cloudTint)
-    readPicture(context, program, 'u_noise', UNITS.noise, land.noise)
+    readPicture(context, program, 'u_noise', UNITS.noise, noise)
   }
-  function drawLand(land) {
+  function drawSky() {
     context.disable(context.BLEND)
-    start(skyProgram, land)
-    readPicture(context, skyProgram, 'u_far', UNITS.far, land.far)
-    drawSquare()
-    context.enable(context.BLEND)
-    context.blendFunc(context.ONE, context.ONE_MINUS_SRC_ALPHA)
-    start(ground, land)
-    readPicture(context, ground, 'u_ground', UNITS.ground, land.ground)
+    start(skyProgram)
     drawSquare()
   }
   function readTown(program, town) {
@@ -72,41 +62,42 @@ export function createTownPasses(
     readPicture(context, program, 'u_colours', UNITS.colours, town.colours)
     context.uniform2f(program.locate('u_atlasSize'), width, height)
   }
-  function drawShadows({ scene }, pictures) {
-    start(shadow, pictures.land)
-    readTown(shadow, pictures.town)
+  function drawShadows({ scene }, town) {
+    start(shadow)
+    readTown(shadow, town)
     context.uniform3f(shadow.locate('u_cast'), ...shadowCast(scene.light))
     batches.drawItems(0, scene.items.length)
   }
-  function drawMist(shown, land) {
+  function drawMist(shown) {
     const { distance, height, strength } = shown
-    start(mist, land)
+    start(mist)
     context.uniform4f(mist.locate('u_mist'), distance, height, strength, 0)
     drawSquare()
   }
-  function drawItems(first, last, { land, town }) {
+  function drawItems(first, last, town) {
     if (last > first) {
-      start(building, land)
+      start(building)
       readTown(building, town)
       readPicture(context, building, 'u_relief', UNITS.relief, town.relief)
       readPicture(context, building, 'u_windows', UNITS.windows, town.windows)
       batches.drawItems(first, last - first)
     }
   }
-  return (target, frame, pictures, sparks) => {
+  return (target, frame, town, sparks) => {
     const { items } = frame.scene
     let drawn = 0
     batches.fill(frame)
     drawInto(context, target)
-    drawLand(pictures.land)
-    drawShadows(frame, pictures)
+    drawSky()
+    land.draw()
+    drawShadows(frame, town)
     for (const shown of MISTS) {
       const last = lastOf(items, shown)
-      drawItems(drawn, last, pictures)
-      drawMist(shown, pictures.land)
+      drawItems(drawn, last, town)
+      drawMist(shown)
       drawn = last
     }
-    drawItems(drawn, items.length, pictures)
+    drawItems(drawn, items.length, town)
     context.useProgram(spark.program)
     context.uniform1f(spark.locate('u_height'), target.height)
     batches.drawSparks(sparks)

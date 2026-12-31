@@ -1,12 +1,27 @@
 export const RAMPART_SCENERY = {
   sites: {
-    mageGuild1: { middle: 135, foot: 232, scale: 1.48 },
-    fort: { middle: 560, foot: 345, scale: 2.4 },
+    mageGuild1: {
+      middle: 135,
+      foot: 232,
+      distanceFoot: 292,
+      scale: 1.48,
+    },
+    fort: {
+      middle: 560,
+      foot: 345,
+      distanceFoot: 389,
+      scale: 2.4,
+    },
     dwellingLvl7: { middle: 850, foot: 425, scale: 0.91 },
     dwellingLvl6: { middle: 330, foot: 428, scale: 1.05 },
     dwellingLvl5: { middle: 455, foot: 660, scale: 1.05 },
     tavern: { middle: 172, foot: 665, scale: 2.25 },
-    villageHall: { middle: 765, foot: 672, scale: 1.37 },
+    villageHall: {
+      middle: 765,
+      foot: 672,
+      distanceFoot: 694,
+      scale: 1.37,
+    },
     dwellingLvl4: { middle: 158, foot: 910, scale: 1.26 },
     dwellingLvl2: { middle: 848, foot: 910, scale: 2.36 },
     dwellingLvl3: { middle: 500, foot: 920, scale: 1.93 },

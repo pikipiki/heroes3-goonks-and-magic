@@ -1,4 +1,3 @@
-import { required } from '../../required-value.mjs'
 import { LAND_MATERIALS } from './land-pack.mjs'
 import { drawMaterial } from './material-pictures.mjs'
 import { MATERIAL_SIZE } from './paper.mjs'
@@ -8,21 +7,18 @@ const SOLID = 200
 const CLEAR = 40
 const CLEAR_LEVEL = 0.8
 function fillClearPixels({ data: pixels }) {
+  const levels = new DataView(pixels.buffer)
   let total = 0
   let count = 0
   for (let start = 0; start < pixels.length; start += CHANNELS) {
-    const [level = 0, , , opacity = 0] = pixels.subarray(
-      start,
-      start + CHANNELS,
-    )
-    if (opacity > SOLID) {
-      total += level
+    if (levels.getUint8(start + CHANNELS - 1) > SOLID) {
+      total += levels.getUint8(start)
       count += 1
     }
   }
   const edge = (total / Math.max(1, count)) * CLEAR_LEVEL
   for (let start = 0; start < pixels.length; start += CHANNELS) {
-    const opacity = required(pixels[start + CHANNELS - 1], 'opacity')
+    const opacity = levels.getUint8(start + CHANNELS - 1)
     if (opacity < CLEAR) {
       pixels.fill(edge, start, start + CHANNELS - 1)
     }

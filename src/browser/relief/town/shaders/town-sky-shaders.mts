@@ -1,0 +1,70 @@
+import { SCENE_HEADER } from '../../graphics/shaders/scene-shader.mjs'
+import { TOWN_AIR } from './town-air.mjs'
+import type { ShaderSource } from '../../contracts/graphics.types.mjs'
+
+const SKY_VERTEX = `${SCENE_HEADER}
+layout(location = 0) in vec2 a_corner;
+out vec2 v_view;
+void main() {
+  vec2 corner = a_corner * 2. - 1.;
+  v_view = (corner - u_lens.zw) / u_lens.xy;
+  gl_Position = vec4(corner, 0., 1.);
+}`
+
+const SKY_FRAGMENT = `${SCENE_HEADER}${TOWN_AIR}
+in vec2 v_view;
+out vec4 o_colour;
+
+vec3 stars(float cloud) {
+  vec2 grid = v_view * 120.;
+  float chance = fract(sin(dot(floor(grid), vec2(12.98, 78.23))) * 43758.5);
+  float point = smoothstep(.14, .02, length(fract(grid) - .5)) * step(.93, chance);
+  float twinkle = (.6 + .4 * sin(TIME * 2. + chance * 900.)) * fract(chance * 91.);
+  return vec3(1.2, 1.35, 1.7) * point * twinkle * max(NIGHT - .35, 0.) * 2.4 * (1. - cloud);
+}
+
+void main() {
+  float cloud;
+  vec3 colour = skyColour(v_view, cloud);
+  float towardsSun = max(dot(normalize(vec3(v_view, 1.)), u_sun.xyz), 0.);
+  float disc = smoothstep(.99955, .9998, towardsSun) * mix(12., 5., NIGHT);
+  float glow = pow(towardsSun, 700.) * .9 + pow(towardsSun, 40.) * .22;
+  vec3 lights = u_sunColour.rgb * (disc + glow) * (1. - cloud * .7) + stars(cloud);
+  colour += lights * u_air.y;
+  o_colour = vec4(colour, 1.);
+}`
+
+const MIST_VERTEX = `${SCENE_HEADER}
+layout(location = 0) in vec2 a_corner;
+uniform vec4 u_mist;
+out vec2 v_corner;
+out vec3 v_point;
+void main() {
+  v_corner = a_corner;
+  v_point = vec3((a_corner.x * 2. - 1.) * u_mist.x * 1.4, a_corner.y * u_mist.y, u_mist.x);
+  gl_Position = toScreen(v_point);
+}`
+
+const MIST_FRAGMENT = `${SCENE_HEADER}${TOWN_AIR}
+in vec2 v_corner;
+in vec3 v_point;
+out vec4 o_colour;
+uniform vec4 u_mist;
+void main() {
+  vec2 place = v_point.xy / u_mist.x;
+  float slow = texture(u_noise, place * vec2(.55, 1.4) + vec2(TIME * .004, 0.)).b;
+  float fast = texture(u_noise, place * vec2(1.7, 3.4) - vec2(TIME * .007, 0.)).b;
+  float edge = smoothstep(0., .35, v_corner.y) * smoothstep(1., .35, v_corner.y);
+  float share = smoothstep(.3, .78, slow * .6 + fast * .4) * edge * u_mist.z;
+  o_colour = vec4((u_hazeColour.rgb * HAZE_LIGHT + u_sunColour.rgb * .1) * share, share);
+}`
+
+export const SKY_SHADER: ShaderSource = {
+  vertex: SKY_VERTEX,
+  fragment: SKY_FRAGMENT,
+}
+
+export const MIST_SHADER: ShaderSource = {
+  vertex: MIST_VERTEX,
+  fragment: MIST_FRAGMENT,
+}

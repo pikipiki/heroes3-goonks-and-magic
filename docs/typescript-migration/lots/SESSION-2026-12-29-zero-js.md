@@ -4132,6 +4132,28 @@ la couverture 52890959507 de `be1166b5c`. Les références de couverture Pages s
 - Couverture complétée : annulation, tir, siège en paysage, caméra retournée et
   formes du décor. La caméra tourne bien dans une vraie partie en portrait.
 
+## Un décor en volume pour chaque ville 3D
+
+- Demande de Franky du 31 décembre : chaque faction doit avoir son propre fond en
+  3D. Avant ce lot, les dix villes partageaient le même terrain, en couleurs
+  différentes.
+- Delta : `relief/town/land/` fabrique un vrai terrain, avec ses plantes, son eau
+  ou sa lave et ses ombres. `relief/town/lands/` décrit les dix décors, un fichier
+  par faction. Le terrain passe sous chaque bâtiment et aucune plante ne se place
+  devant.
+- La ville charge quatre images au lieu de sept à neuf. `land.png`,
+  `far-shape.png`, `backdrop.webp` et `far.webp` de `web/relief/` ne servent plus
+  au jeu. Ils restent en place : les retirer est une décision à part.
+- Les modules communs `nature/land-drawing`, `sun-picture` et `material-texture`
+  acceptent les plantes répétées. Le combat les appelle comme avant.
+- Contrôles locaux : style, types, tests, modules de ville à 100 %.
+- Reste : relecture, réunion avec le lot du combat, contrôle complet, essai sur un
+  vrai téléphone.
+- Siège : un mur s’efface aussi devant une troupe en attente qu’il cache à plus
+  de moitié. Avant, seules les troupes qui jouaient restaient visibles.
+- Combat complet joué en portrait, en paysage et en siège : l’unité arrive à la
+  place montrée par la silhouette transparente.
+
 ## Réunion de la 3D avec les 150 conversions
 
 - La branche de la 3D reprend `main` à `e454b4a2f` : 150 conversions et
@@ -4141,6 +4163,5 @@ la couverture 52890959507 de `be1166b5c`. Les références de couverture Pages s
   obstacles n’a jamais été publiée et sort de la version finale.
 - Vraies parties en portrait et en paysage : la place montrée par l’unité
   transparente est celle où elle arrive, pour une troupe d’une case et de deux.
-- Reste : même essai en siège, villes propres à chaque faction, contrôle complet,
-  puis pull request.
+- Reste : contrôle complet, puis pull request.
 - Prochaine action : contrôle complet de la réunion sur GitHub.

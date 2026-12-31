@@ -13,7 +13,7 @@ const PLAIN_LOOK = {
 }
 const MIRRORED_FROM = -0.05
 const FADED = 0.22
-const COVERED_SHARE = 0.12
+export const COVERED_SHARE = 0.12
 const FADE_SPEED = 9
 export function isMirrored({ right }) {
   return right[0] < MIRRORED_FROM
@@ -33,13 +33,13 @@ export function troopBox({ foot, area }, camera) {
   const bottom = upper + area.h * downScale
   return { left, right, top: upper, bottom, distance }
 }
-export function isCovering(cover, hidden) {
+export function isCovering(cover, hidden, coveredShare = COVERED_SHARE) {
   const across =
     Math.min(cover.right, hidden.right) - Math.max(cover.left, hidden.left)
   const down =
     Math.min(cover.bottom, hidden.bottom) - Math.max(cover.top, hidden.top)
-  const isWide = across > (hidden.right - hidden.left) * COVERED_SHARE
-  const isHigh = down > (hidden.bottom - hidden.top) * COVERED_SHARE
+  const isWide = across > (hidden.right - hidden.left) * coveredShare
+  const isHigh = down > (hidden.bottom - hidden.top) * coveredShare
   const isInFront = cover.distance < hidden.distance
   return isInFront && isWide && isHigh
 }
