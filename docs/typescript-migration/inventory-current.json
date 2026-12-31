@@ -3574,11 +3574,6 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
-  "generated/web/town-relief-host.mjs": {
-    "evidence": "src/browser/town-relief-host.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
   "generated/web/town-relief.mjs": {
     "evidence": "src/browser/town-relief.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -7044,12 +7039,6 @@
   "src/browser/town-recruitment.mts": {
     "control": "emitted",
     "evidence": "tests/quality/town-views.dom.test.mjs",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/town-relief-host.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/relief-*.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -23151,5 +23140,277 @@
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
+  },
+  "generated/web/battle-relief-marks.mjs": {
+    "evidence": "src/browser/battle-relief-marks.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-relief.mjs": {
+    "evidence": "src/browser/battle-relief.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-vertical-sprites.mjs": {
+    "evidence": "src/browser/battle-vertical-sprites.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief-host.mjs": {
+    "evidence": "src/browser/relief-host.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/battle/battle-camera.mjs": {
+    "evidence": "src/browser/relief/battle/battle-camera.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/battle/battle-light.mjs": {
+    "evidence": "src/browser/relief/battle/battle-light.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/battle/battle-painter.mjs": {
+    "evidence": "src/browser/relief/battle/battle-painter.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/battle/battle-passes.mjs": {
+    "evidence": "src/browser/relief/battle/battle-passes.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/battle/battle-placement.mjs": {
+    "evidence": "src/browser/relief/battle/battle-placement.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/battle/battle-space.mjs": {
+    "evidence": "src/browser/relief/battle/battle-space.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/battle/battle-troops.mjs": {
+    "evidence": "src/browser/relief/battle/battle-troops.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/battle/live-texture.mjs": {
+    "evidence": "src/browser/relief/battle/live-texture.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/battle/relief-battle.mjs": {
+    "evidence": "src/browser/relief/battle/relief-battle.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/battle/shaders/battle-air.mjs": {
+    "evidence": "src/browser/relief/battle/shaders/battle-air.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/battle/shaders/battle-ground-shaders.mjs": {
+    "evidence": "src/browser/relief/battle/shaders/battle-ground-shaders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/battle/shaders/battle-troop-shaders.mjs": {
+    "evidence": "src/browser/relief/battle/shaders/battle-troop-shaders.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/battle/troop-list.mjs": {
+    "evidence": "src/browser/relief/battle/troop-list.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/battle-relief-marks.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-relief.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-vertical-sprites.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief-host.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/battle/battle-camera.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/battle/battle-light.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/battle/battle-painter.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/battle/battle-passes.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/battle/battle-placement.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/battle/battle-space.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/battle/battle-troops.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/battle/live-texture.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/battle/relief-battle.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/battle/shaders/battle-air.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/battle/shaders/battle-ground-shaders.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/battle/shaders/battle-troop-shaders.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/battle/troop-list.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "tests/quality/battle-relief.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-battle-scene.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-battle.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief/battle-fixtures.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "generated/web/battle-relief-reading.mjs": {
+    "evidence": "src/browser/battle-relief-reading.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-relief-zoom.mjs": {
+    "evidence": "src/browser/battle-relief-zoom.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/battle-vertical-flat.mjs": {
+    "evidence": "src/browser/battle-vertical-flat.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/battle-relief-reading.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-relief-zoom.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/battle-vertical-flat.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "tests/quality/battle-relief-zoom.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/battle-vertical-relief.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "generated/web/relief/town/sceneries/goonk-scenery.mjs": {
+    "evidence": "src/browser/relief/town/sceneries/goonk-scenery.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/sheets/goonk-sheet.mjs": {
+    "evidence": "src/browser/relief/town/sheets/goonk-sheet.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/town/sceneries/goonk-scenery.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/sheets/goonk-sheet.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
   }
 }

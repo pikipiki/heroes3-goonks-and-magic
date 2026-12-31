@@ -1,0 +1,83 @@
+import type { PixelSize, ReliefLeave } from './graphics.types.mjs'
+import type {
+  CameraFrame,
+  PictureArea,
+  ReliefQuality,
+  ScreenPoint,
+} from './relief.types.mjs'
+
+export interface BattleTroop {
+  readonly name: string
+  readonly foot: ScreenPoint
+  readonly area: PictureArea
+  readonly tile: ScreenPoint
+}
+
+export interface LivePicture {
+  readonly picture: HTMLCanvasElement | ImageData
+  readonly version: unknown
+}
+
+export interface BattleZoom extends ScreenPoint {
+  readonly scale: number
+}
+
+export interface BattleReading {
+  readonly troops: readonly BattleTroop[]
+  readonly kept: readonly string[]
+  readonly weekday: number
+  readonly zoom: BattleZoom
+  readonly landscape: LivePicture
+  readonly obstacles: LivePicture
+  readonly marks: LivePicture
+  readonly creatures: LivePicture
+  readonly effects: LivePicture | undefined
+  readonly effectPixels: ImageData | undefined
+}
+
+export interface ShownTroop {
+  readonly troop: BattleTroop
+  readonly opacity: number
+}
+
+export interface BattleCameraView {
+  readonly aspect: number
+  readonly lean: ScreenPoint
+  readonly zoom: BattleZoom
+}
+
+export interface BattleArea {
+  readonly name: string
+  readonly left: number
+  readonly right: number
+  readonly top: number
+  readonly bottom: number
+}
+
+export interface BattlePlacement {
+  readonly scale: number
+  readonly left: number
+  readonly top: number
+  readonly project: (point: ScreenPoint) => ScreenPoint
+  readonly unproject: (point: ScreenPoint) => ScreenPoint
+  readonly areas: readonly BattleArea[]
+}
+
+export interface ReliefBattleOptions {
+  readonly host: HTMLElement
+  readonly quality: ReliefQuality
+  readonly read: () => BattleReading | undefined
+  readonly onShown: (isShown: boolean) => void
+  readonly onLeave: (reason: ReliefLeave) => void
+}
+
+export interface ReliefBattle {
+  readonly place: (
+    troops: readonly BattleTroop[],
+    size: PixelSize,
+  ) => BattlePlacement | undefined
+  readonly isReady: () => boolean
+  readonly wake: () => void
+  readonly rest: () => void
+  readonly close: () => void
+}

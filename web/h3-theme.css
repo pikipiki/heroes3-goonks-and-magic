@@ -71,6 +71,9 @@
 .town-relief{position:absolute;left:0;top:0;overflow:hidden}
 .town-relief--late{animation:town-relief-appear 240ms ease-out}
 @keyframes town-relief-appear{from{opacity:.2}}
+.battle-relief{position:absolute;left:0;top:0;overflow:hidden}
+.battle-relief--late{animation:town-relief-appear 240ms ease-out}
+#mobile-app[data-mode=battle] .battle-relief+#mobile-scene{position:relative;background:transparent}
 .relief-canvas{display:block;width:100%;height:100%;touch-action:none}
 #mobile-app[data-town-view=relief] .town-building-hit{touch-action:none}
 #mobile-app .town-building-hit{position:absolute;pointer-events:auto;min-height:44px;min-width:44px;padding:0;border:0;border-image:none;border-radius:0;background:transparent;box-shadow:none;text-shadow:none;touch-action:manipulation}

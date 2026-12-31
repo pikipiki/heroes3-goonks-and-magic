@@ -39,7 +39,9 @@ export function byDistance(first, second) {
 }
 export function placeBuilding(building, { sites }, areas) {
   const site = sites[building.site]
-  const area = areas[building.artKey.replace(EIGHTH_UPGRADE, EIGHTH_DWELLING)]
+  const { artKey } = building
+  const area =
+    areas[artKey] ?? areas[artKey.replace(EIGHTH_UPGRADE, EIGHTH_DWELLING)]
   return site && area && itemAt(building, site, area)
 }
 export function planTown(buildings, scenery, areas) {

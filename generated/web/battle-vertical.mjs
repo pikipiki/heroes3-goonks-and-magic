@@ -1,22 +1,20 @@
-import { siegePictures } from './engine/engine-pictures.mjs'
 import { paintBattleAction } from './battle-director.mjs'
 import { battleGuidance } from './battle-guidance.mjs'
+import { createBattleRelief } from './battle-relief.mjs'
+import { paintSiegeTargets } from './battle-siege.mjs'
+import { paintFlatBattle } from './battle-vertical-flat.mjs'
 import {
-  paintSiegeTargets,
-  paintVerticalFortifications,
-} from './battle-siege.mjs'
-import {
-  animatedBattlePosition,
   pickVerticalUnit,
   verticalBattleGeometry,
 } from './battle-vertical-geometry.mjs'
-import { createVerticalGrid } from './battle-vertical-grid.mjs'
 import {
-  paintActiveStack,
-  paintCounter,
-  paintSelection,
-  paintTargetMarkers,
-} from './battle-vertical-marks.mjs'
+  followSprites,
+  forgetSprites,
+  placeSprites,
+  projectSprites,
+} from './battle-vertical-sprites.mjs'
+import { createVerticalGrid } from './battle-vertical-grid.mjs'
+import { paintCounter, paintTargetMarkers } from './battle-vertical-marks.mjs'
 import { paintEnemyLosses } from './ui/battle-losses.mjs'
 export {
   animatedBattlePosition,
@@ -24,95 +22,11 @@ export {
   verticalBattleGeometry,
 } from './battle-vertical-geometry.mjs'
 const grid = createVerticalGrid()
-const poses = new Map()
-let previousBounds = null
-let lastTime = 0
+const battleRelief = createBattleRelief()
 export function resetVerticalBattle() {
-  previousBounds = null
-  poses.clear()
-  lastTime = 0
+  forgetSprites()
   grid.reset()
-}
-const positionOf = ({ from, target, time, duration }, now) =>
-  animatedBattlePosition(from, target, now - time, duration)
-function followSprites(sprites, ids, now) {
-  if (sprites === previousBounds) return
-  const present = new Set(sprites.map((bounds) => bounds.stackId))
-  for (const stackId of poses.keys())
-    if (!present.has(stackId)) poses.delete(stackId)
-  const duration = Math.max(25, Math.min(100, now - lastTime || 50))
-  for (const bounds of sprites) {
-    if (bounds.w <= 0 || bounds.h <= 0 || !ids.has(bounds.stackId)) continue
-    const known = poses.get(bounds.stackId)
-    const target = { x: bounds.renderX, y: bounds.renderY }
-    const from = known ? positionOf(known, now) : target
-    poses.set(bounds.stackId, { bounds, from, target, time: now, duration })
-  }
-  previousBounds = sprites
-  lastTime = now
-}
-function shownSprites({ battleUnits }, ids, project, now) {
-  const units = new Map((battleUnits || []).map((unit) => [unit.stackId, unit]))
-  return [...poses.values()]
-    .flatMap((pose) => {
-      const { bounds } = pose
-      const index = ids.get(bounds.stackId)
-      if (index === undefined) return []
-      const point = project(positionOf(pose, now))
-      return [{ bounds, index, point, unit: units.get(bounds.stackId) }]
-    })
-    .sort((first, second) => first.point.y - second.point.y)
-}
-function paintBackdrop(ctx, backdrop, width, height) {
-  const ratio = Math.max(width / backdrop.width, height / backdrop.height)
-  const shownWidth = backdrop.width * ratio
-  const shownHeight = backdrop.height * ratio
-  ctx.drawImage(
-    backdrop,
-    (width - shownWidth) / 2,
-    (height - shownHeight) / 2,
-    shownWidth,
-    shownHeight,
-  )
-}
-function paintPlane(ctx, image, { scale, left, top }) {
-  ctx.save()
-  ctx.transform(0, -scale, scale, 0, left - 66 * scale, top + 800 * scale)
-  ctx.drawImage(image, 0, 0, 800, 600)
-  ctx.restore()
-}
-function paintSprite(ctx, atlas, { bounds, point, index }, scale) {
-  const size = (Math.max(bounds.w, bounds.h) * scale * 112) / 110
-  const centerX = point.x + (bounds.x + bounds.w / 2 - bounds.renderX) * scale
-  const centerY = point.y + (bounds.y + bounds.h / 2 - bounds.renderY) * scale
-  ctx.drawImage(
-    atlas,
-    (index % 8) * 128 + 8,
-    Math.floor(index / 8) * 128 + 8,
-    112,
-    112,
-    centerX - size / 2,
-    centerY - size / 2,
-    size,
-    size,
-  )
-  return {
-    left: centerX - (bounds.w * scale) / 2,
-    right: centerX + (bounds.w * scale) / 2,
-    top: centerY - (bounds.h * scale) / 2,
-    bottom: centerY + (bounds.h * scale) / 2,
-  }
-}
-function paintSprites(ctx, atlas, sprites, activeStack, scale) {
-  const areas = []
-  for (const sprite of sprites) {
-    const { unit, point } = sprite
-    const area = paintSprite(ctx, atlas, sprite, scale)
-    if (!unit) continue
-    areas.push({ unit, ...area })
-    if (unit.stackId === activeStack) paintActiveStack(ctx, point, scale)
-  }
-  return areas
+  battleRelief.warm()
 }
 const coveredAreas = (units, counters, markers) => [
   ...units.map(({ unit, left, right, top, bottom }) => ({
@@ -133,6 +47,41 @@ const coveredAreas = (units, counters, markers) => [
     h: 2 * marker.r,
   })),
 ]
+function clearForRelief(ctx, { areas }, { battleUnits }, { width, height }) {
+  const units = new Map(
+    battleUnits?.map((unit) => [String(unit.stackId), unit]),
+  )
+  ctx.clearRect(0, 0, width, height)
+  return areas.flatMap(({ name, ...area }) => {
+    const unit = units.get(name)
+    const isAcross = area.right > 0 && area.left < width
+    const isUpright = area.bottom > 0 && area.top < height
+    const isInSight = isAcross && isUpright
+    return unit && isInSight ? [{ unit, ...area }] : []
+  })
+}
+function fightingStacks({ activeStack }, action) {
+  const targets = action?.targets?.map(({ stackId }) => stackId) ?? []
+  return [activeStack, action?.actor?.stackId, ...targets]
+}
+function spritesInSight(sprites, units) {
+  const inSight = new Set(units.map(({ unit }) => unit.stackId))
+  return sprites.filter(({ unit }) => unit && inSight.has(unit.stackId))
+}
+function paintCounters(ctx, sprites, project, { width, height }) {
+  return sprites.flatMap(({ unit, point }) =>
+    unit
+      ? [paintCounter(ctx, unit, project?.(unit) ?? point, width, height)]
+      : [],
+  )
+}
+function pickNothing() {
+  return undefined
+}
+function waitingGeometry(geometry) {
+  const empty = { units: [], markers: [], pick: pickNothing }
+  return { ...geometry, ...empty }
+}
 export function paintVerticalBattle(
   ctx,
   width,
@@ -148,9 +97,25 @@ export function paintVerticalBattle(
   if (!planes?.ground || !atlas || !ids || !bounds?.length) return null
   const now = performance.now()
   followSprites(bounds, ids, now)
-  const geometry = verticalBattleGeometry(width, height)
+  const flat = verticalBattleGeometry(width, height)
+  const placed = placeSprites(state, ids, now)
+  const relief = battleRelief.follow({
+    scene: ctx.canvas,
+    width,
+    height,
+    state,
+    selected,
+    planes,
+    atlas,
+    atlasVersion: bounds,
+    sprites: placed,
+    isActing: state.battleCamera?.active === true,
+    fighting: fightingStacks(state, tracking),
+  })
+  if (relief.view === 'loading') return waitingGeometry(flat)
+  const geometry = relief.view === 'relief' ? relief.placement : flat
   const { scale, project } = geometry
-  const siege = siegePictures()
+  const sprites = projectSprites(placed, project)
   const field = {
     project,
     scale,
@@ -160,40 +125,29 @@ export function paintVerticalBattle(
     h: height / scale,
   }
   const guidance = battleGuidance(state)
+  const isMoving = state.animating || relief.view === 'relief'
   ctx.save()
-  ctx.fillStyle = '#26351b'
-  ctx.fillRect(0, 0, width, height)
-  if (planes.background) paintBackdrop(ctx, planes.background, width, height)
-  paintPlane(ctx, planes.ground, geometry)
-  paintVerticalFortifications(
-    ctx,
-    state,
-    project,
-    scale,
-    siege.atlas,
-    siege.pieces,
-  )
-  grid.paint(ctx, width, height, state, project)
-  paintSelection(ctx, state, selected, project)
-  const sprites = shownSprites(state, ids, project, now)
-  const units = paintSprites(ctx, atlas, sprites, state.activeStack, scale)
-  if (planes.effects) paintPlane(ctx, planes.effects, geometry)
+  const units =
+    relief.view === 'relief'
+      ? clearForRelief(ctx, relief.placement, state, { width, height })
+      : paintFlatBattle(ctx, { width, height }, flat, {
+          state,
+          selected,
+          planes,
+          ground: planes.ground,
+          atlas,
+          sprites,
+          grid,
+        })
   paintBattleAction(ctx, tracking, field)
   const markers = paintTargetMarkers(ctx, guidance, geometry)
   paintSiegeTargets(ctx, state, project)
-  const counters = sprites.flatMap(({ unit, point }) =>
-    unit
-      ? [
-          paintCounter(
-            ctx,
-            unit,
-            state.animating ? point : project(unit),
-            width,
-            height,
-          ),
-        ]
-      : [],
-  )
+  const counted =
+    relief.view === 'relief' ? spritesInSight(sprites, units) : sprites
+  const counters = paintCounters(ctx, counted, isMoving ? undefined : project, {
+    width,
+    height,
+  })
   paintEnemyLosses(ctx, state, field, {
     occlusion: coveredAreas(units, counters, markers),
     counters,

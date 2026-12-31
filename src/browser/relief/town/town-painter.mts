@@ -30,6 +30,7 @@ import type {
 } from '../contracts/relief.types.mjs'
 import type { TownReading, TownScene } from '../contracts/town.types.mjs'
 
+const HALLS: ReadonlySet<string> = new Set(['villageHall', 'hall'])
 const SHARP_SPAN = 0.42
 const SUN_DISTANCE = 1e6
 const HIDDEN_SUN: ScreenPoint = { x: 0.1, y: 1.25 }
@@ -43,7 +44,7 @@ function between(value: number, least: number, most: number): number {
 
 export function lookOf({ camera, light, items }: TownScene): FinishLook {
   const [across, upward, away] = light.towardsSun
-  const middle = items.find(({ site }) => site === 'villageHall')
+  const middle = items.find(({ site }) => HALLS.has(site))
   const target = middle?.place ?? [0, 0, SUN_DISTANCE]
   const sharpPoint = projectPoint([0, 0, target[2]], camera)
   const sunPoint = projectPoint(

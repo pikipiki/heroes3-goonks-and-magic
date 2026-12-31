@@ -2,6 +2,8 @@ import { existsSync } from 'node:fs'
 
 import { describe, expect, it } from 'vitest'
 
+import { TOWN_SITES } from '../../web/town-portrait-sites.mjs'
+import { buildingSizes } from '../../generated/web/town-building-sizes.mjs'
 import { TOWN_MODELS } from '../../generated/web/relief/town/town-models.mjs'
 import { townBuildingArt } from '../../generated/web/town/building-art.mjs'
 
@@ -21,7 +23,7 @@ interface CheckedModel {
 
 const PICTURE = { width: 1024, height: 1536 }
 const MODELS: Named<CheckedModel> = TOWN_MODELS
-const DRAWINGS: Named<object> = townBuildingArt
+const DRAWINGS: Named<object> = { ...townBuildingArt, goonk: buildingSizes }
 const TOWNS = Object.entries(MODELS)
 const FAMILIES = new Map([
   ['citadel', 'fort'],
@@ -39,6 +41,30 @@ const PICTURES = [
   'far-shape.png',
 ]
 
+const GOONK_SITES = new Map<string, string>()
+
+for (const [site, variants] of TOWN_SITES) {
+  for (const variant of variants) {
+    GOONK_SITES.set(variant, site)
+  }
+}
+
+function drawingsOf(faction: string): readonly string[] {
+  const names = Object.keys(DRAWINGS[faction] ?? {})
+
+  if (faction === 'goonk') {
+    return names.filter((name) => GOONK_SITES.has(name))
+  }
+
+  return [...names, 'dwellingLvl8']
+}
+
+function placeOf(faction: string, building: string): string {
+  const goonkSite = GOONK_SITES.get(building) ?? building
+
+  return faction === 'goonk' ? goonkSite : siteOf(building)
+}
+
 function siteOf(artKey: string): string {
   const dwelling = artKey.replace(/Up2?(Lvl\d)B?$/, '$1')
   const building = dwelling.replace(/^mageGuild\d$/, 'mageGuild1')
@@ -48,11 +74,11 @@ function siteOf(artKey: string): string {
 
 describe.each(TOWNS)('the 3D view of %s', (faction, { scenery, sheet }) => {
   const { sites, lamps, smoke } = scenery
-  const buildings = [...Object.keys(DRAWINGS[faction] ?? {}), 'dwellingLvl8']
+  const buildings = drawingsOf(faction)
 
   it('has a picture and a place for every building of the town', () => {
     const lost = buildings.filter((building) => {
-      return !sheet.areas[building] || !sites[siteOf(building)]
+      return !sheet.areas[building] || !sites[placeOf(faction, building)]
     })
 
     expect(buildings.length).toBeGreaterThan(1)

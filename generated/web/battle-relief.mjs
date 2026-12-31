@@ -1,0 +1,126 @@
+import { createBattleReliefMarks } from './battle-relief-marks.mjs'
+import {
+  battlePicturesOf,
+  troopOf,
+  weekdayOf,
+} from './battle-relief-reading.mjs'
+import { createBattleZoom } from './battle-relief-zoom.mjs'
+import {
+  RELIEF_PREFERENCE_EVENT,
+  reliefPreferences,
+  reliefQualityIn,
+} from './relief-preferences.mjs'
+import { createReliefHost } from './relief-host.mjs'
+const LONGEST_WAIT = 1500
+const FORGOTTEN_AFTER = 20
+const HOST_NAME = 'battle'
+function loadBattles() {
+  return import('./relief/battle/relief-battle.mjs')
+}
+function showsFighters({ width, height, fighting }, { areas }) {
+  const names = new Set(fighting.map(String))
+  const fighters = areas.filter(({ name }) => names.has(name))
+  return fighters.every(({ left, right, top: upper, bottom }) => {
+    const isAcross = left >= 0 && right <= width
+    const isUpright = upper >= 0 && bottom <= height
+    return isAcross && isUpright
+  })
+}
+function createOpeningWait() {
+  let since
+  function forget() {
+    since = undefined
+  }
+  function next() {
+    const moment = performance.now()
+    since ??= moment
+    const view = moment - since < LONGEST_WAIT ? 'loading' : 'flat'
+    return { view }
+  }
+  return { forget, next }
+}
+function createOpening(load) {
+  return async (request, { isWanted, ...place }) => {
+    const { openReliefBattle } = await load()
+    return isWanted() ? openReliefBattle({ ...request, ...place }) : undefined
+  }
+}
+export function createBattleRelief(load = loadBattles) {
+  let quality = reliefQualityIn(reliefPreferences(), 'battle')
+  const zoom = createBattleZoom()
+  let marks
+  let scene
+  let reading
+  let unseen = 0
+  const wait = createOpeningWait()
+  function read() {
+    unseen += 1
+    if (unseen > FORGOTTEN_AFTER) {
+      queueMicrotask(host.rest)
+      return undefined
+    }
+    return reading
+  }
+  function onFailure() {
+    quality = undefined
+  }
+  function attach(element) {
+    scene?.before(element)
+  }
+  function onView(view) {
+    if (view === 'none') {
+      reading = undefined
+    }
+  }
+  const host = createReliefHost({
+    className: 'battle-relief',
+    attach,
+    open: createOpening(load),
+    onView,
+    onFailure,
+  })
+  function changePreference() {
+    quality = reliefQualityIn(reliefPreferences(), 'battle')
+    host.close()
+  }
+  globalThis.window?.addEventListener(RELIEF_PREFERENCE_EVENT, changePreference)
+  function warm() {
+    wait.forget()
+    zoom.reset()
+    if (quality) {
+      host.prepare(HOST_NAME, { quality, read })
+    }
+  }
+  function follow(view) {
+    const pictures = battlePicturesOf(view)
+    if (!quality || !pictures) {
+      host.rest()
+      return { view: 'flat' }
+    }
+    const troops = view.sprites.map(troopOf)
+    marks ??= createBattleReliefMarks()
+    scene = view.scene
+    zoom.follow(scene)
+    reading = {
+      ...pictures,
+      troops,
+      kept: view.fighting.map(String),
+      weekday: weekdayOf(view),
+      marks: marks(view.state, view.selected),
+      zoom: zoom.next(),
+    }
+    unseen = 0
+    host.prepare(HOST_NAME, { quality, read })
+    host.show(view.width, view.height)
+    const placement = host.shownView()?.place(troops, view)
+    if (!placement) {
+      return wait.next()
+    }
+    wait.forget()
+    if (view.isActing && !showsFighters(view, placement)) {
+      zoom.showWhole()
+    }
+    return { view: 'relief', placement }
+  }
+  return { warm, follow }
+}

@@ -15,6 +15,7 @@ import { loadTownPictures } from './town-pictures.mjs'
 import { lampsOf, planTown } from './town-plan.mjs'
 import { sparksOf } from './town-sparks.mjs'
 import { createLandTextures, createTownTextures } from './town-textures.mjs'
+const HALLS = new Set(['villageHall', 'hall'])
 const SHARP_SPAN = 0.42
 const SUN_DISTANCE = 1e6
 const HIDDEN_SUN = { x: 0.1, y: 1.25 }
@@ -26,7 +27,7 @@ function between(value, least, most) {
 }
 export function lookOf({ camera, light, items }) {
   const [across, upward, away] = light.towardsSun
-  const middle = items.find(({ site }) => site === 'villageHall')
+  const middle = items.find(({ site }) => HALLS.has(site))
   const target = middle?.place ?? [0, 0, SUN_DISTANCE]
   const sharpPoint = projectPoint([0, 0, target[2]], camera)
   const sunPoint = projectPoint(

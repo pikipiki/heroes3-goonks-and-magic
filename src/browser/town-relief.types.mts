@@ -37,20 +37,6 @@ export interface OpenedWindow {
   readonly mode: string
 }
 
-export interface TownReliefHostOptions {
-  readonly root: HTMLElement
-  readonly load: () => Promise<TownReliefModule>
-  readonly onFailure: () => void
-}
-
-export interface TownReliefHost {
-  readonly prepare: (request: TownReliefRequest) => boolean
-  readonly show: (width: number, height: number) => void
-  readonly rest: () => void
-  readonly close: () => void
-  readonly shownTown: () => ReliefTown | undefined
-}
-
 export type PlacedBuildings<Building> = readonly (Building & TownPlacedTarget)[]
 
 export interface TownRelief<Building extends NamedBuilding> {

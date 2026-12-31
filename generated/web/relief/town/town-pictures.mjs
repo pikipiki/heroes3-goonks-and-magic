@@ -1,4 +1,5 @@
 import { loadBitmap, openPen } from '../graphics/picture-loader.mjs'
+import { PICTURE_HEIGHT, PICTURE_WIDTH } from './town-space.mjs'
 const FAR_SIZE = { width: 1024, height: 256 }
 function loadOptional(address) {
   return address === undefined
@@ -16,7 +17,7 @@ function groundOf(portrait, backdrop) {
 }
 function upperPartOf(portrait) {
   const brush = openPen(FAR_SIZE)
-  brush.drawImage(portrait, 0, 0)
+  brush.drawImage(portrait, 0, 0, PICTURE_WIDTH, PICTURE_HEIGHT)
   return brush.canvas
 }
 export async function loadTownPictures(files) {

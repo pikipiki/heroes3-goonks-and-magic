@@ -1,0 +1,107 @@
+import { SCENE_HEADER } from '../../graphics/shaders/scene-shader.mjs'
+import { BATTLE_AIR } from './battle-air.mjs'
+const TROOP_INPUTS = `
+layout(location = 0) in vec2 a_corner;
+layout(location = 1) in vec4 a_foot;
+layout(location = 2) in vec4 a_box;
+layout(location = 3) in vec4 a_tile;
+out vec2 v_pixel;
+out float v_opacity;
+flat out vec4 v_tile;
+`
+const TROOP_VERTEX = `${SCENE_HEADER}${TROOP_INPUTS}
+out vec3 v_point;
+out float v_height;
+void main() {
+  vec2 local = a_box.xy + a_corner * a_box.zw;
+  vec3 point = a_foot.xyz + u_right.xyz * local.x + u_upward.xyz * local.y;
+  v_point = point;
+  v_height = local.y;
+  v_pixel = a_tile.xy + vec2(a_corner.x, 1. - a_corner.y) * a_tile.zw;
+  v_tile = vec4(a_tile.xy, a_tile.xy + a_tile.zw);
+  v_opacity = a_foot.w;
+  gl_Position = toScreen(point);
+}`
+const BODY = `
+uniform sampler2D u_creatures;
+uniform vec2 u_sheet;
+vec4 paintOf(vec2 pixel) {
+  return texture(u_creatures, clamp(pixel, v_tile.xy, v_tile.zw) / u_sheet);
+}
+vec4 softPaintOf(vec2 pixel) {
+  vec4 paint = paintOf(pixel + vec2(.45, .2)) + paintOf(pixel + vec2(-.45, -.2));
+  return (paint + paintOf(pixel + vec2(.2, -.45)) + paintOf(pixel + vec2(-.2, .45))) * .25;
+}
+float bodyOf(vec2 pixel) {
+  vec4 paint = paintOf(pixel);
+  float ink = max(paint.r, max(paint.g, paint.b));
+  float low = smoothstep(.66, .74, (pixel.y - v_tile.y) / (v_tile.w - v_tile.y));
+  return smoothstep(.45, .8, paint.a) * (1. - low * smoothstep(.035, .012, ink));
+}
+`
+const TROOP_FRAGMENT = `${SCENE_HEADER}${BATTLE_AIR}
+in vec2 v_pixel;
+in vec3 v_point;
+in float v_height, v_opacity;
+flat in vec4 v_tile;
+out vec4 o_colour;
+${BODY}
+void main() {
+  vec4 paint = softPaintOf(v_pixel);
+  float body = bodyOf(v_pixel) * smoothstep(.36, .68, paint.a);
+  if (body < .02) discard;
+  vec3 colour = paint.rgb / max(paint.a, .01);
+  vec3 raw = colour * colour;
+  vec2 slope = vec2(0.);
+  for (int count = 1; count < 4; count++) {
+    float reach = float(count) * 3.;
+    slope.x += bodyOf(v_pixel - vec2(reach, 0.)) - bodyOf(v_pixel + vec2(reach, 0.));
+    slope.y += bodyOf(v_pixel + vec2(0., reach)) - bodyOf(v_pixel - vec2(0., reach));
+  }
+  slope *= -.3;
+  float front = sqrt(max(.08, 1. - dot(slope, slope)));
+  vec3 facing = normalize(u_right.xyz * slope.x + u_upward.xyz * slope.y - u_forward.xyz * front);
+  float sun = smoothstep(-.35, .9, dot(facing, u_sun.xyz)) * cloudShade(v_point.xz);
+  float foot = mix(.66, 1., smoothstep(-4., 26., v_height));
+  vec3 light = u_shadeColour.rgb * (1.25 + .3 * facing.y) + u_sunColour.rgb * sun * .86;
+  light = light * foot + spellLight(v_point, facing, .3);
+  vec2 towards = vec2(sign(dot(u_sun.xyz, u_right.xyz)) * 1.6, -1.5);
+  float edge = 1. - bodyOf(v_pixel + towards);
+  colour = raw * light + u_sunColour.rgb * edge * (raw + .1) * .4;
+  float shown = body * v_opacity;
+  o_colour = vec4(colour * shown, shown);
+}`
+const SHADOW_VERTEX = `${SCENE_HEADER}${TROOP_INPUTS}
+uniform vec3 u_cast;
+void main() {
+  vec2 local = a_box.xy + a_corner * a_box.zw;
+  float height = max(local.y + 9., 0.);
+  vec3 point = a_foot.xyz + u_right.xyz * local.x;
+  point.xz += u_cast.xy * height;
+  v_pixel = a_tile.xy + vec2(a_corner.x, 1. - a_corner.y) * a_tile.zw;
+  v_tile = vec4(a_tile.xy, a_tile.xy + a_tile.zw);
+  v_opacity = a_foot.w * u_cast.z * mix(1., .55, a_corner.y);
+  gl_Position = toScreen(point);
+}`
+const SHADOW_FRAGMENT = `${SCENE_HEADER}
+in vec2 v_pixel;
+in float v_opacity;
+flat in vec4 v_tile;
+out vec4 o_colour;
+${BODY}
+void main() {
+  float shade = 0.;
+  for (int count = 0; count < 4; count++) {
+    vec2 step = vec2(count < 2 ? -1.3 : 1.3, count % 2 == 0 ? -1.3 : 1.3);
+    shade += bodyOf(v_pixel + step) * .25;
+  }
+  o_colour = vec4(vec3(0.), shade * v_opacity);
+}`
+export const TROOP_SHADER = {
+  vertex: TROOP_VERTEX,
+  fragment: TROOP_FRAGMENT,
+}
+export const TROOP_SHADOW_SHADER = {
+  vertex: SHADOW_VERTEX,
+  fragment: SHADOW_FRAGMENT,
+}

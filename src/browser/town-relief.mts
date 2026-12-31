@@ -4,7 +4,9 @@ import {
   reliefPreferences,
   reliefQualityIn,
 } from './relief-preferences.mjs'
-import { createTownReliefHost } from './town-relief-host.mjs'
+import { createReliefHost } from './relief-host.mjs'
+import { required } from './required-value.mjs'
+import type { ReliefHostPlace, ShownReliefView } from './relief-host.types.mjs'
 import type {
   NamedBuilding,
   ReliefTown,
@@ -17,6 +19,7 @@ import type {
   TownRelief,
   TownReliefModule,
   TownReliefOptions,
+  TownReliefRequest,
   TownReliefView,
 } from './town-relief.types.mjs'
 
@@ -30,6 +33,7 @@ const RELIEF_FACTIONS: ReadonlySet<string> = new Set([
   'stronghold',
   'fortress',
   'conflux',
+  'goonk',
 ])
 const LAST_TOWN = 'heroes-goonk.relief-last-town'
 const FIRST_TOWN = 'castle'
@@ -90,6 +94,27 @@ function createPlacement<Building extends NamedBuilding>(
   }
 }
 
+function announceTownView(root: HTMLElement, view: ShownReliefView): void {
+  if (view === 'none') {
+    delete root.dataset.townView
+  } else {
+    root.dataset.townView = view
+  }
+}
+
+function createOpening(
+  load: () => Promise<TownReliefModule>,
+): (
+  request: TownReliefRequest,
+  place: ReliefHostPlace,
+) => Promise<ReliefTown | undefined> {
+  return async (request, { isWanted, ...place }) => {
+    const { openReliefTown } = await load()
+
+    return isWanted() ? openReliefTown({ ...request, ...place }) : undefined
+  }
+}
+
 export function createTownRelief<Building extends NamedBuilding>({
   root,
   measure,
@@ -113,9 +138,19 @@ export function createTownRelief<Building extends NamedBuilding>({
     quality = undefined
   }
 
-  const host = createTownReliefHost({
-    root,
-    load,
+  function attach(host: HTMLElement): void {
+    required(root.querySelector('.mobile-play'), 'game area').append(host)
+  }
+
+  function onView(view: ShownReliefView): void {
+    announceTownView(root, view)
+  }
+
+  const host = createReliefHost({
+    className: 'town-relief',
+    attach,
+    open: createOpening(load),
+    onView,
     onFailure,
   })
 
@@ -133,7 +168,7 @@ export function createTownRelief<Building extends NamedBuilding>({
     }
 
     isWarm = true
-    const isReady = host.prepare({ faction, quality, read })
+    const isReady = host.prepare(faction, { faction, quality, read })
 
     return isReady ? 'ready' : 'loading'
   }
@@ -167,7 +202,7 @@ export function createTownRelief<Building extends NamedBuilding>({
     }
 
     host.show(width, height)
-    const town = host.shownTown()
+    const town = host.shownView()
 
     return town && place(town, view)
   }

@@ -4,7 +4,8 @@ import {
   reliefPreferences,
   reliefQualityIn,
 } from './relief-preferences.mjs'
-import { createTownReliefHost } from './town-relief-host.mjs'
+import { createReliefHost } from './relief-host.mjs'
+import { required } from './required-value.mjs'
 const RELIEF_FACTIONS = new Set([
   'castle',
   'rampart',
@@ -15,6 +16,7 @@ const RELIEF_FACTIONS = new Set([
   'stronghold',
   'fortress',
   'conflux',
+  'goonk',
 ])
 const LAST_TOWN = 'heroes-goonk.relief-last-town'
 const FIRST_TOWN = 'castle'
@@ -50,6 +52,19 @@ function createPlacement(measure) {
     return placed
   }
 }
+function announceTownView(root, view) {
+  if (view === 'none') {
+    delete root.dataset.townView
+  } else {
+    root.dataset.townView = view
+  }
+}
+function createOpening(load) {
+  return async (request, { isWanted, ...place }) => {
+    const { openReliefTown } = await load()
+    return isWanted() ? openReliefTown({ ...request, ...place }) : undefined
+  }
+}
 export function createTownRelief({ root, measure, load = loadTowns }) {
   const place = createPlacement(measure)
   let quality = reliefQualityIn(reliefPreferences(), 'town')
@@ -66,9 +81,17 @@ export function createTownRelief({ root, measure, load = loadTowns }) {
   function onFailure() {
     quality = undefined
   }
-  const host = createTownReliefHost({
-    root,
-    load,
+  function attach(host) {
+    required(root.querySelector('.mobile-play'), 'game area').append(host)
+  }
+  function onView(view) {
+    announceTownView(root, view)
+  }
+  const host = createReliefHost({
+    className: 'town-relief',
+    attach,
+    open: createOpening(load),
+    onView,
     onFailure,
   })
   function changePreference() {
@@ -82,7 +105,7 @@ export function createTownRelief({ root, measure, load = loadTowns }) {
       return 'flat'
     }
     isWarm = true
-    const isReady = host.prepare({ faction, quality, read })
+    const isReady = host.prepare(faction, { faction, quality, read })
     return isReady ? 'ready' : 'loading'
   }
   function warm() {
@@ -105,7 +128,7 @@ export function createTownRelief({ root, measure, load = loadTowns }) {
       localStorage.setItem(LAST_TOWN, faction)
     }
     host.show(width, height)
-    const town = host.shownTown()
+    const town = host.shownView()
     return town && place(town, view)
   }
   return {

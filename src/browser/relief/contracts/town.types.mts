@@ -79,6 +79,7 @@ export interface TownModel {
   readonly scenery: TownScenery
   readonly sheet: TownSheet
   readonly hasOwnFar: boolean
+  readonly portrait?: string
 }
 
 export interface TownReading {
