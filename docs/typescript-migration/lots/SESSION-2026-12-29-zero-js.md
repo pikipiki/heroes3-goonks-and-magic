@@ -10,6 +10,15 @@ Le seuil courant de reprise est de dix réussites sur 20.
 Si DeepSeek ne répond plus ou si le solde est vide, poursuivre directement.
 La publication du serveur du relais requiert un accord distinct.
 
+## 31 décembre 2026 — contrôle des déclarations de comparaison visuelle
+
+Le précontrôle 52967514765 a passé les tests Node puis ESLint a refusé
+deux déclarations masquées par les modules homonymes. Ajout explicite de
+`storybook-pixels.d.mts` et `visual/pixel-tolerance.d.mts` aux fichiers du
+projet qualité. TypeScript sans émission et ESLint ciblé passent en local.
+Aucune exclusion ni modification des seuils. Refaire le précontrôle des
+74 conversions puis qualifier le même commit avant de référencer la preuve.
+
 ## 31 décembre 2026 — preuve des variables de campagne
 
 Le précontrôle `52966800603` a signalé un fichier introuvable dans

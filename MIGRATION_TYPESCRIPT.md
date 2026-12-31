@@ -5,6 +5,15 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
 
+## 31 décembre 2026 — contrôle des déclarations de comparaison visuelle
+
+Le précontrôle 52967514765 a passé les tests Node puis ESLint a refusé
+deux déclarations masquées par les modules homonymes. Ajout explicite de
+`storybook-pixels.d.mts` et `visual/pixel-tolerance.d.mts` aux fichiers du
+projet qualité. TypeScript sans émission et ESLint ciblé passent en local.
+Aucune exclusion ni modification des seuils. Refaire le précontrôle des
+74 conversions puis qualifier le même commit avant de référencer la preuve.
+
 ## 31 décembre 2026 — preuve des variables de campagne
 
 Le précontrôle `52966800603` a signalé un fichier introuvable dans

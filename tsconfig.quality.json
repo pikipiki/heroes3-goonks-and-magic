@@ -33,6 +33,8 @@
   "files": [
     "tests/quality/hero-equipment-army-fixtures.d.mts",
     "tests/quality/hero-equipment-variant-fixtures.d.mts",
+    "tests/quality/storybook-pixels.d.mts",
+    "tests/quality/visual/pixel-tolerance.d.mts",
     "tests/quality/visual/stability.d.mts",
     "tests/quality/.storybook/preview.tsx",
     "tools/migration-harness/child-coverage-merge/anonymous-coverage.test.mts",
