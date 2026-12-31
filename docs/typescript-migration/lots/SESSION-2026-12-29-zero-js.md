@@ -10,6 +10,39 @@ Le seuil courant d’ouverture des vagues est de huit réussites sur 20.
 Si DeepSeek ne répond plus ou si le solde est vide, poursuivre directement.
 La publication du serveur du relais requiert un accord distinct.
 
+## 31 décembre 2026 — 43 conversions après la qualification des 150
+
+Sur `migration/p08-p09-apres-qualification-150-261231`, cinq conversions
+depuis `8e10657ae` portent à 43 les renommages vérifiés depuis
+`3f782cffc`. La branche garde **557 fichiers JavaScript actifs** dont
+37 sources, 64 outils, 446 tests et 10 prototypes. Les 1 063 fichiers
+gelés sont identiques à ceux de `24fab513d`.
+
+- Les statistiques, les évolutions des villes et la réduction des
+  dégâts magiques conservent 8 cas et 1 788 assertions Node. Le lecteur
+  vérifie les chemins relatifs et la fusion des définitions de villes.
+- La règle des textes affichés conserve 63 cas et 154 assertions.
+  Le générateur des modules conserve 16 cas et 52 assertions. Les deux
+  outils ont une couverture Vitest complète. Le contrôle direct des
+  modules produits passe, ainsi que la comparaison des traces par cas.
+  Les sorties des doubles de journalisation ont leur signature d’appel.
+- TypeScript strict, lint indexé, format et inventaire passent.
+  Les diagnostics hérités sont comparés à la source JavaScript
+  sous extension virtuelle. Les 39 suites de contrôle passent (513 cas).
+- Groupe navigateur 04, premier envoi `52918513454` terminé.
+  Trois propositions présélectionnées sur vingt, aucune intégrée ici.
+  Pour les portraits de ville, 160 comparaisons et 320 images identiques,
+  66 assertions Node et 2 432 Playwright par version. Les totaux par
+  méthode concordent mais l’ordre Playwright diffère. Le workflow G2
+  lance directement le chemin .mjs. Conserver le candidat à part.
+  Les deux autres demandent le serveur de partie natif.
+
+Suivre la correction `52922431181` et le groupe 05 déjà programmé.
+Poursuivre P08 et P09 sans renvoyer ces groupes. Ne modifier ni les
+workflows ni le registre privé ni la 3D. Le lot de 150 et le correctif
+OPFS qualifiés restent à publier après résolution du blocage des
+références de couverture Pages.
+
 ## 31 décembre 2026 — 38 conversions après la qualification des 150
 
 Sur `migration/p08-p09-apres-qualification-150-261231`, les cinq suites

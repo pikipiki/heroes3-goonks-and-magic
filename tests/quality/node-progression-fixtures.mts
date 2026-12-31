@@ -55,7 +55,87 @@ const CLASS = z.object({
 })
 const BANNER = z.object({ type: z.array(z.string()), slot: z.string() })
 
+const RESOURCES = z.record(z.string(), z.number())
+const STAT_FIELDS = z.record(z.string(), z.union([z.number(), RESOURCES]))
+const BASE_STATS = z.looseObject({ cost: z.array(z.number()) })
+const COST_ROW = z.object({
+  nativeId: z.number(),
+  sourceId: z.number(),
+  nativeKey: z.string(),
+  town: z.string(),
+  after: RESOURCES,
+  changed: z.boolean(),
+})
+const BUILDING = z.object({ cost: RESOURCES })
+const TOWN = z.object({
+  town: z.object({ buildings: z.record(z.string(), BUILDING) }),
+})
+
+const NAMES = z.array(z.string())
+const EVOLUTION = z.object({
+  town: z.string(),
+  from: z.string(),
+  to: z.string(),
+  hallId: z.number(),
+  cost: RESOURCES,
+})
+const DWELLING = z.object({
+  cost: RESOURCES,
+  upgrades: z.string(),
+  requires: NAMES,
+})
+type EvolutionChain = { at(index: -1): string } & string[]
+
+function hasEvolutionChain(value: unknown): value is EvolutionChain {
+  return NAMES.min(1).safeParse(value).success
+}
+
+const CHAIN = z.custom<EvolutionChain>(hasEvolutionChain)
+const TIER_SLOT = z.unknown()
+const FINAL_TOWN = z.object({
+  buildings: z.object({ dwellingUp3Lvl7: DWELLING }),
+  buildingsIcons: z.string(),
+  creatures: z
+    .tuple([
+      TIER_SLOT,
+      TIER_SLOT,
+      TIER_SLOT,
+      TIER_SLOT,
+      TIER_SLOT,
+      TIER_SLOT,
+      CHAIN,
+    ])
+    .rest(z.unknown()),
+  hallSlots: z.array(z.array(NAMES)),
+})
+const STACK_BONUS = z.object({ bonus: z.object({ type: z.string() }) })
+const DEFINITIONS = z.record(
+  z.string(),
+  z.object({
+    upgrades: NAMES.optional(),
+    stackExperience: z.array(STACK_BONUS).optional(),
+  }),
+)
+
 export const PROGRESSION_FIXTURES = {
+  finalEvolutions: z.object({ rows: z.array(EVOLUTION) }),
+  finalTown: z.record(z.string(), z.object({ town: FINAL_TOWN })),
+  townPack: z.object({ creatures: NAMES, objects: NAMES, factions: NAMES }),
+  townReference: z.object({
+    artifactKeys: NAMES,
+    objects: NAMES,
+    freshCreatureSourceIds: z.array(z.number()),
+    experienceProfileKeys: NAMES,
+  }),
+  townDefinitions: DEFINITIONS,
+  townArtifacts: z.record(z.string(), z.unknown()),
+  townIdentities: z.object({ creatures: z.record(z.string(), z.string()) }),
+  townExperience: z.object({ creatures: z.record(z.string(), z.unknown()) }),
+  statChanges: z.record(z.string(), STAT_FIELDS),
+  statSources: z.record(z.string(), BASE_STATS),
+  upgradePrices: z.object({ rows: z.array(COST_ROW) }),
+  townBuildings: z.record(z.string(), TOWN),
+  immunityClasses: z.record(z.string(), z.unknown()),
   progressionObjects: OBJECTS,
   troopBanners: z.record(z.string(), BANNER),
   bannerDescriptions: z.record(z.string(), z.looseObject({})),

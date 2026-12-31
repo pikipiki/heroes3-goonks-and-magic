@@ -81,16 +81,22 @@ export interface ExperienceCompileOptions {
   readonly throwOnError?: boolean
 }
 
+type SpellTiming = (2 | 3) & { readonly contract?: never }
+interface SourceMetadata {
+  readonly contract: string
+  readonly sourceCreatureId: number
+}
+
 interface ExperienceBonus {
   readonly type: string
   readonly subtype?: string
   readonly val?: number
   readonly valueType?: string
-  readonly addInfo?: unknown
+  readonly addInfo?: SpellTiming | SourceMetadata
 }
 
 interface ExperienceDefinition {
-  readonly abilities: Readonly<Record<string, ExperienceBonus | undefined>>
+  readonly abilities: Readonly<Record<string, ExperienceBonus>>
   readonly stackExperience: readonly {
     readonly bonus: ExperienceBonus
     readonly values: readonly (number | boolean)[]

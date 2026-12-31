@@ -2118,7 +2118,7 @@
       "count": 3
     }
   },
-  "tests/era-experience-magic-reduction.test.mjs": {
+  "tests/era-experience-magic-reduction.test.mts": {
     "id-length": {
       "count": 5
     }
@@ -3036,7 +3036,7 @@
       "count": 6
     }
   },
-  "tests/source35-data.test.mjs": {
+  "tests/source35-data.test.mts": {
     "id-length": {
       "count": 11
     }
@@ -3087,7 +3087,7 @@
       "count": 8
     }
   },
-  "tests/towns-stabilization.test.mjs": {
+  "tests/towns-stabilization.test.mts": {
     "id-length": {
       "count": 16
     }

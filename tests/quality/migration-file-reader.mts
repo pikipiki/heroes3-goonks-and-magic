@@ -47,7 +47,7 @@ function usesNativeJson(root: SourceFile): boolean {
   })
 }
 
-function readsHeroResource(path: Node, input: string): boolean {
+function readsRelativeResource(path: Node, input: string): boolean {
   if (
     !typescript.isNewExpression(path) ||
     path.expression.getText() !== 'URL'
@@ -71,7 +71,12 @@ function readsHeroResource(path: Node, input: string): boolean {
   }
 
   const prefix = resource.left
-  if (!typescript.isStringLiteral(prefix) || prefix.text !== '../mod/goonk/') {
+  if (!typescript.isStringLiteral(prefix)) {
+    return false
+  }
+
+  const knownRoot = prefix.text === '../mod/goonk/' || prefix.text === '../'
+  if (!knownRoot) {
     return false
   }
 
@@ -225,7 +230,7 @@ function parsesFile(body: typescript.ConciseBody, input: string): boolean {
   }
 
   if (typescript.isNewExpression(path)) {
-    return readsHeroResource(path, input)
+    return readsRelativeResource(path, input)
   }
 
   if (typescript.isIdentifier(path)) {
@@ -269,7 +274,7 @@ export function readsJsonFile(call: CallExpression): boolean {
   })
 }
 
-export function readsTranslations(call: CallExpression): boolean {
+export function readsMergedRecords(call: CallExpression): boolean {
   const method = call.expression
   if (
     !typescript.isPropertyAccessExpression(method) ||
@@ -298,6 +303,12 @@ export function readsTranslations(call: CallExpression): boolean {
 
   return (
     method.name.text === 'assign' &&
-    usesOnlyMethods(root, 'Object', ['assign', 'entries', 'keys'])
+    usesOnlyMethods(root, 'Object', [
+      'assign',
+      'entries',
+      'keys',
+      'values',
+      'hasOwn',
+    ])
   )
 }

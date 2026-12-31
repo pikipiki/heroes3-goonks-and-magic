@@ -12403,12 +12403,6 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/browser-modules.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/package.json (check:types)",
-    "owner": "quality",
-    "role": "active_tool"
-  },
   "tests/quality/browser-signal-fixtures.mts": {
     "evidence": "AST identique. Rejeu de 183 suites et 899 cas, traces d’assertions identiques en conditions appariées. 22 signaux hérités préservés.",
     "owner": "test-fixtures",
@@ -15278,12 +15272,6 @@
   "tests/quality/writing-rules.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/check-browser-signals.mjs:5 (import); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_tool"
-  },
-  "tests/quality/written-words.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/writing-rules.mjs:11 (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
   },
@@ -23952,7 +23940,7 @@
     "guardedReplay": {
       "tests": 11,
       "originalSha256": "5e858d619141121c849d0ac25fc1fa6cfd73a55d1e195c00521f7243c39f8f39",
-      "candidateSha256": "b59726309e543c0c3950275500a24377c1717e166c3768d2747561c3c94eddd6",
+      "candidateSha256": "8c6c6c44148a59190e3a70c09ab5b798e532fceee1633771072b40577261ad22",
       "assertionTraceSha256": "fe65041dd3e722d6ed43866609178d5f21ce80343109daf0e289b6a5a5563613"
     }
   },
@@ -25173,6 +25161,83 @@
       "candidateSha256": "aeb249fe73ca807217df6af438d074b2aaba19400f578f376d2c088ea4198af0",
       "tests": 4,
       "assertionTraceSha256": "9df10efb2dc0a1feb4635d8c3ab8f55d04b46ff980cb0820d3a96692a8beb9b7"
+    }
+  },
+  "tests/source35-data.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/source35-data.test.mts."
+  },
+  "tests/source35-data.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Rejeu Node, 1279 assertions identiques y compris au chargement.",
+    "javascriptPredecessor": "tests/source35-data.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "2ff1cf4b747b7ed1c68e7b18d2ba114911c411702f4b157f34f10c4b4544b2f5",
+      "candidateSha256": "f18ecaeea22916ddf62abbfd531742b0861d1e873eb5779b97ba98747e50fbb1",
+      "tests": 3,
+      "assertionTraceSha256": "573958d50788955530f166bb2d2b0d868da13f7c16bd834df408331a57566602"
+    }
+  },
+  "tests/towns-stabilization.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/towns-stabilization.test.mts."
+  },
+  "tests/towns-stabilization.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Rejeu Node, 499 assertions identiques y compris au chargement.",
+    "javascriptPredecessor": "tests/towns-stabilization.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "9ace9f0ec7671d32a4d7895a70441e741dcc2697a785e82a33f76cf36942b548",
+      "candidateSha256": "69cca98eefca843009af647cecc34eaa0f058c5ae70e16fa1242b35892592678",
+      "tests": 3,
+      "assertionTraceSha256": "49cb1aa8ad285fed9c30ddf1d2eb3ce60612e27d5181af900ae8c7fb350cdf9a"
+    }
+  },
+  "tests/era-experience-magic-reduction.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-experience-magic-reduction.test.mts."
+  },
+  "tests/era-experience-magic-reduction.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Rejeu Node, 10 assertions identiques y compris au chargement.",
+    "javascriptPredecessor": "tests/era-experience-magic-reduction.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "4157606a42339b88c422fb3ede2ec96d9a5c4b57aff97d0a9cc842e4c15ac842",
+      "candidateSha256": "607cc5a1200bf7cc9f1a5070a002a2efc44889763c76e7690fe3682c91416fa2",
+      "tests": 2,
+      "assertionTraceSha256": "4a711e91729034d7afbeec916262cc194601a2e7c4cefa45a5470454a4813e8e"
+    }
+  },
+  "tests/quality/written-words.mts": {
+    "control": "vitest",
+    "evidence": "63 tests et 154 assertions identiques, couverture Vitest complète de la règle des textes affichés.",
+    "owner": "quality",
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/written-words.mjs",
+    "guardedReplay": {
+      "originalSha256": "3ac6ea2ce394695eb6d0802de6a5b729ec95620326a6ce121de3aa8daa25dd6e",
+      "candidateSha256": "af7d6040c248fea6a10579ac211289966c3018e59bdea55bc89579745d28bc51",
+      "tests": 63,
+      "assertionTraceSha256": "c6af20e51e8683fcbee026094d5690306a2a0eefba45e3bfdaeed076617e2f2e"
+    }
+  },
+  "tests/quality/browser-modules.mts": {
+    "control": "vitest",
+    "evidence": "16 tests et 52 assertions identiques. Couverture Vitest complète du générateur et contrôle des sorties du navigateur.",
+    "owner": "quality",
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/browser-modules.mjs",
+    "guardedReplay": {
+      "originalSha256": "888f483c11abd155010f28568c4f3d0ab35a7a5dd4b5bb3ad92886a4090d03f4",
+      "candidateSha256": "1286c231ade014f528fc1956f47a44f5e80acd2d6f8fa73c6cc41e52a9032330",
+      "tests": 63,
+      "assertionTraceSha256": "3d6c2c9ea2fb37568e62f731f928b0f28a5e3cde799cf63271f1dd63559259ed"
     }
   }
 }

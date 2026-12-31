@@ -202,3 +202,15 @@ it.each(['.txt', '../', 'other(name)'])(
     expect(guardedMigrationDifference(prior, proposed, TARGET)).toBeDefined()
   },
 )
+
+it('accepts a repository-relative fixture without changing its file name', () => {
+  const original = ORIGINAL_MANIFEST.replace('../mod/goonk/', '../')
+  const typed = CHECKED_MANIFEST.replace('../mod/goonk/', '../')
+  const changed = typed.replace('mod.json', 'other.json')
+  const outer = original.replace('../', '../../')
+  const redirected = typed.replace('../', '../../')
+
+  expect(guardedMigrationDifference(original, typed, TARGET)).toBeUndefined()
+  expect(guardedMigrationDifference(original, changed, TARGET)).toBeDefined()
+  expect(guardedMigrationDifference(outer, redirected, TARGET)).toBeDefined()
+})

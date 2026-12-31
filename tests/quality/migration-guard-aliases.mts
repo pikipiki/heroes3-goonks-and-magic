@@ -291,7 +291,12 @@ export function guardAliasEdits(
     assert: importedNodeAssert(proposed),
     json: usesOnlyMethods(proposed, 'JSON', ['parse', 'stringify']),
     buffer: usesOnlyMethods(proposed, 'Buffer', ['from']),
-    objectKeys: usesOnlyMethods(proposed, 'Object', ['keys']),
+    objectKeys: usesOnlyMethods(proposed, 'Object', [
+      'keys',
+      'hasOwn',
+      'values',
+      'assign',
+    ]),
     within: trustedNamedImport(proposed, 'within', 'storybook/test'),
   }
   const firstUsage = expression && firstValue(expression, trusted)

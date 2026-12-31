@@ -7,7 +7,7 @@ import {
   readsTerrainCatalogue,
 } from './migration-guard-imports.mts'
 
-import { readsJsonFile, readsTranslations } from './migration-file-reader.mts'
+import { readsJsonFile, readsMergedRecords } from './migration-file-reader.mts'
 
 import type { RequiredCall } from './migration-required-guard.types.mts'
 import type { CallExpression, Identifier } from 'typescript'
@@ -181,7 +181,10 @@ export function parsedFixture(call: RequiredCall): boolean {
     )
   }
 
-  if (schema === 'portraitTranslations' && readsTranslations(value)) {
+  if (
+    ['portraitTranslations', 'townDefinitions'].includes(schema) &&
+    readsMergedRecords(value)
+  ) {
     return true
   }
 

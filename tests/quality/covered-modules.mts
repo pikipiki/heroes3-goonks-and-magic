@@ -281,7 +281,7 @@ export const coveredModules = [
   'work/browser-tests/silent-audio.mjs',
   'work/browser-tests/worker-coverage.mjs',
   'tests/quality/browser-module-paths.mts',
-  'tests/quality/browser-modules.mjs',
+  'tests/quality/browser-modules.mts',
   'tests/quality/covered-modules.mts',
   'tests/quality/eslint.config.mjs',
   ...battleModules,
