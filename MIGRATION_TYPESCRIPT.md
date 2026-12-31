@@ -18,10 +18,10 @@ avec le paquet 18260904642 et le pilote du commit publié.
 
 ## Préparation en cours
 
-Sur `migration/p08-p09-apres-148-261230`, 133 conversions laissent
-617 fichiers actifs. Les 66 suites Vitest conservent 357 cas et
+Sur `migration/p08-p09-apres-148-261230`, 139 conversions laissent
+611 fichiers actifs. Les 66 suites Vitest conservent 357 cas et
 1 970 assertions. Onze outils de test partagés sont aussi convertis.
-Les vingt-neuf suites Node conservent 88 cas et 8 799 assertions lors des comparaisons initiales.
+Les 35 suites Node conservent 106 cas et 9 260 assertions lors des comparaisons initiales.
 Les six premiers modules navigateur conservent 60 scénarios
 de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
 de sélection de château conservent les 768 assertions Playwright,
@@ -53,7 +53,7 @@ ces 873 tests,
 les compilations strictes, le lint et le transfert de style
 passent. Poursuivre les anciens tests. La 3D reste chez Claude.
 
-Reprendre au commit `d81941e84` de la branche de préparation.
+Reprendre au commit `53d99ba25` de la branche de préparation.
 
 La qualification OPFS 52874274741 est verte sur 03c3d3b81 après
 rejeu des seules tâches en échec. La couverture Pages compare encore
