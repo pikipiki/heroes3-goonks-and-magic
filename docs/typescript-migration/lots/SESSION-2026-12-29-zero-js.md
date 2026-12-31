@@ -4974,3 +4974,5 @@ Signalé par Franky le 31 décembre à 21 h 31 UTC, sur Huawei P30 Pro et sur iP
 - Vu dans le vrai jeu local : sort lancé, victoire, retour sur la carte 3D, ville 3D, et carte 3D revenue seule après une perte définitive.
 - Limite : aucun P30 Pro réel ici. La fluidité sur ce téléphone reste à confirmer par Franky.
 - Reste : contrôle complet sur GitHub, publication, vérification en ligne.
+
+Le contrôle de `00fce9531` s'est arrêté sur `infer-mechanical-assignments` et `infer-mechanical-type-imports`, sans rapport avec la 3D. Sur GitHub, avec la mesure de couverture, chacun de leurs tests prend 16 à 22 secondes pour une limite de 20. Le délai de sécurité de Vitest passe à 60 secondes. Aucune assertion ne change.
