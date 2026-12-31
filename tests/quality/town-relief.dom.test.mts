@@ -107,7 +107,7 @@ it('loads nothing while the display is off or for another town', () => {
 
   choose('light')
 
-  expect(relief.follow({ ...VIEW, faction: 'tower' })).toBeUndefined()
+  expect(relief.follow({ ...VIEW, faction: 'unknown' })).toBeUndefined()
   expect(load).not.toHaveBeenCalled()
 })
 

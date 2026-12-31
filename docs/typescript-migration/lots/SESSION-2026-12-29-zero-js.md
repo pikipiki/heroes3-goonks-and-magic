@@ -3826,3 +3826,12 @@ ouverture, 1,4 s sur un processeur ralenti quatre fois. Il est maintenant
 préparé par `scripts/relief/prepare-sheets.py`. La ville se charge depuis la
 carte, reste prête entre deux visites et s’affiche dès l’ouverture. Prochaine
 action : autres villes, contrôles GitHub, publication, puis combat.
+
+Correctif du fond publié sur `30c252018`, Pages en cours. R05 : huit autres
+villes ont leur vue 3D. `scripts/relief/prepare-sheets.py` prépare depuis les
+images versionnées les bâtiments, leur relief, les fenêtres éclairées, l’eau et
+le raccord du ciel. Chaque ville a ses places, ses lumières et son air dans
+`src/browser/relief/town/sceneries`. La lave brille, le ciel du Donjon reste
+fermé. `relief-town-models.test.mts` vérifie que chaque bâtiment a une image et
+une place. Les 696 tests ciblés passent. Prochaine action : contrôles GitHub,
+publication, puis le combat et la ville Goonk.

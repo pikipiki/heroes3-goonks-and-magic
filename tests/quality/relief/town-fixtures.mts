@@ -21,9 +21,6 @@ export const SCENERY: TownScenery = {
     grail: { middle: 586, foot: 1129, scale: 1.6 },
     tavern: TAVERN_SITE,
   },
-  windows: {
-    capitol: { glass: 'M1 1L2 2L3 1ZM5 1L6 2L7 1Z', lamp: 'M9 1L9 2L8 1Z' },
-  },
   lamps: {
     villageHall: { x: 0.75, y: 0.2, reach: 240 },
     tavern: { x: 0.4, y: 0.25, reach: 190 },

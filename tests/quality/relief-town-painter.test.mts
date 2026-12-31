@@ -38,11 +38,11 @@ const FILES = {
   land: 'relief/land.png',
   buildings: 'relief/buildings.webp',
   relief: 'relief/relief.webp',
+  windows: 'relief/windows.png',
   shape: 'relief/shape.png',
 }
-const WINDOWS = { ...SCENERY.windows, missing: { glass: 'M1 1L2 2Z' } }
 const MODEL: TownModel = {
-  scenery: { ...SCENERY, windows: WINDOWS },
+  scenery: SCENERY,
   sheet: SHEET,
   hasOwnFar: true,
 }
@@ -104,7 +104,7 @@ describe('the painted town', () => {
 
     expect(named('drawArraysInstanced').length).toBeGreaterThan(before)
     expect(named('deleteFramebuffer').length).toBeGreaterThan(0)
-    expect(asked).toHaveLength(8)
+    expect(asked).toHaveLength(9)
   })
 
   it('shows a new building without loading anything more', async () => {
@@ -122,7 +122,7 @@ describe('the painted town', () => {
       .slice(before.length)
       .map((order) => order.at(-1))
 
-    expect(asked).toHaveLength(8)
+    expect(asked).toHaveLength(9)
     expect(before).not.toContain(5)
     expect(after).toContain(5)
   })
@@ -132,7 +132,7 @@ describe('the painted town', () => {
 
     await openTown({ ...FILES, backdrop: undefined, far: undefined })
 
-    expect(asked).toHaveLength(6)
+    expect(asked).toHaveLength(7)
   })
 })
 

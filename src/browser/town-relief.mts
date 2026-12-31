@@ -20,7 +20,17 @@ import type {
   TownReliefView,
 } from './town-relief.types.mjs'
 
-const RELIEF_FACTIONS: ReadonlySet<string> = new Set(['castle'])
+const RELIEF_FACTIONS: ReadonlySet<string> = new Set([
+  'castle',
+  'rampart',
+  'tower',
+  'inferno',
+  'necropolis',
+  'dungeon',
+  'stronghold',
+  'fortress',
+  'conflux',
+])
 const LAST_TOWN = 'heroes-goonk.relief-last-town'
 const FIRST_TOWN = 'castle'
 const MIDWEEK = 3

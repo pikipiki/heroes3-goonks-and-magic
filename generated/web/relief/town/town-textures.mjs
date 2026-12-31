@@ -1,6 +1,5 @@
 import { createNoisePicture } from '../graphics/noise-picture.mjs'
 import { createPicture } from '../graphics/textures.mjs'
-import { drawSheetWindows } from './town-pictures.mjs'
 const BUILDING_CRISP = 0.35
 const GROUND_CRISP = 0.25
 const FAR_CRISP = 0.2
@@ -32,15 +31,14 @@ export function createLandTextures(
 export function createTownTextures(
   { context },
   enlarge,
-  { buildings, relief: reliefPicture },
-  { sheet, scenery },
+  { buildings, relief: reliefPicture, windows: panes },
+  { width, height },
 ) {
-  const { width, height } = sheet
   const colours = enlarge(buildings.picture, {
     shape: buildings.shape,
     crisp: BUILDING_CRISP,
   })
   const relief = createPicture(context, reliefPicture)
-  const windows = createPicture(context, drawSheetWindows(sheet, scenery))
+  const windows = createPicture(context, panes)
   return { atlasSize: { width, height }, colours, relief, windows }
 }

@@ -8,6 +8,7 @@ export interface TownFiles {
   readonly land: string
   readonly buildings: string
   readonly relief: string
+  readonly windows: string
   readonly shape: string
 }
 
@@ -21,4 +22,5 @@ export interface TownPictures {
   readonly far: ShapedPicture
   readonly buildings: ShapedPicture
   readonly relief: ShownPicture
+  readonly windows: ShownPicture
 }

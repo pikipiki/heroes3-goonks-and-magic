@@ -7,7 +7,6 @@ interface FakePen {
   readonly fillStyle: string
   readonly drawImage: Mock
   readonly fill: Mock
-  readonly setTransform: Mock
 }
 
 interface FakeResponse {
@@ -27,14 +26,12 @@ const SIZES = new Map([
 export function createFakePen({ width, height }: PictureSize): FakePen {
   const drawImage = vi.fn()
   const fill = vi.fn()
-  const setTransform = vi.fn()
 
   return {
     canvas: { width, height },
     fillStyle: '',
     drawImage,
     fill,
-    setTransform,
   }
 }
 
@@ -63,7 +60,6 @@ export function stubPictures(
 
   vi.stubGlobal('fetch', load)
   vi.stubGlobal('createImageBitmap', decode)
-  vi.stubGlobal('Path2D', vi.fn())
 
   return asked
 }

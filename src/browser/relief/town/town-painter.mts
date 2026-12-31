@@ -90,13 +90,13 @@ export async function createTownPainter(
   const { scenery, sheet } = model
   const loading = loadTownPictures(files)
   const enlarge = createEnlarge(graphics)
-  const drawTown = createTownPasses(graphics)
+  const drawTown = createTownPasses(graphics, scenery.air)
   const drawFinish = createFinish(graphics)
   const growth = createTownGrowth()
   const sendScene = createSceneSender(context)
   const pictures = await loading
   const land = createLandTextures(graphics, enlarge, pictures)
-  const town = createTownTextures(graphics, enlarge, pictures, model)
+  const town = createTownTextures(graphics, enlarge, pictures, sheet)
   let targets: FinishTargets | undefined
 
   function describe(reading: TownReading, moment: SceneMoment): TownScene {

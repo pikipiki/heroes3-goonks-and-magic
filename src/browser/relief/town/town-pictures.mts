@@ -1,8 +1,6 @@
 import { loadBitmap, openPen } from '../graphics/picture-loader.mjs'
-import { drawWindows, windowsSize } from './town-windows.mjs'
 import type { TownFiles, TownPictures } from './town-pictures.types.mjs'
 import type { PixelSize, ShownPicture } from '../contracts/graphics.types.mjs'
-import type { TownScenery, TownSheet } from '../contracts/town.types.mjs'
 
 const FAR_SIZE: PixelSize = { width: 1024, height: 256 }
 
@@ -48,6 +46,7 @@ export async function loadTownPictures(
     sheet,
     shape,
     relief,
+    windows,
     backdrop,
     distantView,
   ] = await Promise.all([
@@ -57,6 +56,7 @@ export async function loadTownPictures(
     loadBitmap(files.buildings),
     loadBitmap(files.shape),
     loadBitmap(files.relief),
+    loadBitmap(files.windows),
     loadOptional(files.backdrop),
     loadOptional(files.far),
   ])
@@ -67,22 +67,5 @@ export async function loadTownPictures(
   }
   const buildings = { picture: sheet, shape }
 
-  return { ground, far: distant, buildings, relief }
-}
-
-export function drawSheetWindows(
-  sheet: TownSheet,
-  { windows }: TownScenery,
-): ShownPicture {
-  const brush = openPen(windowsSize(sheet))
-
-  for (const [name, outlines] of Object.entries(windows)) {
-    const area = sheet.areas[name]
-
-    if (area) {
-      drawWindows(brush, area, outlines)
-    }
-  }
-
-  return brush.canvas
+  return { ground, far: distant, buildings, relief, windows }
 }

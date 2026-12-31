@@ -35,10 +35,11 @@ function filesOf(faction: string, { hasOwnFar }: TownModel): TownFiles {
   const land = sceneryFile('land.png')
   const buildings = sceneryFile('buildings.webp')
   const relief = sceneryFile('relief.webp')
+  const windows = sceneryFile('windows.png')
   const shape = sceneryFile('shape.png')
   const landscape = { portrait, backdrop, far: distantView, farShape, land }
 
-  return { ...landscape, buildings, relief, shape }
+  return { ...landscape, buildings, relief, windows, shape }
 }
 
 export function openReliefTown({

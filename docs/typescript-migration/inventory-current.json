@@ -3204,11 +3204,6 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
-  "generated/web/relief/town/town-windows.mjs": {
-    "evidence": "src/browser/relief/town/town-windows.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
   "generated/web/required-value.mjs": {
     "evidence": "src/browser/required-value.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -6617,12 +6612,6 @@
   "src/browser/relief/town/town-textures.mts": {
     "control": "emitted",
     "evidence": "tests/quality/relief-*.test.mts",
-    "owner": "frontend",
-    "role": "active_source"
-  },
-  "src/browser/relief/town/town-windows.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/relief-pictures.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -22937,11 +22926,6 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
-  "generated/web/relief/town/sceneries/castle-windows.mjs": {
-    "evidence": "src/browser/relief/town/sceneries/castle-windows.mts (pnpm --dir tests/quality run build:browser)",
-    "owner": "frontend",
-    "role": "generated_reproducible"
-  },
   "generated/web/relief/town/sheets/castle-sheet.mjs": {
     "evidence": "src/browser/relief/town/sheets/castle-sheet.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -22970,12 +22954,6 @@
     "owner": "frontend",
     "role": "active_source"
   },
-  "src/browser/relief/town/sceneries/castle-windows.mts": {
-    "control": "emitted",
-    "evidence": "tests/quality/relief-*.test.mts",
-    "owner": "frontend",
-    "role": "active_source"
-  },
   "src/browser/relief/town/sheets/castle-sheet.mts": {
     "control": "emitted",
     "evidence": "tests/quality/relief-*.test.mts",
@@ -22989,6 +22967,187 @@
     "role": "active_source"
   },
   "tests/quality/relief-town.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "generated/web/relief/town/sceneries/conflux-scenery.mjs": {
+    "evidence": "src/browser/relief/town/sceneries/conflux-scenery.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/sceneries/dungeon-scenery.mjs": {
+    "evidence": "src/browser/relief/town/sceneries/dungeon-scenery.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/sceneries/fortress-scenery.mjs": {
+    "evidence": "src/browser/relief/town/sceneries/fortress-scenery.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/sceneries/inferno-scenery.mjs": {
+    "evidence": "src/browser/relief/town/sceneries/inferno-scenery.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/sceneries/necropolis-scenery.mjs": {
+    "evidence": "src/browser/relief/town/sceneries/necropolis-scenery.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/sceneries/rampart-scenery.mjs": {
+    "evidence": "src/browser/relief/town/sceneries/rampart-scenery.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/sceneries/stronghold-scenery.mjs": {
+    "evidence": "src/browser/relief/town/sceneries/stronghold-scenery.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/sceneries/tower-scenery.mjs": {
+    "evidence": "src/browser/relief/town/sceneries/tower-scenery.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/sheets/conflux-sheet.mjs": {
+    "evidence": "src/browser/relief/town/sheets/conflux-sheet.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/sheets/dungeon-sheet.mjs": {
+    "evidence": "src/browser/relief/town/sheets/dungeon-sheet.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/sheets/fortress-sheet.mjs": {
+    "evidence": "src/browser/relief/town/sheets/fortress-sheet.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/sheets/inferno-sheet.mjs": {
+    "evidence": "src/browser/relief/town/sheets/inferno-sheet.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/sheets/necropolis-sheet.mjs": {
+    "evidence": "src/browser/relief/town/sheets/necropolis-sheet.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/sheets/rampart-sheet.mjs": {
+    "evidence": "src/browser/relief/town/sheets/rampart-sheet.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/sheets/stronghold-sheet.mjs": {
+    "evidence": "src/browser/relief/town/sheets/stronghold-sheet.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/town/sheets/tower-sheet.mjs": {
+    "evidence": "src/browser/relief/town/sheets/tower-sheet.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/town/sceneries/conflux-scenery.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/sceneries/dungeon-scenery.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/sceneries/fortress-scenery.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/sceneries/inferno-scenery.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/sceneries/necropolis-scenery.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/sceneries/rampart-scenery.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/sceneries/stronghold-scenery.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/sceneries/tower-scenery.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/sheets/conflux-sheet.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/sheets/dungeon-sheet.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/sheets/fortress-sheet.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/sheets/inferno-sheet.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/sheets/necropolis-sheet.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/sheets/rampart-sheet.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/sheets/stronghold-sheet.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/town/sheets/tower-sheet.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "tests/quality/relief-town-models.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"

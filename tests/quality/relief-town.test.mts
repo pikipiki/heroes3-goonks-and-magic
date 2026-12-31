@@ -99,7 +99,7 @@ it('shows the Castle town, names its buildings and closes', async () => {
     'Capitol',
     'Eighth',
   ])
-  expect(asked).toHaveLength(8)
+  expect(asked).toHaveLength(9)
   expect(isFollowed()).toBe(true)
 
   town?.close()
@@ -160,4 +160,17 @@ it('leans with a drag and ignores the click that ends it', () => {
 
   expect(push).toHaveBeenCalledWith({ x: -0.2, y: -0.1 })
   expect(stopPropagation).toHaveBeenCalledOnce()
+})
+
+it('takes the distant view of another town from its portrait', async () => {
+  const { asked, town } = openTown({ faction: 'tower' })
+
+  await vi.waitFor(() => {
+    expect(town?.isReady()).toBe(true)
+  })
+
+  expect(asked).toHaveLength(7)
+  expect(asked.some((address) => address.endsWith('far.webp'))).toBe(false)
+
+  town?.close()
 })

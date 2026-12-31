@@ -86,6 +86,9 @@ describe('the light of the week', () => {
     const townAir = {
       skyColour: [0.4, 0.2, 0.1],
       hazeColour: [0.8, 0.4, 0.2],
+      heat: 1,
+      openness: 1,
+      cloudTint: 0,
     } satisfies TownAir
 
     const noon = townLightAt(0.3, townAir)

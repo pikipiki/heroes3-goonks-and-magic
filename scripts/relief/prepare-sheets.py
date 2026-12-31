@@ -10,7 +10,7 @@ import re
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 TOWNS = ROOT / "web/town"
@@ -22,6 +22,16 @@ SHEET_WIDTH = 1024
 SPACING = 4
 ROUNDING = 64
 MARGIN = 20
+WINDOW_DETAIL = 2
+WINDOW_LOOKS = {"glass": (1, 1), "opening": (0.85, 0), "gate": (0.8, 0.6), "lamp": (1, 0)}
+NUMBER_STEP = 0.618
+FAR_HEIGHT = 256
+SKY_FADE = {
+    "rampart": 60, "tower": 40, "inferno": 70, "necropolis": 50,
+    "dungeon": 90, "stronghold": 50, "fortress": 110, "conflux": 50,
+}
+UNLIT = {"inferno": ("grail",)}
+WATER = {"rampart", "tower", "dungeon", "conflux"}
 GATE = re.compile(r"^dwelling(?:Up2?)?Lvl7$")
 GATE_FORCE = 0.2
 FACING = 1.15
@@ -107,6 +117,54 @@ def plan(pictures):
     return areas, -(-(top + row) // ROUNDING) * ROUNDING
 
 
+def traced_windows(areas, size):
+    picture = Image.new("RGB", [side * WINDOW_DETAIL for side in size])
+    brush = ImageDraw.Draw(picture)
+    outlines = json.loads((ROOT / "scripts/relief/castle-windows.json").read_text())
+    for name, kinds in outlines.items():
+        if name not in areas:
+            continue
+        left, top = areas[name][:2]
+        for kind, (force, bars) in WINDOW_LOOKS.items():
+            shapes = [shape for shape in kinds.get(kind, "").split("Z") if shape]
+            for index, shape in enumerate(shapes):
+                corners = [part.split() for part in re.split("[ML]", shape) if part]
+                points = [
+                    ((left + float(x)) * WINDOW_DETAIL, (top + float(y)) * WINDOW_DETAIL)
+                    for x, y in corners
+                ]
+                look = (force, index * NUMBER_STEP % 1, bars)
+                brush.polygon(points, fill=tuple(int(share * 255) for share in look))
+    return picture
+
+
+def painted_lights(colours, shape, unlit):
+    shape = shape.copy()
+    for left, top, width, height in unlit:
+        shape[top:top + height, left:left + width] = 0
+    paint = colours.astype(float) / 255
+    red, blue = paint[..., 0], paint[..., 2]
+    force = np.clip((red - 0.62) / 0.25, 0, 1) * np.clip((red - blue - 0.42) / 0.25, 0, 1)
+    force = np.round(force * (shape > 128) * 15) * 17
+    numbers = np.where(force > 0, 96, 0)
+    return Image.fromarray(np.dstack([force, numbers, force * 0]).astype(np.uint8))
+
+
+def prepare_land(town, folder):
+    portrait = Image.open(TOWNS / town / "portrait-v1.webp").convert("RGB")
+    red, green, blue = np.moveaxis(np.array(portrait).astype(float), 2, 0)
+    water = np.zeros_like(red)
+    if town in WATER:
+        water = ((blue > red + 40) & (green > red + 18) & (blue < 215)).astype(float)
+        water = np.clip((soften(water, 2.5) - 0.45) * 4, 0, 1)
+        water[:FAR_HEIGHT] = 0
+    land = Image.fromarray(((1 - water) * 255).astype(np.uint8))
+    land.resize((land.width // 2, land.height // 2), Image.BOX).save(folder / "land.png", optimize=True)
+    rows = np.clip(np.arange(FAR_HEIGHT) / SKY_FADE[town], 0, 1)
+    fade = np.repeat((rows * rows * (3 - 2 * rows) * 255).astype(np.uint8)[:, None], portrait.width, 1)
+    Image.fromarray(fade).save(folder / "far-shape.png", optimize=True)
+
+
 def write_areas(town, areas, height):
     lines = [
         f"  {name}: {{ x: {x}, y: {y}, w: {w}, h: {h} }},"
@@ -135,12 +193,19 @@ def prepare(town):
         relief[place] = relief_of(pictures[name], GATE_FORCE if GATE.match(name) else 1)
     folder = OUTPUT / town
     folder.mkdir(parents=True, exist_ok=True)
+    if town == "castle":
+        windows = traced_windows(areas, (SHEET_WIDTH, height))
+    else:
+        unlit = [areas[name] for name in UNLIT.get(town, ())]
+        windows = painted_lights(colours, shape, unlit)
+        prepare_land(town, folder)
+    windows.save(folder / "windows.png", optimize=True)
     colours = Image.fromarray(spread(colours, shape > 0))
     colours.save(folder / "buildings.webp", quality=92, method=6)
     Image.fromarray(relief).save(folder / "relief.webp", quality=82, method=6)
     Image.fromarray(shape).save(folder / "shape.png", optimize=True)
     write_areas(town, areas, height)
-    sizes = [(folder / name).stat().st_size // 1024 for name in ("buildings.webp", "relief.webp", "shape.png")]
+    sizes = [(folder / name).stat().st_size // 1024 for name in ("buildings.webp", "relief.webp", "shape.png", "windows.png", "land.png", "far-shape.png")]
     print(town, height, sizes)
 
 

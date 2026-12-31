@@ -12,13 +12,6 @@ import type {
 
 export type TownKind = 'building' | 'landscape' | 'gate' | 'guild'
 
-export interface TownWindows {
-  readonly glass?: string
-  readonly opening?: string
-  readonly gate?: string
-  readonly lamp?: string
-}
-
 export interface TownSite {
   readonly middle: number
   readonly foot: number
@@ -35,7 +28,6 @@ export interface TownMist {
 
 export interface TownScenery {
   readonly sites: Readonly<Record<string, TownSite>>
-  readonly windows: Readonly<Record<string, TownWindows>>
   readonly lamps: Readonly<Record<string, TownLamp>>
   readonly smoke: Readonly<Record<string, ScreenPoint>>
   readonly air?: TownAir
@@ -76,7 +68,12 @@ export interface TownSheet extends PixelSize {
 export interface TownAir {
   readonly skyColour: Colour
   readonly hazeColour: Colour
+  readonly heat: number
+  readonly openness: number
+  readonly cloudTint: number
 }
+
+export type AirStrength = Pick<TownAir, 'heat' | 'openness' | 'cloudTint'>
 
 export interface TownModel {
   readonly scenery: TownScenery

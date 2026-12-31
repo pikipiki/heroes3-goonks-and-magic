@@ -1,4 +1,3 @@
-import { CASTLE_WINDOWS } from './castle-windows.mjs'
 const TAVERN = { middle: 96, foot: 1167, scale: 2.0885 }
 export const CASTLE_SCENERY = {
   sites: {
@@ -29,7 +28,6 @@ export const CASTLE_SCENERY = {
     blacksmith: { middle: 241, foot: 1336, scale: 1.9297 },
     marketplace: { middle: 526, foot: 1418, scale: 1.3685 },
   },
-  windows: CASTLE_WINDOWS,
   lamps: {
     villageHall: { x: 0.75, y: 0.2, reach: 240 },
     tavern: { x: 0.4, y: 0.25, reach: 190 },

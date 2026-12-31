@@ -5,7 +5,17 @@ import {
   reliefQualityIn,
 } from './relief-preferences.mjs'
 import { createTownReliefHost } from './town-relief-host.mjs'
-const RELIEF_FACTIONS = new Set(['castle'])
+const RELIEF_FACTIONS = new Set([
+  'castle',
+  'rampart',
+  'tower',
+  'inferno',
+  'necropolis',
+  'dungeon',
+  'stronghold',
+  'fortress',
+  'conflux',
+])
 const LAST_TOWN = 'heroes-goonk.relief-last-town'
 const FIRST_TOWN = 'castle'
 const MIDWEEK = 3

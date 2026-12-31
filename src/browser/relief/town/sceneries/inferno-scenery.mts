@@ -1,0 +1,41 @@
+import type { TownScenery } from '../../contracts/town.types.mjs'
+
+export const INFERNO_SCENERY: TownScenery = {
+  sites: {
+    special2: { middle: 330, foot: 75, distanceFoot: 200, scale: 1.25 },
+    mageGuild1: { middle: 135, foot: 232, scale: 1.54 },
+    fort: { middle: 520, foot: 350, scale: 1.27 },
+    dwellingLvl7: { middle: 850, foot: 425, scale: 1.41 },
+    dwellingLvl6: { middle: 330, foot: 428, scale: 0.83 },
+    dwellingLvl5: { middle: 455, foot: 660, scale: 1.36 },
+    tavern: { middle: 172, foot: 665, scale: 2.4 },
+    villageHall: { middle: 765, foot: 672, scale: 1.47 },
+    dwellingLvl4: { middle: 158, foot: 910, scale: 1.3 },
+    dwellingLvl2: { middle: 848, foot: 910, scale: 1.34 },
+    dwellingLvl3: { middle: 500, foot: 920, scale: 1.91 },
+    resourceSilo: { middle: 165, foot: 1092, scale: 2.32 },
+    dwellingLvl8: { middle: 690, foot: 1112, scale: 0.68 },
+    special3: { middle: 155, foot: 1262, scale: 2.4 },
+    grail: { middle: 505, foot: 1275, scale: 1.24 },
+    dwellingLvl1: { middle: 850, foot: 1305, scale: 2.37 },
+    blacksmith: { middle: 190, foot: 1435, scale: 1.98 },
+    marketplace: { middle: 515, foot: 1440, scale: 2.24 },
+    special4: { middle: 865, foot: 1458, scale: 1.14 },
+  },
+  lamps: {
+    villageHall: { x: 0.5, y: 0.2, reach: 240 },
+    fort: { x: 0.5, y: 0.2, reach: 190 },
+    tavern: { x: 0.5, y: 0.2, reach: 190 },
+    blacksmith: { x: 0.5, y: 0.2, reach: 190 },
+    mageGuild1: { x: 0.5, y: 0.2, reach: 190 },
+    marketplace: { x: 0.5, y: 0.2, reach: 190 },
+  },
+  smoke: { blacksmith: { x: 0.79, y: 0.98 } },
+  air: {
+    skyColour: [0.75, 0.05, 0.02],
+    hazeColour: [0.62, 0.09, 0.03],
+    heat: 1,
+    openness: 1,
+    cloudTint: 1,
+  },
+}
