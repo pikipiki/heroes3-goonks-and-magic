@@ -26,6 +26,14 @@ export async function verifyStorageBoundaries(page: Page): Promise<void> {
       [],
       [{ path: file, offset: 0, length: 3 }],
     ])
+    const signedFile = '/Saves/signed.vsgm1'
+    const signedSlice = Int8Array.of(12, -128, -1, 0, 127, 13).subarray(1, 5)
+    const signedCount = await worker.opfsWrite(root, signedFile, 0, signedSlice)
+    const signedRead = await worker.opfsRead(root, signedFile)
+    const batchCount = await worker.opfsWriteParts(root, [
+      { path: signedFile, offset: 1, contents: Int8Array.of(-2, -3) },
+    ])
+    const batchRead = await worker.opfsRead(root, signedFile)
     const failures = await Promise.all([
       errorName(worker.opfsWrite(root, '/Saves', 0, Uint8Array.of(1), 1)),
       errorName(worker.opfsWriteParts(root, [{ path: '/Saves', offset: 0 }])),
@@ -35,6 +43,8 @@ export async function verifyStorageBoundaries(page: Page): Promise<void> {
       errorName(worker.opfsList(root + file)),
       errorName(worker.opfsUnlink(root, '/missing')),
     ])
+    const signedBytes = [...signedRead.contents]
+    const batchBytes = [...batchRead.contents]
     return {
       unavailableRoot,
       emptyFlush,
@@ -42,6 +52,10 @@ export async function verifyStorageBoundaries(page: Page): Promise<void> {
       truncated: [...truncated.contents],
       beyondEnd: [...beyondEnd.contents],
       stillReadable: stillReadable.map((contents) => [...contents]),
+      signedCount,
+      signedBytes,
+      batchCount,
+      batchBytes,
       failures,
     }
   })
@@ -53,6 +67,10 @@ export async function verifyStorageBoundaries(page: Page): Promise<void> {
     truncated: [0, 9, 0],
     beyondEnd: [],
     stillReadable: [[], [0, 9, 0]],
+    signedCount: 4,
+    signedBytes: [128, 255, 0, 127],
+    batchCount: 2,
+    batchBytes: [128, 254, 253, 127],
     failures: [
       'TypeMismatchError',
       'TypeMismatchError',

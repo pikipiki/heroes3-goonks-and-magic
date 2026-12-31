@@ -1,6 +1,7 @@
 import type { Mock } from 'vitest'
 
 import type { Language } from '../../src/browser/locale-state.mts'
+import type { HallUnit } from '../../src/browser/recruitment-stock.mts'
 import type * as townBuildingMenu from '../../src/browser/town-building-menu.mts'
 import type {
   ConstructionBuilding,
@@ -12,6 +13,10 @@ export type TownMenuModule = typeof townBuildingMenu
 
 export interface TownFixtureState extends ConstructionState {
   readonly buildings: readonly ConstructionBuilding[]
+  readonly armies?: readonly {
+    readonly id: number
+    readonly slots: readonly HallUnit[]
+  }[]
   readonly openTownHall?: boolean
 }
 

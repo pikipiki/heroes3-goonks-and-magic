@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
-import { freeMemory } from './memory-fixture.mjs'
+import { freeMemory } from './memory-fixture.mts'
 import {
   ControllableImage,
   MockResizeObserver,

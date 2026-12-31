@@ -5,6 +5,47 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
 
+## 31 décembre 2026 — première publication, preuves de couverture
+
+Précontrôle `52955119044` et qualification `52956534983` réussis sur
+`cfbc83ab7a86ad3d419eab4b525fb6a3a8bcdf57`. La tâche `163961727283`
+a produit l’archive `18325659357`. Provenance, SHA de qualification,
+empreintes de l’archive et des deux rapports et périmètre revérifiés.
+Les quatre mesures atteignent 100 % sur 1 255 entrées et 1 248 chemins
+distincts. Seules les références de couverture Pages et ces deux fiches
+changent depuis la qualification. Vérifier Pages et Safari avant le lot 74.
+
+Helpers 07 terminé sans correction. Les 20 réponses sont enregistrées,
+aucune présélection. Six écarts exécutables, quatre blocages, trois refus
+ESLint et sept refus TypeScript. Aucun envoi en attente du pilote local.
+
+## 31 décembre 2026 — ordre de publication et autorisation Pages
+
+Le propriétaire autorise dans `.github/workflows/pages.yml` uniquement
+les références de couverture vérifiées après qualification du code exact
+(exécution, commit, tâche, archive, empreintes et nombre de modules).
+Conserver chaque contrôle, tous les seuils et les autres workflows.
+Proposer la recherche automatique dans une PR séparée, sans la déployer.
+
+1. Intégration de `3f782cffc` sur `9da33614f` avec le correctif OPFS
+   de `03c3d3b81`. Inventaire fusionné clé par clé. Les 150 renommages
+   sont vérifiés. Il reste 600 JS actifs, les 1 063 gelés sont intacts.
+   Les 908 commentaires existants sont conservés. Le moteur 0.4.340
+   reprend 0.4.339 avec le seul ajout des 121 octets OPFS dans le client
+   et le worker qualifié. Les huit autres fichiers sont identiques, dont
+   le WebAssembly de la bataille large. Les anciennes archives restent
+   contrôlées. Lancer précontrôle et qualification sur le même SHA, puis
+   renseigner les preuves, publier et contrôler Pages et Safari.
+2. Les 74 conversions de `635623bd9` restent sur la branche
+   `migration/p08-p09-apres-qualification-150-261231` pour le deuxième
+   cycle complet. Aucune nouvelle conversion entre les deux publications.
+3. Helpers 07 était déjà lancé (`52952675699`). Attendre et conserver
+   ses résultats sans correction ni nouvel envoi. Après les publications,
+   typer les modules partagés et tester 20 fichiers qui en dépendent.
+   Continuer à partir de 10 réussites sur 20 seulement. Le registre
+   partagé et les travaux 3D restent intacts. Aucun déploiement du
+   serveur Node.
+
 ## Règle en vigueur pour P08 et P09
 
 Les conversions conservent le comportement, les assertions et les
@@ -98,11 +139,56 @@ simultanés et deux corrections par fichier.
 Claude réalise la 3D sur une autre branche. Cette migration couvre
 le TypeScript et les anciens tests. Ne pas intervenir sur la 3D.
 
-Le lot de 146 conversions a passé le précontrôle 52795812271 et la
-[qualification 52797500631](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52797500631)
-sur `2288a2e4a`. La couverture des 1 121 modules est complète.
-Il reste 750 fichiers actifs sur ce lot. Vérifier Pages puis Safari
-sur le commit de publication avant de rattacher le lot suivant.
+Le lot de 146 conversions est publié sur `06f8b169a`.
+Il reste 750 fichiers JavaScript actifs sur `main`. Les 1 063 preuves
+gelées sont intactes. La qualification 52797500631 de `2288a2e4a`
+couvre intégralement les 1 121 modules. Le déploiement 8965535453
+de [Pages 52802475119](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52802475119)
+est vert. Les cinq fichiers servis en HTTPS correspondent aux empreintes
+de l’archive 18261353689. [Safari 52806252204](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52806252204)
+réutilise l’essai iPhone 52477415632. Le reçu 18127775339 concorde
+avec le paquet 18260904642 et le pilote du commit publié.
+
+Sur `migration/p08-p09-apres-148-261230`, 150 conversions laissent
+600 fichiers actifs. Les 71 suites Vitest conservent 376 cas et
+2 232 assertions. Douze outils de test partagés sont aussi convertis.
+Les 39 suites Node conservent 114 cas et 9 636 assertions lors des comparaisons initiales.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre modules suivants
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. La galerie, le dialogue et les deux parcours de construction
+conservent 2 276 assertions sur Chromium et WebKit. Les parcours tactiles
+et le retour des sélecteurs en conservent 220. Le parcours de stockage
+conserve 37 assertions et une couverture Chromium identique.
+Les neuf suites du double d’équipement conservent 37 cas et 291 assertions.
+Les routes de la matrice conservent quatre captures et le menu de
+lancement six tests avec onze assertions. Les seize compositions de
+dialogues conservent 1 468 assertions. Les contrôles après réveil
+en conservent 472 sur cinq tailles dans Chromium et WebKit.
+Les trois parcours natifs du menu, du joueur sans héros et des archers
+hypnotisés conservent 50 assertions sur les deux navigateurs.
+Le tour à deux et les réglages de combat conservent 28 assertions Node
+et huit assertions Playwright. Les six suites de variantes d’équipement
+conservent 37 tests et 251 assertions.
+Le constructeur garde douze assertions sur les deux navigateurs.
+Le portail conserve seize assertions sur Chromium et le chariot WoG
+deux sur Chromium. Les cinq outils suivants couvrent la mémoire
+(neuf cas, 23 assertions), la bibliothèque et le démarrage (144 comparaisons,
+500 assertions), les déclarations visuelles et la stabilité (21 cas,
+107 assertions). Les six comparateurs et trois modules associés ont
+une couverture locale complète sur les quatre mesures. Les 37 nouveaux
+cas s’ajoutent aux 803 tests Vitest ciblés. Avec les 24 tests de validation JSON et les deux suites de traduction,
+les 873 premiers tests,
+les compilations strictes, le lint et le transfert de style
+passent. Les huit parcours de shell-journey conservent 4 734 assertions
+Node et 7 912 assertions Playwright sur Chromium et WebKit. Les sept suites de commandes
+d’échange de héros conservent 44 cas et 267 assertions. Cinq suites de notifications
+conservent leurs 19 cas et 262 assertions. La branche d’intégration
+`migration/p08-p09-integration-150b-261231` part de `d755846e1`.
+La publication reste en attente d’une preuve de couverture compatible. La 3D reste chez Claude.
+La branche inclut désormais la publication `06f8b169a`.
 
 La préparation sur `379183283` réunit 146 ports et laisse
 750 fichiers JavaScript actifs. Les suites du précontrôle 52793374385
@@ -1457,7 +1543,7 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
 | B00 à B06 | Caractériser puis refactorer le backend Node en DDD et le typer | G0 à G5 avant refactoring | B00 à B06 vérifiés sur `9ce5e52`, avec le moteur Linux. Publication du relais soumise à accord séparé |
 | C01 à C04 | Auditer et réduire les commentaires, créer ADR et issues, fermer les exceptions | G0 à G5 avant nettoyage | Audit préparatoire P01-07 terminé. 1 468 commentaires classés, aucun retrait. Nettoyage après les portes qualité |
 | P10 | Fermer la dette de typage et valider la version complète | P03 à P09, B06, C04 | À faire |
-| R00 à R11 | Ajouter un [rendu 3D facultatif](docs/typescript-migration/relief-3d.md), éteint par défaut et réglable dans la configuration du jeu. Il garde toutes les fonctions de l’interface | Aucune, branche séparée | En cours sur la branche séparée `claude/project-thread-1qx2bw`, à la demande de Franky du 30 décembre, pendant que Codex poursuit la migration. R00 à R04 sont écrits et testés : ville Château et réglage, éteint par défaut. Le [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52861628941) est vert. R00 à R04 sont [en ligne](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52865029294) sur `3a28e03be`, 3D éteinte. Premier retour de Franky : fond trop clair, assombri dans un correctif dont le [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52883435612) est vert. Vérifier sa publication Pages. Le travail est en [pull request 250](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/250), décrit dans [sa fiche](docs/typescript-migration/lots/SESSION-2026-12-30-relief-r00.md) L’ouverture directe en 3D, sans passage par la 2D, est écrite et testée : relief préparé d’avance, ville chargée depuis la carte et gardée prête. R05 est écrit : Rempart, Tour, Enfer, Nécropole, Donjon, Bastion, Forteresse et Conflux ont leur vue 3D. L’attente de l’ouverture est lue hors des modules liés aux témoins du moteur, restés identiques à `main`. Restent la ville Goonk et R06, le combat. Les huit autres villes d’origine et l’ouverture directe en 3D ont leur [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52890959507) vert sur `be1166b5c` et partent en publication. R06 est écrit pour les batailles en portrait hors siège : terrain et horizon du jeu, troupes debout avec leur ombre, lumière des sorts, zoom à deux doigts et toute l’interface actuelle. La vue classique, le paysage et les sièges restent en 2D. La ville Goonk est écrite et essayée dans une vraie partie. Le [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52904309498) du combat et de la ville Goonk est vert sur `2bed7a190`, publication en cours. R07 et R08, la carte en 3D, sont écrits et essayés dans une vraie partie, à tester et à contrôler. Reste ensuite R10, les sièges. R07 et R08 sont écrits : le moteur 0.4.338 donne la carte en lecture seule et la carte s’affiche en 3D, avec trois brouillards et trois hauteurs de vue. Le combat et la ville Goonk sont [en ligne](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52907810232). La carte est en [pull request 254](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/254). Son [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52912755079) est vert sur `3f7dca7a8`. La carte est [en ligne](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52915536174). R10, les sièges en 3D, est écrit et essayé dans de vrais sièges des dix villes. Le démarrage sans connexion, cassé par la première version, est corrigé et rejoué sur le Mac. Le [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52933728769) des sièges est vert sur `e21ee3bfb`. Le combat en paysage est écrit et essayé dans de vraies parties, sièges compris, avec le moteur 0.4.339. Deux tests fragiles sont réparés et la couverture est complète. Les sièges sont en ligne sur `665c22122`, et le [contrôle complet du paysage](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52944084839) est vert. Le paysage est [en ligne](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52947665437) sur `9da33614f`. Le décor en volume du combat et des sièges est écrit, à la demande de Franky. Aucune publication 3D avant celle du lot de migration de Codex. Prochaine action : essayer ce décor dans le vrai jeu, puis relire les obstacles en relief et la mer. Les gestes du prototype (tourner la caméra, viser un côté, unité transparente) sont écrits et couverts par les tests. La caméra tourne bien dans une vraie partie, l’essai de l’attaque suit. La mer, les rivières, les volcans qui fument et la météo de la carte sont écrits et essayés dans le vrai jeu, sur Mac. Les obstacles du champ de bataille sont en relief et le terrain suit celui du moteur, avec le moteur 0.4.340. |
+| R00 à R11 | Ajouter un [rendu 3D facultatif](docs/typescript-migration/relief-3d.md), éteint par défaut et réglable dans la configuration du jeu. Il garde toutes les fonctions de l’interface | Aucune, branche séparée | En cours sur la branche séparée `claude/project-thread-1qx2bw`, à la demande de Franky du 30 décembre, pendant que Codex poursuit la migration. R00 à R04 sont écrits et testés : ville Château et réglage, éteint par défaut. Le [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52861628941) est vert. R00 à R04 sont [en ligne](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52865029294) sur `3a28e03be`, 3D éteinte. Premier retour de Franky : fond trop clair, assombri dans un correctif dont le [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52883435612) est vert. Vérifier sa publication Pages. Le travail est en [pull request 250](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/250), décrit dans [sa fiche](docs/typescript-migration/lots/SESSION-2026-12-30-relief-r00.md) L’ouverture directe en 3D, sans passage par la 2D, est écrite et testée : relief préparé d’avance, ville chargée depuis la carte et gardée prête. R05 est écrit : Rempart, Tour, Enfer, Nécropole, Donjon, Bastion, Forteresse et Conflux ont leur vue 3D. L’attente de l’ouverture est lue hors des modules liés aux témoins du moteur, restés identiques à `main`. Restent la ville Goonk et R06, le combat. Les huit autres villes d’origine et l’ouverture directe en 3D ont leur [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52890959507) vert sur `be1166b5c` et partent en publication. R06 est écrit pour les batailles en portrait hors siège : terrain et horizon du jeu, troupes debout avec leur ombre, lumière des sorts, zoom à deux doigts et toute l’interface actuelle. La vue classique, le paysage et les sièges restent en 2D. La ville Goonk est écrite et essayée dans une vraie partie. Le [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52904309498) du combat et de la ville Goonk est vert sur `2bed7a190`, publication en cours. R07 et R08, la carte en 3D, sont écrits et essayés dans une vraie partie, à tester et à contrôler. Reste ensuite R10, les sièges. R07 et R08 sont écrits : le moteur 0.4.338 donne la carte en lecture seule et la carte s’affiche en 3D, avec trois brouillards et trois hauteurs de vue. Le combat et la ville Goonk sont [en ligne](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52907810232). La carte est en [pull request 254](https://github.com/pikipiki/heroes3-goonks-and-magic/pull/254). Son [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52912755079) est vert sur `3f7dca7a8`. La carte est [en ligne](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52915536174). R10, les sièges en 3D, est écrit et essayé dans de vrais sièges des dix villes. Le démarrage sans connexion, cassé par la première version, est corrigé et rejoué sur le Mac. Le [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52933728769) des sièges est vert sur `e21ee3bfb`. Le combat en paysage est écrit et essayé dans de vraies parties, sièges compris, avec le moteur 0.4.339. Deux tests fragiles sont réparés et la couverture est complète. Les sièges sont en ligne sur `665c22122`, et le [contrôle complet du paysage](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52944084839) est vert. Le paysage est [en ligne](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52947665437) sur `9da33614f`. Le décor en volume du combat et des sièges est écrit, à la demande de Franky. Aucune publication 3D avant celle du lot de migration de Codex. Prochaine action : essayer ce décor dans le vrai jeu, puis relire les obstacles en relief et la mer. Les gestes du prototype (tourner la caméra, viser un côté, unité transparente) sont écrits et couverts par les tests. La caméra tourne bien dans une vraie partie, l’essai de l’attaque suit. La mer, les rivières, les volcans qui fument et la météo de la carte sont écrits et essayés dans le vrai jeu, sur Mac. Les obstacles du champ de bataille sont en relief et le terrain suit celui du moteur, avec le moteur 0.4.341, qui reprend aussi le correctif de stockage de Codex. |
 
 Chaque phase devient plusieurs lots, par exemple `P06-01`. Les dépendances sont des portes de validation ; le temps passé et le nombre de fichiers renommés ne prouvent pas l’achèvement d’une phase.
 

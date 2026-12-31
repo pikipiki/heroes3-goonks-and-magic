@@ -17,10 +17,12 @@ export interface OpfsReadPart {
 	readonly length?: number
 }
 
+export type OpfsWriteBytes = Uint8Array<ArrayBuffer> | Int8Array<ArrayBuffer>
+
 export interface OpfsWritePart {
 	readonly path: string
 	readonly offset: number
-	readonly contents?: Uint8Array<ArrayBuffer>
+	readonly contents?: OpfsWriteBytes
 	readonly fileSize?: number
 }
 

@@ -84,7 +84,7 @@
     "sourceBeforeTypePort": "6ad62006c59188dc6a77af5fd7fbb48973e0d33b0795489d1a86f2886ef1d604",
     "archivePriorSource": "212512d5e277a3657c7dd5a9adf0eb017d83075a79904d2c2bbaf118930ca718",
     "replacementSources": {
-      "scripts/prepare-web.mts": "82d12524fd9dcca124bfb2648939e005e4d512d8ab7b8fd91384e94cc030b3c9"
+      "scripts/prepare-web.mts": "6dfc627c8fa0cf3d7194a64cfda4d65ab8f1082190d2a4ca8fbb857509313c54"
     }
   },
   "tests/era-campaign-locals.test.mjs": {
@@ -451,7 +451,7 @@
     ]
   },
   "work/browser-tests/wog-henchmen-native-e2e.mjs": {
-    "current": "91be4b09bd411f0d5c9deec0f15cfb8adfb64ab20528245d591fde5df282caae",
+    "current": "e632ec67123fb1504be48e070cf5120d2b17f23933ec960376be4b549d25ab01",
     "previous": [
       "862cf817413811d77d2538f18285e2ae6e68f57e5436c8df108e709fee969396",
       "d1c4c8b25781a1bee67f4a79b7b3618a71750c178d2dee90b9d6946c0081ae7c",
@@ -478,7 +478,8 @@
       "c4184d7420ce40a5e379ce19b319220c0bfb1a774a96b385f77499aa5119bbff",
       "fb8539b344b0bf1e94593dfcc252a7d10f418188a22ac0f26171a7c1803f3536",
       "503d67315fb84f9a9e7daef766dbf1cd0fa11e5836edc53610687f4b7c9dcd7e",
-      "4c0b5c9395ceca01d7ac21977683f7022a19b38df6ff3eb6d64b3616ee419293"
+      "4c0b5c9395ceca01d7ac21977683f7022a19b38df6ff3eb6d64b3616ee419293",
+      "91be4b09bd411f0d5c9deec0f15cfb8adfb64ab20528245d591fde5df282caae"
     ]
   },
   "work/browser-tests/wog-options-layout-e2e.mjs": {

@@ -5,7 +5,7 @@ import {
   armyState,
   mountEquipment,
   pikemen,
-} from './hero-equipment-variant-fixtures.mjs'
+} from './hero-equipment-variant-fixtures.mts'
 
 const single = { id: 2, name: 'Archer', count: 1 }
 

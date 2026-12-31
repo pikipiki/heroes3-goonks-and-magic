@@ -3,13 +3,13 @@ import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { PNG } from 'pngjs'
 import { compareStorybookPixels } from '../storybook-pixels.mjs'
-import { visualExitCode } from '../visual-changes.mjs'
+import { visualExitCode } from '../visual-changes.mts'
 import { parseImageName } from './dependency-map.mjs'
 import {
   classifyFailures,
   describeFailure,
   recheckCachedReference,
-} from './stability.mjs'
+} from './stability.mts'
 
 async function checkCaptures(directory, images) {
   const actual = (await readdir(directory)).filter((file) =>

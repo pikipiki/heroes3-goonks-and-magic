@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/vitest'
 import { expect, it } from 'vitest'
 import { screen } from 'storybook/test'
-import { setupArmyEquipment } from './hero-equipment-army-fixtures.mjs'
+import { setupArmyEquipment } from './hero-equipment-army-fixtures.mts'
 import { playerControls } from './mobile-user-fixtures.mts'
 
 import { required } from '../../src/browser/required-value.mts'
@@ -14,7 +14,7 @@ const upgradeButton = /^(?:Upgrade all|Tout améliorer)$/u
 const armySlots = () =>
   screen.getAllByRole('button', { name: / × |Empty slot|Emplacement libre/u })
 
-it.each(['en', 'fr'])(
+it.each<'en' | 'fr'>(['en', 'fr'])(
   'keeps army inspection available while native ownership or turn prevents changes in %s',
   async (language) => {
     const { panel, equipment, command, onManage, onUpgradeAll } =

@@ -1,16 +1,17 @@
 import { battleCapabilities } from './battle-phase.mjs'
-import type { BattleCapabilities } from './battle-phase.mjs'
 import {
   paintOrderArrow,
   paintReticle,
   paintSelectionHex,
 } from './battle-selection-marks.mjs'
+import type { BattleCapabilities } from './battle-phase.mjs'
 import type {
   BattleCell,
   BattlePoint,
   BattleState,
   BattleUnit,
 } from './battle-state.mjs'
+import type { BattleMarkContext } from './battle-mark-context.types.mts'
 import type { FittedLayout } from './mobile-layout.mjs'
 
 export {
@@ -149,7 +150,7 @@ export function battleGuidance(state: BattleState): BattleGuidance {
 }
 
 export function paintActiveCreature(
-  ctx: CanvasRenderingContext2D,
+  ctx: BattleMarkContext,
   guidance: Pick<BattleGuidance, 'actor' | 'ready'>,
   layout: FittedLayout,
 ): void {
@@ -202,9 +203,9 @@ function targetColors(isEnemy: boolean, isFriendly: boolean) {
 }
 
 export function paintSelectedTile(
-  ctx: CanvasRenderingContext2D,
+  ctx: BattleMarkContext,
   selected: BattlePoint | null | undefined,
-  layout: FittedLayout,
+  layout: Pick<FittedLayout, 'dx' | 'dy' | 'x' | 'y' | 'scale'>,
   state: BattleState,
   isMove: unknown = true,
 ): void {

@@ -1,12 +1,13 @@
+import {
+  guardedActionBinding,
+  guardedPanelEdits,
+} from './migration-guard-imports.mts'
 import typescript from 'typescript'
+import { guardAliasEdits } from './migration-guard-aliases.mts'
 
-import type {
-  CallExpression,
-  ImportDeclaration,
-  Node,
-  SourceFile,
-} from 'typescript'
+import type { ImportDeclaration, Node, SourceFile } from 'typescript'
 
+import type { RequiredCall } from './migration-required-guard.types.mts'
 import type { GuardEdit } from './migration-guard-aliases.types.mts'
 
 const ROOT_NODE_TEST = /^tests\/[a-z\d_.-]+\.test\.mts$/u
@@ -18,10 +19,13 @@ const REPLAYED_TOOLS = new Set([
   'tests/quality/battle-player-fixtures.mts',
   'tests/quality/check-dom-css.mts',
   'tests/quality/check-format.mts',
+  'tests/quality/creature-presentation-fixtures.mts',
   'tests/quality/dialog-presentation-fixtures.mts',
   'tests/quality/exchange-player-fixtures.mts',
   'tests/quality/g2-coverage-fixture.mts',
+  'tests/quality/hero-equipment-variant-fixtures.mts',
   'tests/quality/hero-exchange-fixtures.mts',
+  'tests/quality/hero-exchange-player-fixtures.mts',
   'tests/quality/hosted-turn-notifications-fixtures.mts',
   'tests/quality/mobile-battle-surface-fixtures.mts',
   'tests/quality/mobile-fixtures.mts',
@@ -33,13 +37,10 @@ const REPLAYED_TOOLS = new Set([
 ])
 
 function requiredImport(
-  statement: Node,
+  statement: ImportDeclaration,
   expectedSource: string,
+  expectedName = 'required',
 ): string | undefined {
-  if (!typescript.isImportDeclaration(statement)) {
-    return undefined
-  }
-
   const path = statement.moduleSpecifier
   const allowedPath =
     typescript.isStringLiteral(path) && path.text === expectedSource
@@ -62,10 +63,10 @@ function requiredImport(
 
   const importedName = binding.propertyName ?? binding.name
 
-  return importedName.text === 'required' ? binding.name.text : undefined
+  return importedName.text === expectedName ? binding.name.text : undefined
 }
 
-function directGuard(call: Node): call is CallExpression {
+function directGuard(call: Node): call is RequiredCall {
   if (!typescript.isCallExpression(call) || typescript.isOptionalChain(call)) {
     return false
   }
@@ -84,8 +85,8 @@ function guardCalls(
   declaration: ImportDeclaration,
   localName: string,
   insideAssertion: (node: Node) => boolean,
-): CallExpression[] {
-  const calls: CallExpression[] = []
+): RequiredCall[] {
+  const calls: RequiredCall[] = []
   let invalid = false
 
   function visitPrevious(node: Node): void {
@@ -120,7 +121,34 @@ function guardCalls(
   return invalid ? [] : calls
 }
 
-export function additionalRequiredGuardEdits(
+function singleUseBinding(
+  previous: SourceFile,
+  proposed: SourceFile,
+  call: RequiredCall,
+): GuardEdit[] {
+  const declaration = call.parent
+  if (
+    !typescript.isVariableDeclaration(declaration) ||
+    declaration.initializer !== call
+  ) {
+    return []
+  }
+
+  const statement = declaration.parent.parent
+  if (!typescript.isVariableStatement(statement) || statement.modifiers) {
+    return []
+  }
+
+  return guardAliasEdits(
+    previous,
+    proposed,
+    statement,
+    new Set(),
+    call.arguments[0],
+  )
+}
+
+function requiredValueEdits(
   previous: SourceFile,
   proposed: SourceFile,
   target: string,
@@ -169,10 +197,22 @@ export function additionalRequiredGuardEdits(
     text: '',
   }
   const inlined = calls.flatMap((call): GuardEdit[] => {
-    const [value] = call.arguments
-    if (value === undefined) {
-      return []
+    const bindingEdits = singleUseBinding(previous, proposed, call)
+    if (bindingEdits.length) {
+      return bindingEdits
     }
+
+    const action = guardedActionBinding(
+      previous,
+      proposed,
+      call,
+      guardAliasEdits,
+    )
+    if (action.length) {
+      return action
+    }
+
+    const [value] = call.arguments
 
     return [
       {
@@ -184,5 +224,113 @@ export function additionalRequiredGuardEdits(
     ]
   })
 
-  return [strip, ...inlined]
+  const panels = guardedPanelEdits(proposed, target, calls)
+
+  return [strip, ...inlined, ...panels]
+}
+
+function fixtureModule(target: string): string | undefined {
+  if (ROOT_NODE_TEST.test(target)) {
+    return './quality/node-fixture.mts'
+  }
+
+  return QUALITY_TEST.test(target) ? './node-fixture.mts' : undefined
+}
+
+const FIXTURE_GUARD = 'requireFixture'
+
+function parsedFixture(call: RequiredCall): boolean {
+  const [value] = call.arguments
+  if (
+    !typescript.isCallExpression(value) ||
+    typescript.isOptionalChain(value)
+  ) {
+    return false
+  }
+
+  const parser = value.expression
+  if (
+    !typescript.isPropertyAccessExpression(parser) ||
+    typescript.isOptionalChain(parser)
+  ) {
+    return false
+  }
+
+  const receiver = parser.expression
+  const json = typescript.isIdentifier(receiver) && receiver.text === 'JSON'
+
+  return json && parser.name.text === 'parse'
+}
+
+function fixtureEdits(
+  previous: SourceFile,
+  proposed: SourceFile,
+  target: string,
+  insideAssertion: (node: Node) => boolean,
+): GuardEdit[] {
+  const modulePath = fixtureModule(target)
+  if (!modulePath) {
+    return []
+  }
+
+  const declarations = proposed.statements.filter(
+    typescript.isImportDeclaration,
+  )
+  const guards = declarations.filter(
+    (statement) =>
+      requiredImport(statement, modulePath, FIXTURE_GUARD) === FIXTURE_GUARD,
+  )
+  const [declaration] = guards
+  const singleGuard = guards.length === 1 && declaration
+  if (!singleGuard || declaration.attributes) {
+    return []
+  }
+
+  const calls = guardCalls(
+    previous,
+    proposed,
+    declaration,
+    FIXTURE_GUARD,
+    insideAssertion,
+  )
+  if (!calls.length || !calls.every(parsedFixture)) {
+    return []
+  }
+
+  const edits: GuardEdit[] = [
+    {
+      start: declaration.getStart(proposed),
+      end: declaration.getEnd(),
+      text: '',
+    },
+  ]
+  for (const call of calls) {
+    const binding = singleUseBinding(previous, proposed, call)
+    if (binding.length) {
+      edits.push(...binding)
+      continue
+    }
+
+    const [value] = call.arguments
+    edits.push({
+      start: call.getStart(proposed),
+      end: value.getStart(proposed),
+      text: '',
+    })
+    edits.push({ start: value.getEnd(), end: call.getEnd(), text: '' })
+  }
+
+  return edits
+}
+
+export function additionalRequiredGuardEdits(
+  previous: SourceFile,
+  proposed: SourceFile,
+  target: string,
+  insideAssertion: (node: Node) => boolean,
+): GuardEdit[] {
+  const values = requiredValueEdits(previous, proposed, target, insideAssertion)
+  const fixtures = fixtureEdits(previous, proposed, target, insideAssertion)
+
+  return [...values, ...fixtures]
 }

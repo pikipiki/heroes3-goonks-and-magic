@@ -13,7 +13,7 @@ import {
   SpellPicker,
   UpgradeQuote,
 } from '../../src/components/game/recruitment-battle.mts'
-import { iconURL, renderInGameTheme } from './src-ui-fixtures.mjs'
+import { iconURL, renderInGameTheme } from './src-ui-fixtures.mts'
 
 const user = userEvent.setup()
 

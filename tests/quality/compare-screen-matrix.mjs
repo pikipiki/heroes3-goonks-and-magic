@@ -7,7 +7,7 @@ import {
   supplementalScreenSuites,
 } from '../../work/browser-tests/material-screen-cases.mjs'
 import { runScreenCapture } from '../../work/browser-tests/screen-capture-process.mts'
-import { isDeclaredVisualChange } from './visual-changes.mjs'
+import { isDeclaredVisualChange } from './visual-changes.mts'
 import { baselineShaFile, screensToCapture } from './visual/ci-impact.mjs'
 import { parseImageName } from './visual/dependency-map.mjs'
 import { captureUnits, preflightFormats } from './visual/matrix-plan.mjs'

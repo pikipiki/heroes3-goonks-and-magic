@@ -21,7 +21,7 @@ export type AssetChunk = PackedChunk | PlainChunk
 
 export interface ManifestFile {
   readonly path: string
-  readonly url?: string
+  readonly url?: string | undefined
   readonly size: number
   readonly hash: string
   readonly chunks: readonly AssetChunk[]
@@ -45,7 +45,7 @@ interface AssetResponse {
 export type FetchAsset = (
   url: string,
   options: { readonly headers: Record<string, string> },
-) => Promise<AssetResponse>
+) => Promise<AssetResponse | { readonly ok: false; readonly status: number }>
 
 interface Pack {
   loaded: number

@@ -80,7 +80,7 @@
           },
           {
             "job": "journeys",
-            "file": "work/browser-tests/storage-progress-e2e.mjs"
+            "file": "work/browser-tests/storage-progress-e2e.mts"
           },
           {
             "job": "node",
@@ -408,7 +408,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-visibility-recovery.dom.test.mjs",
+            "file": "tests/quality/mobile-visibility-recovery.dom.test.mts",
             "test": "pauses map drawing and deferred viewport resets when the tab is hidden again"
           },
           {
@@ -433,7 +433,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-visibility-recovery.dom.test.mjs",
+            "file": "tests/quality/mobile-visibility-recovery.dom.test.mts",
             "test": "keeps a scroll made after the player %s"
           }
         ]
@@ -581,7 +581,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/game-menu-dialog-native-e2e.mjs"
+            "file": "work/browser-tests/game-menu-dialog-native-e2e.mts"
           }
         ]
       }
@@ -600,7 +600,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-menus-and-map.dom.test.mjs",
+            "file": "tests/quality/mobile-menus-and-map.dom.test.mts",
             "test": "mounts mobile shell and navigates home, multiplayer, campaign and lobby menus"
           }
         ]
@@ -674,7 +674,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-lobby-settings.dom.test.mjs",
+            "file": "tests/quality/mobile-lobby-settings.dom.test.mts",
             "test": "waits for the native difficulty and faction receipts independently"
           }
         ]
@@ -688,7 +688,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-covered-navigation.dom.test.mjs",
+            "file": "tests/quality/mobile-covered-navigation.dom.test.mts",
             "test": "gives the menu back with a message when a launch fails in %s"
           }
         ]
@@ -746,7 +746,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-covered-navigation.dom.test.mjs",
+            "file": "tests/quality/mobile-covered-navigation.dom.test.mts",
             "test": "frees the map generator when a random map fails to launch"
           }
         ]
@@ -850,7 +850,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-lobby-settings.dom.test.mjs",
+            "file": "tests/quality/mobile-lobby-settings.dom.test.mts",
             "test": "keeps the random map form on screen during native hotseat setup"
           },
           {
@@ -876,7 +876,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/shared-device-native-e2e.mjs"
+            "file": "work/browser-tests/shared-device-native-e2e.mts"
           }
         ]
       },
@@ -884,7 +884,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/shared-device-native-e2e.mjs"
+            "file": "work/browser-tests/shared-device-native-e2e.mts"
           }
         ]
       }
@@ -971,7 +971,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/campaign-failures.dom.test.mjs",
+            "file": "tests/quality/campaign-failures.dom.test.mts",
             "test": "lets the player start again when a scenario fails %s"
           }
         ]
@@ -1027,7 +1027,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/campaign-failures.dom.test.mjs",
+            "file": "tests/quality/campaign-failures.dom.test.mts",
             "test": "continues past an introduction whose picture never comes"
           }
         ]
@@ -1199,7 +1199,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/game-menu-dialog-native-e2e.mjs"
+            "file": "work/browser-tests/game-menu-dialog-native-e2e.mts"
           }
         ]
       }
@@ -1219,7 +1219,7 @@
           },
           {
             "job": "node",
-            "file": "tests/autosave.test.mjs",
+            "file": "tests/autosave.test.mts",
             "test": "Autosave waits for an allowed engine state, prevents overlapping writes, and confirms persistence only"
           }
         ]
@@ -1240,7 +1240,7 @@
         "proof": [
           {
             "job": "node",
-            "file": "tests/autosave.test.mjs",
+            "file": "tests/autosave.test.mts",
             "test": "Combat defers periodic writes and checkpoints immediately on returning to the map"
           }
         ]
@@ -1297,7 +1297,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/menu-launch.test.mjs",
+            "file": "tests/quality/menu-launch.test.mts",
             "test": "restarts action %i with %s and keeps user preferences"
           }
         ]
@@ -1336,7 +1336,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-lobby-settings.dom.test.mjs",
+            "file": "tests/quality/mobile-lobby-settings.dom.test.mts",
             "test": "keeps the save picker usable after an automatic save cannot be deleted"
           }
         ]
@@ -1357,7 +1357,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/adventure-spell-native-e2e.mjs"
+            "file": "work/browser-tests/adventure-spell-native-e2e.mts"
           }
         ]
       }
@@ -1412,7 +1412,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/game-menu-dialog-native-e2e.mjs"
+            "file": "work/browser-tests/game-menu-dialog-native-e2e.mts"
           }
         ]
       }
@@ -1622,7 +1622,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/play-settings-native-e2e.mjs"
+            "file": "work/browser-tests/play-settings-native-e2e.mts"
           }
         ]
       }
@@ -1646,7 +1646,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/runtime-controls.test.mjs",
+            "file": "tests/quality/runtime-controls.test.mts",
             "test": "explains why cheats are unavailable and allows valid player, hero, and town targets"
           },
           {
@@ -1744,7 +1744,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-menus-and-map.dom.test.mjs",
+            "file": "tests/quality/mobile-menus-and-map.dom.test.mts",
             "test": "handles map actions, sheets, pointers, overview and wake lifecycle"
           },
           {
@@ -1805,7 +1805,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-menus-and-map.dom.test.mjs",
+            "file": "tests/quality/mobile-menus-and-map.dom.test.mts",
             "test": "centers directly on a single castle and waits for a choice when there are two"
           }
         ]
@@ -1859,7 +1859,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-menus-and-map.dom.test.mjs",
+            "file": "tests/quality/mobile-menus-and-map.dom.test.mts",
             "test": "ends only the active turn and restores the map from the world view"
           },
           {
@@ -2178,7 +2178,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-army-closed-receipt.dom.test.mjs",
+            "file": "tests/quality/mobile-army-closed-receipt.dom.test.mts",
             "test": "releases the army and reports an unconfirmed transfer or move at the same moment"
           }
         ]
@@ -2253,7 +2253,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hero-exchange.dom.test.mjs",
+            "file": "tests/quality/hero-exchange.dom.test.mts",
             "test": "recovers a timed-out transfer and stops accepting actions when the exchange leaves the screen"
           }
         ]
@@ -2711,7 +2711,7 @@
         "proof": [
           {
             "job": "node",
-            "file": "tests/hero-transition.test.mjs",
+            "file": "tests/hero-transition.test.mts",
             "test": "Leaving or cancelling during entry cannot reopen a stale hero window"
           }
         ]
@@ -2777,7 +2777,7 @@
         "proof": [
           {
             "job": "node",
-            "file": "tests/mobile-layout.test.mjs",
+            "file": "tests/mobile-layout.test.mts",
             "test": "Construction explains exhausted daily allowance and missing resources"
           },
           {
@@ -3340,7 +3340,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/builder-native-e2e.mjs"
+            "file": "work/browser-tests/builder-native-e2e.mts"
           }
         ]
       }
@@ -3455,7 +3455,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/adventure-spell-native-e2e.mjs"
+            "file": "work/browser-tests/adventure-spell-native-e2e.mts"
           }
         ]
       }
@@ -3667,7 +3667,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-native-controls.dom.test.mjs",
+            "file": "tests/quality/mobile-native-controls.dom.test.mts",
             "test": "prevents a second wait until the native battle allows it in %s"
           }
         ]
@@ -3684,7 +3684,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-town-and-battle.dom.test.mjs",
+            "file": "tests/quality/mobile-town-and-battle.dom.test.mts",
             "test": "discards a queued stance when a spell cancellation crosses a round boundary"
           }
         ]
@@ -3708,7 +3708,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-town-and-battle.dom.test.mjs",
+            "file": "tests/quality/mobile-town-and-battle.dom.test.mts",
             "test": "waits for spell cancellation and native readiness before switching to autocombat"
           },
           {
@@ -4015,7 +4015,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/online-login-submission.dom.test.mjs",
+            "file": "tests/quality/online-login-submission.dom.test.mts",
             "test": "validates names before calling the engine and accepts Enter"
           }
         ]
@@ -4024,7 +4024,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/online-login-submission.dom.test.mjs",
+            "file": "tests/quality/online-login-submission.dom.test.mts",
             "test": "validates names before calling the engine and accepts Enter"
           }
         ]
@@ -4033,7 +4033,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/online-login-submission.dom.test.mjs",
+            "file": "tests/quality/online-login-submission.dom.test.mts",
             "test": "validates names before calling the engine and accepts Enter"
           }
         ]
@@ -4042,7 +4042,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/online-login-submission.dom.test.mjs",
+            "file": "tests/quality/online-login-submission.dom.test.mts",
             "test": "gives control back on a new login snapshot from WASM and keeps the typed name"
           }
         ]
@@ -4095,7 +4095,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/online-lobby-unconfirmed.dom.test.mjs",
+            "file": "tests/quality/online-lobby-unconfirmed.dom.test.mts",
             "test": "stays quiet when the scenario is confirmed or the room is left in time"
           }
         ]
@@ -4171,7 +4171,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hosted-turn-notifications-late-creation.dom.test.mjs",
+            "file": "tests/quality/hosted-turn-notifications-late-creation.dom.test.mts",
             "test": "does not check alerts for a late creation while a saved game is resuming"
           }
         ]
@@ -4222,7 +4222,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/hosted-turn-notifications-join.dom.test.mjs",
+            "file": "tests/quality/hosted-turn-notifications-join.dom.test.mts",
             "test": "gates the native connection on hosted match readiness in $language"
           }
         ]
@@ -4231,7 +4231,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hosted-turn-notifications-limits.dom.test.mjs",
+            "file": "tests/quality/hosted-turn-notifications-limits.dom.test.mts",
             "test": "retries once when the socket never opens, then reports the limit once"
           }
         ]
@@ -4240,7 +4240,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hosted-turn-notifications-startup.dom.test.mjs",
+            "file": "tests/quality/hosted-turn-notifications-startup.dom.test.mts",
             "test": "abandons a native reconnect when the player leaves during its first retry"
           }
         ]
@@ -4292,7 +4292,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hosted-turn-notifications-delete-retry.dom.test.mjs",
+            "file": "tests/quality/hosted-turn-notifications-delete-retry.dom.test.mts",
             "test": "preserves both saved games while deletion is retried and removes only the acknowledged game"
           }
         ]
@@ -4319,7 +4319,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hosted-turn-notifications-delete-retry.dom.test.mjs",
+            "file": "tests/quality/hosted-turn-notifications-delete-retry.dom.test.mts",
             "test": "removes the saved code after a late deletion receipt without updating the detached menu"
           }
         ]
@@ -4358,7 +4358,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/notifications-and-code-copy.dom.test.mjs",
+            "file": "tests/quality/notifications-and-code-copy.dom.test.mts",
             "test": "manages turn notification permissions, persistence, languages and error paths"
           },
           {
@@ -4372,7 +4372,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hosted-turn-notifications-alerts.dom.test.mjs",
+            "file": "tests/quality/hosted-turn-notifications-alerts.dom.test.mts",
             "test": "retries an unverified alert status after an endpoint fallback and a network failure"
           }
         ]

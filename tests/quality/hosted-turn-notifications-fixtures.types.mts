@@ -31,7 +31,7 @@ export interface HostedFixtureOptions {
 }
 
 export interface DefaultHostedFixtureOptions extends HostedFixtureOptions {
-  endpoint?: undefined
+  endpoint?: `http://${string}` | `https://${string}` | undefined
   key?: undefined
   onJoining?: undefined
 }
@@ -61,4 +61,22 @@ export interface PresenceLabels {
   unavailable: string
   forget: string
   removed: string
+}
+
+export interface HostedRequest {
+  method: string
+  headers: Record<string, string>
+}
+
+export type DeleteRequest = (
+  address: string,
+  headers: Record<string, string>,
+) => Promise<unknown>
+
+export interface PendingJoin {
+  container: HTMLDivElement
+  controller: NonNullable<HostedController>
+  join: HTMLButtonElement
+  requests: { attempt: string | null; result: string | null }[]
+  runtime: MockHostedRuntime
 }

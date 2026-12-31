@@ -1018,7 +1018,7 @@ try{
   await testCommanderSanctuary({boot, state, approachEnemy, command, wait, page: () => page, report});
  }
  if (process.env.CASES === 'cart-travel') {
-  const { testCartMovement } = await import('./wog-cart-movement-cases.mjs');
+  const { testCartMovement } = await import('./wog-cart-movement-cases.mts');
   await testCartMovement({boot, state, approachEnemy, wait, page: () => page, report});
  }
  if (process.env.CASES === 'fireball-catapult') {

@@ -6,7 +6,7 @@ import {
 } from './engine-archive-path.mts'
 import { listModAssets } from './mod-assets.mjs'
 
-const archive = 'outputs/vcmi-wasm-goonk-0.4.340-standing-obstacles.tar.gz'
+const archive = 'outputs/vcmi-wasm-goonk-0.4.341-signed-obstacles.tar.gz'
 if (engineArchivePath() !== archive) {
   throw new Error(
     'Review the engine archive selected by ' + ENGINE_PREPARER_PATH,
@@ -14,7 +14,7 @@ if (engineArchivePath() !== archive) {
 }
 
 const approvedSha =
-  '970a8070a2b115f5873c60c69c51ec477897e9af82d2da8e282f6c9e2db648b6'
+  'd9a1cd57b2392c910090b69d699ecac755cb2b3174f2d7d7147a443bd4985216'
 if (!filesystem.lstatSync(archive).isFile())
   throw new Error('Invalid engine archive: ' + archive)
 const fingerprint = createHash('sha256')
