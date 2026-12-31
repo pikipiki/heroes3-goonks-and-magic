@@ -3899,3 +3899,7 @@ trouve la couverture complète, mais refuse quatre fichiers React absents de
 l’inventaire. Ils y sont ajoutés. Le combat et la ville Goonk sont [en ligne](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52907810232)
 sur `d6a8a78b9`, 608 fichiers servis identiques. Prochaine action : refaire le
 précontrôle et le contrôle complet de la carte, puis publier.
+
+Le [contrôle complet 52912755079](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52912755079) de la carte est vert sur `3f7dca7a8`,
+1243 modules couverts. La preuve de couverture de `pages.yml` pointe sur ce
+contrôle. Prochaine action : vérifier la publication Pages, puis les sièges.
