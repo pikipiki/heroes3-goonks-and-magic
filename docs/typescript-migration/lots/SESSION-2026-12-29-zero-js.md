@@ -4911,6 +4911,8 @@ Demande de Franky du 31 décembre, 17 h 53 UTC, avec une capture de son iPhone :
 - Le commit précédent a oublié `pages.yml` : la preuve de couverture est ajoutée ici.
 - Reste : publication, puis les sorts de combat en volume.
 
+Couleurs publiées : [Pages verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53022219195) sur `3cc649699`, 737 fichiers servis identiques.
+
 ## Sorts de combat en volume
 
 Demande de Franky du 31 décembre, 17 h 51 UTC : les sorts étaient plats, il les veut tous en 3D et fluides, surtout sur son Huawei.
