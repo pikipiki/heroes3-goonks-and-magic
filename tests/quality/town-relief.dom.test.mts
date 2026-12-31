@@ -5,9 +5,12 @@ import {
   reliefPreferences,
   saveReliefPreferences,
 } from '../../generated/web/relief-preferences.mjs'
-import { createTownRelief } from '../../generated/web/town-relief.mjs'
+import {
+  createTownRelief,
+  townOpeningWait,
+} from '../../generated/web/town-relief.mjs'
 
-import type { CastleTownOptions } from '../../src/browser/relief/contracts/town.types.mts'
+import type { ReliefTownOptions } from '../../src/browser/relief/contracts/town.types.mts'
 import type { ReliefChoice } from '../../src/browser/relief-preferences.types.mts'
 
 const HALL = {
@@ -46,18 +49,21 @@ afterEach(() => {
 function openRelief(failure?: Error) {
   const root = document.createElement('main')
   const area = document.createElement('div')
-  const opened: CastleTownOptions[] = []
+  const opened: ReliefTownOptions[] = []
   const close = vi.fn()
+  const wake = vi.fn()
+  const rest = vi.fn()
+  const isReady = vi.fn(() => false)
   const place = vi.fn(() => [HALL])
 
-  function openCastleTown(options: CastleTownOptions) {
+  function openReliefTown(options: ReliefTownOptions) {
     opened.push(options)
 
-    return { place, close }
+    return { place, close, wake, rest, isReady }
   }
 
   const load = vi.fn(() =>
-    failure ? Promise.reject(failure) : Promise.resolve({ openCastleTown }),
+    failure ? Promise.reject(failure) : Promise.resolve({ openReliefTown }),
   )
 
   area.className = 'mobile-play'
@@ -66,7 +72,7 @@ function openRelief(failure?: Error) {
 
   const relief = createTownRelief({ root, load, measure })
 
-  async function ready(): Promise<CastleTownOptions> {
+  async function ready(): Promise<ReliefTownOptions> {
     return vi.waitFor(() => {
       const [options] = opened
 
@@ -78,7 +84,18 @@ function openRelief(failure?: Error) {
     })
   }
 
-  return { root, area, relief, load, close, place, ready }
+  return {
+    root,
+    area,
+    relief,
+    load,
+    close,
+    place,
+    ready,
+    wake,
+    rest,
+    isReady,
+  }
 }
 
 it('loads nothing while the display is off or for another town', () => {
@@ -90,7 +107,7 @@ it('loads nothing while the display is off or for another town', () => {
 
   choose('light')
 
-  expect(relief.follow({ ...VIEW, faction: 'tower' })).toBeUndefined()
+  expect(relief.follow({ ...VIEW, faction: 'unknown' })).toBeUndefined()
   expect(load).not.toHaveBeenCalled()
 })
 
@@ -139,15 +156,65 @@ it('returns to the usual town when the player turns the display off', async () =
   expect(relief.follow(VIEW)).toBeUndefined()
 })
 
-it('does not open a town left before the end of its loading', async () => {
-  const { area, relief, load, close } = openRelief()
+it('loads the last town from the map and keeps it between two visits', async () => {
+  localStorage.setItem('heroes-goonk.relief-last-town', 'castle')
+
+  const { root, area, relief, load, ready, close, ...town } = openRelief()
+
+  relief.warm()
+  relief.warm()
+
+  const { faction, onShown } = await ready()
+
+  expect(faction).toBe('castle')
+  expect(relief.prepare(VIEW)).toBe('loading')
+  expect(area).toBeEmptyDOMElement()
+
+  town.isReady.mockReturnValue(true)
+  onShown(false)
+
+  expect(root).not.toHaveAttribute('data-town-view')
+  expect(relief.prepare(VIEW)).toBe('ready')
 
   relief.follow(VIEW)
   relief.release()
+  relief.follow(VIEW)
+
+  expect(load).toHaveBeenCalledOnce()
+  expect(town.wake).toHaveBeenCalledTimes(2)
+  expect(town.rest).toHaveBeenCalledOnce()
+  expect(close).not.toHaveBeenCalled()
+})
+
+it('waits for nothing when the town has no 3D view', () => {
+  localStorage.setItem('heroes-goonk.relief-last-town', 'unknown')
+
+  const { relief, load } = openRelief()
+
+  relief.warm()
+
+  expect(relief.prepare({ ...VIEW, faction: 'unknown' })).toBe('flat')
+  expect(load).not.toHaveBeenCalled()
+})
+
+it('gives the 3D town more time to appear at once', () => {
+  expect(townOpeningWait({ mode: 'town' })).toBe(1500)
+  expect(townOpeningWait({ mode: 'hero' })).toBe(350)
+
+  choose('off')
+
+  expect(townOpeningWait({ mode: 'town' })).toBe(350)
+})
+
+it('does not open a town refused before the end of its loading', async () => {
+  const { area, relief, load, wake } = openRelief()
+
+  relief.follow(VIEW)
+  choose('off')
   await load.mock.results[0]?.value
 
   expect(area).toBeEmptyDOMElement()
-  expect(close).not.toHaveBeenCalled()
+  expect(wake).not.toHaveBeenCalled()
 })
 
 it('keeps the usual town after a failure, until the next choice', async () => {

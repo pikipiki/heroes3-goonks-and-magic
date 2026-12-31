@@ -11,14 +11,10 @@ import { townCamera } from './town-camera.mjs'
 import { townLightAt } from './town-light.mjs'
 import { createTownGrowth } from './town-growth.mjs'
 import { createTownPasses } from './town-passes.mjs'
-import { buildAtlas, loadBuildings, loadGround } from './town-pictures.mjs'
+import { loadTownPictures } from './town-pictures.mjs'
 import { lampsOf, planTown } from './town-plan.mjs'
 import { sparksOf } from './town-sparks.mjs'
-import {
-  createLandTextures,
-  createTownTextures,
-  deleteTownTextures,
-} from './town-textures.mjs'
+import { createLandTextures, createTownTextures } from './town-textures.mjs'
 import type { TownPainterOptions } from './town-painter.types.mjs'
 import type {
   FinishLook,
@@ -32,11 +28,7 @@ import type {
   SceneMoment,
   ScreenPoint,
 } from '../contracts/relief.types.mjs'
-import type {
-  TownReading,
-  TownScene,
-  TownTextures,
-} from '../contracts/town.types.mjs'
+import type { TownReading, TownScene } from '../contracts/town.types.mjs'
 
 const SHARP_SPAN = 0.42
 const SUN_DISTANCE = 1e6
@@ -90,68 +82,29 @@ export function leanOf(
   return lean
 }
 
-function artKeysOf({ buildings }: TownReading): readonly string[] {
-  const artKeys = new Set(buildings.map(({ artKey }) => artKey))
-
-  const orderedKeys = [...artKeys].sort()
-
-  return orderedKeys
-}
-
 export async function createTownPainter(
   graphics: ReliefGraphics,
-  { files, scenery, read, isCalm }: TownPainterOptions,
+  { files, model, read, isCalm }: TownPainterOptions,
 ): Promise<ReliefPainter> {
   const { context } = graphics
-  const ground = await loadGround(files)
+  const { scenery, sheet } = model
+  const loading = loadTownPictures(files)
   const enlarge = createEnlarge(graphics)
-  const drawTown = createTownPasses(graphics)
+  const drawTown = createTownPasses(graphics, scenery.air)
   const drawFinish = createFinish(graphics)
   const growth = createTownGrowth()
   const sendScene = createSceneSender(context)
+  const pictures = await loading
+  const land = createLandTextures(graphics, enlarge, pictures)
+  const town = createTownTextures(graphics, enlarge, pictures, sheet)
   let targets: FinishTargets | undefined
-  let shownKeys = artKeysOf(read())
-
-  async function load(artKeys: readonly string[]): Promise<TownTextures> {
-    const pictures = await loadBuildings(artKeys, files)
-
-    return createTownTextures(
-      graphics,
-      enlarge,
-      buildAtlas(pictures, ground.cliff),
-      scenery,
-    )
-  }
-
-  let town = await load(shownKeys)
-  const land = createLandTextures(graphics, enlarge, ground)
-
-  async function change(artKeys: readonly string[]): Promise<void> {
-    shownKeys = artKeys
-    const next = await load(artKeys)
-
-    if (shownKeys === artKeys) {
-      deleteTownTextures(graphics, town)
-      town = next
-    } else {
-      deleteTownTextures(graphics, next)
-    }
-  }
-
-  function followBuildings(reading: TownReading): void {
-    const artKeys = artKeysOf(reading)
-
-    if (artKeys.join() !== shownKeys.join()) {
-      void change(artKeys).catch(console.error)
-    }
-  }
 
   function describe(reading: TownReading, moment: SceneMoment): TownScene {
     const { width, height } = context.canvas
     const lean = leanOf(moment, isCalm)
-    const items = planTown(reading.buildings, scenery, town.areas)
+    const items = planTown(reading.buildings, scenery, sheet.areas)
     const camera = townCamera({ aspect: width / height, lean })
-    const light = townLightAt(weekHour(reading.weekday))
+    const light = townLightAt(weekHour(reading.weekday), scenery.air)
     const lamps = lampsOf(items, scenery)
 
     return { camera, light, lamps, items }
@@ -173,7 +126,6 @@ export async function createTownPainter(
     const { time } = moment
     const reading = read()
 
-    followBuildings(reading)
     const scene = describe(reading, moment)
     const { items } = scene
     const states = growth.step(items, reading.hovered, moment.elapsed)

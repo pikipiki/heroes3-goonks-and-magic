@@ -3818,3 +3818,31 @@ Le précontrôle 52882184098 et la qualification 52883435612 passent sur
 `cfa21f05dce61eb94ed8ea8e0690f3e7dc056cf6`, avec 1178 modules couverts : le fond
 de la ville Château en 3D est assombri. Prochaine action : vérifier Pages et
 l’essai iPhone, puis publier l’ouverture directe en 3D et les autres villes.
+
+Demandes de Franky, essai fluide sur son P30 Pro : supprimer le passage
+visible de la 2D à la 3D et raccourcir l’ouverture, puis porter la 3D dans les
+autres villes et le combat. Le relief des bâtiments était recalculé à chaque
+ouverture, 1,4 s sur un processeur ralenti quatre fois. Il est maintenant
+préparé par `scripts/relief/prepare-sheets.py`. La ville se charge depuis la
+carte, reste prête entre deux visites et s’affiche dès l’ouverture. Prochaine
+action : autres villes, contrôles GitHub, publication, puis combat.
+
+Correctif du fond publié sur `30c252018`, Pages en cours. R05 : huit autres
+villes ont leur vue 3D. `scripts/relief/prepare-sheets.py` prépare depuis les
+images versionnées les bâtiments, leur relief, les fenêtres éclairées, l’eau et
+le raccord du ciel. Chaque ville a ses places, ses lumières et son air dans
+`src/browser/relief/town/sceneries`. La lave brille, le ciel du Donjon reste
+fermé. `relief-town-models.test.mts` vérifie que chaque bâtiment a une image et
+une place. Les 696 tests ciblés passent. Prochaine action : contrôles GitHub,
+publication, puis le combat et la ville Goonk.
+
+Le précontrôle 52888139926 échoue sur `8555d9857` : deux témoins du moteur
+lient l’empreinte de `mobile-session.mjs`, que l’ouverture en 3D modifiait. Le
+module et ses témoins restent identiques à `main`. L’attente propre aux villes
+est lue par `hero-transition.mts`, hors de ces témoins. Prochaine action :
+relancer les contrôles GitHub, puis publier les villes.
+
+Le [contrôle complet 52890959507](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52890959507) est vert sur `be1166b5c` : 1 193 modules
+couverts. La preuve de couverture de `pages.yml` pointe sur ce contrôle.
+Prochaine action : vérifier la publication Pages, puis terminer les tests du
+combat en 3D, déjà essayé dans un vrai combat sur le Mac.

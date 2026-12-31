@@ -27,6 +27,7 @@ vec4 farLand() {
   vec3 light = u_shadeColour.rgb * .6 + u_sunColour.rgb * .36;
   float haze = .16 + .22 * smoothstep(.03, 0., v_view.y) * (1. - NIGHT);
   vec3 colour = mix(land.rgb * land.rgb * light, u_hazeColour.rgb * HAZE_LIGHT, haze);
+  colour += heatOf(land.rgb, place / 1024.);
   return vec4(colour, land.a * smoothstep(1., 6., place.y));
 }
 
@@ -36,7 +37,8 @@ void main() {
   float towardsSun = max(dot(normalize(vec3(v_view, 1.)), u_sun.xyz), 0.);
   float disc = smoothstep(.99955, .9998, towardsSun) * mix(12., 5., NIGHT);
   float glow = pow(towardsSun, 700.) * .9 + pow(towardsSun, 40.) * .22;
-  colour += u_sunColour.rgb * (disc + glow) * (1. - cloud * .7) + stars(cloud);
+  vec3 lights = u_sunColour.rgb * (disc + glow) * (1. - cloud * .7) + stars(cloud);
+  colour += lights * u_air.y;
   vec4 land = farLand();
   o_colour = vec4(mix(colour, land.rgb, land.a), 1.);
 }`
@@ -79,6 +81,7 @@ void main() {
   vec3 colour = landColour(ground.rgb * ground.rgb);
   vec3 sun = u_sunColour.rgb * (.45 + .55 * max(u_sun.y, 0.)) * cloudShade(v_point);
   colour *= u_shadeColour.rgb * 1.25 + sun + lampLight(v_point, vec3(0., 1., 0.), .5);
+  colour += heatOf(ground.rgb, place);
   if (ground.a < .99) colour = mix(water(place, colour), colour, ground.a);
   o_colour = vec4(withHaze(colour, v_distance) * shown, shown);
 }`

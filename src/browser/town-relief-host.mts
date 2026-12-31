@@ -1,10 +1,12 @@
 import { required } from './required-value.mjs'
-import type { ReliefQuality } from './relief/contracts/relief.types.mjs'
-import type { CastleTown, TownReading } from './relief/contracts/town.types.mjs'
+import type { ReliefTown } from './relief/contracts/town.types.mjs'
 import type {
   TownReliefHost,
   TownReliefHostOptions,
+  TownReliefRequest,
 } from './town-relief.types.mjs'
+
+const LATE_CLASS = 'town-relief--late'
 
 export function createTownReliefHost({
   root,
@@ -12,23 +14,30 @@ export function createTownReliefHost({
   onFailure,
 }: TownReliefHostOptions): TownReliefHost {
   const host = document.createElement('div')
-  let town: CastleTown | undefined
+  let town: ReliefTown | undefined
+  let openFaction: string | undefined
+  let isAwake = false
   let isShown = false
-  let isOpen = false
   let visit = 0
 
   host.className = 'town-relief'
 
-  function close(): void {
-    if (isOpen) {
-      visit += 1
-      isOpen = false
-      town?.close()
-      town = undefined
+  function rest(): void {
+    if (isAwake) {
+      isAwake = false
       isShown = false
+      town?.rest()
       host.remove()
       delete root.dataset.townView
     }
+  }
+
+  function close(): void {
+    rest()
+    visit += 1
+    openFaction = undefined
+    town?.close()
+    town = undefined
   }
 
   function leave(): void {
@@ -36,27 +45,26 @@ export function createTownReliefHost({
     onFailure()
   }
 
-  function show(shown: boolean): void {
+  function onShown(shown: boolean): void {
     isShown = shown
-    root.dataset.townView = shown ? 'relief' : 'flat'
+
+    if (isAwake) {
+      root.dataset.townView = shown ? 'relief' : 'flat'
+    }
   }
 
-  async function open(
-    quality: ReliefQuality,
-    read: () => TownReading,
-  ): Promise<void> {
+  async function open(request: TownReliefRequest): Promise<void> {
     const opened = visit
 
-    isOpen = true
-    required(root.querySelector('.mobile-play'), 'game area').append(host)
-
     try {
-      const { openCastleTown } = await load()
+      const { openReliefTown } = await load()
 
       if (opened === visit) {
-        const options = { host, quality, read, onShown: show, onLeave: leave }
+        town = openReliefTown({ ...request, host, onShown, onLeave: leave })
 
-        town = openCastleTown(options)
+        if (isAwake) {
+          town?.wake()
+        }
       }
     } catch (error) {
       console.error(error)
@@ -64,24 +72,31 @@ export function createTownReliefHost({
     }
   }
 
-  function resize(width: number, height: number): void {
+  function prepare(request: TownReliefRequest): boolean {
+    if (openFaction !== request.faction) {
+      close()
+      openFaction = request.faction
+      void open(request)
+    }
+
+    return town?.isReady() ?? false
+  }
+
+  function show(width: number, height: number): void {
     host.style.width = `${width}px`
     host.style.height = `${height}px`
+
+    if (!isAwake) {
+      isAwake = true
+      host.classList.toggle(LATE_CLASS, town?.isReady() !== true)
+      required(root.querySelector('.mobile-play'), 'game area').append(host)
+      town?.wake()
+    }
   }
 
-  function hasOpened(): boolean {
-    return isOpen
-  }
-
-  function shownTown(): CastleTown | undefined {
+  function shownTown(): ReliefTown | undefined {
     return isShown ? town : undefined
   }
 
-  return {
-    open,
-    close,
-    resize,
-    isOpen: hasOpened,
-    shownTown,
-  }
+  return { prepare, show, rest, close, shownTown }
 }

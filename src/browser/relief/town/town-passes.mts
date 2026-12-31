@@ -18,6 +18,7 @@ import type {
 } from '../contracts/graphics.types.mjs'
 import type { DayLight } from '../contracts/relief.types.mjs'
 import type {
+  AirStrength,
   TownFrame,
   TownItem,
   TownLandTextures,
@@ -31,6 +32,8 @@ const LONGEST_SHADOW = { across: 1.5, away: 2.2 }
 const SHADOW_STRETCH = 0.55
 const LEAST_SHADOW = 0.2
 const SHADOW_DARKNESS = { day: 0.62, night: 0.5 }
+
+const OPEN_AIR: AirStrength = { heat: 0, openness: 1, cloudTint: 0 }
 
 const MISTS: readonly TownMist[] = [
   { distance: 7600, height: 1500, strength: 0.05 },
@@ -61,7 +64,10 @@ function lastOf(items: readonly TownItem[], { distance }: TownMist): number {
   return items.filter(({ place }) => place[2] >= distance).length
 }
 
-export function createTownPasses(graphics: ReliefGraphics): DrawTown {
+export function createTownPasses(
+  graphics: ReliefGraphics,
+  { heat, openness, cloudTint }: AirStrength = OPEN_AIR,
+): DrawTown {
   const { context, drawSquare } = graphics
   const batches = createTownBatches(context)
   const skyProgram = createProgram(context, SKY_SHADER)
@@ -73,6 +79,7 @@ export function createTownPasses(graphics: ReliefGraphics): DrawTown {
 
   function start(program: ReliefProgram, land: TownLandTextures): void {
     context.useProgram(program.program)
+    context.uniform3f(program.locate('u_air'), heat, openness, cloudTint)
     readPicture(context, program, 'u_noise', UNITS.noise, land.noise)
   }
 

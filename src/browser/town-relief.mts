@@ -7,21 +7,46 @@ import {
 import { createTownReliefHost } from './town-relief-host.mjs'
 import type {
   NamedBuilding,
+  ReliefTown,
   TownReading,
 } from './relief/contracts/town.types.mjs'
 import type {
+  OpenedWindow,
   PlacedBuildings,
+  TownOpening,
   TownRelief,
   TownReliefModule,
   TownReliefOptions,
   TownReliefView,
 } from './town-relief.types.mjs'
 
-const RELIEF_FACTION = 'castle'
+const RELIEF_FACTIONS: ReadonlySet<string> = new Set([
+  'castle',
+  'rampart',
+  'tower',
+  'inferno',
+  'necropolis',
+  'dungeon',
+  'stronghold',
+  'fortress',
+  'conflux',
+])
+const LAST_TOWN = 'heroes-goonk.relief-last-town'
+const FIRST_TOWN = 'castle'
 const MIDWEEK = 3
+const FLAT_WAIT = 350
+const RELIEF_WAIT = 1500
 
-function loadCastle(): Promise<TownReliefModule> {
-  return import('./relief/town/castle-town.mjs')
+function loadTowns(): Promise<TownReliefModule> {
+  return import('./relief/town/relief-town.mjs')
+}
+
+export function townOpeningWait({ mode }: OpenedWindow): number {
+  const quality = reliefQualityIn(reliefPreferences(), 'town')
+
+  const isReliefTown = mode === 'town' && quality !== undefined
+
+  return isReliefTown ? RELIEF_WAIT : FLAT_WAIT
 }
 
 function readingOf({
@@ -44,18 +69,48 @@ function isSamePlace(
   return isSameSize && buildings === second.buildings
 }
 
+function createPlacement<Building extends NamedBuilding>(
+  measure: TownReliefOptions['measure'],
+): (
+  town: ReliefTown,
+  view: TownReliefView<Building>,
+) => PlacedBuildings<Building> {
+  let placedFor: TownReliefView<Building> | undefined
+  let placed: PlacedBuildings<Building> = []
+
+  return (town, view) => {
+    const { width, height, buildings } = view
+
+    if (!placedFor || !isSamePlace(placedFor, view)) {
+      placedFor = view
+      placed = town.place(buildings, { width, height, measure })
+    }
+
+    return placed
+  }
+}
+
 export function createTownRelief<Building extends NamedBuilding>({
   root,
   measure,
-  load = loadCastle,
+  load = loadTowns,
 }: TownReliefOptions): TownRelief<Building> {
+  const place = createPlacement<Building>(measure)
   let quality = reliefQualityIn(reliefPreferences(), 'town')
-  let hasFailed = false
-  let placedFor: TownReliefView<Building> | undefined
-  let placed: PlacedBuildings<Building> | undefined
+  let isWarm = false
+  let shownFaction: string | undefined
+  let reading: TownReading = {
+    buildings: [],
+    weekday: MIDWEEK,
+    hovered: undefined,
+  }
+
+  function read(): TownReading {
+    return reading
+  }
 
   function onFailure(): void {
-    hasFailed = true
+    quality = undefined
   }
 
   const host = createTownReliefHost({
@@ -66,57 +121,61 @@ export function createTownRelief<Building extends NamedBuilding>({
 
   function changePreference(): void {
     quality = reliefQualityIn(reliefPreferences(), 'town')
-    hasFailed = false
+    isWarm = false
     host.close()
-  }
-
-  function place(
-    view: TownReliefView<Building>,
-  ): PlacedBuildings<Building> | undefined {
-    const { width, height, buildings } = view
-    const town = host.shownTown()
-
-    const isPlaced = placedFor !== undefined && isSamePlace(placedFor, view)
-
-    if (town && !isPlaced) {
-      placedFor = view
-      placed = town.place(buildings, { width, height, measure })
-    }
-
-    return town ? placed : undefined
-  }
-
-  let reading: TownReading = {
-    buildings: [],
-    weekday: MIDWEEK,
-    hovered: undefined,
   }
 
   globalThis.addEventListener(RELIEF_PREFERENCE_EVENT, changePreference)
 
+  function open(faction: string): TownOpening {
+    if (!quality || !RELIEF_FACTIONS.has(faction)) {
+      return 'flat'
+    }
+
+    isWarm = true
+    const isReady = host.prepare({ faction, quality, read })
+
+    return isReady ? 'ready' : 'loading'
+  }
+
+  function warm(): void {
+    if (!isWarm) {
+      open(localStorage.getItem(LAST_TOWN) ?? FIRST_TOWN)
+    }
+  }
+
+  function prepare(view: TownReliefView<Building>): TownOpening {
+    reading = readingOf(view)
+
+    return open(view.faction)
+  }
+
   function follow(
     view: TownReliefView<Building>,
   ): PlacedBuildings<Building> | undefined {
-    const isPossible = !hasFailed && view.faction === RELIEF_FACTION
+    const { faction, width, height } = view
 
-    if (!quality || !isPossible) {
-      host.close()
+    if (prepare(view) === 'flat') {
+      host.rest()
 
       return undefined
     }
 
-    reading = readingOf(view)
-    host.resize(view.width, view.height)
-
-    if (!host.isOpen()) {
-      void host.open(quality, () => reading)
+    if (shownFaction !== faction) {
+      shownFaction = faction
+      localStorage.setItem(LAST_TOWN, faction)
     }
 
-    return place(view)
+    host.show(width, height)
+    const town = host.shownTown()
+
+    return town && place(town, view)
   }
 
   return {
-    release: host.close,
+    warm,
+    prepare,
+    release: host.rest,
     follow,
   }
 }

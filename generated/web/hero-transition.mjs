@@ -1,4 +1,5 @@
 import { orderCodes } from './engine/order-codes.mjs'
+import { townOpeningWait } from './town-relief.mjs'
 const adapted = new Set([
   'map',
   'battle',
@@ -82,7 +83,7 @@ export function createHeroTransition(
       ) {
         if (pending?.mode !== next.mode) {
           frames = 0
-          pendingUntil = now() + Math.min(timeout, 350)
+          pendingUntil = now() + Math.min(timeout, townOpeningWait(next))
         }
         pending = next
         return

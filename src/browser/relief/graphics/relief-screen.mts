@@ -2,10 +2,12 @@ import { canShowRelief } from './device-support.mjs'
 import { watchDevice } from './device-watch.mjs'
 import { createGraphics, openContext, readAbilities } from './graphics.mjs'
 import { createReliefDisplay } from './relief-display.mjs'
+import { createReliefPresence } from './relief-presence.mjs'
 import { choiceAfterLoss } from './restart-policy.mjs'
 import type {
   ReliefDisplay,
   ReliefLeave,
+  ReliefPainter,
   ReliefScreenOptions,
   ReliefSession,
 } from '../contracts/graphics.types.mjs'
@@ -46,10 +48,9 @@ function runScreen(
 
     try {
       const painter = await prepare(createGraphics(context))
-      const isCurrent = startedAfter === losses && !signal.aborted
 
-      if (isCurrent) {
-        display.show(painter, quality)
+      if (startedAfter === losses && !signal.aborted) {
+        presence.accept(painter)
       }
     } catch (error) {
       const isExpected = signal.aborted || context.isContextLost()
@@ -63,6 +64,7 @@ function runScreen(
 
   function restartLater(): void {
     losses += 1
+    presence.forget()
     const choice = choiceAfterLoss(losses)
 
     if (choice === 'give-up') {
@@ -109,9 +111,16 @@ function runScreen(
     onSlow,
   })
 
+  function show(painter: ReliefPainter): void {
+    display.show(painter, quality)
+  }
+
+  const presence = createReliefPresence({ show, hide: display.hide })
+  const { isReady, wake, rest } = presence
+
   void start()
 
-  return { canvas, push: display.push, close }
+  return { canvas, push: display.push, isReady, wake, rest, close }
 }
 
 export function openReliefScreen(

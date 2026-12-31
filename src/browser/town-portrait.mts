@@ -14,7 +14,11 @@ import { townBuildingArt } from './town/building-art.mjs'
 import { eighthTownArt } from './town/eighth/building-art.mjs'
 import type { TownBuilding, TownState } from './town-portrait-layout.mjs'
 import type { TownBuildingTarget } from './town-portrait-overlay.mjs'
-import type { TownPortraitPaintContext } from './town-portrait.types.mts'
+import type {
+  ShownSize,
+  TownPortraitPaintContext,
+} from './town-portrait.types.mts'
+import type { TownOpening } from './town-relief.types.mjs'
 
 export { eighthTownRecruitment } from './town-portrait-labels.mjs'
 export {
@@ -202,7 +206,7 @@ function createFlatPainter(
   return (
     context: TownPortraitPaintContext,
     shown: ReturnType<ReturnType<typeof createArtwork>>,
-    { width, height }: Pick<DOMRect, 'width' | 'height'>,
+    { width, height }: ShownSize,
     newBuilding: number | null | undefined,
   ) => {
     const background = pictures.ready(shown.background)
@@ -212,6 +216,25 @@ function createFlatPainter(
       drawArtwork(context, artwork, newBuilding)
     }
   }
+}
+
+function shownSize(scene: Element, root: HTMLElement): ShownSize {
+  const width = scene.clientWidth || root.clientWidth
+  const height = scene.clientHeight || root.clientHeight
+
+  return { width, height }
+}
+
+function isTownReady(
+  opening: TownOpening,
+  { settled }: ReturnType<typeof createPictures>,
+  { background, artwork }: ReturnType<ReturnType<typeof createArtwork>>,
+): boolean {
+  if (opening !== 'flat') {
+    return opening === 'ready'
+  }
+
+  return settled(background) && artwork.every(({ picture }) => settled(picture))
 }
 
 export function createTownPortrait(options: TownPortraitOptions) {
@@ -230,8 +253,7 @@ export function createTownPortrait(options: TownPortraitOptions) {
 
   function assets(
     state: TownState,
-    width: number,
-    height: number,
+    { width, height }: ShownSize,
     faction: string,
   ) {
     if (activeFaction !== faction) {
@@ -245,16 +267,18 @@ export function createTownPortrait(options: TownPortraitOptions) {
   return {
     prepare(state: TownState, enabled = true) {
       const faction = portraitTownFaction(state)
+      if (enabled && state.mode === 'map') {
+        relief.warm()
+      }
+
       if (!enabled || state.mode !== 'town' || !faction) return true
 
-      const width = scene.clientWidth || root.clientWidth
-      const height = scene.clientHeight || root.clientHeight
-      const { background, artwork } = assets(state, width, height, faction)
+      const { width, height } = shownSize(scene, root)
+      const shown = assets(state, { width, height }, faction)
+      const view = { ...shown, faction, width, height, day: state.day }
+      const opening = relief.prepare({ ...view, hovered: undefined })
 
-      return (
-        pictures.settled(background) &&
-        artwork.every(({ picture }) => pictures.settled(picture))
-      )
+      return isTownReady(opening, pictures, shown)
     },
     highlight(buildingId?: number | null) {
       newBuilding = buildingId
@@ -275,19 +299,19 @@ export function createTownPortrait(options: TownPortraitOptions) {
         return false
       }
 
-      const shown = assets(state, width, height, faction)
-      if (!pictures.settled(shown.background)) {
+      const shown = assets(state, { width, height }, faction)
+      const hovered = overlay.hovered ?? newBuilding ?? undefined
+      const { buildings } = shown
+      const { day: gameDay } = state
+      const view = { faction, width, height, buildings, day: gameDay, hovered }
+      const placed = relief.follow(view)
+      if (!placed && !pictures.settled(shown.background)) {
         overlay.release()
 
         return true
       }
 
       overlay.show(faction, width, height)
-      const hovered = overlay.hovered ?? newBuilding ?? undefined
-      const { buildings } = shown
-      const { day: gameDay } = state
-      const view = { faction, width, height, buildings, day: gameDay, hovered }
-      const placed = relief.follow(view)
 
       const isRelief = placed !== undefined
       if (isRelief !== wasRelief) {

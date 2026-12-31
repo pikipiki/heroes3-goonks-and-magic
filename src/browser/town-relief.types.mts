@@ -1,16 +1,14 @@
-import type { ReliefQuality } from './relief/contracts/relief.types.mjs'
 import type {
-  CastleTown,
-  CastleTownOptions,
+  ReliefTown,
+  ReliefTownOptions,
   NamedBuilding,
   TownPlacedTarget,
-  TownReading,
 } from './relief/contracts/town.types.mjs'
 
 export interface TownReliefModule {
-  readonly openCastleTown: (
-    options: CastleTownOptions,
-  ) => CastleTown | undefined
+  readonly openReliefTown: (
+    options: ReliefTownOptions,
+  ) => ReliefTown | undefined
 }
 
 export interface TownReliefOptions {
@@ -28,6 +26,17 @@ export interface TownReliefView<Building extends NamedBuilding> {
   readonly hovered: number | undefined
 }
 
+export type TownReliefRequest = Pick<
+  ReliefTownOptions,
+  'faction' | 'quality' | 'read'
+>
+
+export type TownOpening = 'flat' | 'loading' | 'ready'
+
+export interface OpenedWindow {
+  readonly mode: string
+}
+
 export interface TownReliefHostOptions {
   readonly root: HTMLElement
   readonly load: () => Promise<TownReliefModule>
@@ -35,19 +44,18 @@ export interface TownReliefHostOptions {
 }
 
 export interface TownReliefHost {
-  readonly open: (
-    quality: ReliefQuality,
-    read: () => TownReading,
-  ) => Promise<void>
+  readonly prepare: (request: TownReliefRequest) => boolean
+  readonly show: (width: number, height: number) => void
+  readonly rest: () => void
   readonly close: () => void
-  readonly resize: (width: number, height: number) => void
-  readonly isOpen: () => boolean
-  readonly shownTown: () => CastleTown | undefined
+  readonly shownTown: () => ReliefTown | undefined
 }
 
 export type PlacedBuildings<Building> = readonly (Building & TownPlacedTarget)[]
 
 export interface TownRelief<Building extends NamedBuilding> {
+  readonly warm: () => void
+  readonly prepare: (view: TownReliefView<Building>) => TownOpening
   readonly follow: (
     view: TownReliefView<Building>,
   ) => PlacedBuildings<Building> | undefined

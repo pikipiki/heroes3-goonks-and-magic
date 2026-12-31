@@ -15,7 +15,7 @@ import {
 } from './town-portrait-fixtures.mts'
 
 import type {
-  CastleTownOptions,
+  ReliefTownOptions,
   PlacedTargets,
 } from '../../src/browser/relief/contracts/town.types.mts'
 
@@ -25,10 +25,10 @@ interface CanvasElementDouble {
 
 declare const HTMLCanvasElement: CanvasElementDouble
 
-const { openCastleTown } = vi.hoisted(() => ({ openCastleTown: vi.fn() }))
+const { openReliefTown } = vi.hoisted(() => ({ openReliefTown: vi.fn() }))
 
-vi.mock('../../generated/web/relief/town/castle-town.mjs', () => ({
-  openCastleTown,
+vi.mock('../../generated/web/relief/town/relief-town.mjs', () => ({
+  openReliefTown,
 }))
 
 const TOWN = {
@@ -64,27 +64,38 @@ afterEach(() => {
 
 it('places the names on the 3D town and leaves the usual picture', async () => {
   const context = paintContext()
-  const opened: CastleTownOptions[] = []
+  const opened: ReliefTownOptions[] = []
   const close = vi.fn()
+  const wake = vi.fn()
+  const isReady = vi.fn(() => false)
   const place = vi.fn((buildings: readonly object[], _size: PlacedTargets) =>
     buildings.map((building) => ({ ...building, ...PLACED })),
   )
 
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context)
-  openCastleTown.mockImplementation((options: CastleTownOptions) => {
+  openReliefTown.mockImplementation((options: ReliefTownOptions) => {
     opened.push(options)
 
-    return { place, close }
+    return { place, close, isReady, wake, rest: wake }
   })
 
   const { portrait } = mountPortrait(createTownPortrait, TOWN)
 
-  portrait.prepare(TOWN)
-  await loadAll()
-  portrait.paint(context, 390, 700, TOWN, true)
+  portrait.prepare({ mode: 'map' }, true)
   await vi.waitFor(() => {
     expect(opened).toHaveLength(1)
   })
+
+  portrait.prepare(TOWN, true)
+  await loadAll()
+
+  expect(portrait.prepare(TOWN, true)).toBe(false)
+
+  isReady.mockReturnValue(true)
+
+  expect(portrait.prepare(TOWN, true)).toBe(true)
+
+  portrait.paint(context, 390, 700, TOWN, true)
 
   expect(context.drawImage).toHaveBeenCalled()
 

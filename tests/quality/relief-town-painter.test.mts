@@ -13,24 +13,38 @@ import {
   createFakePage,
 } from './relief/graphics-fixtures.mts'
 import { createFakePen, stubPictures } from './relief/picture-fixtures.mts'
-import { FORT, GATE, HALL, SCENERY, TAVERN } from './relief/town-fixtures.mts'
+import {
+  FORT,
+  GATE,
+  HALL,
+  SCENERY,
+  SHEET,
+  TAVERN,
+} from './relief/town-fixtures.mts'
 
 import type { ReliefPainter } from '../../src/browser/relief/contracts/graphics.types.mts'
 import type { SceneMoment } from '../../src/browser/relief/contracts/relief.types.mts'
-import type { TownReading } from '../../src/browser/relief/contracts/town.types.mts'
-
-function sceneryAddress(name: string): string {
-  return `relief/${name}`
-}
-
-function buildingAddress(artKey: string): string {
-  return `structures/${artKey}.webp`
-}
+import type {
+  TownModel,
+  TownReading,
+} from '../../src/browser/relief/contracts/town.types.mts'
+import type { TownFiles } from '../../src/browser/relief/town/town-pictures.types.mts'
 
 const FILES = {
   portrait: 'castle/portrait-v1.webp',
-  scenery: sceneryAddress,
-  building: buildingAddress,
+  backdrop: 'relief/backdrop.webp',
+  far: 'relief/far.webp',
+  farShape: 'relief/far-shape.png',
+  land: 'relief/land.png',
+  buildings: 'relief/buildings.webp',
+  relief: 'relief/relief.webp',
+  windows: 'relief/windows.png',
+  shape: 'relief/shape.png',
+}
+const MODEL: TownModel = {
+  scenery: SCENERY,
+  sheet: SHEET,
+  hasOwnFar: true,
 }
 const MOMENT: SceneMoment = {
   time: 1,
@@ -53,7 +67,7 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-async function openTown() {
+async function openTown(files: TownFiles = FILES) {
   const { context, named } = createFakeContext()
   let reading = TOWN
 
@@ -63,7 +77,7 @@ async function openTown() {
 
   const painter: ReliefPainter = await createTownPainter(
     createGraphics(context),
-    { files: FILES, scenery: SCENERY, read, isCalm: false },
+    { files, model: MODEL, read, isCalm: false },
   )
 
   function change(changes: Partial<TownReading>): void {
@@ -90,78 +104,35 @@ describe('the painted town', () => {
 
     expect(named('drawArraysInstanced').length).toBeGreaterThan(before)
     expect(named('deleteFramebuffer').length).toBeGreaterThan(0)
-    expect(asked).toContain('structures/capitol.webp')
+    expect(asked).toHaveLength(9)
   })
 
-  it('loads the pictures again when a building appears', async () => {
+  it('shows a new building without loading anything more', async () => {
     const asked = stubPictures()
     const { painter, named, change } = await openTown()
 
     painter.resize({ width: 300, height: 600 }, 'high')
+    painter.paint(MOMENT)
 
-    const before = named('deleteTexture').length
+    const before = named('drawArraysInstanced').map((order) => order.at(-1))
 
     change({ buildings: [GATE, FORT, HALL, TAVERN] })
 
-    await vi.waitFor(() => {
-      expect(named('deleteTexture')).toHaveLength(before + 4)
-    })
+    const after = named('drawArraysInstanced')
+      .slice(before.length)
+      .map((order) => order.at(-1))
 
-    expect(asked).toContain('structures/tavern.webp')
+    expect(asked).toHaveLength(9)
+    expect(before).not.toContain(5)
+    expect(after).toContain(5)
   })
 
-  it('keeps only the last change when two loads cross', async () => {
-    const release: (() => void)[] = []
-    let isSlow = false
+  it('takes the distant view from the portrait of the other towns', async () => {
+    const asked = stubPictures()
 
-    stubPictures((address) => {
-      if (isSlow && address.includes('tavern')) {
-        return new Promise((resolve) => {
-          release.push(() => {
-            resolve(true)
-          })
-        })
-      }
+    await openTown({ ...FILES, backdrop: undefined, far: undefined })
 
-      return Promise.resolve(true)
-    })
-
-    const { painter, named, change } = await openTown()
-
-    painter.resize({ width: 300, height: 600 }, 'high')
-    isSlow = true
-
-    const before = named('deleteTexture').length
-
-    change({ buildings: [GATE, TAVERN] })
-    change({ buildings: [GATE] })
-
-    await vi.waitFor(() => {
-      expect(named('deleteTexture')).toHaveLength(before + 4)
-    })
-
-    release.forEach((finish) => {
-      finish()
-    })
-
-    await vi.waitFor(() => {
-      expect(named('deleteTexture')).toHaveLength(before + 8)
-    })
-  })
-
-  it('reports a building whose picture is missing', async () => {
-    const report = vi.spyOn(console, 'error').mockReturnValue(undefined)
-
-    stubPictures((address) => Promise.resolve(!address.includes('tavern')))
-
-    const { painter, change } = await openTown()
-
-    painter.resize({ width: 300, height: 600 }, 'high')
-    change({ buildings: [TAVERN] })
-
-    await vi.waitFor(() => {
-      expect(report).toHaveBeenCalledOnce()
-    })
+    expect(asked).toHaveLength(7)
   })
 })
 

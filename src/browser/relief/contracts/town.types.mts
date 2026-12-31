@@ -1,6 +1,7 @@
-import type { PixelPicture, PixelSize, ReliefLeave } from './graphics.types.mjs'
+import type { PixelSize, ReliefLeave } from './graphics.types.mjs'
 import type {
   CameraFrame,
+  Colour,
   DayLight,
   Lamp,
   PictureArea,
@@ -10,13 +11,6 @@ import type {
 } from './relief.types.mjs'
 
 export type TownKind = 'building' | 'landscape' | 'gate' | 'guild'
-
-export interface TownWindows {
-  readonly glass?: string
-  readonly opening?: string
-  readonly gate?: string
-  readonly lamp?: string
-}
 
 export interface TownSite {
   readonly middle: number
@@ -34,9 +28,9 @@ export interface TownMist {
 
 export interface TownScenery {
   readonly sites: Readonly<Record<string, TownSite>>
-  readonly windows: Readonly<Record<string, TownWindows>>
   readonly lamps: Readonly<Record<string, TownLamp>>
   readonly smoke: Readonly<Record<string, ScreenPoint>>
+  readonly air?: TownAir
 }
 
 export interface TownLamp extends ScreenPoint {
@@ -67,15 +61,24 @@ export interface TownView {
   readonly lean: ScreenPoint
 }
 
-export interface NamedPicture {
-  readonly name: string
-  readonly picture: PixelPicture
+export interface TownSheet extends PixelSize {
+  readonly areas: Readonly<Record<string, PictureArea>>
 }
 
-export interface TownAtlas {
-  readonly colours: PixelPicture
-  readonly relief: PixelPicture
-  readonly areas: ReadonlyMap<string, PictureArea>
+export interface TownAir {
+  readonly skyColour: Colour
+  readonly hazeColour: Colour
+  readonly heat: number
+  readonly openness: number
+  readonly cloudTint: number
+}
+
+export type AirStrength = Pick<TownAir, 'heat' | 'openness' | 'cloudTint'>
+
+export interface TownModel {
+  readonly scenery: TownScenery
+  readonly sheet: TownSheet
+  readonly hasOwnFar: boolean
 }
 
 export interface TownReading {
@@ -85,7 +88,6 @@ export interface TownReading {
 }
 
 export interface TownTextures {
-  readonly areas: ReadonlyMap<string, PictureArea>
   readonly atlasSize: PixelSize
   readonly colours: WebGLTexture
   readonly relief: WebGLTexture
@@ -132,18 +134,22 @@ export interface PlacedTargets extends PixelSize {
   readonly measure: (label: string) => number
 }
 
-export interface CastleTownOptions {
+export interface ReliefTownOptions {
   readonly host: HTMLElement
+  readonly faction: string
   readonly quality: ReliefQuality
   readonly read: () => TownReading
   readonly onShown: (isShown: boolean) => void
   readonly onLeave: (reason: ReliefLeave) => void
 }
 
-export interface CastleTown {
+export interface ReliefTown {
   readonly place: <Building extends NamedBuilding>(
     buildings: readonly Building[],
     size: PlacedTargets,
   ) => readonly (Building & TownPlacedTarget)[]
+  readonly isReady: () => boolean
+  readonly wake: () => void
+  readonly rest: () => void
   readonly close: () => void
 }

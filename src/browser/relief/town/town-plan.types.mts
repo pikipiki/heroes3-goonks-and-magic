@@ -1,3 +1,3 @@
-import type { PictureArea } from '../contracts/relief.types.mjs'
+import type { TownSheet } from '../contracts/town.types.mjs'
 
-export type PictureAreas = ReadonlyMap<string, PictureArea>
+export type PictureAreas = TownSheet['areas']

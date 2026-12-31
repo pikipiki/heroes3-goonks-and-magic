@@ -1,4 +1,5 @@
 import { orderCodes } from './engine/order-codes.mjs'
+import { townOpeningWait } from './town-relief.mjs'
 
 export interface PreviewUnit {
   readonly id: number
@@ -135,7 +136,7 @@ export function createHeroTransition<State extends WindowState>(
       ) {
         if (pending?.mode !== next.mode) {
           frames = 0
-          pendingUntil = now() + Math.min(timeout, 350)
+          pendingUntil = now() + Math.min(timeout, townOpeningWait(next))
         }
 
         pending = next

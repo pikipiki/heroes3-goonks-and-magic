@@ -8,7 +8,9 @@ const CLIFF_SITE = {
 }
 const LAMP_ADVANCE = 30
 const LAMP_COLOUR = [2.7, 1.25, 0.35]
-export const CLIFF_NAME = 'cliff'
+const CLIFF_NAME = 'cliff'
+const EIGHTH_UPGRADE = 'dwellingUpLvl8'
+const EIGHTH_DWELLING = 'dwellingLvl8'
 function itemAt(
   building,
   { middle, foot, distanceFoot = foot, scale, kind = 'building' },
@@ -37,11 +39,11 @@ export function byDistance(first, second) {
 }
 export function placeBuilding(building, { sites }, areas) {
   const site = sites[building.site]
-  const area = areas.get(building.artKey)
+  const area = areas[building.artKey.replace(EIGHTH_UPGRADE, EIGHTH_DWELLING)]
   return site && area && itemAt(building, site, area)
 }
 export function planTown(buildings, scenery, areas) {
-  const cliffArea = areas.get(CLIFF_NAME)
+  const cliffArea = areas[CLIFF_NAME]
   const cliff = { site: CLIFF_NAME, artKey: CLIFF_NAME }
   const landscape = cliffArea && itemAt(cliff, CLIFF_SITE, cliffArea)
   const placed = buildings.map((building) =>

@@ -132,6 +132,17 @@ function createFlatPainter(pictures, overlay) {
     }
   }
 }
+function shownSize(scene, root) {
+  const width = scene.clientWidth || root.clientWidth
+  const height = scene.clientHeight || root.clientHeight
+  return { width, height }
+}
+function isTownReady(opening, { settled }, { background, artwork }) {
+  if (opening !== 'flat') {
+    return opening === 'ready'
+  }
+  return settled(background) && artwork.every(({ picture }) => settled(picture))
+}
 export function createTownPortrait(options) {
   const { root, scene } = options
   const overlay = createTownOverlay(options)
@@ -145,7 +156,7 @@ export function createTownPortrait(options) {
   let newBuilding = null
   pictures.load(townFile('portrait-v2.webp'))
   pictures.load(townFile('castle/portrait-v1.webp'))
-  function assets(state, width, height, faction) {
+  function assets(state, { width, height }, faction) {
     if (activeFaction !== faction) {
       activeFaction = faction
       overlay.clear()
@@ -155,14 +166,15 @@ export function createTownPortrait(options) {
   return {
     prepare(state, enabled = true) {
       const faction = portraitTownFaction(state)
+      if (enabled && state.mode === 'map') {
+        relief.warm()
+      }
       if (!enabled || state.mode !== 'town' || !faction) return true
-      const width = scene.clientWidth || root.clientWidth
-      const height = scene.clientHeight || root.clientHeight
-      const { background, artwork } = assets(state, width, height, faction)
-      return (
-        pictures.settled(background) &&
-        artwork.every(({ picture }) => pictures.settled(picture))
-      )
+      const { width, height } = shownSize(scene, root)
+      const shown = assets(state, { width, height }, faction)
+      const view = { ...shown, faction, width, height, day: state.day }
+      const opening = relief.prepare({ ...view, hovered: undefined })
+      return isTownReady(opening, pictures, shown)
     },
     highlight(buildingId) {
       newBuilding = buildingId
@@ -175,17 +187,17 @@ export function createTownPortrait(options) {
         delete root.dataset.townLayout
         return false
       }
-      const shown = assets(state, width, height, faction)
-      if (!pictures.settled(shown.background)) {
-        overlay.release()
-        return true
-      }
-      overlay.show(faction, width, height)
+      const shown = assets(state, { width, height }, faction)
       const hovered = overlay.hovered ?? newBuilding ?? undefined
       const { buildings } = shown
       const { day: gameDay } = state
       const view = { faction, width, height, buildings, day: gameDay, hovered }
       const placed = relief.follow(view)
+      if (!placed && !pictures.settled(shown.background)) {
+        overlay.release()
+        return true
+      }
+      overlay.show(faction, width, height)
       const isRelief = placed !== undefined
       if (isRelief !== wasRelief) {
         wasRelief = isRelief

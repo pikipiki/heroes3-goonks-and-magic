@@ -47,6 +47,7 @@ function openScreen(
   })
 
   async function shown(): Promise<void> {
+    session?.wake()
     await vi.waitFor(() => {
       expect(onShown).toHaveBeenLastCalledWith(true)
     })
@@ -67,8 +68,26 @@ it('shows the picture once ready and follows the device', async () => {
   screen.advance(20, 20)
 
   expect(screen.isShown()).toBe(true)
-  expect(screen.painter.paint).toHaveBeenCalledOnce()
+  expect(screen.painter.paint).toHaveBeenCalledTimes(2)
   expect(screen.painter.resize).toHaveBeenCalledTimes(2)
+})
+
+it('keeps the scene ready while it rests', async () => {
+  const { isShown, isWaiting, prepare, session, shown } = openScreen()
+
+  expect(session?.isReady()).toBe(false)
+
+  await shown()
+  session?.rest()
+
+  expect(isShown()).toBe(false)
+  expect(isWaiting()).toBe(false)
+  expect(session?.isReady()).toBe(true)
+
+  session?.wake()
+
+  expect(isShown()).toBe(true)
+  expect(prepare).toHaveBeenCalledOnce()
 })
 
 it('leaves nothing behind once closed', async () => {
