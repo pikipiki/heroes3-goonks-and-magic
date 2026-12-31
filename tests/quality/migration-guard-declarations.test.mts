@@ -192,3 +192,129 @@ test('keeps a removed event binding separate from a preceding guard', () => {
 
   expect(guardedMigrationDifference(original, proposed)).toBeDefined()
 })
+
+const CONFIG_FILE =
+  'tools/migration-harness/native-coverage-fixtures/generic-vitest-config-native.test.mts'
+const CONFIG_IMPORT =
+  "import config from '../../../tests/quality/vitest.config.mts'"
+const NAMES =
+  'assert.deepEqual(config.test.projects.map(project => project.test.name), ["node"])'
+const PROJECTS = `if (!config.test.projects.every(project =>
+  typeof project === 'object' && project !== null &&
+  'test' in project && project.test !== undefined)) {
+  throw new Error('Missing project settings')
+}`
+
+test('keeps the original assertion after checking inline project settings', () => {
+  const prior = [CONFIG_IMPORT, NAMES].join('\n')
+  const typed = [CONFIG_IMPORT, PROJECTS, NAMES].join('\n')
+
+  expect(guardedMigrationDifference(prior, typed, CONFIG_FILE)).toBeUndefined()
+  expect(
+    guardedMigrationDifference(prior, typed, 'tests/other.test.mts'),
+  ).toBeDefined()
+})
+
+test.each([
+  PROJECTS.replace('every', 'some'),
+  PROJECTS.replace('project.test !== undefined', 'write(project)'),
+  PROJECTS.replace(
+    'project.test !== undefined',
+    'project.test.name === "node"',
+  ),
+  PROJECTS.replace('throw new Error', 'return new Error'),
+  PROJECTS.replace('config.test.projects', 'otherProjects'),
+  PROJECTS + ' change();',
+])('rejects a changed configuration check in %s', (guard) => {
+  const start = 'function check() {'
+  const prior = [CONFIG_IMPORT, start, NAMES, '}'].join('\n')
+  const candidate = [CONFIG_IMPORT, start, guard, NAMES, '}'].join('\n')
+
+  expect(
+    guardedMigrationDifference(prior, candidate, CONFIG_FILE),
+  ).toBeDefined()
+})
+
+test.each([
+  CONFIG_IMPORT.replace('vitest.config', 'other'),
+  'const config = loadSettings()',
+  CONFIG_IMPORT + '; function shadow(config) {}',
+])('requires the real project configuration in %s', (setup) => {
+  const prior = [setup, NAMES].join('\n')
+  const candidate = [setup, PROJECTS, NAMES].join('\n')
+
+  expect(
+    guardedMigrationDifference(prior, candidate, CONFIG_FILE),
+  ).toBeDefined()
+})
+
+const CACHE_TEST = 'tests/era-source-xp-cache14.test.mts'
+const CACHE_LINES =
+  "import assert from 'node:assert/strict'; assert.deepEqual(cache.table.slice(0,4).map(row=>row.sourceLine),[1,2,3,4])"
+const CHECKED_LINES = CACHE_LINES.replace(
+  'row=>row.sourceLine',
+  "row=>{if(row===null){throw new Error('Empty slot')}return row.sourceLine}",
+)
+
+test('keeps strict equality when reading a nullable cache record', () => {
+  expect(
+    guardedMigrationDifference(CACHE_LINES, CHECKED_LINES, CACHE_TEST),
+  ).toBeUndefined()
+})
+
+test.each([
+  CHECKED_LINES.replace('row===null', 'other===null'),
+  CHECKED_LINES.replace('row===null', 'row!==null'),
+  CHECKED_LINES.replace('throw new Error', 'return new Error'),
+  CHECKED_LINES.replace('row.sourceLine', 'row.otherLine'),
+  CHECKED_LINES.replace('[1,2,3,4]', '[1,2,3,5]'),
+  CHECKED_LINES.replace('deepEqual', 'notDeepEqual'),
+  CHECKED_LINES.replace('row===null', 'modify()===null'),
+])('rejects altered cache evidence in %s', (candidate) => {
+  expect(
+    guardedMigrationDifference(CACHE_LINES, candidate, CACHE_TEST),
+  ).toBeDefined()
+})
+
+test.each([
+  ['row=>', '(row, index)=>'],
+  ['row=>', '({row})=>'],
+  ['row.sourceLine', 'row'],
+  ['row.sourceLine', 'other.sourceLine'],
+  ['.map(', '.filter('],
+  ['assert.deepEqual(', 'assert.deepEqual([],'],
+  ['assert.deepEqual(', 'assert.notDeepEqual('],
+  ['node:assert/strict', 'other'],
+])('rejects a guard in an unsupported context %s → %s', (oldText, newText) => {
+  const prior = CACHE_LINES.replace(oldText, newText)
+  const proposed = CHECKED_LINES.replace(oldText, newText)
+
+  expect(guardedMigrationDifference(prior, proposed, CACHE_TEST)).toBeDefined()
+})
+
+test.each([
+  ['if(row', 'change();if(row'],
+  ['return row', 'change();return row'],
+  ['return row', 'use();row'],
+  ['return row.sourceLine', 'show(row.sourceLine)'],
+])('rejects extra effects near a record guard %s → %s', (oldText, newText) => {
+  const proposed = CHECKED_LINES.replace(oldText, newText)
+
+  expect(
+    guardedMigrationDifference(CACHE_LINES, proposed, CACHE_TEST),
+  ).toBeDefined()
+})
+
+function wrapped(script: string): string {
+  return (
+    script.replace('assert.deepEqual', 'assert.throws(()=>{assert.deepEqual') +
+    '})'
+  )
+}
+
+test('never lets a record guard satisfy an enclosing exception assertion', () => {
+  const prior = wrapped(CACHE_LINES)
+  const proposed = wrapped(CHECKED_LINES)
+
+  expect(guardedMigrationDifference(prior, proposed, CACHE_TEST)).toBeDefined()
+})

@@ -1,4 +1,4 @@
-import { restrictIdentifier } from './restrict-identifier.mjs'
+import { restrictIdentifier } from './restrict-identifier.mts'
 
 export default restrictIdentifier(
   'setTimeout',

@@ -229,3 +229,49 @@ test.each([
     expect(guardedMigrationDifference(original, candidate)).toBeDefined()
   },
 )
+
+const BUFFER_SETUP = 'const bytes = Buffer.from(input)'
+const BYTE_INDEX = 'bytes.length - 8'
+const CHANGE_BYTE = 'bytes[INDEX] ^= 1'
+
+test.each([
+  [BUFFER_SETUP, BYTE_INDEX, CHANGE_BYTE, true],
+  [BUFFER_SETUP, 'other.length - 8', CHANGE_BYTE, false],
+  [BUFFER_SETUP, 'bytes.length - shift()', CHANGE_BYTE, false],
+  [BUFFER_SETUP, 'bytes.length + 8', CHANGE_BYTE, false],
+  [BUFFER_SETUP, 'offset - 8', CHANGE_BYTE, false],
+  [BUFFER_SETUP, BYTE_INDEX, 'bytes[INDEX] += 1', false],
+  [BUFFER_SETUP, BYTE_INDEX, 'other ^= bytes[INDEX]', false],
+  [BUFFER_SETUP, BYTE_INDEX, 'modify(bytes[INDEX] ^= 1)', false],
+  [BUFFER_SETUP, BYTE_INDEX, 'object.bytes[INDEX] ^= 1', false],
+  [BUFFER_SETUP, BYTE_INDEX, 'other[INDEX] ^= 1', false],
+  ['let bytes = Buffer.from(input)', BYTE_INDEX, CHANGE_BYTE, false],
+  ['const {bytes} = input', BYTE_INDEX, CHANGE_BYTE, false],
+  ['const bytes = input', BYTE_INDEX, CHANGE_BYTE, false],
+  ['const bytes = factory(input)', BYTE_INDEX, CHANGE_BYTE, false],
+  ['const bytes = Buffer.from?.(input)', BYTE_INDEX, CHANGE_BYTE, false],
+  [
+    'const Buffer = mock; const bytes = Buffer.from(input)',
+    BYTE_INDEX,
+    CHANGE_BYTE,
+    false,
+  ],
+])(
+  'validates byte offset after %s with %s in %s',
+  (setup, offset, mutation, accepted) => {
+    const prior = setup + '; ' + mutation.replace('INDEX', offset)
+    const proposed =
+      setup +
+      '; const position = ' +
+      offset +
+      "; if (bytes[position] === undefined) { throw new Error('Missing byte') } " +
+      mutation.replace('INDEX', 'position')
+
+    expect(guardedMigrationDifference(prior, proposed) === undefined).toBe(
+      accepted,
+    )
+    expect(
+      guardedMigrationDifference(prior, proposed.replace(' - 8', ' - 9')),
+    ).toBeDefined()
+  },
+)

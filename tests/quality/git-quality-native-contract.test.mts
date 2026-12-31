@@ -9,7 +9,7 @@ const additional = [
   entry,
   'tests/quality/no-set-timeout.mts',
   'tests/quality/no-fixed-test-wait.mjs',
-  'tests/quality/restrict-identifier.mjs',
+  'tests/quality/restrict-identifier.mts',
 ]
 
 test('Git quality ratchet on an isolated Git repository and real ESLint diagnostics', () => {

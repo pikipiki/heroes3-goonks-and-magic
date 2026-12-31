@@ -61,14 +61,17 @@ beforeEach(() => {
     quality + '/migration-narrowing-guards.mts',
     quality + '/migration-guard-aliases.mts',
     quality + '/migration-guard-imports.mts',
+    quality + '/migration-file-reader.mts',
+    quality + '/migration-json-reader.mts',
     quality + '/migration-guard-fixed-key.mts',
     quality + '/migration-required-guard.mts',
     quality + '/migration-guard-blocks.mts',
+    quality + '/migration-reload-guard.mts',
     quality + '/check-erased-module.mts',
     quality + '/executable-module-tree.mts',
     quality + '/rewrite-migration-imports.mts',
     quality + '/lint.mjs',
-    quality + '/restrict-identifier.mjs',
+    quality + '/restrict-identifier.mts',
   ]) {
     copyFileSync(join(checkout, file), join(fixtureRoot, file))
   }

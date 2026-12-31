@@ -1,5 +1,5 @@
 import { getStaticValue } from '@eslint-community/eslint-utils'
-import { restrictIdentifier } from './restrict-identifier.mjs'
+import { restrictIdentifier } from './restrict-identifier.mts'
 
 const fixedWait = restrictIdentifier(
   ['waitForTimeout', 'setTimeout'],

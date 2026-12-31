@@ -52,7 +52,7 @@ const nativeSlice = Uint8Array.prototype.slice
 
 afterEach(() => vi.restoreAllMocks())
 
-const packedFile = (index: number): ManifestFile => ({
+const packedFile: (index: number) => ManifestFile = (index) => ({
   path: `Maps/${index}.h3m`,
   size: 10,
   hash: 'v1',

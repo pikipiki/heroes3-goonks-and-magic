@@ -1,3 +1,5 @@
+import type { MatrixCase } from '../../../work/browser-tests/material-screen-cases.mjs'
+
 export type ScreenSuites = Readonly<Record<string, readonly string[]>>
 
 export interface ToolingIndex {
@@ -12,7 +14,7 @@ export const externalInputs: readonly (readonly [
 
 export function caseModuleSuites(
   root: string,
-  suites: ScreenSuites,
+  suites: ScreenSuites | Readonly<Record<string, readonly MatrixCase[]>>,
 ): Promise<Map<string, string[]>>
 
 export function toolingIndex(

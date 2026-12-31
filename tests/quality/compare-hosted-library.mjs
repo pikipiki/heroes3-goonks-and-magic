@@ -13,7 +13,7 @@ import {
   languages,
 } from './visual/matrix-plan.mjs'
 import { visualExitCode } from './visual-changes.mts'
-import { compareStorybookPixels } from './storybook-pixels.mjs'
+import { compareStorybookPixels } from './storybook-pixels.mts'
 import { verifySavedGameCode } from './hosted-library-code-interactions.mts'
 import { launchForCapture } from '../../work/browser-tests/stable-capture.mjs'
 

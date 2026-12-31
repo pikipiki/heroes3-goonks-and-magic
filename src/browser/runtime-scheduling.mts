@@ -151,14 +151,16 @@ export function createSaveScheduler({
     })
 }
 
-const storageCall = (run: (finish: Finish) => void) =>
+const storageCall: (run: (finish: Finish) => void) => Promise<unknown> = (
+  run,
+) =>
   new Promise<unknown>((resolve, reject) =>
     run((error, value) => (error ? reject(error) : resolve(value))),
   )
 
-const isSaveWorker = (
+const isSaveWorker: (
   worker: Partial<SaveWorker> | undefined,
-): worker is SaveWorker =>
+) => worker is SaveWorker = (worker): worker is SaveWorker =>
   !!worker?.loadLocalEntry && !!worker.storeRemoteEntry && !!worker.callWorker
 
 function savesMount(files: Pick<SaveFiles, 'lookupPath'>) {
@@ -175,7 +177,8 @@ export async function persistSaveFiles(
 
   const { FS: files, OPFS: worker } = module
 
-  const synchronize = () => storageCall((done) => files.syncfs(false, done))
+  const synchronize: () => Promise<unknown> = () =>
+    storageCall((done) => files.syncfs(false, done))
 
   if (
     !isSaveWorker(worker) ||
@@ -271,7 +274,11 @@ function measureSaves(module: SaveModule, stats: RuntimeStats) {
   })
 }
 
-const announceSave = (detail: { path: string; ok: boolean; error?: string }) =>
+const announceSave: (detail: {
+  path: string
+  ok: boolean
+  error?: string
+}) => boolean = (detail) =>
   window.dispatchEvent(new CustomEvent('goonk-save-persisted', { detail }))
 
 function fadeToast(toast: Element) {
@@ -292,7 +299,7 @@ export function installRuntimeScheduling(module: SaveModule): void {
   module.persistLocalSave = (path) => {
     const toast = document.querySelector('#save-toast')
 
-    const describe = (text: string) =>
+    const describe: (text: string) => void | undefined = (text) =>
       toast?.querySelector('.save-toast__subtitle')?.replaceChildren(text)
 
     let failed = false

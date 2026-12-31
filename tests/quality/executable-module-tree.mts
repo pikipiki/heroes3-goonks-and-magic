@@ -28,6 +28,7 @@ function normalizeGrouping(value: unknown): unknown {
   const expression = value.expression
   const keepEvaluation =
     expression.type === 'BinaryExpression' ||
+    expression.type === 'LogicalExpression' ||
     expression.type === 'AssignmentExpression' ||
     expression.type === 'ConditionalExpression' ||
     expression.type === 'ArrayExpression' ||

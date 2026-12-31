@@ -59,8 +59,8 @@ Le module `tests/quality/visual-changes.mts` lit ces déclarations dans `GOONK_V
 
 Ne compensez pas ces écarts au cas par cas. Ils sont traités dans les outils communs :
 
-- **Tolérance de couleur** : jusqu’à 8 niveaux par canal RVB, avec l’alpha strict (`tests/quality/storybook-pixels.mjs`). Elle absorbe les dégradés, mais pas un changement de couleur visible.
-- **Anticrénelage et pixels isolés** (`tests/quality/visual/pixel-tolerance.mjs`, choix du propriétaire le 10 décembre 2026) :
+- **Tolérance de couleur** : jusqu’à 8 niveaux par canal RVB, avec l’alpha strict (`tests/quality/storybook-pixels.mts`). Elle absorbe les dégradés, mais pas un changement de couleur visible.
+- **Anticrénelage et pixels isolés** (`tests/quality/visual/pixel-tolerance.mts`, choix du propriétaire le 10 décembre 2026) :
   - un pixel situé sur un bord adouci entre deux zones unies, dans l’une ou l’autre capture, est compté comme anticrénelage et toléré ;
   - restent tolérés au plus **32 autres pixels par écran**, à condition qu’aucun groupe de pixels voisins n’en compte plus de **4** ;
   - au-delà, tous les pixels changés bloquent. Un vrai changement d’écran (survol, bordure, décalage, texte) touche des centaines ou des milliers de pixels groupés et reste bloquant ;

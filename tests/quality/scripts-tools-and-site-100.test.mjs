@@ -178,7 +178,7 @@ it('covers era-bridge cli audit, regeneration, cleanup and usage error paths', a
     }
 
     process.argv = [originalArgv[0], 'cli.mjs', ...args]
-    await import('../../scripts/era-bridge/cli.mjs')
+    await import('../../scripts/era-bridge/cli.mts')
   }
 
   await runCli(['audit', tmp, reportOut], false)

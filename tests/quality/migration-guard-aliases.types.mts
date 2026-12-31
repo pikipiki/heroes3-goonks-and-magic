@@ -16,6 +16,8 @@ export interface TrustedInitialCalls {
   readonly assert: boolean
   readonly within: boolean
   readonly json: boolean
+  readonly buffer: boolean
+  readonly objectKeys: boolean
 }
 
 export type ActionAliasEdits = (

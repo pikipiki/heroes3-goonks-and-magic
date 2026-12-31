@@ -45,7 +45,7 @@ vi.mock('node:fs/promises', () => ({
 }))
 
 vi.mock('pngjs', () => ({ PNG: { sync: { write: doubles.png } } }))
-vi.mock('./storybook-pixels.mjs', () => ({
+vi.mock('./storybook-pixels.mts', () => ({
   compareStorybookPixels: doubles.compare,
 }))
 vi.mock('./visual-changes.mts', () => ({ visualExitCode: doubles.exit }))

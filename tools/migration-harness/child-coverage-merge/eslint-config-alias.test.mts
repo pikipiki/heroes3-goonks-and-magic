@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { validFile, validateCliTargets } from './prepare-cli-subset.mjs'
-import { ignoredConfigAlias } from './eslint-config-alias.mjs'
+import { ignoredConfigAlias } from './eslint-config-alias.mts'
 
 const config = 'file:///tmp/fixture/repo/tests/quality/eslint.config.mjs'
 const bound = (base: string) => base === config

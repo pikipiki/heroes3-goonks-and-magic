@@ -12,6 +12,8 @@
     "types": ["node"],
     "rootDirs": ["./web", "./src/browser"],
     "paths": {
+      "eslint": ["./tests/quality/node_modules/eslint"],
+      "postcss": ["./tests/quality/node_modules/postcss/lib/postcss.d.mts"],
       "playwright": ["./tests/quality/node_modules/playwright"],
       "/web/install.mjs": ["./src/browser/install.mts"],
       "/web/ui/*": ["./src/browser/ui/*"],
@@ -35,6 +37,9 @@
     "tests/quality/.storybook/preview.tsx",
     "tools/migration-harness/child-coverage-merge/anonymous-coverage.test.mts",
     "tools/migration-harness/child-coverage-merge/eslint-config-alias.test.mts",
+    "tools/migration-harness/native-coverage-fixtures/css-impact-invariant.mts",
+    "tools/migration-harness/native-coverage-fixtures/generic-coverage-rule.test.mts",
+    "tools/migration-harness/native-coverage-fixtures/generic-vitest-config-native.test.mts",
     "tools/migration-harness/native-coverage-fixtures/storybook-browser-smoke.mts",
     "tests/fixtures/era-gameplay/henchmen-math/test-math.cts",
     "prettier.config.mts",

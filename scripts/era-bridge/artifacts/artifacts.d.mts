@@ -78,7 +78,22 @@ interface ArtifactPatch {
   readonly components?: readonly (string | null)[]
 }
 
+interface ArtifactUpgrade {
+  readonly from: string
+  readonly to: string
+  readonly index: number
+}
+
+interface ArtifactSummon {
+  readonly creature: string
+  readonly power: number
+  readonly sourcePower: number
+  readonly index: number
+}
+
 interface ArtifactAdapter {
+  readonly summons?: readonly ArtifactSummon[]
+  readonly upgrades?: readonly ArtifactUpgrade[]
   readonly kind: string
   readonly [field: string]: unknown
 }

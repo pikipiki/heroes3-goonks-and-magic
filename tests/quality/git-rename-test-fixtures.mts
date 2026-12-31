@@ -11,9 +11,12 @@ export const LINT_FIXTURE_SOURCES = [
   'migration-narrowing-guards.mts',
   'migration-guard-aliases.mts',
   'migration-guard-imports.mts',
+  'migration-file-reader.mts',
+  'migration-json-reader.mts',
   'migration-guard-fixed-key.mts',
   'migration-required-guard.mts',
   'migration-guard-blocks.mts',
+  'migration-reload-guard.mts',
   'check-erased-module.mts',
   'executable-module-tree.mts',
   'rewrite-migration-imports.mts',
@@ -34,8 +37,8 @@ export const LINT_FIXTURE_SOURCES = [
   'no-set-timeout.mts',
   'no-use-effect.mts',
   'test-interaction-policy.mjs',
-  'restrict-identifier.mjs',
-  'restrict-identifier.d.mts',
+  'restrict-identifier.mts',
+  'restrict-identifier.types.mts',
 ]
 
 export function linkFixtureDependencies(

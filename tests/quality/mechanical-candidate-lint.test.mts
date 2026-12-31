@@ -10,7 +10,10 @@ import {
 import { inheritedStyleBaseline } from './migration-style.mts'
 import { inheritedReadabilityRules } from './readability.mts'
 import { inheritedWritingRules } from './writing-rules.mjs'
-import { virtualProject } from './mechanical-typescript-project.mts'
+import {
+  compilerOptions,
+  virtualProject,
+} from './mechanical-typescript-project.mts'
 
 import type { CompilerOptions } from 'typescript'
 
@@ -180,4 +183,40 @@ test('measures inherited style only inside each rule family’s scope', () => {
   expect(
     inheritedWritingRules(braces, TARGET.replace('.mts', '.test.mts')),
   ).toEqual([])
+})
+
+test('keeps the filesystem overloads on bound stat readers', () => {
+  const filename = resolve(ROOT, TARGET)
+  const source = [
+    "import fs from 'node:fs'",
+    'const readLink = fs.lstatSync.bind(fs)',
+    'const readFile = fs.statSync.bind(fs)',
+    "const size: number = readLink('.').size",
+    "const large: bigint = readFile('.', { bigint: true }).size",
+    "const unsafeSize: number = readLink('.', { bigint: true }).size",
+    "const missing: fs.Stats = readFile('.', { throwIfNoEntry: false })",
+  ].join('\n')
+  const project = virtualProject(
+    new Map([[filename, source]]),
+    compilerOptions(),
+  )
+  const file = project.getSourceFile(filename)
+
+  if (!file) {
+    throw new Error('Missing filesystem probe')
+  }
+
+  const problems = project.getSemanticDiagnostics(file)
+  const locations = problems.map(({ code, start }) => {
+    if (start === undefined) {
+      throw new Error('Missing filesystem diagnostic position')
+    }
+
+    return [code, file.getLineAndCharacterOfPosition(start).line]
+  })
+
+  expect(locations).toEqual([
+    [2322, 5],
+    [2322, 6],
+  ])
 })

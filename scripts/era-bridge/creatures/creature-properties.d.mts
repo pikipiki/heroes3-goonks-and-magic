@@ -56,16 +56,23 @@ interface CreatureCompilationOptions {
   nativeRustDragonlingContract?: string
   nativeSulfideContract?: string
   resolveArtifact?: SourceResolver
-  resolveCreature?: SourceResolver
+  resolveCreature?: SourceResolver | undefined
   resolveSpell?: SourceResolver
   resolveTown?: SourceResolver
   runtimeBindings?: Readonly<Record<string, CreatureRuntimeBinding>>
 }
 
+interface CreaturePropertyAbility {
+  type: string
+  val?: unknown
+  stacking?: unknown
+}
+
 interface CreatureCompilation {
   definition: {
-    abilities: Record<string, { type: string }>
+    abilities: Record<string, CreaturePropertyAbility>
     special?: boolean
+    level?: number
     doubleWide?: boolean
     graphics?: {
       readonly missile?: { readonly ray?: unknown }
@@ -88,7 +95,7 @@ interface CreatureResources {
   ResGen_Tax?: number
 }
 
-export const inventory: unknown
+export const inventory: { readonly sourceBinaryParity: string }
 export const provenance: Readonly<{
   tumRevision: unknown
   sourceRevision: unknown

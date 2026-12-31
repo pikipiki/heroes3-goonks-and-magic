@@ -1,7 +1,7 @@
 import testingLibrary from 'eslint-plugin-testing-library'
 import playwright from 'eslint-plugin-playwright'
 import { getStaticValue } from '@eslint-community/eslint-utils'
-import { restrictIdentifier } from './restrict-identifier.mjs'
+import { restrictIdentifier } from './restrict-identifier.mts'
 
 function blocking(rules) {
   return Object.fromEntries(

@@ -80,3 +80,19 @@ export interface PendingJoin {
   requests: { attempt: string | null; result: string | null }[]
   runtime: MockHostedRuntime
 }
+
+export type CreationRequest = (
+  { method: 'POST'; body: string } | { method?: 'GET' }
+) & { headers?: Record<string, string> }
+
+export type AlertCheck = (
+  address: string | URL,
+  options?: RequestInit,
+) => Promise<MockJsonResponse<unknown>>
+
+export type ErrorFetch = Mock<
+  (
+    address: string | URL,
+    options?: RequestInit,
+  ) => Promise<Pick<MockJsonResponse<unknown>, 'ok' | 'status' | 'json'>>
+>

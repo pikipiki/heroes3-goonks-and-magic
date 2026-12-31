@@ -8,7 +8,7 @@ import {
   groupedTypeImports,
   hookNames,
 } from './naming-rules.mjs'
-import { writtenWords } from './written-words.mjs'
+import { writtenWords } from './written-words.mts'
 
 export const writingBaseline = 'tests/quality/writing-rule-baseline.json'
 const typedSource = /(?<!\.d|\.test|\.stories)\.(?:mts|tsx?)$/u

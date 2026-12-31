@@ -7,7 +7,7 @@ import {
   expect,
   webkit,
 } from '../../tests/quality/node_modules/playwright/test.mjs'
-import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mjs'
+import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mts'
 import { launchForCapture } from './stable-capture.mjs'
 import { setup } from './hosted-castles-proof-fixture.mjs'
 import { playCase } from './hosted-castles-proof-scenarios.mts'

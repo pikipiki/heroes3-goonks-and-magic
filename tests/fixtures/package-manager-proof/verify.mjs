@@ -68,6 +68,10 @@ function checkedLegacy(file) {
 
 const renamedScriptCommands = [
   [
+    '"audit:era": "node scripts/era-bridge/cli.mts audit ../Third-Upgrade-Mod-Full outputs/era-bridge-audit.json"',
+    '"audit:era": "node scripts/era-bridge/cli.mjs audit ../Third-Upgrade-Mod-Full outputs/era-bridge-audit.json"',
+  ],
+  [
     '"build:ui": "node scripts/build-ui-cli.mts"',
     '"build:ui": "node scripts/build-ui.mjs"',
   ],

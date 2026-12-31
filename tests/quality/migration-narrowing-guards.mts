@@ -6,11 +6,15 @@ import {
   checksVitestMock,
 } from './migration-guard-aliases.mts'
 import {
+  checksInlineProjects,
+  checksMappedRecord,
   guardedDeclarationEdits,
+  ordinaryError,
   restoredArrowExpression,
   unwrappedBranchEdits,
 } from './migration-guard-blocks.mts'
 
+import { checksReloadResponse } from './migration-reload-guard.mts'
 import { additionalRequiredGuardEdits } from './migration-required-guard.mts'
 
 import type {
@@ -145,23 +149,7 @@ function narrowingCondition(expression: Expression, negated = false): boolean {
   )
 }
 
-function ordinaryError(expression: Expression): boolean {
-  if (!typescript.isNewExpression(expression)) {
-    return false
-  }
-
-  const { expression: constructor, arguments: args } = expression
-  const [message] = args ?? []
-  const hasMessage = args?.length === 1 && message !== undefined
-  const nativeError =
-    typescript.isIdentifier(constructor) && constructor.text === 'Error'
-
-  const literalMessage = hasMessage && typescript.isStringLiteral(message)
-
-  return nativeError && literalMessage
-}
-
-function removableGuard(statement: IfStatement): boolean {
+function removableGuard(statement: IfStatement, target: string): boolean {
   const { thenStatement, elseStatement, expression } = statement
   if (elseStatement || !typescript.isBlock(thenStatement)) {
     return false
@@ -174,7 +162,10 @@ function removableGuard(statement: IfStatement): boolean {
   const onlyThrows = oneStatement && typescript.isThrowStatement(body)
   const ordinaryThrow = onlyThrows && ordinaryError(body.expression)
 
-  return ordinaryThrow && narrowingCondition(expression)
+  return (
+    ordinaryThrow &&
+    (narrowingCondition(expression) || checksInlineProjects(expression, target))
+  )
 }
 
 const ASSERTION_NAMES = new Set(['assert', 'expect', 'should'])
@@ -203,15 +194,22 @@ function insideAssertion(node: Node): boolean {
   return false
 }
 
-function guardNodes(tree: SourceFile): IfStatement[] {
+function guardNodes(tree: SourceFile, target: string): IfStatement[] {
   const guards: IfStatement[] = []
 
   function visit(node: typescript.Node): void {
-    const isGuard = typescript.isIfStatement(node) && removableGuard(node)
-    if (isGuard && !insideAssertion(node)) {
-      guards.push(node)
+    const isGuard =
+      typescript.isIfStatement(node) && removableGuard(node, target)
+    if (isGuard) {
+      const allowed =
+        !insideAssertion(node) ||
+        checksMappedRecord(node, target, insideAssertion) ||
+        checksReloadResponse(node, target, insideAssertion)
+      if (allowed) {
+        guards.push(node)
 
-      return
+        return
+      }
     }
 
     typescript.forEachChild(node, visit)
@@ -260,7 +258,7 @@ export function guardedMigrationDifference(
   }
 
   const original = parseSource(before)
-  const priorGuards = guardNodes(original).map((guard) =>
+  const priorGuards = guardNodes(original, target).map((guard) =>
     printer.printNode(typescript.EmitHint.Unspecified, guard, original),
   )
   const withoutSharedGuards = removeSharedGuards(original, after, target)
@@ -269,7 +267,7 @@ export function guardedMigrationDifference(
   }
 
   const proposed = parseSource(withoutSharedGuards)
-  const newGuards = guardNodes(proposed).filter((guard) => {
+  const newGuards = guardNodes(proposed, target).filter((guard) => {
     const source = printer.printNode(
       typescript.EmitHint.Unspecified,
       guard,

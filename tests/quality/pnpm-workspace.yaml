@@ -8,3 +8,4 @@ overrides:
   "@eslint/config-array@0.23.7>minimatch": "11.0.10"
 patchedDependencies:
   playwright@1.65.2: patches/playwright@1.65.2.patch
+  pngjs@7.0.0: patches/pngjs@7.0.0.patch

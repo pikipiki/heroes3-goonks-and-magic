@@ -88,3 +88,40 @@ test('describes a changed literal without changing the equivalence decision', ()
   expect(diagnostic).toContain('Saves/Other')
   expect(sameErasedModule(original, changed)).toBe(false)
 })
+
+test('shows executable changes after removing annotations from the offer', () => {
+  const prior = 'function readFile(path) { return read(path) }'
+  const changed =
+    "function readFile(path: string): string { return read(path, 'utf8') }"
+  const diagnostic = erasedModuleDifference(prior, changed)
+
+  expect(diagnostic).toContain('return read(path)')
+  expect(diagnostic).toContain("return read(path, 'utf8')")
+  expect(diagnostic).not.toContain('path: string')
+  expect(sameErasedModule(prior, changed)).toBe(false)
+})
+
+test('locates changes after typed arrow parameters without altering the comparison', () => {
+  const prior =
+    'const pass = value => value; const empty = () => true; const path = read(file)'
+  const typed =
+    'const pass = (value: string) => value; const empty = () => true; const path = read(file)'
+  const changed = typed.replace('read(file)', "read(file, 'utf8')")
+
+  expect(erasedModuleDifference(prior, typed)).toBeUndefined()
+  expect(erasedModuleDifference(prior, changed)).toContain("read(file, 'utf8')")
+  expect(sameErasedModule(prior, changed)).toBe(false)
+})
+
+test('keeps logical operands and short-circuit order through formatting', () => {
+  const prior = 'ready() || active() && visible()'
+  const formatted = 'ready() || (active() && visible())'
+  const regrouped = '(ready() || active()) && visible()'
+  const reordered = 'ready() || (visible() && active())'
+  const changed = 'ready() || (active() || visible())'
+
+  expect(sameErasedModule(prior, formatted)).toBe(true)
+  expect(sameErasedModule(prior, regrouped)).toBe(false)
+  expect(sameErasedModule(prior, reordered)).toBe(false)
+  expect(sameErasedModule(prior, changed)).toBe(false)
+})

@@ -3,19 +3,20 @@ import {
   hasEverySpriteBounds,
 } from './engine/engine-pictures.mjs'
 import { paintBattleGrid, paintMovementRange } from './battle-scene.mjs'
-import type { OccludedBox } from './battle-scene.mjs'
 import { battleGuidance } from './battle-guidance.mjs'
+import type { OccludedBox } from './battle-scene.mjs'
+import type {
+  FloorArguments,
+  OcclusionBounds,
+  TrackedUnit,
+} from './battle-floor.types.mjs'
 import type { SpriteBounds } from './battle-sprite-bounds.mjs'
-import type { BattlePoint, BattleState } from './battle-state.mjs'
+import type { BattleState } from './battle-state.mjs'
 import type { FittedLayout } from './mobile-layout.mjs'
-
-interface TrackedUnit extends BattlePoint {
-  readonly stackId?: number
-}
 
 export function battleSpriteOcclusion(
   units: readonly TrackedUnit[] | null | undefined,
-  bounds: readonly SpriteBounds[] | null | undefined,
+  bounds: readonly OcclusionBounds[] | null | undefined,
 ): OccludedBox[] {
   const boxes: OccludedBox[] = []
   for (const sprite of bounds || []) {
@@ -50,6 +51,9 @@ export function battleSpriteOcclusion(
   return boxes
 }
 
+export function paintBattleFloor<Arguments extends FloorArguments>(
+  ...parameters: Arguments
+): boolean
 export function paintBattleFloor(
   ctx: CanvasRenderingContext2D,
   state: BattleState,
