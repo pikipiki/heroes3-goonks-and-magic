@@ -12,7 +12,7 @@
     "coverage": "vitest run --coverage && node verify-coverage.mjs",
     "precoverage:inventory": "pnpm --dir ../.. run build:ui",
     "coverage:inventory": "node coverage-inventory.mjs",
-    "baseline": "node baseline.mjs",
+    "baseline": "node baseline.mts",
     "ci:local": "node ci-local.mjs",
     "lint": "node lint.mjs && node check-browser-signals.mts",
     "lint:staged": "node check-staged-lint.mjs",

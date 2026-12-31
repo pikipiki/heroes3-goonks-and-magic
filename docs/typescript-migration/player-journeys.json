@@ -167,7 +167,7 @@
           },
           {
             "job": "engine",
-            "file": "work/browser-tests/offline-game-native-e2e.mjs"
+            "file": "work/browser-tests/offline-game-native-e2e.mts"
           }
         ]
       },
@@ -191,7 +191,7 @@
           },
           {
             "job": "engine",
-            "file": "work/browser-tests/offline-game-native-e2e.mjs"
+            "file": "work/browser-tests/offline-game-native-e2e.mts"
           }
         ]
       },
@@ -199,7 +199,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/offline-game-native-e2e.mjs"
+            "file": "work/browser-tests/offline-game-native-e2e.mts"
           }
         ]
       }

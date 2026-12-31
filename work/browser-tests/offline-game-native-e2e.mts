@@ -6,22 +6,27 @@ import { action, actionsOf } from './native-battle-steps.mjs'
 import { followPublishedState } from './native-published-state.mjs'
 import { openSavedProfile } from './saved-profile.mts'
 import { silenceTestAudio } from './silent-audio.mjs'
-
+import type { BrowserContext, Locator, Page } from 'playwright-core'
+import type { PublishedStateObserver } from './native-published-state.mjs'
 const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8777'
 const longestInstall = 240_000
 const journalLength = 20
 const storageFailure = 'heroes-goonk.storage-failed'
-const button = (page, name) => page.getByRole('button', { name, exact: true })
-const menu = (page) => button(page, 'New adventure')
 
-async function savedOnDevice(context) {
+const button = (page: Page, name: string): Locator =>
+  page.getByRole('button', { name, exact: true })
+
+const menu = (page: Page): Locator => button(page, 'New adventure')
+
+async function savedOnDevice(context: BrowserContext): Promise<boolean> {
   const { origins } = await context.storageState()
   const saved = origins.flatMap(({ localStorage }) => localStorage)
   const refused = saved.find(({ name }) => name === storageFailure)
+
   return refused?.value !== 'true'
 }
 
-async function install(page) {
+async function install(page: Page): Promise<void> {
   await menu(page).waitFor({ timeout: longestInstall })
   assert(
     await savedOnDevice(page.context()),
@@ -30,11 +35,18 @@ async function install(page) {
   await expect(async () => {
     const response = await page.reload()
     await menu(page).waitFor()
+    if (response === null) {
+      throw new Error('Missing reload response')
+    }
+
     assert(response.fromServiceWorker(), 'The device keeps its own copy')
   }).toPass({ timeout: longestInstall })
 }
 
-async function playWithoutNetwork(page, engine) {
+async function playWithoutNetwork(
+  page: Page,
+  engine: PublishedStateObserver,
+): Promise<number> {
   await page.reload()
   await menu(page).tap()
   await engine.until(
@@ -48,10 +60,14 @@ async function playWithoutNetwork(page, engine) {
     'The adventure starts without a network',
   )
   await actionsOf(page).waitFor()
+  if (day === undefined) {
+    throw new Error('Missing day')
+  }
+
   return day
 }
 
-const journal = []
+const journal: Array<string> = []
 const network = await openLocalSite({ origin })
 const { context, close } = await openSavedProfile(chromium, {
   viewport: { width: 390, height: 844 },
@@ -61,7 +77,7 @@ const { context, close } = await openSavedProfile(chromium, {
 try {
   const page = await context.newPage()
   page.setDefaultTimeout(120_000)
-  const errors = []
+  const errors: Array<string> = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('console', (message) => journal.push(message.text()))
   page.on('requestfailed', (request) => journal.push(request.url()))

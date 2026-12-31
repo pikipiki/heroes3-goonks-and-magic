@@ -12,6 +12,8 @@ import {
 import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
 import { rewriteMigrationImports } from './rewrite-migration-imports.mts'
 
+const ERA_CLI_ORIGINAL =
+  '36e90bbd290b19bf1fb9358a9dc69ad52f108c74eb0783945aa409e4c78ec3ab'
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
 const REGISTRY = 'docs/typescript-migration/inventory-current.json'
 const HISTORICAL = 'docs/typescript-migration/inventory-baseline.csv'
@@ -119,6 +121,7 @@ function acceptsReplay(role: string, original: string): boolean {
     original === 'tests/quality/vitest.storybook.config.mjs' ||
     original === 'tests/quality/check-dom-css.mjs' ||
     original === 'tests/quality/check-format.mjs' ||
+    original === 'tests/quality/baseline.mjs' ||
     original === 'tests/quality/visual/pixel-tolerance.mjs' ||
     original === 'tests/quality/visual/stability.mjs' ||
     original === 'work/browser-tests/retry-browser-crash.mjs'
@@ -236,6 +239,15 @@ function matchesGuardedReplay(
   guarded: z.infer<typeof guardedReplay>,
   destination: string,
 ): boolean {
+  const legacyHelp =
+    destination === 'scripts/era-bridge/cli.mts' &&
+    contentHash(before) === ERA_CLI_ORIGINAL
+  const expected = legacyHelp
+    ? rewritten.replaceAll(
+        'node scripts/era-bridge/cli.mjs ',
+        'node scripts/era-bridge/cli.mts ',
+      )
+    : rewritten
   const prior = guarded.originalSha256
   const knownOriginal = [contentHash(before), contentHash(rewritten)].includes(
     prior,
@@ -245,7 +257,7 @@ function matchesGuardedReplay(
   return (
     knownOriginal &&
     knownCandidate &&
-    guardedMigrationDifference(rewritten, after, destination) === undefined
+    guardedMigrationDifference(expected, after, destination) === undefined
   )
 }
 

@@ -118,7 +118,7 @@ function normalizeModule(
   }
 }
 
-function erasedModuleTrees(
+function erasedModuleSources(
   original: string,
   candidate: string,
   imports: ReadonlyMap<string, string>,
@@ -127,7 +127,7 @@ function erasedModuleTrees(
   const baseline = normalizeModule(original, new Map())
   const normalized = normalizeModule(stripped, imports)
 
-  return [executableTree(baseline), executableTree(normalized)]
+  return [baseline, normalized]
 }
 
 export function sameErasedModule(
@@ -135,9 +135,9 @@ export function sameErasedModule(
   candidate: string,
   imports: ReadonlyMap<string, string> = new Map(),
 ): boolean {
-  const [baseline, proposed] = erasedModuleTrees(original, candidate, imports)
+  const [baseline, proposed] = erasedModuleSources(original, candidate, imports)
 
-  return baseline === proposed
+  return executableTree(baseline) === executableTree(proposed)
 }
 
 const DIAGNOSTIC_CONTEXT_BEFORE = 32
@@ -147,13 +147,56 @@ export function erasedModuleDifference(
   original: string,
   candidate: string,
 ): string | undefined {
-  const [baseline, proposed] = erasedModuleTrees(original, candidate, new Map())
+  const [before, after] = erasedModuleSources(original, candidate, new Map())
+  const baseline = executableTree(before)
+  const proposed = executableTree(after)
   if (baseline === proposed) {
     return undefined
   }
 
+  const structural = differenceContext(baseline, proposed)
+  const excerpt = differenceContext(
+    diagnosticSource(before),
+    diagnosticSource(after),
+  )
+
+  return `Premier écart dans l’AST effacé. ${structural}. Rétablir le code original. Extraits après effacement des types : ${excerpt}`
+}
+
+function diagnosticSource(source: string): string {
+  const tree = typescript.createSourceFile(
+    'context.mjs',
+    source,
+    typescript.ScriptTarget.Latest,
+    true,
+  )
+  let result = source
+  const offsets: number[] = []
+
+  function locate(node: typescript.Node): void {
+    if (typescript.isArrowFunction(node)) {
+      const first = node.parameters[0]
+      if (first && node.getStart(tree) === first.getStart(tree)) {
+        offsets.push(first.getStart(tree), first.getEnd())
+      }
+    }
+
+    typescript.forEachChild(node, locate)
+  }
+
+  locate(tree)
+
+  for (const [index, offset] of offsets.reverse().entries()) {
+    const delimiter = index % 2 === 0 ? ')' : '('
+    result = result.slice(0, offset) + delimiter + result.slice(offset)
+  }
+
+  return result
+}
+
+function differenceContext(baseline: string, proposed: string): string {
   let offset = 0
-  while (baseline[offset] === proposed[offset]) {
+  while (offset < baseline.length && baseline[offset] === proposed[offset]) {
     offset += 1
   }
 
@@ -162,7 +205,7 @@ export function erasedModuleDifference(
   const expected = baseline.slice(start, finish)
   const actual = proposed.slice(start, finish)
 
-  return `Premier écart dans l’AST effacé. Original ${expected}. Offre ${actual}`
+  return `Original ${expected}. Offre ${actual}`
 }
 
 function eraseJsxTypes(source: string): string {

@@ -66,6 +66,7 @@ beforeEach(() => {
     quality + '/migration-guard-fixed-key.mts',
     quality + '/migration-required-guard.mts',
     quality + '/migration-guard-blocks.mts',
+    quality + '/migration-reload-guard.mts',
     quality + '/check-erased-module.mts',
     quality + '/executable-module-tree.mts',
     quality + '/rewrite-migration-imports.mts',

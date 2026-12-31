@@ -47,7 +47,7 @@ if (command === 'audit' && args.length === 2) {
   console.log(JSON.stringify(result.provenance, null, 2))
 } else {
   console.error(
-    'Usage: node scripts/era-bridge/cli.mjs audit ERA_SOURCE REPORT.json\n       node scripts/era-bridge/cli.mjs regeneration CREATURE.cfg MOD:CREATURE POLICY.json',
+    'Usage: node scripts/era-bridge/cli.mts audit ERA_SOURCE REPORT.json\n       node scripts/era-bridge/cli.mts regeneration CREATURE.cfg MOD:CREATURE POLICY.json',
   )
   process.exitCode = 1
 }

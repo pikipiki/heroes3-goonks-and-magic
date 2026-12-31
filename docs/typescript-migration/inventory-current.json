@@ -12265,12 +12265,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/baseline.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/package.json:15 (explicit path); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_tool"
-  },
   "tests/quality/battle-action-disabled.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -16939,11 +16933,6 @@
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
     "owner": "quality",
     "role": "removed"
-  },
-  "work/browser-tests/offline-game-native-e2e.mjs": {
-    "evidence": "tests/quality/engine-journeys/installation-2.txt (explicit path); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
   },
   "work/browser-tests/one-on-one-e2e.mjs": {
     "evidence": "Replaced by work/browser-tests/shared-device-native-e2e.mjs, played by the engine job",
@@ -25602,7 +25591,7 @@
     "javascriptPredecessor": "scripts/era-bridge/cli.mjs",
     "guardedReplay": {
       "originalSha256": "36e90bbd290b19bf1fb9358a9dc69ad52f108c74eb0783945aa409e4c78ec3ab",
-      "candidateSha256": "b5acfe5e763898140ebfd22352008bd8060ec88549c1d6eba2c4ee72f919b3f6",
+      "candidateSha256": "12061c529d8410ec3817662f6075d5ab971b9dd0204925fd929f494d7c823164",
       "tests": 5,
       "assertionTraceSha256": "883c7329d2f10886c5786fbcf0add6bb0fb1eacd35ae322fe0630605d56e6c3f"
     },
@@ -25617,5 +25606,41 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Vérifie les types des rapports Istanbul dans le projet TypeScript virtuel et refuse un chemin ou format invalide."
+  },
+  "work/browser-tests/offline-game-native-e2e.mts": {
+    "evidence": "Chromium, jeu hors ligne puis tour suivant après reconnexion, quatre assertions Node et un toPass identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/offline-game-native-e2e.mjs",
+    "guardedReplay": {
+      "originalSha256": "6d637378241c59a80972669ee7543f168f6eef5ce2d37ddc53e49b0b40578064",
+      "candidateSha256": "0180b8b381e3367fab53ee6bfa63079c8b6926c2a33fc8e22a03a576806091b3",
+      "tests": 1,
+      "assertionTraceSha256": "3407262109dc685f0fa4f80a6ce5090182fb1dbe413a8d8e58a56b072281bafa"
+    }
+  },
+  "tests/quality/migration-reload-guard.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "native",
+    "evidence": "Vérifie la garde de réponse nulle avant la lecture du service worker dans le test hors ligne."
+  },
+  "tests/quality/migration-guard-reload.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Refuse la suppression de la vérification hors ligne et les altérations du rechargement ou de son assertion."
+  },
+  "tests/quality/baseline.mts": {
+    "control": "vitest",
+    "evidence": "Couverture initiale du jeu et du relais. Cinq tests et 42 assertions identiques.",
+    "owner": "quality",
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/baseline.mjs",
+    "guardedReplay": {
+      "originalSha256": "0a088febe804c7fcd702f0f1b4370e33dd0cf30acdc1861033fa78c0c56d1580",
+      "candidateSha256": "d328dc78b335ede170702e59c17c6ca145277918bd8cf90e5e7ab53aa3a4053c",
+      "tests": 5,
+      "assertionTraceSha256": "635e60f64b3e8399c644c34de18881960c75ddbb443c6061ae030ad5d80d79f1"
+    }
   }
 }

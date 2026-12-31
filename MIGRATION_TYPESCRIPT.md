@@ -93,6 +93,42 @@ par lots de 20 pendant les ports locaux. Garder huit appels
 simultanés et deux corrections par fichier.
 
 
+## 31 décembre 2026 — rejeu hors ligne et couverture initiale
+
+Sur `migration/p08-p09-apres-qualification-150-261231`, 71 conversions
+depuis `3f782cffc`. Reste **529 JavaScript actifs** dont 36 sources,
+61 outils, 422 tests et 10 prototypes. Les 1 063 gelés restent intacts.
+
+- Outils 06, première correction `52943907141`, une présélection sur
+  vingt, `tests/quality/baseline.mts`. Même empreinte à la nouvelle
+  revue, cinq tests et 42 assertions identiques. Les copies temporaires
+  utilisent le chemin réel pour comparer les chemins de couverture sur
+  Mac. Les 22 tests de fusion gardent leurs propres exemples JS.
+- Dernière correction des 19 autres fichiers en cours, `52948147431`.
+  Attendre son résultat, ne pas renvoyer le groupe. Helpers 07 attend
+  automatiquement la fin de cette vague. Les nouveaux diagnostics
+  indiquent les extraits de code après effacement des types. Rejeu
+  des 20 offres initiales, mêmes décisions et huit écarts localisés.
+  Le contrat de découverte des écrans accepte les scénarios ou les noms.
+  Trois entrées invalides rejetées. Restent 25 et 38 diagnostics dans
+  ci-impact et planner, à recalculer avant tout autre envoi.
+- Reprise locale d’une proposition antérieure pour le jeu hors ligne.
+  Le rechargement échoue explicitement si la réponse manque. Seule la
+  séquence vérifiée avant la lecture de fromServiceWorker est reconnue.
+  Installation, coupure, partie puis tour suivant après reconnexion
+  sur Chromium, quatre assertions Node et un toPass avant et après.
+  La liste installation-2 résout le fichier .mts. Aide ERA corrigée
+  sur les deux commandes, audit TUM identique octet pour octet.
+- Sur ce delta, références écriture et lisibilité constantes, structure
+  en baisse de un. Quatre constantes privées, signatures et mise en
+  forme du contrôle des valeurs en dur, 15 cas et 18 assertions identiques.
+  TypeScript strict, lint, format, inventaire et 844 tests de 72 suites
+  verts en local. Utiliser le Git de Xcode directement et TMPDIR=/private/tmp
+  pour éviter les expirations de git init sans relever le délai.
+
+Continuer P08/P09. Lot hors main, couverture Pages bloquée pour les
+150 et OPFS. Ne toucher ni aux workflows, ni au registre, ni à la 3D.
+
 ## 31 décembre 2026 — rapports Istanbul et commande ERA
 
 Sur `migration/p08-p09-apres-qualification-150-261231`, 69 conversions

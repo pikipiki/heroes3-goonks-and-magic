@@ -25,7 +25,7 @@ export function put(root: string, path: string, text: string): void {
   writeFileSync(file, text)
 }
 export function fixture<Result>(run: (root: string) => Result): Result {
-  const root = mkdtempSync(join(tmpdir(), 'wave3-contract-'))
+  const root = mkdtempSync(join(realpathSync(tmpdir()), 'wave3-contract-'))
   try {
     return run(root)
   } finally {

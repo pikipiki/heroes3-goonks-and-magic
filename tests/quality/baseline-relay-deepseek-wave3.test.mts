@@ -3,7 +3,7 @@ import { existsSync, readFileSync, symlinkSync } from 'node:fs'
 import { join } from 'node:path'
 import { checkout, cli, copy, fixture, git, put } from './wave3-fixture.mts'
 
-const target = 'tests/quality/baseline.mjs'
+const target = 'tests/quality/baseline.mts'
 
 function relay(root: string, files: Record<string, string>): string {
   copy(root, target)
