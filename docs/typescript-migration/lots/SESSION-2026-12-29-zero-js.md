@@ -4906,5 +4906,6 @@ Demande de Franky du 31 décembre, 17 h 53 UTC, avec une capture de son iPhone :
 - Les teintes sombres restent éclaircies, mais leur couleur est calmée. La lumière du décor teinte moins les créatures.
 - Le feuillage proche disparaît plus nettement : les points noirs devant les troupes sont partis.
 - Comparé au dessin d'origine avec les mêmes créatures que la capture. 60 images par seconde sur le Mac, avant et après, aussi avec un processeur ralenti quatre fois. Non mesuré sur un vrai Huawei.
-- Reste : contrôle complet, publication, puis les sorts de combat en volume. Leurs formes et couleurs sont préparées hors du dépôt.
 - `main` (`4f618a015`) est réuni à la branche avant le contrôle complet. Il ne contenait rien de nouveau.
+- [Contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53017775776) sur `fbba027c1`, couverture épinglée. Son premier passage avait un seul échec, « Own spell » du serveur multijoueur natif, qui n'exécute pas la 3D. Le même essai a réussi au second passage.
+- Reste : publication, puis les sorts de combat en volume.
