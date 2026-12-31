@@ -4181,7 +4181,7 @@
   },
   "src/browser/autosave.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/autosave-runtime.test.mjs",
+    "evidence": "tests/quality/autosave-runtime.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -12261,11 +12261,6 @@
     "role": "active_test"
   },
   "tests/quality/audio-recovery.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/autosave-runtime.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -25431,5 +25426,17 @@
     "role": "active_test",
     "owner": "test-fixtures",
     "evidence": "Contrats des arguments Node et des fonctions chargées par les tests dans node:vm."
+  },
+  "tests/quality/autosave-runtime.test.mts": {
+    "evidence": "Rejeu Vitest avec 9 cas et 29 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/autosave-runtime.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "ec94f751512299f8735685ba9d60aa147c18d6a12009347708fcf169dad0171f",
+      "candidateSha256": "047311bdece835a50d218988650bed01290cbcdbde083d5edb47793c2d6ecf3f",
+      "tests": 9,
+      "assertionTraceSha256": "9f60e859c1a587c6043728df8ded5792b4b01371a8d62edbbd0b321cc84a899b"
+    }
   }
 }

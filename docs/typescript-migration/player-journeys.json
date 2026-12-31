@@ -1189,7 +1189,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/autosave-runtime.test.mjs",
+            "file": "tests/quality/autosave-runtime.test.mts",
             "test": "coordinates battle deferral, timeouts, online filenames and persistence"
           }
         ]

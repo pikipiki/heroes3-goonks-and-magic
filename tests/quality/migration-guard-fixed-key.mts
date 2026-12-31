@@ -1,9 +1,14 @@
 import typescript from 'typescript'
-import { usesOnlyMethods } from './migration-guard-imports.mts'
+import { sameErasedModule } from './check-erased-module.mts'
+import {
+  trustedNamedImport,
+  usesOnlyMethods,
+} from './migration-guard-imports.mts'
 
 import type {
   Expression,
   Identifier,
+  Node,
   Statement,
   VariableDeclaration,
 } from 'typescript'
@@ -182,4 +187,63 @@ export function fixedAccessKey(
   }
 
   return fixedOutsideTry(statement, prefix.text)
+}
+
+export function checksListenerCall(
+  guard: Node,
+  insideAssertion: (node: Node) => boolean,
+): boolean {
+  const action = guard.parent
+  if (!typescript.isCallExpression(action) || action.expression !== guard) {
+    return false
+  }
+
+  if (
+    !typescript.isCallExpression(guard) ||
+    typescript.isOptionalChain(action)
+  ) {
+    return false
+  }
+
+  const [lookup] = guard.arguments
+  if (!lookup || !typescript.isCallExpression(lookup)) {
+    return false
+  }
+
+  const method = lookup.expression
+  if (
+    !typescript.isPropertyAccessExpression(method) ||
+    method.name.text !== 'get'
+  ) {
+    return false
+  }
+
+  const optional =
+    typescript.isOptionalChain(lookup) || typescript.isOptionalChain(method)
+  const receiver = typescript.isIdentifier(method.expression)
+  if (optional || !receiver) {
+    return false
+  }
+
+  const [eventName] = lookup.arguments
+  const literalName = eventName && typescript.isStringLiteral(eventName)
+  if (!literalName || lookup.arguments.length !== 1) {
+    return false
+  }
+
+  const statement = typescript.findAncestor(
+    action,
+    typescript.isExpressionStatement,
+  )
+  if (!statement || insideAssertion(statement)) {
+    return false
+  }
+
+  const root = guard.getSourceFile()
+  const expected = 'expect(() => ' + action.getText(root) + ').not.toThrow()'
+
+  return (
+    trustedNamedImport(root, 'expect', 'vitest') &&
+    sameErasedModule(expected, statement.expression.getText(root))
+  )
 }

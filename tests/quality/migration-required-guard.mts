@@ -1,3 +1,4 @@
+import { checksListenerCall } from './migration-guard-fixed-key.mts'
 import {
   guardedActionBinding,
   guardedPanelEdits,
@@ -192,7 +193,8 @@ function requiredValueEdits(
     proposed,
     declaration,
     localName,
-    insideAssertion,
+    (node) =>
+      insideAssertion(node) && !checksListenerCall(node, insideAssertion),
   )
   if (calls.length === 0) {
     return []

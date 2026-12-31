@@ -207,3 +207,51 @@ test.each([
   ).toBe(allowed)
   expect(guardedMigrationDifference(original, changed, target)).toBeDefined()
 })
+
+const LISTENER_TEST = 'tests/quality/autosave-runtime.test.mts'
+const VITEST_IMPORT = "import {expect} from 'vitest';"
+const READ_LISTENER = "listeners.get('ready')"
+const CHECK_LISTENER = "required(listeners.get('ready'), 'ready')"
+const REQUIRED_IMPORT =
+  "import {required} from '../../src/browser/required-value.mts';"
+const LISTENER_CALL =
+  "expect(() => listeners.get('ready')({detail:null})).not.toThrow()"
+
+test('a missing listener still fails the original no-throw assertion', () => {
+  const prior = VITEST_IMPORT + LISTENER_CALL
+  const checked = REQUIRED_IMPORT + prior.replace(READ_LISTENER, CHECK_LISTENER)
+  const changed = checked.replace('detail:null', 'detail:true')
+
+  expect(
+    guardedMigrationDifference(prior, checked, LISTENER_TEST),
+  ).toBeUndefined()
+  expect(
+    guardedMigrationDifference(prior, changed, LISTENER_TEST),
+  ).toBeDefined()
+})
+
+test.each([
+  LISTENER_CALL.replace('({detail:null})', '?.({detail:null})'),
+  LISTENER_CALL.replace(READ_LISTENER, 'listeners'),
+  LISTENER_CALL.replace('.not', ''),
+  LISTENER_CALL.replace('not.toThrow()', "not.toThrow('specific')"),
+  LISTENER_CALL.replace('listeners.get', 'listeners.remove'),
+  LISTENER_CALL.replace('listeners.get', 'listeners?.get'),
+  LISTENER_CALL.replace('listeners.get', 'other.listeners.get'),
+  LISTENER_CALL.replace("get('ready')", "get('ready', action)"),
+  LISTENER_CALL.replace('({detail:null})', ''),
+  'expect(() => {' + LISTENER_CALL + '}).toThrow()',
+  "expect(() => listeners.get('ready').call(null)).not.toThrow()",
+])('refuses to relocate or weaken the assertion in %s', (body) => {
+  const prior = VITEST_IMPORT + body
+  const checked =
+    REQUIRED_IMPORT +
+    prior.replace(
+      /(?:other\.)?listeners(?:\??\.\w+\([^)]*\))?/u,
+      "required($&, 'ready')",
+    )
+
+  expect(
+    guardedMigrationDifference(prior, checked, LISTENER_TEST),
+  ).toBeDefined()
+})
