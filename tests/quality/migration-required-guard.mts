@@ -1,3 +1,4 @@
+import { guardedPanelEdits } from './migration-panel-guard.mts'
 import typescript from 'typescript'
 import { guardAliasEdits } from './migration-guard-aliases.mts'
 
@@ -21,6 +22,7 @@ const REPLAYED_TOOLS = new Set([
   'tests/quality/g2-coverage-fixture.mts',
   'tests/quality/hero-equipment-variant-fixtures.mts',
   'tests/quality/hero-exchange-fixtures.mts',
+  'tests/quality/hero-exchange-player-fixtures.mts',
   'tests/quality/hosted-turn-notifications-fixtures.mts',
   'tests/quality/mobile-battle-surface-fixtures.mts',
   'tests/quality/mobile-fixtures.mts',
@@ -209,7 +211,9 @@ function requiredValueEdits(
     ]
   })
 
-  return [strip, ...inlined]
+  const panels = guardedPanelEdits(proposed, target, calls)
+
+  return [strip, ...inlined, ...panels]
 }
 
 function fixtureModule(target: string): string | undefined {

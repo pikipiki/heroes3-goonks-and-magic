@@ -2,6 +2,9 @@ import { screen, userEvent, within } from 'storybook/test'
 import { vi } from 'vitest'
 import { mountExchange } from './hero-exchange-fixtures.mts'
 
+import { required } from '../../src/browser/required-value.mts'
+import type { ExchangePlayer } from './hero-exchange-player-fixtures.types.mts'
+
 const labels = {
   troops: /^(?:Army|Troupes)$/u,
   equipment: /^(?:Equipment|Équipement)$/u,
@@ -25,27 +28,34 @@ const labels = {
 
 const adviceControls = ['preselect', 'closeAdvice']
 
-export function otherDialogs(panel) {
+export function otherDialogs(panel: HTMLElement | null): HTMLElement[] {
   return screen.queryAllByRole('dialog').filter((dialog) => dialog !== panel)
 }
 
-export function playExchange(state, language = 'fr') {
+export function playExchange(
+  state: Parameters<typeof mountExchange>[0],
+  language: Parameters<typeof mountExchange>[1] = 'fr',
+): ExchangePlayer<keyof typeof labels> {
   const menu = mountExchange(state, language)
-  const area = within(menu.panel)
+  const area = menu.panel === null ? null : within(menu.panel)
   const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
-  const adviceDialog = () => area.queryByRole('dialog')
-  const button = (control) => {
+  const adviceDialog = (): HTMLElement | null =>
+    required(area, 'exchange panel').queryByRole('dialog')
+  const button = (control: keyof typeof labels): HTMLElement | null => {
     const dialog = adviceDialog()
     const inAdvice = adviceControls.includes(control)
     if (inAdvice && !dialog) return null
     return (
-      within(inAdvice ? dialog : menu.panel).queryAllByRole('button', {
+      within(
+        required(inAdvice ? dialog : menu.panel, 'action panel'),
+      ).queryAllByRole('button', {
         name: labels[control],
       })[0] ?? null
     )
   }
-  const inventory = (side) => area.queryAllByRole('region')[side]
-  const slots = (side) => {
+  const inventory = (side: number): HTMLElement | undefined =>
+    required(area, 'exchange panel').queryAllByRole('region')[side]
+  const slots = (side: number): HTMLElement[] => {
     const region = inventory(side)
     if (!region) return []
     const owner = `${region.getAttribute('aria-label')}, `
@@ -53,9 +63,10 @@ export function playExchange(state, language = 'fr') {
       name: (label) => label.startsWith(owner),
     })
   }
-  const slot = (side, index) => slots(side)[index]
-  const action = (name) => {
-    const opened = area.queryByRole('menu')
+  const slot = (side: number, index: number): HTMLElement | undefined =>
+    slots(side)[index]
+  const action = (name: keyof typeof labels): HTMLElement | null => {
+    const opened = required(area, 'exchange panel').queryByRole('menu')
     return (
       opened && within(opened).queryByRole('menuitem', { name: labels[name] })
     )
@@ -68,16 +79,25 @@ export function playExchange(state, language = 'fr') {
     slot,
     action,
     adviceDialog,
-    press: (control) => user.click(button(control)),
-    pick: (side, index) => user.click(slot(side, index)),
+    press: (control) =>
+      user.click(required(button(control), 'exchange control')),
+    pick: (side: number, index: number) =>
+      user.click(required(slot(side, index), 'exchange control')),
     openTab: (name) =>
-      user.click(area.getByRole('tab', { name: labels[name] })),
+      user.click(
+        required(area, 'exchange panel').getByRole('tab', {
+          name: labels[name],
+        }),
+      ),
     async act(name) {
-      await user.click(button('actions'))
-      await user.click(action(name))
+      await user.click(required(button('actions'), 'exchange control'))
+      await user.click(required(action(name), 'exchange control'))
     },
-    quantity: () => area.queryByRole('spinbutton'),
+    quantity: () => required(area, 'exchange panel').queryByRole('spinbutton'),
     selection: () =>
-      area.queryByRole('heading', { level: 3, name: / × \d+$/u }),
+      required(area, 'exchange panel').queryByRole('heading', {
+        level: 3,
+        name: / × \d+$/u,
+      }),
   }
 }

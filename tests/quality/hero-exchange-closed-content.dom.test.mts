@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { heroExchangeState } from './hero-exchange-fixtures.mts'
-import { playExchange } from './hero-exchange-player-fixtures.mjs'
+import { playExchange } from './hero-exchange-player-fixtures.mts'
 import { passTime } from './simulated-time-fixture.mts'
 
 it('releases closed inventories and preserves the campaign result until the map is ready', async () => {

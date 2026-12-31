@@ -6,7 +6,7 @@ import {
   heroExchangeState,
   pikemen,
 } from './hero-exchange-fixtures.mts'
-import { playExchange } from './hero-exchange-player-fixtures.mjs'
+import { playExchange } from './hero-exchange-player-fixtures.mts'
 import { passTime } from './simulated-time-fixture.mts'
 
 import { required } from '../../src/browser/required-value.mts'

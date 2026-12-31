@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { heroExchangeState, pikemen } from './hero-exchange-fixtures.mts'
-import { otherDialogs, playExchange } from './hero-exchange-player-fixtures.mjs'
+import { otherDialogs, playExchange } from './hero-exchange-player-fixtures.mts'
 
 import { required } from '../../src/browser/required-value.mts'
 

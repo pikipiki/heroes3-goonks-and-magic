@@ -6,7 +6,7 @@ import {
   pikemen,
 } from './hero-exchange-fixtures.mts'
 import { sendLateEvent } from './browser-signal-fixtures.mts'
-import { playExchange } from './hero-exchange-player-fixtures.mjs'
+import { playExchange } from './hero-exchange-player-fixtures.mts'
 import { passTime } from './simulated-time-fixture.mts'
 
 vi.mock(

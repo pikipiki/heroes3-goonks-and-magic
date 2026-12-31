@@ -5003,3 +5003,35 @@ La correction navigateur 52884304021 est toujours en génération au dernier
 contrôle. Attendre la classification et les résultats enregistrés avant
 toute reprise. Poursuivre les tests indépendants. Publication OPFS toujours
 suspendue, aucun workflow modifié. Pas de publication de ce groupe.
+
+## 31 décembre — 145 conversions en préparation
+
+DeepSeek navigateur 01, génération 52881269789, corrections 52884304021 et 52887857472.
+Le module shell-journey a passé ses huit parcours gelés sur Chromium
+et WebKit (30 exécutions, 4 734 assertions Node et 7 912 Playwright).
+Le chargeur register-migrated-fixtures retrouve le .mts depuis les imports
+historiques inchangés. Inventaire de 605 fichiers actifs et 1 063 gelés.
+Aucun changement du registre DeepSeek ni des workflows.
+
+Conserver à part le lobby (trois échecs JS), les contours de la taverne
+(huit PNG identiques, 45 assertions Node et 12 Playwright, mais G2 appelle
+directement le .mjs) et le placement tactique. Le placement passe sur
+Chromium, 24 assertions Node et 15 Playwright. Trois échecs WebKit avant
+le placement, reproduits aussi en JavaScript. Le serveur local a reçu
+le manifeste, mais pas la requête du fichier /assets/native-journey/
+que le moteur dit indisponible. Revoir séparément le routage WebKit.
+
+
+L’outil hero-exchange-player-fixtures dessert sept suites. Le premier rejeu
+a échoué sur l’écran classique, où le panneau reste absent. Les requêtes
+vérifient maintenant le panneau au moment de son utilisation. Le validateur
+contrôle la liaison facultative de within et chaque usage de sa portée.
+Le rejeu conserve les noms des 44 tests et les 267 assertions par cas,
+dont celui de l’écran classique. Six tests du validateur passent.
+
+Le groupe navigateur 01 se termine avec 4 présélections sur 20
+(1 puis 3 puis 0). Seul shell-journey est intégré. Sur les 16 autres,
+12 refus de syntaxe ou de réponse, dont 6 sans fichier, 1 TypeScript,
+1 lint et 2 cumulant les deux. Aucun troisième correctif. Les groupes
+02 et 03 portent chacun sur 20 autres scripts.
+Le groupe 02 est lancé sous le numéro 52890957582. Ne pas le renvoyer.

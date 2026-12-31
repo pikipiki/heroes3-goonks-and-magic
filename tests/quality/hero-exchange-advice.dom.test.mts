@@ -4,9 +4,9 @@ import {
   announceDialogClosed,
   sendLateEvent,
 } from './browser-signal-fixtures.mts'
-import { playExchange } from './hero-exchange-player-fixtures.mjs'
+import { playExchange } from './hero-exchange-player-fixtures.mts'
 
-it.each([
+it.each<['fr' | 'en', string, string]>([
   ['fr', 'Conseillé : fusionner', 'Sélectionner cet échange'],
   ['en', 'Recommended: merge', 'Select this swap'],
 ])(
@@ -158,7 +158,7 @@ it('reopens advice with the current number of troops after a native receipt', as
   expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 0, 2, 1)
 })
 
-it.each([
+it.each<['fr' | 'en', string]>([
   ['fr', 'Conseillé : fusionner'],
   ['en', 'Recommended: merge'],
 ])(
