@@ -12,7 +12,8 @@ const PLAIN_LOOK = {
   isTurned: false,
 }
 const MIRRORED_FROM = -0.05
-const FADED = 0.22
+const VEILED_OUTLINE = [0.62, 0.56, 0.4]
+const VEILED_STRENGTH = 0.5
 export const COVERED_SHARE = 0.12
 const FADE_SPEED = 9
 export function isMirrored({ right }) {
@@ -46,21 +47,42 @@ export function isCovering(cover, hidden, coveredShare = COVERED_SHARE) {
 export function fadeOpacity(opacities, name, isHiding, elapsed) {
   const share = 1 - Math.exp(-elapsed * FADE_SPEED)
   const before = opacities.get(name) ?? 1
-  const opacity = before + ((isHiding ? FADED : 1) - before) * share
+  const opacity = before + ((isHiding ? 0 : 1) - before) * share
   opacities.set(name, opacity)
   return opacity
 }
-export function showTroops(troops, kept, camera, opacities, elapsed) {
+export function hidingTroops(troops, kept, camera) {
   const boxes = new Map(troops.map((troop) => [troop, troopBox(troop, camera)]))
   const keptBoxes = [...boxes].filter(([{ name }]) => kept.includes(name))
-  const shown = [...boxes].map(([troop, shape]) => {
-    const isKept = kept.includes(troop.name)
-    const isHiding =
-      !isKept && keptBoxes.some(([, keptBox]) => isCovering(shape, keptBox))
-    const wanted = troop.look?.opacity ?? 1
-    const opacity =
-      fadeOpacity(opacities, troop.name, isHiding, elapsed) * wanted
-    return { troop, opacity, distance: shape.distance }
+  const hiding = [...boxes].filter(([{ name }, shape]) => {
+    const isCover = keptBoxes.some(([, keptBox]) => isCovering(shape, keptBox))
+    return isCover && !kept.includes(name)
+  })
+  const covers = hiding.map(([troop]) => troop)
+  return new Set(covers)
+}
+function veiled(troop, opacity) {
+  const strength = VEILED_STRENGTH * (1 - opacity)
+  const look = { ...PLAIN_LOOK, outline: VEILED_OUTLINE, strength }
+  return { ...troop, look }
+}
+export function showTroops(
+  troops,
+  { kept, isFilmed },
+  camera,
+  opacities,
+  elapsed,
+) {
+  const hiding = hidingTroops(troops, kept, camera)
+  const shown = troops.map((troop) => {
+    const { name, cut: slice, look } = troop
+    const isHiding = hiding.has(troop)
+    const shownPart = fadeOpacity(opacities, name, isHiding, elapsed)
+    const isVeiled = isHiding && !isFilmed && !slice
+    const { distance } = troopBox(troop, camera)
+    const opacity = shownPart * (look?.opacity ?? 1)
+    const shownTroop = isVeiled ? veiled(troop, shownPart) : troop
+    return { troop: shownTroop, opacity, distance }
   })
   return shown.sort((first, second) => second.distance - first.distance)
 }

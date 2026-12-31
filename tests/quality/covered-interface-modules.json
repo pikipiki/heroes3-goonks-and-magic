@@ -575,6 +575,8 @@
   "generated/web/battle-relief.mjs",
   "generated/web/battle-relief-marks.mjs",
   "generated/web/battle-relief-reading.mjs",
+  "generated/web/battle-wounds.mjs",
+  "generated/web/ui/battle-wound-labels.mjs",
   "generated/web/battle-siege-reading.mjs",
   "generated/web/battle-rest-zoom.mjs",
   "generated/web/battle-siege-castles.mjs",

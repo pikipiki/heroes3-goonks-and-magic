@@ -18,7 +18,7 @@ import { createTownPasses } from './town-passes.mjs'
 import { loadTownPictures } from './town-pictures.mjs'
 import { lampsOf, planTown } from './town-plan.mjs'
 import { sparksOf } from './town-sparks.mjs'
-import { createTownTextures } from './town-textures.mjs'
+import { createPaintings, createTownTextures } from './town-textures.mjs'
 import type { TownPainterOptions } from './town-painter.types.mjs'
 import type {
   FinishLook,
@@ -108,6 +108,7 @@ export async function createTownPainter(
   growLand(firstQuality)
 
   const pictures = await loading
+  const paintings = createPaintings(graphics, enlarge, pictures)
   const town = createTownTextures(graphics, enlarge, pictures, sheet)
   let targets: FinishTargets | undefined
 
@@ -157,7 +158,7 @@ export async function createTownPainter(
 
     sendScene({ ...scene, time, isHigh })
     land.follow(scene.light)
-    drawTown(targets.scene, frame, town, sparks)
+    drawTown(targets.scene, frame, { paintings, town }, sparks)
     drawFinish(targets, lookOf(scene))
   }
 

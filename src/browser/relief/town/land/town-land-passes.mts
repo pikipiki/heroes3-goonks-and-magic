@@ -9,18 +9,13 @@ import {
   TOWN_PLANT_SHADER,
 } from '../shaders/town-land-shaders.mjs'
 import type { TownLandPasses } from './town-land-passes.types.mjs'
-import type {
-  LiquidKind,
-  TownGround,
-  TownLand,
-  TownVolumes,
-} from './town-land.types.mjs'
+import type { TownLand, TownVolumes } from './town-land.types.mjs'
 import type { LandDrawing, SunView } from '../../nature/land-graphics.types.mjs'
 import type { AirStrength } from '../../contracts/town.types.mjs'
 import type { ReliefProgram } from '../../contracts/graphics.types.mjs'
-import type { Colour, DayLight, Vector } from '../../contracts/relief.types.mjs'
+import type { DayLight, Vector } from '../../contracts/relief.types.mjs'
 
-const UNITS = { noise: 0, materials: 5, sun: 6 }
+const UNITS = { noise: 0, ground: 1, materials: 5, sun: 6 }
 const SUN_VIEW: SunView = {
   centre: [0, 200, 4700],
   breadth: 4300,
@@ -28,37 +23,12 @@ const SUN_VIEW: SunView = {
 }
 const OPEN_AIR: AirStrength = { heat: 0, openness: 1, cloudTint: 0 }
 const LOWEST_SUN = 0.42
-const LIQUIDS: Readonly<Record<LiquidKind, number>> = {
-  water: 0,
-  lava: 1,
-  cloud: 2,
-}
-const NO_LIQUID = -1
 
 export function raisedSun([across, upward, away]: Vector): Vector {
   const height = Math.max(LOWEST_SUN, upward)
   const length = Math.hypot(across, height, away)
 
   return [across / length, height / length, away / length]
-}
-
-function sendGround(
-  context: WebGL2RenderingContext,
-  { locate }: ReliefProgram,
-  { paint, liquid }: TownGround,
-): void {
-  function sendColour(name: string, colour: Colour, extra = 0): void {
-    context.uniform4f(locate(name), ...colour, extra)
-  }
-
-  const kind = liquid ? LIQUIDS[liquid.kind] : NO_LIQUID
-
-  sendColour('u_lower', paint.lower, paint.cracks)
-  sendColour('u_upper', paint.upper)
-  sendColour('u_cliff', paint.cliff, paint.bands)
-  sendColour('u_crest', paint.crest, paint.crestFrom)
-  sendColour('u_path', paint.path)
-  sendColour('u_liquid', liquid?.colour ?? paint.lower, kind)
 }
 
 function drawEach(drawings: readonly LandDrawing[]): void {
@@ -68,7 +38,8 @@ function drawEach(drawings: readonly LandDrawing[]): void {
 }
 
 function startDepth(context: WebGL2RenderingContext): void {
-  context.disable(context.BLEND)
+  context.enable(context.BLEND)
+  context.blendFunc(context.ONE, context.ONE_MINUS_SRC_ALPHA)
   context.enable(context.DEPTH_TEST)
   context.depthFunc(context.LEQUAL)
   context.depthMask(true)
@@ -78,14 +49,12 @@ function startDepth(context: WebGL2RenderingContext): void {
 function leaveDepth(context: WebGL2RenderingContext): void {
   context.disable(context.DEPTH_TEST)
   context.depthMask(false)
-  context.enable(context.BLEND)
-  context.blendFunc(context.ONE, context.ONE_MINUS_SRC_ALPHA)
 }
 
 export function createTownLandPasses(
   context: WebGL2RenderingContext,
   noise: WebGLTexture,
-  { ground, cover }: TownLand,
+  { cover }: TownLand,
   { heat, openness, cloudTint }: AirStrength = OPEN_AIR,
 ): TownLandPasses {
   const plantProgram = createProgram(context, TOWN_PLANT_SHADER)
@@ -140,10 +109,10 @@ export function createTownLandPasses(
     sendSunRows(context, program, sunlight.rows())
   }
 
-  function draw(): void {
+  function draw(painting: WebGLTexture): void {
     startDepth(context)
     start(landProgram)
-    sendGround(context, landProgram, ground)
+    readPicture(context, landProgram, 'u_ground', UNITS.ground, painting)
     drawEach(grounds)
     start(plantProgram)
     context.uniform4f(

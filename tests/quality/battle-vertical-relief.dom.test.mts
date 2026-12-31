@@ -39,7 +39,7 @@ const UNITS = [
   { stackId: 1, x: 100, y: 200, count: 12, occupied: [5] },
   { stackId: 2, x: 400, y: 300, enemy: true, count: 7, occupied: [8] },
 ]
-const AREA = { left: 20, right: 60, top: 100, bottom: 180 }
+const AREA = { isHidden: false, left: 20, right: 60, top: 100, bottom: 180 }
 
 function halve({ x: across, y: down }: BattlePoint): BattlePoint {
   const halfAcross = across / 2
@@ -221,4 +221,18 @@ it('waits on an empty field held sideways', () => {
   expect(geometry).toBeUndefined()
   expect(named('clearRect')).toHaveLength(1)
   expect(paintSideways(false).geometry).toBeUndefined()
+})
+
+it('takes away the counter of a troop that hides the fight', () => {
+  const areas = PLACEMENT.areas.map((area) => ({ ...area, isHidden: true }))
+
+  relief.follow.mockReturnValue({
+    view: 'relief',
+    placement: { ...PLACEMENT, areas },
+  })
+
+  const { geometry, named } = paint({ animating: true, action: ATTACK })
+
+  expect(shownCounts(named)).toEqual([])
+  expect(geometry?.units).toEqual([])
 })

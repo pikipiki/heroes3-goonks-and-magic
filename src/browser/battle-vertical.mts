@@ -1,4 +1,5 @@
 import { paintBattleAction } from './battle-director.mjs'
+import { createBattleWounds } from './battle-wounds.mjs'
 import { battleGuidance } from './battle-guidance.mjs'
 import { createBattleRelief } from './battle-relief.mjs'
 import { paintSiegeTargets } from './battle-siege.mjs'
@@ -15,6 +16,7 @@ import {
 } from './battle-vertical-sprites.mjs'
 import { createVerticalGrid } from './battle-vertical-grid.mjs'
 import { paintCounter, paintTargetMarkers } from './battle-vertical-marks.mjs'
+import { paintWounds } from './ui/battle-wound-labels.mjs'
 import { paintEnemyLosses } from './ui/battle-losses.mjs'
 
 import type { BattlePlanes } from './engine/engine-pictures.mjs'
@@ -48,11 +50,13 @@ export type { VerticalGeometry } from './battle-vertical.types.mjs'
 
 const grid = createVerticalGrid()
 const battleRelief = createBattleRelief()
+const wounds = createBattleWounds()
 
 export function resetVerticalBattle() {
   forgetSprites()
   grid.reset()
   battleRelief.warm()
+  wounds.forget()
 }
 
 const coveredAreas = (
@@ -90,11 +94,11 @@ function clearForRelief(
   )
   brush.clearRect(0, 0, width, height)
 
-  return areas.flatMap(({ name, ...area }) => {
+  return areas.flatMap(({ name, isHidden, ...area }) => {
     const unit = units.get(name)
     const isAcross = area.right > 0 && area.left < width
     const isUpright = area.bottom > 0 && area.top < height
-    const isInSight = isAcross && isUpright
+    const isInSight = isAcross && isUpright && !isHidden
 
     return unit && isInSight ? [{ unit, ...area }] : []
   })
@@ -233,6 +237,9 @@ function paintReliefLabels(
     units,
     isMoving: true,
   })
+  const shownWounds = wounds.follow(view.state, performance.now())
+
+  paintWounds(brush, shownWounds, { ...geometry, width: size.width })
   brush.restore()
 
   return geometry

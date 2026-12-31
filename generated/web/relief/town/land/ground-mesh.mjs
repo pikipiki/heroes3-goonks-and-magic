@@ -4,20 +4,13 @@ import {
   POINT_PARTS,
 } from '../../nature/land-pack.mjs'
 import { placeOnLand } from './land-place.mjs'
-const STEPS = { high: 17, light: 30 }
-const LAND = { west: -330, east: 1354, front: -60, back: 5700 }
+const STEPS = { high: 24, light: 40 }
+const LAND = { west: -1100, east: 2124, front: -60, back: 5700 }
 const FLOATS_PER_POINT = 8
 const FLOAT_BYTES = 4
 const LARGEST_SIGNED = 127
-const LARGEST_BYTE = 255
-const DEPTH_SPAN = 60
-const RISE_SPAN = 400
 const TRIANGLE_NUMBERS = 6
 const PLAIN = LAND_MATERIALS.indexOf('plain')
-function shareByte(share) {
-  const bounded = Math.min(1, Math.max(0, share))
-  return bounded * LARGEST_BYTE
-}
 function facingBetween(
   [leftAcross, leftUpward, leftAway],
   [rightAcross, rightUpward, rightAway],
@@ -79,12 +72,9 @@ export function createGroundMesh(groundAt, quality) {
   for (let index = 0; index < columns * rows; index += 1) {
     const across = LAND.west + (index % columns) * step
     const along = LAND.front + Math.floor(index / columns) * step
-    const { rise, depth, pathway } = groundAt({ across, along })
+    const rise = groundAt({ across, along })
     const start = index * BYTES_PER_POINT
-    const wetness = shareByte(1 / 2 + depth / DEPTH_SPAN / 2)
-    const height = shareByte(1 / 2 + rise / RISE_SPAN / 2)
     floats.set(placeOnLand({ across, along }, rise), index * FLOATS_PER_POINT)
-    bytes.set([shareByte(pathway), wetness, height], start + POINT_PARTS.tint)
     bytes[start + POINT_PARTS.material] = PLAIN
   }
   for (let index = 0; index < columns * rows; index += 1) {

@@ -17,7 +17,7 @@ export function packStands(stands) {
 }
 export function createTownVolumes(land, scenery, { areas }, quality) {
   const sites = siteBoxes(scenery, areas)
-  const groundAt = createGroundAt(land.ground, sites)
+  const groundAt = createGroundAt(land.slopes, sites)
   const ground = createGroundMesh(groundAt, quality)
   const boxes = [...sites.values()]
   const planted = standsOnLand(land, groundAt, boxes, SHARES[quality])

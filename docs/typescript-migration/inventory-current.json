@@ -27547,5 +27547,37 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Diagnostics ESLint et contrats du traitement des captures visuelles."
+  },
+  "generated/web/battle-wounds.mjs": {
+    "evidence": "src/browser/battle-wounds.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/ui/battle-wound-labels.mjs": {
+    "evidence": "src/browser/ui/battle-wound-labels.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/battle-wounds.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-wounds.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/ui/battle-wound-labels.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-wounds.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "tests/quality/battle-wounds.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief-battle-cover.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   }
 }

@@ -50,7 +50,9 @@ const PLACEMENT: BattlePlacement = {
   scale: 1,
   left: 0,
   top: 0,
-  areas: [{ name: '7', left: 80, right: 120, top: 180, bottom: 220 }],
+  areas: [
+    { name: '7', isHidden: false, left: 80, right: 120, top: 180, bottom: 220 },
+  ],
   project: samePoint,
   unproject: samePoint,
 }

@@ -2,39 +2,14 @@ import type { TownScenery } from '../../contracts/town.types.mjs'
 
 export const TOWER_SCENERY: TownScenery = {
   sites: {
-    mageGuild1: {
-      middle: 135,
-      foot: 232,
-      distanceFoot: 302,
-      scale: 1.23,
-    },
-    fort: {
-      middle: 470,
-      foot: 350,
-      distanceFoot: 440,
-      scale: 1.19,
-    },
-    dwellingLvl7: {
-      middle: 770,
-      foot: 425,
-      distanceFoot: 465,
-      scale: 1.24,
-    },
+    mageGuild1: { middle: 135, foot: 232, scale: 1.23 },
+    fort: { middle: 470, foot: 350, scale: 1.19 },
+    dwellingLvl7: { middle: 770, foot: 425, scale: 1.24 },
     dwellingLvl6: { middle: 270, foot: 430, scale: 1.27 },
     dwellingLvl5: { middle: 420, foot: 660, scale: 1.67 },
     tavern: { middle: 172, foot: 665, scale: 1.86 },
-    villageHall: {
-      middle: 765,
-      foot: 672,
-      distanceFoot: 702,
-      scale: 1.0,
-    },
-    dwellingLvl4: {
-      middle: 140,
-      foot: 905,
-      distanceFoot: 929,
-      scale: 1.44,
-    },
+    villageHall: { middle: 765, foot: 672, scale: 1.0 },
+    dwellingLvl4: { middle: 140, foot: 905, scale: 1.44 },
     dwellingLvl2: { middle: 848, foot: 910, scale: 1.62 },
     dwellingLvl3: { middle: 500, foot: 920, scale: 1.77 },
     special2: { middle: 945, foot: 1000, scale: 1.26 },

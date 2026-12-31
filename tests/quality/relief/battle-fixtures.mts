@@ -94,6 +94,7 @@ export function createReading(
   const reading: BattleReading = {
     troops: [PIKEMAN, GOBLIN, DRAGON],
     kept: ['1'],
+    isFilmed: false,
     weekday: 2,
     sight: WHOLE,
     screen: SCREEN,

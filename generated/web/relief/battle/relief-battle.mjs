@@ -6,8 +6,8 @@ export function openReliefBattle({ host, quality, read, onShown, onLeave }) {
   function onCamera(next) {
     shownCamera = next
   }
-  function place(troops, size) {
-    return shownCamera && placeBattle(shownCamera, troops, size)
+  function place(reading, size) {
+    return shownCamera && placeBattle(shownCamera, reading, size)
   }
   function prepare(graphics) {
     return Promise.resolve(createBattlePainter(graphics, { read, onCamera }))

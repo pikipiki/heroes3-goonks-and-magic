@@ -3,7 +3,7 @@ import { createBattlePainter } from './battle-painter.mjs'
 import { placeBattle } from './battle-placement.mjs'
 import type {
   BattlePlacement,
-  BattleTroop,
+  PlacedReading,
   ReliefBattle,
   ReliefBattleOptions,
 } from '../contracts/battle.types.mjs'
@@ -28,10 +28,10 @@ export function openReliefBattle({
   }
 
   function place(
-    troops: readonly BattleTroop[],
+    reading: PlacedReading,
     size: PixelSize,
   ): BattlePlacement | undefined {
-    return shownCamera && placeBattle(shownCamera, troops, size)
+    return shownCamera && placeBattle(shownCamera, reading, size)
   }
 
   function prepare(graphics: ReliefGraphics): Promise<ReliefPainter> {

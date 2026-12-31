@@ -80,6 +80,8 @@ export interface TownModel {
   readonly scenery: TownScenery
   readonly sheet: TownSheet
   readonly land: TownLand
+  readonly hasOwnFar: boolean
+  readonly portrait?: string
 }
 
 export interface TownReading {
@@ -93,6 +95,11 @@ export interface TownTextures {
   readonly colours: WebGLTexture
   readonly relief: WebGLTexture
   readonly windows: WebGLTexture
+}
+
+export interface TownPaintings {
+  readonly ground: WebGLTexture
+  readonly far: WebGLTexture
 }
 
 export interface TownFrame {

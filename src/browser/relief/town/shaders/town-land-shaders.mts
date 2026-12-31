@@ -88,105 +88,59 @@ void main() {
 }`
 
 const LAND_VERTEX = `${SCENE_HEADER}${STAND}${TOWN_DEPTH}
-out vec3 v_point, v_facing, v_marks;
+out vec3 v_point, v_facing;
 out float v_distance;
 void main() {
   v_point = a_place;
   v_facing = a_facing;
-  v_marks = a_tint.rgb;
   gl_Position = toTown(a_place);
   v_distance = gl_Position.w;
 }`
 
 const LAND_FRAGMENT = `${SCENE_HEADER}${TOWN_AIR}${SUN_SHADE}
-in vec3 v_point, v_facing, v_marks;
+in vec3 v_point, v_facing;
 in float v_distance;
 out vec4 o_colour;
-uniform mediump sampler2DArray u_materials;
-uniform vec4 u_lower, u_upper, u_cliff, u_crest, u_path, u_liquid;
+uniform sampler2D u_ground;
 
-float grainAt(vec3 place, vec3 weight) {
-  float across = texture(u_materials, vec3(place.zy, 4.)).g * weight.x;
-  float upward = texture(u_materials, vec3(place.xz, 4.)).g * weight.y;
-  return across + upward + texture(u_materials, vec3(place.xy, 4.)).g * weight.z;
+vec3 water(vec2 place) {
+  vec2 ripple = place * vec2(9., 13.);
+  vec2 wave = texture(u_noise, ripple + TIME * vec2(.05, -.09)).rg;
+  wave += texture(u_noise, ripple * 2.1 + TIME * vec2(.03, -.15)).rg - 1.;
+  vec3 below = texture(u_ground, place + wave * vec2(.007, .006)).rgb;
+  float cloud;
+  vec3 sky = skyColour(vec2(wave.x * .2, .16 + wave.y * .1), cloud);
+  float glint = smoothstep(.3, .46, wave.x + wave.y);
+  vec3 light = u_shadeColour.rgb * .8 + u_sunColour.rgb * .45;
+  vec3 shine = (u_sunColour.rgb * .55 + u_skyColour.rgb * .5) * glint;
+  return below * below * light + sky * .13 + shine;
 }
 
-vec3 roughen(vec3 facing, float grain, float force) {
-  vec3 across = dFdx(v_point), upward = dFdy(v_point);
-  vec3 first = cross(upward, facing), second = cross(facing, across);
-  float side = dot(across, first);
-  vec3 slope = sign(side) * (dFdx(grain) * first + dFdy(grain) * second);
-  return normalize(abs(side) * facing - slope * force);
-}
-
-vec3 flowing(float depth) {
-  float size = max(v_distance, 1.);
-  vec2 place = v_point.xz / mix(900., size * .5, .4);
-  vec2 wave = texture(u_noise, place * vec2(1.6, 1.1) + TIME * vec2(.008, -.014)).rg;
-  wave += texture(u_noise, place * vec2(3.7, 2.3) + TIME * vec2(-.013, -.02)).rg - 1.;
-  float slow = cloudNoise(place * .45 + TIME * vec2(.002, -.004));
-  float deep = smoothstep(0., .5, depth);
-  vec3 paint = u_liquid.rgb * u_liquid.rgb;
-  vec3 light = u_shadeColour.rgb + u_sunColour.rgb * .45;
-  if (u_liquid.a < .5) {
-    float cloud;
-    vec3 sky = skyColour(vec2(wave.x * .2, .16 + wave.y * .1), cloud);
-    vec2 ripple = texture(u_noise, v_point.xz / vec2(520., 300.) + TIME * vec2(.02, -.05) + wave * .12).rg;
-    float glint = smoothstep(.52, .8, ripple.x) * smoothstep(.4, .7, wave.y + .5);
-    float foam = smoothstep(.09, .01, depth + wave.x * .07);
-    vec3 water = paint * light * mix(1.7, .75, deep) * (.22 + .5 * ripple.y) + sky * (.14 + .3 * slow);
-    return water + (u_sunColour.rgb + u_skyColour.rgb) * (glint * .22 + foam * .12);
-  }
-  if (u_liquid.a < 1.5) {
-    float crust = smoothstep(.44, .6, slow + wave.x * .3 + .1 * smoothstep(.16, 0., depth));
-    vec3 hot = mix(vec3(2.3, .52, .05), vec3(2.8, 1.35, .28), smoothstep(.1, .4, wave.y + .1));
-    return mix(hot, vec3(.16, .025, .012), crust * .92) * (.62 + .2 * NIGHT);
-  }
-  float puff = cloudNoise(place * .8 + TIME * vec2(.0015, .001));
-  vec3 white = paint * light * mix(.32, .8, smoothstep(.34, .66, puff));
-  return white + u_hazeColour.rgb * .05;
+vec3 carved(vec2 place, vec3 facing) {
+  vec2 near = vec2(1.6) / vec2(1024., 1536.);
+  const vec3 GREY = vec3(.35, .5, .15);
+  float left = dot(texture(u_ground, place - vec2(near.x, 0.)).rgb, GREY);
+  float right = dot(texture(u_ground, place + vec2(near.x, 0.)).rgb, GREY);
+  float upper = dot(texture(u_ground, place - vec2(0., near.y)).rgb, GREY);
+  float lower = dot(texture(u_ground, place + vec2(0., near.y)).rgb, GREY);
+  return normalize(facing + vec3(left - right, 0., lower - upper) * 1.3);
 }
 
 void main() {
-  vec3 facing = normalize(v_facing);
-  vec3 weight = abs(facing) * abs(facing);
-  weight /= weight.x + weight.y + weight.z;
-  float far = smoothstep(6000., 22000., v_distance);
-  float grain = mix(grainAt(v_point / 420., weight), grainAt(v_point / 3700., weight), far);
-  float fine = texture(u_materials, vec3(v_point.xz / mix(130., 900., step(.5, far)), 4.)).g;
-  float wide = cloudNoise(v_point.xz / 5200.);
-  float middle = cloudNoise((v_point.xz + v_point.y * .7) / mix(900., 5200., far) + .3);
-  float depth = (v_marks.g - .5) * 2.;
-  float rise = (v_marks.b - .5) * 800.;
-  float steep = 1. - smoothstep(.55, .82, facing.y + (middle - .5) * .5);
-  vec3 ground = mix(u_lower.rgb, u_upper.rgb, smoothstep(.36, .64, wide * .5 + middle * .5));
-  float soft = texture(u_noise, v_point.xz / 210.).b;
-  ground *= .7 + .5 * mix(mix(soft, middle, .5), fine, u_lower.a);
-  float trail = smoothstep(.62, .78, v_marks.r + (middle - .5) * .22 + (fine - .5) * .1);
-  ground = mix(ground, u_path.rgb * (.72 + .4 * soft), trail * .85 * (1. - steep));
-  float layer = sin(rise * .19 + middle * 5.) * .5 + .5;
-  vec3 rock = u_cliff.rgb * (.55 + .75 * grain) * mix(1., .62 + .6 * layer, u_cliff.a);
-  vec3 paint = mix(ground, rock, steep);
-  float crest = smoothstep(0., 30., rise - u_crest.a + (middle - .5) * 90.);
-  paint = mix(paint, u_crest.rgb * (.8 + .25 * soft), crest * smoothstep(.3, .62, facing.y + (grain - .5) * .6));
-  float shore = smoothstep(-.32, -.03, depth);
-  paint *= mix(1., .55, shore);
-  float force = mix(8. + 34. * u_lower.a, 90. + 500. * far, steep) * smoothstep(40000., 9000., v_distance);
-  facing = roughen(facing, grain * .7 + fine * .3, force);
+  float enlargement = v_point.z / 1446.;
+  vec2 place = vec2(512. + v_point.x / enlargement, 90. + (1446. - v_point.y) / enlargement);
+  float shown = smoothstep(148., 172., place.y);
+  if (shown < .004) discard;
+  place /= vec2(1024., 1536.);
+  vec4 ground = texture(u_ground, place);
+  vec3 facing = carved(place, normalize(v_facing));
   float shade = cloudShade(v_point) * sunShade(v_point + facing * (18. + v_distance * .012));
-  float sun = max(dot(facing, normalize(u_sun.xyz + vec3(0., .25, 0.))), 0.);
-  vec3 light = u_shadeColour.rgb * (.85 + .4 * facing.y);
-  light += u_sunColour.rgb * (.16 + .9 * sun) * shade;
-  light += lampLight(v_point, facing, .5);
-  vec3 colour = landColour(paint * paint) * light;
-  float isLava = step(.5, u_liquid.a) * step(u_liquid.a, 1.5);
-  colour += vec3(1.1, .2, .02) * isLava * smoothstep(-.5, 0., depth) * .22;
-  float stream = smoothstep(.022, .006, abs(texture(u_noise, vec2(v_point.x / 9000. + middle * .05, rise * .0007)).b - .5));
-  float slope = smoothstep(150., 330., rise) * (1. - smoothstep(9000., 4000., v_distance));
-  colour += mix(vec3(1.6, .3, .03), vec3(2.6, 1.1, .2), stream) * stream * slope * isLava;
-  float wet = smoothstep(-.012, .012, depth + (fine - .5) * .03) * step(0., u_liquid.a);
-  if (0. < wet) colour = mix(colour, flowing(depth), wet);
-  o_colour = vec4(withHaze(colour, v_distance), 1.);
+  vec3 sun = u_sunColour.rgb * (.45 + .55 * max(dot(facing, u_sun.xyz), 0.)) * shade;
+  vec3 colour = landColour(ground.rgb * ground.rgb);
+  colour *= u_shadeColour.rgb * 1.25 + sun + lampLight(v_point, facing, .5);
+  colour += heatOf(ground.rgb, place);
+  if (ground.a < .99) colour = mix(water(place), colour, ground.a);
+  o_colour = vec4(withHaze(colour, v_distance) * shown, shown);
 }`
 
 const DEPTH_VERTEX = `#version 300 es

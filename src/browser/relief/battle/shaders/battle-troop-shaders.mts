@@ -53,12 +53,20 @@ vec4 softPaintOf(vec2 pixel) {
   vec4 paint = paintOf(pixel + vec2(.45, .2)) + paintOf(pixel + vec2(-.45, -.2));
   return (paint + paintOf(pixel + vec2(.2, -.45)) + paintOf(pixel + vec2(-.2, .45))) * .25;
 }
+float solidAt(float ink) {
+  return smoothstep(.54, .7, ink);
+}
+float drawnShadeAt(vec2 pixel, vec4 paint) {
+  float low = step(.62, (pixel.y - v_tile.y) / (v_tile.w - v_tile.y));
+  float ink = max(paint.r, max(paint.g, paint.b));
+  return low * (1. - step(.5, v_kind)) * smoothstep(.016, .006, ink);
+}
 float bodyOf(vec2 pixel) {
   vec4 paint = paintOf(pixel);
-  float ink = max(paint.r, max(paint.g, paint.b));
-  float low = smoothstep(.66, .74, (pixel.y - v_tile.y) / (v_tile.w - v_tile.y));
-  low *= 1. - step(.5, v_kind);
-  return smoothstep(.45, .8, paint.a) * (1. - low * smoothstep(.035, .012, ink));
+  return solidAt(paint.a) * (1. - drawnShadeAt(pixel, paint));
+}
+float insideBody(vec2 pixel) {
+  return min(bodyOf(pixel - vec2(2., 0.)), bodyOf(pixel + vec2(2., 0.)));
 }
 `
 
@@ -81,7 +89,9 @@ float rimAround(float body) {
 }
 void main() {
   vec4 paint = softPaintOf(v_pixel);
-  float body = bodyOf(v_pixel) * smoothstep(.36, .68, paint.a);
+  float shade = drawnShadeAt(v_pixel, paintOf(v_pixel));
+  if (0. < shade) shade *= 1. - insideBody(v_pixel);
+  float body = solidAt(paint.a) * (1. - shade);
   float rim = rimAround(body);
   if (body + rim < .02) discard;
   vec3 colour = paint.rgb / max(paint.a, .01);

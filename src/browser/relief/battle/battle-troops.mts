@@ -2,12 +2,13 @@ import { projectPoint } from '../maths/projection.mjs'
 import { LARGEST_CREATURE, TILE_BORDER, TILE_PICTURE } from './battle-space.mjs'
 import type { TroopOpacities } from './battle-drawing.types.mjs'
 import type {
+  BattleReading,
   BattleTroop,
   SceneryCut,
   ShownTroop,
   TroopLook,
 } from '../contracts/battle.types.mjs'
-import type { CameraFrame } from '../contracts/relief.types.mjs'
+import type { CameraFrame, Colour } from '../contracts/relief.types.mjs'
 import type { ScreenBox } from '../contracts/maths.types.mjs'
 
 export const NUMBERS_PER_TROOP = 16
@@ -23,7 +24,8 @@ const PLAIN_LOOK: TroopLook = {
   isTurned: false,
 }
 const MIRRORED_FROM = -0.05
-const FADED = 0.22
+const VEILED_OUTLINE: Colour = [0.62, 0.56, 0.4]
+const VEILED_STRENGTH = 0.5
 export const COVERED_SHARE = 0.12
 const FADE_SPEED = 9
 
@@ -75,31 +77,56 @@ export function fadeOpacity(
 ): number {
   const share = 1 - Math.exp(-elapsed * FADE_SPEED)
   const before = opacities.get(name) ?? 1
-  const opacity = before + ((isHiding ? FADED : 1) - before) * share
+  const opacity = before + ((isHiding ? 0 : 1) - before) * share
 
   opacities.set(name, opacity)
 
   return opacity
 }
 
-export function showTroops(
+export function hidingTroops(
   troops: readonly BattleTroop[],
   kept: readonly string[],
+  camera: CameraFrame,
+): ReadonlySet<BattleTroop> {
+  const boxes = new Map(troops.map((troop) => [troop, troopBox(troop, camera)]))
+  const keptBoxes = [...boxes].filter(([{ name }]) => kept.includes(name))
+  const hiding = [...boxes].filter(([{ name }, shape]) => {
+    const isCover = keptBoxes.some(([, keptBox]) => isCovering(shape, keptBox))
+
+    return isCover && !kept.includes(name)
+  })
+
+  const covers = hiding.map(([troop]) => troop)
+
+  return new Set(covers)
+}
+
+function veiled(troop: BattleTroop, opacity: number): BattleTroop {
+  const strength = VEILED_STRENGTH * (1 - opacity)
+  const look = { ...PLAIN_LOOK, outline: VEILED_OUTLINE, strength }
+
+  return { ...troop, look }
+}
+
+export function showTroops(
+  troops: readonly BattleTroop[],
+  { kept, isFilmed }: Pick<BattleReading, 'kept' | 'isFilmed'>,
   camera: CameraFrame,
   opacities: TroopOpacities,
   elapsed: number,
 ): readonly ShownTroop[] {
-  const boxes = new Map(troops.map((troop) => [troop, troopBox(troop, camera)]))
-  const keptBoxes = [...boxes].filter(([{ name }]) => kept.includes(name))
-  const shown = [...boxes].map(([troop, shape]) => {
-    const isKept = kept.includes(troop.name)
-    const isHiding =
-      !isKept && keptBoxes.some(([, keptBox]) => isCovering(shape, keptBox))
-    const wanted = troop.look?.opacity ?? 1
-    const opacity =
-      fadeOpacity(opacities, troop.name, isHiding, elapsed) * wanted
+  const hiding = hidingTroops(troops, kept, camera)
+  const shown = troops.map((troop) => {
+    const { name, cut: slice, look } = troop
+    const isHiding = hiding.has(troop)
+    const shownPart = fadeOpacity(opacities, name, isHiding, elapsed)
+    const isVeiled = isHiding && !isFilmed && !slice
+    const { distance } = troopBox(troop, camera)
+    const opacity = shownPart * (look?.opacity ?? 1)
+    const shownTroop = isVeiled ? veiled(troop, shownPart) : troop
 
-    return { troop, opacity, distance: shape.distance }
+    return { troop: shownTroop, opacity, distance }
   })
 
   return shown.sort((first, second) => second.distance - first.distance)

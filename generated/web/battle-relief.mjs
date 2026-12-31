@@ -34,7 +34,7 @@ function createOpeningWait({ giveUp, resume }) {
   return { forget, next }
 }
 function readingOf(
-  { sprites, fighting, width, height },
+  { sprites, fighting, isActing, width, height },
   pictures,
   { marks, sight, duel, isFacingRight = true },
   scenery,
@@ -44,10 +44,20 @@ function readingOf(
   const shown = duel
     ? aimedTroops(troops, duel, isFacingRight)
     : { troops, kept }
+  const isFilmed = isActing || duel !== undefined
   const land = landKindOf(scenery?.field)
   const { innerWidth: windowWidth, innerHeight: windowHeight } = globalThis
   const screen = { width, height, windowWidth, windowHeight }
-  return { ...pictures, ...shown, marks, sight, screen, scenery, land }
+  return {
+    ...pictures,
+    ...shown,
+    isFilmed,
+    marks,
+    sight,
+    screen,
+    scenery,
+    land,
+  }
 }
 function createOpening(load) {
   return async (request, { isWanted, ...place }) => {
@@ -119,7 +129,7 @@ export function createBattleRelief(load = loadBattles) {
     unseen = 0
     host.prepare(HOST_NAME, { quality, read })
     host.show(view.width, view.height)
-    const placement = host.shownView()?.place(reading.troops, view)
+    const placement = host.shownView()?.place(reading, view)
     if (!placement) {
       return wait.next()
     }

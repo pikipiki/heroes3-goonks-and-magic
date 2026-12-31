@@ -8,25 +8,6 @@ export interface LandPlace {
 
 export type LandForm = (place: LandPlace) => number
 
-export type LiquidKind = 'water' | 'lava' | 'cloud'
-
-export interface TownLiquid {
-  readonly kind: LiquidKind
-  readonly rise: number
-  readonly colour: Colour
-}
-
-export interface GroundPaint {
-  readonly lower: Colour
-  readonly upper: Colour
-  readonly cliff: Colour
-  readonly crest: Colour
-  readonly path: Colour
-  readonly crestFrom: number
-  readonly bands: number
-  readonly cracks: number
-}
-
 export type TownPlant =
   | 'oak'
   | 'bareOak'
@@ -52,7 +33,6 @@ export interface TownStand {
   readonly farthest?: number
   readonly edge?: number
   readonly room?: number
-  readonly isWet?: boolean
   readonly hangs?: { readonly least: number; readonly most: number }
 }
 
@@ -61,11 +41,11 @@ export interface TownIslet extends LandPlace {
   readonly breadth: number
 }
 
-export interface TownGround {
-  readonly form: LandForm
-  readonly paint: GroundPaint
-  readonly liquid?: TownLiquid
-  readonly paths: readonly (readonly [string, string])[]
+export interface LandSlopes {
+  readonly size: number
+  readonly height: number
+  readonly sides: number
+  readonly seed: number
 }
 
 export interface TownCover {
@@ -75,7 +55,7 @@ export interface TownCover {
 
 export interface TownLand {
   readonly cover: TownCover
-  readonly ground: TownGround
+  readonly slopes: LandSlopes
   readonly flora: Flora
   readonly stands: readonly TownStand[]
   readonly islets?: readonly TownIslet[]
@@ -88,11 +68,6 @@ export interface SiteBox extends LandPlace {
   readonly height: number
 }
 
-export interface TownLane {
-  readonly start: LandPlace
-  readonly finish: LandPlace
-}
-
 export interface ShownPlant extends LandPlace {
   readonly plant: TownPlant
   readonly rise: number
@@ -103,14 +78,6 @@ export interface ShownPlant extends LandPlace {
 export interface TakenPlace extends LandPlace {
   readonly room: number
 }
-
-export interface GroundPoint {
-  readonly rise: number
-  readonly depth: number
-  readonly pathway: number
-}
-
-export type GroundAt = (place: LandPlace) => GroundPoint
 
 export type DrawPlant = (brush: LandPen, flora: Flora) => void
 

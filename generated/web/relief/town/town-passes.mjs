@@ -7,7 +7,7 @@ import {
 } from './shaders/town-building-shaders.mjs'
 import { MIST_SHADER, SKY_SHADER } from './shaders/town-sky-shaders.mjs'
 import { createTownBatches } from './town-batches.mjs'
-const UNITS = { noise: 0, colours: 1, relief: 2, windows: 3 }
+const UNITS = { noise: 0, far: 1, colours: 1, relief: 2, windows: 3 }
 const LOWEST_SUN = 0.22
 const LONGEST_SHADOW = { across: 1.5, away: 2.2 }
 const SHADOW_STRETCH = 0.55
@@ -52,9 +52,10 @@ export function createTownPasses(
     context.uniform3f(program.locate('u_air'), heat, openness, cloudTint)
     readPicture(context, program, 'u_noise', UNITS.noise, noise)
   }
-  function drawSky() {
+  function drawSky(farLand) {
     context.disable(context.BLEND)
     start(skyProgram)
+    readPicture(context, skyProgram, 'u_far', UNITS.far, farLand)
     drawSquare()
   }
   function readTown(program, town) {
@@ -83,13 +84,13 @@ export function createTownPasses(
       batches.drawItems(first, last - first)
     }
   }
-  return (target, frame, town, sparks) => {
+  return (target, frame, { paintings, town }, sparks) => {
     const { items } = frame.scene
     let drawn = 0
     batches.fill(frame)
     drawInto(context, target)
-    drawSky()
-    land.draw()
+    drawSky(paintings.far)
+    land.draw(paintings.ground)
     drawShadows(frame, town)
     for (const shown of MISTS) {
       const last = lastOf(items, shown)

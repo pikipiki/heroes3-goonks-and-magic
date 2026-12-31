@@ -14,6 +14,7 @@ void main() {
 const SKY_FRAGMENT = `${SCENE_HEADER}${TOWN_AIR}
 in vec2 v_view;
 out vec4 o_colour;
+uniform sampler2D u_far;
 
 vec3 stars(float cloud) {
   vec2 grid = v_view * 120.;
@@ -21,6 +22,16 @@ vec3 stars(float cloud) {
   float point = smoothstep(.14, .02, length(fract(grid) - .5)) * step(.93, chance);
   float twinkle = (.6 + .4 * sin(TIME * 2. + chance * 900.)) * fract(chance * 91.);
   return vec3(1.2, 1.35, 1.7) * point * twinkle * max(NIGHT - .35, 0.) * 2.4 * (1. - cloud);
+}
+
+vec4 farLand() {
+  vec2 place = vec2(512. + 1446. * v_view.x, 90. - 1446. * v_view.y);
+  vec4 land = texture(u_far, clamp(place, vec2(-9999., 1.), vec2(9999., 255.)) / vec2(1024., 256.));
+  vec3 light = u_shadeColour.rgb * .6 + u_sunColour.rgb * .36;
+  float haze = .16 + .22 * smoothstep(.03, 0., v_view.y) * (1. - NIGHT);
+  vec3 colour = mix(land.rgb * land.rgb * light, u_hazeColour.rgb * HAZE_LIGHT, haze);
+  colour += heatOf(land.rgb, place / 1024.);
+  return vec4(colour, land.a * smoothstep(1., 6., place.y));
 }
 
 void main() {
@@ -31,7 +42,8 @@ void main() {
   float glow = pow(towardsSun, 700.) * .9 + pow(towardsSun, 40.) * .22;
   vec3 lights = u_sunColour.rgb * (disc + glow) * (1. - cloud * .7) + stars(cloud);
   colour += lights * u_air.y;
-  o_colour = vec4(colour, 1.);
+  vec4 land = farLand();
+  o_colour = vec4(mix(colour, land.rgb, land.a), 1.);
 }`
 
 const MIST_VERTEX = `${SCENE_HEADER}

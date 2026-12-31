@@ -10,7 +10,6 @@ import { placeBattle } from '../../generated/web/relief/battle/battle-placement.
 import {
   NUMBERS_PER_TROOP,
   packTroops,
-  showTroops,
   troopBox,
 } from '../../generated/web/relief/battle/battle-troops.mjs'
 import { projectPoint } from '../../generated/web/relief/maths/projection.mjs'
@@ -31,7 +30,7 @@ import type {
 import type {
   BattlePlacement,
   BattleScreen,
-  ShownTroop,
+  BattleTroop,
   TroopLook,
 } from '../../src/browser/relief/contracts/battle.types.mts'
 
@@ -156,11 +155,14 @@ describe('the battle camera', () => {
   })
 })
 
+const FREELY = { kept: [], isFilmed: false }
+const NO_TROOP = { troops: [], ...FREELY }
+
 describe('the place of each troop', () => {
   it('finds again the cell under the finger', () => {
     const { project, unproject }: BattlePlacement = placeBattle(
       cameraFor(),
-      [],
+      NO_TROOP,
       PHONE,
     )
 
@@ -173,16 +175,32 @@ describe('the place of each troop', () => {
   })
 
   it('finds no cell in the sky', () => {
-    const { unproject }: BattlePlacement = placeBattle(cameraFor(), [], PHONE)
+    const { unproject }: BattlePlacement = placeBattle(
+      cameraFor(),
+      NO_TROOP,
+      PHONE,
+    )
     const { x: along } = unproject({ x: 195, y: -3000 })
 
     expect(along).toBeLessThan(0)
   })
 
   it('draws the marks at a readable size, near or far', () => {
-    const near = placeBattle(cameraFor({ ...WHOLE, width: 90 }), [], PHONE)
-    const middle = placeBattle(cameraFor({ ...WHOLE, width: 520 }), [], PHONE)
-    const distant = placeBattle(cameraFor({ ...WHOLE, width: 4000 }), [], PHONE)
+    const near = placeBattle(
+      cameraFor({ ...WHOLE, width: 90 }),
+      NO_TROOP,
+      PHONE,
+    )
+    const middle = placeBattle(
+      cameraFor({ ...WHOLE, width: 520 }),
+      NO_TROOP,
+      PHONE,
+    )
+    const distant = placeBattle(
+      cameraFor({ ...WHOLE, width: 4000 }),
+      NO_TROOP,
+      PHONE,
+    )
 
     expect(near.scale).toBe(1.25)
     expect(middle.scale).toBeGreaterThan(0.55)
@@ -193,43 +211,27 @@ describe('the place of each troop', () => {
   it('gives a size to the marks when the screen shows the sky', () => {
     const { upward, ...level } = cameraFor({ ...WHOLE, pitch: 12 })
     const forward: Vector = [0, 0.1, -1]
-    const placement = placeBattle({ ...level, upward, forward }, [], PHONE)
+    const placement = placeBattle(
+      { ...level, upward, forward },
+      NO_TROOP,
+      PHONE,
+    )
 
     expect(placement.scale).toBeGreaterThanOrEqual(0.55)
   })
 
   it('gives the nearest troop last', () => {
     const troops = [PIKEMAN, GOBLIN, DRAGON]
-    const { areas }: BattlePlacement = placeBattle(cameraFor(), troops, PHONE)
+    const { areas }: BattlePlacement = placeBattle(
+      cameraFor(),
+      { ...NO_TROOP, troops },
+      PHONE,
+    )
     const [dragon] = areas
 
     expect(areas.map(({ name }) => name)).toEqual(['3', '2', '1'])
     expect(dragon?.right).toBeGreaterThan(dragon?.left ?? Infinity)
     expect(dragon?.bottom).toBeGreaterThan(dragon?.top ?? Infinity)
-  })
-
-  it('makes what hides the active troop transparent', () => {
-    const opacities = new Map<string, number>()
-    const camera = cameraFor()
-    const troops = [PIKEMAN, GOBLIN, DRAGON]
-    const shown: readonly ShownTroop[] = showTroops(
-      troops,
-      ['2'],
-      camera,
-      opacities,
-      10,
-    )
-    const levels = shown.map(({ troop, opacity }) => [troop.name, opacity])
-
-    expect(levels).toEqual([
-      ['3', 1],
-      ['2', 1],
-      ['1', expect.closeTo(0.22)],
-    ])
-
-    showTroops(troops, [], camera, opacities, 10)
-
-    expect(opacities.get('1')).toBeCloseTo(1)
   })
 })
 
@@ -254,17 +256,21 @@ describe('the drawing of each troop', () => {
       strength: 0.75,
       isTurned: true,
     }
-    const troop = { ...PIKEMAN, look }
-    const turned = packTroops([{ troop, opacity: 1 }], cameraFor())
-    const mirrored = packTroops([{ troop: PIKEMAN, opacity: 1 }], behind)
-    const both = packTroops([{ troop, opacity: 1 }], behind)
-    const shown = showTroops([troop], ['1'], cameraFor(), new Map(), 1000)
+    const troop: BattleTroop = { ...PIKEMAN, look }
+    const turned: Float32Array = packTroops(
+      [{ troop, opacity: 1 }],
+      cameraFor(),
+    )
+    const mirrored: Float32Array = packTroops(
+      [{ troop: PIKEMAN, opacity: 1 }],
+      behind,
+    )
+    const both: Float32Array = packTroops([{ troop, opacity: 1 }], behind)
 
     expect(turned[6]).toBeLessThan(0)
     expect(mirrored[6]).toBeLessThan(0)
     expect(both[6]).toBeGreaterThan(0)
     expect([...turned.slice(12)]).toEqual([1, 0, 0, 0.75])
-    expect(shown[0]?.opacity).toBe(0.5)
 
     const front: ScreenBox = troopBox(PIKEMAN, cameraFor())
     const back: ScreenBox = troopBox(PIKEMAN, behind)

@@ -4,7 +4,7 @@ import { awayAt, footAt, placeOnLand } from './land-place.mjs'
 import { PLANT_FORMS } from './plant-forms.mjs'
 import type { Chance } from '../../nature/nature.types.mjs'
 import type {
-  GroundAt,
+  LandForm,
   LandPlace,
   ShownPlant,
   SiteBox,
@@ -27,7 +27,6 @@ const STEEP = { step: 16, most: 20 }
 const ROOM_AHEAD = 5
 const NO_ROOF = { least: 0, most: 0 }
 const YARD_DEPTH = 0.8
-const SHORE = { dry: -26, wet: 9 }
 const STRETCH = { least: 0.88, most: 1.16 }
 const TINT = { least: 0.82, most: 1.12 }
 const ROCKS: ReadonlySet<TownPlant> = new Set([
@@ -108,24 +107,14 @@ function isFree(
 }
 
 function isFit(
-  { plant, isWet = false }: TownStand,
+  { plant }: TownStand,
   place: LandPlace,
-  groundAt: GroundAt,
+  groundAt: LandForm,
 ): boolean {
-  const { depth, rise, pathway } = groundAt(place)
-
-  if (isWet) {
-    return depth > SHORE.dry && depth < SHORE.wet
-  }
-
-  if (depth > -SHORE.wet || pathway > 1 / 2) {
-    return false
-  }
-
   const across = place.across + STEEP.step
-  const beside = groundAt({ ...place, across })
+  const slope = Math.abs(groundAt({ ...place, across }) - groundAt(place))
 
-  return ROCKS.has(plant) || Math.abs(beside.rise - rise) < STEEP.most
+  return ROCKS.has(plant) || slope < STEEP.most
 }
 
 function hangOne(chance: Chance, wanted: TownStand): StandingPlant {
@@ -140,7 +129,7 @@ function hangOne(chance: Chance, wanted: TownStand): StandingPlant {
 
 export function standsOnLand(
   { stands: wantedStands }: TownLand,
-  groundAt: GroundAt,
+  groundAt: LandForm,
   sites: readonly SiteBox[],
   share: number,
 ): readonly StandingPlant[] {
@@ -156,7 +145,7 @@ export function standsOnLand(
       const nearness = nearnessAt(place)
       const shown = chance(height.least, height.most) * nearness
       const ownRoom = room * nearness
-      const { rise } = groundAt(place)
+      const rise = groundAt(place)
       const standing = { ...place, plant, rise, shown }
       const hasRoom = isFree(place, ownRoom, taken)
       const isWelcome = hasRoom && isFit(wanted, place, groundAt)

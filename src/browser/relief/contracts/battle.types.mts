@@ -60,6 +60,7 @@ export interface BattleScreen extends PixelSize {
 export interface BattleReading {
   readonly troops: readonly BattleTroop[]
   readonly kept: readonly string[]
+  readonly isFilmed: boolean
   readonly weekday: number
   readonly sight: BattleSight
   readonly screen: BattleScreen
@@ -73,6 +74,8 @@ export interface BattleReading {
   readonly scenery: SceneryReading | undefined
   readonly land: LandKind | undefined
 }
+
+export type PlacedReading = Pick<BattleReading, 'troops' | 'kept' | 'isFilmed'>
 
 export interface ShownTroop {
   readonly troop: BattleTroop
@@ -88,6 +91,7 @@ export interface BattleCameraView {
 
 export interface BattleArea {
   readonly name: string
+  readonly isHidden: boolean
   readonly left: number
   readonly right: number
   readonly top: number
@@ -113,7 +117,7 @@ export interface ReliefBattleOptions {
 
 export interface ReliefBattle {
   readonly place: (
-    troops: readonly BattleTroop[],
+    reading: PlacedReading,
     size: PixelSize,
   ) => BattlePlacement | undefined
   readonly isReady: () => boolean
