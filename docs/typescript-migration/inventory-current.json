@@ -4247,7 +4247,7 @@
   },
   "src/browser/battle-floor.mts": {
     "control": "emitted",
-    "evidence": "tests/battle-floor.test.mjs",
+    "evidence": "tests/battle-floor.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -25437,6 +25437,62 @@
       "candidateSha256": "047311bdece835a50d218988650bed01290cbcdbde083d5edb47793c2d6ecf3f",
       "tests": 9,
       "assertionTraceSha256": "9f60e859c1a587c6043728df8ded5792b4b01371a8d62edbbd0b321cc84a899b"
+    }
+  },
+  "tests/battle-floor.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/battle-floor.test.mts."
+  },
+  "tests/battle-floor.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Rejeu Node, 7 assertions identiques y compris au chargement.",
+    "javascriptPredecessor": "tests/battle-floor.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "678ec1a38f84d0a72ed2cd0a558b6a8629d76a3433a30637b63cb1c5d8b3f958",
+      "candidateSha256": "513dd40a3d6e09f0d8473847661cfdf1a262b7026527e97e24a67980332c90d6",
+      "tests": 2,
+      "assertionTraceSha256": "9a57bd656dc4c414775fe3b83c1f8230b2983e6535b51ddef5578813e1e3ade2"
+    }
+  },
+  "tests/era-dwelling-flat-health.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-dwelling-flat-health.test.mts."
+  },
+  "tests/era-dwelling-flat-health.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Rejeu Node, 38 assertions identiques y compris au chargement.",
+    "javascriptPredecessor": "tests/era-dwelling-flat-health.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "79465d98e564393d4e750890903c3a8ed1ade43ed6c0dadc220f66e27ddd026a",
+      "candidateSha256": "a29d566164308089aea090fb20c0a54f6677222cefd00177df10c0a66555cc03",
+      "tests": 1,
+      "assertionTraceSha256": "4756197349c985dab758c86a2197fd150024363f741f9d6fc33eca91aae78da8"
+    }
+  },
+  "tests/quality/migration-guard-indexed-sum.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vérifie la garde d’un terme indexé dans une somme et le maintien des deux membres de l’égalité."
+  },
+  "tests/era-spring-spirit.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-spring-spirit.test.mts."
+  },
+  "tests/era-spring-spirit.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Rejeu Node, 12 assertions identiques y compris au chargement.",
+    "javascriptPredecessor": "tests/era-spring-spirit.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "43f32ebc07592823cc4a20b122d6db7aa76baef394e96e0bfaae6f347500b5ba",
+      "candidateSha256": "5f712f86d0f772004225ac098808a63a2a227de220d8bbb529477f0193345115",
+      "tests": 4,
+      "assertionTraceSha256": "ef4e219e1a6e123e2f993c50b0717cb58940e4b9694ce808fe7df07ca7aec9ee"
     }
   }
 }

@@ -103,6 +103,12 @@ interface ExperienceDefinition {
   }[]
 }
 
+interface ExperienceService {
+  readonly values: readonly number[]
+  readonly chancePercent?: number
+  readonly modifier?: number
+}
+
 interface ExperienceRuntimeBinding {
   readonly contract: string
   readonly creatureId?: number
@@ -110,7 +116,7 @@ interface ExperienceRuntimeBinding {
   readonly spell?: string
   readonly source?: string
   readonly line?: number
-  readonly service?: Readonly<Record<string, unknown>>
+  readonly service?: ExperienceService
   readonly [field: string]: unknown
 }
 

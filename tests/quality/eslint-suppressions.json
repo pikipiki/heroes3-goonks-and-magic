@@ -2093,7 +2093,7 @@
       "count": 14
     }
   },
-  "tests/era-dwelling-flat-health.test.mjs": {
+  "tests/era-dwelling-flat-health.test.mts": {
     "id-length": {
       "count": 5
     }
@@ -2613,7 +2613,7 @@
       "count": 8
     }
   },
-  "tests/era-spring-spirit.test.mjs": {
+  "tests/era-spring-spirit.test.mts": {
     "id-length": {
       "count": 6
     }

@@ -550,7 +550,6 @@
   "src/browser/battle-dual-view.mts goonk/typesInOwnFile": 5,
   "src/browser/battle-dual-view.mts no-implicit-coercion": 2,
   "src/browser/battle-floor.mts goonk/namedConditions": 2,
-  "src/browser/battle-floor.mts goonk/typesInOwnFile": 1,
   "src/browser/battle-guidance.mts goonk/namedConditions": 2,
   "src/browser/battle-guidance.mts goonk/namedSteps": 1,
   "src/browser/battle-guidance.mts goonk/plainReturnedObjects": 8,

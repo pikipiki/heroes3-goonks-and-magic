@@ -10,6 +10,35 @@ Le seuil courant d’ouverture des vagues est de huit réussites sur 20.
 Si DeepSeek ne répond plus ou si le solde est vide, poursuivre directement.
 La publication du serveur du relais requiert un accord distinct.
 
+## 31 décembre 2026 — sol de combat, points de vie et Spring Spirit
+
+Sur `migration/p08-p09-apres-qualification-150-261231`, 63 conversions
+sont vérifiées depuis `3f782cffc`. Il reste **537 JavaScript actifs** dont
+37 sources, 62 outils, 428 tests et 10 prototypes. Les 1 063 fichiers
+gelés restent identiques à `24fab513d`.
+
+- Trois tests Node conservent 7 cas et 57 assertions, sans saut. Utiliser
+  `TUM_SOURCE` pour la vérification des données d’origine de Spring Spirit.
+  Le test du sol de combat n’exige un canevas complet que si le dessin
+  reste possible. Cinq contre-exemples où il manquerait sont refusés.
+  La vérification des modules navigateur confirme le même code produit.
+- Les termes indexés d’une somme attendue dans `assert.equal` acceptent
+  une garde de présence sur place. Toute modification du calcul échoue.
+  Les deux modules contrôlés ont 100 % de couverture aux quatre mesures.
+  Le contrôle des commentaires passe avec 908 commentaires. Les chemins
+  de quatre tests ont changé sans modifier les empreintes.
+- TypeScript strict, lint, format, inventaire et 708 tests Vitest dans
+  60 suites passent localement. Les options WoG présélectionnées passent
+  la revue statique avec le nouvel import. Le témoin JavaScript appelle
+  encore `options.update`, absent du contrat actuel. Aucun port compté
+  pour ce parcours.
+
+Suivre la deuxième correction navigateur 05 puis outils 06, sans nouvel
+envoi d’un fichier déjà traité. Poursuivre les tests ERA avec les contrats
+d’expérience. La publication des 150 et du correctif OPFS dépend des
+références de couverture Pages. Aucun changement de workflow, du registre
+ou de la 3D.
+
 ## 31 décembre 2026 — sauvegardes et réglages de migration
 
 Sur `migration/p08-p09-apres-qualification-150-261231`, 60 conversions

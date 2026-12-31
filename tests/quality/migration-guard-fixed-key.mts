@@ -1,6 +1,7 @@
 import typescript from 'typescript'
 import { sameErasedModule } from './check-erased-module.mts'
 import {
+  importedNodeAssert,
   trustedNamedImport,
   usesOnlyMethods,
 } from './migration-guard-imports.mts'
@@ -245,5 +246,54 @@ export function checksListenerCall(
   return (
     trustedNamedImport(root, 'expect', 'vitest') &&
     sameErasedModule(expected, statement.expression.getText(root))
+  )
+}
+
+export function checksIndexedSum(
+  guard: Node,
+  insideAssertion: (node: Node) => boolean,
+): boolean {
+  const addition = guard.parent
+  if (!typescript.isBinaryExpression(addition) || addition.right !== guard) {
+    return false
+  }
+
+  const plus = addition.operatorToken.kind === typescript.SyntaxKind.PlusToken
+  if (!plus || !typescript.isNumericLiteral(addition.left)) {
+    return false
+  }
+
+  const comparison = addition.parent
+  if (
+    !typescript.isCallExpression(comparison) ||
+    comparison.arguments[1] !== addition
+  ) {
+    return false
+  }
+
+  const statement = comparison.parent
+  if (
+    !typescript.isExpressionStatement(statement) ||
+    insideAssertion(statement)
+  ) {
+    return false
+  }
+
+  const root = guard.getSourceFile()
+  const strict =
+    importedNodeAssert(root) &&
+    comparison.expression.getText(root) === 'assert.equal'
+  if (!strict || !typescript.isCallExpression(guard)) {
+    return false
+  }
+
+  const [lookup] = guard.arguments
+  if (!lookup || !typescript.isElementAccessExpression(lookup)) {
+    return false
+  }
+
+  return (
+    typescript.isIdentifier(lookup.expression) &&
+    typescript.isIdentifier(lookup.argumentExpression)
   )
 }
