@@ -4,6 +4,33 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 31 décembre 2026 — ordre de publication et autorisation Pages
+
+Le propriétaire autorise dans `.github/workflows/pages.yml` uniquement
+les références de couverture vérifiées après qualification du code exact
+(exécution, commit, tâche, archive, empreintes et nombre de modules).
+Conserver chaque contrôle, tous les seuils et les autres workflows.
+Proposer la recherche automatique dans une PR séparée, sans la déployer.
+
+1. Intégration de `3f782cffc` sur `9da33614f` avec le correctif OPFS
+   de `03c3d3b81`. Inventaire fusionné clé par clé. Les 150 renommages
+   sont vérifiés. Il reste 600 JS actifs, les 1 063 gelés sont intacts.
+   Les 908 commentaires existants sont conservés. Le moteur 0.4.340
+   reprend 0.4.339 avec le seul ajout des 121 octets OPFS dans le client
+   et le worker qualifié. Les huit autres fichiers sont identiques, dont
+   le WebAssembly de la bataille large. Les anciennes archives restent
+   contrôlées. Lancer précontrôle et qualification sur le même SHA, puis
+   renseigner les preuves, publier et contrôler Pages et Safari.
+2. Les 74 conversions de `635623bd9` restent sur la branche
+   `migration/p08-p09-apres-qualification-150-261231` pour le deuxième
+   cycle complet. Aucune nouvelle conversion entre les deux publications.
+3. Helpers 07 était déjà lancé (`52952675699`). Attendre et conserver
+   ses résultats sans correction ni nouvel envoi. Après les publications,
+   typer les modules partagés et tester 20 fichiers qui en dépendent.
+   Continuer à partir de 10 réussites sur 20 seulement. Le registre
+   partagé et les travaux 3D restent intacts. Aucun déploiement du
+   serveur Node.
+
 ## Dernière publication vérifiée
 
 Le lot de 146 conversions est publié sur `06f8b169a`.
@@ -89,13 +116,12 @@ Le checkout de départ contient du travail 3D à laisser intact.
    (magie, perte, dégâts) sont conservés hors Git, 20 assertions JS vertes.
    Typage strict réussi mais huit ordres moteur numériques refusés au lint.
    Aucun de ces cinq fichiers ne compte encore dans les 74.
-3. Poursuivre P08/P09 par groupes de 20 tant que le seuil de 10 réussites
-   n’est pas atteint, puis 50. Huit en parallèle, deux corrections maximum.
-   Conserver le registre partagé et les workflows. Ne pas intervenir sur
+3. Suspendre les envois jusqu’au pilote après publication. Huit en parallèle, deux corrections maximum.
+   Conserver le registre partagé. Ne pas intervenir sur
    la 3D. Regrouper 150 à 200 conversions par qualification et publication.
 4. Le lot précédent de 150 est qualifié (`52896914340`) et le correctif
    OPFS `03c3d3b81` aussi (`52874274741`). Les références de couverture
-   dans Pages bloquent leur publication. Ne pas les modifier sans accord.
+   dans Pages bloquent leur publication. Mettre à jour uniquement les références de couverture après qualification.
    Revalider le code exact après intégration avec main, puis Pages et Safari.
    Le relais Node préparé reste hors ligne. Finir les commentaires actifs,
    C01 à C04, puis P10. Les six lots d’architecture attendent leur clôture
@@ -124,9 +150,8 @@ depuis `3f782cffc`. Reste **526 JavaScript actifs** dont 36 sources,
   précédemment omises. TypeScript strict, lint, format, inventaire et
   844 tests de 72 suites verts localement.
 
-Continuer les groupes de 20 avec helpers 07. Publication des 150 et OPFS
-toujours bloquée par la référence de couverture Pages. Conserver les
-workflows, le registre et la 3D intacts.
+Terminer le seul envoi déjà lancé de helpers 07. Publication des 150 et OPFS
+toujours bloquée par la référence de couverture Pages. Conserver le registre et la 3D intacts.
 
 ## 31 décembre 2026 — rejeu hors ligne et couverture initiale
 
@@ -163,7 +188,7 @@ depuis `3f782cffc`. Reste **529 JavaScript actifs** dont 36 sources,
   pour éviter les expirations de git init sans relever le délai.
 
 Continuer P08/P09. Lot hors main, couverture Pages bloquée pour les
-150 et OPFS. Ne toucher ni aux workflows, ni au registre, ni à la 3D.
+150 et OPFS. Ne toucher ni au registre ni à la 3D.
 
 ## 31 décembre 2026 — rapports Istanbul et commande ERA
 
@@ -199,7 +224,7 @@ identiques à `24fab513d`.
 
 Continuer les conversions P08/P09. Lot hors main. Les références Pages
 bloquent toujours la publication des 150 et du correctif OPFS. Préserver
-les workflows, le registre et la 3D.
+le registre et la 3D.
 
 ## 31 décembre 2026 — rotation, import des artefacts et Templiers
 
@@ -232,7 +257,7 @@ identiques à `24fab513d`.
 
 Continuer P08/P09. Lot hors main, publication des 150 et du correctif
 OPFS toujours bloquée par les références de couverture Pages. Conserver
-les workflows, le registre et la 3D intacts.
+le registre et la 3D intacts.
 
 ## 31 décembre 2026 — artefacts et fin du groupe navigateur 05
 
@@ -264,7 +289,7 @@ gelés restent identiques à `24fab513d`.
 Suivre outils 06, démarré automatiquement sur 20 fichiers distincts
 (`52940243501`). Continuer les ports ERA. Les 65 conversions restent
 hors de main. Les références de couverture Pages bloquent la publication
-des 150 et du correctif OPFS. Préserver workflows, registre et 3D.
+des 150 et du correctif OPFS. Préserver le registre et la 3D.
 
 ## 31 décembre 2026 — sol de combat, points de vie et Spring Spirit
 
@@ -325,8 +350,7 @@ gelés restent identiques à `24fab513d`.
   les 19 autres. Outils 06 attend la fin du groupe.
 
 Les 60 conversions ne sont pas publiées. Les 150 et le correctif OPFS
-attendent les références de couverture Pages. Préserver les workflows,
-le registre et la branche 3D.
+attendent les références de couverture Pages. Préserver le registre et la branche 3D.
 
 ## 31 décembre 2026 — démarrage du moteur et contrats navigateur
 
@@ -356,7 +380,7 @@ restent identiques à `24fab513d`.
 
 Suivre la correction `52933297603` sur sa base initiale, puis outils 06
 sans doublon. Installer les dépendances depuis le verrou actualisé pour
-les prochaines vagues. Ne pas modifier le registre, les workflows ni la
+les prochaines vagues. Ne pas modifier le registre ni la
 3D. Ces conversions ne sont pas publiées. Les 150 et le correctif OPFS
 attendent toujours les références de couverture Pages.
 
@@ -384,7 +408,7 @@ en attente sans dupliquer les envois. Différés sur ce passage, le registre
 des campagnes dépasse 80 lignes par fonction, le gain de vie par rang
 garde un index potentiellement absent et le catalogue des sorts contient
 un ternaire imbriqué. Conserver les seuils. Poursuivre P08/P09 sans toucher
-à la 3D, au registre ni aux workflows. Les 150 et le correctif OPFS attendent
+à la 3D ni au registre. Les 150 et le correctif OPFS attendent
 les références de couverture Pages. Ces 58 ports restent sur la branche.
 
 ## 31 décembre 2026 — 55 conversions après la qualification des 150
@@ -409,7 +433,7 @@ Il reste **545 JavaScript actifs** dont 37 sources, 62 outils, 436 tests et
 
 Suivre navigateur 05 (`52928772017`) puis outils 06 déjà en attente.
 Revalider les imports du comparateur avant toute intégration. Continuer
-P08/P09 sans toucher à la 3D, au registre ni aux workflows. Les 150 et
+P08/P09 sans toucher à la 3D ni au registre. Les 150 et
 le correctif OPFS attendent les références de couverture Pages.
 Ces 55 conversions restent sur la branche de travail.
 
@@ -444,7 +468,7 @@ Suivre la deuxième correction du groupe navigateur 04 (`52925948493`)
 puis le groupe 05 automatique sans doubler les envois. Les candidats de
 comparaison préparés sur la base antérieure doivent reprendre uniquement
 le nouvel import du comparateur et repasser les contrôles avant intégration.
-Continuer P08/P09 sans toucher à la 3D, au registre ni aux workflows.
+Continuer P08/P09 sans toucher à la 3D ni au registre.
 Publication des 150 et du correctif OPFS toujours en attente des références
 de couverture Pages. Aucun de ces 51 ports n’est publié.
 ## 31 décembre 2026 — 47 conversions après la qualification des 150
@@ -477,8 +501,8 @@ avec 11 propositions et 6 refus. Aucune présélection supplémentaire.
 Suivre la seconde correction `52925948493` lancée automatiquement à
 08 h 46 puis le groupe 05. Quatre parcours JavaScript du groupe 05
 ont passé Chromium et WebKit avec 8 280 appels Playwright relevés.
-Ne pas doubler les envois. Continuer P08/P09 sans toucher à la 3D,
-au registre ni aux workflows. Les références de couverture Pages restent
+Ne pas doubler les envois. Continuer P08/P09 sans toucher à la 3D
+ni au registre. Les références de couverture Pages restent
 à résoudre avant la publication des 150 conversions et du correctif OPFS.
 
 ## 31 décembre 2026 — 43 conversions après la qualification des 150
@@ -510,8 +534,7 @@ gelés sont identiques à ceux de `24fab513d`.
   Les deux autres demandent le serveur de partie natif.
 
 Suivre la correction `52922431181` et le groupe 05 déjà programmé.
-Poursuivre P08 et P09 sans renvoyer ces groupes. Ne modifier ni les
-workflows ni le registre privé ni la 3D. Le lot de 150 et le correctif
+Poursuivre P08 et P09 sans renvoyer ces groupes. Ne modifier ni le registre privé ni la 3D. Le lot de 150 et le correctif
 OPFS qualifiés restent à publier après résolution du blocage des
 références de couverture Pages.
 
@@ -544,7 +567,7 @@ dans les 1 063 preuves gelées par rapport à `24fab513d`.
 
 Suivre l’envoi `52918513454` et ses corrections automatiques. Ne pas
 relancer le groupe 04 ni le 05 déjà en attente. Continuer P08/P09
-sans modifier les workflows, le registre privé ou la 3D. Les 150
+sans modifier le registre privé ou la 3D. Les 150
 conversions qualifiées et le correctif OPFS restent à publier après
 résolution du blocage des références de couverture Pages.
 
@@ -674,7 +697,7 @@ une qualification groupée avant publication et Safari. Les limites de
 taille bloquent les tests des règles de qualification, des rapports ERA
 et de la construction du site. Conserver les essais séparément. Pages
 reste soumis à la contrainte de référence de couverture décrite plus bas.
-Ne modifier aucun workflow ni le registre. Ne pas déployer le relais Node.
+Ne pas modifier le registre. Ne pas déployer le relais Node.
 La 3D reste indépendante.
 
 DeepSeek navigateur 02 est clos. Le classement 52906554381 a réussi
@@ -720,7 +743,7 @@ avec 100 % des lignes, instructions, branches et fonctions.
 
 Aucune publication de ce lot ni essai Safari de production. Sur main
 `d755846e1`, pages.yml impose toujours `be1166b5c` et 52890959507.
-L’inventaire et les sources diffèrent. Ne modifier aucun workflow.
+L’inventaire et les sources diffèrent. Limiter Pages aux références de couverture.
 Le correctif OPFS séparé `03c3d3b81` est également qualifié (52874274741)
 et attend une preuve Pages compatible. Ne pas déployer le relais Node.
 
