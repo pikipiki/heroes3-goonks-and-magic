@@ -56,6 +56,32 @@ Node et 7 912 assertions Playwright sur Chromium et WebKit. Les sept suites de c
 d’échange de héros conservent 44 cas et 267 assertions. Cinq suites de notifications
 conservent leurs 19 cas et 262 assertions.
 
+## 31 décembre 2026 — 55 conversions après la qualification des 150
+
+Le lot est poussé et vérifié sur GitHub au commit 09b3b684d299b3489e6d958579517bbd3ef13374.
+Sur `migration/p08-p09-apres-qualification-150-261231`, quatre suites ERA
+depuis `9c1cc3cdf` portent à 55 les conversions depuis `3f782cffc`.
+Il reste **545 JavaScript actifs** dont 37 sources, 62 outils, 436 tests et
+10 prototypes. Les 1 063 fichiers gelés restent identiques à `24fab513d`.
+
+- Créatures, contre-attaques et expérience. Les 25 cas Node conservent
+  leurs 374 assertions, y compris les contrôles natifs. Les lectures de
+  configurations TUM refusent une substitution du chemin ou du fichier.
+- 590 tests Vitest réussis dans 51 suites.
+- Typage strict, inventaire, renommages, lint indexé et format vérifiés.
+  Un diagnostic de lisibilité transféré à total constant. Les deux sorties
+  de sources contrôlées restent identiques.
+- Groupe navigateur 04 terminé. La seconde correction `52925948493`
+  n’ajoute aucun candidat aux trois présélectionnés sur vingt. Deux
+  nécessitent le serveur natif et la comparaison des portraits reste
+  référencée en .mjs dans le workflow G2. Aucun intégré.
+
+Suivre navigateur 05 (`52928772017`) puis outils 06 déjà en attente.
+Revalider les imports du comparateur avant toute intégration. Continuer
+P08/P09 sans toucher à la 3D, au registre ni aux workflows. Les 150 et
+le correctif OPFS attendent les références de couverture Pages.
+Ces 55 conversions restent sur la branche de travail.
+
 ## 31 décembre 2026 — 51 conversions après la qualification des 150
 
 Le lot est poussé et vérifié sur GitHub au commit 9c1cc3cdfc3fa54e75ecd81991c51340805c1e83.
