@@ -259,6 +259,21 @@ it('sends the spell at the second tap, through the real selection', () => {
   expect(command).toHaveBeenCalledExactlyOnceWith(14, 3, 7)
 })
 
+it('aims the spell at another troop instead of casting it', () => {
+  const near = { ...ENEMY_PLACE, hex: 7, spellTarget: true }
+  const cells = [near, { ...ELSEWHERE, hex: 9, spellTarget: true }]
+  const state = { ...STATE, spellTargeting: true, battleCells: cells }
+  const command = vi.fn()
+  const shown = { point: null, isMoving: false }
+  const select = selectionFor(state, shown, command)
+
+  battleAim.follow(state, ENEMY_PLACE)
+  select(ELSEWHERE)
+
+  expect(command).not.toHaveBeenCalled()
+  expect(shown.point).toEqual(ELSEWHERE)
+})
+
 it('confirms the aimed spell with its own button', () => {
   const cells = [{ ...ENEMY_PLACE, hex: 7, spellTarget: true }]
   const state = { ...STATE, ...SPELL_PHASE, battleCells: cells }

@@ -4958,3 +4958,5 @@ Signalé par Franky le 31 décembre à 21 h 31 UTC : le deuxième toucher sur l'
 - Pendant la visée en deux touchers, la barre montre « Annuler le sort », « Cibles » et « Confirmer » à la place de « Plus ». « Confirmer » reste grisé sans cible.
 - Vu dans le vrai jeu, en portrait : Boule de feu lancée au deuxième toucher, puis par « Confirmer ». Mana de 900 à 885, pertes ennemies affichées.
 - Reste : contrôle complet sur GitHub, publication. Puis la carte vide après une perte de mémoire graphique, les ralentissements sur P30 Pro et le retour en 2D.
+
+La visée d'une autre cible pendant un sort est aussi couverte par un test.
