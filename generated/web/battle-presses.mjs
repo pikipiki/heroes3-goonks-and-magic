@@ -1,4 +1,5 @@
 import { contextualBattleAction } from './battle-action.mjs'
+import { battleAim } from './battle-aim.mjs'
 import { canInspectBattle, inspectionUnits } from './battle-inspection.mjs'
 import { battleTeamCapabilities } from './battle-phase.mjs'
 import { battleOrders } from './engine/battle-orders.mjs'
@@ -6,6 +7,7 @@ import { flagOf, orderCodes } from './engine/order-codes.mjs'
 import { getLanguage } from './locale-state.mjs'
 import { canCancelSpell } from './spell-targeting.mjs'
 const reach = 16
+const AWAY = { x: 0, y: 0 }
 const cannotCast = {
   fr: 'Ton héros ne peut pas lancer de sort maintenant.',
   en: 'Your hero cannot cast a spell right now.',
@@ -101,6 +103,11 @@ function inTactics(getCapabilities, press) {
 }
 const movePresses = (options) => {
   const { getState, getCapabilities, getSelected, send } = options
+  function cancelAim() {
+    if (battleAim.source.read()) {
+      options.choosePoint(AWAY)
+    }
+  }
   const canMove = () => !options.isCancellingSpell() && getCapabilities().move
   return {
     'battle-action': () => {
@@ -112,9 +119,11 @@ const movePresses = (options) => {
       const point = getSelected()
       const action = contextualBattleAction(state, point)
       if (!canMove() || !point || !action.enabled) return
+      const aimedHex = battleAim.prepareStrike()
       options.confirmSelection(point)
-      battleOrders.actOnHex(send, action.hex)
+      battleOrders.actOnHex(send, aimedHex ?? action.hex)
     },
+    'battle-aim-cancel': cancelAim,
     target: () => {
       const state = getState()
       const point = getSelected()

@@ -9,7 +9,7 @@ import {
   heroLamps,
   mapLightAt,
 } from '../../generated/web/relief/map/map-light.mjs'
-import { mapShadow } from '../../generated/web/relief/map/map-passes.mjs'
+import { mapShadow } from '../../generated/web/relief/map/map-shadow.mjs'
 import {
   mapGroundAt,
   pickMapPlace,
@@ -101,6 +101,18 @@ describe('the objects of the map', () => {
     expect(flat.map(({ name }) => name)).toEqual([3])
     expect(standing.map(({ name }) => name)).toEqual([2, 2, 1])
     expect(standing.map(({ foot }) => foot.y)).toEqual([62, 62, 122])
+  })
+
+  it('lays a river mouth on the ground', () => {
+    const lying = { ...createSprite(), isLying: true }
+    const { flat, standing }: MapThings = arrangeThings(
+      [{ name: 1, sprite: 0, left: 0, upper: 0, opacity: 1, kind: 0 }],
+      () => lying,
+    )
+    const numbers = packThings(flat, NO_OPACITY)
+
+    expect(standing).toHaveLength(0)
+    expect(numbers.at(-1)).toBe(1)
   })
 
   it('makes what hides the active hero clear, little by little', () => {

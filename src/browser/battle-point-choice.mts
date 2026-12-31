@@ -1,4 +1,5 @@
 import { contextualBattleAction } from './battle-action.mjs'
+import { battleAim } from './battle-aim.mjs'
 import type { BattleCapabilities } from './battle-phase.mjs'
 import type {
   BattleCell,
@@ -139,6 +140,13 @@ function chooseUnitOrCell(
 
 export function chooseBattlePoint(view: BattlePointView): BattlePointChoice {
   const { state, capabilities, point, vertical } = view
+  const isAimPossible = capabilities.move && !capabilities.tactics
+  const aimed = isAimPossible ? battleAim.choose(state, point) : undefined
+
+  if (aimed) {
+    return aimed
+  }
+
   if (isOutsideBoard(point))
     return state.spellTargeting ? ignored : { kind: 'pressed', point }
 

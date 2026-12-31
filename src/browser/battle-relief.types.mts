@@ -1,9 +1,12 @@
+import type { PreparedAction } from './battle-action-paint.mjs'
+import type { BattleAim } from './battle-aim.types.mjs'
+import type { BattleShot } from './battle-shots.types.mjs'
 import type { BattlePoint, BattleState } from './battle-state.mjs'
 import type { BattlePlanes } from './engine/engine-pictures.mjs'
 import type {
   BattlePlacement,
   BattleReading,
-  BattleZoom,
+  BattleSight,
   LivePicture,
   ReliefBattle,
   ReliefBattleOptions,
@@ -12,6 +15,7 @@ import type {
 export type BattleReliefMarks = (
   state: BattleState,
   selected: BattlePoint | null | undefined,
+  duel: BattleAim | undefined,
 ) => LivePicture
 
 export type BattleReliefPictures = Pick<
@@ -25,12 +29,48 @@ export type BattleReliefPictures = Pick<
   | 'weekday'
 >
 
-export interface BattleZoomView {
-  readonly follow: (scene: HTMLElement) => void
-  readonly approach: (place: BattlePoint) => void
-  readonly showWhole: () => void
+export interface TurnLimits {
+  readonly lowest: number
+  readonly highest: number
+}
+
+export interface AimGuide {
+  readonly target: string
+  readonly lead: (point: BattlePoint) => void
+}
+
+export interface SightRules {
+  readonly limits: TurnLimits | undefined
+  readonly guide: AimGuide | undefined
+}
+
+export type SightHold = 'free' | 'aim' | 'held'
+
+export interface SightView extends BattlePoint {
+  readonly zoom: number
+}
+
+export interface SightMotion {
+  readonly turn: () => number
+  readonly rotate: (
+    distance: BattlePoint,
+    limits: TurnLimits | undefined,
+  ) => void
+  readonly pinch: (
+    start: BattlePoint,
+    finish: BattlePoint,
+    spread: number,
+  ) => void
+  readonly centreOn: (place: BattlePoint, field: BattlePoint) => void
+  readonly zoom: () => number
+  readonly zoomTo: (zoom: number) => void
   readonly reset: () => void
-  readonly next: () => BattleZoom
+  readonly next: (goal: BattleShot, hold: SightHold) => BattleSight
+}
+
+export interface BattleSightView extends SightMotion {
+  readonly follow: (scene: HTMLElement, rules: SightRules) => void
+  readonly observe: (placement: BattlePlacement) => void
 }
 
 export interface BattleReliefSprite {
@@ -58,6 +98,7 @@ export interface BattleReliefView {
   readonly atlasVersion: unknown
   readonly sprites: readonly BattleReliefSprite[]
   readonly isActing: boolean
+  readonly action: PreparedAction | null | undefined
   readonly isWide: boolean
   readonly isClose: boolean
   readonly fighting: readonly (number | null | undefined)[]
@@ -86,7 +127,19 @@ export interface OpeningWait {
   next(): BattleReliefFrame
 }
 
-export interface CloserView {
+export interface ShownAim {
+  readonly marks: LivePicture
+  readonly sight: BattleSight
+  readonly duel: BattleAim | undefined
+  readonly isFacingRight: boolean | undefined
+}
+
+export interface BattleWatch {
+  readonly rest: () => void
   readonly forget: () => void
-  readonly follow: (view: BattleReliefView, placement: BattlePlacement) => void
+  readonly follow: (
+    view: BattleReliefView,
+    siege: BattleReading['siege'],
+  ) => ShownAim
+  readonly observe: (placement: BattlePlacement) => void
 }

@@ -1,109 +1,46 @@
 import { aimCamera } from '../maths/camera.mjs'
-import { projectPoint } from '../maths/projection.mjs'
-import { FIELD_CENTRE } from './battle-space.mjs'
-const HALF_ANGLE = 18
-const RADIANS = Math.PI / 180
-const TANGENT = Math.tan(HALF_ANGLE * RADIANS)
+const HALF_ANGLE = 27
+const HALF_TURN_DEGREES = 180
+const DEGREE_TO_RADIAN = Math.PI / HALF_TURN_DEGREES
+const WINDOW_TANGENT = Math.tan(HALF_ANGLE * DEGREE_TO_RADIAN)
+const TARGET_HEIGHT = 26
+const HEADROOM = 0.16
+const PITCHES = { lowest: 12, highest: 74 }
+const NARROW_WINDOW = 0.6
+const WIDE = { facing: 0.45, open: 1.75, siege: 1.5, lean: 0.5 }
 const LEAN_LIMIT = 1.2
-const FIELD_BOTTOM = 0.935
-const FIELD_TOP = 0.1
-const FITTING_STEPS = 9
+const LEAN_SHARE = { x: 0.12, y: 0.065 }
 const SCREEN_CENTRE = { x: 0, y: 0 }
-const TARGET = [FIELD_CENTRE.x, 0, FIELD_CENTRE.y]
-const TALL_FIELD = {
-  turn: 90,
-  pitches: { lowest: 34, highest: 68 },
-  halfBreadth: 254,
-  depth: 376,
-  nearest: [24, 0, FIELD_CENTRE.y],
-  farthest: [752, 100, FIELD_CENTRE.y],
-  lean: { x: 62, y: 34 },
+function within(value, lowest, highest) {
+  return Math.min(highest, Math.max(lowest, value))
 }
-const WIDE_FIELD = {
-  turn: 0,
-  pitches: { lowest: 40, highest: 68 },
-  halfBreadth: 392,
-  depth: 246,
-  nearest: [FIELD_CENTRE.x, 0, 558],
-  farthest: [FIELD_CENTRE.x, 86, 112],
-  lean: { x: 31, y: 17 },
+function mixed(broadness, wide) {
+  return 1 + (wide - 1) * broadness
 }
-function limitLean(lean) {
-  return Math.min(LEAN_LIMIT, Math.max(-LEAN_LIMIT, lean))
-}
-function frameOf({ pitch, width }, aspect, { turn }, offset = SCREEN_CENTRE) {
+export function battleCamera({ screen, lean, sight, isSiege }) {
+  const { width, height, windowWidth, windowHeight } = screen
+  const windowAspect = windowWidth / windowHeight
+  const broadness = within(windowAspect - NARROW_WINDOW, 0, 1)
+  const share = height / windowHeight
+  const target = [sight.x, TARGET_HEIGHT, sight.y]
+  const breadth =
+    sight.width * mixed(broadness, isSiege ? WIDE.siege : WIDE.open)
+  const leaning = breadth * mixed(broadness, WIDE.lean)
+  const facing = sight.facing * mixed(broadness, WIDE.facing)
+  const offset = {
+    x: within(lean.x, -LEAN_LIMIT, LEAN_LIMIT) * LEAN_SHARE.x * leaning,
+    y: within(lean.y, -LEAN_LIMIT, LEAN_LIMIT) * LEAN_SHARE.y * leaning,
+  }
+  const radians = Math.atan(WINDOW_TANGENT * share)
   return aimCamera({
-    target: TARGET,
-    width,
-    yaw: turn,
-    pitch,
-    halfAngle: HALF_ANGLE,
-    aspect,
-    headroom: 0,
+    target,
+    width: breadth,
+    yaw: facing + sight.turn,
+    pitch: within(sight.pitch + sight.tilt, PITCHES.lowest, PITCHES.highest),
+    halfAngle: radians / DEGREE_TO_RADIAN,
+    aspect: width / height,
+    headroom: HEADROOM / share,
     offset,
     centre: SCREEN_CENTRE,
   })
-}
-function widthAt(pitch, aspect, { depth, halfBreadth }) {
-  const nearest = depth * Math.cos(pitch * RADIANS)
-  return 2 * (halfBreadth + nearest * TANGENT * aspect)
-}
-function fieldSpan(framing, aspect, side) {
-  const camera = frameOf(framing, aspect, side)
-  const nearest = projectPoint(side.nearest, camera)
-  return nearest.y - projectPoint(side.farthest, camera).y
-}
-export function frameField(aspect, isWide = false) {
-  const side = isWide ? WIDE_FIELD : TALL_FIELD
-  const available = FIELD_BOTTOM - FIELD_TOP
-  let { lowest, highest } = side.pitches
-  for (let step = 0; step < FITTING_STEPS; step += 1) {
-    const pitch = (lowest + highest) / 2
-    const width = widthAt(pitch, aspect, side)
-    const span = fieldSpan({ pitch, width }, aspect, side)
-    if (span > available) {
-      highest = pitch
-    } else {
-      lowest = pitch
-    }
-  }
-  const pitch = lowest
-  let width = widthAt(pitch, aspect, side)
-  for (let step = 0; step < FITTING_STEPS; step += 1) {
-    width *= Math.max(1, fieldSpan({ pitch, width }, aspect, side) / available)
-  }
-  const nearest = projectPoint(
-    side.nearest,
-    frameOf({ pitch, width }, aspect, side),
-  )
-  const lift = 2 * (nearest.y - FIELD_BOTTOM)
-  return { pitch, width, lift }
-}
-const framings = new Map()
-function framingFor(aspect, isWide) {
-  const known = framings.get(isWide)
-  if (known?.aspect === aspect) {
-    return known
-  }
-  const framing = { ...frameField(aspect, isWide), aspect }
-  framings.set(isWide, framing)
-  return framing
-}
-export function battleCamera({ aspect, lean, zoom, isWide }) {
-  const side = isWide ? WIDE_FIELD : TALL_FIELD
-  const framing = framingFor(aspect, isWide)
-  const offset = {
-    x: limitLean(lean.x) * side.lean.x,
-    y: limitLean(lean.y) * side.lean.y,
-  }
-  const camera = frameOf(framing, aspect, side, offset)
-  const lens = {
-    x: camera.lens.x * zoom.scale,
-    y: camera.lens.y * zoom.scale,
-  }
-  const shift = {
-    x: camera.shift.x * zoom.scale + zoom.x,
-    y: (camera.shift.y + framing.lift) * zoom.scale + zoom.y,
-  }
-  return { ...camera, lens, shift }
 }

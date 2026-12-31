@@ -1,6 +1,7 @@
 import { projectPoint } from '../maths/projection.mjs'
 import { coversBox } from '../maths/visibility.mjs'
 import { hasKind, THING } from './map-space.mjs'
+import { heightOver } from './volcanoes.mjs'
 export const NUMBERS_PER_THING = 16
 const SPRITE_START = 8
 const FLAT_START = 12
@@ -36,7 +37,8 @@ export function arrangeThings(things, spriteOf) {
   for (const thing of things) {
     const sprite = spriteOf(thing.sprite)
     if (sprite && sprite.width > 0) {
-      const list = hasKind(thing.kind, THING.flat) ? flat : upright
+      const isFlat = hasKind(thing.kind, THING.flat) || sprite.isLying
+      const list = isFlat ? flat : upright
       list.push(placeThing(thing, sprite))
     }
   }
@@ -81,6 +83,14 @@ export function fadeThings(standing, hiding, previous, elapsed) {
   }
   return next
 }
+function traitOf(thing) {
+  const { isLying, vent } = thing.sprite
+  if (isLying) {
+    return 1
+  }
+  const isCut = vent !== undefined && vent.cutAt > 0
+  return isCut ? heightOver(thing, vent.cutAt) : 0
+}
 export function packThings(things, opacities) {
   const numbers = new Float32Array(things.length * NUMBERS_PER_THING)
   for (const [index, thing] of things.entries()) {
@@ -95,7 +105,7 @@ export function packThings(things, opacities) {
     numbers.set([left, bottom, area.w, area.h], start + 2 * 2)
     numbers.set([area.x, area.y, area.w, area.h], start + SPRITE_START)
     numbers.set(
-      [flat.x - BORDER, flat.y - BORDER, isPath ? 1 : 0, 0],
+      [flat.x - BORDER, flat.y - BORDER, isPath ? 1 : 0, traitOf(thing)],
       start + FLAT_START,
     )
   }

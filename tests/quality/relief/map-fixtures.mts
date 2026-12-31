@@ -91,7 +91,7 @@ export function createSprite(
 ): PlacedSprite {
   const area = { x: 0, y: 0, w: width + 2, h: height + 2 }
 
-  return { name: 0, width, height, pixels, area, layer: 0 }
+  return { name: 0, width, height, pixels, area, layer: 0, isLying: false }
 }
 
 export function createThing(changes: Partial<PlacedThing> = {}): PlacedThing {

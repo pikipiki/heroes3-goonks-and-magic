@@ -1,4 +1,6 @@
+import { isLyingSprite } from './lying-sprites.mjs'
 import { createShelves } from './sprite-shelves.mjs'
+import { ventOf } from './volcanoes.mjs'
 export const ATLAS_SIZE = 2048
 const BORDER = 1
 const PIXEL_BYTES = 4
@@ -54,7 +56,9 @@ function placeSprite(shelves, sprite) {
   const { x: across, y: down, layer } = shelves.place({ width, height })
   const area = { x: across, y: down, w: width, h: height }
   const pixels = multiplyByAlpha(sprite.pixels)
-  return { ...sprite, pixels, area, layer }
+  const isLying = isLyingSprite(sprite)
+  const vent = ventOf(sprite)
+  return { ...sprite, pixels, area, layer, isLying, vent }
 }
 export function createSpriteAtlas(context) {
   const { TEXTURE_2D_ARRAY: kind } = context

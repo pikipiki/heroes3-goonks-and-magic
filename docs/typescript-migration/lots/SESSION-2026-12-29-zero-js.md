@@ -4640,6 +4640,62 @@ paysage.
   avaient bloqué la première publication des sièges, sans défaut du jeu.
 - `shown-wide-field` a aussi un test sans page, demandé par le contrôle de
   couverture de GitHub.
+- Reste : contrôles GitHub, publication, essai sur un vrai téléphone.
+- Prochaine action : ouvrir la pull request et lancer le contrôle complet.
+
+## Obstacles debout en combat 3D
+
+- Delta : rochers, arbres, souches, buissons et troncs se dressent avec leur
+  ombre, en portrait et en paysage. Ils passent devant ou derrière les troupes
+  selon leur case, et deviennent transparents quand ils cachent la troupe active
+  ou celle qui combat. Mares, lave, fossés, sables mouvants et effets de sorts
+  restent au sol. Un objet long est découpé en un morceau par case.
+- Moteur 0.4.340 : `vcmiShareObstacles` donne à la page les dessins et les cases
+  des obstacles, en lecture seule. `vcmiRaiseObstacles` retire du sol ceux que la
+  3D dresse. Le code est dans `BattleObstacleController.cpp`. Les règles du jeu,
+  les ordres et `MobileBridge.cpp` ne changent pas.
+- `battle-obstacle-kinds.mts` dit ce qui est plat, entier ou découpé. Un obstacle
+  inconnu, d’un mod par exemple, se dresse si le moteur le classe au premier
+  plan, sinon il reste au sol.
+- Le moteur donne aussi le nom du champ de bataille, `field`, par exemple
+  `core:grass_hills`, repris dans `SceneryReading` pour le décor à venir.
+- Essais dans de vraies parties sur le Mac : herbe, terre, sable, neige, marais,
+  rocaille, lave et sous-sol, en portrait et en paysage, et un siège en portrait.
+  Une troupe envoyée derrière un rocher arrive bien sur la case visée. 3D éteinte
+  en portrait, aucun fichier 3D n’est demandé et le sol du moteur est identique à
+  celui du 0.4.339.
+  La butte du marais devient transparente au passage d’une troupe, puis redevient
+  pleine.
+- Contrôles sur le Mac : types, lint, commentaires, 1 030 tests ciblés et
+  couverture complète des modules touchés. Tests Node du combat : 135 réussis,
+  1 ignoré.
+- Limites : en portrait, un objet long découpé garde des bandes visibles, surtout
+  la butte du marais et les cactus du sable. Une mare bordée de plantes reste
+  entièrement plate.
+- Non essayé : bateau, champ sans obstacle, sort qui retire un obstacle.
+- Reste : contrôles GitHub, publication, essai sur un vrai téléphone.
+- Prochaine action : lancer le contrôle complet avec la branche.
+
+## Mer, volcans et météo de la carte 3D
+
+- Delta de la mer : vagues en relief, écume le long des côtes, hauts-fonds plus
+  clairs et reflets du soleil. Un réglage « Vagues de la mer » propose calmes,
+  moyennes ou fortes, dans les réglages de la vue de la carte.
+- La profondeur vient des cases voisines déjà connues. Une côte encore cachée ne
+  change pas la mer.
+- Rivières : même eau que la mer, plus calme. Les embouchures et les lacs sont
+  posés à plat, reconnus à la forme de leurs lignes du bas. Le moteur ne change
+  pas.
+- Volcans : les cinq dessins du jeu sont reconnus à la forme de leur base. Une
+  fumée en bouffées sort du cratère, éclairée par le soleil et la lave, avec son
+  ombre. La fumée dessinée d’origine, au-dessus du cratère, est retirée. La fumée
+  s’efface devant le héros et avec un volcan qui le cache.
+- Météo : neige sur les terres enneigées, averses sur l’herbe et le marais, brume
+  sur le marais et la neige. Le réglage « Pluie, neige et brume » propose Aucune,
+  Légères (au départ) ou Fortes. Rien ne tombe sur une case cachée ni sous terre,
+  et tout s’éclaircit autour du héros. Le sol sous l’eau du bord est aussi plus
+  net.
+
 - Contrôle complet vert : run 52944084839 sur `cef7d5d7b`, 1 255 modules à 100 %.
 - Reste : publication, essai sur un vrai téléphone. Les obstacles en relief et la
   mer, les volcans et la météo s’écrivent dans deux copies séparées.
@@ -4687,3 +4743,136 @@ les nouveaux modules de même nom masquaient pour ESLint. Les 167 suites
 Vitest ciblées passent avec leurs 959 tests. Relancer le précontrôle
 puis la qualification sur le même commit. Pages référence encore
 la couverture 52890959507 de `be1166b5c`. Les références de couverture Pages seront actualisées après qualification.
+
+## Décor en volume du combat 3D
+
+- Demande de Franky du 31 décembre à 11 h 27 : le combat 3D en portrait doit
+  ressembler au prototype du 25 décembre.
+- Paysage publié sur `9da33614f` : Pages 52947665437 et iPhone simulé 52950453620
+  verts, 647 fichiers servis identiques, vraie bataille vérifiée sur le site.
+- Delta : `relief/nature/` fabrique en volume les arbres, rochers, plantes,
+  cristaux et champignons de huit terrains. Le combat s’en entoure, avec ombres
+  portées, horizon peint, ciel, soleil de face et caméra basse en portrait. Tout
+  le champ reste visible. Un volume placé devant une troupe active s’efface.
+- Le terrain est « herbe » tant que le moteur n’envoie pas le nom du champ de
+  bataille. Ce nom arrive avec le lot des obstacles en relief.
+- Sièges en portrait : même décor autour des murs, avec l’horizon visible.
+- Contrôles locaux : style, types, tests et couverture des modules touchés.
+- Reste : essai dans de vraies parties, puis contrôle complet et pull request.
+- Aucune publication sur `main` avant celle du lot de migration de Codex, à la
+  demande transmise par le coordinateur le 31 décembre.
+- Prochaine action : essayer le combat dans le vrai jeu.
+
+## Gestes du prototype dans le combat 3D
+
+- Demande de Franky du 31 décembre à 11 h 45 : tourner autour des créatures vues
+  de près et voir où l’unité va frapper, comme dans le prototype.
+- Delta : un doigt tourne et incline la caméra, deux doigts zooment. Un premier
+  toucher sur un ennemi approche la caméra, cerne l’ennemi en rouge et montre
+  l’unité transparente à sa place d’attaque. Glisser sur l’ennemi, toucher une
+  case ou les flèches change le côté. Un panneau donne les pertes prévues,
+  « Annuler » et « Attaquer ». Un second toucher frappe aussi.
+- Le côté choisi passe par le pointeur déjà connu du moteur, puis par l’ordre
+  d’attaque habituel. Le moteur n’est pas modifié. Hors 3D, rien ne change.
+- Contrôles locaux : style, types et tests des modules touchés.
+- Reste : couverture complète, essais en portrait, paysage et siège, puis pull
+  request. La publication attend toujours celle de la migration.
+- Prochaine action : essayer ces gestes dans le vrai jeu.
+- Couverture complétée : annulation, tir, siège en paysage, caméra retournée et
+  formes du décor. La caméra tourne bien dans une vraie partie en portrait.
+
+## Un décor en volume pour chaque ville 3D
+
+- Demande de Franky du 31 décembre : chaque faction doit avoir son propre fond en
+  3D. Avant ce lot, les dix villes partageaient le même terrain, en couleurs
+  différentes.
+- Delta : `relief/town/land/` fabrique un vrai terrain, avec ses plantes, son eau
+  ou sa lave et ses ombres. `relief/town/lands/` décrit les dix décors, un fichier
+  par faction. Le terrain passe sous chaque bâtiment et aucune plante ne se place
+  devant.
+- La ville charge quatre images au lieu de sept à neuf. `land.png`,
+  `far-shape.png`, `backdrop.webp` et `far.webp` de `web/relief/` ne servent plus
+  au jeu. Ils restent en place : les retirer est une décision à part.
+- Les modules communs `nature/land-drawing`, `sun-picture` et `material-texture`
+  acceptent les plantes répétées. Le combat les appelle comme avant.
+- Contrôles locaux : style, types, tests, modules de ville à 100 %.
+- Reste : relecture, réunion avec le lot du combat, contrôle complet, essai sur un
+  vrai téléphone.
+- Siège : un mur s’efface aussi devant une troupe en attente qu’il cache à plus
+  de moitié. Avant, seules les troupes qui jouaient restaient visibles.
+- Combat complet joué en portrait, en paysage et en siège : l’unité arrive à la
+  place montrée par la silhouette transparente.
+
+## Réunion de la 3D avec les 150 conversions
+
+- La branche de la 3D reprend `main` à `e454b4a2f` : 150 conversions et
+  correction des octets signés dans le stockage du navigateur.
+- Codex et la 3D avaient chacun préparé un moteur 0.4.340. Le moteur 0.4.341
+  réunit les deux changements, sans autre différence. L’archive 0.4.340 des
+  obstacles n’a jamais été publiée et sort de la version finale.
+- Vraies parties en portrait et en paysage : la place montrée par l’unité
+  transparente est celle où elle arrive, pour une troupe d’une case et de deux.
+- Reste : contrôle complet, puis pull request.
+- Prochaine action : contrôle complet de la réunion sur GitHub.
+- Moteur 0.4.341 recompilé en entier depuis les sources réunies. Le premier
+  assemblage avait repris un ancien fichier de stockage. L’emballage refuse
+  désormais un moteur sans l’un des deux changements.
+- Combat essayé sur les huit terrains : herbe, terre, sable, neige, rocaille,
+  marais, souterrain et lave ont chacun leur décor.
+- L’empreinte de `src/main.tsx` dans `wog-source-transitions.json` suit le
+  déplacement de l’écran de résultat vers `mountBattlePresentation`.
+
+## Caméra du prototype en combat
+
+- Franky a demandé la même perspective que le prototype. Le jeu montrait tout le
+  champ de loin. `battle-shots.mts` reprend les cadrages mesurés sur le prototype
+  et `battle-sight-motion.mts` passe de l’un à l’autre en douceur.
+- L’angle de vue tient compte de la fenêtre entière, comme dans le prototype.
+- Le panneau de visée en portrait couvre la fiche et les boutons, pour laisser le
+  champ libre. « Annuler » les rend.
+- `siege-wide.mts` est supprimé : le siège en paysage a les murs du portrait.
+- Prochaine action : contrôle complet sur GitHub, puis publication.
+
+## Châteaux de siège du prototype
+
+- Franky a demandé les châteaux du prototype. Le jeu n’avait qu’un mur plat et
+  une tour. `src/browser/relief/siege/` construit le château entier : courtine,
+  tours, porte, pont, douves, donjon, maisons et rempart du fond.
+- Les neuf villes ont leurs pierres, leurs toits et leurs douves. L’Enfer a de la
+  lave. Une ville inconnue, comme Goonk, prend le Château.
+- `battle-siege-castles.mts` reconnaît la ville à la place de ses murs, sans
+  changer le moteur. Le donjon tombe quand son sommet disparaît du dessin.
+- Seul le morceau touché est reconstruit. Les douves suivent la citadelle.
+- Les quatre maisons du prototype posées sur des cases de troupes sont écartées.
+  Une troupe derrière un mur reste visible, en transparence.
+- Pendant un siège, des collines dessinées remplacent la bande d’herbe à
+  l’horizon. Une torche éclaire la porte la nuit.
+- Limite : le moteur ne donne pas l’image des archers des tours. Ils ne sont pas
+  dessinés sur les tours.
+- `forgets the obstacles that the engine takes back` avait échoué sur GitHub dans
+  le contrôle de la caméra. Le test est corrigé.
+- Prochaine action : contrôle complet sur GitHub, puis publication.
+
+## Caméra proche des troupes au départ
+
+Demande de Franky du 31 décembre : sur un petit écran, le combat s'ouvre avec la caméra proche des troupes.
+
+- `battle-rest-zoom.mts` choisit le zoom de départ. Sous 600 points de petit côté, il vaut 0,62, et 0,42 dans la vue rapprochée. Une tablette garde le cadrage du prototype.
+- La caméra se centre sur la troupe qui joue. Elle montre le champ entier pour choisir un mur ou la cible d'un sort, puis revient au zoom du joueur.
+- Le pincement garde la main sur le zoom entre deux tours.
+- Vu dans de vrais combats en portrait et en paysage, et dans un siège.
+- Reste : contrôle complet sur GitHub, publication, essai sur l'iPhone simulé.
+- Le premier contrôle GitHub demandait un test direct du chargement des images 3D : ajouté dans `relief-pictures.test.mts`.
+
+## Une forme de château par faction
+
+Demande de Franky du 31 décembre : pendant un siège, chaque château a la forme et l'aspect de celui de sa faction.
+
+- `castle-shapes.mts` donne à chaque ville ses tours, ses créneaux, sa douve et ses maisons. `castle-keeps.mts` décrit les neuf donjons.
+- Château : tours rondes crénelées. Rempart : grange de bois et ronces. Tour : flèches bleues, sans douve. Enfer : tours à griffes et lave. Nécropole : clochers violets et os.
+- Donjon : grande tour effilée. Bastion : tours carrées, défenses et pieux. Forteresse : pyramide à étages. Conflux : dômes dorés et bleu-vert.
+- Les formes suivent les images de siège et de ville du jeu, regardées sur le Mac et jamais ajoutées au dépôt.
+- Vu dans un vrai siège des neuf villes en portrait, et de la Forteresse en paysage avec ses murs brisés. Un siège du Rempart tourne à 60 images par seconde sur le Mac.
+- Le premier contrôle GitHub de `fee9943ee` est vert. `main` a avancé pendant ce temps (`cf1e92fee`, 74 conversions) : les deux travaux sont réunis ici, puis contrôlés ensemble.
+- Le [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52983367484) de l'ensemble est vert sur `616427385`. Au premier passage, `infer-mechanical-assignments.test.mts` a dépassé 20 secondes. La relance de cette partie a réussi, sans changement du test.
+- Reste : vérifier la publication Pages, puis l'essai sur l'iPhone simulé.

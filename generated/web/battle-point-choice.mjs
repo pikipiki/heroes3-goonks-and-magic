@@ -1,4 +1,5 @@
 import { contextualBattleAction } from './battle-action.mjs'
+import { battleAim } from './battle-aim.mjs'
 import { battleHex } from './mobile-layout.mjs'
 import { spellTargetCell } from './spell-targeting.mjs'
 const board = { left: 58, right: 742, top: 86, bottom: 558 }
@@ -69,6 +70,11 @@ function chooseUnitOrCell(view, unit, selected) {
 }
 export function chooseBattlePoint(view) {
   const { state, capabilities, point, vertical } = view
+  const isAimPossible = capabilities.move && !capabilities.tactics
+  const aimed = isAimPossible ? battleAim.choose(state, point) : undefined
+  if (aimed) {
+    return aimed
+  }
   if (isOutsideBoard(point))
     return state.spellTargeting ? ignored : { kind: 'pressed', point }
   if (!capabilities.move) return ignored

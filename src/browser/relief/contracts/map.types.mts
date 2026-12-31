@@ -3,6 +3,8 @@ import type { ReliefQuality, ScreenPoint } from './relief.types.mjs'
 
 export type MapMist = 'clouds' | 'black' | 'starfield'
 export type MapTilt = 'low' | 'middle' | 'high'
+export type MapWeather = 'off' | 'light' | 'strong'
+export type MapWaves = 'calm' | 'gentle' | 'strong'
 
 export interface MapReading {
   readonly packets: readonly ArrayBuffer[]
@@ -11,6 +13,8 @@ export interface MapReading {
   readonly weekday: number
   readonly mist: MapMist
   readonly tilt: MapTilt
+  readonly waves: MapWaves
+  readonly weather: MapWeather
 }
 
 export interface ReliefMapOptions {

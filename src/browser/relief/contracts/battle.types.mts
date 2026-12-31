@@ -2,16 +2,32 @@ import type { SiegeReading } from './siege.types.mjs'
 import type { PixelSize, ReliefLeave } from './graphics.types.mjs'
 import type {
   CameraFrame,
+  Colour,
   PictureArea,
   ReliefQuality,
   ScreenPoint,
 } from './relief.types.mjs'
+
+export interface SceneryCut {
+  readonly w: number
+  readonly h: number
+  readonly isRagged: boolean
+}
+
+export interface TroopLook {
+  readonly opacity: number
+  readonly outline: Colour
+  readonly strength: number
+  readonly isTurned: boolean
+}
 
 export interface BattleTroop {
   readonly name: string
   readonly foot: ScreenPoint
   readonly area: PictureArea
   readonly tile: ScreenPoint
+  readonly cut?: SceneryCut
+  readonly look?: TroopLook
 }
 
 export interface LivePicture {
@@ -19,16 +35,34 @@ export interface LivePicture {
   readonly version: unknown
 }
 
-export interface BattleZoom extends ScreenPoint {
-  readonly scale: number
+export interface SceneryReading {
+  readonly field: string
+  readonly pieces: readonly BattleTroop[]
+  readonly picture: LivePicture
+}
+
+export type LandKind =
+  'grass' | 'dirt' | 'sand' | 'snow' | 'swamp' | 'rough' | 'cave' | 'lava'
+
+export interface BattleSight extends ScreenPoint {
+  readonly width: number
+  readonly facing: number
+  readonly pitch: number
+  readonly turn: number
+  readonly tilt: number
+}
+
+export interface BattleScreen extends PixelSize {
+  readonly windowWidth: number
+  readonly windowHeight: number
 }
 
 export interface BattleReading {
   readonly troops: readonly BattleTroop[]
   readonly kept: readonly string[]
   readonly weekday: number
-  readonly zoom: BattleZoom
-  readonly isWide: boolean
+  readonly sight: BattleSight
+  readonly screen: BattleScreen
   readonly landscape: LivePicture
   readonly obstacles: LivePicture
   readonly marks: LivePicture
@@ -36,6 +70,8 @@ export interface BattleReading {
   readonly effects: LivePicture | undefined
   readonly effectPixels: ImageData | undefined
   readonly siege: SiegeReading | undefined
+  readonly scenery: SceneryReading | undefined
+  readonly land: LandKind | undefined
 }
 
 export interface ShownTroop {
@@ -44,10 +80,10 @@ export interface ShownTroop {
 }
 
 export interface BattleCameraView {
-  readonly aspect: number
+  readonly screen: BattleScreen
   readonly lean: ScreenPoint
-  readonly zoom: BattleZoom
-  readonly isWide: boolean
+  readonly sight: BattleSight
+  readonly isSiege: boolean
 }
 
 export interface BattleArea {

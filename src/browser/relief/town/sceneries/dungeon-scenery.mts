@@ -2,8 +2,18 @@ import type { TownScenery } from '../../contracts/town.types.mjs'
 
 export const DUNGEON_SCENERY: TownScenery = {
   sites: {
-    mageGuild1: { middle: 135, foot: 232, scale: 1.7 },
-    fort: { middle: 560, foot: 345, scale: 2.22 },
+    mageGuild1: {
+      middle: 135,
+      foot: 232,
+      distanceFoot: 292,
+      scale: 1.7,
+    },
+    fort: {
+      middle: 560,
+      foot: 345,
+      distanceFoot: 395,
+      scale: 2.22,
+    },
     dwellingLvl7: { middle: 850, foot: 425, scale: 1.08 },
     dwellingLvl6: { middle: 330, foot: 428, scale: 1.46 },
     dwellingLvl5: { middle: 455, foot: 660, scale: 1.38 },

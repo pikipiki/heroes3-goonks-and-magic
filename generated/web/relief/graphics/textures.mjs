@@ -39,10 +39,28 @@ export function createPicture(
 function levelsOf({ width, height }) {
   return Math.floor(Math.log2(Math.max(width, height))) + 1
 }
+function addDepth(context, { width, height }) {
+  const { FRAMEBUFFER, RENDERBUFFER } = context
+  const depth = context.createRenderbuffer()
+  context.bindRenderbuffer(RENDERBUFFER, depth)
+  context.renderbufferStorage(
+    RENDERBUFFER,
+    context.DEPTH_COMPONENT24,
+    width,
+    height,
+  )
+  context.framebufferRenderbuffer(
+    FRAMEBUFFER,
+    context.DEPTH_ATTACHMENT,
+    RENDERBUFFER,
+    depth,
+  )
+  return depth
+}
 export function createTarget(
   context,
   { width, height },
-  { format = context.RGBA8, mipmaps = false } = {},
+  { format = context.RGBA8, mipmaps = false, hasDepth = false } = {},
 ) {
   const texture = context.createTexture()
   const frame = context.createFramebuffer()
@@ -58,9 +76,13 @@ export function createTarget(
     texture,
     0,
   )
-  return { width, height, texture, frame }
+  const depth = hasDepth ? addDepth(context, { width, height }) : undefined
+  return { width, height, texture, frame, depth }
 }
-export function deleteTarget(context, { texture, frame }) {
+export function deleteTarget(context, { texture, frame, depth }) {
+  if (depth) {
+    context.deleteRenderbuffer(depth)
+  }
   context.deleteTexture(texture)
   context.deleteFramebuffer(frame)
 }

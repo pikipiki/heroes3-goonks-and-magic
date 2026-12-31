@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import {
-  battleCamera,
-  frameField,
-} from '../../generated/web/relief/battle/battle-camera.mjs'
+import { battleCamera } from '../../generated/web/relief/battle/battle-camera.mjs'
 import {
   battleLightAt,
   spellLamps,
@@ -14,6 +11,7 @@ import {
   NUMBERS_PER_TROOP,
   packTroops,
   showTroops,
+  troopBox,
 } from '../../generated/web/relief/battle/battle-troops.mjs'
 import { projectPoint } from '../../generated/web/relief/maths/projection.mjs'
 import {
@@ -21,17 +19,24 @@ import {
   DRAGON,
   GOBLIN,
   PIKEMAN,
+  SCREEN,
   WHOLE,
 } from './relief/battle-fixtures.mts'
 
+import type { ScreenBox } from '../../src/browser/relief/contracts/maths.types.mts'
+import type {
+  DayLight,
+  Vector,
+} from '../../src/browser/relief/contracts/relief.types.mts'
 import type {
   BattlePlacement,
+  BattleScreen,
   ShownTroop,
+  TroopLook,
 } from '../../src/browser/relief/contracts/battle.types.mts'
 
 const STILL = { x: 0, y: 0 }
 const PHONE = { width: 390, height: 656 }
-const PHONE_ASPECT = PHONE.width / PHONE.height
 const CORNERS: readonly (readonly [number, number])[] = [
   [40, 90],
   [40, 540],
@@ -39,94 +44,115 @@ const CORNERS: readonly (readonly [number, number])[] = [
   [745, 540],
 ]
 
+const lightAt: (hour: number) => DayLight = battleLightAt
+
 function paintFire(across: number, down: number): readonly number[] {
   const isBurning = across < 60 && down < 60
 
   return isBurning ? [255, 120, 10, 255] : [0, 0, 0, 0]
 }
 
+type SeenCamera = ReturnType<typeof battleCamera>
+
+const TANGENT = Math.tan((27 * Math.PI) / 180)
+
+const SIDEWAYS: BattleScreen = {
+  width: 561,
+  height: 390,
+  windowWidth: 844,
+  windowHeight: 390,
+}
+
 function cameraFor(
-  aspect = PHONE_ASPECT,
+  sight = WHOLE,
   lean = STILL,
-  zoom = WHOLE,
-  isWide = false,
+  screen = SCREEN,
+  isSiege = false,
 ) {
-  return battleCamera({ aspect, lean, zoom, isWide })
+  return battleCamera({ screen, lean, sight, isSiege })
+}
+
+function breadthOf(camera: SeenCamera, { x: along, y: away } = WHOLE): number {
+  const [across = 0, , distant = 0] = camera.right
+  const start = projectPoint([along, 26, away], camera)
+  const finish = projectPoint([along + across, 26, away + distant], camera)
+
+  return 1 / (finish.x - start.x)
+}
+
+function yawOf({ right: [across = 0, , away = 0] }: SeenCamera): number {
+  return (Math.atan2(away, across) * 180) / Math.PI
+}
+
+function pitchOf({ upward: [, rise = 0] }: SeenCamera): number {
+  return (Math.acos(rise) * 180) / Math.PI
+}
+
+function movedBy(camera: SeenCamera, still: SeenCamera): number {
+  const steps = camera.place.map(
+    (part, axis) => part - (still.place[axis] ?? 0),
+  )
+
+  return Math.hypot(...steps)
 }
 
 describe('the battle camera', () => {
-  it.each([0.45, PHONE_ASPECT, 0.75, 1.1])(
-    'keeps the whole field on the screen, shape %s',
-    (aspect) => {
-      const camera = cameraFor(aspect)
+  it('sees what its shot asks for on a tall screen', () => {
+    const camera = cameraFor()
 
-      for (const [along, away] of CORNERS) {
-        const { x: across, y: down } = projectPoint([along, 0, away], camera)
+    expect(breadthOf(camera)).toBeCloseTo(WHOLE.width)
+    expect(yawOf(camera)).toBeCloseTo(WHOLE.facing)
+    expect(pitchOf(camera)).toBeCloseTo(WHOLE.pitch)
+  })
 
-        expect(across).toBeGreaterThan(0)
-        expect(across).toBeLessThan(1)
-        expect(down).toBeGreaterThan(0)
-        expect(down).toBeLessThan(1)
-      }
-    },
-  )
+  it('opens as wide as the window around the scene', () => {
+    const { lens } = cameraFor()
+    const { height, windowHeight } = SCREEN
 
-  it.each([1.2, 1.44, 2.2])(
-    'keeps the whole field on a phone held sideways, shape %s',
-    (aspect) => {
-      const camera = cameraFor(aspect, STILL, WHOLE, true)
-      const places = CORNERS.map(([along, away]) =>
-        projectPoint([along, 0, away], camera),
-      )
-      const [farLeft, nearLeft, farRight] = places
+    expect(lens.y).toBeCloseTo(windowHeight / (height * TANGENT))
+  })
 
-      for (const { x: across, y: down } of places) {
-        expect(across).toBeGreaterThan(0)
-        expect(across).toBeLessThan(1)
-        expect(down).toBeGreaterThan(0)
-        expect(down).toBeLessThan(1)
-      }
+  it.each([
+    { isSiege: false, breadth: 1.75 },
+    { isSiege: true, breadth: 1.5 },
+  ])(
+    'sees more of the field from its side on a phone held sideways, $isSiege',
+    ({ isSiege, breadth }) => {
+      const camera = cameraFor(WHOLE, STILL, SIDEWAYS, isSiege)
 
-      expect(farRight?.x).toBeGreaterThan(farLeft?.x ?? 1)
-      expect(nearLeft?.y).toBeGreaterThan(farLeft?.y ?? 1)
+      expect(breadthOf(camera)).toBeCloseTo(WHOLE.width * breadth)
+      expect(yawOf(camera)).toBeCloseTo(WHOLE.facing * 0.45)
     },
   )
 
   it('leans half as much on a phone held sideways', () => {
     const lean = { x: 1, y: 0 }
+    const tall = movedBy(cameraFor(WHOLE, lean), cameraFor())
+    const wide = movedBy(
+      cameraFor(WHOLE, lean, SIDEWAYS),
+      cameraFor(WHOLE, STILL, SIDEWAYS),
+    )
 
-    function shiftOf(isWide: boolean): number {
-      const still = cameraFor(1, STILL, WHOLE, isWide)
-      const leaning = cameraFor(1, lean, WHOLE, isWide)
-
-      return Math.hypot(
-        ...leaning.place.map((part, axis) => part - (still.place[axis] ?? 0)),
-      )
-    }
-
-    expect(shiftOf(true)).toBeCloseTo(shiftOf(false) / 2)
-  })
-
-  it('looks from higher above on a tall screen', () => {
-    expect(frameField(0.5).pitch).toBeGreaterThan(frameField(0.8).pitch)
+    expect(wide / (WHOLE.width * 1.75)).toBeCloseTo(tall / WHOLE.width / 2)
   })
 
   it('leans with the phone, within a limit', () => {
-    const still = cameraFor()
-    const leaning = cameraFor(PHONE_ASPECT, { x: 1, y: 0 })
-    const limit = cameraFor(PHONE_ASPECT, { x: 1.2, y: 0 })
-    const beyond = cameraFor(PHONE_ASPECT, { x: 9, y: 0 })
+    const leaning = cameraFor(WHOLE, { x: 1, y: 0 })
+    const limit = cameraFor(WHOLE, { x: 1.2, y: 0 })
+    const beyond = cameraFor(WHOLE, { x: 9, y: 0 })
 
-    expect(leaning.place).not.toEqual(still.place)
+    expect(leaning.place).not.toEqual(cameraFor().place)
     expect(beyond.place).toEqual(limit.place)
   })
 
-  it('brings the field closer', () => {
-    const near = cameraFor(PHONE_ASPECT, STILL, { scale: 2, x: 0.1, y: -0.2 })
-    const { lens } = cameraFor()
+  it('turns around the field and tilts within limits', () => {
+    const turned = cameraFor({ ...WHOLE, turn: 30 })
+    const lowest = cameraFor({ ...WHOLE, tilt: -900 })
+    const highest = cameraFor({ ...WHOLE, tilt: 900 })
 
-    expect(near.lens.x).toBeCloseTo(lens.x * 2)
-    expect(near.lens.y).toBeCloseTo(lens.y * 2)
+    expect(yawOf(turned)).toBeCloseTo(102)
+    expect(pitchOf(lowest)).toBeCloseTo(12)
+    expect(pitchOf(highest)).toBeCloseTo(74)
   })
 })
 
@@ -151,6 +177,25 @@ describe('the place of each troop', () => {
     const { x: along } = unproject({ x: 195, y: -3000 })
 
     expect(along).toBeLessThan(0)
+  })
+
+  it('draws the marks at a readable size, near or far', () => {
+    const near = placeBattle(cameraFor({ ...WHOLE, width: 90 }), [], PHONE)
+    const middle = placeBattle(cameraFor({ ...WHOLE, width: 520 }), [], PHONE)
+    const distant = placeBattle(cameraFor({ ...WHOLE, width: 4000 }), [], PHONE)
+
+    expect(near.scale).toBe(1.25)
+    expect(middle.scale).toBeGreaterThan(0.55)
+    expect(middle.scale).toBeLessThan(1.25)
+    expect(distant.scale).toBe(0.55)
+  })
+
+  it('gives a size to the marks when the screen shows the sky', () => {
+    const { upward, ...level } = cameraFor({ ...WHOLE, pitch: 12 })
+    const forward: Vector = [0, 0.1, -1]
+    const placement = placeBattle({ ...level, upward, forward }, [], PHONE)
+
+    expect(placement.scale).toBeGreaterThanOrEqual(0.55)
   })
 
   it('gives the nearest troop last', () => {
@@ -186,9 +231,11 @@ describe('the place of each troop', () => {
 
     expect(opacities.get('1')).toBeCloseTo(1)
   })
+})
 
+describe('the drawing of each troop', () => {
   it('packs a troop on its feet', () => {
-    const packed = packTroops([{ troop: PIKEMAN, opacity: 0.5 }])
+    const packed = packTroops([{ troop: PIKEMAN, opacity: 0.5 }], cameraFor())
     const [along, height, away, opacity, left, bottom, width] = packed
 
     expect(packed).toHaveLength(NUMBERS_PER_TROOP)
@@ -196,13 +243,59 @@ describe('the place of each troop', () => {
     expect(left).toBeLessThan(0)
     expect(bottom).toBeLessThan(0)
     expect(width).toBeGreaterThan(76)
+    expect([...packed.slice(12)]).toEqual([0, 0, 0, 0])
+  })
+
+  it('turns the drawings with the camera, and the troop that looks back', () => {
+    const behind = cameraFor({ ...WHOLE, turn: 180 })
+    const look: TroopLook = {
+      opacity: 0.5,
+      outline: [1, 0, 0],
+      strength: 0.75,
+      isTurned: true,
+    }
+    const troop = { ...PIKEMAN, look }
+    const turned = packTroops([{ troop, opacity: 1 }], cameraFor())
+    const mirrored = packTroops([{ troop: PIKEMAN, opacity: 1 }], behind)
+    const both = packTroops([{ troop, opacity: 1 }], behind)
+    const shown = showTroops([troop], ['1'], cameraFor(), new Map(), 1000)
+
+    expect(turned[6]).toBeLessThan(0)
+    expect(mirrored[6]).toBeLessThan(0)
+    expect(both[6]).toBeGreaterThan(0)
+    expect([...turned.slice(12)]).toEqual([1, 0, 0, 0.75])
+    expect(shown[0]?.opacity).toBe(0.5)
+
+    const front: ScreenBox = troopBox(PIKEMAN, cameraFor())
+    const back: ScreenBox = troopBox(PIKEMAN, behind)
+
+    expect(front.right).toBeGreaterThan(front.left)
+    expect(back.right).toBeGreaterThan(back.left)
+  })
+
+  it('packs an obstacle with its own picture', () => {
+    const whole = { ...GOBLIN, cut: { w: 30, h: 50, isRagged: false } }
+    const ragged = { ...GOBLIN, cut: { w: 30, h: 50, isRagged: true } }
+    const shown = [
+      { troop: whole, opacity: 1 },
+      { troop: ragged, opacity: 0.5 },
+    ]
+    const behind = cameraFor({ ...WHOLE, turn: 180 })
+    const packed: Float32Array = packTroops(shown, cameraFor())
+    const mirrored: Float32Array = packTroops(shown, behind)
+
+    expect([...packed]).toEqual([
+      ...[146, 1, 300, 1, -20, -6, 40, 76, 128, 0, 30, 50, 0, 0, 0, 0],
+      ...[146, 2, 300, 0.5, -20, -6, 40, 76, 128, 0, 30, 50, 0, 0, 0, 0],
+    ])
+    expect([...mirrored.slice(4, 8)]).toEqual([20, -6, -40, 76])
   })
 })
 
 describe('the light of the battle', () => {
   it('keeps the troops readable at night', () => {
-    const night = battleLightAt(1)
-    const noon = battleLightAt(0.3)
+    const night = lightAt(1)
+    const noon = lightAt(0.3)
     const nightShade: readonly number[] = night.shadeColour
     const nightShadow: readonly number[] = battleShadow(night)
     const noonShadow: readonly number[] = battleShadow(noon)

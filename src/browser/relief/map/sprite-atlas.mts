@@ -1,4 +1,6 @@
+import { isLyingSprite } from './lying-sprites.mjs'
 import { createShelves } from './sprite-shelves.mjs'
+import { ventOf } from './volcanoes.mjs'
 import type {
   MapSprite,
   PlacedSprite,
@@ -79,7 +81,10 @@ function placeSprite(shelves: SpriteShelves, sprite: MapSprite): PlacedSprite {
   const area = { x: across, y: down, w: width, h: height }
   const pixels = multiplyByAlpha(sprite.pixels)
 
-  return { ...sprite, pixels, area, layer }
+  const isLying = isLyingSprite(sprite)
+  const vent = ventOf(sprite)
+
+  return { ...sprite, pixels, area, layer, isLying, vent }
 }
 
 export function createSpriteAtlas(

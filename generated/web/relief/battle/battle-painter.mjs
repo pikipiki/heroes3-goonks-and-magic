@@ -5,16 +5,31 @@ import {
 } from '../graphics/finish.mjs'
 import { createSceneSender } from '../graphics/scene-block.mjs'
 import { weekHour } from '../maths/week-hour.mjs'
+import { projectPoint } from '../maths/projection.mjs'
 import { battleCamera } from './battle-camera.mjs'
+import { dotVector } from '../nature/vectors.mjs'
 import { battleLightAt, spellLamps } from './battle-light.mjs'
 import { createBattlePasses } from './battle-passes.mjs'
 import { packTroops, showTroops } from './battle-troops.mjs'
-import { packPieces, showPieces } from './siege-drawing.mjs'
-import { isBehindWall, siegePieces } from './siege-pieces.mjs'
-import { isAboveWall, widePieces } from './siege-wide.mjs'
-const SHARP_HEIGHT = 0.45
+const FOCUS_HEIGHT = 30
 const SHARP_SPAN = 0.4
-const RAYS_FROM = { x: 0.8, y: 1.2 }
+const KEPT_HEIGHT = 34
+const KEPT_RADIUS = 46
+const TORCH_NIGHT = 0.3
+const GATE_TORCH = {
+  place: [464, 70, 323],
+  reach: 300,
+  colour: [3.6, 1.7, 0.5],
+}
+const RAYS = { spread: 0.8, height: 1.05 }
+function keptPlace({ foot }) {
+  const place = [foot.x, KEPT_HEIGHT, foot.y]
+  return { place, radius: KEPT_RADIUS }
+}
+function raysFrom({ right }, { towardsSun }) {
+  const across = 1 / 2 + dotVector(right, towardsSun) * RAYS.spread
+  return { x: across, y: RAYS.height }
+}
 export function createBattlePainter(graphics, { read, onCamera }) {
   const { context } = graphics
   const drawBattle = createBattlePasses(graphics)
@@ -26,44 +41,49 @@ export function createBattlePainter(graphics, { read, onCamera }) {
     if (targets) {
       deleteFinishTargets(graphics, targets)
     }
-    targets = createFinishTargets(graphics, size, quality)
+    targets = createFinishTargets(graphics, size, quality, true)
   }
   function paint({ time, elapsed, tilt, quality }) {
     const reading = read()
     if (!targets || !reading) {
       return
     }
-    const { width, height } = context.canvas
-    const { zoom, isWide, troops, kept } = reading
-    const aspect = width / height
-    const camera = battleCamera({ aspect, lean: tilt, zoom, isWide })
-    const light = battleLightAt(weekHour(reading.weekday))
-    const lamps = spellLamps(reading.effectPixels)
-    const shown = showTroops(troops, kept, camera, opacities, elapsed)
-    const cells = reading.siege?.cells ?? []
-    const isBeyond = isWide ? isAboveWall : isBehindWall
-    const beyond = shown.filter(({ troop }) => isBeyond(troop.foot, cells))
-    const near = shown.filter((troop) => !beyond.includes(troop))
-    const hidden = beyond.map(({ troop }) => troop)
-    const guarded = hidden.filter(({ name }) => kept.includes(name))
-    const drawn = reading.siege?.drawn
-    const pieces = drawn ? widePieces(drawn) : siegePieces(cells)
-    const walls = reading.siege ? pieces : []
-    const fort = showPieces(walls, guarded, camera, opacities, elapsed)
+    const { sight, screen, troops, kept } = reading
+    const isSiege = reading.siege !== undefined
+    const kind = reading.land
+    const camera = battleCamera({
+      screen,
+      lean: tilt,
+      sight,
+      isSiege,
+    })
+    const light = battleLightAt(weekHour(reading.weekday), kind, isSiege)
+    const spells = spellLamps(reading.effectPixels)
+    const isTorchLit = isSiege && light.night > TORCH_NIGHT
+    const lamps = isTorchLit ? [...spells, GATE_TORCH] : spells
+    const standing = [...troops, ...(reading.scenery?.pieces ?? [])]
+    const shown = showTroops(standing, kept, camera, opacities, elapsed)
     const isHigh = quality === 'high'
+    const fighting = troops.filter(({ name }) => kept.includes(name))
+    const target = [sight.x, 0, sight.y]
+    const focus = projectPoint([sight.x, FOCUS_HEIGHT, sight.y], camera)
+    const land = {
+      target,
+      kind,
+      siege: reading.siege,
+      isHigh,
+      camera,
+      kept: fighting.map(keptPlace),
+    }
     onCamera(camera)
     sendScene({ camera, light, lamps, time, isHigh })
-    drawBattle(targets.scene, reading, light, {
-      beyond: packTroops(beyond),
-      near: packTroops(near),
-      fort: packPieces(fort),
-    })
+    drawBattle(targets.scene, reading, light, land, packTroops(shown, camera))
     drawFinish(targets, {
       night: light.night,
       sunColour: light.sunColour,
-      sharpHeight: SHARP_HEIGHT,
+      sharpHeight: 1 - focus.y,
       sharpSpan: SHARP_SPAN,
-      raysFrom: RAYS_FROM,
+      raysFrom: raysFrom(camera, light),
     })
   }
   return { resize, paint }

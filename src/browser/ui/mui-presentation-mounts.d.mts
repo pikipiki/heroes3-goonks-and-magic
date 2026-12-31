@@ -1,3 +1,4 @@
+import type { BattleAimServices } from '../battle-aim.types.mjs'
 import type { OnlineLobbyNoticeProps } from '../../components/online/OnlineLobbyNotice/OnlineLobbyNotice.types.js'
 import type {
   CommanderSummaryFact,
@@ -260,4 +261,9 @@ export declare function showHostedLibraryStructure(
 export declare function showHeroCampaignEffects(
   host: Element,
   props: HeroCampaignEffectsProps,
+): void
+
+export declare function showBattleAim(
+  host: Element,
+  services: BattleAimServices,
 ): void

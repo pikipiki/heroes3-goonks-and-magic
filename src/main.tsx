@@ -8,7 +8,6 @@ import { ArmyUpgradePage } from './pages/ArmyUpgradePage/ArmyUpgradePage'
 import { CaveBuilderLauncher } from './components/town/CaveBuilderLauncher/CaveBuilderLauncher'
 import { CaveBuilderShell } from './components/town/CaveBuilderShell/CaveBuilderShell'
 import { HostedJoinForm } from './components/online/HostedJoinForm/HostedJoinForm'
-import { BattleResultPage } from './pages/BattleResultPage/BattleResultPage'
 import { BlacksmithPage } from './pages/BlacksmithPage/BlacksmithPage'
 import { CampaignCataloguePage } from './pages/CampaignCataloguePage/CampaignCataloguePage'
 import { CampaignSetupPage } from './pages/CampaignSetupPage/CampaignSetupPage'
@@ -44,7 +43,6 @@ import type { CommanderTreeViewProps } from './components/hero/CommanderTreeView
 import type { CreatureAdviceContentProps } from './components/creature/CreatureAdviceContent/CreatureAdviceContent.types'
 import type { GameCalendarLabelsProps } from './components/layout/GameCalendarLabels/GameCalendarLabels.types'
 import type { CaveBuilderShellProps } from './components/town/CaveBuilderShell/CaveBuilderShell.types'
-import type { BattleResultServices } from './browser/battle-result.mjs'
 import type { BlacksmithServices } from './browser/blacksmith.types.mjs'
 import type { CampaignCatalogueServices } from './browser/campaign-catalogue.types.mjs'
 import type { CampaignSetupServices } from './browser/campaign-setup-actions.types.mjs'
@@ -119,13 +117,6 @@ export function showHeroArmyPanel(
   props: HeroArmyPanelProps,
 ): void {
   renderScreen(host, <HeroArmyPanel {...props} />)
-}
-
-export function showBattleResult(
-  host: Element,
-  services: BattleResultServices,
-): void {
-  renderScreen(host, <BattleResultPage services={services} />)
 }
 
 export function showCampaignCatalogue(
@@ -314,6 +305,8 @@ export {
 export * from './pages/HostedPresentations/mountHostedPresentations'
 
 export * from './pages/loading-presentation.mjs'
+
+export * from './pages/BattlePresentation/mountBattlePresentation'
 
 export * from './pages/ExchangePresentation/mountExchangeSummary'
 

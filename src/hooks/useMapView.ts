@@ -23,9 +23,19 @@ function readTilt(): MapViewPreferences['tilt'] {
   return mapViewPreferences().tilt
 }
 
+function readWaves(): MapViewPreferences['waves'] {
+  return mapViewPreferences().waves
+}
+
+function readWeather(): MapViewPreferences['weather'] {
+  return mapViewPreferences().weather
+}
+
 export function useMapView(): MapViewPreferences {
   const mist = useSyncExternalStore(subscribeToView, readMist)
   const tilt = useSyncExternalStore(subscribeToView, readTilt)
+  const waves = useSyncExternalStore(subscribeToView, readWaves)
+  const weather = useSyncExternalStore(subscribeToView, readWeather)
 
-  return { mist, tilt }
+  return { mist, tilt, waves, weather }
 }

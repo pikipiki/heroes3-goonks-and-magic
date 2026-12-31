@@ -5,7 +5,7 @@ import { unpackBaseGame } from './base-game.mjs'
 import { copyPublicTree } from './copy-public-tree.mjs'
 const destination = 'work/vcmi-wasm/emscripten'
 fs.mkdirSync(destination, { recursive: true })
-const archive = 'outputs/vcmi-wasm-goonk-0.4.340-opfs-signed.tar.gz',
+const archive = 'outputs/vcmi-wasm-goonk-0.4.341-signed-obstacles.tar.gz',
   marker = destination + '/.archive-sha256'
 const fingerprint = crypto
   .createHash('sha256')

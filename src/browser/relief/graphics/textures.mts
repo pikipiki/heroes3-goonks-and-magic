@@ -63,10 +63,38 @@ function levelsOf({ width, height }: PixelSize): number {
   return Math.floor(Math.log2(Math.max(width, height))) + 1
 }
 
+function addDepth(
+  context: WebGL2RenderingContext,
+  { width, height }: PixelSize,
+): WebGLRenderbuffer {
+  const { FRAMEBUFFER, RENDERBUFFER } = context
+  const depth = context.createRenderbuffer()
+
+  context.bindRenderbuffer(RENDERBUFFER, depth)
+  context.renderbufferStorage(
+    RENDERBUFFER,
+    context.DEPTH_COMPONENT24,
+    width,
+    height,
+  )
+  context.framebufferRenderbuffer(
+    FRAMEBUFFER,
+    context.DEPTH_ATTACHMENT,
+    RENDERBUFFER,
+    depth,
+  )
+
+  return depth
+}
+
 export function createTarget(
   context: WebGL2RenderingContext,
   { width, height }: PixelSize,
-  { format = context.RGBA8, mipmaps = false }: TargetOptions = {},
+  {
+    format = context.RGBA8,
+    mipmaps = false,
+    hasDepth = false,
+  }: TargetOptions = {},
 ): RenderTarget {
   const texture = context.createTexture()
   const frame = context.createFramebuffer()
@@ -84,13 +112,19 @@ export function createTarget(
     0,
   )
 
-  return { width, height, texture, frame }
+  const depth = hasDepth ? addDepth(context, { width, height }) : undefined
+
+  return { width, height, texture, frame, depth }
 }
 
 export function deleteTarget(
   context: WebGL2RenderingContext,
-  { texture, frame }: RenderTarget,
+  { texture, frame, depth }: RenderTarget,
 ): void {
+  if (depth) {
+    context.deleteRenderbuffer(depth)
+  }
+
   context.deleteTexture(texture)
   context.deleteFramebuffer(frame)
 }
