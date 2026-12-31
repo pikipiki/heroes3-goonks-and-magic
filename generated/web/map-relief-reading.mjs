@@ -45,8 +45,8 @@ export function createMapReadings(onForgotten) {
     const packets = takeMapPackets()
     const span = width / scale
     const isWide = width > height
-    const { mist, tilt } = mapViewPreferences()
-    return { packets, span, isWide, weekday, mist, tilt }
+    const view = mapViewPreferences()
+    return { packets, span, isWide, weekday, ...view }
   }
   return { learn, region, size, showIn, scaleTo, attach, read }
 }

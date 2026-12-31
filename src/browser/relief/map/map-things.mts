@@ -67,7 +67,8 @@ export function arrangeThings(
     const sprite = spriteOf(thing.sprite)
 
     if (sprite && sprite.width > 0) {
-      const list = hasKind(thing.kind, THING.flat) ? flat : upright
+      const isFlat = hasKind(thing.kind, THING.flat) || sprite.isLying
+      const list = isFlat ? flat : upright
 
       list.push(placeThing(thing, sprite))
     }
@@ -157,7 +158,12 @@ export function packThings(
     numbers.set([left, bottom, area.w, area.h], start + 2 * 2)
     numbers.set([area.x, area.y, area.w, area.h], start + SPRITE_START)
     numbers.set(
-      [flat.x - BORDER, flat.y - BORDER, isPath ? 1 : 0, 0],
+      [
+        flat.x - BORDER,
+        flat.y - BORDER,
+        isPath ? 1 : 0,
+        sprite.isLying ? 1 : 0,
+      ],
       start + FLAT_START,
     )
   }

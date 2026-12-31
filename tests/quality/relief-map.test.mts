@@ -30,6 +30,7 @@ function createMapReading(packets: readonly ArrayBuffer[]): MapReading {
     weekday: 3,
     mist: 'clouds',
     tilt: 'low',
+    waves: 'gentle',
   }
 }
 

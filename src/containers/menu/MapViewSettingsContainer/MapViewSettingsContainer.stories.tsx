@@ -1,19 +1,20 @@
 import { expect } from 'storybook/test'
 import { getLanguage } from '../../../browser/locale-state.mjs'
-import { saveMapView } from '../../../browser/map-view-preferences.mjs'
+import {
+  saveMapView,
+  USUAL_MAP_VIEW,
+} from '../../../browser/map-view-preferences.mjs'
 import { readMessage } from '../../../i18n/messages'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import type { MapViewPreferences } from '../../../browser/map-view-preferences.types.mjs'
 import { MapViewSettingsContainer } from './MapViewSettingsContainer'
-
-const USUAL: MapViewPreferences = { mist: 'clouds', tilt: 'low' }
 
 function startWith(view: MapViewPreferences): () => () => void {
   return () => {
     saveMapView(view)
 
     return () => {
-      saveMapView(USUAL)
+      saveMapView(USUAL_MAP_VIEW)
     }
   }
 }
@@ -40,9 +41,12 @@ async function playStarfield({ canvas }: ViewPlay): Promise<void> {
   await expect(canvas.getByText(text)).toBeVisible()
 }
 
-export const Usual: Story = { beforeEach: startWith(USUAL), play: playUsual }
+export const Usual: Story = {
+  beforeEach: startWith(USUAL_MAP_VIEW),
+  play: playUsual,
+}
 
 export const Starfield: Story = {
-  beforeEach: startWith({ mist: 'starfield', tilt: 'high' }),
+  beforeEach: startWith({ mist: 'starfield', tilt: 'high', waves: 'strong' }),
   play: playStarfield,
 }

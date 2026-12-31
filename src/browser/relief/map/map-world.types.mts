@@ -36,6 +36,7 @@ export interface MapPacket {
 export interface PlacedSprite extends MapSprite {
   readonly area: PictureArea
   readonly layer: number
+  readonly isLying: boolean
 }
 
 export interface PlacedThing {

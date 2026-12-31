@@ -1,5 +1,6 @@
 import { SCENE_HEADER } from '../../graphics/shaders/scene-shader.mjs'
 import { MAP_AIR } from './map-air.mjs'
+import { MAP_WATER } from './map-water.mjs'
 const THING_INPUTS = `
 layout(location = 0) in vec2 a_corner;
 layout(location = 1) in vec4 a_foot;
@@ -81,16 +82,25 @@ void main() {
 }`
 const FLAT_VERTEX = `${SCENE_HEADER}${THING_INPUTS}
 flat out float v_bright;
+flat out float v_wet;
 void main() {
   sendPicture();
   v_bright = a_flat.z;
+  v_wet = a_flat.w;
   gl_Position = toScreen(vec3(v_flat.x, 0., v_flat.y));
 }`
 const FLAT_FRAGMENT = `${SCENE_HEADER}${MAP_AIR}${PICTURE}
 flat in float v_bright;
+flat in float v_wet;
 out vec4 o_colour;
 uniform sampler2D u_shade;
 uniform vec2 u_size;
+
+vec3 bedAt(vec2 shift) {
+  vec4 paint = paintOf(v_pixel + shift * .4);
+  return paint.rgb / max(paint.a, .01);
+}
+${MAP_WATER}
 void main() {
   vec4 paint = paintOf(v_pixel);
   float shown = paint.a * v_opacity * seenAt(v_flat);
@@ -100,9 +110,16 @@ void main() {
   vec3 point = vec3(v_flat.x, 0., v_flat.y);
   float sun = u_sun.y * cloudShade(v_flat) * (1. - shade);
   vec3 light = u_shadeColour.rgb * (1. - shade * .3) + u_sunColour.rgb * sun;
-  light += lampLight(point, vec3(0., 1., 0.), .5);
-  light = mix(light, vec3(1.7), v_bright);
-  o_colour = vec4(colour * colour * light * shown, shown);
+  vec3 lamp = lampLight(point, vec3(0., 1., 0.), .5);
+  light = mix(light + lamp, vec3(1.7), v_bright);
+  vec3 lit = colour * colour * light;
+  float water = v_wet * waterIn(colour);
+  if (water > .01) {
+    vec4 tiles = shoreTiles(v_flat);
+    tiles.g = max(tiles.g, .5);
+    lit = mix(lit, waterAt(v_flat, tiles, sun, lamp), water);
+  }
+  o_colour = vec4(lit * shown, shown);
 }`
 const SHADOW_VERTEX = `${SCENE_HEADER}${THING_INPUTS}
 uniform vec3 u_cast;

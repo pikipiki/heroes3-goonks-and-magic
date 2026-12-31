@@ -611,6 +611,7 @@
   "generated/web/map-relief.mjs",
   "generated/web/map-view-preferences.mjs",
   "generated/web/relief/map/ground-chunks.mjs",
+  "generated/web/relief/map/lying-sprites.mjs",
   "generated/web/relief/map/map-bindings.mjs",
   "generated/web/relief/map/map-camera.mjs",
   "generated/web/relief/map/map-glide.mjs",
@@ -628,8 +629,10 @@
   "generated/web/relief/map/shaders/map-thing-shaders.mjs",
   "generated/web/relief/map/shaders/map-water.mjs",
   "generated/web/relief/map/sprite-atlas.mjs",
+  "generated/web/relief/map/sprite-shape.mjs",
   "generated/web/relief/map/sprite-shelves.mjs",
   "generated/web/relief/map/tile-picture.mjs",
+  "generated/web/relief/map/water-depth.mjs",
   "generated/web/shown-map-relief.mjs",
   "generated/web/relief/graphics/sprite-list.mjs"
 ]

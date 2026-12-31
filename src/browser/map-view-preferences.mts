@@ -1,5 +1,9 @@
 import type { MapViewPreferences } from './map-view-preferences.types.mjs'
-import type { MapMist, MapTilt } from './relief/contracts/map.types.mjs'
+import type {
+  MapMist,
+  MapTilt,
+  MapWaves,
+} from './relief/contracts/map.types.mjs'
 import type {
   PreferenceReader,
   PreferenceStorage,
@@ -9,6 +13,13 @@ export const MAP_VIEW_EVENT = 'goonk-map-view'
 
 const MIST_KEY = 'heroes-goonk.map-fog'
 const TILT_KEY = 'heroes-goonk.map-tilt'
+const WAVES_KEY = 'heroes-goonk.map-waves'
+
+export const USUAL_MAP_VIEW: MapViewPreferences = {
+  mist: 'clouds',
+  tilt: 'low',
+  waves: 'gentle',
+}
 
 export function mapMistOf(value: unknown): MapMist {
   if (value === 'black' || value === 'starfield') {
@@ -26,6 +37,14 @@ export function mapTiltOf(value: unknown): MapTilt {
   return 'low'
 }
 
+export function mapWavesOf(value: unknown): MapWaves {
+  if (value === 'calm' || value === 'strong') {
+    return value
+  }
+
+  return 'gentle'
+}
+
 export function mapViewPreferences(
   storage?: PreferenceReader,
 ): MapViewPreferences {
@@ -33,15 +52,16 @@ export function mapViewPreferences(
     const source = storage ?? globalThis.localStorage
     const mist = mapMistOf(source.getItem(MIST_KEY))
     const tilt = mapTiltOf(source.getItem(TILT_KEY))
+    const waves = mapWavesOf(source.getItem(WAVES_KEY))
 
-    return { mist, tilt }
+    return { mist, tilt, waves }
   } catch {
-    return { mist: 'clouds', tilt: 'low' }
+    return USUAL_MAP_VIEW
   }
 }
 
 export function saveMapView(
-  { mist, tilt }: MapViewPreferences,
+  { mist, tilt, waves }: MapViewPreferences,
   storage?: PreferenceStorage,
 ): void {
   try {
@@ -49,6 +69,7 @@ export function saveMapView(
 
     target.setItem(MIST_KEY, mist)
     target.setItem(TILT_KEY, tilt)
+    target.setItem(WAVES_KEY, waves)
   } catch {
     return
   }

@@ -3951,3 +3951,14 @@ paysage.
   couverture de GitHub.
 - Reste : contrôles GitHub, publication, essai sur un vrai téléphone.
 - Prochaine action : ouvrir la pull request et lancer le contrôle complet.
+
+## Mer, volcans et météo de la carte 3D
+
+- Delta de la mer : vagues en relief, écume le long des côtes, hauts-fonds plus
+  clairs et reflets du soleil. Un réglage « Vagues de la mer » propose calmes,
+  moyennes ou fortes, dans les réglages de la vue de la carte.
+- La profondeur vient des cases voisines déjà connues. Une côte encore cachée ne
+  change pas la mer.
+- Rivières : même eau que la mer, plus calme. Les embouchures et les lacs sont
+  posés à plat, reconnus à la forme de leurs lignes du bas. Le moteur ne change
+  pas.

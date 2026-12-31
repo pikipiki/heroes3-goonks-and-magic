@@ -1,6 +1,7 @@
 import {
   mapMistOf,
   mapTiltOf,
+  mapWavesOf,
   saveMapView,
 } from '../../../browser/map-view-preferences.mjs'
 import { MenuSelect } from '../../../components/menu/MenuSelect/MenuSelect'
@@ -10,14 +11,18 @@ import type { ReactNode } from 'react'
 
 export function MapViewSettingsContainer(): ReactNode {
   const translate = useTranslation()
-  const { mist, tilt } = useMapView()
+  const view = useMapView()
 
   function changeMist(value: string): void {
-    saveMapView({ mist: mapMistOf(value), tilt })
+    saveMapView({ ...view, mist: mapMistOf(value) })
   }
 
   function changeTilt(value: string): void {
-    saveMapView({ mist, tilt: mapTiltOf(value) })
+    saveMapView({ ...view, tilt: mapTiltOf(value) })
+  }
+
+  function changeWaves(value: string): void {
+    saveMapView({ ...view, waves: mapWavesOf(value) })
   }
 
   return (
@@ -29,7 +34,7 @@ export function MapViewSettingsContainer(): ReactNode {
           { value: 'black', label: translate('mapView.black') },
           { value: 'starfield', label: translate('mapView.starfield') },
         ]}
-        value={mist}
+        value={view.mist}
         onChange={changeMist}
       />
       <MenuSelect
@@ -39,8 +44,18 @@ export function MapViewSettingsContainer(): ReactNode {
           { value: 'middle', label: translate('mapView.middle') },
           { value: 'high', label: translate('mapView.high') },
         ]}
-        value={tilt}
+        value={view.tilt}
         onChange={changeTilt}
+      />
+      <MenuSelect
+        label={translate('mapView.waves')}
+        choices={[
+          { value: 'calm', label: translate('mapView.calm') },
+          { value: 'gentle', label: translate('mapView.gentle') },
+          { value: 'strong', label: translate('mapView.strong') },
+        ]}
+        value={view.waves}
+        onChange={changeWaves}
       />
     </>
   )
