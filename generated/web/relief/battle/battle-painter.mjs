@@ -59,12 +59,11 @@ export function createBattlePainter(graphics, { read, onCamera }) {
     const isBeyond = isWide ? isAboveWall : isBehindWall
     const beyond = shown.filter(({ troop }) => isBeyond(troop.foot, cells))
     const near = shown.filter((troop) => !beyond.includes(troop))
-    const hidden = beyond.map(({ troop }) => troop)
-    const guarded = hidden.filter(({ name }) => kept.includes(name))
+    const hidden = troops.filter(({ foot }) => isBeyond(foot, cells))
     const drawn = reading.siege?.drawn
     const pieces = drawn ? widePieces(drawn) : siegePieces(cells)
     const walls = reading.siege ? pieces : []
-    const fort = showPieces(walls, guarded, camera, opacities, elapsed)
+    const fort = showPieces(walls, hidden, kept, camera, opacities, elapsed)
     const isHigh = quality === 'high'
     const fighting = troops.filter(({ name }) => kept.includes(name))
     const target = [sight.x, 0, sight.y]

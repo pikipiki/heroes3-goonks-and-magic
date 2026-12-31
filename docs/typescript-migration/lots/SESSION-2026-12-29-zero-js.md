@@ -4068,3 +4068,8 @@ paysage.
 - Reste : relecture, réunion avec le lot du combat, contrôle complet, essai sur un
   vrai téléphone.
 - Prochaine action : réunir la branche locale `claude/relief-villes`.
+
+- Siège : un mur s’efface aussi devant une troupe en attente qu’il cache à plus
+  de moitié. Avant, seules les troupes qui jouaient restaient visibles.
+- Combat complet joué en portrait, en paysage et en siège : l’unité arrive à la
+  place montrée par la silhouette transparente.

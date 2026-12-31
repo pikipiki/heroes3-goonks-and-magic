@@ -1,9 +1,15 @@
 import { projectPoint } from '../maths/projection.mjs'
-import { fadeOpacity, isCovering, troopBox } from './battle-troops.mjs'
+import {
+  COVERED_SHARE,
+  fadeOpacity,
+  isCovering,
+  troopBox,
+} from './battle-troops.mjs'
 import { NUMBERS_PER_PIECE } from '../../battle-siege-space.mjs'
 const KINDS = { wall: 0, tower: 1, door: 2, bridge: 3, drawn: 4 }
 const STATE_PLACE = 4
 const TILE_PLACE = 8
+const MOSTLY_COVERED_SHARE = 0.5
 function pieceBox({ origin, finish, height, standing, kind }, camera) {
   const isLying = kind === 'drawn'
   const rise = isLying ? 0 : height * standing
@@ -25,14 +31,21 @@ function farthestFirst(first, second) {
     second.origin.x + second.finish.x - first.origin.x - first.finish.x
   return isInOrder ? 0 : isBridgeFirst - isBridgeLast || depth
 }
-export function showPieces(pieces, hidden, camera, opacities, elapsed) {
-  const boxes = hidden.map((troop) => troopBox(troop, camera))
+export function showPieces(pieces, hidden, kept, camera, opacities, elapsed) {
+  const guarded = hidden.map((troop) => {
+    const shape = troopBox(troop, camera)
+    const share = kept.includes(troop.name)
+      ? COVERED_SHARE
+      : MOSTLY_COVERED_SHARE
+    return { shape, share }
+  })
   const sorted = [...pieces].sort(farthestFirst)
   return sorted.map((piece) => {
     const { name, kind } = piece
-    const shape = pieceBox(piece, camera)
+    const wall = pieceBox(piece, camera)
     const isHiding =
-      kind !== 'bridge' && boxes.some((guarded) => isCovering(shape, guarded))
+      kind !== 'bridge' &&
+      guarded.some(({ shape, share }) => isCovering(wall, shape, share))
     const opacity = fadeOpacity(opacities, name, isHiding, elapsed)
     return { piece, opacity }
   })

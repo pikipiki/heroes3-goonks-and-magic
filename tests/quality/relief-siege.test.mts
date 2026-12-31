@@ -96,6 +96,7 @@ describe('the drawing of the walls', () => {
     const shown: readonly ShownPiece[] = showPieces(
       pieces,
       [],
+      [],
       camera,
       new Map(),
       1,
@@ -112,6 +113,7 @@ describe('the drawing of the walls', () => {
     const shown: readonly ShownPiece[] = showPieces(
       pieces,
       [hidden],
+      [hidden.name],
       camera,
       new Map(),
       10,
@@ -121,6 +123,25 @@ describe('the drawing of the walls', () => {
 
     expect(names).toContain('wall-532')
     expect(names).not.toContain('keep')
+  })
+
+  it.each([
+    ['clears the wall that hides a waiting troop', { x: 600, y: 490 }, true],
+    ['leaves the walls whole far from every troop', { x: 780, y: 100 }, false],
+  ])('%s', (_title, foot, isCleared) => {
+    const waiting = { ...DRAGON, foot }
+    const pieces = siegePieces(SIEGE_CELLS)
+    const shown: readonly ShownPiece[] = showPieces(
+      pieces,
+      [waiting],
+      [],
+      camera,
+      new Map(),
+      10,
+    )
+    const hasClearWall = shown.some(({ opacity }) => opacity < 0.5)
+
+    expect(hasClearWall).toBe(isCleared)
   })
 
   it('packs a piece for the graphics card', () => {
@@ -174,6 +195,7 @@ describe('the walls on a phone held sideways', () => {
     const shown: readonly ShownPiece[] = showPieces(
       pieces,
       [{ ...DRAGON, foot }],
+      [DRAGON.name],
       wide,
       new Map(),
       1000,
