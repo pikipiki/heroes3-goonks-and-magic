@@ -3201,3 +3201,57 @@ Le groupe navigateur 01 se termine avec 4 présélections sur 20
 Le groupe 02 est lancé sous le numéro 52890957582. Ne pas le renvoyer.
 
 Reprendre au commit `1fcff92aa` de la branche de préparation.
+
+## 31 décembre — 150 conversions en préparation
+
+Les cinq suites de notifications (création tardive, invitations, nouvelle
+tentative de suppression, démarrage et présence) conservent les 19 tests
+et 262 assertions par cas. Les gardes valident les requêtes et les parties
+mémorisées sans modifier les valeurs. Le validateur vérifie le premier
+argument de JSON.parse et l’ordre des activations. Ses 130 tests passent.
+Le contrôle du panneau a rejoint migration-guard-imports pour être présent
+dans les copies de contrôle Git. Après reproduction de la dépendance
+manquante, les six tests pré-commit passent avec 32 assertions.
+Le transfert conserve les deux signaux navigateur de suppression.
+
+Les trois échecs sur 958 tests de préparation renvoyaient à quatre chemins
+devenus obsolètes dans player-journeys.json. Après leur correction, les
+onze cas de la matrice passent. Inventaire de 600 fichiers JavaScript
+actifs et 1 063 gelés. Aucun changement de workflow, de registre ou de 3D.
+La reprise de partie reste à traiter après refus de la comparaison
+structurelle. Conserver les trois suites de présentation trop longues
+pour le formatage et la suite pré-commit dont les appels Git command
+sont classés comme ordres moteur. Aucun seuil relevé.
+
+Intégration depuis 30c252018, avec conservation du rendu actuel de la
+ville. La comparaison de 28 sources confirme le même JavaScript émis
+et quatre fichiers de types sans logique. Les 150 conversions sont
+reconnues. Le premier essai dans le nouveau dossier manquait du module
+MUI local. Exécuter build:ui avant les essais. Pages 52886323442 et
+iPhone 52889703765 sont verts pour la base seule. La preuve de couverture
+de pages.yml exige toujours cfa21f05d. Ne pas publier sur main avec
+une preuve incompatible. Poursuivre les contrôles du lot et les conversions.
+Le deuxième groupe navigateur est lancé sous 52890957582. Ne pas le renvoyer.
+
+Le lot d’intégration c2f402e8b part de 30c252018 et conserve les
+140 changements d’inventaire de main. Les 959 tests de 167 suites passent
+après build:ui. Les compilations strictes, le lint et les contrôles de style
+passent. Le précontrôle public 52893427048 est en cours. Un pilote
+local attend son succès pour pousser ce SHA sur qualify/p08-p09-150-261231.
+Vérifier cette branche avant toute relance.
+
+La qualification OPFS 52874274741 est verte sur 03c3d3b81 après
+rejeu des seules tâches en échec. La couverture Pages sur 30c252018
+impose cfa21f05d et le rapport 52883435612. Les sources diffèrent.
+Ne modifier aucun workflow, ne pas publier ce lot sur main tant que
+la preuve reste incompatible. Laisser la 3D à Claude.
+
+DeepSeek Node 01 a fini avec zéro sur vingt, envois 52867967152,
+52871640573 et 52874760703 enregistrés. Pour navigateur 01,
+quatre sur vingt ont passé la présélection et un est intégré.
+Les deux corrections sont épuisées pour les refus. Suivre navigateur
+02, envoi 52890957582. Le groupe 03 attend le résultat du 02.
+Ne renvoyer aucun lot. Le pilote attend au plus 80 minutes avec
+relecture du registre chaque minute.
+
+Reprendre au commit `0ea420c5c` de la branche de préparation.
