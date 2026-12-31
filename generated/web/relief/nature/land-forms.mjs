@@ -1,3 +1,4 @@
+import { required } from '../../required-value.mjs'
 import { FULL_TURN } from './seeded-chance.mjs'
 import { addVector, crossVector, unitVector } from './vectors.mjs'
 const SIDEWAYS = [1, 0, 0]
@@ -12,15 +13,14 @@ function shapePlaces({ around, along, placeAt }) {
   }
   return places
 }
+function vectorAt(vectors, index) {
+  return required(vectors[index], 'point of the shape')
+}
 function facingOfCell(places, corner, below) {
-  const [first, right] = places.slice(corner, corner + 2)
-  const [lower, opposite] = places.slice(below, below + 2)
-  if (!first || !right) {
-    return NO_FACING
-  }
-  if (!lower || !opposite) {
-    return NO_FACING
-  }
+  const first = vectorAt(places, corner)
+  const right = vectorAt(places, corner + 1)
+  const lower = vectorAt(places, below)
+  const opposite = vectorAt(places, below + 1)
   const across = addVector(right, first, -1)
   const down = addVector(lower, first, -1)
   const farAcross = addVector(opposite, lower, -1)
@@ -31,7 +31,7 @@ function shapeFacings(places, { around, along }) {
   const facings = places.map(() => NO_FACING)
   const breadth = around + 1
   function collect(index, facing) {
-    facings[index] = addVector(facings[index] ?? NO_FACING, facing)
+    facings[index] = addVector(vectorAt(facings, index), facing)
   }
   for (let ring = 0; ring < along; ring += 1) {
     for (let step = 0; step < around; step += 1) {
@@ -46,8 +46,8 @@ function shapeFacings(places, { around, along }) {
   for (let ring = 0; ring <= along; ring += 1) {
     const first = ring * breadth
     const seam = addVector(
-      facings[first] ?? NO_FACING,
-      facings[first + around] ?? NO_FACING,
+      vectorAt(facings, first),
+      vectorAt(facings, first + around),
     )
     facings[first] = seam
     facings[first + around] = seam
@@ -62,7 +62,7 @@ export function shapePoints(form) {
   const breadth = around + 1
   return places.map((place, index) => {
     const ring = Math.floor(index / breadth)
-    const facing = facings[index] ?? NO_FACING
+    const facing = vectorAt(facings, index)
     const across = ((index % breadth) / around) * repeatAcross
     const down = (ring / along) * repeatDown
     return { place, facing, across, down }
@@ -79,7 +79,7 @@ export function tubePoints({ line, widths, sides, wind = 0 }) {
     side = unitVector(crossVector(crossVector(along, side), along))
     length += Math.hypot(...addVector(place, before, -1))
     const upward = crossVector(along, side)
-    const width = widths[index] ?? 0
+    const width = required(widths[index], 'width of the tube')
     for (let step = 0; step <= sides; step += 1) {
       const turn = (step * FULL_TURN) / sides
       const partway = addVector(NO_FACING, side, Math.cos(turn))

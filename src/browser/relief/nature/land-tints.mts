@@ -1,3 +1,4 @@
+import { required } from '../../required-value.mjs'
 import type { Chance } from './nature.types.mjs'
 import type { Colour } from '../contracts/relief.types.mjs'
 
@@ -20,5 +21,5 @@ export function tintOf(
 export function pickColour(chance: Chance, colours: readonly Colour[]): Colour {
   const index = Math.floor(chance() * colours.length)
 
-  return colours[index] ?? [1, 1, 1]
+  return required(colours[index], 'colour of the land')
 }

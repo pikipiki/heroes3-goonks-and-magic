@@ -15,6 +15,7 @@ import {
   NUMBERS_PER_TROOP,
   packTroops,
   showTroops,
+  troopBox,
 } from '../../generated/web/relief/battle/battle-troops.mjs'
 import { projectPoint } from '../../generated/web/relief/maths/projection.mjs'
 import {
@@ -26,6 +27,7 @@ import {
 } from './relief/battle-fixtures.mts'
 
 import type { Framing } from '../../src/browser/relief/battle/battle-drawing.types.mts'
+import type { ScreenBox } from '../../src/browser/relief/contracts/maths.types.mts'
 import type { DayLight } from '../../src/browser/relief/contracts/relief.types.mts'
 import type {
   BattlePlacement,
@@ -244,6 +246,12 @@ describe('the place of each troop', () => {
     expect(both[6]).toBeGreaterThan(0)
     expect([...turned.slice(12)]).toEqual([1, 0, 0, 0.75])
     expect(shown[0]?.opacity).toBe(0.5)
+
+    const front: ScreenBox = troopBox(PIKEMAN, cameraFor())
+    const back: ScreenBox = troopBox(PIKEMAN, behind)
+
+    expect(front.right).toBeGreaterThan(front.left)
+    expect(back.right).toBeGreaterThan(back.left)
   })
 })
 

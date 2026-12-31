@@ -212,6 +212,7 @@ it('refuses what cannot be attacked', () => {
 
   expect(duelWith({ ...state, spellTargeting: true }, OGRE)).toBeUndefined()
   expect(duelWith({ ...state, activeStack: 99 }, OGRE)).toBeUndefined()
+  expect(duelWith(state, KNIGHT)).toBeUndefined()
   expect(duelWith(stateOf({ label: 'Move' }), OGRE)).toBeUndefined()
   expect(duelWith(stateOf({ closed: around }), OGRE)).toBeUndefined()
 })

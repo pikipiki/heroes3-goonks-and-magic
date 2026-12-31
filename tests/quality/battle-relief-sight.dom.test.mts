@@ -2,7 +2,13 @@ import { userEvent } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 
 import { createBattleSight } from '../../generated/web/battle-relief-sight.mjs'
+import { createBattleWatch } from '../../generated/web/battle-relief-watch.mjs'
 import { setElementSize } from './mobile-fixtures.mts'
+import {
+  clearBattle,
+  openRelief,
+  prepareBattle,
+} from './relief/battle-relief-fixtures.mts'
 import {
   controlPointerCapture,
   touchGestures,
@@ -149,6 +155,35 @@ it('never turns behind the walls of a siege', async () => {
   await dragFinger(opened, { x: 0, y: 200 }, { x: 190, y: 200 })
 
   expect(opened.sight.next().turn).toBe(-12)
+})
+
+it.each([
+  { isWide: false, turn: -41.8 },
+  { isWide: true, turn: -12 },
+])('keeps the walls in front, wide $isWide', async ({ isWide, turn }) => {
+  prepareBattle()
+
+  const { view } = openRelief()
+  const { scene } = view
+  const watch = createBattleWatch()
+  const picture = { picture: scene, version: 1 }
+  const siege = { cells: [], picture, drawn: undefined }
+
+  setElementSize(scene, 200, 400)
+  controlPointerCapture(scene, false)
+  watch.follow({ ...view, isWide }, siege)
+
+  const hand = touchGestures(userEvent.setup(), scene)
+
+  await hand.press(0, 200, 'TouchA')
+  await hand.move(190, 200, 'TouchA')
+  await hand.release(190, 200, 'TouchA')
+
+  const { sight } = watch.follow({ ...view, isWide }, siege)
+
+  expect(sight.turn).toBeCloseTo(turn)
+
+  clearBattle()
 })
 
 it('comes back the short way around', async () => {

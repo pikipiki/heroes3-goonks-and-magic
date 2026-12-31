@@ -1,3 +1,4 @@
+import { required } from '../../required-value.mjs'
 import { FULL_TURN } from './seeded-chance.mjs'
 import {
   addVector,
@@ -154,7 +155,7 @@ export function drawPalm(
 
     return addVector(upright, aside, bend * share * share)
   })
-  const heart = line.at(-1) ?? foot
+  const heart = required(line.at(-1), 'top of the palm')
 
   useInk({ material: 'bark', colour: tintOf(chance, flora.trunk) })
   tube({ line, widths: scaled(PALM.widths, size), sides, wind })

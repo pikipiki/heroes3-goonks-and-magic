@@ -17,7 +17,7 @@ const LAND_FIELDS = {
   fiery_fields: 'lava',
 }
 export function landKindOf(field = '') {
-  const name = field.split(':').at(-1) ?? ''
+  const name = field.slice(field.lastIndexOf(':') + 1)
   if (SHIP_FIELDS.includes(name)) {
     return undefined
   }

@@ -25,6 +25,29 @@ const DUEL = {
   battleUnits: [...STATE.battleUnits, ENEMY],
 }
 
+it('marks the enemy alone when the troop shoots', async () => {
+  const { view, relief, ready } = openRelief()
+  const battleCells = DUEL.battleCells.map((cell) => {
+    return cell.hex === 7 ? { ...cell, actionLabel: 'Shoot' } : cell
+  })
+  const state = { ...DUEL, battleCells }
+  const selected = { x: 190, y: 280 }
+
+  relief.follow({ ...view, state })
+
+  const { read, onShown } = await ready()
+
+  onShown(true)
+  relief.follow({ ...view, state })
+
+  const before = read()?.marks.version
+
+  relief.follow({ ...view, state, selected })
+
+  expect(read()?.marks.version).not.toBe(before)
+  expect(read()?.troops.map(({ name }) => name)).not.toContain('aimed')
+})
+
 it.each([
   { isWide: false, turn: -38 },
   { isWide: true, turn: 0 },

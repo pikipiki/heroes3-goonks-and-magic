@@ -17,6 +17,7 @@ import { createLandPen } from '../../generated/web/relief/nature/land-pen.mjs'
 import { drawMaterial } from '../../generated/web/relief/nature/material-pictures.mjs'
 import { createMaterialTexture } from '../../generated/web/relief/nature/material-texture.mjs'
 import { sunRows } from '../../generated/web/relief/nature/sun-picture.mjs'
+import { unitVector } from '../../generated/web/relief/nature/vectors.mjs'
 import { WHOLE } from './relief/battle-fixtures.mts'
 import { createFakeContext } from './relief/graphics-fixtures.mts'
 import { createPaper } from './relief/paper-fixtures.mts'
@@ -174,6 +175,13 @@ describe('the shapes of the land', () => {
 
     expect(points).toHaveLength(15)
     expect(points.every(({ facing }) => Math.abs(facing[1]) > 0.9)).toBe(true)
+  })
+})
+
+describe('the directions of the land', () => {
+  it('keeps an empty direction empty', () => {
+    expect(unitVector([0, 0, 0])).toEqual([0, 0, 0])
+    expect(unitVector([0, 0, 4])).toEqual([0, 0, 1])
   })
 })
 

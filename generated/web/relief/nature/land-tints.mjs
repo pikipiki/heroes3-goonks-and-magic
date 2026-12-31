@@ -1,3 +1,4 @@
+import { required } from '../../required-value.mjs'
 const COLOUR_CHANGE = 0.12
 export function tintOf(chance, [redPart, green, blue], change = COLOUR_CHANGE) {
   const level = chance(1 - change, 1 + change)
@@ -9,5 +10,5 @@ export function tintOf(chance, [redPart, green, blue], change = COLOUR_CHANGE) {
 }
 export function pickColour(chance, colours) {
   const index = Math.floor(chance() * colours.length)
-  return colours[index] ?? [1, 1, 1]
+  return required(colours[index], 'colour of the land')
 }

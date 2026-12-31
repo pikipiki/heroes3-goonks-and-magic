@@ -1,3 +1,4 @@
+import { required } from '../../required-value.mjs'
 import { LAND_MATERIALS } from './land-pack.mjs'
 import { drawMaterial } from './material-pictures.mjs'
 import { MATERIAL_SIZE } from './paper.mjs'
@@ -21,7 +22,7 @@ function fillClearPixels({ data: pixels }) {
   }
   const edge = (total / Math.max(1, count)) * CLEAR_LEVEL
   for (let start = 0; start < pixels.length; start += CHANNELS) {
-    const opacity = pixels[start + CHANNELS - 1] ?? 0
+    const opacity = required(pixels[start + CHANNELS - 1], 'opacity')
     if (opacity < CLEAR) {
       pixels.fill(edge, start, start + CHANNELS - 1)
     }

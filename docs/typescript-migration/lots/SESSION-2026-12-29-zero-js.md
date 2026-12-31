@@ -4011,3 +4011,5 @@ paysage.
 - Reste : couverture complète, essais en portrait, paysage et siège, puis pull
   request. La publication attend toujours celle de la migration.
 - Prochaine action : essayer ces gestes dans le vrai jeu.
+- Couverture complétée : annulation, tir, siège en paysage, caméra retournée et
+  formes du décor. La caméra tourne bien dans une vraie partie en portrait.

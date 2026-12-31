@@ -4,6 +4,7 @@ import { createLandDrawing } from '../nature/land-drawing.mjs'
 import { createMaterialTexture } from '../nature/material-texture.mjs'
 import { LAND_SHADER } from '../nature/shaders/land-shaders.mjs'
 import { createSunPicture, sendSunRows } from '../nature/sun-picture.mjs'
+import { addVector, dotVector } from '../nature/vectors.mjs'
 import { createBattleLand } from './battle-land.mjs'
 import type { LandDrawing, SunView } from '../nature/land-graphics.types.mjs'
 import type { LandMesh } from '../nature/nature.types.mjs'
@@ -97,9 +98,7 @@ export function createLandPasses(
     }
 
     const { place, forward } = camera
-    const distance = forward.reduce((total, part, axis) => {
-      return total + part * ((target[axis] ?? 0) - (place[axis] ?? 0))
-    }, 0)
+    const distance = dotVector(forward, addVector(target, place, -1))
 
     context.useProgram(land.program)
     readPicture(context, land, 'u_noise', NOISE_UNIT, noise)

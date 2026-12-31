@@ -20,7 +20,7 @@ const LAND_FIELDS: Readonly<Record<string, LandKind>> = {
 }
 
 export function landKindOf(field = ''): LandKind | undefined {
-  const name = field.split(':').at(-1) ?? ''
+  const name = field.slice(field.lastIndexOf(':') + 1)
 
   if (SHIP_FIELDS.includes(name)) {
     return undefined
