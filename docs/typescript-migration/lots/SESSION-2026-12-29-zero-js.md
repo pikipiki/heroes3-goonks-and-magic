@@ -3142,3 +3142,28 @@ Continuer les anciens tests et vérifier les parcours retenus. La publication
 OPFS reste suspendue. Ne pas changer les workflows ni la 3D.
 
 Reprendre au commit `53d99ba25` de la branche de préparation.
+
+## 31 décembre — 143 conversions en préparation
+
+Les sons des créatures, les propriétés de terrain, les sources de jeu et
+les mines de mithril conservent huit tests et 376 assertions lors du
+rejeu initial. Deux preuves natives de revalidation ajoutent trois contrôles
+chacune aux comparaisons des deux versions. Le rejeu des 39 suites avec
+les preuves courantes donne 114 cas et 9 712 assertions sans saut. Garder
+l’accès à l’archive locale pour les deux suites d’expérience.
+
+Inventaire vérifié de 607 fichiers actifs et 1 063 archives intactes.
+Les 143 renommages, TypeScript strict, lint, style et interface passent.
+Vitest a signalé un appel de renvoi absent en français à la ligne 193 de
+hero-exchange-edges.dom.test.mjs. Les huit cas isolés puis les 873 tests
+sur 150 suites à deux processus passent sans changement. Cause non établie.
+Le test des forts reste en attente, la garde du premier rang porte la
+fonction à 82 lignes sur 80. Les deux tests tactiles utilisent les
+assertions asynchrones Storybook sans attente. Ne pas les affaiblir.
+
+La correction navigateur 52884304021 est toujours en génération au dernier
+contrôle. Attendre la classification et les résultats enregistrés avant
+toute reprise. Poursuivre les tests indépendants. Publication OPFS toujours
+suspendue, aucun workflow modifié. Pas de publication de ce groupe.
+
+Reprendre au commit `fa4f8fa26` de la branche de préparation.
