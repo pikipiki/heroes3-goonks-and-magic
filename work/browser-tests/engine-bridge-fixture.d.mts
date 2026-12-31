@@ -30,11 +30,34 @@ interface EngineBridgeOptions {
 
 type StorageState = Awaited<ReturnType<BrowserContext['storageState']>>
 type EngineCall = unknown[]
+type DialogSnapshot = Readonly<
+  Record<string, boolean | readonly boolean[] | number>
+>
+
+export interface SurfaceSnapshot {
+  readonly controls: readonly BoxEdges[]
+  readonly header: BoxEdges
+  readonly content: BoxEdges
+  readonly wide: number
+  readonly tall: number
+  readonly phase?: string | undefined
+}
+
+export interface MediaSnapshot {
+  readonly source: string | null
+  readonly paused: boolean
+  readonly muted: boolean
+  readonly position: number
+  readonly duration: number
+}
 
 export interface EngineBridge {
   readonly errors: readonly string[]
   settle(): Promise<void>
   emit(name: string, detail?: unknown): Promise<void>
+  recorded(kind: 'structure'): [snapshot: DialogSnapshot][]
+  recorded(kind: 'surface'): [snapshot: SurfaceSnapshot][]
+  recorded(kind: 'media'): [snapshot: MediaSnapshot | null][]
   recorded(kind: string, code?: unknown): EngineCall[]
   replace(next: object): Promise<void>
   patch(change: object): Promise<void>

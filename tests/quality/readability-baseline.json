@@ -1708,7 +1708,6 @@
   "work/browser-tests/material-audit.mjs goonk/namedSteps": 1,
   "work/browser-tests/material-audit.mjs goonk/plainReturnedObjects": 2,
   "work/browser-tests/material-audit.mjs no-implicit-coercion": 4,
-  "work/browser-tests/material-dialog-adoption-e2e.mjs goonk/plainReturnedObjects": 6,
   "work/browser-tests/material-real-prototypes-e2e.mjs goonk/namedSteps": 1,
   "work/browser-tests/material-real-prototypes-e2e.mjs goonk/plainReturnedObjects": 7,
   "work/browser-tests/material-real-prototypes-e2e.mjs no-implicit-coercion": 1,
@@ -1720,8 +1719,6 @@
   "work/browser-tests/material-screen-matrix-e2e.mjs goonk/plainReturnedObjects": 16,
   "work/browser-tests/material-select-e2e.mjs goonk/namedConditions": 2,
   "work/browser-tests/material-select-state-compare.mjs goonk/namedConditions": 1,
-  "work/browser-tests/material-surfaces-e2e.mjs goonk/namedConditions": 1,
-  "work/browser-tests/media-viewer-lifecycle-e2e.mjs goonk/plainReturnedObjects": 9,
   "work/browser-tests/mithril-information-components-e2e.mjs goonk/plainReturnedObjects": 4,
   "work/browser-tests/mithril-price-screen-cases.mjs goonk/namedSteps": 1,
   "work/browser-tests/mithril-spacing-e2e.mjs goonk/namedConditions": 2,
@@ -2474,5 +2471,8 @@
   "tests/source35-data.test.mts goonk/namedConditions": 1,
   "tests/touch-geometry.test.mts goonk/plainReturnedObjects": 1,
   "tests/towns-stabilization.test.mts goonk/namedSteps": 1,
+  "work/browser-tests/material-dialog-adoption-e2e.mts goonk/plainReturnedObjects": 6,
+  "work/browser-tests/material-surfaces-e2e.mts goonk/namedConditions": 1,
+  "work/browser-tests/media-viewer-lifecycle-e2e.mts goonk/plainReturnedObjects": 9,
   "work/browser-tests/mobile-navigation-rotation-e2e.mts goonk/plainReturnedObjects": 3
 }

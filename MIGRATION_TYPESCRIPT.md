@@ -93,6 +93,32 @@ par lots de 20 pendant les ports locaux. Garder huit appels
 simultanés et deux corrections par fichier.
 
 
+## 31 décembre 2026 — trois parcours et comptage Storybook
+
+Sur `migration/p08-p09-apres-qualification-150-261231`, 74 conversions
+depuis `3f782cffc`. Reste **526 JavaScript actifs** dont 36 sources,
+61 outils, 419 tests et 10 prototypes. Les 1 063 gelés restent intacts.
+
+- Outils 06 terminé, dernière correction `52948147431`. Aucun ajout sur
+  19, dont sept écarts exécutables, sept blocages et cinq refus ESLint.
+  Bilan 1/20 déjà intégré. Ne pas renvoyer. Le contrat de lecture des
+  variables CSS supprime les erreurs ESLint et une erreur TypeScript sur
+  la première correction de script-concealment. Trois diagnostics stricts
+  restent. Les 108 tests de dissimulation passent.
+- Annotations récupérées localement sur trois refus. Dialogues, surfaces
+  et lecteur de médias conservent 98, 408 et 20 assertions Node sur
+  Chromium et WebKit. Premier essai WebKit du lecteur TypeScript en échec
+  sur la recherche à 11 secondes, puis deux paires JS et TS vertes sans
+  modification du test ou des délais.
+- Le rejeu compte aussi les assertions Storybook et déduplique les états
+  communs. Deux traces identiques de 29 tests et 67 assertions dont 19
+  précédemment omises. TypeScript strict, lint, format, inventaire et
+  844 tests de 72 suites verts localement.
+
+Continuer les groupes de 20 avec helpers 07. Publication des 150 et OPFS
+toujours bloquée par la référence de couverture Pages. Conserver les
+workflows, le registre et la 3D intacts.
+
 ## 31 décembre 2026 — rejeu hors ligne et couverture initiale
 
 Sur `migration/p08-p09-apres-qualification-150-261231`, 71 conversions

@@ -6,6 +6,37 @@ import {
   openEngineBridge,
   eventually,
 } from './engine-bridge-fixture.mjs'
+import type { Locator, Page } from 'playwright'
+import type { EngineBridge } from './engine-bridge-fixture.mjs'
+interface StructureRecord {
+  readonly [key: string]: unknown
+}
+type StructureExpected = Readonly<Record<string, unknown>>
+interface Viewport {
+  readonly width: number
+  readonly height: number
+}
+interface QuestionOptions {
+  readonly title: string
+  readonly message: string
+  readonly confirmLabel?: string
+  readonly cancelLabel?: string
+  readonly closeLabel?: string
+}
+interface Controls {
+  readonly page: Page
+  readonly bridge: EngineBridge
+  readonly button: (name: string) => Locator
+  readonly first: Locator
+  readonly second: Locator
+  readonly opener: Locator
+  readonly input: Locator
+  readonly closes: () => string[]
+  readonly expectStructure: (
+    expected: StructureExpected,
+    message: string,
+  ) => Promise<StructureRecord>
+}
 
 const markup = `<style>html,body{margin:0}canvas#canvas{position:absolute;top:0;visibility:hidden}#mobile-app{position:relative;width:100vw;height:100vh;container:goonk-viewport/size}.mobile-play{position:absolute;top:56px;left:0;right:0;bottom:0}.native-window{position:absolute;inset:16px;background:#291c13;color:white;padding:16px}.native-window[hidden]{display:none}</style><section id="mobile-app"></section><script type="module">
 import{renderMaterialNodes,createMaterialDialogBoundary,requestMaterialConfirmation,requestMaterialNotice}from"/web/ui/mui-runtime.mjs";${MATERIAL_FIXTURE_NODES};const mountFixture=(host,fixture,options)=>renderMaterialNodes(host,materialFixtureNodes(host,fixture),options);
@@ -38,13 +69,24 @@ addEventListener("inspect",()=>reportEngineCall("structure",[{
 
 const restored = { parents: [true, true], papers: [false, false], roots: 0 }
 
-function controlsFor(page, bridge) {
-  const dialog = (name) => page.getByRole('dialog', { name, exact: true })
-  const button = (name) => page.getByRole('button', { name, exact: true })
-  const structure = async () => {
+function controlsFor(page: Page, bridge: EngineBridge): Controls {
+  const dialog: (name: string) => Locator = (name) =>
+    page.getByRole('dialog', { name, exact: true })
+
+  const button: (name: string) => Locator = (name) =>
+    page.getByRole('button', { name, exact: true })
+
+  const structure: () => Promise<StructureRecord> = async () => {
     await bridge.emit('inspect')
-    return bridge.recorded('structure').at(-1)[0]
+
+    const latest = bridge.recorded('structure').at(-1)
+    if (latest === undefined) {
+      throw new Error('Missing dialog report')
+    }
+
+    return latest[0]
   }
+
   return {
     page,
     bridge,
@@ -67,7 +109,13 @@ function controlsFor(page, bridge) {
   }
 }
 
-async function checkAdoption({ controls, viewport }) {
+async function checkAdoption({
+  controls,
+  viewport,
+}: {
+  controls: Controls
+  viewport: Viewport
+}): Promise<void> {
   const { first, opener, button, bridge, page } = controls
   await opener.click()
   await first.waitFor()
@@ -78,11 +126,18 @@ async function checkAdoption({ controls, viewport }) {
   )
   await eventually(
     () => first.boundingBox(),
-    (box) =>
-      Math.abs(box.x - 16) < 1 &&
-      Math.abs(box.y - 72) < 1 &&
-      Math.abs(box.height - viewport.height + 88) < 1 &&
-      Math.abs(box.width - viewport.width + 32) < 1,
+    (box) => {
+      if (box === null) {
+        throw new Error('Missing dialog bounds')
+      }
+
+      return (
+        Math.abs(box.x - 16) < 1 &&
+        Math.abs(box.y - 72) < 1 &&
+        Math.abs(box.height - viewport.height + 88) < 1 &&
+        Math.abs(box.width - viewport.width + 32) < 1
+      )
+    },
     'Original viewport geometry preserved',
   )
   await page.getByText('Open dialog', { exact: true }).focus()
@@ -98,7 +153,7 @@ async function checkAdoption({ controls, viewport }) {
   await controls.input.fill('changed')
 }
 
-async function checkNestedDialog(controls) {
+async function checkNestedDialog(controls: Controls): Promise<void> {
   const { first, second, button, page, bridge } = controls
   await button('Nested dialog').click()
   await second.waitFor()
@@ -133,7 +188,7 @@ async function checkNestedDialog(controls) {
   ])
 }
 
-async function checkRestoration(controls) {
+async function checkRestoration(controls: Controls): Promise<void> {
   const { bridge, first } = controls
   await bridge.emit('reopen')
   await first.waitFor()
@@ -148,10 +203,18 @@ async function checkRestoration(controls) {
   )
 }
 
-async function checkQuestion(controls, kind, options, choice, expected) {
+async function checkQuestion(
+  controls: Controls,
+  kind: 'confirm' | 'notice',
+  options: QuestionOptions,
+  choice: string,
+  expected: boolean | null,
+): Promise<void> {
   const { page, bridge, button } = controls
   const question = page.getByRole('dialog', { name: options.title })
-  const answers = () => bridge.recorded('answer')
+
+  const answers: () => unknown[][] = () => bridge.recorded('answer')
+
   const before = answers().length
   await bridge.emit('ask', { kind, options })
   await question.waitFor()
@@ -168,7 +231,7 @@ async function checkQuestion(controls, kind, options, choice, expected) {
   assert.deepEqual(answers().slice(before), [[kind, expected]])
 }
 
-async function checkQuestions(controls) {
+async function checkQuestions(controls: Controls): Promise<void> {
   const confirmation = {
     title: 'Confirm action',
     message: 'Existing native wording',
@@ -201,6 +264,7 @@ await forEachBrowser(async ({ name, browser }) => {
     await checkAdoption({ controls, viewport })
     await checkNestedDialog(controls)
   }
+
   await checkRestoration(controls)
   await checkQuestions(controls)
   await bridge.emit('dispose', ['first', 'second'])

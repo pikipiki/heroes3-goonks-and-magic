@@ -16731,11 +16731,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/media-viewer-lifecycle-e2e.mjs": {
-    "evidence": "docs/typescript-migration/g0-scope-registry.md:121 (named active test); docs/typescript-migration/lots/P01-04.md:27 (manual scenario); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "work/browser-tests/mithril-price-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:74 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
@@ -25642,5 +25637,51 @@
       "tests": 5,
       "assertionTraceSha256": "635e60f64b3e8399c644c34de18881960c75ddbb443c6061ae030ad5d80d79f1"
     }
+  },
+  "work/browser-tests/material-dialog-adoption-e2e.mts": {
+    "evidence": "Adoption, pile et restauration des dialogues natifs, Chromium et WebKit, 98 assertions Node identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/material-dialog-adoption-e2e.mjs",
+    "guardedReplay": {
+      "originalSha256": "09bff4f4017970adb1ef0243c2461e7060ca8bd651a638164b2df8b13aa9d799",
+      "candidateSha256": "9946a0883c23e2e6785b6b7a963652a4b908cde27a52bc0d3fc999f6d508754e",
+      "tests": 2,
+      "assertionTraceSha256": "d9d1e3838559dca19fbfcf1e3d61458a8ee845f05ccacc2d60dd34109be5f598"
+    }
+  },
+  "work/browser-tests/material-surfaces-e2e.mts": {
+    "evidence": "Stockage, récupération et médias, six dimensions en deux langues sur Chromium et WebKit, 408 assertions Node identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/material-surfaces-e2e.mjs",
+    "guardedReplay": {
+      "originalSha256": "9a106ee2fefe4dfbf484d410412668825ee75eaf11d6e25cbb614d9e8db35edf",
+      "candidateSha256": "502465d07e7329dc616f1bcb3a246355e39343d39abdf84e5fa6ff2fd4e68919",
+      "tests": 2,
+      "assertionTraceSha256": "f504b226d79f7628b24ceba6386dcc6b4cda8cf97afe229a13b402bd0e0688eb"
+    }
+  },
+  "work/browser-tests/media-viewer-lifecycle-e2e.mts": {
+    "evidence": "Lecture des médias, changement de source, erreur et préférence audio, Chromium et WebKit, 20 assertions Node identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/media-viewer-lifecycle-e2e.mjs",
+    "guardedReplay": {
+      "originalSha256": "133d425e9c36adff4888aec9c7cd31109d914f6211996ce4a20c70ee2bf7e1dc",
+      "candidateSha256": "5105d4718ddaedd3a02479f068a3174c106fe5b0a86b57bbe090c09f0024e2b6",
+      "tests": 2,
+      "assertionTraceSha256": "e237c02590ae5892325f4efa8eb9110939ca48ab02ce04b30912aa6b95faa4f3"
+    }
+  },
+  "work/browser-tests/material-dialog-adoption-e2e.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers work/browser-tests/material-dialog-adoption-e2e.mts."
+  },
+  "work/browser-tests/material-surfaces-e2e.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers work/browser-tests/material-surfaces-e2e.mts."
   }
 }
