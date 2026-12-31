@@ -9,17 +9,13 @@ const CLEAR = 40
 const CLEAR_LEVEL = 0.8
 
 function fillClearPixels({ data: pixels }: ImageData): Uint8Array {
+  const levels = new DataView(pixels.buffer)
   let total = 0
   let count = 0
 
   for (let start = 0; start < pixels.length; start += CHANNELS) {
-    const [level = 0, , , opacity = 0] = pixels.subarray(
-      start,
-      start + CHANNELS,
-    )
-
-    if (opacity > SOLID) {
-      total += level
+    if (levels.getUint8(start + CHANNELS - 1) > SOLID) {
+      total += levels.getUint8(start)
       count += 1
     }
   }
@@ -27,7 +23,7 @@ function fillClearPixels({ data: pixels }: ImageData): Uint8Array {
   const edge = (total / Math.max(1, count)) * CLEAR_LEVEL
 
   for (let start = 0; start < pixels.length; start += CHANNELS) {
-    const opacity = pixels[start + CHANNELS - 1] ?? 0
+    const opacity = levels.getUint8(start + CHANNELS - 1)
 
     if (opacity < CLEAR) {
       pixels.fill(edge, start, start + CHANNELS - 1)

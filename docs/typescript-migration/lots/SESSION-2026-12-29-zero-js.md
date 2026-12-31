@@ -3971,3 +3971,25 @@ paysage.
 - Aucune publication sur `main` avant celle du lot de migration de Codex, à la
   demande transmise par le coordinateur le 31 décembre.
 - Prochaine action : essayer le combat dans le vrai jeu.
+
+## Un décor en volume pour chaque ville 3D
+
+- Demande de Franky du 31 décembre : chaque faction doit avoir son propre fond en
+  3D. Avant ce lot, les dix villes partageaient le même terrain, en couleurs
+  différentes.
+- Delta : `relief/town/land/` fabrique un vrai terrain, avec ses plantes, son eau
+  ou sa lave et ses ombres. `relief/town/lands/` décrit les dix décors, un fichier
+  par faction. Le terrain passe sous chaque bâtiment et aucune plante ne se place
+  devant.
+- La ville charge quatre images au lieu de sept à neuf. `land.png`,
+  `far-shape.png`, `backdrop.webp` et `far.webp` de `web/relief/` ne servent plus
+  au jeu. Ils restent en place : les retirer est une décision à part.
+- Les modules communs `nature/land-drawing`, `sun-picture` et `material-texture`
+  acceptent les plantes répétées. Le combat les appelle comme avant.
+- Contrôles locaux : style, types, tests, modules de ville à 100 %.
+- Dans le décor du combat déjà écrit, il reste des branches non couvertes :
+  `battle-land-kinds`, `battle-relief-reading`, `land-passes`, `firs-and-palms`,
+  `land-forms`, `land-tints` et `vectors`. Le contrôle complet les refusera.
+- Reste : relecture, réunion avec le lot du combat, contrôle complet, essai sur un
+  vrai téléphone.
+- Prochaine action : réunir la branche locale `claude/relief-villes`.

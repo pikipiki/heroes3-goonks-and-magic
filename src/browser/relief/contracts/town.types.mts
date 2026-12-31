@@ -1,3 +1,4 @@
+import type { TownLand } from '../town/land/town-land.types.mjs'
 import type { PixelSize, ReliefLeave } from './graphics.types.mjs'
 import type {
   CameraFrame,
@@ -78,8 +79,7 @@ export type AirStrength = Pick<TownAir, 'heat' | 'openness' | 'cloudTint'>
 export interface TownModel {
   readonly scenery: TownScenery
   readonly sheet: TownSheet
-  readonly hasOwnFar: boolean
-  readonly portrait?: string
+  readonly land: TownLand
 }
 
 export interface TownReading {
@@ -93,12 +93,6 @@ export interface TownTextures {
   readonly colours: WebGLTexture
   readonly relief: WebGLTexture
   readonly windows: WebGLTexture
-}
-
-export interface TownLandTextures {
-  readonly ground: WebGLTexture
-  readonly far: WebGLTexture
-  readonly noise: WebGLTexture
 }
 
 export interface TownFrame {

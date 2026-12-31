@@ -1,12 +1,27 @@
 export const NECROPOLIS_SCENERY = {
   sites: {
-    mageGuild1: { middle: 135, foot: 232, scale: 1.81 },
-    fort: { middle: 560, foot: 345, scale: 1.57 },
+    mageGuild1: {
+      middle: 135,
+      foot: 232,
+      distanceFoot: 292,
+      scale: 1.81,
+    },
+    fort: {
+      middle: 560,
+      foot: 345,
+      distanceFoot: 415,
+      scale: 1.57,
+    },
     dwellingLvl7: { middle: 850, foot: 425, scale: 1.37 },
     dwellingLvl6: { middle: 330, foot: 428, scale: 0.88 },
     dwellingLvl5: { middle: 455, foot: 660, scale: 1.54 },
     tavern: { middle: 172, foot: 665, scale: 2.4 },
-    villageHall: { middle: 765, foot: 672, scale: 1.86 },
+    villageHall: {
+      middle: 765,
+      foot: 672,
+      distanceFoot: 702,
+      scale: 1.86,
+    },
     dwellingLvl4: { middle: 158, foot: 910, scale: 1.46 },
     dwellingLvl2: { middle: 848, foot: 910, scale: 2.01 },
     dwellingLvl3: { middle: 500, foot: 920, scale: 1.15 },

@@ -1,4 +1,6 @@
 import { createEnlarge } from '../graphics/enlarge.mjs'
+import { createNoisePicture } from '../graphics/noise-picture.mjs'
+import { createPicture } from '../graphics/textures.mjs'
 import {
   createFinish,
   createFinishTargets,
@@ -7,6 +9,8 @@ import {
 import { createSceneSender } from '../graphics/scene-block.mjs'
 import { projectPoint } from '../maths/projection.mjs'
 import { weekHour } from '../maths/week-hour.mjs'
+import { createTownLandPasses } from './land/town-land-passes.mjs'
+import { createTownVolumes } from './land/town-volumes.mjs'
 import { townCamera } from './town-camera.mjs'
 import { townLightAt } from './town-light.mjs'
 import { createTownGrowth } from './town-growth.mjs'
@@ -14,7 +18,7 @@ import { createTownPasses } from './town-passes.mjs'
 import { loadTownPictures } from './town-pictures.mjs'
 import { lampsOf, planTown } from './town-plan.mjs'
 import { sparksOf } from './town-sparks.mjs'
-import { createLandTextures, createTownTextures } from './town-textures.mjs'
+import { createTownTextures } from './town-textures.mjs'
 import type { TownPainterOptions } from './town-painter.types.mjs'
 import type {
   FinishLook,
@@ -85,20 +89,32 @@ export function leanOf(
 
 export async function createTownPainter(
   graphics: ReliefGraphics,
-  { files, model, read, isCalm }: TownPainterOptions,
+  { files, model, read, isCalm, quality: firstQuality }: TownPainterOptions,
 ): Promise<ReliefPainter> {
   const { context } = graphics
-  const { scenery, sheet } = model
+  const { scenery, sheet, land: townLand } = model
   const loading = loadTownPictures(files)
   const enlarge = createEnlarge(graphics)
-  const drawTown = createTownPasses(graphics, scenery.air)
+  const noise = createPicture(context, createNoisePicture(), {
+    wrap: context.REPEAT,
+  })
+  const land = createTownLandPasses(context, noise, townLand, scenery.air)
+  const drawTown = createTownPasses(graphics, { land, noise }, scenery.air)
   const drawFinish = createFinish(graphics)
   const growth = createTownGrowth()
   const sendScene = createSceneSender(context)
+  let grownQuality = firstQuality
+
+  growLand(firstQuality)
+
   const pictures = await loading
-  const land = createLandTextures(graphics, enlarge, pictures)
   const town = createTownTextures(graphics, enlarge, pictures, sheet)
   let targets: FinishTargets | undefined
+
+  function growLand(quality: ReliefQuality): void {
+    land.fill(createTownVolumes(townLand, scenery, sheet, quality))
+    grownQuality = quality
+  }
 
   function describe(reading: TownReading, moment: SceneMoment): TownScene {
     const { width, height } = context.canvas
@@ -116,7 +132,11 @@ export async function createTownPainter(
       deleteFinishTargets(graphics, targets)
     }
 
-    targets = createFinishTargets(graphics, size, quality)
+    targets = createFinishTargets(graphics, size, quality, true)
+
+    if (quality !== grownQuality) {
+      growLand(quality)
+    }
   }
 
   function paint(moment: SceneMoment): void {
@@ -136,7 +156,8 @@ export async function createTownPainter(
     const isHigh = moment.quality === 'high'
 
     sendScene({ ...scene, time, isHigh })
-    drawTown(targets.scene, frame, { land, town }, sparks)
+    land.follow(scene.light)
+    drawTown(targets.scene, frame, town, sparks)
     drawFinish(targets, lookOf(scene))
   }
 

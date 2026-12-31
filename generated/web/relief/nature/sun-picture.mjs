@@ -47,8 +47,13 @@ function createDepthTexture(context) {
   context.texParameteri(kind, context.TEXTURE_COMPARE_FUNC, context.LEQUAL)
   return texture
 }
-export function createSunPicture(context, materials, view) {
-  const depth = createProgram(context, LAND_DEPTH_SHADER)
+export function createSunPicture(
+  context,
+  materials,
+  view,
+  shader = LAND_DEPTH_SHADER,
+) {
+  const depth = createProgram(context, shader)
   const texture = createDepthTexture(context)
   const frame = context.createFramebuffer()
   let current = []

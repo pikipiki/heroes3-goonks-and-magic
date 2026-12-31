@@ -7,7 +7,10 @@ import type {
   SunRow,
   SunView,
 } from './land-graphics.types.mjs'
-import type { ReliefProgram } from '../contracts/graphics.types.mjs'
+import type {
+  ReliefProgram,
+  ShaderSource,
+} from '../contracts/graphics.types.mjs'
 import type { DayLight, Vector } from '../contracts/relief.types.mjs'
 
 const PICTURE_SIZE = 2048
@@ -76,8 +79,9 @@ export function createSunPicture(
   context: WebGL2RenderingContext,
   materials: WebGLTexture,
   view: SunView,
+  shader: ShaderSource = LAND_DEPTH_SHADER,
 ): SunPicture {
-  const depth = createProgram(context, LAND_DEPTH_SHADER)
+  const depth = createProgram(context, shader)
   const texture = createDepthTexture(context)
   const frame = context.createFramebuffer()
   let current: readonly SunRow[] = []
@@ -97,7 +101,7 @@ export function createSunPicture(
     current = sunRows(towardsSun, view)
   }
 
-  function draw(drawing: LandDrawing): void {
+  function draw(drawing: Pick<LandDrawing, 'draw'>): void {
     context.bindFramebuffer(context.FRAMEBUFFER, frame)
     context.viewport(0, 0, PICTURE_SIZE, PICTURE_SIZE)
     context.disable(context.BLEND)

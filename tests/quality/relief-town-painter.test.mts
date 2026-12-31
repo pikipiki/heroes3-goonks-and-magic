@@ -12,7 +12,8 @@ import {
   createFakeContext,
   createFakePage,
 } from './relief/graphics-fixtures.mts'
-import { createFakePen, stubPictures } from './relief/picture-fixtures.mts'
+import { createPaper } from './relief/paper-fixtures.mts'
+import { stubPictures } from './relief/picture-fixtures.mts'
 import {
   FORT,
   GATE,
@@ -23,19 +24,18 @@ import {
 } from './relief/town-fixtures.mts'
 
 import type { ReliefPainter } from '../../src/browser/relief/contracts/graphics.types.mts'
+import type * as Castle from '../../src/browser/relief/town/lands/castle-land.mts'
 import type { SceneMoment } from '../../src/browser/relief/contracts/relief.types.mts'
 import type {
   TownModel,
   TownReading,
 } from '../../src/browser/relief/contracts/town.types.mts'
-import type { TownFiles } from '../../src/browser/relief/town/town-pictures.types.mts'
 
+const { CASTLE_LAND } = await vi.importActual<typeof Castle>(
+  '../../generated/web/relief/town/lands/castle-land.mjs',
+)
+const PAPER_SIZE = { width: 256, height: 256 }
 const FILES = {
-  portrait: 'castle/portrait-v1.webp',
-  backdrop: 'relief/backdrop.webp',
-  far: 'relief/far.webp',
-  farShape: 'relief/far-shape.png',
-  land: 'relief/land.png',
   buildings: 'relief/buildings.webp',
   relief: 'relief/relief.webp',
   windows: 'relief/windows.png',
@@ -44,7 +44,12 @@ const FILES = {
 const MODEL: TownModel = {
   scenery: SCENERY,
   sheet: SHEET,
-  hasOwnFar: true,
+  land: CASTLE_LAND,
+}
+const { form, paint, paths } = CASTLE_LAND.ground
+const DRY_LAND: TownModel['land'] = {
+  ...CASTLE_LAND,
+  ground: { form, paint, paths },
 }
 const MOMENT: SceneMoment = {
   time: 1,
@@ -59,7 +64,7 @@ const TOWN: TownReading = {
 }
 
 beforeEach(() => {
-  createFakePage((_kind, canvas) => createFakePen(canvas))
+  createFakePage(() => createPaper(PAPER_SIZE).context)
 })
 
 afterEach(() => {
@@ -67,7 +72,7 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-async function openTown(files: TownFiles = FILES) {
+async function openTown(model = MODEL) {
   const { context, named } = createFakeContext()
   let reading = TOWN
 
@@ -77,7 +82,7 @@ async function openTown(files: TownFiles = FILES) {
 
   const painter: ReliefPainter = await createTownPainter(
     createGraphics(context),
-    { files, model: MODEL, read, isCalm: false },
+    { files: FILES, model, read, isCalm: false, quality: 'high' },
   )
 
   function change(changes: Partial<TownReading>): void {
@@ -104,7 +109,7 @@ describe('the painted town', () => {
 
     expect(named('drawArraysInstanced').length).toBeGreaterThan(before)
     expect(named('deleteFramebuffer').length).toBeGreaterThan(0)
-    expect(asked).toHaveLength(9)
+    expect(asked).toHaveLength(4)
   })
 
   it('shows a new building without loading anything more', async () => {
@@ -122,17 +127,41 @@ describe('the painted town', () => {
       .slice(before.length)
       .map((order) => order.at(-1))
 
-    expect(asked).toHaveLength(9)
+    expect(asked).toHaveLength(4)
     expect(before).not.toContain(5)
     expect(after).toContain(5)
   })
 
-  it('takes the distant view from the portrait of the other towns', async () => {
-    const asked = stubPictures()
+  it('grows a lighter land only when the quality changes', async () => {
+    stubPictures()
 
-    await openTown({ ...FILES, backdrop: undefined, far: undefined })
+    const { painter, named } = await openTown()
 
-    expect(asked).toHaveLength(7)
+    painter.resize({ width: 300, height: 600 }, 'high')
+    painter.paint(MOMENT)
+    painter.paint(MOMENT)
+
+    const before = named('deleteVertexArray').length
+
+    painter.resize({ width: 300, height: 600 }, 'light')
+
+    const removed = named('deleteVertexArray').length
+
+    expect(before).toBe(0)
+    expect(removed).toBeGreaterThan(0)
+  })
+
+  it('paints a dry land without any liquid', async () => {
+    stubPictures()
+
+    const { painter, named } = await openTown({ ...MODEL, land: DRY_LAND })
+
+    painter.resize({ width: 300, height: 600 }, 'high')
+    painter.paint(MOMENT)
+
+    const kinds = named('uniform4f').map((values) => values.at(-1))
+
+    expect(kinds).toContain(-1)
   })
 })
 
