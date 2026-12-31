@@ -3893,3 +3893,9 @@ par seconde. 3D éteinte, aucun fichier 3D n’est demandé et le moteur n’env
 rien. Réussis sur le Mac : types, linter, 785 tests, couverture complète des
 modules de la carte, contrôle C++ avec ASan et UBSan. Non essayé sur un vrai
 téléphone ni dans Safari. Prochaine action : contrôles GitHub, puis publication.
+
+Le premier précontrôle de la carte ([52910539682](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52910539682))
+trouve la couverture complète, mais refuse quatre fichiers React absents de
+l’inventaire. Ils y sont ajoutés. Le combat et la ville Goonk sont [en ligne](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52907810232)
+sur `d6a8a78b9`, 608 fichiers servis identiques. Prochaine action : refaire le
+précontrôle et le contrôle complet de la carte, puis publier.
