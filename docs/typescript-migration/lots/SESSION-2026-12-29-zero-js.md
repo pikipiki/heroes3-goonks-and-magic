@@ -10,6 +10,20 @@ Le seuil courant de reprise est de dix réussites sur 20.
 Si DeepSeek ne répond plus ou si le solde est vide, poursuivre directement.
 La publication du serveur du relais requiert un accord distinct.
 
+## 31 décembre 2026 — première publication, preuves de couverture
+
+Précontrôle `52955119044` et qualification `52956534983` réussis sur
+`cfbc83ab7a86ad3d419eab4b525fb6a3a8bcdf57`. La tâche `163961727283`
+a produit l’archive `18325659357`. Provenance, SHA de qualification,
+empreintes de l’archive et des deux rapports et périmètre revérifiés.
+Les quatre mesures atteignent 100 % sur 1 255 entrées et 1 248 chemins
+distincts. Seules les références de couverture Pages et ces deux fiches
+changent depuis la qualification. Vérifier Pages et Safari avant le lot 74.
+
+Helpers 07 terminé sans correction. Les 20 réponses sont enregistrées,
+aucune présélection. Six écarts exécutables, quatre blocages, trois refus
+ESLint et sept refus TypeScript. Aucun envoi en attente du pilote local.
+
 ## 31 décembre 2026 — ordre de publication et autorisation Pages
 
 Le propriétaire autorise dans `.github/workflows/pages.yml` uniquement
