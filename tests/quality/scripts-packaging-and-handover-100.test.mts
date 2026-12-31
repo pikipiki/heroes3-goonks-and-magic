@@ -4,12 +4,15 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, expect, it, vi } from 'vitest'
 
+import { required } from '../../src/browser/required-value.mts'
+import { requireFixture } from './node-fixture.mts'
+
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
-const temporaryDirs = []
+const temporaryDirs: string[] = []
 const originalArgv = process.argv
 const originalCwd = process.cwd()
 
-function makeTempDir(prefix) {
+function makeTempDir(prefix: string): string {
   const dir = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), prefix))
 
   temporaryDirs.push(dir)
@@ -17,7 +20,7 @@ function makeTempDir(prefix) {
   return dir
 }
 
-function createSyntheticTumTree(root) {
+function createSyntheticTumTree(root: string): void {
   const json5Dir = path.join(root, 'work/browser-tests/node_modules/json5')
 
   nodeFs.mkdirSync(json5Dir, { recursive: true })
@@ -30,7 +33,7 @@ function createSyntheticTumTree(root) {
     'module.exports = { parse: JSON.parse };\n',
   )
 
-  const writeJson = (rel, data) => {
+  const writeJson = (rel: string, data: unknown): void => {
     const file = path.join(root, rel)
 
     nodeFs.mkdirSync(path.dirname(file), { recursive: true })
@@ -71,7 +74,10 @@ afterEach(() => {
   vi.restoreAllMocks()
 
   while (temporaryDirs.length) {
-    nodeFs.rmSync(temporaryDirs.pop(), { recursive: true, force: true })
+    nodeFs.rmSync(required(temporaryDirs.pop(), 'temporary directory'), {
+      recursive: true,
+      force: true,
+    })
   }
 })
 
@@ -80,7 +86,9 @@ it('covers check-migration-handover missing entry, missing lot, and valid pass',
     .spyOn(process.stderr, 'write')
     .mockImplementation(() => true)
 
-  const runCheck = async (execImpl) => {
+  const runCheck = async (
+    execImpl: (file: string, args: readonly string[]) => string,
+  ): Promise<void> => {
     process.exitCode = undefined
     vi.resetModules()
     vi.doMock('node:child_process', () => ({ execFileSync: execImpl }))
@@ -159,7 +167,10 @@ it('covers package-site and prepare-web in fresh and cached modes', async () => 
 
   expect(archive).toBeDefined()
 
-  nodeFs.writeFileSync(path.join(tmp, archive), 'tar-bytes')
+  nodeFs.writeFileSync(
+    path.join(tmp, required(archive, 'web archive')),
+    'tar-bytes',
+  )
   nodeFs.mkdirSync(path.join(tmp, 'game-data'), { recursive: true })
   nodeFs.writeFileSync(path.join(tmp, 'game-data/manifest.json'), '{}')
   nodeFs.mkdirSync(path.join(tmp, 'mod/goonk'), { recursive: true })
@@ -212,28 +223,34 @@ it('covers normalize-tum library export and CLI entrypoint', async () => {
   process.chdir(tmp)
 
   vi.resetModules()
-  process.argv = [originalArgv[0], 'other.mjs']
+  process.argv = [required(originalArgv[0], 'node executable'), 'other.mjs']
 
   const mod = await import('../../scripts/normalize-tum.mjs')
 
   mod.normalizeTum()
 
-  const dragon = JSON.parse(
-    nodeFs.readFileSync(
-      path.join(tmp, 'mod/tum-era/content/config/red-bones-dragon.json'),
-      'utf8',
+  const dragon = requireFixture(
+    JSON.parse(
+      nodeFs.readFileSync(
+        path.join(tmp, 'mod/tum-era/content/config/red-bones-dragon.json'),
+        'utf8',
+      ),
     ),
+    'redBonesDragon',
   )
 
   expect(dragon.redBonesDragon.abilities.ab1.icon).toBeUndefined()
 
   createSyntheticTumTree(tmp)
   vi.resetModules()
-  process.argv = [originalArgv[0], 'scripts/normalize-tum.mjs']
+  process.argv = [
+    required(originalArgv[0], 'node executable'),
+    'scripts/normalize-tum.mjs',
+  ]
   await import('../../scripts/normalize-tum.mjs')
 
   vi.resetModules()
-  process.argv = [originalArgv[0]]
+  process.argv = [required(originalArgv[0], 'node executable')]
   await import('../../scripts/normalize-tum.mjs')
 })
 

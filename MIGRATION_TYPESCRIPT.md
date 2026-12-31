@@ -93,6 +93,36 @@ par lots de 20 pendant les ports locaux. Garder huit appels
 simultanés et deux corrections par fichier.
 
 
+## 31 décembre 2026 — 47 conversions après la qualification des 150
+
+Sur `migration/p08-p09-apres-qualification-150-261231`, quatre suites de
+scripts supplémentaires depuis `b7b958202` portent à 47 les conversions
+vérifiées depuis `3f782cffc`. Il reste **553 JavaScript actifs** dont
+37 sources, 64 outils, 442 tests et 10 prototypes. Aucune différence
+sur les 1 063 fichiers gelés par rapport à `24fab513d`.
+
+- Inventaire de compatibilité ERA, déduplication, préparation du jeu et
+  relais, contrôle des commentaires et mutations de fichiers. Les quatre
+  suites conservent leurs 15 cas et 88 assertions, vérifiés par cas.
+  La déclaration de déduplication réutilise le type du script source.
+- Sous Node, la liaison de statSync et lstatSync perdait les surcharges
+  de lecture. Le projet virtuel et le projet qualité utilisent désormais
+  le même contrat. Avant correction, le test négatif ne détectait pas
+  deux erreurs, un entier long affecté à un nombre et un résultat
+  potentiellement absent. Les deux erreurs sont désormais détectées.
+  Le candidat inchangé du contrôle des commentaires passe après ce
+  correctif partagé, sans nouvelle demande à DeepSeek.
+- Les neuf suites ciblées passent (106 cas). Typage strict, format,
+  lint indexé, diagnostics de style hérités, inventaire et contrôle des
+  47 renommages passent. Les textes natifs et le cadrage des créatures
+  restent différés, la fonction de test formatée atteint 84 lignes sur 80.
+
+Suivre la première correction du groupe navigateur 04 (`52922431181`,
+17 réservations constatées) puis la deuxième et le groupe 05 automatiques.
+Ne pas doubler les envois. Continuer P08/P09 sans toucher à la 3D,
+au registre ni aux workflows. Les références de couverture Pages restent
+à résoudre avant la publication des 150 conversions et du correctif OPFS.
+
 ## 31 décembre 2026 — 43 conversions après la qualification des 150
 
 Sur `migration/p08-p09-apres-qualification-150-261231`, cinq conversions

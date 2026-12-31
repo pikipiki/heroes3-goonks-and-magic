@@ -5,14 +5,19 @@ import path from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
 import { dedupeLocalTestAssets } from '../../scripts/dedupe-local-test-assets.mjs'
 
-const temporaryDirs = []
+import { required } from '../../src/browser/required-value.mts'
+
+import type { DedupeReport } from '../../scripts/dedupe-local-test-assets.mjs'
+import type { Stats, PathLike } from 'node:fs'
+
+const temporaryDirs: string[] = []
 const originalArgv = process.argv
 const scriptPath = path.resolve(
   import.meta.dirname,
   '../../scripts/dedupe-local-test-assets.mjs',
 )
 
-function makeTempDir() {
+function makeTempDir(): string {
   const dir = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), 'goonk-dedupe-'))
 
   temporaryDirs.push(dir)
@@ -20,11 +25,16 @@ function makeTempDir() {
   return dir
 }
 
-function sha(content) {
+function sha(content: Buffer): string {
   return crypto.createHash('sha256').update(content).digest('hex')
 }
 
-function writeSnapshot(root, name, payload, extraSite = false) {
+function writeSnapshot(
+  root: string,
+  name: string,
+  payload: Buffer,
+  extraSite = false,
+): { snap: string; hash: string; binPath: string } {
   const snap = path.join(root, name)
   const hash = sha(payload)
   const binPath = path.join(snap, 'assets/base', `${hash}.bin`)
@@ -48,11 +58,18 @@ function writeSnapshot(root, name, payload, extraSite = false) {
   return { snap, hash, binPath }
 }
 
-function changeStatAtCall(file, call, change) {
+function changeStatAtCall(
+  file: string,
+  call: number,
+  change: (stat: Stats) => void,
+): void {
   const readStat = nodeFs.lstatSync
   let count = 0
 
-  vi.spyOn(nodeFs, 'lstatSync').mockImplementation((target, options) => {
+  vi.spyOn<
+    { lstatSync: (target: PathLike, options?: undefined) => Stats },
+    'lstatSync'
+  >(nodeFs, 'lstatSync').mockImplementation((target, options) => {
     const stat = readStat(target, options)
 
     if (target === file && ++count === call) change(stat)
@@ -61,9 +78,13 @@ function changeStatAtCall(file, call, change) {
   })
 }
 
-async function runCommand(args) {
+async function runCommand(args: string[]): Promise<void> {
   vi.resetModules()
-  process.argv = [originalArgv[0], scriptPath, ...args]
+  process.argv = [
+    required(originalArgv[0], 'node executable'),
+    scriptPath,
+    ...args,
+  ]
   await import('../../scripts/dedupe-local-test-assets.mjs')
 }
 
@@ -72,7 +93,10 @@ afterEach(() => {
   process.argv = originalArgv
 
   while (temporaryDirs.length) {
-    nodeFs.rmSync(temporaryDirs.pop(), { recursive: true, force: true })
+    nodeFs.rmSync(required(temporaryDirs.pop(), 'temporary directory'), {
+      recursive: true,
+      force: true,
+    })
   }
 })
 
@@ -85,7 +109,7 @@ it('deduplicates release snapshots in dry-run and apply modes including site fil
   nodeFs.mkdirSync(path.join(root, 'other-dir'))
   nodeFs.mkdirSync(path.join(root, 'release3'))
 
-  const progress = []
+  const progress: DedupeReport[] = []
   const dryRun = dedupeLocalTestAssets(root, {
     apply: false,
     includeSiteFiles: true,
@@ -162,7 +186,7 @@ it('skips an address that is no longer a file when it is checked', () => {
 })
 
 it('refuses files that change while they are read or replaced', () => {
-  const change = (stat) => {
+  const change = (stat: Stats): void => {
     stat.mtimeMs += 1
   }
 
@@ -182,6 +206,14 @@ it('refuses files that change while they are read or replaced', () => {
       ]),
     )
 
+    if (paths[name] === undefined) {
+      throw new Error('Missing target file')
+    }
+
+    if (paths.release2 === undefined) {
+      throw new Error('Missing second file')
+    }
+
     changeStatAtCall(paths[name], call, change)
 
     expect(() => dedupeLocalTestAssets(root, { apply: true })).toThrow(message)
@@ -196,7 +228,9 @@ it('refuses files that change while they are read or replaced', () => {
 })
 
 it('reports each snapshot and the total from the command line', async () => {
-  const lines = vi.spyOn(console, 'log').mockImplementation(() => {})
+  const lines = vi
+    .spyOn<{ log: (message: string) => void }, 'log'>(console, 'log')
+    .mockImplementation(() => {})
 
   await expect(runCommand([])).rejects.toThrow(/Usage:/)
 
@@ -207,7 +241,13 @@ it('reports each snapshot and the total from the command line', async () => {
   writeSnapshot(root, 'release2', payload)
   await runCommand([`--root=${root}`])
 
-  const total = JSON.parse(lines.mock.lastCall[0])
+  const total: unknown = JSON.parse(
+    required(lines.mock.lastCall, 'last output')[0],
+  )
+
+  if (total === null || typeof total !== 'object') {
+    throw new Error('Invalid report')
+  }
 
   expect(total).toMatchObject({ apply: false, snapshots: 2, duplicateFiles: 1 })
   expect(lines).toHaveBeenCalledTimes(3)
@@ -216,7 +256,7 @@ it('reports each snapshot and the total from the command line', async () => {
 
   await runCommand([`--root=${root}`, '--apply', `--report=${output}`])
 
-  const saved = JSON.parse(nodeFs.readFileSync(output, 'utf8'))
+  const saved: unknown = JSON.parse(nodeFs.readFileSync(output, 'utf8'))
 
   expect(saved).toEqual({ ...total, apply: true, linkedFiles: 1 })
 })

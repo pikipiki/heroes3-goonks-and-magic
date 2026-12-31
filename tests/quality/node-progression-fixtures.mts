@@ -118,6 +118,11 @@ const DEFINITIONS = z.record(
 )
 
 export const PROGRESSION_FIXTURES = {
+  redBonesDragon: z.object({
+    redBonesDragon: z.object({
+      abilities: z.object({ ab1: z.object({ icon: z.unknown().optional() }) }),
+    }),
+  }),
   finalEvolutions: z.object({ rows: z.array(EVOLUTION) }),
   finalTown: z.record(z.string(), z.object({ town: FINAL_TOWN })),
   townPack: z.object({ creatures: NAMES, objects: NAMES, factions: NAMES }),

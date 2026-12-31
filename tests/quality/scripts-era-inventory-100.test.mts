@@ -11,13 +11,20 @@ import {
 const FRONTEND_REFERENCE = 'web/compatibility-fixture.mjs'
 const FRONTEND_SOURCE = 'export const fixture = true\n'
 
-function makeBindings(sourceRoot, overrides = {}) {
+import { required } from '../../src/browser/required-value.mts'
+import type { InventoryOptions } from './scripts-era-inventory-fixtures.types.mts'
+import type { InventoryReport } from './scripts-era-inventory-100.test.types.mts'
+
+function makeBindings(
+  sourceRoot: string,
+  overrides: { dwellingParser?: string } = {},
+) {
   const ermPath = 'Data/s/good-replacer.erm'
   const parsed = inventoryErm(
     nodeFs.readFileSync(path.join(sourceRoot, ermPath)),
     ermPath,
   )
-  const boundEvt = parsed.events[1]
+  const boundEvt = required(parsed.events[1], 'bound event')
 
   return {
     dwellingParser: 'scripts/era-bridge/objects/objects.mjs',
@@ -46,7 +53,11 @@ function makeBindings(sourceRoot, overrides = {}) {
   }
 }
 
-async function runInventory(tempDirs, opts = {}, bindingOverrides = {}) {
+async function runInventory(
+  tempDirs: string[],
+  opts: InventoryOptions = {},
+  bindingOverrides: { dwellingParser?: string } = {},
+): Promise<InventoryReport> {
   vi.resetModules()
 
   const baseDir = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), 'goonk-inv-'))
@@ -62,14 +73,14 @@ async function runInventory(tempDirs, opts = {}, bindingOverrides = {}) {
   vi.doMock(
     '../../scripts/era-bridge/objects/production-resolvers.mjs',
     async () => {
-      const actual = await vi.importActual(
-        '../../scripts/era-bridge/objects/production-resolvers.mjs',
-      )
+      const actual = await vi.importActual<
+        typeof import('../../scripts/era-bridge/objects/production-resolvers.mjs')
+      >('../../scripts/era-bridge/objects/production-resolvers.mjs')
 
       return {
         ...actual,
         createProductionObjectResolvers: () => ({
-          resolveCreature: (sourceId) =>
+          resolveCreature: (sourceId: number) =>
             sourceId === 252 || sourceId === 0
               ? 'tum-era:divinePhoenix'
               : undefined,
@@ -78,9 +89,9 @@ async function runInventory(tempDirs, opts = {}, bindingOverrides = {}) {
     },
   )
   vi.doMock('../../scripts/era-bridge/objects/objects.mjs', () => ({
-    parseReplacementScript: (_text, { source }) => {
+    parseReplacementScript: (_text: string, { source }: { source: string }) => {
       if (source.includes('bad-replacer-code')) {
-        const err = new Error('coded')
+        const err: NodeJS.ErrnoException = new Error('coded')
 
         err.code = 'BAD_REPLACER'
 
@@ -116,7 +127,7 @@ async function runInventory(tempDirs, opts = {}, bindingOverrides = {}) {
 }
 
 describe('scripts/era-bridge/compatibility/inventory.mjs coverage', () => {
-  const tempDirs = []
+  const tempDirs: string[] = []
 
   afterEach(() => {
     vi.doUnmock('../../scripts/era-bridge/objects/production-resolvers.mjs')
@@ -125,14 +136,19 @@ describe('scripts/era-bridge/compatibility/inventory.mjs coverage', () => {
     vi.resetModules()
 
     while (tempDirs.length > 0) {
-      nodeFs.rmSync(tempDirs.pop(), { recursive: true, force: true })
+      nodeFs.rmSync(required(tempDirs.pop(), 'temporary directory'), {
+        recursive: true,
+        force: true,
+      })
     }
   })
 
   it('builds complete compatibility inventories across full and minimal trees', async () => {
     const full = await runInventory(tempDirs, {})
 
-    expect(full.nativeMechanisms[0].implementation).toContainEqual({
+    const mechanism = required(full.nativeMechanisms[0], 'native mechanism')
+
+    expect(mechanism.implementation).toContainEqual({
       file: FRONTEND_REFERENCE,
       sha256: hashBytes(FRONTEND_SOURCE),
     })
@@ -141,10 +157,18 @@ describe('scripts/era-bridge/compatibility/inventory.mjs coverage', () => {
     expect(full.summary.registeredBanks).toBe(1)
     expect(full.summary.registeredDwellings).toBe(1)
     expect(full.uncataloguedArtifactConfigs).toHaveLength(1)
-    expect(
-      full.creatureConfigs.find((cfg) => cfg.sourceId === 252)
-        .historicalWholeActorContract.scope,
-    ).toBe('full')
+
+    const actorConfig = full.creatureConfigs.find((cfg) => cfg.sourceId === 252)
+
+    if (actorConfig === undefined) {
+      throw new Error('Missing configuration')
+    }
+
+    if (actorConfig.historicalWholeActorContract === undefined) {
+      throw new Error('Missing proof')
+    }
+
+    expect(actorConfig.historicalWholeActorContract.scope).toBe('full')
 
     const minimal = await runInventory(tempDirs, {
       withPlugins: false,
@@ -154,9 +178,13 @@ describe('scripts/era-bridge/compatibility/inventory.mjs coverage', () => {
 
     expect(minimal.summary.sourcePlugins).toBe(0)
     expect(minimal.summary.objectDefinitions).toBe(0)
-    expect(minimal.artifacts.find((art) => art.sourceId === 157).active).toBe(
-      false,
+
+    const shield = required(
+      minimal.artifacts.find((art) => art.sourceId === 157),
+      'shield',
     )
+
+    expect(shield.active).toBe(false)
   })
 
   it('enforces reference safety, ERM parsing, XP integrity and actor proof guards', async () => {

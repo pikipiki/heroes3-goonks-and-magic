@@ -5,11 +5,13 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, expect, it, vi } from 'vitest'
 
+import { required } from '../../src/browser/required-value.mts'
+
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
-const temporaryDirs = []
+const temporaryDirs: string[] = []
 const originalArgv = process.argv
 
-function makeTempDir(prefix) {
+function makeTempDir(prefix: string): string {
   const dir = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), prefix))
 
   temporaryDirs.push(dir)
@@ -26,14 +28,17 @@ afterEach(() => {
   vi.restoreAllMocks()
 
   while (temporaryDirs.length) {
-    nodeFs.rmSync(temporaryDirs.pop(), { recursive: true, force: true })
+    nodeFs.rmSync(required(temporaryDirs.pop(), 'temporary directory'), {
+      recursive: true,
+      force: true,
+    })
   }
 })
 
 it('covers check-comments analyzeComments, inventory, growth, and compareBaseline', async () => {
   const tmp = makeTempDir('goonk-cmt-inv-')
 
-  const write = (rel, text) => {
+  const write = (rel: string, text: string): void => {
     const file = path.join(tmp, rel)
 
     nodeFs.mkdirSync(path.dirname(file), { recursive: true })
@@ -49,7 +54,7 @@ it('covers check-comments analyzeComments, inventory, growth, and compareBaselin
 
   vi.resetModules()
   vi.doMock('node:child_process', () => ({
-    execFileSync: (_cmd, args) => {
+    execFileSync: (_cmd: string, args: readonly string[]) => {
       if (args.includes('ls-files')) {
         return 'web/sample.tsx\0work/browser-tests/clean.mjs\0scripts/broken.mjs\0README.md\0'
       }
@@ -77,9 +82,13 @@ it('covers check-comments analyzeComments, inventory, growth, and compareBaselin
   })
 })
 
-function mockGitForComments(tmp, sha, getShowBehavior) {
+function mockGitForComments(
+  tmp: string,
+  sha: string,
+  getShowBehavior: () => string,
+): void {
   vi.doMock('node:child_process', () => ({
-    execFileSync: (_cmd, gitArgs) => {
+    execFileSync: (_cmd: string, gitArgs: readonly string[]) => {
       if (gitArgs.includes('--show-toplevel')) return `${tmp}\n`
 
       if (gitArgs.includes('ls-files')) return 'web/a.mjs\0'
@@ -92,7 +101,7 @@ function mockGitForComments(tmp, sha, getShowBehavior) {
         const mode = getShowBehavior()
 
         if (mode === 'missing') {
-          const err = new Error('missing')
+          const err: Error & { status?: number } = new Error('missing')
 
           err.status = 128
 
@@ -100,7 +109,7 @@ function mockGitForComments(tmp, sha, getShowBehavior) {
         }
 
         if (mode === 'fatal') {
-          const err = new Error('fatal')
+          const err: Error & { status?: number } = new Error('fatal')
 
           err.status = 2
 
@@ -137,11 +146,11 @@ it('covers check-comments main modes, --base validation, shrink, and CLI entrypo
   const sha = 'b'.repeat(40)
   let showBehavior = 'ok'
 
-  const loadCheck = async (args = []) => {
+  const loadCheck = async (args: string[] = []) => {
     vi.resetModules()
     mockGitForComments(tmp, sha, () => showBehavior)
     process.argv = [
-      originalArgv[0],
+      required(originalArgv[0], 'node executable'),
       path.resolve(repoRoot, 'scripts/check-comments.mjs'),
       ...args,
     ]
@@ -243,9 +252,13 @@ it('covers dedupe-local-test-assets CLI flags, non-files, and concurrent mutatio
     'scripts/dedupe-local-test-assets.mjs',
   )
 
-  const runCli = async (args) => {
+  const runCli = async (args: string[]) => {
     vi.resetModules()
-    process.argv = [originalArgv[0], scriptPath, ...args]
+    process.argv = [
+      required(originalArgv[0], 'node executable'),
+      scriptPath,
+      ...args,
+    ]
 
     return import('../../scripts/dedupe-local-test-assets.mjs')
   }
@@ -265,7 +278,7 @@ it('covers dedupe-local-test-assets non-file and concurrent mutation guards', as
   const payload = Buffer.from('same-payload-bytes')
   const hash = crypto.createHash('sha256').update(payload).digest('hex')
 
-  const runMutationCase = async (mode) => {
+  const runMutationCase = async (mode: string) => {
     const dir = makeTempDir(`goonk-dedupe-${mode}-`)
 
     for (const snap of ['release1', 'release2']) {
@@ -275,14 +288,14 @@ it('covers dedupe-local-test-assets non-file and concurrent mutation guards', as
       nodeFs.writeFileSync(file, payload)
     }
 
-    const calls = new Map()
+    const calls = new Map<string, number>()
     const realLstat = nodeFs.lstatSync.bind(nodeFs)
 
     vi.resetModules()
     vi.doMock('node:fs', () => ({
       default: {
         ...nodeFs,
-        lstatSync: (target) => {
+        lstatSync: (target: nodeFs.PathLike) => {
           const stat = realLstat(target)
           const key = String(target)
           const count = (calls.get(key) || 0) + 1
@@ -334,7 +347,7 @@ it('covers dedupe-local-test-assets non-file and concurrent mutation guards', as
         },
       },
     }))
-    process.argv = [originalArgv[0], 'other.mjs']
+    process.argv = [required(originalArgv[0], 'node executable'), 'other.mjs']
 
     const mod = await import('../../scripts/dedupe-local-test-assets.mjs')
 
