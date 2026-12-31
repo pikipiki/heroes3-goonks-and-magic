@@ -54,32 +54,56 @@ les compilations strictes, le lint et le transfert de style
 passent. Les huit parcours de shell-journey conservent 4 734 assertions
 Node et 7 912 assertions Playwright sur Chromium et WebKit. Les sept suites de commandes
 d’échange de héros conservent 44 cas et 267 assertions. Cinq suites de notifications
-conservent leurs 19 cas et 262 assertions. La branche d’intégration
-`migration/p08-p09-integration-150-261231` part de `30c252018`.
-La publication reste en attente d’une preuve de couverture compatible. La 3D reste chez Claude.
+conservent leurs 19 cas et 262 assertions.
 
-Reprendre au commit `0ea420c5c` de la branche de préparation.
+Le 31 décembre, la branche `migration/p08-p09-integration-150b-261231`
+est qualifiée sur `3f782cffc79e6d5f56428dc099a7b87e2908bf46`, base
+`d755846e1`. Elle remplace la tentative `c2f402e8b`. La clé de référence
+des commentaires et le chemin de la fixture Vitest ont été corrigés.
+Le [précontrôle 52895049274](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52895049274)
+et la [qualification 52896914340](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52896914340)
+sont verts au deuxième passage sur le même commit. Le précontrôle avait
+dépassé sept minutes. Le combat partagé WebKit a d’abord attendu le bouton
+de ciblage, puis a réussi trois fois localement et sur GitHub avec
+la consolidation des parcours. Les 959 tests ciblés de 167 suites passent.
+Les 150 conversions laissent 600 fichiers actifs et 1 063 preuves gelées.
 
-Le lot d’intégration c2f402e8b part de 30c252018 et conserve les
-140 changements d’inventaire de main. Les 959 tests de 167 suites passent
-après build:ui. Les compilations strictes, le lint et les contrôles de style
-passent. Le précontrôle public 52893427048 est en cours. Un pilote
-local attend son succès pour pousser ce SHA sur qualify/p08-p09-150-261231.
-Vérifier cette branche avant toute relance.
+La tâche reconcile 163774185248 fournit l’archive 18301423023. Son SHA-256
+est `fa7267aa34782ee851850396292c1e9730c8dc876e7eea95fbc0f40d15f106be`.
+Le SHA-256 de coverage-final.json est
+`c33d4c7365ef9a427dd9a95b7681b5c80b24960dd5ce872f88c81ea1f335d0f7`
+et celui de coverage-summary.json est
+`b9ac9c2170e44533fa46e4128be8313f05ac7adff0ca6d3ef4590b57d13cfbfa`.
+Le SHA de qualification et l’archive ont été vérifiés. Pour la lecture
+locale seule, une copie du résumé remplace le préfixe absolu Linux par
+le chemin du checkout. Les deux contrôles verify-coverage et scope-reconcile
+passent. Les 1 193 entrées correspondent à 1 186 chemins distincts,
+avec 100 % des lignes, instructions, branches et fonctions.
 
-La qualification OPFS 52874274741 est verte sur 03c3d3b81 après
-rejeu des seules tâches en échec. La couverture Pages sur 30c252018
-impose cfa21f05d et le rapport 52883435612. Les sources diffèrent.
-Ne modifier aucun workflow, ne pas publier ce lot sur main tant que
-la preuve reste incompatible. Laisser la 3D à Claude.
+Aucune publication de ce lot ni essai Safari de production. Sur main
+`d755846e1`, pages.yml impose toujours `be1166b5c` et 52890959507.
+L’inventaire et les sources diffèrent. Ne modifier aucun workflow.
+Le correctif OPFS séparé `03c3d3b81` est également qualifié (52874274741)
+et attend une preuve Pages compatible. Ne pas déployer le relais Node.
 
-DeepSeek Node 01 a fini avec zéro sur vingt, envois 52867967152,
-52871640573 et 52874760703 enregistrés. Pour navigateur 01,
-quatre sur vingt ont passé la présélection et un est intégré.
-Les deux corrections sont épuisées pour les refus. Suivre navigateur
-02, envoi 52890957582. Le groupe 03 attend le résultat du 02.
-Ne renvoyer aucun lot. Le pilote attend au plus 80 minutes avec
-relecture du registre chaque minute.
+Dans /private/tmp/goonk-261231-post-150, neuf conversions locales laissent
+591 fichiers actifs. Les 3 suites Vitest conservent 12 cas et 75 assertions,
+les 4 suites Node 6 cas et 1 601 assertions. S’ajoutent anonymous-coverage
+et lobby-picker-layout (1 792 assertions). Reporter ce travail sur le
+commit qualifié en préservant la correction de node-fixture-guards.
+Six brouillons de scénarios WoG sont différés pour les commandes numériques
+et la longueur de fonction. Le cas de dégâts du compagnon échoue déjà en JS
+(56 contre 49). Les brouillons de butin restent hors décompte pour typage
+ou lisibilité. Conserver les preuves locales et les assertions.
+
+DeepSeek Node 01 a fini à 0/20 et navigateur 01 à 1/20 intégré.
+Navigateur 02 a donné 1/20 après 52890957582 et 52893918609.
+La seconde correction 52896951783 a échoué pendant la réconciliation.
+Sur 19 demandes, 7 réponses enregistrées, une réservation sans reçu et
+11 non démarrées. Aucun renvoi de ce groupe. Le pilote attend au plus
+80 minutes et vérifie chaque minute. Clôture au coût maximal uniquement
+après une heure d’expiration. Le groupe navigateur 03 attend la libération
+et le bilan du groupe 02. Ne toucher ni aux envois 3D ni au registre.
 
 ## Reprise immédiate de P09
 
