@@ -3799,3 +3799,11 @@ accordé la publication sur `main`, 3D éteinte. Elle tient en un seul commit
 de fusion : `git revert -m 1` suffit pour tout retirer. Prochaine action :
 vérifier Pages et l’essai iPhone, puis attendre l’essai de Franky sur ses
 téléphones avant R05 et R06.
+
+Publié sur `3a28e03be`. Pages 52865029294 passe à la seconde tentative :
+`pre-commit-quality` avait dépassé ses 20 s, comme `infer-mechanical-assignments`
+au précontrôle. Ces deux tests d’outils sont proches de leur limite sur une
+machine lente : traiter leur durée s’ils échouent encore. Les 572 fichiers
+servis sont identiques. Vraies parties lancées en ligne, 3D éteinte puis
+allumée dans une ville Château. Essai iPhone 52872150137 réussi, 3D éteinte.
+Prochaine action : avis de Franky sur ses deux téléphones, puis R05 et R06.
