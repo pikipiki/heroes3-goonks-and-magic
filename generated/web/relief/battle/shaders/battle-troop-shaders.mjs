@@ -1,5 +1,6 @@
 import { SCENE_HEADER } from '../../graphics/shaders/scene-shader.mjs'
 import { FIELD_AIR } from '../../nature/shaders/field-air.mjs'
+import { FINE_PAINT } from './fine-paint-shader.mjs'
 const TROOP_INPUTS = `
 layout(location = 0) in vec2 a_corner;
 layout(location = 1) in vec4 a_foot;
@@ -71,9 +72,14 @@ flat in vec4 v_tile, v_look, v_grain;
 out vec4 o_colour;
 uniform float u_behind;
 ${BODY}
+const vec3 BRIGHTNESS = vec3(.3, .59, .11);
 vec3 liftDark(vec3 raw) {
-  float tone = sqrt(dot(raw, vec3(.3, .59, .11)));
-  return raw * mix(2.9, 1., smoothstep(.04, .66, tone));
+  float strongest = max(raw.r, max(raw.g, raw.b));
+  float weakest = min(raw.r, min(raw.g, raw.b));
+  float vivid = smoothstep(.55, 1., 1. - weakest / max(strongest, .001));
+  float dark = 1. - smoothstep(.06, .62, sqrt(strongest));
+  vec3 calm = mix(raw, vec3(dot(raw, BRIGHTNESS)), vivid * mix(.08, .5, dark));
+  return calm * (1. + 1.1 * dark);
 }
 float rimAround(float body) {
   if (v_look.a == 0.) return 0.;
@@ -84,28 +90,18 @@ float rimAround(float body) {
   }
   return rim * v_look.a * (1. - body);
 }
-const vec3 BRIGHTNESS = vec3(.3, .59, .11);
 vec4 drawnPaint(vec2 point, bool isWhole) {
   vec2 pixel = v_grain.xy + (point + .5) * abs(v_grain.zw);
   vec4 paint = paintOf(floor(pixel) + .5);
   return isWhole ? paint : paint * (1. - drawnShadeAt(pixel, paint));
 }
-vec4 finePaint(vec2 point, bool isWhole) {
-  vec2 corner = floor(point - .5);
-  vec2 share = point - .5 - corner;
-  vec4 upper = mix(drawnPaint(corner, isWhole), drawnPaint(corner + vec2(1., 0.), isWhole), share.x);
-  vec4 lower = mix(drawnPaint(corner + vec2(0., 1.), isWhole), drawnPaint(corner + 1., isWhole), share.x);
-  return mix(upper, lower, share.y);
-}
-float brightAt(vec2 point, float usual) {
-  vec4 paint = paintOf(v_grain.xy + point * abs(v_grain.zw));
-  return mix(usual, dot(paint.rgb, BRIGHTNESS) / max(paint.a, .01), step(.5, paint.a));
-}
+${FINE_PAINT}
 void main() {
   vec2 point = (v_pixel - v_grain.xy) / abs(v_grain.zw);
   float spread = max(length(dFdx(point)), length(dFdy(point)));
-  vec4 paint = finePaint(point, .5 < insideBody(v_pixel));
-  float body = clamp((paint.a - .6) / clamp(spread * .9, .25, .8) + .5, 0., 1.);
+  FineLook look = finePaint(point, .5 < insideBody(v_pixel));
+  vec4 paint = look.paint;
+  float body = clamp((paint.a - .55) / clamp(spread * .9, .25, .8) + .5, 0., 1.);
   float rim = rimAround(body);
   if (body + rim < .02) discard;
   vec3 colour = paint.rgb / max(paint.a, .01);
@@ -117,28 +113,24 @@ void main() {
     return;
   }
   vec2 slope = vec2(0.);
-  for (int count = 1; count < 6; count++) {
-    float reach = float(count) * 1.9;
+  for (int count = 0; count < 3; count++) {
+    float reach = float(count) * 3.8 + 1.9;
     slope.x += bodyOf(v_pixel - vec2(reach, 0.)) - bodyOf(v_pixel + vec2(reach, 0.));
     slope.y += bodyOf(v_pixel + vec2(0., reach)) - bodyOf(v_pixel - vec2(0., reach));
   }
-  float usual = dot(colour, BRIGHTNESS);
-  float left = brightAt(point - vec2(1., 0.), usual), right = brightAt(point + vec2(1., 0.), usual);
-  float over = brightAt(point - vec2(0., 1.), usual), under = brightAt(point + vec2(0., 1.), usual);
-  float around = (left + right + over + under) * .25;
-  slope = slope * -.18 + vec2(left - right, under - over) * 1.6;
+  slope = slope * -.3 + look.slope * .55;
   slope.x *= sign(v_grain.z);
   slope /= max(1., length(slope) * 1.08);
-  raw *= clamp(1. + (usual - around) * 2.2, .82, 1.4);
   float front = sqrt(max(.08, 1. - dot(slope, slope)));
   vec3 facing = normalize(u_right.xyz * slope.x + u_upward.xyz * slope.y - u_forward.xyz * front);
   float sun = smoothstep(-.35, .9, dot(facing, u_sun.xyz)) * cloudShade(v_point.xz);
   float foot = mix(.82, 1., smoothstep(-4., 26., v_height));
   vec3 light = u_shadeColour.rgb * (1.25 + .3 * facing.y) + u_sunColour.rgb * sun * .86;
+  light = mix(light, vec3(dot(light, BRIGHTNESS)), .55);
   light = light * foot + spellLight(v_point, facing, .3);
   vec2 towards = vec2(sign(dot(u_sun.xyz, u_right.xyz)) * 1.6, -1.5);
   float edge = 1. - bodyOf(v_pixel + towards);
-  colour = raw * light + u_sunColour.rgb * edge * (raw + .1) * .4;
+  colour = raw * light + u_sunColour.rgb * edge * (raw + .03) * .2;
   float shown = body * raggedAt(v_pixel) * v_opacity;
   o_colour = vec4(colour * shown + v_look.rgb * rim, shown + rim);
 }`
