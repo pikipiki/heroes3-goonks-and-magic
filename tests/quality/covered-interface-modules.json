@@ -748,5 +748,6 @@
   "generated/web/relief/spells/spell-shapes.mjs",
   "generated/web/relief/spells/spell-stage.mjs",
   "generated/web/relief/spells/spell-tints.mjs",
-  "generated/web/shown-battle-relief.mjs"
+  "generated/web/shown-battle-relief.mjs",
+  "generated/web/battle-second-tap.mjs"
 ]

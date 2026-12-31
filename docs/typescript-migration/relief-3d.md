@@ -116,3 +116,4 @@ Les portes de la migration restent valables. La 3D ajoute celles-ci.
 - Un sort est préparé une seule fois à son lancement, puis la carte graphique l'anime. Limites : deux sorts à la fois, 640 grains en qualité haute, 240 en qualité légère, cinq lumières.
 - Un tir ou un sort inconnu garde l'image du moteur, posée debout face à la caméra.
 - La vue 3D du combat s'ouvre pendant que le joueur est sur la carte, après 1,5 seconde, pour ne pas montrer un champ vide à l'entrée du combat.
+- En 3D, un déplacement, une attaque ou la cible d’un sort demande deux touchers, sauf si le réglage « en un clic » correspondant est activé.

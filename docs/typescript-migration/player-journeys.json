@@ -3759,6 +3759,7 @@
         "web/battle-relief.mjs",
         "web/battle-spells.mjs",
         "web/shown-battle-relief.mjs",
+        "web/battle-second-tap.mjs",
         "web/battle-relief-marks.mjs",
         "web/battle-wounds.mjs",
         "web/battle-relief-reading.mjs",

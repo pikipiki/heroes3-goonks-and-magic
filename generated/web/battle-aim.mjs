@@ -62,8 +62,11 @@ function chooseAround(duel, point, { chooseRank }) {
   chooseRank(touched)
   return { kind: 'aimed', point: place }
 }
-function chooseEnemy(next, { source, pointAtSide }) {
+function chooseEnemy(next, { source, receive, pointAtSide }, isDirect) {
   const place = { x: next.target.x, y: next.target.y }
+  if (isDirect) {
+    receive(next)
+  }
   if (!isSameDuel(source.read(), next)) {
     return { kind: 'aimed', point: place }
   }
@@ -92,6 +95,9 @@ export function createBattleAim(hover = hoverEngine) {
     shown = HIDDEN
     receive(undefined)
   }
+  function isShown() {
+    return shown.isShown
+  }
   function step(distance) {
     const { sides, rank } = source.read() ?? { sides: [], rank: 0 }
     chooseRank((rank + distance + sides.length) % sides.length)
@@ -99,14 +105,14 @@ export function createBattleAim(hover = hoverEngine) {
   function lead(point) {
     chooseRank(nearestSide(source.read()?.sides ?? [], point))
   }
-  function choose(state, point) {
+  function choose(state, point, isDirect = false) {
     if (!shown.isShown) {
       return undefined
     }
     const target = enemyNear(state, point, FINGER)
     if (target) {
       const next = duelWith(state, target)
-      return next && chooseEnemy(next, store)
+      return next && chooseEnemy(next, store, isDirect)
     }
     const duel = source.read()
     return duel && chooseAround(duel, point, store)
@@ -115,6 +121,7 @@ export function createBattleAim(hover = hoverEngine) {
     source,
     follow,
     rest,
+    isShown,
     choose,
     lead,
     step,

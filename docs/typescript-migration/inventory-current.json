@@ -27864,5 +27864,21 @@
     "evidence": "tests/quality/relief-spells.test.mts",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "generated/web/battle-second-tap.mjs": {
+    "evidence": "src/browser/battle-second-tap.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/battle-second-tap.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-spells.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "tests/quality/battle-second-tap.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   }
 }

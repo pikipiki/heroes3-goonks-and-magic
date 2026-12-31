@@ -4933,3 +4933,15 @@ Signalé par Franky le 31 décembre à 18 h 02 UTC.
 - `battle-spells.mts` ne lit plus de module de `relief/` : la 3D éteinte ne demande aucun de ses fichiers. Un sort inconnu est écarté dans la 3D, par `drawnSpell`.
 - Limite : un combat lancé dans la première seconde et demie de la partie peut encore attendre la 3D. Non mesuré sur un vrai téléphone.
 - Reste : contrôle complet sur GitHub, publication.
+
+## Un clic ou deux clics en 3D
+
+Demande de Franky du 31 décembre, 18 h 40 UTC : la 3D doit suivre les réglages de clic, et demander deux clics.
+
+- Trois écarts trouvés : une attaque demandait toujours deux touchers, un sort partait toujours au premier, et la carte marchait en un clic tant que rien n'était réglé.
+- En 3D, la carte, les déplacements, les attaques, les tirs sur un rempart et la cible d'un sort demandent deux touchers. Chacun part au premier si son réglage « en un clic » est activé. Un choix déjà enregistré par le joueur est gardé.
+- `battle-second-tap.mts` garde le deuxième toucher sur l'ennemi visé, même si la caméra a bougé après le premier.
+- Sans 3D, rien ne change.
+- Vu dans le vrai jeu, en portrait : carte, déplacement et tir en deux touchers, tir en un toucher avec le réglage. Le sort et l'attaque d'un rempart sont prouvés par les tests seulement.
+- Le premier contrôle sur GitHub (`937016f16`) s'est arrêté sur `deepseek-mechanical-hints`, un test sans rapport avec la 3D qui a dépassé 20 secondes.
+- Reste : contrôle complet sur GitHub, publication.

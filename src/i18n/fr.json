@@ -40,6 +40,7 @@
   "battleAim.losses": "Pertes ennemies prévues : {losses}",
   "battleAim.next": "Côté suivant",
   "battleAim.previous": "Côté précédent",
+  "battleAim.secondTap": "Touche encore la cible pour lancer le sort.",
   "battleAim.shot": "{actor} tire sur {target}",
   "battleAim.side": "Côté {rank} sur {count}",
   "battleAim.strike": "{actor} attaque {target}",
