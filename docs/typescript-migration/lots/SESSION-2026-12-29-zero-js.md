@@ -4858,3 +4858,32 @@ La référence de couverture Pages reste bloquée sur 65ce4d58a. Ne modifier
 aucun workflow. DeepSeek Node 01 a accepté zéro offre après la première
 correction 52871640573. Dernière correction 52874760703 en cours. Lire ses
 reçus avant toute reprise, ne rien renvoyer.
+
+### 31 décembre 2026 — P08 et P09, couverture des comparateurs et fin du lot Node 01
+
+La qualification OPFS 52874274741 est verte à la deuxième tentative
+sur 03c3d3b814f8986b18ccfd9ce2617795b7a6fb01. Installation-1 et
+regroupement réussis sans modification. La publication et Safari restent
+à faire. Pages vérifie les sources par rapport à 65ce4d58a. L’interdiction
+de changer les workflows reste en vigueur, ne pas pousser sur main.
+
+Le dernier essai Node 01 (52874760703) est enregistré après deux
+corrections. Zéro fichier accepté sur vingt. Sept blocages de typage,
+une sortie tronquée, quatre déclarations globales ou de modules interdites,
+six changements exécutables (dont cinq ajouts de l’encodage utf8),
+deux échecs TypeScript et lint. Ne plus envoyer ces fichiers.
+Les trois reçus sont sous /private/tmp/goonk-node31-4MKbmn/node-01.
+Aucun test d’origine modifié dans ce lot.
+
+Le changement des imports de comparaison invalide les anciennes mesures
+natives. Cinq nouveaux contrats Vitest exécutent les comparateurs avec
+des doubles du navigateur et des entrées-sorties. La reprise utilise le
+vrai contrôleur de session. Trois cas supplémentaires vérifient les erreurs
+de stabilité. Aucun seuil abaissé. Rejeu local de 53 cas dans 11 suites,
+les six comparateurs, le rapport de matrice, les changements déclarés et
+la stabilité atteignent 773 instructions, 281 branches, 131 fonctions et
+696 lignes couvertes à 100 %. Ne pas confondre cette preuve locale avec
+les captures réelles ou la qualification sur GitHub. Les 147 suites
+ciblées passent avec 840 cas. Rapprochement actif valide et 1 063 preuves
+gelées inchangées. Préparation toujours à 119 conversions, 631 fichiers
+restants. Poursuivre les ports avant qualification groupée.

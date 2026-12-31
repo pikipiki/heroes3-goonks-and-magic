@@ -23269,5 +23269,40 @@
       "tests": 4,
       "assertionTraceSha256": "91840cc89ee7fc5406b970a8c4d4bf1eb62b7a84d0f4d658aa2d5daa70de1d19"
     }
+  },
+  "tests/quality/hosted-comparator.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (node). Contrat du comparateur hosted.",
+    "role": "active_test",
+    "owner": "quality"
+  },
+  "tests/quality/recovery-comparator.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (node). Contrat du comparateur recovery.",
+    "role": "active_test",
+    "owner": "quality"
+  },
+  "tests/quality/story-comparator.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (node). Contrat du comparateur story.",
+    "role": "active_test",
+    "owner": "quality"
+  },
+  "tests/quality/boot-comparator.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (node). Contrat du comparateur boot.",
+    "role": "active_test",
+    "owner": "quality"
+  },
+  "tests/quality/matrix-comparator.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (node). Contrat du comparateur matrix.",
+    "role": "active_test",
+    "owner": "quality"
+  },
+  "tests/quality/comparison-route.mts": {
+    "evidence": "tests/quality/boot-comparator.test.mts et autres comparateurs (import).",
+    "role": "active_test",
+    "owner": "test-fixtures"
+  },
+  "tests/quality/visual-stability-errors.test.mts": {
+    "evidence": "tests/quality/vitest-settings.mts (node). Entrées invalides des appels de comparaison.",
+    "role": "active_test",
+    "owner": "quality"
   }
 }

@@ -136,7 +136,9 @@ Le portail conserve seize assertions sur Chromium et le chariot WoG
 deux sur Chromium. Les cinq outils suivants couvrent la mémoire
 (neuf cas, 23 assertions), la bibliothèque et le démarrage (144 comparaisons,
 500 assertions), les déclarations visuelles et la stabilité (21 cas,
-107 assertions). Les 803 tests Vitest ciblés,
+107 assertions). Les six comparateurs et trois modules associés ont
+une couverture locale complète sur les quatre mesures. Les 37 nouveaux
+cas s’ajoutent aux 803 tests Vitest ciblés. Ces 840 tests,
 les compilations strictes, le lint et le transfert de style
 passent. Poursuivre les anciens tests. La 3D reste chez Claude.
 La branche inclut désormais la publication `06f8b169a`.
