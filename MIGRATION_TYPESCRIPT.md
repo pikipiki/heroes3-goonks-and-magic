@@ -56,6 +56,36 @@ Node et 7 912 assertions Playwright sur Chromium et WebKit. Les sept suites de c
 d’échange de héros conservent 44 cas et 267 assertions. Cinq suites de notifications
 conservent leurs 19 cas et 262 assertions.
 
+## 31 décembre 2026 — 33 conversions après la qualification des 150
+
+Le lot est poussé et vérifié sur GitHub au commit 0ffaf2540f8171e0e81ff4967a8c5f1a222fab92.
+Sur `migration/p08-p09-apres-qualification-150-261231`, six tests Node
+s’ajoutent aux 27 conversions de `29272db16`. La branche de travail
+compte **567 fichiers JavaScript actifs** dont 37 sources, 66 outils,
+454 tests et 10 prototypes. Les 1 063 fichiers gelés restent identiques
+à `24fab513d`. Ces chiffres concernent la branche de préparation du lot.
+
+- TUM, illustrations de niveau 8, appels ERA3, tableaux locaux,
+  variables locales et compétences avancées conservent 24 cas et
+  987 assertions. Les traces par cas et au chargement sont identiques
+  avant et après conversion, y compris après retrait des anciens fichiers.
+- Les nouvelles gardes vérifient les structures lues par les tests.
+  Les contrôles refusent un import détourné, des arguments modifiés
+  et une commande de compétence sans opération.
+- Les 33 renommages depuis `3f782cffc` sont reconnus. Inventaire,
+  typage strict qualité, lint indexé, format et contrôle du style passent.
+  Vitest a exécuté 487 cas dans 38 suites, tous réussis.
+
+DeepSeek navigateur 03 termine à 2/20 intégrés au lot. La dernière
+correction `52914613632` a rendu 7 propositions sur les 18 restantes,
+dont 3 refusées par le contrôle du code exécutable et 4 par le typage
+ou le lint. Aucun nouvel envoi de ces 18 fichiers. Le groupe 04 a
+démarré automatiquement avec `52918513454`. Suivre ce lancement et
+le groupe 05 déjà en attente. Continuer les conversions P08/P09 et
+regrouper les lots pour la qualification. Les publications des 150
+et du correctif OPFS attendent toujours les références de couverture
+Pages. Aucun changement de workflow, de registre privé ni de branche 3D.
+
 ## 31 décembre 2026 — 27 conversions après la qualification des 150
 
 Le lot est poussé et vérifié sur GitHub au commit `29272db16fcf075ccf1b67dec0403b9228ebf930`.
