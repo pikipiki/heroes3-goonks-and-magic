@@ -10,6 +10,38 @@ Le seuil courant d’ouverture des vagues est de huit réussites sur 20.
 Si DeepSeek ne répond plus ou si le solde est vide, poursuivre directement.
 La publication du serveur du relais requiert un accord distinct.
 
+## 31 décembre 2026 — rotation, import des artefacts et Templiers
+
+Sur `migration/p08-p09-apres-qualification-150-261231`, 68 conversions
+depuis `3f782cffc`. Il reste **532 JavaScript actifs** dont 37 sources,
+62 outils, 423 tests et 10 prototypes. Les 1 063 fichiers gelés restent
+identiques à `24fab513d`.
+
+- Récupération locale du test de rotation refusé par DeepSeek, avec le
+  type de la première commande fourni par le moteur. Chromium et WebKit
+  conservent 76 assertions Node au total. Le témoin diffère du CSV ancien
+  mais ses octets sont identiques sur `24fab513d`, `3f782cffc` et le
+  parent du lot. CSV préservé.
+- Import des artefacts et Templiers avec les sources TUM, 13 cas et
+  88 assertions identiques, sans saut. Déclarations pour l’importateur
+  et la validation des liens. Le harnais reconnaît une garde sur le
+  champ requis des deux lectures dans une paire projetée par `map`,
+  en premier argument d’un `assert.deepEqual` Node direct. Les valeurs
+  et le reste du code exécutable restent comparés après effacement.
+- TypeScript strict, lint, format, inventaire et 387 tests du harnais
+  passent. Les deux modules contrôlés atteignent 100 % aux quatre mesures.
+  La suite élargie passe également, 746 tests dans 62 fichiers.
+  Les six sorties compilées comparées restent identiques.
+- Outils 06 (`52940243501`) a réservé ses 20 envois. Au dernier relevé,
+  quatre restaient ouverts. Le pilote local attend ses résultats avant
+  de lancer helpers 07, 20 modules distincts, diagnostics frais et
+  consignes adaptées aux codes TypeScript. Les 20 mutations exécutables
+  ont été rejetées en contrôle négatif. Ne pas doubler les lancements.
+
+Continuer P08/P09. Lot hors main, publication des 150 et du correctif
+OPFS toujours bloquée par les références de couverture Pages. Conserver
+les workflows, le registre et la 3D intacts.
+
 ## 31 décembre 2026 — artefacts et fin du groupe navigateur 05
 
 Sur `migration/p08-p09-apres-qualification-150-261231`, 65 conversions

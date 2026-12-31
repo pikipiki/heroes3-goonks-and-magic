@@ -38,7 +38,7 @@ export interface EngineBridge {
   recorded(kind: string, code?: unknown): EngineCall[]
   replace(next: object): Promise<void>
   patch(change: object): Promise<void>
-  commands(code?: number): EngineCall[]
+  commands(code?: number): [action: number, ...values: unknown[]][]
   pointers(): EngineCall[]
   clear(): Promise<void>
   lastCommand(expected: readonly unknown[]): Promise<void>

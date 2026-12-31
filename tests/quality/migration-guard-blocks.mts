@@ -209,6 +209,66 @@ export function ordinaryError(expression: Expression): boolean {
   return nativeError && literalMessage
 }
 
+function checkedTuple(
+  name: string,
+  condition: Expression,
+  member: Expression,
+): boolean {
+  if (
+    !typescript.isBinaryExpression(condition) ||
+    !typescript.isArrayLiteralExpression(member)
+  ) {
+    return false
+  }
+
+  const field = condition.left
+  if (
+    !typescript.isPropertyAccessExpression(field) ||
+    typescript.isOptionalChain(field)
+  ) {
+    return false
+  }
+
+  const owner = field.expression.getText() === name
+  const absent = sameErasedModule(
+    field.getText() + ' === undefined',
+    condition.getText(),
+  )
+  if (!owner || !absent) {
+    return false
+  }
+
+  const [keyField, fallback] = member.elements
+  const missingField = !keyField || !fallback
+  if (missingField || member.elements.length !== 2) {
+    return false
+  }
+
+  const keyRead =
+    typescript.isPropertyAccessExpression(keyField) &&
+    keyField.expression.getText() === name
+  if (!keyRead || !typescript.isBinaryExpression(fallback)) {
+    return false
+  }
+
+  const coalesced =
+    fallback.operatorToken.kind === typescript.SyntaxKind.QuestionQuestionToken
+
+  return (
+    coalesced &&
+    [fallback.left, fallback.right].every((access) => {
+      if (
+        !typescript.isPropertyAccessExpression(access) ||
+        typescript.isOptionalChain(access)
+      ) {
+        return false
+      }
+
+      return access.expression.getText() === field.getText()
+    })
+  )
+}
+
 export function checksMappedRecord(
   guard: IfStatement,
   target: string,
@@ -232,7 +292,7 @@ export function checksMappedRecord(
 
   const simple = !parameter.initializer && !parameter.dotDotDotToken
   const name = parameter.name.getText()
-  if (!simple || !sameErasedModule(name + ' === null', condition.getText())) {
+  if (!simple) {
     return false
   }
 
@@ -246,12 +306,17 @@ export function checksMappedRecord(
   }
 
   const member = returned.expression
-  if (!member || !typescript.isPropertyAccessExpression(member)) {
+  if (!member) {
     return false
   }
 
-  const direct =
-    !typescript.isOptionalChain(member) && member.expression.getText() === name
+  const directRead =
+    typescript.isPropertyAccessExpression(member) &&
+    !typescript.isOptionalChain(member) &&
+    member.expression.getText() === name
+  const direct = directRead
+    ? sameErasedModule(name + ' === null', condition.getText())
+    : checkedTuple(name, condition, member)
   const mapping = arrow.parent
   if (!direct || !typescript.isCallExpression(mapping)) {
     return false

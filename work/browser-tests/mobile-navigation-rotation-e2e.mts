@@ -6,6 +6,18 @@ import {
   eventually,
   visibleBox,
 } from './engine-bridge-fixture.mjs'
+import type { Browser, Locator, Page } from 'playwright'
+
+import type { EngineBridge } from './engine-bridge-fixture.mjs'
+
+interface Scene {
+  readonly page: Page
+  readonly bridge: EngineBridge
+  readonly button: (name: string) => Locator
+  readonly game: Locator
+  readonly navigation: Locator
+  readonly device: (detail: unknown) => Promise<void>
+}
 
 const deviceScript = `<script>
 const natives=new Map();
@@ -52,32 +64,45 @@ const battleState = {
   battleCells: [],
 }
 
-async function openGame(browser) {
+async function openGame(browser: Browser): Promise<Scene> {
   const page = await browser.newPage({
     viewport: { width: 390, height: 844 },
     hasTouch: true,
     storageState: savedLanguage('en'),
   })
-  const bridge = await openEngineBridge(page, { markup: deviceScript })
-  const button = (name) => page.getByRole('button', { name, exact: true })
+  const bridge: EngineBridge = await openEngineBridge(page, {
+    markup: deviceScript,
+  })
+
+  const button: (name: string) => Locator = (name) =>
+    page.getByRole('button', { name, exact: true })
+
   return {
     page,
     bridge,
     button,
     game: page.getByRole('region', { name: 'Heroes Goonk touch interface' }),
     navigation: page.getByRole('navigation', { name: 'Game actions' }),
-    device: (detail) => bridge.emit('device', detail),
+    device: (detail: unknown): Promise<void> => bridge.emit('device', detail),
   }
 }
 
-async function commandsDuring(bridge, action) {
+async function commandsDuring(
+  bridge: EngineBridge,
+  action: () => Promise<unknown>,
+): Promise<ReturnType<EngineBridge['commands']>> {
   const before = bridge.commands().length
   await action()
   await bridge.settle()
+
   return bridge.commands().slice(before)
 }
 
-async function checkMissingDynamicUnits({ bridge, game, device }) {
+async function checkMissingDynamicUnits({
+  bridge,
+  game,
+  device,
+}: Pick<Scene, 'bridge' | 'game' | 'device'>): Promise<void> {
   await bridge.emit('dynamic-units')
   await device({ visual: { height: 700 }, announce: 'visual' })
   await eventually(
@@ -89,7 +114,7 @@ async function checkMissingDynamicUnits({ bridge, game, device }) {
   await bridge.emit('device-restored')
 }
 
-async function checkToolbarBounds(scene) {
+async function checkToolbarBounds(scene: Scene): Promise<void> {
   const { bridge, game, navigation, device, button } = scene
   await device({ visual: { height: 720 }, announce: 'visual' })
   await eventually(
@@ -113,6 +138,7 @@ async function checkToolbarBounds(scene) {
   await eventually(
     async () => {
       const actions = await navigation.getByRole('button').all()
+
       return Promise.all(actions.map((action) => action.boundingBox()))
     },
     (boxes) =>
@@ -121,6 +147,7 @@ async function checkToolbarBounds(scene) {
     'Every battle action fits above the toolbar',
   )
   const orders = await commandsDuring(bridge, () => defend.tap())
+
   assert.deepEqual(
     orders.map(([code]) => code).filter((code) => [12, 13].includes(code)),
     [13],
@@ -130,8 +157,15 @@ async function checkToolbarBounds(scene) {
   await bridge.emit('device-restored')
 }
 
-async function checkStaleRotation({ page, game, device }) {
-  const fills = (size, message) =>
+async function checkStaleRotation({
+  page,
+  game,
+  device,
+}: Pick<Scene, 'page' | 'game' | 'device'>): Promise<void> {
+  const fills: (
+    size: { width: number; height: number },
+    message: string,
+  ) => Promise<unknown> = (size, message) =>
     eventually(
       () => visibleBox(game, 'Game viewport'),
       (box) =>
@@ -139,6 +173,7 @@ async function checkStaleRotation({ page, game, device }) {
         Math.abs(box.height - size.height) < 2,
       `${message} ${JSON.stringify(size)}`,
     )
+
   for (const size of [
     { width: 844, height: 390 },
     { width: 390, height: 844 },
@@ -166,7 +201,11 @@ async function checkStaleRotation({ page, game, device }) {
   }
 }
 
-async function checkArmySheet({ page, bridge, navigation }) {
+async function checkArmySheet({
+  page,
+  bridge,
+  navigation,
+}: Pick<Scene, 'page' | 'bridge' | 'navigation'>): Promise<void> {
   await bridge.replace({
     ...mapState,
     mode: 'town',
@@ -187,7 +226,11 @@ async function checkArmySheet({ page, bridge, navigation }) {
   await armies.waitFor({ state: 'hidden' })
 }
 
-async function checkReturns({ page, bridge, navigation }) {
+async function checkReturns({
+  page,
+  bridge,
+  navigation,
+}: Pick<Scene, 'page' | 'bridge' | 'navigation'>): Promise<void> {
   await bridge.replace({
     ...mapState,
     mode: 'creature',
@@ -213,11 +256,16 @@ async function checkReturns({ page, bridge, navigation }) {
   )
   await back.tap()
   await bridge.settle()
-  assert.equal(bridge.commands().at(-1)[0], 43)
+  const lastCommand = bridge.commands().at(-1)
+  if (lastCommand === undefined) {
+    throw new Error('Missing command')
+  }
+
+  assert.equal(lastCommand[0], 43)
   for (const [dialogKind, name] of [
     ['blacksmith', 'Blacksmith'],
     ['thieves-guild', 'Thieves’ Guild'],
-  ]) {
+  ] satisfies [string, string][]) {
     await bridge.replace({
       ...mapState,
       mode: 'dialog',

@@ -25533,5 +25533,61 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Vérifie le message et le rejet Node sans prédicat et trois signatures invalides dans le compilateur de migration."
+  },
+  "work/browser-tests/mobile-navigation-rotation-e2e.mts": {
+    "evidence": "Rotation et échelle iPhone, commandes de retour uniques, Chromium et WebKit, 76 assertions Node identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/mobile-navigation-rotation-e2e.mjs",
+    "guardedReplay": {
+      "originalSha256": "56dd35f0d7326de48a8b786a58beefcea7a358cd098412b0eb78e740741795fa",
+      "candidateSha256": "4b6ebab7c66b36c50f886ac6f532c7a3d023b1fd934978c87e4dd80d0027a0e1",
+      "tests": 2,
+      "assertionTraceSha256": "519df38460821c02ca4da75c883b7945e02b454c55af015b2a3caca15f780f86"
+    }
+  },
+  "work/browser-tests/mobile-navigation-rotation-e2e.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers work/browser-tests/mobile-navigation-rotation-e2e.mts."
+  },
+  "tests/era-bridge-artifact-importer.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-bridge-artifact-importer.test.mts."
+  },
+  "tests/era-bridge-artifact-importer.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Rejeu Node, 39 assertions identiques y compris au chargement.",
+    "javascriptPredecessor": "tests/era-bridge-artifact-importer.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "0a0d3cf469bc614271531b483749ff0434ae6c41cbeb78cd36dd0d8eee818e64",
+      "candidateSha256": "419742ab58fe1b18800f8e27b1de7463efce8e9a1013ced5a0b92620a25eb087",
+      "tests": 8,
+      "assertionTraceSha256": "3bc52cdcdd3c4d42d5d737adbeea8fa673e1aefa84f7fc8094b2ed308003bbc6"
+    }
+  },
+  "tests/quality/migration-guard-tuples.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vérifie les gardes des projections par paires et refuse les changements de valeurs ou d’assertions."
+  },
+  "tests/era-templar-caster.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-templar-caster.test.mts."
+  },
+  "tests/era-templar-caster.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Rejeu Node, 49 assertions identiques y compris au chargement.",
+    "javascriptPredecessor": "tests/era-templar-caster.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "59d63c4a7d2a7b5175abf99df6350563d4ddda07cb2ef29f35e310abb43f6547",
+      "candidateSha256": "7660dc70667e4541b6f8398255642e8d0250dde5f76333e6b23dfc1f6fcbfa4f",
+      "tests": 5,
+      "assertionTraceSha256": "39c59d17498555c71ef995f5ab45c5cb553f16e9833cf7689e29283e5877e7bc"
+    }
   }
 }

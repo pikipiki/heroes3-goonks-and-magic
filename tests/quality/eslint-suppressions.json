@@ -1758,7 +1758,7 @@
       "count": 6
     }
   },
-  "tests/era-bridge-artifact-importer.test.mjs": {
+  "tests/era-bridge-artifact-importer.test.mts": {
     "id-length": {
       "count": 12
     }
@@ -2633,7 +2633,7 @@
       "count": 8
     }
   },
-  "tests/era-templar-caster.test.mjs": {
+  "tests/era-templar-caster.test.mts": {
     "id-length": {
       "count": 15
     }
