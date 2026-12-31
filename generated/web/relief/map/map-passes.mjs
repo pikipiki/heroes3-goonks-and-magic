@@ -14,6 +14,7 @@ import {
   THING_SHADOW_SHADER,
 } from './shaders/map-thing-shaders.mjs'
 import { createSmokePass } from './smoke-pass.mjs'
+import { createWeatherPass } from './weather-pass.mjs'
 export function createMapPasses({ context, drawSquare }, pictures) {
   const ground = createProgram(context, MAP_GROUND_SHADER)
   const cloud = createProgram(context, MAP_FOG_SHADER)
@@ -25,6 +26,7 @@ export function createMapPasses({ context, drawSquare }, pictures) {
   const bindings = createMapBindings(context, pictures)
   const { start, useSprites, useGround, useShade } = bindings
   const smoke = createSmokePass(context, bindings)
+  const drawWeather = createWeatherPass(context, bindings)
   function drawShadows(drawing) {
     drawInto(context, drawing.shade)
     context.clearColor(0, 0, 0, 0)
@@ -73,5 +75,6 @@ export function createMapPasses({ context, drawSquare }, pictures) {
     drawMist(drawing)
     drawStanding(drawing)
     smoke.draw(drawing)
+    drawWeather(drawing)
   }
 }

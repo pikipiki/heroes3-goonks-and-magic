@@ -53,3 +53,14 @@ it('saves the size of the sea waves', async () => {
 
   expect(mapViewPreferences()).toEqual({ ...USUAL_MAP_VIEW, waves: 'strong' })
 })
+
+it('stops the weather', async () => {
+  const user = userEvent.setup()
+
+  render(<MapViewSettingsContainer />)
+
+  await user.click(screen.getByRole('combobox', { name: /Weather/u }))
+  await user.click(screen.getByRole('option', { name: 'None' }))
+
+  expect(mapViewPreferences()).toEqual({ ...USUAL_MAP_VIEW, weather: 'off' })
+})

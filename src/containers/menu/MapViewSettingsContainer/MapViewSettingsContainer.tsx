@@ -2,6 +2,7 @@ import {
   mapMistOf,
   mapTiltOf,
   mapWavesOf,
+  mapWeatherOf,
   saveMapView,
 } from '../../../browser/map-view-preferences.mjs'
 import { MenuSelect } from '../../../components/menu/MenuSelect/MenuSelect'
@@ -23,6 +24,10 @@ export function MapViewSettingsContainer(): ReactNode {
 
   function changeWaves(value: string): void {
     saveMapView({ ...view, waves: mapWavesOf(value) })
+  }
+
+  function changeWeather(value: string): void {
+    saveMapView({ ...view, weather: mapWeatherOf(value) })
   }
 
   return (
@@ -56,6 +61,16 @@ export function MapViewSettingsContainer(): ReactNode {
         ]}
         value={view.waves}
         onChange={changeWaves}
+      />
+      <MenuSelect
+        label={translate('mapView.weather')}
+        choices={[
+          { value: 'off', label: translate('mapView.weatherOff') },
+          { value: 'light', label: translate('mapView.weatherLight') },
+          { value: 'strong', label: translate('mapView.weatherStrong') },
+        ]}
+        value={view.weather}
+        onChange={changeWeather}
       />
     </>
   )

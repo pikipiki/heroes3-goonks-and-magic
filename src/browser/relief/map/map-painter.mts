@@ -80,7 +80,7 @@ export function createMapPainter(
     const centre = glide.follow(CENTRE, target)
     const standing = glide.move(things.standing)
     const { width, height } = context.canvas
-    const { span, isWide, mist, tilt, waves } = reading
+    const { span, isWide, tilt } = reading
     const pitch = pitchOf({ isWide, isHidden, tilt, elapsed })
     const camera = mapCamera({ centre, span, aspect: width / height, pitch })
     const hiding = hidingThings(standing, camera)
@@ -103,9 +103,10 @@ export function createMapPainter(
       shade,
       light,
       corner,
-      mist,
-      waves,
+      level,
+      quality,
       hero,
+      ...reading,
       ...packed,
     })
     drawFinish(targets, {

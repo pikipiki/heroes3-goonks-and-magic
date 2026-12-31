@@ -3966,3 +3966,8 @@ paysage.
   fumée en bouffées sort du cratère, éclairée par le soleil et la lave, avec son
   ombre. La fumée dessinée d’origine, au-dessus du cratère, est retirée. La fumée
   s’efface devant le héros et avec un volcan qui le cache.
+- Météo : neige sur les terres enneigées, averses sur l’herbe et le marais, brume
+  sur le marais et la neige. Le réglage « Pluie, neige et brume » propose Aucune,
+  Légères (au départ) ou Fortes. Rien ne tombe sur une case cachée ni sous terre,
+  et tout s’éclaircit autour du héros. Le sol sous l’eau du bord est aussi plus
+  net.

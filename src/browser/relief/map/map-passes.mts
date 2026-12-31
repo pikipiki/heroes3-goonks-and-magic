@@ -14,6 +14,7 @@ import {
   THING_SHADOW_SHADER,
 } from './shaders/map-thing-shaders.mjs'
 import { createSmokePass } from './smoke-pass.mjs'
+import { createWeatherPass } from './weather-pass.mjs'
 import type { ReliefGraphics } from '../contracts/graphics.types.mjs'
 import type { DrawMap, MapDrawing, MapPictures } from './map-passes.types.mjs'
 
@@ -31,6 +32,7 @@ export function createMapPasses(
   const bindings = createMapBindings(context, pictures)
   const { start, useSprites, useGround, useShade } = bindings
   const smoke = createSmokePass(context, bindings)
+  const drawWeather = createWeatherPass(context, bindings)
 
   function drawShadows(drawing: MapDrawing): void {
     drawInto(context, drawing.shade)
@@ -85,5 +87,6 @@ export function createMapPasses(
     drawMist(drawing)
     drawStanding(drawing)
     smoke.draw(drawing)
+    drawWeather(drawing)
   }
 }

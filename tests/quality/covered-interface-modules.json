@@ -632,6 +632,7 @@
   "generated/web/relief/map/shaders/map-smoke-shaders.mjs",
   "generated/web/relief/map/shaders/map-thing-shaders.mjs",
   "generated/web/relief/map/shaders/map-water.mjs",
+  "generated/web/relief/map/shaders/map-weather-shader.mjs",
   "generated/web/relief/map/smoke-pass.mjs",
   "generated/web/relief/map/sprite-atlas.mjs",
   "generated/web/relief/map/sprite-shape.mjs",
@@ -639,6 +640,7 @@
   "generated/web/relief/map/tile-picture.mjs",
   "generated/web/relief/map/volcanoes.mjs",
   "generated/web/relief/map/water-depth.mjs",
+  "generated/web/relief/map/weather-pass.mjs",
   "generated/web/shown-map-relief.mjs",
   "generated/web/relief/graphics/sprite-list.mjs"
 ]

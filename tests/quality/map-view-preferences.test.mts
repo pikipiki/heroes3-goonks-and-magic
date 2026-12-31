@@ -29,21 +29,22 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-it('starts with clouds, a low view and gentle waves', () => {
+it('starts with clouds, a low view, gentle waves and light weather', () => {
   expect(mapViewPreferences(memory())).toEqual({
     mist: 'clouds',
     tilt: 'low',
     waves: 'gentle',
+    weather: 'light',
   })
 })
 
 const CHOICES: readonly MapViewPreferences[] = [
-  { mist: 'black', tilt: 'middle', waves: 'calm' },
-  { mist: 'starfield', tilt: 'high', waves: 'strong' },
+  { mist: 'black', tilt: 'middle', waves: 'calm', weather: 'off' },
+  { mist: 'starfield', tilt: 'high', waves: 'strong', weather: 'strong' },
 ]
 
 it.each(CHOICES)(
-  'remembers $mist, $tilt and $waves, and tells the game',
+  'remembers $mist, $tilt, $waves and $weather, and tells the game',
   (choice) => {
     const announce = vi.fn<(event: Event) => boolean>()
 

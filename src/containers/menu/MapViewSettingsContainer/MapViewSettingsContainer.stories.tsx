@@ -47,6 +47,11 @@ export const Usual: Story = {
 }
 
 export const Starfield: Story = {
-  beforeEach: startWith({ mist: 'starfield', tilt: 'high', waves: 'strong' }),
+  beforeEach: startWith({
+    mist: 'starfield',
+    tilt: 'high',
+    waves: 'strong',
+    weather: 'off',
+  }),
   play: playStarfield,
 }

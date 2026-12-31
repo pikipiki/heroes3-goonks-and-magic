@@ -68,7 +68,7 @@ void main() {
   vec3 light = u_shadeColour.rgb * (1. - shade * .3) + u_sunColour.rgb * sun + lamp;
   vec4 tiles = shoreTiles(ground);
   vec3 colour = raw * light;
-  float water = smoothstep(.16, .4, tiles.g) * waterIn(paint);
+  float water = smoothstep(.08, .24, tiles.g) * waterIn(paint);
   if (water > .01) colour = mix(colour, waterAt(ground, tiles, sun, lamp), water);
   float ember = tiles.b * smoothstep(.35, .7, paint.r - paint.b);
   float heat = texture(u_noise, ground / 170. + TIME * .012).b;

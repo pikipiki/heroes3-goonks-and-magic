@@ -24022,5 +24022,32 @@
     "evidence": "tests/quality/relief-*.test.mts",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "generated/web/relief/map/shaders/map-weather-shader.mjs": {
+    "evidence": "src/browser/relief/map/shaders/map-weather-shader.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/map/weather-pass.mjs": {
+    "evidence": "src/browser/relief/map/weather-pass.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/map/shaders/map-weather-shader.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/map/weather-pass.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "tests/quality/relief-map-weather.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   }
 }
