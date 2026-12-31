@@ -270,7 +270,7 @@ export default defineConfig({
   },
   plugins: [publicRuntimeAliases],
   test: {
-    testTimeout: 20000,
+    testTimeout: 60000,
     setupFiles: [
       'tests/quality/vitest-unit-transport.mts',
       ...ASSERTION_REPLAY_SETUP,

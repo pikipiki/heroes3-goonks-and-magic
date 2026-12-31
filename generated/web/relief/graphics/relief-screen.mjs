@@ -2,6 +2,8 @@ import { canShowRelief } from './device-support.mjs'
 import { watchDevice } from './device-watch.mjs'
 import { createGraphics, openContext, readAbilities } from './graphics.mjs'
 import { createReliefDisplay } from './relief-display.mjs'
+import { knownQuality } from './known-quality.mjs'
+import { linkPrograms } from './programs.mjs'
 import { createReliefPresence } from './relief-presence.mjs'
 import { choiceAfterLoss } from './restart-policy.mjs'
 function createCanvas() {
@@ -10,15 +12,23 @@ function createCanvas() {
   canvas.setAttribute('aria-hidden', 'true')
   return canvas
 }
+function release(context) {
+  if (context.isContextLost()) {
+    knownQuality.lighten()
+  } else {
+    context.getExtension('WEBGL_lose_context')?.loseContext()
+  }
+}
 function runScreen(options, canvas, context) {
   const { host, prepare, onShown, onLeave } = options
   const listeners = new AbortController()
   const { signal } = listeners
-  let quality = options.quality
+  const { quality } = options
   let losses = 0
   function close() {
     listeners.abort()
     display.hide()
+    release(context)
   }
   function leave(reason) {
     close()
@@ -28,6 +38,7 @@ function runScreen(options, canvas, context) {
     const startedAfter = losses
     try {
       const painter = await prepare(createGraphics(context))
+      await linkPrograms(context)
       if (startedAfter === losses && !signal.aborted) {
         presence.accept(painter)
       }
@@ -43,11 +54,13 @@ function runScreen(options, canvas, context) {
     losses += 1
     presence.forget()
     const choice = choiceAfterLoss(losses)
-    if (choice === 'give-up') {
+    if (choice === 'give-up' || presence.isResting()) {
       leave('lost')
       return
     }
-    quality = choice === 'restart-light' ? 'light' : quality
+    if (choice === 'restart-light') {
+      knownQuality.lighten()
+    }
     display.hide()
   }
   function onRestored() {
@@ -68,15 +81,11 @@ function runScreen(options, canvas, context) {
     onSize,
     onVisible,
   })
-  function onSlow() {
-    leave('slow')
-  }
   const display = createReliefDisplay({
     canvas,
     host,
     readGravity,
     onShown,
-    onSlow,
   })
   function show(painter) {
     display.show(painter, quality)

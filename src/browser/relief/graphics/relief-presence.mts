@@ -30,6 +30,10 @@ export function createReliefPresence({
     return ready !== undefined
   }
 
+  function isResting(): boolean {
+    return !isAwake
+  }
+
   function wake(): void {
     if (!isAwake) {
       isAwake = true
@@ -42,5 +46,5 @@ export function createReliefPresence({
     hide()
   }
 
-  return { accept, forget, isReady, wake, rest }
+  return { accept, forget, isReady, isResting, wake, rest }
 }

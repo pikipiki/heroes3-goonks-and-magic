@@ -31,7 +31,7 @@ export interface TiltState {
 }
 
 export interface QualityState {
-  readonly quality: ReliefQuality | 'stop'
+  readonly quality: ReliefQuality
   readonly scale: number
   readonly slowReadings: number
   readonly firstSlowRate: number | undefined

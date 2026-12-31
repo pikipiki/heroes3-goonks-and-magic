@@ -14,4 +14,5 @@ export type ReliefPresence = Pick<
 > & {
   readonly accept: (painter: ReliefPainter) => void
   readonly forget: () => void
+  readonly isResting: () => boolean
 }

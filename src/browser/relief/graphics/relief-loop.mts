@@ -1,6 +1,7 @@
-import { chooseQuality, START_QUALITY } from '../maths/quality-choice.mjs'
+import { chooseQuality } from '../maths/quality-choice.mjs'
 import { pushTilt, START_TILT, stepTilt } from '../maths/tilt.mjs'
 import { countPicture, startCount } from './frame-rate.mjs'
+import { knownQuality } from './known-quality.mjs'
 import type { ScreenPoint } from '../contracts/relief.types.mjs'
 import type {
   ReliefLoop,
@@ -16,33 +17,25 @@ export function startReliefLoop({
   readGravity,
   resize,
   paint,
-  leave,
 }: ReliefLoopOptions): ReliefLoop {
-  let state = { ...START_QUALITY, quality: firstQuality }
+  let state = knownQuality.start(firstQuality)
   let tilt = START_TILT
   let previous = frames.now()
   let count = startCount(previous)
   let time = 0
   let request = 0
 
-  function adapt(rate: number): boolean {
-    const { quality, ...choice } = chooseQuality(state, rate)
+  function adapt(rate: number): void {
+    const next = chooseQuality(state, rate)
+    const { quality, scale } = next
+    const isResized = quality !== state.quality || scale !== state.scale
 
-    if (quality === 'stop') {
-      leave()
-
-      return false
-    }
-
-    const isResized = quality !== state.quality || choice.scale !== state.scale
-
-    state = { ...choice, quality }
+    state = next
+    knownQuality.learn(next)
 
     if (isResized) {
-      resize({ quality, scale: choice.scale })
+      resize({ quality, scale })
     }
-
-    return true
   }
 
   function draw(moment: number): void {
@@ -54,8 +47,8 @@ export function startReliefLoop({
     count = reading.count
     time += elapsed
 
-    if (reading.rate !== undefined && !adapt(reading.rate)) {
-      return
+    if (reading.rate !== undefined) {
+      adapt(reading.rate)
     }
 
     tilt = stepTilt(tilt, readGravity(), elapsed)

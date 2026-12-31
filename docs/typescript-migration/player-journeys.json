@@ -2626,6 +2626,7 @@
         "web/town-portrait-sites.mjs",
         "web/town-relief.mjs",
         "web/relief-host.mjs",
+        "web/relief-return.mjs",
         "web/hero-transition.mjs",
         "web/town-services.mjs",
         "web/town-action-icons.mjs"

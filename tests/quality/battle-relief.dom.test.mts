@@ -295,3 +295,26 @@ it('loads the shipped 3D battle by itself', async () => {
     expect(openShippedBattle).toHaveBeenCalledOnce()
   })
 })
+
+it('opens the 3D field again when a lost picture does not return', async () => {
+  const { view, relief, close, load, ready } = openRelief()
+  const clock = vi.spyOn(performance, 'now').mockReturnValue(100_000)
+
+  relief.follow(view)
+
+  const { onShown } = await ready()
+
+  onShown(true)
+  relief.follow(view)
+  onShown(false)
+  clock.mockReturnValue(101_500)
+
+  expect(relief.follow(view)).toEqual({ view: 'loading' })
+  expect(close).toHaveBeenCalledOnce()
+  expect(load).toHaveBeenCalledOnce()
+
+  clock.mockReturnValue(102_600)
+  relief.follow(view)
+
+  expect(load).toHaveBeenCalledTimes(2)
+})

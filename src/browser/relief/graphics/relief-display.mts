@@ -3,6 +3,7 @@ import { startReliefLoop } from './relief-loop.mjs'
 import type { ReliefQuality, ScreenPoint } from '../contracts/relief.types.mjs'
 import type { ActiveDisplay } from './relief-display.types.mjs'
 import type {
+  PixelSize,
   ReliefDisplay,
   ReliefDisplayOptions,
   ReliefFrames,
@@ -28,12 +29,13 @@ const BROWSER_FRAMES: ReliefFrames = {
   now: readClock,
 }
 
+const NO_PICTURE: PixelSize = { width: 1, height: 1 }
+
 export function createReliefDisplay({
   canvas,
   host,
   readGravity,
   onShown,
-  onSlow,
 }: ReliefDisplayOptions): ReliefDisplay {
   let active: ActiveDisplay | undefined
   let sized: SizedQuality = { quality: 'light', scale: 1 }
@@ -49,8 +51,18 @@ export function createReliefDisplay({
     painter.resize(sizes.scene, next.quality)
   }
 
+  function shrink(painter: ReliefPainter): void {
+    canvas.width = 1
+    canvas.height = 1
+    painter.resize(NO_PICTURE, 'light')
+  }
+
   function hide(): void {
-    active?.loop.stop()
+    if (active) {
+      active.loop.stop()
+      shrink(active.painter)
+    }
+
     active = undefined
     canvas.remove()
     onShown(false)
@@ -68,7 +80,6 @@ export function createReliefDisplay({
       readGravity,
       resize,
       paint: painter.paint,
-      leave: onSlow,
     })
 
     active = { painter, loop }

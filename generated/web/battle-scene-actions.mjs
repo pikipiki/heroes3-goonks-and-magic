@@ -1,7 +1,10 @@
 import { contextualBattleAction } from './battle-action.mjs'
+import { battleAim } from './battle-aim.mjs'
 import { canInspectBattle } from './battle-inspection.mjs'
-import { translate } from './i18n.mjs'
-import { canCancelSpell } from './spell-targeting.mjs'
+import { spellOneClick } from './battle-preferences.mjs'
+import { getLanguage, translate } from './i18n.mjs'
+import { canCancelSpell, spellTargetCell } from './spell-targeting.mjs'
+import { readMessage } from './ui/mui-runtime.mjs'
 export function tacticActions({ capabilities, selectedPoint, wording }) {
   const finished = !capabilities.endTactics
   return [
@@ -53,8 +56,31 @@ function cannotCast({ state, capabilities, spellPending }) {
     state.heroCanCast === false
   )
 }
+function spellActions(view) {
+  const { state, selectedPoint, spellPending } = view
+  const cell = selectedPoint && spellTargetCell(state, selectedPoint)
+  const isReady = cell?.spellTarget === true && !spellPending
+  const targets = {
+    action: 'targets',
+    label: readMessage('battleAim.targets', getLanguage()),
+    disabled: spellPending,
+  }
+  const confirm = {
+    action: 'battle-spell-confirm',
+    label: readMessage('battleAim.confirm', getLanguage()),
+    disabled: !isReady,
+  }
+  return [mainAction(view), targets, confirm]
+}
+function keepLanguage(button) {
+  return { ...button, keepLanguage: true }
+}
 export function battleActions(view) {
   const { state, capabilities, spellPending, wording } = view
+  const isAimed = battleAim.isShown() && !spellOneClick()
+  if (isAimed && canCancelSpell(state)) {
+    return spellActions(view).map(keepLanguage)
+  }
   const waited = state.canWait === false
   const cannotHold =
     !(capabilities.combatReady || capabilities.targeting) || spellPending
@@ -88,5 +114,5 @@ export function battleActions(view) {
       disabled: !canInspectBattle(state),
     },
   ]
-  return buttons.map((button) => ({ ...button, keepLanguage: true }))
+  return buttons.map(keepLanguage)
 }

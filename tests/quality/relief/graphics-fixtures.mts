@@ -22,7 +22,9 @@ function refuse(): boolean {
 }
 
 function describeExtension(): object {
-  return {}
+  const loseContext = vi.fn()
+
+  return { loseContext }
 }
 
 function largestTexture(): number {

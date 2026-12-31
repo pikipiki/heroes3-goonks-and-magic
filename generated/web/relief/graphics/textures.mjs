@@ -88,8 +88,18 @@ export function deleteTarget(context, { texture, frame, depth }) {
 }
 export function drawInto(context, target) {
   const { width, height } = target ?? context.canvas
-  context.bindFramebuffer(context.FRAMEBUFFER, target?.frame ?? null)
+  const { FRAMEBUFFER, COLOR, COLOR_ATTACHMENT0 } = context
+  const replaced = target ? COLOR_ATTACHMENT0 : COLOR
+  context.bindFramebuffer(FRAMEBUFFER, target?.frame ?? null)
+  context.invalidateFramebuffer(FRAMEBUFFER, [replaced])
   context.viewport(0, 0, width, height)
+}
+export function dropDepth(context, { frame, depth }) {
+  if (depth) {
+    const { FRAMEBUFFER, DEPTH_ATTACHMENT } = context
+    context.bindFramebuffer(FRAMEBUFFER, frame)
+    context.invalidateFramebuffer(FRAMEBUFFER, [DEPTH_ATTACHMENT])
+  }
 }
 export function readPicture(context, { locate }, name, unit, texture) {
   context.activeTexture(context.TEXTURE0 + unit)

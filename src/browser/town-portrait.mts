@@ -20,7 +20,7 @@ import type {
   TownIdentity,
   TownPortraitPaintContext,
 } from './town-portrait.types.mts'
-import type { TownOpening } from './town-relief.types.mjs'
+import type { TownOpening, TownReliefLife } from './town-relief.types.mjs'
 
 export { eighthTownRecruitment } from './town-portrait-labels.mjs'
 export {
@@ -239,10 +239,21 @@ function isTownReady(
   return settled(background) && artwork.every(({ picture }) => settled(picture))
 }
 
-function openEarly({ mode }: TownState, openTown?: () => void): void {
+function followMode(
+  { mode }: TownState,
+  { warm, close }: TownReliefLife,
+  enabled: boolean,
+): void {
   if (mode === 'map') {
     battleRelief.openEarly()
-    openTown?.()
+  }
+
+  if (mode === 'map' && enabled) {
+    warm()
+  }
+
+  if (mode === 'battle') {
+    close()
   }
 }
 
@@ -276,7 +287,7 @@ export function createTownPortrait(options: TownPortraitOptions) {
   return {
     prepare(state: TownState, enabled = true) {
       const faction = portraitTownFaction(state)
-      openEarly(state, enabled ? relief.warm : undefined)
+      followMode(state, relief, enabled)
 
       if (!enabled || state.mode !== 'town' || !faction) return true
 

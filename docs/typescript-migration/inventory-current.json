@@ -27880,5 +27880,32 @@
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
+  },
+  "generated/web/relief-return.mjs": {
+    "evidence": "src/browser/relief-return.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/graphics/known-quality.mjs": {
+    "evidence": "src/browser/relief/graphics/known-quality.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief-return.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-spells.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/graphics/known-quality.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-spells.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "tests/quality/relief-return.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   }
 }

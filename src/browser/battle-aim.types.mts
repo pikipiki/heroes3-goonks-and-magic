@@ -43,6 +43,8 @@ export interface BattleAimTool {
   ) => BattleAim | undefined
   readonly rest: () => void
   readonly isShown: () => boolean
+  readonly isAimedAt: (point: BattlePoint) => boolean
+  readonly keepAimed: (point: BattlePoint) => BattlePoint
   readonly choose: (
     state: BattleState,
     point: BattlePoint,

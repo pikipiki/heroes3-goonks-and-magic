@@ -8,6 +8,7 @@ import {
   createTarget,
   deleteTarget,
   drawInto,
+  dropDepth,
   readPicture,
 } from './textures.mjs'
 const SOFT_REDUCTION = 4
@@ -122,6 +123,7 @@ export function createFinish(graphics) {
   }
   return (targets, look) => {
     const { scene, soft, spare, nearHalo, nearSpare } = targets
+    dropDepth(context, scene)
     context.disable(context.BLEND)
     blur(scene, spare, soft, FIRST_BLUR)
     if (targets.rays) {

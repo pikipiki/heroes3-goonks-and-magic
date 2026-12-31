@@ -67,7 +67,16 @@ const spellPresses = (options: BattlePressOptions): PressTable => {
     order(send)
   }
 
+  function confirmSpell(): void {
+    const point = options.getSelected()
+
+    if (point && canCancelSpell(getState())) {
+      options.choosePoint(point)
+    }
+  }
+
   return {
+    'battle-spell-confirm': confirmSpell,
     'battle-magic': () => {
       const state = getState()
       if (canCancelSpell(state)) options.cancelSpell()

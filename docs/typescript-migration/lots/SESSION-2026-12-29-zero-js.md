@@ -4946,3 +4946,35 @@ Demande de Franky du 31 décembre, 18 h 40 UTC : la 3D doit suivre les réglages
 - Le premier contrôle sur GitHub (`937016f16`) s'est arrêté sur `deepseek-mechanical-hints`, un test sans rapport avec la 3D qui a dépassé 20 secondes.
 - Reste : contrôle complet sur GitHub, publication.
 - [Contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53031749369) sur `165b9f090`, couverture épinglée. Il couvre aussi les sorts en volume et l'écran noir. Reste : publication et vérification en ligne.
+
+Sorts en volume, écran noir et clics publiés : [Pages verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53034617331) sur `6df0c38fd`, 762 fichiers servis identiques. Combat 3D vu sur le site en ligne, sans écran vide. Essai iPhone simulé : [exécution](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53037858940). Un essai sur le site doit autoriser le service worker, sinon le jeu ne démarre pas. Reste : avis de Franky sur un vrai P30 Pro.
+
+## Sorts bloqués en 3D
+
+Signalé par Franky le 31 décembre à 21 h 31 UTC : le deuxième toucher sur l'ennemi ne lançait aucun sort, et il manquait un bouton pour confirmer.
+
+- Cause : le deuxième toucher était comparé à `previous`, vide pendant la visée d'un sort. Le sort restait donc au premier toucher. L'attaque d'un rempart avait le même défaut.
+- `battle-point-choice.mts` compare maintenant au point affiché par `battle-aim.mts` (`isAimedAt`, `keepAimed`). Un doigt posé un peu à côté garde la cible visée.
+- Pendant la visée en deux touchers, la barre montre « Annuler le sort », « Cibles » et « Confirmer » à la place de « Plus ». « Confirmer » reste grisé sans cible.
+- Vu dans le vrai jeu, en portrait : Boule de feu lancée au deuxième toucher, puis par « Confirmer ». Mana de 900 à 885, pertes ennemies affichées.
+- Reste : contrôle complet sur GitHub, publication. Puis la carte vide après une perte de mémoire graphique, les ralentissements sur P30 Pro et le retour en 2D.
+
+La visée d'une autre cible pendant un sort est aussi couverte par un test.
+
+## Carte vide, ralentissements et retour en 2D
+
+Signalé par Franky le 31 décembre à 21 h 31 UTC, sur Huawei P30 Pro et sur iPhone.
+
+- Cause de la carte vide, reproduite dans le vrai jeu : le téléphone retire la mémoire graphique et ne la rend pas. La 3D et la 2D disparaissent ensemble.
+- `relief-return.mts` : une vue perdue depuis plus de 1,2 seconde est fermée puis rouverte seule, avec une attente qui double et six essais au plus.
+- La vue de la ville (109 Mo) est fermée pendant un combat. Une vue cachée réduit ses images à un point.
+- La 3D ne revient plus en 2D parce que l'appareil est lent : elle baisse sa finesse, plus vite, et garde ce réglage d'un écran à l'autre (`known-quality.mts`).
+- Les programmes de dessin se préparent sans bloquer la page quand le navigateur le permet. Les images intermédiaires inutiles ne sont plus relues ni enregistrées par la carte graphique.
+- `ui/battle-controls.mts` est lié aux témoins du moteur : le premier contrôle l'a signalé, il est revenu à son contenu publié.
+- Vu dans le vrai jeu local : sort lancé, victoire, retour sur la carte 3D, ville 3D, et carte 3D revenue seule après une perte définitive.
+- Limite : aucun P30 Pro réel ici. La fluidité sur ce téléphone reste à confirmer par Franky.
+- Reste : contrôle complet sur GitHub, publication, vérification en ligne.
+
+Le contrôle de `00fce9531` s'est arrêté sur `infer-mechanical-assignments` et `infer-mechanical-type-imports`, sans rapport avec la 3D. Sur GitHub, avec la mesure de couverture, chacun de leurs tests prend 16 à 22 secondes pour une limite de 20. Le délai de sécurité de Vitest passe à 60 secondes. Aucune assertion ne change.
+
+[Contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53050555215) sur `a85087377`, couverture épinglée. Une comparaison d'écrans figée sur un téléchargement de GitHub a été relancée seule. Reste : publication et vérification en ligne.

@@ -135,6 +135,7 @@ export function createTownRelief({ root, measure, load = loadTowns }) {
     warm,
     prepare,
     release: host.rest,
+    close: host.close,
     follow,
   }
 }
