@@ -18,9 +18,9 @@ avec le paquet 18260904642 et le pilote du commit publié.
 
 ## Préparation en cours
 
-Sur `migration/p08-p09-apres-148-261230`, 101 conversions laissent
-649 fichiers actifs. Les 63 suites Vitest conservent 337 cas et
-1 830 assertions. Cinq outils de test partagés sont aussi convertis.
+Sur `migration/p08-p09-apres-148-261230`, 111 conversions laissent
+639 fichiers actifs. Les 64 suites Vitest conservent 348 cas et
+1 870 assertions. Six outils de test partagés sont aussi convertis.
 Les dix-sept suites Node conservent 72 cas et 7 386 assertions.
 Les six premiers modules navigateur conservent 60 scénarios
 de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
@@ -32,33 +32,32 @@ conservent 2 276 assertions sur Chromium et WebKit. Les parcours tactiles
 et le retour des sélecteurs en conservent 220. Le parcours de stockage
 conserve 37 assertions et une couverture Chromium identique.
 Les neuf suites du double d’équipement conservent 37 cas et 291 assertions.
-Les 788 tests Vitest ciblés,
+Les routes de la matrice conservent quatre captures et le menu de
+lancement six tests avec onze assertions. Les seize compositions de
+dialogues conservent 1 468 assertions. Les contrôles après réveil
+en conservent 472 sur cinq tailles dans Chromium et WebKit.
+Les trois parcours natifs du menu, du joueur sans héros et des archers
+hypnotisés conservent 50 assertions sur les deux navigateurs.
+Le tour à deux et les réglages de combat conservent 28 assertions Node
+et huit assertions Playwright. Les six suites de variantes d’équipement
+conservent 37 tests et 251 assertions.
+Les 803 tests Vitest ciblés,
 les compilations strictes, le lint et le transfert de style
 passent. Poursuivre les anciens tests. La 3D reste chez Claude.
 
-Reprendre au commit `d8ce8e478` de la branche de préparation.
-Le groupe 7 est intégré dans 712490b54 avec 14 tests et 67 assertions.
-Le groupe 8 a validé 2 suites sur 20. Les trois passages 52845851933,
-52849597123 et 52853475184 ont ajouté respectivement 1, 0 et 1 suite.
-Les tests split-button-opening-touch et ui-navigation-dock conservent
-8 cas et 34 assertions. Aucun changement de SplitButton. La vérification
-native source127 passe. Parmi les 18 refus, 8 blocages déclarés, 4 écarts
-de structure, 3 réponses tronquées, 2 refus TypeScript et lint, 1 refus
-lint seul. Ne pas renvoyer ces offres.
+Reprendre au commit `b43ff3291` de la branche de préparation.
 
-Le groupe 9 (52857272790) réunit les 16 derniers tests admissibles
-encore inédits de cette sélection. Référence vérifiée de 105 tests et
-679 assertions. Le pilote attend au plus 80 minutes si le registre est
-occupé, avec une lecture par minute. La clôture au coût complet reste
-réservée aux expirations de plus d’une heure. Attendre les résultats
-enregistrés et vérifier les empreintes avant intégration.
-
-Le double des commandes de troupe utilise les types des écrans et
-les entrées partielles de test. La déclaration d’origine est toujours
-requise par deepseek-reference-signatures. Ne pas la supprimer.
-Les contrôles sur les deux premières cases de troupe précèdent les lectures.
-Les 1 063 preuves gelées restent intactes. Poursuivre les tests P08/P09
-avant la qualification groupée, Pages et Safari.
+Le groupe 9 a épuisé les 16 derniers tests Vitest admissibles et inédits
+de la sélection courante. Sur les 105 cas et 679 assertions de référence,
+une suite a été acceptée, browser-modules, avec 11 cas et 40 assertions.
+Les envois 52857272790, 52860060949 et 52863327053 ont validé respectivement
+0, 1 et 0 fichier. Les 15 reports se répartissent en 6 réponses tronquées,
+5 blocages déclarés, 2 écarts de structure et 2 refus ESLint. Les trois
+reçus sont enregistrés. Ne pas relancer ces envois. Le pilote local a fini
+normalement. Conserver la lecture du registre chaque minute pendant
+80 minutes et la clôture au coût complet après plus d’une heure d’expiration.
+Préparer une nouvelle sélection sur les contrats communs sans rejouer les
+offres déjà closes. Aucun changement de registre ou de workflow.
 
 ## Reprise immédiate de P09
 

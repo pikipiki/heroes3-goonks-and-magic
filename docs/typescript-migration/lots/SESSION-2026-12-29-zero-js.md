@@ -2800,3 +2800,147 @@ Les 1 063 preuves gelées restent intactes. Poursuivre les tests P08/P09
 avant la qualification groupée, Pages et Safari.
 
 Reprendre au commit `d8ce8e478` de la branche de préparation.
+
+## P08/P09 — Routes de la matrice, dialogues et réveil mobile
+
+Sur `migration/p08-p09-apres-148-261230`, 104 conversions laissent
+646 fichiers actifs. Les 63 suites Vitest conservent 337 cas et
+1 830 assertions. Cinq outils de test partagés sont aussi convertis.
+Les dix-sept suites Node conservent 72 cas et 7 386 assertions.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre modules suivants
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. La galerie, le dialogue et les deux parcours de construction
+conservent 2 276 assertions sur Chromium et WebKit. Les parcours tactiles
+et le retour des sélecteurs en conservent 220. Le parcours de stockage
+conserve 37 assertions et une couverture Chromium identique.
+Les neuf suites du double d’équipement conservent 37 cas et 291 assertions.
+Les routes de la matrice conservent quatre captures et le menu de
+lancement six tests avec onze assertions. Les seize compositions de
+dialogues conservent 1 468 assertions. Les contrôles après réveil
+en conservent 472 sur cinq tailles dans Chromium et WebKit.
+Les 788 tests Vitest ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Les quatre cas setup en 568 × 280 ont les mêmes images et les mêmes
+quatre assertions en français et anglais. Le premier passage G2 a
+détecté l’ancien chemin dans la liste des dépendances de la matrice.
+Le module et son fichier de types sont désormais suivis ensemble.
+Le test gelé modal-boundary-e2e charge le module typé par le résolveur
+existant. Les seize comparaisons passent avec trois pixels tolérés au
+total. Les cas de réveil couvrent la taverne, le coffre, le commandant
+et le menu. Les trois diagnostics de lisibilité du module de dialogue
+sont transférés à nombre constant. Aucun changement de seuil.
+
+Le groupe 9 a enregistré les seize offres de 52857272790. La revue
+locale a d’abord échoué pendant le renommage du module de dialogue.
+L’index et l’inventaire concordent à nouveau. Reprise depuis les offres
+sans nouvel envoi initial. Dix blocages déclarés et six écarts de
+structure, zéro accepté au premier passage. La première correction
+est 52860060949. Vérifier les reçus du pilote avant toute relance.
+
+Deux points à reprendre. Le parcours JavaScript mobile-upgrade-e2e
+échoue déjà sur la commande 95 avec trois zéros supplémentaires.
+Ne pas changer la valeur attendue. La conversion du contrôle du code
+des parties a passé 80 comparaisons et 880 assertions identiques,
+mais le changement d’import du comparateur invalide la mesure native
+51939327140. Garder la version d’origine jusqu’à une nouvelle mesure
+authentifiée. Brouillon et preuves locales dans `/private/tmp/goonk-hostlib31-4y1qVI`.
+Poursuivre les ports avant qualification, Pages et Safari.
+
+## 31 décembre 2026 — P08/P09, trois parcours moteur
+
+Sur `migration/p08-p09-apres-148-261230`, 107 conversions laissent
+643 fichiers actifs. Les 63 suites Vitest conservent 337 cas et
+1 830 assertions. Cinq outils de test partagés sont aussi convertis.
+Les dix-sept suites Node conservent 72 cas et 7 386 assertions.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre modules suivants
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. La galerie, le dialogue et les deux parcours de construction
+conservent 2 276 assertions sur Chromium et WebKit. Les parcours tactiles
+et le retour des sélecteurs en conservent 220. Le parcours de stockage
+conserve 37 assertions et une couverture Chromium identique.
+Les neuf suites du double d’équipement conservent 37 cas et 291 assertions.
+Les routes de la matrice conservent quatre captures et le menu de
+lancement six tests avec onze assertions. Les seize compositions de
+dialogues conservent 1 468 assertions. Les contrôles après réveil
+en conservent 472 sur cinq tailles dans Chromium et WebKit.
+Les trois parcours natifs du menu, du joueur sans héros et des archers
+hypnotisés conservent 50 assertions sur les deux navigateurs.
+Les 792 tests Vitest ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Le menu du jeu et les sauvegardes conservent 40 assertions, le passage
+de tour sans héros en conserve six et le combat partagé quatre. Le moteur
+WebAssembly est celui de la publication. Le site local `ed6958114226d413`
+est commun aux deux relectures et distinct de la publication `8a9def6db2065cbe`.
+Les cinq entrées des listes `services-2`, `online-1` et `combat-2` passent
+aussi via `packaged-checks.sh`. Le contrôle des parcours résout les entrées
+avec le même lanceur que la CI. Trois références du menu ont été actualisées.
+Quatre nouveaux tests couvrent la présence du parcours et trois ruptures du
+lancement. Les quinze lignes, les six branches et les trois fonctions du
+nouveau module sont couvertes. Aucune modification du workflow, des assertions existantes ou
+des 1 063 preuves gelées. Attendre la fin de la correction 52863327053 avant
+de reprendre les résultats du groupe 9, sans nouvel envoi.
+
+## 31 décembre 2026 — P08/P09, groupe 9 et variantes d’équipement
+
+Sur `migration/p08-p09-apres-148-261230`, 111 conversions laissent
+639 fichiers actifs. Les 64 suites Vitest conservent 348 cas et
+1 870 assertions. Six outils de test partagés sont aussi convertis.
+Les dix-sept suites Node conservent 72 cas et 7 386 assertions.
+Les six premiers modules navigateur conservent 60 scénarios
+de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
+de sélection de château conservent les 768 assertions Playwright,
+les requêtes et les 48 paires d’images. Les quatre modules suivants
+couvrent les gestes tactiles, les deux ponts OPFS et le serveur de test
+hors ligne. La galerie, le dialogue et les deux parcours de construction
+conservent 2 276 assertions sur Chromium et WebKit. Les parcours tactiles
+et le retour des sélecteurs en conservent 220. Le parcours de stockage
+conserve 37 assertions et une couverture Chromium identique.
+Les neuf suites du double d’équipement conservent 37 cas et 291 assertions.
+Les routes de la matrice conservent quatre captures et le menu de
+lancement six tests avec onze assertions. Les seize compositions de
+dialogues conservent 1 468 assertions. Les contrôles après réveil
+en conservent 472 sur cinq tailles dans Chromium et WebKit.
+Les trois parcours natifs du menu, du joueur sans héros et des archers
+hypnotisés conservent 50 assertions sur les deux navigateurs.
+Le tour à deux et les réglages de combat conservent 28 assertions Node
+et huit assertions Playwright. Les six suites de variantes d’équipement
+conservent 37 tests et 251 assertions.
+Les 803 tests Vitest ciblés,
+les compilations strictes, le lint et le transfert de style
+passent. Poursuivre les anciens tests. La 3D reste chez Claude.
+
+Le groupe 9 a épuisé les 16 derniers tests Vitest admissibles et inédits
+de la sélection courante. Sur les 105 cas et 679 assertions de référence,
+une suite a été acceptée, browser-modules, avec 11 cas et 40 assertions.
+Les envois 52857272790, 52860060949 et 52863327053 ont validé respectivement
+0, 1 et 0 fichier. Les 15 reports se répartissent en 6 réponses tronquées,
+5 blocages déclarés, 2 écarts de structure et 2 refus ESLint. Les trois
+reçus sont enregistrés. Ne pas relancer ces envois. Le pilote local a fini
+normalement. Conserver la lecture du registre chaque minute pendant
+80 minutes et la clôture au coût complet après plus d’une heure d’expiration.
+Préparer une nouvelle sélection sur les contrats communs sans rejouer les
+offres déjà closes. Aucun changement de registre ou de workflow.
+
+Les deux parcours passent aussi via le lanceur du lot online-1. Les huit
+diagnostics de structure et le diagnostic de nommage reportés sont identiques
+aux diagnostics virtuels des deux prédécesseurs. Les trois types de retour
+manquants du double sont corrigés. Les 1 063 preuves gelées restent intactes.
+La confirmation de renvoi après changement de propriétaire a échoué une
+fois sur l’absence de commande 113, puis a réussi trois fois seule et dans
+les 803 cas avec trois processus Vitest. Cause non établie. Ne pas modifier
+la valeur attendue ni les délais. Poursuivre avec builder-native-e2e,
+dont la référence locale passe sur les deux navigateurs. Vérifier le contrat
+de lecture de la carte et la présence du constructeur dans le rappel.
+Qualification groupée, Pages et Safari restent à faire.
+
+Reprendre au commit `b43ff3291` de la branche de préparation.
