@@ -2323,7 +2323,7 @@
       "count": 2
     }
   },
-  "tests/era-mithril-mine-tiles.test.mjs": {
+  "tests/era-mithril-mine-tiles.test.mts": {
     "id-length": {
       "count": 9
     }
@@ -2653,7 +2653,7 @@
       "count": 2
     }
   },
-  "tests/era-tile-properties.test.mjs": {
+  "tests/era-tile-properties.test.mts": {
     "id-length": {
       "count": 6
     }
@@ -2742,7 +2742,7 @@
       "count": 14
     }
   },
-  "tests/goonk-sounds.test.mjs": {
+  "tests/goonk-sounds.test.mts": {
     "id-length": {
       "count": 4
     }
@@ -9970,7 +9970,7 @@
       "count": 2
     }
   },
-  "tests/era-gameplay-reference.test.mjs": {
+  "tests/era-gameplay-reference.test.mts": {
     "id-length": {
       "count": 2
     }

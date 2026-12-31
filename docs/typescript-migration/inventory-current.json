@@ -23639,5 +23639,78 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Rejeu Node avant et après conversion vers tests/era-source-bank-xp.test.mts."
+  },
+  "tests/goonk-sounds.test.mts": {
+    "evidence": "Rejeu Node, 98 assertions identiques y compris au chargement.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/goonk-sounds.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "a722319d132faa9837a349f2a53309bf778c42951ce35df13aff0adf63bcc4c8",
+      "candidateSha256": "37ba80a34d13328100779073f74aacb29861d08eae7ae3724033a53629a23170",
+      "tests": 2,
+      "assertionTraceSha256": "6d64ffaf58b26157b237310ce9ebbae647020e3f7574f0fea2570cd77f49a6ac"
+    }
+  },
+  "tests/goonk-sounds.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/goonk-sounds.test.mts."
+  },
+  "tests/era-tile-properties.test.mts": {
+    "evidence": "Rejeu Node, 111 assertions identiques y compris au chargement.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-tile-properties.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "c6b2ccdbdefdf3c2be369a2b954cdb1bbc801631468e12ee737ffc4b352b8ac7",
+      "candidateSha256": "880780ade2ec6e22c37af5e2ba6da4d4e2ea2d3c3d3e361892775dbd9dabb134",
+      "tests": 2,
+      "assertionTraceSha256": "42eb82a0ada5424cd03e0efc5cc3bc684f33f9d29a9e598b05b7b63d06ce0259"
+    }
+  },
+  "tests/era-tile-properties.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-tile-properties.test.mts."
+  },
+  "tests/quality/node-content-fixtures.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Contrats des données de créatures et de terrain vérifiés par les suites Node de contenu."
+  },
+  "tests/era-gameplay-reference.test.mts": {
+    "evidence": "Rejeu Node, 22 assertions identiques y compris au chargement.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-gameplay-reference.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "adebba50e964f39fe3b49bf4ad8dc1321484c1241bf26b9aa5f145a945037c06",
+      "candidateSha256": "8269d173297d92e02072582101fd2934370b2d9e147a8a60a7ef46e923c0f025",
+      "tests": 2,
+      "assertionTraceSha256": "61df556d34d63fde67b7f32721fca4841a3f7950797183f21a5439a826737d14"
+    }
+  },
+  "tests/era-gameplay-reference.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-gameplay-reference.test.mts."
+  },
+  "tests/era-mithril-mine-tiles.test.mts": {
+    "evidence": "Rejeu Node, 145 assertions identiques y compris au chargement.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-mithril-mine-tiles.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "e1999cddf07a13cd05ae03a52a5fc9118e4e4fafffaa7375458233d1dc4d5349",
+      "candidateSha256": "f2c349e0db4da1cb1896f26d3625af13faafa8589abc25e36fa372a4a477da28",
+      "tests": 2,
+      "assertionTraceSha256": "a9a99f425c189c90c00e9706b540d2a224f83e981517acf5519a918c9925cd56"
+    }
+  },
+  "tests/era-mithril-mine-tiles.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-mithril-mine-tiles.test.mts."
   }
 }

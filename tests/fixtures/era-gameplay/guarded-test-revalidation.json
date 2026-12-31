@@ -79,5 +79,25 @@
       "strict.default": 79,
       "strict.notEqual": 1
     }
+  },
+  "tests/era-tile-properties.test.mjs": {
+    "sourceSha256": "c6b2ccdbdefdf3c2be369a2b954cdb1bbc801631468e12ee737ffc4b352b8ac7",
+    "targetSha256": "880780ade2ec6e22c37af5e2ba6da4d4e2ea2d3c3d3e361892775dbd9dabb134",
+    "tests": 2,
+    "assertions": {
+      "strict.equal": 86,
+      "strict.deepEqual": 17,
+      "strict.default": 8
+    }
+  },
+  "tests/era-mithril-mine-tiles.test.mjs": {
+    "sourceSha256": "e1999cddf07a13cd05ae03a52a5fc9118e4e4fafffaa7375458233d1dc4d5349",
+    "targetSha256": "f2c349e0db4da1cb1896f26d3625af13faafa8589abc25e36fa372a4a477da28",
+    "tests": 2,
+    "assertions": {
+      "strict.equal": 122,
+      "strict.deepEqual": 14,
+      "strict.default": 9
+    }
   }
 }

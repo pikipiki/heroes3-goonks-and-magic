@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { CONTENT_FIXTURES } from './node-content-fixtures.mts'
 import {
   DAILY_EYES,
   RANGE_EYES,
@@ -228,23 +229,16 @@ const BUNDLED_MAP = z.object({
   }),
   objects: z.array(z.object({ instanceName: z.string(), type: z.string() })),
 })
-const CREATURE_FOCUS = z.object({
-  reference: z.tuple([z.number(), z.number(), z.number(), z.number()]),
-  origin: z.unknown(),
-  centers: z.object({
-    '2': z.array(z.unknown()),
-    '12': z.array(z.unknown()).optional(),
-  }),
+const TILE_PROOF = MAP_VALIDATION.extend({
+  linuxSanitizers: BUILD,
+  reports: z.record(z.string(), NATIVE_CONTROL),
+  legacyProducer: NATIVE_CONTROL,
+  legacyConsumer: NATIVE_CONTROL,
+  regressions: z.record(z.string(), REPORT),
 })
-const XP_SOURCE = z.object({ sourceId: z.number() })
-const XP_SPELL = XP_SOURCE.extend({ spell: z.number() })
-const DWELLING_XP = XP_SPELL.extend({ existingSourceOwner: z.boolean() })
-const BANK_XP = XP_SPELL.extend({ code: z.string(), cacheSlot: z.number() })
 const FIXTURES = {
-  admittedXp: z.object({ rows: z.array(XP_SOURCE) }),
-  bankXp: z.object({ cohortSha256: z.string(), rows: z.array(BANK_XP) }),
-  dwellingXp: z.object({ rows: z.array(DWELLING_XP) }),
-  creatureFocus: z.record(z.string(), CREATURE_FOCUS),
+  ...CONTENT_FIXTURES,
+  tileProof: TILE_PROOF,
   dailyEyes: DAILY_EYES,
   eyesRange: RANGE_EYES,
   dragonDaily: DRAGON_DAILY,
