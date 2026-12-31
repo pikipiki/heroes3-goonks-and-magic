@@ -30,7 +30,7 @@ const TALL_FIELD: FieldSide = {
 const TALL_SIEGE: FieldSide = {
   ...TALL_FIELD,
   turn: 90,
-  upper: 0.24,
+  upper: 0.33,
   corners: [
     [14, 0, 86],
     [14, 0, 566],

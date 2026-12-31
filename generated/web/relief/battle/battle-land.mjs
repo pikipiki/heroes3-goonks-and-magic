@@ -13,7 +13,7 @@ const NEARNESS = 1.25
 const HALF_VIEW = 1.9
 const WIDE_VIEW = -Math.PI / 2
 const ROOM_SHARE = 0.5
-const FORT_AREA = { x: 400, y: -110, w: 830, h: 860 }
+const FORT_AREA = { x: 400, y: 20, w: 620, h: 610 }
 const RINGS = [
   ['cliffs', { nearest: 1.95, farthest: 2.9, room: 260 }],
   ['oaks', { nearest: 1.42, farthest: 2.75, room: 104 }],

@@ -3966,6 +3966,7 @@ paysage.
   le champ reste visible. Un volume placé devant une troupe active s’efface.
 - Le terrain est « herbe » tant que le moteur n’envoie pas le nom du champ de
   bataille. Ce nom arrive avec le lot des obstacles en relief.
+- Sièges en portrait : même décor autour des murs, avec l’horizon visible.
 - Contrôles locaux : style, types, tests et couverture des modules touchés.
 - Reste : essai dans de vraies parties, puis contrôle complet et pull request.
 - Aucune publication sur `main` avant celle du lot de migration de Codex, à la

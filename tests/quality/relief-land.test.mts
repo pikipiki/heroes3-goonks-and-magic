@@ -42,7 +42,7 @@ const KINDS: readonly LandKind[] = [
   'lava',
 ]
 const NUMBERS_PER_POINT = BYTES_PER_POINT / 4
-const FORT = { left: 400, right: 1230 }
+const FORT = { left: 400, right: 1020 }
 const lightAt: (hour: number, land?: LandKind, isSiege?: boolean) => DayLight =
   battleLightAt
 const OPEN = { isSiege: false, isWide: false, share: 0.3 }
