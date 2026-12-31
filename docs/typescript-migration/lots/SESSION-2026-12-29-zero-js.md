@@ -3258,6 +3258,49 @@ Reprendre au commit `0ea420c5c` de la branche de préparation.
 
 ## Qualification des 150 conversions du 31 décembre
 
+## Lot suivant du 31 décembre — 16 conversions enregistrées
+
+Le commit `faddacb444a24412ec0233ed3cf9ce4c233162e9` est poussé sur
+`migration/p08-p09-apres-qualification-150-261231`, après la qualification
+des 150 conversions de `3f782cffc`. Les neuf conversions mentionnées
+dans la préparation précédente sont incluses une seule fois.
+Les 16 paires contrôlées laissent 584 fichiers actifs, soit 37 sources,
+68 outils, 468 tests et 11 prototypes. Les 1 063 preuves gelées restent
+intactes. Les 27 suites ciblées passent avec 276 tests. Les huit suites
+Vitest converties conservent 39 cas et 215 assertions, les six suites
+Node 14 cas et 1 658 assertions. Le parcours des sélecteurs du salon
+conserve 1 792 assertions. L’outil de fusion de couverture garde son
+code exécutable. Les deux fichiers du jeu touchés donnent un JavaScript
+identique. Les contrôles stricts, le format, le lint et le transfert de
+style sont verts. Les références du test de géométrie tactile dans les
+parcours ont été corrigées. Le contrôle des clés couvre aussi le décalage
+d’un octet de contrôle des campagnes H3C, avec les quatre mesures à 100 %.
+
+Poursuivre depuis ce commit. Les 16 conversions doivent encore rejoindre
+une qualification groupée avant publication et Safari. Les limites de
+taille bloquent les tests des règles de qualification, des rapports ERA
+et de la construction du site. Conserver les essais séparément. Pages
+reste soumis à la contrainte de référence de couverture décrite plus bas.
+Ne modifier aucun workflow ni le registre. Ne pas déployer le relais Node.
+La 3D reste indépendante.
+
+DeepSeek navigateur 02 est clos. Le classement 52906554381 a réussi
+après une heure d’expiration. Le pilote a observé le registre libre
+et enregistré 1 fichier retenu sur 20, déjà inclus dans ce lot.
+Les 19 autres sont différés sans renvoi. Navigateur 03 est parti
+automatiquement à 06 h 17, exécution 52907460664 en cours. Les 20
+sources sont identiques sur le lot préparé. Les références JavaScript
+des dialogues, sélecteurs, rotation et deux ponts OPFS passent. Avant
+intégration, comparer les rejouages sur le même environnement, avec
+les mêmes compteurs, et contrôler le TypeScript sur le lot courant.
+
+Le suivi local du groupe 03 est dans `/private/tmp/goonk-browser03-omUrUX`.
+Les références sont dans `/private/tmp/goonk-browser03-ref-z64SW7`
+et `/private/tmp/goonk-browser03-storage-Cew1z7`. Vérifier les reçus de chaque
+essai et le registre avant toute reprise. Aucun renvoi automatique
+d’un envoi déjà parti. Après P08 et P09, réconcilier la préparation
+des commentaires `69791f963` sur les chemins définitifs puis fermer P10.
+
 Le 31 décembre, la branche `migration/p08-p09-integration-150b-261231`
 est qualifiée sur `3f782cffc79e6d5f56428dc099a7b87e2908bf46`, base
 `d755846e1`. Elle remplace la tentative `c2f402e8b`. La clé de référence
