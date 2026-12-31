@@ -36,6 +36,44 @@ function createOpeningWait() {
   }
   return { forget, next }
 }
+function readingOf(
+  { sprites, fighting, state, selected, isWide },
+  pictures,
+  marksOf,
+  zoom,
+) {
+  const troops = sprites.map(troopOf)
+  const kept = fighting.map(String)
+  const marks = marksOf(state, selected)
+  return { ...pictures, troops, kept, marks, zoom, isWide }
+}
+function createCloserView(zoom) {
+  let closeStack
+  function forget() {
+    closeStack = undefined
+  }
+  function follow(view, placement) {
+    const { width, height, state, isClose } = view
+    if (view.isActing && !showsFighters(view, placement)) {
+      zoom.showWhole()
+    }
+    const wanted = isClose ? state.activeStack : undefined
+    if (wanted === closeStack) {
+      return
+    }
+    closeStack = wanted
+    const active = state.battleUnits?.find(({ stackId }) => stackId === wanted)
+    if (isClose && active) {
+      const place = placement.project(active)
+      const across = (place.x / width) * 2 - 1
+      const upward = 1 - (place.y / height) * 2
+      zoom.approach({ x: across, y: upward })
+    } else {
+      zoom.showWhole()
+    }
+  }
+  return { forget, follow }
+}
 function createOpening(load) {
   return async (request, { isWanted, ...place }) => {
     const { openReliefBattle } = await load()
@@ -49,6 +87,7 @@ export function createBattleRelief(load = loadBattles) {
   let scene
   let reading
   let unseen = 0
+  const closer = createCloserView(zoom)
   const wait = createOpeningWait()
   const fort = createSiegeReading()
   function read() {
@@ -86,39 +125,34 @@ export function createBattleRelief(load = loadBattles) {
     wait.forget()
     fort.forget()
     zoom.reset()
+    closer.forget()
     if (quality) {
       host.prepare(HOST_NAME, { quality, read })
     }
   }
   function follow(view) {
-    const pictures = battlePicturesOf(view, fort.read(view.state))
+    const pictures = battlePicturesOf(view, fort.read(view.state, view.isWide))
     if (!quality || !pictures) {
       host.rest()
       return { view: 'flat' }
     }
-    const troops = view.sprites.map(troopOf)
     marks ??= createBattleReliefMarks()
     scene = view.scene
     zoom.follow(scene)
-    reading = {
-      ...pictures,
-      troops,
-      kept: view.fighting.map(String),
-      marks: marks(view.state, view.selected),
-      zoom: zoom.next(),
-    }
+    reading = readingOf(view, pictures, marks, zoom.next())
     unseen = 0
     host.prepare(HOST_NAME, { quality, read })
     host.show(view.width, view.height)
-    const placement = host.shownView()?.place(troops, view)
+    const placement = host.shownView()?.place(reading.troops, view)
     if (!placement) {
       return wait.next()
     }
     wait.forget()
-    if (view.isActing && !showsFighters(view, placement)) {
-      zoom.showWhole()
-    }
+    closer.follow(view, placement)
     return { view: 'relief', placement }
   }
-  return { warm, follow }
+  function isWanted() {
+    return quality !== undefined
+  }
+  return { warm, isWanted, follow }
 }

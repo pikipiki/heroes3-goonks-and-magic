@@ -15,14 +15,17 @@ export function createSiegePasses({ context }) {
   const noise = createPicture(context, createNoisePicture(), {
     wrap: context.REPEAT,
   })
+  let sheetSize = SIEGE_SHEET
   function fill(siege, pieces) {
     if (siege) {
+      const { width, height } = siege.picture.picture
+      sheetSize = { width, height }
       sheet.send(siege.picture)
     }
     list.fill(pieces)
   }
   function start(program) {
-    const { width, height } = SIEGE_SHEET
+    const { width, height } = sheetSize
     context.useProgram(program.program)
     readPicture(context, program, 'u_noise', NOISE_UNIT, noise)
     readPicture(context, program, 'u_fort', FORT_UNIT, sheet.texture)

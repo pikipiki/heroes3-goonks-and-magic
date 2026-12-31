@@ -1,7 +1,12 @@
 import type { BattleReading, LivePicture } from '../contracts/battle.types.mjs'
 import type { SiegeReading } from '../contracts/siege.types.mjs'
 import type { RenderTarget } from '../contracts/graphics.types.mjs'
-import type { CameraFrame, DayLight } from '../contracts/relief.types.mjs'
+import type {
+  CameraFrame,
+  DayLight,
+  ScreenPoint,
+  Vector,
+} from '../contracts/relief.types.mjs'
 
 export type TroopOpacities = Map<string, number>
 export type CreaturePicture = LivePicture['picture']
@@ -42,6 +47,16 @@ export interface Glow {
   green: number
   blue: number
   force: number
+}
+
+export interface FieldSide {
+  readonly turn: number
+  readonly pitches: { readonly lowest: number; readonly highest: number }
+  readonly halfBreadth: number
+  readonly depth: number
+  readonly nearest: Vector
+  readonly farthest: Vector
+  readonly lean: ScreenPoint
 }
 
 export interface Framing {

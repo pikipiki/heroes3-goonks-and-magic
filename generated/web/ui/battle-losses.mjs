@@ -1,3 +1,4 @@
+import { isWideFieldShown } from '../battle-wide-shown.mjs'
 import { battleCapabilities } from '../battle-phase.mjs'
 import { battleLossEstimates } from '../battle-preferences.mjs'
 import { layoutCounterLosses } from './battle-loss-layout.mjs'
@@ -183,6 +184,9 @@ export function paintEnemyLosses(
     counters = occlusion.filter(({ kind }) => kind === 'count'),
   } = {},
 ) {
+  if (!layout.project && isWideFieldShown()) {
+    return []
+  }
   const units = state.battleUnits ?? []
   const forecasts = enemyLossEstimates(state)
   if (!forecasts.length) return []

@@ -45,8 +45,13 @@ function paintFire(across: number, down: number): readonly number[] {
   return isBurning ? [255, 120, 10, 255] : [0, 0, 0, 0]
 }
 
-function cameraFor(aspect = PHONE_ASPECT, lean = STILL, zoom = WHOLE) {
-  return battleCamera({ aspect, lean, zoom })
+function cameraFor(
+  aspect = PHONE_ASPECT,
+  lean = STILL,
+  zoom = WHOLE,
+  isWide = false,
+) {
+  return battleCamera({ aspect, lean, zoom, isWide })
 }
 
 describe('the battle camera', () => {
@@ -65,6 +70,42 @@ describe('the battle camera', () => {
       }
     },
   )
+
+  it.each([1.2, 1.44, 2.2])(
+    'keeps the whole field on a phone held sideways, shape %s',
+    (aspect) => {
+      const camera = cameraFor(aspect, STILL, WHOLE, true)
+      const places = CORNERS.map(([along, away]) =>
+        projectPoint([along, 0, away], camera),
+      )
+      const [farLeft, nearLeft, farRight] = places
+
+      for (const { x: across, y: down } of places) {
+        expect(across).toBeGreaterThan(0)
+        expect(across).toBeLessThan(1)
+        expect(down).toBeGreaterThan(0)
+        expect(down).toBeLessThan(1)
+      }
+
+      expect(farRight?.x).toBeGreaterThan(farLeft?.x ?? 1)
+      expect(nearLeft?.y).toBeGreaterThan(farLeft?.y ?? 1)
+    },
+  )
+
+  it('leans half as much on a phone held sideways', () => {
+    const lean = { x: 1, y: 0 }
+
+    function shiftOf(isWide: boolean): number {
+      const still = cameraFor(1, STILL, WHOLE, isWide)
+      const leaning = cameraFor(1, lean, WHOLE, isWide)
+
+      return Math.hypot(
+        ...leaning.place.map((part, axis) => part - (still.place[axis] ?? 0)),
+      )
+    }
+
+    expect(shiftOf(true)).toBeCloseTo(shiftOf(false) / 2)
+  })
 
   it('looks from higher above on a tall screen', () => {
     expect(frameField(0.5).pitch).toBeGreaterThan(frameField(0.8).pitch)

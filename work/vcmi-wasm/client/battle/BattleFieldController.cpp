@@ -40,6 +40,23 @@
 #include "../../lib/spells/ISpellMechanics.h"
 #include "../../lib/spells/Problem.h"
 
+#include <atomic>
+#ifdef __EMSCRIPTEN__
+#	include <emscripten.h>
+#endif
+
+namespace
+{
+	std::atomic_bool isWideField{false};
+}
+
+#ifdef __EMSCRIPTEN__
+extern "C" void EMSCRIPTEN_KEEPALIVE vcmiWideBattle(int wanted)
+{
+	isWideField.store(wanted != 0);
+}
+#endif
+
 namespace HexMasks
 {
 	// mask definitions that has set to 1 the edges present in the hex edges highlight image
@@ -778,6 +795,7 @@ bool BattleFieldController::receiveEvent(const Point & position, int eventType) 
 void BattleFieldController::renderMobilePlane(Canvas & canvas, bool effects)
 {
  Canvas clipped(canvas,pos);
+ const bool isUpright=!isWideField.load();
  if(!effects){
   // Moats are terrain: they follow board coordinates. Scenery remains upright.
   if(owner.siegeController)owner.siegeController->showAbsoluteObstacles(clipped);
@@ -785,10 +803,10 @@ void BattleFieldController::renderMobilePlane(Canvas & canvas, bool effects)
   // lava pools shifts their artwork onto reachable cells. Only foreground
   // scenery below is upright, as are creatures supplied by the atlas.
   owner.obstacleController->showAbsoluteObstacles(clipped);
-  clipped.setMobileUprightImages(1);
- }else clipped.setMobileUprightImages(2);
+  clipped.setMobileUprightImages(isUpright?1:0);
+ }else clipped.setMobileUprightImages(isUpright?2:0);
  BattleRenderer renderer(owner);renderer.executeMobilePlane(clipped,effects);
- clipped.setMobileUprightImages(effects?4:0);
+ clipped.setMobileUprightImages(effects&&isUpright?4:0);
  if(effects)owner.projectilesController->render(clipped);
 }
 void BattleFieldController::renderMobileBackground(Canvas & canvas)

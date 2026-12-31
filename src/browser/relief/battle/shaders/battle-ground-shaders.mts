@@ -22,7 +22,13 @@ const float HILL_ROWS = 92.;
 const float HILL_HEIGHT = 176.;
 const float HILL_BREADTH = 1.45;
 
-vec3 paintAt(vec2 ground) {
+vec2 turned(vec2 ground) {
+  float sideways = step(abs(u_forward.x), abs(u_forward.z));
+  return mix(ground, vec2(930. - ground.y, ground.x - 88.), sideways);
+}
+
+vec3 paintAt(vec2 field) {
+  vec2 ground = turned(field);
   float down = FAR_EDGE - ground.x;
   float fold = abs(mod(down, 840.) - 420.);
   vec2 place = vec2((ground.y - 312.) / 800. + .5, (108. + 420. - fold) / 600.);
@@ -56,8 +62,10 @@ float obstacleShade(vec2 ground) {
 }
 
 vec3 hills() {
-  float reach = (FAR_EDGE - u_place.x) / max(v_ray.x, 1e-3);
-  vec3 point = u_place.xyz + v_ray * reach;
+  vec2 origin = turned(u_place.xz);
+  vec2 aim = turned(u_place.xz + v_ray.xz) - origin;
+  float reach = (FAR_EDGE - origin.x) / max(aim.x, 1e-3);
+  vec3 point = vec3(FAR_EDGE, u_place.y + v_ray.y * reach, origin.y + aim.y * reach);
   float row = clamp(HILL_ROWS * (1. - point.y / HILL_HEIGHT), 1., 170.);
   vec2 place = vec2((point.z - 312.) / (800. * HILL_BREADTH) + .5, row / 600.);
   vec3 paint = texture(u_landscape, place).rgb;
@@ -91,7 +99,8 @@ vec3 field(vec2 ground, vec3 point) {
 void main() {
   float reach = -u_place.y / min(v_ray.y, -1e-3);
   vec3 point = u_place.xyz + v_ray * reach;
-  float beyond = smoothstep(FAR_EDGE - 60., FAR_EDGE, point.x);
+  float away = turned(point.xz).x;
+  float beyond = smoothstep(FAR_EDGE - 60., FAR_EDGE, away);
   beyond = v_ray.y > -1e-3 ? 1. : beyond;
   vec3 colour = 1. > beyond ? field(point.xz, point) : vec3(0.);
   vec4 marks = texture(u_marks, point.xz / vec2(800., 600.));
@@ -100,7 +109,7 @@ void main() {
   vec3 mark = marks.rgb / max(marks.a, .01);
   float level = .55 + u_shadeColour.g * 1.1;
   colour = mix(colour, mark * mark * level * 1.4, marks.a * mix(.62, 1., marks.a));
-  float mist = smoothstep(560., 860., point.x) * .2;
+  float mist = smoothstep(560., 860., away) * .2;
   colour = mix(colour, u_hazeColour.rgb * .4, mist);
   o_colour = vec4(beyond > 0. ? mix(colour, hills(), beyond) : colour, 1.);
 }`

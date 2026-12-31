@@ -1,3 +1,4 @@
+import { isWideFieldShown } from '../battle-wide-shown.mjs'
 import { battleCapabilities } from '../battle-phase.mjs'
 import { battleLossEstimates } from '../battle-preferences.mjs'
 import type {
@@ -311,6 +312,10 @@ export function paintEnemyLosses(
     readonly counters?: readonly CounterBox[]
   } = {},
 ): readonly PlacedLoss<MeasuredLoss>[] {
+  if (!layout.project && isWideFieldShown()) {
+    return []
+  }
+
   const units = state.battleUnits ?? []
   const forecasts = enemyLossEstimates(state)
   if (!forecasts.length) return []

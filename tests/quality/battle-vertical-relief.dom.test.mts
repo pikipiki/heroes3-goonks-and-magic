@@ -3,7 +3,9 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { required } from '../../src/browser/required-value.mts'
 import {
   paintVerticalBattle,
+  paintWideBattle,
   resetVerticalBattle,
+  wantsReliefBattle,
 } from '../../web/battle-vertical.mjs'
 import { createFakeContext } from './relief/graphics-fixtures.mts'
 
@@ -15,6 +17,7 @@ import type { VerticalGeometry } from '../../src/browser/battle-vertical.mts'
 const relief = vi.hoisted(() => ({
   follow: vi.fn<BattleRelief['follow']>(),
   warm: vi.fn(),
+  isWanted: vi.fn(() => true),
 }))
 
 vi.mock('../../generated/web/battle-relief.mjs', () => ({
@@ -85,7 +88,7 @@ const ATTACK: PreparedAction = {
   targets: UNITS.slice(1),
 }
 
-function paint({ animating = false, action }: PaintedMoment = {}) {
+function openField() {
   const canvas = document.createElement('canvas')
   const { context, named } = createFakeContext({
     canvas,
@@ -109,6 +112,12 @@ function paint({ animating = false, action }: PaintedMoment = {}) {
     [1, 0],
     [2, 1],
   ])
+
+  return { brush, named, ground, bounds, tiles }
+}
+
+function paint({ animating = false, action }: PaintedMoment = {}) {
+  const { brush, named, ground, bounds, tiles } = openField()
   const state = { battleUnits: UNITS, activeStack: 1, animating }
   const geometry: VerticalGeometry | null = paintVerticalBattle(
     brush,
@@ -171,4 +180,45 @@ it('keeps the attacker and its target in sight', () => {
   const [view] = relief.follow.mock.calls[0] ?? []
 
   expect(view).toMatchObject({ fighting: [1, 1, 2] })
+})
+
+function paintSideways(hasPictures = true) {
+  const { brush, named, ground, bounds, tiles } = openField()
+  const planes = hasPictures ? { ground } : undefined
+  const pictures = { planes, atlas: ground, cells: tiles, bounds }
+  const geometry: VerticalGeometry | undefined = paintWideBattle(
+    brush,
+    { width: 561, height: 390 },
+    {
+      state: { battleUnits: UNITS, activeStack: 1 },
+      selected: null,
+      pictures,
+      tracking: undefined,
+      isClose: true,
+    },
+  )
+
+  return { geometry, named }
+}
+
+it('paints only the counters over a field held sideways', () => {
+  relief.follow.mockReturnValue({ view: 'relief', placement: PLACEMENT })
+
+  const { geometry, named } = paintSideways()
+  const [view] = relief.follow.mock.calls[0] ?? []
+
+  expect(wantsReliefBattle()).toBe(true)
+  expect(view).toMatchObject({ isWide: true, isClose: true, width: 561 })
+  expect(shownCounts(named)).toEqual(['12', '7'])
+  expect(geometry?.pick({ x: 40, y: 150 })).toMatchObject({ x: 100, y: 200 })
+})
+
+it('waits on an empty field held sideways', () => {
+  relief.follow.mockReturnValue({ view: 'loading' })
+
+  const { geometry, named } = paintSideways()
+
+  expect(geometry).toBeUndefined()
+  expect(named('clearRect')).toHaveLength(1)
+  expect(paintSideways(false).geometry).toBeUndefined()
 })

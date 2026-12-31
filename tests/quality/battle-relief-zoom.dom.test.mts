@@ -104,6 +104,22 @@ it('comes back to the whole field without a jump', async () => {
   expect(zoom.next()).toEqual(WHOLE)
 })
 
+it('comes closer to a place and stays there', () => {
+  const { zoom } = openZoom()
+
+  zoom.approach({ x: -0.2, y: 0.1 })
+
+  for (let picture = 0; picture < 40; picture += 1) {
+    zoom.next()
+  }
+
+  const { scale, x: across, y: upward } = zoom.next()
+
+  expect(scale).toBe(1.7)
+  expect(across).toBeCloseTo(0.34)
+  expect(upward).toBeCloseTo(-0.17)
+})
+
 it('follows a second finger whose press the battle keeps', async () => {
   const opened = openZoom()
   const { zoom, scene, hand } = opened

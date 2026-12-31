@@ -23848,5 +23848,65 @@
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
+  },
+  "src/browser/battle-wide-field.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-wide-field.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "generated/web/battle-wide-field.mjs": {
+    "evidence": "src/browser/battle-wide-field.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/battle-wide-shown.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-wide-field.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "generated/web/battle-wide-shown.mjs": {
+    "evidence": "src/browser/battle-wide-shown.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/shown-wide-field.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-wide-field.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "generated/web/shown-wide-field.mjs": {
+    "evidence": "src/browser/shown-wide-field.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/engine/engine-battle-field.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/battle-wide-field.dom.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "generated/web/engine/engine-battle-field.mjs": {
+    "evidence": "src/browser/engine/engine-battle-field.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "tests/quality/battle-wide-field.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "generated/web/relief/battle/siege-wide.mjs": {
+    "evidence": "src/browser/relief/battle/siege-wide.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/battle/siege-wide.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
   }
 }

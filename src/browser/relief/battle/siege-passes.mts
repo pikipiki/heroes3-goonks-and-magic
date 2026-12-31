@@ -7,6 +7,7 @@ import { SIEGE_SHADER, SIEGE_SHADOW_SHADER } from './shaders/siege-shaders.mjs'
 import { NUMBERS_PER_PIECE, SIEGE_SHEET } from '../../battle-siege-space.mjs'
 import type { SiegePasses } from './battle-drawing.types.mjs'
 import type {
+  PixelSize,
   ReliefGraphics,
   ReliefProgram,
 } from '../contracts/graphics.types.mjs'
@@ -24,8 +25,13 @@ export function createSiegePasses({ context }: ReliefGraphics): SiegePasses {
     wrap: context.REPEAT,
   })
 
+  let sheetSize: PixelSize = SIEGE_SHEET
+
   function fill(siege: SiegeReading | undefined, pieces: Float32Array): void {
     if (siege) {
+      const { width, height } = siege.picture.picture
+
+      sheetSize = { width, height }
       sheet.send(siege.picture)
     }
 
@@ -33,7 +39,7 @@ export function createSiegePasses({ context }: ReliefGraphics): SiegePasses {
   }
 
   function start(program: ReliefProgram): void {
-    const { width, height } = SIEGE_SHEET
+    const { width, height } = sheetSize
 
     context.useProgram(program.program)
     readPicture(context, program, 'u_noise', NOISE_UNIT, noise)

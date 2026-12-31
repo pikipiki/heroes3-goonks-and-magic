@@ -1,3 +1,4 @@
+import { wideFieldPoint } from './battle-wide-shown.mjs'
 const buildReasons = {
   0: 'Un capitole existe déjà',
   1: 'Un accès à l’eau est nécessaire',
@@ -32,6 +33,12 @@ export function fitRegion(viewWidth, viewHeight, region, zoom = 1, focus) {
   }
 }
 export function scenePoint(viewX, viewY, layout) {
+  const wanted = wideFieldPoint({ x: viewX, y: viewY })
+  if (wanted) {
+    const across = Math.round(wanted.x)
+    const down = Math.round(wanted.y)
+    return { x: across, y: down }
+  }
   if (
     viewX < layout.dx ||
     viewY < layout.dy ||

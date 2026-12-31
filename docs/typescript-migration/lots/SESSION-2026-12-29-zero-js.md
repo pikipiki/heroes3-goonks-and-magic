@@ -3931,3 +3931,18 @@ Le [contrôle complet 52933728769](https://github.com/pikipiki/heroes3-goonks-an
 1250 modules couverts. La preuve de couverture de `pages.yml` pointe sur ce
 contrôle. Prochaine action : vérifier la publication Pages, puis le combat en
 paysage.
+
+## Combat 3D en paysage
+
+- Delta : quand la 3D du combat est allumée et le téléphone tenu en paysage, le
+  champ s’affiche en 3D, vu de côté comme dans le jeu d’origine. L’inclinaison
+  du téléphone y bouge deux fois moins qu’en portrait. Les sièges reprennent les
+  murs dessinés par le moteur, brèches comprises. Le bouton de zoom rapproche la
+  vue 3D de la troupe active.
+- Moteur 0.4.339 : `vcmiWideBattle` garde droits les obstacles et les sorts en
+  paysage. Les règles du jeu et `MobileBridge.cpp` ne changent pas.
+- Essais dans de vraies parties sur le Mac : viser puis déplacer, sort, zoom,
+  siège avec brèches, rotation dans les deux sens, qualité légère, 3D éteinte.
+- Contrôles locaux : style, types, tests et couverture des modules touchés.
+- Reste : contrôles GitHub, publication, essai sur un vrai téléphone.
+- Prochaine action : ouvrir la pull request et lancer le contrôle complet.

@@ -11,6 +11,7 @@ import { createBattlePasses } from './battle-passes.mjs'
 import { packTroops, showTroops } from './battle-troops.mjs'
 import { packPieces, showPieces } from './siege-drawing.mjs'
 import { isBehindWall, siegePieces } from './siege-pieces.mjs'
+import { isAboveWall, widePieces } from './siege-wide.mjs'
 import type {
   BattlePainterOptions,
   TroopOpacities,
@@ -58,18 +59,22 @@ export function createBattlePainter(
     }
 
     const { width, height } = context.canvas
-    const { zoom, troops, kept } = reading
-    const camera = battleCamera({ aspect: width / height, lean: tilt, zoom })
+    const { zoom, isWide, troops, kept } = reading
+    const aspect = width / height
+    const camera = battleCamera({ aspect, lean: tilt, zoom, isWide })
     const light = battleLightAt(weekHour(reading.weekday))
     const lamps = spellLamps(reading.effectPixels)
     const shown = showTroops(troops, kept, camera, opacities, elapsed)
     const cells = reading.siege?.cells ?? []
-    const beyond = shown.filter(({ troop }) => isBehindWall(troop.foot, cells))
+    const isBeyond = isWide ? isAboveWall : isBehindWall
+    const beyond = shown.filter(({ troop }) => isBeyond(troop.foot, cells))
     const near = shown.filter((troop) => !beyond.includes(troop))
     const hidden = beyond.map(({ troop }) => troop)
     const guarded = hidden.filter(({ name }) => kept.includes(name))
-    const pieces = reading.siege ? siegePieces(cells) : []
-    const fort = showPieces(pieces, guarded, camera, opacities, elapsed)
+    const drawn = reading.siege?.drawn
+    const pieces = drawn ? widePieces(drawn) : siegePieces(cells)
+    const walls = reading.siege ? pieces : []
+    const fort = showPieces(walls, guarded, camera, opacities, elapsed)
     const isHigh = quality === 'high'
 
     onCamera(camera)

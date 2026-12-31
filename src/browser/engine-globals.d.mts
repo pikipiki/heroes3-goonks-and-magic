@@ -86,6 +86,7 @@ declare global {
           readonly _vcmiMobilePan?: (right: number, down: number) => void
           readonly _vcmiMapRelief?: (wanted: number) => void
           readonly _vcmiMapReliefAck?: () => void
+          readonly _vcmiWideBattle?: (wanted: number) => void
           readonly _vcmiJoinHostedMatch?: () => void
           readonly goonkTemporaryStorage?: boolean
           readonly _vcmiMobileHillFort?: HillFortCommand
