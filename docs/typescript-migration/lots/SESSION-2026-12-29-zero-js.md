@@ -4874,4 +4874,5 @@ Demande de Franky du 31 décembre : pendant un siège, chaque château a la form
 - Les formes suivent les images de siège et de ville du jeu, regardées sur le Mac et jamais ajoutées au dépôt.
 - Vu dans un vrai siège des neuf villes en portrait, et de la Forteresse en paysage avec ses murs brisés. Un siège du Rempart tourne à 60 images par seconde sur le Mac.
 - Le premier contrôle GitHub de `fee9943ee` est vert. `main` a avancé pendant ce temps (`cf1e92fee`, 74 conversions) : les deux travaux sont réunis ici, puis contrôlés ensemble.
-- Reste : contrôle complet sur GitHub, publication, essai sur l'iPhone simulé.
+- Le [contrôle complet](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52983367484) de l'ensemble est vert sur `616427385`. Au premier passage, `infer-mechanical-assignments.test.mts` a dépassé 20 secondes. La relance de cette partie a réussi, sans changement du test.
+- Reste : vérifier la publication Pages, puis l'essai sur l'iPhone simulé.
