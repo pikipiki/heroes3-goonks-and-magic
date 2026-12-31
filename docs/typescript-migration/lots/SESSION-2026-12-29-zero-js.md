@@ -3814,6 +3814,11 @@ clair. Ciel, lointain, herbe et brume sont assombris dans les shaders de
 aux jours 1, 3, 5 et 7, sans changement de l’affichage habituel. Prochaine
 action : contrôles GitHub, publication, puis nouvel avis de Franky.
 
+Le précontrôle 52882184098 et la qualification 52883435612 passent sur
+`cfa21f05dce61eb94ed8ea8e0690f3e7dc056cf6`, avec 1178 modules couverts : le fond
+de la ville Château en 3D est assombri. Prochaine action : vérifier Pages et
+l’essai iPhone, puis publier l’ouverture directe en 3D et les autres villes.
+
 Demandes de Franky, essai fluide sur son P30 Pro : supprimer le passage
 visible de la 2D à la 3D et raccourcir l’ouverture, puis porter la 3D dans les
 autres villes et le combat. Le relief des bâtiments était recalculé à chaque
