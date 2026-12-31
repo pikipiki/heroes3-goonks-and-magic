@@ -5,6 +5,19 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
 
+## 31 décembre 2026 — preuve des variables de campagne
+
+Le précontrôle `52966800603` a signalé un fichier introuvable dans
+la preuve native des chaînes locales. Le registre de transitions ERA
+relie désormais les deux empreintes JS déjà connues à l’empreinte
+exacte de `tests/era-campaign-locals.test.mts`. Les preuves historiques
+sont inchangées. Le rejeu des cinq tests retrouve les 101 assertions
+et la même empreinte détaillée par cas. Les deux références légitimes
+passent et une altération d’un octet est refusée pour chacune.
+Le test qui échouait passe localement, avec quatre réussites et un cas
+Linux et Boost ignoré par sa propre condition. Reprendre le précontrôle
+complet, puis la qualification du même commit et la publication des 74.
+
 ## 31 décembre 2026 — première publication verte, intégration des 74
 
 Les 150 conversions et OPFS sont publiés sur `e454b4a2f`.
