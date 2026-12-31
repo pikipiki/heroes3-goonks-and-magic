@@ -9,7 +9,7 @@ import type { GroundAt } from './town-land.types.mjs'
 import type { ReliefQuality, Vector } from '../../contracts/relief.types.mjs'
 
 const STEPS: Readonly<Record<ReliefQuality, number>> = { high: 17, light: 30 }
-const LAND = { left: -330, right: 1354, front: -60, back: 5700 }
+const LAND = { west: -330, east: 1354, front: -60, back: 5700 }
 const FLOATS_PER_POINT = 8
 const FLOAT_BYTES = 4
 const LARGEST_SIGNED = 127
@@ -76,7 +76,7 @@ export function createGroundMesh(
   quality: ReliefQuality,
 ): LandMesh {
   const step = STEPS[quality]
-  const columns = Math.ceil((LAND.right - LAND.left) / step) + 1
+  const columns = Math.ceil((LAND.east - LAND.west) / step) + 1
   const rows = Math.ceil((LAND.back - LAND.front) / step) + 1
   const points = new ArrayBuffer(columns * rows * BYTES_PER_POINT)
   const floats = new Float32Array(points)
@@ -96,7 +96,7 @@ export function createGroundMesh(
   }
 
   for (let index = 0; index < columns * rows; index += 1) {
-    const across = LAND.left + (index % columns) * step
+    const across = LAND.west + (index % columns) * step
     const along = LAND.front + Math.floor(index / columns) * step
     const { rise, depth, pathway } = groundAt({ across, along })
     const start = index * BYTES_PER_POINT

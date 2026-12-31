@@ -34,7 +34,7 @@ const signedStorageArchive = {
 }
 const signedObstaclesArchive = {
   path: 'outputs/vcmi-wasm-goonk-0.4.341-signed-obstacles.tar.gz',
-  sha256: 'd9a1cd57b2392c910090b69d699ecac755cb2b3174f2d7d7147a443bd4985216',
+  sha256: '882edcf796fd48f7783a505fb2dd5d0ea740bce3df39e07635c5f095005ba0a1',
 }
 const MAX_ARCHIVE_BYTES = 64 * 1024 * 1024
 

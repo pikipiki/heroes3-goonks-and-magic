@@ -1056,7 +1056,7 @@
       "src/providers/material/root-mount.mts": "85db02474fa8eb8989cac88f9a06ebd561bee36ca7b8f8a40c7a31f722a34483",
       "src/providers/material/runtime.mts": "a8bde15115e099bca311ec154862fd2c565c55debaf32923b94057423052855d",
       "src/providers/material/themed.mts": "af29406c706f69c18862fce0fd84fb3ce5835e4ae0e8d194dd327b66def8d67c",
-      "src/main.tsx": "525c029d22f0e942499347467e113cdff07cef8afbc19c383f9e614831cd131b"
+      "src/main.tsx": "3ca9eb97523ed38243cee8f1fab634e1dad90840b7fe612e865a56d58cc2a439"
     }
   },
   "web/hosted-turn-notifications.mjs": {

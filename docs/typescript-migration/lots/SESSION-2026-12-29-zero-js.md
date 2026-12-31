@@ -4165,3 +4165,10 @@ la couverture 52890959507 de `be1166b5c`. Les références de couverture Pages s
   transparente est celle où elle arrive, pour une troupe d’une case et de deux.
 - Reste : contrôle complet, puis pull request.
 - Prochaine action : contrôle complet de la réunion sur GitHub.
+- Moteur 0.4.341 recompilé en entier depuis les sources réunies. Le premier
+  assemblage avait repris un ancien fichier de stockage. L’emballage refuse
+  désormais un moteur sans l’un des deux changements.
+- Combat essayé sur les huit terrains : herbe, terre, sable, neige, rocaille,
+  marais, souterrain et lave ont chacun leur décor.
+- L’empreinte de `src/main.tsx` dans `wog-source-transitions.json` suit le
+  déplacement de l’écran de résultat vers `mountBattlePresentation`.

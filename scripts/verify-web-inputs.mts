@@ -14,7 +14,7 @@ if (engineArchivePath() !== archive) {
 }
 
 const approvedSha =
-  'd9a1cd57b2392c910090b69d699ecac755cb2b3174f2d7d7147a443bd4985216'
+  '882edcf796fd48f7783a505fb2dd5d0ea740bce3df39e07635c5f095005ba0a1'
 if (!filesystem.lstatSync(archive).isFile())
   throw new Error('Invalid engine archive: ' + archive)
 const fingerprint = createHash('sha256')
