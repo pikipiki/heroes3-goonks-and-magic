@@ -84,7 +84,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/engine-startup.test.mjs",
+            "file": "tests/quality/engine-startup.test.mts",
             "test": "reports incomplete downloads, timeouts and default globals on failure"
           }
         ]

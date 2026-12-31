@@ -4781,7 +4781,7 @@
   },
   "src/browser/engine-startup.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/engine-startup.test.mjs",
+    "evidence": "tests/quality/engine-startup.test.mts",
     "owner": "distribution",
     "role": "active_source"
   },
@@ -12745,11 +12745,6 @@
       "assertionTraceSha256": "88a3614d4458ee41d48b500d4a573b34617d232012d45121d6acecf002dfed50"
     }
   },
-  "tests/quality/engine-startup.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/eslint.config.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/check-staged-lint.mjs:27 (new URL); tests/quality/lint.mjs:13 (new URL); classification evidence, execution proof separate",
@@ -13770,7 +13765,7 @@
     "role": "active_test"
   },
   "tests/quality/network-limit-fixture.mts": {
-    "evidence": "tests/quality/engine-startup.test.mjs:3 (import); classification evidence, execution proof separate",
+    "evidence": "tests/quality/engine-startup.test.mts:7 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test",
     "javascriptPredecessor": "tests/quality/network-limit-fixture.mjs"
@@ -25419,5 +25414,22 @@
       "tests": 2,
       "assertionTraceSha256": "56fd55fe2fe8728cd300f12713840fa7f91c3543c3775a526203d1c1d81728a0"
     }
+  },
+  "tests/quality/engine-startup.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 23 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/engine-startup.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "530e662e51bf4649c5511caa9ce6183b0fb7f55e836925cd2ed790aba66239a2",
+      "candidateSha256": "f304d5e185da6ffadbbd171ba0f78daa1ee87e8f1696071ec4f0b86904cf57da",
+      "tests": 4,
+      "assertionTraceSha256": "163d1dcb26e89924d24f12d37762b8709dcb671b18ed411404ddd296e6f3988c"
+    }
+  },
+  "tests/quality/node-runtime-fixtures.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Contrats des arguments Node et des fonctions chargées par les tests dans node:vm."
   }
 }

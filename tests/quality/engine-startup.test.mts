@@ -6,6 +6,23 @@ import {
 } from '../../web/engine-startup.mjs'
 import { controlNetworkLimits } from './network-limit-fixture.mts'
 
+import { requireFixture } from './node-fixture.mts'
+import type {
+  EngineDownloadModule,
+  PackageFetcher,
+  PackageRequest,
+  PackageResponse,
+  PackageRead,
+} from '../../src/browser/engine-startup.types.mts'
+
+declare const globalThis: {
+  Module?: EngineDownloadModule
+  goonkEngineProgress?: unknown
+  goonkEngineStartupError?: unknown
+  goonkTemporaryBoot?: { fail: (reason: unknown) => void }
+  fetch: PackageFetcher
+}
+
 afterEach(() => {
   vi.restoreAllMocks()
   delete globalThis.Module
@@ -14,7 +31,10 @@ afterEach(() => {
   delete globalThis.goonkTemporaryBoot
 })
 
-function makeStreamResponse(chunks, status = 200) {
+function makeStreamResponse(
+  chunks: Uint8Array[],
+  status = 200,
+): PackageResponse {
   let cursor = 0
 
   return {
@@ -23,10 +43,14 @@ function makeStreamResponse(chunks, status = 200) {
     body: {
       getReader() {
         return {
-          async read() {
+          async read(): Promise<PackageRead> {
             if (cursor >= chunks.length) return { done: true, value: undefined }
 
             const value = chunks[cursor]
+
+            if (value === undefined) {
+              throw new Error('Missing chunk')
+            }
 
             cursor += 1
 
@@ -39,15 +63,15 @@ function makeStreamResponse(chunks, status = 200) {
 }
 
 it('streams chunks, tracks progress and retries transient HTTP errors', async () => {
-  const calls = []
-  const fetcher = vi.fn(async (name, options) => {
+  const calls: { name: string; cache: string }[] = []
+  const fetcher = vi.fn(async (name: string, options: PackageRequest) => {
     calls.push({ name, cache: options.cache })
 
     if (calls.length === 1) return makeStreamResponse([], 503)
 
     return makeStreamResponse([new Uint8Array([1, 2]), new Uint8Array([3, 4])])
   })
-  const moduleRef = {}
+  const moduleRef: EngineDownloadModule = {}
   const buffer = await fetchEnginePackage('vcmi.data', 4, {
     module: moduleRef,
     fetcher,
@@ -59,6 +83,11 @@ it('streams chunks, tracks progress and retries transient HTTP errors', async ()
     { name: 'vcmi.data', cache: 'default' },
     { name: 'vcmi.data', cache: 'reload' },
   ])
+
+  if (moduleRef.dataFileDownloads === undefined) {
+    throw new Error('Missing download')
+  }
+
   expect(moduleRef.dataFileDownloads['vcmi.data']).toEqual({
     loaded: 4,
     total: 4,
@@ -88,8 +117,8 @@ it('reports incomplete downloads, timeouts and default globals on failure', asyn
 
   let aborted = false
   const stalledFetcher = vi.fn(
-    (name, options) =>
-      new Promise((resolve, reject) => {
+    (name: string, options: PackageRequest) =>
+      new Promise<PackageResponse>((resolve, reject) => {
         options.signal.addEventListener('abort', () => {
           aborted = true
           reject(new Error('aborted'))
@@ -102,29 +131,42 @@ it('reports incomplete downloads, timeouts and default globals on failure', asyn
     timeoutMs: 25,
     retries: 0,
   })
-  const caught = pending.catch((error) => error)
+  const caught = pending.catch((error: unknown) => error)
 
   expect(limits.map((limit) => limit.duration)).toEqual([25])
   expect(aborted).toBe(false)
+
+  if (limits[0] === undefined) {
+    throw new Error('Missing timeout')
+  }
 
   limits[0].expire()
 
   const error = await caught
 
   expect(aborted).toBe(true)
+
+  if (typeof error !== 'object' || error === null) {
+    throw new Error('Missing error')
+  }
+
+  if (!('message' in error)) {
+    throw new Error('Missing message')
+  }
+
   expect(error.message).toBe('aborted')
 })
 
 it('gives every attempt its own limit and ignores an expiry after completion', async () => {
   const limits = controlNetworkLimits()
-  const signals = []
-  const fetcher = vi.fn((name, { signal }) => {
+  const signals: AbortSignal[] = []
+  const fetcher = vi.fn((name: string, { signal }: PackageRequest) => {
     signals.push(signal)
 
     if (signals.length > 1)
       return Promise.resolve(makeStreamResponse([new Uint8Array([5, 6])]))
 
-    return new Promise((resolve, reject) => {
+    return new Promise<PackageResponse>((resolve, reject) => {
       signal.addEventListener('abort', () => reject(signal.reason))
     })
   })
@@ -136,6 +178,10 @@ it('gives every attempt its own limit and ignores an expiry after completion', a
 
   expect(fetcher).toHaveBeenCalledOnce()
 
+  if (limits[0] === undefined) {
+    throw new Error('Missing timeout')
+  }
+
   limits[0].expire()
 
   const bytes = await pending
@@ -145,6 +191,11 @@ it('gives every attempt its own limit and ignores an expiry after completion', a
   expect(signals).toEqual(limits.map((limit) => limit.signal))
 
   limits[0].expire()
+
+  if (limits[1] === undefined) {
+    throw new Error('Missing timeout')
+  }
+
   limits[1].expire()
   await Promise.resolve()
 
@@ -156,9 +207,17 @@ it('gives every attempt its own limit and ignores an expiry after completion', a
 it('keeps the embedded loader self-contained and rejects a successful response without a body', async () => {
   const fetcher = vi.fn(async () => new Response(null))
   const embeddedFetch = vi.fn(fetcher.getMockImplementation())
-  const namespace = { AbortSignal, Module: {}, fetch: embeddedFetch }
+  const namespace: {
+    AbortSignal: typeof AbortSignal
+    Module: EngineDownloadModule
+    fetch: typeof embeddedFetch
+    goonkEngineStartupError?: Error
+  } = { AbortSignal, Module: {}, fetch: embeddedFetch }
   const source = enginePackageLoaderSource()
-  const loadPackage = runInNewContext(`${source}fetchRemotePackage`, namespace)
+  const loadPackage = requireFixture(
+    runInNewContext(`${source}fetchRemotePackage`, namespace),
+    'packageLoader',
+  )
 
   await expect(loadPackage('missing-body.data', 2)).rejects.toThrow(
     'Engine data download is incomplete.',
@@ -170,6 +229,11 @@ it('keeps the embedded loader self-contained and rejects a successful response w
 
   expect(fetcher).toHaveBeenCalledTimes(2)
   expect(embeddedFetch).toHaveBeenCalledTimes(2)
+
+  if (namespace.goonkEngineStartupError === undefined) {
+    throw new Error('Missing startup error')
+  }
+
   expect(namespace.goonkEngineStartupError.message).toBe(
     'Engine data download is incomplete.',
   )

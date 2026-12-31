@@ -172,6 +172,42 @@ function readsNodeArguments(call: RequiredCall): boolean {
   )
 }
 
+function readsPackageLoader(value: CallExpression): boolean {
+  const parser = value.expression
+  const [script, context] = value.arguments
+  const direct =
+    parser.getText() === 'runInNewContext' && value.arguments.length === 2
+  const original =
+    script?.getText() === '`${source}fetchRemotePackage`' &&
+    context?.getText() === 'namespace'
+  const valid = direct && original
+
+  return (
+    valid &&
+    trustedNamedImport(value.getSourceFile(), 'runInNewContext', 'node:vm')
+  )
+}
+
+function readsJsonData(value: CallExpression): boolean {
+  const parser = value.expression
+
+  if (readsJsonFile(value)) {
+    return true
+  }
+
+  if (
+    !typescript.isPropertyAccessExpression(parser) ||
+    typescript.isOptionalChain(parser)
+  ) {
+    return false
+  }
+
+  const receiver = parser.expression
+  const json = typescript.isIdentifier(receiver) && receiver.text === 'JSON'
+
+  return json && parser.name.text === 'parse'
+}
+
 export function parsedFixture(call: RequiredCall): boolean {
   if (call.arguments[1].text === 'nodeArguments') {
     return readsNodeArguments(call)
@@ -190,11 +226,13 @@ export function parsedFixture(call: RequiredCall): boolean {
     return readsTerrainCatalogue(value)
   }
 
-  if (call.arguments[1].text === 'garbageCollector') {
-    return readsCollector(value)
+  const schema = call.arguments[1].text
+  if (schema === 'packageLoader' || schema === 'garbageCollector') {
+    return schema === 'packageLoader'
+      ? readsPackageLoader(value)
+      : readsCollector(value)
   }
 
-  const schema = call.arguments[1].text
   if (schema === 'skillProgram' || schema === 'advancedCore') {
     return readsSkillFixture(value, schema)
   }
@@ -250,19 +288,5 @@ export function parsedFixture(call: RequiredCall): boolean {
     return true
   }
 
-  if (readsJsonFile(value)) {
-    return true
-  }
-
-  if (
-    !typescript.isPropertyAccessExpression(parser) ||
-    typescript.isOptionalChain(parser)
-  ) {
-    return false
-  }
-
-  const receiver = parser.expression
-  const json = typescript.isIdentifier(receiver) && receiver.text === 'JSON'
-
-  return json && parser.name.text === 'parse'
+  return readsJsonData(value)
 }

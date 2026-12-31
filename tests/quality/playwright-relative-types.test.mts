@@ -31,3 +31,30 @@ test('resolves Playwright types for the existing browser fixture import', () => 
     expect.stringMatching(/TS2339.*aMissingMatcher/u),
   ])
 })
+
+const PNG_IMPORT =
+  "import { PNG } from '../../tests/quality/node_modules/pngjs/lib/png.js'"
+const TURN_IMPORT = "import { waitForMap } from './wog-four-lots-turns.mjs'"
+const PAGE = "import type { Page } from 'playwright'; declare const page: Page"
+const PNG_READ = 'const image = PNG.sync.read(Buffer.alloc(0))'
+const VALID_ACTIONS = 'await waitForMap(page); await waitForMap(page, 1000)'
+const INVALID_ACTION = "await waitForMap(page, 'invalid')"
+
+test('types screenshot pixels and the optional map timeout without accepting invalid calls', () => {
+  const common = [PNG_IMPORT, TURN_IMPORT, PAGE, PNG_READ]
+  const valid = [...common, VALID_ACTIONS, 'const width: number = image.width']
+  const invalid = [...common, INVALID_ACTION, 'image.unknownChannel()']
+
+  const diagnostics = checkVirtualTypescript(
+    new Map([
+      [VALID_PROBE, valid.join('\n')],
+      [INVALID_PROBE, invalid.join('\n')],
+    ]),
+  )
+
+  expect(diagnostics.get(VALID_PROBE)).toBeUndefined()
+  expect(diagnostics.get(INVALID_PROBE)).toEqual([
+    expect.stringMatching(/TS2345.*number/u),
+    expect.stringMatching(/TS2339.*unknownChannel/u),
+  ])
+})
