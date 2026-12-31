@@ -192,3 +192,58 @@ test('keeps a removed event binding separate from a preceding guard', () => {
 
   expect(guardedMigrationDifference(original, proposed)).toBeDefined()
 })
+
+const CONFIG_FILE =
+  'tools/migration-harness/native-coverage-fixtures/generic-vitest-config-native.test.mts'
+const CONFIG_IMPORT =
+  "import config from '../../../tests/quality/vitest.config.mts'"
+const NAMES =
+  'assert.deepEqual(config.test.projects.map(project => project.test.name), ["node"])'
+const PROJECTS = `if (!config.test.projects.every(project =>
+  typeof project === 'object' && project !== null &&
+  'test' in project && project.test !== undefined)) {
+  throw new Error('Missing project settings')
+}`
+
+test('keeps the original assertion after checking inline project settings', () => {
+  const prior = [CONFIG_IMPORT, NAMES].join('\n')
+  const typed = [CONFIG_IMPORT, PROJECTS, NAMES].join('\n')
+
+  expect(guardedMigrationDifference(prior, typed, CONFIG_FILE)).toBeUndefined()
+  expect(
+    guardedMigrationDifference(prior, typed, 'tests/other.test.mts'),
+  ).toBeDefined()
+})
+
+test.each([
+  PROJECTS.replace('every', 'some'),
+  PROJECTS.replace('project.test !== undefined', 'write(project)'),
+  PROJECTS.replace(
+    'project.test !== undefined',
+    'project.test.name === "node"',
+  ),
+  PROJECTS.replace('throw new Error', 'return new Error'),
+  PROJECTS.replace('config.test.projects', 'otherProjects'),
+  PROJECTS + ' change();',
+])('rejects a changed configuration check in %s', (guard) => {
+  const start = 'function check() {'
+  const prior = [CONFIG_IMPORT, start, NAMES, '}'].join('\n')
+  const candidate = [CONFIG_IMPORT, start, guard, NAMES, '}'].join('\n')
+
+  expect(
+    guardedMigrationDifference(prior, candidate, CONFIG_FILE),
+  ).toBeDefined()
+})
+
+test.each([
+  CONFIG_IMPORT.replace('vitest.config', 'other'),
+  'const config = loadSettings()',
+  CONFIG_IMPORT + '; function shadow(config) {}',
+])('requires the real project configuration in %s', (setup) => {
+  const prior = [setup, NAMES].join('\n')
+  const candidate = [setup, PROJECTS, NAMES].join('\n')
+
+  expect(
+    guardedMigrationDifference(prior, candidate, CONFIG_FILE),
+  ).toBeDefined()
+})

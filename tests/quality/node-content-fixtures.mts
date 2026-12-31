@@ -90,7 +90,25 @@ const FIRST_PLAYER_JOURNEY = PLAYER_JOURNEY.extend({
   }),
 })
 
+const SPRITE_SEQUENCE = z.object({
+  group: z.number(),
+  frames: z.tuple([z.string()]).rest(z.string()),
+})
+const SPRITE_GRAPHICS = z.object({ animation: z.string(), map: z.string() })
+
 export const CONTENT_FIXTURES = {
+  goonkGraphics: z.record(z.string(), z.object({ graphics: SPRITE_GRAPHICS })),
+  anatomyPolicy: z.object({
+    maxArms: z.number(),
+    maxFeet: z.number(),
+    attachedNose: z.boolean(),
+    adibouNose: z.string(),
+    grades: z.array(z.string()),
+    states: z.array(z.string()),
+  }),
+  animationFrames: z.object({
+    sequences: z.tuple([SPRITE_SEQUENCE]).rest(SPRITE_SEQUENCE),
+  }),
   playerJourneys: z.looseObject({
     jobs: z.record(z.string(), z.array(z.string())),
     sharedModules: z.record(z.string(), z.string()),

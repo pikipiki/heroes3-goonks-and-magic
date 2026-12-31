@@ -158,3 +158,52 @@ it('requires a direct terrain parser import and identical input', () => {
     guardedMigrationDifference(otherSource, otherTarget, TARGET),
   ).toBeDefined()
 })
+
+const READ_JSON =
+  "import fs from 'node:fs'; const read = path => JSON.parse(fs.readFileSync(path, 'utf8')); "
+const READ_INPUT = "read('roster.json')"
+const READ_ORIGINAL = READ_JSON + BEFORE.replace(INPUT, READ_INPUT)
+const READ_CHECKED = READ_JSON + VALID.replace(INPUT, READ_INPUT)
+
+it('accepts a direct local JSON reader without changing its argument', () => {
+  const changed = READ_CHECKED.replace('roster.json', 'changed.json')
+
+  expect(
+    guardedMigrationDifference(READ_ORIGINAL, READ_CHECKED, TARGET),
+  ).toBeUndefined()
+  expect(
+    guardedMigrationDifference(READ_ORIGINAL, changed, TARGET),
+  ).toBeDefined()
+})
+
+it.each([
+  READ_JSON.replace('node:fs', 'other'),
+  READ_JSON.replace('const read', 'let read'),
+  READ_JSON.replace('JSON.parse', 'JSON.parse?.'),
+  READ_JSON.replace('fs.readFileSync', 'fs.readFileSync?.'),
+  READ_JSON.replace('JSON.parse', 'other.parse'),
+  READ_JSON.replace('path =>', 'async path =>'),
+  READ_JSON.replace('path =>', '(path = fallback()) =>'),
+  READ_JSON.replace('path,', 'change(path),'),
+  READ_JSON.replace('utf8', 'hex'),
+  READ_JSON + 'function shadow(read) { return read(1) } ',
+  READ_JSON + 'function shadow(fs) { return fs } ',
+  READ_JSON + 'function shadow(JSON) { return JSON } ',
+])('rejects a shadowed or nonstandard reader in %s', (reader) => {
+  const prior = READ_ORIGINAL.replace(READ_JSON, reader)
+  const proposed = READ_CHECKED.replace(READ_JSON, reader)
+
+  expect(guardedMigrationDifference(prior, proposed, TARGET)).toBeDefined()
+})
+
+it('rejects missing graphics and empty sprite sequences', () => {
+  expect(() => requireFixture({ hero: {} }, 'goonkGraphics')).toThrow(
+    'Invalid test fixture',
+  )
+  expect(() => requireFixture({ sequences: [] }, 'animationFrames')).toThrow(
+    'Invalid test fixture',
+  )
+  expect(() => requireFixture({ maxArms: 2 }, 'anatomyPolicy')).toThrow(
+    'Invalid test fixture',
+  )
+})

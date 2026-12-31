@@ -23,6 +23,13 @@ import {
   townOrders,
 } from '../../web/engine/town-orders.mjs'
 
+import type {
+  OrderCase,
+  OrderKey,
+  Action,
+  Arguments,
+} from './engine-orders.test.types.mts'
+
 const from = { armyId: 7, slot: 1 }
 const target = { armyId: 8, slot: 3 }
 const move = { side: 1, slot: 4, targetSlot: 5 }
@@ -31,7 +38,7 @@ const equipment = { slot: 1, backpackSlot: 20, itemId: 9, equipped: -1 }
 const cave = { operation: 2, selection: 3, option: 4 }
 const offer = { give: 6, receive: 0, lots: 2, price: 250, amount: 1 }
 
-const orders = [
+const orders: OrderCase[] = [
   ['cancel', windowOrders.cancel, [], [0]],
   ['confirm', windowOrders.confirm, [], [1]],
   ['new game', gameOrders.openNewGame, [2], [20, 2]],
@@ -157,13 +164,21 @@ const orders = [
   ['borrow', marketOrders.borrow, [6, 500], [115, 6, 500]],
 ]
 
-it.each(orders)('sends the order "%s"', (_name, order, values, expected) => {
-  const sent = []
+it.each(orders)(
+  'sends the order "%s"',
+  <Key extends OrderKey>(
+    _name: string,
+    order: Action<Key>,
+    values: Arguments[Key],
+    expected: number[],
+  ): void => {
+    const sent: (number | null)[][] = []
 
-  order((...message) => sent.push(message), ...values)
+    order((...message) => sent.push(message), ...values)
 
-  expect(sent).toEqual([expected])
-})
+    expect(sent).toEqual([expected])
+  },
+)
 
 it('names every order function in this list', () => {
   const groups = [

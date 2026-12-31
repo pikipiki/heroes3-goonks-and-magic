@@ -867,5 +867,6 @@
   "tests/quality/hosted-library-code-interactions.mts curly": 3,
   "tests/quality/visual-changes.mts curly": 2,
   "tests/quality/visual/stability.mts curly": 3,
+  "tests/quality/native-fixtures/ci-local-contract.mts curly": 1,
   "tests/quality/restrict-identifier.mts curly": 4
 }

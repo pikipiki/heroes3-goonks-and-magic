@@ -1,10 +1,9 @@
 import {
   guardedActionBinding,
-  readsCollector,
-  readsTerrainCatalogue,
   guardedPanelEdits,
 } from './migration-guard-imports.mts'
 import typescript from 'typescript'
+import { parsedFixture } from './migration-json-reader.mts'
 import { guardAliasEdits } from './migration-guard-aliases.mts'
 
 import type { ImportDeclaration, Node, SourceFile } from 'typescript'
@@ -240,37 +239,6 @@ function fixtureModule(target: string): string | undefined {
 }
 
 const FIXTURE_GUARD = 'requireFixture'
-
-function parsedFixture(call: RequiredCall): boolean {
-  const [value] = call.arguments
-  if (
-    !typescript.isCallExpression(value) ||
-    typescript.isOptionalChain(value)
-  ) {
-    return false
-  }
-
-  const parser = value.expression
-  if (call.arguments[1].text === 'terrainCatalogue') {
-    return readsTerrainCatalogue(value)
-  }
-
-  if (call.arguments[1].text === 'garbageCollector') {
-    return readsCollector(value)
-  }
-
-  if (
-    !typescript.isPropertyAccessExpression(parser) ||
-    typescript.isOptionalChain(parser)
-  ) {
-    return false
-  }
-
-  const receiver = parser.expression
-  const json = typescript.isIdentifier(receiver) && receiver.text === 'JSON'
-
-  return json && parser.name.text === 'parse'
-}
 
 function fixtureEdits(
   previous: SourceFile,

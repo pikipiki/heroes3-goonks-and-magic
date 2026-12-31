@@ -10,6 +10,43 @@ Le seuil courant d’ouverture des vagues est de huit réussites sur 20.
 Si DeepSeek ne répond plus ou si le solde est vide, poursuivre directement.
 La publication du serveur du relais requiert un accord distinct.
 
+## 31 décembre 2026 — 27 conversions après la qualification des 150
+
+Sur `migration/p08-p09-apres-qualification-150-261231`, sept tests
+supplémentaires rejoignent les vingt de `7f52dbb2c`. Le registre
+compte **573 fichiers JavaScript actifs** sur la branche de travail,
+dont 37 sources, 66 outils, 460 tests et 10 prototypes. Les 27 paires
+depuis `3f782cffc` sont reconnues. Les 1 063 preuves gelées restent
+identiques à `24fab513d`. Ces chiffres ne décrivent pas la publication.
+
+- Les deux parcours DeepSeek rejoués dans Chromium et WebKit conservent
+  les 976 assertions du chantier de la grotte en français et anglais
+  et les dix assertions du salon local. Les anciennes commandes passent
+  encore par le lanceur après retrait des sources JavaScript.
+- La partition de configuration Vitest conserve trois cas, 24 assertions
+  et les compteurs c8. Le contrat CI locale conserve 62 assertions
+  et les compteurs V8 des onze exécutions. Le contrôle CSS conserve
+  372 assertions, dont 289 comparaisons avec le parseur antérieur
+  à `f056cbd8d`. PostCSS utilise ses déclarations ES dans le projet qualité.
+- Les commandes du moteur gardent 110 cas et 216 assertions. Deux
+  erreurs de paramètres injectées en mémoire ont bien été refusées.
+  Les trois cas des créatures gardent leurs 1 188 assertions. Le harnais
+  reconnaît maintenant les lectures JSON locales directes et vérifie
+  les liaisons. Les dépôts temporaires copient le nouveau module.
+- Les 37 suites ciblées passent avec 470 tests, ainsi que les cinq
+  tests du hook UI. TypeScript strict, lint, format, inventaire et
+  transfert des diagnostics hérités passent. Le contrat Git reste
+  différé pour promesse non attendue et accès non typé.
+
+Le groupe navigateur 03 a fourni un candidat validé au premier envoi
+`52907460664` et un autre à la première correction `52911054929`.
+Suivre la dernière correction `52914613632` des 18 autres fichiers.
+Les groupes 04 et 05 sont en attente séquentielle avec 20 fichiers
+distincts chacun. Vérifier leurs pilotes avant toute reprise et ne pas
+renvoyer les mêmes fichiers. Continuer les tests à lecteur JSON partagé.
+La publication des 150 et du correctif OPFS dépend toujours des
+références de couverture Pages. Aucun workflow ni registre privé modifié.
+
 ## 31 décembre 2026 — 20 conversions après la qualification des 150
 
 Sur `migration/p08-p09-apres-qualification-150-261231`, les 16 ports

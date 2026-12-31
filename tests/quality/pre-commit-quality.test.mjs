@@ -61,6 +61,7 @@ beforeEach(() => {
     quality + '/migration-narrowing-guards.mts',
     quality + '/migration-guard-aliases.mts',
     quality + '/migration-guard-imports.mts',
+    quality + '/migration-json-reader.mts',
     quality + '/migration-guard-fixed-key.mts',
     quality + '/migration-required-guard.mts',
     quality + '/migration-guard-blocks.mts',

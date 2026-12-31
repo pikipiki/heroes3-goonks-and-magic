@@ -2709,7 +2709,7 @@
       "count": 17
     }
   },
-  "tests/goonk-anatomy.test.mjs": {
+  "tests/goonk-anatomy.test.mts": {
     "id-length": {
       "count": 7
     }

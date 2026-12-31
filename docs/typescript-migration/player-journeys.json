@@ -3232,7 +3232,7 @@
         "proof": [
           {
             "job": "journeys",
-            "file": "work/browser-tests/cave-builder-opening-e2e.mjs"
+            "file": "work/browser-tests/cave-builder-opening-e2e.mts"
           },
           {
             "job": "vitest",
@@ -3947,7 +3947,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/online-room-native-e2e.mjs"
+            "file": "work/browser-tests/online-room-native-e2e.mts"
           }
         ]
       }
@@ -4009,7 +4009,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/online-room-native-e2e.mjs"
+            "file": "work/browser-tests/online-room-native-e2e.mts"
           }
         ]
       }

@@ -9,7 +9,17 @@ import {
 } from 'node:fs'
 import { join } from 'node:path'
 
+import type { SpawnSyncReturns } from 'node:child_process'
+
 const [workspace, sandbox, raw] = process.argv.slice(2)
+if (workspace === undefined || sandbox === undefined) {
+  throw new Error('Missing local CI paths')
+}
+
+if (raw === undefined) {
+  throw new Error('Missing coverage output')
+}
+
 const root = join(sandbox, 'repo')
 const temporary = join(sandbox, 'tmp')
 const bin = join(sandbox, 'bin')
@@ -38,7 +48,7 @@ writeFileSync(
   '#!/bin/sh\n[ "$*" = "auth token" ] || exit 9\nprintf "called\\n" >> "$TEST_TOKEN_CALLS"\nprintf "fixture-token\\n"\n',
   { mode: 0o755 },
 )
-function git(...args) {
+function git(...args: string[]): string {
   const result = spawnSync('git', args, { cwd: root, encoding: 'utf8' })
   assert.ifError(result.error)
   assert.equal(result.status, 0, result.stderr)
@@ -62,7 +72,8 @@ git(
   'Visual-change: hero, troops',
 )
 
-const expression = (body) => '$' + '{{ ' + body + ' }}'
+const expression: (body: string) => string = (body) =>
+  '$' + '{{ ' + body + ' }}'
 const config = [
   { name: 'Checkout', uses: 'actions/checkout@v4' },
   { name: 'No command' },
@@ -111,7 +122,7 @@ const config = [
     run: 'echo reached-beta',
   },
 ]
-const writeWorkflow = (steps) =>
+const writeWorkflow: (steps: readonly unknown[]) => void = (steps) =>
   writeFileSync(
     join(root, '.github/workflows/pages.yml'),
     JSON.stringify({
@@ -121,7 +132,11 @@ const writeWorkflow = (steps) =>
     }),
   )
 
-function run(args, status, extraChanges = 'extra hero') {
+function run(
+  args: string[],
+  status: number,
+  extraChanges: string | null = 'extra hero',
+): SpawnSyncReturns<string> {
   const environment = { ...process.env }
   delete environment.GOONK_VISUAL_CHANGES
   if (extraChanges !== null) environment.GOONK_VISUAL_CHANGES = extraChanges
@@ -174,6 +189,10 @@ assert.deepEqual(readdirSync(join(temporary, 'goonk-ci-local')), [
   'history.log',
 ])
 assert.equal(history.length, 3)
+if (history[0] === undefined || history[2] === undefined) {
+  throw new Error('Incomplete local CI history')
+}
+
 assert.match(history[0], /\{"alpha":\[\]\}$/)
 assert.match(history[2], /\{"beta":\["First beta failure"\]\}$/)
 assert.match(baseline, /^[a-f0-9]{40}$/)

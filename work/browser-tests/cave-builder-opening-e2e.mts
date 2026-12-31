@@ -8,6 +8,29 @@ import {
   savedLanguage,
   visibleBox,
 } from './engine-bridge-fixture.mjs'
+import type {
+  Locator,
+  Page,
+} from '../../tests/quality/node_modules/playwright/test.mjs'
+import type { EngineBridge } from './engine-bridge-fixture.mjs'
+
+interface Size {
+  readonly width: number
+  readonly height: number
+}
+
+interface Words {
+  readonly build: string
+  readonly builder: string
+  readonly close: string
+  readonly confirm: string
+  readonly intro: RegExp
+  readonly idle: string
+  readonly firstOffer: RegExp
+  readonly secondOffer: RegExp
+}
+
+type VisibleBox = Awaited<ReturnType<typeof visibleBox>>
 
 const openings = 10
 const viewports = [
@@ -88,7 +111,11 @@ const ruinedTown = {
   },
 }
 
-async function openedPosition(page, size, words) {
+async function openedPosition(
+  page: Page,
+  size: Size,
+  words: Words,
+): Promise<{ panel: Locator; intro: VisibleBox }> {
   const label = JSON.stringify(size)
   const launcher = page.getByRole('button', { name: words.builder })
   await launcher.tap()
@@ -103,10 +130,14 @@ async function openedPosition(page, size, words) {
   assertInside(intro, { x: 0, y: 0, ...size }, 'The first line shows ' + label)
   if (size.height > size.width)
     assert(intro.y >= title.bottom, 'The title clears the first line ' + label)
+
   return { panel, intro }
 }
 
-async function checkOfferSelection(panel, words) {
+async function checkOfferSelection(
+  panel: Locator,
+  words: Words,
+): Promise<void> {
   const firstOffer = panel.getByRole('button', { name: words.firstOffer })
   const secondOffer = panel.getByRole('button', { name: words.secondOffer })
 
@@ -117,10 +148,15 @@ async function checkOfferSelection(panel, words) {
   await expect(secondOffer).toHaveAttribute('aria-pressed', 'true')
 }
 
-async function checkOpenings(page, bridge, size, words) {
+async function checkOpenings(
+  page: Page,
+  bridge: EngineBridge,
+  size: Size,
+  words: Words,
+): Promise<void> {
   await page.setViewportSize(size)
   await bridge.replace(town)
-  const positions = []
+  const positions: number[] = []
   for (let count = 0; count < openings; count += 1) {
     const { panel, intro } = await openedPosition(page, size, words)
     await bridge.settle()
@@ -142,6 +178,7 @@ async function checkOpenings(page, bridge, size, words) {
       page.getByRole('button', { name: words.builder }),
     ).toBeFocused()
   }
+
   assert.deepEqual(
     positions,
     positions.map(() => positions[0]),
@@ -149,7 +186,12 @@ async function checkOpenings(page, bridge, size, words) {
   )
 }
 
-async function checkBuildOpenings(page, bridge, size, words) {
+async function checkBuildOpenings(
+  page: Page,
+  bridge: EngineBridge,
+  size: Size,
+  words: Words,
+): Promise<void> {
   await page.setViewportSize(size)
   await bridge.replace({ mode: 'menu' })
   await bridge.replace({ ...town, buildings: [townHall] })
@@ -169,7 +211,11 @@ async function checkBuildOpenings(page, bridge, size, words) {
   await lists.waitFor()
 }
 
-async function checkRuinRebuild(page, bridge, words) {
+async function checkRuinRebuild(
+  page: Page,
+  bridge: EngineBridge,
+  words: Words,
+): Promise<void> {
   await bridge.replace({ mode: 'menu' })
   await bridge.replace(ruinedTown)
   await page.getByRole('button', { name: words.builder }).tap()
@@ -192,8 +238,10 @@ await forEachBrowser(async ({ name, browser }) => {
     })
     const bridge = await openEngineBridge(page)
     for (const size of viewports) await checkOpenings(page, bridge, size, words)
+
     for (const size of buildViewports)
       await checkBuildOpenings(page, bridge, size, words)
+
     assert.deepEqual(
       bridge.commands(),
       [],

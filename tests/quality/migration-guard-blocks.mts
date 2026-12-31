@@ -1,5 +1,8 @@
 import typescript from 'typescript'
 
+import { sameErasedModule } from './check-erased-module.mts'
+import { identifiers } from './migration-guard-imports.mts'
+
 import type { Expression, IfStatement } from 'typescript'
 
 import type { GuardEdit } from './migration-guard-aliases.types.mts'
@@ -142,4 +145,66 @@ export function guardedDeclarationEdits(
   }
 
   return edits
+}
+
+const CONFIG_TEST =
+  'tools/migration-harness/native-coverage-fixtures/generic-vitest-config-native.test.mts'
+const SETTINGS = '../../../tests/quality/vitest.config.mts'
+const PROJECT_CHECK = `!config.test.projects.every(project =>
+  typeof project === 'object' && project !== null &&
+  'test' in project && project.test !== undefined)`
+
+export function checksInlineProjects(
+  expression: Expression,
+  target: string,
+): boolean {
+  if (
+    target !== CONFIG_TEST ||
+    !typescript.isPrefixUnaryExpression(expression)
+  ) {
+    return false
+  }
+
+  const source = expression.getSourceFile()
+  const names = identifiers(source, 'config')
+  const [binding, ...references] = names
+  if (!binding || !typescript.isImportClause(binding.parent)) {
+    return false
+  }
+
+  const clause = binding.parent
+  const path = clause.parent.moduleSpecifier
+  const direct = clause.name === binding && !clause.isTypeOnly
+  const trusted = typescript.isStringLiteral(path) && path.text === SETTINGS
+  if (!direct || !trusted) {
+    return false
+  }
+
+  for (const name of references) {
+    const parent = name.parent
+    if (
+      !typescript.isPropertyAccessExpression(parent) ||
+      parent.expression !== name
+    ) {
+      return false
+    }
+  }
+
+  return sameErasedModule(PROJECT_CHECK, expression.getText(source))
+}
+
+export function ordinaryError(expression: Expression): boolean {
+  if (!typescript.isNewExpression(expression)) {
+    return false
+  }
+
+  const { expression: constructor, arguments: args } = expression
+  const [message] = args ?? []
+  const hasMessage = args?.length === 1 && message !== undefined
+  const nativeError =
+    typescript.isIdentifier(constructor) && constructor.text === 'Error'
+
+  const literalMessage = hasMessage && typescript.isStringLiteral(message)
+
+  return nativeError && literalMessage
 }
