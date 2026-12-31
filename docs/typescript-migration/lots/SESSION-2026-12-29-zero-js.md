@@ -3350,6 +3350,39 @@ Sur 19 demandes, 7 réponses enregistrées, une réservation sans reçu et
 après une heure d’expiration. Le groupe navigateur 03 attend la libération
 et le bilan du groupe 02. Ne toucher ni aux envois 3D ni au registre.
 
+## 31 décembre 2026 — 38 conversions après la qualification des 150
+
+Le lot est poussé et vérifié sur GitHub au commit 8e10657aedc30411c77a48de9c10fdd9e2faee14.
+Sur `migration/p08-p09-apres-qualification-150-261231`, les cinq suites
+suivant `0ffaf2540` portent à 38 les renommages vérifiés depuis
+`3f782cffc`. La branche de travail garde **562 JavaScript actifs** dont
+37 sources, 66 outils, 449 tests et 10 prototypes. Aucun changement
+dans les 1 063 preuves gelées par rapport à `24fab513d`.
+
+- Les conditions de campagne, les portraits des héros et des factions,
+  les poses des créatures et la progression conservent 16 cas et
+  3 665 assertions Node. Les traces restent identiques par cas et au
+  chargement après retrait des anciens fichiers. Les tests de rejet
+  des paramètres de compilation passent aussi pour les tableaux et
+  la valeur nulle explicitement contrôlés par le parseur.
+- La lecture des configurations locales est vérifiée séparément des
+  imports des compilateurs. Les tests du hook emportent le nouveau
+  module. Les cinq cas Node du hook passent. Le contrôle qualité
+  TypeScript strict, le lint indexé, le format, la vérification des
+  styles et la réconciliation passent. Vitest valide 504 cas dans
+  39 suites. Les diagnostics de style sont transférés à total constant.
+- Sur la référence JavaScript du groupe navigateur 04, huit des neuf
+  comparateurs passent. Le téléchargement initial passe sur Chromium
+  mais WebKit attend deux fois en vain la fin du premier enregistrement.
+  Sur WebKit, le choix de cible reste au salon sans la carte de test.
+  Chromium réussit. Ces deux parcours restent à vérifier avant tout port.
+
+Suivre l’envoi `52918513454` et ses corrections automatiques. Ne pas
+relancer le groupe 04 ni le 05 déjà en attente. Continuer P08/P09
+sans modifier les workflows, le registre privé ou la 3D. Les 150
+conversions qualifiées et le correctif OPFS restent à publier après
+résolution du blocage des références de couverture Pages.
+
 ## 31 décembre 2026 — 33 conversions après la qualification des 150
 
 Le lot est poussé et vérifié sur GitHub au commit 0ffaf2540f8171e0e81ff4967a8c5f1a222fab92.
