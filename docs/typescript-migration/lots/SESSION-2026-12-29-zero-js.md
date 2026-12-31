@@ -3350,6 +3350,38 @@ Sur 19 demandes, 7 réponses enregistrées, une réservation sans reçu et
 après une heure d’expiration. Le groupe navigateur 03 attend la libération
 et le bilan du groupe 02. Ne toucher ni aux envois 3D ni au registre.
 
+## 31 décembre 2026 — artefacts et fin du groupe navigateur 05
+
+Le lot est poussé et vérifié sur GitHub au commit 94c9de7808d86331fea6af5ec28e05e431f4acd3.
+Sur `migration/p08-p09-apres-qualification-150-261231`, 65 conversions
+sont vérifiées depuis `3f782cffc`. Il reste **535 JavaScript actifs** dont
+37 sources, 62 outils, 426 tests et 10 prototypes. Les 1 063 fichiers
+gelés restent identiques à `24fab513d`.
+
+- Yeux de dragon et invocations conservent 7 cas Node et 37 assertions,
+  sans saut avec `TUM_SOURCE`. Pour les Yeux, le fichier original diffère
+  de l’empreinte du CSV historique. Les octets rejoués sont identiques
+  sur `24fab513d`, `3f782cffc` et le parent du lot. CSV préservé.
+- Le contrat de `assert.throws` couvre le message sans prédicat et refuse
+  trois appels invalides. Le validateur distingue les lectures par
+  `Object.entries` des remplacements de méthode. TypeScript strict,
+  lint, format, inventaire et 360 tests dans 13 suites passent localement.
+  Les deux modules du harnais atteignent 100 % aux quatre mesures.
+- Navigateur 05 termine à 2 présélections sur 20, aucune intégrée.
+  La deuxième correction `52936666108` donne 8 propositions sur 19.
+  Les options WoG restent bloquées sur le témoin JavaScript. Le port
+  `spell-cancel-compare` avec le nouvel import passe la revue et les deux
+  navigateurs, avec 96 PNG identiques octet pour octet, 160 assertions
+  Playwright dans le même ordre et 98 assertions Node. Candidat conservé
+  localement sous l’empreinte
+  `27d13943e4bb35babccf7ea6cc82adb19c5cc96df3bfc3a06d3d74652b8f5cad`.
+  La commande G2 exige encore le chemin en `.mjs`. Ne pas le renvoyer.
+
+Suivre outils 06, démarré automatiquement sur 20 fichiers distincts
+(`52940243501`). Continuer les ports ERA. Les 65 conversions restent
+hors de main. Les références de couverture Pages bloquent la publication
+des 150 et du correctif OPFS. Préserver workflows, registre et 3D.
+
 ## 31 décembre 2026 — sol de combat, points de vie et Spring Spirit
 
 Le lot est poussé et vérifié sur GitHub au commit acce8a8c37b86573bb777f33d9ac87ba835c3f84.
