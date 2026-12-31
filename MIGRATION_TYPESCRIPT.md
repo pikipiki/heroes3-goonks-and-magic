@@ -5,6 +5,23 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
 
+## 31 décembre 2026 — mesures effectives des sept outils du lot de 74
+
+Le précontrôle 52968711684 passe les suites mais refuse sept modules au
+rapprochement 164003417150. Les contrats du rapport initial, du processus
+visuel et des règles ESLint sont exercés sous Vitest. Les deux règles
+nomment leur export pour que V8 compte l’appel. La suite des processus
+enfants rejoue les tests Node dans des répertoires isolés, compare les
+rapports CLI et utilise des captures V8 des exemples de test avec Ajv.
+La configuration Storybook témoin provient de 78cfe6e1, avec son empreinte
+vérifiée par la suite historique. Aucun compteur de test ni seuil réduit.
+
+Localement les 76 tests passent avec les limites de temps habituelles.
+Les sept modules couvrent 624 lignes, 830 instructions, 116 fonctions
+et 504 branches sur autant. TypeScript strict et ESLint ciblé passent.
+Prochaine étape, précontrôle puis qualification sur le même commit.
+DeepSeek suspendu. La proposition de recherche est isolée dans la PR 258.
+
 ## 31 décembre 2026 — contrôle des déclarations de comparaison visuelle
 
 Le précontrôle 52967514765 a passé les tests Node puis ESLint a refusé

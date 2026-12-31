@@ -26445,5 +26445,25 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Suite migrée vers work/browser-tests/material-surfaces-e2e.mts."
+  },
+  "tests/quality/baseline-report.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Validation des inventaires et rapports de couverture du jeu et du relais."
+  },
+  "tests/quality/child-lint-capture.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Fixture isolée des appels ESLint et des validateurs Ajv sous couverture V8."
+  },
+  "tests/quality/child-verification.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité des mesures CLI et de la recomposition des rapports avec les suites natives."
+  },
+  "tests/quality/tooling-contracts.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Diagnostics ESLint et contrats du traitement des captures visuelles."
   }
 }
