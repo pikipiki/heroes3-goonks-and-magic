@@ -4946,3 +4946,5 @@ Demande de Franky du 31 décembre, 18 h 40 UTC : la 3D doit suivre les réglages
 - Le premier contrôle sur GitHub (`937016f16`) s'est arrêté sur `deepseek-mechanical-hints`, un test sans rapport avec la 3D qui a dépassé 20 secondes.
 - Reste : contrôle complet sur GitHub, publication.
 - [Contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53031749369) sur `165b9f090`, couverture épinglée. Il couvre aussi les sorts en volume et l'écran noir. Reste : publication et vérification en ligne.
+
+Sorts en volume, écran noir et clics publiés : [Pages verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53034617331) sur `6df0c38fd`, 762 fichiers servis identiques. Combat 3D vu sur le site en ligne, sans écran vide. Essai iPhone simulé : [exécution](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53037858940). Un essai sur le site doit autoriser le service worker, sinon le jeu ne démarre pas. Reste : avis de Franky sur un vrai P30 Pro.
