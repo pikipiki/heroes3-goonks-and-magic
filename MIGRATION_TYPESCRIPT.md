@@ -5,6 +5,14 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
 
+## 31 décembre 2026 — proposition de recherche de la preuve Pages
+
+Proposition séparée dans `docs/typescript-migration/recherche-preuve-couverture.md`.
+Elle décrit la vérification de la provenance et les cas de refus. Aucun
+workflow modifié. Revue documentaire sur la version publiée des 150 ports
+et du correctif OPFS. Le lot des 74 reste séparé jusqu’à validation de ses
+mesures natives. Examiner la proposition avant toute mise en œuvre.
+
 ## 31 décembre 2026 — première publication, preuves de couverture
 
 Précontrôle `52955119044` et qualification `52956534983` réussis sur
