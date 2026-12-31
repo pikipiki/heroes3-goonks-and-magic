@@ -14,10 +14,10 @@ import { pathToFileURL } from 'node:url'
 import { expect } from 'vitest'
 
 const STAGED = 'tests/quality/check-staged-lint.mjs'
-const GIT = 'tests/quality/git-quality.mjs'
+const GIT_QUALITY = 'tests/quality/git-quality.mjs'
 const CONFIG = 'tests/quality/eslint.config.mjs'
 const CONTRACT = 'tests/quality/native-fixtures/git-quality-contract.mjs'
-const TARGETS = [STAGED, GIT]
+const TARGETS = [STAGED, GIT_QUALITY]
 const PACKAGES = [
   'ajv',
   'fast-deep-equal',
@@ -28,7 +28,7 @@ const PACKAGES = [
 ]
 const UNIT = `import { expect, test } from 'vitest'
 import { choose as lint } from './${STAGED}'
-import { choose as check } from './${GIT}'
+import { choose as check } from './${GIT_QUALITY}'
 
 test('accepts both commands', () => {
   expect(lint('yes')).toBe('accepted')
@@ -55,7 +55,7 @@ function snapshot(
 
 function capture(root: string, directory: string): void {
   const copy = join(directory, 'copy')
-  const files = [STAGED, GIT, CONFIG, CONTRACT].map((projectPath) => {
+  const files = [STAGED, GIT_QUALITY, CONFIG, CONTRACT].map((projectPath) => {
     const source = join(root, projectPath)
     const snapshotPath = 'sources/' + projectPath
     const sha256 = snapshot(directory, source, snapshotPath)
@@ -77,7 +77,7 @@ function capture(root: string, directory: string): void {
   const ignored = [{ fixtureUrl, sha256, snapshotPath }]
   const mapping = { version: 1, files, ignored }
   const NODE_V8_COVERAGE = join(directory, 'raw')
-  const env = { ...process.env, NODE_V8_COVERAGE }
+  const environment = { ...process.env, NODE_V8_COVERAGE }
   const config = pathToFileURL(join(copy, CONFIG)).href + '?mtime=1'
 
   writeFileSync(join(directory, 'source-map.json'), JSON.stringify(mapping))
@@ -89,12 +89,12 @@ function capture(root: string, directory: string): void {
     '--import',
     join(copy, CONTRACT),
     '--import',
-    join(copy, GIT),
+    join(copy, GIT_QUALITY),
     join(copy, STAGED),
     'no',
   ]
   const result = execFileSync(process.execPath, argumentsList, {
-    env,
+    env: environment,
     encoding: 'utf8',
   })
 
@@ -113,7 +113,7 @@ export function recordLintCapture(
   const unit = join(directory, 'lint-unit')
   const destination = join(directory, 'lint-report')
 
-  for (const file of [STAGED, GIT, CONFIG, CONTRACT]) {
+  for (const file of [STAGED, GIT_QUALITY, CONFIG, CONTRACT]) {
     snapshot(root, source, file)
   }
 

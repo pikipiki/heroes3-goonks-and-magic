@@ -59,6 +59,7 @@ test('filters nested relay files and test suites before recording provenance', a
   process.argv = [...LAUNCH.slice(0, 2), 'relay', RELAY]
 
   await import('./baseline.mts')
+
   const files = await import('node:fs')
 
   expect(files.writeFileSync).toHaveBeenCalledWith(
@@ -76,6 +77,7 @@ test('records frontend, scripts and engine bridge by default', async () => {
   process.argv = LAUNCH.slice(0, 2)
 
   await import('./baseline.mts')
+
   const files = await import('node:fs')
 
   expect(files.writeFileSync).toHaveBeenCalledTimes(3)

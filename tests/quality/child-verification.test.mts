@@ -48,8 +48,8 @@ vi.mock('node:test', async () => {
 
 const RULES = 'rule-recompose.mjs'
 const MERGER = 'merge-actual-cli.mjs'
-const RAW = 'coverage-final.json'
-const SHA = 'qualification-sha.txt'
+const RAW_REPORT = 'coverage-final.json'
+const REVISION_FILE = 'qualification-sha.txt'
 const BINDING = 'source-binding.json'
 const PROOF = 'recomposition-proof.json'
 const FIRST = 'tests/quality/check-format.mjs'
@@ -78,7 +78,7 @@ async function bind(
 ): Promise<void> {
   const destination = join(directory, 'bound-' + kind)
   const before = join(directory, kind + '-before.json')
-  const files = [RAW, SHA]
+  const files = [RAW_REPORT, REVISION_FILE]
   const extra: string[] = []
 
   if (kind === 'global') {
@@ -104,8 +104,8 @@ async function bind(
     'bind',
     join(directory, 'repo'),
     before,
-    join(destination, RAW),
-    join(destination, SHA),
+    join(destination, RAW_REPORT),
+    join(destination, REVISION_FILE),
     binding,
     ...extra,
   )
@@ -118,6 +118,7 @@ function ruleTests(directory: string): void {
     const parameters = recordLintCapture(directory, PACKAGES)
 
     await invoke(MERGER, ...parameters)
+
     const result = join(directory, 'lint-report.manifest.json')
 
     expect(readFileSync(result, 'utf8')).toContain('ignoredAnonymousScripts')
@@ -128,7 +129,7 @@ function ruleTests(directory: string): void {
   const isolated = join(directory, 'isolated')
 
   test('binds the candidate and isolated reports to the same committed bytes', async () => {
-    const revision = readFileSync(join(merged, SHA), 'utf8').trim()
+    const revision = readFileSync(join(merged, REVISION_FILE), 'utf8').trim()
     const snapshot = join(directory, 'in-process.json')
 
     await invoke(RULES, 'snapshot', root, revision, snapshot)
@@ -145,8 +146,8 @@ function ruleTests(directory: string): void {
 
     await invoke(RULES, 'recompose', root, merged, isolated, result)
 
-    expect(readFileSync(join(result, RAW))).toEqual(
-      readFileSync(join(directory, 'cli-rule-recomposed', RAW)),
+    expect(readFileSync(join(result, RAW_REPORT))).toEqual(
+      readFileSync(join(directory, 'cli-rule-recomposed', RAW_REPORT)),
     )
     await expect(invoke(RULES, 'unknown-mode')).rejects.toThrow(
       'usage: rule-recompose',
@@ -157,7 +158,7 @@ function ruleTests(directory: string): void {
 function globalTests(directory: string): void {
   test('matches the native CLI output on the same captured processes', async () => {
     const result = join(directory, 'in-process-child')
-    const unit = join(directory, 'unit', RAW)
+    const unit = join(directory, 'unit', RAW_REPORT)
     const capture = join(directory, 'actual-cohort-capture')
 
     await invoke(
@@ -170,8 +171,8 @@ function globalTests(directory: string): void {
       SECOND,
     )
 
-    expect(readFileSync(join(result, RAW))).toEqual(
-      readFileSync(join(directory, 'actual-cohort-merged', RAW)),
+    expect(readFileSync(join(result, RAW_REPORT))).toEqual(
+      readFileSync(join(directory, 'actual-cohort-merged', RAW_REPORT)),
     )
     await expect(invoke(MERGER)).rejects.toThrow('usage: node merge-actual-cli')
   })
@@ -192,6 +193,7 @@ async function registerSuite(name: string): Promise<string> {
 
   copyFileSync(join(TOOLS, suite), join(directory, suite))
   await import(pathToFileURL(join(directory, suite)).href)
+
   const fixture = readdirSync(directory).find((file) =>
     file.startsWith('fixture-'),
   )

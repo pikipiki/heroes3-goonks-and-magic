@@ -5,6 +5,15 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
 
+## 31 décembre 2026 — contrôle de structure des nouvelles suites
+
+La tâche 164008586914 du précontrôle 52971572798 a signalé quatre
+identifiants courts et quatre séparations dans les tests. Corrections
+limitées à ces noms et lignes vides. Le contrôle complet des règles
+d’écriture et de structure passe en local, ainsi que Prettier et les
+76 tests à 100 % sur les sept modules. Aucune référence de dette modifiée.
+Relancer le précontrôle des 74 puis qualifier son commit exact si vert.
+
 ## 31 décembre 2026 — mesures effectives des sept outils du lot de 74
 
 Le précontrôle 52968711684 passe les suites mais refuse sept modules au
