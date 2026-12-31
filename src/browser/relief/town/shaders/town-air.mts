@@ -1,6 +1,14 @@
 export const TOWN_AIR = `
 uniform highp sampler2D u_noise;
 
+const float SKY_DEPTH = .4;
+const float HAZE_LIGHT = .28;
+
+vec3 landColour(vec3 paint) {
+  float grey = dot(paint, vec3(.35, .5, .15));
+  return mix(vec3(grey), paint, .84) * vec3(.4, .4, .42);
+}
+
 float cloudShade(vec3 point) {
   vec2 place = vec2(point.x, point.z * .6) / 5200. + vec2(TIME * .005, 0.);
   return 1. - .42 * smoothstep(.5, .72, texture(u_noise, place).b) * (1. - NIGHT);
@@ -8,7 +16,7 @@ float cloudShade(vec3 point) {
 
 vec3 withHaze(vec3 colour, float distance) {
   float haze = 1. - exp(-max(distance - 3500., 0.) / 36000.);
-  return mix(colour, u_hazeColour.rgb * .62, haze * .55);
+  return mix(colour, u_hazeColour.rgb * HAZE_LIGHT, haze * .5);
 }
 
 float cloudNoise(vec2 place) {
@@ -31,6 +39,6 @@ vec3 skyColour(vec2 view, out float cloud) {
   float towardsSun = max(dot(normalize(vec3(view, 1.)), u_sun.xyz), 0.);
   vec3 white = (u_sunColour.rgb * .4 + u_shadeColour.rgb * 1.1) * light;
   white += u_sunColour.rgb * pow(towardsSun, 6.) * .16;
-  return mix(clear, white, cloud * .85);
+  return mix(clear, white, cloud * .85) * mix(SKY_DEPTH, 1., NIGHT);
 }
 `

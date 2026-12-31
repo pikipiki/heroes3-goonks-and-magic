@@ -131,9 +131,7 @@ void main() {
   if (shape < .02) discard;
 
   vec3 colour = paint.rgb * paint.rgb;
-  if (.5 < kind && kind < 1.5) {
-    colour = mix(vec3(dot(colour, vec3(.35, .5, .15))), colour, .74) * vec3(.9, .82, .86);
-  }
+  if (.5 < kind && kind < 1.5) colour = landColour(colour);
   vec3 raw = colour;
   colour *= daylight(texture(u_relief, v_pixel / u_atlasSize).rgb) * (1. + cloth * wave * .22);
   if (isGate) {

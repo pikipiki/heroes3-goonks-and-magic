@@ -27,9 +27,9 @@ vec3 stars(float cloud) {
 vec4 farLand() {
   vec2 place = vec2(512. + 1446. * v_view.x, 90. - 1446. * v_view.y);
   vec4 land = texture(u_far, clamp(place, vec2(-9999., 1.), vec2(9999., 255.)) / vec2(1024., 256.));
-  vec3 light = u_shadeColour.rgb * 1.2 + u_sunColour.rgb * .8;
+  vec3 light = u_shadeColour.rgb * .6 + u_sunColour.rgb * .36;
   float haze = .16 + .22 * smoothstep(.03, 0., v_view.y) * (1. - NIGHT);
-  vec3 colour = mix(land.rgb * land.rgb * light, u_hazeColour.rgb * .62, haze);
+  vec3 colour = mix(land.rgb * land.rgb * light, u_hazeColour.rgb * HAZE_LIGHT, haze);
   return vec4(colour, land.a * smoothstep(1., 6., place.y));
 }
 
@@ -70,7 +70,7 @@ vec3 water(vec2 place, vec3 ground) {
   float cloud;
   vec3 sky = skyColour(vec2(wave.x * .2, .16 + wave.y * .1), cloud);
   float glint = smoothstep(.3, .46, wave.x + wave.y);
-  vec3 light = u_shadeColour.rgb * 1.1 + u_sunColour.rgb * .7;
+  vec3 light = u_shadeColour.rgb * .8 + u_sunColour.rgb * .45;
   vec3 shine = (u_sunColour.rgb * .55 + u_skyColour.rgb * .5) * glint;
   return below * below * light + sky * .13 + shine;
 }
@@ -81,8 +81,7 @@ void main() {
   if (shown < .004) discard;
   place /= vec2(1024., 1536.);
   vec4 ground = texture(u_ground, place);
-  vec3 colour = ground.rgb * ground.rgb;
-  colour = mix(vec3(dot(colour, vec3(.35, .5, .15))), colour, .74) * vec3(.9, .82, .86);
+  vec3 colour = landColour(ground.rgb * ground.rgb);
   vec3 sun = u_sunColour.rgb * (.45 + .55 * max(u_sun.y, 0.)) * cloudShade(v_point);
   colour *= u_shadeColour.rgb * 1.25 + sun + lampLight(v_point, vec3(0., 1., 0.), .5);
   if (ground.a < .99) colour = mix(water(place, colour), colour, ground.a);
@@ -111,7 +110,7 @@ void main() {
   float fast = texture(u_noise, place * vec2(1.7, 3.4) - vec2(TIME * .007, 0.)).b;
   float edge = smoothstep(0., .35, v_corner.y) * smoothstep(1., .35, v_corner.y);
   float share = smoothstep(.3, .78, slow * .6 + fast * .4) * edge * u_mist.z;
-  o_colour = vec4((u_hazeColour.rgb * .62 + u_sunColour.rgb * .1) * share, share);
+  o_colour = vec4((u_hazeColour.rgb * HAZE_LIGHT + u_sunColour.rgb * .1) * share, share);
 }`
 
 export const SKY_SHADER: ShaderSource = {
