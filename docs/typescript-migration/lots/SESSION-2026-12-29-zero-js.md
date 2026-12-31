@@ -3807,3 +3807,9 @@ machine lente : traiter leur durée s’ils échouent encore. Les 572 fichiers
 servis sont identiques. Vraies parties lancées en ligne, 3D éteinte puis
 allumée dans une ville Château. Essai iPhone 52872150137 réussi, 3D éteinte.
 Prochaine action : avis de Franky sur ses deux téléphones, puis R05 et R06.
+
+Retour de Franky, essai sur téléphone : le fond de la ville Château 3D est trop
+clair. Ciel, lointain, herbe et brume sont assombris dans les shaders de
+`src/browser/relief/town/shaders`, les bâtiments gardent leur lumière. Comparé
+aux jours 1, 3, 5 et 7, sans changement de l’affichage habituel. Prochaine
+action : contrôles GitHub, publication, puis nouvel avis de Franky.
