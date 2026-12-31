@@ -68,6 +68,7 @@ void main() {
   if (v_point.y < -1.) discard;
   float distance = dot(v_point - u_place.xyz, u_forward.xyz);
   float shown = keepClear(smoothstep(u_nearFade.x, u_nearFade.y, distance));
+  shown = clamp((shown - .5) * 6. + .5, 0., 1.);
   if (shown < 1. && shown <= sieve()) discard;
   vec3 towardsEye = normalize(u_place.xyz - v_point);
   if (12.5 < v_picture.z) {

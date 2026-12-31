@@ -623,6 +623,7 @@
   "generated/web/relief/battle/relief-battle.mjs",
   "generated/web/relief/battle/shaders/battle-ground-shaders.mjs",
   "generated/web/relief/battle/shaders/battle-troop-shaders.mjs",
+  "generated/web/relief/battle/shaders/fine-paint-shader.mjs",
   "generated/web/engine/engine-map.mjs",
   "generated/web/map-relief-reading.mjs",
   "generated/web/map-relief-taps.mjs",

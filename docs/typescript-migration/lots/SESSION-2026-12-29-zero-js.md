@@ -4894,3 +4894,18 @@ Quatre demandes de Franky du 31 décembre, 15 h 52 UTC.
 - [Contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53001217477) sur `00504eee0`, couverture épinglée.
 - Reste : publication, essai sur l'iPhone simulé.
 - `main` (`03d4c81de`) est réuni à la branche avant le contrôle complet. Il ne contenait rien de nouveau.
+
+Ce lot est [en ligne](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53004663847) sur `4f618a015`. L'[essai sur l'iPhone simulé](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53009539050) est vert.
+
+## Couleurs fidèles des créatures
+
+Demande de Franky du 31 décembre, 17 h 53 UTC, avec une capture de son iPhone : couleurs étranges, comme dédoublées.
+
+- Cause : l'éclaircissement des teintes sombres amplifiait aussi leur couleur. Les créatures de troisième amélioration, déjà très vives, devenaient fluo. La netteté forcée ajoutait des liserés.
+- `shaders/fine-paint-shader.mts` agrandit chaque dessin en suivant ses contours, comme le prototype. L'accentuation des points et le liseré doré fort sont retirés.
+- Les teintes sombres restent éclaircies, mais leur couleur est calmée. La lumière du décor teinte moins les créatures.
+- Le feuillage proche disparaît plus nettement : les points noirs devant les troupes sont partis.
+- Comparé au dessin d'origine avec les mêmes créatures que la capture. 60 images par seconde sur le Mac, avant et après, aussi avec un processeur ralenti quatre fois. Non mesuré sur un vrai Huawei.
+- `main` (`4f618a015`) est réuni à la branche avant le contrôle complet. Il ne contenait rien de nouveau.
+- [Contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53017775776) sur `fbba027c1`, couverture épinglée. Son premier passage avait un seul échec, « Own spell » du serveur multijoueur natif, qui n'exécute pas la 3D. Le même essai a réussi au second passage.
+- Reste : publication, puis les sorts de combat en volume.

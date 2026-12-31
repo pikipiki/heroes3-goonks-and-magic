@@ -22485,6 +22485,11 @@
     "owner": "frontend",
     "role": "generated_reproducible"
   },
+  "generated/web/relief/battle/shaders/fine-paint-shader.mjs": {
+    "evidence": "src/browser/relief/battle/shaders/fine-paint-shader.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
   "generated/web/relief/battle/shaders/battle-troop-shaders.mjs": {
     "evidence": "src/browser/relief/battle/shaders/battle-troop-shaders.mts (pnpm --dir tests/quality run build:browser)",
     "owner": "frontend",
@@ -22569,6 +22574,12 @@
     "role": "active_source"
   },
   "src/browser/relief/battle/shaders/battle-ground-shaders.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-*.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/battle/shaders/fine-paint-shader.mts": {
     "control": "emitted",
     "evidence": "tests/quality/relief-*.test.mts",
     "owner": "frontend",
