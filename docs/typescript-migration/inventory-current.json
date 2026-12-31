@@ -23334,7 +23334,7 @@
   "tests/quality/node-fixture.mts": {
     "role": "active_test",
     "owner": "test-fixtures",
-    "evidence": "Validation des objets lus par les tests Node, couverte par node-fixture-guards.test.mts et les suites Node."
+    "evidence": "Validation des données JSON des tests Node et Vitest, couverte par node-fixture-guards.test.mts et les suites migrées."
   },
   "tests/quality/node-fixture-guards.test.mts": {
     "role": "active_test",
@@ -23430,5 +23430,107 @@
       "tests": 2,
       "assertionTraceSha256": "e8474f33b0bcef8870586ec5bff8281859225456a8fa29a23204ec4bddc98f2e"
     }
+  },
+  "tests/era-commander-choice-native.test.mts": {
+    "evidence": "Rejeu Node, 213 assertions identiques y compris au chargement.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-commander-choice-native.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "c635bb4f8b4a970e401b68f3ca661d108d3056408d133dbfee21f6b7dc404496",
+      "candidateSha256": "b21f30eb34628a9cf41980723d87204b1b35910a532e26000d2931036bdbb363",
+      "tests": 1,
+      "assertionTraceSha256": "4c965e8579b25623d0df22f6438e55e55a64682a3ebacf2ff1e0dd73613c5acc"
+    }
+  },
+  "tests/era-commander-choice-native.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-commander-choice-native.test.mts."
+  },
+  "tests/era-creature-prices.test.mts": {
+    "evidence": "Rejeu Node, 155 assertions identiques y compris au chargement.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-creature-prices.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "efc5ae1f34f001f224955751bae4b28dabf5c0c4b952adf83739fec7558976ce",
+      "candidateSha256": "464ca6dd74a8685a3924904e1bb102cd8788d845acba012c6e32db84ffeccfd9",
+      "tests": 2,
+      "assertionTraceSha256": "7bd81b0fdf945acc77099087b74a0a0462dc715591cd421729056f79cd719945"
+    }
+  },
+  "tests/era-creature-prices.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-creature-prices.test.mts."
+  },
+  "tests/era-temporary-battle-armies.test.mts": {
+    "evidence": "Rejeu Node, 254 assertions identiques y compris au chargement.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-temporary-battle-armies.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "5e2a9fb4882543d6d4837592b04414777dfc1d8e039df088a4c1fb5c90aff697",
+      "candidateSha256": "b74b2327576e5aac38616c828fb37133a3f857aacef8803cb77f9594376670e3",
+      "tests": 2,
+      "assertionTraceSha256": "3c5bbc939436f8f739f8b17eba869e9e90b551acd4add10d80a2bd9779be659e"
+    }
+  },
+  "tests/era-temporary-battle-armies.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-temporary-battle-armies.test.mts."
+  },
+  "tests/era-seminarium.test.mts": {
+    "evidence": "Rejeu Node, 90 assertions identiques y compris au chargement.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-seminarium.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "e3748a2668410737b1ce98dce6b87b472d3af071062e80c273d342058234109a",
+      "candidateSha256": "9e9f0e9e07d9a6dd67fcb072a98f96c7222146a8a9880c380c635b24dc67eb05",
+      "tests": 1,
+      "assertionTraceSha256": "278c36679d17152fbb04dcdca43e2d663cc3f17ffa598a68b94f9f2273e8603d"
+    }
+  },
+  "tests/era-seminarium.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-seminarium.test.mts."
+  },
+  "tests/era-original-faerie.test.mts": {
+    "evidence": "Rejeu Node, 5 assertions identiques y compris au chargement.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-original-faerie.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "8024ad04890e8b19bc50945cbfd50152f9b40d6ce0530db9744671813e195915",
+      "candidateSha256": "fae4dee79a0a9d493cbe61ad07d848546e9ac524fb54b0838ed9fa36f685b06f",
+      "tests": 1,
+      "assertionTraceSha256": "284e5e74e39f47762d18fe89a000187ae239582fea0dfe5dc3583103c9e42fcb"
+    }
+  },
+  "tests/era-original-faerie.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-original-faerie.test.mts."
+  },
+  "tests/goonks-map.test.mts": {
+    "evidence": "Rejeu Node, 190 assertions identiques y compris au chargement.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/goonks-map.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "b425357bdeb3c52ed299aa47d5eadc5ed94864dd4b93ad5f314168788e568094",
+      "candidateSha256": "1ee36abbac6d1ec55fb928af12cb7f7b87b73fc3e506d63c44fef736fffcfd59",
+      "tests": 3,
+      "assertionTraceSha256": "cf51edc09f73eb15790f3586bfa15347d682e48e061d1b25438e23cdcfae3e07"
+    }
+  },
+  "tests/goonks-map.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/goonks-map.test.mts."
   }
 }

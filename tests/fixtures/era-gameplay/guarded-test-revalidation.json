@@ -48,5 +48,36 @@
       "strict.deepEqual": 12,
       "strict.default": 25
     }
+  },
+  "tests/era-commander-choice-native.test.mjs": {
+    "sourceSha256": "c635bb4f8b4a970e401b68f3ca661d108d3056408d133dbfee21f6b7dc404496",
+    "targetSha256": "b21f30eb34628a9cf41980723d87204b1b35910a532e26000d2931036bdbb363",
+    "tests": 1,
+    "assertions": {
+      "strict.equal": 116,
+      "strict.default": 60,
+      "strict.deepEqual": 37
+    }
+  },
+  "tests/era-creature-prices.test.mjs": {
+    "sourceSha256": "efc5ae1f34f001f224955751bae4b28dabf5c0c4b952adf83739fec7558976ce",
+    "targetSha256": "464ca6dd74a8685a3924904e1bb102cd8788d845acba012c6e32db84ffeccfd9",
+    "tests": 2,
+    "assertions": {
+      "strict.equal": 110,
+      "strict.deepEqual": 23,
+      "strict.default": 22
+    }
+  },
+  "tests/era-temporary-battle-armies.test.mjs": {
+    "sourceSha256": "5e2a9fb4882543d6d4837592b04414777dfc1d8e039df088a4c1fb5c90aff697",
+    "targetSha256": "b74b2327576e5aac38616c828fb37133a3f857aacef8803cb77f9594376670e3",
+    "tests": 2,
+    "assertions": {
+      "strict.equal": 132,
+      "strict.deepEqual": 42,
+      "strict.default": 79,
+      "strict.notEqual": 1
+    }
   }
 }

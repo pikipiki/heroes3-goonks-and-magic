@@ -98,7 +98,141 @@ const FEAR_ACTOR = z.object({
   stackExperience: z.array(z.object({ bonus: FEAR_BONUS })).optional(),
 })
 const CLASS_LABEL = z.object({ text: z.object({ name: z.string() }) })
+const MAP_RULES = z.looseObject({ implementedCodes: z.array(z.number()) })
+const NATIVE_SCENARIO = z.record(z.string(), z.unknown())
+const NATIVE_CONTROL = REPORT.extend({
+  scenarios: z.tuple([NATIVE_SCENARIO]).rest(NATIVE_SCENARIO),
+})
+const MAP_VALIDATION = NATIVE_PROOF.extend({
+  serialization: z.looseObject({ saveVersion: z.number() }),
+  sourceAudit: z.looseObject({ mismatches: z.array(z.unknown()) }),
+  oldReaderControl: NATIVE_CONTROL,
+})
+const CHECKPOINT = z.looseObject({ packetOrder: z.array(z.string()) })
+const CHECKPOINT_REPORT = REPORT.extend({
+  scenarios: z.tuple([CHECKPOINT]).rest(CHECKPOINT),
+})
+const ARCHIVE = z.object({ runtimeFiles: z.array(z.unknown()) })
+const COMMANDER_CHOICES = MAP_VALIDATION.extend({
+  archive: ARCHIVE,
+  checkpoints: z
+    .object({ first: CHECKPOINT_REPORT, last: CHECKPOINT_REPORT })
+    .catchall(CHECKPOINT_REPORT),
+  wordRegressions: z.record(z.string(), REPORT),
+  regressions: z.record(z.string(), REPORT),
+  nativeBattleBoundary: NATIVE_CONTROL,
+})
+const SOURCE_DIGEST = z.object({ sha256: z.string() })
+const PRICE_REFERENCE = z.looseObject({
+  source: SOURCE_DIGEST,
+  staticReports: z.record(z.string(), SOURCE_DIGEST),
+  contract: z.record(z.string(), z.unknown()),
+})
+const PRICE_SCENARIO = z.looseObject({
+  humanGold: z.number(),
+  enabled: z.boolean(),
+})
+const PRICE_REPORT = REPORT.extend({ scenarios: z.array(PRICE_SCENARIO) })
+const COUNTED_REPORT = REPORT.extend({ scenarioCount: z.number() })
+const CREATURE_PRICES = MAP_VALIDATION.extend({
+  reports: z
+    .object({
+      calendar: PRICE_REPORT,
+      'desktop-off': PRICE_REPORT,
+      'portrait-on': PRICE_REPORT,
+      'purchases-touch': PRICE_REPORT.extend({
+        purchases: z.record(z.string(), z.unknown()),
+      }),
+    })
+    .catchall(PRICE_REPORT),
+  legacyConsumer: PRICE_REPORT,
+  regressions: z.record(z.string(), COUNTED_REPORT),
+  radio: z.looseObject({ cases: z.array(z.unknown()) }),
+})
+const AMBUSH_REFERENCE = z.looseObject({
+  nativeBuild: z.undefined().optional(),
+  sourceScriptSha256: z.string(),
+  reports: z.array(
+    z.looseObject({ report: z.object({ regions: z.array(z.unknown()) }) }),
+  ),
+})
+const PROGRESSION_SCENARIO = z.looseObject({
+  progressionKinds: z.array(z.unknown()),
+  progressedHero: z.object({ level: z.number() }),
+})
+const ARMY_PROOF = MAP_VALIDATION.extend({
+  sourceScriptSha256: z.undefined().optional(),
+  archive: ARCHIVE,
+  reports: z
+    .object({
+      portrait: NATIVE_CONTROL,
+      offer: NATIVE_CONTROL,
+      legacyDesktop: NATIVE_CONTROL,
+      defeat: NATIVE_CONTROL,
+      progression: REPORT.extend({
+        scenarios: z.tuple([PROGRESSION_SCENARIO]).rest(NATIVE_SCENARIO),
+      }),
+    })
+    .catchall(NATIVE_CONTROL),
+  historicalControl: NATIVE_CONTROL,
+  regressions: z.record(z.string(), COUNTED_REPORT),
+  uiRebuild: z.object({
+    stability: z.looseObject({ caseCount: z.number() }),
+    nativeReports: z.record(z.string(), REPORT),
+    sourceBindings: z.record(z.string(), z.string()),
+  }),
+  privateFixtureScope: z.object({
+    productionDiagnosticExportInstalled: z.boolean(),
+  }),
+  catalogue: z.looseObject({ choiceCount: z.number() }),
+})
+const BANK_REWARD = z.looseObject({
+  guards: z.array(z.looseObject({ type: z.string(), amount: z.number() })),
+})
+const SEMINARIUM = z.looseObject({
+  rewards: z.array(BANK_REWARD),
+  templates: z.object({ base0: z.object({ animation: z.string() }) }),
+})
+const CASTING_PROOF = z.object({
+  cast: z.object({ actor: z.string(), sourcePower: z.number() }),
+})
+const MAP_PLAYER = z.looseObject({
+  mainTown: z.object({ generateHero: z.boolean() }),
+  allowedFactions: z.object({ anyOf: z.array(z.string()) }),
+})
+const MAP_OBJECT = z.object({
+  x: z.number(),
+  y: z.number(),
+  type: z.string(),
+  subtype: z.string(),
+  options: z.record(z.string(), z.unknown()),
+  template: z.object({ mask: z.array(z.string()) }),
+})
+const GOONKS_MAP = z.object({
+  header: z.looseObject({
+    players: z.record(z.string(), MAP_PLAYER),
+    mapLevels: z.object({ surface: z.unknown() }),
+  }),
+  objects: z.array(MAP_OBJECT),
+  terrain: z.array(z.array(z.unknown())),
+})
 const FIXTURES = {
+  goonksMap: GOONKS_MAP,
+  modManifest: z.object({ objects: z.array(z.string()) }),
+  bankDefinition: z.object({
+    'core:creatureBank': z.object({
+      types: z.object({ eraBank45: SEMINARIUM }),
+    }),
+  }),
+  faerie: z.looseObject({
+    protectionOrder: z.unknown().optional(),
+    native: z.object({ report: z.record(z.string(), CASTING_PROOF) }),
+  }),
+  temporaryArmies: z.union([AMBUSH_REFERENCE, ARMY_PROOF]),
+  commanderChoices: COMMANDER_CHOICES,
+  mapRules: MAP_RULES,
+  priceReference: PRICE_REFERENCE,
+  creaturePrices: CREATURE_PRICES,
   classLabels: z.record(z.string(), z.union([z.string(), CLASS_LABEL])),
   phrases: z.record(z.string(), z.string()),
   fearActors: z.record(z.string(), FEAR_ACTOR),

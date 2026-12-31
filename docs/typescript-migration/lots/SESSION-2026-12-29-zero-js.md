@@ -4938,3 +4938,24 @@ un module navigateur. Rejouer chaque parcours et ses assertions. Le
 groupe navigateur 02 est préparé séparément, sans recouvrement. Garder
 la qualification groupée et le verrou Pages sur les preuves OPFS.
 Aucun workflow modifié, aucune mise en ligne.
+
+## 31 décembre — 133 conversions en préparation
+
+Six suites Node supplémentaires couvrent le choix du commandant, les prix,
+les armées temporaires, le séminaire, la fée et la carte Goonks.
+Les comparaisons initiales conservent dix tests et 907 assertions.
+Après ajout des trois preuves de revalidation, les trois suites liées
+au moteur passent de 622 à 643 assertions des deux côtés. L’ensemble
+des 29 suites Node rejouées avec les preuves courantes donne 88 cas
+et 8 843 assertions. Les contrôles stricts, le lint, les 873 cas Vitest
+ciblés et le contrôle des 1 063 archives passent. Il reste 617 fichiers
+actifs sur la branche de préparation. Aucun déploiement de ce lot.
+
+DeepSeek navigateur 01, envoi 52881269789, a proposé 17 conversions
+et signalé trois blocages. La seule proposition retenue statiquement
+reste à part après trois échecs du parcours JavaScript de référence
+(château initial ou chargement en français). Première correction des
+19 autres en cours sous 52884304021. Attendre les résultats enregistrés
+avant de poursuivre avec le groupe suivant. Ne pas renvoyer le lot.
+Continuer les tests Node indépendants. La correction OPFS qualifiée
+reste en attente de publication, sans modification des workflows.

@@ -1993,7 +1993,7 @@
       "count": 2
     }
   },
-  "tests/era-commander-choice-native.test.mjs": {
+  "tests/era-commander-choice-native.test.mts": {
     "id-length": {
       "count": 9
     }
@@ -2023,7 +2023,7 @@
       "count": 2
     }
   },
-  "tests/era-creature-prices.test.mjs": {
+  "tests/era-creature-prices.test.mts": {
     "id-length": {
       "count": 10
     }
@@ -2418,7 +2418,7 @@
       "count": 2
     }
   },
-  "tests/era-original-faerie.test.mjs": {
+  "tests/era-original-faerie.test.mts": {
     "id-length": {
       "count": 1
     }
@@ -2488,7 +2488,7 @@
       "count": 3
     }
   },
-  "tests/era-seminarium.test.mjs": {
+  "tests/era-seminarium.test.mts": {
     "id-length": {
       "count": 3
     }
@@ -2638,7 +2638,7 @@
       "count": 15
     }
   },
-  "tests/era-temporary-battle-armies.test.mjs": {
+  "tests/era-temporary-battle-armies.test.mts": {
     "id-length": {
       "count": 10
     }
@@ -2747,7 +2747,7 @@
       "count": 4
     }
   },
-  "tests/goonks-map.test.mjs": {
+  "tests/goonks-map.test.mts": {
     "id-length": {
       "count": 24
     }
