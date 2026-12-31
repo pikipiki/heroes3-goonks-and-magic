@@ -2063,7 +2063,7 @@
       "count": 1
     }
   },
-  "tests/era-dragon-eyes275-276.test.mjs": {
+  "tests/era-dragon-eyes275-276.test.mts": {
     "id-length": {
       "count": 6
     }
@@ -2403,7 +2403,7 @@
       "count": 2
     }
   },
-  "tests/era-opening-summons.test.mjs": {
+  "tests/era-opening-summons.test.mts": {
     "id-length": {
       "count": 4
     }

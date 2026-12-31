@@ -255,3 +255,42 @@ test.each([
     guardedMigrationDifference(prior, checked, LISTENER_TEST),
   ).toBeDefined()
 })
+
+const OBJECT_READ =
+  "import assert from 'node:assert/strict';function verify(){assert.deepEqual(Object.keys(merge().artifacts),['first']);}"
+const CHECKED_READ =
+  "import {required} from '../src/browser/required-value.mts';import assert from 'node:assert/strict';function verify(){const mergedArtifacts=required(merge().artifacts,'artifacts');assert.deepEqual(Object.keys(mergedArtifacts),['first']);}"
+const NODE_TARGET = 'tests/era-opening-summons.test.mts'
+
+test.each([
+  ['Object.entries(services)', true],
+  ['Object.keys=other', false],
+  ['Object.entries=other', false],
+  ['consume(Object)', false],
+  ['Object.replace(services)', false],
+])(
+  'checks Object bindings before moving an artifact read with %s',
+  (operation, allowed) => {
+    const original = OBJECT_READ + operation
+    const candidate = CHECKED_READ + operation
+    const difference = guardedMigrationDifference(
+      original,
+      candidate,
+      NODE_TARGET,
+    )
+
+    expect(difference === undefined).toBe(allowed)
+  },
+)
+
+test('refuses to move a read ahead of a dynamically selected method', () => {
+  const original = OBJECT_READ.replace('assert.deepEqual', 'handlers[choose()]')
+  const candidate = CHECKED_READ.replace(
+    'assert.deepEqual',
+    'handlers[choose()]',
+  )
+
+  expect(
+    guardedMigrationDifference(original, candidate, NODE_TARGET),
+  ).toBeDefined()
+})

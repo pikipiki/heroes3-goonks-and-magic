@@ -14,6 +14,8 @@ import type {
   TrustedInitialCalls,
 } from './migration-guard-aliases.types.mts'
 
+const OBJECT_READ_METHODS = ['keys', 'hasOwn', 'values', 'entries', 'assign']
+
 export function checksVitestMock(
   expression: Expression,
   isReference: (expression: Expression) => boolean,
@@ -291,12 +293,7 @@ export function guardAliasEdits(
     assert: importedNodeAssert(proposed),
     json: usesOnlyMethods(proposed, 'JSON', ['parse', 'stringify']),
     buffer: usesOnlyMethods(proposed, 'Buffer', ['from']),
-    objectKeys: usesOnlyMethods(proposed, 'Object', [
-      'keys',
-      'hasOwn',
-      'values',
-      'assign',
-    ]),
+    objectKeys: usesOnlyMethods(proposed, 'Object', OBJECT_READ_METHODS),
     within: trustedNamedImport(proposed, 'within', 'storybook/test'),
   }
   const firstUsage = expression && firstValue(expression, trusted)

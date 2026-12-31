@@ -25494,5 +25494,44 @@
       "tests": 4,
       "assertionTraceSha256": "ef4e219e1a6e123e2f993c50b0717cb58940e4b9694ce808fe7df07ca7aec9ee"
     }
+  },
+  "tests/era-dragon-eyes275-276.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-dragon-eyes275-276.test.mts."
+  },
+  "tests/era-dragon-eyes275-276.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Rejeu Node, 12 assertions identiques y compris au chargement.",
+    "javascriptPredecessor": "tests/era-dragon-eyes275-276.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "397e3c6e6c7ff192edd69008db37d3f1897d186cf689a9927c8de6c957474e6e",
+      "candidateSha256": "9cdc0e496a4eca2e7c8ac900d76ec9654ff3765164e937ce9b71b0d27d805ec3",
+      "tests": 3,
+      "assertionTraceSha256": "23cc830f4a9e2553eb9b896301e529aadacbfb56718c710de766958839b08161"
+    }
+  },
+  "tests/era-opening-summons.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-opening-summons.test.mts."
+  },
+  "tests/era-opening-summons.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Rejeu Node, 25 assertions identiques y compris au chargement.",
+    "javascriptPredecessor": "tests/era-opening-summons.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "1ecd4e815a407cc17bfff602768520cb92e52c9d2570371083145cf262f951c4",
+      "candidateSha256": "7d60fbb298f66cccdfccd3a5a34ca375d326c361a3b0574a7e7969bd0bbc9ed0",
+      "tests": 4,
+      "assertionTraceSha256": "f48b1800ea2b69b517af885b0cf0f7c1675970c8df4a2f0c1cfd4536150db326"
+    }
+  },
+  "tests/quality/node-assert-throws.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vérifie le message et le rejet Node sans prédicat et trois signatures invalides dans le compilateur de migration."
   }
 }
