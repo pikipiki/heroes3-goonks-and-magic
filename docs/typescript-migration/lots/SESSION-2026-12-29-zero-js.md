@@ -3841,3 +3841,8 @@ lient l’empreinte de `mobile-session.mjs`, que l’ouverture en 3D modifiait. 
 module et ses témoins restent identiques à `main`. L’attente propre aux villes
 est lue par `hero-transition.mts`, hors de ces témoins. Prochaine action :
 relancer les contrôles GitHub, puis publier les villes.
+
+Le [contrôle complet 52890959507](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52890959507) est vert sur `be1166b5c` : 1 193 modules
+couverts. La preuve de couverture de `pages.yml` pointe sur ce contrôle.
+Prochaine action : vérifier la publication Pages, puis terminer les tests du
+combat en 3D, déjà essayé dans un vrai combat sur le Mac.
