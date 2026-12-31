@@ -2,6 +2,12 @@
 
 ## Correctif P07 du 31 décembre 2026
 
+Le précontrôle `52871674377` de `bcd41b2af` a validé la couverture et
+signalé deux calculs dans le résultat du test OPFS. Les tableaux sont
+maintenant nommés avant le retour, sans modification des assertions.
+Les trois ponts conservent 100 % de couverture au rejeu local. Reprendre
+le précontrôle sur le nouveau SHA avant qualification et publication.
+
 Le scénario de portail a révélé 13 erreurs OPFS malgré un rechargement réussi.
 Le lot isolé sur `3a28e03be` accepte les octets signés du moteur, y compris
 les sous-tableaux. L’archive 0.4.338 garde le WebAssembly de 0.4.337.

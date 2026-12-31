@@ -2,6 +2,12 @@
 
 ## 31 décembre 2026 — Écritures signées OPFS
 
+Le précontrôle `52871674377` de `bcd41b2af` a validé la couverture et
+signalé deux calculs dans le résultat du test OPFS. Les tableaux sont
+maintenant nommés avant le retour, sans modification des assertions.
+Les trois ponts conservent 100 % de couverture au rejeu local. Reprendre
+le précontrôle sur le nouveau SHA avant qualification et publication.
+
 La console du parcours de portail signalait 13 rejets de tableaux Int8Array
 avec 0.4.337. Le nouveau cas échoue avant correction. Les deux workers
 réinterprètent désormais les octets sans copie avec le décalage et la taille

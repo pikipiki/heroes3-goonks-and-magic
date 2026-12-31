@@ -43,6 +43,8 @@ export async function verifyStorageBoundaries(page: Page): Promise<void> {
       errorName(worker.opfsList(root + file)),
       errorName(worker.opfsUnlink(root, '/missing')),
     ])
+    const signedBytes = [...signedRead.contents]
+    const batchBytes = [...batchRead.contents]
     return {
       unavailableRoot,
       emptyFlush,
@@ -51,9 +53,9 @@ export async function verifyStorageBoundaries(page: Page): Promise<void> {
       beyondEnd: [...beyondEnd.contents],
       stillReadable: stillReadable.map((contents) => [...contents]),
       signedCount,
-      signedBytes: [...signedRead.contents],
+      signedBytes,
       batchCount,
-      batchBytes: [...batchRead.contents],
+      batchBytes,
       failures,
     }
   })
