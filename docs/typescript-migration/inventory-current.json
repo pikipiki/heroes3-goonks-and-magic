@@ -12528,27 +12528,7 @@
       "assertionTraceSha256": "0f4635dc33ab2e33827a764caed4c0b73ad067e7bb9e2e8e74232393e10ae8e7"
     }
   },
-  "tests/quality/hosted-turn-notifications-delete-retry.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/hosted-turn-notifications-edges.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/hosted-turn-notifications-invitations.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/hosted-turn-notifications-late-creation.dom.test.mjs": {
-    "evidence": "Vitest DOM coverage of panels unmounted with their controls retained",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/hosted-turn-notifications-presence.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -12564,11 +12544,6 @@
     "role": "active_test"
   },
   "tests/quality/hosted-turn-notifications-seat-flows.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/hosted-turn-notifications-startup.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -23727,10 +23702,64 @@
       "assertionTraceSha256": "480ad2250687cb4debf5e195f9804b3f3f670d11754c245519dcbf679015b732"
     }
   },
-  "tests/quality/migration-panel-guard.mts": {
-    "role": "active_tool",
-    "control": "native",
+  "tests/quality/hosted-turn-notifications-late-creation.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 1 cas et 2 assertions identiques.",
     "owner": "quality",
-    "evidence": "Contrôle du panneau facultatif et des requêtes dans la suite migration-narrowing-query-guards."
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hosted-turn-notifications-late-creation.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "fce9aa96d1630b1789aa5fdccbbd493bc837b9dc9e17348516f4fa0ad87a23cf",
+      "candidateSha256": "a153f78aa750cc132210e0dc56bc6e998e715c6b391898ebe4a6f63c24386cdd",
+      "tests": 1,
+      "assertionTraceSha256": "0b370c8b3700f9d7d402793bb112121a3f311b65e341f7b102af4aa57fae1e54"
+    }
+  },
+  "tests/quality/hosted-turn-notifications-invitations.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 3 cas et 64 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hosted-turn-notifications-invitations.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "05a76f987d788afe2e33327cfde25c022b6657901cf79e539cdfff3b2f834a4c",
+      "candidateSha256": "3e08a4aeae2e4eae9d0694dd0014b6727bb541751d8479c84b0e7510e5fd7e29",
+      "tests": 3,
+      "assertionTraceSha256": "c7642513705447db22e3cc4457f65e9e7dc81fce6a377b0822b28158e7441318"
+    }
+  },
+  "tests/quality/hosted-turn-notifications-delete-retry.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 2 cas et 25 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hosted-turn-notifications-delete-retry.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "2f66a08dd0d4486a1d71053d8c592e2d770cb51c57330dfa0777e7775e17c494",
+      "candidateSha256": "7c644792f8995c7f1096f085e919789e4a111154dbc5d36f8abba450cf71d5f2",
+      "tests": 2,
+      "assertionTraceSha256": "e49732be1feea197f33365773aa11d1160c8840f61234527c3841eb68a187a8d"
+    }
+  },
+  "tests/quality/hosted-turn-notifications-startup.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 7 cas et 128 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hosted-turn-notifications-startup.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "223ab478f104b88822f29d1b5d1f36147842629bca67947c74c8942406b935f9",
+      "candidateSha256": "183c4111893cd22ea4d4e619ee42a718f0cee86f21ec1777f3fa908f016f518e",
+      "tests": 7,
+      "assertionTraceSha256": "c8ec28d9232871e28610644ea97f687f1363e655f37e4c536c84c3cc7f8120d8"
+    }
+  },
+  "tests/quality/hosted-turn-notifications-presence.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 6 cas et 43 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hosted-turn-notifications-presence.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "a2593f2f7978662d1c3525903988e0590f2e07c32804a05d978fd3ccb212bd97",
+      "candidateSha256": "f21edb2bc9352499937d9a9ea2d99e8d7b1f244b9831db63a7d9b5176edafb41",
+      "tests": 6,
+      "assertionTraceSha256": "75268b62eb84281cd2fee8b9e70a6144f1aa6cd0e77fde2f967ef3be4a2c4d5a"
+    }
   }
 }

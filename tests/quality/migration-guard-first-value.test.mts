@@ -94,3 +94,76 @@ test('preserves the outer conditional when guarding a port', () => {
 
   expect(guardedMigrationDifference('serve(port)', candidate)).toBeDefined()
 })
+
+test.each([
+  ['JSON.parse', '', true],
+  ['JSON.parse', 'const JSON = parser', false],
+  ['JSON.stringify', '', false],
+  ['JSON.parse?.', '', false],
+  ['other.parse', '', false],
+])('checks first input for %s with binding %s', (method, binding, accepted) => {
+  const header = `import { expect } from 'vitest'
+    ${binding}
+  `
+  const source = `${header}
+    expect(${method}(localStorage.getItem(key))).toEqual(saved)
+  `
+  const candidate = `${header}
+    const storedText = localStorage.getItem(key)
+    if (storedText === null) { throw new Error('Missing saved games') }
+    expect(${method}(storedText)).toEqual(saved)
+  `
+  const matches = guardedMigrationDifference(source, candidate) === undefined
+
+  expect(matches).toBe(accepted)
+})
+
+test('keeps parsed storage in the first assertion position', () => {
+  const target =
+    'tests/quality/hosted-turn-notifications-late-creation.dom.test.mts'
+  const original = `
+    import { expect } from 'vitest'
+    expect(JSON.parse(localStorage.getItem(key))[0].matchId).toBe(matchId)
+  `
+  const proposed = `
+    import { expect } from 'vitest'
+    import { requireFixture } from './node-fixture.mts'
+    const stored = localStorage.getItem(key)
+    if (stored === null) { throw new Error('Missing games') }
+    const games = requireFixture(JSON.parse(stored), 'hostedGames')
+    expect(games[0].matchId).toBe(matchId)
+  `
+  const changed = proposed.replace('games[0]', 'games[1]')
+  const reordered = proposed.replace('expect(games', 'consume(); expect(games')
+
+  expect(guardedMigrationDifference(original, proposed, target)).toBeUndefined()
+  expect(guardedMigrationDifference(original, changed, target)).toBeDefined()
+  expect(guardedMigrationDifference(original, reordered, target)).toBeDefined()
+})
+
+test('keeps activation with a checked control as the first assertion input', () => {
+  const target = 'tests/quality/hosted-turn-notifications-presence.dom.test.mts'
+  const original = `
+    import {expect} from 'vitest'
+    expect(controller.activate(button())).toBe(true)
+  `
+  const proposed = `
+    import {expect} from 'vitest'
+    import {required} from '../../src/browser/required-value.mts'
+    const activated = controller.activate(required(button(), 'saved games'))
+    expect(activated).toBe(true)
+  `
+  const delayed = proposed.replace(
+    'expect(activated)',
+    'delay(); expect(activated)',
+  )
+  const repeated = proposed + '; controller.activate(button())'
+  const changed = proposed.replace('button()', 'cancel()')
+  const inverted = proposed.replace('true', 'false')
+
+  expect(guardedMigrationDifference(original, proposed, target)).toBeUndefined()
+  expect(guardedMigrationDifference(original, delayed, target)).toBeDefined()
+  expect(guardedMigrationDifference(original, repeated, target)).toBeDefined()
+  expect(guardedMigrationDifference(original, changed, target)).toBeDefined()
+  expect(guardedMigrationDifference(original, inverted, target)).toBeDefined()
+})

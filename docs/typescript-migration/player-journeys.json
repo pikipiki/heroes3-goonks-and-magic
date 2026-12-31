@@ -4005,7 +4005,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hosted-turn-notifications-late-creation.dom.test.mjs",
+            "file": "tests/quality/hosted-turn-notifications-late-creation.dom.test.mts",
             "test": "does not check alerts for a late creation while a saved game is resuming"
           }
         ]
@@ -4074,7 +4074,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hosted-turn-notifications-startup.dom.test.mjs",
+            "file": "tests/quality/hosted-turn-notifications-startup.dom.test.mts",
             "test": "abandons a native reconnect when the player leaves during its first retry"
           }
         ]
@@ -4126,7 +4126,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hosted-turn-notifications-delete-retry.dom.test.mjs",
+            "file": "tests/quality/hosted-turn-notifications-delete-retry.dom.test.mts",
             "test": "preserves both saved games while deletion is retried and removes only the acknowledged game"
           }
         ]
@@ -4153,7 +4153,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hosted-turn-notifications-delete-retry.dom.test.mjs",
+            "file": "tests/quality/hosted-turn-notifications-delete-retry.dom.test.mts",
             "test": "removes the saved code after a late deletion receipt without updating the detached menu"
           }
         ]

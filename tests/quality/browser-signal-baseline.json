@@ -16,7 +16,7 @@
   "tests/quality/hosted-castles.dom.test.mjs": 2,
   "tests/quality/hosted-match-create-catalog.dom.test.mjs": 1,
   "tests/quality/hosted-match-create-submit.dom.test.mjs": 1,
-  "tests/quality/hosted-turn-notifications-delete-retry.dom.test.mjs": 2,
+  "tests/quality/hosted-turn-notifications-delete-retry.dom.test.mts": 2,
   "tests/quality/hosted-turn-notifications-fixtures.mts": 2,
   "tests/quality/hosted-turn-notifications-views.dom.test.mjs": 1,
   "tests/quality/mobile-and-battle-controls.dom.test.mjs": 6,

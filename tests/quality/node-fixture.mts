@@ -238,6 +238,11 @@ const TILE_PROOF = MAP_VALIDATION.extend({
 })
 const FIXTURES = {
   ...CONTENT_FIXTURES,
+  hostedClaim: z.looseObject({ code: z.string(), claimId: z.string() }),
+  hostedGames: z
+    .tuple([z.looseObject({ matchId: z.string() })])
+    .rest(z.unknown()),
+  hostedCreation: z.looseObject({ scenario: z.string() }),
   tileProof: TILE_PROOF,
   dailyEyes: DAILY_EYES,
   eyesRange: RANGE_EYES,

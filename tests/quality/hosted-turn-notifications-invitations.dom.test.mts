@@ -1,3 +1,5 @@
+import { required } from '../../src/browser/required-value.mts'
+import { requireFixture } from './node-fixture.mts'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
@@ -85,24 +87,30 @@ it.each(Object.entries(wording))(
         players: 2,
       }),
     ]
-    const claimRequests = []
-    const fetchMock = vi.fn((url, options) => {
-      const address = new URL(url)
+    const claimRequests: { code: string; claimId: string }[] = []
+    const fetchMock = vi.fn(
+      (url: string | URL, options: { method: string; body: string }) => {
+        const address = new URL(url)
 
-      if (address.pathname === '/hosted/matches/claim') {
-        expect(options.method).toBe('POST')
+        if (address.pathname === '/hosted/matches/claim') {
+          expect(options.method).toBe('POST')
 
-        claimRequests.push(JSON.parse(options.body))
+          claimRequests.push(
+            requireFixture(JSON.parse(options.body), 'hostedClaim'),
+          )
 
-        return Promise.resolve(claimResponses.shift())
-      }
+          return Promise.resolve(claimResponses.shift())
+        }
 
-      if (address.searchParams.get('alerts') === '1') {
-        return Promise.resolve(jsonResponse({ matchId, alertsEnabled: false }))
-      }
+        if (address.searchParams.get('alerts') === '1') {
+          return Promise.resolve(
+            jsonResponse({ matchId, alertsEnabled: false }),
+          )
+        }
 
-      return Promise.resolve(jsonResponse({}, 404))
-    })
+        return Promise.resolve(jsonResponse({}, 404))
+      },
+    )
 
     vi.stubGlobal('fetch', fetchMock)
 
@@ -110,9 +118,9 @@ it.each(Object.entries(wording))(
     const { alerts, container } = view
     const { user } = playerControls(container)
 
-    const submitCode = async (code) => {
+    const submitCode = async (code: string): Promise<void> => {
       await enterCode(view.container, code)
-      view.controller.activate(alerts)
+      view.controller.activate(required(alerts, 'turn alerts'))
     }
 
     await submitCode('#abcdef')
@@ -154,7 +162,11 @@ it.each(Object.entries(wording))(
 )
 
 it('retains the invitation claim identity when the same code is retried', async () => {
-  const attempts = []
+  const attempts: {
+    code: string
+    claimId: string
+    trackingId: string | null
+  }[] = []
   const responses = [
     jsonResponse({ error: 'host-offline' }, 409),
     jsonResponse({
@@ -167,13 +179,13 @@ it('retains the invitation claim identity when the same code is retried', async 
 
   vi.stubGlobal(
     'fetch',
-    vi.fn((url, options) => {
+    vi.fn((url: string | URL, options: { method: string; body: string }) => {
       const address = new URL(url)
 
       if (address.pathname === '/hosted/matches/claim') {
         attempts.push({
           trackingId: address.searchParams.get('attempt'),
-          ...JSON.parse(options.body),
+          ...requireFixture(JSON.parse(options.body), 'hostedClaim'),
         })
 
         return Promise.resolve(responses.shift())
@@ -191,18 +203,22 @@ it('retains the invitation claim identity when the same code is retried', async 
   const { alerts } = view
 
   await enterCode(view.container, 'ABCD')
-  view.controller.activate(alerts)
+  view.controller.activate(required(alerts, 'turn alerts'))
   await flushAsync()
 
   expect(view.container.textContent).toContain(wording.en.results[0])
 
-  view.controller.activate(alerts)
+  view.controller.activate(required(alerts, 'turn alerts'))
   await flushAsync()
 
   expect(view.container.textContent).toContain(wording.en.results.at(-1))
   expect(attempts).toHaveLength(2)
 
   const [firstRequest, retryRequest] = attempts
+
+  if (firstRequest === undefined || retryRequest === undefined) {
+    throw new Error('Missing claim attempts')
+  }
 
   expect(firstRequest.claimId).toBeTruthy()
   expect(retryRequest.claimId).toBe(firstRequest.claimId)

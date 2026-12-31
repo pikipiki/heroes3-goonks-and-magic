@@ -1,3 +1,7 @@
+import { requireFixture } from './node-fixture.mts'
+
+declare const window: { Module?: unknown; goonkGameMenuState?: unknown }
+
 import { screen } from 'storybook/test'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
@@ -44,26 +48,28 @@ it('does not check alerts for a late creation while a saved game is resuming', a
   )
 
   const creation = Promise.withResolvers()
-  const fetchMatch = vi.fn((url, options = {}) => {
-    const target = new URL(url)
+  const fetchMatch = vi.fn(
+    (url: string | URL, options: { method?: string } = {}) => {
+      const target = new URL(url)
 
-    if (target.pathname === '/hosted/matches') {
-      return options.method === 'POST'
-        ? creation.promise
-        : Promise.resolve(jsonResponse(catalogue))
-    }
+      if (target.pathname === '/hosted/matches') {
+        return options.method === 'POST'
+          ? creation.promise
+          : Promise.resolve(jsonResponse(catalogue))
+      }
 
-    return target.searchParams.has('attempt')
-      ? new Promise(() => {})
-      : Promise.resolve(jsonResponse({}, 404))
-  })
+      return target.searchParams.has('attempt')
+        ? new Promise(() => {})
+        : Promise.resolve(jsonResponse({}, 404))
+    },
+  )
 
   vi.stubGlobal('fetch', fetchMatch)
   window.Module = createMockRuntime().runtime
 
   const { controller } = mountHosted({ language: 'en' })
 
-  const press = (name) =>
+  const press = (name: string | RegExp): boolean =>
     controller.activate(screen.getByRole('button', { name }))
 
   press('Create new game')
@@ -81,7 +87,15 @@ it('does not check alerts for a late creation while a saved game is resuming', a
   )
   await flushAsync()
 
-  expect(JSON.parse(localStorage.getItem(storageKey))[0].matchId).toBe(matchId)
+  const storedGames1 = localStorage.getItem(storageKey)
+
+  if (storedGames1 === null) {
+    throw new Error('Missing saved games')
+  }
+
+  const createdGames = requireFixture(JSON.parse(storedGames1), 'hostedGames')
+
+  expect(createdGames[0].matchId).toBe(matchId)
   expect(
     fetchMatch.mock.calls.filter(([url]) => String(url).includes('alerts=1')),
   ).toEqual([])

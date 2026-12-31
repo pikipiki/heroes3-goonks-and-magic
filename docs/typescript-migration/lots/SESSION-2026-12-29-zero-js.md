@@ -5035,3 +5035,34 @@ Le groupe navigateur 01 se termine avec 4 présélections sur 20
 1 lint et 2 cumulant les deux. Aucun troisième correctif. Les groupes
 02 et 03 portent chacun sur 20 autres scripts.
 Le groupe 02 est lancé sous le numéro 52890957582. Ne pas le renvoyer.
+
+## 31 décembre — 150 conversions en préparation
+
+Les cinq suites de notifications (création tardive, invitations, nouvelle
+tentative de suppression, démarrage et présence) conservent les 19 tests
+et 262 assertions par cas. Les gardes valident les requêtes et les parties
+mémorisées sans modifier les valeurs. Le validateur vérifie le premier
+argument de JSON.parse et l’ordre des activations. Ses 130 tests passent.
+Le contrôle du panneau a rejoint migration-guard-imports pour être présent
+dans les copies de contrôle Git. Après reproduction de la dépendance
+manquante, les six tests pré-commit passent avec 32 assertions.
+Le transfert conserve les deux signaux navigateur de suppression.
+
+Les trois échecs sur 958 tests de préparation renvoyaient à quatre chemins
+devenus obsolètes dans player-journeys.json. Après leur correction, les
+onze cas de la matrice passent. Inventaire de 600 fichiers JavaScript
+actifs et 1 063 gelés. Aucun changement de workflow, de registre ou de 3D.
+La reprise de partie reste à traiter après refus de la comparaison
+structurelle. Conserver les trois suites de présentation trop longues
+pour le formatage et la suite pré-commit dont les appels Git command
+sont classés comme ordres moteur. Aucun seuil relevé.
+
+Intégration depuis 30c252018, avec conservation du rendu actuel de la
+ville. La comparaison de 28 sources confirme le même JavaScript émis
+et quatre fichiers de types sans logique. Les 150 conversions sont
+reconnues. Le premier essai dans le nouveau dossier manquait du module
+MUI local. Exécuter build:ui avant les essais. Pages 52886323442 et
+iPhone 52889703765 sont verts pour la base seule. La preuve de couverture
+de pages.yml exige toujours cfa21f05d. Ne pas publier sur main avec
+une preuve incompatible. Poursuivre les contrôles du lot et les conversions.
+Le deuxième groupe navigateur est lancé sous 52890957582. Ne pas le renvoyer.

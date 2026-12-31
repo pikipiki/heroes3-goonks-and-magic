@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import { afterEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
@@ -17,6 +18,11 @@ import { requestDialogCancel } from './browser-signal-fixtures.mts'
 import { deletionDialog } from './hosted-player-fixtures.mts'
 import { controlNetworkLimits, reachLimit } from './network-limit-fixture.mts'
 
+import type {
+  DeleteRequest,
+  HostedRequest,
+} from './hosted-turn-notifications-fixtures.types.mts'
+
 afterEach(() => {
   vi.useRealTimers()
   vi.restoreAllMocks()
@@ -26,7 +32,9 @@ afterEach(() => {
   localStorage.clear()
 })
 
-function deletableMatchPreview(identifier) {
+function deletableMatchPreview(
+  identifier: string,
+): ReturnType<typeof jsonResponse> {
   return jsonResponse({
     matchId: identifier,
     players: 2,
@@ -59,13 +67,13 @@ it('preserves both saved games while deletion is retried and removes only the ac
 
   const acknowledgement = Promise.withResolvers()
   const deletion = vi
-    .fn()
+    .fn<DeleteRequest>()
     .mockResolvedValueOnce(jsonResponse({}, 503))
     .mockReturnValueOnce(acknowledgement.promise)
 
   vi.stubGlobal(
     'fetch',
-    vi.fn((url, options) => {
+    vi.fn((url: string | URL, options: HostedRequest) => {
       if (options.method === 'DELETE')
         return deletion(String(url), options.headers)
 
@@ -88,9 +96,13 @@ it('preserves both saved games while deletion is retried and removes only the ac
   try {
     await flushAsync()
 
-    const savedGames = () => JSON.parse(localStorage.getItem(storageKey))
+    const savedGames = (): unknown =>
+      JSON.parse(required(localStorage.getItem(storageKey), 'saved games'))
 
-    const remove = buttonByText(view.container, 'Delete game from server')
+    const remove = required(
+      buttonByText(view.container, 'Delete game from server'),
+      'delete',
+    )
     const { dialog, confirm, cancel } = deletionDialog(view.container)
 
     expect(remove.disabled).toBe(false)
@@ -150,7 +162,7 @@ it('removes the saved code after a late deletion receipt without updating the de
   localStorage.setItem(storageKey, JSON.stringify([savedGame]))
 
   const acknowledgement = Promise.withResolvers()
-  const requests = vi.fn((url, options) => {
+  const requests = vi.fn((url: string | URL, options: HostedRequest) => {
     if (options.method === 'DELETE') return acknowledgement.promise
 
     return Promise.resolve(
@@ -167,7 +179,10 @@ it('removes the saved code after a late deletion receipt without updating the de
   try {
     await flushAsync()
 
-    const remove = buttonByText(view.container, 'Delete game from server')
+    const remove = required(
+      buttonByText(view.container, 'Delete game from server'),
+      'delete',
+    )
     const { confirm } = deletionDialog(view.container)
 
     expect(remove.disabled).toBe(false)
@@ -176,17 +191,38 @@ it('removes the saved code after a late deletion receipt without updating the de
     view.controller.activate(confirm)
 
     expect(confirm.disabled).toBe(true)
-    expect(requests.mock.calls.at(-1)[1].method).toBe('DELETE')
-    expect(JSON.parse(localStorage.getItem(storageKey))).toEqual([savedGame])
+
+    const lastRequest = required(requests.mock.calls.at(-1), 'delete request')
+
+    expect(lastRequest[1].method).toBe('DELETE')
+
+    const storedGames1 = required(
+      localStorage.getItem(storageKey),
+      'saved games',
+    )
+
+    expect(JSON.parse(storedGames1)).toEqual([savedGame])
 
     view.controller.dispose()
     view.container.remove()
     requests.mockClear()
-    Element.prototype.scrollIntoView.mockClear()
+
+    const scrollDouble = Element.prototype.scrollIntoView
+
+    if (!vi.isMockFunction(scrollDouble)) {
+      throw new Error('Expected scroll mock')
+    }
+
+    scrollDouble.mockClear()
     acknowledgement.resolve(jsonResponse({}))
     await flushAsync()
 
-    expect(JSON.parse(localStorage.getItem(storageKey))).toEqual([])
+    const storedGames2 = required(
+      localStorage.getItem(storageKey),
+      'saved games',
+    )
+
+    expect(JSON.parse(storedGames2)).toEqual([])
     expect(view.container.isConnected).toBe(false)
     expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled()
     expect(requests).not.toHaveBeenCalled()

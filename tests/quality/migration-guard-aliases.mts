@@ -3,6 +3,7 @@ import { fixedStringKey } from './migration-guard-fixed-key.mts'
 import {
   identifiers,
   importedNodeAssert,
+  unshadowedJson,
   trustedNamedImport,
 } from './migration-guard-imports.mts'
 
@@ -60,13 +61,21 @@ function trustedInitialArgument(
   const method =
     typescript.isPropertyAccessExpression(callable) &&
     !typescript.isOptionalChain(callable)
-  if (!trusted.assert || !method) {
+  if (!method) {
     return false
   }
 
   const receiver = callable.expression
 
-  return typescript.isIdentifier(receiver) && receiver.text === 'assert'
+  if (!typescript.isIdentifier(receiver)) {
+    return false
+  }
+
+  const trustedAssert = trusted.assert && receiver.text === 'assert'
+  const nativeJson = trusted.json && receiver.text === 'JSON'
+  const trustedParser = nativeJson && callable.name.text === 'parse'
+
+  return trustedAssert || trustedParser
 }
 
 function firstValue(
@@ -274,6 +283,7 @@ export function guardAliasEdits(
   const trusted = {
     expect: trustedNamedImport(proposed, 'expect', 'vitest'),
     assert: importedNodeAssert(proposed),
+    json: unshadowedJson(proposed),
     within: trustedNamedImport(proposed, 'within', 'storybook/test'),
   }
   const firstUsage = expression && firstValue(expression, trusted)

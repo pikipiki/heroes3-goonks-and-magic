@@ -108,9 +108,9 @@ de l’archive 18261353689. [Safari 52806252204](https://github.com/pikipiki/her
 réutilise l’essai iPhone 52477415632. Le reçu 18127775339 concorde
 avec le paquet 18260904642 et le pilote du commit publié.
 
-Sur `migration/p08-p09-apres-148-261230`, 145 conversions laissent
-605 fichiers actifs. Les 66 suites Vitest conservent 357 cas et
-1 970 assertions. Douze outils de test partagés sont aussi convertis.
+Sur `migration/p08-p09-apres-148-261230`, 150 conversions laissent
+600 fichiers actifs. Les 71 suites Vitest conservent 376 cas et
+2 232 assertions. Douze outils de test partagés sont aussi convertis.
 Les 39 suites Node conservent 114 cas et 9 636 assertions lors des comparaisons initiales.
 Les six premiers modules navigateur conservent 60 scénarios
 de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
@@ -139,11 +139,14 @@ deux sur Chromium. Les cinq outils suivants couvrent la mémoire
 107 assertions). Les six comparateurs et trois modules associés ont
 une couverture locale complète sur les quatre mesures. Les 37 nouveaux
 cas s’ajoutent aux 803 tests Vitest ciblés. Avec les 24 tests de validation JSON et les deux suites de traduction,
-ces 873 tests,
+les 873 premiers tests,
 les compilations strictes, le lint et le transfert de style
 passent. Les huit parcours de shell-journey conservent 4 734 assertions
 Node et 7 912 assertions Playwright sur Chromium et WebKit. Les sept suites de commandes
-d’échange de héros conservent 44 cas et 267 assertions. Poursuivre les anciens tests. La 3D reste chez Claude.
+d’échange de héros conservent 44 cas et 267 assertions. Cinq suites de notifications
+conservent leurs 19 cas et 262 assertions. La branche d’intégration
+`migration/p08-p09-integration-150-261231` part de `30c252018`.
+La publication reste en attente d’une preuve de couverture compatible. La 3D reste chez Claude.
 La branche inclut désormais la publication `06f8b169a`.
 
 La préparation sur `379183283` réunit 146 ports et laisse

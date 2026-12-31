@@ -62,3 +62,21 @@ export interface PresenceLabels {
   forget: string
   removed: string
 }
+
+export interface HostedRequest {
+  method: string
+  headers: Record<string, string>
+}
+
+export type DeleteRequest = (
+  address: string,
+  headers: Record<string, string>,
+) => Promise<unknown>
+
+export interface PendingJoin {
+  container: HTMLDivElement
+  controller: NonNullable<HostedController>
+  join: HTMLButtonElement
+  requests: { attempt: string | null; result: string | null }[]
+  runtime: MockHostedRuntime
+}

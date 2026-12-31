@@ -1,3 +1,7 @@
+import { required as need } from '../../src/browser/required-value.mts'
+
+declare const window: { Module?: unknown; goonkGameMenuState?: unknown }
+
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { installScreenComponents } from '../../web/ui/components.mjs'
 import {
@@ -25,7 +29,9 @@ import {
 } from './hosted-player-fixtures.mts'
 import { playerControls } from './mobile-user-fixtures.mts'
 
-let mounted
+import type * as Hosted from './hosted-turn-notifications-fixtures.types.mts'
+
+let mounted: Hosted.DefaultHostedFixture | undefined
 
 beforeEach(() => {
   simulateClock()
@@ -47,12 +53,12 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-async function beginPendingJoin() {
-  const requests = []
+async function beginPendingJoin(): Promise<Hosted.PendingJoin> {
+  const requests: Hosted.PendingJoin['requests'] = []
 
   vi.stubGlobal(
     'fetch',
-    vi.fn(async (url, options) => {
+    vi.fn(async (url: string | URL, options: Hosted.HostedRequest) => {
       const request = new URL(url)
 
       expect(request.origin).toBe(new URL(defaultPool).origin)
@@ -75,7 +81,9 @@ async function beginPendingJoin() {
 
   const { controller, container } = mounted
 
-  controller.activate(buttonByText(container, 'Rejoindre avec un code'))
+  controller.activate(
+    need(buttonByText(container, 'Rejoindre avec un code'), 'join'),
+  )
 
   expect(loadingNotice(container)).toBeNull()
 
@@ -94,7 +102,7 @@ it('uses the loopback relay socket for a locally hosted match', async () => {
 
   localStorage.setItem(storageKey, JSON.stringify(saved))
 
-  const fetchMatch = vi.fn((url) => {
+  const fetchMatch = vi.fn((url: string | URL) => {
     expect(new URL(url).origin).toBe(new URL(endpoint).origin)
 
     return Promise.resolve(
@@ -104,7 +112,7 @@ it('uses the loopback relay socket for a locally hosted match', async () => {
 
   vi.stubGlobal('fetch', fetchMatch)
 
-  let destination
+  let destination: URL | undefined
   const { runtime } = createMockRuntime((listeners) => {
     destination = new URL(runtime.websocket.url)
     listeners.open?.()
@@ -119,11 +127,16 @@ it('uses the loopback relay socket for a locally hosted match', async () => {
   })
   await flushAsync()
   mounted.controller.activate(
-    buttonByText(mounted.container, 'Reprendre la partie'),
+    need(buttonByText(mounted.container, 'Reprendre la partie'), 'resume'),
   )
   await flushAsync()
 
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
+
+  if (destination === undefined) {
+    throw new Error('Missing socket destination')
+  }
+
   expect(destination.origin).toBe('ws://127.0.0.1:8780')
   expect(destination.pathname).toBe(`/hosted/game/${matchId}`)
   expect(runtime.websocket.url).toBe('ws://default')
@@ -132,7 +145,7 @@ it('uses the loopback relay socket for a locally hosted match', async () => {
 
 it('ends a French startup wait at the deadline without opening a native connection', async () => {
   const { container, join, requests, runtime } = await beginPendingJoin()
-  const loader = loadingNotice(container)
+  const loader = need(loadingNotice(container), 'loading notice')
 
   await flushAsync(89000)
 
@@ -150,7 +163,10 @@ it('ends a French startup wait at the deadline without opening a native connecti
   expect(loadingNotice(container)).toBeNull()
   expect(join.disabled).toBe(false)
   expect(new Set(requests.map(({ attempt }) => attempt)).size).toBe(1)
-  expect(requests.at(-1).result).toBe('server-timeout')
+
+  const finalRequest = need(requests.at(-1), 'final request')
+
+  expect(finalRequest.result).toBe('server-timeout')
   expect(runtime._vcmiJoinHostedMatch).not.toHaveBeenCalled()
   expect(localStorage.getItem(storageKey)).toBeNull()
 })
@@ -193,7 +209,7 @@ it('ignores a playable match response after the player closes the join panel', a
   expect(buttonByText(container, 'Create new game')).toBeUndefined()
   expect(buttonByText(container, 'Create match and get code')).toBeUndefined()
 
-  controller.activate(buttonByText(container, 'Join with a code'))
+  controller.activate(need(buttonByText(container, 'Join with a code'), 'join'))
   await playerControls(container).user.click(personalCode(container))
   await enterCode(container, legacyCode)
 
@@ -230,13 +246,15 @@ it('abandons a native reconnect when the player leaves during its first retry', 
 
   const { container, controller, onJoining } = mounted
 
-  controller.activate(buttonByText(container, 'Join with a code'))
+  controller.activate(need(buttonByText(container, 'Join with a code'), 'join'))
   await playerControls(container).user.click(personalCode(container))
   await enterCode(container, legacyCode)
   await submitHostedCode(container)
   await flushAsync()
 
-  expect(loadingNotice(container).textContent).toBe('Retrying the connection…')
+  const retryNotice = need(loadingNotice(container), 'progress')
+
+  expect(retryNotice.textContent).toBe('Retrying the connection…')
   expect(runtime._vcmiJoinHostedMatch).toHaveBeenCalledOnce()
 
   controller.dispose()
@@ -271,7 +289,9 @@ it('reports a French native connection failure after the engine has time to disc
 
   const { container, controller, onJoining } = mounted
 
-  controller.activate(buttonByText(container, 'Rejoindre avec un code'))
+  controller.activate(
+    need(buttonByText(container, 'Rejoindre avec un code'), 'join'),
+  )
   await playerControls(container).user.click(personalCode(container))
   await enterCode(container, legacyCode)
 
@@ -299,12 +319,12 @@ it('reports a French native connection failure after the engine has time to disc
 })
 
 it('retries an older personal code through the hosted pool and reports a terminal readiness refusal', async () => {
-  const readiness = []
-  const reports = []
+  const readiness: URL[] = []
+  const reports: (string | null)[] = []
 
   vi.stubGlobal(
     'fetch',
-    vi.fn(async (url, options) => {
+    vi.fn(async (url: string | URL, options: Hosted.HostedRequest) => {
       expect(options.headers.Authorization).toBe(`Bearer ${legacyCode}`)
 
       const request = new URL(url)
@@ -334,7 +354,9 @@ it('retries an older personal code through the hosted pool and reports a termina
 
   const { container, controller, onJoining } = mounted
 
-  controller.activate(buttonByText(container, 'Rejoindre avec un code'))
+  controller.activate(
+    need(buttonByText(container, 'Rejoindre avec un code'), 'join'),
+  )
   await playerControls(container).user.click(personalCode(container))
   await enterCode(container, legacyCode)
 
@@ -345,11 +367,24 @@ it('retries an older personal code through the hosted pool and reports a termina
   await flushAsync()
 
   expect(join.disabled).toBe(true)
-  expect(loadingNotice(container).textContent).toBe(
-    'Démarrage de la partie dédiée…',
-  )
+
+  const startupNotice = need(loadingNotice(container), 'progress')
+
+  expect(startupNotice.textContent).toBe('Démarrage de la partie dédiée…')
 
   await flushAsync(1500)
+
+  if (readiness[0] === undefined) {
+    throw new Error('Missing readiness request')
+  }
+
+  if (readiness[1] === undefined) {
+    throw new Error('Missing readiness request')
+  }
+
+  if (readiness[2] === undefined) {
+    throw new Error('Missing readiness request')
+  }
 
   expect(readiness[0].href).toBe(defaultEndpoint)
   expect(readiness[1].origin).toBe(new URL(defaultPool).origin)

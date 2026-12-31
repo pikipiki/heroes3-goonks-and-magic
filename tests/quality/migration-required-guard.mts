@@ -1,4 +1,7 @@
-import { guardedPanelEdits } from './migration-panel-guard.mts'
+import {
+  guardedActionBinding,
+  guardedPanelEdits,
+} from './migration-guard-imports.mts'
 import typescript from 'typescript'
 import { guardAliasEdits } from './migration-guard-aliases.mts'
 
@@ -199,6 +202,16 @@ function requiredValueEdits(
       return bindingEdits
     }
 
+    const action = guardedActionBinding(
+      previous,
+      proposed,
+      call,
+      guardAliasEdits,
+    )
+    if (action.length) {
+      return action
+    }
+
     const [value] = call.arguments
 
     return [
@@ -292,6 +305,12 @@ function fixtureEdits(
     },
   ]
   for (const call of calls) {
+    const binding = singleUseBinding(previous, proposed, call)
+    if (binding.length) {
+      edits.push(...binding)
+      continue
+    }
+
     const [value] = call.arguments
     edits.push({
       start: call.getStart(proposed),
