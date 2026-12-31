@@ -11,6 +11,8 @@ export interface SiegeTarget extends BattleCell {
 
 export interface FortificationPiece {
   readonly index: number
+  readonly x?: number
+  readonly y?: number
   readonly w: number
   readonly h: number
 }

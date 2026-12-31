@@ -4,7 +4,8 @@ import {
   TOWER_TILE,
   WALL_TILE,
 } from './battle-siege-space.mjs'
-import type { PlacedPiece, SheetPiece } from './battle-siege-sheet.types.mjs'
+import type { FortificationPiece } from './battle-siege.mjs'
+import type { SheetPiece } from './battle-siege-sheet.types.mjs'
 
 const CELL = 256
 const DRAWN = 248
@@ -19,7 +20,7 @@ const WALL_FACE = 50
 const KEEP_MIDDLE = 797
 
 function placedPieces(
-  pieces: readonly PlacedPiece[],
+  pieces: readonly FortificationPiece[],
   wanted: readonly number[],
 ): readonly SheetPiece[] {
   return wanted.flatMap((index) => {
@@ -72,7 +73,7 @@ function clipTo(
 function drawWall(
   brush: CanvasRenderingContext2D,
   atlas: CanvasImageSource,
-  pieces: readonly PlacedPiece[],
+  pieces: readonly FortificationPiece[],
 ): void {
   const walls = placedPieces(pieces, [WALL_PIECE])
   const { x: left, y: upper, w: width, h: height } = WALL_TILE
@@ -110,7 +111,7 @@ function drawWall(
 function drawTower(
   brush: CanvasRenderingContext2D,
   atlas: CanvasImageSource,
-  pieces: readonly PlacedPiece[],
+  pieces: readonly FortificationPiece[],
 ): void {
   const parts = placedPieces(pieces, TOWER_PIECES)
   const crown = parts.at(-1)
@@ -136,7 +137,7 @@ function drawTower(
 function drawKeep(
   brush: CanvasRenderingContext2D,
   atlas: CanvasImageSource,
-  pieces: readonly PlacedPiece[],
+  pieces: readonly FortificationPiece[],
 ): void {
   const parts = placedPieces(pieces, KEEP_PIECES)
   const foot = Math.max(...parts.map((part) => part.top + part.height))
@@ -160,7 +161,7 @@ function drawKeep(
 
 export function drawSiegeSheet(
   atlas: CanvasImageSource,
-  pieces: readonly PlacedPiece[],
+  pieces: readonly FortificationPiece[],
 ): HTMLCanvasElement | undefined {
   const sheet = document.createElement('canvas')
 

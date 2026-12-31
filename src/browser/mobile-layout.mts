@@ -1,3 +1,4 @@
+import { wideFieldPoint } from './battle-wide-shown.mjs'
 export interface LayoutPoint {
   readonly x: number
   readonly y: number
@@ -71,6 +72,15 @@ export function scenePoint(
   viewY: number,
   layout: FittedLayout,
 ): LayoutPoint | null {
+  const wanted = wideFieldPoint({ x: viewX, y: viewY })
+
+  if (wanted) {
+    const across = Math.round(wanted.x)
+    const down = Math.round(wanted.y)
+
+    return { x: across, y: down }
+  }
+
   if (
     viewX < layout.dx ||
     viewY < layout.dy ||

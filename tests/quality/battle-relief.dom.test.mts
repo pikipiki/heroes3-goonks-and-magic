@@ -9,6 +9,7 @@ import {
 import { createPixels } from './relief/battle-fixtures.mts'
 import { createFakeContext } from './relief/graphics-fixtures.mts'
 
+import type { BattlePoint } from '../../src/browser/battle-state.mts'
 import type { BattleReliefView } from '../../src/browser/battle-relief.types.mts'
 import type {
   BattleArea,
@@ -27,6 +28,7 @@ interface ShownPlacement {
   readonly left: number
   readonly top: number
   readonly areas: readonly BattleArea[]
+  readonly project: (point: BattlePoint) => BattlePoint
 }
 
 interface CanvasElementDouble {
@@ -35,7 +37,17 @@ interface CanvasElementDouble {
 
 declare const HTMLCanvasElement: CanvasElementDouble
 
-const PLACEMENT: ShownPlacement = { scale: 0.7, left: 0, top: 0, areas: [] }
+function keepPoint(point: BattlePoint): BattlePoint {
+  return point
+}
+
+const PLACEMENT: ShownPlacement = {
+  scale: 0.7,
+  left: 0,
+  top: 0,
+  areas: [],
+  project: keepPoint,
+}
 const STATE = {
   day: 9,
   activeStack: 4,
@@ -136,6 +148,8 @@ function openRelief(failure?: Error) {
       },
     ],
     isActing: false,
+    isWide: false,
+    isClose: false,
     fighting: [4, undefined],
   }
   const relief = createBattleRelief(load)
@@ -163,6 +177,7 @@ it('loads nothing while the display is off', () => {
   relief.warm()
 
   expect(relief.follow(view)).toEqual({ view: 'flat' })
+  expect(relief.isWanted()).toBe(false)
   expect(load).not.toHaveBeenCalled()
   expect(area.children).toHaveLength(1)
   expect(area).toContainElement(scene)
@@ -315,6 +330,36 @@ it('shows the whole field again when a fighter is out of sight', async () => {
   place.mockReturnValue({ ...PLACEMENT, areas: [seen] })
 
   expect(relief.follow(acting).view).toBe('relief')
+})
+
+it('comes closer to the active troop, then shows the whole field', async () => {
+  const { view, relief, ready } = openRelief()
+
+  relief.follow(view)
+
+  const { read, onShown } = await ready()
+
+  onShown(true)
+
+  function scaleAfter(changes: Partial<BattleReliefView>): number {
+    relief.follow({ ...view, ...changes })
+    relief.follow({ ...view, ...changes })
+
+    return read()?.zoom.scale ?? 0
+  }
+
+  const near = scaleAfter({ isClose: true })
+  const lost = { ...STATE, activeStack: 77 }
+
+  expect(near).toBeGreaterThan(1)
+  expect(scaleAfter({ isClose: true })).toBeGreaterThan(near)
+  expect(scaleAfter({ isClose: true, state: lost })).toBeLessThan(1.4)
+
+  for (let picture = 0; picture < 40; picture += 1) {
+    relief.follow(view)
+  }
+
+  expect(read()?.zoom.scale).toBe(1)
 })
 
 it('forgets a 3D field asked for before the choice changed', async () => {

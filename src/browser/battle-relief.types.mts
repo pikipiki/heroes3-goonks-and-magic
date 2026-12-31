@@ -27,6 +27,7 @@ export type BattleReliefPictures = Pick<
 
 export interface BattleZoomView {
   readonly follow: (scene: HTMLElement) => void
+  readonly approach: (place: BattlePoint) => void
   readonly showWhole: () => void
   readonly reset: () => void
   readonly next: () => BattleZoom
@@ -57,6 +58,8 @@ export interface BattleReliefView {
   readonly atlasVersion: unknown
   readonly sprites: readonly BattleReliefSprite[]
   readonly isActing: boolean
+  readonly isWide: boolean
+  readonly isClose: boolean
   readonly fighting: readonly (number | null | undefined)[]
 }
 
@@ -74,10 +77,16 @@ export type BattleReliefRequest = Pick<ReliefBattleOptions, 'quality' | 'read'>
 
 export interface BattleRelief {
   readonly warm: () => void
+  readonly isWanted: () => boolean
   readonly follow: (view: BattleReliefView) => BattleReliefFrame
 }
 
 export interface OpeningWait {
   forget(): void
   next(): BattleReliefFrame
+}
+
+export interface CloserView {
+  readonly forget: () => void
+  readonly follow: (view: BattleReliefView, placement: BattlePlacement) => void
 }

@@ -1,3 +1,4 @@
+import { wideField } from './shown-wide-field.mjs'
 import { paintBattleAction } from './battle-action-paint.mjs'
 import { paintBattleFloor } from './battle-floor.mjs'
 import {
@@ -16,10 +17,11 @@ import { battlePictures } from './engine/engine-pictures.mjs'
 const detailFrame = { side: 128, center: 64, size: 124 }
 const listFrame = { side: 90, center: 45, size: 88 }
 const samePlace = 16
-export function paintBattleMarks(
-  ctx,
-  { state, effective, layout, selected, moving, tracking },
-) {
+export function paintBattleMarks(ctx, view) {
+  if (wideField.paint(ctx, view)) {
+    return
+  }
+  const { state, effective, layout, selected, moving, tracking } = view
   paintBattleFloor(ctx, state, layout)
   paintSiegeTargets(ctx, state, (point) => ({
     x: layout.dx + (point.x - layout.x) * layout.scale,

@@ -1,23 +1,13 @@
 import { aimCamera } from '../maths/camera.mjs'
 import { projectPoint } from '../maths/projection.mjs'
-import {
-  FAR_ROW,
-  FIELD_CENTRE,
-  HALF_BREADTH,
-  NEAR_ROW,
-} from './battle-space.mjs'
-import type { Framing } from './battle-drawing.types.mjs'
+import { FIELD_CENTRE } from './battle-space.mjs'
+import type { FieldSide, Framing } from './battle-drawing.types.mjs'
 import type { BattleCameraView } from '../contracts/battle.types.mjs'
 import type { CameraFrame, Vector } from '../contracts/relief.types.mjs'
 
-const FIELD_TURN = 90
-const PITCHES = { lowest: 34, highest: 68 }
 const HALF_ANGLE = 18
 const RADIANS = Math.PI / 180
 const TANGENT = Math.tan(HALF_ANGLE * RADIANS)
-const HEAD_ROOM = 100
-const LEAN_ACROSS = 62
-const LEAN_UPWARD = 34
 const LEAN_LIMIT = 1.2
 const FIELD_BOTTOM = 0.935
 const FIELD_TOP = 0.1
@@ -25,8 +15,24 @@ const FITTING_STEPS = 9
 const SCREEN_CENTRE = { x: 0, y: 0 }
 
 const TARGET: Vector = [FIELD_CENTRE.x, 0, FIELD_CENTRE.y]
-const NEAR_POINT: Vector = [NEAR_ROW, 0, FIELD_CENTRE.y]
-const FAR_POINT: Vector = [FAR_ROW, HEAD_ROOM, FIELD_CENTRE.y]
+const TALL_FIELD: FieldSide = {
+  turn: 90,
+  pitches: { lowest: 34, highest: 68 },
+  halfBreadth: 254,
+  depth: 376,
+  nearest: [24, 0, FIELD_CENTRE.y],
+  farthest: [752, 100, FIELD_CENTRE.y],
+  lean: { x: 62, y: 34 },
+}
+const WIDE_FIELD: FieldSide = {
+  turn: 0,
+  pitches: { lowest: 40, highest: 68 },
+  halfBreadth: 392,
+  depth: 246,
+  nearest: [FIELD_CENTRE.x, 0, 558],
+  farthest: [FIELD_CENTRE.x, 86, 112],
+  lean: { x: 31, y: 17 },
+}
 
 function limitLean(lean: number): number {
   return Math.min(LEAN_LIMIT, Math.max(-LEAN_LIMIT, lean))
@@ -35,12 +41,13 @@ function limitLean(lean: number): number {
 function frameOf(
   { pitch, width }: Pick<Framing, 'pitch' | 'width'>,
   aspect: number,
+  { turn }: FieldSide,
   offset = SCREEN_CENTRE,
 ): CameraFrame {
   return aimCamera({
     target: TARGET,
     width,
-    yaw: FIELD_TURN,
+    yaw: turn,
     pitch,
     halfAngle: HALF_ANGLE,
     aspect,
@@ -50,25 +57,36 @@ function frameOf(
   })
 }
 
-function widthAt(pitch: number, aspect: number): number {
-  const nearest = (FIELD_CENTRE.x - NEAR_ROW) * Math.cos(pitch * RADIANS)
+function widthAt(
+  pitch: number,
+  aspect: number,
+  { depth, halfBreadth }: FieldSide,
+): number {
+  const nearest = depth * Math.cos(pitch * RADIANS)
 
-  return 2 * (HALF_BREADTH + nearest * TANGENT * aspect)
+  return 2 * (halfBreadth + nearest * TANGENT * aspect)
 }
 
-function fieldSpan(framing: Omit<Framing, 'lift'>, aspect: number): number {
-  const camera = frameOf(framing, aspect)
+function fieldSpan(
+  framing: Omit<Framing, 'lift'>,
+  aspect: number,
+  side: FieldSide,
+): number {
+  const camera = frameOf(framing, aspect, side)
+  const nearest = projectPoint(side.nearest, camera)
 
-  return projectPoint(NEAR_POINT, camera).y - projectPoint(FAR_POINT, camera).y
+  return nearest.y - projectPoint(side.farthest, camera).y
 }
 
-export function frameField(aspect: number): Framing {
+export function frameField(aspect: number, isWide = false): Framing {
+  const side = isWide ? WIDE_FIELD : TALL_FIELD
   const available = FIELD_BOTTOM - FIELD_TOP
-  let { lowest, highest } = PITCHES
+  let { lowest, highest } = side.pitches
 
   for (let step = 0; step < FITTING_STEPS; step += 1) {
     const pitch = (lowest + highest) / 2
-    const span = fieldSpan({ pitch, width: widthAt(pitch, aspect) }, aspect)
+    const width = widthAt(pitch, aspect, side)
+    const span = fieldSpan({ pitch, width }, aspect, side)
 
     if (span > available) {
       highest = pitch
@@ -78,41 +96,50 @@ export function frameField(aspect: number): Framing {
   }
 
   const pitch = lowest
-  let width = widthAt(pitch, aspect)
+  let width = widthAt(pitch, aspect, side)
 
   for (let step = 0; step < FITTING_STEPS; step += 1) {
-    width *= Math.max(1, fieldSpan({ pitch, width }, aspect) / available)
+    width *= Math.max(1, fieldSpan({ pitch, width }, aspect, side) / available)
   }
 
-  const nearest = projectPoint(NEAR_POINT, frameOf({ pitch, width }, aspect))
+  const nearest = projectPoint(
+    side.nearest,
+    frameOf({ pitch, width }, aspect, side),
+  )
   const lift = 2 * (nearest.y - FIELD_BOTTOM)
 
   return { pitch, width, lift }
 }
 
-let knownAspect = 0
-let knownFraming: Framing = { pitch: 0, width: 0, lift: 0 }
+const framings = new Map<boolean, Framing & { readonly aspect: number }>()
 
-function framingFor(aspect: number): Framing {
-  if (aspect !== knownAspect) {
-    knownAspect = aspect
-    knownFraming = frameField(aspect)
+function framingFor(aspect: number, isWide: boolean): Framing {
+  const known = framings.get(isWide)
+
+  if (known?.aspect === aspect) {
+    return known
   }
 
-  return knownFraming
+  const framing = { ...frameField(aspect, isWide), aspect }
+
+  framings.set(isWide, framing)
+
+  return framing
 }
 
 export function battleCamera({
   aspect,
   lean,
   zoom,
+  isWide,
 }: BattleCameraView): CameraFrame {
-  const framing = framingFor(aspect)
+  const side = isWide ? WIDE_FIELD : TALL_FIELD
+  const framing = framingFor(aspect, isWide)
   const offset = {
-    x: limitLean(lean.x) * LEAN_ACROSS,
-    y: limitLean(lean.y) * LEAN_UPWARD,
+    x: limitLean(lean.x) * side.lean.x,
+    y: limitLean(lean.y) * side.lean.y,
   }
-  const camera = frameOf(framing, aspect, offset)
+  const camera = frameOf(framing, aspect, side, offset)
   const lens = {
     x: camera.lens.x * zoom.scale,
     y: camera.lens.y * zoom.scale,

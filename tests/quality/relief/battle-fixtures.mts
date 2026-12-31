@@ -2,7 +2,10 @@ import type {
   BattleReading,
   BattleTroop,
 } from '../../../src/browser/relief/contracts/battle.types.mts'
-import type { SiegeCell } from '../../../src/browser/relief/contracts/siege.types.mts'
+import type {
+  DrawnPiece,
+  SiegeCell,
+} from '../../../src/browser/relief/contracts/siege.types.mts'
 
 export const PIKEMAN: BattleTroop = {
   name: '1',
@@ -33,6 +36,12 @@ export const SIEGE_CELLS: readonly SiegeCell[] = [
   { x: 498, y: 364, part: -2, strength: 2, isOpen: false },
   { x: 586, y: 532, part: 2, strength: 3, isOpen: false },
   { x: 630, y: 532, part: 1, strength: 2, isOpen: false },
+]
+export const DRAWN_PIECES: readonly DrawnPiece[] = [
+  { index: 11, x: 512, y: 347, w: 151, h: 253 },
+  { index: 2, x: 720, y: 158, w: 80, h: 300 },
+  { index: 8, x: 569, y: 35, w: 50, h: 126 },
+  { index: 1, x: 0, y: 0, w: 50, h: 50 },
 ]
 const PICTURE_BYTES = 'data'
 
@@ -76,6 +85,7 @@ export function createReading(
     kept: ['1'],
     weekday: 2,
     zoom: WHOLE,
+    isWide: false,
     landscape: live,
     obstacles: live,
     marks: live,

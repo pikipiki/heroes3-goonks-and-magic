@@ -28,6 +28,7 @@ export interface BattleReading {
   readonly kept: readonly string[]
   readonly weekday: number
   readonly zoom: BattleZoom
+  readonly isWide: boolean
   readonly landscape: LivePicture
   readonly obstacles: LivePicture
   readonly marks: LivePicture
@@ -46,6 +47,7 @@ export interface BattleCameraView {
   readonly aspect: number
   readonly lean: ScreenPoint
   readonly zoom: BattleZoom
+  readonly isWide: boolean
 }
 
 export interface BattleArea {

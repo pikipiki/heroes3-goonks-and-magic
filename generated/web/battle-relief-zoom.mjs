@@ -1,5 +1,6 @@
 const WHOLE_FIELD = { scale: 1, x: 0, y: 0 }
 const CLOSEST = 3
+const CLOSE_VIEW = 1.7
 const FINGERS = 2
 const EASING = 0.25
 const SETTLED = 0.002
@@ -49,7 +50,7 @@ export function createBattleZoom() {
   const fingers = new Map()
   let followed
   let shown = WHOLE_FIELD
-  let returning = false
+  let wanted
   function press(event, scene) {
     if (fingers.size < FINGERS) {
       fingers.set(event.pointerId, placeOf(event, scene))
@@ -73,7 +74,7 @@ export function createBattleZoom() {
       x: shown.x + finish.x - start.x,
       y: shown.y + finish.y - start.y,
     }
-    returning = false
+    wanted = undefined
     shown = zoomAround(moved, finish, ratio)
   }
   function lift({ pointerId: finger }) {
@@ -94,19 +95,28 @@ export function createBattleZoom() {
     scene.addEventListener('pointercancel', lift)
   }
   function showWhole() {
-    returning = true
+    wanted = WHOLE_FIELD
+  }
+  function approach({ x: across, y: upward }) {
+    const fieldAcross = (across - shown.x) / shown.scale
+    const fieldUpward = (upward - shown.y) / shown.scale
+    wanted = limitZoom({
+      scale: CLOSE_VIEW,
+      x: -fieldAcross * CLOSE_VIEW,
+      y: -fieldUpward * CLOSE_VIEW,
+    })
   }
   function reset() {
     fingers.clear()
-    returning = false
+    wanted = undefined
     shown = WHOLE_FIELD
   }
   function next() {
-    if (returning) {
-      shown = ease(shown, WHOLE_FIELD)
-      returning = shown !== WHOLE_FIELD
+    if (wanted) {
+      shown = ease(shown, wanted)
+      wanted = shown === wanted ? undefined : wanted
     }
     return shown
   }
-  return { follow, showWhole, reset, next }
+  return { follow, approach, showWhole, reset, next }
 }

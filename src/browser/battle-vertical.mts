@@ -27,6 +27,14 @@ import type {
   VerticalProjection,
 } from './battle-vertical-geometry.mjs'
 import type { Sprite } from './battle-vertical-sprites.types.mjs'
+import type {
+  FieldView,
+  PaintedField,
+  PlacedField,
+  ReliefField,
+  VerticalBattle,
+  VerticalGeometry,
+} from './battle-vertical.types.mjs'
 import type { BattlePlacement } from './relief/contracts/battle.types.mjs'
 import type { CoveredArea } from './ui/battle-losses.mjs'
 
@@ -36,15 +44,7 @@ export {
   verticalBattleGeometry,
 } from './battle-vertical-geometry.mjs'
 
-interface VerticalBattle extends BattleState {
-  readonly animating?: boolean
-}
-
-export interface VerticalGeometry extends VerticalProjection {
-  readonly units: readonly UnitArea[]
-  readonly markers: readonly UnitMarker[]
-  readonly pick: (point: BattlePoint) => BattleUnit | undefined
-}
+export type { VerticalGeometry } from './battle-vertical.types.mjs'
 
 const grid = createVerticalGrid()
 const battleRelief = createBattleRelief()
@@ -80,7 +80,7 @@ const coveredAreas = (
 ]
 
 function clearForRelief(
-  ctx: CanvasRenderingContext2D,
+  brush: CanvasRenderingContext2D,
   { areas }: BattlePlacement,
   { battleUnits }: BattleState,
   { width, height }: ShownSize,
@@ -88,7 +88,7 @@ function clearForRelief(
   const units = new Map(
     battleUnits?.map((unit) => [String(unit.stackId), unit]),
   )
-  ctx.clearRect(0, 0, width, height)
+  brush.clearRect(0, 0, width, height)
 
   return areas.flatMap(({ name, ...area }) => {
     const unit = units.get(name)
@@ -119,14 +119,14 @@ function spritesInSight(
 }
 
 function paintCounters(
-  ctx: CanvasRenderingContext2D,
+  brush: CanvasRenderingContext2D,
   sprites: readonly Sprite[],
   project: VerticalProjection['project'] | undefined,
   { width, height }: ShownSize,
 ): CoveredArea[] {
   return sprites.flatMap(({ unit, point }) =>
     unit
-      ? [paintCounter(ctx, unit, project?.(unit) ?? point, width, height)]
+      ? [paintCounter(brush, unit, project?.(unit) ?? point, width, height)]
       : [],
   )
 }
@@ -141,28 +141,25 @@ function waitingGeometry(geometry: VerticalProjection): VerticalGeometry {
   return { ...geometry, ...empty }
 }
 
-export function paintVerticalBattle(
-  ctx: CanvasRenderingContext2D,
-  width: number,
-  height: number,
-  state: VerticalBattle,
-  selected?: BattlePoint | null,
-  planes?: BattlePlanes | null,
-  atlas?: CanvasImageSource | null,
-  ids?: ReadonlyMap<number, number> | null,
-  bounds?: readonly SpriteBounds[] | null,
-  tracking?: Parameters<typeof paintBattleAction>[1],
-): VerticalGeometry | null {
-  if (!planes?.ground || !atlas || !ids || !bounds?.length) return null
+function placeOnField(
+  brush: CanvasRenderingContext2D,
+  size: ShownSize,
+  { state, selected, pictures, tracking, isWide, isClose }: FieldView,
+): PlacedField | undefined {
+  const { planes, atlas, cells, bounds } = pictures
+  const hasField = planes?.ground && atlas && cells
 
-  const now = performance.now()
-  followSprites(bounds, ids, now)
-  const flat = verticalBattleGeometry(width, height)
-  const placed = placeSprites(state, ids, now)
-  const relief = battleRelief.follow({
-    scene: ctx.canvas,
-    width,
-    height,
+  if (!hasField || !bounds?.length) {
+    return undefined
+  }
+
+  const moment = performance.now()
+
+  followSprites(bounds, cells, moment)
+  const placed = placeSprites(state, cells, moment)
+  const frame = battleRelief.follow({
+    ...size,
+    scene: brush.canvas,
     state,
     selected,
     planes,
@@ -171,12 +168,20 @@ export function paintVerticalBattle(
     sprites: placed,
     isActing: state.battleCamera?.active === true,
     fighting: fightingStacks(state, tracking),
+    isWide,
+    isClose,
   })
-  if (relief.view === 'loading') return waitingGeometry(flat)
 
-  const geometry = relief.view === 'relief' ? relief.placement : flat
+  return { placed, frame }
+}
+
+function paintLabels(
+  brush: CanvasRenderingContext2D,
+  { width, height }: ShownSize,
+  { state, tracking }: Pick<FieldView, 'state' | 'tracking'>,
+  { geometry, sprites, units, isMoving }: PaintedField,
+): VerticalGeometry {
   const { scale, project } = geometry
-  const sprites = projectSprites(placed, project)
   const field = {
     project,
     scale,
@@ -185,36 +190,23 @@ export function paintVerticalBattle(
     w: width / scale,
     h: height / scale,
   }
-  const guidance = battleGuidance(state)
-  const isMoving = state.animating || relief.view === 'relief'
-  ctx.save()
-  const units =
-    relief.view === 'relief'
-      ? clearForRelief(ctx, relief.placement, state, { width, height })
-      : paintFlatBattle(ctx, { width, height }, flat, {
-          state,
-          selected,
-          planes,
-          ground: planes.ground,
-          atlas,
-          sprites,
-          grid,
-        })
 
-  paintBattleAction(ctx, tracking, field)
-  const markers = paintTargetMarkers(ctx, guidance, geometry)
-  paintSiegeTargets(ctx, state, project)
-  const counted =
-    relief.view === 'relief' ? spritesInSight(sprites, units) : sprites
-  const counters = paintCounters(ctx, counted, isMoving ? undefined : project, {
-    width,
-    height,
-  })
-  paintEnemyLosses(ctx, state, field, {
+  paintBattleAction(brush, tracking, field)
+  const markers = paintTargetMarkers(brush, battleGuidance(state), geometry)
+  paintSiegeTargets(brush, state, project)
+  const counters = paintCounters(
+    brush,
+    sprites,
+    isMoving ? undefined : project,
+    {
+      width,
+      height,
+    },
+  )
+  paintEnemyLosses(brush, state, field, {
     occlusion: coveredAreas(units, counters, markers),
     counters,
   })
-  ctx.restore()
 
   return {
     ...geometry,
@@ -222,4 +214,111 @@ export function paintVerticalBattle(
     markers,
     pick: (point) => pickVerticalUnit(point, units, markers),
   }
+}
+
+function paintReliefLabels(
+  brush: CanvasRenderingContext2D,
+  size: ShownSize,
+  view: Pick<FieldView, 'state' | 'tracking'>,
+  { placed, placement }: ReliefField,
+): VerticalGeometry {
+  brush.save()
+  const units = clearForRelief(brush, placement, view.state, size)
+  const projected = projectSprites(placed, placement.project)
+  const sprites = spritesInSight(projected, units)
+  const geometry = paintLabels(brush, size, view, {
+    geometry: placement,
+    sprites,
+    units,
+    isMoving: true,
+  })
+  brush.restore()
+
+  return geometry
+}
+
+export function wantsReliefBattle(): boolean {
+  return battleRelief.isWanted()
+}
+
+export function paintWideBattle(
+  brush: CanvasRenderingContext2D,
+  size: ShownSize,
+  view: Omit<FieldView, 'isWide'>,
+): VerticalGeometry | undefined {
+  const field = placeOnField(brush, size, { ...view, isWide: true })
+
+  brush.clearRect(0, 0, size.width, size.height)
+
+  if (field?.frame.view !== 'relief') {
+    return undefined
+  }
+
+  const { placed, frame } = field
+  const { placement } = frame
+
+  return paintReliefLabels(brush, size, view, { placed, placement })
+}
+
+export function paintVerticalBattle(
+  brush: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  state: VerticalBattle,
+  selected?: BattlePoint | null,
+  planes?: BattlePlanes | null,
+  atlas?: CanvasImageSource | null,
+  cells?: ReadonlyMap<number, number> | null,
+  bounds?: readonly SpriteBounds[] | null,
+  tracking?: FieldView['tracking'],
+): VerticalGeometry | null {
+  const size = { width, height }
+  const pictures = { planes, atlas, cells, bounds }
+  const view = {
+    state,
+    selected,
+    pictures,
+    tracking,
+    isWide: false,
+    isClose: false,
+  }
+  const field = placeOnField(brush, size, view)
+
+  if (!field || !planes?.ground || !atlas) {
+    return null
+  }
+
+  const flat = verticalBattleGeometry(width, height)
+  const { placed, frame } = field
+
+  if (frame.view === 'loading') {
+    return waitingGeometry(flat)
+  }
+
+  if (frame.view === 'relief') {
+    const { placement } = frame
+
+    return paintReliefLabels(brush, size, view, { placed, placement })
+  }
+
+  const sprites = projectSprites(placed, flat.project)
+  brush.save()
+  const units = paintFlatBattle(brush, size, flat, {
+    state,
+    selected,
+    planes,
+    ground: planes.ground,
+    atlas,
+    sprites,
+    grid,
+  })
+  const geometry = paintLabels(brush, size, view, {
+    geometry: flat,
+    sprites,
+    units,
+    isMoving: state.animating === true,
+  })
+  brush.restore()
+
+  return geometry
 }

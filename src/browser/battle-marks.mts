@@ -1,3 +1,4 @@
+import { wideField } from './shown-wide-field.mjs'
 import {
   paintBattleAction,
   type PreparedAction,
@@ -40,8 +41,14 @@ const samePlace = 16
 
 export function paintBattleMarks(
   ctx: CanvasRenderingContext2D,
-  { state, effective, layout, selected, moving, tracking }: BattleMarksView,
+  view: BattleMarksView,
 ): void {
+  if (wideField.paint(ctx, view)) {
+    return
+  }
+
+  const { state, effective, layout, selected, moving, tracking } = view
+
   paintBattleFloor(ctx, state, layout)
   paintSiegeTargets(ctx, state, (point) => ({
     x: layout.dx + (point.x - layout.x) * layout.scale,
