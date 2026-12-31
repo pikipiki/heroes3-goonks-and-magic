@@ -3947,5 +3947,7 @@ paysage.
 - Deux tests fragiles réparés : le contrôle des minuteurs hérités est coupé en
   trois, et le test du panneau mobile arrête le suivi de l’écran à la fin. Ils
   avaient bloqué la première publication des sièges, sans défaut du jeu.
+- `shown-wide-field` a aussi un test sans page, demandé par le contrôle de
+  couverture de GitHub.
 - Reste : contrôles GitHub, publication, essai sur un vrai téléphone.
 - Prochaine action : ouvrir la pull request et lancer le contrôle complet.

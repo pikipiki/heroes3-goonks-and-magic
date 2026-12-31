@@ -23908,5 +23908,10 @@
     "evidence": "tests/quality/relief-*.test.mts",
     "owner": "frontend",
     "role": "active_source"
+  },
+  "tests/quality/battle-wide-field.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   }
 }
