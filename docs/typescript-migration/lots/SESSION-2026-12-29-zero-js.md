@@ -3349,3 +3349,38 @@ Sur 19 demandes, 7 réponses enregistrées, une réservation sans reçu et
 80 minutes et vérifie chaque minute. Clôture au coût maximal uniquement
 après une heure d’expiration. Le groupe navigateur 03 attend la libération
 et le bilan du groupe 02. Ne toucher ni aux envois 3D ni au registre.
+
+## 31 décembre 2026 — 20 conversions après la qualification des 150
+
+Le lot est poussé et vérifié sur GitHub au commit `7f52dbb2ca99d0ea7bd15e18c4638b595e4ca98a`.
+Sur `migration/p08-p09-apres-qualification-150-261231`, les 16 ports
+de `faddacb44` sont complétés par la règle des identifiants interdits,
+le contrôle des alias ESLint, le test commun aux règles des délais
+et de useEffect, et le générateur de galerie. L’inventaire passe à
+**580 fichiers JavaScript actifs** sur cette branche, soit 37 sources,
+66 outils, 467 tests et 10 prototypes. Les 1 063 preuves gelées sont
+intactes. Les 20 paires sont reconnues depuis `3f782cffc`.
+Le comparateur accepte les parenthèses de mise en forme des expressions
+logiques et refuse les changements de priorité, d’opérateur ou d’ordre.
+
+Les 35 suites ciblées passent avec 332 cas. Les vérifications strictes
+TypeScript, ESLint, format, registre et transfert du style hérité
+passent. La règle des identifiants conserve 42 cas et 72 assertions,
+l’alias quatre cas Node avec 30 assertions et trois cas Vitest avec
+23 assertions. Couverture intégrale des deux outils, avec deux tests
+supplémentaires pour les gardes. Les partitions rule-effect et
+rule-timeout gardent chacune neuf assertions et les mêmes compteurs c8.
+Les deux générations des 96 captures de la galerie donnent le même
+HTML de 152 331 octets pour chaque révision comparée. Les sorties
+publiées et les URL sont inchangées.
+
+DeepSeek navigateur 03, exécution `52907460664`, a ouvert les 20
+réservations. Attendre la classification et les corrections automatiques
+sans doubler l’envoi. Le test des fortifications reste différé car son
+reçu de substitution ajoute trois assertions au total de 246.
+La qualification des 150 et celle du correctif OPFS restent à publier.
+Depuis `d6a8a78b9` sur main, Pages exige la preuve `52904309498`
+de `2bed7a190` avec 1 214 entrées. Aucun workflow modifié.
+Avant la prochaine qualification, rapprocher les deux relais, le
+registre, les parcours et les trois références de style de main.
+Continuer les conversions actives par lots sans modifier la 3D.
