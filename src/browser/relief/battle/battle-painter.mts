@@ -1,0 +1,79 @@
+import {
+  createFinish,
+  createFinishTargets,
+  deleteFinishTargets,
+} from '../graphics/finish.mjs'
+import { createSceneSender } from '../graphics/scene-block.mjs'
+import { weekHour } from '../maths/week-hour.mjs'
+import { battleCamera } from './battle-camera.mjs'
+import { battleLightAt, spellLamps } from './battle-light.mjs'
+import { createBattlePasses } from './battle-passes.mjs'
+import { packTroops, showTroops } from './battle-troops.mjs'
+import type {
+  BattlePainterOptions,
+  TroopOpacities,
+} from './battle-drawing.types.mjs'
+import type {
+  FinishTargets,
+  PixelSize,
+  ReliefGraphics,
+  ReliefPainter,
+} from '../contracts/graphics.types.mjs'
+import type {
+  CameraFrame,
+  ReliefQuality,
+  SceneMoment,
+} from '../contracts/relief.types.mjs'
+
+const SHARP_HEIGHT = 0.45
+const SHARP_SPAN = 0.4
+const RAYS_FROM = { x: 0.8, y: 1.2 }
+
+export function createBattlePainter(
+  graphics: ReliefGraphics,
+  { read, onCamera }: BattlePainterOptions,
+): ReliefPainter {
+  const { context } = graphics
+  const drawBattle = createBattlePasses(graphics)
+  const drawFinish = createFinish(graphics)
+  const sendScene = createSceneSender(context)
+  const opacities: TroopOpacities = new Map()
+  let targets: FinishTargets | undefined
+
+  function resize(size: PixelSize, quality: ReliefQuality): void {
+    if (targets) {
+      deleteFinishTargets(graphics, targets)
+    }
+
+    targets = createFinishTargets(graphics, size, quality)
+  }
+
+  function paint({ time, elapsed, tilt, quality }: SceneMoment): void {
+    const reading = read()
+
+    if (!targets || !reading) {
+      return
+    }
+
+    const { width, height } = context.canvas
+    const { zoom, troops, kept } = reading
+    const camera = battleCamera({ aspect: width / height, lean: tilt, zoom })
+    const light = battleLightAt(weekHour(reading.weekday))
+    const lamps = spellLamps(reading.effectPixels)
+    const shown = showTroops(troops, kept, camera, opacities, elapsed)
+    const isHigh = quality === 'high'
+
+    onCamera(camera)
+    sendScene({ camera, light, lamps, time, isHigh })
+    drawBattle(targets.scene, reading, light, packTroops(shown))
+    drawFinish(targets, {
+      night: light.night,
+      sunColour: light.sunColour,
+      sharpHeight: SHARP_HEIGHT,
+      sharpSpan: SHARP_SPAN,
+      raysFrom: RAYS_FROM,
+    })
+  }
+
+  return { resize, paint }
+}

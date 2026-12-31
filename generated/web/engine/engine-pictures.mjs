@@ -31,6 +31,9 @@ export const battlePictures = () => ({
   atlas: globalThis.window?.goonkBattleAtlas,
   cells: globalThis.window?.goonkBattleAtlasIds,
 })
+export function battlePixels(picture) {
+  return picture.goonkPixels
+}
 export const battleSpriteBounds = () => globalThis.goonkBattleSpriteBounds
 export const hasEverySpriteBounds = () =>
   globalThis.goonkBattleSpriteBoundsComplete !== false

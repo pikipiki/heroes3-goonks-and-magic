@@ -3846,3 +3846,17 @@ Le [contrôle complet 52890959507](https://github.com/pikipiki/heroes3-goonks-an
 couverts. La preuve de couverture de `pages.yml` pointe sur ce contrôle.
 Prochaine action : vérifier la publication Pages, puis terminer les tests du
 combat en 3D, déjà essayé dans un vrai combat sur le Mac.
+
+R06, combat en 3D : `battle-relief.mts` pose une vue 3D sous la scène du combat
+en portrait. Elle lit les images déjà fournies par le moteur (paysage, sol avec
+obstacles, troupes, effets) et la scène garde les compteurs, les cibles et les
+touchers. Les ordres envoyés ne changent pas. Une troupe qui cache la troupe
+active devient transparente. Deux doigts zooment, et le champ entier revient si
+une action se passe hors de l’écran. 3D éteinte, sièges, paysage et vue
+classique gardent le dessin d’avant. `town-relief-host.mts` devient
+`relief-host.mts`, commun aux villes et au combat.
+
+Essayé dans un vrai combat sur le Mac avec le jeu construit localement :
+déplacement, attaque, éclair, zoom et combat automatique, sans erreur, 60
+images par seconde. Non essayé sur iPhone. Le précontrôle et le contrôle complet
+restent à passer. Prochaine action : contrôles GitHub, publication, ville Goonk.

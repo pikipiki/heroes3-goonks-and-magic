@@ -1,7 +1,10 @@
+import type { EnginePicture } from './engine-pictures.types.mjs'
+
 export interface BattlePlanes {
   readonly ground?: HTMLCanvasElement | null
   readonly background?: HTMLCanvasElement | null
   readonly effects?: HTMLCanvasElement | null
+  readonly version?: number
 }
 
 export const artifactPictures = () => ({
@@ -49,6 +52,10 @@ export const battlePictures = (): {
   atlas: globalThis.window?.goonkBattleAtlas,
   cells: globalThis.window?.goonkBattleAtlasIds,
 })
+
+export function battlePixels(picture: EnginePicture): ImageData | undefined {
+  return picture.goonkPixels
+}
 
 export const battleSpriteBounds = () => globalThis.goonkBattleSpriteBounds
 
