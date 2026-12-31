@@ -1,12 +1,20 @@
 import assert from 'node:assert/strict'
 
-export async function verifySavedGameCode(page, menu, savedGame, mobile) {
+import type { Locator, Page } from 'playwright-core'
+import type { SavedSeat } from '../../src/browser/hosted-seats.mts'
+
+export async function verifySavedGameCode(
+  page: Page,
+  menu: Locator,
+  savedGame: Pick<SavedSeat, 'matchId' | 'token'>,
+  mobile: boolean,
+): Promise<void> {
   await page.evaluate(() => {
     let attempts = 0
     Object.defineProperty(navigator, 'clipboard', {
       configurable: true,
       value: {
-        async writeText() {
+        async writeText(): Promise<void> {
           attempts += 1
           if (attempts === 1) throw new Error('Clipboard permission denied')
         },
@@ -36,7 +44,7 @@ export async function verifySavedGameCode(page, menu, savedGame, mobile) {
   assert.equal(await input.inputValue(), savedGame.token)
   assert(
     await input.evaluate(
-      (field) =>
+      (field: HTMLInputElement): boolean =>
         document.activeElement === field &&
         field.selectionStart === 0 &&
         field.selectionEnd === field.value.length,

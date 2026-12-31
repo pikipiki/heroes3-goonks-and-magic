@@ -857,8 +857,13 @@
   "tests/quality/no-hidden-native-ui.mts curly": 4,
   "tests/quality/town-building-menu-fixtures.mts goonk/constantNames": 2,
   "tests/quality/town-portrait-fixtures.mts curly": 2,
+  "tests/quality/boot-install-fixture.mts goonk/constantNames": 4,
+  "tests/quality/boot-install-fixture.mts curly": 2,
   "tests/quality/cloneable-event-fixtures.mts curly": 1,
   "tests/quality/creature-presentation-fixtures.mts curly": 1,
   "tests/quality/creature-presentation-fixtures.mts goonk/constantNames": 2,
-  "tests/quality/hero-equipment-variant-fixtures.mts goonk/constantNames": 1
+  "tests/quality/hero-equipment-variant-fixtures.mts goonk/constantNames": 1,
+  "tests/quality/hosted-library-code-interactions.mts curly": 3,
+  "tests/quality/visual-changes.mts curly": 2,
+  "tests/quality/visual/stability.mts curly": 3
 }

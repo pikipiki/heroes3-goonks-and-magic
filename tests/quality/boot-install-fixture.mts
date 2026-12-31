@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 
+import type { Page } from 'playwright-core'
+import type {
+  InstallPhase,
+  InstallationReport,
+} from './boot-install-fixture.types.mts'
+
 const bytes = Buffer.alloc(4096, 42)
 const digest = createHash('sha256').update(bytes).digest('hex')
 const wasm = `vcmiclient.${digest.slice(0, 16)}.wasm`
@@ -28,9 +34,13 @@ const opfs = `
   export const opfsUnlink = async () => {};
 `
 
-export async function beginInstallFixture(page, origin, phase) {
+export async function beginInstallFixture(
+  page: Page,
+  origin: string,
+  phase: InstallPhase,
+): Promise<() => void> {
   const { promise: download, resolve: releaseDownload } =
-    Promise.withResolvers()
+    Promise.withResolvers<void>()
   await page.addInitScript(
     ({ wasm, quota }) => {
       window.VCMI_WASM_URL = './' + wasm
@@ -67,7 +77,10 @@ export async function beginInstallFixture(page, origin, phase) {
   return releaseDownload
 }
 
-export async function showInstallPhase(page, phase) {
+export async function showInstallPhase(
+  page: Page,
+  phase: InstallPhase,
+): Promise<void> {
   await page.evaluate(() => import('/web/install.mjs'))
   const phaseLabel = {
     'install-download': 'Téléchargement du jeu',
@@ -81,17 +94,33 @@ export async function showInstallPhase(page, phase) {
     await status.getByText('startup-fixture.lod').waitFor()
 }
 
-export async function assertInstallResult(page, phase) {
-  const result = await page.evaluate(async (key) => {
-    const installed = await window.goonkAssetsReady.catch((error) => ({
-      error: error.message,
-    }))
-    return {
-      installed,
-      index: JSON.parse(localStorage.getItem(key) || '{}'),
-      writes: window.fixtureWrites,
-    }
-  }, indexKey)
+export async function assertInstallResult(
+  page: Page,
+  phase: InstallPhase,
+): Promise<void> {
+  const result = await page.evaluate(
+    async (key): Promise<InstallationReport> => {
+      if (window.goonkAssetsReady === undefined) {
+        throw new Error('Missing installation promise')
+      }
+
+      const installed = await window.goonkAssetsReady.catch(
+        (error: unknown) => {
+          if (!(error instanceof Error)) {
+            throw new Error('Expected installation error')
+          }
+
+          return { error: error.message }
+        },
+      )
+      return {
+        installed,
+        index: JSON.parse(localStorage.getItem(key) || '{}'),
+        writes: window.fixtureWrites,
+      }
+    },
+    indexKey,
+  )
   if (phase === 'install-storage-quota') {
     assert.deepEqual(result, {
       installed: { temporary: true },

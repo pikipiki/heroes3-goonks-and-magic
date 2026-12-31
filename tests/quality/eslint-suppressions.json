@@ -2868,7 +2868,7 @@
       "count": 2
     }
   },
-  "tests/quality/boot-install-fixture.mjs": {
+  "tests/quality/boot-install-fixture.mts": {
     "testing-library/prefer-screen-queries": {
       "count": 2
     }
@@ -2927,7 +2927,7 @@
       "count": 1
     }
   },
-  "tests/quality/hosted-library-code-interactions.mjs": {
+  "tests/quality/hosted-library-code-interactions.mts": {
     "testing-library/prefer-screen-queries": {
       "count": 1
     }

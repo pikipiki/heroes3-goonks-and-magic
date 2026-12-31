@@ -11818,11 +11818,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/boot-install-fixture.mjs": {
-    "evidence": "tests/quality/compare-temporary-boot.mjs:12 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "tests/quality/boot-screen.dom.test.mts": {
     "evidence": "Rejeu Vitest avec 5 cas et 24 assertions préservés.",
     "owner": "quality",
@@ -12797,11 +12792,6 @@
   "tests/quality/marketplace.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/memory-fixture.mjs": {
-    "evidence": "tests/quality/timed-wait.test.mjs:3 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
     "role": "active_test"
   },
   "tests/quality/menu-press.dom.test.mts": {
@@ -14289,7 +14279,7 @@
     "javascriptPredecessor": "tests/quality/town-building-menu-memory.dom.test.mjs",
     "guardedReplay": {
       "originalSha256": "6c38b06bd64f1f94245b76698d3e864700ac3bfb015e6f920d1421523f74a04c",
-      "candidateSha256": "f92957496351d56d0ff42312ce265503fb451a7d06ff126c37cc6e227c8ff218",
+      "candidateSha256": "40cba7fea8d831e817191c4207879c025c587c4a1eb604799af8c74c1dd22f3c",
       "tests": 2,
       "assertionTraceSha256": "733d2093b35574971174ddcc3cb4ae18380db4760ba44531b7b490b49e935a5f"
     }
@@ -14530,9 +14520,9 @@
     "javascriptPredecessor": "tests/quality/visual-stability.test.mjs",
     "guardedReplay": {
       "originalSha256": "7845ed201d3e422e052b32d71be0c40b93a063b67e981d6002601cce24254510",
-      "candidateSha256": "70f805c296cb9e8356f633c6043df05d41e4df59377d2d95a3bc19f290f88f9d",
+      "candidateSha256": "97830ed0a0e31b5fa5b24215fc7fb46e2928a5a85932e58e375cb6d482d569f3",
       "tests": 4,
-      "assertionTraceSha256": "add81c17b17f226c47524be11dbd192674baca6f030cc8410ffc6c45c59d94be"
+      "assertionTraceSha256": "91840cc89ee7fc5406b970a8c4d4bf1eb62b7a84d0f4d658aa2d5daa70de1d19"
     }
   },
   "tests/quality/visual-tooling-graph-discovery.test.mts": {
@@ -14622,12 +14612,6 @@
   "tests/quality/visual/runner.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/visual-queue.mjs:15 (import); tests/quality/visual-queue.test.mjs:15 (import); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_tool"
-  },
-  "tests/quality/visual/stability.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/visual-stability.test.mjs:6 (import); tests/quality/visual/matrix-report.mjs:12 (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
   },
@@ -20525,11 +20509,6 @@
       "assertionTraceSha256": "01b81c127ab9944a3e941391b3e7062cea748742dc94c29fca68ae4ba04b0684"
     }
   },
-  "tests/quality/hosted-library-code-interactions.mjs": {
-    "evidence": "tests/quality/compare-hosted-library.mjs:10 (import); classification evidence, execution proof separate",
-    "owner": "test-fixtures",
-    "role": "active_test"
-  },
   "tests/quality/town-portrait-lifecycle.dom.test.mts": {
     "role": "active_test",
     "owner": "quality",
@@ -21752,12 +21731,6 @@
     "control": "vitest",
     "evidence": "strict source-bound CLI coverage replay helper; remains measured in diagnostic backlog until independently qualified",
     "owner": "migration",
-    "role": "active_tool"
-  },
-  "tests/quality/visual-changes.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/compare-army-upgrade-quotes.mjs:8 (import); tests/quality/compare-hosted-library.mjs:8 (import); classification evidence, execution proof separate",
-    "owner": "quality",
     "role": "active_tool"
   },
   "work/browser-tests/hero-exchange-split-screen-cases.mts": {
@@ -23246,5 +23219,55 @@
     "owner": "test-fixtures",
     "javascriptPredecessor": "work/browser-tests/wog-cart-movement-cases.mjs",
     "evidence": "Chromium natif, CASES=cart-travel. Rapport identique et 2 assertions avant et après conversion."
+  },
+  "tests/quality/memory-fixture.mts": {
+    "guardedReplay": {
+      "tests": 9,
+      "originalSha256": "cfd8b1cc4e2ce7940f3f004c67f44fff5fb2bc83473d5e7fd57f07f8d6866880",
+      "candidateSha256": "83f298140dc3828d56f105048d1683fcc485c454ef268534e0f27eb0a6494e85",
+      "assertionTraceSha256": "67eef3a09100fd8cc75236a28a99ac018a44a7c87d9afd5fd12777f1420103d4"
+    },
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "javascriptPredecessor": "tests/quality/memory-fixture.mjs",
+    "evidence": "Rejeu des trois suites de gestion de la mémoire, neuf cas et vingt-trois assertions identiques."
+  },
+  "tests/quality/hosted-library-code-interactions.mts": {
+    "evidence": "tests/quality/compare-hosted-library.mjs (import). Comparaison Chromium et WebKit de la bibliothèque de parties.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hosted-library-code-interactions.mjs"
+  },
+  "tests/quality/boot-install-fixture.mts": {
+    "evidence": "tests/quality/compare-temporary-boot.mjs (import). Chromium et WebKit, 64 comparaisons de démarrage et installation, 400 assertions.",
+    "owner": "test-fixtures",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/boot-install-fixture.mjs",
+    "guardedReplay": {
+      "tests": 64,
+      "originalSha256": "a3800436fd342724e82cfd48372fb29c2942ededaca41a7ab20f2fff7a461eac",
+      "candidateSha256": "5d332a98ba6875aa361a595c83a0f921a5f8f4271e970890a19710d1ad5aa8c4",
+      "assertionTraceSha256": "9587b618da8f3530268646c9752376003baff384a563adbaa0e9de14c143bfec"
+    }
+  },
+  "tests/quality/visual-changes.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/compare-army-upgrade-quotes.mjs:8 (import); tests/quality/compare-hosted-library.mjs:8 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/visual-changes.mjs"
+  },
+  "tests/quality/visual/stability.mts": {
+    "control": "vitest",
+    "evidence": "tests/quality/visual-stability.test.mjs:6 (import); tests/quality/visual/matrix-report.mjs:12 (import); classification evidence, execution proof separate",
+    "owner": "quality",
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/visual/stability.mjs",
+    "guardedReplay": {
+      "originalSha256": "3779701f7b498fb91d276595e13572f64b32387d825a557216d79786962a3b2b",
+      "candidateSha256": "b95a96509a6f187aba9fe0cc89b42e012da8bee11acee1fe2a11a9efb7d042a6",
+      "tests": 4,
+      "assertionTraceSha256": "91840cc89ee7fc5406b970a8c4d4bf1eb62b7a84d0f4d658aa2d5daa70de1d19"
+    }
   }
 }

@@ -2881,14 +2881,15 @@
       "scripts/browser-module-resolution.mts",
       "tests/quality/compare-screen-matrix.mjs",
       "tests/quality/storybook-pixels.mjs",
-      "tests/quality/visual-changes.mjs",
+      "tests/quality/visual-changes.mts",
       "tests/quality/visual/ci-impact.mjs",
       "tests/quality/visual/css-impact.mjs",
       "tests/quality/visual/dependency-map.mjs",
       "tests/quality/visual/matrix-plan.mjs",
       "tests/quality/visual/matrix-report.mjs",
       "tests/quality/visual/pixel-tolerance.mjs",
-      "tests/quality/visual/stability.mjs",
+      "tests/quality/visual/stability.mts",
+      "tests/quality/visual/stability.types.mts",
       "tests/quality/visual/tooling-graph.mjs",
       "tests/quality/visual/workspace.mjs",
       "work/browser-tests/adventure-loading-screen-cases.mts",
@@ -2936,7 +2937,7 @@
     "compare-army-upgrade-quotes": [
       "tests/quality/compare-army-upgrade-quotes.mjs",
       "tests/quality/storybook-pixels.mjs",
-      "tests/quality/visual-changes.mjs",
+      "tests/quality/visual-changes.mts",
       "tests/quality/visual/pixel-tolerance.mjs",
       "work/browser-tests/silent-audio.mjs",
       "work/browser-tests/stable-capture.mjs"
@@ -2944,7 +2945,7 @@
     "compare-session-recovery": [
       "tests/quality/compare-session-recovery.mjs",
       "tests/quality/storybook-pixels.mjs",
-      "tests/quality/visual-changes.mjs",
+      "tests/quality/visual-changes.mts",
       "tests/quality/visual/pixel-tolerance.mjs",
       "work/browser-tests/adventure-loading-screen-cases.mts",
       "work/browser-tests/battle-camera-screen-cases.mjs",
@@ -2982,10 +2983,11 @@
       "work/browser-tests/troop-management-screen-cases.mts"
     ],
     "compare-temporary-boot": [
-      "tests/quality/boot-install-fixture.mjs",
+      "tests/quality/boot-install-fixture.mts",
+      "tests/quality/boot-install-fixture.types.mts",
       "tests/quality/compare-temporary-boot.mjs",
       "tests/quality/storybook-pixels.mjs",
-      "tests/quality/visual-changes.mjs",
+      "tests/quality/visual-changes.mts",
       "tests/quality/visual/pixel-tolerance.mjs",
       "work/browser-tests/silent-audio.mjs",
       "work/browser-tests/stable-capture.mjs"
