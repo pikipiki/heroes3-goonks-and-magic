@@ -34,8 +34,8 @@ export const LINT_FIXTURE_SOURCES = [
   'no-set-timeout.mts',
   'no-use-effect.mts',
   'test-interaction-policy.mjs',
-  'restrict-identifier.mjs',
-  'restrict-identifier.d.mts',
+  'restrict-identifier.mts',
+  'restrict-identifier.types.mts',
 ]
 
 export function linkFixtureDependencies(

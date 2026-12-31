@@ -14409,12 +14409,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/restrict-identifier.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/no-fixed-test-wait.mjs:2 (import); tests/quality/no-set-timeout.mjs:1 (import); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_tool"
-  },
   "tests/quality/return-rules.mts": {
     "control": "vitest",
     "evidence": "tests/quality/readability.mts (import); classification evidence, execution proof separate",
@@ -15326,12 +15320,6 @@
     "owner": "migration",
     "role": "active_test"
   },
-  "tools/migration-harness/child-coverage-merge/eslint-config-alias.mjs": {
-    "control": "vitest",
-    "evidence": "strict source-bound CLI coverage replay helper; remains measured in diagnostic backlog until independently qualified",
-    "owner": "migration",
-    "role": "active_tool"
-  },
   "tools/migration-harness/child-coverage-merge/eslint-config-alias.test.mts": {
     "evidence": "Contrat strict de sélection des alias. Même AST et mêmes quatre résultats Node.",
     "owner": "migration",
@@ -15406,11 +15394,6 @@
     "owner": "migration",
     "role": "active_test",
     "javascriptPredecessor": "tools/migration-harness/native-coverage-fixtures/generic-config-coverage.test.mjs"
-  },
-  "tools/migration-harness/native-coverage-fixtures/generic-coverage-rule.test.mjs": {
-    "evidence": "migration-control-qualification.yml: standalone source-bound native partition or parser equivalence, not Vitest discovery",
-    "owner": "migration",
-    "role": "active_test"
   },
   "tools/migration-harness/native-coverage-fixtures/generic-vitest-config-native.test.mjs": {
     "evidence": "migration-control-qualification.yml: standalone source-bound native partition or parser equivalence, not Vitest discovery",
@@ -24859,5 +24842,64 @@
       "tests": 4,
       "assertionTraceSha256": "d47e46cff08aaae64603748bdfd4ab72cc7a19ebb647a3ddac7c10c82dc3f8cd"
     }
+  },
+  "tools/migration-harness/child-coverage-merge/eslint-config-alias.mts": {
+    "control": "vitest",
+    "evidence": "Rejeu des alias de configuration ESLint. Quatre tests Node et 30 assertions, trois tests Vitest et 23 assertions.",
+    "owner": "migration",
+    "role": "active_tool",
+    "javascriptPredecessor": "tools/migration-harness/child-coverage-merge/eslint-config-alias.mjs",
+    "guardedReplay": {
+      "originalSha256": "44ec1d402316d3c39fa30f5ecb239330e902277cc61185142bfb3c00d250672b",
+      "candidateSha256": "e313f5eff7723f3f7e06d5f804f56183ba4601d25186ce401659588f9ae9abe6",
+      "tests": 4,
+      "assertionTraceSha256": "a5f59aab400983376939036060ba83f7348c1a19e3fead8160ce2c6934ec45c9"
+    }
+  },
+  "tests/quality/eslint-config-capture.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Contrôle du garde de capture des URL ESLint."
+  },
+  "tools/migration-harness/native-coverage-fixtures/generic-coverage-rule.test.mts": {
+    "evidence": "Deux partitions Node, rule-effect et rule-timeout. Un cas et neuf assertions par partition. Compteurs de couverture c8 identiques.",
+    "owner": "migration",
+    "role": "active_test",
+    "javascriptPredecessor": "tools/migration-harness/native-coverage-fixtures/generic-coverage-rule.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "59962b7bb5ed33c5ec22af66bda1aef5f664cec0bc66a4a74ee19ebcb057dec6",
+      "candidateSha256": "3064d257ab7907500b6e9a0a3be8e7efa5e558483b07cbcbcb8adc1b986009af",
+      "tests": 2,
+      "assertionTraceSha256": "926c87d78d457caa9aa39b737ab31a47f681e434c112dceedaea8fe78dc7a039"
+    }
+  },
+  "docs/design-prototypes/material3/build.mjs": {
+    "role": "removed",
+    "owner": "design",
+    "evidence": "Galerie produite par docs/design-prototypes/material3/build.mts."
+  },
+  "docs/design-prototypes/material3/build.mts": {
+    "role": "design_prototype",
+    "owner": "design",
+    "javascriptPredecessor": "docs/design-prototypes/material3/build.mjs",
+    "evidence": "Même AST exécutable. Les 96 captures de 12 écrans donnent les mêmes 152331 octets aux deux révisions des images. Rejet identique de la révision invalide."
+  },
+  "tests/quality/restrict-identifier.mts": {
+    "control": "vitest",
+    "evidence": "42 cas et 72 assertions identiques, couverture Vitest intégrale. Rejeu des partitions rule-effect et rule-timeout.",
+    "owner": "quality",
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/restrict-identifier.mjs",
+    "guardedReplay": {
+      "originalSha256": "440b854ecf9ddeff2186f28d65531aa607dd0e4ff05632f6f666c8af9220b1b7",
+      "candidateSha256": "432db132a012505b8768b30b421cc9ba36d42916dbdfaa125a027108e28efccc",
+      "tests": 42,
+      "assertionTraceSha256": "ef5aa2f113c7bac2314d3f2e02afb0e9e5e05a1efce9669c22cb5b30055f5771"
+    }
+  },
+  "tests/quality/restricted-range.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Contrôle du garde de position des identifiants avec ESLint."
   }
 }

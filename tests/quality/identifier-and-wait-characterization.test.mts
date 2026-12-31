@@ -1,7 +1,7 @@
 import { Linter } from 'eslint'
 import { expect, it } from 'vitest'
 import noFixedTestWait from './no-fixed-test-wait.mjs'
-import { restrictIdentifier } from './restrict-identifier.mjs'
+import { restrictIdentifier } from './restrict-identifier.mts'
 import type { Rule } from 'eslint'
 
 const restriction = restrictIdentifier(

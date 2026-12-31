@@ -3,7 +3,7 @@ import typescriptParser from '@typescript-eslint/parser'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { git, repository } from './git-quality.mjs'
 import { inheritedStyleBaseline } from './migration-style.mts'
-import { restrictIdentifier } from './restrict-identifier.mjs'
+import { restrictIdentifier } from './restrict-identifier.mts'
 import {
   priorBaselineKeys,
   verifiedMigrationRenames,

@@ -68,7 +68,7 @@ beforeEach(() => {
     quality + '/executable-module-tree.mts',
     quality + '/rewrite-migration-imports.mts',
     quality + '/lint.mjs',
-    quality + '/restrict-identifier.mjs',
+    quality + '/restrict-identifier.mts',
   ]) {
     copyFileSync(join(checkout, file), join(fixtureRoot, file))
   }

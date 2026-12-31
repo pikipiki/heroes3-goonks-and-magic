@@ -1,5 +1,5 @@
 {
-  "docs/design-prototypes/material3/build.mjs": {
+  "docs/design-prototypes/material3/build.mts": {
     "id-length": {
       "count": 3
     }

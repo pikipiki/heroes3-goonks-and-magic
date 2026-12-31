@@ -88,3 +88,16 @@ test('describes a changed literal without changing the equivalence decision', ()
   expect(diagnostic).toContain('Saves/Other')
   expect(sameErasedModule(original, changed)).toBe(false)
 })
+
+test('keeps logical operands and short-circuit order through formatting', () => {
+  const prior = 'ready() || active() && visible()'
+  const formatted = 'ready() || (active() && visible())'
+  const regrouped = '(ready() || active()) && visible()'
+  const reordered = 'ready() || (visible() && active())'
+  const changed = 'ready() || (active() || visible())'
+
+  expect(sameErasedModule(prior, formatted)).toBe(true)
+  expect(sameErasedModule(prior, regrouped)).toBe(false)
+  expect(sameErasedModule(prior, reordered)).toBe(false)
+  expect(sameErasedModule(prior, changed)).toBe(false)
+})

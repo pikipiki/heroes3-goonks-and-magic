@@ -1062,6 +1062,8 @@
   "tests/quality/player-journeys.test.mts func-style": 3,
   "tests/quality/player-journeys.test.mts id-length": 1,
   "tests/quality/player-journeys.test.mts goonk/namedFunctions": 1,
+  "tests/quality/restrict-identifier.mts goonk/namedFunctions": 7,
+  "tests/quality/restrict-identifier.mts func-style": 2,
   "tests/quality/scene-labels.dom.test.mts no-restricted-syntax": 1,
   "tests/quality/scripts-era-bridge-erm-inventory.test.mts id-length": 2,
   "tests/quality/scripts-era-bridge-erm-inventory.test.mts func-style": 2,

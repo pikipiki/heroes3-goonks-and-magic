@@ -8,7 +8,7 @@ import convert from 'ast-v8-to-istanbul'
 import libCoverage from 'istanbul-lib-coverage'
 import libReport from 'istanbul-lib-report'
 import reports from 'istanbul-reports'
-import { ignoredConfigAlias } from './eslint-config-alias.mjs'
+import { ignoredConfigAlias } from './eslint-config-alias.mts'
 import { anonymousProof } from './anonymous-coverage.mts'
 
 const digest = value => createHash('sha256').update(value).digest('hex')

@@ -174,6 +174,9 @@ export function verifiedMigrationRenames(
       : readFileSync(resolve(root, destination), 'utf8')
     const supportedTool =
       original.startsWith('scripts/') ||
+      original ===
+        'tools/migration-harness/child-coverage-merge/eslint-config-alias.mjs' ||
+      original === 'tests/quality/restrict-identifier.mjs' ||
       original === 'tests/quality/vitest.storybook.config.mjs' ||
       original === 'tests/quality/check-dom-css.mjs' ||
       original === 'tests/quality/check-format.mjs' ||
