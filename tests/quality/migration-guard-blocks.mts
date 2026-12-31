@@ -1,9 +1,9 @@
 import typescript from 'typescript'
 
 import { sameErasedModule } from './check-erased-module.mts'
-import { identifiers } from './migration-guard-imports.mts'
+import { identifiers, importedNodeAssert } from './migration-guard-imports.mts'
 
-import type { Expression, IfStatement } from 'typescript'
+import type { Expression, IfStatement, Node } from 'typescript'
 
 import type { GuardEdit } from './migration-guard-aliases.types.mts'
 
@@ -207,4 +207,78 @@ export function ordinaryError(expression: Expression): boolean {
   const literalMessage = hasMessage && typescript.isStringLiteral(message)
 
   return nativeError && literalMessage
+}
+
+export function checksMappedRecord(
+  guard: IfStatement,
+  target: string,
+  insideAssertion: (node: Node) => boolean,
+): boolean {
+  const block = guard.parent
+  if (!typescript.isBlock(block) || block.statements[0] !== guard) {
+    return false
+  }
+
+  const arrow = block.parent
+  if (!typescript.isArrowFunction(arrow) || arrow.parameters.length !== 1) {
+    return false
+  }
+
+  const [parameter] = arrow.parameters
+  const condition = guard.expression
+  if (!parameter || !typescript.isIdentifier(parameter.name)) {
+    return false
+  }
+
+  const simple = !parameter.initializer && !parameter.dotDotDotToken
+  const name = parameter.name.getText()
+  if (!simple || !sameErasedModule(name + ' === null', condition.getText())) {
+    return false
+  }
+
+  const [, returned] = block.statements
+  if (block.statements.length !== 2 || !returned) {
+    return false
+  }
+
+  if (!typescript.isReturnStatement(returned)) {
+    return false
+  }
+
+  const member = returned.expression
+  if (!member || !typescript.isPropertyAccessExpression(member)) {
+    return false
+  }
+
+  const direct =
+    !typescript.isOptionalChain(member) && member.expression.getText() === name
+  const mapping = arrow.parent
+  if (!direct || !typescript.isCallExpression(mapping)) {
+    return false
+  }
+
+  const method = mapping.expression
+  if (
+    !typescript.isPropertyAccessExpression(method) ||
+    method.name.text !== 'map'
+  ) {
+    return false
+  }
+
+  const assertion = mapping.parent
+  if (
+    !typescript.isCallExpression(assertion) ||
+    assertion.arguments[0] !== mapping
+  ) {
+    return false
+  }
+
+  const strict = assertion.expression.getText() === 'assert.deepEqual'
+  const statement = typescript.isExpressionStatement(assertion.parent)
+  const standalone = statement && !insideAssertion(assertion)
+  const directAssertion = strict && standalone
+  const nodeTest = /^tests\/[\w-]+\.test\.mts$/u.test(target)
+  const trusted = nodeTest && importedNodeAssert(guard.getSourceFile())
+
+  return directAssertion && trusted
 }

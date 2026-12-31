@@ -7,6 +7,7 @@ import {
 } from './migration-guard-aliases.mts'
 import {
   checksInlineProjects,
+  checksMappedRecord,
   guardedDeclarationEdits,
   ordinaryError,
   restoredArrowExpression,
@@ -198,10 +199,15 @@ function guardNodes(tree: SourceFile, target: string): IfStatement[] {
   function visit(node: typescript.Node): void {
     const isGuard =
       typescript.isIfStatement(node) && removableGuard(node, target)
-    if (isGuard && !insideAssertion(node)) {
-      guards.push(node)
+    if (isGuard) {
+      const allowed =
+        !insideAssertion(node) ||
+        checksMappedRecord(node, target, insideAssertion)
+      if (allowed) {
+        guards.push(node)
 
-      return
+        return
+      }
     }
 
     typescript.forEachChild(node, visit)

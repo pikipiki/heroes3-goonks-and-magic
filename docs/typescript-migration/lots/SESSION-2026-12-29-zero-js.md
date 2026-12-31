@@ -10,6 +10,32 @@ Le seuil courant d’ouverture des vagues est de huit réussites sur 20.
 Si DeepSeek ne répond plus ou si le solde est vide, poursuivre directement.
 La publication du serveur du relais requiert un accord distinct.
 
+## 31 décembre 2026 — 58 conversions après la qualification des 150
+
+Sur `migration/p08-p09-apres-qualification-150-261231`, trois suites ERA
+depuis `09b3b684d` portent à 58 les conversions depuis `3f782cffc`.
+Il reste **542 JavaScript actifs** dont 37 sources, 62 outils, 433 tests et
+10 prototypes. Les 1 063 fichiers gelés restent identiques à `24fab513d`.
+
+- Cache de 14 entrées, services des créatures et DeathBlow. Les 12 tests
+  Node gardent leurs 73 assertions après retrait des trois originaux.
+- Le validateur reconnaît le rejet de null avant la lecture directe
+  d’une propriété dans le map du premier argument de assert.deepEqual.
+  Le nouveau cas négatif sous assert.throws a échoué avant correction.
+  Les 289 tests ciblés couvrent entièrement les deux modules modifiés
+  (262 instructions, 264 branches, 31 fonctions, 260 lignes).
+- 611 tests réussis dans 51 suites Vitest. Typage strict, inventaire,
+  format, lint et renommages vérifiés. Les deux sorties de sources
+  comparées restent identiques.
+
+Reprendre le groupe navigateur 05 (`52928772017`) puis outils 06 déjà
+en attente sans dupliquer les envois. Différés sur ce passage, le registre
+des campagnes dépasse 80 lignes par fonction, le gain de vie par rang
+garde un index potentiellement absent et le catalogue des sorts contient
+un ternaire imbriqué. Conserver les seuils. Poursuivre P08/P09 sans toucher
+à la 3D, au registre ni aux workflows. Les 150 et le correctif OPFS attendent
+les références de couverture Pages. Ces 58 ports restent sur la branche.
+
 ## 31 décembre 2026 — 55 conversions après la qualification des 150
 
 Sur `migration/p08-p09-apres-qualification-150-261231`, quatre suites ERA

@@ -247,3 +247,74 @@ test.each([
     guardedMigrationDifference(prior, candidate, CONFIG_FILE),
   ).toBeDefined()
 })
+
+const CACHE_TEST = 'tests/era-source-xp-cache14.test.mts'
+const CACHE_LINES =
+  "import assert from 'node:assert/strict'; assert.deepEqual(cache.table.slice(0,4).map(row=>row.sourceLine),[1,2,3,4])"
+const CHECKED_LINES = CACHE_LINES.replace(
+  'row=>row.sourceLine',
+  "row=>{if(row===null){throw new Error('Empty slot')}return row.sourceLine}",
+)
+
+test('keeps strict equality when reading a nullable cache record', () => {
+  expect(
+    guardedMigrationDifference(CACHE_LINES, CHECKED_LINES, CACHE_TEST),
+  ).toBeUndefined()
+})
+
+test.each([
+  CHECKED_LINES.replace('row===null', 'other===null'),
+  CHECKED_LINES.replace('row===null', 'row!==null'),
+  CHECKED_LINES.replace('throw new Error', 'return new Error'),
+  CHECKED_LINES.replace('row.sourceLine', 'row.otherLine'),
+  CHECKED_LINES.replace('[1,2,3,4]', '[1,2,3,5]'),
+  CHECKED_LINES.replace('deepEqual', 'notDeepEqual'),
+  CHECKED_LINES.replace('row===null', 'modify()===null'),
+])('rejects altered cache evidence in %s', (candidate) => {
+  expect(
+    guardedMigrationDifference(CACHE_LINES, candidate, CACHE_TEST),
+  ).toBeDefined()
+})
+
+test.each([
+  ['row=>', '(row, index)=>'],
+  ['row=>', '({row})=>'],
+  ['row.sourceLine', 'row'],
+  ['row.sourceLine', 'other.sourceLine'],
+  ['.map(', '.filter('],
+  ['assert.deepEqual(', 'assert.deepEqual([],'],
+  ['assert.deepEqual(', 'assert.notDeepEqual('],
+  ['node:assert/strict', 'other'],
+])('rejects a guard in an unsupported context %s → %s', (oldText, newText) => {
+  const prior = CACHE_LINES.replace(oldText, newText)
+  const proposed = CHECKED_LINES.replace(oldText, newText)
+
+  expect(guardedMigrationDifference(prior, proposed, CACHE_TEST)).toBeDefined()
+})
+
+test.each([
+  ['if(row', 'change();if(row'],
+  ['return row', 'change();return row'],
+  ['return row', 'use();row'],
+  ['return row.sourceLine', 'show(row.sourceLine)'],
+])('rejects extra effects near a record guard %s → %s', (oldText, newText) => {
+  const proposed = CHECKED_LINES.replace(oldText, newText)
+
+  expect(
+    guardedMigrationDifference(CACHE_LINES, proposed, CACHE_TEST),
+  ).toBeDefined()
+})
+
+function wrapped(script: string): string {
+  return (
+    script.replace('assert.deepEqual', 'assert.throws(()=>{assert.deepEqual') +
+    '})'
+  )
+}
+
+test('never lets a record guard satisfy an enclosing exception assertion', () => {
+  const prior = wrapped(CACHE_LINES)
+  const proposed = wrapped(CHECKED_LINES)
+
+  expect(guardedMigrationDifference(prior, proposed, CACHE_TEST)).toBeDefined()
+})

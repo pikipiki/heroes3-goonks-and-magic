@@ -25368,5 +25368,56 @@
       "tests": 11,
       "assertionTraceSha256": "40149cf80155c638b4c371059211d864b4035b37327b2e3f1834b0b18393c7ba"
     }
+  },
+  "tests/era-source-xp-cache14.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-source-xp-cache14.test.mts."
+  },
+  "tests/era-source-xp-cache14.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Rejeu Node, 20 assertions identiques y compris au chargement.",
+    "javascriptPredecessor": "tests/era-source-xp-cache14.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "a8ae10f4c62fbb400c210f077f1072155466df5493c460391daff94b37f256e2",
+      "candidateSha256": "7bbccdd16f682bea318390c5dee2ea273124a6b76359e4c58f5716597840c852",
+      "tests": 8,
+      "assertionTraceSha256": "017d5dcd5337994efa9997f7dd98ec5d2564b8ea0c812f648f999cadaa244923"
+    }
+  },
+  "tests/era-dwelling-extra-services.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-dwelling-extra-services.test.mts."
+  },
+  "tests/era-dwelling-extra-services.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Rejeu Node, 20 assertions identiques y compris au chargement.",
+    "javascriptPredecessor": "tests/era-dwelling-extra-services.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "5b2fc5cba30d35345c825852042c1c79c6a890f8b53ec502540457bf3d0c4e69",
+      "candidateSha256": "eb13951a847a58f5e1385e04beeeac1bcf9ea2fd620d698f0a5527473ded012c",
+      "tests": 2,
+      "assertionTraceSha256": "2491497dd5c9af59f31f72115a395aa764a4ddf83f15b7ff51b456704f46ebeb"
+    }
+  },
+  "tests/era-death-blow-contract.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/era-death-blow-contract.test.mts."
+  },
+  "tests/era-death-blow-contract.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Rejeu Node, 33 assertions identiques y compris au chargement.",
+    "javascriptPredecessor": "tests/era-death-blow-contract.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "e82763a2fd8ef0777c1c1f517337b7cc191721278e1280e1bb7cd447f3a2dc1e",
+      "candidateSha256": "c47ad4f35f940f6ac4f4eb84138cf6e36159f68d7d1315e1c8c65b6dfb17f221",
+      "tests": 2,
+      "assertionTraceSha256": "56fd55fe2fe8728cd300f12713840fa7f91c3543c3775a526203d1c1d81728a0"
+    }
   }
 }
