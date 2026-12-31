@@ -2980,3 +2980,33 @@ acceptée au premier passage. La première correction est `52871640573`.
 Ne pas renvoyer ces offres. Le pilote gère les deux corrections autorisées.
 
 Reprendre au commit `6b2690585` de la branche de préparation.
+
+### 31 décembre 2026 — P08 et P09, mémoire et comparaisons visuelles
+
+Sur la branche de préparation, 119 conversions et 631 fichiers actifs
+restants. Les 1 063 preuves gelées restent inchangées. Le double de mémoire
+utilise la signature de la seule expression V8 « gc ». Les trois suites
+conservent neuf cas et 23 assertions. Sur Chromium et WebKit, les 80 paires
+de la bibliothèque et les 64 du démarrage sont identiques octet par octet
+avant et après port. Les compteurs restent à 100 et 400 assertions.
+Les déclarations de changement visuel conservent 17 tests et 92 assertions
+dans trois suites. La stabilité conserve quatre cas et 15 assertions.
+L’ancienne empreinte de trace ne correspondait pas au format du rejeu.
+Rejeu depuis la source originale de e381a5d09^ à empreinte vérifiée, puis
+sur les deux versions de l’import, traces identiques par cas. Enregistrement
+de ce seul outil dans les outils rejoués. Quatre altérations de logique
+refusées, dont le changement du seuil de pixels. G2 suit les dépendances
+réelles. Les 803 tests ciblés passent sur 141 suites. Poursuivre les
+conversions avant la qualification groupée, sans toucher à la 3D.
+
+La qualification OPFS 52874274741 a échoué sur installation-1 (séparation
+du nom et de la progression dans le texte rendu). Le regroupement a refusé
+la preuve moteur manquante. Installation verte localement sur Chromium et
+WebKit, huit vérifications Chromium supplémentaires conformes. Relance des
+tâches en échec sur 03c3d3b81 sans changer l’assertion. Vérifier le résultat.
+La référence de couverture Pages reste bloquée sur 65ce4d58a. Ne modifier
+aucun workflow. DeepSeek Node 01 a accepté zéro offre après la première
+correction 52871640573. Dernière correction 52874760703 en cours. Lire ses
+reçus avant toute reprise, ne rien renvoyer.
+
+Reprendre au commit `aa9afefd8` de la branche de préparation.

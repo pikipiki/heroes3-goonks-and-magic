@@ -18,9 +18,9 @@ avec le paquet 18260904642 et le pilote du commit publié.
 
 ## Préparation en cours
 
-Sur `migration/p08-p09-apres-148-261230`, 114 conversions laissent
-636 fichiers actifs. Les 64 suites Vitest conservent 348 cas et
-1 870 assertions. Six outils de test partagés sont aussi convertis.
+Sur `migration/p08-p09-apres-148-261230`, 119 conversions laissent
+631 fichiers actifs. Les 64 suites Vitest conservent 348 cas et
+1 870 assertions. Onze outils de test partagés sont aussi convertis.
 Les dix-sept suites Node conservent 72 cas et 7 386 assertions.
 Les six premiers modules navigateur conservent 60 scénarios
 de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
@@ -43,11 +43,14 @@ et huit assertions Playwright. Les six suites de variantes d’équipement
 conservent 37 tests et 251 assertions.
 Le constructeur garde douze assertions sur les deux navigateurs.
 Le portail conserve seize assertions sur Chromium et le chariot WoG
-deux sur Chromium. Les 803 tests Vitest ciblés,
+deux sur Chromium. Les cinq outils suivants couvrent la mémoire
+(neuf cas, 23 assertions), la bibliothèque et le démarrage (144 comparaisons,
+500 assertions), les déclarations visuelles et la stabilité (21 cas,
+107 assertions). Les 803 tests Vitest ciblés,
 les compilations strictes, le lint et le transfert de style
 passent. Poursuivre les anciens tests. La 3D reste chez Claude.
 
-Reprendre au commit `6b2690585` de la branche de préparation.
+Reprendre au commit `aa9afefd8` de la branche de préparation.
 
 Le précontrôle OPFS 52872960829 est vert. Suivre la qualification
 52874274741 de 03c3d3b81. Pages bloque les sept fichiers différents de
@@ -56,7 +59,8 @@ pour actualiser les références de couverture. Ne pas publier sur main
 avant cette vérification. La branche 3D et son document restent à part.
 
 DeepSeek Node 01 a rendu 20 offres initiales, aucune acceptée sur le
-premier passage 52867967152. La correction 52871640573 a été lancée.
+premier passage 52867967152. Premier correctif 52871640573 sans succès.
+Dernier correctif 52874760703 lancé.
 Lire les reçus avant toute reprise. Le pilote attend au plus 80 minutes
 si le registre est occupé et relit son état toutes les minutes. Ne pas
 réexpédier les offres du groupe 9 ni les envois déjà enregistrés.
