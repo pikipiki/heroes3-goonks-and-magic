@@ -74,6 +74,10 @@ export function fieldShot(isSiege: boolean): BattleShot {
   return isSiege ? SIEGE_FIELD : OPEN_FIELD
 }
 
+export function restPlace(isSiege: boolean, isPlacing: boolean): BattlePoint {
+  return isPlacing ? TACTICS : fieldShot(isSiege)
+}
+
 function aimShot(field: BattleShot, { kind, target }: BattleAim): BattleShot {
   const { shift, ...framing } = kind === 'shot' ? SHOT_AIM : STRIKE_AIM
   const across = target.x + shift

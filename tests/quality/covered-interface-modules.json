@@ -576,6 +576,7 @@
   "generated/web/battle-relief-marks.mjs",
   "generated/web/battle-relief-reading.mjs",
   "generated/web/battle-siege-reading.mjs",
+  "generated/web/battle-rest-zoom.mjs",
   "generated/web/battle-siege-castles.mjs",
   "generated/web/relief/nature/building-pictures.mjs",
   "generated/web/relief/nature/shaders/moat-shade.mjs",

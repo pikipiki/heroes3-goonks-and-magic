@@ -53,6 +53,9 @@ function profileOf(first, second, turn) {
 export function fieldShot(isSiege) {
   return isSiege ? SIEGE_FIELD : OPEN_FIELD
 }
+export function restPlace(isSiege, isPlacing) {
+  return isPlacing ? TACTICS : fieldShot(isSiege)
+}
 function aimShot(field, { kind, target }) {
   const { shift, ...framing } = kind === 'shot' ? SHOT_AIM : STRIKE_AIM
   const across = target.x + shift

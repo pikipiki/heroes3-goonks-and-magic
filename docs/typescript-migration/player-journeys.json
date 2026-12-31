@@ -3770,6 +3770,7 @@
         "web/battle-duel.mjs",
         "web/battle-sight-space.mjs",
         "web/battle-siege-reading.mjs",
+        "web/battle-rest-zoom.mjs",
         "web/battle-siege-castles.mjs",
         "web/battle-land-kinds.mjs",
         "web/battle-wide-field.mjs",

@@ -56,12 +56,12 @@ export function createSightMotion(clock) {
     facing = { turn: next, tilt }
   }
   function pinch(start, finish, spread) {
-    const zoom = within(hand.zoom / spread, ZOOMS.lowest, ZOOMS.highest)
+    const wanted = within(hand.zoom / spread, ZOOMS.lowest, ZOOMS.highest)
     if (held !== 'free' || !shot) {
-      hand = { ...hand, zoom }
+      hand = { ...hand, zoom: wanted }
       return
     }
-    const ratio = zoom / shown.zoom
+    const ratio = wanted / shown.zoom
     const across = shot.x + shown.x + start.x - finish.x
     const away = shot.y + shown.y + start.y - finish.y
     const wantedAcross = start.x + (across - start.x) * ratio - shot.x
@@ -69,7 +69,7 @@ export function createSightMotion(clock) {
     hand = {
       x: within(wantedAcross, -REACH.x, REACH.x),
       y: within(wantedAway, -REACH.y, REACH.y),
-      zoom,
+      zoom: wanted,
     }
     shown = hand
   }
@@ -79,8 +79,11 @@ export function createSightMotion(clock) {
     const away = (place.y - field.y) * FOLLOW_SHARE.y * share
     hand = { ...hand, x: across, y: away }
   }
-  function zoomTo(zoom) {
-    hand = { ...hand, zoom }
+  function zoom() {
+    return hand.zoom
+  }
+  function zoomTo(wanted) {
+    hand = { ...hand, zoom: wanted }
   }
   function reset() {
     shot = undefined
@@ -105,5 +108,5 @@ export function createSightMotion(clock) {
     const width = shot.width * shown.zoom
     return { ...shot, ...facing, x: across, y: away, width }
   }
-  return { turn, rotate, pinch, centreOn, zoomTo, reset, next }
+  return { turn, rotate, pinch, centreOn, zoom, zoomTo, reset, next }
 }

@@ -4203,3 +4203,13 @@ la couverture 52890959507 de `be1166b5c`. Les références de couverture Pages s
 - `forgets the obstacles that the engine takes back` avait échoué sur GitHub dans
   le contrôle de la caméra. Le test est corrigé.
 - Prochaine action : contrôle complet sur GitHub, puis publication.
+
+## Caméra proche des troupes au départ
+
+Demande de Franky du 31 décembre : sur un petit écran, le combat s'ouvre avec la caméra proche des troupes.
+
+- `battle-rest-zoom.mts` choisit le zoom de départ. Sous 600 points de petit côté, il vaut 0,62, et 0,42 dans la vue rapprochée. Une tablette garde le cadrage du prototype.
+- La caméra se centre sur la troupe qui joue. Elle montre le champ entier pour choisir un mur ou la cible d'un sort, puis revient au zoom du joueur.
+- Le pincement garde la main sur le zoom entre deux tours.
+- Vu dans de vrais combats en portrait et en paysage, et dans un siège.
+- Reste : contrôle complet sur GitHub, publication, essai sur l'iPhone simulé.

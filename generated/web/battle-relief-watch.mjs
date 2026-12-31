@@ -3,8 +3,8 @@ import { facesRight } from './battle-aim-troops.mjs'
 import { battleAim } from './battle-aim.mjs'
 import { createBattleReliefMarks } from './battle-relief-marks.mjs'
 import { createBattleSight } from './battle-relief-sight.mjs'
-import { fieldShot, shotFor } from './battle-shots.mjs'
-const CLOSE_ZOOM = 0.6
+import { needsWholeField, restZoom } from './battle-rest-zoom.mjs'
+import { restPlace, shotFor } from './battle-shots.mjs'
 const SIEGE_LIMITS = { lowest: -88, highest: 62 }
 function holdOf({ state, isActing }, duel) {
   if (duel) {
@@ -13,29 +13,46 @@ function holdOf({ state, isActing }, duel) {
   const isChoosing = !isActing && state.canAct === true
   return isChoosing ? 'free' : 'held'
 }
-function createCameraman({ centreOn, zoomTo, turn, next }) {
-  let wasClose = false
+function createCameraman({ centreOn, zoom, zoomTo, turn, next }) {
+  let wasClose
+  let keptZoom
   let followed
   function forget() {
-    wasClose = false
+    wasClose = undefined
+    keptZoom = undefined
     followed = undefined
   }
+  function frame(view) {
+    const isChanged = view.isClose !== wasClose
+    const isWhole = needsWholeField(view)
+    if (isChanged) {
+      wasClose = view.isClose
+      zoomTo(restZoom(view.isClose))
+    }
+    if (isWhole && keptZoom === undefined) {
+      keptZoom = zoom()
+      zoomTo(1)
+      return true
+    }
+    if (!isWhole && keptZoom !== undefined) {
+      zoomTo(keptZoom)
+      keptZoom = undefined
+      return true
+    }
+    return isChanged
+  }
   function film(view, duel, isSiege) {
-    const { state, sprites, isActing, isClose } = view
+    const { state, sprites, isActing } = view
     const hold = holdOf(view, duel)
-    const isChanged = isClose !== wasClose
+    const isChanged = frame(view)
     function placeOf(stack) {
       return sprites.find(({ bounds }) => bounds.stackId === stack)?.place
-    }
-    if (isChanged) {
-      wasClose = isClose
-      zoomTo(isClose ? CLOSE_ZOOM : 1)
     }
     const wanted = hold === 'free' ? state.activeStack : undefined
     const active = placeOf(wanted)
     const isNewView = isChanged || wanted !== followed
     if (active && isNewView) {
-      centreOn(active, fieldShot(isSiege))
+      centreOn(active, restPlace(isSiege, Boolean(state.tacticsMode)))
     }
     followed = wanted
     const action = isActing ? view.action : undefined

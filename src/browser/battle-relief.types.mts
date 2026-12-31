@@ -62,6 +62,7 @@ export interface SightMotion {
     spread: number,
   ) => void
   readonly centreOn: (place: BattlePoint, field: BattlePoint) => void
+  readonly zoom: () => number
   readonly zoomTo: (zoom: number) => void
   readonly reset: () => void
   readonly next: (goal: BattleShot, hold: SightHold) => BattleSight

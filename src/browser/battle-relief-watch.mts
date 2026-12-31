@@ -3,7 +3,8 @@ import { facesRight } from './battle-aim-troops.mjs'
 import { battleAim } from './battle-aim.mjs'
 import { createBattleReliefMarks } from './battle-relief-marks.mjs'
 import { createBattleSight } from './battle-relief-sight.mjs'
-import { fieldShot, shotFor } from './battle-shots.mjs'
+import { needsWholeField, restZoom } from './battle-rest-zoom.mjs'
+import { restPlace, shotFor } from './battle-shots.mjs'
 import type { BattleAim } from './battle-aim.types.mjs'
 import type {
   BattleReliefMarks,
@@ -20,7 +21,6 @@ import type {
   BattleSight,
 } from './relief/contracts/battle.types.mjs'
 
-const CLOSE_ZOOM = 0.6
 const SIEGE_LIMITS = { lowest: -88, highest: 62 }
 
 function holdOf(
@@ -38,6 +38,7 @@ function holdOf(
 
 function createCameraman({
   centreOn,
+  zoom,
   zoomTo,
   turn,
   next,
@@ -48,12 +49,40 @@ function createCameraman({
     isSiege: boolean,
   ) => BattleSight
 } {
-  let wasClose = false
+  let wasClose: boolean | undefined
+  let keptZoom: number | undefined
   let followed: number | undefined
 
   function forget(): void {
-    wasClose = false
+    wasClose = undefined
+    keptZoom = undefined
     followed = undefined
+  }
+
+  function frame(view: BattleReliefView): boolean {
+    const isChanged = view.isClose !== wasClose
+    const isWhole = needsWholeField(view)
+
+    if (isChanged) {
+      wasClose = view.isClose
+      zoomTo(restZoom(view.isClose))
+    }
+
+    if (isWhole && keptZoom === undefined) {
+      keptZoom = zoom()
+      zoomTo(1)
+
+      return true
+    }
+
+    if (!isWhole && keptZoom !== undefined) {
+      zoomTo(keptZoom)
+      keptZoom = undefined
+
+      return true
+    }
+
+    return isChanged
   }
 
   function film(
@@ -61,17 +90,12 @@ function createCameraman({
     duel: BattleAim | undefined,
     isSiege: boolean,
   ): BattleSight {
-    const { state, sprites, isActing, isClose } = view
+    const { state, sprites, isActing } = view
     const hold = holdOf(view, duel)
-    const isChanged = isClose !== wasClose
+    const isChanged = frame(view)
 
     function placeOf(stack: number | undefined): BattlePoint | undefined {
       return sprites.find(({ bounds }) => bounds.stackId === stack)?.place
-    }
-
-    if (isChanged) {
-      wasClose = isClose
-      zoomTo(isClose ? CLOSE_ZOOM : 1)
     }
 
     const wanted = hold === 'free' ? state.activeStack : undefined
@@ -80,7 +104,7 @@ function createCameraman({
     const isNewView = isChanged || wanted !== followed
 
     if (active && isNewView) {
-      centreOn(active, fieldShot(isSiege))
+      centreOn(active, restPlace(isSiege, Boolean(state.tacticsMode)))
     }
 
     followed = wanted
