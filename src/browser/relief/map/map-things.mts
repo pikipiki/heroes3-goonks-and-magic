@@ -1,6 +1,7 @@
 import { projectPoint } from '../maths/projection.mjs'
 import { coversBox } from '../maths/visibility.mjs'
 import { hasKind, THING } from './map-space.mjs'
+import { heightOver } from './volcanoes.mjs'
 import type { ScreenBox } from '../contracts/maths.types.mjs'
 import type { CameraFrame } from '../contracts/relief.types.mjs'
 import type {
@@ -67,7 +68,8 @@ export function arrangeThings(
     const sprite = spriteOf(thing.sprite)
 
     if (sprite && sprite.width > 0) {
-      const list = hasKind(thing.kind, THING.flat) ? flat : upright
+      const isFlat = hasKind(thing.kind, THING.flat) || sprite.isLying
+      const list = isFlat ? flat : upright
 
       list.push(placeThing(thing, sprite))
     }
@@ -138,6 +140,18 @@ export function fadeThings(
   return next
 }
 
+function traitOf(thing: PlacedThing): number {
+  const { isLying, vent } = thing.sprite
+
+  if (isLying) {
+    return 1
+  }
+
+  const isCut = vent !== undefined && vent.cutAt > 0
+
+  return isCut ? heightOver(thing, vent.cutAt) : 0
+}
+
 export function packThings(
   things: readonly PlacedThing[],
   opacities: ReadonlyMap<number, number>,
@@ -157,7 +171,7 @@ export function packThings(
     numbers.set([left, bottom, area.w, area.h], start + 2 * 2)
     numbers.set([area.x, area.y, area.w, area.h], start + SPRITE_START)
     numbers.set(
-      [flat.x - BORDER, flat.y - BORDER, isPath ? 1 : 0, 0],
+      [flat.x - BORDER, flat.y - BORDER, isPath ? 1 : 0, traitOf(thing)],
       start + FLAT_START,
     )
   }

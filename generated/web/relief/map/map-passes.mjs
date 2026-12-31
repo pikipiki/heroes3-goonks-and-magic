@@ -2,6 +2,7 @@ import { createProgram } from '../graphics/programs.mjs'
 import { createSpriteList } from '../graphics/sprite-list.mjs'
 import { drawInto } from '../graphics/textures.mjs'
 import { createMapBindings } from './map-bindings.mjs'
+import { mapShadow } from './map-shadow.mjs'
 import { NUMBERS_PER_THING } from './map-things.mjs'
 import {
   MAP_FOG_SHADER,
@@ -12,15 +13,8 @@ import {
   STANDING_SHADER,
   THING_SHADOW_SHADER,
 } from './shaders/map-thing-shaders.mjs'
-const LOWEST_SUN = 0.5
-const SHADOW_STRETCH = 0.66
-const SHADOW_DARKNESS = { day: 0.82, night: 0.6 }
-export function mapShadow({ towardsSun, night }) {
-  const [across, upward, away] = towardsSun
-  const stretch = SHADOW_STRETCH / Math.max(upward, LOWEST_SUN)
-  const { day: byDay, night: atNight } = SHADOW_DARKNESS
-  return [-across * stretch, -away * stretch, byDay + (atNight - byDay) * night]
-}
+import { createSmokePass } from './smoke-pass.mjs'
+import { createWeatherPass } from './weather-pass.mjs'
 export function createMapPasses({ context, drawSquare }, pictures) {
   const ground = createProgram(context, MAP_GROUND_SHADER)
   const cloud = createProgram(context, MAP_FOG_SHADER)
@@ -29,10 +23,10 @@ export function createMapPasses({ context, drawSquare }, pictures) {
   const shadow = createProgram(context, THING_SHADOW_SHADER)
   const flatList = createSpriteList(context, NUMBERS_PER_THING)
   const standingList = createSpriteList(context, NUMBERS_PER_THING)
-  const { start, useSprites, useGround, useShade } = createMapBindings(
-    context,
-    pictures,
-  )
+  const bindings = createMapBindings(context, pictures)
+  const { start, useSprites, useGround, useShade } = bindings
+  const smoke = createSmokePass(context, bindings)
+  const drawWeather = createWeatherPass(context, bindings)
   function drawShadows(drawing) {
     drawInto(context, drawing.shade)
     context.clearColor(0, 0, 0, 0)
@@ -43,6 +37,7 @@ export function createMapPasses({ context, drawSquare }, pictures) {
     useSprites(shadow)
     context.uniform3f(shadow.locate('u_cast'), ...mapShadow(drawing.light))
     standingList.draw()
+    smoke.drawShadow(drawing)
     context.blendEquation(context.FUNC_ADD)
   }
   function drawGround(drawing) {
@@ -72,11 +67,14 @@ export function createMapPasses({ context, drawSquare }, pictures) {
   return (drawing) => {
     flatList.fill(drawing.flat)
     standingList.fill(drawing.standing)
+    smoke.fill(drawing)
     drawShadows(drawing)
     drawInto(context, drawing.scene)
     drawGround(drawing)
     drawFlats(drawing)
     drawMist(drawing)
     drawStanding(drawing)
+    smoke.draw(drawing)
+    drawWeather(drawing)
   }
 }

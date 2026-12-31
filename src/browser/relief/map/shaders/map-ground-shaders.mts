@@ -26,6 +26,10 @@ vec3 paintAt(vec2 ground) {
 float greyAt(vec2 ground) {
   return dot(paintAt(ground), vec3(.35, .5, .15));
 }
+
+vec3 bedAt(vec2 shift) {
+  return paintAt(v_ray.xz * (-u_place.y / min(v_ray.y, -1e-3)) + u_place.xz + shift);
+}
 ${MAP_WATER}
 vec3 mistAt(vec2 ground) {
   if (u_window.z > .5) return vec3(0.);
@@ -62,8 +66,10 @@ void main() {
   float sun = max(dot(facing, u_sun.xyz), 0.) * cloudShade(ground) * (1. - shade);
   vec3 lamp = lampLight(point, facing, .5);
   vec3 light = u_shadeColour.rgb * (1. - shade * .3) + u_sunColour.rgb * sun + lamp;
-  vec4 tiles = tilesAt(ground);
-  vec3 colour = withWater(raw * light, paint, ground, tiles.g, sun, lamp);
+  vec4 tiles = shoreTiles(ground);
+  vec3 colour = raw * light;
+  float water = smoothstep(.08, .24, tiles.g) * waterIn(paint);
+  if (water > .01) colour = mix(colour, waterAt(ground, tiles, sun, lamp), water);
   float ember = tiles.b * smoothstep(.35, .7, paint.r - paint.b);
   float heat = texture(u_noise, ground / 170. + TIME * .012).b;
   colour += raw * vec3(3.2, 1.1, .4) * ember * (.35 + heat);

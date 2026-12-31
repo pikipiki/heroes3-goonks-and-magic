@@ -3949,6 +3949,29 @@ paysage.
   avaient bloqué la première publication des sièges, sans défaut du jeu.
 - `shown-wide-field` a aussi un test sans page, demandé par le contrôle de
   couverture de GitHub.
+- Reste : contrôles GitHub, publication, essai sur un vrai téléphone.
+- Prochaine action : ouvrir la pull request et lancer le contrôle complet.
+
+## Mer, volcans et météo de la carte 3D
+
+- Delta de la mer : vagues en relief, écume le long des côtes, hauts-fonds plus
+  clairs et reflets du soleil. Un réglage « Vagues de la mer » propose calmes,
+  moyennes ou fortes, dans les réglages de la vue de la carte.
+- La profondeur vient des cases voisines déjà connues. Une côte encore cachée ne
+  change pas la mer.
+- Rivières : même eau que la mer, plus calme. Les embouchures et les lacs sont
+  posés à plat, reconnus à la forme de leurs lignes du bas. Le moteur ne change
+  pas.
+- Volcans : les cinq dessins du jeu sont reconnus à la forme de leur base. Une
+  fumée en bouffées sort du cratère, éclairée par le soleil et la lave, avec son
+  ombre. La fumée dessinée d’origine, au-dessus du cratère, est retirée. La fumée
+  s’efface devant le héros et avec un volcan qui le cache.
+- Météo : neige sur les terres enneigées, averses sur l’herbe et le marais, brume
+  sur le marais et la neige. Le réglage « Pluie, neige et brume » propose Aucune,
+  Légères (au départ) ou Fortes. Rien ne tombe sur une case cachée ni sous terre,
+  et tout s’éclaircit autour du héros. Le sol sous l’eau du bord est aussi plus
+  net.
+
 - Contrôle complet vert : run 52944084839 sur `cef7d5d7b`, 1 255 modules à 100 %.
 - Reste : publication, essai sur un vrai téléphone. Les obstacles en relief et la
   mer, les volcans et la météo s’écrivent dans deux copies séparées.

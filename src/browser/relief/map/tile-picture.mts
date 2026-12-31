@@ -1,10 +1,11 @@
 import { CHUNK_TILES, hasKind, TILE_KIND, WINDOW_TILES } from './map-space.mjs'
+import { isSea, waterLevels } from './water-depth.mjs'
 import type { TilePicture, TileWindow } from './tile-picture.types.mjs'
 
 const CHANNELS = 4
 const FULL = 255
 const OUT_OF_RANGE = 128
-const { seen, water, river, lava, outOfRange, exchange } = TILE_KIND
+const { seen, lava, outOfRange, exchange } = TILE_KIND
 
 function markOf(kinds: number): number {
   if (hasKind(kinds, exchange)) {
@@ -20,6 +21,7 @@ export function packTiles({
   hasGround,
 }: TileWindow): Uint8Array {
   const pixels = new Uint8Array(tiles.length * CHANNELS)
+  const levels = waterLevels(tiles)
 
   for (const [index, kinds] of tiles.entries()) {
     const column = Math.floor((corner.x + (index % WINDOW_TILES)) / CHUNK_TILES)
@@ -28,15 +30,14 @@ export function packTiles({
     const isShown = hasKind(kinds, seen) && hasGround(column, line)
 
     if (isShown) {
-      const isWet = hasKind(kinds, water) || hasKind(kinds, river)
-      const colours = [
-        FULL,
-        isWet ? FULL : 0,
-        hasKind(kinds, lava) ? FULL : 0,
-        markOf(kinds),
-      ]
+      const isMoving = isSea(kinds) || hasKind(kinds, lava)
+      const colours = [FULL, 0, isMoving ? FULL : 0, markOf(kinds)]
 
-      pixels.set(colours, index * CHANNELS)
+      const start = index * CHANNELS
+      const level = levels.subarray(index, index + 1)
+
+      pixels.set(colours, start)
+      pixels.set(level, start + 1)
     }
   }
 

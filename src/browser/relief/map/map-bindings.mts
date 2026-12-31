@@ -1,11 +1,16 @@
 import { createNoisePicture } from '../graphics/noise-picture.mjs'
 import { createPicture, readPicture } from '../graphics/textures.mjs'
 import type { ReliefProgram } from '../contracts/graphics.types.mjs'
-import type { MapMist } from '../contracts/map.types.mjs'
+import type { MapMist, MapWaves } from '../contracts/map.types.mjs'
 import type { MapBindings } from './map-bindings.types.mjs'
 import type { MapDrawing, MapPictures } from './map-passes.types.mjs'
 
 const UNITS = { noise: 0, tiles: 1, ground: 2, shade: 3, sprites: 4 }
+const WAVE_SIZES: Readonly<Record<MapWaves, number>> = {
+  calm: 0.35,
+  gentle: 1,
+  strong: 1.9,
+}
 const MIST_CODES: Readonly<Record<MapMist, number>> = {
   clouds: 0,
   black: 1,
@@ -22,15 +27,16 @@ export function createMapBindings(
 
   function start(
     program: ReliefProgram,
-    { corner, mist: mode }: MapDrawing,
+    { corner, mist: mode, waves }: MapDrawing,
   ): void {
     const code = MIST_CODES[mode]
+    const waveSize = WAVE_SIZES[waves]
     const place = program.locate('u_window')
 
     context.useProgram(program.program)
     readPicture(context, program, 'u_noise', UNITS.noise, noise)
     readPicture(context, program, 'u_tiles', UNITS.tiles, pictures.tiles)
-    context.uniform4f(place, corner.x, corner.y, code, 0)
+    context.uniform4f(place, corner.x, corner.y, code, waveSize)
   }
 
   function useSprites(program: ReliefProgram): void {
@@ -50,5 +56,11 @@ export function createMapBindings(
     context.uniform2f(program.locate('u_size'), scene.width, scene.height)
   }
 
-  return { start, useSprites, useGround, useShade }
+  function useHero(program: ReliefProgram, { hero }: MapDrawing): void {
+    const place = program.locate('u_hero')
+
+    context.uniform3f(place, hero.across, hero.upward, hero.radius)
+  }
+
+  return { start, useSprites, useGround, useHero, useShade }
 }
