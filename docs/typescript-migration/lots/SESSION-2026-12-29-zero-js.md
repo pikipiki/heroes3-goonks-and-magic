@@ -4959,3 +4959,24 @@ reste à part après trois échecs du parcours JavaScript de référence
 avant de poursuivre avec le groupe suivant. Ne pas renvoyer le lot.
 Continuer les tests Node indépendants. La correction OPFS qualifiée
 reste en attente de publication, sans modification des workflows.
+
+## 31 décembre — 139 conversions en préparation
+
+Les six suites supplémentaires couvrent les cartes sans voies de héros,
+les yeux, les évolutions de dragons, le cadrage d’Adibou et l’expérience
+des banques et des habitations. Les contrôles avant et après conversion
+conservent 18 cas et 461 assertions. Les deux suites d’expérience utilisent
+l’archive locale Third-Upgrade-Mod-Full/Data/AmeCre.pac depuis un répertoire
+privé de contrôle pour exécuter les tests conditionnels, sans copie dans Git.
+Les 33 autres suites utilisent la racine du dépôt pour leurs preuves de
+sources natives. Le rejeu complet de ces 35 suites donne 106 tests et
+9 304 assertions avec les revalidations actuelles. Aucun saut.
+
+Les 139 renommages sont reconnus. Inventaire de 611 fichiers actifs,
+1 063 archives intactes. Contrôles de style, lint, TypeScript strict,
+interface et 873 cas Vitest ciblés verts. Pas de publication du groupe.
+Le lecteur parseJsonc de scripts/era-bridge/artifacts/importer.mjs reste
+à typer pour tum-content-links. Le premier correctif navigateur 52884304021
+est en cours. Conserver ses résultats avant toute reprise, sans renvoi.
+Continuer les anciens tests et vérifier les parcours retenus. La publication
+OPFS reste suspendue. Ne pas changer les workflows ni la 3D.

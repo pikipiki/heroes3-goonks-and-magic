@@ -1532,7 +1532,7 @@
       "count": 5
     }
   },
-  "tests/adibou-preview-focus.test.mjs": {
+  "tests/adibou-preview-focus.test.mts": {
     "id-length": {
       "count": 3
     }
@@ -2068,7 +2068,7 @@
       "count": 6
     }
   },
-  "tests/era-dragonling-evolution-validation.test.mjs": {
+  "tests/era-dragonling-evolution-validation.test.mts": {
     "id-length": {
       "count": 8
     }
@@ -2123,7 +2123,7 @@
       "count": 5
     }
   },
-  "tests/era-eyes275276-validation.test.mjs": {
+  "tests/era-eyes275276-validation.test.mts": {
     "id-length": {
       "count": 11
     }
@@ -2503,7 +2503,7 @@
       "count": 3
     }
   },
-  "tests/era-source-bank-xp.test.mjs": {
+  "tests/era-source-bank-xp.test.mts": {
     "id-length": {
       "count": 5
     }
@@ -2533,7 +2533,7 @@
       "count": 2
     }
   },
-  "tests/era-source-dwelling-xp.test.mjs": {
+  "tests/era-source-dwelling-xp.test.mts": {
     "id-length": {
       "count": 5
     }
@@ -2752,7 +2752,7 @@
       "count": 24
     }
   },
-  "tests/hero-paths-withdrawal.test.mjs": {
+  "tests/hero-paths-withdrawal.test.mts": {
     "id-length": {
       "count": 5
     }

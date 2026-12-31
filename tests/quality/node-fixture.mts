@@ -1,4 +1,9 @@
 import { z } from 'zod'
+import {
+  DAILY_EYES,
+  RANGE_EYES,
+  DRAGON_DAILY,
+} from './node-evolution-fixtures.mts'
 
 const ABILITY = z.object({ type: z.string() })
 const CREATURE = z.looseObject({
@@ -216,7 +221,36 @@ const GOONKS_MAP = z.object({
   objects: z.array(MAP_OBJECT),
   terrain: z.array(z.array(z.unknown())),
 })
+const BUNDLED_MAP = z.object({
+  header: z.object({
+    mods: z.array(z.object({ modId: z.string() })),
+    description: z.string(),
+  }),
+  objects: z.array(z.object({ instanceName: z.string(), type: z.string() })),
+})
+const CREATURE_FOCUS = z.object({
+  reference: z.tuple([z.number(), z.number(), z.number(), z.number()]),
+  origin: z.unknown(),
+  centers: z.object({
+    '2': z.array(z.unknown()),
+    '12': z.array(z.unknown()).optional(),
+  }),
+})
+const XP_SOURCE = z.object({ sourceId: z.number() })
+const XP_SPELL = XP_SOURCE.extend({ spell: z.number() })
+const DWELLING_XP = XP_SPELL.extend({ existingSourceOwner: z.boolean() })
+const BANK_XP = XP_SPELL.extend({ code: z.string(), cacheSlot: z.number() })
 const FIXTURES = {
+  admittedXp: z.object({ rows: z.array(XP_SOURCE) }),
+  bankXp: z.object({ cohortSha256: z.string(), rows: z.array(BANK_XP) }),
+  dwellingXp: z.object({ rows: z.array(DWELLING_XP) }),
+  creatureFocus: z.record(z.string(), CREATURE_FOCUS),
+  dailyEyes: DAILY_EYES,
+  eyesRange: RANGE_EYES,
+  dragonDaily: DRAGON_DAILY,
+  archivedMod: z.looseObject({ keepDisabled: z.boolean() }),
+  bundledMaps: z.tuple([BUNDLED_MAP, BUNDLED_MAP]),
+  mapNames: z.array(z.string()),
   goonksMap: GOONKS_MAP,
   modManifest: z.object({ objects: z.array(z.string()) }),
   bankDefinition: z.object({
