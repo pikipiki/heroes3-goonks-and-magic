@@ -4,6 +4,35 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 31 décembre 2026 — première publication verte, intégration des 74
+
+Les 150 conversions et OPFS sont publiés sur `e454b4a2f`.
+Pages `52960294020` et C++ `52960293879` sont verts. L’essai réel
+du jeu en Safari sur simulateur iPhone `52963502922` a réussi.
+La preuve `18331065060` lie l’essai au SHA publié et à cette exécution Pages.
+
+La fusion de `635623bd9` sur ce main conserve les deux historiques.
+Les cinq fichiers JSON communs ont été comparés clé par clé. Les 74
+renommages sont vérifiés et les six modules applicatifs émettent le
+même JavaScript. Inventaire valide, 526 JS actifs restants, aucun gelé
+modifié. Lancer le précontrôle et la qualification sur le commit de
+fusion, vérifier la couverture puis publier et contrôler Pages et Safari.
+Aucune reprise de DeepSeek avant les modules partagés et le pilote prévu.
+
+## 31 décembre 2026 — première publication, preuves de couverture
+
+Précontrôle `52955119044` et qualification `52956534983` réussis sur
+`cfbc83ab7a86ad3d419eab4b525fb6a3a8bcdf57`. La tâche `163961727283`
+a produit l’archive `18325659357`. Provenance, SHA de qualification,
+empreintes de l’archive et des deux rapports et périmètre revérifiés.
+Les quatre mesures atteignent 100 % sur 1 255 entrées et 1 248 chemins
+distincts. Seules les références de couverture Pages et ces deux fiches
+changent depuis la qualification. Vérifier Pages et Safari avant le lot 74.
+
+Helpers 07 terminé sans correction. Les 20 réponses sont enregistrées,
+aucune présélection. Six écarts exécutables, quatre blocages, trois refus
+ESLint et sept refus TypeScript. Aucun envoi en attente du pilote local.
+
 ## 31 décembre 2026 — ordre de publication et autorisation Pages
 
 Le propriétaire autorise dans `.github/workflows/pages.yml` uniquement
