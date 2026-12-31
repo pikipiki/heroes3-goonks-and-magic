@@ -10,6 +10,27 @@ Le seuil courant de reprise est de dix réussites sur 20.
 Si DeepSeek ne répond plus ou si le solde est vide, poursuivre directement.
 La publication du serveur du relais requiert un accord distinct.
 
+## 31 décembre 2026 — les 224 conversions et OPFS sont en ligne
+
+Après les 150 conversions et OPFS sur e454b4a2f, les 74 conversions de
+635623bd9 sont publiées sur `cf1e92fee117b9d08b99afccf33abd0d1b29ce32`.
+Précontrôle 52972696108 et qualification 52974524690 réussis sur
+`2a67219be3c4f8559a55863d23330736e037c896`. Les sept mesures manquantes ont été
+complétées sous Vitest, avec 76 tests et les 504 branches couvertes.
+Tâche 164020874900, archive 18332913932 et rapports authentifiés à 100 %,
+1 255 entrées et 1 248 chemins distincts. Pages 52978348220 vert, archive
+18334533939 vérifiée. Le paquet identique a fait réutiliser 52963502922 par
+52981807933. L’essai iPhone Safari en direct 52981942776 passe également.
+Aucun changement des 1 063 preuves gelées. P04–P07 terminées sur 35/35.
+Reste G0 sur main après publication, 526 JS actifs dont 36 sources,
+61 outils, 419 tests et 10 prototypes.
+
+Repartir de cf1e92fee. Typer les contrats les plus partagés avant un pilote
+DeepSeek de 20 dépendants, seuil 10/20. Aucun renvoi du groupe helpers 07.
+Conserver uniquement l’autorisation des références de couverture dans
+pages.yml, sans changement des contrôles. Proposition distincte PR 258
+ouverte. Aucun travail 3D et aucun déploiement du serveur Node.
+
 ## 31 décembre 2026 — première publication verte, intégration des 74
 
 Les 150 conversions et OPFS sont publiés sur `e454b4a2f`.
