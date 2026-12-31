@@ -1,19 +1,27 @@
-import { expect, it, vi } from 'vitest'
+import { beforeEach, expect, it, vi } from 'vitest'
 
+import { knownQuality } from '../../generated/web/relief/graphics/known-quality.mjs'
 import { startReliefLoop } from '../../generated/web/relief/graphics/relief-loop.mjs'
 import { createFakeFrames } from './relief/graphics-fixtures.mts'
 
-import type { ReliefLoop } from '../../src/browser/relief/contracts/graphics.types.mts'
+import type {
+  ReliefLoop,
+  SizedQuality,
+} from '../../src/browser/relief/contracts/graphics.types.mts'
 import type { SceneMoment } from '../../src/browser/relief/contracts/relief.types.mts'
 
 function readGravity(): undefined {
   return undefined
 }
 
+beforeEach(() => {
+  knownQuality.start('light')
+  knownQuality.start('high')
+})
+
 function createLoop(quality = 'high') {
   const clock = createFakeFrames()
-  const resize = vi.fn()
-  const leave = vi.fn()
+  const resize = vi.fn<(sized: SizedQuality) => void>()
   const paint = vi.fn<(moment: SceneMoment) => void>()
   const loop: ReliefLoop = startReliefLoop({
     frames: clock.frames,
@@ -21,10 +29,9 @@ function createLoop(quality = 'high') {
     readGravity,
     resize,
     paint,
-    leave,
   })
 
-  return { ...clock, loop, resize, leave, paint }
+  return { ...clock, loop, resize, paint }
 }
 
 it('paints each picture with a limited step', () => {
@@ -50,26 +57,43 @@ it('leans the view when the finger slides', () => {
 it('draws fewer points when the device is slow', () => {
   const { advance, resize } = createLoop()
 
-  advance(3000, 25)
+  advance(2200, 25)
 
-  expect(resize).toHaveBeenLastCalledWith({ quality: 'high', scale: 0.8 })
+  const [reduced] = resize.mock.lastCall ?? []
+
+  expect(reduced?.quality).toBe('high')
+  expect(reduced?.scale).toBeCloseTo(0.69, 2)
 })
 
-it('leaves when the lightest picture stays too slow', () => {
-  const { advance, isWaiting, leave } = createLoop('light')
+it('keeps the 3D view, as light as possible, on a very slow device', () => {
+  const { advance, isWaiting, resize } = createLoop('light')
 
   advance(60_000, 100)
 
-  expect(leave).toHaveBeenCalledOnce()
-  expect(isWaiting()).toBe(false)
+  expect(resize).toHaveBeenLastCalledWith({ quality: 'light', scale: 0.3 })
+  expect(isWaiting()).toBe(true)
+})
+
+it('opens the next view with what the device can already draw', () => {
+  const { advance, loop } = createLoop()
+
+  advance(2200, 100)
+  loop.stop()
+
+  const { resize } = createLoop()
+
+  expect(resize).toHaveBeenCalledExactlyOnceWith({
+    quality: 'high',
+    scale: 0.5,
+  })
 })
 
 it('stops, and forgets the pause of a hidden page', () => {
   const { advance, isWaiting, loop, resize } = createLoop()
 
-  advance(1900, 100)
+  advance(1100, 100)
   loop.settle()
-  advance(1900, 100)
+  advance(1100, 100)
   loop.stop()
 
   expect(resize).toHaveBeenCalledOnce()

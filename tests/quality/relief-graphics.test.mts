@@ -11,12 +11,19 @@ import {
   readAbilities,
 } from '../../generated/web/relief/graphics/graphics.mjs'
 import { createNoisePicture } from '../../generated/web/relief/graphics/noise-picture.mjs'
-import { createProgram } from '../../generated/web/relief/graphics/programs.mjs'
+import {
+  createProgram,
+  linkPrograms,
+} from '../../generated/web/relief/graphics/programs.mjs'
 import {
   createPicture,
   createTarget,
 } from '../../generated/web/relief/graphics/textures.mjs'
-import { createFakeContext, stubScreen } from './relief/graphics-fixtures.mts'
+import {
+  createFakeContext,
+  createFakeFrames,
+  stubScreen,
+} from './relief/graphics-fixtures.mts'
 
 const SHADER = { vertex: 'vertex source', fragment: 'fragment source' }
 const LOOK = {
@@ -35,6 +42,10 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
+function describeParallel(): object {
+  return { COMPLETION_STATUS_KHR: 'finished' }
+}
+
 function refuse(): boolean {
   return false
 }
@@ -44,7 +55,7 @@ function giveNothing(): null {
 }
 
 describe('programs', () => {
-  it('compiles both shaders once and remembers each place', () => {
+  it('compiles both shaders once and remembers each place', async () => {
     const { context, named } = createFakeContext()
     const program = createProgram(context, SHADER)
 
@@ -54,15 +65,50 @@ describe('programs', () => {
     ])
     expect(program.locate('u_time')).toBe(program.locate('u_time'))
     expect(named('getUniformLocation')).toHaveLength(1)
+    expect(named('deleteShader')).toHaveLength(0)
+
+    await linkPrograms(context)
+    await linkPrograms(context)
+
     expect(named('deleteShader')).toHaveLength(2)
   })
 
-  it('reports why a program is refused', () => {
+  it('reports why a program is refused', async () => {
     const { context } = createFakeContext({ getProgramParameter: refuse })
 
-    expect(() => createProgram(context, SHADER)).toThrow(
+    createProgram(context, SHADER)
+
+    await expect(linkPrograms(context)).rejects.toThrow(
       'program report\nshader report\nshader report',
     )
+  })
+
+  it('waits for the shaders without holding the page', async () => {
+    const answers = [false, false, true]
+    const read = vi.fn(() => answers.shift() ?? true)
+    const { frames, advance, isWaiting } = createFakeFrames()
+    const { context } = createFakeContext({
+      getExtension: describeParallel,
+      getProgramParameter: read,
+    })
+    const linked = vi.fn()
+
+    vi.stubGlobal('requestAnimationFrame', frames.request)
+    createProgram(context, SHADER)
+
+    const linking = linkPrograms(context).then(linked)
+
+    advance(16, 16)
+    await vi.waitFor(() => {
+      expect(isWaiting()).toBe(true)
+    })
+
+    expect(linked).not.toHaveBeenCalled()
+
+    advance(16, 16)
+    await linking
+
+    expect(read).toHaveBeenCalledTimes(4)
   })
 
   it('stops when the graphics card gives no shader', () => {

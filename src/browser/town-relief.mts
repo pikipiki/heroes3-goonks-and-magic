@@ -211,6 +211,7 @@ export function createTownRelief<Building extends NamedBuilding>({
     warm,
     prepare,
     release: host.rest,
+    close: host.close,
     follow,
   }
 }

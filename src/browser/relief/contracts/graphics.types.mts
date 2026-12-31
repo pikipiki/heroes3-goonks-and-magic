@@ -104,7 +104,7 @@ export interface FinishLook {
 
 export type DrawFinish = (targets: FinishTargets, look: FinishLook) => void
 
-export type ReliefLeave = 'webgl' | 'memory' | 'slow' | 'lost' | 'failed'
+export type ReliefLeave = 'webgl' | 'memory' | 'lost' | 'failed'
 
 export interface ReliefPainter {
   readonly resize: (size: PixelSize, quality: ReliefQuality) => void
@@ -123,7 +123,6 @@ export interface ReliefLoopOptions {
   readonly readGravity: () => Vector | undefined
   readonly resize: (quality: SizedQuality) => void
   readonly paint: (moment: SceneMoment) => void
-  readonly leave: () => void
 }
 
 export interface ReliefLoop {
@@ -154,7 +153,6 @@ export interface ReliefDisplayOptions {
   readonly host: HTMLElement
   readonly readGravity: () => Vector | undefined
   readonly onShown: (isShown: boolean) => void
-  readonly onSlow: () => void
 }
 
 export interface ReliefDisplay {

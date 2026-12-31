@@ -134,9 +134,24 @@ export function drawInto(
   target: RenderTarget | undefined,
 ): void {
   const { width, height } = target ?? context.canvas
+  const { FRAMEBUFFER, COLOR, COLOR_ATTACHMENT0 } = context
+  const replaced = target ? COLOR_ATTACHMENT0 : COLOR
 
-  context.bindFramebuffer(context.FRAMEBUFFER, target?.frame ?? null)
+  context.bindFramebuffer(FRAMEBUFFER, target?.frame ?? null)
+  context.invalidateFramebuffer(FRAMEBUFFER, [replaced])
   context.viewport(0, 0, width, height)
+}
+
+export function dropDepth(
+  context: WebGL2RenderingContext,
+  { frame, depth }: RenderTarget,
+): void {
+  if (depth) {
+    const { FRAMEBUFFER, DEPTH_ATTACHMENT } = context
+
+    context.bindFramebuffer(FRAMEBUFFER, frame)
+    context.invalidateFramebuffer(FRAMEBUFFER, [DEPTH_ATTACHMENT])
+  }
 }
 
 export function readPicture(

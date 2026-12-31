@@ -8,6 +8,7 @@ import {
   createTarget,
   deleteTarget,
   drawInto,
+  dropDepth,
   readPicture,
 } from './textures.mjs'
 import type {
@@ -164,6 +165,7 @@ export function createFinish(graphics: ReliefGraphics): DrawFinish {
   return (targets, look) => {
     const { scene, soft, spare, nearHalo, nearSpare } = targets
 
+    dropDepth(context, scene)
     context.disable(context.BLEND)
     blur(scene, spare, soft, FIRST_BLUR)
 

@@ -2,6 +2,8 @@ import { canShowRelief } from './device-support.mjs'
 import { watchDevice } from './device-watch.mjs'
 import { createGraphics, openContext, readAbilities } from './graphics.mjs'
 import { createReliefDisplay } from './relief-display.mjs'
+import { knownQuality } from './known-quality.mjs'
+import { linkPrograms } from './programs.mjs'
 import { createReliefPresence } from './relief-presence.mjs'
 import { choiceAfterLoss } from './restart-policy.mjs'
 import type {
@@ -11,7 +13,6 @@ import type {
   ReliefScreenOptions,
   ReliefSession,
 } from '../contracts/graphics.types.mjs'
-import type { ReliefQuality } from '../contracts/relief.types.mjs'
 
 function createCanvas(): HTMLCanvasElement {
   const canvas = document.createElement('canvas')
@@ -22,6 +23,14 @@ function createCanvas(): HTMLCanvasElement {
   return canvas
 }
 
+function release(context: WebGL2RenderingContext): void {
+  if (context.isContextLost()) {
+    knownQuality.lighten()
+  } else {
+    context.getExtension('WEBGL_lose_context')?.loseContext()
+  }
+}
+
 function runScreen(
   options: ReliefScreenOptions,
   canvas: HTMLCanvasElement,
@@ -30,12 +39,13 @@ function runScreen(
   const { host, prepare, onShown, onLeave } = options
   const listeners = new AbortController()
   const { signal } = listeners
-  let quality: ReliefQuality = options.quality
+  const { quality } = options
   let losses = 0
 
   function close(): void {
     listeners.abort()
     display.hide()
+    release(context)
   }
 
   function leave(reason: ReliefLeave): void {
@@ -48,6 +58,8 @@ function runScreen(
 
     try {
       const painter = await prepare(createGraphics(context))
+
+      await linkPrograms(context)
 
       if (startedAfter === losses && !signal.aborted) {
         presence.accept(painter)
@@ -67,13 +79,16 @@ function runScreen(
     presence.forget()
     const choice = choiceAfterLoss(losses)
 
-    if (choice === 'give-up') {
+    if (choice === 'give-up' || presence.isResting()) {
       leave('lost')
 
       return
     }
 
-    quality = choice === 'restart-light' ? 'light' : quality
+    if (choice === 'restart-light') {
+      knownQuality.lighten()
+    }
+
     display.hide()
   }
 
@@ -99,16 +114,11 @@ function runScreen(
     onVisible,
   })
 
-  function onSlow(): void {
-    leave('slow')
-  }
-
   const display: ReliefDisplay = createReliefDisplay({
     canvas,
     host,
     readGravity,
     onShown,
-    onSlow,
   })
 
   function show(painter: ReliefPainter): void {

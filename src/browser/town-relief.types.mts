@@ -39,8 +39,14 @@ export interface OpenedWindow {
 
 export type PlacedBuildings<Building> = readonly (Building & TownPlacedTarget)[]
 
-export interface TownRelief<Building extends NamedBuilding> {
+export interface TownReliefLife {
   readonly warm: () => void
+  readonly close: () => void
+}
+
+export interface TownRelief<
+  Building extends NamedBuilding,
+> extends TownReliefLife {
   readonly prepare: (view: TownReliefView<Building>) => TownOpening
   readonly follow: (
     view: TownReliefView<Building>,

@@ -4960,3 +4960,17 @@ Signalé par Franky le 31 décembre à 21 h 31 UTC : le deuxième toucher sur l'
 - Reste : contrôle complet sur GitHub, publication. Puis la carte vide après une perte de mémoire graphique, les ralentissements sur P30 Pro et le retour en 2D.
 
 La visée d'une autre cible pendant un sort est aussi couverte par un test.
+
+## Carte vide, ralentissements et retour en 2D
+
+Signalé par Franky le 31 décembre à 21 h 31 UTC, sur Huawei P30 Pro et sur iPhone.
+
+- Cause de la carte vide, reproduite dans le vrai jeu : le téléphone retire la mémoire graphique et ne la rend pas. La 3D et la 2D disparaissent ensemble.
+- `relief-return.mts` : une vue perdue depuis plus de 1,2 seconde est fermée puis rouverte seule, avec une attente qui double et six essais au plus.
+- La vue de la ville (109 Mo) est fermée pendant un combat. Une vue cachée réduit ses images à un point.
+- La 3D ne revient plus en 2D parce que l'appareil est lent : elle baisse sa finesse, plus vite, et garde ce réglage d'un écran à l'autre (`known-quality.mts`).
+- Les programmes de dessin se préparent sans bloquer la page quand le navigateur le permet. Les images intermédiaires inutiles ne sont plus relues ni enregistrées par la carte graphique.
+- `ui/battle-controls.mts` est lié aux témoins du moteur : le premier contrôle l'a signalé, il est revenu à son contenu publié.
+- Vu dans le vrai jeu local : sort lancé, victoire, retour sur la carte 3D, ville 3D, et carte 3D revenue seule après une perte définitive.
+- Limite : aucun P30 Pro réel ici. La fluidité sur ce téléphone reste à confirmer par Franky.
+- Reste : contrôle complet sur GitHub, publication, vérification en ligne.

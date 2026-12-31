@@ -1,5 +1,6 @@
-import { afterEach, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
+import { knownQuality } from '../../generated/web/relief/graphics/known-quality.mjs'
 import { openReliefScreen } from '../../generated/web/relief/graphics/relief-screen.mjs'
 import {
   createFakeContext,
@@ -14,9 +15,18 @@ function smallTexture(): number {
   return 1024
 }
 
+function giveNothing(): null {
+  return null
+}
+
 function accept(): boolean {
   return true
 }
+
+beforeEach(() => {
+  knownQuality.start('light')
+  knownQuality.start('high')
+})
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -166,11 +176,41 @@ it('forgets a scene that is ready after the screen is closed', async () => {
   expect(onShown).not.toHaveBeenCalledWith(true)
 })
 
-it('leaves when the device is too slow', async () => {
-  const { advance, onLeave, shown } = openScreen()
+it('leaves at once after a loss at rest, and comes back lighter', async () => {
+  const { announce, onLeave, prepare, session, shown } = openScreen({
+    isContextLost: accept,
+  })
+
+  await prepare.mock.results[0]?.value
+  await shown()
+  session?.rest()
+  announce('webglcontextlost')
+
+  expect(onLeave).toHaveBeenCalledExactlyOnceWith('lost')
+  expect(knownQuality.start('high').quality).toBe('light')
+
+  knownQuality.lighten()
+
+  expect(knownQuality.start('high').quality).toBe('light')
+})
+
+it('gives its graphics memory back once closed', async () => {
+  const loseContext = vi.fn()
+  const { session, shown } = openScreen({
+    getExtension: vi.fn(() => ({ loseContext })),
+  })
 
   await shown()
-  advance(120_000, 100)
+  session?.close()
 
-  expect(onLeave).toHaveBeenCalledExactlyOnceWith('slow')
+  expect(loseContext).toHaveBeenCalledOnce()
+})
+
+it('closes without the optional memory release', async () => {
+  const { isShown, session, shown } = openScreen({ getExtension: giveNothing })
+
+  await shown()
+  session?.close()
+
+  expect(isShown()).toBe(false)
 })

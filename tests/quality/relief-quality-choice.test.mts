@@ -31,7 +31,11 @@ const HIGH_AT_LEAST: QualityState = {
   firstSlowRate: 40,
   settled: false,
 }
-const LIGHT_AT_LEAST: QualityState = { ...HIGH_AT_LEAST, quality: 'light' }
+const LIGHT_AT_LEAST: QualityState = {
+  ...HIGH_AT_LEAST,
+  quality: 'light',
+  scale: 0.3,
+}
 
 it('starts in high quality at full scale', () => {
   expect(START_QUALITY).toEqual({
@@ -53,17 +57,14 @@ it('waits for two slow readings in a row', () => {
   expect(after([51, 60]).slowReadings).toBe(0)
 })
 
-it('lowers the scale step by step down to half', () => {
-  expect(after([40, 40])).toEqual({
-    quality: 'high',
-    scale: 0.8,
-    slowReadings: 0,
-    firstSlowRate: 40,
-    settled: false,
-  })
-  expect(after([40, 40, 42, 42]).scale).toBeCloseTo(0.64, 9)
-  expect(after([40, 40, 42, 42, 44, 44]).scale).toBeCloseTo(0.512, 9)
-  expect(after([40, 40, 42, 42, 44, 44, 45, 45]).scale).toBe(0.5)
+it('lowers the scale as much as the slowness asks for', () => {
+  const slow = after([40, 40])
+
+  expect(slow).toMatchObject({ slowReadings: 0, firstSlowRate: 40 })
+  expect(slow.scale).toBeCloseTo(0.69, 2)
+  expect(after([51, 51]).scale).toBe(0.85)
+  expect(after([10, 10]).scale).toBe(0.5)
+  expect(after([40, 40, 42, 42]).scale).toBe(0.5)
 })
 
 it('goes back to full scale when a smaller picture changes nothing', () => {
@@ -86,15 +87,12 @@ it('moves to light quality when high stays slow at half scale', () => {
   })
 })
 
-it('keeps light quality at half scale when it is slow but playable', () => {
+it('keeps the lightest picture when it is slow but playable', () => {
   expect(after([28, 28], LIGHT_AT_LEAST)).toEqual(LIGHT_AT_LEAST)
 })
 
-it('stops the relief when light quality is too slow at half scale', () => {
-  expect(after([27, 27], LIGHT_AT_LEAST).quality).toBe('stop')
-  expect(
-    after([20, 20], { ...LIGHT_AT_LEAST, firstSlowRate: 20 }).quality,
-  ).toBe('stop')
+it('keeps the lightest picture even when it stays very slow', () => {
+  expect(after([20, 20], LIGHT_AT_LEAST)).toEqual(LIGHT_AT_LEAST)
 })
 
 it('leaves a settled quality alone while it is playable', () => {
@@ -114,13 +112,11 @@ it('leaves a settled quality when the game becomes too slow', () => {
     firstSlowRate: undefined,
     settled: false,
   })
-  expect(after([20, 20], { ...settled, quality: 'light' }).quality).toBe('stop')
-})
-
-it('never starts again by itself after a stop', () => {
-  const stopped = after([27, 27], LIGHT_AT_LEAST)
-
-  expect(after([60, 20, 20], stopped)).toEqual(stopped)
+  expect(after([20, 20], { ...settled, quality: 'light' })).toMatchObject({
+    quality: 'light',
+    scale: 0.3,
+    settled: true,
+  })
 })
 
 it.each([0, 4.9, NaN])('ignores the rate %s of a sleeping page', (rate) => {

@@ -3,7 +3,6 @@ import { keepCommands } from './kept-commands.mjs'
 import { uiText } from './primitives.mjs'
 const keepBattleCommands = keepCommands([
   'battle-action',
-  'battle-spell-confirm',
   'defend',
   'target',
   'end-tactics',

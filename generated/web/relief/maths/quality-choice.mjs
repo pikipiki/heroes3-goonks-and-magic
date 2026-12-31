@@ -1,8 +1,12 @@
 const LOWEST_CREDIBLE_RATE = 5
 const SLOW_RATE = 52
 const VERY_SLOW_RATE = 28
-const SCALE_STEP = 0.8
-const SMALLEST_SCALE = 0.5
+const WANTED_RATE = 58
+const SCALE_STEPS = { smallest: 0.5, largest: 0.85 }
+const SMALLEST_SCALES = {
+  high: 0.5,
+  light: 0.3,
+}
 const STEADY_DIFFERENCE = 0.06
 export const START_QUALITY = {
   quality: 'high',
@@ -14,25 +18,32 @@ export const START_QUALITY = {
 function isSteady(rate, firstSlowRate) {
   return Math.abs(rate / firstSlowRate - 1) < STEADY_DIFFERENCE
 }
+function smallerScale({ quality, scale }, rate) {
+  const { smallest, largest } = SCALE_STEPS
+  const step = Math.min(largest, Math.max(smallest, rate / WANTED_RATE))
+  return Math.max(SMALLEST_SCALES[quality], scale * step)
+}
 function reduceQuality(state, rate, firstSlowRate) {
+  const { quality, settled } = state
   const reduced = { ...state, slowReadings: 0, firstSlowRate }
-  if (!state.settled && state.scale > SMALLEST_SCALE) {
-    const scale = Math.max(SMALLEST_SCALE, state.scale * SCALE_STEP)
+  const smallest = SMALLEST_SCALES[quality]
+  if (!settled && state.scale > smallest) {
+    const scale = smallerScale(state, rate)
     return { ...reduced, scale }
   }
   const isPlayable = rate >= VERY_SLOW_RATE
   const isCapped = isPlayable && isSteady(rate, firstSlowRate)
-  if (!state.settled && isCapped) {
+  if (!settled && isCapped) {
     return { ...reduced, scale: 1, settled: true }
   }
-  if (state.quality === 'high') {
+  if (quality === 'high') {
     return { ...START_QUALITY, quality: 'light' }
   }
-  return isPlayable ? reduced : { ...reduced, quality: 'stop' }
+  return { ...reduced, scale: smallest }
 }
 export function chooseQuality(state, rate) {
   const isCredible = rate >= LOWEST_CREDIBLE_RATE
-  if (state.quality === 'stop' || !isCredible) {
+  if (!isCredible) {
     return state
   }
   const slowRate = state.settled ? VERY_SLOW_RATE : SLOW_RATE

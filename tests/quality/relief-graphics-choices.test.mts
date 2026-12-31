@@ -80,10 +80,10 @@ describe('frame rate', () => {
     expect(rateAfter(start, 0, 20)).toEqual({ rate: 50, now: 500 })
   })
 
-  it('stays quiet for two seconds after a start', () => {
+  it('stays quiet for a moment after a start', () => {
     expect(rateAfter(startCount(1000), 1000, 20)).toEqual({
       rate: 50,
-      now: 3000,
+      now: 2500,
     })
   })
 })

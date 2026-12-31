@@ -1,12 +1,21 @@
+import { createReliefReturn } from './relief-return.mjs'
+import type { ReliefLeave } from './relief/contracts/graphics.types.mjs'
 import type {
   ReliefHost,
   ReliefHostOptions,
+  ReliefHostPlace,
   ReliefView,
 } from './relief-host.types.mjs'
 
-function resize(host: HTMLElement, width: number, height: number): void {
+function resized(
+  host: HTMLElement,
+  width: number,
+  height: number,
+): HTMLElement {
   host.style.width = `${width}px`
   host.style.height = `${height}px`
+
+  return host
 }
 
 function createHostElement(className: string): () => HTMLElement {
@@ -22,11 +31,27 @@ function createHostElement(className: string): () => HTMLElement {
   }
 }
 
+async function openSafely<Request, View extends ReliefView>(
+  openView: ReliefHostOptions<Request, View>['open'],
+  request: Request,
+  place: ReliefHostPlace,
+): Promise<View | undefined> {
+  try {
+    return await openView(request, place)
+  } catch (error) {
+    console.error(error)
+    place.onLeave('failed')
+
+    return undefined
+  }
+}
+
 export function createReliefHost<Request, View extends ReliefView>(
   options: ReliefHostOptions<Request, View>,
 ): ReliefHost<Request, View> {
   const { className, attach, open: openView, onView, onFailure } = options
   const hostElement = createHostElement(className)
+  const comeback = createReliefReturn()
   let view: View | undefined
   let openName: string | undefined
   let isAwake = false
@@ -57,15 +82,19 @@ export function createReliefHost<Request, View extends ReliefView>(
     }
   }
 
-  function onLeave(): void {
+  function onLeave(reason: ReliefLeave): void {
     close()
-    onFailure()
+
+    if (!comeback.tryLater(reason)) {
+      onFailure()
+    }
   }
 
   function onShown(shown: boolean): void {
     isShown = shown
 
     if (isAwake) {
+      comeback.note(shown)
       onView(shown ? 'relief' : 'flat')
     }
   }
@@ -75,22 +104,21 @@ export function createReliefHost<Request, View extends ReliefView>(
 
     const isWanted: () => boolean = () => opened === visit
 
-    try {
-      const place = { host: hostElement(), onShown, onLeave, isWanted }
-      const next = await openView(request, place)
+    const place = { host: hostElement(), onShown, onLeave, isWanted }
+    const next = await openSafely(openView, request, place)
 
-      if (isWanted()) {
-        view = next
-        wakeWhenShown()
-      }
-    } catch (error) {
-      console.error(error)
-      onLeave()
+    if (isWanted()) {
+      view = next
+      wakeWhenShown()
     }
   }
 
   function prepare(name: string, request: Request): boolean {
-    if (openName !== name) {
+    if (comeback.isOverdue()) {
+      onLeave('lost')
+    }
+
+    if (openName !== name && !comeback.isResting()) {
       close()
       openName = name
       void open(request)
@@ -100,9 +128,7 @@ export function createReliefHost<Request, View extends ReliefView>(
   }
 
   function show(width: number, height: number): void {
-    const host = hostElement()
-
-    resize(host, width, height)
+    const host = resized(hostElement(), width, height)
 
     if (!isAwake) {
       isAwake = true

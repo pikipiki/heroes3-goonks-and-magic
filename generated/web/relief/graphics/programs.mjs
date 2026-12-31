@@ -1,3 +1,4 @@
+const startedPrograms = new WeakMap()
 function compile(context, kind, source) {
   const shader = context.createShader(kind)
   if (!shader) {
@@ -11,6 +12,37 @@ function failureOf(context, program, shaders) {
   const reports = shaders.map((shader) => context.getShaderInfoLog(shader))
   return [context.getProgramInfoLog(program), ...reports].join('\n').trim()
 }
+function rememberProgram(context, program, shaders) {
+  const parallel = context.getExtension('KHR_parallel_shader_compile')
+  const finished = parallel?.COMPLETION_STATUS_KHR
+  const others = startedPrograms.get(context) ?? []
+  startedPrograms.set(context, [...others, { program, shaders, finished }])
+}
+function isLinked(context, { program, finished }) {
+  const isUnknown = finished === undefined
+  return isUnknown || context.getProgramParameter(program, finished) !== false
+}
+function checkProgram(context, { program, shaders }) {
+  if (!context.getProgramParameter(program, context.LINK_STATUS)) {
+    throw new Error(failureOf(context, program, shaders))
+  }
+  for (const shader of shaders) {
+    context.deleteShader(shader)
+  }
+}
+function nextPicture() {
+  return new Promise(requestAnimationFrame)
+}
+export async function linkPrograms(context) {
+  const programs = startedPrograms.get(context) ?? []
+  startedPrograms.delete(context)
+  for (const started of programs) {
+    while (!isLinked(context, started)) {
+      await nextPicture()
+    }
+    checkProgram(context, started)
+  }
+}
 export function createProgram(context, { vertex, fragment }) {
   const program = context.createProgram()
   const shaders = [
@@ -21,12 +53,7 @@ export function createProgram(context, { vertex, fragment }) {
     context.attachShader(program, shader)
   }
   context.linkProgram(program)
-  if (!context.getProgramParameter(program, context.LINK_STATUS)) {
-    throw new Error(failureOf(context, program, shaders))
-  }
-  for (const shader of shaders) {
-    context.deleteShader(shader)
-  }
+  rememberProgram(context, program, shaders)
   const places = new Map()
   function locate(name) {
     const known = places.get(name)

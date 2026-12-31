@@ -14,13 +14,8 @@ const BROWSER_FRAMES = {
   cancel,
   now: readClock,
 }
-export function createReliefDisplay({
-  canvas,
-  host,
-  readGravity,
-  onShown,
-  onSlow,
-}) {
+const NO_PICTURE = { width: 1, height: 1 }
+export function createReliefDisplay({ canvas, host, readGravity, onShown }) {
   let active
   let sized = { quality: 'light', scale: 1 }
   function resizePicture(painter, next) {
@@ -32,8 +27,16 @@ export function createReliefDisplay({
     canvas.height = sizes.canvas.height
     painter.resize(sizes.scene, next.quality)
   }
+  function shrink(painter) {
+    canvas.width = 1
+    canvas.height = 1
+    painter.resize(NO_PICTURE, 'light')
+  }
   function hide() {
-    active?.loop.stop()
+    if (active) {
+      active.loop.stop()
+      shrink(active.painter)
+    }
     active = undefined
     canvas.remove()
     onShown(false)
@@ -49,7 +52,6 @@ export function createReliefDisplay({
       readGravity,
       resize,
       paint: painter.paint,
-      leave: onSlow,
     })
     active = { painter, loop }
     onShown(true)

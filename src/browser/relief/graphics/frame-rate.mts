@@ -1,7 +1,7 @@
 import type { FrameCount, FrameReading } from '../contracts/graphics.types.mjs'
 
 const READING_PERIOD = 500
-const QUIET_PERIOD = 2000
+const QUIET_PERIOD = 1200
 const MILLISECONDS_PER_SECOND = 1000
 
 export function startCount(moment: number): FrameCount {

@@ -2,6 +2,12 @@ import type {
   ReliefProgram,
   ShaderSource,
 } from '../contracts/graphics.types.mjs'
+import type { StartedProgram } from './programs.types.mjs'
+
+const startedPrograms = new WeakMap<
+  WebGL2RenderingContext,
+  readonly StartedProgram[]
+>()
 
 function compile(
   context: WebGL2RenderingContext,
@@ -30,6 +36,60 @@ function failureOf(
   return [context.getProgramInfoLog(program), ...reports].join('\n').trim()
 }
 
+function rememberProgram(
+  context: WebGL2RenderingContext,
+  program: WebGLProgram,
+  shaders: readonly WebGLShader[],
+): void {
+  const parallel = context.getExtension('KHR_parallel_shader_compile')
+  const finished = parallel?.COMPLETION_STATUS_KHR
+  const others = startedPrograms.get(context) ?? []
+
+  startedPrograms.set(context, [...others, { program, shaders, finished }])
+}
+
+function isLinked(
+  context: WebGL2RenderingContext,
+  { program, finished }: StartedProgram,
+): boolean {
+  const isUnknown = finished === undefined
+
+  return isUnknown || context.getProgramParameter(program, finished) !== false
+}
+
+function checkProgram(
+  context: WebGL2RenderingContext,
+  { program, shaders }: StartedProgram,
+): void {
+  if (!context.getProgramParameter(program, context.LINK_STATUS)) {
+    throw new Error(failureOf(context, program, shaders))
+  }
+
+  for (const shader of shaders) {
+    context.deleteShader(shader)
+  }
+}
+
+function nextPicture(): Promise<number> {
+  return new Promise(requestAnimationFrame)
+}
+
+export async function linkPrograms(
+  context: WebGL2RenderingContext,
+): Promise<void> {
+  const programs = startedPrograms.get(context) ?? []
+
+  startedPrograms.delete(context)
+
+  for (const started of programs) {
+    while (!isLinked(context, started)) {
+      await nextPicture()
+    }
+
+    checkProgram(context, started)
+  }
+}
+
 export function createProgram(
   context: WebGL2RenderingContext,
   { vertex, fragment }: ShaderSource,
@@ -46,13 +106,7 @@ export function createProgram(
 
   context.linkProgram(program)
 
-  if (!context.getProgramParameter(program, context.LINK_STATUS)) {
-    throw new Error(failureOf(context, program, shaders))
-  }
-
-  for (const shader of shaders) {
-    context.deleteShader(shader)
-  }
+  rememberProgram(context, program, shaders)
 
   const places = new Map<string, WebGLUniformLocation | null>()
 

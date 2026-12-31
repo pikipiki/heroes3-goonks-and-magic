@@ -144,10 +144,15 @@ function isTownReady(opening, { settled }, { background, artwork }) {
   }
   return settled(background) && artwork.every(({ picture }) => settled(picture))
 }
-function openEarly({ mode }, openTown) {
+function followMode({ mode }, { warm, close }, enabled) {
   if (mode === 'map') {
     battleRelief.openEarly()
-    openTown?.()
+  }
+  if (mode === 'map' && enabled) {
+    warm()
+  }
+  if (mode === 'battle') {
+    close()
   }
 }
 export function createTownPortrait(options) {
@@ -173,7 +178,7 @@ export function createTownPortrait(options) {
   return {
     prepare(state, enabled = true) {
       const faction = portraitTownFaction(state)
-      openEarly(state, enabled ? relief.warm : undefined)
+      followMode(state, relief, enabled)
       if (!enabled || state.mode !== 'town' || !faction) return true
       const { width, height } = shownSize(scene, root)
       const shown = assets(state, { width, height }, faction)
