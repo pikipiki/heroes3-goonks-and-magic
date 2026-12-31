@@ -174,3 +174,18 @@ it('takes the distant view of another town from its portrait', async () => {
 
   town?.close()
 })
+
+it('reads the Goonk landscape already used by the flat town', async () => {
+  const { asked, town } = openTown({ faction: 'goonk' })
+
+  await vi.waitFor(() => {
+    expect(town?.isReady()).toBe(true)
+  })
+
+  const landscapes = asked.filter((address) => address.includes('portrait'))
+
+  expect(landscapes).toHaveLength(1)
+  expect(landscapes[0]).toMatch(/\/town\/portrait-v2\.webp$/)
+
+  town?.close()
+})

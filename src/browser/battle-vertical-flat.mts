@@ -113,7 +113,7 @@ export function paintFlatBattle(
   brush: CanvasRenderingContext2D,
   size: ShownSize,
   geometry: VerticalProjection,
-  { state, selected, planes, atlas, sprites, grid }: FlatBattle,
+  { state, selected, planes, ground, atlas, sprites, grid }: FlatBattle,
 ): UnitArea[] {
   const { width, height } = size
   const { scale, project } = geometry
@@ -126,9 +126,7 @@ export function paintFlatBattle(
     paintBackdrop(brush, planes.background, size)
   }
 
-  if (planes.ground) {
-    paintPlane(brush, planes.ground, geometry)
-  }
+  paintPlane(brush, ground, geometry)
 
   paintVerticalFortifications(brush, state, project, scale, siegeAtlas, pieces)
   grid.paint(brush, width, height, state, project)

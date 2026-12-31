@@ -1,4 +1,5 @@
 import { loadBitmap, openPen } from '../graphics/picture-loader.mjs'
+import { PICTURE_HEIGHT, PICTURE_WIDTH } from './town-space.mjs'
 import type { TownFiles, TownPictures } from './town-pictures.types.mjs'
 import type { PixelSize, ShownPicture } from '../contracts/graphics.types.mjs'
 
@@ -31,7 +32,7 @@ function groundOf(
 function upperPartOf(portrait: ImageBitmap): ShownPicture {
   const brush = openPen(FAR_SIZE)
 
-  brush.drawImage(portrait, 0, 0)
+  brush.drawImage(portrait, 0, 0, PICTURE_WIDTH, PICTURE_HEIGHT)
 
   return brush.canvas
 }

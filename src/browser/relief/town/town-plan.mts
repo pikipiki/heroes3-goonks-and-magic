@@ -62,7 +62,9 @@ export function placeBuilding(
   areas: PictureAreas,
 ): TownItem | undefined {
   const site = sites[building.site]
-  const area = areas[building.artKey.replace(EIGHTH_UPGRADE, EIGHTH_DWELLING)]
+  const { artKey } = building
+  const area =
+    areas[artKey] ?? areas[artKey.replace(EIGHTH_UPGRADE, EIGHTH_DWELLING)]
 
   return site && area && itemAt(building, site, area)
 }

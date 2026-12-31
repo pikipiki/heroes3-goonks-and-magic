@@ -74,7 +74,7 @@ export function paintFlatBattle(
   brush,
   size,
   geometry,
-  { state, selected, planes, atlas, sprites, grid },
+  { state, selected, planes, ground, atlas, sprites, grid },
 ) {
   const { width, height } = size
   const { scale, project } = geometry
@@ -84,9 +84,7 @@ export function paintFlatBattle(
   if (planes.background) {
     paintBackdrop(brush, planes.background, size)
   }
-  if (planes.ground) {
-    paintPlane(brush, planes.ground, geometry)
-  }
+  paintPlane(brush, ground, geometry)
   paintVerticalFortifications(brush, state, project, scale, siegeAtlas, pieces)
   grid.paint(brush, width, height, state, project)
   paintSelection(brush, state, selected, project)

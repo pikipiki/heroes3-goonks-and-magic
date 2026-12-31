@@ -12,6 +12,7 @@ export interface FlatBattle {
   readonly state: BattleState
   readonly selected: BattlePoint | null | undefined
   readonly planes: BattlePlanes
+  readonly ground: HTMLCanvasElement
   readonly atlas: CanvasImageSource
   readonly sprites: readonly Sprite[]
   readonly grid: ReturnType<typeof createVerticalGrid>

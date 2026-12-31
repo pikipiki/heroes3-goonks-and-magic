@@ -8,6 +8,7 @@ import {
 import { createFakeContext } from './relief/graphics-fixtures.mts'
 
 import type { BattleRelief } from '../../src/browser/battle-relief.types.mts'
+import type { PreparedAction } from '../../src/browser/battle-action-paint.mts'
 import type { BattlePoint } from '../../src/browser/battle-state.mts'
 import type { VerticalGeometry } from '../../src/browser/battle-vertical.mts'
 
@@ -22,6 +23,11 @@ vi.mock('../../generated/web/battle-relief.mjs', () => ({
 
 interface CanvasElementDouble {
   readonly prototype: { getContext(): object | null }
+}
+
+interface PaintedMoment {
+  readonly animating?: boolean
+  readonly action?: PreparedAction
 }
 
 declare const HTMLCanvasElement: CanvasElementDouble
@@ -74,7 +80,12 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-function paint(animating = false) {
+const ATTACK: PreparedAction = {
+  actor: UNITS[0] ?? null,
+  targets: UNITS.slice(1),
+}
+
+function paint({ animating = false, action }: PaintedMoment = {}) {
   const canvas = document.createElement('canvas')
   const { context, named } = createFakeContext({
     canvas,
@@ -109,6 +120,7 @@ function paint(animating = false) {
     ground,
     tiles,
     bounds,
+    action,
   )
 
   return { geometry, named }
@@ -144,9 +156,19 @@ it('leaves the field to the 3D and keeps the counters and the touch', () => {
 it('names the fighting troops to the 3D', () => {
   relief.follow.mockReturnValue({ view: 'flat' })
 
-  const { named } = paint(true)
+  const { named } = paint({ animating: true })
   const [view] = relief.follow.mock.calls[0] ?? []
 
   expect(view).toMatchObject({ isActing: false, fighting: [1, undefined] })
   expect(named('drawImage').length).toBeGreaterThan(0)
+})
+
+it('keeps the attacker and its target in sight', () => {
+  relief.follow.mockReturnValue({ view: 'flat' })
+
+  paint({ animating: true, action: ATTACK })
+
+  const [view] = relief.follow.mock.calls[0] ?? []
+
+  expect(view).toMatchObject({ fighting: [1, 1, 2] })
 })

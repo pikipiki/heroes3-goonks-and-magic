@@ -20,13 +20,17 @@ import type { TownFiles } from './town-pictures.types.mjs'
 
 const CALM_SCREEN = '(prefers-reduced-motion: reduce)'
 
-function filesOf(faction: string, { hasOwnFar }: TownModel): TownFiles {
+function filesOf(
+  faction: string,
+  { hasOwnFar, portrait: shared }: TownModel,
+): TownFiles {
   function sceneryFile(name: string): string {
     return new URL(`../${faction}/${name}`, import.meta.url).href
   }
 
+  const portraitFile = shared ?? `${faction}/portrait-v1.webp`
   const { href: portrait } = new URL(
-    `../../town/${faction}/portrait-v1.webp`,
+    `../../town/${portraitFile}`,
     import.meta.url,
   )
   const backdrop = hasOwnFar ? sceneryFile('backdrop.webp') : undefined

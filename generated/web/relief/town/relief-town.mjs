@@ -4,12 +4,13 @@ import { createTownPainter } from './town-painter.mjs'
 import { TOWN_MODELS } from './town-models.mjs'
 import { placeTargets } from './town-places.mjs'
 const CALM_SCREEN = '(prefers-reduced-motion: reduce)'
-function filesOf(faction, { hasOwnFar }) {
+function filesOf(faction, { hasOwnFar, portrait: shared }) {
   function sceneryFile(name) {
     return new URL(`../${faction}/${name}`, import.meta.url).href
   }
+  const portraitFile = shared ?? `${faction}/portrait-v1.webp`
   const { href: portrait } = new URL(
-    `../../town/${faction}/portrait-v1.webp`,
+    `../../town/${portraitFile}`,
     import.meta.url,
   )
   const backdrop = hasOwnFar ? sceneryFile('backdrop.webp') : undefined

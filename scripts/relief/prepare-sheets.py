@@ -1,12 +1,13 @@
 """Prepare the building sheets of the optional 3D towns from their versioned art.
 
-Usage: python3 scripts/relief/prepare-sheets.py
-Reads web/town/ and writes, for each town, web/relief/<town>/ and
+Usage: python3 scripts/relief/prepare-sheets.py [town...]
+Reads web/town/ and mod/goonk/ and writes, for each town, web/relief/<town>/ and
 src/browser/relief/town/sheets/<town>-sheet.mts.
 """
 
 import json
 import re
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -17,6 +18,9 @@ TOWNS = ROOT / "web/town"
 OUTPUT = ROOT / "web/relief"
 SHEETS = ROOT / "src/browser/relief/town/sheets"
 EIGHTH_ART = ROOT / "src/browser/town/eighth/building-art.mts"
+GOONK_ART = ROOT / "mod/goonk/Content/Sprites2x/goonk"
+GOONK_PORTRAIT = TOWNS / "portrait-v2.webp"
+TOWN_SIZE = (1024, 1536)
 CLIFF_PLACE = (371, 77)
 SHEET_WIDTH = 1024
 SPACING = 4
@@ -29,9 +33,10 @@ FAR_HEIGHT = 256
 SKY_FADE = {
     "rampart": 60, "tower": 40, "inferno": 70, "necropolis": 50,
     "dungeon": 90, "stronghold": 50, "fortress": 110, "conflux": 50,
+    "goonk": 40,
 }
-UNLIT = {"inferno": ("grail",)}
-WATER = {"rampart", "tower", "dungeon", "conflux"}
+UNLIT = {"inferno": ("grail",), "goonk": ("dwellingLvl8", "dwellingUpLvl8")}
+WATER = {"rampart", "tower", "dungeon", "conflux", "goonk"}
 GATE = re.compile(r"^dwelling(?:Up2?)?Lvl7$")
 GATE_FORCE = 0.2
 FACING = 1.15
@@ -85,7 +90,44 @@ def spread(colours, known):
     return colours.clip(0, 255).astype(np.uint8)
 
 
+def portrait_of(town):
+    if town == "goonk":
+        portrait = Image.open(GOONK_PORTRAIT).convert("RGB")
+        return portrait.resize(TOWN_SIZE, Image.LANCZOS)
+    return Image.open(TOWNS / town / "portrait-v1.webp").convert("RGB")
+
+
+def without_neighbour(name, picture):
+    """Remove the piece of another drawing left above two Goonk buildings."""
+    picture = picture.copy()
+    if name.startswith("mageGuild"):
+        picture[:10, :, 3] = 0
+        picture[:14, :86, 3] = 0
+        picture[:14, 93:, 3] = 0
+    if name.endswith("Lvl7"):
+        picture[:7, :81, 3] = 0
+    return picture
+
+
+def cropped(picture):
+    rows, columns = np.nonzero(picture[..., 3])
+    return picture[rows.min():rows.max() + 1, columns.min():columns.max() + 1]
+
+
+def goonk_pictures():
+    pictures = {}
+    for path in sorted(GOONK_ART.glob("structure-*.png")):
+        name = path.stem.removeprefix("structure-")
+        if name.startswith("horde"):
+            continue
+        picture = cropped(np.array(Image.open(path).convert("RGBA")))
+        pictures[name] = cropped(without_neighbour(name, picture))
+    return pictures
+
+
 def pictures_of(town):
+    if town == "goonk":
+        return goonk_pictures()
     folder = TOWNS / town
     pictures = {
         path.stem: np.array(Image.open(path).convert("RGBA"))
@@ -106,12 +148,17 @@ def pictures_of(town):
 
 
 def plan(pictures):
-    areas, left, top, row = {}, 0, 0, 0
+    areas, known, left, top, row = {}, {}, 0, 0, 0
     for name, picture in sorted(pictures.items(), key=lambda entry: -entry[1].shape[0]):
         height, width = picture.shape[:2]
+        drawing = (width, height, picture.tobytes())
+        if drawing in known:
+            areas[name] = known[drawing]
+            continue
         if left + width + 2 * SPACING > SHEET_WIDTH:
             left, top, row = 0, top + row, 0
         areas[name] = (left + SPACING, top + SPACING, width, height)
+        known[drawing] = areas[name]
         left += width + 2 * SPACING
         row = max(row, height + 2 * SPACING)
     return areas, -(-(top + row) // ROUNDING) * ROUNDING
@@ -151,7 +198,7 @@ def painted_lights(colours, shape, unlit):
 
 
 def prepare_land(town, folder):
-    portrait = Image.open(TOWNS / town / "portrait-v1.webp").convert("RGB")
+    portrait = portrait_of(town)
     red, green, blue = np.moveaxis(np.array(portrait).astype(float), 2, 0)
     water = np.zeros_like(red)
     if town in WATER:
@@ -209,5 +256,7 @@ def prepare(town):
     print(town, height, sizes)
 
 
-for name in json.loads((TOWNS / "building-art.json").read_text()):
+every_town = [*json.loads((TOWNS / "building-art.json").read_text()), "goonk"]
+
+for name in sys.argv[1:] or every_town:
     prepare(name)

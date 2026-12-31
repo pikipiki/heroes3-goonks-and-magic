@@ -134,6 +134,7 @@ export function paintVerticalBattle(
           state,
           selected,
           planes,
+          ground: planes.ground,
           atlas,
           sprites,
           grid,

@@ -33,6 +33,7 @@ const RELIEF_FACTIONS: ReadonlySet<string> = new Set([
   'stronghold',
   'fortress',
   'conflux',
+  'goonk',
 ])
 const LAST_TOWN = 'heroes-goonk.relief-last-town'
 const FIRST_TOWN = 'castle'

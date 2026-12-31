@@ -1,0 +1,41 @@
+import type { TownScenery } from '../../contracts/town.types.mjs'
+
+export const GOONK_SCENERY: TownScenery = {
+  sites: {
+    guild: { middle: 195, foot: 405, scale: 2.1 },
+    fort: { middle: 505, foot: 412, scale: 1.2 },
+    dwelling7: { middle: 815, foot: 425, scale: 1.35 },
+    dwelling4: { middle: 205, foot: 672, scale: 1.35 },
+    dwelling5: { middle: 810, foot: 695, scale: 1.3 },
+    hall: { middle: 505, foot: 700, scale: 1.45 },
+    silo: { middle: 395, foot: 818, scale: 1.45 },
+    tavern: { middle: 200, foot: 915, scale: 1.5 },
+    shipyard: { middle: 805, foot: 945, scale: 1.2 },
+    market: { middle: 510, foot: 965, scale: 1.5 },
+    forge: { middle: 195, foot: 1130, scale: 1.6 },
+    dwelling2: { middle: 480, foot: 1160, scale: 1.5 },
+    dwelling6: { middle: 795, foot: 1165, scale: 1.15 },
+    stable: { middle: 170, foot: 1300, scale: 1.65 },
+    grail: { middle: 475, foot: 1335, scale: 1.9 },
+    dwelling8: { middle: 800, foot: 1372, scale: 0.95 },
+    lighthouse: { middle: 500, foot: 1470, scale: 1.7 },
+    dwelling3: { middle: 220, foot: 1475, scale: 1.45 },
+    dwelling1: { middle: 770, foot: 1525, scale: 1.2 },
+  },
+  lamps: {
+    hall: { x: 0.5, y: 0.2, reach: 240 },
+    fort: { x: 0.5, y: 0.2, reach: 190 },
+    tavern: { x: 0.5, y: 0.2, reach: 190 },
+    forge: { x: 0.5, y: 0.2, reach: 190 },
+    guild: { x: 0.5, y: 0.2, reach: 190 },
+    market: { x: 0.5, y: 0.2, reach: 190 },
+  },
+  smoke: { forge: { x: 0.6, y: 0.9 } },
+  air: {
+    skyColour: [0.2, 0.32, 0.72],
+    hazeColour: [0.6, 0.5, 0.66],
+    heat: 0,
+    openness: 1,
+    cloudTint: 0.3,
+  },
+}

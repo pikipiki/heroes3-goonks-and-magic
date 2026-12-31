@@ -3860,3 +3860,14 @@ Essayé dans un vrai combat sur le Mac avec le jeu construit localement :
 déplacement, attaque, éclair, zoom et combat automatique, sans erreur, 60
 images par seconde. Non essayé sur iPhone. Le précontrôle et le contrôle complet
 restent à passer. Prochaine action : contrôles GitHub, publication, ville Goonk.
+
+Ville Goonk en 3D : `prepare-sheets.py goonk` lit les dessins du mod
+(`mod/goonk/`) et le paysage `portrait-v2.webp`. Il retire le morceau d’un autre
+dessin resté au-dessus de la guilde des mages et de la demeure de niveau 7. Les
+19 emplacements sont dans `goonk-scenery.mts`. Essayée avec le vrai peintre de
+ville sur le Mac, pas encore dans une partie.
+
+Le premier précontrôle du combat ([52900292560](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/52900292560))
+a refusé deux modules sans couverture complète, `battle-vertical` et
+`battle-vertical-flat`. Les deux cas manquants sont testés. Prochaine action :
+refaire le précontrôle et le contrôle complet, puis publier.
