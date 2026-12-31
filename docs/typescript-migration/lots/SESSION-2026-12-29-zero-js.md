@@ -4891,5 +4891,6 @@ Quatre demandes de Franky du 31 décembre, 15 h 52 UTC.
 - Villes : chaque faction retrouve sa peinture détaillée, projetée sur un terrain en volume. Les plantes, stalactites et îlots en volume restent.
 - Vu dans de vrais combats en portrait et en paysage, dans un siège et dans les dix villes.
 - Vérifié sur le Mac : lint, types et 211 fichiers de tests. Les modules du lot sont couverts en entier.
-- Reste : contrôle complet sur GitHub, publication, essai sur l'iPhone simulé.
+- [Contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53001217477) sur `00504eee0`, couverture épinglée.
+- Reste : publication, essai sur l'iPhone simulé.
 - `main` (`03d4c81de`) est réuni à la branche avant le contrôle complet. Il ne contenait rien de nouveau.
