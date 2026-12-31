@@ -3350,6 +3350,40 @@ Sur 19 demandes, 7 réponses enregistrées, une réservation sans reçu et
 après une heure d’expiration. Le groupe navigateur 03 attend la libération
 et le bilan du groupe 02. Ne toucher ni aux envois 3D ni au registre.
 
+## 31 décembre 2026 — 47 conversions après la qualification des 150
+
+Le lot est poussé et vérifié sur GitHub au commit 4ace1ff23e3cb5ef199761d5311fd7d279b8173b.
+Sur `migration/p08-p09-apres-qualification-150-261231`, quatre suites de
+scripts supplémentaires depuis `b7b958202` portent à 47 les conversions
+vérifiées depuis `3f782cffc`. Il reste **553 JavaScript actifs** dont
+37 sources, 64 outils, 442 tests et 10 prototypes. Aucune différence
+sur les 1 063 fichiers gelés par rapport à `24fab513d`.
+
+- Inventaire de compatibilité ERA, déduplication, préparation du jeu et
+  relais, contrôle des commentaires et mutations de fichiers. Les quatre
+  suites conservent leurs 15 cas et 88 assertions, vérifiés par cas.
+  La déclaration de déduplication réutilise le type du script source.
+- Sous Node, la liaison de statSync et lstatSync perdait les surcharges
+  de lecture. Le projet virtuel et le projet qualité utilisent désormais
+  le même contrat. Avant correction, le test négatif ne détectait pas
+  deux erreurs, un entier long affecté à un nombre et un résultat
+  potentiellement absent. Les deux erreurs sont désormais détectées.
+  Le candidat inchangé du contrôle des commentaires passe après ce
+  correctif partagé, sans nouvelle demande à DeepSeek.
+- Les neuf suites ciblées passent (106 cas). Typage strict, format,
+  lint indexé, diagnostics de style hérités, inventaire et contrôle des
+  47 renommages passent. Les textes natifs et le cadrage des créatures
+  restent différés, la fonction de test formatée atteint 84 lignes sur 80.
+
+La première correction du groupe navigateur 04 (`52922431181`) a fini
+avec 11 propositions et 6 refus. Aucune présélection supplémentaire.
+Suivre la seconde correction `52925948493` lancée automatiquement à
+08 h 46 puis le groupe 05. Quatre parcours JavaScript du groupe 05
+ont passé Chromium et WebKit avec 8 280 appels Playwright relevés.
+Ne pas doubler les envois. Continuer P08/P09 sans toucher à la 3D,
+au registre ni aux workflows. Les références de couverture Pages restent
+à résoudre avant la publication des 150 conversions et du correctif OPFS.
+
 ## 31 décembre 2026 — 43 conversions après la qualification des 150
 
 Le lot est poussé et vérifié sur GitHub au commit b7b95820256ffdaa677c5a6639f09eb7385acf59.
