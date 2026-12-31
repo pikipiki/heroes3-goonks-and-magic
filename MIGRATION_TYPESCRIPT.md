@@ -18,10 +18,10 @@ avec le paquet 18260904642 et le pilote du commit publié.
 
 ## Préparation en cours
 
-Sur `migration/p08-p09-apres-148-261230`, 122 conversions laissent
-628 fichiers actifs. Les 64 suites Vitest conservent 348 cas et
-1 870 assertions. Onze outils de test partagés sont aussi convertis.
-Les vingt suites Node conservent 75 cas et 7 632 assertions lors des comparaisons initiales.
+Sur `migration/p08-p09-apres-148-261230`, 127 conversions laissent
+623 fichiers actifs. Les 66 suites Vitest conservent 357 cas et
+1 970 assertions. Onze outils de test partagés sont aussi convertis.
+Les vingt-trois suites Node conservent 78 cas et 7 892 assertions lors des comparaisons initiales.
 Les six premiers modules navigateur conservent 60 scénarios
 de la matrice et 16 comparaisons de châteaux. Les 32 exécutions
 de sélection de château conservent les 768 assertions Playwright,
@@ -48,11 +48,12 @@ deux sur Chromium. Les cinq outils suivants couvrent la mémoire
 500 assertions), les déclarations visuelles et la stabilité (21 cas,
 107 assertions). Les six comparateurs et trois modules associés ont
 une couverture locale complète sur les quatre mesures. Les 37 nouveaux
-cas s’ajoutent aux 803 tests Vitest ciblés. Avec les 22 tests de validation JSON, ces 862 tests,
+cas s’ajoutent aux 803 tests Vitest ciblés. Avec les 24 tests de validation JSON et les deux suites de traduction,
+ces 873 tests,
 les compilations strictes, le lint et le transfert de style
 passent. Poursuivre les anciens tests. La 3D reste chez Claude.
 
-Reprendre au commit `8c080730a` de la branche de préparation.
+Reprendre au commit `f8a4b34b2` de la branche de préparation.
 
 La qualification OPFS 52874274741 est verte sur 03c3d3b81 après
 rejeu des seules tâches en échec. La couverture Pages compare encore
@@ -62,8 +63,9 @@ main ni intervenir dans la 3D tant que ces restrictions s’appliquent.
 DeepSeek Node 01 a fini avec zéro sur vingt, envois 52867967152,
 52871640573 et 52874760703 enregistrés. Les deux corrections sont
 épuisées. Ne pas renvoyer les mêmes fichiers. Le pilote attend au plus
-80 minutes avec relecture du registre chaque minute. Étendre les
-contrats JSON aux vingt refus du pilote sans nouvel envoi.
+80 minutes avec relecture du registre chaque minute. Pour les tests
+navigateur, vérifier 52881269789 et les corrections du premier groupe
+avant tout autre départ. Le deuxième groupe est préparé.
 
 ## Reprise immédiate de P09
 
