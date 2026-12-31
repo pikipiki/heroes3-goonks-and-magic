@@ -56,6 +56,38 @@ Node et 7 912 assertions Playwright sur Chromium et WebKit. Les sept suites de c
 d’échange de héros conservent 44 cas et 267 assertions. Cinq suites de notifications
 conservent leurs 19 cas et 262 assertions.
 
+## 31 décembre 2026 — sauvegardes et réglages de migration
+
+Le lot est poussé et vérifié sur GitHub au commit 048ea9d5891e5c12eda480ec03ccbe89f000f5a4.
+Sur `migration/p08-p09-apres-qualification-150-261231`, 60 conversions
+sont vérifiées depuis `3f782cffc`. Il reste **540 JavaScript actifs** dont
+37 sources, 62 outils, 431 tests et 10 prototypes. Les 1 063 fichiers
+gelés restent identiques à `24fab513d`.
+
+- Le test de sauvegarde conserve 9 cas et 29 assertions. Le validateur
+  reconnaît le contrôle de présence d’un écouteur dans une vérification
+  Vitest qui exige une exécution sans exception. Les deux modules de
+  contrôle ont 100 % de couverture sur les quatre mesures.
+- Les annotations des sauvegardes conservent le code émis et les traces de
+  30 cas avec 92 assertions. Le total de structure reste constant et les
+  retours sans type diminuent de six. TypeScript strict, lint, format,
+  inventaire et 680 tests de 57 suites passent localement.
+- Pour Codex, la consigne est désormais 6.3 Astra, effort moyen.
+  Avant de préparer un prochain groupe DeepSeek, recalculer les diagnostics
+  sur la branche qui contient les derniers contrats. Sur navigateur 05,
+  cinq refus initiaux citent les contrats pngjs ou waitForMap déjà corrigés.
+  Le rejeu local de 65 offres refusées des groupes 03 à 05 ne suffit pas
+  à en valider de nouvelles. Ne pas les renvoyer.
+- Première correction navigateur 05 (`52933297603`), 11 propositions et
+  une présélection sur 20. Le parcours des options WoG échouait déjà
+  en JavaScript. Refaire le contrôle avec les imports actuels et résoudre
+  ce blocage avant intégration. Deuxième correction `52936666108` pour
+  les 19 autres. Outils 06 attend la fin du groupe.
+
+Les 60 conversions ne sont pas publiées. Les 150 et le correctif OPFS
+attendent les références de couverture Pages. Préserver les workflows,
+le registre et la branche 3D.
+
 ## 31 décembre 2026 — démarrage du moteur et contrats navigateur
 
 Le lot est poussé et vérifié sur GitHub au commit 92e8f6dcb1c1ecc49aff9cd5a29963962474a6b2.
@@ -1600,6 +1632,8 @@ Franky a approuvé ces décisions le 24 décembre. Elles précisent l’ordre ci
 Chaque phase devient plusieurs lots, par exemple `P06-01`. Les dépendances sont des portes de validation ; le temps passé et le nombre de fichiers renommés ne prouvent pas l’achèvement d’une phase.
 
 ## Estimation de durée, modèles et effort par phase
+
+Pour toutes les tâches de migration confiées à Codex, utiliser **6.3 Astra, effort moyen**. Les réglages de DeepSeek Flash et de Claude restent distincts.
 
 La [fourchette du 4 décembre](https://github.com/pikipiki/heroes3-goonks-and-magic/blob/69f5ec1c270787cb3d78c8314d3d1a31505d3bbd/MIGRATION_TYPESCRIPT.md#estimation-de-durée-modèles-et-effort-par-phase) de 125 à 280 heures d’agent incluait le backend et les commentaires. Elle précède les nouveaux parcours. Refaire le calcul après trois lots vérifiés puis le pilote P02, en séparant travail, revue, CI et attentes de quota. Les [réglages et mesures proposés](docs/typescript-migration/coordination.md) se fondent sur le risque de chaque lot.
 

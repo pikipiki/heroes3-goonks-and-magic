@@ -18,13 +18,13 @@ Le [point d’entrée](../../MIGRATION_TYPESCRIPT.md) choisit le lot. Le [protoc
 
 ## Réglages de départ
 
-| Besoin | Premier choix | Quand augmenter l’effort |
+| Besoin | Premier choix | Point de vigilance |
 | --- | --- | --- |
-| Délimiter le lot, examiner le diff, suivre la CI | Codex avec Sol Medium | High si plusieurs chemins dépendent d’un même contrat |
+| Délimiter le lot, examiner le diff, suivre la CI | Codex avec 6.3 Astra, effort moyen | Vérifier ensemble les chemins qui dépendent du même contrat |
 | Tests de cas connus, tableaux de données et erreurs répétitives | OpenCode avec DeepSeek Flash `low` si disponible | `high` si les branches ont des effets différents. En cas d’ambiguïté sur le comportement attendu, rendre la main |
-| Registre de couverture, dépendances de build et pilote ESM | Codex High | Astra si disponible pour isoler un problème transversal |
+| Registre de couverture, dépendances de build et pilote ESM | Codex avec 6.3 Astra, effort moyen | Isoler le problème transversal avant de modifier le contrat |
 | Revue indépendante de contrats natifs, OPFS, reprise et état React | Claude Code avec Opus 5.6 `high` | `medium` suffit pour un diff local. `xhigh` seulement sur un cas réduit encore inexpliqué |
-| Après G0 à G5, fonctions pures déjà caractérisées | DeepSeek Flash ou Sol Medium, un seul des deux | Changer d’outil si les corrections coûtent plus que la première passe |
+| Après G0 à G5, fonctions pures déjà caractérisées | DeepSeek Flash ou Codex avec 6.3 Astra, effort moyen, un seul des deux | Changer d’outil si les corrections coûtent plus que la première passe |
 
 Commencer avec les abonnements disponibles. Une tâche déjà terminée dans un quota inclus ne justifie pas un second appel payant. Pour le pilote P08/P09 autorisé le 29 décembre, le registre compte les usages sans plafond de dépenses ni nombre global d’envois. Il limite les envois simultanés à huit et les corrections à deux par fichier. Les appels s’arrêtent sur indisponibilité du fournisseur et le chantier se poursuit directement.
 
