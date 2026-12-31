@@ -15,9 +15,14 @@ import {
   visitBaseGame,
 } from '../../scripts/base-game.mjs'
 
-const temporaryDirs = []
+import { required } from '../../src/browser/required-value.mts'
+import { requireFixture } from './node-fixture.mts'
 
-function makeTempDir() {
+import type { PackingBatch } from './scripts-assets-and-packs.test.types.mts'
+
+const temporaryDirs: string[] = []
+
+function makeTempDir(): string {
   const dir = nodeFs.mkdtempSync(
     path.join(nodeOs.tmpdir(), 'goonk-assets-test-'),
   )
@@ -27,13 +32,16 @@ function makeTempDir() {
   return dir
 }
 
-function sha256(bytes) {
+function sha256(bytes: Buffer): string {
   return crypto.createHash('sha256').update(bytes).digest('hex')
 }
 
 afterEach(() => {
   while (temporaryDirs.length) {
-    nodeFs.rmSync(temporaryDirs.pop(), { recursive: true, force: true })
+    nodeFs.rmSync(required(temporaryDirs.pop(), 'temporary directory'), {
+      recursive: true,
+      force: true,
+    })
   }
 })
 
@@ -66,7 +74,10 @@ it('describes files with caching and builds asset manifests', () => {
     'Maps/sub/map 1.vmap',
     'Mods/m.json',
   ])
-  expect(fullManifest.files[1].url).toContain('map%201.vmap')
+
+  const mapFile = required(fullManifest.files[1], 'map file')
+
+  expect(mapFile.url).toContain('map%201.vmap')
 
   const modOnly = makeManifest(dir, { includeBase: false })
 
@@ -81,7 +92,7 @@ it('deduplicates identical asset URLs and packs small mod assets into shared bat
   const bodyB = Buffer.from('other-bytes')
   const hashA = sha256(bodyA)
   const hashB = sha256(bodyB)
-  const files = [
+  const files: PackingBatch = [
     { path: 'Mods/no-hash.txt', size: 1, url: '/u0', chunks: [{}] },
     {
       path: 'Mods/a1.json',
@@ -125,7 +136,7 @@ it('deduplicates identical asset URLs and packs small mod assets into shared bat
   expect(deduped).toEqual({ filesShared: 1, bytesShared: bodyA.length })
   expect(files[2].url).toBe('/u1')
 
-  const written = new Map()
+  const written = new Map<string, Buffer>()
   const packCount = packSmallAssets(
     files,
     (file) => (file.hash === hashA ? bodyA : bodyB),
@@ -191,7 +202,7 @@ it('packs, reads, visits and unpacks base game chunks while detecting corruption
     false,
   )
 
-  const seenChunks = []
+  const seenChunks: [string, number][] = []
 
   visitBaseGame(packed, (file, chunk) =>
     seenChunks.push([file.path, chunk.size]),
@@ -267,6 +278,13 @@ it('detects missing base files, invalid manifests and corrupted chunks', () => {
 
   expect(() => readBaseGame(badManifestDir)).toThrow(/incomplètes/)
 
+  if (
+    manifest.files[0] === undefined ||
+    manifest.files[0].chunks[0] === undefined
+  ) {
+    throw new Error('Missing first chunk')
+  }
+
   const chunkHash = manifest.files[0].chunks[0].hash
   const originalChunk = nodeFs.readFileSync(
     path.join(packed, 'chunks', `${chunkHash}.bin`),
@@ -288,8 +306,9 @@ it('detects missing base files, invalid manifests and corrupted chunks', () => {
     originalChunk,
   )
 
-  const tampered = JSON.parse(
-    nodeFs.readFileSync(path.join(packed, 'manifest.json'), 'utf8'),
+  const tampered = requireFixture(
+    JSON.parse(nodeFs.readFileSync(path.join(packed, 'manifest.json'), 'utf8')),
+    'packedManifest',
   )
 
   tampered.files[0].hash = '0'.repeat(64)

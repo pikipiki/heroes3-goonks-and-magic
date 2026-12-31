@@ -105,8 +105,8 @@ it('ties each witness proof to every file it imports, in any folder', () => {
 
   const { sources } = registry.witnesses.find(({ name }) => name === 'lists')
 
-  expect(sources).toContain('tests/quality/storybook-pixels.mjs')
-  expect(sources).toContain('tests/quality/visual/pixel-tolerance.mjs')
+  expect(sources).toContain('tests/quality/storybook-pixels.mts')
+  expect(sources).toContain('tests/quality/visual/pixel-tolerance.mts')
 })
 
 it('ties each Pages comparison to its comparator and its declared suite', () => {

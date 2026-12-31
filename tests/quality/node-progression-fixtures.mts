@@ -118,6 +118,10 @@ const DEFINITIONS = z.record(
 )
 
 export const PROGRESSION_FIXTURES = {
+  progressionManifest: z.object({
+    objects: NAMES,
+    french: z.object({ translations: NAMES }),
+  }),
   redBonesDragon: z.object({
     redBonesDragon: z.object({
       abilities: z.object({ ab1: z.object({ icon: z.unknown().optional() }) }),

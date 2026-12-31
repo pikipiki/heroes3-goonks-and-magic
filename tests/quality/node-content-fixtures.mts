@@ -203,6 +203,9 @@ const ANIMATED_CREATURE = z.object({
 })
 
 export const CONTENT_FIXTURES = {
+  packedManifest: z.object({
+    files: z.tuple([z.object({ hash: z.string() })]).rest(z.unknown()),
+  }),
   animatedCreatures: z.record(z.string(), ANIMATED_CREATURE),
   portraitAudit: z.object({ rosters: z.array(ROSTER_FAMILY) }),
   portraitTowns: z.record(z.string(), TOWN_ROSTER),

@@ -3,7 +3,7 @@ import { extname, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium, webkit } from 'playwright'
 import { PNG } from 'pngjs'
-import { compareStorybookPixels } from './storybook-pixels.mjs'
+import { compareStorybookPixels } from './storybook-pixels.mts'
 import { visualExitCode } from './visual-changes.mts'
 import { launchForCapture } from '../../work/browser-tests/stable-capture.mjs'
 

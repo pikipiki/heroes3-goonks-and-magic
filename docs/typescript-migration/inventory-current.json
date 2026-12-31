@@ -11583,7 +11583,7 @@
   },
   "src/scripts/assets.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/scripts-assets-and-packs.test.mjs",
+    "evidence": "tests/quality/scripts-assets-and-packs.test.mts",
     "owner": "tooling",
     "role": "active_tool"
   },
@@ -11595,7 +11595,7 @@
   },
   "src/scripts/base-game.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/scripts-assets-and-packs.test.mjs",
+    "evidence": "tests/quality/scripts-assets-and-packs.test.mts",
     "owner": "tooling",
     "role": "active_tool"
   },
@@ -11619,7 +11619,7 @@
   },
   "src/scripts/cpp-comment-ratchet.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/scripts-assets-and-packs.test.mjs",
+    "evidence": "tests/quality/scripts-assets-and-packs.test.mts",
     "owner": "tooling",
     "role": "active_tool"
   },
@@ -11631,7 +11631,7 @@
   },
   "src/scripts/cpp-coverage-ratchet.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/scripts-assets-and-packs.test.mjs",
+    "evidence": "tests/quality/scripts-assets-and-packs.test.mts",
     "owner": "tooling",
     "role": "active_tool"
   },
@@ -14514,11 +14514,6 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/scripts-assets-and-packs.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
   "tests/quality/scripts-build-site-100.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
@@ -14541,11 +14536,6 @@
     "javascriptPredecessor": "tests/quality/scripts-era-bridge-sulfide-source.test.mjs"
   },
   "tests/quality/scripts-era-reports-100.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
-    "owner": "quality",
-    "role": "active_test"
-  },
-  "tests/quality/scripts-goonk-and-native-texts-100.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -14703,12 +14693,6 @@
     "owner": "migration",
     "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
     "javascriptPredecessor": "tests/quality/storybook-config-contract.test.mjs"
-  },
-  "tests/quality/storybook-pixels.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/compare-army-upgrade-quotes.mjs:9 (import); tests/quality/compare-hosted-library.mjs:9 (import); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_tool"
   },
   "tests/quality/structure-rules.mts": {
     "control": "vitest",
@@ -15146,12 +15130,6 @@
   "tests/quality/visual/matrix-report.mjs": {
     "control": "vitest",
     "evidence": "tests/quality/compare-screen-matrix.mjs:13 (import); tests/quality/visual-matrix-report.test.mjs:13 (import); classification evidence, execution proof separate",
-    "owner": "quality",
-    "role": "active_tool"
-  },
-  "tests/quality/visual/pixel-tolerance.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/storybook-pixels.mjs:2 (import); tests/quality/visual-pixel-tolerance.test.mjs:10 (import); classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_tool"
   },
@@ -23138,6 +23116,11 @@
     "owner": "quality",
     "evidence": "Vérifie l’ordre des initialisations et le maintien des assertions lorsqu’une garde sépare deux constantes."
   },
+  "tests/quality/node-argument-guards.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Contrôle la lecture directe de process.argv et refuse les sources ambiguës ou masquées."
+  },
   "tests/quality/migration-guard-first-value.test.mts": {
     "role": "active_test",
     "owner": "quality",
@@ -25266,6 +25249,56 @@
       "candidateSha256": "c1d0b9876887c5c85841f63f8711d1bb793c5ed8242043ff5594a529e3682021",
       "tests": 4,
       "assertionTraceSha256": "24061b791f5f19f448b8fd195a26efb12056e834f47c741792bc0a1277c33595"
+    }
+  },
+  "tests/quality/scripts-assets-and-packs.test.mts": {
+    "evidence": "Rejeu Vitest avec 4 cas et 25 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scripts-assets-and-packs.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "00226d80b9da80eabd32aa6691e467dd68d2861c215c129a5627a72937329870",
+      "candidateSha256": "b1a6cd8476beabd6337aa094883614ec56e007f7ba29a5589834650e5d54206b",
+      "tests": 4,
+      "assertionTraceSha256": "ea97fb65776981bc1059ed48e875c9ad7ae8fa10f9167becb0945cc4e05ed323"
+    }
+  },
+  "tests/quality/scripts-goonk-and-native-texts-100.test.mts": {
+    "evidence": "Rejeu Vitest avec 3 cas et 9 assertions identiques.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scripts-goonk-and-native-texts-100.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "4290867d81ed6e13f04f88b223f7c90e86a1268bfd894edaeab647aefc988594",
+      "candidateSha256": "4d81a3089894a72039f8cfd85ec52d243b5c304936267996d1a247358e58aead",
+      "tests": 3,
+      "assertionTraceSha256": "fec39a7f4877e2b4b3dd3cc9f29c4fc8eb927a63aeb74239d3bb14423f692f18"
+    }
+  },
+  "tests/quality/storybook-pixels.mts": {
+    "control": "vitest",
+    "evidence": "54 tests, 914 assertions identiques et 512 comparaisons PNG identiques octet par octet. Couverture Vitest complète.",
+    "owner": "quality",
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/storybook-pixels.mjs",
+    "guardedReplay": {
+      "originalSha256": "e92ce622013353afd9c18064f891a4149983fa912bb2afb961a194096930a654",
+      "candidateSha256": "a1061f14f356be332c97c719389dcb07ffe47b2232f82a875990d9ed4192b2f4",
+      "tests": 54,
+      "assertionTraceSha256": "1e822fd348fc7f369e8d9fd884c9cb62bdb08de69430e9dc3475233fecf5adaa"
+    }
+  },
+  "tests/quality/visual/pixel-tolerance.mts": {
+    "control": "vitest",
+    "evidence": "54 tests, 914 assertions identiques et 512 comparaisons PNG identiques octet par octet. Couverture Vitest complète.",
+    "owner": "quality",
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/visual/pixel-tolerance.mjs",
+    "guardedReplay": {
+      "originalSha256": "6e7d779f24ca50b6e2afc09c76582b56849969d44bcaf1d39b81d39ff72e955e",
+      "candidateSha256": "2422a0bf53a296a87f2452a7df9e6071d4feb7068383236736ce291eba82f697",
+      "tests": 54,
+      "assertionTraceSha256": "1e822fd348fc7f369e8d9fd884c9cb62bdb08de69430e9dc3475233fecf5adaa"
     }
   }
 }

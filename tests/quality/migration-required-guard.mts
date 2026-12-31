@@ -15,7 +15,10 @@ const ROOT_NODE_TEST = /^tests\/[a-z\d_.-]+\.test\.mts$/u
 const ROOT_REQUIRED_VALUE = '../src/browser/required-value.mts'
 const REQUIRED_VALUE = '../../src/browser/required-value.mts'
 const QUALITY_TEST = /^tests\/quality\/[a-z\d_.-]+\.test\.mts$/u
+const PIXEL_TOLERANCE = 'tests/quality/visual/pixel-tolerance.mts'
+const VISUAL_REQUIRED_VALUE = '../../../src/browser/required-value.mts'
 const REPLAYED_TOOLS = new Set([
+  PIXEL_TOLERANCE,
   'tests/quality/army-panel-fixtures.mts',
   'tests/quality/battle-player-fixtures.mts',
   'tests/quality/check-dom-css.mts',
@@ -32,6 +35,7 @@ const REPLAYED_TOOLS = new Set([
   'tests/quality/mobile-fixtures.mts',
   'tests/quality/mobile-user-fixtures.mts',
   'tests/quality/qualification-fixtures.mts',
+  'tests/quality/storybook-pixels.mts',
   'tests/quality/town-menu-player-fixtures.mts',
   'tests/quality/vitest.storybook.config.mts',
   'work/browser-tests/retry-browser-crash.mts',
@@ -164,7 +168,9 @@ function requiredValueEdits(
   }
 
   const rootScopedGuard = replayedScriptTool || rootNodeTest
-  const expectedSource = rootScopedGuard ? ROOT_REQUIRED_VALUE : REQUIRED_VALUE
+  const localSource =
+    target === PIXEL_TOLERANCE ? VISUAL_REQUIRED_VALUE : REQUIRED_VALUE
+  const expectedSource = rootScopedGuard ? ROOT_REQUIRED_VALUE : localSource
   const imports = new Map<string, ImportDeclaration>()
   for (const statement of proposed.statements) {
     if (typescript.isImportDeclaration(statement)) {

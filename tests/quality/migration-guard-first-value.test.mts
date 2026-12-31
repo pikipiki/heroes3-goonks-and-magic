@@ -188,3 +188,22 @@ test('keeps activation with a checked control as the first assertion input', () 
   expect(guardedMigrationDifference(original, changed, target)).toBeDefined()
   expect(guardedMigrationDifference(original, inverted, target)).toBeDefined()
 })
+
+test.each([
+  ['tests/quality/storybook-pixels.mts', '../../', true],
+  ['tests/quality/visual/pixel-tolerance.mts', '../../../', true],
+  ['tests/quality/visual/pixel-tolerance.mts', '../../', false],
+  ['tests/quality/storybook-pixels.mts', '../../../', false],
+  ['tests/quality/visual/unknown.mts', '../../../', false],
+])('checks the guard import for %s from %s', (target, prefix, allowed) => {
+  const original = 'const red = image.data[offset]'
+  const binding =
+    "import { required } from '" + prefix + "src/browser/required-value.mts'"
+  const guarded = binding + "\nconst red = required(image.data[offset], 'red')"
+  const changed = guarded.replace('[offset]', '[offset + 1]')
+
+  expect(
+    guardedMigrationDifference(original, guarded, target) === undefined,
+  ).toBe(allowed)
+  expect(guardedMigrationDifference(original, changed, target)).toBeDefined()
+})

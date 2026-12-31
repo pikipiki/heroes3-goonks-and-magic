@@ -4,12 +4,16 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, expect, it, vi } from 'vitest'
 
+import { required } from '../../src/browser/required-value.mts'
+import { requireFixture } from './node-fixture.mts'
+import type { PreviewFiles } from './scripts-goonk-and-native-texts-100.test.types.mts'
+
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
-const temporaryDirs = []
-const originalArgv = process.argv
+const temporaryDirs: string[] = []
+const originalArgv = requireFixture(process.argv, 'nodeArguments')
 const originalCwd = process.cwd()
 
-function makeTempDir(prefix) {
+function makeTempDir(prefix: string): string {
   const dir = nodeFs.mkdtempSync(path.join(nodeOs.tmpdir(), prefix))
 
   temporaryDirs.push(dir)
@@ -17,7 +21,11 @@ function makeTempDir(prefix) {
   return dir
 }
 
-function makeFakeRgbaBuffer(width, height, boxes) {
+function makeFakeRgbaBuffer(
+  width: number,
+  height: number,
+  boxes: readonly [number, number, number, number][],
+): Buffer {
   const data = Buffer.alloc(width * height * 4)
 
   for (const [left, top, right, bottom] of boxes) {
@@ -41,7 +49,10 @@ afterEach(() => {
   vi.restoreAllMocks()
 
   while (temporaryDirs.length) {
-    nodeFs.rmSync(temporaryDirs.pop(), { recursive: true, force: true })
+    nodeFs.rmSync(required(temporaryDirs.pop(), 'temporary directory'), {
+      recursive: true,
+      force: true,
+    })
   }
 })
 
@@ -71,8 +82,11 @@ it('covers build-goonk-progression on fresh and pre-populated mod manifests', as
   vi.resetModules()
   await import('../../scripts/build-goonk-progression.mjs')
 
-  const modJson = JSON.parse(
-    nodeFs.readFileSync(path.join(tmp, 'mod/goonk/mod.json'), 'utf8'),
+  const modJson = requireFixture(
+    JSON.parse(
+      nodeFs.readFileSync(path.join(tmp, 'mod/goonk/mod.json'), 'utf8'),
+    ),
+    'progressionManifest',
   )
 
   expect(modJson.objects).toContain('config/progression-objects.json')
@@ -83,7 +97,7 @@ it('covers build-goonk-progression on fresh and pre-populated mod manifests', as
 
 it('covers import-ui-native-texts with mocked JSON5, LOD archive, and config tables', async () => {
   const logSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
-  const writes = new Map()
+  const writes = new Map<string, string>()
 
   vi.resetModules()
   vi.doMock('node:module', () => ({
@@ -91,7 +105,7 @@ it('covers import-ui-native-texts with mocked JSON5, LOD archive, and config tab
   }))
   vi.doMock('../../scripts/era-bridge/resources.mjs', () => ({
     readEraArchive: () => ({
-      extract: (name) => {
+      extract: (name: string) => {
         if (name === 'CRTRAITS.TXT') return Buffer.from('cr', 'latin1')
 
         if (name === 'HCTRAITS.TXT')
@@ -114,7 +128,7 @@ it('covers import-ui-native-texts with mocked JSON5, LOD archive, and config tab
   }))
   vi.doMock('node:fs', () => ({
     default: {
-      readdirSync: (dir) => {
+      readdirSync: (dir: unknown) => {
         const text = String(dir)
 
         if (text.endsWith('config/creatures'))
@@ -122,7 +136,7 @@ it('covers import-ui-native-texts with mocked JSON5, LOD archive, and config tab
 
         return ['spells.json', 'skip.txt']
       },
-      readFileSync: (file) => {
+      readFileSync: (file: unknown) => {
         const text = String(file)
 
         if (text.endsWith('i18n-dictionary.json'))
@@ -162,7 +176,8 @@ it('covers import-ui-native-texts with mocked JSON5, LOD archive, and config tab
 
         return Buffer.from('lod')
       },
-      writeFileSync: (target, body) => writes.set(String(target), body),
+      writeFileSync: (target: unknown, body: string) =>
+        writes.set(String(target), body),
     },
   }))
 
@@ -182,7 +197,7 @@ it('covers build-goonk-preview-focus bodyBounds, caching, baseline shift, error,
   )
 
   const runFocus = async ({ emptyImage = false, asCli = false } = {}) => {
-    const writes = []
+    const writes: [string, string][] = []
     const imgData = emptyImage
       ? makeFakeRgbaBuffer(6, 6, [])
       : makeFakeRgbaBuffer(6, 6, [
@@ -205,7 +220,7 @@ it('covers build-goonk-preview-focus bodyBounds, caching, baseline shift, error,
     vi.doMock('node:module', () => ({
       createRequire: () => () => fakeSharp,
     }))
-    vi.doMock('node:fs', () => ({
+    vi.doMock('node:fs', (): PreviewFiles => ({
       default: {
         readFileSync: (file) => {
           const text = String(file)
@@ -254,7 +269,9 @@ it('covers build-goonk-preview-focus bodyBounds, caching, baseline shift, error,
   const { mod, writes } = await runFocus()
   const focus = await mod.buildGoonkPreviewFocus()
 
-  expect(focus['GOONK/UNIT1'].origin).toEqual([10, 10])
+  const firstFocus = required(focus['GOONK/UNIT1'], 'first unit')
+
+  expect(firstFocus.origin).toEqual([10, 10])
   expect(focus['GOONK/UNIT2']).toBeDefined()
   expect(writes).toHaveLength(1)
 

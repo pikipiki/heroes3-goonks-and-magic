@@ -12,7 +12,7 @@ import {
 } from 'node:fs'
 import { join } from 'node:path'
 import { PNG } from 'pngjs'
-import { compareStorybookPixels } from '../storybook-pixels.mjs'
+import { compareStorybookPixels } from '../storybook-pixels.mts'
 import {
   lockRun,
   nextJob,

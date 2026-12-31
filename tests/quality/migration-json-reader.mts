@@ -114,7 +114,69 @@ function readsCompiler(
   })
 }
 
+function readsNodeArguments(call: RequiredCall): boolean {
+  const declaration = call.parent
+  if (
+    !typescript.isVariableDeclaration(declaration) ||
+    declaration.initializer !== call
+  ) {
+    return false
+  }
+
+  if (!typescript.isIdentifier(declaration.name)) {
+    return false
+  }
+
+  const list = declaration.parent
+  if (
+    !typescript.isVariableDeclarationList(list) ||
+    list.declarations.length !== 1
+  ) {
+    return false
+  }
+
+  if (
+    !(list.flags & typescript.NodeFlags.Const) ||
+    !typescript.isVariableStatement(list.parent)
+  ) {
+    return false
+  }
+
+  if (!typescript.isSourceFile(list.parent.parent)) {
+    return false
+  }
+
+  const [value] = call.arguments
+  if (
+    !typescript.isPropertyAccessExpression(value) ||
+    typescript.isOptionalChain(value)
+  ) {
+    return false
+  }
+
+  if (
+    value.name.text !== 'argv' ||
+    !typescript.isIdentifier(value.expression)
+  ) {
+    return false
+  }
+
+  if (value.expression.text !== 'process') {
+    return false
+  }
+
+  return identifiers(call.getSourceFile(), 'process').every(
+    (name) =>
+      typescript.isPropertyAccessExpression(name.parent) &&
+      name.parent.expression === name,
+  )
+}
+
 export function parsedFixture(call: RequiredCall): boolean {
+  if (call.arguments[1].text === 'nodeArguments') {
+    return readsNodeArguments(call)
+  }
+
   const [value] = call.arguments
   if (
     !typescript.isCallExpression(value) ||

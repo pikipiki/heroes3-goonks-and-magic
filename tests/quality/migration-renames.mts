@@ -177,9 +177,11 @@ export function verifiedMigrationRenames(
       original ===
         'tools/migration-harness/child-coverage-merge/eslint-config-alias.mjs' ||
       original === 'tests/quality/restrict-identifier.mjs' ||
+      original === 'tests/quality/storybook-pixels.mjs' ||
       original === 'tests/quality/vitest.storybook.config.mjs' ||
       original === 'tests/quality/check-dom-css.mjs' ||
       original === 'tests/quality/check-format.mjs' ||
+      original === 'tests/quality/visual/pixel-tolerance.mjs' ||
       original === 'tests/quality/visual/stability.mjs' ||
       original === 'work/browser-tests/retry-browser-crash.mjs'
     const testedTool = role === 'active_tool' && supportedTool

@@ -239,6 +239,7 @@ const TILE_PROOF = MAP_VALIDATION.extend({
   regressions: z.record(z.string(), REPORT),
 })
 const FIXTURES = {
+  nodeArguments: z.tuple([z.string()]).rest(z.string()),
   ...CAMPAIGN_FIXTURES,
   ...CONTENT_FIXTURES,
   ...PROGRESSION_FIXTURES,

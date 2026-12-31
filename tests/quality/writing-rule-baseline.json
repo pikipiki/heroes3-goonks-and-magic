@@ -871,6 +871,10 @@
   "tests/quality/browser-modules.mts curly": 5,
   "tests/quality/native-fixtures/ci-local-contract.mts curly": 1,
   "tests/quality/restrict-identifier.mts curly": 4,
+  "tests/quality/storybook-pixels.mts goonk/constantNames": 3,
+  "tests/quality/storybook-pixels.mts curly": 1,
+  "tests/quality/visual/pixel-tolerance.mts goonk/constantNames": 3,
+  "tests/quality/visual/pixel-tolerance.mts curly": 7,
   "tests/quality/written-words.mts goonk/constantNames": 8,
   "tests/quality/written-words.mts curly": 7
 }
