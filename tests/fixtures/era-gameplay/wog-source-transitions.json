@@ -84,7 +84,7 @@
     "sourceBeforeTypePort": "6ad62006c59188dc6a77af5fd7fbb48973e0d33b0795489d1a86f2886ef1d604",
     "archivePriorSource": "212512d5e277a3657c7dd5a9adf0eb017d83075a79904d2c2bbaf118930ca718",
     "replacementSources": {
-      "scripts/prepare-web.mts": "2f9f2e5de02510f975613c74a570b182b5b08496672315c8c4b263e2741de710"
+      "scripts/prepare-web.mts": "5ef04a95b0ee79d9fba65b317ab667c74953677f6ce0ecb187a21acc5f8a4b1f"
     }
   },
   "tests/era-campaign-locals.test.mjs": {

@@ -16,6 +16,7 @@ import type {
 	OpfsReadPart,
 	OpfsReadResult,
 	OpfsWorker,
+	OpfsWriteBytes,
 	OpfsWritePart,
 	ResultReader,
 	StorageEntries,
@@ -93,7 +94,7 @@ export function opfsWrite(
 	root: string,
 	path: string,
 	offset: number,
-	contents: Uint8Array<ArrayBuffer>,
+	contents: OpfsWriteBytes,
 	fileSize?: number,
 ): Promise<number> {
 	const timestamp = new Date()

@@ -1,5 +1,14 @@
 # Migration TypeScript et relais entre assistants
 
+## Correctif P07 du 31 décembre 2026
+
+Le scénario de portail a révélé 13 erreurs OPFS malgré un rechargement réussi.
+Le lot isolé sur `3a28e03be` accepte les octets signés du moteur, y compris
+les sous-tableaux. L’archive 0.4.338 garde le WebAssembly de 0.4.337.
+Le scénario Chromium repasse sans erreur, les trois ponts sont couverts à
+100 %. Précontrôle, qualification, Pages et Safari restent à confirmer.
+P08/P09 continue séparément sur `migration/p08-p09-apres-148-261230`.
+
 Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et après toute reprise de contexte. Il porte l’état courant de la migration de Heroes Goonk. Les conversations et mémoires propres aux outils ne remplacent pas cet état versionné.
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.

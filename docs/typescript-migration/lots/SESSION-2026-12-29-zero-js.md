@@ -1,5 +1,36 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 31 décembre 2026 — Écritures signées OPFS
+
+La console du parcours de portail signalait 13 rejets de tableaux Int8Array
+avec 0.4.337. Le nouveau cas échoue avant correction. Les deux workers
+réinterprètent désormais les octets sans copie avec le décalage et la taille
+de la vue. La lecture après écriture partielle confirme que les deux octets
+voisins restent intacts. Le contrôle des types invalides reste actif.
+
+La compilation native aboutit avec le Python 3.13 du SDK. Comparaison des
+dix fichiers de l’archive précédente et de la candidate 0.4.338 effectuée.
+Seuls opfs-worker.js et le worker intégré à vcmiclient.js changent.
+Le binaire recompilé différait de 214 octets. L’archive candidate conserve
+le WebAssembly publié, SHA-256 `38cd1686caaa1452e6fd1be6e9c55ed7b1280ba4d2d2257d20a872565502ce82`.
+Les tests vérifient les deux archives. Seul leur chemin diffère dans
+prepare-web.mts avant actualisation de son empreinte.
+
+- Chromium et WebKit valident le worker et la progression. Chromium valide
+  aussi le pont libopfs. Couverture complète des 1 045 lignes, 1 201
+  instructions, 261 fonctions et 591 branches.
+- Portail Chromium sur la recompilation et sur le paquet candidat, 34 points
+  de mana puis 35 au jour 2 avant et après rechargement. Sauvegarde retrouvée
+  puis supprimée. Zéro erreur d’écriture ou de synchronisation. L’essai
+  supplémentaire WebKit sur la version initiale bloquait au choix de carte.
+- Trois projets stricts, génération, lint et périmètre contrôlés. Les 43
+  suites Node liées aux empreintes donnent 104 succès et quatre cas ignorés
+  par leurs conditions existantes sur Mac. Les 1 063 archives restent intactes.
+
+Prochaine action sur le même commit, précontrôle public puis qualification,
+Pages et Safari. P08/P09 reste sur sa branche de préparation. Aucun changement
+du registre, des workflows ou de la branche 3D.
+
 Base `08b83da7`, vérifiée par Pages `52418512363` et Safari `52421150808`.
 Relais précédent `86d468bd`. La décision courante réintègre au périmètre le
 worker Pages maintenu par le projet et reprend le port mobile par morceaux.

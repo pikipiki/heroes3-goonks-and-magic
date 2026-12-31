@@ -6,7 +6,7 @@ import {
 } from './engine-archive-path.mts'
 import { listModAssets } from './mod-assets.mjs'
 
-const archive = 'outputs/vcmi-wasm-goonk-0.4.337-storage-bridges.tar.gz'
+const archive = 'outputs/vcmi-wasm-goonk-0.4.338-opfs-signed.tar.gz'
 if (engineArchivePath() !== archive) {
   throw new Error(
     'Review the engine archive selected by ' + ENGINE_PREPARER_PATH,
@@ -14,7 +14,7 @@ if (engineArchivePath() !== archive) {
 }
 
 const approvedSha =
-  'c5f379a60b8d5753f349373ed93f6267ffd4552c13b53f2601bdf29a380e6918'
+  '417172a26bbffe095893d0d9561e626543adef58a6bcf8b7cad9b7d5360b3394'
 if (!filesystem.lstatSync(archive).isFile())
   throw new Error('Invalid engine archive: ' + archive)
 const fingerprint = createHash('sha256')
