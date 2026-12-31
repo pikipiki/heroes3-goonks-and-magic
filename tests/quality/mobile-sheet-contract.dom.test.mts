@@ -4,11 +4,21 @@ import { afterEach, expect, it, vi } from 'vitest'
 const { connectMobileSheet } = await vi.importActual<
   typeof import('../../src/browser/mobile-sheet.mjs')
 >('../../web/mobile-sheet.mjs')
-const { mountMobileShell } = await vi.importActual<
+const { mountMobileShell: mountShell } = await vi.importActual<
   typeof import('../../src/browser/mobile-shell-mount.mjs')
 >('../../web/mobile-shell-mount.mjs')
 
+let shownShell: ReturnType<typeof mountShell> | undefined
+
+function mountMobileShell(): ReturnType<typeof mountShell> {
+  shownShell = mountShell()
+
+  return shownShell
+}
+
 afterEach(() => {
+  shownShell?.viewportAnchor.dispose()
+  shownShell = undefined
   vi.useRealTimers()
   document.body.replaceChildren()
 })

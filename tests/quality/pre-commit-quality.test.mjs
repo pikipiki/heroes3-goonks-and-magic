@@ -159,11 +159,12 @@ it('rejects new timers in staged React components and Node scripts', () => {
   expect(qualityCheck('check-staged-lint.mjs').status).toBe(0)
 })
 
-it('permits unchanged legacy timers and rejects a replacement at equal counts', () => {
+const legacyFile = 'web/legacy.mjs'
+
+function inheritTimer() {
   const config = pathToFileURL(
     join(checkout, 'tests/quality/eslint.config.mjs'),
   )
-  const file = 'web/legacy.mjs'
   const baseline = 'tests/quality/eslint-suppressions.json'
 
   write(
@@ -173,10 +174,10 @@ it('permits unchanged legacy timers and rejects a replacement at equal counts', 
   write('tests/quality/no-set-timeout.mjs', 'export default {}\n')
   write(baseline, '{"web/legacy.mjs":{"goonk/no-set-timeout":{"count":1}}}\n')
   write(
-    file,
+    legacyFile,
     'const schedulerName = "queueMicrotask"\nglobalThis[schedulerName](ready)\n\nsetTimeout(reportReady, 50)\n\nready()\n',
   )
-  command('add', file, baseline, 'tests/quality/no-set-timeout.mjs')
+  command('add', legacyFile, baseline, 'tests/quality/no-set-timeout.mjs')
   command(
     '-c',
     'user.name=Quality Test',
@@ -187,47 +188,58 @@ it('permits unchanged legacy timers and rejects a replacement at equal counts', 
     'Inherit a timer',
   )
 
-  const environment = {
-    ...process.env,
-    QUALITY_BASE: command('rev-parse', 'HEAD').toString().trim(),
-  }
+  const revision = command('rev-parse', 'HEAD').toString().trim()
+
+  return { ...process.env, QUALITY_BASE: revision }
+}
+
+it('permits an unchanged legacy timer', () => {
+  const environment = inheritTimer()
 
   write(
-    file,
+    legacyFile,
     'const schedulerName = "queueMicrotask"\nglobalThis[schedulerName](ready)\nsetTimeout(reportReady, 50)\n\nready()\n',
   )
-  command('add', file)
+  command('add', legacyFile)
 
   expect(qualityCheck('check-staged-lint.mjs').status).toBe(0)
   expect(qualityCheck('lint.mjs', environment).status).toBe(0)
+})
+
+it('rejects a replaced legacy timer at equal counts', () => {
+  const environment = inheritTimer()
 
   write(
-    file,
+    legacyFile,
     'const schedulerName = "queueMicrotask"\nglobalThis[schedulerName](ready)\n\nready()\nwindow["set" + "Timeout"](reload, 10)\n',
   )
-  command('add', file)
+  command('add', legacyFile)
 
   for (const result of [
     qualityCheck('check-staged-lint.mjs'),
     qualityCheck('lint.mjs', environment),
   ]) {
     expect(result.status).toBe(1)
-    expect(result.stderr).toContain(`${file}:5:`)
+    expect(result.stderr).toContain(`${legacyFile}:5:`)
     expect(result.stderr).toContain('(goonk/no-set-timeout)')
   }
+})
+
+it('rejects a legacy timer hidden behind a computed name', () => {
+  const environment = inheritTimer()
 
   write(
-    file,
+    legacyFile,
     'const schedulerName = "set" + "Timeout"\nglobalThis[schedulerName](ready)\n\nready()\n',
   )
-  command('add', file)
+  command('add', legacyFile)
 
   for (const result of [
     qualityCheck('check-staged-lint.mjs'),
     qualityCheck('lint.mjs', environment),
   ]) {
     expect(result.status).toBe(1)
-    expect(result.stderr).toContain(`${file}:2:`)
+    expect(result.stderr).toContain(`${legacyFile}:2:`)
     expect(result.stderr).toContain('(goonk/no-set-timeout)')
   }
 })

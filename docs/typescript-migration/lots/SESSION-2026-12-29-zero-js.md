@@ -3944,5 +3944,8 @@ paysage.
 - Essais dans de vraies parties sur le Mac : viser puis déplacer, sort, zoom,
   siège avec brèches, rotation dans les deux sens, qualité légère, 3D éteinte.
 - Contrôles locaux : style, types, tests et couverture des modules touchés.
+- Deux tests fragiles réparés : le contrôle des minuteurs hérités est coupé en
+  trois, et le test du panneau mobile arrête le suivi de l’écran à la fin. Ils
+  avaient bloqué la première publication des sièges, sans défaut du jeu.
 - Reste : contrôles GitHub, publication, essai sur un vrai téléphone.
 - Prochaine action : ouvrir la pull request et lancer le contrôle complet.
