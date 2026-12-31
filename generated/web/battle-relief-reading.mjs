@@ -21,15 +21,24 @@ function liveCanvas(picture, version) {
   const freshest = battlePixels(picture) ?? picture
   return { picture: freshest, version }
 }
-export function battlePicturesOf({ state, planes, atlas, atlasVersion }) {
+function lacksWalls(battleCells, siege) {
+  return !siege && battleCells.some(({ siegeWall }) => siegeWall)
+}
+export function battlePicturesOf(
+  { state, planes, atlas, atlasVersion },
+  siege,
+) {
   const { ground, background, effects, version } = planes
-  const isSiege = state.battleCells?.some(({ siegeWall }) => siegeWall) ?? false
+  if (lacksWalls(state.battleCells ?? [], siege)) {
+    return undefined
+  }
   if (!ground || !background) {
     return undefined
   }
-  if (isSiege || !(atlas instanceof HTMLCanvasElement)) {
+  if (!(atlas instanceof HTMLCanvasElement)) {
     return undefined
   }
+  const weekday = gameDate(state.day)?.weekday ?? MIDWEEK
   const landscape = liveCanvas(background, background)
   const obstacles = liveCanvas(ground, version)
   const creatures = liveCanvas(atlas, atlasVersion)
@@ -41,8 +50,7 @@ export function battlePicturesOf({ state, planes, atlas, atlasVersion }) {
     creatures,
     effects: shownEffects,
     effectPixels,
+    siege,
+    weekday,
   }
-}
-export function weekdayOf({ state }) {
-  return gameDate(state.day)?.weekday ?? MIDWEEK
 }

@@ -19,7 +19,7 @@ export function troopBox({ foot, area }, camera) {
   const bottom = upper + area.h * downScale
   return { left, right, top: upper, bottom, distance }
 }
-function covers(cover, hidden) {
+export function isCovering(cover, hidden) {
   const across =
     Math.min(cover.right, hidden.right) - Math.max(cover.left, hidden.left)
   const down =
@@ -29,17 +29,21 @@ function covers(cover, hidden) {
   const isInFront = cover.distance < hidden.distance
   return isInFront && isWide && isHigh
 }
+export function fadeOpacity(opacities, name, isHiding, elapsed) {
+  const share = 1 - Math.exp(-elapsed * FADE_SPEED)
+  const before = opacities.get(name) ?? 1
+  const opacity = before + ((isHiding ? FADED : 1) - before) * share
+  opacities.set(name, opacity)
+  return opacity
+}
 export function showTroops(troops, kept, camera, opacities, elapsed) {
   const boxes = new Map(troops.map((troop) => [troop, troopBox(troop, camera)]))
   const keptBoxes = [...boxes].filter(([{ name }]) => kept.includes(name))
-  const share = 1 - Math.exp(-elapsed * FADE_SPEED)
   const shown = [...boxes].map(([troop, shape]) => {
     const isKept = kept.includes(troop.name)
     const isHiding =
-      !isKept && keptBoxes.some(([, keptBox]) => covers(shape, keptBox))
-    const before = opacities.get(troop.name) ?? 1
-    const opacity = before + ((isHiding ? FADED : 1) - before) * share
-    opacities.set(troop.name, opacity)
+      !isKept && keptBoxes.some(([, keptBox]) => isCovering(shape, keptBox))
+    const opacity = fadeOpacity(opacities, troop.name, isHiding, elapsed)
     return { troop, opacity, distance: shape.distance }
   })
   return shown.sort((first, second) => second.distance - first.distance)

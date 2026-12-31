@@ -1,5 +1,6 @@
 import { battlePixels } from './engine/engine-pictures.mjs'
 import { gameDate } from './game-calendar.mjs'
+import type { BattleCell } from './battle-state.mjs'
 import type {
   BattleReliefPictures,
   BattleReliefSprite,
@@ -9,6 +10,7 @@ import type {
   BattleTroop,
   LivePicture,
 } from './relief/contracts/battle.types.mjs'
+import type { SiegeReading } from './relief/contracts/siege.types.mjs'
 
 const MIDWEEK = 3
 const TILES_PER_ROW = 8
@@ -40,23 +42,32 @@ function liveCanvas(picture: HTMLCanvasElement, version: unknown): LivePicture {
   return { picture: freshest, version }
 }
 
-export function battlePicturesOf({
-  state,
-  planes,
-  atlas,
-  atlasVersion,
-}: BattleReliefView): BattleReliefPictures | undefined {
+function lacksWalls(
+  battleCells: readonly BattleCell[],
+  siege: SiegeReading | undefined,
+): boolean {
+  return !siege && battleCells.some(({ siegeWall }) => siegeWall)
+}
+
+export function battlePicturesOf(
+  { state, planes, atlas, atlasVersion }: BattleReliefView,
+  siege: SiegeReading | undefined,
+): BattleReliefPictures | undefined {
   const { ground, background, effects, version } = planes
-  const isSiege = state.battleCells?.some(({ siegeWall }) => siegeWall) ?? false
+
+  if (lacksWalls(state.battleCells ?? [], siege)) {
+    return undefined
+  }
 
   if (!ground || !background) {
     return undefined
   }
 
-  if (isSiege || !(atlas instanceof HTMLCanvasElement)) {
+  if (!(atlas instanceof HTMLCanvasElement)) {
     return undefined
   }
 
+  const weekday = gameDate(state.day)?.weekday ?? MIDWEEK
   const landscape = liveCanvas(background, background)
   const obstacles = liveCanvas(ground, version)
   const creatures = liveCanvas(atlas, atlasVersion)
@@ -69,9 +80,7 @@ export function battlePicturesOf({
     creatures,
     effects: shownEffects,
     effectPixels,
+    siege,
+    weekday,
   }
-}
-
-export function weekdayOf({ state }: BattleReliefView): number {
-  return gameDate(state.day)?.weekday ?? MIDWEEK
 }

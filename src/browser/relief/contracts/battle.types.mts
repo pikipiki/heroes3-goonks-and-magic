@@ -1,3 +1,4 @@
+import type { SiegeReading } from './siege.types.mjs'
 import type { PixelSize, ReliefLeave } from './graphics.types.mjs'
 import type {
   CameraFrame,
@@ -33,6 +34,7 @@ export interface BattleReading {
   readonly creatures: LivePicture
   readonly effects: LivePicture | undefined
   readonly effectPixels: ImageData | undefined
+  readonly siege: SiegeReading | undefined
 }
 
 export interface ShownTroop {

@@ -16,7 +16,13 @@ export type BattleReliefMarks = (
 
 export type BattleReliefPictures = Pick<
   BattleReading,
-  'landscape' | 'obstacles' | 'creatures' | 'effects' | 'effectPixels'
+  | 'landscape'
+  | 'obstacles'
+  | 'creatures'
+  | 'effects'
+  | 'effectPixels'
+  | 'siege'
+  | 'weekday'
 >
 
 export interface BattleZoomView {

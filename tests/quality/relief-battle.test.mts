@@ -6,6 +6,7 @@ import {
   createPixels,
   createReading,
   PIKEMAN,
+  SIEGE_CELLS,
 } from './relief/battle-fixtures.mts'
 import {
   createFakeContext,
@@ -97,6 +98,25 @@ it('draws the field, the shadows, the troops and the spells', async () => {
   battle?.close()
 
   expect(page.isShown()).toBe(false)
+})
+
+it('draws the walls between the troops', async () => {
+  const { battle, page, named, change } = openBattle()
+  const picture = { picture: createPixels(8, 6, paintSpell), version: 5 }
+  const cells = SIEGE_CELLS
+
+  await vi.waitFor(() => {
+    expect(battle?.isReady()).toBe(true)
+  })
+  battle?.wake()
+  change(createReading({ kept: ['1', '3'], siege: { cells, picture } }))
+  page.advance(16, 16)
+
+  const counts = named('drawArraysInstanced').map((order) => order.at(-1))
+  const [walls] = counts
+
+  expect(counts).toEqual([walls, 1, 2, 1, walls, 2])
+  expect(walls).toBeGreaterThan(9)
 })
 
 it('gives up at once without 3D graphics', () => {
