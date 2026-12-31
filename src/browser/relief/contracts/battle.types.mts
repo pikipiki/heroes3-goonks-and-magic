@@ -45,9 +45,16 @@ export type LandKind =
   'grass' | 'dirt' | 'sand' | 'snow' | 'swamp' | 'rough' | 'cave' | 'lava'
 
 export interface BattleSight extends ScreenPoint {
-  readonly scale: number
+  readonly width: number
+  readonly facing: number
+  readonly pitch: number
   readonly turn: number
   readonly tilt: number
+}
+
+export interface BattleScreen extends PixelSize {
+  readonly windowWidth: number
+  readonly windowHeight: number
 }
 
 export interface BattleReading {
@@ -55,7 +62,7 @@ export interface BattleReading {
   readonly kept: readonly string[]
   readonly weekday: number
   readonly sight: BattleSight
-  readonly isWide: boolean
+  readonly screen: BattleScreen
   readonly landscape: LivePicture
   readonly obstacles: LivePicture
   readonly marks: LivePicture
@@ -73,10 +80,9 @@ export interface ShownTroop {
 }
 
 export interface BattleCameraView {
-  readonly aspect: number
+  readonly screen: BattleScreen
   readonly lean: ScreenPoint
   readonly sight: BattleSight
-  readonly isWide: boolean
   readonly isSiege: boolean
 }
 

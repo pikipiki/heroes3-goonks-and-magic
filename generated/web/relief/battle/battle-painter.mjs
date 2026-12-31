@@ -5,21 +5,26 @@ import {
 } from '../graphics/finish.mjs'
 import { createSceneSender } from '../graphics/scene-block.mjs'
 import { weekHour } from '../maths/week-hour.mjs'
+import { projectPoint } from '../maths/projection.mjs'
 import { battleCamera } from './battle-camera.mjs'
+import { dotVector } from '../nature/vectors.mjs'
 import { battleLightAt, spellLamps } from './battle-light.mjs'
 import { createBattlePasses } from './battle-passes.mjs'
 import { packTroops, showTroops } from './battle-troops.mjs'
 import { packPieces, showPieces } from './siege-drawing.mjs'
 import { isBehindWall, siegePieces } from './siege-pieces.mjs'
-import { isAboveWall, widePieces } from './siege-wide.mjs'
-const SHARP_HEIGHT = 0.45
+const FOCUS_HEIGHT = 30
 const SHARP_SPAN = 0.4
 const KEPT_HEIGHT = 34
 const KEPT_RADIUS = 46
-const RAYS_FROM = { x: 0.8, y: 1.2 }
+const RAYS = { spread: 0.8, height: 1.05 }
 function keptPlace({ foot }) {
   const place = [foot.x, KEPT_HEIGHT, foot.y]
   return { place, radius: KEPT_RADIUS }
+}
+function raysFrom({ right }, { towardsSun }) {
+  const across = 1 / 2 + dotVector(right, towardsSun) * RAYS.spread
+  return { x: across, y: RAYS.height }
 }
 export function createBattlePainter(graphics, { read, onCamera }) {
   const { context } = graphics
@@ -39,16 +44,13 @@ export function createBattlePainter(graphics, { read, onCamera }) {
     if (!targets || !reading) {
       return
     }
-    const { width, height } = context.canvas
-    const { sight, isWide, troops, kept } = reading
-    const aspect = width / height
+    const { sight, screen, troops, kept } = reading
     const isSiege = reading.siege !== undefined
     const kind = reading.land
     const camera = battleCamera({
-      aspect,
+      screen,
       lean: tilt,
       sight,
-      isWide,
       isSiege,
     })
     const light = battleLightAt(weekHour(reading.weekday), kind, isSiege)
@@ -56,22 +58,19 @@ export function createBattlePainter(graphics, { read, onCamera }) {
     const standing = [...troops, ...(reading.scenery?.pieces ?? [])]
     const shown = showTroops(standing, kept, camera, opacities, elapsed)
     const cells = reading.siege?.cells ?? []
-    const isBeyond = isWide ? isAboveWall : isBehindWall
-    const beyond = shown.filter(({ troop }) => isBeyond(troop.foot, cells))
+    const beyond = shown.filter(({ troop }) => isBehindWall(troop.foot, cells))
     const near = shown.filter((troop) => !beyond.includes(troop))
-    const hidden = troops.filter(({ foot }) => isBeyond(foot, cells))
-    const drawn = reading.siege?.drawn
-    const pieces = drawn ? widePieces(drawn) : siegePieces(cells)
-    const walls = reading.siege ? pieces : []
+    const hidden = troops.filter(({ foot }) => isBehindWall(foot, cells))
+    const walls = reading.siege ? siegePieces(cells) : []
     const fort = showPieces(walls, hidden, kept, camera, opacities, elapsed)
     const isHigh = quality === 'high'
     const fighting = troops.filter(({ name }) => kept.includes(name))
     const target = [sight.x, 0, sight.y]
+    const focus = projectPoint([sight.x, FOCUS_HEIGHT, sight.y], camera)
     const land = {
       target,
       kind,
       isSiege,
-      isWide,
       isHigh,
       camera,
       kept: fighting.map(keptPlace),
@@ -86,9 +85,9 @@ export function createBattlePainter(graphics, { read, onCamera }) {
     drawFinish(targets, {
       night: light.night,
       sunColour: light.sunColour,
-      sharpHeight: SHARP_HEIGHT,
+      sharpHeight: 1 - focus.y,
       sharpSpan: SHARP_SPAN,
-      raysFrom: RAYS_FROM,
+      raysFrom: raysFrom(camera, light),
     })
   }
   return { resize, paint }

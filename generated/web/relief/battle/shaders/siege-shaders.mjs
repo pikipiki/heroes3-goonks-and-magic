@@ -19,7 +19,6 @@ vec3 pointOf() {
   v_state = a_state;
   vec2 along = normalize(a_line.zw - a_line.xy);
   v_facing = isFlat ? vec3(0., 1., 0.) : vec3(-along.y, 0., along.x);
-  if (a_state.w > 3.5) return vec3(foot.x, 0., foot.y - height);
   return isFlat ? vec3(foot.x - height, .5, foot.y) : vec3(foot.x, height, foot.y);
 }
 `
@@ -73,7 +72,7 @@ float brokenAt() {
 }
 
 vec4 paintOf() {
-  bool isPicture = .5 > abs(v_state.w - 1.) || v_state.w > 3.5;
+  bool isPicture = .5 > abs(v_state.w - 1.);
   vec4 paint = v_state.w > 1.5 ? woodPaint() : wallPaint();
   paint = isPicture ? pictureAt(vec2(v_share.x, 1. - v_share.y)) : paint;
   float hole = texture(u_noise, v_share * .23 + .4).b;

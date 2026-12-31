@@ -18,7 +18,7 @@ import { drawMaterial } from '../../generated/web/relief/nature/material-picture
 import { createMaterialTexture } from '../../generated/web/relief/nature/material-texture.mjs'
 import { sunRows } from '../../generated/web/relief/nature/sun-picture.mjs'
 import { unitVector } from '../../generated/web/relief/nature/vectors.mjs'
-import { WHOLE } from './relief/battle-fixtures.mts'
+import { SCREEN, WHOLE } from './relief/battle-fixtures.mts'
 import { createFakeContext } from './relief/graphics-fixtures.mts'
 import { createPaper } from './relief/paper-fixtures.mts'
 
@@ -46,12 +46,11 @@ const NUMBERS_PER_POINT = BYTES_PER_POINT / 4
 const FORT = { left: 400, right: 1020 }
 const lightAt: (hour: number, land?: LandKind, isSiege?: boolean) => DayLight =
   battleLightAt
-const OPEN = { isSiege: false, isWide: false, share: 0.3 }
+const OPEN = { isSiege: false, share: 0.3 }
 const CAMERA = battleCamera({
-  aspect: 0.6,
+  screen: SCREEN,
   lean: { x: 0, y: 0 },
   sight: WHOLE,
-  isWide: false,
   isSiege: false,
 })
 
@@ -107,12 +106,10 @@ describe('the land around the battle', () => {
     expect(inside).toHaveLength(0)
   })
 
-  it('sows less grass when seen from above or on a small phone', () => {
+  it('sows less grass on a small phone', () => {
     const whole = landOf('grass', { share: 1 }).triangles.length
-    const wide = landOf('grass', { share: 1, isWide: true })
     const light = landOf('grass').triangles.length
 
-    expect(wide.triangles.length).not.toBe(whole)
     expect(light).toBeLessThan(whole)
   })
 
@@ -249,7 +246,6 @@ describe('the sun over the land', () => {
     const view = {
       kind: 'lava',
       isSiege: false,
-      isWide: false,
       isHigh: false,
       camera: CAMERA,
       target: [WHOLE.x, 0, WHOLE.y],

@@ -62,7 +62,7 @@ function createOpeningWait({ giveUp, resume }: BattleScenery): OpeningWait {
 }
 
 function readingOf(
-  { sprites, fighting, isWide }: BattleReliefView,
+  { sprites, fighting, width, height }: BattleReliefView,
   pictures: BattleReliefPictures,
   { marks, sight, duel, isFacingRight = true }: ShownAim,
   scenery: SceneryReading | undefined,
@@ -74,8 +74,10 @@ function readingOf(
     : { troops, kept }
 
   const land = landKindOf(scenery?.field)
+  const { innerWidth: windowWidth, innerHeight: windowHeight } = globalThis
+  const screen = { width, height, windowWidth, windowHeight }
 
-  return { ...pictures, ...shown, marks, sight, isWide, scenery, land }
+  return { ...pictures, ...shown, marks, sight, screen, scenery, land }
 }
 
 function createOpening(
@@ -155,7 +157,7 @@ export function createBattleRelief(load = loadBattles): BattleRelief {
   }
 
   function follow(view: BattleReliefView): BattleReliefFrame {
-    const pictures = battlePicturesOf(view, fort.read(view.state, view.isWide))
+    const pictures = battlePicturesOf(view, fort.read(view.state))
 
     if (!quality || !pictures) {
       host.rest()
@@ -169,7 +171,7 @@ export function createBattleRelief(load = loadBattles): BattleRelief {
 
     const aimed = watch.follow(view, pictures.siege)
 
-    reading = readingOf(view, pictures, aimed, scenery.read(view.isWide))
+    reading = readingOf(view, pictures, aimed, scenery.read())
     unseen = 0
     host.prepare(HOST_NAME, { quality, read })
     host.show(view.width, view.height)
@@ -180,7 +182,7 @@ export function createBattleRelief(load = loadBattles): BattleRelief {
     }
 
     wait.forget()
-    watch.approach(view, placement)
+    watch.observe(placement)
 
     return { view: 'relief', placement }
   }

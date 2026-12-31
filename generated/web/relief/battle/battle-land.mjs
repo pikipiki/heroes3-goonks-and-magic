@@ -6,7 +6,7 @@ import { drawGrass } from '../nature/low-plants.mjs'
 import { LAND_COUNTS } from './land-counts.mjs'
 import { PLANTERS, within } from './land-planters.mjs'
 const SEED = 4898
-const CENTRE = { across: 355, away: 322 }
+const CENTRE = { across: 399, away: 322 }
 const REACH = { across: 400, away: 330 }
 const TRIES = 40
 const NEARNESS = 1.25
@@ -46,7 +46,7 @@ function isInFort({ across, away }) {
   const isAway = away > upper && away < upper + height
   return isAcross && isAway
 }
-export function createBattleLand({ kind, isSiege, isWide, share }) {
+export function createBattleLand({ kind, isSiege, share }) {
   const brush = createLandPen(SEED)
   const { chance } = brush
   const flora = FLORAS[kind]
@@ -90,8 +90,7 @@ export function createBattleLand({ kind, isSiege, isWide, share }) {
     })
   }
   const grass = counts.grass ?? 0
-  const innerGrass = isWide ? 0 : grass / INNER_GRASS.every
-  sprinkle(innerGrass, INNER_RING, (spot) => {
+  sprinkle(grass / INNER_GRASS.every, INNER_RING, (spot) => {
     drawGrass(brush, spot, within(chance, INNER_GRASS), flora)
   })
   sprinkle(grass, GRASS_RING, (spot) => {

@@ -18,7 +18,7 @@ const NO_LAND = {
   triangles: new Uint32Array(0),
 }
 const SUN_VIEW = {
-  centre: [390, 60, 322],
+  centre: [424, 60, 322],
   breadth: 860,
   depth: 1800,
 }
@@ -49,12 +49,12 @@ export function createLandPasses(context, noise) {
   let shown = ''
   let shownSun = ''
   function follow(view, light) {
-    const { kind, isSiege, isWide, isHigh } = view
-    const wanted = `${kind}-${isSiege}-${isWide}-${isHigh}`
+    const { kind, isSiege, isHigh } = view
+    const wanted = `${kind}-${isSiege}-${isHigh}`
     const wantedSun = `${wanted}-${light.towardsSun.join()}`
     if (wanted !== shown) {
       const share = isHigh ? 1 : LIGHT_SHARE
-      const choice = { isSiege, isWide, share }
+      const choice = { isSiege, share }
       const mesh = kind ? createBattleLand({ ...choice, kind }) : NO_LAND
       drawing.remove()
       drawing = createLandDrawing(context, mesh)

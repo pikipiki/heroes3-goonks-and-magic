@@ -3,111 +3,100 @@ import { facesRight } from './battle-aim-troops.mjs'
 import { battleAim } from './battle-aim.mjs'
 import { createBattleReliefMarks } from './battle-relief-marks.mjs'
 import { createBattleSight } from './battle-relief-sight.mjs'
+import { fieldShot, shotFor } from './battle-shots.mjs'
 import type { BattleAim } from './battle-aim.types.mjs'
 import type {
   BattleReliefMarks,
   BattleReliefView,
   BattleSightView,
   BattleWatch,
-  CloserView,
   ShownAim,
-  SightRules,
+  SightHold,
 } from './battle-relief.types.mjs'
+import type { BattlePoint } from './battle-state.mjs'
 import type {
   BattlePlacement,
   BattleReading,
+  BattleSight,
 } from './relief/contracts/battle.types.mjs'
 
-const CLOSE_SCALE = 1.7
-const AIM_SCALES = { strike: 2.8, shot: 1.8 }
-const AIM_TURN = -38
+const CLOSE_ZOOM = 0.6
 const SIEGE_LIMITS = { lowest: -88, highest: 62 }
-const WIDE_SIEGE_LIMITS = { lowest: -12, highest: 12 }
 
-function limitsFor(
-  siege: BattleReading['siege'],
-  isWide: boolean,
-): SightRules['limits'] {
-  const siegeLimits = isWide ? WIDE_SIEGE_LIMITS : SIEGE_LIMITS
+function holdOf(
+  { state, isActing }: BattleReliefView,
+  duel: BattleAim | undefined,
+): SightHold {
+  if (duel) {
+    return 'aim'
+  }
 
-  return siege ? siegeLimits : undefined
+  const isChoosing = !isActing && state.canAct === true
+
+  return isChoosing ? 'free' : 'held'
 }
 
-function showsFighters(
-  { width, height, fighting }: BattleReliefView,
-  { areas }: BattlePlacement,
-): boolean {
-  const names = new Set(fighting.map(String))
-  const fighters = areas.filter(({ name }) => names.has(name))
-
-  return fighters.every(({ left, right, top: upper, bottom }) => {
-    const isAcross = left >= 0 && right <= width
-    const isUpright = upper >= 0 && bottom <= height
-
-    return isAcross && isUpright
-  })
-}
-
-function createCloserView(sight: BattleSightView): CloserView {
-  let closeStack: number | undefined
-  let aimedStack: number | undefined
+function createCameraman({
+  centreOn,
+  zoomTo,
+  turn,
+  next,
+}: BattleSightView): Pick<BattleWatch, 'forget'> & {
+  readonly film: (
+    view: BattleReliefView,
+    duel: BattleAim | undefined,
+    isSiege: boolean,
+  ) => BattleSight
+} {
+  let wasClose = false
+  let followed: number | undefined
 
   function forget(): void {
-    closeStack = undefined
-    aimedStack = undefined
+    wasClose = false
+    followed = undefined
   }
 
-  function followAim(duel: BattleAim | undefined, isWide: boolean): void {
-    const wanted = duel?.target.stackId
-
-    if (wanted === aimedStack) {
-      return
-    }
-
-    aimedStack = wanted
-
-    if (duel) {
-      sight.approach(duel.target, AIM_SCALES[duel.kind], isWide ? 0 : AIM_TURN)
-    } else {
-      sight.stepBack()
-    }
-  }
-
-  function follow(
+  function film(
     view: BattleReliefView,
-    placement: BattlePlacement,
     duel: BattleAim | undefined,
-  ): void {
-    const { state, isClose, isWide } = view
+    isSiege: boolean,
+  ): BattleSight {
+    const { state, sprites, isActing, isClose } = view
+    const hold = holdOf(view, duel)
+    const isChanged = isClose !== wasClose
 
-    followAim(duel, isWide)
-
-    if (view.isActing && !showsFighters(view, placement)) {
-      sight.showWhole()
+    function placeOf(stack: number | undefined): BattlePoint | undefined {
+      return sprites.find(({ bounds }) => bounds.stackId === stack)?.place
     }
 
-    const wanted = isClose ? state.activeStack : undefined
-
-    if (duel || wanted === closeStack) {
-      return
+    if (isChanged) {
+      wasClose = isClose
+      zoomTo(isClose ? CLOSE_ZOOM : 1)
     }
 
-    closeStack = wanted
-    const active = state.battleUnits?.find(({ stackId }) => stackId === wanted)
+    const wanted = hold === 'free' ? state.activeStack : undefined
+    const active = placeOf(wanted)
 
-    if (isClose && active) {
-      sight.approach(active, CLOSE_SCALE)
-    } else {
-      sight.showWhole()
+    const isNewView = isChanged || wanted !== followed
+
+    if (active && isNewView) {
+      centreOn(active, fieldShot(isSiege))
     }
+
+    followed = wanted
+
+    const action = isActing ? view.action : undefined
+    const scene = { state, duel, action, isSiege, turn: turn(), placeOf }
+
+    return next(shotFor(scene), hold)
   }
 
-  return { forget, follow }
+  return { forget, film }
 }
 
 export function createBattleWatch(): BattleWatch {
   const sight = createBattleSight()
-  const closer = createCloserView(sight)
+  const cameraman = createCameraman(sight)
   const panel = createAimPanel(battleAim)
   let marks: BattleReliefMarks | undefined
   let isFacingRight: boolean | undefined
@@ -121,33 +110,33 @@ export function createBattleWatch(): BattleWatch {
     rest()
     isFacingRight = undefined
     sight.reset()
-    closer.forget()
+    cameraman.forget()
   }
 
   function follow(
-    { scene, state, selected, isWide }: BattleReliefView,
+    view: BattleReliefView,
     siege: BattleReading['siege'],
   ): ShownAim {
+    const { scene, state, selected, isWide } = view
     const duel = battleAim.follow(state, selected)
     const target = String(duel?.target.stackId)
     const guide = duel && { target, lead: battleAim.lead }
-    const limits = limitsFor(siege, isWide)
+    const isSiege = siege !== undefined
 
     marks ??= createBattleReliefMarks()
     isFacingRight ??= facesRight(state)
-    sight.follow(scene, { limits, guide })
+    sight.follow(scene, { limits: isSiege ? SIEGE_LIMITS : undefined, guide })
     panel.follow(scene, isWide)
 
     const cells = marks(state, selected, duel)
-    const shown = sight.next()
+    const shown = cameraman.film(view, duel, isSiege)
 
     return { marks: cells, sight: shown, duel, isFacingRight }
   }
 
-  function approach(view: BattleReliefView, placement: BattlePlacement): void {
+  function observe(placement: BattlePlacement): void {
     sight.observe(placement)
-    closer.follow(view, placement, battleAim.source.read())
   }
 
-  return { rest, forget, follow, approach }
+  return { rest, forget, follow, observe }
 }

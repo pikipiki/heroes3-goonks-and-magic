@@ -2,6 +2,7 @@ import { userEvent } from 'storybook/test'
 import { afterEach, expect, it, vi } from 'vitest'
 
 import { createBattleSight } from '../../generated/web/battle-relief-sight.mjs'
+import { OPEN_FIELD } from '../../generated/web/battle-shots.mjs'
 import { createBattleWatch } from '../../generated/web/battle-relief-watch.mjs'
 import { setElementSize } from './mobile-fixtures.mts'
 import {
@@ -14,13 +15,23 @@ import {
   touchGestures,
 } from './mobile-user-fixtures.mts'
 
-import type { SightRules } from '../../src/browser/battle-relief.types.mts'
+import type {
+  BattleSightView,
+  BattleWatch,
+  SightHold,
+  SightRules,
+} from '../../src/browser/battle-relief.types.mts'
+import type { BattleShot } from '../../src/browser/battle-shots.types.mts'
 import type { BattlePoint } from '../../src/browser/battle-state.mts'
-import type { BattlePlacement } from '../../src/browser/relief/contracts/battle.types.mts'
+import type {
+  BattlePlacement,
+  BattleSight,
+} from '../../src/browser/relief/contracts/battle.types.mts'
 
-const WHOLE = { scale: 1, x: 400, y: 312, turn: 0, tilt: 0 }
+const GOAL: BattleShot = OPEN_FIELD
+const WHOLE = { ...GOAL, turn: 0, tilt: 0 }
 const FREE: SightRules = { limits: undefined, guide: undefined }
-const PICTURES = 60
+const LONG = 60_000
 
 afterEach(() => {
   document.body.replaceChildren()
@@ -50,7 +61,8 @@ function openSight(rules = FREE, placement?: BattlePlacement) {
   setElementSize(scene, 200, 400)
   controlPointerCapture(scene, false)
 
-  const sight = createBattleSight()
+  let moment = 0
+  const sight: BattleSightView = createBattleSight(() => moment)
 
   sight.follow(scene, rules)
   sight.follow(scene, rules)
@@ -61,15 +73,23 @@ function openSight(rules = FREE, placement?: BattlePlacement) {
 
   const hand = touchGestures(userEvent.setup(), scene)
 
-  function settle() {
-    for (let picture = 0; picture < PICTURES; picture += 1) {
-      sight.next()
-    }
-
-    return sight.next()
+  function next(goal = GOAL, hold: SightHold = 'free'): BattleSight {
+    return sight.next(goal, hold)
   }
 
-  return { sight, scene, hand, settle }
+  function settle(goal = GOAL, hold: SightHold = 'free'): BattleSight {
+    moment += LONG
+
+    return next(goal, hold)
+  }
+
+  function advance(duration: number): void {
+    moment += duration
+  }
+
+  next()
+
+  return { sight, scene, hand, next, settle, advance }
 }
 
 type Opened = ReturnType<typeof openSight>
@@ -91,28 +111,83 @@ async function dragFinger(
   await hand.release(place.x, place.y, 'TouchA')
 }
 
+it('eases from one shot to the next', () => {
+  const { next, settle, advance } = openSight()
+  const goal = { x: 600, y: 230, width: 285, facing: 60, pitch: 47 }
+
+  expect(next(goal)).toEqual(WHOLE)
+
+  advance(100)
+
+  const { x: across, width } = next(goal)
+
+  expect(across).toBeGreaterThan(GOAL.x)
+  expect(across).toBeLessThan(500)
+  expect(width).toBeLessThan(GOAL.width)
+
+  const arrived = settle(goal)
+
+  expect(arrived.x).toBeCloseTo(600)
+  expect(arrived.pitch).toBeCloseTo(47)
+})
+
 it('brings the field closer under two fingers', async () => {
   const opened = openSight(FREE, PLACEMENT)
-  const { sight, hand } = opened
-
-  expect(sight.next()).toEqual(WHOLE)
+  const { next, hand } = opened
 
   await spreadFingers(opened)
 
   await hand.press(20, 20, 'TouchC')
   await hand.move(190, 390, 'TouchC')
 
-  const { scale, turn } = sight.next()
+  const { width, turn } = next()
 
-  expect(scale).toBeCloseTo(2)
+  expect(width).toBeCloseTo(GOAL.width / 2)
   expect(turn).toBe(0)
 
   await hand.release(140, 200, 'TouchB')
   await hand.release(60, 200, 'TouchA')
 })
 
+it('keeps the place between the fingers', async () => {
+  const opened = openSight(FREE, PLACEMENT)
+
+  await spreadFingers(opened)
+
+  const { x: across, y: away } = opened.next()
+
+  expect((across - 100) / (GOAL.x - 100)).toBeCloseTo(0.5, 1)
+  expect((away - 200) / (GOAL.y - 200)).toBeCloseTo(0.5, 1)
+})
+
+it('keeps the whole view of an action, not a closer one', async () => {
+  const opened = openSight(FREE, PLACEMENT)
+  const { settle } = opened
+
+  await spreadFingers(opened)
+
+  expect(settle(GOAL, 'aim').width).toBeCloseTo(GOAL.width)
+  expect(settle().width).toBeCloseTo(GOAL.width / 2)
+
+  const acting = settle(GOAL, 'held')
+
+  expect(acting.width).toBeCloseTo(GOAL.width)
+  expect(acting.x).toBeCloseTo(GOAL.x)
+  expect(settle().x).toBeCloseTo(GOAL.x)
+})
+
+it('keeps the size chosen during an action', async () => {
+  const opened = openSight(FREE, PLACEMENT)
+
+  opened.next(GOAL, 'held')
+  await spreadFingers(opened)
+
+  expect(opened.settle(GOAL, 'held').width).toBeCloseTo(GOAL.width)
+  expect(opened.settle().width).toBeCloseTo(GOAL.width / 2)
+})
+
 it('follows a second finger whose press the battle keeps', async () => {
-  const { sight, scene, hand } = openSight(FREE, PLACEMENT)
+  const { scene, hand, next } = openSight(FREE, PLACEMENT)
 
   await hand.press(80, 200, 'TouchA')
   scene.addEventListener('pointerdown', keepPress, true)
@@ -120,7 +195,7 @@ it('follows a second finger whose press the battle keeps', async () => {
   await hand.move(121, 200, 'TouchB')
   await hand.move(160, 200, 'TouchB')
 
-  expect(sight.next().scale).toBeGreaterThan(1.5)
+  expect(next().width).toBeLessThan(GOAL.width / 1.5)
 })
 
 it('waits for the field before it brings it closer', async () => {
@@ -128,24 +203,24 @@ it('waits for the field before it brings it closer', async () => {
 
   await spreadFingers(opened)
 
-  expect(opened.sight.next()).toEqual(WHOLE)
+  expect(opened.next()).toEqual(WHOLE)
 })
 
 it('turns around the field under one finger', async () => {
   const opened = openSight()
-  const { sight } = opened
 
   await dragFinger(opened, { x: 100, y: 200 }, { x: 105, y: 200 })
 
-  expect(sight.next()).toEqual(WHOLE)
+  expect(opened.next()).toEqual(WHOLE)
 
   await dragFinger(opened, { x: 50, y: 200 }, { x: 150, y: 300 })
 
-  const { turn, tilt, scale } = sight.next()
+  const { turn, tilt, width } = opened.next()
 
   expect(turn).toBeCloseTo(-22)
+  expect(opened.sight.turn()).toBe(turn)
   expect(tilt).toBeCloseTo(9)
-  expect(scale).toBe(1)
+  expect(width).toBe(GOAL.width)
 })
 
 it('never turns behind the walls of a siege', async () => {
@@ -154,96 +229,87 @@ it('never turns behind the walls of a siege', async () => {
 
   await dragFinger(opened, { x: 0, y: 200 }, { x: 190, y: 200 })
 
-  expect(opened.sight.next().turn).toBe(-12)
+  expect(opened.next().turn).toBe(-12)
 })
 
-it.each([
-  { isWide: false, turn: -41.8 },
-  { isWide: true, turn: -12 },
-])('keeps the walls in front, wide $isWide', async ({ isWide, turn }) => {
+it('keeps the walls in front', async () => {
   prepareBattle()
 
   const { view } = openRelief()
   const { scene } = view
-  const watch = createBattleWatch()
+  const watch: BattleWatch = createBattleWatch()
   const picture = { picture: scene, version: 1 }
-  const siege = { cells: [], picture, drawn: undefined }
+  const siege = { cells: [], picture }
 
   setElementSize(scene, 200, 400)
   controlPointerCapture(scene, false)
-  watch.follow({ ...view, isWide }, siege)
+  watch.follow(view, siege)
 
   const hand = touchGestures(userEvent.setup(), scene)
 
-  await hand.press(0, 200, 'TouchA')
-  await hand.move(190, 200, 'TouchA')
-  await hand.release(190, 200, 'TouchA')
+  for (let count = 0; count < 3; count += 1) {
+    await hand.press(0, 200, 'TouchA')
+    await hand.move(190, 200, 'TouchA')
+    await hand.release(190, 200, 'TouchA')
+  }
 
-  const { sight } = watch.follow({ ...view, isWide }, siege)
+  const { sight } = watch.follow(view, siege)
 
-  expect(sight.turn).toBeCloseTo(turn)
+  expect(sight.turn).toBe(-88)
 
   clearBattle()
 })
 
-it('comes back the short way around', async () => {
-  const opened = openSight()
-  const { sight, settle } = opened
-
-  for (let count = 0; count < 5; count += 1) {
-    await dragFinger(opened, { x: 0, y: 200 }, { x: 190, y: 200 })
-  }
-
-  const { turn } = sight.next()
-
-  expect(turn).toBeCloseTo(-209)
-
-  sight.showWhole()
-
-  expect(sight.next().turn).toBeLessThan(turn)
-  expect(settle()).toEqual(WHOLE)
+it('forgets every gesture for a new battle', async () => {
+  const opened = openSight(FREE, PLACEMENT)
+  const { sight, next } = opened
 
   await dragFinger(opened, { x: 0, y: 200 }, { x: 190, y: 200 })
+  await spreadFingers(opened)
   sight.reset()
 
-  expect(sight.next()).toEqual(WHOLE)
+  expect(next()).toEqual(WHOLE)
 })
 
-it('comes closer to a place, then goes back to the former view', () => {
+it('comes closer to a place, then shows the usual view', () => {
   const { sight, settle } = openSight()
+  const place = { x: 616, y: 230 }
 
-  sight.approach({ x: 700, y: 154 }, 2, -38)
-  sight.approach({ x: 700, y: 154 }, 2, -38)
+  sight.zoomTo(0.5)
+  sight.centreOn(place, GOAL)
 
   const near = settle()
 
-  expect(near.scale).toBe(2)
-  expect(near.x).toBe(700)
-  expect(near.turn).toBe(-38)
+  expect(near.width).toBeCloseTo(GOAL.width / 2)
+  expect(near.x).toBeCloseTo(GOAL.x + 170)
+  expect(near.y).toBeCloseTo(GOAL.y - 88)
 
-  sight.approach({ x: 600, y: 200 }, 2)
+  sight.zoomTo(1)
+  sight.centreOn(place, GOAL)
 
-  expect(settle().turn).toBe(-38)
-
-  sight.stepBack()
-
-  expect(settle()).toEqual(WHOLE)
-
-  sight.stepBack()
-
-  expect(sight.next()).toEqual(WHOLE)
+  expect(settle().x).toBeCloseTo(GOAL.x)
 })
 
-it('never leaves the field', () => {
-  const { sight, settle } = openSight()
+it('never leaves the field', async () => {
+  const opened = openSight(FREE, PLACEMENT)
+  const { hand, next } = opened
 
-  sight.approach({ x: 9000, y: -9000 }, 9)
+  await hand.press(0, 0, 'TouchA')
+  await hand.press(30, 0, 'TouchB')
 
-  const { x: across, y: away, scale } = settle()
+  for (let count = 0; count < 4; count += 1) {
+    await hand.move(-900, -900, 'TouchA')
+    await hand.move(-870, -900, 'TouchB')
+    await hand.move(0, 0, 'TouchA')
+    await hand.move(30, 0, 'TouchB')
+  }
 
-  expect(across).toBe(745)
-  expect(away).toBe(62)
-  expect(scale).toBe(3.4)
+  const { x: across, y: away, width } = next()
+
+  expect(Math.abs(across - GOAL.x)).toBeLessThanOrEqual(330)
+  expect(Math.abs(away - GOAL.y)).toBeLessThanOrEqual(250)
+  expect(width).toBeGreaterThanOrEqual(GOAL.width * 0.4)
+  expect(width).toBeLessThanOrEqual(GOAL.width * 1.3)
 })
 
 it('moves the aimed place when the finger starts on the enemy', async () => {
@@ -254,20 +320,20 @@ it('moves the aimed place when the finger starts on the enemy', async () => {
   await dragFinger(opened, { x: 100, y: 200 }, { x: 150, y: 210 })
 
   expect(lead).toHaveBeenCalledWith({ x: 150, y: 210 })
-  expect(opened.sight.next()).toEqual(WHOLE)
+  expect(opened.next()).toEqual(WHOLE)
 
   await dragFinger(opened, { x: 20, y: 20 }, { x: 70, y: 20 })
 
   expect(lead).toHaveBeenCalledOnce()
-  expect(opened.sight.next().turn).not.toBe(0)
+  expect(opened.next().turn).not.toBe(0)
 })
 
 it('ignores a mouse that only passes over the field', async () => {
-  const { sight, scene } = openSight()
+  const { scene, next } = openSight()
   const user = userEvent.setup()
 
   await user.hover(scene)
   await user.pointer({ target: scene, coords: { clientX: 20, clientY: 30 } })
 
-  expect(sight.next()).toEqual(WHOLE)
+  expect(next()).toEqual(WHOLE)
 })

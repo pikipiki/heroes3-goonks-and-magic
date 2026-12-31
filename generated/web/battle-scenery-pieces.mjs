@@ -55,18 +55,10 @@ function middleOf(cells) {
   const down = total.y / cells.length
   return { x: across, y: down }
 }
-function wholePiece(obstacle, solid, isWide) {
+function wholePiece(obstacle, solid) {
   const name = `scenery-${obstacle.id}`
   const middle = middleOf(obstacle.cells)
   const { w: width, h: height } = solid
-  if (isWide) {
-    const lowest = Math.max(...obstacle.cells.map((cell) => cell.y))
-    const foot = { x: middle.x, y: lowest }
-    const across = obstacle.x + solid.x - obstacle.left - foot.x
-    const down = obstacle.y + solid.y - obstacle.top - foot.y
-    const area = { x: across, y: down, w: width, h: height }
-    return pieceOf({ name, foot, area }, solid, false)
-  }
   const share = Math.min(1, WIDEST / width)
   const breadth = width * share
   const length = height * share
@@ -130,10 +122,7 @@ function slicedPieces(obstacle, solid, picture) {
     return [pieceOf({ name, foot: cell, area }, tile, true)]
   })
 }
-function isOneLine(cells) {
-  return cells.every(({ y: down }) => down === cells[0]?.y)
-}
-export function sceneryPieces({ pieces, picture }, kindOf, isWide) {
+export function sceneryPieces({ pieces, picture }, kindOf) {
   return pieces.flatMap((obstacle) => {
     const { left, top: upper, w: width, h: height, cells } = obstacle
     const kind = kindOf(obstacle)
@@ -142,9 +131,8 @@ export function sceneryPieces({ pieces, picture }, kindOf, isWide) {
     if (!solid || cells.length === 0) {
       return []
     }
-    const isSliced = kind === 'sliced' && !(isWide && isOneLine(cells))
-    return isSliced
+    return kind === 'sliced'
       ? slicedPieces(obstacle, solid, picture)
-      : [wholePiece(obstacle, solid, isWide)]
+      : [wholePiece(obstacle, solid)]
   })
 }

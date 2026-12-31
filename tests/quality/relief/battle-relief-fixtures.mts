@@ -154,6 +154,7 @@ export function openRelief(failure?: Error): OpenedRelief {
       },
     ],
     isActing: false,
+    action: undefined,
     isWide: false,
     isClose: false,
     fighting: [4, undefined],

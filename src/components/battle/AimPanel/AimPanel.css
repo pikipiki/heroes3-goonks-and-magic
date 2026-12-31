@@ -8,10 +8,19 @@
   }
 
   .aim-panel {
-    padding: 8px;
+    padding: 8px 8px max(8px, env(safe-area-inset-bottom));
     color: #f6e7c1;
     background: #1b0f0ce6;
     border-top: 1px solid #ba974b;
+  }
+
+  .battle-aim--tall .aim-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 136px;
+    background: #1b0f0c;
+    box-sizing: border-box;
   }
 
   .aim-panel__losses {

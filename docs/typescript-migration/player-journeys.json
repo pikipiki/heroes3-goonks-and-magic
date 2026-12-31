@@ -3760,6 +3760,8 @@
         "web/battle-relief-marks.mjs",
         "web/battle-relief-reading.mjs",
         "web/battle-relief-sight.mjs",
+        "web/battle-shots.mjs",
+        "web/battle-sight-motion.mjs",
         "web/battle-relief-watch.mjs",
         "web/battle-aim.mjs",
         "web/battle-aim-sides.mjs",

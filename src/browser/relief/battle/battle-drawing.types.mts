@@ -6,8 +6,6 @@ import type {
   CameraFrame,
   Colour,
   DayLight,
-  ScreenPoint,
-  Vector,
 } from '../contracts/relief.types.mjs'
 
 export type TroopOpacities = Map<string, number>
@@ -56,28 +54,4 @@ export interface LandMood {
   readonly sun: Colour
   readonly haze: Colour
   readonly sky: Colour
-}
-
-export interface FieldSpan {
-  readonly left: number
-  readonly right: number
-  readonly upper: number
-  readonly lower: number
-}
-
-export interface FieldSide {
-  readonly turn: number
-  readonly halfAngle: number
-  readonly pitches: { readonly lowest: number; readonly highest: number }
-  readonly upper: number
-  readonly breadth: number
-  readonly corners: readonly Vector[]
-  readonly lean: ScreenPoint
-}
-
-export interface Framing {
-  readonly pitch: number
-  readonly width: number
-  readonly lift: number
-  readonly slide: number
 }

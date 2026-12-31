@@ -4172,3 +4172,14 @@ la couverture 52890959507 de `be1166b5c`. Les références de couverture Pages s
   marais, souterrain et lave ont chacun leur décor.
 - L’empreinte de `src/main.tsx` dans `wog-source-transitions.json` suit le
   déplacement de l’écran de résultat vers `mountBattlePresentation`.
+
+## Caméra du prototype en combat
+
+- Franky a demandé la même perspective que le prototype. Le jeu montrait tout le
+  champ de loin. `battle-shots.mts` reprend les cadrages mesurés sur le prototype
+  et `battle-sight-motion.mts` passe de l’un à l’autre en douceur.
+- L’angle de vue tient compte de la fenêtre entière, comme dans le prototype.
+- Le panneau de visée en portrait couvre la fiche et les boutons, pour laisser le
+  champ libre. « Annuler » les rend.
+- `siege-wide.mts` est supprimé : le siège en paysage a les murs du portrait.
+- Prochaine action : contrôle complet sur GitHub, puis publication.

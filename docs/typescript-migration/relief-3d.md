@@ -108,4 +108,7 @@ Les portes de la migration restent valables. La 3D ajoute celles-ci.
 - Pincer pour zoomer fonctionne sur la carte et en combat.
 - En combat, un doigt tourne la caméra autour du champ. Un premier toucher sur un
   ennemi montre l’unité transparente à sa place d’attaque, un second frappe.
+- En combat, la caméra a les cadrages du prototype : choix, visée, marche, coup,
+  tir, sort et placement. Ses mesures sont dans `battle-shots.mts`. Elle suit
+  l’action et passe d’un cadrage à l’autre en douceur.
 - Chaque sort a sa lumière, qui éclaire le décor et les troupes, avec intensité et bloom réglables. Les ombres des sorts partagent l’image de l’ombre du soleil : une image séparée doublait le coût du météore sur le Mac.

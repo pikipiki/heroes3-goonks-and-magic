@@ -3,10 +3,7 @@ import type { SiegeReading } from './relief/contracts/siege.types.mjs'
 
 export interface SiegeReader {
   readonly forget: () => void
-  readonly read: (
-    state: BattleState,
-    isWide: boolean,
-  ) => SiegeReading | undefined
+  readonly read: (state: BattleState) => SiegeReading | undefined
 }
 
 export interface SheetPiece {

@@ -14,7 +14,6 @@ export interface KeptPlace {
 export interface LandView {
   readonly kind: LandKind | undefined
   readonly isSiege: boolean
-  readonly isWide: boolean
   readonly isHigh: boolean
   readonly camera: CameraFrame
   readonly target: Vector

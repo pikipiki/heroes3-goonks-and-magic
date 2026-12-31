@@ -6,7 +6,6 @@ import {
   createPixels,
   createReading,
   DRAGON,
-  DRAWN_PIECES,
   PIKEMAN,
   SIEGE_CELLS,
 } from './relief/battle-fixtures.mts'
@@ -137,7 +136,7 @@ it('draws the walls between the troops', async () => {
   change(
     createReading({
       kept: ['1', '3'],
-      siege: { cells, picture, drawn: undefined },
+      siege: { cells, picture },
     }),
   )
   page.advance(16, 16)
@@ -147,23 +146,6 @@ it('draws the walls between the troops', async () => {
 
   expect(counts).toEqual([walls, 1, 2, 1, walls, 2])
   expect(walls).toBeGreaterThan(9)
-})
-
-it('draws the walls of the engine on a phone held sideways', async () => {
-  const { battle, page, named, change } = openBattle()
-  const picture = { picture: createPixels(8, 6, paintSpell), version: 5 }
-  const siege = { cells: SIEGE_CELLS, picture, drawn: DRAWN_PIECES }
-
-  await vi.waitFor(() => {
-    expect(battle?.isReady()).toBe(true)
-  })
-  battle?.wake()
-  change(createReading({ isWide: true, siege }))
-  page.advance(16, 16)
-
-  const [walls] = named('drawArraysInstanced').map((order) => order.at(-1))
-
-  expect(walls).toBe(4)
 })
 
 it('gives up at once without 3D graphics', () => {

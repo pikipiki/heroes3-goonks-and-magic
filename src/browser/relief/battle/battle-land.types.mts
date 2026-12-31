@@ -19,6 +19,5 @@ export interface LandRing {
 export interface LandChoice {
   readonly kind: LandKind
   readonly isSiege: boolean
-  readonly isWide: boolean
   readonly share: number
 }

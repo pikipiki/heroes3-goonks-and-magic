@@ -11,24 +11,20 @@ export function createSiegeReading() {
   function forget() {
     sheet = undefined
   }
-  function read(state, isWide) {
+  function read(state) {
     const { atlas, pieces } = siegePictures()
     const walls = state.battleCells?.filter(({ siegeWall }) => siegeWall) ?? []
     if (!atlas) {
       forget()
       return undefined
     }
-    const cells = walls.map(siegeCell)
-    if (isWide) {
-      const picture = { picture: atlas, version: atlas }
-      return { cells, picture, drawn: pieces }
-    }
     sheet ??= drawSiegeSheet(atlas, pieces)
     if (!sheet) {
       return undefined
     }
+    const cells = walls.map(siegeCell)
     const picture = { picture: sheet, version: sheet }
-    return { cells, picture, drawn: undefined }
+    return { cells, picture }
   }
   return { forget, read }
 }

@@ -1,6 +1,7 @@
 import { disposeMaterialRoot, showBattleAim } from './ui/mui-runtime.mjs'
 import type { AimPanelMount, BattleAimServices } from './battle-aim.types.mjs'
 
+const SCREEN = '#mobile-app'
 const COMMANDS = '.battle-panel'
 
 export function createAimPanel(services: BattleAimServices): AimPanelMount {
@@ -21,8 +22,8 @@ export function createAimPanel(services: BattleAimServices): AimPanelMount {
       return
     }
 
-    const commands = scene.closest('#mobile-app')?.querySelector(COMMANDS)
-    const host = isWide ? commands : scene.parentElement
+    const screen = scene.closest(SCREEN)
+    const host = isWide ? screen?.querySelector(COMMANDS) : screen
 
     if (!host || panel?.parentElement === host) {
       return
@@ -31,6 +32,7 @@ export function createAimPanel(services: BattleAimServices): AimPanelMount {
     close()
     panel = document.createElement('section')
     panel.className = 'battle-aim'
+    panel.classList.toggle('battle-aim--tall', !isWide)
     host.append(panel)
     showBattleAim(panel, services)
   }

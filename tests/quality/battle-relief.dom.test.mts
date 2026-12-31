@@ -185,54 +185,63 @@ it('keeps the usual field after a failure', async () => {
   expect(load).toHaveBeenCalledOnce()
 })
 
-it('shows the whole field again when a fighter is out of sight', async () => {
-  const { view, relief, place, ready } = openRelief()
-  const seen = { name: '4', left: 10, right: 50, top: 10, bottom: 80 }
-
-  relief.follow(view)
-
-  const { onShown } = await ready()
-
-  onShown(true)
-  place.mockReturnValue({ ...PLACEMENT, areas: [{ ...seen, right: 900 }] })
-
-  const acting = { ...view, isActing: true }
-
-  expect(relief.follow(acting).view).toBe('relief')
-
-  place.mockReturnValue({ ...PLACEMENT, areas: [seen] })
-
-  expect(relief.follow(acting).view).toBe('relief')
-})
-
 it('comes closer to the active troop, then shows the whole field', async () => {
-  const { view, relief, ready } = openRelief()
+  let moment = 1000
 
-  relief.follow(view)
+  vi.spyOn(performance, 'now').mockImplementation(() => moment)
+
+  const { view, relief, ready } = openRelief()
+  const state = { ...STATE, canAct: true }
+
+  relief.follow({ ...view, state })
 
   const { read, onShown } = await ready()
 
   onShown(true)
 
-  function scaleAfter(changes: Partial<BattleReliefView>): number {
-    relief.follow({ ...view, ...changes })
-    relief.follow({ ...view, ...changes })
+  function widthAfter(changes: Partial<BattleReliefView>): number {
+    moment += 60_000
+    relief.follow({ ...view, state, ...changes })
 
-    return read()?.sight.scale ?? 0
+    return read()?.sight.width ?? 0
   }
 
-  const near = scaleAfter({ isClose: true })
-  const lost = { ...STATE, activeStack: 77 }
+  const lost = { ...state, activeStack: 77 }
 
-  expect(near).toBeGreaterThan(1)
-  expect(scaleAfter({ isClose: true })).toBeGreaterThan(near)
-  expect(scaleAfter({ isClose: true, state: lost })).toBeLessThan(1.4)
+  expect(widthAfter({})).toBeCloseTo(520)
+  expect(widthAfter({ isClose: true })).toBeCloseTo(312)
+  expect(widthAfter({ isClose: true, state: lost })).toBeCloseTo(321)
+  expect(widthAfter({ isClose: true })).toBeCloseTo(312)
+  expect(widthAfter({ isClose: true, state: STATE })).toBeCloseTo(535)
+  expect(widthAfter({})).toBeCloseTo(520)
+})
 
-  for (let picture = 0; picture < 40; picture += 1) {
-    relief.follow(view)
+it('films the action from the side of the fighters', async () => {
+  let moment = 1000
+
+  vi.spyOn(performance, 'now').mockImplementation(() => moment)
+
+  const { view, relief, ready } = openRelief()
+  const action = {
+    kind: 'attack',
+    actor: { stackId: 4, x: 0, y: 0 },
+    targets: [{ stackId: 7, x: 148, y: 280 }],
   }
+  const acting = { ...view, isActing: true, action }
 
-  expect(read()?.sight.scale).toBe(1)
+  relief.follow(acting)
+
+  const { read, onShown } = await ready()
+
+  onShown(true)
+  relief.follow(acting)
+
+  expect(read()?.sight).toMatchObject({ x: 126, y: 280, width: 300, pitch: 13 })
+
+  moment += 60_000
+  relief.follow({ ...acting, isActing: false })
+
+  expect(read()?.sight.pitch).toBeCloseTo(25)
 })
 
 it('forgets a 3D field asked for before the choice changed', async () => {

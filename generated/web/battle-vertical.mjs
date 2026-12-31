@@ -105,6 +105,7 @@ function placeOnField(
     atlasVersion: bounds,
     sprites: placed,
     isActing: state.battleCamera?.active === true,
+    action: tracking,
     fighting: fightingStacks(state, tracking),
     isWide,
     isClose,

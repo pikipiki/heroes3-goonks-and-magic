@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import {
-  battleCamera,
-  fieldSide,
-  frameField,
-} from '../../generated/web/relief/battle/battle-camera.mjs'
+import { battleCamera } from '../../generated/web/relief/battle/battle-camera.mjs'
 import {
   battleLightAt,
   spellLamps,
@@ -23,21 +19,24 @@ import {
   DRAGON,
   GOBLIN,
   PIKEMAN,
+  SCREEN,
   WHOLE,
 } from './relief/battle-fixtures.mts'
 
-import type { Framing } from '../../src/browser/relief/battle/battle-drawing.types.mts'
 import type { ScreenBox } from '../../src/browser/relief/contracts/maths.types.mts'
-import type { DayLight } from '../../src/browser/relief/contracts/relief.types.mts'
+import type {
+  DayLight,
+  Vector,
+} from '../../src/browser/relief/contracts/relief.types.mts'
 import type {
   BattlePlacement,
+  BattleScreen,
   ShownTroop,
   TroopLook,
 } from '../../src/browser/relief/contracts/battle.types.mts'
 
 const STILL = { x: 0, y: 0 }
 const PHONE = { width: 390, height: 656 }
-const PHONE_ASPECT = PHONE.width / PHONE.height
 const CORNERS: readonly (readonly [number, number])[] = [
   [40, 90],
   [40, 540],
@@ -53,108 +52,107 @@ function paintFire(across: number, down: number): readonly number[] {
   return isBurning ? [255, 120, 10, 255] : [0, 0, 0, 0]
 }
 
+type SeenCamera = ReturnType<typeof battleCamera>
+
+const TANGENT = Math.tan((27 * Math.PI) / 180)
+
+const SIDEWAYS: BattleScreen = {
+  width: 561,
+  height: 390,
+  windowWidth: 844,
+  windowHeight: 390,
+}
+
 function cameraFor(
-  aspect = PHONE_ASPECT,
-  lean = STILL,
   sight = WHOLE,
-  isWide = false,
+  lean = STILL,
+  screen = SCREEN,
   isSiege = false,
 ) {
-  return battleCamera({ aspect, lean, sight, isWide, isSiege })
+  return battleCamera({ screen, lean, sight, isSiege })
+}
+
+function breadthOf(camera: SeenCamera, { x: along, y: away } = WHOLE): number {
+  const [across = 0, , distant = 0] = camera.right
+  const start = projectPoint([along, 26, away], camera)
+  const finish = projectPoint([along + across, 26, away + distant], camera)
+
+  return 1 / (finish.x - start.x)
+}
+
+function yawOf({ right: [across = 0, , away = 0] }: SeenCamera): number {
+  return (Math.atan2(away, across) * 180) / Math.PI
+}
+
+function pitchOf({ upward: [, rise = 0] }: SeenCamera): number {
+  return (Math.acos(rise) * 180) / Math.PI
+}
+
+function movedBy(camera: SeenCamera, still: SeenCamera): number {
+  const steps = camera.place.map(
+    (part, axis) => part - (still.place[axis] ?? 0),
+  )
+
+  return Math.hypot(...steps)
 }
 
 describe('the battle camera', () => {
-  it.each([0.45, PHONE_ASPECT, 0.75, 1.1])(
-    'keeps the whole field on the screen, shape %s',
-    (aspect) => {
-      const camera = cameraFor(aspect)
+  it('sees what its shot asks for on a tall screen', () => {
+    const camera = cameraFor()
 
-      for (const [along, away] of CORNERS) {
-        const { x: across, y: down } = projectPoint([along, 0, away], camera)
+    expect(breadthOf(camera)).toBeCloseTo(WHOLE.width)
+    expect(yawOf(camera)).toBeCloseTo(WHOLE.facing)
+    expect(pitchOf(camera)).toBeCloseTo(WHOLE.pitch)
+  })
 
-        expect(across).toBeGreaterThan(0)
-        expect(across).toBeLessThan(1)
-        expect(down).toBeGreaterThan(0)
-        expect(down).toBeLessThan(1)
-      }
-    },
-  )
+  it('opens as wide as the window around the scene', () => {
+    const { lens } = cameraFor()
+    const { height, windowHeight } = SCREEN
 
-  it.each([1.2, 1.44, 2.2])(
-    'keeps the whole field on a phone held sideways, shape %s',
-    (aspect) => {
-      const camera = cameraFor(aspect, STILL, WHOLE, true)
-      const places = CORNERS.map(([along, away]) =>
-        projectPoint([along, 0, away], camera),
-      )
-      const [farLeft, nearLeft, farRight] = places
+    expect(lens.y).toBeCloseTo(windowHeight / (height * TANGENT))
+  })
 
-      for (const { x: across, y: down } of places) {
-        expect(across).toBeGreaterThan(0)
-        expect(across).toBeLessThan(1)
-        expect(down).toBeGreaterThan(0)
-        expect(down).toBeLessThan(1)
-      }
+  it.each([
+    { isSiege: false, breadth: 1.75 },
+    { isSiege: true, breadth: 1.5 },
+  ])(
+    'sees more of the field from its side on a phone held sideways, $isSiege',
+    ({ isSiege, breadth }) => {
+      const camera = cameraFor(WHOLE, STILL, SIDEWAYS, isSiege)
 
-      expect(farRight?.x).toBeGreaterThan(farLeft?.x ?? 1)
-      expect(nearLeft?.y).toBeGreaterThan(farLeft?.y ?? 1)
+      expect(breadthOf(camera)).toBeCloseTo(WHOLE.width * breadth)
+      expect(yawOf(camera)).toBeCloseTo(WHOLE.facing * 0.45)
     },
   )
 
   it('leans half as much on a phone held sideways', () => {
     const lean = { x: 1, y: 0 }
+    const tall = movedBy(cameraFor(WHOLE, lean), cameraFor())
+    const wide = movedBy(
+      cameraFor(WHOLE, lean, SIDEWAYS),
+      cameraFor(WHOLE, STILL, SIDEWAYS),
+    )
 
-    function shiftOf(isWide: boolean): number {
-      const still = cameraFor(1, STILL, WHOLE, isWide)
-      const leaning = cameraFor(1, lean, WHOLE, isWide)
-
-      return Math.hypot(
-        ...leaning.place.map((part, axis) => part - (still.place[axis] ?? 0)),
-      )
-    }
-
-    expect(shiftOf(true)).toBeCloseTo(shiftOf(false) / 2)
-  })
-
-  it('looks from higher above on a tall screen', () => {
-    const side = fieldSide(false, false)
-    const tall: Framing = frameField(0.5, side)
-    const broad: Framing = frameField(0.8, side)
-
-    expect(tall.pitch).toBeGreaterThan(broad.pitch)
+    expect(wide / (WHOLE.width * 1.75)).toBeCloseTo(tall / WHOLE.width / 2)
   })
 
   it('leans with the phone, within a limit', () => {
-    const still = cameraFor()
-    const leaning = cameraFor(PHONE_ASPECT, { x: 1, y: 0 })
-    const limit = cameraFor(PHONE_ASPECT, { x: 1.2, y: 0 })
-    const beyond = cameraFor(PHONE_ASPECT, { x: 9, y: 0 })
+    const leaning = cameraFor(WHOLE, { x: 1, y: 0 })
+    const limit = cameraFor(WHOLE, { x: 1.2, y: 0 })
+    const beyond = cameraFor(WHOLE, { x: 9, y: 0 })
 
-    expect(leaning.place).not.toEqual(still.place)
+    expect(leaning.place).not.toEqual(cameraFor().place)
     expect(beyond.place).toEqual(limit.place)
   })
 
-  it('brings the field closer', () => {
-    const sight = { ...WHOLE, x: 500, y: 200, scale: 2 }
-    const near = cameraFor(PHONE_ASPECT, STILL, sight)
-    const distant = cameraFor()
-    const nearCentre = projectPoint([500, 0, 200], near)
-    const farCentre = projectPoint([WHOLE.x, 0, WHOLE.y], distant)
-
-    expect(nearCentre.distance).toBeLessThan(farCentre.distance)
-    expect(nearCentre.x).toBeCloseTo(farCentre.x)
-  })
-
   it('turns around the field and tilts within limits', () => {
-    const behind = cameraFor(PHONE_ASPECT, STILL, { ...WHOLE, turn: 180 })
-    const lowest = cameraFor(PHONE_ASPECT, STILL, { ...WHOLE, tilt: -900 })
-    const lower = cameraFor(PHONE_ASPECT, STILL, { ...WHOLE, tilt: -999 })
-    const [front = 0] = cameraFor().right
-    const [back = 0] = behind.right
+    const turned = cameraFor({ ...WHOLE, turn: 30 })
+    const lowest = cameraFor({ ...WHOLE, tilt: -900 })
+    const highest = cameraFor({ ...WHOLE, tilt: 900 })
 
-    expect(Math.sign(front)).toBe(-Math.sign(back))
-    expect(lowest.place).toEqual(lower.place)
-    expect(lowest.place[1]).toBeGreaterThan(0)
+    expect(yawOf(turned)).toBeCloseTo(102)
+    expect(pitchOf(lowest)).toBeCloseTo(12)
+    expect(pitchOf(highest)).toBeCloseTo(74)
   })
 })
 
@@ -179,6 +177,25 @@ describe('the place of each troop', () => {
     const { x: along } = unproject({ x: 195, y: -3000 })
 
     expect(along).toBeLessThan(0)
+  })
+
+  it('draws the marks at a readable size, near or far', () => {
+    const near = placeBattle(cameraFor({ ...WHOLE, width: 90 }), [], PHONE)
+    const middle = placeBattle(cameraFor({ ...WHOLE, width: 520 }), [], PHONE)
+    const distant = placeBattle(cameraFor({ ...WHOLE, width: 4000 }), [], PHONE)
+
+    expect(near.scale).toBe(1.25)
+    expect(middle.scale).toBeGreaterThan(0.55)
+    expect(middle.scale).toBeLessThan(1.25)
+    expect(distant.scale).toBe(0.55)
+  })
+
+  it('gives a size to the marks when the screen shows the sky', () => {
+    const { upward, ...level } = cameraFor({ ...WHOLE, pitch: 12 })
+    const forward: Vector = [0, 0.1, -1]
+    const placement = placeBattle({ ...level, upward, forward }, [], PHONE)
+
+    expect(placement.scale).toBeGreaterThanOrEqual(0.55)
   })
 
   it('gives the nearest troop last', () => {
@@ -230,7 +247,7 @@ describe('the drawing of each troop', () => {
   })
 
   it('turns the drawings with the camera, and the troop that looks back', () => {
-    const behind = cameraFor(PHONE_ASPECT, STILL, { ...WHOLE, turn: 180 })
+    const behind = cameraFor({ ...WHOLE, turn: 180 })
     const look: TroopLook = {
       opacity: 0.5,
       outline: [1, 0, 0],
@@ -263,7 +280,7 @@ describe('the drawing of each troop', () => {
       { troop: whole, opacity: 1 },
       { troop: ragged, opacity: 0.5 },
     ]
-    const behind = cameraFor(PHONE_ASPECT, STILL, { ...WHOLE, turn: 180 })
+    const behind = cameraFor({ ...WHOLE, turn: 180 })
     const packed: Float32Array = packTroops(shown, cameraFor())
     const mirrored: Float32Array = packTroops(shown, behind)
 

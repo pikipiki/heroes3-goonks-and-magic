@@ -6,16 +6,14 @@ import {
   troopBox,
 } from './battle-troops.mjs'
 import { NUMBERS_PER_PIECE } from '../../battle-siege-space.mjs'
-const KINDS = { wall: 0, tower: 1, door: 2, bridge: 3, drawn: 4 }
+const KINDS = { wall: 0, tower: 1, door: 2, bridge: 3 }
 const STATE_PLACE = 4
 const TILE_PLACE = 8
 const MOSTLY_COVERED_SHARE = 0.5
-function pieceBox({ origin, finish, height, standing, kind }, camera) {
-  const isLying = kind === 'drawn'
-  const rise = isLying ? 0 : height * standing
-  const away = isLying ? finish.y - height : finish.y
+function pieceBox({ origin, finish, height, standing }, camera) {
+  const rise = height * standing
   const first = projectPoint([origin.x, 0, origin.y], camera)
-  const last = projectPoint([finish.x, rise, away], camera)
+  const last = projectPoint([finish.x, rise, finish.y], camera)
   const left = Math.min(first.x, last.x)
   const right = Math.max(first.x, last.x)
   const upper = Math.min(first.y, last.y)
@@ -26,10 +24,9 @@ function pieceBox({ origin, finish, height, standing, kind }, camera) {
 function farthestFirst(first, second) {
   const isBridgeFirst = Number(second.kind === 'bridge')
   const isBridgeLast = Number(first.kind === 'bridge')
-  const isInOrder = first.kind === 'drawn'
   const depth =
     second.origin.x + second.finish.x - first.origin.x - first.finish.x
-  return isInOrder ? 0 : isBridgeFirst - isBridgeLast || depth
+  return isBridgeFirst - isBridgeLast || depth
 }
 export function showPieces(pieces, hidden, kept, camera, opacities, elapsed) {
   const guarded = hidden.map((troop) => {

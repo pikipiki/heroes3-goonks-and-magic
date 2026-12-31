@@ -13,6 +13,7 @@ import type { Program } from 'typescript'
 
 const FILENAME = resolve(import.meta.dirname, 'type-imports-probe.mts')
 const OPTIONS = compilerOptions()
+const COLD_START_LIMIT = 60_000
 
 function annotateSource(project: Program, filename: string): string {
   const source = project.getSourceFile(filename)
@@ -33,24 +34,28 @@ function annotate(text: string): string {
   return annotateSource(project, FILENAME)
 }
 
-test('imports an inferred type from a module already used by the source', () => {
-  const original = `import { createHash } from 'node:crypto'
+test(
+  'imports an inferred type from a module already used by the source',
+  () => {
+    const original = `import { createHash } from 'node:crypto'
 import { basename } from 'node:path'
 export function digest(contents) {
   return createHash('sha256').update(contents).digest('hex') + basename('test')
 }`
-  const inferred = original.replace(
-    '(contents)',
-    '(contents: BinaryLike): string',
-  )
-  const candidate = annotate(inferred)
-  const project = virtualProject(new Map([[FILENAME, candidate]]), OPTIONS)
+    const inferred = original.replace(
+      '(contents)',
+      '(contents: BinaryLike): string',
+    )
+    const candidate = annotate(inferred)
+    const project = virtualProject(new Map([[FILENAME, candidate]]), OPTIONS)
 
-  expect(candidate).toContain(`import { basename } from 'node:path'
+    expect(candidate).toContain(`import { basename } from 'node:path'
 import type { BinaryLike } from "node:crypto"`)
-  expect(sameErasedModule(original, candidate)).toBe(true)
-  expect(project.getSemanticDiagnostics()).toEqual([])
-})
+    expect(sameErasedModule(original, candidate)).toBe(true)
+    expect(project.getSemanticDiagnostics()).toEqual([])
+  },
+  COLD_START_LIMIT,
+)
 
 test.each([
   [

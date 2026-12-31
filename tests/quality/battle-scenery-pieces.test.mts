@@ -22,14 +22,12 @@ import type { BattleTroop } from '../../src/browser/relief/contracts/battle.type
 const cutPieces: (
   obstacles: BattleObstacles,
   kindOf: (obstacle: BattleObstacle) => ObstacleKind,
-  isWide: boolean,
 ) => readonly BattleTroop[] = sceneryPieces
 
 function piecesOf(
   obstacles: readonly BattleObstacle[],
-  isWide: boolean,
 ): readonly BattleTroop[] {
-  return cutPieces(createObstacles(obstacles), obstacleKind, isWide)
+  return cutPieces(createObstacles(obstacles), obstacleKind)
 }
 
 it.each([
@@ -47,11 +45,11 @@ it('leaves ponds and empty pictures on the ground', () => {
   const unseen = { ...ROCK, left: 270, w: 20 }
   const nowhere = { ...ROCK, cells: [] }
 
-  expect(piecesOf([POND, unseen, nowhere], false)).toEqual([])
+  expect(piecesOf([POND, unseen, nowhere])).toEqual([])
 })
 
 it('stands a rock on the near side of its cells', () => {
-  const [rock] = piecesOf([ROCK], false)
+  const [rock] = piecesOf([ROCK])
 
   expect(rock).toEqual({
     name: 'scenery-0',
@@ -62,25 +60,16 @@ it('stands a rock on the near side of its cells', () => {
   })
 })
 
-it('keeps the drawn place of a rock on a phone held sideways', () => {
-  const [rock] = piecesOf([ROCK], true)
-
-  expect(rock?.foot).toEqual({ x: 442, y: 290 })
-  expect(rock?.area).toEqual({ x: -32, y: -20, w: 60, h: 30 })
-})
-
 it('reduces what is too wide for a tall screen', () => {
   const wide = { ...TRUNK, name: 'OBGST01' }
-  const [tall] = piecesOf([wide], false)
-  const [sideways] = piecesOf([wide], true)
+  const [tall] = piecesOf([wide])
 
   expect(tall?.area.w).toBe(120)
   expect(tall?.cut?.w).toBe(160)
-  expect(sideways?.area.w).toBe(160)
 })
 
 it('cuts a long log into one piece for each cell', () => {
-  const pieces = piecesOf([TRUNK], true)
+  const pieces = piecesOf([TRUNK])
   const [first, , last] = pieces
 
   expect(pieces.map(({ name }) => name)).toEqual([
@@ -98,17 +87,10 @@ it('cuts a long log into one piece for each cell', () => {
   expect(drawnLeft).toBe(TRUNK.x)
 })
 
-it('keeps a log in one piece when it lies across a wide screen', () => {
-  const across = { ...TRUNK, cells: TRUNK.cells.slice(0, 2) }
-
-  expect(piecesOf([across], true)).toHaveLength(1)
-  expect(piecesOf([across], false)).toHaveLength(2)
-})
-
 it('forgets the cells where nothing is drawn', () => {
   const longer = { ...TRUNK, cells: [...TRUNK.cells, { x: 700, y: 500 }] }
 
-  expect(piecesOf([longer], false)).toHaveLength(3)
+  expect(piecesOf([longer])).toHaveLength(3)
 })
 
 it('finds nothing solid outside the picture', () => {

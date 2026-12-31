@@ -13,7 +13,6 @@ export function createBattleScenery() {
   let isShared = false
   let hasGivenUp = false
   let source
-  let wasWide = false
   let reading
   function close() {
     if (!isShared) {
@@ -31,7 +30,7 @@ export function createBattleScenery() {
   function resume() {
     hasGivenUp = false
   }
-  function read(isWide) {
+  function read() {
     if (hasGivenUp) {
       return undefined
     }
@@ -40,18 +39,15 @@ export function createBattleScenery() {
       shareBattleObstacles(true)
     }
     const shared = battleObstacles()
-    if (shared === source && isWide === wasWide) {
+    if (shared === source) {
       return reading
     }
-    if (shared && shared !== source) {
-      raiseStanding(shared)
-    }
     source = shared
-    wasWide = isWide
     reading = undefined
     if (shared) {
+      raiseStanding(shared)
       const { field, picture } = shared
-      const pieces = sceneryPieces(shared, obstacleKind, isWide)
+      const pieces = sceneryPieces(shared, obstacleKind)
       reading = { field, pieces, picture: { picture, version: picture } }
     }
     return reading

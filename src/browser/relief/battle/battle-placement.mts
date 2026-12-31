@@ -14,6 +14,8 @@ import type {
 } from '../contracts/relief.types.mjs'
 
 const CENTRE: Vector = [FIELD_CENTRE.x, 0, FIELD_CENTRE.y]
+const SCREEN_CENTRE: ScreenPoint = { x: 0.5, y: 0.5 }
+const SCALES = { lowest: 0.55, highest: 1.25 }
 const OUTSIDE: ScreenPoint = { x: -10_000, y: -10_000 }
 
 function distanceTo(troop: BattleTroop, camera: CameraFrame): number {
@@ -25,8 +27,10 @@ export function placeBattle(
   troops: readonly BattleTroop[],
   { width, height }: PixelSize,
 ): BattlePlacement {
-  const { distance: centreDistance } = projectPoint(CENTRE, camera)
-  const scale = (camera.lens.x * width) / (2 * centreDistance)
+  const seen = groundAt(SCREEN_CENTRE, camera) ?? CENTRE
+  const { distance: centreDistance } = projectPoint(seen, camera)
+  const wanted = (camera.lens.x * width) / (2 * centreDistance)
+  const scale = Math.min(SCALES.highest, Math.max(SCALES.lowest, wanted))
 
   function project(point: ScreenPoint): ScreenPoint {
     const place = projectPoint([point.x, 0, point.y], camera)

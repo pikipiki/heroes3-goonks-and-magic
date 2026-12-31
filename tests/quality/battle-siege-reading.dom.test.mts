@@ -49,20 +49,20 @@ function drawWith(isAble = true) {
 it('reads the walls and keeps their first picture', () => {
   const named = drawWith()
   const { read, forget }: SiegeReader = createSiegeReading()
-  const first = read(STATE, false)
+  const first = read(STATE)
 
   expect(first?.cells).toEqual([
     { x: 520, y: 322, part: 7, strength: 2, isOpen: true },
   ])
   expect(named('drawImage')).toHaveLength(7)
 
-  const second = read(STATE, false)
+  const second = read(STATE)
 
   expect(second?.picture.version).toBe(first?.picture.version)
 
   forget()
 
-  const later = read(STATE, false)
+  const later = read(STATE)
 
   expect(later?.picture.version).not.toBe(first?.picture.version)
 })
@@ -74,19 +74,9 @@ it('draws what the engine gives', () => {
 
   const { read }: SiegeReader = createSiegeReading()
 
-  read(STATE, false)
+  read(STATE)
 
   expect(named('drawImage')).toHaveLength(3)
-})
-
-it('keeps the walls of the engine on a phone held sideways', () => {
-  const named = drawWith()
-  const { read }: SiegeReader = createSiegeReading()
-  const siege = read(STATE, true)
-
-  expect(siege?.drawn).toEqual(PIECES)
-  expect(siege?.picture.picture).toBe(goonkSiegeAtlas)
-  expect(named('drawImage')).toHaveLength(0)
 })
 
 it('reads nothing outside a siege or without a picture', () => {
@@ -94,9 +84,9 @@ it('reads nothing outside a siege or without a picture', () => {
 
   const { read }: SiegeReader = createSiegeReading()
 
-  expect(read(STATE, false)).toBeUndefined()
+  expect(read(STATE)).toBeUndefined()
 
   vi.stubGlobal('goonkSiegeAtlas', undefined)
 
-  expect(read({}, false)).toBeUndefined()
+  expect(read({})).toBeUndefined()
 })
