@@ -43,3 +43,28 @@ test('includes the tracked local declaration behind an imported signature', () =
   )
   expect(references['src/browser/map-settings.mts']).toBeUndefined()
 })
+
+test('exposes the checked command signature without sending its implementation', () => {
+  const path = resolve(
+    import.meta.dirname,
+    '../../work/browser-tests/case-native-e2e.mts',
+  )
+  const source = "import { requireCommand } from './native-command-payload.mts'"
+  const project = virtualProject(new Map([[path, source]]), compilerOptions())
+  const parsed = project.getSourceFile(path)
+
+  if (!parsed) {
+    throw new Error('Missing command source')
+  }
+
+  const references = referenceSignatures(parsed, project)
+  const contract = references['./native-command-payload.mts']
+
+  expect(contract).toContain(
+    'requireCommand: (values: unknown) => [number, number, number, number, number, number]',
+  )
+  expect(contract).not.toContain('throw')
+  expect(
+    references['work/browser-tests/native-command-payload.mts'],
+  ).toBeUndefined()
+})

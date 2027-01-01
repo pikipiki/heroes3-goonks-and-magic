@@ -1,0 +1,137 @@
+import typescript from 'typescript'
+
+import { sameErasedModule } from './check-erased-module.mts'
+import { identifiers, trustedNamedImport } from './migration-guard-imports.mts'
+
+import type { Node, SourceFile } from 'typescript'
+import type { GuardEdit } from './migration-guard-aliases.types.mts'
+import type { RequiredCall } from './migration-required-guard.types.mts'
+
+export const LOADING_ARTWORK = 'work/browser-tests/loading-artwork-e2e.mts'
+const ARTWORK_READS = new Map([
+  ['setup screen', "screenCases.find(([name]) => name === 'setup')"],
+  ['red', 'data[index]'],
+  ['green', 'data[index + 1]'],
+  ['blue', 'data[index + 2]'],
+])
+
+export function checksArtworkReads(
+  calls: readonly RequiredCall[],
+  insideAssertion: (node: Node) => boolean,
+): boolean {
+  return calls.every((call) => {
+    const [input, label] = call.arguments
+
+    return (
+      !insideAssertion(call) &&
+      ARTWORK_READS.get(label.text) === input.getText()
+    )
+  })
+}
+
+const PAYLOAD =
+  /^\[\s*\.\.\.(\w+),\s*\.\.\.Array(?:<number>)?\(6\s*-\s*\1\.length\)\.fill\(0\),?\s*\]$/u
+const RECEIVER = /^(?:page|activePage|p)\.evaluate$/u
+const GUARD = 'requireCommand'
+const MODULE = './native-command-payload.mts'
+export const COMMAND_IMPORT =
+  "import { requireCommand } from './native-command-payload.mts'"
+
+export function paddedCommand(node: Node, call: Node): boolean {
+  if (
+    !typescript.isArrayLiteralExpression(node) ||
+    !PAYLOAD.test(node.getText())
+  ) {
+    return false
+  }
+
+  const evaluation = call.parent
+  if (
+    !typescript.isCallExpression(evaluation) ||
+    evaluation.arguments[1] !== call
+  ) {
+    return false
+  }
+
+  const [handler] = evaluation.arguments
+  if (!handler || !typescript.isArrowFunction(handler)) {
+    return false
+  }
+
+  const [parameter] = handler.parameters
+  if (!parameter || !typescript.isIdentifier(parameter.name)) {
+    return false
+  }
+
+  const name = parameter.name.text
+  const expected = 'Module._vcmiMobileCommand(...' + name + ')'
+  const body = handler.body
+  const last = typescript.isBlock(body) ? body.statements.at(-1) : undefined
+  const returnsCommand = last && typescript.isReturnStatement(last)
+  const value = returnsCommand ? last.expression : body
+
+  return (
+    RECEIVER.test(evaluation.expression.getText()) &&
+    value?.getText() === expected
+  )
+}
+
+export function commandEdits(
+  previous: SourceFile,
+  proposed: SourceFile,
+  target: string,
+  insideAssertion: (node: Node) => boolean,
+): GuardEdit[] {
+  if (!/^work\/browser-tests\/[a-z\d-]+-native-e2e\.mts$/u.test(target)) {
+    return []
+  }
+
+  if (
+    identifiers(previous, GUARD).length ||
+    !trustedNamedImport(proposed, GUARD, MODULE)
+  ) {
+    return []
+  }
+
+  const [binding, ...references] = identifiers(proposed, GUARD)
+  if (!binding || !references.length) {
+    return []
+  }
+
+  const declaration = typescript.findAncestor(
+    binding,
+    typescript.isImportDeclaration,
+  )
+  if (
+    !declaration ||
+    !sameErasedModule(COMMAND_IMPORT, declaration.getText())
+  ) {
+    return []
+  }
+
+  const edits: GuardEdit[] = [
+    { start: declaration.getStart(), end: declaration.end, text: '' },
+  ]
+  for (const name of references) {
+    const call = name.parent
+    if (
+      !typescript.isCallExpression(call) ||
+      typescript.isOptionalChain(call)
+    ) {
+      return []
+    }
+
+    const [value] = call.arguments
+    if (!value || call.arguments.length !== 1) {
+      return []
+    }
+
+    if (insideAssertion(call) || !paddedCommand(value, call)) {
+      return []
+    }
+
+    edits.push({ start: call.getStart(), end: call.end, text: value.getText() })
+  }
+
+  return edits
+}

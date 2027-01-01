@@ -1,5 +1,7 @@
 import typescript from 'typescript'
 
+import { COMMAND_IMPORT, paddedCommand } from './migration-browser-guards.mts'
+
 import type { Node } from 'typescript'
 
 const NATIVE_TEST = /^work\/browser-tests\/[a-z\d-]+-native-e2e\.mts$/u
@@ -158,6 +160,154 @@ export function nativeCommandDraft(source: string, target: string): string {
   let draft = source
   for (const offset of offsets.reverse()) {
     draft = draft.slice(0, offset) + ': number[]' + draft.slice(offset)
+  }
+
+  return draft
+}
+
+const BRIDGE_ERRORS = new Set([
+  "TS18048: 'Module' is possibly 'undefined'.",
+  "TS18048: 'Module.FS' is possibly 'undefined'.",
+  "TS2722: Cannot invoke an object which is possibly 'undefined'.",
+])
+
+const SPREAD_ERROR =
+  'TS2556: A spread argument must either have a tuple type or be passed to a rest parameter.'
+
+export function bridgeDiagnostic(
+  message: string,
+  stage: 'bridge' | 'payload' | 'viewport',
+): boolean {
+  if (stage === 'viewport') {
+    return VIEW_ERRORS.has(message)
+  }
+
+  return stage === 'bridge'
+    ? BRIDGE_ERRORS.has(message)
+    : message === SPREAD_ERROR
+}
+
+export function nativePayloadDraft(source: string, target: string): string {
+  if (!NATIVE_TEST.test(target) || /\brequireCommand\b/u.test(source)) {
+    return source
+  }
+
+  const tree = typescript.createSourceFile(
+    target,
+    source,
+    typescript.ScriptTarget.Latest,
+    true,
+  )
+  const payloads: Node[] = []
+
+  function visit(node: Node): void {
+    if (paddedCommand(node, node)) {
+      payloads.push(node)
+    }
+
+    typescript.forEachChild(node, visit)
+  }
+
+  visit(tree)
+  if (!payloads.length || source.startsWith('#!')) {
+    return source
+  }
+
+  let draft = source
+  for (const payload of payloads.reverse()) {
+    const start = payload.getStart()
+    const typed = payload.getText().replace('Array(', 'Array<number>(')
+    draft =
+      draft.slice(0, start) +
+      'requireCommand(' +
+      typed +
+      ')' +
+      draft.slice(payload.end)
+  }
+
+  return COMMAND_IMPORT + '\n' + draft
+}
+
+const VIEW_ERRORS = new Set([
+  "TS18048: 'goonkMobileState' is possibly 'undefined'.",
+  "TS18049: 'goonkMobileState.mapOverview' is possibly 'null' or 'undefined'.",
+  "TS18048: 'view' is possibly 'undefined'.",
+  "TS18048: 'viewport' is possibly 'undefined'.",
+  "TS18048: 'v' is possibly 'undefined'.",
+])
+const MAP_READ =
+  /^const (view|viewport|v)\s*=\s*goonkMobileState\.mapOverview\.view;?$/u
+const FIRST_COORDINATE =
+  /^(?:return\s*\{\s*x:\s*(?:Math\.round\()?|Module\._vcmiMobilePointer\()(view|viewport|v)\.x\s*\+/u
+const REQUIRE_MAP =
+  "if (goonkMobileState === undefined) { throw new Error('Missing goonkMobileState') } if (goonkMobileState.mapOverview === undefined || goonkMobileState.mapOverview === null) { throw new Error('Missing map overview') } "
+
+function viewportRead(
+  node: Node,
+): readonly [typescript.Statement, string] | undefined {
+  if (!typescript.isArrowFunction(node) || !typescript.isBlock(node.body)) {
+    return undefined
+  }
+
+  const caller = node.parent
+  if (!typescript.isCallExpression(caller) || caller.arguments[0] !== node) {
+    return undefined
+  }
+
+  if (node.parameters.length || !EVALUATE.test(caller.expression.getText())) {
+    return undefined
+  }
+
+  const [read, observation] = node.body.statements
+  if (!read || !observation) {
+    return undefined
+  }
+
+  const name = MAP_READ.exec(read.getText())?.[1]
+  const coordinate = FIRST_COORDINATE.exec(observation.getText())?.[1]
+
+  if (!name || coordinate !== name) {
+    return undefined
+  }
+
+  return [read, name]
+}
+
+export function nativeViewportDraft(source: string, target: string): string {
+  if (
+    !NATIVE_TEST.test(target) ||
+    !source.includes('goonkMobileState.mapOverview.view')
+  ) {
+    return source
+  }
+
+  const tree = typescript.createSourceFile(
+    target,
+    source,
+    typescript.ScriptTarget.Latest,
+    true,
+  )
+  const reads = new Map<typescript.Statement, string>()
+
+  function visit(node: Node): void {
+    const read = viewportRead(node)
+    if (read) {
+      reads.set(...read)
+    }
+
+    typescript.forEachChild(node, visit)
+  }
+
+  visit(tree)
+  let draft = source
+  for (const [read, name] of [...reads].reverse()) {
+    const guard =
+      '\nif (' +
+      name +
+      " === undefined) { throw new Error('Missing viewport') } "
+    const prefix = draft.slice(0, read.getStart())
+    const suffix = draft.slice(read.end)
+    draft = prefix + REQUIRE_MAP + read.getText() + guard + suffix
   }
 
   return draft

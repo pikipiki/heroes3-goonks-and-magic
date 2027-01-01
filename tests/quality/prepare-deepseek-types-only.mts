@@ -162,6 +162,12 @@ function prepare(
   const drafts = withDrafts
     ? nativeDrafts(typed, options, project, errors, ROOT)
     : undefined
+  const references = new Map(typed)
+  for (const [path, draft] of drafts ?? []) {
+    references.set(path, draft.source)
+  }
+
+  const prepared = drafts?.size ? virtualProject(references, options) : project
   const entries = []
   for (const [filename, source] of originals) {
     const target = filename.replace(/\.mjs$/u, '.mts')
@@ -171,13 +177,19 @@ function prepare(
       throw new Error('Missing compiler source ' + target)
     }
 
+    const current = drafts?.has(absolute) ? prepared : project
+    const referenced = current.getSourceFile(absolute)
+    if (!referenced) {
+      throw new Error('Missing prepared source ' + target)
+    }
+
     entries.push({
       input_path: filename,
       output_path: target,
       source,
       diagnostics: errors.get(absolute) ?? [],
       native_draft: drafts?.get(absolute),
-      references: referenceSignatures(parsed, project),
+      references: referenceSignatures(referenced, current),
       case_type_hints: literalCaseHints(parsed),
       mechanical_type_hints: withHints
         ? (hints?.get(absolute) ?? null)

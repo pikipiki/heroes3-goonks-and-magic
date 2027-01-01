@@ -16701,10 +16701,17 @@
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/lifecycle-suite.mjs"
   },
-  "work/browser-tests/loading-artwork-e2e.mjs": {
-    "evidence": "work/browser-tests/lifecycle-suite.mts#journeys; classification evidence, execution proof separate",
+  "work/browser-tests/loading-artwork-e2e.mts": {
+    "evidence": "Chargement depuis cinq écrans et échecs de lancement, deux orientations sur Chromium et WebKit. Même séquence de 184 assertions Playwright.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/loading-artwork-e2e.mjs",
+    "guardedReplay": {
+      "originalSha256": "9fa3803d0d51ba8688a97547fe25abd5904f83b926e1f215a4add8dd06074df8",
+      "candidateSha256": "49aa01e47e522eb542739396d3f5f3386fc8367f7f25cdef290992e6f7772005",
+      "tests": 4,
+      "assertionTraceSha256": "9adaee43cdc041cd7ae3c871636d71283e514be776bda4d7a99e60d80ed069a6"
+    }
   },
   "work/browser-tests/lobby-choice-proof-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
@@ -28397,5 +28404,26 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Fichier migré vers tests/henchman-sheet.test.mts avec les mêmes cas."
+  },
+  "tests/quality/migration-guard-artwork.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vérifie les quatre lectures obligatoires et le rejet des substitutions dans les assertions de chargement."
+  },
+  "work/browser-tests/native-command-payload.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Valide les six champs numériques avant transmission de la même commande à Playwright."
+  },
+  "tests/quality/migration-browser-guards.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "evidence": "Contrôle les lectures de pixels et les tableaux complétés avant transmission au moteur.",
+    "control": "native"
+  },
+  "tests/quality/deepseek-native-payload.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Refuse une trame incomplète ou modifiée et tout changement d’assertion ou de destinataire."
   }
 }

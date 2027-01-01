@@ -3,6 +3,9 @@ import typescript from 'typescript'
 
 import {
   nativeBridgeDraft,
+  nativePayloadDraft,
+  nativeViewportDraft,
+  bridgeDiagnostic,
   nativeCommandDraft,
 } from './deepseek-native-bridge.mts'
 import { browserOutputDraft } from './deepseek-browser-output.mts'
@@ -39,17 +42,14 @@ const DRAFT_STAGES = new Map([
   ['output', browserOutputDraft],
   ['command', nativeCommandDraft],
   ['bridge', nativeBridgeDraft],
+  ['payload', nativePayloadDraft],
+  ['viewport', nativeViewportDraft],
 ])
 const ERROR_DIAGNOSTIC = /^TS(?:7034|7005): Variable 'errors' implicitly has /u
 const WAIT_DIAGNOSTIC = /^TS(?:2554|7006|7031): /u
 const WAIT_RECEIVER =
   "is not assignable to type '(ready: () => boolean) => NativeWaitResult'.\n" +
   '  Target signature provides too few arguments. Expected 2 or more, but got 1.'
-const BRIDGE_ERRORS = new Set([
-  "TS18048: 'Module' is possibly 'undefined'.",
-  "TS18048: 'Module.FS' is possibly 'undefined'.",
-  "TS2722: Cannot invoke an object which is possibly 'undefined'.",
-])
 const OPTIONAL_STATE = "TS18048: 'goonkMobileState' is possibly 'undefined'."
 
 function readsStateFirst(expression: Expression): boolean {
@@ -119,10 +119,11 @@ function callbackBody(node: Node): Expression | undefined {
 }
 
 export function nativeDraft(tree: SourceFile, target: string): string {
-  const original = tree.text
   if (!NATIVE.test(target) && !FOUR_LOTS.test(target)) {
-    return original
+    return tree.text
   }
+
+  const original = tree.text
 
   const bodies: Expression[] = []
 
@@ -176,8 +177,9 @@ export function improvesState(
       return message.startsWith('TS7019: Rest parameter ')
     }
 
-    if (stage === 'bridge') {
-      return BRIDGE_ERRORS.has(message)
+    const bridge = stage === 'bridge' || stage === 'payload'
+    if (bridge || stage === 'viewport') {
+      return bridgeDiagnostic(message, stage)
     }
 
     if (stage === 'output') {
@@ -322,10 +324,9 @@ export function nativeDrafts(
     }
   }
 
-  const guarded = verifiedDrafts(files, drafts, options, errors, 'state')
+  const results = verifiedDrafts(files, drafts, options, errors, 'state')
   const sources = new Map(files)
   const residual = new Map(errors)
-  const results = new Map(guarded)
   for (const [stage, prepare] of DRAFT_STAGES) {
     const proposals = new Map<string, string>()
     for (const [path, entry] of results) {

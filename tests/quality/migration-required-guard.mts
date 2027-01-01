@@ -1,3 +1,8 @@
+import {
+  checksArtworkReads,
+  LOADING_ARTWORK,
+  commandEdits,
+} from './migration-browser-guards.mts'
 import { PIXEL_TOLERANCE, REPLAYED_TOOLS } from './migration-replay-scope.mts'
 import {
   checksFileIdentity,
@@ -140,24 +145,10 @@ function singleUseBinding(
   )
 }
 
-function requiredValueEdits(
-  previous: SourceFile,
+function requiredImports(
   proposed: SourceFile,
-  target: string,
-  insideAssertion: (node: Node) => boolean,
-): GuardEdit[] {
-  const replayedTool = REPLAYED_TOOLS.has(target)
-  const replayedScriptTool = target === 'scripts/check-migration-handover.mts'
-  const rootNodeTest = ROOT_NODE_TEST.test(target)
-  const testGate = QUALITY_TEST.test(target) || replayedTool || rootNodeTest
-  if (!replayedScriptTool && !testGate) {
-    return []
-  }
-
-  const rootScopedGuard = replayedScriptTool || rootNodeTest
-  const localSource =
-    target === PIXEL_TOLERANCE ? VISUAL_REQUIRED_VALUE : REQUIRED_VALUE
-  const expectedSource = rootScopedGuard ? ROOT_REQUIRED_VALUE : localSource
+  expectedSource: string,
+): Map<string, ImportDeclaration> {
   const imports = new Map<string, ImportDeclaration>()
   for (const statement of proposed.statements) {
     if (typescript.isImportDeclaration(statement)) {
@@ -168,6 +159,29 @@ function requiredValueEdits(
     }
   }
 
+  return imports
+}
+
+function requiredValueEdits(
+  previous: SourceFile,
+  proposed: SourceFile,
+  target: string,
+  insideAssertion: (node: Node) => boolean,
+): GuardEdit[] {
+  const replayedTool = REPLAYED_TOOLS.has(target)
+  const replayedScriptTool = target === 'scripts/check-migration-handover.mts'
+  const rootNodeTest = ROOT_NODE_TEST.test(target)
+  const testGate = QUALITY_TEST.test(target) || replayedTool || rootNodeTest
+  const allowedScript = replayedScriptTool || target === LOADING_ARTWORK
+  if (!allowedScript && !testGate) {
+    return []
+  }
+
+  const rootScopedGuard = replayedScriptTool || rootNodeTest
+  const localSource =
+    target === PIXEL_TOLERANCE ? VISUAL_REQUIRED_VALUE : REQUIRED_VALUE
+  const expectedSource = rootScopedGuard ? ROOT_REQUIRED_VALUE : localSource
+  const imports = requiredImports(proposed, expectedSource)
   const [binding] = imports
   if (imports.size !== 1 || !binding) {
     return []
@@ -186,7 +200,14 @@ function requiredValueEdits(
       !checksFileIdentity(node, insideAssertion) &&
       !checksMappedCapture(node, insideAssertion),
   )
-  if (calls.length === 0) {
+  if (!calls.length) {
+    return []
+  }
+
+  if (
+    target === LOADING_ARTWORK &&
+    !checksArtworkReads(calls, insideAssertion)
+  ) {
     return []
   }
 
@@ -317,6 +338,7 @@ export function additionalRequiredGuardEdits(
 ): GuardEdit[] {
   const values = requiredValueEdits(previous, proposed, target, insideAssertion)
   const fixtures = fixtureEdits(previous, proposed, target, insideAssertion)
+  const commands = commandEdits(previous, proposed, target, insideAssertion)
 
-  return [...values, ...fixtures]
+  return [...values, ...fixtures, ...commands]
 }

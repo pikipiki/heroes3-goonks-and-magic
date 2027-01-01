@@ -1,5 +1,50 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 1er janvier 2027 — P08 et P09, commandes natives et chargement
+
+Après `94868d336`, le préparateur extrait les signatures des imports du
+brouillon, tout en gardant le JavaScript initial comme référence de
+comparaison. Le nouveau garde vérifie que la commande déjà complétée par
+le scénario contient six nombres. Il transmet le même tableau sans le
+modifier. Le harnais vérifie la destination et le remplissage et refuse
+une substitution ou un garde ajouté à une assertion.
+
+- Sur les 14 brouillons du pilote encore à traiter, les diagnostics
+  passent de 978 à 548 au lieu de 571 sur les mêmes sources. Cinq
+  parcours gagnent un contrôle de commande et trois bénéficient des
+  gardes de carte sur accès immédiat. Sept fichiers distincts progressent,
+  aucun de ces brouillons ne compile encore sans erreur à lui seul. Deuxième compilation et comparaison exécutable identiques
+  aux résultats annoncés. Les 14 requêtes ont été construites localement.
+  Les cinq concernées donnent la signature complète du garde. Limites
+  simulées de 65 536 puis 131 072 uniquement en cas de troncature.
+  Aucun nouvel appel. Le dernier pilote réel reste à 1/20 et les vagues
+  restent suspendues sous 10/20.
+- `loading-artwork-e2e` passe en TypeScript avec les mêmes 184 appels
+  Playwright dans le même ordre sur quatre configurations Chromium
+  et WebKit. Le seul diagnostic de lisibilité hérité change de chemin,
+  à total constant. Typage strict UI et qualité, lint indexé, formatage,
+  signaux, inventaire et commentaires vérifiés. 870 tests réussis dans 74 suites.
+  Les trois copies de dépôt pour le lint et le hook incluent désormais
+  le validateur navigateur. Le test du hook UI copie aussi le périmètre
+  de rejeu manquant. Les cinq tests Node du hook passent.
+- `shell-fixture` reste en JavaScript après trois écarts de compteurs.
+  Les 3 804 appels Playwright du parcours bounded-concealment sont
+  identiques. Les assertions Node de vérification des images de campagne
+  varient déjà en JavaScript (98, 97, 116) et divergent en TypeScript
+  (78, 78, 79). Les huit autres parcours concordent. Conserver le
+  brouillon à part et fiabiliser la fin des requêtes d’images dans le
+  témoin avant tout nouvel essai. Aucune assertion exclue.
+- 39 conversions contrôlées depuis `394fa3f15`. Il reste 487 fichiers,
+  dont 383 tests, 58 outils, 36 sources et 10 prototypes. Les 1 063
+  chemins gelés sont intacts.
+
+Continuer les contrats partagés et les ports vérifiables. Le brouillon
+mobile-review139 compile une fois complété mais le lint bloque encore
+les ordres numériques, une lecture non typée et deux valeurs calculées.
+Ne pas le compter. Regrouper les preuves avant précontrôle et qualification
+sur la même révision puis Pages et Safari. Seules les références de
+couverture de pages.yml peuvent changer. Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, salon en ligne et comparaisons
 
 Après `b12fdacad`, conversion locale de `online-room-rail-e2e`, refusé

@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import {
   chromium,
   expect,
@@ -8,23 +9,38 @@ import { screenCases } from './material-screen-cases.mjs'
 import { openShell } from './shell-fixture.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 
+import type { Browser, Page } from 'playwright'
+
 const engineScreens = ['menu', 'lobby', 'load', 'campaign', 'dialog']
-const [, readyLobby] = screenCases.find(([name]) => name === 'setup')
+const [, readyLobby] = required(
+  screenCases.find(([name]) => name === 'setup'),
+  'setup screen',
+)
 const viewports = {
   portrait: { size: { width: 390, height: 844 }, share: 0.3 },
   landscape: { size: { width: 844, height: 390 }, share: 0.5 },
 }
 
-async function artworkShare(page) {
+async function artworkShare(page: Page): Promise<number> {
   const { data } = PNG.sync.read(await page.screenshot())
   let visible = 0
   for (let index = 0; index < data.length; index += 4)
-    if (data[index] > 240 && data[index + 1] < 15 && data[index + 2] > 240)
+    if (
+      required(data[index], 'red') > 240 &&
+      required(data[index + 1], 'green') < 15 &&
+      required(data[index + 2], 'blue') > 240
+    )
       visible += 1
+
   return visible / (data.length / 4)
 }
 
-async function followLaunch(page, show, context, share) {
+async function followLaunch(
+  page: Page,
+  show: Awaited<ReturnType<typeof openShell>>,
+  context: string,
+  share: number,
+): Promise<void> {
   await show({ mode: 'menu', sessionState: 0, windowToken: 1 })
   await show({ ...readyLobby, sessionState: 3, windowToken: 2 })
   await page
@@ -38,7 +54,11 @@ async function followLaunch(page, show, context, share) {
     .toBeGreaterThan(share)
 }
 
-async function followLoading(page, context, share) {
+async function followLoading(
+  page: Page,
+  context: string,
+  share: number,
+): Promise<void> {
   const show = await openShell(page, screenCases)
   const scene = page.getByLabel('Scène de jeu tactile', { exact: true })
   const progress = page.getByRole('progressbar', {
@@ -64,10 +84,11 @@ async function followLoading(page, context, share) {
     await expect(scene, message).toBeVisible()
     await show({ mode: 'lobby', sessionState: 0 })
   }
+
   await followLaunch(page, show, context, share)
 }
 
-async function followFailedLaunch(page, context) {
+async function followFailedLaunch(page: Page, context: string): Promise<void> {
   const show = await openShell(page, screenCases)
   const menu = { mode: 'menu', windowToken: 1 }
   for (const failure of [
@@ -100,9 +121,13 @@ async function followFailedLaunch(page, context) {
   }
 }
 
-async function verifyOrientation(browser, context, { size, share }) {
+async function verifyOrientation(
+  browser: Browser,
+  context: string,
+  { size, share }: typeof viewports.portrait,
+): Promise<void> {
   const page = await browser.newPage({ viewport: size, hasTouch: true })
-  const errors = []
+  const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await silenceTestAudio(page)
   await followLoading(page, context, share)
@@ -116,6 +141,7 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
   try {
     for (const [orientation, viewport] of Object.entries(viewports))
       await verifyOrientation(browser, `${engineName} ${orientation}`, viewport)
+
     console.log(
       `PASS ${engineName}: the loading artwork stays visible from ${engineScreens.length} engine screens`,
     )
