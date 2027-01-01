@@ -229,7 +229,13 @@ export function digestParameterDraft(source: string, target: string): string {
   return source
 }
 
-const PARAMETER_STAGES = new Set(['parameters', 'scenario', 'screen', 'digest'])
+const PARAMETER_STAGES = new Set([
+  'parameters',
+  'scenario',
+  'screen',
+  'digest',
+  'journey',
+])
 const PARAMETER_DIAGNOSTIC = /^TS(?:7006|7031): /u
 const MIME_TABLE = /^(?:mime|mimes|contentTypes|fileTypes|type)$/u
 const MIME_INDEX =

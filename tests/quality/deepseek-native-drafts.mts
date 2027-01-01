@@ -22,6 +22,10 @@ import {
   browserErrorDraft,
   collectorDiagnostic,
 } from './deepseek-browser-errors.mts'
+import {
+  journeyParameterDraft,
+  retainBrowserParameters,
+} from './deepseek-journey-parameters.mts'
 import { nativeWaitDraft, waitDiagnostic } from './deepseek-native-waits.mts'
 import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
 import {
@@ -40,6 +44,7 @@ const DRAFT_STAGES = new Map([
   ['errors', browserErrorDraft],
   ['scenario', scenarioParameterDraft],
   ['parameters', browserParameterDraft],
+  ['journey', journeyParameterDraft],
   ['screen', screenParameterDraft],
   ['output', browserOutputDraft],
   ['command', nativeCommandDraft],
@@ -154,12 +159,35 @@ function checkDraftGroup(
     const inputs = new Map([...files, ...drafts])
     const project = virtualProject(inputs, context.options, context.roots)
     const checked = compilerDiagnostics(project)
+    let revised = false
     const previous = drafts.size
     results.clear()
     for (const [path, source] of drafts) {
       const baseline = errors.get(path) ?? []
       const diagnostics = checked.get(path) ?? []
       if (!improvesState(baseline, diagnostics, stage)) {
+        const parameters = stage === 'journey' || stage === 'parameters'
+        if (parameters && context.reference) {
+          const tree = project.getSourceFile(path)
+          const changes = retainBrowserParameters(
+            stage,
+            tree,
+            messages(baseline),
+            diagnostics,
+          )
+          const target = relative(context.reference.root, path)
+          const original = context.reference.originals.get(path)
+          if (
+            changes &&
+            original &&
+            !guardedMigrationDifference(original, changes, target)
+          ) {
+            drafts.set(path, changes)
+            revised = true
+            continue
+          }
+        }
+
         drafts.delete(path)
         continue
       }
@@ -167,7 +195,7 @@ function checkDraftGroup(
       results.set(path, { source, diagnostics })
     }
 
-    if (previous !== drafts.size) {
+    if (revised || previous !== drafts.size) {
       continue
     }
 
@@ -218,7 +246,11 @@ export function nativeDrafts(
     }
   }
 
-  const context = { options, roots: trees.getRootFileNames() }
+  const context = {
+    options,
+    roots: trees.getRootFileNames(),
+    reference: { originals: files, root },
+  }
   const results = verifiedDrafts(files, drafts, context, errors, 'state')
   const sources = new Map(files)
   const residual = new Map(errors)

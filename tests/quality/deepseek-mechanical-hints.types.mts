@@ -1,6 +1,10 @@
 import type { CompilerOptions } from 'typescript'
 
 export interface DraftContext {
+  readonly reference?: {
+    readonly originals: ReadonlyMap<string, string>
+    readonly root: string
+  }
   readonly options: CompilerOptions
   readonly roots: readonly string[]
 }

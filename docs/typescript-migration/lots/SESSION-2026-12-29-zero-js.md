@@ -1,5 +1,28 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 1er janvier 2027 — P08 et P09, préparation des parcours navigateur
+
+Le préparateur DeepSeek hors ligne reconnaît NativeJourney et LobbyJourney
+par leurs imports. Une fonction incompatible ne condamne plus les autres
+annotations de parcours ou de paramètres Playwright. Chaque proposition
+réduite repasse la vérification de fidélité puis le contrôle des diagnostics
+du projet et des consommateurs. Aucun changement de seuil.
+
+Sur les mêmes 44 sources JS que dans les anciennes préparations locales,
+les brouillons passent de 7 à 49 paramètres annotés Page, Browser,
+NativeJourney ou LobbyJourney (décompte par AST, gain sur 19 fichiers).
+Les groupes de préparation diffèrent, ces chiffres mesurent les brouillons,
+sans constituer un taux de conversion. Sur les 22 brouillons concernés,
+19 sont bloqués au filtrage et les trois autres ont encore 6 à 18 erreurs
+TypeScript et du lint. Aucun nouvel envoi. Aucun fichier compté comme converti.
+
+TypeScript qualité strict, lint indexé, format, commentaires et 116 tests
+ciblés réussis. 64 ports depuis `394fa3f15` hors production, 462 fichiers
+restants. Poursuivre les contrats des aides de navigateur et les tests
+locaux. Réserver DeepSeek aux candidats presque terminés après validation
+du JS. Grandes vagues suspendues. Garder les 1 063 chemins gelés intacts.
+Autorisation limitée aux références de couverture de pages.yml.
+Aucun déploiement du serveur du relais.
 ## 1er janvier 2027 — P08 et P09, façades et commandes de carte et de combat
 
 64 conversions vérifiées depuis `394fa3f15`, hors production. G0 conserve

@@ -2,11 +2,15 @@ import { resolve } from 'node:path'
 
 import { expect, test } from 'vitest'
 
+import { nativeDrafts } from './deepseek-native-drafts.mts'
+import { journeyParameterDraft } from './deepseek-journey-parameters.mts'
+import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
 import { browserParameterDraft } from './deepseek-browser-parameters.mts'
 import { testReadDrafts } from './deepseek-test-reads.mts'
 import { referenceSignatures } from './deepseek-reference-signatures.mts'
 import {
   checkVirtualTypescript,
+  compilerDiagnostics,
   compilerOptions,
   virtualProject,
 } from './mechanical-typescript-project.mts'
@@ -141,4 +145,69 @@ test('only guards a standalone awaited click on a nullable element', () => {
     "import { required } from '../../src/browser/required-value.mts'\n" +
       guarded,
   )
+})
+
+const JOURNEY_TARGET = 'work/browser-tests/example-native-e2e.mts'
+const NATIVE_IMPORT = "import { chooseAction } from './native-journey.mjs'"
+const LOBBY_IMPORT = "import { openLobby } from './lobby-visual-journey.mts'"
+const JOURNEY_READ = 'function read(journey) { return journey.page }'
+
+test.each([
+  [NATIVE_IMPORT, 'NativeJourney'],
+  [LOBBY_IMPORT, 'LobbyJourney'],
+])(
+  'types the journey supplied by %s without changing execution',
+  (header, contract) => {
+    const source = [header, JOURNEY_READ].join('\n')
+    const result = journeyParameterDraft(source, JOURNEY_TARGET)
+
+    expect(result).toContain('journey: ' + contract)
+    expect(journeyParameterDraft(result, JOURNEY_TARGET)).toBe(result)
+    expect(
+      guardedMigrationDifference(source, result, JOURNEY_TARGET),
+    ).toBeUndefined()
+  },
+)
+
+test('leaves ambiguous journeys and existing contracts alone', () => {
+  const ambiguous = [NATIVE_IMPORT, LOBBY_IMPORT, JOURNEY_READ].join('\n')
+  const unrelated = [NATIVE_IMPORT, JOURNEY_READ].join('\n')
+  const reserved = [unrelated, 'type NativeJourney = string'].join('\n')
+  const fake = ['// ' + NATIVE_IMPORT, JOURNEY_READ].join('\n')
+
+  expect(journeyParameterDraft(ambiguous, JOURNEY_TARGET)).toBe(ambiguous)
+  expect(journeyParameterDraft(unrelated, 'tests/example.mts')).toBe(unrelated)
+  expect(journeyParameterDraft(reserved, JOURNEY_TARGET)).toBe(reserved)
+  expect(journeyParameterDraft(fake, JOURNEY_TARGET)).toBe(fake)
+})
+
+test('keeps only journey annotations compatible with the original diagnostics', () => {
+  const root = resolve(import.meta.dirname, '../..')
+  const path = resolve(root, JOURNEY_TARGET)
+  const source = [
+    "import { openNativeJourney } from './native-journey.mjs'",
+    "import { chromium } from 'playwright-core'",
+    'export function read(journey) { return journey.page }',
+    'export function invalid(journey) { return journey.other }',
+    'export function title(page) { return page.title() }',
+    'export function rejected(page) { return page.unavailable() }',
+    'export { openNativeJourney, chromium }',
+  ].join('\n')
+  const files = new Map([[path, source]])
+  const options = compilerOptions()
+  const project = virtualProject(files, options)
+  const errors = compilerDiagnostics(project)
+  const drafts = nativeDrafts(files, options, project, errors, root)
+  const draft = drafts.get(path)
+
+  expect(draft?.source).toContain('title(page: Page)')
+  expect(draft?.source).toContain('read(journey: NativeJourney)')
+  expect(draft?.source).toContain('invalid(journey)')
+  expect(draft?.source).toContain('rejected(page)')
+  expect(draft?.diagnostics).toHaveLength(2)
+  expect(draft?.diagnostics[1]).toContain("TS7006: Parameter 'page'")
+  expect(draft?.diagnostics[0]).toContain("TS7006: Parameter 'journey'")
+  expect(
+    guardedMigrationDifference(source, draft?.source ?? '', JOURNEY_TARGET),
+  ).toBeUndefined()
 })
