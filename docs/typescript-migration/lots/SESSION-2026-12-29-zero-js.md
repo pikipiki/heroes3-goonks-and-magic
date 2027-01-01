@@ -5019,3 +5019,9 @@ Signalé par Franky le 1er janvier à 0 h 44 UTC : un petit blocage avant l'arri
 - Essais : 1 229 sur la 3D, le combat, la ville et les parcours, modules changés à 100 %.
 - Le contrôle complet de `896f09f1f` a été arrêté à mi-chemin, précontrôle vert, pour contrôler ce lot et les sorts ensemble.
 - Reste : contrôle complet, publication et vérification en ligne des deux.
+
+### Publication des sorts et du chargement
+
+- Les sorts rejoués : publication Pages 53068800453 verte sur `fc6d9f8be`, 764 fichiers servis identiques. Deux sorts lancés sur le jeu en ligne, tours suivants et changements de vue : aucun ne se rejoue.
+- Contrôle complet 53072788872 vert sur `1c924f1d3`, couverture épinglée.
+- Reste : suivre Pages, comparer les fichiers servis, vérifier les sorts et le chargement en ligne.
