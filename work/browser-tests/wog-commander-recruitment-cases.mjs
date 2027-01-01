@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { revealNativeAction } from './native-ui-actions.mjs'
+import { revealNativeAction } from './commander-recruitment-action.mts'
 
 const guardian = /temple guardian|gardien du temple/i
 

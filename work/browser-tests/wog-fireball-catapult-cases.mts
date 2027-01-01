@@ -1,4 +1,8 @@
+import { orderCodes } from '../../src/browser/engine/order-codes.mts'
 import assert from 'node:assert/strict'
+import type { SiegeFrame, SiegeScenario } from './wog-town-cases.types.mts'
+
+declare const goonkMobileState: SiegeFrame
 
 export async function testFireballCatapult({
   boot,
@@ -9,7 +13,7 @@ export async function testFireballCatapult({
   wait,
   page,
   report,
-}) {
+}: SiegeScenario): Promise<void> {
   await boot({
     enabled: false,
     adventureFixture: 'fireball-catapult',
@@ -22,17 +26,21 @@ export async function testFireballCatapult({
     enemyCount: 160,
   })
   const hero = await sheet()
-  await command(63)
+  await command(orderCodes.closeHero)
   await wait(() => goonkMobileState.mode === 'map')
   await approachEnemy()
   await wait(() => goonkMobileState.mode === 'battle')
-  await command(15)
+  await command(orderCodes.endBattleOpening)
   await wait(() => goonkMobileState.battleUnits?.some((unit) => unit.enemy))
   const opening = await state()
   const catapult = opening.battleUnits.find(
     (unit) => !unit.enemy && unit.key === 'core:catapult',
   )
   assert.equal(catapult?.count, 1)
+  if (catapult === undefined) {
+    throw new Error('Missing catapult')
+  }
+
   assert.equal(catapult.remainingShots, 8)
   assert.equal(catapult.maximumHealth, 950 + hero.level * 50)
 
@@ -40,7 +48,8 @@ export async function testFireballCatapult({
     await wait(() => goonkMobileState.canAct && goonkMobileState.activeUnit)
     const active = (await state()).activeUnit
     if (active.key === 'core:catapult') break
-    await command(13)
+
+    await command(orderCodes.defendInBattle)
     await wait(
       (previous) =>
         !goonkMobileState.canAct ||
@@ -48,6 +57,7 @@ export async function testFireballCatapult({
       active.stackId,
     )
   }
+
   await wait(
     () =>
       goonkMobileState.canAct &&
@@ -57,7 +67,11 @@ export async function testFireballCatapult({
     (unit) => unit.enemy && unit.canShootAt,
   )
   assert(target)
-  await command(14, 4, target.occupied[0])
+  if (target.occupied[0] === undefined) {
+    throw new Error('Missing target position')
+  }
+
+  await command(orderCodes.aimSpell, 4, target.occupied[0])
   await wait(() =>
     goonkMobileState.battleUnits?.some(
       (unit) => unit.key === 'core:catapult' && unit.remainingShots === 7,

@@ -1,4 +1,8 @@
+import { orderCodes } from '../../src/browser/engine/order-codes.mts'
 import assert from 'node:assert/strict'
+import type { BankScenario, TownProjection } from './wog-town-cases.types.mts'
+
+declare const goonkMobileState: TownProjection
 
 export async function testLoanBank({
   boot,
@@ -7,13 +11,14 @@ export async function testLoanBank({
   wait,
   page,
   report,
-}) {
+}: BankScenario): Promise<void> {
   const market = async () => {
-    await command(5, 0)
+    await command(orderCodes.openTown, 0)
     await wait(() => goonkMobileState.mode === 'town')
-    await command(39, 14)
+    await command(orderCodes.openBuilding, 14)
     await wait(() => goonkMobileState.mode === 'market')
   }
+
   for (const enabled of [0, 1]) {
     await boot({
       enabled: false,
@@ -32,9 +37,20 @@ export async function testLoanBank({
     }
 
     const before = (await state()).resources[0]
-    const wood = (await state()).loanBank.offers.find(
-      (offer) => offer.resource === 0,
-    )
+    if (before === undefined) {
+      throw new Error('Missing wood stock')
+    }
+
+    const bankState = (await state()).loanBank
+    if (bankState === undefined) {
+      throw new Error('Missing bank')
+    }
+
+    const wood = bankState.offers.find((offer) => offer.resource === 0)
+    if (wood === undefined) {
+      throw new Error('Missing wood offer')
+    }
+
     assert.equal(wood.limit, 5)
     await bank.tap()
     const resource = page().getByRole('combobox', { name: 'Resource' })
@@ -44,14 +60,14 @@ export async function testLoanBank({
     await page().getByRole('button', { name: 'Borrow' }).tap()
     await wait(() => goonkMobileState.loanBank?.loan?.balance === 6)
     assert.equal((await state()).resources[0], before + 5)
-    await command(115, 0, 5)
+    await command(orderCodes.borrowResources, 0, 5)
     await page().getByRole('button', { name: 'Market', exact: true }).tap()
     assert.equal((await state()).resources[0], before + 5)
-    await command(74)
+    await command(orderCodes.closeMarket)
     await wait(() => goonkMobileState.mode === 'town')
-    await command(0)
+    await command(orderCodes.cancel)
     await wait(() => goonkMobileState.mode === 'map')
-    await command(3)
+    await command(orderCodes.endTurn)
     await wait(
       () =>
         goonkMobileState.mode === 'map' &&
@@ -59,7 +75,12 @@ export async function testLoanBank({
         goonkMobileState.turn,
     )
     await market()
-    assert.equal((await state()).loanBank.loan.balance, 0)
+    const repayment = (await state()).loanBank
+    if (repayment === undefined) {
+      throw new Error('Missing repayment')
+    }
+
+    assert.equal(repayment.loan.balance, 0)
     assert.equal((await state()).resources[0], before - 1)
     await bank.tap()
     await amount.waitFor()

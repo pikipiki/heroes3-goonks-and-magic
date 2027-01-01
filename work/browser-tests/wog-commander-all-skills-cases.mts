@@ -1,7 +1,12 @@
+import { orderCodes } from '../../src/browser/engine/order-codes.mts'
 import assert from 'node:assert/strict'
 import { compileErm } from '../../scripts/era-bridge/campaigns/parser.mjs'
+import type { TrainingProgram } from './wog-spell-cases.types.mts'
+import type { SkillFrame, SkillScenario } from './wog-commander-cases.types.mts'
 
-const scriptProgram = compileErm(
+declare const goonkMobileState: SkillFrame
+
+const scriptProgram: TrainingProgram = compileErm(
   Buffer.from(`ZVSE
 !#IF:M^COMMANDER SKILLS START^;
 !#CO6:X1/1000000000;
@@ -20,7 +25,7 @@ export async function testCommanderAllSkills({
   wait,
   page,
   report,
-}) {
+}: SkillScenario): Promise<void> {
   await boot({
     enabled: false,
     adventureChoices: [[0, 1]],
@@ -36,10 +41,12 @@ export async function testCommanderAllSkills({
     const snapshot = await state()
     const dialog = snapshot.dialogPresentation
     if (!dialog) continue
+
     if (dialog.lines?.includes('COMMANDER SKILLS END')) {
       completed = true
       break
     }
+
     const tree = dialog.commanderTree
     if (tree) {
       const available =
@@ -48,7 +55,7 @@ export async function testCommanderAllSkills({
       assert(available)
       const skillId = available.id
       if (tree.selectedSkill !== skillId) {
-        await command(96, skillId)
+        await command(orderCodes.selectCommanderSkill, skillId)
         await wait(
           (chosenSkill) =>
             goonkMobileState.dialogPresentation?.commanderTree
@@ -57,10 +64,12 @@ export async function testCommanderAllSkills({
         )
       }
     }
+
     await page().locator('[data-dialog-confirm]:visible').tap()
     await wait(
       (previous) => {
         const next = goonkMobileState.dialogPresentation
+
         return (
           next &&
           (next.queryId !== previous.queryId ||
@@ -70,12 +79,13 @@ export async function testCommanderAllSkills({
       { queryId: dialog.queryId, level: tree?.level },
     )
   }
+
   assert(completed)
   await page().locator('[data-dialog-confirm]:visible').tap()
   await wait(() => goonkMobileState.mode === 'map' && goonkMobileState.turn)
-  await command(55)
+  await command(orderCodes.openHero)
   await wait(() => goonkMobileState.mode === 'hero')
-  await command(85)
+  await command(orderCodes.openCommander)
   await wait(() => goonkMobileState.dialogPresentation?.commanderTree)
   const latestTree = (await state()).dialogPresentation?.commanderTree
   assert(latestTree)

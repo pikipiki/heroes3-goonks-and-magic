@@ -1,4 +1,12 @@
+import { orderCodes } from '../../src/browser/engine/order-codes.mts'
 import assert from 'node:assert/strict'
+import type {
+  EnhancedFrame,
+  EnhancedScenario,
+  EnhancedSpell,
+} from './wog-commander-cases.types.mts'
+
+declare const goonkMobileState: EnhancedFrame
 
 export async function testEnhancedCommanders({
   boot,
@@ -9,7 +17,7 @@ export async function testEnhancedCommanders({
   approachEnemy,
   page,
   report,
-}) {
+}: EnhancedScenario): Promise<void> {
   for (const enabled of [0, 1]) {
     await boot({
       enabled: false,
@@ -24,10 +32,10 @@ export async function testEnhancedCommanders({
     await wait(() => goonkMobileState.dialogPresentation)
     const stone = (await state()).dialogPresentation.lines.join(' ')
     assert.match(stone, enabled ? /new lesson/i : /Opal of Magic/i)
-    await command(1)
+    await command(orderCodes.confirm)
     await wait(() => goonkMobileState.mode === 'map')
     await sheet()
-    await command(85)
+    await command(orderCodes.openCommander)
     await wait(() => goonkMobileState.dialogPresentation?.commanderTree)
     const { unit, commanderTree } = (await state()).dialogPresentation
     assert.equal(unit.name, 'Paladin')
@@ -47,6 +55,7 @@ export async function testEnhancedCommanders({
     })
     await page().close()
   }
+
   await testEnhancedSpell({
     boot,
     state,
@@ -66,7 +75,7 @@ async function testEnhancedSpell({
   approachEnemy,
   page,
   report,
-}) {
+}: EnhancedSpell): Promise<void> {
   await boot({
     enabled: false,
     adventureFixture: 'commander-double-spell',
@@ -79,18 +88,24 @@ async function testEnhancedSpell({
   })
   await approachEnemy()
   await wait(() => goonkMobileState.mode === 'battle')
-  await command(15)
+  await command(orderCodes.endBattleOpening)
   await wait(() => goonkMobileState.canAct && goonkMobileState.canRetreat)
   for (let turn = 0; turn < 8; ++turn) {
     const snapshot = await state()
     if (snapshot.activeUnit?.commander) break
-    await command(13, snapshot.activeStack, snapshot.round)
+
+    await command(
+      orderCodes.defendInBattle,
+      snapshot.activeStack,
+      snapshot.round,
+    )
     await wait(
       (unit) =>
         goonkMobileState.canAct && goonkMobileState.activeStack !== unit,
       snapshot.activeStack,
     )
   }
+
   const before = await state()
   assert.match(before.activeUnit?.name, /hierophant/i)
   const active = before.battleUnits.find(
@@ -101,20 +116,29 @@ async function testEnhancedSpell({
     (unit) => unit.key === 'core:archangel',
   )
   assert(target)
-  await command(14, 1)
+  await command(orderCodes.aimSpell, 1)
   await wait(() => /shield/i.test(goonkMobileState.selectedSpell))
-  await command(14, 3, target.occupied[0])
+  if (target.occupied[0] === undefined) {
+    throw new Error('Missing target position')
+  }
+
+  await command(orderCodes.aimSpell, 3, target.occupied[0])
   await wait((unit) => {
     const current = goonkMobileState.battleUnits?.find(
       (row) => row.stackId === unit,
     )
     const names = current?.spellEffects?.map((effect) => effect.name) ?? []
+
     return names.includes('Shield') && names.includes('Mirth')
   }, target.stackId)
   const after = await state()
   const commander = after.battleUnits.find(
     (unit) => unit.stackId === active.stackId,
   )
+  if (commander === undefined) {
+    throw new Error('Missing commander')
+  }
+
   assert.equal(commander.remainingCasts, active.remainingCasts - 1)
   report.scenarios.push({ appliedSpells: ['Shield', 'Mirth'], chargesUsed: 1 })
   await page().close()

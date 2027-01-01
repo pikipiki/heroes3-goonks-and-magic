@@ -7778,7 +7778,7 @@
       "count": 3
     }
   },
-  "work/browser-tests/wog-commander-all-skills-cases.mjs": {
+  "work/browser-tests/wog-commander-all-skills-cases.mts": {
     "playwright/no-raw-locators": {
       "count": 2
     }
@@ -7793,7 +7793,7 @@
       "count": 2
     }
   },
-  "work/browser-tests/wog-commander-sanctuary-cases.mjs": {
+  "work/browser-tests/wog-commander-sanctuary-cases.mts": {
     "playwright/no-raw-locators": {
       "count": 1
     }

@@ -1,4 +1,8 @@
+import { orderCodes } from '../../src/browser/engine/order-codes.mts'
 import assert from 'node:assert/strict'
+import type { WarfareScenario } from './wog-town-cases.types.mts'
+
+declare const goonkMobileState: NonNullable<typeof globalThis.goonkMobileState>
 
 export async function testWarfare({
   boot,
@@ -10,7 +14,7 @@ export async function testWarfare({
   page,
   save,
   report,
-}) {
+}: WarfareScenario): Promise<void> {
   for (const enabled of [0, 1]) {
     await boot({
       enabled: false,
@@ -33,17 +37,19 @@ export async function testWarfare({
           ['Artillery', 'Ballistics', 'First Aid'].includes(name),
         ),
       )
-      assert.equal(
-        hero.skills.find((skill) => skill.name === 'Warfare').mastery,
-        'Expert',
-      )
+      const warfare = hero.skills.find((skill) => skill.name === 'Warfare')
+      if (warfare === undefined) {
+        throw new Error('Missing Warfare skill')
+      }
+
+      assert.equal(warfare.mastery, 'Expert')
     } else {
       assert(!skillNames.includes('Warfare'))
       for (const name of ['Artillery', 'Ballistics', 'First Aid'])
         assert(skillNames.includes(name))
     }
 
-    await command(63)
+    await command(orderCodes.closeHero)
     await wait(() => goonkMobileState.mode === 'map')
     if (enabled) {
       const bytes = await save()
@@ -54,19 +60,24 @@ export async function testWarfare({
         hero.skills.map((skill) => skill.name),
         skillNames,
       )
-      await command(63)
+      await command(orderCodes.closeHero)
       await wait(() => goonkMobileState.mode === 'map')
     }
+
     const ballista = hero.warMachines.find((machine) => machine.artifact === 4)
     assert.equal(ballista?.stats.damagePercent, enabled ? 160 : 120)
     await approachEnemy()
     await wait(() => goonkMobileState.mode === 'battle')
-    await command(15)
+    await command(orderCodes.endBattleOpening)
     await wait(() => goonkMobileState.battleUnits?.some((unit) => unit.enemy))
     const catapult = (await state()).battleUnits.find(
       (unit) => !unit.enemy && unit.key === 'core:catapult',
     )
     assert.equal(catapult?.remainingShots, enabled ? 8 : 4)
+    if (ballista === undefined || catapult === undefined) {
+      throw new Error('Missing war machine')
+    }
+
     report.scenarios.push({
       enabled: Boolean(enabled),
       skillNames,

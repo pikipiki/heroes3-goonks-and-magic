@@ -813,7 +813,7 @@ try{
   await runCommanderWords({boot,state,command,wait,page:()=>page,report,output,save:()=>readCompletedNativeSave(page,command,{tag:954})});
  }
  if (process.env.CASES === 'commander-all-skills') {
-  const { testCommanderAllSkills } = await import('./wog-commander-all-skills-cases.mjs');
+  const { testCommanderAllSkills } = await import('./wog-commander-all-skills-cases.mts');
   await testCommanderAllSkills({boot, state, command, wait, page: () => page, report});
  }
  if (process.env.CASES === 'advanced-class-progression') {
@@ -908,7 +908,7 @@ try{
   else await testAdventureServices(services);
  }
  if (process.env.CASES === 'loan-bank') {
-  const { testLoanBank } = await import('./wog-loan-bank-cases.mjs');
+  const { testLoanBank } = await import('./wog-loan-bank-cases.mts');
   await testLoanBank({boot, state, command, wait, page: () => page, report});
  }
  if (process.env.CASES === 'castle-upgrades') {
@@ -1014,7 +1014,7 @@ try{
   await runArmyGrowth({boot,sheet,state,command,wait,approachEnemy,resolve,page:()=>page,report,output,save:()=>readCompletedNativeSave(page,command,{tag:940})});
  }
  if (process.env.CASES === 'commander-sanctuary') {
-  const { testCommanderSanctuary } = await import('./wog-commander-sanctuary-cases.mjs');
+  const { testCommanderSanctuary } = await import('./wog-commander-sanctuary-cases.mts');
   await testCommanderSanctuary({boot, state, approachEnemy, command, wait, page: () => page, report});
  }
  if (process.env.CASES === 'cart-travel') {
@@ -1022,7 +1022,7 @@ try{
   await testCartMovement({boot, state, approachEnemy, wait, page: () => page, report});
  }
  if (process.env.CASES === 'fireball-catapult') {
-  const { testFireballCatapult } = await import('./wog-fireball-catapult-cases.mjs');
+  const { testFireballCatapult } = await import('./wog-fireball-catapult-cases.mts');
   await testFireballCatapult({boot, sheet, state, approachEnemy, command, wait, page: () => page, report});
  }
  if (process.env.CASES === 'machine-participation') {
@@ -1035,7 +1035,7 @@ try{
   await testFirstAidMagic({boot, sheet, state, approachEnemy, command, wait, page: () => page, report});
  }
  if (process.env.CASES === 'warfare') {
-  const { testWarfare } = await import('./wog-warfare-cases.mjs');
+  const { testWarfare } = await import('./wog-warfare-cases.mts');
   await testWarfare({boot, sheet, state, command, wait, approachEnemy, page: () => page, report,
    save: () => readCompletedNativeSave(page, command, {tag: 951})});
  }
@@ -1049,7 +1049,7 @@ try{
   await testCommanderHuts({boot, sheet, state, command, wait, approachEnemy, page: () => page, report});
  }
  if (process.env.CASES === 'enhanced-commanders') {
-  const { testEnhancedCommanders } = await import('./wog-enhanced-commander-cases.mjs');
+  const { testEnhancedCommanders } = await import('./wog-enhanced-commander-cases.mts');
   await testEnhancedCommanders({boot, sheet, state, command, wait, approachEnemy, page: () => page, report});
  }
  if (process.env.CASES === 'commander-recruitment') {

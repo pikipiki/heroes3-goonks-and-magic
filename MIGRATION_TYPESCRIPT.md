@@ -4,6 +4,35 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, banque, machines et commandants
+
+90 conversions reconnues depuis `394fa3f15`, hors production. G0 conserve
+436 fichiers (342 tests, 50 outils, 34 sources, 10 prototypes). Les 1 063
+chemins gelés restent intacts.
+
+- Six parcours Chromium, mêmes 104 assertions dans le même ordre. Banque
+  10, guerre 14, catapulte 5, commandants renforcés 19, sanctuaire 6,
+  compétences 50. Pour les commandants renforcés, une capacité tirée au
+  hasard différait. Rejeu JS et TS à graine 15 sur le même moteur,
+  rapports identiques. Types des sept ressources de base dans l’ordre
+  de StringConstants.h avec une extension possible.
+- Le recrutement échouait en JavaScript au second affichage du menu
+  après rotation. Exclu de la sélection DeepSeek. Le test actif utilise
+  désormais commander-recruitment-action.mts avec les rôles et noms
+  accessibles. Six assertions en français et six en anglais reproduites
+  après intégration. Le module historique native-ui-actions.mjs reste
+  identique au CSV initial. Les autres consommateurs actifs restent à
+  examiner séparément sans toucher aux archives.
+- TypeScript strict, lint, format, signaux navigateur, inventaire et
+  preuves de renommage validés. Aucun nouvel envoi.
+
+Suite. Reprendre le recrutement sur sa référence corrigée, avec les deux
+langues. Garder les vagues suspendues jusqu’à 10/20, dernier pilote A/B
+à 1/20. DeepSeek seulement pour les fichiers presque finis. OpenCode reste
+expérimental. Viser 150 à 200 conversions avant qualification, Pages et
+Safari. Autorisation limitée aux références de couverture dans pages.yml.
+Aucun déploiement sur le serveur du relais.
+
 ## 2 janvier 2027 — P08 et P09, huttes, soins et entraînement
 
 84 conversions reconnues depuis `394fa3f15`, hors production. G0 conserve

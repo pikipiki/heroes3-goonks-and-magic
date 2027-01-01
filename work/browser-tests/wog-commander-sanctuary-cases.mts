@@ -1,4 +1,12 @@
+import { orderCodes } from '../../src/browser/engine/order-codes.mts'
 import assert from 'node:assert/strict'
+import type {
+  SanctuaryTravel,
+  SanctuaryScenario,
+  SanctuaryFrame,
+} from './wog-commander-cases.types.mts'
+
+declare const goonkMobileState: SanctuaryFrame
 
 export async function testCommanderSanctuary({
   boot,
@@ -8,7 +16,7 @@ export async function testCommanderSanctuary({
   wait,
   page,
   report,
-}) {
+}: SanctuaryScenario): Promise<void> {
   await boot({
     enabled: false,
     adventureFixture: 'commander-sanctuary',
@@ -20,7 +28,7 @@ export async function testCommanderSanctuary({
   })
   await approachEnemy()
   await wait(() => goonkMobileState.mode === 'battle')
-  await command(15)
+  await command(orderCodes.endBattleOpening)
   await wait(
     () => goonkMobileState.canUseMagic && goonkMobileState.battleUnits?.length,
   )
@@ -29,9 +37,9 @@ export async function testCommanderSanctuary({
       (unit) => unit.armySlot === -2 && !unit.enemy,
     ),
   )
-  await command(14)
+  await command(orderCodes.aimSpell)
   await wait(() => goonkMobileState.mode === 'spellbook')
-  await command(49, 26)
+  await command(orderCodes.selectSpell, 26)
   await wait(
     () =>
       goonkMobileState.dialogKind === 'battle-result' ||
@@ -40,11 +48,12 @@ export async function testCommanderSanctuary({
   if ((await state()).spellTargeting) {
     const target = (await state()).battleCells.find((cell) => cell.spellTarget)
     assert(target)
-    await command(14, 3, target.hex)
+    await command(orderCodes.aimSpell, 3, target.hex)
   }
+
   await wait(() => goonkMobileState.dialogKind === 'battle-result')
   assert.equal((await state()).battleResult.won, true)
-  await command(1)
+  await command(orderCodes.confirm)
   await wait(() => goonkMobileState.mode === 'map' && goonkMobileState.turn)
   const before = (await state()).resources
 
@@ -55,8 +64,9 @@ export async function testCommanderSanctuary({
       .join(' ')
       .includes('Resurrect your commander')
   ) {
-    await command(1)
+    await command(orderCodes.confirm)
   }
+
   await wait(() =>
     goonkMobileState.dialogPresentation?.lines?.some((line) =>
       line.includes('Resurrect your commander'),
@@ -70,7 +80,7 @@ export async function testCommanderSanctuary({
 
   await moveTowards('battle', { approachEnemy, wait, state, command })
   assert.equal((await state()).mode, 'battle')
-  await command(15)
+  await command(orderCodes.endBattleOpening)
   await wait(() =>
     goonkMobileState.battleUnits?.some(
       (unit) => !unit.enemy && unit.armySlot === -2,
@@ -80,7 +90,10 @@ export async function testCommanderSanctuary({
   await page().close()
 }
 
-async function moveTowards(expected, { approachEnemy, wait, state, command }) {
+async function moveTowards(
+  expected: string,
+  { approachEnemy, wait, state, command }: SanctuaryTravel,
+): Promise<void> {
   for (let step = 0; step < 4; step++) {
     await approachEnemy()
     await wait(
@@ -92,8 +105,9 @@ async function moveTowards(expected, { approachEnemy, wait, state, command }) {
     )
     const { mode } = await state()
     if (mode === expected) return
+
     if (mode === 'dialog') {
-      await command(1)
+      await command(orderCodes.confirm)
       await wait(() => goonkMobileState.mode === 'map')
     }
   }

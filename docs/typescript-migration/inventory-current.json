@@ -17881,10 +17881,17 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/wog-commander-all-skills-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:848 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-commander-all-skills-cases.mts": {
+    "evidence": "WoG sous Chromium, même moteur, rapport identique et 50 assertions Node dans le même ordre. Six compétences au rang maximal et toutes les capacités apprises.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-commander-all-skills-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "c70e0f5a706e7e652aaf6d36c245addd2d84e169ce5e0f33ef319a103c1397a9",
+      "candidateSha256": "0fc616ff72936230aaff7ead8fe85a5f7015c17454485abe30cf4cc4f8e51218",
+      "tests": 1,
+      "assertionTraceSha256": "ea290e1da7ab6e2db017cf2f7b1bae16db252d3301308add9964b39d40d83a90"
+    }
   },
   "work/browser-tests/wog-commander-artifacts-cases.mjs": {
     "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1092 (import); classification evidence, execution proof separate",
@@ -17908,20 +17915,34 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/wog-commander-sanctuary-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1049 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-commander-sanctuary-cases.mts": {
+    "evidence": "WoG sous Chromium, même moteur, rapport identique et 6 assertions Node dans le même ordre. Résurrection et retour du commandant au combat.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-commander-sanctuary-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "9a1b49b2414eaabb362e4169684bfadcb7962069a812f8583bd0a9086ab0fae0",
+      "candidateSha256": "36707e70dc431d53611f1189b649619f4a721894ac1ee7b3b39844c26a3e93f5",
+      "tests": 1,
+      "assertionTraceSha256": "d039cfc91cd0dd15278f8fa1027cd73ce508000461860f677ef7716a6585f58c"
+    }
   },
   "work/browser-tests/wog-companion-lobby-cases.mjs": {
     "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:833 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/wog-enhanced-commander-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1084 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-enhanced-commander-cases.mts": {
+    "evidence": "WoG sous Chromium, même moteur, rapport identique et 19 assertions Node dans le même ordre. Commandant renforcé et double sort pour une charge. Comparaison des rapports à graine 15, mêmes assertions également sans graine imposée.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-enhanced-commander-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "32f13b90180813dca2f6d999a79e4d076ced35f4b902679f53dde2e596a8931c",
+      "candidateSha256": "613d7bbbb38d1cdaac8a1d0e1c143f49721633c63fbae13f870575a832ab929b",
+      "tests": 1,
+      "assertionTraceSha256": "0808d014107a90e7949e5e41d973965a3bef026f90fe45793db1ed6d5e4ce430"
+    }
   },
   "work/browser-tests/wog-enhanced-scouting-cases.mts": {
     "evidence": "WoG sous Chromium, même moteur, rapport identique et 4 assertions Node dans le même ordre. Source au pas 27, gain de 20 points de mana et aucune découverte lorsque la règle est désactivée.",
@@ -17960,10 +17981,17 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/wog-fireball-catapult-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1057 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-fireball-catapult-cases.mts": {
+    "evidence": "WoG sous Chromium, même moteur, rapport identique et 5 assertions Node dans le même ordre. Catapulte, huit tirs puis sept après la première attaque.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-fireball-catapult-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "f09e475ec6d5f77eea70a1cda537b517ec85f2b7d737f08cb60090c3457553b8",
+      "candidateSha256": "aee01c1a294454ccbbacb9abec541a7130f4a1d46cc484f63dcbc92549c647d3",
+      "tests": 1,
+      "assertionTraceSha256": "7d6fbd7885cb9ba47e69840b218fb95dcda10c937ed5ec15c3928b3d32abeda9"
+    }
   },
   "work/browser-tests/wog-first-aid-magic-cases.mts": {
     "evidence": "WoG sous Chromium, même moteur, rapport identique et 18 assertions Node dans le même ordre. Trois configurations des tentes et du soin de masse.",
@@ -18121,10 +18149,17 @@
       "assertionTraceSha256": "a1aa547ea3144af863d5a751b86889e90bf9448e5869930837c20ee90b8f1634"
     }
   },
-  "work/browser-tests/wog-loan-bank-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:943 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-loan-bank-cases.mts": {
+    "evidence": "WoG sous Chromium, même moteur, rapport identique et 10 assertions Node dans le même ordre. Prêt de cinq unités de bois, remboursement de six au jour deux.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-loan-bank-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "c7232926124364e48c8917cc83603f38ce99e5d31744b81975a5cfb0ee7b8e1f",
+      "candidateSha256": "a3de05157a10f68489658fb9b33767098d7bae47e2991864958c3ca311f60357",
+      "tests": 1,
+      "assertionTraceSha256": "92f1f8129d3fe10805e1eb4405dffd9f0d0f279d4793e0802d3cd8b69fdcec5d"
+    }
   },
   "work/browser-tests/wog-machine-fleets-cases.mjs": {
     "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1075 (import); classification evidence, execution proof separate",
@@ -18184,10 +18219,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/wog-warfare-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1070 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-warfare-cases.mts": {
+    "evidence": "WoG sous Chromium, même moteur, rapport identique et 14 assertions Node dans le même ordre. Compétences, sauvegarde puis rechargement, tirs de catapulte et dégâts de baliste.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-warfare-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "d2003a7dcadeaa62e37e6b16cb458135f48c1038fb1d4a1db4d70f40635172be",
+      "candidateSha256": "464fa98a7445adb91ecc878f2d5631da5ba07df6a6ddd63bd8e584520390958c",
+      "tests": 1,
+      "assertionTraceSha256": "ab7c965d65a5db378ef9fe04c0dd62c0e4614c76d80c00733acfaca499e72033"
+    }
   },
   "work/browser-tests/worker-coverage.mjs": {
     "control": "vitest",
@@ -29010,5 +29052,10 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Vitest, 12 cas de préparation et de fidélité des ordres WoG."
+  },
+  "work/browser-tests/commander-recruitment-action.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Recrutement du commandant dans le parcours WoG. Les rôles accessibles retrouvent le bouton après rotation, six assertions en anglais et six en français."
   }
 }
