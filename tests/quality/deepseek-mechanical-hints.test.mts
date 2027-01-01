@@ -294,3 +294,44 @@ export function capture(page) {
   expect(draft?.diagnostics[0]).toContain('TS7053')
   expect(sameErasedModule(source, draft?.source ?? '')).toBe(true)
 })
+
+test('infers fixture assignments only in active tests without new diagnostics', () => {
+  const root = resolve(import.meta.dirname, '../..')
+  const active = resolve(root, 'tests/quality/player.dom.test.mts')
+  const broken = resolve(root, 'tests/player.test.mts')
+  const frozen = resolve(root, 'tests/fixtures/player.test.mts')
+  const annotation = 'player: ReturnType<typeof installPlayer>'
+  const source = `function installPlayer() { return { score: 1 } }
+let player
+export function mount() { player = installPlayer() }
+export function score() { return player.score }`
+  const mixed = `${source}
+let second
+export function start() { second = installPlayer() }
+export function points() { return second.missing }`
+  const files = new Map([
+    [active, source],
+    [broken, mixed],
+    [frozen, source],
+  ])
+  const options = { ...compilerOptions(), types: [] }
+  const project = virtualProject(files, options)
+  const diagnostics = compilerDiagnostics(project)
+  const results = prepareBrowserDrafts(
+    files,
+    options,
+    project,
+    diagnostics,
+    root,
+  )
+  const accepted = results.get(active)
+
+  expect(diagnostics.get(active)).toHaveLength(2)
+  expect(accepted?.source).toContain(annotation)
+  expect(accepted?.diagnostics).toEqual([])
+  expect(sameErasedModule(source, accepted?.source ?? '')).toBe(true)
+  expect(results.get(broken)?.source).toContain(annotation)
+  expect(results.get(broken)?.source).not.toContain('second:')
+  expect(results.get(broken)?.diagnostics).toHaveLength(2)
+  expect(results.has(frozen)).toBe(false)
+})

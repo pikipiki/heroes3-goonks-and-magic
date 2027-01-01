@@ -20,10 +20,13 @@ import type { CompilerOptions } from 'typescript'
 
 import type {
   AnnotationHint,
+  DraftContext,
+  BrowserDraft,
   MechanicalHints,
 } from './deepseek-mechanical-hints.types.mts'
 
 const ACTIVE_TEST = /^tests\/(?:quality\/)?[a-z\d.-]+\.test\.mts$/u
+const IMPLICIT_VARIABLE = 7034
 const MAX_HINTS = 12
 
 function annotationHints(
@@ -115,6 +118,88 @@ export function mechanicalHints(
   return results
 }
 
+function assignmentDrafts(
+  files: ReadonlyMap<string, string>,
+  sources: Map<string, string>,
+  context: DraftContext,
+  root: string,
+  residual: Map<string, readonly string[]>,
+): Map<string, BrowserDraft> {
+  const targets = new Map<string, number>()
+  for (const path of files.keys()) {
+    if (!ACTIVE_TEST.test(relative(root, path))) {
+      continue
+    }
+
+    const errors = residual.get(path) ?? []
+    const implicit = errors.filter((message) =>
+      message.includes('TS7034: Variable '),
+    )
+    if (implicit.length) {
+      targets.set(path, implicit.length)
+    }
+  }
+
+  const results = new Map<string, BrowserDraft>()
+  let whole = true
+  while (targets.size) {
+    const typed = virtualProject(sources, context.options, context.roots)
+    const assignments = new Map<string, string>()
+    for (const [path, count] of targets) {
+      if (count === 1) {
+        targets.delete(path)
+      } else if (!whole) {
+        targets.set(path, count - 1)
+      }
+
+      const tree = typed.getSourceFile(path)
+      const original = files.get(path)
+      if (!tree || original === undefined) {
+        continue
+      }
+
+      const diagnostics = typed.getSemanticDiagnostics(tree)
+      const implicit = diagnostics.filter(
+        ({ code }) => code === IMPLICIT_VARIABLE,
+      )
+      const selected = whole ? implicit : implicit.slice(count - 1, count)
+      const candidate = inferAssignmentAnnotations(
+        tree,
+        typed.getTypeChecker(),
+        selected,
+      )
+      if (
+        candidate === tree.text ||
+        guardedMigrationDifference(original, candidate, relative(root, path))
+      ) {
+        continue
+      }
+
+      assignments.set(path, candidate)
+    }
+
+    const accepted = verifiedDrafts(
+      sources,
+      assignments,
+      context,
+      residual,
+      'assignments',
+    )
+    for (const [path, entry] of accepted) {
+      results.set(path, entry)
+      sources.set(path, entry.source)
+      residual.set(path, entry.diagnostics)
+      if (whole) {
+        targets.delete(path)
+      }
+    }
+
+    whole = false
+  }
+
+  return results
+}
+
 export function prepareBrowserDrafts(
   ...inputs: Parameters<typeof nativeDrafts>
 ): ReturnType<typeof nativeDrafts> {
@@ -143,25 +228,27 @@ export function prepareBrowserDrafts(
     }
   }
 
+  const context = { options, roots: project.getRootFileNames() }
   const accepted = verifiedDrafts(
     sources,
     proposals,
-    { options, roots: project.getRootFileNames() },
+    context,
     residual,
     'parameters',
   )
 
   for (const [path, entry] of accepted) {
     results.set(path, entry)
+    sources.set(path, entry.source)
+    residual.set(path, entry.diagnostics)
   }
 
-  applyContracts(
-    files,
-    results,
-    { options, roots: project.getRootFileNames() },
-    root,
-    committedDeclaration,
-  )
+  const locals = assignmentDrafts(files, sources, context, root, residual)
+  for (const [path, entry] of locals) {
+    results.set(path, entry)
+  }
+
+  applyContracts(files, results, context, root, committedDeclaration)
 
   return results
 }

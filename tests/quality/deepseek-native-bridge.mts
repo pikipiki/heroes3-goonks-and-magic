@@ -176,8 +176,12 @@ const SPREAD_ERROR =
 
 export function bridgeDiagnostic(
   message: string,
-  stage: 'bridge' | 'payload' | 'viewport',
+  stage: 'bridge' | 'payload' | 'viewport' | 'command',
 ): boolean {
+  if (stage === 'command') {
+    return message.startsWith('TS7019: Rest parameter ')
+  }
+
   if (stage === 'viewport') {
     return VIEW_ERRORS.has(message)
   }

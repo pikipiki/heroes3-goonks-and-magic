@@ -1,5 +1,32 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 1er janvier 2027 — P08 et P09, variables des anciens tests
+
+Le harnais prépare les types des variables initialisées par les fonctions
+de montage et des tableaux alimentés dans les tests actifs. En cas de
+refus collectif, il isole les annotations en ordre inverse de déclaration.
+Chaque proposition doit conserver le code exécutable et les diagnostics
+des appelants, sans introduire de nouvelle erreur. Seules les disparitions
+des diagnostics TS7005 et TS7034 sont admises dans cette étape.
+
+- Sur les 97 mêmes sources, 2 712 diagnostics initiaux, 2 524 après
+  préparation précédente, 2 304 désormais. Le contrôle après formatage
+  des 17 fichiers améliorés confirme la baisse de 707 à 487. Les messages
+  de lint passent de 926 à 735 sans hausse par fichier. Les trois fichiers
+  déjà hors limites de taille le restent. Aucun port complet supplémentaire.
+- 201 tests ciblés passent dans 13 suites. TypeScript strict qualité, lint,
+  format, signaux et commentaires vérifiés. Les 86 simulations locales
+  vérifient le retour à l’original, la limite de 65 536 jetons et le passage
+  à 131 072 après troncature. Aucun appel réel. Pilote à 1/20, seuil 10/20.
+- 57 conversions vérifiées hors production depuis `394fa3f15`. G0 conserve
+  469 fichiers (373 tests, 52 outils, 34 sources et 10 prototypes).
+  Les 1 063 chemins gelés restent intacts.
+
+Suite, poursuivre le typage des contrats communs et les conversions
+locales. Grouper le lot avant précontrôle et qualification sur le même
+SHA, Pages et Safari. Autorisation limitée aux références de couverture
+de pages.yml. Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, sélection et comparaison visuelles
 
 57 conversions vérifiées depuis `394fa3f15`, hors production. G0 conserve

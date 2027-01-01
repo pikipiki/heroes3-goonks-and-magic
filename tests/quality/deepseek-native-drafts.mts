@@ -8,7 +8,7 @@ import {
   bridgeDiagnostic,
   nativeCommandDraft,
 } from './deepseek-native-bridge.mts'
-import { browserOutputDraft } from './deepseek-browser-output.mts'
+import { browserOutputDraft, OUTPUT_ERROR } from './deepseek-browser-output.mts'
 import {
   FOUR_LOTS,
   browserParameterDraft,
@@ -179,19 +179,18 @@ export function improvesState(
   }
 
   const expected = remaining.every((message) => {
-    if (stage === 'command') {
-      return message.startsWith('TS7019: Rest parameter ')
-    }
-
     const bridge = stage === 'bridge' || stage === 'payload'
-    if (bridge || stage === 'viewport') {
+    const control = stage === 'command' || stage === 'viewport'
+    if (bridge || control) {
       return bridgeDiagnostic(message, stage)
     }
 
     if (stage === 'output') {
-      return message.startsWith(
-        "TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.",
-      )
+      return message.startsWith(OUTPUT_ERROR)
+    }
+
+    if (stage === 'assignments') {
+      return /^TS(?:7005|7034): Variable /u.test(message)
     }
 
     if (stage === 'errors') {

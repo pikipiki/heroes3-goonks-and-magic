@@ -2,6 +2,8 @@ import typescript from 'typescript'
 
 import type { Node } from 'typescript'
 
+export const OUTPUT_ERROR =
+  "TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'."
 const BROWSER_TEST = /^work\/browser-tests\/[a-z\d-]+\.mts$/u
 const ARGUMENTS = 'const [workspace, reference, output] = process.argv.slice(2)'
 const WRITE = /^await\s+writeFile\(\s*join\(\s*output\s*,/u
