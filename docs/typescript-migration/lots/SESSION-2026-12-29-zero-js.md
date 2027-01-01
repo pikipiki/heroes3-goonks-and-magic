@@ -4991,3 +4991,5 @@ Signalé par Franky le 1er janvier à 0 h 39 UTC : un sort déjà lancé revenai
 - La scène des sorts se vide maintenant quand l'horloge recule.
 - Vu dans le vrai jeu local : Boule de feu, passage par la vue classique, retour en 3D, neuf tours. Aucun sort rejoué.
 - Reste : contrôle complet et publication. Puis le dessin des sorts en volume, à rapprocher des animations d'origine, demandé dans le même message.
+
+[Contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53066286316) sur `f920ff08c`, couverture épinglée. Reste : publication et vérification en ligne.
