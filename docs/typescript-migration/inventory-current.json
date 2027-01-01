@@ -6319,7 +6319,7 @@
   },
   "src/browser/recruitment-summary.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/recruitment-summary.test.mjs",
+    "evidence": "tests/quality/recruitment-summary.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -12299,10 +12299,17 @@
       "assertionTraceSha256": "80a4805282888c6c321022487016c20cd128dff136ee7db95846f52c3122a776"
     }
   },
-  "tests/quality/battle-presentation.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+  "tests/quality/battle-presentation.test.mts": {
+    "evidence": "Vitest, 4 cas et 46 assertions identiques par cas et dans le même ordre.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/battle-presentation.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "071f6f4eeaa2ea4f253c71ddd1f161818dd019bfd8171bca90d166385fdd0bd3",
+      "candidateSha256": "12ec989d73a0cba6818ff91aceb765440d08eb0854d8a7f88c04ed1776672e0f",
+      "tests": 4,
+      "assertionTraceSha256": "5d99c2645e5044709d1a0ba289d2917d6bf1a8bdcc0471b154f678f8da81b3d4"
+    }
   },
   "tests/quality/battle-presses.test.mts": {
     "evidence": "Rejeu Vitest avec 10 cas et 46 assertions identiques.",
@@ -14317,10 +14324,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/recruitment-summary.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+  "tests/quality/recruitment-summary.test.mts": {
+    "evidence": "Vitest, 4 cas et 29 assertions identiques par cas et dans le même ordre.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/recruitment-summary.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "81c1f9da477d9fd14be931c6169d5f53fd978b0a15efd547f550b10aa0fda220",
+      "candidateSha256": "0980c0d2cc4c5503ddf01815986021326f8aa06f6a6fba37d7e193a3ec4f74a3",
+      "tests": 4,
+      "assertionTraceSha256": "7461f8c71b254239144a9b1526a4843029a0ec3c1766b82d9b5b554365fa801a"
+    }
   },
   "tests/quality/relief-graphics-choices.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -28882,5 +28896,16 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Vérification des modèles C++ intégrés aux deux tests ERA de clones et de leurs paramètres. Cas positifs et négatifs Vitest."
+  },
+  "tests/quality/migration-scenarios.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "native",
+    "evidence": "Extraction des scénarios de combat et de recrutement liée aux deux empreintes JS. Couverture V8 ciblée complète."
+  },
+  "tests/quality/migration-scenarios.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest, reconstruction des scénarios et refus des appels manquants, doublons et assertions inversées."
   }
 }

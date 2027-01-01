@@ -10,6 +10,7 @@ import {
   sameErasedModule,
 } from './check-erased-module.mts'
 import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
+import { scenarioLayout } from './migration-scenarios.mts'
 import { acceptsReplay, activeStaticServer } from './migration-replay-scope.mts'
 import {
   readStorageCaptures,
@@ -246,6 +247,7 @@ function matchesGuardedReplay(
         'node scripts/era-bridge/cli.mts ',
       )
     : storageCaptureBaseline(rewritten, helper)
+  const layout = scenarioLayout(expected, destination, contentHash(expected))
   const prior = guarded.originalSha256
   const knownOriginal = [contentHash(before), contentHash(rewritten)].includes(
     prior,
@@ -255,7 +257,7 @@ function matchesGuardedReplay(
   return (
     knownOriginal &&
     knownCandidate &&
-    guardedMigrationDifference(expected, after, destination) === undefined
+    guardedMigrationDifference(layout, after, destination) === undefined
   )
 }
 

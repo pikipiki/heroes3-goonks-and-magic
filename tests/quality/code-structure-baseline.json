@@ -1130,5 +1130,7 @@
   "tests/quality/map-presses.dom.test.mts func-style": 2,
   "tests/quality/map-presses.dom.test.mts goonk/namedFunctions": 3,
   "tests/quality/map-presses.dom.test.mts id-denylist": 2,
-  "tests/quality/ui-facade-contracts.dom.test.mts id-length": 1
+  "tests/quality/ui-facade-contracts.dom.test.mts id-length": 1,
+  "tests/quality/battle-presentation.test.mts id-denylist": 2,
+  "tests/quality/recruitment-summary.test.mts goonk/namedFunctions": 2
 }

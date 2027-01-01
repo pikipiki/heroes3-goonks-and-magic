@@ -4,6 +4,40 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 1er janvier 2027 — P08 et P09, présentation du combat et recrutement
+
+G0 conserve 452 fichiers (358 tests, 50 outils, 34 sources, 10 prototypes).
+74 conversions reconnues depuis `394fa3f15`, hors production. Les 1 063
+chemins gelés restent intacts.
+
+- Les deux suites Vitest conservent leurs huit cas, leurs noms et les 75
+  assertions dans le même ordre de cas, avec un comptage identique par cas.
+  Quatre groupes d’assertions synchrones sont isolés dans des fonctions
+  nommées. La reconstruction attendue est limitée aux deux empreintes JS
+  et aux lignes d’origine. La comparaison refuse un appel absent ou doublé
+  et une assertion inversée. Garde des 80 lignes inchangée.
+- V8 couvre les 12 instructions et quatre branches du nouvel outil. 634
+  tests ciblés dans 32 suites, cinq tests du hook Git après mise à jour des
+  dépendances de sa copie isolée, TypeScript strict, lint, format, signaux
+  et inventaire passent. Quatre diagnostics hérités transférés dans la
+  référence de structure, deux noms et deux fonctions en valeur d’objet.
+  Le fichier brut augmente de quatre, aucun ajout face au JS évalué en .mts.
+- Préfiltre local sur 195 fichiers. Sur 90 sans blocage structurel détecté,
+  six sont absents de l’historique local et du dernier pilote A/B. Aucun
+  appel supplémentaire. Le parcours de recrutement JS échoue sur le bouton
+  du piquier en français à 320 × 568. Exclure cet original du taux.
+  Le cas Chromium anglais classique sur le site local de test passe avec
+  60 assertions Node dont trois dans verifyFleeLoot. La commande de comptage
+  annexe ne trouve pas de trace Playwright, ce parcours utilise assert.
+
+Suite. Pour wog-four-lots-loot, les contrats partagés ramènent les 13
+diagnostics à sept. Vérifier les lectures des ressources et du mouvement
+ainsi que la restitution de l’objet du solde après garde. Ne déléguer
+que les annotations restantes après contrôle du brouillon. Les grandes
+vagues restent suspendues (A et B à 1/20, seuil 10/20). Viser 150 à 200
+conversions avant qualification, Pages et Safari. Autorisation limitée
+aux références de couverture dans pages.yml. Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, artefacts et tests natifs des clones
 
 G0 conserve 454 fichiers (360 tests, 50 outils, 34 sources, 10 prototypes).
