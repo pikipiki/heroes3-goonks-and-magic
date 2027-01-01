@@ -1154,6 +1154,10 @@
       "name": "hosted-alert-ack",
       "script": "hosted-alert-ack-compare",
       "sources": [
+        "scripts/build-ui-cli.mts",
+        "work/browser-tests/hosted-alert-ack-compare.mts",
+        "work/browser-tests/hosted-alert-ack-compare.types.mts",
+        "work/browser-tests/qualify-screen-capture.types.mts",
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",

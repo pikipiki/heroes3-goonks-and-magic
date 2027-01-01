@@ -20,9 +20,8 @@ function fixture(language: string): string {
   <link rel="stylesheet" href="/web/mobile.css"><link rel="stylesheet" href="/web/game-menu.css"><link rel="stylesheet" href="/web/h3-theme.css">
   <dialog open id="game-menu" data-page="hosted-match" aria-label="Hosted game"><main aria-label="Hosted fixture" id="hosted-purpose" class="game-menu-body"></main></dialog>
   <script type="module">
-    import { mountHostedTurnNotifications } from '/web/hosted-turn-notifications.mjs'
+    import { createHostedMatchPage } from '/web/menu-hosted-match.mjs'
     import { setLanguage } from '/web/i18n.mjs'
-    import { protectMenuButtons } from '/web/menu-press.mjs'
     setLanguage(${JSON.stringify(language)})
     const endpoint = ${JSON.stringify(endpoint)}, matchId = ${JSON.stringify(matchId)}, token = ${JSON.stringify(token)}
     const seat = { endpoint, matchId, token, name: 'Dragon Pass', players: 2 }
@@ -37,8 +36,9 @@ function fixture(language: string): string {
     Object.defineProperty(navigator, 'serviceWorker', { configurable: true, value: { getRegistration: async () => registration, ready: Promise.resolve(registration) } })
     Object.defineProperty(window, 'Notification', { configurable: true, value: { permission: 'granted' } })
     const menu = document.getElementById('game-menu')
-    const hosted = mountHostedTurnNotifications(document.getElementById('hosted-purpose'), { endpoint, publicKey: 'AQID' }, () => ${JSON.stringify(language)}, () => menu.close())
-    protectMenuButtons(menu, hosted.activate, { nativeClick: true })
+    window.goonkHostedAlerts = { endpoint, publicKey: 'AQID' }
+    const hosted = createHostedMatchPage(() => menu.close())
+    hosted.mount(document.getElementById('hosted-purpose'))
   </script></html>`
 }
 

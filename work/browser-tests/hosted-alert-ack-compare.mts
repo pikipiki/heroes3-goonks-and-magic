@@ -17,8 +17,20 @@ import {
 import { launchForCapture } from './stable-capture.mjs'
 import { settledCapture } from './settled-capture.mts'
 
+import type { Browser, Page, Locator, Request } from 'playwright-core'
+import type { ScreenViewport } from './qualify-screen-capture.types.mts'
+import type {
+  AlertLabels,
+  AlertComparison,
+  AlertFailure,
+} from './hosted-alert-ack-compare.types.mts'
+
 const [workspace, reference, output] = process.argv.slice(2)
-const labels = {
+if (output === undefined) {
+  throw new Error('Missing output')
+}
+
+const labels: Readonly<Record<string, AlertLabels>> = {
   fr: {
     library: 'Mes parties (1)',
     details: 'Code personnel et alertes',
@@ -36,21 +48,34 @@ const viewports = [
   { width: 360, height: 640 },
   { width: 844, height: 390 },
 ]
-const digest = (bytes) => createHash('sha256').update(bytes).digest('hex')
-const isUpdate = (request) =>
+
+const digest = (bytes: Buffer): string =>
+  createHash('sha256').update(bytes).digest('hex')
+
+const isUpdate = (request: Request): boolean =>
   request.url() === endpoint && request.method() === 'PUT'
 
-async function openPersonalDetails(page, strings) {
+async function openPersonalDetails(
+  page: Page,
+  strings: AlertLabels,
+): Promise<Locator> {
   await page.goto(origin)
   const main = page.getByRole('main', { name: 'Hosted fixture' })
   await main.getByRole('button', { name: strings.library, exact: true }).click()
   await main.getByRole('button', { name: /Dragon Pass/ }).click()
   await main.getByRole('heading', { name: /Dragon Pass/ }).waitFor()
   await main.getByRole('button', { name: strings.details, exact: true }).click()
+
   return main
 }
 
-async function acknowledgeAlerts(page, main, strings, language, release) {
+async function acknowledgeAlerts(
+  page: Page,
+  main: Locator,
+  strings: AlertLabels,
+  language: string,
+  release: () => void,
+): Promise<void> {
   const toggle = main.getByRole('switch', { name: strings.toggle, exact: true })
   const ack = main.getByText(strings.ack, { exact: true })
   await expect(toggle).not.toBeChecked()
@@ -78,7 +103,12 @@ async function acknowledgeAlerts(page, main, strings, language, release) {
   await expect(main.getByRole('heading', { name: /Dragon Pass/ })).toBeVisible()
 }
 
-async function capture(browser, language, viewport, source) {
+async function capture(
+  browser: Browser,
+  language: string,
+  viewport: ScreenViewport,
+  source: string,
+): Promise<Buffer | undefined> {
   const page = await browser.newPage({
     viewport,
     hasTouch: true,
@@ -86,8 +116,8 @@ async function capture(browser, language, viewport, source) {
     reducedMotion: 'reduce',
   })
   page.setDefaultTimeout(7500)
-  const release = Promise.withResolvers()
-  const errors = []
+  const release = Promise.withResolvers<void>()
+  const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   try {
     const requests = await serveHostedGame(
@@ -97,6 +127,10 @@ async function capture(browser, language, viewport, source) {
       release.promise,
     )
     const strings = labels[language]
+    if (strings === undefined) {
+      throw new Error('Missing strings')
+    }
+
     const main = await openPersonalDetails(page, strings)
     await settledCapture(page)
     await acknowledgeAlerts(page, main, strings, language, release.resolve)
@@ -105,6 +139,7 @@ async function capture(browser, language, viewport, source) {
     ])
     assert.deepEqual(errors, [])
     await page.mouse.move(0, 0)
+
     return await settledCapture(page)
   } finally {
     release.resolve()
@@ -112,11 +147,41 @@ async function capture(browser, language, viewport, source) {
   }
 }
 
-const outcomes = []
-const failures = []
-async function compareCase(browser, name, language, viewport) {
+const outcomes: AlertComparison[] = []
+const failures: AlertFailure[] = []
+
+async function compareCase(
+  browser: Browser,
+  name: string,
+  language: string,
+  viewport: ScreenViewport,
+): Promise<void> {
+  if (workspace === undefined) {
+    throw new Error('Missing workspace')
+  }
+
+  if (reference === undefined) {
+    throw new Error('Missing reference')
+  }
+
+  if (output === undefined) {
+    throw new Error('Missing output')
+  }
+
+  if (labels[language] === undefined) {
+    throw new Error('Missing labels[language]')
+  }
+
   const expected = await capture(browser, language, viewport, reference)
   const actual = await capture(browser, language, viewport, workspace)
+  if (expected === undefined) {
+    throw new Error('Missing expected')
+  }
+
+  if (actual === undefined) {
+    throw new Error('Missing actual')
+  }
+
   await writeFile(path.join(output, name + '-expected.png'), expected)
   await writeFile(path.join(output, name + '-actual.png'), actual)
   const { changedPixels } = compareStorybookPixels(expected, actual)
@@ -145,6 +210,7 @@ for (const [browserName, engine] of Object.entries({ chromium, webkit })) {
     await browser.close()
   }
 }
+
 await writeFile(
   path.join(output, 'comparison.json'),
   JSON.stringify({ outcomes, failures }, null, 2) + '\n',

@@ -1,6 +1,7 @@
 import { relative } from 'node:path'
 import typescript from 'typescript'
 
+import { browserErrorDraft } from './deepseek-browser-errors.mts'
 import { nativeWaitDraft } from './deepseek-native-waits.mts'
 import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
 import {
@@ -16,6 +17,7 @@ const CALLBACK =
   /^(?:wait|(?:page|activePage|p)\.(?:evaluate|waitForFunction))$/u
 const GUARD =
   "if (goonkMobileState === undefined) { throw new Error('Missing goonkMobileState') }"
+const ERROR_DIAGNOSTIC = /^TS(?:7034|7005): Variable 'errors' implicitly has /u
 const WAIT_DIAGNOSTIC = /^TS(?:2554|7006|7031): /u
 const OPTIONAL_STATE = "TS18048: 'goonkMobileState' is possibly 'undefined'."
 
@@ -105,7 +107,7 @@ function messages(diagnostics: readonly string[]): string[] {
 export function improvesState(
   before: readonly string[],
   after: readonly string[],
-  withWait = false,
+  stage = 'state',
 ): boolean {
   const remaining = messages(before)
   for (const message of messages(after)) {
@@ -117,10 +119,17 @@ export function improvesState(
     remaining.splice(position, 1)
   }
 
-  const expected = remaining.every(
-    (message) =>
-      message === OPTIONAL_STATE || (withWait && WAIT_DIAGNOSTIC.test(message)),
-  )
+  const expected = remaining.every((message) => {
+    if (stage === 'errors') {
+      return ERROR_DIAGNOSTIC.test(message)
+    }
+
+    if (stage === 'wait') {
+      return WAIT_DIAGNOSTIC.test(message)
+    }
+
+    return message === OPTIONAL_STATE
+  })
 
   return remaining.length > 0 && expected
 }
@@ -130,7 +139,7 @@ function verifiedDrafts(
   drafts: Map<string, string>,
   options: CompilerOptions,
   errors: ReadonlyMap<string, readonly string[]>,
-  withWait: boolean,
+  stage: string,
 ): Map<string, { source: string; diagnostics: readonly string[] }> {
   const results = new Map<
     string,
@@ -144,7 +153,7 @@ function verifiedDrafts(
     for (const [path, source] of drafts) {
       const baseline = errors.get(path) ?? []
       const diagnostics = checked.get(path) ?? []
-      if (!improvesState(baseline, diagnostics, withWait)) {
+      if (!improvesState(baseline, diagnostics, stage)) {
         drafts.delete(path)
         continue
       }
@@ -198,31 +207,38 @@ export function nativeDrafts(
     }
   }
 
-  const guarded = verifiedDrafts(files, drafts, options, errors, false)
+  const guarded = verifiedDrafts(files, drafts, options, errors, 'state')
   const sources = new Map(files)
   const residual = new Map(errors)
-  for (const [path, entry] of guarded) {
-    sources.set(path, entry.source)
-    residual.set(path, entry.diagnostics)
-  }
-
-  const waits = new Map<string, string>()
-  for (const [path, source] of sources) {
-    const target = relative(root, path)
-    const proposal = nativeWaitDraft(source, target)
-    const original = files.get(path)
-    if (proposal === source || original === undefined) {
-      continue
+  const results = new Map(guarded)
+  for (const stage of ['wait', 'errors']) {
+    const proposals = new Map<string, string>()
+    for (const [path, entry] of results) {
+      sources.set(path, entry.source)
+      residual.set(path, entry.diagnostics)
     }
 
-    if (!guardedMigrationDifference(original, proposal, target)) {
-      waits.set(path, proposal)
+    for (const [path, source] of sources) {
+      const target = relative(root, path)
+      const proposal =
+        stage === 'wait'
+          ? nativeWaitDraft(source, target)
+          : browserErrorDraft(source, target)
+      const original = files.get(path)
+      if (proposal === source || original === undefined) {
+        continue
+      }
+
+      if (!guardedMigrationDifference(original, proposal, target)) {
+        proposals.set(path, proposal)
+      }
+    }
+
+    const typed = verifiedDrafts(sources, proposals, options, residual, stage)
+    for (const [path, entry] of typed) {
+      results.set(path, entry)
     }
   }
 
-  const typed = verifiedDrafts(sources, waits, options, residual, true)
-
-  const combined = [...guarded, ...typed]
-
-  return new Map(combined)
+  return results
 }

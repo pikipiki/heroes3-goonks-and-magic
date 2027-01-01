@@ -2,6 +2,7 @@ import { resolve } from 'node:path'
 import typescript from 'typescript'
 import { expect, test } from 'vitest'
 
+import { browserErrorDraft } from './deepseek-browser-errors.mts'
 import {
   compilerOptions,
   compilerDiagnostics,
@@ -108,4 +109,43 @@ test('checks the wait contract per file and rejects new callback errors', () => 
   expect(drafts.get(valid)?.diagnostics).toEqual([])
   expect(drafts.has(invalid)).toBe(false)
   expect(files.get(invalid)).toBe(mismatch)
+})
+
+const ERROR_LOG =
+  "const errors=[]; page.on('pageerror', fault => errors.push(fault.message))"
+
+test.each([
+  [ERROR_LOG, 'string[]'],
+  [
+    ERROR_LOG.replace('fault.message', 'fault.stack'),
+    'Array<string | undefined>',
+  ],
+  [
+    ERROR_LOG + '; errors.push({ output, location })',
+    "ReturnType<import('playwright-core').ConsoleMessage",
+  ],
+])('preserves the error collector in %s', (source, contract) => {
+  const result = browserErrorDraft(source, TARGET)
+
+  expect(result).toContain(contract)
+  expect(guardedMigrationDifference(source, result, TARGET)).toBeUndefined()
+  expect(browserErrorDraft(result, TARGET)).toBe(result)
+})
+
+test.each([
+  ERROR_LOG + '; errors.push(unknownValue)',
+  ERROR_LOG + '; { const errors = [] }',
+  ERROR_LOG.replace('pageerror', 'unrelated'),
+  ERROR_LOG.replace('errors=[]', 'errors: Error[]=[]'),
+])('does not guess the error type for %s', (source) => {
+  expect(browserErrorDraft(source, TARGET)).toBe(source)
+})
+
+test('only removes implicit types for the error list in the collector stage', () => {
+  const problem = "TS7005: Variable 'errors' implicitly has an 'any[]' type."
+
+  expect(improvesState([problem], [], 'errors')).toBe(true)
+  expect(improvesState([problem, OTHER], [], 'errors')).toBe(false)
+  expect(improvesState([problem], [OTHER], 'errors')).toBe(false)
+  expect(improvesState([problem], [], 'wait')).toBe(false)
 })

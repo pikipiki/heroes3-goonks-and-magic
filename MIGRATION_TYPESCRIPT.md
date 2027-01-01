@@ -4,6 +4,47 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 1er janvier 2027 — P08 et P09, erreurs Playwright et alertes de tour
+
+Depuis `94cdd7575`, le préparateur traite les tableaux d’erreurs des
+scénarios navigateur. Il distingue les messages, les piles facultatives
+et les objets de console. Chaque étape recompile les brouillons et
+conserve uniquement la disparition des diagnostics visés. Les autres
+fichiers doivent garder leurs diagnostics.
+
+- Sur les 15 fichiers actifs de l’ancien pilote, 718 diagnostics restants
+  contre 747 avant ce passage et 1 008 au départ. Les 12 demandes simulées
+  conservent le code exécutable après formatage. Aucune ne franchit encore
+  tous les contrôles sans intervention.
+- Sur 20 autres scripts locaux, 18 ont moins de diagnostics, 1 247 au total
+  contre 1 384 avant préparation. Aucune requête au service. Le pilote
+  réel reste clos à 1/20 et les vagues suspendues sous 10/20.
+- La fixture des alertes appelait un export supprimé. Les huit scénarios
+  échouaient au premier clic. Le montage réel `createHostedMatchPage`
+  permet de rejouer le JavaScript inchangé puis le port avec les mêmes
+  assertions. Deux constructions, Chromium et WebKit, français et anglais,
+  deux orientations. Par version, 16 exécutions, 192 assertions Playwright,
+  115 Node et 16 PNG identiques entre versions, huit comparaisons sans écart.
+- TypeScript strict, lint indexé, formatage, inventaire et signaux navigateur
+  validés. 607 tests réussis. Les 1 063 fichiers gelés restent intacts.
+
+G0 local, 496 JavaScript actifs dont 390 tests, 60 outils, 36 sources
+et 10 prototypes. 30 conversions depuis `394fa3f15` attendent la
+qualification groupée. Conserver les seuils et les assertions.
+
+Points à reprendre hors lot. La Pierre de savoir est typable avec son
+schéma de vecteurs, mais son deuxième cas requiert Linux et Boost.
+Les réponses de campagne varient sur WebKit entre deux captures du
+même JavaScript, deux écarts puis cinq sur 64. La bataille stratégique
+attend trois arguments et en reçoit six. Les parcours multijoueur et
+recrutement groupé passent sur le JavaScript inchangé. Aucune assertion
+modifiée. Sur les 19 autres scripts après le port des alertes, le prototype
+local de typage de page et browser élimine 46 diagnostics dans neuf
+fichiers. Vérifier ce traitement séparément avant intégration.
+Continuer les contrats partagés puis les ports vérifiés. Précontrôle et
+qualification du même commit, puis Pages et Safari. Seules les références
+de couverture de pages.yml peuvent changer. Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, signatures Playwright avant génération
 
 Sur la branche de reprise depuis `a1e390f6a`, le préparateur reconnaît

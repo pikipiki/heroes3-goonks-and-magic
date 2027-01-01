@@ -16454,13 +16454,20 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/hosted-alert-ack-compare.mjs": {
-    "evidence": "docs/typescript-migration/g2-proofs.json (witness script); classification evidence, execution proof separate",
+  "work/browser-tests/hosted-alert-ack-compare.mts": {
+    "evidence": "G2 via build:ui, 16 exécutions, 192 assertions Playwright et 115 Node. Les 16 PNG sont identiques avant et après conversion.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/hosted-alert-ack-compare.mjs",
+    "guardedReplay": {
+      "originalSha256": "5e2b8b5fe971953899a16b20f00f55f8af787da6b287adb10c24306d0af20bd7",
+      "candidateSha256": "705253ff8667e6797426eb6d8014e99ed61c57b846b9d48dab6176185e56b6ee",
+      "tests": 16,
+      "assertionTraceSha256": "4eca9a8807ff854ddef5e93be97164fefb8a32b90aecc6b3d47f27163bd113aa"
+    }
   },
   "work/browser-tests/hosted-alert-ack-fixture.mts": {
-    "evidence": "work/browser-tests/hosted-alert-ack-compare.mjs (import); qualification en attente sur le prochain lot",
+    "evidence": "work/browser-tests/hosted-alert-ack-compare.mts (import); qualification en attente sur le prochain lot",
     "owner": "test-fixtures",
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/hosted-alert-ack-fixture.mjs"
@@ -28302,5 +28309,11 @@
     "evidence": "Vitest contrôle les signatures de rappel et le rejet des valeurs manquantes.",
     "owner": "quality",
     "role": "active_test"
+  },
+  "tests/quality/deepseek-browser-errors.mts": {
+    "control": "native",
+    "evidence": "Typage des erreurs Playwright avant génération, vérifié par le compilateur.",
+    "owner": "quality",
+    "role": "active_tool"
   }
 }
