@@ -136,7 +136,11 @@ export function nativeWaitDraft(source: string, target: string): string {
   const proposal =
     prefix + header + between + annotation + ': NativeWaitResult ' + tail
 
-  return sameErasedModule(source, proposal) ? proposal : source
+  if (!sameErasedModule(source, proposal)) {
+    return source
+  }
+
+  return guardTreasuryWait(proposal, target)
 }
 
 const WAIT_DIAGNOSTIC = /^TS(?:2554|7006|7031): /u
@@ -149,4 +153,76 @@ export function waitDiagnostic(message: string): boolean {
     message.startsWith('TS2322: Type ') && message.endsWith(WAIT_RECEIVER)
 
   return WAIT_DIAGNOSTIC.test(message) || missingArgument
+}
+
+const STATE_GUARD =
+  "if (goonkMobileState === undefined) { throw new Error('Missing goonkMobileState') }"
+const TREASURY = 'goonkMobileState.resources[6]'
+const TREASURY_GUARD =
+  "if (gold === undefined) { throw new Error('Missing initial gold') }"
+
+const REWARD =
+  "goonkMobileState.mode==='map'&&goonkMobileState.resources[6]>gold"
+
+export function guardedStateReturn(expression: string): string {
+  return '{ ' + STATE_GUARD + ' return ' + expression + ' }'
+}
+
+function callbackForms(expression: string): string[] {
+  return [expression, guardedStateReturn(expression)]
+}
+
+const GOLD_READS = new Set(
+  callbackForms(TREASURY).flatMap((body) => [
+    'const gold=await p.evaluate(()=>' + body + ')',
+    'const gold=await page.evaluate(()=>' + body + ')',
+  ]),
+)
+const GOLD_WAITS = new Set(
+  callbackForms(REWARD).map((body) => 'await wait(gold=>' + body + ',gold)'),
+)
+
+function guardTreasuryWait(source: string, target: string): string {
+  if (!source.includes(TREASURY) || source.includes(TREASURY_GUARD)) {
+    return source
+  }
+
+  const tree = typescript.createSourceFile(
+    target,
+    source,
+    typescript.ScriptTarget.Latest,
+    true,
+  )
+  const positions: number[] = []
+
+  function visit(node: Node): void {
+    if (typescript.isBlock(node) || typescript.isSourceFile(node)) {
+      let captured = false
+      for (const statement of node.statements) {
+        if (
+          typescript.isVariableStatement(statement) &&
+          GOLD_READS.has(statement.declarationList.getText())
+        ) {
+          captured = true
+        }
+
+        const rewardWait =
+          typescript.isExpressionStatement(statement) &&
+          GOLD_WAITS.has(statement.expression.getText())
+        if (captured && rewardWait) {
+          positions.push(statement.getStart())
+        }
+      }
+    }
+
+    typescript.forEachChild(node, visit)
+  }
+
+  visit(tree)
+  const [offset] = positions
+  if (positions.length !== 1 || offset === undefined) {
+    return source
+  }
+
+  return source.slice(0, offset) + TREASURY_GUARD + ' ' + source.slice(offset)
 }

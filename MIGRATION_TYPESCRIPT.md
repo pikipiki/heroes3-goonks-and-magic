@@ -4,6 +4,33 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 1er janvier 2027 — P08 et P09, garde sur les récompenses
+
+Après `bb422a056`, le préparateur reconnaît les deux scénarios qui
+comparent l’or reçu à sa valeur initiale. Il vérifie la présence de cette
+valeur avant l’attente Playwright. La lecture et la comparaison doivent
+être dans le même bloc et la comparaison unique. Aucune valeur par défaut.
+
+- Sur les 14 brouillons du pilote, 978 diagnostics initiaux, 536 après le
+  lot audio et 513 désormais. Mobile-refinement passe de 54 à 31.
+  Sur 18 autres fichiers, les diagnostics passent de 1 005 à 978,
+  dont 44 à 21 pour mobile-dialogs. Deuxième compilation des 32 fichiers
+  et vérification des changements exécutables conformes. Aucun de ces
+  brouillons ne compile encore sans erreur.
+- 534 tests de migration et de harnais réussis dans 23 suites, typage
+  strict UI et qualité, lint indexé, formatage, signaux et inventaire
+  vérifiés. Simulation de la préparation des 14 demandes et du passage
+  de 65 536 à 131 072 jetons uniquement après troncature. Aucun appel
+  réel. Le pilote reste à 1/20 et les vagues suspendues sous 10/20.
+- Toujours 40 conversions contrôlées depuis `394fa3f15`, 486 fichiers
+  restants dont 383 tests, 58 outils, 35 sources et 10 prototypes.
+
+Poursuivre les contrats partagés et les conversions locales. Ne pas
+supposer que le canevas de recrutement existe pendant le chargement.
+Conserver les témoins gelés. Précontrôle et qualification sur le même
+commit avant Pages et Safari. Seules les références de couverture de
+pages.yml sont autorisées. Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, audio des tests et listes Playwright
 
 Après `18023c813`, le module partagé `silent-audio` passe en TypeScript.

@@ -2,6 +2,7 @@ import { resolve } from 'node:path'
 import { expect, test } from 'vitest'
 
 import { sameErasedModule } from './check-erased-module.mts'
+import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
 import { nativeWaitDraft } from './deepseek-native-waits.mts'
 import {
   compilerOptions,
@@ -73,4 +74,30 @@ test('requires a value when the predicate expects an argument', () => {
   expect(diagnostics.get(good)).toBeUndefined()
   expect(diagnostics.get(invalid)).toHaveLength(1)
   expect(diagnostics.get(invalid)?.[0]).toContain('TS2345')
+})
+
+const GOLD_READ =
+  'const gold=await page.evaluate(()=>goonkMobileState.resources[6])'
+const GOLD_WAIT =
+  "await wait(gold=>goonkMobileState.mode==='map'&&goonkMobileState.resources[6]>gold,gold)"
+const REWARD = [PAGE, HELPER, GOLD_READ, GOLD_WAIT].join(';')
+
+test('checks the initial gold before the native reward comparison', () => {
+  const candidate = nativeWaitDraft(REWARD, TARGET)
+
+  expect(candidate).toContain('if (gold === undefined)')
+  expect(guardedMigrationDifference(REWARD, candidate, TARGET)).toBeUndefined()
+  expect(nativeWaitDraft(candidate, TARGET)).toBe(candidate)
+})
+
+test.each([
+  REWARD.replace('resources[6]', 'resources[5]'),
+  REWARD.replace('>gold', '<gold'),
+  REWARD.replace(',gold)', ',other)'),
+  REWARD + ';' + GOLD_WAIT,
+])('leaves other reward checks intact in %s', (source) => {
+  const candidate = nativeWaitDraft(source, TARGET)
+
+  expect(candidate).not.toContain('if (gold === undefined)')
+  expect(sameErasedModule(source, candidate)).toBe(true)
 })

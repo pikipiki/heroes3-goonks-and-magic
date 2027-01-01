@@ -19,7 +19,11 @@ import {
   browserErrorDraft,
   collectorDiagnostic,
 } from './deepseek-browser-errors.mts'
-import { nativeWaitDraft, waitDiagnostic } from './deepseek-native-waits.mts'
+import {
+  nativeWaitDraft,
+  waitDiagnostic,
+  guardedStateReturn,
+} from './deepseek-native-waits.mts'
 import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
 import {
   compilerDiagnostics,
@@ -32,8 +36,6 @@ const STATE = 'goonkMobileState'
 const NATIVE = /^work\/browser-tests\/[a-z\d-]+-native-e2e\.mts$/u
 const CALLBACK =
   /^(?:wait|(?:page|activePage|p)\.(?:evaluate|waitForFunction))$/u
-const GUARD =
-  "if (goonkMobileState === undefined) { throw new Error('Missing goonkMobileState') }"
 const PARAMETER_DIAGNOSTIC = /^TS(?:7006|7031): /u
 const PARAMETER_STAGES = new Set(['parameters', 'scenario', 'screen'])
 const DRAFT_STAGES = new Map([
@@ -141,8 +143,7 @@ export function nativeDraft(tree: SourceFile, target: string): string {
   for (const body of bodies.reverse()) {
     const opening = draft.slice(0, body.getStart())
     const closing = draft.slice(body.getEnd())
-    const candidate =
-      opening + '{ ' + GUARD + ' return ' + body.getText() + ' }' + closing
+    const candidate = opening + guardedStateReturn(body.getText()) + closing
     if (!guardedMigrationDifference(original, candidate, target)) {
       draft = candidate
     }
