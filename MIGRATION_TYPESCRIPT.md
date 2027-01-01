@@ -4,6 +4,39 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 1er janvier 2027 — P08 et P09, contrats des tests natifs
+
+Après `cbb6544f9`, le préparateur reconnaît les lectures obligatoires
+de l’état en tête d’un appel, d’une condition ou d’un objet. Il garde
+les accès optionnels et les branches conditionnelles. Le contrat global
+réutilise la signature de `EngineFileSystem.writeFile` comme capacité
+facultative. Le brouillon vérifie sa présence avant l’écriture.
+Les paramètres variadiques transmis à la commande native sont typés en nombres
+uniquement si la compilation confirme la disparition des erreurs ciblées.
+
+- Rejeu hors ligne des 15 fichiers actifs du pilote. 601 diagnostics
+  au lieu de 654 au relais précédent et 1 008 avant préparation. Les
+  14 demandes simulées représentent 285 880 octets contre 331 497 avec
+  les sources initiales. Le client conserve l’original et les diagnostics du brouillon.
+  Limites simulées de 65 536 puis 131 072 jetons après troncature.
+- Les 14 réponses simulées sans correction du modèle passent la
+  comparaison structurelle après formatage. Les 593 erreurs TypeScript
+  résiduelles et les contrôles de lint empêchent leur intégration.
+  Les huit autres diagnostics concernent le quinzième fichier sans brouillon.
+  Sur 19 autres scripts, 1 118 diagnostics contre 1 347 avant préparation.
+- Compilations strictes navigateur, UI et qualité, lint indexé, formatage,
+  signaux et 664 tests validés. Seuils, registre privé et workflows inchangés.
+  Aucune assertion retirée. Aucun nouvel appel réseau
+  à DeepSeek. Le pilote réel demeure à 1/20 et les vagues suspendues.
+
+G0 inchangé, 494 fichiers JavaScript actifs. 32 conversions attendent
+la qualification groupée. Poursuivre les contrats des tests et traiter
+les signatures des attentes et des commandes sans masquer leurs erreurs.
+Le dossier de sortie et les gardes ne dispensent jamais du rejeu réel.
+Précontrôle et qualification du même commit puis Pages et Safari.
+Seules les références de couverture de pages.yml peuvent changer.
+Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, serveur de test et captures navigateur
 
 Depuis `36f62a0d0`, le préparateur ajoute le typage des paramètres

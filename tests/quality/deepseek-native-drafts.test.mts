@@ -2,7 +2,10 @@ import { resolve } from 'node:path'
 import typescript from 'typescript'
 import { expect, test } from 'vitest'
 
-import { nativeBridgeDraft } from './deepseek-native-bridge.mts'
+import {
+  nativeBridgeDraft,
+  nativeCommandDraft,
+} from './deepseek-native-bridge.mts'
 import { browserOutputDraft } from './deepseek-browser-output.mts'
 import { browserParameterDraft } from './deepseek-browser-parameters.mts'
 import { browserErrorDraft } from './deepseek-browser-errors.mts'
@@ -44,6 +47,21 @@ test('guards an unconditional first read without modifying its expression', () =
 })
 
 test.each([
+  'page.evaluate(() => goonkMobileState.maps.find(match))',
+  'wait(() => goonkMobileState.ready ? active : fallback)',
+  'p.evaluate(() => ({ unit: goonkMobileState.unit }))',
+])('guards the unconditional first read in %s', (source) => {
+  const result = draft(source)
+
+  expect(result).toContain('if (goonkMobileState === undefined)')
+  expect(guardedMigrationDifference(source, result, TARGET)).toBeUndefined()
+})
+
+test.each([
+  'page.evaluate(() => goonkMobileState?.maps.find(match))',
+  'wait(() => active ? goonkMobileState.ready : fallback)',
+  'p.evaluate(() => ({ [key()]: goonkMobileState.unit }))',
+  'p.evaluate(() => ({ ...previous, unit: goonkMobileState.unit }))',
   'wait(() => goonkMobileState?.mode)',
   'wait(() => ready && goonkMobileState.mode)',
   'wait(() => ready ? goonkMobileState.mode : null)',
@@ -265,6 +283,11 @@ test.each([
   const result = nativeBridgeDraft(source, TARGET)
 
   expect(result).toContain('Module === undefined || Module.')
+
+  if (source.includes('Module.FS.writeFile')) {
+    expect(result).toContain('Module.FS.writeFile === undefined')
+  }
+
   expect(guardedMigrationDifference(source, result, TARGET)).toBeUndefined()
   expect(nativeBridgeDraft(result, TARGET)).toBe(result)
   expect(nativeBridgeDraft(source, BROWSER_CASE)).toBe(source)
@@ -279,4 +302,23 @@ test.each([
   'page.waitForFunction(() => Module._vcmiMobileCommand())',
 ])('preserves optional and unrelated calls in %s', (source) => {
   expect(nativeBridgeDraft(source, TARGET)).toBe(source)
+})
+
+const COMMAND =
+  '(...args) => page.evaluate(values => Module._vcmiMobileCommand(...values), args)'
+
+test('types only the numeric arguments forwarded to the engine', () => {
+  const result = nativeCommandDraft(COMMAND, TARGET)
+
+  expect(result).toBe(COMMAND.replace('...args', '...args: number[]'))
+  expect(nativeCommandDraft(result, TARGET)).toBe(result)
+  expect(guardedMigrationDifference(COMMAND, result, TARGET)).toBeUndefined()
+})
+
+test.each([
+  COMMAND.replace('...values', '...others'),
+  COMMAND.replace(', args)', ', others)'),
+  COMMAND.replace('_vcmiMobileCommand', 'other'),
+])('does not infer command arguments for %s', (source) => {
+  expect(nativeCommandDraft(source, TARGET)).toBe(source)
 })

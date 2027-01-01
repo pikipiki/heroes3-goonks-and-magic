@@ -1,7 +1,10 @@
 import { relative } from 'node:path'
 import typescript from 'typescript'
 
-import { nativeBridgeDraft } from './deepseek-native-bridge.mts'
+import {
+  nativeBridgeDraft,
+  nativeCommandDraft,
+} from './deepseek-native-bridge.mts'
 import { browserOutputDraft } from './deepseek-browser-output.mts'
 import { browserParameterDraft } from './deepseek-browser-parameters.mts'
 import { browserErrorDraft } from './deepseek-browser-errors.mts'
@@ -26,6 +29,7 @@ const DRAFT_STAGES = new Map([
   ['errors', browserErrorDraft],
   ['parameters', browserParameterDraft],
   ['output', browserOutputDraft],
+  ['command', nativeCommandDraft],
   ['bridge', nativeBridgeDraft],
 ])
 const ERROR_DIAGNOSTIC = /^TS(?:7034|7005): Variable 'errors' implicitly has /u
@@ -40,6 +44,27 @@ const OPTIONAL_STATE = "TS18048: 'goonkMobileState' is possibly 'undefined'."
 function readsStateFirst(expression: Expression): boolean {
   if (typescript.isParenthesizedExpression(expression)) {
     return readsStateFirst(expression.expression)
+  }
+
+  if (typescript.isConditionalExpression(expression)) {
+    return readsStateFirst(expression.condition)
+  }
+
+  if (typescript.isCallExpression(expression)) {
+    return readsStateFirst(expression.expression)
+  }
+
+  if (typescript.isObjectLiteralExpression(expression)) {
+    const [first] = expression.properties
+    if (!first || !typescript.isPropertyAssignment(first)) {
+      return false
+    }
+
+    if (typescript.isComputedPropertyName(first.name)) {
+      return false
+    }
+
+    return readsStateFirst(first.initializer)
   }
 
   if (typescript.isBinaryExpression(expression)) {
@@ -136,6 +161,10 @@ export function improvesState(
   }
 
   const expected = remaining.every((message) => {
+    if (stage === 'command') {
+      return message.startsWith('TS7019: Rest parameter ')
+    }
+
     if (stage === 'bridge') {
       return BRIDGE_ERRORS.has(message)
     }

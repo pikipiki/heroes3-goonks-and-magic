@@ -14,6 +14,7 @@ import type { GameMenuState } from './engine/game-menu-schema.mjs'
 import type { HostedOptions } from './hosted-turn-notifications.mjs'
 import type { HillFortCommand } from './hill-fort.mjs'
 import type { NativeState, RecoveryInfo } from './recovery-progress.mjs'
+import type { EngineFileSystem } from './lazy-assets.mjs'
 import type { SaveFiles } from './recovery-saves.mjs'
 import type { GameFiles } from './relief/spells/art/spell-art.types.mjs'
 import type { AssetLocation } from './resources.mjs'
@@ -94,7 +95,9 @@ declare global {
           readonly _vcmiJoinHostedMatch?: () => void
           readonly goonkTemporaryStorage?: boolean
           readonly _vcmiMobileHillFort?: HillFortCommand
-          readonly FS?: SaveFiles & GameFiles
+          readonly FS?: SaveFiles &
+            GameFiles &
+            Partial<Pick<EngineFileSystem, 'writeFile'>>
           readonly _vcmiOnCanvasResize?: () => void
           readonly _vcmiOnlineRoomAction?: unknown
         } & EngineDownloadModule &

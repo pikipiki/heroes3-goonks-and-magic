@@ -35,10 +35,12 @@ function bridgeGuard(node: Node): string | undefined {
     return undefined
   }
 
-  const subject = method === 'Module.FS.writeFile' ? 'Module.FS' : method
-  const condition = 'Module === undefined || ' + subject + ' === undefined'
+  const access = 'Module === undefined || ' + method + ' === undefined'
+  if (method === 'Module.FS.writeFile') {
+    return "if (Module === undefined || Module.FS === undefined) { throw new Error('Missing Module.FS') } if (Module.FS.writeFile === undefined) { throw new Error('Missing Module.FS.writeFile') }"
+  }
 
-  return 'if (' + condition + ") { throw new Error('Missing " + subject + "') }"
+  return 'if (' + access + ") { throw new Error('Missing " + method + "') }"
 }
 
 export function nativeBridgeDraft(source: string, target: string): string {
@@ -73,6 +75,89 @@ export function nativeBridgeDraft(source: string, target: string): string {
     const replacement = '{ ' + guard + ' return ' + body.getText() + ' }'
 
     draft = prefix + replacement + suffix
+  }
+
+  return draft
+}
+
+function commandParameter(node: Node): number | undefined {
+  if (!typescript.isArrowFunction(node) || node.parameters.length !== 1) {
+    return undefined
+  }
+
+  const [rest] = node.parameters
+  if (!rest?.dotDotDotToken || rest.type) {
+    return undefined
+  }
+
+  if (!typescript.isIdentifier(rest.name)) {
+    return undefined
+  }
+
+  const body = node.body
+  if (
+    !typescript.isCallExpression(body) ||
+    !EVALUATE.test(body.expression.getText())
+  ) {
+    return undefined
+  }
+
+  const [callback, payload] = body.arguments
+  if (!callback || !payload) {
+    return undefined
+  }
+
+  if (!typescript.isArrowFunction(callback)) {
+    return undefined
+  }
+
+  const direct = payload.getText() === rest.name.text
+  const spread =
+    typescript.isArrayLiteralExpression(payload) && payload.elements[0]
+  const forwarded = spread && spread.getText() === '...' + rest.name.text
+  if (!direct && !forwarded) {
+    return undefined
+  }
+
+  const [values] = callback.parameters
+  if (!values || !typescript.isIdentifier(values.name)) {
+    return undefined
+  }
+
+  const command = 'Module._vcmiMobileCommand(...' + values.name.text + ')'
+  if (callback.body.getText() === command) {
+    return rest.name.end
+  }
+
+  return undefined
+}
+
+export function nativeCommandDraft(source: string, target: string): string {
+  if (!NATIVE_TEST.test(target)) {
+    return source
+  }
+
+  const tree = typescript.createSourceFile(
+    target,
+    source,
+    typescript.ScriptTarget.Latest,
+    true,
+  )
+  const offsets: number[] = []
+
+  function visit(node: Node): void {
+    const offset = commandParameter(node)
+    if (offset !== undefined) {
+      offsets.push(offset)
+    }
+
+    typescript.forEachChild(node, visit)
+  }
+
+  visit(tree)
+  let draft = source
+  for (const offset of offsets.reverse()) {
+    draft = draft.slice(0, offset) + ': number[]' + draft.slice(offset)
   }
 
   return draft
