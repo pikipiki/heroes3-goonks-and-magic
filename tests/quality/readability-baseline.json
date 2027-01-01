@@ -1675,7 +1675,7 @@
   "work/browser-tests/local-lobby.mjs goonk/namedSteps": 1,
   "work/browser-tests/local-lobby.mjs goonk/plainReturnedObjects": 16,
   "work/browser-tests/local-match-host.mjs goonk/plainReturnedObjects": 12,
-  "work/browser-tests/local-site.mjs goonk/plainReturnedObjects": 5,
+  "work/browser-tests/local-site.mts goonk/plainReturnedObjects": 5,
   "work/browser-tests/mage-guild-rail-native-e2e.mjs goonk/namedConditions": 1,
   "work/browser-tests/mage-guild-rail-native-e2e.mjs no-implicit-coercion": 3,
   "work/browser-tests/map-empty-hero-e2e.mjs goonk/plainReturnedObjects": 4,

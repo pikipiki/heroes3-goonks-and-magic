@@ -16885,10 +16885,17 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/local-site.mjs": {
-    "evidence": "work/browser-tests/online-room-native-e2e.mts (import); classification evidence, execution proof separate",
+  "work/browser-tests/local-site.mts": {
+    "evidence": "Chromium hors ligne et reconnexion, bâtisseur Chromium et WebKit, salon entre navigateurs. 24 assertions Node et 3 Playwright identiques, plus 14 vérifications HTTP locales.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/local-site.mjs",
+    "guardedReplay": {
+      "originalSha256": "2c7605679f5c793c63d5fc6a6c8d4c5c94f899a27e7a72c6f60b6c6ba5e16f46",
+      "candidateSha256": "f39a227efdc806d905469f9a1e9d711ce871db4c1835c89b7af7b5c7f2c4ffa2",
+      "tests": 4,
+      "assertionTraceSha256": "62d58a385ae7ce84bba091e24825f1011c7d294fe8eb5269efabe366cc00b92a"
+    }
   },
   "work/browser-tests/mage-guild-rail-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
@@ -25012,7 +25019,7 @@
     "guardedReplay": {
       "tests": 2,
       "originalSha256": "40a78eadffc8e62098bfdc1951cc2c24b32f94e745e7148c44c560c82bdc6ed5",
-      "candidateSha256": "e92046f2e2f45a51d88cf9f1bd2f2ea85fd6a423005ed9c2bdba96ac6c94aebd",
+      "candidateSha256": "37c9a14320181c50b7bdb02a77a596b3d4acce497865fb718bfe1484b548dae0",
       "assertionTraceSha256": "ba9e0518ceba58f06898e359b58ea025df6bdfa3d332756828233d82c9c31b98"
     },
     "role": "active_test",
@@ -27172,7 +27179,7 @@
     "javascriptPredecessor": "work/browser-tests/online-room-native-e2e.mjs",
     "guardedReplay": {
       "originalSha256": "767c998974324b9eec4e3ce5be32651b09d256e6037fa1ed7bc76464900ee127",
-      "candidateSha256": "dd8794a552442fdd211b5b6d526f863efb5e9f004122c6103dc714376370b5de",
+      "candidateSha256": "cdbd6e385807d32320d097630f377bd448887c9cb15b1d24e41974adda9245be",
       "tests": 1,
       "assertionTraceSha256": "60f3336656e3cd034b3bb416b6eab8e87f1aafe41fb80ae8c0c155781de6724b"
     }
@@ -27894,7 +27901,7 @@
     "javascriptPredecessor": "work/browser-tests/offline-game-native-e2e.mjs",
     "guardedReplay": {
       "originalSha256": "6d637378241c59a80972669ee7543f168f6eef5ce2d37ddc53e49b0b40578064",
-      "candidateSha256": "9881bfc046fe763facd57427ee03db02838fdc539ddf3ede4147ef825526de7e",
+      "candidateSha256": "5707d3bba42bfe159022539c9f16772f7fdb21783754bcf04b87ebd72d062ac2",
       "tests": 1,
       "assertionTraceSha256": "3407262109dc685f0fa4f80a6ce5090182fb1dbe413a8d8e58a56b072281bafa"
     }
@@ -28925,5 +28932,16 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Vitest, 18 cas de restitution et refus de modifications du résultat."
+  },
+  "tests/quality/migration-http-response.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "native",
+    "evidence": "Contrôle précis de la réponse HTTP du serveur local avant lecture de son statut. Couverture V8 ciblée complète."
+  },
+  "tests/quality/migration-http-response.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest, neuf cas de contrôle de la réponse HTTP, de son origine et de son usage."
   }
 }

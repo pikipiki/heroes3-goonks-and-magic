@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createLocalLobby } from './local-lobby.mjs'
-import { openLocalSite } from './local-site.mjs'
+import { openLocalSite } from './local-site.mts'
 import { actionsOf } from './native-battle-steps.mjs'
 import { openNativeGame } from './native-game.mjs'
 import type { Page, Locator } from 'playwright'

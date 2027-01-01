@@ -12,6 +12,7 @@ export const LINT_FIXTURE_SOURCES = [
   'migration-replay-scope.mts',
   'migration-narrowing-guards.mts',
   'migration-native-probe.mts',
+  'migration-http-response.mts',
   'migration-scenarios.mts',
   'migration-guard-aliases.mts',
   'migration-guard-imports.mts',

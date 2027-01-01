@@ -8,7 +8,7 @@ import {
   useLocalHost,
 } from './hosted-match-steps.mts'
 import { openLocalMatchHost } from './local-match-host.mjs'
-import { openLocalSite } from './local-site.mjs'
+import { openLocalSite } from './local-site.mts'
 import { actionsOf, reachFight } from './native-battle-steps.mjs'
 import { openNativeGame } from './native-game.mjs'
 import { openNativeMatchServer } from './native-match-server.mjs'

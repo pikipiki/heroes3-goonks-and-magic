@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
-import { openLocalSite } from './local-site.mjs'
+import { openLocalSite } from './local-site.mts'
 import { action, castle, startAdventure } from './native-battle-steps.mjs'
 import { openNativeGame } from './native-game.mjs'
 import {

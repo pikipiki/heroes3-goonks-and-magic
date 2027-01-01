@@ -1,5 +1,40 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 1er janvier 2027 — P08 et P09, serveur local et préparation DeepSeek
+
+G0 conserve 450 fichiers (356 tests, 50 outils, 34 sources, 10 prototypes).
+76 conversions reconnues depuis `394fa3f15`, hors production. Les 1 063
+chemins gelés restent intacts.
+
+- local-site est en TypeScript avec les contrats de ses sept appelants.
+  La réponse HTTP arrive en unknown[] et la garde vérifie IncomingMessage
+  avant de lire le statut. Le vérificateur limite ce modèle au serveur local.
+  Neuf tests de fidélité et couverture ciblée V8 complète.
+- Quatre parcours avant et après sur le site local. Jeu hors ligne puis
+  reconnexion Chromium, bâtisseur Chromium et WebKit, salon multijoueur
+  local entre les deux navigateurs. Traces identiques pour 24 assertions
+  Node et trois Playwright. Quatorze vérifications HTTP supplémentaires
+  dans chaque version. Les parcours hébergés avec vcmiserver Linux restent
+  à vérifier en qualification GitHub. TypeScript strict UI et qualité,
+  lint, format, signaux, inventaire et commentaires passent, ainsi que
+  661 tests ciblés et cinq tests du hook.
+- Le préparateur DeepSeek isole aussi les brouillons qui masquent une
+  déclaration existante. Sur les trois modules WoG ai, turns et artifact-loot,
+  les diagnostics passent de 126 à 123, avec uniquement les trois erreurs
+  parasites de waitForMap supprimées. Les entrées et leur ordre concordent.
+  35 brouillons navigateur examinés hors ligne. Aucun appel supplémentaire.
+
+Suite. L’original du cas loot-artifacts passe sous Chromium avec six
+assertions Node. Le contrat pathTurns est optionnel et numérique, produit
+dans MobileBridge.cpp quand le héros a un chemin. Examiner aussi les 147
+appels command avec numéro dans les 29 fichiers wog-*-cases.mjs actifs.
+Tous ces numéros ont une clé dans orderCodes. Prouver la conservation de
+chaque ordre et de ses arguments avant toute conversion. Aucun changement
+aux seuils ni au moteur. Réserver DeepSeek aux annotations des fichiers
+presque terminés. Vagues suspendues à 1/20 jusqu’à 10/20. Grouper 150 à
+200 conversions avant qualification, Pages et Safari. Autorisation limitée
+aux références de couverture dans pages.yml. Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, butin et préfiltrage des contrats
 
 G0 conserve 451 fichiers (357 tests, 50 outils, 34 sources, 10 prototypes).

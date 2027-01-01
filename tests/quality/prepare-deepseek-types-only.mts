@@ -19,6 +19,7 @@ import {
 } from './mechanical-typescript-project.mts'
 
 import {
+  screeningGroups,
   typedConsumers,
   withConsumerDiagnostics,
 } from './deepseek-typescript-consumers.mts'
@@ -139,29 +140,12 @@ function literalCaseHints(
   return hints
 }
 
-async function prepare(
-  requested: readonly string[],
-  output: string,
+async function prepareGroup(
+  typed: ReadonlyMap<string, string>,
+  records: Map<string, unknown>,
   withHints: boolean,
   withDrafts: boolean,
 ): Promise<void> {
-  const scope = activeScope()
-  const activeFiles = Object.values(scope).flat()
-  const active = new Set(activeFiles)
-  const files = requested.length === 0 ? orderHelpers(scope) : requested
-  const originals = new Map<string, string>()
-  const typed = new Map<string, string>()
-  for (const filename of files) {
-    if (!active.has(filename) || !SOURCE.test(filename)) {
-      throw new Error('Source hors périmètre actif : ' + filename)
-    }
-
-    const source = committedSource(filename)
-    const target = filename.replace(/\.mjs$/u, '.mts')
-    originals.set(filename, source)
-    typed.set(resolve(ROOT, target), source)
-  }
-
   const options = compilerOptions()
   const consumers = typedConsumers(ROOT, typed.keys())
   const project = virtualProject(typed, options, consumers.keys())
@@ -186,10 +170,9 @@ async function prepare(
     : project
   const residual = drafts?.size ? compilerDiagnostics(prepared) : errors
   const remaining = withConsumerDiagnostics(residual, consumers)
-  const entries = []
-  for (const [filename, source] of originals) {
-    const target = filename.replace(/\.mjs$/u, '.mts')
-    const absolute = resolve(ROOT, target)
+  for (const [absolute, source] of typed) {
+    const target = relative(ROOT, absolute)
+    const filename = target.replace(/\.mts$/u, '.mjs')
     const parsed = project.getSourceFile(absolute)
     if (!parsed) {
       throw new Error('Missing compiler source ' + target)
@@ -204,7 +187,7 @@ async function prepare(
     const draft = drafts?.get(absolute)
     const diagnostics = remaining.get(absolute) ?? []
 
-    entries.push({
+    records.set(absolute, {
       input_path: filename,
       output_path: target,
       source,
@@ -217,6 +200,41 @@ async function prepare(
         : undefined,
     })
   }
+}
+
+async function prepare(
+  requested: readonly string[],
+  output: string,
+  withHints: boolean,
+  withDrafts: boolean,
+): Promise<void> {
+  const scope = activeScope()
+  const activeFiles = Object.values(scope).flat()
+  const active = new Set(activeFiles)
+  const files = requested.length === 0 ? orderHelpers(scope) : requested
+  const typed = new Map<string, string>()
+  for (const filename of files) {
+    if (!active.has(filename) || !SOURCE.test(filename)) {
+      throw new Error('Source hors périmètre actif : ' + filename)
+    }
+
+    const source = committedSource(filename)
+    const target = filename.replace(/\.mjs$/u, '.mts')
+    typed.set(resolve(ROOT, target), source)
+  }
+
+  const records = new Map<string, unknown>()
+  for (const group of screeningGroups(typed, true)) {
+    if (group.size > 0) {
+      await prepareGroup(group, records, withHints, withDrafts)
+    }
+  }
+
+  if (records.size !== typed.size) {
+    throw new Error('Préparation incomplète des modules demandés')
+  }
+
+  const entries = Array.from(typed.keys(), (filename) => records.get(filename))
 
   writeFileSync(output, JSON.stringify(entries, null, 2) + '\n', {
     mode: 0o600,

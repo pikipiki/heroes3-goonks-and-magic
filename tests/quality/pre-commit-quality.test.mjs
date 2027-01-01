@@ -62,6 +62,7 @@ beforeEach(() => {
     quality + '/migration-replay-scope.mts',
     quality + '/migration-narrowing-guards.mts',
     quality + '/migration-native-probe.mts',
+    quality + '/migration-http-response.mts',
     quality + '/migration-scenarios.mts',
     quality + '/migration-guard-aliases.mts',
     quality + '/migration-guard-imports.mts',

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
-import { openLocalSite } from './local-site.mjs'
+import { openLocalSite } from './local-site.mts'
 import { action, actionsOf } from './native-battle-steps.mjs'
 import { followPublishedState } from './native-published-state.mjs'
 import { openSavedProfile } from './saved-profile.mts'

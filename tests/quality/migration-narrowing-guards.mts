@@ -14,6 +14,7 @@ import {
   unwrappedBranchEdits,
 } from './migration-guard-blocks.mts'
 
+import { httpResponseLayout } from './migration-http-response.mts'
 import { nativeProbeLayout } from './migration-native-probe.mts'
 import { checksRetryObservation } from './migration-reload-guard.mts'
 import { additionalRequiredGuardEdits } from './migration-required-guard.mts'
@@ -199,9 +200,7 @@ function guardNodes(tree: SourceFile, target: string): IfStatement[] {
   const guards: IfStatement[] = []
 
   function visit(node: typescript.Node): void {
-    const isGuard =
-      typescript.isIfStatement(node) && removableGuard(node, target)
-    if (isGuard) {
+    if (typescript.isIfStatement(node) && removableGuard(node, target)) {
       const allowed =
         !insideAssertion(node) ||
         checksMappedRecord(node, target, insideAssertion) ||
@@ -253,7 +252,8 @@ export function guardedMigrationDifference(
   after: string,
   target = '',
 ): string | undefined {
-  const before = nativeProbeLayout(initial, target, after)
+  const probe = nativeProbeLayout(initial, target, after)
+  const before = httpResponseLayout(probe, target, after)
   const originalDifference = erasedModuleDifference(before, after)
   if (!originalDifference) {
     return undefined
