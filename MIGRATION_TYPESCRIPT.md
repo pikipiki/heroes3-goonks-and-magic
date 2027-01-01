@@ -4,6 +4,34 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 1er janvier 2027 — P08 et P09, parcours de navigation et commandes
+
+65 conversions depuis `394fa3f15` hors production. G0 conserve 461 fichiers
+(367 tests, 50 outils, 34 sources, 10 prototypes). Les 1 063 chemins gelés
+restent intacts. Aucun nouvel appel DeepSeek.
+
+Le module shell-fixture est passé en TypeScript avec ses neuf imports.
+Les types du fichier de déclarations sont repris dans le module. La lecture
+des commandes et du focus vérifie le schéma correspondant au libellé et
+rend les valeurs d’origine. Les 12 accès hérités sont reportés à l’identique.
+Les six suites TypeScript qui importaient le chemin précédent ont été
+rejouées avant de recalculer leurs empreintes. Avec bounded-concealment,
+296 cas sur Chromium et WebKit ont gardé les mêmes 10 684 assertions
+Playwright dans le même ordre par suite. stat-cards et tight-phone-layouts
+ont seulement changé de chemin d’import et restent à convertir.
+
+Le rapprochement de G0 a détecté quatre entrées absentes dont le préparateur
+de parcours du lot précédent. Elles sont inscrites. Les cinq diagnostics
+de lisibilité et de nommage sont corrigés sans suppression. Contrôles
+locaux des projets UI et qualité, lint indexé, format, signaux navigateur,
+commentaires, modules générés, 65 renommages et 435 tests ciblés réussis.
+
+Reprendre les contrats partagés et les tests actifs. Actualiser les brouillons
+des trois consommateurs JS de shell-fixture avant toute nouvelle sélection.
+Garder les grandes vagues suspendues et réserver DeepSeek aux fichiers
+presque terminés après validation du JS. Grouper 150 à 200 conversions
+avant qualification, Pages et Safari. Autorisation limitée aux références
+de couverture de pages.yml. Aucun déploiement du serveur du relais.
 ## 1er janvier 2027 — P08 et P09, préparation des parcours navigateur
 
 Le préparateur DeepSeek hors ligne reconnaît NativeJourney et LobbyJourney

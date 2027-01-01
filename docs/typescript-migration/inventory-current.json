@@ -16798,7 +16798,7 @@
     "javascriptPredecessor": "work/browser-tests/loading-artwork-e2e.mjs",
     "guardedReplay": {
       "originalSha256": "9fa3803d0d51ba8688a97547fe25abd5904f83b926e1f215a4add8dd06074df8",
-      "candidateSha256": "ddcc72adfc21cee52f0b28e79f3afef8c346a4314c56065ddf049647621bb11e",
+      "candidateSha256": "cdaf4aa19d2905d1d4a798b73254a3295435a600d7d4104639a7f42d76ec0be1",
       "tests": 4,
       "assertionTraceSha256": "9adaee43cdc041cd7ae3c871636d71283e514be776bda4d7a99e60d80ed069a6"
     }
@@ -17150,7 +17150,7 @@
     "javascriptPredecessor": "work/browser-tests/online-room-rail-e2e.mjs",
     "guardedReplay": {
       "originalSha256": "b8617672a5a9e7720a61de862c48f61111799fc62567e37e1ee1afac45464b66",
-      "candidateSha256": "96ac26e4e80424fbae09c5ef254c2f8db8a3fdffbe6d826e3fc0039d6877691f",
+      "candidateSha256": "7de2e0e10cab48610de873f3e65a8a09984bc0cd27e1275f094141d210965289",
       "tests": 96,
       "assertionTraceSha256": "c86b9c772282a83ad4cc55950eabb3fa6784353b30af75ac13e78c0e37baa383"
     }
@@ -17559,10 +17559,17 @@
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/shared-device-steps.mjs"
   },
-  "work/browser-tests/shell-fixture.mjs": {
-    "evidence": "work/browser-tests/shell-accessibility-e2e.mjs, work/browser-tests/material-menu-lifecycle-e2e.mjs (imports); classification evidence, execution proof separate",
+  "work/browser-tests/shell-fixture.mts": {
+    "evidence": "Chromium et WebKit. Accessibilité dans les deux orientations, commandes en français et anglais et cinq autres suites du même module. 296 cas et 10 684 assertions Playwright identiques, dans le même ordre par suite.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/shell-fixture.mjs",
+    "guardedReplay": {
+      "originalSha256": "db67c16b1a90d820ec87ef3d16e734b073729356efdeaffc17724b45a9aa5716",
+      "candidateSha256": "bfc6f5ce211c826c0904d703d58b46a857ecc34fd3f3ed4ac5cbd38626463d38",
+      "tests": 296,
+      "assertionTraceSha256": "3c99cec06d285278cacbc88eeedbd3e5089f713602845acc2a2a333342872bdd"
+    }
   },
   "work/browser-tests/siege-victory-native-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/combat-2.txt; classification evidence, execution proof separate",
@@ -22227,7 +22234,7 @@
     "javascriptPredecessor": "work/browser-tests/battle-view-labels-e2e.mjs",
     "guardedReplay": {
       "originalSha256": "93489c80d8dc70f361b44c9de6e1f36cff02dd44c8f96389d210a017e63aca3e",
-      "candidateSha256": "045e0e4beecef64876fb2b99a4937d73ce21e5b5841648b35dbeecf0fc4ef8d0",
+      "candidateSha256": "22f986bdea12caedd8e4a6dfad7906fae38a77dace31e75505e4fbbb70176f7c",
       "tests": 16,
       "assertionTraceSha256": "7d0ae3500b4df54627fb797547d22a2eb14d1d1c23e8768d7a0a857cf0eba640"
     }
@@ -22239,7 +22246,7 @@
     "evidence": "Chromium et WebKit, français et anglais, 64 cas et 648 assertions Playwright identiques.",
     "guardedReplay": {
       "originalSha256": "4b7b857df89b8f8c92ffa81746ca64c8052c2405dc5b3a96cc047881d65a5a86",
-      "candidateSha256": "33f7e7f7bb7d91ef934154ba0aa40b6276cdeaefe1ce851864832df177d1cac5",
+      "candidateSha256": "64cb9f595fd5a77599a40ee258e5d88e84f02476aa78809ff3d4bbe2fc2ce05a",
       "tests": 64,
       "assertionTraceSha256": "cbcdc3ba5a9183b2fde7963175d0aafad57e616a88e478b632ed72964b7958b9"
     }
@@ -22256,7 +22263,7 @@
     "javascriptPredecessor": "work/browser-tests/header-titles-e2e.mjs",
     "guardedReplay": {
       "originalSha256": "7f4c73a1a37ccd28b4016b0075a6a76296eb81c6f14b02693c28dd7ac1bbbe38",
-      "candidateSha256": "9b7a6f72d5d87a6f45c3b3b8959bbd93272a3223a2e842e078b291a5d90f1069",
+      "candidateSha256": "b5f13ed81521864296ed1dcf4c157ad9492d6f8f54bfd2938afcecbb4eeb0580",
       "tests": 16,
       "assertionTraceSha256": "e45de1701433d3ecae9f8a96ab7328b26624e7303c05fe24dd398e49b5cd25f5"
     }
@@ -22268,7 +22275,7 @@
     "javascriptPredecessor": "work/browser-tests/shell-accessibility-e2e.mjs",
     "guardedReplay": {
       "originalSha256": "4c6e44c9e960465c4a31cc456eaf16fcc70d9e8823b29d1108f854ea15f757b6",
-      "candidateSha256": "79bc3fbbb7f8fd4a4be113ca15c9b3a9fd132928707444c537586cf2a5d1ab2f",
+      "candidateSha256": "5108638fa1b0e3809857d5cc3bf9e5dadd7da557a40157d13c057ca25aa40f65",
       "tests": 72,
       "assertionTraceSha256": "3a24f8f1076c949123133cde6da49754f891ef528ea7c8a93ad6d84869e7bb7c"
     }
@@ -28730,5 +28737,27 @@
       "tests": 6,
       "assertionTraceSha256": "f00fec4fc6895e3c4cc0eebedcb217664d60d1ee77da2cd1dc44b88447ace399"
     }
+  },
+  "tests/quality/deepseek-journey-parameters.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "native",
+    "evidence": "Prépare les types des parcours et retire les annotations incompatibles avant la vérification TypeScript. Cas positifs et négatifs dans deepseek-reference-signatures.test.mts."
+  },
+  "tests/quality/migration-shell-entries.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "native",
+    "evidence": "Vérifie la garde de lecture des commandes et du focus à partir de la fonction complète."
+  },
+  "tests/quality/migration-shell-entries.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest contrôle les deux formats, les valeurs rejetées et la fidélité de la lecture."
+  },
+  "work/browser-tests/shell-entries.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Valide les sorties de focus et de commandes du module shell-fixture, vérifiées sur Chromium et WebKit."
   }
 }

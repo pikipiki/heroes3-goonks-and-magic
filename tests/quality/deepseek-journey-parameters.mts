@@ -31,7 +31,8 @@ export function journeyParameterDraft(source: string, target: string): string {
 
     const clause = statement.importClause
     const path = statement.moduleSpecifier
-    if (!clause || clause.isTypeOnly || !typescript.isStringLiteral(path)) {
+    const valueImport = clause && !clause.isTypeOnly
+    if (!valueImport || !typescript.isStringLiteral(path)) {
       continue
     }
 
@@ -135,8 +136,8 @@ export function retainBrowserParameters(
   }
 
   let source = tree.text
-  for (const [start, end] of [...removed].reverse()) {
-    source = source.slice(0, start) + source.slice(end)
+  for (const [start, finish] of [...removed].reverse()) {
+    source = source.slice(0, start) + source.slice(finish)
   }
 
   return source

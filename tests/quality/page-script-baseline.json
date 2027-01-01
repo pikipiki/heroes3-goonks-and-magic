@@ -74,7 +74,7 @@
   "work/browser-tests/scenario-filter-state-compare.mjs": 3,
   "work/browser-tests/select-upward-e2e.mjs": 3,
   "work/browser-tests/setup-accordions-e2e.mjs": 8,
-  "work/browser-tests/shell-fixture.mjs": 12,
+  "work/browser-tests/shell-fixture.mts": 12,
   "work/browser-tests/simulated-engine.mjs": 4,
   "work/browser-tests/slider-empty-range-e2e.mjs": 6,
   "work/browser-tests/spell-cancel-compare.mts": 3,

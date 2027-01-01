@@ -3,12 +3,26 @@ import {
   installMatrixRoutes,
 } from './material-matrix-routes.mts'
 
+import { requireShellEntries } from './shell-entries.mts'
+import type { Page } from 'playwright'
+import type { MatrixCase, MatrixState } from './material-screen-cases.mjs'
+
+export interface FocusEntry {
+  readonly region: 'navigation' | 'calendar' | 'top bar' | 'screen'
+  readonly name: string
+  readonly reach:
+    'measuring' | 'removed' | 'scrolled away' | 'clear' | 'covered'
+}
+
+type ShellCommand = readonly [number, ...number[]]
+type ShowScreen = <State extends MatrixState>(state: State) => Promise<void>
+
 const creaturePreview = 60
 const fixtureUrl = 'http://localhost/shell?mobile=1'
 
 const host = (
-  language,
-) => `<output aria-label="Shown state"></output><output aria-label="Focus trail"></output><output aria-label="Sent commands"></output><script>{
+  language: string,
+): string => `<output aria-label="Shown state"></output><output aria-label="Focus trail"></output><output aria-label="Sent commands"></output><script>{
   localStorage.setItem('heroes-goonk.language', '${language}')
   const artwork = document.querySelector('#canvas').getContext('2d')
   artwork.fillStyle = '#ff00ff'
@@ -67,7 +81,11 @@ const host = (
   })
 }</script>`
 
-export async function openShell(page, matrixCases, language = 'fr') {
+export async function openShell(
+  page: Page,
+  matrixCases: readonly MatrixCase[],
+  language = 'fr',
+): Promise<ShowScreen> {
   await installMatrixRoutes(page, {
     fixtureUrl,
     desktop: false,
@@ -82,7 +100,8 @@ export async function openShell(page, matrixCases, language = 'fr') {
   )
   await page.goto(fixtureUrl)
   let step = 0
-  return async (state) => {
+
+  return async (state: MatrixState): Promise<void> => {
     step += 1
     await page.goto(
       `${fixtureUrl}#${encodeURIComponent(JSON.stringify({ step, state }))}`,
@@ -91,12 +110,27 @@ export async function openShell(page, matrixCases, language = 'fr') {
   }
 }
 
-export async function readEntries(page, label) {
+export function readEntries(
+  page: Page,
+  label: 'Focus trail',
+): Promise<FocusEntry[]>
+export function readEntries(
+  page: Page,
+  label: 'Sent commands',
+): Promise<ShellCommand[]>
+export async function readEntries(
+  page: Page,
+  label: 'Focus trail' | 'Sent commands',
+): Promise<FocusEntry[] | ShellCommand[]> {
   const output = page.getByLabel(label, { exact: true })
-  return JSON.parse((await output.textContent()) || '[]')
+
+  return requireShellEntries(
+    JSON.parse((await output.textContent()) || '[]'),
+    label,
+  )
 }
 
-export const readOrders = async (page) =>
+export const readOrders = async (page: Page): Promise<ShellCommand[]> =>
   (await readEntries(page, 'Sent commands')).filter(
     ([command]) => command !== creaturePreview,
   )

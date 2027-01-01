@@ -14,7 +14,7 @@ import {
   towns,
   wording,
 } from './bounded-concealment-cases.mts'
-import { openShell, readOrders } from './shell-fixture.mjs'
+import { openShell, readOrders } from './shell-fixture.mts'
 import { silenceTestAudio } from './silent-audio.mts'
 
 async function expectOutOfReach(control, place) {

@@ -177,9 +177,9 @@ function checkDraftGroup(
           )
           const target = relative(context.reference.root, path)
           const original = context.reference.originals.get(path)
+          const comparable = changes && original
           if (
-            changes &&
-            original &&
+            comparable &&
             !guardedMigrationDifference(original, changes, target)
           ) {
             drafts.set(path, changes)

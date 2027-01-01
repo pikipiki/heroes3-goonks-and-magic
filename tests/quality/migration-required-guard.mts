@@ -18,6 +18,7 @@ import {
   guardedPanelEdits,
 } from './migration-guard-imports.mts'
 import typescript from 'typescript'
+import { shellEntryEdits } from './migration-shell-entries.mts'
 import { checksCaptureRead } from './migration-reload-guard.mts'
 import { validFixture, TOWN_TESTS } from './migration-json-reader.mts'
 import { guardAliasEdits } from './migration-guard-aliases.mts'
@@ -341,5 +342,7 @@ export function additionalRequiredGuardEdits(
   const fixtures = fixtureEdits(previous, proposed, target, insideAssertion)
   const commands = commandEdits(previous, proposed, target, insideAssertion)
 
-  return [...values, ...fixtures, ...commands]
+  const shell = shellEntryEdits(previous, proposed, target)
+
+  return [...values, ...fixtures, ...commands, ...shell]
 }

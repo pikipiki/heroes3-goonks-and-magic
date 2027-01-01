@@ -9,7 +9,7 @@ import {
   stateFor,
   supplementalScreenSuites,
 } from './material-screen-cases.mjs'
-import { openShell } from './shell-fixture.mjs'
+import { openShell } from './shell-fixture.mts'
 import { silenceTestAudio } from './silent-audio.mts'
 
 const wording = {
