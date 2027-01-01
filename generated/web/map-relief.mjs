@@ -22,11 +22,23 @@ function createOpening(load) {
     return isWanted() ? openReliefMap({ ...request, ...place }) : undefined
   }
 }
+function createOpeningWait() {
+  let since
+  function forget() {
+    since = undefined
+  }
+  function isStillOpening() {
+    const moment = performance.now()
+    since ??= moment
+    return moment - since < LONGEST_WAIT
+  }
+  return { forget, isStillOpening }
+}
 export function createMapRelief(load = loadMaps) {
   let quality = reliefQualityIn(reliefPreferences(), 'map')
   let shownLayout
-  let waitingSince
   let isShown = false
+  const wait = createOpeningWait()
   const readings = createMapReadings(rest)
   const { learn, attach, read } = readings
   const touches = createMapTouches(sceneNow)
@@ -36,12 +48,15 @@ export function createMapRelief(load = loadMaps) {
     isShown = false
     stopMapPackets()
   }
-  function onView() {
-    waitingSince = undefined
-  }
   const open = createOpening(load)
   const className = 'map-relief'
-  const host = createReliefHost({ className, attach, open, onView, onFailure })
+  const host = createReliefHost({
+    className,
+    attach,
+    open,
+    onView: wait.forget,
+    onFailure,
+  })
   function rest() {
     isShown = false
     host.rest()
@@ -53,10 +68,11 @@ export function createMapRelief(load = loadMaps) {
     stopMapPackets()
   }
   globalThis.window?.addEventListener(RELIEF_PREFERENCE_EVENT, changePreference)
-  function isStillOpening() {
-    const moment = performance.now()
-    waitingSince ??= moment
-    return moment - waitingSince < LONGEST_WAIT
+  function openEarly() {
+    if (!quality || !canSendMapPackets()) {
+      return true
+    }
+    return host.prepare(HOST_NAME, { quality, start: startMapPackets, read })
   }
   function sceneNow() {
     const shownMap = isShown ? host.shownView() : undefined
@@ -77,14 +93,14 @@ export function createMapRelief(load = loadMaps) {
     }
     readings.showIn(scene)
     shownLayout = layout
-    host.prepare(HOST_NAME, { quality, start: startMapPackets, read })
+    openEarly()
     host.show(scene.clientWidth, scene.clientHeight)
     const view = host.shownView()?.view() ?? 'loading'
     isShown = view === 'relief'
     if (isShown) {
       touches.finish()
     }
-    const isOpening = view === 'loading' && isStillOpening()
+    const isOpening = view === 'loading' && wait.isStillOpening()
     const isRelief = isShown || isOpening
     return isRelief ? 'relief' : 'flat'
   }
@@ -92,5 +108,5 @@ export function createMapRelief(load = loadMaps) {
     readings.scaleTo(scale)
     return isShown ? 1 : scale / least
   }
-  return { learn, follow, zoomFor, tapAt, drag }
+  return { learn, openEarly, follow, zoomFor, tapAt, drag }
 }

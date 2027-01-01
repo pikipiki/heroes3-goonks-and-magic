@@ -15,8 +15,14 @@ export type MapReliefRequest = Pick<
   'quality' | 'start' | 'read'
 >
 
+export interface MapOpeningWait {
+  readonly forget: () => void
+  readonly isStillOpening: () => boolean
+}
+
 export interface MapRelief extends Pick<MapTouches, 'tapAt' | 'drag'> {
   readonly learn: (state: EngineState) => void
+  readonly openEarly: () => boolean
   readonly follow: (
     scene: HTMLCanvasElement,
     layout: FittedLayout,

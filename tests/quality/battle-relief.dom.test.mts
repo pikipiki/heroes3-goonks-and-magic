@@ -60,6 +60,21 @@ it('opens the 3D field early, after a quiet moment on the map', () => {
   expect(load).toHaveBeenCalledOnce()
 })
 
+it('opens the 3D field before the game starts', async () => {
+  const { relief, load, ready } = openRelief()
+
+  expect(relief.openBeforePlay()).toBe(false)
+
+  await ready()
+  relief.openBeforePlay()
+
+  expect(load).toHaveBeenCalledOnce()
+
+  choose('off')
+
+  expect(relief.openBeforePlay()).toBe(true)
+})
+
 it('opens nothing early while the display is off', () => {
   choose('off')
 

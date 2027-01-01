@@ -114,6 +114,7 @@ Les portes de la migration restent valables. La 3D ajoute celles-ci.
 - Chaque sort a sa lumière, qui éclaire le décor et les troupes, avec intensité et bloom réglables. Les ombres des sorts partagent l’image de l’ombre du soleil : une image séparée doublait le coût du météore sur le Mac.
 - Les sorts connus sont dessinés en volume, dans `src/browser/relief/spells/`. `spell-looks.mts` donne à chaque sort sa forme et sa couleur, `spell-names.mts` retrouve un sort par son nom français. Pour ajouter un sort, compléter ces deux tables.
 - Le dessin d'origine d'un sort est lu à l'exécution dans les archives du jeu du joueur, puis gonflé en volume, dans `src/browser/relief/spells/art/`. `spell-arts.mts` relie un sort à son fichier. Aucune image du jeu n'est ajoutée au dépôt. Une image est préparée juste avant de servir, six animations au plus restent en mémoire. Sans archive lisible, le sort garde sa forme en volume.
+- La carte, le combat puis la ville en 3D se préparent l'un après l'autre dès le menu, avec `relief-early.mts`. Une partie lancée aussitôt les prépare comme avant, sur la carte.
 - Un sort est préparé une seule fois à son lancement, puis la carte graphique l'anime. Limites : deux sorts à la fois, 640 grains en qualité haute, 240 en qualité légère, cinq lumières.
 - Un tir ou un sort inconnu garde l'image du moteur, posée debout face à la caméra.
 - La vue 3D du combat s'ouvre pendant que le joueur est sur la carte, après 1,5 seconde, pour ne pas montrer un champ vide à l'entrée du combat.

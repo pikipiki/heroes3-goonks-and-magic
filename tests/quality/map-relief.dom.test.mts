@@ -155,6 +155,37 @@ it('loads nothing while the display is off', () => {
   expect(area.children).toHaveLength(1)
 })
 
+it('opens the 3D map before the game starts', async () => {
+  const { scene, relief, load, ready } = openRelief()
+
+  expect(relief.openEarly()).toBe(false)
+
+  const { onShown, host } = await ready()
+
+  await vi.waitFor(() => {
+    expect(relief.openEarly()).toBe(true)
+  })
+  relief.follow(scene, LAYOUT)
+  onShown(true)
+
+  expect(load).toHaveBeenCalledOnce()
+  expect(host).not.toHaveClass('map-relief--late')
+})
+
+it('has nothing to open early without the display or the engine', () => {
+  const { relief, load } = openRelief()
+
+  choose('off')
+
+  expect(relief.openEarly()).toBe(true)
+
+  choose('high')
+  Reflect.deleteProperty(window, 'Module')
+
+  expect(relief.openEarly()).toBe(true)
+  expect(load).not.toHaveBeenCalled()
+})
+
 it('keeps the usual map with an engine that cannot send the map', () => {
   Reflect.deleteProperty(window, 'Module')
 

@@ -760,5 +760,6 @@
   "generated/web/relief/spells/art/art-strip.mjs",
   "generated/web/relief/spells/art/game-archive.mjs",
   "generated/web/relief/spells/art/spell-art-shader.mjs",
-  "generated/web/relief/spells/art/spell-arts.mjs"
+  "generated/web/relief/spells/art/spell-arts.mjs",
+  "generated/web/relief-early.mjs"
 ]

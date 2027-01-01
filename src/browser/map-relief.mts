@@ -12,6 +12,7 @@ import {
 } from './relief-preferences.mjs'
 import { createReliefHost } from './relief-host.mjs'
 import type {
+  MapOpeningWait,
   MapRelief,
   MapReliefModule,
   MapReliefRequest,
@@ -41,11 +42,29 @@ function createOpening(
   }
 }
 
+function createOpeningWait(): MapOpeningWait {
+  let since: number | undefined
+
+  function forget(): void {
+    since = undefined
+  }
+
+  function isStillOpening(): boolean {
+    const moment = performance.now()
+
+    since ??= moment
+
+    return moment - since < LONGEST_WAIT
+  }
+
+  return { forget, isStillOpening }
+}
+
 export function createMapRelief(load = loadMaps): MapRelief {
   let quality = reliefQualityIn(reliefPreferences(), 'map')
   let shownLayout: FittedLayout | undefined
-  let waitingSince: number | undefined
   let isShown = false
+  const wait = createOpeningWait()
   const readings = createMapReadings(rest)
   const { learn, attach, read } = readings
   const touches = createMapTouches(sceneNow)
@@ -57,13 +76,15 @@ export function createMapRelief(load = loadMaps): MapRelief {
     stopMapPackets()
   }
 
-  function onView(): void {
-    waitingSince = undefined
-  }
-
   const open = createOpening(load)
   const className = 'map-relief'
-  const host = createReliefHost({ className, attach, open, onView, onFailure })
+  const host = createReliefHost({
+    className,
+    attach,
+    open,
+    onView: wait.forget,
+    onFailure,
+  })
 
   function rest(): void {
     isShown = false
@@ -79,12 +100,12 @@ export function createMapRelief(load = loadMaps): MapRelief {
 
   globalThis.window?.addEventListener(RELIEF_PREFERENCE_EVENT, changePreference)
 
-  function isStillOpening(): boolean {
-    const moment = performance.now()
+  function openEarly(): boolean {
+    if (!quality || !canSendMapPackets()) {
+      return true
+    }
 
-    waitingSince ??= moment
-
-    return moment - waitingSince < LONGEST_WAIT
+    return host.prepare(HOST_NAME, { quality, start: startMapPackets, read })
   }
 
   function sceneNow(): MapTouchScene | undefined {
@@ -116,7 +137,7 @@ export function createMapRelief(load = loadMaps): MapRelief {
 
     readings.showIn(scene)
     shownLayout = layout
-    host.prepare(HOST_NAME, { quality, start: startMapPackets, read })
+    openEarly()
     host.show(scene.clientWidth, scene.clientHeight)
 
     const view = host.shownView()?.view() ?? 'loading'
@@ -127,8 +148,7 @@ export function createMapRelief(load = loadMaps): MapRelief {
       touches.finish()
     }
 
-    const isOpening = view === 'loading' && isStillOpening()
-
+    const isOpening = view === 'loading' && wait.isStillOpening()
     const isRelief = isShown || isOpening
 
     return isRelief ? 'relief' : 'flat'
@@ -140,5 +160,5 @@ export function createMapRelief(load = loadMaps): MapRelief {
     return isShown ? 1 : scale / least
   }
 
-  return { learn, follow, zoomFor, tapAt, drag }
+  return { learn, openEarly, follow, zoomFor, tapAt, drag }
 }

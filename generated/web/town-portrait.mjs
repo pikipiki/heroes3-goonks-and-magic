@@ -10,6 +10,7 @@ import {
   drawBackground,
   drawTownBuilding,
 } from './town-portrait-pictures.mjs'
+import { openReliefsBeforePlay } from './relief-early.mjs'
 import { createTownRelief } from './town-relief.mjs'
 import { townBuildingArt } from './town/building-art.mjs'
 import { eighthTownArt } from './town/eighth/building-art.mjs'
@@ -163,6 +164,7 @@ export function createTownPortrait(options) {
   const drawFlat = createFlatPainter(pictures, overlay)
   const measure = createMeasure()
   const relief = createTownRelief({ root, measure })
+  openReliefsBeforePlay(relief.warm)
   let activeFaction
   let wasRelief = false
   let newBuilding = null

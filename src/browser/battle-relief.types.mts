@@ -119,6 +119,7 @@ export type BattleReliefRequest = Pick<ReliefBattleOptions, 'quality' | 'read'>
 export interface BattleRelief {
   readonly warm: () => void
   readonly openEarly: () => void
+  readonly openBeforePlay: () => boolean
   readonly isWanted: () => boolean
   readonly follow: (view: BattleReliefView) => BattleReliefFrame
 }
