@@ -27,6 +27,9 @@ test('validates town commands without replacing the input', () => {
 
 test.each([
   [CITY, READ, 'turn'],
+  ['work/browser-tests/qualify-tavern-candidate.mts', READ, 'candidate'],
+  ['work/browser-tests/qualify-campaign-bonus.mts', READ, 'bonus'],
+  ['work/browser-tests/qualify-town-transfer.mts', READ, 'command'],
   [CAVE, READ, 'command'],
   [CAVE, NATIVE, 'demolition'],
 ])('allows a guard for the original %s read of %s', (target, read, schema) => {
@@ -58,6 +61,7 @@ test.each([
   ['.request()', '.request(1)'],
   ['.postDataJSON()', '.postData()'],
   ["'turn'", "'unknown'"],
+  ["'turn'", "'bonus'"],
   ['qualify-town-fixture', 'other'],
 ])('rejects a change from %s to %s', (part, replacement) => {
   const edited = (IMPORT + CANDIDATE).replace(part, replacement)
@@ -75,4 +79,18 @@ test.each([
   const proposed = IMPORT + CANDIDATE.replace(READ, read)
 
   expect(guardedMigrationDifference(prior, proposed, CITY)).toBeDefined()
+})
+
+test('validates selections and preserves additional command arguments', () => {
+  const bonus = [66, 1, 0, 0, 0, 0]
+  const candidate = { opcode: 72, index: 0 }
+
+  expect(requireFixture(bonus, 'bonus')).toBe(bonus)
+  expect(requireFixture(candidate, 'candidate')).toBe(candidate)
+  expect(() => requireFixture([66], 'bonus')).toThrow()
+  expect(() => requireFixture([66, 1, '0'], 'bonus')).toThrow()
+  expect(() => requireFixture({ opcode: 72 }, 'candidate')).toThrow()
+  expect(() =>
+    requireFixture({ opcode: '72', index: 0 }, 'candidate'),
+  ).toThrow()
 })

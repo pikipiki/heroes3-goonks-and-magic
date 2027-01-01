@@ -1713,7 +1713,6 @@
   "work/browser-tests/material-screen-matrix-e2e.mjs goonk/namedSteps": 1,
   "work/browser-tests/material-screen-matrix-e2e.mjs goonk/plainReturnedObjects": 16,
   "work/browser-tests/material-select-e2e.mjs goonk/namedConditions": 2,
-  "work/browser-tests/material-select-state-compare.mjs goonk/namedConditions": 1,
   "work/browser-tests/mithril-information-components-e2e.mjs goonk/plainReturnedObjects": 4,
   "work/browser-tests/mithril-price-screen-cases.mjs goonk/namedSteps": 1,
   "work/browser-tests/mithril-spacing-e2e.mjs goonk/namedConditions": 2,
@@ -1776,7 +1775,6 @@
   "work/browser-tests/purchase-resources-e2e.mjs goonk/plainReturnedObjects": 3,
   "work/browser-tests/purchase-resources-e2e.mjs goonk/simpleReturns": 1,
   "work/browser-tests/purchase-resources-e2e.mjs no-implicit-coercion": 1,
-  "work/browser-tests/qualify-guild-population.mjs goonk/namedSteps": 1,
   "work/browser-tests/qualify-hosting-mobile.mjs goonk/namedSteps": 1,
   "work/browser-tests/qualify-hosting-mobile.mjs goonk/plainReturnedObjects": 1,
   "work/browser-tests/qualify-town-recruitment-action.mjs goonk/plainReturnedObjects": 1,
@@ -2471,5 +2469,7 @@
   "work/browser-tests/mobile-navigation-rotation-e2e.mts goonk/plainReturnedObjects": 3,
   "work/browser-tests/artifact-transfer-fixture.mts goonk/plainReturnedObjects": 3,
   "work/browser-tests/qualify-sprite-outline.mts goonk/namedConditions": 1,
-  "tests/quality/hero-exchange-joining.dom.test.mts goonk/plainReturnedObjects": 1
+  "tests/quality/hero-exchange-joining.dom.test.mts goonk/plainReturnedObjects": 1,
+  "work/browser-tests/material-select-state-compare.mts goonk/namedConditions": 1,
+  "work/browser-tests/qualify-guild-population.mts goonk/namedSteps": 1
 }

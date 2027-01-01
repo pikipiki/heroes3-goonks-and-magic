@@ -11,9 +11,30 @@ import {
 import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mts'
 import { launchForCapture } from './stable-capture.mjs'
 
+import type { Browser, Page } from 'playwright-core'
+import type {
+  ScreenCaptures,
+  ScreenViewport,
+} from './qualify-screen-capture.types.mts'
+
 const [workspace, reference, output] = process.argv.slice(2)
+if (workspace === undefined) {
+  throw new Error('Missing workspace')
+}
+
+if (reference === undefined) {
+  throw new Error('Missing reference')
+}
+
+if (output === undefined) {
+  throw new Error('Missing output')
+}
+
 const origin = 'http://localhost'
-const words = {
+const words: Record<
+  string,
+  { details: string; kingdom: string; players: [string, string] }
+> = {
   fr: {
     details: 'Détails',
     kingdom: 'Royaume à consulter',
@@ -29,7 +50,7 @@ const viewports = [
   { width: 320, height: 568 },
   { width: 1180, height: 820 },
 ]
-const mimes = {
+const mimes: Record<string, string> = {
   '.mjs': 'text/javascript',
   '.js': 'text/javascript',
   '.css': 'text/css',
@@ -39,9 +60,11 @@ const mimes = {
   '.woff2': 'font/woff2',
   '.json': 'application/json',
 }
-const sha = (bytes) => createHash('sha256').update(bytes).digest('hex')
 
-function fixture(locale, count) {
+const sha = (bytes: Buffer): string =>
+  createHash('sha256').update(bytes).digest('hex')
+
+function fixture(locale: string, count: number): string {
   const players = Array.from({ length: count }, (_unused, color) => ({
     color,
     hero: `Hero ${color + 1}`,
@@ -58,6 +81,7 @@ function fixture(locale, count) {
     dialogKind: 'thieves-guild',
     thievesGuild: { players, rows },
   }
+
   return `<!doctype html><html lang="${locale}">
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="/web/mobile.css"><link rel="stylesheet" href="/web/h3-theme.css">
@@ -74,22 +98,30 @@ function fixture(locale, count) {
   </script>`
 }
 
-async function install(page, source, locale, count) {
-  const rejects = []
+async function install(
+  page: Page,
+  source: string,
+  locale: string,
+  count: number,
+): Promise<string[]> {
+  const rejects: string[] = []
   page.on('pageerror', (error) => rejects.push(error.message))
   await page.route('**/*', (route) => {
     const request = new URL(route.request().url())
     if (request.origin !== origin) return route.abort()
+
     if (request.pathname === '/fixture')
       return route.fulfill({
         contentType: 'text/html',
         body: fixture(locale, count),
       })
+
     if (request.pathname === '/opfs-worker.js')
       return route.fulfill({
         contentType: 'text/javascript',
         body: 'export const opfsList=async()=>({}),opfsUnlink=async()=>{},opfsFlush=async()=>{};',
       })
+
     const file = resolve(source, '.' + decodeURIComponent(request.pathname))
     const mime = mimes[extname(file)]
     if (
@@ -99,6 +131,7 @@ async function install(page, source, locale, count) {
       )
     )
       return route.abort()
+
     const servedFile = findBrowserModuleFile(
       source,
       decodeURIComponent(request.pathname.slice(1)),
@@ -107,12 +140,13 @@ async function install(page, source, locale, count) {
     return route.fulfill({ contentType: mime, path: servedFile })
   })
   await page.goto(origin + '/fixture?mobile=1')
+
   return rejects
 }
 
-async function stableCapture(page) {
+async function stableCapture(page: Page): Promise<Buffer> {
   await page.mouse.move(2, 2)
-  let previous
+  let previous: Buffer | undefined
   await expect
     .poll(async () => {
       const current = await page.screenshot({
@@ -121,13 +155,24 @@ async function stableCapture(page) {
       })
       const stable = Boolean(previous?.equals(current))
       previous = current
+
       return stable
     })
     .toBe(true)
+  if (previous === undefined) {
+    throw new Error('Missing screenshot')
+  }
+
   return previous
 }
 
-async function observe(browser, viewport, locale, count, source) {
+async function observe(
+  browser: Browser,
+  viewport: ScreenViewport,
+  locale: string,
+  count: number,
+  source: string,
+): Promise<ScreenCaptures> {
   const page = await browser.newPage({
     viewport,
     hasTouch: true,
@@ -138,8 +183,13 @@ async function observe(browser, viewport, locale, count, source) {
     const listing = page.getByRole('table')
     await expect(listing.getByRole('columnheader')).toHaveCount(count + 1)
     await expect(listing.getByRole('row')).toHaveCount(4)
-    const captures = count === 8 ? { rankings: await stableCapture(page) } : {}
+    const captures: ScreenCaptures =
+      count === 8 ? { rankings: await stableCapture(page) } : {}
     const names = words[locale]
+    if (names === undefined) {
+      throw new Error('Missing labels')
+    }
+
     await page.getByRole('tab', { name: names.details }).press('Enter')
     const choice = page.getByRole('combobox', { name: names.kingdom })
     await expect(choice).toBeVisible()
@@ -155,6 +205,7 @@ async function observe(browser, viewport, locale, count, source) {
     await expect(listing).toBeHidden()
     captures[`profile-${count}`] = await stableCapture(page)
     assert.deepEqual(errors, [])
+
     return captures
   } finally {
     await page.close()
@@ -184,6 +235,10 @@ for (const [engine, driver] of Object.entries({ chromium, webkit })) {
           )
           for (const [state, bytes] of Object.entries(actual)) {
             const key = `${state}-${engine}-${locale}-${viewport.width}`
+            if (expected[state] === undefined) {
+              throw new Error('Missing reference capture')
+            }
+
             await writeFile(
               join(output, `${key}-expected.png`),
               expected[state],
@@ -211,6 +266,7 @@ for (const [engine, driver] of Object.entries({ chromium, webkit })) {
     await browser.close()
   }
 }
+
 await writeFile(
   join(output, 'comparison.json'),
   JSON.stringify(evidence, null, 2) + '\n',

@@ -549,6 +549,10 @@
       "name": "campaign-bonus",
       "script": "qualify-campaign-bonus",
       "sources": [
+        "scripts/build-ui-cli.mts",
+        "work/browser-tests/qualify-campaign-bonus.mts",
+        "work/browser-tests/qualify-screen-capture.types.mts",
+        "work/browser-tests/qualify-town-fixture.mts",
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",
@@ -563,6 +567,10 @@
       "name": "tavern-candidate",
       "script": "qualify-tavern-candidate",
       "sources": [
+        "scripts/build-ui-cli.mts",
+        "work/browser-tests/qualify-tavern-candidate.mts",
+        "work/browser-tests/qualify-screen-capture.types.mts",
+        "work/browser-tests/qualify-town-fixture.mts",
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",
@@ -598,6 +606,9 @@
       "name": "single-loss",
       "script": "qualify-battle-single-loss",
       "sources": [
+        "scripts/build-ui-cli.mts",
+        "work/browser-tests/qualify-battle-single-loss.mts",
+        "work/browser-tests/qualify-screen-capture.types.mts",
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",
@@ -832,6 +843,9 @@
       "name": "guild-population",
       "script": "qualify-guild-population",
       "sources": [
+        "scripts/build-ui-cli.mts",
+        "work/browser-tests/qualify-guild-population.mts",
+        "work/browser-tests/qualify-screen-capture.types.mts",
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",
@@ -1021,6 +1035,9 @@
       "name": "code-copy",
       "script": "hosted-code-copy-compare",
       "sources": [
+        "scripts/build-ui-cli.mts",
+        "work/browser-tests/hosted-code-copy-compare.mts",
+        "work/browser-tests/qualify-screen-capture.types.mts",
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",
@@ -1094,6 +1111,9 @@
       "name": "material-select",
       "script": "material-select-state-compare",
       "sources": [
+        "scripts/build-ui-cli.mts",
+        "work/browser-tests/material-select-state-compare.mts",
+        "work/browser-tests/comparison-shots.types.mts",
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",

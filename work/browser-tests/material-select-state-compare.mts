@@ -12,7 +12,22 @@ import { launchForCapture } from './stable-capture.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mts'
 
+import type { Shots } from './comparison-shots.types.mts'
+import type { Page } from 'playwright-core'
+
 const [workspace, reference, output] = process.argv.slice(2)
+if (workspace === undefined) {
+  throw new Error('Missing workspace')
+}
+
+if (reference === undefined) {
+  throw new Error('Missing reference')
+}
+
+if (output === undefined) {
+  throw new Error('Missing output')
+}
+
 const origin = 'http://localhost'
 const viewports = [
   { width: 320, height: 568 },
@@ -35,7 +50,9 @@ const languages = {
   },
 }
 
-function fixture({ label, locked, all, commanders }) {
+type Copy = typeof languages.fr
+
+function fixture({ label, locked, all, commanders }: Copy): string {
   return `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <main><div id="select"></div><div id="locked"></div></main>
     <script type="module">
@@ -54,24 +71,28 @@ function fixture({ label, locked, all, commanders }) {
     </script>`
 }
 
-const hash = (data) => createHash('sha256').update(data).digest('hex')
+const hash = (data: Buffer): string =>
+  createHash('sha256').update(data).digest('hex')
 
-async function sample(page, source, terms) {
-  const pageErrors = []
+async function sample(page: Page, source: string, terms: Copy): Promise<Shots> {
+  const pageErrors: string[] = []
   page.on('pageerror', (error) => pageErrors.push(error.message))
   await silenceTestAudio(page)
   await page.route('**/*', async (route) => {
     const url = new URL(route.request().url())
     if (url.origin !== origin) return route.abort()
+
     if (url.pathname === '/fixture') {
       return route.fulfill({ contentType: 'text/html', body: fixture(terms) })
     }
+
     if (url.pathname === '/web/ui/mui-runtime.mjs') {
       return route.fulfill({
         contentType: 'text/javascript',
         path: findBrowserModuleFile(source, url.pathname.slice(1)),
       })
     }
+
     return route.fulfill({ status: 404 })
   })
   await page.goto(origin + '/fixture')
@@ -82,8 +103,10 @@ async function sample(page, source, terms) {
   assert.ok(await active.isEnabled())
   assert.ok(await locked.isDisabled())
   assert.equal(await locked.textContent(), terms.commanders)
-  const capture = () =>
+
+  const capture = (): Promise<Buffer> =>
     page.screenshot({ animations: 'disabled', caret: 'hide' })
+
   const closed = await capture()
   await active.press('ArrowDown')
   const list = page.getByRole('listbox')
@@ -112,6 +135,7 @@ async function sample(page, source, terms) {
   await list.waitFor({ state: 'detached' })
   assert.equal(await active.textContent(), terms.commanders)
   assert.deepEqual(pageErrors, [])
+
   return [
     {
       state: 'closed',
@@ -143,7 +167,7 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
   try {
     for (const [locale, terms] of Object.entries(languages)) {
       for (const viewport of viewports) {
-        const captures = []
+        const captures: Shots[] = []
         for (const source of [reference, workspace]) {
           const page = await browser.newPage({
             viewport,
@@ -156,9 +180,22 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
             await page.close()
           }
         }
+
         const [expected, actual] = captures
+        if (expected === undefined) {
+          throw new Error('Missing reference')
+        }
+
+        if (actual === undefined) {
+          throw new Error('Missing capture')
+        }
+
         for (const [index, result] of actual.entries()) {
-          const expectedResult = expected[index]
+          const expectedResult: Shots[number] | undefined = expected[index]
+          if (expectedResult === undefined) {
+            throw new Error('Missing expected result')
+          }
+
           assert.equal(result.state, expectedResult.state)
           const prefix = `${engineName}-${locale}-${viewport.width}-${result.state}`
           const comparison = compareStorybookPixels(
@@ -187,6 +224,7 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
     await browser.close()
   }
 }
+
 await writeFile(
   join(output, 'comparison.json'),
   JSON.stringify(evidence, null, 2) + '\n',

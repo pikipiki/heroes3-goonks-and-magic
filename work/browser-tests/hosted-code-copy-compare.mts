@@ -12,7 +12,22 @@ import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mts
 import { silenceTestAudio } from './silent-audio.mjs'
 import { launchForCapture } from './stable-capture.mjs'
 
+import type { Browser, Page } from 'playwright-core'
+import type { ScreenViewport } from './qualify-screen-capture.types.mts'
+
 const [workspace, reference, output] = process.argv.slice(2)
+if (workspace === undefined) {
+  throw new Error('Missing workspace')
+}
+
+if (reference === undefined) {
+  throw new Error('Missing reference')
+}
+
+if (output === undefined) {
+  throw new Error('Missing output')
+}
+
 const origin = 'http://localhost'
 const fakeCode = 'TEST-1234'
 const viewports = [
@@ -21,7 +36,10 @@ const viewports = [
   { width: 820, height: 1180 },
   { width: 1180, height: 820 },
 ]
-const phrases = {
+const phrases: Record<
+  string,
+  { copy: string; input: string; success: string; denied: string }
+> = {
   fr: {
     copy: 'Copier mon code personnel',
     input: 'Code personnel de reprise',
@@ -36,7 +54,7 @@ const phrases = {
   },
 }
 
-function fixture(locale) {
+function fixture(locale: string): string {
   return `<!doctype html><html class="goonk-mobile" lang="${locale}">
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/web/mobile.css"><link rel="stylesheet" href="/web/h3-theme.css">
@@ -60,35 +78,47 @@ function fixture(locale) {
     </script>`
 }
 
-const contentTypes = {
+const contentTypes: Record<string, string> = {
   '.mjs': 'text/javascript',
   '.js': 'text/javascript',
   '.css': 'text/css',
 }
-const hash = (bytes) => createHash('sha256').update(bytes).digest('hex')
 
-async function sample(page, source, locale, denied) {
-  const calls = []
-  const errors = []
+const hash = (bytes: Buffer): string =>
+  createHash('sha256').update(bytes).digest('hex')
+
+async function sample(
+  page: Page,
+  source: string,
+  locale: string,
+  denied: boolean,
+): Promise<Buffer> {
+  const calls: (string | null)[] = []
+  const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await silenceTestAudio(page)
   await page.route('**/*', async (route) => {
     const request = route.request()
     const { origin: sourceOrigin, pathname } = new URL(request.url())
     if (sourceOrigin !== origin) return route.abort()
+
     if (pathname === '/fixture') {
       return route.fulfill({
         contentType: 'text/html',
         body: fixture(locale),
       })
     }
+
     if (pathname === '/clipboard' && request.method() === 'POST') {
       calls.push(request.postData())
+
       return route.fulfill({ status: denied ? 403 : 204 })
     }
+
     const mime = contentTypes[extname(pathname)]
     if (!pathname.startsWith('/web/') || !mime)
       return route.fulfill({ status: 404 })
+
     return route.fulfill({
       contentType: mime,
       path: findBrowserModuleFile(source, pathname.slice(1)),
@@ -96,6 +126,10 @@ async function sample(page, source, locale, denied) {
   })
   await page.goto(origin + '/fixture')
   const labels = phrases[locale]
+  if (labels === undefined) {
+    throw new Error('Missing labels')
+  }
+
   const copy = page.getByRole('button', { name: labels.copy })
   const status = page.getByRole('status')
   const fallback = page.getByRole('textbox', {
@@ -118,14 +152,25 @@ async function sample(page, source, locale, denied) {
     await copy.blur()
     await expect(copy).not.toBeFocused()
   }
+
   assert.deepEqual(calls, [fakeCode])
   assert.deepEqual(errors, [])
+
   return page.screenshot({ animations: 'disabled', caret: 'hide' })
 }
 
-async function capturePair(browser, viewport, locale, denied) {
-  const images = []
+async function capturePair(
+  browser: Browser,
+  viewport: ScreenViewport,
+  locale: string,
+  denied: boolean,
+): Promise<Buffer[]> {
+  const images: Buffer[] = []
   for (const source of [reference, workspace]) {
+    if (source === undefined) {
+      throw new Error('Missing source')
+    }
+
     const page = await browser.newPage({
       viewport,
       reducedMotion: 'reduce',
@@ -137,12 +182,18 @@ async function capturePair(browser, viewport, locale, denied) {
       await page.close()
     }
   }
+
   return images
 }
 
 const paintAttempts = 3
 
-async function pair(browser, viewport, locale, denied) {
+async function pair(
+  browser: Browser,
+  viewport: ScreenViewport,
+  locale: string,
+  denied: boolean,
+): Promise<{ expected: Buffer; actual: Buffer; changedPixels: number }> {
   let result
   for (let attempt = 0; attempt < paintAttempts; ++attempt) {
     const [expected, actual] = await capturePair(
@@ -151,10 +202,23 @@ async function pair(browser, viewport, locale, denied) {
       locale,
       denied,
     )
+    if (expected === undefined) {
+      throw new Error('Missing reference')
+    }
+
+    if (actual === undefined) {
+      throw new Error('Missing capture')
+    }
+
     const { changedPixels } = compareStorybookPixels(expected, actual)
     result = { expected, actual, changedPixels }
     if (changedPixels === 0) break
   }
+
+  if (result === undefined) {
+    throw new Error('Missing comparison')
+  }
+
   return result
 }
 
@@ -204,6 +268,7 @@ for (const [engine, driver] of Object.entries({ chromium, webkit })) {
     await browser.close()
   }
 }
+
 await writeFile(
   join(output, 'comparison.json'),
   JSON.stringify(evidence, null, 2) + '\n',

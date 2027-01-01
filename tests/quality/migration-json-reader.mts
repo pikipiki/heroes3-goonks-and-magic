@@ -13,6 +13,15 @@ import { readsJsonFile, readsMergedRecords } from './migration-file-reader.mts'
 import type { RequiredCall } from './migration-required-guard.types.mts'
 import type { CallExpression, Identifier } from 'typescript'
 
+const CAVE = 'work/browser-tests/qualify-cave-demolition.mts'
+export const TOWN_TESTS: ReadonlyMap<string, string> = new Map([
+  ['work/browser-tests/qualify-tavern-candidate.mts', 'candidate'],
+  ['work/browser-tests/qualify-campaign-bonus.mts', 'bonus'],
+  ['work/browser-tests/qualify-city-scenes.mts', 'turn'],
+  ['work/browser-tests/qualify-town-transfer.mts', 'command'],
+  [CAVE, 'command'],
+])
+
 const IDENTITY_COMPILER = 'compileAdvancedClassIdentity'
 const IDENTITY_MODULE =
   '../scripts/era-bridge/gameplay/advanced-class-identity.mjs'
@@ -209,7 +218,7 @@ function readsJsonData(value: CallExpression): boolean {
   return json && parser.name.text === 'parse'
 }
 
-export function parsedFixture(call: RequiredCall): boolean {
+function parsedFixture(call: RequiredCall): boolean {
   if (call.arguments[1].text === 'nodeArguments') {
     return readsNodeArguments(call)
   }
@@ -292,17 +301,22 @@ export function parsedFixture(call: RequiredCall): boolean {
   return readsJsonData(value)
 }
 
-export function townFixture(call: RequiredCall): boolean {
+export function validFixture(target: string, call: RequiredCall): boolean {
+  const schema = TOWN_TESTS.get(target)
+  if (schema === undefined) {
+    return parsedFixture(call)
+  }
+
   const [input, name] = call.arguments
   const source = input.getText()
-  if (name.text === 'demolition') {
+  if (name.text === 'demolition' && target === CAVE) {
     return sameErasedModule(
       "JSON.parse(await readFile(nativePath, 'utf8'))",
       source,
     )
   }
 
-  const command = name.text === 'turn' || name.text === 'command'
+  const command = schema === name.text
 
   return command && sameErasedModule('route.request().postDataJSON()', source)
 }

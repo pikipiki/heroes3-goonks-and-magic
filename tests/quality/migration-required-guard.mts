@@ -9,7 +9,7 @@ import {
 } from './migration-guard-imports.mts'
 import typescript from 'typescript'
 import { checksMappedCapture } from './migration-reload-guard.mts'
-import { parsedFixture, townFixture } from './migration-json-reader.mts'
+import { validFixture, TOWN_TESTS } from './migration-json-reader.mts'
 import { guardAliasEdits } from './migration-guard-aliases.mts'
 
 import type { ImportDeclaration, Node, SourceFile } from 'typescript'
@@ -249,11 +249,6 @@ function requiredValueEdits(
 }
 
 const TOWN_FIXTURE = './qualify-town-fixture.mts'
-const TOWN_TESTS = new Set([
-  'work/browser-tests/qualify-city-scenes.mts',
-  'work/browser-tests/qualify-town-transfer.mts',
-  'work/browser-tests/qualify-cave-demolition.mts',
-])
 
 function fixtureModule(target: string): string | undefined {
   if (TOWN_TESTS.has(target)) {
@@ -300,8 +295,7 @@ function fixtureEdits(
     FIXTURE_GUARD,
     insideAssertion,
   )
-  const validate = modulePath === TOWN_FIXTURE ? townFixture : parsedFixture
-  if (!calls.length || !calls.every(validate)) {
+  if (!calls.length || !calls.every((call) => validFixture(target, call))) {
     return []
   }
 

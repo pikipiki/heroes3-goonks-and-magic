@@ -55,6 +55,8 @@ const FIXTURES = {
   turn: z.looseObject({ action: z.number() }),
   demolition: z.looseObject({ before: TOWN, demolished: TOWN }),
   command: z.array(z.number()),
+  bonus: z.tuple([z.number(), z.number()]).rest(z.number()),
+  candidate: z.looseObject({ opcode: z.number(), index: z.number() }),
 }
 
 function matchesFixture<Name extends keyof typeof FIXTURES>(

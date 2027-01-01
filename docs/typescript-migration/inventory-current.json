@@ -16485,10 +16485,17 @@
       "assertionTraceSha256": "18ab37fa1fee7334d3e386c4e839b3bbf53bd1996b7dbc77351e3d697c73665d"
     }
   },
-  "work/browser-tests/hosted-code-copy-compare.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/hosted-code-copy-compare.mts": {
+    "evidence": "G2 via build:ui, 64 exécutions, 448 assertions Playwright et 130 Node. Les 64 PNG sont identiques avant et après conversion.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/hosted-code-copy-compare.mjs",
+    "guardedReplay": {
+      "originalSha256": "ddc80896346f2e7a60ebc103ee8df93e5b3eba82b9d72abbea9a0c735ad6c654",
+      "candidateSha256": "f8ec777846cbf4f5c2cbfa6134e0b51909ed504d30177eea5ad9d9c9ddad659e",
+      "tests": 64,
+      "assertionTraceSha256": "5e74e2ad2fd189f2723d9a15f58ad5cb43b2ba4a12941b71989073613f01157b"
+    }
   },
   "work/browser-tests/hosted-flow-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:24 (import); classification evidence, execution proof separate",
@@ -16767,10 +16774,17 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/material-select-state-compare.mjs": {
-    "evidence": "docs/typescript-migration/g2-proofs.json (witness script); classification evidence, execution proof separate",
+  "work/browser-tests/material-select-state-compare.mts": {
+    "evidence": "G2 via build:ui, 32 exécutions, 32 assertions Playwright et 402 Node. Les 96 PNG sont identiques avant et après conversion.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/material-select-state-compare.mjs",
+    "guardedReplay": {
+      "originalSha256": "46c1bd679387314e28cc01f1a29899f188627c9e1f4aea46484079ee7de74c8a",
+      "candidateSha256": "c4dde4dc2b26b261a0f2b14b4b661e394215aaf80c7ed8f189a2b7736887cdfc",
+      "tests": 32,
+      "assertionTraceSha256": "0cd237c939d05cbceb19ece65b30acd0d6dd9782d40ede348b59f85badd050d4"
+    }
   },
   "work/browser-tests/mithril-price-screen-cases.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs:74 (import); classification evidence, execution proof separate",
@@ -17115,21 +17129,35 @@
     "owner": "quality",
     "role": "removed"
   },
-  "work/browser-tests/qualify-battle-single-loss.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/qualify-battle-single-loss.mts": {
+    "evidence": "G2 via build:ui, 64 exécutions, 320 assertions Playwright et 66 Node. Les 64 PNG sont identiques avant et après conversion.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/qualify-battle-single-loss.mjs",
+    "guardedReplay": {
+      "originalSha256": "666ce7e3d4bd9ab17a3b619c05c5749fdf23b021106768a30c847d2e8d4dfaed",
+      "candidateSha256": "4b3359240fb0004403dc12882167997679c7fbc2cc13be72f24390cb4b2f947a",
+      "tests": 64,
+      "assertionTraceSha256": "79bb794913deec588aa8f6edb5ea5dfc3ccdee590abacea092b68e9abd66b1f1"
+    }
   },
   "work/browser-tests/qualify-campaign-bonus-action.mts": {
-    "evidence": "work/browser-tests/qualify-campaign-bonus.mjs (import); classification evidence, execution proof separate",
+    "evidence": "work/browser-tests/qualify-campaign-bonus.mts (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/qualify-campaign-bonus-action.mjs"
   },
-  "work/browser-tests/qualify-campaign-bonus.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/qualify-campaign-bonus.mts": {
+    "evidence": "G2 via build:ui, 16 exécutions, 304 assertions Playwright et 42 Node. Les 48 PNG sont identiques avant et après conversion.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/qualify-campaign-bonus.mjs",
+    "guardedReplay": {
+      "originalSha256": "c592768da939278d5339b1d49cc227cb71bb7ee03d946327bc4874a3e209aafe",
+      "candidateSha256": "c9e23dcb4776d2139e2b4b8e332dbca8119b3a55c3bc431cb230e8e121444b8e",
+      "tests": 16,
+      "assertionTraceSha256": "79709e1e1091164bd0ec14e53eb0c613621e8ccc0bf44ddb7ca2c82d6d1a07e0"
+    }
   },
   "work/browser-tests/qualify-cave-demolition-action.mts": {
     "evidence": "work/browser-tests/qualify-cave-demolition.mts (import); classification evidence, execution proof separate",
@@ -17172,10 +17200,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/qualify-guild-population.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/qualify-guild-population.mts": {
+    "evidence": "G2 via build:ui, 32 exécutions, 240 assertions Playwright et 34 Node. Les 48 PNG sont identiques avant et après conversion.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/qualify-guild-population.mjs",
+    "guardedReplay": {
+      "originalSha256": "db5841aad898eb3907218b8a6ab3c38548f9a570b463ccfba81f618e5a9df60d",
+      "candidateSha256": "b17f8d11756de106bc40bf32755d60f7b60577edd3f41fab13a1e3276a6842ae",
+      "tests": 32,
+      "assertionTraceSha256": "585827ce64b76cdb80abeb4782bee5bf80c2f86a2db7bb9abd34b59b7e30cfb4"
+    }
   },
   "work/browser-tests/qualify-henchman-banner.mjs": {
     "evidence": "docs/typescript-migration/g2-proofs.json (witness script); classification evidence, execution proof separate",
@@ -17217,10 +17252,17 @@
       "assertionTraceSha256": "bbd468705c27b8adb666414ccdec9b2f9e87ef0e4f73b4af804088f8e4001bd6"
     }
   },
-  "work/browser-tests/qualify-tavern-candidate.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/qualify-tavern-candidate.mts": {
+    "evidence": "G2 via build:ui, 32 exécutions, 192 assertions Playwright et 66 Node. Les 32 PNG sont identiques avant et après conversion.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/qualify-tavern-candidate.mjs",
+    "guardedReplay": {
+      "originalSha256": "eb7fa8938f49692af54d311a56ba5a13947b1c715f5a46a45c1dfeb6f398317e",
+      "candidateSha256": "c3a177f9b4cc86c01db910aadf7455321b263ddfbcc9d1e142f349fe04d417b9",
+      "tests": 32,
+      "assertionTraceSha256": "3419f4461ebe981458f6604b707b31ce640dcda3879d6934519df6239ac65383"
+    }
   },
   "work/browser-tests/qualify-town-recruitment-action.mjs": {
     "evidence": "work/browser-tests/qualify-town-recruitment.mjs (import); classification evidence, execution proof separate",

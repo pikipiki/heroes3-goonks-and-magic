@@ -4,6 +4,31 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 1er janvier 2027 — P08, six parcours navigateur
+
+Depuis `9f488ae69`, six conversions validées localement. Le total de
+24 conversions depuis `394fa3f15` attend une publication groupée.
+G0 compte 502 fichiers actifs, dont 395 tests, 61 outils, 36 sources
+et 10 prototypes. Les 1 063 fichiers gelés restent intacts.
+
+- Perte en combat, bonus de campagne, population de guilde, candidat
+  de taverne, sélection Material et copie du code hébergé. Chaque version
+  a exécuté 240 parcours sur Chromium et WebKit en français et en anglais.
+  Traces identiques pour 1 536 assertions Playwright et 740 Node.
+  Les 176 comparaisons indiquent zéro pixel modifié. Les 352 PNG sont
+  identiques avant et après. Les chemins G2 résistent à deux constructions.
+- Validation des données de test par parcours. Deux diagnostics existants
+  de lisibilité transférés à total constant. TypeScript strict, lint,
+  format, inventaire et 478 tests ciblés verts.
+- Montants des ressources mis de côté après trois essais. Le type MIME
+  peut être absent et le contrat de réponse distingue une propriété absente
+  d’une valeur indéfinie. Poursuivre sur le contrat partagé des routes.
+  Aucun nouvel envoi DeepSeek, pilote à 1/20 pour un seuil de 10/20.
+
+Prochaine étape, consolider les autres parcours avant précontrôle et
+qualification du même commit, puis Pages et Safari. Seules les références
+de couverture dans pages.yml sont autorisées. Aucun déploiement du relais.
+
 ## 1er janvier 2027 — P08, fichiers locaux et cinq parcours de ville
 
 Depuis `fe57ef651`, cinq conversions supplémentaires. G0 local passe à
