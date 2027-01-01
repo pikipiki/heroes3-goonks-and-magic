@@ -1,4 +1,5 @@
 import typescript from 'typescript'
+import { checksFileResponse } from './migration-browser-guards.mts'
 import { sameErasedModule } from './check-erased-module.mts'
 import {
   identifiers,
@@ -18,11 +19,6 @@ export const FILE_TESTS: ReadonlySet<string> = new Set([
   'work/browser-tests/resource-rows-compare.mts',
   'work/browser-tests/weekly-roster-state-compare.mts',
 ])
-const FILE_RESPONSE = `route.fulfill({
-  contentType: mime[extname(url.pathname)],
-  path: findBrowserModuleFile(source, url.pathname.slice(1)),
-})`
-
 const CAVE = 'work/browser-tests/qualify-cave-demolition.mts'
 export const TOWN_TESTS: ReadonlyMap<string, string> = new Map([
   ['work/browser-tests/qualify-tavern-candidate.mts', 'candidate'],
@@ -313,17 +309,23 @@ function parsedFixture(call: RequiredCall): boolean {
 
 export function validFixture(target: string, call: RequiredCall): boolean {
   if (FILE_TESTS.has(target)) {
-    const [response, label] = call.arguments
-    const parent = call.parent
-    if (!typescript.isCallExpression(parent) || label.text !== 'file') {
-      return false
-    }
+    return checksFileResponse(call)
+  }
 
-    const direct = parent.arguments.length === 1 && parent.arguments[0] === call
-    const restored =
-      parent.expression.getText() + '(' + response.getText() + ')'
+  if (call.arguments[1].text === 'receiverProgram') {
+    const input = call.arguments[0]
+    const direct =
+      input.getText() === 'stringReceiversFixture()' &&
+      target === 'tests/era-campaign-string-receivers.test.mts'
 
-    return direct && sameErasedModule(FILE_RESPONSE, restored)
+    return (
+      direct &&
+      trustedNamedImport(
+        input.getSourceFile(),
+        'stringReceiversFixture',
+        '../work/browser-tests/wog-era3-string-receivers-cases.mjs',
+      )
+    )
   }
 
   const schema = TOWN_TESTS.get(target)

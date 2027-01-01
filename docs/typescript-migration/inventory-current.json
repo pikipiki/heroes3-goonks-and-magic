@@ -28476,5 +28476,39 @@
       "tests": 1,
       "assertionTraceSha256": "cf354e0e097f0ffd0927bb2c520b927d18d8680c500159048cdf1544e7aa2fbe"
     }
+  },
+  "tests/era-campaign-quick-vars.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-campaign-quick-vars.test.mts."
+  },
+  "tests/era-campaign-quick-vars.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Deux cas Node réussis et 109 assertions identiques. Troisième cas réservé à Linux avec Boost, ignoré sur Mac dans les deux versions.",
+    "javascriptPredecessor": "tests/era-campaign-quick-vars.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "8cf0584d21ea6958614a0759cafcc0023540fe1a4f5362e0ee4169d08a9060b3",
+      "candidateSha256": "ad661f51be49dc3242ddf509c810565985d86e779c48890953bc7dd4351b26b2",
+      "tests": 2,
+      "assertionTraceSha256": "55650bc9ddaefaf6df408599a04aeabafe780529a7f9a830cfcec639b46d5162"
+    }
+  },
+  "tests/era-campaign-string-receivers.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-campaign-string-receivers.test.mts."
+  },
+  "tests/era-campaign-string-receivers.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Deux cas Node réussis et 116 assertions identiques.",
+    "javascriptPredecessor": "tests/era-campaign-string-receivers.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "9bcd1f1c60826f5f6cc52474fe629bd0cecee24345fcf7d374ad3188522f9bb4",
+      "candidateSha256": "9003ef5519ee736386deb9fb8ecfad20a26ba0fe343d3086f39218c4fb3751e4",
+      "tests": 2,
+      "assertionTraceSha256": "2ce63200957fccb57e1a418321608a718ed6c3c17332f114fd9cc88732cbfa2b"
+    }
   }
 }

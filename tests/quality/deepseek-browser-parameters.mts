@@ -1,5 +1,7 @@
 import typescript from 'typescript'
 
+import { trustedNamedImport } from './migration-guard-imports.mts'
+
 import type { Node } from 'typescript'
 
 const BROWSER_TEST = /^work\/browser-tests\/[a-z\d-]+\.mts$/u
@@ -209,4 +211,152 @@ function annotateParameters(
   const suffix = proposal.slice(last.end)
 
   return prefix + header + suffix
+}
+
+const DIGEST_BODY =
+  "(bytes) => createHash('sha256').update(bytes).digest('hex')"
+const DIGEST_TYPE = ': (bytes: BinaryLike) => string'
+const DIGEST_IMPORT = "\nimport type { BinaryLike } from 'node:crypto'\n"
+
+export function digestParameterDraft(source: string, target: string): string {
+  const eligible = BROWSER_TEST.test(target) && source.includes(DIGEST_BODY)
+  if (!eligible || source.includes('BinaryLike')) {
+    return source
+  }
+
+  const tree = typescript.createSourceFile(
+    target,
+    source,
+    typescript.ScriptTarget.Latest,
+    true,
+  )
+  const last = tree.statements.filter(typescript.isImportDeclaration).at(-1)
+  if (!last || !trustedNamedImport(tree, 'createHash', 'node:crypto')) {
+    return source
+  }
+
+  for (const statement of tree.statements) {
+    if (
+      !typescript.isVariableStatement(statement) ||
+      statement.getStart() < last.end
+    ) {
+      continue
+    }
+
+    const list = statement.declarationList
+    if (!(list.flags & typescript.NodeFlags.Const)) {
+      continue
+    }
+
+    for (const declaration of list.declarations) {
+      if (declaration.type || !typescript.isIdentifier(declaration.name)) {
+        continue
+      }
+
+      const expression = declaration.initializer
+      if (!expression || !typescript.isArrowFunction(expression)) {
+        continue
+      }
+
+      if (expression.getText() === DIGEST_BODY) {
+        const prefix = source.slice(0, last.end)
+        const middle = source.slice(last.end, declaration.name.end)
+        const suffix = source.slice(declaration.name.end)
+
+        return prefix + DIGEST_IMPORT + middle + DIGEST_TYPE + suffix
+      }
+    }
+  }
+
+  return source
+}
+
+const PARAMETER_STAGES = new Set(['parameters', 'scenario', 'screen', 'digest'])
+const PARAMETER_DIAGNOSTIC = /^TS(?:7006|7031): /u
+const MIME_TABLE = /^(?:mime|mimes|contentTypes|fileTypes|type)$/u
+const MIME_INDEX =
+  "TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '"
+const MIME_TYPE = ': Partial<Record<string, string>>'
+
+export function browserAnnotationDiagnostic(
+  stage: string,
+  message: string,
+): boolean {
+  if (stage === 'mime') {
+    return message.startsWith(MIME_INDEX)
+  }
+
+  return PARAMETER_STAGES.has(stage) && PARAMETER_DIAGNOSTIC.test(message)
+}
+
+function isMediaTable(expression: Node): boolean {
+  if (
+    !typescript.isObjectLiteralExpression(expression) ||
+    !expression.properties.length
+  ) {
+    return false
+  }
+
+  return expression.properties.every((field) => {
+    if (
+      !typescript.isPropertyAssignment(field) ||
+      !typescript.isStringLiteral(field.name)
+    ) {
+      return false
+    }
+
+    const value = field.initializer
+    if (!typescript.isStringLiteral(value)) {
+      return false
+    }
+
+    return /^\.[a-z0-9]+$/u.test(field.name.text) && value.text.includes('/')
+  })
+}
+
+export function mediaTableDraft(source: string, target: string): string {
+  if (!BROWSER_TEST.test(target) || !source.includes('[extname(')) {
+    return source
+  }
+
+  const tree = typescript.createSourceFile(
+    target,
+    source,
+    typescript.ScriptTarget.Latest,
+    true,
+  )
+  if (!trustedNamedImport(tree, 'extname', 'node:path')) {
+    return source
+  }
+
+  for (const statement of tree.statements) {
+    if (!typescript.isVariableStatement(statement)) {
+      continue
+    }
+
+    const list = statement.declarationList
+    if (!(list.flags & typescript.NodeFlags.Const)) {
+      continue
+    }
+
+    for (const declaration of list.declarations) {
+      const name = declaration.name.getText()
+      if (declaration.type || !MIME_TABLE.test(name)) {
+        continue
+      }
+
+      const expression = declaration.initializer
+      if (!expression || !isMediaTable(expression)) {
+        continue
+      }
+
+      if (source.includes(name + '[extname(')) {
+        const offset = declaration.name.end
+
+        return source.slice(0, offset) + MIME_TYPE + source.slice(offset)
+      }
+    }
+  }
+
+  return source
 }

@@ -4,6 +4,41 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 1er janvier 2027 — P08 et P09, campagnes et brouillons Playwright
+
+Après `3a5570500`, 47 conversions reconnues depuis `394fa3f15`, à
+qualifier en groupe. G0 conserve 479 fichiers, dont 377 tests, 57 outils,
+35 sources et 10 prototypes.
+
+- Registres rapides et récepteurs de chaînes des campagnes ERA. Les
+  schémas vérifient les données natives sans remplacer les valeurs lues.
+  Contrôle de provenance du programme des récepteurs et cas négatifs sur
+  les imports et les appels. Quatre tests réussis, même cas Linux avec
+  Boost conditionnel sur Mac et mêmes 225 assertions Node avant et après.
+  Sur les 43 suites de liaison ERA, 104 succès et quatre cas conditionnels
+  ignorés. Deux transferts de lisibilité à total constant. Les 1 063
+  chemins gelés restent intacts.
+- Harnais hors ligne. Après les paramètres Playwright, proposer le
+  contrat BinaryLike pour les empreintes Node et une table partielle
+  pour les types de médias par extension. La vérification TypeScript
+  rejette les nouvelles erreurs chez les appelants. Un test protège
+  l’ordre des étapes après observation sur storage-state-compare de
+  29 diagnostics au lieu de 24 avec la table proposée en premier.
+  Le nouveau passage conserve les 24 diagnostics et le type Page.
+  Sur dix brouillons concernés, 205 diagnostics deviennent 195, huit
+  fichiers progressent et deux sont stables. Aucun port complet de plus.
+  Aucun appel, dernier pilote réel à 1/20. Vagues suspendues sous 10/20.
+- TypeScript strict, lint, format, signaux, inventaire et commentaires
+  vérifiés. Les 110 suites Vitest ciblées passent, 1 192 tests réussis.
+  Le cas de non-régression échoue sur l’ordre précédent et passe sur
+  l’ordre corrigé.
+
+Poursuivre les schémas communs de campagne et les contrats des captures.
+Laisser de côté era-map-fortless dont une fonction occupe 83 lignes
+utiles après formatage, maximum 80. Précontrôle et qualification sur
+le même commit avant Pages et Safari. Seules les références de couverture
+de pages.yml sont autorisées. Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, salon et apprentissage
 
 Après `b3b3a53c1`, trois ports locaux. G0 conserve 481 fichiers,

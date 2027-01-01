@@ -2,6 +2,11 @@ import { resolve } from 'node:path'
 
 import { expect, test } from 'vitest'
 
+import {
+  digestParameterDraft,
+  mediaTableDraft,
+  browserAnnotationDiagnostic,
+} from './deepseek-browser-parameters.mts'
 import { sameErasedModule } from './check-erased-module.mts'
 import {
   mechanicalHints,
@@ -190,4 +195,84 @@ test('keeps only primitive browser annotations compatible with all consumers', (
   expect(results.has(shared)).toBe(false)
   expect(results.has(unknownInput)).toBe(false)
   expect(results.has(INCREMENT)).toBe(false)
+})
+
+const HASH_SOURCE = `import { createHash } from 'node:crypto'
+const hash = (bytes) => createHash('sha256').update(bytes).digest('hex')`
+const HASH_TARGET = 'work/browser-tests/capture-probe.mts'
+
+test('types the Node digest input once without changing the hash', () => {
+  const proposal = digestParameterDraft(HASH_SOURCE, HASH_TARGET)
+
+  expect(proposal).toContain("import type { BinaryLike } from 'node:crypto'")
+  expect(proposal).toContain('const hash: (bytes: BinaryLike) => string')
+  expect(sameErasedModule(HASH_SOURCE, proposal)).toBe(true)
+  expect(digestParameterDraft(proposal, HASH_TARGET)).toBe(proposal)
+})
+
+test.each([
+  HASH_SOURCE.replace('node:crypto', './custom.mts'),
+  HASH_SOURCE.replace('createHash }', 'other as createHash }'),
+  HASH_SOURCE.replace('bytes)', 'message)'),
+  HASH_SOURCE.replace('const hash', 'let hash'),
+  HASH_SOURCE.replace('const hash', 'const hash: Digest'),
+  HASH_SOURCE.replace('update(bytes)', 'update(bytes, encoding)'),
+  HASH_SOURCE + '\nfunction probe(createHash) { return createHash() }',
+])('ignores ambiguous or different digest contracts %s', (source) => {
+  const proposal = digestParameterDraft(source, HASH_TARGET)
+
+  expect(proposal).toBe(source)
+})
+
+const MIME_SOURCE = `import { extname } from 'node:path'
+const mimes = { '.js': 'text/javascript' }
+const result = mimes[extname('file.css')]`
+
+test('keeps missing extensions optional and preserves the lookup', () => {
+  const proposal = mediaTableDraft(MIME_SOURCE, HASH_TARGET)
+
+  expect(proposal).toContain('mimes: Partial<Record<string, string>>')
+  expect(sameErasedModule(MIME_SOURCE, proposal)).toBe(true)
+  expect(mediaTableDraft(proposal, HASH_TARGET)).toBe(proposal)
+  expect(browserAnnotationDiagnostic('mime', 'TS7006: Parameter')).toBe(false)
+})
+
+test.each([
+  MIME_SOURCE.replace('node:path', './other.mts'),
+  MIME_SOURCE.replace("'.js'", 'filename'),
+  MIME_SOURCE.replace("'text/javascript'", 'undefined'),
+  MIME_SOURCE.replace('const mimes', 'let mimes'),
+  MIME_SOURCE.replace('const mimes', 'const mimes: Types'),
+])('leaves other extension maps untouched %s', (source) => {
+  const proposal = mediaTableDraft(source, HASH_TARGET)
+
+  expect(proposal).toBe(source)
+})
+
+test('keeps the Playwright page contract when the MIME lookup can be missing', () => {
+  const root = resolve(import.meta.dirname, '../..')
+  const filename = resolve(root, HASH_TARGET)
+  const source = `import { extname } from 'node:path'
+const mime = { '.js': 'text/javascript' }
+export function capture(page) {
+ return page.route('**', route => route.fulfill({ contentType: mime[extname('asset.css')] }))
+}`
+  const files = new Map([[filename, source]])
+  const options = compilerOptions()
+  const project = virtualProject(files, options)
+  const diagnostics = compilerDiagnostics(project)
+  const results = prepareBrowserDrafts(
+    files,
+    options,
+    project,
+    diagnostics,
+    root,
+  )
+  const draft = results.get(filename)
+
+  expect(draft?.source).toContain('page: Page')
+  expect(draft?.source).not.toContain('Partial<Record')
+  expect(draft?.diagnostics).toHaveLength(1)
+  expect(draft?.diagnostics[0]).toContain('TS7053')
+  expect(sameErasedModule(source, draft?.source ?? '')).toBe(true)
 })

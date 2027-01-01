@@ -198,3 +198,21 @@ export function commandEdits(
 
   return edits
 }
+
+const FILE_RESPONSE = `route.fulfill({
+  contentType: mime[extname(url.pathname)],
+  path: findBrowserModuleFile(source, url.pathname.slice(1)),
+})`
+
+export function checksFileResponse(call: RequiredCall): boolean {
+  const [response, label] = call.arguments
+  const parent = call.parent
+  if (!typescript.isCallExpression(parent) || label.text !== 'file') {
+    return false
+  }
+
+  const direct = parent.arguments.length === 1 && parent.arguments[0] === call
+  const restored = parent.expression.getText() + '(' + response.getText() + ')'
+
+  return direct && sameErasedModule(FILE_RESPONSE, restored)
+}

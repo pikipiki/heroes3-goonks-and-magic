@@ -107,5 +107,26 @@
     "assertions": {
       "strict.equal": 1
     }
+  },
+  "tests/era-campaign-quick-vars.test.mjs": {
+    "sourceSha256": "8cf0584d21ea6958614a0759cafcc0023540fe1a4f5362e0ee4169d08a9060b3",
+    "targetSha256": "ad661f51be49dc3242ddf509c810565985d86e779c48890953bc7dd4351b26b2",
+    "tests": 2,
+    "assertions": {
+      "strict.equal": 85,
+      "strict.default": 11,
+      "strict.deepEqual": 12,
+      "strict.notEqual": 1
+    }
+  },
+  "tests/era-campaign-string-receivers.test.mjs": {
+    "sourceSha256": "9bcd1f1c60826f5f6cc52474fe629bd0cecee24345fcf7d374ad3188522f9bb4",
+    "targetSha256": "9003ef5519ee736386deb9fb8ecfad20a26ba0fe343d3086f39218c4fb3751e4",
+    "tests": 2,
+    "assertions": {
+      "strict.equal": 76,
+      "strict.default": 26,
+      "strict.deepEqual": 14
+    }
   }
 }

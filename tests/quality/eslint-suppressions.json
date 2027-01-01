@@ -1913,7 +1913,7 @@
       "count": 3
     }
   },
-  "tests/era-campaign-quick-vars.test.mjs": {
+  "tests/era-campaign-quick-vars.test.mts": {
     "id-length": {
       "count": 9
     }
@@ -1953,7 +1953,7 @@
       "count": 16
     }
   },
-  "tests/era-campaign-string-receivers.test.mjs": {
+  "tests/era-campaign-string-receivers.test.mts": {
     "id-length": {
       "count": 12
     }

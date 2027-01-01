@@ -12,6 +12,9 @@ import { browserOutputDraft } from './deepseek-browser-output.mts'
 import {
   FOUR_LOTS,
   browserParameterDraft,
+  digestParameterDraft,
+  mediaTableDraft,
+  browserAnnotationDiagnostic,
   scenarioParameterDraft,
   screenParameterDraft,
 } from './deepseek-browser-parameters.mts'
@@ -36,8 +39,6 @@ const STATE = 'goonkMobileState'
 const NATIVE = /^work\/browser-tests\/[a-z\d-]+-native-e2e\.mts$/u
 const CALLBACK =
   /^(?:wait|(?:page|activePage|p)\.(?:evaluate|waitForFunction))$/u
-const PARAMETER_DIAGNOSTIC = /^TS(?:7006|7031): /u
-const PARAMETER_STAGES = new Set(['parameters', 'scenario', 'screen'])
 const DRAFT_STAGES = new Map([
   ['wait', nativeWaitDraft],
   ['errors', browserErrorDraft],
@@ -49,6 +50,8 @@ const DRAFT_STAGES = new Map([
   ['bridge', nativeBridgeDraft],
   ['payload', nativePayloadDraft],
   ['viewport', nativeViewportDraft],
+  ['digest', digestParameterDraft],
+  ['mime', mediaTableDraft],
 ])
 const OPTIONAL_STATE = "TS18048: 'goonkMobileState' is possibly 'undefined'."
 
@@ -187,10 +190,6 @@ export function improvesState(
       )
     }
 
-    if (PARAMETER_STAGES.has(stage)) {
-      return PARAMETER_DIAGNOSTIC.test(message)
-    }
-
     if (stage === 'errors') {
       return collectorDiagnostic(message)
     }
@@ -199,7 +198,11 @@ export function improvesState(
       return waitDiagnostic(message)
     }
 
-    return message === OPTIONAL_STATE
+    if (stage === 'state') {
+      return message === OPTIONAL_STATE
+    }
+
+    return browserAnnotationDiagnostic(stage, message)
   })
 
   return remaining.length > 0 && expected

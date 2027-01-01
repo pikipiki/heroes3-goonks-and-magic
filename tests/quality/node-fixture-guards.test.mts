@@ -315,3 +315,31 @@ it('validates the native learning inputs before generating the C++ cases', () =>
     'Invalid test fixture',
   )
 })
+
+it('requires a direct call to the original string receiver fixture', () => {
+  const target = 'tests/era-campaign-string-receivers.test.mts'
+  const header =
+    "import {stringReceiversFixture} from '../work/browser-tests/wog-era3-string-receivers-cases.mjs';"
+  const source = header + 'const program=stringReceiversFixture()'
+  const checked =
+    IMPORT +
+    header +
+    "const program=requireFixture(stringReceiversFixture(),'receiverProgram')"
+
+  expect(guardedMigrationDifference(source, checked, target)).toBeUndefined()
+  expect(guardedMigrationDifference(source, checked, TARGET)).toBeDefined()
+  expect(
+    guardedMigrationDifference(
+      source.replace('cases', 'fake'),
+      checked.replace('cases', 'fake'),
+      target,
+    ),
+  ).toBeDefined()
+  expect(
+    guardedMigrationDifference(
+      source,
+      checked.replace('Fixture()', 'Fixture(1)'),
+      target,
+    ),
+  ).toBeDefined()
+})
