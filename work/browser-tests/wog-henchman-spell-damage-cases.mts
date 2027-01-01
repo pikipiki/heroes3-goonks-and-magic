@@ -1,4 +1,13 @@
+import { orderCodes } from '../../src/browser/engine/order-codes.mts'
 import assert from 'node:assert/strict'
+import type {
+  SpellProjection,
+  CompanionTurn,
+  CompanionSpellScenario,
+  CompanionFrame,
+} from './wog-spell-cases.types.mts'
+
+declare const goonkMobileState: SpellProjection
 
 export async function testHenchmanSpellDamage({
   boot,
@@ -8,8 +17,8 @@ export async function testHenchmanSpellDamage({
   startBattle,
   page,
   report,
-}) {
-  const amounts = []
+}: CompanionSpellScenario): Promise<void> {
+  const amounts: number[] = []
   for (const bonus of [0, 7]) {
     await boot({
       adventureFixture: 'henchman-spell-damage',
@@ -27,13 +36,17 @@ export async function testHenchmanSpellDamage({
       (unit) => unit.enemy && unit.key === 'core:goblin',
     )
     assert(victim)
-    await command(14, 1)
+    await command(orderCodes.aimSpell, 1)
     await wait(
       () =>
         goonkMobileState.creatureSpellTargeting &&
         goonkMobileState.selectedSpellId === 15,
     )
-    await command(14, 3, victim.occupied[0])
+    if (victim.occupied[0] === undefined) {
+      throw new Error('Missing victim position')
+    }
+
+    await command(orderCodes.aimSpell, 3, victim.occupied[0])
     await wait(
       (previousHealth) =>
         goonkMobileState.battleUnits?.some(
@@ -47,9 +60,18 @@ export async function testHenchmanSpellDamage({
     const injured = (await state()).battleUnits.find(
       (unit) => unit.stackId === victim.stackId,
     )
+    if (injured === undefined) {
+      throw new Error('Missing injured unit')
+    }
+
     amounts.push(victim.currentHealth - injured.currentHealth)
     await page().close()
   }
+
+  if (amounts[0] === undefined || amounts[1] === undefined) {
+    throw new Error('Missing damage readings')
+  }
+
   assert(amounts[0] > 0)
   assert.equal(amounts[1] - amounts[0], 49)
   report.scenarios.push({
@@ -59,7 +81,11 @@ export async function testHenchmanSpellDamage({
   })
 }
 
-async function companionTurn({ state, command, wait }) {
+async function companionTurn({
+  state,
+  command,
+  wait,
+}: CompanionTurn): Promise<CompanionFrame> {
   for (let turn = 0; turn < 8; turn++) {
     await wait(() => goonkMobileState.canAct && goonkMobileState.activeUnit)
     const battle = await state()
@@ -68,7 +94,8 @@ async function companionTurn({ state, command, wait }) {
       (unit) => !unit.enemy && unit.armySlot === -6,
     )
     if (active.stackId === companion?.stackId) return battle
-    await command(13, active.stackId, battle.round)
+
+    await command(orderCodes.defendInBattle, active.stackId, battle.round)
     await wait(
       ([stackId, round]) =>
         !goonkMobileState.canAct ||
@@ -77,5 +104,6 @@ async function companionTurn({ state, command, wait }) {
       [active.stackId, battle.round],
     )
   }
+
   assert.fail('The companion did not get a turn')
 }

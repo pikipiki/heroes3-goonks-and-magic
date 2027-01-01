@@ -1,4 +1,11 @@
+import { orderCodes } from '../../src/browser/engine/order-codes.mts'
 import assert from 'node:assert/strict'
+import type {
+  FirstAidScenario,
+  MassCureScenario,
+} from './wog-battle-cases.types.mts'
+
+declare const goonkMobileState: NonNullable<typeof globalThis.goonkMobileState>
 
 export async function testFirstAidMagic({
   boot,
@@ -9,12 +16,12 @@ export async function testFirstAidMagic({
   wait,
   page,
   report,
-}) {
+}: FirstAidScenario): Promise<void> {
   for (const [magic, balance] of [
     [0, 0],
     [1, 0],
     [1, 1],
-  ]) {
+  ] satisfies [number, number][]) {
     await boot({
       enabled: false,
       adventureFixture: 'first-aid-magic',
@@ -28,24 +35,29 @@ export async function testFirstAidMagic({
       artifactLanguage: 'en',
     })
     const hero = await sheet()
-    await command(63)
+    await command(orderCodes.closeHero)
     await wait(() => goonkMobileState.mode === 'map')
     await approachEnemy()
     await wait(() => goonkMobileState.mode === 'battle')
-    await command(15)
+    await command(orderCodes.endBattleOpening)
     await wait(() => goonkMobileState.canAct && goonkMobileState.activeUnit)
 
     const tent = (await state()).battleUnits.find(
       (unit) => !unit.enemy && unit.key === 'core:firstAidTent',
     )
+    if (tent === undefined) {
+      throw new Error('Missing first aid tent')
+    }
+
     const expectedTents =
       1 + (magic ? 2 * (balance ? 1 : Math.floor(hero.level / 4) + 1) : 0)
     assert.equal(tent?.count, expectedTents)
-    await command(14, 0)
+    await command(orderCodes.aimSpell, 0)
     await wait(() => goonkMobileState.mode === 'spellbook')
     const spells = (await state()).spellbook.spells.map((spell) => spell.id)
     for (const spell of [37, 38, 39])
       assert.equal(spells.includes(spell), Boolean(magic))
+
     if (magic && !balance) {
       assert(spells.includes(24))
       await verifyMassCure({ command, state, wait, tent })
@@ -61,14 +73,20 @@ export async function testFirstAidMagic({
   }
 }
 
-async function verifyMassCure({ command, state, wait, tent }) {
-  await command(49, 24)
+async function verifyMassCure({
+  command,
+  state,
+  wait,
+  tent,
+}: MassCureScenario): Promise<void> {
+  await command(orderCodes.selectSpell, 24)
   await wait(() => goonkMobileState.mode === 'battle')
   if ((await state()).spellTargeting) {
     const target = (await state()).battleCells.find((cell) => cell.spellTarget)
     assert(target)
-    await command(14, 3, target.hex)
+    await command(orderCodes.aimSpell, 3, target.hex)
   }
+
   await wait(() => goonkMobileState.battleCamera?.label === 'Death Ripple')
 
   for (let turn = 0; turn < 12; turn++) {
@@ -82,7 +100,11 @@ async function verifyMassCure({ command, state, wait, tent }) {
         unit.currentHealth < unit.maximumHealth,
     )
     if (active.stackId === tent.stackId && wounded.length > 0) {
-      await command(14, 4, wounded[0].occupied[0])
+      if (wounded[0] === undefined || wounded[0].occupied[0] === undefined) {
+        throw new Error('Missing wounded unit position')
+      }
+
+      await command(orderCodes.aimSpell, 4, wounded[0].occupied[0])
       await wait(
         (actor) =>
           goonkMobileState.battleCamera?.kind === 'spell' &&
@@ -97,8 +119,9 @@ async function verifyMassCure({ command, state, wait, tent }) {
       )
       break
     }
+
     assert(turn < 11, 'Expected a wounded unit during the tent turn')
-    await command(13, active.stackId, battle.round)
+    await command(orderCodes.defendInBattle, active.stackId, battle.round)
     await wait(
       ([previous, round]) =>
         !goonkMobileState.canAct ||

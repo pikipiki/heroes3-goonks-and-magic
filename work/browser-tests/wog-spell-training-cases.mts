@@ -1,8 +1,21 @@
+import { orderCodes } from '../../src/browser/engine/order-codes.mts'
 import assert from 'node:assert/strict'
 import { compileErm } from '../../scripts/era-bridge/campaigns/parser.mjs'
+import type {
+  SpellProjection,
+  TrainingScenario,
+  TrainingProgram,
+} from './wog-spell-cases.types.mts'
 
-async function readSpellbook({ command, page, state, wait }) {
-  await command(55)
+declare const goonkMobileState: SpellProjection
+
+async function readSpellbook({
+  command,
+  page,
+  state,
+  wait,
+}: TrainingScenario): Promise<string> {
+  await command(orderCodes.openHero)
   await wait(() => goonkMobileState.mode === 'hero')
   await page().locator('[data-hero-slot="17"]').tap()
   await wait(() => goonkMobileState.mode === 'spellbook')
@@ -18,22 +31,23 @@ async function readSpellbook({ command, page, state, wait }) {
     .getByRole('button', { name: /^(?:Close|Fermer)$/ })
     .tap()
   await wait(() => goonkMobileState.mode === 'hero')
-  await command(63)
+  await command(orderCodes.closeHero)
   await wait(() => goonkMobileState.mode === 'map')
+
   return spell.description
 }
 
-async function winWithMagicArrow(context) {
+async function winWithMagicArrow(context: TrainingScenario): Promise<void> {
   const { approachEnemy, command, page, resolve, state, wait } = context
   await approachEnemy()
   await wait(() => goonkMobileState.mode === 'battle')
-  await command(15)
+  await command(orderCodes.endBattleOpening)
   await wait(
     () => goonkMobileState.canAct && goonkMobileState.battleUnits?.length,
   )
   const target = (await state()).battleUnits.find((unit) => unit.enemy)
   assert.ok(target)
-  await command(14, 0)
+  await command(orderCodes.aimSpell, 0)
   await wait(() => goonkMobileState.mode === 'spellbook')
   await page().locator('[data-spell="15"]').tap()
   await page()
@@ -42,7 +56,11 @@ async function winWithMagicArrow(context) {
     })
     .tap()
   await wait(() => goonkMobileState.selectedSpellId === 15)
-  await command(14, 3, target.occupied[0])
+  if (target.occupied[0] === undefined) {
+    throw new Error('Missing target position')
+  }
+
+  await command(orderCodes.aimSpell, 3, target.occupied[0])
   await wait(
     () =>
       goonkMobileState.mode !== 'battle' ||
@@ -53,7 +71,9 @@ async function winWithMagicArrow(context) {
   await resolve()
 }
 
-export async function testSpellTraining(context) {
+export async function testSpellTraining(
+  context: TrainingScenario,
+): Promise<void> {
   const { boot, page, report, save } = context
   for (const active of [0, 1]) {
     const options = {
@@ -83,16 +103,19 @@ export async function testSpellTraining(context) {
       assert.doesNotMatch(before, /Combat casts/)
       assert.equal(after, before)
     }
+
     report.scenarios.push({ spellTraining: Boolean(active), before, after })
     await page().close()
   }
 }
 
-export async function testAiSpellTraining(context) {
+export async function testAiSpellTraining(
+  context: TrainingScenario,
+): Promise<void> {
   const { boot, page, report, save, command, wait, approachEnemy, resolve } =
     context
   const source = Buffer.from('ZVSE\n!?GE2;\n!!HE0:O0;')
-  const scriptProgram = compileErm(source, {
+  const scriptProgram: TrainingProgram = compileErm(source, {
     source: 'Transfer the casting hero for spellbook inspection',
   })
   scriptProgram.originalMessages = ['ZVSE private native companion AI reward']
@@ -111,16 +134,16 @@ export async function testAiSpellTraining(context) {
   })
   await approachEnemy()
   await wait(() => goonkMobileState.mode === 'battle')
-  await command(15)
+  await command(orderCodes.endBattleOpening)
   await resolve()
-  await command(3)
+  await command(orderCodes.endTurn)
   await wait(
     () =>
       goonkMobileState.mode === 'map' &&
       goonkMobileState.turn &&
       goonkMobileState.heroes?.some((hero) => hero.name === 'Orrin'),
   )
-  await command(4, 0)
+  await command(orderCodes.selectHero, 0)
   const description = await readSpellbook(context)
   assert.match(description, /Combat casts: 1\. Training adds [12]% damage/)
   const checkpoint = await save()

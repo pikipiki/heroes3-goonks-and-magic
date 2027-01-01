@@ -1,4 +1,8 @@
+import { orderCodes } from '../../src/browser/engine/order-codes.mts'
 import assert from 'node:assert/strict'
+import type { CommanderHutScenario } from './wog-commander-cases.types.mts'
+
+declare const goonkMobileState: NonNullable<typeof globalThis.goonkMobileState>
 
 export async function testCommanderHuts({
   boot,
@@ -9,13 +13,13 @@ export async function testCommanderHuts({
   approachEnemy,
   page,
   report,
-}) {
+}: CommanderHutScenario): Promise<void> {
   for (const [enabled, accept, stat] of [
     [0, false, false],
     [1, false, false],
     [1, true, false],
     [1, true, true],
-  ]) {
+  ] satisfies [number, boolean, boolean][]) {
     await boot({
       enabled: false,
       adventureFixture: stat ? 'commander-hut-stat' : 'commander-hut',
@@ -45,7 +49,8 @@ export async function testCommanderHuts({
     }
 
     await wait(() => ['map', 'dialog'].includes(goonkMobileState.mode))
-    if ((await state()).mode === 'dialog') await command(1)
+    if ((await state()).mode === 'dialog') await command(orderCodes.confirm)
+
     await wait(() => goonkMobileState.mode === 'map')
     const hero = await sheet()
     assert(
@@ -54,7 +59,7 @@ export async function testCommanderHuts({
       ),
       JSON.stringify(hero.skills),
     )
-    await command(85)
+    await command(orderCodes.openCommander)
     await wait(() => goonkMobileState.dialogPresentation?.commanderTree)
     const commander = (await state()).dialogPresentation.commanderTree
     assert.equal(

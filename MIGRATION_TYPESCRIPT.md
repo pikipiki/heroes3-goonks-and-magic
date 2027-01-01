@@ -4,6 +4,35 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, huttes, soins et entraînement
+
+84 conversions reconnues depuis `394fa3f15`, hors production. G0 conserve
+442 fichiers (348 tests, 50 outils, 34 sources, 10 prototypes). Les 1 063
+chemins gelés restent intacts.
+
+- Quatre ports locaux. Le lanceur attend la carte ou un dialogue à la fin
+  de boot avant les lectures du moteur. Les déclarations sont limitées
+  aux modules de scénarios déjà démarrés. Les champs encore optionnels
+  restent contrôlés et les lectures indexées critiques ont des gardes.
+  Aucun changement de la déclaration globale du jeu.
+- Cinq parcours Chromium sur le même moteur. Rapports JSON identiques et
+  mêmes 60 assertions Node dans le même ordre. Huttes du commandant 17,
+  premiers secours 18, dégâts magiques du compagnon 5, entraînement des
+  sorts 14 et entraînement IA 6, avec sauvegarde et rechargement.
+- TypeScript strict, lint, format, signaux navigateur, inventaire et
+  références contrôlés. Les deux chemins de suppressions ESLint suivent
+  le renommage, sans hausse des occurrences. Aucun appel supplémentaire.
+
+Suite. Les originaux des artefacts du commandant, de la guerre, de la banque
+et des améliorations du château passent sous Chromium (15, 14, 10 et 11
+assertions). Préparer les contrats des lectures optionnelles, en particulier
+les recherches de bâtiments et les offres bancaires. Réserver DeepSeek aux
+fichiers proches de la fin. Le transfert via OpenCode reste expérimental.
+Grandes vagues suspendues jusqu’à 10/20, dernier pilote A/B à 1/20.
+Regrouper 150 à 200 conversions avant qualification, Pages et Safari.
+Autorisation limitée aux références de couverture dans pages.yml.
+Aucun déploiement sur le serveur du relais.
+
 ## 1er janvier 2027 — P08 et P09, essai OpenCode et DeepSeek
 
 80 conversions reconnues depuis `394fa3f15`, hors production. G0 conserve

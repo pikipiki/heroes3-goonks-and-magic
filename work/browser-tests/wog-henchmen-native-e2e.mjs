@@ -822,12 +822,12 @@ try{
    save: async () => [...await readCompletedNativeSave(page, command, {tag: 961})]});
  }
  if (process.env.CASES === 'spell-training') {
-  const {testSpellTraining} = await import('./wog-spell-training-cases.mjs');
+  const {testSpellTraining} = await import('./wog-spell-training-cases.mts');
   await testSpellTraining({boot,state,command,wait,approachEnemy,resolve,page:()=>page,report,
    save:async()=>[...await readCompletedNativeSave(page,command,{tag:962})]});
  }
  if (process.env.CASES === 'ai-spell-training') {
-  const {testAiSpellTraining} = await import('./wog-spell-training-cases.mjs');
+  const {testAiSpellTraining} = await import('./wog-spell-training-cases.mts');
   await testAiSpellTraining({boot,state,command,wait,approachEnemy,resolve,page:()=>page,report,
    save:async()=>[...await readCompletedNativeSave(page,command,{tag:965})]});
  }
@@ -1031,7 +1031,7 @@ try{
    save: () => readCompletedNativeSave(page, command, {tag: 949})});
  }
  if (process.env.CASES === 'first-aid-magic') {
-  const { testFirstAidMagic } = await import('./wog-first-aid-magic-cases.mjs');
+  const { testFirstAidMagic } = await import('./wog-first-aid-magic-cases.mts');
   await testFirstAidMagic({boot, sheet, state, approachEnemy, command, wait, page: () => page, report});
  }
  if (process.env.CASES === 'warfare') {
@@ -1045,7 +1045,7 @@ try{
   await testMachineFactory({boot, sheet, state, command, wait, approachEnemy, page: () => page, report});
  }
  if (process.env.CASES === 'commander-huts') {
-  const { testCommanderHuts } = await import('./wog-commander-huts-cases.mjs');
+  const { testCommanderHuts } = await import('./wog-commander-huts-cases.mts');
   await testCommanderHuts({boot, sheet, state, command, wait, approachEnemy, page: () => page, report});
  }
  if (process.env.CASES === 'enhanced-commanders') {
@@ -1069,7 +1069,7 @@ try{
   await testHenchmanLoss({boot, sheet, state, command, wait, startBattle, resolve, page: () => page, report});
  }
  if (process.env.CASES === 'henchman-spell-damage') {
-  const { testHenchmanSpellDamage } = await import('./wog-henchman-spell-damage-cases.mjs');
+  const { testHenchmanSpellDamage } = await import('./wog-henchman-spell-damage-cases.mts');
   await testHenchmanSpellDamage({boot, state, command, wait, startBattle, page: () => page, report});
  }
  if(process.env.CASES==='battle-outcomes'){

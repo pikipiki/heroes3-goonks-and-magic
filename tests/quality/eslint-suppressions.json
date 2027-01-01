@@ -7783,7 +7783,7 @@
       "count": 2
     }
   },
-  "work/browser-tests/wog-commander-huts-cases.mjs": {
+  "work/browser-tests/wog-commander-huts-cases.mts": {
     "playwright/no-raw-locators": {
       "count": 2
     }
@@ -9787,7 +9787,7 @@
       "count": 5
     }
   },
-  "work/browser-tests/wog-spell-training-cases.mjs": {
+  "work/browser-tests/wog-spell-training-cases.mts": {
     "playwright/no-raw-locators": {
       "count": 2
     }

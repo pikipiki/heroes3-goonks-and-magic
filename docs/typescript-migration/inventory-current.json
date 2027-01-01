@@ -17891,10 +17891,17 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/wog-commander-huts-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1080 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-commander-huts-cases.mts": {
+    "evidence": "WoG sous Chromium, même moteur, rapport identique et 17 assertions Node dans le même ordre. Apprentissage du commandant dans quatre configurations.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-commander-huts-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "58849bc4c9f79e55f87351a9f63421d2d32fa2b7951a005b8ca4f19afb6444d7",
+      "candidateSha256": "13509d3aa2f910c0ccd8b0c5bd18caa11154822a9bbac9a618070e5a5226c04d",
+      "tests": 1,
+      "assertionTraceSha256": "8bd1329521f7340230765ea048ef7a4a97a3d3a2e9d7f76da45f3ed58c2fdbc3"
+    }
   },
   "work/browser-tests/wog-commander-recruitment-cases.mjs": {
     "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1088 (import); classification evidence, execution proof separate",
@@ -17958,10 +17965,17 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/wog-first-aid-magic-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1066 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-first-aid-magic-cases.mts": {
+    "evidence": "WoG sous Chromium, même moteur, rapport identique et 18 assertions Node dans le même ordre. Trois configurations des tentes et du soin de masse.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-first-aid-magic-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "286cf6a0f2fc87c24b7f17eeeca276dcb90a0c6b375cf1f1c9767407151d13e4",
+      "candidateSha256": "dd67411096d3643f19d6de579713f9bdbfd9d561ba9a2eec6111871fc3f0e361",
+      "tests": 1,
+      "assertionTraceSha256": "689eb5af82dd2f5e796a67f87b450bba6f5ea9a4b5865288b9202389483cc670"
+    }
   },
   "work/browser-tests/wog-four-lots-adventure-fixture.mts": {
     "evidence": "Fixture TypeScript stricte, AST exécutable identique et parcours natif réexécuté.",
@@ -18078,10 +18092,17 @@
       "assertionTraceSha256": "5ca72fea8c2345614d80c1699a628b8ca56d52e4d962df681583547484612c79"
     }
   },
-  "work/browser-tests/wog-henchman-spell-damage-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1104 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-henchman-spell-damage-cases.mts": {
+    "evidence": "WoG sous Chromium, même moteur, rapport identique et 5 assertions Node dans le même ordre. Écart de dégâts de 49 avec le bonus de puissance.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-henchman-spell-damage-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "f01feed20a5e44af044c4cbdfc7cf3a09eef985f99adb64920bfa95a29f0ef49",
+      "candidateSha256": "f508535086c7ab0b2a17fb32b15d77d81308b3842792be9af1ceafb941e2ab3e",
+      "tests": 1,
+      "assertionTraceSha256": "d4142a1dacc5629e16b3680564a6ad8046cedce000847f5de9b613d844a8ed67"
+    }
   },
   "work/browser-tests/wog-henchmen-native-e2e.mjs": {
     "evidence": "docs/era-gameplay-port.md:791 (documented manual command, execution proof separate); changed since historical inventory, no CI execution implied; classification evidence, execution proof separate",
@@ -18141,10 +18162,17 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "work/browser-tests/wog-spell-training-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:857 (import); work/browser-tests/wog-henchmen-native-e2e.mjs:862 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-spell-training-cases.mts": {
+    "evidence": "WoG sous Chromium, même moteur, rapport identique et 20 assertions Node dans le même ordre. Entraînement humain et IA, sauvegarde puis rechargement. Deux parcours et 20 assertions.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-spell-training-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "c63ed3984029f9c5e47feb914539037b029a2af9ffdc94f7446e012ba8b6a92f",
+      "candidateSha256": "790e23620ba3026768eda5e296dd2a266e276686ee8b3a86d0f1ed5e7a700080",
+      "tests": 2,
+      "assertionTraceSha256": "a312ed0061d1eafcfc5582f51f8c110749310ff9266b2704bed49a3e74030967"
+    }
   },
   "work/browser-tests/wog-war-machine-skills-cases.mjs": {
     "evidence": "conservative active manual qualification candidate: imported by wog-machine-specialists-native-e2e.mjs:2 (exact blob f0e65c87, runner 22400dab); P01-07:1221 historical decision only; no current invocation established, execution qualification pending",
