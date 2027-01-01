@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { compileArtifact } from '../scripts/era-bridge/artifacts/artifacts.mjs'
-import { validateMassHypnotize253 } from '../scripts/era-bridge/artifacts/mass-hypnotize253.mjs'
+import { validateMassHypnotize253 } from './fixtures/era-gameplay/artifact-bindings.mts'
 
 test('Only artifact253 may bind source mass Hypnotize with explicit50 duration', () => {
   const args = {

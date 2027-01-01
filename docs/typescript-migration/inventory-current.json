@@ -29078,5 +29078,10 @@
     "role": "active_test",
     "owner": "test-fixtures",
     "evidence": "Recrutement du commandant dans le parcours WoG. Les rôles accessibles retrouvent le bouton après rotation, six assertions en anglais et six en français."
+  },
+  "tests/fixtures/era-gameplay/artifact-bindings.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Contrats des artefacts 238, 253, 259 et 260. Quatre suites Node et 42 assertions identiques aux validateurs archivés."
   }
 }

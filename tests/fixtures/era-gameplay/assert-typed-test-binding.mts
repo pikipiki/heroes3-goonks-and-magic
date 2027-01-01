@@ -76,6 +76,58 @@ function verifyGuardedReplays(): void {
 
 verifyGuardedReplays()
 
+const ARTIFACT_VALIDATORS = 'tests/fixtures/era-gameplay/artifact-bindings.mts'
+const ARTIFACT_DIGEST =
+  'aadafe42f30c2dbaf889d287748fcc135c0b80a22e96a1f6cce47fecb0a6b0da'
+const ARTIFACT_IMPORTS = new Map([
+  [
+    'tests/era-orb-chaos238.test.mts',
+    {
+      original: '../scripts/era-bridge/artifacts/orb-chaos238.mjs',
+      fingerprint:
+        '1beef5b362a5dde3dcb7cbb2a57f5e6c5f4447340e105ba57f9ed5c4b03ea8e4',
+    },
+  ],
+  [
+    'tests/era-hydra-queen259.test.mts',
+    {
+      original: '../scripts/era-bridge/artifacts/hydra-queen259.mjs',
+      fingerprint:
+        'c2c6ddbdffc1b5e72378f3e0c97bcb39589baec6f3fedf356cfd92bdd02f9639',
+    },
+  ],
+  [
+    'tests/era-wayfarer260.test.mts',
+    {
+      original: '../scripts/era-bridge/artifacts/wayfarer260.mjs',
+      fingerprint:
+        '0d4311130dcbc1b21ae90a0b366bdf78d1246e1823227a08adec0bc5d8594baa',
+    },
+  ],
+])
+
+function referenceBytes(root: string, target: string): Buffer {
+  const bytes = readFileSync(join(root, target))
+  const transition = ARTIFACT_IMPORTS.get(target)
+  if (transition === undefined) {
+    return bytes
+  }
+
+  const fingerprint = createHash('sha256').update(bytes).digest('hex')
+  assert.equal(fingerprint, transition.fingerprint, target)
+  const validators = readFileSync(join(root, ARTIFACT_VALIDATORS))
+  const dependency = createHash('sha256').update(validators).digest('hex')
+  assert.equal(dependency, ARTIFACT_DIGEST, ARTIFACT_VALIDATORS)
+  const previous = bytes
+    .toString()
+    .replace(
+      './fixtures/era-gameplay/artifact-bindings.mts',
+      transition.original,
+    )
+
+  return Buffer.from(previous)
+}
+
 export function typedTestReferenceHash(
   root: string,
   file: string,
@@ -86,7 +138,7 @@ export function typedTestReferenceHash(
   }
 
   const target = file.replace(/\.mjs$/u, '.mts')
-  const bytes = readFileSync(join(root, target))
+  const bytes = referenceBytes(root, target)
   const fingerprint = createHash('sha256').update(bytes).digest('hex')
   assert.equal(fingerprint, binding.targetSha256, target)
 

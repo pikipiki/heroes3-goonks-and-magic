@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { compileArtifact } from '../scripts/era-bridge/artifacts/artifacts.mjs'
-import { validateOrbChaos238 } from '../scripts/era-bridge/artifacts/orb-chaos238.mjs'
+import { validateOrbChaos238 } from './fixtures/era-gameplay/artifact-bindings.mts'
 test('238 keeps all four source protections and requires its separate MR0 binding', () => {
   const options = {
     id: 238,

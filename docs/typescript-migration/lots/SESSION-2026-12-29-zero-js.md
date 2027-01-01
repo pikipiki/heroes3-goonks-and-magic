@@ -1,5 +1,39 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08 et P09, dépendances actives envers les archives
+
+Étape approuvée avant P10. Suivre la carte des dépendances dans
+`docs/typescript-migration/dependances-historiques.md`. Identifier les
+imports actifs directs, indirects et calculés, les commandes et les
+scripts lancés par les tests. Créer ou réutiliser leurs équivalents
+TypeScript stricts et basculer seulement les consommateurs actifs.
+Conserver les archives et leurs empreintes. Confirmer la parité sur les
+mêmes entrées avant chaque bascule. Clôturer après vérification sur main
+sans dépendance active au JavaScript historique.
+
+- 145 cibles par chemins littéraux après remplacement de quatre modules.
+  Quatre cibles de plus par résolution de chemins calculés. Le relevé
+  couvre 159 consommateurs et 149 cibles distinctes. Treize expressions
+  restent à confirmer. Les références textuelles ne prouvent pas un import.
+- Artefacts 238, 253, 259 et 260. Quatre tests Node, mêmes 42 assertions
+  dans le même ordre. Comparaison de 64 entrées, six altérations rejetées.
+  Les trois reçus historiques restent identiques. La vérification contrôle
+  aussi le nouveau module et les tests avant de reconstituer leurs imports
+  précédents. TypeScript strict, lint, format, signaux et G0 validés.
+  Les 43 suites ERA ont donné 104 succès et quatre cas ignorés par leurs
+  conditions existantes.
+- Les 1 063 chemins gelés restent intacts. Le compteur G0 reste à 433
+  fichiers (339 tests, 50 outils, 34 sources, 10 prototypes), avec 93
+  conversions depuis `394fa3f15` hors production. Ne pas additionner ces
+  compteurs. Aucun envoi DeepSeek supplémentaire.
+
+Suite. Commencer par les dépendances des lecteurs de créatures ERA et
+les contrats partagés. Garder les vagues suspendues jusqu’à 10/20.
+Recrutement à intégrer après publication du correctif d’import.
+Aucun test navigateur sur le Mac. GitHub Actions public uniquement pour
+les parcours navigateur. Limiter pages.yml aux références de couverture.
+Aucun déploiement sur le serveur du relais.
+
 ## 2 janvier 2027 — P08 et P09, flottes et compétences de combat
 
 93 conversions reconnues depuis `394fa3f15`, hors production. G0 conserve

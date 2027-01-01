@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { compileArtifact } from '../scripts/era-bridge/artifacts/artifacts.mjs'
-import { validateHydraQueen259 } from '../scripts/era-bridge/artifacts/hydra-queen259.mjs'
+import { validateHydraQueen259 } from './fixtures/era-gameplay/artifact-bindings.mts'
 test('259 remains unbound until the initialized-stack gate is explicitly supplied', () => {
   const options = {
     id: 259,

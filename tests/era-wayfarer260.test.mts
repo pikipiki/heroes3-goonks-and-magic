@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { compileArtifact } from '../scripts/era-bridge/artifacts/artifacts.mjs'
-import { validateWayfarer260 } from '../scripts/era-bridge/artifacts/wayfarer260.mjs'
+import { validateWayfarer260 } from './fixtures/era-gameplay/artifact-bindings.mts'
 test('Original260 binds only the complete human/AI split, not a generic inherited movement aura', () => {
   const unresolved = compileArtifact({ id: 260 })
   assert(unresolved.adapters.some((a) => a.kind === 'wayfarer'))
