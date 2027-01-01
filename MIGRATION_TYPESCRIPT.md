@@ -4,6 +4,35 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 1er janvier 2027 — P08 et P09, châteaux et configuration Storybook
+
+Depuis `129cf1253`, deux conversions supplémentaires. G0 local compte
+497 fichiers actifs, dont 391 tests, 60 outils, 36 sources et 10 prototypes.
+Les 29 conversions depuis `394fa3f15` attendent la qualification groupée.
+Les 1 063 fichiers gelés restent intacts.
+
+- Châteaux en ligne sur Chromium et WebKit, 32 exécutions par version,
+  864 assertions Playwright et 35 Node. Les 16 contrats sont identiques,
+  les 48 comparaisons sont sans écart, les 96 PNG sont identiques.
+- Configuration Storybook chargée par le chargeur installé avant et après
+  conversion. Même découverte, mêmes options Vite, un test et cinq assertions.
+  L’ancien fichier de déclarations est remplacé par la source typée.
+  Les références de découverte et de couverture suivent le nouveau chemin.
+- TypeScript strict, lint, format, inventaire et 585 tests ciblés verts.
+  Trois diagnostics de lisibilité transférés et une méthode Storybook déjà
+  présente sous extension virtuelle. Le niveau virtuel reste constant.
+- Limite de génération approuvée de 65 536 jetons. Seule la correction
+  immédiatement après une troncature confirmée peut utiliser 131 072.
+  La limite de deux corrections reste en vigueur. Aucun nouvel envoi
+  et aucun changement des contrôles de qualité. Le pilote reste à 1/20
+  pour un seuil de 10/20. Les anciennes vagues restent closes.
+
+Suite, poursuivre les contrats partagés et les tests actifs. Le transfert
+d’artefacts dépasse de cinq lignes la limite par fonction après formatage.
+Garder les assertions et les seuils. Précontrôle et qualification du même
+commit, puis Pages et Safari par lot. Seules les références de couverture
+dans pages.yml sont autorisées. Aucun déploiement du serveur du relais.
+
 ## 1er janvier 2027 — P08 et P09, préparer les parcours natifs avant DeepSeek
 
 Depuis `8e361677c`, trois conversions de plus. G0 compte localement

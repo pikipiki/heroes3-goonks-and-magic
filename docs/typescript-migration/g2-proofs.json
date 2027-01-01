@@ -1104,6 +1104,10 @@
       "name": "hosted-castles",
       "script": "hosted-castles-proof-compare",
       "sources": [
+        "scripts/build-ui-cli.mts",
+        "work/browser-tests/hosted-castles-proof-compare.mts",
+        "work/browser-tests/interaction-comparison.types.mts",
+        "work/browser-tests/qualify-screen-capture.types.mts",
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",

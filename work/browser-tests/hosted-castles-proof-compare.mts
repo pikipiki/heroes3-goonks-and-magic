@@ -12,7 +12,28 @@ import { launchForCapture } from './stable-capture.mjs'
 import { setup } from './hosted-castles-proof-fixture.mts'
 import { playCase } from './hosted-castles-proof-scenarios.mts'
 
+import type { Browser, Page } from 'playwright-core'
+import type { ScreenViewport } from './qualify-screen-capture.types.mts'
+import type {
+  InteractionLocale,
+  CastleSample,
+  CaptureKey,
+  CaptureComparison,
+} from './interaction-comparison.types.mts'
+
 const [workspace, reference, output] = process.argv.slice(2)
+if (workspace === undefined) {
+  throw new Error('Missing workspace')
+}
+
+if (reference === undefined) {
+  throw new Error('Missing reference')
+}
+
+if (output === undefined) {
+  throw new Error('Missing output')
+}
+
 const portrait = [
   { width: 390, height: 844 },
   { width: 820, height: 1180 },
@@ -23,11 +44,13 @@ const viewports = [
   { width: 1180, height: 820 },
 ]
 const kind = 'hosted-castles'
-const hash = (bytes) => createHash('sha256').update(bytes).digest('hex')
 
-async function stableCapture(page) {
+const hash = (bytes: Buffer): string =>
+  createHash('sha256').update(bytes).digest('hex')
+
+async function stableCapture(page: Page): Promise<Buffer> {
   await page.mouse.move(-1, -1)
-  let retained
+  let retained: Buffer | undefined
   await expect
     .poll(async () => {
       const bytes = await page.screenshot({
@@ -35,14 +58,26 @@ async function stableCapture(page) {
         caret: 'hide',
       })
       if (retained?.equals(bytes)) return true
+
       retained = bytes
+
       return false
     })
     .toBe(true)
+  if (retained === undefined) {
+    throw new Error('Missing capture')
+  }
+
   return retained
 }
 
-async function sample(browser, source, kind, locale, viewport) {
+async function sample(
+  browser: Browser,
+  source: string,
+  kind: string,
+  locale: InteractionLocale,
+  viewport: ScreenViewport,
+): Promise<CastleSample> {
   const page = await browser.newPage({
     viewport,
     hasTouch: true,
@@ -54,6 +89,7 @@ async function sample(browser, source, kind, locale, viewport) {
       stableCapture(page),
     )
     assert.deepEqual(bridge.errors, [])
+
     return {
       images,
       contract: {
@@ -82,12 +118,29 @@ async function sample(browser, source, kind, locale, viewport) {
   }
 }
 
-async function record(key, before, after) {
+async function record(
+  key: CaptureKey,
+  before: CastleSample,
+  after: CastleSample,
+): Promise<CaptureComparison> {
   const expected = before.images[key.stage]
   const actual = after.images[key.stage]
+  if (output === undefined) {
+    throw new Error('Missing output')
+  }
+
+  if (expected === undefined) {
+    throw new Error('Missing reference')
+  }
+
+  if (actual === undefined) {
+    throw new Error('Missing capture')
+  }
+
   const name = `${key.kind}-${key.engine}-${key.locale}-${key.viewport.width}-${key.stage}`
   await writeFile(join(output, name + '-expected.png'), expected)
   await writeFile(join(output, name + '-actual.png'), actual)
+
   return {
     ...key,
     changedPixels: compareStorybookPixels(expected, actual).changedPixels,
@@ -101,7 +154,7 @@ const interactions = []
 for (const [engine, driver] of Object.entries({ chromium, webkit })) {
   const browser = await launchForCapture(driver)
   try {
-    for (const locale of ['fr', 'en']) {
+    for (const locale of ['fr', 'en'] satisfies InteractionLocale[]) {
       for (const viewport of viewports) {
         const key = { kind, engine, locale, viewport }
         const before = await sample(browser, reference, kind, locale, viewport)
@@ -120,6 +173,7 @@ for (const [engine, driver] of Object.entries({ chromium, webkit })) {
     await browser.close()
   }
 }
+
 await writeFile(
   join(output, 'comparisons.json'),
   JSON.stringify(visuals, null, 2) + '\n',

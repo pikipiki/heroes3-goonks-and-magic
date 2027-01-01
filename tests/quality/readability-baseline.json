@@ -1670,7 +1670,6 @@
   "work/browser-tests/hero-spellbook-native-e2e.mjs goonk/namedConditions": 2,
   "work/browser-tests/hill-fort-native-e2e.mjs goonk/namedConditions": 1,
   "work/browser-tests/hill-fort-native-e2e.mjs goonk/plainReturnedObjects": 8,
-  "work/browser-tests/hosted-castles-proof-compare.mjs goonk/plainReturnedObjects": 3,
   "work/browser-tests/imp42-cases.mjs goonk/explicitPredicates": 1,
   "work/browser-tests/initial-download-compare.mjs goonk/plainReturnedObjects": 4,
   "work/browser-tests/initial-download-fixture.mjs goonk/namedConditions": 1,
@@ -2471,5 +2470,6 @@
   "work/browser-tests/material-select-state-compare.mts goonk/namedConditions": 1,
   "work/browser-tests/qualify-guild-population.mts goonk/namedSteps": 1,
   "work/browser-tests/native-resource-amounts-compare.mts goonk/namedConditions": 1,
-  "work/browser-tests/resource-rows-compare.mts goonk/namedConditions": 1
+  "work/browser-tests/resource-rows-compare.mts goonk/namedConditions": 1,
+  "work/browser-tests/hosted-castles-proof-compare.mts goonk/plainReturnedObjects": 3
 }

@@ -14,6 +14,7 @@ const TYPED_WITNESSES = [
   'native-resource-amounts-compare',
   'resource-rows-compare',
   'weekly-roster-state-compare',
+  'hosted-castles-proof-compare',
   'qualify-sprite-outline',
   'qualify-storage-navigation',
   'spell-cancel-compare',

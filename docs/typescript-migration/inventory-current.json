@@ -7392,7 +7392,7 @@
     "role": "active_source"
   },
   "src/components/battle/BattleInspectionSheet/BattleInspectionSheet.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7408,7 +7408,7 @@
     "role": "active_source"
   },
   "src/components/battle/BattleLastSpellLabel/BattleLastSpellLabel.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7424,7 +7424,7 @@
     "role": "active_source"
   },
   "src/components/battle/LossRow/LossRow.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7435,7 +7435,7 @@
     "role": "active_source"
   },
   "src/components/battle/ResultSide/ResultSide.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7446,7 +7446,7 @@
     "role": "active_source"
   },
   "src/components/campaign/BonusChoices/BonusChoices.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7457,7 +7457,7 @@
     "role": "active_source"
   },
   "src/components/campaign/CampaignHeader/CampaignHeader.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7468,7 +7468,7 @@
     "role": "active_source"
   },
   "src/components/campaign/CampaignInterlude/CampaignInterlude.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7479,7 +7479,7 @@
     "role": "active_source"
   },
   "src/components/campaign/CampaignList/CampaignList.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7495,7 +7495,7 @@
     "role": "active_source"
   },
   "src/components/campaign/DifficultyChoice/DifficultyChoice.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7506,7 +7506,7 @@
     "role": "active_source"
   },
   "src/components/creature/CreatureAdviceContent/CreatureAdviceContent.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7522,7 +7522,7 @@
     "role": "active_source"
   },
   "src/components/creature/CreatureDetailTabs/CreatureDetailTabs.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7538,7 +7538,7 @@
     "role": "active_source"
   },
   "src/components/creature/CreatureExperience/CreatureExperience.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7554,7 +7554,7 @@
     "role": "active_source"
   },
   "src/components/creature/CreatureInspectionDescription/CreatureInspectionDescription.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7570,7 +7570,7 @@
     "role": "active_source"
   },
   "src/components/creature/CreaturePortrait/CreaturePortrait.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7586,7 +7586,7 @@
     "role": "active_source"
   },
   "src/components/creature/CreatureRankBonuses/CreatureRankBonuses.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7602,7 +7602,7 @@
     "role": "active_source"
   },
   "src/components/creature/CreatureRankDetails/CreatureRankDetails.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7618,7 +7618,7 @@
     "role": "active_source"
   },
   "src/components/creature/CreatureRankSlider/CreatureRankSlider.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7634,7 +7634,7 @@
     "role": "active_source"
   },
   "src/components/creature/CreatureRankViewTabs/CreatureRankViewTabs.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7650,7 +7650,7 @@
     "role": "active_source"
   },
   "src/components/creature/CreatureSheetHeading/CreatureSheetHeading.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7666,7 +7666,7 @@
     "role": "active_source"
   },
   "src/components/creature/CreatureStats/CreatureStats.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7682,7 +7682,7 @@
     "role": "active_source"
   },
   "src/components/creature/CreatureUpgradeButton/CreatureUpgradeButton.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7698,7 +7698,7 @@
     "role": "active_source"
   },
   "src/components/creature/CreatureUpgrades/CreatureUpgrades.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7714,7 +7714,7 @@
     "role": "active_source"
   },
   "src/components/creature/RecruitAdviceTrigger/RecruitAdviceTrigger.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7730,7 +7730,7 @@
     "role": "active_source"
   },
   "src/components/creature/RecruitAmountSummary/RecruitAmountSummary.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7746,7 +7746,7 @@
     "role": "active_source"
   },
   "src/components/creature/RecruitCreaturePrice/RecruitCreaturePrice.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7762,7 +7762,7 @@
     "role": "active_source"
   },
   "src/components/creature/RecruitNarrative/RecruitNarrative.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7778,7 +7778,7 @@
     "role": "active_source"
   },
   "src/components/creature/RecruitStockSummary/RecruitStockSummary.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7794,7 +7794,7 @@
     "role": "active_source"
   },
   "src/components/creature/RecruitVariantCaption/RecruitVariantCaption.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7810,7 +7810,7 @@
     "role": "active_source"
   },
   "src/components/exchange/ExchangeToolbar/ExchangeToolbar.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -7826,7 +7826,7 @@
     "role": "active_source"
   },
   "src/components/feedback/PromptDialog/PromptDialog.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8109,7 +8109,7 @@
     "role": "active_source"
   },
   "src/components/guild/KingdomField/KingdomField.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8120,7 +8120,7 @@
     "role": "active_source"
   },
   "src/components/guild/KingdomProfileCards/KingdomProfileCards.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8131,7 +8131,7 @@
     "role": "active_source"
   },
   "src/components/guild/KingdomRankings/KingdomRankings.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8142,7 +8142,7 @@
     "role": "active_source"
   },
   "src/components/guild/RankingRadar/RankingRadar.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8153,7 +8153,7 @@
     "role": "active_source"
   },
   "src/components/guild/SpellArchive/SpellArchive.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8164,7 +8164,7 @@
     "role": "active_source"
   },
   "src/components/hero/CommanderAbilityEffect/CommanderAbilityEffect.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8180,7 +8180,7 @@
     "role": "active_source"
   },
   "src/components/hero/CommanderAbilityHeader/CommanderAbilityHeader.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8196,7 +8196,7 @@
     "role": "active_source"
   },
   "src/components/hero/CommanderDockArt/CommanderDockArt.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8212,7 +8212,7 @@
     "role": "active_source"
   },
   "src/components/hero/CommanderFactRow/CommanderFactRow.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8228,7 +8228,7 @@
     "role": "active_source"
   },
   "src/components/hero/CommanderFactsList/CommanderFactsList.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8244,7 +8244,7 @@
     "role": "active_source"
   },
   "src/components/hero/CommanderMasteryRow/CommanderMasteryRow.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8260,7 +8260,7 @@
     "role": "active_source"
   },
   "src/components/hero/CommanderSkillIcon/CommanderSkillIcon.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8276,7 +8276,7 @@
     "role": "active_source"
   },
   "src/components/hero/CommanderSkillRank/CommanderSkillRank.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8292,7 +8292,7 @@
     "role": "active_source"
   },
   "src/components/hero/CommanderSummarySpeed/CommanderSummarySpeed.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8308,7 +8308,7 @@
     "role": "active_source"
   },
   "src/components/hero/CommanderTreeChoice/CommanderTreeChoice.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8324,7 +8324,7 @@
     "role": "active_source"
   },
   "src/components/hero/CommanderTreeIntroduction/CommanderTreeIntroduction.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8346,7 +8346,7 @@
     "role": "active_source"
   },
   "src/components/hero/CommanderTreeView/CommanderTreeView.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8362,7 +8362,7 @@
     "role": "active_source"
   },
   "src/components/hero/ExchangeRouteLine/ExchangeRouteLine.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8378,7 +8378,7 @@
     "role": "active_source"
   },
   "src/components/hero/ExchangeSummaryStatus/ExchangeSummaryStatus.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8394,7 +8394,7 @@
     "role": "active_source"
   },
   "src/components/hero/HeroArmyDock/HeroArmyDock.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8416,7 +8416,7 @@
     "role": "active_source"
   },
   "src/components/hero/HeroArmyPanel/HeroArmyPanel.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8432,7 +8432,7 @@
     "role": "active_source"
   },
   "src/components/hero/HeroArmySlot/HeroArmySlot.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8448,7 +8448,7 @@
     "role": "active_source"
   },
   "src/components/hero/HeroArtifactSetBonuses/HeroArtifactSetBonuses.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8480,7 +8480,7 @@
     "role": "active_source"
   },
   "src/components/hero/HeroRosterScrollButton/HeroRosterScrollButton.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8496,7 +8496,7 @@
     "role": "active_source"
   },
   "src/components/hero/HeroSheetVitals/HeroSheetVitals.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8512,7 +8512,7 @@
     "role": "active_source"
   },
   "src/components/hero/TroopActionChoiceCopy/TroopActionChoiceCopy.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8528,7 +8528,7 @@
     "role": "active_source"
   },
   "src/components/hero/TroopActionsStatus/TroopActionsStatus.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8544,7 +8544,7 @@
     "role": "active_source"
   },
   "src/components/hero/TroopDismissConfirmation/TroopDismissConfirmation.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8560,7 +8560,7 @@
     "role": "active_source"
   },
   "src/components/hero/TroopEquipmentCurrent/TroopEquipmentCurrent.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8576,7 +8576,7 @@
     "role": "active_source"
   },
   "src/components/hero/TroopEquipmentEmpty/TroopEquipmentEmpty.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8592,7 +8592,7 @@
     "role": "active_source"
   },
   "src/components/hero/TroopEquipmentOfferCopy/TroopEquipmentOfferCopy.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8608,7 +8608,7 @@
     "role": "active_source"
   },
   "src/components/hero/TroopEquipmentStats/TroopEquipmentStats.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8624,7 +8624,7 @@
     "role": "active_source"
   },
   "src/components/hero/TroopEquippedObject/TroopEquippedObject.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8640,7 +8640,7 @@
     "role": "active_source"
   },
   "src/components/home/LaunchFailure/LaunchFailure.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8651,7 +8651,7 @@
     "role": "active_source"
   },
   "src/components/home/LaunchProgress/LaunchProgress.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8662,7 +8662,7 @@
     "role": "active_source"
   },
   "src/components/home/MenuActions/MenuActions.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8673,7 +8673,7 @@
     "role": "active_source"
   },
   "src/components/layout/CalendarRecruitCue/CalendarRecruitCue.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8689,7 +8689,7 @@
     "role": "active_source"
   },
   "src/components/layout/DialogHeader/DialogHeader.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8716,7 +8716,7 @@
     "role": "active_source"
   },
   "src/components/layout/GameDialog/GameDialog.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8732,7 +8732,7 @@
     "role": "active_source"
   },
   "src/components/layout/NativeSurface/NativeSurface.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8743,7 +8743,7 @@
     "role": "active_source"
   },
   "src/components/layout/PanelHeader/PanelHeader.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8759,7 +8759,7 @@
     "role": "active_source"
   },
   "src/components/layout/RailHeader/RailHeader.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8770,7 +8770,7 @@
     "role": "active_source"
   },
   "src/components/layout/ScreenHeader/ScreenHeader.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8786,7 +8786,7 @@
     "role": "active_source"
   },
   "src/components/layout/StatGrid/StatGrid.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8797,7 +8797,7 @@
     "role": "active_source"
   },
   "src/components/layout/TitleHeader/TitleHeader.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8808,7 +8808,7 @@
     "role": "active_source"
   },
   "src/components/loading/AdventureLoadingMessage/AdventureLoadingMessage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8824,7 +8824,7 @@
     "role": "active_source"
   },
   "src/components/loading/AssetDownloadRow/AssetDownloadRow.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8840,7 +8840,7 @@
     "role": "active_source"
   },
   "src/components/loading/TemporaryBootFailure/TemporaryBootFailure.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8856,7 +8856,7 @@
     "role": "active_source"
   },
   "src/components/loading/TemporaryBootStage/TemporaryBootStage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8872,7 +8872,7 @@
     "role": "active_source"
   },
   "src/components/lobby/PlayersPanel/PlayersPanel.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8883,7 +8883,7 @@
     "role": "active_source"
   },
   "src/components/lobby/ScenarioFilters/ScenarioFilters.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8894,7 +8894,7 @@
     "role": "active_source"
   },
   "src/components/lobby/ScenarioName/ScenarioName.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8905,7 +8905,7 @@
     "role": "active_source"
   },
   "src/components/lobby/ScenarioPicker/ScenarioPicker.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8916,7 +8916,7 @@
     "role": "active_source"
   },
   "src/components/lobby/ScenarioPicture/ScenarioPicture.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8927,7 +8927,7 @@
     "role": "active_source"
   },
   "src/components/lobby/ScenarioTile/ScenarioTile.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8938,7 +8938,7 @@
     "role": "active_source"
   },
   "src/components/lobby/TownArt/TownArt.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8949,7 +8949,7 @@
     "role": "active_source"
   },
   "src/components/lobby/TownPicker/TownPicker.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8965,7 +8965,7 @@
     "role": "active_source"
   },
   "src/components/lobby/WogRule/WogRule.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8976,7 +8976,7 @@
     "role": "active_source"
   },
   "src/components/market/LoanForm/LoanForm.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -8992,7 +8992,7 @@
     "role": "active_source"
   },
   "src/components/market/LotStepper/LotStepper.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9008,7 +9008,7 @@
     "role": "active_source"
   },
   "src/components/market/ResourceChoices/ResourceChoices.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9024,7 +9024,7 @@
     "role": "active_source"
   },
   "src/components/market/TradeTotal/TradeTotal.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9064,7 +9064,7 @@
     "role": "active_source"
   },
   "src/components/media/CreaturePortrait/CreaturePortrait.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9075,7 +9075,7 @@
     "role": "active_source"
   },
   "src/components/media/GamePicture/GamePicture.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9091,7 +9091,7 @@
     "role": "active_source"
   },
   "src/components/media/HeroIcon/HeroIcon.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9102,7 +9102,7 @@
     "role": "active_source"
   },
   "src/components/menu/CheatCard/CheatCard.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9118,7 +9118,7 @@
     "role": "active_source"
   },
   "src/components/menu/MenuButton/MenuButton.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9134,7 +9134,7 @@
     "role": "active_source"
   },
   "src/components/menu/MenuReturn/MenuReturn.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9150,7 +9150,7 @@
     "role": "active_source"
   },
   "src/components/menu/MenuSelect/MenuSelect.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9166,7 +9166,7 @@
     "role": "active_source"
   },
   "src/components/menu/StorageAdvice/StorageAdvice.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9182,7 +9182,7 @@
     "role": "active_source"
   },
   "src/components/menu/StorageSizes/StorageSizes.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9198,7 +9198,7 @@
     "role": "active_source"
   },
   "src/components/menu/ToggleSetting/ToggleSetting.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9214,7 +9214,7 @@
     "role": "active_source"
   },
   "src/components/mithril/MithrilOffer/MithrilOffer.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9225,7 +9225,7 @@
     "role": "active_source"
   },
   "src/components/mithril/MithrilPrices/MithrilPrices.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9252,7 +9252,7 @@
     "role": "active_source"
   },
   "src/components/online/HostedCastleCardCopy/HostedCastleCardCopy.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9268,7 +9268,7 @@
     "role": "active_source"
   },
   "src/components/online/HostedCastleChoiceCopy/HostedCastleChoiceCopy.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9284,7 +9284,7 @@
     "role": "active_source"
   },
   "src/components/online/HostedDeleteCopy/HostedDeleteCopy.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9305,7 +9305,7 @@
     "role": "active_test"
   },
   "src/components/online/HostedJoinForm/HostedJoinForm.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9327,7 +9327,7 @@
     "role": "active_source"
   },
   "src/components/online/HostedLibraryEmpty/HostedLibraryEmpty.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9343,7 +9343,7 @@
     "role": "active_source"
   },
   "src/components/online/HostedLibraryTitle/HostedLibraryTitle.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9359,7 +9359,7 @@
     "role": "active_source"
   },
   "src/components/online/HostedMapLoadingNotice/HostedMapLoadingNotice.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9375,7 +9375,7 @@
     "role": "active_source"
   },
   "src/components/online/HostedMapRowCaption/HostedMapRowCaption.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9391,7 +9391,7 @@
     "role": "active_source"
   },
   "src/components/online/HostedSavedSeatLabel/HostedSavedSeatLabel.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9407,7 +9407,7 @@
     "role": "active_source"
   },
   "src/components/online/OnlineInviteCandidates/OnlineInviteCandidates.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9423,7 +9423,7 @@
     "role": "active_source"
   },
   "src/components/online/OnlineLobbyNotice/OnlineLobbyNotice.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9439,7 +9439,7 @@
     "role": "active_source"
   },
   "src/components/online/OnlineMatchFooter/OnlineMatchFooter.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9455,7 +9455,7 @@
     "role": "active_source"
   },
   "src/components/online/OnlineMatchRoster/OnlineMatchRoster.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9471,7 +9471,7 @@
     "role": "active_source"
   },
   "src/components/online/OnlineRoomEntry/OnlineRoomEntry.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9487,7 +9487,7 @@
     "role": "active_source"
   },
   "src/components/online/OnlineScenarioRow/OnlineScenarioRow.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9503,7 +9503,7 @@
     "role": "active_source"
   },
   "src/components/online/PlayerNameField/PlayerNameField.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9514,7 +9514,7 @@
     "role": "active_source"
   },
   "src/components/online/ScenarioPickerEmptyNotice/ScenarioPickerEmptyNotice.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9530,7 +9530,7 @@
     "role": "active_source"
   },
   "src/components/progression/ProgressionOffers/ProgressionOffers.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9541,7 +9541,7 @@
     "role": "active_source"
   },
   "src/components/progression/ProgressionRules/ProgressionRules.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9552,7 +9552,7 @@
     "role": "active_source"
   },
   "src/components/recruitment/BatchActions/BatchActions.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9563,7 +9563,7 @@
     "role": "active_source"
   },
   "src/components/recruitment/CreaturePrice/CreaturePrice.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9574,7 +9574,7 @@
     "role": "active_source"
   },
   "src/components/recruitment/CreatureStats/CreatureStats.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9585,7 +9585,7 @@
     "role": "active_source"
   },
   "src/components/recruitment/HallActions/HallActions.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9596,7 +9596,7 @@
     "role": "active_source"
   },
   "src/components/recruitment/HallFamily/HallFamily.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9607,7 +9607,7 @@
     "role": "active_source"
   },
   "src/components/recruitment/HallFeature/HallFeature.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9618,7 +9618,7 @@
     "role": "active_source"
   },
   "src/components/recruitment/HallForm/HallForm.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9629,7 +9629,7 @@
     "role": "active_source"
   },
   "src/components/recruitment/QuantityStepper/QuantityStepper.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9640,7 +9640,7 @@
     "role": "active_source"
   },
   "src/components/recruitment/RecruitLine/RecruitLine.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9651,7 +9651,7 @@
     "role": "active_source"
   },
   "src/components/recruitment/RecruitPortrait/RecruitPortrait.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9667,7 +9667,7 @@
     "role": "active_source"
   },
   "src/components/recruitment/RecruitTable/RecruitTable.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9678,7 +9678,7 @@
     "role": "active_source"
   },
   "src/components/recruitment/RecruitedCreature/RecruitedCreature.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9689,7 +9689,7 @@
     "role": "active_source"
   },
   "src/components/recruitment/TownChoice/TownChoice.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9700,7 +9700,7 @@
     "role": "active_source"
   },
   "src/components/setup/CheckboxSetting/CheckboxSetting.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9711,7 +9711,7 @@
     "role": "active_source"
   },
   "src/components/setup/ChoicePicker/ChoicePicker.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9727,7 +9727,7 @@
     "role": "active_source"
   },
   "src/components/setup/CounterSetting/CounterSetting.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9743,7 +9743,7 @@
     "role": "active_source"
   },
   "src/components/setup/PickerDialog/PickerDialog.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9759,7 +9759,7 @@
     "role": "active_source"
   },
   "src/components/setup/RadioChoices/RadioChoices.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9775,7 +9775,7 @@
     "role": "active_source"
   },
   "src/components/setup/RadioSetting/RadioSetting.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9791,7 +9791,7 @@
     "role": "active_source"
   },
   "src/components/setup/SearchField/SearchField.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9802,7 +9802,7 @@
     "role": "active_source"
   },
   "src/components/setup/SelectField/SelectField.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9813,7 +9813,7 @@
     "role": "active_source"
   },
   "src/components/setup/SelectSetting/SelectSetting.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9824,7 +9824,7 @@
     "role": "active_source"
   },
   "src/components/setup/SetupChoiceCard/SetupChoiceCard.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9840,7 +9840,7 @@
     "role": "active_source"
   },
   "src/components/setup/SetupDisclosure/SetupDisclosure.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9851,7 +9851,7 @@
     "role": "active_source"
   },
   "src/components/setup/SetupFooter/SetupFooter.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9867,7 +9867,7 @@
     "role": "active_source"
   },
   "src/components/setup/SetupHeader/SetupHeader.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9883,7 +9883,7 @@
     "role": "active_source"
   },
   "src/components/setup/SetupPanel/SetupPanel.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9899,7 +9899,7 @@
     "role": "active_source"
   },
   "src/components/setup/SetupSetting/SetupSetting.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9910,7 +9910,7 @@
     "role": "active_source"
   },
   "src/components/spells/SpellDetail/SpellDetail.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9921,7 +9921,7 @@
     "role": "active_source"
   },
   "src/components/spells/SpellIcon/SpellIcon.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9932,7 +9932,7 @@
     "role": "active_source"
   },
   "src/components/spells/SpellList/SpellList.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9943,7 +9943,7 @@
     "role": "active_source"
   },
   "src/components/spells/SpellReuse/SpellReuse.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9954,7 +9954,7 @@
     "role": "active_source"
   },
   "src/components/storage/ClearConfirmation/ClearConfirmation.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9965,7 +9965,7 @@
     "role": "active_source"
   },
   "src/components/storage/StorageIdentity/StorageIdentity.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9976,7 +9976,7 @@
     "role": "active_source"
   },
   "src/components/town/BuildingCompletedNotice/BuildingCompletedNotice.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -9992,7 +9992,7 @@
     "role": "active_source"
   },
   "src/components/town/CaveBuilderLauncher/CaveBuilderLauncher.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10008,7 +10008,7 @@
     "role": "active_source"
   },
   "src/components/town/CaveBuilderOffers/CaveBuilderOffers.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10024,7 +10024,7 @@
     "role": "active_source"
   },
   "src/components/town/CaveBuilderShell/CaveBuilderShell.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10040,7 +10040,7 @@
     "role": "active_source"
   },
   "src/components/town/ForgeCard/ForgeCard.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10051,7 +10051,7 @@
     "role": "active_source"
   },
   "src/components/town/HillFortQuote/HillFortQuote.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10062,7 +10062,7 @@
     "role": "active_source"
   },
   "src/components/town/HillFortTroop/HillFortTroop.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10073,7 +10073,7 @@
     "role": "active_source"
   },
   "src/components/town/PurchaseRecruitCalendar/PurchaseRecruitCalendar.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10089,7 +10089,7 @@
     "role": "active_source"
   },
   "src/components/town/PurchaseResourceItem/PurchaseResourceItem.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10105,7 +10105,7 @@
     "role": "active_source"
   },
   "src/components/town/ResourcePrices/ResourcePrices.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10121,7 +10121,7 @@
     "role": "active_source"
   },
   "src/components/town/TavernHeroCard/TavernHeroCard.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10132,7 +10132,7 @@
     "role": "active_source"
   },
   "src/components/town/TavernRumor/TavernRumor.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10143,7 +10143,7 @@
     "role": "active_source"
   },
   "src/components/town/TownBuildingAction/TownBuildingAction.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10159,7 +10159,7 @@
     "role": "active_source"
   },
   "src/components/town/TownBuildingCost/TownBuildingCost.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10175,7 +10175,7 @@
     "role": "active_source"
   },
   "src/components/town/TownBuildingDetail/TownBuildingDetail.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10191,7 +10191,7 @@
     "role": "active_source"
   },
   "src/components/town/TownBuildingDock/TownBuildingDock.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10207,7 +10207,7 @@
     "role": "active_source"
   },
   "src/components/town/TownBuildingEffect/TownBuildingEffect.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10223,7 +10223,7 @@
     "role": "active_source"
   },
   "src/components/town/TownBuildingGroupHeading/TownBuildingGroupHeading.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10239,7 +10239,7 @@
     "role": "active_source"
   },
   "src/components/town/TownBuildingList/TownBuildingList.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10255,7 +10255,7 @@
     "role": "active_source"
   },
   "src/components/town/TownBuildingNotice/TownBuildingNotice.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10271,7 +10271,7 @@
     "role": "active_source"
   },
   "src/components/town/TownBuildingPrerequisite/TownBuildingPrerequisite.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10287,7 +10287,7 @@
     "role": "active_source"
   },
   "src/components/town/TownBuildingPrice/TownBuildingPrice.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10303,7 +10303,7 @@
     "role": "active_source"
   },
   "src/components/town/TownBuildingProject/TownBuildingProject.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10319,7 +10319,7 @@
     "role": "active_source"
   },
   "src/components/town/TownBuildingProjectSteps/TownBuildingProjectSteps.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10335,7 +10335,7 @@
     "role": "active_source"
   },
   "src/components/town/TownBuildingTabs/TownBuildingTabs.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10351,7 +10351,7 @@
     "role": "active_source"
   },
   "src/components/town/TownBuildingTile/TownBuildingTile.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (découverte des stories)",
+    "evidence": "tests/quality/.storybook/main.mts (découverte des stories)",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10644,7 +10644,7 @@
     "role": "active_source"
   },
   "src/containers/menu/ReliefSettingsContainer/ReliefSettingsContainer.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:9 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10896,7 +10896,7 @@
     "role": "active_source"
   },
   "src/pages/ArmyUpgradePage/ArmyUpgradePage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10924,7 +10924,7 @@
     "role": "active_source"
   },
   "src/pages/BattleResultPage/BattleResultPage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:9 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10940,7 +10940,7 @@
     "role": "active_source"
   },
   "src/pages/BlacksmithPage/BlacksmithPage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:9 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10956,7 +10956,7 @@
     "role": "active_source"
   },
   "src/pages/CampaignCataloguePage/CampaignCataloguePage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:9 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -10972,7 +10972,7 @@
     "role": "active_source"
   },
   "src/pages/CampaignSetupPage/CampaignSetupPage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:9 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -11030,7 +11030,7 @@
     "role": "active_source"
   },
   "src/pages/GameMenuPage/GameMenuPage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:9 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -11070,7 +11070,7 @@
     "role": "active_source"
   },
   "src/pages/HillFortPage/HillFortPage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:9 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -11086,7 +11086,7 @@
     "role": "active_source"
   },
   "src/pages/HomePage/HomePage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:9 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -11126,7 +11126,7 @@
     "role": "active_source"
   },
   "src/pages/LaunchStatusPage/LaunchStatusPage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:9 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -11142,7 +11142,7 @@
     "role": "active_source"
   },
   "src/pages/LobbyPage/LobbyPage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:9 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -11158,7 +11158,7 @@
     "role": "active_source"
   },
   "src/pages/MageGuildPage/MageGuildPage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:9 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -11174,7 +11174,7 @@
     "role": "active_source"
   },
   "src/pages/MarketPage/MarketPage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:9 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -11190,7 +11190,7 @@
     "role": "active_source"
   },
   "src/pages/MithrilPage/MithrilPage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:9 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -11212,7 +11212,7 @@
     "role": "active_source"
   },
   "src/pages/OnlineLoginPage/OnlineLoginPage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:9 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -11240,7 +11240,7 @@
     "role": "active_source"
   },
   "src/pages/ProgressionPage/ProgressionPage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:9 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -11256,7 +11256,7 @@
     "role": "active_source"
   },
   "src/pages/RecruitmentBatchPage/RecruitmentBatchPage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:9 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -11272,7 +11272,7 @@
     "role": "active_source"
   },
   "src/pages/RecruitmentHallPage/RecruitmentHallPage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:9 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -11294,7 +11294,7 @@
     "role": "active_source"
   },
   "src/pages/SavedGamesPage/SavedGamesPage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:9 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -11316,7 +11316,7 @@
     "role": "active_source"
   },
   "src/pages/SessionRecoveryPage/SessionRecoveryPage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:9 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -11332,7 +11332,7 @@
     "role": "active_source"
   },
   "src/pages/SpellbookPage/SpellbookPage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:9 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -11348,7 +11348,7 @@
     "role": "active_source"
   },
   "src/pages/StoragePage/StoragePage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:9 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -11364,7 +11364,7 @@
     "role": "active_source"
   },
   "src/pages/TavernPage/TavernPage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:9 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -11386,7 +11386,7 @@
     "role": "active_source"
   },
   "src/pages/ThievesGuildPage/ThievesGuildPage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:9 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -11420,7 +11420,7 @@
     "role": "active_source"
   },
   "src/pages/WeeklyRecruitsPage/WeeklyRecruitsPage.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:9 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -12175,11 +12175,18 @@
     "owner": "quality",
     "role": "removed"
   },
-  "tests/quality/.storybook/main.mjs": {
+  "tests/quality/.storybook/main.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/vitest.storybook.config.mjs:5-7 (explicit configDir), tests/quality/package.json:21-23 (Storybook commands); classification evidence, execution proof separate",
+    "evidence": "Storybook charge les mêmes réglages et conserve les options Vite. Un cas Vitest et cinq assertions identiques.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/.storybook/main.mjs",
+    "guardedReplay": {
+      "originalSha256": "55e5732ef68f6f7cc9236ccaaed034975cc7b11eac94b2761fb61c7c55e783cb",
+      "candidateSha256": "63771205cd5a5d51f04cfc78a0aff2ed32557de9172285528a2020c4f23e899c",
+      "tests": 1,
+      "assertionTraceSha256": "ea5bccce6e727212c3ca4944febe7942ad2b24c6e501e99442e96e8d7777cc37"
+    }
   },
   "tests/quality/adaptive-select-geometry.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -16468,10 +16475,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/hosted-castles-proof-compare.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/hosted-castles-proof-compare.mts": {
+    "evidence": "G2 via build:ui, 32 exécutions, 864 assertions Playwright et 35 Node. Les 96 PNG sont identiques avant et après conversion.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/hosted-castles-proof-compare.mjs",
+    "guardedReplay": {
+      "originalSha256": "768b2cd4e9bc3b6f10a63277cd54b2b9ef1c9e917e23f20ca377cb4ac80890c1",
+      "candidateSha256": "6b0500f13f6bd6e2d338e12691c5c93823800ea2df514add5839a43c4bbf9f76",
+      "tests": 32,
+      "assertionTraceSha256": "b4b74f1f24890e838c7047c4300c608d774fdcb3b93fd19b47b07702ef0d13cd"
+    }
   },
   "work/browser-tests/hosted-castles-proof-fixture.mts": {
     "evidence": "Chromium et WebKit, français et anglais. 32 exécutions, 864 assertions Playwright et 35 Node. Les 16 contrats et les 48 comparaisons sont identiques avant et après le port.",
@@ -23181,7 +23195,7 @@
     "role": "active_test"
   },
   "src/containers/menu/MapViewSettingsContainer/MapViewSettingsContainer.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:8 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:9 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -25882,7 +25896,7 @@
     "role": "active_test"
   },
   "src/components/battle/AimPanel/AimPanel.stories.tsx": {
-    "evidence": "tests/quality/.storybook/main.mjs:7 (exact stories glob); classification evidence, execution proof separate",
+    "evidence": "tests/quality/.storybook/main.mts:8 (exact stories glob); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },

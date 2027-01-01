@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import config from './.storybook/main.mjs'
+import config from './.storybook/main.mts'
 
 it('merges deduplication into the caller configuration without dropping its settings', () => {
   const original = {
@@ -10,6 +10,10 @@ it('merges deduplication into the caller configuration without dropping its sett
     server: { port: 4321 },
   }
   const merged = config.viteFinal(original)
+
+  if (merged.resolve === undefined || merged.server === undefined) {
+    throw new Error('Missing merged Vite settings')
+  }
 
   expect(merged.resolve.dedupe).toEqual(
     expect.arrayContaining([

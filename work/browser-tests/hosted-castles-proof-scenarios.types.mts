@@ -4,7 +4,7 @@ export interface CastleBridge {
   readonly requestsIds: readonly string[]
   acknowledge(): void
 }
-export interface CastleSnapshots<Snapshot> {
+export type CastleSnapshots<Snapshot> = {
   redSelected: Snapshot
   bluePicker: Snapshot
   blueSelected: Snapshot
