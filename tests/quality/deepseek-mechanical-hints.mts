@@ -1,5 +1,7 @@
 import { relative } from 'node:path'
 
+import { applyContracts } from './deepseek-contract-drafts.mts'
+import { committedDeclaration } from './deepseek-reference-signatures.mts'
 import { sameErasedModule } from './check-erased-module.mts'
 import { inferAssignmentAnnotations } from './infer-mechanical-assignments.mts'
 import { nativeDrafts, verifiedDrafts } from './deepseek-native-drafts.mts'
@@ -146,6 +148,14 @@ export function prepareBrowserDrafts(
   for (const [path, entry] of accepted) {
     results.set(path, entry)
   }
+
+  applyContracts(
+    files,
+    results,
+    { options, roots: project.getRootFileNames() },
+    root,
+    committedDeclaration,
+  )
 
   return results
 }

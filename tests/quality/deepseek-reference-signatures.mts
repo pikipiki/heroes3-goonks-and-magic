@@ -35,7 +35,7 @@ function exportedType(
   return `${symbol.name}: ${rendered}`
 }
 
-function committedDeclaration(filename: string): string | undefined {
+export function committedDeclaration(filename: string): string | undefined {
   if (!trackedDeclaration.has(filename)) {
     const snapshot = spawnSync('git', ['show', 'HEAD:' + filename], {
       cwd: ROOT,

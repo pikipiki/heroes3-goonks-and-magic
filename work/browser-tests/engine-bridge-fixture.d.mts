@@ -1,71 +1,28 @@
-import type { Browser, BrowserContext, Locator, Page } from 'playwright-core'
+import type { Locator, Page } from 'playwright-core'
+import type {
+  BrowserRun,
+  Box,
+  EdgedBox,
+  EngineBridgeOptions,
+  StorageState,
+  EngineBridge,
+  BoxEdges,
+} from './engine-bridge-fixture.types.mts'
 
-type BrowserName = 'chromium' | 'webkit'
-
-interface BrowserRun {
-  readonly name: BrowserName
-  readonly browser: Browser
-}
-
-interface Box {
-  readonly x: number
-  readonly y: number
-  readonly width: number
-  readonly height: number
-}
-
-interface EdgedBox extends Box {
-  readonly right: number
-  readonly bottom: number
-}
-
-interface EngineBridgeOptions {
-  readonly styles?: readonly string[]
-  readonly modules?: readonly string[]
-  readonly markup?: string
-  readonly eventName?: string
-  readonly overrides?: Readonly<Record<string, string>>
-  readonly publishedOrigin?: string
-}
-
-type StorageState = Awaited<ReturnType<BrowserContext['storageState']>>
-type EngineCall = unknown[]
-type DialogSnapshot = Readonly<
-  Record<string, boolean | readonly boolean[] | number>
->
-
-export interface SurfaceSnapshot {
-  readonly controls: readonly BoxEdges[]
-  readonly header: BoxEdges
-  readonly content: BoxEdges
-  readonly wide: number
-  readonly tall: number
-  readonly phase?: string | undefined
-}
-
-export interface MediaSnapshot {
-  readonly source: string | null
-  readonly paused: boolean
-  readonly muted: boolean
-  readonly position: number
-  readonly duration: number
-}
-
-export interface EngineBridge {
-  readonly errors: readonly string[]
-  settle(): Promise<void>
-  emit(name: string, detail?: unknown): Promise<void>
-  recorded(kind: 'structure'): [snapshot: DialogSnapshot][]
-  recorded(kind: 'surface'): [snapshot: SurfaceSnapshot][]
-  recorded(kind: 'media'): [snapshot: MediaSnapshot | null][]
-  recorded(kind: string, code?: unknown): EngineCall[]
-  replace(next: object): Promise<void>
-  patch(change: object): Promise<void>
-  commands(code?: number): [action: number, ...values: unknown[]][]
-  pointers(): EngineCall[]
-  clear(): Promise<void>
-  lastCommand(expected: readonly unknown[]): Promise<void>
-}
+export type {
+  BrowserName,
+  BrowserRun,
+  Box,
+  EdgedBox,
+  EngineBridgeOptions,
+  StorageState,
+  EngineCall,
+  DialogSnapshot,
+  SurfaceSnapshot,
+  MediaSnapshot,
+  EngineBridge,
+  BoxEdges,
+} from './engine-bridge-fixture.types.mts'
 
 export function forEachBrowser(
   run: (browser: BrowserRun) => Promise<void> | void,
@@ -103,8 +60,6 @@ export function colourSpread(locator: Locator): Promise<number>
 export function assertInside(box: Box, frame: Box, message: string): void
 
 export function visibleBox(locator: Locator, message: string): Promise<EdgedBox>
-
-type BoxEdges = Pick<EdgedBox, 'x' | 'y' | 'right' | 'bottom'>
 
 export function boxesOverlap(first: BoxEdges, second: BoxEdges): boolean
 

@@ -1,5 +1,40 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 1er janvier 2027 — P08 et P09, contrats navigateur et 50 conversions
+
+Depuis `394fa3f15`, 50 conversions vérifiées sur le relais, hors production.
+G0 conserve 476 fichiers (374 tests, 57 outils, 35 sources et 10 prototypes).
+Aucun changement des 1 063 chemins gelés. Aucun envoi DeepSeek.
+Dernier pilote réel à 1/20. Les vagues restent suspendues sous 10/20.
+
+- Les contrats communs de native-journey, native-hero-sheet,
+  native-published-state et engine-bridge-fixture vivent dans des
+  .types.mts, réexportés par les déclarations. Le harnais compare le
+  brouillon fondé sur ces contrats au brouillon existant. Il vérifie le
+  code exécutable par rapport au JavaScript original, exige une baisse
+  des diagnostics pour chaque proposition et rejette tout nouveau
+  diagnostic extérieur. Les signatures surchargées restent présentes.
+  Les diagnostics des appelants sont recalculés après sélection.
+- Sur ces quatre fichiers seuls, avec les fichiers de types indexés,
+  les 32 appelants passent de 100 diagnostics à zéro. Les quatre
+  implémentations passent de 183 à 123. Le validateur après formatage
+  retrouve les mêmes 9, 30, 42 et 42 diagnostics. Aucun port accepté.
+  engine-bridge-fixture dépasse aussi 300 lignes utiles après formatage.
+  Le nouveau module du harnais est inscrit en couverture obligatoire.
+  Six tests et 100 % des lignes, branches (82), fonctions et instructions.
+- Démolition de campagne, contrôle des triplets numériques des commandes
+  CD avant lecture. Quatre assertions Node identiques, un succès et un
+  cas ignoré sur les deux versions faute de l’archive PAC. TypeScript
+  strict, lint, format, signaux, inventaire et commentaires vérifiés.
+  879 tests ciblés réussis dans 53 suites. Après ajustement de la
+  sélection, les six tests du module et sa couverture ont été rejoués.
+
+Prochaine étape, confirmer les diagnostics avec le préparateur lisant
+le commit, puis poursuivre les contrats et les conversions locales.
+Conserver les seuils et le lot groupé avant précontrôle et qualification
+sur le même SHA, Pages et Safari. Autorisation limitée aux références de
+couverture de pages.yml. Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, appelants et campagnes ERA
 
 Après `05d639152`, G0 conserve 477 fichiers, dont 375 tests, 57 outils,

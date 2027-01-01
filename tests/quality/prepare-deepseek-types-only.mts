@@ -170,17 +170,16 @@ function prepare(
     ? prepareBrowserDrafts(typed, options, project, errors, ROOT)
     : undefined
   const baseline = withConsumerDiagnostics(errors, consumers)
-  const residual = new Map(errors)
   const references = new Map(typed)
   for (const [path, draft] of drafts ?? []) {
     references.set(path, draft.source)
-    residual.set(path, [...draft.diagnostics])
   }
 
-  const remaining = withConsumerDiagnostics(residual, consumers)
   const prepared = drafts?.size
     ? virtualProject(references, options, consumers.keys())
     : project
+  const residual = drafts?.size ? compilerDiagnostics(prepared) : errors
+  const remaining = withConsumerDiagnostics(residual, consumers)
   const entries = []
   for (const [filename, source] of originals) {
     const target = filename.replace(/\.mjs$/u, '.mts')

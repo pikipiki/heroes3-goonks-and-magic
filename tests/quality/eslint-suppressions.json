@@ -1848,7 +1848,7 @@
       "count": 2
     }
   },
-  "tests/era-campaign-demolition.test.mjs": {
+  "tests/era-campaign-demolition.test.mts": {
     "id-length": {
       "count": 11
     }

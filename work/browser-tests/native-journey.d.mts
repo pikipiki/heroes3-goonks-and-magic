@@ -1,45 +1,23 @@
-import type { Locator, Page, ViewportSize } from 'playwright-core'
+import type { Locator } from 'playwright-core'
 import type {
   PublishedState,
   PublishedStateObserver,
 } from './native-published-state.mjs'
+import type {
+  JourneyWords,
+  JourneyOptions,
+  JourneyControls,
+  NativeJourney,
+  AdventureControls,
+} from './native-journey.types.mts'
 
-interface JourneyWords {
-  readonly adventure: string
-  readonly browse: RegExp
-  readonly more: RegExp
-  readonly start: string
-  readonly catalogue: string
-  readonly scene: string
-  readonly centre: string
-  readonly actions: string
-  readonly close: string
-  readonly menu: string
-  readonly settings: string
-  readonly oneClickMovement: string
-}
-
-interface JourneyOptions {
-  readonly origin?: string
-  readonly browserName?: string
-  readonly language?: string
-  readonly viewport?: ViewportSize
-  readonly scenario?: Uint8Array
-  readonly prepare?: (page: Page) => unknown
-}
-
-interface JourneyControls {
-  readonly page: Page
-  readonly words: JourneyWords
-}
-
-export interface NativeJourney extends JourneyControls {
-  readonly engine: PublishedStateObserver
-  readonly errors: readonly string[]
-  close(): Promise<void>
-}
-
-type AdventureControls = Pick<NativeJourney, 'page' | 'engine' | 'words'>
+export type {
+  JourneyWords,
+  JourneyOptions,
+  JourneyControls,
+  NativeJourney,
+  AdventureControls,
+} from './native-journey.types.mts'
 
 export const phrases: Readonly<Record<'en' | 'fr', JourneyWords>>
 

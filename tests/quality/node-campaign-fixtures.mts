@@ -228,7 +228,25 @@ const POINTS_PROOF = IDENTITY_PROOF.extend({
   reports: z.record(z.string(), CLASS_RUN.omit({ scenarios: true })),
 })
 
+const BUILDING_OPERATION = z.object({
+  code: z.string(),
+  args: z.tuple([REGISTER, REGISTER, REGISTER]).rest(REGISTER),
+})
+const BUILDING_COMMAND = z.object({
+  receiver: z.literal('CD'),
+  operations: z.array(BUILDING_OPERATION),
+})
+const OTHER_INITIALIZER = z.object({
+  receiver: z.enum(['IF', 'VR', 'UN', 'OW', 'OB', 'TM', 'HO']),
+})
+const DEMOLITION_PROGRAM = z.object({
+  initializers: z.array(
+    z.discriminatedUnion('receiver', [BUILDING_COMMAND, OTHER_INITIALIZER]),
+  ),
+})
+
 export const CAMPAIGN_FIXTURES = {
+  demolitionProgram: DEMOLITION_PROGRAM,
   structuredProgram: STRUCTURED_PROGRAM,
   boundProgram: BOUND_PROGRAM,
   scriptTokens: z.tuple([z.unknown(), z.looseObject({})]).rest(z.unknown()),

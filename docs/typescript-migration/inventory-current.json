@@ -19555,6 +19555,17 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "tests/quality/deepseek-contract-drafts.mts": {
+    "control": "vitest",
+    "evidence": "Reprise des déclarations navigateur sans altérer le code exécuté ni introduire de diagnostic chez les appelants.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/deepseek-contract-drafts.test.mts": {
+    "evidence": "Contrats, surcharges et rejet des signatures incompatibles avant préparation DeepSeek.",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/deepseek-typescript-consumers.mts": {
     "control": "vitest",
     "evidence": "Rejet d’une signature de helper qui casse son appelant TypeScript, vérifié avec la couverture stricte.",
@@ -28543,6 +28554,23 @@
       "candidateSha256": "fd3cc3d5ea02193632f97fc5591bc8b91a24e20a267bcf2fc7a1b82cb5122682",
       "tests": 4,
       "assertionTraceSha256": "5856f07f605b2c65adafe9b47bb2f41296a94f1e3526bd38c35df753f38f165a"
+    }
+  },
+  "tests/era-campaign-demolition.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-campaign-demolition.test.mts."
+  },
+  "tests/era-campaign-demolition.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Un cas Node réussi et quatre assertions identiques. Le cas conditionné par l’archive PAC reste ignoré sur les deux versions.",
+    "javascriptPredecessor": "tests/era-campaign-demolition.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "4b167d2e42e4c912b545be9a33e12a0b8c08f19f87c003c14bf64ee5cf71b154",
+      "candidateSha256": "07a303fc317325536ba8298293021d1648a6a7985901b2335c2aaf1336fb86e0",
+      "tests": 1,
+      "assertionTraceSha256": "c9a64bd6fd14ff0326b35625c11dde096c1fa692787fba341e52caf80c6f3fc1"
     }
   }
 }

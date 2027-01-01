@@ -1,15 +1,7 @@
 import type { NativeJourney } from './native-journey.mjs'
+import type { NativeSpellbook } from './native-hero-sheet.types.mts'
 
-interface BookSpell {
-  readonly name: string
-  readonly enabled: boolean
-  readonly cost: number
-}
-
-interface NativeSpellbook {
-  readonly mana: number
-  readonly spells?: readonly BookSpell[]
-}
+export type { BookSpell, NativeSpellbook } from './native-hero-sheet.types.mts'
 
 export function openSpellbook(
   journey: NativeJourney,
