@@ -4,12 +4,12 @@ import fs from 'node:fs'
 import {
   SOURCE_DWELLING_FLAT_HEALTH as values,
   sourceDwellingFlatHealthRows,
-} from '../scripts/era-bridge/objects/source-dwelling-flat-health.mjs'
+} from './fixtures/era-gameplay/dwelling-health.mts'
 import { required } from '../src/browser/required-value.mts'
 import type {
   HealthRow,
   RankedHealth,
-} from '../scripts/era-bridge/objects/source-dwelling-flat-health.mjs'
+} from './fixtures/era-gameplay/dwelling-health.types.mts'
 // Mirror CCreatureHandler::loadStackExperience: numeric values emit cumulative
 // deltas at inclusive lower bounds; ERA booleans emit disjoint [first,upper).
 

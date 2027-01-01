@@ -4,6 +4,33 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, cache d’expérience et santé des demeures
+
+Étape avant P10, six dépendances historiques remplacées en deux lots.
+La carte `docs/typescript-migration/dependances-historiques.md` recense
+147 modules directement référencés par 157 consommateurs, soit 292 couples.
+Les treize expressions calculées restantes ont été examinées sur les
+chemins par défaut. Poursuivre les contrôles des commandes et sous-processus
+et les vérifications transitives. Aucune modification des 1 063 originaux.
+
+- Les deux suites Node actives chargent les modules stricts et leurs
+  contrats dans tests/fixtures/era-gameplay. Neuf tests réussis, mêmes
+  58 assertions dans le même ordre. Les reçus précédents sont conservés.
+  Comparaisons supplémentaires avec les archives sur 520 entrées pour
+  le cache à 14 emplacements et 15 pour les points de vie, aucun écart.
+- TypeScript strict, lint, format, signaux, inventaire et commentaires
+  validés. Rejeu complémentaire ERA de 76 tests dont 75 réussis et un
+  ignoré par sa condition d’origine. Aucun navigateur local.
+- G0 reste à 433 fichiers (339 tests, 50 outils, 34 sources, 10 prototypes).
+  Les 93 conversions depuis `394fa3f15` restent hors production. Reprendre
+  les contrats de créatures et les tests Node, puis la publication groupée.
+
+DeepSeek réservé aux fichiers presque finis, vagues suspendues à 1/20.
+Aucun nouvel envoi. Recrutement à reprendre après publication du correctif
+d’import. Navigateurs exclusivement sur GitHub Actions public. Autorisation
+limitée aux références de couverture dans pages.yml. Aucun déploiement du
+serveur du relais.
+
 ## 2 janvier 2027 — P08 et P09, dépendances actives envers les archives
 
 Étape approuvée avant P10. Suivre la carte des dépendances dans

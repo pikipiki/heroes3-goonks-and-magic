@@ -2,17 +2,19 @@
 
 ## État du 2 janvier 2027
 
-Le lot des quatre artefacts passe de 149 à 145 cibles historiques
-identifiées par chemins littéraux. Les imports calculés examinés ajoutent
-quatre autres cibles. Au total, 159 consommateurs référencent 149 modules
-historiques par 294 couples distincts. Deux couples ne concernent que
+Les six remplacements font passer de 149 à 143 le nombre de cibles
+historiques identifiées par chemins littéraux. Les imports calculés examinés ajoutent
+quatre autres cibles. Au total, 157 consommateurs référencent 147 modules
+historiques par 292 couples distincts. Deux couples ne concernent que
 des types. Ces compteurs recoupent les fichiers de G0 et ne s’ajoutent
 pas au nombre de conversions restantes.
 
 Les tests des artefacts 238, 253, 259 et 260 consomment maintenant
 `tests/fixtures/era-gameplay/artifact-bindings.mts`. Les autres imports
 de ces tests restent à traiter, dont le compilateur des artefacts.
-Les quatre modules d’origine restent dans les archives.
+Les tests du cache d’expérience et des points de vie des demeures
+utilisent `experience-cache.mts` et `dwelling-health.mts` dans le même
+répertoire. Les six modules d’origine restent dans les archives.
 
 ## Méthode de reprise
 
@@ -109,7 +111,6 @@ valeur sont comptés une seule fois.
 | `scripts/era-bridge/creatures/source-experience-defaults.mjs` | 1 | `tests/era-source-experience-defaults.test.mts` |
 | `scripts/era-bridge/creatures/source-sorceress316.mjs` | 1 | `tests/era-sorceress316.test.mts` |
 | `scripts/era-bridge/creatures/source-xp-admission.mjs` | 1 | `tests/era-source-xp-admission.test.mjs` |
-| `scripts/era-bridge/creatures/source-xp-cache14.mjs` | 1 | `tests/era-source-xp-cache14.test.mts` |
 | `scripts/era-bridge/creatures/source-xp-ledger.mjs` | 1 | `tests/era-source-xp-ledger.test.mjs` |
 | `scripts/era-bridge/creatures/source-xp-migration.mjs` | 1 | `tests/era-source-xp-admission.test.mjs` |
 | `scripts/era-bridge/creatures/source-xp-reviewed-rows.mjs` | 1 | `tests/era-source-xp-ledger.test.mjs` |
@@ -129,7 +130,6 @@ valeur sont comptés une seule fois.
 | `scripts/era-bridge/objects/native-proof-index.mjs` | 1 | `tests/era-native-proof-index.test.mjs` |
 | `scripts/era-bridge/objects/sound-assets.mjs` | 1 | `tests/era-bank-sound-assets.test.mjs` (calculé) |
 | `scripts/era-bridge/objects/source-dwelling-extra-services.mjs` | 1 | `tests/era-dwelling-extra-services.test.mts` |
-| `scripts/era-bridge/objects/source-dwelling-flat-health.mjs` | 1 | `tests/era-dwelling-flat-health.test.mts` |
 | `scripts/era-bridge/objects/source-dwelling-services.mjs` | 1 | `tests/era-dwelling-closure.test.mjs` |
 | `scripts/era-bridge/objects/source-recruitment-access.mjs` | 1 | `tests/era-source-recruitment-access.test.mjs` |
 | `scripts/era-bridge/objects/source-replacements.mjs` | 1 | `tests/era-object-replacements.test.mts` |
@@ -198,10 +198,17 @@ valeur sont comptés une seule fois.
 | `work/browser-tests/wog-temporary-battle-army-cases.mjs` | 1 | `work/browser-tests/wog-henchmen-native-e2e.mjs` |
 | `work/browser-tests/wog-town-banner-cases.mjs` | 1 | `work/browser-tests/wog-henchmen-native-e2e.mjs` |
 
-## Expressions à confirmer
+## Imports calculés examinés
 
-Ces expressions demandent une vérification des cibles possibles dans
-leur contexte. Elles ne constituent pas des dépendances historiques avérées.
+Pour les chemins par défaut du dépôt, ces treize expressions ne désignent
+aucun des 1 034 fichiers historiques. Les copies de hosting-bootstrap et
+les entrées web correspondent à des sorties de construction. Les deux
+chargements des tests de couverture lisent le dossier child-coverage-merge
+ou ses copies. Les contrats des outils visuels et des workers chargent
+des utilitaires actifs. Aucun fichier gelé dans work/browser-tests ne
+correspond au suffixe -screen-cases.mjs lu par tooling-graph. Les règles
+de couverture ciblent deux fichiers .mts. Refaire cette analyse en cas
+de nouvelle cible ou de changement des chemins de chargement.
 
 | Consommateur | Expression |
 | --- | --- |

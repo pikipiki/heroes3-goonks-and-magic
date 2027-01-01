@@ -3,12 +3,12 @@ import assert from 'node:assert/strict'
 import {
   simulateSourceXpCache14,
   sourceXpFindSlot,
-} from '../scripts/era-bridge/creatures/source-xp-cache14.mjs'
+} from './fixtures/era-gameplay/experience-cache.mts'
 import { required } from '../src/browser/required-value.mts'
 import type {
   ExperienceRow,
   Slot,
-} from '../scripts/era-bridge/creatures/source-xp-cache14.mjs'
+} from './fixtures/era-gameplay/experience-cache.types.mts'
 
 const r = (
     creature: number,

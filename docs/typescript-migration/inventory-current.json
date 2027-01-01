@@ -27769,6 +27769,12 @@
       "candidateSha256": "7bbccdd16f682bea318390c5dee2ea273124a6b76359e4c58f5716597840c852",
       "tests": 8,
       "assertionTraceSha256": "017d5dcd5337994efa9997f7dd98ec5d2564b8ea0c812f648f999cadaa244923"
+    },
+    "fixtureReplay": {
+      "originalSha256": "7bbccdd16f682bea318390c5dee2ea273124a6b76359e4c58f5716597840c852",
+      "candidateSha256": "a9a1a1ca62bb8559dea951f1b9429ccc597931bad40c2fca4369b1b7721aed11",
+      "tests": 8,
+      "assertionTraceSha256": "b1909cdcae19ddc3d29349eab910853eddc80bb960685509bc0fbe9af5f8bb97"
     }
   },
   "tests/era-dwelling-extra-services.test.mjs": {
@@ -27866,6 +27872,12 @@
       "candidateSha256": "a29d566164308089aea090fb20c0a54f6677222cefd00177df10c0a66555cc03",
       "tests": 1,
       "assertionTraceSha256": "4756197349c985dab758c86a2197fd150024363f741f9d6fc33eca91aae78da8"
+    },
+    "fixtureReplay": {
+      "originalSha256": "a29d566164308089aea090fb20c0a54f6677222cefd00177df10c0a66555cc03",
+      "candidateSha256": "40c1a40fbec748d6d9c1ac41bd405a13bfeeb9f013d1aea03a40748997992a36",
+      "tests": 1,
+      "assertionTraceSha256": "d56f2cb81bc95ca0d9de11c661c9ea4a6a4ade84d83fd8c93fd08d026547241c"
     }
   },
   "tests/quality/migration-guard-indexed-sum.test.mts": {
@@ -29083,5 +29095,15 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Contrats des artefacts 238, 253, 259 et 260. Quatre suites Node et 42 assertions identiques aux validateurs archivés."
+  },
+  "tests/fixtures/era-gameplay/experience-cache.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/era-source-xp-cache14.test.mts, 8 cas et 20 assertions dans le même ordre après substitution du module historique."
+  },
+  "tests/fixtures/era-gameplay/dwelling-health.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "tests/era-dwelling-flat-health.test.mts, 1 cas et 38 assertions dans le même ordre après substitution du module historique."
   }
 }
