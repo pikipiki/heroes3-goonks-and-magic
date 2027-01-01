@@ -4,7 +4,35 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 1er janvier 2027 — P08, fichiers locaux et cinq parcours de ville
 
+Depuis `fe57ef651`, cinq conversions supplémentaires. G0 local passe à
+508 fichiers actifs, dont 401 tests, 61 outils, 36 sources et 10 prototypes.
+Les 18 ports depuis `394fa3f15` attendent la qualification et la publication
+groupées. Les 1 063 fichiers gelés restent intacts.
+
+- Partage des fichiers locaux, 5 tests Node et 30 assertions, même rapport
+  TAP hors temps. Contrôles C++, 4 tests Vitest et 19 assertions identiques
+  par cas. Les déclarations décrivent les quatre exports existants.
+- Le validateur contrôle les chemins indexés avant lecture des inodes et
+  la capture des nombres dans les traces. Couverture ciblée du module des
+  clés, 137 lignes et 174 branches sur 174, six fonctions couvertes.
+- Trois réponses archivées de DeepSeek corrigées localement grâce au
+  contrat JSON commun et aux gardes sur les captures. Aucun nouvel envoi.
+  Le résultat du pilote reste 1/20, sous le seuil de reprise de 10/20.
+- Classement, guilde, calendrier, démolition et transfert de troupes,
+  76 exécutions par version, 808 assertions Playwright et 235 Node.
+  Les 152 PNG et les rapports sont identiques avant et après. Le transfert
+  conserve les six combinaisons d’origine, sans Chromium français.
+  Archive de démolition vérifiée par le script d’attestation. Les chemins
+  G2 restent disponibles après deux constructions successives.
+- Inventaire et contrôle des références verts. Les libellés de commandes
+  shell restent bloqués par la règle des ordres moteur dans les suites
+  Pages et pré-commit. Aucune règle modifiée pour les accepter.
+
+Suite, réutiliser les contrats de capture sur les autres parcours G2.
+Maintenir les contrôles de publication, la séparation de la 3D et
+l’interdiction de déployer le serveur du relais.
 
 ## 1er janvier 2027 — P08, contrôles mobiles et échanges
 

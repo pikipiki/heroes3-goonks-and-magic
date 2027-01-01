@@ -53,3 +53,6 @@ work/toolchain/
 /work/browser-tests/qualify-sprite-outline.mjs
 /work/browser-tests/town-portrait-compare.mjs
 /work/browser-tests/qualify-storage-navigation.mjs
+/work/browser-tests/qualify-city-scenes.mjs
+/work/browser-tests/qualify-cave-demolition.mjs
+/work/browser-tests/qualify-town-transfer.mjs

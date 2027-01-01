@@ -12598,10 +12598,17 @@
     "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
     "javascriptPredecessor": "tests/quality/cpp-comment-scan.test.mjs"
   },
-  "tests/quality/cpp-quality-checks.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+  "tests/quality/cpp-quality-checks.test.mts": {
+    "evidence": "Vitest, 4 cas et 19 assertions. Noms et nombres d’assertions identiques par cas avant et après le port.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/cpp-quality-checks.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "0798cc55fefd608b8e2e9e8a3017ef5488e89229dd5374943f1a1f733b0d4174",
+      "candidateSha256": "ede89d985b75b62f06446cb5fe7b92cb9f1a6542cf90bf04d028ef42298a856a",
+      "tests": 4,
+      "assertionTraceSha256": "3e40d089efe607fb25cd6002bff04d0df812f7bce19e6562525c062ef555683a"
+    }
   },
   "tests/quality/creature-ability-key.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -17125,26 +17132,40 @@
     "role": "active_test"
   },
   "work/browser-tests/qualify-cave-demolition-action.mts": {
-    "evidence": "work/browser-tests/qualify-cave-demolition.mjs (import); classification evidence, execution proof separate",
+    "evidence": "work/browser-tests/qualify-cave-demolition.mts (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/qualify-cave-demolition-action.mjs"
   },
-  "work/browser-tests/qualify-cave-demolition.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/qualify-cave-demolition.mts": {
+    "evidence": "G2 via build:ui, 16 exécutions, 320 assertions Playwright et 42 Node. Les 48 PNG sont identiques avant et après conversion.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/qualify-cave-demolition.mjs",
+    "guardedReplay": {
+      "originalSha256": "260518ac789f54d5d59b37d89e589687656c9015a5575f0eb9f1dcdc71adf8d5",
+      "candidateSha256": "da629ffc8fc5c64655f76985893573c777a59976a56bf1be6e4d0ee2287c3b21",
+      "tests": 16,
+      "assertionTraceSha256": "843a3e87dea2e50dead363a091bf2736e7538e7c16a296396a483caf76594550"
+    }
   },
   "work/browser-tests/qualify-city-scene-actions.mts": {
-    "evidence": "work/browser-tests/qualify-city-scenes.mjs (import); classification evidence, execution proof separate",
+    "evidence": "work/browser-tests/qualify-city-scenes.mts (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/qualify-city-scene-actions.mjs"
   },
-  "work/browser-tests/qualify-city-scenes.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/qualify-city-scenes.mts": {
+    "evidence": "G2 via build:ui, 48 exécutions, 320 assertions Playwright et 161 Node. Les 80 PNG sont identiques avant et après conversion.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/qualify-city-scenes.mjs",
+    "guardedReplay": {
+      "originalSha256": "0a766156d4ba684c698f7eb7c95e06e0235e8b8580a5646f6051e7aa7f993a25",
+      "candidateSha256": "9babf9cd6e502c6d9cc8a46592fb5f79e417ee7f5b8a2ecf58a83aa0f78ec69b",
+      "tests": 48,
+      "assertionTraceSha256": "959b72befb2587a2f0c2fe83428479cc1e92f09eb31462b2d2c644143fbd59e6"
+    }
   },
   "work/browser-tests/qualify-commander-states.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
@@ -17212,15 +17233,22 @@
     "role": "active_test"
   },
   "work/browser-tests/qualify-town-transfer-action.mts": {
-    "evidence": "work/browser-tests/qualify-town-transfer.mjs (import); classification evidence, execution proof separate",
+    "evidence": "work/browser-tests/qualify-town-transfer.mts (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/qualify-town-transfer-action.mjs"
   },
-  "work/browser-tests/qualify-town-transfer.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/qualify-town-transfer.mts": {
+    "evidence": "G2 via build:ui, 12 exécutions, 168 assertions Playwright et 32 Node. Les 24 PNG sont identiques avant et après conversion.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/qualify-town-transfer.mjs",
+    "guardedReplay": {
+      "originalSha256": "da3633cfba00b40de645c2469f9d5cc69e5ce1744dffcc3aa1be1989f121fabc",
+      "candidateSha256": "4249247687ac56cff37d87f10a5a36cf7e3d48ff989773865c0beea231324ee1",
+      "tests": 12,
+      "assertionTraceSha256": "9f2f7ccea4dc21be6c7f3e4749a2f5e9796a6db467ac0aed64e06db6e1d957c5"
+    }
   },
   "work/browser-tests/quick-battle-steps.mjs": {
     "evidence": "work/browser-tests/battle-replay-native-e2e.mjs (import); classification evidence, execution proof separate",
@@ -27564,7 +27592,7 @@
     "role": "active_tool",
     "owner": "quality",
     "control": "native",
-    "evidence": "Vérifie la garde de réponse nulle avant la lecture du service worker dans le test hors ligne."
+    "evidence": "Contrôle les gardes des rappels de test pour la réponse hors ligne et pour la capture numérique des traces de compilation."
   },
   "tests/quality/migration-guard-reload.test.mts": {
     "role": "active_test",
@@ -28128,5 +28156,42 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Vérifie la lecture unique du champ numérique avant l’assertion et refuse les changements de valeur, de fonction ou d’ordre."
+  },
+  "tests/local-test-assets.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Rejeu Node avant et après conversion vers tests/local-test-assets.test.mts."
+  },
+  "tests/local-test-assets.test.mts": {
+    "evidence": "Rejeu Node, 5 cas réussis et 30 assertions identiques par méthode.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/local-test-assets.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "179629e0a0bc0bf6520cecd7bb83eb753a832f2debe2250991a019d851b4433b",
+      "candidateSha256": "610c0a205889fcc4c125b79a418a4389d430ab593e762544e42832299d7fc63d",
+      "tests": 5,
+      "assertionTraceSha256": "6d40dfae047a5b7ab934d5df95b204fe8676c8d4b1430a4e562df73eb824598f"
+    }
+  },
+  "tests/quality/migration-guard-file-identity.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest vérifie le chemin indexé et le maintien de la comparaison des numéros d’inode."
+  },
+  "tests/quality/migration-guard-capture.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest contrôle les captures de nombres dans les traces de compilation et refuse les changements de comparaison."
+  },
+  "work/browser-tests/qualify-town-fixture.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Contrats JSON des parcours de ville et de démolition, contrôlés par les témoins G2 et les cas de refus Vitest."
+  },
+  "tests/quality/migration-guard-town.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest refuse une commande altérée, un lecteur inattendu ou des données de ville invalides."
   }
 }

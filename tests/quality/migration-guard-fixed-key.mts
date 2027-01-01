@@ -1,3 +1,4 @@
+import { fileIdentityField } from './migration-file-reader.mts'
 import typescript from 'typescript'
 import { sameErasedModule } from './check-erased-module.mts'
 import {
@@ -296,4 +297,41 @@ export function checksIndexedSum(
     typescript.isIdentifier(lookup.expression) &&
     typescript.isIdentifier(lookup.argumentExpression)
   )
+}
+
+export function checksFileIdentity(
+  guard: Node,
+  insideAssertion: (node: Node) => boolean,
+): boolean {
+  const field = fileIdentityField(guard)
+  if (!field) {
+    return false
+  }
+
+  const root = guard.getSourceFile()
+  const comparison = field.parent
+  if (field.name.text !== 'ino' || !typescript.isCallExpression(comparison)) {
+    return false
+  }
+
+  const direct =
+    comparison.arguments.length === 2 && comparison.arguments.includes(field)
+  if (!direct || typescript.isOptionalChain(comparison)) {
+    return false
+  }
+
+  const statement = comparison.parent
+  if (
+    !typescript.isExpressionStatement(statement) ||
+    insideAssertion(statement)
+  ) {
+    return false
+  }
+
+  const method = comparison.expression.getText(root)
+  if (method !== 'assert.equal' && method !== 'assert.notEqual') {
+    return false
+  }
+
+  return importedNodeAssert(root)
 }

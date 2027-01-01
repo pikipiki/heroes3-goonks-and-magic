@@ -1,6 +1,10 @@
 import typescript from 'typescript'
 
-import { identifiers, usesOnlyMethods } from './migration-guard-imports.mts'
+import {
+  identifiers,
+  trustedDefaultImport,
+  usesOnlyMethods,
+} from './migration-guard-imports.mts'
 
 import type { CallExpression, Identifier, Node, SourceFile } from 'typescript'
 
@@ -84,36 +88,6 @@ function readsRelativeResource(path: Node, input: string): boolean {
     resource.operatorToken.kind === typescript.SyntaxKind.PlusToken &&
     resource.right.getText() === input
   )
-}
-
-function fileSystemImport(root: SourceFile): boolean {
-  const imports = root.statements.filter(typescript.isImportDeclaration)
-  const fileSystem = imports.find(
-    (entry) => entry.importClause?.name?.text === 'fs',
-  )
-  const path = fileSystem?.moduleSpecifier
-  const literalPath = path && typescript.isStringLiteral(path)
-  if (!literalPath || path.text !== 'node:fs') {
-    return false
-  }
-
-  return identifiers(root, 'fs').every((name) => {
-    if (name === fileSystem.importClause?.name) {
-      return true
-    }
-
-    const member = name.parent
-    if (
-      !typescript.isPropertyAccessExpression(member) ||
-      member.expression !== name
-    ) {
-      return false
-    }
-
-    const call = member.parent
-
-    return typescript.isCallExpression(call) && call.expression === member
-  })
 }
 
 function directParser(name: Identifier): boolean {
@@ -257,7 +231,7 @@ export function readsJsonFile(call: CallExpression): boolean {
   }
 
   const root = call.getSourceFile()
-  if (!fileSystemImport(root) || !usesNativeJson(root)) {
+  if (!trustedDefaultImport(root, 'fs', 'node:fs') || !usesNativeJson(root)) {
     return false
   }
 
@@ -313,4 +287,67 @@ export function readsMergedRecords(call: CallExpression): boolean {
       'hasOwn',
     ])
   )
+}
+
+function indexedPath(value: Node): boolean {
+  if (
+    !typescript.isElementAccessExpression(value) ||
+    typescript.isOptionalChain(value)
+  ) {
+    return false
+  }
+
+  if (!typescript.isIdentifier(value.expression)) {
+    return false
+  }
+
+  const index = value.argumentExpression
+  if (typescript.isIdentifier(index) || typescript.isNumericLiteral(index)) {
+    return true
+  }
+
+  if (!typescript.isBinaryExpression(index)) {
+    return false
+  }
+
+  const offset = index.operatorToken.kind === typescript.SyntaxKind.PlusToken
+  const fixed =
+    typescript.isIdentifier(index.left) &&
+    typescript.isNumericLiteral(index.right)
+
+  return offset && fixed
+}
+
+export function fileIdentityField(
+  guard: Node,
+): typescript.PropertyAccessExpression | undefined {
+  if (!typescript.isCallExpression(guard)) {
+    return undefined
+  }
+
+  const [value] = guard.arguments
+  if (!value || !indexedPath(value)) {
+    return undefined
+  }
+
+  const read = guard.parent
+  if (!typescript.isCallExpression(read) || typescript.isOptionalChain(read)) {
+    return undefined
+  }
+
+  const root = guard.getSourceFile()
+  const singlePath = read.arguments.length === 1 && read.arguments[0] === guard
+  if (!singlePath || read.expression.getText(root) !== 'fs.statSync') {
+    return undefined
+  }
+
+  const field = read.parent
+  if (
+    !typescript.isPropertyAccessExpression(field) ||
+    typescript.isOptionalChain(field)
+  ) {
+    return undefined
+  }
+
+  return trustedDefaultImport(root, 'fs', 'node:fs') ? field : undefined
 }

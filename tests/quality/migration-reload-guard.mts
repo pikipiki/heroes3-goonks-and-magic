@@ -1,6 +1,10 @@
 import typescript from 'typescript'
 
-import { importedNodeAssert } from './migration-guard-imports.mts'
+import { sameErasedModule } from './check-erased-module.mts'
+import {
+  importedNodeAssert,
+  trustedNamedImport,
+} from './migration-guard-imports.mts'
 
 import type { IfStatement, Node } from 'typescript'
 
@@ -81,4 +85,101 @@ export function checksReloadResponse(
   const trusted = importedNodeAssert(guard.getSourceFile())
 
   return preservesRead && trusted && standaloneRetry(block, insideAssertion)
+}
+
+function captureReader(guard: Node): typescript.ArrowFunction | undefined {
+  if (!typescript.isCallExpression(guard)) {
+    return undefined
+  }
+
+  const result = guard.parent
+  if (
+    !typescript.isElementAccessExpression(result) ||
+    typescript.isOptionalChain(result)
+  ) {
+    return undefined
+  }
+
+  const direct =
+    result.expression === guard &&
+    typescript.isNumericLiteral(result.argumentExpression)
+  const callback = result.parent
+  if (!direct || !typescript.isArrowFunction(callback)) {
+    return undefined
+  }
+
+  const [parameter] = callback.parameters
+  const [match] = guard.arguments
+  if (!match || !typescript.isCallExpression(match)) {
+    return undefined
+  }
+
+  const [pattern] = match.arguments
+  if (!pattern || !typescript.isRegularExpressionLiteral(pattern)) {
+    return undefined
+  }
+
+  if (!parameter || !typescript.isIdentifier(parameter.name)) {
+    return undefined
+  }
+
+  const name = parameter.name.getText()
+  const lookup = name + '[0].match(' + pattern.getText() + ')'
+  const exact = sameErasedModule(lookup, match.getText())
+  const plain = '(' + name + ') => ' + result.getText()
+
+  const directCapture = exact && sameErasedModule(plain, callback.getText())
+
+  return directCapture ? callback : undefined
+}
+
+export function checksMappedCapture(
+  guard: Node,
+  insideAssertion: (node: Node) => boolean,
+): boolean {
+  const callback = captureReader(guard)
+  if (!callback || !typescript.isCallExpression(callback.parent)) {
+    return false
+  }
+
+  const mapping = callback.parent
+  const method = mapping.expression
+  if (!typescript.isPropertyAccessExpression(method)) {
+    return false
+  }
+
+  const receiver = method.expression.getText()
+  if (!/^[a-zA-Z_$][\w$]*\.log\.mock\.calls$/u.test(receiver)) {
+    return false
+  }
+
+  const statement = typescript.findAncestor(
+    mapping,
+    typescript.isExpressionStatement,
+  )
+  if (!statement || insideAssertion(statement)) {
+    return false
+  }
+
+  const comparison = statement.expression
+  if (!typescript.isCallExpression(comparison)) {
+    return false
+  }
+
+  const [expected] = comparison.arguments
+  if (!expected || !typescript.isArrayLiteralExpression(expected)) {
+    return false
+  }
+
+  const plain =
+    'expect(' +
+    receiver +
+    '.map(' +
+    callback.getText() +
+    ')).toEqual(' +
+    expected.getText() +
+    ')'
+  const trusted = trustedNamedImport(guard.getSourceFile(), 'expect', 'vitest')
+
+  return trusted && sameErasedModule(plain, comparison.getText())
 }

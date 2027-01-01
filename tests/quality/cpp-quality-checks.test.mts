@@ -1,12 +1,16 @@
+import { required } from '../../src/browser/required-value.mts'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 
-const runner = vi.hoisted(() => ({ calls: [] }))
+const runner = vi.hoisted((): { calls: [string, string[]][] } => ({
+  calls: [],
+}))
 
 vi.mock('node:child_process', () => ({
-  execFileSync: (file, args) => runner.calls.push([file, args]),
+  execFileSync: (file: string, args: string[]) =>
+    runner.calls.push([file, args]),
 }))
 
 const {
@@ -16,9 +20,9 @@ const {
   runStandaloneSanitizerTests,
 } = await import('../../scripts/cpp-quality-checks.mjs')
 
-let workspace
+let workspace: string
 
-const write = (relative, text = '') => {
+const write = (relative: string, text = '') => {
   const target = path.join(workspace, relative)
 
   mkdirSync(path.dirname(target), { recursive: true })
@@ -27,9 +31,12 @@ const write = (relative, text = '') => {
   return target
 }
 
-const folder = (relative) => path.join(workspace, relative)
+const folder = (relative: string) => path.join(workspace, relative)
 
-const logger = () => ({ log: vi.fn(), error: vi.fn() })
+const logger = () => ({
+  log: vi.fn<(message: string) => void>(),
+  error: vi.fn<(message: string) => void>(),
+})
 
 beforeEach(() => {
   workspace = mkdtempSync(path.join(tmpdir(), 'goonk-cpp-test-'))
@@ -81,6 +88,11 @@ it('reports header include cycles once and ignores unknown headers', () => {
   const cycles = findIncludeCycles([folder('lib')])
 
   expect(cycles).toHaveLength(1)
+
+  if (cycles[0] === undefined) {
+    throw new Error('Missing call')
+  }
+
   expect(cycles[0].map((item) => path.basename(item))).toEqual([
     'first.h',
     'second.h',
@@ -94,19 +106,36 @@ it('compiles and runs every standalone test with the sanitizers', () => {
   write('test/helper.cpp')
 
   expect(runStandaloneSanitizerTests(folder('test'), 'g++')).toBe(1)
+
+  if (runner.calls[0] === undefined) {
+    throw new Error('Missing call')
+  }
+
   expect(runner.calls[0][0]).toBe('g++')
   expect(runner.calls[0][1]).toContain('-fsanitize=address,undefined')
+
+  if (runner.calls[1] === undefined) {
+    throw new Error('Missing call')
+  }
+
   expect(path.basename(runner.calls[1][0])).toBe('RulesStandalone')
 
   vi.stubEnv('CXX', 'clang++-18')
   runStandaloneSanitizerTests(folder('test'))
+
+  if (runner.calls[2] === undefined) {
+    throw new Error('Missing call')
+  }
 
   expect(runner.calls[2][0]).toBe('clang++-18')
 
   vi.stubEnv('CXX', '')
 
   expect(runStandaloneSanitizerTests()).toBeGreaterThan(0)
-  expect(runner.calls.at(-2)[0]).toBe('clang++')
+
+  const compilerCall = required(runner.calls.at(-2), 'compiler')
+
+  expect(compilerCall[0]).toBe('clang++')
 })
 
 it('runs the gate and stops on the first failing check', () => {
@@ -119,6 +148,11 @@ it('runs the gate and stops on the first failing check', () => {
   const dirty = logger()
 
   expect(runCppQualityGate([], dirty, { roots: [folder('dirty')] })).toBe(1)
+
+  if (dirty.error.mock.calls[0] === undefined) {
+    throw new Error('Missing call')
+  }
+
   expect(dirty.error.mock.calls[0][0]).toMatch(
     /^Forbidden NOLINT annotations:\n.*rules\.h:1$/,
   )
@@ -131,6 +165,11 @@ it('runs the gate and stops on the first failing check', () => {
       headerRoots: [folder('loop')],
     }),
   ).toBe(1)
+
+  if (looping.error.mock.calls[0] === undefined) {
+    throw new Error('Missing call')
+  }
+
   expect(looping.error.mock.calls[0][0]).toMatch(
     /^Header include cycles detected:\n.*one\.h -> .*two\.h -> .*one\.h$/,
   )
@@ -145,6 +184,9 @@ it('runs the gate and stops on the first failing check', () => {
   expect(runCppQualityGate([], clean, options)).toBe(0)
   expect(runCppQualityGate(['--run-standalone'], clean, options)).toBe(0)
   expect(
-    clean.log.mock.calls.map((call) => call[0].match(/(\d+) standalone/)[1]),
+    clean.log.mock.calls.map(
+      (call) =>
+        required(call[0].match(/(\d+) standalone/), 'standalone count')[1],
+    ),
   ).toEqual(['0', '1'])
 })

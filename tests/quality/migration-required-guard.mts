@@ -1,4 +1,5 @@
 import {
+  checksFileIdentity,
   checksIndexedSum,
   checksListenerCall,
 } from './migration-guard-fixed-key.mts'
@@ -7,7 +8,8 @@ import {
   guardedPanelEdits,
 } from './migration-guard-imports.mts'
 import typescript from 'typescript'
-import { parsedFixture } from './migration-json-reader.mts'
+import { checksMappedCapture } from './migration-reload-guard.mts'
+import { parsedFixture, townFixture } from './migration-json-reader.mts'
 import { guardAliasEdits } from './migration-guard-aliases.mts'
 
 import type { ImportDeclaration, Node, SourceFile } from 'typescript'
@@ -200,7 +202,9 @@ function requiredValueEdits(
     (node) =>
       insideAssertion(node) &&
       !checksListenerCall(node, insideAssertion) &&
-      !checksIndexedSum(node, insideAssertion),
+      !checksIndexedSum(node, insideAssertion) &&
+      !checksFileIdentity(node, insideAssertion) &&
+      !checksMappedCapture(node, insideAssertion),
   )
   if (calls.length === 0) {
     return []
@@ -244,7 +248,18 @@ function requiredValueEdits(
   return [strip, ...inlined, ...panels]
 }
 
+const TOWN_FIXTURE = './qualify-town-fixture.mts'
+const TOWN_TESTS = new Set([
+  'work/browser-tests/qualify-city-scenes.mts',
+  'work/browser-tests/qualify-town-transfer.mts',
+  'work/browser-tests/qualify-cave-demolition.mts',
+])
+
 function fixtureModule(target: string): string | undefined {
+  if (TOWN_TESTS.has(target)) {
+    return TOWN_FIXTURE
+  }
+
   if (ROOT_NODE_TEST.test(target)) {
     return './quality/node-fixture.mts'
   }
@@ -285,7 +300,8 @@ function fixtureEdits(
     FIXTURE_GUARD,
     insideAssertion,
   )
-  if (!calls.length || !calls.every(parsedFixture)) {
+  const validate = modulePath === TOWN_FIXTURE ? townFixture : parsedFixture
+  if (!calls.length || !calls.every(validate)) {
     return []
   }
 

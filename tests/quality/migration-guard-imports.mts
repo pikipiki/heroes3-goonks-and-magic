@@ -89,7 +89,15 @@ export function trustedNamedImport(
 }
 
 export function importedNodeAssert(root: SourceFile): boolean {
-  const names = identifiers(root, 'assert')
+  return trustedDefaultImport(root, 'assert', 'node:assert/strict')
+}
+
+export function trustedDefaultImport(
+  root: SourceFile,
+  symbol: string,
+  moduleName: string,
+): boolean {
+  const names = identifiers(root, symbol)
   const bindings = names.filter((name) =>
     typescript.isImportClause(name.parent),
   )
@@ -105,7 +113,7 @@ export function importedNodeAssert(root: SourceFile): boolean {
 
   const path = clause.parent.moduleSpecifier
   const strictModule =
-    typescript.isStringLiteral(path) && path.text === 'node:assert/strict'
+    typescript.isStringLiteral(path) && path.text === moduleName
   if (clause.isTypeOnly || !strictModule) {
     return false
   }
@@ -119,7 +127,9 @@ export function importedNodeAssert(root: SourceFile): boolean {
     const directCall =
       typescript.isCallExpression(parent) && parent.expression === name
 
-    return directCall || usesTrustedMember(name)
+    const assertion = symbol === 'assert' && directCall
+
+    return assertion || usesTrustedMember(name)
   })
 }
 

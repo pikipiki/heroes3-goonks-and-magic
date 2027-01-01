@@ -1,4 +1,5 @@
 import typescript from 'typescript'
+import { sameErasedModule } from './check-erased-module.mts'
 import {
   identifiers,
   trustedNamedImport,
@@ -289,4 +290,19 @@ export function parsedFixture(call: RequiredCall): boolean {
   }
 
   return readsJsonData(value)
+}
+
+export function townFixture(call: RequiredCall): boolean {
+  const [input, name] = call.arguments
+  const source = input.getText()
+  if (name.text === 'demolition') {
+    return sameErasedModule(
+      "JSON.parse(await readFile(nativePath, 'utf8'))",
+      source,
+    )
+  }
+
+  const command = name.text === 'turn' || name.text === 'command'
+
+  return command && sameErasedModule('route.request().postDataJSON()', source)
 }

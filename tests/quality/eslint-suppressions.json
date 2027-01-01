@@ -2785,7 +2785,7 @@
       "count": 35
     }
   },
-  "tests/local-test-assets.test.mjs": {
+  "tests/local-test-assets.test.mts": {
     "id-length": {
       "count": 15
     }

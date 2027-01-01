@@ -776,6 +776,9 @@
       "script": "qualify-city-scenes",
       "argument": "rankings-two",
       "sources": [
+        "scripts/build-ui-cli.mts",
+        "work/browser-tests/qualify-city-scenes.mts",
+        "work/browser-tests/qualify-town-fixture.mts",
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",
@@ -792,6 +795,9 @@
       "script": "qualify-city-scenes",
       "argument": "mage-open-shelves",
       "sources": [
+        "scripts/build-ui-cli.mts",
+        "work/browser-tests/qualify-city-scenes.mts",
+        "work/browser-tests/qualify-town-fixture.mts",
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",
@@ -808,6 +814,9 @@
       "script": "qualify-city-scenes",
       "argument": "calendar-rollover",
       "sources": [
+        "scripts/build-ui-cli.mts",
+        "work/browser-tests/qualify-city-scenes.mts",
+        "work/browser-tests/qualify-town-fixture.mts",
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",
@@ -834,6 +843,10 @@
       "name": "town-transfer",
       "script": "qualify-town-transfer",
       "sources": [
+        "scripts/build-ui-cli.mts",
+        "work/browser-tests/qualify-town-transfer.mts",
+        "work/browser-tests/qualify-screen-capture.types.mts",
+        "work/browser-tests/qualify-town-fixture.mts",
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",
@@ -1033,6 +1046,9 @@
       "name": "cave-demolition",
       "script": "qualify-cave-demolition",
       "sources": [
+        "scripts/build-ui-cli.mts",
+        "work/browser-tests/qualify-cave-demolition.mts",
+        "work/browser-tests/qualify-town-fixture.mts",
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",
