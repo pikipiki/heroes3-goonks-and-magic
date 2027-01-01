@@ -1,3 +1,4 @@
+import { requireFixture } from '../../work/browser-tests/file-response-fixture.mts'
 import { mkdir, rm, writeFile } from 'node:fs/promises'
 import { extname, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -6,6 +7,7 @@ import { PNG } from 'pngjs'
 import { compareStorybookPixels } from './storybook-pixels.mts'
 import { visualExitCode } from './visual-changes.mts'
 import { launchForCapture } from '../../work/browser-tests/stable-capture.mts'
+import type { Browser, Page } from 'playwright'
 
 const storybook = fileURLToPath(new URL('./storybook-static', import.meta.url))
 const origin = 'http://storybook.test'
@@ -15,7 +17,10 @@ const formats = [
   { width: 820, height: 1180 },
   { width: 1180, height: 820 },
 ]
-const stories = [
+const stories: readonly (
+  | { id: string; name: string; ready: 'spinbutton'; trigger?: never }
+  | { id: string; name: string; trigger: 'Recruter' | 'Recruit'; ready?: never }
+)[] = [
   {
     id: 'recrutement-quantité--stock-disponible',
     name: 'quantite-fr',
@@ -42,7 +47,7 @@ const stories = [
     trigger: 'Recruit',
   },
 ]
-const contentTypes = {
+const contentTypes: Partial<Record<string, string>> = {
   '.html': 'text/html',
   '.json': 'application/json',
   '.js': 'text/javascript',
@@ -53,14 +58,18 @@ const contentTypes = {
   '.woff2': 'font/woff2',
 }
 
-async function openCapturePage(browser, directory, viewport) {
+async function openCapturePage(
+  browser: Browser,
+  directory: string,
+  viewport: (typeof formats)[number],
+): Promise<{ page: Page; failures: string[] }> {
   const page = await browser.newPage({
     viewport,
     deviceScaleFactor: 1,
     reducedMotion: 'reduce',
     colorScheme: 'dark',
   })
-  const failures = []
+  const failures: string[] = []
   page.on('pageerror', (error) => failures.push(error.message))
   page.on('response', (response) => {
     if (response.status() >= 400)
@@ -71,21 +80,46 @@ async function openCapturePage(browser, directory, viewport) {
     const file = resolve(directory, '.' + decodeURIComponent(url.pathname))
     if (url.origin !== origin || !file.startsWith(directory + sep))
       return route.abort()
+
     try {
-      await route.fulfill({
-        path: file,
-        contentType: contentTypes[extname(file)],
-      })
+      await route.fulfill(
+        requireFixture(
+          {
+            path: file,
+            contentType: contentTypes[extname(file)],
+          },
+          'file',
+        ),
+      )
     } catch (error) {
+      if (error === null || error === undefined) {
+        throw new TypeError(
+          `Cannot read properties of ${error} (reading 'code')`,
+        )
+      }
+
+      if (typeof error !== 'object' && typeof error !== 'function') {
+        throw error
+      }
+
+      if (!('code' in error)) {
+        throw error
+      }
+
       if (error.code !== 'ENOENT') throw error
+
       await route.fulfill({ status: 404 })
     }
   })
   page.setDefaultTimeout(7500)
+
   return { page, failures }
 }
 
-async function capture(page, story) {
+async function capture(
+  page: Page,
+  story: (typeof stories)[number],
+): Promise<Buffer> {
   const query = new URLSearchParams({
     id: story.id,
     viewMode: 'story',
@@ -99,14 +133,28 @@ async function capture(page, story) {
   } else {
     await page.getByRole(story.ready).waitFor()
   }
+
   await page.evaluate(async () => {
     await document.fonts.ready
     await Promise.all([...document.images].map((image) => image.decode()))
   })
+
   return page.screenshot({ animations: 'disabled', caret: 'hide' })
 }
 
-async function compareViewport(browser, browserName, viewport, directories) {
+async function compareViewport(
+  browser: Browser,
+  browserName: string,
+  viewport: (typeof formats)[number],
+  directories: { reference: string; current: string; output: string },
+): Promise<
+  {
+    browserName: string
+    viewport: (typeof formats)[number]
+    story: string
+    changedPixels: number
+  }[]
+> {
   const reference = await openCapturePage(
     browser,
     directories.reference,
@@ -120,6 +168,7 @@ async function compareViewport(browser, browserName, viewport, directories) {
       const actual = await capture(current.page, story)
       const failures = [...reference.failures, ...current.failures]
       if (failures.length) throw new Error(failures.join('\n'))
+
       const { changedPixels, diff } = compareStorybookPixels(expected, actual)
       const prefix = resolve(
         directories.output,
@@ -132,6 +181,7 @@ async function compareViewport(browser, browserName, viewport, directories) {
       if (changedPixels) await writeFile(diffFile, PNG.sync.write(diff))
       else await rm(diffFile, { force: true })
     }
+
     return results
   } finally {
     await Promise.all([reference.page.close(), current.page.close()])
@@ -145,6 +195,7 @@ if (!referenceDirectory || !outputDirectory) {
     'Usage: compare-storybook.mjs <reference build> <output> [current build]',
   )
 }
+
 const directories = {
   reference: resolve(referenceDirectory),
   current: resolve(currentDirectory),
@@ -164,6 +215,7 @@ for (const [browserName, engine] of Object.entries({ chromium, webkit })) {
     await browser.close()
   }
 }
+
 const failures = comparisons.filter(({ changedPixels }) => changedPixels > 0)
 await writeFile(
   resolve(directories.output, 'report.json'),

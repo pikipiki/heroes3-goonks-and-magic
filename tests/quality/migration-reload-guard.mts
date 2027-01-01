@@ -1,4 +1,5 @@
 import typescript from 'typescript'
+import { STORY_COMPARISON } from './migration-browser-guards.mts'
 
 import { sameErasedModule } from './check-erased-module.mts'
 import {
@@ -192,7 +193,20 @@ const FILE_FAILURE = `try {} catch (error) {
   return route.fulfill({ status: 404 })
 }`
 
-export function rethrowsFileError(value: typescript.Identifier): boolean {
+const STORY_FAILURE = `try {} catch (error) {
+  if (error === null || error === undefined) {
+    throw new TypeError(\`Cannot read properties of \${error} (reading 'code')\`)
+  }
+  if (typeof error !== 'object' && typeof error !== 'function') { throw error }
+  if (!('code' in error)) { throw error }
+  if (error.code !== 'ENOENT') throw error
+  await route.fulfill({ status: 404 })
+}`
+
+export function rethrowsFileError(
+  value: typescript.Expression,
+  target: string,
+): boolean {
   const branch = value.parent.parent.parent
   if (!typescript.isIfStatement(branch)) {
     return false
@@ -204,8 +218,9 @@ export function rethrowsFileError(value: typescript.Identifier): boolean {
   }
 
   const clause = body.parent.getText()
-  const original = 'function respond() { ' + FILE_FAILURE + ' }'
-  const proposed = 'function respond() { try {} ' + clause + ' }'
+  const failure = target === STORY_COMPARISON ? STORY_FAILURE : FILE_FAILURE
+  const original = 'async function respond() { ' + failure + ' }'
+  const proposed = 'async function respond() { try {} ' + clause + ' }'
 
   return sameErasedModule(original, proposed)
 }

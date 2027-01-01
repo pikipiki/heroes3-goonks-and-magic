@@ -2908,7 +2908,7 @@
       "count": 5
     }
   },
-  "tests/quality/compare-storybook.mjs": {
+  "tests/quality/compare-storybook.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 1
     },

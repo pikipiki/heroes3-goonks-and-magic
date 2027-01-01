@@ -54,3 +54,49 @@ test.each([
 
   expect(guardedMigrationDifference(ORIGINAL, edited, TARGET)).toBeDefined()
 })
+
+const STORY_PATH = 'tests/quality/compare-storybook.mts'
+const STORY_IMPORT =
+  "import {requireFixture} from '../../work/browser-tests/file-response-fixture.mts';"
+const STORY_REPLY = '{path: file, contentType: contentTypes[extname(file)]}'
+const STORY_ORIGINAL = ORIGINAL.replace(RESPONSE, STORY_REPLY)
+  .replace('return await route', 'await route')
+  .replace('return route', 'await route')
+const STORY_CHECK = `if (error === null || error === undefined) {
+    throw new TypeError(\`Cannot read properties of \${error} (reading 'code')\`)
+  }
+  if (typeof error !== 'object' && typeof error !== 'function') { throw error }
+  if (!('code' in error)) { throw error }
+  if (error.code`
+const STORY_PROPOSAL =
+  STORY_IMPORT +
+  STORY_ORIGINAL.replace(
+    STORY_REPLY,
+    'requireFixture(' + STORY_REPLY + ", 'file')",
+  ).replace('if (error.code', STORY_CHECK)
+
+test('allows the awaited Storybook file response only in its comparator', () => {
+  expect(
+    guardedMigrationDifference(STORY_ORIGINAL, STORY_PROPOSAL, STORY_PATH),
+  ).toBeUndefined()
+  expect(
+    guardedMigrationDifference(STORY_ORIGINAL, STORY_PROPOSAL, TARGET),
+  ).toBeDefined()
+})
+
+test.each([
+  ['404', '200'],
+  ["'ENOENT'", "'EPERM'"],
+  ['path: file', 'path: other'],
+  ['contentTypes[extname(file)]', "'text/css'"],
+  ['await route.fulfill({ status', 'return route.fulfill({ status'],
+  ['throw error', 'return'],
+  ['TypeError', 'Error'],
+  ['file-response-fixture', 'other'],
+])('rejects Storybook route edits from %s to %s', (before, after) => {
+  const proposal = STORY_PROPOSAL.replace(before, after)
+
+  expect(
+    guardedMigrationDifference(STORY_ORIGINAL, proposal, STORY_PATH),
+  ).toBeDefined()
+})

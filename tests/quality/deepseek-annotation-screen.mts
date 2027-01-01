@@ -10,6 +10,7 @@ const STRUCTURAL = [
   'no-nested-ternary',
   'no-restricted-syntax',
   'id-length',
+  '@typescript-eslint/no-floating-promises',
 ]
 
 export function executableLengthProblems(source: string): string[] {

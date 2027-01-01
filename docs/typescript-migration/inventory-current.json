@@ -7321,7 +7321,7 @@
   },
   "src/browser/ui/rail-chrome.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/ui-rail-chrome.dom.test.mjs",
+    "evidence": "tests/quality/ui-rail-chrome.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -12534,11 +12534,18 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/compare-storybook.mjs": {
+  "tests/quality/compare-storybook.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/package.json:24 (explicit path); classification evidence, execution proof separate",
+    "evidence": "Comparateur Storybook, 11 cas et 34 assertions identiques sur les deux versions, couverture Vitest complète.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/compare-storybook.mjs",
+    "guardedReplay": {
+      "originalSha256": "27c72ac6d21f771e6b7e99c88bab1a74e727a140f9c18709e633c6d4708f70c7",
+      "candidateSha256": "15d156ea87356a77026b16728388945e40fa2c5ba9e63cc5ec315172e7c229e1",
+      "tests": 11,
+      "assertionTraceSha256": "39d87f8f3866c9b74ae88b1612f46624b9b22ca57c05e1c0613e9e50574e1158"
+    }
   },
   "tests/quality/compare-temporary-boot.mjs": {
     "control": "vitest",
@@ -14998,10 +15005,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/ui-rail-chrome.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/ui-rail-chrome.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 2 cas et 14 assertions identiques.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/ui-rail-chrome.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 2,
+      "originalSha256": "6914554d330a7034bec4af8a531320cd7269aab2b7336417c8ce3679d0491381",
+      "candidateSha256": "65571bdd05759358fced5316b87857e9920b32dc2ba85bdb26a738b8c31105cf",
+      "assertionTraceSha256": "6123a8d90e8bfd58823a79e44c742313bfad23cf8570e84c68283bc793caa0f9"
+    }
   },
   "tests/quality/ui-screen-composition.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
@@ -28468,6 +28482,12 @@
     "evidence": "Vitest vérifie les commandes WoG et l’isolement des brouillons qui changent les diagnostics des importateurs.",
     "owner": "quality",
     "role": "active_test"
+  },
+  "tests/quality/deepseek-parameter-insertion.mts": {
+    "control": "native",
+    "evidence": "Insertion des annotations de paramètres et des imports de types du préparateur, vérifiée sur les scénarios et les comparateurs.",
+    "owner": "quality",
+    "role": "active_tool"
   },
   "tests/quality/deepseek-browser-parameters.mts": {
     "control": "native",

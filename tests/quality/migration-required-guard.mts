@@ -1,4 +1,5 @@
 import {
+  responseFixtureModule,
   checksBrowserReads,
   GUARDED_BROWSER_FILES,
   commandEdits,
@@ -18,11 +19,7 @@ import {
 } from './migration-guard-imports.mts'
 import typescript from 'typescript'
 import { checksCaptureRead } from './migration-reload-guard.mts'
-import {
-  validFixture,
-  TOWN_TESTS,
-  FILE_TESTS,
-} from './migration-json-reader.mts'
+import { validFixture, TOWN_TESTS } from './migration-json-reader.mts'
 import { guardAliasEdits } from './migration-guard-aliases.mts'
 
 import type { ImportDeclaration, Node, SourceFile } from 'typescript'
@@ -255,8 +252,9 @@ function requiredValueEdits(
 const TOWN_FIXTURE = './qualify-town-fixture.mts'
 
 function fixtureModule(target: string): string | undefined {
-  if (FILE_TESTS.has(target)) {
-    return './file-response-fixture.mts'
+  const file = responseFixtureModule(target)
+  if (file) {
+    return file
   }
 
   if (TOWN_TESTS.has(target)) {

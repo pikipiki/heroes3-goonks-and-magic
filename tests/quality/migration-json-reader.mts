@@ -1,5 +1,8 @@
 import typescript from 'typescript'
-import { checksFileResponse } from './migration-browser-guards.mts'
+import {
+  checksFileResponse,
+  responseFixtureModule,
+} from './migration-browser-guards.mts'
 import { sameErasedModule } from './check-erased-module.mts'
 import {
   identifiers,
@@ -14,11 +17,6 @@ import { readsJsonFile, readsMergedRecords } from './migration-file-reader.mts'
 import type { RequiredCall } from './migration-required-guard.types.mts'
 import type { CallExpression, Identifier } from 'typescript'
 
-export const FILE_TESTS: ReadonlySet<string> = new Set([
-  'work/browser-tests/native-resource-amounts-compare.mts',
-  'work/browser-tests/resource-rows-compare.mts',
-  'work/browser-tests/weekly-roster-state-compare.mts',
-])
 const CAVE = 'work/browser-tests/qualify-cave-demolition.mts'
 export const TOWN_TESTS: ReadonlyMap<string, string> = new Map([
   ['work/browser-tests/qualify-tavern-candidate.mts', 'candidate'],
@@ -310,8 +308,8 @@ function parsedFixture(call: RequiredCall): boolean {
 }
 
 export function validFixture(target: string, call: RequiredCall): boolean {
-  if (FILE_TESTS.has(target)) {
-    return checksFileResponse(call)
+  if (responseFixtureModule(target)) {
+    return checksFileResponse(call, target)
   }
 
   if (call.arguments[1].text === 'receiverProgram') {

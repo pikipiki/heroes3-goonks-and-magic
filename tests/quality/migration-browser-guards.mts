@@ -199,12 +199,32 @@ export function commandEdits(
   return edits
 }
 
+export const STORY_COMPARISON = 'tests/quality/compare-storybook.mts'
+const FILE_TESTS: ReadonlySet<string> = new Set([
+  'work/browser-tests/native-resource-amounts-compare.mts',
+  'work/browser-tests/resource-rows-compare.mts',
+  'work/browser-tests/weekly-roster-state-compare.mts',
+])
+
+export function responseFixtureModule(target: string): string | undefined {
+  if (target === STORY_COMPARISON) {
+    return '../../work/browser-tests/file-response-fixture.mts'
+  }
+
+  return FILE_TESTS.has(target) ? './file-response-fixture.mts' : undefined
+}
+
+const STORY_RESPONSE =
+  'route.fulfill({ path: file, contentType: contentTypes[extname(file)] })'
 const FILE_RESPONSE = `route.fulfill({
   contentType: mime[extname(url.pathname)],
   path: findBrowserModuleFile(source, url.pathname.slice(1)),
 })`
 
-export function checksFileResponse(call: RequiredCall): boolean {
+export function checksFileResponse(
+  call: RequiredCall,
+  target: string,
+): boolean {
   const [response, label] = call.arguments
   const parent = call.parent
   if (!typescript.isCallExpression(parent) || label.text !== 'file') {
@@ -214,5 +234,7 @@ export function checksFileResponse(call: RequiredCall): boolean {
   const direct = parent.arguments.length === 1 && parent.arguments[0] === call
   const restored = parent.expression.getText() + '(' + response.getText() + ')'
 
-  return direct && sameErasedModule(FILE_RESPONSE, restored)
+  const expected = target === STORY_COMPARISON ? STORY_RESPONSE : FILE_RESPONSE
+
+  return direct && sameErasedModule(expected, restored)
 }

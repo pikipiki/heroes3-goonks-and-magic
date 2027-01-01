@@ -4,6 +4,47 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 1er janvier 2027 — P08 et P09, tri hors ligne et contrats navigateur
+
+61 conversions locales depuis `394fa3f15`, hors production. G0 conserve
+465 fichiers (371 tests, 50 outils, 34 sources et 10 prototypes). Les
+1 063 chemins gelés restent intacts. Aucun appel DeepSeek supplémentaire.
+
+Le tri a porté sur les 457 fichiers actifs hors prototypes avant ce lot.
+308 passaient le filtre structurel initial. Après préparation et retrait
+des deux conversions, 125 restent sous examen avec au plus 20 diagnostics
+et sans blocage structurel détecté. Ce nombre ne mesure ni les réussites
+ni les fichiers prêts à envoyer. Cinq fichiers avec des promesses non
+attendues sont réservés au traitement local. Ne pas supprimer les assertions
+ni masquer les promesses. Le filtre de sélection ne remplace aucun contrôle.
+
+Les imports publics des modules navigateur sont résolus vers les sources
+TypeScript. Les contrats Playwright ont fait passer les diagnostics cumulés
+des six comparateurs de 144 à 130. Sur huit tests DOM, les gardes des clics
+attendus et isolés réduisent les erreurs de 239 à 229, avec 81 messages de
+lint avant et après. Les assertions et les blocs try sont exclus.
+
+Le comparateur Storybook a conservé les 7 tests et 18 assertions initiaux.
+Après ajout des vérifications d’erreur aux deux versions, les deux traces
+comptent 11 cas et 34 assertions, avec 100 % sur les quatre mesures.
+Le contrôle rejette les changements du chemin, de la réponse 404 et du
+traitement des erreurs. Le test de la barre latérale conserve 2 cas et
+14 assertions avec le contrat de mesure partagé. Les 17 diagnostics de style
+reportés ont été vérifiés sur les originaux sous extension TypeScript.
+
+Les 61 renommages sont reconnus. Inventaire, TypeScript strict, lint,
+format, signaux et commentaires vérifiés. Les 1 091 tests de 80 suites
+ont réussi avant les derniers ajouts. Le contrôle final ciblé a validé
+102 tests de 7 suites. Ces décomptes se recoupent.
+
+Continuer localement avec les doubles de tests et les contrats communs.
+Pour DeepSeek, ne retenir que les fichiers presque finis après preuve
+JavaScript et contrôle du brouillon. Ne pas rejouer le pilote A/B à 1/20.
+Grandes vagues suspendues tant qu’un parcours ne valide pas 10/20.
+Viser 150 à 200 ports avant précontrôle et qualification du même commit,
+puis Pages et Safari. Autorisation limitée aux références de couverture
+de pages.yml. Aucun déploiement du serveur du relais.
+
 ## 1er janvier 2027 — P08 et P09, fin du pilote comparatif
 
 59 conversions locales depuis `394fa3f15`, publication en attente.

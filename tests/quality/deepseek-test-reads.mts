@@ -18,12 +18,45 @@ import type { DraftContext } from './deepseek-mechanical-hints.types.mts'
 const MISSING_RECEIVER = /^TS(?:2531|2532|2533|18047|18048|18049): /u
 const TEST_PATH = /^tests\/(?:quality\/)?[a-z\d.-]+\.test\.mts$/u
 
+const MISSING_ELEMENT =
+  /^TS2345: Argument of type '[^']+ \| null' is not assignable to parameter of type 'Element'\./u
+
+function missingRead(message: string): boolean {
+  return MISSING_RECEIVER.test(message) || MISSING_ELEMENT.test(message)
+}
+
+function awaitedClick(node: Node): boolean {
+  const action = node.parent
+  if (!typescript.isCallExpression(action) || action.arguments.length !== 1) {
+    return false
+  }
+
+  const awaited = action.parent
+  if (!typescript.isAwaitExpression(awaited) || action.arguments[0] !== node) {
+    return false
+  }
+
+  const method = action.expression.getText()
+  if (method !== 'userEvent.click' && method !== 'player.user.click') {
+    return false
+  }
+
+  if (
+    !typescript.isExpressionStatement(awaited.parent) ||
+    insideAssertion(node)
+  ) {
+    return false
+  }
+
+  return !typescript.findAncestor(node, typescript.isTryStatement)
+}
+
 export function testDiagnostic(stage: string, message: string): boolean {
   if (stage === 'assignments') {
     return /^TS(?:7005|7034): Variable /u.test(message)
   }
 
-  return stage === 'reads' && MISSING_RECEIVER.test(message)
+  return stage === 'reads' && missingRead(message)
 }
 
 function ordinaryRead(node: typescript.PropertyAccessExpression): boolean {
@@ -45,7 +78,15 @@ function checkedSource(
   target: string,
 ): string {
   const starts = new Map<number, number | undefined>()
-  for (const { code, start, length } of diagnostics) {
+  const clicks = new Map<number, number | undefined>()
+  for (const { code, start, length, messageText } of diagnostics) {
+    if (start !== undefined && target.endsWith('.dom.test.mts')) {
+      const reason = typescript.flattenDiagnosticMessageText(messageText, '\n')
+      if (MISSING_ELEMENT.test(`TS${code}: ${reason}`)) {
+        clicks.set(start, length)
+      }
+    }
+
     if (start !== undefined && MISSING_RECEIVER.test(`TS${code}: `)) {
       starts.set(start, length)
     }
@@ -54,6 +95,14 @@ function checkedSource(
   const edits = new Map<number, string>()
 
   function visit(node: Node): void {
+    const matchesClick =
+      clicks.size > 0 && clicks.get(node.getStart(tree)) === node.getWidth(tree)
+    if (matchesClick && awaitedClick(node)) {
+      edits.set(node.getStart(tree), node.getText(tree))
+
+      return
+    }
+
     if (typescript.isPropertyAccessExpression(node)) {
       const value = node.expression
       const start = value.getStart(tree)
@@ -106,7 +155,7 @@ export function testReadDrafts(
 
     const errors = residual.get(path) ?? []
     const relevant = errors.some((text) =>
-      MISSING_RECEIVER.test(text.replace(/^.*?\): TS/u, 'TS')),
+      missingRead(text.replace(/^.*?\): TS/u, 'TS')),
     )
     if (!relevant) {
       continue

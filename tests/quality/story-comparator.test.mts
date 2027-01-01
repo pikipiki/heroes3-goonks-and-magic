@@ -46,7 +46,7 @@ vi.mock('../../work/browser-tests/stable-capture.mts', () => ({
 
 const ORIGINAL_ARGS = process.argv
 const ORIGINAL_EXIT = process.exitCode
-const COMMAND_LINE = [process.execPath, 'compare-storybook.mjs']
+const COMMAND_LINE = [process.execPath, 'compare-storybook.mts']
 const PAIRS = 40
 const TRIGGERS = 32
 const SUCCESS = 200
@@ -123,7 +123,7 @@ function prepare(failure: CaptureFailure = {}): void {
 }
 
 function compare(): Promise<unknown> {
-  return import('./compare-storybook.mjs')
+  return import('./compare-storybook.mts')
 }
 
 beforeEach(() => {
@@ -202,3 +202,38 @@ it('keeps file errors distinct from absent assets', async () => {
 
   await expect(compare()).rejects.toThrow('denied')
 })
+
+it('propagates denied file access without reporting a missing asset', async () => {
+  const failure = Object.assign(new Error('access denied'), { code: 'EPERM' })
+
+  prepare({ route: failure })
+
+  await expect(compare()).rejects.toBe(failure)
+  expect(doubles.compare).not.toHaveBeenCalled()
+})
+
+it.each(['disconnected', null, undefined])(
+  'stops capture when the file handler throws %j',
+  async (reason) => {
+    function fail(): never {
+      throw reason
+    }
+
+    doubles.fulfill.mockImplementationOnce(vi.fn()).mockImplementationOnce(fail)
+
+    const comparison = compare()
+
+    if (reason === null || reason === undefined) {
+      await expect(comparison).rejects.toBeInstanceOf(TypeError)
+      await expect(comparison).rejects.toThrow(
+        `Cannot read properties of ${reason} (reading 'code')`,
+      )
+    } else {
+      await expect(comparison).rejects.toBe(reason)
+    }
+
+    expect(doubles.compare).not.toHaveBeenCalled()
+    expect(doubles.close).toHaveBeenCalledTimes(2)
+    expect(doubles.shutdown).toHaveBeenCalledOnce()
+  },
+)

@@ -1,10 +1,12 @@
 import typescript from 'typescript'
 
+import { annotateParameters } from './deepseek-parameter-insertion.mts'
 import { trustedNamedImport } from './migration-guard-imports.mts'
 
 import type { Node } from 'typescript'
 
 const BROWSER_TEST = /^work\/browser-tests\/[a-z\d-]+\.mts$/u
+const COMPARISON = /^tests\/quality\/compare-[a-z\d-]+\.mts$/u
 const CONTRACTS = new Map([
   ['page', 'Page'],
   ['browser', 'Browser'],
@@ -17,8 +19,42 @@ const SCENARIO_CONTRACTS = new Map([
 ])
 
 export function browserParameterDraft(source: string, target: string): string {
-  if (!BROWSER_TEST.test(target) || /\b(?:Page|Browser)\b/u.test(source)) {
+  const comparison = COMPARISON.test(target)
+  const eligible = comparison || BROWSER_TEST.test(target)
+  if (!eligible || /\b(?:Page|Browser)\b/u.test(source)) {
     return source
+  }
+
+  if (comparison) {
+    const tree = typescript.createSourceFile(
+      target,
+      source,
+      typescript.ScriptTarget.Latest,
+      true,
+    )
+    const direct = tree.statements.some((statement) => {
+      if (!typescript.isImportDeclaration(statement)) {
+        return false
+      }
+
+      const path = statement.moduleSpecifier
+
+      return typescript.isStringLiteral(path) && path.text === 'playwright'
+    })
+
+    if (direct) {
+      return annotateParameters(source, target, CONTRACTS, 'playwright')
+    }
+
+    if (
+      !/\brequireGame(?:Dependencies)?\(['"]playwright-core['"]\)/u.test(source)
+    ) {
+      return source
+    }
+
+    const pages = new Map([['page', 'Page']])
+
+    return annotateParameters(source, target, pages, 'playwright-core')
   }
 
   return annotateParameters(source, target, CONTRACTS, 'playwright-core')
@@ -133,84 +169,6 @@ export function scenarioParameterDraft(source: string, target: string): string {
     SCENARIO_CONTRACTS,
     './wog-four-lots.types.mts',
   )
-}
-
-function annotateParameters(
-  source: string,
-  target: string,
-  bindings: ReadonlyMap<string, string>,
-  moduleName: string,
-): string {
-  const tree = typescript.createSourceFile(
-    target,
-    source,
-    typescript.ScriptTarget.Latest,
-    true,
-  )
-  const imports = tree.statements.filter(typescript.isImportDeclaration)
-  const last = imports.at(-1)
-  if (!last) {
-    return source
-  }
-
-  const importEnd = last.end
-  const contracts = new Set<string>()
-  const annotations = new Map<number, string>()
-
-  function visit(node: Node): void {
-    if (typescript.isFunctionDeclaration(node)) {
-      for (const parameter of node.parameters) {
-        if (parameter.type || parameter.initializer) {
-          continue
-        }
-
-        if (parameter.questionToken) {
-          continue
-        }
-
-        if (
-          parameter.dotDotDotToken ||
-          !typescript.isIdentifier(parameter.name)
-        ) {
-          continue
-        }
-
-        const contract = bindings.get(parameter.name.text)
-        if (contract && parameter.name.end > importEnd) {
-          contracts.add(contract)
-          annotations.set(parameter.name.end, ': ' + contract)
-        }
-      }
-    }
-
-    typescript.forEachChild(node, visit)
-  }
-
-  visit(tree)
-
-  if (!annotations.size) {
-    return source
-  }
-
-  let proposal = source
-  for (const [offset, annotation] of [...annotations].reverse()) {
-    const prefix = proposal.slice(0, offset)
-    const suffix = proposal.slice(offset)
-
-    proposal = prefix + annotation + suffix
-  }
-
-  contracts.delete('string')
-  if (!contracts.size) {
-    return proposal
-  }
-
-  const names = [...contracts].join(', ')
-  const header = '\nimport type { ' + names + " } from '" + moduleName + "'\n"
-  const prefix = proposal.slice(0, last.end)
-  const suffix = proposal.slice(last.end)
-
-  return prefix + header + suffix
 }
 
 const DIGEST_BODY =

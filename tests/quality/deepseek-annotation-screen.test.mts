@@ -51,3 +51,12 @@ test('keeps the existing lint gate and checks the diagnostic range', () => {
     ),
   ).toEqual(['missing-lint'])
 })
+
+test('holds unawaited promises for local review before requesting types', () => {
+  const rule = '@typescript-eslint/no-floating-promises'
+  const warning = INPUT + ' ' + rule + ': 10 lint problems, 0 allowed'
+  const unrelated = warning.replace(INPUT, 'tests/other.mjs')
+
+  expect(annotationBlockers(INPUT, 1, [warning], ORIGINAL)).toEqual([rule])
+  expect(annotationBlockers(INPUT, 1, [unrelated], ORIGINAL)).toEqual([])
+})

@@ -23,6 +23,7 @@ export function acceptsReplay(role: string, original: string): boolean {
     original ===
       'tools/migration-harness/child-coverage-merge/eslint-config-alias.mjs' ||
     original === 'tests/quality/restrict-identifier.mjs' ||
+    original === 'tests/quality/compare-storybook.mjs' ||
     original === 'tests/quality/storybook-pixels.mjs' ||
     original === 'tests/quality/vitest.storybook.config.mjs' ||
     original === 'tests/quality/check-dom-css.mjs' ||

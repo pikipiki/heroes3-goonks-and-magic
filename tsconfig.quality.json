@@ -15,6 +15,7 @@
       "eslint": ["./tests/quality/node_modules/eslint"],
       "postcss": ["./tests/quality/node_modules/postcss/lib/postcss.d.mts"],
       "playwright": ["./tests/quality/node_modules/playwright"],
+      "/web/*.mjs": ["./src/browser/*.mts"],
       "/web/install.mjs": ["./src/browser/install.mts"],
       "/web/ui/*": ["./src/browser/ui/*"],
       "/opfs-worker.js": ["./work/vcmi-wasm/lib/html5/opfs-bridge.mts"]

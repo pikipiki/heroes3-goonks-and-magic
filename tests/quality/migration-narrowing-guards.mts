@@ -160,7 +160,7 @@ function removableGuard(statement: IfStatement, target: string): boolean {
     thenStatement.statements.length === 1 && body !== undefined
 
   const onlyThrows = oneStatement && typescript.isThrowStatement(body)
-  const ordinaryThrow = onlyThrows && ordinaryError(body.expression)
+  const ordinaryThrow = onlyThrows && ordinaryError(body.expression, target)
 
   return (
     ordinaryThrow &&

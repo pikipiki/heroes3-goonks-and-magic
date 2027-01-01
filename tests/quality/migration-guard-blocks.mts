@@ -194,9 +194,9 @@ export function checksInlineProjects(
   return sameErasedModule(PROJECT_CHECK, expression.getText(source))
 }
 
-export function ordinaryError(expression: Expression): boolean {
-  if (typescript.isIdentifier(expression)) {
-    return rethrowsFileError(expression)
+export function ordinaryError(expression: Expression, target: string): boolean {
+  if (rethrowsFileError(expression, target)) {
+    return true
   }
 
   if (!typescript.isNewExpression(expression)) {
