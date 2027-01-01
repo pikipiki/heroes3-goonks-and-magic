@@ -7,7 +7,7 @@ import {
   pixelDuplicates,
   renderDuplicates,
   repeatedWorkflowSteps,
-} from './duplicates.mjs'
+} from './duplicates.mts'
 import { planRun } from './planner.mjs'
 import { readQueue } from './queue-store.mjs'
 import { cacheRoot } from './workspace.mjs'

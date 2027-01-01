@@ -872,5 +872,6 @@
   "tests/quality/visual/pixel-tolerance.mts goonk/constantNames": 3,
   "tests/quality/visual/pixel-tolerance.mts curly": 7,
   "tests/quality/written-words.mts goonk/constantNames": 8,
-  "tests/quality/written-words.mts curly": 7
+  "tests/quality/written-words.mts curly": 7,
+  "tests/quality/visual/duplicates.mts curly": 9
 }

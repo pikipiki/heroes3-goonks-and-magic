@@ -148,7 +148,7 @@
   "tests/quality/visual/ci-impact.mjs",
   "tests/quality/visual/css-impact.mjs",
   "tests/quality/visual/dependency-map.mjs",
-  "tests/quality/visual/duplicates.mjs",
+  "tests/quality/visual/duplicates.mts",
   "tests/quality/visual/inspect.mjs",
   "tests/quality/visual/matrix-plan.mjs",
   "tests/quality/visual/matrix-report.mjs",

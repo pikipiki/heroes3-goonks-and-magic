@@ -21,7 +21,7 @@ export const RULE_TARGETS=Object.freeze([
   'work/browser-tests/stable-capture.mjs',
   'tests/quality/visual/workspace.mjs',
   'tests/quality/.storybook/main.mjs',
-  'tests/quality/visual/duplicates.mjs',
+  'tests/quality/visual/duplicates.mts',
   'tests/quality/visual/matrix-plan.mjs',
   'tests/quality/visual/inspect.mjs',
   'tests/quality/visual/ci-impact.mjs',

@@ -1419,9 +1419,6 @@
   "tests/quality/visual/css-impact.mjs goonk/simpleReturns": 1,
   "tests/quality/visual/dependency-map.mjs goonk/namedSteps": 3,
   "tests/quality/visual/dependency-map.mjs goonk/plainReturnedObjects": 2,
-  "tests/quality/visual/duplicates.mjs goonk/namedSteps": 4,
-  "tests/quality/visual/duplicates.mjs goonk/plainReturnedObjects": 7,
-  "tests/quality/visual/duplicates.mjs goonk/simpleReturns": 1,
   "tests/quality/visual/matrix-plan.mjs goonk/namedSteps": 6,
   "tests/quality/visual/matrix-plan.mjs goonk/plainReturnedObjects": 10,
   "tests/quality/visual/matrix-plan.mjs goonk/simpleReturns": 6,
@@ -2471,5 +2468,8 @@
   "work/browser-tests/resource-rows-compare.mts goonk/namedConditions": 1,
   "work/browser-tests/hosted-castles-proof-compare.mts goonk/plainReturnedObjects": 3,
   "tests/quality/ui-battle-losses.dom.test.mts goonk/plainReturnedObjects": 11,
-  "work/browser-tests/loading-artwork-e2e.mts goonk/namedConditions": 1
+  "work/browser-tests/loading-artwork-e2e.mts goonk/namedConditions": 1,
+  "tests/quality/visual/duplicates.mts goonk/namedSteps": 4,
+  "tests/quality/visual/duplicates.mts goonk/plainReturnedObjects": 7,
+  "tests/quality/visual/duplicates.mts goonk/simpleReturns": 1
 }

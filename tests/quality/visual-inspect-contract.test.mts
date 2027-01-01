@@ -36,7 +36,7 @@ vi.mock('./visual/dependency-map.mjs', () => ({
     ),
   }),
 }))
-vi.mock('./visual/duplicates.mjs', () => ({
+vi.mock('./visual/duplicates.mts', () => ({
   definitionDuplicates: () => ['definitions'],
   discardedCaptures: () => ['discarded'],
   pixelDuplicates: hooks.pixels,

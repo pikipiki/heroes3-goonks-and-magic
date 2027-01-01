@@ -1,5 +1,39 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 1er janvier 2027 — P08 et P09, doublons visuels et mine de gemmes
+
+Après `e4efae459`, deux conversions locales supplémentaires.
+
+- `visual/duplicates` conserve sa logique et ses résultats. Les formats
+  de la matrice ont les mêmes champs, avec un alias de type pour
+  conserver le type des valeurs parcourues. Trois suites Vitest,
+  16 tests et 57 assertions identiques par cas, couverture totale des
+  71 lignes, 75 instructions, 25 fonctions et 30 branches. Les 18 tests
+  Node de recomposition de couverture passent. Les 12 diagnostics de
+  lisibilité et 16 de structure et d’écriture sont ceux du prédécesseur
+  mesuré sous extension TypeScript virtuelle, sans hausse à périmètre égal.
+- Le lecteur gelé `native-save-json-proof.mjs` reste intact. Déclaration
+  des sept variantes, contrôles de lecture des champs et de refus de
+  l’absence d’une entrée ou d’une chaîne à la place du nombre.
+- `wog-four-lots-mines` passe en TypeScript. Sur le même site vérifié
+  avec GOONK_TEST_ORIGIN à la construction, les deux versions sans graine
+  réussissent avec 16 puis 11 jours de production tirés au hasard. Pour
+  comparer les compteurs, le lanceur local utilise la graine serveur 726
+  du scénario classique et la langue française dans les deux versions.
+  WebKit, 18 jours, 140 assertions par parcours, mêmes compteurs et sortie,
+  rechargement et épuisement inclus. Pas de graine imposée au jeu publié.
+- TypeScript strict UI et qualité, formatage, lint, signaux, inventaire et
+  commentaires vérifiés. 1 061 tests réussis dans 104 suites. Les 1 063 chemins gelés sont intacts.
+  42 conversions vérifiées depuis `394fa3f15`, 484 fichiers restants
+  dont 382 tests, 57 outils, 35 sources et 10 prototypes.
+
+Poursuivre les contrats et les ports locaux. Les brouillons de combat
+karmique et de butin restent hors lot pour des écarts de lisibilité
+et de longueur. Aucun appel DeepSeek, pilote réel à 1/20 et vagues
+suspendues sous 10/20. Précontrôle et qualification sur le même commit
+avant Pages et Safari. Seules les références de couverture de pages.yml
+sont autorisées. Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, garde sur les récompenses
 
 Après `bb422a056`, le préparateur reconnaît les deux scénarios qui

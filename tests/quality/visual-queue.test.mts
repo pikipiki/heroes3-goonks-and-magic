@@ -14,7 +14,7 @@ import { analyzeRun } from './visual/report.mjs'
 import { screensToCapture } from './visual/ci-impact.mjs'
 import { classifyFailure } from './visual/runner.mjs'
 import { screenGroups } from './visual/matrix-plan.mjs'
-import { repeatedWorkflowSteps } from './visual/duplicates.mjs'
+import { repeatedWorkflowSteps } from './visual/duplicates.mts'
 
 describe('matrix plan', () => {
   it('captures setup once unless the CI layout is requested', () => {

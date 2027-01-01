@@ -16,8 +16,17 @@ import {
   suiteScreens,
 } from './matrix-plan.mjs'
 
-function pixelHash(file) {
+import type {
+  DuplicatePixels,
+  DuplicateDefinitions,
+  DiscardedCapture,
+  WorkflowSteps,
+  DuplicateReport,
+} from './duplicates.types.mts'
+
+function pixelHash(file: string): string {
   const png = PNG.sync.read(readFileSync(file))
+
   return createHash('sha256')
     .update(`${png.width}x${png.height}`)
     .update(png.data)
@@ -25,8 +34,8 @@ function pixelHash(file) {
     .slice(0, 16)
 }
 
-export function pixelDuplicates(baselineDir) {
-  const groups = new Map()
+export function pixelDuplicates(baselineDir: string): DuplicatePixels {
+  const groups = new Map<string, string[]>()
   const incomplete = []
   for (const suite of matrixSuites) {
     for (const { screens, widths } of Object.values(suiteFormats(suite))) {
@@ -46,6 +55,7 @@ export function pixelDuplicates(baselineDir) {
           incomplete.push(`${suite}/${screen}`)
           continue
         }
+
         const signature = files.map(pixelHash).join(',')
         groups.set(signature, [
           ...(groups.get(signature) ?? []),
@@ -54,16 +64,17 @@ export function pixelDuplicates(baselineDir) {
       }
     }
   }
+
   return {
     duplicates: [...groups.values()].filter((group) => group.length > 1),
     incomplete,
   }
 }
 
-export function definitionDuplicates() {
+export function definitionDuplicates(): DuplicateDefinitions {
   const suites = { gameplay: screenCases, ...supplementalScreenSuites }
-  const byId = new Map()
-  const byDefinition = new Map()
+  const byId = new Map<string, string[]>()
+  const byDefinition = new Map<string, string[]>()
   for (const [suite, cases] of Object.entries(suites)) {
     const listed = new Set(
       suite === 'gameplay'
@@ -72,6 +83,7 @@ export function definitionDuplicates() {
     )
     for (const entry of cases) {
       if (!listed.has(entry[0])) continue
+
       byId.set(entry[0], [...(byId.get(entry[0]) ?? []), suite])
       const key = JSON.stringify([stateFor(entry), entry.slice(2)])
       byDefinition.set(key, [
@@ -80,6 +92,7 @@ export function definitionDuplicates() {
       ])
     }
   }
+
   return {
     sameId: [...byId]
       .filter(([, owners]) => owners.length > 1)
@@ -90,13 +103,14 @@ export function definitionDuplicates() {
   }
 }
 
-export function discardedCaptures() {
+export function discardedCaptures(): DiscardedCapture[] {
   return matrixSuites
     .filter((suite) => suiteScreens(suite).includes('setup'))
     .map((suite) => {
       const widths = Object.values(suiteFormats(suite))
         .filter(({ screens }) => screens.includes('setup'))
         .reduce((total, { widths: list }) => total + list.length, 0)
+
       return {
         suite,
         screen: 'setup',
@@ -107,14 +121,15 @@ export function discardedCaptures() {
     })
 }
 
-export function repeatedWorkflowSteps(workflow) {
+export function repeatedWorkflowSteps(workflow: string): WorkflowSteps {
   const suites = [
     ...workflow.matchAll(
       /compare-screen-matrix\.mjs\s+"[^"]+"\s+"[^"]+"(?:[ \t]+([a-z0-9-]+))?/g,
     ),
   ].map((match) => match[1] ?? 'gameplay')
-  const counts = new Map()
+  const counts = new Map<string, number>()
   for (const suite of suites) counts.set(suite, (counts.get(suite) ?? 0) + 1)
+
   return {
     compared: [...new Set(suites)],
     repeated: [...counts]
@@ -124,7 +139,7 @@ export function repeatedWorkflowSteps(workflow) {
   }
 }
 
-export function renderDuplicates(report) {
+export function renderDuplicates(report: DuplicateReport): string {
   const lines = ['# Doublons des tests visuels', '']
   lines.push('## Vrais doublons (pixels identiques partout)', '')
   if (!report.pixels)
@@ -132,17 +147,21 @@ export function renderDuplicates(report) {
       '- Pas de références complètes en cache : lancez d’abord la version complète.',
     )
   else if (!report.pixels.duplicates.length) lines.push('- Aucun.')
+
   for (const group of report.pixels?.duplicates ?? [])
     lines.push(`- ${group.join(' = ')}`)
+
   if (report.pixels?.incomplete.length)
     lines.push(
       `- ${report.pixels.incomplete.length} écran(s) non vérifiés faute de références complètes.`,
     )
+
   lines.push('', '## Captures jetées', '')
   for (const item of report.discarded)
     lines.push(
       `- ${item.suite}/${item.screen} : ${item.captures} captures, ${item.reason}`,
     )
+
   lines.push('', '## Suites comparées plusieurs fois dans pages.yml', '')
   lines.push(
     report.workflow.repeated.length
@@ -156,6 +175,7 @@ export function renderDuplicates(report) {
       '',
       `Suites jamais comparées par pages.yml : ${report.workflow.missing.join(', ')}`,
     )
+
   lines.push('', '## Même identifiant dans plusieurs suites', '')
   lines.push(
     report.definitions.sameId.length
@@ -171,5 +191,6 @@ export function renderDuplicates(report) {
   )
   for (const group of report.definitions.sameDefinition)
     lines.push(`- ${group.join(', ')}`)
+
   return lines.join('\n') + '\n'
 }

@@ -8447,7 +8447,7 @@
       "count": 2
     }
   },
-  "work/browser-tests/wog-four-lots-mines.mjs": {
+  "work/browser-tests/wog-four-lots-mines.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 1
     }

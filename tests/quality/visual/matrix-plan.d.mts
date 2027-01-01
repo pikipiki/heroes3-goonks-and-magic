@@ -11,7 +11,7 @@ interface ScreenFormat {
   screens: readonly string[]
 }
 
-interface MatrixFormats {
+type MatrixFormats = {
   phone: ScreenFormat
   tablet?: ScreenFormat
   desktop?: ScreenFormat

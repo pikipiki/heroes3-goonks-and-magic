@@ -53,7 +53,7 @@ import {
   pixelDuplicates,
   renderDuplicates,
   repeatedWorkflowSteps,
-} from './visual/duplicates.mjs'
+} from './visual/duplicates.mts'
 
 function image(
   root: string,

@@ -15123,11 +15123,12 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/visual/duplicates.mjs": {
+  "tests/quality/visual/duplicates.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/visual-queue.test.mjs:17 (import); tests/quality/visual/inspect.mjs:10 (import); classification evidence, execution proof separate",
+    "evidence": "Trois suites Vitest sur les doublons, la file et son inspection. 16 tests, 57 assertions identiques, couverture totale.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/visual/duplicates.mjs"
   },
   "tests/quality/visual/inspect.mjs": {
     "control": "vitest",
@@ -17831,10 +17832,17 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/wog-four-lots-mines.mjs": {
-    "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:11 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-four-lots-mines.mts": {
+    "evidence": "WoG classique en français sous WebKit, graine serveur 726. 18 jours de production de gemmes, rechargement et épuisement, 140 assertions identiques sur le parcours.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-four-lots-mines.mjs",
+    "guardedReplay": {
+      "originalSha256": "03702b7398db6b3c855a0d34cf3bcdf36471ad3247927fd971554afcb2293f4f",
+      "candidateSha256": "9fc174da5838d05fac3917d7bce2d95b9f2e96915cee6187a295d194db5db297",
+      "tests": 1,
+      "assertionTraceSha256": "ff65d564542f9b403076e9544bfcfa5b2746ab8ff1810e0d035a8dd954dd6fcb"
+    }
   },
   "work/browser-tests/wog-four-lots-remote.mjs": {
     "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:24 (import); classification evidence, execution proof separate",
@@ -22339,7 +22347,7 @@
     "guardedReplay": {
       "tests": 3,
       "originalSha256": "172e114908e27662b49d98e0efd3915bd9b8f93ec3bb161d24de1e4cd76d6764",
-      "candidateSha256": "1657d44974b6323f84ca025d76d80588eee3b19b9f4e36108dc883c8880e9c72",
+      "candidateSha256": "4539bf6154910f8e95d0b03cffbc869b836f0e569fe718a6d6ee406810c6dfe3",
       "assertionTraceSha256": "9b47e60ed2fd8e327f96fd85cd7d2fe369186c0d387ff40fbcb5e83dc06a60e4"
     }
   },
@@ -24046,7 +24054,7 @@
     "guardedReplay": {
       "tests": 9,
       "originalSha256": "773233b56a38790eeb87cdbef2ae93485dd7df17dd928c6d91688a5866403664",
-      "candidateSha256": "ea65395393d06e768a09b4bbd7cffe866d5d7d7f08c4dd446ef370ddbfc8e621",
+      "candidateSha256": "54d103db5583f501129482831219e7be4e977eb31d1d4963e1e862f807b097e5",
       "assertionTraceSha256": "7744215ff4ee6825149e8f2f9bb0436bb295643f8fe1f36e8c071a656066bc13"
     }
   },

@@ -252,3 +252,39 @@ test('guards the two required roots only for a paired comparison', () => {
   expect(screenParameterDraft(single, COMPARISON)).not.toContain('throw')
   expect(screenParameterDraft(quoted, COMPARISON)).not.toContain('throw')
 })
+
+test('narrows native save nodes by their encoded kind before reading mine reserves', () => {
+  const valid = resolve(ROOT, TARGET)
+  const wrongKind = valid.replace('example', 'wrong-kind')
+  const absentField = valid.replace('example', 'absent-field')
+  const source = [
+    "import { nativeJsonSubtree } from './native-save-json-proof.mjs'",
+    'declare const bytes: Buffer',
+    "const { node } = nativeJsonSubtree(bytes, 'limitedMines')",
+    "if (node.type !== 5) throw Error('Expected object')",
+    'const entry = node.value[0]',
+    "if (entry === undefined) throw Error('Missing field')",
+    "if (entry.node.type !== 6) throw Error('Expected integer')",
+    'const reserve: number = entry.node.value',
+  ].join('\n')
+  const files = new Map([
+    [valid, source],
+    [wrongKind, source.replace('type !== 6', 'type !== 3')],
+    [
+      absentField,
+      source.replace(
+        "if (entry === undefined) throw Error('Missing field')",
+        '',
+      ),
+    ],
+  ])
+
+  const diagnostics = compilerDiagnostics(
+    virtualProject(files, compilerOptions()),
+  )
+
+  expect(diagnostics.has(valid)).toBe(false)
+  expect(diagnostics.get(wrongKind)).toHaveLength(1)
+  expect(diagnostics.get(wrongKind)?.[0]).toContain('TS2322')
+  expect(diagnostics.get(absentField)?.[0]).toContain('TS18048')
+})
