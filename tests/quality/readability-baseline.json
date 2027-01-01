@@ -2013,7 +2013,7 @@
   "work/browser-tests/wog-combat168-native-e2e.mjs goonk/simpleReturns": 1,
   "work/browser-tests/wog-commander-words-cases.mjs goonk/namedConditions": 9,
   "work/browser-tests/wog-commander-words-cases.mjs no-implicit-coercion": 2,
-  "work/browser-tests/wog-companion-lobby-cases.mjs goonk/namedConditions": 1,
+  "work/browser-tests/wog-companion-lobby-cases.mts goonk/namedConditions": 1,
   "work/browser-tests/wog-complete-crystal-native-e2e.mjs goonk/namedConditions": 3,
   "work/browser-tests/wog-complete-crystal-native-e2e.mjs goonk/plainReturnedObjects": 2,
   "work/browser-tests/wog-conflux-faerie-native-e2e.mjs goonk/namedConditions": 4,

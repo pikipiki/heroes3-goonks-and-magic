@@ -17927,10 +17927,17 @@
       "assertionTraceSha256": "d039cfc91cd0dd15278f8fa1027cd73ce508000461860f677ef7716a6585f58c"
     }
   },
-  "work/browser-tests/wog-companion-lobby-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:833 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-companion-lobby-cases.mts": {
+    "evidence": "WoG sous Chromium, même moteur, rapport identique et 16 assertions Node dans le même ordre. Sélection du compagnon.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-companion-lobby-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "85a206322bb650cb297246fcc0ca7c6b0086239cae2eb06c17084e75e9bb70a9",
+      "candidateSha256": "1658846448f0216ba1c05fd0a516d280a674ff4c8e27e6359473655e20d8e8d6",
+      "tests": 1,
+      "assertionTraceSha256": "6a2e866994ada5f8372eeda62424ed0a82b45c96fef1f21b93f03d38075326d0"
+    }
   },
   "work/browser-tests/wog-enhanced-commander-cases.mts": {
     "evidence": "WoG sous Chromium, même moteur, rapport identique et 19 assertions Node dans le même ordre. Commandant renforcé et double sort pour une charge. Comparaison des rapports à graine 15, mêmes assertions également sans graine imposée.",
@@ -17961,10 +17968,17 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/wog-enhanced-secondary-combat-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:916 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-enhanced-secondary-combat-cases.mts": {
+    "evidence": "WoG sous Chromium, même moteur, rapport identique et 45 assertions Node dans le même ordre. Navigation et combat.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-enhanced-secondary-combat-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "706feeb3bae65bff95611f9479caab87698d0460b181199985e2540ec2d0a7f7",
+      "candidateSha256": "dd995c8d1c790baa51f936ac1447eebe05533477ef6b19274b79f551073c3085",
+      "tests": 2,
+      "assertionTraceSha256": "ddd13bd9381bbf0757440ad2baa402c00784979a310a2cf193794608d6177191"
+    }
   },
   "work/browser-tests/wog-enhanced-secondary-magic-cases.mjs": {
     "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:909 (import); classification evidence, execution proof separate",
@@ -18161,10 +18175,17 @@
       "assertionTraceSha256": "92f1f8129d3fe10805e1eb4405dffd9f0d0f279d4793e0802d3cd8b69fdcec5d"
     }
   },
-  "work/browser-tests/wog-machine-fleets-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1075 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-machine-fleets-cases.mts": {
+    "evidence": "WoG sous Chromium, même moteur, rapport identique et 25 assertions Node dans le même ordre. Flottes et usine.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-machine-fleets-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "60d580718929d545ba47cd83ad0044166270dc084901fe9cbedf0c0078cb8794",
+      "candidateSha256": "51af948f39e96ab1fd6cb60f22ca3b4b5285f6020dd3895ec8a2ce13c57d2a3a",
+      "tests": 2,
+      "assertionTraceSha256": "a8b1f63ab5505c593a126c6f8e3ce33e9caa95f8f427cc55c49a20e817d1fbfb"
+    }
   },
   "work/browser-tests/wog-machine-participation-cases.mjs": {
     "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1061 (import); classification evidence, execution proof separate",

@@ -485,8 +485,25 @@
       "91be4b09bd411f0d5c9deec0f15cfb8adfb64ab20528245d591fde5df282caae"
     ],
     "replacementSources": {
-      "work/browser-tests/wog-henchmen-native-e2e.mjs": "3953b2a2c7a7436d66c9d67db82012aa740b2d8a6e6e9afabc0a9d3c819642cd",
-      "work/browser-tests/silent-audio.mts": "c7fdc0bf5d5b1c45d59926ca8aa3f76881e5ecc051594988a8a30557f3ebfe0d"
+      "work/browser-tests/wog-henchmen-native-e2e.mjs": "d950502679b68a82b439a1c8d26b8e2badcea0dad17e9046f0f4d8d07b7c0f39",
+      "work/browser-tests/silent-audio.mts": "c7fdc0bf5d5b1c45d59926ca8aa3f76881e5ecc051594988a8a30557f3ebfe0d",
+      "work/browser-tests/wog-commander-all-skills-cases.mts": "0fc616ff72936230aaff7ead8fe85a5f7015c17454485abe30cf4cc4f8e51218",
+      "work/browser-tests/wog-commander-huts-cases.mts": "13509d3aa2f910c0ccd8b0c5bd18caa11154822a9bbac9a618070e5a5226c04d",
+      "work/browser-tests/wog-commander-sanctuary-cases.mts": "36707e70dc431d53611f1189b649619f4a721894ac1ee7b3b39844c26a3e93f5",
+      "work/browser-tests/wog-companion-lobby-cases.mts": "1658846448f0216ba1c05fd0a516d280a674ff4c8e27e6359473655e20d8e8d6",
+      "work/browser-tests/wog-enhanced-commander-cases.mts": "613d7bbbb38d1cdaac8a1d0e1c143f49721633c63fbae13f870575a832ab929b",
+      "work/browser-tests/wog-enhanced-scouting-cases.mts": "1f61d8fa5ca152bcb5957921214b42025784e8531a2b82b0c1a3965696776d95",
+      "work/browser-tests/wog-enhanced-secondary-combat-cases.mts": "dd995c8d1c790baa51f936ac1447eebe05533477ef6b19274b79f551073c3085",
+      "work/browser-tests/wog-fireball-catapult-cases.mts": "aee01c1a294454ccbbacb9abec541a7130f4a1d46cc484f63dcbc92549c647d3",
+      "work/browser-tests/wog-first-aid-magic-cases.mts": "dd67411096d3643f19d6de579713f9bdbfd9d561ba9a2eec6111871fc3f0e361",
+      "work/browser-tests/wog-henchman-loss-cases.mts": "1a8eaa0f00aebd082fbecd62aa8b44c94b6ecac508ef52dd0327b6e02fddbcd4",
+      "work/browser-tests/wog-henchman-magic-cases.mts": "7b3de39813936ab7c1af7898c1e4315a73a309453bef64c0974014fb5f0385ef",
+      "work/browser-tests/wog-henchman-spell-damage-cases.mts": "f508535086c7ab0b2a17fb32b15d77d81308b3842792be9af1ceafb941e2ab3e",
+      "work/browser-tests/wog-hero-specialization-cases.mts": "500850d40342f6ea30d52fa6fcca9073452200724f0871608e25b2326dd25e73",
+      "work/browser-tests/wog-loan-bank-cases.mts": "a3de05157a10f68489658fb9b33767098d7bae47e2991864958c3ca311f60357",
+      "work/browser-tests/wog-machine-fleets-cases.mts": "51af948f39e96ab1fd6cb60f22ca3b4b5285f6020dd3895ec8a2ce13c57d2a3a",
+      "work/browser-tests/wog-spell-training-cases.mts": "790e23620ba3026768eda5e296dd2a266e276686ee8b3a86d0f1ed5e7a700080",
+      "work/browser-tests/wog-warfare-cases.mts": "464fa98a7445adb91ecc878f2d5631da5ba07df6a6ddd63bd8e584520390958c"
     }
   },
   "work/browser-tests/wog-options-layout-e2e.mjs": {
@@ -1769,7 +1786,7 @@
     ],
     "replacementSources": {
       "scripts/build-ui.mts": "34e79dffd1c4ed7187e66f3b942b4e00e5094d3d6f8cab7b689adefb8473ebc4",
-      "scripts/build-ui-cli.mts": "c38b31b6f2471859a588119a4bacbf6b8240976e9f04cf7a9789853380348dce",
+      "scripts/build-ui-cli.mts": "bc4df473640d503107579cba2ec67523eee96560daa82078460e6a82fe150c5e",
       "scripts/build-ui-output.d.mts": "e73bb0c4abcd8f7d9e72ebd8401e2f6679420898c7c6bc6262bbd08addb15fec"
     }
   },

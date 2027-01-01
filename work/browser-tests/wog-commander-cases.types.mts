@@ -1,3 +1,4 @@
+import type { AdventureResources } from './wog-adventure.types.mts'
 import type { Page } from 'playwright-core'
 import type { TrainingProgram } from './wog-spell-cases.types.mts'
 
@@ -137,16 +138,7 @@ export interface EnhancedScenario extends EnhancedSpell {
 }
 
 export interface SanctuaryFrame {
-  readonly resources: readonly [
-    wood: number,
-    mercury: number,
-    ore: number,
-    sulfur: number,
-    crystal: number,
-    gems: number,
-    gold: number,
-    ...extra: number[],
-  ]
+  readonly resources: AdventureResources
   readonly canUseMagic?: boolean
   readonly dialogKind?: string
   readonly turn?: boolean
@@ -172,5 +164,46 @@ export interface SanctuaryScenario extends SanctuaryTravel {
   page(): Page
   report: {
     scenarios: { donation: number; commanderReturnedToCombat: boolean }[]
+  }
+}
+
+export interface RecruitmentFrame {
+  readonly mode: string
+  readonly resources: readonly number[]
+  readonly townCommanderRecruitment?: unknown
+  readonly dialogPresentation: CommanderDialog & {
+    unit: { name: string }
+    choices: readonly { label: string }[]
+  }
+}
+
+interface RecruitmentReport {
+  enabled: true
+  cancelKeptGold: boolean
+  cost: number
+  commander: string
+  language: string
+}
+
+export interface RecruitmentScenario {
+  boot(options: {
+    enabled: boolean
+    inTown: boolean
+    adventureChoices: readonly (readonly [number, number])[]
+    artifactLanguage: string
+  }): Promise<unknown>
+  sheet(): Promise<unknown>
+  state(): Promise<RecruitmentFrame>
+  command(code: number, ...values: number[]): Promise<unknown>
+  wait(predicate: () => unknown): Promise<unknown>
+  wait<Value>(
+    predicate: (value: Value) => unknown,
+    value: Value,
+  ): Promise<unknown>
+  page(): Page
+  report: {
+    scenarios: (
+      RecruitmentReport | { enabled: false; recruitmentOffered: false }
+    )[]
   }
 }

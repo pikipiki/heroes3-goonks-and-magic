@@ -7815,7 +7815,7 @@
       "count": 2
     }
   },
-  "work/browser-tests/wog-companion-lobby-cases.mjs": {
+  "work/browser-tests/wog-companion-lobby-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 1
     },
@@ -8139,7 +8139,7 @@
       "count": 1
     }
   },
-  "work/browser-tests/wog-enhanced-secondary-combat-cases.mjs": {
+  "work/browser-tests/wog-enhanced-secondary-combat-cases.mts": {
     "playwright/no-raw-locators": {
       "count": 2
     }
@@ -8716,7 +8716,7 @@
       "count": 3
     }
   },
-  "work/browser-tests/wog-machine-fleets-cases.mjs": {
+  "work/browser-tests/wog-machine-fleets-cases.mts": {
     "playwright/no-raw-locators": {
       "count": 1
     }

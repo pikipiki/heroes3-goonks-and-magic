@@ -1,5 +1,14 @@
+import { orderCodes } from '../../src/browser/engine/order-codes.mts'
 import assert from 'node:assert/strict'
 import { selectHeroTab } from './native-ui-actions.mjs'
+import type { Page } from 'playwright-core'
+import type {
+  CompanionLobbyFrame,
+  CompanionLobbyScenario,
+  ResurrectionScenario,
+} from './wog-companion-lobby-cases.types.mts'
+
+declare const goonkMobileState: CompanionLobbyFrame
 
 export async function testCompanionLobby({
   boot,
@@ -12,7 +21,7 @@ export async function testCompanionLobby({
   command,
   save,
   report,
-}) {
+}: CompanionLobbyScenario): Promise<void> {
   await boot({
     enabled: false,
     companionChoice: 1,
@@ -34,7 +43,7 @@ export async function testCompanionLobby({
   await checkSheetWidth(page())
   await page().setViewportSize({ width: 844, height: 390 })
   await checkSheetWidth(page())
-  await command(63)
+  await command(orderCodes.closeHero)
   await wait(() => goonkMobileState.mode === 'map')
 
   await startBattle()
@@ -45,15 +54,23 @@ export async function testCompanionLobby({
   assert.equal(actor.count, 1)
   await resolve()
   const battleCompanion = (await sheet()).henchman
+  if (battleCompanion === undefined) {
+    throw new Error('Missing companion')
+  }
+
   assert(battleCompanion.alive && battleCompanion.experience > 0)
   assert.equal(battleCompanion.bannerStyle, 0)
-  await command(63)
+  await command(orderCodes.closeHero)
   await wait(() => goonkMobileState.mode === 'map')
   const bytes = await save()
   await page().close()
 
   await boot({ save: bytes, enabled: false })
   const restored = (await sheet()).henchman
+  if (restored === undefined || restored.unit === undefined) {
+    throw new Error('Missing companion')
+  }
+
   assert.equal(restored.unit.key, 'core:peasant')
   assert.equal(restored.experience, battleCompanion.experience)
   assert.equal(restored.bannerStyle, 0)
@@ -79,7 +96,7 @@ export async function testCompanionLobby({
   report.scenarios.push('lobby-companion-choice-off-overrides-installed-module')
 }
 
-async function checkSheetWidth(page) {
+async function checkSheetWidth(page: Page): Promise<void> {
   const { visible, scrollable } = await page
     .locator('.hero-equipment-page')
     .evaluate((panel) => ({
@@ -89,7 +106,13 @@ async function checkSheetWidth(page) {
   assert(visible > 0 && scrollable <= visible + 1)
 }
 
-async function testResurrection({ boot, page, wait, state, sheet }) {
+async function testResurrection({
+  boot,
+  page,
+  wait,
+  state,
+  sheet,
+}: ResurrectionScenario): Promise<void> {
   await boot({
     enabled: false,
     companionChoice: 1,

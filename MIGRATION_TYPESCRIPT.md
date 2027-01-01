@@ -4,6 +4,41 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, flottes et compétences de combat
+
+93 conversions reconnues depuis `394fa3f15`, hors production. G0 conserve
+433 fichiers (339 tests, 50 outils, 34 sources, 10 prototypes). Les 1 063
+chemins gelés restent intacts et hors de ce total.
+
+- Trois conversions, cinq parcours déjà exécutés, rapports et ordre
+  des 86 assertions identiques. Compagnon 16, flottes et usine 25,
+  navigation et combat 45. TypeScript strict, lint, format, signaux
+  statiques, inventaire et contrôle des commentaires validés.
+- Liaison ERA du lanceur après vérification des 17 modules renommés
+  et du son. Seules les extensions des imports ont changé depuis
+  `3a5570500`. La construction ajoute deux liens de témoins. Ses quatre
+  sorties et son journal sont identiques. 43 suites Node et natives,
+  104 succès et quatre cas ignorés par leurs conditions existantes.
+- Recrutement préparé séparément. DeepSeek a résolu sept diagnostics
+  avec cinq annotations en un appel. OpenCode a appliqué les annotations
+  validées en copie isolée. Contrôle répété et douze assertions identiques
+  en anglais et français. Le harnais assure toujours le transport.
+  Reprendre la conversion après publication du changement d’import du
+  helper, indispensable pour prouver le renommage depuis main. Ne pas
+  renvoyer le fichier. Vagues suspendues, meilleur pilote 1/20.
+- Sorcellerie mise de côté après divergence de dégâts. Rejeu JS à graine
+  15 terminé, TS interrompu. Les originaux sélection des règles et
+  neutres expérimentés dépassent leur délai. Aucun seuil modifié.
+
+Consigne permanente du propriétaire. Aucun navigateur de test sur le Mac,
+même sans interface. Tous les prochains essais navigateur, Safari inclus,
+sur GitHub Actions du dépôt public uniquement. Les scénarios arbitraires
+WoG ne sont pas sélectionnables dans les workflows actuels. Ne pas les
+compter comme vérifiés sans preuve distante. Poursuivre les tests Node
+et les outils. Regrouper 150 à 200 conversions avant qualification,
+Pages et Safari. Autorisation limitée aux références de couverture dans
+pages.yml. Aucun déploiement sur le serveur du relais.
+
 ## 2 janvier 2027 — P08 et P09, banque, machines et commandants
 
 90 conversions reconnues depuis `394fa3f15`, hors production. G0 conserve

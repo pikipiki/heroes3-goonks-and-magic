@@ -798,7 +798,7 @@ try{
   });
  }
  if(process.env.CASES==='companion-lobby'){
-  const {testCompanionLobby}=await import('./wog-companion-lobby-cases.mjs');
+  const {testCompanionLobby}=await import('./wog-companion-lobby-cases.mts');
   await testCompanionLobby({
    boot,page:()=>page,wait,state,sheet,startBattle,resolve,command,report,
    save:async()=>[...await readCompletedNativeSave(page,command,{tag:812})],
@@ -881,7 +881,7 @@ try{
   const context = {boot, state, command, wait, approachEnemy, resolve, page: () => page, report,
    save: async () => [...await readCompletedNativeSave(page, command, {tag: 959})]};
   if (process.env.CASES !== 'enhanced-secondary-adventure') {
-   const {testEnhancedSecondaryCombat} = await import('./wog-enhanced-secondary-combat-cases.mjs');
+   const {testEnhancedSecondaryCombat} = await import('./wog-enhanced-secondary-combat-cases.mts');
    await testEnhancedSecondaryCombat(context, process.env.CASES === 'enhanced-navigation');
   } else {
    const {testEnhancedSecondaryAdventure} = await import('./wog-enhanced-secondary-adventure-cases.mjs');
@@ -1040,7 +1040,7 @@ try{
    save: () => readCompletedNativeSave(page, command, {tag: 951})});
  }
  if (['machine-fleets','machine-fleets-factory'].includes(process.env.CASES)) {
-  const { testMachineFleets, testMachineFactory } = await import('./wog-machine-fleets-cases.mjs');
+  const { testMachineFleets, testMachineFactory } = await import('./wog-machine-fleets-cases.mts');
   if(process.env.CASES==='machine-fleets')await testMachineFleets({boot, sheet, state, command, wait, approachEnemy, page: () => page, report});
   await testMachineFactory({boot, sheet, state, command, wait, approachEnemy, page: () => page, report});
  }

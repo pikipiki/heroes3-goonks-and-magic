@@ -1,4 +1,8 @@
+import { orderCodes } from '../../src/browser/engine/order-codes.mts'
 import assert from 'node:assert/strict'
+import type { FleetFrame, FleetScenario } from './wog-machine-cases.types.mts'
+
+declare const goonkMobileState: FleetFrame
 
 export async function testMachineFleets({
   boot,
@@ -9,7 +13,7 @@ export async function testMachineFleets({
   approachEnemy,
   page,
   report,
-}) {
+}: FleetScenario): Promise<void> {
   await boot({
     enabled: false,
     inTown: true,
@@ -23,12 +27,12 @@ export async function testMachineFleets({
     enemyType: 'core:archer',
     enemyCount: 60,
   })
-  await command(5, 0)
+  await command(orderCodes.openTown, 0)
   await wait(() => goonkMobileState.mode === 'town')
   const startingGold = (await state()).resources[6]
 
   for (const owned of [0, 1, 2]) {
-    await command(39, 16)
+    await command(orderCodes.openBuilding, 16)
     await wait(() => goonkMobileState.dialogKind === 'blacksmith')
     const { blacksmith } = await state()
     assert.equal(blacksmith.cost, 1500)
@@ -41,11 +45,13 @@ export async function testMachineFleets({
           name: /^(?:Buy one unit|Acheter un exemplaire)$/u,
         })
         .tap()
-    } else await command(0)
+    } else await command(orderCodes.cancel)
+
     await wait(() => goonkMobileState.mode === 'town')
   }
+
   assert.equal((await state()).resources[6], startingGold - 3000)
-  await command(0)
+  await command(orderCodes.cancel)
   await wait(() => goonkMobileState.mode === 'map')
 
   const hero = await sheet()
@@ -53,16 +59,20 @@ export async function testMachineFleets({
     hero.warMachines.find((machine) => machine.name === 'Ballista')?.count,
     2,
   )
-  await command(63)
+  await command(orderCodes.closeHero)
   await wait(() => goonkMobileState.mode === 'map')
   await approachEnemy(3)
   await wait(() => goonkMobileState.mode === 'battle')
-  await command(15)
+  await command(orderCodes.endBattleOpening)
   await wait(() => goonkMobileState.battleUnits?.some((unit) => unit.enemy))
   const ballistas = (await state()).battleUnits.find(
     (unit) => !unit.enemy && unit.key === 'core:ballista',
   )
   assert.equal(ballistas?.count, 2)
+  if (ballistas === undefined) {
+    throw new Error('Missing ballistas')
+  }
+
   report.scenarios.push({
     boughtBallistas: 2,
     totalGoldPaid: 3000,
@@ -81,7 +91,7 @@ export async function testMachineFactory({
   approachEnemy,
   page,
   report,
-}) {
+}: FleetScenario): Promise<void> {
   await boot({
     enabled: false,
     adventureFixture: 'machine-fleets-factory',
@@ -98,7 +108,7 @@ export async function testMachineFactory({
     () => ['dialog', 'recruit'].includes(goonkMobileState.mode),
     null,
     12000,
-  ).catch(async (error) => {
+  ).catch(async (error: unknown) => {
     const snapshot = await state()
     const { mode, heroName, hasPath, heroMoving, mapOverview } = snapshot
     throw new Error(
@@ -114,19 +124,22 @@ export async function testMachineFactory({
   })
   if ((await state()).mode === 'dialog')
     await page().locator('[data-dialog-confirm]').tap()
+
   await wait(() => goonkMobileState.mode === 'recruit')
   const offer = await state()
   assert.equal(offer.recruitUnit.key, 'core:ballista')
   assert.equal(offer.recruitMaximum, 2)
-  await command(31, 2)
+  await command(orderCodes.setRecruitAmount, 2)
   await wait(() => goonkMobileState.recruitAmount === 2)
-  await command(32)
+  await command(orderCodes.confirmRecruitment)
   await wait(
     (expected) => goonkMobileState.resources[6] === expected,
     startingGold - 3000,
     12000,
   )
-  if ((await state()).mode === 'recruit') await command(33)
+  if ((await state()).mode === 'recruit')
+    await command(orderCodes.closeRecruitment)
+
   await wait(() => goonkMobileState.mode === 'map')
   assert.equal((await state()).resources[6], startingGold - 3000)
   const hero = await sheet()
