@@ -4,6 +4,42 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 1er janvier 2027 — P08 et P09, lectures de propriétés et contrôles CSS
+
+58 conversions vérifiées depuis `394fa3f15`, hors production. G0 conserve
+468 fichiers (372 tests, 52 outils, 34 sources et 10 prototypes).
+Aucun des 1 063 chemins gelés n’a changé. Aucun nouvel appel réel.
+Les vagues DeepSeek restent suspendues après le pilote à 1/20, seuil 10/20.
+
+- La suite generic-cumulative-303 conserve six cas, onze assertions Vitest
+  et 34 assertions Node dans le même ordre. Le validateur compare les six
+  formes exactes de lecture CSS avec garde, puis vérifie la structure
+  d’origine après effacement. Les cas négatifs couvrent suppression,
+  changement de comparaison, de résultat attendu, de source et skip.
+  Deux diagnostics de style résolus. Une occurrence héritée id-length
+  pour css est transférée depuis le TypeScript virtuel.
+- Le préparateur propose des gardes sur les lectures de propriétés
+  signalées par TypeScript hors assertions et blocs try. Il vérifie
+  les noms, la structure après formatage, les diagnostics et le lint
+  avant de remplacer le brouillon précédent. Sur 97 fichiers identiques,
+  2 304 diagnostics ramenés à 2 253. Le contrôle final des 23 brouillons
+  améliorés confirme la baisse de 668 à 617, avec 781 messages de lint
+  avant et après. Six étaient déjà bloqués par la structure.
+- Sur 63 autres fichiers, les étapes combinées réduisent les diagnostics
+  de 2 032 à 1 757. En tout, 123 simulations hors ligne sur 160 fichiers.
+  Aucun de ces brouillons ne suffit à lui seul pour terminer une conversion.
+- 1 009 tests ciblés passent dans 76 suites sur le code stabilisé.
+  TypeScript UI et qualité, lint, format, signaux, inventaire, modules,
+  commentaires et les 58 renommages vérifiés. La suite des dragons
+  primordiaux reste différée. Les deux tests JavaScript passent avec
+  la source locale, le brouillon strict dépasse 80 lignes par fonction.
+  writing-rules.mjs reste différé sur les contrats des plugins ESLint.
+
+Suite, poursuivre les contrats partagés et les conversions locales.
+Grouper le lot avant précontrôle et qualification sur le même SHA,
+Pages et Safari. Autorisation limitée aux références de couverture
+de pages.yml. Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, variables des anciens tests
 
 Le harnais prépare les types des variables initialisées par les fonctions

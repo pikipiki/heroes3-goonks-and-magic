@@ -13,13 +13,16 @@ import {
   selectorMayMatch,
   stylesheetImpact,
 } from './visual/css-impact.mts'
+import { required } from '../../src/browser/required-value.mts'
 
 const dependents = new Map([
   ['first', { tokens: new Set(['class:panel', 'tag:section', 'class:item']) }],
   ['second', { tokens: new Set(['class:other', 'tag:section']) }],
 ])
 
-const keys = (result) => [...result.impacted.keys()]
+const keys: (result: ReturnType<typeof stylesheetImpact>) => string[] = (
+  result,
+) => [...required(result, 'stylesheet impact').impacted.keys()]
 
 test('selector tokens and conservative functional pseudo matching', () => {
   assert.deepEqual(
@@ -33,11 +36,17 @@ test('selector tokens and conservative functional pseudo matching', () => {
   assert.deepEqual(requiredTokens('section\\'), new Set(['tag:section']))
   assert.deepEqual(requiredTokens(':root'), new Set())
   assert.equal(
-    selectorMayMatch('section.panel', dependents.get('first').tokens),
+    selectorMayMatch(
+      'section.panel',
+      required(dependents.get('first'), 'dependent').tokens,
+    ),
     true,
   )
   assert.equal(
-    selectorMayMatch('section.missing', dependents.get('first').tokens),
+    selectorMayMatch(
+      'section.missing',
+      required(dependents.get('first'), 'dependent').tokens,
+    ),
     false,
   )
 })
@@ -53,10 +62,13 @@ test('scoped changes, formatting, invalid stylesheet and global rules', () => {
     ['first'],
   )
   assert.equal(
-    stylesheetImpact(
-      '.panel{color:red}',
-      '/* x */ .panel { color: red; }',
-      dependents,
+    required(
+      stylesheetImpact(
+        '.panel{color:red}',
+        '/* x */ .panel { color: red; }',
+        dependents,
+      ),
+      'stylesheet impact',
     ).changedRules,
     0,
   )
@@ -69,7 +81,11 @@ test('scoped changes, formatting, invalid stylesheet and global rules', () => {
     '@import url("x.css");',
     'color: red;',
   ])
-    assert.equal(stylesheetImpact('', css, dependents).impacted.size, 2)
+    assert.equal(
+      required(stylesheetImpact('', css, dependents), 'stylesheet impact')
+        .impacted.size,
+      2,
+    )
 
   assert.deepEqual(
     keys(
@@ -119,13 +135,19 @@ test('sequence diff handles unchanged prefix/suffix, reorder, insertion and dele
   assert.equal(changedItems([], beforeItems).length, 3)
   assert.equal(changedItems(beforeItems, []).length, 3)
   assert.equal(
-    changedItems(beforeItems, [beforeItems[2], beforeItems[0], beforeItems[1]])
-      .length,
+    changedItems(beforeItems, [
+      required(beforeItems[2], 'style entry'),
+      required(beforeItems[0], 'style entry'),
+      required(beforeItems[1], 'style entry'),
+    ]).length,
     2,
   )
   assert.equal(
-    changedItems(beforeItems, [beforeItems[1], beforeItems[2], beforeItems[0]])
-      .length,
+    changedItems(beforeItems, [
+      required(beforeItems[1], 'style entry'),
+      required(beforeItems[2], 'style entry'),
+      required(beforeItems[0], 'style entry'),
+    ]).length,
     2,
   )
   assert.deepEqual(
@@ -186,7 +208,13 @@ test('edge cases for namespace selectors, empty and blockless at-rules and seque
   )
 })
 
-const violations = (rule, source) =>
+const violations: (
+  rule: typeof timerRule,
+  source: string,
+) => Array<{ ruleId: string | null; messageId: string | undefined }> = (
+  rule,
+  source,
+) =>
   new Linter()
     .verify(source, [
       {
@@ -203,7 +231,7 @@ test('generic policies reject forbidden identifiers and permit unrelated actions
   for (const [rule, name, permitted] of [
     [timerRule, 'setTimeout', 'queueMicrotask(() => {})'],
     [effectRule, 'useEffect', 'useMemo(() => 1, [])'],
-  ]) {
+  ] satisfies Array<[typeof timerRule, string, string]>) {
     expect(violations(rule, `${name}(() => {})`)).toEqual(violation)
     expect(violations(rule, `globalThis['${name}'](() => {})`)).toEqual(
       violation,

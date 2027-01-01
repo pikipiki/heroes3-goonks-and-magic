@@ -1,3 +1,4 @@
+import { testDiagnostic } from './deepseek-test-reads.mts'
 import { relative } from 'node:path'
 import typescript from 'typescript'
 
@@ -189,8 +190,8 @@ export function improvesState(
       return message.startsWith(OUTPUT_ERROR)
     }
 
-    if (stage === 'assignments') {
-      return /^TS(?:7005|7034): Variable /u.test(message)
+    if (stage === 'assignments' || stage === 'reads') {
+      return testDiagnostic(stage, message)
     }
 
     if (stage === 'errors') {

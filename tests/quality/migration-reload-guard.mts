@@ -133,7 +133,7 @@ function captureReader(guard: Node): typescript.ArrowFunction | undefined {
   return directCapture ? callback : undefined
 }
 
-export function checksMappedCapture(
+function checksMappedCapture(
   guard: Node,
   insideAssertion: (node: Node) => boolean,
 ): boolean {
@@ -267,4 +267,36 @@ export function checksRetryObservation(
     checksReloadResponse(guard, target, insideAssertion) ||
     checksRoomBounds(guard, target, insideAssertion)
   )
+}
+
+const STYLE_TEST = 'tests/quality/generic-cumulative-303.test.mts'
+const STYLE_ASSERTIONS = [
+  "assert.equal(selectorMayMatch('section.panel', required(dependents.get('first'), 'dependent').tokens), true)",
+  "assert.equal(selectorMayMatch('section.missing', required(dependents.get('first'), 'dependent').tokens), false)",
+  "assert.equal(required(stylesheetImpact('.panel{color:red}', '/* x */ .panel { color: red; }', dependents), 'stylesheet impact').changedRules, 0)",
+  "assert.equal(required(stylesheetImpact('', css, dependents), 'stylesheet impact').impacted.size, 2)",
+  "assert.equal(changedItems(beforeItems, [required(beforeItems[2], 'style entry'), required(beforeItems[0], 'style entry'), required(beforeItems[1], 'style entry')]).length, 2)",
+  "assert.equal(changedItems(beforeItems, [required(beforeItems[1], 'style entry'), required(beforeItems[2], 'style entry'), required(beforeItems[0], 'style entry')]).length, 2)",
+]
+
+export function checksCaptureRead(
+  guard: Node,
+  target: string,
+  insideAssertion: (node: Node) => boolean,
+): boolean {
+  if (target !== STYLE_TEST) {
+    return checksMappedCapture(guard, insideAssertion)
+  }
+
+  const statement = typescript.findAncestor(
+    guard,
+    typescript.isExpressionStatement,
+  )
+  if (!statement || insideAssertion(statement)) {
+    return false
+  }
+
+  const actual = statement.expression.getText()
+
+  return STYLE_ASSERTIONS.some((example) => sameErasedModule(example, actual))
 }

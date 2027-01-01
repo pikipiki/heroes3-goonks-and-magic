@@ -5,7 +5,11 @@ import { dirname, join } from 'node:path'
 
 import { expect, test } from 'vitest'
 
-import { prepareBrowserDrafts } from './deepseek-mechanical-hints.mts'
+import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
+import {
+  prepareBrowserDrafts,
+  prepareTestReads,
+} from './deepseek-mechanical-hints.mts'
 import {
   typedConsumers,
   withConsumerDiagnostics,
@@ -120,5 +124,64 @@ test('rejects a parameter draft that breaks a tracked caller outside the wave', 
     expect(drafts.has(helper)).toBe(false)
   } finally {
     rmSync(root, { force: true, recursive: true })
+  }
+})
+
+test('narrows only strict property reads in active test modules', async () => {
+  const root = join(import.meta.dirname, '../..')
+  const target = 'tests/quality/read-panel.dom.test.mts'
+  const active = join(root, target)
+  const direct = join(root, 'tests/read-state.test.mts')
+  const assertion = join(root, 'tests/assertion.test.mts')
+  const caught = join(root, 'tests/caught.test.mts')
+  const assigned = join(root, 'tests/assigned.test.mts')
+  const collision = join(root, 'tests/collision.test.mts')
+  const atLimit = join(root, 'tests/limit.test.mts')
+  const historical = join(root, 'tests/fixtures/archive.test.mts')
+  const prefix =
+    "import assert from 'node:assert/strict'\nconst entries = [{ name: 'hero' }]\n"
+  const source = prefix + 'export const name = entries[0].name'
+  const full = source + "\nentries.push({ name: 'unit' })".repeat(297)
+  const files = new Map([
+    [atLimit, full],
+    [active, source],
+    [direct, prefix + 'export const name = entries.at(0).name'],
+    [assertion, prefix + "assert.equal(entries[0].name, 'hero')"],
+    [caught, prefix + 'try { entries[1].name } catch {}'],
+    [assigned, prefix + "entries[0].name = 'army'"],
+    [collision, source + '\nconst required = 1'],
+    [historical, source],
+  ])
+  const options = compilerOptions()
+  const project = virtualProject(files, options)
+  const errors = compilerDiagnostics(project)
+  const drafts = prepareBrowserDrafts(files, options, project, errors, root)
+  const context = { options, roots: project.getRootFileNames() }
+
+  await prepareTestReads(files, context, root, errors, drafts)
+
+  const draft = drafts.get(active)
+  const plain = drafts.get(direct)
+
+  expect(errors.get(active)).toHaveLength(1)
+  expect(drafts.size).toBe(2)
+  expect(draft?.diagnostics).toEqual([])
+  expect(plain?.diagnostics).toEqual([])
+  expect(draft?.source).toContain("required(entries[0], 'test value').name")
+  expect(plain?.source).toContain("required(entries.at(0), 'test value').name")
+  expect(
+    guardedMigrationDifference(source, draft?.source ?? '', target),
+  ).toBeUndefined()
+
+  for (const skipped of [
+    assertion,
+    caught,
+    assigned,
+    collision,
+    historical,
+    atLimit,
+  ]) {
+    expect(errors.get(skipped)).toHaveLength(1)
+    expect(drafts.has(skipped)).toBe(false)
   }
 })

@@ -1,5 +1,6 @@
 import { relative } from 'node:path'
 
+import { testReadDrafts, screenTestReads } from './deepseek-test-reads.mts'
 import { applyContracts } from './deepseek-contract-drafts.mts'
 import { committedDeclaration } from './deepseek-reference-signatures.mts'
 import { sameErasedModule } from './check-erased-module.mts'
@@ -251,4 +252,30 @@ export function prepareBrowserDrafts(
   applyContracts(files, results, context, root, committedDeclaration)
 
   return results
+}
+
+export async function prepareTestReads(
+  files: ReadonlyMap<string, string>,
+  context: DraftContext,
+  root: string,
+  errors: ReadonlyMap<string, readonly string[]>,
+  results: Map<string, BrowserDraft>,
+): Promise<void> {
+  const sources = new Map(files)
+  const residual = new Map(errors)
+  for (const [path, entry] of results) {
+    sources.set(path, entry.source)
+    residual.set(path, entry.diagnostics)
+  }
+
+  const reads = testReadDrafts(files, sources, context, root, residual)
+  if (!reads.size) {
+    return
+  }
+
+  await screenTestReads(files, sources, reads, root, context)
+  const checked = verifiedDrafts(sources, reads, context, residual, 'reads')
+  for (const [path, entry] of checked) {
+    results.set(path, entry)
+  }
 }

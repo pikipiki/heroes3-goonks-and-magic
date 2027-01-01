@@ -12835,10 +12835,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/generic-cumulative-303.test.mjs": {
-    "evidence": "Vitest Node discovery, generic config and lint policies plus CSS parser impact characterization, exact cumulative qualification pending",
+  "tests/quality/generic-cumulative-303.test.mts": {
+    "evidence": "Vitest, 6 cas, 11 assertions Vitest et 34 assertions Node identiques avant et après conversion. Même ordre des comparaisons strictes.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/generic-cumulative-303.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "8c751d0ffdb4ea3b67b42425f39ea8fec0db61b9d1b8e65d617fa558203d6162",
+      "candidateSha256": "219c82e1a8f267162af55e7d6a6b8cc837927d57d5e88bb9cd4956c354949c96",
+      "tests": 6,
+      "assertionTraceSha256": "1d3b466625ddb014354582935fb1de96c7cef7f07fa0aac55e2d4afebb544a44"
+    }
   },
   "tests/quality/git-browser-reference.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -28398,6 +28405,12 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Vitest contrôle le type MIME, les exceptions et le maintien du statut 404."
+  },
+  "tests/quality/deepseek-test-reads.mts": {
+    "control": "native",
+    "evidence": "Préparation des lectures de propriétés dans les tests actifs. Rejeu de la commande et cas de deepseek-typescript-consumers.test.mts.",
+    "owner": "quality",
+    "role": "active_tool"
   },
   "tests/quality/deepseek-native-drafts.mts": {
     "control": "native",

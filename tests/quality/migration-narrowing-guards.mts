@@ -181,7 +181,7 @@ function assertionCall(expression: Expression): boolean {
   return (property || call) && assertionCall(expression.expression)
 }
 
-function insideAssertion(node: Node): boolean {
+export function insideAssertion(node: Node): boolean {
   for (let ancestor = node.parent; ancestor; ancestor = ancestor.parent) {
     if (
       typescript.isCallExpression(ancestor) &&

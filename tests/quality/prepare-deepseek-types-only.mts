@@ -9,6 +9,7 @@ import { z } from 'zod'
 import {
   mechanicalHints,
   prepareBrowserDrafts,
+  prepareTestReads,
 } from './deepseek-mechanical-hints.mts'
 import { inferVitestCaseTypes } from './infer-mechanical-test-cases.mts'
 import {
@@ -138,12 +139,12 @@ function literalCaseHints(
   return hints
 }
 
-function prepare(
+async function prepare(
   requested: readonly string[],
   output: string,
   withHints: boolean,
   withDrafts: boolean,
-): void {
+): Promise<void> {
   const scope = activeScope()
   const activeFiles = Object.values(scope).flat()
   const active = new Set(activeFiles)
@@ -169,6 +170,11 @@ function prepare(
   const drafts = withDrafts
     ? prepareBrowserDrafts(typed, options, project, errors, ROOT)
     : undefined
+  if (drafts) {
+    const context = { options, roots: project.getRootFileNames() }
+    await prepareTestReads(typed, context, ROOT, errors, drafts)
+  }
+
   const baseline = withConsumerDiagnostics(errors, consumers)
   const references = new Map(typed)
   for (const [path, draft] of drafts ?? []) {
@@ -237,5 +243,5 @@ if (requested.length === 0) {
     { mode: 0o600 },
   )
 } else {
-  prepare(requested, output, withHints, withDrafts)
+  await prepare(requested, output, withHints, withDrafts)
 }

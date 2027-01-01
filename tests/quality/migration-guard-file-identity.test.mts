@@ -101,3 +101,47 @@ test('rejects a file identity assertion used as a value or inside another assert
   expect(difference('const value = ' + CHECKED)).toBeDefined()
   expect(difference('assert.throws(() => { ' + CHECKED + ' })')).toBeDefined()
 })
+
+const CSS_TARGET = 'tests/quality/generic-cumulative-303.test.mts'
+const CSS_IMPORT = "import { strict as assert } from 'node:assert';"
+const CSS_GUARD =
+  "import { required } from '../../src/browser/required-value.mts';"
+const CSS_READ = "stylesheetImpact('', css, dependents)"
+const CSS_ASSERTION = `assert.equal(${CSS_READ}.impacted.size, 2)`
+const CHECKED_CSS = CSS_ASSERTION.replace(
+  CSS_READ,
+  `required(${CSS_READ}, 'stylesheet impact')`,
+)
+
+test('confines stylesheet narrowing to the checked comparison and suite', () => {
+  const prior = CSS_IMPORT + CSS_ASSERTION
+  const proposed = CSS_IMPORT + CSS_GUARD + CHECKED_CSS
+
+  expect(
+    guardedMigrationDifference(prior, proposed, CSS_TARGET),
+  ).toBeUndefined()
+  expect(guardedMigrationDifference(prior, proposed, TARGET)).toBeDefined()
+
+  for (const changed of [
+    CHECKED_CSS.replace('size, 2', 'size, 1'),
+    CHECKED_CSS.replace('equal', 'notEqual'),
+    CHECKED_CSS.replace('css,', 'other,'),
+    CHECKED_CSS.replace('2)', "required(2, 'expected'))"),
+    '',
+  ]) {
+    const next = CSS_IMPORT + CSS_GUARD + changed
+
+    expect(guardedMigrationDifference(prior, next, CSS_TARGET)).toBeDefined()
+  }
+
+  const suite = `test('impact', () => { ${CSS_ASSERTION} })`
+  const skipped = `test.skip('impact', () => { ${CHECKED_CSS} })`
+
+  expect(
+    guardedMigrationDifference(
+      CSS_IMPORT + suite,
+      CSS_IMPORT + CSS_GUARD + skipped,
+      CSS_TARGET,
+    ),
+  ).toBeDefined()
+})

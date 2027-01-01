@@ -17,7 +17,7 @@ import {
   guardedPanelEdits,
 } from './migration-guard-imports.mts'
 import typescript from 'typescript'
-import { checksMappedCapture } from './migration-reload-guard.mts'
+import { checksCaptureRead } from './migration-reload-guard.mts'
 import {
   validFixture,
   TOWN_TESTS,
@@ -201,7 +201,7 @@ function requiredValueEdits(
       !checksListenerCall(node, insideAssertion) &&
       !checksIndexedSum(node, insideAssertion) &&
       !checksFileIdentity(node, insideAssertion) &&
-      !checksMappedCapture(node, insideAssertion),
+      !checksCaptureRead(node, target, insideAssertion),
   )
   if (!calls.length) {
     return []
