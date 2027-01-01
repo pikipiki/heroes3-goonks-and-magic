@@ -31,6 +31,7 @@ function normalizeGrouping(value: unknown): unknown {
     expression.type === 'LogicalExpression' ||
     expression.type === 'AssignmentExpression' ||
     expression.type === 'ConditionalExpression' ||
+    expression.type === 'AwaitExpression' ||
     expression.type === 'ArrayExpression' ||
     expression.type === 'JSXElement' ||
     expression.type === 'JSXFragment'

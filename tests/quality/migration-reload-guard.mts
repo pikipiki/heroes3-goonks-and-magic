@@ -183,3 +183,29 @@ export function checksMappedCapture(
 
   return trusted && sameErasedModule(plain, comparison.getText())
 }
+
+const FILE_FAILURE = `try {} catch (error) {
+  if (typeof error !== 'object') { throw error }
+  if (error === null) { throw error }
+  if (!('code' in error)) { throw error }
+  if (error.code !== 'ENOENT') throw error
+  return route.fulfill({ status: 404 })
+}`
+
+export function rethrowsFileError(value: typescript.Identifier): boolean {
+  const branch = value.parent.parent.parent
+  if (!typescript.isIfStatement(branch)) {
+    return false
+  }
+
+  const body = branch.parent
+  if (!typescript.isBlock(body) || !typescript.isCatchClause(body.parent)) {
+    return false
+  }
+
+  const clause = body.parent.getText()
+  const original = 'function respond() { ' + FILE_FAILURE + ' }'
+  const proposed = 'function respond() { try {} ' + clause + ' }'
+
+  return sameErasedModule(original, proposed)
+}

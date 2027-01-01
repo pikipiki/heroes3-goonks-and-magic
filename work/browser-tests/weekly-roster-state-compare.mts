@@ -13,7 +13,23 @@ import { screenCases, stateFor } from './material-screen-cases.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mts'
 
+import { requireFixture } from './file-response-fixture.mts'
+import type { Shots } from './comparison-shots.types.mts'
+import type { Page } from 'playwright-core'
+
 const [workspace, reference, output] = process.argv.slice(2)
+if (workspace === undefined) {
+  throw new Error('Missing workspace')
+}
+
+if (reference === undefined) {
+  throw new Error('Missing reference')
+}
+
+if (output === undefined) {
+  throw new Error('Missing output')
+}
+
 const origin = 'http://localhost'
 const viewports = [
   { width: 320, height: 568 },
@@ -21,7 +37,10 @@ const viewports = [
   { width: 820, height: 1180 },
   { width: 1180, height: 820 },
 ]
-const languages = {
+const languages: Record<
+  string,
+  { recruits: RegExp; table: string; close: RegExp; locked: string }
+> = {
   fr: {
     recruits: /Recrues dans 1 jour/,
     table: 'Recrues par niveau',
@@ -36,10 +55,16 @@ const languages = {
   },
 }
 const states = ['map', 'town']
-const hash = (data) => createHash('sha256').update(data).digest('hex')
-const mime = { '.mjs': 'text/javascript', '.css': 'text/css' }
 
-function fixture(locale, state) {
+const hash = (data: Buffer): string =>
+  createHash('sha256').update(data).digest('hex')
+
+const mime: Record<string, string> = {
+  '.mjs': 'text/javascript',
+  '.css': 'text/css',
+}
+
+function fixture(locale: string, state: unknown): string {
   return `<!doctype html><html lang="${locale}">
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/web/mobile.css"><link rel="stylesheet" href="/web/h3-theme.css">
@@ -63,43 +88,80 @@ function fixture(locale, state) {
     </script>`
 }
 
-async function prepare(page, source, locale, state, commands) {
+async function prepare(
+  page: Page,
+  source: string,
+  locale: string,
+  state: unknown,
+  commands: unknown[],
+): Promise<void> {
   await silenceTestAudio(page)
-  await page.exposeFunction('recordWeeklyCommand', (argument) =>
+  await page.exposeFunction('recordWeeklyCommand', (argument: unknown) =>
     commands.push(argument),
   )
   await page.route('**/*', async (route) => {
     const url = new URL(route.request().url())
     if (url.origin !== origin) return route.abort()
+
     if (url.pathname === '/fixture') {
       return route.fulfill({
         contentType: 'text/html',
         body: fixture(locale, state),
       })
     }
+
     if (url.pathname === '/opfs-worker.js') {
       return route.fulfill({
         contentType: 'text/javascript',
         body: 'export const opfsList=async()=>({}),opfsUnlink=async()=>{},opfsFlush=async()=>{};',
       })
     }
+
     if (!url.pathname.startsWith('/web/')) return route.fulfill({ status: 404 })
+
     try {
-      return await route.fulfill({
-        contentType: mime[extname(url.pathname)],
-        path: findBrowserModuleFile(source, url.pathname.slice(1)),
-      })
+      return await route.fulfill(
+        requireFixture(
+          {
+            contentType: mime[extname(url.pathname)],
+            path: findBrowserModuleFile(source, url.pathname.slice(1)),
+          },
+          'file',
+        ),
+      )
     } catch (error) {
+      if (typeof error !== 'object') {
+        throw error
+      }
+
+      if (error === null) {
+        throw error
+      }
+
+      if (!('code' in error)) {
+        throw error
+      }
+
       if (error.code !== 'ENOENT') throw error
+
       return route.fulfill({ status: 404 })
     }
   })
 }
 
-async function sample(page, source, locale, mode) {
+async function sample(
+  page: Page,
+  source: string,
+  locale: string,
+  mode: string,
+): Promise<Shots> {
   const names = languages[locale]
-  const errors = []
-  const commands = []
+  if (names === undefined) {
+    throw new Error('Missing language')
+  }
+
+  const errors: string[] = []
+  const commands: unknown[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   const entry = screenCases.find(
     ([screen]) => screen === 'weekly-roster-' + mode,
@@ -117,7 +179,7 @@ async function sample(page, source, locale, mode) {
   const close = page
     .getByRole('dialog')
     .getByRole('button', { name: names.close })
-  const expectedCommands = []
+  const expectedCommands: number[] = []
   let beforeClose
   for (const cycle of [1, 2, 3]) {
     await expect(calendar).toHaveAttribute('aria-expanded', 'false')
@@ -130,6 +192,7 @@ async function sample(page, source, locale, mode) {
         animations: 'disabled',
         caret: 'hide',
       })
+
     expectedCommands.push(1)
     await expect.poll(() => commands).toEqual(expectedCommands)
     await close.press('Enter')
@@ -138,7 +201,12 @@ async function sample(page, source, locale, mode) {
     expectedCommands.push(0)
     await expect.poll(() => commands).toEqual(expectedCommands)
   }
+
   assert.deepEqual(errors, [])
+  if (beforeClose === undefined) {
+    throw new Error('Missing capture')
+  }
+
   return [
     {
       state: mode,
@@ -164,7 +232,7 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
     for (const locale of Object.keys(languages)) {
       for (const viewport of viewports) {
         for (const mode of states) {
-          const captures = []
+          const captures: Shots[] = []
           for (const source of [reference, workspace]) {
             const page = await browser.newPage({
               viewport,
@@ -177,9 +245,22 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
               await page.close()
             }
           }
+
           const [expected, actual] = captures
+          if (expected === undefined) {
+            throw new Error('Missing reference')
+          }
+
+          if (actual === undefined) {
+            throw new Error('Missing capture')
+          }
+
           for (const [index, result] of actual.entries()) {
-            const expectedResult = expected[index]
+            const expectedResult: Shots[number] | undefined = expected[index]
+            if (expectedResult === undefined) {
+              throw new Error('Missing expected result')
+            }
+
             assert.equal(result.state, expectedResult.state)
             const prefix = `${engineName}-${locale}-${viewport.width}-${result.state}`
             const comparison = compareStorybookPixels(
@@ -209,6 +290,7 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
     await browser.close()
   }
 }
+
 await writeFile(
   join(output, 'comparison.json'),
   JSON.stringify(evidence, null, 2) + '\n',

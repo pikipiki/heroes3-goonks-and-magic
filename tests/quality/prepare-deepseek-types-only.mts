@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import typescript from 'typescript'
 import { z } from 'zod'
 
+import { nativeDrafts } from './deepseek-native-drafts.mts'
 import { mechanicalHints } from './deepseek-mechanical-hints.mts'
 import { inferVitestCaseTypes } from './infer-mechanical-test-cases.mts'
 import {
@@ -135,6 +136,7 @@ function prepare(
   requested: readonly string[],
   output: string,
   withHints: boolean,
+  withDrafts: boolean,
 ): void {
   const scope = activeScope()
   const activeFiles = Object.values(scope).flat()
@@ -157,6 +159,9 @@ function prepare(
   const project = virtualProject(typed, options)
   const errors = compilerDiagnostics(project)
   const hints = withHints ? mechanicalHints(typed, options, errors) : undefined
+  const drafts = withDrafts
+    ? nativeDrafts(typed, options, project, errors, ROOT)
+    : undefined
   const entries = []
   for (const [filename, source] of originals) {
     const target = filename.replace(/\.mjs$/u, '.mts')
@@ -171,6 +176,7 @@ function prepare(
       output_path: target,
       source,
       diagnostics: errors.get(absolute) ?? [],
+      native_draft: drafts?.get(absolute),
       references: referenceSignatures(parsed, project),
       case_type_hints: literalCaseHints(parsed),
       mechanical_type_hints: withHints
@@ -186,12 +192,14 @@ function prepare(
 
 const [, , output, ...argumentsList] = process.argv
 const withHints = argumentsList.includes('--mechanical-hints')
+const withDrafts = argumentsList.includes('--native-drafts')
 const requested = argumentsList.filter(
-  (argument) => argument !== '--mechanical-hints',
+  (argument) =>
+    argument !== '--mechanical-hints' && argument !== '--native-drafts',
 )
 if (!output) {
   throw new Error(
-    'Usage: prepare-deepseek-types-only.mts OUTPUT.json [--mechanical-hints] [SOURCE.mjs ...]',
+    'Usage: prepare-deepseek-types-only.mts OUTPUT.json [--mechanical-hints] [--native-drafts] [SOURCE.mjs ...]',
   )
 }
 
@@ -202,5 +210,5 @@ if (requested.length === 0) {
     { mode: 0o600 },
   )
 } else {
-  prepare(requested, output, withHints)
+  prepare(requested, output, withHints, withDrafts)
 }

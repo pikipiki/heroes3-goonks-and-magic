@@ -16952,10 +16952,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/native-resource-amounts-compare.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/native-resource-amounts-compare.mts": {
+    "evidence": "G2 via build:ui, 32 exécutions, 160 assertions Playwright et 866 Node. Les 64 PNG sont identiques avant et après conversion.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/native-resource-amounts-compare.mjs",
+    "guardedReplay": {
+      "originalSha256": "16ccee8f9264a18f7f3ab32441fa3911f4cfd527d95b2e973b73c60561699050",
+      "candidateSha256": "281e1559fdf1ffc048a830c5cc4e97f1b531b983314063ef2a653520678893cc",
+      "tests": 32,
+      "assertionTraceSha256": "521e3dc18abda954cf253f8326f86f84915d064742152e773b24ac2d8f558bc7"
+    }
   },
   "work/browser-tests/native-scenario.mts": {
     "evidence": "Contrôle strict et même AST après effacement des types. Mêmes entrées de carte produites et même test du moteur réel.",
@@ -17333,10 +17340,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/resource-rows-compare.mjs": {
-    "evidence": "docs/typescript-migration/g2-proofs.json (witness script); classification evidence, execution proof separate",
+  "work/browser-tests/resource-rows-compare.mts": {
+    "evidence": "G2 via build:ui, 32 exécutions, 288 assertions Playwright et 898 Node. Les 128 PNG sont identiques avant et après conversion.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/resource-rows-compare.mjs",
+    "guardedReplay": {
+      "originalSha256": "dc99799abbf51d97ffa5e22381375e6f73af3189c7b5f0589a1b67ab2c5228fc",
+      "candidateSha256": "e4b2695b52bde9012cc474e3f81e08c01cee2d7a76a1264353d9992930d74504",
+      "tests": 32,
+      "assertionTraceSha256": "bacb08e21bca78dbdbdd3654249e775f28bb9016507ae757a9aef648197cc641"
+    }
   },
   "work/browser-tests/resources-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
@@ -17600,10 +17614,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/weekly-roster-state-compare.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/weekly-roster-state-compare.mts": {
+    "evidence": "G2 via build:ui, 64 exécutions, 1536 assertions Playwright et 226 Node. Les 64 PNG sont identiques avant et après conversion.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/weekly-roster-state-compare.mjs",
+    "guardedReplay": {
+      "originalSha256": "b4c4909b7bc3ae96de5bee8a96cd2b2887cf05d03e0f16c12825b4483a4da231",
+      "candidateSha256": "5862923035f844e391042c5449c1fe3f3d206b8682701621d006b751d9b1d84b",
+      "tests": 64,
+      "assertionTraceSha256": "e1ab1dfdf036a3f75aca82b14437d983361f96b72b598de3eeec73287dd9ae73"
+    }
   },
   "work/browser-tests/wog-advanced-class-progression-cases.mjs": {
     "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:852 (import); work/browser-tests/wog-henchmen-native-e2e.mjs:886 (import); classification evidence, execution proof separate",
@@ -28235,5 +28256,26 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Vitest refuse une commande altérée, un lecteur inattendu ou des données de ville invalides."
+  },
+  "work/browser-tests/file-response-fixture.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Contrat de réponse fichier de Playwright vérifié par trois parcours G2 et les tests de garde."
+  },
+  "tests/quality/migration-guard-route.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest contrôle le type MIME, les exceptions et le maintien du statut 404."
+  },
+  "tests/quality/deepseek-native-drafts.mts": {
+    "control": "native",
+    "evidence": "Préparation locale facultative des gardes sur les lectures directes de l’état mobile, contrôlée par TypeScript et le validateur de migration.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/deepseek-native-drafts.test.mts": {
+    "evidence": "Vitest vérifie les lectures facultatives, les assertions et les diagnostics résiduels.",
+    "owner": "quality",
+    "role": "active_test"
   }
 }

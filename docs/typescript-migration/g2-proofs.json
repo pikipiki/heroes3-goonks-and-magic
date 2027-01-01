@@ -944,6 +944,10 @@
       "name": "weekly-roster",
       "script": "weekly-roster-state-compare",
       "sources": [
+        "scripts/build-ui-cli.mts",
+        "work/browser-tests/weekly-roster-state-compare.mts",
+        "work/browser-tests/comparison-shots.types.mts",
+        "work/browser-tests/file-response-fixture.mts",
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",
@@ -999,6 +1003,10 @@
       "name": "resource-amounts",
       "script": "native-resource-amounts-compare",
       "sources": [
+        "scripts/build-ui-cli.mts",
+        "work/browser-tests/native-resource-amounts-compare.mts",
+        "work/browser-tests/comparison-shots.types.mts",
+        "work/browser-tests/file-response-fixture.mts",
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",
@@ -1126,6 +1134,10 @@
       "name": "resource-rows",
       "script": "resource-rows-compare",
       "sources": [
+        "scripts/build-ui-cli.mts",
+        "work/browser-tests/resource-rows-compare.mts",
+        "work/browser-tests/comparison-shots.types.mts",
+        "work/browser-tests/file-response-fixture.mts",
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",

@@ -1,4 +1,5 @@
 import typescript from 'typescript'
+import { rethrowsFileError } from './migration-reload-guard.mts'
 
 import { sameErasedModule } from './check-erased-module.mts'
 import { identifiers, importedNodeAssert } from './migration-guard-imports.mts'
@@ -194,6 +195,10 @@ export function checksInlineProjects(
 }
 
 export function ordinaryError(expression: Expression): boolean {
+  if (typescript.isIdentifier(expression)) {
+    return rethrowsFileError(expression)
+  }
+
   if (!typescript.isNewExpression(expression)) {
     return false
   }

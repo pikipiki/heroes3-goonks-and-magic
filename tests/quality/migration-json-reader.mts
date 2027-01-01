@@ -13,6 +13,16 @@ import { readsJsonFile, readsMergedRecords } from './migration-file-reader.mts'
 import type { RequiredCall } from './migration-required-guard.types.mts'
 import type { CallExpression, Identifier } from 'typescript'
 
+export const FILE_TESTS: ReadonlySet<string> = new Set([
+  'work/browser-tests/native-resource-amounts-compare.mts',
+  'work/browser-tests/resource-rows-compare.mts',
+  'work/browser-tests/weekly-roster-state-compare.mts',
+])
+const FILE_RESPONSE = `route.fulfill({
+  contentType: mime[extname(url.pathname)],
+  path: findBrowserModuleFile(source, url.pathname.slice(1)),
+})`
+
 const CAVE = 'work/browser-tests/qualify-cave-demolition.mts'
 export const TOWN_TESTS: ReadonlyMap<string, string> = new Map([
   ['work/browser-tests/qualify-tavern-candidate.mts', 'candidate'],
@@ -302,6 +312,20 @@ function parsedFixture(call: RequiredCall): boolean {
 }
 
 export function validFixture(target: string, call: RequiredCall): boolean {
+  if (FILE_TESTS.has(target)) {
+    const [response, label] = call.arguments
+    const parent = call.parent
+    if (!typescript.isCallExpression(parent) || label.text !== 'file') {
+      return false
+    }
+
+    const direct = parent.arguments.length === 1 && parent.arguments[0] === call
+    const restored =
+      parent.expression.getText() + '(' + response.getText() + ')'
+
+    return direct && sameErasedModule(FILE_RESPONSE, restored)
+  }
+
   const schema = TOWN_TESTS.get(target)
   if (schema === undefined) {
     return parsedFixture(call)

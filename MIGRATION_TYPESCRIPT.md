@@ -4,6 +4,71 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 1er janvier 2027 — P08 et P09, préparer les parcours natifs avant DeepSeek
+
+Depuis `8e361677c`, trois conversions de plus. G0 compte localement
+499 fichiers actifs, dont 392 tests, 61 outils, 36 sources et 10 prototypes.
+Les 27 conversions depuis `394fa3f15` attendent une qualification groupée.
+Les 1 063 fichiers gelés restent intacts.
+
+### Procédure DeepSeek pour les tests natifs
+
+Le pilote reste clos à 1/20. Les 57 réponses archivées comprennent
+25 propositions de code, 20 sorties interrompues à la limite de génération,
+deux erreurs d’application des extraits et dix autres blocages.
+Treize fichiers touchés par une troncature, neuf au premier appel, huit à
+la première correction, trois à la seconde. Un seul a épuisé trois sorties.
+La limite de réponse est indépendante des 300 lignes utiles. Après une
+troncature, préparer un diagnostic plus court et un extrait ciblé dans le
+budget de corrections restant. Ne pas répéter un envoi clos.
+Quatre autres fichiers du pilote ont été terminés localement. Ne pas les
+compter comme des réussites du modèle. Aucun nouvel appel, aucune troisième
+correction et aucune vague sous le seuil de 10 réussites sur 20.
+
+1. Vérifier le JavaScript d’origine sur la même matrice avant de sélectionner
+   des fichiers. Si l’original échoue, conserver l’échec à traiter séparément.
+2. Préparer localement les fichiers actifs avec
+   `node tests/quality/prepare-deepseek-types-only.mts SORTIE --native-drafts SOURCES...`.
+   Le champ facultatif `native_draft` contient le brouillon et les diagnostics
+   résiduels. La source et ses diagnostics initiaux restent intacts.
+   Les gardes ne visent que les lectures directes de l’état mobile au début
+   d’une expression de rappel. Exclure les accès optionnels et les assertions.
+   Refuser tout changement de structure hors gardes et tout nouveau diagnostic.
+3. Pour une future reprise autorisée, travailler par extraits courts sur le
+   brouillon, en regroupant les diagnostics répétés avec toutes leurs positions.
+   Conserver l’original Git pour le contrôle final. Ne jamais transmettre deux
+   copies complètes, le registre, des chemins privés ou une clé. Huit envois
+   simultanés au plus, deux corrections maximum. Aucun changement de workflow.
+4. Repasser chaque proposition par `review-typescript-offers.mts --guards`
+   contre le JavaScript d’origine, avant et après formatage. Les parenthèses
+   autour d’un await entier ne changent pas son opérande. Les tests refusent
+   toute modification du regroupement, des appels et des chaînes optionnelles.
+   Conserver TypeScript strict, lint et références non croissantes, tests
+   et assertions identiques en nombre et en résultat, puis preuves visuelles.
+   Un brouillon ou une baisse des diagnostics ne vaut pas une conversion.
+
+Sur les 15 originaux encore actifs du pilote, onze brouillons ramènent
+les diagnostics de 1 008 à 824. Simulation locale sur ces onze demandes,
+280 698 à 235 720 octets. Les onze passent le contrôle de structure après
+formatage, aucun ne passe encore toutes les portes. Aucun taux de réussite
+en ligne ne peut être déduit de cette mesure.
+
+### Preuves du lot et suite
+
+- Ressources natives, lignes de ressources et calendrier de recrutement,
+  128 exécutions par version, 1 990 assertions Node et 1 984 Playwright.
+  Traces et 256 PNG identiques, 128 comparaisons sans pixel modifié.
+  Le contrat conserve la détection MIME automatique et le traitement 404.
+- TypeScript strict, lint, format, inventaire et 532 tests ciblés verts.
+  Deux diagnostics de lisibilité hérités transférés à total constant.
+- Poursuivre les contrats des commandes moteur et les paramètres des attentes.
+  Les originaux des transferts d’artefacts et des châteaux ont réussi.
+  Le filtrage de scénarios et la confirmation de sort échouent déjà dans
+  les originaux. Le stockage dépasse 300 lignes une fois typé. Garder les
+  assertions et seuils. Précontrôle et qualification du même commit puis
+  Pages et Safari par lot. Seules les références de couverture dans pages.yml
+  sont autorisées. Aucun déploiement du serveur du relais.
+
 ## 1er janvier 2027 — P08, six parcours navigateur
 
 Depuis `9f488ae69`, six conversions validées localement. Le total de

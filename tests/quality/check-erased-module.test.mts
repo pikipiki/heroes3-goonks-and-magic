@@ -125,3 +125,27 @@ test('keeps logical operands and short-circuit order through formatting', () => 
   expect(sameErasedModule(prior, reordered)).toBe(false)
   expect(sameErasedModule(prior, changed)).toBe(false)
 })
+
+test('ignores parentheses around the same complete await expression', () => {
+  const prior = 'const ready = await launch() === selected'
+  const formatted = 'const ready: boolean = (await launch()) === selected'
+  const regrouped = 'const ready = await (launch() === selected)'
+  const different = 'const ready = (await restart()) === selected'
+
+  expect(sameErasedModule(prior, formatted)).toBe(true)
+  expect(sameErasedModule(prior, regrouped)).toBe(false)
+  expect(sameErasedModule(prior, different)).toBe(false)
+  expect(sameErasedModule(prior, 'const ready = launch() === selected')).toBe(
+    false,
+  )
+})
+
+test('preserves access order and optional chaining across await', () => {
+  const before = 'const result = (await read()).value'
+  const after = 'const result = await read().value'
+  const chained = 'const result = (await read())?.part.name'
+  const separated = 'const result = ((await read())?.part).name'
+
+  expect(sameErasedModule(before, after)).toBe(false)
+  expect(sameErasedModule(chained, separated)).toBe(false)
+})
