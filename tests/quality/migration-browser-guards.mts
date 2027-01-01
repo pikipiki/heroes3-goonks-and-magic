@@ -1,5 +1,6 @@
 import typescript from 'typescript'
 
+import { PHONE, checksPhonePrice } from './migration-phone-bounds.mts'
 import { sameErasedModule } from './check-erased-module.mts'
 import { identifiers, trustedNamedImport } from './migration-guard-imports.mts'
 
@@ -9,9 +10,12 @@ import type { RequiredCall } from './migration-required-guard.types.mts'
 
 const LOBBY_SCENARIOS = 'work/browser-tests/lobby-choice-proof-scenarios.mts'
 const LOBBY_FIXTURE = 'work/browser-tests/lobby-choice-proof-fixture.mts'
+const STAT_CARDS = 'work/browser-tests/stat-cards-e2e.mts'
 const LOADING_ARTWORK = 'work/browser-tests/loading-artwork-e2e.mts'
 export const GUARDED_BROWSER_FILES: ReadonlySet<string> = new Set([
   LOADING_ARTWORK,
+  STAT_CARDS,
+  PHONE,
   LOBBY_FIXTURE,
   LOBBY_SCENARIOS,
 ])
@@ -20,6 +24,17 @@ const ARTWORK_READS = new Map([
   ['red', 'data[index]'],
   ['green', 'data[index + 1]'],
   ['blue', 'data[index + 2]'],
+])
+
+const CARD_READS = new Map([
+  ['stat cell', 'await cell.boundingBox()'],
+  ['card language', 'wording[language]'],
+  ['following cell', 'other'],
+  ['recruit unit', 'state.recruitUnit'],
+  [
+    'stock title',
+    "await page.getByRole('heading', { level: 2 }).boundingBox()",
+  ],
 ])
 
 function checksPendingReply(call: RequiredCall): boolean {
@@ -66,6 +81,13 @@ export function checksBrowserReads(
   calls: readonly RequiredCall[],
   insideAssertion: (node: Node) => boolean,
 ): boolean {
+  if (target === PHONE) {
+    return (
+      calls.length === 1 &&
+      calls.every((call) => checksPhonePrice(call, target, insideAssertion))
+    )
+  }
+
   if (target === LOBBY_FIXTURE || target === LOBBY_SCENARIOS) {
     const [guard] = calls
     if (!guard || calls.length !== 1) {
@@ -76,6 +98,18 @@ export function checksBrowserReads(
       target === LOBBY_FIXTURE ? checksPendingReply : checksViewportHeight
 
     return !insideAssertion(guard) && verify(guard)
+  }
+
+  if (target === STAT_CARDS) {
+    return calls.every((call) => {
+      const [input, label] = call.arguments
+      const pixel =
+        label.text !== 'setup screen' &&
+        ARTWORK_READS.get(label.text) === input.getText()
+      const valid = pixel || CARD_READS.get(label.text) === input.getText()
+
+      return valid && !insideAssertion(call)
+    })
   }
 
   if (target !== LOADING_ARTWORK) {
@@ -206,7 +240,11 @@ const FILE_TESTS: ReadonlySet<string> = new Set([
   'work/browser-tests/weekly-roster-state-compare.mts',
 ])
 
-export function responseFixtureModule(target: string): string | undefined {
+export function browserFixtureModule(target: string): string | undefined {
+  if (target === STAT_CARDS) {
+    return './stat-card-fixture.mts'
+  }
+
   if (target === STORY_COMPARISON) {
     return '../../work/browser-tests/file-response-fixture.mts'
   }
@@ -221,10 +259,19 @@ const FILE_RESPONSE = `route.fulfill({
   path: findBrowserModuleFile(source, url.pathname.slice(1)),
 })`
 
-export function checksFileResponse(
+export function checksBrowserFixture(
   call: RequiredCall,
   target: string,
 ): boolean {
+  if (target === STAT_CARDS) {
+    const [input, label] = call.arguments
+
+    return (
+      label.text === 'stat card' &&
+      input.getText() === 'enlarge(caseState(screen))'
+    )
+  }
+
   const [response, label] = call.arguments
   const parent = call.parent
   if (!typescript.isCallExpression(parent) || label.text !== 'file') {

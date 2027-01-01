@@ -1,5 +1,5 @@
 import {
-  responseFixtureModule,
+  browserFixtureModule,
   checksBrowserReads,
   GUARDED_BROWSER_FILES,
   commandEdits,
@@ -235,13 +235,15 @@ function requiredValueEdits(
 
     const [value] = call.arguments
 
+    const awaited = typescript.isAwaitExpression(value)
+
     return [
       {
         start: call.getStart(proposed),
         end: value.getStart(proposed),
-        text: '',
+        text: awaited ? '(' : '',
       },
-      { start: value.getEnd(), end: call.getEnd(), text: '' },
+      { start: value.getEnd(), end: call.getEnd(), text: awaited ? ')' : '' },
     ]
   })
 
@@ -253,7 +255,7 @@ function requiredValueEdits(
 const TOWN_FIXTURE = './qualify-town-fixture.mts'
 
 function fixtureModule(target: string): string | undefined {
-  const file = responseFixtureModule(target)
+  const file = browserFixtureModule(target)
   if (file) {
     return file
   }

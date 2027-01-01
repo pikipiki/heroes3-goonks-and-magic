@@ -17606,10 +17606,17 @@
       "assertionTraceSha256": "af38a9155d1666de3262eb9295a32fff21ffc5dbc0febb789af2505d0403fcb8"
     }
   },
-  "work/browser-tests/stat-cards-e2e.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs (import), run by hand; classification evidence, execution proof separate",
+  "work/browser-tests/stat-cards-e2e.mts": {
+    "evidence": "Cartes de statistiques, dimensions et lecture des pixels sur six formats. Chromium et WebKit, français et anglais. 36 cas et 3768 assertions Playwright identiques, dans le même ordre.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/stat-cards-e2e.mjs",
+    "guardedReplay": {
+      "originalSha256": "e25ba1cddd488f6d90339f3f9fe5d0588acab3e56efce7ec1a1503660b99c72c",
+      "candidateSha256": "fca29bb0f5539357689bc3e72faded0ea841f399d5ec68bd20f8430dea5d5efe",
+      "tests": 36,
+      "assertionTraceSha256": "8c59cba1dce5aae3c564453727f6307ccf07010d69649678b096d32c64ab66dc"
+    }
   },
   "work/browser-tests/static-server.mts": {
     "control": "vitest",
@@ -17666,10 +17673,17 @@
     "owner": "quality",
     "role": "removed"
   },
-  "work/browser-tests/tight-phone-layouts-e2e.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs (import), run by hand; classification evidence, execution proof separate",
+  "work/browser-tests/tight-phone-layouts-e2e.mts": {
+    "evidence": "Ressources, barre des commandes, prix des améliorations et réglages sur petits écrans. Chromium et WebKit, français et anglais. 16 cas et 864 assertions Playwright identiques, dans le même ordre.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/tight-phone-layouts-e2e.mjs",
+    "guardedReplay": {
+      "originalSha256": "17703002bbd938a2eda4723d8a5c107b46db24bb0e9616ad3433108a5d28efca",
+      "candidateSha256": "fa584525bb8ac74b95417d98cfc6492f29a9bbde00bc1abd1ca10f67e8869d7a",
+      "tests": 16,
+      "assertionTraceSha256": "0db16e79a78288340466c1784774d736817f624db18a5e553ba521e9dca25f67"
+    }
   },
   "work/browser-tests/town-army-transfer-packaged-e2e.mjs": {
     "evidence": "docs/typescript-migration/g0-scope-registry.md",
@@ -28759,5 +28773,16 @@
     "role": "active_test",
     "owner": "test-fixtures",
     "evidence": "Valide les sorties de focus et de commandes du module shell-fixture, vérifiées sur Chromium et WebKit."
+  },
+  "tests/quality/migration-phone-bounds.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "native",
+    "evidence": "Vérifie les gardes de mesure dans les assertions réessayées sur téléphone. Cas positifs et négatifs dans migration-guard-reload.test.mts."
+  },
+  "work/browser-tests/stat-card-fixture.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Valide les données des cartes de statistiques sans modifier les valeurs lues. Vitest et parcours Playwright."
   }
 }

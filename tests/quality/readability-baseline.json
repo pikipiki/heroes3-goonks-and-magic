@@ -1810,7 +1810,6 @@
   "work/browser-tests/spell-reuse-transition-e2e.mjs goonk/plainReturnedObjects": 3,
   "work/browser-tests/spellbook-menu-e2e.mjs goonk/plainReturnedObjects": 5,
   "work/browser-tests/spellbook-scroll-layout-e2e.mjs goonk/plainReturnedObjects": 5,
-  "work/browser-tests/stat-cards-e2e.mjs goonk/namedSteps": 1,
   "work/browser-tests/static-server.mts goonk/explicitPredicates": 1,
   "work/browser-tests/static-server.mts goonk/namedConditions": 2,
   "work/browser-tests/stock185-private-overlay.mjs goonk/namedSteps": 2,
@@ -2471,5 +2470,6 @@
   "tests/quality/visual/css-impact.mts goonk/namedConditions": 2,
   "tests/quality/visual/css-impact.mts goonk/simpleReturns": 1,
   "tests/quality/visual/tooling-graph.mts goonk/simpleReturns": 1,
-  "tests/quality/visual/tooling-graph.mts goonk/namedSteps": 2
+  "tests/quality/visual/tooling-graph.mts goonk/namedSteps": 2,
+  "work/browser-tests/stat-cards-e2e.mts goonk/namedSteps": 1
 }

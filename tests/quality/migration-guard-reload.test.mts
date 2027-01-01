@@ -119,3 +119,68 @@ test.each([
     guardedMigrationDifference(LAYOUT.replace(before, after), proposed, ROOM),
   ).toBeDefined()
 })
+
+const PHONE = 'work/browser-tests/tight-phone-layouts-e2e.mts'
+const BROWSER_EXPECT =
+  "import {expect} from '../../tests/quality/node_modules/playwright/test.mjs';"
+const REQUIRED =
+  "import {required} from '../../src/browser/required-value.mts';"
+const POLL =
+  'await expect.poll(async () => (await price.boundingBox()).height, {message:place}).toBeLessThanOrEqual(24)'
+const PRICE = BROWSER_EXPECT + POLL
+const SAFE_PRICE =
+  REQUIRED +
+  PRICE.replace(
+    '(await price.boundingBox())',
+    "required(await price.boundingBox(), 'price bounds')",
+  )
+const ACTION =
+  BROWSER_EXPECT +
+  `await expect(async () => {
+  const box = await action.boundingBox()
+  expect(Math.min(box.width, box.height), place).toBeGreaterThanOrEqual(48)
+}).toPass({timeout:5000})`
+const SAFE_ACTION = ACTION.replace(
+  'expect(Math.min',
+  "if(box === null){throw new Error('Missing action bounds')} expect(Math.min",
+)
+
+test('keeps the awaited measurement inside its price poll', () => {
+  expect(guardedMigrationDifference(PRICE, SAFE_PRICE, PHONE)).toBeUndefined()
+  expect(guardedMigrationDifference(PRICE, SAFE_PRICE, ROOM)).toBeDefined()
+  expect(
+    guardedMigrationDifference(
+      PRICE.replace('(await price.boundingBox())', 'await price.boundingBox()'),
+      SAFE_PRICE,
+      PHONE,
+    ),
+  ).toBeDefined()
+  expect(
+    guardedMigrationDifference(PRICE, SAFE_PRICE.replace('24)', '25)'), PHONE),
+  ).toBeDefined()
+})
+
+test('keeps action bounds inside the original Playwright retry', () => {
+  expect(guardedMigrationDifference(ACTION, SAFE_ACTION, PHONE)).toBeUndefined()
+  expect(
+    guardedMigrationDifference(
+      ACTION,
+      SAFE_ACTION.replace('5000', '6000'),
+      PHONE,
+    ),
+  ).toBeDefined()
+  expect(
+    guardedMigrationDifference(
+      ACTION,
+      SAFE_ACTION.replace('box === null', 'box !== null'),
+      PHONE,
+    ),
+  ).toBeDefined()
+  expect(
+    guardedMigrationDifference(
+      ACTION,
+      SAFE_ACTION.replace('throw new Error', 'return new Error'),
+      PHONE,
+    ),
+  ).toBeDefined()
+})

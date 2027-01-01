@@ -17,6 +17,8 @@ export const LINT_FIXTURE_SOURCES = [
   'migration-guard-fixed-key.mts',
   'migration-required-guard.mts',
   'migration-browser-guards.mts',
+  'migration-phone-bounds.mts',
+  'migration-shell-entries.mts',
   'migration-guard-blocks.mts',
   'migration-reload-guard.mts',
   'check-erased-module.mts',

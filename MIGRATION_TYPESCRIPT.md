@@ -4,6 +4,36 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 1er janvier 2027 — P08 et P09, petits écrans et cartes de statistiques
+
+G0 conserve 459 fichiers (365 tests, 50 outils, 34 sources, 10 prototypes).
+67 conversions vérifiées depuis `394fa3f15`, hors production. Aucun changement
+sur les 1 063 chemins gelés. Aucun nouvel appel DeepSeek.
+
+Les parcours tight-phone-layouts et stat-cards passent en TypeScript.
+Comparaison des traces JavaScript et TypeScript sur Chromium et WebKit
+en français et anglais. Les 16 cas téléphone conservent 864 assertions
+et les 36 cas statistiques en conservent 3 768, dans le même ordre.
+Le contrôle de fidélité conserve les parenthèses autour des mesures attendues
+et vérifie les assertions réessayées, les seuils et leurs délais. Le module
+de test valide les valeurs de recrutement sans les copier. Les copies de
+contrôle Git embarquent les dépendances du validateur de navigation et de
+celui des téléphones. Un diagnostic de lisibilité hérité a changé de chemin
+à total constant.
+
+Contrôles locaux réussis sur les projets UI et qualité stricts, G0, les
+67 renommages, le lint indexé, le format, les signaux navigateur, les
+commentaires et les modules générés. 78 tests ciblés des copies et gardes
+puis 473 tests ciblés des contrôles sont verts. Les deux sélections se
+recoupent. Le lanceur retry-browser-crash résout les chemins .mts.
+
+Le parcours bounded-concealment d’origine passe. Sa source compte
+297 lignes utiles et la simulation avec les signatures atteint déjà 338.
+Le garder de côté avec le seuil de 300 intact. Poursuivre les contrats des
+tests actifs. Réserver DeepSeek aux fichiers presque terminés après validation
+du JS. Grandes vagues suspendues. Grouper 150 à 200 conversions avant
+qualification, Pages et Safari. Autorisation limitée aux références de
+couverture de pages.yml. Aucun déploiement du serveur du relais.
 ## 1er janvier 2027 — P08 et P09, parcours de navigation et commandes
 
 65 conversions depuis `394fa3f15` hors production. G0 conserve 461 fichiers

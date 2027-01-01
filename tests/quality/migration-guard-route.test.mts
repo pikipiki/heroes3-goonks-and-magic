@@ -1,3 +1,4 @@
+import { requireFixture as requireCard } from '../../work/browser-tests/stat-card-fixture.mts'
 import { expect, test } from 'vitest'
 import { requireFixture } from '../../work/browser-tests/file-response-fixture.mts'
 import { requireFixture as requireCommands } from './node-fixture.mts'
@@ -157,4 +158,37 @@ test('validates map callbacks without wrapping or invoking them', () => {
     requireCommands({ ...handlers, send: null }, 'mapPresses'),
   ).toThrow()
   expect(() => requireCommands(handlers, 'battlePresses')).toThrow()
+})
+
+const CARD_TARGET = 'work/browser-tests/stat-cards-e2e.mts'
+const CARD_IMPORT = "import { requireFixture } from './stat-card-fixture.mts';"
+const CARD_READ = 'enlarge(caseState(screen))'
+const CARD_PROPOSAL =
+  CARD_IMPORT + "requireFixture(enlarge(caseState(screen)), 'stat card')"
+
+test('validates the original stat card without replacing its recruit', () => {
+  const recruitUnit = { count: 3, name: 'Pikeman' }
+  const state = { mode: 'recruit', recruitUnit }
+
+  expect(requireCard(state, 'stat card')).toBe(state)
+  expect(requireCard(state, 'stat card').recruitUnit).toBe(recruitUnit)
+  expect(() =>
+    requireCard(
+      { mode: 'recruit', recruitUnit: { count: 'three' } },
+      'stat card',
+    ),
+  ).toThrow()
+  expect(
+    guardedMigrationDifference(CARD_READ, CARD_PROPOSAL, CARD_TARGET),
+  ).toBeUndefined()
+  expect(
+    guardedMigrationDifference(
+      CARD_READ,
+      CARD_PROPOSAL.replace('stat card', 'file'),
+      CARD_TARGET,
+    ),
+  ).toBeDefined()
+  expect(
+    guardedMigrationDifference(CARD_READ, CARD_PROPOSAL, TARGET),
+  ).toBeDefined()
 })

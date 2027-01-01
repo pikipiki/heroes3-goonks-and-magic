@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import {
   chromium,
   expect,
@@ -7,7 +8,25 @@ import { screenCases, stateFor } from './material-screen-cases.mjs'
 import { openShell } from './shell-fixture.mts'
 import { silenceTestAudio } from './silent-audio.mts'
 
-const wording = {
+import type { Page, Locator } from 'playwright'
+import type { MatrixState } from './material-screen-cases.mjs'
+
+type Bounds = NonNullable<Awaited<ReturnType<Locator['boundingBox']>>>
+type ShowScreen = Awaited<ReturnType<typeof openShell>>
+type PhoneState = MatrixState & {
+  readonly creatureUpgrades?: readonly { readonly id: number }[]
+}
+
+const wording: Record<
+  string,
+  {
+    resources: string
+    actions: string[]
+    menu: string
+    settings: string
+    choices: string[]
+  }
+> = {
   fr: {
     resources: 'Ressources du royaume',
     actions: ['Marcher', 'Fin tour', 'Villes', 'Troupes'],
@@ -35,15 +54,30 @@ const wording = {
     ],
   },
 }
-const caseState = (screen) =>
-  stateFor(screenCases.find(([title]) => title === screen))
-const overlaps = (first, second) =>
-  first.x < second.x + second.width - 0.1 &&
-  second.x < first.x + first.width - 0.1 &&
-  first.y < second.y + second.height - 0.1 &&
-  second.y < first.y + first.height - 0.1
+type PhoneWords = (typeof wording)[keyof typeof wording]
 
-async function expectResources(page, show, words, context) {
+const caseState = (screen: string): PhoneState =>
+  stateFor(screenCases.find(([title]) => title === screen))
+
+const overlaps = (first: Bounds, second: Bounds | null): boolean => {
+  if (second === null) {
+    throw new Error('Missing comparison bounds')
+  }
+
+  return (
+    first.x < second.x + second.width - 0.1 &&
+    second.x < first.x + first.width - 0.1 &&
+    first.y < second.y + second.height - 0.1 &&
+    second.y < first.y + first.height - 0.1
+  )
+}
+
+async function expectResources(
+  page: Page,
+  show: ShowScreen,
+  words: PhoneWords,
+  context: string,
+): Promise<void> {
   const topBar = { width: 320, height: 56 }
   for (const viewport of [
     { width: 320, height: 568 },
@@ -61,7 +95,12 @@ async function expectResources(page, show, words, context) {
       const boxes = []
       for (const amount of await amounts.all())
         boxes.push(await amount.boundingBox())
+
       for (const [index, box] of boxes.entries()) {
+        if (box === null) {
+          throw new Error('Missing resource bounds')
+        }
+
         expect(box.y + box.height, place).toBeLessThanOrEqual(topBar.height)
         for (const other of boxes.slice(index + 1))
           expect(overlaps(box, other), place).toBe(false)
@@ -70,7 +109,12 @@ async function expectResources(page, show, words, context) {
   }
 }
 
-async function expectActionBar(page, show, words, context) {
+async function expectActionBar(
+  page: Page,
+  show: ShowScreen,
+  words: PhoneWords,
+  context: string,
+): Promise<void> {
   for (const viewport of [
     { width: 320, height: 568 },
     { width: 320, height: 640 },
@@ -87,6 +131,10 @@ async function expectActionBar(page, show, words, context) {
       await expect(action, place).toBeInViewport({ ratio: 1 })
       await expect(async () => {
         const box = await action.boundingBox()
+        if (box === null) {
+          throw new Error('Missing action bounds')
+        }
+
         expect(Math.min(box.width, box.height), place).toBeGreaterThanOrEqual(
           48,
         )
@@ -95,8 +143,17 @@ async function expectActionBar(page, show, words, context) {
   }
 }
 
-async function expectUpgradePrice(page, show, words, context) {
+async function expectUpgradePrice(
+  page: Page,
+  show: ShowScreen,
+  words: PhoneWords,
+  context: string,
+): Promise<void> {
   const state = caseState('creature-upgrades')
+  if (state.creatureUpgrades === undefined) {
+    throw new Error('Missing creature upgrades')
+  }
+
   const [upgrade] = state.creatureUpgrades
   const cost = [0, 0, 0, 0, 0, 0, 3000, 0]
   for (const viewport of [
@@ -111,12 +168,20 @@ async function expectUpgradePrice(page, show, words, context) {
     const price = page.getByText(/^3\s000$/)
     await expect(price, place).toBeVisible()
     await expect
-      .poll(async () => (await price.boundingBox()).height, { message: place })
+      .poll(
+        async () => required(await price.boundingBox(), 'price bounds').height,
+        { message: place },
+      )
       .toBeLessThanOrEqual(24)
   }
 }
 
-async function expectSettings(page, show, words, context) {
+async function expectSettings(
+  page: Page,
+  show: ShowScreen,
+  words: PhoneWords,
+  context: string,
+): Promise<void> {
   await page.setViewportSize({ width: 320, height: 844 })
   await show(caseState('settings'))
   await page.getByRole('button', { name: words.menu, exact: true }).tap()
@@ -126,6 +191,10 @@ async function expectSettings(page, show, words, context) {
     [320, 48],
     [390, 24],
   ]) {
+    if (width === undefined || tallest === undefined) {
+      throw new Error('Missing settings dimensions')
+    }
+
     await page.setViewportSize({ width, height: 844 })
     for (const name of words.choices) {
       const place = `${context} ${name} ${width}`
@@ -134,6 +203,10 @@ async function expectSettings(page, show, words, context) {
       await expect(async () => {
         const text = dialog.getByText(name, { exact: true })
         const label = await text.boundingBox()
+        if (label === null) {
+          throw new Error('Missing setting bounds')
+        }
+
         expect(label.height, place).toBeLessThanOrEqual(tallest)
         expect(label.x + label.width, place).toBeLessThanOrEqual(width)
       }).toPass({ timeout: 5000 })
@@ -141,7 +214,7 @@ async function expectSettings(page, show, words, context) {
   }
 }
 
-const checks = {
+const checks: Record<string, typeof expectResources> = {
   resources: expectResources,
   actions: expectActionBar,
   price: expectUpgradePrice,
@@ -158,6 +231,14 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
         await silenceTestAudio(page)
         const show = await openShell(page, screenCases, language)
         const context = `${engineName} ${language}`
+        if (checks[check] === undefined) {
+          throw new Error('Unknown phone check')
+        }
+
+        if (wording[language] === undefined) {
+          throw new Error('Unknown language')
+        }
+
         await checks[check](page, show, wording[language], context)
         await page.close()
         console.log(`PASS ${context}: ${check}`)

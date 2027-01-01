@@ -67,6 +67,8 @@ beforeEach(() => {
     quality + '/migration-guard-fixed-key.mts',
     quality + '/migration-required-guard.mts',
     quality + '/migration-browser-guards.mts',
+    quality + '/migration-phone-bounds.mts',
+    quality + '/migration-shell-entries.mts',
     quality + '/migration-guard-blocks.mts',
     quality + '/migration-reload-guard.mts',
     quality + '/check-erased-module.mts',

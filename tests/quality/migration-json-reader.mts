@@ -1,8 +1,8 @@
 import typescript from 'typescript'
 import {
-  checksFileResponse,
+  checksBrowserFixture,
   checksPressRecorders,
-  responseFixtureModule,
+  browserFixtureModule,
 } from './migration-browser-guards.mts'
 import { sameErasedModule } from './check-erased-module.mts'
 import {
@@ -313,8 +313,8 @@ export function validFixture(target: string, call: RequiredCall): boolean {
     return checksPressRecorders(target, call)
   }
 
-  if (responseFixtureModule(target)) {
-    return checksFileResponse(call, target)
+  if (browserFixtureModule(target)) {
+    return checksBrowserFixture(call, target)
   }
 
   if (call.arguments[1].text === 'receiverProgram') {

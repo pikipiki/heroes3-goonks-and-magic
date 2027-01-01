@@ -1,4 +1,8 @@
 import typescript from 'typescript'
+import {
+  checksPhoneBounds,
+  checksPhonePrice,
+} from './migration-phone-bounds.mts'
 import { STORY_COMPARISON } from './migration-browser-guards.mts'
 
 import { sameErasedModule } from './check-erased-module.mts'
@@ -278,6 +282,10 @@ export function checksRetryObservation(
   target: string,
   insideAssertion: (node: Node) => boolean,
 ): boolean {
+  if (checksPhoneBounds(guard, target, insideAssertion)) {
+    return true
+  }
+
   return (
     checksReloadResponse(guard, target, insideAssertion) ||
     checksRoomBounds(guard, target, insideAssertion)
@@ -299,6 +307,10 @@ export function checksCaptureRead(
   target: string,
   insideAssertion: (node: Node) => boolean,
 ): boolean {
+  if (checksPhonePrice(guard, target, insideAssertion)) {
+    return true
+  }
+
   if (target !== STYLE_TEST) {
     return checksMappedCapture(guard, insideAssertion)
   }
