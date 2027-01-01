@@ -4978,3 +4978,18 @@ Signalé par Franky le 31 décembre à 21 h 31 UTC, sur Huawei P30 Pro et sur iP
 Le contrôle de `00fce9531` s'est arrêté sur `infer-mechanical-assignments` et `infer-mechanical-type-imports`, sans rapport avec la 3D. Sur GitHub, avec la mesure de couverture, chacun de leurs tests prend 16 à 22 secondes pour une limite de 20. Le délai de sécurité de Vitest passe à 60 secondes. Aucune assertion ne change.
 
 [Contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53050555215) sur `a85087377`, couverture épinglée. Une comparaison d'écrans figée sur un téléchargement de GitHub a été relancée seule. Reste : publication et vérification en ligne.
+
+Magie, carte vide et retour en 2D publiés : [Pages verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53056366099) sur `50f168426`, 764 fichiers servis identiques. Sur le site en ligne : Boule de feu lancée par « Confirmer », victoire, retour sur la carte 3D et ville 3D. Essai iPhone simulé en cours : [exécution](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53059301647). Reste : avis de Franky sur un vrai P30 Pro.
+
+L'essai iPhone simulé de `50f168426` est vert.
+
+## Sorts rejoués sans être lancés
+
+Signalé par Franky le 1er janvier à 0 h 39 UTC : un sort déjà lancé revenait plus tard sans dégât, et deux sorts se combinaient.
+
+- Cause, reproduite dans le vrai jeu : l'horloge de la vue 3D repart de zéro quand le combat est caché puis réaffiché. `spell-stage.mts` gardait les deux derniers sorts, qui se rejouaient à leur ancienne heure.
+- La scène des sorts se vide maintenant quand l'horloge recule.
+- Vu dans le vrai jeu local : Boule de feu, passage par la vue classique, retour en 3D, neuf tours. Aucun sort rejoué.
+- Reste : contrôle complet et publication. Puis le dessin des sorts en volume, à rapprocher des animations d'origine, demandé dans le même message.
+
+[Contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53066286316) sur `f920ff08c`, couverture épinglée. Reste : publication et vérification en ligne.
