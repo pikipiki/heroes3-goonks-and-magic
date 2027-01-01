@@ -1,6 +1,7 @@
 import typescript from 'typescript'
 import {
   checksFileResponse,
+  checksPressRecorders,
   responseFixtureModule,
 } from './migration-browser-guards.mts'
 import { sameErasedModule } from './check-erased-module.mts'
@@ -308,6 +309,10 @@ function parsedFixture(call: RequiredCall): boolean {
 }
 
 export function validFixture(target: string, call: RequiredCall): boolean {
+  if (['mapPresses', 'battlePresses'].includes(call.arguments[1].text)) {
+    return checksPressRecorders(target, call)
+  }
+
   if (responseFixtureModule(target)) {
     return checksFileResponse(call, target)
   }

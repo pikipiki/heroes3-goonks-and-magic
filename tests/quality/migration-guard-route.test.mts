@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
 import { requireFixture } from '../../work/browser-tests/file-response-fixture.mts'
+import { requireFixture as requireCommands } from './node-fixture.mts'
 import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
 
 const TARGET = 'work/browser-tests/resource-rows-compare.mts'
@@ -99,4 +100,61 @@ test.each([
   expect(
     guardedMigrationDifference(STORY_ORIGINAL, proposal, STORY_PATH),
   ).toBeDefined()
+})
+
+const PRESS_IMPORT = "import {requireFixture} from './node-fixture.mts';"
+const TABLE = 'Object.fromEntries(names.map((name) => [name, record(name)]))'
+const PRESS_OPTIONS = 'scene.options = { ...' + TABLE + ' }'
+const MAP_TEST = 'tests/quality/map-presses.dom.test.mts'
+const BATTLE_TEST = 'tests/quality/battle-presses.test.mts'
+
+test.each([
+  [MAP_TEST, 'mapPresses', BATTLE_TEST],
+  [BATTLE_TEST, 'battlePresses', MAP_TEST],
+])('keeps command recording intact in %s', (target, schema, unrelated) => {
+  const validated = 'requireFixture(' + TABLE + ", '" + schema + "')"
+  const proposal = PRESS_IMPORT + PRESS_OPTIONS.replace(TABLE, validated)
+  const swapped = proposal.replace('record(name)', "record('notify')")
+  const altered = proposal.replace('...requireFixture', 'other: requireFixture')
+
+  expect(
+    guardedMigrationDifference(PRESS_OPTIONS, proposal, target),
+  ).toBeUndefined()
+  expect(
+    guardedMigrationDifference(PRESS_OPTIONS, proposal, unrelated),
+  ).toBeDefined()
+  expect(
+    guardedMigrationDifference(PRESS_OPTIONS, swapped, target),
+  ).toBeDefined()
+  expect(
+    guardedMigrationDifference(PRESS_OPTIONS, altered, target),
+  ).toBeDefined()
+})
+
+test('validates map callbacks without wrapping or invoking them', () => {
+  const calls: string[] = []
+
+  function record(): void {
+    calls.push('called')
+  }
+
+  const handlers = {
+    send: record,
+    notify: record,
+    openSheet: record,
+    closeSheet: record,
+    forgetMove: record,
+    resetView: record,
+    showHeroArmy: record,
+  }
+
+  const checked = requireCommands(handlers, 'mapPresses')
+
+  expect(checked).toBe(handlers)
+  expect(checked.send).toBe(record)
+  expect(calls).toEqual([])
+  expect(() =>
+    requireCommands({ ...handlers, send: null }, 'mapPresses'),
+  ).toThrow()
+  expect(() => requireCommands(handlers, 'battlePresses')).toThrow()
 })

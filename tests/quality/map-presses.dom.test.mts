@@ -4,8 +4,20 @@ import { connectButtonPresses } from '../../web/button-presses.mjs'
 import { orderCodes } from '../../web/engine/order-codes.mjs'
 import { mapPresses } from '../../web/map-presses.mjs'
 
-const scene = {}
-const calls = []
+import { required } from '../../src/browser/required-value.mts'
+import { requireFixture } from './node-fixture.mts'
+
+import type {
+  MapPressOptions,
+  MapPressState,
+} from '../../src/browser/map-presses.mts'
+
+const scene: {
+  state?: MapPressState
+  sheet?: boolean
+  options?: MapPressOptions
+} = {}
+const calls: unknown[][] = []
 const user = userEvent.setup()
 const castles = [
   { index: 3, name: 'Rampart' },
@@ -18,8 +30,8 @@ const heroes = [
 
 beforeEach(() => {
   const record =
-    (name) =>
-    (...values) => {
+    (name: string) =>
+    (...values: unknown[]): void => {
       calls.push([name, ...values])
     }
 
@@ -37,23 +49,31 @@ beforeEach(() => {
   document.body.replaceChildren(body)
   Object.assign(scene, { state: { mode: 'map', turn: true }, sheet: false })
   scene.options = {
-    ...Object.fromEntries(names.map((name) => [name, record(name)])),
+    ...requireFixture(
+      Object.fromEntries(names.map((name) => [name, record(name)])),
+      'mapPresses',
+    ),
     body,
-    getState: () => scene.state,
-    isSheetOpen: () => scene.sheet,
+    getState: () => required(scene.state, 'map state'),
+    isSheetOpen: () => required(scene.sheet, 'sheet state'),
   }
 })
 
-function press(name, state = {}) {
+function press(name: string, state: Partial<MapPressState> = {}): unknown[][] {
   scene.state = { mode: 'map', turn: true, ...state }
+
+  if (scene.options === undefined) {
+    throw new Error('Missing map options')
+  }
+
   scene.options.body.replaceChildren()
   calls.length = 0
-  mapPresses(scene.options)[name]()
+  required(mapPresses(scene.options)[name], 'map command')()
 
   return [...calls]
 }
 
-async function choose(name) {
+async function choose(name: string): Promise<unknown[][]> {
   calls.length = 0
   await user.click(screen.getByRole('button', { name }))
 
@@ -91,6 +111,11 @@ test('opens the only town or lists them', async () => {
   const opened = [['openSheet', 'towns', 'Tes villes']]
 
   expect(press('towns')).toEqual(opened)
+
+  if (scene.options === undefined) {
+    throw new Error('Missing map options')
+  }
+
   expect(scene.options.body.textContent).toBe('Aucun élément disponible.')
   expect(press('towns', { towns: castles })).toEqual(opened)
   expect(await choose('Tower')).toEqual([['send', openTown, 5], ['closeSheet']])
@@ -174,7 +199,10 @@ test('moves, saves and ends the turn only during the turn', () => {
 test('sends each pressed button to its own action', async () => {
   const root = document.createElement('section')
 
-  const addButton = (label, data) => {
+  const addButton = (
+    label: string,
+    data: Record<string, string>,
+  ): HTMLButtonElement => {
     const button = document.createElement('button')
 
     button.textContent = label
@@ -192,7 +220,7 @@ test('sends each pressed button to its own action', async () => {
   root.append('Text')
   document.body.replaceChildren(root)
 
-  const pressed = []
+  const pressed: string[] = []
 
   connectButtonPresses({
     root,

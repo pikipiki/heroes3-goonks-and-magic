@@ -84,6 +84,7 @@ export function virtualProject(
 
   const runtimeContracts = [
     resolve(REPOSITORY, 'scripts/fs-directory-names.d.mts'),
+    resolve(REPOSITORY, 'tests/quality/node_modules/vite/client.d.ts'),
     resolve(REPOSITORY, 'tests/quality/boot-install-window.d.mts'),
     resolve(REPOSITORY, 'tests/quality/stat-sync-binding.d.mts'),
     resolve(REPOSITORY, 'tests/quality/node-assert-throws.d.mts'),

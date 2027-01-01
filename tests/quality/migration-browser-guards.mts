@@ -238,3 +238,28 @@ export function checksFileResponse(
 
   return direct && sameErasedModule(expected, restored)
 }
+
+const PRESS_RECORDERS =
+  'Object.fromEntries(names.map((name) => [name, record(name)]))'
+
+export function checksPressRecorders(
+  target: string,
+  call: RequiredCall,
+): boolean {
+  if (!typescript.isSpreadAssignment(call.parent)) {
+    return false
+  }
+
+  const schema = call.arguments[1].text
+  const mapTest =
+    target === 'tests/quality/map-presses.dom.test.mts' &&
+    schema === 'mapPresses'
+  const battleTest =
+    target === 'tests/quality/battle-presses.test.mts' &&
+    schema === 'battlePresses'
+  const authorized = mapTest || battleTest
+
+  return (
+    authorized && sameErasedModule(PRESS_RECORDERS, call.arguments[0].getText())
+  )
+}

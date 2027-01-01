@@ -1124,5 +1124,11 @@
   "tests/quality/naming-rules.mts goonk/namedFunctions": 8,
   "tests/quality/compare-storybook.mts id-length": 1,
   "tests/quality/ui-rail-chrome.dom.test.mts func-style": 2,
-  "tests/quality/ui-rail-chrome.dom.test.mts id-length": 3
+  "tests/quality/ui-rail-chrome.dom.test.mts id-length": 3,
+  "tests/quality/battle-presses.test.mts func-style": 1,
+  "tests/quality/battle-presses.test.mts goonk/namedFunctions": 7,
+  "tests/quality/map-presses.dom.test.mts func-style": 2,
+  "tests/quality/map-presses.dom.test.mts goonk/namedFunctions": 3,
+  "tests/quality/map-presses.dom.test.mts id-denylist": 2,
+  "tests/quality/ui-facade-contracts.dom.test.mts id-length": 1
 }

@@ -4297,7 +4297,7 @@
   },
   "src/browser/battle-presses.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/battle-presses.test.mjs",
+    "evidence": "tests/quality/battle-presses.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4423,7 +4423,7 @@
   },
   "src/browser/button-presses.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/map-presses.dom.test.mjs",
+    "evidence": "tests/quality/map-presses.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4525,7 +4525,7 @@
   },
   "src/browser/choice-cards.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/map-presses.dom.test.mjs",
+    "evidence": "tests/quality/map-presses.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5647,7 +5647,7 @@
   },
   "src/browser/map-presses.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/map-presses.dom.test.mjs",
+    "evidence": "tests/quality/map-presses.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -7189,7 +7189,7 @@
   },
   "src/browser/ui/components.mts": {
     "control": "facade",
-    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -7249,7 +7249,7 @@
   },
   "src/browser/ui/material-components.mts": {
     "control": "facade",
-    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -8022,13 +8022,13 @@
   },
   "src/components/game/game-components.mts": {
     "control": "facade",
-    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/components/game/heroes-kit.mts": {
     "control": "facade",
-    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -8081,19 +8081,19 @@
   },
   "src/components/game/recruitment-battle.mts": {
     "control": "facade",
-    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/components/game/services.mts": {
     "control": "facade",
-    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/components/game/setup-hero.mts": {
     "control": "facade",
-    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -9059,7 +9059,7 @@
   },
   "src/components/material/components.mts": {
     "control": "facade",
-    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11543,7 +11543,7 @@
   },
   "src/providers/material/runtime.mts": {
     "control": "facade",
-    "evidence": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "evidence": "tests/quality/ui-facade-contracts.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -12304,10 +12304,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/battle-presses.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+  "tests/quality/battle-presses.test.mts": {
+    "evidence": "Rejeu Vitest avec 10 cas et 46 assertions identiques.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/battle-presses.test.mjs",
+    "guardedReplay": {
+      "tests": 10,
+      "originalSha256": "b4ab077a6ee22e40d46fc2167a06646a321935209bd9f9867e170e8714e069aa",
+      "candidateSha256": "60d8da9104ec91ab7c0bff6808cfcbf46b57bd84419ec65c0144bc87f91ecaa5",
+      "assertionTraceSha256": "b2ace7096e67de3d61b267bc344b437ce1eab949a5137790c2242df9f558c02f"
+    }
   },
   "tests/quality/battle-rendering.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -13248,10 +13255,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/map-presses.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+  "tests/quality/map-presses.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 6 cas et 34 assertions identiques.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/map-presses.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 6,
+      "originalSha256": "0e505f9756ec88335c098c6e94c6de1eb792e14891f8546e1316486c79f046e2",
+      "candidateSha256": "133646a7153b7fc9ff522eab53745b7b5e7d2ceddc3d04bce59f0a07c3cce408",
+      "assertionTraceSha256": "969f7ba033cda5a3d4ba4d4363ee0b1d7a4f75d83aea2621bc20723e3c7efeb3"
+    }
   },
   "tests/quality/map-settings.test.mts": {
     "evidence": "Rejeu Vitest avec 4 cas et 27 assertions préservés.",
@@ -14990,10 +15004,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/ui-facade-contracts.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/ui-facade-contracts.dom.test.mts": {
+    "evidence": "Rejeu Vitest avec 12 cas et 226 assertions identiques.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/ui-facade-contracts.dom.test.mjs",
+    "guardedReplay": {
+      "tests": 12,
+      "originalSha256": "19a84595ae24cf8166a705d37fac9573092c350b191abdd18914edb0bfa09624",
+      "candidateSha256": "eb40c8e4d68c4d681bff89b2c635b34a973c4eb348e488345af26b42c207ab76",
+      "assertionTraceSha256": "e878aff97355bd86c846697fb9e76d393dfeab56ab664c5ca4058d4cee46ecb1"
+    }
   },
   "tests/quality/ui-layout-adapters.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",

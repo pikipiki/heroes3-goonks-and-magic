@@ -1,5 +1,26 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 1er janvier 2027 — P08 et P09, façades et commandes de carte et de combat
+
+64 conversions vérifiées depuis `394fa3f15`, hors production. G0 conserve
+462 fichiers (368 tests, 50 outils, 34 sources et 10 prototypes).
+Aucun changement sur les 1 063 chemins gelés. Aucun nouvel envoi DeepSeek.
+
+Les trois suites ui-facade-contracts, map-presses et battle-presses gardent
+28 tests et 306 assertions, à l’identique par cas. Les imports Vite bruts
+sont typés. Le contrôle des doubles des commandes vérifie leur construction
+et leur schéma strict. Seize diagnostics de style hérités sont transférés.
+Contrôles locaux réussis sur les projets UI et qualité en TypeScript strict,
+le lint indexé, le format, les signaux navigateur, les modules générés,
+les commentaires, les 64 renommages et 503 tests ciblés dans 23 fichiers.
+
+Reprendre les contrats partagés pour les tests actifs. town-presses est
+différé car son état initial vide ne fournit pas le mode requis par le
+moteur. Garder les grandes vagues suspendues (A et B à 1/20), réserver
+DeepSeek aux fichiers presque terminés après validation du JavaScript.
+Grouper 150 à 200 conversions avant qualification, Pages et Safari.
+Autorisation limitée aux références de couverture de pages.yml.
+Aucun déploiement du serveur du relais.
 ## 1er janvier 2027 — P08 et P09, tri hors ligne et contrats navigateur
 
 61 conversions locales depuis `394fa3f15`, hors production. G0 conserve

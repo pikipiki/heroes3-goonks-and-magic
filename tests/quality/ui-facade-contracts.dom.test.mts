@@ -21,7 +21,12 @@ import servicesSource from '../../src/components/game/services.mts?raw'
 
 import runtimeSource from '../../src/providers/material/runtime.mts?raw'
 
-const facades = [
+declare const Object: {
+  keys: typeof globalThis.Object.keys
+  entries(namespace: typeof native): [keyof typeof native, unknown][]
+}
+
+const facades: [string, string][] = [
   ['src/providers/material/runtime.mts', runtimeSource],
   ['src/components/game/services.mts', servicesSource],
   ['src/components/game/recruitment-battle.mts', battleSource],
@@ -53,6 +58,25 @@ it.each(facades)(
         )
       } else {
         expect(typescript.isImportDeclaration(statement)).toBe(true)
+
+        if (
+          !('importClause' in statement) ||
+          !('moduleSpecifier' in statement)
+        ) {
+          throw new Error('Expected an import declaration')
+        }
+
+        if (
+          typeof statement.moduleSpecifier !== 'object' ||
+          statement.moduleSpecifier === null
+        ) {
+          throw new Error('Missing module specifier')
+        }
+
+        if (!('text' in statement.moduleSpecifier)) {
+          throw new Error('Missing module path')
+        }
+
         expect(statement.importClause).toBeUndefined()
         expect(statement.moduleSpecifier.text).toMatch(/\.css$/)
       }

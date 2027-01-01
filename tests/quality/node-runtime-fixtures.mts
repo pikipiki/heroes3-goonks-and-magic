@@ -244,7 +244,32 @@ const RANGE_PROOF = CATALOGUE.extend({
   nativeRegressions: RECEIVER_PROOF.shape.nativeRegressions,
 })
 
+const RECORDER = z.function({ input: z.array(z.unknown()), output: z.void() })
+
 export const RUNTIME_FIXTURES = {
+  battlePresses: z.strictObject({
+    send: RECORDER,
+    notify: RECORDER,
+    clearSelection: RECORDER,
+    confirmSelection: RECORDER,
+    chooseTacticsPoint: RECORDER,
+    placeTacticsUnit: RECORDER,
+    choosePoint: RECORDER,
+    cancelSpell: RECORDER,
+    takeStance: RECORDER,
+    requestAutoCombat: RECORDER,
+    closeSheet: RECORDER,
+    showInspection: RECORDER,
+  }),
+  mapPresses: z.strictObject({
+    send: RECORDER,
+    notify: RECORDER,
+    openSheet: RECORDER,
+    closeSheet: RECORDER,
+    forgetMove: RECORDER,
+    resetView: RECORDER,
+    showHeroArmy: RECORDER,
+  }),
   rangeProof: RANGE_PROOF,
   stringBankProgram: STRING_BANK,
   stringIndexProgram: STRING_INDEX,

@@ -3,6 +3,15 @@ import { battlePresses, inspectStackPress } from '../../web/battle-presses.mjs'
 import { battleCapabilities } from '../../web/battle-phase.mjs'
 import { orderCodes } from '../../web/engine/order-codes.mjs'
 
+import { required } from '../../src/browser/required-value.mts'
+import { requireFixture } from './node-fixture.mts'
+
+import type {
+  BattlePressOptions,
+  BattlePressState,
+} from '../../src/browser/battle-presses.mts'
+import type { BattlePoint } from '../../src/browser/battle-state.mjs'
+
 const place = { x: 300, y: 322 }
 const ready = {
   mode: 'battle',
@@ -15,15 +24,22 @@ const ready = {
 }
 const aiming = { ...ready, spellTargeting: true, canCancelSpell: true }
 const tactics = { ...ready, tacticsMode: true, canEndTactics: true }
-const scene = {}
-const calls = []
+const scene: {
+  state?: BattlePressState
+  selected?: BattlePoint | null
+  choice?: string
+  cancelling?: boolean
+  autoPending?: boolean
+  options?: BattlePressOptions
+} = {}
+const calls: unknown[][] = []
 
 beforeEach(() => {
   calls.length = 0
 
   const record =
-    (name) =>
-    (...values) => {
+    (name: string) =>
+    (...values: unknown[]): void => {
       calls.push([name, ...values])
     }
 
@@ -51,12 +67,22 @@ beforeEach(() => {
   ]
 
   scene.options = {
-    ...Object.fromEntries(names.map((name) => [name, record(name)])),
-    getState: () => scene.state,
-    getCapabilities: () => battleCapabilities(scene.state),
-    getSelected: () => scene.selected,
-    isCancellingSpell: () => scene.cancelling,
-    isAutoCombatPending: () => scene.autoPending,
+    ...requireFixture(
+      Object.fromEntries(names.map((name) => [name, record(name)])),
+      'battlePresses',
+    ),
+    getState: () => required(scene.state, 'battle state'),
+    getCapabilities: () =>
+      battleCapabilities(required(scene.state, 'battle state')),
+    getSelected: () => {
+      if (scene.selected === undefined) {
+        throw new Error('Uninitialized selection')
+      }
+
+      return scene.selected
+    },
+    isCancellingSpell: () => required(scene.cancelling, 'cancellation'),
+    isAutoCombatPending: () => required(scene.autoPending, 'auto combat'),
     picker: {
       show: record('show'),
       close: record('close'),
@@ -65,10 +91,22 @@ beforeEach(() => {
   }
 })
 
-function press(name, changes = {}) {
+function press(
+  name: string,
+  changes:
+    | Omit<typeof scene, 'options'>
+    | {
+        state: typeof ready & {
+          battleCells: (BattlePoint & { hex: undefined; actionLabel: string })[]
+        }
+      } = {},
+): unknown[][] {
   Object.assign(scene, changes)
   calls.length = 0
-  battlePresses(scene.options)[name]()
+  required(
+    battlePresses(required(scene.options, 'battle options'))[name],
+    'battle command',
+  )()
 
   return [...calls]
 }
