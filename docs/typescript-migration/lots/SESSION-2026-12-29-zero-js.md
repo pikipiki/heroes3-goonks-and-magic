@@ -4978,3 +4978,5 @@ Signalé par Franky le 31 décembre à 21 h 31 UTC, sur Huawei P30 Pro et sur iP
 Le contrôle de `00fce9531` s'est arrêté sur `infer-mechanical-assignments` et `infer-mechanical-type-imports`, sans rapport avec la 3D. Sur GitHub, avec la mesure de couverture, chacun de leurs tests prend 16 à 22 secondes pour une limite de 20. Le délai de sécurité de Vitest passe à 60 secondes. Aucune assertion ne change.
 
 [Contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53050555215) sur `a85087377`, couverture épinglée. Une comparaison d'écrans figée sur un téléchargement de GitHub a été relancée seule. Reste : publication et vérification en ligne.
+
+Magie, carte vide et retour en 2D publiés : [Pages verte](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53056366099) sur `50f168426`, 764 fichiers servis identiques. Sur le site en ligne : Boule de feu lancée par « Confirmer », victoire, retour sur la carte 3D et ville 3D. Essai iPhone simulé en cours : [exécution](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53059301647). Reste : avis de Franky sur un vrai P30 Pro.
