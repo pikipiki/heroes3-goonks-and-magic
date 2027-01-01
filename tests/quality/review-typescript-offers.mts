@@ -13,6 +13,7 @@ import { erasedModuleDifference } from './check-erased-module.mts'
 import { structureMessages } from './code-structure.mts'
 import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
 import {
+  screeningGroups,
   typedConsumers,
   withConsumerDiagnostics,
 } from './deepseek-typescript-consumers.mts'
@@ -200,12 +201,7 @@ async function candidate(
   return candidateText
 }
 
-async function review(
-  input: string,
-  output: string,
-  allowGuards: boolean,
-  screening: boolean,
-): Promise<void> {
+function uniqueOffers(input: string): z.infer<typeof RESPONSES> {
   const responses = RESPONSES.parse(readJson(input))
   const modules = new Set(responses.map(({ module }) => module))
   const destinations = new Set(responses.map(({ output_path }) => output_path))
@@ -216,6 +212,16 @@ async function review(
     throw new Error('Résultats ambigus pour un même module ou chemin')
   }
 
+  return responses
+}
+
+async function review(
+  input: string,
+  output: string,
+  allowGuards: boolean,
+  screening: boolean,
+): Promise<void> {
+  const responses = uniqueOffers(input)
   const active = activeFiles()
   const offers = new Map<string, string>()
   const syntaxFailures = new Map<string, string>()
@@ -228,45 +234,67 @@ async function review(
     }
   }
 
-  const consumers = typedConsumers(ROOT, offers.keys())
-  const project = virtualProject(offers, compilerOptions(), consumers.keys())
-  const errors = withConsumerDiagnostics(
-    compilerDiagnostics(project),
-    consumers,
-  )
-
-  const linter = mechanicalLint(ROOT, project)
+  const groups = screeningGroups(offers, screening)
   const reviewed = []
-  for (const entry of responses) {
-    const destination = resolve(ROOT, entry.output_path)
-    const source = offers.get(destination)
-    const syntax = syntaxFailures.get(entry.module)
-    const diagnostics = errors.get(destination) ?? []
-    const eslint =
-      source === undefined
-        ? []
-        : await lintMechanicalCandidate(
-            linter,
-            entry.input_path,
-            entry.output_path,
-            source,
-            entry.source,
-          )
-    const blockers = screening
-      ? annotationBlockers(entry.input_path, diagnostics.length, eslint, source)
-      : undefined
+  for (const group of groups) {
+    const consumers = typedConsumers(ROOT, group.keys())
+    const project = virtualProject(group, compilerOptions(), consumers.keys())
+    const errors = withConsumerDiagnostics(
+      compilerDiagnostics(project),
+      consumers,
+    )
 
-    reviewed.push({
-      blockers,
-      module: entry.module,
-      syntax,
-      diagnostics,
-      eslint,
-      source,
-    })
+    const linter = mechanicalLint(ROOT, project)
+    for (const entry of responses) {
+      const destination = resolve(ROOT, entry.output_path)
+      const failure = group === groups[0] && syntaxFailures.has(entry.module)
+      if (!group.has(destination) && !failure) {
+        continue
+      }
+
+      const source = group.get(destination)
+      const syntax = syntaxFailures.get(entry.module)
+      const diagnostics = errors.get(destination) ?? []
+      const eslint =
+        source === undefined
+          ? []
+          : await lintMechanicalCandidate(
+              linter,
+              entry.input_path,
+              entry.output_path,
+              source,
+              entry.source,
+            )
+      const blockers = screening
+        ? annotationBlockers(
+            entry.input_path,
+            diagnostics.length,
+            eslint,
+            source,
+          )
+        : undefined
+
+      reviewed.push({
+        blockers,
+        module: entry.module,
+        syntax,
+        diagnostics,
+        eslint,
+        source,
+      })
+    }
   }
 
-  writeFileSync(output, JSON.stringify(reviewed, null, 2) + '\n')
+  const records = new Map(reviewed.map((entry) => [entry.module, entry]))
+  if (
+    records.size !== responses.length ||
+    reviewed.length !== responses.length
+  ) {
+    throw new Error('Résultats absents ou répétés après le préfiltrage')
+  }
+
+  const ordered = responses.map(({ module }) => records.get(module))
+  writeFileSync(output, JSON.stringify(ordered, null, 2) + '\n')
 }
 
 const [, , input, output, mode] = process.argv

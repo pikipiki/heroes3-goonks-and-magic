@@ -17985,10 +17985,17 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/wog-four-lots-loot.mjs": {
-    "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:12 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-four-lots-loot.mts": {
+    "evidence": "WoG classique en anglais sous Chromium avec graine serveur 726. Même prime au jour 10 et 60 assertions Node dans le même ordre, dont trois pour le butin.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-four-lots-loot.mjs",
+    "guardedReplay": {
+      "originalSha256": "11a155422e54c88d60275cd12a5aa3a32862815cd2576047ab61e81a67db13b6",
+      "candidateSha256": "45cc0287873d722b2af3090f9d2ad2929b6e647b5dc043a946c6cd73be45561f",
+      "tests": 1,
+      "assertionTraceSha256": "c5cae964800b968b1bd69f7b1ff05bb2d0ae5e79d40898aed55140da44a4ad6e"
+    }
   },
   "work/browser-tests/wog-four-lots-machines.mjs": {
     "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:15 (import); classification evidence, execution proof separate",
@@ -28907,5 +28914,16 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Vitest, reconstruction des scénarios et refus des appels manquants, doublons et assertions inversées."
+  },
+  "tests/quality/migration-guard-return.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "native",
+    "evidence": "Vérifie la restitution de l’objet littéral initial après affinements et liaison constante unique. Couverture V8 ciblée complète."
+  },
+  "tests/quality/migration-guard-return.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest, 18 cas de restitution et refus de modifications du résultat."
   }
 }

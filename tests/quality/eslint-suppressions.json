@@ -8431,7 +8431,7 @@
       "count": 2
     }
   },
-  "work/browser-tests/wog-four-lots-loot.mjs": {
+  "work/browser-tests/wog-four-lots-loot.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 1
     },

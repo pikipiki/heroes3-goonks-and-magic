@@ -1,4 +1,5 @@
 import typescript from 'typescript'
+import { guardedObject } from './migration-guard-return.mts'
 import { rethrowsFileError } from './migration-reload-guard.mts'
 
 import { sameErasedModule } from './check-erased-module.mts'
@@ -17,12 +18,16 @@ export function restoredArrowExpression(
     return undefined
   }
 
-  const statements = block.statements.filter((statement) => {
-    const removable =
-      typescript.isIfStatement(statement) && guards.has(statement)
+  const statements = block.statements.filter(
+    (statement) =>
+      !typescript.isIfStatement(statement) || !guards.has(statement),
+  )
+  if (statements.length === 2) {
+    const expression = guardedObject(block)
 
-    return !removable
-  })
+    return expression ? { body: block, expression } : undefined
+  }
+
   const [returned] = statements
   const singleReturn = statements.length === 1 && returned
   const canRestore = singleReturn && typescript.isReturnStatement(returned)

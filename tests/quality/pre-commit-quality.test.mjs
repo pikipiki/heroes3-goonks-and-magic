@@ -73,6 +73,7 @@ beforeEach(() => {
     quality + '/migration-phone-bounds.mts',
     quality + '/migration-shell-entries.mts',
     quality + '/migration-guard-blocks.mts',
+    quality + '/migration-guard-return.mts',
     quality + '/migration-reload-guard.mts',
     quality + '/check-erased-module.mts',
     quality + '/executable-module-tree.mts',

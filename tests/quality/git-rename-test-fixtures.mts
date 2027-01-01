@@ -23,6 +23,7 @@ export const LINT_FIXTURE_SOURCES = [
   'migration-phone-bounds.mts',
   'migration-shell-entries.mts',
   'migration-guard-blocks.mts',
+  'migration-guard-return.mts',
   'migration-reload-guard.mts',
   'check-erased-module.mts',
   'executable-module-tree.mts',

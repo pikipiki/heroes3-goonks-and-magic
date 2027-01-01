@@ -9,7 +9,7 @@ import {
 } from './wog-four-lots-bounty.mjs'
 import { adventureFixture } from './wog-four-lots-adventure-fixture.mts'
 import { verifyLimitedMine } from './wog-four-lots-mines.mts'
-import { verifyFleeLoot } from './wog-four-lots-loot.mjs'
+import { verifyFleeLoot } from './wog-four-lots-loot.mts'
 import { verifyArtifactLoot } from './wog-four-lots-artifact-loot.mjs'
 import { verifyKarmicBattle } from './wog-four-lots-karmic.mjs'
 import { verifyMachineCapture } from './wog-four-lots-machines.mjs'

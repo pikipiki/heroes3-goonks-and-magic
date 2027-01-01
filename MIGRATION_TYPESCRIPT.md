@@ -4,6 +4,37 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 1er janvier 2027 — P08 et P09, butin et préfiltrage des contrats
+
+G0 conserve 451 fichiers (357 tests, 50 outils, 34 sources, 10 prototypes).
+75 conversions reconnues depuis `394fa3f15`, hors production. Les 1 063
+chemins gelés restent intacts.
+
+- WoG classique anglais, Chromium et graine serveur 726. Les deux versions
+  réussissent sur le même site local avec la prime au jour 10 et les mêmes
+  60 assertions Node dans le même ordre, dont trois pour le butin. Après
+  affinements le contrôle restitue l’objet littéral initial uniquement
+  pour une liaison const unique suivie de son retour immédiat. Les tests
+  refusent entre autres le changement de clé, la mutation et le masquage.
+- Le mode --screen-annotations isole les brouillons qui masquent une
+  déclaration .d.mts existante. Les onze brouillons WoG passent de 332 à
+  313 diagnostics préliminaires. Le mode --guards reproduit les 332 et
+  les résultats ESLint initiaux à l’identique. Un mélange avec une erreur
+  de syntaxe conserve chaque résultat dans son ordre. Les 194 autres
+  candidats de la sélection locale ont été réévalués, 89 sans blocage
+  structurel détecté. Ce décompte ne vaut pas acceptation.
+- TypeScript strict, lint, format, signaux, inventaire et commentaires
+  vérifiés. 652 tests ciblés, cinq tests du hook et sept du harnais réussis.
+  Couverture V8 ciblée complète du contrôle de retour et du préfiltrage
+  des consommateurs. Aucun appel payant, vagues suspendues à 1/20.
+
+Suite. Examiner les sept diagnostics restants de local-site (14 avant
+isolation) et les contrats WoG partagés. Rejouer les originaux avant envoi,
+réserver DeepSeek aux annotations des fichiers presque terminés. Garder
+10/20 pour rouvrir les vagues et 150 à 200 conversions avant qualification,
+Pages et Safari. Autorisation limitée aux références de couverture dans
+pages.yml. Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, présentation du combat et recrutement
 
 G0 conserve 452 fichiers (358 tests, 50 outils, 34 sources, 10 prototypes).

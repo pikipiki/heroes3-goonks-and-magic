@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { basename, dirname, resolve } from 'node:path'
 
 import typescript from 'typescript'
@@ -76,4 +76,26 @@ export function withConsumerDiagnostics(
   }
 
   return combined
+}
+
+export function screeningGroups(
+  offers: ReadonlyMap<string, string>,
+  screening: boolean,
+): ReadonlyMap<string, string>[] {
+  if (!screening) {
+    return [offers]
+  }
+
+  const callers = new Map<string, string>()
+  const groups = [callers]
+  for (const [target, draft] of offers) {
+    const declaration = target.replace(/\.mts$/u, '.d.mts')
+    if (existsSync(declaration)) {
+      groups.push(new Map([[target, draft]]))
+    } else {
+      callers.set(target, draft)
+    }
+  }
+
+  return groups
 }

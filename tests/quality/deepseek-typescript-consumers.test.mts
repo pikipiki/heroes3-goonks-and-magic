@@ -13,6 +13,7 @@ import {
   prepareTestReads,
 } from './deepseek-mechanical-hints.mts'
 import {
+  screeningGroups,
   typedConsumers,
   withConsumerDiagnostics,
 } from './deepseek-typescript-consumers.mts'
@@ -242,4 +243,49 @@ test('guards the first mobile state read inside WoG cases only', () => {
   expect(scenarioDraft(direct, 'work/browser-tests/loan-bank-cases.mts')).toBe(
     direct,
   )
+})
+
+test('screens callers with their published declaration and still checks the combined drafts', () => {
+  const root = mkdtempSync(join(tmpdir(), 'deepseek-declarations-'))
+  const helper = join(root, 'turns.mts')
+  const caller = join(root, 'map.mts')
+  const source = "import { waitForMap } from './turns.mjs'; waitForMap(1)"
+  const draft =
+    'export function waitForMap(page: number, timeout: number): void {}'
+  const offers = new Map([
+    [helper, draft],
+    [caller, source],
+  ])
+
+  try {
+    writeFileSync(
+      join(root, 'turns.d.mts'),
+      'export function waitForMap(page: number, timeout?: number): void',
+    )
+
+    const groups = screeningGroups(offers, true)
+    const [callers, helpers] = groups
+    const joint = screeningGroups(offers, false)
+
+    if (!callers || !helpers) {
+      throw new Error('Expected separate caller and declaration groups')
+    }
+
+    const separate = virtualProject(callers, compilerOptions())
+    const combined = virtualProject(offers, compilerOptions())
+    const errors = combined.getSemanticDiagnostics(
+      combined.getSourceFile(caller),
+    )
+
+    expect(groups).toHaveLength(2)
+    expect(callers).toEqual(new Map([[caller, source]]))
+    expect(helpers).toEqual(new Map([[helper, draft]]))
+    expect(joint).toEqual([offers])
+    expect(
+      separate.getSemanticDiagnostics(separate.getSourceFile(caller)),
+    ).toEqual([])
+    expect(errors.map(({ code }) => code)).toContain(2554)
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
 })
