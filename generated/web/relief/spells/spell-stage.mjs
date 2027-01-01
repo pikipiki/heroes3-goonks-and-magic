@@ -3,7 +3,7 @@ import { createChance } from '../nature/seeded-chance.mjs'
 import { spellBodies } from './spell-bodies.mjs'
 import { grainCount, spellGrains } from './spell-grains.mjs'
 import { dimLight, lampsAt } from './spell-lights.mjs'
-import { lookOf } from './spell-looks.mjs'
+import { artOf, lookOf } from './spell-looks.mjs'
 import { SPELL_SHAPES } from './spell-shapes.mjs'
 const SEED = 4177
 const LONGEST = 3.8
@@ -42,6 +42,11 @@ function packSpells(staged, epoch, quality) {
   const grains = numbersOf(motes)
   return { solids, glows, grains }
 }
+function shownArts(staged, time) {
+  return staged.flatMap(({ drawing, places, struck }) =>
+    drawing ? [{ drawing, places, age: time - struck }] : [],
+  )
+}
 export function createSpellStage() {
   let staged = []
   let known
@@ -56,7 +61,8 @@ export function createSpellStage() {
     const shape = SPELL_SHAPES[look.shape]
     const places = placesOf(shape, cast)
     const struck = time + shape.lead
-    const spell = { shape, colour: look.colour, struck, places }
+    const drawing = artOf(cast.name)
+    const spell = { shape, colour: look.colour, struck, places, drawing }
     staged = [...staged, spell].slice(-STAGED_LIMIT)
     epoch = time
     pack = packSpells(staged, epoch, quality)
@@ -76,7 +82,7 @@ export function createSpellStage() {
       pack = undefined
     }
     const passed = time - epoch
-    return pack && { pack, moment: passed }
+    return pack && { pack, moment: passed, arts: shownArts(staged, time) }
   }
   function lamps(time) {
     return lampsAt(staged, time)

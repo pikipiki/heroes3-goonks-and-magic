@@ -26,7 +26,7 @@ const { NUMBERS_PER_BODY } = await vi.importActual<typeof Bodies>(
 const { NUMBERS_PER_GRAIN } = await vi.importActual<typeof Grains>(
   '../../generated/web/relief/spells/spell-grains.mjs',
 )
-const { lookOf, SPELL_LOOKS } = await vi.importActual<typeof Looks>(
+const { artOf, lookOf, SPELL_LOOKS } = await vi.importActual<typeof Looks>(
   '../../generated/web/relief/spells/spell-looks.mjs',
 )
 const { createSpellStage } = await vi.importActual<typeof Stages>(
@@ -61,6 +61,20 @@ it('knows the spells by their English and French names', () => {
   expect(lookOf('Boule de feu')?.shape).toBe('fireball')
   expect(lookOf("Titan's Lightning Bolt")?.shape).toBe('lightning')
   expect(lookOf('Unwritten spell')).toBeUndefined()
+})
+
+it('links a spell to its original drawing', () => {
+  const stage = createSpellStage()
+  const scene = stage.follow(cast('Shield'), { time: 5, quality: HIGH })
+  const meteors = createSpellStage()
+  const shower = cast('Meteor Shower')
+  const fallen = meteors.follow(shower, { time: 5, quality: HIGH })
+
+  expect(artOf('Bouclier')?.file).toBe('C13SPE0')
+  expect(artOf('Meteor Shower')).toBeUndefined()
+  expect(scene?.arts[0]?.drawing).toBe(artOf('Shield'))
+  expect(scene?.arts[0]?.age).toBeCloseTo(-0.3)
+  expect(fallen?.arts).toHaveLength(0)
 })
 
 it.each(SPELL_NAMES)('builds %s in volume within the phone budget', (name) => {

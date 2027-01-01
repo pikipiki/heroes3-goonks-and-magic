@@ -6,6 +6,7 @@ import type {
   ReliefQuality,
   Vector,
 } from '../contracts/relief.types.mjs'
+import type { SpellArt, StagedArt } from './art/spell-art.types.mjs'
 import type { BattleReading } from '../contracts/battle.types.mjs'
 
 export type BodyKind =
@@ -39,6 +40,8 @@ export type ShapeName =
   | 'quake'
   | 'cloud'
   | 'dome'
+  | 'aura'
+  | 'grace'
   | 'fireDome'
   | 'blessing'
   | 'rebirth'
@@ -123,6 +126,7 @@ export interface StagedSpell {
   readonly colour: Colour
   readonly struck: number
   readonly places: readonly Vector[]
+  readonly drawing: SpellArt | undefined
 }
 
 export interface SpellPack {
@@ -134,6 +138,7 @@ export interface SpellPack {
 export interface SpellScene {
   readonly pack: SpellPack
   readonly moment: number
+  readonly arts: readonly StagedArt[]
 }
 
 export interface SpellMoment {
@@ -175,7 +180,7 @@ export type BlastName = Extract<
 
 export type BlessingName = Extract<
   ShapeName,
-  'dome' | 'fireDome' | 'blessing' | 'rebirth' | 'healing'
+  'dome' | 'aura' | 'grace' | 'fireDome' | 'blessing' | 'rebirth' | 'healing'
 >
 
 export type BoltName = Extract<

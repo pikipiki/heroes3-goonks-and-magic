@@ -27,12 +27,55 @@ const DOME: SpellShape = {
   lamps: [{ start: [0, 60, 0], life: 1.5, ...SOFT_LAMP }],
 }
 
+const AURA: SpellShape = {
+  reach: 'troops',
+  lead: LEAD,
+  dim: DUSK,
+  bodies: [
+    { kind: 'wave', size: [104, 0, 104], count: 2, later: 0.3, life: 0.8 },
+    { kind: 'circle', size: [50, 0, 50], life: 1.5, turn: 1, force: 0.35 },
+  ],
+  grains: [
+    {
+      kind: 'spark',
+      count: 54,
+      life: 1.1,
+      size: 2.1,
+      spread: 44,
+      tall: 20,
+      upward: 84,
+      during: 0.7,
+      turn: 1.8,
+    },
+  ],
+  lamps: [{ start: [0, 60, 30], life: 1.6, ...SOFT_LAMP }],
+}
+
+const GRACE: SpellShape = {
+  ...AURA,
+  grains: [
+    {
+      kind: 'spark',
+      count: 60,
+      life: 1,
+      size: 2.3,
+      start: [0, 92, 0],
+      spread: 30,
+      upward: -84,
+      during: 0.8,
+      turn: 1.1,
+    },
+  ],
+}
+
 export const BLESSING_SHAPES: Readonly<Record<BlessingName, SpellShape>> = {
   dome: DOME,
+  aura: AURA,
+  grace: GRACE,
   fireDome: {
-    ...DOME,
+    ...AURA,
     bodies: [
-      ...DOME.bodies,
+      ...AURA.bodies,
       {
         kind: 'flame',
         size: [13, 24, 13],

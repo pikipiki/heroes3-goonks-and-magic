@@ -3,7 +3,7 @@ import { createChance } from '../nature/seeded-chance.mjs'
 import { spellBodies } from './spell-bodies.mjs'
 import { grainCount, spellGrains } from './spell-grains.mjs'
 import { dimLight, lampsAt } from './spell-lights.mjs'
-import { lookOf } from './spell-looks.mjs'
+import { artOf, lookOf } from './spell-looks.mjs'
 import { SPELL_SHAPES } from './spell-shapes.mjs'
 import type { BattleReading } from '../contracts/battle.types.mjs'
 import type {
@@ -14,6 +14,7 @@ import type {
   Vector,
 } from '../contracts/relief.types.mjs'
 import type { CastSpell } from '../contracts/spells.types.mjs'
+import type { StagedArt } from './art/spell-art.types.mjs'
 import type {
   SpellMoment,
   SpellPack,
@@ -76,6 +77,15 @@ function packSpells(
   return { solids, glows, grains }
 }
 
+function shownArts(
+  staged: readonly StagedSpell[],
+  time: number,
+): readonly StagedArt[] {
+  return staged.flatMap(({ drawing, places, struck }) =>
+    drawing ? [{ drawing, places, age: time - struck }] : [],
+  )
+}
+
 export function createSpellStage(): SpellStage {
   let staged: readonly StagedSpell[] = []
   let known: CastSpell | undefined
@@ -93,7 +103,8 @@ export function createSpellStage(): SpellStage {
     const shape = SPELL_SHAPES[look.shape]
     const places = placesOf(shape, cast)
     const struck = time + shape.lead
-    const spell = { shape, colour: look.colour, struck, places }
+    const drawing = artOf(cast.name)
+    const spell = { shape, colour: look.colour, struck, places, drawing }
 
     staged = [...staged, spell].slice(-STAGED_LIMIT)
     epoch = time
@@ -125,7 +136,7 @@ export function createSpellStage(): SpellStage {
 
     const passed = time - epoch
 
-    return pack && { pack, moment: passed }
+    return pack && { pack, moment: passed, arts: shownArts(staged, time) }
   }
 
   function lamps(time: number): readonly Lamp[] {
