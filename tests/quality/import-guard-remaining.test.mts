@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { test } from 'vitest'
-import { moduleTarget } from '../../tools/migration-harness/import-guard-paths.mjs'
+import { moduleTarget } from '../../tools/migration-harness/import-guard-paths.mts'
 import { scanImports } from '../../tools/migration-harness/import-guard-ast.mjs'
 
 const compiler: unknown = createRequire(

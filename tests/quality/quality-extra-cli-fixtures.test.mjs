@@ -19,11 +19,13 @@ const sourceRoot = fileURLToPath(new URL('../..', import.meta.url))
 const quality = 'tests/quality/'
 const guardDirectory = 'tools/migration-harness/'
 const guardSources = [
-  'import-guard-cli.mjs',
+  'import-guard-cli.mts',
   'import-guard.mjs',
   'import-guard-ast.mjs',
-  'import-guard-paths.mjs',
-].map((name) => guardDirectory + name)
+  'import-guard-paths.mts',
+]
+  .map((name) => guardDirectory + name)
+  .concat('src/browser/required-value.mts')
 const verifier = quality + 'verify-coverage.mjs'
 
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex')

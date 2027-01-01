@@ -15313,25 +15313,44 @@
   },
   "tools/migration-harness/import-guard-ast.mjs": {
     "control": "vitest",
-    "evidence": "tools/migration-harness/import-guard-cli.mjs trusted validation and tests/quality/import-guard*.test.mjs; instrumentation pending",
+    "evidence": "Validation par tools/migration-harness/import-guard-cli.mts et les tests tests/quality/import-guard*.test.mts.",
     "owner": "migration",
     "role": "active_tool"
   },
-  "tools/migration-harness/import-guard-cli.mjs": {
-    "control": "vitest",
-    "evidence": "tools/migration-harness/import-guard-cli.mjs trusted validation and tests/quality/import-guard*.test.mjs; instrumentation pending",
+  "tools/migration-harness/import-guard-cli.mts": {
+    "role": "active_tool",
     "owner": "migration",
-    "role": "active_tool"
+    "control": "vitest",
+    "evidence": "Douze cas directs de la commande et 58 assertions identiques, couverture Vitest complète.",
+    "javascriptPredecessor": "tools/migration-harness/import-guard-cli.mjs",
+    "guardedReplay": {
+      "originalSha256": "b45d7f88705db04173b2351e7340e8ca3e168315f5f14c65af65d6d280a0f597",
+      "candidateSha256": "bb4347ca86f9e9021e08b155d4612184f5636620aced8a6bb6f8a102f20c4b42",
+      "tests": 12,
+      "assertionTraceSha256": "7540406ab45604415c7139edc2f12995d7115bb26852a38b60a3e57c268606ca"
+    }
   },
-  "tools/migration-harness/import-guard-paths.mjs": {
-    "control": "vitest",
-    "evidence": "tools/migration-harness/import-guard-cli.mjs trusted validation and tests/quality/import-guard*.test.mjs; instrumentation pending",
+  "tests/quality/import-guard-envelope.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Lecture en fragments, refus des entrées invalides et limite cumulée de la commande de contrôle des imports."
+  },
+  "tools/migration-harness/import-guard-paths.mts": {
+    "role": "active_tool",
     "owner": "migration",
-    "role": "active_tool"
+    "control": "vitest",
+    "evidence": "Résolution des imports, 37 cas et 176 assertions identiques, couverture Vitest complète.",
+    "javascriptPredecessor": "tools/migration-harness/import-guard-paths.mjs",
+    "guardedReplay": {
+      "originalSha256": "e361f0769127fd8b4c767354615a57c41dd9e69c1ad387f1ee0d962b88df535e",
+      "candidateSha256": "88efd0d4afc24d5a8e8a1cb148829d44e5333b6ff1e8bf2e6e1ea7de675e83de",
+      "tests": 37,
+      "assertionTraceSha256": "28b5a2474f2e0d51cfa0cfae985a72245746f5c7c128549830a937d806665ce3"
+    }
   },
   "tools/migration-harness/import-guard.mjs": {
     "control": "vitest",
-    "evidence": "tools/migration-harness/import-guard-cli.mjs trusted validation and tests/quality/import-guard*.test.mjs; instrumentation pending",
+    "evidence": "Validation par tools/migration-harness/import-guard-cli.mts et les tests tests/quality/import-guard*.test.mts.",
     "owner": "migration",
     "role": "active_tool"
   },

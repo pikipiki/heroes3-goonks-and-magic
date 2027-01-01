@@ -1,5 +1,32 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 1er janvier 2027 — P08 et P09, contrôle des imports et 52 conversions
+
+Depuis `394fa3f15`, 52 conversions vérifiées hors production. G0 conserve
+474 fichiers (374 tests, 55 outils, 35 sources et 10 prototypes).
+Aucun changement des 1 063 chemins gelés. Aucun nouvel envoi DeepSeek.
+Les vagues restent suspendues après le pilote à 1/20, seuil de 10/20.
+
+- La commande du contrôle des imports valide son entrée et conserve
+  le traitement des fragments UTF-8. Rejeu JS et TS de 12 tests
+  directs et 58 assertions identiques, couverture directe de 100 %.
+- Résolution des chemins et des extensions en TypeScript strict.
+  Rejeu de 37 tests directs et 176 assertions identiques, couverture
+  de 100 % sur les 59 branches. Les exemples JavaScript synthétiques
+  du banc de couverture restent inchangés.
+- TypeScript UI et qualité, lint, format, signaux, inventaire,
+  commentaires et 552 tests ciblés de 31 suites réussis.
+  Le préparateur sur le commit précédent confirme les résultats
+  des quatre contrats navigateur et des 32 appelants.
+- Brouillon de l’analyseur AST écarté. Neuf diagnostics id-length
+  sur le paramètre ts et quatre erreurs chez les appelants du
+  compilateur. Aucune nouvelle suppression.
+
+Poursuivre les contrats partagés et les tests locaux. Conserver le
+lot groupé avant précontrôle et qualification sur le même SHA, Pages
+et Safari. Autorisation limitée aux références de couverture de
+pages.yml. Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, contrats navigateur et 50 conversions
 
 Depuis `394fa3f15`, 50 conversions vérifiées sur le relais, hors production.

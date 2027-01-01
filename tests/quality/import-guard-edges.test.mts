@@ -7,7 +7,7 @@ import { validateCandidateImports } from '../../tools/migration-harness/import-g
 import {
   moduleTarget,
   repositoryPath,
-} from '../../tools/migration-harness/import-guard-paths.mjs'
+} from '../../tools/migration-harness/import-guard-paths.mts'
 
 type Permission = {
   kind: string

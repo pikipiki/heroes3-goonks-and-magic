@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { builtinModules } from 'node:module'
-import { moduleTarget, reject, repositoryPath } from './import-guard-paths.mjs'
+import { moduleTarget, reject, repositoryPath } from './import-guard-paths.mts'
 import { scanImports } from './import-guard-ast.mjs'
 
 const preflightBound = 2 * 1024 * 1024

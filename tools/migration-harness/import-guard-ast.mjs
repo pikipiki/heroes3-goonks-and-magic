@@ -1,4 +1,4 @@
-import { reject } from './import-guard-paths.mjs'
+import { reject } from './import-guard-paths.mts'
 
 const deniedNames = new Set([
   'require',

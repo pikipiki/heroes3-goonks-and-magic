@@ -31,6 +31,8 @@
   ],
   "exclude": ["tests/quality/node_modules"],
   "files": [
+    "tools/migration-harness/import-guard-paths.mts",
+    "tools/migration-harness/import-guard-cli.mts",
     "tests/quality/hero-equipment-army-fixtures.d.mts",
     "tests/quality/hero-equipment-variant-fixtures.d.mts",
     "tests/quality/storybook-pixels.d.mts",

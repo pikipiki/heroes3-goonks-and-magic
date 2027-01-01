@@ -4,11 +4,11 @@ Ce contrôle s'exécute dans le runner de validation **sans clé API**, jamais d
 
 ## Intégration proposée
 
-Copier `import-guard*.mjs` dans `tools/migration-harness/` sur le lot candidat, sans modification de production. Installer uniquement les dépendances épinglées du checkout qualité sur le runner, puis exécuter depuis sa racine :
+Copier les fichiers `import-guard*.mts` et `import-guard*.mjs` dans `tools/migration-harness/` avec leur dépendance `src/browser/required-value.mts` au même chemin relatif depuis la racine du lot candidat. Installer uniquement les dépendances épinglées du checkout qualité sur le runner, puis exécuter ces commandes depuis la racine du dépôt avec Node 22.18 ou plus récent.
 
 ```sh
-node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mts --project node --maxWorkers=1 tests/quality/import-guard.test.mjs tests/quality/import-guard-cli.test.mts
-node tools/migration-harness/import-guard-cli.mjs < "$RUNNER_TEMP/envelope.json"
+node tests/quality/node_modules/vitest/vitest.mjs run --config tests/quality/vitest.config.mts --project node --maxWorkers=1 tests/quality/import-guard.test.mts tests/quality/import-guard-cli.test.mts tests/quality/import-guard-envelope.test.mts
+node tools/migration-harness/import-guard-cli.mts < "$RUNNER_TEMP/envelope.json"
 ```
 
 L'enveloppe JSON **est construite par un contrôleur de confiance**, après validation stricte de la réponse du modèle et contrôle SHA du checkout. Le modèle ne fournit ni `manifest`, ni `tracked`, ni aucune permission. Schéma :
@@ -49,4 +49,10 @@ La conservation des imports compare des ensembles `(kind, specifier, cible)`, pa
 
 8 tests Node synthétiques, couvrant de multiples constructions (type-only, side-effects, dynamique, JSDoc, unknown/escape/ambiguous, loader, colliding writes, baseline tamper, création et déplacement). Résultat local ciblé : 8/8, moins d’une seconde, aucun appel API, aucun test lourd ou fichier de dépôt modifié. Une nouvelle qualification distante reste requise après intégration du candidat.
 
-Intégration candidate : tests déplacés sous tests/quality et exécutés par Vitest; qualification distante encore nécessaire.
+Le contrôle de la commande TypeScript combine les processus Node réels et
+la mesure directe par Vitest avec entrée découpée. Les 12 cas de la commande
+donnent 58 assertions identiques sur les deux versions. La couverture locale
+de la commande atteint 100 % des lignes, instructions, fonctions et branches.
+Les chemins .mjs du jeu de données synthétique de child-coverage-merge restent
+réservés aux scripts JavaScript sans transformation. Une qualification
+distante reste nécessaire.

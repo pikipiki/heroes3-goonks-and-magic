@@ -33,7 +33,7 @@
   "tests/quality/qualification": 2,
   "tests/quality/visual": 12,
   "tools/migration-harness/child-coverage-merge": 8,
-  "tools/migration-harness": 4,
+  "tools/migration-harness": 2,
   "work/browser-tests": 714,
   "work/browser-tests/prototypes/troop-sheet/approaches": 2,
   "work/browser-tests/prototypes/troop-sheet/observatory": 2,

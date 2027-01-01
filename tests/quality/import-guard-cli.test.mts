@@ -25,7 +25,7 @@ const manifest = {
 test('CLI returns bounded candidate fingerprint and fixed rejection without source leak', () => {
   const cli = fileURLToPath(
     new URL(
-      '../../tools/migration-harness/import-guard-cli.mjs',
+      '../../tools/migration-harness/import-guard-cli.mts',
       import.meta.url,
     ),
   )

@@ -18,6 +18,8 @@ export function activeStaticServer(
 export function acceptsReplay(role: string, original: string): boolean {
   const supportedTool =
     original.startsWith('scripts/') ||
+    original === 'tools/migration-harness/import-guard-cli.mjs' ||
+    original === 'tools/migration-harness/import-guard-paths.mjs' ||
     original ===
       'tools/migration-harness/child-coverage-merge/eslint-config-alias.mjs' ||
     original === 'tests/quality/restrict-identifier.mjs' ||
@@ -42,6 +44,7 @@ export function acceptsReplay(role: string, original: string): boolean {
 export const PIXEL_TOLERANCE = 'tests/quality/visual/pixel-tolerance.mts'
 export const REPLAYED_TOOLS: ReadonlySet<string> = new Set([
   PIXEL_TOLERANCE,
+  'tools/migration-harness/import-guard-paths.mts',
   'tests/quality/army-panel-fixtures.mts',
   'tests/quality/battle-player-fixtures.mts',
   'tests/quality/check-dom-css.mts',
