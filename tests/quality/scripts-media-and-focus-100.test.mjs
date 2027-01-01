@@ -140,7 +140,7 @@ it('covers publishCampaignMedia success and manifest, path, and integrity errors
       }),
     }))
 
-    return import('../../scripts/publish-campaign-media.mjs')
+    return import('../../scripts/publish-campaign-media.mts')
   }
 
   const writeManifest = (data) =>

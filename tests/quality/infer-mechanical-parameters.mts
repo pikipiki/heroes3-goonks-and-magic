@@ -213,8 +213,10 @@ function fileEdits(
       continue
     }
 
-    for (const { span, newText } of changes) {
-      edits.set(span.start, newText)
+    const insertions = Map.groupBy(changes, ({ span }) => span.start)
+    for (const [offset, fragments] of insertions) {
+      const annotation = fragments.map(({ newText }) => newText).join('')
+      edits.set(offset, annotation)
     }
 
     const useFallback = changes.length === 0 && IMPLICIT_PARAMETER.has(code)

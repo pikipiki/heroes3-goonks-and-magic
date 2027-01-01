@@ -4,6 +4,40 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 1er janvier 2027 — P08 et P09, médias de campagne et inférence des paramètres
+
+54 conversions vérifiées depuis `394fa3f15`, hors production. G0 conserve
+472 fichiers (373 tests, 55 outils, 34 sources et 10 prototypes).
+Aucun changement des 1 063 chemins gelés. Aucun nouvel envoi DeepSeek.
+Les vagues restent suspendues après le pilote réel à 1/20, seuil 10/20.
+
+- Publication des médias de campagne et suite Node converties. Les
+  contrats des importateurs et la forme des données JSON sont explicites.
+  Les 82 chemins et empreintes SHA-256 produits par le script concordent.
+  Rejeu JS et TS de six cas Node avec 227 assertions et de 22 cas Vitest
+  avec 61 assertions dont 17 cas de manifestes invalides. Couverture
+  directe complète du script, y compris les 40 branches. Même nombre
+  de suppressions ESLint, contrôle de rejeu limité à cette source.
+- TypeScript propose parfois le type du paramètre et la parenthèse
+  fermante au même emplacement. Le harnais conserve les deux fragments
+  dans leur ordre pour chaque correction. Les brouillons à paramètres
+  primitifs couvrent aussi les tests actifs de tests/ et tests/quality/.
+  Ils doivent améliorer le typage sans modifier le code exécutable ni
+  créer de diagnostic chez un appelant.
+- Sur 60 tests identiques, 51 brouillons améliorés contre 25 avant
+  correction. Sur les 95 tests mesurés hors ligne, 83 améliorations,
+  2 683 diagnostics ramenés à 2 498. Aucun port complet par cette étape.
+  Les 83 demandes simulées vérifient la reprise sur troncature et le
+  retour à la source initiale pour contrôle. Deux suites modifiées du
+  site ont été exclues de la mesure avant commit.
+- Contrôles locaux stricts des scripts, UI et qualité, lint, format,
+  signaux, inventaire, commentaires et 831 tests réussis dans 48 suites.
+
+Suite, poursuivre les contrats partagés et les conversions locales.
+Grouper le lot avant précontrôle et qualification sur le même SHA,
+Pages et Safari. Autorisation limitée aux références de couverture
+de pages.yml. Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, contrôle des imports et 52 conversions
 
 Depuis `394fa3f15`, 52 conversions vérifiées hors production. G0 conserve

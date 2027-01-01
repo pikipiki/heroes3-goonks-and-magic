@@ -1512,7 +1512,7 @@
       "count": 2
     }
   },
-  "scripts/publish-campaign-media.mjs": {
+  "scripts/publish-campaign-media.mts": {
     "id-length": {
       "count": 1
     }
@@ -1903,7 +1903,7 @@
       "count": 12
     }
   },
-  "tests/era-campaign-media.test.mjs": {
+  "tests/era-campaign-media.test.mts": {
     "id-length": {
       "count": 8
     }

@@ -23,6 +23,7 @@ import type {
   MechanicalHints,
 } from './deepseek-mechanical-hints.types.mts'
 
+const ACTIVE_TEST = /^tests\/(?:quality\/)?[a-z\d.-]+\.test\.mts$/u
 const MAX_HINTS = 12
 
 function annotationHints(
@@ -130,9 +131,14 @@ export function prepareBrowserDrafts(
   for (const [path, source] of proposals) {
     const target = relative(root, path)
     const original = files.get(path)
-    const outsideScope =
-      !target.startsWith('work/browser-tests/') || original === undefined
-    if (outsideScope || guardedMigrationDifference(original, source, target)) {
+    const supported =
+      target.startsWith('work/browser-tests/') || ACTIVE_TEST.test(target)
+    if (!supported || original === undefined) {
+      proposals.delete(path)
+      continue
+    }
+
+    if (guardedMigrationDifference(original, source, target)) {
       proposals.delete(path)
     }
   }

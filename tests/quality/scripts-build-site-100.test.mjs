@@ -85,7 +85,7 @@ async function runBuildSite(envPatch = {}) {
   vi.doMock('../../scripts/build-creature-combat-profiles.mjs', () => ({
     buildCreatureCombatProfiles: vi.fn(),
   }))
-  vi.doMock('../../scripts/publish-campaign-media.mjs', () => ({
+  vi.doMock('../../scripts/publish-campaign-media.mts', () => ({
     publishCampaignMedia: vi.fn(),
   }))
   vi.doMock('../../scripts/page.mts', () => ({
@@ -125,7 +125,7 @@ afterEach(() => {
   vi.doUnmock('node:child_process')
   vi.doUnmock('../../scripts/base-game.mjs')
   vi.doUnmock('../../scripts/build-creature-combat-profiles.mjs')
-  vi.doUnmock('../../scripts/publish-campaign-media.mjs')
+  vi.doUnmock('../../scripts/publish-campaign-media.mts')
   vi.doUnmock('../../scripts/page.mts')
   vi.restoreAllMocks()
 

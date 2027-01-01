@@ -28591,5 +28591,45 @@
       "tests": 1,
       "assertionTraceSha256": "c9a64bd6fd14ff0326b35625c11dde096c1fa692787fba341e52caf80c6f3fc1"
     }
+  },
+  "scripts/publish-campaign-media.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Publication des médias portée vers scripts/publish-campaign-media.mts."
+  },
+  "scripts/publish-campaign-media.mts": {
+    "role": "active_source",
+    "owner": "quality",
+    "control": "vitest",
+    "javascriptPredecessor": "scripts/publish-campaign-media.mjs",
+    "guardedReplay": {
+      "originalSha256": "3f557174488cfa7e8bd25d5177d77cc150ca7e2fb738256134d3920665ba3441",
+      "candidateSha256": "58876b992d70eafd71f51444f61e1f8c8b7e801ba7c039dd9aa920119ecfadf2",
+      "tests": 28,
+      "assertionTraceSha256": "060f0621e2313f6ad49edbb54ae9c25721b73aa4e8f4d7febb98a59b716e1e5a"
+    },
+    "evidence": "28 tests et 288 assertions identiques, couverture complète, mêmes noms et empreintes pour 82 médias."
+  },
+  "tests/quality/campaign-media-manifest.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Rejet des manifestes et des descriptions d’images invalides."
+  },
+  "tests/era-campaign-media.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-campaign-media.test.mts."
+  },
+  "tests/era-campaign-media.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Six cas Node, 227 assertions identiques, compilation native et empreintes des médias vérifiées.",
+    "javascriptPredecessor": "tests/era-campaign-media.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "9feb5fb1b45c83da1a5820cb87d9f5297c515ed13bfb5b6aadfc9366e5be05c9",
+      "candidateSha256": "c167fc8282cd822e29ea51d0a9aa741e4b5afa802d51436ca7e79edbf90cd6b5",
+      "tests": 6,
+      "assertionTraceSha256": "f00fec4fc6895e3c4cc0eebedcb217664d60d1ee77da2cd1dc44b88447ace399"
+    }
   }
 }

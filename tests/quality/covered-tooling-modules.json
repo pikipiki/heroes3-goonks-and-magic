@@ -70,7 +70,7 @@
   "scripts/prepare-web.mts",
   "scripts/relief-files.mjs",
   "scripts/engine-archive-path.mts",
-  "scripts/publish-campaign-media.mjs",
+  "scripts/publish-campaign-media.mts",
   "scripts/script-policy.mjs",
   "scripts/serve-design-system.mjs",
   "scripts/verify-asset-transports.mjs",

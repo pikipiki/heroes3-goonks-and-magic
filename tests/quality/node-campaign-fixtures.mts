@@ -245,7 +245,14 @@ const DEMOLITION_PROGRAM = z.object({
   ),
 })
 
+const MEDIA_IMAGE = z.object({
+  url: z.string(),
+  size: z.number(),
+  sha256: z.string(),
+})
+
 export const CAMPAIGN_FIXTURES = {
+  campaignMedia: z.object({ images: z.array(MEDIA_IMAGE) }),
   demolitionProgram: DEMOLITION_PROGRAM,
   structuredProgram: STRUCTURED_PROGRAM,
   boundProgram: BOUND_PROGRAM,

@@ -7,7 +7,7 @@ import {scriptPolicy,applyScriptPolicy,authorizeExternalScripts,bundledScriptSou
 import {packSmallAssets,deduplicateAssetURLs} from './asset-packs.mjs';
 import {visitBaseGame} from './base-game.mjs';
 import {makeManifest} from './assets.mjs';import {renderPage} from './page.mts';
-import {publishCampaignMedia} from './publish-campaign-media.mjs';
+import {publishCampaignMedia} from './publish-campaign-media.mts';
 import {copyPublicTree,copyPublicWeb} from './copy-public-tree.mjs';
 import {findBrowserModuleFile} from './browser-module-resolution.mts';
 import {stampOfflineWorker} from './offline-worker-source.mjs';

@@ -158,15 +158,24 @@ test('keeps multiple arrow parameters inside the existing parenthesis pair', () 
   expect(result?.remainingDiagnostics).toEqual([])
 })
 
-test('keeps only primitive browser annotations compatible with all consumers', () => {
+test('keeps only primitive test annotations compatible with all consumers', () => {
   const root = resolve(import.meta.dirname, '../..')
   const directory = resolve(root, 'work/browser-tests')
   const valid = resolve(directory, 'increment-probe.mts')
+  const arrowTest = resolve(root, 'tests/arrow.test.mts')
+  const arrowSource = 'export const double = amount => amount * 2'
+  const nodeTest = resolve(root, 'tests/increment.test.mts')
+  const qualityTest = resolve(root, 'tests/quality/increment.dom.test.mts')
+  const fixture = resolve(root, 'tests/fixtures/increment.test.mts')
   const shared = resolve(directory, 'shared-probe.mts')
   const consumer = resolve(directory, 'consumer-probe.mts')
   const unknownInput = resolve(directory, 'unknown-probe.mts')
   const files = new Map([
     [valid, INCREMENT_SOURCE],
+    [nodeTest, INCREMENT_SOURCE],
+    [arrowTest, arrowSource],
+    [qualityTest, INCREMENT_SOURCE],
+    [fixture, INCREMENT_SOURCE],
     [shared, INCREMENT_SOURCE],
     [
       consumer,
@@ -186,12 +195,21 @@ test('keeps only primitive browser annotations compatible with all consumers', (
     root,
   )
   const accepted = results.get(valid)
+  const arrow = results.get(arrowTest)
 
   expect(diagnostics.has(consumer)).toBe(false)
   expect(diagnostics.get(shared)).toHaveLength(1)
   expect(accepted?.source).toContain('amount: number')
   expect(accepted?.diagnostics).toEqual([])
   expect(sameErasedModule(INCREMENT_SOURCE, accepted?.source ?? '')).toBe(true)
+  expect(arrow?.source).toBe(
+    'export const double = (amount: number) => amount * 2',
+  )
+  expect(arrow?.diagnostics).toEqual([])
+  expect(sameErasedModule(arrowSource, arrow?.source ?? '')).toBe(true)
+  expect(results.get(nodeTest)).toEqual(accepted)
+  expect(results.get(qualityTest)).toEqual(accepted)
+  expect(results.has(fixture)).toBe(false)
   expect(results.has(shared)).toBe(false)
   expect(results.has(unknownInput)).toBe(false)
   expect(results.has(INCREMENT)).toBe(false)

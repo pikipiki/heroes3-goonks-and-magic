@@ -34,11 +34,14 @@ export function acceptsReplay(role: string, original: string): boolean {
     original === 'work/browser-tests/stable-capture.mjs' ||
     original === STATIC_SERVER
   const testedTool = role === 'active_tool' && supportedTool
+  const campaignPublisher =
+    role === 'active_source' &&
+    original === 'scripts/publish-campaign-media.mjs'
   const eraCommand =
     role === 'active_source' && original === 'scripts/era-bridge/cli.mjs'
   const testOrTool = role === 'active_test' || testedTool
 
-  return testOrTool || eraCommand
+  return testOrTool || eraCommand || campaignPublisher
 }
 
 export const PIXEL_TOLERANCE = 'tests/quality/visual/pixel-tolerance.mts'
