@@ -1098,5 +1098,9 @@
   "tests/quality/written-words.mts goonk/namedFunctions": 4,
   "tests/quality/qualification-rules.test.mts func-style": 6,
   "tests/quality/qualification-rules.test.mts id-length": 2,
-  "tests/quality/qualification-rules.test.mts no-restricted-syntax": 4
+  "tests/quality/qualification-rules.test.mts no-restricted-syntax": 4,
+  "tests/quality/army-panel-moves.dom.test.mts func-style": 4,
+  "tests/quality/hero-exchange-viewport.dom.test.mts func-style": 1,
+  "tests/quality/mobile-online-controls.dom.test.mts goonk/namedFunctions": 1,
+  "tests/quality/mobile-online-controls.dom.test.mts func-style": 2
 }

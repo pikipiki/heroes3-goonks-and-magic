@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import { within } from 'storybook/test'
 import { expect, it } from 'vitest'
 import {
@@ -16,7 +17,9 @@ import {
 } from './hero-exchange-fixtures.mts'
 import { passTime } from './simulated-time-fixture.mts'
 
-function joiningExchange(language = 'fr') {
+import type { JoiningExchange } from './hero-exchange-joining.types.mts'
+
+function joiningExchange(language: 'fr' | 'en' = 'fr'): JoiningExchange {
   const state = heroExchangeState({ joining: true, troopsOnly: true })
 
   state.heroExchange.heroes[0].army.needsLastStack = false
@@ -43,7 +46,10 @@ it('allows inspection of a waiting stack and asks before leaving it behind', asy
   await player.press('Retour')
 
   expect(menu.command).toHaveBeenCalledTimes(1)
-  expect(player.close().disabled).toBe(false)
+
+  const initialClose = required(player.close(), 'control')
+
+  expect(initialClose.disabled).toBe(false)
 
   await player.leave()
   await player.press('Confirmer et terminer')
@@ -59,7 +65,9 @@ it('allows retrying a hero exchange close after the engine fails to answer', asy
   await player.leave()
   await passTime(3999)
 
-  expect(player.close().disabled).toBe(true)
+  const pendingClose = required(player.close(), 'control')
+
+  expect(pendingClose.disabled).toBe(true)
 
   await player.leave()
 
@@ -67,7 +75,9 @@ it('allows retrying a hero exchange close after the engine fails to answer', asy
 
   await passTime(1)
 
-  expect(player.close().disabled).toBe(false)
+  const retryClose = required(player.close(), 'control')
+
+  expect(retryClose.disabled).toBe(false)
 
   await player.leave()
 
@@ -76,11 +86,17 @@ it('allows retrying a hero exchange close after the engine fails to answer', asy
   exchange.update({ mode: 'map' })
   await passTime(4000)
 
+  if (panel === null) {
+    throw new Error('Missing panel')
+  }
+
   expect(panel.isConnected).toBe(false)
 
   exchange.update(state)
 
-  expect(player.close().disabled).toBe(false)
+  const finalClose = required(player.close(), 'control')
+
+  expect(finalClose.disabled).toBe(false)
 })
 
 it('confirms an English troop merge between two heroes and waits for the updated armies', async () => {
@@ -92,7 +108,7 @@ it('confirms an English troop merge between two heroes and waits for the updated
   await player.tap(0, 0)
   await player.choose('Split')
   await player.tap(1, 0)
-  await player.user.tripleClick(player.amount())
+  await player.user.tripleClick(required(player.amount(), 'amount'))
   await player.user.paste('3')
 
   expect(player.summary()).toContain('The creatures will join the other hero.')
@@ -101,7 +117,10 @@ it('confirms an English troop merge between two heroes and waits for the updated
   await player.confirm()
 
   expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 0, 3, pikeman.id)
-  expect(player.close().disabled).toBe(true)
+
+  const mergingClose = required(player.close(), 'control')
+
+  expect(mergingClose.disabled).toBe(true)
 
   const [sender, recipient] = state.heroExchange.heroes
 
@@ -109,11 +128,13 @@ it('confirms an English troop merge between two heroes and waits for the updated
   recipient.army.slots[0] = pikemen(5)
   exchange.update(state)
 
-  expect(player.close().disabled).toBe(false)
+  const mergedClose = required(player.close(), 'control')
+
+  expect(mergedClose.disabled).toBe(false)
   expect(command).toHaveBeenCalledOnce()
 })
 
-it.each([
+it.each<['fr' | 'en', string]>([
   ['fr', 'Piquiers va rejoindre'],
   ['en', 'Piquiers will join'],
 ])(
@@ -140,8 +161,13 @@ it.each([
     recipient.army.slots[0] = pikemen(7)
     menu.exchange.update(state)
 
-    expect(player.stack(0, 0).textContent).toContain(joinedLabel)
-    expect(player.close().disabled).toBe(true)
+    const joinedStack = required(player.stack(0, 0), 'control')
+
+    expect(joinedStack.textContent).toContain(joinedLabel)
+
+    const waitingClose = required(player.close(), 'control')
+
+    expect(waitingClose.disabled).toBe(true)
 
     recipient.army.slots[0] = pikemen(8)
     menu.exchange.update(state)
@@ -151,7 +177,7 @@ it.each([
   },
 )
 
-it.each([
+it.each<['fr' | 'en', string, string]>([
   ['fr', 'Les deux troupes vont être échangées.', 'Échange effectué.'],
   ['en', 'Both units will swap places.', 'Swap done.'],
 ])(
@@ -186,7 +212,10 @@ it.each([
     expect(
       player.findButton(/^(?:Transfer nothing|Ne rien transférer)$/u),
     ).toBeNull()
-    expect(player.stack(0, 0).textContent).toContain('Archer')
+
+    const swappedStack = required(player.stack(0, 0), 'control')
+
+    expect(swappedStack.textContent).toContain('Archer')
 
     await player.tap(0, 0)
     await player.tap(0, 0)
@@ -201,7 +230,9 @@ it.each([
 
     await passTime(4000)
 
-    expect(player.close().disabled).toBe(false)
+    const swappedClose = required(player.close(), 'control')
+
+    expect(swappedClose.disabled).toBe(false)
     expect(player.summary()).toContain(finishMessage)
 
     await player.confirm()
@@ -215,15 +246,23 @@ it('preselects the recommended slot and still requires explicit confirmation', a
 
   await player.askAdvice()
 
-  expect(openedAdvice().open).toBe(true)
+  const adviceDialog = required(openedAdvice(), 'control')
+
+  expect(adviceDialog.open).toBe(true)
+
+  const selectionDialog = required(openedAdvice(), 'advice')
+
   expect(
-    within(openedAdvice()).getByRole('heading', { level: 1 }).textContent,
+    within(selectionDialog).getByRole('heading', { level: 1 }).textContent,
   ).toContain('Piquiers × 6')
 
-  await player.user.click(adviceSelection())
+  await player.user.click(required(adviceSelection(), 'selection'))
 
   expect(menu.command).not.toHaveBeenCalled()
-  expect(player.confirmation().disabled).toBe(false)
+
+  const selectedConfirmation = required(player.confirmation(), 'control')
+
+  expect(selectedConfirmation.disabled).toBe(false)
 
   await player.confirm()
 
@@ -249,7 +288,7 @@ it('keeps the only creature when advice suggests placing it in an empty slot', a
 
   await player.askAdvice()
 
-  const advice = openedAdvice()
+  const advice = required(openedAdvice(), 'advice')
 
   expect(advice.textContent).toContain('ajouter dans un emplacement libre')
   expect(adviceSelection()).toBeNull()
@@ -257,7 +296,10 @@ it('keeps the only creature when advice suggests placing it in an empty slot', a
   await closeAdvice()
 
   expect(player.confirmation()).toBeNull()
-  expect(player.stack(0, 0).textContent).toContain('Piquiers')
+
+  const onlyStack = required(player.stack(0, 0), 'control')
+
+  expect(onlyStack.textContent).toContain('Piquiers')
   expect(menu.command).not.toHaveBeenCalled()
 })
 
@@ -268,11 +310,15 @@ it('allows retrying the close action if the native garrison reply is delayed', a
 
   await player.leave()
 
-  expect(player.close().disabled).toBe(true)
+  const delayedClose = required(player.close(), 'control')
+
+  expect(delayedClose.disabled).toBe(true)
 
   await passTime(4000)
 
-  expect(player.close().disabled).toBe(false)
+  const enabledClose = required(player.close(), 'control')
+
+  expect(enabledClose.disabled).toBe(false)
 
   await player.leave()
 
@@ -286,17 +332,25 @@ it('keeps waiting creatures on cancellation and explicitly confirms skipping the
   await answerPrompt('Annuler')
 
   expect(menu.command).not.toHaveBeenCalled()
-  expect(player.stack(0, 0).disabled).toBe(false)
+
+  const availableStack = required(player.stack(0, 0), 'control')
+
+  expect(availableStack.disabled).toBe(false)
 
   await player.press('Ne rien transférer')
   await answerPrompt('Ne rien transférer')
 
   expect(menu.command).toHaveBeenCalledExactlyOnceWith(1)
-  expect(player.stack(0, 0).disabled).toBe(true)
+
+  const cancelledStack = required(player.stack(0, 0), 'control')
+
+  expect(cancelledStack.disabled).toBe(true)
 
   await passTime(4000)
 
-  expect(player.stack(0, 0).disabled).toBe(false)
+  const restoredStack = required(player.stack(0, 0), 'control')
+
+  expect(restoredStack.disabled).toBe(false)
 
   await player.press('Ne rien transférer')
   await answerPrompt('Ne rien transférer')
@@ -327,7 +381,10 @@ it('waits for native confirmation of a dismissed stack and protects the last one
   await answerPrompt('Dismiss')
 
   expect(menu.command).toHaveBeenCalledExactlyOnceWith(113, 21, 1, 8, 2)
-  expect(player.stack(0, 0).disabled).toBe(true)
+
+  const dismissedStack = required(player.stack(0, 0), 'control')
+
+  expect(dismissedStack.disabled).toBe(true)
 
   state.heroExchange.heroes[0].army.slots[1] = emptyStack()
   menu.exchange.update(state)
@@ -367,17 +424,22 @@ it.each([
 
   if (change === 'lost turn') changedState.turn = false
 
-  if (change === 'changed troop count') changedSlots[1].count = 3
+  if (change === 'changed troop count')
+    required(changedSlots[1], 'archer').count = 3
 
   if (change === 'last remaining troop') changedSlots[0] = emptyStack()
 
   if (change === 'replaced hero') changedHero.id = 42
 
-  if (change === 'replaced troop type') changedSlots[1].id = 92
+  if (change === 'replaced troop type')
+    required(changedSlots[1], 'archer').id = 92
 
   menu.exchange.update(changedState)
   await answerPrompt('Dismiss')
 
   expect(menu.command).not.toHaveBeenCalled()
-  expect(player.stack(0, 1).textContent).toContain('Archer')
+
+  const archerStack = required(player.stack(0, 1), 'control')
+
+  expect(archerStack.textContent).toContain('Archer')
 })

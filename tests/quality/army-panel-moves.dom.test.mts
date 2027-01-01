@@ -5,6 +5,10 @@ import { installScreenComponents } from '../../web/ui/components.mjs'
 import { localeSession } from '../../web/locale-state.mjs'
 import { mountArmy } from './army-panel-fixtures.mts'
 
+import { required } from '../../src/browser/required-value.mts'
+import type { MountedArmy } from './army-panel-fixtures.types.mts'
+import type { ButtonControl } from './mobile-user-fixtures.types.mts'
+
 afterEach(() => {
   vi.useRealTimers()
   vi.restoreAllMocks()
@@ -13,14 +17,18 @@ afterEach(() => {
   document.body.innerHTML = ''
 })
 
-const splitBox = (view) => within(view.panel).queryByRole('checkbox')
+const splitBox = (view: MountedArmy): HTMLInputElement | null =>
+  within(view.panel).queryByRole('checkbox')
 
-const amountBox = (view) =>
+const amountBox = (view: MountedArmy): HTMLInputElement =>
   within(view.panel).getByRole('spinbutton', {
     name: 'Number of creatures to split',
   })
 
-const enterAmount = async (view, amount) => {
+const enterAmount = async (
+  view: MountedArmy,
+  amount: string,
+): Promise<void> => {
   await userEvent.clear(amountBox(view))
   await userEvent.type(amountBox(view), amount)
 }
@@ -30,23 +38,31 @@ it('selects a troop, toggles it off and moves it to another slot', async () => {
 
   expect(view.status()).toBe('Choose a unit, then choose its destination.')
 
-  await userEvent.click(view.slot(1, 1))
+  await userEvent.click(required(view.slot(1, 1), 'army control'))
 
   expect(view.status()).toBe('Choose a unit, then choose its destination.')
 
-  await userEvent.click(view.slot(1, 0))
+  await userEvent.click(required(view.slot(1, 0), 'army control'))
 
   expect(view.status()).toBe('Pikemen × 12 · Choose the destination.')
-  expect(view.slot(1, 0).getAttribute('aria-pressed')).toBe('true')
-  expect(splitBox(view).disabled).toBe(false)
+
+  const selectedSlot = required(view.slot(1, 0), 'army control')
+
+  expect(selectedSlot.getAttribute('aria-pressed')).toBe('true')
+
+  const splitControl = required(splitBox(view), 'army control')
+
+  expect(splitControl.disabled).toBe(false)
   expect(amountBox(view).value).toBe('6')
 
-  await userEvent.click(view.slot(1, 0))
+  await userEvent.click(required(view.slot(1, 0), 'army control'))
 
-  expect(view.slot(1, 0).getAttribute('aria-pressed')).toBe('false')
+  const deselectedSlot = required(view.slot(1, 0), 'army control')
 
-  await userEvent.click(view.slot(1, 0))
-  await userEvent.click(view.slot(2, 3))
+  expect(deselectedSlot.getAttribute('aria-pressed')).toBe('false')
+
+  await userEvent.click(required(view.slot(1, 0), 'army control'))
+  await userEvent.click(required(view.slot(2, 3), 'army control'))
 
   expect(view.onMove).toHaveBeenCalledWith({
     fromArmy: 1,
@@ -57,7 +73,7 @@ it('selects a troop, toggles it off and moves it to another slot', async () => {
   })
   expect(view.status()).toBe('Moving…')
 
-  await userEvent.click(view.slot(2, 0))
+  await userEvent.click(required(view.slot(2, 0), 'army control'))
 
   expect(view.onMove).toHaveBeenCalledOnce()
 })
@@ -65,11 +81,13 @@ it('selects a troop, toggles it off and moves it to another slot', async () => {
 it('splits only into an empty slot with a valid amount', async () => {
   const archers = mountArmy(renderArmyPanel)
 
-  await userEvent.click(archers.slot(1, 2))
+  await userEvent.click(required(archers.slot(1, 2), 'army control'))
 
-  expect(splitBox(archers).disabled).toBe(true)
+  const archerSplit = required(splitBox(archers), 'army control')
 
-  await userEvent.click(archers.slot(1, 2))
+  expect(archerSplit.disabled).toBe(true)
+
+  await userEvent.click(required(archers.slot(1, 2), 'army control'))
 
   expect(archers.onInfo).toHaveBeenCalledWith(1, 2)
 
@@ -77,34 +95,36 @@ it('splits only into an empty slot with a valid amount', async () => {
 
   const view = mountArmy(renderArmyPanel)
 
-  await userEvent.click(view.slot(1, 0))
-  await userEvent.click(splitBox(view))
+  await userEvent.click(required(view.slot(1, 0), 'army control'))
+  await userEvent.click(required(splitBox(view), 'army control'))
 
-  expect(splitBox(view).checked).toBe(true)
+  const activeSplit = required(splitBox(view), 'army control')
+
+  expect(activeSplit.checked).toBe(true)
   expect(amountBox(view).disabled).toBe(false)
 
-  await userEvent.click(view.slot(2, 0))
+  await userEvent.click(required(view.slot(2, 0), 'army control'))
 
   expect(view.onMessage).toHaveBeenLastCalledWith(
     'Choose an empty slot to split.',
   )
 
   await enterAmount(view, '12')
-  await userEvent.click(view.slot(1, 1))
+  await userEvent.click(required(view.slot(1, 1), 'army control'))
 
   expect(view.onMessage).toHaveBeenLastCalledWith(
     'Choose an amount between 1 and 11.',
   )
 
   await enterAmount(view, '2.5')
-  await userEvent.click(view.slot(1, 1))
+  await userEvent.click(required(view.slot(1, 1), 'army control'))
   await enterAmount(view, '0')
-  await userEvent.click(view.slot(1, 1))
+  await userEvent.click(required(view.slot(1, 1), 'army control'))
 
   expect(view.onMessage).toHaveBeenCalledTimes(4)
 
   await enterAmount(view, '4')
-  await userEvent.click(view.slot(1, 1))
+  await userEvent.click(required(view.slot(1, 1), 'army control'))
 
   expect(view.onMove).toHaveBeenCalledWith({
     fromArmy: 1,
@@ -118,8 +138,8 @@ it('splits only into an empty slot with a valid amount', async () => {
 it('keeps the split amount editable until Enter confirms it', async () => {
   const view = mountArmy(renderArmyPanel)
 
-  await userEvent.click(view.slot(1, 0))
-  await userEvent.click(splitBox(view))
+  await userEvent.click(required(view.slot(1, 0), 'army control'))
+  await userEvent.click(required(splitBox(view), 'army control'))
 
   const amount = amountBox(view)
 
@@ -139,11 +159,13 @@ it('opens details and management from the More menu, in French', async () => {
   localeSession.language = 'fr'
 
   const view = mountArmy(renderArmyPanel)
-  const more = within(view.panel).getByRole('button', { name: 'Plus' })
+  const more: ButtonControl = within(view.panel).getByRole('button', {
+    name: 'Plus',
+  })
 
   expect(more.disabled).toBe(true)
 
-  await userEvent.click(view.slot(1, 0))
+  await userEvent.click(required(view.slot(1, 0), 'army control'))
 
   expect(more.disabled).toBe(false)
   expect(view.status()).toBe('Pikemen × 12 · Choisis la destination.')
@@ -161,7 +183,7 @@ it('opens details and management from the More menu, in French', async () => {
 
   expect(view.onManage).toHaveBeenCalledWith(1, 0)
 
-  await userEvent.click(view.slot(2, 1))
+  await userEvent.click(required(view.slot(2, 1), 'army control'))
 
   expect(view.status()).toBe('Déplacement en cours…')
 
@@ -186,7 +208,7 @@ it('omits controls with no command handler', async () => {
 
   expect(commands()).toEqual([])
 
-  await userEvent.click(view.slot(1, 0))
+  await userEvent.click(required(view.slot(1, 0), 'army control'))
 
   expect(commands()).toEqual([])
 })
@@ -200,15 +222,15 @@ it('shows a read-only roster outside the player turn', async () => {
   expect(view.status()).toBe('Available on your turn')
   expect(splitBox(view)).toBeNull()
 
-  await userEvent.click(view.slot(1, 0))
+  await userEvent.click(required(view.slot(1, 0), 'army control'))
 
   expect(view.status()).toBe('Pikemen × 12')
 
-  await userEvent.click(view.slot(2, 0))
+  await userEvent.click(required(view.slot(2, 0), 'army control'))
 
   expect(view.status()).toBe('Pikemen × 3')
 
-  await userEvent.click(view.slot(2, 4))
+  await userEvent.click(required(view.slot(2, 4), 'army control'))
 
   expect(view.onMove).not.toHaveBeenCalled()
 

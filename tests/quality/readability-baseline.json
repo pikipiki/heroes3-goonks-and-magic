@@ -1304,7 +1304,6 @@
   "tests/quality/hero-equipment-edges.dom.test.mjs goonk/plainReturnedObjects": 6,
   "tests/quality/hero-equipment-tabs.dom.test.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/hero-exchange-joining-receipt.dom.test.mts goonk/plainReturnedObjects": 1,
-  "tests/quality/hero-exchange-joining.dom.test.mjs goonk/plainReturnedObjects": 1,
   "tests/quality/hill-fort.dom.test.mts goonk/plainReturnedObjects": 3,
   "tests/quality/hosted-match-create-catalog.dom.test.mjs goonk/plainReturnedObjects": 2,
   "tests/quality/hosted-match-create-submit.dom.test.mjs goonk/plainReturnedObjects": 2,
@@ -2471,5 +2470,6 @@
   "work/browser-tests/media-viewer-lifecycle-e2e.mts goonk/plainReturnedObjects": 9,
   "work/browser-tests/mobile-navigation-rotation-e2e.mts goonk/plainReturnedObjects": 3,
   "work/browser-tests/artifact-transfer-fixture.mts goonk/plainReturnedObjects": 3,
-  "work/browser-tests/qualify-sprite-outline.mts goonk/namedConditions": 1
+  "work/browser-tests/qualify-sprite-outline.mts goonk/namedConditions": 1,
+  "tests/quality/hero-exchange-joining.dom.test.mts goonk/plainReturnedObjects": 1
 }

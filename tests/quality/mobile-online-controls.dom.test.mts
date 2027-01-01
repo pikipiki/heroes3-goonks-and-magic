@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import { screen } from 'storybook/test'
 import { afterAll, beforeAll, expect, it, vi } from 'vitest'
 import { localeSession } from '../../web/locale-state.mjs'
@@ -5,9 +6,9 @@ import { sendState } from './mobile-fixtures.mts'
 import { closeGame, openGame } from './mobile-game-fixtures.mts'
 import { playerControls } from './mobile-user-fixtures.mts'
 
-let environment
-let actions
-let player
+let environment: import('./mobile-game-fixtures.types.mts').GameFixture['env']
+let actions: ReturnType<typeof playerControls>
+let player: import('./mobile-game-fixtures.types.mts').GameFixture['player']
 
 const names = {
   'online-create': /^(?:Create game|Créer)/u,
@@ -31,9 +32,12 @@ beforeAll(async () => {
 
 afterAll(() => closeGame(environment))
 
-const control = (action) => actions.findButton(names[action])
+const control = (
+  action: keyof typeof names,
+): ReturnType<typeof actions.findButton> => actions.findButton(names[action])
 
-const press = (action) => actions.press(names[action])
+const press = (action: keyof typeof names): Promise<void> =>
+  actions.press(names[action])
 
 it('offers only the available creation or invitation action in English', async () => {
   const lobby = { mode: 'online-lobby' }
@@ -41,7 +45,9 @@ it('offers only the available creation or invitation action in English', async (
 
   sendState({ ...lobby, onlineCanCreate: true }, environment)
 
-  expect(control('online-create').textContent).toBe('Create game')
+  const createButton = required(control('online-create'), 'createButton')
+
+  expect(createButton.textContent).toBe('Create game')
   expect(control('online-invitation')).toBeNull()
 
   command.mockClear()
@@ -52,9 +58,13 @@ it('offers only the available creation or invitation action in English', async (
   sendState({ ...lobby, onlineInvitation: 'Bob & Alice' }, environment)
 
   expect(control('online-create')).toBeNull()
-  expect(control('online-invitation').textContent).toBe(
-    'Invitation from Bob & Alice',
+
+  const invitationButton = required(
+    control('online-invitation'),
+    'invitationButton',
   )
+
+  expect(invitationButton.textContent).toBe('Invitation from Bob & Alice')
 
   command.mockClear()
   await press('online-invitation')
@@ -74,9 +84,17 @@ it('lets the host choose a timer and switches to saved-match controls only when 
 
   sendState(room, environment)
 
-  expect(control('online-scenario').textContent).toBe('Choose a scenario')
-  expect(control('begin').textContent).toBe('Start game')
-  expect(control('online-timer').textContent).toBe('Turn timer · off')
+  const scenarioButton = required(control('online-scenario'), 'scenarioButton')
+
+  expect(scenarioButton.textContent).toBe('Choose a scenario')
+
+  const startButton = required(control('begin'), 'startButton')
+
+  expect(startButton.textContent).toBe('Start game')
+
+  const disabledTimer = required(control('online-timer'), 'disabledTimer')
+
+  expect(disabledTimer.textContent).toBe('Turn timer · off')
 
   command.mockClear()
   await press('online-timer')
@@ -85,7 +103,9 @@ it('lets the host choose a timer and switches to saved-match controls only when 
 
   sendState({ ...room, onlineTurnMinutes: 1 }, environment)
 
-  expect(control('online-timer').textContent).toBe('Turn timer · 1 min')
+  const enabledTimer = required(control('online-timer'), 'enabledTimer')
+
+  expect(enabledTimer.textContent).toBe('Turn timer · 1 min')
 
   sendState(
     { ...room, onlineLoading: true, onlineSaveAvailable: true },
@@ -94,9 +114,18 @@ it('lets the host choose a timer and switches to saved-match controls only when 
 
   expect(control('online-timer')).toBeNull()
   expect(control('online-scenario')).toBeNull()
-  expect(control('begin').textContent).toBe('Resume game')
-  expect(control('begin').disabled).toBe(true)
-  expect(control('online-save').textContent).toBe('Last online save')
+
+  const resumeButton = required(control('begin'), 'resumeButton')
+
+  expect(resumeButton.textContent).toBe('Resume game')
+
+  const pendingResume = required(control('begin'), 'pendingResume')
+
+  expect(pendingResume.disabled).toBe(true)
+
+  const saveButton = required(control('online-save'), 'saveButton')
+
+  expect(saveButton.textContent).toBe('Last online save')
 
   command.mockClear()
   await press('begin')
@@ -108,7 +137,7 @@ it('lets the host choose a timer and switches to saved-match controls only when 
   expect(command).toHaveBeenCalledExactlyOnceWith(80, 0, 0, 0, 0, 0)
 })
 
-it.each([
+it.each<[typeof localeSession.language, string]>([
   ['fr', 'Reprendre'],
   ['en', 'Resume game'],
 ])(
@@ -132,8 +161,13 @@ it.each([
 
     sendState({ ...onlineRoom, onlineHost: true, onlineCanResume: false })
 
-    expect(control('begin').textContent).toContain(resumeLabel)
-    expect(control('begin').disabled).toBe(true)
+    const resumeAction = required(control('begin'), 'resumeAction')
+
+    expect(resumeAction.textContent).toContain(resumeLabel)
+
+    const waitingAction = required(control('begin'), 'waitingAction')
+
+    expect(waitingAction.disabled).toBe(true)
     expect(control('online-save')).toBeNull()
     expect(control('online-timer')).toBeNull()
 
@@ -149,7 +183,9 @@ it.each([
       onlineSaveAvailable: true,
     })
 
-    expect(control('begin').disabled).toBe(false)
+    const readyAction = required(control('begin'), 'readyAction')
+
+    expect(readyAction.disabled).toBe(false)
     expect(control('online-save')).not.toBeNull()
 
     await press('begin')
@@ -158,7 +194,7 @@ it.each([
   },
 )
 
-it.each([
+it.each<[typeof localeSession.language, string, RegExp]>([
   ['fr', 'Commencer', /^Le jeu n’a pas confirmé ce scénario/u],
   ['en', 'Start game', /^The game did not confirm this scenario/u],
 ])(

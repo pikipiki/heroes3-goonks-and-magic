@@ -4081,25 +4081,25 @@
   },
   "src/browser/army-panel-dock.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/army-panel-moves.dom.test.mjs",
+    "evidence": "tests/quality/army-panel-moves.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/army-panel-texts.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/army-panel-moves.dom.test.mjs",
+    "evidence": "tests/quality/army-panel-moves.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/army-panel.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/army-panel-moves.dom.test.mjs",
+    "evidence": "tests/quality/army-panel-moves.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/army-roster.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/army-panel-moves.dom.test.mjs",
+    "evidence": "tests/quality/army-panel-moves.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -4111,7 +4111,7 @@
   },
   "src/browser/army-slot.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/army-panel-moves.dom.test.mjs",
+    "evidence": "tests/quality/army-panel-moves.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5779,7 +5779,7 @@
   },
   "src/browser/mobile-button-bindings.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/mobile-menus-and-map.dom.test.mjs et tests/quality/mobile-online-controls.dom.test.mjs",
+    "evidence": "tests/quality/mobile-menus-and-map.dom.test.mjs et tests/quality/mobile-online-controls.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -5851,7 +5851,7 @@
   },
   "src/browser/mobile-menus.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/mobile-menus-and-map.dom.test.mjs et tests/quality/mobile-online-controls.dom.test.mjs",
+    "evidence": "tests/quality/mobile-menus-and-map.dom.test.mjs et tests/quality/mobile-online-controls.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -12203,10 +12203,17 @@
       "assertionTraceSha256": "9f779f6c34aafe839794faf79d6a36281aef9c08e954f754df6f1943848fb6c9"
     }
   },
-  "tests/quality/army-panel-moves.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/army-panel-moves.dom.test.mts": {
+    "evidence": "Vitest, 6 cas et 38 assertions. Noms et nombres d’assertions identiques par cas avant et après le port.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/army-panel-moves.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "5e945035b83a3a8e4c39015c55232d9be7c3c709a507583ed55a5224f36b3c9f",
+      "candidateSha256": "f23beada9d6571f35344496ff99121ef040ce71f23de9b3e11c10a8a251e66df",
+      "tests": 6,
+      "assertionTraceSha256": "b9a5eaa50991112b0f1f3ec879b61860500aa09643d89f1df2bd7c78f8c6b0ad"
+    }
   },
   "tests/quality/army-panel-refresh.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
@@ -12936,10 +12943,17 @@
       "assertionTraceSha256": "07eadde0d8a4a0f4f0764a2aa3d565e3c5e21e3df87cb37ab41abf03fe145c73"
     }
   },
-  "tests/quality/hero-exchange-joining.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/hero-exchange-joining.dom.test.mts": {
+    "evidence": "Vitest, 17 cas et 81 assertions. Noms et nombres d’assertions identiques par cas avant et après le port.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hero-exchange-joining.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "37731d841253e8a4d25827aba3b07690ac61409bce3646eda7cb954802325aef",
+      "candidateSha256": "aeb08cab9051f068380b8fa1455947076fce8f25209c1ea31325f9a06d4dda51",
+      "tests": 17,
+      "assertionTraceSha256": "7eecef6738eae8176860ca32cf72fd12b078a37af5ae59b47dac603f2f64a6d4"
+    }
   },
   "tests/quality/hero-exchange-lifecycle.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
@@ -12963,10 +12977,17 @@
       "assertionTraceSha256": "33703e7b9f1b4fe56045f8c2756dfb76a6082e0cdeb1d24d688f165e4723193c"
     }
   },
-  "tests/quality/hero-exchange-viewport.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/hero-exchange-viewport.dom.test.mts": {
+    "evidence": "Vitest, 5 cas et 33 assertions. Noms et nombres d’assertions identiques par cas avant et après le port.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/hero-exchange-viewport.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "244d989c95f5cf350c611b176833a34d48e8876d37968688137ec3303aac0f53",
+      "candidateSha256": "56f4d8973ad10ac5e2545a2ada1739727756ed3c1fe99409cb9c8392a32ac8ec",
+      "tests": 5,
+      "assertionTraceSha256": "4df25e0e45271cd269b758800613a7a93492638114166e3757efadf05ba9b40a"
+    }
   },
   "tests/quality/hero-hire-disabled.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -13503,10 +13524,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/mobile-online-controls.dom.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
+  "tests/quality/mobile-online-controls.dom.test.mts": {
+    "evidence": "Vitest, 6 cas et 52 assertions. Noms et nombres d’assertions identiques par cas avant et après le port.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/mobile-online-controls.dom.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "00ba1849d4b36304370fa06d2a360afb8f1bfd65c9ad3901262da4e3ddfe3673",
+      "candidateSha256": "748d6a4e25ad10f73a18740744c0236cad9d148b6fae24b332606cd7ddd9301a",
+      "tests": 6,
+      "assertionTraceSha256": "bd68e1d3f568785e4e0b02df426d6ad89b2d257afbb7292c4e2d1c6926d04a2b"
+    }
   },
   "tests/quality/mobile-orientation.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -28095,5 +28123,10 @@
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
+  },
+  "tests/quality/migration-guard-numeric-field.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vérifie la lecture unique du champ numérique avant l’assertion et refuse les changements de valeur, de fonction ou d’ordre."
   }
 }

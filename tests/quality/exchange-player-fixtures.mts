@@ -88,7 +88,8 @@ export async function answerPrompt(label: string): Promise<void> {
   await vi.advanceTimersByTimeAsync(500)
 }
 
-export const openedAdvice: () => HTMLElement | null = () =>
+export const openedAdvice: () =>
+  (HTMLElement & { readonly open?: unknown }) | null = () =>
   screen.queryByRole('dialog')
 
 export const adviceSelection: () => HTMLElement | null = () =>

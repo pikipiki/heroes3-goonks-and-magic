@@ -1,6 +1,6 @@
 import typescript from 'typescript'
 
-import type { CallExpression, Node, SourceFile } from 'typescript'
+import type { CallExpression, Expression, Node, SourceFile } from 'typescript'
 
 import type { RequiredCall } from './migration-required-guard.types.mts'
 import type {
@@ -121,6 +121,46 @@ export function importedNodeAssert(root: SourceFile): boolean {
 
     return directCall || usesTrustedMember(name)
   })
+}
+
+export function readsNumericField(callable: Expression): boolean {
+  if (!typescript.isIdentifier(callable) || callable.text !== 'Number') {
+    return false
+  }
+
+  const call = callable.parent
+
+  if (!typescript.isCallExpression(call) || call.arguments.length !== 1) {
+    return false
+  }
+
+  const [field] = call.arguments
+
+  if (!field || !typescript.isPropertyAccessExpression(field)) {
+    return false
+  }
+
+  const assertion = call.parent
+
+  if (
+    !typescript.isCallExpression(assertion) ||
+    assertion.arguments[0] !== call
+  ) {
+    return false
+  }
+
+  if (
+    !typescript.isIdentifier(field.expression) ||
+    assertion.expression.getText() !== 'expect'
+  ) {
+    return false
+  }
+
+  const direct =
+    !typescript.isOptionalChain(field) && field.name.text === 'value'
+  const root = callable.getSourceFile()
+
+  return direct && identifiers(root, 'Number').length === 1
 }
 
 export function usesOnlyMethods(

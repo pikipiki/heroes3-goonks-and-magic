@@ -1,3 +1,4 @@
+import { required } from '../../src/browser/required-value.mts'
 import { within } from 'storybook/test'
 import { expect, it } from 'vitest'
 import { exchangePlayer } from './exchange-player-fixtures.mts'
@@ -8,11 +9,21 @@ import {
   mountExchange,
 } from './hero-exchange-fixtures.mts'
 
-const scrollAreas = (panel) => {
-  const heroes = within(panel).getAllByRole('region')
-  const grids = heroes.map((hero) => hero.lastElementChild)
+const scrollAreas = (panel: HTMLElement | null): Element[] => {
+  if (panel === null) {
+    throw new Error('Missing panel')
+  }
 
-  return [heroes[0].parentElement, ...heroes, ...grids]
+  const heroes = within(panel).getAllByRole('region')
+  const grids = heroes.map((hero) =>
+    required(hero.lastElementChild, 'hero grid'),
+  )
+
+  return [
+    required(required(heroes[0], 'hero').parentElement, 'hero list'),
+    ...heroes,
+    ...grids,
+  ]
 }
 
 const scrollOffsets = [14, 31, 47, 63, 79]
@@ -26,14 +37,23 @@ it('preserves scroll positions, selected destination and focus during an army up
   await player.tap(0, 0)
   await player.tap(1, 1)
 
-  expect(player.confirmation().disabled).toBe(false)
+  const initialConfirmation = required(
+    player.confirmation(),
+    'exchange control',
+  )
+
+  expect(initialConfirmation.disabled).toBe(false)
 
   scrollAreas(panel).forEach((area, index) => {
-    area.scrollTop = scrollOffsets[index]
+    area.scrollTop = required(scrollOffsets[index], 'scroll offset')
   })
-  player.stack(1, 1).focus()
+  required(player.stack(1, 1), 'stack').focus()
 
   const updated = structuredClone(state)
+
+  if (updated.heroExchange.heroes[0].army.slots[0] === undefined) {
+    throw new Error('Missing stack')
+  }
 
   updated.heroExchange.heroes[0].army.slots[0].count = 5
   exchange.update(updated)
@@ -41,7 +61,13 @@ it('preserves scroll positions, selected destination and focus during an army up
   expect(document.activeElement).toBe(player.stack(1, 1))
   expect(player.selection()).toBe('Piquiers × 5')
   expect(player.summary()).toContain('Orrin')
-  expect(player.confirmation().disabled).toBe(false)
+
+  const updatedConfirmation = required(
+    player.confirmation(),
+    'exchange control',
+  )
+
+  expect(updatedConfirmation.disabled).toBe(false)
   expect(scrollAreas(panel).map((area) => area.scrollTop)).toEqual(
     scrollOffsets,
   )
@@ -58,7 +84,12 @@ it('reorders a locked garrison internally without donating its creatures', async
   await player.tap(0, 0)
   await player.tap(0, 1)
 
-  expect(player.confirmation().disabled).toBe(false)
+  const reorderConfirmation = required(
+    player.confirmation(),
+    'exchange control',
+  )
+
+  expect(reorderConfirmation.disabled).toBe(false)
   expect(command).not.toHaveBeenCalled()
 
   await player.confirm()
@@ -70,8 +101,13 @@ it('reorders a locked garrison internally without donating its creatures', async
   updated.heroExchange.heroes[0].army.slots.reverse()
   exchange.update(updated)
 
-  expect(player.stack(0, 1).textContent).toContain('Piquiers')
-  expect(player.stack(1, 0).textContent).toContain('Archers')
+  const pikemen = required(player.stack(0, 1), 'exchange control')
+
+  expect(pikemen.textContent).toContain('Piquiers')
+
+  const archers = required(player.stack(1, 0), 'exchange control')
+
+  expect(archers.textContent).toContain('Archers')
   expect(command).toHaveBeenCalledOnce()
 })
 
@@ -85,19 +121,39 @@ it('keeps an empty split amount invalid after the destination army updates', asy
   await player.choose('Split')
   await player.tap(1, 1)
 
-  expect(Number(player.amount().value)).toBeGreaterThan(0)
+  const initialAmount = required(player.amount(), 'exchange control')
 
-  await player.user.clear(player.amount())
+  expect(Number(initialAmount.value)).toBeGreaterThan(0)
 
-  expect(player.confirmation().disabled).toBe(true)
+  await player.user.clear(required(player.amount(), 'amount'))
+
+  const emptyConfirmation = required(player.confirmation(), 'exchange control')
+
+  expect(emptyConfirmation.disabled).toBe(true)
 
   const updated = structuredClone(state)
+
+  if (updated.heroExchange.heroes[1].army.slots[0] === undefined) {
+    throw new Error('Missing stack')
+  }
+
+  if (updated.heroExchange.heroes[1].army.slots[0].count === undefined) {
+    throw new Error('Missing stack size')
+  }
 
   updated.heroExchange.heroes[1].army.slots[0].count += 1
   exchange.update(updated)
 
-  expect(player.amount().value).toBe('')
-  expect(player.confirmation().disabled).toBe(true)
+  const emptyAmount = required(player.amount(), 'exchange control')
+
+  expect(emptyAmount.value).toBe('')
+
+  const invalidConfirmation = required(
+    player.confirmation(),
+    'exchange control',
+  )
+
+  expect(invalidConfirmation.disabled).toBe(true)
 
   await player.confirm()
 
@@ -105,13 +161,18 @@ it('keeps an empty split amount invalid after the destination army updates', asy
 
   await player.press('Increase quantity')
 
-  expect(player.amount().value).toBe('1')
+  const increasedAmount = required(player.amount(), 'exchange control')
+
+  expect(increasedAmount.value).toBe('1')
 
   await player.confirm()
 
   expect(command).toHaveBeenCalledExactlyOnceWith(94, 0, 0, 1, 1, 1)
   expect(player.amount()).toBeNull()
-  expect(player.confirmation().disabled).toBe(true)
+
+  const finalConfirmation = required(player.confirmation(), 'exchange control')
+
+  expect(finalConfirmation.disabled).toBe(true)
 })
 
 function fullAlliedArmyState() {
@@ -147,7 +208,9 @@ it('allows a donation once a full allied army makes room', async () => {
   await player.army()
   await player.tap(0, 0)
 
-  expect(player.stack(1, 0).disabled).toBe(true)
+  const occupiedStack = required(player.stack(1, 0), 'exchange control')
+
+  expect(occupiedStack.disabled).toBe(true)
   expect(player.summary()).toContain(
     'Aucun emplacement compatible chez l’autre héros.',
   )
@@ -155,8 +218,13 @@ it('allows a donation once a full allied army makes room', async () => {
 
   exchange.update(vacancy)
 
-  expect(player.stack(1, 0).disabled).toBe(true)
-  expect(player.stack(1, 6).disabled).toBe(false)
+  const alliedStack = required(player.stack(1, 0), 'exchange control')
+
+  expect(alliedStack.disabled).toBe(true)
+
+  const vacantStack = required(player.stack(1, 6), 'exchange control')
+
+  expect(vacantStack.disabled).toBe(false)
 
   await player.tap(1, 6)
 
@@ -180,12 +248,17 @@ it('donates to an allied army without swapping its units', async () => {
 
   const accepted = structuredClone(vacancy)
 
-  accepted.heroExchange.heroes[1].army.slots[6] =
-    accepted.heroExchange.heroes[0].army.slots[0]
+  accepted.heroExchange.heroes[1].army.slots[6] = required(
+    accepted.heroExchange.heroes[0].army.slots[0],
+    'donated stack',
+  )
   accepted.heroExchange.heroes[0].army.slots[0] = emptyStack()
   exchange.update(accepted)
 
   expect(player.summary()).toContain('Transfert terminé.')
-  expect(player.stack(0, 1).textContent).toContain('Archer')
+
+  const remainingStack = required(player.stack(0, 1), 'exchange control')
+
+  expect(remainingStack.textContent).toContain('Archer')
   expect(command).toHaveBeenCalledOnce()
 })

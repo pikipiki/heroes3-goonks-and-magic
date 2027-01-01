@@ -1,5 +1,24 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 1er janvier 2027 — P08, contrôles mobiles et échanges
+
+Quatre suites supplémentaires depuis `93adcb0e1`. Les commandes en ligne,
+les mouvements d’armée, la fenêtre d’échange et les renforts conservent
+respectivement 6 tests et 52 assertions, 6 et 38, 5 et 33, puis 17 et 81.
+Les noms et les comptes coïncident pour chaque test, soit 34 tests et
+204 assertions. Le validateur vérifie aussi la lecture numérique du champ
+de quantité. Les 302 tests du validateur, le typage strict, le lint de
+l’index, le formatage, les contrôles de structure et l’inventaire passent.
+Les 1 063 fichiers gelés sont intacts. G0 local compte 513 fichiers actifs,
+dont 406 tests, 61 outils, 36 sources et 10 prototypes. Les 13 conversions
+du lot restent à qualifier et publier avec les suivantes.
+
+Poursuivre les suites partageant les mêmes contrats. Laisser de côté
+`battle-presentation` et `recruitment-summary`, qui passent le typage mais
+dépassent 80 lignes par fonction après formatage. Maintenir les seuils.
+DeepSeek reste suspendu après 1 réussite sur 20, pour un seuil de 10.
+
+
 Base `08b83da7`, vérifiée par Pages `52418512363` et Safari `52421150808`.
 Relais précédent `86d468bd`. La décision courante réintègre au périmètre le
 worker Pages maintenu par le projet et reprend le port mobile par morceaux.

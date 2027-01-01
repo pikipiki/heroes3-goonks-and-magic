@@ -3,6 +3,7 @@ import { fixedAccessKey } from './migration-guard-fixed-key.mts'
 import {
   identifiers,
   importedNodeAssert,
+  readsNumericField,
   usesOnlyMethods,
   trustedNamedImport,
 } from './migration-guard-imports.mts'
@@ -57,7 +58,11 @@ function trustedInitialArgument(
 
     const isAssert = trusted.assert && callable.text === 'assert'
 
-    return isExpect || isWithin || isAssert
+    const knownAssertion = isExpect || isAssert
+    const numericField = trusted.expect && readsNumericField(callable)
+    const knownReader = isWithin || numericField
+
+    return knownAssertion || knownReader
   }
 
   const method =
