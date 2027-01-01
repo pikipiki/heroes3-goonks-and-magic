@@ -8,7 +8,7 @@ const CONTRACTS = new Map([
   ['browser', 'Browser'],
 ])
 
-const FOUR_LOTS = /^work\/browser-tests\/wog-four-lots-[a-z-]+\.mts$/u
+export const FOUR_LOTS = /^work\/browser-tests\/wog-four-lots-[a-z-]+\.mts$/u
 const SCENARIO_CONTRACTS = new Map([
   ['command', 'FourLotsCommand'],
   ['mapTile', 'FourLotsTile'],

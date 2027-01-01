@@ -1,5 +1,35 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 1er janvier 2027 — P08 et P09, commandes de sauvegarde et attentes WoG
+
+Après `dbf4ffa65`, un contrat adjacent décrit les deux arguments de
+la commande de sauvegarde et le tampon renvoyé par le témoin gelé.
+Le harnais protège la première lecture obligatoire de l’état dans les
+scénarios WoG. Les champs des unités et des ressources correspondent
+aux données de MobileBridge.cpp. Le rappel d’expérience renvoie la
+promesse de Playwright. La disparition du diagnostic de paramètre manquant
+sur ce rappel précis est reconnue. Toute erreur ajoutée reste bloquante.
+
+- Rejeu hors ligne à sources constantes et recompilation indépendante.
+  Les 13 scénarios WoG passent de 488 à 357 diagnostics résiduels.
+  Les 15 fichiers actifs du pilote passent de 584 à 579 et les 19 autres
+  de 1 117 à 1 040. Les groupes se recoupent. Le contrat de sauvegarde
+  révèle encore sept appels dont la page peut être absente dans
+  wog-henchmen-native-e2e. Aucun appel réseau au modèle, dernier résultat
+  réel de 1/20 et seuil de reprise des vagues maintenu à 10/20.
+- Chromium et WebKit ont chacun exécuté trois sondes sur données fictives
+  avec le témoin réel, dont un échec de persistance et un événement sans
+  rapport. Typage strict des trois projets, génération, lint indexé,
+  formatage, signaux, inventaire et commentaires vérifiés. 742 tests
+  réussis dans 55 suites, dont trois nouveaux. Les 1 063 chemins gelés
+  restent intacts.
+- 35 conversions sur le relais, 491 fichiers restants. Le candidat
+  qualify-henchman-banner passe les contrôles statiques. Rejouer le témoin
+  natif avant et après contre le même moteur avant toute intégration.
+  Regrouper les conversions avant précontrôle et qualification du même
+  commit, puis Pages et Safari. Seules les références de couverture dans
+  pages.yml sont autorisées. Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, isolation des brouillons DeepSeek
 
 Après `a4e411901`, le préparateur traite les commandes des scénarios

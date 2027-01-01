@@ -1,3 +1,4 @@
+import type { BattleUnit } from './battle-state.mjs'
 import type { MobileNativeFields } from './mobile-native-state.types.mjs'
 import type { AutosaveStorage } from './runtime-scheduling.mjs'
 import type { EngineDownloadModule } from './engine-startup.types.mjs'
@@ -19,7 +20,30 @@ import type { SaveFiles } from './recovery-saves.mjs'
 import type { GameFiles } from './relief/spells/art/spell-art.types.mjs'
 import type { AssetLocation } from './resources.mjs'
 
-type NativeWindow = NativeState &
+interface NativeBattleStack extends BattleUnit {
+  readonly key?: string
+  readonly armySlot?: number
+  readonly eraSlot?: number
+  readonly cloned?: boolean
+  readonly remainingCasts?: number
+  readonly remainingShots?: number
+}
+
+interface NativeResource {
+  readonly id: number
+  readonly key: string
+  readonly name: string
+  readonly scope: string
+  readonly icon?: string
+}
+
+interface NativeCollections {
+  readonly battleUnits?: readonly NativeBattleStack[]
+  readonly resourceTypes?: readonly NativeResource[]
+}
+
+type NativeWindow = NativeCollections &
+  NativeState &
   GameMenuState &
   MobileNativeFields & {
     readonly mode?: string

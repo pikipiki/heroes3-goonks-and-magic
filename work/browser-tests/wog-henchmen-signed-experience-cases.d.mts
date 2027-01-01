@@ -1,3 +1,5 @@
+import type { NativeWaitResult } from './native-wait.types.mts'
+
 interface ExperienceProgram {
   readonly sha256: string
   readonly originalMessages: readonly string[]
@@ -18,7 +20,7 @@ interface ExperienceRun {
   boot: (options: Readonly<Record<string, unknown>>) => Promise<void>
   sheet: () => Promise<HeroSheet>
   command: (action: number) => Promise<void>
-  wait: (ready: () => boolean) => Promise<void>
+  wait: (ready: () => boolean) => NativeWaitResult
   startBattle: () => Promise<void>
   resolve: () => Promise<void>
   page: () => { close: () => Promise<void> }

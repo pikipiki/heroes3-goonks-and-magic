@@ -7,6 +7,7 @@ import {
 } from './deepseek-native-bridge.mts'
 import { browserOutputDraft } from './deepseek-browser-output.mts'
 import {
+  FOUR_LOTS,
   browserParameterDraft,
   scenarioParameterDraft,
 } from './deepseek-browser-parameters.mts'
@@ -38,6 +39,9 @@ const DRAFT_STAGES = new Map([
 ])
 const ERROR_DIAGNOSTIC = /^TS(?:7034|7005): Variable 'errors' implicitly has /u
 const WAIT_DIAGNOSTIC = /^TS(?:2554|7006|7031): /u
+const WAIT_RECEIVER =
+  "is not assignable to type '(ready: () => boolean) => NativeWaitResult'.\n" +
+  '  Target signature provides too few arguments. Expected 2 or more, but got 1.'
 const BRIDGE_ERRORS = new Set([
   "TS18048: 'Module' is possibly 'undefined'.",
   "TS18048: 'Module.FS' is possibly 'undefined'.",
@@ -113,7 +117,7 @@ function callbackBody(node: Node): Expression | undefined {
 
 export function nativeDraft(tree: SourceFile, target: string): string {
   const original = tree.text
-  if (!NATIVE.test(target)) {
+  if (!NATIVE.test(target) && !FOUR_LOTS.test(target)) {
     return original
   }
 
@@ -188,7 +192,10 @@ export function improvesState(
     }
 
     if (stage === 'wait') {
-      return WAIT_DIAGNOSTIC.test(message)
+      const missingArgument =
+        message.startsWith('TS2322: Type ') && message.endsWith(WAIT_RECEIVER)
+
+      return WAIT_DIAGNOSTIC.test(message) || missingArgument
     }
 
     return message === OPTIONAL_STATE
