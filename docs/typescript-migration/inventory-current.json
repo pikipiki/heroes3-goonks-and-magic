@@ -27907,5 +27907,130 @@
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
+  },
+  "generated/web/relief/spells/art/art-library.mjs": {
+    "evidence": "src/browser/relief/spells/art/art-library.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/spells/art/art-pass.mjs": {
+    "evidence": "src/browser/relief/spells/art/art-pass.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/spells/art/art-places.mjs": {
+    "evidence": "src/browser/relief/spells/art/art-places.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/spells/art/art-relief.mjs": {
+    "evidence": "src/browser/relief/spells/art/art-relief.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/spells/art/art-sheet.mjs": {
+    "evidence": "src/browser/relief/spells/art/art-sheet.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/spells/art/art-strip.mjs": {
+    "evidence": "src/browser/relief/spells/art/art-strip.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/spells/art/game-archive.mjs": {
+    "evidence": "src/browser/relief/spells/art/game-archive.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/spells/art/spell-art-shader.mjs": {
+    "evidence": "src/browser/relief/spells/art/spell-art-shader.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "generated/web/relief/spells/art/spell-arts.mjs": {
+    "evidence": "src/browser/relief/spells/art/spell-arts.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief/spells/art/art-library.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-spells.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/spells/art/art-pass.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-spells.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/spells/art/art-places.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-spells.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/spells/art/art-relief.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-spells.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/spells/art/art-sheet.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-spells.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/spells/art/art-strip.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-spells.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/spells/art/game-archive.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-spells.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/spells/art/spell-art-shader.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-spells.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "src/browser/relief/spells/art/spell-arts.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-spells.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "tests/quality/relief-spell-arts.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/relief/art-fixtures.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "generated/web/relief-early.mjs": {
+    "evidence": "src/browser/relief-early.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "frontend",
+    "role": "generated_reproducible"
+  },
+  "src/browser/relief-early.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/relief-spells.test.mts",
+    "owner": "frontend",
+    "role": "active_source"
+  },
+  "tests/quality/relief-early.dom.test.mts": {
+    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+    "owner": "quality",
+    "role": "active_test"
   }
 }

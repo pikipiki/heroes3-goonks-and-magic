@@ -1,3 +1,4 @@
+import { createArtPass } from './art/art-pass.mjs'
 import { createProgram } from '../graphics/programs.mjs'
 import { createSpriteList } from '../graphics/sprite-list.mjs'
 import { readPicture } from '../graphics/textures.mjs'
@@ -21,6 +22,7 @@ export function createSpellPasses(
   const body = createProgram(context, SPELL_BODY_SHADER)
   const grain = createProgram(context, SPELL_GRAIN_SHADER)
   const card = createProgram(context, EFFECT_CARD_SHADER)
+  const drawArts = createArtPass(context, noise, globalThis.Module?.FS)
   const mesh = spellMesh()
   const solids = createSpriteList(context, NUMBERS_PER_BODY, mesh)
   const glows = createSpriteList(context, NUMBERS_PER_BODY, mesh)
@@ -38,7 +40,7 @@ export function createSpellPasses(
     }
   }
 
-  function draw({ pack, moment }: SpellScene): void {
+  function draw({ pack, moment, arts }: SpellScene): void {
     send(pack)
     context.useProgram(body.program)
     readPicture(context, body, 'u_noise', NOISE_UNIT, noise)
@@ -47,6 +49,8 @@ export function createSpellPasses(
     context.depthMask(true)
     solids.draw()
     context.depthMask(false)
+    drawArts(arts)
+    context.useProgram(body.program)
     context.uniform1f(body.locate('u_solid'), 0)
     glows.draw()
     context.useProgram(grain.program)
@@ -60,7 +64,7 @@ export function createSpellPasses(
     const single = new Float32Array(NUMBERS_PER_GRAIN)
     const pack = { solids: solid, glows: solid, grains: single }
 
-    draw({ pack, moment: UNSEEN_MOMENT })
+    draw({ pack, moment: UNSEEN_MOMENT, arts: [] })
   }
 
   function drawCards(numbers: Float32Array, effects: WebGLTexture): void {

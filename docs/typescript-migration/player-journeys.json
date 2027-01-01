@@ -457,6 +457,7 @@
         "web/battle-marks.mjs",
         "web/scene-overview.mjs",
         "web/map-relief.mjs",
+        "web/relief-early.mjs",
         "web/map-relief-reading.mjs",
         "web/map-relief-taps.mjs",
         "web/map-relief-touch.mjs",

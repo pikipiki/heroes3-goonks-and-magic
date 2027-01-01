@@ -751,5 +751,15 @@
   "generated/web/shown-battle-relief.mjs",
   "generated/web/battle-second-tap.mjs",
   "generated/web/relief-return.mjs",
-  "generated/web/relief/graphics/known-quality.mjs"
+  "generated/web/relief/graphics/known-quality.mjs",
+  "generated/web/relief/spells/art/art-library.mjs",
+  "generated/web/relief/spells/art/art-pass.mjs",
+  "generated/web/relief/spells/art/art-places.mjs",
+  "generated/web/relief/spells/art/art-relief.mjs",
+  "generated/web/relief/spells/art/art-sheet.mjs",
+  "generated/web/relief/spells/art/art-strip.mjs",
+  "generated/web/relief/spells/art/game-archive.mjs",
+  "generated/web/relief/spells/art/spell-art-shader.mjs",
+  "generated/web/relief/spells/art/spell-arts.mjs",
+  "generated/web/relief-early.mjs"
 ]

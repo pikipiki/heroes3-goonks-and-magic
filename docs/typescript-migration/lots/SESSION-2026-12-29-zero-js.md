@@ -4993,3 +4993,35 @@ Signalé par Franky le 1er janvier à 0 h 39 UTC : un sort déjà lancé revenai
 - Reste : contrôle complet et publication. Puis le dessin des sorts en volume, à rapprocher des animations d'origine, demandé dans le même message.
 
 [Contrôle complet vert](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53066286316) sur `f920ff08c`, couverture épinglée. Reste : publication et vérification en ligne.
+
+[Publication en cours](https://github.com/pikipiki/heroes3-goonks-and-magic/actions/runs/53068800453) sur `fc6d9f8be`.
+
+## Sorts en volume fidèles aux animations d'origine
+
+Demandé par Franky dans le même message du 1er janvier.
+
+- Dix modules dans `src/browser/relief/spells/art/`. Ils lisent l'animation d'origine du sort dans `H3ab_spr.lod` ou `H3sprite.lod`, lui donnent une épaisseur et la dessinent en volume à sa place dans le combat.
+- Chaque dessin se tient debout, au sol ou à plat selon le sort. Les flammes et éclats brillent, les objets reçoivent la lumière.
+- Les grands dessins restent à leur taille d'origine. Une image est préparée seulement quand elle va servir, pour ménager les téléphones.
+- Vu dans le vrai jeu local : environ 50 sorts, dont Bouclier, Bénédiction, Malédiction, Foudre, Brasier et Boule de feu lancés pour de bon, les autres par un état simulé.
+- Mesure de la carte graphique de ce Mac en qualité légère : 2,4 ms par image au repos, 2,6 ms pendant Brasier. Aucune mesure sur un vrai P30 Pro.
+- Essais : 169 sur les sorts, nouveaux modules à 100 % sur les quatre mesures.
+- Reste : contrôle complet, publication, vérification en ligne et avis de Franky sur son téléphone.
+
+## Écran vide au chargement d'une partie en 3D
+
+Signalé par Franky le 1er janvier à 0 h 44 UTC : un petit blocage avant l'arrivée de la 3D.
+
+- Cause mesurée : la 3D de la carte ne se préparait qu'une fois la carte affichée, puis celle du combat bloquait l'image deux secondes plus tard.
+- `relief-early.mts` prépare la carte, puis le combat, puis la ville pendant le menu et le chargement. Rien n'est demandé si la 3D est éteinte.
+- Mesure dans le vrai jeu local, processeur ralenti six fois : avant, 430 ms d'écran vide puis un blocage de 300 ms. Après, la carte 3D arrive avec le jeu. Aucune mesure sur un vrai P30 Pro.
+- Les ralentissements du salon sur ce processeur ralenti existent aussi avec la 3D éteinte.
+- Essais : 1 229 sur la 3D, le combat, la ville et les parcours, modules changés à 100 %.
+- Le contrôle complet de `896f09f1f` a été arrêté à mi-chemin, précontrôle vert, pour contrôler ce lot et les sorts ensemble.
+- Reste : contrôle complet, publication et vérification en ligne des deux.
+
+### Publication des sorts et du chargement
+
+- Les sorts rejoués : publication Pages 53068800453 verte sur `fc6d9f8be`, 764 fichiers servis identiques. Deux sorts lancés sur le jeu en ligne, tours suivants et changements de vue : aucun ne se rejoue.
+- Contrôle complet 53072788872 vert sur `1c924f1d3`, couverture épinglée.
+- Reste : suivre Pages, comparer les fichiers servis, vérifier les sorts et le chargement en ligne.

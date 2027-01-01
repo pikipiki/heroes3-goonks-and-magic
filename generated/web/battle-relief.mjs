@@ -52,12 +52,14 @@ function createLiveReading(onForgotten) {
   }
   return { read, show }
 }
-function createQuietMap() {
+function createQuietOpening(open) {
   let since
   return () => {
     const moment = performance.now()
     since ??= moment
-    return moment - since > QUIET_MAP_TIME
+    if (moment - since > QUIET_MAP_TIME) {
+      open()
+    }
   }
 }
 function readingOf(
@@ -102,7 +104,6 @@ export function createBattleRelief(load = loadBattles) {
   const wait = createOpeningWait(scenery)
   const fort = createSiegeReading()
   const magic = createBattleSpells()
-  const isMapQuiet = createQuietMap()
   function rest() {
     host.rest()
   }
@@ -131,21 +132,18 @@ export function createBattleRelief(load = loadBattles) {
     host.close()
   }
   globalThis.window?.addEventListener(RELIEF_PREFERENCE_EVENT, changePreference)
+  function openBeforePlay() {
+    return !quality || host.prepare(HOST_NAME, { quality, read: live.read })
+  }
   function warm() {
     wait.forget()
     fort.forget()
     magic.forget()
     scenery.close()
     watch.forget()
-    if (quality) {
-      host.prepare(HOST_NAME, { quality, read: live.read })
-    }
+    openBeforePlay()
   }
-  function openEarly() {
-    if (quality && isMapQuiet()) {
-      host.prepare(HOST_NAME, { quality, read: live.read })
-    }
-  }
+  const openEarly = createQuietOpening(openBeforePlay)
   function follow(view) {
     const pictures = battlePicturesOf(view, fort.read(view.state))
     if (!quality || !pictures) {
@@ -172,5 +170,5 @@ export function createBattleRelief(load = loadBattles) {
   function isWanted() {
     return quality !== undefined
   }
-  return { warm, openEarly, isWanted, follow }
+  return { warm, openEarly, openBeforePlay, isWanted, follow }
 }
