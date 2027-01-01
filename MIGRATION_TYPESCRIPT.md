@@ -4,6 +4,33 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 1er janvier 2027 — P08 et P09, isolation des brouillons DeepSeek
+
+Après `a4e411901`, le préparateur traite les commandes des scénarios
+WoG indépendamment des paramètres Playwright. Quand un brouillon
+change un diagnostic dans un autre fichier, le harnais divise le
+groupe et recompile chaque partie avec les résultats déjà retenus.
+Un conflit isolé reste rejeté. Cette étape locale ne déclenche aucun
+appel et ne remplace aucun contrôle de conversion.
+
+- Sur les 13 fichiers wog-four-lots, les nouveaux contrats seuls
+  laissaient 505 diagnostics. Avec l’isolation, il en reste 488.
+  Six fichiers progressent et les sept autres restent identiques.
+  Recompilation globale indépendante des 13 brouillons, diagnostics
+  résiduels exacts et structure exécutable préservée.
+- Rejeu hors ligne des 15 fichiers actifs du pilote et des 19 autres.
+  Aucun changement des dossiers préparés. Le résultat réel reste
+  à 1/20. Les vagues sont suspendues sous 10/20.
+- TypeScript strict des outils, inventaire, lint indexé, formatage,
+  signaux et commentaires vérifiés. 739 tests réussis dans 55 suites,
+  dont huit nouveaux cas. Aucun changement sur les 1 063 chemins gelés.
+- Toujours 35 conversions sur le relais et 491 fichiers à migrer.
+  Continuer les signatures des commandes à arguments variables et
+  les gardes des attentes. Conserver les preuves d’exécution et le
+  seuil par fichier. Publication groupée après précontrôle et qualification
+  du même commit, puis Pages et Safari. Seules les références de couverture
+  dans pages.yml sont autorisées. Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, sauvegardes et pertes de combat
 
 Après `fb3c7336c`, trois tests DOM passent en TypeScript avec les

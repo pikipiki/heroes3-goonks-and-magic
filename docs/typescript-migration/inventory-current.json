@@ -28333,6 +28333,11 @@
     "owner": "quality",
     "role": "active_tool"
   },
+  "tests/quality/deepseek-scenario-parameters.test.mts": {
+    "evidence": "Vitest vérifie les commandes WoG et l’isolement des brouillons qui changent les diagnostics des importateurs.",
+    "owner": "quality",
+    "role": "active_test"
+  },
   "tests/quality/deepseek-browser-parameters.mts": {
     "control": "native",
     "evidence": "Contrats Playwright pour les paramètres des scénarios, vérifiés par le compilateur avant génération.",

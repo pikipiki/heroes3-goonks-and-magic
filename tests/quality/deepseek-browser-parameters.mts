@@ -8,11 +8,39 @@ const CONTRACTS = new Map([
   ['browser', 'Browser'],
 ])
 
+const FOUR_LOTS = /^work\/browser-tests\/wog-four-lots-[a-z-]+\.mts$/u
+const SCENARIO_CONTRACTS = new Map([
+  ['command', 'FourLotsCommand'],
+  ['mapTile', 'FourLotsTile'],
+])
+
 export function browserParameterDraft(source: string, target: string): string {
-  if (!BROWSER_TEST.test(target)) {
+  if (!BROWSER_TEST.test(target) || /\b(?:Page|Browser)\b/u.test(source)) {
     return source
   }
 
+  return annotateParameters(source, target, CONTRACTS, 'playwright-core')
+}
+
+export function scenarioParameterDraft(source: string, target: string): string {
+  if (!FOUR_LOTS.test(target) || /\bFourLots(?:Command|Tile)\b/u.test(source)) {
+    return source
+  }
+
+  return annotateParameters(
+    source,
+    target,
+    SCENARIO_CONTRACTS,
+    './wog-four-lots.types.mts',
+  )
+}
+
+function annotateParameters(
+  source: string,
+  target: string,
+  bindings: ReadonlyMap<string, string>,
+  moduleName: string,
+): string {
   const tree = typescript.createSourceFile(
     target,
     source,
@@ -21,7 +49,7 @@ export function browserParameterDraft(source: string, target: string): string {
   )
   const imports = tree.statements.filter(typescript.isImportDeclaration)
   const last = imports.at(-1)
-  if (!last || /\b(?:Page|Browser)\b/u.test(source)) {
+  if (!last) {
     return source
   }
 
@@ -47,7 +75,7 @@ export function browserParameterDraft(source: string, target: string): string {
           continue
         }
 
-        const contract = CONTRACTS.get(parameter.name.text)
+        const contract = bindings.get(parameter.name.text)
         if (contract && parameter.name.end > importEnd) {
           contracts.add(contract)
           annotations.set(parameter.name.end, ': ' + contract)
@@ -73,7 +101,7 @@ export function browserParameterDraft(source: string, target: string): string {
   }
 
   const names = [...contracts].join(', ')
-  const header = '\nimport type { ' + names + " } from 'playwright-core'\n"
+  const header = '\nimport type { ' + names + " } from '" + moduleName + "'\n"
   const prefix = proposal.slice(0, last.end)
   const suffix = proposal.slice(last.end)
 

@@ -6,7 +6,10 @@ import {
   nativeCommandDraft,
 } from './deepseek-native-bridge.mts'
 import { browserOutputDraft } from './deepseek-browser-output.mts'
-import { browserParameterDraft } from './deepseek-browser-parameters.mts'
+import {
+  browserParameterDraft,
+  scenarioParameterDraft,
+} from './deepseek-browser-parameters.mts'
 import { browserErrorDraft } from './deepseek-browser-errors.mts'
 import { nativeWaitDraft } from './deepseek-native-waits.mts'
 import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
@@ -27,6 +30,7 @@ const PARAMETER_DIAGNOSTIC = /^TS(?:7006|7031): /u
 const DRAFT_STAGES = new Map([
   ['wait', nativeWaitDraft],
   ['errors', browserErrorDraft],
+  ['scenario', scenarioParameterDraft],
   ['parameters', browserParameterDraft],
   ['output', browserOutputDraft],
   ['command', nativeCommandDraft],
@@ -175,7 +179,7 @@ export function improvesState(
       )
     }
 
-    if (stage === 'parameters') {
+    if (stage === 'parameters' || stage === 'scenario') {
       return PARAMETER_DIAGNOSTIC.test(message)
     }
 
@@ -194,6 +198,48 @@ export function improvesState(
 }
 
 function verifiedDrafts(
+  files: ReadonlyMap<string, string>,
+  drafts: Map<string, string>,
+  options: CompilerOptions,
+  errors: ReadonlyMap<string, readonly string[]>,
+  stage: string,
+): Map<string, { source: string; diagnostics: readonly string[] }> {
+  const sources = new Map(files)
+  const residual = new Map(errors)
+  const accepted = new Map<
+    string,
+    { source: string; diagnostics: readonly string[] }
+  >()
+  const pending = [drafts]
+  while (pending.length) {
+    const group = pending.pop()
+    if (!group) {
+      break
+    }
+
+    const compatible = checkDraftGroup(sources, group, options, residual, stage)
+    if (!compatible.size && group.size > 1) {
+      const entries = [...group]
+      const middle = Math.floor(entries.length / 2)
+
+      pending.push(
+        new Map(entries.slice(middle)),
+        new Map(entries.slice(0, middle)),
+      )
+      continue
+    }
+
+    for (const [path, entry] of compatible) {
+      sources.set(path, entry.source)
+      residual.set(path, entry.diagnostics)
+      accepted.set(path, entry)
+    }
+  }
+
+  return accepted
+}
+
+function checkDraftGroup(
   files: ReadonlyMap<string, string>,
   drafts: Map<string, string>,
   options: CompilerOptions,
