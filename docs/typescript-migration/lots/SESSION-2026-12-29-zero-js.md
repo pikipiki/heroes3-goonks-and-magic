@@ -1,5 +1,38 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 1er janvier 2027 — P08 et P09, essai OpenCode et DeepSeek
+
+80 conversions reconnues depuis `394fa3f15`, hors production. G0 conserve
+446 fichiers (352 tests, 50 outils, 34 sources, 10 prototypes).
+Les 1 063 chemins gelés restent intacts.
+
+- Sur 42 fichiers examinés, 41 brouillons et 13 sans blocage structurel
+  détecté. Deux scénarios proches de la fin retenus après succès du JS.
+  Deux appels privés DeepSeek Flash en low, deux réponses complètes,
+  0,0108444 USD au total. Ne pas les renvoyer. Les 12 erreurs de
+  hero-specialization disparaissent avec cinq annotations, les 10 de
+  henchman-loss restent. Le contrat local HenchmanLossScenario les résout.
+- OpenCode 1.19.6 installé à part. Lecture et édition éprouvées en local.
+  Un retour zéro peut masquer une édition refusée. Vérifier les événements
+  et le fichier. Le transport privé limite la demande à deux messages
+  sans outils. Le test a transféré la réponse DeepSeek validée par le
+  harnais via un adaptateur local. OpenCode ne pilotait pas le modèle.
+  Son gain autonome reste à démontrer avant adoption. Aucun changement
+  du registre, des workflows ou des règles. Ne jamais sortir la clé.
+- Rapports Chromium identiques et mêmes 8 et 25 assertions dans le même
+  ordre. Les types des spécialisations ont été regroupés dans le contrat
+  partagé après le premier rejeu, sans changement du code après effacement
+  des types. Second rejeu identique sur les huit variantes.
+
+TypeScript strict, lint, format, signaux navigateur, inventaire,
+commentaires et preuve des 80 conversions vérifiés.
+Suite. Reprendre first-aid-magic (18 assertions JS), puis les autres
+contrats communs. Réserver DeepSeek aux fichiers presque terminés.
+Grandes vagues suspendues jusqu’à 10/20 sur un même parcours, dernier
+pilote A/B à 1/20. Grouper 150 à 200 conversions avant qualification,
+Pages et Safari. Autorisation limitée aux références de couverture dans
+pages.yml. Aucun déploiement sur le serveur du relais.
+
 ## 1er janvier 2027 — P08 et P09, ordres des scénarios WoG
 
 78 conversions reconnues depuis `394fa3f15`, hors production. G0 conserve

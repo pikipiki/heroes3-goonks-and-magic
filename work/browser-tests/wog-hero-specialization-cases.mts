@@ -1,15 +1,38 @@
+import { orderCodes } from '../../src/browser/engine/order-codes.mts'
 import assert from 'node:assert/strict'
+import type {
+  SpecializationScenario,
+  SpecializationObservation,
+} from './wog-battle-cases.types.mts'
 
-async function fight({ approachEnemy, command, wait }) {
+async function fight({
+  approachEnemy,
+  command,
+  wait,
+}: SpecializationScenario): Promise<void> {
   await approachEnemy()
-  await wait(() => goonkMobileState.mode === 'battle')
-  await command(15)
-  await wait(
-    () => goonkMobileState.canAct && goonkMobileState.battleUnits?.length,
-  )
+  await wait(() => {
+    if (goonkMobileState === undefined) {
+      throw new Error('Missing goonkMobileState')
+    }
+
+    return goonkMobileState.mode === 'battle'
+  })
+  await command(orderCodes.endBattleOpening)
+  await wait(() => {
+    if (goonkMobileState === undefined) {
+      throw new Error('Missing goonkMobileState')
+    }
+
+    return goonkMobileState.canAct && goonkMobileState.battleUnits?.length
+  })
 }
 
-async function observe(context, fixture, enabled) {
+async function observe(
+  context: SpecializationScenario,
+  fixture: string,
+  enabled: number,
+): Promise<SpecializationObservation> {
   const { boot, page, state } = context
   await boot({
     enabled: false,
@@ -46,10 +69,13 @@ async function observe(context, fixture, enabled) {
     elf: elf ? { damage: elf.damageMin, health: elf.maximumHealth } : null,
   }
   await page().close()
+
   return observation
 }
 
-export async function testHeroSpecializations(context) {
+export async function testHeroSpecializations(
+  context: SpecializationScenario,
+): Promise<void> {
   const control = await observe(context, 'specialization-archery', 0)
   const archery = await observe(context, 'specialization-archery', 1)
   assert.equal(control.precision, null)

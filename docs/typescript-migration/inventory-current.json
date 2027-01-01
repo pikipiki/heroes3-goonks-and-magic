@@ -18054,10 +18054,17 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/wog-henchman-loss-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1100 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-henchman-loss-cases.mts": {
+    "evidence": "WoG sous Chromium, même moteur, rapport identique et 8 assertions Node dans le même ordre. Perte du compagnon et conservation de son expérience.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-henchman-loss-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "46c492bcf10ffff4f4ca2cfaa72d28493dd5a9d3cdb161dff4cd2e2cb7488a36",
+      "candidateSha256": "1a8eaa0f00aebd082fbecd62aa8b44c94b6ecac508ef52dd0327b6e02fddbcd4",
+      "tests": 1,
+      "assertionTraceSha256": "e923349ff9a4e76e4977c9387ad274c0d104f868a373fe8a8fe86466890f0acd"
+    }
   },
   "work/browser-tests/wog-henchman-magic-cases.mts": {
     "evidence": "WoG sous Chromium, même moteur, rapport identique et 7 assertions Node dans le même ordre. Compagnon archange, bonus de 0 puis 3 sorts. Deux exécutions JS donnent 5 contre 2 puis 4 contre 1, ce dernier rapport identique au TS. Trace complète du premier JS comparée au TS.",
@@ -18081,10 +18088,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/wog-hero-specialization-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:891 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-hero-specialization-cases.mts": {
+    "evidence": "WoG sous Chromium, même moteur, rapport identique et 25 assertions Node dans le même ordre. Huit variantes des spécialisations du héros, mêmes observations après mutualisation du contrat.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-hero-specialization-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "f172f85d95dfe151401c21ea7a8841ce2ccd86eafafab1daa141050710214282",
+      "candidateSha256": "500850d40342f6ea30d52fa6fcca9073452200724f0871608e25b2326dd25e73",
+      "tests": 1,
+      "assertionTraceSha256": "a1aa547ea3144af863d5a751b86889e90bf9448e5869930837c20ee90b8f1634"
+    }
   },
   "work/browser-tests/wog-loan-bank-cases.mjs": {
     "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:943 (import); classification evidence, execution proof separate",

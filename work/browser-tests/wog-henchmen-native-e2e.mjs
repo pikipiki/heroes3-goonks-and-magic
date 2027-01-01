@@ -856,7 +856,7 @@ try{
    save:async()=>[...await readCompletedNativeSave(page,command,{tag:963})]});
  }
  if (process.env.CASES === 'hero-specializations') {
-  const {testHeroSpecializations} = await import('./wog-hero-specialization-cases.mjs');
+  const {testHeroSpecializations} = await import('./wog-hero-specialization-cases.mts');
   await testHeroSpecializations({boot, state, command, wait, approachEnemy, page: () => page, report});
  }
  if (process.env.CASES === 'monster-weeks') {
@@ -1065,7 +1065,7 @@ try{
   await testHenchmanExtraCasts({boot, sheet, state, startBattle, command, wait, page: () => page, report});
  }
  if (process.env.CASES === 'henchman-loss') {
-  const { testHenchmanLoss } = await import('./wog-henchman-loss-cases.mjs');
+  const { testHenchmanLoss } = await import('./wog-henchman-loss-cases.mts');
   await testHenchmanLoss({boot, sheet, state, command, wait, startBattle, resolve, page: () => page, report});
  }
  if (process.env.CASES === 'henchman-spell-damage') {
