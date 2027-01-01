@@ -237,6 +237,7 @@ export const STORY_COMPARISON = 'tests/quality/compare-storybook.mts'
 const FILE_TESTS: ReadonlySet<string> = new Set([
   'work/browser-tests/native-resource-amounts-compare.mts',
   'work/browser-tests/resource-rows-compare.mts',
+  'work/browser-tests/storage-state-compare.mts',
   'work/browser-tests/weekly-roster-state-compare.mts',
 ])
 

@@ -17641,10 +17641,28 @@
     "owner": "quality",
     "role": "removed"
   },
-  "work/browser-tests/storage-state-compare.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/storage-state-compare.mts": {
+    "evidence": "Stockage, aide et confirmation, progression et indisponibilité. 32 parcours, 162 assertions Node et 640 Playwright identiques. 64 comparaisons par version et 128 captures croisées conformes.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/storage-state-compare.mjs",
+    "guardedReplay": {
+      "originalSha256": "26465f18b93c7783b86bd2bdf8f28a46469a9d4dab8a1bf3daf4fef4fb1be251",
+      "candidateSha256": "b469fcd24f366efbe4d47369e49fddb753554893e6aa4aecfdbd5c8379d47d6a",
+      "tests": 32,
+      "assertionTraceSha256": "6b74862b7aa7cbe5838cea3b89de2cdb861fd6a41b77ce955eb698656f96e4d1"
+    }
+  },
+  "work/browser-tests/storage-captures.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Description des quatre états du stockage. Corps déplacé à identique après effacement des types et contrôlé par migration-storage-captures."
+  },
+  "tests/quality/migration-storage-captures.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "native",
+    "evidence": "Vérifie la fonction de description des captures de stockage, son empreinte originale et son module complet. Cas négatifs et positif dans migration-renames.test.mts."
   },
   "work/browser-tests/storage-worker-bootstrap.mts": {
     "control": "vitest",
@@ -28784,5 +28802,22 @@
     "role": "active_test",
     "owner": "test-fixtures",
     "evidence": "Valide les données des cartes de statistiques sans modifier les valeurs lues. Vitest et parcours Playwright."
+  },
+  "work/browser-tests/material-select-e2e.mjs": {
+    "evidence": "work/browser-tests/material-select-e2e.mts",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/material-select-e2e.mts": {
+    "evidence": "Sélecteur de taille de carte au clavier et au toucher, fermeture et géométrie. Chromium et WebKit, portrait et paysage. 2 cas et 36 assertions Node identiques, dans le même ordre.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/material-select-e2e.mjs",
+    "guardedReplay": {
+      "originalSha256": "615ac810fa1846cfc0c4e48a797dc4200642ba3bfcb3c9a0b2420d82e95a9682",
+      "candidateSha256": "2efc6f42c3de50d794f60cc77cc4149b686bc8e7a957c1c41365bca109c2d16b",
+      "tests": 2,
+      "assertionTraceSha256": "25f09cca9ed3b6a11f8a7467b2a78c4cf3583df2eb19f3962e6253c6d2021d18"
+    }
   }
 }

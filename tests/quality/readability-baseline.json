@@ -1697,7 +1697,6 @@
   "work/browser-tests/material-screen-matrix-e2e.mjs goonk/namedConditions": 18,
   "work/browser-tests/material-screen-matrix-e2e.mjs goonk/namedSteps": 1,
   "work/browser-tests/material-screen-matrix-e2e.mjs goonk/plainReturnedObjects": 16,
-  "work/browser-tests/material-select-e2e.mjs goonk/namedConditions": 2,
   "work/browser-tests/mithril-information-components-e2e.mjs goonk/plainReturnedObjects": 4,
   "work/browser-tests/mithril-price-screen-cases.mjs goonk/namedSteps": 1,
   "work/browser-tests/mithril-spacing-e2e.mjs goonk/namedConditions": 2,
@@ -2471,5 +2470,6 @@
   "tests/quality/visual/css-impact.mts goonk/simpleReturns": 1,
   "tests/quality/visual/tooling-graph.mts goonk/simpleReturns": 1,
   "tests/quality/visual/tooling-graph.mts goonk/namedSteps": 2,
-  "work/browser-tests/stat-cards-e2e.mts goonk/namedSteps": 1
+  "work/browser-tests/stat-cards-e2e.mts goonk/namedSteps": 1,
+  "work/browser-tests/material-select-e2e.mts goonk/namedConditions": 2
 }

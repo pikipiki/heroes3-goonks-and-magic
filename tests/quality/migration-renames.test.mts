@@ -1,5 +1,10 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 
+import {
+  readStorageCaptures,
+  storageCaptureBaseline,
+} from './migration-storage-captures.mts'
 import { activeStaticServer } from './migration-replay-scope.mts'
 import { verifiedMigrationRenames } from './migration-renames.mts'
 import { fixture, git, put } from './wave3-fixture.mts'
@@ -93,3 +98,51 @@ test.each([
     )
   },
 )
+
+const COMPARE = 'work/browser-tests/storage-state-compare.mts'
+const CAPTURES = 'work/browser-tests/storage-captures.mts'
+const ADDED = new Map([[CAPTURES, 'A']])
+const STORAGE_SOURCE = readFileSync(
+  new URL('../../work/browser-tests/storage-captures.mts', import.meta.url),
+  'utf8',
+)
+const DECLARATION = STORAGE_SOURCE.slice(
+  STORAGE_SOURCE.indexOf('function describeCaptures('),
+).replace('}: StorageImages): Shots', '})')
+const SAMPLE = 'async function sample() { return describeCaptures(images) }'
+const LEGACY = DECLARATION + SAMPLE
+
+function readDescriptor(path: string): string {
+  expect(path).toBe(CAPTURES)
+
+  return STORAGE_SOURCE
+}
+
+test('checks only the new storage descriptor module for the storage comparison', () => {
+  expect(readStorageCaptures(TARGET, ADDED, readDescriptor)).toBeUndefined()
+  expect(
+    readStorageCaptures(COMPARE, new Map(), readDescriptor),
+  ).toBeUndefined()
+  expect(readStorageCaptures(COMPARE, ADDED, readDescriptor)).toBe(
+    STORAGE_SOURCE,
+  )
+  expect(storageCaptureBaseline(LEGACY, undefined)).toBe(LEGACY)
+  expect(storageCaptureBaseline(LEGACY, STORAGE_SOURCE)).toBe(
+    "import { describeCaptures } from './storage-captures.mts'\n" + SAMPLE,
+  )
+})
+
+test('rejects changed checks, added side effects and changes to the original descriptor', () => {
+  const swapped = STORAGE_SOURCE.replace(
+    'image: helpImage',
+    'image: progressImage',
+  )
+  const reduced = STORAGE_SOURCE.replace("'opens', ", '')
+  const injected = STORAGE_SOURCE + '\nrun()'
+  const otherSource = LEGACY.replace('helpImage', 'otherImage')
+
+  expect(storageCaptureBaseline(LEGACY, swapped)).toBe(LEGACY)
+  expect(storageCaptureBaseline(LEGACY, reduced)).toBe(LEGACY)
+  expect(storageCaptureBaseline(LEGACY, injected)).toBe(LEGACY)
+  expect(storageCaptureBaseline(otherSource, STORAGE_SOURCE)).toBe(otherSource)
+})

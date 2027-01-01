@@ -5346,7 +5346,7 @@
       "count": 60
     }
   },
-  "work/browser-tests/material-select-e2e.mjs": {
+  "work/browser-tests/material-select-e2e.mts": {
     "id-length": {
       "count": 1
     }

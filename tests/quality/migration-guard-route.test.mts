@@ -57,6 +57,19 @@ test.each([
   expect(guardedMigrationDifference(ORIGINAL, edited, TARGET)).toBeDefined()
 })
 
+test('keeps storage responses bound to the requested file and MIME type', () => {
+  const target = 'work/browser-tests/storage-state-compare.mts'
+  const otherPath = PROPOSED.replace('slice(1)', 'slice(2)')
+  const otherType = PROPOSED.replace(
+    'mime[extname(url.pathname)]',
+    "'text/plain'",
+  )
+
+  expect(guardedMigrationDifference(ORIGINAL, PROPOSED, target)).toBeUndefined()
+  expect(guardedMigrationDifference(ORIGINAL, otherPath, target)).toBeDefined()
+  expect(guardedMigrationDifference(ORIGINAL, otherType, target)).toBeDefined()
+})
+
 const STORY_PATH = 'tests/quality/compare-storybook.mts'
 const STORY_IMPORT =
   "import {requireFixture} from '../../work/browser-tests/file-response-fixture.mts';"

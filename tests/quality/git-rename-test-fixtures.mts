@@ -8,6 +8,7 @@ const REQUIRED_VALUE = 'src/browser/required-value.mts'
 export const LINT_FIXTURE_SOURCES = [
   'git-quality.mjs',
   'migration-renames.mts',
+  'migration-storage-captures.mts',
   'migration-replay-scope.mts',
   'migration-narrowing-guards.mts',
   'migration-guard-aliases.mts',

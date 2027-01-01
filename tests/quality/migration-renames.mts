@@ -11,6 +11,10 @@ import {
 } from './check-erased-module.mts'
 import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
 import { acceptsReplay, activeStaticServer } from './migration-replay-scope.mts'
+import {
+  readStorageCaptures,
+  storageCaptureBaseline,
+} from './migration-storage-captures.mts'
 import { rewriteMigrationImports } from './rewrite-migration-imports.mts'
 
 const ERA_CLI_ORIGINAL =
@@ -63,6 +67,7 @@ function readOriginal(root: string, revision: string, path: string): string {
 
 interface MigrationCandidate {
   readonly original: string
+  readonly helper: string | undefined
   readonly before: string
   readonly after: string
   readonly guarded: z.infer<typeof guardedReplay> | undefined
@@ -167,9 +172,14 @@ export function verifiedMigrationRenames(
   }
 
   const roles = configuredRoles(root, revision)
-  const registry = staged
-    ? readGit(root, ['show', ':' + REGISTRY])
-    : readFileSync(resolve(root, REGISTRY), 'utf8')
+
+  function readCandidate(path: string): string {
+    return staged
+      ? readGit(root, ['show', ':' + path])
+      : readFileSync(resolve(root, path), 'utf8')
+  }
+
+  const registry = readCandidate(REGISTRY)
   const decoded: unknown = JSON.parse(registry)
   const current = INVENTORY.parse(decoded)
   const candidates = new Map<string, MigrationCandidate>()
@@ -181,15 +191,14 @@ export function verifiedMigrationRenames(
     }
 
     const before = readOriginal(root, revision, original)
-    const after = staged
-      ? readGit(root, ['show', ':' + destination])
-      : readFileSync(resolve(root, destination), 'utf8')
+    const after = readCandidate(destination)
     const acceptsProof = acceptsReplay(role, original)
     const guarded = acceptsProof
       ? current[destination]?.guardedReplay
       : undefined
 
-    candidates.set(destination, { original, before, after, guarded })
+    const helper = readStorageCaptures(destination, paths, readCandidate)
+    candidates.set(destination, { original, before, helper, after, guarded })
   }
 
   return checkCandidates(root, candidates)
@@ -226,6 +235,7 @@ function matchesGuardedReplay(
   after: string,
   guarded: z.infer<typeof guardedReplay>,
   destination: string,
+  helper: string | undefined,
 ): boolean {
   const legacyHelp =
     destination === 'scripts/era-bridge/cli.mts' &&
@@ -235,7 +245,7 @@ function matchesGuardedReplay(
         'node scripts/era-bridge/cli.mjs ',
         'node scripts/era-bridge/cli.mts ',
       )
-    : rewritten
+    : storageCaptureBaseline(rewritten, helper)
   const prior = guarded.originalSha256
   const knownOriginal = [contentHash(before), contentHash(rewritten)].includes(
     prior,
@@ -263,7 +273,7 @@ function executableRenames(
 
     for (const [
       destination,
-      { original, before, after, guarded },
+      { original, before, helper, after, guarded },
     ] of candidates) {
       const rewritten = rewriteMigrationImports(
         resolve(root, original),
@@ -286,6 +296,7 @@ function executableRenames(
             after,
             guarded,
             destination,
+            helper,
           )
         )
       ) {

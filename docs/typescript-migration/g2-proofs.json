@@ -767,6 +767,10 @@
       "name": "storage-states",
       "script": "storage-state-compare",
       "sources": [
+        "work/browser-tests/storage-state-compare.mts",
+        "work/browser-tests/storage-captures.mts",
+        "work/browser-tests/comparison-shots.types.mts",
+        "work/browser-tests/file-response-fixture.mts",
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",

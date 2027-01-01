@@ -1,3 +1,4 @@
+import { describeCaptures } from './storage-captures.mts'
 import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
@@ -12,7 +13,23 @@ import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mts
 import { silenceTestAudio } from './silent-audio.mts'
 import { launchForCapture } from './stable-capture.mts'
 
+import { requireFixture } from './file-response-fixture.mts'
+import type { Shots, StoragePhrases } from './comparison-shots.types.mts'
+import type { Page } from 'playwright-core'
+
 const [workspace, reference, output] = process.argv.slice(2)
+if (workspace === undefined) {
+  throw new Error('Missing workspace')
+}
+
+if (reference === undefined) {
+  throw new Error('Missing reference')
+}
+
+if (output === undefined) {
+  throw new Error('Missing output')
+}
+
 const origin = 'http://localhost'
 const viewports = [
   { width: 320, height: 568 },
@@ -20,7 +37,7 @@ const viewports = [
   { width: 820, height: 1180 },
   { width: 1180, height: 820 },
 ]
-const phrases = {
+const phrases: Readonly<Record<string, StoragePhrases>> = {
   fr: {
     help: 'Où le supprimer dans les réglages ?',
     link: 'Aide Apple iPhone',
@@ -40,7 +57,7 @@ const phrases = {
     unavailable: /Game storage is unavailable/,
   },
 }
-const mime = {
+const mime: Record<string, string> = {
   '.mjs': 'text/javascript',
   '.css': 'text/css',
   '.json': 'application/json',
@@ -61,7 +78,13 @@ const storageTransport = `
   export async function opfsFlush() {}
 `
 
-async function prepare(page, source, locale, deleted, calls) {
+async function prepare(
+  page: Page,
+  source: string,
+  locale: string,
+  deleted: Promise<void>,
+  calls: string[],
+): Promise<void> {
   await silenceTestAudio(page)
   await page.addInitScript((language) => {
     localStorage.setItem('heroes-goonk.language', language)
@@ -69,37 +92,61 @@ async function prepare(page, source, locale, deleted, calls) {
   await page.route('**/*', async (route) => {
     const url = new URL(route.request().url())
     if (url.origin !== origin) return route.abort()
+
     if (url.pathname === '/fixture-delete') {
       calls.push(url.pathname)
       await deleted
+
       return route.fulfill({ status: 204 })
     }
+
     if (url.pathname === '/opfs-worker.js') {
       return route.fulfill({
         contentType: 'text/javascript',
         body: storageTransport,
       })
     }
+
     if (url.pathname === '/storage.html') {
       return route.fulfill({
         contentType: 'text/html',
         path: join(source, 'web/storage.html'),
       })
     }
+
     if (!url.pathname.startsWith('/web/')) return route.fulfill({ status: 404 })
+
     try {
-      return await route.fulfill({
-        contentType: mime[extname(url.pathname)],
-        path: findBrowserModuleFile(source, url.pathname.slice(1)),
-      })
+      return await route.fulfill(
+        requireFixture(
+          {
+            contentType: mime[extname(url.pathname)],
+            path: findBrowserModuleFile(source, url.pathname.slice(1)),
+          },
+          'file',
+        ),
+      )
     } catch (error) {
+      if (typeof error !== 'object') {
+        throw error
+      }
+
+      if (error === null) {
+        throw error
+      }
+
+      if (!('code' in error)) {
+        throw error
+      }
+
       if (error.code !== 'ENOENT') throw error
+
       return route.fulfill({ status: 404 })
     }
   })
 }
 
-async function stableCapture(page) {
+async function stableCapture(page: Page): Promise<Buffer> {
   await page.getByText('localhost', { exact: true }).click()
   await page.waitForFunction(() =>
     document
@@ -110,56 +157,28 @@ async function stableCapture(page) {
           animation.effect?.getTiming().iterations === Infinity,
       ),
   )
+
   return page.screenshot({ animations: 'disabled', caret: 'hide' })
 }
 
-function describeCaptures({
-  helpImage,
-  confirmationImage,
-  progressImage,
-  unavailableImage,
-}) {
-  return [
-    {
-      state: 'help',
-      image: helpImage,
-      checks: ['opens', 'unmounts', 'focus', 'single-reopen'],
-    },
-    {
-      state: 'confirmation',
-      image: confirmationImage,
-      checks: [
-        'confirm-focus',
-        'cancel-unmounts',
-        'focus-restored',
-        'cancel-no-request',
-      ],
-    },
-    {
-      state: 'progress',
-      image: progressImage,
-      checks: [
-        'both-actions-disabled',
-        'one-fixture-deletion',
-        'confirmation-unmounted',
-      ],
-    },
-    {
-      state: 'unavailable',
-      image: unavailableImage,
-      checks: ['failure-announced', 'delete-disabled', 'no-page-error'],
-    },
-  ]
-}
-
-async function sample(page, source, locale) {
+async function sample(
+  page: Page,
+  source: string,
+  locale: string,
+): Promise<Shots> {
   const language = phrases[locale]
-  const { promise, resolve: finishDelete } = Promise.withResolvers()
-  const calls = []
-  const errors = []
+  if (language === undefined) {
+    throw new Error('Missing storage language')
+  }
+
+  const { promise, resolve: finishDelete } = Promise.withResolvers<void>()
+  const calls: string[] = []
+  const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await prepare(page, source, locale, promise, calls)
-  const capture = () => stableCapture(page)
+
+  const capture = (): Promise<Buffer> => stableCapture(page)
+
   const help = page.getByRole('button', { name: language.help })
   const clear = page.getByRole('button', { name: language.clear })
   const confirm = page.getByRole('button', { name: language.confirm })
@@ -212,6 +231,7 @@ async function sample(page, source, locale) {
     await expect(clear).toBeDisabled()
     const unavailableImage = await capture()
     assert.deepEqual(errors, [])
+
     return describeCaptures({
       helpImage,
       confirmationImage,
@@ -223,7 +243,9 @@ async function sample(page, source, locale) {
   }
 }
 
-const digest = (data) => createHash('sha256').update(data).digest('hex')
+const digest = (data: Buffer): string =>
+  createHash('sha256').update(data).digest('hex')
+
 const report = []
 await mkdir(output, { recursive: true })
 for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
@@ -231,7 +253,7 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
   try {
     for (const locale of Object.keys(phrases)) {
       for (const viewport of viewports) {
-        const captures = []
+        const captures: Shots[] = []
         for (const source of [reference, workspace]) {
           const page = await browser.newPage({
             viewport,
@@ -244,9 +266,22 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
             await page.close()
           }
         }
+
         const [expected, actual] = captures
+        if (expected === undefined) {
+          throw new Error('Missing reference')
+        }
+
+        if (actual === undefined) {
+          throw new Error('Missing capture')
+        }
+
         for (const [index, result] of actual.entries()) {
-          const baseline = expected[index]
+          const baseline: Shots[number] | undefined = expected[index]
+          if (baseline === undefined) {
+            throw new Error('Missing expected result')
+          }
+
           assert.equal(baseline.state, result.state)
           const prefix = `${engineName}-${locale}-${viewport.width}-${result.state}`
           const comparison = compareStorybookPixels(
@@ -275,6 +310,7 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
     await browser.close()
   }
 }
+
 await writeFile(
   join(output, 'comparison.json'),
   JSON.stringify(report, null, 2) + '\n',

@@ -1,5 +1,47 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 1er janvier 2027 — P08 et P09, sélecteur et stockage
+
+G0 conserve 457 fichiers (363 tests, 50 outils, 34 sources, 10 prototypes).
+69 conversions reconnues depuis `394fa3f15`, hors production. Les 1 063
+chemins gelés restent intacts. Aucun nouvel envoi DeepSeek.
+
+- Sélecteur de carte au toucher et au clavier. Deux parcours Chromium et
+  WebKit conservent 36 assertions Node dans le même ordre. En capture libre,
+  le rendu du texte Réinitialiser varie aussi entre deux exécutions JS
+  sur WebKit. Les quatre captures après animation sont identiques en
+  portrait et paysage. Instrumentation locale seulement.
+- Stockage simulé. Les 32 parcours conservent 162 assertions Node et 640
+  Playwright dans le même ordre. Les 64 comparaisons passent dans les deux
+  versions. Sur 128 PNG croisés, 126 sont identiques en octets, les deux
+  autres donnent zéro pixel modifié et zéro pixel toléré au comparateur.
+  Deux constructions UI sans écart et nouveau rejeu par le lien G2 .mjs.
+- La description des quatre états du stockage sort du comparateur pour
+  respecter la limite de 300 lignes. Vérification du corps initial par
+  empreinte, du module extrait entier après effacement des types et du
+  comparateur avec son import. Le nouveau contrôle atteint 100 % des lignes,
+  branches, fonctions et instructions. Les tests refusent aussi une
+  modification du chemin de fichier, du type MIME ou des captures.
+- TypeScript strict UI et qualité, lint indexé, formatage, signaux,
+  rapprochement G0 et commentaires validés. Les 520 tests Vitest ciblés passent dans 25 suites.
+
+Reports locaux, à exclure des envois. En JS, quatre champs du grimoire
+manquent dans la simulation. La commande de vue stratégique reçoit six
+arguments au lieu de trois. Sur deux exécutions du même code, le salon
+diffère sur mapOptions en français à 390 × 844 sous Chromium et les
+réponses de campagne sur deux captures WebKit. Les variantes déplacement,
+choix du salon, multijoueur et recrutement groupé passent isolément.
+Le transfert d’artefacts dépasse encore 80 lignes dans capture.
+Préserver toutes les assertions et les seuils.
+
+Suite P08 et P09. Privilégier les contrats communs et les déplacements
+vérifiables de fonctions autonomes dans les fichiers trop longs. Garder
+DeepSeek pour les fichiers presque terminés après succès du JS et du
+précontrôle structurel. Les deux parcours du pilote restent à 1/20.
+Grouper 150 à 200 ports avant qualification, Pages et Safari. Seules
+les références de couverture de pages.yml sont autorisées. Aucun
+déploiement du serveur du relais.
+
 ## 1er janvier 2027 — P08 et P09, petits écrans et cartes de statistiques
 
 G0 conserve 459 fichiers (365 tests, 50 outils, 34 sources, 10 prototypes).
