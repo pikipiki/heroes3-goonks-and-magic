@@ -5025,3 +5025,5 @@ Signalé par Franky le 1er janvier à 0 h 44 UTC : un petit blocage avant l'arri
 - Les sorts rejoués : publication Pages 53068800453 verte sur `fc6d9f8be`, 764 fichiers servis identiques. Deux sorts lancés sur le jeu en ligne, tours suivants et changements de vue : aucun ne se rejoue.
 - Contrôle complet 53072788872 vert sur `1c924f1d3`, couverture épinglée.
 - Reste : suivre Pages, comparer les fichiers servis, vérifier les sorts et le chargement en ligne.
+- Publication Pages 53075193097 verte sur `394fa3f15`, 774 fichiers servis identiques. En ligne, boule de feu et éclair vus en volume, une seule fois chacun. Processeur ralenti trois fois, la carte 3D est là dès l'affichage du jeu.
+- Reste : résultat de l'essai iPhone 53077579813 et avis de Franky sur son P30 Pro.
