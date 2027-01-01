@@ -1,5 +1,27 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 1er janvier 2027 — P08 et P09, sélection et comparaison visuelles
+
+57 conversions vérifiées depuis `394fa3f15`, hors production. G0 conserve
+469 fichiers (373 tests, 52 outils, 34 sources et 10 prototypes).
+Aucun changement des 1 063 chemins gelés. Aucun nouvel envoi DeepSeek.
+Les vagues restent suspendues après le pilote réel à 1/20, seuil 10/20.
+
+- Sélection visuelle identique sur 26 005 chemins suivis. Rejeu du graphe
+  sur 39 tests et 165 assertions, du rapport sur 13 tests et 45 assertions
+  et de l’analyse CSS sur 27 tests et 84 assertions. Les suites se recoupent.
+  Couverture directe complète des trois outils et 289 comparaisons CSS
+  identiques, y compris les entrées invalides.
+- 51 diagnostics de structure et d’écriture déjà présents en TypeScript
+  virtuel sont inscrits, six de lisibilité transférés. Pas de hausse à
+  périmètre égal. Contrôles stricts UI et qualité, lint, format, signaux,
+  inventaire, commentaires et 810 tests ciblés dans 64 suites au vert.
+
+Suite, poursuivre les contrats partagés et les conversions locales.
+Grouper le lot avant précontrôle et qualification sur le même SHA,
+Pages et Safari. Autorisation limitée aux références de couverture
+de pages.yml. Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, médias de campagne et inférence des paramètres
 
 54 conversions vérifiées depuis `394fa3f15`, hors production. G0 conserve

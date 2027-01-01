@@ -1,4 +1,4 @@
-import type { ScreenSuites, ToolingIndex } from './tooling-graph.mjs'
+import type { ScreenSuites, ToolingIndex } from './tooling-graph.mts'
 
 type CaptureEngine = 'chromium' | 'webkit'
 

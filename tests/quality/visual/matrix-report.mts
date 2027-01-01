@@ -11,7 +11,18 @@ import {
   recheckCachedReference,
 } from './stability.mts'
 
-async function checkCaptures(directory, images) {
+import { required } from '../../../src/browser/required-value.mts'
+import type {
+  MatrixComparisonOptions,
+  ComparisonFolders,
+} from './matrix-report.types.mts'
+import type { Failure } from './stability.types.mts'
+export type { MatrixComparisonOptions } from './matrix-report.types.mts'
+
+async function checkCaptures(
+  directory: string,
+  images: readonly string[],
+): Promise<void> {
   const actual = (await readdir(directory)).filter((file) =>
     file.endsWith('.png'),
   )
@@ -24,7 +35,12 @@ async function checkCaptures(directory, images) {
   }
 }
 
-async function compareScreens(expected, actual, output, images) {
+async function compareScreens(
+  expected: string,
+  actual: string,
+  output: string,
+  images: readonly string[],
+): Promise<Failure[]> {
   await Promise.all([
     checkCaptures(expected, images),
     checkCaptures(actual, images),
@@ -37,30 +53,43 @@ async function compareScreens(expected, actual, output, images) {
     ])
     const { changedPixels, diff } = compareStorybookPixels(reference, current)
     if (changedPixels) await writeFile(join(output, file), PNG.sync.write(diff))
+
     results.push({ file, changedPixels })
   }
+
   return results
 }
 
-async function compareCaptures(file, directories) {
+async function compareCaptures(
+  file: string,
+  directories: readonly [string, string],
+): Promise<number> {
   const [first, second] = await Promise.all(
     directories.map((folder) => readFile(join(folder, file))),
   )
-  return compareStorybookPixels(first, second).changedPixels
+
+  return compareStorybookPixels(
+    required(first, 'first capture'),
+    required(second, 'second capture'),
+  ).changedPixels
 }
 
 async function compareFreshReference(
-  file,
-  { freshReference, actual, differences },
-) {
+  file: string,
+  { freshReference, actual, differences }: ComparisonFolders,
+): Promise<number> {
   const [reference, current] = await Promise.all(
     [freshReference, actual].map((folder) => readFile(join(folder, file))),
   )
-  const { changedPixels, diff } = compareStorybookPixels(reference, current)
+  const { changedPixels, diff } = compareStorybookPixels(
+    required(reference, 'reference capture'),
+    required(current, 'current capture'),
+  )
   const difference = join(differences, file)
   if (changedPixels) await writeFile(difference, PNG.sync.write(diff))
   else
     await rename(difference, join(freshReference, 'cached-difference-' + file))
+
   return changedPixels
 }
 
@@ -70,7 +99,7 @@ export async function reportMatrixComparison({
   images,
   recaptureCandidate,
   recaptureReference,
-}) {
+}: MatrixComparisonOptions): Promise<0 | 1> {
   const expected = join(output, 'expected')
   const actual = join(output, 'actual')
   const differences = join(output, 'differences')
@@ -84,7 +113,9 @@ export async function reportMatrixComparison({
     JSON.stringify({ results, failures }, null, 2) + '\n',
   )
 
-  const screenOf = (file) => parseImageName(file).screen
+  const screenOf: (file: string) => string = (file) =>
+    required(parseImageName(file), 'screen name').screen
+
   const classified = await classifyFailures(failures, {
     screenOf,
     recapture: (screens) => recaptureCandidate(repeat, screens),
@@ -98,7 +129,7 @@ export async function reportMatrixComparison({
         compare: (file) =>
           compareFreshReference(file, { freshReference, actual, differences }),
       })
-    : new Map()
+    : new Map<string, number>()
 
   const verifiedResults = results.map((result) =>
     rechecked.has(result.file)
@@ -130,6 +161,8 @@ export async function reportMatrixComparison({
     if (!changedPixels)
       console.log(`Matched a fresh capture of the deployed reference: ${file}`)
   }
+
   for (const failure of unresolved) console.error(describeFailure(failure))
+
   return visualExitCode(suite, unresolved.length)
 }

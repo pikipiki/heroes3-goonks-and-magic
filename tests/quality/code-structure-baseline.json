@@ -1116,5 +1116,8 @@
   "tests/quality/ui-battle-losses.dom.test.mts goonk/namedFunctions": 5,
   "tests/quality/ui-battle-losses.dom.test.mts id-length": 3,
   "tests/quality/visual/duplicates.mts id-length": 2,
-  "tests/quality/visual/duplicates.mts id-denylist": 5
+  "tests/quality/visual/duplicates.mts id-denylist": 5,
+  "tests/quality/visual/css-impact.mts id-length": 7,
+  "tests/quality/visual/css-impact.mts id-denylist": 8,
+  "tests/quality/visual/matrix-report.mts goonk/namedFunctions": 4
 }

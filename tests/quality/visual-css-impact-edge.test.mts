@@ -4,7 +4,7 @@ import {
   flattenStylesheet,
   requiredTokens,
   stylesheetImpact,
-} from './visual/css-impact.mjs'
+} from './visual/css-impact.mts'
 
 function dependentScreens() {
   return new Map([

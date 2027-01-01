@@ -21,7 +21,7 @@ import {
   caseModuleSuites,
   classifyTooling,
   toolingIndex,
-} from './tooling-graph.mjs'
+} from './tooling-graph.mts'
 import { fileChanges } from './workspace.mjs'
 
 export const baselineShaFile = 'baseline-sha.txt'

@@ -29,6 +29,9 @@ export function acceptsReplay(role: string, original: string): boolean {
     original === 'tests/quality/check-format.mjs' ||
     original === 'tests/quality/baseline.mjs' ||
     original === 'tests/quality/visual/pixel-tolerance.mjs' ||
+    original === 'tests/quality/visual/css-impact.mjs' ||
+    original === 'tests/quality/visual/matrix-report.mjs' ||
+    original === 'tests/quality/visual/tooling-graph.mjs' ||
     original === 'tests/quality/visual/stability.mjs' ||
     original === 'work/browser-tests/retry-browser-crash.mjs' ||
     original === 'work/browser-tests/stable-capture.mjs' ||
@@ -44,9 +47,15 @@ export function acceptsReplay(role: string, original: string): boolean {
   return testOrTool || eraCommand || campaignPublisher
 }
 
-export const PIXEL_TOLERANCE = 'tests/quality/visual/pixel-tolerance.mts'
+export const REPLAYED_VISUAL_TOOLS: ReadonlySet<string> = new Set([
+  'tests/quality/visual/css-impact.mts',
+  'tests/quality/visual/matrix-report.mts',
+  'tests/quality/visual/pixel-tolerance.mts',
+  'tests/quality/visual/tooling-graph.mts',
+])
+
 export const REPLAYED_TOOLS: ReadonlySet<string> = new Set([
-  PIXEL_TOLERANCE,
+  ...REPLAYED_VISUAL_TOOLS,
   'tools/migration-harness/import-guard-paths.mts',
   'tests/quality/army-panel-fixtures.mts',
   'tests/quality/battle-player-fixtures.mts',

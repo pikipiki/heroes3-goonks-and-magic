@@ -11,7 +11,7 @@ import { isDeclaredVisualChange } from './visual-changes.mts'
 import { baselineShaFile, screensToCapture } from './visual/ci-impact.mjs'
 import { parseImageName } from './visual/dependency-map.mjs'
 import { captureUnits, preflightFormats } from './visual/matrix-plan.mjs'
-import { reportMatrixComparison } from './visual/matrix-report.mjs'
+import { reportMatrixComparison } from './visual/matrix-report.mts'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
 const runner = join(root, 'work/browser-tests/material-screen-matrix-e2e.mjs')

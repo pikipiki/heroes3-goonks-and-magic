@@ -36,7 +36,7 @@ vi.mock('./visual/ci-impact.mjs', () => ({
   baselineShaFile: 'revision',
   screensToCapture: doubles.impact,
 }))
-vi.mock('./visual/matrix-report.mjs', () => ({
+vi.mock('./visual/matrix-report.mts', () => ({
   reportMatrixComparison: doubles.report,
 }))
 

@@ -49,7 +49,7 @@ vi.mock('./visual/workspace.mjs', () => ({
   fileChanges: hooks.changes,
   resolveBase: hooks.base,
 }))
-vi.mock('./visual/tooling-graph.mjs', () => ({
+vi.mock('./visual/tooling-graph.mts', () => ({
   classifyTooling: () => 'neutral',
   externalInputs: [],
   caseModuleSuites: hooks.suites,

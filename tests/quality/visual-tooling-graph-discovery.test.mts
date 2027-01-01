@@ -6,7 +6,7 @@ import {
   caseModuleSuites,
   classifyTooling,
   toolingIndex,
-} from './visual/tooling-graph.mjs'
+} from './visual/tooling-graph.mts'
 
 function write(root: string, rel: string, text: string): void {
   const file = join(root, rel)
@@ -258,3 +258,15 @@ it('shared scoped dependency maps to every suite that reaches it', () =>
       classifyTooling('work/browser-tests/right-screen-cases.mjs', index),
     ).toEqual(['right'])
   }))
+
+it.each(['undefined', 'null'])('rejects a module resolving to %s', (value) =>
+  fixture(async (root) => {
+    write(
+      root,
+      'work/browser-tests/invalid-screen-cases.mjs',
+      `export function then(resolve) { resolve(${value}) }`,
+    )
+
+    await expect(caseModuleSuites(root, suites)).rejects.toThrow()
+  }),
+)

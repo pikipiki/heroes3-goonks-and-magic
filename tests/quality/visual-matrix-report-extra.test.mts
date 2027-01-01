@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { PNG } from 'pngjs'
 import { expect, test, vi } from 'vitest'
-import { reportMatrixComparison } from './visual/matrix-report.mjs'
+import { reportMatrixComparison } from './visual/matrix-report.mts'
 
 const filename = 'matrix-after-chromium-sample-en-430.png'
 const unexpected = 'matrix-after-webkit-other-en-430.png'

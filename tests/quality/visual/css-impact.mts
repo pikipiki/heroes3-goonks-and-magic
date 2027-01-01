@@ -1,12 +1,28 @@
 import postcss from 'postcss'
 
-function unescapeIdentifier(value) {
-  return value.replace(/\\([0-9a-fA-F]{1,6})\s?|\\(.)/g, (_match, hex, char) =>
-    hex ? String.fromCodePoint(parseInt(hex, 16)) : char,
+import { required } from '../../../src/browser/required-value.mts'
+import type {
+  StyleEntry,
+  VisitStyles,
+  ScreenDependencies,
+  StyleImpact,
+} from './css-impact.types.mts'
+
+function unescapeIdentifier(value: string): string {
+  return value.replace(
+    /\\([0-9a-fA-F]{1,6})\s?|\\(.)/g,
+    (
+      _match: string,
+      hex: string | undefined,
+      char: string | undefined,
+    ): string =>
+      hex
+        ? String.fromCodePoint(parseInt(hex, 16))
+        : required(char, 'escaped character'),
   )
 }
 
-function stripFunctionalPseudos(selector) {
+function stripFunctionalPseudos(selector: string): string {
   let output = ''
   for (let index = 0; index < selector.length; index += 1) {
     const char = selector[index]
@@ -23,15 +39,17 @@ function stripFunctionalPseudos(selector) {
       }
     } else output += char
   }
+
   return output
 }
 
-export function requiredTokens(selector) {
-  const tokens = new Set()
+export function requiredTokens(selector: string): Set<string> {
+  const tokens = new Set<string>()
   const source = stripFunctionalPseudos(
     selector.replace(/\[[^\]]*\]/g, (attribute) => {
       const name = /^\[\s*(?:[\w-]*\|)?([^\s~|^$*=\]]+)/.exec(attribute)?.[1]
       if (name) tokens.add('attr:' + unescapeIdentifier(name).toLowerCase())
+
       return ' '
     }),
   )
@@ -39,20 +57,34 @@ export function requiredTokens(selector) {
     /(::?[\w-]+)|([.#])((?:\\[0-9a-fA-F]{1,6}\s?|\\.|[\w-]|[^\x00-\x7f])+)|(^|[\s>+~,])((?:[\w-]+\|)?[a-zA-Z][\w-]*)/g
   for (const match of source.matchAll(pattern)) {
     if (match[1]) continue
+
     if (match[2]) {
       const kind = match[2] === '.' ? 'class:' : 'id:'
-      tokens.add(kind + unescapeIdentifier(match[3]).toLowerCase())
+      tokens.add(
+        kind +
+          unescapeIdentifier(
+            required(match[3], 'CSS identifier'),
+          ).toLowerCase(),
+      )
     } else {
-      tokens.add('tag:' + match[5].replace(/^.*\|/, '').toLowerCase())
+      tokens.add(
+        'tag:' +
+          required(match[5], 'tag name').replace(/^.*\|/, '').toLowerCase(),
+      )
     }
   }
+
   return tokens
 }
 
-export function selectorMayMatch(selector, screenTokens) {
+export function selectorMayMatch(
+  selector: string,
+  screenTokens: ReadonlySet<string>,
+): boolean {
   for (const token of requiredTokens(selector)) {
     if (!screenTokens.has(token)) return false
   }
+
   return true
 }
 
@@ -65,12 +97,14 @@ const transparentAtRules = new Set([
   'document',
 ])
 
-export function flattenStylesheet(css) {
+export function flattenStylesheet(css: string): StyleEntry[] {
   const root = postcss.parse(css)
-  const items = []
-  const visit = (container, context, parents) => {
-    for (const node of container.nodes) {
+  const items: StyleEntry[] = []
+
+  const visit: VisitStyles = (container, context, parents) => {
+    for (const node of required(container.nodes, 'style nodes')) {
       if (node.type === 'comment') continue
+
       if (node.type === 'decl') {
         items.push({
           signature: `${context}|decl ${node.prop}:${node.value}${node.important ? '!' : ''}`,
@@ -116,29 +150,38 @@ export function flattenStylesheet(css) {
       }
     }
   }
+
   visit(root, '', [])
+
   return items
 }
 
-export function changedItems(before, after) {
+export function changedItems<Entry extends { signature: string }>(
+  before: readonly Entry[],
+  after: readonly Entry[],
+): Entry[] {
   let start = 0
   while (
     start < before.length &&
     start < after.length &&
-    before[start].signature === after[start].signature
+    required(before[start], 'style entry').signature ===
+      required(after[start], 'style entry').signature
   ) {
     start += 1
   }
+
   let endBefore = before.length
   let endAfter = after.length
   while (
     endBefore > start &&
     endAfter > start &&
-    before[endBefore - 1].signature === after[endAfter - 1].signature
+    required(before[endBefore - 1], 'style entry').signature ===
+      required(after[endAfter - 1], 'style entry').signature
   ) {
     endBefore -= 1
     endAfter -= 1
   }
+
   const older = before.slice(start, endBefore)
   const newer = after.slice(start, endAfter)
   const width = newer.length + 1
@@ -146,39 +189,51 @@ export function changedItems(before, after) {
   for (let row = older.length - 1; row >= 0; row -= 1) {
     for (let col = newer.length - 1; col >= 0; col -= 1) {
       table[row * width + col] =
-        older[row].signature === newer[col].signature
-          ? table[(row + 1) * width + col + 1] + 1
+        required(older[row], 'style entry').signature ===
+        required(newer[col], 'style entry').signature
+          ? required(table[(row + 1) * width + col + 1], 'score') + 1
           : Math.max(
-              table[(row + 1) * width + col],
-              table[row * width + col + 1],
+              required(table[(row + 1) * width + col], 'score'),
+              required(table[row * width + col + 1], 'score'),
             )
     }
   }
+
   const changed = []
   let row = 0
   let col = 0
   while (row < older.length && col < newer.length) {
-    if (older[row].signature === newer[col].signature) {
+    if (
+      required(older[row], 'style entry').signature ===
+      required(newer[col], 'style entry').signature
+    ) {
       row += 1
       col += 1
-    } else if (table[(row + 1) * width + col] >= table[row * width + col + 1]) {
-      changed.push(older[row])
+    } else if (
+      required(table[(row + 1) * width + col], 'score') >=
+      required(table[row * width + col + 1], 'score')
+    ) {
+      changed.push(required(older[row], 'style entry'))
       row += 1
     } else {
-      changed.push(newer[col])
+      changed.push(required(newer[col], 'style entry'))
       col += 1
     }
   }
+
   return [...changed, ...older.slice(row), ...newer.slice(col)]
 }
 
-function itemMayMatch(item, tokens) {
+function itemMayMatch(item: StyleEntry, tokens: ReadonlySet<string>): boolean {
   if (item.global) return true
+
   const parentsMatch = item.parents.every((selectors) =>
     selectors.some((selector) => selectorMayMatch(selector, tokens)),
   )
   if (!parentsMatch) return false
+
   if (!item.selectors.length) return true
+
   return item.selectors.some((selector) =>
     Array.isArray(selector)
       ? selector.some((part) => selectorMayMatch(part, tokens))
@@ -186,14 +241,19 @@ function itemMayMatch(item, tokens) {
   )
 }
 
-export function stylesheetImpact(before, after, dependents) {
+export function stylesheetImpact(
+  before: string,
+  after: string,
+  dependents: ScreenDependencies,
+): StyleImpact | null {
   let changed
   try {
     changed = changedItems(flattenStylesheet(before), flattenStylesheet(after))
   } catch {
     return null
   }
-  const impacted = new Map()
+
+  const impacted = new Map<string, string[]>()
   for (const [key, { tokens }] of dependents) {
     const matches = changed.filter((item) => itemMayMatch(item, tokens))
     if (matches.length) {
@@ -203,5 +263,6 @@ export function stylesheetImpact(before, after, dependents) {
       )
     }
   }
+
   return { impacted, changedRules: changed.length }
 }

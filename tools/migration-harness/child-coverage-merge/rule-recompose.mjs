@@ -17,7 +17,7 @@ export const RULE_TARGETS=Object.freeze([
   'tests/quality/restrict-identifier.mts',
   'tests/quality/test-interaction-policy.mjs',
   'tests/quality/visual/report.mjs',
-  'tests/quality/visual/tooling-graph.mjs',
+  'tests/quality/visual/tooling-graph.mts',
   'work/browser-tests/stable-capture.mjs',
   'tests/quality/visual/workspace.mjs',
   'tests/quality/.storybook/main.mjs',

@@ -15111,11 +15111,18 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/visual/css-impact.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/visual-impact.test.mjs:8 (import); tests/quality/visual/dependency-map.mjs:1 (import); classification evidence, execution proof separate",
+  "tests/quality/visual/css-impact.mts": {
+    "role": "active_tool",
     "owner": "quality",
-    "role": "active_tool"
+    "control": "vitest",
+    "evidence": "Impact CSS, 289 comparaisons PostCSS identiques, 27 cas et 84 assertions identiques, couverture Vitest complète.",
+    "javascriptPredecessor": "tests/quality/visual/css-impact.mjs",
+    "guardedReplay": {
+      "originalSha256": "c2a4a07c1b40997dc35d5a0e2271f129ffde0827b5c43e5dbb50f7156a5758e4",
+      "candidateSha256": "a33910a06902c8da17d73e2cba0e3de4c964025527fd284a22dbbf545cf3a8d3",
+      "tests": 27,
+      "assertionTraceSha256": "2e0ecb50355fd136caa77058082f614e3411375dadf0789342a20dc4cee8a02d"
+    }
   },
   "tests/quality/visual/dependency-map.mjs": {
     "control": "vitest",
@@ -15142,11 +15149,18 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/visual/matrix-report.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/compare-screen-matrix.mjs:13 (import); tests/quality/visual-matrix-report.test.mjs:13 (import); classification evidence, execution proof separate",
+  "tests/quality/visual/matrix-report.mts": {
+    "role": "active_tool",
     "owner": "quality",
-    "role": "active_tool"
+    "control": "vitest",
+    "evidence": "Rapport de comparaison visuelle, 13 cas et 45 assertions identiques, couverture Vitest complète.",
+    "javascriptPredecessor": "tests/quality/visual/matrix-report.mjs",
+    "guardedReplay": {
+      "originalSha256": "4711bf1c4a250fd9caec7959286f2467203c19fe6a5e589d5b797b8c2797b928",
+      "candidateSha256": "64c6c40928baf1c5a3af7cd15c61d60f73cfab0ddd9aba4368320793b89a6e6a",
+      "tests": 13,
+      "assertionTraceSha256": "18c09d470dc79bcc1d5ef531d139166cce3fe2976eafc29607848c915b5acbaf"
+    }
   },
   "tests/quality/visual/planner.mjs": {
     "control": "vitest",
@@ -15172,11 +15186,18 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/visual/tooling-graph.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/visual-impact.test.mjs:14 (import); tests/quality/visual/ci-impact.mjs:19 (import); classification evidence, execution proof separate",
+  "tests/quality/visual/tooling-graph.mts": {
+    "role": "active_tool",
     "owner": "quality",
-    "role": "active_tool"
+    "control": "vitest",
+    "evidence": "Sélection visuelle sur 26 005 chemins identique, 39 cas et 165 assertions identiques, couverture Vitest complète.",
+    "javascriptPredecessor": "tests/quality/visual/tooling-graph.mjs",
+    "guardedReplay": {
+      "originalSha256": "4b1988107e6cad3d64eadcbc4a22e83583f07f58e3f59d0bb85c250feb13671e",
+      "candidateSha256": "ad6733adeb3fb062c1dd5fbc6848a168c456b987c3a2fca82828e47148bfbbc3",
+      "tests": 39,
+      "assertionTraceSha256": "9101b1367132fa50d636ed372674272938584c75b4a9d7e22def4053af2d5d95"
+    }
   },
   "tests/quality/visual/workspace.mjs": {
     "control": "vitest",

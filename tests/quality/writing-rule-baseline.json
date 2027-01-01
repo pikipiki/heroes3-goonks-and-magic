@@ -873,5 +873,10 @@
   "tests/quality/visual/pixel-tolerance.mts curly": 7,
   "tests/quality/written-words.mts goonk/constantNames": 8,
   "tests/quality/written-words.mts curly": 7,
-  "tests/quality/visual/duplicates.mts curly": 9
+  "tests/quality/visual/duplicates.mts curly": 9,
+  "tests/quality/visual/css-impact.mts curly": 11,
+  "tests/quality/visual/css-impact.mts goonk/constantNames": 1,
+  "tests/quality/visual/matrix-report.mts curly": 5,
+  "tests/quality/visual/tooling-graph.mts goonk/constantNames": 2,
+  "tests/quality/visual/tooling-graph.mts curly": 13
 }

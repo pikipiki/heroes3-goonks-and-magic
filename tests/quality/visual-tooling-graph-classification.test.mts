@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { classifyTooling } from './visual/tooling-graph.mjs'
+import { classifyTooling } from './visual/tooling-graph.mts'
 
 type ToolingIndex = {
   full: Set<string>

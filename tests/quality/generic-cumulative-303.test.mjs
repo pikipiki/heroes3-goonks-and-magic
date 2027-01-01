@@ -12,7 +12,7 @@ import {
   requiredTokens,
   selectorMayMatch,
   stylesheetImpact,
-} from './visual/css-impact.mjs'
+} from './visual/css-impact.mts'
 
 const dependents = new Map([
   ['first', { tokens: new Set(['class:panel', 'tag:section', 'class:item']) }],

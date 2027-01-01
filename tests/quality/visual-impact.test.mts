@@ -5,13 +5,13 @@ import {
   requiredTokens,
   selectorMayMatch,
   stylesheetImpact,
-} from './visual/css-impact.mjs'
+} from './visual/css-impact.mts'
 import {
   analyzeImpact,
   buildDependencyMap,
   openDependencyMap,
 } from './visual/dependency-map.mjs'
-import { classifyTooling } from './visual/tooling-graph.mjs'
+import { classifyTooling } from './visual/tooling-graph.mts'
 
 import type { ToolingIndex } from './visual/tooling-graph.d.mts'
 

@@ -11,6 +11,8 @@ export interface MatrixComparisonOptions {
   readonly recaptureReference: RecaptureScreens
 }
 
-export function reportMatrixComparison(
-  options: MatrixComparisonOptions,
-): Promise<0 | 1>
+export interface ComparisonFolders {
+  readonly freshReference: string
+  readonly actual: string
+  readonly differences: string
+}

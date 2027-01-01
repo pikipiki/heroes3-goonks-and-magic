@@ -1,5 +1,5 @@
-import { stylesheetImpact } from './css-impact.mjs'
-import { classifyTooling, externalInputs } from './tooling-graph.mjs'
+import { stylesheetImpact } from './css-impact.mts'
+import { classifyTooling, externalInputs } from './tooling-graph.mts'
 
 export const visualPath =
   /^(web\/|generated\/web\/|src\/|work\/browser-tests\/|tests\/quality\/|scripts\/build-ui|package(-lock)?\.json$|pnpm-(lock|workspace)\.yaml$|\.github\/workflows\/pages\.yml$)/

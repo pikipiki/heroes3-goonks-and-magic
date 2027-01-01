@@ -6,7 +6,7 @@ import {
   parseImageName,
 } from './visual/dependency-map.mjs'
 
-import type { ToolingIndex } from './visual/tooling-graph.mjs'
+import type { ToolingIndex } from './visual/tooling-graph.mts'
 
 const inventory = { fixture: ['one', 'two'] }
 

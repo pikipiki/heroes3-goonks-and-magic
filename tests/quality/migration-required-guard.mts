@@ -3,7 +3,10 @@ import {
   GUARDED_BROWSER_FILES,
   commandEdits,
 } from './migration-browser-guards.mts'
-import { PIXEL_TOLERANCE, REPLAYED_TOOLS } from './migration-replay-scope.mts'
+import {
+  REPLAYED_TOOLS,
+  REPLAYED_VISUAL_TOOLS,
+} from './migration-replay-scope.mts'
 import {
   checksFileIdentity,
   checksIndexedSum,
@@ -178,8 +181,8 @@ function requiredValueEdits(
   }
 
   const rootScopedGuard = replayedScriptTool || rootNodeTest
-  const localSource =
-    target === PIXEL_TOLERANCE ? VISUAL_REQUIRED_VALUE : REQUIRED_VALUE
+  const visual = REPLAYED_VISUAL_TOOLS.has(target)
+  const localSource = visual ? VISUAL_REQUIRED_VALUE : REQUIRED_VALUE
   const expectedSource = rootScopedGuard ? ROOT_REQUIRED_VALUE : localSource
   const imports = requiredImports(proposed, expectedSource)
   const [binding] = imports

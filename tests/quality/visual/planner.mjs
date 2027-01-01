@@ -24,7 +24,7 @@ import {
   screenInventory,
   suiteFormats,
 } from './matrix-plan.mjs'
-import { caseModuleSuites, toolingIndex } from './tooling-graph.mjs'
+import { caseModuleSuites, toolingIndex } from './tooling-graph.mts'
 import {
   cacheRoot,
   captureFingerprint,
