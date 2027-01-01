@@ -81,3 +81,31 @@ test('rechecks diagnostics from the actual compiler before handing off drafts', 
   expect(files.get(path)).toBe(source)
   expect(nativeDrafts(files, options, project, new Map(), root).size).toBe(0)
 })
+
+test('checks the wait contract per file and rejects new callback errors', () => {
+  const root = resolve(import.meta.dirname, '../..')
+  const valid = resolve(root, TARGET)
+  const invalid = resolve(root, 'work/browser-tests/invalid-native-e2e.mts')
+  const source = [
+    "import { chromium } from 'playwright-core'",
+    'const page = await (await chromium.launch()).newPage()',
+    'const wait = (predicate, argument) => page.waitForFunction(predicate, argument, {timeout: 90000})',
+    'await wait(() => true)',
+    'await wait(({width}) => width > 1, {width: 2})',
+  ].join('\n')
+  const mismatch = source.replace('{width: 2}', '{height: 2}')
+  const files = new Map([
+    [valid, source],
+    [invalid, mismatch],
+  ])
+  const options = compilerOptions()
+  const project = virtualProject(files, options)
+  const errors = compilerDiagnostics(project)
+
+  const drafts = nativeDrafts(files, options, project, errors, root)
+
+  expect(drafts.get(valid)?.source).toContain('wait: NativeWait')
+  expect(drafts.get(valid)?.diagnostics).toEqual([])
+  expect(drafts.has(invalid)).toBe(false)
+  expect(files.get(invalid)).toBe(mismatch)
+})

@@ -1,6 +1,7 @@
 import { relative } from 'node:path'
 import typescript from 'typescript'
 
+import { nativeWaitDraft } from './deepseek-native-waits.mts'
 import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
 import {
   compilerDiagnostics,
@@ -15,6 +16,7 @@ const CALLBACK =
   /^(?:wait|(?:page|activePage|p)\.(?:evaluate|waitForFunction))$/u
 const GUARD =
   "if (goonkMobileState === undefined) { throw new Error('Missing goonkMobileState') }"
+const WAIT_DIAGNOSTIC = /^TS(?:2554|7006|7031): /u
 const OPTIONAL_STATE = "TS18048: 'goonkMobileState' is possibly 'undefined'."
 
 function readsStateFirst(expression: Expression): boolean {
@@ -103,6 +105,7 @@ function messages(diagnostics: readonly string[]): string[] {
 export function improvesState(
   before: readonly string[],
   after: readonly string[],
+  withWait = false,
 ): boolean {
   const remaining = messages(before)
   for (const message of messages(after)) {
@@ -114,10 +117,62 @@ export function improvesState(
     remaining.splice(position, 1)
   }
 
-  return (
-    remaining.length > 0 &&
-    remaining.every((message) => message === OPTIONAL_STATE)
+  const expected = remaining.every(
+    (message) =>
+      message === OPTIONAL_STATE || (withWait && WAIT_DIAGNOSTIC.test(message)),
   )
+
+  return remaining.length > 0 && expected
+}
+
+function verifiedDrafts(
+  files: ReadonlyMap<string, string>,
+  drafts: Map<string, string>,
+  options: CompilerOptions,
+  errors: ReadonlyMap<string, readonly string[]>,
+  withWait: boolean,
+): Map<string, { source: string; diagnostics: readonly string[] }> {
+  const results = new Map<
+    string,
+    { source: string; diagnostics: readonly string[] }
+  >()
+  while (drafts.size) {
+    const project = virtualProject(new Map([...files, ...drafts]), options)
+    const checked = compilerDiagnostics(project)
+    const previous = drafts.size
+    results.clear()
+    for (const [path, source] of drafts) {
+      const baseline = errors.get(path) ?? []
+      const diagnostics = checked.get(path) ?? []
+      if (!improvesState(baseline, diagnostics, withWait)) {
+        drafts.delete(path)
+        continue
+      }
+
+      results.set(path, { source, diagnostics })
+    }
+
+    if (previous !== drafts.size) {
+      continue
+    }
+
+    const paths = new Set([...checked.keys(), ...errors.keys()])
+    for (const path of paths) {
+      if (drafts.has(path)) {
+        continue
+      }
+
+      const baseline = JSON.stringify(errors.get(path) ?? [])
+      const diagnostics = JSON.stringify(checked.get(path) ?? [])
+      if (baseline !== diagnostics) {
+        return new Map()
+      }
+    }
+
+    return results
+  }
+
+  return new Map()
 }
 
 export function nativeDrafts(
@@ -143,34 +198,31 @@ export function nativeDrafts(
     }
   }
 
-  if (!drafts.size) {
-    return new Map()
+  const guarded = verifiedDrafts(files, drafts, options, errors, false)
+  const sources = new Map(files)
+  const residual = new Map(errors)
+  for (const [path, entry] of guarded) {
+    sources.set(path, entry.source)
+    residual.set(path, entry.diagnostics)
   }
 
-  const project = virtualProject(new Map([...files, ...drafts]), options)
-  const checked = compilerDiagnostics(project)
-  const results = new Map<
-    string,
-    { source: string; diagnostics: readonly string[] }
-  >()
-  for (const path of new Set([...checked.keys(), ...errors.keys()])) {
-    const baseline = errors.get(path) ?? []
-    const diagnostics = checked.get(path) ?? []
-    const source = drafts.get(path)
-    if (source === undefined) {
-      if (JSON.stringify(baseline) !== JSON.stringify(diagnostics)) {
-        return new Map()
-      }
-
+  const waits = new Map<string, string>()
+  for (const [path, source] of sources) {
+    const target = relative(root, path)
+    const proposal = nativeWaitDraft(source, target)
+    const original = files.get(path)
+    if (proposal === source || original === undefined) {
       continue
     }
 
-    if (!improvesState(baseline, diagnostics)) {
-      return new Map()
+    if (!guardedMigrationDifference(original, proposal, target)) {
+      waits.set(path, proposal)
     }
-
-    results.set(path, { source, diagnostics })
   }
 
-  return results
+  const typed = verifiedDrafts(sources, waits, options, residual, true)
+
+  const combined = [...guarded, ...typed]
+
+  return new Map(combined)
 }

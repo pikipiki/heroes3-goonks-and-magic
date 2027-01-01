@@ -28291,5 +28291,16 @@
     "evidence": "Vitest vérifie les lectures facultatives, les assertions et les diagnostics résiduels.",
     "owner": "quality",
     "role": "active_test"
+  },
+  "tests/quality/deepseek-native-waits.mts": {
+    "control": "native",
+    "evidence": "Contrats Playwright des brouillons natifs, avec validation de l’arbre exécutable et des diagnostics TypeScript.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/deepseek-native-waits.test.mts": {
+    "evidence": "Vitest contrôle les signatures de rappel et le rejet des valeurs manquantes.",
+    "owner": "quality",
+    "role": "active_test"
   }
 }

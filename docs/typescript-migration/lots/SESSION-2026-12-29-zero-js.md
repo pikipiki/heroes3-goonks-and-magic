@@ -1,5 +1,32 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 1er janvier 2027 — P08 et P09, signatures Playwright avant génération
+
+Sur la branche de reprise depuis `a1e390f6a`, le préparateur reconnaît
+13 des 29 tests natifs JavaScript actifs. Il type les fonctions d’attente
+sans changer leur exécution. Le compilateur réexamine chaque proposition
+et écarte celles qui créent un diagnostic. Le contrat commun est dans
+`work/browser-tests/native-wait.types.mts`.
+
+- Rejeu hors ligne des 15 fichiers encore actifs du pilote. Sur 1 008
+  diagnostics initiaux, il en restait 824 après les gardes et il en reste
+  747 après le typage des attentes. Huit fichiers progressent. Les 11
+  brouillons simulés passent le contrôle de préservation du code mais
+  ne sont pas des conversions validées.
+- TypeScript strict, lint indexé, formatage, signaux navigateur et inventaire
+  verts. 599 tests réussis dans 39 fichiers. Graphify signale une lecture
+  partielle des surcharges de NativeWait, validées par TypeScript.
+- Aucun envoi. DeepSeek reste suspendu à 1/20, seuil 10/20. Le pilote
+  local vérifie hors ligne 65 536 jetons, puis 131 072 uniquement en cas
+  de troncature. Ne pas rejouer les envois précédents.
+
+G0 reste à 497, les 29 conversions locales attendent la publication
+groupée. Les 1 063 fichiers gelés restent intacts. Continuer les contrats
+des tests actifs, notamment les erreurs Playwright. Garder les seuils,
+le précontrôle et la qualification du même commit puis Pages et Safari.
+Seules les références de couverture de pages.yml peuvent changer.
+Aucun déploiement du serveur du relais.
+
 ## 1er janvier 2027 — P08 et P09, châteaux et configuration Storybook
 
 Depuis `129cf1253`, deux conversions supplémentaires. G0 local compte
