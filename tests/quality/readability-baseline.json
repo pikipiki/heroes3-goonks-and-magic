@@ -2068,7 +2068,7 @@
   "work/browser-tests/wog-emerald-leaf-additivity174-native-e2e.mjs goonk/plainReturnedObjects": 2,
   "work/browser-tests/wog-emerald-leaf-battle174-native-e2e.mjs goonk/namedConditions": 6,
   "work/browser-tests/wog-emerald-leaf-battle174-native-e2e.mjs goonk/plainReturnedObjects": 2,
-  "work/browser-tests/wog-enhanced-scouting-cases.mjs goonk/plainReturnedObjects": 1,
+  "work/browser-tests/wog-enhanced-scouting-cases.mts goonk/plainReturnedObjects": 1,
   "work/browser-tests/wog-enhanced-secondary-adventure-cases.mjs goonk/namedConditions": 2,
   "work/browser-tests/wog-era3-quick-scope-cases.mjs goonk/namedConditions": 1,
   "work/browser-tests/wog-era3-quick-scope-cases.mjs no-implicit-coercion": 2,

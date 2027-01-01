@@ -17916,10 +17916,17 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/wog-enhanced-scouting-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:905 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-enhanced-scouting-cases.mts": {
+    "evidence": "WoG sous Chromium, même moteur, rapport identique et 4 assertions Node dans le même ordre. Source au pas 27, gain de 20 points de mana et aucune découverte lorsque la règle est désactivée.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-enhanced-scouting-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "20c25db43dffdf89920111d54a2f68d2b8bb296dd3a7bf6fb6379df7fbe790d5",
+      "candidateSha256": "1f61d8fa5ca152bcb5957921214b42025784e8531a2b82b0c1a3965696776d95",
+      "tests": 1,
+      "assertionTraceSha256": "bb2ea543bcdba1a5a4cdd23f4c132c74d6337b047ff8c15d2261e44370a65d1d"
+    }
   },
   "work/browser-tests/wog-enhanced-secondary-adventure-cases.mjs": {
     "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:919 (import); classification evidence, execution proof separate",
@@ -18052,10 +18059,17 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/wog-henchman-magic-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1096 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-henchman-magic-cases.mts": {
+    "evidence": "WoG sous Chromium, même moteur, rapport identique et 7 assertions Node dans le même ordre. Compagnon archange, bonus de 0 puis 3 sorts. Deux exécutions JS donnent 5 contre 2 puis 4 contre 1, ce dernier rapport identique au TS. Trace complète du premier JS comparée au TS.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-henchman-magic-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "ed9427c3692f959745b07d25c3bcef63718df577032d9058e4e23f3bf453613b",
+      "candidateSha256": "7b3de39813936ab7c1af7898c1e4315a73a309453bef64c0974014fb5f0385ef",
+      "tests": 1,
+      "assertionTraceSha256": "5ca72fea8c2345614d80c1699a628b8ca56d52e4d962df681583547484612c79"
+    }
   },
   "work/browser-tests/wog-henchman-spell-damage-cases.mjs": {
     "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1104 (import); classification evidence, execution proof separate",
@@ -28943,5 +28957,16 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Vitest, neuf cas de contrôle de la réponse HTTP, de son origine et de son usage."
+  },
+  "tests/quality/migration-named-orders.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "native",
+    "evidence": "Nomme les ordres numériques des scénarios WoG depuis le catalogue moteur et vérifie le résultat après conversion."
+  },
+  "tests/quality/migration-named-orders.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest, 12 cas de préparation et de fidélité des ordres WoG."
   }
 }

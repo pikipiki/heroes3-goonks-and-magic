@@ -870,7 +870,7 @@ try{
    save:async()=>[...await readCompletedNativeSave(page,command,{tag:966})]});
  }
  if (process.env.CASES === 'enhanced-scouting') {
-  const {testEnhancedScouting} = await import('./wog-enhanced-scouting-cases.mjs');
+  const {testEnhancedScouting} = await import('./wog-enhanced-scouting-cases.mts');
   await testEnhancedScouting({boot, state, command, wait, approachEnemy, page: () => page, report});
  }
  if (['enhanced-secondary-magic', 'enhanced-eagle-eye-creature'].includes(process.env.CASES)) {
@@ -1061,7 +1061,7 @@ try{
   await testCommanderArtifacts({boot, sheet, state, command, wait, page: () => page, report});
  }
  if (process.env.CASES === 'henchman-magic') {
-  const { testHenchmanExtraCasts } = await import('./wog-henchman-magic-cases.mjs');
+  const { testHenchmanExtraCasts } = await import('./wog-henchman-magic-cases.mts');
   await testHenchmanExtraCasts({boot, sheet, state, startBattle, command, wait, page: () => page, report});
  }
  if (process.env.CASES === 'henchman-loss') {

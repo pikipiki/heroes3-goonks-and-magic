@@ -11,6 +11,7 @@ import {
   prepareBrowserDrafts,
   prepareTestReads,
 } from './deepseek-mechanical-hints.mts'
+import { namedOrderDraft } from './migration-named-orders.mts'
 import { inferVitestCaseTypes } from './infer-mechanical-test-cases.mts'
 import {
   compilerDiagnostics,
@@ -157,6 +158,13 @@ async function prepareGroup(
   if (drafts) {
     const context = { options, roots: project.getRootFileNames() }
     await prepareTestReads(typed, context, ROOT, errors, drafts)
+    for (const [path, original] of typed) {
+      const current = drafts.get(path)?.source ?? original
+      const source = namedOrderDraft(current, relative(ROOT, path))
+      if (source !== current) {
+        drafts.set(path, { source, diagnostics: errors.get(path) ?? [] })
+      }
+    }
   }
 
   const baseline = withConsumerDiagnostics(errors, consumers)

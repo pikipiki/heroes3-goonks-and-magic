@@ -11,7 +11,10 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { afterEach, beforeEach, expect, it } from 'vitest'
-import { copyRequiredValueForFixture } from './git-rename-test-fixtures.mts'
+import {
+  copyEngineOrders,
+  copyRequiredValueForFixture,
+} from './git-rename-test-fixtures.mts'
 
 const checkout = fileURLToPath(new URL('../..', import.meta.url))
 let fixtureRoot
@@ -40,6 +43,7 @@ beforeEach(() => {
   command('init', '-q')
 
   copyRequiredValueForFixture(checkout, fixtureRoot)
+  copyEngineOrders(checkout, fixtureRoot)
 
   const quality = 'tests/quality'
 
@@ -63,6 +67,7 @@ beforeEach(() => {
     quality + '/migration-narrowing-guards.mts',
     quality + '/migration-native-probe.mts',
     quality + '/migration-http-response.mts',
+    quality + '/migration-named-orders.mts',
     quality + '/migration-scenarios.mts',
     quality + '/migration-guard-aliases.mts',
     quality + '/migration-guard-imports.mts',

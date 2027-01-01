@@ -4,6 +4,35 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 1er janvier 2027 — P08 et P09, ordres des scénarios WoG
+
+78 conversions reconnues depuis `394fa3f15`, hors production. G0 conserve
+448 fichiers (354 tests, 50 outils, 34 sources, 10 prototypes). Les 1 063
+chemins gelés restent intacts.
+
+Le préparateur nomme les ordres numériques de command depuis orderCodes
+dans les scénarios WoG. Les 147 appels repérés dans 29 fichiers actifs ont
+une correspondance. Le vérificateur recalcule la transformation attendue
+depuis le JavaScript. Douze cas ciblés et couverture V8 complète du module.
+Deux conversions locales utilisent les contrats communs et ces ordres.
+Sous Chromium, même moteur, mêmes 7 et 4 assertions dans le même ordre.
+Le bonus du compagnon est de 0 puis 3 sorts. L’original donne 5 contre 2
+puis 4 contre 1 à la seconde exécution, comme le TypeScript. La comparaison
+des sept assertions utilise le premier original instrumenté. Le second
+rejeu JS par chargeur ne trace que l’assertion du parent et sert uniquement
+à comparer les rapports. En exploration, même source au pas 27 et gain de
+20 points de mana, aucune découverte quand la règle est désactivée.
+
+TypeScript UI et qualité, lint, format, signaux navigateur, inventaire,
+679 tests ciblés et cinq tests du hook validés.
+Aucun nouvel envoi. A et B restent à 1/20. Les 16 obstacles indépendants
+du typage constatés après le pilote imposent le filtrage avant envoi.
+Réserver DeepSeek aux annotations des fichiers presque terminés après
+succès du JS et du précontrôle. Continuer les contrats WoG et pathTurns.
+Pas de grandes vagues avant 10/20. Grouper 150 à 200 conversions avant
+qualification, Pages puis Safari. Seules les références de couverture
+dans pages.yml sont autorisées. Aucun déploiement du serveur du relais.
+
 ## 1er janvier 2027 — P08 et P09, serveur local et préparation DeepSeek
 
 G0 conserve 450 fichiers (356 tests, 50 outils, 34 sources, 10 prototypes).

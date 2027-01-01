@@ -13,6 +13,7 @@ export const LINT_FIXTURE_SOURCES = [
   'migration-narrowing-guards.mts',
   'migration-native-probe.mts',
   'migration-http-response.mts',
+  'migration-named-orders.mts',
   'migration-scenarios.mts',
   'migration-guard-aliases.mts',
   'migration-guard-imports.mts',
@@ -80,4 +81,12 @@ export function copyRequiredValueForFixture(
 
   mkdirSync(dirname(destination), { recursive: true })
   copyFileSync(join(checkout, REQUIRED_VALUE), destination)
+}
+
+export function copyEngineOrders(checkout: string, fixtureRoot: string): void {
+  const relative = 'src/browser/engine/order-codes.mts'
+  const destination = join(fixtureRoot, relative)
+
+  mkdirSync(dirname(destination), { recursive: true })
+  copyFileSync(join(checkout, relative), destination)
 }

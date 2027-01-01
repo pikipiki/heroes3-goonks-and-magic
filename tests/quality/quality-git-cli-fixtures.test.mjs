@@ -13,6 +13,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { expect, test } from 'vitest'
 import {
+  copyEngineOrders,
   copyRequiredValueForFixture,
   linkFixtureDependencies,
   LINT_FIXTURE_SOURCES,
@@ -63,6 +64,7 @@ function withFixture(sourcePaths, run) {
     })
 
     copyRequiredValueForFixture(sourceRoot, root, sourcePaths === cssSources)
+    copyEngineOrders(sourceRoot, root)
 
     linkFixtureDependencies(sourceRoot, root)
 

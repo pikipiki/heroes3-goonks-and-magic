@@ -15,6 +15,7 @@ import {
 } from './migration-guard-blocks.mts'
 
 import { httpResponseLayout } from './migration-http-response.mts'
+import { namedOrderDraft } from './migration-named-orders.mts'
 import { nativeProbeLayout } from './migration-native-probe.mts'
 import { checksRetryObservation } from './migration-reload-guard.mts'
 import { additionalRequiredGuardEdits } from './migration-required-guard.mts'
@@ -222,6 +223,10 @@ function guardNodes(tree: SourceFile, target: string): IfStatement[] {
 
 const printer = typescript.createPrinter({ removeComments: true })
 
+function printGuard(guard: IfStatement, tree: SourceFile): string {
+  return printer.printNode(typescript.EmitHint.Unspecified, guard, tree)
+}
+
 function parseSource(source: string): SourceFile {
   return typescript.createSourceFile(
     'guarded-migration.mts',
@@ -252,7 +257,8 @@ export function guardedMigrationDifference(
   after: string,
   target = '',
 ): string | undefined {
-  const probe = nativeProbeLayout(initial, target, after)
+  const named = namedOrderDraft(initial, target, after)
+  const probe = nativeProbeLayout(named, target, after)
   const before = httpResponseLayout(probe, target, after)
   const originalDifference = erasedModuleDifference(before, after)
   if (!originalDifference) {
@@ -261,7 +267,7 @@ export function guardedMigrationDifference(
 
   const original = parseSource(before)
   const priorGuards = guardNodes(original, target).map((guard) =>
-    printer.printNode(typescript.EmitHint.Unspecified, guard, original),
+    printGuard(guard, original),
   )
   const withoutSharedGuards = removeSharedGuards(original, after, target)
   if (withoutSharedGuards === undefined) {
@@ -269,15 +275,9 @@ export function guardedMigrationDifference(
   }
 
   const proposed = parseSource(withoutSharedGuards)
-  const newGuards = guardNodes(proposed, target).filter((guard) => {
-    const source = printer.printNode(
-      typescript.EmitHint.Unspecified,
-      guard,
-      proposed,
-    )
-
-    return !priorGuards.includes(source)
-  })
+  const newGuards = guardNodes(proposed, target).filter(
+    (guard) => !priorGuards.includes(printGuard(guard, proposed)),
+  )
   const selected = new Set(newGuards)
   const restored = new Set<typescript.Block>()
   const edits = newGuards.flatMap((guard) => {

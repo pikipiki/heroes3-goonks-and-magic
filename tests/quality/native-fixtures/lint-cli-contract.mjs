@@ -2,7 +2,10 @@ import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { copyFileSync, mkdirSync, symlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { LINT_FIXTURE_SOURCES } from '../git-rename-test-fixtures.mts'
+import {
+  copyEngineOrders,
+  LINT_FIXTURE_SOURCES,
+} from '../git-rename-test-fixtures.mts'
 
 const [workspace, rawDir] = process.argv.slice(2)
 const fixture = join(rawDir, 'checkout')
@@ -70,6 +73,7 @@ function run({ base, status, match, extra = [], loader }) {
 
 function setup() {
   mkdirSync(join(fixture, quality), { recursive: true })
+  copyEngineOrders(workspace, fixture)
   mkdirSync(join(fixture, 'web'))
   for (const file of ['lint.mjs', ...LINT_FIXTURE_SOURCES]) {
     copyFileSync(join(workspace, quality, file), join(fixture, quality, file))
