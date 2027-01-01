@@ -16423,7 +16423,7 @@
     "role": "removed"
   },
   "work/browser-tests/henchman-banner-transfer.mjs": {
-    "evidence": "work/browser-tests/qualify-henchman-banner.mjs (import); classification evidence, execution proof separate",
+    "evidence": "work/browser-tests/qualify-henchman-banner.mts (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -17243,10 +17243,17 @@
       "assertionTraceSha256": "585827ce64b76cdb80abeb4782bee5bf80c2f86a2db7bb9abd34b59b7e30cfb4"
     }
   },
-  "work/browser-tests/qualify-henchman-banner.mjs": {
-    "evidence": "docs/typescript-migration/g2-proofs.json (witness script); classification evidence, execution proof separate",
+  "work/browser-tests/qualify-henchman-banner.mts": {
+    "evidence": "G2 companion-banner via build:ui. Un scénario natif, 10 assertions du lanceur et 11 du parcours. Les deux PNG et les résultats sont identiques.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/qualify-henchman-banner.mjs",
+    "guardedReplay": {
+      "originalSha256": "78bf5d83572d694c8345a53ee4c2c792f1d55c47e3d0dee3908c7973e1205758",
+      "candidateSha256": "8346ccf1cc12c7f5d8c31fe2882ef7cd279a5cd82083033140cada5c7ce4ea5c",
+      "tests": 1,
+      "assertionTraceSha256": "d428417ab5c2bd4ba84f462a8c2107b3c54a4aeeef58e9ad70e016b180904a04"
+    }
   },
   "work/browser-tests/qualify-hosting-mobile.mjs": {
     "evidence": "docs/typescript-migration/g2-proofs.json (witness script); classification evidence, execution proof separate",
@@ -28366,5 +28373,22 @@
     "evidence": "Gardes des appels directs du moteur dans les brouillons de tests natifs, avec comparaison structurelle et recompilation.",
     "owner": "quality",
     "role": "active_tool"
+  },
+  "tests/henchman-sheet.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "javascriptPredecessor": "tests/henchman-sheet.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "57468c8f09b7dfab41178b74c828ea53bb4973f55e56155e6652cfecd0327a7a",
+      "candidateSha256": "b2d99ba2904d7cf684b811f182a9870c4e89362ecc546c50db08c6c6a64a41ed",
+      "assertionTraceSha256": "f6804f455729400b8be4577fba532387bab45449b2f34987912cbc1908ddd860",
+      "tests": 4
+    }
+  },
+  "tests/henchman-sheet.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Fichier migré vers tests/henchman-sheet.test.mts avec les mêmes cas."
   }
 }

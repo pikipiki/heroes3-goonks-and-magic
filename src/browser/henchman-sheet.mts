@@ -6,7 +6,7 @@ import type {
   Henchman,
   HenchmanCandidate,
   HenchmanSheetOptions,
-  HenchmanUnit,
+  SheetUnit,
   SheetView,
 } from './henchman-sheet.types.mjs'
 import type { MessageKey } from '../i18n/messages.js'
@@ -59,11 +59,11 @@ function companionButton(
   return button
 }
 
-function hasBanner({ bannerStyle }: Henchman): boolean {
+function hasBanner({ bannerStyle }: Henchman<SheetUnit>): boolean {
   return bannerStyle !== undefined && bannerStyle >= 0
 }
 
-function statsSource(unit: HenchmanUnit): HTMLDListElement {
+function statsSource(unit: SheetUnit): HTMLDListElement {
   const stats = document.createElement('dl')
   stats.className = 'creature-stats'
   const entries = [
@@ -82,11 +82,11 @@ function statsSource(unit: HenchmanUnit): HTMLDListElement {
   return stats
 }
 
-function companionActions({
+function companionActions<Unit extends SheetUnit>({
   state,
   isHeld,
   isWaiting,
-}: SheetView): HTMLElement {
+}: SheetView<Unit>): HTMLElement {
   const actions = document.createElement('div')
   actions.className = 'henchman-actions'
   const locked = isWaiting || isHeld
@@ -114,7 +114,7 @@ function companionActions({
   return actions
 }
 
-function companionNotes(state: Henchman): HTMLParagraphElement[] {
+function companionNotes(state: Henchman<SheetUnit>): HTMLParagraphElement[] {
   const notes: HTMLParagraphElement[] = []
   if (state.bannerEnabled && hasBanner(state)) {
     notes.push(textSource('p', companionText('henchman.bannerLoss')))
@@ -130,10 +130,10 @@ function companionNotes(state: Henchman): HTMLParagraphElement[] {
   return notes
 }
 
-function appendCompanion(
+function appendCompanion<Unit extends SheetUnit>(
   contents: HTMLElement,
-  view: SheetView,
-  unit: HenchmanUnit,
+  view: SheetView<Unit>,
+  unit: Unit,
 ): void {
   const { state, portrait } = view
   const portraitNode = portrait(unit)
@@ -161,11 +161,11 @@ function appendCompanion(
   )
 }
 
-function equippedBannerSources({
+function equippedBannerSources<Unit extends SheetUnit>({
   state,
   isHeld,
   isWaiting,
-}: SheetView): HTMLElement[] {
+}: SheetView<Unit>): HTMLElement[] {
   const locked = isWaiting || isHeld
   const { bannerStyle } = state
   const choices = document.createElement('div')
@@ -199,7 +199,9 @@ function equippedBannerSources({
   return [textSource('p', `${label} : ${name}`), choices, returnButton]
 }
 
-function bannerSource(view: SheetView): HTMLElement {
+function bannerSource<Unit extends SheetUnit>(
+  view: SheetView<Unit>,
+): HTMLElement {
   const { state, isHeld, isWaiting } = view
   const section = document.createElement('section')
   section.className = 'hero-secondary'
@@ -230,9 +232,9 @@ function bannerSource(view: SheetView): HTMLElement {
   return section
 }
 
-function candidateSource(
-  candidate: HenchmanCandidate,
-  { portrait, isHeld, isWaiting }: SheetView,
+function candidateSource<Unit extends SheetUnit>(
+  candidate: HenchmanCandidate<Unit>,
+  { portrait, isHeld, isWaiting }: SheetView<Unit>,
 ): HTMLButtonElement {
   const locked = isWaiting || isHeld
   const button = companionButton(
@@ -252,7 +254,9 @@ function candidateSource(
   return button
 }
 
-function choiceSource(view: SheetView): HTMLElement {
+function choiceSource<Unit extends SheetUnit>(
+  view: SheetView<Unit>,
+): HTMLElement {
   const { state } = view
   const { replacementLossPercent: loss } = state
   const section = document.createElement('section')
@@ -282,13 +286,13 @@ function choiceSource(view: SheetView): HTMLElement {
   return section
 }
 
-export function henchmanSheetSource(
-  hero: { readonly henchman?: Henchman; readonly picked?: unknown },
+export function henchmanSheetSource<Unit extends SheetUnit>(
+  hero: { readonly henchman?: Henchman<Unit>; readonly picked?: unknown },
   {
     portrait = () => null,
     canAct = false,
     pending = false,
-  }: HenchmanSheetOptions = {},
+  }: HenchmanSheetOptions<Unit> = {},
 ): HTMLElement | null {
   const { henchman: state } = hero
   if (!state) {

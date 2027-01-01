@@ -5,6 +5,14 @@ import { readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
 const [workspace, , output] = process.argv.slice(2)
+if (workspace === undefined) {
+  throw new Error('Missing workspace')
+}
+
+if (output === undefined) {
+  throw new Error('Missing output')
+}
+
 const directory = path.join(workspace, 'work/browser-tests')
 const source = 'wog-henchmen-native-e2e.mjs'
 const original = await readFile(path.join(directory, source), 'utf8')
@@ -37,21 +45,65 @@ try {
 } finally {
   await rm(temporary, { force: true })
 }
-const result = JSON.parse(
+
+const result: unknown = JSON.parse(
   await readFile(path.join(output, 'result.json'), 'utf8'),
 )
+if (typeof result !== 'object' || result === null) {
+  throw new Error('Invalid result')
+}
+
+if (!('passed' in result) || !('errors' in result)) {
+  throw new Error('Missing test outcome')
+}
+
 assert(result.passed)
 assert.deepEqual(result.errors, [])
+if (!('banner' in result) || typeof result.banner !== 'object') {
+  throw new Error('Missing banner')
+}
+
+if (result.banner === null) {
+  throw new Error('Empty banner')
+}
+
+if (
+  !('command' in result.banner) ||
+  typeof result.banner.command !== 'object'
+) {
+  throw new Error('Missing banner command')
+}
+
+if (result.banner.command === null) {
+  throw new Error('Empty command')
+}
+
+if (!('0' in result.banner.command) || !('2' in result.banner.command)) {
+  throw new Error('Incomplete banner command')
+}
+
 assert.equal(result.banner.command[0], 112)
 assert.equal(result.banner.command[2], 6)
+if (!('after' in result.banner) || typeof result.banner.after !== 'object') {
+  throw new Error('Missing banner state')
+}
+
+if (result.banner.after === null || !('style' in result.banner.after)) {
+  throw new Error('Missing banner style')
+}
+
 assert.equal(result.banner.after.style, 0)
-const digest = (bytes) => createHash('sha256').update(bytes).digest('hex')
-const hashes = {}
+
+const digest = (bytes: string | Buffer): string =>
+  createHash('sha256').update(bytes).digest('hex')
+
+const hashes: Record<string, string> = {}
 for (const name of ['before-transfer.png', 'after-native-ack.png']) {
   const image = await readFile(path.join(output, name))
   assert(image.length > 0)
   hashes[name] = digest(image)
 }
+
 hashes[source] = digest(original)
 await writeFile(
   path.join(output, 'witness.json'),

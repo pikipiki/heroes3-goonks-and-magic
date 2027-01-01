@@ -4,6 +4,40 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 1er janvier 2027 — P08 et P09, compagnon et transfert de bannière
+
+Après `201dc476d`, passage de qualify-henchman-banner et du test Node
+henchman-sheet en TypeScript. Le build conserve le chemin de lancement
+G2. Les données lues par la fiche sont distinctes du contrat du portrait,
+qui exige toujours un identifiant. Le module produit reste identique
+octet par octet. Les deux chemins de preuve du joueur ont été actualisés,
+ainsi que six références périmées vers quatre tests DOM précédents.
+Utiliser transferMechanicalTestMetadata pour les prochains renommages
+et inclure player-journeys dans les contrôles du lot.
+
+- Moteur natif Chromium, paquet contrôlé sur 11 339 fichiers. Le témoin
+  JavaScript, le port direct et son ancien point d’entrée via build:ui
+  donnent 10 assertions du lanceur et 11 du parcours, deux PNG et les
+  mêmes rapports JSON. Le scénario de transfert réussit sans erreur.
+- Fiche Node, quatre cas et 20 assertions identiques après effacement
+  des types. Les dix cas Vitest de la fiche et de ses onglets couvrent
+  132 lignes, 132 instructions, 17 fonctions et 72 branches sur autant
+  de possibles. Un portrait sans identifiant est refusé à la compilation.
+- Typage strict des trois projets, build:ui, génération, lint indexé,
+  formatage, signaux, commentaires et inventaire vérifiés. 829 tests réussis dans 71 suites en série après un SIGABRT du processus
+  npm dans la fixture de couverture lors du passage concurrent.
+  Les 1 063 chemins gelés restent intacts.
+- 37 conversions contrôlées depuis `394fa3f15` sur le relais. Il reste
+  489 fichiers dont 385 tests, 58 outils, 36 sources et 10 prototypes.
+  Dernier pilote réel à 1/20. Aucun envoi, seuil des vagues à 10/20.
+
+Poursuivre les contrats partagés et les conversions locales. L’original
+qualify-commander-states passe ses 24 comparaisons mais son premier
+brouillon dépasse la limite de 300 lignes. Ne pas intégrer ce brouillon.
+Précontrôle puis qualification groupée du même commit, Pages et Safari.
+Seules les références de couverture dans pages.yml sont autorisées.
+Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, commandes de sauvegarde et attentes WoG
 
 Après `dbf4ffa65`, un contrat adjacent décrit les deux arguments de

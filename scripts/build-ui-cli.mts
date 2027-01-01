@@ -7,6 +7,7 @@ const TYPED_WITNESSES = [
   'qualify-town-transfer',
   'qualify-battle-single-loss',
   'qualify-guild-population',
+  'qualify-henchman-banner',
   'qualify-campaign-bonus',
   'qualify-tavern-candidate',
   'material-select-state-compare',

@@ -325,7 +325,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/session-recovery-state.dom.test.mjs",
+            "file": "tests/quality/session-recovery-state.dom.test.mts",
             "test": "resumes the newest compatible save after the choice delay"
           }
         ]
@@ -2112,7 +2112,7 @@
           },
           {
             "job": "vitest",
-            "file": "tests/quality/army-panel-moves.dom.test.mjs",
+            "file": "tests/quality/army-panel-moves.dom.test.mts",
             "test": "splits only into an empty slot with a valid amount"
           }
         ]
@@ -2188,7 +2188,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hero-exchange-joining.dom.test.mjs",
+            "file": "tests/quality/hero-exchange-joining.dom.test.mts",
             "test": "confirms an English troop merge between two heroes and waits for the updated armies"
           },
           {
@@ -2210,7 +2210,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/hero-exchange-joining.dom.test.mjs",
+            "file": "tests/quality/hero-exchange-joining.dom.test.mts",
             "test": "keeps waiting creatures on cancellation and explicitly confirms skipping them"
           }
         ]
@@ -2574,7 +2574,7 @@
           },
           {
             "job": "node",
-            "file": "tests/henchman-sheet.test.mjs",
+            "file": "tests/henchman-sheet.test.mts",
             "test": "Banner ownership and all nine styles use native availability and existing revisioned actions"
           }
         ]
@@ -2583,7 +2583,7 @@
         "proof": [
           {
             "job": "node",
-            "file": "tests/henchman-sheet.test.mjs",
+            "file": "tests/henchman-sheet.test.mts",
             "test": "Henchman requests disable mutations while pending and cannot expose resurrection for living units"
           }
         ]
@@ -4022,7 +4022,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-online-controls.dom.test.mjs",
+            "file": "tests/quality/mobile-online-controls.dom.test.mts",
             "test": "tells the host in %s that a scenario was not confirmed, once the game keeps publishing the same room"
           }
         ]
@@ -4040,7 +4040,7 @@
         "proof": [
           {
             "job": "vitest",
-            "file": "tests/quality/mobile-online-controls.dom.test.mjs",
+            "file": "tests/quality/mobile-online-controls.dom.test.mts",
             "test": "waits for native readiness before a host can resume an online match in %s"
           }
         ]
