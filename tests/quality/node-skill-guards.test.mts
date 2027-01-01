@@ -232,3 +232,62 @@ it('accepts a TUM configuration and rejects changes of directory or file', () =>
   expect(guardedMigrationDifference(original, redirected, TARGET)).toBeDefined()
   expect(guardedMigrationDifference(original, other, TARGET)).toBeDefined()
 })
+
+it.each(['stringBankProgram', 'stringIndexProgram'])(
+  'checks the ERM parser and preserves string commands for %s',
+  (schema) => {
+    const prefix =
+      "import {compileErm} from '../scripts/era-bridge/campaigns/parser.mjs'; "
+    const original = prefix + "const program = compileErm('ZVSE2')"
+    const typed =
+      IMPORT +
+      prefix +
+      "const program = requireFixture(compileErm('ZVSE2'),'" +
+      schema +
+      "')"
+    const changed = typed.replace('ZVSE2', 'ZVSE')
+    const target = 'tests/era-campaign-string-locals.test.mts'
+
+    expect(guardedMigrationDifference(original, typed, target)).toBeUndefined()
+    expect(guardedMigrationDifference(original, changed, target)).toBeDefined()
+    expect(
+      guardedMigrationDifference(
+        original.replace('parser.mjs', 'other.mjs'),
+        typed.replace('parser.mjs', 'other.mjs'),
+        target,
+      ),
+    ).toBeDefined()
+  },
+)
+
+it('validates both selectors and the final string operation before narrowing', () => {
+  const write = { selectors: [{ index: { number: -1 } }] }
+  const message = { operations: [{ args: [{ text: 'local' }] }] }
+  const indexed = { selectors: [{ space: 'z', index: { space: 'y' } }] }
+  const prefix = {
+    operations: [{ args: [{ number: -1 }] }, { code: '+' }, { args: [] }],
+  }
+  const bank = {
+    schemaVersion: 1,
+    stringLocals: 'local',
+    blocks: [{ commands: [write, write, message] }],
+  }
+  const valid = { blocks: [{ commands: [prefix, indexed, message] }] }
+  const missing = { blocks: [{ commands: [prefix, indexed] }] }
+
+  expect(requireFixture(bank, 'stringBankProgram')).toBe(bank)
+  expect(requireFixture(valid, 'stringIndexProgram')).toBe(valid)
+  expect(() => requireFixture(missing, 'stringIndexProgram')).toThrow(
+    'Invalid test fixture',
+  )
+  expect(() => requireFixture(bank, 'stringIndexProgram')).toThrow(
+    'Invalid test fixture',
+  )
+  expect(() => requireFixture(valid, 'stringBankProgram')).toThrow(
+    'Invalid test fixture',
+  )
+  expect(() => requireFixture({}, 'rangeProof')).toThrow('Invalid test fixture')
+  expect(() => requireFixture({}, 'stringLocalProof')).toThrow(
+    'Invalid test fixture',
+  )
+})

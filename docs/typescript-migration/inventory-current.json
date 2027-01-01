@@ -28510,5 +28510,39 @@
       "tests": 2,
       "assertionTraceSha256": "2ce63200957fccb57e1a418321608a718ed6c3c17332f114fd9cc88732cbfa2b"
     }
+  },
+  "tests/era-campaign-string-locals.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-campaign-string-locals.test.mts."
+  },
+  "tests/era-campaign-string-locals.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Quatre cas Node réussis et 201 assertions identiques. Cinquième cas réservé à Linux avec Boost, ignoré sur Mac dans les deux versions.",
+    "javascriptPredecessor": "tests/era-campaign-string-locals.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "ff0d96f4d781bd00dae89c97fea058017958cd9b332286cfdf3c8bef1dcf201e",
+      "candidateSha256": "4cfe3fa720c03c9dcdf371b9bdf743abc7709981643d51d9fb91a5be87610484",
+      "tests": 4,
+      "assertionTraceSha256": "a6cb2d5511dde903d8a181eeb73c4b6ce3eed8ea1302ac7311bba9da0af2e411"
+    }
+  },
+  "tests/era-campaign-random-ranges.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-campaign-random-ranges.test.mts."
+  },
+  "tests/era-campaign-random-ranges.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Quatre cas Node réussis et 177 assertions identiques. Cinquième cas réservé à Linux avec Boost, ignoré sur Mac dans les deux versions.",
+    "javascriptPredecessor": "tests/era-campaign-random-ranges.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "a35a31af90ab0db8fc9c31f185f0abefd794684397ec7df7c7047372140c176d",
+      "candidateSha256": "fd3cc3d5ea02193632f97fc5591bc8b91a24e20a267bcf2fc7a1b82cb5122682",
+      "tests": 4,
+      "assertionTraceSha256": "5856f07f605b2c65adafe9b47bb2f41296a94f1e3526bd38c35df753f38f165a"
+    }
   }
 }

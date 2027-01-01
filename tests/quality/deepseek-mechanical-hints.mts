@@ -115,7 +115,7 @@ export function mechanicalHints(
 export function prepareBrowserDrafts(
   ...inputs: Parameters<typeof nativeDrafts>
 ): ReturnType<typeof nativeDrafts> {
-  const [files, options, , errors, root] = inputs
+  const [files, options, project, errors, root] = inputs
   const results = nativeDrafts(...inputs)
   const sources = new Map(files)
   const residual = new Map(errors)
@@ -138,7 +138,7 @@ export function prepareBrowserDrafts(
   const accepted = verifiedDrafts(
     sources,
     proposals,
-    options,
+    { options, roots: project.getRootFileNames() },
     residual,
     'parameters',
   )

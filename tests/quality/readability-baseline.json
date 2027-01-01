@@ -1206,10 +1206,8 @@
   "tests/era-bridge-artifacts.test.mjs goonk/namedConditions": 1,
   "tests/era-bridge-crexpbon.test.mjs goonk/explicitPredicates": 4,
   "tests/era-bridge-objects.test.mjs goonk/namedSteps": 3,
-  "tests/era-campaign-random-ranges.test.mjs goonk/namedConditions": 3,
   "tests/era-campaign-source-execution.test.mjs goonk/plainReturnedObjects": 3,
   "tests/era-campaign-source-execution.test.mjs goonk/simpleReturns": 2,
-  "tests/era-campaign-string-locals.test.mjs goonk/namedConditions": 1,
   "tests/era-conflux-source.test.mjs goonk/namedSteps": 1,
   "tests/era-dwelling-closure.test.mjs goonk/namedSteps": 1,
   "tests/era-eighth-town-access.test.mjs goonk/namedSteps": 2,
@@ -2471,5 +2469,7 @@
   "tests/quality/visual/duplicates.mts goonk/simpleReturns": 1,
   "work/browser-tests/lobby-choice-proof-fixture.mts goonk/plainReturnedObjects": 2,
   "tests/era-campaign-quick-vars.test.mts goonk/namedConditions": 1,
-  "tests/era-campaign-string-receivers.test.mts goonk/namedConditions": 1
+  "tests/era-campaign-string-receivers.test.mts goonk/namedConditions": 1,
+  "tests/era-campaign-random-ranges.test.mts goonk/namedConditions": 3,
+  "tests/era-campaign-string-locals.test.mts goonk/namedConditions": 1
 }

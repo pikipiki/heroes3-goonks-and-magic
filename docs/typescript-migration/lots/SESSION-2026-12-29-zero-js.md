@@ -1,5 +1,53 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 1er janvier 2027 — P08 et P09, appelants et campagnes ERA
+
+Après `05d639152`, G0 conserve 477 fichiers, dont 375 tests, 57 outils,
+35 sources et 10 prototypes. 49 conversions reconnues depuis `394fa3f15`
+sur le relais, hors production. Les 1 063 chemins gelés restent intacts.
+
+- Le préparateur DeepSeek inclut maintenant les diagnostics des
+  appelants TypeScript suivis, même hors vague. La préparation et la
+  validation utilisent le même regroupement. Le contrôle intermédiaire
+  refuse un brouillon qui change les diagnostics d’un appelant. Test
+  avec un paramètre accepté isolément puis refusé avec son appelant.
+- Tri hors ligne de 103 parcours et outils navigateur. 71 brouillons
+  améliorés, huit conflits de structure après formatage, aucun fichier
+  intégralement validé par le seul préparateur. Six modules avaient 141
+  diagnostics supplémentaires lors de la validation des appelants.
+  Rejeu ciblé après correction, mêmes 321 diagnostics dans les deux étapes.
+  Ces 321 occurrences comprennent des diagnostics communs à plusieurs
+  modules. La préparation séparée des modules ayant les mêmes appelants
+  donne 291 occurrences. Garder la validation groupée pour les interactions.
+  Aucun nouvel envoi. Pilote réel à 1/20, reprise des vagues à 10/20.
+- Chaînes locales et bornes aléatoires de campagne. La surcharge de
+  mergePrograms décrit les sources en mémoire sans empreinte. Les sources
+  archivées gardent leur empreinte obligatoire. Les programmes sont
+  validés sans remplacement par des valeurs reconstruites.
+  Avant inscription de chaque preuve, respectivement 201 et 177 assertions
+  Node identiques. Après les deux inscriptions, nouveau rejeu avec le
+  même registre de preuves sur les deux versions, 206 et 180 assertions
+  identiques, huit tests réussis et deux cas Linux avec Boost ignorés
+  sur Mac. Les 43 suites de liaison ERA donnent 104 succès et quatre cas
+  conditionnels ignorés. Quatre références de lisibilité transférées à
+  total constant. TypeScript strict, lint, format, signaux, inventaire et
+  commentaires vérifiés. 857 tests ciblés dans 51 suites passent.
+
+Prochains travaux, reprendre les déclarations des modules navigateur dans
+des fichiers de types distincts. Prototype local hors lot sur cinq
+modules (shell-fixture, native-published-state, native-hero-sheet,
+native-journey, engine-bridge-fixture). Avec les contrats issus des
+déclarations et la surcharge de eventually, les diagnostics TypeScript
+des 37 appelants passent de 100 à zéro, ceux des modules de 192 à 132.
+Aucun de ces cinq ports n’est validé. Un import direct du .d.mts de même
+nom crée une référence circulaire. Hors lot, tableaux dynamiques ERA
+dont le test ouvre sa propre source .mjs et en contrôle les octets,
+commandant à 344 lignes utiles pour 300 malgré 24 comparaisons JS vertes,
+recrutement JS toujours bloqué par la virgule manquante après Lancier.
+Préserver assertions, empreintes et seuils. Précontrôle et qualification
+sur le même commit avant Pages et Safari. Seules les références de
+couverture de pages.yml sont autorisées. Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, campagnes et brouillons Playwright
 
 Après `3a5570500`, 47 conversions reconnues depuis `394fa3f15`, à

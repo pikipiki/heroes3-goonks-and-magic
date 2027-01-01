@@ -57,3 +57,23 @@ export function typedConsumers(
 
   return consumers
 }
+
+export function withConsumerDiagnostics(
+  errors: ReadonlyMap<string, readonly string[]>,
+  consumers: ReadonlyMap<string, ReadonlySet<string>>,
+): ReadonlyMap<string, readonly string[]> {
+  const combined = new Map(errors)
+  for (const [filename, dependencies] of consumers) {
+    const diagnostics = errors.get(filename)
+    if (!diagnostics) {
+      continue
+    }
+
+    for (const dependency of dependencies) {
+      const existing = combined.get(dependency) ?? []
+      combined.set(dependency, existing.concat(diagnostics))
+    }
+  }
+
+  return combined
+}

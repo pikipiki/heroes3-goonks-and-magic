@@ -103,6 +103,18 @@ interface MergedProgram extends Program {
   }[]
 }
 
+interface InMemorySource {
+  id: string
+  bytes: Buffer
+  sha256?: never
+}
+
+interface InMemoryProgram extends Program {
+  source?: string
+  mapSha256?: string
+  sources: { id: string; sha256: undefined }[]
+}
+
 interface CaveProgram extends Program {
   source: string
   mapSha256: string
@@ -117,5 +129,9 @@ export function mergePrograms(
   sources: ProgramSource[],
   options?: MergeOptions,
 ): MergedProgram
+export function mergePrograms(
+  sources: InMemorySource[],
+  options?: MergeOptions,
+): InMemoryProgram
 export function compileCaveFile(file?: string): CaveProgram
 export function readOriginalCampaign(file: string): OriginalCampaign

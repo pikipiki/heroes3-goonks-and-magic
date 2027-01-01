@@ -1918,7 +1918,7 @@
       "count": 9
     }
   },
-  "tests/era-campaign-random-ranges.test.mjs": {
+  "tests/era-campaign-random-ranges.test.mts": {
     "id-length": {
       "count": 12
     }
@@ -1948,7 +1948,7 @@
       "count": 22
     }
   },
-  "tests/era-campaign-string-locals.test.mjs": {
+  "tests/era-campaign-string-locals.test.mts": {
     "id-length": {
       "count": 16
     }

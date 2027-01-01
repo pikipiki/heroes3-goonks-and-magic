@@ -33,6 +33,10 @@ import {
   virtualProject,
 } from './mechanical-typescript-project.mts'
 
+import type {
+  BrowserDraft,
+  DraftContext,
+} from './deepseek-mechanical-hints.types.mts'
 import type { CompilerOptions, Expression, Node, SourceFile } from 'typescript'
 
 const STATE = 'goonkMobileState'
@@ -211,16 +215,13 @@ export function improvesState(
 export function verifiedDrafts(
   files: ReadonlyMap<string, string>,
   drafts: Map<string, string>,
-  options: CompilerOptions,
+  context: DraftContext,
   errors: ReadonlyMap<string, readonly string[]>,
   stage: string,
-): Map<string, { source: string; diagnostics: readonly string[] }> {
+): Map<string, BrowserDraft> {
   const sources = new Map(files)
   const residual = new Map(errors)
-  const accepted = new Map<
-    string,
-    { source: string; diagnostics: readonly string[] }
-  >()
+  const accepted = new Map<string, BrowserDraft>()
   const pending = [drafts]
   while (pending.length) {
     const group = pending.pop()
@@ -228,7 +229,7 @@ export function verifiedDrafts(
       break
     }
 
-    const compatible = checkDraftGroup(sources, group, options, residual, stage)
+    const compatible = checkDraftGroup(sources, group, context, residual, stage)
     if (!compatible.size && group.size > 1) {
       const entries = [...group]
       const middle = Math.floor(entries.length / 2)
@@ -253,16 +254,14 @@ export function verifiedDrafts(
 function checkDraftGroup(
   files: ReadonlyMap<string, string>,
   drafts: Map<string, string>,
-  options: CompilerOptions,
+  context: DraftContext,
   errors: ReadonlyMap<string, readonly string[]>,
   stage: string,
-): Map<string, { source: string; diagnostics: readonly string[] }> {
-  const results = new Map<
-    string,
-    { source: string; diagnostics: readonly string[] }
-  >()
+): Map<string, BrowserDraft> {
+  const results = new Map<string, BrowserDraft>()
   while (drafts.size) {
-    const project = virtualProject(new Map([...files, ...drafts]), options)
+    const inputs = new Map([...files, ...drafts])
+    const project = virtualProject(inputs, context.options, context.roots)
     const checked = compilerDiagnostics(project)
     const previous = drafts.size
     results.clear()
@@ -306,7 +305,7 @@ export function nativeDrafts(
   trees: typescript.Program,
   errors: ReadonlyMap<string, readonly string[]>,
   root: string,
-): Map<string, { source: string; diagnostics: readonly string[] }> {
+): Map<string, BrowserDraft> {
   const drafts = new Map<string, string>()
   for (const [path, source] of files) {
     const tree = trees.getSourceFile(path)
@@ -323,7 +322,8 @@ export function nativeDrafts(
     }
   }
 
-  const results = verifiedDrafts(files, drafts, options, errors, 'state')
+  const context = { options, roots: trees.getRootFileNames() }
+  const results = verifiedDrafts(files, drafts, context, errors, 'state')
   const sources = new Map(files)
   const residual = new Map(errors)
   for (const [stage, prepare] of DRAFT_STAGES) {
@@ -346,7 +346,7 @@ export function nativeDrafts(
       }
     }
 
-    const typed = verifiedDrafts(sources, proposals, options, residual, stage)
+    const typed = verifiedDrafts(sources, proposals, context, residual, stage)
     for (const [path, entry] of typed) {
       results.set(path, entry)
     }

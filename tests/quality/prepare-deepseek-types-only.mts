@@ -17,6 +17,10 @@ import {
   virtualProject,
 } from './mechanical-typescript-project.mts'
 
+import {
+  typedConsumers,
+  withConsumerDiagnostics,
+} from './deepseek-typescript-consumers.mts'
 import { referenceSignatures } from './deepseek-reference-signatures.mts'
 
 import type { SourceFile } from 'typescript'
@@ -158,18 +162,25 @@ function prepare(
   }
 
   const options = compilerOptions()
-  const project = virtualProject(typed, options)
+  const consumers = typedConsumers(ROOT, typed.keys())
+  const project = virtualProject(typed, options, consumers.keys())
   const errors = compilerDiagnostics(project)
   const hints = withHints ? mechanicalHints(typed, options, errors) : undefined
   const drafts = withDrafts
     ? prepareBrowserDrafts(typed, options, project, errors, ROOT)
     : undefined
+  const baseline = withConsumerDiagnostics(errors, consumers)
+  const residual = new Map(errors)
   const references = new Map(typed)
   for (const [path, draft] of drafts ?? []) {
     references.set(path, draft.source)
+    residual.set(path, [...draft.diagnostics])
   }
 
-  const prepared = drafts?.size ? virtualProject(references, options) : project
+  const remaining = withConsumerDiagnostics(residual, consumers)
+  const prepared = drafts?.size
+    ? virtualProject(references, options, consumers.keys())
+    : project
   const entries = []
   for (const [filename, source] of originals) {
     const target = filename.replace(/\.mjs$/u, '.mts')
@@ -185,12 +196,15 @@ function prepare(
       throw new Error('Missing prepared source ' + target)
     }
 
+    const draft = drafts?.get(absolute)
+    const diagnostics = remaining.get(absolute) ?? []
+
     entries.push({
       input_path: filename,
       output_path: target,
       source,
-      diagnostics: errors.get(absolute) ?? [],
-      native_draft: drafts?.get(absolute),
+      diagnostics: baseline.get(absolute) ?? [],
+      native_draft: draft && { source: draft.source, diagnostics },
       references: referenceSignatures(referenced, current),
       case_type_hints: literalCaseHints(parsed),
       mechanical_type_hints: withHints

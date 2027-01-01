@@ -11,7 +11,10 @@ import { z } from 'zod'
 import { erasedModuleDifference } from './check-erased-module.mts'
 import { structureMessages } from './code-structure.mts'
 import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
-import { typedConsumers } from './deepseek-typescript-consumers.mts'
+import {
+  typedConsumers,
+  withConsumerDiagnostics,
+} from './deepseek-typescript-consumers.mts'
 import {
   lintMechanicalCandidate,
   mechanicalLint,
@@ -225,18 +228,10 @@ async function review(
 
   const consumers = typedConsumers(ROOT, offers.keys())
   const project = virtualProject(offers, compilerOptions(), consumers.keys())
-  const errors = compilerDiagnostics(project)
-  for (const [filename, dependencies] of consumers) {
-    const diagnostics = errors.get(filename)
-    if (!diagnostics) {
-      continue
-    }
-
-    for (const dependency of dependencies) {
-      const existing = errors.get(dependency) ?? []
-      errors.set(dependency, existing.concat(diagnostics))
-    }
-  }
+  const errors = withConsumerDiagnostics(
+    compilerDiagnostics(project),
+    consumers,
+  )
 
   const linter = mechanicalLint(ROOT, project)
   const reviewed = []

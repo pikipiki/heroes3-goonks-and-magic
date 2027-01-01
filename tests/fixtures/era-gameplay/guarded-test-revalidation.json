@@ -128,5 +128,27 @@
       "strict.default": 26,
       "strict.deepEqual": 14
     }
+  },
+  "tests/era-campaign-string-locals.test.mjs": {
+    "sourceSha256": "ff0d96f4d781bd00dae89c97fea058017958cd9b332286cfdf3c8bef1dcf201e",
+    "targetSha256": "4cfe3fa720c03c9dcdf371b9bdf743abc7709981643d51d9fb91a5be87610484",
+    "tests": 4,
+    "assertions": {
+      "strict.equal": 108,
+      "strict.default": 65,
+      "strict.deepEqual": 23,
+      "strict.throws": 5
+    }
+  },
+  "tests/era-campaign-random-ranges.test.mjs": {
+    "sourceSha256": "a35a31af90ab0db8fc9c31f185f0abefd794684397ec7df7c7047372140c176d",
+    "targetSha256": "fd3cc3d5ea02193632f97fc5591bc8b91a24e20a267bcf2fc7a1b82cb5122682",
+    "tests": 4,
+    "assertions": {
+      "strict.equal": 74,
+      "strict.default": 78,
+      "strict.deepEqual": 18,
+      "strict.throws": 7
+    }
   }
 }

@@ -278,6 +278,8 @@ function parsedFixture(call: RequiredCall): boolean {
   if (
     [
       'localArrayProgram',
+      'stringBankProgram',
+      'stringIndexProgram',
       'scalarProgram',
       'structuredProgram',
       'boundProgram',
