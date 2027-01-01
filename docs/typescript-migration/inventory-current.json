@@ -28423,6 +28423,12 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/quality/deepseek-native-state.mts": {
+    "control": "native",
+    "evidence": "Gardes sur la première lecture obligatoire de l’état mobile, avec contrôle du code exécutable et des diagnostics de style.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
   "tests/quality/deepseek-native-waits.mts": {
     "control": "native",
     "evidence": "Contrats Playwright des brouillons natifs, avec validation de l’arbre exécutable et des diagnostics TypeScript.",

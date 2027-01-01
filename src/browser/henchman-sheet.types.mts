@@ -10,6 +10,7 @@ export interface SheetUnit {
 }
 
 export interface HenchmanUnit extends SheetUnit {
+  readonly key?: string
   readonly id: number
 }
 

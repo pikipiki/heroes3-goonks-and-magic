@@ -1,6 +1,6 @@
 import { testDiagnostic } from './deepseek-test-reads.mts'
 import { relative } from 'node:path'
-import typescript from 'typescript'
+import { nativeDraft, WOG_CASE } from './deepseek-native-state.mts'
 
 import {
   nativeBridgeDraft,
@@ -11,7 +11,6 @@ import {
 } from './deepseek-native-bridge.mts'
 import { browserOutputDraft, OUTPUT_ERROR } from './deepseek-browser-output.mts'
 import {
-  FOUR_LOTS,
   browserParameterDraft,
   digestParameterDraft,
   mediaTableDraft,
@@ -23,11 +22,7 @@ import {
   browserErrorDraft,
   collectorDiagnostic,
 } from './deepseek-browser-errors.mts'
-import {
-  nativeWaitDraft,
-  waitDiagnostic,
-  guardedStateReturn,
-} from './deepseek-native-waits.mts'
+import { nativeWaitDraft, waitDiagnostic } from './deepseek-native-waits.mts'
 import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
 import {
   compilerDiagnostics,
@@ -38,12 +33,8 @@ import type {
   BrowserDraft,
   DraftContext,
 } from './deepseek-mechanical-hints.types.mts'
-import type { CompilerOptions, Expression, Node, SourceFile } from 'typescript'
+import type { CompilerOptions, Program } from 'typescript'
 
-const STATE = 'goonkMobileState'
-const NATIVE = /^work\/browser-tests\/[a-z\d-]+-native-e2e\.mts$/u
-const CALLBACK =
-  /^(?:wait|(?:page|activePage|p)\.(?:evaluate|waitForFunction))$/u
 const DRAFT_STAGES = new Map([
   ['wait', nativeWaitDraft],
   ['errors', browserErrorDraft],
@@ -59,106 +50,6 @@ const DRAFT_STAGES = new Map([
   ['mime', mediaTableDraft],
 ])
 const OPTIONAL_STATE = "TS18048: 'goonkMobileState' is possibly 'undefined'."
-
-function readsStateFirst(expression: Expression): boolean {
-  if (typescript.isParenthesizedExpression(expression)) {
-    return readsStateFirst(expression.expression)
-  }
-
-  if (typescript.isConditionalExpression(expression)) {
-    return readsStateFirst(expression.condition)
-  }
-
-  if (typescript.isCallExpression(expression)) {
-    return readsStateFirst(expression.expression)
-  }
-
-  if (typescript.isObjectLiteralExpression(expression)) {
-    const [first] = expression.properties
-    if (!first || !typescript.isPropertyAssignment(first)) {
-      return false
-    }
-
-    if (typescript.isComputedPropertyName(first.name)) {
-      return false
-    }
-
-    return readsStateFirst(first.initializer)
-  }
-
-  if (typescript.isBinaryExpression(expression)) {
-    return readsStateFirst(expression.left)
-  }
-
-  if (typescript.isPrefixUnaryExpression(expression)) {
-    return readsStateFirst(expression.operand)
-  }
-
-  const access =
-    typescript.isPropertyAccessExpression(expression) ||
-    typescript.isElementAccessExpression(expression)
-  if (!access) {
-    return false
-  }
-
-  const owner = expression.expression
-  if (typescript.isIdentifier(owner)) {
-    return owner.text === STATE && !expression.questionDotToken
-  }
-
-  return readsStateFirst(owner)
-}
-
-function callbackBody(node: Node): Expression | undefined {
-  if (!typescript.isArrowFunction(node) || typescript.isBlock(node.body)) {
-    return undefined
-  }
-
-  const parent = node.parent
-  if (!typescript.isCallExpression(parent) || parent.arguments[0] !== node) {
-    return undefined
-  }
-
-  if (!CALLBACK.test(parent.expression.getText())) {
-    return undefined
-  }
-
-  return readsStateFirst(node.body) ? node.body : undefined
-}
-
-export function nativeDraft(tree: SourceFile, target: string): string {
-  if (!NATIVE.test(target) && !FOUR_LOTS.test(target)) {
-    return tree.text
-  }
-
-  const original = tree.text
-
-  const bodies: Expression[] = []
-
-  function visit(node: Node): void {
-    const body = callbackBody(node)
-    if (body) {
-      bodies.push(body)
-
-      return
-    }
-
-    typescript.forEachChild(node, visit)
-  }
-
-  visit(tree)
-  let draft = original
-  for (const body of bodies.reverse()) {
-    const opening = draft.slice(0, body.getStart())
-    const closing = draft.slice(body.getEnd())
-    const candidate = opening + guardedStateReturn(body.getText()) + closing
-    if (!guardedMigrationDifference(original, candidate, target)) {
-      draft = candidate
-    }
-  }
-
-  return draft
-}
 
 function messages(diagnostics: readonly string[]): string[] {
   return diagnostics.map((message) => message.replace(/^.*?\): TS/u, 'TS'))
@@ -302,7 +193,7 @@ function checkDraftGroup(
 export function nativeDrafts(
   files: ReadonlyMap<string, string>,
   options: CompilerOptions,
-  trees: typescript.Program,
+  trees: Program,
   errors: ReadonlyMap<string, readonly string[]>,
   root: string,
 ): Map<string, BrowserDraft> {
@@ -316,7 +207,12 @@ export function nativeDrafts(
       continue
     }
 
-    const draft = nativeDraft(tree, relative(root, path))
+    const target = relative(root, path)
+    if (WOG_CASE.test(target)) {
+      continue
+    }
+
+    const draft = nativeDraft(tree, target)
     if (source !== draft) {
       drafts.set(path, draft)
     }

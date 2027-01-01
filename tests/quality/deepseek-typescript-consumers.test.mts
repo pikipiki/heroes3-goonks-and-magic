@@ -1,3 +1,5 @@
+import { nativeDraft } from './deepseek-native-state.mts'
+import typescript from 'typescript'
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -184,4 +186,60 @@ test('narrows only strict property reads in active test modules', async () => {
     expect(errors.get(skipped)).toHaveLength(1)
     expect(drafts.has(skipped)).toBe(false)
   }
+})
+
+test('checks WoG state guards against the original and the formatted lint budget', async () => {
+  const root = join(import.meta.dirname, '../..')
+  const target = 'work/browser-tests/wog-town-cases.mts'
+  const scenario = join(root, target)
+  const long = join(root, 'work/browser-tests/wog-long-cases.mts')
+  const body = "await wait(() => goonkMobileState.mode === 'town')"
+  const header = 'export async function play(wait, count) {'
+  const source = [header, 'count * 2', body, '}'].join('\n')
+  const repeated = [header, ...Array<string>(24).fill(body), '}'].join('\n')
+  const files = new Map([
+    [scenario, source],
+    [long, repeated],
+  ])
+  const options = compilerOptions()
+  const project = virtualProject(files, options)
+  const errors = compilerDiagnostics(project)
+  const drafts = prepareBrowserDrafts(files, options, project, errors, root)
+  const context = { options, roots: project.getRootFileNames() }
+  const before = drafts.get(long)?.source ?? repeated
+
+  await prepareTestReads(files, context, root, errors, drafts)
+
+  const result = drafts.get(scenario)?.source ?? ''
+
+  expect(result).toContain('if (goonkMobileState === undefined)')
+  expect(guardedMigrationDifference(source, result, target)).toBeUndefined()
+  expect(drafts.get(long)?.source ?? repeated).toBe(before)
+})
+
+function scenarioDraft(source: string, target: string): string {
+  const tree = typescript.createSourceFile(
+    target,
+    source,
+    typescript.ScriptTarget.Latest,
+    true,
+  )
+
+  return nativeDraft(tree, target)
+}
+
+test('guards the first mobile state read inside WoG cases only', () => {
+  const direct = "wait(() => goonkMobileState.mode === 'town')"
+  const target = 'work/browser-tests/wog-loan-bank-cases.mts'
+  const result = scenarioDraft(direct, target)
+  const optional = 'wait(() => goonkMobileState?.mode)'
+  const conditional = 'wait(() => ready && goonkMobileState.mode)'
+
+  expect(result).toContain('if (goonkMobileState === undefined)')
+  expect(guardedMigrationDifference(direct, result, target)).toBeUndefined()
+  expect(scenarioDraft(optional, target)).toBe(optional)
+  expect(scenarioDraft(conditional, target)).toBe(conditional)
+  expect(scenarioDraft(direct, 'work/browser-tests/loan-bank-cases.mts')).toBe(
+    direct,
+  )
 })

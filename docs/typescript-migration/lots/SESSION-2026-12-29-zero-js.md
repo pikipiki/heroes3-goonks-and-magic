@@ -1,5 +1,55 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 1er janvier 2027 — P08 et P09, mesures du pilote et gardes WoG
+
+58 conversions vérifiées depuis `394fa3f15`, hors production. G0 conserve
+468 fichiers (372 tests, 52 outils, 34 sources et 10 prototypes).
+Aucun des 1 063 chemins gelés n’a changé. Pas de grande vague avant
+10 fichiers acceptés sur 20 sur un même parcours, après tous les contrôles.
+
+Les 20 reçus tronqués du dernier pilote indiquent 646 441 jetons de réflexion
+sur 655 360 jetons générés. Seize réponses ont épuisé tout leur budget en
+réflexion. Les sept refus à préciser concernaient un extrait introuvable
+ou ambigu (mobile-review139), deux déclarations globales interdites
+(hill-fort et town-construction), la dernière valeur potentiellement absente
+de heap (mobile-upgrade), la disponibilité de Module.FS.writeFile
+(wog-war-machine-upgrades) et deux tableaux sans preuve de l’arité de la
+commande native (mobile-review-spells et wog-machine-specialists).
+
+Pilote A/B autorisé sur 20 nouveaux fichiers, onze tests et neuf auxiliaires.
+Références JavaScript exécutées avant sélection. De 3 à 20 diagnostics par
+fichier. Les deux parcours partent des mêmes sources, diagnostics et
+emplacements numérotés. La réponse ne fournit que des types à insérer.
+Les gardes proviennent du préparateur. Chaque correction conserve les
+annotations qui réduisent les erreurs sans en introduire. Vérifié hors ligne
+sur un exemple négatif et sur mithril-replacement (7 puis 6 puis 5 erreurs).
+Deux corrections au maximum par fichier et parcours. A utilise low puis
+none uniquement après troncature authentifiée. B commence en none et
+corrige en low. Les plafonds du transport restent 65 536 pour low et
+8 192 pour none. Comparer les coûts, troncatures et ports effectivement
+validés. Si les deux restent sous le seuil, réserver le modèle aux fichiers
+presque finis et poursuivre localement. Premier envoi A lancé, aucun taux
+définitif disponible. Consulter le relais privé avant toute reprise.
+Ne jamais recréer une réservation ou rejouer un envoi déjà parti.
+
+Le contrat partagé conserve le caractère facultatif de Module, de son
+canvas, de la lecture de fichiers et de goonkMobileState. La clé de créature
+suit le pont natif. Le préparateur reconnaît les premières lectures directes
+des scénarios WoG. Les gardes qui augmentent le lint après formatage sont
+écartées. Sur 29 scénarios, les diagnostics passent de 911 à 813. Dans les
+13 fichiers améliorés, le contrôle final compte 1 307 messages de lint
+avant et après. Les ordres numériques du moteur restent bloquants.
+Sur le premier brouillon écarté, les 16 dépassements de 80 lignes restent
+présents après effacement des types et reformatage. Les gardes sont du
+code exécutable. Aucun seuil modifié.
+
+TypeScript UI et qualité, lint indexé, formatage, signaux, inventaire,
+modules et 1 011 tests ciblés dans 76 suites verts. Prochaine étape,
+terminer les deux parcours sans renvoi, puis reprendre les conversions.
+Précontrôle et qualification du même commit, Pages et Safari par lot.
+Autorisation limitée aux références de couverture de pages.yml.
+Aucun déploiement du serveur du relais.
+
 ## 1er janvier 2027 — P08 et P09, lectures de propriétés et contrôles CSS
 
 58 conversions vérifiées depuis `394fa3f15`, hors production. G0 conserve

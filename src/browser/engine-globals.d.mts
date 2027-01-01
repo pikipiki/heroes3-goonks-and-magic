@@ -96,6 +96,7 @@ declare global {
   var Module:
     | (AudioModule &
         Partial<AutosaveStorage> & {
+          readonly canvas?: HTMLCanvasElement
           readonly _vcmiMobileCommand?: (
             action: number,
             value: number,
@@ -121,7 +122,9 @@ declare global {
           readonly _vcmiMobileHillFort?: HillFortCommand
           readonly FS?: SaveFiles &
             GameFiles &
-            Partial<Pick<EngineFileSystem, 'writeFile'>>
+            Partial<Pick<EngineFileSystem, 'writeFile'>> & {
+              readonly readFile?: (path: string) => Uint8Array
+            }
           readonly _vcmiOnCanvasResize?: () => void
           readonly _vcmiOnlineRoomAction?: unknown
         } & EngineDownloadModule &

@@ -1,3 +1,4 @@
+import { nativeDraft, WOG_CASE } from './deepseek-native-state.mts'
 import { relative } from 'node:path'
 
 import { testReadDrafts, screenTestReads } from './deepseek-test-reads.mts'
@@ -269,6 +270,26 @@ export async function prepareTestReads(
   }
 
   const reads = testReadDrafts(files, sources, context, root, residual)
+  const scenarios = [...sources.keys()].filter((path) =>
+    WOG_CASE.test(relative(root, path)),
+  )
+  if (scenarios.length) {
+    const project = virtualProject(sources, context.options, context.roots)
+    for (const path of scenarios) {
+      const tree = project.getSourceFile(path)
+      if (tree) {
+        const proposal = nativeDraft(
+          tree,
+          relative(root, path),
+          files.get(path),
+        )
+        if (proposal !== tree.text) {
+          reads.set(path, proposal)
+        }
+      }
+    }
+  }
+
   if (!reads.size) {
     return
   }

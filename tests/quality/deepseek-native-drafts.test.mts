@@ -1,3 +1,4 @@
+import { nativeDraft } from './deepseek-native-state.mts'
 import { resolve } from 'node:path'
 import typescript from 'typescript'
 import { expect, test } from 'vitest'
@@ -14,11 +15,7 @@ import {
   compilerDiagnostics,
   virtualProject,
 } from './mechanical-typescript-project.mts'
-import {
-  improvesState,
-  nativeDraft,
-  nativeDrafts,
-} from './deepseek-native-drafts.mts'
+import { improvesState, nativeDrafts } from './deepseek-native-drafts.mts'
 import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
 
 const TARGET = 'work/browser-tests/example-native-e2e.mts'
