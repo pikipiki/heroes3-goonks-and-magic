@@ -47,6 +47,7 @@ export function createSpellStage() {
   let known
   let pack
   let epoch = 0
+  let shownAt = 0
   function enter(cast, { time, quality }) {
     const look = lookOf(cast.name)
     if (!look) {
@@ -62,6 +63,10 @@ export function createSpellStage() {
   }
   function follow(cast, moment) {
     const { time } = moment
+    if (time < shownAt) {
+      staged = []
+    }
+    shownAt = time
     if (cast && cast !== known) {
       enter(cast, moment)
     }

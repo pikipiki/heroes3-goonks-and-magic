@@ -81,6 +81,7 @@ export function createSpellStage(): SpellStage {
   let known: CastSpell | undefined
   let pack: SpellPack | undefined
   let epoch = 0
+  let shownAt = 0
 
   function enter(cast: CastSpell, { time, quality }: SpellMoment): void {
     const look = lookOf(cast.name)
@@ -104,6 +105,12 @@ export function createSpellStage(): SpellStage {
     moment: SpellMoment,
   ): SpellScene | undefined {
     const { time } = moment
+
+    if (time < shownAt) {
+      staged = []
+    }
+
+    shownAt = time
 
     if (cast && cast !== known) {
       enter(cast, moment)

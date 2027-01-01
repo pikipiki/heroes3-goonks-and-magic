@@ -96,6 +96,19 @@ it('keeps one spell going until its light is gone', () => {
   expect(over).toBeUndefined()
 })
 
+it('never plays a spell again when the view starts over', () => {
+  const stage = createSpellStage()
+  const fireball = cast('Fireball')
+  const lightning = cast('Lightning Bolt')
+
+  stage.follow(fireball, { time: 40, quality: HIGH })
+  stage.follow(lightning, { time: 41, quality: HIGH })
+
+  expect(stage.follow(lightning, { time: 0, quality: HIGH })).toBeUndefined()
+  expect(stage.follow(undefined, { time: 40.5, quality: HIGH })).toBeUndefined()
+  expect(stage.lamps(40.5)).toHaveLength(0)
+})
+
 it('shows two spells at most and ignores the unknown ones', () => {
   const stage = createSpellStage()
   const moment = { time: 1, quality: HIGH }
