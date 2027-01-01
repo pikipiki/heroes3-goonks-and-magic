@@ -19,6 +19,7 @@ const TYPED_WITNESSES = [
   'hosted-castles-proof-compare',
   'hosted-alert-ack-compare',
   'static-server',
+  'silent-audio',
   'stable-capture',
   'qualify-sprite-outline',
   'qualify-storage-navigation',

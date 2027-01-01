@@ -11,7 +11,7 @@ import {
 } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mts'
 import { launchForCapture } from './stable-capture.mts'
-import { silenceTestAudio } from './silent-audio.mjs'
+import { silenceTestAudio } from './silent-audio.mts'
 import { cityState, observeCityState } from './qualify-city-scene-actions.mts'
 import type { Browser, Page } from 'playwright-core'
 import type {

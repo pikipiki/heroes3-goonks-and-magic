@@ -9,7 +9,7 @@ import {
   supplementalScreenSuites,
 } from './material-screen-cases.mjs'
 import { openShell } from './shell-fixture.mjs'
-import { silenceTestAudio } from './silent-audio.mjs'
+import { silenceTestAudio } from './silent-audio.mts'
 
 import type { Browser, Locator, Page } from 'playwright'
 import type { MatrixState } from './material-screen-cases.mjs'

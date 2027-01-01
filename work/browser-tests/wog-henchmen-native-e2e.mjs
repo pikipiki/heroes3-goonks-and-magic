@@ -4,7 +4,7 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {chromium} from 'playwright-core';
-import {silenceTestAudio} from './silent-audio.mjs';
+import {silenceTestAudio} from './silent-audio.mts';
 import {readCompletedNativeSave} from './native-save-completed.mjs';
 import {revealNativeAction,selectHeroTab} from './native-ui-actions.mjs';
 import {readJsonc} from '../../scripts/era-bridge/objects/production-resolvers.mjs';

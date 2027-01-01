@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
-import { silenceTestAudio } from './silent-audio.mjs'
+import { silenceTestAudio } from './silent-audio.mts'
 
 const requireQualityPackage = createRequire(
   new URL('../../tests/quality/package.json', import.meta.url),

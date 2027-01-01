@@ -3,7 +3,7 @@ import {chromium,webkit} from 'playwright-core';
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import crypto from 'node:crypto';import {execFileSync} from 'node:child_process';
 import {readOriginalCampaign,readZip} from '../../scripts/era-bridge/campaigns/importer.mjs';
 import {parseJsonc} from '../../scripts/era-bridge/artifacts/importer.mjs';
-import {silenceTestAudio} from './silent-audio.mjs';
+import {silenceTestAudio} from './silent-audio.mts';
 const origin=process.env.GOONK_TEST_ORIGIN||'http://127.0.0.1:8879',out=process.env.REVIEW_OUTPUT||'/tmp/goonk-mobile-garrison';fs.mkdirSync(out,{recursive:true});
 const members=readZip(fs.readFileSync('maps/003-Goonks-WoG.vmap')),header=JSON.parse(members['header.json']),objects=JSON.parse(members['objects.json']);
 const templates=readOriginalCampaign('mod/wake-of-gods/Mods/maps/content/maps/zc1.vcmp').maps.flatMap(m=>Object.values(parseJsonc(m.map['objects.json'].toString())));

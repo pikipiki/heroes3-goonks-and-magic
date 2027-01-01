@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright-core'
-import { silenceTestAudio } from './silent-audio.mjs'
+import { silenceTestAudio } from './silent-audio.mts'
 import {
   exerciseFileImport,
   harnessScript,

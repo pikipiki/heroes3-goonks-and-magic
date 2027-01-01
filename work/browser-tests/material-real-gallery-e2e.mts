@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { forEachBrowser, eventually } from './engine-bridge-fixture.mjs'
-import { silenceTestAudio } from './silent-audio.mjs'
+import { silenceTestAudio } from './silent-audio.mts'
 
 import type { Browser } from 'playwright-core'
 import type {

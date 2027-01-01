@@ -8,7 +8,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright-core'
 import { webkit } from '../../tests/quality/node_modules/playwright/index.mjs'
-import { silenceTestAudio } from './silent-audio.mjs'
+import { silenceTestAudio } from './silent-audio.mts'
 import { collectWorkerCoverage } from './worker-coverage.mjs'
 import {
   startStorageWorkerScript,

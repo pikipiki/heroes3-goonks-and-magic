@@ -10,7 +10,7 @@ import {
 } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { launchForCapture } from './stable-capture.mts'
 import { screenCases, stateFor } from './material-screen-cases.mjs'
-import { silenceTestAudio } from './silent-audio.mjs'
+import { silenceTestAudio } from './silent-audio.mts'
 import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mts'
 
 import { requireFixture } from './file-response-fixture.mts'

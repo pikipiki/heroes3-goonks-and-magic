@@ -8,7 +8,7 @@ import {
   previewFocus,
   referenceScale,
 } from '../../scripts/audit/creature-preview-focus.mjs'
-import { silenceTestAudio } from '../../work/browser-tests/silent-audio.mjs'
+import { silenceTestAudio } from '../../work/browser-tests/silent-audio.mts'
 
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
 const temporaryDirs = []

@@ -5,7 +5,7 @@ import { setImmediate as nextTurn } from 'node:timers/promises'
 import path from 'node:path'
 import assert from 'node:assert/strict'
 import { chromium, webkit } from 'playwright-core'
-import { silenceTestAudio } from './silent-audio.mjs'
+import { silenceTestAudio } from './silent-audio.mts'
 
 const responseLimit = 15000
 const fixtureOrigin = 'http://127.0.0.1:8776'

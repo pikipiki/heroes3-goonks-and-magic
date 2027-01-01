@@ -1,6 +1,6 @@
 import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import { extname } from 'node:path'
-import { silenceTestAudio } from './silent-audio.mjs'
+import { silenceTestAudio } from './silent-audio.mts'
 import { snapshots } from './mobile-variant-scenarios.mjs'
 
 import type { Page } from 'playwright'

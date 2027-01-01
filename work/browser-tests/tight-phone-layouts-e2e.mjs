@@ -5,7 +5,7 @@ import {
 } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { screenCases, stateFor } from './material-screen-cases.mjs'
 import { openShell } from './shell-fixture.mjs'
-import { silenceTestAudio } from './silent-audio.mjs'
+import { silenceTestAudio } from './silent-audio.mts'
 
 const wording = {
   fr: {

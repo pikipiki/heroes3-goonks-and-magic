@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { chromium, webkit } from 'playwright-core'
-import { silenceTestAudio } from './silent-audio.mjs'
+import { silenceTestAudio } from './silent-audio.mts'
 import { selectHeroTab } from './native-ui-actions.mjs'
 import {
   installBountySeed,

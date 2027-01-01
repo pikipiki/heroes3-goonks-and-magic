@@ -15,8 +15,11 @@ import {
   scenarioParameterDraft,
   screenParameterDraft,
 } from './deepseek-browser-parameters.mts'
-import { browserErrorDraft } from './deepseek-browser-errors.mts'
-import { nativeWaitDraft } from './deepseek-native-waits.mts'
+import {
+  browserErrorDraft,
+  collectorDiagnostic,
+} from './deepseek-browser-errors.mts'
+import { nativeWaitDraft, waitDiagnostic } from './deepseek-native-waits.mts'
 import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
 import {
   compilerDiagnostics,
@@ -45,11 +48,6 @@ const DRAFT_STAGES = new Map([
   ['payload', nativePayloadDraft],
   ['viewport', nativeViewportDraft],
 ])
-const ERROR_DIAGNOSTIC = /^TS(?:7034|7005): Variable 'errors' implicitly has /u
-const WAIT_DIAGNOSTIC = /^TS(?:2554|7006|7031): /u
-const WAIT_RECEIVER =
-  "is not assignable to type '(ready: () => boolean) => NativeWaitResult'.\n" +
-  '  Target signature provides too few arguments. Expected 2 or more, but got 1.'
 const OPTIONAL_STATE = "TS18048: 'goonkMobileState' is possibly 'undefined'."
 
 function readsStateFirst(expression: Expression): boolean {
@@ -193,14 +191,11 @@ export function improvesState(
     }
 
     if (stage === 'errors') {
-      return ERROR_DIAGNOSTIC.test(message)
+      return collectorDiagnostic(message)
     }
 
     if (stage === 'wait') {
-      const missingArgument =
-        message.startsWith('TS2322: Type ') && message.endsWith(WAIT_RECEIVER)
-
-      return WAIT_DIAGNOSTIC.test(message) || missingArgument
+      return waitDiagnostic(message)
     }
 
     return message === OPTIONAL_STATE

@@ -9,7 +9,7 @@ import {
   webkit,
 } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mts'
-import { silenceTestAudio } from './silent-audio.mjs'
+import { silenceTestAudio } from './silent-audio.mts'
 import { launchForCapture } from './stable-capture.mts'
 import { exerciseLists, exerciseMenu } from './remaining-g2-actions.mts'
 

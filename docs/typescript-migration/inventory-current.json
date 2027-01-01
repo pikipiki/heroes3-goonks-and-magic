@@ -16184,7 +16184,7 @@
     "javascriptPredecessor": "work/browser-tests/artifact-transfer-fixture.mjs",
     "guardedReplay": {
       "originalSha256": "bb8d21138b73dd922f2ef3516458c4ae06f7ccfad5cd81e65341781b04b78469",
-      "candidateSha256": "31246269cc8af018a08b46dab47c99c6d9687d6241779d7f0e5d677fb0edbbda",
+      "candidateSha256": "d848d2456003285000ba30641c4a2fd1ea7cc68bcc13a8b56c69b20cfd9ee548",
       "tests": 32,
       "assertionTraceSha256": "db934246a26acc9741f332799e3fc58ca73a0cb8eec7ef7cc443f02932e75afe"
     }
@@ -16504,7 +16504,7 @@
     "javascriptPredecessor": "work/browser-tests/hosted-castles-proof-fixture.mjs",
     "guardedReplay": {
       "originalSha256": "64eac03508fc19dabdba3ae9a421fde09a8edafaa61f2a6a8ff9ad36a5a426d3",
-      "candidateSha256": "165652f51e01cc9aa85cc09540d209e6b817fb075ae18897c8d9241392216668",
+      "candidateSha256": "783add616cc46f5760ee9467efa75b835632af596f0e4ec64bf2706d06fe6415",
       "tests": 32,
       "assertionTraceSha256": "18ab37fa1fee7334d3e386c4e839b3bbf53bd1996b7dbc77351e3d697c73665d"
     }
@@ -16516,7 +16516,7 @@
     "javascriptPredecessor": "work/browser-tests/hosted-code-copy-compare.mjs",
     "guardedReplay": {
       "originalSha256": "ddc80896346f2e7a60ebc103ee8df93e5b3eba82b9d72abbea9a0c735ad6c654",
-      "candidateSha256": "59b3442a91c5835889be5bbef6a7b7ee4b42a7ee1d137e2f2fab98a7c6fbca7b",
+      "candidateSha256": "03ae215637ed8f19120bac6361bb4846ecfd4dd722f757d1467faa605a83e27f",
       "tests": 64,
       "assertionTraceSha256": "5e74e2ad2fd189f2723d9a15f58ad5cb43b2ba4a12941b71989073613f01157b"
     }
@@ -16708,7 +16708,7 @@
     "javascriptPredecessor": "work/browser-tests/loading-artwork-e2e.mjs",
     "guardedReplay": {
       "originalSha256": "9fa3803d0d51ba8688a97547fe25abd5904f83b926e1f215a4add8dd06074df8",
-      "candidateSha256": "49aa01e47e522eb542739396d3f5f3386fc8367f7f25cdef290992e6f7772005",
+      "candidateSha256": "ddcc72adfc21cee52f0b28e79f3afef8c346a4314c56065ddf049647621bb11e",
       "tests": 4,
       "assertionTraceSha256": "9adaee43cdc041cd7ae3c871636d71283e514be776bda4d7a99e60d80ed069a6"
     }
@@ -16812,7 +16812,7 @@
     "javascriptPredecessor": "work/browser-tests/material-select-state-compare.mjs",
     "guardedReplay": {
       "originalSha256": "46c1bd679387314e28cc01f1a29899f188627c9e1f4aea46484079ee7de74c8a",
-      "candidateSha256": "4980472da846f060bdebcdd3abce6d59b20f59d026fcb3c6e57a9b2f136eaef0",
+      "candidateSha256": "71698c787b16b4ad81338b40d834d800d45f62ef373033c7ab157252045804ea",
       "tests": 32,
       "assertionTraceSha256": "0cd237c939d05cbceb19ece65b30acd0d6dd9782d40ede348b59f85badd050d4"
     }
@@ -16990,7 +16990,7 @@
     "javascriptPredecessor": "work/browser-tests/native-resource-amounts-compare.mjs",
     "guardedReplay": {
       "originalSha256": "16ccee8f9264a18f7f3ab32441fa3911f4cfd527d95b2e973b73c60561699050",
-      "candidateSha256": "39cbabd009d4184258586116e614fb4ada6a56bf8ef9f097f2e9a202af860bfd",
+      "candidateSha256": "9c768ef0e7a968a51d3483639feca9abf85cc57a7f836bba0d9476019eba47e9",
       "tests": 32,
       "assertionTraceSha256": "521e3dc18abda954cf253f8326f86f84915d064742152e773b24ac2d8f558bc7"
     }
@@ -17046,7 +17046,7 @@
     "javascriptPredecessor": "work/browser-tests/online-room-rail-e2e.mjs",
     "guardedReplay": {
       "originalSha256": "b8617672a5a9e7720a61de862c48f61111799fc62567e37e1ee1afac45464b66",
-      "candidateSha256": "2249b87091d3126cd56ed1bc23d2beeeb5c92f7e9dd4c09ec5f8d4a138cc03b3",
+      "candidateSha256": "96ac26e4e80424fbae09c5ef254c2f8db8a3fdffbe6d826e3fc0039d6877691f",
       "tests": 96,
       "assertionTraceSha256": "c86b9c772282a83ad4cc55950eabb3fa6784353b30af75ac13e78c0e37baa383"
     }
@@ -17199,7 +17199,7 @@
     "javascriptPredecessor": "work/browser-tests/qualify-campaign-bonus.mjs",
     "guardedReplay": {
       "originalSha256": "c592768da939278d5339b1d49cc227cb71bb7ee03d946327bc4874a3e209aafe",
-      "candidateSha256": "4c48cef11101f383f41f3fe2314b4f832f83934d6835e8f88b675da7f0ac1d89",
+      "candidateSha256": "2d358cc2f4d244e768585a40caddbf183d4c2c0fc1d34b75ab23bba9924190e1",
       "tests": 16,
       "assertionTraceSha256": "79709e1e1091164bd0ec14e53eb0c613621e8ccc0bf44ddb7ca2c82d6d1a07e0"
     }
@@ -17217,7 +17217,7 @@
     "javascriptPredecessor": "work/browser-tests/qualify-cave-demolition.mjs",
     "guardedReplay": {
       "originalSha256": "260518ac789f54d5d59b37d89e589687656c9015a5575f0eb9f1dcdc71adf8d5",
-      "candidateSha256": "dff9ad6ecf89325896fdf80a97ddd7b87304d980dd746133eef00f7072305b9c",
+      "candidateSha256": "b1e75ccb3b3d38fae07fb59202449364cacbd30cf0b47b9877c4e65703d90e3e",
       "tests": 16,
       "assertionTraceSha256": "843a3e87dea2e50dead363a091bf2736e7538e7c16a296396a483caf76594550"
     }
@@ -17235,7 +17235,7 @@
     "javascriptPredecessor": "work/browser-tests/qualify-city-scenes.mjs",
     "guardedReplay": {
       "originalSha256": "0a766156d4ba684c698f7eb7c95e06e0235e8b8580a5646f6051e7aa7f993a25",
-      "candidateSha256": "301de2019d89e5b954e847e86d8cf41f0eb634f8a89010b6068b8ca9a1a6a201",
+      "candidateSha256": "c48e7a05cc55867d8f857df7fa98a46aed745ae26ad10b5078ef961004493589",
       "tests": 48,
       "assertionTraceSha256": "959b72befb2587a2f0c2fe83428479cc1e92f09eb31462b2d2c644143fbd59e6"
     }
@@ -17299,7 +17299,7 @@
     "javascriptPredecessor": "work/browser-tests/qualify-storage-navigation.mjs",
     "guardedReplay": {
       "originalSha256": "d2ea93adf71fc4dce0485920eed3498c0fa3e34ceb0419d41742bbb7e3ab1ba6",
-      "candidateSha256": "4097d2fc7bd191e0d410af15b52df89f9b58fc44baac89e3e7a5c9e2cfc32e08",
+      "candidateSha256": "79115c28eaa5f8f7f895f0193a15d0c71f089ca476a5c5d165f17c2cd2d44603",
       "tests": 32,
       "assertionTraceSha256": "bbd468705c27b8adb666414ccdec9b2f9e87ef0e4f73b4af804088f8e4001bd6"
     }
@@ -17339,7 +17339,7 @@
     "javascriptPredecessor": "work/browser-tests/qualify-town-transfer.mjs",
     "guardedReplay": {
       "originalSha256": "da3633cfba00b40de645c2469f9d5cc69e5ce1744dffcc3aa1be1989f121fabc",
-      "candidateSha256": "2384307ea60aef0caea0ef964ffdb6722ad80a897b8a7cb9739ab2072dc0abe8",
+      "candidateSha256": "4835bdd22ce1fc312f68e55c22e46afe829139867654edf8a3d3177f058fd6c8",
       "tests": 12,
       "assertionTraceSha256": "9f2f7ccea4dc21be6c7f3e4749a2f5e9796a6db467ac0aed64e06db6e1d957c5"
     }
@@ -17392,7 +17392,7 @@
     "javascriptPredecessor": "work/browser-tests/resource-rows-compare.mjs",
     "guardedReplay": {
       "originalSha256": "dc99799abbf51d97ffa5e22381375e6f73af3189c7b5f0589a1b67ab2c5228fc",
-      "candidateSha256": "6a753499a4523c5c7259d4166afa440d688de79b19bc3573e87f09c6de7660f6",
+      "candidateSha256": "da71f0dbd46caa6835d8c3023e926ebd0de7fda2d832fd863a5905387616f80c",
       "tests": 32,
       "assertionTraceSha256": "bacb08e21bca78dbdbdd3654249e775f28bb9016507ae757a9aef648197cc641"
     }
@@ -17477,7 +17477,7 @@
     "javascriptPredecessor": "work/browser-tests/spell-cancel-compare.mjs",
     "guardedReplay": {
       "originalSha256": "dbd94e2e2045f977d8996da4b825786da21e4f6297b0fd7d0abe5307ac6f11a3",
-      "candidateSha256": "1c7ceed88e94e6ab0e1318fb3d8f3059b0d47b5f505ce862371af7da55cdb833",
+      "candidateSha256": "d595b8f17060273ae98e28a6eae5ceb97f0ca09b6aa0177ae54efab738b6c45c",
       "tests": 32,
       "assertionTraceSha256": "c2dd2786264ea010c57c67e9d0649db37ca79a0823d387ac3674fc31b7b2ac95"
     }
@@ -17592,7 +17592,7 @@
     "javascriptPredecessor": "work/browser-tests/town-portrait-compare.mjs",
     "guardedReplay": {
       "originalSha256": "9aabbe3d25d16c51d1d0cb8cc225208b35758f42c627f3eba9e78252f997aeec",
-      "candidateSha256": "79456d29ba62662bdc5b9c104dec581304d56461f121ec9af71405a670154bcf",
+      "candidateSha256": "6015a15a2a2c8449f3667ddb8f806570050bf08d6404632991d9600cc3fe9282",
       "tests": 160,
       "assertionTraceSha256": "65adf37fb091f9d155783e166d4b2d4fa09595d6596babd71736d200ea79c5ed"
     }
@@ -17680,7 +17680,7 @@
     "javascriptPredecessor": "work/browser-tests/weekly-roster-state-compare.mjs",
     "guardedReplay": {
       "originalSha256": "b4c4909b7bc3ae96de5bee8a96cd2b2887cf05d03e0f16c12825b4483a4da231",
-      "candidateSha256": "38c40ae269a7c0338822f9a3e1a639ddb70f975fc2897dc5f3e7ea808fa7d9d9",
+      "candidateSha256": "b8d7f9e6b73ee8a0e9c83c682d28c5c79acd3d9ce9717d28bb1f4ae71d6a3691",
       "tests": 64,
       "assertionTraceSha256": "e1ab1dfdf036a3f75aca82b14437d983361f96b72b598de3eeec73287dd9ae73"
     }
@@ -22105,7 +22105,7 @@
     "javascriptPredecessor": "work/browser-tests/battle-view-labels-e2e.mjs",
     "guardedReplay": {
       "originalSha256": "93489c80d8dc70f361b44c9de6e1f36cff02dd44c8f96389d210a017e63aca3e",
-      "candidateSha256": "a31fecd023c1b549a855ae8966d281a01f8d2c001585e1f2dd7ec3c2b2f02c65",
+      "candidateSha256": "045e0e4beecef64876fb2b99a4937d73ce21e5b5841648b35dbeecf0fc4ef8d0",
       "tests": 16,
       "assertionTraceSha256": "7d0ae3500b4df54627fb797547d22a2eb14d1d1c23e8768d7a0a857cf0eba640"
     }
@@ -22117,7 +22117,7 @@
     "evidence": "Chromium et WebKit, français et anglais, 64 cas et 648 assertions Playwright identiques.",
     "guardedReplay": {
       "originalSha256": "4b7b857df89b8f8c92ffa81746ca64c8052c2405dc5b3a96cc047881d65a5a86",
-      "candidateSha256": "5f60ccb1d171410194100a61ea433ba3a6c0c5f1df61f58af937357155cac883",
+      "candidateSha256": "33f7e7f7bb7d91ef934154ba0aa40b6276cdeaefe1ce851864832df177d1cac5",
       "tests": 64,
       "assertionTraceSha256": "cbcdc3ba5a9183b2fde7963175d0aafad57e616a88e478b632ed72964b7958b9"
     }
@@ -22134,7 +22134,7 @@
     "javascriptPredecessor": "work/browser-tests/header-titles-e2e.mjs",
     "guardedReplay": {
       "originalSha256": "7f4c73a1a37ccd28b4016b0075a6a76296eb81c6f14b02693c28dd7ac1bbbe38",
-      "candidateSha256": "f045807a2f08fd7bedc5b42d5321b4158787a713c10ebbb267cdd65bcf246120",
+      "candidateSha256": "9b7a6f72d5d87a6f45c3b3b8959bbd93272a3223a2e842e078b291a5d90f1069",
       "tests": 16,
       "assertionTraceSha256": "e45de1701433d3ecae9f8a96ab7328b26624e7303c05fe24dd398e49b5cd25f5"
     }
@@ -22146,7 +22146,7 @@
     "javascriptPredecessor": "work/browser-tests/shell-accessibility-e2e.mjs",
     "guardedReplay": {
       "originalSha256": "4c6e44c9e960465c4a31cc456eaf16fcc70d9e8823b29d1108f854ea15f757b6",
-      "candidateSha256": "e6a992d809e403419946868a9dbb5b0273cece62149619056a7a8b66bd66879a",
+      "candidateSha256": "79bc3fbbb7f8fd4a4be113ca15c9b3a9fd132928707444c537586cf2a5d1ab2f",
       "tests": 72,
       "assertionTraceSha256": "3a24f8f1076c949123133cde6da49754f891ef528ea7c8a93ad6d84869e7bb7c"
     }
@@ -24558,7 +24558,7 @@
     "guardedReplay": {
       "tests": 2,
       "originalSha256": "e87951744e27048cb82efb76653f2e25e56c7bea50c501f99be326a18c319f5d",
-      "candidateSha256": "e88a25a3a3ccea33a6e5a5f73160832570797047f0374da11ac0ebf351facbe5",
+      "candidateSha256": "0cadb8048ff4bfc246f28476fe5914da4d5b59f9474aa8929c8f1b611179b26e",
       "assertionTraceSha256": "857fe79eb830420f8c6cbb000582b7e2aa53181adfc9c74c6c261e6f1d2d6e04"
     },
     "role": "active_test",
@@ -24639,7 +24639,7 @@
     "guardedReplay": {
       "tests": 2,
       "originalSha256": "83789fd12bb6825c11c4be0658ffba3932379583a13f8d54cb0a5892188ec8c6",
-      "candidateSha256": "a592c2e4883aa31698f22accaab27feb9e339a47ab9e43f4f1dde3874f144d8c",
+      "candidateSha256": "a9de020c8869e18ead91468ef47b751d8ebf628489973c12f59cc3718faec394",
       "assertionTraceSha256": "99e234eee12754b12298c1e67a89ed512d646dd8997c34bc1c2a84ae32151f59"
     }
   },
@@ -27705,7 +27705,7 @@
     "javascriptPredecessor": "work/browser-tests/offline-game-native-e2e.mjs",
     "guardedReplay": {
       "originalSha256": "6d637378241c59a80972669ee7543f168f6eef5ce2d37ddc53e49b0b40578064",
-      "candidateSha256": "0180b8b381e3367fab53ee6bfa63079c8b6926c2a33fc8e22a03a576806091b3",
+      "candidateSha256": "9881bfc046fe763facd57427ee03db02838fdc539ddf3ede4147ef825526de7e",
       "tests": 1,
       "assertionTraceSha256": "3407262109dc685f0fa4f80a6ce5090182fb1dbe413a8d8e58a56b072281bafa"
     }
@@ -28425,5 +28425,17 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Refuse une trame incomplète ou modifiée et tout changement d’assertion ou de destinataire."
+  },
+  "work/browser-tests/silent-audio.mjs": {
+    "evidence": "Remplacé par work/browser-tests/silent-audio.mts avec le même code après effacement des types.",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "work/browser-tests/silent-audio.mts": {
+    "control": "vitest",
+    "evidence": "scripts-media-and-focus-100 et quatre comparateurs Vitest, 28 cas et 90 assertions identiques, couverture totale.",
+    "owner": "quality",
+    "role": "active_source",
+    "javascriptPredecessor": "work/browser-tests/silent-audio.mjs"
   }
 }

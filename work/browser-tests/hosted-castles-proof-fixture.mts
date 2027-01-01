@@ -1,6 +1,6 @@
 import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import { extname } from 'node:path'
-import { silenceTestAudio } from './silent-audio.mjs'
+import { silenceTestAudio } from './silent-audio.mts'
 
 import type { Page } from 'playwright-core'
 import type { CastleBridge } from './hosted-castles-proof-scenarios.types.mts'

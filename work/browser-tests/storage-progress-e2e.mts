@@ -5,7 +5,7 @@ import { writeFile } from 'node:fs/promises'
 import { setImmediate as nextTurn } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 import { chromium, webkit } from 'playwright-core'
-import { silenceTestAudio } from './silent-audio.mjs'
+import { silenceTestAudio } from './silent-audio.mts'
 
 import type { Page } from 'playwright-core'
 import type { ProgressCall } from './storage-progress-e2e.types.mts'

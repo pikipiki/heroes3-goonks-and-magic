@@ -278,7 +278,7 @@ export const coveredModules = [
   'work/browser-tests/server.mjs',
   'work/browser-tests/screen-capture-process.mts',
   'work/browser-tests/static-server.mts',
-  'work/browser-tests/silent-audio.mjs',
+  'work/browser-tests/silent-audio.mts',
   'work/browser-tests/worker-coverage.mjs',
   'tests/quality/browser-module-paths.mts',
   'tests/quality/browser-modules.mts',

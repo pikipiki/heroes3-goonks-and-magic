@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { isDeepStrictEqual } from 'node:util'
 import { chromium, webkit } from 'playwright-core'
 import sharp from 'sharp'
-import { silenceTestAudio } from './silent-audio.mjs'
+import { silenceTestAudio } from './silent-audio.mts'
 
 const repository = fileURLToPath(new URL('../..', import.meta.url))
 const origin = 'http://simulated-engine.test'

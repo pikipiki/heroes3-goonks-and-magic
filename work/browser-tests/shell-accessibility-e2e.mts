@@ -5,7 +5,7 @@ import {
 } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { stateFor, screenCases } from './material-screen-cases.mjs'
 import { openShell, readEntries } from './shell-fixture.mjs'
-import { silenceTestAudio } from './silent-audio.mjs'
+import { silenceTestAudio } from './silent-audio.mts'
 
 import type { Browser, Page } from 'playwright'
 import type { MatrixCase } from './material-screen-cases.mjs'

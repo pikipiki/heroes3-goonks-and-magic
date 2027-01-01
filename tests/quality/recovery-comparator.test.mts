@@ -56,7 +56,7 @@ vi.mock('./storybook-pixels.mts', () => ({
   compareStorybookPixels: doubles.compare,
 }))
 vi.mock('./visual-changes.mts', () => ({ visualExitCode: doubles.exit }))
-vi.mock('../../work/browser-tests/silent-audio.mjs', () => ({
+vi.mock('../../work/browser-tests/silent-audio.mts', () => ({
   silenceTestAudio: vi.fn(),
 }))
 vi.mock('../../work/browser-tests/stable-capture.mts', () => ({

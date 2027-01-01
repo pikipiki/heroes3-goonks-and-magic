@@ -15,7 +15,7 @@ import {
   wording,
 } from './bounded-concealment-cases.mts'
 import { openShell, readOrders } from './shell-fixture.mjs'
-import { silenceTestAudio } from './silent-audio.mjs'
+import { silenceTestAudio } from './silent-audio.mts'
 
 async function expectOutOfReach(control, place) {
   await expect(control, place).toHaveCount(1)

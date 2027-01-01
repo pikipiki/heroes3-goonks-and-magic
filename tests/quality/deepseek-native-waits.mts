@@ -138,3 +138,15 @@ export function nativeWaitDraft(source: string, target: string): string {
 
   return sameErasedModule(source, proposal) ? proposal : source
 }
+
+const WAIT_DIAGNOSTIC = /^TS(?:2554|7006|7031): /u
+const WAIT_RECEIVER =
+  "is not assignable to type '(ready: () => boolean) => NativeWaitResult'.\n" +
+  '  Target signature provides too few arguments. Expected 2 or more, but got 1.'
+
+export function waitDiagnostic(message: string): boolean {
+  const missingArgument =
+    message.startsWith('TS2322: Type ') && message.endsWith(WAIT_RECEIVER)
+
+  return WAIT_DIAGNOSTIC.test(message) || missingArgument
+}

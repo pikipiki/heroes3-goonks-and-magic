@@ -10,7 +10,7 @@ import {
 } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mts'
 import { battleInspectionScreenCases } from './battle-inspection-screen-cases.mts'
-import { silenceTestAudio } from './silent-audio.mjs'
+import { silenceTestAudio } from './silent-audio.mts'
 import { launchForCapture } from './stable-capture.mts'
 import type { Browser, Page } from 'playwright'
 

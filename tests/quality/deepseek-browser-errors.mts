@@ -3,12 +3,45 @@ import typescript from 'typescript'
 import type { Node } from 'typescript'
 
 const BROWSER_TEST = /^work\/browser-tests\/[a-z\d-]+\.mts$/u
+const COLLECTORS = new Map([
+  ['errors', 'pageerror'],
+  ['rejects', 'pageerror'],
+  ['consoleErrors', 'console'],
+  ['navigations', 'framenavigated'],
+  ['requestFailures', 'requestfailed'],
+])
 const MESSAGE = 'string'
 const STACK = 'string | undefined'
 const CONSOLE_RECORD =
   "{ output: string; location: ReturnType<import('playwright-core').ConsoleMessage['location']> }"
 
-function pushedType(argument: Node): string | undefined {
+export function collectorDiagnostic(message: string): boolean {
+  const match = /^TS(?:7034|7005): Variable '(\w+)' implicitly has /u.exec(
+    message,
+  )
+  const collector = match?.[1]
+
+  return collector !== undefined && COLLECTORS.has(collector)
+}
+
+function pushedType(argument: Node, collector: string): string | undefined {
+  const text = argument.getText()
+  if (collector === 'requestFailures') {
+    return text === '[url.pathname, request.failure()?.errorText]'
+      ? '[string, string | undefined]'
+      : undefined
+  }
+
+  if (collector === 'navigations') {
+    return text === 'frame.url()' ? MESSAGE : undefined
+  }
+
+  if (collector === 'consoleErrors') {
+    return /^message\.text\(\)\.slice\(0,\s*\d+\)$/u.test(text)
+      ? MESSAGE
+      : undefined
+  }
+
   if (typescript.isStringLiteral(argument)) {
     return MESSAGE
   }
@@ -21,7 +54,6 @@ function pushedType(argument: Node): string | undefined {
     return argument.name.text === 'message' ? MESSAGE : undefined
   }
 
-  const text = argument.getText()
   if (/^\w+\.text\(\)$/u.test(text)) {
     return MESSAGE
   }
@@ -38,10 +70,25 @@ function pushedType(argument: Node): string | undefined {
 }
 
 export function browserErrorDraft(source: string, target: string): string {
-  if (!BROWSER_TEST.test(target) || !source.includes('pageerror')) {
+  if (!BROWSER_TEST.test(target)) {
     return source
   }
 
+  let draft = source
+  for (const [collector, event] of COLLECTORS) {
+    if (source.includes(event) && source.includes(collector + '.push')) {
+      draft = annotateCollector(draft, target, collector)
+    }
+  }
+
+  return draft
+}
+
+function annotateCollector(
+  source: string,
+  target: string,
+  collector: string,
+): string {
   const tree = typescript.createSourceFile(
     target,
     source,
@@ -54,7 +101,7 @@ export function browserErrorDraft(source: string, target: string): string {
   function visit(node: Node): void {
     if (
       typescript.isVariableDeclaration(node) &&
-      node.name.getText() === 'errors'
+      node.name.getText() === collector
     ) {
       if (!node.type && node.initializer?.getText() === '[]') {
         positions.push(node.name.end)
@@ -63,10 +110,10 @@ export function browserErrorDraft(source: string, target: string): string {
 
     if (
       typescript.isCallExpression(node) &&
-      node.expression.getText() === 'errors.push'
+      node.expression.getText() === collector + '.push'
     ) {
       for (const argument of node.arguments) {
-        variants.add(pushedType(argument))
+        variants.add(pushedType(argument, collector))
       }
     }
 

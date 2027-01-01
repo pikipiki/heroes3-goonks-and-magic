@@ -4,7 +4,7 @@ import { createRequire } from 'node:module'
 import { extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { PNG } from 'pngjs'
-import { silenceTestAudio } from '../../work/browser-tests/silent-audio.mjs'
+import { silenceTestAudio } from '../../work/browser-tests/silent-audio.mts'
 import {
   assertInstallResult,
   beginInstallFixture,

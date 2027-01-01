@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { chromium } from 'playwright-core'
-import { silenceTestAudio } from './silent-audio.mjs'
+import { silenceTestAudio } from './silent-audio.mts'
 import { checkPurchasedMachineLevels } from './wog-machine-upgrades-cases.mjs'
 import { selectHeroTab } from './native-ui-actions.mjs'
 

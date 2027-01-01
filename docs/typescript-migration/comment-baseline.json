@@ -1674,7 +1674,7 @@
     "work/browser-tests/shipyard-native-e2e.mjs": {
       "fbf4be4b0f9eed368da4d246d104e275a153c4996ac4ffd38a66cb83c905c372": 1
     },
-    "work/browser-tests/silent-audio.mjs": {
+    "work/browser-tests/silent-audio.mts": {
       "af6ef6a74dbe72c950ba878869d2c4ddec54d53c6fea161bc6a0820795e84b05": 1,
       "20ac9ec224aa4f7c17c5314843b8774531289d3218069381c23d7bdec490fb20": 1
     },

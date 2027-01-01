@@ -4,7 +4,7 @@ import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { serveWithMaps } from './native-map-overlay.mjs'
 import { followPublishedState } from './native-published-state.mjs'
 import { openSavedProfile } from './saved-profile.mts'
-import { silenceTestAudio } from './silent-audio.mjs'
+import { silenceTestAudio } from './silent-audio.mts'
 
 const engines = { chromium, webkit }
 const installationLimit = Number(process.env.GOONK_INSTALLATION_LIMIT || 240000)

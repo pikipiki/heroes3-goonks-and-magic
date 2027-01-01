@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { chromium, webkit } from 'playwright-core'
 import { savedLanguage, eventually } from './engine-bridge-fixture.mjs'
-import { silenceTestAudio } from './silent-audio.mjs'
+import { silenceTestAudio } from './silent-audio.mts'
 
 const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8782'
 const siteRoot = process.env.GOONK_TEST_SITE_ROOT

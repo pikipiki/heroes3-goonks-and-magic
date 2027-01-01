@@ -1,5 +1,37 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 1er janvier 2027 — P08 et P09, audio des tests et listes Playwright
+
+Après `18023c813`, le module partagé `silent-audio` passe en TypeScript.
+Le code exécuté est identique après effacement des types. Seule
+l’extension change dans les 70 références actives modifiées. La
+construction rétablit l’ancien chemin pour les témoins gelés et
+`mobile-upgrade-native-e2e`, dont la ligne d’import comporte aussi deux
+accès navigateur hérités. Aucune exception de lint ajoutée.
+
+- 28 cas et 90 assertions identiques par cas, couverture de 100 % des
+  lignes, instructions, fonctions et branches. Salon en ligne sur Chromium
+  et WebKit en français et anglais, 96 cas et même séquence de 912 appels
+  Playwright. Typage strict UI et qualité, format, lint indexé, inventaire,
+  signaux, commentaires et construction vérifiés. 904 tests dans 79 suites.
+- Le préparateur reconnaît les listes de navigations, erreurs de console,
+  rejets et requêtes échouées. Sur les 14 brouillons du pilote, quatre
+  progressent et les diagnostics passent de 548 à 536 pour 978 initialement.
+  Une seconde compilation reproduit les diagnostics. Aucun des 14 ne
+  compile encore seul. Aucun envoi, dernier pilote réel à 1/20,
+  reprise des vagues uniquement à partir de 10/20.
+- 40 conversions contrôlées depuis `394fa3f15`. Il reste 486 fichiers,
+  dont 383 tests, 58 outils, 35 sources et 10 prototypes. Les 1 063
+  chemins gelés restent intacts.
+
+Poursuivre les contrats partagés. Le typage de wait expose une valeur
+d’or potentiellement absente et une propriété de canevas non garantie
+dans deux parcours. Le harnais refuse correctement ces deux brouillons.
+Ne pas remplacer ces contrôles par des assertions de type. Regrouper les
+ports validés avant précontrôle et qualification du même commit puis
+Pages et Safari. Seules les références de couverture de pages.yml peuvent
+changer. Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, commandes natives et chargement
 
 Après `94868d336`, le préparateur extrait les signatures des imports du

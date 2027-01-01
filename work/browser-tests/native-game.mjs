@@ -4,7 +4,7 @@ import { EventEmitter, once } from 'node:events'
 import { fileURLToPath } from 'node:url'
 import { chromium, webkit } from 'playwright-core'
 import { keepLastActions } from './native-action-journal.mjs'
-import { silenceTestAudio } from './silent-audio.mjs'
+import { silenceTestAudio } from './silent-audio.mts'
 
 const repository = fileURLToPath(new URL('../..', import.meta.url))
 const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8777'

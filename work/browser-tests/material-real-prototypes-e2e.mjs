@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
-import {silenceTestAudio} from './silent-audio.mjs';
+import {silenceTestAudio} from './silent-audio.mts';
 const origin=process.env.REAL_UI_ORIGIN||'http://127.0.0.1:8941';
 const output=process.env.REAL_UI_CAPTURE_OUTPUT||'/tmp/heroes-real-ui-captures';fs.mkdirSync(output,{recursive:true});
 const sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');

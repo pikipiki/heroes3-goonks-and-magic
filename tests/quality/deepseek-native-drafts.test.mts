@@ -137,6 +137,19 @@ const ERROR_LOG =
 
 test.each([
   [ERROR_LOG, 'string[]'],
+  [ERROR_LOG.replaceAll('errors', 'rejects'), 'rejects: string[]'],
+  [
+    "const navigations=[]; page.on('framenavigated', frame => navigations.push(frame.url()))",
+    'navigations: string[]',
+  ],
+  [
+    "const consoleErrors=[]; page.on('console', message => consoleErrors.push(message.text().slice(0, 300)))",
+    'consoleErrors: string[]',
+  ],
+  [
+    "const requestFailures=[]; page.on('requestfailed', request => requestFailures.push([url.pathname, request.failure()?.errorText]))",
+    'requestFailures: Array<[string, string | undefined]>',
+  ],
   [
     ERROR_LOG.replace('fault.message', 'fault.stack'),
     'Array<string | undefined>',
@@ -155,6 +168,8 @@ test.each([
 
 test.each([
   ERROR_LOG + '; errors.push(unknownValue)',
+  "const navigations=[]; page.on('framenavigated', frame => navigations.push(frame))",
+  "const requestFailures=[]; page.on('requestfailed', request => requestFailures.push([url.pathname]))",
   ERROR_LOG + '; { const errors = [] }',
   ERROR_LOG.replace('pageerror', 'unrelated'),
   ERROR_LOG.replace('errors=[]', 'errors: Error[]=[]'),
