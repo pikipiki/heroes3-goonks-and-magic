@@ -14,7 +14,7 @@ import {
   unwrappedBranchEdits,
 } from './migration-guard-blocks.mts'
 
-import { checksReloadResponse } from './migration-reload-guard.mts'
+import { checksRetryObservation } from './migration-reload-guard.mts'
 import { additionalRequiredGuardEdits } from './migration-required-guard.mts'
 
 import type {
@@ -204,7 +204,7 @@ function guardNodes(tree: SourceFile, target: string): IfStatement[] {
       const allowed =
         !insideAssertion(node) ||
         checksMappedRecord(node, target, insideAssertion) ||
-        checksReloadResponse(node, target, insideAssertion)
+        checksRetryObservation(node, target, insideAssertion)
       if (allowed) {
         guards.push(node)
 

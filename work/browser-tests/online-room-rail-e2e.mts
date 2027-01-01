@@ -7,7 +7,10 @@ import { screenCases, stateFor } from './material-screen-cases.mjs'
 import { openShell } from './shell-fixture.mjs'
 import { silenceTestAudio } from './silent-audio.mjs'
 
-const wording = {
+import type { Page, ViewportSize } from 'playwright-core'
+import type { RoomWording } from './online-room-rail-e2e.types.mts'
+
+const wording: Record<string, RoomWording> = {
   fr: {
     more: 'Autres actions',
     classic: 'Vue classique',
@@ -37,10 +40,21 @@ const sizes = [
   { width: 1180, height: 820 },
   { width: 390, height: 844 },
 ]
-const caseState = (screen) =>
+
+const caseState = (screen: string) =>
   stateFor(screenCases.find(([title]) => title === screen))
 
-async function expectWholeActions(page, words, screen, viewport, place) {
+async function expectWholeActions(
+  page: Page,
+  words: RoomWording,
+  screen: string,
+  viewport: ViewportSize,
+  place: string,
+): Promise<void> {
+  if (words.views[screen] === undefined) {
+    throw new Error('Missing room wording')
+  }
+
   const [heading, action] = words.views[screen]
   const lobby = page.getByRole('region', { name: heading, exact: true })
   const title = lobby.getByRole('heading', { name: heading, exact: true })
@@ -49,6 +63,7 @@ async function expectWholeActions(page, words, screen, viewport, place) {
   const account = lobby.getByText('Sylvia', { exact: true }).first()
   for (const control of [main, more])
     await expect(control, place).toBeInViewport({ ratio: 1 })
+
   await expect(async () => {
     const [first, second, above, name] = [
       await main.boundingBox(),
@@ -56,10 +71,24 @@ async function expectWholeActions(page, words, screen, viewport, place) {
       await title.boundingBox(),
       await account.boundingBox(),
     ]
+    if (first === null || second === null) {
+      throw new Error('Missing action bounds')
+    }
+
     for (const box of [first, second])
       expect(Math.round(box.height), place).toBe(48)
+
     if (viewport.width < viewport.height) return
+
+    if (above === null) {
+      throw new Error('Missing heading bounds')
+    }
+
     expect(first.y, place).toBeGreaterThanOrEqual(above.y + above.height)
+    if (name === null) {
+      throw new Error('Missing account bounds')
+    }
+
     expect(first.y, place).toBeGreaterThanOrEqual(name.y + name.height)
     expect(second.y, place).toBeGreaterThanOrEqual(first.y + first.height)
   }).toPass({ timeout: 5000 })
@@ -81,6 +110,10 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
       await silenceTestAudio(page)
       const show = await openShell(page, screenCases, language)
       const words = wording[language]
+      if (words === undefined) {
+        throw new Error('Missing room language')
+      }
+
       for (const viewport of sizes)
         for (const screen of Object.keys(words.views)) {
           const size = `${viewport.width}x${viewport.height}`
@@ -92,9 +125,14 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
             await expectWholeActions(page, words, screen, viewport, place)
           } catch (error) {
             failures += 1
+            if (!(error instanceof Error)) {
+              throw new Error('Unknown room error')
+            }
+
             console.error(`FAIL ${place}\n${error.message}`)
           }
         }
+
       await page.close()
       console.log(`DONE ${engineName} ${language}`)
     }
@@ -102,5 +140,7 @@ for (const [engineName, engine] of Object.entries({ chromium, webkit })) {
     await browser.close()
   }
 }
+
 if (failures) throw new Error(`${failures} online room layouts failed`)
+
 console.log('PASS online room actions stay whole at every size')

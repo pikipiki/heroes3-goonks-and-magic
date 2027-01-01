@@ -8,6 +8,7 @@ const TYPED_WITNESSES = [
   'qualify-battle-single-loss',
   'qualify-guild-population',
   'qualify-henchman-banner',
+  'online-room-rail-e2e',
   'qualify-campaign-bonus',
   'qualify-tavern-candidate',
   'material-select-state-compare',

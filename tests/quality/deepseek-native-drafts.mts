@@ -10,6 +10,7 @@ import {
   FOUR_LOTS,
   browserParameterDraft,
   scenarioParameterDraft,
+  screenParameterDraft,
 } from './deepseek-browser-parameters.mts'
 import { browserErrorDraft } from './deepseek-browser-errors.mts'
 import { nativeWaitDraft } from './deepseek-native-waits.mts'
@@ -28,11 +29,13 @@ const CALLBACK =
 const GUARD =
   "if (goonkMobileState === undefined) { throw new Error('Missing goonkMobileState') }"
 const PARAMETER_DIAGNOSTIC = /^TS(?:7006|7031): /u
+const PARAMETER_STAGES = new Set(['parameters', 'scenario', 'screen'])
 const DRAFT_STAGES = new Map([
   ['wait', nativeWaitDraft],
   ['errors', browserErrorDraft],
   ['scenario', scenarioParameterDraft],
   ['parameters', browserParameterDraft],
+  ['screen', screenParameterDraft],
   ['output', browserOutputDraft],
   ['command', nativeCommandDraft],
   ['bridge', nativeBridgeDraft],
@@ -183,7 +186,7 @@ export function improvesState(
       )
     }
 
-    if (stage === 'parameters' || stage === 'scenario') {
+    if (PARAMETER_STAGES.has(stage)) {
       return PARAMETER_DIAGNOSTIC.test(message)
     }
 

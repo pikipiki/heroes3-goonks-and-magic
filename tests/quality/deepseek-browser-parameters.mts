@@ -22,6 +22,104 @@ export function browserParameterDraft(source: string, target: string): string {
   return annotateParameters(source, target, CONTRACTS, 'playwright-core')
 }
 
+const SCREEN_TEST =
+  /^work\/browser-tests\/(?:qualify-[a-z\d-]+|[a-z\d-]+-compare)\.mts$/u
+const SCREEN_CONTRACTS = new Map([
+  ['locale', 'string'],
+  ['source', 'string'],
+  ['viewport', 'ScreenViewport'],
+])
+
+export function screenParameterDraft(source: string, target: string): string {
+  if (!SCREEN_TEST.test(target) || /\bScreenViewport\b/u.test(source)) {
+    return source
+  }
+
+  const bindings = new Map(SCREEN_CONTRACTS)
+  if (/\[\s*locale\s*\]/u.test(source)) {
+    bindings.delete('locale')
+  }
+
+  const draft = annotateParameters(
+    source,
+    target,
+    bindings,
+    './qualify-screen-capture.types.mts',
+  )
+  if (draft === source || !draft.includes('source: string')) {
+    return draft
+  }
+
+  return guardComparisonRoots(draft, target)
+}
+
+const ROOTS = 'const [workspace, reference, output] = process.argv.slice(2)'
+const SOURCE_LOOP = 'for (const source of [reference, workspace]) {'
+const SOURCE_GUARD =
+  "if (source === undefined) { throw new Error('Missing comparison source') }"
+const ROOT_GUARD =
+  "if (workspace === undefined || reference === undefined) { throw new Error('Missing comparison roots') }"
+
+function guardComparisonRoots(source: string, target: string): string {
+  const tree = typescript.createSourceFile(
+    target,
+    source,
+    typescript.ScriptTarget.Latest,
+    true,
+  )
+  const roots = tree.statements.find(
+    (statement) =>
+      typescript.isVariableStatement(statement) &&
+      statement.getText() === ROOTS,
+  )
+  const guarded = source.includes(ROOT_GUARD) || source.includes(SOURCE_GUARD)
+  if (!roots || guarded) {
+    return source
+  }
+
+  const rootsEnd = roots.end
+  const positions = new Set<number>()
+  const calls = new Set<string>()
+
+  function visit(node: Node): void {
+    if (typescript.isAwaitExpression(node) && node.getStart() > rootsEnd) {
+      const call = node.getText()
+      calls.add(call)
+      if (call.startsWith('await sample(page, source,')) {
+        const loop = typescript.findAncestor(node, typescript.isForOfStatement)
+        if (loop && loop.getText().startsWith(SOURCE_LOOP)) {
+          positions.add(loop.statement.getStart() + 1)
+        }
+      }
+    }
+
+    typescript.forEachChild(node, visit)
+  }
+
+  visit(tree)
+  const offsets = [...positions]
+  if (offsets.length) {
+    let draft = source
+    for (const offset of offsets.reverse()) {
+      draft = draft.slice(0, offset) + '\n' + SOURCE_GUARD + draft.slice(offset)
+    }
+
+    return draft
+  }
+
+  const pairedSamples =
+    calls.has('await sample(reference, viewport)') &&
+    calls.has('await sample(workspace, viewport)')
+  const pairedObservations =
+    calls.has('await observe(browser, viewport, locale, reference)') &&
+    calls.has('await observe(browser, viewport, locale, workspace)')
+  if (!pairedSamples && !pairedObservations) {
+    return source
+  }
+
+  return source.slice(0, rootsEnd) + '\n' + ROOT_GUARD + source.slice(rootsEnd)
+}
+
 export function scenarioParameterDraft(source: string, target: string): string {
   if (!FOUR_LOTS.test(target) || /\bFourLots(?:Command|Tile)\b/u.test(source)) {
     return source
@@ -88,7 +186,7 @@ function annotateParameters(
 
   visit(tree)
 
-  if (!contracts.size) {
+  if (!annotations.size) {
     return source
   }
 
@@ -98,6 +196,11 @@ function annotateParameters(
     const suffix = proposal.slice(offset)
 
     proposal = prefix + annotation + suffix
+  }
+
+  contracts.delete('string')
+  if (!contracts.size) {
+    return proposal
   }
 
   const names = [...contracts].join(', ')

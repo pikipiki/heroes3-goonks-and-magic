@@ -49,7 +49,7 @@ function standaloneRetry(
   return awaited && !insideAssertion(pending)
 }
 
-export function checksReloadResponse(
+function checksReloadResponse(
   guard: IfStatement,
   target: string,
   insideAssertion: (node: Node) => boolean,
@@ -208,4 +208,63 @@ export function rethrowsFileError(value: typescript.Identifier): boolean {
   const proposed = 'function respond() { try {} ' + clause + ' }'
 
   return sameErasedModule(original, proposed)
+}
+
+const ROOM_TEST = 'work/browser-tests/online-room-rail-e2e.mts'
+const PLAYWRIGHT = '../../tests/quality/node_modules/playwright/test.mjs'
+const ROOM_BOUNDS = `await expect(async () => {
+    const [first, second, above, name] = [
+      await main.boundingBox(),
+      await more.boundingBox(),
+      await title.boundingBox(),
+      await account.boundingBox(),
+    ]
+    if (first === null || second === null) { throw new Error('Missing action bounds') }
+    for (const box of [first, second])
+      expect(Math.round(box.height), place).toBe(48)
+    if (viewport.width < viewport.height) return
+    if (above === null) { throw new Error('Missing heading bounds') }
+    expect(first.y, place).toBeGreaterThanOrEqual(above.y + above.height)
+    if (name === null) { throw new Error('Missing account bounds') }
+    expect(first.y, place).toBeGreaterThanOrEqual(name.y + name.height)
+    expect(second.y, place).toBeGreaterThanOrEqual(first.y + first.height)
+  }).toPass({ timeout: 5000 })`
+
+function checksRoomBounds(
+  guard: IfStatement,
+  target: string,
+  insideAssertion: (node: Node) => boolean,
+): boolean {
+  const block = guard.parent
+  if (target !== ROOM_TEST || !typescript.isBlock(block)) {
+    return false
+  }
+
+  if (!standaloneRetry(block, insideAssertion)) {
+    return false
+  }
+
+  const statement = typescript.findAncestor(
+    block,
+    typescript.isExpressionStatement,
+  )
+  if (
+    !statement ||
+    !trustedNamedImport(guard.getSourceFile(), 'expect', PLAYWRIGHT)
+  ) {
+    return false
+  }
+
+  return sameErasedModule(ROOM_BOUNDS, statement.getText())
+}
+
+export function checksRetryObservation(
+  guard: IfStatement,
+  target: string,
+  insideAssertion: (node: Node) => boolean,
+): boolean {
+  return (
+    checksReloadResponse(guard, target, insideAssertion) ||
+    checksRoomBounds(guard, target, insideAssertion)
+  )
 }

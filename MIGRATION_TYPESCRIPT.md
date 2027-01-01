@@ -4,6 +4,36 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 1er janvier 2027 — P08 et P09, salon en ligne et comparaisons
+
+Après `b12fdacad`, conversion locale de `online-room-rail-e2e`, refusé
+par le pilote. Les dimensions nulles déclenchent une erreur dans la
+reprise Playwright. Le contrôle vérifie la séquence complète de ce
+parcours, son import, le retour en portrait, les assertions et le délai.
+Le build conserve la commande historique.
+
+- 96 cas sur Chromium et WebKit, français et anglais. Même sortie et
+  même séquence de 912 appels aux assertions pour l’original, le port
+  et le chemin historique. Typage strict UI et qualité, lint indexé,
+  format, génération et signaux verts. 845 tests réussis dans 71 suites.
+- Le harnais réutilise ScreenViewport et vérifie les dossiers demandés
+  en ligne de commande. Il conserve les clés de langue indexées.
+  Sur 19 brouillons distincts, 7 progressent et les diagnostics résiduels
+  passent de 1 040 à 1 018. Sur les 14 témoins restants du pilote,
+  978 diagnostics initiaux et 571 résiduels, sans gain supplémentaire.
+  Double vérification des 33 par compilation et comparaison exécutable.
+  Ce contrôle hors ligne ne vaut pas acceptation par DeepSeek.
+- 38 conversions vérifiées depuis `394fa3f15`. Il reste 488 fichiers
+  dont 384 tests, 58 outils, 36 sources et 10 prototypes. Les 1 063
+  chemins gelés restent intacts. Aucun appel ni changement du registre.
+  Dernier pilote réel à 1/20, reprise des vagues à 10/20 uniquement.
+
+Poursuivre les contrats partagés, notamment la lecture des commandes
+et du parcours de focus de shell-fixture. Conserver les preuves du lot
+pour précontrôle et qualification sur le même commit puis Pages et Safari.
+Seules les références de couverture de pages.yml sont autorisées.
+Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, compagnon et transfert de bannière
 
 Après `201dc476d`, passage de qualify-henchman-banner et du test Node

@@ -1,7 +1,10 @@
 import { resolve } from 'node:path'
 import { expect, test } from 'vitest'
 
-import { scenarioParameterDraft } from './deepseek-browser-parameters.mts'
+import {
+  scenarioParameterDraft,
+  screenParameterDraft,
+} from './deepseek-browser-parameters.mts'
 import { improvesState, nativeDrafts } from './deepseek-native-drafts.mts'
 import {
   compilerDiagnostics,
@@ -168,4 +171,84 @@ test('accepts a resolved wait arity mismatch only for the native callback', () =
   expect(improvesState([mismatch], [], 'parameters')).toBe(false)
   expect(drafts.get(valid)?.source).toContain('wait: TimedNativeWait')
   expect(drafts.get(valid)?.diagnostics).toEqual([])
+})
+
+const COMPARISON = 'work/browser-tests/room-compare.mts'
+const QUALIFICATION = 'work/browser-tests/qualify-room.mts'
+const SCREEN_SOURCE =
+  HEADER +
+  'function observe(locale, source, viewport) { assert(locale && source && viewport.width) }'
+
+test.each([COMPARISON, QUALIFICATION])(
+  'reuses screen contracts in %s',
+  (target) => {
+    const draft = screenParameterDraft(SCREEN_SOURCE, target)
+
+    expect(draft).toContain(
+      "import type { ScreenViewport } from './qualify-screen-capture.types.mts'",
+    )
+    expect(draft).toContain(
+      'observe(locale: string, source: string, viewport: ScreenViewport)',
+    )
+    expect(
+      guardedMigrationDifference(SCREEN_SOURCE, draft, target),
+    ).toBeUndefined()
+    expect(screenParameterDraft(draft, target)).toBe(draft)
+  },
+)
+
+test('keeps primitives local and avoids collisions and unrelated paths', () => {
+  const source = HEADER + 'function fixture(locale) { assert(locale) }'
+  const collision = 'class ScreenViewport {}\n' + SCREEN_SOURCE
+
+  expect(screenParameterDraft(source, COMPARISON)).toBe(
+    HEADER + 'function fixture(locale: string) { assert(locale) }',
+  )
+  expect(screenParameterDraft(collision, COMPARISON)).toBe(collision)
+  expect(screenParameterDraft(SCREEN_SOURCE, TARGET)).toBe(SCREEN_SOURCE)
+})
+
+test('discards a screen draft when the source is not a directory string', () => {
+  const path = resolve(ROOT, COMPARISON)
+  const source = HEADER + 'function fixture(source) { assert(source.read()) }'
+  const files = new Map([[path, source]])
+  const options = compilerOptions()
+  const project = virtualProject(files, options)
+  const errors = compilerDiagnostics(project)
+  const drafts = nativeDrafts(files, options, project, errors, ROOT)
+
+  expect(errors.get(path)?.join(' ')).toContain('TS7006')
+  expect(drafts.has(path)).toBe(false)
+})
+
+const ROOTS = 'const [workspace, reference, output] = process.argv.slice(2)\n'
+const SAMPLE =
+  'async function sample(page, source, locale) { return labels[locale] + source }\n'
+const PAIR =
+  'for (const source of [reference, workspace]) { await sample(page, source, locale) }'
+
+test('guards each comparison root without widening language keys', () => {
+  const source = HEADER + ROOTS + SAMPLE + PAIR
+  const draft = screenParameterDraft(source, COMPARISON)
+
+  expect(draft).toContain('sample(page, source: string, locale)')
+  expect(draft).toContain('if (source === undefined)')
+  expect(draft).not.toContain('if (workspace')
+  expect(guardedMigrationDifference(source, draft, COMPARISON)).toBeUndefined()
+  expect(screenParameterDraft(draft, COMPARISON)).toBe(draft)
+})
+
+test('guards the two required roots only for a paired comparison', () => {
+  const single =
+    HEADER +
+    ROOTS +
+    'async function sample(source, viewport) { return source }\nawait sample(reference, viewport)'
+  const quoted = single + "\nconst text = 'await sample(workspace, viewport)'"
+  const source = single + '\nawait sample(workspace, viewport)'
+  const draft = screenParameterDraft(source, COMPARISON)
+
+  expect(draft).toContain('workspace === undefined || reference === undefined')
+  expect(guardedMigrationDifference(source, draft, COMPARISON)).toBeUndefined()
+  expect(screenParameterDraft(single, COMPARISON)).not.toContain('throw')
+  expect(screenParameterDraft(quoted, COMPARISON)).not.toContain('throw')
 })

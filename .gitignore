@@ -59,6 +59,7 @@ work/toolchain/
 /work/browser-tests/qualify-battle-single-loss.mjs
 /work/browser-tests/qualify-guild-population.mjs
 /work/browser-tests/qualify-henchman-banner.mjs
+/work/browser-tests/online-room-rail-e2e.mjs
 /work/browser-tests/qualify-campaign-bonus.mjs
 /work/browser-tests/qualify-tavern-candidate.mjs
 /work/browser-tests/material-select-state-compare.mjs

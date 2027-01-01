@@ -17032,10 +17032,17 @@
     "owner": "quality",
     "role": "removed"
   },
-  "work/browser-tests/online-room-rail-e2e.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs (import), run by hand; classification evidence, execution proof separate",
+  "work/browser-tests/online-room-rail-e2e.mts": {
+    "evidence": "Salon en ligne, Chromium et WebKit, français et anglais. 96 cas et 912 assertions Playwright dans le même ordre.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/online-room-rail-e2e.mjs",
+    "guardedReplay": {
+      "originalSha256": "b8617672a5a9e7720a61de862c48f61111799fc62567e37e1ee1afac45464b66",
+      "candidateSha256": "2249b87091d3126cd56ed1bc23d2beeeb5c92f7e9dd4c09ec5f8d4a138cc03b3",
+      "tests": 96,
+      "assertionTraceSha256": "c86b9c772282a83ad4cc55950eabb3fa6784353b30af75ac13e78c0e37baa383"
+    }
   },
   "work/browser-tests/opfs-bridge-contention.mts": {
     "evidence": "Parcours de stockage Chromium et WebKit. Nombre d’appels aux assertions conservé (4).",

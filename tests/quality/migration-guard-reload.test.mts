@@ -63,3 +63,59 @@ test.each([
     expect(guardedMigrationDifference(prior, candidate, TARGET)).toBeDefined()
   },
 )
+
+const ROOM = 'work/browser-tests/online-room-rail-e2e.mts'
+const IMPORT_EXPECT =
+  "import { expect } from '../../tests/quality/node_modules/playwright/test.mjs';"
+const LAYOUT =
+  IMPORT_EXPECT +
+  `await expect(async () => {
+    const [first, second, above, name] = [
+      await main.boundingBox(),
+      await more.boundingBox(),
+      await title.boundingBox(),
+      await account.boundingBox(),
+    ]
+    for (const box of [first, second])
+      expect(Math.round(box.height), place).toBe(48)
+    if (viewport.width < viewport.height) return
+    expect(first.y, place).toBeGreaterThanOrEqual(above.y + above.height)
+    expect(first.y, place).toBeGreaterThanOrEqual(name.y + name.height)
+    expect(second.y, place).toBeGreaterThanOrEqual(first.y + first.height)
+  }).toPass({ timeout: 5000 })`
+const WITH_BOUNDS = LAYOUT.replace(
+  'for (const box',
+  "if(first === null || second === null){throw new Error('Missing action bounds')} for (const box",
+)
+  .replace(
+    'expect(first.y',
+    "if(above === null){throw new Error('Missing heading bounds')} expect(first.y",
+  )
+  .replace(
+    'expect(first.y, place).toBeGreaterThanOrEqual(name',
+    "if(name === null){throw new Error('Missing account bounds')} expect(first.y, place).toBeGreaterThanOrEqual(name",
+  )
+
+test('only narrows room measurements in the original retry', () => {
+  expect(guardedMigrationDifference(LAYOUT, WITH_BOUNDS, ROOM)).toBeUndefined()
+  expect(guardedMigrationDifference(LAYOUT, WITH_BOUNDS, TARGET)).toBeDefined()
+})
+
+test.each([
+  ['first === null', 'first !== null'],
+  ['name === null', 'above === null'],
+  ['throw new Error', 'return new Error'],
+  ['toBe(48)', 'toBe(47)'],
+  ['5000', '9000'],
+  ['toPass', 'not.toPass'],
+  ['playwright/test.mjs', 'fake.mjs'],
+  ['if (viewport.width < viewport.height) return', ''],
+  ['await title.boundingBox()', 'await account.boundingBox()'],
+])('rejects altered room observation %s', (before, after) => {
+  const proposed = WITH_BOUNDS.replace(before, after)
+
+  expect(guardedMigrationDifference(LAYOUT, proposed, ROOM)).toBeDefined()
+  expect(
+    guardedMigrationDifference(LAYOUT.replace(before, after), proposed, ROOM),
+  ).toBeDefined()
+})
