@@ -16461,7 +16461,7 @@
     "javascriptPredecessor": "work/browser-tests/hosted-alert-ack-compare.mjs",
     "guardedReplay": {
       "originalSha256": "5e2b8b5fe971953899a16b20f00f55f8af787da6b287adb10c24306d0af20bd7",
-      "candidateSha256": "705253ff8667e6797426eb6d8014e99ed61c57b846b9d48dab6176185e56b6ee",
+      "candidateSha256": "6dd94963165e912b77111c7310d1c1b9aa5df0cd058bbbb4ced45f17e4871af4",
       "tests": 16,
       "assertionTraceSha256": "4eca9a8807ff854ddef5e93be97164fefb8a32b90aecc6b3d47f27163bd113aa"
     }
@@ -16488,8 +16488,8 @@
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/hosted-castles-proof-compare.mjs",
     "guardedReplay": {
-      "originalSha256": "768b2cd4e9bc3b6f10a63277cd54b2b9ef1c9e917e23f20ca377cb4ac80890c1",
-      "candidateSha256": "6b0500f13f6bd6e2d338e12691c5c93823800ea2df514add5839a43c4bbf9f76",
+      "originalSha256": "f06938dcf7e2b4d7d886659dd9604610277d71c40ef0834c67f4a619eabc00c4",
+      "candidateSha256": "8545de1fd167d6b192492e0a4249d169bb866e7e82a6e656b8484a09650a4715",
       "tests": 32,
       "assertionTraceSha256": "b4b74f1f24890e838c7047c4300c608d774fdcb3b93fd19b47b07702ef0d13cd"
     }
@@ -16513,7 +16513,7 @@
     "javascriptPredecessor": "work/browser-tests/hosted-code-copy-compare.mjs",
     "guardedReplay": {
       "originalSha256": "ddc80896346f2e7a60ebc103ee8df93e5b3eba82b9d72abbea9a0c735ad6c654",
-      "candidateSha256": "f8ec777846cbf4f5c2cbfa6134e0b51909ed504d30177eea5ad9d9c9ddad659e",
+      "candidateSha256": "59b3442a91c5835889be5bbef6a7b7ee4b42a7ee1d137e2f2fab98a7c6fbca7b",
       "tests": 64,
       "assertionTraceSha256": "5e74e2ad2fd189f2723d9a15f58ad5cb43b2ba4a12941b71989073613f01157b"
     }
@@ -16802,7 +16802,7 @@
     "javascriptPredecessor": "work/browser-tests/material-select-state-compare.mjs",
     "guardedReplay": {
       "originalSha256": "46c1bd679387314e28cc01f1a29899f188627c9e1f4aea46484079ee7de74c8a",
-      "candidateSha256": "c4dde4dc2b26b261a0f2b14b4b661e394215aaf80c7ed8f189a2b7736887cdfc",
+      "candidateSha256": "4980472da846f060bdebcdd3abce6d59b20f59d026fcb3c6e57a9b2f136eaef0",
       "tests": 32,
       "assertionTraceSha256": "0cd237c939d05cbceb19ece65b30acd0d6dd9782d40ede348b59f85badd050d4"
     }
@@ -16980,7 +16980,7 @@
     "javascriptPredecessor": "work/browser-tests/native-resource-amounts-compare.mjs",
     "guardedReplay": {
       "originalSha256": "16ccee8f9264a18f7f3ab32441fa3911f4cfd527d95b2e973b73c60561699050",
-      "candidateSha256": "281e1559fdf1ffc048a830c5cc4e97f1b531b983314063ef2a653520678893cc",
+      "candidateSha256": "39cbabd009d4184258586116e614fb4ada6a56bf8ef9f097f2e9a202af860bfd",
       "tests": 32,
       "assertionTraceSha256": "521e3dc18abda954cf253f8326f86f84915d064742152e773b24ac2d8f558bc7"
     }
@@ -17164,7 +17164,7 @@
     "javascriptPredecessor": "work/browser-tests/qualify-battle-single-loss.mjs",
     "guardedReplay": {
       "originalSha256": "666ce7e3d4bd9ab17a3b619c05c5749fdf23b021106768a30c847d2e8d4dfaed",
-      "candidateSha256": "4b3359240fb0004403dc12882167997679c7fbc2cc13be72f24390cb4b2f947a",
+      "candidateSha256": "6b2809233c3ec6cb13f3541971e3144a489e1aa3312eb681d51f737a6908712b",
       "tests": 64,
       "assertionTraceSha256": "79bb794913deec588aa8f6edb5ea5dfc3ccdee590abacea092b68e9abd66b1f1"
     }
@@ -17182,7 +17182,7 @@
     "javascriptPredecessor": "work/browser-tests/qualify-campaign-bonus.mjs",
     "guardedReplay": {
       "originalSha256": "c592768da939278d5339b1d49cc227cb71bb7ee03d946327bc4874a3e209aafe",
-      "candidateSha256": "c9e23dcb4776d2139e2b4b8e332dbca8119b3a55c3bc431cb230e8e121444b8e",
+      "candidateSha256": "4c48cef11101f383f41f3fe2314b4f832f83934d6835e8f88b675da7f0ac1d89",
       "tests": 16,
       "assertionTraceSha256": "79709e1e1091164bd0ec14e53eb0c613621e8ccc0bf44ddb7ca2c82d6d1a07e0"
     }
@@ -17200,7 +17200,7 @@
     "javascriptPredecessor": "work/browser-tests/qualify-cave-demolition.mjs",
     "guardedReplay": {
       "originalSha256": "260518ac789f54d5d59b37d89e589687656c9015a5575f0eb9f1dcdc71adf8d5",
-      "candidateSha256": "da629ffc8fc5c64655f76985893573c777a59976a56bf1be6e4d0ee2287c3b21",
+      "candidateSha256": "dff9ad6ecf89325896fdf80a97ddd7b87304d980dd746133eef00f7072305b9c",
       "tests": 16,
       "assertionTraceSha256": "843a3e87dea2e50dead363a091bf2736e7538e7c16a296396a483caf76594550"
     }
@@ -17218,7 +17218,7 @@
     "javascriptPredecessor": "work/browser-tests/qualify-city-scenes.mjs",
     "guardedReplay": {
       "originalSha256": "0a766156d4ba684c698f7eb7c95e06e0235e8b8580a5646f6051e7aa7f993a25",
-      "candidateSha256": "9babf9cd6e502c6d9cc8a46592fb5f79e417ee7f5b8a2ecf58a83aa0f78ec69b",
+      "candidateSha256": "301de2019d89e5b954e847e86d8cf41f0eb634f8a89010b6068b8ca9a1a6a201",
       "tests": 48,
       "assertionTraceSha256": "959b72befb2587a2f0c2fe83428479cc1e92f09eb31462b2d2c644143fbd59e6"
     }
@@ -17235,7 +17235,7 @@
     "javascriptPredecessor": "work/browser-tests/qualify-guild-population.mjs",
     "guardedReplay": {
       "originalSha256": "db5841aad898eb3907218b8a6ab3c38548f9a570b463ccfba81f618e5a9df60d",
-      "candidateSha256": "b17f8d11756de106bc40bf32755d60f7b60577edd3f41fab13a1e3276a6842ae",
+      "candidateSha256": "ef8e33c0ed71171e909b12fb5dc46b12233c5fc159a04441a28bc98bc85161ab",
       "tests": 32,
       "assertionTraceSha256": "585827ce64b76cdb80abeb4782bee5bf80c2f86a2db7bb9abd34b59b7e30cfb4"
     }
@@ -17275,7 +17275,7 @@
     "javascriptPredecessor": "work/browser-tests/qualify-storage-navigation.mjs",
     "guardedReplay": {
       "originalSha256": "d2ea93adf71fc4dce0485920eed3498c0fa3e34ceb0419d41742bbb7e3ab1ba6",
-      "candidateSha256": "6782b014761167748fcc05a822ed39c03cfb8d13ad1a76a11d73f459826eba7a",
+      "candidateSha256": "4097d2fc7bd191e0d410af15b52df89f9b58fc44baac89e3e7a5c9e2cfc32e08",
       "tests": 32,
       "assertionTraceSha256": "bbd468705c27b8adb666414ccdec9b2f9e87ef0e4f73b4af804088f8e4001bd6"
     }
@@ -17287,7 +17287,7 @@
     "javascriptPredecessor": "work/browser-tests/qualify-tavern-candidate.mjs",
     "guardedReplay": {
       "originalSha256": "eb7fa8938f49692af54d311a56ba5a13947b1c715f5a46a45c1dfeb6f398317e",
-      "candidateSha256": "c3a177f9b4cc86c01db910aadf7455321b263ddfbcc9d1e142f349fe04d417b9",
+      "candidateSha256": "2793d7347d4cdfca9ad0cc76fd97782e10c2c37895aed80472f6d1fb23286540",
       "tests": 32,
       "assertionTraceSha256": "3419f4461ebe981458f6604b707b31ce640dcda3879d6934519df6239ac65383"
     }
@@ -17315,7 +17315,7 @@
     "javascriptPredecessor": "work/browser-tests/qualify-town-transfer.mjs",
     "guardedReplay": {
       "originalSha256": "da3633cfba00b40de645c2469f9d5cc69e5ce1744dffcc3aa1be1989f121fabc",
-      "candidateSha256": "4249247687ac56cff37d87f10a5a36cf7e3d48ff989773865c0beea231324ee1",
+      "candidateSha256": "2384307ea60aef0caea0ef964ffdb6722ad80a897b8a7cb9739ab2072dc0abe8",
       "tests": 12,
       "assertionTraceSha256": "9f2f7ccea4dc21be6c7f3e4749a2f5e9796a6db467ac0aed64e06db6e1d957c5"
     }
@@ -17368,7 +17368,7 @@
     "javascriptPredecessor": "work/browser-tests/resource-rows-compare.mjs",
     "guardedReplay": {
       "originalSha256": "dc99799abbf51d97ffa5e22381375e6f73af3189c7b5f0589a1b67ab2c5228fc",
-      "candidateSha256": "e4b2695b52bde9012cc474e3f81e08c01cee2d7a76a1264353d9992930d74504",
+      "candidateSha256": "6a753499a4523c5c7259d4166afa440d688de79b19bc3573e87f09c6de7660f6",
       "tests": 32,
       "assertionTraceSha256": "bacb08e21bca78dbdbdd3654249e775f28bb9016507ae757a9aef648197cc641"
     }
@@ -17453,27 +17453,41 @@
     "javascriptPredecessor": "work/browser-tests/spell-cancel-compare.mjs",
     "guardedReplay": {
       "originalSha256": "dbd94e2e2045f977d8996da4b825786da21e4f6297b0fd7d0abe5307ac6f11a3",
-      "candidateSha256": "27d13943e4bb35babccf7ea6cc82adb19c5cc96df3bfc3a06d3d74652b8f5cad",
+      "candidateSha256": "1c7ceed88e94e6ab0e1318fb3d8f3059b0d47b5f505ce862371af7da55cdb833",
       "tests": 32,
       "assertionTraceSha256": "c2dd2786264ea010c57c67e9d0649db37ca79a0823d387ac3674fc31b7b2ac95"
     }
   },
-  "work/browser-tests/stable-capture.mjs": {
+  "work/browser-tests/stable-capture.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/compare-army-upgrade-quotes.mjs:10 (import); tests/quality/compare-hosted-library.mjs:11 (import); classification evidence, execution proof separate",
+    "evidence": "Sept suites Vitest, 41 cas et 107 assertions. Traces identiques par cas, résolution de l’ancien chemin après deux constructions.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "work/browser-tests/stable-capture.mjs",
+    "guardedReplay": {
+      "originalSha256": "672e1f8759c1e437689f7abb8dc904d09f4fe2b45dc931e6c75224a5aec61be6",
+      "candidateSha256": "f3cfa3224446c0e717a5ec09e210455269405020cfb7a2332e9a984bedf705cd",
+      "tests": 41,
+      "assertionTraceSha256": "af38a9155d1666de3262eb9295a32fff21ffc5dbc0febb789af2505d0403fcb8"
+    }
   },
   "work/browser-tests/stat-cards-e2e.mjs": {
     "evidence": "work/browser-tests/material-screen-cases.mjs (import), run by hand; classification evidence, execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/static-server.mjs": {
+  "work/browser-tests/static-server.mts": {
     "control": "vitest",
-    "evidence": "docs/typescript-migration/g0-scope-registry.md#fichiers-actifs-hors-mjsjsx-et-ajouts-post-af811174",
+    "evidence": "Trois tests Vitest et 23 assertions identiques par cas, 14 réponses HTTP inchangées sur le chemin historique après deux constructions.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "work/browser-tests/static-server.mjs",
+    "guardedReplay": {
+      "originalSha256": "95d7166364d1affe70ac00196e4b050b551ceb9079ac231872a625997c8ffdea",
+      "candidateSha256": "76eaefcbc068eaea4f99e98f9b2618de2892697fe13f0ebdb73a0354e2871971",
+      "tests": 3,
+      "assertionTraceSha256": "dcecfb197a363177e620155a07b7597b476a5cd88521a960860da0f061522c5c"
+    }
   },
   "work/browser-tests/storage-contract-fixture.mts": {
     "evidence": "Contrat OPFS isolé des parcours produit dans opfs-bridge-protocol",
@@ -17554,7 +17568,7 @@
     "javascriptPredecessor": "work/browser-tests/town-portrait-compare.mjs",
     "guardedReplay": {
       "originalSha256": "9aabbe3d25d16c51d1d0cb8cc225208b35758f42c627f3eba9e78252f997aeec",
-      "candidateSha256": "6889357e2f266f5cee5d51da79c2c2a622a7e74a6d94117edfd7a29581d24954",
+      "candidateSha256": "79456d29ba62662bdc5b9c104dec581304d56461f121ec9af71405a670154bcf",
       "tests": 160,
       "assertionTraceSha256": "65adf37fb091f9d155783e166d4b2d4fa09595d6596babd71736d200ea79c5ed"
     }
@@ -17642,7 +17656,7 @@
     "javascriptPredecessor": "work/browser-tests/weekly-roster-state-compare.mjs",
     "guardedReplay": {
       "originalSha256": "b4c4909b7bc3ae96de5bee8a96cd2b2887cf05d03e0f16c12825b4483a4da231",
-      "candidateSha256": "5862923035f844e391042c5449c1fe3f3d206b8682701621d006b751d9b1d84b",
+      "candidateSha256": "38c40ae269a7c0338822f9a3e1a639ddb70f975fc2897dc5f3e7ea808fa7d9d9",
       "tests": 64,
       "assertionTraceSha256": "e1ab1dfdf036a3f75aca82b14437d983361f96b72b598de3eeec73287dd9ae73"
     }
@@ -21697,7 +21711,7 @@
     "javascriptPredecessor": "tests/quality/stable-capture.test.mjs",
     "guardedReplay": {
       "originalSha256": "af7c5ce46e9c509f597491a180f29de3551f5b8de820bbf4b45fae3a1eb2551e",
-      "candidateSha256": "af9857f98870aae960446075f075bb82ce2e0d4de108632a114552530dc1e109",
+      "candidateSha256": "1664c899a066b1574ad600d10c0dd511a32d4ae2ab4900a92427756258707753",
       "tests": 6,
       "assertionTraceSha256": "a593d665bb0643b60df65d2bd1560c6f7e73bf66b3047a05306e3d71d0e460a0"
     }
@@ -23422,7 +23436,7 @@
     "guardedReplay": {
       "tests": 4,
       "originalSha256": "43121d984949bce9d182f780cdf9a2552d28f0a69049ffca0e76d2ecd8e3e182",
-      "candidateSha256": "728d1670f42911b7d81248d2ae050d60f868a1a31ac3df19495c51859ad5a67b",
+      "candidateSha256": "b82e01aa4fa2a1566d496d930b12737317b8fe4dfe4a2b6c099a659cc072b466",
       "assertionTraceSha256": "f73c97ac73ee2865020835fc91576029a653d5ceaeb5d00aa16517823c203436"
     }
   },
@@ -28313,6 +28327,35 @@
   "tests/quality/deepseek-browser-errors.mts": {
     "control": "native",
     "evidence": "Typage des erreurs Playwright avant génération, vérifié par le compilateur.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/deepseek-browser-parameters.mts": {
+    "control": "native",
+    "evidence": "Contrats Playwright pour les paramètres des scénarios, vérifiés par le compilateur avant génération.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "work/browser-tests/static-server.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Serveur actif depuis c2648ad6, migré vers work/browser-tests/static-server.mts. Le build conserve le chemin de lancement."
+  },
+  "tests/quality/migration-replay-scope.mts": {
+    "role": "active_tool",
+    "control": "native",
+    "owner": "quality",
+    "evidence": "Périmètre des rejeux typés et empreinte de la version active du serveur statique, vérifiés par migration-renames.test.mts."
+  },
+  "tests/quality/deepseek-browser-output.mts": {
+    "control": "native",
+    "evidence": "Garde du répertoire avant écriture des captures, vérifiée par TypeScript et les tests du préparateur.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/deepseek-native-bridge.mts": {
+    "control": "native",
+    "evidence": "Gardes des appels directs du moteur dans les brouillons de tests natifs, avec comparaison structurelle et recompilation.",
     "owner": "quality",
     "role": "active_tool"
   }

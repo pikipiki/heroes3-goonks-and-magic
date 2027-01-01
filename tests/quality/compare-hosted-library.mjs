@@ -15,7 +15,7 @@ import {
 import { visualExitCode } from './visual-changes.mts'
 import { compareStorybookPixels } from './storybook-pixels.mts'
 import { verifySavedGameCode } from './hosted-library-code-interactions.mts'
-import { launchForCapture } from '../../work/browser-tests/stable-capture.mjs'
+import { launchForCapture } from '../../work/browser-tests/stable-capture.mts'
 
 const repository = fileURLToPath(new URL('../..', import.meta.url))
 const requireGameDependencies = createRequire(join(repository, 'package.json'))

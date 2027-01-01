@@ -1,7 +1,7 @@
 import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import assert from 'node:assert/strict'
 import { chromium, webkit } from 'playwright-core'
-import { launchForCapture } from './stable-capture.mjs'
+import { launchForCapture } from './stable-capture.mts'
 
 import type { BrowserType } from 'playwright-core'
 

@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { expect, test, vi } from 'vitest'
-import { launchForCapture } from '../../work/browser-tests/stable-capture.mjs'
+import { launchForCapture } from '../../work/browser-tests/stable-capture.mts'
 import { runWithBrowserRetry } from '../../work/browser-tests/retry-browser-crash.mts'
 
 const sourceRoot = fileURLToPath(new URL('../..', import.meta.url))

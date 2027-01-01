@@ -1,3 +1,4 @@
+import { PIXEL_TOLERANCE, REPLAYED_TOOLS } from './migration-replay-scope.mts'
 import {
   checksFileIdentity,
   checksIndexedSum,
@@ -25,32 +26,7 @@ const ROOT_NODE_TEST = /^tests\/[a-z\d_.-]+\.test\.mts$/u
 const ROOT_REQUIRED_VALUE = '../src/browser/required-value.mts'
 const REQUIRED_VALUE = '../../src/browser/required-value.mts'
 const QUALITY_TEST = /^tests\/quality\/[a-z\d_.-]+\.test\.mts$/u
-const PIXEL_TOLERANCE = 'tests/quality/visual/pixel-tolerance.mts'
 const VISUAL_REQUIRED_VALUE = '../../../src/browser/required-value.mts'
-const REPLAYED_TOOLS = new Set([
-  PIXEL_TOLERANCE,
-  'tests/quality/army-panel-fixtures.mts',
-  'tests/quality/battle-player-fixtures.mts',
-  'tests/quality/check-dom-css.mts',
-  'tests/quality/check-format.mts',
-  'tests/quality/creature-presentation-fixtures.mts',
-  'tests/quality/dialog-presentation-fixtures.mts',
-  'tests/quality/exchange-player-fixtures.mts',
-  'tests/quality/g2-coverage-fixture.mts',
-  'tests/quality/hero-equipment-variant-fixtures.mts',
-  'tests/quality/hero-exchange-fixtures.mts',
-  'tests/quality/hero-exchange-player-fixtures.mts',
-  'tests/quality/hosted-turn-notifications-fixtures.mts',
-  'tests/quality/mobile-battle-surface-fixtures.mts',
-  'tests/quality/mobile-fixtures.mts',
-  'tests/quality/mobile-user-fixtures.mts',
-  'tests/quality/qualification-fixtures.mts',
-  'tests/quality/storybook-pixels.mts',
-  'tests/quality/town-menu-player-fixtures.mts',
-  'tests/quality/vitest.storybook.config.mts',
-  'work/browser-tests/artifact-transfer-fixture.mts',
-  'work/browser-tests/retry-browser-crash.mts',
-])
 
 function requiredImport(
   statement: ImportDeclaration,

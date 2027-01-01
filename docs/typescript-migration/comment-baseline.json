@@ -1690,7 +1690,7 @@
     "work/browser-tests/source-g-fire-shield-cases.mjs": {
       "6c4d2fa7930a6e9505c114d96fc7f138d61ce5c66a4f7f3293e66ec7fd27b475": 1
     },
-    "work/browser-tests/static-server.mjs": {
+    "work/browser-tests/static-server.mts": {
       "8b841a9395693ec9e59976a3a5c025110ec033786e3e1d083a70b194e50f13e3": 1,
       "a1890e35e4a459eb46dd33a593516d5c37832e84510a9eea61d54924a5ee52dc": 1
     },

@@ -1,0 +1,68 @@
+const STATIC_SERVER = 'work/browser-tests/static-server.mjs'
+const ACTIVE_SERVER_SHA256 =
+  '95d7166364d1affe70ac00196e4b050b551ceb9079ac231872a625997c8ffdea'
+
+export function activeStaticServer(
+  path: string,
+  initial: string,
+  current: string,
+  digest: () => string,
+): boolean {
+  if (path !== STATIC_SERVER || initial !== 'historical_evidence') {
+    return false
+  }
+
+  return current === 'active_tool' && digest() === ACTIVE_SERVER_SHA256
+}
+
+export function acceptsReplay(role: string, original: string): boolean {
+  const supportedTool =
+    original.startsWith('scripts/') ||
+    original ===
+      'tools/migration-harness/child-coverage-merge/eslint-config-alias.mjs' ||
+    original === 'tests/quality/restrict-identifier.mjs' ||
+    original === 'tests/quality/storybook-pixels.mjs' ||
+    original === 'tests/quality/vitest.storybook.config.mjs' ||
+    original === 'tests/quality/check-dom-css.mjs' ||
+    original === 'tests/quality/check-format.mjs' ||
+    original === 'tests/quality/baseline.mjs' ||
+    original === 'tests/quality/visual/pixel-tolerance.mjs' ||
+    original === 'tests/quality/visual/stability.mjs' ||
+    original === 'work/browser-tests/retry-browser-crash.mjs' ||
+    original === 'work/browser-tests/stable-capture.mjs' ||
+    original === STATIC_SERVER
+  const testedTool = role === 'active_tool' && supportedTool
+  const eraCommand =
+    role === 'active_source' && original === 'scripts/era-bridge/cli.mjs'
+  const testOrTool = role === 'active_test' || testedTool
+
+  return testOrTool || eraCommand
+}
+
+export const PIXEL_TOLERANCE = 'tests/quality/visual/pixel-tolerance.mts'
+export const REPLAYED_TOOLS: ReadonlySet<string> = new Set([
+  PIXEL_TOLERANCE,
+  'tests/quality/army-panel-fixtures.mts',
+  'tests/quality/battle-player-fixtures.mts',
+  'tests/quality/check-dom-css.mts',
+  'tests/quality/check-format.mts',
+  'tests/quality/creature-presentation-fixtures.mts',
+  'tests/quality/dialog-presentation-fixtures.mts',
+  'tests/quality/exchange-player-fixtures.mts',
+  'tests/quality/g2-coverage-fixture.mts',
+  'tests/quality/hero-equipment-variant-fixtures.mts',
+  'tests/quality/hero-exchange-fixtures.mts',
+  'tests/quality/hero-exchange-player-fixtures.mts',
+  'tests/quality/hosted-turn-notifications-fixtures.mts',
+  'tests/quality/mobile-battle-surface-fixtures.mts',
+  'tests/quality/mobile-fixtures.mts',
+  'tests/quality/mobile-user-fixtures.mts',
+  'tests/quality/qualification-fixtures.mts',
+  'tests/quality/storybook-pixels.mts',
+  'tests/quality/town-menu-player-fixtures.mts',
+  'tests/quality/vitest.storybook.config.mts',
+  'work/browser-tests/artifact-transfer-fixture.mts',
+  'work/browser-tests/retry-browser-crash.mts',
+  'work/browser-tests/static-server.mts',
+  'work/browser-tests/stable-capture.mts',
+])

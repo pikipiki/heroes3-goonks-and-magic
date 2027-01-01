@@ -10,6 +10,7 @@ import {
   sameErasedModule,
 } from './check-erased-module.mts'
 import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
+import { acceptsReplay, activeStaticServer } from './migration-replay-scope.mts'
 import { rewriteMigrationImports } from './rewrite-migration-imports.mts'
 
 const ERA_CLI_ORIGINAL =
@@ -93,6 +94,15 @@ function configuredRoles(root: string, revision: string): Map<string, string> {
     const prior = roles.get(path)
     if (!prior || !FROZEN.has(prior)) {
       roles.set(path, role)
+      continue
+    }
+
+    if (
+      activeStaticServer(path, prior, role, () =>
+        contentHash(readOriginal(root, revision, path)),
+      )
+    ) {
+      roles.set(path, role)
     }
   }
 
@@ -109,28 +119,6 @@ function predecessor(destination: string): string {
   }
 
   return destination.replace(/\.mts$/u, '.mjs')
-}
-
-function acceptsReplay(role: string, original: string): boolean {
-  const supportedTool =
-    original.startsWith('scripts/') ||
-    original ===
-      'tools/migration-harness/child-coverage-merge/eslint-config-alias.mjs' ||
-    original === 'tests/quality/restrict-identifier.mjs' ||
-    original === 'tests/quality/storybook-pixels.mjs' ||
-    original === 'tests/quality/vitest.storybook.config.mjs' ||
-    original === 'tests/quality/check-dom-css.mjs' ||
-    original === 'tests/quality/check-format.mjs' ||
-    original === 'tests/quality/baseline.mjs' ||
-    original === 'tests/quality/visual/pixel-tolerance.mjs' ||
-    original === 'tests/quality/visual/stability.mjs' ||
-    original === 'work/browser-tests/retry-browser-crash.mjs'
-  const testedTool = role === 'active_tool' && supportedTool
-  const eraCommand =
-    role === 'active_source' && original === 'scripts/era-bridge/cli.mjs'
-  const testOrTool = role === 'active_test' || testedTool
-
-  return testOrTool || eraCommand
 }
 
 export function verifiedMigrationRenames(

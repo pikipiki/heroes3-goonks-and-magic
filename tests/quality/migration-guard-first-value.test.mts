@@ -191,6 +191,10 @@ test('keeps activation with a checked control as the first assertion input', () 
 
 test.each([
   ['tests/quality/storybook-pixels.mts', '../../', true],
+  ['work/browser-tests/static-server.mts', '../../', true],
+  ['work/browser-tests/stable-capture.mts', '../../', true],
+  ['work/browser-tests/static-server.mts', '../', false],
+  ['work/browser-tests/unknown-server.mts', '../../', false],
   ['tests/quality/visual/pixel-tolerance.mts', '../../../', true],
   ['tests/quality/visual/pixel-tolerance.mts', '../../', false],
   ['tests/quality/storybook-pixels.mts', '../../../', false],

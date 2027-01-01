@@ -1,5 +1,45 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 1er janvier 2027 — P08 et P09, serveur de test et captures navigateur
+
+Depuis `36f62a0d0`, le préparateur ajoute le typage des paramètres
+Playwright et les gardes des écritures de captures et des appels directs
+au moteur. Chaque étape doit préserver le code après retrait des types
+et gardes, supprimer uniquement les diagnostics visés et laisser les
+autres fichiers inchangés.
+
+- Rejeu hors ligne des 15 fichiers encore actifs du pilote. 654 diagnostics
+  contre 718 au relais précédent et 1 008 initialement. Treize fichiers
+  progressent, deux sont inchangés. Aucun ne compile encore sans erreur.
+  Sur 19 autres scripts, le typage des paramètres retire 46 diagnostics
+  dans neuf fichiers et les gardes de sortie en retirent 24 dans sept.
+  Aucun nouvel appel. Le pilote réel reste à 1/20 et les vagues suspendues
+  sous le seuil de 10/20.
+- `static-server.mts` et `stable-capture.mts` conservent leurs entrées
+  historiques au build. Le serveur avait été reclassé outil actif dans G0.
+  Sa preuve exige le chemin, le rôle et l’empreinte du JavaScript actif.
+  14 sondes HTTP identiques, 3 tests avec 23 assertions pour le serveur
+  et 41 avec 107 assertions pour les captures. Couverture locale de 100 %
+  sur les quatre indicateurs des deux modules.
+- Les 17 scénarios déjà portés importent la capture TypeScript. Les
+  19 rejeux retrouvent 1 416 PNG, 3 361 assertions Node et 8 968
+  Playwright. Les images sont identiques. Pour les portraits, les appels
+  des deux pages parallèles s’entrelacent différemment. Chacune des 16
+  paires conserve deux séquences ordonnées de 81 assertions, vérifiées
+  sur les deux versions. Pour les châteaux, la preuve cumulée part
+  du JavaScript de `394fa3f15` avant les deux changements d’extension
+  de la fixture puis de la capture. Les traces restent inchangées.
+- TypeScript strict, lint indexé, formatage, signaux, inventaire et
+  653 tests validés. Les 1 063 chemins gelés restent intacts.
+
+G0 local, 494 JavaScript actifs dont 390 tests, 58 outils, 36 sources
+et 10 prototypes. 32 conversions vérifiées depuis `394fa3f15` attendent
+la qualification groupée. Poursuivre les contrats partagés et les tests
+actifs. Garder les blocages Linux et WebKit du relais précédent.
+Précontrôle et qualification sur le même commit, puis Pages et Safari.
+Seules les références de couverture de pages.yml peuvent changer.
+Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, erreurs Playwright et alertes de tour
 
 Depuis `94cdd7575`, le préparateur traite les tableaux d’erreurs des

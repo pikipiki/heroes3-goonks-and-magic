@@ -5,7 +5,7 @@ import { chromium, webkit } from 'playwright'
 import { PNG } from 'pngjs'
 import { compareStorybookPixels } from './storybook-pixels.mts'
 import { visualExitCode } from './visual-changes.mts'
-import { launchForCapture } from '../../work/browser-tests/stable-capture.mjs'
+import { launchForCapture } from '../../work/browser-tests/stable-capture.mts'
 
 const storybook = fileURLToPath(new URL('./storybook-static', import.meta.url))
 const origin = 'http://storybook.test'

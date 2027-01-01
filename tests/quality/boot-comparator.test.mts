@@ -52,7 +52,7 @@ vi.mock('./visual-changes.mts', () => ({ visualExitCode: doubles.exit }))
 vi.mock('../../work/browser-tests/silent-audio.mjs', () => ({
   silenceTestAudio: vi.fn(),
 }))
-vi.mock('../../work/browser-tests/stable-capture.mjs', () => ({
+vi.mock('../../work/browser-tests/stable-capture.mts', () => ({
   launchForCapture: doubles.launch,
 }))
 

@@ -14,7 +14,7 @@ import {
   serveHostedGame,
   subscription,
 } from './hosted-alert-ack-fixture.mts'
-import { launchForCapture } from './stable-capture.mjs'
+import { launchForCapture } from './stable-capture.mts'
 import { settledCapture } from './settled-capture.mts'
 
 import type { Browser, Page, Locator, Request } from 'playwright-core'

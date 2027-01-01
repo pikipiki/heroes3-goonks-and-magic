@@ -67,3 +67,5 @@ work/toolchain/
 /work/browser-tests/weekly-roster-state-compare.mjs
 /work/browser-tests/hosted-castles-proof-compare.mjs
 /work/browser-tests/hosted-alert-ack-compare.mjs
+/work/browser-tests/static-server.mjs
+/work/browser-tests/stable-capture.mjs

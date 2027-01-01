@@ -58,6 +58,7 @@ beforeEach(() => {
     quality + '/check-format.mts',
     quality + '/check-staged-lint.mjs',
     quality + '/migration-renames.mts',
+    quality + '/migration-replay-scope.mts',
     quality + '/migration-narrowing-guards.mts',
     quality + '/migration-guard-aliases.mts',
     quality + '/migration-guard-imports.mts',

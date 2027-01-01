@@ -1,6 +1,9 @@
 import { relative } from 'node:path'
 import typescript from 'typescript'
 
+import { nativeBridgeDraft } from './deepseek-native-bridge.mts'
+import { browserOutputDraft } from './deepseek-browser-output.mts'
+import { browserParameterDraft } from './deepseek-browser-parameters.mts'
 import { browserErrorDraft } from './deepseek-browser-errors.mts'
 import { nativeWaitDraft } from './deepseek-native-waits.mts'
 import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
@@ -17,8 +20,21 @@ const CALLBACK =
   /^(?:wait|(?:page|activePage|p)\.(?:evaluate|waitForFunction))$/u
 const GUARD =
   "if (goonkMobileState === undefined) { throw new Error('Missing goonkMobileState') }"
+const PARAMETER_DIAGNOSTIC = /^TS(?:7006|7031): /u
+const DRAFT_STAGES = new Map([
+  ['wait', nativeWaitDraft],
+  ['errors', browserErrorDraft],
+  ['parameters', browserParameterDraft],
+  ['output', browserOutputDraft],
+  ['bridge', nativeBridgeDraft],
+])
 const ERROR_DIAGNOSTIC = /^TS(?:7034|7005): Variable 'errors' implicitly has /u
 const WAIT_DIAGNOSTIC = /^TS(?:2554|7006|7031): /u
+const BRIDGE_ERRORS = new Set([
+  "TS18048: 'Module' is possibly 'undefined'.",
+  "TS18048: 'Module.FS' is possibly 'undefined'.",
+  "TS2722: Cannot invoke an object which is possibly 'undefined'.",
+])
 const OPTIONAL_STATE = "TS18048: 'goonkMobileState' is possibly 'undefined'."
 
 function readsStateFirst(expression: Expression): boolean {
@@ -120,6 +136,20 @@ export function improvesState(
   }
 
   const expected = remaining.every((message) => {
+    if (stage === 'bridge') {
+      return BRIDGE_ERRORS.has(message)
+    }
+
+    if (stage === 'output') {
+      return message.startsWith(
+        "TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.",
+      )
+    }
+
+    if (stage === 'parameters') {
+      return PARAMETER_DIAGNOSTIC.test(message)
+    }
+
     if (stage === 'errors') {
       return ERROR_DIAGNOSTIC.test(message)
     }
@@ -211,7 +241,7 @@ export function nativeDrafts(
   const sources = new Map(files)
   const residual = new Map(errors)
   const results = new Map(guarded)
-  for (const stage of ['wait', 'errors']) {
+  for (const [stage, prepare] of DRAFT_STAGES) {
     const proposals = new Map<string, string>()
     for (const [path, entry] of results) {
       sources.set(path, entry.source)
@@ -220,10 +250,7 @@ export function nativeDrafts(
 
     for (const [path, source] of sources) {
       const target = relative(root, path)
-      const proposal =
-        stage === 'wait'
-          ? nativeWaitDraft(source, target)
-          : browserErrorDraft(source, target)
+      const proposal = prepare(source, target)
       const original = files.get(path)
       if (proposal === source || original === undefined) {
         continue

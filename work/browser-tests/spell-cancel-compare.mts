@@ -11,7 +11,7 @@ import {
 import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mts'
 import { battleInspectionScreenCases } from './battle-inspection-screen-cases.mts'
 import { silenceTestAudio } from './silent-audio.mjs'
-import { launchForCapture } from './stable-capture.mjs'
+import { launchForCapture } from './stable-capture.mts'
 import type { Browser, Page } from 'playwright'
 
 const [workspace, reference, output] = process.argv.slice(2)

@@ -560,7 +560,9 @@
         "work/browser-tests/qualify-campaign-bonus-action.mts",
         "work/browser-tests/qualify-campaign-bonus-action.types.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -575,7 +577,9 @@
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",
         "tests/quality/visual/pixel-tolerance.types.mts",
-        "work/browser-tests/stable-capture.mjs"
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -589,7 +593,10 @@
         "work/browser-tests/qualify-town-recruitment-action.mjs",
         "work/browser-tests/qualify-town-recruitment-states.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "scripts/build-ui-cli.mts",
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -613,7 +620,9 @@
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",
         "tests/quality/visual/pixel-tolerance.types.mts",
-        "work/browser-tests/stable-capture.mjs"
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -629,7 +638,10 @@
         "work/browser-tests/mobile-variant-fixture.types.mts",
         "work/browser-tests/mobile-variant-scenarios.mjs",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "scripts/build-ui-cli.mts",
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -645,7 +657,10 @@
         "work/browser-tests/mobile-variant-fixture.types.mts",
         "work/browser-tests/mobile-variant-scenarios.mjs",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "scripts/build-ui-cli.mts",
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -661,7 +676,10 @@
         "work/browser-tests/mobile-variant-fixture.types.mts",
         "work/browser-tests/mobile-variant-scenarios.mjs",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "scripts/build-ui-cli.mts",
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -677,7 +695,9 @@
         "work/browser-tests/battle-inspection-screen-cases.mts",
         "work/browser-tests/material-matrix-globals.d.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -692,7 +712,10 @@
         "work/browser-tests/remaining-g2-actions.mts",
         "work/browser-tests/remaining-g2-actions.types.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "scripts/build-ui-cli.mts",
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -707,7 +730,10 @@
         "work/browser-tests/remaining-g2-actions.mts",
         "work/browser-tests/remaining-g2-actions.types.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "scripts/build-ui-cli.mts",
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -723,7 +749,9 @@
         "tests/quality/visual/pixel-tolerance.types.mts",
         "work/browser-tests/qualify-storage-navigation-actions.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -735,7 +763,10 @@
         "tests/quality/visual/pixel-tolerance.mts",
         "tests/quality/visual/pixel-tolerance.types.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "scripts/build-ui-cli.mts",
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -750,7 +781,10 @@
         "work/browser-tests/lobby-choice-proof-fixture.mjs",
         "work/browser-tests/lobby-choice-proof-scenarios.mjs",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "scripts/build-ui-cli.mts",
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -765,7 +799,10 @@
         "work/browser-tests/lobby-choice-proof-fixture.mjs",
         "work/browser-tests/lobby-choice-proof-scenarios.mjs",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "scripts/build-ui-cli.mts",
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -779,7 +816,10 @@
         "work/browser-tests/artifact-transfer-fixture.mts",
         "work/browser-tests/artifact-transfer-fixture.types.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "scripts/build-ui-cli.mts",
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -798,7 +838,9 @@
         "work/browser-tests/qualify-city-scene-actions.types.mts",
         "work/browser-tests/qualify-screen-capture.types.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -817,7 +859,9 @@
         "work/browser-tests/qualify-city-scene-actions.types.mts",
         "work/browser-tests/qualify-screen-capture.types.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -836,7 +880,9 @@
         "work/browser-tests/qualify-city-scene-actions.types.mts",
         "work/browser-tests/qualify-screen-capture.types.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -850,7 +896,9 @@
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",
         "tests/quality/visual/pixel-tolerance.types.mts",
-        "work/browser-tests/stable-capture.mjs"
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -868,7 +916,9 @@
         "work/browser-tests/qualify-town-transfer-action.mts",
         "work/browser-tests/qualify-town-transfer-action.types.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -879,7 +929,10 @@
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",
         "tests/quality/visual/pixel-tolerance.types.mts",
-        "work/browser-tests/stable-capture.mjs"
+        "scripts/build-ui-cli.mts",
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -895,7 +948,10 @@
         "work/browser-tests/battle-action-proof-fixture.types.mts",
         "work/browser-tests/battle-action-proof-scenarios.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "scripts/build-ui-cli.mts",
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -911,7 +967,10 @@
         "work/browser-tests/battle-action-proof-fixture.types.mts",
         "work/browser-tests/battle-action-proof-scenarios.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "scripts/build-ui-cli.mts",
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -925,7 +984,9 @@
         "tests/quality/visual/pixel-tolerance.mts",
         "tests/quality/visual/pixel-tolerance.types.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -937,7 +998,10 @@
         "tests/quality/visual/pixel-tolerance.mts",
         "tests/quality/visual/pixel-tolerance.types.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "scripts/build-ui-cli.mts",
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -979,7 +1043,9 @@
         "work/browser-tests/screen-identity-cases.types.mts",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/spellbook-state-screen-cases.mts",
-        "work/browser-tests/stable-capture.mjs",
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts",
         "work/browser-tests/tavern-actions.mts",
         "work/browser-tests/tavern-screen-cases.mts",
         "work/browser-tests/town-construction-screen-cases.mts",
@@ -1012,7 +1078,9 @@
         "tests/quality/visual/pixel-tolerance.mts",
         "tests/quality/visual/pixel-tolerance.types.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -1024,7 +1092,10 @@
         "tests/quality/visual/pixel-tolerance.mts",
         "tests/quality/visual/pixel-tolerance.types.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "scripts/build-ui-cli.mts",
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -1036,7 +1107,10 @@
         "tests/quality/visual/pixel-tolerance.mts",
         "tests/quality/visual/pixel-tolerance.types.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "scripts/build-ui-cli.mts",
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -1051,7 +1125,9 @@
         "tests/quality/visual/pixel-tolerance.mts",
         "tests/quality/visual/pixel-tolerance.types.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -1064,7 +1140,10 @@
         "tests/quality/visual/pixel-tolerance.types.mts",
         "work/browser-tests/campaign-replies-fixture.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "scripts/build-ui-cli.mts",
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -1083,7 +1162,9 @@
         "work/browser-tests/qualify-cave-demolition-action.types.mts",
         "work/browser-tests/qualify-screen-capture.types.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -1097,7 +1178,10 @@
         "work/browser-tests/cave-builder-qualification-states.mts",
         "work/browser-tests/settled-capture.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "scripts/build-ui-cli.mts",
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -1116,7 +1200,9 @@
         "work/browser-tests/hosted-castles-proof-scenarios.mts",
         "work/browser-tests/hosted-castles-proof-scenarios.types.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -1131,7 +1217,9 @@
         "tests/quality/visual/pixel-tolerance.mts",
         "tests/quality/visual/pixel-tolerance.types.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -1147,7 +1235,9 @@
         "tests/quality/visual/pixel-tolerance.mts",
         "tests/quality/visual/pixel-tolerance.types.mts",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/stable-capture.mjs"
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -1165,7 +1255,9 @@
         "work/browser-tests/hosted-alert-ack-fixture.mts",
         "work/browser-tests/hosted-alert-ack-fixture.types.mts",
         "work/browser-tests/settled-capture.mts",
-        "work/browser-tests/stable-capture.mjs"
+        "src/browser/required-value.mts",
+        "work/browser-tests/stable-capture.mts",
+        "work/browser-tests/stable-capture.types.mts"
       ]
     },
     {
@@ -1185,7 +1277,8 @@
         "work/browser-tests/native-save-completed.mjs",
         "work/browser-tests/native-ui-actions.mjs",
         "work/browser-tests/silent-audio.mjs",
-        "work/browser-tests/static-server.mjs",
+        "work/browser-tests/static-server.mts",
+        "src/browser/required-value.mts",
         "work/browser-tests/wog-henchmen-native-e2e.mjs",
         "work/vcmi-wasm"
       ]
@@ -3031,7 +3124,8 @@
       "work/browser-tests/screen-identity-cases.types.mts",
       "work/browser-tests/silent-audio.mjs",
       "work/browser-tests/spellbook-state-screen-cases.mts",
-      "work/browser-tests/stable-capture.mjs",
+      "work/browser-tests/stable-capture.mts",
+      "work/browser-tests/stable-capture.types.mts",
       "work/browser-tests/tavern-actions.mts",
       "work/browser-tests/tavern-screen-cases.mts",
       "work/browser-tests/town-construction-screen-cases.mts",
@@ -3046,7 +3140,8 @@
       "tests/quality/visual/pixel-tolerance.mts",
       "tests/quality/visual/pixel-tolerance.types.mts",
       "work/browser-tests/silent-audio.mjs",
-      "work/browser-tests/stable-capture.mjs"
+      "work/browser-tests/stable-capture.mts",
+      "work/browser-tests/stable-capture.types.mts"
     ],
     "compare-session-recovery": [
       "tests/quality/compare-session-recovery.mjs",
@@ -3081,7 +3176,8 @@
       "work/browser-tests/screen-identity-cases.types.mts",
       "work/browser-tests/silent-audio.mjs",
       "work/browser-tests/spellbook-state-screen-cases.mts",
-      "work/browser-tests/stable-capture.mjs",
+      "work/browser-tests/stable-capture.mts",
+      "work/browser-tests/stable-capture.types.mts",
       "work/browser-tests/tavern-actions.mts",
       "work/browser-tests/tavern-screen-cases.mts",
       "work/browser-tests/town-construction-screen-cases.mts",
@@ -3098,7 +3194,8 @@
       "tests/quality/visual/pixel-tolerance.mts",
       "tests/quality/visual/pixel-tolerance.types.mts",
       "work/browser-tests/silent-audio.mjs",
-      "work/browser-tests/stable-capture.mjs"
+      "work/browser-tests/stable-capture.mts",
+      "work/browser-tests/stable-capture.types.mts"
     ]
   }
 }

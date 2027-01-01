@@ -10,7 +10,7 @@ import {
 } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mts'
 import { silenceTestAudio } from './silent-audio.mjs'
-import { launchForCapture } from './stable-capture.mjs'
+import { launchForCapture } from './stable-capture.mts'
 import { observeStorageNavigation } from './qualify-storage-navigation-actions.mts'
 import type { Page } from 'playwright-core'
 import type {

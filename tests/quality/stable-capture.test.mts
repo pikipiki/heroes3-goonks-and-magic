@@ -2,10 +2,10 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import {
   captureWithoutHover,
   launchForCapture,
-} from '../../work/browser-tests/stable-capture.mjs'
+} from '../../work/browser-tests/stable-capture.mts'
 
 import type { MockInstance } from 'vitest'
-import type { CapturePage } from '../../work/browser-tests/stable-capture.mjs'
+import type { CapturePage } from '../../work/browser-tests/stable-capture.mts'
 
 let warning: MockInstance<typeof console.warn>
 

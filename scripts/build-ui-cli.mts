@@ -16,6 +16,8 @@ const TYPED_WITNESSES = [
   'weekly-roster-state-compare',
   'hosted-castles-proof-compare',
   'hosted-alert-ack-compare',
+  'static-server',
+  'stable-capture',
   'qualify-sprite-outline',
   'qualify-storage-navigation',
   'spell-cancel-compare',

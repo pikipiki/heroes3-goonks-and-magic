@@ -2,6 +2,9 @@ import { resolve } from 'node:path'
 import typescript from 'typescript'
 import { expect, test } from 'vitest'
 
+import { nativeBridgeDraft } from './deepseek-native-bridge.mts'
+import { browserOutputDraft } from './deepseek-browser-output.mts'
+import { browserParameterDraft } from './deepseek-browser-parameters.mts'
 import { browserErrorDraft } from './deepseek-browser-errors.mts'
 import {
   compilerOptions,
@@ -148,4 +151,132 @@ test('only removes implicit types for the error list in the collector stage', ()
   expect(improvesState([problem, OTHER], [], 'errors')).toBe(false)
   expect(improvesState([problem], [OTHER], 'errors')).toBe(false)
   expect(improvesState([problem], [], 'wait')).toBe(false)
+})
+
+const PLAYWRIGHT_IMPORT = "import { chromium } from 'playwright-core'"
+const BROWSER_CASE = 'work/browser-tests/case-compare.mts'
+
+test('groups Playwright contracts after imports and preserves execution', () => {
+  const source = [
+    PLAYWRIGHT_IMPORT,
+    "import { expect } from 'playwright/test'",
+    'function setup(page, browser) { return browser.newPage() }',
+    'function inspect(page) { return page.title() }',
+  ].join('\n')
+
+  const result = browserParameterDraft(source, BROWSER_CASE)
+
+  expect(result).toContain(
+    "import type { Page, Browser } from 'playwright-core'",
+  )
+  expect(result).toContain('setup(page: Page, browser: Browser)')
+  expect(result).toContain('inspect(page: Page)')
+  expect(browserParameterDraft(result, BROWSER_CASE)).toBe(result)
+  expect(browserParameterDraft(source, 'tests/example.test.mts')).toBe(source)
+  expect(
+    guardedMigrationDifference(source, result, BROWSER_CASE),
+  ).toBeUndefined()
+})
+
+test.each([
+  'function setup(page = active) {}',
+  'function setup(...browser) {}',
+  'function setup(page: CustomPage) {}',
+  'function setup({page}) {}',
+  'function setup(page?: CustomPage) {}',
+  'class Page {} function setup(page) {}',
+  'const setup = (page) => page.title()',
+])('ignores ambiguous parameters in %s', (body) => {
+  const source = PLAYWRIGHT_IMPORT + '\n' + body
+
+  expect(browserParameterDraft(source, TARGET)).toBe(source)
+})
+
+test('keeps the previous draft if a parameter contract adds errors', () => {
+  const root = resolve(import.meta.dirname, '../..')
+  const valid = resolve(root, TARGET)
+  const invalid = resolve(root, BROWSER_CASE)
+  const source = [
+    PLAYWRIGHT_IMPORT,
+    'export function listen(page) {',
+    'const errors = []',
+    "page.on('pageerror', fault => errors.push(fault.message))",
+    'return errors',
+    '}',
+  ].join('\n')
+  const mismatch = source.replace(
+    'return errors',
+    'page.customMethod(); return errors',
+  )
+  const files = new Map([
+    [valid, source],
+    [invalid, mismatch],
+  ])
+  const options = compilerOptions()
+  const project = virtualProject(files, options)
+  const errors = compilerDiagnostics(project)
+
+  const drafts = nativeDrafts(files, options, project, errors, root)
+
+  expect(drafts.get(valid)?.source).toContain('listen(page: Page)')
+  expect(drafts.get(valid)?.diagnostics).toEqual([])
+  expect(drafts.get(invalid)?.source).toBe(
+    browserErrorDraft(mismatch, BROWSER_CASE),
+  )
+  expect(files.get(invalid)).toBe(mismatch)
+})
+
+const ARGS = 'const [workspace, reference, output] = process.argv.slice(2)'
+const WRITE = "await writeFile(join(output, 'comparison.json'), result)"
+const OUTPUT_ERROR =
+  "TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'."
+
+test('guards the first direct output write per block and preserves calls', () => {
+  const source = [ARGS, 'if (ready) {', WRITE, WRITE, '}', WRITE].join('\n')
+  const result = browserOutputDraft(source, BROWSER_CASE)
+
+  expect(result.match(/if \(output === undefined\)/gu)).toHaveLength(2)
+  expect(browserOutputDraft(result, BROWSER_CASE)).toBe(result)
+  expect(
+    guardedMigrationDifference(source, result, BROWSER_CASE),
+  ).toBeUndefined()
+  expect(browserOutputDraft(source, 'scripts/tool.mts')).toBe(source)
+  expect(browserOutputDraft(WRITE, BROWSER_CASE)).toBe(WRITE)
+  expect(improvesState([OUTPUT_ERROR, OTHER], [OTHER], 'output')).toBe(true)
+  expect(improvesState([OUTPUT_ERROR, OTHER], [], 'output')).toBe(false)
+})
+
+test.each([
+  'if (ready) ' + WRITE,
+  'ready && ' + WRITE,
+  'expect(' + WRITE + ').toBeDefined()',
+  WRITE.replace('output', 'directory'),
+])('does not lift an output guard above %s', (body) => {
+  const source = ARGS + '\n' + body
+
+  expect(browserOutputDraft(source, BROWSER_CASE)).toBe(source)
+})
+
+test.each([
+  'p.evaluate(args => Module._vcmiMobileCommand(...args), commands)',
+  'page.evaluate(() => Module._vcmiMobilePointer(1, 2, 0))',
+  'activePage.evaluate(bytes => Module.FS.writeFile(path, bytes), content)',
+])('guards the direct native callback in %s', (source) => {
+  const result = nativeBridgeDraft(source, TARGET)
+
+  expect(result).toContain('Module === undefined || Module.')
+  expect(guardedMigrationDifference(source, result, TARGET)).toBeUndefined()
+  expect(nativeBridgeDraft(result, TARGET)).toBe(result)
+  expect(nativeBridgeDraft(source, BROWSER_CASE)).toBe(source)
+})
+
+test.each([
+  'page.evaluate(() => Module?._vcmiMobileCommand())',
+  'page.evaluate(() => Module._vcmiMobileCommand?.())',
+  'page.evaluate(() => ready && Module._vcmiMobileCommand())',
+  'page.evaluate(Module => Module._vcmiMobileCommand(), arg)',
+  'page.evaluate(() => Module.FS.readFile(path))',
+  'page.waitForFunction(() => Module._vcmiMobileCommand())',
+])('preserves optional and unrelated calls in %s', (source) => {
+  expect(nativeBridgeDraft(source, TARGET)).toBe(source)
 })

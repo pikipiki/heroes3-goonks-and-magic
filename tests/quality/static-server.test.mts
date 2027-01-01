@@ -75,7 +75,7 @@ async function loadServer(
       },
     },
   }))
-  await import('../../work/browser-tests/static-server.mjs')
+  await import('../../work/browser-tests/static-server.mts')
 
   if (handler === undefined) {
     throw new Error('Missing server request callback')

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { hoveredControl } from './stable-capture.mjs'
+import { hoveredControl } from './stable-capture.mts'
 
 // Test-only inspection. Never imported by the public application.
 export async function inspectMaterialPage(page,evaluate=page.evaluate.bind(page)){

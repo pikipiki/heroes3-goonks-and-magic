@@ -12,7 +12,7 @@ import {
 } from './boot-install-fixture.mts'
 import { visualExitCode } from './visual-changes.mts'
 import { compareStorybookPixels } from './storybook-pixels.mts'
-import { launchForCapture } from '../../work/browser-tests/stable-capture.mjs'
+import { launchForCapture } from '../../work/browser-tests/stable-capture.mts'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
 const requireGame = createRequire(join(root, 'package.json'))

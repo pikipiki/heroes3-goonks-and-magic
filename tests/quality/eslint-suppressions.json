@@ -6252,7 +6252,7 @@
       "count": 8
     }
   },
-  "work/browser-tests/static-server.mjs": {
+  "work/browser-tests/static-server.mts": {
     "id-length": {
       "count": 1
     }
