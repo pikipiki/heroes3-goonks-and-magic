@@ -7,7 +7,7 @@ import {
   functionNames,
   groupedTypeImports,
   hookNames,
-} from './naming-rules.mjs'
+} from './naming-rules.mts'
 import { writtenWords } from './written-words.mts'
 
 export const writingBaseline = 'tests/quality/writing-rule-baseline.json'

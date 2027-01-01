@@ -13685,11 +13685,18 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/naming-rules.mjs": {
+  "tests/quality/naming-rules.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/writing-rules.mjs:5 (import); classification evidence, execution proof separate",
+    "evidence": "Règles de nommage, 55 cas et 74 assertions identiques sur les deux versions, couverture Vitest complète.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/naming-rules.mjs",
+    "guardedReplay": {
+      "originalSha256": "002b66cfcac26ef11b835f9cf65c92327eb285189fae050ed8d098838f832b9f",
+      "candidateSha256": "10ad1d1eee5e05a3914d2c02cf2b2edbb564e439a8df255493dd43d7f3db24b8",
+      "tests": 55,
+      "assertionTraceSha256": "89cfbbf6ce3eeea7248f23d73d1c43f23ca213d1569e63249e57ce1b4e9bcfca"
+    }
   },
   "tests/quality/native-army-keyboard-activation.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
@@ -28437,6 +28444,17 @@
   },
   "tests/quality/deepseek-native-waits.test.mts": {
     "evidence": "Vitest contrôle les signatures de rappel et le rejet des valeurs manquantes.",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "tests/quality/deepseek-annotation-screen.mts": {
+    "control": "native",
+    "evidence": "Précontrôle des refus structurels et de la longueur exécutable avant un envoi limité aux annotations.",
+    "owner": "quality",
+    "role": "active_tool"
+  },
+  "tests/quality/deepseek-annotation-screen.test.mts": {
+    "evidence": "Vitest distingue les annotations des gardes exécutables et conserve tous les refus du lint.",
     "owner": "quality",
     "role": "active_test"
   },

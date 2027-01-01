@@ -117,7 +117,7 @@
   "tests/quality/local-check-workspace.mts",
   "tests/quality/migration-guard-fixed-key.mts",
   "tests/quality/migration-style.mts",
-  "tests/quality/naming-rules.mjs",
+  "tests/quality/naming-rules.mts",
   "tests/quality/nested-function-rules.mts",
   "tests/quality/no-fixed-test-wait.mjs",
   "tests/quality/no-hidden-native-markup.mjs",

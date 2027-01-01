@@ -1,5 +1,47 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 1er janvier 2027 — P08 et P09, fin du pilote comparatif
+
+59 conversions locales depuis `394fa3f15`, publication en attente.
+Il reste 467 fichiers dans G0 (372 tests, 51 outils, 34 sources, 10 prototypes).
+Les 1 063 chemins gelés restent intacts.
+TypeScript strict, lint, format et contrôle des références héritées sur les
+59 conversions validés. Les 1 068 tests ciblés passent dans 79 suites.
+Les 21 diagnostics de style reportés existaient sur le fichier original
+sous extension TypeScript. Aucun seuil modifié.
+
+Les deux parcours ont traité les mêmes 20 nouveaux fichiers (11 tests et
+9 outils), après succès des tests JavaScript et avec au plus 20 diagnostics
+TypeScript initiaux par fichier. Les six envois sont terminés et classés.
+Ne pas les rejouer. Sur les 86 réponses, aucune troncature.
+
+| Parcours | Réponses | Erreurs TypeScript initiales puis finales | Validés | Coût USD |
+| --- | ---: | ---: | ---: | ---: |
+| A, low puis none seulement après troncature | 42 | 257 → 139 | 1/20 | 0,755592564 |
+| B, none puis low pour les corrections | 44 | 257 → 137 | 1/20 | 0,456350718 |
+
+Même outil validé dans les deux cas, `naming-rules`. Garder la version A
+obtenue sans correction. B a nécessité deux corrections. Les deux versions
+ont reproduit les 55 cas et 74 assertions de l’original, couverture complète
+sur les quatre métriques. Total de 1,211943282 USD pour un seul port distinct.
+Le parcours B coûte environ 40 % de moins sur cet échantillon.
+
+La sélection initiale a omis les obstacles indépendants des types après
+formatage. Sur 20 fichiers, 10 dépassent déjà la limite de longueur après
+effacement des types (12 fonctions), 3 ont des ternaires imbriqués, un
+contient un ordre numérique du moteur, un a un nom trop court et un échoue
+au contrôle de fidélité. Conserver les 20 dans chaque dénominateur.
+Le mode `--screen-annotations` détecte ces obstacles avant envoi et conserve
+les contrôles existants. Sur les 20 originaux, les résultats du contrôle
+précédent sont inchangés hors ajout de la liste des blocages.
+
+Grandes vagues suspendues, seuil de 10/20 par parcours non atteint. Poursuivre
+localement avec les contrats communs des tests et réserver DeepSeek aux
+fichiers presque terminés, sans obstacle structurel, après preuve JavaScript.
+Regrouper environ 150 à 200 conversions avant précontrôle et qualification
+du même commit, puis Pages et Safari. Autorisation limitée aux références
+de couverture de pages.yml. Aucun déploiement du serveur du relais.
+
 ## 1er janvier 2027 — P08 et P09, mesures du pilote et gardes WoG
 
 58 conversions vérifiées depuis `394fa3f15`, hors production. G0 conserve

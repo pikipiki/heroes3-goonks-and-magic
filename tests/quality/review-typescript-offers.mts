@@ -8,6 +8,7 @@ import { format, resolveConfig } from 'prettier'
 import typescript from 'typescript'
 import { z } from 'zod'
 
+import { annotationBlockers } from './deepseek-annotation-screen.mts'
 import { erasedModuleDifference } from './check-erased-module.mts'
 import { structureMessages } from './code-structure.mts'
 import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
@@ -203,6 +204,7 @@ async function review(
   input: string,
   output: string,
   allowGuards: boolean,
+  screening: boolean,
 ): Promise<void> {
   const responses = RESPONSES.parse(readJson(input))
   const modules = new Set(responses.map(({ module }) => module))
@@ -250,7 +252,12 @@ async function review(
             source,
             entry.source,
           )
+    const blockers = screening
+      ? annotationBlockers(entry.input_path, diagnostics.length, eslint, source)
+      : undefined
+
     reviewed.push({
+      blockers,
       module: entry.module,
       syntax,
       diagnostics,
@@ -264,11 +271,13 @@ async function review(
 
 const [, , input, output, mode] = process.argv
 const missingPaths = !input || !output
-const invalidMode = mode !== undefined && mode !== '--guards'
+const screening = mode === '--screen-annotations'
+const guards = screening || mode === '--guards'
+const invalidMode = mode !== undefined && !guards
 if (missingPaths || invalidMode) {
   throw new Error(
-    'Usage: review-typescript-offers.mts OFFERS.json RESULTS.json [--guards]',
+    'Usage: review-typescript-offers.mts OFFERS.json RESULTS.json [--guards|--screen-annotations]',
   )
 }
 
-await review(input, output, mode === '--guards')
+await review(input, output, guards, screening)

@@ -878,5 +878,7 @@
   "tests/quality/visual/css-impact.mts goonk/constantNames": 1,
   "tests/quality/visual/matrix-report.mts curly": 5,
   "tests/quality/visual/tooling-graph.mts goonk/constantNames": 2,
-  "tests/quality/visual/tooling-graph.mts curly": 13
+  "tests/quality/visual/tooling-graph.mts curly": 13,
+  "tests/quality/naming-rules.mts goonk/constantNames": 7,
+  "tests/quality/naming-rules.mts curly": 6
 }

@@ -1120,5 +1120,6 @@
   "tests/quality/visual/css-impact.mts id-length": 7,
   "tests/quality/visual/css-impact.mts id-denylist": 8,
   "tests/quality/visual/matrix-report.mts goonk/namedFunctions": 4,
-  "tests/quality/generic-cumulative-303.test.mts id-length": 1
+  "tests/quality/generic-cumulative-303.test.mts id-length": 1,
+  "tests/quality/naming-rules.mts goonk/namedFunctions": 8
 }

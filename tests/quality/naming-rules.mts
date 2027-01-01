@@ -6,7 +6,23 @@ const hookFile = /(?:^|\/)src\/hooks\/[^/]+\.tsx?$/u
 const hookName = /^use[A-Z]/u
 const collections = /^(?:Set|Map|RegExp)$/u
 
-const isData = (node) => {
+const isData: <
+  T extends {
+    type: string
+    expressions: readonly T[]
+    name: string
+    argument: T
+    left: T
+    right: T
+    elements: readonly T[]
+    properties: readonly { value: T }[]
+    expression: T
+    callee: { name: string; property?: { name: string } }
+    arguments: readonly T[]
+  },
+>(
+  node: T,
+) => boolean = (node) => {
   switch (node?.type) {
     case 'Literal':
       return true
@@ -33,7 +49,23 @@ const isData = (node) => {
   }
 }
 
-const isFilled = ({ arguments: values }) =>
+const isFilled: <
+  T extends {
+    type: string
+    expressions: readonly T[]
+    name: string
+    argument: T
+    left: T
+    right: T
+    elements: readonly T[]
+    properties: readonly { value: T }[]
+    expression: T
+    callee: { name: string; property?: { name: string } }
+    arguments: readonly T[]
+  },
+>(node: {
+  arguments: readonly T[]
+}) => boolean = ({ arguments: values }) =>
   values.length > 0 && values.every(isData)
 
 export const constantNames = {
@@ -42,9 +74,18 @@ export const constantNames = {
     schema: [],
     messages: { constant: 'Name an immutable constant in UPPER_SNAKE_CASE' },
   },
-  create: (context) => ({
+  create: (context: {
+    filename: string
+    report(descriptor: { node: unknown; messageId: string }): void
+  }) => ({
     ':matches(Program, ExportNamedDeclaration) > VariableDeclaration[kind="const"] > VariableDeclarator[id.type="Identifier"]':
-      ({ id: node, init }) => {
+      ({
+        id: node,
+        init,
+      }: {
+        id: { name: string }
+        init: Parameters<typeof isData>[0]
+      }) => {
         if (isData(init) && !constantName.test(node.name))
           context.report({ node, messageId: 'constant' })
       },
@@ -59,14 +100,19 @@ export const functionNames = {
       function: 'Name a function in camelCase and a component in PascalCase',
     },
   },
-  create(context) {
+  create(context: {
+    filename: string
+    report(descriptor: { node: unknown; messageId: string }): void
+  }) {
     const allowed = componentFile.test(context.filename)
       ? functionOrComponent
       : functionName
-    const check = (node) => {
+
+    const check: (node: { name: string }) => void = (node) => {
       if (!allowed.test(node.name))
         context.report({ node, messageId: 'function' })
     }
+
     return {
       'FunctionDeclaration > Identifier.id': check,
       'VariableDeclarator[init.type=/^(?:ArrowFunction|Function)Expression$/] > Identifier.id':
@@ -81,8 +127,13 @@ export const hookNames = {
     schema: [],
     messages: { hook: 'Name a React hook use followed by PascalCase' },
   },
-  create: (context) => ({
-    'ExportNamedDeclaration > FunctionDeclaration > Identifier.id': (node) => {
+  create: (context: {
+    filename: string
+    report(descriptor: { node: unknown; messageId: string }): void
+  }) => ({
+    'ExportNamedDeclaration > FunctionDeclaration > Identifier.id': (node: {
+      name: string
+    }) => {
       if (hookFile.test(context.filename) && !hookName.test(node.name))
         context.report({ node, messageId: 'hook' })
     },
@@ -95,16 +146,24 @@ export const groupedTypeImports = {
     schema: [],
     messages: { group: 'Keep every import type together after the others' },
   },
-  create: (context) => ({
-    Program({ body }) {
+  create: (context: {
+    filename: string
+    report(descriptor: { node: unknown; messageId: string }): void
+  }) => ({
+    Program({
+      body,
+    }: {
+      body: readonly { type: string; importKind?: string }[]
+    }) {
       const imports = body.filter(({ type }) => type === 'ImportDeclaration')
       const first = imports.findIndex(({ importKind }) => importKind === 'type')
       if (first < 0) return
+
       for (const node of imports.slice(first))
         if (node.importKind !== 'type')
           context.report({ node, messageId: 'group' })
     },
     'ImportDeclaration[importKind="value"] > ImportSpecifier[importKind="type"]':
-      (node) => context.report({ node, messageId: 'group' }),
+      (node: { type: string }) => context.report({ node, messageId: 'group' }),
   }),
 }
