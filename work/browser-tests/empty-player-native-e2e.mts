@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { action } from './native-battle-steps.mjs'
 import { mapName, openNativeGame } from './native-game.mjs'
-import { buildServicesMap, placeHero, troops } from './native-services-map.mjs'
+import { buildServicesMap, placeHero, troops } from './native-services-map.mts'
 import { localSeats, startForTwo, takeSeat } from './shared-device-steps.mts'
 
 import type { EmptyPlayerGame } from './empty-player-native-e2e.types.mjs'

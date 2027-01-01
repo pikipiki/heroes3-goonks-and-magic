@@ -17,7 +17,7 @@ import {
   portrait,
   sizes,
   waitForArtwork,
-} from './lobby-visual-journey.mjs'
+} from './lobby-visual-journey.mts'
 
 const pictures = process.env.REVIEW_OUTPUT || '/tmp'
 

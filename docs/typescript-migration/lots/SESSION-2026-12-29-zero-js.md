@@ -10,6 +10,75 @@ Le seuil courant de reprise est de dix réussites sur 20.
 Si DeepSeek ne répond plus ou si le solde est vide, poursuivre directement.
 La publication du serveur du relais requiert un accord distinct.
 
+## 1er janvier 2027 — reprise de P08/P09 sur `394fa3f15`
+
+Les 35 fichiers du jeu et les lots de 150 et 74 ports sont publiés.
+Pour les 74, Pages 52978348220 et Safari 52981942776 ont réussi sur
+`cf1e92fee`. La PR 258 reste une proposition séparée. Seules les références
+de couverture dans `pages.yml` sont autorisées à changer. Préserver les
+autres workflows et les travaux 3D. Ne pas déployer le relais Node.
+
+G0 sur la base de départ compte 526 fichiers actifs. Neuf ports locaux
+ramènent le total à 517, dont 410 tests, 61 outils, 36 sources et 10
+prototypes. Les 1 063 preuves gelées restent inchangées depuis `24fab513d`.
+Les contrats partagés couvrent l’audio silencieux, les captures, les
+réponses de transfert et la réutilisation des preuves de qualification.
+
+- Châteaux en ligne, 32 exécutions, 899 assertions, 16 contrats et 48
+  comparaisons d’images identiques sur Chromium et WebKit en français et anglais.
+- Transfert d’artefacts, 32 exécutions et 738 assertions. Les 16 contrats
+  sont identiques. Les 128 PNG comparés avant et après donnent trois
+  empreintes distinctes et zéro pixel hors tolérance. La garde partagée
+  vérifie la présence de la réponse avant son appel.
+- Qualification, 23 tests et 155 assertions identiques dans quatre suites,
+  dont 10 tests et 73 assertions dans le fichier converti. Les deux autres
+  annotations conservent le JavaScript émis. Douze diagnostics de structure
+  constatés avant et après sur le chemin virtuel, puis transférés.
+- Annulation de sort, 386 assertions et 96 PNG identiques. La construction
+  crée un lien relatif vers le témoin TypeScript pour préserver la commande
+  G2 en .mjs et refuse toute collision. Le manifeste suit la source et le
+  constructeur. Aucun workflow modifié.
+- Cartes de services natifs, onze imports adaptés. Moteur 0.4.341 vérifié
+  sur 11 339 fichiers. Quatre parcours réussis sous Chromium et WebKit
+  avec dix assertions Node identiques avant et après.
+- Contours et portraits de ville, 164 comparaisons, 2 715 assertions et
+  328 PNG identiques avant et après. Les deux pages parallèles du portrait
+  produisent les mêmes nombres par méthode, dans un ordre variable.
+  Les 39 tests G2 passent.
+- Salon, six parcours sur les deux navigateurs et 1 844 assertions Node
+  identiques pour le retour et les dimensions des fenêtres de choix.
+- Navigation des sauvegardes, 786 assertions et 128 PNG identiques via
+  le chemin G2 conservé. Les quatre liens de compatibilité sont locaux.
+  Contrôle des collisions, des liens incorrects et des copies partielles.
+- TypeScript strict, lint de l’index, contrôles de structure et inventaire
+  verts. Aucune qualification ou publication de ce nouveau lot à ce stade.
+
+Reports à conserver pour la reprise. Dans le salon, le panneau des options
+se décale d’un pixel après défilement sur WebKit en français à 390 × 844,
+avec les deux mêmes positions en JavaScript et en TypeScript. Les deux
+ports restent hors lot. Le test de recrutement initial attend une virgule
+absente après le nom du lancier. Le témoin WoG d’origine appelle encore
+options.update, absent du contrat actuel. Garder les assertions et seuils
+intacts.
+
+Le pilote DeepSeek est clos. Sur 20 parcours, 19 ont reçu une première
+correction et 18 une seconde. Un seul port validé sur vingt, celui du
+stockage. Le recrutement passe le filtre statique mais sa référence
+JavaScript échoue. Sur les 18 autres, six écarts de code exécutable,
+trois réponses tronquées, deux échecs ESLint sur les données JSON et
+sept autres refus. Aucun renvoi ni nouvelle vague sous le seuil de 10/20.
+
+Prochaine action, traiter localement les contrats des données de test
+et les doubles communs. Conserver les tests originaux en échec hors lot.
+Le placement tactique garde 39 assertions sur Chromium. Sous WebKit local,
+la carte de test manque dès le parcours JavaScript après démarrage.
+Construire avec GOONK_TEST_ORIGIN comme en CI. Les parcours hébergés
+requièrent le serveur de test natif Linux. Ne pas déployer le relais.
+Branche de reprise de ce lot, `relay/contrats-deepseek-270101`.
+Regrouper les ports pour le précontrôle et la qualification du même commit,
+puis Pages et Safari. Après P08 et P09, terminer les commentaires, les
+mesures et P10 avant les six lots d’architecture.
+
 ## 31 décembre 2026 — publication qualifiée des 74 conversions
 
 Le précontrôle 52972696108 et la qualification 52974524690 ont réussi sur

@@ -1,2 +1,39 @@
+import { lstatSync, readlinkSync, symlinkSync } from 'node:fs'
+import { basename } from 'node:path'
+
+const TYPED_WITNESSES = [
+  'qualify-sprite-outline',
+  'qualify-storage-navigation',
+  'spell-cancel-compare',
+  'town-portrait-compare',
+]
+
+function prepareWitness(name: string): void {
+  const source = `work/browser-tests/${name}.mts`
+  const entry = `work/browser-tests/${name}.mjs`
+  const target = basename(source)
+  if (!lstatSync(source).isFile()) {
+    throw new Error(`Missing witness source at ${source}`)
+  }
+
+  const existing = lstatSync(entry, { throwIfNoEntry: false })
+
+  if (existing) {
+    if (!existing.isSymbolicLink() || readlinkSync(entry) !== target) {
+      throw new Error(`Unexpected file at ${entry}`)
+    }
+
+    return
+  }
+
+  symlinkSync(target, entry, 'file')
+}
+
 process.argv[1] = 'scripts/build-ui.mjs'
 await import('./build-ui.mts')
+
+if (lstatSync('work/browser-tests', { throwIfNoEntry: false })?.isDirectory()) {
+  for (const name of TYPED_WITNESSES) {
+    prepareWitness(name)
+  }
+}

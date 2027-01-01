@@ -12,7 +12,7 @@ import {
   place,
   placeHero,
   troops,
-} from './native-services-map.mjs'
+} from './native-services-map.mts'
 
 const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8777'
 const scenario = 'MAPS/quick-battles'

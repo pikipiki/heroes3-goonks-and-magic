@@ -12,8 +12,21 @@ import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mts
 import { battleInspectionScreenCases } from './battle-inspection-screen-cases.mts'
 import { silenceTestAudio } from './silent-audio.mjs'
 import { launchForCapture } from './stable-capture.mjs'
+import type { Browser, Page } from 'playwright'
 
 const [workspace, reference, output] = process.argv.slice(2)
+if (workspace === undefined) {
+  throw new Error('Missing workspace')
+}
+
+if (reference === undefined) {
+  throw new Error('Missing reference')
+}
+
+if (output === undefined) {
+  throw new Error('Missing output')
+}
+
 const origin = 'http://localhost'
 const viewports = [
   { width: 320, height: 568 },
@@ -21,10 +34,27 @@ const viewports = [
   { width: 820, height: 1180 },
   { width: 1180, height: 820 },
 ]
-const visualStages = ['targeting', 'pending', 'restored']
-const input = battleInspectionScreenCases.find(
+const visualStages: Array<'targeting' | 'pending' | 'restored'> = [
+  'targeting',
+  'pending',
+  'restored',
+]
+const inputEntry = battleInspectionScreenCases.find(
   ([screen]) => screen === 'battle-inspection-illegal-spell-target',
-)[1]
+)
+if (inputEntry === undefined) {
+  throw new Error('Missing fixture entry')
+}
+
+const input = inputEntry[1]
+if (input === undefined) {
+  throw new Error('Missing fixture entry')
+}
+
+if (typeof input !== 'object') {
+  throw new Error('Missing fixture entry')
+}
+
 const state = {
   ...input,
   turn: true,
@@ -34,7 +64,7 @@ const state = {
   heroName: 'Sylvia',
   manualControl: true,
 }
-const fileTypes = {
+const fileTypes: Record<string, string> = {
   '.mjs': 'text/javascript',
   '.js': 'text/javascript',
   '.css': 'text/css',
@@ -42,9 +72,11 @@ const fileTypes = {
   '.svg': 'image/svg+xml',
   '.woff2': 'font/woff2',
 }
-const hash = (bytes) => createHash('sha256').update(bytes).digest('hex')
 
-function fixture(locale) {
+const hash: (bytes: Uint8Array) => string = (bytes: Uint8Array) =>
+  createHash('sha256').update(bytes).digest('hex')
+
+function fixture(locale: string): string {
   const sheets = [
     'mobile',
     'battle-result',
@@ -55,6 +87,7 @@ function fixture(locale) {
   ]
     .map((name) => `<link rel="stylesheet" href="/web/${name}.css">`)
     .join('')
+
   return `<!doctype html><html lang="${locale}">
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     ${sheets}<canvas id="canvas" width="800" height="600"></canvas>
@@ -78,39 +111,71 @@ function fixture(locale) {
     </script></html>`
 }
 
-async function setup(page, source, locale) {
+interface RouteRequestLike {
+  url(): string
+  postDataJSON(): unknown[]
+}
+interface RouteFulfillOptionsLike {
+  contentType?: string
+  body?: string | Buffer
+  json?: unknown
+  status?: number
+  path?: string
+}
+interface RouteLike {
+  request(): RouteRequestLike
+  fulfill(options: RouteFulfillOptionsLike): Promise<void>
+}
+
+async function setup(
+  page: Page,
+  source: string,
+  locale: string,
+): Promise<{
+  acknowledge: (value: void) => void
+  requests: unknown[][]
+  errors: string[]
+}> {
   await silenceTestAudio(page)
-  const errors = []
-  page.on('pageerror', (error) => errors.push(error.message))
-  const requests = []
-  let acknowledge
-  const receipt = new Promise((complete) => {
+  const errors: string[] = []
+  page.on('pageerror', (error: Error) => errors.push(error.message))
+  const requests: unknown[][] = []
+  let acknowledge: ((value: void) => void) | undefined
+  const receipt = new Promise<void>((complete) => {
     acknowledge = complete
   })
-  await page.route('**/*', async (route) => {
+  await page.route('**/*', async (route: RouteLike) => {
     const { pathname } = new URL(route.request().url())
     if (pathname === '/fixture') {
       return route.fulfill({ contentType: 'text/html', body: fixture(locale) })
     }
+
     if (pathname === '/engine/acknowledge') {
       requests.push(route.request().postDataJSON())
       await receipt
+
       return route.fulfill({ json: { accepted: true } })
     }
+
     const mime = fileTypes[extname(pathname)]
     if (!pathname.startsWith('/web/') || !mime)
       return route.fulfill({ status: 404 })
+
     return route.fulfill({
       contentType: mime,
       path: findBrowserModuleFile(source, pathname.slice(1)),
     })
   })
   await page.goto(origin + '/fixture?mobile=1')
+  if (acknowledge === undefined) {
+    throw new Error('Missing acknowledge')
+  }
+
   return { acknowledge, requests, errors }
 }
 
-async function stableCapture(page) {
-  let retained
+async function stableCapture(page: Page): Promise<Buffer> {
+  let retained: Buffer | undefined
   await expect
     .poll(async () => {
       const bytes = await page.screenshot({
@@ -118,14 +183,25 @@ async function stableCapture(page) {
         caret: 'hide',
       })
       if (retained?.equals(bytes)) return true
+
       retained = bytes
+
       return false
     })
     .toBe(true)
+  if (retained === undefined) {
+    throw new Error('Missing retained capture')
+  }
+
   return retained
 }
 
-async function capture(browser, source, viewport, locale) {
+async function capture(
+  browser: Browser,
+  source: string,
+  viewport: { width: number; height: number },
+  locale: string,
+): Promise<{ targeting: Buffer; pending: Buffer; restored: Buffer }> {
   const page = await browser.newPage({
     viewport,
     hasTouch: true,
@@ -152,8 +228,13 @@ async function capture(browser, source, viewport, locale) {
     await expect(defend).toBeEnabled()
     const restored = await stableCapture(page)
     assert.equal(fixture.requests.length, 1)
+    if (fixture.requests[0] === undefined) {
+      throw new Error('Missing request')
+    }
+
     assert.deepEqual(fixture.requests[0].slice(0, 2), [14, 2])
     assert.deepEqual(fixture.errors, [])
+
     return { targeting, pending, restored }
   } catch (error) {
     throw new Error(
@@ -203,6 +284,7 @@ for (const [engine, driver] of Object.entries({ chromium, webkit })) {
     await browser.close()
   }
 }
+
 await writeFile(
   join(output, 'comparisons.json'),
   JSON.stringify(evidence, null, 2) + '\n',

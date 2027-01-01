@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process'
+import type { Place, MapObject, Troop } from './native-services-map.types.mts'
 
 const buildScript = `
 import io, json, sys, zipfile
@@ -27,7 +28,13 @@ sys.stdout.buffer.write(out.getvalue())
 `
 const everySide = ['+++', '+-+', '+++']
 
-export const place = (type, subtype, [column, row], options = {}, look) => ({
+export const place = (
+  type: string,
+  subtype: string,
+  [column, row]: [number, number],
+  options: Record<string, unknown> = {},
+  look?: Record<string, unknown>,
+): Place => ({
   type: `core:${type}`,
   subtype,
   instanceName: `${type}_${column}_${row}`,
@@ -38,7 +45,11 @@ export const place = (type, subtype, [column, row], options = {}, look) => ({
   options,
 })
 
-export const placeHero = (type, [column, row], options) =>
+export const placeHero = (
+  type: string,
+  [column, row]: [number, number],
+  options?: Record<string, unknown>,
+): Place =>
   place(
     'hero',
     'core:knight',
@@ -47,7 +58,10 @@ export const placeHero = (type, [column, row], options) =>
     { animation: 'AH00_E.DEF', mask: ['AV'] },
   )
 
-export const placeTown = (buildings, guildSpells = []) =>
+export const placeTown = (
+  buildings: readonly string[],
+  guildSpells: readonly string[] = [],
+): Place =>
   place(
     'town',
     'core:castle',
@@ -63,17 +77,23 @@ export const placeTown = (buildings, guildSpells = []) =>
     },
   )
 
-export const troops = (...army) =>
+export const troops = (...army: [string, number][]): Troop[] =>
   army.map(([creature, amount]) => ({ type: `core:${creature}`, amount }))
 
 export function buildServicesMap(
-  name,
-  objects,
-  water = [],
-  seats = {},
-  townOwner = 'blue',
-) {
-  const { instanceName } = objects.find(({ type }) => type === 'core:hero')
+  name: string,
+  objects: readonly MapObject[],
+  water: [number, number][] = [],
+  seats: Record<string, unknown> = {},
+  townOwner: string = 'blue',
+): Buffer {
+  const hero = objects.find(({ type }) => type === 'core:hero')
+  if (hero === undefined) {
+    throw new Error('Missing hero')
+  }
+
+  const { instanceName } = hero
+
   return execFileSync('python3', ['-c', buildScript], {
     input: JSON.stringify([
       name,

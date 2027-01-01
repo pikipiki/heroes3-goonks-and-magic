@@ -23,7 +23,15 @@ import {
   withoutEvidencePins,
 } from './qualification/reuse-rules.mjs'
 
-const read = (name) =>
+import { required } from '../../src/browser/required-value.mts'
+import type {
+  QualificationArtifact,
+  EngineCheck,
+  PackageCheck,
+  EvidenceContext,
+} from './qualification/reuse-rules.mjs'
+
+const read = (name: string) =>
   readFileSync(
     new URL(`../../.github/workflows/${name}.yml`, import.meta.url),
     'utf8',
@@ -31,7 +39,7 @@ const read = (name) =>
 
 const pages = read('pages')
 const pin = { run: 51264131410, sha: 'a'.repeat(40) }
-const context = { sha: pin.sha, reference, declared: [] }
+const context: EvidenceContext = { sha: pin.sha, reference, declared: [] }
 const parts = qualifiedParts(read('qualify-lot'))
 const names = Array.from({ length: 9 }, (entry, index) => `check ${index}`)
 
@@ -135,14 +143,14 @@ it('finds one authenticated artifact of the qualification', () => {
     workflow_run: { id: pin.run, head_sha: pin.sha },
   }
 
-  const find = (...artifacts) =>
+  const find = (...artifacts: QualificationArtifact[]) =>
     findArtifact(artifacts, 'qualified-results', pin)
 
   expect(find(artifact)).toEqual({ id: 7, digest: fingerprint })
   expect(() => find()).toThrow('0 artifacts')
   expect(() => find(artifact, artifact)).toThrow('2 artifacts')
 
-  const attempt = (number, hour) => ({
+  const attempt = (number: number, hour: number) => ({
     ...artifact,
     id: number,
     created_at: `2026-12-23T${hour}:00:00Z`,
@@ -174,10 +182,20 @@ it('accepts complete comparisons made against the same reference', () => {
 
   expect(comparisonRefusals(records, context)).toEqual([])
 
-  const refusals = (change, wanted = context) =>
-    comparisonRefusals([{ ...records[0], ...change }, ...records.slice(1)], {
-      ...wanted,
-    })
+  if (records[0] === undefined) {
+    throw new Error('Missing comparison record')
+  }
+
+  const refusals = (change: object, wanted = context) =>
+    comparisonRefusals(
+      [
+        { ...required(records[0], 'comparison record'), ...change },
+        ...records.slice(1),
+      ],
+      {
+        ...wanted,
+      },
+    )
 
   expect(refusals({ revision: 'c'.repeat(40) })).toEqual([
     `${records[0].part}: another revision`,
@@ -235,6 +253,11 @@ it('accepts a journey only when it passed on the qualified revision', () => {
 
 it('accepts the real engine journeys only with every check on one package', () => {
   const [record] = checkRecords([], pin.sha, names).slice(-1)
+
+  if (record === undefined) {
+    throw new Error('Missing engine check')
+  }
+
   const halves = [names.slice(0, 4), names.slice(4)].map((checks, index) => ({
     ...record,
     name: `engine-part-${index}`,
@@ -242,7 +265,12 @@ it('accepts the real engine journeys only with every check on one package', () =
   }))
   const [first, second] = halves
 
-  const refusals = (records) => engineRefusals(records, names, context)
+  if (first === undefined || second === undefined) {
+    throw new Error('Missing engine half')
+  }
+
+  const refusals = (records: EngineCheck[]) =>
+    engineRefusals(records, names, context)
 
   const packaged = { ...record, name: 'packaged-0', checks: ['other'] }
 
@@ -268,7 +296,7 @@ it('accepts the real engine journeys only with every check on one package', () =
 it('accepts the packaged game only with every check on one package', () => {
   const [first, second, journeys] = checkRecords(names, pin.sha)
 
-  const refusals = (records, wanted = context) =>
+  const refusals = (records: PackageCheck[], wanted = context) =>
     packagedRefusals(records, names, wanted)
 
   expect(refusals([first, second, journeys])).toEqual([])

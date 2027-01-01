@@ -588,6 +588,8 @@
       "name": "sprite-outline",
       "script": "qualify-sprite-outline",
       "sources": [
+        "scripts/build-ui-cli.mts",
+        "work/browser-tests/qualify-sprite-outline.mts",
         "scripts/browser-module-resolution.mts",
         "work/browser-tests/sprite-outline-fixture.html"
       ]
@@ -655,6 +657,8 @@
       "name": "spell-cancel",
       "script": "spell-cancel-compare",
       "sources": [
+        "scripts/build-ui-cli.mts",
+        "work/browser-tests/spell-cancel-compare.mts",
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",
@@ -699,6 +703,9 @@
       "name": "storage-route",
       "script": "qualify-storage-navigation",
       "sources": [
+        "scripts/build-ui-cli.mts",
+        "work/browser-tests/qualify-storage-navigation.mts",
+        "work/browser-tests/qualify-screen-capture.types.mts",
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",
@@ -758,7 +765,8 @@
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",
         "tests/quality/visual/pixel-tolerance.types.mts",
-        "work/browser-tests/artifact-transfer-fixture.mjs",
+        "work/browser-tests/artifact-transfer-fixture.mts",
+        "work/browser-tests/artifact-transfer-fixture.types.mts",
         "work/browser-tests/silent-audio.mjs",
         "work/browser-tests/stable-capture.mjs"
       ]
@@ -883,6 +891,8 @@
       "name": "town-portrait",
       "script": "town-portrait-compare",
       "sources": [
+        "scripts/build-ui-cli.mts",
+        "work/browser-tests/town-portrait-compare.mts",
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",
@@ -1057,7 +1067,7 @@
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",
         "tests/quality/visual/pixel-tolerance.types.mts",
-        "work/browser-tests/hosted-castles-proof-fixture.mjs",
+        "work/browser-tests/hosted-castles-proof-fixture.mts",
         "work/browser-tests/hosted-castles-proof-scenarios.mts",
         "work/browser-tests/hosted-castles-proof-scenarios.types.mts",
         "work/browser-tests/silent-audio.mjs",

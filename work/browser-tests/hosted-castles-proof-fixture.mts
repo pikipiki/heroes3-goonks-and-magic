@@ -2,7 +2,10 @@ import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.m
 import { extname } from 'node:path'
 import { silenceTestAudio } from './silent-audio.mjs'
 
-const mimeTypes = {
+import type { Page } from 'playwright-core'
+import type { CastleBridge } from './hosted-castles-proof-scenarios.types.mts'
+
+const mimeTypes: Record<string, string> = {
   '.mjs': 'text/javascript',
   '.js': 'text/javascript',
   '.css': 'text/css',
@@ -35,7 +38,8 @@ const catalogue = {
   ],
   turnMinutes: [0, 1],
 }
-function fixture(locale) {
+
+function fixture(locale: string): string {
   const sheets = [
     'mobile',
     'game-menu',
@@ -46,6 +50,7 @@ function fixture(locale) {
   ]
     .map((name) => `<link rel="stylesheet" href="/web/${name}.css">`)
     .join('')
+
   return `<!doctype html><html lang="${locale}">
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     ${sheets}<canvas id="canvas" width="800" height="600"></canvas>
@@ -62,12 +67,17 @@ function fixture(locale) {
       await import('/web/mobile.mjs')
     </script></html>`
 }
-export async function setup(page, source, locale) {
+
+export async function setup(
+  page: Page,
+  source: string,
+  locale: string,
+): Promise<CastleBridge & { readonly errors: readonly string[] }> {
   await silenceTestAudio(page)
-  const errors = []
-  const queries = []
-  const requests = []
-  const requestsIds = []
+  const errors: string[] = []
+  const queries: [string | null, string | null][] = []
+  const requests: unknown[] = []
+  const requestsIds: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('response', (response) => {
     if (
@@ -81,31 +91,50 @@ export async function setup(page, source, locale) {
     if (message.text().includes('Translation catalogue unavailable'))
       errors.push(message.text())
   })
-  let acknowledge
-  const ack = new Promise((complete) => {
+  let acknowledge: (() => void) | undefined
+  const ack = new Promise<void>((complete) => {
     acknowledge = complete
   })
   await page.route('**/*', async (route) => {
     const { pathname, searchParams, hostname } = new URL(route.request().url())
     if (hostname !== 'localhost') return route.abort()
+
     if (pathname === '/fixture') {
       return route.fulfill({ contentType: 'text/html', body: fixture(locale) })
     }
+
     if (pathname === '/opfs-worker.js') {
       return route.fulfill({
         contentType: 'text/javascript',
         body: 'export const opfsList=async()=>({}),opfsUnlink=async()=>{},opfsFlush=async()=>{};',
       })
     }
+
     if (pathname === '/hosted/matches' && route.request().method() === 'GET') {
       queries.push([searchParams.get('players'), searchParams.get('mixed')])
+
       return route.fulfill({ json: catalogue })
     }
+
     if (pathname === '/hosted/matches' && route.request().method() === 'POST') {
-      const { requestId, ...settings } = route.request().postDataJSON()
+      const payload: unknown = route.request().postDataJSON()
+      if (payload === null || typeof payload !== 'object') {
+        throw new Error('Expected hosted settings')
+      }
+
+      if (!('requestId' in payload)) {
+        throw new Error('Missing request identifier')
+      }
+
+      const { requestId, ...settings } = payload
+      if (typeof requestId !== 'string') {
+        throw new Error('Invalid request identifier')
+      }
+
       requests.push(settings)
       requestsIds.push(requestId)
       await ack
+
       return route.fulfill({
         json: {
           matchId: 'fixture-only',
@@ -114,14 +143,20 @@ export async function setup(page, source, locale) {
         },
       })
     }
+
     const mime = mimeTypes[extname(pathname)]
     if (!pathname.startsWith('/web/') || !mime)
       return route.fulfill({ status: 404 })
+
     return route.fulfill({
       contentType: mime,
       path: findBrowserModuleFile(source, pathname.slice(1)),
     })
   })
   await page.goto('http://localhost/fixture?mobile=1')
+  if (acknowledge === undefined) {
+    throw new Error('Missing request acknowledgement')
+  }
+
   return { queries, requests, requestsIds, errors, acknowledge }
 }

@@ -11,7 +11,7 @@ import {
   placeHero,
   placeTown,
   troops,
-} from './native-services-map.mjs'
+} from './native-services-map.mts'
 
 const [townHero, fieldHero, town, altar] = [0, 1, 2, 3]
 const [wood, gold] = [0, 6]

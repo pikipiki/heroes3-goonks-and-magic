@@ -11,6 +11,25 @@ import {
 import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mts'
 import { silenceTestAudio } from './silent-audio.mjs'
 import { launchForCapture } from './stable-capture.mjs'
+import type { BinaryLike } from 'node:crypto'
+import type { Browser, Page } from 'playwright'
+
+interface Viewport {
+  width: number
+  height: number
+}
+
+interface Evidence {
+  entry: string
+  engine: string
+  locale: string
+  viewport: Viewport
+  faction: string
+  changedPixels: number
+  assertions: Array<string>
+  expectedSha256: string
+  actualSha256: string
+}
 
 const [workspace, reference, output] = process.argv.slice(2)
 const origin = 'http://localhost'
@@ -32,19 +51,22 @@ const factions = [
   'conflux',
   'goonk',
 ]
-const contentTypes = {
+const contentTypes: Record<string, string> = {
   '.mjs': 'text/javascript',
   '.js': 'text/javascript',
   '.css': 'text/css',
   '.webp': 'image/webp',
   '.png': 'image/png',
 }
-const hash = (bytes) => createHash('sha256').update(bytes).digest('hex')
 
-function fixture(locale, viewport) {
+const hash: (bytes: BinaryLike) => string = (bytes) =>
+  createHash('sha256').update(bytes).digest('hex')
+
+function fixture(locale: string, viewport: Viewport): string {
   const townButtons = factions
     .map((name) => `<button type="button" value="${name}">${name}</button>`)
     .join('')
+
   return `<!doctype html><html class="goonk-mobile" lang="${locale}">
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/web/h3-theme.css">
@@ -96,29 +118,40 @@ function fixture(locale, viewport) {
     </script>`
 }
 
-async function setup(page, source, locale, viewport) {
-  const errors = []
+async function setup(
+  page: Page,
+  source: string,
+  locale: string,
+  viewport: Viewport,
+): Promise<Array<string>> {
+  const errors: Array<string> = []
   page.on('pageerror', (error) => errors.push(error.message))
   await silenceTestAudio(page)
   await page.route('**/*', async (route) => {
     const { origin: sourceOrigin, pathname } = new URL(route.request().url())
     if (sourceOrigin !== origin) return route.abort()
+
     if (pathname === '/fixture') {
       return route.fulfill({
         contentType: 'text/html',
         body: fixture(locale, viewport),
       })
     }
+
     const mime = contentTypes[extname(pathname)]
     if (!mime) return route.fulfill({ status: 404 })
+
     if (pathname.startsWith('/test-goonk-art/goonk/')) {
       const file = pathname.slice('/test-goonk-art/'.length)
+
       return route.fulfill({
         contentType: mime,
         path: join(source, 'mod/goonk/Content/Sprites2x', file),
       })
     }
+
     if (!pathname.startsWith('/web/')) return route.fulfill({ status: 404 })
+
     return route.fulfill({
       contentType: mime,
       path: findBrowserModuleFile(source, pathname.slice(1)),
@@ -126,10 +159,16 @@ async function setup(page, source, locale, viewport) {
   })
   await page.goto(origin + '/fixture')
   assert.deepEqual(errors, [], 'load the exact town modules')
+
   return errors
 }
 
-async function sample(page, source, locale, viewport) {
+async function sample(
+  page: Page,
+  source: string,
+  locale: string,
+  viewport: Viewport,
+): Promise<Map<string, Buffer>> {
   const errors = await setup(page, source, locale, viewport)
   const controls = page.getByRole('navigation', { name: 'Fixture towns' })
   const surface = page.getByRole('main')
@@ -138,7 +177,7 @@ async function sample(page, source, locale, viewport) {
     includeHidden: true,
   })
   const command = page.getByLabel('Engine command')
-  const states = new Map()
+  const states = new Map<string, Buffer>()
   try {
     await expect(surface).toHaveAttribute('data-artwork', 'map')
     for (const faction of factions) {
@@ -157,9 +196,12 @@ async function sample(page, source, locale, viewport) {
       await controls.getByRole('button', { name: 'Map', exact: true }).click()
       await expect(overlay).toBeHidden()
       if (source === workspace) await expect(physicalOverlay).toHaveCount(0)
+
       await expect(surface.getByLabel('Town screen')).toBeVisible()
     }
+
     assert.deepEqual(errors, [])
+
     return states
   } catch (error) {
     throw new Error(
@@ -174,9 +216,22 @@ async function sample(page, source, locale, viewport) {
   }
 }
 
-async function compare(browser, engine, viewport, locale) {
+async function compare(
+  browser: Browser,
+  engine: string,
+  viewport: Viewport,
+  locale: string,
+): Promise<Array<Evidence>> {
+  if (output === undefined) {
+    throw new Error('Missing output directory')
+  }
+
   const [before, after] = await Promise.all(
     [reference, workspace].map(async (source) => {
+      if (source === undefined) {
+        throw new Error('Missing source directory')
+      }
+
       const page = await browser.newPage({
         viewport,
         reducedMotion: 'reduce',
@@ -189,11 +244,27 @@ async function compare(browser, engine, viewport, locale) {
       }
     }),
   )
-  const evidence = []
+  if (before === undefined) {
+    throw new Error('Missing before states')
+  }
+
+  if (after === undefined) {
+    throw new Error('Missing after states')
+  }
+
+  const evidence: Array<Evidence> = []
   for (const faction of factions) {
     const key = `${engine}-${locale}-${viewport.width}-${faction}`
     const expected = before.get(faction)
     const actual = after.get(faction)
+    if (expected === undefined) {
+      throw new Error('Missing expected image')
+    }
+
+    if (actual === undefined) {
+      throw new Error('Missing actual image')
+    }
+
     await writeFile(join(output, key + '-expected.png'), expected)
     await writeFile(join(output, key + '-actual.png'), actual)
     const { changedPixels } = compareStorybookPixels(expected, actual)
@@ -216,10 +287,11 @@ async function compare(browser, engine, viewport, locale) {
       actualSha256: hash(actual),
     })
   }
+
   return evidence
 }
 
-const evidence = []
+const evidence: Array<Evidence> = []
 for (const [engine, driver] of Object.entries({ chromium, webkit })) {
   const browser = await launchForCapture(driver)
   try {
@@ -232,6 +304,11 @@ for (const [engine, driver] of Object.entries({ chromium, webkit })) {
     await browser.close()
   }
 }
+
+if (output === undefined) {
+  throw new Error('Missing output directory')
+}
+
 await writeFile(
   join(output, 'comparison.json'),
   JSON.stringify(evidence, null, 2) + '\n',

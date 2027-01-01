@@ -17,7 +17,7 @@ import {
   place,
   placeHero,
   troops,
-} from './native-services-map.mjs'
+} from './native-services-map.mts'
 
 const kind = process.env.TEST_BROWSER || 'chromium'
 const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8777'

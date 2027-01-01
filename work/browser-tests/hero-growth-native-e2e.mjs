@@ -6,7 +6,7 @@ import {
   stowWornArtifacts,
 } from './native-hero-sheet.mjs'
 import { chooseAction, closePanel } from './native-journey.mjs'
-import { place, placeHero, placeTown, troops } from './native-services-map.mjs'
+import { place, placeHero, placeTown, troops } from './native-services-map.mts'
 import {
   armyOf,
   gold,

@@ -7,7 +7,7 @@ import {
   reachFight,
 } from './native-battle-steps.mjs'
 import { mapName, openNativeGame } from './native-game.mjs'
-import { buildServicesMap, placeHero, troops } from './native-services-map.mjs'
+import { buildServicesMap, placeHero, troops } from './native-services-map.mts'
 import { localSeats, startForTwo } from './shared-device-steps.mts'
 
 import type { Locator, Page } from 'playwright-core'

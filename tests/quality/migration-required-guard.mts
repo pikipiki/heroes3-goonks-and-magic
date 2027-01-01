@@ -42,6 +42,7 @@ const REPLAYED_TOOLS = new Set([
   'tests/quality/storybook-pixels.mts',
   'tests/quality/town-menu-player-fixtures.mts',
   'tests/quality/vitest.storybook.config.mts',
+  'work/browser-tests/artifact-transfer-fixture.mts',
   'work/browser-tests/retry-browser-crash.mts',
 ])
 

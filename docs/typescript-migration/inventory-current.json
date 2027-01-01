@@ -13977,10 +13977,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/qualification-rules.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+  "tests/quality/qualification-rules.test.mts": {
+    "evidence": "Vitest, 10 cas et 73 assertions. Noms et nombres d’assertions identiques par cas avant et après le port.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/qualification-rules.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "a451a3f411f37c46a8ceacfebacd5af65e065b82fc8115c90ac8892c387a2a37",
+      "candidateSha256": "0978535e5f5a98e4d28a063d565ae668b702f372e76f8ca85a8f6b6f36e96b9a",
+      "tests": 10,
+      "assertionTraceSha256": "949a06b784adce1af075ee742c8223c58bff0475a402c9ee050cd0b8da56315b"
+    }
   },
   "tests/quality/qualification-workflow.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -16125,10 +16132,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/artifact-transfer-fixture.mjs": {
-    "evidence": "work/browser-tests/artifact-transfer-compare.mjs (import); classification evidence, execution proof separate",
+  "work/browser-tests/artifact-transfer-fixture.mts": {
+    "evidence": "Transfert d’artefacts en français et anglais sur Chromium et WebKit. 32 exécutions, 640 assertions Playwright et 98 Node. Les 16 contrats sont identiques. Les 128 captures passent le comparateur avant et après le port, dont 3 avec une empreinte distincte.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/artifact-transfer-fixture.mjs",
+    "guardedReplay": {
+      "originalSha256": "bb8d21138b73dd922f2ef3516458c4ae06f7ccfad5cd81e65341781b04b78469",
+      "candidateSha256": "31246269cc8af018a08b46dab47c99c6d9687d6241779d7f0e5d677fb0edbbda",
+      "tests": 32,
+      "assertionTraceSha256": "db934246a26acc9741f332799e3fc58ca73a0cb8eec7ef7cc443f02932e75afe"
+    }
   },
   "work/browser-tests/audit-combat-animation-catalog.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
@@ -16424,10 +16438,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/hosted-castles-proof-fixture.mjs": {
-    "evidence": "work/browser-tests/hosted-castles-proof-compare.mjs (import); classification evidence, execution proof separate",
+  "work/browser-tests/hosted-castles-proof-fixture.mts": {
+    "evidence": "Chromium et WebKit, français et anglais. 32 exécutions, 864 assertions Playwright et 35 Node. Les 16 contrats et les 48 comparaisons sont identiques avant et après le port.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/hosted-castles-proof-fixture.mjs",
+    "guardedReplay": {
+      "originalSha256": "64eac03508fc19dabdba3ae9a421fde09a8edafaa61f2a6a8ff9ad36a5a426d3",
+      "candidateSha256": "165652f51e01cc9aa85cc09540d209e6b817fb075ae18897c8d9241392216668",
+      "tests": 32,
+      "assertionTraceSha256": "18ab37fa1fee7334d3e386c4e839b3bbf53bd1996b7dbc77351e3d697c73665d"
+    }
   },
   "work/browser-tests/hosted-code-copy-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
@@ -16644,10 +16665,17 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/lobby-visual-journey.mjs": {
-    "evidence": "work/browser-tests/lobby-visual-e2e.mjs (import); classification evidence, execution proof separate",
+  "work/browser-tests/lobby-visual-journey.mts": {
+    "evidence": "Chromium et WebKit, 6 cas et 1844 assertions identiques avant et après.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/lobby-visual-journey.mjs",
+    "guardedReplay": {
+      "originalSha256": "52f58e26a5e9e891ede438d670b94f72e17f90b4673a21882b41fbd6dacc2311",
+      "candidateSha256": "ea1cd07d01951339838ca96ed4b6b261060979587611eba5bf9e074b8745c1d1",
+      "tests": 6,
+      "assertionTraceSha256": "91bad3078b9ce342623431d3d82147b4f65816c5e99513f5caa6e51055e3f69a"
+    }
   },
   "work/browser-tests/local-lobby.mjs": {
     "evidence": "work/browser-tests/online-room-native-e2e.mts (import); classification evidence, execution proof separate",
@@ -16886,10 +16914,17 @@
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/native-scenario.mjs"
   },
-  "work/browser-tests/native-services-map.mjs": {
-    "evidence": "work/browser-tests/town-purchases-native-e2e.mjs (import); classification evidence, execution proof separate",
+  "work/browser-tests/native-services-map.mts": {
+    "evidence": "Cartes natives sur le moteur 0.4.341. Empty player et shared battle, Chromium et WebKit. Quatre parcours réussis et dix assertions Node identiques avant et après.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/native-services-map.mjs",
+    "guardedReplay": {
+      "originalSha256": "e6bca0b8c734b0b80c555e7bc7fbf7027d4aa83b6b4fc42280698625b1159125",
+      "candidateSha256": "95a7ca2349c9d7fde6dc9b8a573fca9f237f3550eda139e3db87569be9032adf",
+      "tests": 4,
+      "assertionTraceSha256": "8612da7cc4e5da1915ce2e5febd5cdadd1012c02c6abc4a0c708fe7bf3da0c13"
+    }
   },
   "work/browser-tests/native-services-steps.mjs": {
     "evidence": "work/browser-tests/town-purchases-native-e2e.mjs (import); classification evidence, execution proof separate",
@@ -17103,10 +17138,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/qualify-sprite-outline.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/qualify-sprite-outline.mts": {
+    "evidence": "Chromium et WebKit, 4 cas et 57 assertions identiques avant et après. 8 PNG identiques octet pour octet.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/qualify-sprite-outline.mjs",
+    "guardedReplay": {
+      "originalSha256": "b56bc87038b2d7093fb9c312cf1354dc51627e91778c298eef6cd2d665572af0",
+      "candidateSha256": "8c7f36db87f52f0eb2f840b53b2731ae1580afb7431ef3852d1128f57bfaf0cb",
+      "tests": 4,
+      "assertionTraceSha256": "80665b8b4e8e4e6d497ea9e5716cbb4ac39e63eff657749ed1d993e5f57929d5"
+    }
   },
   "work/browser-tests/qualify-storage-navigation-actions.mts": {
     "evidence": "work/browser-tests/qualify-storage-navigation.mjs (import); classification evidence, execution proof separate",
@@ -17114,10 +17156,17 @@
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/qualify-storage-navigation-actions.mjs"
   },
-  "work/browser-tests/qualify-storage-navigation.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/qualify-storage-navigation.mts": {
+    "evidence": "Navigation des sauvegardes via le chemin G2 conservé par build:ui, 32 exécutions, 704 assertions Playwright et 82 Node. Les 128 PNG sont identiques octet pour octet.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/qualify-storage-navigation.mjs",
+    "guardedReplay": {
+      "originalSha256": "d2ea93adf71fc4dce0485920eed3498c0fa3e34ceb0419d41742bbb7e3ab1ba6",
+      "candidateSha256": "6782b014761167748fcc05a822ed39c03cfb8d13ad1a76a11d73f459826eba7a",
+      "tests": 32,
+      "assertionTraceSha256": "bbd468705c27b8adb666414ccdec9b2f9e87ef0e4f73b4af804088f8e4001bd6"
+    }
   },
   "work/browser-tests/qualify-tavern-candidate.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
@@ -17264,10 +17313,17 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/spell-cancel-compare.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/spell-cancel-compare.mts": {
+    "evidence": "Annulation de sort via le chemin G2 conservé par build:ui, 32 exécutions, 288 assertions Playwright et 98 Node. Les 96 PNG sont identiques octet pour octet.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/spell-cancel-compare.mjs",
+    "guardedReplay": {
+      "originalSha256": "dbd94e2e2045f977d8996da4b825786da21e4f6297b0fd7d0abe5307ac6f11a3",
+      "candidateSha256": "27d13943e4bb35babccf7ea6cc82adb19c5cc96df3bfc3a06d3d74652b8f5cad",
+      "tests": 32,
+      "assertionTraceSha256": "c2dd2786264ea010c57c67e9d0649db37ca79a0823d387ac3674fc31b7b2ac95"
+    }
   },
   "work/browser-tests/stable-capture.mjs": {
     "control": "vitest",
@@ -17358,10 +17414,17 @@
     "owner": "quality",
     "role": "removed"
   },
-  "work/browser-tests/town-portrait-compare.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/town-portrait-compare.mts": {
+    "evidence": "Chromium et WebKit, 160 cas et 2658 assertions identiques avant et après. 320 PNG identiques octet pour octet.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/town-portrait-compare.mjs",
+    "guardedReplay": {
+      "originalSha256": "9aabbe3d25d16c51d1d0cb8cc225208b35758f42c627f3eba9e78252f997aeec",
+      "candidateSha256": "6889357e2f266f5cee5d51da79c2c2a622a7e74a6d94117edfd7a29581d24954",
+      "tests": 160,
+      "assertionTraceSha256": "65adf37fb091f9d155783e166d4b2d4fa09595d6596babd71736d200ea79c5ed"
+    }
   },
   "work/browser-tests/town-portrait-layout-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",

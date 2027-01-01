@@ -103,7 +103,7 @@ it('reuses the two exact coverage measurements when every proof gate succeeded',
     { name: 'reconcile', conclusion: 'success' },
     { name: 'Every screen was compared once', conclusion: 'success' },
   ]
-  const skipped = [
+  const skipped: [(typeof checks)[number], (typeof checks)[number]] = [
     { name: 'Assemble ${{ matrix.revision }} coverage', conclusion: 'skipped' },
     {
       name: 'Measure ${{ matrix.revision }} sources, shard ${{ matrix.shard }}',

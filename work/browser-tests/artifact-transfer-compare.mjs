@@ -8,7 +8,7 @@ import {
   webkit,
 } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mts'
-import { request, setup, words } from './artifact-transfer-fixture.mjs'
+import { request, setup, words } from './artifact-transfer-fixture.mts'
 import { launchForCapture } from './stable-capture.mjs'
 
 const [workspace, reference, output] = process.argv.slice(2)

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { closePanel } from './native-journey.mjs'
-import { place, placeHero, placeTown, troops } from './native-services-map.mjs'
+import { place, placeHero, placeTown, troops } from './native-services-map.mts'
 import {
   armyOf,
   gold,

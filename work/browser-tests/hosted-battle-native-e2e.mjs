@@ -12,7 +12,7 @@ import { openLocalSite } from './local-site.mjs'
 import { actionsOf, myTurn, reachPlacement } from './native-battle-steps.mjs'
 import { openNativeGame } from './native-game.mjs'
 import { openNativeMatchServer } from './native-match-server.mjs'
-import { buildServicesMap, placeHero, troops } from './native-services-map.mjs'
+import { buildServicesMap, placeHero, troops } from './native-services-map.mts'
 
 const kind = process.env.TEST_BROWSER || 'chromium'
 const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8777'

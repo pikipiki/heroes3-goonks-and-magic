@@ -4,10 +4,10 @@ import {
   forEachBrowser,
   visibleBox,
 } from './engine-bridge-fixture.mjs'
-import { lobby, openLobby } from './lobby-visual-journey.mjs'
+import { lobby, openLobby } from './lobby-visual-journey.mts'
 
 import type { Browser, BrowserContext, Locator } from 'playwright-core'
-import type { LobbyJourney } from './lobby-visual-journey.mjs'
+import type { LobbyJourney } from './lobby-visual-journey.mts'
 
 const recordPresses = (context: BrowserContext) =>
   context.addInitScript(() => {

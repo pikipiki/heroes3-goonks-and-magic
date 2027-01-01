@@ -1467,7 +1467,6 @@
   "work/browser-tests/artifact-combination-native-e2e.mjs goonk/plainReturnedObjects": 1,
   "work/browser-tests/artifact-combination-native-e2e.mjs goonk/simpleReturns": 1,
   "work/browser-tests/artifact-combination-native-e2e.mjs no-implicit-coercion": 1,
-  "work/browser-tests/artifact-transfer-fixture.mjs goonk/plainReturnedObjects": 3,
   "work/browser-tests/audit-adventure185-replacement-safety.mjs goonk/namedSteps": 3,
   "work/browser-tests/audit-adventure185-replacement-safety.mjs goonk/plainReturnedObjects": 3,
   "work/browser-tests/audit-adventure185-replacement-safety.mjs goonk/simpleReturns": 1,
@@ -1781,7 +1780,6 @@
   "work/browser-tests/qualify-guild-population.mjs goonk/namedSteps": 1,
   "work/browser-tests/qualify-hosting-mobile.mjs goonk/namedSteps": 1,
   "work/browser-tests/qualify-hosting-mobile.mjs goonk/plainReturnedObjects": 1,
-  "work/browser-tests/qualify-sprite-outline.mjs goonk/namedConditions": 1,
   "work/browser-tests/qualify-town-recruitment-action.mjs goonk/plainReturnedObjects": 1,
   "work/browser-tests/qualify-town-recruitment-states.mts goonk/plainReturnedObjects": 1,
   "work/browser-tests/quick-gestures-e2e.mjs goonk/namedConditions": 1,
@@ -2471,5 +2469,7 @@
   "work/browser-tests/material-dialog-adoption-e2e.mts goonk/plainReturnedObjects": 6,
   "work/browser-tests/material-surfaces-e2e.mts goonk/namedConditions": 1,
   "work/browser-tests/media-viewer-lifecycle-e2e.mts goonk/plainReturnedObjects": 9,
-  "work/browser-tests/mobile-navigation-rotation-e2e.mts goonk/plainReturnedObjects": 3
+  "work/browser-tests/mobile-navigation-rotation-e2e.mts goonk/plainReturnedObjects": 3,
+  "work/browser-tests/artifact-transfer-fixture.mts goonk/plainReturnedObjects": 3,
+  "work/browser-tests/qualify-sprite-outline.mts goonk/namedConditions": 1
 }

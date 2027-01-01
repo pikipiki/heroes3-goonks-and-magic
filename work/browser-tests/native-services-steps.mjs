@@ -9,7 +9,7 @@ import {
   separateRouteAndMove,
   tapBesideHero,
 } from './native-journey.mjs'
-import { buildServicesMap } from './native-services-map.mjs'
+import { buildServicesMap } from './native-services-map.mts'
 
 export const wood = 0
 export const gold = 6

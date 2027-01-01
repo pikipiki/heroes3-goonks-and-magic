@@ -2,6 +2,16 @@ import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.m
 import { extname } from 'node:path'
 import { silenceTestAudio } from './silent-audio.mjs'
 
+import { required } from '../../src/browser/required-value.mts'
+import type { Page } from 'playwright-core'
+import type {
+  ArtifactOutcome,
+  ExchangeBridge,
+  ExchangeSnapshots,
+  ExchangeState,
+  ExchangeHero,
+} from './artifact-transfer-fixture.types.mts'
+
 const origin = 'http://localhost'
 export const words = {
   fr: {
@@ -33,7 +43,8 @@ const army = {
   slots: [{ id: 1, name: 'Pikeman', count: 6 }],
 }
 export const request = [92, 0, 3, 19, 111, -1]
-function snapshots(names) {
+
+function snapshots(names: typeof words.fr): ExchangeSnapshots {
   const item = {
     ...sourceSlot,
     id: 111,
@@ -56,11 +67,13 @@ function snapshots(names) {
     army,
     slots: [blocker, destinationSlot],
   }
-  const state = (heroes) => ({
+
+  const state: (heroes: ExchangeHero[]) => ExchangeState = (heroes) => ({
     mode: 'hero-exchange',
     turn: true,
     heroExchange: { heroes },
   })
+
   return {
     initial: state([source, destination]),
     refused: state([
@@ -81,7 +94,7 @@ function snapshots(names) {
   }
 }
 
-const fileTypes = {
+const fileTypes: Record<string, string> = {
   '.mjs': 'text/javascript',
   '.js': 'text/javascript',
   '.css': 'text/css',
@@ -89,7 +102,8 @@ const fileTypes = {
   '.svg': 'image/svg+xml',
   '.woff2': 'font/woff2',
 }
-function fixture(locale) {
+
+function fixture(locale: keyof typeof words): string {
   const sheets = [
     'mobile',
     'battle-result',
@@ -101,6 +115,7 @@ function fixture(locale) {
   ]
     .map((name) => `<link rel="stylesheet" href="/web/${name}.css">`)
     .join('')
+
   return `<!doctype html><html lang="${locale}">
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     ${sheets}<canvas id="canvas" width="800" height="600"></canvas>
@@ -124,32 +139,46 @@ function fixture(locale) {
     </script></html>`
 }
 
-export async function setup(page, source, locale) {
+export async function setup(
+  page: Page,
+  source: string,
+  locale: keyof typeof words,
+): Promise<ExchangeBridge> {
   await silenceTestAudio(page)
   await page.clock.install()
-  const errors = []
+  const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
-  const requests = []
-  const responses = []
-  const acknowledge = (result) => responses.shift()(result)
+  const requests: unknown[] = []
+  const responses: ((result: ArtifactOutcome) => void)[] = []
+
+  const acknowledge: (result: ArtifactOutcome) => void = (result) =>
+    required(responses.shift(), 'pending exchange response')(result)
+
   await page.route('**/*', async (route) => {
     const { pathname } = new URL(route.request().url())
     if (pathname === '/fixture') {
       return route.fulfill({ contentType: 'text/html', body: fixture(locale) })
     }
+
     if (pathname === '/engine/acknowledge') {
       requests.push(route.request().postDataJSON())
-      const result = await new Promise((complete) => responses.push(complete))
+      const result = await new Promise<ArtifactOutcome>((complete) =>
+        responses.push(complete),
+      )
+
       return route.fulfill({ json: { result } })
     }
+
     const mime = fileTypes[extname(pathname)]
     if (!pathname.startsWith('/web/') || !mime)
       return route.fulfill({ status: 404 })
+
     return route.fulfill({
       contentType: mime,
       path: findBrowserModuleFile(source, pathname.slice(1)),
     })
   })
   await page.goto(origin + '/fixture?mobile=1')
+
   return { acknowledge, requests, errors }
 }

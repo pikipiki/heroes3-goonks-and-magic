@@ -72,7 +72,12 @@ export function checkRecords(
   names: string[],
   sha: string,
   engine: string[] = [],
-): QualificationCheckFixture[] {
+): [
+  QualificationCheckFixture,
+  QualificationCheckFixture,
+  QualificationCheckFixture,
+  QualificationCheckFixture,
+] {
   const common = { revision: sha, reference, declared: [], fingerprint }
 
   return [

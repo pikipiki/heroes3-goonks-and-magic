@@ -9,7 +9,7 @@ import {
   placeHero,
   placeTown,
   troops,
-} from './native-services-map.mjs'
+} from './native-services-map.mts'
 
 const [red, blue, monsters] = [0, 1, 255]
 const actions = {

@@ -1,5 +1,5 @@
 import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
-import { scenario } from './hosted-castles-proof-fixture.mjs'
+import { scenario } from './hosted-castles-proof-fixture.mts'
 
 import type { Locator, Page } from 'playwright'
 import type {
