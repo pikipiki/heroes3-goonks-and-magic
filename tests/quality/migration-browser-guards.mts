@@ -7,7 +7,14 @@ import type { Node, SourceFile } from 'typescript'
 import type { GuardEdit } from './migration-guard-aliases.types.mts'
 import type { RequiredCall } from './migration-required-guard.types.mts'
 
-export const LOADING_ARTWORK = 'work/browser-tests/loading-artwork-e2e.mts'
+const LOBBY_SCENARIOS = 'work/browser-tests/lobby-choice-proof-scenarios.mts'
+const LOBBY_FIXTURE = 'work/browser-tests/lobby-choice-proof-fixture.mts'
+const LOADING_ARTWORK = 'work/browser-tests/loading-artwork-e2e.mts'
+export const GUARDED_BROWSER_FILES: ReadonlySet<string> = new Set([
+  LOADING_ARTWORK,
+  LOBBY_FIXTURE,
+  LOBBY_SCENARIOS,
+])
 const ARTWORK_READS = new Map([
   ['setup screen', "screenCases.find(([name]) => name === 'setup')"],
   ['red', 'data[index]'],
@@ -15,10 +22,66 @@ const ARTWORK_READS = new Map([
   ['blue', 'data[index + 2]'],
 ])
 
-export function checksArtworkReads(
+function checksPendingReply(call: RequiredCall): boolean {
+  const [input, label] = call.arguments
+  const pending =
+    input.getText() === 'replies.shift()' &&
+    label.text === 'pending lobby reply'
+  const invocation = call.parent
+  if (!pending || !typescript.isCallExpression(invocation)) {
+    return false
+  }
+
+  const direct = invocation.expression === call && !invocation.questionDotToken
+  const [argument] = invocation.arguments
+  const sendsState =
+    invocation.arguments.length === 1 && argument?.getText() === 'state'
+
+  return direct && sendsState
+}
+
+function checksViewportHeight(call: RequiredCall): boolean {
+  const [input, label] = call.arguments
+  const size =
+    input.getText() === 'page.viewportSize()' && label.text === 'lobby viewport'
+  const access = call.parent
+  if (!size || !typescript.isPropertyAccessExpression(access)) {
+    return false
+  }
+
+  const height = access.name.text === 'height' && !access.questionDotToken
+  const wheel = access.parent
+  if (!height || !typescript.isCallExpression(wheel)) {
+    return false
+  }
+
+  return (
+    wheel.expression.getText() === 'page.mouse.wheel' &&
+    wheel.arguments[1] === access
+  )
+}
+
+export function checksBrowserReads(
+  target: string,
   calls: readonly RequiredCall[],
   insideAssertion: (node: Node) => boolean,
 ): boolean {
+  if (target === LOBBY_FIXTURE || target === LOBBY_SCENARIOS) {
+    const [guard] = calls
+    if (!guard || calls.length !== 1) {
+      return false
+    }
+
+    const verify =
+      target === LOBBY_FIXTURE ? checksPendingReply : checksViewportHeight
+
+    return !insideAssertion(guard) && verify(guard)
+  }
+
+  if (target !== LOADING_ARTWORK) {
+    return false
+  }
+
   return calls.every((call) => {
     const [input, label] = call.arguments
 

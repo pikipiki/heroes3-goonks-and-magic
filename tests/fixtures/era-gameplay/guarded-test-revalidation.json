@@ -99,5 +99,13 @@
       "strict.deepEqual": 14,
       "strict.default": 9
     }
+  },
+  "tests/era-learning-stone.test.mjs": {
+    "sourceSha256": "8fc2952892b374925dbcd75965d226da17e58a62daefbc3fdf1a1bbcb080539a",
+    "targetSha256": "7d5547c24f191b399e9ed4607f2d1e03ce3e28088e1d58268515377ffbcb5f42",
+    "tests": 1,
+    "assertions": {
+      "strict.equal": 1
+    }
   }
 }

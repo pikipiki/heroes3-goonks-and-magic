@@ -1,8 +1,11 @@
+import { required } from '../../src/browser/required-value.mts'
 import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import { extname } from 'node:path'
 import { silenceTestAudio } from './silent-audio.mts'
 
-const type = {
+import type { Page } from 'playwright-core'
+
+const type: Readonly<Record<string, string>> = {
   '.mjs': 'text/javascript',
   '.js': 'text/javascript',
   '.css': 'text/css',
@@ -52,7 +55,8 @@ export const initial = {
     { color: 1, name: 'Kyrre', faction: 2, factions, incomePercent: 100 },
   ],
 }
-function fixture(kind, locale) {
+
+function fixture(kind: string, locale: string): string {
   const sheets = [
     'mobile',
     'game-menu',
@@ -62,6 +66,7 @@ function fixture(kind, locale) {
   ]
     .map((name) => `<link rel="stylesheet" href="/web/${name}.css">`)
     .join('')
+
   return `<!doctype html><html lang="${locale}">
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     ${sheets}<canvas id="canvas" width="800" height="600"></canvas>
@@ -83,17 +88,23 @@ function fixture(kind, locale) {
       await import('/web/mobile.mjs')
     </script></html>`
 }
-export async function setup(page, source, kind, locale) {
+
+export async function setup(
+  page: Page,
+  source: string,
+  kind: string,
+  locale: string,
+) {
   await silenceTestAudio(page)
-  const errors = []
+  const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('console', (message) => {
     if (message.text().includes('Translation catalogue unavailable'))
       errors.push(message.text())
   })
-  const commands = []
-  const receipts = []
-  const replies = []
+  const commands: unknown[] = []
+  const receipts: unknown[] = []
+  const replies: Array<(value: unknown) => void> = []
   await page.route('**/*', async (route) => {
     const { pathname } = new URL(route.request().url())
     if (pathname === '/fixture') {
@@ -102,27 +113,32 @@ export async function setup(page, source, kind, locale) {
         body: fixture(kind, locale),
       })
     }
+
     if (pathname === '/engine/command') {
       const response = new Promise((complete) => replies.push(complete))
       commands.push(route.request().postDataJSON())
+
       return route.fulfill({ json: await response })
     }
+
     const mime = type[extname(pathname)]
     if (!pathname.startsWith('/web/') || !mime)
       return route.fulfill({ status: 404 })
+
     return route.fulfill({
       contentType: mime,
       path: findBrowserModuleFile(source, pathname.slice(1)),
     })
   })
   await page.goto('http://localhost/fixture?mobile=1')
+
   return {
     commands,
     receipts,
     errors,
-    acknowledge(receipt, state) {
+    acknowledge(receipt: unknown, state: unknown) {
       receipts.push(receipt)
-      replies.shift()(state)
+      required(replies.shift(), 'pending lobby reply')(state)
     },
     close() {
       for (const complete of replies.splice(0)) complete(null)

@@ -1,5 +1,9 @@
+import { required } from '../../src/browser/required-value.mts'
 import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
-import { initial } from './lobby-choice-proof-fixture.mjs'
+import { initial } from './lobby-choice-proof-fixture.mts'
+
+import type { Page, Locator } from 'playwright-core'
+import type { setup } from './lobby-choice-proof-fixture.mts'
 
 const labels = {
   en: {
@@ -54,20 +58,37 @@ const labels = {
     end: 'Fin tour',
   },
 }
-const button = (parent, name) =>
+
+const button = (parent: Page | Locator, name: string | RegExp): Locator =>
   parent.getByRole('button', { name, exact: true })
-const radio = (parent, name) => parent.getByRole('radio', { name, exact: true })
-function dialogue(page, name) {
+
+const radio = (parent: Page | Locator, name: string | RegExp): Locator =>
+  parent.getByRole('radio', { name, exact: true })
+
+function dialogue(page: Page, name: string): Locator {
   return page.getByRole('dialog', { name, exact: true })
 }
-function commandArguments(opcode, ...values) {
-  return [opcode, ...values, ...Array(5 - values.length).fill(0)]
+
+function commandArguments(opcode: number, ...values: number[]): number[] {
+  return [opcode, ...values, ...Array<number>(5 - values.length).fill(0)]
 }
-async function expectCommand(bridge, count, opcode, ...values) {
+
+async function expectCommand(
+  bridge: Awaited<ReturnType<typeof setup>>,
+  count: number,
+  opcode: number,
+  ...values: number[]
+): Promise<void> {
   await expect.poll(() => bridge.commands.length).toBe(count)
   expect(bridge.commands.at(-1)).toEqual(commandArguments(opcode, ...values))
 }
-async function choiceScenarios(page, label, bridge, capture) {
+
+async function choiceScenarios(
+  page: Page,
+  label: typeof labels.en,
+  bridge: Awaited<ReturnType<typeof setup>>,
+  capture: () => Promise<Buffer>,
+): Promise<Record<string, Buffer>> {
   const opening = button(page, label.open)
   await opening.click()
   await expectCommand(bridge, 1, 20)
@@ -129,6 +150,7 @@ async function choiceScenarios(page, label, bridge, capture) {
   await expect(maps).toBeHidden()
   await expect(start).toBeEnabled()
   expect(bridge.commands).toHaveLength(3)
+
   return {
     lobbyOpen,
     factionOpen,
@@ -138,7 +160,12 @@ async function choiceScenarios(page, label, bridge, capture) {
   }
 }
 
-async function optionsScenarios(page, label, bridge, capture) {
+async function optionsScenarios(
+  page: Page,
+  label: typeof labels.en,
+  bridge: Awaited<ReturnType<typeof setup>>,
+  capture: () => Promise<Buffer>,
+): Promise<Record<string, Buffer>> {
   const start = button(page, label.start)
   await expect(start).toBeEnabled()
   const income = page.getByRole('radiogroup', { name: label.sylvia })
@@ -175,7 +202,10 @@ async function optionsScenarios(page, label, bridge, capture) {
   expect(bridge.commands).toHaveLength(1)
   const generate = button(page, label.generate)
   await generate.hover()
-  await page.mouse.wheel(0, page.viewportSize().height)
+  await page.mouse.wheel(
+    0,
+    required(page.viewportSize(), 'lobby viewport').height,
+  )
   await expect(generate).toBeInViewport()
   const mapOptions = await capture()
 
@@ -201,10 +231,18 @@ async function optionsScenarios(page, label, bridge, capture) {
   await expect(button(page, label.end)).toBeEnabled()
   const mapStarted = await capture()
   expect(bridge.commands).toHaveLength(5)
+
   return { gameOptions, mapOptions, mapStarted }
 }
 
-export function playCase(kind, page, locale, bridge, capture) {
+export function playCase(
+  kind: string,
+  page: Page,
+  locale: keyof typeof labels,
+  bridge: Awaited<ReturnType<typeof setup>>,
+  capture: () => Promise<Buffer>,
+): Promise<Record<string, Buffer>> {
   const play = kind === 'choices' ? choiceScenarios : optionsScenarios
+
   return play(page, labels[locale], bridge, capture)
 }

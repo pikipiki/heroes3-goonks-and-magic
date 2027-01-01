@@ -132,7 +132,15 @@ const CRYSTAL_TIERS = z.object({
   }),
 })
 
+const LEARNING_VECTOR = z.object({
+  level: z.int(),
+  learning: z.int(),
+  specialist: z.boolean(),
+  powerBits: z.uint32(),
+})
+
 export const PROGRESSION_FIXTURES = {
+  learningPower: z.object({ vectors: z.array(LEARNING_VECTOR) }),
   creatureCorpus: z.record(z.string(), z.string()),
   reviewedCrystal: z.object({
     eraCreature265: CRYSTAL_BASE,

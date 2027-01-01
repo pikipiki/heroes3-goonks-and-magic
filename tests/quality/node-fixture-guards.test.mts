@@ -300,3 +300,18 @@ it('requires a final conditional command in the class program', () => {
     'Invalid test fixture',
   )
 })
+
+it('validates the native learning inputs before generating the C++ cases', () => {
+  const vector = { level: 1, learning: 0, specialist: false, powerBits: 1 }
+  const fixture = { vectors: [vector] }
+  const invalid = { vectors: [{ ...vector, powerBits: -1 }] }
+  const badFlag = { vectors: [{ ...vector, specialist: 'false' }] }
+
+  expect(requireFixture(fixture, 'learningPower')).toBe(fixture)
+  expect(() => requireFixture(invalid, 'learningPower')).toThrow(
+    'Invalid test fixture',
+  )
+  expect(() => requireFixture(badFlag, 'learningPower')).toThrow(
+    'Invalid test fixture',
+  )
+})

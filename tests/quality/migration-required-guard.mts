@@ -1,6 +1,6 @@
 import {
-  checksArtworkReads,
-  LOADING_ARTWORK,
+  checksBrowserReads,
+  GUARDED_BROWSER_FILES,
   commandEdits,
 } from './migration-browser-guards.mts'
 import { PIXEL_TOLERANCE, REPLAYED_TOOLS } from './migration-replay-scope.mts'
@@ -172,7 +172,7 @@ function requiredValueEdits(
   const replayedScriptTool = target === 'scripts/check-migration-handover.mts'
   const rootNodeTest = ROOT_NODE_TEST.test(target)
   const testGate = QUALITY_TEST.test(target) || replayedTool || rootNodeTest
-  const allowedScript = replayedScriptTool || target === LOADING_ARTWORK
+  const allowedScript = replayedScriptTool || GUARDED_BROWSER_FILES.has(target)
   if (!allowedScript && !testGate) {
     return []
   }
@@ -205,8 +205,8 @@ function requiredValueEdits(
   }
 
   if (
-    target === LOADING_ARTWORK &&
-    !checksArtworkReads(calls, insideAssertion)
+    GUARDED_BROWSER_FILES.has(target) &&
+    !checksBrowserReads(target, calls, insideAssertion)
   ) {
     return []
   }

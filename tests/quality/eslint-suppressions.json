@@ -2208,7 +2208,7 @@
       "count": 4
     }
   },
-  "tests/era-learning-stone.test.mjs": {
+  "tests/era-learning-stone.test.mts": {
     "id-length": {
       "count": 3
     }

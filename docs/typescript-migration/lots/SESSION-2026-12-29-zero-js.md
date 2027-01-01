@@ -1,5 +1,49 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 1er janvier 2027 — P08 et P09, salon et apprentissage
+
+Après `b3b3a53c1`, trois ports locaux. G0 conserve 481 fichiers,
+dont 379 tests, 57 outils, 35 sources et 10 prototypes. 45 conversions
+reconnues depuis `394fa3f15`, pas encore qualifiées sur GitHub.
+
+- Salon, modules de préparation et de scénarios. Deux gardes ciblées
+  sur la réponse attendue et la hauteur de la fenêtre. Refus des
+  substitutions, changements d’arguments et gardes dans les assertions.
+  Avant et après sous Chromium et WebKit, français et anglais, quatre
+  dimensions. 32 contrats identiques, 1 856 assertions Playwright dans le même
+  ordre et 72 assertions Node avec les mêmes compteurs.
+  Sur 128 comparaisons, six enregistrements WebKit présentent une
+  différence d’empreinte sur au moins une des deux images. Écart maximal
+  de 7 par canal, seuil existant de 8. Zéro pixel hors tolérance.
+- Pierre d’apprentissage ERA, schéma des 120 vecteurs. Le test Node
+  exécuté passe avant et après avec la même assertion. Les deux programmes
+  C++ générés sont identiques octet pour octet et passent sous ASan et UBSan.
+  Second cas Linux et Boost ignoré par sa condition sur Mac, à vérifier en CI.
+- Les deux imports migrés de `wog-henchmen-native-e2e` et `lobby-visual-e2e`
+  sont reliés aux sources exactes, dépendances comprises. La référence
+  de remplacement du lanceur UI passe de `d52885297` à `c38b31b6f` après
+  comparaison des quatre sorties et de la sortie console. Aucune modification
+  des preuves historiques. 36 empreintes reconnues et trois contrôles
+  négatifs. Les 43 suites de liaison ERA passent, 104 succès et quatre cas
+  ignorés par leur condition d’origine.
+- TypeScript strict, lint, format, signaux, inventaire et commentaires
+  vérifiés. 1 120 tests Vitest sur le salon et les outils puis 594 tests
+  ciblés après ajout du schéma ERA, suites en partie communes. Les
+  1 063 chemins gelés restent intacts.
+
+Le tri hors ligne des 477 mjs restants repère 152 fichiers avec un conflit
+de longueur, d’ordre numérique, de ternaire imbriqué ou de structure après
+formatage. Prioriser les 325 autres. Quatre jsx à contrôler séparément.
+Poursuivre les schémas des preuves de campagne. Laisser de côté
+`mobile-variant-scenarios` dont le témoin stratégique JS exige trois
+valeurs pour l’ordre 95 alors que le pont en écrit six. Recrutement et
+multijoueur JS verts. Aucune assertion changée. Le workflow G2 demande
+toujours des entrées mjs, préserver sa compatibilité.
+
+DeepSeek reste suspendu à 1/20, aucun envoi. Qualification groupée sur
+le commit du précontrôle, puis Pages et Safari. Seules les références
+de couverture de pages.yml sont autorisées. Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, inférence sur les brouillons navigateur
 
 Après `8ade63ce4`, le mode `--native-drafts` relance l’inférence TypeScript

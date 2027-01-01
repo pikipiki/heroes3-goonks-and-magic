@@ -9,8 +9,8 @@ import {
 } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mts'
 import { launchForCapture } from './stable-capture.mts'
-import { setup } from './lobby-choice-proof-fixture.mjs'
-import { playCase } from './lobby-choice-proof-scenarios.mjs'
+import { setup } from './lobby-choice-proof-fixture.mts'
+import { playCase } from './lobby-choice-proof-scenarios.mts'
 
 const [workspace, reference, output] = process.argv.slice(2)
 const portrait = [

@@ -16719,15 +16719,29 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/lobby-choice-proof-fixture.mjs": {
-    "evidence": "work/browser-tests/lobby-choice-proof-compare.mjs (import); classification evidence, execution proof separate",
+  "work/browser-tests/lobby-choice-proof-fixture.mts": {
+    "evidence": "Salon, choix et options sous Chromium et WebKit, français et anglais. 32 contrats et 1 928 assertions identiques. 128 comparaisons visuelles conformes.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/lobby-choice-proof-fixture.mjs",
+    "guardedReplay": {
+      "originalSha256": "6da321d050306c9e0bf1bc5acad4a721f58e67ba1aa71cd4208ee69f5e014170",
+      "candidateSha256": "2655b00fe05623ff02cdc3685779c0d20cae8153b668989e1c942223d6a282f8",
+      "tests": 2,
+      "assertionTraceSha256": "c9e8e5d1ca861d439c87076e6a9a92f4d1bee4dd37927dbd04ec61cc4bb9d0a1"
+    }
   },
-  "work/browser-tests/lobby-choice-proof-scenarios.mjs": {
-    "evidence": "work/browser-tests/lobby-choice-proof-compare.mjs (import); classification evidence, execution proof separate",
+  "work/browser-tests/lobby-choice-proof-scenarios.mts": {
+    "evidence": "Salon, choix et options sous Chromium et WebKit, français et anglais. 32 contrats et 1 928 assertions identiques. 128 comparaisons visuelles conformes.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/lobby-choice-proof-scenarios.mjs",
+    "guardedReplay": {
+      "originalSha256": "b8ec7b71703ff04ef30328df3cf361478a31c4a983680a12aa8a74563f69494c",
+      "candidateSha256": "f90524f581146f841a384e201657911d2bccf45222c2a445d2267bdcd97f10e3",
+      "tests": 2,
+      "assertionTraceSha256": "c9e8e5d1ca861d439c87076e6a9a92f4d1bee4dd37927dbd04ec61cc4bb9d0a1"
+    }
   },
   "work/browser-tests/lobby-design-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
@@ -28445,5 +28459,22 @@
     "owner": "quality",
     "role": "active_source",
     "javascriptPredecessor": "work/browser-tests/silent-audio.mjs"
+  },
+  "tests/era-learning-stone.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-learning-stone.test.mts."
+  },
+  "tests/era-learning-stone.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Deux cas déclarés. Sur Mac, un succès, une assertion Node et programme C++ identique pour les 120 vecteurs. Second cas Linux sous sa condition originale.",
+    "javascriptPredecessor": "tests/era-learning-stone.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "8fc2952892b374925dbcd75965d226da17e58a62daefbc3fdf1a1bbcb080539a",
+      "candidateSha256": "7d5547c24f191b399e9ed4607f2d1e03ce3e28088e1d58268515377ffbcb5f42",
+      "tests": 1,
+      "assertionTraceSha256": "cf354e0e097f0ffd0927bb2c520b927d18d8680c500159048cdf1544e7aa2fbe"
+    }
   }
 }

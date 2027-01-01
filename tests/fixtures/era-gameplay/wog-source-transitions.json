@@ -483,7 +483,11 @@
       "503d67315fb84f9a9e7daef766dbf1cd0fa11e5836edc53610687f4b7c9dcd7e",
       "4c0b5c9395ceca01d7ac21977683f7022a19b38df6ff3eb6d64b3616ee419293",
       "91be4b09bd411f0d5c9deec0f15cfb8adfb64ab20528245d591fde5df282caae"
-    ]
+    ],
+    "replacementSources": {
+      "work/browser-tests/wog-henchmen-native-e2e.mjs": "3953b2a2c7a7436d66c9d67db82012aa740b2d8a6e6e9afabc0a9d3c819642cd",
+      "work/browser-tests/silent-audio.mts": "c7fdc0bf5d5b1c45d59926ca8aa3f76881e5ecc051594988a8a30557f3ebfe0d"
+    }
   },
   "work/browser-tests/wog-options-layout-e2e.mjs": {
     "current": "b00c1a4614d86e7bec037faf85402673a3cfdb40c6dc447468f9dc26c0630f68",
@@ -1452,7 +1456,11 @@
       "c225cfaf5bbe771a927f4b3b537a16d777a3d0f53598db390595bdcb01512557",
       "ed19e2546ef501650aea120efb0cd9532aa0f9b32f2bb7faf1ad409ac246bc24",
       "9e80de4c779084d5772ceef04f4ce55e268fdab1d050e3f838d420441eb72d7c"
-    ]
+    ],
+    "replacementSources": {
+      "work/browser-tests/lobby-visual-e2e.mjs": "fc15c4a268c66771344c6f6da5a544fdbbc6583bbe08a23fb62d7e36003f8dc6",
+      "work/browser-tests/lobby-visual-journey.mts": "ea1cd07d01951339838ca96ed4b6b261060979587611eba5bf9e074b8745c1d1"
+    }
   },
   "work/browser-tests/wog-options-stability-e2e.mjs": {
     "current": "e6386b168b6a9c7135d0dd814a512f4b3b5a0bd0db6da6b2dae6a8409b17219c",
@@ -1761,7 +1769,7 @@
     ],
     "replacementSources": {
       "scripts/build-ui.mts": "34e79dffd1c4ed7187e66f3b942b4e00e5094d3d6f8cab7b689adefb8473ebc4",
-      "scripts/build-ui-cli.mts": "d528852972ac2f3b39808884c2bf4ef2be0c013d04f50821f45441e1d0c1524c",
+      "scripts/build-ui-cli.mts": "c38b31b6f2471859a588119a4bacbf6b8240976e9f04cf7a9789853380348dce",
       "scripts/build-ui-output.d.mts": "e73bb0c4abcd8f7d9e72ebd8401e2f6679420898c7c6bc6262bbd08addb15fec"
     }
   },
