@@ -11,6 +11,7 @@ import noUseEffect from './no-use-effect.mts';
 import {requireImageAlt} from './require-image-alt.mts';
 import {noClickOnlyStaticControl} from './no-click-only-static-control.mts';
 import {iconButtonName} from './icon-button-name.mts';
+import {typedFunctionLength} from './typed-function-length.mts';
 import {interactionPolicy, testInteractionRules} from './test-interaction-policy.mjs';
 
 const explicitBinding = {
@@ -101,6 +102,9 @@ export default [{
 }, {
   files: ['{src,web,scripts,docs/design-prototypes}/**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
   rules: {'goonk/no-set-timeout': 'error'},
+}, {
+  files: ['tests/**/*.test.mts', 'work/browser-tests/**/*.mts'],
+  processor: typedFunctionLength,
 }, {
   files: ['{tests,work/browser-tests}/**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'],
   rules: {'goonk/no-fixed-test-wait': 'error'},

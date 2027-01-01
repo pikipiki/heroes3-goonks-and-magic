@@ -1,7 +1,7 @@
-import { Linter } from 'eslint'
-import { stripTypeScriptTypes } from 'node:module'
+import { executableLengthProblems } from './typed-function-length.mts'
 
-const MAX_LINES = 80
+export { executableLengthProblems }
+
 const MAX_DIAGNOSTICS = 20
 const FUNCTION_RULE = 'max-lines-per-function'
 const STRUCTURAL = [
@@ -12,27 +12,6 @@ const STRUCTURAL = [
   'id-length',
   '@typescript-eslint/no-floating-promises',
 ]
-
-export function executableLengthProblems(source: string): string[] {
-  const erased = stripTypeScriptTypes(source, { mode: 'strip' })
-  const linter = new Linter()
-  const messages = linter.verify(erased, {
-    languageOptions: { ecmaVersion: 'latest', sourceType: 'module' },
-    rules: {
-      [FUNCTION_RULE]: [
-        'error',
-        {
-          max: MAX_LINES,
-          skipBlankLines: true,
-          skipComments: true,
-          IIFEs: true,
-        },
-      ],
-    },
-  })
-
-  return messages.map(({ message }) => message)
-}
 
 export function annotationBlockers(
   input: string,

@@ -1084,14 +1084,14 @@
       "5270fbade05669aef89c079ef0cc9e6d0abd39da1df2b457f9700b398bab9381": 1,
       "8cf85dbd86416f2f74d0d4e375489bbf7caba3d6305d83f6da05bc0202e43289": 1
     },
-    "tests/era-source-clone-lifetime.test.mjs": {
+    "tests/era-source-clone-lifetime.test.mts": {
       "2986b6e367f40a11b37e1280dccf79a4d1236b49c9e07557a38c068c69f1ddc7": 1,
       "4dc66b131303d7829e57fd5e066a5bc10c1bc08ae72bee698d362e9ee5206df8": 1
     },
     "tests/era-source-recruitment-access.test.mjs": {
       "fe6630f5e4de7eb9a28632a1e6821c231ea7a460c6fa69777cdbb57fb34bad2f": 1
     },
-    "tests/era-source-vampire-clone.test.mjs": {
+    "tests/era-source-vampire-clone.test.mts": {
       "c6c707328fbffc073d9c575fb3ff22c444365faf61f705da197319bfa5cc1a23": 1,
       "a666a030458f7d7f7f59b71569feb1cfaf05e5747999e3f9cf4ab72f11cb069b": 1,
       "d53b4382ca4e94f0378b7a0920ab0a33a06a3154755b86247400e82d992f629e": 1

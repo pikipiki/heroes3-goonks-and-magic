@@ -16262,10 +16262,17 @@
     "owner": "quality",
     "role": "removed"
   },
-  "work/browser-tests/artifact-transfer-compare.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/artifact-transfer-compare.mts": {
+    "evidence": "Transfert d’artefacts, 32 parcours, 98 assertions Node et 640 Playwright identiques. 16 contrats, 64 comparaisons et 128 captures identiques avant et après conversion.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/artifact-transfer-compare.mjs",
+    "guardedReplay": {
+      "originalSha256": "50afe636958124ce161108b10d9d936ef693b0473abb24217730a3f99bdf6d7c",
+      "candidateSha256": "8130ec6aed2de5ae7e147515efcbb4348d9e066ffe64dce9ed9d9ae50a2bdabc",
+      "tests": 32,
+      "assertionTraceSha256": "0b97807c41e4166531e646155db7645ed909ae243887f7002d335e15a9198a1e"
+    }
   },
   "work/browser-tests/artifact-transfer-fixture.mts": {
     "evidence": "Transfert d’artefacts en français et anglais sur Chromium et WebKit. 32 exécutions, 640 assertions Playwright et 98 Node. Les 16 contrats sont identiques. Les 128 captures passent le comparateur avant et après le port, dont 3 avec une empreinte distincte.",
@@ -28819,5 +28826,61 @@
       "tests": 2,
       "assertionTraceSha256": "25f09cca9ed3b6a11f8a7467b2a78c4cf3583df2eb19f3962e6253c6d2021d18"
     }
+  },
+  "tests/era-source-clone-lifetime.test.mjs": {
+    "evidence": "tests/era-source-clone-lifetime.test.mts",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "tests/era-source-clone-lifetime.test.mts": {
+    "evidence": "Un test Node, deux assertions et programme C++ identique avant et après migration. 12 assertions C++ conservées, exécution avec les sanitizers adresse et comportement indéfini.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-source-clone-lifetime.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "554ad81201772af39fb7d8e02dd7af485a5c7f67759e2af11a0d89186c50d0af",
+      "candidateSha256": "a8a245c4afda1b20a53027e2df1ddefe60cc5389a9d81f293bdd232023ad2d91",
+      "tests": 1,
+      "assertionTraceSha256": "a0e365f89198f6c3175b7455e9ba9181d6d004947ca3c1bc2c303562b2866ea4"
+    }
+  },
+  "tests/era-source-vampire-clone.test.mjs": {
+    "evidence": "tests/era-source-vampire-clone.test.mts",
+    "owner": "quality",
+    "role": "removed"
+  },
+  "tests/era-source-vampire-clone.test.mts": {
+    "evidence": "Un test Node, deux assertions et programme C++ identique avant et après migration. 6 assertions C++ conservées, exécution avec les sanitizers adresse et comportement indéfini.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/era-source-vampire-clone.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "01d90de44d90852748aaa2e110dbc5bf27e466456b6fb4608d72e99ff7d4ef89",
+      "candidateSha256": "46d78f9e31f84246e801f5c3bc48b6bf7362663176f2ad6e5d32ce60fdc6af32",
+      "tests": 1,
+      "assertionTraceSha256": "a0e365f89198f6c3175b7455e9ba9181d6d004947ca3c1bc2c303562b2866ea4"
+    }
+  },
+  "tests/quality/typed-function-length.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "native",
+    "evidence": "Mesure des signatures de fonctions TypeScript dans le harnais et ESLint. Les gardes restent comptées. Couverture V8 ciblée complète."
+  },
+  "tests/quality/typed-function-length.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Mesure des signatures de fonctions TypeScript dans le harnais et ESLint. Les gardes restent comptées. Cas positifs et négatifs Vitest."
+  },
+  "tests/quality/migration-native-probe.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "native",
+    "evidence": "Vérification des modèles C++ intégrés aux deux tests ERA de clones et de leurs paramètres. Couverture V8 ciblée complète."
+  },
+  "tests/quality/migration-native-probe.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vérification des modèles C++ intégrés aux deux tests ERA de clones et de leurs paramètres. Cas positifs et négatifs Vitest."
   }
 }

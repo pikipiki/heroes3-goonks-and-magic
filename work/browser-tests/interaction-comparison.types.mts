@@ -1,3 +1,4 @@
+import type { ExchangeBridge } from './artifact-transfer-fixture.types.mts'
 import type { CastleBridge } from './hosted-castles-proof-scenarios.types.mts'
 import type { ScreenViewport } from './qualify-screen-capture.types.mts'
 
@@ -21,3 +22,7 @@ export interface CaptureComparison extends CaptureKey {
   expectedSha256: string
   actualSha256: string
 }
+
+export type TransferStage = 'deselected' | 'pending' | 'refused' | 'confirmed'
+export type TransferSample = Record<TransferStage, Buffer> &
+  Pick<ExchangeBridge, 'requests'>

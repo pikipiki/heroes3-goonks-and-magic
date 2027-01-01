@@ -2508,7 +2508,7 @@
       "count": 5
     }
   },
-  "tests/era-source-clone-lifetime.test.mjs": {
+  "tests/era-source-clone-lifetime.test.mts": {
     "id-length": {
       "count": 2
     }
@@ -2553,7 +2553,7 @@
       "count": 7
     }
   },
-  "tests/era-source-vampire-clone.test.mjs": {
+  "tests/era-source-vampire-clone.test.mts": {
     "id-length": {
       "count": 2
     }

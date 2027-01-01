@@ -825,6 +825,8 @@
       "name": "artifact-transfer",
       "script": "artifact-transfer-compare",
       "sources": [
+        "work/browser-tests/artifact-transfer-compare.mts",
+        "work/browser-tests/interaction-comparison.types.mts",
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",

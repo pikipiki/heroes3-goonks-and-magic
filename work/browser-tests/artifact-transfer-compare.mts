@@ -11,18 +11,45 @@ import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mts
 import { request, setup, words } from './artifact-transfer-fixture.mts'
 import { launchForCapture } from './stable-capture.mts'
 
+import type { Browser, Page, Locator } from 'playwright-core'
+import type { ScreenViewport } from './qualify-screen-capture.types.mts'
+import type {
+  InteractionLocale,
+  TransferStage,
+  TransferSample,
+} from './interaction-comparison.types.mts'
+
 const [workspace, reference, output] = process.argv.slice(2)
+if (workspace === undefined) {
+  throw new Error('Missing workspace')
+}
+
+if (reference === undefined) {
+  throw new Error('Missing reference')
+}
+
+if (output === undefined) {
+  throw new Error('Missing output')
+}
+
 const viewports = [
   { width: 320, height: 568 },
   { width: 716, height: 279 },
   { width: 820, height: 1180 },
   { width: 1180, height: 820 },
 ]
-const visualStages = ['deselected', 'pending', 'refused', 'confirmed']
-const hash = (bytes) => createHash('sha256').update(bytes).digest('hex')
+const visualStages: TransferStage[] = [
+  'deselected',
+  'pending',
+  'refused',
+  'confirmed',
+]
 
-async function stableCapture(page) {
-  let retained
+const hash = (bytes: Buffer): string =>
+  createHash('sha256').update(bytes).digest('hex')
+
+async function stableCapture(page: Page): Promise<Buffer> {
+  let retained: Buffer | undefined
   await expect
     .poll(async () => {
       const bytes = await page.screenshot({
@@ -30,14 +57,25 @@ async function stableCapture(page) {
         caret: 'hide',
       })
       if (retained?.equals(bytes)) return true
+
       retained = bytes
+
       return false
     })
     .toBe(true)
+  if (retained === undefined) {
+    throw new Error('Missing capture')
+  }
+
   return retained
 }
 
-async function capture(browser, source, viewport, locale) {
+async function capture(
+  browser: Browser,
+  source: string,
+  viewport: ScreenViewport,
+  locale: InteractionLocale,
+): Promise<TransferSample> {
   const page = await browser.newPage({
     viewport,
     hasTouch: true,
@@ -50,15 +88,18 @@ async function capture(browser, source, viewport, locale) {
       name: names.destination,
       exact: true,
     })
-    const belonging = (hero) =>
+
+    const belonging = (hero: string): Locator =>
       page.getByRole('button', { name: hero + ', ' + names.item, exact: true })
+
     const original = belonging('Sylvia')
     const transferred = belonging('Christian')
     const confirm = page.getByRole('button', {
       name: names.confirm,
       exact: true,
     })
-    const selectDestination = async () => {
+
+    const selectDestination = async (): Promise<void> => {
       await original.tap()
       await expect(
         page.getByRole('button', { name: 'Christian, ' + names.blocker }),
@@ -66,6 +107,7 @@ async function capture(browser, source, viewport, locale) {
       await recipient.tap()
       await expect(confirm).toBeEnabled()
     }
+
     await selectDestination()
     await page.getByRole('button', { name: names.reset, exact: true }).tap()
     await expect(recipient).toHaveCount(0)
@@ -97,6 +139,7 @@ async function capture(browser, source, viewport, locale) {
     const confirmed = await stableCapture(page)
     assert.deepEqual(fixture.requests, [request, request])
     assert.deepEqual(fixture.errors, [])
+
     return {
       deselected,
       pending,
@@ -125,7 +168,7 @@ const contracts = []
 for (const [engine, driver] of Object.entries({ chromium, webkit })) {
   const browser = await launchForCapture(driver)
   try {
-    for (const locale of ['fr', 'en']) {
+    for (const locale of ['fr', 'en'] satisfies InteractionLocale[]) {
       for (const viewport of viewports) {
         const previous = await capture(browser, reference, viewport, locale)
         const current = await capture(browser, workspace, viewport, locale)
@@ -159,6 +202,7 @@ for (const [engine, driver] of Object.entries({ chromium, webkit })) {
     await browser.close()
   }
 }
+
 await writeFile(
   join(output, 'comparisons.json'),
   JSON.stringify(evidence, null, 2) + '\n',

@@ -1,5 +1,32 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 1er janvier 2027 — P08 et P09, artefacts et tests natifs des clones
+
+G0 conserve 454 fichiers (360 tests, 50 outils, 34 sources, 10 prototypes).
+72 conversions reconnues depuis `394fa3f15`, hors production. Les 1 063
+preuves gelées sont intactes.
+
+- Transferts d’artefacts sur Chromium et WebKit. Les 32 parcours JS puis TS
+  conservent 98 assertions Node et 640 Playwright dans le même ordre.
+  Les 16 contrats, 64 comparaisons et 128 captures concordent octet par
+  octet. Deux constructions sans écart web et rejeu par le lien G2 .mjs.
+- Durée de vie des clones et clones vampires. Chaque version conserve
+  deux tests et quatre assertions Node au total. Extraction limitée aux
+  deux gabarits d’origine vérifiés par empreinte. Les deux programmes C++
+  produits sont identiques en octets et passent avec les sanitizers.
+- ESLint et le filtre DeepSeek mesurent les signatures simples repliées
+  par le typage sur leur forme exécutable. Limite maintenue à 80 lignes,
+  gardes comprises. Aucun des 82 autres brouillons examinés ne passe
+  grâce à cette seule correction. Contrôles stricts TypeScript, lint,
+  format, commentaires, inventaire et 623 tests ciblés validés localement.
+
+Suite. Examiner la longueur des suites de recrutement et de combat.
+Les deux parcours DeepSeek restent à 1/20. Aucun nouvel envoi. Réserver
+les appels aux fichiers presque terminés après succès du JS et du
+précontrôle structurel. Vagues suspendues sous 10/20. Grouper 150 à
+200 conversions avant qualification, Pages et Safari. Autorisation limitée
+aux références de couverture dans pages.yml. Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, sélecteur et stockage
 
 G0 conserve 457 fichiers (363 tests, 50 outils, 34 sources, 10 prototypes).

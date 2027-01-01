@@ -14,6 +14,7 @@ import {
   unwrappedBranchEdits,
 } from './migration-guard-blocks.mts'
 
+import { nativeProbeLayout } from './migration-native-probe.mts'
 import { checksRetryObservation } from './migration-reload-guard.mts'
 import { additionalRequiredGuardEdits } from './migration-required-guard.mts'
 
@@ -248,10 +249,11 @@ function removeSharedGuards(
 }
 
 export function guardedMigrationDifference(
-  before: string,
+  initial: string,
   after: string,
   target = '',
 ): string | undefined {
+  const before = nativeProbeLayout(initial, target, after)
   const originalDifference = erasedModuleDifference(before, after)
   if (!originalDifference) {
     return undefined
@@ -327,10 +329,8 @@ export function guardedMigrationDifference(
   }
 
   const branches = unwrappedBranchEdits(edits, selected)
-  const unwrapped = applyGuardEdits(withoutSharedGuards, [
-    ...edits,
-    ...branches,
-  ])
+  const complete = [...edits, ...branches]
+  const unwrapped = applyGuardEdits(withoutSharedGuards, complete)
 
   return unwrapped === undefined
     ? difference
