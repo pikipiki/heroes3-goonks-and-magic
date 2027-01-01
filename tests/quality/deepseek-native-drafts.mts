@@ -205,7 +205,7 @@ export function improvesState(
   return remaining.length > 0 && expected
 }
 
-function verifiedDrafts(
+export function verifiedDrafts(
   files: ReadonlyMap<string, string>,
   drafts: Map<string, string>,
   options: CompilerOptions,

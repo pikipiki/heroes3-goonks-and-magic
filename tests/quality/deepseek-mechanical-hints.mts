@@ -1,10 +1,17 @@
+import { relative } from 'node:path'
+
 import { sameErasedModule } from './check-erased-module.mts'
 import { inferAssignmentAnnotations } from './infer-mechanical-assignments.mts'
-import { inferCandidates } from './infer-mechanical-parameters.mts'
+import { nativeDrafts, verifiedDrafts } from './deepseek-native-drafts.mts'
+import {
+  inferCandidates,
+  inferPrimitiveParameters,
+} from './infer-mechanical-parameters.mts'
 import {
   compilerDiagnostics,
   virtualProject,
 } from './mechanical-typescript-project.mts'
+import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
 import { portableTypeDiagnostic } from './type-diagnostic-paths.mts'
 
 import type { CompilerOptions } from 'typescript'
@@ -100,6 +107,44 @@ export function mechanicalHints(
     if (annotations.length > 0 && sameProgram(original, source)) {
       results.set(filename, { annotations, remainingDiagnostics })
     }
+  }
+
+  return results
+}
+
+export function prepareBrowserDrafts(
+  ...inputs: Parameters<typeof nativeDrafts>
+): ReturnType<typeof nativeDrafts> {
+  const [files, options, , errors, root] = inputs
+  const results = nativeDrafts(...inputs)
+  const sources = new Map(files)
+  const residual = new Map(errors)
+  for (const [path, entry] of results) {
+    sources.set(path, entry.source)
+    residual.set(path, entry.diagnostics)
+  }
+
+  const proposals = inferPrimitiveParameters(sources, options)
+  for (const [path, source] of proposals) {
+    const target = relative(root, path)
+    const original = files.get(path)
+    const outsideScope =
+      !target.startsWith('work/browser-tests/') || original === undefined
+    if (outsideScope || guardedMigrationDifference(original, source, target)) {
+      proposals.delete(path)
+    }
+  }
+
+  const accepted = verifiedDrafts(
+    sources,
+    proposals,
+    options,
+    residual,
+    'parameters',
+  )
+
+  for (const [path, entry] of accepted) {
+    results.set(path, entry)
   }
 
   return results

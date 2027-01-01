@@ -6,8 +6,10 @@ import { fileURLToPath } from 'node:url'
 import typescript from 'typescript'
 import { z } from 'zod'
 
-import { nativeDrafts } from './deepseek-native-drafts.mts'
-import { mechanicalHints } from './deepseek-mechanical-hints.mts'
+import {
+  mechanicalHints,
+  prepareBrowserDrafts,
+} from './deepseek-mechanical-hints.mts'
 import { inferVitestCaseTypes } from './infer-mechanical-test-cases.mts'
 import {
   compilerDiagnostics,
@@ -160,7 +162,7 @@ function prepare(
   const errors = compilerDiagnostics(project)
   const hints = withHints ? mechanicalHints(typed, options, errors) : undefined
   const drafts = withDrafts
-    ? nativeDrafts(typed, options, project, errors, ROOT)
+    ? prepareBrowserDrafts(typed, options, project, errors, ROOT)
     : undefined
   const references = new Map(typed)
   for (const [path, draft] of drafts ?? []) {

@@ -3,7 +3,10 @@ import { resolve } from 'node:path'
 import { expect, test } from 'vitest'
 
 import { sameErasedModule } from './check-erased-module.mts'
-import { mechanicalHints } from './deepseek-mechanical-hints.mts'
+import {
+  mechanicalHints,
+  prepareBrowserDrafts,
+} from './deepseek-mechanical-hints.mts'
 import {
   compilerDiagnostics,
   compilerOptions,
@@ -148,4 +151,43 @@ test('keeps multiple arrow parameters inside the existing parenthesis pair', () 
   expect(annotation?.after).toContain('(primary: unknown, secondary: unknown)')
   expect(sameErasedModule(ARROW_SOURCE, annotation?.after ?? '')).toBe(true)
   expect(result?.remainingDiagnostics).toEqual([])
+})
+
+test('keeps only primitive browser annotations compatible with all consumers', () => {
+  const root = resolve(import.meta.dirname, '../..')
+  const directory = resolve(root, 'work/browser-tests')
+  const valid = resolve(directory, 'increment-probe.mts')
+  const shared = resolve(directory, 'shared-probe.mts')
+  const consumer = resolve(directory, 'consumer-probe.mts')
+  const unknownInput = resolve(directory, 'unknown-probe.mts')
+  const files = new Map([
+    [valid, INCREMENT_SOURCE],
+    [shared, INCREMENT_SOURCE],
+    [
+      consumer,
+      "import { increment } from './shared-probe.mts'\nincrement('text')",
+    ],
+    [unknownInput, 'export function keep(value) { return value }'],
+    [INCREMENT, INCREMENT_SOURCE],
+  ])
+  const options = { ...compilerOptions(), types: [] }
+  const project = virtualProject(files, options)
+  const diagnostics = compilerDiagnostics(project)
+  const results = prepareBrowserDrafts(
+    files,
+    options,
+    project,
+    diagnostics,
+    root,
+  )
+  const accepted = results.get(valid)
+
+  expect(diagnostics.has(consumer)).toBe(false)
+  expect(diagnostics.get(shared)).toHaveLength(1)
+  expect(accepted?.source).toContain('amount: number')
+  expect(accepted?.diagnostics).toEqual([])
+  expect(sameErasedModule(INCREMENT_SOURCE, accepted?.source ?? '')).toBe(true)
+  expect(results.has(shared)).toBe(false)
+  expect(results.has(unknownInput)).toBe(false)
+  expect(results.has(INCREMENT)).toBe(false)
 })

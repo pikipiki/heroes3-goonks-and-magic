@@ -20,6 +20,7 @@ import type {
 } from 'typescript'
 
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
+const PRIMITIVE_EDIT = /^(?:\(|\)|:\s*(?:string|number|boolean)\)?)$/u
 const INFERABLE = new Set([7006, 7019, 7031, 7034, 7044])
 const IMPLICIT_PARAMETER = new Set([7006, 7019])
 const UNSAFE_TYPE = /\b(?:any|as)\b|@ts-|!/u
@@ -184,6 +185,7 @@ function annotateFallback(
 function fileEdits(
   service: LanguageService,
   filename: string,
+  primitivesOnly = false,
 ): Map<number, string> {
   const edits = new Map<number, string>()
   const program = service.getProgram()
@@ -196,16 +198,28 @@ function fileEdits(
       continue
     }
 
+    if (primitivesOnly && !IMPLICIT_PARAMETER.has(code)) {
+      continue
+    }
+
     const finish = start + length
     const fixes = codeFixes(service, filename, start, finish, code)
     const inference = fixes.find(({ fixName }) => fixName === 'inferFromUsage')
     const changes = inference ? localChanges(inference.changes, filename) : []
+    if (
+      primitivesOnly &&
+      !changes.every(({ newText }) => PRIMITIVE_EDIT.test(newText.trim()))
+    ) {
+      continue
+    }
+
     for (const { span, newText } of changes) {
       edits.set(span.start, newText)
     }
 
     const useFallback = changes.length === 0 && IMPLICIT_PARAMETER.has(code)
-    if (canAnnotate && useFallback) {
+    const allowFallback = !primitivesOnly && canAnnotate
+    if (allowFallback && useFallback) {
       annotateFallback(source, program.getTypeChecker(), start, edits)
     }
   }
@@ -240,6 +254,36 @@ function assignmentCandidates(
   return sources
 }
 
+function applyAnnotations(source: string, edits: Map<number, string>): string {
+  const ordered = [...edits].sort(([first], [second]) => second - first)
+  let output = source
+  for (const [offset, text] of ordered) {
+    output = output.slice(0, offset) + text + output.slice(offset)
+  }
+
+  return output
+}
+
+export function inferPrimitiveParameters(
+  files: ReadonlyMap<string, string>,
+  options: CompilerOptions,
+): Map<string, string> {
+  const service = snapshots(files, options)
+  const proposals = new Map<string, string>()
+  try {
+    for (const [filename, source] of files) {
+      const edits = fileEdits(service, filename, true)
+      if (edits.size) {
+        proposals.set(filename, applyAnnotations(source, edits))
+      }
+    }
+  } finally {
+    service.dispose()
+  }
+
+  return proposals
+}
+
 export function inferCandidates(
   files: ReadonlyMap<string, string>,
   options: CompilerOptions,
@@ -261,14 +305,7 @@ export function inferCandidates(
     }
 
     for (const [filename, source] of withLocalTypes) {
-      const edits = [...fileEdits(service, filename)].sort(
-        ([first], [second]) => second - first,
-      )
-      let output = source
-      for (const [offset, text] of edits) {
-        output = output.slice(0, offset) + text + output.slice(offset)
-      }
-
+      const output = applyAnnotations(source, fileEdits(service, filename))
       if (output !== files.get(filename)) {
         annotated.set(filename, output)
       }

@@ -1,5 +1,38 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 1er janvier 2027 — P08 et P09, inférence sur les brouillons navigateur
+
+Après `8ade63ce4`, le mode `--native-drafts` relance l’inférence TypeScript
+sur le texte préparé. Seuls les paramètres de type string, number ou
+boolean déduits des usages sont proposés. Vérification du code exécutable,
+recompilation du groupe et rejet si un consommateur change de diagnostic.
+Test positif et contre-exemples pour un appel incompatible, un paramètre
+sans information et un fichier extérieur au périmètre navigateur.
+
+Deux préparations identiques hors ligne. Pour 14 fichiers restants du
+pilote, 978 diagnostics initiaux, 513 avant cette passe et 507 après.
+Pour 18 autres, 1 328 puis 978 puis 963. Douze fichiers améliorés, aucun
+terminé par cette passe. Recompilation indépendante des 32 brouillons.
+Simulation sur 14 requêtes, 65 536 jetons puis 131 072 uniquement en cas
+de troncature. Aucune requête envoyée. Résultat réel inchangé à 1/20,
+reprise suspendue sous 10/20.
+
+Avant tout futur pilote autorisé, passer les sources inchangées sous
+extension virtuelle puis leurs brouillons dans `review-typescript-offers.mts`
+avec `--guards`. Traiter localement les conflits de longueur, de ternaire
+imbriqué et d’ordre moteur numérique. Sur les 14, dix fichiers en ont
+avant les types et douze après préparation. Sur 158 fichiers mjs actifs
+de work/browser-tests, 53 rencontrent un de ces obstacles ou un écart
+de structure après formatage. Les 105 autres doivent encore passer
+tous les contrôles. Aucun test retiré.
+
+TypeScript strict UI et qualité, formatage, lint, signaux, inventaire,
+commentaires et 1 108 tests dans 108 suites réussis. Les 1 063 chemins
+gelés restent intacts. Toujours 42 ports vérifiés depuis `394fa3f15`,
+484 fichiers restants. Poursuivre les contrats des scénarios du salon.
+Qualification groupée avant Pages et Safari, seules les références de
+couverture de pages.yml sont autorisées. Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, doublons visuels et mine de gemmes
 
 Après `e4efae459`, deux conversions locales supplémentaires.
