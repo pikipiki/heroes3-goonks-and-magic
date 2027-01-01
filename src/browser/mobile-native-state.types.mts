@@ -1,3 +1,5 @@
+import type { MapRequestState } from './lobby-map-request.mjs'
+import type { LobbyState } from './engine/lobby-schema.mjs'
 import type { BattleState } from './battle-state.mjs'
 import type { HeroMagicState } from './battle-scene-actions.mjs'
 import type { NativeDialogState } from './dialog-state.mjs'
@@ -52,7 +54,10 @@ type NativeHero = Omit<
 export type MobileNativeFields = BattleState &
   HeroMagicState &
   NativeDialogState &
+  NativeConstruction &
   Omit<CreatureViewState, 'previewUnits'> &
+  Pick<MapRequestState, 'wogOptions' | 'difficulty'> &
+  Pick<LobbyState, 'wogOptionsEditable'> &
   NativeTown &
   NativeMap &
   NativeHero &
@@ -60,7 +65,6 @@ export type MobileNativeFields = BattleState &
   ControlState &
   Omit<SceneTitleState, 'previewUnits' | 'mode'> &
   Pick<TroopActionState, 'troopDeployment'> &
-  NativeConstruction &
   Parameters<ReturnType<typeof createMobileSpellbook>['update']>[0] & {
     readonly spellbook?: NonNullable<MobileOrderState['spellbook']> & {
       readonly inCombat?: boolean

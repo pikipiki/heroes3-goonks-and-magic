@@ -4,12 +4,15 @@ import type {
   RecoveryInfo,
   RecoveryOptions,
 } from '../../src/browser/recovery-progress.mts'
-import type { SaveFiles } from '../../src/browser/recovery-saves.mts'
+import type {
+  SaveDirectory,
+  SaveMetadata,
+} from '../../src/browser/recovery-saves.types.mts'
 import type { createSessionRecovery } from '../../src/browser/recovery-session.mts'
 
 export interface RecoveryFileFixture {
-  readonly readdir: SaveFiles['readdir']
-  readonly stat: (filepath: string) => ReturnType<SaveFiles['stat']> | undefined
+  readonly readdir: SaveDirectory['readdir']
+  readonly stat: (filepath: string) => SaveMetadata | undefined
 }
 
 export interface SessionRecoveryFixture {

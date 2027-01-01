@@ -6205,19 +6205,19 @@
   },
   "src/browser/recovery-progress.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/session-recovery-state.dom.test.mjs",
+    "evidence": "tests/quality/session-recovery-state.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/recovery-saves.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/session-recovery-state.dom.test.mjs",
+    "evidence": "tests/quality/session-recovery-state.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/recovery-session.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/session-recovery-state.dom.test.mjs",
+    "evidence": "tests/quality/session-recovery-state.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6751,7 +6751,7 @@
   },
   "src/browser/session-recovery.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/session-recovery-state.dom.test.mjs",
+    "evidence": "tests/quality/session-recovery-state.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -7171,13 +7171,13 @@
   },
   "src/browser/ui/battle-loss-layout.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/ui-battle-loss-layout.dom.test.mjs",
+    "evidence": "tests/quality/ui-battle-loss-layout.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/ui/battle-losses.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/ui-battle-losses.dom.test.mjs",
+    "evidence": "tests/quality/ui-battle-losses.dom.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -14611,7 +14611,8 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/session-recovery-state.dom.test.mjs": {
+  "tests/quality/session-recovery-state.dom.test.mts": {
+    "javascriptPredecessor": "tests/quality/session-recovery-state.dom.test.mjs",
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
@@ -14951,12 +14952,14 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/ui-battle-loss-layout.dom.test.mjs": {
+  "tests/quality/ui-battle-loss-layout.dom.test.mts": {
+    "javascriptPredecessor": "tests/quality/ui-battle-loss-layout.dom.test.mjs",
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/ui-battle-losses.dom.test.mjs": {
+  "tests/quality/ui-battle-losses.dom.test.mts": {
+    "javascriptPredecessor": "tests/quality/ui-battle-losses.dom.test.mjs",
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",
     "owner": "quality",
     "role": "active_test"

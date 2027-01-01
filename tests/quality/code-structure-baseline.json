@@ -1106,5 +1106,13 @@
   "tests/quality/cpp-quality-checks.test.mts goonk/namedFunctions": 1,
   "tests/quality/cpp-quality-checks.test.mts func-style": 3,
   "tests/quality/cpp-quality-checks.test.mts id-denylist": 1,
-  "tests/quality/.storybook/main.mts goonk/namedFunctions": 1
+  "tests/quality/.storybook/main.mts goonk/namedFunctions": 1,
+  "tests/quality/session-recovery-state.dom.test.mts func-style": 2,
+  "tests/quality/session-recovery-state.dom.test.mts goonk/namedFunctions": 5,
+  "tests/quality/session-recovery-state.dom.test.mts id-length": 6,
+  "tests/quality/ui-battle-loss-layout.dom.test.mts func-style": 2,
+  "tests/quality/ui-battle-loss-layout.dom.test.mts id-length": 2,
+  "tests/quality/ui-battle-loss-layout.dom.test.mts goonk/namedFunctions": 2,
+  "tests/quality/ui-battle-losses.dom.test.mts goonk/namedFunctions": 5,
+  "tests/quality/ui-battle-losses.dom.test.mts id-length": 3
 }

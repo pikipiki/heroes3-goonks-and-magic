@@ -222,7 +222,7 @@ it('lays out counter losses with history, collisions and paints rotated/cached c
   expect(tightResult.placed).toHaveLength(0)
 })
 
-function createMockLossCtx(canvas) {
+function createMockLossCtx(canvas: HTMLCanvasElement) {
   return {
     canvas,
     font: '12px serif',
@@ -233,7 +233,7 @@ function createMockLossCtx(canvas) {
     clip: vi.fn(),
     fillRect: vi.fn(),
     fillText: vi.fn(),
-    measureText: (txt) => ({ width: txt.length * 6 }),
+    measureText: (txt: string) => ({ width: txt.length * 6 }),
     getTransform: () => ({ a: 0, b: 1, c: -1, d: 0 }),
     setTransform: vi.fn(),
   }

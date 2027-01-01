@@ -4,6 +4,39 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 1er janvier 2027 — P08 et P09, sauvegardes et pertes de combat
+
+Après `fb3c7336c`, trois tests DOM passent en TypeScript avec les
+contrats de métadonnées des sauvegardes et de dessin des pertes. Les
+gardes traitent les métadonnées absentes et le canevas tourné. Le type
+de l’état mobile expose les options WoG et la difficulté en lecture
+seule et privilégie le contrat complet des bâtiments pour les recherches.
+
+- 49 tests et 239 assertions identiques par cas avant et après sur six
+  suites distinctes. Les deux modules produits atteignent 100 % sur les
+  quatre mesures de couverture. Les 64 images Chromium et WebKit sont
+  identiques, avec les mêmes 450 assertions par exécution du parcours.
+- Projets TypeScript navigateur, interface et outils, génération, lint
+  indexé, formatage, signaux, inventaire et commentaires vérifiés.
+  731 tests réussis dans 54 suites avec deux workers, délai inchangé.
+  Les 1 063 chemins gelés restent intacts.
+- Rejeu hors ligne sur les mêmes sources. Les diagnostics résiduels
+  passent de 601 à 584 sur les 15 fichiers actifs du pilote et de
+  1 118 à 1 117 sur les 19 autres. Aucun appel. Le dernier pilote réel
+  reste à 1/20 et les vagues restent suspendues sous 10/20.
+- 35 conversions depuis `394fa3f15` sur le relais, hors production.
+  Il reste 491 fichiers dont 387 tests, 58 outils, 36 sources et 10 prototypes.
+
+Poursuivre les contrats des appels Playwright. Le typage de `wait` révèle
+une quantité d’or éventuellement absente dans mobile-refinement et un
+élément sans propriété de prévisualisation dans town-construction.
+Conserver les rejets tant que ces cas ne sont pas prouvés. Le test
+pre-commit-quality appelle Git via `command`, ce qui déclenche la règle
+sur les ordres numériques du moteur pour 18 chaînes. Aucun contournement.
+Regrouper les ports avant précontrôle et qualification du même commit,
+puis Pages et Safari. Seules les références de couverture dans pages.yml
+sont autorisées. Aucun déploiement du relais Node.
+
 ## 1er janvier 2027 — P08 et P09, contrats des tests natifs
 
 Après `cbb6544f9`, le préparateur reconnaît les lectures obligatoires

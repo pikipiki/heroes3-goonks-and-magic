@@ -1,12 +1,8 @@
 import { isWideFieldShown } from '../battle-wide-shown.mjs'
 import { battleCapabilities } from '../battle-phase.mjs'
 import { battleLossEstimates } from '../battle-preferences.mjs'
-import type {
-  BattleBox,
-  BattlePoint,
-  BattleState,
-  BattleUnit,
-} from '../battle-state.mjs'
+import { required } from '../required-value.mjs'
+import type { BattleBox, BattlePoint } from '../battle-state.mjs'
 import { layoutCounterLosses } from './battle-loss-layout.mjs'
 import type {
   CounterBox,
@@ -15,14 +11,16 @@ import type {
 } from './battle-loss-layout.mjs'
 import { uiText } from './primitives.mjs'
 
+import type {
+  LossBattle,
+  LossDrawing,
+  LossUnit,
+} from './battle-losses.types.mjs'
+
 export { layoutCounterLosses, overlaps } from './battle-loss-layout.mjs'
 
-interface LossBattle extends BattleState {
-  readonly animating?: boolean
-}
-
 export interface LossEstimate {
-  readonly unit: BattleUnit
+  readonly unit: LossUnit
   readonly label: string
   readonly kind: 'gain' | 'loss'
 }
@@ -73,7 +71,7 @@ globalThis.addEventListener?.('goonk-battle-loss-preference', refresh)
 globalThis.addEventListener?.('storage', refresh)
 
 function hasNativeLosses(
-  { enemy, count, canShootAt, canMeleeAt, attackLosses }: BattleUnit,
+  { enemy, count, canShootAt, canMeleeAt, attackLosses }: LossUnit,
   activeStack: number | undefined,
 ): boolean {
   return (
@@ -121,7 +119,7 @@ function spellChange(unitsDelta: number, hpDelta: number): string {
     : `−${Math.abs(unitsDelta)}`
 }
 
-export function spellUnitEstimates(state: BattleState): LossEstimate[] {
+export function spellUnitEstimates(state: LossBattle): LossEstimate[] {
   if (!battleCapabilities(state).targeting) return []
 
   return (state.battleUnits ?? []).flatMap((unit) => {
@@ -159,7 +157,7 @@ export function formatEnemyLosses({
   return min === max ? `−${min}` : `−${min}–${max}`
 }
 
-export function enemyLossDescription(state: BattleState): string {
+export function enemyLossDescription(state: LossBattle): string {
   const entries = enemyLossEstimates(state)
   if (!entries.length) return ''
 
@@ -185,7 +183,7 @@ const layouts = new WeakMap<
   { readonly signature: string; readonly result: LossLayout<MeasuredLoss> }
 >()
 
-function themeOf(ctx: CanvasRenderingContext2D): LossTheme {
+function themeOf(ctx: LossDrawing): LossTheme {
   const { canvas } = ctx
   const known = canvas && themes.get(canvas)
   if (known) return known
@@ -219,7 +217,7 @@ function projectionOf(layout: LossField): (point: BattlePoint) => BattlePoint {
 }
 
 function countersOf(
-  units: readonly BattleUnit[],
+  units: readonly LossUnit[],
   layout: LossField,
 ): CounterBox[] {
   const project = projectionOf(layout)
@@ -235,7 +233,7 @@ function countersOf(
   })
 }
 
-function keepUpright(ctx: CanvasRenderingContext2D) {
+function keepUpright(ctx: LossDrawing) {
   const transform = ctx.getTransform?.()
   if (!transform) return
 
@@ -243,7 +241,8 @@ function keepUpright(ctx: CanvasRenderingContext2D) {
   const turned = Math.abs(transform.b) > 1e-6 || Math.abs(transform.c) > 1e-6
   if (!mirrored && !turned) return
 
-  const { canvas } = ctx
+  const surface = required(ctx.canvas && ctx, 'rotated battle canvas')
+  const { canvas } = surface
   const { clientWidth, clientHeight } = canvas
   const across = clientWidth
     ? canvas.width / clientWidth
@@ -251,11 +250,11 @@ function keepUpright(ctx: CanvasRenderingContext2D) {
   const down = clientHeight
     ? canvas.height / clientHeight
     : Math.hypot(transform.c, transform.d)
-  ctx.setTransform(across, 0, 0, down, 0, 0)
+  surface.setTransform(across, 0, 0, down, 0, 0)
 }
 
 function placeLosses(
-  { canvas }: CanvasRenderingContext2D,
+  { canvas }: LossDrawing,
   entries: readonly MeasuredLoss[],
   bounds: BattleBox,
   counters: readonly CounterBox[],
@@ -280,7 +279,7 @@ function placeLosses(
 }
 
 function paintLabels(
-  ctx: CanvasRenderingContext2D,
+  ctx: LossDrawing,
   placed: readonly PlacedLoss<MeasuredLoss>[],
   bounds: BattleBox,
   theme: LossTheme,
@@ -301,7 +300,7 @@ function paintLabels(
 }
 
 export function paintEnemyLosses(
-  ctx: CanvasRenderingContext2D,
+  ctx: LossDrawing,
   state: LossBattle,
   layout: LossField,
   {

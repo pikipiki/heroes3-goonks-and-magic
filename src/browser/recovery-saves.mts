@@ -1,3 +1,7 @@
+import { required } from './required-value.mjs'
+
+import type { SaveDirectory } from './recovery-saves.types.mjs'
+
 export interface SaveFiles {
   readonly readdir: (path: string) => readonly string[]
   readonly stat: (path: string) => {
@@ -28,12 +32,13 @@ const saveName = (value: string | undefined) =>
     .replace(saveExtension, '')
     .toLowerCase()
 
-export function listLocalSaves(files: SaveFiles | undefined): LocalSave[] {
+export function listLocalSaves(files: SaveDirectory | undefined): LocalSave[] {
   if (!files) return []
 
   const describe = (name: string) => {
     try {
-      const { size, mtime } = files.stat(`${saveRoot}/${name}`)
+      const metadata = files.stat?.(`${saveRoot}/${name}`)
+      const { size, mtime } = required(metadata, 'save metadata')
 
       return size > 0
         ? [{ name: saveName(name), modified: Number(mtime) || 0 }]

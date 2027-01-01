@@ -1,6 +1,7 @@
 import { isWideFieldShown } from '../battle-wide-shown.mjs'
 import { battleCapabilities } from '../battle-phase.mjs'
 import { battleLossEstimates } from '../battle-preferences.mjs'
+import { required } from '../required-value.mjs'
 import { layoutCounterLosses } from './battle-loss-layout.mjs'
 import { uiText } from './primitives.mjs'
 export { layoutCounterLosses, overlaps } from './battle-loss-layout.mjs'
@@ -133,7 +134,8 @@ function keepUpright(ctx) {
   const mirrored = transform.a < 0 || transform.d < 0
   const turned = Math.abs(transform.b) > 1e-6 || Math.abs(transform.c) > 1e-6
   if (!mirrored && !turned) return
-  const { canvas } = ctx
+  const surface = required(ctx.canvas && ctx, 'rotated battle canvas')
+  const { canvas } = surface
   const { clientWidth, clientHeight } = canvas
   const across = clientWidth
     ? canvas.width / clientWidth
@@ -141,7 +143,7 @@ function keepUpright(ctx) {
   const down = clientHeight
     ? canvas.height / clientHeight
     : Math.hypot(transform.c, transform.d)
-  ctx.setTransform(across, 0, 0, down, 0, 0)
+  surface.setTransform(across, 0, 0, down, 0, 0)
 }
 function placeLosses({ canvas }, entries, bounds, counters) {
   const cached = canvas && layouts.get(canvas)

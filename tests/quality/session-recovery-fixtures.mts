@@ -7,7 +7,7 @@ import type {
   RecoveryInfo,
   RecoveryOptions,
 } from '../../src/browser/recovery-progress.mts'
-import type { SaveFiles } from '../../src/browser/recovery-saves.mts'
+import type { SaveMetadata } from '../../src/browser/recovery-saves.types.mts'
 import type {
   RecoveryFileFixture,
   RecoveryWindowFixture,
@@ -25,14 +25,14 @@ export function resetRecoveryTest(): void {
 }
 
 export function fakeFs(
-  entries: Readonly<Record<string, ReturnType<SaveFiles['stat']> | Error>>,
+  entries: Readonly<Record<string, SaveMetadata | Error>>,
 ): RecoveryFileFixture {
   return {
     readdir(root: string): string[] {
       expect(root).toBe(SAVE_ROOT)
       return Object.keys(entries)
     },
-    stat(path: string): ReturnType<SaveFiles['stat']> | undefined {
+    stat(path: string): SaveMetadata | undefined {
       const name = path.slice(SAVE_ROOT.length + 1)
       const stat = entries[name]
       if (stat instanceof Error) throw stat

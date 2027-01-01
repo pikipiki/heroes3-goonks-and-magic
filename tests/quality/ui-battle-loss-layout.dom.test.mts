@@ -6,7 +6,12 @@ import {
   spellUnitEstimates,
 } from '../../web/ui/battle-losses.mjs'
 
-const lossOf = (stackId) => ({ unit: { stackId }, label: '(−1)', w: 20, h: 12 })
+const lossOf = (stackId: number) => ({
+  unit: { stackId },
+  label: '(−1)',
+  w: 20,
+  h: 12,
+})
 
 it('moves a loss label beside its counter when its previous side is gone', () => {
   const counter = { stackId: 1, x: 40, y: 40, w: 20, h: 13 }
@@ -57,7 +62,7 @@ it('ignores a spell effect that the engine did not publish as whole numbers', ()
     selectedSpellId: 5,
   }
 
-  const labelsFor = (unitsDelta, hpDelta) =>
+  const labelsFor = (unitsDelta: number, hpDelta: number) =>
     spellUnitEstimates({
       ...casting,
       battleUnits: [
@@ -75,7 +80,7 @@ it('ignores a spell effect that the engine did not publish as whole numbers', ()
 })
 
 it('paints the losses on a drawing surface without a transform', () => {
-  const painted = []
+  const painted: string[] = []
   const ctx = {
     font: '400 12px Georgia',
     save: vi.fn(),
@@ -84,8 +89,8 @@ it('paints the losses on a drawing surface without a transform', () => {
     rect: vi.fn(),
     clip: vi.fn(),
     fillRect: vi.fn(),
-    measureText: (text) => ({ width: text.length * 6 }),
-    fillText: (text) => painted.push(text),
+    measureText: (text: string) => ({ width: text.length * 6 }),
+    fillText: (text: string) => painted.push(text),
   }
   const state = {
     mode: 'battle',
