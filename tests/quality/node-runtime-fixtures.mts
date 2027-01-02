@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { SOUND_MODULE } from './node-archive-fixtures.mts'
 
 const BUILD = z.looseObject({ exitCode: z.number() })
 const FRAGMENT = z.object({ text: z.string(), sha256: z.string() })
@@ -247,6 +248,7 @@ const RANGE_PROOF = CATALOGUE.extend({
 const RECORDER = z.function({ input: z.array(z.unknown()), output: z.void() })
 
 export const RUNTIME_FIXTURES = {
+  soundModule: SOUND_MODULE,
   henchmenConfiguration: z.object({
     henchmen: z.object({
       settings: z.record(z.string(), z.union([z.number(), z.boolean()])),

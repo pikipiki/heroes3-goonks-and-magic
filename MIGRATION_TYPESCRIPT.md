@@ -4,6 +4,34 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08, contrats ERA et contrôle des archives
+
+Deux tests Node convertis localement, commandes associatives et
+archives sonores. Les deux versions gardent sept cas, quatre réussites
+et les mêmes trois exclusions conditionnelles sur macOS. Les
+52 assertions s’exécutent dans le même ordre. La sonde C++ passe.
+Le codec Boost sous Linux et les tests avec les données ERA originales
+restent conditionnels. Le contrôle reconnaît 49 conversions depuis
+6eacc4de6. Restent 337 fichiers, 259 tests, 34 outils, 34 sources
+et 10 prototypes. Main reste à 386.
+
+Les contrôles des cartes sont séparés du répartiteur. Les deux
+transformations vérifient la source par empreinte. Quatre suites Vitest,
+133 tests verts et couverture totale des 168 instructions, 70 branches
+et 14 fonctions ciblées. Les 1 063 originaux sont intacts.
+
+Machines de guerre en attente. JavaScript 53338311471, tâche
+165185598313, 20 assertions et quatre captures. DeepSeek a résolu
+orientation au premier essai, puis OpenCode a appliqué le type.
+Dans 53340528705, tâche 165192140127, même rapport et mêmes
+20 assertions mais 639, 614, 497 et 467 pixels au-delà de la
+tolérance. Christian affiche 10 ou 11 en connaissance et 100 ou 101
+de mana. Rejouer les deux versions avec une graine commune uniquement
+pour la mesure et garder toutes les comparaisons. Ne pas renvoyer les
+20 brouillons DOM déjà présents dans l’historique. Deux préparateurs
+locaux ont résolu 47 diagnostics en réutilisant ButtonControl et
+CanvasContextSpyTarget. Aucun de ces brouillons n’est compté.
+
 ## 2 janvier 2027 — P08, préparation des contrôles de disposition
 
 Le contrat de participation réutilise FleetScenario et FleetFrame.

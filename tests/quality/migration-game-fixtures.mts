@@ -199,7 +199,44 @@ function buildingLayout(source: string): string {
   return guarded
 }
 
+const SOUND_SUITE = 'tests/era-bank-sound-assets.test.mts'
+const SOUND_DIGEST =
+  '3545a1d649f51932f3a4529442674a782dd2c5b0524ac4db8ca3b0b1b499482f'
+const SOUND_GUARDS = [
+  "import { requireFixture } from './quality/node-fixture.mts'",
+  "import { required } from '../src/browser/required-value.mts'",
+].join('\n')
+const ERROR_CODE =
+  "e=>{if(typeof e !== 'object' || e === null){throw new Error('Missing sound error')} if (!('code' in e)){throw new Error('Missing sound error code')} return e.code==="
+
+function soundLayout(source: string): string {
+  if (createHash('sha256').update(source).digest('hex') !== SOUND_DIGEST) {
+    return source
+  }
+
+  return (
+    SOUND_GUARDS +
+    '\n' +
+    source
+      .replace(
+        '=await import(pathToFileURL(',
+        '=requireFixture(await import(pathToFileURL(',
+      )
+      .replace(
+        "bank-sounds.mts')));",
+        "bank-sounds.mts')).href),'soundModule');",
+      )
+      .replace(
+        'createEraBankSoundResolver(process.env.TUM_SOURCE_ROOT)',
+        "createEraBankSoundResolver(required(process.env.TUM_SOURCE_ROOT, 'sound source'))",
+      )
+      .replaceAll('e=>e.code===', ERROR_CODE)
+      .replaceAll(/'(INVALID_SOUND_\w+)'\)/gu, "'$1'})")
+  )
+}
+
 const GAME_FIXTURES = new Set([
+  SOUND_SUITE,
   CLOSURE_TARGET,
   BUILDING_TARGET,
   TURN_PUSH_TEST,
@@ -247,6 +284,10 @@ export function gameFixtureLayout(
 
   if (target === LEDGER_TARGET && candidate.includes('requireFixture(')) {
     return ledgerLayout(source)
+  }
+
+  if (target === SOUND_SUITE && candidate.includes('requireFixture(')) {
+    return soundLayout(source)
   }
 
   if (target === MITHRIL_TARGET && candidate.includes('requireFixture(')) {

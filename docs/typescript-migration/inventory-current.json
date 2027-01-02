@@ -29783,6 +29783,56 @@
       "assertionTraceSha256": "9381fc153986fb581702d9872496b80e2f0c821c10d070227bc918b718274995"
     }
   },
+  "tests/era-modern-associative.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-modern-associative.test.mts."
+  },
+  "tests/era-modern-associative.test.mts": {
+    "role": "active_test",
+    "owner": "native",
+    "javascriptPredecessor": "tests/era-modern-associative.test.mjs",
+    "evidence": "Node sur macOS. 5 cas, 3 réussites, 2 exclusions conditionnelles inchangées et 48 assertions dans le même ordre.",
+    "guardedReplay": {
+      "originalSha256": "6fd44345105f9f455fa6b09cb1c62d61ea4c26ba9601c9eac998fc8abb8d8b10",
+      "candidateSha256": "3ad3cf9469d5333e78d364cce3f92f90fa8bc6472e6be0373a214fac9c03aade",
+      "tests": 5,
+      "assertionTraceSha256": "7159d7a64d4060df70184ab0079575c0d39a3f8055b5bbe22157f88d1d181fce"
+    }
+  },
+  "tests/era-bank-sound-assets.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-bank-sound-assets.test.mts."
+  },
+  "tests/era-bank-sound-assets.test.mts": {
+    "role": "active_test",
+    "owner": "native",
+    "javascriptPredecessor": "tests/era-bank-sound-assets.test.mjs",
+    "evidence": "Node sur macOS. 2 cas, 1 réussites, 1 exclusions conditionnelles inchangées et 4 assertions dans le même ordre.",
+    "guardedReplay": {
+      "originalSha256": "3545a1d649f51932f3a4529442674a782dd2c5b0524ac4db8ca3b0b1b499482f",
+      "candidateSha256": "7720505f1793fb26161d774b9fbd9467273f9986de9fafbb8ec818061e4d2297",
+      "tests": 2,
+      "assertionTraceSha256": "a028c5bd78e0a20596c0374c87454e654c8fd5ec4ae67d51f43aeb68054db2bf"
+    }
+  },
+  "tests/quality/migration-era-contracts.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest, fidélité des commandes de service, des seuils de classe et des archives sonores."
+  },
+  "tests/quality/migration-map-controls.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "native",
+    "evidence": "Prépare les vérifications de cartes et des commandes de service uniquement sur leurs sources identifiées par empreinte."
+  },
+  "tests/quality/node-archive-fixtures.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Contrat des deux fonctions du lecteur d’archives sonores pour les tests Node."
+  },
   "tests/era-map-fortless.test.mts": {
     "role": "active_test",
     "owner": "native",
