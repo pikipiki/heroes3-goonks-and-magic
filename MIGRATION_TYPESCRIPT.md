@@ -4,6 +4,14 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08, mesure temporaire de la bannière
+
+Branche de diagnostic uniquement. Ne pas fusionner ni publier. Les deux
+empreintes sont verrouillées et le retrait des mesures rend les sources
+exactes. Dix sites d’assertion par version, formatage, lint et TypeScript
+strict vérifiés. Comparer les traces exécutées sur GitHub Actions et les
+captures à la référence 53235168534 et au candidat 53237030556.
+
 ## 2 janvier 2027 — P08, candidat isolé pour la bannière
 
 Le premier envoi a résolu les trois erreurs restantes. OpenCode a appliqué
