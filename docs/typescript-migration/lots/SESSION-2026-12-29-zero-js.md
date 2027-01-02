@@ -1,5 +1,24 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08 et P09, comparaisons du salon et du bâtisseur
+
+Le précontrôle 53262579549 est vert sur 0163c0da4, couverture comprise.
+Le rejeu 53263513888 sur cbbe7bd7f valide le combat stratégique.
+Le menu atteint désormais la question de confirmation anglaise. Son titre
+exact est vérifié selon la langue. Les huit situations du bâtisseur ont
+été vérifiées dans les deux catalogues. Les messages livrés par le moteur
+et le statut d’attente conservent leur texte actuel.
+
+Le rejeu 53262660155 échouait aussi sur les anciens montages de référence
+des options WoG et des filtres. Les deux utilisent maintenant createLobbySetup
+et le cycle observe/update du salon React. Le contrôle des options cible le
+groupe radio nommé. Les assertions sur la commande 109, la confirmation,
+le focus, les états, les captures et les seuils sont préservées.
+Syntaxe et diff vérifiés. Rejouer G2 sur le commit courant et contrôler
+la couverture exacte avant qualification, Pages puis Safari sur GitHub.
+Les 140 conversions restent hors main, avec 386 fichiers actifs restants
+et les 1 063 originaux intacts. Aucun envoi DeepSeek en attente.
+
 ## 2 janvier 2027 — P08 et P09, contrats du menu et du combat stratégique
 
 Sur 0163c0da4, le précontrôle 53262579549 a validé les suites avec

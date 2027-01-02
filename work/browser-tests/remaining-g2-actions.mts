@@ -155,7 +155,11 @@ export async function exerciseMenu(
   const start = () => button(page, /^(New game|Nouvelle partie)$/).tap()
   await start()
   const question = page.getByRole('heading', {
-    name: /Retourner au menu principal|Return to the main menu/,
+    name:
+      locale === 'fr'
+        ? 'Retourner au menu principal ?'
+        : 'Return to main menu?',
+    exact: true,
   })
   await expect(question).toBeVisible()
   assert.deepEqual(native(boundary, 71), [])

@@ -98,30 +98,33 @@ async function connect(page, source, locale, example) {
 async function sample(page, source, locale, name, example) {
   const boundary = await connect(page, source, locale, example)
   try {
-    await page.getByRole('button', { name: 'Bâtisseur', exact: true }).click()
-    const dialog = page.getByRole('dialog', { name: 'Bâtisseur', exact: true })
+    const title = locale === 'fr' ? 'Bâtisseur' : 'Builder'
+    await page.getByRole('button', { name: title, exact: true }).click()
+    const dialog = page.getByRole('dialog', { name: title, exact: true })
     const confirm = dialog.getByRole('button', {
-      name: 'Confirmer',
+      name: locale === 'fr' ? 'Confirmer' : 'Confirm',
       exact: true,
     })
     await expect(confirm).toBeDisabled()
     if (example.action) {
-      const action = dialog.getByRole('button', { name: example.action })
+      const action = dialog.getByRole('button', {
+        name: example.action[locale],
+      })
       await action.press('Enter')
       await expect(action).toHaveAttribute('aria-pressed', 'true')
       await expect(confirm).toBeEnabled()
     }
     if (example.disabled)
       await expect(
-        dialog.getByRole('button', { name: example.disabled }),
+        dialog.getByRole('button', { name: example.disabled[locale] }),
       ).toBeDisabled()
     if (example.absent)
       await expect(
-        dialog.getByRole('button', { name: example.absent }),
+        dialog.getByRole('button', { name: example.absent[locale] }),
       ).toHaveCount(0)
     if (example.text)
       await expect(
-        dialog.getByText(example.text, { exact: true }),
+        dialog.getByText(example.text[locale], { exact: true }),
       ).toBeVisible()
     await page.mouse.move(-1, -1)
     const sampleImage = await settledCapture(page)

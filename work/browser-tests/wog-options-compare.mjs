@@ -40,32 +40,30 @@ function fixture(locale) {
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/web/mobile.css"><link rel="stylesheet" href="/web/h3-theme.css">
     <link rel="stylesheet" href="/web/lobby-choices.css">
-    <main id="mobile-app"><div class="mobile-play"><div class="lobby-scroll">
-      <div class="lobby-extra-options"></div>
-    </div></div></main>
+    <main id="mobile-app"></main>
     <script type="module">
       import { setLanguage } from '/web/i18n.mjs'
-      import { createWogOptions } from '/web/wog-options.mjs'
+      import { createLobbySetup } from '/web/lobby-setup.mjs'
       setLanguage(${JSON.stringify(locale)})
       const state = {
-        mode: 'lobby', lobbyReady: true, wogOptionsEditable: true,
-        wogOptions: Array(6).fill(-1),
+        mode: 'lobby', lobbyReady: true, lobbyHumanCount: 1,
+        maps: [{ index: 0, name: 'River' }], selectedMap: 'River',
+        wogOptionsEditable: true, wogOptions: Array(6).fill(-1),
+      }
+      async function send(action, index, value) {
+        const response = await fetch('/engine', {
+          method: 'POST', body: JSON.stringify({action, index, value}),
+        })
+        const ack = await response.json()
+        state.wogOptions[ack.index] = ack.value
+        receive()
       }
       const menu = document.getElementById('mobile-app')
-      const options = createWogOptions({
-        menu,
-        onChange: () => options.update(state),
-        async command(action, index, value) {
-          const response = await fetch('/engine', {
-            method: 'POST', body: JSON.stringify({action, index, value}),
-          })
-          const ack = await response.json()
-          state.wogOptions[ack.index] = ack.value
-          options.observe(state)
-          options.update(state)
-        },
-      })
-      options.update(state)
+      const setup = createLobbySetup({ root: document.body, menu, send, onChange: receive })
+      function receive() {
+        if (!setup.observe(state)) setup.update(state)
+      }
+      receive()
     </script>`
 }
 
@@ -114,7 +112,10 @@ async function sample(page, source, locale) {
   try {
     const labels = phrases[locale]
     const section = page.getByRole('button', { name: 'Options WoG' })
-    const group = page.getByRole('group', { name: labels.group, exact: true })
+    const group = page.getByRole('radiogroup', {
+      name: labels.group,
+      exact: true,
+    })
     const option = group.getByRole('radio', {
       name: labels.option,
       exact: true,

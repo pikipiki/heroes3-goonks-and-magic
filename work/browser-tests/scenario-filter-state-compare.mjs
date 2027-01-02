@@ -56,29 +56,37 @@ function fixture(locale, names) {
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/web/mobile.css"><link rel="stylesheet" href="/web/h3-theme.css">
     <link rel="stylesheet" href="/web/lobby-choices.css"><link rel="stylesheet" href="/web/material-select.css">
-    <main id="mobile-app">
-      <label>${names.search}<select id="mobile-map-select">
-        <option value="1">${names.island}</option><option value="2">${names.desert}</option>
-      </select></label>
-    </main>
+    <main id="mobile-app"></main>
     <script type="module">
       import { setLanguage } from '/web/i18n.mjs'
-      import { createLobbyChoices } from '/web/lobby-choices.mjs'
+      import { createLobbySetup } from '/web/lobby-setup.mjs'
       setLanguage(${JSON.stringify(locale)})
       const state = {
-        mode: 'lobby',
+        mode: 'lobby', lobbyReady: true, lobbyHumanCount: 1,
+        selectedMap: ${JSON.stringify(names.island)},
         maps: [
-          { index: 1, width: 36, height: 36, players: 2, humanSeats: 2, castleChoice: true },
-          { index: 2, width: 144, height: 144, players: 4, humanSeats: 2, castleChoice: false },
+          { index: 1, name: ${JSON.stringify(names.island)}, width: 36, height: 36, players: 2, humanSeats: 2, castleChoice: true },
+          { index: 2, name: ${JSON.stringify(names.desert)}, width: 144, height: 144, players: 4, humanSeats: 2, castleChoice: false },
         ],
       }
+      function send(action) {
+        throw new Error('Unexpected game order ' + action)
+      }
       const menu = document.getElementById('mobile-app')
-      createLobbyChoices({ menu, getState: () => state }).update(state)
+      const setup = createLobbySetup({ root: document.body, menu, send, onChange: receive })
+      function receive() {
+        if (!setup.observe(state)) setup.update(state)
+      }
+      receive()
     </script>`
 }
 
 const hash = (data) => createHash('sha256').update(data).digest('hex')
-const mime = { '.mjs': 'text/javascript', '.css': 'text/css' }
+const mime = {
+  '.mjs': 'text/javascript',
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+}
 
 async function serveFixture(page, source, locale, names) {
   await silenceTestAudio(page)
