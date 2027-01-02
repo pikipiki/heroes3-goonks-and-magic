@@ -126,6 +126,24 @@ test('keeps the original settings and rejects unconverted values', () => {
 })
 
 test.each([
+  ['mithril-resources', 'rows[7]', 'rows[6]'],
+  ['mithril-resources', 'original-mithril.png', 'wrong.png'],
+  ['mithril-resources', '1250000', '1250001'],
+  ['mithril-resources', 'resourceModule', 'zeusCreature'],
+  ['adventure-objects', 'power.limiters', 'ballista.limiter'],
+  ['adventure-objects', '143-obj', '142-obj'],
+  ['adventure-objects', 'b.val !== 0', 'b.val === 0'],
+  ['adventure-objects', 'limiter.resources.gold', 'resources.gold'],
+  ['era-guardian-zeus-import', 'checkZeusTraits(c)', ''],
+  ['era-guardian-zeus-import', 'tower.creatures[6]', 'tower.creatures[5]'],
+  ['era-guardian-zeus-import', 'source-p57-v1', 'source-p57-v2'],
+  ['era-guardian-zeus-import', 'mod.json', 'mod.candidate.json'],
+  [
+    'era-guardian-zeus-import',
+    'creature.abilities.king3.val, 3',
+    'creature.abilities.king3.val, 2',
+  ],
+  ['era-guardian-zeus-import', 'experienceCompiler', 'zeusCreature'],
   ['era-primordial-source', 'checkStatBonuses(result)', ''],
   ['era-primordial-source', 'creatureDamageMax', 'creatureDamageMin'],
   ['era-primordial-source', '18, 20', '18, 21'],

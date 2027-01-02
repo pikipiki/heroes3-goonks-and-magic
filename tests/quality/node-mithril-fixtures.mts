@@ -191,7 +191,52 @@ const SITE_PROOF = BASE.omit({ nativeRegressions: true }).extend({
   regressions: z.record(z.string(), REPORT),
 })
 
+const RESOURCE_INPUTS = z.tuple([
+  z.array(z.number()),
+  z
+    .array(
+      z.looseObject({
+        id: z.number(),
+        key: z.string(),
+        name: z.string(),
+        scope: z.string(),
+      }),
+    )
+    .nullable()
+    .optional(),
+])
+const RESOURCE_ROW = z.looseObject({
+  key: z.string(),
+  id: z.number(),
+  value: z.number(),
+  name: z.string(),
+  scope: z.string(),
+})
+const RESOURCE_ICON = z.looseObject({
+  key: z.string(),
+  scope: z.string(),
+  baseline: z.boolean(),
+})
+const ICON_INPUTS = z.tuple([
+  RESOURCE_ICON,
+  z.array(z.object({ path: z.string(), url: z.string() })).optional(),
+])
+
 export const MITHRIL_FIXTURES = {
+  resourceModule: z.object({
+    RESOURCE_TYPES: z.array(z.tuple([z.string(), z.string()])),
+    compactResource: z.function({ input: [z.unknown()], output: z.string() }),
+    resourceDescriptors: z.function({
+      input: RESOURCE_INPUTS,
+      output: z.array(RESOURCE_ROW.extend({ baseline: z.boolean() })),
+    }),
+    resourceIconURL: z.function({ input: ICON_INPUTS, output: z.string() }),
+    formatResourceCost: z.function({
+      input: RESOURCE_INPUTS,
+      output: z.string(),
+    }),
+  }),
+
   mithrilSites: SITE_PROOF,
   mithrilReference: SITE_SOURCE,
   mithrilDwellings: DWELLING_LEVELS,

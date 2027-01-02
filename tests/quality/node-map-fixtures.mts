@@ -143,7 +143,61 @@ const FORT_PROOF = MAP_PROOF.extend({
   }),
 })
 
+const GOLD_PAYMENT = z.object({ gold: z.number() })
+const PAID_OFFER = z.object({
+  description: z.string(),
+  resources: GOLD_PAYMENT,
+  limiter: z.object({ resources: GOLD_PAYMENT }),
+})
+const PAID_LOCATION = z.object({
+  selectMode: z.string(),
+  canRefuse: z.boolean(),
+  rewards: z.array(PAID_OFFER),
+})
+const WORKSHOP_BONUS = z.object({
+  duration: z.string(),
+  type: z.string(),
+  val: z.number(),
+  subtype: z.string().optional(),
+  limiters: z.object({ creature: z.string() }).optional(),
+})
+const WORKSHOP_OFFER = PAID_OFFER.extend({
+  limiter: PAID_OFFER.shape.limiter.extend({
+    artifacts: z.array(z.string()).optional(),
+  }),
+  bonuses: z.tuple([WORKSHOP_BONUS]).rest(WORKSHOP_BONUS),
+})
+const WORKSHOP = PAID_LOCATION.extend({
+  visitMode: z.string(),
+  rewards: z
+    .tuple([WORKSHOP_OFFER, WORKSHOP_OFFER, WORKSHOP_OFFER])
+    .rest(WORKSHOP_OFFER),
+})
+const CACHE_REWARD = z.object({ removeObject: z.boolean() })
+const MANA_REWARD = CACHE_REWARD.extend({
+  manaOverflowFactor: z.number(),
+  limiter: z.object({ noneOf: z.array(z.unknown()) }),
+})
+const CACHE_LOCATION = z.object({
+  canRefuse: z.boolean(),
+  rewards: z
+    .tuple([CACHE_REWARD, CACHE_REWARD, MANA_REWARD])
+    .rest(CACHE_REWARD),
+})
+const ADVENTURE_OBJECTS = z.object({
+  adventureAcademy: z.object({
+    types: z.object({ adventureAcademy: PAID_LOCATION }),
+  }),
+  adventureWorkshop: z.object({
+    types: z.object({ adventureWorkshop: WORKSHOP }),
+  }),
+  adventureCache: z.object({
+    types: z.object({ adventureCache: CACHE_LOCATION }),
+  }),
+})
+
 export const MAP_FIXTURES = {
+  adventureObjects: ADVENTURE_OBJECTS,
   ...MAP_SCENARIOS,
   ...MAP_RULE_FIXTURES,
   ...LEVEL_ARTIFACT_FIXTURES,
@@ -155,3 +209,15 @@ export const MAP_FIXTURES = {
 
 export type ExtraDwellingsProof = z.output<typeof EXTRA_DWELLINGS>
 export type FortlessProof = z.output<typeof FORT_PROOF>
+
+interface AdventureLocations {
+  adventureAcademy: z.output<typeof PAID_LOCATION>
+  adventureWorkshop: z.output<typeof WORKSHOP>
+  adventureCache: z.output<typeof CACHE_LOCATION>
+}
+
+export type AdventureRegistry = {
+  [Name in keyof AdventureLocations]: {
+    types: { [Kind in Name]: AdventureLocations[Kind] }
+  }
+}

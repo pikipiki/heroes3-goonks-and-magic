@@ -1,5 +1,34 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, Zeus, objets d’aventure et mithril
+
+132 conversions reconnues depuis 394fa3f15, dont trois depuis e2e8440dc.
+G0 laisse 394 fichiers actifs, soit 300 tests, 50 outils, 34 sources
+et 10 prototypes. Les 1 063 originaux gelés sont intacts.
+
+Zeus a retrouvé son témoin complet en régénérant la revue isolée avec
+import-guardian-zeus.mjs et ERA_212_OVERLAY. Aucun fichier de jeu privé
+à versionner. Après préparation des contrats et extraction des contrôles
+des capacités, les 19 diagnostics initiaux sont tombés à 5. Au premier
+envoi isolé, DeepSeek a résolu ces 5 erreurs avec deux annotations.
+La proposition brute a échoué sur no-unsafe-argument. La précision locale
+Array<number>(11) conserve le code exécuté. OpenCode a appliqué la version
+corrigée sur copie isolée et le harnais a confirmé sa conformité.
+Résultat assisté, à exclure des réussites autonomes. Aucun renvoi.
+Garder les grandes vagues suspendues. Préparer les tableaux numériques
+inférés en any[] avant envoi lorsque le type des éléments est démontré.
+
+Objets d’aventure et mithril repris localement. Les trois comparaisons
+Node avant et après donnent respectivement 2 cas et 49 assertions pour
+Zeus, 3 et 47 pour les objets, 5 et 29 pour le mithril. Ordres identiques,
+aucun saut. Typage strict ciblé, ESLint et fidélité validés. Les 163 cas
+Vitest Node ciblés passent avec couverture complète des dix modules
+mesurés, dont 14 nouvelles mutations refusées. Aucune exécution navigateur
+locale. Poursuivre les contrats partagés et les témoins non sautés,
+puis précontrôle, qualification, publication et Safari sur le lot groupé.
+Le catalogue de sorts et les sons de banque restent à reprendre après
+publication des prérequis. Le dernier G2 partiel ne qualifie pas ce lot.
+
 ## 2 janvier 2027 — P08, commandant et dragons primordiaux
 
 129 conversions reconnues depuis 394fa3f15, dont deux depuis 01ee46a45.

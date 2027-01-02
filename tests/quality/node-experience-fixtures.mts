@@ -83,7 +83,72 @@ const COMMANDER_PROOF = z.looseObject({
   archive: z.object({ runtimeFiles: z.array(z.unknown()) }),
 })
 
+const ZEUS_ABILITY = z.looseObject({ type: z.string() })
+const ZEUS_ABILITIES = z
+  .object({
+    doubleShot: ZEUS_ABILITY,
+    king3: ZEUS_ABILITY,
+    initialUnusedSpellCharge: ZEUS_ABILITY,
+    mindImmunity: ZEUS_ABILITY,
+    noMeleePenalty: ZEUS_ABILITY,
+    noWallPenalty: ZEUS_ABILITY,
+  })
+  .catchall(ZEUS_ABILITY)
+const ZEUS_CREATURE = z.looseObject({
+  cost: z.looseObject({ gems: z.number(), gold: z.number() }),
+  abilities: ZEUS_ABILITIES,
+  stackExperience: z.array(z.object({ bonus: ZEUS_ABILITY })),
+  graphics: z.object({ missile: z.object({ projectile: z.string() }) }),
+  sound: z.record(z.string(), z.string()),
+})
+const ZEUS_TOWN = z.object({
+  creatures: z.array(z.array(z.string())),
+  buildings: z.object({
+    dwellingUp3Lvl7: z.object({
+      name: z.string(),
+      cost: z.record(z.string(), z.number()),
+    }),
+  }),
+})
+const EXPERIENCE_ROWS = z.array(z.unknown())
+
 export const EXPERIENCE_FIXTURES = {
+  experienceCompiler: z.object({
+    parseCreatureExperience: z.function({
+      input: [z.string()],
+      output: EXPERIENCE_ROWS,
+    }),
+    compileCreatureExperience: z.function({
+      input: [
+        EXPERIENCE_ROWS,
+        z.looseObject({
+          creatureId: z.number(),
+          installedRows: EXPERIENCE_ROWS,
+          nativeExperienceProfile: z.boolean(),
+          experienceBeforeAttack: z.string().optional(),
+          resolveSpell: z.function({ input: [], output: z.string() }),
+        }),
+      ],
+      output: z.object({ ok: z.boolean() }),
+    }),
+  }),
+  zeusCreature: z.object({ guardianOfZeus: ZEUS_CREATURE }),
+  zeusRuntime: z.object({
+    creatures: z.object({
+      'tum-era:guardianOfZeus': z.record(z.string(), z.unknown()),
+    }),
+  }),
+  zeusTower: z.object({ 'core:tower': z.object({ town: ZEUS_TOWN }) }),
+  zeusReport: z.object({
+    activationReady: z.boolean(),
+    nativeXPSourceRows: EXPERIENCE_ROWS,
+    sourceUnportedXPRows: EXPERIENCE_ROWS,
+    inactiveConfiguration: z.object({
+      CastsSpell: z.number(),
+      AfterActionSpellMastery: z.number(),
+    }),
+  }),
+
   fearDefinition: z.object({
     antichrist: z.object({
       abilities: z.object({ fearful: z.looseObject({ type: z.string() }) }),

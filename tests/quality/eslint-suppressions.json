@@ -1542,7 +1542,7 @@
       "count": 2
     }
   },
-  "tests/adventure-objects.test.mjs": {
+  "tests/adventure-objects.test.mts": {
     "id-length": {
       "count": 12
     }
@@ -2148,7 +2148,7 @@
       "count": 6
     }
   },
-  "tests/era-guardian-zeus-import.test.mjs": {
+  "tests/era-guardian-zeus-import.test.mts": {
     "id-length": {
       "count": 13
     }
@@ -2810,7 +2810,7 @@
       "count": 13
     }
   },
-  "tests/mithril-resources.test.mjs": {
+  "tests/mithril-resources.test.mts": {
     "id-length": {
       "count": 5
     }

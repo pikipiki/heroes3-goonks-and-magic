@@ -1,6 +1,10 @@
 import { createHash } from 'node:crypto'
 
 import {
+  gameFixtureLayout,
+  lockedGameFixture,
+} from './migration-game-fixtures.mts'
+import {
   httpResponseLayout,
   lockedResponseLayout,
 } from './migration-http-response.mts'
@@ -253,7 +257,8 @@ export function guardedSourceLayout(
   target: string,
   after: string,
 ): string {
-  const lookup = eraLookupLayout(initial, target, after)
+  const fixture = gameFixtureLayout(initial, target, after)
+  const lookup = eraLookupLayout(fixture, target, after)
   const scenarios = mapLayout(lookup, target, after)
   const named = namedOrderDraft(scenarios, target, after)
   const probe = nativeProbeLayout(named, target, after)
@@ -267,6 +272,7 @@ export function guardedSourceLayout(
 
 export function lockedLayout(target: string): boolean {
   return (
+    lockedGameFixture(target) ||
     lockedCampaign(target) ||
     lockedResponseLayout(target) ||
     lockedNativeTest(target)

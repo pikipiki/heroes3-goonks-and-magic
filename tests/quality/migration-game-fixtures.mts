@@ -1,0 +1,132 @@
+import { createHash } from 'node:crypto'
+
+const ZEUS_TARGET = 'tests/era-guardian-zeus-import.test.mts'
+const ORIGINAL_DIGEST =
+  '6da696423cdf0ed7917a226e5159e81879699a46f33d0f6cd2be24b11b7144e1'
+const ABILITIES_START = 6
+const ABILITIES_LINES = 6
+const FIXTURE_IMPORT =
+  "import {requireFixture} from './quality/node-fixture.mts';"
+const REQUIRED_IMPORT =
+  "import {required} from '../src/browser/required-value.mts';"
+const FILE_SCHEMAS = new Map([
+  ['content/config/guardian-zeus.candidate.json', 'zeusCreature'],
+  ['content/config/era-bridge-runtime.candidate.json', 'zeusRuntime'],
+  ['content/config/tower.candidate.json', 'zeusTower'],
+  ['guardian-zeus-import-report.json', 'zeusReport'],
+])
+
+function zeusLayout(source: string, target: string, candidate: string): string {
+  if (target !== ZEUS_TARGET || !candidate.includes('checkZeusTraits(')) {
+    return source
+  }
+
+  if (createHash('sha256').update(source).digest('hex') !== ORIGINAL_DIGEST) {
+    return source
+  }
+
+  const lines = source.split('\n')
+  const checks = lines.splice(
+    ABILITIES_START,
+    ABILITIES_LINES,
+    'checkZeusTraits(c);',
+  )
+  const helper = 'function checkZeusTraits(creature){'
+  const traits = checks.map((line) => line.replaceAll(/\bc\./gu, 'creature.'))
+  const body = [...lines, helper, ...traits, '}'].join('\n')
+  let guarded = body
+    .replace(
+      'const project=',
+      FIXTURE_IMPORT + REQUIRED_IMPORT + 'const project=',
+    )
+    .replace('=await import(', '=requireFixture(await import(')
+    .replace(
+      "crexpbon.mjs')));",
+      "crexpbon.mjs')).href),'experienceCompiler');",
+    )
+    .replace(
+      'tower.creatures[6].at',
+      "required(tower.creatures[6],'tower tier').at",
+    )
+  for (const [file, schema] of FILE_SCHEMAS) {
+    const read = "read('" + file + "')"
+    guarded = guarded.replace(
+      read,
+      'requireFixture(' + read + ",'" + schema + "')",
+    )
+  }
+
+  return guarded
+}
+
+const ADVENTURE_TARGET = 'tests/adventure-objects.test.mts'
+const ADVENTURE_DIGEST =
+  'e5e3bc56c6326fcd399970e9c4da9990dbded96cbecd5ff92c931358540047f8'
+const POWER_LOOKUP = "medic.bonuses.find(b=>b.type==='SPECIFIC_SPELL_POWER')"
+const POWER_GUARDS = [
+  'const power=required(' + POWER_LOOKUP + ",'power');",
+  "const target=required(power.limiters,'target');",
+].join('')
+
+const MITHRIL_TARGET = 'tests/mithril-resources.test.mts'
+const MITHRIL_DIGEST =
+  'f39e8eed8b031050228d25954956a48155dce3b8b92fa058b2bf916b4d86ae43'
+
+function mithrilLayout(source: string): string {
+  if (createHash('sha256').update(source).digest('hex') !== MITHRIL_DIGEST) {
+    return source
+  }
+
+  const imports = REQUIRED_IMPORT + FIXTURE_IMPORT
+
+  return source
+    .replace('const project=', imports + 'const project=')
+    .replace('=await import(', '=requireFixture(await import(')
+    .replace(
+      "web/resources.mjs')));",
+      "web/resources.mjs')).href),'resourceModule');",
+    )
+    .replaceAll('rows[7]', "required(rows[7],'eighth resource')")
+}
+
+const GAME_FIXTURES = new Set([ZEUS_TARGET, ADVENTURE_TARGET, MITHRIL_TARGET])
+
+export function lockedGameFixture(target: string): boolean {
+  return GAME_FIXTURES.has(target)
+}
+
+export function gameFixtureLayout(
+  source: string,
+  target: string,
+  candidate: string,
+): string {
+  if (target === MITHRIL_TARGET && candidate.includes('requireFixture(')) {
+    return mithrilLayout(source)
+  }
+
+  if (target !== ADVENTURE_TARGET || !candidate.includes('requireFixture(')) {
+    return zeusLayout(source, target, candidate)
+  }
+
+  if (createHash('sha256').update(source).digest('hex') !== ADVENTURE_DIGEST) {
+    return source
+  }
+
+  const imports = REQUIRED_IMPORT + FIXTURE_IMPORT
+  const checkPower = 'assert.equal(' + POWER_LOOKUP + '.limiters.creature'
+
+  return source
+    .replace(
+      'const objects=JSON.parse',
+      imports + 'const objects=requireFixture(JSON.parse',
+    )
+    .replace(
+      "adventure-objects.json'));",
+      "adventure-objects.json')),'adventureObjects');",
+    )
+    .replaceAll(
+      'b.limiters.creature',
+      "required(b.limiters,'bonus target').creature",
+    )
+    .replace(checkPower, POWER_GUARDS + 'assert.equal(target.creature')
+}

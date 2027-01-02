@@ -29850,5 +29850,62 @@
       "tests": 2,
       "assertionTraceSha256": "c5811d9b9343bef2181814d4ca9e9c9714c7be146d9b22c851c7ed884bf04708"
     }
+  },
+  "tests/mithril-resources.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/mithril-resources.test.mts."
+  },
+  "tests/mithril-resources.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/mithril-resources.test.mjs",
+    "evidence": "5 tests Node et 29 appels d’assertion dans le même ordre pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "f39e8eed8b031050228d25954956a48155dce3b8b92fa058b2bf916b4d86ae43",
+      "candidateSha256": "fc5d33358af26375d9c06f936e806c16deee971e0c97d263331d9b14850f663c",
+      "tests": 5,
+      "assertionTraceSha256": "672dbd240d588a152bd5cbd9fdc61afad8a3fa95d501c16c3756970fd15011a5"
+    }
+  },
+  "tests/adventure-objects.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/adventure-objects.test.mts."
+  },
+  "tests/adventure-objects.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/adventure-objects.test.mjs",
+    "evidence": "3 tests Node et 47 appels d’assertion dans le même ordre pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "e5e3bc56c6326fcd399970e9c4da9990dbded96cbecd5ff92c931358540047f8",
+      "candidateSha256": "ec69db52c3edcda2f87a5a7629a6ce9c6b928359e2be5b7c0d2a6c1da968e50c",
+      "tests": 3,
+      "assertionTraceSha256": "364866d6be50a9afb6bcaa9522564e906daffe2426d94d472ea959c033c45169"
+    }
+  },
+  "tests/era-guardian-zeus-import.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-guardian-zeus-import.test.mts."
+  },
+  "tests/era-guardian-zeus-import.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-guardian-zeus-import.test.mjs",
+    "evidence": "2 tests Node et 49 appels d’assertion dans le même ordre pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "6da696423cdf0ed7917a226e5159e81879699a46f33d0f6cd2be24b11b7144e1",
+      "candidateSha256": "01a9a4adda8d36ac4424db6ab9e708407295fb5aeb5a0a7aa15be51071b21091",
+      "tests": 2,
+      "assertionTraceSha256": "01016b92e18b30990e016278075aadc188d59ceef8ce93e57dc48d6438a089e9"
+    }
+  },
+  "tests/quality/migration-game-fixtures.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "native",
+    "evidence": "Transformations limitées aux empreintes des tests de Zeus, du mithril et des objets d’aventure. Comparaison de l’AST et tests de mutation."
   }
 }
