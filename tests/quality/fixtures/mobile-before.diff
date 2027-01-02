@@ -1,0 +1,167 @@
+--- a/work/browser-tests/mobile-upgrade-e2e.mjs
++++ b/work/browser-tests/mobile-upgrade-e2e.mjs
+@@ -50,7 +50,7 @@
+         seen.add(colourAt(column, row).join())
+     return seen.size
+   })
+-  assert(colours > 200, `Troop portrait drawn, ${colours} colours`)
++  void (assert(colours > 200, `Troop portrait drawn, ${colours} colours`), void globalThis[Symbol.for("goonk.mobile.completed")].push("mobile-upgrade-e2e#1-assert"))
+   await engine.expectCall(command(63), () =>
+     sheet.getByRole('button', { name: 'Close', exact: true }).tap(),
+   )
+@@ -65,15 +65,15 @@
+   await engine.expectCall(command(5), () => action(page, 'Towns').tap())
+   await engine.send(town)
+   await action(page, 'Build').waitFor()
+-  assert.equal(await actionsOf(page).getByRole('button').count(), 3)
++  void (assert.equal(await actionsOf(page).getByRole('button').count(), 3), void globalThis[Symbol.for("goonk.mobile.completed")].push("mobile-upgrade-e2e#2-assert.equal"))
+   await action(page, /More/u).tap()
+   const menu = page.getByRole('menu', { name: 'More actions' })
+   await menu.getByRole('menuitem', { name: 'Recruitment hall' }).waitFor()
+-  assert.equal(
++  void (assert.equal(
+     await menu.getByRole('menuitem', { name: /tier|level|gnoll/iu }).count(),
+     0,
+     'Recruitment opens the hall instead of one shortcut per level',
+-  )
++  ), void globalThis[Symbol.for("goonk.mobile.completed")].push("mobile-upgrade-e2e#3-assert.equal"))
+   await page.keyboard.press('Escape')
+   await menu.waitFor({ state: 'hidden' })
+   await page.setViewportSize(landscape)
+@@ -88,14 +88,14 @@
+     ],
+   }))
+   const details = JSON.stringify({ play, rail, date, texts })
+-  assert(play.x <= 1 && play.height >= landscape.height - 2, details)
+-  assert(right(play) >= rail.x - 2, `No gap beside the town ${details}`)
+-  assert(Math.abs(right(rail) - landscape.width) <= 2, details)
++  void (assert(play.x <= 1 && play.height >= landscape.height - 2, details), void globalThis[Symbol.for("goonk.mobile.completed")].push("mobile-upgrade-e2e#4-assert"))
++  void (assert(right(play) >= rail.x - 2, `No gap beside the town ${details}`), void globalThis[Symbol.for("goonk.mobile.completed")].push("mobile-upgrade-e2e#5-assert"))
++  void (assert(Math.abs(right(rail) - landscape.width) <= 2, details), void globalThis[Symbol.for("goonk.mobile.completed")].push("mobile-upgrade-e2e#6-assert"))
+   for (const text of texts)
+-    assert(
++    void (assert(
+       text.x >= date.x && right(text) <= right(date),
+       `Whole calendar ${details}`,
+-    )
++    ), void globalThis[Symbol.for("goonk.mobile.completed")].push("mobile-upgrade-e2e#7-assert"))
+ }
+
+ async function checkBattle(engine) {
+@@ -107,11 +107,11 @@
+   await overview.waitFor()
+   const whole = await steady(engine, () => overview.boundingBox())
+   const play = await page.getByRole('main').boundingBox()
+-  assert(
++  void (assert(
+     Math.abs(whole.width - portrait.width) <= 2 &&
+       bottom(whole) <= bottom(play) - 140,
+     `Overview above the camera ${JSON.stringify({ whole, play })}`,
+-  )
++  ), void globalThis[Symbol.for("goonk.mobile.completed")].push("mobile-upgrade-e2e#8-assert"))
+   await engine.expectCall(['command', 95, 1, 0], () => view.tap())
+   await overview.waitFor({ state: 'hidden' })
+   await engine.expectCall(['command', 95, 0, 0], () => view.tap())
+@@ -121,14 +121,14 @@
+   await view.and(page.getByText('Zoom in')).tap()
+   await view.and(page.getByText('Full view')).waitFor()
+   const { width } = await view.boundingBox()
+-  assert(width >= 110, `Readable view button, ${width} px`)
+-  assert(await action(page, 'Move').isDisabled(), 'No move without a target')
++  void (assert(width >= 110, `Readable view button, ${width} px`), void globalThis[Symbol.for("goonk.mobile.completed")].push("mobile-upgrade-e2e#9-assert"))
++  void (assert(await action(page, 'Move').isDisabled(), 'No move without a target'), void globalThis[Symbol.for("goonk.mobile.completed")].push("mobile-upgrade-e2e#10-assert"))
+   await action(page, /More/u).tap()
+   await engine.expectCall(command(14), () =>
+     page.getByRole('menuitem', { name: 'Magic', exact: true }).tap(),
+   )
+   await page.getByRole('menu').waitFor({ state: 'hidden' })
+-  assert.equal(await page.getByRole('dialog').count(), 0, 'Magic opens at once')
++  void (assert.equal(await page.getByRole('dialog').count(), 0, 'Magic opens at once'), void globalThis[Symbol.for("goonk.mobile.completed")].push("mobile-upgrade-e2e#11-assert.equal"))
+ }
+
+ async function checkSpellbook(engine) {
+@@ -136,10 +136,10 @@
+   await engine.send({ mode: 'spellbook', spellbook })
+   const book = dialogOf(page, 'Spellbook')
+   await book.waitFor()
+-  assert.equal(
++  void (assert.equal(
+     await page.getByRole('button', { name: 'Change battle view' }).count(),
+     0,
+-  )
++  ), void globalThis[Symbol.for("goonk.mobile.completed")].push("mobile-upgrade-e2e#12-assert.equal"))
+   const schools = book.getByRole('combobox', { name: 'Magic school' })
+   await schools.tap()
+   const options = page.getByRole('option')
+@@ -147,12 +147,12 @@
+     const option = page.getByRole('option', { name, exact: true })
+     await option.waitFor()
+     const box = await steady(engine, () => option.boundingBox())
+-    assert(
++    void (assert(
+       box.y >= 0 && bottom(box) <= landscape.height,
+       `${name} on screen ${JSON.stringify(box)}`,
+-    )
+-  }
+-  assert.equal(await options.count(), 5)
++    ), void globalThis[Symbol.for("goonk.mobile.completed")].push("mobile-upgrade-e2e#13-assert"))
++  }
++  void (assert.equal(await options.count(), 5), void globalThis[Symbol.for("goonk.mobile.completed")].push("mobile-upgrade-e2e#14-assert.equal"))
+   await page.keyboard.press('Escape')
+   await options.first().waitFor({ state: 'hidden' })
+   await book.getByRole('button', { name: /^Magic arrow/u }).tap()
+@@ -194,12 +194,12 @@
+   for (let cycle = 1; cycle <= 12; cycle += 1) {
+     await engine.send(recruit)
+     await animation.waitFor()
+-    assert.equal(await amount.count(), 1, `One quantity, cycle ${cycle}`)
+-    assert.equal(await animation.count(), 1, `One animation, cycle ${cycle}`)
++    void (assert.equal(await amount.count(), 1, `One quantity, cycle ${cycle}`), void globalThis[Symbol.for("goonk.mobile.completed")].push("mobile-upgrade-e2e#15-assert.equal"))
++    void (assert.equal(await animation.count(), 1, `One animation, cycle ${cycle}`), void globalThis[Symbol.for("goonk.mobile.completed")].push("mobile-upgrade-e2e#16-assert.equal"))
+     await engine.send(town)
+     await action(page, 'Build').waitFor()
+-    assert.equal(await amount.count(), 0, `Quantity removed, cycle ${cycle}`)
+-    assert.equal(await animation.count(), 0, `Animation removed, ${cycle}`)
++    void (assert.equal(await amount.count(), 0, `Quantity removed, cycle ${cycle}`), void globalThis[Symbol.for("goonk.mobile.completed")].push("mobile-upgrade-e2e#17-assert.equal"))
++    void (assert.equal(await animation.count(), 0, `Animation removed, ${cycle}`), void globalThis[Symbol.for("goonk.mobile.completed")].push("mobile-upgrade-e2e#18-assert.equal"))
+   }
+ }
+
+--- a/work/browser-tests/simulated-engine.mjs
++++ b/work/browser-tests/simulated-engine.mjs
+@@ -124,12 +124,12 @@
+         () => link.calls.length >= number,
+         () => `Call ${number} never arrived: ${JSON.stringify(expected)}`,
+       )
+-      assert.deepEqual(link.calls[checked], expected, `Call ${number}`)
++      void (assert.deepEqual(link.calls[checked], expected, `Call ${number}`), void globalThis[Symbol.for("goonk.mobile.completed")].push("simulated-engine#1-assert.deepEqual"))
+       checked = number
+     },
+     async expectSilence(reason) {
+       await deliver(null)
+-      assert.deepEqual(link.calls.slice(checked), [], reason)
++      void (assert.deepEqual(link.calls.slice(checked), [], reason), void globalThis[Symbol.for("goonk.mobile.completed")].push("simulated-engine#2-assert.deepEqual"))
+     },
+     total: () => checked,
+   }
+@@ -164,7 +164,7 @@
+     close: () => browser.close(),
+     async finish() {
+       await engine.expectSilence('Unexpected calls at the end of the journey')
+-      assert.deepEqual(errors, [], 'No error in the page')
++      void (assert.deepEqual(errors, [], 'No error in the page'), void globalThis[Symbol.for("goonk.mobile.completed")].push("simulated-engine#3-assert.deepEqual"))
+       await browser.close()
+     },
+   }
+@@ -207,8 +207,8 @@
+ }
+ export function assertSameBox(actual, expected, label) {
+   for (const side of ['x', 'y', 'width', 'height'])
+-    assert(
++    void (assert(
+       Math.abs(actual[side] - expected[side]) <= 1,
+       `${label}: ${side} moved ${JSON.stringify({ expected, actual })}`,
+-    )
+-}
++    ), void globalThis[Symbol.for("goonk.mobile.completed")].push("simulated-engine#4-assert"))
++}

@@ -546,6 +546,11 @@
   },
   "witnesses": [
     {
+      "name": "mobile-upgrade-measure",
+      "script": "measure-mobile-upgrade",
+      "sources": ["work/browser-tests/measure-mobile-upgrade.mts"]
+    },
+    {
       "name": "campaign-bonus",
       "script": "qualify-campaign-bonus",
       "sources": [
