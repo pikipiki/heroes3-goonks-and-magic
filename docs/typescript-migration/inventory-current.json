@@ -17401,6 +17401,11 @@
       "assertionTraceSha256": "d428417ab5c2bd4ba84f462a8c2107b3c54a4aeeef58e9ad70e016b180904a04"
     }
   },
+  "work/browser-tests/hosting-entry-sources.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "G2 hosting-entry, contrôle des trois modules importés et des empreintes publiées."
+  },
   "work/browser-tests/qualify-hosting-mobile.mjs": {
     "evidence": "docs/typescript-migration/g2-proofs.json (witness script); classification evidence, execution proof separate",
     "owner": "quality",

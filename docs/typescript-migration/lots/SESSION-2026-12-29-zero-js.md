@@ -1,5 +1,27 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, démarrage mobile et deuxième pilote OpenCode
+
+Sur 53228943907, le témoin JavaScript n’atteignait plus game.html.
+Il servait le bootstrap sans les trois modules désormais importés.
+Le téléchargement vérifie leur présence, la parité entre le candidat
+et la publication et les empreintes des octets reçus. Le serveur lit
+uniquement ces trois chemins et garde le mode historique à fichier unique.
+Le port local est lu une seule fois après écoute. Les assertions,
+les délais et le jeu sont inchangés. Les 18 cas Node passent, dont
+11 nouveaux contrôles. Tsc strict, lint, format, signaux et G0 vérifiés.
+Rejouer hosting-entry sur GitHub puis seulement préparer le pilote
+à quatre annotations si les huit cas et la fidélité sont validés.
+
+La preuve de rejeu sur de66817b0 fait reconnaître le commandant depuis
+31e736713. Les 258 assertions (224 Playwright et 34 Node) sont identiques
+dans les deux traces de 53228592387. Les 48 captures et 24 comparaisons
+sont identiques sur 53227553043 et les deux mesures. La branche de
+diagnostic ne doit jamais être intégrée. Deux pilotes réussis sur des
+fichiers présélectionnés, aucune reprise des grandes vagues. Les 94
+renommages du lot de migration et 1 063 originaux sont vérifiés. G0 reste
+à 432 fichiers, dont 338 tests, 50 outils, 34 sources et 10 prototypes.
+
 ## 2 janvier 2027 — P08 et P09, sons et références des tests ERA
 
 Le consommateur actif des sons de banques utilise le lecteur strict

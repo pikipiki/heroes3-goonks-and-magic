@@ -1,3 +1,4 @@
+import { hostingImports, publishedDigests } from './hosting-entry-sources.mts'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
@@ -31,12 +32,8 @@ const isolation = {
   'cache-control': 'no-store',
 }
 const publishedCss = new Map()
-const sourceDigests = new Map(
-  (await readFile(resolve(input, 'published-sources.txt'), 'utf8'))
-    .trim()
-    .split('\n')
-    .map((line) => line.split('  ').reverse()),
-)
+const sourceDigests = await publishedDigests(input)
+const modules = await hostingImports(input, sourceDigests)
 assert.equal(digest(logoBytes), sourceDigests.get('dosvcmi.png'))
 
 function withoutCacheVersion(bytes) {
@@ -75,6 +72,10 @@ async function serve(request, response) {
   }
   if (pathname === '/hosting-bootstrap.mjs')
     return send(response, 'text/javascript; charset=utf-8', bootstrap)
+  const imported = modules.get(pathname)
+  if (imported) {
+    return send(response, 'text/javascript; charset=utf-8', imported)
+  }
   if (pathname === '/dosvcmi.png') return send(response, 'image/png', logoBytes)
   if (pathname === '/game.html') {
     return send(
@@ -97,7 +98,8 @@ const server = createServer((request, response) => {
   })
 })
 await new Promise((ready) => server.listen(0, '127.0.0.1', ready))
-const origin = 'http://127.0.0.1:' + server.address().port
+const boundAddress = server.address()
+const origin = 'http://127.0.0.1:' + boundAddress.port
 
 function within(rect, viewport) {
   return (

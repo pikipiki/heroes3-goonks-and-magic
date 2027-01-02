@@ -1303,7 +1303,14 @@
     {
       "name": "hosting-entry",
       "script": "qualify-hosting-mobile",
-      "sources": ["work/browser-tests/fetch-hosting-entry.sh"]
+      "sources": [
+        "work/browser-tests/fetch-hosting-entry.sh",
+        "work/browser-tests/hosting-entry-sources.mts",
+        "generated/web/hosting-bootstrap.mjs",
+        "generated/web/hosted-game-location.mjs",
+        "generated/web/hosting-retry-state.mjs",
+        "generated/web/hosting-startup-gate.mjs"
+      ]
     },
     {
       "name": "companion-banner",

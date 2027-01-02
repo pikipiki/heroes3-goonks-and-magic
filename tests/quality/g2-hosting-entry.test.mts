@@ -12,11 +12,20 @@ import { tmpdir } from 'node:os'
 import { delimiter, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { afterEach, beforeEach, expect, it } from 'vitest'
+import {
+  hostingImports,
+  publishedDigests,
+} from '../../work/browser-tests/hosting-entry-sources.mts'
 import type { SpawnSyncReturns } from 'node:child_process'
 
 const script = fileURLToPath(
   new URL('../../work/browser-tests/fetch-hosting-entry.sh', import.meta.url),
 )
+const IMPORTS = [
+  'hosted-game-location.mjs',
+  'hosting-retry-state.mjs',
+  'hosting-startup-gate.mjs',
+]
 const publication = { databaseId: 42, headSha: 'a'.repeat(40) }
 
 const digest: (text: string) => string = (text) =>
@@ -31,9 +40,11 @@ printf '%s  index.html\\n' "$FAKE_INDEX_DIGEST" > "$2/goonk-pages-sha256.txt"`,
   git: `case "$1" in
   cat-file)
     case "$3" in
-      *:generated/web/hosting-bootstrap.mjs) [ "$FAKE_GENERATED" = 1 ] ;;
+      *:generated/web/*.mjs) [ "$FAKE_GENERATED" = 1 ] ;;
       *:web/hosting-bootstrap.mjs) [ "$FAKE_GENERATED" = 0 ] ;;
     esac ;;
+  diff)
+    if [ "\${6:-}" = "generated/web/$FAKE_CHANGED" ]; then exit 1; fi ;;
   show)
     if [ "$2" = "HEAD:generated/web/hosting-bootstrap.mjs" ] && [ "$FAKE_OTHER_BOOT" = 1 ]; then
       printf 'different bootstrap'
@@ -74,6 +85,7 @@ const fetchEntry: (
       FAKE_PUBLICATIONS: JSON.stringify([publication]),
       FAKE_INDEX_DIGEST: digest('index.html'),
       FAKE_ALTERED: '',
+      FAKE_CHANGED: '',
       FAKE_GENERATED: '0',
       FAKE_OTHER_BOOT: '0',
       ...environment,
@@ -131,10 +143,74 @@ it('follows the same logical entry in the generated directory', async () => {
   )
 
   expect(bootSource).toBe('hosting-bootstrap.mjs')
+
+  const entry = join(folder, 'entry')
+  const sources = await publishedDigests(entry)
+  const modules = await hostingImports(entry, sources)
+
+  expect([...modules.keys()]).toEqual(IMPORTS.map((name) => '/' + name))
+
+  for (const name of IMPORTS) {
+    expect(modules.get('/' + name)).toEqual(Buffer.from(name))
+  }
 })
 
 it('refuses different candidate and published bootstrap bytes', () => {
   const { status } = fetchEntry({ FAKE_GENERATED: '1', FAKE_OTHER_BOOT: '1' })
 
   expect(status).not.toBe(0)
+})
+
+it.each(IMPORTS)('rejects altered published bytes for %s', (name) => {
+  const result = fetchEntry({ FAKE_GENERATED: '1', FAKE_ALTERED: name })
+
+  expect(result.status).not.toBe(0)
+  expect(result.stdout).toContain(name + ': FAILED')
+})
+
+it.each(IMPORTS)('rejects a divergent candidate for %s', (name) => {
+  const result = fetchEntry({ FAKE_GENERATED: '1', FAKE_CHANGED: name })
+
+  expect(result.status).not.toBe(0)
+})
+
+it('rejects an incomplete set and changes after verification', async () => {
+  const result = fetchEntry({ FAKE_GENERATED: '1' })
+  const entry = join(folder, 'entry')
+  const sources = await publishedDigests(entry)
+  const name = 'hosted-game-location.mjs'
+
+  expect(result.status).toBe(0)
+
+  await writeFile(join(entry, name), 'changed')
+
+  await expect(hostingImports(entry, sources)).rejects.toThrow(
+    'Changed published module',
+  )
+
+  sources.delete(name)
+
+  await expect(hostingImports(entry, sources)).rejects.toThrow(
+    'Missing published module',
+  )
+})
+
+it('keeps the previous single-file entry isolated', async () => {
+  const result = fetchEntry()
+  const entry = join(folder, 'entry')
+  const sources = await publishedDigests(entry)
+  const modules = await hostingImports(entry, sources)
+
+  expect(result.status).toBe(0)
+  expect(modules.size).toBe(0)
+})
+
+it.each([
+  'invalid',
+  digest('file') + '  file  second',
+  [digest('file') + '  file', digest('file') + '  file'].join('\n'),
+])('rejects malformed or duplicate published sources %s', async (line) => {
+  await writeFile(join(folder, 'published-sources.txt'), line)
+
+  await expect(publishedDigests(folder)).rejects.toThrow()
 })

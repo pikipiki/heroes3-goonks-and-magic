@@ -24,7 +24,15 @@ candidate_boot="$(boot_path HEAD)"
 git show "$revision:$published_boot" > "$proof/published-bootstrap.mjs"
 git show "HEAD:$candidate_boot" > "$proof/candidate-bootstrap.mjs"
 cmp "$proof/published-bootstrap.mjs" "$proof/candidate-bootstrap.mjs"
-for file in index.html hosting-bootstrap.mjs dosvcmi.png; do
+imports=()
+if [[ "$published_boot" == generated/* ]]; then
+  imports=(hosted-game-location.mjs hosting-retry-state.mjs hosting-startup-gate.mjs)
+  for file in "${imports[@]}"; do
+    git diff --exit-code "$revision" HEAD -- "generated/web/$file"
+    git cat-file -e "HEAD:generated/web/$file"
+  done
+fi
+for file in index.html hosting-bootstrap.mjs dosvcmi.png "${imports[@]}"; do
   curl --proto '=https' --fail --silent --show-error --max-time 30 --output "$entry/$file" "$base/$file?revision=$revision"
 done
 record_source() {
@@ -32,6 +40,9 @@ record_source() {
 }
 {
   record_source "$published_boot" hosting-bootstrap.mjs
+  for file in "${imports[@]}"; do
+    record_source "generated/web/$file" "$file"
+  done
   record_source work/vcmi-wasm/lib/html5/dosvcmi.png dosvcmi.png
 } > "$entry/published-sources.txt"
 (
