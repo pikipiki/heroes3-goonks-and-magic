@@ -63,12 +63,13 @@ export function isFixedWaitRuleNew(base) {
     base,
     '--',
     'tests/quality/no-fixed-test-wait.mjs',
+    'tests/quality/no-fixed-test-wait.mts',
   ]).trim()
 }
 const nativeVisibilityRuleFiles = new Map([
   ['tests/quality/no-hidden-native-ui.mts', 'goonk/no-hidden-native-ui'],
   [
-    'tests/quality/no-hidden-native-markup.mjs',
+    'tests/quality/no-hidden-native-markup.mts',
     'goonk/no-hidden-native-markup',
   ],
   [

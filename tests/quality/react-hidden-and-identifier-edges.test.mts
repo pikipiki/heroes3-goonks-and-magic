@@ -1,7 +1,7 @@
 import { Linter } from 'eslint'
 import { expect, it } from 'vitest'
 import type { Rule } from 'eslint'
-import reactUiRule from './no-hidden-react-ui.mjs'
+import reactUiRule from './no-hidden-react-ui.mts'
 import { restrictIdentifier } from './restrict-identifier.mts'
 
 function check(

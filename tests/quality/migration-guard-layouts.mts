@@ -2,6 +2,7 @@ import {
   importScannerLayout,
   lockedImportScanner,
 } from './migration-import-scanner.mts'
+import { lockedRule, ruleLayout } from './migration-eslint-rules.mts'
 import { testSections } from './migration-test-sections.mts'
 import {
   concealmentLayout,
@@ -284,7 +285,8 @@ export function guardedSourceLayout(
 ): string {
   const scanner = importScannerLayout(initial, target)
   const sections = testSections(scanner, target, after)
-  const styles = concealmentLayout(sections, target)
+  const rules = ruleLayout(sections, target)
+  const styles = concealmentLayout(rules, target)
   const report = visualVerdictLayout(styles, target)
   const classic = karmicReadLayout(report, target, after)
   const fixture = gameFixtureLayout(classic, target, after)
@@ -303,6 +305,7 @@ export function guardedSourceLayout(
 export function lockedLayout(target: string): boolean {
   return (
     lockedImportScanner(target) ||
+    lockedRule(target) ||
     lockedConcealment(target) ||
     lockedVisualLayout(target) ||
     lockedGameFixture(target) ||

@@ -3,7 +3,7 @@ import { isHiddenDeclaration, isHiddenStyleText } from './dom-visibility.mjs'
 
 import type { Rule, Scope } from 'eslint'
 import type { Expression, MemberExpression, Node } from 'estree'
-import type { ReadStaticMarkup as ReadStatic } from './no-hidden-native-markup.mjs'
+import type { ReadStaticMarkup as ReadStatic } from './no-hidden-native-markup.types.mts'
 import type { Report, StyleName } from './no-hidden-native-ui.types.mts'
 
 export default {

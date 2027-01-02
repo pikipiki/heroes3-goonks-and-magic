@@ -1,6 +1,6 @@
 import { Linter } from 'eslint'
 import { expect, it } from 'vitest'
-import noFixedTestWait from './no-fixed-test-wait.mjs'
+import noFixedTestWait from './no-fixed-test-wait.mts'
 import { restrictIdentifier } from './restrict-identifier.mts'
 import type { Rule } from 'eslint'
 

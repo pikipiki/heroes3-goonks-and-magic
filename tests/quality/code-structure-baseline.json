@@ -1164,5 +1164,11 @@
   "tests/quality/visual/planner.mts id-length": 7,
   "tests/quality/visual/planner.mts no-restricted-syntax": 1,
   "tests/quality/visual/planner.mts func-style": 1,
-  "tests/quality/visual/planner.mts id-denylist": 4
+  "tests/quality/visual/planner.mts id-denylist": 4,
+  "tests/quality/no-hidden-native-markup.mts goonk/namedFunctions": 3,
+  "tests/quality/no-hidden-native-markup.mts func-style": 2,
+  "tests/quality/no-hidden-react-ui.mts goonk/namedFunctions": 6,
+  "tests/quality/no-hidden-react-ui.mts func-style": 3,
+  "tests/quality/no-fixed-test-wait.mts goonk/namedFunctions": 2,
+  "tests/quality/no-fixed-test-wait.mts func-style": 1
 }

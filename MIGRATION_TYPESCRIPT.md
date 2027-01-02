@@ -4,6 +4,39 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, trois règles ESLint et tests Git
+
+37 conversions reconnues depuis main 6eacc4de6. Restent 349 fichiers
+dans le relais (271 tests, 34 outils, 34 sources et 10 prototypes),
+386 sur main. Aucun changement dans les 1 063 originaux gelés.
+
+Les deux règles de masquage et celle des attentes fixes sont en TypeScript.
+Comparaison des traces avant et après sur 114 tests et 118 assertions
+pour le HTML, 55 et 55 pour React, 18 et 18 pour les attentes. Certains
+tests sont communs. Les 112 cas HTML initiaux sont conservés, deux cas
+ajoutés sur le JavaScript avant conversion. Contrat JSX explicite dans
+le compilateur virtuel. Aucun nouveau seuil ni suppression d’assertion.
+
+21 fichiers contrôlés en TypeScript strict. 157 tests Node verts ensemble,
+couverture V8 complète des cinq modules ciblés. Les dépôts de test du hook
+partagent désormais la liste de dépendances des vérifications. Cinq tests
+du hook et neuf tests des contrôles Git réussis.
+
+Avec les deux dépendances ci-dessous, le test isolé de recomposition
+passe les 19 cas avec les quatre seuils c8 à 100 %.
+Le workflow de diagnostic tooling-native-measures ne copie que les .mjs
+dans son dossier de recomposition alors que child-merge importe aussi
+anonymous-coverage.mts et eslint-config-alias.mts. Workflow inchangé.
+Conserver la référence Storybook historique et son empreinte stricte.
+
+Le pilote OpenCode hors ligne a reproduit la saturation au quatrième
+échange en recopiant tout le fichier. Sur la même version, trois extraits
+ont permis sept échanges avec le même plafond et une écriture protégée
+refusée. Réponses simulées. Les dix cas complexes restent à 0/10.
+Aucun envoi supplémentaire. Continuer les contrats partagés et les
+finitions ciblées, sans rouvrir les grandes vagues. Prochaine qualification
+groupée, aucune publication de ces 37 conversions à ce stade.
+
 ## 2 janvier 2027 — P08 et P09, inspection et planification visuelles
 
 34 conversions vérifiées depuis main 6eacc4de6. Restent 352 fichiers dans

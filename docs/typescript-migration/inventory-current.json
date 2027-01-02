@@ -13867,23 +13867,44 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/no-fixed-test-wait.mjs": {
+  "tests/quality/no-fixed-test-wait.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/eslint.config.mjs:6 (import); classification evidence, execution proof separate",
+    "evidence": "Vitest, 18 cas et 18 assertions identiques. Couverture V8 complète.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/no-fixed-test-wait.mjs",
+    "guardedReplay": {
+      "originalSha256": "e3d021f3edfd8564912c169dd1c9ae5d527c36228daaeee8bee34f5236a76b12",
+      "candidateSha256": "b7ac160873c9e14b6368c52947294432626ca782f97f89ba525aa1fe4683f771",
+      "tests": 18,
+      "assertionTraceSha256": "b971adff3430f2456997110ac8baa5555ed4a40bcefc45501d81d2dc6fa89a8e"
+    }
   },
-  "tests/quality/no-hidden-native-markup.mjs": {
+  "tests/quality/no-hidden-native-markup.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/eslint.config.mjs:2 (import); tests/quality/no-hidden-native-markup.test.mjs:3 (import); classification evidence, execution proof separate",
+    "evidence": "Vitest, 114 cas et 118 assertions identiques. Couverture V8 complète.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/no-hidden-native-markup.mjs",
+    "guardedReplay": {
+      "originalSha256": "b23f7a41020b65228001ca55903a9ea74933fd18b0f7f904fe31f2d5c7892b10",
+      "candidateSha256": "e577a6bf5926e1bd2eaf7838600792a62775ecab4f79c5218ef29c718cc4856c",
+      "tests": 114,
+      "assertionTraceSha256": "d4eeeac02f96b9c0637e576a503e4d49c63675856edbcccaf8e4786876f0cae2"
+    }
   },
-  "tests/quality/no-hidden-react-ui.mjs": {
+  "tests/quality/no-hidden-react-ui.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/eslint.config.mjs:5 (import); classification evidence, execution proof separate",
+    "evidence": "Vitest, 55 cas et 55 assertions identiques. Couverture V8 complète.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/no-hidden-react-ui.mjs",
+    "guardedReplay": {
+      "originalSha256": "c1d396da16cdc3e73298a1da11ef506dc4f4bf97acbf2d71a8dc61e7a2b106df",
+      "candidateSha256": "75576ce598f920727a0cb6a99c0da7bda38f141c2b192087211a6ee5f6c61512",
+      "tests": 55,
+      "assertionTraceSha256": "3c6df130c946f7bace52de06d36afd283d77eb219fd0793d9ddc9e36a3d65dd9"
+    }
   },
   "tests/quality/offline-release-fixtures.mts": {
     "evidence": "tests/quality/offline-release-refresh.test.mjs:8 (import); tests/quality/offline-release-watch.test.mjs:7 (import); classification evidence, execution proof separate",
@@ -21238,6 +21259,17 @@
     "control": "native",
     "owner": "quality",
     "evidence": "Transfert des chemins et des preuves vérifié sur les lots P08/P09."
+  },
+  "tests/quality/migration-eslint-rules.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "vitest",
+    "evidence": "Vérifie par empreinte et comparaison syntaxique les gardes des trois règles ESLint."
+  },
+  "tests/quality/migration-eslint-rules.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Trois tests de fidélité des règles de masquage et des attentes fixes."
   },
   "tests/quality/migration-concealment.mts": {
     "role": "active_tool",

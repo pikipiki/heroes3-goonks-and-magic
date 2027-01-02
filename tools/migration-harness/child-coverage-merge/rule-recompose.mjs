@@ -10,24 +10,24 @@ import { ensure,bytes,sha256,hashFile,readJson,record,exactKeys,hashValid,canoni
 
 export const RULE_TARGETS=Object.freeze([
   'tests/quality/dom-visibility.mjs',
-  'tests/quality/no-hidden-native-markup.mjs',
+  'tests/quality/no-hidden-native-markup.mts',
   'tests/quality/no-hidden-native-template.mts',
   'tests/quality/no-hidden-native-ui.mts',
-  'tests/quality/no-hidden-react-ui.mjs',
+  'tests/quality/no-hidden-react-ui.mts',
   'tests/quality/restrict-identifier.mts',
   'tests/quality/test-interaction-policy.mjs',
-  'tests/quality/visual/report.mjs',
+  'tests/quality/visual/report.mts',
   'tests/quality/visual/tooling-graph.mts',
   'work/browser-tests/stable-capture.mjs',
-  'tests/quality/visual/workspace.mjs',
+  'tests/quality/visual/workspace.mts',
   'tests/quality/.storybook/main.mjs',
   'tests/quality/visual/duplicates.mts',
   'tests/quality/visual/matrix-plan.mjs',
-  'tests/quality/visual/inspect.mjs',
-  'tests/quality/visual/ci-impact.mjs',
+  'tests/quality/visual/inspect.mts',
+  'tests/quality/visual/ci-impact.mts',
   'tools/migration-harness/child-coverage-merge/anonymous-coverage.mts',
   'tools/migration-harness/child-coverage-merge/eslint-config-alias.mts',
-  'tests/quality/visual/planner.mjs',
+  'tests/quality/visual/planner.mts',
 ])
 const metrics=['lines','statements','functions','branches']
 const git=(root,args)=>execFileSync('git',['-C',root,...args],{maxBuffer:1024*1024})

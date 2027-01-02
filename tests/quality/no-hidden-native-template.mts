@@ -1,10 +1,10 @@
 import {
   containsHiddenMarkup,
   createNativeMarkupRule,
-} from './no-hidden-native-markup.mjs'
+} from './no-hidden-native-markup.mts'
 
 import type { Expression, Node } from 'estree'
-import type { ReadStaticMarkup } from './no-hidden-native-markup.mjs'
+import type { ReadStaticMarkup } from './no-hidden-native-markup.types.mts'
 
 function branches(expression: Node): Expression[] {
   if (expression.type === 'ConditionalExpression') {

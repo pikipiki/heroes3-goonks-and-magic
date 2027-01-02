@@ -5,8 +5,7 @@ const QUALITY = 'tests/quality'
 const NODE_MODULES = 'node_modules'
 const REQUIRED_VALUE = 'src/browser/required-value.mts'
 
-export const LINT_FIXTURE_SOURCES = [
-  'git-quality.mjs',
+export const MIGRATION_FIXTURE_SOURCES = [
   'migration-renames.mts',
   'migration-storage-captures.mts',
   'migration-replay-scope.mts',
@@ -34,6 +33,19 @@ export const LINT_FIXTURE_SOURCES = [
   'check-erased-module.mts',
   'executable-module-tree.mts',
   'rewrite-migration-imports.mts',
+  'migration-concealment.mts',
+  'migration-eslint-rules.mts',
+  'migration-import-scanner.mts',
+  'migration-journey-layout.mts',
+  'migration-test-sections.mts',
+  'migration-visual-planning.mts',
+  'migration-visual-verdict.mts',
+  'player-journey-titles.mts',
+]
+
+export const LINT_FIXTURE_SOURCES = [
+  'git-quality.mjs',
+  ...MIGRATION_FIXTURE_SOURCES,
   'eslint.config.mjs',
   'typed-function-length.mts',
   'dom-visibility.mjs',
@@ -42,13 +54,15 @@ export const LINT_FIXTURE_SOURCES = [
   'require-image-alt.mts',
   'no-click-only-static-control.mts',
   'icon-button-name.mts',
-  'no-hidden-native-markup.mjs',
-  'no-hidden-native-markup.d.mts',
+  'no-hidden-native-markup.mts',
+  'no-hidden-native-markup.types.mts',
   'no-hidden-native-template.mts',
   'no-hidden-native-ui.mts',
   'no-hidden-native-ui.types.mts',
-  'no-hidden-react-ui.mjs',
-  'no-fixed-test-wait.mjs',
+  'no-hidden-react-ui.mts',
+  'no-hidden-react-ui.types.mts',
+  'estree-jsx.d.mts',
+  'no-fixed-test-wait.mts',
   'no-set-timeout.mts',
   'no-use-effect.mts',
   'test-interaction-policy.mjs',

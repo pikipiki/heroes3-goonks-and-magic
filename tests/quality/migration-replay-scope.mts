@@ -56,6 +56,9 @@ export function acceptsReplay(role: string, original: string): boolean {
     original === 'tests/quality/check-format.mjs' ||
     original === 'tests/quality/script-concealment.mjs' ||
     original === 'tests/quality/concealment-review.mjs' ||
+    original === 'tests/quality/no-fixed-test-wait.mjs' ||
+    original === 'tests/quality/no-hidden-react-ui.mjs' ||
+    original === 'tests/quality/no-hidden-native-markup.mjs' ||
     original === 'tests/quality/dom-concealment.mjs' ||
     original === 'tests/quality/baseline.mjs' ||
     original === 'tests/quality/visual/planner.mjs' ||

@@ -904,5 +904,10 @@
   "tests/quality/player-journeys-fixtures.mts goonk/constantNames": 5,
   "tests/quality/player-journeys-fixtures.mts curly": 14,
   "tests/quality/visual/inspect.mts curly": 8,
-  "tests/quality/visual/planner.mts curly": 7
+  "tests/quality/visual/planner.mts curly": 7,
+  "tests/quality/no-hidden-native-markup.mts goonk/constantNames": 1,
+  "tests/quality/no-hidden-native-markup.mts curly": 5,
+  "tests/quality/no-hidden-react-ui.mts curly": 8,
+  "tests/quality/no-fixed-test-wait.mts goonk/constantNames": 1,
+  "tests/quality/no-fixed-test-wait.mts curly": 1
 }

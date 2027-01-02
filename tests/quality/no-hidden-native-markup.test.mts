@@ -1,6 +1,6 @@
 import { Linter } from 'eslint'
 import { expect, it } from 'vitest'
-import noHiddenNativeMarkup from './no-hidden-native-markup.mjs'
+import noHiddenNativeMarkup from './no-hidden-native-markup.mts'
 
 const linter = new Linter()
 const ruleId = 'goonk/no-hidden-native-markup'
@@ -49,6 +49,8 @@ it.each([
   'panel.setHTML()',
   'const inspect = renderMarkup; inspect(panel, "<p hidden></p>")',
   'import {inspect as renderMarkup} from "./report.mjs"; renderMarkup(panel, "<p hidden></p>")',
+  'panel[property] = "<aside hidden></aside>"',
+  'import {"renderMarkup" as output} from "./report.mjs"; output(panel, "<p hidden></p>")',
   'import report from "./report.mjs"; report(panel, "<p hidden></p>")',
   'const output = () => "<p hidden></p>"; output()',
   'const first = second; const second = first; first(panel, "<p hidden></p>")',

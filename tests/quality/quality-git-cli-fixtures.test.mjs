@@ -256,7 +256,7 @@ function lintBaseline(root, policyExists, files, entries = {}) {
   if (policyExists)
     paths.push(
       quality + 'test-interaction-policy.mjs',
-      quality + 'no-fixed-test-wait.mjs',
+      quality + 'no-fixed-test-wait.mts',
     )
 
   for (const [file, contents] of Object.entries(files)) {
