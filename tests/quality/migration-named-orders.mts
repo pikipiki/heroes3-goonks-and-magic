@@ -6,10 +6,15 @@ import { orderCodes } from '../../src/browser/engine/order-codes.mts'
 import type { Node, NumericLiteral } from 'typescript'
 
 const BATTLE_REPLAY = 'work/browser-tests/battle-replay-native-e2e.mts'
+const QUICK_BATTLE = 'work/browser-tests/quick-battle-steps.mts'
 const LOCKED_SOURCES = new Map([
   [
+    QUICK_BATTLE,
+    'a91afbf2a88301b1438afe1c53ce8e20de28b878f97cd5f71c9142c7ee6bf5a2',
+  ],
+  [
     BATTLE_REPLAY,
-    'a1beaaf7e82fea60747ec7418bae3eed616920f20c3e6338f6d2b8174c52cb87',
+    '3ce5b345d41ac56a3d2eca1014e41ea92c290c772ee1d41f210497825b34f492',
   ],
   [
     'work/browser-tests/henchman-banner-transfer.mts',
@@ -77,7 +82,8 @@ export function namedOrderDraft(
   const argumentsFound: NumericLiteral[] = []
 
   function visit(node: Node): void {
-    const argument = orderArgument(node, target === BATTLE_REPLAY)
+    const gameCommand = target === BATTLE_REPLAY || target === QUICK_BATTLE
+    const argument = orderArgument(node, gameCommand)
     if (argument) {
       argumentsFound.push(argument)
     }

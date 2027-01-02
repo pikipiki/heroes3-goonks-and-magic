@@ -94,3 +94,26 @@ test('keeps game methods outside the exact replay fixture unchanged', () => {
   expect(namedOrderDraft(unrelated, target)).toBe(unrelated)
   expect(guardedMigrationDifference(unrelated, changed, target)).toBeDefined()
 })
+
+test('names the three quick battle orders and preserves their arguments', () => {
+  const target = 'work/browser-tests/quick-battle-steps.mts'
+  const original = readFileSync(
+    new URL('./fixtures/quick-battle-a91afbf2.txt', import.meta.url),
+    'utf8',
+  )
+  const revised = original.replace('game.command(29, 3)', 'game.command(29, 4)')
+  const draft = namedOrderDraft(original, target)
+  const moved = draft.replace('useCheat, 3', 'useCheat, 4')
+  const changed = draft.replace('centerOnHero', 'moveHero')
+
+  expect(orderCodes.useCheat).toBe(29)
+  expect(orderCodes.centerOnHero).toBe(6)
+  expect(orderCodes.moveHero).toBe(2)
+  expect(draft).toContain('game.command(orderCodes.useCheat, 3)')
+  expect(draft).toContain('game.command(orderCodes.centerOnHero)')
+  expect(draft).toContain('game.command(orderCodes.moveHero)')
+  expect(namedOrderDraft(revised, target)).toBe(revised)
+  expect(guardedMigrationDifference(original, draft, target)).toBeUndefined()
+  expect(guardedMigrationDifference(original, moved, target)).toBeDefined()
+  expect(guardedMigrationDifference(original, changed, target)).toBeDefined()
+})

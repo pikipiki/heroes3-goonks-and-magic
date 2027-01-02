@@ -5,7 +5,7 @@ import {
   openQuickBattles,
   result,
   startLocalGame,
-} from './quick-battle-steps.mjs'
+} from './quick-battle-steps.mts'
 import type { QuickGame } from './quick-battle-steps.types.mts'
 
 const kind = process.env.TEST_BROWSER || 'chromium'

@@ -1,5 +1,42 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08 et P09, contrats de combat et vérification des 18 ports
+
+Le lot en préparation contient 18 conversions depuis main 6eacc4de6.
+Le registre vérifie les 18 renommages à partir de cette révision, y compris
+les empreintes des consommateurs après changement d’import. Restent 368
+fichiers dans le relais (274 tests, 50 outils, 34 sources, 10 prototypes)
+et 386 publiés. Inventaire réconcilié, 1 063 fichiers gelés intacts.
+Conserver ce lot hors de main jusqu’au cycle de qualification groupé.
+
+Le module des combats rapides remplace aussi sa déclaration provisoire.
+Les contrats partagés et les noms d’ordres moteur ont permis de réduire
+les 17 diagnostics à un. Une annotation DeepSeek sans correction a suffi.
+OpenCode a appliqué cette proposition dans un dossier isolé. Le harnais
+garde la responsabilité des contrôles. Six finitions ciblées réussies
+sur six à ce stade. Le pilote complexe reste à zéro sur dix.
+Aucun autre envoi en attente pour la migration. Ne pas rouvrir les vagues.
+
+La preuve JavaScript 53288956908 et les deux parcours rejoués dans la
+tâche 165069302895 de 53301755728 concordent (16 et 8 assertions, dont
+sept dans le module). Journaux avant et après identiques. Chromium sur
+GitHub uniquement. Les branches de mesure ne doivent jamais être fusionnées.
+La tâche globale G2 reste distincte de ces mesures. Sur le diagnostic
+WoG précédent, 107 preuves étaient périmées et 78 absentes. Valider
+l’ensemble lors du cycle complet. Dernier Safari publié 53284769211.
+
+Six fichiers sans erreur TypeScript en contrôle ciblé. Dix suites Node
+et 255 tests réussis, dont 16 sur les ordres. Le module de préparation
+des ordres atteint 100 % V8 (42 instructions, 34 branches, 3 fonctions).
+
+Suite, poursuivre les contrats partagés. Les trois suites Node du rapport
+visuel passent sur l’original (20 tests). Le brouillon local pour report
+réduit les diagnostics de 30 à un, accès indexé à la dernière erreur.
+Le verdict comporte aussi un ternaire imbriqué interdit. Vérifier la
+fidélité avant intégration, sans ajouter de suppression. Les six outils
+ont été mesurés avec le compilateur seul après saturation mémoire lors
+du tri combiné. Garder les contrôles finaux complets, en série.
+
 ## 2 janvier 2027 — P08 et P09, trois scénarios classiques WoG
 
 Le relais compte 369 fichiers JavaScript actifs ou prototypes à migrer

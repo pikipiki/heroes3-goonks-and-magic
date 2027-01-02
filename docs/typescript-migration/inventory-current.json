@@ -16396,13 +16396,13 @@
     "role": "active_test"
   },
   "work/browser-tests/battle-replay-native-e2e.mts": {
-    "evidence": "GitHub Actions 53288956908, 1 parcours et 16 assertions réussies dans le même ordre avant et après conversion. battle-replay-native-e2e.",
+    "evidence": "GitHub Actions 53288956908 et 53301755728, 1 parcours et 16 assertions réussies dans le même ordre avant et après conversion. battle-replay-native-e2e.",
     "owner": "quality",
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/battle-replay-native-e2e.mjs",
     "guardedReplay": {
       "originalSha256": "a1beaaf7e82fea60747ec7418bae3eed616920f20c3e6338f6d2b8174c52cb87",
-      "candidateSha256": "43b28a23fe4d083f0fb70f759a00e18882011de161303afa0ce230f9bafdc83c",
+      "candidateSha256": "2bf2040769f4f62368662dcc313045df26e15eabdf6d9a113366bdf47b4c591a",
       "tests": 1,
       "assertionTraceSha256": "a06edc4f0730041b9f175e3e8523decaf99b812bc022e7ae0c1d1fa6bca92ad8"
     }
@@ -16782,13 +16782,13 @@
     "role": "removed"
   },
   "work/browser-tests/leave-after-battle-native-e2e.mts": {
-    "evidence": "GitHub Actions 53288956908, 1 parcours et 8 assertions réussies dans le même ordre avant et après conversion. leave-after-battle-native-e2e.",
+    "evidence": "GitHub Actions 53288956908 et 53301755728, 1 parcours et 8 assertions réussies dans le même ordre avant et après conversion. leave-after-battle-native-e2e.",
     "owner": "quality",
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/leave-after-battle-native-e2e.mjs",
     "guardedReplay": {
       "originalSha256": "3f9c2d03f6b81a8f2026438580dcd1804c26711e3cb96384b855c2e466120285",
-      "candidateSha256": "81703474b8de0e4d67a988f0de2db5fb6b2d3a8bcfe4ea52b4586d9daa1eb1ce",
+      "candidateSha256": "4de321331b32ece712c5e4aa98ab2b1abf62c4c62c4edd8e0f6b8e122f92abcc",
       "tests": 1,
       "assertionTraceSha256": "c5e5715eee8db441d3be38088e8c0f06ca05265c44f1df07c91e390988e92574"
     }
@@ -17599,10 +17599,17 @@
       "assertionTraceSha256": "9f2f7ccea4dc21be6c7f3e4749a2f5e9796a6db467ac0aed64e06db6e1d957c5"
     }
   },
-  "work/browser-tests/quick-battle-steps.mjs": {
-    "evidence": "work/browser-tests/battle-replay-native-e2e.mts (import); classification evidence, execution proof separate",
+  "work/browser-tests/quick-battle-steps.mts": {
+    "evidence": "GitHub Actions 53301755728, 2 parcours et 24 assertions réussies dans le même ordre avant et après conversion. battle-replay-native-e2e, leave-after-battle-native-e2e.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/quick-battle-steps.mjs",
+    "guardedReplay": {
+      "originalSha256": "a91afbf2a88301b1438afe1c53ce8e20de28b878f97cd5f71c9142c7ee6bf5a2",
+      "candidateSha256": "df91ff45caaaa47a4cd7cf18e70bfd96a5da72440536fc8efa68769e41e6f198",
+      "tests": 2,
+      "assertionTraceSha256": "86eaa8109d649abe69d336255bf62bec54db4be3927d9e8ceac388652077b155"
+    }
   },
   "work/browser-tests/random-map-towns-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
@@ -29245,7 +29252,7 @@
   "tests/quality/migration-named-orders.test.mts": {
     "role": "active_test",
     "owner": "quality",
-    "evidence": "Vitest, 12 cas de préparation et de fidélité des ordres WoG."
+    "evidence": "Vitest, 16 cas de préparation et de fidélité des ordres WoG et des combats rapides."
   },
   "work/browser-tests/commander-recruitment-action.mts": {
     "role": "active_test",
