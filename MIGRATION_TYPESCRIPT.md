@@ -4,6 +4,62 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, pilote sur dix fichiers complexes
+
+Aucun port accepté sur dix. Les 372 fichiers du relais et les 386 sur
+main restent inchangés. Le point précédent donne les preuves du lot
+multijoueur et de Safari. Ne pas publier les brouillons du pilote.
+
+Huit suites Node et deux outils de couverture sont répartis en cinq
+binômes. Avant envoi, 93 tests réussis, 15 ignorés sous conditions
+existantes et 3 487 assertions relevées. Les dix témoins négatifs sont
+refusés. Aucun navigateur local. Le transport privé permet des propositions
+JSON mais refuse les appels directs aux outils. Le pilote choisit les
+dépendances, les consommateurs et les contrôles. OpenCode lit les copies
+isolées et applique les modifications proposées par DeepSeek. Le pilote
+exécute le compilateur TypeScript strict et ESLint puis fournit les erreurs
+à la correction. Aucune conclusion sur un agent entièrement autonome.
+
+La demande de fichiers complets a donné trois refus et deux troncatures.
+La réflexion a consommé 62 266 puis 65 536 des 65 536 jetons disponibles.
+Les deux corrections par extraits ont produit cinq réponses complètes
+chacune. 69 extraits sur 70 puis 83 sur 83 appliqués en isolation.
+Deux contrats compilent isolément. Seul child-merge.types.mts est utilisé
+par le module et son test. Le contrat de prepare-cli-subset reste inutilisé.
+
+Diagnostics TypeScript sur le même projet virtuel avec les dépendances
+de la CI, avant tout filtrage de fidélité. Chaque ligne donne le nombre
+initial, la première correction puis la dernière.
+
+| Fichier | Initial | C1 | C2 |
+| --- | ---: | ---: | ---: |
+| era-bridge-crexpbon.test | 56 | 28 | 28 |
+| era-bridge-objects.test | 115 | 101 | 103 |
+| era-conflux-source.test | 26 | 15 | 12 |
+| era-native-proof-index.test | 65 | 48 | 47 |
+| era-reviewed-dragons-import.test | 30 | 26 | 20 |
+| era-third-upgrade-costs.test | 34 | 32 | 26 |
+| child-merge.test | 89 | 66 | 63 |
+| global-cli-merge.test | 98 | 105 | 48 |
+| child-merge | 63 | 112 | 49 |
+| prepare-cli-subset | 47 | 11 | 11 |
+| Total | 623 | 544 | 407 |
+
+Au dernier contrôle, huit fichiers franchissent la fidélité mais échouent
+au typage et au lint. Les deux autres échouent sur une instruction vide
+ajoutée au formatage de Conflux et une fonction fléchée modifiée dans les
+coûts d’amélioration. Aucune exécution de candidat refusé. Même sans les
+annotations, neuf originaux formatés dépassent une limite de longueur et
+le dixième échoue à la fidélité. Aucun seuil ni test modifié.
+
+Les deux corrections sont épuisées. Mettre ces dix fichiers de côté.
+Avant un nouveau lot, vérifier le formatage seul et les contrats des
+producteurs, dont maskBytes dans convertObjectTemplate. Reproduire le
+lien des dépendances de tooling-native-measures pour résoudre vitest/node
+et ast-v8-to-istanbul. Typer explicitement la variable de fonction
+d’assertion ensure pour éviter TS2775 et vérifier aussi ses consommateurs.
+Garder les grandes vagues suspendues. Aucun changement de workflow.
+
 ## 2 janvier 2027 — P08 et P09, deuxième passage multijoueur
 
 Sur main, Pages 53281322023 reste verte à 6eacc4de6. Safari distant
