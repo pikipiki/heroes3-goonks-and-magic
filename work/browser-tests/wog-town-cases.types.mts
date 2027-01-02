@@ -1,3 +1,5 @@
+import type { AdventureResources } from './wog-adventure.types.mts'
+import type { Improvement } from '../../src/browser/town-building-model.mts'
 import type { Page } from 'playwright-core'
 
 interface AdventureControls {
@@ -102,4 +104,33 @@ export interface SiegeScenario {
     previous: number,
   ): Promise<unknown>
   report: { scenarios: { catapult: SiegeUnit; shotsAfter: number }[] }
+}
+
+export interface CastleBuilding {
+  readonly id: number
+  readonly improvement?: Improvement & { readonly cost: AdventureResources }
+}
+
+export interface CastleProjection extends TownProjection {
+  readonly weeklyRecruitsReady?: boolean
+  readonly buildings?: readonly CastleBuilding[]
+}
+
+interface CastleTown {
+  readonly weeklyRecruits: readonly [
+    { growth: number },
+    ...{ growth: number }[],
+  ]
+}
+
+export interface CastleScenario extends AdventureControls {
+  boot(options: AdventureOptions): Promise<unknown>
+  state(): Promise<{
+    buildings: readonly CastleBuilding[]
+    resources: AdventureResources
+    towns: readonly [CastleTown, ...CastleTown[]]
+  }>
+  report: {
+    scenarios: { townIncomeIncrease: number; dwellingGrowthIncrease: number }[]
+  }
 }

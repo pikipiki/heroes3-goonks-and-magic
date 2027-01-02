@@ -117,3 +117,52 @@ test('names the three quick battle orders and preserves their arguments', () => 
   expect(guardedMigrationDifference(original, moved, target)).toBeDefined()
   expect(guardedMigrationDifference(original, changed, target)).toBeDefined()
 })
+
+test('keeps castle values, guards and engine order arguments bound to the fixture', () => {
+  const target = 'work/browser-tests/wog-castle-upgrade-cases.mts'
+  const original = readFileSync(
+    new URL('./fixtures/castle-upgrade-c2747bda.txt', import.meta.url),
+    'utf8',
+  )
+  const draft = namedOrderDraft(original, target)
+  const revised = original.replace('5000', '4999')
+  const missing = draft.replace('improvement(hall)', 'hall.improvement')
+  const amount = draft.replace('5000', '4999')
+  const building = draft.replace(
+    'orderCodes.improveBuilding, 12',
+    'orderCodes.improveBuilding, 37',
+  )
+
+  expect(draft).toContain('improvement(dwelling)')
+  expect(namedOrderDraft(revised, target)).not.toContain('required(')
+  expect(guardedMigrationDifference(original, draft, target)).toBeUndefined()
+  expect(guardedMigrationDifference(original, missing, target)).toBeDefined()
+  expect(guardedMigrationDifference(original, amount, target)).toBeDefined()
+  expect(guardedMigrationDifference(original, building, target)).toBeDefined()
+})
+
+test('passes only the original confirmation number into the calendar dialog', () => {
+  const target = 'work/browser-tests/wog-monster-weeks-cases.mts'
+  const original = readFileSync(
+    new URL('./fixtures/monster-weeks-ee24efa8.txt', import.meta.url),
+    'utf8',
+  )
+  const draft = namedOrderDraft(original, target)
+  const revised = original.replace('Command(1,', 'Command(0,')
+  const wrongOrder = draft.replace('orderCodes.confirm', 'orderCodes.cancel')
+  const wrongFrame = draft.replace(
+    "frame.mode === 'dialog'",
+    "frame.mode === 'map'",
+  )
+  const changed = draft.replace('assert.ok(stock)', '')
+
+  expect(orderCodes.confirm).toBe(1)
+  expect(draft).toContain(
+    'engine._vcmiMobileCommand(confirmOrder, 0, 0, 0, 0, 0)',
+  )
+  expect(namedOrderDraft(revised, target)).not.toContain('confirmOrder')
+  expect(guardedMigrationDifference(original, draft, target)).toBeUndefined()
+  expect(guardedMigrationDifference(original, wrongOrder, target)).toBeDefined()
+  expect(guardedMigrationDifference(original, wrongFrame, target)).toBeDefined()
+  expect(guardedMigrationDifference(original, changed, target)).toBeDefined()
+})

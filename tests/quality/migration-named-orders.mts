@@ -104,5 +104,70 @@ export function namedOrderDraft(
     result = prefix + 'orderCodes.' + name + suffix
   }
 
-  return result === source ? source : IMPORT + result
+  const ordered = result === source ? source : IMPORT + result
+
+  return scenarioOrders(source, target, ordered)
+}
+
+const CASTLE = 'work/browser-tests/wog-castle-upgrade-cases.mts'
+const WEEKS = 'work/browser-tests/wog-monster-weeks-cases.mts'
+const ORIGINAL_SCENARIOS = new Map([
+  [CASTLE, 'c2747bda2ada933dc5212b8695c948113cec97960b2ffbb7e4028324b9e61ac7'],
+  [WEEKS, 'ee24efa8e4fd5a51f969036d57025e22c5dc953a41508bc33f85b235ec4433d6'],
+])
+const DIALOG = [
+  'await page().evaluate(() => {',
+  "      if (goonkMobileState.mode === 'dialog')",
+  '        Module._vcmiMobileCommand(1, 0, 0, 0, 0, 0)',
+  '    })',
+].join('\n')
+const CONFIRM_DIALOG = [
+  'await page().evaluate((confirmOrder) => {',
+  'const frame = globalThis.goonkMobileState',
+  "if (frame === undefined) { throw new Error('Missing game state') }",
+  "if (frame.mode === 'dialog') {",
+  'const engine = globalThis.Module',
+  "if (engine?._vcmiMobileCommand === undefined) { throw new Error('Missing engine command') }",
+  'engine._vcmiMobileCommand(confirmOrder, 0, 0, 0, 0, 0)',
+  '}',
+  '}, orderCodes.confirm)',
+].join('\n')
+const REQUIRED =
+  "import { required } from '../../src/browser/required-value.mts'\n"
+const LOOKUP =
+  '(await state()).buildings.find((item) => item.id === buildingId)'
+const CASTLE_READS: readonly [string, string][] = [
+  [LOOKUP, 'required(' + LOOKUP + ", 'building')"],
+  ['hall.improvement.', 'improvement(hall).'],
+  ['dwelling.improvement.', 'improvement(dwelling).'],
+  ['(await building(37)).improvement.', 'improvement(await building(37)).'],
+  [
+    'export async function testCastleUpgrades',
+    "function improvement(building) { return required(building.improvement,'building improvement') }\nexport async function testCastleUpgrades",
+  ],
+]
+
+function scenarioOrders(
+  source: string,
+  target: string,
+  ordered: string,
+): string {
+  const digest = ORIGINAL_SCENARIOS.get(target)
+  if (
+    digest === undefined ||
+    createHash('sha256').update(source).digest('hex') !== digest
+  ) {
+    return ordered
+  }
+
+  if (target === WEEKS) {
+    return ordered.replace(DIALOG, CONFIRM_DIALOG)
+  }
+
+  let guarded = REQUIRED + ordered
+  for (const [before, after] of CASTLE_READS) {
+    guarded = guarded.replaceAll(before, after)
+  }
+
+  return guarded
 }

@@ -1,5 +1,24 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, contrats partagés et extraits WoG
+
+La préparation regroupe le château, les semaines de monstres et les
+règles d’aventure. Les types reprennent AdventureResources, Improvement
+et les contrôles de ville. Deux transformations strictement liées aux
+empreintes des originaux valident les lectures et la confirmation de
+dialogue. Les cinq fichiers TypeScript passent le contrôle ciblé.
+Les 18 tests du préparateur passent avec 60 instructions, 40 branches,
+4 fonctions et 60 lignes couvertes à 100 %. Les brouillons ont encore
+respectivement 1, 1 et 2 diagnostics TypeScript et zéro refus ESLint.
+Aucune des trois conversions n’est encore comptée.
+
+Mesure publique isolée 53328712559 après correction du répertoire
+temporaire de 53328054586. Récupérer les traces originales et exclure
+tout scénario en échec avant le prochain envoi. Comparer les traces
+avant et après sur GitHub Actions. Ne pas fusionner la branche de mesure.
+Le relais reste à 346 fichiers, main à 386. Les contrôles complets et
+la publication du lot de conversions restent à faire.
+
 ## 2 janvier 2027 — P08, pilote par extraits sur le rejeu Storybook
 
 Le préparateur a ramené les 14 diagnostics à un seul en réutilisant
