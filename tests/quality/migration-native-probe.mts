@@ -56,7 +56,17 @@ export function nativeProbeLayout(
 
 const MOUNT_TEST = 'tests/game-mount.test.mts'
 const HENCHMEN_TEST = 'tests/era-henchmen-contract.test.mts'
+const CLOSED_TEST = 'tests/era-native-closed-dataset.test.mts'
+const EYE_TEST = 'scripts/era-bridge/artifacts/eye278-contract.test.mts'
 const NATIVE_DIGESTS = new Map([
+  [
+    CLOSED_TEST,
+    'e823b38e34f6e5851a48eb16a40f71e732593f8310018b511053201b43878f48',
+  ],
+  [
+    EYE_TEST,
+    '87a4a8a2507ba2d1f91fc398f5cb9651e04934728750ff00fea9ac85b642c262',
+  ],
   [
     MOUNT_TEST,
     '7c324213e6a03db924634d82b537c38aab477ea849d78314ecefd85984364a69',
@@ -77,7 +87,9 @@ export function nativeTestLayout(
   target: string,
   candidate: string,
 ): string {
-  if (!lockedNativeTest(target) || !candidate.includes('required(')) {
+  const marker = target === EYE_TEST ? 'requireFixture(' : 'required('
+
+  if (!lockedNativeTest(target) || !candidate.includes(marker)) {
     return source
   }
 
@@ -86,6 +98,20 @@ export function nativeTestLayout(
     NATIVE_DIGESTS.get(target)
   ) {
     return source
+  }
+
+  if (target === EYE_TEST) {
+    const fixture =
+      "import {requireFixture} from '../../../tests/quality/node-fixture.mts';\n"
+
+    return (fixture + source).replace(
+      /(JSON\.parse\(fs\.readFileSync\(new URL\([^)]+\)\)\))\.sha256/u,
+      "requireFixture($1,'eyeSourcePins').sha256",
+    )
+  }
+
+  if (target === CLOSED_TEST) {
+    return closedLayout(source)
   }
 
   const guarded = source.replace(TEST, '\n' + REQUIRED + TEST)
@@ -138,4 +164,82 @@ function mountLayout(source: string): string {
     'requests.at(-1).type',
     "required(requests.at(-1),'last worker request').type",
   )
+}
+
+function closedLayout(source: string): string {
+  const fixtures =
+    "import {requireFixture} from './quality/node-fixture.mts';\n"
+  const imported = source.replace(TEST, '\n' + REQUIRED + fixtures + TEST)
+  const report = imported
+    .replace(
+      'path.resolve(process.env.TUM_NATIVE_CLOSED_REVIEW)',
+      "path.resolve(required(process.env.TUM_NATIVE_CLOSED_REVIEW,'review root'))",
+    )
+    .replace(
+      /const report=(read\([^)]+\))/u,
+      "const report=requireFixture($1,'closedDataset')",
+    )
+    .replace(
+      /const candidates=(read\([^)]+\))/u,
+      "const candidates=requireFixture($1,'closedCandidates')",
+    )
+    .replace(
+      /const profiles=(read\([^)]+\))/u,
+      "const profiles=requireFixture($1,'closedProfiles')",
+    )
+  const resolver =
+    "sourceId=>{const key=byEra.get(sourceId);const known=key===undefined?undefined:byNative.get(key);return requireFixture(known??candidates['eraCreature'+sourceId],'closedDefinition')}"
+  const definitions = report.replace(
+    /const definitionFor=[^;]+;/u,
+    'const definitionFor=' + resolver + ';',
+  )
+  const profiles = definitions
+    .replaceAll(
+      /profiles\['(?:core:archangel|tum-era:redBonesDragon)'\]/gu,
+      "required($&,'archer profile')",
+    )
+    .replace(
+      "profiles['tum-era:eraCreature'+sourceId]",
+      "required(profiles['tum-era:eraCreature'+sourceId],'creature profile')",
+    )
+    .replace(
+      'skeletonProfile.experienceMultiplier',
+      "required(skeletonProfile,'skeleton profile').experienceMultiplier",
+    )
+  const records = profiles
+    .replace(
+      'report.records.find(entry=>entry.eraId===sourceId)',
+      "required(report.records.find(entry=>entry.eraId===sourceId),'candidate')",
+    )
+    .replace(
+      'record.experienceFinalization.usesNativeLevel',
+      "required(record.experienceFinalization,'experience').usesNativeLevel",
+    )
+
+  return splitDatasetChecks(records)
+}
+
+function splitDatasetChecks(records: string): string {
+  const first = records.indexOf(
+    " assert.equal(required(profiles['core:archangel']",
+  )
+  const next = records.indexOf(' assert.equal(definitionFor(318)')
+  const start = records.indexOf(' for(const sourceId of report.candidateIds)')
+  const stop = records.lastIndexOf('});')
+  const main =
+    records.slice(0, first) +
+    'checkProfiles(profiles);\n' +
+    records.slice(next, start) +
+    'checkAssets(report,outputRoot);\n' +
+    records.slice(stop)
+
+  return [
+    main,
+    'function checkProfiles(profiles){',
+    records.slice(first, next),
+    '}',
+    'function checkAssets(report,outputRoot){',
+    records.slice(start, stop),
+    '}',
+  ].join('\n')
 }

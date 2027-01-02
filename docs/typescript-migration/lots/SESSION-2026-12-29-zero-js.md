@@ -1,5 +1,34 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08 et P09, artefact 278 et créatures enregistrées
+
+Le lot sur 394fa3f15 compte 125 conversions reconnues. G0 laisse 401
+fichiers actifs dont 307 tests, 50 outils, 34 sources et 10 prototypes.
+Les 1 063 originaux gelés restent intacts.
+
+Les deux suites Node ont exécuté les mêmes quatre tests et les mêmes
+41 assertions dans le même ordre en JavaScript et en TypeScript. Les
+trois tests de l’artefact en couvrent 17. Pour les 24 autres, définir
+TUM_SOURCE_ROOT et TUM_NATIVE_CLOSED_REVIEW avec la revue régénérée
+hors dépôt. Les huit créatures sont déjà enregistrées. Aucun candidat
+inédit ne sollicite la boucle des ressources. Sans revue, le test conserve
+sa condition d’origine.
+
+Les 619 tests Node des 28 suites ciblées passent. Sur les huit modules
+mesurés, les 140 tests ciblés couvrent 100 % des lignes, instructions,
+fonctions et branches. Les mutations des valeurs, assertions et appels
+de contrôle sont rejetées. TypeScript strict, lint, format,
+commentaires et inventaire vérifiés. Après correction de la ligne vide
+dans migration-native-probe.mts, structureProblems renvoie zéro sur
+ce fichier. Le second contrôle statique global a été interrompu pour
+ménager le Mac. Le rejouer en CI avant publication.
+
+Poursuivre la séparation des données de la matrice et des contrôles.
+Réserver DeepSeek aux fichiers presque terminés, sans renvoi. Garder
+les tests navigateur sur GitHub Actions et les grandes vagues suspendues.
+Aucune publication à ce stade. Regrouper 150 à 200 conversions avant
+qualification et Pages.
+
 ## 2 janvier 2027 — P08, contrats de la matrice visuelle
 
 Le lot sur 394fa3f15 reste à 123 conversions reconnues et 403 fichiers

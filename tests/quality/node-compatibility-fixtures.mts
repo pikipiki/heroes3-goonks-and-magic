@@ -58,6 +58,7 @@ const SOURCES = z.object({
 })
 
 export const COMPATIBILITY_FIXTURES = {
+  eyeSourcePins: z.object({ sha256: z.tuple([z.string()]).rest(z.string()) }),
   compatibilityReport: INVENTORY,
   compatibilitySources: SOURCES,
 }

@@ -29713,5 +29713,39 @@
       "tests": 1,
       "assertionTraceSha256": "1f77b5f5193112cba22aad4c127dab4df5c765d30e20caeb2cac2531d55a8a3f"
     }
+  },
+  "scripts/era-bridge/artifacts/eye278-contract.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers scripts/era-bridge/artifacts/eye278-contract.test.mts."
+  },
+  "scripts/era-bridge/artifacts/eye278-contract.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "scripts/era-bridge/artifacts/eye278-contract.test.mjs",
+    "evidence": "3 tests Node et 17 appels d’assertion dans le même ordre pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "87a4a8a2507ba2d1f91fc398f5cb9651e04934728750ff00fea9ac85b642c262",
+      "candidateSha256": "7ec0236a02a6c62b36dc474a3df4cb6ff388a678746c2d5d408ee8e4cc0ac543",
+      "tests": 3,
+      "assertionTraceSha256": "c1f10bfe0f139a78c6404f5e9b561a569e1a90f1bc3b6d459200e9fce02e0289"
+    }
+  },
+  "tests/era-native-closed-dataset.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-native-closed-dataset.test.mts."
+  },
+  "tests/era-native-closed-dataset.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-native-closed-dataset.test.mjs",
+    "evidence": "1 test Node, 24 assertions dans le même ordre avec revue régénérée, aucun candidat inédit à vérifier.",
+    "guardedReplay": {
+      "originalSha256": "e823b38e34f6e5851a48eb16a40f71e732593f8310018b511053201b43878f48",
+      "candidateSha256": "58ab51760ba141e0c67fb1c545b300d95bac9c74466845345f47cf81d3354253",
+      "tests": 1,
+      "assertionTraceSha256": "73f5611277697ba070db45f0d096e5be5dd9252fed036f4160f72fca6a3d27d2"
+    }
   }
 }

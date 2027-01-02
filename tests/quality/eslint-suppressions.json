@@ -155,7 +155,7 @@
       "count": 10
     }
   },
-  "scripts/era-bridge/artifacts/eye278-contract.test.mjs": {
+  "scripts/era-bridge/artifacts/eye278-contract.test.mts": {
     "id-length": {
       "count": 8
     }

@@ -124,3 +124,46 @@ test('keeps the original settings and rejects unconverted values', () => {
   expect(requireFixture(settings, 'henchmenConfiguration')).toBe(settings)
   expect(() => requireFixture(malformed, 'henchmenConfiguration')).toThrow()
 })
+
+test.each([
+  ['eye278-contract', 'val: -3', 'val: 3'],
+  ['eye278-contract', 'assert(!admitted', 'assert(admitted'],
+  ['eye278-contract', 'mutate(bad)', ''],
+  ['era-native-closed-dataset', 'shots, 12', 'shots, 11'],
+  ['era-native-closed-dataset', 'checkAssets(report, outputRoot)', ''],
+  ['era-native-closed-dataset', 'asset.sha256', 'asset.path'],
+  [
+    'era-native-closed-dataset',
+    'report.activationReady, false',
+    'report.activationReady, true',
+  ],
+])('rejects a change in %s at %s', (suite, token, replacement) => {
+  const filename = suite + '.test'
+  const root =
+    suite === 'eye278-contract' ? 'scripts/era-bridge/artifacts/' : 'tests/'
+  const target = root + filename + '.mts'
+  const original = readFileSync(
+    new URL('./fixtures/' + filename + '.txt', import.meta.url),
+    'utf8',
+  )
+  const migrated = readFileSync(
+    new URL('../../' + target, import.meta.url),
+    'utf8',
+  )
+  const altered = migrated.replace(token, replacement)
+
+  expect(altered).not.toBe(migrated)
+  expect(guardedMigrationDifference(original, migrated, target)).toBeUndefined()
+  expect(guardedMigrationDifference(original, altered, target)).toBeDefined()
+  expect(
+    guardedMigrationDifference(original + ' ', migrated, target),
+  ).toBeDefined()
+  expect(guardedMigrationDifference(original, original, target)).toBeUndefined()
+})
+
+test('rejects missing source pins and malformed creature definitions', () => {
+  expect(() => requireFixture({ sha256: [] }, 'eyeSourcePins')).toThrow()
+  expect(() =>
+    requireFixture({ abilities: { bonus: { type: 1 } } }, 'closedDefinition'),
+  ).toThrow()
+})

@@ -32,6 +32,7 @@
   ],
   "exclude": ["tests/quality/node_modules"],
   "files": [
+    "scripts/era-bridge/artifacts/eye278-contract.test.mts",
     "tools/migration-harness/import-guard-paths.mts",
     "tools/migration-harness/import-guard-cli.mts",
     "tests/quality/node_modules/vite/client.d.ts",
