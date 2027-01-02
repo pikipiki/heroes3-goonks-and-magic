@@ -69,6 +69,30 @@ test.each([
 
 const MAP_SUITES = [
   [
+    'grails-native',
+    'checkGrailReports(proof, sha)',
+    's.firstStock, 14',
+    's.firstStock, 15',
+  ],
+  [
+    'inverted-speeds',
+    'checkSpeedControls(proof)',
+    'rejected.futureVersion, 918',
+    'rejected.futureVersion, 919',
+  ],
+  [
+    'darkness',
+    'checkDarknessControls(p)',
+    'legacy.legacyInput, 935',
+    'legacy.legacyInput, 936',
+  ],
+  [
+    'no-shooting',
+    'checkShootingControls(p)',
+    'legacyInput, 934',
+    'legacyInput, 935',
+  ],
+  [
     'extra-dwellings',
     'checkSaveControls(proof)',
     'old.active, false',

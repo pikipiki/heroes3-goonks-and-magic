@@ -235,9 +235,9 @@ valeur sont comptés une seule fois.
 | `work/browser-tests/wog-map-eighth-upgrades-cases.mjs` | 1 | `work/browser-tests/wog-henchmen-native-e2e.mjs` |
 | `work/browser-tests/wog-map-extra-dwellings-cases.mjs` | 1 | `tests/era-map-extra-dwellings.test.mts` |
 | `work/browser-tests/wog-map-fortless-cases.mjs` | 1 | `tests/era-map-fortless.test.mts` |
-| `work/browser-tests/wog-map-grails-cases.mjs` | 1 | `tests/era-map-grails-native.test.mjs` |
+| `work/browser-tests/wog-map-grails-cases.mjs` | 1 | `tests/era-map-grails-native.test.mts` |
 | `work/browser-tests/wog-map-grounded-fliers-cases.mjs` | 1 | `tests/era-map-grounded-fliers.test.mjs` |
-| `work/browser-tests/wog-map-inverted-speeds-cases.mjs` | 1 | `tests/era-map-inverted-speeds.test.mjs` |
+| `work/browser-tests/wog-map-inverted-speeds-cases.mjs` | 1 | `tests/era-map-inverted-speeds.test.mts` |
 | `work/browser-tests/wog-map-level-artifact-cases.mjs` | 1 | `work/browser-tests/wog-henchmen-native-e2e.mjs` |
 | `work/browser-tests/wog-map-level-artifact-visit-cases.mjs` | 1 | `work/browser-tests/wog-henchmen-native-e2e.mjs` |
 | `work/browser-tests/wog-map-monthly-visits-cases.mjs` | 1 | `tests/era-map-monthly-visits.test.mjs` |

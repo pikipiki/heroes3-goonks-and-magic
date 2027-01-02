@@ -29259,5 +29259,83 @@
     "role": "removed",
     "owner": "quality",
     "evidence": "Suite migrée vers tests/era-map-fortless.test.mts."
+  },
+  "tests/era-map-grails-native.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-map-grails-native.test.mts."
+  },
+  "tests/era-map-grails-native.test.mts": {
+    "role": "active_test",
+    "owner": "native",
+    "javascriptPredecessor": "tests/era-map-grails-native.test.mjs",
+    "evidence": "Contrôle Node de la carte avec 240 assertions avant ajout des références. Contrôle du scénario extrait sur la source exacte.",
+    "guardedReplay": {
+      "originalSha256": "f95c3fb87a86dd55a695c811c72575011a22ef67992c734075c51d97c5662852",
+      "candidateSha256": "3cca410c88c5c16946db9c09a307aa2cfd9f74d8a0ece23172e99c38181be7c0",
+      "tests": 1,
+      "assertionTraceSha256": "b3708e495c3e3b30ef5d824f14a86687c0351a25f63e16b530658e200717b36a"
+    }
+  },
+  "tests/era-map-inverted-speeds.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-map-inverted-speeds.test.mts."
+  },
+  "tests/era-map-inverted-speeds.test.mts": {
+    "role": "active_test",
+    "owner": "native",
+    "javascriptPredecessor": "tests/era-map-inverted-speeds.test.mjs",
+    "evidence": "Contrôle Node de la carte avec 245 assertions avant ajout des références. Contrôle du scénario extrait sur la source exacte.",
+    "guardedReplay": {
+      "originalSha256": "640e1e96e4c173fd6429e9b7973dba387db3e75e72e14448e63697dbc341d220",
+      "candidateSha256": "a4cf1c44ec8811a516ee8b79ab3a1634b7ef1b4ed35c916c75114820ae9db451",
+      "tests": 2,
+      "assertionTraceSha256": "c3c7450d474d30ca5da701ea736c4ea3cc1f716402b7c800241e3921662e5ee5"
+    }
+  },
+  "tests/era-map-darkness.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-map-darkness.test.mts."
+  },
+  "tests/era-map-darkness.test.mts": {
+    "role": "active_test",
+    "owner": "native",
+    "javascriptPredecessor": "tests/era-map-darkness.test.mjs",
+    "evidence": "Contrôle Node de la carte avec 238 assertions avant ajout des références. Contrôle du scénario extrait sur la source exacte.",
+    "guardedReplay": {
+      "originalSha256": "9d976484e0015d06d08b5e2c3d65a3c2c3c7983d7dfc25537f8be68855bb1073",
+      "candidateSha256": "75e0764bd40a478cc8fc6034e53eb088d0aaaf33676394832f80c0fbafc6ae66",
+      "tests": 2,
+      "assertionTraceSha256": "a7458bc68ee56b458378768e9b42f6feec9d7ce62f211e52d072d5beccbbeb02"
+    }
+  },
+  "tests/era-map-no-shooting.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-map-no-shooting.test.mts."
+  },
+  "tests/era-map-no-shooting.test.mts": {
+    "role": "active_test",
+    "owner": "native",
+    "javascriptPredecessor": "tests/era-map-no-shooting.test.mjs",
+    "evidence": "Contrôle Node de la carte avec 178 assertions avant ajout des références. Contrôle du scénario extrait sur la source exacte.",
+    "guardedReplay": {
+      "originalSha256": "2f33b7fa1c4a8ccaba32ad82c09b05c2d1aba1345464541653b34ee2fe0ab80f",
+      "candidateSha256": "648f1b540d9ab2518151a24b4f42fdf6dbe3bd7f77f91be70cbb2577fa3ff589",
+      "tests": 2,
+      "assertionTraceSha256": "0b9df3f6ce14e2f66312ceba382a579a90746f0473b73bb94e41a7217f54158b"
+    }
+  },
+  "tests/quality/node-map-rule-fixtures.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Contrats des références et rapports du tir et de la visibilité."
+  },
+  "tests/quality/node-map-scenario-fixtures.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Contrats des rapports natifs des Graals et des vitesses inversées."
   }
 }

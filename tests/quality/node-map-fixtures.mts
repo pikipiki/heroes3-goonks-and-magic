@@ -1,3 +1,5 @@
+import { MAP_RULE_FIXTURES } from './node-map-rule-fixtures.mts'
+import { MAP_SCENARIOS } from './node-map-scenario-fixtures.mts'
 import { z } from 'zod'
 
 const BUILD = z.looseObject({ exitCode: z.number() })
@@ -139,6 +141,8 @@ const FORT_PROOF = MAP_PROOF.extend({
 })
 
 export const MAP_FIXTURES = {
+  ...MAP_SCENARIOS,
+  ...MAP_RULE_FIXTURES,
   fortlessProof: FORT_PROOF,
   extraDwellings: EXTRA_DWELLINGS,
 }

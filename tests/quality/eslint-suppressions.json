@@ -2223,7 +2223,7 @@
       "count": 2
     }
   },
-  "tests/era-map-darkness.test.mjs": {
+  "tests/era-map-darkness.test.mts": {
     "id-length": {
       "count": 14
     }
@@ -2258,7 +2258,7 @@
       "count": 12
     }
   },
-  "tests/era-map-grails-native.test.mjs": {
+  "tests/era-map-grails-native.test.mts": {
     "id-length": {
       "count": 12
     }
@@ -2268,7 +2268,7 @@
       "count": 9
     }
   },
-  "tests/era-map-inverted-speeds.test.mjs": {
+  "tests/era-map-inverted-speeds.test.mts": {
     "id-length": {
       "count": 5
     }
@@ -2288,7 +2288,7 @@
       "count": 2
     }
   },
-  "tests/era-map-no-shooting.test.mjs": {
+  "tests/era-map-no-shooting.test.mts": {
     "id-length": {
       "count": 11
     }

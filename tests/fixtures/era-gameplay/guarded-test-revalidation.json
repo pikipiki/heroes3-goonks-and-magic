@@ -171,5 +171,35 @@
       "strict.default": 125,
       "strict.deepEqual": 49
     }
+  },
+  "tests/era-map-inverted-speeds.test.mjs": {
+    "sourceSha256": "640e1e96e4c173fd6429e9b7973dba387db3e75e72e14448e63697dbc341d220",
+    "targetSha256": "a4cf1c44ec8811a516ee8b79ab3a1634b7ef1b4ed35c916c75114820ae9db451",
+    "tests": 2,
+    "assertions": {
+      "strict.equal": 132,
+      "strict.default": 84,
+      "strict.deepEqual": 29
+    }
+  },
+  "tests/era-map-darkness.test.mjs": {
+    "sourceSha256": "9d976484e0015d06d08b5e2c3d65a3c2c3c7983d7dfc25537f8be68855bb1073",
+    "targetSha256": "75e0764bd40a478cc8fc6034e53eb088d0aaaf33676394832f80c0fbafc6ae66",
+    "tests": 2,
+    "assertions": {
+      "strict.equal": 113,
+      "strict.default": 101,
+      "strict.deepEqual": 24
+    }
+  },
+  "tests/era-map-no-shooting.test.mjs": {
+    "sourceSha256": "2f33b7fa1c4a8ccaba32ad82c09b05c2d1aba1345464541653b34ee2fe0ab80f",
+    "targetSha256": "648f1b540d9ab2518151a24b4f42fdf6dbe3bd7f77f91be70cbb2577fa3ff589",
+    "tests": 2,
+    "assertions": {
+      "strict.equal": 101,
+      "strict.default": 58,
+      "strict.deepEqual": 19
+    }
   }
 }

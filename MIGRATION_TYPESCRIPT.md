@@ -4,6 +4,26 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, cent conversions hors main
+
+Le lot sur 394fa3f15 compte 100 conversions reconnues. G0 laisse
+426 fichiers, soit 332 tests, 50 outils, 34 sources et 10 prototypes.
+Les 1 063 originaux protégés sont intacts. Le Graal, les vitesses inversées,
+l’obscurité et le tir disposent de contrats et de scénarios extraits avec
+vérification de la source exacte. Les sept tests ont les mêmes 901 appels
+d’assertion par version, puis 929 avec les nouvelles preuves de revalidation.
+Les 17 tests Node de cartes et les 17 cas Vitest ciblés passent. Contrôles
+stricts, format, lint, modules, commentaires, signaux statiques et G0 verts.
+
+Le vol reste écarté après trois refus sur la lecture des capacités indexées
+par la clé de la créature. Reprendre après typage partagé. Les douze tests
+Node ou Vitest encore absents de l’historique des envois ont été examinés
+hors ligne. Aucun n’est immédiatement admissible. Préparer les lectures
+de l’inventaire de compatibilité puis recontrôler le JavaScript avant tout
+envoi. Ne pas répéter les pilotes déjà soumis. Maintenir les grandes vagues
+suspendues et les navigateurs exclusivement sur GitHub Actions public.
+La qualification et la publication du lot restent à faire après regroupement.
+
 ## 2 janvier 2027 — P08 et P09, demeures et villes sans fort
 
 Le lot atteint 96 conversions reconnues depuis 394fa3f15. G0 dénombre

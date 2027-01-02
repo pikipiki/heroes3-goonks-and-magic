@@ -42,6 +42,50 @@ export function campaignReadLayout(
 
 const MAP_CONTROLS = new Map([
   [
+    'tests/era-map-darkness.test.mts',
+    {
+      digest:
+        '9d976484e0015d06d08b5e2c3d65a3c2c3c7983d7dfc25537f8be68855bb1073',
+      start: 18,
+      count: 2,
+      call: 'checkDarknessControls(p)',
+      loop: undefined,
+    },
+  ],
+  [
+    'tests/era-map-no-shooting.test.mts',
+    {
+      digest:
+        '2f33b7fa1c4a8ccaba32ad82c09b05c2d1aba1345464541653b34ee2fe0ab80f',
+      start: 19,
+      count: 3,
+      call: 'checkShootingControls(p)',
+      loop: undefined,
+    },
+  ],
+  [
+    'tests/era-map-grails-native.test.mts',
+    {
+      digest:
+        'f95c3fb87a86dd55a695c811c72575011a22ef67992c734075c51d97c5662852',
+      start: 17,
+      count: 14,
+      call: 'checkGrailReports(proof, sha)',
+      loop: undefined,
+    },
+  ],
+  [
+    'tests/era-map-inverted-speeds.test.mts',
+    {
+      digest:
+        '640e1e96e4c173fd6429e9b7973dba387db3e75e72e14448e63697dbc341d220',
+      start: 42,
+      count: 7,
+      call: 'checkSpeedControls(proof)',
+      loop: undefined,
+    },
+  ],
+  [
     'tests/era-map-extra-dwellings.test.mts',
     {
       digest:
