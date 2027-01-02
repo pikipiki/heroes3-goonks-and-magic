@@ -7,7 +7,7 @@ import {
   exceptionsPath,
   inspectConcealments,
   reviewConcealments,
-} from './concealment-review.mjs'
+} from './concealment-review.mts'
 
 const hint = {
   file: 'web/panel.css',
@@ -49,7 +49,7 @@ beforeEach(() => {
 
 afterEach(() => {
   rmSync(root, { recursive: true, force: true })
-  vi.doUnmock('./concealment-review.mjs')
+  vi.doUnmock('./concealment-review.mts')
   vi.restoreAllMocks()
   process.exitCode = undefined
 })
@@ -172,7 +172,7 @@ it.each([
 
   const inspect = vi.fn(() => problems)
 
-  vi.doMock('./concealment-review.mjs', () => ({
+  vi.doMock('./concealment-review.mts', () => ({
     inspectConcealments: inspect,
   }))
 
@@ -187,4 +187,24 @@ it.each([
     problems.map((problem) => [`${problem}\n`]),
   )
   expect(process.exitCode).toBe(exitCode)
+})
+
+it('keeps blocking new script exceptions after the scanner migration', () => {
+  save('tests/quality/script-concealment.mts', '')
+  save(exceptionsPath, '[]')
+
+  const baseline = commit()
+  const theme = {
+    file: 'src/theme.jsx',
+    scope: 'theme',
+    declaration: 'opacity: 0',
+    reason: 'Existing script scanner.',
+  }
+
+  save(theme.file, "export const theme = { opacity: '0' }")
+  save(exceptionsPath, JSON.stringify([theme]))
+
+  expect(inspectConcealments(root, baseline)).toEqual([
+    'src/theme.jsx theme opacity: 0: the exception list may only shrink.',
+  ])
 })

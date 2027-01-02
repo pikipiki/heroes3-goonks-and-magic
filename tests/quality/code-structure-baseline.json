@@ -1146,5 +1146,8 @@
   "tests/quality/visual/runner.mts id-length": 12,
   "tests/quality/visual/runner.mts no-restricted-syntax": 2,
   "tests/quality/visual/dependency-map.mts id-length": 10,
-  "tests/quality/visual/dependency-map.mts no-restricted-syntax": 1
+  "tests/quality/visual/dependency-map.mts no-restricted-syntax": 1,
+  "tests/quality/dom-concealment.mts id-length": 5,
+  "tests/quality/script-concealment.mts id-length": 1,
+  "tests/quality/concealment-review.mts id-length": 3
 }

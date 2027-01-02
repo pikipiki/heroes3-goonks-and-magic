@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { concealments, possibleValues } from './dom-concealment.mjs'
+import { concealments, possibleValues } from './dom-concealment.mts'
 
 const found = (css: string): string[] =>
   concealments(css, 'web/panel.css').map(

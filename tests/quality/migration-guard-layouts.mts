@@ -1,3 +1,7 @@
+import {
+  concealmentLayout,
+  lockedConcealment,
+} from './migration-concealment.mts'
 import { createHash } from 'node:crypto'
 
 import {
@@ -273,7 +277,8 @@ export function guardedSourceLayout(
   target: string,
   after: string,
 ): string {
-  const report = visualVerdictLayout(initial, target)
+  const styles = concealmentLayout(initial, target)
+  const report = visualVerdictLayout(styles, target)
   const classic = karmicReadLayout(report, target, after)
   const fixture = gameFixtureLayout(classic, target, after)
   const lookup = eraLookupLayout(fixture, target, after)
@@ -290,6 +295,7 @@ export function guardedSourceLayout(
 
 export function lockedLayout(target: string): boolean {
   return (
+    lockedConcealment(target) ||
     lockedVisualLayout(target) ||
     lockedGameFixture(target) ||
     lockedCampaign(target) ||

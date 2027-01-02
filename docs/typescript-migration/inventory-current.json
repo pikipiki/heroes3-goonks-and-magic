@@ -12581,11 +12581,18 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/concealment-review.mjs": {
+  "tests/quality/concealment-review.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/check-concealment.mjs:2 (import); classification evidence, execution proof separate",
+    "evidence": "Vitest, trois suites de masquage, 108 cas et 125 assertions identiques. Couverture V8 complète.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/concealment-review.mjs",
+    "guardedReplay": {
+      "originalSha256": "39b53b78ed479d3a806535ad4bf5652dded7ead6646dc28ae4381d42d6e0d4a3",
+      "candidateSha256": "8096bc9ef84d78acae641f33097b061894140540c99f034de4321bb238a54280",
+      "tests": 108,
+      "assertionTraceSha256": "5b8cd41b66d9095c4fbfd2aeec51e3d790c0c78415017399d7528b9fdae51d76"
+    }
   },
   "tests/quality/concealment-review.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -12722,11 +12729,18 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/dom-concealment.mjs": {
+  "tests/quality/dom-concealment.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/concealment-review.mjs:4 (import); classification evidence, execution proof separate",
+    "evidence": "Vitest, trois suites de masquage, 108 cas et 125 assertions identiques. Couverture V8 complète.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/dom-concealment.mjs",
+    "guardedReplay": {
+      "originalSha256": "ead5bc10d01de94ef8bc0e32287dd1fd0090c75e69fe79c4af35dcfca8bf66b5",
+      "candidateSha256": "06e72287e0b0c3a41c89781f954ba3790aa90dda3e354ea75b48c4dba44b21ce",
+      "tests": 108,
+      "assertionTraceSha256": "5b8cd41b66d9095c4fbfd2aeec51e3d790c0c78415017399d7528b9fdae51d76"
+    }
   },
   "tests/quality/dom-visibility.mjs": {
     "control": "vitest",
@@ -14577,11 +14591,18 @@
     "role": "active_test",
     "javascriptPredecessor": "tests/quality/screen-orders.test.mjs"
   },
-  "tests/quality/script-concealment.mjs": {
+  "tests/quality/script-concealment.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/concealment-review.mjs:5 (import); classification evidence, execution proof separate",
+    "evidence": "Vitest, trois suites de masquage, 108 cas et 125 assertions identiques. Couverture V8 complète.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/script-concealment.mjs",
+    "guardedReplay": {
+      "originalSha256": "7db67c8efdfd22f1455d4db34371b5d81d3d5132604a894ac33d66f03eaa630a",
+      "candidateSha256": "d0e8da999fc6d6a72ebc7ff475b144b449a3ff347f389346f70bb2341d9b64e9",
+      "tests": 108,
+      "assertionTraceSha256": "5b8cd41b66d9095c4fbfd2aeec51e3d790c0c78415017399d7528b9fdae51d76"
+    }
   },
   "tests/quality/scripts-adibou-and-attacks-100.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -21161,6 +21182,17 @@
     "control": "native",
     "owner": "quality",
     "evidence": "Transfert des chemins et des preuves vérifié sur les lots P08/P09."
+  },
+  "tests/quality/migration-concealment.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "vitest",
+    "evidence": "Vérifie les gardes des analyseurs de masquage sur trois sources identifiées par empreinte. Couverture V8 complète."
+  },
+  "tests/quality/migration-concealment.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Trois cas de fidélité du contrôle de masquage avec témoins négatifs."
   },
   "tests/quality/migration-guard-fixed-key.mts": {
     "role": "active_tool",

@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url'
-import { inspectConcealments } from './concealment-review.mjs'
+import { inspectConcealments } from './concealment-review.mts'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
 const problems: string[] = inspectConcealments(root, process.env.QUALITY_BASE)

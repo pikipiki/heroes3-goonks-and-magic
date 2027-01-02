@@ -2,7 +2,7 @@ import { expect, it } from 'vitest'
 import {
   collectScriptVariables,
   scriptConcealments,
-} from './script-concealment.mjs'
+} from './script-concealment.mts'
 
 const found: (source: string, file?: string) => string[] = (
   source,

@@ -4,6 +4,29 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, analyse du masquage CSS et des scripts
+
+26 conversions contrôlées ensemble depuis main 6eacc4de6. Restent 360
+fichiers dans le relais (273 tests, 43 outils, 34 sources, 10 prototypes)
+et 386 sur main. Inventaire réconcilié et 1 063 originaux gelés intacts.
+
+Les deux analyseurs et le contrôle des exceptions utilisent les mêmes
+types pour les variables CSS et les signalements. Le contrôle reconnaît
+l’analyseur JavaScript ou TypeScript dans le commit de référence pour
+continuer à refuser les nouvelles exceptions. La liste reste inchangée.
+
+Les 108 tests et 125 assertions d’origine correspondent cas par cas.
+Avec les quatre nouveaux tests, 112 tests et 144 assertions, couverture
+V8 complète des quatre modules. TypeScript strict ciblé sur 13 fichiers.
+Le contrôle du masquage sur les sources du dépôt passe avec la référence
+6eacc4de6. Aucun navigateur local et aucune publication intermédiaire.
+
+Pas de renvoi des deux outils déjà essayés. Après les gardes, le troisième
+n’avait plus de diagnostic à envoyer. Le pilote complexe reste à 0/10.
+Garder les grandes vagues suspendues. Examiner resources.test et les
+contrats de ses doubles avant un prochain envoi ciblé. Reprendre aussi
+les quatre outils visuels accessibles. Ne pas modifier qualify-lot.yml.
+
 ## 2 janvier 2027 — P08 et P09, lanceur et carte des dépendances visuelles
 
 23 conversions depuis main 6eacc4de6, vérifiées ensemble par le contrôle
