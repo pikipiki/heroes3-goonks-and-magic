@@ -1,5 +1,33 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08 et P09, pilote OpenCode et dépendances transitives
+
+Le pilote isolé `migration/essai-opencode-recrutement-270102`, commit
+`20db67a00`, a réussi le parcours town-recruitment. La référence corrigée
+en JavaScript sur `3375ecb71` a été exécutée dans GitHub Actions 53222112056.
+Le candidat TypeScript sur 53224315032 donne les mêmes 32 comparaisons,
+zéro pixel différent et 64 PNG identiques par empreinte. Les deux rapports
+comparison.json concordent. Les preuves du parcours restent distinctes du
+rapport global G2 qui exige de rejouer les autres variantes avant clôture.
+
+Un seul envoi, quatre annotations retenues sur les quatre diagnostics,
+aucune correction. OpenCode a appliqué les annotations approuvées à une
+copie isolée et le second contrôle a confirmé la fidélité, TypeScript strict,
+le lint et le format. L’outil ne pilote pas librement les appels du modèle.
+Ne pas renvoyer le fichier. Conserver cette branche de preuve et intégrer le
+candidat après publication de la correction des sélecteurs sur main.
+Le parcours du commandant a réussi en JavaScript mais son port dépasse
+300 lignes. Le reprendre après extraction des données dans un lot distinct.
+Grandes vagues suspendues, utiliser seulement les candidats presque finis.
+Aucun navigateur local, aucun changement de registre ni de workflow.
+
+La carte des dépendances historiques est complétée par 25 modules à un
+niveau et un autre à deux niveaux. Total de 199 cibles distinctes dont
+173 directes, sans aucune modification des 1 063 originaux. Poursuivre
+les adaptateurs du compilateur d’expérience et la vérification des commandes
+dynamiques. Le relais reste à 432 fichiers G0 et 94 conversions hors
+production. Le pilote isolé ne compte pas encore dans ces 94 conversions.
+
 ## 2 janvier 2027 — P08 et P09, lecteur de la table d’expérience
 
 Le lecteur `src/scripts/era-bridge/creatures/experience-table.mts` alimente

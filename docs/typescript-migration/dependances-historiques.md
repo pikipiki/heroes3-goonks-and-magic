@@ -279,3 +279,55 @@ de nouvelle cible ou de changement des chemins de chargement.
 | `tests/quality/visual/tooling-graph.mts` | `` join(root, file) `` |
 | `tools/migration-harness/native-coverage-fixtures/generic-coverage-rule.test.mts` | `` `./tests/quality/${target.file}` `` |
 | `work/browser-tests/wog-advanced-review.mjs` | `` new URL('./web/i18n.mjs', location.href) `` |
+
+## Dépendances transitives des modules historiques
+
+À partir des 173 cibles directes, les imports littéraux entre fichiers
+historiques ajoutent 25 modules au premier niveau puis un au deuxième.
+Cela donne **199 modules distincts** en incluant les dépendances indirectes.
+Ce total décrit les chemins présents dans les sources. Il ne prouve pas
+que chaque fonction est appelée. Il ne s’ajoute ni au G0 ni aux 1 063
+originaux à conserver.
+
+Pour reproduire ce relevé, reprendre le parcours AST sur les entrées de
+`historical_evidence`. Pour chaque niveau, conserver les cibles absentes
+de tous les niveaux précédents et répéter jusqu’à épuisement. Les 32
+appels calculés nommés `require` trouvés dans le périmètre atteignable
+appartiennent à la fonction de vérification locale de
+`scripts/era-bridge/campaigns/legacy-importer.mjs`, ligne 12. Leurs
+arguments sont des conditions. Continuer l’audit des chemins construits
+en dehors des imports, notamment dans les sous-processus.
+
+Le cache d’expérience, les points de vie des demeures et les améliorations
+restent accessibles indirectement malgré le remplacement de leur import
+direct dans les tests. Réutiliser les contrats stricts quand les parents
+actifs seront migrés. Laisser les liens entre originaux inchangés.
+
+| Niveau après la cible directe | Module historique | Parents du niveau précédent |
+| ---: | --- | --- |
+| 1 | `scripts/era-bridge/campaigns/local-bindings.mjs` | `scripts/era-bridge/campaigns/parser.mjs` |
+| 1 | `scripts/era-bridge/campaigns/program-merger.mjs` | `scripts/era-bridge/campaigns/importer.mjs`, `scripts/era-bridge/campaigns/native-compiler.mjs` |
+| 1 | `scripts/era-bridge/creatures/native-closed-upgrade-source.mjs` | `scripts/era-bridge/objects/source-recruitment-access.mjs`, `scripts/era-bridge/objects/stage-dwelling-closure.mjs` |
+| 1 | `scripts/era-bridge/creatures/source-xp-cache-bindings.mjs` | `scripts/era-bridge/creatures/source-xp-ledger.mjs` |
+| 1 | `scripts/era-bridge/creatures/source-xp-cache14.mjs` | `scripts/era-bridge/creatures/source-bank-xp.mjs`, `scripts/era-bridge/creatures/source-dwelling-xp.mjs`, `scripts/era-bridge/creatures/source-xp-admission.mjs`, `scripts/era-bridge/objects/stage-dwelling-closure.mjs` |
+| 1 | `scripts/era-bridge/creatures/source-xp-jsonc-members.mjs` | `scripts/era-bridge/creatures/source-xp-migration.mjs` |
+| 1 | `scripts/era-bridge/objects/source-dwelling-experience-services.mjs` | `scripts/era-bridge/objects/stage-dwelling-closure.mjs` |
+| 1 | `scripts/era-bridge/objects/source-dwelling-flat-health.mjs` | `scripts/era-bridge/objects/stage-dwelling-closure.mjs` |
+| 1 | `scripts/era-bridge/roster8/def-frame.mjs` | `scripts/era-bridge/objects/stage-dwelling-closure.mjs`, `scripts/era-bridge/objects/stage-six-banks.mjs` |
+| 1 | `scripts/era-bridge/roster8/demonology-ui-assets.mjs` | `scripts/era-bridge/roster8/demonology-source.mjs` |
+| 1 | `work/browser-tests/build-creature-icons.mjs` | `work/browser-tests/build-goonk-motion.mjs` |
+| 1 | `work/browser-tests/build-goonk-poses.mjs` | `work/browser-tests/build-goonk-motion.mjs`, `work/browser-tests/build-goonk-third.mjs` |
+| 1 | `work/browser-tests/build-map-castle-hd.mjs` | `work/browser-tests/build-goonk-town.mjs` |
+| 1 | `work/browser-tests/build-town-hd.mjs` | `work/browser-tests/build-goonk-town.mjs` |
+| 1 | `work/browser-tests/creature-town-fixture.mjs` | `work/browser-tests/guild-intelligence-native-e2e.mjs`, `work/browser-tests/tavern-army-details-native-e2e.mjs`, `work/browser-tests/town-navigation-native-e2e.mjs` |
+| 1 | `work/browser-tests/goonk-building-art.mjs` | `work/browser-tests/build-goonk-town.mjs` |
+| 1 | `work/browser-tests/tum-fixture-preinit.mjs` | `work/browser-tests/tum-preinit.test.mjs` |
+| 1 | `work/browser-tests/tum-native-diagnostics.mjs` | `work/browser-tests/tum-preinit.test.mjs` |
+| 1 | `work/browser-tests/tum-native-guard-roster.mjs` | `work/browser-tests/tum-preinit.test.mjs` |
+| 1 | `work/browser-tests/tum-native-options.mjs` | `work/browser-tests/tum-preinit.test.mjs` |
+| 1 | `work/browser-tests/tum-preview-provenance.mjs` | `work/browser-tests/tum-preinit.test.mjs` |
+| 1 | `work/browser-tests/wog-advanced-class-skill-levels-fixture.mjs` | `work/browser-tests/wog-advanced-core-cases.mjs` |
+| 1 | `work/browser-tests/wog-map-double-artifacts-ai-cases.mjs` | `work/browser-tests/wog-map-double-artifacts-cases.mjs` |
+| 1 | `work/browser-tests/wog-map-double-artifacts-compatibility-cases.mjs` | `work/browser-tests/wog-map-double-artifacts-cases.mjs` |
+| 1 | `work/browser-tests/wog-map-double-artifacts-failed-primary-cases.mjs` | `work/browser-tests/wog-map-double-artifacts-cases.mjs` |
+| 2 | `work/browser-tests/clean-goonk-legacy-frames.mjs` | `work/browser-tests/build-goonk-poses.mjs` |
