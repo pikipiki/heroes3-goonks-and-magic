@@ -4,6 +4,24 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, bannière vérifiée sur GitHub Actions
+
+Le candidat 37b07e334 est validé pour le parcours companion-banner. Le
+JavaScript 53235168534 et le TypeScript 53237030556 ont produit le même
+rapport et deux captures identiques à l’octet près. La mesure 53237140596
+confirme dix assertions réussies dans le même ordre de part et d’autre.
+La fonction de capture s’exécute en dernier. Ne pas fusionner la branche
+de mesure. Le bilan global G2 reste rouge sur les variantes sans preuve
+à jour. Ce résultat ciblé ne vaut ni qualification ni publication.
+
+Le contrôle reconnaît 110 conversions depuis 394fa3f15. G0 laisse 416
+fichiers dont 322 tests, 50 outils, 34 sources et 10 prototypes. Les 1 063
+originaux gelés restent intacts. Continuer les contrats partagés et les
+conversions locales. Les dix tests JavaScript des suites bridge-erm,
+sulfide-source et source-recruitment-access passent sans saut avec les
+sources TUM disponibles. Garder les envois ciblés sur les fichiers presque
+finis et les grandes vagues suspendues. Regrouper avant qualification.
+
 ## 2 janvier 2027 — P08, candidat isolé pour la bannière
 
 Le premier envoi a résolu les trois erreurs restantes. OpenCode a appliqué

@@ -16534,10 +16534,16 @@
     "role": "removed"
   },
   "work/browser-tests/henchman-banner-transfer.mts": {
-    "evidence": "Parcours G2 companion-banner. Deux captures de référence validées avant conversion, vérification du candidat sur GitHub Actions.",
+    "evidence": "G2 53235168534 et 53237030556, mesure 53237140596. Un scénario, dix assertions Node par version, rapports et deux captures identiques.",
     "owner": "test-fixtures",
     "role": "active_test",
-    "javascriptPredecessor": "work/browser-tests/henchman-banner-transfer.mjs"
+    "javascriptPredecessor": "work/browser-tests/henchman-banner-transfer.mjs",
+    "guardedReplay": {
+      "originalSha256": "40912025b23fe656b23d82770e552f97ab81348ecd114372b577fb330459cb68",
+      "candidateSha256": "917d6822028d3c7eb64ee17b7427b75133ae9918a67ff7be937df54d4712fae3",
+      "tests": 1,
+      "assertionTraceSha256": "6ca9e24f13ec1195687a23181199dadd3e08233906d0cccb141deced9b50867f"
+    }
   },
   "work/browser-tests/hero-exchange-lifecycle-e2e.mjs": {
     "evidence": "24 exact exchange lifecycle comparisons in GitHub Actions 50962862590",
