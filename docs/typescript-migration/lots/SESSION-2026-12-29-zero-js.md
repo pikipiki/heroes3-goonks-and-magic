@@ -1,5 +1,15 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, mesure temporaire des tours de combat
+
+Branche de diagnostic à exclure des fusions. Quatre parcours, dont
+deux sur Chromium et WebKit. Vérifier les traces avant et après le
+typage du module partagé et de ses consommateurs. Les deux correctifs
+de mesure ont des empreintes contrôlées. Validation statique sur 13
+consommateurs TypeScript et lint ciblé du module, sans navigateur
+local. Aucun fichier supplémentaire compté avant la comparaison.
+Le relais de travail reste à 336 fichiers sur 25a355ca5.
+
 ## 2 janvier 2027 — P08, bilan des 50 conversions et des extraits ciblés
 
 50 conversions vérifiées depuis 6eacc4de6, 336 fichiers restants sur

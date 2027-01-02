@@ -1,0 +1,640 @@
+diff --git a/work/browser-tests/native-battle-steps.mts b/work/browser-tests/native-battle-steps.mts
+new file mode 100644
+--- /dev/null
++++ b/work/browser-tests/native-battle-steps.mts
+@@ -0,0 +1,147 @@
++import { orderCodes } from '../../src/browser/engine/order-codes.mts'
++import { withLastActions } from './native-action-journal.mjs'
++import { mapName } from './native-game.mjs'
++
++import type { Page, Locator } from 'playwright-core'
++
++import type {
++  AdventureStart,
++  SharedBattleGame,
++  SharedBattleState,
++} from './shared-battle-native-e2e.types.mjs'
++
++export const castle = {
++  subtype: 'core:castle',
++  template: { animation: 'AVCCAST0.DEF' },
++  options: {
++    name: 'Castellatus',
++    buildings: {
++      allOf: [
++        'core:villageHall',
++        'core:tavern',
++        'core:fort',
++        'core:dwellingLvl1',
++        'core:blacksmith',
++      ],
++    },
++  },
++}
++export const hero = (
++  army: readonly (readonly [string, number])[],
++  options: Readonly<Record<string, unknown>> = {},
++) => ({
++  x: 8,
++  y: 9,
++  options: {
++    type: 'core:christian',
++    army: army.map(([creature, amount]) => ({
++      type: `core:${creature}`,
++      amount,
++    })),
++    ...options,
++  },
++})
++export const guard = (amount: number) => ({ x: 12, y: 9, options: { amount } })
++export const magician = {
++  spellBook: ['core:magicArrow'],
++  artifacts: { spellbook: 'core:spellBook' },
++}
++
++export const actionsOf = (page: Page): Locator =>
++  page.getByRole('navigation', { name: 'Game actions' })
++export const action = (page: Page, name: string | RegExp): Locator =>
++  actionsOf(page).getByRole('button', { name, exact: true })
++export async function chooseMore(
++  page: Page,
++  name: string | RegExp,
++): Promise<void> {
++  await action(page, 'More actions').tap()
++  await withLastActions(page, () =>
++    page.getByRole('menuitem', { name, exact: true }).tap(),
++  )
++}
++
++export async function startAdventure(game: AdventureStart): Promise<void> {
++  const { page } = game
++  await page.getByRole('button', { name: 'New adventure' }).tap()
++  await page.getByRole('button', { name: /Browse maps/u }).tap()
++  await page.getByRole('button', { name: new RegExp(mapName, 'u') }).tap()
++  await page.getByRole('button', { name: 'Start adventure' }).tap()
++  await game.reach('The map', ({ mode, turn }) => mode === 'map' && turn)
++  await actionsOf(page).waitFor()
++}
++
++export async function reachPlacement(
++  game: SharedBattleGame,
++): Promise<SharedBattleState> {
++  await game.command(orderCodes.useCheat, 3)
++  await game.command(orderCodes.centerOnHero)
++  await game.settle()
++  await game.prepare({ pointer: [433, 281, 4] })
++  await game.reach('The path', ({ hasPath }) => hasPath)
++  await game.command(orderCodes.moveHero)
++  await game.reach('The battle', ({ mode }) => mode === 'battle')
++  await game.command(orderCodes.endBattleOpening)
++  return game.reach(
++    'The first turn',
++    (state) =>
++      state.canEndTactics ||
++      (state.round !== undefined && state.round > 0 && state.canAct),
++  )
++}
++
++export async function reachFight(
++  game: SharedBattleGame,
++): Promise<SharedBattleState> {
++  const { canEndTactics } = await reachPlacement(game)
++  if (canEndTactics) await game.command(orderCodes.endTactics)
++  return myTurn(game)
++}
++
++export async function meetGuard(game: SharedBattleGame): Promise<void> {
++  await reachFight(game)
++}
++
++export const myTurn = (
++  game: SharedBattleGame,
++  accepted: (state: SharedBattleState) => boolean | undefined = () => true,
++): Promise<SharedBattleState> =>
++  game.reach(
++    'Your turn',
++    (state) =>
++      state.mode === 'battle' &&
++      state.round !== undefined &&
++      state.round > 0 &&
++      state.canAct &&
++      accepted(state),
++  )
++
++export async function endTurn(
++  game: SharedBattleGame,
++  act: () => Promise<void>,
++): Promise<SharedBattleState> {
++  const turn = game.turns()
++  await act()
++  return myTurn(game, () => game.turns() > turn)
++}
++
++export async function reachCommander(
++  game: SharedBattleGame,
++  first: SharedBattleState,
++): Promise<SharedBattleState> {
++  let state = first
++  if (state.activeUnit === undefined) {
++    throw new Error('Missing active unit')
++  }
++  while (!state.activeUnit.commander) {
++    state = await endTurn(game, () =>
++      actionsOf(game.page)
++        .getByRole('button', { name: /Defend$/u })
++        .tap(),
++    )
++    if (state.activeUnit === undefined) {
++      throw new Error('Missing active unit')
++    }
++  }
++  return state
++}
+diff --git a/work/browser-tests/shared-battle-native-e2e.types.mts b/work/browser-tests/shared-battle-native-e2e.types.mts
+--- a/work/browser-tests/shared-battle-native-e2e.types.mts
++++ b/work/browser-tests/shared-battle-native-e2e.types.mts
+@@ -1,21 +1,36 @@
++import type {
++  BattleUnit,
++  ActiveBattleUnit,
++} from '../../src/browser/battle-state.mjs'
+ import type {
+   SharedDeviceGame,
+   SharedDeviceState,
+ } from './shared-device-steps.types.mjs'
+
+ export interface SharedBattleState extends SharedDeviceState {
++  readonly hasPath?: boolean
++  readonly round?: number
++  readonly activeUnit?: Pick<ActiveBattleUnit, 'commander'>
+   readonly canEndTactics?: boolean
+   readonly dialogKind?: string
+   readonly activeStack?: number
+   readonly spellTargeting?: boolean
+   readonly canAct?: boolean
++
++  readonly battleUnits?: readonly {
++    readonly stackId?: BattleUnit['stackId']
++    readonly occupied: readonly number[]
++  }[]
+ }
+
+-export interface BattleTurn extends SharedBattleState {
+-  readonly battleUnits: readonly {
+-    readonly stackId: number
+-    readonly occupied: readonly number[]
+-  }[]
++export interface AdventureStart {
++  readonly page: SharedDeviceGame['page']
++  reach(
++    label: string,
++    accepted: (
++      state: Pick<SharedDeviceState, 'mode' | 'turn'>,
++    ) => boolean | undefined,
++  ): Promise<unknown>
+ }
+
+ export interface SharedBattleGame extends SharedDeviceGame {
+diff --git a/work/browser-tests/battle-replay-native-e2e.mts b/work/browser-tests/battle-replay-native-e2e.mts
+--- a/work/browser-tests/battle-replay-native-e2e.mts
++++ b/work/browser-tests/battle-replay-native-e2e.mts
+@@ -1,7 +1,7 @@
+ import { orderCodes } from '../../src/browser/engine/order-codes.mts'
+ import assert from 'node:assert/strict'
+ import { button, createMatch, reachMatch } from './hosted-match-steps.mts'
+-import { actionsOf } from './native-battle-steps.mjs'
++import { actionsOf } from './native-battle-steps.mts'
+ import {
+   fightQuickly,
+   isResult,
+diff --git a/work/browser-tests/builder-native-e2e.mts b/work/browser-tests/builder-native-e2e.mts
+--- a/work/browser-tests/builder-native-e2e.mts
++++ b/work/browser-tests/builder-native-e2e.mts
+@@ -1,7 +1,7 @@
+ import assert from 'node:assert/strict'
+ import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
+ import { openLocalSite } from './local-site.mts'
+-import { action, castle, startAdventure } from './native-battle-steps.mjs'
++import { action, castle, startAdventure } from './native-battle-steps.mts'
+ import { openNativeGame } from './native-game.mjs'
+ import {
+   phrases,
+diff --git a/work/browser-tests/empty-player-native-e2e.mts b/work/browser-tests/empty-player-native-e2e.mts
+--- a/work/browser-tests/empty-player-native-e2e.mts
++++ b/work/browser-tests/empty-player-native-e2e.mts
+@@ -1,5 +1,5 @@
+ import assert from 'node:assert/strict'
+-import { action } from './native-battle-steps.mjs'
++import { action } from './native-battle-steps.mts'
+ import { mapName, openNativeGame } from './native-game.mjs'
+ import { buildServicesMap, placeHero, troops } from './native-services-map.mts'
+ import { localSeats, startForTwo, takeSeat } from './shared-device-steps.mts'
+diff --git a/work/browser-tests/game-menu-dialog-native-e2e.mts b/work/browser-tests/game-menu-dialog-native-e2e.mts
+--- a/work/browser-tests/game-menu-dialog-native-e2e.mts
++++ b/work/browser-tests/game-menu-dialog-native-e2e.mts
+@@ -1,6 +1,6 @@
+ import assert from 'node:assert/strict'
+ import { eventually, focusedElement } from './engine-bridge-fixture.mjs'
+-import { startAdventure } from './native-battle-steps.mjs'
++import { startAdventure } from './native-battle-steps.mts'
+ import { openNativeGame } from './native-game.mjs'
+
+ import type { Locator, Page } from 'playwright-core'
+diff --git a/work/browser-tests/hosted-battle-native-e2e.mts b/work/browser-tests/hosted-battle-native-e2e.mts
+--- a/work/browser-tests/hosted-battle-native-e2e.mts
++++ b/work/browser-tests/hosted-battle-native-e2e.mts
+@@ -9,7 +9,7 @@
+ } from './hosted-match-steps.mts'
+ import { openLocalMatchHost } from './local-match-host.mjs'
+ import { openLocalSite } from './local-site.mts'
+-import { actionsOf, myTurn, reachPlacement } from './native-battle-steps.mjs'
++import { actionsOf, myTurn, reachPlacement } from './native-battle-steps.mts'
+ import { openNativeGame } from './native-game.mjs'
+ import { openNativeMatchServer } from './native-match-server.mjs'
+ import { buildServicesMap, placeHero, troops } from './native-services-map.mts'
+@@ -75,9 +75,9 @@
+   }
+
+   const { canEndTactics } = await reachPlacement(creator)
+-  assert(canEndTactics, 'The attacker places its troops')
++  void (assert(canEndTactics, 'The attacker places its troops'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-battle-native-e2e#1-assert"))
+   await guest.reach('The battle of the guest', ({ mode }) => mode === 'battle')
+-  assert(!guest.state().canEndTactics, 'The defender waits')
++  void (assert(!guest.state().canEndTactics, 'The defender waits'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-battle-native-e2e#2-assert"))
+   await creator.command(endTactics)
+   const acted = new Set<SharedBattleGame>()
+   for (let turn = 0; turn < decisions || acted.size < games.length; turn++) {
+@@ -133,7 +133,7 @@
+   await joinMatch(guest, host)
+   await fight(games)
+   await leaveBattle(games)
+-  assert.deepEqual(host.failures, [], 'No refused request')
++  void (assert.deepEqual(host.failures, [], 'No refused request'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-battle-native-e2e#3-assert.deepEqual"))
+   for (const game of games) game.finish()
+   console.log('PASS', kind, 'two seats fight and one of them retreats')
+ } finally {
+diff --git a/work/browser-tests/hosted-match-native-e2e.mts b/work/browser-tests/hosted-match-native-e2e.mts
+--- a/work/browser-tests/hosted-match-native-e2e.mts
++++ b/work/browser-tests/hosted-match-native-e2e.mts
+@@ -2,7 +2,7 @@
+ import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
+ import { openLocalMatchHost } from './local-match-host.mjs'
+ import { openLocalSite } from './local-site.mts'
+-import { action, actionsOf } from './native-battle-steps.mjs'
++import { action, actionsOf } from './native-battle-steps.mts'
+ import { openNativeGame } from './native-game.mjs'
+ import { openNativeMatchServer } from './native-match-server.mjs'
+
+diff --git a/work/browser-tests/hosted-second-battle-native-e2e.mts b/work/browser-tests/hosted-second-battle-native-e2e.mts
+--- a/work/browser-tests/hosted-second-battle-native-e2e.mts
++++ b/work/browser-tests/hosted-second-battle-native-e2e.mts
+@@ -9,7 +9,7 @@
+ } from './hosted-match-steps.mts'
+ import { openLocalMatchHost } from './local-match-host.mjs'
+ import { openLocalSite } from './local-site.mts'
+-import { actionsOf, reachFight } from './native-battle-steps.mjs'
++import { actionsOf, reachFight } from './native-battle-steps.mts'
+ import { openNativeGame } from './native-game.mjs'
+ import { openNativeMatchServer } from './native-match-server.mjs'
+ import {
+@@ -60,6 +60,10 @@
+   const result = page.getByRole('dialog', { name: 'Victory' })
+   await button(result, /Confirm$/u).tap()
+   await game.reach('The map', ({ mode, turn }) => mode === 'map' && turn)
++  if (first.battleUnits === undefined) {
++    throw new Error('Missing battle units')
++  }
++
+   return first.battleUnits.length
+ }
+
+@@ -91,8 +95,8 @@
+   await createMatch(game, host)
+   const troopsBefore = await winBattle(game)
+   await returnToMatch(game)
+-  assert.equal(await winBattle(game), troopsBefore, 'The second battle')
+-  assert.deepEqual(host.failures, [], 'No refused request')
++  void (assert.equal(await winBattle(game), troopsBefore, 'The second battle'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-second-battle-native-e2e#1-assert.equal"))
++  void (assert.deepEqual(host.failures, [], 'No refused request'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-second-battle-native-e2e#2-assert.deepEqual"))
+   game.finish()
+   console.log('PASS', kind, 'a returning player fights again')
+ } finally {
+diff --git a/work/browser-tests/offline-game-native-e2e.mts b/work/browser-tests/offline-game-native-e2e.mts
+--- a/work/browser-tests/offline-game-native-e2e.mts
++++ b/work/browser-tests/offline-game-native-e2e.mts
+@@ -2,7 +2,7 @@
+ import { chromium } from 'playwright-core'
+ import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
+ import { openLocalSite } from './local-site.mts'
+-import { action, actionsOf } from './native-battle-steps.mjs'
++import { action, actionsOf } from './native-battle-steps.mts'
+ import { followPublishedState } from './native-published-state.mjs'
+ import { openSavedProfile } from './saved-profile.mts'
+ import { silenceTestAudio } from './silent-audio.mts'
+diff --git a/work/browser-tests/online-room-native-e2e.mts b/work/browser-tests/online-room-native-e2e.mts
+--- a/work/browser-tests/online-room-native-e2e.mts
++++ b/work/browser-tests/online-room-native-e2e.mts
+@@ -1,7 +1,7 @@
+ import assert from 'node:assert/strict'
+ import { createLocalLobby } from './local-lobby.mjs'
+ import { openLocalSite } from './local-site.mts'
+-import { actionsOf } from './native-battle-steps.mjs'
++import { actionsOf } from './native-battle-steps.mts'
+ import { openNativeGame } from './native-game.mjs'
+ import type { Page, Locator } from 'playwright'
+
+diff --git a/work/browser-tests/play-settings-native-e2e.mts b/work/browser-tests/play-settings-native-e2e.mts
+--- a/work/browser-tests/play-settings-native-e2e.mts
++++ b/work/browser-tests/play-settings-native-e2e.mts
+@@ -7,7 +7,7 @@
+   hero,
+   meetGuard,
+   startAdventure,
+-} from './native-battle-steps.mjs'
++} from './native-battle-steps.mts'
+ import { openNativeGame } from './native-game.mjs'
+
+ import type { Locator, Page } from 'playwright-core'
+diff --git a/work/browser-tests/quick-battle-steps.mts b/work/browser-tests/quick-battle-steps.mts
+--- a/work/browser-tests/quick-battle-steps.mts
++++ b/work/browser-tests/quick-battle-steps.mts
+@@ -5,7 +5,7 @@
+ import { tablet, useLocalHost } from './hosted-match-steps.mts'
+ import { openLocalMatchHost } from './local-match-host.mjs'
+ import { openLocalSite } from './local-site.mts'
+-import { startAdventure } from './native-battle-steps.mjs'
++import { startAdventure } from './native-battle-steps.mts'
+ import { mapName, openNativeGame } from './native-game.mjs'
+ import { openNativeMatchServer } from './native-match-server.mjs'
+ import {
+@@ -46,7 +46,7 @@
+   )
+
+ function useQuickCombat(page: string): string {
+-  assert(page.includes(savedTweaks), 'The page writes the engine settings')
++  void (assert(page.includes(savedTweaks), 'The page writes the engine settings'), void globalThis[Symbol.for("goonk.hosted.completed")].push("quick-battle-steps#1-assert"))
+
+   return page.replace(
+     savedTweaks,
+@@ -85,7 +85,7 @@
+   await game.page.getByRole('button', { name: 'New adventure' }).waitFor()
+   await game.prepare({ file: quickBattleMap(mapName).toString('base64') })
+   await startAdventure(game)
+-  assert.equal(game.state().onlineGame, false, 'The adventure is local')
++  void (assert.equal(game.state().onlineGame, false, 'The adventure is local'), void globalThis[Symbol.for("goonk.hosted.completed")].push("quick-battle-steps#2-assert.equal"))
+ }
+
+ export async function openQuickBattles(kind: string): Promise<QuickSession> {
+diff --git a/work/browser-tests/shared-battle-native-e2e.mts b/work/browser-tests/shared-battle-native-e2e.mts
+--- a/work/browser-tests/shared-battle-native-e2e.mts
++++ b/work/browser-tests/shared-battle-native-e2e.mts
+@@ -5,7 +5,7 @@
+   endTurn,
+   myTurn,
+   reachFight,
+-} from './native-battle-steps.mjs'
++} from './native-battle-steps.mts'
+ import { mapName, openNativeGame } from './native-game.mjs'
+ import { buildServicesMap, placeHero, troops } from './native-services-map.mts'
+ import { localSeats, startForTwo } from './shared-device-steps.mts'
+@@ -13,7 +13,7 @@
+ import type { Locator, Page } from 'playwright-core'
+ import type {
+   SharedBattleGame,
+-  BattleTurn,
++  SharedBattleState,
+ } from './shared-battle-native-e2e.types.mjs'
+
+ const kind = process.env.TEST_BROWSER || 'chromium'
+@@ -39,13 +39,14 @@
+   name,
+ ) => scope.getByRole('button', { name })
+
+-const letDefend: (game: SharedBattleGame) => Promise<BattleTurn> = (game) =>
+-  endTurn(game, () => game.command(defend))
++const letDefend: (game: SharedBattleGame) => Promise<SharedBattleState> = (
++  game,
++) => endTurn(game, () => game.command(defend))
+
+ async function playUntil(
+   game: SharedBattleGame,
+   unit: number,
+-): Promise<BattleTurn> {
++): Promise<SharedBattleState> {
+   let state = await myTurn(game)
+   for (let turn = 0; turn < turnsBeforeArchers; turn++) {
+     if (state.activeStack === unit) return state
+@@ -64,6 +65,10 @@
+     game,
+     ({ spellTargeting }) => spellTargeting,
+   )
++  if (battleUnits === undefined) {
++    throw new Error('Missing battle units')
++  }
++
+   const target = battleUnits.find(({ stackId }) => stackId === archers)
+   if (target === undefined) {
+     throw new Error('Missing archers')
+@@ -92,7 +97,7 @@
+     'The troop after the hypnotized archers',
+     ({ canAct, activeStack }) => canAct && activeStack !== archers,
+   )
+-  assert.equal(game.state().mode, 'battle')
++  void (assert.equal(game.state().mode, 'battle'), void globalThis[Symbol.for("goonk.hosted.completed")].push("shared-battle-native-e2e#1-assert.equal"))
+   game.finish()
+   console.log('PASS', kind, 'a hypnotized troop obeys the other local player')
+ } finally {
+diff --git a/work/browser-tests/shared-device-native-e2e.mts b/work/browser-tests/shared-device-native-e2e.mts
+--- a/work/browser-tests/shared-device-native-e2e.mts
++++ b/work/browser-tests/shared-device-native-e2e.mts
+@@ -1,6 +1,6 @@
+ import assert from 'node:assert/strict'
+ import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
+-import { action, actionsOf } from './native-battle-steps.mjs'
++import { action, actionsOf } from './native-battle-steps.mts'
+ import { openNativeGame } from './native-game.mjs'
+
+ import type { Locator, Page } from 'playwright-core'
+diff --git a/work/browser-tests/contextual-battle-e2e.mjs b/work/browser-tests/contextual-battle-e2e.mjs
+--- a/work/browser-tests/contextual-battle-e2e.mjs
++++ b/work/browser-tests/contextual-battle-e2e.mjs
+@@ -12,7 +12,7 @@
+   myTurn,
+   reachCommander,
+   startAdventure,
+-} from './native-battle-steps.mjs'
++} from './native-battle-steps.mts'
+ import { openNativeGame } from './native-game.mjs'
+ import { bottom, right, steady } from './simulated-engine.mjs'
+
+@@ -42,20 +42,20 @@
+     Promise.all((await buttons.all()).map((button) => button.boundingBox())),
+   )
+   const details = JSON.stringify({ viewport, boxes })
+-  assert.equal(boxes.length, 3, `Move, Defend and More ${details}`)
++  void (assert.equal(boxes.length, 3, `Move, Defend and More ${details}`), void globalThis[Symbol.for("goonk.hosted.completed")].push("contextual-battle-e2e#1-assert.equal"))
+   for (const [index, box] of boxes.entries()) {
+-    assert(box.width >= 44 && box.height >= 44, `Touchable ${details}`)
+-    assert(Math.abs(box.y - boxes[0].y) < 2, `One row ${details}`)
+-    assert(
++    void (assert(box.width >= 44 && box.height >= 44, `Touchable ${details}`), void globalThis[Symbol.for("goonk.hosted.completed")].push("contextual-battle-e2e#2-assert"))
++    void (assert(Math.abs(box.y - boxes[0].y) < 2, `One row ${details}`), void globalThis[Symbol.for("goonk.hosted.completed")].push("contextual-battle-e2e#3-assert"))
++    void (assert(
+       right(box) <= viewport.width + 1 && bottom(box) <= viewport.height + 1,
+       `On screen ${details}`,
+-    )
+-    if (index) assert(box.x >= right(boxes[index - 1]), `Apart ${details}`)
++    ), void globalThis[Symbol.for("goonk.hosted.completed")].push("contextual-battle-e2e#4-assert"))
++    if (index) void (assert(box.x >= right(boxes[index - 1]), `Apart ${details}`), void globalThis[Symbol.for("goonk.hosted.completed")].push("contextual-battle-e2e#5-assert"))
+   }
+   await action(page, 'More actions').tap()
+   for (const name of ['Magic', 'Targets', 'Wait', 'Inspect'])
+     await page.getByRole('menuitem', { name, exact: true }).waitFor()
+-  assert.equal(await page.getByRole('menuitem').count(), 4)
++  void (assert.equal(await page.getByRole('menuitem').count(), 4), void globalThis[Symbol.for("goonk.hosted.completed")].push("contextual-battle-e2e#6-assert.equal"))
+   await page.keyboard.press('Escape')
+   await page.getByRole('menu').waitFor({ state: 'hidden' })
+ }
+@@ -83,11 +83,11 @@
+   const { page } = game
+   const state = game.state()
+   const enemies = state.battleUnits.filter(({ enemy }) => enemy)
+-  assert(enemies.length > 1, 'Several enemies to choose from')
++  void (assert(enemies.length > 1, 'Several enemies to choose from'), void globalThis[Symbol.for("goonk.hosted.completed")].push("contextual-battle-e2e#7-assert"))
+   for (const [index, unit] of enemies.entries()) {
+-    assert.equal(labelOf(state, unit), 'Attack', 'The Archangel reaches all')
++    void (assert.equal(labelOf(state, unit), 'Attack', 'The Archangel reaches all'), void globalThis[Symbol.for("goonk.hosted.completed")].push("contextual-battle-e2e#8-assert.equal"))
+     await openSide(page, 'Enemies')
+-    assert.equal(await selectTarget(page, index), enemies.length)
++    void (assert.equal(await selectTarget(page, index), enemies.length), void globalThis[Symbol.for("goonk.hosted.completed")].push("contextual-battle-e2e#9-assert.equal"))
+     const card = actionsOf(page).getByRole('button', {
+       name: numbered('Attack', index),
+     })
+@@ -97,7 +97,7 @@
+       .getByText(/^(?:Shot|Attack) · /u)
+       .waitFor()
+     await action(page, 'Back').tap()
+-    assert(await action(page, 'Attack').isEnabled())
++    void (assert(await action(page, 'Attack').isEnabled()), void globalThis[Symbol.for("goonk.hosted.completed")].push("contextual-battle-e2e#10-assert"))
+   }
+ }
+
+@@ -105,17 +105,17 @@
+   const { page } = game
+   const state = game.state()
+   const allies = state.battleUnits.filter(({ enemy }) => !enemy)
+-  assert.equal(allies.length, 3)
+-  assert.equal(state.creatureSpellName, 'Resurrection')
++  void (assert.equal(allies.length, 3), void globalThis[Symbol.for("goonk.hosted.completed")].push("contextual-battle-e2e#11-assert.equal"))
++  void (assert.equal(state.creatureSpellName, 'Resurrection'), void globalThis[Symbol.for("goonk.hosted.completed")].push("contextual-battle-e2e#12-assert.equal"))
+   for (const [index, unit] of allies.entries()) {
+-    assert.equal(labelOf(state, unit), '', 'Nobody to resurrect')
++    void (assert.equal(labelOf(state, unit), '', 'Nobody to resurrect'), void globalThis[Symbol.for("goonk.hosted.completed")].push("contextual-battle-e2e#13-assert.equal"))
+     await openSide(page, 'Allies')
+-    assert.equal(await selectTarget(page, index), allies.length)
++    void (assert.equal(await selectTarget(page, index), allies.length), void globalThis[Symbol.for("goonk.hosted.completed")].push("contextual-battle-e2e#14-assert.equal"))
+     await actionsOf(page)
+       .getByRole('button', { name: numbered('Target', index) })
+       .tap()
+     await action(page, 'Cast Resurrection').waitFor()
+-    assert(await action(page, 'Cast Resurrection').isDisabled())
++    void (assert(await action(page, 'Cast Resurrection').isDisabled()), void globalThis[Symbol.for("goonk.hosted.completed")].push("contextual-battle-e2e#15-assert"))
+   }
+ }
+
+@@ -138,8 +138,8 @@
+     const { heroMana, activeStack } = await aimMagicArrow(game)
+     await cancel()
+     const after = await myTurn(game, ({ spellTargeting }) => !spellTargeting)
+-    assert.equal(after.heroMana, heroMana, 'Leaving a spell costs no mana')
+-    assert.equal(after.activeStack, activeStack, 'Leaving keeps the turn')
++    void (assert.equal(after.heroMana, heroMana, 'Leaving a spell costs no mana'), void globalThis[Symbol.for("goonk.hosted.completed")].push("contextual-battle-e2e#16-assert.equal"))
++    void (assert.equal(after.activeStack, activeStack, 'Leaving keeps the turn'), void globalThis[Symbol.for("goonk.hosted.completed")].push("contextual-battle-e2e#17-assert.equal"))
+     await action(page, 'Cancel spell').waitFor({ state: 'hidden' })
+   }
+ }
+@@ -158,14 +158,14 @@
+   const struck = attacked.battleUnits.find(
+     ({ stackId }) => stackId === enemy.stackId,
+   )
+-  assert(
++  void (assert(
+     !struck || struck.count < enemy.count,
+     `The attack hurts its target ${JSON.stringify({ enemy, struck })}`,
+-  )
++  ), void globalThis[Symbol.for("goonk.hosted.completed")].push("contextual-battle-e2e#18-assert"))
+   const state = await reachCommander(game, attacked)
+   const allies = state.battleUnits.filter((unit) => !unit.enemy)
+   const wounded = allies.findIndex(({ stackId }) => stackId === activeStack)
+-  assert.equal(labelOf(state, allies[wounded]), 'Cast Cure')
++  void (assert.equal(labelOf(state, allies[wounded]), 'Cast Cure'), void globalThis[Symbol.for("goonk.hosted.completed")].push("contextual-battle-e2e#19-assert.equal"))
+   await openSide(page, 'Allies')
+   await selectTarget(page, wounded, 'Heal / Buff')
+   const healed = await endTurn(game, () =>
+@@ -175,7 +175,7 @@
+   )
+   const castsOf = ({ battleUnits: units }) =>
+     units.find(({ stackId }) => stackId === state.activeStack).remainingCasts
+-  assert(castsOf(healed) < castsOf(state), 'Cure spends one cast')
++  void (assert(castsOf(healed) < castsOf(state), 'Cure spends one cast'), void globalThis[Symbol.for("goonk.hosted.completed")].push("contextual-battle-e2e#20-assert"))
+ }
+
+ for (const kind of ['chromium', 'webkit']) {
+diff --git a/work/browser-tests/native-game.mjs b/work/browser-tests/native-game.mjs
+--- a/work/browser-tests/native-game.mjs
++++ b/work/browser-tests/native-game.mjs
+@@ -150,7 +150,7 @@
+       const calls = record.calls
+         .slice(checked)
+         .map((call) => [...call, 0, 0, 0, 0, 0].slice(0, 6))
+-      assert.deepEqual(calls, [wanted], 'One native call')
++      void (assert.deepEqual(calls, [wanted], 'One native call'), void globalThis[Symbol.for("goonk.hosted.completed")].push("native-game#1-assert.deepEqual"))
+     },
+   }
+ }
+@@ -199,6 +199,6 @@
+       await addMap()
+     },
+     close: () => browser.close(),
+-    finish: () => assert.deepEqual(errors, [], 'No error in the game'),
+-  }
+-}
++    finish: () => void (assert.deepEqual(errors, [], 'No error in the game'), void globalThis[Symbol.for("goonk.hosted.completed")].push("native-game#2-assert.deepEqual")),
++  }
++}
+diff --git a/work/browser-tests/native-match-seat.mts b/work/browser-tests/native-match-seat.mts
+--- a/work/browser-tests/native-match-seat.mts
++++ b/work/browser-tests/native-match-seat.mts
+@@ -43,7 +43,7 @@
+       number += 1
+       stream.write(frame(content({ player, number })))
+       const { value } = await within(answers.next(), 'The answer')
+-      assert.equal(value?.number, number, 'The connection answers in order')
++      void (assert.equal(value?.number, number, 'The connection answers in order'), void globalThis[Symbol.for("goonk.hosted.completed")].push("native-match-seat#1-assert.equal"))
+       return value
+     },
+   }
+@@ -57,6 +57,6 @@
+     throw new Error('Missing scenario for two players')
+   }
+   const seats = scenario.seats.map(({ color }) => color)
+-  assert.deepEqual(seats, [0, 1])
++  void (assert.deepEqual(seats, [0, 1]), void globalThis[Symbol.for("goonk.hosted.completed")].push("native-match-seat#2-assert.deepEqual"))
+   return { scenario: scenario.id, seats, factions: seats.map(() => null) }
+ }
+diff --git a/work/browser-tests/hosted-match-steps.mts b/work/browser-tests/hosted-match-steps.mts
+--- a/work/browser-tests/hosted-match-steps.mts
++++ b/work/browser-tests/hosted-match-steps.mts
+@@ -72,10 +72,10 @@
+   })
+   await button(page, 'Create match and get code').tap()
+   await page.getByText('Share this code with your guests').waitFor()
+-  assert.equal(
++  void (assert.equal(
+     await page.getByRole('textbox', { name: 'Invitation code' }).inputValue(),
+     host.roomCode,
+-  )
++  ), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-steps#1-assert.equal"))
+   await button(page, 'Launch game').tap()
+   return reachMatch(game, 'The match of the host')
+ }
