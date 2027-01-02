@@ -22,11 +22,31 @@ const WRITE = 'fs.writeFileSync(cpp,'
 const TEST = '\ntest('
 const PROBE = 'function nativeProbe('
 
+const PRIMORDIAL_TEST = 'tests/era-primordial-source.test.mts'
+const PRIMORDIAL_DIGEST =
+  'ccda38dc19ff9a28ba588a9df8bb1b9a8a0b5d9f81dd62380f5d4f4ffdda7652'
+const STAT_LOOP = 10
+
 export function nativeProbeLayout(
   source: string,
   target: string,
   candidate: string,
 ): string {
+  if (target === PRIMORDIAL_TEST && candidate.includes('checkStatBonuses(')) {
+    if (
+      createHash('sha256').update(source).digest('hex') !== PRIMORDIAL_DIGEST
+    ) {
+      return source
+    }
+
+    const lines = source.split('\n')
+    const loop = lines.splice(STAT_LOOP, 1, 'checkStatBonuses(result);')
+
+    return [...lines, 'function checkStatBonuses(result){', ...loop, '}'].join(
+      '\n',
+    )
+  }
+
   const specification = PROBES.get(target)
   if (!specification || !candidate.includes(PROBE)) {
     return source
@@ -58,7 +78,13 @@ const MOUNT_TEST = 'tests/game-mount.test.mts'
 const HENCHMEN_TEST = 'tests/era-henchmen-contract.test.mts'
 const CLOSED_TEST = 'tests/era-native-closed-dataset.test.mts'
 const EYE_TEST = 'scripts/era-bridge/artifacts/eye278-contract.test.mts'
+const COMMANDER_TEST = 'tests/era-commander-experience-native.test.mts'
+const FACTION_LOOP = 13
 const NATIVE_DIGESTS = new Map([
+  [
+    COMMANDER_TEST,
+    'f1542946d0678e56eec4e66601d749e89cab90408f60e30994645e5687030b13',
+  ],
   [
     CLOSED_TEST,
     'e823b38e34f6e5851a48eb16a40f71e732593f8310018b511053201b43878f48',
@@ -98,6 +124,32 @@ export function nativeTestLayout(
     NATIVE_DIGESTS.get(target)
   ) {
     return source
+  }
+
+  if (target === COMMANDER_TEST) {
+    const fixture =
+      "import {requireFixture} from './quality/node-fixture.mts';\n"
+    const lines = source.split('\n')
+    const loop = lines.splice(FACTION_LOOP, 1, 'checkFactions(p);')
+    const body = loop
+      .join('')
+      .replace(
+        "p.reports['faction-'+type]",
+        "required(proof.reports['faction-'+type],'faction report')",
+      )
+    const main = lines
+      .join('\n')
+      .replace('const read=', REQUIRED + fixture + 'const read=')
+      .replace(
+        /const p=(read[(][^)]+[)])/u,
+        "const p=requireFixture($1,'commanderExperience')",
+      )
+      .replace(
+        /const rules=(read[(][^)]+[)])/u,
+        "const rules=requireFixture($1,'mapCatalogue')",
+      )
+
+    return [main, 'function checkFactions(proof){', body, '}'].join('\n')
   }
 
   if (target === EYE_TEST) {

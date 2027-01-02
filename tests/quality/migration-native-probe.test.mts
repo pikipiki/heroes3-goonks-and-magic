@@ -126,6 +126,22 @@ test('keeps the original settings and rejects unconverted values', () => {
 })
 
 test.each([
+  ['era-primordial-source', 'checkStatBonuses(result)', ''],
+  ['era-primordial-source', 'creatureDamageMax', 'creatureDamageMin'],
+  ['era-primordial-source', '18, 20', '18, 21'],
+  ['era-commander-experience-native', 'checkFactions(p)', ''],
+  ['era-commander-experience-native', 'type < 9', 'type < 8'],
+  ['era-commander-experience-native', 'type ? 4 : 5', 'type ? 5 : 4'],
+  [
+    'era-commander-experience-native',
+    'assertNativeSourceBindings(p.sourceBindings)',
+    '',
+  ],
+  [
+    'era-commander-experience-native',
+    'required(proof.reports',
+    'required(p.reports',
+  ],
   ['eye278-contract', 'val: -3', 'val: 3'],
   ['eye278-contract', 'assert(!admitted', 'assert(admitted'],
   ['eye278-contract', 'mutate(bad)', ''],

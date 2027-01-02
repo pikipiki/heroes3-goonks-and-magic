@@ -23,7 +23,78 @@ const CANDIDATE_ASSET = z.object({
   bytes: z.number(),
 })
 
+const COMMANDER_SCENARIO = z.object({
+  type: z.number(),
+  ai: z.boolean(),
+  reserve: z.boolean(),
+  legacy: z.boolean(),
+  desktop: z.boolean(),
+  raw: z.number(),
+  checkpointReload: z.boolean(),
+  completedText: z.string(),
+  order: z.array(z.unknown()),
+  packetOrder: z.array(z.string()),
+  commanderLevels: z.array(z.number()),
+})
+const COMMANDER_REPORT = z.object({
+  passed: z.boolean(),
+  errors: z.array(z.unknown()),
+  engineSha256: z.string(),
+  scenarios: z.tuple([COMMANDER_SCENARIO]).rest(z.unknown()),
+})
+const COMMANDER_PROOF = z.looseObject({
+  nativeReceiversAvailable: z.boolean(),
+  engineSha256: z.string(),
+  sourceBindings: z.record(z.string(), z.string()),
+  nativeBuild: z.object({ exitCode: z.number() }),
+  serialization: z.object({
+    saveVersion: z.number(),
+    previousSaveVersion: z.number(),
+    choiceCount: z.number(),
+    packetType: z.number(),
+  }),
+  sourceAudit: z.object({
+    trackedFilesChecked: z.number(),
+    mismatches: z.array(z.unknown()),
+  }),
+  reports: z
+    .object({
+      'faction-1': COMMANDER_REPORT,
+      reserve: COMMANDER_REPORT,
+      ai: COMMANDER_REPORT,
+      cap: COMMANDER_REPORT,
+      reference: COMMANDER_REPORT,
+      baseline: COMMANDER_REPORT,
+      suppressed: COMMANDER_REPORT,
+      'hero-negative': COMMANDER_REPORT,
+      negative: COMMANDER_REPORT,
+      wrap: COMMANDER_REPORT,
+      legacy940: COMMANDER_REPORT,
+    })
+    .catchall(COMMANDER_REPORT),
+  oldReaderControl: z.object({
+    scenarios: z
+      .tuple([
+        z.object({ readerVersion: z.number(), futureVersion: z.number() }),
+      ])
+      .rest(z.unknown()),
+  }),
+  regressionScenarioCount: z.number(),
+  archive: z.object({ runtimeFiles: z.array(z.unknown()) }),
+})
+
 export const EXPERIENCE_FIXTURES = {
+  fearDefinition: z.object({
+    antichrist: z.object({
+      abilities: z.object({ fearful: z.looseObject({ type: z.string() }) }),
+    }),
+  }),
+  fearMarker: z.object({
+    antichrist: z.object({
+      abilities: z.object({ fearful: z.looseObject({ stacking: z.string() }) }),
+    }),
+  }),
+  commanderExperience: COMMANDER_PROOF,
   closedDataset: z.object({
     activationReady: z.boolean(),
     candidateIds: z.array(z.number()),

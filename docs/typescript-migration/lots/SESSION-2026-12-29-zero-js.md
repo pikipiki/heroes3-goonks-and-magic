@@ -1,5 +1,32 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, commandant et dragons primordiaux
+
+129 conversions reconnues depuis 394fa3f15, dont deux depuis 01ee46a45.
+G0 compte 397 fichiers actifs, dont 303 tests, 50 outils, 34 sources
+et 10 prototypes. Les 1 063 originaux gelés sont intacts.
+
+Les deux fichiers de tests déjà soumis à DeepSeek ont été repris localement.
+Le contrôle strict ciblé et la fidélité passent. Les traces Node avant
+et après donnent un cas commandant avec 292 assertions et deux cas dragons
+avec 48 assertions dans le même ordre, sans saut avec les données source.
+La vérification du commandant conserve la boucle des neuf factions avec
+une transformation liée à l’empreinte de l’original. Les quatre statistiques des dragons
+sont contrôlées dans une fonction séparée, avec trois tests de mutation.
+Les sept suites
+Vitest Node ciblées passent, 149 cas, couverture complète des sept modules
+mesurés. Pas de nouvel envoi ni de test navigateur local.
+
+Le test du catalogue de sorts passe séparément, trois cas et vingt
+assertions identiques. Son JavaScript a changé depuis 394fa3f15.
+Conserver sa conversion hors du lot jusqu’à publication du prérequis.
+Même précaution pour le test des sons de banque. Continuer avec les
+tests dont la source de référence est inchangée. Réserver DeepSeek aux
+candidats inédits proches de la validation, sans réouvrir les vagues.
+Reporter les calculs locaux lourds pendant le ralentissement du Mac.
+Qualification, publication et Safari restent à faire sur le lot groupé.
+Le témoin G2 ci-dessous concerne uniquement fcda3e56e.
+
 ## 2 janvier 2027 — P08, minicarte et fortifications
 
 Le lot sur 394fa3f15 compte 127 conversions reconnues. G0 laisse 399

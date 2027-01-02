@@ -1998,7 +1998,7 @@
       "count": 9
     }
   },
-  "tests/era-commander-experience-native.test.mjs": {
+  "tests/era-commander-experience-native.test.mts": {
     "id-length": {
       "count": 7
     }
@@ -2448,7 +2448,7 @@
       "count": 2
     }
   },
-  "tests/era-primordial-source.test.mjs": {
+  "tests/era-primordial-source.test.mts": {
     "id-length": {
       "count": 11
     }

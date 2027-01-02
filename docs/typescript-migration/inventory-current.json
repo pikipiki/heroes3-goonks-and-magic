@@ -29816,5 +29816,39 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Vitest Node, vérifie le refus de la suppression, de la permutation et de la modification des assertions de siège."
+  },
+  "tests/era-commander-experience-native.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-commander-experience-native.test.mts."
+  },
+  "tests/era-commander-experience-native.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-commander-experience-native.test.mjs",
+    "evidence": "1 test Node et 292 appels d’assertion dans le même ordre pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "f1542946d0678e56eec4e66601d749e89cab90408f60e30994645e5687030b13",
+      "candidateSha256": "fd06554645e5c34cb7118663e29aa26c7dfb0d944b2aced2405f83249c76ed7c",
+      "tests": 1,
+      "assertionTraceSha256": "d940a93051a3f06ec02d5df0937ee67174c9c99ea2d7406f62eeb9ed0c6fb1cc"
+    }
+  },
+  "tests/era-primordial-source.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-primordial-source.test.mts."
+  },
+  "tests/era-primordial-source.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-primordial-source.test.mjs",
+    "evidence": "2 tests Node et 48 appels d’assertion dans le même ordre pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "ccda38dc19ff9a28ba588a9df8bb1b9a8a0b5d9f81dd62380f5d4f4ffdda7652",
+      "candidateSha256": "e54e726b9265cb77c674e3b70e2ba66fa51cfd55561e52b59f99578c3bcf029d",
+      "tests": 2,
+      "assertionTraceSha256": "c5811d9b9343bef2181814d4ca9e9c9714c7be146d9b22c851c7ed884bf04708"
+    }
   }
 }
