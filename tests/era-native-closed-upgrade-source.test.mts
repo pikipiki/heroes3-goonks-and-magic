@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readUnconditionalSourceUpgrades } from '../scripts/era-bridge/creatures/native-closed-upgrade-source.mjs'
+import { readUnconditionalSourceUpgrades } from './fixtures/era-gameplay/creature-upgrades.mts'
 test('symbolic/numeric depth-zero upgrade assignments override cfg and earlier values', () => {
   const s =
     '!?FU(tum_SetUpNewUpgrades);\n!!MA:U304/305;\n!!MA:U(A)/(B);\n!!if&x1;\n!!MA:U304/999;\n!!en;\n!!MA:U(A)/(CORE);\n!#FU(tum_SetUpNewUpgrades):P;'

@@ -18804,7 +18804,7 @@
   "tests/era-native-closed-upgrade-source.test.mts": {
     "role": "active_test",
     "owner": "quality",
-    "evidence": "Parité P09 après contrôle d’AST et de 2 résultats des tests."
+    "evidence": "Parité P09 après contrôle d’AST et de 2 résultats des tests. Lecteur des améliorations vérifié face à son original."
   },
   "tests/era-native-closed-upgrade-source.test.mjs": {
     "role": "removed",
@@ -19328,7 +19328,7 @@
     "role": "active_test",
     "owner": "quality",
     "javascriptPredecessor": "tests/era-native-closed-xp-overlap.test.mjs",
-    "evidence": "Contrôle strict et parité du code exécutable et des cas Node avant et après le port."
+    "evidence": "Contrôle strict et parité du code exécutable et des cas Node avant et après le port. Dépendance des créatures remplacée après comparaison avec le module archivé."
   },
   "tests/era-rogue-ambush-rules-native.test.mjs": {
     "role": "removed",
@@ -20441,7 +20441,7 @@
   "tests/era-native-closed-fixed-point.test.mts": {
     "role": "active_test",
     "owner": "quality",
-    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript.",
+    "evidence": "Découverte et parité des tests exécutés dans le lot TypeScript. Dépendance des créatures remplacée après comparaison avec le module archivé.",
     "javascriptPredecessor": "tests/era-native-closed-fixed-point.test.mjs"
   },
   "tests/era-mithril-golem.test.mjs": {
@@ -29138,5 +29138,15 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Contrats des artefacts 180, 220, 264, 265 et 269 à 271. Trois suites Node et 24 assertions vérifiées face aux archives."
+  },
+  "tests/fixtures/era-gameplay/creature-closure.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Contrats des dépendances des créatures et des conflits de bonus, six tests Node et dix assertions dans le même ordre."
+  },
+  "tests/fixtures/era-gameplay/creature-upgrades.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Lecture des améliorations de créatures, deux tests Node et huit assertions dans le même ordre."
   }
 }

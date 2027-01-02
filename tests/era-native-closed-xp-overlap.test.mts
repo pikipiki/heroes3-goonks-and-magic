@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { intrinsicXPObligations } from '../scripts/era-bridge/creatures/native-closed-xp-overlap.mjs'
+import { intrinsicXPObligations } from './fixtures/era-gameplay/creature-closure.mts'
 const row = (modifier: string, values: number[]) => ({
   code: 'f',
   modifier,

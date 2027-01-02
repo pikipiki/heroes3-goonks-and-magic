@@ -2,10 +2,11 @@
 
 ## État du 2 janvier 2027
 
-Les neuf remplacements font passer de 149 à 140 le nombre de cibles
+Les douze remplacements font passer de 149 à 137 le nombre de cibles
 historiques identifiées par chemins littéraux. Les imports calculés examinés ajoutent
-quatre autres cibles. Au total, 155 consommateurs référencent 144 modules
-historiques par 289 couples distincts. Deux couples ne concernent que
+quatre autres cibles. Le contrôle complémentaire des commandes a repéré
+32 cibles supplémentaires. Au total, 160 consommateurs référencent
+173 modules historiques par 318 couples distincts. Deux couples ne concernent que
 des types. Ces compteurs recoupent les fichiers de G0 et ne s’ajoutent
 pas au nombre de conversions restantes.
 
@@ -15,7 +16,10 @@ de ces tests restent à traiter, dont le compilateur des artefacts.
 Les tests du cache d’expérience et des points de vie des demeures
 utilisent `experience-cache.mts` et `dwelling-health.mts` dans le même
 répertoire. Les services des artefacts 180, 220, 264, 265 et 269 à 271
-utilisent `artifact-policies.mts`. Les neuf modules d’origine restent dans les archives.
+utilisent `artifact-policies.mts`. Les suites des créatures
+utilisent `creature-closure.mts` et `creature-upgrades.mts` pour la fermeture
+des dépendances, les conflits des bonus et les améliorations. Les douze
+modules d’origine restent dans les archives.
 
 ## Méthode de reprise
 
@@ -42,7 +46,24 @@ utilisent `artifact-policies.mts`. Les neuf modules d’origine restent dans les
    transitifs des remplacements. Clôturer après élimination des dépendances
    actives au JavaScript historique et vérification de la publication.
 
-## Imports repérés
+## Commandes et entrées des parcours
+
+Les commandes couvrent 14 scripts de quality-journeys.sh, huit appels
+directs de packaged-checks.sh, huit entrées de engine-journeys/*.txt et
+deux sous-processus Node dans les tests de démolition et d’Oblivion.
+Le lanceur retry-browser-crash.mts préfère le fichier .mjs quand il existe.
+Pour conserver les archives, modifier la sélection du consommateur actif
+et vérifier chaque parcours migré sur GitHub Actions public. Les commandes
+sont comptées par fichier consommateur et cible distincte.
+
+Les 41 noms de scripts G2 ne pointent pas directement vers les archives.
+Le témoin companion-banner cite deux dépendances gelées déjà recensées,
+native-save-completed et native-ui-actions. Conserver ces liens dans les
+preuves tant que leurs remplacements ne sont pas validés. Poursuivre les
+contrôles des commandes construites à partir de variables et des imports
+transitifs. Une mention dans un double Vitest ne prouve pas une exécution.
+
+## Imports et commandes repérés
 
 Les lignes sont classées par nombre de consommateurs. La mention « calculé »
 désigne un chemin par défaut reconstitué. La mention « type » seule désigne
@@ -89,6 +110,7 @@ valeur sont comptés une seule fois.
 | `docs/typescript-migration/evidence/browser-modules/dom-environment.mjs` | 1 | `docs/typescript-migration/evidence/browser-modules/cases/hosting-bootstrap.mts` |
 | `scripts/era-bridge/artifacts/eye278-contract.mjs` | 1 | `scripts/era-bridge/artifacts/eye278-contract.test.mjs` |
 | `scripts/era-bridge/artifacts/eyes275276-validation.mjs` | 1 | `tests/era-eyes275276-validation.test.mts` |
+| `scripts/era-bridge/artifacts/install-reviewed-oblivion.mjs` | 1 | `tests/era-oblivion-artifact.test.mts` (commande) |
 | `scripts/era-bridge/artifacts/oblivion.mjs` | 1 | `tests/era-oblivion-artifact.test.mts` |
 | `scripts/era-bridge/artifacts/silence-cape.mjs` | 1 | `tests/era-silence-cape.test.mts` |
 | `scripts/era-bridge/artifacts/spell-catalogue.mjs` | 1 | `tests/era-spell-catalogue.test.mjs` |
@@ -96,13 +118,11 @@ valeur sont comptés une seule fois.
 | `scripts/era-bridge/campaigns/build-admitted-catalog.mjs` | 1 | `tests/era-campaign-catalog-admission.test.mts` |
 | `scripts/era-bridge/campaigns/build-native-metadata.mjs` | 1 | `tests/era-campaign-media.test.mts` |
 | `scripts/era-bridge/campaigns/build-native-registry.mjs` | 1 | `tests/era-campaign-native-registry.test.mjs` |
+| `scripts/era-bridge/campaigns/generate-demolition-data.mjs` | 1 | `tests/era-campaign-demolition.test.mts` (commande) |
 | `scripts/era-bridge/campaigns/generate-fire-art.mjs` | 1 | `tests/era-campaign-fire.test.mts` |
 | `scripts/era-bridge/campaigns/legacy-importer.mjs` | 1 | `tests/era-campaign-legacy.test.mts` |
 | `scripts/era-bridge/creatures/archer-profiles.mjs` | 1 | `tests/era-final-experience.test.mts` |
 | `scripts/era-bridge/creatures/biology.mjs` | 1 | `tests/era-native-closed-biology.test.mts` |
-| `scripts/era-bridge/creatures/native-closed-fixed-point.mjs` | 1 | `tests/era-native-closed-fixed-point.test.mts` |
-| `scripts/era-bridge/creatures/native-closed-upgrade-source.mjs` | 1 | `tests/era-native-closed-upgrade-source.test.mts` |
-| `scripts/era-bridge/creatures/native-closed-xp-overlap.mjs` | 1 | `tests/era-native-closed-xp-overlap.test.mts` |
 | `scripts/era-bridge/creatures/original-faerie.mjs` | 1 | `tests/era-original-faerie.test.mts` |
 | `scripts/era-bridge/creatures/source-bank-xp.mjs` | 1 | `tests/era-source-bank-xp.test.mts` |
 | `scripts/era-bridge/creatures/source-dwelling-xp.mjs` | 1 | `tests/era-source-dwelling-xp.test.mts` |
@@ -152,13 +172,41 @@ valeur sont comptés une seule fois.
 | `scripts/era-bridge/roster8/stronghold-source.mjs` | 1 | `tests/era-creature-spell-immunity.test.mts` |
 | `scripts/era-bridge/roster8/templar-caster.mjs` | 1 | `tests/era-templar-caster.test.mts` |
 | `scripts/era-bridge/roster8/town-access.mjs` | 1 | `tests/era-bridge-roster8.test.mts` |
+| `work/browser-tests/adibou-native-e2e.mjs` | 1 | `tests/quality/packaged-checks.sh` (commande) |
+| `work/browser-tests/army-upgrades-native-e2e.mjs` | 1 | `tests/quality/packaged-checks.sh` (commande) |
+| `work/browser-tests/battle-accessibility-e2e.mjs` | 1 | `tests/quality/quality-journeys.sh` (commande) |
+| `work/browser-tests/battle-commander-layout-e2e.mjs` | 1 | `tests/quality/quality-journeys.sh` (commande) |
+| `work/browser-tests/battle-guidance-e2e.mjs` | 1 | `tests/quality/engine-journeys/services-1.txt` (commande) |
 | `work/browser-tests/build-goonk-motion.mjs` | 1 | `work/browser-tests/build-goonk.mjs` |
 | `work/browser-tests/build-goonk-third.mjs` | 1 | `work/browser-tests/build-goonk.mjs` |
 | `work/browser-tests/build-goonk-town.mjs` | 1 | `work/browser-tests/build-goonk.mjs` |
+| `work/browser-tests/creature-inspection-landscape-e2e.mjs` | 1 | `tests/quality/quality-journeys.sh` (commande) |
+| `work/browser-tests/creature-power-e2e.mjs` | 1 | `tests/quality/quality-journeys.sh` (commande) |
+| `work/browser-tests/creature-purchase-composition-e2e.mjs` | 1 | `tests/quality/quality-journeys.sh` (commande) |
+| `work/browser-tests/creature-upgrade-layout-e2e.mjs` | 1 | `tests/quality/quality-journeys.sh` (commande) |
 | `work/browser-tests/era-native-closed-fixture.mjs` | 1 | `tests/era-native-closed-fixture.test.mts` |
+| `work/browser-tests/general-review-native-e2e.mjs` | 1 | `tests/quality/engine-journeys/services-1.txt` (commande) |
+| `work/browser-tests/guild-intelligence-native-e2e.mjs` | 1 | `tests/quality/engine-journeys/services-2.txt` (commande) |
+| `work/browser-tests/hero-army-details-native-e2e.mjs` | 1 | `tests/quality/packaged-checks.sh` (commande) |
+| `work/browser-tests/hero-spellbook-native-e2e.mjs` | 1 | `tests/quality/packaged-checks.sh` (commande) |
+| `work/browser-tests/loading-e2e.mjs` | 1 | `tests/quality/engine-journeys/installation-1.txt` (commande) |
+| `work/browser-tests/map-overview-native-e2e.mjs` | 1 | `tests/quality/engine-journeys/exploration-1.txt` (commande) |
+| `work/browser-tests/menu-e2e.mjs` | 1 | `tests/quality/engine-journeys/preparation-1.txt` (commande) |
+| `work/browser-tests/menu-launch-e2e.mjs` | 1 | `tests/quality/packaged-checks.sh` (commande) |
+| `work/browser-tests/new-game-in-session-e2e.mjs` | 1 | `tests/quality/engine-journeys/preparation-1.txt` (commande) |
+| `work/browser-tests/offline-install-retry-e2e.mjs` | 1 | `tests/quality/quality-journeys.sh` (commande) |
+| `work/browser-tests/offline-release-e2e.mjs` | 1 | `tests/quality/quality-journeys.sh` (commande) |
+| `work/browser-tests/recruitment-screens-regression-e2e.mjs` | 1 | `tests/quality/quality-journeys.sh` (commande) |
+| `work/browser-tests/recruitment-selection-scroll-e2e.mjs` | 1 | `tests/quality/quality-journeys.sh` (commande) |
+| `work/browser-tests/session-recovery-e2e.mjs` | 1 | `tests/quality/packaged-checks.sh` (commande) |
 | `work/browser-tests/source35-inspect-contract.mjs` | 1 | `tests/era-source35-inspect-contract.test.mts` |
+| `work/browser-tests/spell-reuse-transition-e2e.mjs` | 1 | `tests/quality/quality-journeys.sh` (commande) |
+| `work/browser-tests/tavern-army-details-native-e2e.mjs` | 1 | `tests/quality/packaged-checks.sh` (commande) |
+| `work/browser-tests/town-navigation-native-e2e.mjs` | 1 | `tests/quality/engine-journeys/exploration-1.txt` (commande) |
 | `work/browser-tests/tum-preinit.test.mjs` | 1 | `tests/tum-browser-fixtures.test.mts` |
 | `work/browser-tests/tum-third-upgrade-cost-order.mjs` | 1 | `tests/era-third-upgrade-costs.test.mjs` |
+| `work/browser-tests/ui-hosting-fallback-e2e.mjs` | 1 | `tests/quality/packaged-checks.sh` (commande) |
+| `work/browser-tests/weekly-context-rail-e2e.mjs` | 1 | `tests/quality/quality-journeys.sh` (commande) |
 | `work/browser-tests/wog-advanced-class-identity-cases.mjs` | 1 | `work/browser-tests/wog-henchmen-native-e2e.mjs` |
 | `work/browser-tests/wog-advanced-class-points-cases.mjs` | 1 | `work/browser-tests/wog-henchmen-native-e2e.mjs` |
 | `work/browser-tests/wog-commander-words-cases.mjs` | 1 | `work/browser-tests/wog-henchmen-native-e2e.mjs` |
@@ -188,11 +236,13 @@ valeur sont comptés une seule fois.
 | `work/browser-tests/wog-mithril-dwelling-levels-cases.mjs` | 1 | `tests/era-mithril-dwelling-levels.test.mjs` |
 | `work/browser-tests/wog-mithril-live-levels-cases.mjs` | 1 | `tests/era-mithril-live-levels.test.mjs` |
 | `work/browser-tests/wog-mithril-source-option-cases.mjs` | 1 | `tests/era-mithril-source-options.test.mts` |
+| `work/browser-tests/wog-options-stability-e2e.mjs` | 1 | `tests/quality/quality-journeys.sh` (commande) |
 | `work/browser-tests/wog-rogue-ambush-cases.mjs` | 1 | `work/browser-tests/wog-henchmen-native-e2e.mjs` |
 | `work/browser-tests/wog-source-artifact-capacity-cases.mjs` | 1 | `work/browser-tests/wog-henchmen-native-e2e.mjs` |
 | `work/browser-tests/wog-source-artifact-grant-cases.mjs` | 1 | `work/browser-tests/wog-henchmen-native-e2e.mjs` |
 | `work/browser-tests/wog-source-artifact-native-assembly-cases.mjs` | 1 | `work/browser-tests/wog-henchmen-native-e2e.mjs` |
 | `work/browser-tests/wog-source-artifact-pool-cases.mjs` | 1 | `work/browser-tests/wog-henchmen-native-e2e.mjs` |
+| `work/browser-tests/wog-specialist-layout-e2e.mjs` | 1 | `tests/quality/quality-journeys.sh` (commande) |
 | `work/browser-tests/wog-temporary-battle-army-cases.mjs` | 1 | `work/browser-tests/wog-henchmen-native-e2e.mjs` |
 | `work/browser-tests/wog-town-banner-cases.mjs` | 1 | `work/browser-tests/wog-henchmen-native-e2e.mjs` |
 

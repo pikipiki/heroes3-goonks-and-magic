@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {
   closeCreatureDependencies,
   assertPinned,
-} from '../scripts/era-bridge/creatures/native-closed-fixed-point.mjs'
+} from './fixtures/era-gameplay/creature-closure.mts'
 type CreatureRecord = {
   nativeId: string
   dependencies: string[]

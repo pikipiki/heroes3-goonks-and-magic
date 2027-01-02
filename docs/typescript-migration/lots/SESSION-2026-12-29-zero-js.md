@@ -1,5 +1,32 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08 et P09, dépendances des créatures et commandes
+
+Les suites de fermeture des dépendances, de conflits des bonus
+d’expérience et d’améliorations des créatures utilisent deux modules
+TypeScript stricts dans tests/fixtures/era-gameplay. Huit tests réussis,
+18 assertions dans le même ordre. Les 6 596 comparaisons sur les bonus et
+les graphes et 480 sur les améliorations concordent avec les archives.
+TypeScript strict, lint, format, signaux, inventaire et commentaires verts.
+
+Après douze remplacements, il reste 137 modules référencés par imports
+littéraux et quatre par imports calculés. La carte des dépendances
+historiques ajoute 32 cibles de commandes jusque-là absentes du relevé,
+soit 173 modules, 160 consommateurs et 318 couples. Préserver les
+1 063 originaux, contrôler les commandes calculées et les dépendances
+transitives. Ces chiffres ne s’additionnent pas au G0, qui reste à
+432 fichiers (338 tests, 50 outils, 34 sources, 10 prototypes).
+
+Les 94 conversions depuis `394fa3f15` restent hors production.
+Rejeu public des originaux G2, exécution 53221447697 sur `4d9ce1544`,
+à vérifier avant envoi. Le recrutement en ville a quatre diagnostics
+après préparation. Le commandant en a 28, à préparer davantage. Ne pas
+confondre avec le recrutement du commandant déjà reçu, réservé après
+publication du correctif d’import. DeepSeek limité aux fichiers presque
+finis, vagues suspendues à 1/20. Navigateurs uniquement sur GitHub Actions
+public. Autorisation limitée aux références de couverture dans pages.yml.
+Aucun déploiement du serveur du relais.
+
 ## 2 janvier 2027 — P08 et P09, campagnes et services des artefacts
 
 G0 compte 432 fichiers (338 tests, 50 outils, 34 sources, 10 prototypes).
