@@ -28,6 +28,7 @@ test('validates town commands without replacing the input', () => {
 test.each([
   [CITY, READ, 'turn'],
   ['work/browser-tests/qualify-tavern-candidate.mts', READ, 'candidate'],
+  ['work/browser-tests/qualify-commander-states.mts', READ, 'candidate'],
   ['work/browser-tests/qualify-campaign-bonus.mts', READ, 'bonus'],
   ['work/browser-tests/qualify-town-transfer.mts', READ, 'command'],
   [CAVE, READ, 'command'],

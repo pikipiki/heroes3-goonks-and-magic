@@ -21,6 +21,7 @@ import type { CallExpression, Identifier } from 'typescript'
 const CAVE = 'work/browser-tests/qualify-cave-demolition.mts'
 export const TOWN_TESTS: ReadonlyMap<string, string> = new Map([
   ['work/browser-tests/qualify-tavern-candidate.mts', 'candidate'],
+  ['work/browser-tests/qualify-commander-states.mts', 'candidate'],
   ['work/browser-tests/qualify-campaign-bonus.mts', 'bonus'],
   ['work/browser-tests/qualify-city-scenes.mts', 'turn'],
   ['work/browser-tests/qualify-town-transfer.mts', 'command'],

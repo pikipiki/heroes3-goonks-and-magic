@@ -948,6 +948,8 @@
       "name": "commander-states",
       "script": "qualify-commander-states",
       "sources": [
+        "work/browser-tests/qualify-commander-fixture.mts",
+        "work/browser-tests/qualify-commander-fixture.types.mts",
         "scripts/browser-module-resolution.mts",
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",

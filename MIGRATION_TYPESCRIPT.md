@@ -4,6 +4,27 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08, séparation des données du commandant
+
+Le script du témoin G2 réutilise les mêmes dimensions, types MIME, noms
+et données de scénario dans `qualify-commander-fixture.mts`. La réinsertion
+des déclarations après effacement des types reconstitue le JavaScript
+initial après formatage. Les 24 comparaisons et les 48 empreintes de
+référence du parcours sur 53221447697 sont vérifiées. Le brouillon strict
+passe de 353 à 265 lignes et conserve six diagnostics de paramètres.
+La validation de la commande utilise le schéma existant des champs opcode
+et index, uniquement pour la lecture d’origine dans ce témoin.
+
+Vérifications locales sans navigateur, TypeScript strict, 22 tests Node
+du contrôle de fidélité, lint, format, signaux, inventaire et commentaires.
+G0 reste à 432 fichiers et 94 conversions hors production. Rejouer
+commander-states sur GitHub Actions public avant le prochain envoi et
+comparer les 48 images. Le pilote de recrutement isolé 53224315032 est
+vert pour son parcours mais son bilan global indique trois variantes
+actuelles et 182 anciennes. Ne pas le confondre avec une qualification.
+Poursuivre les essais isolés uniquement, sans toucher aux workflows, aux
+1 063 originaux ni au registre.
+
 ## 2 janvier 2027 — P08 et P09, pilote OpenCode et dépendances transitives
 
 Le pilote isolé `migration/essai-opencode-recrutement-270102`, commit

@@ -29164,5 +29164,10 @@
     "evidence": "Lecture de la table des bonus de créatures et diagnostics par ligne.",
     "owner": "quality",
     "role": "active_test"
+  },
+  "work/browser-tests/qualify-commander-fixture.mts": {
+    "evidence": "Données du témoin G2 du commandant. Script identique après réinsertion des déclarations et effacement des types.",
+    "owner": "test-fixtures",
+    "role": "active_test"
   }
 }
