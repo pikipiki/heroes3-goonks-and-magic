@@ -1,5 +1,16 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — rejeu groupé WoG, ne pas fusionner
+
+La tâche 165059013971 a réussi les quatre exécutions, les comparaisons
+des journaux et les 66 assertions avant et après. La commande finale de
+présence des identifiants a échoué sur la casse du nom de fonction jq.
+La commande corrigée a été vérifiée sur les traces téléchargées. Rejouer
+ensemble les trois modules, avec les mêmes assertions et vérifications.
+Les onze fichiers TypeScript de contrôle et les trois brouillons ont été
+vérifiés ensemble dans leurs projets respectifs. Aucun changement de
+workflow ni de seuil. Retour à migration/temoins-p08-270102.
+
 ## 2 janvier 2027 — mesure de l’IA WoG, ne pas fusionner
 
 La tâche 165056669765 a réussi sur les huit scénarios JavaScript et
