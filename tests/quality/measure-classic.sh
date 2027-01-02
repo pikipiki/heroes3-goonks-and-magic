@@ -16,17 +16,22 @@ node work/browser-tests/static-server.mjs > "$RUNNER_TEMP/classic-server.log" 2>
 server_pid=$!
 trap 'kill "$server_pid" 2>/dev/null || true' EXIT
 curl --retry 5 --retry-connrefused --retry-delay 1 -fsS "$GOONK_TEST_ORIGIN/engine-build.json" | cmp - "$GOONK_TEST_SITE_ROOT/engine-build.json"
-git apply --whitespace=error tests/quality/fixtures/classic-before.diff
-failed=0
-for scenario in en loot-artifacts team-ai wizardry-scroll bounty-combat espionage warehouses fr; do
-  echo "Scenario $scenario"
-  output="$proof/before-$scenario.json"
-  if GOONK_CASES="$scenario" GOONK_CLASSIC_TRACE="$output" node --import ./tests/quality/classic-completed.mts work/browser-tests/wog-four-lots-classic-native-e2e.mjs | tee "$proof/before-$scenario.log"; then
-    grep -q '^PASS ' "$proof/before-$scenario.log"
+for phase in before after; do
+  patch="tests/quality/fixtures/classic-$phase.diff"
+  git apply --whitespace=error "$patch"
+  for scenario in en loot-artifacts; do
+    echo "Scenario $scenario $phase"
+    output="$proof/$phase-$scenario.json"
+    GOONK_CASES="$scenario" GOONK_CLASSIC_TRACE="$output" node --import ./tests/quality/classic-completed.mts work/browser-tests/wog-four-lots-classic-native-e2e.mjs | tee "$proof/$phase-$scenario.log"
+    grep -q '^PASS ' "$proof/$phase-$scenario.log"
     jq -e 'type=="array" and length>0 and all(.[];type=="string")' "$output"
     jq length "$output"
-  else
-    failed=1
-  fi
+  done
+  git apply -R --whitespace=error "$patch"
 done
-exit "$failed"
+for scenario in en loot-artifacts; do
+  cmp "$proof/before-$scenario.json" "$proof/after-$scenario.json"
+  cmp "$proof/before-$scenario.log" "$proof/after-$scenario.log"
+done
+jq -e 'any(.[];startsWith("wog-four-lots-karmic#"))' "$proof/after-en.json"
+jq -e 'any(.[];startsWith("wog-four-lots-artifact-loot#"))' "$proof/after-loot-artifacts.json"

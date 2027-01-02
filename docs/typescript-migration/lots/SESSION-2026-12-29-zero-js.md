@@ -1,5 +1,15 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — comparaison WoG isolée, ne pas fusionner
+
+Rejouer les parcours anglais et butin d’artefact sans puis avec les
+deux conversions, sur le même paquet. Exiger les deux journaux de succès
+et les mêmes suites d’assertions dans le même ordre. Les 114 sites ont
+les mêmes libellés dans les deux graphes d’imports de 22 fichiers.
+Le contrôle local des deux offres est vert pour la fidélité, le
+compilateur strict, les consommateurs typés et le lint. Aucun navigateur
+local. Retour sur migration/temoins-p08-270102 après le lancement.
+
 ## 2 janvier 2027 — seconde mesure WoG isolée, ne pas fusionner
 
 La construction 53297282177 a refusé le dossier de sortie avant le

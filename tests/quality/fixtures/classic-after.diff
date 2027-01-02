@@ -1,0 +1,1001 @@
+--- a/work/browser-tests/native-save-json-proof.mjs
++++ b/work/browser-tests/native-save-json-proof.mjs
+@@ -3,20 +3,20 @@
+ import assert from 'node:assert/strict';
+ export function nativeJsonSubtree(bytes,name){
+  const b=Buffer.from(bytes),word=Buffer.from(name),start=b.indexOf(word);
+- assert(start>0&&b[start-1]===word.length,'Unique literal native JSON root');
+- assert.equal(b.indexOf(word,start+word.length),-1,'Ambiguous native JSON root');
++ void (assert(start>0&&b[start-1]===word.length,'Unique literal native JSON root'), void globalThis[Symbol.for("goonk.classic.completed")].push("native-save-json-proof#1-assert"));
++ void (assert.equal(b.indexOf(word,start+word.length),-1,'Ambiguous native JSON root'), void globalThis[Symbol.for("goonk.classic.completed")].push("native-save-json-proof#2-assert.equal"));
+  let cursor=start+word.length,nodes=0;
+- const byte=()=>{assert(cursor<b.length);return b[cursor++];};
+- const integer=()=>{let value=0n,shift=0n;for(let i=0;i<10;++i){const x=byte();if(x&128){value|=BigInt(x&127)<<shift;shift+=7n;}else{value|=BigInt(x&63)<<shift;const result=(x&64)?-value:value;assert(result>=BigInt(Number.MIN_SAFE_INTEGER)&&result<=BigInt(Number.MAX_SAFE_INTEGER));return Number(result);}}throw Error('Malformed native integer');};
+- const string=()=>{const length=integer();if(length<0)return{externalStringReference:-length-1};assert(length<=1e6&&cursor+length<=b.length);const result=b.subarray(cursor,cursor+length).toString('utf8');cursor+=length;return result;};
+- const size=()=>{const n=integer();assert(n>=0&&n<=4096);return n;};
++ const byte=()=>{void (assert(cursor<b.length), void globalThis[Symbol.for("goonk.classic.completed")].push("native-save-json-proof#3-assert"));return b[cursor++];};
++ const integer=()=>{let value=0n,shift=0n;for(let i=0;i<10;++i){const x=byte();if(x&128){value|=BigInt(x&127)<<shift;shift+=7n;}else{value|=BigInt(x&63)<<shift;const result=(x&64)?-value:value;void (assert(result>=BigInt(Number.MIN_SAFE_INTEGER)&&result<=BigInt(Number.MAX_SAFE_INTEGER)), void globalThis[Symbol.for("goonk.classic.completed")].push("native-save-json-proof#4-assert"));return Number(result);}}throw Error('Malformed native integer');};
++ const string=()=>{const length=integer();if(length<0)return{externalStringReference:-length-1};void (assert(length<=1e6&&cursor+length<=b.length), void globalThis[Symbol.for("goonk.classic.completed")].push("native-save-json-proof#5-assert"));const result=b.subarray(cursor,cursor+length).toString('utf8');cursor+=length;return result;};
++ const size=()=>{const n=integer();void (assert(n>=0&&n<=4096), void globalThis[Symbol.for("goonk.classic.completed")].push("native-save-json-proof#6-assert"));return n;};
+  const node=(depth=0)=>{
+-  assert(depth<30&&++nodes<10000);const scope=string(),override=byte();assert(override===0||override===1);
++  void (assert(depth<30&&++nodes<10000), void globalThis[Symbol.for("goonk.classic.completed")].push("native-save-json-proof#7-assert"));const scope=string(),override=byte();void (assert(override===0||override===1), void globalThis[Symbol.for("goonk.classic.completed")].push("native-save-json-proof#8-assert"));
+   const type=integer();let value;
+   switch(type){
+    case 0:value=null;break;
+-   case 1:{const x=byte();assert(x===0||x===1);value=!!x;break;}
+-   case 2:assert(cursor+8<=b.length);value=b.readDoubleLE(cursor);cursor+=8;break;
++   case 1:{const x=byte();void (assert(x===0||x===1), void globalThis[Symbol.for("goonk.classic.completed")].push("native-save-json-proof#9-assert"));value=!!x;break;}
++   case 2:void (assert(cursor+8<=b.length), void globalThis[Symbol.for("goonk.classic.completed")].push("native-save-json-proof#10-assert"));value=b.readDoubleLE(cursor);cursor+=8;break;
+    case 3:value=string();break;
+    case 4:value=Array.from({length:size()},()=>node(depth+1));break;
+    case 5:value=Array.from({length:size()},()=>({key:string(),node:node(depth+1)}));break;
+@@ -27,12 +27,12 @@
+  };
+  const result=node();return{node:result,offset:start,end:cursor,nodes};
+ }
+-export function nativeJsonField(node,name){assert.equal(node.type,5);const rows=node.value.filter(row=>row.key===name);assert.equal(rows.length,1,'Native JSON field '+name);return rows[0].node;}
++export function nativeJsonField(node,name){void (assert.equal(node.type,5), void globalThis[Symbol.for("goonk.classic.completed")].push("native-save-json-proof#11-assert.equal"));const rows=node.value.filter(row=>row.key===name);void (assert.equal(rows.length,1,'Native JSON field '+name), void globalThis[Symbol.for("goonk.classic.completed")].push("native-save-json-proof#12-assert.equal"));return rows[0].node;}
+ export function nativeBannerRecords(bytes){
+- const root=nativeJsonSubtree(bytes,'mapRules');const guards=nativeJsonField(root.node,'bannerGuards');assert.equal(guards.type,5);
++ const root=nativeJsonSubtree(bytes,'mapRules');const guards=nativeJsonField(root.node,'bannerGuards');void (assert.equal(guards.type,5), void globalThis[Symbol.for("goonk.classic.completed")].push("native-save-json-proof#13-assert.equal"));
+  return guards.value.map(({key,node})=>{
+-  assert.equal(node.type,5);assert.equal(node.value.length,3);
+-  const values=node.value.map(row=>row.node);assert.deepEqual(values.map(n=>n.type),[6,3,1]);
++  void (assert.equal(node.type,5), void globalThis[Symbol.for("goonk.classic.completed")].push("native-save-json-proof#14-assert.equal"));void (assert.equal(node.value.length,3), void globalThis[Symbol.for("goonk.classic.completed")].push("native-save-json-proof#15-assert.equal"));
++  const values=node.value.map(row=>row.node);void (assert.deepEqual(values.map(n=>n.type),[6,3,1]), void globalThis[Symbol.for("goonk.classic.completed")].push("native-save-json-proof#16-assert.deepEqual"));
+   return{id:key,count:values[0].value,creature:values[1].value,enabled:values[2].value};
+  });
+ }
+--- a/work/browser-tests/wog-four-lots-ai.mjs
++++ b/work/browser-tests/wog-four-lots-ai.mjs
+@@ -33,35 +33,35 @@
+
+ export async function verifyTeamAi(page, command) {
+   const before = await observePlayers(page, command)
+-  assert.equal(before.blue.hero, 'Christian')
+-  assert.equal(before.tan.hero, 'Orrin')
+-  assert.equal(before.blue.primarySkills.length, 4)
++  void (assert.equal(before.blue.hero, 'Christian'), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#1-assert.equal"))
++  void (assert.equal(before.tan.hero, 'Orrin'), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#2-assert.equal"))
++  void (assert.equal(before.blue.primarySkills.length, 4), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#3-assert.equal"))
+   for (const ranking of [before.gold, before.rare])
+-    assert.equal(
++    void (assert.equal(
+       ranking[1],
+       ranking[2],
+       'Both AI colors start with equal resources',
+-    )
++    ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#4-assert.equal"))
+
+   await advanceDay(page, command, 2)
+   const transfer = await observePlayers(page, command)
+   for (const ranking of [transfer.gold, transfer.materials, transfer.rare])
+-    assert.ok(
++    void (assert.ok(
+       ranking[1] < ranking[2],
+       'Blue receives the resources passed back by Tan',
+-    )
++    ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#5-assert.ok"))
+   await advanceDay(page, command, 3)
+   const after = await observePlayers(page, command)
+-  assert.equal(after.blue.hero, before.blue.hero)
+-  assert.equal(after.tan.hero, before.tan.hero)
+-  assert.deepEqual(after.tan.primarySkills, before.tan.primarySkills)
++  void (assert.equal(after.blue.hero, before.blue.hero), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#6-assert.equal"))
++  void (assert.equal(after.tan.hero, before.tan.hero), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#7-assert.equal"))
++  void (assert.deepEqual(after.tan.primarySkills, before.tan.primarySkills), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#8-assert.deepEqual"))
+   const differences = after.blue.primarySkills.map(
+     (value, index) => value - before.blue.primarySkills[index],
+   )
+-  assert.ok(differences.every((value) => value >= 0))
+-  assert.equal(
++  void (assert.ok(differences.every((value) => value >= 0)), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#9-assert.ok"))
++  void (assert.equal(
+     differences.reduce((sum, value) => sum + value, 0),
+     2,
+     'The AI levels once and receives its guaranteed additional primary point',
+-  )
++  ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#10-assert.equal"))
+ }
+--- /dev/null
++++ b/work/browser-tests/wog-four-lots-artifact-loot.mts
+@@ -0,0 +1,164 @@
++import assert from 'node:assert/strict'
++import {
++  advanceDay,
++  cancelDialog,
++  expectDialog,
++  mapTile,
++  waitForMap,
++} from './wog-four-lots-turns.mjs'
++import type { Page } from 'playwright-core'
++import type { FourLotsCommand } from './wog-four-lots.types.mts'
++
++async function encounter(
++  page: Page,
++  command: FourLotsCommand,
++  targetX: number,
++  targetY: number,
++): Promise<boolean> {
++  const approach = async () => {
++    await command(page, 6)
++    await mapTile(page, targetX, targetY, 1)
++    await page.waitForFunction(() => {
++      if (goonkMobileState === undefined) {
++        throw new Error('Missing goonkMobileState')
++      }
++
++      return goonkMobileState.hasPath
++    })
++  }
++
++  await approach()
++  const { day, pathTurns } = await page.evaluate(() => {
++    if (goonkMobileState === undefined) {
++      throw new Error('Missing goonkMobileState')
++    }
++
++    if (goonkMobileState.day === undefined) {
++      throw new Error('Missing goonkMobileState.day')
++    }
++
++    if (goonkMobileState.pathTurns === undefined) {
++      throw new Error('Missing goonkMobileState.pathTurns')
++    }
++
++    return {
++      day: goonkMobileState.day,
++      pathTurns: goonkMobileState.pathTurns,
++    }
++  })
++  if (pathTurns > 0) {
++    await advanceDay(page, command, day + 1)
++    await approach()
++  }
++
++  await command(page, 2)
++  const notice = await expectDialog(page, /is carrying|pursue/i)
++  const message = await page.evaluate(() => {
++    if (goonkMobileState === undefined) {
++      throw new Error('Missing goonkMobileState')
++    }
++
++    if (goonkMobileState.dialogPresentation === undefined) {
++      throw new Error('Missing goonkMobileState.dialogPresentation')
++    }
++
++    if (goonkMobileState.dialogPresentation.lines === undefined) {
++      throw new Error('Missing goonkMobileState.dialogPresentation.lines')
++    }
++
++    return goonkMobileState.dialogPresentation.lines.join(' ')
++  })
++  const artifact = /is carrying/.test(message)
++  if (artifact) {
++    void (assert.match(message, /Pikemen.*Centaur.*Axe/), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-artifact-loot#1-assert.match"))
++    await notice.locator('[data-dialog-confirm]').tap()
++    await expectDialog(page, /pursue/i)
++  }
++
++  await cancelDialog(page)
++  if (artifact) {
++    await expectDialog(page, /found treasure|Centaur.*Axe/i)
++    await notice.locator('[data-dialog-confirm]').tap()
++  }
++
++  await waitForMap(page)
++
++  return artifact
++}
++
++async function observeInventory(
++  page: Page,
++  command: FourLotsCommand,
++): Promise<{ axes: number; boots: number }> {
++  await command(page, 55)
++  await page.waitForFunction(() => {
++    if (goonkMobileState === undefined) {
++      throw new Error('Missing goonkMobileState')
++    }
++
++    return goonkMobileState.mode === 'hero'
++  })
++  const names = await page.evaluate(() => {
++    if (goonkMobileState === undefined) {
++      throw new Error('Missing goonkMobileState')
++    }
++
++    if (
++      goonkMobileState.heroWindow === undefined ||
++      goonkMobileState.heroWindow === null
++    ) {
++      throw new Error('Missing goonkMobileState.heroWindow')
++    }
++
++    const equippedNames = [
++      ...goonkMobileState.heroWindow.slots,
++      ...goonkMobileState.heroWindow.backpack,
++    ]
++      .filter(({ name, locked }) => name && !locked)
++      .map(({ name }) => name)
++
++    return equippedNames
++  })
++  await command(page, 63)
++  await waitForMap(page)
++
++  return {
++    axes: names.filter((name) => {
++      if (name === undefined) {
++        throw new Error('Missing artifact name')
++      }
++
++      return /Centaur.*Axe/.test(name)
++    }).length,
++    boots: names.filter((name) => {
++      if (name === undefined) {
++        throw new Error('Missing artifact name')
++      }
++
++      return /Boots of Speed/.test(name)
++    }).length,
++  }
++}
++
++export async function verifyArtifactLoot(
++  page: Page,
++  command: FourLotsCommand,
++): Promise<void> {
++  const before = await observeInventory(page, command)
++  for (let index = 0; index < 16; ++index) {
++    const row = Math.floor(index / 4)
++    const column = row % 2 ? 3 - (index % 4) : index % 4
++    const targetX = 6 + column * 4
++    const targetY = 14 + row * 4
++    if (!(await encounter(page, command, targetX, targetY))) continue
++
++    void (assert.deepEqual(await observeInventory(page, command), {
++      axes: before.axes + 1,
++      boots: before.boots,
++    }), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-artifact-loot#2-assert.deepEqual"))
++
++    return
++  }
++
++  throw new Error('No eligible guard received the allowed treasure artifact')
++}
+--- a/work/browser-tests/wog-four-lots-bounty.mjs
++++ b/work/browser-tests/wog-four-lots-bounty.mjs
+@@ -58,15 +58,15 @@
+     const notice = notices.find((text) => /Bounty Hunters.*Guild/.test(text))
+     if (notice) {
+       const reward = Math.ceil(day / 7) * 750
+-      assert.ok(day >= 8)
+-      assert.match(notice.replaceAll(/\s/g, ''), new RegExp(String(reward)))
++      void (assert.ok(day >= 8), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-bounty#1-assert.ok"))
++      void (assert.match(notice.replaceAll(/\s/g, ''), new RegExp(String(reward))), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-bounty#2-assert.match"))
+       const newPlayer = await page.evaluate(
+         (known) =>
+           goonkMobileState.players.find(({ color }) => !known.includes(color)),
+         colors,
+       )
+-      assert.equal(newPlayer?.color, 2)
+-      assert.equal(newPlayer.human, false)
++      void (assert.equal(newPlayer?.color, 2), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-bounty#3-assert.equal"))
++      void (assert.equal(newPlayer.human, false), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-bounty#4-assert.equal"))
+       return { day, reward, color: newPlayer.color }
+     }
+   }
+@@ -84,9 +84,9 @@
+       goonkMobileState.players.find((player) => player.color === color),
+     color,
+   )
+-  assert.equal(restored?.human, false)
++  void (assert.equal(restored?.human, false), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-bounty#5-assert.equal"))
+   const afterResume = await advanceDay(page, command, day + 1)
+-  assert.ok(afterResume.every((text) => !/Bounty Hunters.*Guild/.test(text)))
++  void (assert.ok(afterResume.every((text) => !/Bounty Hunters.*Guild/.test(text))), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-bounty#6-assert.ok"))
+   return day
+ }
+
+@@ -132,7 +132,7 @@
+   await command(page, 6)
+   await mapTile(page, target.x, target.y, 1)
+   await page.waitForFunction(() => goonkMobileState.hasPath)
+-  assert.equal(await page.evaluate(() => goonkMobileState.pathTurns), 0)
++  void (assert.equal(await page.evaluate(() => goonkMobileState.pathTurns), 0), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-bounty#7-assert.equal"))
+   await command(page, 2)
+   await page.waitForFunction(() => goonkMobileState.mode === 'battle')
+   await command(page, 15)
+@@ -155,10 +155,10 @@
+     const result = await snapshot.jsonValue()
+     await snapshot.dispose()
+     if (result.finished) return
+-    assert.match(
++    void (assert.match(
+       result.text,
+       /paid your reward|banished from this land|bands have disbanded/,
+-    )
++    ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-bounty#8-assert.match"))
+     await page
+       .locator('.dialog-presentation:visible [data-dialog-confirm]')
+       .tap()
+@@ -179,13 +179,13 @@
+   )
+   const { node } = nativeJsonSubtree(save, 'bountyHunting')
+   const bands = nativeJsonField(node, 'bands').value
+-  assert.equal(bands.length, 1)
++  void (assert.equal(bands.length, 1), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-bounty#9-assert.equal"))
+   const band = bands[0].node
+   const target = {
+     x: nativeJsonField(band, 'x').value,
+     y: nativeJsonField(band, 'y').value,
+   }
+-  assert.equal(nativeJsonField(band, 'reward').value, reward)
++  void (assert.equal(nativeJsonField(band, 'reward').value, reward), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-bounty#10-assert.equal"))
+   const gold = () => page.evaluate(() => goonkMobileState.resources[6])
+   const heroes = () => page.evaluate(() => goonkMobileState.heroes)
+   const before = await gold()
+@@ -195,18 +195,18 @@
+     (expected) => goonkMobileState.resources[6] === expected,
+     before + reward,
+   )
+-  assert.equal((await heroes()).length, existing.length)
++  void (assert.equal((await heroes()).length, existing.length), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-bounty#11-assert.equal"))
+
+   await reloadAtDay(page, command, day, save)
+-  assert.equal(await gold(), before)
++  void (assert.equal(await gold(), before), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-bounty#12-assert.equal"))
+   await defeatBand(page, command, target, true)
+   await page.waitForFunction(
+     (expected) => goonkMobileState.heroes.length === expected,
+     existing.length + 1,
+   )
+-  assert.equal(await gold(), before)
++  void (assert.equal(await gold(), before), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-bounty#13-assert.equal"))
+   const roster = await heroes()
+   const newHero = roster.find(({ id: heroId }) => !existing.includes(heroId))
+-  assert.equal(roster.length, existing.length + 1)
+-  assert.equal(newHero?.movement, 0)
+-}
++  void (assert.equal(roster.length, existing.length + 1), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-bounty#14-assert.equal"))
++  void (assert.equal(newHero?.movement, 0), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-bounty#15-assert.equal"))
++}
+--- a/work/browser-tests/wog-four-lots-classic-native-e2e.mjs
++++ b/work/browser-tests/wog-four-lots-classic-native-e2e.mjs
+@@ -10,8 +10,8 @@
+ import { adventureFixture } from './wog-four-lots-adventure-fixture.mts'
+ import { verifyLimitedMine } from './wog-four-lots-mines.mts'
+ import { verifyFleeLoot } from './wog-four-lots-loot.mts'
+-import { verifyArtifactLoot } from './wog-four-lots-artifact-loot.mjs'
+-import { verifyKarmicBattle } from './wog-four-lots-karmic.mjs'
++import { verifyArtifactLoot } from './wog-four-lots-artifact-loot.mts'
++import { verifyKarmicBattle } from './wog-four-lots-karmic.mts'
+ import { verifyMachineCapture } from './wog-four-lots-machines.mjs'
+ import { verifyTeamAi } from './wog-four-lots-ai.mjs'
+ import { verifyEspionage } from './wog-four-lots-espionage.mjs'
+@@ -77,7 +77,7 @@
+     { timeout: startupTimeout },
+   )
+   const startupError = await page.evaluate(() => window.goonkEngineStartupError)
+-  assert.ok(!startupError, String(startupError))
++  void (assert.ok(!startupError, String(startupError)), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-classic-native-e2e#1-assert.ok"))
+   await page.evaluate(
+     ({ filename, bytes }) =>
+       Module.FS.writeFile(
+@@ -173,14 +173,14 @@
+       .flatMap((army) => army.slots)
+       .find((unit) => unit?.key === 'core:marksman'),
+   }))
+-  assert.equal(upgraded.shots, 12)
+-  assert.equal(upgraded.damageMax, 5)
++  void (assert.equal(upgraded.shots, 12), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-classic-native-e2e#2-assert.equal"))
++  void (assert.equal(upgraded.damageMax, 5), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-classic-native-e2e#3-assert.equal"))
+   await selectHeroTab(page, 'skills')
+   const order = page.locator('[data-hero-espionage]')
+-  assert.equal(
++  void (assert.equal(
+     await order.textContent(),
+     language === 'fr' ? 'Donner des ordres à l’espion' : 'Give spy orders',
+-  )
++  ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-classic-native-e2e#4-assert.equal"))
+   await order.tap()
+   const notice = await expectDialog(
+     page,
+@@ -198,7 +198,7 @@
+   ({ variant, language }) =>
+     !requested || requested.includes(variant ?? language),
+ )
+-assert.ok(selected.length, 'At least one named native scenario must run')
++void (assert.ok(selected.length, 'At least one named native scenario must run'), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-classic-native-e2e#5-assert.ok"))
+ const failures = []
+ for (const suite of selected) {
+   const browser = await suite.browser.launch({ headless: true })
+@@ -242,7 +242,7 @@
+     await start(page, suite.language, suite.variant)
+     if (suite.variant) {
+       await specialScenarios[suite.variant].verify(page, command)
+-      assert.deepEqual(errors, [])
++      void (assert.deepEqual(errors, []), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-classic-native-e2e#6-assert.deepEqual"))
+       console.log(`PASS classic gameplay ${suite.variant}`)
+       continue
+     }
+@@ -260,7 +260,7 @@
+         `Gem mine produced for ${await verifyLimitedMine(page, command)} days`,
+       )
+     }
+-    assert.deepEqual(errors, [])
++    void (assert.deepEqual(errors, []), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-classic-native-e2e#7-assert.deepEqual"))
+     console.log(
+       `PASS ${suite.browser.name()} ${suite.language} classic gameplay`,
+     )
+@@ -299,4 +299,4 @@
+     await browser.close()
+   }
+ }
+-assert.deepEqual(failures, [], 'Every selected native scenario must pass')
++void (assert.deepEqual(failures, [], 'Every selected native scenario must pass'), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-classic-native-e2e#8-assert.deepEqual"))
+--- a/work/browser-tests/wog-four-lots-espionage.mjs
++++ b/work/browser-tests/wog-four-lots-espionage.mjs
+@@ -82,7 +82,7 @@
+       await page.waitForFunction(() => goonkMobileState.mode !== 'hero')
+       continue
+     }
+-    assert.match(result.text, /Intelligence report for Watchkeep/)
++    void (assert.match(result.text, /Intelligence report for Watchkeep/), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-espionage#1-assert.match"))
+     for (const label of result.text.split('\n').slice(1)) labels.add(label)
+     for (const { label } of result.choices) labels.add(label)
+     awaitingSpells =
+@@ -137,7 +137,7 @@
+   await choose(page, /Gold/, 6)
+   await confirm(await expectDialog(page, /The spy stole these resources/))
+   await returnToMap(page, command)
+-  assert.ok((await gold()) > initial)
++  void (assert.ok((await gold()) > initial), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-espionage#2-assert.ok"))
+ }
+
+ async function sabotage(page, command) {
+@@ -156,14 +156,14 @@
+     await confirm(dialog)
+     await returnToMap(page, command)
+     const message = result.lines.join(' ')
+-    assert.doesNotMatch(message, /discovered and lost/)
++    void (assert.doesNotMatch(message, /discovered and lost/), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-espionage#3-assert.doesNotMatch"))
+     if (!/demolished/.test(message)) continue
+     const ruined = message.split('\n').at(-1).trim()
+-    assert.ok(
++    void (assert.ok(
+       buildingsBefore.includes(ruined),
+       `Expected building before sabotage: ${ruined}`,
+-    )
+-    assert.ok(!(await report(page, command)).includes(ruined))
++    ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-espionage#4-assert.ok"))
++    void (assert.ok(!(await report(page, command)).includes(ruined)), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-espionage#5-assert.ok"))
+     return
+   }
+   throw new Error('Spy did not demolish a building within four daily attempts')
+@@ -173,16 +173,16 @@
+   await trainSpy(page, command)
+   await placeAndWithdrawCounterspy(page, command)
+   await infiltrate(page, command)
+-  assert.ok((await report(page, command)).length > 2)
++  void (assert.ok((await report(page, command)).length > 2), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-espionage#6-assert.ok"))
+   await stealGold(page, command)
+   await sabotage(page, command)
+   const save = await readCompletedNativeSave(page, (...args) =>
+     command(page, ...args),
+   )
+   const { node } = nativeJsonSubtree(save, 'espionage')
+-  assert.equal(node.value.length, 1)
++  void (assert.equal(node.value.length, 1), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-espionage#7-assert.equal"))
+   const spy = node.value[0].node
+-  assert.equal(nativeJsonField(spy, 'assignment').value, 2)
+-  assert.equal(nativeJsonField(spy, 'departed').value, 2)
+-  assert.equal(nativeJsonField(spy, 'rank').value, 2)
++  void (assert.equal(nativeJsonField(spy, 'assignment').value, 2), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-espionage#8-assert.equal"))
++  void (assert.equal(nativeJsonField(spy, 'departed').value, 2), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-espionage#9-assert.equal"))
++  void (assert.equal(nativeJsonField(spy, 'rank').value, 2), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-espionage#10-assert.equal"))
+ }
+--- /dev/null
++++ b/work/browser-tests/wog-four-lots-karmic.mts
+@@ -0,0 +1,127 @@
++import assert from 'node:assert/strict'
++import { readCompletedNativeSave } from './native-save-completed.mjs'
++import { nativeJsonSubtree } from './native-save-json-proof.mjs'
++import { advanceDay, finishBattle } from './wog-four-lots-turns.mjs'
++import type { Page } from 'playwright-core'
++import type { FourLotsCommand, FourLotsTile } from './wog-four-lots.types.mts'
++
++const heroOpened: () => boolean = () => {
++  if (goonkMobileState === undefined) {
++    throw new Error('Missing goonkMobileState')
++  }
++
++  return goonkMobileState.mode === 'hero'
++}
++
++const mapTurnReady: () => boolean | undefined = () => {
++  if (goonkMobileState === undefined) {
++    throw new Error('Missing goonkMobileState')
++  }
++
++  return goonkMobileState.mode === 'map' && goonkMobileState.turn
++}
++
++const battleOpened: () => boolean = () => {
++  if (goonkMobileState === undefined) {
++    throw new Error('Missing goonkMobileState')
++  }
++
++  return goonkMobileState.mode === 'battle'
++}
++
++const heroExperience: () => number = () => {
++  if (goonkMobileState === undefined) {
++    throw new Error('Missing goonkMobileState')
++  }
++
++  if (
++    goonkMobileState.heroWindow === undefined ||
++    goonkMobileState.heroWindow === null
++  ) {
++    throw new Error('Missing goonkMobileState.heroWindow')
++  }
++
++  if (goonkMobileState.heroWindow.experience === undefined) {
++    throw new Error('Missing goonkMobileState.heroWindow.experience')
++  }
++
++  return goonkMobileState.heroWindow.experience
++}
++
++export async function verifyKarmicBattle(
++  page: Page,
++  command: FourLotsCommand,
++  mapTile: FourLotsTile,
++): Promise<void> {
++  await advanceDay(page, command, 3)
++  await command(page, 55)
++  await page.waitForFunction(heroOpened)
++
++  const experience = () => page.evaluate(heroExperience)
++
++  const before = await experience()
++  await command(page, 63)
++  await page.waitForFunction(mapTurnReady)
++  await command(page, 6)
++  await mapTile(page, 19, 17, 1)
++  await page.waitForFunction(() => {
++    if (goonkMobileState === undefined) {
++      throw new Error('Missing goonkMobileState')
++    }
++
++    return goonkMobileState.hasPath
++  })
++  await command(page, 2)
++  await page.waitForFunction(battleOpened)
++  await command(page, 15)
++  await page.waitForFunction(() => {
++    if (goonkMobileState === undefined) {
++      throw new Error('Missing goonkMobileState')
++    }
++
++    return goonkMobileState.mode === 'battle' && goonkMobileState.canAct
++  })
++  const defenders = await page.evaluate(() => {
++    if (goonkMobileState === undefined) {
++      throw new Error('Missing goonkMobileState')
++    }
++
++    if (goonkMobileState.battleUnits === undefined) {
++      throw new Error('Missing goonkMobileState.battleUnits')
++    }
++
++    const enemyStacks = goonkMobileState.battleUnits
++      .filter(({ enemy }) => enemy)
++      .map(({ count, key }) => ({ count, key }))
++
++    return enemyStacks
++  })
++  const guard = defenders.findIndex(
++    ({ count, key }) => key === 'core:peasant' && count === 1,
++  )
++  void (assert.notEqual(guard, -1, 'The map guard must be present in combat'), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-karmic#1-assert.notEqual"))
++  defenders.splice(guard, 1)
++  const formation = new Map([
++    [6, 2],
++    [3, 4],
++    [1, 8],
++    [2, 2],
++  ])
++  await command(page, 44, 1)
++  await finishBattle(page, command)
++  const save = await readCompletedNativeSave(page, (...args) =>
++    command(page, ...args),
++  )
++  const { node } = nativeJsonSubtree(save, 'karmicBattles')
++  void (assert.equal(node.type, 5), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-karmic#2-assert.equal"))
++  void (assert.ok(node.value.some(({ node: counter }) => counter.value === 2)), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-karmic#3-assert.ok"))
++  void (assert.ok(formation.has(defenders.length), JSON.stringify(defenders)), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-karmic#4-assert.ok"))
++  void (assert.ok(
++    defenders.every(({ count }) => count === formation.get(defenders.length)),
++  ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-karmic#5-assert.ok"))
++  await command(page, 55)
++  await page.waitForFunction(heroOpened)
++  void (assert.ok((await experience()) > before + 1), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-karmic#6-assert.ok"))
++  await command(page, 63)
++  await page.waitForFunction(mapTurnReady)
++}
+--- a/work/browser-tests/wog-four-lots-loot.mts
++++ b/work/browser-tests/wog-four-lots-loot.mts
+@@ -74,7 +74,7 @@
+
+   const before = await balance()
+   const cost = Math.min(before.movement, 500)
+-  assert.match(await offer.innerText(), new RegExp(`${cost} movement points`))
++  void (assert.match(await offer.innerText(), new RegExp(`${cost} movement points`)), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-loot#1-assert.match"))
+   await dialog.locator('[data-dialog-choice="0"]').tap()
+   await dialog.locator('[data-dialog-confirm]').tap()
+   await dialog
+@@ -90,6 +90,6 @@
+     return goonkMobileState.mode === 'map' && goonkMobileState.turn
+   })
+   const after = await balance()
+-  assert.equal(after.movement, before.movement - cost)
+-  assert.ok(after.gold > before.gold)
++  void (assert.equal(after.movement, before.movement - cost), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-loot#2-assert.equal"))
++  void (assert.ok(after.gold > before.gold), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-loot#3-assert.ok"))
+ }
+--- a/work/browser-tests/wog-four-lots-machines.mjs
++++ b/work/browser-tests/wog-four-lots-machines.mjs
+@@ -29,10 +29,10 @@
+   const behind = before.units.find(
+     ({ enemy, occupied }) => enemy && occupied.includes(83),
+   )
+-  assert.equal(marksman?.occupied[0], 137)
+-  assert.equal(primary?.key, 'core:pikeman')
+-  assert.equal(behind?.key, 'core:pikeman')
+-  assert.ok(primary.canShootAt)
++  void (assert.equal(marksman?.occupied[0], 137), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-machines#1-assert.equal"))
++  void (assert.equal(primary?.key, 'core:pikeman'), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-machines#2-assert.equal"))
++  void (assert.equal(behind?.key, 'core:pikeman'), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-machines#3-assert.equal"))
++  void (assert.ok(primary.canShootAt), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-machines#4-assert.ok"))
+   await command(page, 14, 4, 100)
+   const injured = await page.waitForFunction(
+     ({ targetId, originalHealth }) => {
+@@ -50,7 +50,7 @@
+   await injured.dispose()
+   const after = await snapshot()
+   const wounded = after.units.find(({ stackId }) => stackId === behind.stackId)
+-  assert.ok(wounded)
++  void (assert.ok(wounded), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-machines#5-assert.ok"))
+   const base = marksman.count * 4
+   const attackGap = marksman.attack - behind.defense
+   const extra = Math.max(
+@@ -62,7 +62,7 @@
+     1,
+     Math.floor(((base + extra) * (100 - penalty)) / 200),
+   )
+-  assert.equal(health(behind) - health(wounded), expected)
++  void (assert.equal(health(behind) - health(wounded), expected), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-machines#6-assert.equal"))
+ }
+
+ function machineTypes(page) {
+@@ -74,7 +74,7 @@
+ }
+
+ export async function verifyMachineCapture(page, command, mapTile) {
+-  assert.deepEqual(await machineTypes(page), [ammoCart])
++  void (assert.deepEqual(await machineTypes(page), [ammoCart]), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-machines#7-assert.deepEqual"))
+   await command(page, 63)
+   await page.waitForFunction(
+     () => goonkMobileState.mode === 'map' && goonkMobileState.turn,
+@@ -91,7 +91,7 @@
+   await finishBattle(page, command, 'banni de ces terres')
+   await command(page, 55)
+   await page.waitForFunction(() => goonkMobileState.mode === 'hero')
+-  assert.deepEqual(await machineTypes(page), [ammoCart, firstAidTent])
++  void (assert.deepEqual(await machineTypes(page), [ammoCart, firstAidTent]), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-machines#8-assert.deepEqual"))
+   await selectHeroTab(page, 'war-machines')
+   await page
+     .locator(
+@@ -111,5 +111,5 @@
+       ),
+     firstAidTent,
+   )
+-  assert.deepEqual(await machineTypes(page), [ammoCart])
++  void (assert.deepEqual(await machineTypes(page), [ammoCart]), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-machines#9-assert.deepEqual"))
+ }
+--- a/work/browser-tests/wog-four-lots-mines.mts
++++ b/work/browser-tests/wog-four-lots-mines.mts
+@@ -13,14 +13,14 @@
+     command(page, ...args),
+   )
+   const { node } = nativeJsonSubtree(save, 'limitedMines')
+-  assert.equal(node.type, 5)
+-  assert.equal(node.value.length, 1)
++  void (assert.equal(node.type, 5), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-mines#1-assert.equal"))
++  void (assert.equal(node.value.length, 1), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-mines#2-assert.equal"))
+   if (node.value[0] === undefined) {
+     throw new Error('Missing mine')
+   }
+
+   const reserve = node.value[0].node
+-  assert.equal(reserve.type, 6)
++  void (assert.equal(reserve.type, 6), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-mines#3-assert.equal"))
+
+   return { save, remaining: reserve.value }
+ }
+@@ -39,10 +39,10 @@
+   })
+   const initial = await checkpoint(page, command)
+   const reserve = initial.remaining
+-  assert.ok(
++  void (assert.ok(
+     reserve >= 10 && reserve <= 20,
+     `Unexpected starting reserve ${reserve}`,
+-  )
++  ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-mines#4-assert.ok"))
+
+   const gems = () =>
+     page.evaluate(() => {
+@@ -65,7 +65,7 @@
+     })
+
+   const initialGems = await gems()
+-  assert.ok(Number.isInteger(initialGems))
++  void (assert.ok(Number.isInteger(initialGems)), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-mines#5-assert.ok"))
+   if (initialGems === undefined) {
+     throw new Error('Missing gems')
+   }
+@@ -75,17 +75,17 @@
+     const day = elapsed + 1
+     await advanceDay(page, command, day)
+     const expected: number = initialGems + Math.min(elapsed, reserve)
+-    assert.equal(await gems(), expected, `Gem balance on day ${day}`)
++    void (assert.equal(await gems(), expected, `Gem balance on day ${day}`), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-mines#6-assert.equal"))
+     if (elapsed === middle) {
+       const partial = await checkpoint(page, command)
+-      assert.equal(partial.remaining, reserve - elapsed)
++      void (assert.equal(partial.remaining, reserve - elapsed), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-mines#7-assert.equal"))
+       await reloadAtDay(page, command, day, partial.save)
+-      assert.equal(await gems(), expected, 'Loading did not pay the mine again')
++      void (assert.equal(await gems(), expected, 'Loading did not pay the mine again'), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-mines#8-assert.equal"))
+     }
+   }
+
+   const exhausted = await checkpoint(page, command)
+-  assert.equal(exhausted.remaining, 0)
++  void (assert.equal(exhausted.remaining, 0), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-mines#9-assert.equal"))
+
+   return reserve
+ }
+--- a/work/browser-tests/wog-four-lots-remote.mjs
++++ b/work/browser-tests/wog-four-lots-remote.mjs
+@@ -20,18 +20,18 @@
+   const { name, skills } = await page.evaluate(
+     () => goonkMobileState.heroWindow,
+   )
+-  assert.ok(
++  void (assert.ok(
+     skills.some(
+       (skill) => /sorcery/i.test(skill.name) && skill.mastery === 'Expert',
+     ),
+     `${name} needs Expert Sorcery: ${JSON.stringify(skills)}`,
+-  )
++  ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-remote#1-assert.ok"))
+   await command(page, 63)
+   await waitForMap(page)
+   await command(page, 6)
+   const movement = () => page.evaluate(() => goonkMobileState.movement)
+   const initialMovement = await movement()
+-  assert.ok(initialMovement > 0)
++  void (assert.ok(initialMovement > 0), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-remote#2-assert.ok"))
+   for (const { x: targetX, y: targetY, resource, count } of warehouseH3mSites) {
+     const balance = () =>
+       page.evaluate((name) => {
+@@ -41,10 +41,10 @@
+         return goonkMobileState.resources[index]
+       }, resource)
+     const previous = await balance()
+-    assert.ok(Number.isInteger(previous))
++    void (assert.ok(Number.isInteger(previous)), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-remote#3-assert.ok"))
+     await remoteVisit(page, 'en', targetX, targetY, /The supplies are ready/)
+-    assert.equal(await balance(), previous + count)
+-    assert.equal(await movement(), initialMovement)
++    void (assert.equal(await balance(), previous + count), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-remote#4-assert.equal"))
++    void (assert.equal(await movement(), initialMovement), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-remote#5-assert.equal"))
+   }
+ }
+
+@@ -73,7 +73,7 @@
+         ],
+     )
+   const storedBefore = await mithril()
+-  assert.ok(Number.isInteger(storedBefore))
++  void (assert.ok(Number.isInteger(storedBefore)), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-remote#6-assert.ok"))
+   await visit(
+     14,
+     11,
+@@ -81,7 +81,7 @@
+       ? /sites de production voisins/
+       : /nearby production points/,
+   )
+-  assert.equal(await mithril(), storedBefore + 6)
++  void (assert.equal(await mithril(), storedBefore + 6), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-remote#7-assert.equal"))
+   const wood = () => page.evaluate(() => goonkMobileState.resources[0])
+   const previousWood = await wood()
+   await visit(
+@@ -89,17 +89,17 @@
+     11,
+     language === 'fr' ? /Les ressources sont prêtes/ : /The supplies are ready/,
+   )
+-  assert.equal(await wood(), previousWood + 10)
+-  assert.equal(
++  void (assert.equal(await wood(), previousWood + 10), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-remote#8-assert.equal"))
++  void (assert.equal(
+     await page.evaluate(() => goonkMobileState.heroes[0].movement),
+     movementBefore,
+-  )
++  ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-remote#9-assert.equal"))
+   await command(page, 55)
+   await page.waitForFunction(() => goonkMobileState.mode === 'hero')
+-  assert.equal(
++  void (assert.equal(
+     await page.evaluate(() => goonkMobileState.heroWindow.experience),
+     experienceBefore + 1000,
+-  )
++  ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-remote#10-assert.equal"))
+   await command(page, 63)
+   await waitForMap(page)
+ }
+--- a/work/browser-tests/wog-four-lots-training.mjs
++++ b/work/browser-tests/wog-four-lots-training.mjs
+@@ -27,19 +27,19 @@
+       goonkMobileState.heroes[0].movement === movement,
+     { gold: goldBefore - 2000, movement: beforePurchase - 500 },
+   )
+-  assert.equal(
++  void (assert.equal(
+     await page.evaluate(() => goonkMobileState.resources[6]),
+     goldBefore - 2000,
+-  )
+-  assert.equal(await remaining(), beforePurchase - 500)
++  ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-training#1-assert.equal"))
++  void (assert.equal(await remaining(), beforePurchase - 500), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-training#2-assert.equal"))
+   await command(page, 55)
+   await page.waitForFunction(() => goonkMobileState.mode === 'hero')
+-  assert.equal(
++  void (assert.equal(
+     await page.evaluate(() =>
+       goonkMobileState.heroWindow.skills.some((skill) => skill.espionage),
+     ),
+     false,
+-  )
++  ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-training#3-assert.equal"))
+ }
+
+ export async function verifyTraining(page, command, language) {
+@@ -68,7 +68,7 @@
+     .first()
+     .textContent()
+   const amount = quote.match(/(?:Payer|Purchase for)\s+(\d[\d ,\u00a0\u202f]*)/)
+-  assert.ok(amount, quote)
++  void (assert.ok(amount, quote), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-training#4-assert.ok"))
+   const expectedGold = goldBefore - Number(amount[1].replace(/\D/g, ''))
+   await notice.locator('[data-dialog-confirm]').tap()
+   await waitForMap(page)
+@@ -76,10 +76,10 @@
+     (gold) => goonkMobileState.resources[6] === gold,
+     expectedGold,
+   )
+-  assert.equal(
++  void (assert.equal(
+     await page.evaluate(() => goonkMobileState.resources[6]),
+     expectedGold,
+-  )
++  ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-training#5-assert.equal"))
+   await command(page, 55)
+   await page.waitForFunction(
+     ({ index, score }) =>
+@@ -87,11 +87,11 @@
+       goonkMobileState.heroWindow.primarySkills[index] === score,
+     { index: attribute, score: scoreBefore + 1 },
+   )
+-  assert.equal(
++  void (assert.equal(
+     await page.evaluate(
+       (index) => goonkMobileState.heroWindow.primarySkills[index],
+       attribute,
+     ),
+     scoreBefore + 1,
+-  )
++  ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-training#6-assert.equal"))
+ }
+--- a/work/browser-tests/wog-four-lots-turns.mjs
++++ b/work/browser-tests/wog-four-lots-turns.mjs
+@@ -122,10 +122,10 @@
+     undefined,
+     { timeout: 120_000 },
+   )
+-  assert.equal(
++  void (assert.equal(
+     await page.evaluate(() => goonkMobileState.battleResult.won),
+     true,
+-  )
++  ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-turns#1-assert.equal"))
+   await command(page, 1)
+ }
+
+--- a/work/browser-tests/wog-four-lots-warehouse-h3m.mts
++++ b/work/browser-tests/wog-four-lots-warehouse-h3m.mts
+@@ -64,17 +64,17 @@
+   const oldTitleEnd = titleOffset + 4 + oldTitleLength
+   const templateCount = source.readUInt32LE(templateOffset)
+   const objectCount = source.readUInt32LE(objectsOffset)
+-  assert.equal(source.readUInt32LE(0), 0x33)
+-  assert.equal(
++  void (assert.equal(source.readUInt32LE(0), 0x33), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-warehouse-h3m#1-assert.equal"))
++  void (assert.equal(
+     source.toString('utf8', titleOffset + 4, oldTitleEnd),
+     'Cave of Gerfrex v1.4',
+-  )
+-  assert.equal(templateCount, 377)
+-  assert.equal(objectCount, 933)
+-  assert.deepEqual(
++  ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-warehouse-h3m#2-assert.equal"))
++  void (assert.equal(templateCount, 377), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-warehouse-h3m#3-assert.equal"))
++  void (assert.equal(objectCount, 933), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-warehouse-h3m#4-assert.equal"))
++  void (assert.deepEqual(
+     [...source.subarray(heroSkillsOffset, heroSkillsOffset + 12)],
+     [4, 0, 0, 0, 1, 1, 2, 1, 7, 1, 22, 1],
+-  )
++  ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-warehouse-h3m#5-assert.deepEqual"))
+   const title = Buffer.from(warehouseH3mTitle)
+   const sites = warehouseH3mSites
+   return gzipSync(
+--- a/work/browser-tests/wog-four-lots-wizardry.mjs
++++ b/work/browser-tests/wog-four-lots-wizardry.mjs
+@@ -35,7 +35,7 @@
+   await visit(page, command, 12, 13)
+   await confirm(await expectDialog(page, /scroll|Haste/i))
+   await waitForMap(page)
+-  assert.deepEqual(await heroGear(page, command), { book: false, scrolls: 1 })
++  void (assert.deepEqual(await heroGear(page, command), { book: false, scrolls: 1 }), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-wizardry#1-assert.deepEqual"))
+   await command(page, 63)
+   await waitForMap(page)
+   const initialGold = await gold()
+@@ -57,7 +57,7 @@
+     (expected) => goonkMobileState.resources[6] === expected,
+     initialGold - 1050,
+   )
+-  assert.deepEqual(await heroGear(page, command), { book: true, scrolls: 0 })
++  void (assert.deepEqual(await heroGear(page, command), { book: true, scrolls: 0 }), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-wizardry#2-assert.deepEqual"))
+   await command(page, 62, 17)
+   await page.waitForFunction(() => goonkMobileState.mode === 'spellbook')
+   await page
+@@ -75,20 +75,20 @@
+   await visit(page, command, 17, 14)
+   await confirm(await expectDialog(page, /already made a purchase here today/))
+   await waitForMap(page)
+-  assert.equal(await gold(), initialGold - 1050)
++  void (assert.equal(await gold(), initialGold - 1050), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-wizardry#3-assert.equal"))
+   await advanceDay(page, command, 2)
+   await visit(page, command, 15, 14)
+   const renewed = await expectDialog(
+     page,
+     /Choose an attribute, a skill, a spell or a scroll/,
+   )
+-  assert.equal(
++  void (assert.equal(
+     await renewed
+       .locator('[data-dialog-choice]')
+       .filter({ hasText: /Haste/ })
+       .count(),
+     0,
+-  )
++  ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-wizardry#4-assert.equal"))
+   await cancelDialog(page)
+   await waitForMap(page)
+ }
