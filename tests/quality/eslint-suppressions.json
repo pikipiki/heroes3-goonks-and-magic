@@ -8718,7 +8718,7 @@
       "count": 1
     }
   },
-  "work/browser-tests/wog-machine-participation-cases.mjs": {
+  "work/browser-tests/wog-machine-participation-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 2
     },

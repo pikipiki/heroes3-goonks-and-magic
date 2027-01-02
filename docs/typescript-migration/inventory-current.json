@@ -18605,10 +18605,17 @@
       "assertionTraceSha256": "a8b1f63ab5505c593a126c6f8e3ce33e9caa95f8f427cc55c49a20e817d1fbfb"
     }
   },
-  "work/browser-tests/wog-machine-participation-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1061 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-machine-participation-cases.mts": {
+    "evidence": "Chromium 53341284072, tâche(s) 165194611991. Graine de mesure 15, quatre formats comparés, rapports identiques et 20 assertions dans le même ordre.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-machine-participation-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "8f40e8a314c227fdc22b8df6a02b175d9ff7b7751c97b68b507df59f00bc1eea",
+      "candidateSha256": "7eec98d5e256f09fb7372e5b50d813d9aa8f2627f69f21d35664f510b26e792d",
+      "tests": 1,
+      "assertionTraceSha256": "80c32f4ca3cef704bfe8cf0ba36940c73d669283762fe418ad7d2f1297df05fc"
+    }
   },
   "work/browser-tests/wog-machine-specialists-native-e2e.mjs": {
     "evidence": "conservative active manual qualification candidate: historical runner modified since baseline (exact blob 22400dab); imports unclassified test fixture wog-war-machine-skills-cases.mjs:2; no current CI or manual invocation established, execution qualification pending",

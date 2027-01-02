@@ -2139,7 +2139,7 @@
   "work/browser-tests/wog-interference-native-e2e.mjs goonk/namedSteps": 2,
   "work/browser-tests/wog-interference-native-e2e.mjs goonk/plainReturnedObjects": 6,
   "work/browser-tests/wog-interference-native-e2e.mjs no-implicit-coercion": 2,
-  "work/browser-tests/wog-machine-participation-cases.mjs goonk/plainReturnedObjects": 4,
+  "work/browser-tests/wog-machine-participation-cases.mts goonk/plainReturnedObjects": 4,
   "work/browser-tests/wog-machine-specialists-native-e2e.mjs goonk/plainReturnedObjects": 2,
   "work/browser-tests/wog-map-creature-native-cases.mjs goonk/namedConditions": 2,
   "work/browser-tests/wog-map-creature-native-cases.mjs goonk/plainReturnedObjects": 2,

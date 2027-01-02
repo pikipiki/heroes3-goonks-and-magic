@@ -1026,7 +1026,7 @@ try{
   await testFireballCatapult({boot, sheet, state, approachEnemy, command, wait, page: () => page, report});
  }
  if (process.env.CASES === 'machine-participation') {
-  const { testMachineParticipation } = await import('./wog-machine-participation-cases.mjs');
+  const { testMachineParticipation } = await import('./wog-machine-participation-cases.mts');
   await testMachineParticipation({boot, sheet, state, approachEnemy, command, wait, page: () => page, report,
    save: () => readCompletedNativeSave(page, command, {tag: 949})});
  }

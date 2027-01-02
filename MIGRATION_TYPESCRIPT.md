@@ -4,6 +4,32 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08, bilan des 50 conversions et des extraits ciblés
+
+50 conversions vérifiées depuis 6eacc4de6, 336 fichiers restants sur
+le relais (258 tests, 34 outils, 34 sources et 10 prototypes).
+Les 1 063 archives sont intactes. Main reste à 386 avant qualification.
+
+Le scénario des machines réutilise FleetScenario et FleetFrame.
+DeepSeek 53339256161 a typé orientation au premier passage sur un
+extrait de 1 661 octets. OpenCode a appliqué la réponse sous contrôle.
+Huit fichiers présélectionnés réussis sur huit avec cette méthode.
+Ce résultat concerne les extraits préparés, sans autonomie des outils.
+Les grandes vagues restent suspendues.
+
+Référence JavaScript 53338311471. La mesure Chromium 53341284072,
+tâche 165194611991, confirme le même rapport, 20 assertions dans le
+même ordre et quatre paires de captures identiques octet par octet.
+La graine 15 est limitée au démarrage de la mesure. Aucun changement
+du jeu ou des seuils. Ce contrôle ciblé ne vaut pas qualification.
+La vérification de fidélité couvre les 50 conversions et le contrôle
+statique ciblé passe sur six fichiers.
+
+Suite prévue pour native-battle-steps, 3 diagnostics sur le tour et
+l’unité active, 5 ordres moteur à nommer. Contrôler les consommateurs
+avant envoi. Garder les navigateurs sur GitHub Actions et les
+20 brouillons DOM déjà envoyés hors des nouvelles demandes.
+
 ## 2 janvier 2027 — P08, contrats ERA et contrôle des archives
 
 Deux tests Node convertis localement, commandes associatives et
