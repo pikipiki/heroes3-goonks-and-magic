@@ -1,5 +1,3 @@
-import { required } from '../../src/browser/required-value.mts'
-
 const unit = {
   id: 0,
   name: 'Pikeman',
@@ -70,10 +68,16 @@ const families = Array.from({ length: 7 }, (_unused, level) => ({
     name: ['Pikeman', 'Royal Pikeman', 'Ancestral Diamond Pikeman'][rank],
   })),
 }))
+const [firstFamily] = families
+
+if (firstFamily === undefined) {
+  throw new TypeError('Missing first family')
+}
+
 const lockedHallFamilies = [
   {
-    ...families[0],
-    variants: required(families[0], 'first family').variants.map((form) => ({
+    ...firstFamily,
+    variants: firstFamily.variants.map((form) => ({
       ...form,
       requiredBuildingId: 151,
     })),

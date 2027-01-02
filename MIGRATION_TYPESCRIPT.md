@@ -4,6 +4,29 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, dépendances du bilan des écrans
+
+Sur bc62574c6, le précontrôle 53271642309 a réussi. La qualification
+53273461699 compte 101 tâches réussies. Le bilan 164988539286 a échoué
+après correction de Zod. Son checkout partiel exclut src, encore importé
+par matrix-models.mts. Ne pas publier cette révision.
+
+Le premier membre des familles est maintenant vérifié sur place avec
+la même erreur. Les données sérialisées de tous les exports restent
+identiques. Le refus de lecture de src a reproduit la panne. La résolution
+des dépendances du bilan reste maintenant dans les dossiers disponibles.
+Le script du workflow rejoué sur les 51 rapports de comparaison et les
+38 rapports de parcours confirme 4 680 écrans comparés une fois chacun.
+Les 14 tests Node ciblés passent. Relancer précontrôle, qualification et
+weekly-roster après commit. Aucune modification du workflow ou des seuils.
+
+Les 140 conversions restent hors main. G0 laisse 386 fichiers actifs
+et 1 063 originaux intacts. Pour le prochain lot garder à part les huit
+conversions multijoueurs. Deux réponses DeepSeek appliquées par OpenCode
+ont passé les contrôles statiques. Trois essais du diagnostic isolé
+ont échoué, le dernier sur la syntaxe du compteur. Aucune preuve
+d’exécution appariée, ne pas intégrer la branche de mesure.
+
 ## 2 janvier 2027 — P08 et P09, bilan des écrans sans installation
 
 Le précontrôle 53267267700 est vert sur 53b242d23. La qualification
