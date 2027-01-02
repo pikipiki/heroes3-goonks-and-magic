@@ -1,0 +1,274 @@
+import { required } from '../../src/browser/required-value.mts'
+import { orderCodes } from '../../src/browser/engine/order-codes.mts'
+import assert from 'node:assert/strict'
+
+import type {
+  ExplorationScenario,
+  ExplorationFrame,
+  SkillSheet,
+} from './wog-secondary-cases.types.mts'
+
+declare const goonkMobileState: ExplorationFrame
+
+async function openHero({
+  command,
+  state,
+  wait,
+}: ExplorationScenario): Promise<SkillSheet> {
+  await command(orderCodes.openHero)
+  await wait(() => goonkMobileState.mode === 'hero')
+  const hero = (await state()).heroWindow
+  await command(orderCodes.closeHero)
+  await wait(() => goonkMobileState.mode === 'map')
+
+  return hero
+}
+
+async function endDay({
+  command,
+  state,
+  wait,
+  page,
+}: ExplorationScenario): Promise<void> {
+  const day = (await state()).day + 1
+  await command(orderCodes.endTurn)
+  for (;;) {
+    await wait(
+      (nextDay) =>
+        goonkMobileState.mode === 'battle' ||
+        (goonkMobileState.day === nextDay &&
+          ((goonkMobileState.mode === 'map' && goonkMobileState.turn) ||
+            goonkMobileState.mode === 'dialog')),
+      day,
+      12000,
+    )
+    const snapshot = await state()
+    if (snapshot.mode === 'map') return
+
+    assert.equal(
+      snapshot.mode,
+      'dialog',
+      'The weekly-economy fixture must stay out of combat',
+    )
+    await page().evaluate((confirmOrder) => {
+      const frame = globalThis.goonkMobileState
+      if (frame === undefined) {
+        throw new Error('Missing game state')
+      }
+
+      if (frame.mode === 'dialog') {
+        const engine = globalThis.Module
+        if (engine?._vcmiMobileCommand === undefined) {
+          throw new Error('Missing engine command')
+        }
+
+        engine._vcmiMobileCommand(confirmOrder, 0, 0, 0, 0, 0)
+      }
+    }, orderCodes.confirm)
+  }
+}
+
+async function testPathfinding(context: ExplorationScenario): Promise<void> {
+  const { boot, page, state, report } = context
+  const movement = []
+  for (const active of [0, 1]) {
+    await boot({
+      enabled: false,
+      adventureFixture: 'enhanced-pathfinding',
+      artifactLanguage: 'en',
+      adventureChoices: [
+        [0, 0],
+        [61, active],
+      ],
+    })
+    const hero = await openHero(context)
+    const description = required(
+      hero.skills.find((entry) => entry.name === 'Pathfinding'),
+      'hero skill',
+    ).description
+    if (active) assert.match(description, /counts as speed 8/)
+
+    await endDay(context)
+    movement.push((await state()).movement)
+    await page().close()
+  }
+
+  assert.deepEqual(movement, [1500, 1830])
+  report.scenarios.push({ pathfinding: 'expert', movement })
+}
+
+async function testEstates(context: ExplorationScenario): Promise<void> {
+  const { boot, save, state, page, report } = context
+  const dailyGold = []
+  const weeklyResources = []
+  let recurringResources
+  for (const active of [0, 1]) {
+    await boot({
+      enabled: false,
+      adventureFixture: 'enhanced-estates',
+      artifactLanguage: 'en',
+      adventureChoices: [
+        [0, 0],
+        [62, active],
+      ],
+    })
+    const hero = await openHero(context)
+    assert.equal(hero.level, 5)
+    if (active) {
+      const description = required(
+        hero.skills.find((entry) => entry.name === 'Estates'),
+        'hero skill',
+      ).description
+      assert.match(description, /15 gold per hero level/)
+    }
+
+    const initial = (await state()).resources[6]
+    await endDay(context)
+    dailyGold.push((await state()).resources[6] - initial)
+    while ((await state()).day < 7) await endDay(context)
+
+    const beforeWeek = (await state()).resources
+    await endDay(context)
+    weeklyResources.push(
+      (await state()).resources
+        .slice(0, 6)
+        .map((count, index) => count - required(beforeWeek[index], 'resource')),
+    )
+    if (active) {
+      const beforeSave = await state()
+      const checkpoint = await save()
+      await page().close()
+      await boot({ save: checkpoint, enabled: false, artifactLanguage: 'en' })
+      assert.equal((await state()).day, beforeSave.day)
+      assert.deepEqual((await state()).resources, beforeSave.resources)
+      while ((await state()).day < 14) await endDay(context)
+
+      const beforeNextWeek = (await state()).resources
+      await endDay(context)
+      recurringResources = (await state()).resources
+        .slice(0, 6)
+        .map(
+          (count, index) => count - required(beforeNextWeek[index], 'resource'),
+        )
+    }
+
+    await page().close()
+  }
+
+  checkEstates(dailyGold, weeklyResources, recurringResources, report)
+}
+
+function checkEstates(
+  dailyGold: number[],
+  weeklyResources: number[][],
+  recurringResources: number[] | undefined,
+  report: ExplorationScenario['report'],
+): void {
+  assert.equal(
+    required(dailyGold[1], 'resource') - required(dailyGold[0], 'resource'),
+    75,
+  )
+  const differences = required(weeklyResources[1], 'resource').map(
+    (count, index) =>
+      count -
+      required(required(weeklyResources[0], 'resource')[index], 'resource'),
+  )
+  assert(differences.every((value) => value >= 0))
+  const total = differences.reduce(
+    (sum, count, index) => sum + count / (index === 0 || index === 2 ? 2 : 1),
+    0,
+  )
+  assert(total >= 3 && total <= 6)
+  if (recurringResources === undefined) {
+    throw new Error('Missing recurring resources')
+  }
+
+  assert.deepEqual(
+    recurringResources.map((amount) => amount > 0),
+    differences.map((amount) => amount > 0),
+  )
+  report.scenarios.push({
+    estates: 'expert',
+    dailyGold,
+    weeklyResources,
+    recurringResources,
+  })
+}
+
+export async function testEnhancedSecondaryAdventure(
+  context: ExplorationScenario,
+): Promise<void> {
+  await testPathfinding(context)
+  await testEstates(context)
+  await testScholar(context)
+}
+
+async function spellsInBook({
+  command,
+  page,
+  state,
+  wait,
+}: ExplorationScenario): Promise<number[]> {
+  await command(orderCodes.openHero)
+  await wait(() => goonkMobileState.mode === 'hero')
+  await page().locator('[data-hero-slot="17"]').tap()
+  await wait(() => goonkMobileState.mode === 'spellbook')
+  await page()
+    .getByRole('tab', { name: /^(?:Combat spells|Sorts de combat)$/ })
+    .tap()
+  await wait(() => goonkMobileState.spellbook?.combatSpells)
+  const spells = ((await state()).spellbook.spells ?? []).map(
+    (spell) => spell.id,
+  )
+  await page()
+    .getByRole('button', { name: /^(?:Close|Fermer)$/ })
+    .tap()
+  await wait(() => goonkMobileState.mode === 'hero')
+  await command(orderCodes.closeHero)
+  await wait(() => goonkMobileState.mode === 'map')
+
+  return spells
+}
+
+async function testScholar(context: ExplorationScenario): Promise<void> {
+  const { boot, page, state, report } = context
+  for (const active of [0, 1]) {
+    await boot({
+      enabled: false,
+      adventureFixture: 'enhanced-scholar',
+      adventureSeed: 15,
+      artifactLanguage: 'en',
+      adventureChoices: [
+        [0, 0],
+        [63, active],
+      ],
+    })
+    const hero = await openHero(context)
+    if (active) {
+      const description = required(
+        hero.skills.find((entry) => entry.name === 'Scholar'),
+        'hero skill',
+      ).description
+      assert.match(description, /60% chance/)
+    }
+
+    assert.deepEqual(await spellsInBook(context), [])
+    for (let week = 1; week <= 4; week++) {
+      while ((await state()).day < week * 7 + 1) await endDay(context)
+
+      const spells = await spellsInBook(context)
+      if (spells.length || week === 4 || !active) {
+        assert.deepEqual(spells, active ? [15] : [])
+        report.scenarios.push({
+          scholar: 'expert',
+          enabled: Boolean(active),
+          week: week + 1,
+          spells,
+        })
+        break
+      }
+    }
+
+    await page().close()
+  }
+}

@@ -546,6 +546,36 @@
   },
   "witnesses": [
     {
+      "name": "henchmen-measure-castle",
+      "script": "measure-henchmen",
+      "scope": "castle",
+      "sources": ["work/browser-tests/measure-henchmen.mts"]
+    },
+    {
+      "name": "henchmen-measure-weeks",
+      "script": "measure-henchmen",
+      "scope": "weeks",
+      "sources": ["work/browser-tests/measure-henchmen.mts"]
+    },
+    {
+      "name": "henchmen-measure-magic",
+      "script": "measure-henchmen",
+      "scope": "magic",
+      "sources": ["work/browser-tests/measure-henchmen.mts"]
+    },
+    {
+      "name": "henchmen-measure-exploration",
+      "script": "measure-henchmen",
+      "scope": "exploration",
+      "sources": ["work/browser-tests/measure-henchmen.mts"]
+    },
+    {
+      "name": "henchmen-measure-stats",
+      "script": "measure-henchmen",
+      "scope": "stats",
+      "sources": ["work/browser-tests/measure-henchmen.mts"]
+    },
+    {
       "name": "campaign-bonus",
       "script": "qualify-campaign-bonus",
       "sources": [

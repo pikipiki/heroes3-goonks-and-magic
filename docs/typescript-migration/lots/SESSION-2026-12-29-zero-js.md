@@ -1,5 +1,16 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, parité WoG sur branche isolée
+
+Branche migration/parite-henchmen-270102 réservée aux comparaisons,
+sans fusion et sans publication. Contrôler le château, les deux scénarios
+des semaines de monstres et l’exploration sur un même paquet Chromium.
+Les entrées JavaScript de 53328712559 totalisent 274 assertions sur ces
+quatre scénarios. Comparer les rapports complets et les traces dans l’ordre
+avant toute intégration. Le correctif du pilote de règles de carte est
+validé séparément par la tâche 165159074830 de 53330188724.
+Reprendre sur migration/temoins-p08-270102. Décompte inchangé à 346.
+
 ## 2 janvier 2027 — P08, contrats des compétences secondaires
 
 Chromium public 53328712559. Le groupe des compétences secondaires
