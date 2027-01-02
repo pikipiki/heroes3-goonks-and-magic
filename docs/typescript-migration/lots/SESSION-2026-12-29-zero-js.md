@@ -1,5 +1,39 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08 et P09, qualification des 140 conversions
+
+Précontrôle 53276748419 et qualification 53277976146 réussis sur
+c78487f30c9d2b3d130de002cbab1dce3a6fea1e. Les 1 036 cas Node gardent
+les mêmes noms et résultats, dont 981 réussites et 55 sauts conditionnels.
+La tâche 165003728468 a vérifié 4 680 écrans une fois chacun.
+La qualification compte 102 tâches réussies et deux ignorées.
+Les deux parcours multijoueurs passent. Le serveur lance 286 cartes.
+Les deux échecs connus restent les mêmes. La tâche de rapprochement
+164996772037 a produit l’archive 18458565120 pour 1 388 modules.
+Seules les références de couverture autorisées changent dans Pages.
+
+Vérifier la publication sur main, Safari distant et G2 avec les preuves
+53276747214, 53267603999, 53266419544, 53266019253 et Pages.
+Avant publication, 81 variantes sont prouvées et 104 restent à actualiser.
+Aucun test navigateur local. Aucune publication du relais Node.
+
+G0 compte encore 386 fichiers actifs, dont 292 tests, 50 outils,
+34 sources et 10 prototypes. Les 1 063 originaux restent intacts.
+Les workflows citent directement 18 chemins JavaScript encore actifs.
+Préparer leur migration séparément sans dépasser l’autorisation limitée
+aux références de couverture de Pages. La PR 258 reste distincte.
+Pour le lot suivant, reprendre les cinq conversions préparées.
+Garder les huit ports multijoueurs à part après trois essais du rejeu.
+DeepSeek a résolu les trois erreurs des deux candidats ciblés du premier
+coup. Les deux éditions OpenCode et le typage des neuf consommateurs
+passent. Le compteur de 53275238610 a introduit une continuation
+d’expression dans native-match-seat. Aucune trace valide. La correction
+locale préfixée par void passe la comparaison des arbres syntaxiques
+sur les deux versions et 71 sites. Ce contrôle ne prouve pas l’exécution.
+Ne pas intégrer migration/mesure-hebergement-270102 ni renvoyer ces fichiers.
+Le port de native-map-starts attend les contrats vérifiés de listScenarios
+et freePort. Le rejeu de bataille bloque sur une commande numérique.
+
 ## 2 janvier 2027 — P08 et P09, dépendances du bilan des écrans
 
 Sur bc62574c6, le précontrôle 53271642309 a réussi. La qualification
