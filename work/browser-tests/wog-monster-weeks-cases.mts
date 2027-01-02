@@ -1,8 +1,23 @@
+import { orderCodes } from '../../src/browser/engine/order-codes.mts'
 import assert from 'node:assert/strict'
 
-async function endDay({ state, command, wait, page }) {
+import type { AdventureResources } from './wog-adventure.types.mts'
+import type {
+  CalendarFrame,
+  CalendarResult,
+  CalendarScenario,
+} from './wog-monster-weeks-cases.types.mts'
+
+declare const goonkMobileState: CalendarFrame
+
+async function endDay({
+  state,
+  command,
+  wait,
+  page,
+}: CalendarScenario): Promise<void> {
   const day = (await state()).day + 1
-  await command(3)
+  await command(orderCodes.endTurn)
   for (;;) {
     await wait(
       (nextDay) =>
@@ -13,50 +28,85 @@ async function endDay({ state, command, wait, page }) {
       18000,
     )
     if ((await state()).mode === 'map') return
-    await page().evaluate(() => {
-      if (goonkMobileState.mode === 'dialog')
-        Module._vcmiMobileCommand(1, 0, 0, 0, 0, 0)
-    })
+
+    await page().evaluate((confirmOrder) => {
+      const frame = globalThis.goonkMobileState
+      if (frame === undefined) {
+        throw new Error('Missing game state')
+      }
+
+      if (frame.mode === 'dialog') {
+        const engine = globalThis.Module
+        if (engine?._vcmiMobileCommand === undefined) {
+          throw new Error('Missing engine command')
+        }
+
+        engine._vcmiMobileCommand(confirmOrder, 0, 0, 0, 0, 0)
+      }
+    }, orderCodes.confirm)
   }
 }
 
-async function reach(context, day) {
+async function reach(
+  context: CalendarScenario,
+  day: number,
+): Promise<AdventureResources> {
   while ((await context.state()).day < day) await endDay(context)
+
   return (await context.state()).resources
 }
 
-function delta(later, earlier) {
-  return later.slice(0, 7).map((quantity, index) => quantity - earlier[index])
+function delta(later: readonly number[], earlier: readonly number[]): number[] {
+  return later.slice(0, 7).map((quantity, index) => {
+    if (earlier[index] === undefined) {
+      throw new Error('Missing resource')
+    }
+
+    return quantity - earlier[index]
+  })
 }
 
-async function inspectArchangel({ state, command, wait }) {
+async function inspectArchangel({
+  state,
+  command,
+  wait,
+}: CalendarScenario): Promise<number[]> {
   const { heroId } = await state()
-  await command(41, heroId, 0)
+  await command(orderCodes.inspectTroop, heroId, 0)
   await wait(() => goonkMobileState.mode === 'creature')
   const { creatureUnit } = await state()
   assert.equal(creatureUnit.key, 'core:archangel')
-  await command(43)
+  await command(orderCodes.closeCreature)
   await wait(() => goonkMobileState.mode === 'map' && goonkMobileState.turn)
+
   return [creatureUnit.health, creatureUnit.damageMin, creatureUnit.damageMax]
 }
 
-async function inspectStock({ state, command, wait }) {
-  await command(5, 0)
+async function inspectStock({
+  state,
+  command,
+  wait,
+}: CalendarScenario): Promise<number> {
+  await command(orderCodes.openTown, 0)
   await wait(() => goonkMobileState.mode === 'town')
-  await command(54)
+  await command(orderCodes.openFort)
   await wait(() => goonkMobileState.mode === 'fort')
   const stock = (await state()).fortFamilies.find(
     (family) => family.level === 6,
   )?.count
   assert.ok(stock)
-  await command(0)
+  await command(orderCodes.cancel)
   await wait(() => goonkMobileState.mode === 'town')
-  await command(0)
+  await command(orderCodes.cancel)
   await wait(() => goonkMobileState.mode === 'map' && goonkMobileState.turn)
+
   return stock
 }
 
-async function runCalendar(context, enabled) {
+async function runCalendar(
+  context: CalendarScenario,
+  enabled: number,
+): Promise<CalendarResult> {
   const { boot, page, save } = context
   await boot({
     enabled: false,
@@ -80,6 +130,7 @@ async function runCalendar(context, enabled) {
     await boot({ save: checkpoint, enabled: false, artifactLanguage: 'en' })
     assert.deepEqual((await context.state()).resources, day15)
   }
+
   const day16 = await reach(context, 16)
   const sameWeek = delta(day16, day15)
   const day21 = await reach(context, 21)
@@ -92,6 +143,7 @@ async function runCalendar(context, enabled) {
   await page().close()
   assert.deepEqual(sameWeek, resourceWeek)
   assert.deepEqual(after, before)
+
   return {
     before,
     resourceWeek,
@@ -102,13 +154,19 @@ async function runCalendar(context, enabled) {
   }
 }
 
-export async function testMonsterWeeks(context) {
+export async function testMonsterWeeks(
+  context: CalendarScenario,
+): Promise<void> {
   const vanilla = await runCalendar(context, 0)
   assert.deepEqual(vanilla.resourceWeek, vanilla.before)
   const enhanced = await runCalendar(context, 1)
   const increased = delta(enhanced.resourceWeek, enhanced.before)
   const extra = increased.filter((quantity) => quantity > 0)
   assert.equal(extra.length, 1, JSON.stringify(increased))
+  if (extra[0] === undefined) {
+    throw new Error('Missing increase')
+  }
+
   assert.equal(extra[0], [2, 1, 2, 1, 1, 1, 1000][increased.indexOf(extra[0])])
   assert.deepEqual(enhanced.before, vanilla.before)
   assert.deepEqual(vanilla.armyWeekStats, vanilla.beforeStats)
@@ -130,7 +188,9 @@ export async function testMonsterWeeks(context) {
   })
 }
 
-export async function testMonsterWeekExtras(context) {
+export async function testMonsterWeekExtras(
+  context: CalendarScenario,
+): Promise<void> {
   const { boot, page, report, save, state } = context
   await boot({
     enabled: false,

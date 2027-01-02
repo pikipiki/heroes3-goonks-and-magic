@@ -120,7 +120,15 @@ const RESISTANCE_WITHOUT_ORB = [
 ].join('\n')
 const EXPLORATION =
   'work/browser-tests/wog-enhanced-secondary-adventure-cases.mts'
+const COMMANDER = 'work/browser-tests/wog-commander-artifacts-cases.mts'
+const RANK = "return ['Basic', 'Advanced', 'Expert'].indexOf(mastery) + 1"
+const RANK_LIST =
+  "const ranks = ['Basic', 'Advanced', 'Expert']\nreturn ranks.indexOf(mastery) + 1"
 const ORIGINAL_SCENARIOS = new Map([
+  [
+    COMMANDER,
+    'a8bfd174089fbb75e59ee1918353c3e61f3a9cd13175547a54aee143a89bbae3',
+  ],
   [
     EXPLORATION,
     '5b2ec3d4849d822b9aaffd6fefc79d3d63b7aadffda070c8eb3068fbe8c5c396',
@@ -172,6 +180,10 @@ function scenarioOrders(
     createHash('sha256').update(source).digest('hex') !== digest
   ) {
     return ordered
+  }
+
+  if (target === COMMANDER) {
+    return ordered.replace(RANK, RANK_LIST)
   }
 
   if (target === EXPLORATION) {

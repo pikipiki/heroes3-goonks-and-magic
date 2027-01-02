@@ -9174,7 +9174,7 @@
       "count": 4
     }
   },
-  "work/browser-tests/wog-monster-weeks-cases.mjs": {
+  "work/browser-tests/wog-monster-weeks-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 1
     }

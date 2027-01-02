@@ -219,3 +219,21 @@ test('keeps the weekly balances, all skill checks and the dialog order', () => {
   expect(guardedMigrationDifference(original, skill, target)).toBeDefined()
   expect(guardedMigrationDifference(original, order, target)).toBeDefined()
 })
+
+test('keeps the three ranks and zero for an unknown commander skill', () => {
+  const target = 'work/browser-tests/wog-commander-artifacts-cases.mts'
+  const original = readFileSync(
+    new URL('./fixtures/commander-artifacts-a8bfd174.txt', import.meta.url),
+    'utf8',
+  )
+  const draft = namedOrderDraft(original, target)
+  const moved = draft.replace("'Basic', 'Advanced'", "'Advanced', 'Basic'")
+  const shifted = draft.replace('indexOf(mastery) + 1', 'indexOf(mastery) + 2')
+  const revised = original.replace("'Expert'", "'Master'")
+
+  expect(draft).toContain("const ranks = ['Basic', 'Advanced', 'Expert']")
+  expect(namedOrderDraft(revised, target)).not.toContain('const ranks =')
+  expect(guardedMigrationDifference(original, draft, target)).toBeUndefined()
+  expect(guardedMigrationDifference(original, moved, target)).toBeDefined()
+  expect(guardedMigrationDifference(original, shifted, target)).toBeDefined()
+})

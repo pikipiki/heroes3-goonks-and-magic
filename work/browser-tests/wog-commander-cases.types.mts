@@ -207,3 +207,42 @@ export interface RecruitmentScenario {
     )[]
   }
 }
+
+export interface ArtifactHero {
+  readonly skills: readonly { name: string; mastery: string }[]
+  readonly primarySkills: readonly [number, ...number[]]
+  readonly backpack: readonly {
+    name: string
+    slot: number
+    description: string
+  }[]
+  readonly slots: readonly { name?: string; slot: number; allowed: boolean }[]
+  readonly picked?: { name: string }
+}
+
+export interface ArtifactFrame {
+  heroWindow: ArtifactHero
+}
+
+export interface ArtifactSelection extends Pick<
+  CommandControls,
+  'command' | 'wait'
+> {
+  slot: number
+}
+
+interface EquippedArtifact {
+  enabled: true
+  extraAttack: number
+  skill: string
+  permanent: boolean
+}
+
+export interface ArtifactScenario extends CommandControls {
+  boot(options: CommanderSetup): Promise<unknown>
+  sheet(): Promise<ArtifactHero>
+  state(): Promise<ArtifactFrame>
+  report: {
+    scenarios: (EquippedArtifact | { enabled: false; heroCanEquip: false })[]
+  }
+}

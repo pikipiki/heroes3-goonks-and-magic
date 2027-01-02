@@ -1,4 +1,20 @@
+import { required } from '../../src/browser/required-value.mts'
+import { orderCodes } from '../../src/browser/engine/order-codes.mts'
 import assert from 'node:assert/strict'
+
+import type {
+  CastleBuilding,
+  CastleProjection,
+  CastleScenario,
+} from './wog-town-cases.types.mts'
+
+declare const goonkMobileState: CastleProjection
+
+function improvement(
+  building: CastleBuilding,
+): NonNullable<CastleBuilding['improvement']> {
+  return required(building.improvement, 'building improvement')
+}
 
 export async function testCastleUpgrades({
   boot,
@@ -7,13 +23,18 @@ export async function testCastleUpgrades({
   state,
   page,
   report,
-}) {
-  const town = async () => {
-    await command(5, 0)
+}: CastleScenario): Promise<void> {
+  const town = async (): Promise<void> => {
+    await command(orderCodes.openTown, 0)
     await wait(() => goonkMobileState.mode === 'town')
   }
-  const building = async (buildingId) =>
-    (await state()).buildings.find((item) => item.id === buildingId)
+
+  const building = async (buildingId: number) =>
+    required(
+      (await state()).buildings.find((item) => item.id === buildingId),
+      'building',
+    )
+
   await boot({
     enabled: false,
     inTown: true,
@@ -33,15 +54,15 @@ export async function testCastleUpgrades({
   await town()
   const hall = await building(12)
   const dwelling = await building(37)
-  assert.equal(hall.improvement.cost[6], 5000)
-  assert.equal(hall.improvement.amount, 1000)
-  assert.equal(dwelling.improvement.amount, 7)
+  assert.equal(improvement(hall).cost[6], 5000)
+  assert.equal(improvement(hall).amount, 1000)
+  assert.equal(improvement(dwelling).amount, 7)
   const before = (await state()).resources[6]
-  await command(88, 1)
+  await command(orderCodes.showWeeklyRecruits, 1)
   await wait(() => goonkMobileState.weeklyRecruitsReady)
   const growthBefore = (await state()).towns[0].weeklyRecruits[0].growth
 
-  await command(116, 12)
+  await command(orderCodes.improveBuilding, 12)
   await wait(
     () =>
       goonkMobileState.buildings?.find((item) => item.id === 12)?.improvement
@@ -49,13 +70,13 @@ export async function testCastleUpgrades({
   )
   const after = (await state()).resources[6]
   assert.equal(after, before - 5000)
-  assert.equal((await building(37)).improvement.availableToday, false)
-  await command(116, 37)
-  assert.equal((await building(37)).improvement.current, 0)
+  assert.equal(improvement(await building(37)).availableToday, false)
+  await command(orderCodes.improveBuilding, 37)
+  assert.equal(improvement(await building(37)).current, 0)
 
-  await command(0)
+  await command(orderCodes.cancel)
   await wait(() => goonkMobileState.mode === 'map')
-  await command(3)
+  await command(orderCodes.endTurn)
   await wait(
     () =>
       goonkMobileState.mode === 'map' &&
@@ -64,13 +85,13 @@ export async function testCastleUpgrades({
   )
   assert.equal((await state()).resources[6], after + 3000)
   await town()
-  await command(116, 37)
+  await command(orderCodes.improveBuilding, 37)
   await wait(
     () =>
       goonkMobileState.buildings?.find((item) => item.id === 37)?.improvement
         ?.current === 7,
   )
-  await command(88, 1)
+  await command(orderCodes.showWeeklyRecruits, 1)
   await wait(() => goonkMobileState.weeklyRecruitsReady)
   assert.equal(
     (await state()).towns[0].weeklyRecruits[0].growth,

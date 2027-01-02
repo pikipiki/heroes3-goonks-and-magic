@@ -860,12 +860,12 @@ try{
   await testHeroSpecializations({boot, state, command, wait, approachEnemy, page: () => page, report});
  }
  if (process.env.CASES === 'monster-weeks') {
-  const {testMonsterWeeks} = await import('./wog-monster-weeks-cases.mjs');
+  const {testMonsterWeeks} = await import('./wog-monster-weeks-cases.mts');
   await testMonsterWeeks({boot, state, command, wait, page: () => page, report,
    save: async () => [...await readCompletedNativeSave(page, command, {tag: 960})]});
  }
  if (process.env.CASES === 'monster-week-extras') {
-  const {testMonsterWeekExtras} = await import('./wog-monster-weeks-cases.mjs');
+  const {testMonsterWeekExtras} = await import('./wog-monster-weeks-cases.mts');
   await testMonsterWeekExtras({boot,state,command,wait,page:()=>page,report,
    save:async()=>[...await readCompletedNativeSave(page,command,{tag:966})]});
  }
@@ -912,7 +912,7 @@ try{
   await testLoanBank({boot, state, command, wait, page: () => page, report});
  }
  if (process.env.CASES === 'castle-upgrades') {
-  const { testCastleUpgrades } = await import('./wog-castle-upgrade-cases.mjs');
+  const { testCastleUpgrades } = await import('./wog-castle-upgrade-cases.mts');
   await testCastleUpgrades({boot, state, command, wait, page: () => page, report});
  }
  if(process.env.CASES==='rogue-ambush'){

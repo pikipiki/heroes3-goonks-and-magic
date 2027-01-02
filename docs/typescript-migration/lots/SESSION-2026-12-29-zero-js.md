@@ -1,5 +1,31 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, château et semaines de monstres
+
+Deux extraits de 474 et 840 caractères, un seul paramètre chacun.
+DeepSeek a résolu les deux diagnostics au premier envoi. OpenCode a
+appliqué les annotations sous contrôle du harnais. Les deux fichiers
+complets passent le contrôle statique. Dans 53331681357 les tâches
+165163885806 et 165163885799 ont reproduit les trois rapports Chromium
+et les 36 assertions dans leur ordre exact. Les imports du pilote visent
+les fichiers TypeScript. Les 42 renommages depuis 6eacc4de6 sont vérifiés.
+
+La tâche d’exploration 165163885844 a échoué. Les deux commandes
+terminent mais les traces ont 119 et 114 assertions et les rapports
+diffèrent. La première exécution JavaScript en avait 238. Conserver
+l’original, examiner les confirmations répétées du dialogue et les
+ressources hebdomadaires sans modifier les seuils ni les attentes.
+Ne pas confondre les deux tâches vertes avec une qualification complète.
+
+Le pilote de sélection réutilise wogRuleChoices et refuse une valeur
+inconnue avant tout clic. La tâche 165159074830 de 53330188724 valide
+quatre assertions de carte, les 19 autres restent identiques. Préparation
+des artefacts du commandant avec les contrats communs. Les 21 tests du
+préparateur couvrent 83 instructions, 46 branches et 5 fonctions à 100 %.
+Il reste 344 fichiers sur cette branche, 266 tests, 34 outils, 34 sources
+et 10 prototypes. Main reste à 386. Poursuivre la parité des compétences
+de combat. Pas de navigateur local ni de fusion des branches de mesure.
+
 ## 2 janvier 2027 — P08, contrats des compétences secondaires
 
 Chromium public 53328712559. Le groupe des compétences secondaires

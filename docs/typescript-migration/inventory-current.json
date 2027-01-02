@@ -18224,10 +18224,17 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/wog-castle-upgrade-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:947 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-castle-upgrade-cases.mts": {
+    "evidence": "Chromium 53331681357, tâche 165163885806. Rapports identiques et 10 assertions dans le même ordre.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-castle-upgrade-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "c2747bda2ada933dc5212b8695c948113cec97960b2ffbb7e4028324b9e61ac7",
+      "candidateSha256": "c3c342933f1020f8c0b584caeb48d1027fc1623a7bab29dc5e687c1307bdbebe",
+      "tests": 1,
+      "assertionTraceSha256": "57446df048a0ae56d3c301bececa98fd188ea91f6ad87717c00ce6d3c84b6ba2"
+    }
   },
   "work/browser-tests/wog-commander-all-skills-cases.mts": {
     "evidence": "WoG sous Chromium, même moteur, rapport identique et 50 assertions Node dans le même ordre. Six compétences au rang maximal et toutes les capacités apprises.",
@@ -18578,10 +18585,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/wog-monster-weeks-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:895 (import); work/browser-tests/wog-henchmen-native-e2e.mjs:900 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-monster-weeks-cases.mts": {
+    "evidence": "Chromium 53331681357, tâche 165163885799. Rapports identiques et 26 assertions dans le même ordre.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-monster-weeks-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "ee24efa8e4fd5a51f969036d57025e22c5dc953a41508bc33f85b235ec4433d6",
+      "candidateSha256": "6d6380efe9f948d5b2e012b419bfbfa8166436e1ac1a417e51271c477b7e9d66",
+      "tests": 2,
+      "assertionTraceSha256": "67a027f365cf9408b2e97fa1de5caca7919511e7bc1e3a7e1913ae308dd31427"
+    }
   },
   "work/browser-tests/wog-options-compare.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
