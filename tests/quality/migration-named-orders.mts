@@ -3,6 +3,8 @@ import typescript from 'typescript'
 
 import { orderCodes } from '../../src/browser/engine/order-codes.mts'
 
+import { progressionOrders } from './migration-class-priorities.mts'
+
 import type { Node, NumericLiteral } from 'typescript'
 
 const BATTLE_REPLAY = 'work/browser-tests/battle-replay-native-e2e.mts'
@@ -141,7 +143,13 @@ const PRESENT_TARGET = `({ stackId, count }) => {
 
   return remaining !== undefined && remaining < count
 }`
+const PROGRESSION =
+  'work/browser-tests/wog-advanced-class-progression-cases.mts'
 const ORIGINAL_SCENARIOS = new Map([
+  [
+    PROGRESSION,
+    '887a5bd377f73459d652092540bd7ef2928097783efb6203062c2d17b8afe53a',
+  ],
   [
     ADVANCED,
     'd6b181e0d00c2d48d0a104ba2936c722794cd2d10b312cef88b7bed71e2b02b5',
@@ -201,6 +209,10 @@ function scenarioOrders(
     createHash('sha256').update(source).digest('hex') !== digest
   ) {
     return ordered
+  }
+
+  if (target === PROGRESSION) {
+    return progressionOrders(ordered, DIALOG, CONFIRM_DIALOG)
   }
 
   if (target === ADVANCED) {

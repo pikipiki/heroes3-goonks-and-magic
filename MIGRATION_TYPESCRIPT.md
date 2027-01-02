@@ -4,6 +4,16 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08, mesure des artefacts
+
+Branche migration/parite-artefacts-270102 réservée aux mesures, sans
+fusion ni publication. Comparer les huit scénarios du commandant, des
+modes et des équipements avec le même moteur avant et après conversion.
+Exiger les mêmes rapports et traces ordonnées. La progression des classes est préparée localement. Les deux autres candidats
+viennent des extraits de 265 et 1 502 caractères et des contrats
+communs. Reprendre sur migration/temoins-p08-270102 à a83ec3165,
+342 fichiers restants sur le relais, 386 sur main.
+
 ## 2 janvier 2027 — P08, magie et statistiques par extraits
 
 Les tâches Chromium 165168100506 et 165168100580 de 53333006275

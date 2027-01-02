@@ -546,6 +546,30 @@
   },
   "witnesses": [
     {
+      "name": "henchmen-measure-commander",
+      "script": "measure-henchmen",
+      "scope": "commander",
+      "sources": ["work/browser-tests/measure-henchmen.mts"]
+    },
+    {
+      "name": "henchmen-measure-modes",
+      "script": "measure-henchmen",
+      "scope": "modes",
+      "sources": ["work/browser-tests/measure-henchmen.mts"]
+    },
+    {
+      "name": "henchmen-measure-equipment",
+      "script": "measure-henchmen",
+      "scope": "equipment",
+      "sources": ["work/browser-tests/measure-henchmen.mts"]
+    },
+    {
+      "name": "henchmen-measure-masteries",
+      "script": "measure-henchmen",
+      "scope": "masteries",
+      "sources": ["work/browser-tests/measure-henchmen.mts"]
+    },
+    {
       "name": "campaign-bonus",
       "script": "qualify-campaign-bonus",
       "sources": [

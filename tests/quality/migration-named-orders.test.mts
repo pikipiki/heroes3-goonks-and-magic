@@ -260,3 +260,31 @@ test('checks damage on the selected stack only once actions are available', () =
   expect(guardedMigrationDifference(original, relaxed, target)).toBeDefined()
   expect(guardedMigrationDifference(original, ready, target)).toBeDefined()
 })
+
+test('keeps preferred mastery, fallback choices and the two profiles in order', () => {
+  const target = 'work/browser-tests/wog-advanced-class-progression-cases.mts'
+  const original = readFileSync(
+    new URL('./fixtures/advanced-class-887a5bd3.txt', import.meta.url),
+    'utf8',
+  )
+  const draft = namedOrderDraft(original, target)
+  const wrongPriority = draft.replace(
+    'let skill = desired',
+    'let skill = preferred',
+  )
+  const lostFirst = draft.replace('skill < 0', 'skill <= 0')
+  const wrongProfile = draft.replace("'mage'", "'adventurer'")
+  const changed = original.replace("'mage'", "'warrior'")
+
+  expect(draft).toContain('let skill = desired')
+  expect(draft).toContain('orderCodes.confirm')
+  expect(namedOrderDraft(changed, target)).not.toContain('let skill = desired')
+  expect(guardedMigrationDifference(original, draft, target)).toBeUndefined()
+  expect(
+    guardedMigrationDifference(original, wrongPriority, target),
+  ).toBeDefined()
+  expect(guardedMigrationDifference(original, lostFirst, target)).toBeDefined()
+  expect(
+    guardedMigrationDifference(original, wrongProfile, target),
+  ).toBeDefined()
+})
