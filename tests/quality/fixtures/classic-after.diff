@@ -47,224 +47,211 @@
    return{id:key,count:values[0].value,creature:values[1].value,enabled:values[2].value};
   });
  }
---- a/work/browser-tests/wog-four-lots-ai.mjs
-+++ b/work/browser-tests/wog-four-lots-ai.mjs
-@@ -33,35 +33,35 @@
-
- export async function verifyTeamAi(page, command) {
-   const before = await observePlayers(page, command)
--  assert.equal(before.blue.hero, 'Christian')
--  assert.equal(before.tan.hero, 'Orrin')
--  assert.equal(before.blue.primarySkills.length, 4)
-+  void (assert.equal(before.blue.hero, 'Christian'), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#1-assert.equal"))
-+  void (assert.equal(before.tan.hero, 'Orrin'), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#2-assert.equal"))
-+  void (assert.equal(before.blue.primarySkills.length, 4), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#3-assert.equal"))
-   for (const ranking of [before.gold, before.rare])
--    assert.equal(
-+    void (assert.equal(
-       ranking[1],
-       ranking[2],
-       'Both AI colors start with equal resources',
--    )
-+    ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#4-assert.equal"))
-
-   await advanceDay(page, command, 2)
-   const transfer = await observePlayers(page, command)
-   for (const ranking of [transfer.gold, transfer.materials, transfer.rare])
--    assert.ok(
-+    void (assert.ok(
-       ranking[1] < ranking[2],
-       'Blue receives the resources passed back by Tan',
--    )
-+    ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#5-assert.ok"))
-   await advanceDay(page, command, 3)
-   const after = await observePlayers(page, command)
--  assert.equal(after.blue.hero, before.blue.hero)
--  assert.equal(after.tan.hero, before.tan.hero)
--  assert.deepEqual(after.tan.primarySkills, before.tan.primarySkills)
-+  void (assert.equal(after.blue.hero, before.blue.hero), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#6-assert.equal"))
-+  void (assert.equal(after.tan.hero, before.tan.hero), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#7-assert.equal"))
-+  void (assert.deepEqual(after.tan.primarySkills, before.tan.primarySkills), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#8-assert.deepEqual"))
-   const differences = after.blue.primarySkills.map(
-     (value, index) => value - before.blue.primarySkills[index],
-   )
--  assert.ok(differences.every((value) => value >= 0))
--  assert.equal(
-+  void (assert.ok(differences.every((value) => value >= 0)), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#9-assert.ok"))
-+  void (assert.equal(
-     differences.reduce((sum, value) => sum + value, 0),
-     2,
-     'The AI levels once and receives its guaranteed additional primary point',
--  )
-+  ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#10-assert.equal"))
- }
 --- /dev/null
-+++ b/work/browser-tests/wog-four-lots-artifact-loot.mts
-@@ -0,0 +1,164 @@
++++ b/work/browser-tests/wog-four-lots-ai.mts
+@@ -0,0 +1,178 @@
++import { tavernButtons } from './tavern-actions.mts'
 +import assert from 'node:assert/strict'
-+import {
-+  advanceDay,
-+  cancelDialog,
-+  expectDialog,
-+  mapTile,
-+  waitForMap,
-+} from './wog-four-lots-turns.mjs'
++import { revealNativeAction } from './native-ui-actions.mjs'
++import { advanceDay, waitForMap } from './wog-four-lots-turns.mjs'
 +import type { Page } from 'playwright-core'
-+import type { FourLotsCommand } from './wog-four-lots.types.mts'
++import type {
++  FourLotsCommand,
++  GuildObservation,
++} from './wog-four-lots.types.mts'
 +
-+async function encounter(
++async function observePlayers(
 +  page: Page,
 +  command: FourLotsCommand,
-+  targetX: number,
-+  targetY: number,
-+): Promise<boolean> {
-+  const approach = async () => {
-+    await command(page, 6)
-+    await mapTile(page, targetX, targetY, 1)
-+    await page.waitForFunction(() => {
-+      if (goonkMobileState === undefined) {
-+        throw new Error('Missing goonkMobileState')
-+      }
-+
-+      return goonkMobileState.hasPath
-+    })
-+  }
-+
-+  await approach()
-+  const { day, pathTurns } = await page.evaluate(() => {
-+    if (goonkMobileState === undefined) {
-+      throw new Error('Missing goonkMobileState')
-+    }
-+
-+    if (goonkMobileState.day === undefined) {
-+      throw new Error('Missing goonkMobileState.day')
-+    }
-+
-+    if (goonkMobileState.pathTurns === undefined) {
-+      throw new Error('Missing goonkMobileState.pathTurns')
-+    }
-+
-+    return {
-+      day: goonkMobileState.day,
-+      pathTurns: goonkMobileState.pathTurns,
-+    }
-+  })
-+  if (pathTurns > 0) {
-+    await advanceDay(page, command, day + 1)
-+    await approach()
-+  }
-+
-+  await command(page, 2)
-+  const notice = await expectDialog(page, /is carrying|pursue/i)
-+  const message = await page.evaluate(() => {
-+    if (goonkMobileState === undefined) {
-+      throw new Error('Missing goonkMobileState')
-+    }
-+
-+    if (goonkMobileState.dialogPresentation === undefined) {
-+      throw new Error('Missing goonkMobileState.dialogPresentation')
-+    }
-+
-+    if (goonkMobileState.dialogPresentation.lines === undefined) {
-+      throw new Error('Missing goonkMobileState.dialogPresentation.lines')
-+    }
-+
-+    return goonkMobileState.dialogPresentation.lines.join(' ')
-+  })
-+  const artifact = /is carrying/.test(message)
-+  if (artifact) {
-+    void (assert.match(message, /Pikemen.*Centaur.*Axe/), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-artifact-loot#1-assert.match"))
-+    await notice.locator('[data-dialog-confirm]').tap()
-+    await expectDialog(page, /pursue/i)
-+  }
-+
-+  await cancelDialog(page)
-+  if (artifact) {
-+    await expectDialog(page, /found treasure|Centaur.*Axe/i)
-+    await notice.locator('[data-dialog-confirm]').tap()
-+  }
-+
-+  await waitForMap(page)
-+
-+  return artifact
-+}
-+
-+async function observeInventory(
-+  page: Page,
-+  command: FourLotsCommand,
-+): Promise<{ axes: number; boots: number }> {
-+  await command(page, 55)
++): Promise<GuildObservation> {
++  await command(page, 5, 0)
 +  await page.waitForFunction(() => {
 +    if (goonkMobileState === undefined) {
 +      throw new Error('Missing goonkMobileState')
 +    }
 +
-+    return goonkMobileState.mode === 'hero'
++    return goonkMobileState.mode === 'town'
 +  })
-+  const names = await page.evaluate(() => {
++  await (await revealNativeAction(page, '[data-ui=recruit-heroes]')).tap()
++  await page.waitForFunction(() => {
 +    if (goonkMobileState === undefined) {
 +      throw new Error('Missing goonkMobileState')
 +    }
 +
-+    if (
-+      goonkMobileState.heroWindow === undefined ||
-+      goonkMobileState.heroWindow === null
-+    ) {
-+      throw new Error('Missing goonkMobileState.heroWindow')
++    return goonkMobileState.dialogKind === 'tavern'
++  })
++  await tavernButtons(page).thievesGuild.tap()
++  await page.waitForFunction(() => {
++    if (goonkMobileState === undefined) {
++      throw new Error('Missing goonkMobileState')
 +    }
 +
-+    const equippedNames = [
-+      ...goonkMobileState.heroWindow.slots,
-+      ...goonkMobileState.heroWindow.backpack,
-+    ]
-+      .filter(({ name, locked }) => name && !locked)
-+      .map(({ name }) => name)
-+
-+    return equippedNames
++    return goonkMobileState.dialogKind === 'thieves-guild'
 +  })
-+  await command(page, 63)
++  const observation = await page.evaluate(() => {
++    if (goonkMobileState === undefined) {
++      throw new Error('Missing goonkMobileState')
++    }
++
++    if (goonkMobileState.thievesGuild === undefined) {
++      throw new Error('Missing goonkMobileState.thievesGuild')
++    }
++
++    const { players, rows } = goonkMobileState.thievesGuild
++    if (players === undefined) {
++      throw new Error('Missing players')
++    }
++
++    if (rows === undefined) {
++      throw new Error('Missing rows')
++    }
++
++    return {
++      gold: rows.find(({ label }) => label === 'Gold')?.ranks,
++      materials: rows.find(({ label }) => label === 'Wood and ore')?.ranks,
++      rare: rows.find(({ label }) => label === 'Rare resources')?.ranks,
++      blue: players.find(({ color }) => color === 1),
++      tan: players.find(({ color }) => color === 2),
++    }
++  })
++  await command(page, 1)
++  await page.waitForFunction(() => {
++    if (goonkMobileState === undefined) {
++      throw new Error('Missing goonkMobileState')
++    }
++
++    return goonkMobileState.dialogKind === 'tavern'
++  })
++  await command(page, 0)
++  await page.waitForFunction(() => {
++    if (goonkMobileState === undefined) {
++      throw new Error('Missing goonkMobileState')
++    }
++
++    return goonkMobileState.mode === 'town'
++  })
++  await command(page, 0)
 +  await waitForMap(page)
 +
-+  return {
-+    axes: names.filter((name) => {
-+      if (name === undefined) {
-+        throw new Error('Missing artifact name')
-+      }
-+
-+      return /Centaur.*Axe/.test(name)
-+    }).length,
-+    boots: names.filter((name) => {
-+      if (name === undefined) {
-+        throw new Error('Missing artifact name')
-+      }
-+
-+      return /Boots of Speed/.test(name)
-+    }).length,
-+  }
++  return observation
 +}
 +
-+export async function verifyArtifactLoot(
++export async function verifyTeamAi(
 +  page: Page,
 +  command: FourLotsCommand,
 +): Promise<void> {
-+  const before = await observeInventory(page, command)
-+  for (let index = 0; index < 16; ++index) {
-+    const row = Math.floor(index / 4)
-+    const column = row % 2 ? 3 - (index % 4) : index % 4
-+    const targetX = 6 + column * 4
-+    const targetY = 14 + row * 4
-+    if (!(await encounter(page, command, targetX, targetY))) continue
-+
-+    void (assert.deepEqual(await observeInventory(page, command), {
-+      axes: before.axes + 1,
-+      boots: before.boots,
-+    }), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-artifact-loot#2-assert.deepEqual"))
-+
-+    return
++  const before = await observePlayers(page, command)
++  if (before.blue === undefined) {
++    throw new Error('Missing before.blue')
 +  }
 +
-+  throw new Error('No eligible guard received the allowed treasure artifact')
++  if (before.tan === undefined) {
++    throw new Error('Missing before.tan')
++  }
++
++  if (before.blue.primarySkills === undefined) {
++    throw new Error('Missing before.blue.primarySkills')
++  }
++
++  void (assert.equal(before.blue.hero, 'Christian'), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#1-assert.equal"))
++  void (assert.equal(before.tan.hero, 'Orrin'), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#2-assert.equal"))
++  void (assert.equal(before.blue.primarySkills.length, 4), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#3-assert.equal"))
++  for (const ranking of [before.gold, before.rare]) {
++    if (ranking === undefined) {
++      throw new Error('Missing ranking')
++    }
++
++    void (assert.equal(
++      ranking[1],
++      ranking[2],
++      'Both AI colors start with equal resources',
++    ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#4-assert.equal"))
++  }
++
++  await advanceDay(page, command, 2)
++  const transfer = await observePlayers(page, command)
++  for (const ranking of [transfer.gold, transfer.materials, transfer.rare]) {
++    if (ranking === undefined) {
++      throw new Error('Missing ranking')
++    }
++
++    if (ranking[1] === undefined) {
++      throw new Error('Missing ranking[1]')
++    }
++
++    if (ranking[2] === undefined) {
++      throw new Error('Missing ranking[2]')
++    }
++
++    void (assert.ok(
++      ranking[1] < ranking[2],
++      'Blue receives the resources passed back by Tan',
++    ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#5-assert.ok"))
++  }
++
++  await advanceDay(page, command, 3)
++  const after = await observePlayers(page, command)
++  if (after.blue === undefined) {
++    throw new Error('Missing after.blue')
++  }
++
++  if (after.tan === undefined) {
++    throw new Error('Missing after.tan')
++  }
++
++  if (after.blue.primarySkills === undefined) {
++    throw new Error('Missing after.blue.primarySkills')
++  }
++
++  void (assert.equal(after.blue.hero, before.blue.hero), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#6-assert.equal"))
++  void (assert.equal(after.tan.hero, before.tan.hero), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#7-assert.equal"))
++  void (assert.deepEqual(after.tan.primarySkills, before.tan.primarySkills), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#8-assert.deepEqual"))
++  const differences = after.blue.primarySkills.map((value, index) => {
++    if (before.blue === undefined) {
++      throw new Error('Missing before.blue')
++    }
++
++    if (before.blue.primarySkills === undefined) {
++      throw new Error('Missing before.blue.primarySkills')
++    }
++
++    if (before.blue.primarySkills[index] === undefined) {
++      throw new Error('Missing before.blue.primarySkills[index]')
++    }
++
++    return value - before.blue.primarySkills[index]
++  })
++  void (assert.ok(differences.every((value) => value >= 0)), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#9-assert.ok"))
++  void (assert.equal(
++    differences.reduce((sum, value) => sum + value, 0),
++    2,
++    'The AI levels once and receives its guaranteed additional primary point',
++  ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-ai#10-assert.equal"))
 +}
+--- a/work/browser-tests/wog-four-lots-artifact-loot.mjs
++++ b/work/browser-tests/wog-four-lots-artifact-loot.mjs
+@@ -29,7 +29,7 @@
+   )
+   const artifact = /is carrying/.test(message)
+   if (artifact) {
+-    assert.match(message, /Pikemen.*Centaur.*Axe/)
++    void (assert.match(message, /Pikemen.*Centaur.*Axe/), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-artifact-loot#1-assert.match"))
+     await notice.locator('[data-dialog-confirm]').tap()
+     await expectDialog(page, /pursue/i)
+   }
+@@ -69,10 +69,10 @@
+     const targetX = 6 + column * 4
+     const targetY = 14 + row * 4
+     if (!(await encounter(page, command, targetX, targetY))) continue
+-    assert.deepEqual(await observeInventory(page, command), {
++    void (assert.deepEqual(await observeInventory(page, command), {
+       axes: before.axes + 1,
+       boots: before.boots,
+-    })
++    }), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-artifact-loot#2-assert.deepEqual"))
+     return
+   }
+   throw new Error('No eligible guard received the allowed treasure artifact')
 --- a/work/browser-tests/wog-four-lots-bounty.mjs
 +++ b/work/browser-tests/wog-four-lots-bounty.mjs
 @@ -58,15 +58,15 @@
@@ -364,17 +351,15 @@
 +}
 --- a/work/browser-tests/wog-four-lots-classic-native-e2e.mjs
 +++ b/work/browser-tests/wog-four-lots-classic-native-e2e.mjs
-@@ -10,8 +10,8 @@
- import { adventureFixture } from './wog-four-lots-adventure-fixture.mts'
- import { verifyLimitedMine } from './wog-four-lots-mines.mts'
- import { verifyFleeLoot } from './wog-four-lots-loot.mts'
--import { verifyArtifactLoot } from './wog-four-lots-artifact-loot.mjs'
--import { verifyKarmicBattle } from './wog-four-lots-karmic.mjs'
-+import { verifyArtifactLoot } from './wog-four-lots-artifact-loot.mts'
-+import { verifyKarmicBattle } from './wog-four-lots-karmic.mts'
+@@ -13,7 +13,7 @@
+ import { verifyArtifactLoot } from './wog-four-lots-artifact-loot.mjs'
+ import { verifyKarmicBattle } from './wog-four-lots-karmic.mjs'
  import { verifyMachineCapture } from './wog-four-lots-machines.mjs'
- import { verifyTeamAi } from './wog-four-lots-ai.mjs'
+-import { verifyTeamAi } from './wog-four-lots-ai.mjs'
++import { verifyTeamAi } from './wog-four-lots-ai.mts'
  import { verifyEspionage } from './wog-four-lots-espionage.mjs'
+ import { verifyMarket, verifyTraining } from './wog-four-lots-training.mjs'
+ import { verifyWizardryScroll } from './wog-four-lots-wizardry.mjs'
 @@ -77,7 +77,7 @@
      { timeout: startupTimeout },
    )
@@ -497,136 +482,39 @@
 +  void (assert.equal(nativeJsonField(spy, 'departed').value, 2), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-espionage#9-assert.equal"))
 +  void (assert.equal(nativeJsonField(spy, 'rank').value, 2), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-espionage#10-assert.equal"))
  }
---- /dev/null
-+++ b/work/browser-tests/wog-four-lots-karmic.mts
-@@ -0,0 +1,127 @@
-+import assert from 'node:assert/strict'
-+import { readCompletedNativeSave } from './native-save-completed.mjs'
-+import { nativeJsonSubtree } from './native-save-json-proof.mjs'
-+import { advanceDay, finishBattle } from './wog-four-lots-turns.mjs'
-+import type { Page } from 'playwright-core'
-+import type { FourLotsCommand, FourLotsTile } from './wog-four-lots.types.mts'
-+
-+const heroOpened: () => boolean = () => {
-+  if (goonkMobileState === undefined) {
-+    throw new Error('Missing goonkMobileState')
-+  }
-+
-+  return goonkMobileState.mode === 'hero'
-+}
-+
-+const mapTurnReady: () => boolean | undefined = () => {
-+  if (goonkMobileState === undefined) {
-+    throw new Error('Missing goonkMobileState')
-+  }
-+
-+  return goonkMobileState.mode === 'map' && goonkMobileState.turn
-+}
-+
-+const battleOpened: () => boolean = () => {
-+  if (goonkMobileState === undefined) {
-+    throw new Error('Missing goonkMobileState')
-+  }
-+
-+  return goonkMobileState.mode === 'battle'
-+}
-+
-+const heroExperience: () => number = () => {
-+  if (goonkMobileState === undefined) {
-+    throw new Error('Missing goonkMobileState')
-+  }
-+
-+  if (
-+    goonkMobileState.heroWindow === undefined ||
-+    goonkMobileState.heroWindow === null
-+  ) {
-+    throw new Error('Missing goonkMobileState.heroWindow')
-+  }
-+
-+  if (goonkMobileState.heroWindow.experience === undefined) {
-+    throw new Error('Missing goonkMobileState.heroWindow.experience')
-+  }
-+
-+  return goonkMobileState.heroWindow.experience
-+}
-+
-+export async function verifyKarmicBattle(
-+  page: Page,
-+  command: FourLotsCommand,
-+  mapTile: FourLotsTile,
-+): Promise<void> {
-+  await advanceDay(page, command, 3)
-+  await command(page, 55)
-+  await page.waitForFunction(heroOpened)
-+
-+  const experience = () => page.evaluate(heroExperience)
-+
-+  const before = await experience()
-+  await command(page, 63)
-+  await page.waitForFunction(mapTurnReady)
-+  await command(page, 6)
-+  await mapTile(page, 19, 17, 1)
-+  await page.waitForFunction(() => {
-+    if (goonkMobileState === undefined) {
-+      throw new Error('Missing goonkMobileState')
-+    }
-+
-+    return goonkMobileState.hasPath
-+  })
-+  await command(page, 2)
-+  await page.waitForFunction(battleOpened)
-+  await command(page, 15)
-+  await page.waitForFunction(() => {
-+    if (goonkMobileState === undefined) {
-+      throw new Error('Missing goonkMobileState')
-+    }
-+
-+    return goonkMobileState.mode === 'battle' && goonkMobileState.canAct
-+  })
-+  const defenders = await page.evaluate(() => {
-+    if (goonkMobileState === undefined) {
-+      throw new Error('Missing goonkMobileState')
-+    }
-+
-+    if (goonkMobileState.battleUnits === undefined) {
-+      throw new Error('Missing goonkMobileState.battleUnits')
-+    }
-+
-+    const enemyStacks = goonkMobileState.battleUnits
-+      .filter(({ enemy }) => enemy)
-+      .map(({ count, key }) => ({ count, key }))
-+
-+    return enemyStacks
-+  })
-+  const guard = defenders.findIndex(
-+    ({ count, key }) => key === 'core:peasant' && count === 1,
-+  )
+--- a/work/browser-tests/wog-four-lots-karmic.mjs
++++ b/work/browser-tests/wog-four-lots-karmic.mjs
+@@ -31,7 +31,7 @@
+   const guard = defenders.findIndex(
+     ({ count, key }) => key === 'core:peasant' && count === 1,
+   )
+-  assert.notEqual(guard, -1, 'The map guard must be present in combat')
 +  void (assert.notEqual(guard, -1, 'The map guard must be present in combat'), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-karmic#1-assert.notEqual"))
-+  defenders.splice(guard, 1)
-+  const formation = new Map([
-+    [6, 2],
-+    [3, 4],
-+    [1, 8],
-+    [2, 2],
-+  ])
-+  await command(page, 44, 1)
-+  await finishBattle(page, command)
-+  const save = await readCompletedNativeSave(page, (...args) =>
-+    command(page, ...args),
-+  )
-+  const { node } = nativeJsonSubtree(save, 'karmicBattles')
+   defenders.splice(guard, 1)
+   const formation = new Map([
+     [6, 2],
+@@ -45,15 +45,15 @@
+     command(page, ...args),
+   )
+   const { node } = nativeJsonSubtree(save, 'karmicBattles')
+-  assert.equal(node.type, 5)
+-  assert.ok(node.value.some(({ node: counter }) => counter.value === 2))
+-  assert.ok(formation.has(defenders.length), JSON.stringify(defenders))
+-  assert.ok(
 +  void (assert.equal(node.type, 5), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-karmic#2-assert.equal"))
 +  void (assert.ok(node.value.some(({ node: counter }) => counter.value === 2)), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-karmic#3-assert.ok"))
 +  void (assert.ok(formation.has(defenders.length), JSON.stringify(defenders)), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-karmic#4-assert.ok"))
 +  void (assert.ok(
-+    defenders.every(({ count }) => count === formation.get(defenders.length)),
+     defenders.every(({ count }) => count === formation.get(defenders.length)),
+-  )
 +  ), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-karmic#5-assert.ok"))
-+  await command(page, 55)
-+  await page.waitForFunction(heroOpened)
+   await command(page, 55)
+   await page.waitForFunction(() => goonkMobileState.mode === 'hero')
+-  assert.ok((await experience()) > before + 1)
 +  void (assert.ok((await experience()) > before + 1), void globalThis[Symbol.for("goonk.classic.completed")].push("wog-four-lots-karmic#6-assert.ok"))
-+  await command(page, 63)
-+  await page.waitForFunction(mapTurnReady)
-+}
+   await command(page, 63)
+   await page.waitForFunction(
+     () => goonkMobileState.mode === 'map' && goonkMobileState.turn,
 --- a/work/browser-tests/wog-four-lots-loot.mts
 +++ b/work/browser-tests/wog-four-lots-loot.mts
 @@ -74,7 +74,7 @@

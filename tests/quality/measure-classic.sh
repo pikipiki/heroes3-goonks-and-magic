@@ -19,7 +19,7 @@ curl --retry 5 --retry-connrefused --retry-delay 1 -fsS "$GOONK_TEST_ORIGIN/engi
 for phase in before after; do
   patch="tests/quality/fixtures/classic-$phase.diff"
   git apply --whitespace=error "$patch"
-  for scenario in en loot-artifacts; do
+  for scenario in team-ai; do
     echo "Scenario $scenario $phase"
     output="$proof/$phase-$scenario.json"
     GOONK_CASES="$scenario" GOONK_CLASSIC_TRACE="$output" node --import ./tests/quality/classic-completed.mts work/browser-tests/wog-four-lots-classic-native-e2e.mjs | tee "$proof/$phase-$scenario.log"
@@ -29,9 +29,8 @@ for phase in before after; do
   done
   git apply -R --whitespace=error "$patch"
 done
-for scenario in en loot-artifacts; do
+for scenario in team-ai; do
   cmp "$proof/before-$scenario.json" "$proof/after-$scenario.json"
   cmp "$proof/before-$scenario.log" "$proof/after-$scenario.log"
 done
-jq -e 'any(.[];startsWith("wog-four-lots-karmic#"))' "$proof/after-en.json"
-jq -e 'any(.[];startsWith("wog-four-lots-artifact-loot#"))' "$proof/after-loot-artifacts.json"
+jq -e 'any(.[];startsWith("wog-four-lots-ai#"))' "$proof/after-team-ai.json"

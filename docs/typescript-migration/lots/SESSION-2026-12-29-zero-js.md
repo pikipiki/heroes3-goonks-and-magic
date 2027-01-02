@@ -1,5 +1,15 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — mesure de l’IA WoG, ne pas fusionner
+
+La tâche 165056669765 a réussi sur les huit scénarios JavaScript et
+590 assertions. La variante team-ai en compte 17, dont 13 dans son
+module. Comparer les journaux et la trace des assertions sur le même
+paquet avant et après conversion. Les contrôles statiques du candidat
+sont verts. Les témoins de butin et combat restent dans 53298439117.
+Aucune publication et aucun changement de workflow. Retour à la branche
+migration/temoins-p08-270102 après le lancement.
+
 ## 2 janvier 2027 — comparaison WoG isolée, ne pas fusionner
 
 Rejouer les parcours anglais et butin d’artefact sans puis avec les
