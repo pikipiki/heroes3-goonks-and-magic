@@ -247,6 +247,11 @@ const RANGE_PROOF = CATALOGUE.extend({
 const RECORDER = z.function({ input: z.array(z.unknown()), output: z.void() })
 
 export const RUNTIME_FIXTURES = {
+  henchmenConfiguration: z.object({
+    henchmen: z.object({
+      settings: z.record(z.string(), z.union([z.number(), z.boolean()])),
+    }),
+  }),
   battlePresses: z.strictObject({
     send: RECORDER,
     notify: RECORDER,

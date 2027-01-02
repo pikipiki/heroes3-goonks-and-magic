@@ -5125,7 +5125,7 @@
   },
   "src/browser/game-mount.mts": {
     "control": "emitted",
-    "evidence": "tests/game-mount.test.mjs",
+    "evidence": "tests/game-mount.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -29679,5 +29679,39 @@
     "role": "active_test",
     "owner": "test-fixtures",
     "evidence": "Données du registre natif et du passage d’Ellam vérifiées dans les deux tests de campagne et migration-campaign-read.test.mts."
+  },
+  "tests/era-henchmen-contract.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-henchmen-contract.test.mts."
+  },
+  "tests/era-henchmen-contract.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-henchmen-contract.test.mjs",
+    "evidence": "2 tests Node et 28 appels d’assertion dans le même ordre pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "a5253fc11f20f6da5a1930e3205ee7296106d992c50bbe34203adaa137d17844",
+      "candidateSha256": "4368699ba00f2bfd3813d1b704afe7986739d849fb33335273630494f1633a76",
+      "tests": 2,
+      "assertionTraceSha256": "e00a908a3b03adf6ba8dbcb6febaa3c159db540fca14134c7df2705ef939715e"
+    }
+  },
+  "tests/game-mount.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/game-mount.test.mts."
+  },
+  "tests/game-mount.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/game-mount.test.mjs",
+    "evidence": "1 tests Node et 9 appels d’assertion dans le même ordre pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "7c324213e6a03db924634d82b537c38aab477ea849d78314ecefd85984364a69",
+      "candidateSha256": "db000cdf02ef4365bc166c57b10ad3ea1abd3068d852f3382a2c8e7d4ee337fa",
+      "tests": 1,
+      "assertionTraceSha256": "1f77b5f5193112cba22aad4c127dab4df5c765d30e20caeb2cac2531d55a8a3f"
+    }
   }
 }

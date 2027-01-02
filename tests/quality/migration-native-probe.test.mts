@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 
 import { nativeProbeLayout } from './migration-native-probe.mts'
+import { requireFixture } from './node-fixture.mts'
 import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
 
 const HEADER = "import fs from 'node:fs';\n"
@@ -76,4 +77,50 @@ test('does not move any other template or statement', () => {
   expect(nativeProbeLayout(empty, TARGET, HELPER)).toBe(empty)
   expect(nativeProbeLayout(other, TARGET, HELPER)).toBe(other)
   expect(nativeProbeLayout(other, TARGET, other)).toBe(other)
+})
+
+test.each([
+  ['game-mount', 'lazy: true', 'lazy: false'],
+  ['game-mount', 'paths[2]', 'paths[1]'],
+  ['game-mount', '[type, payload, callback]', '[type, callback, payload]'],
+  ['game-mount', 'requests.at(-1)', 'requests.at(0)'],
+  ['game-mount', 'restore()', ''],
+  ['game-mount', 'release-mount', 'mount-files'],
+  ['era-henchmen-contract', 'return true', 'return false'],
+  ['era-henchmen-contract', 'return Number(value)', 'return 1'],
+  [
+    'era-henchmen-contract',
+    'contract.enabled, false',
+    'contract.enabled, true',
+  ],
+  ['era-henchmen-contract', 'assert.match', 'assert.doesNotMatch'],
+  ['era-henchmen-contract', 'battleHeroCoefficient', 'battleRandom'],
+])('rejects a change in %s at %s', (suite, token, replacement) => {
+  const filename = suite + '.test'
+  const target = 'tests/' + filename + '.mts'
+  const original = readFileSync(
+    new URL('./fixtures/' + filename + '.txt', import.meta.url),
+    'utf8',
+  )
+  const migrated = readFileSync(
+    new URL('../' + filename + '.mts', import.meta.url),
+    'utf8',
+  )
+  const altered = migrated.replace(token, replacement)
+
+  expect(altered).not.toBe(migrated)
+  expect(guardedMigrationDifference(original, migrated, target)).toBeUndefined()
+  expect(guardedMigrationDifference(original, altered, target)).toBeDefined()
+  expect(
+    guardedMigrationDifference(original + ' ', migrated, target),
+  ).toBeDefined()
+  expect(guardedMigrationDifference(original, original, target)).toBeUndefined()
+})
+
+test('keeps the original settings and rejects unconverted values', () => {
+  const settings = { henchmen: { settings: { banner: true, aiPercent: 20 } } }
+  const malformed = { henchmen: { settings: { banner: 'TRUE' } } }
+
+  expect(requireFixture(settings, 'henchmenConfiguration')).toBe(settings)
+  expect(() => requireFixture(malformed, 'henchmenConfiguration')).toThrow()
 })

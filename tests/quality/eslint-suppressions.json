@@ -2173,7 +2173,7 @@
       "count": 2
     }
   },
-  "tests/era-henchmen-contract.test.mjs": {
+  "tests/era-henchmen-contract.test.mts": {
     "id-length": {
       "count": 1
     }
@@ -2699,7 +2699,7 @@
       "count": 25
     }
   },
-  "tests/game-mount.test.mjs": {
+  "tests/game-mount.test.mts": {
     "id-length": {
       "count": 2
     }

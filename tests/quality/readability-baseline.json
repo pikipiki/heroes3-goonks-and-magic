@@ -1212,7 +1212,7 @@
   "tests/era-dwelling-closure.test.mjs goonk/namedSteps": 1,
   "tests/era-eighth-town-access.test.mjs goonk/namedSteps": 2,
   "tests/era-faerie-dragonling.test.mts goonk/namedSteps": 1,
-  "tests/era-henchmen-contract.test.mjs goonk/namedSteps": 1,
+  "tests/era-henchmen-contract.test.mts goonk/namedSteps": 1,
   "tests/era-map-darkness.test.mts goonk/namedConditions": 1,
   "tests/era-map-eighth-upgrades.test.mts goonk/namedConditions": 1,
   "tests/era-map-fortless.test.mts goonk/namedConditions": 2,

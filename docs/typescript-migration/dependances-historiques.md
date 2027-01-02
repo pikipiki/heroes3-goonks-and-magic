@@ -147,7 +147,7 @@ valeur sont comptés une seule fois.
 | `scripts/era-bridge/gameplay/advanced-class-identity.mjs` | 1 | `tests/era-campaign-locals.test.mts` |
 | `scripts/era-bridge/gameplay/advanced-class-points.mjs` | 1 | `tests/era-campaign-structured.test.mts` |
 | `scripts/era-bridge/gameplay/advanced-class-skill-levels.mjs` | 1 | `tests/era-campaign-skill-levels.test.mts` |
-| `scripts/era-bridge/gameplay/henchmen.mjs` | 1 | `tests/era-henchmen-contract.test.mjs` |
+| `scripts/era-bridge/gameplay/henchmen.mjs` | 1 | `tests/era-henchmen-contract.test.mts` |
 | `scripts/era-bridge/gameplay/reference.mjs` | 1 | `tests/era-gameplay-reference.test.mts` |
 | `scripts/era-bridge/horn266/contracts.mjs` | 1 | `tests/era-horn266-source.test.mts` |
 | `scripts/era-bridge/objects/activate-adventure-port.mjs` | 1 | `tests/era-adventure-admission-binding.test.mts` |

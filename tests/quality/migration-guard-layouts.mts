@@ -5,7 +5,11 @@ import {
   lockedResponseLayout,
 } from './migration-http-response.mts'
 import { namedOrderDraft } from './migration-named-orders.mts'
-import { nativeProbeLayout } from './migration-native-probe.mts'
+import {
+  nativeProbeLayout,
+  nativeTestLayout,
+  lockedNativeTest,
+} from './migration-native-probe.mts'
 import {
   eraLookupLayout,
   lockedCampaign,
@@ -253,7 +257,8 @@ export function guardedSourceLayout(
   const scenarios = mapLayout(lookup, target, after)
   const named = namedOrderDraft(scenarios, target, after)
   const probe = nativeProbeLayout(named, target, after)
-  const response = httpResponseLayout(probe, target, after)
+  const native = nativeTestLayout(probe, target, after)
+  const response = httpResponseLayout(native, target, after)
 
   const campaign = campaignReadLayout(response, target, after)
 
@@ -261,5 +266,9 @@ export function guardedSourceLayout(
 }
 
 export function lockedLayout(target: string): boolean {
-  return lockedCampaign(target) || lockedResponseLayout(target)
+  return (
+    lockedCampaign(target) ||
+    lockedResponseLayout(target) ||
+    lockedNativeTest(target)
+  )
 }

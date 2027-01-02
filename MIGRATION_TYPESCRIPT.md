@@ -4,6 +4,27 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, montage et compagnons
+
+Le lot sur 394fa3f15 compte 123 conversions reconnues. G0 laisse 403
+fichiers actifs dont 309 tests, 50 outils, 34 sources et 10 prototypes.
+Les 1 063 originaux gelés restent intacts.
+
+Le montage conserve neuf assertions et les deux tests des compagnons
+en conservent 28, dans le même ordre. Les 20 correspondances des réglages
+natifs restent vérifiées. La référence de lisibilité suit le renommage
+sans augmentation. Les contrôles TypeScript, lint, format, signaux
+statiques, commentaires et modules émis passent. Les six modules mesurés
+atteignent 100 % avec 132 tests ciblés. Les 611 tests des 28 suites Node
+passent après relance du lot sans changer le délai de git init.
+
+Aucun nouvel envoi ni déploiement. La sélection recoupée avec les envois
+précédents laisse 47 tests jamais envoyés. Sur la base publiée, le module
+material-screen-cases cumule 39 diagnostics, dont neuf exports manquants,
+et dépasse la limite de taille. Vérifier les contrats des scénarios
+partagés avant tout essai. Garder les navigateurs sur GitHub Actions et
+les grandes vagues suspendues. Le bilan G2 global reste à actualiser.
+
 ## 2 janvier 2027 — P08 et P09, campagnes natives et passage d’Ellam
 
 Le lot sur 394fa3f15 compte 121 conversions reconnues. G0 laisse 405
