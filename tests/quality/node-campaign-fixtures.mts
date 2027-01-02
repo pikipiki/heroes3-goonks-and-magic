@@ -1,5 +1,7 @@
 import { z } from 'zod'
 
+import { REGISTRY_FIXTURES } from './node-campaign-registry-fixtures.mts'
+
 const REGISTER = z.object({ number: z.number() })
 const ARGUMENT = z.object({
   index: REGISTER.optional(),
@@ -252,6 +254,7 @@ const MEDIA_IMAGE = z.object({
 })
 
 export const CAMPAIGN_FIXTURES = {
+  ...REGISTRY_FIXTURES,
   campaignReview: z.object({ unsupportedSources: z.array(z.unknown()) }),
   campaignMedia: z.object({ images: z.array(MEDIA_IMAGE) }),
   demolitionProgram: DEMOLITION_PROGRAM,

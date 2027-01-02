@@ -14,8 +14,10 @@ import {
   unwrappedBranchEdits,
 } from './migration-guard-blocks.mts'
 
-import { lockedResponseLayout } from './migration-http-response.mts'
-import { guardedSourceLayout } from './migration-guard-layouts.mts'
+import {
+  guardedSourceLayout,
+  lockedLayout,
+} from './migration-guard-layouts.mts'
 import { checksRetryObservation } from './migration-reload-guard.mts'
 import { additionalRequiredGuardEdits } from './migration-required-guard.mts'
 
@@ -258,7 +260,7 @@ export function guardedMigrationDifference(
 ): string | undefined {
   const before = guardedSourceLayout(initial, target, after)
   const originalDifference = erasedModuleDifference(before, after)
-  if (!originalDifference || lockedResponseLayout(target)) {
+  if (!originalDifference || lockedLayout(target)) {
     return originalDifference
   }
 

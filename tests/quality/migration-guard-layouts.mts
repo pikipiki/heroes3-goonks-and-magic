@@ -1,9 +1,16 @@
 import { createHash } from 'node:crypto'
 
-import { httpResponseLayout } from './migration-http-response.mts'
+import {
+  httpResponseLayout,
+  lockedResponseLayout,
+} from './migration-http-response.mts'
 import { namedOrderDraft } from './migration-named-orders.mts'
 import { nativeProbeLayout } from './migration-native-probe.mts'
-import { eraLookupLayout } from './migration-scenarios.mts'
+import {
+  eraLookupLayout,
+  lockedCampaign,
+  registryLayout,
+} from './migration-scenarios.mts'
 
 const CAMPAIGN_TEST = 'tests/era-original-campaigns.test.mts'
 const CAMPAIGN_DIGEST =
@@ -248,5 +255,11 @@ export function guardedSourceLayout(
   const probe = nativeProbeLayout(named, target, after)
   const response = httpResponseLayout(probe, target, after)
 
-  return campaignReadLayout(response, target, after)
+  const campaign = campaignReadLayout(response, target, after)
+
+  return registryLayout(campaign, target, after)
+}
+
+export function lockedLayout(target: string): boolean {
+  return lockedCampaign(target) || lockedResponseLayout(target)
 }

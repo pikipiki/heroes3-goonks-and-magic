@@ -29640,5 +29640,44 @@
       "tests": 4,
       "assertionTraceSha256": "026b2b12aada9b966f362bf51753492357c6740c40859a0c0cee2c9242149a1e"
     }
+  },
+  "tests/era-campaign-removal-batch.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-campaign-removal-batch.test.mts."
+  },
+  "tests/era-campaign-removal-batch.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-campaign-removal-batch.test.mjs",
+    "evidence": "1 tests Node et 75 appels d’assertion dans le même ordre pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "c675b937969294c51fcfbcdc32219aa7d6a5b47340132e835b7806c7f3775b1d",
+      "candidateSha256": "86118ff0a36a1a3af0b51c203a5d806c43a26e98987fc0ca40d2812dfdb94e4a",
+      "tests": 1,
+      "assertionTraceSha256": "390559be560465a43c3e14b447d3937b3b1cdd2cb03d5ac2371f5e759a34eaa2"
+    }
+  },
+  "tests/era-campaign-native-registry.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-campaign-native-registry.test.mts."
+  },
+  "tests/era-campaign-native-registry.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-campaign-native-registry.test.mjs",
+    "evidence": "1 tests Node et 66 appels d’assertion dans le même ordre pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "f4a86970e58e2eb0fa26d36822d5b2b991b54ed54a0be95bf64fc54cffd2e23a",
+      "candidateSha256": "a613dce515a0b1cbdb421c4737810f4d40a110c4da8fc78e777e905c7dca99df",
+      "tests": 1,
+      "assertionTraceSha256": "20efa6015746179b6043edc953e49ef75ef99c67b7379d1525070cc42525d216"
+    }
+  },
+  "tests/quality/node-campaign-registry-fixtures.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Données du registre natif et du passage d’Ellam vérifiées dans les deux tests de campagne et migration-campaign-read.test.mts."
   }
 }

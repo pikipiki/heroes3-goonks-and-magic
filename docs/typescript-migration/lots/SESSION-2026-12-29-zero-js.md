@@ -1,5 +1,27 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08 et P09, campagnes natives et passage d’Ellam
+
+Le lot sur 394fa3f15 compte 121 conversions reconnues. G0 laisse 405
+fichiers actifs dont 311 tests, 50 outils, 34 sources et 10 prototypes.
+Les 1 063 originaux gelés restent intacts. Les quatre liens historiques
+des deux consommateurs pointent désormais vers leurs chemins TypeScript.
+
+La reconstruction du registre natif garde 66 assertions. Le passage
+d’Ellam conserve 75 assertions dont le rejet du préfixe incomplet après
+compilation C++ avec les sanitizers. Même ordre des appels et mêmes noms
+avant et après port. Les contrats de données rejettent notamment les
+positions incomplètes et les messages mal typés. Les 599 tests des 28
+suites Node de migration et de G2 passent. La couverture V8 ciblée atteint
+100 % sur les quatre modules mesurés. TypeScript strict des outils et de
+la qualité, lint, format, signaux statiques et commentaires passent.
+
+Aucun nouvel envoi ni déploiement. Continuer les contrats de montage et
+les réglages des compagnons. Garder les navigateurs sur GitHub Actions
+et les grandes vagues suspendues. Les tests Node de G2 ne valent pas
+preuve des variantes navigateur. Actualiser le bilan global avant la
+qualification et la publication du lot groupé.
+
 ## 2 janvier 2027 — P08 et P09, cache disque et transports partagés
 
 La branche compte 119 conversions reconnues depuis 394fa3f15. G0 laisse

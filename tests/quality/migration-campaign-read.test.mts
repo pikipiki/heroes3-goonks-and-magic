@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 
 import { campaignReadLayout } from './migration-guard-layouts.mts'
+import { requireFixture } from './node-fixture.mts'
 import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
 
 const TARGET = 'tests/era-original-campaigns.test.mts'
@@ -37,4 +38,63 @@ test.each([
 
   expect(changed).not.toBe(CHECKED)
   expect(guardedMigrationDifference(ORIGINAL, changed, TARGET)).toBeDefined()
+})
+
+test.each([
+  ['removal-batch', 'slice(1, 15)', 'slice(1, 14)'],
+  ['removal-batch', 'rocks.length, 8', 'rocks.length, 7'],
+  ['removal-batch', 'e.status === 2', 'e.status !== 2'],
+  ['removal-batch', 'assert.throws', 'assert.doesNotThrow'],
+  ['removal-batch', 'coverage.slice(0, 2)', 'coverage.slice(0, 1)'],
+  ['removal-batch', 'removalRock', 'removalProgram'],
+  ['native-registry', 'entry.enabled', '!entry.enabled'],
+  ['native-registry', 'entry.scenarioMember', 'entry.id'],
+  ['native-registry', 'entry.sourceArchiveSha256', 'entry.programSha256'],
+  ['native-registry', 'keepDisabled', 'enabled'],
+  ['native-registry', 'campaignBundle', 'campaignActivation'],
+])('preserves %s at %s', (suite, operation, replacement) => {
+  const filename = 'era-campaign-' + suite + '.test'
+  const target = 'tests/' + filename + '.mts'
+  const original = readFileSync(
+    new URL('./fixtures/' + filename + '.txt', import.meta.url),
+    'utf8',
+  )
+  const migrated = readFileSync(
+    new URL('../' + filename + '.mts', import.meta.url),
+    'utf8',
+  )
+  const altered = migrated.replace(operation, replacement)
+
+  expect(altered).not.toBe(migrated)
+  expect(guardedMigrationDifference(original, migrated, target)).toBeUndefined()
+  expect(guardedMigrationDifference(original, altered, target)).toBeDefined()
+  expect(
+    guardedMigrationDifference(original + ' ', migrated, target),
+  ).toBeDefined()
+  expect(guardedMigrationDifference(original, original, target)).toBeUndefined()
+})
+
+test('keeps the original campaign data and rejects malformed inputs', () => {
+  const position = [29, 58, 0]
+  const archive = {
+    sha256: 'digest',
+    originalMessages: ['first'],
+    metadata: true,
+  }
+
+  expect(requireFixture(position, 'removalPosition')).toBe(position)
+  expect(requireFixture(archive, 'campaignBundle')).toBe(archive)
+  expect(() => requireFixture([29, 58], 'removalPosition')).toThrow()
+  expect(() =>
+    requireFixture({ ...archive, originalMessages: [42] }, 'campaignBundle'),
+  ).toThrow()
+  expect(() =>
+    requireFixture({ keepDisabled: 1 }, 'campaignActivation'),
+  ).toThrow()
+  expect(() =>
+    requireFixture(
+      { x: 1, y: 2, l: 0, template: { mask: [1] } },
+      'removalRock',
+    ),
+  ).toThrow()
 })

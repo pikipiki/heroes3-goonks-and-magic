@@ -166,3 +166,122 @@ function recruitmentLayout(source: string): string {
     "import {required} from '../src/browser/required-value.mts';\n" + checked
   )
 }
+
+const REMOVAL = 'tests/era-campaign-removal-batch.test.mts'
+const REGISTRY = 'tests/era-campaign-native-registry.test.mts'
+const DIGESTS = new Map([
+  [REMOVAL, 'c675b937969294c51fcfbcdc32219aa7d6a5b47340132e835b7806c7f3775b1d'],
+  [
+    REGISTRY,
+    'f4a86970e58e2eb0fa26d36822d5b2b991b54ed54a0be95bf64fc54cffd2e23a',
+  ],
+])
+const CHECKS = [
+  "import { required } from '../src/browser/required-value.mts';",
+  "import { requireFixture } from './quality/node-fixture.mts';",
+].join('\n')
+
+export function lockedCampaign(target: string): boolean {
+  return DIGESTS.has(target)
+}
+
+export function registryLayout(
+  original: string,
+  target: string,
+  candidate: string,
+): string {
+  if (!lockedCampaign(target) || !candidate.includes('requireFixture')) {
+    return original
+  }
+
+  if (
+    createHash('sha256').update(original).digest('hex') !== DIGESTS.get(target)
+  ) {
+    return original
+  }
+
+  const checked = original.replace('import test', CHECKS + '\nimport test')
+
+  return target === REMOVAL ? removalLayout(checked) : nativeLayout(checked)
+}
+
+function removalLayout(source: string): string {
+  const program = source
+    .replace(
+      /const program=(JSON.parse[^;]+);/u,
+      "const program=requireFixture($1,'removalProgram');",
+    )
+    .replace(
+      'block.commands.slice(1,15)',
+      "requireFixture(block.commands.slice(1,15),'removalCommands')",
+    )
+    .replace('c.operations[0]', "required(c.operations[0],'removal operation')")
+    .replace(
+      'o.args.map(a=>a.number)',
+      "requireFixture(o.args.map(a=>a.number),'removalPosition')",
+    )
+  const objects = program
+    .replace(
+      /const objects=(parseJsonc[^;]+);/u,
+      "const objects=requireFixture($1,'removalObjects');",
+    )
+    .replace(
+      /(readOriginalCampaign\([^)]+\).maps\[0\]).map\['objects.json'\]/u,
+      "required(required($1,'scenario').map['objects.json'],'objects')",
+    )
+  const rocks = objects
+    .replace(
+      'const covers=(o,[x,y,z])=>{',
+      "const covers=(object,[x,y,z])=>{const o=requireFixture(object,'removalRock');",
+    )
+    .replaceAll('m[row]', "required(m[row],'mask row')")
+
+  const guarded = rocks.replace(
+    'e=>e.status===2',
+    "e=>typeof e==='object'&&e!==null&&'status' in e&&e.status===2",
+  )
+
+  const start = guarded.indexOf(' const dir=')
+  const stop = guarded.lastIndexOf('});')
+  const native = guarded.slice(start, stop)
+  const test =
+    guarded.slice(0, start) +
+    'checkNative(rocks,coverage);\n' +
+    guarded.slice(stop)
+
+  return test + '\nfunction checkNative(rocks,coverage){\n' + native + '}\n'
+}
+
+function nativeLayout(source: string): string {
+  const programs = source
+    .replaceAll(
+      /(JSON.parse\(fs.readFileSync\(path.join\([^)]+\)\)\))/gu,
+      "requireFixture($1,'campaignBundle')",
+    )
+    .replace(
+      /(JSON.parse\(fs.readFileSync\('[^']+mod.json'\)\))/u,
+      "requireFixture($1,'campaignActivation')",
+    )
+  const guarded = programs
+    .replaceAll(
+      /registry.programs.find\([^)]+\)/gu,
+      "required($&,'registration')",
+    )
+    .replace(
+      'registry.programs[0]',
+      "required(registry.programs[0],'first registration')",
+    )
+  const start = guarded.indexOf('  const bundle=')
+  const stop = guarded.indexOf('  assert.equal(requireFixture', start)
+  const checks = guarded.slice(start, stop)
+  const call = '  checkScenarios(registry,temp);\n'
+
+  return (
+    guarded.slice(0, start) +
+    call +
+    guarded.slice(stop) +
+    '\nfunction checkScenarios(registry,temp){\n' +
+    checks +
+    '}\n'
+  )
+}

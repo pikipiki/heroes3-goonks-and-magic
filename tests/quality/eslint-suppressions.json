@@ -1908,7 +1908,7 @@
       "count": 8
     }
   },
-  "tests/era-campaign-native-registry.test.mjs": {
+  "tests/era-campaign-native-registry.test.mts": {
     "id-length": {
       "count": 3
     }
@@ -1923,7 +1923,7 @@
       "count": 12
     }
   },
-  "tests/era-campaign-removal-batch.test.mjs": {
+  "tests/era-campaign-removal-batch.test.mts": {
     "id-length": {
       "count": 19
     }
