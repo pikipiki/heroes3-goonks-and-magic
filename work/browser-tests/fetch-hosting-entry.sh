@@ -54,3 +54,7 @@ record_source() {
 git ls-tree -r --name-only "$revision" -- web | grep '\.css$' | while read -r file; do
   record_source "$file" "$file"
 done >> "$entry/published-sources.txt"
+
+if [[ "${GITHUB_REF_NAME:-}" == migration/mesure-reprise-combat-270102 ]]; then
+  bash tests/quality/measure-hosted.sh "$proof"
+fi

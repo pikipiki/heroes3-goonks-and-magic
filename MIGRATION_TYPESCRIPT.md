@@ -4,6 +4,23 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — diagnostic de reprise de combat, ne pas fusionner
+
+Branche migration/mesure-reprise-combat-270102 réservée à GitHub Actions.
+Le second passage ajoute le parcours de reprise de combat après le typage
+des contrats de partie rapide. Son original passe dans la tâche 164999207278.
+Un envoi ciblé DeepSeek a résolu le paramètre restant sans correction.
+OpenCode a appliqué le type, puis la relecture automatique a réussi.
+Les neuf migrations et leurs neuf consommateurs passent les types stricts
+et le lint ciblé. Les neuf comparaisons de fidélité passent sur les noms
+de commandes verrouillés et les imports réécrits.
+
+Mesurer les 71 sites d’assertions des 44 modules parcourus avant et après
+conversion. Le compteur est précédé de void et son effacement redonne
+exactement chaque arbre initial. Vérifier les traces ordonnées par parcours
+et les deux jeux d’empreintes. Revenir sur migration/temoins-p08-270102.
+Ne jamais publier les fichiers de diagnostic. G0 reste à 381 dans le lot.
+
 ## 2 janvier 2027 — P08 et P09, publication des 140 ports et cinq reprises
 
 Pages 53281322023 a publié 6eacc4de6a4eb568529beddb4ffabfd682825e34

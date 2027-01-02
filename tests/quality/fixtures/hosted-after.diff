@@ -1,0 +1,1419 @@
+--- /dev/null
++++ b/work/browser-tests/battle-replay-native-e2e.mts
+@@ -0,0 +1,108 @@
++import { orderCodes } from '../../src/browser/engine/order-codes.mts'
++import assert from 'node:assert/strict'
++import { button, createMatch, reachMatch } from './hosted-match-steps.mts'
++import { actionsOf } from './native-battle-steps.mjs'
++import {
++  fightQuickly,
++  isResult,
++  onMap,
++  openQuickBattles,
++  result,
++  startLocalGame,
++} from './quick-battle-steps.mjs'
++
++import type { QuickGame } from './quick-battle-steps.types.mts'
++
++const kind = process.env.TEST_BROWSER || 'chromium'
++const replayPlace = [221, 540, 1]
++
++async function confirmResult(game: QuickGame): Promise<void> {
++  await result(game)
++    .getByRole('button', { name: /Confirm$/u })
++    .tap()
++  await game.reach('The map', onMap)
++}
++
++const attempts = {
++  'the Escape key': ({ page }: QuickGame): Promise<void> =>
++    page.keyboard.press('Escape'),
++  'the cancel command': (game: QuickGame): Promise<void> =>
++    game.command(orderCodes.cancel),
++  'the native button': (game: QuickGame): Promise<void> =>
++    game.prepare({ pointer: replayPlace }),
++}
++
++async function checkNoReplay(game: QuickGame): Promise<void> {
++  void (assert.equal(game.state().onlineGame, true, 'The match is online'), void globalThis[Symbol.for("goonk.hosted.completed")].push("battle-replay-native-e2e#1-assert.equal"))
++  await fightQuickly(game)
++  for (const [name, attempt] of Object.entries(attempts)) {
++    await attempt(game)
++    await game.settle()
++    await game.settle()
++    void (assert(isResult(game.state()), `${name} keeps the online result`), void globalThis[Symbol.for("goonk.hosted.completed")].push("battle-replay-native-e2e#2-assert"))
++  }
++
++  await confirmResult(game)
++}
++
++async function winBattle(game: QuickGame): Promise<void> {
++  while (game.state().mode === 'battle') {
++    const turn = game.turns()
++    await actionsOf(game.page)
++      .getByRole('button', { name: /Defend$/u })
++      .tap()
++    await game.reach(
++      'The next turn',
++      ({ mode, canAct }) =>
++        mode !== 'battle' || (canAct && game.turns() > turn),
++    )
++  }
++}
++
++async function checkReplay(
++  game: QuickGame,
++  name: keyof typeof attempts,
++): Promise<void> {
++  await fightQuickly(game)
++  await attempts[name](game)
++  await game.reach(`The battle again with ${name}`, (state) => {
++    return state.mode === 'battle' && state.canAct && state.round > 0
++  })
++  await winBattle(game)
++  await confirmResult(game)
++}
++
++async function reloadMatch(game: QuickGame): Promise<void> {
++  await game.page.reload()
++  await game.reach('The menu', ({ mode }) => mode === 'menu')
++  await button(game.page, 'Resume match').tap()
++  await reachMatch(game, 'The match again')
++}
++
++async function leaveGame({ page, reach }: QuickGame): Promise<void> {
++  await button(page, 'Game menu').tap()
++  await button(page, 'New game').tap()
++  await button(page, 'Return to main menu').tap()
++  await reach('The main menu', ({ mode }) => mode === 'menu')
++}
++
++const { game, host, close } = await openQuickBattles(kind)
++try {
++  await createMatch(game, host)
++  await leaveGame(game)
++  await startLocalGame(game)
++  await fightQuickly(game)
++  await confirmResult(game)
++  await checkReplay(game, 'the cancel command')
++  await checkReplay(game, 'the native button')
++  await leaveGame(game)
++  await reloadMatch(game)
++  await checkNoReplay(game)
++  await reloadMatch(game)
++  await checkNoReplay(game)
++  void (assert.deepEqual(host.failures, [], 'No refused request'), void globalThis[Symbol.for("goonk.hosted.completed")].push("battle-replay-native-e2e#3-assert.deepEqual"))
++  game.finish()
++  console.log('PASS', kind, 'a battle starts again in local games only')
++} finally {
++  await close()
++}
+--- /dev/null
++++ b/work/browser-tests/hosted-battle-native-e2e.mts
+@@ -0,0 +1,144 @@
++import assert from 'node:assert/strict'
++import { writeFileSync } from 'node:fs'
++import path from 'node:path'
++import {
++  createMatch,
++  joinMatch,
++  tablet,
++  useLocalHost,
++} from './hosted-match-steps.mts'
++import { openLocalMatchHost } from './local-match-host.mjs'
++import { openLocalSite } from './local-site.mts'
++import { actionsOf, myTurn, reachPlacement } from './native-battle-steps.mjs'
++import { openNativeGame } from './native-game.mjs'
++import { openNativeMatchServer } from './native-match-server.mjs'
++import { buildServicesMap, placeHero, troops } from './native-services-map.mts'
++
++import type { SharedBattleGame } from './shared-battle-native-e2e.types.mts'
++import type { HostedScenarioEngine } from './hosted-match-steps.types.mts'
++
++const kind = process.env.TEST_BROWSER || 'chromium'
++const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8777'
++const scenario = 'MAPS/hosted-duel'
++const [endTactics, retreat] = [35, 38]
++const decisions = 4
++const heroes = [
++  placeHero('christian', [7, 9], {
++    owner: 'red',
++    army: troops(['pikeman', 60], ['archer', 20]),
++    secondarySkills: [{ skill: 'core:tactics', level: 'basic' }],
++  }),
++  placeHero('valeska', [11, 9], {
++    owner: 'blue',
++    army: troops(['pikeman', 60], ['griffin', 20]),
++  }),
++]
++const seats = { red: 'PlayerOrAI', blue: 'PlayerOrAI' }
++
++function offerDuel(engine: HostedScenarioEngine): HostedScenarioEngine {
++  writeFileSync(
++    path.join(engine.game, 'Maps/hosted-duel.vmap'),
++    buildServicesMap('Hosted duel', heroes, [], seats),
++  )
++  const scenarios = async (players: string | number | null) =>
++    (await engine.scenarios(players)).filter((map) => map.id === scenario)
++  return { ...engine, scenarios }
++}
++
++const actingGame = (games: SharedBattleGame[]): Promise<SharedBattleGame> =>
++  Promise.any(
++    games.map(async (game) => {
++      await myTurn(game)
++      return game
++    }),
++  )
++
++async function defend(game: SharedBattleGame): Promise<void> {
++  const turn = game.turns()
++  await actionsOf(game.page)
++    .getByRole('button', { name: /Defend$/u })
++    .tap()
++  await game.reach(
++    'The end of the turn',
++    ({ canAct }) => !canAct || game.turns() > turn,
++  )
++}
++
++async function fight(games: SharedBattleGame[]): Promise<void> {
++  const [creator, guest] = games
++  if (creator === undefined) {
++    throw new Error('Missing host')
++  }
++
++  if (guest === undefined) {
++    throw new Error('Missing guest')
++  }
++
++  const { canEndTactics } = await reachPlacement(creator)
++  void (assert(canEndTactics, 'The attacker places its troops'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-battle-native-e2e#1-assert"))
++  await guest.reach('The battle of the guest', ({ mode }) => mode === 'battle')
++  void (assert(!guest.state().canEndTactics, 'The defender waits'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-battle-native-e2e#2-assert"))
++  await creator.command(endTactics)
++  const acted = new Set<SharedBattleGame>()
++  for (let turn = 0; turn < decisions || acted.size < games.length; turn++) {
++    const game = await actingGame(games)
++    await defend(game)
++    acted.add(game)
++  }
++}
++
++async function leaveBattle(games: SharedBattleGame[]): Promise<void> {
++  const loser = await actingGame(games)
++  await loser.command(retreat)
++  await loser.page
++    .getByRole('dialog', { name: 'Game message' })
++    .getByRole('button', { name: /Confirm$/u })
++    .tap()
++  for (const game of games) {
++    await game.reach(
++      'The result',
++      ({ dialogKind }) => dialogKind === 'battle-result',
++    )
++    const title = game === loser ? 'Defeat' : 'Victory'
++    await game.page
++      .getByRole('dialog', { name: title })
++      .getByRole('button', { name: /Confirm$/u })
++      .tap()
++  }
++}
++
++const engine = offerDuel(openNativeMatchServer(process.env.GOONK_MATCH_SERVER))
++const host = openLocalMatchHost(engine)
++const site = await openLocalSite({ origin, service: host.service })
++const options = {
++  viewport: tablet,
++  changes: {},
++  site: site.origin,
++  prepare: useLocalHost(host),
++}
++const games: SharedBattleGame[] = []
++try {
++  for (const each of [kind, kind])
++    games.push(await openNativeGame(each, options))
++  const [creator, guest] = games
++  if (creator === undefined) {
++    throw new Error('Missing host')
++  }
++
++  if (guest === undefined) {
++    throw new Error('Missing guest')
++  }
++
++  await createMatch(creator, host)
++  await joinMatch(guest, host)
++  await fight(games)
++  await leaveBattle(games)
++  void (assert.deepEqual(host.failures, [], 'No refused request'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-battle-native-e2e#3-assert.deepEqual"))
++  for (const game of games) game.finish()
++  console.log('PASS', kind, 'two seats fight and one of them retreats')
++} finally {
++  for (const game of games) await game.close()
++  site.close()
++  await host.close()
++  engine.remove()
++}
+--- /dev/null
++++ b/work/browser-tests/hosted-battle-orders-e2e.mts
+@@ -0,0 +1,242 @@
++import assert from 'node:assert/strict'
++import { writeFileSync } from 'node:fs'
++import path from 'node:path'
++import { orders } from './native-match-orders.mjs'
++import { sitDown } from './native-match-seat.mts'
++import { openNativeMatchServer } from './native-match-server.mjs'
++import {
++  buildServicesMap,
++  placeHero,
++  placeTown,
++  troops,
++} from './native-services-map.mts'
++
++import type {
++  DuelLayout,
++  BattleSelection,
++  BattleSeat,
++  BattleMatch,
++} from './hosted-battle-orders-e2e.types.mts'
++
++import type { BattleOrder } from './native-match-orders.types.mts'
++
++const [red, blue, monsters]: [0, 1, 255] = [0, 1, 255]
++const actions = {
++  endTactics: 1,
++  retreat: 2,
++  surrender: 3,
++  spell: 4,
++  walk: 5,
++  defend: 7,
++}
++const noUnit = -1
++const units = Array.from({ length: 16 }, (empty, index) => index)
++const dialogs = Array.from({ length: 40 }, (empty, index) => index)
++const rounds = Array.from({ length: 6 }, (empty, index) => index)
++const [griffins, archers]: [number, number] = [2, 3]
++const freeHex = 116
++const journalLength = 60
++const duels: [DuelLayout, DuelLayout] = [
++  {
++    row: 12,
++    defender: 14,
++    heroes: ['christian', 'valeska'],
++    pikemen: 200,
++    tactics: true,
++  },
++  { row: 15, defender: 14, heroes: ['orrin', 'edric'], pikemen: 50 },
++]
++const magician = {
++  spellBook: ['core:magicArrow', 'core:hypnotize', 'core:haste'],
++  artifacts: { spellbook: 'core:spellBook' },
++  primarySkills: { attack: 1, defence: 1, spellpower: 9, knowledge: 40 },
++}
++
++function installMap(game: string): void {
++  const skilled = (skill: string) => [
++    { skill: `core:${skill}`, level: 'expert' },
++  ]
++
++  const heroes = duels.flatMap(
++    ({ row, defender, pikemen, tactics, ...duel }) => [
++      placeHero(duel.heroes[0], [defender + 1, row], {
++        ...magician,
++        owner: 'red',
++        army: troops(['pikeman', pikemen], ['archer', 20]),
++        secondarySkills: skilled('airMagic'),
++      }),
++      placeHero(duel.heroes[1], [defender, row], {
++        ...magician,
++        owner: 'blue',
++        army: troops(['griffin', 20], ['archer', 5]),
++        secondarySkills: tactics ? skilled('tactics') : [],
++      }),
++    ],
++  )
++  const objects = [...heroes, placeTown(['villageHall', 'fort'])]
++  const seats = { red: 'PlayerOrAI', blue: 'PlayerOrAI' }
++  writeFileSync(
++    path.join(game, 'Maps/duels.vmap'),
++    buildServicesMap('Duels', objects, [], seats),
++  )
++}
++
++const give = (
++  battle: number,
++  side: number,
++  action: number,
++  { unit = noUnit, spell, targets }: BattleSelection = {},
++): BattleOrder => orders.battle({ battle, side, unit, action, spell, targets })
++
++const cast = (
++  battle: number,
++  side: number,
++  spell: string,
++  unit: number,
++): BattleOrder =>
++  give(battle, side, actions.spell, {
++    spell: `core:${spell}`,
++    targets: [[unit, noUnit]],
++  })
++
++async function refused(
++  seat: BattleSeat,
++  order: BattleOrder,
++  label: string,
++  player?: number,
++): Promise<void> {
++  void (assert.equal(await seat.ask(order, player), false, label), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-battle-orders-e2e#1-assert.equal"))
++}
++
++async function accepted(
++  seat: BattleSeat,
++  order: BattleOrder,
++  label: string,
++): Promise<void> {
++  void (assert.equal(await seat.ask(order), true, label), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-battle-orders-e2e#2-assert.equal"))
++}
++
++async function defendOnce(
++  seat: BattleSeat,
++  battle: number,
++  side: number,
++): Promise<number[]> {
++  const played: number[] = []
++  for (const unit of units)
++    if (await seat.ask(give(battle, side, actions.defend, { unit })))
++      played.push(unit)
++
++  return played
++}
++
++async function untilTurnOf(
++  match: BattleMatch,
++  battle: number,
++  color: number,
++): Promise<number[]> {
++  const other = color === red ? blue : red
++  const played: number[] = []
++  let last: number[]
++  do {
++    last = await defendOnce(match[other], battle, other)
++    played.push(...last)
++  } while (last.length > 0)
++
++  return played
++}
++
++async function checkTactics(match: BattleMatch, battle: number): Promise<void> {
++  const host = match[red]
++  const move: BattleSelection = {
++    unit: griffins,
++    targets: [[undefined, freeHex]],
++  }
++  await refused(host, give(battle, red, actions.endTactics), 'Not its tactics')
++  await refused(host, give(battle, red, actions.walk, move), 'Not its troop')
++  await refused(host, give(battle, blue, actions.walk, move), 'Not its side')
++  await refused(host, give(battle, red, actions.retreat), 'Not its moment')
++  const guest = match[blue]
++  await accepted(guest, give(battle, blue, actions.endTactics), 'Tactics end')
++  for (const seat of [guest, host])
++    for (const side of [red, blue])
++      await refused(seat, give(battle, side, actions.endTactics), 'Only once')
++}
++
++async function checkSides(match: BattleMatch, battle: number): Promise<void> {
++  await untilTurnOf(match, battle, red)
++  const { retreat, surrender, defend } = actions
++  const host = match[red]
++  await refused(host, cast(battle, blue, 'haste', griffins), 'Their hero')
++  await refused(host, give(battle, blue, retreat), 'Their retreat')
++  await refused(host, give(battle, blue, surrender), 'Their surrender')
++  for (const unit of units)
++    await refused(host, give(battle, blue, defend, { unit }), 'Their side')
++
++  const guest = match[blue]
++  await refused(guest, cast(battle, blue, 'haste', griffins), 'Not its turn')
++  await refused(guest, give(battle, blue, retreat), 'Not its turn')
++  await refused(guest, give(battle, red, retreat), 'Not its side')
++  for (const color of [red, monsters])
++    await refused(guest, give(battle, red, retreat), 'Not its seat', color)
++}
++
++async function checkHypnosis(
++  match: BattleMatch,
++  battle: number,
++): Promise<void> {
++  const [host, guest] = [match[red], match[blue]]
++  await accepted(host, cast(battle, red, 'hypnotize', archers), 'Own spell')
++
++  const order: (side: number) => BattleOrder = (side) =>
++    give(battle, side, actions.defend, { unit: archers })
++
++  for (const round of rounds) {
++    await defendOnce(guest, battle, blue)
++    await refused(guest, order(blue), `Hypnotized in round ${round}`)
++    if (await host.ask(order(blue))) return
++
++    await defendOnce(host, battle, red)
++  }
++
++  throw new Error('The hypnotized troop never obeyed')
++}
++
++async function closeBattle(match: BattleMatch): Promise<void> {
++  for (const seat of [match[red], match[blue]])
++    for (const dialog of dialogs) await seat.ask(orders.answer(dialog, 0))
++}
++
++const engine = openNativeMatchServer(process.env.GOONK_MATCH_SERVER)
++try {
++  installMap(engine.game)
++  await engine.start({
++    scenario: 'MAPS/duels',
++    factions: [null, null],
++    seats: [red, blue],
++  })
++  const match: BattleMatch = [sitDown(engine, red), sitDown(engine, blue)]
++  for (const seat of match) await accepted(seat, orders.ready(), 'The map')
++
++  const attack = ({ row, defender }: DuelLayout, hero: number) =>
++    accepted(match[red], orders.move(hero, [defender, row]), 'The attack')
++
++  await attack(duels[0], 0)
++  await checkTactics(match, 0)
++  await checkSides(match, 0)
++  await checkHypnosis(match, 0)
++  await untilTurnOf(match, 0, blue)
++  await accepted(match[blue], give(0, blue, actions.retreat), 'Own retreat')
++  await closeBattle(match)
++  await attack(duels[1], 2)
++  await untilTurnOf(match, 1, red)
++  await accepted(match[red], give(1, red, actions.surrender), 'Own surrender')
++  for (const seat of match) seat.leave()
++
++  console.log('PASS each battle order comes from the player of that side')
++} catch (error) {
++  console.error(engine.journal.slice(-journalLength).join('\n'))
++  throw error
++} finally {
++  await engine.stop()
++  engine.remove()
++}
+--- a/work/browser-tests/hosted-identifiers-e2e.mjs
++++ b/work/browser-tests/hosted-identifiers-e2e.mjs
+@@ -3,5 +3,5 @@
+ import path from 'node:path'
+-import { requests } from './native-match-messages.mjs'
++import { requests } from './native-match-messages.mts'
+ import { markets, offers, orders } from './native-match-orders.mjs'
+-import { sitDown } from './native-match-seat.mjs'
++import { sitDown } from './native-match-seat.mts'
+ import { openNativeMatchServer } from './native-match-server.mjs'
+@@ -88,4 +88,4 @@
+ async function refused(match, request, label) {
+-  assert.equal(await match.host.ask(request), false, label)
+-  assert.equal(await match.guest.ask(orders.ready()), true, 'Still playing')
++  void (assert.equal(await match.host.ask(request), false, label), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-identifiers-e2e#1-assert.equal"))
++  void (assert.equal(await match.guest.ask(orders.ready()), true, 'Still playing'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-identifiers-e2e#2-assert.equal"))
+ }
+@@ -93,3 +93,3 @@
+ const granted = async ({ host }, request, label) =>
+-  assert.equal(await host.ask(request), true, label)
++  void (assert.equal(await host.ask(request), true, label), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-identifiers-e2e#3-assert.equal"))
+
+@@ -186,3 +186,3 @@
+   )
+-  assert.equal(await answerDialog(match, 0), true, 'The altar closes')
++  void (assert.equal(await answerDialog(match, 0), true, 'The altar closes'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-identifiers-e2e#4-assert.equal"))
+   const deposit = orders.moveArtifact([townHero, backpack], [town, backpack])
+@@ -198,5 +198,5 @@
+ async function checkLevelUp(match) {
+-  assert.equal(await answerDialog(match, unknownChoice), false, 'Not a choice')
+-  assert.equal(await answerDialog(match), false, 'A choice is needed')
+-  assert.equal(await answerDialog(match, knownChoice), true, 'The new skill')
++  void (assert.equal(await answerDialog(match, unknownChoice), false, 'Not a choice'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-identifiers-e2e#5-assert.equal"))
++  void (assert.equal(await answerDialog(match), false, 'A choice is needed'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-identifiers-e2e#6-assert.equal"))
++  void (assert.equal(await answerDialog(match, knownChoice), true, 'The new skill'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-identifiers-e2e#7-assert.equal"))
+   while (await answerDialog(match, knownChoice));
+@@ -218,3 +218,3 @@
+     answers.push(await match.host.ask(act(unit, defend, [])))
+-  assert.ok(answers.includes(true), 'The troop to play still obeys')
++  void (assert.ok(answers.includes(true), 'The troop to play still obeys'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-identifiers-e2e#8-assert.ok"))
+ }
+--- /dev/null
++++ b/work/browser-tests/hosted-match-native-e2e.mts
+@@ -0,0 +1,169 @@
++import assert from 'node:assert/strict'
++import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
++import { openLocalMatchHost } from './local-match-host.mjs'
++import { openLocalSite } from './local-site.mts'
++import { action, actionsOf } from './native-battle-steps.mjs'
++import { openNativeGame } from './native-game.mjs'
++import { openNativeMatchServer } from './native-match-server.mjs'
++
++import type { Locator, Page } from 'playwright-core'
++import type {
++  CheckpointEngine,
++  HostedFixtureGame,
++  HostedFixtureHost,
++  HostedFixtureState,
++  HostedFixtureSeat,
++  ResumableGame,
++} from './hosted-match-steps.types.mts'
++
++const program = process.env.GOONK_MATCH_SERVER
++const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8777'
++const landscape = { width: 844, height: 390 }
++const alertsKeyLength = 87
++const catalogueLimit = 60_000
++const restoredTurn = 'Restored hosted checkpoint for seat 1 on day 1'
++const button = (scope: Locator | Page, name: string): Locator =>
++  scope.getByRole('button', { name, exact: true })
++
++const useLocalHost =
++  (host: HostedFixtureHost) =>
++  async (page?: Page): Promise<void> => {
++    if (page === undefined) {
++      throw new Error('Missing host page')
++    }
++
++    await page.addInitScript<readonly [string, string]>(
++      ([path, publicKey]: readonly [string, string]): void => {
++        const endpoint = new URL(path, location.origin).href
++        Object.defineProperty(window, 'goonkHostedAlerts', {
++          get: () => ({ endpoint, poolEndpoint: endpoint, publicKey }),
++          set: () => {},
++        })
++      },
++      [host.alertsPath, 'A'.repeat(alertsKeyLength)],
++    )
++    await page.routeWebSocket(/\/hosted\/game\//u, host.accept)
++  }
++
++async function openHostedMatches({ page }: HostedFixtureGame): Promise<void> {
++  await button(page, 'Multiplayer').tap()
++  await button(page, 'Dedicated server').tap()
++}
++
++const reachMatch = (
++  game: HostedFixtureGame,
++  label: string,
++): Promise<HostedFixtureState> =>
++  game.reach(label, ({ mode, onlineGame }) => mode === 'map' && onlineGame)
++
++const seatOf = ({
++  currentPlayer,
++  day,
++  resources,
++  heroName,
++}: HostedFixtureSeat): HostedFixtureSeat => ({
++  currentPlayer,
++  day,
++  resources,
++  heroName,
++})
++
++async function createMatch(
++  game: HostedFixtureGame,
++  host: HostedFixtureHost,
++): Promise<HostedFixtureState> {
++  const { page } = game
++  await openHostedMatches(game)
++  await button(page, 'Create new game').tap()
++  void (await expect(button(page, 'Create match and get code')).toBeEnabled({
++    timeout: catalogueLimit,
++  }), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-native-e2e#1-expect"))
++  await button(page, 'Create match and get code').tap()
++  await page.getByText('Share this code with your guests').waitFor()
++  void (assert.equal(
++    await page.getByRole('textbox', { name: 'Invitation code' }).inputValue(),
++    host.roomCode,
++  ), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-native-e2e#2-assert.equal"))
++  await button(page, 'Launch game').tap()
++  return reachMatch(game, 'The match of the host')
++}
++
++async function joinMatch(
++  game: HostedFixtureGame,
++  host: HostedFixtureHost,
++): Promise<HostedFixtureState> {
++  const { page } = game
++  await openHostedMatches(game)
++  await button(page, 'Join with a code').tap()
++  await page
++    .getByRole('textbox', { name: 'Invitation code' })
++    .fill(host.roomCode)
++  await button(page, 'Join game').tap()
++  return reachMatch(game, 'The match of the guest')
++}
++
++async function leaveAndReopen(game: HostedFixtureGame): Promise<void> {
++  await game.page.reload()
++  await game.reach('The menu', ({ mode }) => mode === 'menu')
++  await button(game.page, 'Resume match').waitFor()
++}
++
++async function resumeMatch(
++  game: HostedFixtureGame,
++  before: HostedFixtureState,
++): Promise<void> {
++  await button(game.page, 'Resume match').tap()
++  const state = await reachMatch(game, 'The resumed match')
++  void (assert.deepEqual(seatOf(state), seatOf(before), 'The seat comes back'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-native-e2e#3-assert.deepEqual"))
++}
++
++const engine: CheckpointEngine = openNativeMatchServer(program)
++const host = openLocalMatchHost(engine)
++const site = await openLocalSite({ origin, service: host.service })
++const options = {
++  viewport: landscape,
++  changes: {},
++  site: site.origin,
++  prepare: useLocalHost(host),
++}
++const games: ResumableGame[] = []
++try {
++  for (const kind of ['chromium', 'webkit'])
++    games.push(await openNativeGame(kind, options))
++  const [creator, guest] = games
++  if (creator === undefined) {
++    throw new Error('Missing host')
++  }
++
++  if (guest === undefined) {
++    throw new Error('Missing guest')
++  }
++
++  const first = await createMatch(creator, host)
++  const second = await joinMatch(guest, host)
++  void (assert.notEqual(first.currentPlayer, second.currentPlayer, 'Two seats'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-native-e2e#4-assert.notEqual"))
++  void (assert(first.turn && !second.turn, 'The creator plays first'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-native-e2e#5-assert"))
++  await action(creator.page, 'End turn').tap()
++  const waiting = await guest.reach('The turn of the guest', ({ turn }) => turn)
++  void (assert(engine.saved(), 'The turn is saved'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-native-e2e#6-assert"))
++  const left = creator.state()
++  for (const game of games) await leaveAndReopen(game)
++  await host.sleep()
++  void (assert(!engine.running(), 'The match server is stopped'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-native-e2e#7-assert"))
++  await resumeMatch(guest, waiting)
++  void (assert(
++    engine.journal.some((line) => line.includes(restoredTurn)),
++    'The match server reads the saved turn',
++  ), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-native-e2e#8-assert"))
++  await resumeMatch(creator, left)
++  void (assert(guest.state().turn && !creator.state().turn, 'The turn is kept'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-native-e2e#9-assert"))
++  await actionsOf(guest.page).waitFor()
++  void (assert.deepEqual(host.failures, [], 'No refused request'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-native-e2e#10-assert.deepEqual"))
++  for (const game of games) game.finish()
++  console.log('PASS create, launch, join and resume a match in both browsers')
++} finally {
++  for (const game of games) await game.close()
++  site.close()
++  await host.close()
++  engine.remove()
++}
+--- a/work/browser-tests/hosted-match-steps.mts
++++ b/work/browser-tests/hosted-match-steps.mts
+@@ -18,4 +18,8 @@
+ export const useLocalHost =
+-  (host: HostedFixtureHost): ((page: Page) => Promise<void>) =>
++  (host: HostedFixtureHost): ((page?: Page) => Promise<void>) =>
+   async (page) => {
++    if (page === undefined) {
++      throw new Error('Missing host page')
++    }
++
+     await page.addInitScript<readonly [string, string]>(
+@@ -65,11 +69,11 @@
+   await button(page, 'Create new game').tap()
+-  await expect(button(page, 'Create match and get code')).toBeEnabled({
++  void (await expect(button(page, 'Create match and get code')).toBeEnabled({
+     timeout: catalogueLimit,
+-  })
++  }), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-steps#1-expect"))
+   await button(page, 'Create match and get code').tap()
+   await page.getByText('Share this code with your guests').waitFor()
+-  assert.equal(
++  void (assert.equal(
+     await page.getByRole('textbox', { name: 'Invitation code' }).inputValue(),
+     host.roomCode,
+-  )
++  ), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-steps#2-assert.equal"))
+   await button(page, 'Launch game').tap()
+--- /dev/null
++++ b/work/browser-tests/hosted-requests-e2e.mts
+@@ -0,0 +1,85 @@
++import assert from 'node:assert/strict'
++import { existsSync, readFileSync } from 'node:fs'
++import {
++  prepareMatch,
++  requests,
++  restartMatch,
++} from './native-match-messages.mts'
++import { sitDown, twoPlayerMatch } from './native-match-seat.mts'
++import { openNativeMatchServer } from './native-match-server.mjs'
++
++import type { MatchSeat } from './native-match-seat.types.mts'
++
++const refusedDepth = 1000
++const acceptedDepth = 100
++const [first, second]: [number, number] = [0, 1]
++
++async function checkRequestedSave(
++  host: MatchSeat,
++  checkpoint: string,
++): Promise<void> {
++  const saved = readFileSync(checkpoint)
++  await host.ask(requests.save('Saves/Seat'))
++  void (assert.ok(!existsSync(checkpoint.replace('Hosted-Turn', 'Seat'))), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-requests-e2e#1-assert.ok"))
++  void (assert.ok(readFileSync(checkpoint).equals(saved), 'The save is intact'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-requests-e2e#2-assert.ok"))
++}
++
++async function checkOwnRequests(
++  host: MatchSeat,
++  guest: MatchSeat,
++): Promise<void> {
++  void (assert.equal(await host.ask(requests.statistics()), true), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-requests-e2e#3-assert.equal"))
++  void (assert.equal(await host.ask(requests.nestedState(acceptedDepth)), true), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-requests-e2e#4-assert.equal"))
++  const forHost = [
++    requests.statistics(),
++    requests.sortBackpack(0),
++    requests.pause(),
++  ]
++  for (const content of forHost)
++    void (assert.equal(await guest.ask(content, first), false, 'Another seat'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-requests-e2e#5-assert.equal"))
++  void (assert.equal(await host.ask(requests.splitStack(0)), false), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-requests-e2e#6-assert.equal"))
++  void (assert.equal(await host.ask(requests.incompleteTrade()), false), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-requests-e2e#7-assert.equal"))
++  void (assert.equal(await host.ask(requests.statistics()), true, 'No pause started'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-requests-e2e#8-assert.equal"))
++  void (assert.equal(await guest.ask(requests.pause()), true, 'Its own pause'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-requests-e2e#9-assert.equal"))
++}
++
++async function checkUnreadableMessages(
++  join: (seat: number) => MatchSeat,
++  host: MatchSeat,
++): Promise<void> {
++  const nested = requests.nestedState(refusedDepth)
++  for (const content of [
++    nested({ player: second, number: 1 }),
++    prepareMatch(),
++  ]) {
++    const guest = join(second)
++    guest.send(restartMatch())
++    await guest.ask(requests.save('Saves/Seat'))
++    guest.send(content)
++    await guest.left()
++    void (assert.equal(await host.ask(requests.statistics()), true, 'The other seat'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-requests-e2e#10-assert.equal"))
++  }
++}
++
++const engine = openNativeMatchServer(process.env.GOONK_MATCH_SERVER)
++try {
++  const match = await twoPlayerMatch(engine)
++  await engine.start(match)
++  const join = (seat: number): MatchSeat => sitDown(engine, seat)
++  const host = join(first)
++  const guest = join(second)
++  await checkRequestedSave(host, engine.checkpoint)
++  await checkOwnRequests(host, guest)
++  guest.leave()
++  await checkUnreadableMessages(join, host)
++  host.leave()
++  await engine.stop()
++  await engine.start(match)
++  const returning = join(first)
++  void (assert.equal(await returning.ask(requests.statistics()), true), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-requests-e2e#11-assert.equal"))
++  returning.leave()
++  console.log('PASS hosted requests stay with their seat')
++} finally {
++  await engine.stop()
++  engine.remove()
++}
+--- a/work/browser-tests/hosted-rules-e2e.mjs
++++ b/work/browser-tests/hosted-rules-e2e.mjs
+@@ -3,5 +3,5 @@
+ import path from 'node:path'
+-import { changeTypes, requests } from './native-match-messages.mjs'
++import { changeTypes, requests } from './native-match-messages.mts'
+ import { markets, offers, orders } from './native-match-orders.mjs'
+-import { sitDown } from './native-match-seat.mjs'
++import { sitDown } from './native-match-seat.mts'
+ import { openNativeMatchServer } from './native-match-server.mjs'
+@@ -74,6 +74,6 @@
+   const first = await host.follow(loan)
+-  assert.ok(first.accepted && first.changes.includes(changeTypes.resources))
++  void (assert.ok(first.accepted && first.changes.includes(changeTypes.resources)), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#1-assert.ok"))
+   const second = await host.follow(loan)
+-  assert.equal(second.accepted, false, 'One loan at a time')
+-  assert.ok(!second.changes.includes(changeTypes.resources))
++  void (assert.equal(second.accepted, false, 'One loan at a time'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#2-assert.equal"))
++  void (assert.ok(!second.changes.includes(changeTypes.resources)), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#3-assert.ok"))
+ }
+@@ -86,4 +86,4 @@
+   const foreign = swapped.filter((army) => !own.has(army))
+-  assert.ok(swapped.includes(heroes[0]), 'Its own army')
+-  assert.deepEqual(foreign, [], 'No army of the map')
++  void (assert.ok(swapped.includes(heroes[0]), 'Its own army'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#4-assert.ok"))
++  void (assert.deepEqual(foreign, [], 'No army of the map'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#5-assert.deepEqual"))
+   const altarsReached = await accepted(host, altars, (altar) =>
+@@ -91,10 +91,10 @@
+   )
+-  assert.deepEqual(altarsReached, [], 'The hero is not at the altar')
++  void (assert.deepEqual(altarsReached, [], 'The hero is not at the altar'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#6-assert.deepEqual"))
+   const sale = requests.tradeResource(towns[0], -1, [wood, gold], 1)
+-  assert.equal(await host.ask(sale), false, 'Not offered by this market')
++  void (assert.equal(await host.ask(sale), false, 'Not offered by this market'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#7-assert.equal"))
+   const allowed = giveAway(towns[0], wood)
+-  assert.equal(await host.ask(allowed), true, 'A gift to the other player')
++  void (assert.equal(await host.ask(allowed), true, 'A gift to the other player'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#8-assert.equal"))
+   for (const resource of unknownResources) {
+     const gift = giveAway(towns[0], resource)
+-    assert.equal(await host.ask(gift), false, 'No such resource')
++    void (assert.equal(await host.ask(gift), false, 'No such resource'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#9-assert.equal"))
+   }
+@@ -105,6 +105,6 @@
+   await guest.ask(requests.chat('!vote yes'))
+-  assert.equal(await host.ask(requests.endTurn()), true)
+-  assert.equal(await guest.ask(requests.endTurn()), true)
+-  assert.equal(await guest.ask(requests.endTurn()), false, 'One turn each')
+-  assert.equal(await host.ask(requests.endTurn()), true)
++  void (assert.equal(await host.ask(requests.endTurn()), true), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#10-assert.equal"))
++  void (assert.equal(await guest.ask(requests.endTurn()), true), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#11-assert.equal"))
++  void (assert.equal(await guest.ask(requests.endTurn()), false, 'One turn each'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#12-assert.equal"))
++  void (assert.equal(await host.ask(requests.endTurn()), true), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#13-assert.equal"))
+ }
+@@ -127,15 +127,15 @@
+ async function checkCostume({ host, hero, slot }) {
+-  assert.notEqual(slot, spellbook)
++  void (assert.notEqual(slot, spellbook), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#14-assert.notEqual"))
+   const putOn = requests.moveArtifact(hero, backpack, slot)
+-  assert.equal(await host.ask(putOn), true)
+-  assert.equal(await host.ask(requests.saveCostume(hero, costume)), true)
++  void (assert.equal(await host.ask(putOn), true), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#15-assert.equal"))
++  void (assert.equal(await host.ask(requests.saveCostume(hero, costume)), true), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#16-assert.equal"))
+   const takeOff = requests.moveArtifact(hero, slot, backpack)
+   const wear = requests.wearCostume(hero, costume)
+-  assert.equal(await host.ask(takeOff), true)
++  void (assert.equal(await host.ask(takeOff), true), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#17-assert.equal"))
+   const worn = await host.follow(wear)
+-  assert.ok(worn.accepted && worn.changes.includes(changeTypes.artifacts))
+-  assert.equal(await host.ask(takeOff), true)
+-  assert.equal(await host.ask(requests.endTurn()), true)
+-  assert.equal(await host.ask(putOn), false)
+-  assert.equal(await host.ask(wear), false, 'Only during its turn')
++  void (assert.ok(worn.accepted && worn.changes.includes(changeTypes.artifacts)), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#18-assert.ok"))
++  void (assert.equal(await host.ask(takeOff), true), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#19-assert.equal"))
++  void (assert.equal(await host.ask(requests.endTurn()), true), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#20-assert.equal"))
++  void (assert.equal(await host.ask(putOn), false), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#21-assert.equal"))
++  void (assert.equal(await host.ask(wear), false, 'Only during its turn'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#22-assert.equal"))
+   host.leave()
+--- /dev/null
++++ b/work/browser-tests/hosted-second-battle-native-e2e.mts
+@@ -0,0 +1,103 @@
++import assert from 'node:assert/strict'
++import { writeFileSync } from 'node:fs'
++import path from 'node:path'
++import {
++  createMatch,
++  reachMatch,
++  tablet,
++  useLocalHost,
++} from './hosted-match-steps.mts'
++import { openLocalMatchHost } from './local-match-host.mjs'
++import { openLocalSite } from './local-site.mts'
++import { actionsOf, reachFight } from './native-battle-steps.mjs'
++import { openNativeGame } from './native-game.mjs'
++import { openNativeMatchServer } from './native-match-server.mjs'
++import {
++  buildServicesMap,
++  place,
++  placeHero,
++  troops,
++} from './native-services-map.mts'
++
++import type { Locator, Page } from 'playwright-core'
++import type { SharedBattleGame } from './shared-battle-native-e2e.types.mts'
++import type { HostedScenarioEngine } from './hosted-match-steps.types.mts'
++
++const kind = process.env.TEST_BROWSER || 'chromium'
++const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8777'
++const scenario = 'MAPS/hosted-return'
++const button = (scope: Locator | Page, name: string | RegExp): Locator =>
++  scope.getByRole('button', { name })
++const peasants = (tile: [number, number]) =>
++  place('monster', 'core:peasant', tile, {
++    amount: 1,
++    character: 'savage',
++    neverFlees: true,
++  })
++const map = buildServicesMap(
++  'Hosted return',
++  [
++    placeHero('christian', [7, 9], { army: troops(['blackDragon', 5]) }),
++    peasants([12, 9]),
++    peasants([15, 9]),
++  ],
++  [],
++  { red: 'PlayerOrAI', blue: 'PlayerOrAI' },
++)
++
++async function winBattle(game: SharedBattleGame): Promise<number> {
++  const { page } = game
++  const first = await reachFight(game)
++  while (game.state().mode === 'battle') {
++    const turn = game.turns()
++    await button(actionsOf(page), /Defend$/u).tap()
++    await game.reach(
++      'The next turn',
++      ({ mode, canAct }) =>
++        mode !== 'battle' || (canAct && game.turns() > turn),
++    )
++  }
++  const result = page.getByRole('dialog', { name: 'Victory' })
++  await button(result, /Confirm$/u).tap()
++  await game.reach('The map', ({ mode, turn }) => mode === 'map' && turn)
++  return first.battleUnits.length
++}
++
++async function returnToMatch(game: SharedBattleGame): Promise<void> {
++  await game.page.reload()
++  await game.reach('The menu', ({ mode }) => mode === 'menu')
++  await button(game.page, 'Resume match').tap()
++  await reachMatch(game, 'The match again')
++}
++
++const engine: HostedScenarioEngine = openNativeMatchServer(
++  process.env.GOONK_MATCH_SERVER,
++)
++writeFileSync(path.join(engine.game, 'Maps/hosted-return.vmap'), map)
++const host = openLocalMatchHost({
++  ...engine,
++  scenarios: async (players: string | number | null) =>
++    (await engine.scenarios(players)).filter((entry) => entry.id === scenario),
++})
++const site = await openLocalSite({ origin, service: host.service })
++let game: SharedBattleGame | undefined
++try {
++  game = await openNativeGame(kind, {
++    viewport: tablet,
++    changes: {},
++    site: site.origin,
++    prepare: useLocalHost(host),
++  })
++  await createMatch(game, host)
++  const troopsBefore = await winBattle(game)
++  await returnToMatch(game)
++  void (assert.equal(await winBattle(game), troopsBefore, 'The second battle'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-second-battle-native-e2e#1-assert.equal"))
++  void (assert.deepEqual(host.failures, [], 'No refused request'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-second-battle-native-e2e#2-assert.deepEqual"))
++  game.finish()
++  console.log('PASS', kind, 'a returning player fights again')
++} finally {
++  await game?.close()
++  site.close()
++  await host.close()
++  engine.remove()
++}
+--- /dev/null
++++ b/work/browser-tests/leave-after-battle-native-e2e.mts
+@@ -0,0 +1,40 @@
++import assert from 'node:assert/strict'
++import { createMatch } from './hosted-match-steps.mts'
++import {
++  fightQuickly,
++  openQuickBattles,
++  result,
++  startLocalGame,
++} from './quick-battle-steps.mjs'
++import type { QuickGame } from './quick-battle-steps.types.mts'
++
++const kind = process.env.TEST_BROWSER || 'chromium'
++const returnToMenu = 71
++
++async function leaveAfterBattle(game: QuickGame): Promise<void> {
++  await fightQuickly(game)
++  await result(game)
++    .getByRole('button', { name: /Confirm$/u })
++    .tap()
++  await game.reach('The map', ({ mode }) => mode === 'map')
++  await game.command(returnToMenu)
++  await game.reach('The main menu', ({ mode }) => mode === 'menu')
++}
++
++const { game, host, close } = await openQuickBattles(kind)
++const loads: string[] = []
++try {
++  game.page.on('load', () => loads.push(game.page.url()))
++  await createMatch(game, host)
++  await leaveAfterBattle(game)
++  await startLocalGame(game)
++  await leaveAfterBattle(game)
++  await startLocalGame(game)
++  await fightQuickly(game)
++  void (assert.deepEqual(loads, [], 'The page never reloads'), void globalThis[Symbol.for("goonk.hosted.completed")].push("leave-after-battle-native-e2e#1-assert.deepEqual"))
++  void (assert.deepEqual(host.failures, [], 'No refused request'), void globalThis[Symbol.for("goonk.hosted.completed")].push("leave-after-battle-native-e2e#2-assert.deepEqual"))
++  game.finish()
++  console.log('PASS', kind, 'an adventure starts after leaving a battle')
++} finally {
++  await close()
++}
+--- a/work/browser-tests/native-game.mjs
++++ b/work/browser-tests/native-game.mjs
+@@ -152,3 +152,3 @@
+         .map((call) => [...call, 0, 0, 0, 0, 0].slice(0, 6))
+-      assert.deepEqual(calls, [wanted], 'One native call')
++      void (assert.deepEqual(calls, [wanted], 'One native call'), void globalThis[Symbol.for("goonk.hosted.completed")].push("native-game#1-assert.deepEqual"))
+     },
+@@ -201,4 +201,4 @@
+     close: () => browser.close(),
+-    finish: () => assert.deepEqual(errors, [], 'No error in the game'),
+-  }
+-}
++    finish: () => void (assert.deepEqual(errors, [], 'No error in the game'), void globalThis[Symbol.for("goonk.hosted.completed")].push("native-game#2-assert.deepEqual")),
++  }
++}
+--- /dev/null
++++ b/work/browser-tests/native-match-messages.mts
+@@ -0,0 +1,259 @@
++import type {
++  Packet,
++  MatchRequests,
++  MessageHeader,
++  MatchAnswer,
++} from './native-match-messages.types.mts'
++
++const headerLength = 4
++const encoded = { group: 7, part: 0x7f, more: 0x80, last: 0x3f, minus: 0x40 }
++const messageTypes = {
++  applied: 84,
++  notice: 85,
++  arrangeStacks: 183,
++  endTurn: 180,
++  visitBuilding: 186,
++  moveArtifact: 190,
++  trade: 193,
++  formation: 194,
++  save: 202,
++  chat: 203,
++  splitStack: 204,
++  exchangeArtifacts: 208,
++  sortBackpack: 209,
++  costume: 210,
++  pause: 212,
++  greeting: 216,
++  restart: 222,
++  prepare: 223,
++  localState: 243,
++  received: 251,
++  townName: 253,
++  statistics: 256,
++}
++const resourceTrade = 0
++const creatureSale = 2
++const resourceAlternative = 0
++const slotAlternative = 1
++const listAlternative = 4
++const loadGame = 1
++
++export const flag: (value: boolean) => Buffer = (value) =>
++  Buffer.from([value ? 1 : 0])
++
++export function integer(value: number): Buffer {
++  const bytes = []
++  let rest = Math.abs(value)
++  while (rest > encoded.last) {
++    bytes.push((rest & encoded.part) | encoded.more)
++    rest = Math.floor(rest / (encoded.part + 1))
++  }
++
++  bytes.push(rest | (value < 0 ? encoded.minus : 0))
++
++  return Buffer.from(bytes)
++}
++
++export const text: (value: string) => Buffer = (value) =>
++  Buffer.concat([integer(Buffer.byteLength(value)), Buffer.from(value)])
++
++const message = (type: number, ...fields: Buffer[]): Buffer =>
++  Buffer.concat([flag(false), integer(0), integer(type), ...fields])
++
++export const request =
++  (type: number, ...fields: Buffer[]): Packet =>
++  ({ player, number }) =>
++    message(type, integer(player), integer(number), ...fields)
++
++export function greeting(version: number): Buffer {
++  const release = Buffer.alloc(headerLength)
++  release.writeInt32LE(version)
++
++  return message(
++    messageTypes.greeting,
++    text('seat'),
++    integer(1),
++    text('Seat'),
++    integer(loadGame),
++    integer(-1),
++    integer(-1),
++    release,
++  )
++}
++
++export const changeTypes = {
++  resources: 91,
++  artifacts: 173,
++}
++
++export const requests: MatchRequests = {
++  chat: (words) => request(messageTypes.chat, text(words), integer(0)),
++  endTurn: () => request(messageTypes.endTurn),
++  visitBuilding: (town, building) =>
++    request(messageTypes.visitBuilding, integer(town), integer(building)),
++  swapStacks: (army, other = army) =>
++    request(
++      messageTypes.arrangeStacks,
++      ...[1, 0, 1, army, other, 0].map(integer),
++    ),
++  looseFormation: (hero) =>
++    request(messageTypes.formation, integer(hero), integer(0)),
++  townName: (town, name) =>
++    request(messageTypes.townName, integer(town), text(name)),
++  wearCostume: (hero, costume) =>
++    request(messageTypes.costume, integer(hero), integer(costume), flag(false)),
++  saveCostume: (hero, costume) =>
++    request(messageTypes.costume, integer(hero), integer(costume), flag(true)),
++  moveArtifact: (hero, source, target) =>
++    request(
++      messageTypes.moveArtifact,
++      ...[source, target].flatMap((slot) => [
++        integer(hero),
++        integer(slot),
++        flag(false),
++      ]),
++    ),
++  giveBackpack: (hero, holder) =>
++    request(
++      messageTypes.exchangeArtifacts,
++      integer(hero),
++      integer(holder),
++      flag(false),
++      flag(false),
++      flag(true),
++    ),
++  tradeResource: (market, hero, [sold, bought], amount) =>
++    request(
++      messageTypes.trade,
++      integer(market),
++      integer(hero),
++      integer(resourceTrade),
++      ...[sold, bought].flatMap((resource) => [
++        integer(1),
++        integer(resourceAlternative),
++        integer(resource),
++      ]),
++      integer(1),
++      integer(amount),
++    ),
++  save: (name) => request(messageTypes.save, flag(true), text(name)),
++  pause: () => request(messageTypes.pause),
++  statistics: () => request(messageTypes.statistics),
++  sortBackpack: (hero) =>
++    request(messageTypes.sortBackpack, integer(hero), integer(0)),
++  splitStack: (army) =>
++    request(messageTypes.splitStack, integer(0), integer(army), integer(1)),
++  incompleteTrade: () =>
++    request(
++      messageTypes.trade,
++      integer(0),
++      integer(0),
++      integer(creatureSale),
++      integer(1),
++      integer(slotAlternative),
++      integer(0),
++      integer(0),
++      integer(0),
++    ),
++  nestedState(levels) {
++    const level = [integer(0), flag(false)]
++    const opening = Buffer.concat([
++      ...level,
++      integer(listAlternative),
++      integer(1),
++    ])
++
++    return request(
++      messageTypes.localState,
++      ...Array.from({ length: levels }, () => opening),
++      ...level,
++      integer(0),
++    )
++  },
++}
++
++export const restartMatch = () => message(messageTypes.restart)
++
++export const prepareMatch = () => message(messageTypes.prepare)
++
++export function frame(content: Buffer): Buffer {
++  const header = Buffer.alloc(headerLength)
++  header.writeUInt32LE(content.length)
++
++  return Buffer.concat([header, content])
++}
++
++function reader(content: Buffer): () => number {
++  let position = 0
++
++  return () => {
++    let value = 0
++    let scale = 1
++    let byte = content[position++]
++    if (byte === undefined) {
++      throw new Error('Missing message byte')
++    }
++
++    while (byte & encoded.more) {
++      value += (byte & encoded.part) * scale
++      scale *= encoded.part + 1
++      byte = content[position++]
++      if (byte === undefined) {
++        throw new Error('Missing message byte')
++      }
++    }
++
++    value += (byte & encoded.last) * scale
++
++    return byte & encoded.minus ? -value : value
++  }
++}
++
++function readHeader(content: Buffer): MessageHeader {
++  const next = reader(content)
++  const [missing, , type] = [next(), next(), next()]
++  if (missing) return {}
++
++  const [, number] = type === messageTypes.applied ? [next(), next()] : []
++
++  return { type, number }
++}
++
++function answerCollector(): (content: Buffer) => MatchAnswer | undefined {
++  let accepted = true
++  let changes: (number | undefined)[] = []
++
++  return (content) => {
++    const { type, number } = readHeader(content)
++    if (type === messageTypes.received) {
++      accepted = true
++      changes = []
++    }
++
++    changes.push(type)
++    if (type === messageTypes.notice) accepted = false
++
++    return type === messageTypes.applied
++      ? { number, accepted, changes }
++      : undefined
++  }
++}
++
++export async function* readAnswers(
++  stream: AsyncIterable<Uint8Array>,
++): AsyncGenerator<MatchAnswer, void, unknown> {
++  const readAnswer = answerCollector()
++  let received = Buffer.alloc(0)
++  for await (const chunk of stream) {
++    received = Buffer.concat([received, chunk])
++    while (received.length >= headerLength) {
++      const end = headerLength + received.readUInt32LE()
++      if (received.length < end) break
++
++      const content = received.subarray(headerLength, end)
++      received = received.subarray(end)
++      const answer = content.length > 0 && readAnswer(content)
++      if (answer) yield answer
++    }
++  }
++}
+--- a/work/browser-tests/native-match-orders.mjs
++++ b/work/browser-tests/native-match-orders.mjs
+@@ -1,2 +1,2 @@
+-import { flag, integer, request, text } from './native-match-messages.mjs'
++import { flag, integer, request, text } from './native-match-messages.mts'
+
+--- /dev/null
++++ b/work/browser-tests/native-match-seat.mts
+@@ -0,0 +1,62 @@
++import assert from 'node:assert/strict'
++import { once } from 'node:events'
++import { readFileSync } from 'node:fs'
++import { frame, greeting, readAnswers } from './native-match-messages.mts'
++
++import type {
++  MatchPair,
++  MatchSeat,
++  SeatEngine,
++} from './native-match-seat.types.mts'
++
++const versionPosition = 4
++const answerLimit = 30_000
++
++const within = <Result,>(
++  promise: Promise<Result>,
++  label: string,
++): Promise<Result> => {
++  const signal = AbortSignal.timeout(answerLimit)
++  return Promise.race([
++    promise,
++    once(signal, 'abort').then(() => {
++      throw new Error(`${label} never came`)
++    }),
++  ])
++}
++
++export function sitDown(engine: SeatEngine, seat: number): MatchSeat {
++  const version = readFileSync(engine.checkpoint).readInt32LE(versionPosition)
++  const stream = engine.join(seat)
++  const answers = readAnswers(stream)
++  const left = once(stream, 'close')
++  let number = 0
++  stream.write(frame(greeting(version)))
++  return {
++    left: () => within(left, 'The end of the connection'),
++    leave: () => stream.destroy(),
++    send: (content) => stream.write(frame(content)),
++    async ask(content, player = seat) {
++      return (await this.follow(content, player)).accepted
++    },
++    async follow(content, player = seat) {
++      number += 1
++      stream.write(frame(content({ player, number })))
++      const { value } = await within(answers.next(), 'The answer')
++      void (assert.equal(value?.number, number, 'The connection answers in order'), void globalThis[Symbol.for("goonk.hosted.completed")].push("native-match-seat#1-assert.equal"))
++      return value
++    },
++  }
++}
++
++export async function twoPlayerMatch(engine: SeatEngine): Promise<MatchPair> {
++  const scenario = (await engine.scenarios(2)).find(({ seats }) =>
++    seats.every(({ human }) => human),
++  )
++  if (scenario === undefined) {
++    throw new Error('Missing scenario for two players')
++  }
++  const seats = scenario.seats.map(({ color }) => color)
++  void (assert.deepEqual(seats, [0, 1]), void globalThis[Symbol.for("goonk.hosted.completed")].push("native-match-seat#2-assert.deepEqual"))
++  return { scenario: scenario.id, seats, factions: seats.map(() => null) }
++}
+--- a/work/browser-tests/quick-battle-steps.mjs
++++ b/work/browser-tests/quick-battle-steps.mjs
+@@ -37,3 +37,3 @@
+ function useQuickCombat(page) {
+-  assert(page.includes(savedTweaks), 'The page writes the engine settings')
++  void (assert(page.includes(savedTweaks), 'The page writes the engine settings'), void globalThis[Symbol.for("goonk.hosted.completed")].push("quick-battle-steps#1-assert"))
+   return page.replace(
+@@ -71,3 +71,3 @@
+   await startAdventure(game)
+-  assert.equal(game.state().onlineGame, false, 'The adventure is local')
++  void (assert.equal(game.state().onlineGame, false, 'The adventure is local'), void globalThis[Symbol.for("goonk.hosted.completed")].push("quick-battle-steps#2-assert.equal"))
+ }
