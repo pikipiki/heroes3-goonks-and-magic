@@ -1,5 +1,27 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08 et P09, références de lisibilité des témoins
+
+Le rejeu WoG 53266419544 donne 64 comparaisons sans écart, avec
+64 paires d’empreintes identiques. Son bilan isolé ne couvre pas les
+autres témoins. G2 confirme que seul WoG a changé depuis b5d47bad7.
+Associer les preuves du rejeu 53266019253 puis celles de Pages.
+
+Le précontrôle 53266420638 a validé 981 tests Node, zéro échec.
+Juste avant interruption, la tâche suites a demandé deux baisses.
+Le recomptage local de readabilityProblems confirme six retours
+d’objets dans battle-action-proof-scenarios et aucun retour complexe
+dans remaining-g2-actions. Réduire les deux références de 7 à 6 et
+de 1 à 0. Aucun autre changement de code ni de seuil.
+
+Refaire le précontrôle puis la qualification sur ce commit. Les 140
+conversions restent hors main. G0 laisse 386 fichiers actifs à migrer
+et 1 063 originaux intacts. Conserver les cinq ports suivants à part.
+Les trois brouillons WoG suivants ne passent pas le lint Playwright
+avec une déclaration locale de l’état. Le brouillon Karmic avec gardes
+passe le contrôle de fidélité mais dépasse 80 lignes par fonction.
+Ne pas les intégrer tels quels. Tests navigateur sur GitHub seulement.
+
 ## 2 janvier 2027 — P08 et P09, rendu de l’emblème WoG
 
 Dans 53265076140 la confirmation des sorts passe. Le témoin WoG échoue
