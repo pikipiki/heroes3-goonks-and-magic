@@ -1,4 +1,4 @@
-import { ObjectBridgeError } from './object-bridge-error.mts'
+import { integer, ObjectBridgeError } from './object-bridge-error.mts'
 import type {
   ConvertedObject,
   TemplateFields,
@@ -26,21 +26,6 @@ const MAX_FIELD = 2147483647
 const PRIORITY_SCALE = 100
 const TILE_BITS = /^[01]{48}$/u
 const TERRAIN_BITS = /^[01]{9}$/u
-
-function integer(
-  value: number | undefined,
-  field: string,
-  minimum = 0,
-  maximum = MAX_FIELD,
-): number {
-  const valid = typeof value === 'number' && Number.isSafeInteger(value)
-  if (!valid || value < minimum || value > maximum) {
-    throw new ObjectBridgeError('INVALID_INTEGER', 'Invalid ' + field, {
-      value,
-    })
-  }
-  return value
-}
 
 function completeFields(fields: string[]): fields is TemplateFields {
   return fields.length === FIELD_COUNT
@@ -147,10 +132,15 @@ export function convertObjectTemplate(
     categoryText,
     priorityText,
   ] = parseFields(line)
-  const objectType = integer(Number(typeText), 'objectType')
-  const objectSubtype = integer(Number(subtypeText), 'objectSubtype')
-  const category = integer(Number(categoryText), 'category')
-  const priority = integer(Number(priorityText), 'priority')
+  const objectType = integer(Number(typeText), 'objectType', 0, MAX_FIELD)
+  const objectSubtype = integer(
+    Number(subtypeText),
+    'objectSubtype',
+    0,
+    MAX_FIELD,
+  )
+  const category = integer(Number(categoryText), 'category', 0, MAX_FIELD)
+  const priority = integer(Number(priorityText), 'priority', 0, MAX_FIELD)
   const source = templateSource(line, maskBytes)
   const mask = nativeMask(source, blocked, visitable)
   const allowedTerrains = TERRAIN_NAMES.filter(

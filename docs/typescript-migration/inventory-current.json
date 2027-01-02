@@ -12154,6 +12154,16 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
+  "tests/fixtures/era-gameplay/dwelling-table.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Lecture des deux colonnes de DwTable, 79 comparaisons."
+  },
+  "tests/fixtures/era-gameplay/dwelling-definition.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Compilation et gardes des demeures, 1 270 comparaisons de définitions et 57 de gardes."
+  },
   "tests/fixtures/era-gameplay/henchmen-math/test-math.cts": {
     "evidence": "Typage CommonJS strict et arbre exécutable identique. Le probe autonome garde ses 452 vérifications.",
     "owner": "test-fixtures",
@@ -12164,6 +12174,11 @@
     "evidence": "tests/fixtures/era-gameplay/henchmen-math/provenance.json donne la commande em++ et l’empreinte de cette sortie inchangée.",
     "owner": "test-fixtures",
     "role": "generated_reproducible"
+  },
+  "tests/fixtures/era-gameplay/template-catalog.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Catalogue de 677 modèles et rejets des identités invalides comparés à la référence."
   },
   "tests/fixtures/package-manager-proof/verify.mjs": {
     "evidence": "Generic historical npm fingerprint binding fixture; imported only by test proof/test binding checks.",
@@ -29651,6 +29666,11 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Erreurs des masques et du lecteur SND. Les 27 tests et 370 assertions restent identiques avec les archives TUM."
+  },
+  "tests/fixtures/era-gameplay/object-replacement.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Les 102 plans reproduisent les tirages et les mutations dans le même ordre."
   },
   "tests/fixtures/era-gameplay/object-template.mts": {
     "role": "active_test",

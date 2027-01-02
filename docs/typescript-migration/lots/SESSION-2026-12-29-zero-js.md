@@ -1,5 +1,27 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, demeures et remplacements ERA
+
+Le test des objets ne charge plus directement objects.mjs. Les imports
+dynamiques du catalogue et des gardes ont aussi basculé. Le symbole
+parseReplacementScript était importé sans appel dans ce test. Les deux
+autres consommateurs directs restent à traiter. Le relevé passe de 308
+à 307 couples. L’importeur historique conserve ses propres dépendances.
+
+79 comparaisons du lecteur, 1 270 du compilateur des demeures, 57 des
+gardes et 20 du catalogue de 677 modèles. Les 415 simulations sur les
+102 plans et les deux validations reproduisent les tirages, mutations
+et erreurs. Dix fichiers contrôlés en TypeScript strict. Les six modules
+mesurés atteignent 100 % sur les quatre mesures c8. Avec les archives
+TUM, 27 tests et 370 assertions identiques, aucun saut.
+
+Le brouillon complexe passe de 101 à 92 erreurs, dont trois TS7053 sur
+les statistiques des gardes à typer par identifiant. Le test JavaScript
+reste actif. Aucun candidat refusé intégré. 39 conversions, 347 fichiers
+dans le relais et 386 sur main 6eacc4de6. Les 1 063 originaux sont intacts.
+Poursuivre par extraits avec les contrats partagés et une validation du
+fichier entier et des consommateurs. Aucun renvoi des cas épuisés.
+
 ## 2 janvier 2027 — P08 et P09, contrats de couverture et masques ERA
 
 La reprise hors ligne des dix brouillons principaux OpenCode a reproduit

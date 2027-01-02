@@ -6,14 +6,16 @@ Quinze des seize remplacements font passer de 149 à 134 le nombre de cibles
 historiques identifiées par chemins littéraux. Les imports calculés examinés ajoutent
 trois autres cibles. Le contrôle complémentaire des commandes a repéré
 32 cibles supplémentaires. Au total, 157 consommateurs référencent
-169 modules historiques par 308 couples distincts. Deux couples ne concernent que
+169 modules historiques par 307 couples distincts. Deux couples ne concernent que
 des types. Ces compteurs recoupent les fichiers de G0 et ne s’ajoutent
 pas au nombre de conversions restantes.
 
 Le test des objets utilise maintenant `object-template.mts` pour les masques
 MSK. La classe `ObjectBridgeError` est partagée avec `bank-sounds.mts`.
-Les cinq fonctions de demeures et de remplacement encore importées depuis
-`objects.mjs` maintiennent le lien avec cette archive.
+La lecture des demeures, leur compilation, les gardes, le catalogue et
+les remplacements utilisent les contrats TypeScript. Le test ne charge
+plus directement `objects.mjs`. L’importeur historique utilise encore
+ce module sans modification des originaux.
 
 Les tests des artefacts 238, 253, 259 et 260 consomment maintenant
 `tests/fixtures/era-gameplay/artifact-bindings.mts`. Les autres imports
@@ -103,7 +105,7 @@ valeur sont comptés une seule fois.
 | `scripts/era-bridge/campaigns/native-compiler.mjs` | 4 | `tests/era-campaign-era3-calls.test.mts`, `tests/era-campaign-native-compiler.test.mts`, `tests/era-campaign-source-execution.test.mjs`, `tests/era-campaign-structured.test.mts` |
 | `work/browser-tests/native-save-json-proof.mjs` | 4 | `work/browser-tests/wog-four-lots-bounty.mjs`, `work/browser-tests/wog-four-lots-espionage.mjs`, `work/browser-tests/wog-four-lots-karmic.mts`, `work/browser-tests/wog-four-lots-mines.mts` |
 | `scripts/era-bridge/artifacts/original-retaliation157.mjs` | 3 | `scripts/era-bridge/compatibility/inventory.mjs`, `scripts/era-bridge/report-complete-source-scope.mjs`, `tests/era-original-retaliation157.test.mts` |
-| `scripts/era-bridge/objects/objects.mjs` | 3 | `scripts/era-bridge/compatibility/inventory.mjs`, `scripts/era-bridge/objects/bank-extras.mjs`, `tests/era-bridge-objects.test.mjs` |
+| `scripts/era-bridge/objects/objects.mjs` | 2 | `scripts/era-bridge/compatibility/inventory.mjs`, `scripts/era-bridge/objects/bank-extras.mjs` |
 | `scripts/era-bridge/objects/spell-catalog.mjs` | 3 | `scripts/build-creature-combat-profiles.mjs`, `scripts/import-ui-native-texts.mjs`, `tests/mithril-banks.test.mjs` (calculé) |
 | `work/browser-tests/construction-catalogue.mjs` | 3 | `tests/town-building-summary.test.mts`, `work/browser-tests/construction-menu-fixture.mts`, `work/browser-tests/construction-menu-fixture.types.mts` (type) |
 | `work/browser-tests/wog-advanced-core-cases.mjs` | 3 | `tests/era-campaign-era3-calls.test.mts`, `tests/era-campaign-skill-levels.test.mts`, `work/browser-tests/wog-henchmen-native-e2e.mjs` |

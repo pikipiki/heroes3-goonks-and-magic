@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {convertObjectTemplate} from './fixtures/era-gameplay/object-template.mts';
-import {parseDwellingTable,compileDwelling,parseReplacementScript,executeReplacementPlan,validateReplacementPlans} from '../scripts/era-bridge/objects/objects.mjs';
+import {parseDwellingTable} from './fixtures/era-gameplay/dwelling-table.mts';
+import {compileDwelling} from './fixtures/era-gameplay/dwelling-definition.mts';
+import {executeReplacementPlan,validateReplacementPlans} from './fixtures/era-gameplay/object-replacement.mts';
 const fixture=name=>JSON.parse(fs.readFileSync(new URL('./fixtures/tum/'+name,import.meta.url)));
 const line='TEST.def 001111111111111111111111111111111111111111111111 100000000000000000000000000000000000000000000000 111111111 011111111 17 101 0 1';
 test('H3 bit0 is native bottom-right; MSK crops preserved original cells',()=>{
@@ -39,13 +41,13 @@ test('replacer interpreter consumes RNG on wrong subtypes, checks bounds after d
 });
 test('probability85/76 fixtures remain unmodified until executable semantics are verified',()=>{const rows=fixture('bank-probabilities.json');assert.equal(rows.filter(x=>x.totalChance===85).length,6);assert.equal(rows.filter(x=>x.totalChance===76).length,1);});
 test('template catalog emits native merge patches only with explicit object identities',async()=>{
- const {compileTemplateCatalog}=await import('../scripts/era-bridge/objects/objects.mjs');const rows=fixture('templates.json');
+ const {compileTemplateCatalog}=await import('./fixtures/era-gameplay/template-catalog.mts');const rows=fixture('templates.json');
  const result=compileTemplateCatalog(rows,{resolveObject:(type,subtype)=>({group:`test:object${type}`,type:`subtype${subtype}`})});
  assert.equal(Object.values(result.definition).flatMap(g=>Object.values(g.types)).reduce((n,t)=>n+Object.keys(t.templates).length,0),677);
  assert.ok(result.assets.length>600);assert.throws(()=>compileTemplateCatalog(rows,{resolveObject:()=>null}),e=>e.code==='UNRESOLVED_OBJECT');
 });
 test('verified ERA dwelling guards independently check each slot level and growth',async()=>{
- const {eraDwellingGuards}=await import('../scripts/era-bridge/objects/objects.mjs');const row={creatureIds:[1,2,3,4]};
+ const {eraDwellingGuards}=await import('./fixtures/era-gameplay/dwelling-definition.mts');const row={creatureIds:[1,2,3,4]};
  const stats={1:{level:4,growth:10},2:{level:5,growth:3},3:{level:7,growth:1},4:{level:8,growth:0}};
  assert.deepEqual(eraDwellingGuards(row,{resolveStats:id=>stats[id],levelBase:1}),[{creatureId:2,amount:9},{creatureId:3,amount:3}]);
  assert.deepEqual(eraDwellingGuards(row,{resolveStats:id=>({...stats[id],level:stats[id].level-1}),levelBase:0}),[{creatureId:2,amount:9},{creatureId:3,amount:3}]);
