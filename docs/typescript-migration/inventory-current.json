@@ -29415,5 +29415,100 @@
     "role": "active_test",
     "owner": "test-fixtures",
     "evidence": "Validation des rapports et des références de l’inventaire de compatibilité."
+  },
+  "tests/era-mithril-dwelling-levels.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-mithril-dwelling-levels.test.mts."
+  },
+  "tests/era-mithril-dwelling-levels.test.mts": {
+    "role": "active_test",
+    "owner": "native",
+    "javascriptPredecessor": "tests/era-mithril-dwelling-levels.test.mjs",
+    "evidence": "Contrôle Node du mithril avec 162 assertions avant ajout des références. Contrôle du scénario extrait sur la source exacte.",
+    "guardedReplay": {
+      "originalSha256": "a255a9091de2ff695b4d4d82e56ef9626c208860133d62d96c2032e9f7d23e8b",
+      "candidateSha256": "45572ec4ac99e55e14134d98d386aa1d806e035d5b6cec29a6b30b1fd3f5769f",
+      "tests": 1,
+      "assertionTraceSha256": "e4c29d03830078439a312c208698dd5af03ef0ebdc7034999c377e141693dd32"
+    }
+  },
+  "tests/era-mithril-live-levels.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-mithril-live-levels.test.mts."
+  },
+  "tests/era-mithril-live-levels.test.mts": {
+    "role": "active_test",
+    "owner": "native",
+    "javascriptPredecessor": "tests/era-mithril-live-levels.test.mjs",
+    "evidence": "Contrôle Node du mithril avec 152 assertions avant ajout des références. Contrôle du scénario extrait sur la source exacte.",
+    "guardedReplay": {
+      "originalSha256": "5116f7031c1fbc4dd9029bf515c866927721bd54e824c409c2cc3f3602073f76",
+      "candidateSha256": "a3f0a1be728eef127031f0fe4d717043e8554f5aa855ca6662656c1f009b4d62",
+      "tests": 2,
+      "assertionTraceSha256": "ec5928245083e6a71665ac8e6f1b6afea345a254547564b964b64f2e5ef0bf3f"
+    }
+  },
+  "tests/era-mithril-replacement.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-mithril-replacement.test.mts."
+  },
+  "tests/era-mithril-replacement.test.mts": {
+    "role": "active_test",
+    "owner": "native",
+    "javascriptPredecessor": "tests/era-mithril-replacement.test.mjs",
+    "evidence": "Contrôle Node du mithril avec 216 assertions avant ajout des références. Contrôle du scénario extrait sur la source exacte.",
+    "guardedReplay": {
+      "originalSha256": "eaef43cb8d81975ed2df587044e2670c4c9f526b9b5bf1273ac4dfc232cce2bd",
+      "candidateSha256": "19a62d05f4dcc81aca1d15b183a4a2616989b980a1f4a57a479c38ae9ae6dc0b",
+      "tests": 2,
+      "assertionTraceSha256": "986eb658e5822902330114b5477fa0b4f0ad19770c5bc7f978263d33db515b8e"
+    }
+  },
+  "tests/era-mithril-site-tiles.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-mithril-site-tiles.test.mts."
+  },
+  "tests/era-mithril-site-tiles.test.mts": {
+    "role": "active_test",
+    "owner": "native",
+    "javascriptPredecessor": "tests/era-mithril-site-tiles.test.mjs",
+    "evidence": "Contrôle Node du mithril avec 241 assertions avant ajout des références. Contrôle du scénario extrait sur la source exacte.",
+    "guardedReplay": {
+      "originalSha256": "598542e244f6006614f956bfe40b278169d25ea5c3902133017aa1ed72168dea",
+      "candidateSha256": "3da1fb8968f9849caaa784ecf1e302b452f86b00ee262f0e9f4a8c638a285392",
+      "tests": 2,
+      "assertionTraceSha256": "f4e4a24b530f6526946bc97b45aae5b2f9ccdcc1644528b6a8c111a5e2c705c1"
+    }
+  },
+  "tests/era-mithril-weekly.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-mithril-weekly.test.mts."
+  },
+  "tests/era-mithril-weekly.test.mts": {
+    "role": "active_test",
+    "owner": "native",
+    "javascriptPredecessor": "tests/era-mithril-weekly.test.mjs",
+    "evidence": "Contrôle Node du mithril avec 214 assertions avant ajout des références. Contrôle du scénario extrait sur la source exacte.",
+    "guardedReplay": {
+      "originalSha256": "4688ecc67bbbaa21b662850c526c3e15c901f83edd1bc27420f82f39caaa1bf4",
+      "candidateSha256": "d6e13f6eec402359b5246e9d88f1572d59ef5a2fa9bdc09f8d07cd962895010c",
+      "tests": 2,
+      "assertionTraceSha256": "98c4261933d0f101ad0377c9323c4c2af27f624df631894ea5499a94a73cbe10"
+    }
+  },
+  "tests/quality/node-mithril-fixtures.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Contrats de prix des créatures et des sites du mithril."
+  },
+  "tests/quality/node-mithril-reward-fixtures.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Contrats des remplacements et des récompenses hebdomadaires de mithril."
   }
 }

@@ -1,5 +1,23 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08 et P09, prix et récompenses du mithril
+
+Les cinq suites du mithril portent le lot à 109 conversions reconnues depuis
+394fa3f15. G0 laisse 417 fichiers dont 323 tests, 50 outils, 34 sources et
+10 prototypes. Les 1 063 originaux gelés restent intacts.
+
+Les deux versions ont réussi neuf tests avec les mêmes 1 040 appels
+d’assertion dans le même ordre, contrôles des références historiques inclus.
+Le contrôle du moulin rejette une inversion des lectures de stock et un
+changement de multiplicateur. Les 43 tests Node et 26 tests Vitest ciblés
+passent, ainsi que TypeScript strict des outils et de la qualité, le lint,
+le formatage, les commentaires et la vérification des modules navigateur.
+
+Poursuivre la bannière sur une branche isolée. La référence JavaScript du
+parcours companion-banner a réussi sur GitHub Actions (53235168534).
+Comparer le candidat et mesurer ses assertions sur Actions uniquement.
+La qualification et la publication du lot groupé restent à faire.
+
 ## 2 janvier 2027 — P08 et P09, inventaire et préparation de la bannière
 
 Le lot sur 394fa3f15 compte 104 conversions reconnues. G0 laisse 422 fichiers

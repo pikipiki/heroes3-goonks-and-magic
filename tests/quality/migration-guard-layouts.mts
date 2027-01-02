@@ -42,6 +42,61 @@ export function campaignReadLayout(
 
 const MAP_CONTROLS = new Map([
   [
+    'tests/era-mithril-replacement.test.mts',
+    {
+      digest:
+        'eaef43cb8d81975ed2df587044e2670c4c9f526b9b5bf1273ac4dfc232cce2bd',
+      start: 22,
+      count: 10,
+      call: 'checkReplacement(p, verifyReport)',
+      loop: undefined,
+    },
+  ],
+  [
+    'tests/era-mithril-weekly.test.mts',
+    {
+      digest:
+        '4688ecc67bbbaa21b662850c526c3e15c901f83edd1bc27420f82f39caaa1bf4',
+      start: 25,
+      count: 9,
+      call: 'checkWeekly(d)',
+      loop: 34,
+    },
+  ],
+  [
+    'tests/era-mithril-site-tiles.test.mts',
+    {
+      digest:
+        '598542e244f6006614f956bfe40b278169d25ea5c3902133017aa1ed72168dea',
+      start: 24,
+      count: 8,
+      call: 'checkSiteRewards(p)',
+      loop: undefined,
+    },
+  ],
+  [
+    'tests/era-mithril-dwelling-levels.test.mts',
+    {
+      digest:
+        'a255a9091de2ff695b4d4d82e56ef9626c208860133d62d96c2032e9f7d23e8b',
+      start: 29,
+      count: 6,
+      call: 'checkDwellingLevels(proof)',
+      loop: undefined,
+    },
+  ],
+  [
+    'tests/era-mithril-live-levels.test.mts',
+    {
+      digest:
+        '5116f7031c1fbc4dd9029bf515c866927721bd54e824c409c2cc3f3602073f76',
+      start: 30,
+      count: 6,
+      call: 'checkLiveLevels(p)',
+      loop: undefined,
+    },
+  ],
+  [
     'tests/era-map-grounded-fliers.test.mts',
     {
       digest:
@@ -141,7 +196,15 @@ const MAP_CONTROLS = new Map([
     },
   ],
 ])
-const INDEX_STEP = 'i++)'
+const INDEX_STEP = /(?:i\+\+|\+\+week)\)/u
+
+const WEEKLY_COMPARISON =
+  'assert.deepEqual(windmill.upgraded[week],windmill.baseline[week].map'
+const WEEKLY_READS = [
+  'const upgraded=windmill.upgraded[week];',
+  'const baseline=windmill.baseline[week];',
+  'assert.deepEqual(upgraded,baseline.map',
+].join('\n')
 
 function mapLayout(source: string, target: string, candidate: string): string {
   const controls = MAP_CONTROLS.get(target)
@@ -160,12 +223,14 @@ function mapLayout(source: string, target: string, candidate: string): string {
       return line
     }
 
-    return line.replace(INDEX_STEP, INDEX_STEP + '{') + '}'
+    const block = line.replace(INDEX_STEP, '$&{') + '}'
+
+    return block.replace(WEEKLY_COMPARISON, WEEKLY_READS)
   })
 
   const body = lines.splice(start, count, call + ';')
-  const parameter = call.replace('(p)', '(proof)')
-  const statements = body.map((line) => line.replaceAll(/\bp\./gu, 'proof.'))
+  const parameter = call.replace(/^([^(]+)\([pd]\b/u, '$1(proof')
+  const statements = body.map((line) => line.replaceAll(/\b[pd]\./gu, 'proof.'))
   lines.push('function ' + parameter + ' {', ...statements, '}')
 
   return lines.join('\n')

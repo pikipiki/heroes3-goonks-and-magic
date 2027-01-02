@@ -1,3 +1,5 @@
+import { MITHRIL_REWARDS } from './node-mithril-reward-fixtures.mts'
+import { MITHRIL_FIXTURES } from './node-mithril-fixtures.mts'
 import { LEVEL_ARTIFACT_FIXTURES } from './node-level-artifact-fixtures.mts'
 import { MAP_RULE_FIXTURES } from './node-map-rule-fixtures.mts'
 import { MAP_SCENARIOS } from './node-map-scenario-fixtures.mts'
@@ -145,6 +147,8 @@ export const MAP_FIXTURES = {
   ...MAP_SCENARIOS,
   ...MAP_RULE_FIXTURES,
   ...LEVEL_ARTIFACT_FIXTURES,
+  ...MITHRIL_FIXTURES,
+  ...MITHRIL_REWARDS,
   fortlessProof: FORT_PROOF,
   extraDwellings: EXTRA_DWELLINGS,
 }

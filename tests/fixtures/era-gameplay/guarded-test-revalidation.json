@@ -231,5 +231,57 @@
       "strict.default": 76,
       "strict.deepEqual": 17
     }
+  },
+  "tests/era-mithril-dwelling-levels.test.mjs": {
+    "sourceSha256": "a255a9091de2ff695b4d4d82e56ef9626c208860133d62d96c2032e9f7d23e8b",
+    "targetSha256": "45572ec4ac99e55e14134d98d386aa1d806e035d5b6cec29a6b30b1fd3f5769f",
+    "tests": 1,
+    "assertions": {
+      "strict.equal": 76,
+      "strict.default": 48,
+      "strict.deepEqual": 37,
+      "strict.match": 1
+    }
+  },
+  "tests/era-mithril-live-levels.test.mjs": {
+    "sourceSha256": "5116f7031c1fbc4dd9029bf515c866927721bd54e824c409c2cc3f3602073f76",
+    "targetSha256": "a3f0a1be728eef127031f0fe4d717043e8554f5aa855ca6662656c1f009b4d62",
+    "tests": 2,
+    "assertions": {
+      "strict.equal": 74,
+      "strict.default": 44,
+      "strict.deepEqual": 34
+    }
+  },
+  "tests/era-mithril-replacement.test.mjs": {
+    "sourceSha256": "eaef43cb8d81975ed2df587044e2670c4c9f526b9b5bf1273ac4dfc232cce2bd",
+    "targetSha256": "19a62d05f4dcc81aca1d15b183a4a2616989b980a1f4a57a479c38ae9ae6dc0b",
+    "tests": 2,
+    "assertions": {
+      "strict.equal": 117,
+      "strict.default": 81,
+      "strict.deepEqual": 18
+    }
+  },
+  "tests/era-mithril-site-tiles.test.mjs": {
+    "sourceSha256": "598542e244f6006614f956bfe40b278169d25ea5c3902133017aa1ed72168dea",
+    "targetSha256": "3da1fb8968f9849caaa784ecf1e302b452f86b00ee262f0e9f4a8c638a285392",
+    "tests": 2,
+    "assertions": {
+      "strict.equal": 197,
+      "strict.default": 25,
+      "strict.deepEqual": 18,
+      "strict.notEqual": 1
+    }
+  },
+  "tests/era-mithril-weekly.test.mjs": {
+    "sourceSha256": "4688ecc67bbbaa21b662850c526c3e15c901f83edd1bc27420f82f39caaa1bf4",
+    "targetSha256": "d6e13f6eec402359b5246e9d88f1572d59ef5a2fa9bdc09f8d07cd962895010c",
+    "tests": 2,
+    "assertions": {
+      "strict.equal": 91,
+      "strict.default": 100,
+      "strict.deepEqual": 23
+    }
   }
 }

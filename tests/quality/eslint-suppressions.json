@@ -2303,7 +2303,7 @@
       "count": 12
     }
   },
-  "tests/era-mithril-dwelling-levels.test.mjs": {
+  "tests/era-mithril-dwelling-levels.test.mts": {
     "id-length": {
       "count": 9
     }
@@ -2313,7 +2313,7 @@
       "count": 2
     }
   },
-  "tests/era-mithril-live-levels.test.mjs": {
+  "tests/era-mithril-live-levels.test.mts": {
     "id-length": {
       "count": 8
     }
@@ -2333,12 +2333,12 @@
       "count": 2
     }
   },
-  "tests/era-mithril-replacement.test.mjs": {
+  "tests/era-mithril-replacement.test.mts": {
     "id-length": {
       "count": 14
     }
   },
-  "tests/era-mithril-site-tiles.test.mjs": {
+  "tests/era-mithril-site-tiles.test.mts": {
     "id-length": {
       "count": 19
     }
@@ -2348,7 +2348,7 @@
       "count": 5
     }
   },
-  "tests/era-mithril-weekly.test.mjs": {
+  "tests/era-mithril-weekly.test.mts": {
     "id-length": {
       "count": 15
     }

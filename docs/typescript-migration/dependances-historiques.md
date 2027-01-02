@@ -242,8 +242,8 @@ valeur sont comptés une seule fois.
 | `work/browser-tests/wog-map-level-artifact-visit-cases.mjs` | 1 | `work/browser-tests/wog-henchmen-native-e2e.mjs` |
 | `work/browser-tests/wog-map-monthly-visits-cases.mjs` | 1 | `tests/era-map-monthly-visits.test.mjs` |
 | `work/browser-tests/wog-map-no-shooting-cases.mjs` | 1 | `work/browser-tests/wog-henchmen-native-e2e.mjs` |
-| `work/browser-tests/wog-mithril-dwelling-levels-cases.mjs` | 1 | `tests/era-mithril-dwelling-levels.test.mjs` |
-| `work/browser-tests/wog-mithril-live-levels-cases.mjs` | 1 | `tests/era-mithril-live-levels.test.mjs` |
+| `work/browser-tests/wog-mithril-dwelling-levels-cases.mjs` | 1 | `tests/era-mithril-dwelling-levels.test.mts` |
+| `work/browser-tests/wog-mithril-live-levels-cases.mjs` | 1 | `tests/era-mithril-live-levels.test.mts` |
 | `work/browser-tests/wog-mithril-source-option-cases.mjs` | 1 | `tests/era-mithril-source-options.test.mts` |
 | `work/browser-tests/wog-options-stability-e2e.mjs` | 1 | `tests/quality/quality-journeys.sh` (commande) |
 | `work/browser-tests/wog-rogue-ambush-cases.mjs` | 1 | `work/browser-tests/wog-henchmen-native-e2e.mjs` |

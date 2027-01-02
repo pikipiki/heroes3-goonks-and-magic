@@ -69,6 +69,36 @@ test.each([
 
 const MAP_SUITES = [
   [
+    'mithril-dwelling-levels',
+    'checkDwellingLevels(proof)',
+    'old.nativeSaveVersion, 918',
+    'old.nativeSaveVersion, 919',
+  ],
+  [
+    'mithril-live-levels',
+    'checkLiveLevels(p)',
+    'legacy.inputVersion, 925',
+    'legacy.inputVersion, 926',
+  ],
+  [
+    'mithril-replacement',
+    'checkReplacement(p, verifyReport)',
+    's.nativeSaveVersion, 924',
+    's.nativeSaveVersion, 925',
+  ],
+  [
+    'mithril-site-tiles',
+    'checkSiteRewards(p)',
+    'markerAfterPurchase, 2',
+    'markerAfterPurchase, 3',
+  ],
+  [
+    'mithril-weekly',
+    'checkWeekly(d)',
+    'legacy.inputSaveVersion, 922',
+    'legacy.inputSaveVersion, 923',
+  ],
+  [
     'grounded-fliers',
     'checkFlightControls(proof)',
     'rejection.futureVersion, 917',
@@ -127,10 +157,11 @@ const MAP_SUITES = [
 test.each(MAP_SUITES)(
   'preserves save assertions and scenario order for %s',
   (name, call, expected, changed) => {
-    const filename = 'era-map-' + name + '.test.mts'
+    const suite = name.startsWith('mithril-') ? name : 'map-' + name
+    const filename = 'era-' + suite + '.test.mts'
     const target = 'tests/' + filename
     const source = new URL(
-      './fixtures/original-map-' + name + '.txt',
+      './fixtures/original-' + suite + '.txt',
       import.meta.url,
     )
     const output = new URL('../' + filename, import.meta.url)
@@ -155,3 +186,27 @@ test.each(MAP_SUITES)(
     ).toBeDefined()
   },
 )
+
+test('rejects reversed weekly stock reads and altered reward factors', () => {
+  const target = 'tests/era-mithril-weekly.test.mts'
+  const original = readFileSync(
+    new URL('./fixtures/original-mithril-weekly.txt', import.meta.url),
+    'utf8',
+  )
+  const migrated = readFileSync(
+    new URL('../era-mithril-weekly.test.mts', import.meta.url),
+    'utf8',
+  )
+  const first = 'const upgraded = windmill.upgraded[week]'
+  const second = 'const baseline = windmill.baseline[week]'
+  const reversed = migrated.replace(
+    first + '\n    ' + second,
+    second + '\n    ' + first,
+  )
+  const altered = migrated.replace('n * 2', 'n * 3')
+
+  expect(reversed).not.toBe(migrated)
+  expect(altered).not.toBe(migrated)
+  expect(guardedMigrationDifference(original, reversed, target)).toBeDefined()
+  expect(guardedMigrationDifference(original, altered, target)).toBeDefined()
+})
