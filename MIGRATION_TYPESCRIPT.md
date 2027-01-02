@@ -4,6 +4,23 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08, preuve du second pilote OpenCode
+
+Sur le candidat a7c8a4694, le témoin du commandant passe dans 53227553043.
+La mesure isolée 53228592387 a exécuté pour chaque version 16 observations,
+224 assertions Playwright et 34 Node dans le même ordre. Les 48 captures
+et les 24 comparaisons concordent avec la référence 53221447697, sans
+écart de pixels. La preuve enregistrée dans G0 fait reconnaître le
+renommage depuis 31e736713. Les signaux statiques et le périmètre passent.
+Aucun code de mesure sur cette branche. Le résultat est ciblé, G2 global
+et la qualification complète restent ouverts.
+
+Pilote à reprendre après publication du prérequis, avec celui de recrutement.
+La branche de migration 531ed312d garde 432 fichiers restants et 94 ports
+préparés. Aucun nouvel envoi de ces pilotes. Les deux réussites isolées ne
+suffisent pas à rouvrir les vagues. La référence du démarrage mobile
+53228943907 est en échec avant conversion, à diagnostiquer hors du taux.
+
 ## 2 janvier 2027 — P08, candidat OpenCode du commandant
 
 Branche isolée depuis 31e736713. Le premier envoi de six annotations

@@ -17373,10 +17373,16 @@
     }
   },
   "work/browser-tests/qualify-commander-states.mts": {
-    "evidence": "Parcours G2 commander-states. Vingt-quatre comparaisons de référence validées avant conversion, vérification du candidat sur GitHub Actions.",
+    "evidence": "G2 53227553043 et mesure 53228592387. 16 observations, 224 assertions Playwright et 34 Node par version, 24 comparaisons et 48 captures identiques.",
     "owner": "quality",
     "role": "active_test",
-    "javascriptPredecessor": "work/browser-tests/qualify-commander-states.mjs"
+    "javascriptPredecessor": "work/browser-tests/qualify-commander-states.mjs",
+    "guardedReplay": {
+      "originalSha256": "55cf4a915023323d3aeff01c25cbeb26d811b0dc74c91c3905952db3823f0657",
+      "candidateSha256": "f00d759fd53050e595d9fca541f44c9a26a5c1a05468f312a6bb1860a197d062",
+      "tests": 16,
+      "assertionTraceSha256": "165e1a3f91af9a8f7890945c137ef83ba99182a85e378ecc3b9382252a4c9fbf"
+    }
   },
   "work/browser-tests/qualify-guild-population.mts": {
     "evidence": "G2 via build:ui, 32 exécutions, 240 assertions Playwright et 34 Node. Les 48 PNG sont identiques avant et après conversion.",
