@@ -1,5 +1,28 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, preuve du démarrage assisté
+
+Le candidat 544404498 passe hosting-entry dans 53232338715 et la mesure
+isolée 53232439990. Les deux bilans globaux échouent au recensement des
+variantes sans preuve courante. Ce sont des contrôles ciblés uniquement.
+
+Chaque version passe huit cas, 48 assertions Playwright et 63 Node.
+Les huit PNG, rapports et empreintes des quatorze feuilles concordent.
+Les 83 vérifications hors téléchargements CSS gardent leur ordre. Les
+28 autres appels s’intercalent différemment entre réponses concurrentes.
+Chaque feuille distincte exige le succès HTTP puis son empreinte avant
+mise en cache. Les quatorze feuilles et les deux comptes de quatorze
+sont vérifiés. Les traces brutes ont donc des empreintes distinctes.
+
+- JavaScript `69c417abb806ce3aff7ba22fbd84e47bf6ca62d9c35dcd4bebca26157bf1fd21`
+- TypeScript `cd051a633ff83b57b39db36c965113b644accd9ac8fa9ab209bb4c2e12100c65`
+
+G0 porte la seconde empreinte. Les deux diagnostics de lisibilité sont
+reportés à total constant. Le renommage est reconnu depuis a39a1628e.
+N’intégrer le port qu’après ses prérequis. Ne jamais intégrer la branche
+de mesure. Le lot hors main conserve 94 ports et 432 restants. Reprendre
+les schémas de cartes sur la branche de migration. Ne pas relancer ce pilote.
+
 ## 2 janvier 2027 — P08, essai isolé de démarrage mobile
 
 Branche de mesure hors publication sur a39a1628e. La référence JavaScript

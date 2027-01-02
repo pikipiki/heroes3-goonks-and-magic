@@ -17412,10 +17412,16 @@
     "evidence": "G2 hosting-entry, contrôle des trois modules importés et des empreintes publiées."
   },
   "work/browser-tests/qualify-hosting-mobile.mts": {
-    "evidence": "Parcours G2 hosting-entry. Huit captures de référence validées avant conversion, vérification du candidat sur GitHub Actions.",
+    "evidence": "G2 53232338715 et mesure 53232439990. Huit cas, 48 assertions Playwright et 63 Node par version, rapports et huit captures identiques. Ordre de retour des 14 CSS variable. Empreinte de la trace brute TypeScript.",
     "owner": "quality",
     "role": "active_test",
-    "javascriptPredecessor": "work/browser-tests/qualify-hosting-mobile.mjs"
+    "javascriptPredecessor": "work/browser-tests/qualify-hosting-mobile.mjs",
+    "guardedReplay": {
+      "originalSha256": "badc14138e911499ec4323752a3f33444210b0c288bec6660f43daacb04176b4",
+      "candidateSha256": "b32b240a920ac5668b99d876e9d77e240d2d8274b349afdd26b1417789a09a4b",
+      "tests": 8,
+      "assertionTraceSha256": "cd051a633ff83b57b39db36c965113b644accd9ac8fa9ab209bb4c2e12100c65"
+    }
   },
   "work/browser-tests/qualify-sprite-outline.mts": {
     "evidence": "Chromium et WebKit, 4 cas et 57 assertions identiques avant et après. 8 PNG identiques octet pour octet.",
