@@ -817,7 +817,7 @@ try{
   await testCommanderAllSkills({boot, state, command, wait, page: () => page, report});
  }
  if (process.env.CASES === 'advanced-class-progression') {
-  const {testAdvancedClassProgression} = await import('./wog-advanced-class-progression-cases.mjs');
+  const {testAdvancedClassProgression} = await import('./wog-advanced-class-progression-cases.mts');
   await testAdvancedClassProgression({boot, state, command, wait, approachEnemy, page: () => page, report,
    save: async () => [...await readCompletedNativeSave(page, command, {tag: 961})]});
  }
@@ -832,26 +832,26 @@ try{
    save:async()=>[...await readCompletedNativeSave(page,command,{tag:965})]});
  }
  if (process.env.CASES === 'map-rule-selection' || process.env.CASES === 'advanced-artifact-sets') {
-  const {testMapRuleSelection,testArtifactSets} = await import('./wog-final-advanced-cases.mjs');
+  const {testMapRuleSelection,testArtifactSets} = await import('./wog-final-advanced-cases.mts');
   const test = process.env.CASES === 'map-rule-selection' ? testMapRuleSelection : testArtifactSets;
   await test({boot,sheet,state,command,wait,page:()=>page,report,output,
    save:async()=>[...await readCompletedNativeSave(page,command,{tag:964})]});
  }
  if (process.env.CASES === 'advanced-wizard-set') {
-  const {testWizardSetCast} = await import('./wog-final-advanced-cases.mjs');
+  const {testWizardSetCast} = await import('./wog-final-advanced-cases.mts');
   await testWizardSetCast({boot,state,command,wait,approachEnemy,page:()=>page,report});
  }
  if (process.env.CASES === 'advanced-class-artifacts') {
-  const {testClassSetEquipment} = await import('./wog-final-advanced-cases.mjs');
+  const {testClassSetEquipment} = await import('./wog-final-advanced-cases.mts');
   await testClassSetEquipment({boot,state,sheet,page:()=>page,report});
  }
  if (process.env.CASES === 'advanced-commander-career') {
-  const {testCommanderCareer} = await import('./wog-final-advanced-cases.mjs');
+  const {testCommanderCareer} = await import('./wog-final-advanced-cases.mts');
   await testCommanderCareer({boot,sheet,state,command,wait,approachEnemy,page:()=>page,report,output,
    save:async()=>[...await readCompletedNativeSave(page,command,{tag:967})]});
  }
  if (process.env.CASES === 'advanced-class-masteries') {
-  const {testAdvancedClassMasteries} = await import('./wog-advanced-class-progression-cases.mjs');
+  const {testAdvancedClassMasteries} = await import('./wog-advanced-class-progression-cases.mts');
   await testAdvancedClassMasteries({boot,state,command,wait,approachEnemy,page:()=>page,report,
    save:async()=>[...await readCompletedNativeSave(page,command,{tag:963})]});
  }
@@ -1057,7 +1057,7 @@ try{
   await testCommanderRecruitment({boot, sheet, state, command, wait, page: () => page, report});
  }
  if (process.env.CASES === 'commander-artifacts') {
-  const { testCommanderArtifacts } = await import('./wog-commander-artifacts-cases.mjs');
+  const { testCommanderArtifacts } = await import('./wog-commander-artifacts-cases.mts');
   await testCommanderArtifacts({boot, sheet, state, command, wait, page: () => page, report});
  }
  if (process.env.CASES === 'henchman-magic') {

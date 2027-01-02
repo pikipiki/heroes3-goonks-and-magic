@@ -2094,7 +2094,7 @@
   "work/browser-tests/wog-fangarm263-experience-native-e2e.mjs goonk/namedConditions": 1,
   "work/browser-tests/wog-fangarm263-experience-native-e2e.mjs goonk/namedSteps": 1,
   "work/browser-tests/wog-fangarm263-level-native-e2e.mjs goonk/namedConditions": 3,
-  "work/browser-tests/wog-final-advanced-cases.mjs no-implicit-coercion": 1,
+  "work/browser-tests/wog-final-advanced-cases.mts no-implicit-coercion": 1,
   "work/browser-tests/wog-fortress-native-e2e.mjs goonk/namedConditions": 2,
   "work/browser-tests/wog-fortress-native-e2e.mjs goonk/namedSteps": 2,
   "work/browser-tests/wog-fortress-native-e2e.mjs goonk/plainReturnedObjects": 2,

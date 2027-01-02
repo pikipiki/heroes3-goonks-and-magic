@@ -18204,10 +18204,17 @@
       "assertionTraceSha256": "e1ab1dfdf036a3f75aca82b14437d983361f96b72b598de3eeec73287dd9ae73"
     }
   },
-  "work/browser-tests/wog-advanced-class-progression-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:852 (import); work/browser-tests/wog-henchmen-native-e2e.mjs:886 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-advanced-class-progression-cases.mts": {
+    "evidence": "Chromium 53336398894, tâche(s) 165179131722. Rapports identiques et 14 assertions dans le même ordre.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-advanced-class-progression-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "887a5bd377f73459d652092540bd7ef2928097783efb6203062c2d17b8afe53a",
+      "candidateSha256": "33c2a51325153974812922255ea791c359e1b26cc1794473d0efdc8f89737c43",
+      "tests": 2,
+      "assertionTraceSha256": "8679fcc6fb99acdfe57344544a18e945ad7ce50ea2f4bf7b41016be2df263db1"
+    }
   },
   "work/browser-tests/wog-advanced-review.mjs": {
     "evidence": "work/browser-tests/wog-final-advanced-cases.mjs:8 (import); classification evidence, execution proof separate",
@@ -18248,10 +18255,17 @@
       "assertionTraceSha256": "ea290e1da7ab6e2db017cf2f7b1bae16db252d3301308add9964b39d40d83a90"
     }
   },
-  "work/browser-tests/wog-commander-artifacts-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:1092 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-commander-artifacts-cases.mts": {
+    "evidence": "Chromium avec graine 15 53337197700, tâche(s) 165181512649. Rapports identiques et 14 assertions dans le même ordre.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-commander-artifacts-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "a8bfd174089fbb75e59ee1918353c3e61f3a9cd13175547a54aee143a89bbae3",
+      "candidateSha256": "4d4ec0c6a234034377973790ca3fdd118f76519e5ca67b66eeb22e25510516e5",
+      "tests": 1,
+      "assertionTraceSha256": "3e5aec5c7e764fadbf31442127bcb0c00b745ceb9e9ed01ad445c60db034be7f"
+    }
   },
   "work/browser-tests/wog-commander-huts-cases.mts": {
     "evidence": "WoG sous Chromium, même moteur, rapport identique et 17 assertions Node dans le même ordre. Apprentissage du commandant dans quatre configurations.",
@@ -18366,10 +18380,17 @@
       "assertionTraceSha256": "01a4157f07ce3ce6f6334f37ae610dc4a5001ef0a42f51124a755878b0526acb"
     }
   },
-  "work/browser-tests/wog-final-advanced-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:867 (import); work/browser-tests/wog-henchmen-native-e2e.mjs:873 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-final-advanced-cases.mts": {
+    "evidence": "Chromium 53336398894, tâche(s) 165179131737, 165179131738. Rapports identiques et 25 assertions dans le même ordre.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-final-advanced-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "d6b181e0d00c2d48d0a104ba2936c722794cd2d10b312cef88b7bed71e2b02b5",
+      "candidateSha256": "6e8ef3d7cbb708703df11229c09c33d6a01e80a97c94edaa039e8f3bb14e0c67",
+      "tests": 5,
+      "assertionTraceSha256": "b2c04a8308eec8fdb622fb91b19c993ce8017ae891d0d5699b925662f348f247"
+    }
   },
   "work/browser-tests/wog-fireball-catapult-cases.mts": {
     "evidence": "WoG sous Chromium, même moteur, rapport identique et 5 assertions Node dans le même ordre. Catapulte, huit tirs puis sept après la première attaque.",
@@ -21356,6 +21377,12 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Trois tests de fidélité des règles de masquage et des attentes fixes."
+  },
+  "tests/quality/migration-class-priorities.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "native",
+    "evidence": "Préserve l’ordre des compétences et des profils de classe sur le scénario identifié par son empreinte. Les tests de migration-named-orders couvrent les priorités et les refus."
   },
   "tests/quality/migration-concealment.mts": {
     "role": "active_tool",

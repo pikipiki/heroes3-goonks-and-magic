@@ -1,5 +1,32 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, artefacts et progression des classes
+
+Le premier envoi de deux extraits de 265 et 1 502 caractères a suffi.
+DeepSeek a fourni les paramètres skill et destination. OpenCode a appliqué
+les annotations par lecture et édition pilotées. Le contrôle statique des
+deux fichiers est reproduit après édition. Sept extraits ciblés validés
+depuis le pilote Storybook, sans démonstration d’autonomie et sans
+réouverture des vagues. Progression des classes préparée localement.
+Ses contrats réutilisent PublishedMap et CareerScenario. Les 23 tests
+du préparateur couvrent ses 104 instructions, 50 branches et 6 fonctions.
+
+Chromium 53336398894, tâches 165179131722, 165179131737 et 165179131738.
+Sept scénarios identiques, 39 assertions. Le commandant 165179131742 a
+reproduit les 14 assertions mais le tirage extraAttack a divergé à
+l’octet 296. La mesure 53337197700, tâche 165181512649, fixe la graine
+à 15 des deux côtés et retrouve les mêmes 14 assertions et le rapport
+intégral à l’octet près. Aucune graine ajoutée au jeu ni au test publié.
+Garder les branches de diagnostic séparées de la qualification.
+
+47 renommages depuis 6eacc4de6. Restent 339 fichiers sur la branche,
+261 tests, 34 outils, 34 sources et 10 prototypes. Main reste à 386.
+Les 1 063 originaux sont intacts. Le préparateur local de ButtonControl
+élimine 39 diagnostics sur 13 des 77 brouillons DOM sans modifier leur
+code exécutable. Aucun de ces 13 ne passe encore TypeScript. Poursuivre
+les contrats de simulation du canevas et les gardes des contrôles
+facultatifs. Garder les aventures instables à part.
+
 ## 2 janvier 2027 — P08, magie et statistiques par extraits
 
 Les tâches Chromium 165168100506 et 165168100580 de 53333006275

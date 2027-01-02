@@ -1,14 +1,30 @@
+import { orderCodes } from '../../src/browser/engine/order-codes.mts'
 import assert from 'node:assert/strict'
+
+import type {
+  ArtifactHero,
+  ArtifactSelection,
+  ArtifactScenario,
+  ArtifactFrame,
+} from './wog-commander-cases.types.mts'
+
+declare const goonkMobileState: ArtifactFrame
 
 const weaponSlot = 3
 
-function rank(hero, skill) {
+function rank(hero: ArtifactHero, skill: string): number {
   const mastery = hero.skills.find((row) => row.name === skill)?.mastery
-  return ['Basic', 'Advanced', 'Expert'].indexOf(mastery) + 1
+  const ranks: readonly (string | undefined)[] = ['Basic', 'Advanced', 'Expert']
+
+  return ranks.indexOf(mastery) + 1
 }
 
-async function selectArtifact({ slot, command, wait }) {
-  await command(62, slot)
+async function selectArtifact({
+  slot,
+  command,
+  wait,
+}: ArtifactSelection): Promise<void> {
+  await command(orderCodes.pressArtifact, slot)
   await wait(
     () => goonkMobileState.heroWindow?.picked?.name === 'Axe of Smashing',
   )
@@ -22,12 +38,12 @@ export async function testCommanderArtifacts({
   wait,
   page,
   report,
-}) {
+}: ArtifactScenario): Promise<void> {
   for (const [enabled, expert] of [
     [0, false],
     [1, false],
     [1, true],
-  ]) {
+  ] satisfies [number, boolean][]) {
     await boot({
       enabled: false,
       adventureFixture: expert
@@ -44,10 +60,12 @@ export async function testCommanderArtifacts({
     assert(axe)
     await selectArtifact({ slot: axe.slot, command, wait })
     const held = (await state()).heroWindow
-    assert.equal(
-      held.slots.find((item) => item.slot === weaponSlot).allowed,
-      Boolean(enabled),
-    )
+    const heldWeapon = held.slots.find((item) => item.slot === weaponSlot)
+    if (heldWeapon === undefined) {
+      throw new Error('Missing weapon slot')
+    }
+
+    assert.equal(heldWeapon.allowed, Boolean(enabled))
     if (!enabled) {
       report.scenarios.push({ enabled: false, heroCanEquip: false })
       await page().close()
@@ -60,21 +78,27 @@ export async function testCommanderArtifacts({
     const learned = axe.description.match(/\+1 rank in (.+?) for the hero/i)
     assert(roll && learned, axe.description)
     const skill = learned[1]
+    if (skill === undefined) {
+      throw new Error('Missing hero skill')
+    }
+
     const expectedAttack = before.primarySkills[0] + 5 + Number(roll[1])
-    await command(62, weaponSlot)
+    await command(orderCodes.pressArtifact, weaponSlot)
     await wait(
       (expected) => goonkMobileState.heroWindow?.primarySkills[0] === expected,
       expectedAttack,
     )
     const wearing = (await state()).heroWindow
-    assert.equal(
-      wearing.slots.find((item) => item.slot === weaponSlot).name,
-      'Axe of Smashing',
-    )
+    const wearingWeapon = wearing.slots.find((item) => item.slot === weaponSlot)
+    if (wearingWeapon === undefined) {
+      throw new Error('Missing weapon slot')
+    }
+
+    assert.equal(wearingWeapon.name, 'Axe of Smashing')
     assert.equal(rank(wearing, skill), rank(before, skill) + 1)
 
     await selectArtifact({ slot: weaponSlot, command, wait })
-    await command(62, axe.slot)
+    await command(orderCodes.pressArtifact, axe.slot)
     await wait(
       (expected) => goonkMobileState.heroWindow?.primarySkills[0] === expected,
       before.primarySkills[0],

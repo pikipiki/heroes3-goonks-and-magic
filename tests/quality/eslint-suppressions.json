@@ -6604,7 +6604,7 @@
       "count": 1
     }
   },
-  "work/browser-tests/wog-advanced-class-progression-cases.mjs": {
+  "work/browser-tests/wog-advanced-class-progression-cases.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 3
     },
@@ -8361,7 +8361,7 @@
       "count": 2
     }
   },
-  "work/browser-tests/wog-final-advanced-cases.mjs": {
+  "work/browser-tests/wog-final-advanced-cases.mts": {
     "goonk/no-fixed-test-wait": {
       "count": 1
     },

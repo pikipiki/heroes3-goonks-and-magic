@@ -1,3 +1,4 @@
+import { orderCodes } from '../../src/browser/engine/order-codes.mts'
 import assert from 'node:assert/strict'
 import {
   captureDetails,
@@ -7,17 +8,29 @@ import {
   reviewCommanderChoice,
 } from './wog-advanced-review.mjs'
 
-async function closeHero({ command, wait }) {
-  await command(63)
+import type {
+  AdvancedFrame,
+  EquipmentScenario,
+  SetScenario,
+  CareerScenario,
+  WizardScenario,
+} from './wog-final-advanced-cases.types.mts'
+
+declare const goonkMobileState: AdvancedFrame
+
+async function closeHero({ command, wait }: SetScenario): Promise<void> {
+  await command(orderCodes.closeHero)
   await wait(() => goonkMobileState.mode === 'map')
 }
 
-export async function testMapRuleSelection(context) {
+export async function testMapRuleSelection(
+  context: SetScenario,
+): Promise<void> {
   const { boot, page, report, save, sheet } = context
   for (const [mode, expectedLevel] of [
     [4, 5],
     [5, 1],
-  ]) {
+  ] satisfies [number, number][]) {
     await boot({
       enabled: false,
       adventureChoices: [
@@ -39,7 +52,7 @@ export async function testMapRuleSelection(context) {
   }
 }
 
-export async function testArtifactSets(context) {
+export async function testArtifactSets(context: SetScenario): Promise<void> {
   const { boot, page, report, sheet, command, state, wait, save, output } =
     context
   const values = []
@@ -59,12 +72,17 @@ export async function testArtifactSets(context) {
     if (active) {
       const boots = (await state()).equipment.find((item) => item.slot === 8)
       assert(boots)
-      const move = async (origin, destination) => {
-        await command(62, origin)
+
+      const move = async (
+        origin: number,
+        destination: number,
+      ): Promise<void> => {
+        await command(orderCodes.pressArtifact, origin)
         await wait(() => !!goonkMobileState.heroWindow?.picked)
-        await command(62, destination)
+        await command(orderCodes.pressArtifact, destination)
         await wait(() => !goonkMobileState.heroWindow?.picked)
       }
+
       await move(boots.slot, 19)
       assert.deepEqual(
         (await state()).heroWindow.primarySkills,
@@ -74,6 +92,7 @@ export async function testArtifactSets(context) {
         await reviewArtifactSets(page(), output)
       } else if (detailBaseline)
         await captureDetails(page(), output, 'artifact-sets')
+
       await move(19, boots.slot)
       assert.deepEqual((await state()).heroWindow.primarySkills, fullSet)
       await closeHero(context)
@@ -82,8 +101,14 @@ export async function testArtifactSets(context) {
       await boot({ save: checkpoint, artifactLanguage: detailLanguage })
       assert.deepEqual((await sheet()).primarySkills, fullSet)
     }
+
     await page().close()
   }
+
+  if (values[0] === undefined) {
+    throw new Error('Missing values[0]')
+  }
+
   assert.deepEqual(
     values[1],
     values[0].map((point) => point + 7),
@@ -95,7 +120,9 @@ export async function testArtifactSets(context) {
   })
 }
 
-export async function testCommanderCareer(context) {
+export async function testCommanderCareer(
+  context: CareerScenario,
+): Promise<void> {
   const {
     boot,
     page,
@@ -121,13 +148,13 @@ export async function testCommanderCareer(context) {
   })
   await approachEnemy()
   await wait(() => goonkMobileState.mode === 'battle')
-  await command(15)
+  await command(orderCodes.endBattleOpening)
   await wait(() => goonkMobileState.canAct)
   const first = await state()
   assert(first.activeUnit?.commander, first.activeUnit?.name)
   const guard = first.battleUnits.find((unit) => unit.enemy)
   assert(guard)
-  await command(14, 4, guard.occupied[0])
+  await command(orderCodes.aimSpell, 4, guard.occupied[0])
   await wait(() => goonkMobileState.mode === 'dialog')
   for (let dialogs = 0; dialogs < 8; ++dialogs) {
     const snapshot = await state()
@@ -143,22 +170,26 @@ export async function testCommanderCareer(context) {
       await reviewCommanderChoice(page(), output)
       break
     }
+
     if (snapshot.dialogKind === 'commander-level-up') {
       const skill = snapshot.dialogPresentation.choices.find(
         (choice) => choice.selectable && Number.isInteger(choice.skillId),
       )
-      if (skill) await command(96, skill.skillId)
+      if (skill) await command(orderCodes.selectCommanderSkill, skill.skillId)
     }
-    await command(1)
+
+    await command(orderCodes.confirm)
     await page().waitForTimeout(300)
   }
+
   await wait(() => goonkMobileState.mode === 'map')
   const checkpoint = await save()
   for (const reloaded of [false, true]) {
     if (reloaded)
       await boot({ save: checkpoint, artifactLanguage: detailLanguage })
+
     await sheet()
-    await command(85)
+    await command(orderCodes.openCommander)
     await wait(() => goonkMobileState.dialogKind === 'commander')
     assert.match(
       (await state()).dialogPresentation.unit.name,
@@ -166,6 +197,7 @@ export async function testCommanderCareer(context) {
     )
     await page().close()
   }
+
   report.scenarios.push({ commander: 'Fighter', survivedReload: true })
 }
 
@@ -175,7 +207,7 @@ export async function testClassSetEquipment({
   report,
   sheet,
   state,
-}) {
+}: EquipmentScenario): Promise<void> {
   const statistics = []
   for (const active of [0, 1]) {
     await boot({
@@ -196,8 +228,14 @@ export async function testClassSetEquipment({
       'Boots of Quicksand',
     ])
       assert(equipment.includes(item), equipment.join(', '))
+
     await page().close()
   }
+
+  if (statistics[0] === undefined) {
+    throw new Error('Missing statistics[0]')
+  }
+
   assert.deepEqual(
     statistics[1],
     statistics[0].map((points) => points + 3),
@@ -205,7 +243,9 @@ export async function testClassSetEquipment({
   report.scenarios.push({ classSet: 'Warrior', primarySkills: statistics })
 }
 
-export async function testWizardSetCast(context) {
+export async function testWizardSetCast(
+  context: WizardScenario,
+): Promise<void> {
   const { boot, page, report, command, wait, state, approachEnemy } = context
   await boot({
     enabled: false,
@@ -221,28 +261,41 @@ export async function testWizardSetCast(context) {
   })
   await approachEnemy()
   await wait(() => goonkMobileState.mode === 'battle')
-  await command(15)
+  await command(orderCodes.endBattleOpening)
   await wait(() => goonkMobileState.canAct && goonkMobileState.heroCanCast)
   const initialRound = (await state()).round
   for (const attempt of [1, 2]) {
     const before = (await state()).battleUnits.find((unit) => unit.enemy)
-    await command(14, 0)
+    if (before === undefined) {
+      throw new Error('Missing before')
+    }
+
+    await command(orderCodes.aimSpell, 0)
     await wait(() => goonkMobileState.mode === 'spellbook')
     await page().locator('[data-spell="15"]').tap()
     await page().locator('[data-cast-spell]').tap()
     await wait(() => goonkMobileState.selectedSpellId === 15)
-    await command(14, 3, before.occupied[0])
+    await command(orderCodes.aimSpell, 3, before.occupied[0])
     await wait(
-      ({ stackId, count }) =>
-        goonkMobileState.canAct &&
-        goonkMobileState.battleUnits?.find((unit) => unit.stackId === stackId)
-          ?.count < count,
+      ({ stackId, count }) => {
+        const ready = goonkMobileState.canAct
+        if (!ready) {
+          return ready
+        }
+
+        const remaining = goonkMobileState.battleUnits?.find(
+          (unit) => unit.stackId === stackId,
+        )?.count
+
+        return remaining !== undefined && remaining < count
+      },
       { stackId: before.stackId, count: before.count },
     )
     const after = await state()
     assert.equal(after.round, initialRound)
     assert.equal(after.heroSpellCastLimitReached, attempt === 2)
   }
+
   report.scenarios.push({ wizardSet: 'two casts in one round' })
   await page().close()
 }
