@@ -4,6 +4,24 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, contrats du menu et du combat stratégique
+
+Sur 0163c0da4, le précontrôle 53262579549 a validé les suites avec
+981 tests Node réussis et 55 ignorés. Attendre la couverture complète.
+La comparaison G2 53262660155 a révélé deux attentes périmées sur la
+référence publiée 394fa3f15. Le titre exact du dialogue dépend de la
+langue, selon les deux catalogues. Les deux commandes de caméra portent
+six arguments, confirmés par mobile-native-controls.dom.test.mts et la
+trace du moteur. Vérifier les six valeurs dans leur ordre à chaque étape.
+Le code du jeu et les seuils restent identiques. Vérifications ciblées
+TypeScript strict et syntaxe Node réussies. Rejouer les témoins sur
+GitHub puis vérifier le précontrôle et la qualification sur le même SHA
+avant Pages et Safari à distance. Les 140 ports restent hors main,
+386 fichiers actifs à migrer et 1 063 originaux préservés.
+Les brouillons des deux scénarios WoG de butin et de combat karmique
+passent le contrôle TypeScript isolé et celui de l’arbre exécutable.
+Les réserver au lot suivant avec la preuve de parcours à obtenir.
+
 ## 2 janvier 2027 — P08 et P09, mesure du scénario WoG et dette réduite
 
 Le précontrôle 53260849964 sur 49b104974 a validé 981 tests Node avec

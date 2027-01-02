@@ -196,6 +196,7 @@ async function sample(page, source, locale) {
     await page.goto(origin + '/coverage?mobile=1')
     const images = await modes[theme](page, boundary, () => capture(page), {
       focusedLists,
+      locale,
       menuState: focusedMenu
         ? menuTargets.get(`${locale}-${page.viewportSize().width}`)
         : undefined,

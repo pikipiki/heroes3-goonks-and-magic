@@ -158,7 +158,7 @@ async function strategicBattle(page, names, bridge, capture) {
   await camera.press('Enter')
   await expect(camera).toHaveAttribute('aria-pressed', 'true')
   await expect(strategy).toBeHidden()
-  await expect.poll(() => bridge.calls).toEqual([[95, 1, 0]])
+  await expect.poll(() => bridge.calls).toEqual([[95, 1, 0, 0, 0, 0]])
   await camera.press('Enter')
   await expect(camera).toHaveAttribute('aria-pressed', 'false')
   await expect(strategy).toBeVisible()
@@ -171,8 +171,8 @@ async function strategicBattle(page, names, bridge, capture) {
   await expect
     .poll(() => bridge.calls)
     .toEqual([
-      [95, 1, 0],
-      [95, 0, 0],
+      [95, 1, 0, 0, 0, 0],
+      [95, 0, 0, 0, 0, 0],
     ])
   await expect(camera).toBeFocused()
   await expect(camera).toHaveCSS('outline-style', 'solid')

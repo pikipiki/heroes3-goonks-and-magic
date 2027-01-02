@@ -79,10 +79,14 @@ export async function exerciseLists(
   }
 }
 
-async function openSettings(page: Page): Promise<Locator> {
+async function openSettings(
+  page: Page,
+  locale: MenuOptions['locale'],
+): Promise<Locator> {
   const menuToggle = button(page, /^(Menu du jeu|Game menu)$/)
   await menuToggle.tap()
-  const menu = page.getByRole('dialog', { name: 'Heroes Goonk' })
+  const name = locale === 'fr' ? 'Héros Goonk' : 'Heroes Goonk'
+  const menu = page.getByRole('dialog', { name, exact: true })
   await menu.getByRole('button', { name: /^(Réglages|Settings)$/ }).tap()
   return menu
 }
@@ -116,9 +120,9 @@ export async function exerciseMenu(
   page: Page,
   boundary: MenuBoundary,
   capture: Capture,
-  { menuState }: MenuOptions,
+  { locale, menuState }: MenuOptions,
 ): Promise<Record<string, Buffer | null | undefined>> {
-  await openSettings(page)
+  await openSettings(page, locale)
   const sound = page.getByRole('switch', { name: /^(Son|Sound)$/ })
   await sound.scrollIntoViewIfNeeded()
   await expect(sound).toHaveAttribute('aria-checked', 'true')

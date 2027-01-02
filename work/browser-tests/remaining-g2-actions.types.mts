@@ -11,6 +11,7 @@ export interface ListOptions {
 }
 
 export interface MenuOptions {
+  locale: 'fr' | 'en'
   menuState?: string
 }
 
