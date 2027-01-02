@@ -1,3 +1,4 @@
+import type { AdventureResources } from './wog-adventure.types.mts'
 import type { Page } from 'playwright-core'
 
 export interface CombatStats {
@@ -65,6 +66,7 @@ interface SecondaryControls {
   wait(
     predicate: (previous: number) => unknown,
     previous: number,
+    timeout?: number,
   ): Promise<unknown>
   wait(
     predicate: (previous: [number, number]) => unknown,
@@ -99,4 +101,115 @@ interface FortuneReport {
 export interface CombatScenario extends SecondaryControls {
   resolve(): Promise<unknown>
   report: { scenarios: (NavigationReport | MysticismReport | FortuneReport)[] }
+}
+
+interface ResistanceTrial {
+  orb: boolean
+  enabled: boolean
+  targetable: boolean
+}
+
+export interface BlessResult {
+  spent: number
+  blessed: boolean
+  castLimitReached: boolean
+}
+
+interface CounterReport {
+  eagleEye: string
+  seed: number
+  enchanted: BlessResult
+  ordinary: BlessResult
+}
+
+interface CreatureCounterReport {
+  eagleEye: string
+  seed: number
+  chargesSpent: number
+  countered: string
+}
+
+interface MagicUnit extends SecondaryUnit {
+  occupied: readonly [number, ...number[]]
+  magicResistance: number
+  remainingCasts: number
+}
+
+export interface MagicFrame extends SecondaryFrame {
+  round: number
+  activeUnit: MagicUnit
+  battleUnits: readonly MagicUnit[]
+  battleCells: readonly { hex: number; spellTarget?: boolean }[]
+  heroSpellCastLimitReached: boolean
+  spellTargeting: boolean
+  creatureSpellTargeting: boolean
+}
+
+type MagicReport =
+  | { resistance: string; trials: ResistanceTrial[] }
+  | CounterReport
+  | CreatureCounterReport
+
+export interface MagicScenario extends SecondaryControls {
+  state(): Promise<MagicFrame>
+  report: { scenarios: MagicReport[] }
+}
+
+interface DamageReport {
+  normalDamage: number
+  enhancedDamage: number
+}
+
+interface LearningResult {
+  learning: string
+  enabled: boolean
+  firstDay: number
+  secondDay: number
+}
+
+interface LearningCap {
+  learningStart: number
+  scenarioLevelCap: number
+  cappedExperience: number
+}
+
+type AbilityReport =
+  | (DamageReport & { sorcery: string; unmodified: number })
+  | (DamageReport & { armorer: string })
+  | LearningResult
+  | LearningCap
+
+export interface AbilityScenario extends SecondaryControls {
+  report: { scenarios: AbilityReport[] }
+}
+
+interface EstateResult {
+  estates: string
+  dailyGold: number[]
+  weeklyResources: number[][]
+  recurringResources: number[]
+}
+
+type ExplorationResult =
+  | { pathfinding: string; movement: number[] }
+  | EstateResult
+  | { scholar: string; enabled: boolean; week: number; spells: number[] }
+
+export interface ExplorationFrame extends SecondaryFrame {
+  resources: AdventureResources
+  spellbook: {
+    combatSpells?: boolean
+    spells?: readonly { id: number }[]
+  }
+}
+
+export interface ExplorationScenario extends SecondaryControls {
+  boot(
+    options:
+      | SecondarySetup
+      | { save: number[]; enabled: boolean; artifactLanguage: string },
+  ): Promise<unknown>
+  state(): Promise<ExplorationFrame>
+  save(): Promise<number[]>
+  report: { scenarios: ExplorationResult[] }
 }

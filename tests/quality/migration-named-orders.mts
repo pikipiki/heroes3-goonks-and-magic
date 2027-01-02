@@ -111,7 +111,21 @@ export function namedOrderDraft(
 
 const CASTLE = 'work/browser-tests/wog-castle-upgrade-cases.mts'
 const WEEKS = 'work/browser-tests/wog-monster-weeks-cases.mts'
+const MAGIC = 'work/browser-tests/wog-enhanced-secondary-magic-cases.mts'
+const RESISTANCE =
+  'assert.equal(target.magicResistance, orb ? 0 : active ? 100 : 70)'
+const RESISTANCE_WITHOUT_ORB = [
+  'const resistanceWithoutOrb = active ? 100 : 70',
+  'assert.equal(target.magicResistance, orb ? 0 : resistanceWithoutOrb)',
+].join('\n')
+const EXPLORATION =
+  'work/browser-tests/wog-enhanced-secondary-adventure-cases.mts'
 const ORIGINAL_SCENARIOS = new Map([
+  [
+    EXPLORATION,
+    '5b2ec3d4849d822b9aaffd6fefc79d3d63b7aadffda070c8eb3068fbe8c5c396',
+  ],
+  [MAGIC, '2b3c6102ca487eb7c81793728e59d6fa96792f0c4a4b818753085af96dc45dd4'],
   [CASTLE, 'c2747bda2ada933dc5212b8695c948113cec97960b2ffbb7e4028324b9e61ac7'],
   [WEEKS, 'ee24efa8e4fd5a51f969036d57025e22c5dc953a41508bc33f85b235ec4433d6'],
 ])
@@ -160,6 +174,14 @@ function scenarioOrders(
     return ordered
   }
 
+  if (target === EXPLORATION) {
+    return explorationReadings(ordered)
+  }
+
+  if (target === MAGIC) {
+    return ordered.replace(RESISTANCE, RESISTANCE_WITHOUT_ORB)
+  }
+
   if (target === WEEKS) {
     return ordered.replace(DIALOG, CONFIRM_DIALOG)
   }
@@ -170,4 +192,39 @@ function scenarioOrders(
   }
 
   return guarded
+}
+
+const ESTATE_CHECK = 'assert.equal(dailyGold[1] - dailyGold[0], 75)'
+const ESTATE_CALL = [
+  'checkEstates(dailyGold, weeklyResources, recurringResources, report)',
+  '}',
+  'function checkEstates(dailyGold, weeklyResources, recurringResources, report) {',
+  ESTATE_CHECK,
+].join('\n')
+const RESOURCE_READS = [
+  'beforeWeek[index]',
+  'beforeNextWeek[index]',
+  'weeklyResources[0][index]',
+  'weeklyResources[0]',
+  'weeklyResources[1]',
+  'dailyGold[1]',
+  'dailyGold[0]',
+]
+
+function explorationReadings(ordered: string): string {
+  const calendar = ordered.replace(DIALOG, CONFIRM_DIALOG)
+  const separate = calendar.replace(ESTATE_CHECK, ESTATE_CALL)
+  const skills = separate.replaceAll(
+    'hero.skills.find(',
+    'required(hero.skills.find(',
+  )
+  let result = skills.replaceAll(
+    ').description',
+    "), 'hero skill').description",
+  )
+  for (const access of RESOURCE_READS) {
+    result = result.replaceAll(access, 'required(' + access + ", 'resource')")
+  }
+
+  return REQUIRED + result
 }

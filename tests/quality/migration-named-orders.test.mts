@@ -166,3 +166,56 @@ test('passes only the original confirmation number into the calendar dialog', ()
   expect(guardedMigrationDifference(original, wrongFrame, target)).toBeDefined()
   expect(guardedMigrationDifference(original, changed, target)).toBeDefined()
 })
+
+test('keeps the original resistance with and without the orb', () => {
+  const target = 'work/browser-tests/wog-enhanced-secondary-magic-cases.mts'
+  const original = readFileSync(
+    new URL('./fixtures/secondary-magic-2b3c6102.txt', import.meta.url),
+    'utf8',
+  )
+  const draft = namedOrderDraft(original, target)
+  const altered = original.replace('100 : 70', '100 : 71')
+  const ordinary = draft.replace('100 : 70', '100 : 71')
+  const expert = draft.replace('100 : 70', '99 : 70')
+  const orb = draft.replace(
+    'orb ? 0 : resistanceWithoutOrb',
+    'orb ? 1 : resistanceWithoutOrb',
+  )
+  const removed = draft.replace(
+    'assert.equal(target.magicResistance, orb ? 0 : resistanceWithoutOrb)',
+    '',
+  )
+
+  expect(draft).toContain('const resistanceWithoutOrb = active ? 100 : 70')
+  expect(namedOrderDraft(altered, target)).not.toContain('resistanceWithoutOrb')
+  expect(guardedMigrationDifference(original, draft, target)).toBeUndefined()
+  expect(guardedMigrationDifference(original, ordinary, target)).toBeDefined()
+  expect(guardedMigrationDifference(original, expert, target)).toBeDefined()
+  expect(guardedMigrationDifference(original, orb, target)).toBeDefined()
+  expect(guardedMigrationDifference(original, removed, target)).toBeDefined()
+})
+
+test('keeps the weekly balances, all skill checks and the dialog order', () => {
+  const target = 'work/browser-tests/wog-enhanced-secondary-adventure-cases.mts'
+  const original = readFileSync(
+    new URL('./fixtures/secondary-adventure-5b2ec3d4.txt', import.meta.url),
+    'utf8',
+  )
+  const draft = namedOrderDraft(original, target)
+  const revised = original.replace('dailyGold[1]', 'dailyGold[2]')
+  const balance = draft.replace('dailyGold[1]', 'dailyGold[2]')
+  const removed = draft.replace('assert(total >= 3 && total <= 6)', '')
+  const skill = draft.replace(
+    "entry.name === 'Scholar'",
+    "entry.name === 'Estates'",
+  )
+  const order = draft.replace('orderCodes.confirm', 'orderCodes.cancel')
+
+  expect(draft).toContain("required(beforeWeek[index], 'resource')")
+  expect(namedOrderDraft(revised, target)).not.toContain('checkEstates(')
+  expect(guardedMigrationDifference(original, draft, target)).toBeUndefined()
+  expect(guardedMigrationDifference(original, balance, target)).toBeDefined()
+  expect(guardedMigrationDifference(original, removed, target)).toBeDefined()
+  expect(guardedMigrationDifference(original, skill, target)).toBeDefined()
+  expect(guardedMigrationDifference(original, order, target)).toBeDefined()
+})

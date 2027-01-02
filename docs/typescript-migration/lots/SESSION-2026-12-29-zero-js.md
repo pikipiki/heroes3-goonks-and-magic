@@ -1,5 +1,28 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, contrats des compétences secondaires
+
+Chromium public 53328712559. Le groupe des compétences secondaires
+réussit 291 assertions sur cinq scénarios. Le château réussit 30 assertions
+sur trois scénarios. Les deux semaines de monstres réussissent 21 et 5
+assertions. Deux autres scénarios du même groupe échouent dès le JavaScript.
+Le paiement observé vaut 0 au lieu de 200 et le passage de jour dépasse
+90 secondes. Ne pas modifier ces attentes. Le placement de l’autel passe
+ses conditions de texte sans assertion Node directe. Le mode de carte
+est en vérification distincte dans 53330188724. Aucun de ces trois groupes
+incomplets ne vaut qualification.
+
+Les contrats de combat sont réutilisés pour la magie, les statistiques et
+l’exploration. Contrôle strict ciblé sur quatre fichiers et 20 tests du
+préparateur verts. Les 78 instructions, 44 branches et 5 fonctions sont
+couvertes à 100 %. Le brouillon d’exploration passe le contrôle statique,
+les deux autres ont un paramètre chacun à typer. Prochaine étape sur
+GitHub Actions uniquement, comparer les rapports et la séquence exacte
+des assertions avec le JavaScript. Le pilote par extraits est limité à un
+emplacement par fichier pour le château et les semaines de monstres.
+Conserver leurs reçus et ne pas les renvoyer. Le relais reste à 346 fichiers
+en attente de ces preuves, main à 386. Aucune publication de diagnostic.
+
 ## 2 janvier 2027 — P08, contrats partagés et extraits WoG
 
 La préparation regroupe le château, les semaines de monstres et les
