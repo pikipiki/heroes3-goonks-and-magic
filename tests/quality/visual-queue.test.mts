@@ -10,7 +10,7 @@ import {
   requeue,
   writeQueue,
 } from './visual/queue-store.mjs'
-import { analyzeRun } from './visual/report.mjs'
+import { analyzeRun } from './visual/report.mts'
 import { screensToCapture } from './visual/ci-impact.mjs'
 import { classifyFailure } from './visual/runner.mjs'
 import { screenGroups } from './visual/matrix-plan.mjs'

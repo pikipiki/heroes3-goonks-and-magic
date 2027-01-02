@@ -882,5 +882,6 @@
   "tests/quality/naming-rules.mts goonk/constantNames": 7,
   "tests/quality/naming-rules.mts curly": 6,
   "tests/quality/compare-storybook.mts goonk/constantNames": 5,
-  "tests/quality/compare-storybook.mts curly": 6
+  "tests/quality/compare-storybook.mts curly": 6,
+  "tests/quality/visual/report.mts curly": 8
 }

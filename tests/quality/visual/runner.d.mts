@@ -1,4 +1,4 @@
-import type { VisualQueue } from './report.mjs'
+import type { VisualQueue } from './report.mts'
 
 export function classifyFailure(
   log: string,

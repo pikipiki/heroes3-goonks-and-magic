@@ -2,7 +2,7 @@ import type {
   buildDependencyMap,
   openDependencyMap,
 } from './dependency-map.mjs'
-import type { VisualJob } from './report.mjs'
+import type { VisualJob } from './report.mts'
 import type { resolveBase } from './workspace.mjs'
 
 type StoredMap = ReturnType<typeof buildDependencyMap>

@@ -8,6 +8,10 @@ import {
   httpResponseLayout,
   lockedResponseLayout,
 } from './migration-http-response.mts'
+import {
+  visualVerdictLayout,
+  lockedVisualLayout,
+} from './migration-visual-verdict.mts'
 import { karmicReadLayout } from './migration-wog-fixtures.mts'
 import { namedOrderDraft } from './migration-named-orders.mts'
 import {
@@ -269,7 +273,8 @@ export function guardedSourceLayout(
   target: string,
   after: string,
 ): string {
-  const classic = karmicReadLayout(initial, target, after)
+  const report = visualVerdictLayout(initial, target)
+  const classic = karmicReadLayout(report, target, after)
   const fixture = gameFixtureLayout(classic, target, after)
   const lookup = eraLookupLayout(fixture, target, after)
   const scenarios = mapLayout(lookup, target, after)
@@ -285,6 +290,7 @@ export function guardedSourceLayout(
 
 export function lockedLayout(target: string): boolean {
   return (
+    lockedVisualLayout(target) ||
     lockedGameFixture(target) ||
     lockedCampaign(target) ||
     lockedResponseLayout(target) ||

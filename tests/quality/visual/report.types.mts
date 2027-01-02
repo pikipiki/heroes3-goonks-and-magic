@@ -36,7 +36,7 @@ export interface VisualQueue {
   impact: { skipped: string[]; full: boolean; fullReasons: string[] }
   jobs: VisualJob[]
 }
-interface VisualSummary {
+export interface VisualSummary {
   run: string
   mode: string
   base: VisualQueue['context']['base']
@@ -78,9 +78,3 @@ interface VisualSummary {
   }[]
   flaky: { job: string; classifications: (string | undefined)[] }[]
 }
-export function analyzeRun(queue: VisualQueue, runDir: string): VisualSummary
-export function renderMarkdown(summary: VisualSummary): string
-export function writeReport(
-  queue: VisualQueue,
-  runDir: string,
-): { summary: VisualSummary; markdown: string }

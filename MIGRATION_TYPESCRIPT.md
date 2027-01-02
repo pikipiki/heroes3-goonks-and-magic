@@ -4,6 +4,39 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, rapport visuel et tolérance des pixels
+
+Le relais contient 20 conversions depuis main 6eacc4de6, toutes reconnues
+par le contrôle de fidélité sur le diff cumulé. Restent 366 fichiers
+(273 tests, 49 outils, 34 sources, 10 prototypes) et 386 sur main.
+Inventaire réconcilié. Les 1 063 fichiers gelés restent inchangés.
+
+Le rapport visuel utilise les types de la file et le dernier message
+d’erreur après vérification de son index. Le choix du verdict bloquant
+reste au même endroit dans l’ordre des calculs. Le test des pixels garde
+les mêmes couleurs, seuils et assertions. Les deux sources originales
+sont conservées comme témoins texte et contrôlées par empreinte. Seules
+les deux formes prévues sont reconnues avant comparaison du code sans
+types. Les imports de six consommateurs pointent vers le rapport typé.
+
+Avant et après, les quatre suites Node totalisent 26 cas et 119 assertions
+identiques par test. Les 20 cas du rapport représentent 104 assertions,
+les six cas des pixels en représentent 15. Couverture V8 complète pour
+le rapport (85 instructions, 54 branches, 27 fonctions) et pour le module
+de fidélité (23 instructions, 10 branches, 3 fonctions). Les trois suites
+de fidélité exécutées passent leurs 56 tests. Contrôles stricts ciblés
+sur les deux ensembles de 11 et 5 fichiers. Les règles de style héritées
+sont comparées aux originaux sous extension virtuelle, sans hausse.
+Aucun navigateur local, aucun nouvel envoi requis pour ce lot.
+
+Suite, poursuivre les contrats partagés de la file visuelle et les tests
+actifs. Privilégier DeepSeek sur les fins de conversion admissibles et
+ne pas renvoyer les demandes déjà traitées. Les vagues restent suspendues.
+La dernière branche de mesure 53301755728 a validé les deux parcours
+de combat. Son contrôle global G2 a recensé 105 preuves périmées et
+78 absentes. Le cycle complet reste à faire sur le lot de publication.
+Le dernier Safari publié reste 53284769211. Aucune publication du relais Node.
+
 ## 2 janvier 2027 — P08 et P09, contrats de combat et vérification des 18 ports
 
 Le lot en préparation contient 18 conversions depuis main 6eacc4de6.

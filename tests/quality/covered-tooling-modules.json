@@ -158,7 +158,7 @@
   "tests/quality/visual/pixel-tolerance.mts",
   "tests/quality/visual/planner.mjs",
   "tests/quality/visual/queue-store.mjs",
-  "tests/quality/visual/report.mjs",
+  "tests/quality/visual/report.mts",
   "tests/quality/visual/runner.mjs",
   "tests/quality/visual/stability.mts",
   "tests/quality/visual/tooling-graph.mts",

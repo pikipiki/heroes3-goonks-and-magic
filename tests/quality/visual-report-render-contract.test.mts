@@ -9,9 +9,9 @@ import {
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
-import { analyzeRun, renderMarkdown, writeReport } from './visual/report.mjs'
+import { analyzeRun, renderMarkdown, writeReport } from './visual/report.mts'
 
-import type { VisualJob, VisualQueue } from './visual/report.mjs'
+import type { VisualJob, VisualQueue } from './visual/report.mts'
 
 function job(overrides?: Partial<VisualJob>): VisualJob {
   return {

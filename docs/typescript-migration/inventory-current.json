@@ -15136,10 +15136,17 @@
     "role": "active_test",
     "javascriptPredecessor": "tests/quality/visual-matrix-report-extra.test.mjs"
   },
-  "tests/quality/visual-pixel-tolerance.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+  "tests/quality/visual-pixel-tolerance.test.mts": {
+    "evidence": "Vitest, 6 cas de tolérance des pixels et 15 assertions identiques.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/visual-pixel-tolerance.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "9e16de9fa0395f690c037f0705155964812a46a49d8f24c3f2e0f571f527102b",
+      "candidateSha256": "24182174b2b14b8ad094f105897e5e0b2d1dc97d2064fd7576b3ac443028b5f5",
+      "tests": 6,
+      "assertionTraceSha256": "cb0ba10181912c03e7a147c0e5581a0df61d874c50f97273780a46f3f0749f4f"
+    }
   },
   "tests/quality/visual-queue-optional-needs.test.mts": {
     "evidence": "Vitest Node discovery, targeted generic characterization using coverage evidence 50648018054; remote validation pending",
@@ -15258,11 +15265,18 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/visual/report.mjs": {
+  "tests/quality/visual/report.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/visual-queue.mjs:14 (import); tests/quality/visual-queue.test.mjs:13 (import); classification evidence, execution proof separate",
+    "evidence": "Rejeu Vitest du rapport visuel, 20 tests et 104 assertions identiques. Couverture V8 complète.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/visual/report.mjs",
+    "guardedReplay": {
+      "originalSha256": "4c203dddb9a4a227bf3d2ecd1fedbd74ebe7a43e4db75bdd23f120ed090733ae",
+      "candidateSha256": "8d8806310ee1020d2a52abf052f6c38020a694b5278030d097fd64b1bb9ae758",
+      "tests": 20,
+      "assertionTraceSha256": "4d77e513715b8c32e6e1bbcb7e0d7dae15e3ab2ddddc3496be6390b7812b1999"
+    }
   },
   "tests/quality/visual/runner.mjs": {
     "control": "vitest",
@@ -22317,7 +22331,7 @@
     "guardedReplay": {
       "tests": 4,
       "originalSha256": "1b40e5e454f5d7942352efa7eca28afa014ba8dd97f5021d57fcc655def3ba84",
-      "candidateSha256": "5a4571631441e425fd03b571deba315b5a0640e260688bb0ed5b01500358ba54",
+      "candidateSha256": "b25ddf426962f0ffc6bf370eba059efe2da0d35a5b48ff214f595e58ce512b41",
       "assertionTraceSha256": "b6523b80acc1b84f33368373920e31dc3d7287df56ce15651d725ac6194f3fdd"
     }
   },
@@ -22329,7 +22343,7 @@
     "guardedReplay": {
       "tests": 7,
       "originalSha256": "1faf61a0a0b0262a847efd1aa536778c906ca4a8bf8d46e21f73d00a0077aeda",
-      "candidateSha256": "117ff40bd216081889cfe88542241d1ed4ce6a18d3e6da7774303fab1279045e",
+      "candidateSha256": "f81d3370bfbe3b260a180c5ffcc63f0da29ed33119407ffd86c5720c3f82678a",
       "assertionTraceSha256": "3ef424264972b3dbbbc58dc1b739cb95c3747cdf76537b5fd561be4875f54f89"
     }
   },
@@ -24519,7 +24533,7 @@
     "guardedReplay": {
       "tests": 9,
       "originalSha256": "773233b56a38790eeb87cdbef2ae93485dd7df17dd928c6d91688a5866403664",
-      "candidateSha256": "54d103db5583f501129482831219e7be4e977eb31d1d4963e1e862f807b097e5",
+      "candidateSha256": "82bcecb3f76ebb959e9be1528a5fd7a387e47aa911079d957059015a3a9dc0c4",
       "assertionTraceSha256": "7744215ff4ee6825149e8f2f9bb0436bb295643f8fe1f36e8c071a656066bc13"
     }
   },
@@ -29242,6 +29256,17 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Vitest, neuf cas de contrôle de la réponse HTTP, de son origine et de son usage."
+  },
+  "tests/quality/migration-visual-verdict.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "native",
+    "evidence": "Vérifie les deux sources originales du rapport et du test des pixels par empreinte. Couverture V8 complète."
+  },
+  "tests/quality/migration-visual-verdict.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest, 15 cas de fidélité des pixels, du verdict, des journaux et du rapport."
   },
   "tests/quality/migration-named-orders.mts": {
     "role": "active_tool",

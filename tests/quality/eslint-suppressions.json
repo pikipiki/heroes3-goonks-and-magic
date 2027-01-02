@@ -2983,7 +2983,7 @@
       "count": 1
     }
   },
-  "tests/quality/visual/report.mjs": {
+  "tests/quality/visual/report.mts": {
     "testing-library/render-result-naming-convention": {
       "count": 1
     }

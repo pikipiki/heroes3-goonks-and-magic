@@ -1138,5 +1138,8 @@
   "tests/quality/asset-cache.test.mts id-length": 5,
   "tests/quality/asset-cache.test.mts goonk/namedFunctions": 13,
   "tests/quality/asset-cache.test.mts func-style": 2,
-  "tests/quality/battle-siege.test.mts id-length": 1
+  "tests/quality/battle-siege.test.mts id-length": 1,
+  "tests/quality/visual/report.mts id-length": 11,
+  "tests/quality/visual/report.mts no-restricted-syntax": 1,
+  "tests/quality/visual-pixel-tolerance.test.mts id-length": 5
 }

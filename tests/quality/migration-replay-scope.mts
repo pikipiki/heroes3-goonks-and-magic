@@ -29,6 +29,7 @@ export function acceptsReplay(role: string, original: string): boolean {
     original === 'tests/quality/check-dom-css.mjs' ||
     original === 'tests/quality/check-format.mjs' ||
     original === 'tests/quality/baseline.mjs' ||
+    original === 'tests/quality/visual/report.mjs' ||
     original === 'tests/quality/visual/pixel-tolerance.mjs' ||
     original === 'tests/quality/visual/css-impact.mjs' ||
     original === 'tests/quality/visual/matrix-report.mjs' ||
