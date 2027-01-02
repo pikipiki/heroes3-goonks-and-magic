@@ -1,4 +1,9 @@
 import {
+  importScannerLayout,
+  lockedImportScanner,
+} from './migration-import-scanner.mts'
+import { testSections } from './migration-test-sections.mts'
+import {
   concealmentLayout,
   lockedConcealment,
 } from './migration-concealment.mts'
@@ -277,7 +282,9 @@ export function guardedSourceLayout(
   target: string,
   after: string,
 ): string {
-  const styles = concealmentLayout(initial, target)
+  const scanner = importScannerLayout(initial, target)
+  const sections = testSections(scanner, target, after)
+  const styles = concealmentLayout(sections, target)
   const report = visualVerdictLayout(styles, target)
   const classic = karmicReadLayout(report, target, after)
   const fixture = gameFixtureLayout(classic, target, after)
@@ -295,6 +302,7 @@ export function guardedSourceLayout(
 
 export function lockedLayout(target: string): boolean {
   return (
+    lockedImportScanner(target) ||
     lockedConcealment(target) ||
     lockedVisualLayout(target) ||
     lockedGameFixture(target) ||

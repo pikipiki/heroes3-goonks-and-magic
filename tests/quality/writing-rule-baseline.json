@@ -895,5 +895,8 @@
   "tests/quality/script-concealment.mts goonk/constantNames": 1,
   "tests/quality/script-concealment.mts curly": 19,
   "tests/quality/concealment-review.mts goonk/constantNames": 2,
-  "tests/quality/concealment-review.mts curly": 8
+  "tests/quality/concealment-review.mts curly": 8,
+  "tests/quality/visual/workspace.mts curly": 5,
+  "tests/quality/visual/ci-impact.mts goonk/constantNames": 1,
+  "tests/quality/visual/ci-impact.mts curly": 10
 }

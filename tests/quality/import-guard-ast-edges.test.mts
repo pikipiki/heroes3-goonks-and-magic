@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { test } from 'vitest'
-import { scanImports } from '../../tools/migration-harness/import-guard-ast.mjs'
+import { scanImports } from '../../tools/migration-harness/import-guard-ast.mts'
 
 const compiler: unknown = createRequire(
   resolve(process.cwd(), 'tests/quality/package.json'),

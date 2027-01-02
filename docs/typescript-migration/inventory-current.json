@@ -14476,10 +14476,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/resources.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+  "tests/quality/resources.test.mts": {
+    "evidence": "Vitest, 5 cas et 56 assertions identiques. Couverture V8 complète.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/resources.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "d09a96cae6284b8f4669b0063604b2cbb3d3f21ff961a12a981a9610c6cdbe14",
+      "candidateSha256": "550f8c8314b0322fa659c2307ec9bfd2a7ad978a31b9f900be4003202d01b1c6",
+      "tests": 5,
+      "assertionTraceSha256": "bcf85d5091269f593e8cbd42512c69268bc207352c8579ab03b3cd10ef863249"
+    }
   },
   "tests/quality/return-rules.mts": {
     "control": "vitest",
@@ -15217,11 +15224,18 @@
       "assertionTraceSha256": "782649d4f70eb420efddefcfaeb6102f5a3a320eb5955ef56936829694d0b6af"
     }
   },
-  "tests/quality/visual/ci-impact.mjs": {
+  "tests/quality/visual/ci-impact.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/compare-screen-matrix.mjs:11 (import); tests/quality/visual-queue.test.mjs:14 (import); classification evidence, execution proof separate",
+    "evidence": "Vitest, 29 cas et 85 assertions identiques. Couverture V8 complète.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/visual/ci-impact.mjs",
+    "guardedReplay": {
+      "originalSha256": "0224f6261796fc39fffd4bc9d96164e6de131c9ee0d0f27406cc98a07e0cac65",
+      "candidateSha256": "c513be4fc0c9b8d134dcb8e4b5633895c8e7c159adc62f08ecde2e167df32d5b",
+      "tests": 29,
+      "assertionTraceSha256": "3ce20012f4446df3e5dfa9607b7558d64ab272678cf74dd59df07ba56128b244"
+    }
   },
   "tests/quality/visual/css-impact.mts": {
     "role": "active_tool",
@@ -15366,11 +15380,18 @@
       "assertionTraceSha256": "9101b1367132fa50d636ed372674272938584c75b4a9d7e22def4053af2d5d95"
     }
   },
-  "tests/quality/visual/workspace.mjs": {
+  "tests/quality/visual/workspace.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/visual-queue.mjs:12 (import); tests/quality/visual/ci-impact.mjs:20 (import); classification evidence, execution proof separate",
+    "evidence": "Vitest, 32 cas et 106 assertions identiques. Couverture V8 complète.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/visual/workspace.mjs",
+    "guardedReplay": {
+      "originalSha256": "0d14a9e8667bc19eda59ded95b0e8d488df351790ca3f77e1e2cba96cf32611c",
+      "candidateSha256": "bb5be4829725c80b76af35df7ac0c5ca30a856d9d15c30156bca9d2b33521a72",
+      "tests": 32,
+      "assertionTraceSha256": "2d580c439bcc1a7880422215513ef3da330683c33dc4791eb5d34b4a8e4f4e86"
+    }
   },
   "tests/quality/vitest-json5-stub.mts": {
     "evidence": "tests/quality/vitest.config.mjs:48 (import); classification evidence, execution proof separate",
@@ -15499,11 +15520,18 @@
     "owner": "migration",
     "role": "active_test"
   },
-  "tools/migration-harness/import-guard-ast.mjs": {
+  "tools/migration-harness/import-guard-ast.mts": {
     "control": "vitest",
-    "evidence": "Validation par tools/migration-harness/import-guard-cli.mts et les tests tests/quality/import-guard*.test.mts.",
+    "evidence": "Vitest, 30 cas et 49 assertions identiques. Couverture V8 complète.",
     "owner": "migration",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tools/migration-harness/import-guard-ast.mjs",
+    "guardedReplay": {
+      "originalSha256": "5d154b2edc2e5c38e837379956db41fb76fd12d5ea78ae86c81a28c637fa29ba",
+      "candidateSha256": "e34c8dbae9b76a533f9a50e89ac2dee918005c2516e3358ec51539ea6eeb489e",
+      "tests": 30,
+      "assertionTraceSha256": "d2829dc1b576e72f60e8d52027ad3689a990babb269c71b21273e6cf53aa3517"
+    }
   },
   "tools/migration-harness/import-guard-cli.mts": {
     "role": "active_tool",
@@ -21193,6 +21221,39 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Trois cas de fidélité du contrôle de masquage avec témoins négatifs."
+  },
+  "tools/migration-harness/import-guard-compiler.mts": {
+    "role": "active_tool",
+    "owner": "migration",
+    "control": "vitest",
+    "evidence": "Contrôle les méthodes et valeurs du compilateur nécessaires à la lecture des imports. Couverture V8 complète."
+  },
+  "tests/quality/migration-import-scanner.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "vitest",
+    "evidence": "Vérifie les gardes de lecture sur le scanner par empreinte et comparaison syntaxique."
+  },
+  "tests/quality/migration-import-scanner.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Neuf tests des données du compilateur et de la fidélité des refus."
+  },
+  "tests/quality/migration-test-sections.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "vitest",
+    "evidence": "Contrôle les deux extractions du test des ressources par empreinte et comparaison syntaxique."
+  },
+  "tests/quality/migration-test-sections.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Neuf tests de fidélité et de refus de changements des assertions."
+  },
+  "tests/quality/resource-list-contract.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vérifie le nom de la ligne manquante après insertion des ressources."
   },
   "tests/quality/migration-guard-fixed-key.mts": {
     "role": "active_tool",
@@ -29346,7 +29407,7 @@
   "tests/quality/migration-visual-verdict.test.mts": {
     "role": "active_test",
     "owner": "quality",
-    "evidence": "Vitest, 39 cas de fidélité des pixels, du verdict, des journaux, de la file, des commandes et de la carte."
+    "evidence": "Vitest, 54 cas de fidélité des comparaisons, des commandes et de la réutilisation des références."
   },
   "tests/quality/migration-named-orders.mts": {
     "role": "active_tool",

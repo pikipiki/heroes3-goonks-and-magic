@@ -33,7 +33,7 @@ import {
   outdatedReferences,
   referenceIsReusable,
   screensToCapture,
-} from './visual/ci-impact.mjs'
+} from './visual/ci-impact.mts'
 
 const gitOptions = [
   '-c',

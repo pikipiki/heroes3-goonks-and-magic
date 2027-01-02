@@ -1,6 +1,11 @@
 import { getLanguage } from './locale-state.mjs'
 
-import type { ModResourceIcon } from './resources.types.mts'
+import type {
+  BaselineResourceIcon,
+  ModResourceIcon,
+  ResourceList,
+  ResourceListItem,
+} from './resources.types.mts'
 
 export interface ResourceDescriptor {
   readonly index: number
@@ -142,7 +147,7 @@ function baselineIconURL(key: string) {
 }
 
 export function resourceIconURL(
-  resource: ResourceIcon | ModResourceIcon,
+  resource: ResourceIcon | ModResourceIcon | BaselineResourceIcon,
   entries: readonly AssetLocation[] = [],
 ): string {
   if (resource.baseline) return baselineIconURL(resource.key)
@@ -244,7 +249,10 @@ function displayedAmount({ key, value }: ResourceRow) {
     : compactResource(value)
 }
 
-function updateResourceItem(item: Element | undefined, row: ResourceRow) {
+function updateResourceItem(
+  item: ResourceListItem | undefined,
+  row: ResourceRow,
+) {
   const quantity = item?.lastElementChild
   if (!item || !quantity)
     throw new TypeError(`Resource row is missing: ${row.key}`)
@@ -257,7 +265,7 @@ function updateResourceItem(item: Element | undefined, row: ResourceRow) {
 }
 
 export function renderResources(
-  container: HTMLElement,
+  container: HTMLElement | ResourceList,
   values: unknown,
   metadata: unknown = [],
   {

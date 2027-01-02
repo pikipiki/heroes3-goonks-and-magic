@@ -32,7 +32,7 @@ vi.mock('../../work/browser-tests/material-screen-cases.mjs', () => ({
 vi.mock('../../work/browser-tests/screen-capture-process.mts', () => ({
   runScreenCapture: doubles.capture,
 }))
-vi.mock('./visual/ci-impact.mjs', () => ({
+vi.mock('./visual/ci-impact.mts', () => ({
   baselineShaFile: 'revision',
   screensToCapture: doubles.impact,
 }))

@@ -11,6 +11,36 @@ const IMAGE_GUARD = [
   '])',
   '',
 ].join('\n')
+const IMPACT = 'tests/quality/visual/ci-impact.mts'
+const IMPACT_DIGEST =
+  '0224f6261796fc39fffd4bc9d96164e6de131c9ee0d0f27406cc98a07e0cac65'
+const DEPENDENCIES = [
+  "import { z } from 'zod'",
+  'const DEPENDENCIES = z.looseObject({',
+  'files: z.array(z.string()), tokens: z.array(z.string()),',
+  '})',
+  '',
+].join('\n')
+const RECORD_READ = "JSON.parse(readFileSync(join(baselineDir, file), 'utf8'))"
+const WORKSPACE = 'tests/quality/visual/workspace.mts'
+const WORKSPACE_DIGEST =
+  '0d14a9e8667bc19eda59ded95b0e8d488df351790ca3f77e1e2cba96cf32611c'
+const PACKAGE_IMPORT = [
+  "import { z } from 'zod'",
+  'const PACKAGE = z.object({ version: z.string() })',
+  '',
+].join('\n')
+const AFTER_READ = [
+  'existsSync(join(root, path))',
+  "        ? readFileSync(join(root, path), 'utf8')",
+  '        : null',
+].join('\n')
+const LOCAL_READ = [
+  'function workingTreeFile(root, path) {',
+  'return ' + AFTER_READ,
+  '}',
+  '',
+].join('\n')
 const RUNNER = 'tests/quality/visual/runner.mts'
 const RUNNER_DIGEST =
   '9df9071544ff1e6ffb62df0246b6a89f28d9fd84c8471ebd40f9c050a931b582'
@@ -58,7 +88,11 @@ export function lockedVisualLayout(target: string): boolean {
 
   const known = visual || execution
 
-  return known || target === DEPENDENCY_MAP
+  const dependency = target === DEPENDENCY_MAP || target === WORKSPACE
+
+  const report = known || dependency
+
+  return report || target === IMPACT
 }
 
 function mapLayout(source: string): string {
@@ -148,6 +182,14 @@ export function visualVerdictLayout(source: string, target: string): string {
   }
 
   const digest = createHash('sha256').update(source).digest('hex')
+  if (target === IMPACT) {
+    return digest === IMPACT_DIGEST ? impactLayout(source) : source
+  }
+
+  if (target === WORKSPACE) {
+    return digest === WORKSPACE_DIGEST ? workspaceLayout(source) : source
+  }
+
   if (target === DEPENDENCY_MAP) {
     return digest === MAP_DIGEST ? mapLayout(source) : source
   }
@@ -177,4 +219,45 @@ export function visualVerdictLayout(source: string, target: string): string {
   const report = choice.replace(declaration, VERDICT_FUNCTION + declaration)
 
   return REQUIRED_IMPORT + report
+}
+
+function workspaceLayout(source: string): string {
+  const declaration = 'export function cacheRoot'
+  const imports = source.replace(declaration, PACKAGE_IMPORT + declaration)
+  const core = imports.replace(
+    "require('playwright-core/package.json').version",
+    "PACKAGE.parse(require('playwright-core/package.json')).version",
+  )
+  const quality = core.replace(
+    "createRequire(join(root, 'tests/quality/package.json'))(",
+    "PACKAGE.parse(createRequire(join(root, 'tests/quality/package.json'))(",
+  )
+  const versions = quality.replace('    ).version,', '    )).version,')
+  const files = versions.replace(AFTER_READ, 'workingTreeFile(root, path)')
+  const changes = 'export function fileChanges'
+
+  return files.replace(changes, LOCAL_READ + changes)
+}
+
+function impactLayout(source: string): string {
+  const declaration = 'export const baselineShaFile'
+  const imports = source.replace(declaration, DEPENDENCIES + declaration)
+  const record = imports.replace(
+    RECORD_READ,
+    'DEPENDENCIES.parse(' + RECORD_READ + ')',
+  )
+  const format = record.replace(
+    'format.widths',
+    "required(format, 'capture format').widths",
+  )
+  const inventory = format.replace(
+    'screenInventory()[suite]',
+    "required(screenInventory()[suite], 'screen suite')",
+  )
+  const count = inventory.replace(
+    'inventory[suite].length',
+    "required(inventory[suite], 'screen inventory').length",
+  )
+
+  return REQUIRED_IMPORT + count
 }

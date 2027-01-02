@@ -21,7 +21,8 @@ const guardDirectory = 'tools/migration-harness/'
 const guardSources = [
   'import-guard-cli.mts',
   'import-guard.mjs',
-  'import-guard-ast.mjs',
+  'import-guard-ast.mts',
+  'import-guard-compiler.mts',
   'import-guard-paths.mts',
 ]
   .map((name) => guardDirectory + name)

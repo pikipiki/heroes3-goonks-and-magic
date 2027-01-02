@@ -18,7 +18,7 @@ export const coveredModules = [
   'src/components/material/VerticalTabs/VerticalTabs.tsx',
   'tests/quality/vitest-settings.mts',
   'tests/quality/vitest.storybook.config.mts',
-  'tools/migration-harness/import-guard-ast.mjs',
+  'tools/migration-harness/import-guard-ast.mts',
   'generated/web/action-feedback.mjs',
   'generated/web/advanced-classes-details.mjs',
   'generated/web/advanced-classes-locales.mjs',

@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { builtinModules } from 'node:module'
 import { moduleTarget, reject, repositoryPath } from './import-guard-paths.mts'
-import { scanImports } from './import-guard-ast.mjs'
+import { scanImports } from './import-guard-ast.mts'
 
 const preflightBound = 2 * 1024 * 1024
 const builtinNames = new Set(

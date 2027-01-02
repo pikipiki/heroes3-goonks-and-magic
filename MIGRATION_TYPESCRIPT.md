@@ -4,6 +4,43 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, ressources, références et analyse des imports
+
+30 conversions depuis main 6eacc4de6, toutes reconnues par la vérification
+de fidélité. Restent 356 fichiers dans le relais (272 tests, 40 outils,
+34 sources et 10 prototypes), 386 sur main. Inventaire réconcilié,
+1 063 originaux gelés intacts. Pas de publication intermédiaire.
+
+DeepSeek a résolu le dernier diagnostic de resources.test au premier
+envoi. OpenCode a appliqué la réponse en isolation. Huit réussites sur
+huit fichiers préparés, à distinguer du pilote complexe toujours à 0/10.
+Ne pas rouvrir les grandes vagues. Le formatage seul dépasse une limite
+de taille sur 7 des 30 autres candidats examinés. Contrôler aussi les
+dépendances, la fidélité et les tests avant tout envoi. Les 23 autres
+ne sont pas validés pour autant.
+
+Les types des ressources décrivent les opérations des lignes et du
+conteneur. Le module produit par emitBrowserModule est identique octet
+par octet à celui de main et à generated/web/resources.mjs. Le test
+sépare les descriptions et les quantités. Le nouveau contrat Node
+vérifie la ligne manquante. Les deux outils visuels valident les versions
+et les dépendances avant de réutiliser les captures. Deux scripts shell
+pointent sur ci-impact.mts. Aucun workflow modifié. Le scanner d’imports
+valide les méthodes du compilateur et ses diagnostics.
+
+Parité des tests et assertions d’origine par cas, 5 et 56 pour les
+ressources, 32 et 106 pour la référence, 29 et 85 pour la réutilisation,
+30 et 49 pour les imports. Avec les témoins supplémentaires, les quatre
+sélections ont passé 15, 79, 83 et 39 tests, avec recouvrement et
+couverture V8 complète des modules ciblés. TypeScript strict ciblé vert.
+Aucun navigateur local. Vérifier les tests DOM et Safari sur les Actions
+publiques lors de la qualification puis de Pages.
+
+Poursuivre import-guard.mjs avec ses contrats et sa suite de refus.
+Préparer le découpage de runtime-persistence.test (409 lignes formatées).
+Continuer inspect et planner. Garder matrix-plan en attente du changement
+de référence dans qualify-lot.yml, qui reste hors autorisation.
+
 ## 2 janvier 2027 — P08 et P09, analyse du masquage CSS et des scripts
 
 26 conversions contrôlées ensemble depuis main 6eacc4de6. Restent 360

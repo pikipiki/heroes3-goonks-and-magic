@@ -11,7 +11,7 @@ import {
 import { planRun } from './planner.mjs'
 import { readImpactReport } from './queue-schema.mts'
 import { queuePath, readQueue } from './queue-store.mts'
-import { cacheRoot } from './workspace.mjs'
+import { cacheRoot } from './workspace.mts'
 
 export function explain(options, runDir) {
   const target = options.positional[0]

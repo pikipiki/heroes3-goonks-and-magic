@@ -11,7 +11,7 @@ import {
   writeQueue,
 } from './visual/queue-store.mts'
 import { analyzeRun } from './visual/report.mts'
-import { screensToCapture } from './visual/ci-impact.mjs'
+import { screensToCapture } from './visual/ci-impact.mts'
 import { classifyFailure } from './visual/runner.mts'
 import { screenGroups } from './visual/matrix-plan.mjs'
 import { repeatedWorkflowSteps } from './visual/duplicates.mts'

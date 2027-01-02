@@ -22,7 +22,7 @@ pages_comparison() {
 
 reference_is_reusable() {
   node --input-type=module -e '
-    import { referenceIsReusable } from "./tests/quality/visual/ci-impact.mjs"
+    import { referenceIsReusable } from "./tests/quality/visual/ci-impact.mts"
     const [suite, directory] = process.argv.slice(1)
     const reusable = await referenceIsReusable(process.cwd(), suite, directory, console.log)
     process.exitCode = reusable ? 0 : 1

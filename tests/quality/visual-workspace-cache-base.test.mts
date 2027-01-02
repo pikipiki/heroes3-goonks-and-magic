@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { required } from '../../src/browser/required-value.mts'
-import { cacheRoot, git, resolveBase } from './visual/workspace.mjs'
+import { cacheRoot, git, resolveBase } from './visual/workspace.mts'
 
 const originalCache = process.env.GOONK_VISUAL_CACHE
 const dirs: string[] = []

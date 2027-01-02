@@ -175,3 +175,73 @@ test.each([
     guardedMigrationDifference(ORIGINAL_MAP, changed, MAP_TARGET),
   ).toBeDefined()
 })
+
+const WORKSPACE_TARGET = 'tests/quality/visual/workspace.mts'
+const WORKSPACE = readFileSync(
+  new URL('./fixtures/visual-workspace-0d14a9e8.txt', import.meta.url),
+  'utf8',
+)
+const PREPARED = visualVerdictLayout(WORKSPACE, WORKSPACE_TARGET)
+
+test('keeps reference selection and reads the working tree only without a target', () => {
+  const other = WORKSPACE.replace('origin/main', 'HEAD')
+
+  expect(visualVerdictLayout(other, WORKSPACE_TARGET)).toBe(other)
+  expect(PREPARED).toContain('PACKAGE.parse(require(')
+  expect(
+    guardedMigrationDifference(WORKSPACE, PREPARED, WORKSPACE_TARGET),
+  ).toBeUndefined()
+})
+
+test.each([
+  ["'success'", "'failed'"],
+  ["'origin/main'", "'HEAD'"],
+  ["'pages.yml'", "'qualify-lot.yml'"],
+  ['workingTreeFile(root, path),', 'null,'],
+  ['gitShow(root, target, path)', 'gitShow(root, from, path)'],
+  ['--frozen-lockfile', '--no-frozen-lockfile'],
+  ['sha256', 'sha512'],
+])(
+  'rejects altered reference selection or preparation at %s',
+  (before, after) => {
+    const changed = PREPARED.replace(before, after)
+
+    expect(changed).not.toBe(PREPARED)
+    expect(
+      guardedMigrationDifference(WORKSPACE, changed, WORKSPACE_TARGET),
+    ).toBeDefined()
+  },
+)
+
+const IMPACT_TARGET = 'tests/quality/visual/ci-impact.mts'
+const IMPACT_SOURCE = readFileSync(
+  new URL('./fixtures/visual-ci-0224f626.txt', import.meta.url),
+  'utf8',
+)
+const VALIDATED_IMPACT = visualVerdictLayout(IMPACT_SOURCE, IMPACT_TARGET)
+
+test('checks capture dependencies on the original impact analysis only', () => {
+  const other = IMPACT_SOURCE.replace('baseline-sha.txt', 'other.txt')
+
+  expect(visualVerdictLayout(other, IMPACT_TARGET)).toBe(other)
+  expect(VALIDATED_IMPACT).toContain('DEPENDENCIES.parse(JSON.parse(')
+  expect(
+    guardedMigrationDifference(IMPACT_SOURCE, VALIDATED_IMPACT, IMPACT_TARGET),
+  ).toBeUndefined()
+})
+
+test.each([
+  ['entry.variants < expected', 'false'],
+  ['!fetchCommit(root, baselineSha)', 'false'],
+  ["impact === 'full'", 'false'],
+  ['comparison.artifact !== artifact', 'false'],
+  ['if (impact.full)', 'if (false)'],
+  ['!reasons.length', 'true'],
+])('rejects altered reference reuse at %s', (before, after) => {
+  const changed = VALIDATED_IMPACT.replace(before, after)
+
+  expect(changed).not.toBe(VALIDATED_IMPACT)
+  expect(
+    guardedMigrationDifference(IMPACT_SOURCE, changed, IMPACT_TARGET),
+  ).toBeDefined()
+})

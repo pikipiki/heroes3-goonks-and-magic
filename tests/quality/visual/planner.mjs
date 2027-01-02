@@ -30,7 +30,7 @@ import {
   captureFingerprint,
   fileChanges,
   resolveBase,
-} from './workspace.mjs'
+} from './workspace.mts'
 
 function variantsPerScreen(suite, screen) {
   const format = Object.values(suiteFormats(suite)).find(({ screens }) =>

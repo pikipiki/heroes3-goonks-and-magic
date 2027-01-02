@@ -1149,5 +1149,8 @@
   "tests/quality/visual/dependency-map.mts no-restricted-syntax": 1,
   "tests/quality/dom-concealment.mts id-length": 5,
   "tests/quality/script-concealment.mts id-length": 1,
-  "tests/quality/concealment-review.mts id-length": 3
+  "tests/quality/concealment-review.mts id-length": 3,
+  "tests/quality/visual/workspace.mts id-length": 4,
+  "tests/quality/visual/ci-impact.mts id-length": 11,
+  "tests/quality/resources.test.mts goonk/namedFunctions": 9
 }

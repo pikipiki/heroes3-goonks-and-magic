@@ -6,7 +6,7 @@ list="$(mktemp)"
 
 node --input-type=module -e '
   import { readFileSync, writeFileSync } from "node:fs"
-  import { outdatedReferences } from "./tests/quality/visual/ci-impact.mjs"
+  import { outdatedReferences } from "./tests/quality/visual/ci-impact.mts"
   const [baselineDir, artifact, list] = process.argv.slice(1)
   const workflow = readFileSync(".github/workflows/pages.yml", "utf8")
   const outdated = await outdatedReferences(process.cwd(), { workflow, artifact, baselineDir }, console.error)

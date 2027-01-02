@@ -43,7 +43,7 @@ vi.mock('./visual/matrix-plan.mjs', () => ({
     width: number,
   ) => `matrix-after-${engine}-${screen}-${language}-${width}.png`,
 }))
-vi.mock('./visual/workspace.mjs', () => ({
+vi.mock('./visual/workspace.mts', () => ({
   cacheRoot: hooks.cache,
   captureFingerprint: hooks.fingerprint,
   fileChanges: hooks.changes,

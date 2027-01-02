@@ -18,6 +18,7 @@ export function activeStaticServer(
 export function acceptsReplay(role: string, original: string): boolean {
   const supportedTool =
     original.startsWith('scripts/') ||
+    original === 'tools/migration-harness/import-guard-ast.mjs' ||
     original === 'tools/migration-harness/import-guard-cli.mjs' ||
     original === 'tools/migration-harness/import-guard-paths.mjs' ||
     original ===
@@ -34,6 +35,8 @@ export function acceptsReplay(role: string, original: string): boolean {
     original === 'tests/quality/baseline.mjs' ||
     original === 'tests/quality/visual/queue-store.mjs' ||
     original === 'tests/quality/visual/dependency-map.mjs' ||
+    original === 'tests/quality/visual/ci-impact.mjs' ||
+    original === 'tests/quality/visual/workspace.mjs' ||
     original === 'tests/quality/visual/runner.mjs' ||
     original === 'tests/quality/visual/report.mjs' ||
     original === 'tests/quality/visual/pixel-tolerance.mjs' ||

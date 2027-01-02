@@ -3,7 +3,7 @@ import type {
   openDependencyMap,
 } from './dependency-map.mts'
 import type { VisualJob } from './report.mts'
-import type { resolveBase } from './workspace.mjs'
+import type { resolveBase } from './workspace.mts'
 
 type StoredMap = ReturnType<typeof buildDependencyMap>
 type RebuiltMap = Omit<StoredMap, 'screens'> & {

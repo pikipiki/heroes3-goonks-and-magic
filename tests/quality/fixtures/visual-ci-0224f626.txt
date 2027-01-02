@@ -22,7 +22,7 @@ import {
   classifyTooling,
   toolingIndex,
 } from './tooling-graph.mts'
-import { fileChanges } from './workspace.mjs'
+import { fileChanges } from './workspace.mts'
 
 export const baselineShaFile = 'baseline-sha.txt'
 

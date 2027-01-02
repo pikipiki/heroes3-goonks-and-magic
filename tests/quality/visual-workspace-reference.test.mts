@@ -15,7 +15,7 @@ import {
   captureFingerprint,
   prepareReference,
   resolveBase,
-} from './visual/workspace.mjs'
+} from './visual/workspace.mts'
 
 let temp: string, root: string, cache: string, sha: string, commandLog: string
 

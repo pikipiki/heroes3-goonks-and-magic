@@ -21,7 +21,7 @@ const hooks = vi.hoisted(() => ({
 }))
 
 vi.mock('./visual/planner.mjs', () => ({ planRun: hooks.plan }))
-vi.mock('./visual/workspace.mjs', () => ({ cacheRoot: hooks.cache }))
+vi.mock('./visual/workspace.mts', () => ({ cacheRoot: hooks.cache }))
 vi.mock('./visual/dependency-map.mts', () => ({
   openDependencyMap: (data: ScreenMap) => ({
     screens: new Map(

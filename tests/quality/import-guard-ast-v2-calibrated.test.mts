@@ -1,6 +1,6 @@
 import compiler from 'typescript'
 import { describe, expect, it } from 'vitest'
-import { scanImports } from '../../tools/migration-harness/import-guard-ast.mjs'
+import { scanImports } from '../../tools/migration-harness/import-guard-ast.mts'
 
 import type { Node } from 'typescript'
 
