@@ -1,3 +1,4 @@
+import type { ThievesGuildState } from './engine/thieves-guild-schema.mjs'
 import type { BattleUnit } from './battle-state.mjs'
 import type { MobileNativeFields } from './mobile-native-state.types.mjs'
 import type { AutosaveStorage } from './runtime-scheduling.mjs'
@@ -38,6 +39,7 @@ interface NativeResource {
 }
 
 interface NativeCollections {
+  readonly thievesGuild?: ThievesGuildState
   readonly battleUnits?: readonly NativeBattleStack[]
   readonly resourceTypes?: readonly NativeResource[]
 }

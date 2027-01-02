@@ -16,6 +16,7 @@ export interface MapPressState {
   readonly mode: string
   readonly turn?: boolean
   readonly hasPath?: boolean
+  readonly pathTurns?: number
   readonly worldView?: boolean
   readonly heroName?: string
   readonly heroes?: readonly ListedPlace[]

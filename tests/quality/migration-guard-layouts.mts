@@ -8,6 +8,7 @@ import {
   httpResponseLayout,
   lockedResponseLayout,
 } from './migration-http-response.mts'
+import { karmicReadLayout } from './migration-wog-fixtures.mts'
 import { namedOrderDraft } from './migration-named-orders.mts'
 import {
   nativeProbeLayout,
@@ -268,7 +269,8 @@ export function guardedSourceLayout(
   target: string,
   after: string,
 ): string {
-  const fixture = gameFixtureLayout(initial, target, after)
+  const classic = karmicReadLayout(initial, target, after)
+  const fixture = gameFixtureLayout(classic, target, after)
   const lookup = eraLookupLayout(fixture, target, after)
   const scenarios = mapLayout(lookup, target, after)
   const named = namedOrderDraft(scenarios, target, after)

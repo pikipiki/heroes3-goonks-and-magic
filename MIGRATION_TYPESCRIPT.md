@@ -4,6 +4,40 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, trois scénarios classiques WoG
+
+Le relais compte 369 fichiers JavaScript actifs ou prototypes à migrer
+(275 tests, 50 outils, 34 sources, 10 prototypes). Sur main, 386 restent
+au dernier point publié 6eacc4de6. Les 17 conversions du relais attendent
+la qualification groupée. Les 1 063 fichiers gelés sont inchangés.
+
+Trois conversions locales après préparation des types et des gardes
+pour le combat karmique, le butin et les équipes IA. Les contrats du
+chemin et de la guilde reprennent les champs du moteur. La vérification
+des lectures karmiques est liée à la source originale par son empreinte.
+Les projections filter/map nommées doivent restituer l’expression exacte.
+
+GitHub Actions 53297724454 a validé les huit originaux (590 assertions).
+Le rejeu Chromium 53299298049, tâche 165061652645, a réussi. Même ordre
+et mêmes journaux avant et après pour en (60), loot-artifacts (6) et
+team-ai (17), soit 83 assertions. Les deux premières mesures avaient
+échoué après les tests à cause de startsWith dans jq, corrigé en startswith.
+La mesure isolée fa8ee77f0 ne doit jamais être intégrée. Le recensement
+G2 global est distinct de ces trois comparaisons et reste à valider
+lors du cycle complet. Aucun navigateur local.
+
+Contrôle strict ciblé sur onze fichiers et lint ciblé sans erreur.
+Dix suites Node, 254 tests réussis, couverture V8 complète pour les deux
+modules contrôlés (101 instructions, 53 branches, six fonctions).
+Inventaire réconcilié et suppressions transférées sans augmentation.
+
+Suite immédiate, terminer le module partagé des combats rapides.
+Un seul envoi DeepSeek ciblé a été lancé après la preuve JavaScript.
+Vérifier le résultat avant tout nouvel envoi. Les dix fichiers du pilote
+restent à part et les grandes vagues sont suspendues. Conserver les
+contraintes du relais précédent, dont les parcours navigateur sur GitHub
+uniquement. Le dernier Safari publié reste 53284769211.
+
 ## 2 janvier 2027 — P08 et P09, pilote sur dix fichiers complexes
 
 Aucun port accepté sur dix. Les 372 fichiers du relais et les 386 sur

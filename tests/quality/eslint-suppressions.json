@@ -8386,12 +8386,12 @@
       "count": 3
     }
   },
-  "work/browser-tests/wog-four-lots-ai.mjs": {
+  "work/browser-tests/wog-four-lots-ai.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 1
     }
   },
-  "work/browser-tests/wog-four-lots-artifact-loot.mjs": {
+  "work/browser-tests/wog-four-lots-artifact-loot.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 3
     },
@@ -8423,7 +8423,7 @@
       "count": 3
     }
   },
-  "work/browser-tests/wog-four-lots-karmic.mjs": {
+  "work/browser-tests/wog-four-lots-karmic.mts": {
     "goonk/no-browser-test-bypass": {
       "count": 2
     }

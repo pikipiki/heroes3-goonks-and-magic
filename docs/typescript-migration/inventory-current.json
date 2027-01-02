@@ -18155,15 +18155,29 @@
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/wog-four-lots-adventure-fixture.mjs"
   },
-  "work/browser-tests/wog-four-lots-ai.mjs": {
-    "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:16 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-four-lots-ai.mts": {
+    "evidence": "WoG classique, Chromium, scénario team-ai. GitHub Actions 53299298049, 17 assertions réussies dans le même ordre avant et après conversion.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-four-lots-ai.mjs",
+    "guardedReplay": {
+      "originalSha256": "effead24a57d43717dd244a6905bc4241e40316ae88fcab31e58b1df0005e59e",
+      "candidateSha256": "f55b23d4f6940dd770edca1463d4859049669fea8b52b879d0032e88d621d732",
+      "tests": 1,
+      "assertionTraceSha256": "6c27a73192de710d51045dd9b38c14ece183b116ca6875039219cbf3777f4ef1"
+    }
   },
-  "work/browser-tests/wog-four-lots-artifact-loot.mjs": {
-    "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:13 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-four-lots-artifact-loot.mts": {
+    "evidence": "WoG classique, Chromium, scénario loot-artifacts. GitHub Actions 53299298049, 6 assertions réussies dans le même ordre avant et après conversion.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-four-lots-artifact-loot.mjs",
+    "guardedReplay": {
+      "originalSha256": "9a958981d7a3323441b943827c24e08b6bf726fccc82733435bc763d53e7efbd",
+      "candidateSha256": "9562e25fde6dd15157b8780d5704adb7d16e2cf8e337f9a4bac7711646bbfd5f",
+      "tests": 1,
+      "assertionTraceSha256": "dc6d5770f8ba38bc712bb8b831be7486570cd2cd116dd35720a22e2120e3ee97"
+    }
   },
   "work/browser-tests/wog-four-lots-bounty.mjs": {
     "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:9 (import); classification evidence, execution proof separate",
@@ -18180,10 +18194,17 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/wog-four-lots-karmic.mjs": {
-    "evidence": "work/browser-tests/wog-four-lots-classic-native-e2e.mjs:14 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-four-lots-karmic.mts": {
+    "evidence": "WoG classique, Chromium, scénario en. GitHub Actions 53299298049, 60 assertions réussies dans le même ordre avant et après conversion.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-four-lots-karmic.mjs",
+    "guardedReplay": {
+      "originalSha256": "086be2815a114a8fef7346011483d67b0a59b44c1f4a046314930e1670af1b4d",
+      "candidateSha256": "72b09f4ba74e75ac815052e12decda92a81843bbdb842e43a731862edb500e38",
+      "tests": 1,
+      "assertionTraceSha256": "75176d24e6d6cf03fb248ebdeb26f274cf7d2027fe70567e4ef55bc12792bf5b"
+    }
   },
   "work/browser-tests/wog-four-lots-loot.mts": {
     "evidence": "WoG classique en anglais sous Chromium avec graine serveur 726. Même prime au jour 10 et 60 assertions Node dans le même ordre, dont trois pour le butin.",
@@ -29192,12 +29213,17 @@
     "role": "active_tool",
     "owner": "quality",
     "control": "native",
-    "evidence": "Vérifie la restitution de l’objet littéral initial après affinements et liaison constante unique. Couverture V8 ciblée complète."
+    "evidence": "Restitue un objet littéral ou une projection filter/map après garde et liaison constante unique. Couverture V8 ciblée complète."
+  },
+  "tests/quality/migration-karmic-reads.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest, contrôles des lectures WoG, du chemin, de l’empreinte, des ordres et des assertions."
   },
   "tests/quality/migration-guard-return.test.mts": {
     "role": "active_test",
     "owner": "quality",
-    "evidence": "Vitest, 18 cas de restitution et refus de modifications du résultat."
+    "evidence": "Vitest, 32 cas de restitution ou de refus des retours modifiés."
   },
   "tests/quality/migration-http-response.mts": {
     "role": "active_tool",

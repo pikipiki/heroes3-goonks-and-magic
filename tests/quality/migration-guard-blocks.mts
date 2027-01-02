@@ -1,5 +1,5 @@
 import typescript from 'typescript'
-import { guardedObject } from './migration-guard-return.mts'
+import { guardedReturn } from './migration-guard-return.mts'
 import { rethrowsFileError } from './migration-reload-guard.mts'
 
 import { sameErasedModule } from './check-erased-module.mts'
@@ -23,7 +23,7 @@ export function restoredArrowExpression(
       !typescript.isIfStatement(statement) || !guards.has(statement),
   )
   if (statements.length === 2) {
-    const expression = guardedObject(block)
+    const expression = guardedReturn(block)
 
     return expression ? { body: block, expression } : undefined
   }

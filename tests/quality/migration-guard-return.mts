@@ -2,11 +2,35 @@ import typescript from 'typescript'
 
 import { identifiers } from './migration-guard-imports.mts'
 
-import type { Block, ObjectLiteralExpression } from 'typescript'
+import type { Block, Expression } from 'typescript'
 
-export function guardedObject(
-  block: Block,
-): ObjectLiteralExpression | undefined {
+function filteredMapping(expression: Expression): boolean {
+  if (!typescript.isCallExpression(expression)) {
+    return false
+  }
+
+  const method = expression.expression
+  if (
+    !typescript.isPropertyAccessExpression(method) ||
+    method.name.text !== 'map'
+  ) {
+    return false
+  }
+
+  const source = method.expression
+  if (!typescript.isCallExpression(source)) {
+    return false
+  }
+
+  const filter = source.expression
+
+  return (
+    typescript.isPropertyAccessExpression(filter) &&
+    filter.name.text === 'filter'
+  )
+}
+
+export function guardedReturn(block: Block): Expression | undefined {
   const statements = block.statements
   const binding = statements.at(-2)
   const result = statements.at(-1)
@@ -37,7 +61,10 @@ export function guardedObject(
   }
 
   const initial = entry.initializer
-  if (!initial || !typescript.isObjectLiteralExpression(initial)) {
+  const supported =
+    initial &&
+    (typescript.isObjectLiteralExpression(initial) || filteredMapping(initial))
+  if (!supported) {
     return undefined
   }
 

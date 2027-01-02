@@ -170,3 +170,44 @@ export function closureLayout(source: string, imports: string): string {
 
   return guarded
 }
+
+const KARMIC_FILE = 'work/browser-tests/wog-four-lots-karmic.mts'
+const KARMIC_SOURCE =
+  '086be2815a114a8fef7346011483d67b0a59b44c1f4a046314930e1670af1b4d'
+const KARMIC_READS = new Map([
+  ['heroOpened', "goonkMobileState.mode === 'hero'"],
+  ['mapTurnReady', "goonkMobileState.mode === 'map' && goonkMobileState.turn"],
+  ['battleOpened', "goonkMobileState.mode === 'battle'"],
+  ['heroExperience', 'goonkMobileState.heroWindow.experience'],
+])
+
+export function karmicReadLayout(
+  source: string,
+  target: string,
+  candidate: string,
+): string {
+  if (target !== KARMIC_FILE || !candidate.includes('heroOpened')) {
+    return source
+  }
+
+  const digest = createHash('sha256').update(source).digest('hex')
+  if (digest !== KARMIC_SOURCE) {
+    return source
+  }
+
+  const declarations = []
+  let layout = source
+  for (const [name, expression] of KARMIC_READS) {
+    const callback = '() => ' + expression
+    const standalone = callback + ')'
+    const argument = callback + ','
+
+    layout = layout.replaceAll(standalone, name + ')')
+    layout = layout.replaceAll(argument, name + ',')
+    declarations.push('const ' + name + ' = ' + callback)
+  }
+
+  const entry = 'export async function verifyKarmicBattle'
+
+  return layout.replace(entry, declarations.join('\n') + '\n' + entry)
+}
