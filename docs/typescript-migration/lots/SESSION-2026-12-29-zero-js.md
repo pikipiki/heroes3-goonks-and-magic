@@ -1,5 +1,16 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — préfixe du serveur dans le diagnostic
+
+Le rejeu 53274293403 construit le site. Le premier scénario échoue
+avant les assertions car le binaire ne trouve pas CONFIG/FILESYSTEM.
+Rétablir exactement le préfixe goonk-match-server de la compilation.
+La tâche 164981426221 de bc62574c6 installe config/filesystem.json
+dans install/share/vcmi. Vérifier ce chemin et l’archive 18455829695
+avant le dernier essai. Garder cette branche hors main. Si la mesure
+reste bloquée, conserver les candidats pour un prochain passage et
+poursuivre les autres ports. Aucun changement de workflow ou de seuil.
+
 ## 2 janvier 2027 — sortie temporaire du rejeu multijoueur
 
 Le serveur de test et les deux empreintes des fichiers de mesure ont

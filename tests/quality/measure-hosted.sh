@@ -5,25 +5,26 @@ test "$GITHUB_REPOSITORY" = pikipiki/heroes3-goonks-and-magic
 test "$GITHUB_REF_NAME" = migration/mesure-hebergement-270102
 test "$GITHUB_EVENT_NAME" = workflow_dispatch
 proof="$1"
-work="$RUNNER_TEMP/paired-hosted"
+work="$RUNNER_TEMP/goonk-match-server"
 mkdir "$work"
 before=tests/quality/fixtures/hosted-before.diff
 after=tests/quality/fixtures/hosted-after.diff
 echo "1bc332b4bdad52f82f137df78b4eecbf8853f014b93f84cfbb323a545960a2d4  $before" | sha256sum -c -
 echo "2e637da64b88289c6a3cb440b40bc9fc559b6fc6c34c9ac4e3f630fb94b304cb  $after" | sha256sum -c -
-gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18453813970/zip" > "$work/server.zip"
-echo "b7b216c2027b3c46a877402b1eda6807b2355357a24f7c4ecbc48c282d30bc90  $work/server.zip" | sha256sum -c -
+gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18455829695/zip" > "$work/server.zip"
+echo "eab12e29c8f542a16cbeb5351f701d9ffb0eb94d9886d74896f737a767d42b13  $work/server.zip" | sha256sum -c -
 unset GH_TOKEN
 (
   cd "$work"
   unzip -q server.zip
-  test "$(cat source-sha.txt)" = 53b242d23f41e114891356997fa7f12c005ff02b
+  test "$(cat source-sha.txt)" = bc62574c6a7dbfd010da84aba458f720cb737184
   sha256sum -c server.sha256
   tar -xf server.tar
 )
 export GOONK_MATCH_SERVER_FOLDER="$work"
 export GOONK_MATCH_SERVER="$work/install/bin/vcmiserver"
 test -x "$GOONK_MATCH_SERVER"
+test -r "$work/install/share/vcmi/config/filesystem.json"
 bash tests/quality/match-server.sh
 pnpm --dir work/browser-tests install --frozen-lockfile --ignore-scripts
 node node_modules/playwright-core/cli.js install --only-shell chromium webkit
