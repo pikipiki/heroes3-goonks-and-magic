@@ -4,6 +4,8 @@ import type {
 } from './shared-device-steps.types.mjs'
 
 export interface SharedBattleState extends SharedDeviceState {
+  readonly canEndTactics?: boolean
+  readonly dialogKind?: string
   readonly activeStack?: number
   readonly spellTargeting?: boolean
   readonly canAct?: boolean
@@ -21,7 +23,7 @@ export interface SharedBattleGame extends SharedDeviceGame {
     message:
       { readonly file: string } | { readonly pointer: readonly number[] },
   ): Promise<void>
-  state(): SharedDeviceState
+  state(): SharedBattleState
   reach(
     label: string,
     accepted: (state: SharedBattleState) => boolean | undefined,

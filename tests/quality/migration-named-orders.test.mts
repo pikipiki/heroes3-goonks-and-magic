@@ -71,3 +71,26 @@ test('names only the original banner pickup order and preserves its slot', () =>
   expect(guardedMigrationDifference(original, changed, target)).toBeDefined()
   expect(guardedMigrationDifference(original, moved, target)).toBeDefined()
 })
+
+test('rejects substitutions from other sources in the mobile upgrade journey', () => {
+  const target = 'work/browser-tests/mobile-upgrade-e2e.mts'
+  const unrelated = readFileSync(
+    new URL('./fixtures/banner-transfer-40912025.txt', import.meta.url),
+    'utf8',
+  )
+  const altered = ORIGINAL.replace('command(63)', 'command(55)')
+
+  expect(namedOrderDraft(unrelated, target)).toBe(unrelated)
+  expect(namedOrderDraft(altered, target)).toBe(altered)
+  expect(guardedMigrationDifference(ORIGINAL, EXPECTED, target)).toBeDefined()
+})
+
+test('keeps game methods outside the exact replay fixture unchanged', () => {
+  const unrelated = 'await game.command(0)'
+  const changed = IMPORT + 'await game.command(orderCodes.cancel)'
+  const target = 'work/browser-tests/battle-replay-native-e2e.mts'
+
+  expect(namedOrderDraft(unrelated, TARGET)).toBe(unrelated)
+  expect(namedOrderDraft(unrelated, target)).toBe(unrelated)
+  expect(guardedMigrationDifference(unrelated, changed, target)).toBeDefined()
+})

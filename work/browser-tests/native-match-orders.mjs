@@ -1,4 +1,4 @@
-import { flag, integer, request, text } from './native-match-messages.mjs'
+import { flag, integer, request, text } from './native-match-messages.mts'
 
 const orderTypes = {
   move: 182,

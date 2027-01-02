@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
-import { requests } from './native-match-messages.mjs'
+import { requests } from './native-match-messages.mts'
 import { markets, offers, orders } from './native-match-orders.mjs'
-import { sitDown } from './native-match-seat.mjs'
+import { sitDown } from './native-match-seat.mts'
 import { openNativeMatchServer } from './native-match-server.mjs'
 import {
   buildServicesMap,

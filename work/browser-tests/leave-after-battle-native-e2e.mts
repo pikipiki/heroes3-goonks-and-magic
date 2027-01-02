@@ -6,11 +6,12 @@ import {
   result,
   startLocalGame,
 } from './quick-battle-steps.mjs'
+import type { QuickGame } from './quick-battle-steps.types.mts'
 
 const kind = process.env.TEST_BROWSER || 'chromium'
 const returnToMenu = 71
 
-async function leaveAfterBattle(game) {
+async function leaveAfterBattle(game: QuickGame): Promise<void> {
   await fightQuickly(game)
   await result(game)
     .getByRole('button', { name: /Confirm$/u })
@@ -21,7 +22,7 @@ async function leaveAfterBattle(game) {
 }
 
 const { game, host, close } = await openQuickBattles(kind)
-const loads = []
+const loads: string[] = []
 try {
   game.page.on('load', () => loads.push(game.page.url()))
   await createMatch(game, host)

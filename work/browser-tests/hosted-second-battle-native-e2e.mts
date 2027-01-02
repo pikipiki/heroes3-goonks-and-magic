@@ -19,11 +19,16 @@ import {
   troops,
 } from './native-services-map.mts'
 
+import type { Locator, Page } from 'playwright-core'
+import type { SharedBattleGame } from './shared-battle-native-e2e.types.mts'
+import type { HostedScenarioEngine } from './hosted-match-steps.types.mts'
+
 const kind = process.env.TEST_BROWSER || 'chromium'
 const origin = process.env.GOONK_TEST_ORIGIN || 'http://127.0.0.1:8777'
 const scenario = 'MAPS/hosted-return'
-const button = (scope, name) => scope.getByRole('button', { name })
-const peasants = (tile) =>
+const button = (scope: Locator | Page, name: string | RegExp): Locator =>
+  scope.getByRole('button', { name })
+const peasants = (tile: [number, number]) =>
   place('monster', 'core:peasant', tile, {
     amount: 1,
     character: 'savage',
@@ -40,7 +45,7 @@ const map = buildServicesMap(
   { red: 'PlayerOrAI', blue: 'PlayerOrAI' },
 )
 
-async function winBattle(game) {
+async function winBattle(game: SharedBattleGame): Promise<number> {
   const { page } = game
   const first = await reachFight(game)
   while (game.state().mode === 'battle') {
@@ -58,22 +63,24 @@ async function winBattle(game) {
   return first.battleUnits.length
 }
 
-async function returnToMatch(game) {
+async function returnToMatch(game: SharedBattleGame): Promise<void> {
   await game.page.reload()
   await game.reach('The menu', ({ mode }) => mode === 'menu')
   await button(game.page, 'Resume match').tap()
   await reachMatch(game, 'The match again')
 }
 
-const engine = openNativeMatchServer(process.env.GOONK_MATCH_SERVER)
+const engine: HostedScenarioEngine = openNativeMatchServer(
+  process.env.GOONK_MATCH_SERVER,
+)
 writeFileSync(path.join(engine.game, 'Maps/hosted-return.vmap'), map)
 const host = openLocalMatchHost({
   ...engine,
-  scenarios: async (players) =>
+  scenarios: async (players: string | number | null) =>
     (await engine.scenarios(players)).filter((entry) => entry.id === scenario),
 })
 const site = await openLocalSite({ origin, service: host.service })
-let game
+let game: SharedBattleGame | undefined
 try {
   game = await openNativeGame(kind, {
     viewport: tablet,

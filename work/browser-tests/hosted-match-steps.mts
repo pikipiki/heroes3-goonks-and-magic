@@ -16,8 +16,12 @@ export const button = (scope: Locator | Page, name: string): Locator =>
   scope.getByRole('button', { name, exact: true })
 
 export const useLocalHost =
-  (host: HostedFixtureHost): ((page: Page) => Promise<void>) =>
+  (host: HostedFixtureHost): ((page?: Page) => Promise<void>) =>
   async (page) => {
+    if (page === undefined) {
+      throw new Error('Missing host page')
+    }
+
     await page.addInitScript<readonly [string, string]>(
       ([path, publicKey]: readonly [string, string]): void => {
         const endpoint = new URL(path, location.origin).href

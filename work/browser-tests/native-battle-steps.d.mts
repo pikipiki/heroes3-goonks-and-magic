@@ -1,6 +1,7 @@
 import type { Locator, Page } from 'playwright-core'
 import type {
   SharedBattleGame,
+  SharedBattleState,
   BattleTurn,
 } from './shared-battle-native-e2e.types.mjs'
 
@@ -25,6 +26,10 @@ export function myTurn(
   game: SharedBattleGame,
   accepted?: (state: BattleTurn) => boolean | undefined,
 ): Promise<BattleTurn>
+
+export function reachPlacement(
+  game: SharedBattleGame,
+): Promise<SharedBattleState>
 
 export function reachFight(game: SharedBattleGame): Promise<BattleTurn>
 

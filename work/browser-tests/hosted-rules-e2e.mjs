@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
-import { changeTypes, requests } from './native-match-messages.mjs'
+import { changeTypes, requests } from './native-match-messages.mts'
 import { markets, offers, orders } from './native-match-orders.mjs'
-import { sitDown } from './native-match-seat.mjs'
+import { sitDown } from './native-match-seat.mts'
 import { openNativeMatchServer } from './native-match-server.mjs'
 
 const objects = Array.from({ length: 1200 }, (empty, index) => index)

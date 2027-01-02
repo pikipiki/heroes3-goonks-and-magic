@@ -1,12 +1,21 @@
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import { readFileSync } from 'node:fs'
-import { frame, greeting, readAnswers } from './native-match-messages.mjs'
+import { frame, greeting, readAnswers } from './native-match-messages.mts'
+
+import type {
+  MatchPair,
+  MatchSeat,
+  SeatEngine,
+} from './native-match-seat.types.mts'
 
 const versionPosition = 4
 const answerLimit = 30_000
 
-const within = (promise, label) => {
+const within = <Result,>(
+  promise: Promise<Result>,
+  label: string,
+): Promise<Result> => {
   const signal = AbortSignal.timeout(answerLimit)
   return Promise.race([
     promise,
@@ -16,7 +25,7 @@ const within = (promise, label) => {
   ])
 }
 
-export function sitDown(engine, seat) {
+export function sitDown(engine: SeatEngine, seat: number): MatchSeat {
   const version = readFileSync(engine.checkpoint).readInt32LE(versionPosition)
   const stream = engine.join(seat)
   const answers = readAnswers(stream)
@@ -40,10 +49,13 @@ export function sitDown(engine, seat) {
   }
 }
 
-export async function twoPlayerMatch(engine) {
+export async function twoPlayerMatch(engine: SeatEngine): Promise<MatchPair> {
   const scenario = (await engine.scenarios(2)).find(({ seats }) =>
     seats.every(({ human }) => human),
   )
+  if (scenario === undefined) {
+    throw new Error('Missing scenario for two players')
+  }
   const seats = scenario.seats.map(({ color }) => color)
   assert.deepEqual(seats, [0, 1])
   return { scenario: scenario.id, seats, factions: seats.map(() => null) }

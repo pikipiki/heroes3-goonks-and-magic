@@ -4,6 +4,36 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, deuxième passage multijoueur
+
+Sur main, Pages 53281322023 reste verte à 6eacc4de6. Safari distant
+53284769211 a réussi en portrait et paysage. Il reste 386 fichiers
+JavaScript actifs sur main. Le relais en compte 372, dont 278 tests,
+50 outils, 34 sources et 10 prototypes. Les 14 conversions en attente de
+publication comprennent les cinq précédentes et neuf reprises multijoueurs.
+
+La tâche 165029244042 du rejeu 53288956908 a réussi. Les neuf parcours
+avant et après ont exécuté les mêmes 5 631 assertions réussies dans le même
+ordre. Les preuves individuelles figurent dans l’inventaire. Les contrats
+de combat rapide et des ordres sont partagés. Les 56 tests Node ciblés
+passent, l’inventaire concorde et les 1 063 originaux sont intacts.
+Le bilan G2 de cette branche de mesure reste rouge avec 183 variantes
+périmées. Ne pas intégrer la branche de mesure. Recontrôler G2 lors du
+prochain lot complet. Aucun navigateur local.
+
+Garder mobile-upgrade-e2e de côté. Le JavaScript initial échoue dans
+53287411452 sur la sixième commande, qui contient trois zéros de plus
+que la valeur attendue. Ne pas changer cette assertion.
+
+Pilote isolé en cours sur dix fichiers complexes, huit suites et deux
+modules. Référence JavaScript de 93 tests réussis, 15 ignorés sous
+conditions existantes et 3 487 assertions. Dix témoins négatifs rejetés.
+Comparer les binômes après contrôle des types et des gardes. Le protocole
+autorise les réponses JSON et interdit les appels directs aux outils.
+Ne pas confondre orchestration assistée et autonomie du modèle. Aucune
+grande vague ni modification des workflows. Poursuivre les contrats
+partagés et regrouper les conversions avant qualification et publication.
+
 ## 2 janvier 2027 — P08 et P09, publication des 140 ports et cinq reprises
 
 Pages 53281322023 a publié 6eacc4de6a4eb568529beddb4ffabfd682825e34

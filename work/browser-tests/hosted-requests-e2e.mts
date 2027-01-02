@@ -4,22 +4,30 @@ import {
   prepareMatch,
   requests,
   restartMatch,
-} from './native-match-messages.mjs'
-import { sitDown, twoPlayerMatch } from './native-match-seat.mjs'
+} from './native-match-messages.mts'
+import { sitDown, twoPlayerMatch } from './native-match-seat.mts'
 import { openNativeMatchServer } from './native-match-server.mjs'
+
+import type { MatchSeat } from './native-match-seat.types.mts'
 
 const refusedDepth = 1000
 const acceptedDepth = 100
-const [first, second] = [0, 1]
+const [first, second]: [number, number] = [0, 1]
 
-async function checkRequestedSave(host, checkpoint) {
+async function checkRequestedSave(
+  host: MatchSeat,
+  checkpoint: string,
+): Promise<void> {
   const saved = readFileSync(checkpoint)
   await host.ask(requests.save('Saves/Seat'))
   assert.ok(!existsSync(checkpoint.replace('Hosted-Turn', 'Seat')))
   assert.ok(readFileSync(checkpoint).equals(saved), 'The save is intact')
 }
 
-async function checkOwnRequests(host, guest) {
+async function checkOwnRequests(
+  host: MatchSeat,
+  guest: MatchSeat,
+): Promise<void> {
   assert.equal(await host.ask(requests.statistics()), true)
   assert.equal(await host.ask(requests.nestedState(acceptedDepth)), true)
   const forHost = [
@@ -35,7 +43,10 @@ async function checkOwnRequests(host, guest) {
   assert.equal(await guest.ask(requests.pause()), true, 'Its own pause')
 }
 
-async function checkUnreadableMessages(join, host) {
+async function checkUnreadableMessages(
+  join: (seat: number) => MatchSeat,
+  host: MatchSeat,
+): Promise<void> {
   const nested = requests.nestedState(refusedDepth)
   for (const content of [
     nested({ player: second, number: 1 }),
@@ -54,7 +65,7 @@ const engine = openNativeMatchServer(process.env.GOONK_MATCH_SERVER)
 try {
   const match = await twoPlayerMatch(engine)
   await engine.start(match)
-  const join = (seat) => sitDown(engine, seat)
+  const join = (seat: number): MatchSeat => sitDown(engine, seat)
   const host = join(first)
   const guest = join(second)
   await checkRequestedSave(host, engine.checkpoint)

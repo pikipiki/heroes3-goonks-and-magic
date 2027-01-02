@@ -5,9 +5,21 @@ import { orderCodes } from '../../src/browser/engine/order-codes.mts'
 
 import type { Node, NumericLiteral } from 'typescript'
 
-const BANNER = 'work/browser-tests/henchman-banner-transfer.mts'
-const BANNER_DIGEST =
-  '40912025b23fe656b23d82770e552f97ab81348ecd114372b577fb330459cb68'
+const BATTLE_REPLAY = 'work/browser-tests/battle-replay-native-e2e.mts'
+const LOCKED_SOURCES = new Map([
+  [
+    BATTLE_REPLAY,
+    'a1beaaf7e82fea60747ec7418bae3eed616920f20c3e6338f6d2b8174c52cb87',
+  ],
+  [
+    'work/browser-tests/henchman-banner-transfer.mts',
+    '40912025b23fe656b23d82770e552f97ab81348ecd114372b577fb330459cb68',
+  ],
+  [
+    'work/browser-tests/mobile-upgrade-e2e.mts',
+    '59199e529e4538667106abcb54d9745732d1cdb40cc3d64f24295ee1abc4d722',
+  ],
+])
 const WOG_CASE = /^work\/browser-tests\/wog-[a-z\d-]+-cases\.mts$/u
 const IMPORT =
   "import { orderCodes } from '../../src/browser/engine/order-codes.mts'\n"
@@ -16,15 +28,17 @@ for (const [name, code] of Object.entries(orderCodes)) {
   NAMES.set(code, name)
 }
 
-function orderArgument(node: Node): NumericLiteral | undefined {
-  if (
-    !typescript.isCallExpression(node) ||
-    !typescript.isIdentifier(node.expression)
-  ) {
+function orderArgument(
+  node: Node,
+  replay: boolean,
+): NumericLiteral | undefined {
+  if (!typescript.isCallExpression(node) || node.questionDotToken) {
     return undefined
   }
 
-  if (node.expression.text !== 'command' || node.questionDotToken) {
+  const callee = node.expression
+  const expected = replay ? 'game.command' : 'command'
+  if (callee.getText() !== expected) {
     return undefined
   }
 
@@ -41,10 +55,11 @@ export function namedOrderDraft(
   candidate?: string,
 ): string {
   const unchanged = candidate !== undefined && !candidate.includes('orderCodes')
-  const transfer =
-    target === BANNER &&
-    createHash('sha256').update(source).digest('hex') === BANNER_DIGEST
-  const allowed = transfer || WOG_CASE.test(target)
+  const digest = LOCKED_SOURCES.get(target)
+  const exactSource =
+    digest !== undefined &&
+    createHash('sha256').update(source).digest('hex') === digest
+  const allowed = exactSource || WOG_CASE.test(target)
   if (!allowed || unchanged) {
     return source
   }
@@ -62,7 +77,7 @@ export function namedOrderDraft(
   const argumentsFound: NumericLiteral[] = []
 
   function visit(node: Node): void {
-    const argument = orderArgument(node)
+    const argument = orderArgument(node, target === BATTLE_REPLAY)
     if (argument) {
       argumentsFound.push(argument)
     }

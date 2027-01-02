@@ -16395,10 +16395,17 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/battle-replay-native-e2e.mjs": {
-    "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
+  "work/browser-tests/battle-replay-native-e2e.mts": {
+    "evidence": "GitHub Actions 53288956908, 1 parcours et 16 assertions réussies dans le même ordre avant et après conversion. battle-replay-native-e2e.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/battle-replay-native-e2e.mjs",
+    "guardedReplay": {
+      "originalSha256": "a1beaaf7e82fea60747ec7418bae3eed616920f20c3e6338f6d2b8174c52cb87",
+      "candidateSha256": "43b28a23fe4d083f0fb70f759a00e18882011de161303afa0ce230f9bafdc83c",
+      "tests": 1,
+      "assertionTraceSha256": "a06edc4f0730041b9f175e3e8523decaf99b812bc022e7ae0c1d1fa6bca92ad8"
+    }
   },
   "work/browser-tests/battle-tactics-native-interaction.mjs": {
     "evidence": "work/browser-tests/battle-target-picker-native-e2e.mjs:5 (import); classification evidence, execution proof separate",
@@ -16614,15 +16621,29 @@
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/hosted-alert-ack-fixture.mjs"
   },
-  "work/browser-tests/hosted-battle-native-e2e.mjs": {
-    "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
+  "work/browser-tests/hosted-battle-native-e2e.mts": {
+    "evidence": "GitHub Actions 53288956908, 1 parcours et 7 assertions réussies dans le même ordre avant et après conversion. hosted-battle-native-e2e.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/hosted-battle-native-e2e.mjs",
+    "guardedReplay": {
+      "originalSha256": "984e68a401e8736339a819453905a91cac50f65af5b85d590a502692124a48e4",
+      "candidateSha256": "2af618317a1d902d1c2d3e12eb87a0ccb974603775b37c1cd56b9cc14a8815bc",
+      "tests": 1,
+      "assertionTraceSha256": "95aca81d8a9ec131832ede710bb2e87c6f80a35bc39f0af6d9e277b102921d54"
+    }
   },
-  "work/browser-tests/hosted-battle-orders-e2e.mjs": {
-    "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
+  "work/browser-tests/hosted-battle-orders-e2e.mts": {
+    "evidence": "GitHub Actions 53288956908, 1 parcours et 345 assertions réussies dans le même ordre avant et après conversion. hosted-battle-orders-e2e.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/hosted-battle-orders-e2e.mjs",
+    "guardedReplay": {
+      "originalSha256": "858a61f0444a65038f5f293afbe9b15567dd847389b8b3af4394055f58415a89",
+      "candidateSha256": "e39472dc6e61978fd109b34bf60869da33a13ab76dbf2dd8951fa4215a3366a6",
+      "tests": 1,
+      "assertionTraceSha256": "33b039c8b4672fc9b8a844e30a698686bdad8b9387d2c9fb90b62aceede5075b"
+    }
   },
   "work/browser-tests/hosted-castles-proof-compare.mts": {
     "evidence": "G2 via build:ui, 32 exécutions, 864 assertions Playwright et 35 Node. Les 96 PNG sont identiques avant et après conversion.",
@@ -16670,21 +16691,35 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/hosted-match-native-e2e.mjs": {
-    "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
+  "work/browser-tests/hosted-match-native-e2e.mts": {
+    "evidence": "GitHub Actions 53288956908, 1 parcours et 13 assertions réussies dans le même ordre avant et après conversion. hosted-match-native-e2e.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/hosted-match-native-e2e.mjs",
+    "guardedReplay": {
+      "originalSha256": "7376b6d79a1a858f61cb227f35850cf4d7dc4a03049e43075cf5f91b2d695c92",
+      "candidateSha256": "5cb3fffb71f1db0f228c3780d64ce48a97d597d33cd5b21616ff6b10ca2494c6",
+      "tests": 1,
+      "assertionTraceSha256": "a978015165577063035f129dbe22c3c26f6ab400b6ff70a0e768019df0d613e9"
+    }
   },
   "work/browser-tests/hosted-match-steps.mts": {
-    "evidence": "work/browser-tests/hosted-battle-native-e2e.mjs (import); classification evidence, execution proof separate",
+    "evidence": "work/browser-tests/hosted-battle-native-e2e.mts (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/hosted-match-steps.mjs"
   },
-  "work/browser-tests/hosted-requests-e2e.mjs": {
-    "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
+  "work/browser-tests/hosted-requests-e2e.mts": {
+    "evidence": "GitHub Actions 53288956908, 1 parcours et 30 assertions réussies dans le même ordre avant et après conversion. hosted-requests-e2e.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/hosted-requests-e2e.mjs",
+    "guardedReplay": {
+      "originalSha256": "132810173b0a583ed99cf564919470748cd2de91a058684cb95a122a300abbc6",
+      "candidateSha256": "0f9abb609ece9824d4378d89ab485b96e3edf995cb409193d421ab6028cd9722",
+      "tests": 1,
+      "assertionTraceSha256": "5ee1ee3b7dfb73653455ca2ab0bd6064d66f34e1a684c5c27aa48e09b35cf75b"
+    }
   },
   "work/browser-tests/hosted-rules-e2e.mjs": {
     "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
@@ -16696,10 +16731,17 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/hosted-second-battle-native-e2e.mjs": {
-    "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
+  "work/browser-tests/hosted-second-battle-native-e2e.mts": {
+    "evidence": "GitHub Actions 53288956908, 1 parcours et 5 assertions réussies dans le même ordre avant et après conversion. hosted-second-battle-native-e2e.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/hosted-second-battle-native-e2e.mjs",
+    "guardedReplay": {
+      "originalSha256": "4fc4b8fa19aaf8e5ff1d3d399f083ac3f08012cdb8bf58017b9b2e546af9832a",
+      "candidateSha256": "575321599343ce99b60dfd3831701b28a4db23fa79a895c077cee5c28f1467e3",
+      "tests": 1,
+      "assertionTraceSha256": "8d23d7ea78c5192520adbda92e97d834692224065c49dbca2010ab49d91cb4ab"
+    }
   },
   "work/browser-tests/hosting-e2e.mjs": {
     "evidence": "Ancien fichier de test que plus aucun contrôle ne lance : lots/PARCOURS-anciens-2026-12-22.md",
@@ -16739,10 +16781,17 @@
     "owner": "quality",
     "role": "removed"
   },
-  "work/browser-tests/leave-after-battle-native-e2e.mjs": {
-    "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
+  "work/browser-tests/leave-after-battle-native-e2e.mts": {
+    "evidence": "GitHub Actions 53288956908, 1 parcours et 8 assertions réussies dans le même ordre avant et après conversion. leave-after-battle-native-e2e.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/leave-after-battle-native-e2e.mjs",
+    "guardedReplay": {
+      "originalSha256": "3f9c2d03f6b81a8f2026438580dcd1804c26711e3cb96384b855c2e466120285",
+      "candidateSha256": "81703474b8de0e4d67a988f0de2db5fb6b2d3a8bcfe4ea52b4586d9daa1eb1ce",
+      "tests": 1,
+      "assertionTraceSha256": "c5e5715eee8db441d3be38088e8c0f06ca05265c44f1df07c91e390988e92574"
+    }
   },
   "work/browser-tests/libopfs-bridge-absolute-mount.mts": {
     "evidence": "Parcours Chromium libopfs. Un appel à une assertion à l’identique.",
@@ -16916,7 +16965,7 @@
     "role": "active_test"
   },
   "work/browser-tests/local-match-host.mjs": {
-    "evidence": "work/browser-tests/hosted-match-native-e2e.mjs (import); classification evidence, execution proof separate",
+    "evidence": "work/browser-tests/hosted-match-native-e2e.mts (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -17125,23 +17174,37 @@
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/native-match-messages.mjs": {
-    "evidence": "work/browser-tests/hosted-requests-e2e.mjs (import); classification evidence, execution proof separate",
+  "work/browser-tests/native-match-messages.mts": {
+    "evidence": "GitHub Actions 53288956908, 4 parcours et 5582 assertions réussies dans le même ordre avant et après conversion. hosted-requests-e2e, hosted-battle-orders-e2e, hosted-rules-e2e, hosted-identifiers-e2e.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/native-match-messages.mjs",
+    "guardedReplay": {
+      "originalSha256": "1dd77381aa5e3246e59e745e3d03ee9ee1a4f582972254b470c7e9486d4e9f6a",
+      "candidateSha256": "e7268913c09896ef27f36d11eb12f25592e01bf93e5fb4b70c1a23763ec6f914",
+      "tests": 4,
+      "assertionTraceSha256": "a46830eb6da97fedb9ff8ae2d1bb4040d3a1c86e572f8e9c7bf43bce331229d9"
+    }
   },
   "work/browser-tests/native-match-orders.mjs": {
     "evidence": "work/browser-tests/hosted-identifiers-e2e.mjs (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
-  "work/browser-tests/native-match-seat.mjs": {
-    "evidence": "tests/quality/engine-journeys/hosted-1.txt (explicit path); classification evidence, execution proof separate",
+  "work/browser-tests/native-match-seat.mts": {
+    "evidence": "GitHub Actions 53288956908, 4 parcours et 5582 assertions réussies dans le même ordre avant et après conversion. hosted-requests-e2e, hosted-battle-orders-e2e, hosted-rules-e2e, hosted-identifiers-e2e.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/native-match-seat.mjs",
+    "guardedReplay": {
+      "originalSha256": "cdd7dd99f40605fac45354d0f2e94306cbcdc5482fc21f8f19c337ec9efc0221",
+      "candidateSha256": "29268dd458daca08f967001301d88df7463ec5a07c9cfd1080a355c5fb6b5888",
+      "tests": 4,
+      "assertionTraceSha256": "a46830eb6da97fedb9ff8ae2d1bb4040d3a1c86e572f8e9c7bf43bce331229d9"
+    }
   },
   "work/browser-tests/native-match-server.mjs": {
-    "evidence": "work/browser-tests/hosted-match-native-e2e.mjs (import); classification evidence, execution proof separate",
+    "evidence": "work/browser-tests/hosted-match-native-e2e.mts (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -17537,7 +17600,7 @@
     }
   },
   "work/browser-tests/quick-battle-steps.mjs": {
-    "evidence": "work/browser-tests/battle-replay-native-e2e.mjs (import); classification evidence, execution proof separate",
+    "evidence": "work/browser-tests/battle-replay-native-e2e.mts (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },

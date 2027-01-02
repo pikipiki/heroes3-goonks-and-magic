@@ -1,3 +1,10 @@
+import type {
+  Packet,
+  MatchRequests,
+  MessageHeader,
+  MatchAnswer,
+} from './native-match-messages.types.mts'
+
 const headerLength = 4
 const encoded = { group: 7, part: 0x7f, more: 0x80, last: 0x3f, minus: 0x40 }
 const messageTypes = {
@@ -31,33 +38,37 @@ const slotAlternative = 1
 const listAlternative = 4
 const loadGame = 1
 
-export const flag = (value) => Buffer.from([value ? 1 : 0])
+export const flag: (value: boolean) => Buffer = (value) =>
+  Buffer.from([value ? 1 : 0])
 
-export function integer(value) {
+export function integer(value: number): Buffer {
   const bytes = []
   let rest = Math.abs(value)
   while (rest > encoded.last) {
     bytes.push((rest & encoded.part) | encoded.more)
     rest = Math.floor(rest / (encoded.part + 1))
   }
+
   bytes.push(rest | (value < 0 ? encoded.minus : 0))
+
   return Buffer.from(bytes)
 }
 
-export const text = (value) =>
+export const text: (value: string) => Buffer = (value) =>
   Buffer.concat([integer(Buffer.byteLength(value)), Buffer.from(value)])
 
-const message = (type, ...fields) =>
+const message = (type: number, ...fields: Buffer[]): Buffer =>
   Buffer.concat([flag(false), integer(0), integer(type), ...fields])
 
 export const request =
-  (type, ...fields) =>
+  (type: number, ...fields: Buffer[]): Packet =>
   ({ player, number }) =>
     message(type, integer(player), integer(number), ...fields)
 
-export function greeting(version) {
+export function greeting(version: number): Buffer {
   const release = Buffer.alloc(headerLength)
   release.writeInt32LE(version)
+
   return message(
     messageTypes.greeting,
     text('seat'),
@@ -75,7 +86,7 @@ export const changeTypes = {
   artifacts: 173,
 }
 
-export const requests = {
+export const requests: MatchRequests = {
   chat: (words) => request(messageTypes.chat, text(words), integer(0)),
   endTurn: () => request(messageTypes.endTurn),
   visitBuilding: (town, building) =>
@@ -151,6 +162,7 @@ export const requests = {
       integer(listAlternative),
       integer(1),
     ])
+
     return request(
       messageTypes.localState,
       ...Array.from({ length: levels }, () => opening),
@@ -161,56 +173,75 @@ export const requests = {
 }
 
 export const restartMatch = () => message(messageTypes.restart)
+
 export const prepareMatch = () => message(messageTypes.prepare)
 
-export function frame(content) {
+export function frame(content: Buffer): Buffer {
   const header = Buffer.alloc(headerLength)
   header.writeUInt32LE(content.length)
+
   return Buffer.concat([header, content])
 }
 
-function reader(content) {
+function reader(content: Buffer): () => number {
   let position = 0
+
   return () => {
     let value = 0
     let scale = 1
     let byte = content[position++]
+    if (byte === undefined) {
+      throw new Error('Missing message byte')
+    }
+
     while (byte & encoded.more) {
       value += (byte & encoded.part) * scale
       scale *= encoded.part + 1
       byte = content[position++]
+      if (byte === undefined) {
+        throw new Error('Missing message byte')
+      }
     }
+
     value += (byte & encoded.last) * scale
+
     return byte & encoded.minus ? -value : value
   }
 }
 
-function readHeader(content) {
+function readHeader(content: Buffer): MessageHeader {
   const next = reader(content)
   const [missing, , type] = [next(), next(), next()]
   if (missing) return {}
+
   const [, number] = type === messageTypes.applied ? [next(), next()] : []
+
   return { type, number }
 }
 
-function answerCollector() {
+function answerCollector(): (content: Buffer) => MatchAnswer | undefined {
   let accepted = true
-  let changes = []
+  let changes: (number | undefined)[] = []
+
   return (content) => {
     const { type, number } = readHeader(content)
     if (type === messageTypes.received) {
       accepted = true
       changes = []
     }
+
     changes.push(type)
     if (type === messageTypes.notice) accepted = false
+
     return type === messageTypes.applied
       ? { number, accepted, changes }
       : undefined
   }
 }
 
-export async function* readAnswers(stream) {
+export async function* readAnswers(
+  stream: AsyncIterable<Uint8Array>,
+): AsyncGenerator<MatchAnswer, void, unknown> {
   const readAnswer = answerCollector()
   let received = Buffer.alloc(0)
   for await (const chunk of stream) {
@@ -218,6 +249,7 @@ export async function* readAnswers(stream) {
     while (received.length >= headerLength) {
       const end = headerLength + received.readUInt32LE()
       if (received.length < end) break
+
       const content = received.subarray(headerLength, end)
       received = received.subarray(end)
       const answer = content.length > 0 && readAnswer(content)
