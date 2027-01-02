@@ -1,5 +1,13 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, comparaison des machines de guerre
+
+Branche migration/parite-machines-270102 réservée au rejeu public,
+sans fusion dans main. Vérifier les quatre formats, les 20 assertions
+et les deux rapports sans modifier les seuils. Repartir de 84829e4f1
+pour intégrer le fichier uniquement si tous les contrôles passent.
+Le relais compte encore 339 fichiers, main 386.
+
 ## 2 janvier 2027 — P08, préparation des contrôles de disposition
 
 Le contrat de participation réutilise FleetScenario et FleetFrame.
