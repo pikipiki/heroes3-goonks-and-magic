@@ -4,6 +4,16 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — mesure isolée des combats rapides, ne pas fusionner
+
+Branche migration/mesure-rapide-270102 pour GitHub Actions seulement.
+Rejouer les deux consommateurs du module des combats rapides en Chromium
+sur le JavaScript puis sur le candidat strict. La comparaison impose
+les mêmes journaux et la même séquence d’assertions réussies de bout
+en bout. Les originaux ont déjà réussi dans la tâche 165029244042.
+Le registre de migration reste inchangé pendant la mesure. Revenir
+sur migration/temoins-p08-270102 avant toute intégration.
+
 ## 2 janvier 2027 — P08 et P09, trois scénarios classiques WoG
 
 Le relais compte 369 fichiers JavaScript actifs ou prototypes à migrer

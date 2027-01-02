@@ -1,0 +1,103 @@
+--- a/work/browser-tests/battle-replay-native-e2e.mts
++++ b/work/browser-tests/battle-replay-native-e2e.mts
+@@ -33,13 +33,13 @@
+ }
+
+ async function checkNoReplay(game: QuickGame): Promise<void> {
+-  assert.equal(game.state().onlineGame, true, 'The match is online')
++  void (assert.equal(game.state().onlineGame, true, 'The match is online'), void globalThis[Symbol.for("goonk.hosted.completed")].push("battle-replay-native-e2e#1-assert.equal"))
+   await fightQuickly(game)
+   for (const [name, attempt] of Object.entries(attempts)) {
+     await attempt(game)
+     await game.settle()
+     await game.settle()
+-    assert(isResult(game.state()), `${name} keeps the online result`)
++    void (assert(isResult(game.state()), `${name} keeps the online result`), void globalThis[Symbol.for("goonk.hosted.completed")].push("battle-replay-native-e2e#2-assert"))
+   }
+
+   await confirmResult(game)
+@@ -100,7 +100,7 @@
+   await checkNoReplay(game)
+   await reloadMatch(game)
+   await checkNoReplay(game)
+-  assert.deepEqual(host.failures, [], 'No refused request')
++  void (assert.deepEqual(host.failures, [], 'No refused request'), void globalThis[Symbol.for("goonk.hosted.completed")].push("battle-replay-native-e2e#3-assert.deepEqual"))
+   game.finish()
+   console.log('PASS', kind, 'a battle starts again in local games only')
+ } finally {
+--- a/work/browser-tests/hosted-match-steps.mts
++++ b/work/browser-tests/hosted-match-steps.mts
+@@ -67,15 +67,15 @@
+   const { page } = game
+   await openHostedMatches(game)
+   await button(page, 'Create new game').tap()
+-  await expect(button(page, 'Create match and get code')).toBeEnabled({
++  void (await expect(button(page, 'Create match and get code')).toBeEnabled({
+     timeout: catalogueLimit,
+-  })
++  }), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-steps#1-expect"))
+   await button(page, 'Create match and get code').tap()
+   await page.getByText('Share this code with your guests').waitFor()
+-  assert.equal(
++  void (assert.equal(
+     await page.getByRole('textbox', { name: 'Invitation code' }).inputValue(),
+     host.roomCode,
+-  )
++  ), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-steps#2-assert.equal"))
+   await button(page, 'Launch game').tap()
+   return reachMatch(game, 'The match of the host')
+ }
+--- a/work/browser-tests/leave-after-battle-native-e2e.mts
++++ b/work/browser-tests/leave-after-battle-native-e2e.mts
+@@ -31,8 +31,8 @@
+   await leaveAfterBattle(game)
+   await startLocalGame(game)
+   await fightQuickly(game)
+-  assert.deepEqual(loads, [], 'The page never reloads')
+-  assert.deepEqual(host.failures, [], 'No refused request')
++  void (assert.deepEqual(loads, [], 'The page never reloads'), void globalThis[Symbol.for("goonk.hosted.completed")].push("leave-after-battle-native-e2e#1-assert.deepEqual"))
++  void (assert.deepEqual(host.failures, [], 'No refused request'), void globalThis[Symbol.for("goonk.hosted.completed")].push("leave-after-battle-native-e2e#2-assert.deepEqual"))
+   game.finish()
+   console.log('PASS', kind, 'an adventure starts after leaving a battle')
+ } finally {
+--- a/work/browser-tests/native-game.mjs
++++ b/work/browser-tests/native-game.mjs
+@@ -150,7 +150,7 @@
+       const calls = record.calls
+         .slice(checked)
+         .map((call) => [...call, 0, 0, 0, 0, 0].slice(0, 6))
+-      assert.deepEqual(calls, [wanted], 'One native call')
++      void (assert.deepEqual(calls, [wanted], 'One native call'), void globalThis[Symbol.for("goonk.hosted.completed")].push("native-game#1-assert.deepEqual"))
+     },
+   }
+ }
+@@ -199,6 +199,6 @@
+       await addMap()
+     },
+     close: () => browser.close(),
+-    finish: () => assert.deepEqual(errors, [], 'No error in the game'),
+-  }
+-}
++    finish: () => void (assert.deepEqual(errors, [], 'No error in the game'), void globalThis[Symbol.for("goonk.hosted.completed")].push("native-game#2-assert.deepEqual")),
++  }
++}
+--- a/work/browser-tests/quick-battle-steps.mjs
++++ b/work/browser-tests/quick-battle-steps.mjs
+@@ -35,7 +35,7 @@
+   )
+
+ function useQuickCombat(page) {
+-  assert(page.includes(savedTweaks), 'The page writes the engine settings')
++  void (assert(page.includes(savedTweaks), 'The page writes the engine settings'), void globalThis[Symbol.for("goonk.hosted.completed")].push("quick-battle-steps#1-assert"))
+   return page.replace(
+     savedTweaks,
+     `settings.adventure={...settings.adventure,quickCombat:true};${savedTweaks}`,
+@@ -69,7 +69,7 @@
+   await game.page.getByRole('button', { name: 'New adventure' }).waitFor()
+   await game.prepare({ file: quickBattleMap(mapName).toString('base64') })
+   await startAdventure(game)
+-  assert.equal(game.state().onlineGame, false, 'The adventure is local')
++  void (assert.equal(game.state().onlineGame, false, 'The adventure is local'), void globalThis[Symbol.for("goonk.hosted.completed")].push("quick-battle-steps#2-assert.equal"))
+ }
+
+ export async function openQuickBattles(kind) {
