@@ -2,6 +2,7 @@ import { lstatSync, readlinkSync, symlinkSync } from 'node:fs'
 import { basename } from 'node:path'
 
 const TYPED_WITNESSES = [
+  'qualify-hosting-mobile',
   'qualify-city-scenes',
   'qualify-cave-demolition',
   'qualify-town-transfer',

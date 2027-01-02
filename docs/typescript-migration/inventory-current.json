@@ -17411,10 +17411,11 @@
     "owner": "quality",
     "evidence": "G2 hosting-entry, contrôle des trois modules importés et des empreintes publiées."
   },
-  "work/browser-tests/qualify-hosting-mobile.mjs": {
-    "evidence": "docs/typescript-migration/g2-proofs.json (witness script); classification evidence, execution proof separate",
+  "work/browser-tests/qualify-hosting-mobile.mts": {
+    "evidence": "Parcours G2 hosting-entry. Huit captures de référence validées avant conversion, vérification du candidat sur GitHub Actions.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/qualify-hosting-mobile.mjs"
   },
   "work/browser-tests/qualify-sprite-outline.mts": {
     "evidence": "Chromium et WebKit, 4 cas et 57 assertions identiques avant et après. 8 PNG identiques octet pour octet.",

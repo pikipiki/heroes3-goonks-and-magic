@@ -1,5 +1,20 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, essai isolé de démarrage mobile
+
+Branche de mesure hors publication sur a39a1628e. La référence JavaScript
+53230694913 passe ses huit cas et contrôle quatorze feuilles de style.
+Les quatre diagnostics TypeScript ont disparu au premier envoi DeepSeek.
+ESLint a bloqué la lecture de message dans le rejet de la promesse du
+serveur. Une annotation locale supplémentaire a suffi. OpenCode a appliqué
+la proposition combinée. Fidélité, lint, format, inventaire et compilation
+stricte passent. Ce résultat assisté ne compte pas comme succès autonome.
+
+Rejouer hosting-entry sur GitHub puis mesurer les assertions sur une
+branche distincte. Comparer les captures et rapports à la référence.
+Garder les 1 063 preuves intactes et le lot courant de 94 conversions
+séparé jusqu’à validation de ses prérequis. Aucune publication ici.
+
 ## 2 janvier 2027 — P08 et P09, URL du témoin et lecture JSON
 
 Le deuxième rejeu JavaScript 53229808636 a confirmé les empreintes des

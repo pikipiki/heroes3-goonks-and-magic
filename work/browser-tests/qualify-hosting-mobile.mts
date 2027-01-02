@@ -11,15 +11,46 @@ import {
   webkit,
 } from '../../tests/quality/node_modules/playwright/test.mjs'
 
+import type {
+  IncomingMessage,
+  ServerResponse,
+  OutgoingHttpHeaders,
+} from 'node:http'
+import type { Browser } from 'playwright-core'
+import type {
+  HostingBounds,
+  HostingObservation,
+} from './qualify-hosting-mobile.types.mts'
+import type { ScreenViewport } from './qualify-screen-capture.types.mts'
+
 const [input, output] = process.argv.slice(2)
-const publication = JSON.parse(
+if (input === undefined) {
+  throw new Error('Missing input')
+}
+
+if (output === undefined) {
+  throw new Error('Missing output')
+}
+
+const publication: unknown = JSON.parse(
   await readFile(resolve(output, 'publication.json'), 'utf8'),
 )
+if (typeof publication !== 'object' || publication === null) {
+  throw new Error('Missing publication')
+}
+
+if (!('headSha' in publication) || typeof publication.headSha !== 'string') {
+  throw new Error('Missing head')
+}
+
 const base = new URL('https://pikipiki.github.io/heroes3-goonks-and-magic/')
 const entry = await readFile(resolve(input, 'index.html'))
 const bootstrap = await readFile(resolve(input, 'hosting-bootstrap.mjs'))
 const logoBytes = await readFile(resolve(input, 'dosvcmi.png'))
-const digest = (bytes) => createHash('sha256').update(bytes).digest('hex')
+
+const digest: (bytes: Uint8Array) => string = (bytes) =>
+  createHash('sha256').update(bytes).digest('hex')
+
 const initial = 'Ouverture du royaume des Goonks…'
 const pages = [
   { width: 320, height: 568 },
@@ -32,18 +63,29 @@ const isolation = {
   'cross-origin-embedder-policy': 'require-corp',
   'cache-control': 'no-store',
 }
-const publishedCss = new Map()
+const publishedCss = new Map<string, Buffer>()
 const sourceDigests = await publishedDigests(input)
 const modules = await hostingImports(input, sourceDigests)
 assert.equal(digest(logoBytes), sourceDigests.get('dosvcmi.png'))
 
-function withoutCacheVersion(bytes) {
+function withoutCacheVersion(bytes: Buffer): Buffer {
   return Buffer.from(bytes.toString().replaceAll(/\?v=[a-f\d]{16}(?=')/g, ''))
 }
 
-async function loadStyle(pathname) {
+async function loadStyle(pathname: string): Promise<Buffer | undefined> {
   if (!publishedCss.has(pathname)) {
     const address = new URL(pathname.slice(1), base)
+    if (typeof publication !== 'object' || publication === null) {
+      throw new Error('Missing publication')
+    }
+
+    if (
+      !('headSha' in publication) ||
+      typeof publication.headSha !== 'string'
+    ) {
+      throw new Error('Missing revision')
+    }
+
     address.searchParams.set('revision', publication.headSha)
     const response = await fetch(address, { redirect: 'error' })
     assert(response.ok, pathname)
@@ -55,29 +97,47 @@ async function loadStyle(pathname) {
     )
     publishedCss.set(pathname, bytes)
   }
+
   return publishedCss.get(pathname)
 }
 
-function send(response, type, content, headers = {}) {
+function send(
+  response: ServerResponse,
+  type: string,
+  content: Buffer | string | undefined,
+  headers: OutgoingHttpHeaders = {},
+): void {
   response.writeHead(200, { ...isolation, ...headers, 'content-type': type })
   response.end(content)
 }
 
-async function serve(request, response) {
+async function serve(
+  request: IncomingMessage,
+  response: ServerResponse,
+): Promise<void> {
+  if (request.url === undefined) {
+    throw new Error('Missing URL')
+  }
+
   const { pathname, searchParams } = new URL(request.url, 'http://127.0.0.1')
   if (pathname === '/index.html') {
     const headers = searchParams.has('first-paint-fixture')
       ? { 'content-security-policy': "script-src 'none'" }
       : {}
+
     return send(response, 'text/html; charset=utf-8', entry, headers)
   }
+
   if (pathname === '/hosting-bootstrap.mjs')
     return send(response, 'text/javascript; charset=utf-8', bootstrap)
+
   const imported = modules.get(pathname)
   if (imported) {
     return send(response, 'text/javascript; charset=utf-8', imported)
   }
+
   if (pathname === '/dosvcmi.png') return send(response, 'image/png', logoBytes)
+
   if (pathname === '/game.html') {
     return send(
       response,
@@ -85,24 +145,30 @@ async function serve(request, response) {
       '<!doctype html><title>Game handoff</title><h1>Game handoff</h1>',
     )
   }
+
   if (/^\/web\/[a-z\d/_-]+\.css$/i.test(pathname)) {
     return send(response, 'text/css; charset=utf-8', await loadStyle(pathname))
   }
+
   response.writeHead(404).end()
 }
 
 const server = createServer((request, response) => {
-  serve(request, response).catch((error) => {
+  serve(request, response).catch((error: Error) => {
     console.error(error.message)
     if (!response.headersSent) response.writeHead(502)
+
     response.end()
   })
 })
-await new Promise((ready) => server.listen(0, '127.0.0.1', ready))
+await new Promise<void>((ready) => server.listen(0, '127.0.0.1', ready))
 const boundAddress = server.address()
 const origin = base.href.slice(0, -1)
 
-function within(rect, viewport) {
+function within(
+  rect: HostingBounds | null,
+  viewport: ScreenViewport,
+): boolean | null {
   return (
     rect &&
     rect.width > 0 &&
@@ -114,13 +180,17 @@ function within(rect, viewport) {
   )
 }
 
-async function observe(browser, browserName, viewport) {
+async function observe(
+  browser: Browser,
+  browserName: string,
+  viewport: ScreenViewport,
+): Promise<HostingObservation> {
   const page = await browser.newPage({
     viewport,
     hasTouch: true,
     reducedMotion: 'reduce',
   })
-  const errors = []
+  const errors: string[] = []
   const key = `${browserName}-${viewport.width}x${viewport.height}`
   const capture = key + '.png'
   const routeSuffix = '?mobile=1#small-screen'
@@ -136,6 +206,10 @@ async function observe(browser, browserName, viewport) {
     await expect(logo).toHaveJSProperty('complete', true)
     await expect(status).toHaveText(initial)
     await expect(status).toBeVisible()
+    if (output === undefined) {
+      throw new Error('Missing capture folder')
+    }
+
     const screenshot = await page.screenshot({
       path: resolve(output, capture),
       animations: 'disabled',
@@ -145,6 +219,14 @@ async function observe(browser, browserName, viewport) {
     const statusBounds = await status.boundingBox()
     assert(within(logoBounds, viewport), key + ' logo')
     assert(within(statusBounds, viewport), key + ' status')
+    if (logoBounds === null) {
+      throw new Error('Missing logo')
+    }
+
+    if (statusBounds === null) {
+      throw new Error('Missing status')
+    }
+
     const landscape = viewport.width > viewport.height
     assert(
       landscape
@@ -161,6 +243,7 @@ async function observe(browser, browserName, viewport) {
       page.getByRole('heading', { name: 'Game handoff', exact: true }),
     ).toBeVisible()
     assert.deepEqual(errors, [])
+
     return {
       browser: browserName,
       viewport,
@@ -187,6 +270,7 @@ try {
       await browser.close()
     }
   }
+
   assert.equal(cases.length, 8)
   assert(publishedCss.has('/web/ui/material-components.css'))
   const report = {
@@ -204,7 +288,7 @@ try {
     JSON.stringify(report, null, 2) + '\n',
   )
 } finally {
-  await new Promise((done, reject) =>
+  await new Promise<void>((done, reject) =>
     server.close((error) => (error ? reject(error) : done())),
   )
 }

@@ -1305,6 +1305,8 @@
       "script": "qualify-hosting-mobile",
       "sources": [
         "work/browser-tests/fetch-hosting-entry.sh",
+        "work/browser-tests/qualify-hosting-mobile.mts",
+        "work/browser-tests/qualify-hosting-mobile.types.mts",
         "work/browser-tests/hosting-entry-sources.mts",
         "work/browser-tests/hosting-entry-route.mts",
         "generated/web/hosting-bootstrap.mjs",

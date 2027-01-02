@@ -74,3 +74,4 @@ work/toolchain/
 /work/browser-tests/static-server.mjs
 /work/browser-tests/silent-audio.mjs
 /work/browser-tests/stable-capture.mjs
+/work/browser-tests/qualify-hosting-mobile.mjs
