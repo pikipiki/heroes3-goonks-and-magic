@@ -4,6 +4,24 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — diagnostic isolé des assertions multijoueurs
+
+Ne jamais intégrer cette branche à main. Le lot des 140 conversions
+reste sur bc62574c6, précontrôle 53271642309 réussi, qualification
+53273461699 en cours. Aucun workflow ne change.
+
+Mesurer neuf parcours avant et après les huit conversions préparées.
+DeepSeek a résolu les trois erreurs restantes des deux candidats ciblés
+en un seul envoi. OpenCode a appliqué les annotations, puis le contrôle
+statique, les neuf consommateurs et la fidélité des imports ont passé.
+Les 71 emplacements recensés sont identiques dans les deux versions.
+Le compteur a été essayé sur une réussite et un échec Node synthétiques.
+Comparer les traces ordonnées des assertions achevées sur GitHub Actions
+et conserver les deux rapports sans intégrer les instruments de mesure.
+Le serveur de test provient de la tâche réussie 164965524299. Son
+archive est vérifiée et le moteur reste identique entre les deux mesures.
+Le bilan G2 de cette branche isolée ne doit pas servir à la publication.
+
 ## 2 janvier 2027 — P08 et P09, bilan des écrans sans installation
 
 Le précontrôle 53267267700 est vert sur 53b242d23. La qualification

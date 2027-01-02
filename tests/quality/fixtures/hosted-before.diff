@@ -1,0 +1,312 @@
+--- a/work/browser-tests/battle-replay-native-e2e.mjs
++++ b/work/browser-tests/battle-replay-native-e2e.mjs
+@@ -29,3 +29,3 @@
+ async function checkNoReplay(game) {
+-  assert.equal(game.state().onlineGame, true, 'The match is online')
++  (assert.equal(game.state().onlineGame, true, 'The match is online'), void globalThis[Symbol.for("goonk.hosted.completed")].push("battle-replay-native-e2e#1-assert.equal"))
+   await fightQuickly(game)
+@@ -35,3 +35,3 @@
+     await game.settle()
+-    assert(isResult(game.state()), `${name} keeps the online result`)
++    (assert(isResult(game.state()), `${name} keeps the online result`), void globalThis[Symbol.for("goonk.hosted.completed")].push("battle-replay-native-e2e#2-assert"))
+   }
+@@ -92,3 +92,3 @@
+   await checkNoReplay(game)
+-  assert.deepEqual(host.failures, [], 'No refused request')
++  (assert.deepEqual(host.failures, [], 'No refused request'), void globalThis[Symbol.for("goonk.hosted.completed")].push("battle-replay-native-e2e#3-assert.deepEqual"))
+   game.finish()
+--- a/work/browser-tests/hosted-battle-native-e2e.mjs
++++ b/work/browser-tests/hosted-battle-native-e2e.mjs
+@@ -66,5 +66,5 @@
+   const { canEndTactics } = await reachPlacement(creator)
+-  assert(canEndTactics, 'The attacker places its troops')
++  (assert(canEndTactics, 'The attacker places its troops'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-battle-native-e2e#1-assert"))
+   await guest.reach('The battle of the guest', ({ mode }) => mode === 'battle')
+-  assert(!guest.state().canEndTactics, 'The defender waits')
++  (assert(!guest.state().canEndTactics, 'The defender waits'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-battle-native-e2e#2-assert"))
+   await creator.command(endTactics)
+@@ -116,3 +116,3 @@
+   await leaveBattle(games)
+-  assert.deepEqual(host.failures, [], 'No refused request')
++  (assert.deepEqual(host.failures, [], 'No refused request'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-battle-native-e2e#3-assert.deepEqual"))
+   for (const game of games) game.finish()
+--- a/work/browser-tests/hosted-battle-orders-e2e.mjs
++++ b/work/browser-tests/hosted-battle-orders-e2e.mjs
+@@ -80,6 +80,6 @@
+ async function refused(seat, order, label, player) {
+-  assert.equal(await seat.ask(order, player), false, label)
++  (assert.equal(await seat.ask(order, player), false, label), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-battle-orders-e2e#1-assert.equal"))
+ }
+ async function accepted(seat, order, label) {
+-  assert.equal(await seat.ask(order), true, label)
++  (assert.equal(await seat.ask(order), true, label), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-battle-orders-e2e#2-assert.equal"))
+ }
+--- a/work/browser-tests/hosted-identifiers-e2e.mjs
++++ b/work/browser-tests/hosted-identifiers-e2e.mjs
+@@ -88,4 +88,4 @@
+ async function refused(match, request, label) {
+-  assert.equal(await match.host.ask(request), false, label)
+-  assert.equal(await match.guest.ask(orders.ready()), true, 'Still playing')
++  (assert.equal(await match.host.ask(request), false, label), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-identifiers-e2e#1-assert.equal"))
++  (assert.equal(await match.guest.ask(orders.ready()), true, 'Still playing'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-identifiers-e2e#2-assert.equal"))
+ }
+@@ -93,3 +93,3 @@
+ const granted = async ({ host }, request, label) =>
+-  assert.equal(await host.ask(request), true, label)
++  (assert.equal(await host.ask(request), true, label), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-identifiers-e2e#3-assert.equal"))
+
+@@ -186,3 +186,3 @@
+   )
+-  assert.equal(await answerDialog(match, 0), true, 'The altar closes')
++  (assert.equal(await answerDialog(match, 0), true, 'The altar closes'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-identifiers-e2e#4-assert.equal"))
+   const deposit = orders.moveArtifact([townHero, backpack], [town, backpack])
+@@ -198,5 +198,5 @@
+ async function checkLevelUp(match) {
+-  assert.equal(await answerDialog(match, unknownChoice), false, 'Not a choice')
+-  assert.equal(await answerDialog(match), false, 'A choice is needed')
+-  assert.equal(await answerDialog(match, knownChoice), true, 'The new skill')
++  (assert.equal(await answerDialog(match, unknownChoice), false, 'Not a choice'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-identifiers-e2e#5-assert.equal"))
++  (assert.equal(await answerDialog(match), false, 'A choice is needed'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-identifiers-e2e#6-assert.equal"))
++  (assert.equal(await answerDialog(match, knownChoice), true, 'The new skill'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-identifiers-e2e#7-assert.equal"))
+   while (await answerDialog(match, knownChoice));
+@@ -218,3 +218,3 @@
+     answers.push(await match.host.ask(act(unit, defend, [])))
+-  assert.ok(answers.includes(true), 'The troop to play still obeys')
++  (assert.ok(answers.includes(true), 'The troop to play still obeys'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-identifiers-e2e#8-assert.ok"))
+ }
+--- a/work/browser-tests/hosted-match-native-e2e.mjs
++++ b/work/browser-tests/hosted-match-native-e2e.mjs
+@@ -49,11 +49,11 @@
+   await button(page, 'Create new game').tap()
+-  await expect(button(page, 'Create match and get code')).toBeEnabled({
++  (await expect(button(page, 'Create match and get code')).toBeEnabled({
+     timeout: catalogueLimit,
+-  })
++  }), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-native-e2e#1-expect"))
+   await button(page, 'Create match and get code').tap()
+   await page.getByText('Share this code with your guests').waitFor()
+-  assert.equal(
++  (assert.equal(
+     await page.getByRole('textbox', { name: 'Invitation code' }).inputValue(),
+     host.roomCode,
+-  )
++  ), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-native-e2e#2-assert.equal"))
+   await button(page, 'Launch game').tap()
+@@ -82,3 +82,3 @@
+   const state = await reachMatch(game, 'The resumed match')
+-  assert.deepEqual(seatOf(state), seatOf(before), 'The seat comes back')
++  (assert.deepEqual(seatOf(state), seatOf(before), 'The seat comes back'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-native-e2e#3-assert.deepEqual"))
+ }
+@@ -101,7 +101,7 @@
+   const second = await joinMatch(guest, host)
+-  assert.notEqual(first.currentPlayer, second.currentPlayer, 'Two seats')
+-  assert(first.turn && !second.turn, 'The creator plays first')
++  (assert.notEqual(first.currentPlayer, second.currentPlayer, 'Two seats'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-native-e2e#4-assert.notEqual"))
++  (assert(first.turn && !second.turn, 'The creator plays first'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-native-e2e#5-assert"))
+   await action(creator.page, 'End turn').tap()
+   const waiting = await guest.reach('The turn of the guest', ({ turn }) => turn)
+-  assert(engine.saved(), 'The turn is saved')
++  (assert(engine.saved(), 'The turn is saved'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-native-e2e#6-assert"))
+   const left = creator.state()
+@@ -109,12 +109,12 @@
+   await host.sleep()
+-  assert(!engine.running(), 'The match server is stopped')
++  (assert(!engine.running(), 'The match server is stopped'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-native-e2e#7-assert"))
+   await resumeMatch(guest, waiting)
+-  assert(
++  (assert(
+     engine.journal.some((line) => line.includes(restoredTurn)),
+     'The match server reads the saved turn',
+-  )
++  ), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-native-e2e#8-assert"))
+   await resumeMatch(creator, left)
+-  assert(guest.state().turn && !creator.state().turn, 'The turn is kept')
++  (assert(guest.state().turn && !creator.state().turn, 'The turn is kept'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-native-e2e#9-assert"))
+   await actionsOf(guest.page).waitFor()
+-  assert.deepEqual(host.failures, [], 'No refused request')
++  (assert.deepEqual(host.failures, [], 'No refused request'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-native-e2e#10-assert.deepEqual"))
+   for (const game of games) game.finish()
+--- a/work/browser-tests/hosted-match-steps.mts
++++ b/work/browser-tests/hosted-match-steps.mts
+@@ -65,11 +65,11 @@
+   await button(page, 'Create new game').tap()
+-  await expect(button(page, 'Create match and get code')).toBeEnabled({
++  (await expect(button(page, 'Create match and get code')).toBeEnabled({
+     timeout: catalogueLimit,
+-  })
++  }), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-steps#1-expect"))
+   await button(page, 'Create match and get code').tap()
+   await page.getByText('Share this code with your guests').waitFor()
+-  assert.equal(
++  (assert.equal(
+     await page.getByRole('textbox', { name: 'Invitation code' }).inputValue(),
+     host.roomCode,
+-  )
++  ), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-match-steps#2-assert.equal"))
+   await button(page, 'Launch game').tap()
+--- a/work/browser-tests/hosted-requests-e2e.mjs
++++ b/work/browser-tests/hosted-requests-e2e.mjs
+@@ -17,4 +17,4 @@
+   await host.ask(requests.save('Saves/Seat'))
+-  assert.ok(!existsSync(checkpoint.replace('Hosted-Turn', 'Seat')))
+-  assert.ok(readFileSync(checkpoint).equals(saved), 'The save is intact')
++  (assert.ok(!existsSync(checkpoint.replace('Hosted-Turn', 'Seat'))), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-requests-e2e#1-assert.ok"))
++  (assert.ok(readFileSync(checkpoint).equals(saved), 'The save is intact'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-requests-e2e#2-assert.ok"))
+ }
+@@ -22,4 +22,4 @@
+ async function checkOwnRequests(host, guest) {
+-  assert.equal(await host.ask(requests.statistics()), true)
+-  assert.equal(await host.ask(requests.nestedState(acceptedDepth)), true)
++  (assert.equal(await host.ask(requests.statistics()), true), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-requests-e2e#3-assert.equal"))
++  (assert.equal(await host.ask(requests.nestedState(acceptedDepth)), true), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-requests-e2e#4-assert.equal"))
+   const forHost = [
+@@ -30,7 +30,7 @@
+   for (const content of forHost)
+-    assert.equal(await guest.ask(content, first), false, 'Another seat')
+-  assert.equal(await host.ask(requests.splitStack(0)), false)
+-  assert.equal(await host.ask(requests.incompleteTrade()), false)
+-  assert.equal(await host.ask(requests.statistics()), true, 'No pause started')
+-  assert.equal(await guest.ask(requests.pause()), true, 'Its own pause')
++    (assert.equal(await guest.ask(content, first), false, 'Another seat'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-requests-e2e#5-assert.equal"))
++  (assert.equal(await host.ask(requests.splitStack(0)), false), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-requests-e2e#6-assert.equal"))
++  (assert.equal(await host.ask(requests.incompleteTrade()), false), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-requests-e2e#7-assert.equal"))
++  (assert.equal(await host.ask(requests.statistics()), true, 'No pause started'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-requests-e2e#8-assert.equal"))
++  (assert.equal(await guest.ask(requests.pause()), true, 'Its own pause'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-requests-e2e#9-assert.equal"))
+ }
+@@ -48,3 +48,3 @@
+     await guest.left()
+-    assert.equal(await host.ask(requests.statistics()), true, 'The other seat')
++    (assert.equal(await host.ask(requests.statistics()), true, 'The other seat'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-requests-e2e#10-assert.equal"))
+   }
+@@ -67,3 +67,3 @@
+   const returning = join(first)
+-  assert.equal(await returning.ask(requests.statistics()), true)
++  (assert.equal(await returning.ask(requests.statistics()), true), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-requests-e2e#11-assert.equal"))
+   returning.leave()
+--- a/work/browser-tests/hosted-rules-e2e.mjs
++++ b/work/browser-tests/hosted-rules-e2e.mjs
+@@ -74,6 +74,6 @@
+   const first = await host.follow(loan)
+-  assert.ok(first.accepted && first.changes.includes(changeTypes.resources))
++  (assert.ok(first.accepted && first.changes.includes(changeTypes.resources)), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#1-assert.ok"))
+   const second = await host.follow(loan)
+-  assert.equal(second.accepted, false, 'One loan at a time')
+-  assert.ok(!second.changes.includes(changeTypes.resources))
++  (assert.equal(second.accepted, false, 'One loan at a time'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#2-assert.equal"))
++  (assert.ok(!second.changes.includes(changeTypes.resources)), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#3-assert.ok"))
+ }
+@@ -86,4 +86,4 @@
+   const foreign = swapped.filter((army) => !own.has(army))
+-  assert.ok(swapped.includes(heroes[0]), 'Its own army')
+-  assert.deepEqual(foreign, [], 'No army of the map')
++  (assert.ok(swapped.includes(heroes[0]), 'Its own army'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#4-assert.ok"))
++  (assert.deepEqual(foreign, [], 'No army of the map'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#5-assert.deepEqual"))
+   const altarsReached = await accepted(host, altars, (altar) =>
+@@ -91,10 +91,10 @@
+   )
+-  assert.deepEqual(altarsReached, [], 'The hero is not at the altar')
++  (assert.deepEqual(altarsReached, [], 'The hero is not at the altar'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#6-assert.deepEqual"))
+   const sale = requests.tradeResource(towns[0], -1, [wood, gold], 1)
+-  assert.equal(await host.ask(sale), false, 'Not offered by this market')
++  (assert.equal(await host.ask(sale), false, 'Not offered by this market'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#7-assert.equal"))
+   const allowed = giveAway(towns[0], wood)
+-  assert.equal(await host.ask(allowed), true, 'A gift to the other player')
++  (assert.equal(await host.ask(allowed), true, 'A gift to the other player'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#8-assert.equal"))
+   for (const resource of unknownResources) {
+     const gift = giveAway(towns[0], resource)
+-    assert.equal(await host.ask(gift), false, 'No such resource')
++    (assert.equal(await host.ask(gift), false, 'No such resource'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#9-assert.equal"))
+   }
+@@ -105,6 +105,6 @@
+   await guest.ask(requests.chat('!vote yes'))
+-  assert.equal(await host.ask(requests.endTurn()), true)
+-  assert.equal(await guest.ask(requests.endTurn()), true)
+-  assert.equal(await guest.ask(requests.endTurn()), false, 'One turn each')
+-  assert.equal(await host.ask(requests.endTurn()), true)
++  (assert.equal(await host.ask(requests.endTurn()), true), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#10-assert.equal"))
++  (assert.equal(await guest.ask(requests.endTurn()), true), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#11-assert.equal"))
++  (assert.equal(await guest.ask(requests.endTurn()), false, 'One turn each'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#12-assert.equal"))
++  (assert.equal(await host.ask(requests.endTurn()), true), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#13-assert.equal"))
+ }
+@@ -127,15 +127,15 @@
+ async function checkCostume({ host, hero, slot }) {
+-  assert.notEqual(slot, spellbook)
++  (assert.notEqual(slot, spellbook), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#14-assert.notEqual"))
+   const putOn = requests.moveArtifact(hero, backpack, slot)
+-  assert.equal(await host.ask(putOn), true)
+-  assert.equal(await host.ask(requests.saveCostume(hero, costume)), true)
++  (assert.equal(await host.ask(putOn), true), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#15-assert.equal"))
++  (assert.equal(await host.ask(requests.saveCostume(hero, costume)), true), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#16-assert.equal"))
+   const takeOff = requests.moveArtifact(hero, slot, backpack)
+   const wear = requests.wearCostume(hero, costume)
+-  assert.equal(await host.ask(takeOff), true)
++  (assert.equal(await host.ask(takeOff), true), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#17-assert.equal"))
+   const worn = await host.follow(wear)
+-  assert.ok(worn.accepted && worn.changes.includes(changeTypes.artifacts))
+-  assert.equal(await host.ask(takeOff), true)
+-  assert.equal(await host.ask(requests.endTurn()), true)
+-  assert.equal(await host.ask(putOn), false)
+-  assert.equal(await host.ask(wear), false, 'Only during its turn')
++  (assert.ok(worn.accepted && worn.changes.includes(changeTypes.artifacts)), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#18-assert.ok"))
++  (assert.equal(await host.ask(takeOff), true), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#19-assert.equal"))
++  (assert.equal(await host.ask(requests.endTurn()), true), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#20-assert.equal"))
++  (assert.equal(await host.ask(putOn), false), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#21-assert.equal"))
++  (assert.equal(await host.ask(wear), false, 'Only during its turn'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-rules-e2e#22-assert.equal"))
+   host.leave()
+--- a/work/browser-tests/hosted-second-battle-native-e2e.mjs
++++ b/work/browser-tests/hosted-second-battle-native-e2e.mjs
+@@ -86,4 +86,4 @@
+   await returnToMatch(game)
+-  assert.equal(await winBattle(game), troopsBefore, 'The second battle')
+-  assert.deepEqual(host.failures, [], 'No refused request')
++  (assert.equal(await winBattle(game), troopsBefore, 'The second battle'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-second-battle-native-e2e#1-assert.equal"))
++  (assert.deepEqual(host.failures, [], 'No refused request'), void globalThis[Symbol.for("goonk.hosted.completed")].push("hosted-second-battle-native-e2e#2-assert.deepEqual"))
+   game.finish()
+--- a/work/browser-tests/leave-after-battle-native-e2e.mjs
++++ b/work/browser-tests/leave-after-battle-native-e2e.mjs
+@@ -32,4 +32,4 @@
+   await fightQuickly(game)
+-  assert.deepEqual(loads, [], 'The page never reloads')
+-  assert.deepEqual(host.failures, [], 'No refused request')
++  (assert.deepEqual(loads, [], 'The page never reloads'), void globalThis[Symbol.for("goonk.hosted.completed")].push("leave-after-battle-native-e2e#1-assert.deepEqual"))
++  (assert.deepEqual(host.failures, [], 'No refused request'), void globalThis[Symbol.for("goonk.hosted.completed")].push("leave-after-battle-native-e2e#2-assert.deepEqual"))
+   game.finish()
+--- a/work/browser-tests/native-game.mjs
++++ b/work/browser-tests/native-game.mjs
+@@ -152,3 +152,3 @@
+         .map((call) => [...call, 0, 0, 0, 0, 0].slice(0, 6))
+-      assert.deepEqual(calls, [wanted], 'One native call')
++      (assert.deepEqual(calls, [wanted], 'One native call'), void globalThis[Symbol.for("goonk.hosted.completed")].push("native-game#1-assert.deepEqual"))
+     },
+@@ -201,4 +201,4 @@
+     close: () => browser.close(),
+-    finish: () => assert.deepEqual(errors, [], 'No error in the game'),
+-  }
+-}
++    finish: () => (assert.deepEqual(errors, [], 'No error in the game'), void globalThis[Symbol.for("goonk.hosted.completed")].push("native-game#2-assert.deepEqual")),
++  }
++}
+--- a/work/browser-tests/native-match-seat.mjs
++++ b/work/browser-tests/native-match-seat.mjs
+@@ -36,3 +36,3 @@
+       const { value } = await within(answers.next(), 'The answer')
+-      assert.equal(value?.number, number, 'The connection answers in order')
++      (assert.equal(value?.number, number, 'The connection answers in order'), void globalThis[Symbol.for("goonk.hosted.completed")].push("native-match-seat#1-assert.equal"))
+       return value
+@@ -47,3 +47,3 @@
+   const seats = scenario.seats.map(({ color }) => color)
+-  assert.deepEqual(seats, [0, 1])
++  (assert.deepEqual(seats, [0, 1]), void globalThis[Symbol.for("goonk.hosted.completed")].push("native-match-seat#2-assert.deepEqual"))
+   return { scenario: scenario.id, seats, factions: seats.map(() => null) }
+--- a/work/browser-tests/quick-battle-steps.mjs
++++ b/work/browser-tests/quick-battle-steps.mjs
+@@ -37,3 +37,3 @@
+ function useQuickCombat(page) {
+-  assert(page.includes(savedTweaks), 'The page writes the engine settings')
++  (assert(page.includes(savedTweaks), 'The page writes the engine settings'), void globalThis[Symbol.for("goonk.hosted.completed")].push("quick-battle-steps#1-assert"))
+   return page.replace(
+@@ -71,3 +71,3 @@
+   await startAdventure(game)
+-  assert.equal(game.state().onlineGame, false, 'The adventure is local')
++  (assert.equal(game.state().onlineGame, false, 'The adventure is local'), void globalThis[Symbol.for("goonk.hosted.completed")].push("quick-battle-steps#2-assert.equal"))
+ }
