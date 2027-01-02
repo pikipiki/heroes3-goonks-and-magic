@@ -18,7 +18,8 @@ pnpm --dir work/browser-tests install --frozen-lockfile --ignore-scripts
 node work/browser-tests/node_modules/playwright-core/cli.js install --only-shell chromium
 node scripts/prepare-web.mts
 export GOONK_TEST_SITE_ROOT
-GOONK_TEST_SITE_ROOT=$(mktemp -d "$RUNNER_TEMP/goonk-henchmen.XXXXXXXX")
+system_temp=$(node -p 'require("node:os").tmpdir()')
+GOONK_TEST_SITE_ROOT=$(mktemp -d "${system_temp%/}/goonk-henchmen.XXXXXXXX")
 export GOONK_ENGINE_DIR="$GITHUB_WORKSPACE/work/vcmi-wasm/emscripten/html5"
 export GOONK_TEST_ORIGIN=http://127.0.0.1:8797
 export PORT=8797

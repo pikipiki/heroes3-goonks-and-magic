@@ -4,6 +4,14 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08, chemin de mesure WoG
+
+La première exécution 53328054586 s’arrête avant les scénarios. Le paquet
+doit se trouver dans le répertoire temporaire du système. La branche de
+mesure utilise maintenant le même chemin que fa8ee77f0. La vérification
+du chemin reste active. Relancer les cinq groupes. Aucun résultat de
+conversion et aucune publication pour ce diagnostic.
+
 ## 2 janvier 2027 — P08, mesure WoG isolée sur GitHub Actions
 
 Branche migration/mesure-henchmen-270102 réservée au diagnostic.
