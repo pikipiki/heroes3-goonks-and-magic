@@ -1,5 +1,17 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, tirage de la hache du commandant
+
+Sur la branche de diagnostic seulement. Dans 53336398894 la tâche
+165179131742 a réussi les deux passages et reproduit la trace du
+commandant. La comparaison intégrale des rapports échoue dès l’octet
+296, position de la valeur extraAttack dans le premier tirage actif.
+Le scénario ne fixe pas adventureSeed. Fournir 15 au démarrage des deux
+versions comme pour les autres artefacts. Garder les mêmes scripts,
+assertions et comparaisons des rapports complets. Aucun changement
+dans le jeu, ses tests publiés ou les workflows. Revenir au relais
+a83ec3165 après la mesure. Ne pas fusionner cette branche.
+
 ## 2 janvier 2027 — P08, mesure des artefacts
 
 Branche migration/parite-artefacts-270102 réservée aux mesures, sans

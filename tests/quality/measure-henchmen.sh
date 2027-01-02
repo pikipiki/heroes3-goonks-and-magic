@@ -44,6 +44,18 @@ const before = readFileSync(source, 'utf8')
 const after = readFileSync('tests/quality/fixtures/'+name+'-candidate.txt', 'utf8')
 assert.equal(guardedMigrationDifference(before, after, candidate), undefined)
 NODE
+if test "$module" = commander-artifacts; then
+  python3 - "$runner" <<'SEED'
+from pathlib import Path
+import sys
+runner = Path(sys.argv[1])
+text = runner.read_text()
+needle = 'await testCommanderArtifacts({boot, sheet, state, command, wait, page: () => page, report});'
+replacement = 'await testCommanderArtifacts({boot: options => boot({adventureSeed: 15, ...options}), sheet, state, command, wait, page: () => page, report});'
+assert text.count(needle) == 1
+runner.write_text(text.replace(needle, replacement))
+SEED
+fi
 for phase in before after; do
   if test "$phase" = after; then
     cp "tests/quality/fixtures/$module-candidate.txt" "$candidate"
