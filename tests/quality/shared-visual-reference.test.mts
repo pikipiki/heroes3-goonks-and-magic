@@ -41,6 +41,10 @@ it('restores the shared visual reference without contacting GitHub', () => {
 
   expect(restore).toContain('git index-pack --stdin')
   expect(restore).toContain('reference.gitpack')
+  expect(restore).toContain(`printf 'Visual reference: %s\\n' "$reference_sha"`)
+  expect(restore).toContain(
+    `printf 'Declared visual changes: %s\\n' "\${visual_changes:-none}"`,
+  )
   expect(restore).not.toContain('git fetch')
   expect(script).toContain('cat-file --batch-all-objects')
 })

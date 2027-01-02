@@ -1053,7 +1053,7 @@ try{
   await testEnhancedCommanders({boot, sheet, state, command, wait, approachEnemy, page: () => page, report});
  }
  if (process.env.CASES === 'commander-recruitment') {
-  const { testCommanderRecruitment } = await import('./wog-commander-recruitment-cases.mjs');
+  const { testCommanderRecruitment } = await import('./wog-commander-recruitment-cases.mts');
   await testCommanderRecruitment({boot, sheet, state, command, wait, page: () => page, report});
  }
  if (process.env.CASES === 'commander-artifacts') {

@@ -76,6 +76,8 @@ if [ "${1:-}" = --restore ]; then
     printf 'GOONK_VISUAL_REFERENCE=%s\n' "$reference_dir"
     printf 'GOONK_VISUAL_CHANGES=%s\n' "$visual_changes"
   } >> "$GITHUB_ENV"
+  printf 'Visual reference: %s\n' "$reference_sha"
+  printf 'Declared visual changes: %s\n' "${visual_changes:-none}"
   exit
 fi
 

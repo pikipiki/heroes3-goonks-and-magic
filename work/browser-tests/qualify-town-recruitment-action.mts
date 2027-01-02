@@ -1,7 +1,12 @@
 import { expect } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { PNG } from '../../tests/quality/node_modules/pngjs/lib/png.js'
 
-async function expectColor(button, expected) {
+import type { Buffer } from 'node:buffer'
+import type { Locator, Page } from 'playwright'
+import type { ScreenCapture } from './qualify-screen-capture.types.mts'
+import type { RecruitmentBoundary } from './qualify-town-recruitment.types.mts'
+
+async function expectColor(button: Locator, expected: number[]): Promise<void> {
   await expect
     .poll(async () => {
       const png = PNG.sync.read(
@@ -9,12 +14,17 @@ async function expectColor(button, expected) {
       )
       const offset =
         (Math.floor(png.height / 2) * png.width + Math.floor(png.width / 2)) * 4
+
       return Array.from(png.data.subarray(offset, offset + 3))
     })
     .toEqual(expected)
 }
 
-export async function observeClassicFort(page, boundary, capture) {
+export async function observeClassicFort(
+  page: Page,
+  boundary: RecruitmentBoundary,
+  capture: ScreenCapture,
+): Promise<Record<string, Buffer>> {
   const panel = page.getByRole('region', {
     name: /Créatures du château|Town creatures|Castle creatures/i,
   })
@@ -60,6 +70,7 @@ export async function observeClassicFort(page, boundary, capture) {
       ({ kind, args }) => kind === 'command' && [32, 61].includes(args[0]),
     ),
   ).toEqual([])
+
   return {
     'classic-fort': classic,
     'recruit-quantity-three': amountThree,
@@ -67,7 +78,11 @@ export async function observeClassicFort(page, boundary, capture) {
   }
 }
 
-export async function observeFamilies(page, boundary, capture) {
+export async function observeFamilies(
+  page: Page,
+  boundary: RecruitmentBoundary,
+  capture: ScreenCapture,
+): Promise<Record<string, Buffer>> {
   const first = page.getByRole('button', {
     name: /^(Pikeman Gold 60|(Lancier|Piquier) Or 60)$/i,
   })
@@ -100,5 +115,6 @@ export async function observeFamilies(page, boundary, capture) {
       ({ kind, args }) => kind === 'command' && [32, 61].includes(args[0]),
     ),
   ).toEqual([])
+
   return { 'creature-family-selected': await capture() }
 }

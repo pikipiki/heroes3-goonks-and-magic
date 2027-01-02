@@ -2608,7 +2608,7 @@
       "count": 15
     }
   },
-  "tests/era-spell-catalogue.test.mjs": {
+  "tests/era-spell-catalogue.test.mts": {
     "id-length": {
       "count": 6
     }
@@ -7785,7 +7785,7 @@
       "count": 2
     }
   },
-  "work/browser-tests/wog-commander-recruitment-cases.mjs": {
+  "work/browser-tests/wog-commander-recruitment-cases.mts": {
     "playwright/no-raw-locators": {
       "count": 2
     }

@@ -1,5 +1,38 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08 et P09, publication des 140 ports et cinq reprises
+
+Pages 53281322023 a publié 6eacc4de6a4eb568529beddb4ffabfd682825e34
+sur main avec dix tâches réussies. Safari distant 53284769211 a lancé
+le jeu dans le simulateur iPhone. Vérifier la fin de ce parcours.
+La qualification précédente reste verte sur les 4 680 comparaisons.
+
+G2 sur la publication donne 84 variantes prouvées et 101 périmées.
+Le journal de la tâche 165004661551 contient les variables de référence
+de 394fa3f1 mais pas les deux lignes attendues par le lecteur G2.
+La restauration du paquet commun imprime désormais la révision et les
+changements déclarés. Aucun changement de workflow, de seuil ou de règle
+de preuve. Restauration réelle d’un paquet de test et lecture G2 vérifiées
+sans déclaration puis avec deux suites. Les 31 tests ciblés passent.
+Contrôler G2 sur la prochaine publication sans attribuer rétroactivement
+les variantes manquantes à celle du 2 janvier.
+
+Sur migration/temoins-p08-270102, reprise des cinq conversions préparées
+pour le recrutement, le commandant, l’hébergement et le catalogue de sorts.
+Les preuves par parcours sont dans inventory-current.json. Le catalogue
+repasse ses trois tests Node. Inventaire réconcilié, 1 063 originaux intacts.
+G0 en ligne reste à 386. La branche en compte 381, dont 287 tests,
+50 outils, 34 sources et 10 prototypes. Ne publier qu’après regroupement
+du lot et qualification complète. Aucun navigateur lancé sur le Mac.
+
+Garder les huit ports multijoueurs en attente du second passage après
+correction du compteur d’assertions. Ne pas renvoyer les deux candidats
+déjà traités par DeepSeek et OpenCode. Continuer les contrats partagés,
+sans cacher les promesses non attendues de native-action-journal.
+Les grandes vagues restent suspendues. Les 18 dépendances de workflows
+restent à traiter dans les limites déjà indiquées. Aucune action sur la 3D
+ni sur le serveur du relais Node.
+
 ## 2 janvier 2027 — P08 et P09, qualification des 140 conversions
 
 Précontrôle 53276748419 et qualification 53277976146 réussis sur

@@ -1786,7 +1786,7 @@
     ],
     "replacementSources": {
       "scripts/build-ui.mts": "34e79dffd1c4ed7187e66f3b942b4e00e5094d3d6f8cab7b689adefb8473ebc4",
-      "scripts/build-ui-cli.mts": "b31cbe2feb893d9fa7d0572f049fd0a36c5123ba8e9e421898db34d4631b9f2b",
+      "scripts/build-ui-cli.mts": "3534ba35b53609b314102251536c2d9841a2d2a72694e497c2edfe998ca30b9b",
       "scripts/build-ui-output.d.mts": "e73bb0c4abcd8f7d9e72ebd8401e2f6679420898c7c6bc6262bbd08addb15fec"
     }
   },

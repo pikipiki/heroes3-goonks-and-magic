@@ -591,7 +591,7 @@
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",
         "tests/quality/visual/pixel-tolerance.types.mts",
-        "work/browser-tests/qualify-town-recruitment-action.mjs",
+        "work/browser-tests/qualify-town-recruitment-action.mts",
         "work/browser-tests/qualify-town-recruitment-states.mts",
         "work/browser-tests/silent-audio.mts",
         "work/browser-tests/silent-audio.types.mts",
@@ -951,6 +951,8 @@
       "name": "commander-states",
       "script": "qualify-commander-states",
       "sources": [
+        "work/browser-tests/qualify-commander-states.mts",
+        "work/browser-tests/qualify-town-fixture.mts",
         "work/browser-tests/qualify-commander-fixture.mts",
         "work/browser-tests/qualify-commander-fixture.types.mts",
         "scripts/browser-module-resolution.mts",
@@ -1322,6 +1324,8 @@
       "script": "qualify-hosting-mobile",
       "sources": [
         "work/browser-tests/fetch-hosting-entry.sh",
+        "work/browser-tests/qualify-hosting-mobile.mts",
+        "work/browser-tests/qualify-hosting-mobile.types.mts",
         "work/browser-tests/hosting-entry-sources.mts",
         "work/browser-tests/hosting-entry-route.mts",
         "generated/web/hosting-bootstrap.mjs",
