@@ -1,25 +1,44 @@
+import { orderCodes } from '../../src/browser/engine/order-codes.mts'
 import assert from 'node:assert/strict'
 
-function totalHealth(unit) {
+import type {
+  AbilityScenario,
+  SecondaryFrame,
+  SecondaryUnit,
+  SkillSheet,
+} from './wog-secondary-cases.types.mts'
+
+declare const goonkMobileState: SecondaryFrame
+
+function totalHealth(unit: SecondaryUnit): number {
   return (unit.count - 1) * unit.maximumHealth + unit.currentHealth
 }
 
-async function inspectHero({ command, state, wait }) {
-  await command(55)
+async function inspectHero({
+  command,
+  state,
+  wait,
+}: AbilityScenario): Promise<SkillSheet> {
+  await command(orderCodes.openHero)
   await wait(() => goonkMobileState.mode === 'hero')
   const hero = (await state()).heroWindow
-  await command(63)
+  await command(orderCodes.closeHero)
   await wait(() => goonkMobileState.mode === 'map')
+
   return hero
 }
 
-async function startCombat({ approachEnemy, command, wait }) {
+async function startCombat({
+  approachEnemy,
+  command,
+  wait,
+}: AbilityScenario): Promise<void> {
   await approachEnemy()
   await wait(() => goonkMobileState.mode === 'battle')
-  await command(15)
+  await command(orderCodes.endBattleOpening)
 }
 
-async function testSorcery(context) {
+async function testSorcery(context: AbilityScenario): Promise<void> {
   const { boot, state, command, wait, page, report } = context
   const damage = []
   for (const active of [-1, 0, 1]) {
@@ -37,17 +56,33 @@ async function testSorcery(context) {
     const hero = await inspectHero(context)
     const skill = hero.skills.find((entry) => entry.name === 'Sorcery')
     if (active >= 0) assert(skill)
-    if (active === 1) assert.match(skill.description, /30 ?%/)
+
+    if (active === 1) {
+      if (skill === undefined) {
+        throw new Error('Missing skill')
+      }
+
+      assert.match(skill.description, /30 ?%/)
+    }
+
     await startCombat(context)
     await wait(() => goonkMobileState.canAct)
     const target = (await state()).battleUnits.find((unit) => unit.enemy)
+    if (target === undefined) {
+      throw new Error('Missing target')
+    }
+
     assert.equal(target.key, 'core:goblin')
-    await command(14, 0)
+    await command(orderCodes.aimSpell, 0)
     await wait(() => goonkMobileState.mode === 'spellbook')
     await page().locator('[data-spell="15"]').tap()
     await page().locator('[data-cast-spell]').tap()
     await wait(() => goonkMobileState.selectedSpellId === 15)
-    await command(14, 3, target.occupied[0])
+    if (target.occupied[0] === undefined) {
+      throw new Error('Missing target.occupied[0]')
+    }
+
+    await command(orderCodes.aimSpell, 3, target.occupied[0])
     await wait(
       ([stackId, amount]) =>
         goonkMobileState.battleUnits?.some(
@@ -60,10 +95,19 @@ async function testSorcery(context) {
     const remaining = (await state()).battleUnits.find(
       (unit) => unit.stackId === target.stackId,
     )
+    if (remaining === undefined) {
+      throw new Error('Missing remaining')
+    }
+
     damage.push(totalHealth(target) - totalHealth(remaining))
     await page().close()
   }
+
   const [unmodified, normalDamage, enhancedDamage] = damage
+  if (unmodified === undefined) {
+    throw new Error('Missing unmodified')
+  }
+
   assert(unmodified > 0)
   assert.equal(normalDamage, Math.floor((unmodified * 115) / 100))
   assert.equal(enhancedDamage, Math.floor((unmodified * 130) / 100))
@@ -75,7 +119,7 @@ async function testSorcery(context) {
   })
 }
 
-async function testArmorer(context) {
+async function testArmorer(context: AbilityScenario): Promise<void> {
   const { boot, state, wait, page, report } = context
   const damage = []
   for (const active of [0, 1]) {
@@ -93,6 +137,7 @@ async function testArmorer(context) {
     const skill = hero.skills.find((entry) => entry.name === 'Armorer')
     assert(skill)
     if (active) assert.match(skill.description, /20 ?%/)
+
     await startCombat(context)
     await wait(
       () =>
@@ -106,9 +151,22 @@ async function testArmorer(context) {
     const pikemen = (await state()).battleUnits.find(
       (unit) => unit.key === 'core:pikeman',
     )
+    if (pikemen === undefined) {
+      throw new Error('Missing pikemen')
+    }
+
     damage.push(100 * pikemen.maximumHealth - totalHealth(pikemen))
     await page().close()
   }
+
+  if (damage[0] === undefined) {
+    throw new Error('Missing damage[0]')
+  }
+
+  if (damage[1] === undefined) {
+    throw new Error('Missing damage[1]')
+  }
+
   assert(damage[0] > damage[1])
   assert(
     Math.abs(damage[1] - (damage[0] * 80) / 85) <= 1,
@@ -121,7 +179,7 @@ async function testArmorer(context) {
   })
 }
 
-async function testLearning(context) {
+async function testLearning(context: AbilityScenario): Promise<void> {
   const { boot, command, wait, page, report } = context
   for (const active of [0, 1]) {
     await boot({
@@ -137,9 +195,14 @@ async function testLearning(context) {
     assert.equal(first.experience, 0)
     if (active) {
       const skill = first.skills.find((entry) => entry.name === 'Learning')
+      if (skill === undefined) {
+        throw new Error('Missing skill')
+      }
+
       assert.match(skill.description, /200 extra experience/)
     }
-    await command(3)
+
+    await command(orderCodes.endTurn)
     await wait(
       () =>
         goonkMobileState.mode === 'map' &&
@@ -158,15 +221,19 @@ async function testLearning(context) {
   }
 }
 
-export async function testEnhancedSecondaryStats(context, armorerOnly) {
+export async function testEnhancedSecondaryStats(
+  context: AbilityScenario,
+  armorerOnly: boolean,
+): Promise<void> {
   if (armorerOnly) return testArmorer(context)
+
   await testLearning(context)
   await testLearningAtCap(context)
   await testSorcery(context)
   await testArmorer(context)
 }
 
-async function testLearningAtCap(context) {
+async function testLearningAtCap(context: AbilityScenario): Promise<void> {
   const { boot, command, state, wait, page, report } = context
   await boot({
     enabled: false,
@@ -179,7 +246,7 @@ async function testLearningAtCap(context) {
     ],
   })
   assert.equal((await inspectHero(context)).experience, 900)
-  await command(3)
+  await command(orderCodes.endTurn)
   await wait(
     () =>
       goonkMobileState.day === 2 &&
@@ -189,13 +256,15 @@ async function testLearningAtCap(context) {
   if ((await state()).mode === 'dialog') {
     const choices = page().locator('[data-dialog-choice]')
     if (await choices.count()) await choices.first().tap()
+
     await page().locator('[data-dialog-confirm]').tap()
   }
+
   await wait(() => goonkMobileState.mode === 'map' && goonkMobileState.turn)
   const capped = await inspectHero(context)
   assert.equal(capped.experience, 1000)
   assert.equal(capped.level, 2)
-  await command(3)
+  await command(orderCodes.endTurn)
   await wait(
     () =>
       goonkMobileState.mode === 'map' &&

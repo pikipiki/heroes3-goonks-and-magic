@@ -18342,15 +18342,29 @@
       "assertionTraceSha256": "ddd13bd9381bbf0757440ad2baa402c00784979a310a2cf193794608d6177191"
     }
   },
-  "work/browser-tests/wog-enhanced-secondary-magic-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:909 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-enhanced-secondary-magic-cases.mts": {
+    "evidence": "Chromium 53333006275, tâche 165168100580. Rapports identiques et 25 assertions dans le même ordre.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-enhanced-secondary-magic-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "2b3c6102ca487eb7c81793728e59d6fa96792f0c4a4b818753085af96dc45dd4",
+      "candidateSha256": "df2b3d3e65cfcdbb432307f1c5558ea2f81ac3c7c7977c8b159b0a9bd6a74bca",
+      "tests": 2,
+      "assertionTraceSha256": "8902aa072d78ec6ca2868ffd00ea4d7ba42725e2991638d4c2e82405fca7cf50"
+    }
   },
-  "work/browser-tests/wog-enhanced-secondary-stats-cases.mjs": {
-    "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:925 (import); classification evidence, execution proof separate",
+  "work/browser-tests/wog-enhanced-secondary-stats-cases.mts": {
+    "evidence": "Chromium 53333006275, tâche 165168100506. Rapports identiques et 28 assertions dans le même ordre.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/wog-enhanced-secondary-stats-cases.mjs",
+    "guardedReplay": {
+      "originalSha256": "5be3bd02cad443b8020e2fa347664c7e2162871140a0555fa35b1a780d379969",
+      "candidateSha256": "6feb96e04147bc520103604077283223bc537409c1b92132965768ec612bcfe4",
+      "tests": 2,
+      "assertionTraceSha256": "01a4157f07ce3ce6f6334f37ae610dc4a5001ef0a42f51124a755878b0526acb"
+    }
   },
   "work/browser-tests/wog-final-advanced-cases.mjs": {
     "evidence": "work/browser-tests/wog-henchmen-native-e2e.mjs:867 (import); work/browser-tests/wog-henchmen-native-e2e.mjs:873 (import); classification evidence, execution proof separate",

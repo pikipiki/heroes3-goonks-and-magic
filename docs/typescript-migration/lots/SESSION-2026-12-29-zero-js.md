@@ -1,5 +1,24 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, magie et statistiques par extraits
+
+Les tâches Chromium 165168100506 et 165168100580 de 53333006275
+ont reproduit les quatre rapports à l’octet près et les 28 et 25
+assertions dans le même ordre. Deux conversions intégrées après
+validation de chaque fichier complet. Le pilote importe les deux .mts.
+Cinq extraits proches de la fin ont abouti avec DeepSeek et application
+contrôlée par OpenCode. Aucun résultat sur l’autonomie des outils.
+Conserver la suspension des grandes vagues. Ces mesures ciblées
+ne constituent pas une qualification.
+
+Le préparateur fixe les conditions de perte de créatures du magicien
+sur la source connue. Ses 22 tests couvrent les 88 instructions,
+48 branches et 5 fonctions. Prochain essai sur skill et destination
+avec les contrats partagés du commandant et des artefacts.
+Les 44 renommages depuis 6eacc4de6 sont vérifiés. Il reste 342 fichiers
+sur cette branche, 264 tests, 34 outils, 34 sources et 10 prototypes.
+Main reste à 386. Garder les aventures instables à part.
+
 ## 2 janvier 2027 — P08, château et semaines de monstres
 
 Deux extraits de 474 et 840 caractères, un seul paramètre chacun.

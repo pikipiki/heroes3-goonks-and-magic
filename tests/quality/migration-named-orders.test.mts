@@ -237,3 +237,26 @@ test('keeps the three ranks and zero for an unknown commander skill', () => {
   expect(guardedMigrationDifference(original, moved, target)).toBeDefined()
   expect(guardedMigrationDifference(original, shifted, target)).toBeDefined()
 })
+
+test('checks damage on the selected stack only once actions are available', () => {
+  const target = 'work/browser-tests/wog-final-advanced-cases.mts'
+  const original = readFileSync(
+    new URL('./fixtures/final-advanced-d6b181e0.txt', import.meta.url),
+    'utf8',
+  )
+  const draft = namedOrderDraft(original, target)
+  const wrongUnit = draft.replace(
+    'unit.stackId === stackId',
+    'unit.stackId !== stackId',
+  )
+  const relaxed = draft.replace('remaining < count', 'remaining <= count')
+  const ready = draft.replace('if (!ready)', 'if (ready)')
+  const revised = original.replace('?.count < count', '?.count <= count')
+
+  expect(draft).toContain('remaining !== undefined && remaining < count')
+  expect(namedOrderDraft(revised, target)).not.toContain('const remaining =')
+  expect(guardedMigrationDifference(original, draft, target)).toBeUndefined()
+  expect(guardedMigrationDifference(original, wrongUnit, target)).toBeDefined()
+  expect(guardedMigrationDifference(original, relaxed, target)).toBeDefined()
+  expect(guardedMigrationDifference(original, ready, target)).toBeDefined()
+})

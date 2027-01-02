@@ -874,7 +874,7 @@ try{
   await testEnhancedScouting({boot, state, command, wait, approachEnemy, page: () => page, report});
  }
  if (['enhanced-secondary-magic', 'enhanced-eagle-eye-creature'].includes(process.env.CASES)) {
-  const {testEnhancedSecondaryMagic} = await import('./wog-enhanced-secondary-magic-cases.mjs');
+  const {testEnhancedSecondaryMagic} = await import('./wog-enhanced-secondary-magic-cases.mts');
   await testEnhancedSecondaryMagic({boot, state, command, wait, approachEnemy, page: () => page, report}, process.env.CASES === 'enhanced-eagle-eye-creature');
  }
  if (['enhanced-secondary-adventure', 'enhanced-secondary-combat', 'enhanced-navigation'].includes(process.env.CASES)) {
@@ -890,7 +890,7 @@ try{
  }
  if (['enhanced-secondary-stats', 'enhanced-armorer'].includes(process.env.CASES)) {
    const { testEnhancedSecondaryStats } =
-     await import('./wog-enhanced-secondary-stats-cases.mjs')
+     await import('./wog-enhanced-secondary-stats-cases.mts')
    await testEnhancedSecondaryStats({
      boot,
      state,

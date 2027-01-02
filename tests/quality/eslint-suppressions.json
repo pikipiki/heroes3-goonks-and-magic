@@ -8141,12 +8141,12 @@
       "count": 2
     }
   },
-  "work/browser-tests/wog-enhanced-secondary-magic-cases.mjs": {
+  "work/browser-tests/wog-enhanced-secondary-magic-cases.mts": {
     "playwright/no-raw-locators": {
       "count": 1
     }
   },
-  "work/browser-tests/wog-enhanced-secondary-stats-cases.mjs": {
+  "work/browser-tests/wog-enhanced-secondary-stats-cases.mts": {
     "playwright/no-raw-locators": {
       "count": 4
     }

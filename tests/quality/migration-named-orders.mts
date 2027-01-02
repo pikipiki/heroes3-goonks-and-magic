@@ -124,7 +124,28 @@ const COMMANDER = 'work/browser-tests/wog-commander-artifacts-cases.mts'
 const RANK = "return ['Basic', 'Advanced', 'Expert'].indexOf(mastery) + 1"
 const RANK_LIST =
   "const ranks = ['Basic', 'Advanced', 'Expert']\nreturn ranks.indexOf(mastery) + 1"
+const ADVANCED = 'work/browser-tests/wog-final-advanced-cases.mts'
+const DAMAGE_CHECK = `({ stackId, count }) =>
+        goonkMobileState.canAct &&
+        goonkMobileState.battleUnits?.find((unit) => unit.stackId === stackId)
+          ?.count < count`
+const PRESENT_TARGET = `({ stackId, count }) => {
+  const ready = goonkMobileState.canAct
+  if (!ready) {
+    return ready
+  }
+
+  const remaining = goonkMobileState.battleUnits?.find(
+    (unit) => unit.stackId === stackId,
+  )?.count
+
+  return remaining !== undefined && remaining < count
+}`
 const ORIGINAL_SCENARIOS = new Map([
+  [
+    ADVANCED,
+    'd6b181e0d00c2d48d0a104ba2936c722794cd2d10b312cef88b7bed71e2b02b5',
+  ],
   [
     COMMANDER,
     'a8bfd174089fbb75e59ee1918353c3e61f3a9cd13175547a54aee143a89bbae3',
@@ -180,6 +201,10 @@ function scenarioOrders(
     createHash('sha256').update(source).digest('hex') !== digest
   ) {
     return ordered
+  }
+
+  if (target === ADVANCED) {
+    return ordered.replace(DAMAGE_CHECK, PRESENT_TARGET)
   }
 
   if (target === COMMANDER) {
