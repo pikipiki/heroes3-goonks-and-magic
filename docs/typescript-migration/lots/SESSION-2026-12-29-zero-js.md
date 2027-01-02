@@ -1,5 +1,15 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — sortie temporaire du rejeu multijoueur
+
+Le serveur de test et les deux empreintes des fichiers de mesure ont
+été vérifiés dans 53273813007. Le constructeur du site exige un dossier
+goonk- dans le répertoire temporaire système. Obtenir ce dossier par
+mktemp avec le même préfixe que le précontrôle avant de rejouer les
+neuf parcours. Aucun parcours mesuré lors du premier essai.
+Diagnostic isolé, sans intégration à main. La qualification 53273461699
+du lot de 140 conversions continue séparément sur bc62574c6.
+
 ## 2 janvier 2027 — diagnostic isolé des assertions multijoueurs
 
 Ne jamais intégrer cette branche à main. Le lot des 140 conversions

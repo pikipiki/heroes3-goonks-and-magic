@@ -28,7 +28,9 @@ bash tests/quality/match-server.sh
 pnpm --dir work/browser-tests install --frozen-lockfile --ignore-scripts
 node node_modules/playwright-core/cli.js install --only-shell chromium webkit
 node scripts/prepare-web.mts
-export GOONK_TEST_SITE_ROOT="$work/site"
+system_temp=$(node -p 'require("node:os").tmpdir()')
+GOONK_TEST_SITE_ROOT=$(mktemp -d "${system_temp%/}/goonk-hosted-replay.XXXXXXXX")
+export GOONK_TEST_SITE_ROOT
 export ISOLATION_HEADERS=1
 GOONK_AUDIT_OUTPUT="$GOONK_TEST_SITE_ROOT" pnpm run build:web
 node work/browser-tests/static-server.mjs > "$work/server.log" 2>&1 &
