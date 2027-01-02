@@ -1642,7 +1642,7 @@
   "work/browser-tests/guild-rankings-layout-e2e.mjs goonk/plainReturnedObjects": 1,
   "work/browser-tests/hall-map-layout-e2e.mjs goonk/plainReturnedObjects": 1,
   "work/browser-tests/header-titles-e2e.mts goonk/namedSteps": 1,
-  "work/browser-tests/henchman-banner-transfer.mjs goonk/plainReturnedObjects": 1,
+  "work/browser-tests/henchman-banner-transfer.mts goonk/plainReturnedObjects": 1,
   "work/browser-tests/hero-army-card-alignment-e2e.mjs goonk/namedConditions": 1,
   "work/browser-tests/hero-army-details-native-e2e.mjs goonk/explicitPredicates": 1,
   "work/browser-tests/hero-equipment-e2e.mjs goonk/namedConditions": 1,

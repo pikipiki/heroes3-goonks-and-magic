@@ -16533,10 +16533,11 @@
     "owner": "quality",
     "role": "removed"
   },
-  "work/browser-tests/henchman-banner-transfer.mjs": {
-    "evidence": "work/browser-tests/qualify-henchman-banner.mts (import); classification evidence, execution proof separate",
+  "work/browser-tests/henchman-banner-transfer.mts": {
+    "evidence": "Parcours G2 companion-banner. Deux captures de référence validées avant conversion, vérification du candidat sur GitHub Actions.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/henchman-banner-transfer.mjs"
   },
   "work/browser-tests/hero-exchange-lifecycle-e2e.mjs": {
     "evidence": "24 exact exchange lifecycle comparisons in GitHub Actions 50962862590",

@@ -1,22 +1,46 @@
+import { orderCodes } from '../../src/browser/engine/order-codes.mts'
 import assert from 'node:assert/strict'
 import path from 'node:path'
 
+import type { Browser, Page, Locator } from 'playwright-core'
+import type {
+  BannerCommand,
+  BannerContext,
+  BannerSelection,
+  BannerSheet,
+  BannerState,
+  BannerSummary,
+  BannerWindow,
+} from './henchman-banner-transfer.types.mts'
+
+declare const window: BannerWindow
+declare const goonkMobileState: BannerState
+
 const commandPrefix = 'BANNER COMMAND '
 
-function announceBannerCommands(prefix) {
-  let observed
+function announceBannerCommands(prefix: string): void {
+  let observed: BannerCommand | undefined
   window.addEventListener('goonk-state', () => {
     const native = window.Module?._vcmiMobileCommand
     if (!native || native === observed) return
-    observed = function observeCommand(...values) {
+
+    observed = function observeCommand(
+      this: unknown,
+      ...values: Parameters<BannerCommand>
+    ): void {
       if (values[0] === 112) console.log(prefix + JSON.stringify(values))
+
       return native.apply(this, values)
     }
+    if (window.Module === undefined) {
+      throw new Error('Missing engine module')
+    }
+
     window.Module._vcmiMobileCommand = observed
   })
 }
 
-function observeNewPages(browser, commands) {
+function observeNewPages(browser: Browser, commands: unknown[]): void {
   const openPage = browser.newPage.bind(browser)
   browser.newPage = async (options) => {
     const page = await openPage(options)
@@ -25,11 +49,18 @@ function observeNewPages(browser, commands) {
       if (message.text().startsWith(commandPrefix))
         commands.push(JSON.parse(message.text().slice(commandPrefix.length)))
     })
+
     return page
   }
 }
 
-async function pickBanner({ boot, sheet, state, command, wait }) {
+async function pickBanner({
+  boot,
+  sheet,
+  state,
+  command,
+  wait,
+}: BannerContext): Promise<BannerSelection> {
   await boot({
     henchmanType: 'core:peasant',
     bannerInventory: true,
@@ -39,16 +70,21 @@ async function pickBanner({ boot, sheet, state, command, wait }) {
   const initial = await sheet()
   assert(initial.henchman.alive && initial.henchman.bannerStyle === -1)
   assert(initial.backpack.some((item) => item.slot === 19 && item.name))
-  await command(62, 19)
+  await command(orderCodes.pressArtifact, 19)
   await wait(
     () =>
       goonkMobileState.heroWindow?.henchman?.canEquipHeldBanner &&
       goonkMobileState.heroWindow.picked,
   )
+
   return { initial, before: (await state()).heroWindow }
 }
 
-async function giveBanner(page, { wait, selectHeroTab, output }, before) {
+async function giveBanner(
+  page: Page,
+  { wait, selectHeroTab, output }: BannerContext,
+  before: BannerSheet,
+): Promise<Locator> {
   await selectHeroTab(page, 'henchman')
   const give = page.getByRole('button', {
     name: 'Donner la bannière portée',
@@ -66,6 +102,7 @@ async function giveBanner(page, { wait, selectHeroTab, output }, before) {
   await wait(
     ({ hero, revision }) => {
       const current = goonkMobileState.heroWindow
+
       return (
         current?.id === hero &&
         current.henchman?.revision > revision &&
@@ -75,10 +112,15 @@ async function giveBanner(page, { wait, selectHeroTab, output }, before) {
     },
     { hero: before.id, revision: before.henchman.revision },
   )
+
   return give
 }
 
-async function captureEquippedBanner(page, give, output) {
+async function captureEquippedBanner(
+  page: Page,
+  give: Locator,
+  output: string,
+): Promise<void> {
   const equipped = page.getByText(/^Style équipé\s*:\s*Vitalité$/)
   await equipped.waitFor()
   await equipped.scrollIntoViewIfNeeded()
@@ -95,8 +137,10 @@ async function captureEquippedBanner(page, give, output) {
   })
 }
 
-const occupied = (hero) => hero.backpack.filter((item) => item.name).length
-const summary = (hero) => ({
+const occupied: (hero: BannerSheet) => number = (hero) =>
+  hero.backpack.filter((item) => item.name).length
+
+const summary: (hero: BannerSheet) => BannerSummary = (hero) => ({
   revision: hero.henchman.revision,
   style: hero.henchman.bannerStyle,
   picked: hero.picked?.name ?? null,
@@ -104,9 +148,11 @@ const summary = (hero) => ({
   canReturn: Boolean(hero.henchman.canReturnBanner),
 })
 
-export async function transferHeldBanner(context) {
+export async function transferHeldBanner(
+  context: BannerContext,
+): Promise<void> {
   const { browser, currentPage, state, report, output } = context
-  const commands = []
+  const commands: unknown[] = []
   observeNewPages(browser, commands)
   const { initial, before } = await pickBanner(context)
   const page = currentPage()
