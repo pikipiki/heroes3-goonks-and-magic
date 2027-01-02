@@ -75,3 +75,4 @@ work/toolchain/
 /work/browser-tests/silent-audio.mjs
 /work/browser-tests/stable-capture.mjs
 /work/browser-tests/henchman-banner-transfer.mjs
+/work/browser-tests/initial-download-fixture.mjs

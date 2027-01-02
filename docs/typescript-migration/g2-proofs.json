@@ -1092,7 +1092,8 @@
         "tests/quality/storybook-pixels.mts",
         "tests/quality/visual/pixel-tolerance.mts",
         "tests/quality/visual/pixel-tolerance.types.mts",
-        "work/browser-tests/initial-download-fixture.mjs"
+        "work/browser-tests/initial-download-fixture.mts",
+        "work/browser-tests/initial-download-fixture.types.mts"
       ]
     },
     {

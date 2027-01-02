@@ -16697,10 +16697,11 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "work/browser-tests/initial-download-fixture.mjs": {
-    "evidence": "work/browser-tests/initial-download-compare.mjs (import); classification evidence, execution proof separate",
+  "work/browser-tests/initial-download-fixture.mts": {
+    "evidence": "Parcours G2 initial-download. Douze comparaisons de référence validées avant conversion, vérification du candidat sur GitHub Actions.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/initial-download-fixture.mjs"
   },
   "work/browser-tests/iphone-simulator.mjs": {
     "evidence": "iPhone simulator workflow after each Pages publication",

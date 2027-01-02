@@ -6,9 +6,20 @@ import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { extname, join, resolve, sep } from 'node:path'
 
+import type { IncomingMessage, ServerResponse } from 'node:http'
+import type {
+  Asset,
+  DownloadFixture,
+  Transfer,
+  TransferRequest,
+} from './initial-download-fixture.types.mts'
+
 const htmlRoot = 'work/vcmi-wasm/lib/html5'
-const digest = (value) => createHash('sha256').update(value).digest('hex')
-const data = [
+
+const digest = (value: string | Buffer): string =>
+  createHash('sha256').update(value).digest('hex')
+
+const data: [Asset, Asset] = [
   {
     path: 'Data/verified.bin',
     url: '/proof-assets/verified',
@@ -33,7 +44,7 @@ export const files = data.map(({ path, url, bytes }) => ({
   chunks: [{ offset: 0, size: bytes.length, hash: digest(bytes) }],
 }))
 const transferClockStep = 2000
-const mime = {
+const mime: Record<string, string> = {
   '.mjs': 'text/javascript',
   '.js': 'text/javascript',
   '.css': 'text/css',
@@ -44,7 +55,7 @@ const mime = {
   '.webp': 'image/webp',
 }
 
-async function gameShell(source) {
+async function gameShell(source: string): Promise<string> {
   const raw = await readFile(join(source, htmlRoot, 'index.html'), 'utf8')
   const tokens = await readFile(join(source, 'web/ui/tokens.css'), 'utf8')
   const boot = await readFile(join(source, 'web/boot-screen.css'), 'utf8')
@@ -78,6 +89,7 @@ async function gameShell(source) {
       }
       window.goonkAssetsReady.then(result => report({result}),error => report({error:error.message}))
     </script>`
+
   return raw
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
     .replace('<body>', '<body data-goonk-boot>')
@@ -92,7 +104,7 @@ async function gameShell(source) {
     .replace('</body>', runtime + '</body>')
 }
 
-function binary(response, bytes, finish = true) {
+function binary(response: ServerResponse, bytes: Buffer, finish = true): void {
   response.writeHead(200, {
     'Content-Type': 'application/octet-stream',
     'Content-Length': bytes.length,
@@ -101,22 +113,30 @@ function binary(response, bytes, finish = true) {
   if (finish) response.end(bytes)
 }
 
-async function readReceipt(request) {
+async function readReceipt(request: IncomingMessage): Promise<unknown> {
   let payload = ''
   for await (const chunk of request) {
     payload += chunk
     assert(payload.length <= 8192)
   }
+
   return JSON.parse(payload)
 }
 
-async function serveFile(root, pathname, response) {
-  const filename =
-    pathname === '/opfs-worker.js'
-      ? join(root, htmlRoot, 'opfs-worker.js')
-      : pathname === '/dosvcmi.png'
-        ? join(root, htmlRoot, 'dosvcmi.png')
-        : resolve(root, '.' + decodeURIComponent(pathname))
+async function serveFile(
+  root: string,
+  pathname: string,
+  response: ServerResponse,
+): Promise<ServerResponse> {
+  let filename
+  if (pathname === '/opfs-worker.js') {
+    filename = join(root, htmlRoot, 'opfs-worker.js')
+  } else if (pathname === '/dosvcmi.png') {
+    filename = join(root, htmlRoot, 'dosvcmi.png')
+  } else {
+    filename = resolve(root, '.' + decodeURIComponent(pathname))
+  }
+
   const allowed =
     pathname.startsWith('/web/') && filename.startsWith(join(root, 'web') + sep)
   if (
@@ -135,32 +155,40 @@ async function serveFile(root, pathname, response) {
         })
         .end(body)
   }
+
   return response.writeHead(404).end()
 }
 
-function createTransfer() {
-  let current
+function createTransfer(): Transfer {
+  let current: ServerResponse | null | undefined
   let interrupted = 0
-  const requests = []
-  function serve(key, response) {
+  const requests: TransferRequest[] = []
+
+  function serve(key: string, response: ServerResponse): ServerResponse | void {
     if (key === data[0].url) {
       requests.push({
         path: key,
         status: 200,
         bytes: data[0].bytes.length,
       })
+
       return binary(response, data[0].bytes)
     }
+
     if (key === data[1].url) {
       interrupted++
       if (interrupted === 1) {
         current = response
+
         return
       }
+
       if (interrupted === 2) {
         requests.push({ path: key, status: 503, bytes: 0 })
+
         return response.writeHead(503, { 'Cache-Control': 'no-store' }).end()
       }
+
       assert.equal(interrupted, 3)
       requests.push({
         path: key,
@@ -170,9 +198,11 @@ function createTransfer() {
       binary(response, data[1].bytes, false)
       response.write(data[1].bytes.subarray(0, data[1].bytes.length / 2))
       current = response
+
       return
     }
   }
+
   return {
     requests,
     serve,
@@ -180,25 +210,40 @@ function createTransfer() {
     fail() {
       assert.equal(interrupted, 1)
       requests.push({ path: data[1].url, status: 404, bytes: 0 })
+      if (current === null || current === undefined) {
+        throw new Error('Missing transfer response')
+      }
+
       current.writeHead(404, { 'Cache-Control': 'no-store' }).end()
       current = null
     },
     finish() {
       assert.equal(interrupted, 3)
+      if (current === null || current === undefined) {
+        throw new Error('Missing transfer response')
+      }
+
       current.end(data[1].bytes.subarray(data[1].bytes.length / 2))
       current = null
     },
   }
 }
 
-export async function startFixture(source) {
+export async function startFixture(source: string): Promise<DownloadFixture> {
   const root = resolve(source)
   const html = await gameShell(root)
-  const receipts = []
-  const errors = []
+  const receipts: unknown[] = []
+  const errors: string[] = []
   const transfer = createTransfer()
 
-  async function handle(request, response) {
+  async function handle(
+    request: IncomingMessage,
+    response: ServerResponse,
+  ): Promise<ServerResponse | void> {
+    if (request.url === undefined) {
+      throw new Error('Missing request URL')
+    }
+
     const { pathname } = new URL(request.url, 'http://localhost')
     if (pathname === '/game.html')
       return response
@@ -207,6 +252,7 @@ export async function startFixture(source) {
           'Cache-Control': 'no-store',
         })
         .end(html)
+
     if (pathname === '/asset-manifest.json')
       return response
         .writeHead(200, {
@@ -214,26 +260,36 @@ export async function startFixture(source) {
           'Cache-Control': 'no-store',
         })
         .end(JSON.stringify({ engine, files }))
+
     if (pathname === '/qualification/receipt' && request.method === 'POST') {
       receipts.push(await readReceipt(request))
+
       return response.writeHead(204).end()
     }
+
     if (data.some((file) => file.url === pathname))
       return transfer.serve(pathname, response)
+
     return serveFile(root, pathname, response)
   }
 
   const server = createServer((request, response) => {
-    handle(request, response).catch((error) => {
+    handle(request, response).catch((error: Error) => {
       errors.push(error.message)
       if (!response.headersSent) response.writeHead(500)
+
       response.end()
     })
   })
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')
+  const boundAddress = server.address()
+  if (boundAddress === null || typeof boundAddress !== 'object') {
+    throw new Error('No local port')
+  }
+
   return {
-    url: `http://127.0.0.1:${server.address().port}/game.html`,
+    url: `http://127.0.0.1:${boundAddress.port}/game.html`,
     errors,
     requests: transfer.requests,
     receipts,
@@ -242,7 +298,8 @@ export async function startFixture(source) {
     finish: transfer.finish,
     close() {
       server.closeAllConnections()
-      return new Promise((complete, reject) =>
+
+      return new Promise<void>((complete, reject) =>
         server.close((error) => (error ? reject(error) : complete())),
       )
     },

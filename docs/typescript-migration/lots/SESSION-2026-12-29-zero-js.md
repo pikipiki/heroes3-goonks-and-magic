@@ -1,5 +1,15 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, serveur du téléchargement initial
+
+Candidat isolé sur 0026a6f81. Après préparation, le premier envoi a
+résolu les deux erreurs restantes. OpenCode a appliqué les annotations,
+puis le contrôle de fidélité, TypeScript strict des outils et de la
+qualité, le lint et le formatage ont réussi. L’ancienne entrée JavaScript
+reste disponible à la construction. Comparer les quatre contrats et les
+douze paires d’images à 53238880408, puis mesurer les assertions sur
+Actions avant d’intégrer ce candidat aux 114 conversions. Aucun déploiement.
+
 ## 2 janvier 2027 — P08 et P09, rapports ERA et fidélité du téléchargement
 
 Le lot sur 394fa3f15 compte 114 conversions reconnues. G0 laisse 412
