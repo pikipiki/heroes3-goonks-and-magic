@@ -30033,5 +30033,50 @@
     "owner": "quality",
     "control": "native",
     "evidence": "Validation des références et rapports des bannières de ville."
+  },
+  "tests/town-building-layout.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/town-building-layout.test.mts."
+  },
+  "tests/town-building-layout.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/town-building-layout.test.mjs",
+    "evidence": "4 tests Node et 30176 appels d’assertion dans le même ordre pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "65771673d1e56238805204655348cf0cc5f45590ca8e71c15752e349c90d365b",
+      "candidateSha256": "a8397286acde62a18a908f769cde8be71a8c0fb5129c8886a7b73d768f6094b6",
+      "tests": 4,
+      "assertionTraceSha256": "1a9dc6a142fa004fe88fa4fdd0b375f666fbdef6cdd22e48667a7432fd84e33c"
+    }
+  },
+  "tests/era-dwelling-closure.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-dwelling-closure.test.mts."
+  },
+  "tests/era-dwelling-closure.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-dwelling-closure.test.mjs",
+    "evidence": "5 tests Node et 600 appels d’assertion dans le même ordre pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "830c6e6d50c871f3447576991cffc3c5f5b194cac68deb7a07f44590406ceafa",
+      "candidateSha256": "9cb5ba350f720d52980a88aee6d121bf3a721ea67ef1017b930dad17723fc1eb",
+      "tests": 5,
+      "assertionTraceSha256": "3a070b1112f99194a77fd2d75249aa648e12d67033b1a299369555e31162fc41"
+    }
+  },
+  "tests/quality/node-dwelling-readers.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "native",
+    "evidence": "Lecture typée des rapports, des champs CFG et des acteurs pour les tests des habitations."
+  },
+  "tests/quality/node-dwelling-readers.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Trois tests Vitest Node sur les rapports, les acteurs et la conversion des champs CFG."
   }
 }

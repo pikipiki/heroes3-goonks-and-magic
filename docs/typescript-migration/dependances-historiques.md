@@ -111,7 +111,7 @@ valeur sont comptés une seule fois.
 | `scripts/era-bridge/objects/importer.mjs` | 2 | `tests/era-bridge-legacy-wog-dwellings.test.mts` (calculé), `tests/era-bridge-objects.test.mjs` |
 | `scripts/era-bridge/objects/review-bank-batch.mjs` | 2 | `tests/era-bridge-bank-extra-rewards.test.mjs` (calculé), `tests/era-bridge-bank-review.test.mjs` (calculé) |
 | `scripts/era-bridge/objects/source-fear-aura.mjs` | 2 | `tests/era-adventure-fear.test.mts`, `tests/era-bank-actors.test.mjs` |
-| `scripts/era-bridge/objects/stage-dwelling-closure.mjs` | 2 | `tests/era-adventure-recruitment.test.mjs`, `tests/era-dwelling-closure.test.mjs` |
+| `scripts/era-bridge/objects/stage-dwelling-closure.mjs` | 2 | `tests/era-adventure-recruitment.test.mjs`, `tests/era-dwelling-closure.test.mts` |
 | `scripts/era-bridge/roster8/dragonling-evolution-source.mjs` | 2 | `tests/era-dragonling-evolution-validation.test.mts`, `tests/era-dragonling-evolution.test.mts` |
 | `work/browser-tests/wog-era-tile-properties-cases.mjs` | 2 | `tests/era-tile-properties.test.mts`, `work/browser-tests/wog-henchmen-native-e2e.mjs` |
 | `work/browser-tests/wog-era3-function-metadata-cases.mjs` | 2 | `tests/era-campaign-function-metadata.test.mts`, `work/browser-tests/wog-henchmen-native-e2e.mjs` |
@@ -157,7 +157,7 @@ valeur sont comptés une seule fois.
 | `scripts/era-bridge/objects/mysterious-cave.mjs` | 1 | `tests/era-mysterious-cave.test.mts` |
 | `scripts/era-bridge/objects/native-proof-index.mjs` | 1 | `tests/era-native-proof-index.test.mjs` |
 | `scripts/era-bridge/objects/source-dwelling-extra-services.mjs` | 1 | `tests/era-dwelling-extra-services.test.mts` |
-| `scripts/era-bridge/objects/source-dwelling-services.mjs` | 1 | `tests/era-dwelling-closure.test.mjs` |
+| `scripts/era-bridge/objects/source-dwelling-services.mjs` | 1 | `tests/era-dwelling-closure.test.mts` |
 | `scripts/era-bridge/objects/source-recruitment-access.mjs` | 1 | `tests/era-source-recruitment-access.test.mts` |
 | `scripts/era-bridge/objects/source-replacements.mjs` | 1 | `tests/era-object-replacements.test.mts` |
 | `scripts/era-bridge/objects/stage-six-banks.mjs` | 1 | `tests/era-bank-actors.test.mjs` |

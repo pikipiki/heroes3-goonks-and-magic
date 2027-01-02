@@ -2083,7 +2083,7 @@
       "count": 4
     }
   },
-  "tests/era-dwelling-closure.test.mjs": {
+  "tests/era-dwelling-closure.test.mts": {
     "id-length": {
       "count": 22
     }
@@ -3074,7 +3074,7 @@
       "count": 2
     }
   },
-  "tests/town-building-layout.test.mjs": {
+  "tests/town-building-layout.test.mts": {
     "id-length": {
       "count": 13
     },

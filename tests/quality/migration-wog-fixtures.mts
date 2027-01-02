@@ -99,3 +99,74 @@ export function priorityLayout(source: string, imports: string): string {
     .replace(opening, 'required(' + checked + ",'opening spell')")
     .replace(bank, 'required(' + bank + ",'bank')")
 }
+
+export const CLOSURE_TARGET = 'tests/era-dwelling-closure.test.mts'
+const CLOSURE_DIGEST =
+  '830c6e6d50c871f3447576991cffc3c5f5b194cac68deb7a07f44590406ceafa'
+const HEALTH_LINE = 43
+const FIELDS_LINE = 19
+const CLOSURE_IMPORT =
+  "import {closureActor,readClosureFile,dwellingFields} from './quality/node-dwelling-readers.mts';"
+const CLOSURE_FILES = new Map([
+  ['dwelling-closure-review.json', 'dwellingClosure'],
+  ['content/config/source-dwelling-actors.candidate.json', 'dwellingActors'],
+  ['content/config/source-dwelling-spells.candidate.json', 'dwellingSpells'],
+])
+const CLOSURE_READS = new Map([
+  ['definition.abilities.sourceFear', "requireFixture($&,'dwellingFear')"],
+  [
+    'definition.abilities.sourceFixedEnchantmentDuration',
+    "requireFixture($&,'dwellingDuration')",
+  ],
+  ['service.pending[0]', "required($&,'pending obligation')"],
+  [
+    'service.runtime.dailyResources',
+    "requireFixture(service.runtime,'dwellingRuntime').dailyResources",
+  ],
+  [
+    'service.runtime.rebirth',
+    "requireFixture(service.runtime,'dwellingRuntime').rebirth",
+  ],
+  ["defs['eraCreature'+id]", "requireFixture($&,'dwellingExperience')"],
+  ['active[0]', "required($&,'active rank')"],
+  [
+    'review.actors.find(a=>a.sourceId===305)',
+    'closureActor(review.actors,305)',
+  ],
+  [
+    'review.actors.find(a=>a.sourceId===325)',
+    'closureActor(review.actors,325)',
+  ],
+])
+
+export function closureLayout(source: string, imports: string): string {
+  if (createHash('sha256').update(source).digest('hex') !== CLOSURE_DIGEST) {
+    return source
+  }
+
+  const lines = source.split('\n')
+  lines[FIELDS_LINE] = 'const fields=dwellingFields;'
+  const checks = lines.splice(HEALTH_LINE, 1, 'checkDwellingHealth(defs);')
+  let guarded = [
+    ...lines,
+    'function checkDwellingHealth(defs){',
+    ...checks,
+    '}',
+  ]
+    .join('\n')
+    .replace('const project=', imports + CLOSURE_IMPORT + 'const project=')
+  for (const [file, schema] of CLOSURE_FILES) {
+    const lookup =
+      "JSON.parse(fs.readFileSync(path.join(output,'" + file + "')))"
+    guarded = guarded.replace(
+      lookup,
+      "readClosureFile(output,'" + schema + "')",
+    )
+  }
+
+  for (const [lookup, replacement] of CLOSURE_READS) {
+    guarded = guarded.replaceAll(lookup, replacement)
+  }
+
+  return guarded
+}

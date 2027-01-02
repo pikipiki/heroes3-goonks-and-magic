@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto'
 
 import {
+  CLOSURE_TARGET,
+  closureLayout,
   DWELLING_TARGET,
   dwellingLayout,
   PRIORITY_TARGET,
@@ -167,7 +169,39 @@ function admissionLayout(source: string): string {
   )
 }
 
+const BUILDING_TARGET = 'tests/town-building-layout.test.mts'
+const BUILDING_DIGEST =
+  '65771673d1e56238805204655348cf0cc5f45590ca8e71c15752e349c90d365b'
+const BUILDING_READS = new Map([
+  ['townBuildingArt[faction]', 'faction artwork'],
+  ['bases.get(family)', 'base building'],
+  ['base.find(x=>x.id===b.id)', 'original building'],
+  ['b.labelHeight', 'caption height'],
+  ['packed[i]', 'first building'],
+  ['packed[j]', 'second building'],
+  ['townBuildingNames.goonk.dwellingUp2Lvl2', 'dwelling name'],
+  ['townBuildingNames.goonk', 'town names'],
+])
+
+function buildingLayout(source: string): string {
+  if (createHash('sha256').update(source).digest('hex') !== BUILDING_DIGEST) {
+    return source
+  }
+
+  let guarded = source.replace(
+    'function records',
+    REQUIRED_IMPORT + 'function records',
+  )
+  for (const [lookup, label] of BUILDING_READS) {
+    guarded = guarded.replace(lookup, `required($&, '${label}')`)
+  }
+
+  return guarded
+}
+
 const GAME_FIXTURES = new Set([
+  CLOSURE_TARGET,
+  BUILDING_TARGET,
   TURN_PUSH_TEST,
   DWELLING_TARGET,
   PRIORITY_TARGET,
@@ -187,6 +221,14 @@ export function gameFixtureLayout(
   target: string,
   candidate: string,
 ): string {
+  if (target === CLOSURE_TARGET && candidate.includes('checkDwellingHealth(')) {
+    return closureLayout(source, REQUIRED_IMPORT + FIXTURE_IMPORT)
+  }
+
+  if (target === BUILDING_TARGET && candidate.includes('required(')) {
+    return buildingLayout(source)
+  }
+
   if (target === TURN_PUSH_TEST && candidate.includes('startTurnWorker(')) {
     return turnPushLayout(source)
   }

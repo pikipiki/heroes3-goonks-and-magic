@@ -126,6 +126,24 @@ test('keeps the original settings and rejects unconverted values', () => {
 })
 
 test.each([
+  ['era-dwelling-closure', 'checkDwellingHealth(defs)', ''],
+  ['era-dwelling-closure', 'result.actors, 44', 'result.actors, 43'],
+  ['era-dwelling-closure', 'active.length, 1', 'active.length, 2'],
+  [
+    'era-dwelling-closure',
+    'closureActor(review.actors, 305)',
+    'closureActor(review.actors, 325)',
+  ],
+  ['era-dwelling-closure', "'dwellingSpells'", "'dwellingActors'"],
+  [
+    'era-dwelling-closure',
+    'sourceGhost325Healing(40000,10,0,1,100,1,150)==10',
+    'sourceGhost325Healing(40000,10,0,1,100,1,150)==1',
+  ],
+  ['town-building-layout', 'packed[j]', 'packed[i]'],
+  ['town-building-layout', 'b.hit.w >= 44', 'b.hit.w >= 43'],
+  ['town-building-layout', 'x.id === b.id', 'x.id !== b.id'],
+  ['town-building-layout', 'required(b.labelHeight,', 'required(b.h,'],
   ['era-bridge-legacy-wog-dwellings', 'checkDwellingReview(result)', ''],
   [
     'era-bridge-legacy-wog-dwellings',

@@ -1,5 +1,31 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, disposition des villes et services des habitations
+
+140 conversions vérifiées depuis 394fa3f15. G0 laisse 386 fichiers actifs,
+dont 292 tests, 50 outils, 34 sources et 10 prototypes. Les 1 063 originaux
+gelés sont intacts. Le contrôle cumulatif de fidélité passe sur les 140 ports.
+
+Le test des bâtiments déjà soumis a été adapté localement. Les deux versions
+exécutent les quatre mêmes cas et 30 176 appels d’assertion dans le même ordre.
+Le test des habitations a été préparé avec des lecteurs typés et des gardes
+sur les données de l’expérience et du rapport. Les 26 diagnostics initiaux
+sont tombés à deux avant envoi. DeepSeek a résolu les deux en un seul essai.
+OpenCode a appliqué les deux annotations et le validateur les a acceptées.
+Ne pas renvoyer ces suites. Pour rejouer les habitations, conserver le dossier
+Third-Upgrade-Mod-Full voisin, sharp 0.35.5 et clang++ avec UBSan.
+Les cinq tests des deux versions passent sans saut, avec 600 appels d’assertion
+dans le même ordre. Les données externes restent locales.
+
+Typage strict ciblé et contrôle des offres verts. Les 201 tests Vitest Node
+ciblés passent, dont dix nouvelles mutations refusées et trois tests des
+lecteurs. Couverture complète des 16 modules mesurés. Continuer la préparation
+des tests ERA avec les contrats partagés et uniquement des envois inédits
+proches de la validation. Le seuil des grandes vagues reste à 10 sur 20.
+Le dernier bilan global G2 reste rouge sur fcda3e56e. Précontrôle,
+qualification, publication et Safari restent à faire sur le lot groupé.
+Aucun navigateur local, aucun déploiement pour ce relais.
+
 ## 2 janvier 2027 — P08, habitations, bannières, notifications et objets WoG
 
 138 conversions vérifiées depuis 394fa3f15. G0 laisse 388 fichiers actifs,
