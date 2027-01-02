@@ -1,5 +1,34 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08 et P09, corrections du précontrôle des 140 ports
+
+Le précontrôle 53258812392 sur 2b6d01b35 a échoué. Les 140 ports restent
+reconnus et G0 laisse 386 fichiers actifs. Les 1 063 originaux sont intacts.
+Les manifestes des copies de tests incluent les trois validateurs manquants.
+La matrice des parcours pointe sur les cinq références TypeScript actuelles.
+Les preuves ERA du commandant et des bannières conservent les deux
+empreintes des sources, les comptes par assertion et les empreintes des
+traces ordonnées. Seuls les témoins initial-download-fixture et
+henchman-banner-transfer ont été ajoutés à la liste de construction depuis
+la dernière empreinte du CLI, vérifiée sur 7aed80619 puis actualisée.
+Les 11 tests Node concernés et les 25 tests Vitest Node ciblés passent.
+
+Un intervalle survivait à la destruction du document dans le test des titres.
+Le test isole les intervalles via Vitest comme game-menu et restaure les
+horloges à la fin. Deux tests du harnais dépassaient 60 secondes sur GitHub.
+Deux essais locaux de réutilisation de compilation ont atteint la limite
+locale de mémoire. La version retenue conserve uniquement les arbres de la
+dernière analyse par configuration et relit les contenus avant réutilisation.
+Les diagnostics sont recalculés. Typage strict ciblé vert. Le nouveau test
+retrouve TS2345 dans un appelant inchangé, comme une compilation neuve.
+
+Rejouer le précontrôle GitHub sur ce correctif, y vérifier les délais
+inchangés et les tests DOM. Attendre la réussite avant qualification
+du même commit, puis publication et Safari. Aucun navigateur local.
+Les trois pilotes isolés recrutement, commandant et démarrage mobile
+restent pour le lot suivant. Vérifier de nouveau leurs empreintes et
+la référence du CLI après intégration. Aucun nouvel envoi DeepSeek.
+
 ## 2 janvier 2027 — P08, disposition des villes et services des habitations
 
 140 conversions vérifiées depuis 394fa3f15. G0 laisse 386 fichiers actifs,

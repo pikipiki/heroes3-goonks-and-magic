@@ -17,11 +17,13 @@ afterEach(() => {
   localeSession.observer = null
   installScreenComponents().dispose()
   environment.restore()
+  vi.useRealTimers()
   vi.unstubAllGlobals()
   document.body.replaceChildren()
 })
 
 async function openLobby() {
+  vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] })
   environment = installMobileEnv({ language: 'fr' })
   vi.stubGlobal('CSS', { escape: String })
   vi.stubGlobal(

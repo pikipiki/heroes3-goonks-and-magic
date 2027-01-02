@@ -50,11 +50,20 @@ export function compilerOptions(): CompilerOptions {
   return parsed.options
 }
 
+const PARSED_FILES = new WeakMap<
+  CompilerOptions,
+  Map<string, typescript.SourceFile>
+>()
+
 export function virtualProject(
   virtual: ReadonlyMap<string, string>,
   options: CompilerOptions,
   consumers: Iterable<string> = [],
 ): Program {
+  const syntax =
+    PARSED_FILES.get(options) ?? new Map<string, typescript.SourceFile>()
+  PARSED_FILES.set(options, syntax)
+
   const host = typescript.createCompilerHost(options)
   const nativeGetSourceFile = host.getSourceFile
   const nativeFileExists = host.fileExists
@@ -66,6 +75,17 @@ export function virtualProject(
     onError,
     create,
   ): typescript.SourceFile | undefined {
+    const cached = syntax.get(name)
+    const reuseAllowed = !create && cached !== undefined
+    if (reuseAllowed && typeof language !== 'number') {
+      const sameFormat = cached.impliedNodeFormat === language.impliedNodeFormat
+      const sameLanguage = cached.languageVersion === language.languageVersion
+      const sameSyntax = sameFormat && sameLanguage
+      if (sameSyntax && cached.text === host.readFile(name)) {
+        return cached
+      }
+    }
+
     const source = virtual.get(name)
     if (source !== undefined) {
       return typescript.createSourceFile(name, source, language, true)
@@ -94,6 +114,10 @@ export function virtualProject(
   ]
   const rootNames = [...virtual.keys(), ...runtimeContracts, ...consumers]
   const project = typescript.createProgram(rootNames, options, host)
+  syntax.clear()
+  for (const tree of project.getSourceFiles()) {
+    syntax.set(tree.fileName, tree)
+  }
 
   return project
 }

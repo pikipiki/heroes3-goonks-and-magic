@@ -65,7 +65,7 @@
           },
           {
             "job": "node",
-            "file": "tests/asset-cache.test.mjs",
+            "file": "tests/asset-cache.test.mts",
             "test": "A cold install verifies chunks; a warm launch makes zero asset requests"
           }
         ]
@@ -79,7 +79,7 @@
           },
           {
             "job": "node",
-            "file": "tests/asset-cache.test.mjs",
+            "file": "tests/asset-cache.test.mts",
             "test": "Corrupt and interrupted downloads never validate an incomplete file"
           },
           {
@@ -96,7 +96,7 @@
         "proof": [
           {
             "job": "node",
-            "file": "tests/asset-cache.test.mjs",
+            "file": "tests/asset-cache.test.mts",
             "test": "A failed concurrent install preserves completed files without validating interrupted ones"
           }
         ]
@@ -524,7 +524,7 @@
           },
           {
             "job": "journeys",
-            "file": "work/browser-tests/tight-phone-layouts-e2e.mjs"
+            "file": "work/browser-tests/tight-phone-layouts-e2e.mts"
           }
         ]
       },
@@ -1692,7 +1692,7 @@
         "proof": [
           {
             "job": "node",
-            "file": "tests/map-overview.test.mjs",
+            "file": "tests/map-overview.test.mts",
             "test": "A tap targets the native minimap, including the final pixel, never the adventure scene"
           },
           {

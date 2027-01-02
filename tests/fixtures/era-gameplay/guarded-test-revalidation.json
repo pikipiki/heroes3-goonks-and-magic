@@ -283,5 +283,27 @@
       "strict.default": 100,
       "strict.deepEqual": 23
     }
+  },
+  "tests/era-commander-experience-native.test.mjs": {
+    "sourceSha256": "f1542946d0678e56eec4e66601d749e89cab90408f60e30994645e5687030b13",
+    "targetSha256": "fd06554645e5c34cb7118663e29aa26c7dfb0d944b2aced2405f83249c76ed7c",
+    "tests": 1,
+    "assertions": {
+      "strict.equal": 169,
+      "strict.default": 87,
+      "strict.deepEqual": 36
+    }
+  },
+  "tests/era-town-banners.test.mjs": {
+    "sourceSha256": "b79dff1147d9df7028bb5db1d3f2293866204fb763dd3026c46cbc62eea8d5a8",
+    "targetSha256": "e877603da6f3caeef3bad3612e496f11192e4c0c0bd8bb5eeaa8522d16a57a5a",
+    "tests": 2,
+    "assertions": {
+      "strict.equal": 582,
+      "strict.default": 135,
+      "strict.deepEqual": 134,
+      "strict.match": 102,
+      "strict.notEqual": 1
+    }
   }
 }
