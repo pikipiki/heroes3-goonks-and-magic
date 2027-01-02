@@ -89,7 +89,83 @@ function mithrilLayout(source: string): string {
     .replaceAll('rows[7]', "required(rows[7],'eighth resource')")
 }
 
-const GAME_FIXTURES = new Set([ZEUS_TARGET, ADVENTURE_TARGET, MITHRIL_TARGET])
+const LEDGER_TARGET = 'tests/era-source-xp-ledger.test.mts'
+const LEDGER_DIGEST =
+  'e3762dabff5c04351c047c09fcad5fb4bd2f087a71a8c8b33322417bf42d92d2'
+
+function ledgerLayout(source: string): string {
+  if (createHash('sha256').update(source).digest('hex') !== LEDGER_DIGEST) {
+    return source
+  }
+
+  const lookup = "required(o.sourceRows.find(r=>r.line),'source row')"
+  const duplicate =
+    "const duplicate=required(rows.find(r=>r.line),'duplicate');"
+  const proposal =
+    'assert.throws(()=>proposeSourceXpMigration(p,{legacyRows:[...rows,'
+
+  return source
+    .replace(
+      'const rows=[];',
+      REQUIRED_IMPORT + FIXTURE_IMPORT + 'const rows=[];',
+    )
+    .replaceAll('o.sourceRows.find(r=>r.line)', lookup)
+    .replace(
+      lookup + '.values[10]',
+      'requireFixture(' + lookup + ".values,'experienceRanks')[10]",
+    )
+    .replace(
+      'catalog.find(r=>r.sourceId===206)',
+      "required(catalog.find(r=>r.sourceId===206),'unicorn')",
+    )
+    .replace(
+      proposal + 'rows.find(r=>r.line)',
+      duplicate + proposal + 'duplicate',
+    )
+}
+
+const ADMISSION_TARGET = 'tests/era-source-xp-admission.test.mts'
+const ADMISSION_DIGEST =
+  'c76ef703b9ae6c9374632dbbfa40c5728a18e8a41d1331267aa4fd9aa006ca8a'
+const ADMISSION_READS = new Map([
+  ["read('admission43.candidate.json')", 'admissionPolicy'],
+  ["read('migration184.candidate.json')", 'migrationProposal'],
+  ["read('profiles164165.patch-review.json')", 'profileChanges'],
+  [
+    'JSON.parse(before(proposal.profileReview.registryFile))',
+    'experienceProfiles',
+  ],
+  ['parseJsonc(original.toString())', 'creatureAbilities'],
+  ['parseJsonc(next.toString())', 'creatureAbilities'],
+])
+
+function admissionLayout(source: string): string {
+  if (createHash('sha256').update(source).digest('hex') !== ADMISSION_DIGEST) {
+    return source
+  }
+
+  const imports = REQUIRED_IMPORT + FIXTURE_IMPORT
+  let guarded = source.replace('const base =', imports + 'const base =')
+  for (const [read, schema] of ADMISSION_READS) {
+    guarded = guarded.replace(
+      read,
+      'requireFixture(' + read + ",'" + schema + "')",
+    )
+  }
+
+  return guarded.replace(
+    'b[key].abilities, a[key].abilities',
+    "required(b[key],'migrated creature').abilities, required(a[key],'original creature').abilities",
+  )
+}
+
+const GAME_FIXTURES = new Set([
+  ADMISSION_TARGET,
+  LEDGER_TARGET,
+  ZEUS_TARGET,
+  ADVENTURE_TARGET,
+  MITHRIL_TARGET,
+])
 
 export function lockedGameFixture(target: string): boolean {
   return GAME_FIXTURES.has(target)
@@ -100,6 +176,14 @@ export function gameFixtureLayout(
   target: string,
   candidate: string,
 ): string {
+  if (target === ADMISSION_TARGET && candidate.includes('requireFixture(')) {
+    return admissionLayout(source)
+  }
+
+  if (target === LEDGER_TARGET && candidate.includes('requireFixture(')) {
+    return ledgerLayout(source)
+  }
+
   if (target === MITHRIL_TARGET && candidate.includes('requireFixture(')) {
     return mithrilLayout(source)
   }

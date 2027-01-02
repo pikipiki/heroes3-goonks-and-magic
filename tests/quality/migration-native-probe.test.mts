@@ -126,6 +126,18 @@ test('keeps the original settings and rejects unconverted values', () => {
 })
 
 test.each([
+  ['era-source-xp-ledger', 'sourceOrdinal++', 'sourceOrdinal--'],
+  ['era-source-xp-ledger', 'sourceSlot = 0', 'sourceSlot = 1'],
+  ['era-source-xp-ledger', 'experienceRanks', 'admittedXp'],
+  ['era-source-xp-ledger', '...rows, duplicate', '...rows'],
+  ['era-source-xp-admission', 'chances[0] = 100', 'chances[0] = 0'],
+  [
+    'era-source-xp-admission',
+    'admittedRows.length, 40',
+    'admittedRows.length, 39',
+  ],
+  ['era-source-xp-admission', 'required(b[key]', 'required(a[key]'],
+  ['era-source-xp-admission', '261:J:45', '261:p:52'],
   ['mithril-resources', 'rows[7]', 'rows[6]'],
   ['mithril-resources', 'original-mithril.png', 'wrong.png'],
   ['mithril-resources', '1250000', '1250001'],

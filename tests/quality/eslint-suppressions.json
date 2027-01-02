@@ -2568,7 +2568,7 @@
       "count": 2
     }
   },
-  "tests/era-source-xp-admission.test.mjs": {
+  "tests/era-source-xp-admission.test.mts": {
     "id-length": {
       "count": 14
     }
@@ -2578,7 +2578,7 @@
       "count": 16
     }
   },
-  "tests/era-source-xp-ledger.test.mjs": {
+  "tests/era-source-xp-ledger.test.mts": {
     "id-length": {
       "count": 45
     }

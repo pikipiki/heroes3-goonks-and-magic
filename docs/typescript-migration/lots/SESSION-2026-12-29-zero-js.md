@@ -1,5 +1,30 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, registre et admission de l’expérience ERA
+
+134 conversions vérifiées depuis 394fa3f15. G0 laisse 392 fichiers actifs,
+dont 298 tests, 50 outils, 34 sources et 10 prototypes. Les 1 063 originaux
+gelés sont intacts. Les déclarations des trois modules d’expérience restent
+à côté du JavaScript historique, sans modification de celui-ci.
+
+Deux suites déjà soumises à DeepSeek ont été converties localement.
+Le registre est passé de 31 diagnostics TypeScript à zéro. Les comparaisons
+Node avant et après retrouvent les mêmes six cas et 51 appels d’assertion
+pour le registre, trois cas et 466 appels pour l’admission, dans le même
+ordre et sans saut. Typage strict ciblé, ESLint et fidélité validés.
+Les 171 tests Vitest Node ciblés passent avec couverture complète des dix
+modules mesurés. Huit mutations supplémentaires sont refusées. La recherche
+du doublon précède le contrôle de rejet pour éviter un faux succès.
+
+Aucun nouvel envoi. Réserver DeepSeek aux candidats inédits proches de
+la validation. Le test crexpbon passe en JS, 14 cas et 99 assertions,
+mais reste à 56 diagnostics et 409 lignes formatées. Découper ses cas
+avant tout envoi. Le test Conflux a encore un écart de formatage de la
+déstructuration et un appel assert.throws avec prédicat undefined.
+Poursuivre sans affaiblir les contrôles. Précontrôle, qualification,
+publication et Safari restent à faire sur le lot groupé. Aucun navigateur
+local, aucune publication sur main pour ce relais.
+
 ## 2 janvier 2027 — P08, Zeus, objets d’aventure et mithril
 
 132 conversions reconnues depuis 394fa3f15, dont trois depuis e2e8440dc.

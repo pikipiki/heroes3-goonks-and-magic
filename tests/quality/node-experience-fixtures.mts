@@ -112,7 +112,90 @@ const ZEUS_TOWN = z.object({
 })
 const EXPERIENCE_ROWS = z.array(z.unknown())
 
+const EXPERIENCE_RANKS = z.tuple([
+  z.number(),
+  z.number(),
+  z.number(),
+  z.number(),
+  z.number(),
+  z.number(),
+  z.number(),
+  z.number(),
+  z.number(),
+  z.number(),
+  z.number(),
+])
+const ADMISSION_ROW = BANK_XP.extend({
+  chances: EXPERIENCE_RANKS,
+  executionOwner: z.string(),
+})
+const REMOVAL = z.object({
+  rowKey: z.string(),
+  line: z.number(),
+  rawLineSha256: z.string(),
+  expected: z.object({
+    creature: z.number(),
+    line: z.number(),
+    code: z.string(),
+    modifier: z.string(),
+    values: z.array(z.number()),
+  }),
+})
+const RETIREMENT = z.object({
+  file: z.string(),
+  jsonKey: z.string(),
+  index: z.number(),
+  sourceRowKey: z.string(),
+  beforeFileSha256: z.string(),
+  memberSha256: z.string(),
+  expectedRow: z.unknown(),
+  requiredAdmittedRows: z.array(z.string()).optional(),
+})
+
 export const EXPERIENCE_FIXTURES = {
+  experienceRanks: EXPERIENCE_RANKS,
+  admissionPolicy: z.object({
+    schemaVersion: z.number(),
+    contract: z.string(),
+    archiveSha256: z.string(),
+    executableSha256: z.string(),
+    pluginSha256: z.string(),
+    cohortSha256: z.string(),
+    enabled: z.boolean(),
+    mode: z.string(),
+    nativeValidated: z.boolean(),
+    rows: z.tuple([ADMISSION_ROW]).rest(ADMISSION_ROW),
+    admittedRows: z.array(z.string()),
+    validation: z.unknown(),
+  }),
+  migrationProposal: z.object({
+    cohortSha256: z.string(),
+    legacyFile: z.string(),
+    legacyPlan: z.object({
+      beforeSha256: z.string(),
+      remove: z.array(REMOVAL),
+    }),
+    jsonRetirements: z.array(RETIREMENT),
+    profileReview: z.object({ registryFile: z.string() }),
+  }),
+  profileChanges: z.object({
+    changes: z.array(
+      z.object({
+        nativeId: z.string(),
+        sourceId: z.number(),
+        expected: z.unknown(),
+        value: z.unknown(),
+        sourceProofSha256: z.string(),
+      }),
+    ),
+  }),
+  experienceProfiles: z.object({
+    creatures: z.record(z.string(), z.unknown()),
+  }),
+  creatureAbilities: z.record(
+    z.string(),
+    z.looseObject({ abilities: z.unknown().optional() }),
+  ),
   experienceCompiler: z.object({
     parseCreatureExperience: z.function({
       input: [z.string()],

@@ -29906,6 +29906,40 @@
     "role": "active_tool",
     "owner": "quality",
     "control": "native",
-    "evidence": "Transformations limitées aux empreintes des tests de Zeus, du mithril et des objets d’aventure. Comparaison de l’AST et tests de mutation."
+    "evidence": "Transformations limitées aux empreintes des tests de Zeus, du mithril, des objets d’aventure, du registre et de l’admission XP. Comparaison de l’AST et tests de mutation."
+  },
+  "tests/era-source-xp-ledger.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-source-xp-ledger.test.mts."
+  },
+  "tests/era-source-xp-ledger.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-source-xp-ledger.test.mjs",
+    "evidence": "6 tests Node et 51 appels d’assertion dans le même ordre pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "e3762dabff5c04351c047c09fcad5fb4bd2f087a71a8c8b33322417bf42d92d2",
+      "candidateSha256": "c15d30add71eedb785d5705f49a47f780f5d36c8a9c191d296f609f3d6ca9179",
+      "tests": 6,
+      "assertionTraceSha256": "e861b420aeef7df597f1a806e8c8256882eb0802535445154ce43fcf49eb0d00"
+    }
+  },
+  "tests/era-source-xp-admission.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-source-xp-admission.test.mts."
+  },
+  "tests/era-source-xp-admission.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-source-xp-admission.test.mjs",
+    "evidence": "3 tests Node et 466 appels d’assertion dans le même ordre pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "c76ef703b9ae6c9374632dbbfa40c5728a18e8a41d1331267aa4fd9aa006ca8a",
+      "candidateSha256": "96732237242299d3e855963b5310c58cb8719f7a83327a3ef23ef0a8d531e256",
+      "tests": 3,
+      "assertionTraceSha256": "bdab2a5bb07204646da85e3184328971b5f8b4d6308c7aa555a6f92940dd078f"
+    }
   }
 }
