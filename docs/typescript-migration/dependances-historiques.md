@@ -2,11 +2,11 @@
 
 ## État du 2 janvier 2027
 
-Quatorze des quinze remplacements font passer de 149 à 135 le nombre de cibles
+Quinze des seize remplacements font passer de 149 à 134 le nombre de cibles
 historiques identifiées par chemins littéraux. Les imports calculés examinés ajoutent
 trois autres cibles. Le contrôle complémentaire des commandes a repéré
 32 cibles supplémentaires. Au total, 157 consommateurs référencent
-170 modules historiques par 309 couples distincts. Deux couples ne concernent que
+169 modules historiques par 308 couples distincts. Deux couples ne concernent que
 des types. Ces compteurs recoupent les fichiers de G0 et ne s’ajoutent
 pas au nombre de conversions restantes.
 
@@ -26,7 +26,7 @@ Le lecteur JSON avec commentaires est partagé par les tests de recrutement,
 de visites mensuelles, de politique de la créature 241 et le générateur
 des profils de combat. Ces quatre liens directs en moins laissent neuf
 consommateurs directs du résolveur de production.
-Les quinze modules d’origine restent dans les archives.
+La suite des sorts utilise le lecteur SPTRAITS et la source de 81 lignes, avec 256 comparaisons. Les seize modules d’origine restent dans les archives.
 
 Le lecteur de la table d’expérience est désormais dans
 `src/scripts/era-bridge/creatures/experience-table.mts`. L’inventaire et
@@ -126,7 +126,6 @@ valeur sont comptés une seule fois.
 | `scripts/era-bridge/artifacts/install-reviewed-oblivion.mjs` | 1 | `tests/era-oblivion-artifact.test.mts` (commande) |
 | `scripts/era-bridge/artifacts/oblivion.mjs` | 1 | `tests/era-oblivion-artifact.test.mts` |
 | `scripts/era-bridge/artifacts/silence-cape.mjs` | 1 | `tests/era-silence-cape.test.mts` |
-| `scripts/era-bridge/artifacts/spell-catalogue.mjs` | 1 | `tests/era-spell-catalogue.test.mjs` |
 | `scripts/era-bridge/campaigns/admission.mjs` | 1 | `tests/era-campaign-admission.test.mts` |
 | `scripts/era-bridge/campaigns/build-admitted-catalog.mjs` | 1 | `tests/era-campaign-catalog-admission.test.mts` |
 | `scripts/era-bridge/campaigns/build-native-metadata.mjs` | 1 | `tests/era-campaign-media.test.mts` |
@@ -288,9 +287,9 @@ de nouvelle cible ou de changement des chemins de chargement.
 
 ## Dépendances transitives des modules historiques
 
-À partir des 170 cibles directes, les imports littéraux entre fichiers
+À partir des 169 cibles directes, les imports littéraux entre fichiers
 historiques ajoutent 26 modules au premier niveau puis un au deuxième.
-Cela donne **197 modules distincts** en incluant les dépendances indirectes.
+Cela donne **196 modules distincts** en incluant les dépendances indirectes.
 Ce total décrit les chemins présents dans les sources. Il ne prouve pas
 que chaque fonction est appelée. Il ne s’ajoute ni au G0 ni aux 1 063
 originaux à conserver.

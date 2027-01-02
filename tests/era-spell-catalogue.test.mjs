@@ -1,8 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {readSpellCatalogue} from '../scripts/era-bridge/artifacts/spell-catalogue.mjs';
+import {readSpellCatalogue} from './fixtures/era-gameplay/spell-catalogue.mts';
 import {compileArtifact} from '../scripts/era-bridge/artifacts/artifacts.mjs';
-const line=(name,level)=>[name,name,String(level),' ',' ',' ',' ',...Array(22).fill('0'),'"description'].join('\t');
-const source=()=>Array.from({length:81},(_,i)=>line(i===0?'Summon Boat':i===69?'Air Elemental':'Spell'+i,i%5+1));
+import {source} from './fixtures/era-gameplay/spell-descriptors.mts';
 test('spell catalogues keep the source0..69 boundary despite multiline prose',()=>{
  const text=source();text.splice(4,0,'unmatched narrative quote "','text\tthat\t1');const rows=readSpellCatalogue(text.join('\n'));assert.equal(rows.length,70);assert.equal(rows[69].name,'Air Elemental');
  const result=compileArtifact({id:192,text:'GivesSpellSet=9',spellCatalogue:rows,resolveSpell:id=>'core:spell'+id});assert(result.ok);assert.equal(Object.keys(result.patch.bonuses).length,14);assert(!result.patch.bonuses.givenSpell70);

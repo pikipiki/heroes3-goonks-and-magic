@@ -29210,5 +29210,15 @@
     "evidence": "Lecture des fichiers JSON avec commentaires, chaînes échappées, virgules finales et erreurs syntaxiques.",
     "owner": "quality",
     "role": "active_test"
+  },
+  "tests/fixtures/era-gameplay/spell-catalogue.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité avec le lecteur SPTRAITS sur 256 entrées incluant la table originale et des données invalides."
+  },
+  "tests/fixtures/era-gameplay/spell-descriptors.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Les 81 lignes de la source synthétique sont identiques à celles du test JavaScript initial."
   }
 }

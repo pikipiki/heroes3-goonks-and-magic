@@ -4,6 +4,24 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, catalogue de sorts et témoins de cartes
+
+Le lecteur SPTRAITS et les 81 lignes de référence passent en TypeScript.
+Les 256 comparaisons concordent. Les trois tests et 20 assertions du
+catalogue sont conservés, contrôle strict et lint verts. Le port du test
+attend la publication de son prérequis. Les dix suites JavaScript de cartes
+ont fourni 19 tests et 2 580 appels d’assertion, vérifications partagées
+comprises. Reprendre le schéma des demeures et traiter la taille des
+scénarios sans réduire les vérifications.
+
+Les 157 consommateurs ont 308 liens directs vers 169 archives, plus
+27 cibles indirectes. Les 1 063 originaux sont intacts. Le lot hors main
+reste à 94 conversions et G0 à 432 fichiers. Le témoin hosting-entry de
+53230694913 passe ses huit cas et vérifie 14 feuilles de style sur GitHub.
+Un envoi DeepSeek a suivi. Collecter son résultat sans nouvel envoi et
+éprouver le port via OpenCode sur une branche isolée puis sur GitHub
+Actions. La réussite ciblée ne vaut pas qualification générale.
+
 ## 2 janvier 2027 — P08 et P09, URL du témoin et lecture JSON
 
 Le deuxième rejeu JavaScript 53229808636 a confirmé les empreintes des
