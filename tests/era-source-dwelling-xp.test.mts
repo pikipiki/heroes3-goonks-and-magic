@@ -7,7 +7,7 @@ import { execFileSync } from 'node:child_process'
 import {
   compileDwellingXpRows,
   dwellingXpHeader,
-} from '../scripts/era-bridge/creatures/source-dwelling-xp.mjs'
+} from './fixtures/era-gameplay/experience-cohorts.mts'
 import { requireFixture } from './quality/node-fixture.mts'
 import type { NodeFixtureJson } from './quality/node-fixture.types.mts'
 

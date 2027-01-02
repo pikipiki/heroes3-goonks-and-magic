@@ -4,6 +4,27 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, bonus des banques et des demeures
+
+Les deux suites actives passent par `experience-cohorts.mts` et leurs
+schémas vérifient les champs lus dans les en-têtes. Sur l’archive
+d’origine vérifiée, les 6 bonus des banques et les 17 des demeures
+produisent les mêmes octets JSON et C++ que les deux modules gelés.
+Avant et après, les six tests Node réussissent sans omission, avec les
+mêmes traces de six et cinq assertions. Contrôles stricts scripts et
+qualité, lint, format, signaux, inventaire et 94 renommages vérifiés.
+Les 1 063 originaux sont intacts. Le relevé recense maintenant 171 cibles
+directes et 26 indirectes. G0 reste à 432 fichiers, dont 338 tests,
+50 outils, 34 sources et 10 prototypes.
+
+Le parcours du commandant préparé sur be18f7f7f a réussi dans 53225524003
+avec 24 comparaisons et 48 captures identiques à 53221447697. Cette
+preuve ciblée ne clôt pas G2. Récupérer la réponse de l’envoi unique
+du commandant sans le renvoyer, vérifier l’application par OpenCode en
+copie isolée puis le candidat sur GitHub Actions. Conserver les grandes
+vagues suspendues. Poursuivre les dépendances actives puis la qualification
+du lot groupé avant d’intégrer les pilotes dépendant des préparations.
+
 ## 2 janvier 2027 — P08, séparation des données du commandant
 
 Le script du témoin G2 réutilise les mêmes dimensions, types MIME, noms

@@ -25634,6 +25634,11 @@
     "owner": "quality",
     "evidence": "Rejeu Node avant et après conversion vers tests/era-tile-properties.test.mts."
   },
+  "tests/quality/node-experience-fixtures.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Validation des données de référence pour les bonus d’expérience, les banques et les demeures."
+  },
   "tests/quality/node-content-fixtures.mts": {
     "role": "active_test",
     "owner": "test-fixtures",
@@ -29095,6 +29100,11 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Contrats des artefacts 238, 253, 259 et 260. Quatre suites Node et 42 assertions identiques aux validateurs archivés."
+  },
+  "tests/fixtures/era-gameplay/experience-cohorts.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Reconstitution des 6 bonus de banques et 17 bonus des demeures depuis l’archive vérifiée dans les deux suites era-source-*-xp."
   },
   "tests/fixtures/era-gameplay/experience-cache.mts": {
     "role": "active_test",

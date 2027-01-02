@@ -8,10 +8,8 @@ const CREATURE_FOCUS = z.object({
     '12': z.array(z.unknown()).optional(),
   }),
 })
-const XP_SOURCE = z.object({ sourceId: z.number() })
-const XP_SPELL = XP_SOURCE.extend({ spell: z.number() })
-const DWELLING_XP = XP_SPELL.extend({ existingSourceOwner: z.boolean() })
-const BANK_XP = XP_SPELL.extend({ code: z.string(), cacheSlot: z.number() })
+import { EXPERIENCE_FIXTURES } from './node-experience-fixtures.mts'
+
 const SOUND_ENTRY = z.object({
   sound: z.object({ attack: z.string(), shoot: z.string().optional() }),
 })
@@ -296,9 +294,7 @@ export const CONTENT_FIXTURES = {
     oldReaderControl: MINE_CONTROL,
     regressions: z.record(z.string(), z.looseObject({})),
   }),
-  admittedXp: z.object({ rows: z.array(XP_SOURCE) }),
-  bankXp: z.object({ cohortSha256: z.string(), rows: z.array(BANK_XP) }),
-  dwellingXp: z.object({ rows: z.array(DWELLING_XP) }),
+  ...EXPERIENCE_FIXTURES,
   creatureFocus: z.record(z.string(), CREATURE_FOCUS),
   creatureSounds: z.record(z.string(), SOUND_ENTRY),
   tileReference: z.looseObject({

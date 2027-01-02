@@ -2,11 +2,11 @@
 
 ## État du 2 janvier 2027
 
-Les douze remplacements font passer de 149 à 137 le nombre de cibles
+Les quatorze remplacements font passer de 149 à 135 le nombre de cibles
 historiques identifiées par chemins littéraux. Les imports calculés examinés ajoutent
 quatre autres cibles. Le contrôle complémentaire des commandes a repéré
-32 cibles supplémentaires. Au total, 160 consommateurs référencent
-173 modules historiques par 316 couples distincts. Deux couples ne concernent que
+32 cibles supplémentaires. Au total, 158 consommateurs référencent
+171 modules historiques par 314 couples distincts. Deux couples ne concernent que
 des types. Ces compteurs recoupent les fichiers de G0 et ne s’ajoutent
 pas au nombre de conversions restantes.
 
@@ -18,7 +18,9 @@ utilisent `experience-cache.mts` et `dwelling-health.mts` dans le même
 répertoire. Les services des artefacts 180, 220, 264, 265 et 269 à 271
 utilisent `artifact-policies.mts`. Les suites des créatures
 utilisent `creature-closure.mts` et `creature-upgrades.mts` pour la fermeture
-des dépendances, les conflits des bonus et les améliorations. Les douze
+des dépendances, les conflits des bonus et les améliorations. Les tests des banques et des demeures
+utilisent `experience-cohorts.mts` pour les 23 lignes de bonus et les deux
+en-têtes C++ vérifiés sur l’archive de référence. Les quatorze
 modules d’origine restent dans les archives.
 
 Le lecteur de la table d’expérience est désormais dans
@@ -130,8 +132,6 @@ valeur sont comptés une seule fois.
 | `scripts/era-bridge/creatures/archer-profiles.mjs` | 1 | `tests/era-final-experience.test.mts` |
 | `scripts/era-bridge/creatures/biology.mjs` | 1 | `tests/era-native-closed-biology.test.mts` |
 | `scripts/era-bridge/creatures/original-faerie.mjs` | 1 | `tests/era-original-faerie.test.mts` |
-| `scripts/era-bridge/creatures/source-bank-xp.mjs` | 1 | `tests/era-source-bank-xp.test.mts` |
-| `scripts/era-bridge/creatures/source-dwelling-xp.mjs` | 1 | `tests/era-source-dwelling-xp.test.mts` |
 | `scripts/era-bridge/creatures/source-experience-defaults.mjs` | 1 | `tests/era-source-experience-defaults.test.mts` |
 | `scripts/era-bridge/creatures/source-sorceress316.mjs` | 1 | `tests/era-sorceress316.test.mts` |
 | `scripts/era-bridge/creatures/source-xp-admission.mjs` | 1 | `tests/era-source-xp-admission.test.mjs` |
@@ -282,9 +282,9 @@ de nouvelle cible ou de changement des chemins de chargement.
 
 ## Dépendances transitives des modules historiques
 
-À partir des 173 cibles directes, les imports littéraux entre fichiers
+À partir des 171 cibles directes, les imports littéraux entre fichiers
 historiques ajoutent 25 modules au premier niveau puis un au deuxième.
-Cela donne **199 modules distincts** en incluant les dépendances indirectes.
+Cela donne **197 modules distincts** en incluant les dépendances indirectes.
 Ce total décrit les chemins présents dans les sources. Il ne prouve pas
 que chaque fonction est appelée. Il ne s’ajoute ni au G0 ni aux 1 063
 originaux à conserver.
@@ -309,7 +309,7 @@ actifs seront migrés. Laisser les liens entre originaux inchangés.
 | 1 | `scripts/era-bridge/campaigns/program-merger.mjs` | `scripts/era-bridge/campaigns/importer.mjs`, `scripts/era-bridge/campaigns/native-compiler.mjs` |
 | 1 | `scripts/era-bridge/creatures/native-closed-upgrade-source.mjs` | `scripts/era-bridge/objects/source-recruitment-access.mjs`, `scripts/era-bridge/objects/stage-dwelling-closure.mjs` |
 | 1 | `scripts/era-bridge/creatures/source-xp-cache-bindings.mjs` | `scripts/era-bridge/creatures/source-xp-ledger.mjs` |
-| 1 | `scripts/era-bridge/creatures/source-xp-cache14.mjs` | `scripts/era-bridge/creatures/source-bank-xp.mjs`, `scripts/era-bridge/creatures/source-dwelling-xp.mjs`, `scripts/era-bridge/creatures/source-xp-admission.mjs`, `scripts/era-bridge/objects/stage-dwelling-closure.mjs` |
+| 1 | `scripts/era-bridge/creatures/source-xp-cache14.mjs` | `scripts/era-bridge/creatures/source-xp-admission.mjs`, `scripts/era-bridge/objects/stage-dwelling-closure.mjs` |
 | 1 | `scripts/era-bridge/creatures/source-xp-jsonc-members.mjs` | `scripts/era-bridge/creatures/source-xp-migration.mjs` |
 | 1 | `scripts/era-bridge/objects/source-dwelling-experience-services.mjs` | `scripts/era-bridge/objects/stage-dwelling-closure.mjs` |
 | 1 | `scripts/era-bridge/objects/source-dwelling-flat-health.mjs` | `scripts/era-bridge/objects/stage-dwelling-closure.mjs` |

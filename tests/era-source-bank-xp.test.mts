@@ -8,7 +8,7 @@ import {
   compileBankXpRows,
   bankXpHeader,
   digest,
-} from '../scripts/era-bridge/creatures/source-bank-xp.mjs'
+} from './fixtures/era-gameplay/experience-cohorts.mts'
 
 import { requireFixture } from './quality/node-fixture.mts'
 import type { NodeFixtureJson } from './quality/node-fixture.types.mts'
