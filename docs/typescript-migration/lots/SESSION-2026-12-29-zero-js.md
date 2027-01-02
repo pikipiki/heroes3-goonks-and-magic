@@ -1,5 +1,13 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — seconde mesure WoG isolée, ne pas fusionner
+
+La construction 53297282177 a refusé le dossier de sortie avant le
+lancement des scénarios. Utiliser le répertoire temporaire donné par
+Node avec le préfixe goonk-. Contrôler les huit traces JavaScript sur
+GitHub avant le rejeu TypeScript. Aucun changement de seuil, de test ni
+de workflow. Revenir à migration/temoins-p08-270102 après le lancement.
+
 ## 2 janvier 2027 — diagnostic WoG isolé, ne pas fusionner
 
 Branche migration/mesure-classic-270102 réservée aux huit parcours

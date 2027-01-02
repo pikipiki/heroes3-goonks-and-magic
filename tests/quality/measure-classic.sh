@@ -8,7 +8,8 @@ pnpm --dir work/browser-tests install --frozen-lockfile --ignore-scripts
 node work/browser-tests/node_modules/playwright-core/cli.js install --only-shell chromium webkit
 node scripts/prepare-web.mts
 export GOONK_TEST_SITE_ROOT
-GOONK_TEST_SITE_ROOT=$(mktemp -d "$RUNNER_TEMP/goonk-classic.XXXXXXXX")
+system_temp=$(node -p 'require("node:os").tmpdir()')
+GOONK_TEST_SITE_ROOT=$(mktemp -d "${system_temp%/}/goonk-classic.XXXXXXXX")
 export ISOLATION_HEADERS=1
 GOONK_AUDIT_OUTPUT="$GOONK_TEST_SITE_ROOT" pnpm run build:web
 node work/browser-tests/static-server.mjs > "$RUNNER_TEMP/classic-server.log" 2>&1 &

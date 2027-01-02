@@ -4,6 +4,14 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — seconde mesure WoG isolée, ne pas fusionner
+
+La construction 53297282177 a refusé le dossier de sortie avant le
+lancement des scénarios. Utiliser le répertoire temporaire donné par
+Node avec le préfixe goonk-. Contrôler les huit traces JavaScript sur
+GitHub avant le rejeu TypeScript. Aucun changement de seuil, de test ni
+de workflow. Revenir à migration/temoins-p08-270102 après le lancement.
+
 ## 2 janvier 2027 — diagnostic WoG isolé, ne pas fusionner
 
 Branche migration/mesure-classic-270102 réservée aux huit parcours
