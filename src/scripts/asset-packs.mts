@@ -55,7 +55,7 @@ export function deduplicateAssetURLs(files: AssetFile[]): {
 export function packSmallAssets(
   files: AssetFile[],
   readFile: (file: AssetFile) => Uint8Array,
-  writePack: (url: string, bytes: Buffer) => void,
+  writePack: (url: string, bytes: Buffer<ArrayBuffer>) => void,
   {
     limit = 65536,
     maxSize = 2 * 1048576,

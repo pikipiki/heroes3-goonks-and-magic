@@ -1562,7 +1562,7 @@
       "count": 2
     }
   },
-  "tests/asset-cache.test.mjs": {
+  "tests/asset-cache.test.mts": {
     "goonk/no-fixed-test-wait": {
       "count": 2
     },
@@ -3026,7 +3026,7 @@
       "count": 4
     }
   },
-  "tests/shared-asset-transports.test.mjs": {
+  "tests/shared-asset-transports.test.mts": {
     "id-length": {
       "count": 36
     }

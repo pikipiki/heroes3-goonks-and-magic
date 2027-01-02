@@ -35,7 +35,7 @@ interface SyncOptions {
   readonly onProgress?: (progress: SyncProgress) => void
   readonly concurrency?: number
   readonly now?: () => number
-  readonly digest?: (bytes: Uint8Array<ArrayBuffer>) => Promise<string>
+  readonly digest?: (bytes: Uint8Array<ArrayBuffer>) => string | Promise<string>
 }
 
 export interface SyncResult {

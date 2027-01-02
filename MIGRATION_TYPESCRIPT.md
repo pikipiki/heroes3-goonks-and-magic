@@ -4,6 +4,31 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, cache disque et transports partagés
+
+La branche compte 119 conversions reconnues depuis 394fa3f15. G0 laisse
+407 fichiers dont 313 tests, 50 outils, 34 sources et 10 prototypes. Les
+1 063 originaux gelés sont intacts.
+
+Le cache disque conserve dix tests et 36 assertions. Les transports
+partagés conservent quatre tests et 88 assertions. Les noms et l’ordre
+des assertions Node correspondent à la référence. Le contrat du calcul
+d’empreinte couvre le résultat immédiat et la promesse attendus par le
+cache. Celui de l’écriture de paquets précise le tampon produit par
+Buffer.concat. Aucun changement de JavaScript émis dans web ou scripts.
+
+Les 81 tests ciblés passent avec 100 % sur les trois modules mesurés.
+Les contrôles TypeScript navigateur, scripts et qualité, le lint, le
+format, les signaux statiques et les commentaires passent. Aucun envoi
+ni déploiement. Garder les navigateurs sur GitHub Actions.
+
+Les 17 candidats hors parcours navigateur examinés avant ce lot sont
+encore bloqués au filtrage. Ne pas renommer isolément la fixture Node
+storage-bootstrap-contract.mjs, invoquée directement par qualify-lot.yml.
+Préparer les contrats indépendants des chemins CI et garder les workflows
+inchangés hors références de couverture autorisées. Le bilan G2 global
+reste à actualiser avant publication.
+
 ## 2 janvier 2027 — P08 et P09, cache et paquets de ressources
 
 Sur la base 394fa3f15, 117 conversions sont reconnues. G0 laisse 409

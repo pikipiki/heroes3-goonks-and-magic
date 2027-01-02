@@ -16,7 +16,7 @@ export function deduplicateAssetURLs(files: PackInput[]): {
 export function packSmallAssets(
   files: PackInput[],
   readFile: (file: PackInput) => Uint8Array,
-  writePack: (url: string, bytes: Buffer) => void,
+  writePack: (url: string, bytes: Buffer<ArrayBuffer>) => void,
   options?: Pick<PackOptions, 'limit' | 'maxSize'> & {
     include?: (file: PackInput) => boolean
   },

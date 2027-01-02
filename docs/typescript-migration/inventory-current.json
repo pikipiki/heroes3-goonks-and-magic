@@ -29606,5 +29606,39 @@
       "tests": 2,
       "assertionTraceSha256": "e2456cd4b29861d42da1a84992ce1ac56815809144e327974cd1bba6246d63c3"
     }
+  },
+  "tests/asset-cache.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/asset-cache.test.mts."
+  },
+  "tests/asset-cache.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/asset-cache.test.mjs",
+    "evidence": "10 tests Node et 36 appels d’assertion dans le même ordre pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "f389725f71d48658df5028785c130089b1912d441b18f1165615ebb39944cef8",
+      "candidateSha256": "2ebc4ba3c218653bb84f9e7092ec0e217f710ee56fb27754308c8272da826b76",
+      "tests": 10,
+      "assertionTraceSha256": "4991a0afef3267ae99a532986a0d9831c50fb619d2b46e5529309d9c7736c55a"
+    }
+  },
+  "tests/shared-asset-transports.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/shared-asset-transports.test.mts."
+  },
+  "tests/shared-asset-transports.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/shared-asset-transports.test.mjs",
+    "evidence": "4 tests Node et 88 appels d’assertion dans le même ordre pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "1c4227778e72be14ea0518f147dd80e1ff848f6a3d35e143dcce5f72559d861d",
+      "candidateSha256": "7db221a6f14ad8325ae23f151a26e73ca990c5ebb869f6ab50b6418ebe000cca",
+      "tests": 4,
+      "assertionTraceSha256": "026b2b12aada9b966f362bf51753492357c6740c40859a0c0cee2c9242149a1e"
+    }
   }
 }

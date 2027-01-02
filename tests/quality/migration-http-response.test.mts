@@ -185,3 +185,34 @@ test.each([
     guardedMigrationDifference(PACK_SOURCE, altered, PACK_TARGET),
   ).toBeDefined()
 })
+
+test.each([
+  ['asset-cache', 'options.headers.Range', 'options.headers.Other'],
+  ['asset-cache', 'events.at(-1)', 'events.at(0)'],
+  ['asset-cache', '!isIndex(value)', 'isIndex(value)'],
+  ['asset-cache', 'assert.equal(peak, 8)', 'assert.equal(peak, 7)'],
+  ['shared-asset-transports', 'files[0]', 'files[2]'],
+  ['shared-asset-transports', 'chunks[0]', 'chunks[1]'],
+  ['shared-asset-transports', 'packs.get(u)', 'packs.get("")'],
+  ['shared-asset-transports', 'assert.notEqual', 'assert.equal'],
+])('preserves %s at %s', (suite, operation, replacement) => {
+  const filename = suite + '.test'
+  const target = 'tests/' + filename + '.mts'
+  const original = readFileSync(
+    new URL('./fixtures/' + filename + '.txt', import.meta.url),
+    'utf8',
+  )
+  const migrated = readFileSync(
+    new URL('../' + filename + '.mts', import.meta.url),
+    'utf8',
+  )
+  const altered = migrated.replace(operation, replacement)
+
+  expect(altered).not.toBe(migrated)
+  expect(guardedMigrationDifference(original, migrated, target)).toBeUndefined()
+  expect(guardedMigrationDifference(original, altered, target)).toBeDefined()
+  expect(
+    guardedMigrationDifference(original + ' ', migrated, target),
+  ).toBeDefined()
+  expect(httpResponseLayout(original, target, original)).toBe(original)
+})

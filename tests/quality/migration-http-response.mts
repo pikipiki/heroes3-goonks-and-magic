@@ -15,6 +15,14 @@ export function httpResponseLayout(
   target: string,
   candidate: string,
 ): string {
+  if (target === TRANSPORT_TEST && candidate.includes('transport entry')) {
+    return transportLayout(original)
+  }
+
+  if (target === DISK_TEST && candidate.includes('disk entry')) {
+    return diskLayout(original)
+  }
+
   if (target === PACK_TEST && candidate.includes('asset pack entry')) {
     return packLayout(original)
   }
@@ -117,10 +125,14 @@ export function lockedResponseLayout(target: string): boolean {
 }
 
 const PACK_TEST = 'tests/asset-packs.test.mts'
+const TRANSPORT_TEST = 'tests/shared-asset-transports.test.mts'
+const DISK_TEST = 'tests/asset-cache.test.mts'
 const LOCKED_RESPONSES = new Set([
   DOWNLOAD_FIXTURE,
   ASSET_CACHE_TEST,
   PACK_TEST,
+  TRANSPORT_TEST,
+  DISK_TEST,
 ])
 const PACK_DIGEST =
   '8e1b063fbc291bcf073a8101a04fe37a0d61010334d3e519693d4f59606ef968'
@@ -145,6 +157,10 @@ function packLayout(original: string): string {
     )
   }
 
+  return indexLayout(checked)
+}
+
+function indexLayout(checked: string): string {
   const validate =
     "function isIndex(value){return typeof value==='object' && value!==null && !Array.isArray(value)}"
   const lookup =
@@ -155,4 +171,69 @@ function packLayout(original: string): string {
   )
 
   return [narrowed, validate, lookup].join('\n')
+}
+
+const TRANSPORT_DIGEST =
+  '1c4227778e72be14ea0518f147dd80e1ff848f6a3d35e143dcce5f72559d861d'
+const DISK_DIGEST =
+  'f389725f71d48658df5028785c130089b1912d441b18f1165615ebb39944cef8'
+const REQUIRED_IMPORT =
+  "import {required} from '../src/browser/required-value.mts'\n"
+
+function transportLayout(original: string): string {
+  if (
+    createHash('sha256').update(original).digest('hex') !== TRANSPORT_DIGEST
+  ) {
+    return original
+  }
+
+  const lookup = String.raw`f.path.match(/(\d+)\.def$/)`
+  const match = 'required(' + lookup + ",'transport entry')"
+  const position = 'required(' + match + "[1],'transport entry')"
+  const fileIndex =
+    'required(bytes[Number(' + position + ")],'transport entry')"
+  const checked = original
+    .replace('const digest=', REQUIRED_IMPORT + 'const digest=')
+    .replace('bytes[Number(' + lookup + '[1])]', fileIndex)
+    .replace('event.received', "required(event,'transport entry').received")
+  const binary = checked.replaceAll(
+    /contents\.get\([^)]+\)|packs\.get\(u\)/gu,
+    "required($&,'transport entry')",
+  )
+  const files = binary.replaceAll(
+    /files\[\d\]/gu,
+    "required($&,'transport entry')",
+  )
+
+  return files.replaceAll(
+    /required\(files\[\d\],'transport entry'\)\.chunks\[0\]/gu,
+    "required($&,'transport entry')",
+  )
+}
+
+function diskLayout(original: string): string {
+  if (createHash('sha256').update(original).digest('hex') !== DISK_DIGEST) {
+    return original
+  }
+
+  const range = "required(options.headers.Range,'disk entry')"
+  const parsed = String.raw`required(${range}.match(/bytes=(\d+)-(\d+)/),'disk entry')`
+  const storage = original
+    .replace('const digest=', REQUIRED_IMPORT + 'const digest=')
+    .replace(
+      'JSON.parse(f.storage.getItem())',
+      'checkedIndex(JSON.parse(f.storage.getItem()))',
+    )
+    .replaceAll('events.at(-1)', "required(events.at(-1),'disk entry')")
+  const checked = storage
+    .replace(
+      String.raw`options.headers.Range.match(/bytes=(\d+)-(\d+)/)`,
+      parsed,
+    )
+    .replace(
+      'data.subarray(+a,+b+1)',
+      "data.subarray(+required(a,'disk entry'),+required(b,'disk entry')+1)",
+    )
+
+  return indexLayout(checked)
 }
