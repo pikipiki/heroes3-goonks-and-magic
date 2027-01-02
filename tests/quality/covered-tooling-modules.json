@@ -119,6 +119,7 @@
   "tests/quality/local-check-workspace.mts",
   "tests/quality/migration-concealment.mts",
   "tests/quality/runtime-persistence-fixture.mts",
+  "tests/quality/native-fixtures/storybook-evidence.mts",
   "tests/quality/migration-eslint-rules.mts",
   "tests/quality/migration-guard-fixed-key.mts",
   "tests/quality/migration-import-scanner.mts",

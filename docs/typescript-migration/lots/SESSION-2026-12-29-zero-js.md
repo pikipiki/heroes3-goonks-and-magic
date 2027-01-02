@@ -1,5 +1,26 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, pilote par extraits sur le rejeu Storybook
+
+Le préparateur a ramené les 14 diagnostics à un seul en réutilisant
+CoverageScripts et les lecteurs de preuves. DeepSeek a fourni la dernière
+annotation dès le premier envoi sur extrait. OpenCode a appliqué la réponse
+dans une copie isolée. Les outils restent pilotés par le harnais. Un seul
+cas réussi ne suffit pas pour réouvrir les grandes vagues.
+
+Le rejeu Node des archives GitHub 50883689693 et 50884698433 reproduit
+409 assertions, le journal et les trois sorties octet par octet. Couverture
+du témoin à 100 % sur 68 lignes, 74 instructions, 19 branches et 9 fonctions.
+Les 33 tests ciblés passent, y compris les refus de changements de seuil,
+de preuve et d’assertion. Les 40 renommages depuis 6eacc4de6 sont vérifiés.
+Les 1 063 originaux gelés restent intacts.
+
+Le registre local est cohérent. Il reste 346 fichiers, dont 268 tests,
+34 outils, 34 sources et 10 prototypes. Main reste à 386. Mesurer ensuite
+les scénarios WoG sur GitHub Actions avant les envois ciblés. Ne pas
+fusionner les branches de mesure. Qualification et publication groupées
+restent à faire. Aucun navigateur local.
+
 ## 2 janvier 2027 — P08, demeures et remplacements ERA
 
 Le test des objets ne charge plus directement objects.mjs. Les imports

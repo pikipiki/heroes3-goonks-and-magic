@@ -13824,10 +13824,28 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/native-fixtures/storybook-compare-replay.mjs": {
-    "evidence": "Source-bound replay of Node and Chromium Storybook coverage",
+  "tests/quality/native-fixtures/storybook-compare-replay.mts": {
+    "evidence": "Rejeu Node des preuves 50883689693 et 50884698433. 409 assertions et trois fichiers identiques octet par octet.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/native-fixtures/storybook-compare-replay.mjs",
+    "guardedReplay": {
+      "originalSha256": "72c8fd4506ae1fbe2d93e59999dc50edb20223c49f035df6aa0ae8adcfeaafd5",
+      "candidateSha256": "de1465dca6ed9ab3b7172e1b532866d99db8362880871332120590e57b17f927",
+      "tests": 1,
+      "assertionTraceSha256": "22957dfef53f981f6a5cc4ef1276f2094f292e209b465d9701c04288f7ffee40"
+    }
+  },
+  "tests/quality/native-fixtures/storybook-evidence.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "vitest",
+    "evidence": "Validation des rapports Istanbul et des plages de couverture V8."
+  },
+  "tests/quality/storybook-evidence.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Parité des lecteurs et rejet des modifications du témoin Storybook."
   },
   "tests/quality/native-fixtures/visual-queue-contract.mjs": {
     "evidence": "Native visual queue contract and Chromium reference pair",

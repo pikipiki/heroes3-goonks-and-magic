@@ -12,6 +12,7 @@
     "types": ["node"],
     "rootDirs": ["./web", "./src/browser"],
     "paths": {
+      "@bcoe/v8-coverage": ["./tests/quality/native-fixtures/v8-coverage.d.mts"],
       "eslint": ["./tests/quality/node_modules/eslint"],
       "postcss": ["./tests/quality/node_modules/postcss/lib/postcss.d.mts"],
       "playwright": ["./tests/quality/node_modules/playwright"],

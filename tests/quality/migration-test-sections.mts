@@ -1,5 +1,9 @@
 import { createHash } from 'node:crypto'
 
+export const STORY_REPLAY =
+  'tests/quality/native-fixtures/storybook-compare-replay.mts'
+const STORY_ORIGINAL =
+  '72c8fd4506ae1fbe2d93e59999dc50edb20223c49f035df6aa0ae8adcfeaafd5'
 const TIMER_TEST = 'tests/quality/timed-wait.test.mts'
 const TIMER_ORIGINAL =
   'e58e52d9ceaf7a4ad4842bfb9e473fef6910b4afd9be3730ed18a86ae8e3dd77'
@@ -20,6 +24,7 @@ const NEXT_ROWS = '    const mithril = container.children[7];'
 const CALLBACK = '() => {\n'
 
 export const LOCKED_TESTS: ReadonlySet<string> = new Set([
+  STORY_REPLAY,
   STORAGE_TEST,
   TIMER_TEST,
 ])
@@ -29,6 +34,10 @@ export function testSections(
   target: string,
   candidate: string,
 ): string {
+  if (target === STORY_REPLAY) {
+    return storyLayout(source)
+  }
+
   if (target === TIMER_TEST) {
     return timerLayout(source)
   }
@@ -137,4 +146,84 @@ function timerLayout(source: string): string {
     /signals\[([01])\]\.deref\(\)\.abort\(\)/gu,
     'abortTimer(signals[$1])',
   )
+}
+
+const STORY_PATHS = [
+  'nodeArtifact',
+  'browserArtifact',
+  'proofDir',
+  'committed',
+  'target',
+]
+const STORY_READS = [
+  ['JSON.parse(\n  readFileSync', 'readProof(\n  readFileSync'],
+  ['JSON.parse(nativeRanges)', 'readScripts(nativeRanges)'],
+  ['JSON.parse(bytes)', 'readBrowser(bytes)'],
+  ['JSON.parse(baseline)', 'readReport(baseline)'],
+  [
+    'JSON.parse(JSON.stringify(await coverage(scripts)))[source]',
+    "required(readReport(JSON.stringify(await coverage(scripts)))[source],'native coverage')",
+  ],
+  ['const report = JSON.parse(', 'const report = readReport('],
+  [
+    'const combined = report[source]',
+    "const combined = required(report[source],'combined coverage')",
+  ],
+  [
+    'const data = report[source]',
+    "const data = required(report[source],'coverage counters')",
+  ],
+  [
+    'const { functions } = entries[0]',
+    "const { functions } = required(entries[0],'browser script')",
+  ],
+  [
+    '[callbackRanges[0], imageRanges[0]]',
+    "[required(callbackRanges[0],'callback'), required(imageRanges[0],'image')]",
+  ],
+  [
+    'mergeScriptCovs(structuredClone(entries)).functions',
+    "required(mergeScriptCovs(structuredClone(entries)),'merged script').functions",
+  ],
+  [
+    'nativeOnly.statementMap[index].start.line',
+    "required(nativeOnly.statementMap[index],'statement').start.line",
+  ],
+  [
+    'nativeOnly.fnMap[index].loc.start.line',
+    "required(nativeOnly.fnMap[index],'function').loc.start.line",
+  ],
+] satisfies [string, string][]
+
+function storyLayout(source: string): string {
+  const digest = createHash('sha256').update(source).digest('hex')
+  if (digest !== STORY_ORIGINAL) {
+    return source
+  }
+
+  const checks = STORY_PATHS.map(
+    (name) =>
+      'if (' +
+      name +
+      " === undefined) { throw new Error('Missing " +
+      name +
+      "') }",
+  )
+  const imports = [
+    "import { required } from '../../../src/browser/required-value.mts'",
+    "import { readProof, readScripts, readBrowser, readReport } from './storybook-evidence.mts'",
+  ]
+  const start = source.replace(
+    'const [nodeArtifact',
+    imports.join('\n') + '\nconst [nodeArtifact',
+  )
+  let guarded = start.replace(
+    'const source = realpathSync',
+    checks.join('\n') + '\nconst source = realpathSync',
+  )
+  for (const [initial, replacement] of STORY_READS) {
+    guarded = guarded.replace(initial, replacement)
+  }
+
+  return guarded
 }

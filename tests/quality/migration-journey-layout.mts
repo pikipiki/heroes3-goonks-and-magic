@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 
-import { STORAGE_TEST } from './migration-test-sections.mts'
+import { STORAGE_TEST, STORY_REPLAY } from './migration-test-sections.mts'
 
 export const JOURNEY_FIXTURE = 'tests/quality/player-journeys-fixtures.mts'
 const JOURNEY_TITLES = 'tests/quality/player-journey-titles.mts'
@@ -9,6 +9,14 @@ const INITIAL =
 const EXTRACTED =
   '06c53fcdf5089869de24f5c484f22f2ffb6feff4ca94e24d9a127d022c0206ac'
 const HELPERS = new Map([
+  [
+    STORY_REPLAY,
+    {
+      file: 'tests/quality/native-fixtures/storybook-evidence.mts',
+      digest:
+        '87cc5aed63336d04106ed95b9faf61d8e35f11c6966a1bcbc86358e997653674',
+    },
+  ],
   [JOURNEY_FIXTURE, { file: JOURNEY_TITLES, digest: EXTRACTED }],
   [
     STORAGE_TEST,
