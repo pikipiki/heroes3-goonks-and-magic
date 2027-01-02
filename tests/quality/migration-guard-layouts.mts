@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { httpResponseLayout } from './migration-http-response.mts'
 import { namedOrderDraft } from './migration-named-orders.mts'
 import { nativeProbeLayout } from './migration-native-probe.mts'
+import { eraLookupLayout } from './migration-scenarios.mts'
 
 const CAMPAIGN_TEST = 'tests/era-original-campaigns.test.mts'
 const CAMPAIGN_DIGEST =
@@ -241,7 +242,8 @@ export function guardedSourceLayout(
   target: string,
   after: string,
 ): string {
-  const scenarios = mapLayout(initial, target, after)
+  const lookup = eraLookupLayout(initial, target, after)
+  const scenarios = mapLayout(lookup, target, after)
   const named = namedOrderDraft(scenarios, target, after)
   const probe = nativeProbeLayout(named, target, after)
   const response = httpResponseLayout(probe, target, after)

@@ -1088,7 +1088,7 @@
       "2986b6e367f40a11b37e1280dccf79a4d1236b49c9e07557a38c068c69f1ddc7": 1,
       "4dc66b131303d7829e57fd5e066a5bc10c1bc08ae72bee698d362e9ee5206df8": 1
     },
-    "tests/era-source-recruitment-access.test.mjs": {
+    "tests/era-source-recruitment-access.test.mts": {
       "fe6630f5e4de7eb9a28632a1e6821c231ea7a460c6fa69777cdbb57fb34bad2f": 1
     },
     "tests/era-source-vampire-clone.test.mts": {

@@ -1798,7 +1798,7 @@
       "count": 24
     }
   },
-  "tests/era-bridge-erm.test.mjs": {
+  "tests/era-bridge-erm.test.mts": {
     "id-length": {
       "count": 4
     }
@@ -2548,7 +2548,7 @@
       "count": 2
     }
   },
-  "tests/era-source-recruitment-access.test.mjs": {
+  "tests/era-source-recruitment-access.test.mts": {
     "id-length": {
       "count": 7
     }
@@ -2628,7 +2628,7 @@
       "count": 2
     }
   },
-  "tests/era-sulfide-source.test.mjs": {
+  "tests/era-sulfide-source.test.mts": {
     "id-length": {
       "count": 8
     }

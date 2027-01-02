@@ -210,3 +210,41 @@ test('rejects reversed weekly stock reads and altered reward factors', () => {
   expect(guardedMigrationDifference(original, reversed, target)).toBeDefined()
   expect(guardedMigrationDifference(original, altered, target)).toBeDefined()
 })
+
+test.each([
+  ['bridge-erm', 'bloodDragon', 'redDragon'],
+  ['source-recruitment-access', 'dwelling17_166.json', 'dwelling17_167.json'],
+  [
+    'source-recruitment-access',
+    'other:unverifiedMummy',
+    'tum-era:eraCreature360',
+  ],
+  [
+    'source-recruitment-access',
+    'assert.deepEqual(mummy.upgrades',
+    'assert.deepEqual(mummy',
+  ],
+
+  ['bridge-erm', 'upgrade.erm:1', 'upgrade.erm:2'],
+  ['sulfide-source', 'acidBreathDefense', 'poison'],
+  ['sulfide-source', "'spell' + id", "'spell' + 1"],
+])('preserves %s lookup and error semantics for %s', (suite, token, change) => {
+  const filename = 'era-' + suite + '.test'
+  const target = 'tests/' + filename + '.mts'
+  const original = readFileSync(
+    new URL('./fixtures/' + filename + '.txt', import.meta.url),
+    'utf8',
+  )
+  const migrated = readFileSync(
+    new URL('../' + filename + '.mts', import.meta.url),
+    'utf8',
+  )
+  const altered = migrated.replace(token, change)
+
+  expect(altered).not.toBe(migrated)
+  expect(guardedMigrationDifference(original, migrated, target)).toBeUndefined()
+  expect(guardedMigrationDifference(original, altered, target)).toBeDefined()
+  expect(
+    guardedMigrationDifference(original + ' ', migrated, target),
+  ).toBeDefined()
+})

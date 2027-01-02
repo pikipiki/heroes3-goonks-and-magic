@@ -29517,5 +29517,56 @@
     "role": "active_test",
     "owner": "test-fixtures",
     "evidence": "Contrats des remplacements et des récompenses hebdomadaires de mithril."
+  },
+  "tests/era-bridge-erm.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-bridge-erm.test.mts."
+  },
+  "tests/era-bridge-erm.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-bridge-erm.test.mjs",
+    "evidence": "5 tests Node et 13 appels d’assertion dans le même ordre pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "0dc4e1eea80a788781d13d612d9a4fbaf12d4265f30c78851d3b91f70bc84517",
+      "candidateSha256": "d53c4166d0c36580006fbeb39ab54c12d7d9d05d710306a8529fb33726075e25",
+      "tests": 5,
+      "assertionTraceSha256": "9cd153d3d43f70aeac136326365590e87510a86029026203a54e7bbd27a2671a"
+    }
+  },
+  "tests/era-sulfide-source.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-sulfide-source.test.mts."
+  },
+  "tests/era-sulfide-source.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-sulfide-source.test.mjs",
+    "evidence": "2 tests Node et 11 appels d’assertion dans le même ordre pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "ce2bb20597fb3ab86b49c42a37b5dab17b52a1c69ed8327d21b99842ca546fb9",
+      "candidateSha256": "026e3d9d01b6915dd8bad3cf006363a98225f174290bb37f22711063fbb0014c",
+      "tests": 2,
+      "assertionTraceSha256": "96811a448c47629bb57c84ec70ec1310f921738f1ce8260f0a954458e57441fd"
+    }
+  },
+  "tests/era-source-recruitment-access.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-source-recruitment-access.test.mts."
+  },
+  "tests/era-source-recruitment-access.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-source-recruitment-access.test.mjs",
+    "evidence": "3 tests Node et 12 appels d’assertion dans le même ordre pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "41cb1a6579c0920d35885ac6d97e06c74329dfc785fc15785f8657bdbc45b74a",
+      "candidateSha256": "7a1005d1fbc01cb9025aeee122f7c0f2709c473050ffb8cb339e468117af84f9",
+      "tests": 3,
+      "assertionTraceSha256": "b5dc7bb4cc45a4694d55d4db5ad146d9d60199ff2817ed3c3e51bf3258502886"
+    }
   }
 }

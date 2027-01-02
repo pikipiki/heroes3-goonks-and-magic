@@ -4,6 +4,27 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, contrats des tests ERA
+
+Le lot comprend 113 conversions reconnues depuis 394fa3f15. G0 laisse 413
+fichiers dont 319 tests, 50 outils, 34 sources et 10 prototypes. Les 1 063
+originaux gelés restent intacts. Les déclarations des compilations ERM,
+des résolveurs d’objets et du recrutement décrivent les données lues par
+les tests. Les dépendances historiques restent à remplacer.
+
+Les suites ERM, Sulfide et recrutement ont réussi les mêmes dix tests
+et les mêmes 36 appels d’assertion dans le même ordre, sans saut avec
+les sources TUM. Les 33 tests Vitest ciblés couvrent les 87 lignes et
+40 branches des deux modules de vérification. TypeScript strict des outils
+et de la qualité, lint, formatage, commentaires et signaux statiques passent.
+Le commentaire du recrutement conserve son empreinte.
+
+Préparer la référence initial-download sur Actions public. Le premier
+examen local du serveur de test relève 37 diagnostics et un ternaire
+imbriqué. Résoudre les contrats et vérifier la fidélité avant tout envoi.
+Conserver les grandes vagues suspendues. La qualification et la publication
+groupées restent à faire.
+
 ## 2 janvier 2027 — P08 et P09, bannière vérifiée sur GitHub Actions
 
 Le candidat 37b07e334 est validé pour le parcours companion-banner. Le

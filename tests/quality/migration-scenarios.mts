@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto'
+
 const BATTLE = 'tests/quality/battle-presentation.test.mts'
 const RECRUITMENT = 'tests/quality/recruitment-summary.test.mts'
 const SCENARIOS = new Map([
@@ -43,4 +45,100 @@ export function scenarioLayout(
   }
 
   return lines.join('\n')
+}
+
+const ERM_TARGET = 'tests/era-bridge-erm.test.mts'
+const SULFIDE = 'tests/era-sulfide-source.test.mts'
+const ERM_DIGEST =
+  '0dc4e1eea80a788781d13d612d9a4fbaf12d4265f30c78851d3b91f70bc84517'
+const SULFIDE_DIGEST =
+  'ce2bb20597fb3ab86b49c42a37b5dab17b52a1c69ed8327d21b99842ca546fb9'
+const ERROR_CHECK =
+  "e=>e.code==='UNSUPPORTED_ERM'&&e.location==='upgrade.erm:1'"
+const CHECKED_ERROR = [
+  "e=>{if(typeof e!=='object'||e===null){throw new Error('Missing ERM error')}if(!('code' in e)||!('location' in e)){throw new Error('Missing ERM error details')}",
+  'return ' + ERROR_CHECK.slice(3) + '}',
+].join('\n')
+
+export function eraLookupLayout(
+  source: string,
+  target: string,
+  candidate: string,
+): string {
+  if (target === ACCESS && candidate.includes('mummyPatch')) {
+    return recruitmentLayout(source)
+  }
+
+  if (target !== ERM_TARGET && target !== SULFIDE) {
+    return source
+  }
+
+  const digest = createHash('sha256').update(source).digest('hex')
+  const verifiedErm = target === ERM_TARGET && digest === ERM_DIGEST
+  if (verifiedErm && candidate.includes('creatureNames')) {
+    const typed = source.replace(
+      /id=>\((\{154:[^}]+\})\)\[id\]/u,
+      'id=>{const creatureNames=$1;return creatureNames[id]}',
+    )
+
+    return typed.replace(ERROR_CHECK, CHECKED_ERROR)
+  }
+
+  const verifiedSulfide = target === SULFIDE && digest === SULFIDE_DIGEST
+  if (verifiedSulfide && candidate.includes('spellNames')) {
+    return source.replace(
+      /id=>'core:'\+\((\{71:[^}]+\})\[id\]\|\|'spell'\+id\)/u,
+      "id=>{const spellNames=$1;return 'core:'+(spellNames[id]||'spell'+id)}",
+    )
+  }
+
+  return source
+}
+
+const ACCESS = 'tests/era-source-recruitment-access.test.mts'
+const ACCESS_DIGEST =
+  '41cb1a6579c0920d35885ac6d97e06c74329dfc785fc15785f8657bdbc45b74a'
+const MUMMY_FILE = ".files.get('content/config/source-mummy360-upgrade.json')"
+const REVIEW = 'prepareSourceRecruitmentAccess({sourceRoot:source,resolver:r})'
+const REPEATED_READ = 'JSON.parse(' + REVIEW + MUMMY_FILE + ')'
+const READ_PATCH = [
+  'const mummyPatch=JSON.parse(required(' +
+    REVIEW +
+    MUMMY_FILE +
+    ",'upgrade patch').toString());",
+  "if(typeof mummyPatch!=='object'||mummyPatch===null){throw new Error('Missing patch')}",
+  "if(!('core:mummy' in mummyPatch)){throw new Error('Missing mummy')}",
+  "const mummy=mummyPatch['core:mummy'];",
+  "if(typeof mummy!=='object'||mummy===null){throw new Error('Invalid mummy')}",
+  "if(!('upgrades' in mummy)){throw new Error('Missing upgrades')}",
+  'assert.deepEqual(mummy.upgrades,',
+].join('\n')
+
+function recruitmentLayout(source: string): string {
+  if (createHash('sha256').update(source).digest('hex') !== ACCESS_DIGEST) {
+    return source
+  }
+
+  const dwelling =
+    "result.files.get('content/config/objects/dwelling17_166.json')"
+  const original =
+    'assert.deepEqual(' + REPEATED_READ + "['core:mummy'].upgrades,"
+  const withReads = source
+    .replace(original, READ_PATCH)
+    .replace(
+      'JSON.parse(result' + MUMMY_FILE + ')',
+      'JSON.parse(required(result' +
+        MUMMY_FILE +
+        ",'upgrade patch').toString())",
+    )
+  const checked = withReads
+    .replace(dwelling, 'required(' + dwelling + ",'dwelling')")
+    .replaceAll(
+      "r.byNative.get('core:mummy')",
+      "required(r.byNative.get('core:mummy'),'native mummy')",
+    )
+
+  return (
+    "import {required} from '../src/browser/required-value.mts';\n" + checked
+  )
 }
