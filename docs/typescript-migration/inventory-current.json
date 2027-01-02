@@ -16357,7 +16357,7 @@
     "javascriptPredecessor": "work/browser-tests/battle-action-proof-scenarios.mjs"
   },
   "work/browser-tests/battle-camera-screen-cases.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:42 (import); classification evidence, execution proof separate",
+    "evidence": "work/browser-tests/matrix-suites.mts:52 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -16436,7 +16436,7 @@
     "role": "active_test"
   },
   "work/browser-tests/campaign-media-screen-cases.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:15 (import); classification evidence, execution proof separate",
+    "evidence": "work/browser-tests/matrix-suites.mts:26 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -16452,7 +16452,7 @@
     "javascriptPredecessor": "work/browser-tests/campaign-replies-fixture.mjs"
   },
   "work/browser-tests/campaign-screen-cases.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:6 (import); classification evidence, execution proof separate",
+    "evidence": "work/browser-tests/matrix-suites.mts:18 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -16654,7 +16654,7 @@
     }
   },
   "work/browser-tests/hosted-flow-screen-cases.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:24 (import); classification evidence, execution proof separate",
+    "evidence": "work/browser-tests/matrix-suites.mts:34 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -16685,7 +16685,7 @@
     "role": "active_test"
   },
   "work/browser-tests/hosted-saved-screen-cases.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:30 (import); classification evidence, execution proof separate",
+    "evidence": "work/browser-tests/matrix-suites.mts:40 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -16978,7 +16978,7 @@
     }
   },
   "work/browser-tests/mithril-price-screen-cases.mjs": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:74 (import); classification evidence, execution proof separate",
+    "evidence": "work/browser-tests/matrix-suites.mts:88 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test"
   },
@@ -19701,7 +19701,7 @@
     "javascriptPredecessor": "tests/quality/.storybook/preview.jsx"
   },
   "work/browser-tests/mage-guild-screen-cases.mts": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:67 (import); classification evidence, execution proof separate",
+    "evidence": "work/browser-tests/matrix-suites.mts:80 (import); classification evidence, execution proof separate",
     "owner": "test-fixtures",
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/mage-guild-screen-cases.mjs"
@@ -19776,7 +19776,7 @@
     "javascriptPredecessor": "work/browser-tests/commander-level-screen-cases.mjs"
   },
   "work/browser-tests/market-screen-cases.mts": {
-    "evidence": "work/browser-tests/material-screen-cases.mjs:63 (import); classification evidence, execution proof separate Même parcours après port TypeScript.",
+    "evidence": "work/browser-tests/matrix-suites.mts:76 (import); classification evidence, execution proof separate Même parcours après port TypeScript.",
     "owner": "test-fixtures",
     "role": "active_test",
     "javascriptPredecessor": "work/browser-tests/market-screen-cases.mjs"
@@ -29765,6 +29765,26 @@
   },
   "work/browser-tests/matrix-models.mts": {
     "evidence": "Données des scénarios de material-screen-cases.mjs, comparaison avant et après sur 58 entrées.",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/matrix-dialogs.mts": {
+    "evidence": "Contrats et sélection des scénarios de material-screen-cases.mjs vérifiés dans matrix-selection.test.mts.",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/matrix-selection.mts": {
+    "evidence": "Contrats et sélection des scénarios de material-screen-cases.mjs vérifiés dans matrix-selection.test.mts.",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "tests/quality/matrix-selection.test.mts": {
+    "evidence": "Contrats et sélection des scénarios de material-screen-cases.mjs vérifiés dans matrix-selection.test.mts.",
+    "owner": "quality",
+    "role": "active_test"
+  },
+  "work/browser-tests/matrix-suites.mts": {
+    "evidence": "Table des 90 contrôles des écrans de la matrice, vérifiée contre 235f23a4d.",
     "owner": "test-fixtures",
     "role": "active_test"
   }

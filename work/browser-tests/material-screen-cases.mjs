@@ -1,150 +1,17 @@
 import assert from 'node:assert/strict'
 import { townServiceScreenCases } from './town-service-screen-cases.mts'
 import { assertScreenIdentity } from './screen-identity-cases.mts'
-import { assertTavernScreen, tavernScreenCases } from './tavern-screen-cases.mts'
-import { assertOnlineLobbyRemount, assertOnlineNotice, onlineNoticeScreenCases } from './online-notice-screen-cases.mts'
-import { constructionScreenCases, showTownConstructionScreen } from './town-construction-screen-cases.mts'
-import { assertCampaignClose, assertCampaignDialog, assertCampaignDialogReceipt, assertCampaignScreen, campaignDialogScreenCases, campaignScreenCases } from './campaign-screen-cases.mjs'
-import {
-  commanderLevelScreenCases,
-  assertCommanderLevelScreen,
-} from './commander-level-screen-cases.mts'
-import {
-  campaignMediaScreenCases,
-  assertCampaignMediaScreen,
-  routeCampaignMedia,
-} from './campaign-media-screen-cases.mjs'
-import {
-  troopManagementScreenCases,
-  assertTroopManagementScreen,
-} from './troop-management-screen-cases.mts'
-import {
-  hostedFlowScreenCases,
-  assertHostedFlowScreen,
-  installHostedFlowFixture,
-} from './hosted-flow-screen-cases.mjs'
-import {
-  hostedAlertsScreenCases,
-  assertHostedAlertsScreen,
-  hostedDeleteScreenCases,
-  assertHostedDeleteScreen,
-} from './hosted-saved-screen-cases.mjs'
-import {
-  troopEquipmentScreenCases,
-  assertTroopEquipmentScreen,
-} from './troop-equipment-screen-cases.mts'
-import {
-  battleInspectionScreenCases,
-  assertBattleInspectionScreen,
-} from './battle-inspection-screen-cases.mts'
-import {
-  battleCameraScreenCases,
-  assertBattleCameraScreen,
-} from './battle-camera-screen-cases.mjs'
-import {
-  henchmanScreenCases,
-  assertHenchmanScreen,
-} from './henchman-screen-cases.mts'
-import {
-  adventureLoadingScreenCases,
-  assertAdventureLoadingScreen,
-} from './adventure-loading-screen-cases.mts'
-import {
-  menuLaunchScreenCases,
-  assertMenuLaunchScreen,
-} from './menu-launch-screen-cases.mts'
-import {
-  heroExchangeSplitScreenCases,
-  assertHeroExchangeSplitScreen,
-} from './hero-exchange-split-screen-cases.mts'
-import {
-  onlineLoginScreenCases,
-  assertOnlineLoginScreen,
-} from './online-login-screen-cases.mts'
-import { marketScreenCases, assertMarketScreen } from './market-screen-cases.mts'
-import {
-  mageGuildScreenCases,
-  assertMageGuildScreen,
-} from './mage-guild-screen-cases.mts'
-import {
-  assertProgressionReceipt, assertProgressionScreen, progressionScreenCases,
-} from './progression-screen-cases.mts'
-import {
-  mithrilPriceScreenCases,
-  assertMithrilPriceScreen,
-} from './mithril-price-screen-cases.mjs'
-import {
-  assertSpellbookStateScreen,
-  spellbookStateScreenCases,
-} from './spellbook-state-screen-cases.mts'
-import {
-  battleResultScreenCases,
-  assertBattleResultScreen,
-} from './battle-result-screen-cases.mts'
+import { assertOnlineLobbyRemount } from './online-notice-screen-cases.mts'
+import { assertCampaignClose, assertCampaignDialogReceipt } from './campaign-screen-cases.mjs'
+import { routeCampaignMedia } from './campaign-media-screen-cases.mjs'
+import { hostedFlowScreenCases, installHostedFlowFixture } from './hosted-flow-screen-cases.mjs'
+import { hostedAlertsScreenCases, hostedDeleteScreenCases } from './hosted-saved-screen-cases.mjs'
+import { assertProgressionReceipt } from './progression-screen-cases.mts'
+import { supplementalChecks, supplementalScreenSuites } from './matrix-suites.mts'
 
-export const supplementalScreenSuites = {
-  construction: constructionScreenCases,
-  tavern: tavernScreenCases,
-  market: marketScreenCases,
-  'mage-guild': mageGuildScreenCases,
-  progression: progressionScreenCases,
-  'mithril-prices': mithrilPriceScreenCases,
-  'spellbook-states': spellbookStateScreenCases,
-  campaigns: campaignScreenCases,
-  'campaign-dialogs': campaignDialogScreenCases,
-  'commander-level': commanderLevelScreenCases,
-  'campaign-media': campaignMediaScreenCases,
-  'troop-management': troopManagementScreenCases,
-  'hosted-flow': hostedFlowScreenCases,
-  'hosted-alerts': hostedAlertsScreenCases,
-  'hosted-delete': hostedDeleteScreenCases,
-  'troop-equipment': troopEquipmentScreenCases,
-  'battle-inspection': battleInspectionScreenCases,
-  'battle-camera': battleCameraScreenCases,
-  'battle-results': battleResultScreenCases,
-  henchman: henchmanScreenCases,
-  'adventure-loading': adventureLoadingScreenCases,
-  'menu-launch': menuLaunchScreenCases,
-  'hero-exchange-split': heroExchangeSplitScreenCases,
-  'online-login': onlineLoginScreenCases,
-  'online-notices': onlineNoticeScreenCases,
-}
+export { supplementalScreenSuites }
 
-const supplementalAssertions = new Map([
-  ['hall-locked', assertHallAvailability],
-  ['hall-adibou-sold-out', assertHallAvailability],
-  ...onlineNoticeScreenCases.map(([screen]) => [screen, assertOnlineNotice]),
-  ...tavernScreenCases.map(([screen]) => [screen, assertTavernScreen]),
-  ...marketScreenCases.map(([screen]) => [screen, assertMarketScreen]),
-  ...mageGuildScreenCases.map(([screen]) => [screen, assertMageGuildScreen]),
-  ...progressionScreenCases.map(([screen]) => [screen, assertProgressionScreen]),
-  ...mithrilPriceScreenCases.map(([screen]) => [screen, assertMithrilPriceScreen]),
-  ...spellbookStateScreenCases.map(([screen]) => [screen, assertSpellbookStateScreen]),
-  ...constructionScreenCases.map(([screen]) => [screen, showTownConstructionScreen]),
-  ...campaignScreenCases.map(([screen]) => [screen, assertCampaignScreen]),
-  ...campaignDialogScreenCases.map(([screen]) => [screen, assertCampaignDialog]),
-  ...commanderLevelScreenCases.map(([screen]) => [screen, assertCommanderLevelScreen]),
-  ...campaignMediaScreenCases.map(([screen]) => [screen, assertCampaignMediaScreen]),
-  ...troopManagementScreenCases.map(([screen]) => [screen, assertTroopManagementScreen]),
-  ...hostedFlowScreenCases.map(([screen]) => [screen, assertHostedFlowScreen]),
-  ...hostedAlertsScreenCases.map(([screen]) => [screen, assertHostedAlertsScreen]),
-  ...hostedDeleteScreenCases.map(([screen]) => [screen, assertHostedDeleteScreen]),
-  ...troopEquipmentScreenCases.map(([screen]) => [screen, assertTroopEquipmentScreen]),
-  ...battleInspectionScreenCases.map(([screen]) => [screen, assertBattleInspectionScreen]),
-  ...battleCameraScreenCases.map(([screen]) => [screen, assertBattleCameraScreen]),
-  ...battleResultScreenCases.map(([screen]) => [screen, assertBattleResultScreen]),
-  ...henchmanScreenCases.map(([screen]) => [screen, assertHenchmanScreen]),
-  ...adventureLoadingScreenCases.map(([screen]) => [
-    screen,
-    assertAdventureLoadingScreen,
-  ]),
-  ...menuLaunchScreenCases.map(([screen]) => [screen, assertMenuLaunchScreen]),
-  ...heroExchangeSplitScreenCases.map(([screen]) => [
-    screen,
-    assertHeroExchangeSplitScreen,
-  ]),
-  ...onlineLoginScreenCases.map(([screen]) => [screen, assertOnlineLoginScreen]),
-])
+const supplementalAssertions = supplementalChecks(assertHallAvailability)
 
 export function isSupplementalScreen(screen) {
   return supplementalAssertions.has(screen)
@@ -174,9 +41,9 @@ export async function assertScreenReceipt(page, entry, language) {
   await assertScreenIdentity(page, entry[0], language)
   if (entry[0] === 'hero-backpack') await assertBackpackLabels(page)
   if (entry[0] === 'campaign-setup-scenario') await assertCampaignClose(page)
-  if (entry[0].startsWith('campaign-dialog-')) await assertCampaignDialogReceipt(page, entry[0], stateFor(entry))
+  if (entry[0].startsWith('campaign-dialog-')) await assertCampaignDialogReceipt(page, entry[0], requireDialog(stateFor(entry), 'campaign'))
   if (entry[0] === 'online-create') await assertOnlineLobbyRemount(page, stateFor(entry))
-  if (entry[0] === 'progression-family') await assertProgressionReceipt(page, stateFor(entry))
+  if (entry[0] === 'progression-family') await assertProgressionReceipt(page, requireDialog(stateFor(entry), 'progression'))
 }
 
 async function assertHallAvailability(page, screen, language) {
@@ -230,7 +97,8 @@ export const matrixViewports = {
 }
 
 // Public model shapes, no saves and no native engine mutations.
-import { base } from './matrix-models.mts'
+import { selectMatrixCases, stateFor } from './matrix-selection.mts'
+import { requireDialog } from './matrix-dialogs.mts'
 import { adventureCases } from './matrix-adventure.mts'
 import { heroesCases } from './matrix-heroes.mts'
 import { commandsCases } from './matrix-commands.mts'
@@ -241,14 +109,8 @@ export const screenCases = [
   ...commandsCases,
   ...townServiceScreenCases,
 ]
-export const stateFor=entry=>({...base,...entry[1]});
+export { stateFor }
 
 export function matrixCasesFor(format, selection) {
-  const requested = selection?.split(',')
-  const cases = format === 'desktop'
-    ? [['hosted-home', { mode: 'menu', day: 0 }, '#game-menu-toggle']]
-    : requested
-      ? [...screenCases, ...Object.values(supplementalScreenSuites).flat()]
-      : screenCases
-  return selection ? cases.filter(([screen]) => requested.includes(screen)) : cases
+  return selectMatrixCases(screenCases, supplementalScreenSuites, format, selection)
 }

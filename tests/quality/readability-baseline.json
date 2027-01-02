@@ -1691,7 +1691,7 @@
   "work/browser-tests/material-real-prototypes-e2e.mjs goonk/namedSteps": 1,
   "work/browser-tests/material-real-prototypes-e2e.mjs goonk/plainReturnedObjects": 7,
   "work/browser-tests/material-real-prototypes-e2e.mjs no-implicit-coercion": 1,
-  "work/browser-tests/material-screen-cases.mjs goonk/namedSteps": 27,
+  "work/browser-tests/material-screen-cases.mjs goonk/namedSteps": 1,
   "work/browser-tests/material-screen-cases.mjs goonk/simpleReturns": 1,
   "work/browser-tests/material-screen-matrix-e2e.mjs goonk/explicitPredicates": 1,
   "work/browser-tests/material-screen-matrix-e2e.mjs goonk/namedConditions": 18,

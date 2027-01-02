@@ -1,5 +1,31 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, contrôles et sélection de la matrice
+
+Le lot sur 394fa3f15 compte toujours 125 conversions et 401 fichiers
+actifs restants. Les données, les 25 suites complémentaires, la sélection
+des écrans et les contrats de dialogue sont maintenant typés. Les deux
+surcharges de stateFor sont conservées. Les contrôles de campagne et de
+progression reçoivent le même objet après vérification de ses champs.
+La référence namedSteps du point d’entrée passe de 26 à 1.
+
+Comparaison Node avec 235f23a4d, sans navigateur. Les 90 associations
+écran-contrôle sont identiques et dans le même ordre. Les 58 scénarios
+principaux, 88 complémentaires et 600 sélections concordent. Les 23 tests
+ciblés passent, dont cinq nouveaux qui couvrent 100 % des lignes, branches,
+fonctions et instructions de matrix-dialogs, matrix-selection et matrix-suites.
+G0 passe. Les huit modules de la matrice déclenchent un contrôle visuel
+complet. Les trois listes de dépendances G2 les incluent.
+
+Le brouillon hors dépôt draft1085.mts du point d’entrée fait 171 lignes
+et compile en strict avec les déclarations moteur et limites des sprites.
+Il reste à contrôler la fidélité des gardes sur le parent de la carte et
+le libellé de la halle, le contrat ConfiguredPage et les imports, puis
+comparer sur GitHub Actions à la référence JavaScript après publication
+des prérequis. Ne pas compter ce brouillon comme une conversion.
+Aucun déploiement, aucun envoi. Réserver DeepSeek aux fichiers presque
+finis, conserver les 1 063 originaux et différer Graphify sur le Mac.
+
 ## 2 janvier 2027 — P08, séparation des données de la matrice
 
 Le lot sur 394fa3f15 reste à 125 conversions et 401 fichiers actifs
