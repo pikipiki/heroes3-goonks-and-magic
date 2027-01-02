@@ -1,5 +1,18 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, vérification isolée des options WoG
+
+Branche de mesure uniquement, à ne pas fusionner. Dans 53328712559
+le mode de carte attendait 90 secondes car le pilote utilisait trois
+valeurs au lieu des sept modes de la règle 73. Le pilote lit désormais
+wogRuleChoices comme l’écran. Le contrôle Node avec un double valide
+les dix positions et le rejet d’une valeur absente avant tout clic.
+Confirmer sur GitHub le groupe classes sans toucher aux attentes.
+Les erreurs de paiement et de changement de jour dans adventure-rules
+restent distinctes. Le scénario de placement teste une attente de texte
+sans assertion Node directe. Aucun de ces refus ne compte pour DeepSeek.
+L’inventaire du relais reste à 346. Revenir sur migration/temoins-p08-270102.
+
 ## 2 janvier 2027 — P08, contrats partagés et extraits WoG
 
 La préparation regroupe le château, les semaines de monstres et les
