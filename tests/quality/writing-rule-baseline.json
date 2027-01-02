@@ -898,5 +898,9 @@
   "tests/quality/concealment-review.mts curly": 8,
   "tests/quality/visual/workspace.mts curly": 5,
   "tests/quality/visual/ci-impact.mts goonk/constantNames": 1,
-  "tests/quality/visual/ci-impact.mts curly": 10
+  "tests/quality/visual/ci-impact.mts curly": 10,
+  "tests/quality/browser-signals.mts goonk/constantNames": 4,
+  "tests/quality/browser-signals.mts curly": 17,
+  "tests/quality/player-journeys-fixtures.mts goonk/constantNames": 5,
+  "tests/quality/player-journeys-fixtures.mts curly": 14
 }

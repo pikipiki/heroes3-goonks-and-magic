@@ -4,6 +4,48 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, parcours, signaux et pilote sur les corrections
+
+32 conversions depuis main 6eacc4de6. Restent 354 fichiers dans le relais
+(271 tests, 39 outils, 34 sources et 10 prototypes), 386 sur main.
+Conserver les 1 063 originaux gelés et regrouper la prochaine publication.
+
+Deux preuves multijoueurs pointaient encore vers hosted-match-native-e2e.mjs.
+Leur passage à .mts rétablit les 15 tests d’origine sans modifier une
+assertion. Quatre nouveaux cas couvrent notamment les parcours dupliqués,
+les preuves vides et les candidats absents. Avant et après conversion de
+player-journeys-fixtures, 19 tests et 47 assertions identiques. Le lecteur
+extrait a retrouvé les mêmes 4 364 titres dans le même ordre sur 1 076
+fichiers. Les contrôles de fidélité et de renommage passent sur 37 tests
+et 100 assertions. Couverture V8 complète des modules ciblés.
+
+Pour browser-signals, la première réponse DeepSeek a remplacé deux erreurs
+par quatre autres en proposant un objet incomplet. Le pilote local a
+réutilisé le contrat du premier visiteur de la même règle. Avant et après,
+31 tests et 124 assertions identiques, couverture V8 complète. Ensemble
+avec les consommateurs, 175 tests Node réussis.
+La première correction a reçu les diagnostics de la proposition rejetée
+et la déclaration importée. Deux annotations acceptées, zéro erreur.
+OpenCode a appliqué la réponse en isolation. Identité octet par octet
+avec le résultat local testé. Neuf réussites sur neuf finitions ciblées,
+dont cette correction. Ce résultat ne mesure pas l’autonomie du modèle.
+
+Sur les dix fichiers complexes, le rejeu hors ligne des deux corrections
+conserve neuf versions fidèles au lieu de huit. Aucun fichier ne franchit
+tous les contrôles. Avec l’original du dixième, il reste 427 diagnostics.
+Sur 90 paramètres implicitement non typés des neuf versions, 30 ont un
+homonyme typé à vérifier. Ne jamais le reprendre sans validation.
+Les deux corrections de ces dix fichiers sont épuisées.
+
+OpenCode a lu un rapport et un brouillon, rétabli une version fidèle en
+isolation et refusé l’écriture sur le fichier témoin. Le fournisseur
+simulé choisissait les actions. Aucun résultat sur les choix autonomes
+de DeepSeek. Le transport privé reste inchangé. Pas de nouvelle vague.
+
+import-guard reste de côté après trois essais. Trois conditions complexes
+pour deux héritées. Reprendre après préparation des gardes partagées.
+Poursuivre les outils visuels et les contrats sans navigateur local.
+
 ## 2 janvier 2027 — P08 et P09, ressources, références et analyse des imports
 
 30 conversions depuis main 6eacc4de6, toutes reconnues par la vérification

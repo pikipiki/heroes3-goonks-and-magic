@@ -13,7 +13,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, it } from 'vitest'
-import { journeyExists, workflowJob } from './player-journeys-fixtures.mjs'
+import { journeyExists, workflowJob } from './player-journeys-fixtures.mts'
 import { pagesComparisons } from './visual/matrix-plan.mjs'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))

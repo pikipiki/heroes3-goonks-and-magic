@@ -9,7 +9,7 @@ const structure = vi.hoisted(() => vi.fn())
 const javascript = vi.hoisted(() => vi.fn())
 const readability = vi.hoisted(() => vi.fn())
 
-vi.mock('./browser-signals.mjs', () => ({ reportBrowserSignals: signals }))
+vi.mock('./browser-signals.mts', () => ({ reportBrowserSignals: signals }))
 vi.mock('./page-scripts.mts', () => ({ reportPageScripts: scripts }))
 vi.mock('./hard-coded-values.mts', () => ({ reportHardCodedValues: values }))
 vi.mock('./text-markup.mts', () => ({ reportTextMarkup: markup }))

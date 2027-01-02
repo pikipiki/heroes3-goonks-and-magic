@@ -59,3 +59,36 @@ test('refuses missing and malformed parse diagnostics', () => {
     )
   }
 })
+
+const SIGNAL_TARGET = 'tests/quality/browser-signals.mts'
+const SIGNAL_SOURCE = readFileSync(
+  new URL('./fixtures/signal-b85be3a0.txt', import.meta.url),
+  'utf8',
+)
+const SIGNAL_CHECKS = importScannerLayout(SIGNAL_SOURCE, SIGNAL_TARGET)
+
+test('binds signal validation to the original lint rules', () => {
+  const unknown = SIGNAL_SOURCE.replace('dispatchEvent', 'click')
+
+  expect(importScannerLayout(unknown, SIGNAL_TARGET)).toBe(unknown)
+  expect(SIGNAL_CHECKS).not.toBe(SIGNAL_SOURCE)
+  expect(
+    guardedMigrationDifference(SIGNAL_SOURCE, SIGNAL_CHECKS, SIGNAL_TARGET),
+  ).toBeUndefined()
+})
+
+test.each([
+  ["'signals/calls': 'error'", "'signals/calls': 'off'"],
+  ['noInlineConfig: true', 'noInlineConfig: false'],
+  ['count > allowed', 'count > allowed + 1'],
+  ['Math.min(count', 'Math.max(count'],
+  ['!migrated.has(file)', 'false'],
+  ['registrySchema.parse(registry)', 'registry'],
+])('rejects altered signal accounting at %s', (before, after) => {
+  const changed = SIGNAL_CHECKS.replace(before, after)
+
+  expect(changed).not.toBe(SIGNAL_CHECKS)
+  expect(
+    guardedMigrationDifference(SIGNAL_SOURCE, changed, SIGNAL_TARGET),
+  ).toBeDefined()
+})

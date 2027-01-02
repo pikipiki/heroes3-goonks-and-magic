@@ -3,7 +3,7 @@ import { expect, it } from 'vitest'
 import {
   calledControls,
   repositoryContext,
-} from './player-journeys-fixtures.mjs'
+} from './player-journeys-fixtures.mts'
 
 const CONTEXT = repositoryContext(
   fileURLToPath(new URL('../..', import.meta.url)),

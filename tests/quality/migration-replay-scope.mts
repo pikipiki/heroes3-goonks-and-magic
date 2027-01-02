@@ -1,3 +1,15 @@
+export const FROZEN_ROLES: ReadonlySet<string> = new Set([
+  'historical_evidence',
+  'generated_reproducible',
+  'third_party',
+])
+export const MIGRATION_ROLES: ReadonlySet<string> = new Set([
+  'active_source',
+  'active_tool',
+  'active_test',
+  'design_prototype',
+])
+
 const STATIC_SERVER = 'work/browser-tests/static-server.mjs'
 const ACTIVE_SERVER_SHA256 =
   '95d7166364d1affe70ac00196e4b050b551ceb9079ac231872a625997c8ffdea'
@@ -15,6 +27,18 @@ export function activeStaticServer(
   return current === 'active_tool' && digest() === ACTIVE_SERVER_SHA256
 }
 
+export function predecessor(destination: string): string {
+  if (destination.endsWith('.cts')) {
+    return destination.replace(/\.cts$/u, '.cjs')
+  }
+
+  if (destination.endsWith('.tsx')) {
+    return destination.replace(/\.tsx$/u, '.jsx')
+  }
+
+  return destination.replace(/\.mts$/u, '.mjs')
+}
+
 export function acceptsReplay(role: string, original: string): boolean {
   const supportedTool =
     original.startsWith('scripts/') ||
@@ -27,6 +51,7 @@ export function acceptsReplay(role: string, original: string): boolean {
     original === 'tests/quality/compare-storybook.mjs' ||
     original === 'tests/quality/storybook-pixels.mjs' ||
     original === 'tests/quality/vitest.storybook.config.mjs' ||
+    original === 'tests/quality/browser-signals.mjs' ||
     original === 'tests/quality/check-dom-css.mjs' ||
     original === 'tests/quality/check-format.mjs' ||
     original === 'tests/quality/script-concealment.mjs' ||

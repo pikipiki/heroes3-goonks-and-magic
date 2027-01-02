@@ -1,4 +1,4 @@
-import { reportBrowserSignals } from './browser-signals.mjs'
+import { reportBrowserSignals } from './browser-signals.mts'
 import { reportCodeStructure } from './code-structure.mts'
 import { reportHandwrittenJavascript } from './handwritten-javascript.mts'
 import { reportHardCodedValues } from './hard-coded-values.mts'

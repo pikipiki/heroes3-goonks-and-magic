@@ -1,7 +1,7 @@
 import typescriptParser from '@typescript-eslint/parser'
 import { Linter } from 'eslint'
 import { existsSync } from 'node:fs'
-import { countedFiles, reportCounts } from './browser-signals.mjs'
+import { countedFiles, reportCounts } from './browser-signals.mts'
 
 import { repository } from './git-quality.mjs'
 

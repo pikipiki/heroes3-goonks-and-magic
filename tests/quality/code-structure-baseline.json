@@ -1152,5 +1152,12 @@
   "tests/quality/concealment-review.mts id-length": 3,
   "tests/quality/visual/workspace.mts id-length": 4,
   "tests/quality/visual/ci-impact.mts id-length": 11,
-  "tests/quality/resources.test.mts goonk/namedFunctions": 9
+  "tests/quality/resources.test.mts goonk/namedFunctions": 9,
+  "tests/quality/browser-signals.mts goonk/namedFunctions": 4,
+  "tests/quality/browser-signals.mts func-style": 3,
+  "tests/quality/browser-signals.mts id-length": 3,
+  "tests/quality/player-journeys-fixtures.mts func-style": 2,
+  "tests/quality/player-journeys-fixtures.mts goonk/namedFunctions": 3,
+  "tests/quality/player-journeys-fixtures.mts id-length": 5,
+  "tests/quality/player-journeys-fixtures.mts no-restricted-syntax": 1
 }

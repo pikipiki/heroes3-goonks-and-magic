@@ -1,7 +1,7 @@
 import typescriptPlugin from '@typescript-eslint/eslint-plugin'
 import typescriptParser from '@typescript-eslint/parser'
 import { Linter } from 'eslint'
-import { countedFiles, reportCounts } from './browser-signals.mjs'
+import { countedFiles, reportCounts } from './browser-signals.mts'
 import {
   constantNames,
   functionNames,

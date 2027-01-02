@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
-import { workflowJob } from './player-journeys-fixtures.mjs'
+import { workflowJob } from './player-journeys-fixtures.mts'
 
 const QUALIFICATION = readFileSync(
   new URL('../../.github/workflows/qualify-lot.yml', import.meta.url),

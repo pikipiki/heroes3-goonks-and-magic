@@ -3,7 +3,7 @@ import { NATIVE_BRIDGE_OUTPUTS } from '../../scripts/build-native-bridges.mts'
 import { TEMPORARY_STARTUP_OUTPUT } from '../../src/scripts/temporary-startup-catalogue.mts'
 import { storedModule } from './browser-module-paths.mts'
 import { browserSources } from './browser-modules.mts'
-import { reportCounts } from './browser-signals.mjs'
+import { reportCounts } from './browser-signals.mts'
 import { git } from './git-quality.mjs'
 
 export const JAVASCRIPT_BASELINE =

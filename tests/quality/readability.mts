@@ -1,5 +1,5 @@
 import typescriptParser from '@typescript-eslint/parser'
-import { reportCounts } from './browser-signals.mjs'
+import { reportCounts } from './browser-signals.mts'
 import { namedConditions } from './condition-rules.mts'
 import { filledProps } from './empty-prop-rules.mts'
 import { outerFunctions } from './nested-function-rules.mts'

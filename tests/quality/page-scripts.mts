@@ -1,6 +1,6 @@
 import { Linter } from 'eslint'
 import typescriptParser from '@typescript-eslint/parser'
-import { countMigratedFiles, reportCounts } from './browser-signals.mjs'
+import { countMigratedFiles, reportCounts } from './browser-signals.mts'
 
 import type { Rule } from 'eslint'
 

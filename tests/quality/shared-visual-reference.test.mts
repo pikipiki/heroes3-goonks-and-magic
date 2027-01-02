@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
-import { workflowJob } from './player-journeys-fixtures.mjs'
+import { workflowJob } from './player-journeys-fixtures.mts'
 
 const workflowRoot = new URL('../../.github/workflows/', import.meta.url)
 const pages = readFileSync(new URL('pages.yml', workflowRoot), 'utf8')

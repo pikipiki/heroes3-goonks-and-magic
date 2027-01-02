@@ -4116,7 +4116,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/hosted-match-native-e2e.mjs"
+            "file": "work/browser-tests/hosted-match-native-e2e.mts"
           }
         ]
       }
@@ -4194,7 +4194,7 @@
         "proof": [
           {
             "job": "engine",
-            "file": "work/browser-tests/hosted-match-native-e2e.mjs"
+            "file": "work/browser-tests/hosted-match-native-e2e.mts"
           }
         ]
       }

@@ -8,9 +8,9 @@ import {
   openGaps,
   repositoryContext,
   workflowJob,
-} from './player-journeys-fixtures.mjs'
+} from './player-journeys-fixtures.mts'
 
-import type { JourneyProof } from './player-journeys-fixtures.mjs'
+import type { JourneyProof } from './player-journeys-fixtures.mts'
 import type { NodeFixtureJson } from './node-fixture.types.mts'
 
 declare const JSON: NodeFixtureJson

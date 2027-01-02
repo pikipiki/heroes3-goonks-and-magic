@@ -12418,11 +12418,18 @@
     "role": "active_test",
     "javascriptPredecessor": "tests/quality/browser-signal-fixtures.mjs"
   },
-  "tests/quality/browser-signals.mjs": {
+  "tests/quality/browser-signals.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/check-browser-signals.mjs:1 (import); classification evidence, execution proof separate",
+    "evidence": "Vitest, 31 cas et 124 assertions identiques. Couverture V8 complète.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/browser-signals.mjs",
+    "guardedReplay": {
+      "originalSha256": "b85be3a00e554b6cdbaf728e7b0b64b467faef0a83bbee0dddc069241b88213f",
+      "candidateSha256": "86d49fad644464a1550ab6196e49e015d19ceca0ea7d017afc3124a2f0bb61f0",
+      "tests": 31,
+      "assertionTraceSha256": "2cf5d0f441795a0feb43d75603216e96f60109a0dc1c4683b892b07fca1d2f0b"
+    }
   },
   "tests/quality/building-construction-disabled.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -14022,10 +14029,17 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/player-journeys-fixtures.mjs": {
-    "evidence": "tests/quality/player-journeys.test.mts:4 (import); classification evidence, execution proof separate",
+  "tests/quality/player-journeys-fixtures.mts": {
+    "evidence": "Vitest, 19 cas et 47 assertions identiques. Couverture V8 complète.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/player-journeys-fixtures.mjs",
+    "guardedReplay": {
+      "originalSha256": "0451121f038ad366129694fcc421967f934a1a07fe044bf698e2eb686496280d",
+      "candidateSha256": "b0a75747c2f2cf0adcf87ce6ce65fbd26852689486495364597a95daa43b91bf",
+      "tests": 19,
+      "assertionTraceSha256": "a76e54a7dc9cbba56d9e224c3932271762031dccd65c17e357e2667df487a661"
+    }
   },
   "tests/quality/pre-commit-quality.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -21237,7 +21251,7 @@
   "tests/quality/migration-import-scanner.test.mts": {
     "role": "active_test",
     "owner": "quality",
-    "evidence": "Neuf tests des données du compilateur et de la fidélité des refus."
+    "evidence": "Seize tests des données du compilateur, du comptage des signaux et de la fidélité des refus."
   },
   "tests/quality/migration-test-sections.mts": {
     "role": "active_tool",
@@ -25380,7 +25394,7 @@
   "tests/quality/engine-journey-resolution.mts": {
     "role": "active_test",
     "owner": "test-fixtures",
-    "evidence": "Résolution des fichiers des parcours moteur par player-journeys-fixtures.mjs et le lanceur de reprise."
+    "evidence": "Résolution des fichiers des parcours moteur par player-journeys-fixtures.mts et le lanceur de reprise."
   },
   "tests/quality/engine-journey-resolution.test.mts": {
     "role": "active_test",
@@ -27425,6 +27439,27 @@
       "tests": 2,
       "assertionTraceSha256": "82350435238969bba3318c46b42624b6916e570c6f90cc30b0b5a66428f77aa6"
     }
+  },
+  "tests/quality/player-journeys-policy.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Contrôle les parcours absents, dupliqués, mal déclarés ou dépourvus de preuve et les titres de tests paramétrés."
+  },
+  "tests/quality/player-journey-titles.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Lecture des titres dans player-journeys-fixtures.mts. Comparaison exacte sur 1 076 fichiers et 4 364 titres."
+  },
+  "tests/quality/migration-journey-layout.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "vitest",
+    "evidence": "Vérifie la séparation du lecteur de titres et les gardes des parcours par empreinte et comparaison syntaxique."
+  },
+  "tests/quality/migration-journey-layout.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Douze cas de fidélité des parcours, des preuves et des titres."
   },
   "tests/quality/player-journeys.test.mts": {
     "evidence": "Rejeu Vitest avec 11 cas et 30 assertions identiques.",

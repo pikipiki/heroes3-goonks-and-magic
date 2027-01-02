@@ -10,8 +10,18 @@ import {
   sameErasedModule,
 } from './check-erased-module.mts'
 import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
+import {
+  readJourneyTitles,
+  intactJourneyTitles,
+} from './migration-journey-layout.mts'
 import { scenarioLayout } from './migration-scenarios.mts'
-import { acceptsReplay, activeStaticServer } from './migration-replay-scope.mts'
+import {
+  acceptsReplay,
+  activeStaticServer,
+  predecessor,
+  FROZEN_ROLES,
+  MIGRATION_ROLES,
+} from './migration-replay-scope.mts'
 import {
   readStorageCaptures,
   storageCaptureBaseline,
@@ -23,17 +33,6 @@ const ERA_CLI_ORIGINAL =
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
 const REGISTRY = 'docs/typescript-migration/inventory-current.json'
 const HISTORICAL = 'docs/typescript-migration/inventory-baseline.csv'
-const FROZEN = new Set([
-  'historical_evidence',
-  'generated_reproducible',
-  'third_party',
-])
-const ALLOWED = new Set([
-  'active_source',
-  'active_tool',
-  'active_test',
-  'design_prototype',
-])
 const guardedReplay = z.object({
   originalSha256: z.string().regex(/^[\da-f]{64}$/u),
   candidateSha256: z.string().regex(/^[\da-f]{64}$/u),
@@ -98,7 +97,7 @@ function configuredRoles(root: string, revision: string): Map<string, string> {
   const decoded: unknown = JSON.parse(serialized)
   for (const [path, { role }] of Object.entries(INVENTORY.parse(decoded))) {
     const prior = roles.get(path)
-    if (!prior || !FROZEN.has(prior)) {
+    if (!prior || !FROZEN_ROLES.has(prior)) {
       roles.set(path, role)
       continue
     }
@@ -113,18 +112,6 @@ function configuredRoles(root: string, revision: string): Map<string, string> {
   }
 
   return roles
-}
-
-function predecessor(destination: string): string {
-  if (destination.endsWith('.cts')) {
-    return destination.replace(/\.cts$/u, '.cjs')
-  }
-
-  if (destination.endsWith('.tsx')) {
-    return destination.replace(/\.tsx$/u, '.jsx')
-  }
-
-  return destination.replace(/\.mts$/u, '.mjs')
 }
 
 export function verifiedMigrationRenames(
@@ -187,7 +174,7 @@ export function verifiedMigrationRenames(
   for (const [destination] of pairs) {
     const original = predecessor(destination)
     const role = roles.get(original)
-    if (!role || !ALLOWED.has(role)) {
+    if (!role || !MIGRATION_ROLES.has(role)) {
       continue
     }
 
@@ -198,7 +185,9 @@ export function verifiedMigrationRenames(
       ? current[destination]?.guardedReplay
       : undefined
 
-    const helper = readStorageCaptures(destination, paths, readCandidate)
+    const helper =
+      readStorageCaptures(destination, paths, readCandidate) ??
+      readJourneyTitles(destination, paths, readCandidate)
     candidates.set(destination, { original, before, helper, after, guarded })
   }
 
@@ -238,6 +227,10 @@ function matchesGuardedReplay(
   destination: string,
   helper: string | undefined,
 ): boolean {
+  if (!intactJourneyTitles(destination, helper)) {
+    return false
+  }
+
   const legacyHelp =
     destination === 'scripts/era-bridge/cli.mts' &&
     contentHash(before) === ERA_CLI_ORIGINAL

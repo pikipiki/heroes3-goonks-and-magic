@@ -7,7 +7,7 @@ const listSources = vi.hoisted(() =>
 const report = vi.hoisted(() => vi.fn(() => 0))
 
 vi.mock('./git-quality.mjs', () => ({ git: listedFiles }))
-vi.mock('./browser-signals.mjs', () => ({ reportCounts: report }))
+vi.mock('./browser-signals.mts', () => ({ reportCounts: report }))
 vi.mock('./browser-modules.mts', () => ({
   browserSources: listSources,
 }))

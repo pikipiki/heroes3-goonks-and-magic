@@ -28,7 +28,7 @@
   "tests": 41,
   "tests/fixtures/era-gameplay": 1,
   "tests/fixtures/package-manager-proof": 1,
-  "tests/quality": 134,
+  "tests/quality": 132,
   "tests/quality/native-fixtures": 9,
   "tests/quality/qualification": 2,
   "tests/quality/visual": 3,

@@ -1,5 +1,5 @@
 import { TSESLint } from '@typescript-eslint/utils'
-import { countedFiles } from './browser-signals.mjs'
+import { countedFiles } from './browser-signals.mts'
 
 export type CheckSource = (source: string, filePath: string) => string[]
 

@@ -37,7 +37,7 @@ const {
   reportCounts,
   signalBaseline,
   signalProblems,
-} = await import('./browser-signals.mjs')
+} = await import('./browser-signals.mts')
 
 const dispatching = 'tests/quality/dispatching.mjs'
 const quiet = 'tests/quality/quiet.mjs'

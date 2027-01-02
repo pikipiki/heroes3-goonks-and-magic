@@ -1,6 +1,6 @@
 import typescriptParser from '@typescript-eslint/parser'
 import { blankLines } from './blank-lines.mts'
-import { reportCounts } from './browser-signals.mjs'
+import { reportCounts } from './browser-signals.mts'
 import { countDirectory, lintMessages } from './problem-counts.mts'
 import {
   directQueries,

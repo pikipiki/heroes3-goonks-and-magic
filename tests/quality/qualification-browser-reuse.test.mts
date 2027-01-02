@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 
-import { workflowJob } from './player-journeys-fixtures.mjs'
+import { workflowJob } from './player-journeys-fixtures.mts'
 import { browserDriverRefusals } from './qualification/reuse-rules.mjs'
 
 function readWorkflow(name: string): string {
