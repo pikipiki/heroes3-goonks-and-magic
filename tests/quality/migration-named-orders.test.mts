@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 
 import { orderCodes } from '../../src/browser/engine/order-codes.mts'
@@ -48,4 +49,25 @@ test.each([
   EXPECTED.replace('assert.equal(result, 3)', ''),
 ])('rejects altered engine actions or checks in %s', (candidate) => {
   expect(guardedMigrationDifference(ORIGINAL, candidate, TARGET)).toBeDefined()
+})
+
+test('names only the original banner pickup order and preserves its slot', () => {
+  const target = 'work/browser-tests/henchman-banner-transfer.mts'
+  const original = readFileSync(
+    new URL('./fixtures/banner-transfer-40912025.txt', import.meta.url),
+    'utf8',
+  )
+  const revised = original.replace('command(62, 19)', 'command(62, 20)')
+  const draft = namedOrderDraft(original, target)
+  const changed = draft.replace(
+    'orderCodes.pressArtifact',
+    'orderCodes.closeHero',
+  )
+  const moved = draft.replace('pressArtifact, 19', 'pressArtifact, 20')
+
+  expect(draft).toContain('command(orderCodes.pressArtifact, 19)')
+  expect(namedOrderDraft(revised, target)).toBe(revised)
+  expect(guardedMigrationDifference(original, draft, target)).toBeUndefined()
+  expect(guardedMigrationDifference(original, changed, target)).toBeDefined()
+  expect(guardedMigrationDifference(original, moved, target)).toBeDefined()
 })

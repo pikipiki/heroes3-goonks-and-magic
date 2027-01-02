@@ -29393,5 +29393,27 @@
       "tests": 1,
       "assertionTraceSha256": "3f444d9442c72a59f27d21ce997fa265bf2789bab9106502d46454a13db34771"
     }
+  },
+  "tests/era-compatibility-inventory.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-compatibility-inventory.test.mts."
+  },
+  "tests/era-compatibility-inventory.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-compatibility-inventory.test.mjs",
+    "evidence": "Neuf tests avec les sources TUM, 1 081 appels d’assertion ordonnés et aucun saut pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "06b9edfce186019253f41cd101daf54a4dd6717639d2180c5298f40f647f1695",
+      "candidateSha256": "cce393b6e8abeb527db8586b1c180b1b9e68d8fcb3c64756dd0512a7b3af585e",
+      "tests": 9,
+      "assertionTraceSha256": "668b60a1e3829646b51b61fab5b74f5193581a9ca7efc6b3cbc8f4e8f9b006db"
+    }
+  },
+  "tests/quality/node-compatibility-fixtures.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Validation des rapports et des références de l’inventaire de compatibilité."
   }
 }

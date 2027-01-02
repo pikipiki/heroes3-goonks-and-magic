@@ -1,3 +1,4 @@
+import { COMPATIBILITY_FIXTURES } from './node-compatibility-fixtures.mts'
 import { z } from 'zod'
 
 const CREATURE_FOCUS = z.object({
@@ -201,6 +202,7 @@ const ANIMATED_CREATURE = z.object({
 })
 
 export const CONTENT_FIXTURES = {
+  ...COMPATIBILITY_FIXTURES,
   packedManifest: z.object({
     files: z.tuple([z.object({ hash: z.string() })]).rest(z.unknown()),
   }),

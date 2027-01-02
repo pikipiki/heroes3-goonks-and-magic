@@ -1069,7 +1069,7 @@
       "21da27757ad84272ca6ec5f80636995d5e0310cd3d588d184e187a4db3f9fb0c": 1,
       "4841bcb1e093b2a965a4c84f10139e852dcbba2bde07678fed324a39978f4976": 1
     },
-    "tests/era-compatibility-inventory.test.mjs": {
+    "tests/era-compatibility-inventory.test.mts": {
       "f6265f9d303df5d58b9a9011e41fe3be9f1a595c0cfaf28525922574dcf0b995": 1,
       "8a0d7471dc53bc7e91f069030edb2e64c609373cb12c25cde36364c70bd4d6f7": 1
     },

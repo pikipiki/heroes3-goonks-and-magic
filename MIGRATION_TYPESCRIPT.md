@@ -4,6 +4,30 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, inventaire et préparation de la bannière
+
+Le lot sur 394fa3f15 compte 104 conversions reconnues. G0 laisse 422 fichiers
+dont 328 tests, 50 outils, 34 sources et 10 prototypes. Les 1 063 originaux
+sont intacts. Pour l’inventaire de compatibilité, les contrats et gardes
+ont réduit de 28 à deux les diagnostics. DeepSeek a résolu les deux en
+un envoi et OpenCode a appliqué les annotations sans correction manuelle.
+Les neuf cas passent avec les sources TUM, sans saut, et les mêmes
+1 081 appels d’assertion par version après ajout des références de cartes.
+Les deux empreintes de commentaires changent de chemin sans croissance.
+
+La référence JavaScript de bannière 53235168534 sur 816289bcd passe son
+parcours et ses deux captures. Le remplacement de la commande de prise
+par pressArtifact est limité à la source exacte. Les treize tests des
+ordres passent, y compris les refus d’autre action et de déplacement
+d’emplacement. TypeScript strict, lint, format, signaux statiques et G0
+vérifiés. Le rapprochement global des variantes reste distinct.
+
+Collecter le seul envoi de bannière en cours sans le répéter. Mesurer
+sur GitHub Actions public en isolant les sondes de la branche livrable.
+Les cinq suites de mithril ont fourni neuf tests Node et 985 appels
+d’assertion de référence. Préparer leurs schémas. Aucune publication
+du lot à ce stade. Ne pas rouvrir les grandes vagues sur ces seuls essais.
+
 ## 2 janvier 2027 — P08 et P09, artefacts et vol
 
 Le lot compte 103 conversions reconnues depuis 394fa3f15. G0 laisse

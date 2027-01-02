@@ -2003,7 +2003,7 @@
       "count": 7
     }
   },
-  "tests/era-compatibility-inventory.test.mjs": {
+  "tests/era-compatibility-inventory.test.mts": {
     "id-length": {
       "count": 14
     }

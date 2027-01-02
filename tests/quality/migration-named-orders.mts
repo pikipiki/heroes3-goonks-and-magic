@@ -1,9 +1,13 @@
+import { createHash } from 'node:crypto'
 import typescript from 'typescript'
 
 import { orderCodes } from '../../src/browser/engine/order-codes.mts'
 
 import type { Node, NumericLiteral } from 'typescript'
 
+const BANNER = 'work/browser-tests/henchman-banner-transfer.mts'
+const BANNER_DIGEST =
+  '40912025b23fe656b23d82770e552f97ab81348ecd114372b577fb330459cb68'
 const WOG_CASE = /^work\/browser-tests\/wog-[a-z\d-]+-cases\.mts$/u
 const IMPORT =
   "import { orderCodes } from '../../src/browser/engine/order-codes.mts'\n"
@@ -37,7 +41,11 @@ export function namedOrderDraft(
   candidate?: string,
 ): string {
   const unchanged = candidate !== undefined && !candidate.includes('orderCodes')
-  if (!WOG_CASE.test(target) || unchanged) {
+  const transfer =
+    target === BANNER &&
+    createHash('sha256').update(source).digest('hex') === BANNER_DIGEST
+  const allowed = transfer || WOG_CASE.test(target)
+  if (!allowed || unchanged) {
     return source
   }
 
