@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import { parseCreatureExperience } from '../scripts/era-bridge/creatures/crexpbon.mjs'
+import { parseCreatureExperience } from '../src/scripts/era-bridge/creatures/experience-table.mts'
 import {
   compileFreshSourceExperienceDefaults,
   adaptSourceOwnHealthExperience,

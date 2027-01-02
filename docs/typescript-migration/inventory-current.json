@@ -27711,7 +27711,7 @@
   "tests/era-source-experience-defaults.test.mts": {
     "role": "active_test",
     "owner": "quality",
-    "evidence": "Rejeu Node, 30 assertions identiques y compris au chargement.",
+    "evidence": "Rejeu Node, 30 assertions identiques y compris au chargement. Lecteur strict de la table des bonus de créatures.",
     "javascriptPredecessor": "tests/era-source-experience-defaults.test.mjs",
     "guardedReplay": {
       "originalSha256": "51ba7d5b8432b4d33aae13bc554a1f14c20e2bc928e5e0e3383ac97b9723966f",
@@ -29148,5 +29148,21 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Lecture des améliorations de créatures, deux tests Node et huit assertions dans le même ordre."
+  },
+  "scripts/era-bridge/creatures/experience-table.mjs": {
+    "evidence": "src/scripts/era-bridge/creatures/experience-table.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
+  },
+  "src/scripts/era-bridge/creatures/experience-table.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/experience-table.test.mts",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "tests/quality/experience-table.test.mts": {
+    "evidence": "Lecture de la table des bonus de créatures et diagnostics par ligne.",
+    "owner": "quality",
+    "role": "active_test"
   }
 }

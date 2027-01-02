@@ -6,7 +6,7 @@ Les douze remplacements font passer de 149 à 137 le nombre de cibles
 historiques identifiées par chemins littéraux. Les imports calculés examinés ajoutent
 quatre autres cibles. Le contrôle complémentaire des commandes a repéré
 32 cibles supplémentaires. Au total, 160 consommateurs référencent
-173 modules historiques par 318 couples distincts. Deux couples ne concernent que
+173 modules historiques par 316 couples distincts. Deux couples ne concernent que
 des types. Ces compteurs recoupent les fichiers de G0 et ne s’ajoutent
 pas au nombre de conversions restantes.
 
@@ -20,6 +20,12 @@ utilisent `artifact-policies.mts`. Les suites des créatures
 utilisent `creature-closure.mts` et `creature-upgrades.mts` pour la fermeture
 des dépendances, les conflits des bonus et les améliorations. Les douze
 modules d’origine restent dans les archives.
+
+Le lecteur de la table d’expérience est désormais dans
+`src/scripts/era-bridge/creatures/experience-table.mts`. L’inventaire et
+le test des valeurs par défaut utilisent ce lecteur. Le compilateur
+crexpbon reste sollicité par 21 consommateurs directs et indirectement
+par les modules qui l’importent. Le lecteur ne remplace pas le compilateur.
 
 ## Méthode de reprise
 
@@ -72,7 +78,7 @@ valeur sont comptés une seule fois.
 
 | Module historique | Nombre | Consommateurs |
 | --- | ---: | --- |
-| `scripts/era-bridge/creatures/crexpbon.mjs` | 23 | `scripts/era-bridge/compatibility/inventory.mjs`, `scripts/import-ancestral-behemoth.mjs` (calculé), `scripts/import-divine-phoenix.mjs`, `tests/era-bridge-creature-properties.test.mts`, `tests/era-bridge-crexpbon.test.mjs`, `tests/era-conflux-source.test.mjs`, `tests/era-creature-spell-immunity.test.mts`, `tests/era-crexpbon-defense.test.mts`, `tests/era-crexpbon-fearless.test.mts`, `tests/era-crystal-experience.test.mts`, `tests/era-death-blow-contract.test.mts`, `tests/era-experience-magic-reduction.test.mts`, `tests/era-fortress-counterstrikes.test.mts`, `tests/era-golem-source.test.mts`, `tests/era-guardian-zeus-import.test.mjs` (calculé), `tests/era-neutral-transform-source.test.mts`, `tests/era-primal-faerie.test.mts`, `tests/era-primordial-source.test.mjs`, `tests/era-round2-summon-source.test.mts`, `tests/era-source-experience-defaults.test.mts`, `tests/era-spring-spirit.test.mts`, `tests/era-sulfide-source.test.mjs`, `tests/era-templar-caster.test.mts` |
+| `scripts/era-bridge/creatures/crexpbon.mjs` | 21 | `scripts/import-ancestral-behemoth.mjs` (calculé), `scripts/import-divine-phoenix.mjs`, `tests/era-bridge-creature-properties.test.mts`, `tests/era-bridge-crexpbon.test.mjs`, `tests/era-conflux-source.test.mjs`, `tests/era-creature-spell-immunity.test.mts`, `tests/era-crexpbon-defense.test.mts`, `tests/era-crexpbon-fearless.test.mts`, `tests/era-crystal-experience.test.mts`, `tests/era-death-blow-contract.test.mts`, `tests/era-experience-magic-reduction.test.mts`, `tests/era-fortress-counterstrikes.test.mts`, `tests/era-golem-source.test.mts`, `tests/era-guardian-zeus-import.test.mjs` (calculé), `tests/era-neutral-transform-source.test.mts`, `tests/era-primal-faerie.test.mts`, `tests/era-primordial-source.test.mjs`, `tests/era-round2-summon-source.test.mts`, `tests/era-spring-spirit.test.mts`, `tests/era-sulfide-source.test.mjs`, `tests/era-templar-caster.test.mts` |
 | `scripts/era-bridge/creatures/creature-properties.mjs` | 18 | `scripts/import-ancestral-behemoth.mjs` (calculé), `scripts/import-divine-phoenix.mjs`, `tests/era-bridge-creature-properties.test.mts`, `tests/era-conflux-source.test.mjs`, `tests/era-creature-properties-review.test.mts`, `tests/era-death-blow-contract.test.mts`, `tests/era-dungeon-source.test.mts`, `tests/era-eighth-town-access.test.mjs`, `tests/era-faerie-dragonling.test.mts`, `tests/era-fortress-counterstrikes.test.mts`, `tests/era-golem-source.test.mts`, `tests/era-mithril-golem.test.mts`, `tests/era-native-closed-biology.test.mts`, `tests/era-neutral-transform-source.test.mts`, `tests/era-primal-faerie.test.mts`, `tests/era-rust-dragonling.test.mts`, `tests/era-sulfide-source.test.mjs`, `tests/era-templar-caster.test.mts` |
 | `scripts/era-bridge/campaigns/parser.mjs` | 14 | `tests/era-campaign-dynamic-local-arrays.test.mjs`, `tests/era-campaign-era3-calls.test.mts`, `tests/era-campaign-function-metadata.test.mts`, `tests/era-campaign-local-arrays.test.mts`, `tests/era-campaign-locals.test.mts`, `tests/era-campaign-random-ranges.test.mts`, `tests/era-campaign-skill-levels.test.mts`, `tests/era-campaign-string-locals.test.mts`, `tests/era-campaign-structured.test.mts`, `tests/era-modern-associative.test.mjs`, `tests/era-original-campaigns.test.mts`, `work/browser-tests/wog-commander-all-skills-cases.mts`, `work/browser-tests/wog-spell-cases.types.mts` (type), `work/browser-tests/wog-spell-training-cases.mts` |
 | `scripts/era-bridge/artifacts/importer.mjs` | 13 | `scripts/era-bridge/report-complete-source-scope.mjs`, `scripts/import-ancestral-behemoth.mjs` (calculé), `scripts/import-divine-phoenix.mjs`, `scripts/import-era-resource-generation.mjs`, `tests/era-bridge-artifact-importer.test.mts`, `tests/era-campaign-removal-batch.test.mjs`, `tests/era-demonology-source.test.mts`, `tests/era-eighth-town-access.test.mjs`, `tests/era-original-retaliation157.test.mts`, `tests/era-reviewed-dragons-import.test.mjs` (calculé), `tests/era-source-xp-admission.test.mjs`, `tests/tum-content-links.test.mts`, `work/browser-tests/mobile-garrison-native-e2e.mjs` |

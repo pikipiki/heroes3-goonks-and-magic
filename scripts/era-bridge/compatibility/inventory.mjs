@@ -4,7 +4,7 @@ import {findBrowserModuleFile} from '../../browser-module-resolution.mts';
 import {inventoryErm, bindEvents, sha256} from './erm-inventory.mjs';
 import {readJsonc, createProductionObjectResolvers} from '../objects/production-resolvers.mjs';
 import {readEraArchive, readCreatureTable} from '../resources.mjs';
-import {parseCreatureExperience} from '../creatures/crexpbon.mjs';
+import {parseCreatureExperience} from '../creatures/experience-table.mjs';
 import {parseReplacementScript, parseDwellingTable} from '../objects/objects.mjs';
 import {validateOriginalRetaliationShield} from '../artifacts/original-retaliation157.mjs';
 import {typedTestReferenceHash} from '../../../tests/fixtures/era-gameplay/assert-typed-test-binding.mts';

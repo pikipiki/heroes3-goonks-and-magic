@@ -1,5 +1,33 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08 et P09, lecteur de la table d’expérience
+
+Le lecteur `src/scripts/era-bridge/creatures/experience-table.mts` alimente
+le script d’inventaire et les tests des valeurs par défaut. La sortie .mjs
+est générée par le build. Les 873 entrées comparées à la source historique
+concordent en TypeScript et après génération, erreurs comprises, soit
+1 746 comparaisons. Les cinq tests Node et deux tests Vitest existants
+gardent 30 et 19 assertions respectivement. Trois tests supplémentaires
+couvrent 57 lignes, 40 branches et neuf fonctions sur neuf en V8.
+
+Le compilateur complet crexpbon reste à migrer pour 21 consommateurs
+directs. La carte compte 173 cibles, 160 consommateurs et 316 couples.
+G0 reste à 432 fichiers, 94 conversions hors production. Les 1 063
+originaux restent intacts. Reprendre le compilateur par familles de bonus,
+puis les suites concernées. Conserver les contraintes de publication.
+
+Le rejeu public 53222112056 sur `3375ecb71` confirme les six variantes
+du recrutement. Le rapport global échoue pour les 179 autres variantes
+dont les preuves sont antérieures. Requalifier sur le lot complet avant
+publication. Aucun navigateur local. Le correctif des noms accessibles
+doit être publié avant de convertir ce fichier sur la branche principale.
+
+TypeScript strict des outils et des tests, lint, format, signaux, inventaire,
+génération et commentaires validés. Un seul essai DeepSeek demandé sur
+les quatre paramètres du recrutement après réussite du parcours corrigé.
+Vérifier le reçu existant sans renvoi, puis la copie OpenCode. Aucune
+reprise des grandes vagues. Aucun changement de workflow ou de registre.
+
 ## 2 janvier 2027 — P08, réparation du témoin de recrutement G2
 
 Le rejeu public 53221447697 a validé le commandant et échoué sur le

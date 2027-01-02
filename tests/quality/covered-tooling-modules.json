@@ -41,6 +41,7 @@
   "scripts/era-bridge/compatibility/erm-tokens.mjs",
   "scripts/era-bridge/compatibility/inventory.mjs",
   "scripts/era-bridge/creature-animations.mjs",
+  "scripts/era-bridge/creatures/experience-table.mjs",
   "scripts/era-bridge/def-frame.mjs",
   "scripts/era-bridge/erm-options.mjs",
   "scripts/era-bridge/erm.mjs",
