@@ -1,3 +1,4 @@
+import { MAP_FIXTURES } from './node-map-fixtures.mts'
 import { RUNTIME_FIXTURES } from './node-runtime-fixtures.mts'
 import { PROGRESSION_FIXTURES } from './node-progression-fixtures.mts'
 import { CAMPAIGN_FIXTURES } from './node-campaign-fixtures.mts'
@@ -243,6 +244,7 @@ const FIXTURES = {
   ...RUNTIME_FIXTURES,
   ...CAMPAIGN_FIXTURES,
   ...CONTENT_FIXTURES,
+  ...MAP_FIXTURES,
   ...PROGRESSION_FIXTURES,
   hostedClaim: z.looseObject({ code: z.string(), claimId: z.string() }),
   hostedGames: z

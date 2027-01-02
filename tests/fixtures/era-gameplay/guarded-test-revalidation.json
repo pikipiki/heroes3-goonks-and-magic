@@ -150,5 +150,26 @@
       "strict.deepEqual": 18,
       "strict.throws": 7
     }
+  },
+  "tests/era-map-extra-dwellings.test.mjs": {
+    "sourceSha256": "7804186293758d6f548ac6871fae74f19bf5100b1b78c72289a53bdd537cfb85",
+    "targetSha256": "a4f16d3ff63f91fc280503b68efa8fd1ae32ec7983b45a7183b81abf55b6dc57",
+    "tests": 2,
+    "assertions": {
+      "strict.equal": 240,
+      "strict.default": 15,
+      "strict.deepEqual": 16,
+      "strict.match": 72
+    }
+  },
+  "tests/era-map-fortless.test.mjs": {
+    "sourceSha256": "726f455457c661d00fb75333a991651975098c8709fd3354b57dd284f448a792",
+    "targetSha256": "4be7c197cb751a2142405699a04cc048c2ac960b5536a8bb101e5bf2d3094be3",
+    "tests": 2,
+    "assertions": {
+      "strict.equal": 82,
+      "strict.default": 125,
+      "strict.deepEqual": 49
+    }
   }
 }

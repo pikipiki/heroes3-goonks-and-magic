@@ -40,12 +40,67 @@ export function campaignReadLayout(
   return ordered.replace(CHECKSUM, GUARDED_CHECKSUM)
 }
 
+const MAP_CONTROLS = new Map([
+  [
+    'tests/era-map-extra-dwellings.test.mts',
+    {
+      digest:
+        '7804186293758d6f548ac6871fae74f19bf5100b1b78c72289a53bdd537cfb85',
+      start: 51,
+      count: 7,
+      call: 'checkSaveControls(proof)',
+      loop: 45,
+    },
+  ],
+  [
+    'tests/era-map-fortless.test.mts',
+    {
+      digest:
+        '726f455457c661d00fb75333a991651975098c8709fd3354b57dd284f448a792',
+      start: 30,
+      count: 6,
+      call: 'checkFortControls(p)',
+      loop: undefined,
+    },
+  ],
+])
+const INDEX_STEP = 'i++)'
+
+function mapLayout(source: string, target: string, candidate: string): string {
+  const controls = MAP_CONTROLS.get(target)
+  if (!controls || !candidate.includes(controls.call)) {
+    return source
+  }
+
+  const digest = createHash('sha256').update(source).digest('hex')
+  if (digest !== controls.digest) {
+    return source
+  }
+
+  const { start, count, call, loop } = controls
+  const lines = source.split('\n').map((line, index) => {
+    if (index !== loop) {
+      return line
+    }
+
+    return line.replace(INDEX_STEP, INDEX_STEP + '{') + '}'
+  })
+
+  const body = lines.splice(start, count, call + ';')
+  const parameter = call.replace('(p)', '(proof)')
+  const statements = body.map((line) => line.replaceAll(/\bp\./gu, 'proof.'))
+  lines.push('function ' + parameter + ' {', ...statements, '}')
+
+  return lines.join('\n')
+}
+
 export function guardedSourceLayout(
   initial: string,
   target: string,
   after: string,
 ): string {
-  const named = namedOrderDraft(initial, target, after)
+  const scenarios = mapLayout(initial, target, after)
+  const named = namedOrderDraft(scenarios, target, after)
   const probe = nativeProbeLayout(named, target, after)
   const response = httpResponseLayout(probe, target, after)
 

@@ -4,6 +4,35 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, demeures et villes sans fort
+
+Le lot atteint 96 conversions reconnues depuis 394fa3f15. G0 dénombre
+430 fichiers restants, dont 336 tests, 50 outils, 34 sources et 10 prototypes.
+Les 1 063 originaux protégés sont intacts. Deux suites passent en TypeScript
+avec un schéma partagé et une extraction de contrôles de sauvegarde
+déterminée par les empreintes exactes des sources. Les originaux de test
+sont archivés en texte pour contrôler les écarts. Aucun seuil modifié.
+
+Les quatre tests Node passent avant et après. Les deux versions exécutent
+les mêmes 343 et 256 assertions dans le même ordre, puis 348 et 261
+avec les deux preuves ajoutées au registre de revalidation des tests.
+Les 13 contrôles Vitest Node passent, y compris les mutations de résultats,
+l’omission ou la répétition des appels et le saut d’un test. TypeScript
+strict, lint, format, signaux statiques, commentaires et inventaire passent.
+
+Le pilote de démarrage 7fe5c2680 reste séparé jusqu’à publication de ses
+prérequis. Une seule réponse DeepSeek a résolu les quatre diagnostics,
+puis une annotation locale du rejet de promesse a débloqué ESLint.
+OpenCode a appliqué le résultat. Les tâches hosting-entry 53232338715
+et 53232439990 passent avec huit captures et 111 assertions par version.
+Seul l’ordre des réponses CSS varie. Les bilans globaux restent rouges
+pour les variantes non rejouées. Ne pas fusionner la branche de mesure.
+Ne pas renvoyer le fichier. Les grandes vagues restent suspendues.
+
+Reprendre les huit autres suites de cartes avec les contrats communs et
+réserver DeepSeek aux candidats presque terminés. Regrouper les ports
+avant qualification et publication. Aucun test navigateur sur le Mac.
+
 ## 2 janvier 2027 — P08 et P09, catalogue de sorts et témoins de cartes
 
 Le lecteur SPTRAITS et les 81 lignes de référence passent en TypeScript.

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 
 import { scenarioLayout } from './migration-scenarios.mts'
@@ -62,6 +63,53 @@ test.each([
         layout.replaceAll('toBe(', 'not.toBe('),
         target,
       ),
+    ).toBeDefined()
+  },
+)
+
+const MAP_SUITES = [
+  [
+    'extra-dwellings',
+    'checkSaveControls(proof)',
+    'old.active, false',
+    'old.active, true',
+  ],
+  [
+    'fortless',
+    'checkFortControls(p)',
+    'old.futureVersion, 927',
+    'old.futureVersion, 926',
+  ],
+]
+
+test.each(MAP_SUITES)(
+  'preserves save assertions and scenario order for %s',
+  (name, call, expected, changed) => {
+    const filename = 'era-map-' + name + '.test.mts'
+    const target = 'tests/' + filename
+    const source = new URL(
+      './fixtures/original-map-' + name + '.txt',
+      import.meta.url,
+    )
+    const output = new URL('../' + filename, import.meta.url)
+    const original = readFileSync(source, 'utf8')
+    const migrated = readFileSync(output, 'utf8')
+    const altered = migrated.replace(expected, changed)
+    const skipped = migrated.replace('test(', 'test.skip(')
+    const missing = migrated.replace(call, '')
+    const duplicate = migrated.replace(call, call + ';' + call)
+
+    expect(
+      guardedMigrationDifference(original, migrated, target),
+    ).toBeUndefined()
+    expect(
+      guardedMigrationDifference(original + ' ', migrated, target),
+    ).toBeDefined()
+    expect(guardedMigrationDifference(original, altered, target)).toBeDefined()
+    expect(guardedMigrationDifference(original, skipped, target)).toBeDefined()
+    expect(guardedMigrationDifference(original, missing, target)).toBeDefined()
+    expect(
+      guardedMigrationDifference(original, duplicate, target),
     ).toBeDefined()
   },
 )

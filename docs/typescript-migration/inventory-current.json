@@ -29220,5 +29220,44 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Les 81 lignes de la source synthétique sont identiques à celles du test JavaScript initial."
+  },
+  "tests/era-map-extra-dwellings.test.mts": {
+    "role": "active_test",
+    "owner": "native",
+    "javascriptPredecessor": "tests/era-map-extra-dwellings.test.mjs",
+    "evidence": "Deux cas Node avec sonde C++ et 343 assertions avant ajout des références. Contrôle du scénario extrait sur la source exacte.",
+    "guardedReplay": {
+      "originalSha256": "7804186293758d6f548ac6871fae74f19bf5100b1b78c72289a53bdd537cfb85",
+      "candidateSha256": "a4f16d3ff63f91fc280503b68efa8fd1ae32ec7983b45a7183b81abf55b6dc57",
+      "tests": 2,
+      "assertionTraceSha256": "9381fc153986fb581702d9872496b80e2f0c821c10d070227bc918b718274995"
+    }
+  },
+  "tests/era-map-fortless.test.mts": {
+    "role": "active_test",
+    "owner": "native",
+    "javascriptPredecessor": "tests/era-map-fortless.test.mjs",
+    "evidence": "Deux cas Node avec sonde C++ et 256 assertions avant ajout des références. Contrôle du scénario extrait sur la source exacte.",
+    "guardedReplay": {
+      "originalSha256": "726f455457c661d00fb75333a991651975098c8709fd3354b57dd284f448a792",
+      "candidateSha256": "4be7c197cb751a2142405699a04cc048c2ac960b5536a8bb101e5bf2d3094be3",
+      "tests": 2,
+      "assertionTraceSha256": "6ba1359d411152ac5cc54ecb0d899ecf93f23b741c3c1ae38f0e96a6c377d123"
+    }
+  },
+  "tests/quality/node-map-fixtures.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Contrats des rapports natifs des demeures et des villes sans fort."
+  },
+  "tests/era-map-extra-dwellings.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-map-extra-dwellings.test.mts."
+  },
+  "tests/era-map-fortless.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-map-fortless.test.mts."
   }
 }

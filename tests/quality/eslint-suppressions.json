@@ -2248,12 +2248,12 @@
       "count": 6
     }
   },
-  "tests/era-map-extra-dwellings.test.mjs": {
+  "tests/era-map-extra-dwellings.test.mts": {
     "id-length": {
       "count": 5
     }
   },
-  "tests/era-map-fortless.test.mjs": {
+  "tests/era-map-fortless.test.mts": {
     "id-length": {
       "count": 12
     }

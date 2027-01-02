@@ -1,0 +1,147 @@
+import { z } from 'zod'
+
+const BUILD = z.looseObject({ exitCode: z.number() })
+const FRAGMENT = z.object({ text: z.string(), sha256: z.string() })
+const REPORT = z.looseObject({
+  passed: z.boolean(),
+  errors: z.array(z.unknown()),
+  engineSha256: z.string(),
+})
+const REJECTION = z.object({
+  futureVersion: z.number(),
+  readerVersion: z.number(),
+  rejectedBeforeScriptExecution: z.boolean(),
+})
+const MAP_PROOF = z.looseObject({
+  sourceBindings: z.record(z.string(), z.string()),
+  engineSha256: z.string(),
+  oldReaderControl: z.object({
+    scenarios: z.tuple([REJECTION]).rest(z.unknown()),
+  }),
+})
+const STOCK = z.record(z.string(), z.number())
+const DWELLING = z.looseObject({
+  configured: z.boolean(),
+  choice: z.number(),
+  neutralTown: z.boolean(),
+  active: z.boolean(),
+  first: STOCK,
+  restored: STOCK,
+  dayTwo: STOCK,
+  oneCreatureRecruitedBySlider: z.boolean(),
+  exclusions: z.tuple([
+    z.string(),
+    z.string(),
+    z.string(),
+    z.string(),
+    z.string(),
+    z.string(),
+  ]),
+  nativeSaveVersion: z.number(),
+  viewport: z.object({ width: z.number() }),
+  input: z.string(),
+})
+const DWELLINGS = REPORT.extend({
+  programFileSha256: z.string(),
+  scenarios: z.tuple([DWELLING]).rest(DWELLING),
+})
+const PREVIOUS = z.object({
+  legacySixteenChoiceSave: z.boolean(),
+  active: z.boolean(),
+})
+const EXTRA_DWELLINGS = MAP_PROOF.extend({
+  upstreamReference: z.object({ fragments: z.array(FRAGMENT) }),
+  nativeBuild: BUILD.extend({ warMachinesAdmitted: z.boolean() }),
+  linuxSanitizers: BUILD,
+  serialization: z.object({
+    catalogueCounts: z.array(z.number()),
+    previousSaveVersion: z.number(),
+    newSaveVersion: z.number(),
+  }),
+  reports: z
+    .object({
+      touchPortrait: DWELLINGS,
+      desktopMouse: DWELLINGS,
+      touchLandscape: DWELLINGS,
+    })
+    .catchall(DWELLINGS),
+  legacySave: z.object({
+    scenarios: z.tuple([PREVIOUS]).rest(z.unknown()),
+    passed: z.boolean(),
+    errors: z.array(z.unknown()),
+  }),
+  negativeTimingControl: z.object({
+    initialStock: z.number(),
+    expectedStock: z.number(),
+  }),
+  nativeRegressions: z.record(z.string(), REPORT),
+})
+
+const SCREEN = z.looseObject({
+  viewport: z.object({ width: z.number() }),
+  input: z.string(),
+})
+const FORTS = z.object({ ranks: z.array(z.number()) })
+const FORT_CASE = SCREEN.extend({
+  active: z.boolean(),
+  preserve: z.boolean(),
+  firstStock: z.number(),
+  saveVersion: z.number(),
+  ready: FORTS.extend({ types: z.array(z.number()) }),
+  rebuilt: FORTS,
+  restored: FORTS,
+})
+const FORT_RUN = REPORT.extend({
+  scenarios: z.tuple([FORT_CASE]).rest(FORT_CASE),
+})
+const FORT_GEOMETRY = z.object({
+  w: z.number(),
+  h: z.number(),
+  radius: z.string(),
+})
+const FORT_LEGACY = z.object({
+  noRetroactiveFortRemoval: z.boolean(),
+  continuedNextDay: z.boolean(),
+  inputVersion: z.number(),
+  saveVersion: z.number(),
+})
+const FORT_PROOF = MAP_PROOF.extend({
+  nativeBuild: BUILD,
+  upstreamReference: z.object({ sourceFragments: z.array(FRAGMENT) }),
+  linuxSanitizers: BUILD,
+  sourceAudit: z.object({
+    trackedFilesChecked: z.number(),
+    mismatches: z.array(z.unknown()),
+  }),
+  serialization: z.object({ saveVersion: z.number(), choiceCount: z.number() }),
+  programFileSha256: z.string(),
+  reports: z
+    .object({
+      touchPortrait: FORT_RUN,
+      touchLandscape: FORT_RUN,
+      desktopMouse: FORT_RUN,
+    })
+    .catchall(FORT_RUN),
+  legacyConsumer: z.object({
+    scenarios: z.tuple([FORT_LEGACY]).rest(FORT_LEGACY),
+  }),
+  nativeRegressions: z.record(z.string(), REPORT),
+  ui: z.record(
+    z.string(),
+    z.object({
+      passed: z.boolean(),
+      cases: z.array(z.object({ geometry: FORT_GEOMETRY })),
+    }),
+  ),
+  archive: z.object({
+    runtimeFiles: z.array(z.object({ identical: z.boolean() })),
+  }),
+})
+
+export const MAP_FIXTURES = {
+  fortlessProof: FORT_PROOF,
+  extraDwellings: EXTRA_DWELLINGS,
+}
+
+export type ExtraDwellingsProof = z.output<typeof EXTRA_DWELLINGS>
+export type FortlessProof = z.output<typeof FORT_PROOF>
