@@ -58,6 +58,8 @@ export function acceptsReplay(role: string, original: string): boolean {
     original === 'tests/quality/concealment-review.mjs' ||
     original === 'tests/quality/dom-concealment.mjs' ||
     original === 'tests/quality/baseline.mjs' ||
+    original === 'tests/quality/visual/planner.mjs' ||
+    original === 'tests/quality/visual/inspect.mjs' ||
     original === 'tests/quality/visual/queue-store.mjs' ||
     original === 'tests/quality/visual/dependency-map.mjs' ||
     original === 'tests/quality/visual/ci-impact.mjs' ||

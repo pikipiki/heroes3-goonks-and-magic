@@ -2978,7 +2978,7 @@
       "count": 10
     }
   },
-  "tests/quality/visual/inspect.mjs": {
+  "tests/quality/visual/inspect.mts": {
     "testing-library/render-result-naming-convention": {
       "count": 1
     }

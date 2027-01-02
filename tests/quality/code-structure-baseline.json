@@ -885,8 +885,8 @@
   "tests/quality/ui-widgets.dom.test.mts id-length": 1,
   "tests/quality/verify-web-inputs.test.mts func-style": 1,
   "tests/quality/visual-css-impact-edge.test.mts id-denylist": 2,
-  "tests/quality/visual-inspect-contract.test.mts goonk/namedFunctions": 5,
-  "tests/quality/visual-inspect-contract.test.mts id-denylist": 3,
+  "tests/quality/visual-inspect-contract.test.mts goonk/namedFunctions": 4,
+  "tests/quality/visual-inspect-contract.test.mts id-denylist": 1,
   "tests/quality/visual-matrix-shards.test.mts id-length": 1,
   "tests/quality/visual-planner-contract.test.mts goonk/namedFunctions": 5,
   "tests/quality/visual-planner-contract.test.mts id-length": 7,
@@ -1159,5 +1159,10 @@
   "tests/quality/player-journeys-fixtures.mts func-style": 2,
   "tests/quality/player-journeys-fixtures.mts goonk/namedFunctions": 3,
   "tests/quality/player-journeys-fixtures.mts id-length": 5,
-  "tests/quality/player-journeys-fixtures.mts no-restricted-syntax": 1
+  "tests/quality/player-journeys-fixtures.mts no-restricted-syntax": 1,
+  "tests/quality/visual/inspect.mts id-length": 7,
+  "tests/quality/visual/planner.mts id-length": 7,
+  "tests/quality/visual/planner.mts no-restricted-syntax": 1,
+  "tests/quality/visual/planner.mts func-style": 1,
+  "tests/quality/visual/planner.mts id-denylist": 4
 }

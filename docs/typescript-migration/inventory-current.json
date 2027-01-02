@@ -15289,11 +15289,18 @@
     "role": "active_tool",
     "javascriptPredecessor": "tests/quality/visual/duplicates.mjs"
   },
-  "tests/quality/visual/inspect.mjs": {
+  "tests/quality/visual/inspect.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/visual-queue.mjs:10 (import); classification evidence, execution proof separate",
+    "evidence": "Vitest, 3 cas et 20 assertions identiques. Couverture V8 complète.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/visual/inspect.mjs",
+    "guardedReplay": {
+      "originalSha256": "503a839b014d73ab87eb2aac4c180df46802e57d784a449de2087175eb7ef6ee",
+      "candidateSha256": "e71f46ab3ee07196636fde308184460912862cdd8db05a13a12c7b71ae1126bc",
+      "tests": 3,
+      "assertionTraceSha256": "d3c6e85d88f603e4e9b843c43781d4fd020a406d8549c0e929e40a792c14381a"
+    }
   },
   "tests/quality/visual/matrix-plan.mjs": {
     "control": "vitest",
@@ -15314,11 +15321,18 @@
       "assertionTraceSha256": "18c09d470dc79bcc1d5ef531d139166cce3fe2976eafc29607848c915b5acbaf"
     }
   },
-  "tests/quality/visual/planner.mjs": {
+  "tests/quality/visual/planner.mts": {
     "control": "vitest",
-    "evidence": "tests/quality/visual-queue.mjs:11 (import); tests/quality/visual/inspect.mjs:11 (import); classification evidence, execution proof separate",
+    "evidence": "Vitest, 5 cas et 29 assertions identiques. Couverture V8 complète.",
     "owner": "quality",
-    "role": "active_tool"
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/visual/planner.mjs",
+    "guardedReplay": {
+      "originalSha256": "6600dca0661c804a8fbecb9860792a3a050825deeb249d9e60af5006e324c476",
+      "candidateSha256": "f1f66bfd19663bd62aaf45bb3df4c86bd994f9c67fe0afbe1c8f03197e5fb270",
+      "tests": 5,
+      "assertionTraceSha256": "dc85fbc6e902dacb42b09bbc3194656495a58f12a2d8143e9e618e896935b24f"
+    }
   },
   "tests/quality/visual/queue-schema.mts": {
     "role": "active_tool",
@@ -15329,7 +15343,7 @@
   "tests/quality/visual-queue-schema.test.mts": {
     "role": "active_test",
     "owner": "quality",
-    "evidence": "Sept tests de validation, identité des données et gestion des verrous."
+    "evidence": "Huit tests de validation, identité des données et gestion des verrous."
   },
   "tests/quality/visual/queue-store.mts": {
     "control": "vitest",
@@ -29432,6 +29446,17 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "Vitest, neuf cas de contrôle de la réponse HTTP, de son origine et de son usage."
+  },
+  "tests/quality/migration-visual-planning.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "vitest",
+    "evidence": "Vérifie par empreinte et comparaison syntaxique les gardes de planification et de lecture des résultats visuels."
+  },
+  "tests/quality/migration-visual-planning.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Dix tests des preuves de planification et de lecture des résultats visuels."
   },
   "tests/quality/migration-visual-verdict.mts": {
     "role": "active_tool",

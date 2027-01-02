@@ -1,5 +1,12 @@
 import { createHash } from 'node:crypto'
 
+import {
+  PLANNER,
+  INSPECTION,
+  inspectionLayout,
+  plannerLayout,
+} from './migration-visual-planning.mts'
+
 export const VISUAL_REPORT = 'tests/quality/visual/report.mts'
 const DEPENDENCY_MAP = 'tests/quality/visual/dependency-map.mts'
 const MAP_DIGEST =
@@ -92,7 +99,11 @@ export function lockedVisualLayout(target: string): boolean {
 
   const report = known || dependency
 
-  return report || target === IMPACT
+  const inspection = target === IMPACT || target === INSPECTION
+
+  const reports = report || inspection
+
+  return reports || target === PLANNER
 }
 
 function mapLayout(source: string): string {
@@ -182,6 +193,14 @@ export function visualVerdictLayout(source: string, target: string): string {
   }
 
   const digest = createHash('sha256').update(source).digest('hex')
+  if (target === PLANNER) {
+    return plannerLayout(source)
+  }
+
+  if (target === INSPECTION) {
+    return inspectionLayout(source)
+  }
+
   if (target === IMPACT) {
     return digest === IMPACT_DIGEST ? impactLayout(source) : source
   }

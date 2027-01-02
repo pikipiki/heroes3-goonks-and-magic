@@ -31,7 +31,7 @@
   "tests/quality": 132,
   "tests/quality/native-fixtures": 9,
   "tests/quality/qualification": 2,
-  "tests/quality/visual": 3,
+  "tests/quality/visual": 1,
   "tools/migration-harness/child-coverage-merge": 8,
   "tools/migration-harness": 1,
   "work/browser-tests": 670,

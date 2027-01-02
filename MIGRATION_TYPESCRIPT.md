@@ -4,6 +4,29 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, inspection et planification visuelles
+
+34 conversions vérifiées depuis main 6eacc4de6. Restent 352 fichiers dans
+le relais (271 tests, 37 outils, 34 sources et 10 prototypes), 386 sur main.
+Inspection et planification ont conservé leurs traces avant et après
+conversion (3 tests et 20 assertions, puis 5 tests et 29 assertions).
+Le test d’inspection lit la vraie carte des dépendances. Les empreintes
+identifient la version intermédiaire du lecteur de file et son prédécesseur.
+81 tests Node verts, couverture V8 complète des cinq modules ciblés,
+12 fichiers contrôlés en TypeScript strict. Les 1 063 originaux sont intacts.
+
+Pilote hors ligne sur les dix fichiers complexes déjà traités par DeepSeek.
+OpenCode a exécuté deux lectures et une modification en isolation, puis
+refusé une écriture protégée. Les appels provenaient d’un simulateur.
+Sur les neuf propositions fidèles, recopier 30 types à nom identique résout
+34 diagnostics mais en introduit 29. Deux fichiers concentrent ces erreurs.
+Les trois autres modifications réunies réduisent le total de 427 à 421
+sans nouveau diagnostic. Aucun des dix fichiers ne passe tous les contrôles.
+Ne pas intégrer ces essais ni renvoyer les mêmes fichiers. Privilégier les
+contrats des fonctions appelées et les diagnostics précis pour les prochaines
+finitions ciblées. Conserver les grandes vagues suspendues. Regrouper les
+conversions avant précontrôle, qualification et publication sur GitHub.
+
 ## 2 janvier 2027 — P08 et P09, parcours, signaux et pilote sur les corrections
 
 32 conversions depuis main 6eacc4de6. Restent 354 fichiers dans le relais

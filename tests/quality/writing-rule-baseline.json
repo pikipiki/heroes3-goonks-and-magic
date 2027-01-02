@@ -902,5 +902,7 @@
   "tests/quality/browser-signals.mts goonk/constantNames": 4,
   "tests/quality/browser-signals.mts curly": 17,
   "tests/quality/player-journeys-fixtures.mts goonk/constantNames": 5,
-  "tests/quality/player-journeys-fixtures.mts curly": 14
+  "tests/quality/player-journeys-fixtures.mts curly": 14,
+  "tests/quality/visual/inspect.mts curly": 8,
+  "tests/quality/visual/planner.mts curly": 7
 }

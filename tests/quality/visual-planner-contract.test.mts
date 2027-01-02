@@ -56,7 +56,7 @@ vi.mock('./visual/tooling-graph.mts', () => ({
   toolingIndex: hooks.tooling,
 }))
 
-import { loadCompleteMap, planRun, rebuildMap } from './visual/planner.mjs'
+import { loadCompleteMap, planRun, rebuildMap } from './visual/planner.mts'
 
 const directories: string[] = []
 

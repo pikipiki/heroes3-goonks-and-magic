@@ -3,7 +3,12 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, test, vi } from 'vitest'
 
-import { storedQueue } from './visual/queue-schema.mts'
+import {
+  storedQueue,
+  inspectionQueue,
+  readDependencies,
+  readCaptureRecord,
+} from './visual/queue-schema.mts'
 import { lockRun, queuePath, readQueue } from './visual/queue-store.mts'
 
 test('keeps command parameters, context and history on the original queue', () => {
@@ -51,6 +56,26 @@ test('reclaims a stale lock when the process probe throws a string', () => {
     release()
   } finally {
     probe.mockRestore()
+    rmSync(directory, { recursive: true, force: true })
+  }
+})
+
+test('rejects malformed dependencies and job inspection metadata', () => {
+  const directory = mkdtempSync(join(tmpdir(), 'visual-record-'))
+  const file = join(directory, 'deps.json')
+  const status = 'failed'
+  const history = [{ status, seconds: 'invalid' }]
+  const queue = { jobs: [{ id: 'sample', status, history }] }
+
+  try {
+    writeFileSync(file, JSON.stringify({ files: [1], tokens: [] }))
+
+    expect(() => readDependencies(file)).toThrow(
+      'Invalid visual dependency map',
+    )
+    expect(() => readCaptureRecord(file)).toThrow()
+    expect(() => inspectionQueue(storedQueue(queue))).toThrow()
+  } finally {
     rmSync(directory, { recursive: true, force: true })
   }
 })

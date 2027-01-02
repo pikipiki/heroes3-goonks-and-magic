@@ -14,6 +14,7 @@ import {
   readJourneyTitles,
   intactJourneyTitles,
 } from './migration-journey-layout.mts'
+import { inspectionOriginal } from './migration-visual-planning.mts'
 import { scenarioLayout } from './migration-scenarios.mts'
 import {
   acceptsReplay,
@@ -242,7 +243,8 @@ function matchesGuardedReplay(
     : storageCaptureBaseline(rewritten, helper)
   const layout = scenarioLayout(expected, destination, contentHash(expected))
   const prior = guarded.originalSha256
-  const knownOriginal = [contentHash(before), contentHash(rewritten)].includes(
+  const baseline = inspectionOriginal(destination, rewritten)
+  const knownOriginal = [contentHash(before), contentHash(baseline)].includes(
     prior,
   )
   const knownCandidate = guarded.candidateSha256 === contentHash(after)

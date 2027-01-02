@@ -9,10 +9,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, expect, it, vi } from 'vitest'
 
-import type {
-  InspectionFixture,
-  ScreenMap,
-} from './visual-inspect-contract.test.types.mts'
+import type { InspectionFixture } from './visual-inspect-contract.test.types.mts'
 
 const hooks = vi.hoisted(() => ({
   plan: vi.fn(),
@@ -20,22 +17,8 @@ const hooks = vi.hoisted(() => ({
   pixels: vi.fn(),
 }))
 
-vi.mock('./visual/planner.mjs', () => ({ planRun: hooks.plan }))
+vi.mock('./visual/planner.mts', () => ({ planRun: hooks.plan }))
 vi.mock('./visual/workspace.mts', () => ({ cacheRoot: hooks.cache }))
-vi.mock('./visual/dependency-map.mts', () => ({
-  openDependencyMap: (data: ScreenMap) => ({
-    screens: new Map(
-      data.screens.map((entry) => [
-        entry.key,
-        {
-          files: new Set(entry.files),
-          tokens: new Set(entry.tokens),
-          variants: entry.variants,
-        },
-      ]),
-    ),
-  }),
-}))
 vi.mock('./visual/duplicates.mts', () => ({
   definitionDuplicates: () => ['definitions'],
   discardedCaptures: () => ['discarded'],
@@ -44,7 +27,7 @@ vi.mock('./visual/duplicates.mts', () => ({
   repeatedWorkflowSteps: (content: string) => [content],
 }))
 
-import { duplicates, explain, show } from './visual/inspect.mjs'
+import { duplicates, explain, show } from './visual/inspect.mts'
 
 const directories: string[] = []
 
@@ -97,14 +80,12 @@ it('explains changed and unchanged entries and reports dependency metadata only 
   writeFileSync(
     join(baselineDir, 'dependency-map.json'),
     JSON.stringify({
-      screens: [
-        {
-          key: 'alpha/item',
-          files: ['a.css', 'b.js'],
-          tokens: ['item'],
-          variants: 4,
-        },
-      ],
+      version: 1,
+      inventory: { alpha: ['item'] },
+      dictionary: { files: ['a.css', 'b.js'], tokens: ['item'] },
+      screens: {
+        'alpha/item': { files: [0, 1], tokens: [0], variants: 4 },
+      },
     }),
   )
   explain({ positional: ['item'] }, root)
