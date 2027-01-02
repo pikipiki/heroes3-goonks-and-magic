@@ -1,5 +1,13 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, parité des compétences de combat
+
+Mesure isolée des deux scénarios de statistiques et des deux scénarios
+de magie. Les originaux réussissent 28 et 25 assertions dans 53328712559.
+Comparer chaque rapport et la suite des assertions sur le même moteur.
+Ne pas fusionner la branche de diagnostic et ne pas la publier sur Pages.
+Revenir à migration/temoins-p08-270102 pour l’intégration vérifiée.
+
 ## 2 janvier 2027 — P08, parité WoG sur branche isolée
 
 Branche migration/parite-henchmen-270102 réservée aux comparaisons,

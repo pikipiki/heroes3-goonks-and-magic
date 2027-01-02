@@ -4,6 +4,14 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08, parité des compétences de combat
+
+Mesure isolée des deux scénarios de statistiques et des deux scénarios
+de magie. Les originaux réussissent 28 et 25 assertions dans 53328712559.
+Comparer chaque rapport et la suite des assertions sur le même moteur.
+Ne pas fusionner la branche de diagnostic et ne pas la publier sur Pages.
+Revenir à migration/temoins-p08-270102 pour l’intégration vérifiée.
+
 ## 2 janvier 2027 — P08, parité WoG sur branche isolée
 
 Branche migration/parite-henchmen-270102 réservée aux comparaisons,
