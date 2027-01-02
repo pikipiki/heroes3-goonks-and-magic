@@ -948,6 +948,8 @@
       "name": "commander-states",
       "script": "qualify-commander-states",
       "sources": [
+        "work/browser-tests/qualify-commander-states.mts",
+        "work/browser-tests/qualify-town-fixture.mts",
         "work/browser-tests/qualify-commander-fixture.mts",
         "work/browser-tests/qualify-commander-fixture.types.mts",
         "scripts/browser-module-resolution.mts",

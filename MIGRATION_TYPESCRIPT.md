@@ -4,6 +4,21 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08, candidat OpenCode du commandant
+
+Branche isolée depuis 31e736713. Le premier envoi de six annotations
+a résolu les six diagnostics. Application en copie isolée par OpenCode
+puis vérification de fidélité avec gardes, tsc scripts et qualité,
+format, lint indexé et inventaire réussis. L’entrée .mjs est conservée
+par le mécanisme de liens du build. Les 1 063 originaux sont intacts.
+
+Candidat à éprouver, exclu du décompte des 94 conversions du relais.
+Le renommage n’est pas encore reconnu sans la preuve de rejeu des
+gardes. Vérifier sur GitHub Actions les 48 captures et 24 comparaisons
+contre 53225524003 et 53221447697, puis mesurer les assertions des
+deux versions avant d’inscrire la preuve. Aucune publication directe
+ni nouvel envoi de ce fichier. La branche de migration garde 432 fichiers.
+
 ## 2 janvier 2027 — P08 et P09, bonus des banques et des demeures
 
 Les deux suites actives passent par `experience-cohorts.mts` et leurs

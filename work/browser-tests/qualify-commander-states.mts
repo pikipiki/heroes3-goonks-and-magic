@@ -1,3 +1,4 @@
+import { requireFixture } from './qualify-town-fixture.mts'
 import { findBrowserModuleFile } from '../../scripts/browser-module-resolution.mts'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
@@ -16,12 +17,31 @@ import {
   names,
   setup,
 } from './qualify-commander-fixture.mts'
+import type { Browser, Page } from 'playwright-core'
+import type {
+  ScreenViewport,
+  ScreenCaptures,
+} from './qualify-screen-capture.types.mts'
 
 const [workspace, reference, output] = process.argv.slice(2)
-const origin = 'http://localhost'
-const sha = (bytes) => createHash('sha256').update(bytes).digest('hex')
+if (workspace === undefined) {
+  throw new Error('Missing workspace argument')
+}
 
-function fixture(locale) {
+if (reference === undefined) {
+  throw new Error('Missing reference argument')
+}
+
+if (output === undefined) {
+  throw new Error('Missing output argument')
+}
+
+const origin = 'http://localhost'
+
+const sha: (bytes: Uint8Array) => string = (bytes) =>
+  createHash('sha256').update(bytes).digest('hex')
+
+function fixture(locale: string): string {
   return `<!doctype html><html lang="${locale}">
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="/web/mobile.css"><link rel="stylesheet" href="/web/h3-theme.css">
@@ -45,25 +65,37 @@ function fixture(locale) {
   </script>`
 }
 
-async function install(page, source, locale) {
-  const errors = [],
-    calls = []
+async function install(
+  page: Page,
+  source: string,
+  locale: string,
+): Promise<{ errors: string[]; calls: unknown[] }> {
+  const errors: string[] = [],
+    calls: unknown[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.route('**/*', (route) => {
     const request = new URL(route.request().url())
     if (request.origin !== origin) return route.abort()
+
     if (request.pathname === '/fixture')
       return route.fulfill({ contentType: 'text/html', body: fixture(locale) })
+
     if (request.pathname === '/opfs-worker.js')
       return route.fulfill({
         contentType: 'text/javascript',
         body: 'export const opfsList=async()=>({}),opfsUnlink=async()=>{},opfsFlush=async()=>{};',
       })
+
     if (request.pathname === '/engine') {
-      const command = route.request().postDataJSON()
+      const command = requireFixture(
+        route.request().postDataJSON(),
+        'candidate',
+      )
       calls.push(command)
+
       return route.fulfill({ json: { index: command.index } })
     }
+
     const file = resolve(source, '.' + decodeURIComponent(request.pathname))
     const mime = mimes[extname(file)]
     if (
@@ -73,6 +105,7 @@ async function install(page, source, locale) {
       )
     )
       return route.abort()
+
     const servedFile = findBrowserModuleFile(
       source,
       decodeURIComponent(request.pathname.slice(1)),
@@ -81,12 +114,13 @@ async function install(page, source, locale) {
     return route.fulfill({ contentType: mime, path: servedFile })
   })
   await page.goto(origin + '/fixture?mobile=1')
+
   return { errors, calls }
 }
 
-async function capture(page) {
+async function capture(page: Page): Promise<Buffer> {
   await page.mouse.move(8, 100)
-  let previous
+  let previous: Buffer | undefined
   await expect
     .poll(async () => {
       const image = await page.screenshot({
@@ -95,13 +129,23 @@ async function capture(page) {
       })
       const stable = Boolean(previous?.equals(image))
       previous = image
+
       return stable
     })
     .toBe(true)
+  if (previous === undefined) {
+    throw new Error('Missing stable capture')
+  }
+
   return previous
 }
 
-async function observe(browser, viewport, locale, source) {
+async function observe(
+  browser: Browser,
+  viewport: ScreenViewport,
+  locale: string,
+  source: string,
+): Promise<ScreenCaptures> {
   const page = await browser.newPage({
     viewport,
     hasTouch: true,
@@ -110,6 +154,10 @@ async function observe(browser, viewport, locale, source) {
   try {
     const { errors, calls } = await install(page, source, locale)
     const labels = names[locale]
+    if (labels === undefined) {
+      throw new Error('Missing commander locale')
+    }
+
     const tree = page.getByRole('button', { name: labels.tree, exact: true })
     const filter = page.getByRole('combobox', {
       name: labels.filter,
@@ -159,6 +207,7 @@ async function observe(browser, viewport, locale, source) {
     ).toBeEnabled()
     const choice = await capture(page)
     assert.deepEqual(errors, [])
+
     return { all, filtered, choice }
   } finally {
     await page.close()
@@ -175,6 +224,10 @@ for (const [engine, driver] of Object.entries({ chromium, webkit })) {
         const actual = await observe(browser, viewport, locale, workspace)
         for (const [state, pixels] of Object.entries(actual)) {
           const label = `${state}-${engine}-${locale}-${viewport.width}`
+          if (expected[state] === undefined) {
+            throw new Error('Missing expected capture')
+          }
+
           await writeFile(
             join(output, `${label}-expected.png`),
             expected[state],
@@ -201,6 +254,7 @@ for (const [engine, driver] of Object.entries({ chromium, webkit })) {
     await browser.close()
   }
 }
+
 await writeFile(
   join(output, 'comparison.json'),
   JSON.stringify(evidence, null, 2) + '\n',

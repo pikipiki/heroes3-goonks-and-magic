@@ -17372,10 +17372,11 @@
       "assertionTraceSha256": "959b72befb2587a2f0c2fe83428479cc1e92f09eb31462b2d2c644143fbd59e6"
     }
   },
-  "work/browser-tests/qualify-commander-states.mjs": {
-    "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",
+  "work/browser-tests/qualify-commander-states.mts": {
+    "evidence": "Parcours G2 commander-states. Vingt-quatre comparaisons de référence validées avant conversion, vérification du candidat sur GitHub Actions.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/qualify-commander-states.mjs"
   },
   "work/browser-tests/qualify-guild-population.mts": {
     "evidence": "G2 via build:ui, 32 exécutions, 240 assertions Playwright et 34 Node. Les 48 PNG sont identiques avant et après conversion.",
