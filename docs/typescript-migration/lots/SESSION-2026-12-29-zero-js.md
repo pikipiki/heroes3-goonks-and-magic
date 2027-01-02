@@ -1,5 +1,15 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, stabilisation des attributs de Christian
+
+Mesure seulement sur migration/parite-machines-270102. Le premier
+rejeu 53340528705 reproduit les 20 assertions et le rapport, mais la
+connaissance et le mana diffèrent entre les quatre paires de captures.
+Donner aux deux démarrages la même graine 15, sans modifier la
+restauration de la sauvegarde, le jeu, les seuils ou les captures.
+Conserver ce diagnostic hors de main. Reprendre le relais ERA à
+337 fichiers sur la branche de travail.
+
 ## 2 janvier 2027 — P08, comparaison des machines de guerre
 
 Branche migration/parite-machines-270102 réservée au rejeu public,
