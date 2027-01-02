@@ -10,6 +10,7 @@ import {
 } from '../../tests/quality/node_modules/playwright/test.mjs'
 import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mts'
 import { silenceTestAudio } from './silent-audio.mts'
+import { settledCapture } from './settled-capture.mts'
 import { launchForCapture } from './stable-capture.mts'
 
 const [workspace, reference, output] = process.argv.slice(2)
@@ -71,6 +72,7 @@ const contentTypes = {
   '.mjs': 'text/javascript',
   '.js': 'text/javascript',
   '.css': 'text/css',
+  '.svg': 'image/svg+xml',
 }
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex')
 
@@ -103,7 +105,12 @@ async function connect(page, source, locale) {
       path: findBrowserModuleFile(source, pathname.slice(1)),
     })
   })
-  await page.goto(origin + '/fixture')
+  const [emblem] = await Promise.all([
+    page.waitForResponse(origin + '/web/h3-theme/adventure-map.svg'),
+    page.goto(origin + '/fixture'),
+  ])
+  assert.equal(emblem.status(), 200)
+  assert.equal(await emblem.finished(), null)
   return { acknowledge, calls, errors }
 }
 
@@ -121,8 +128,7 @@ async function sample(page, source, locale) {
       exact: true,
     })
     const status = page.getByRole('status')
-    const capture = () =>
-      page.screenshot({ animations: 'disabled', caret: 'hide' })
+    const capture = () => settledCapture(page)
     await expect(section).toHaveAttribute('aria-expanded', 'false')
     await expect(group).toBeHidden()
     const collapsed = await capture()

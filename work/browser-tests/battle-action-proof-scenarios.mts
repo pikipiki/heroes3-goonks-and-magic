@@ -4,6 +4,7 @@ import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mts
 
 import type { Buffer } from 'node:buffer'
 import type { Page } from 'playwright'
+import type { SpellbookState } from '../../src/browser/engine/spellbook-schema.mts'
 import type { BattleActionBridge } from './battle-action-proof-fixture.types.mts'
 
 const moving = {
@@ -85,13 +86,17 @@ export function snapshots(kind: string): object {
         ...base,
         mode: 'spellbook',
         spellbook: {
+          readOnly: false,
           mana: base.heroMana,
+          manaLimit: base.heroMana,
+          combatSpells: true,
+          scrollable: true,
           page: 0,
           pages: 1,
           school: -1,
           inCombat: true,
           spells: [targeted, spell],
-        },
+        } satisfies SpellbookState,
       },
       received: {
         ...base,

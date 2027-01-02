@@ -1141,6 +1141,7 @@
         "work/browser-tests/silent-audio.types.mts",
         "scripts/build-ui-cli.mts",
         "src/browser/required-value.mts",
+        "work/browser-tests/settled-capture.mts",
         "work/browser-tests/stable-capture.mts",
         "work/browser-tests/stable-capture.types.mts"
       ]

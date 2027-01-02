@@ -1,5 +1,26 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08 et P09, stabilisation des trois derniers témoins
+
+Le précontrôle 53263633827 est vert sur cbbe7bd7f. Le rejeu 53264206259
+sur d44eaaa5d a validé les filtres et le bâtisseur. L’examen des captures
+WebKit françaises de largeur 320 montre un écart sur 64 dans chaque suite
+restante. Le menu était capturé pendant le défilement car la recherche
+des dialogues natifs renvoyait une liste vide. Vérifier la présence de
+zones défilantes et leur position finale dans le dialogue MUI. Le témoin
+WoG sert maintenant l’emblème SVG de la carte, attend son chargement et
+contrôle la stabilité des captures. Le seuil reste à zéro pixel.
+
+Le grimoire du témoin de confirmation (53263513888) manquait de quatre
+champs imposés par le schéma. Les données satisfont désormais SpellbookState.
+Vérifications ciblées TypeScript strict et syntaxe réussies. Aucun changement
+du jeu. Rejouer les 41 témoins et le précontrôle sur ce commit. Distinguer
+les preuves dédiées et celles des suites Pages, à actualiser par qualification
+et publication puis à revérifier avec Safari à distance. Les 140 ports
+restent hors main. G0 laisse 386 fichiers actifs et 1 063 originaux intacts.
+Les cinq conversions suivantes sont préparées hors branche. Préserver la
+priorité basse sur le Mac et réserver les navigateurs à GitHub Actions.
+
 ## 2 janvier 2027 — P08 et P09, comparaisons du salon et du bâtisseur
 
 Le précontrôle 53262579549 est vert sur 0163c0da4, couverture comprise.

@@ -105,12 +105,20 @@ async function captureAtAudioEnd(
   )
   await page.mouse.wheel(0, 10000)
   await page.waitForFunction(() => {
-    const areas = [...document.querySelectorAll('dialog[open], dialog[open] *')]
-    return areas
-      .filter((area) => /auto|scroll/u.test(getComputedStyle(area).overflowY))
-      .every(
-        (area) => area.scrollTop + area.clientHeight >= area.scrollHeight - 1,
+    const areas = [
+      ...document.querySelectorAll('[role="dialog"], [role="dialog"] *'),
+    ]
+    const scrollable = areas.filter((area) =>
+      /auto|scroll/u.test(getComputedStyle(area).overflowY),
+    )
+
+    return (
+      scrollable.length > 0 &&
+      scrollable.every(
+        (area) =>
+          Math.abs(area.scrollHeight - area.clientHeight - area.scrollTop) <= 1,
       )
+    )
   })
   await expect(notifications).toBeInViewport()
   return capture()
