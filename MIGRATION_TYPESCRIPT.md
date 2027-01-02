@@ -4,6 +4,19 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08, mesure temporaire des assertions du commandant
+
+Branche de diagnostic uniquement. Ne pas fusionner. Le candidat a7c8a4694
+a réussi le parcours 53227553043 avec 24 comparaisons et 48 captures
+identiques à 53221447697. Le module de mesure vérifie les empreintes des
+deux fichiers puis insère un enregistrement après chacune des 16 instructions
+d’assertion. Vérification statique des deux transformations et restitution
+octet pour octet après retrait des seules sondes. Les deux rejouent les
+mêmes arguments dans des dossiers séparés sur GitHub Actions uniquement.
+Comparer traces, captures et rapports avant d’inscrire une preuve sur la
+branche candidate, sans aucun fichier de diagnostic. G0 de la branche de
+migration inchangé, 432 fichiers restants. Aucun renvoi DeepSeek.
+
 ## 2 janvier 2027 — P08, candidat OpenCode du commandant
 
 Branche isolée depuis 31e736713. Le premier envoi de six annotations

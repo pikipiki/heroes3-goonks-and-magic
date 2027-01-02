@@ -1,3 +1,4 @@
+import '../../tests/quality/commander-measurement.mts'
 import type { CommanderLabels } from './qualify-commander-fixture.types.mts'
 
 export const dimensions = [
