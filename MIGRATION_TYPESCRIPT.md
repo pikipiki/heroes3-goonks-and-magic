@@ -4,6 +4,39 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, lanceur et carte des dépendances visuelles
+
+23 conversions depuis main 6eacc4de6, vérifiées ensemble par le contrôle
+de fidélité. Restent 363 fichiers dans le relais (273 tests, 46 outils,
+34 sources et 10 prototypes), 386 sur main. Inventaire réconcilié,
+1 063 originaux gelés intacts. Pas de publication intermédiaire.
+
+DeepSeek a résolu le dernier diagnostic du lanceur au premier envoi
+après préparation des contrats et des gardes. OpenCode a appliqué la
+proposition en isolation. Le harnais a vérifié le résultat. Les grandes
+vagues restent suspendues après le pilote complexe à 0/10. Ne pas
+renvoyer ces fichiers. La carte a été terminée localement.
+
+Les suites élargies ont révélé un refus des rapports sans liste de tâches.
+La commande explain valide désormais le contexte et les écrans du rapport.
+Le lanceur vérifie toujours la file complète. Un contenu CSS absent garde
+le repli sur tous les écrans dépendants. Les tests de fidélité refusent
+les modifications de commandes, tentatives, verdicts et dépendances.
+
+132 tests Node via Vitest, 362 assertions et 100 % V8 sur six modules.
+Parité par cas avec les 19 tests et 56 assertions du lanceur et les 59
+tests et 201 assertions de la carte, suites partiellement communes.
+Rejeu natif du lanceur avec les 20 assertions et le journal identiques.
+TypeScript strict ciblé sur 19 fichiers. Aucun navigateur local.
+La déstructuration des options en début de fonction respecte la limite
+de 80 lignes et un témoin contrôle que les mêmes options sont lues.
+Prochaine cible admissible pour DeepSeek, dom-concealment et ses deux
+consommateurs. Quatre outils visuels sont à terminer localement.
+Le cinquième, matrix-plan.mjs, est importé dans qualify-lot.yml ligne
+1346. Le laisser en attente sans modifier ce workflow.
+Réserver DeepSeek aux annotations restantes sur les fichiers admissibles.
+Grouper la qualification et Pages, puis vérifier Safari sur GitHub Actions.
+
 ## 2 janvier 2027 — P08 et P09, file visuelle et reprise après incident
 
 Le relais compte 21 conversions depuis main 6eacc4de6, toutes vérifiées

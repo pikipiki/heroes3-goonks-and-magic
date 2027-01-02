@@ -12,7 +12,7 @@ import { planRun, rebuildMap } from './visual/planner.mjs'
 import { cacheRoot, git, prepareReference } from './visual/workspace.mjs'
 import { readQueue, requeue, writeQueue } from './visual/queue-store.mts'
 import { writeReport } from './visual/report.mts'
-import { runQueue } from './visual/runner.mjs'
+import { runQueue } from './visual/runner.mts'
 
 const root = fileURLToPath(new URL('../..', import.meta.url))
 const runsDir = join(cacheRoot(), 'runs')

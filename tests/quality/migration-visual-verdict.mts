@@ -1,6 +1,26 @@
 import { createHash } from 'node:crypto'
 
 export const VISUAL_REPORT = 'tests/quality/visual/report.mts'
+const DEPENDENCY_MAP = 'tests/quality/visual/dependency-map.mts'
+const MAP_DIGEST =
+  '278f511fe415dd3b70cfad3496f3443b7adbd5de1cf1a5d6dec4e50288f80e1d'
+const IMAGE_GUARD = [
+  'const IMAGE_FIELDS = z.tuple([',
+  "z.string(), z.enum(['chromium', 'webkit']),",
+  "z.string(), z.enum(['fr', 'en']), z.string(),",
+  '])',
+  '',
+].join('\n')
+const RUNNER = 'tests/quality/visual/runner.mts'
+const RUNNER_DIGEST =
+  '9df9071544ff1e6ffb62df0246b6a89f28d9fd84c8471ebd40f9c050a931b582'
+const RUNNER_IMPORT =
+  "import { completedAttempt, comparisonReport, failureStack, runnerQueue } from './runner-schema.mts'"
+const COMPARISON_READ = [
+  'JSON.parse(',
+  "      readFileSync(job.comparison, 'utf8'),",
+  '    )',
+].join('\n')
 const QUEUE_STORE = 'tests/quality/visual/queue-store.mts'
 const QUEUE_DIGEST =
   '4c41e9f55e9b473483388b46c458dc44894296c96adcfe721b78b2bcd8192f9a'
@@ -34,7 +54,67 @@ const VERDICT_FUNCTION = [
 export function lockedVisualLayout(target: string): boolean {
   const visual = target === VISUAL_REPORT || target === PIXEL_TEST
 
-  return visual || target === QUEUE_STORE
+  const execution = target === QUEUE_STORE || target === RUNNER
+
+  const known = visual || execution
+
+  return known || target === DEPENDENCY_MAP
+}
+
+function mapLayout(source: string): string {
+  const validated = source.replace(
+    'export const visualPath',
+    IMAGE_GUARD + 'export const visualPath',
+  )
+  const parsed = validated.replace(
+    'width] = match',
+    'width] = IMAGE_FIELDS.parse(match)',
+  )
+  const index = parsed.replace(
+    'return indexes[kind].get(value)',
+    "return required(indexes[kind].get(value), 'dictionary index')",
+  )
+  const files = index.replace(
+    'map.dictionary.files[index]',
+    "required(map.dictionary.files[index], 'file')",
+  )
+  const tokens = files.replace(
+    'map.dictionary.tokens[index]',
+    "required(map.dictionary.tokens[index], 'token')",
+  )
+
+  const options = tokens.replace(
+    'analyzeImpact({ map, changes, inventory, tooling }) {',
+    'analyzeImpact(options) {\n  const { map, changes, inventory, tooling } = options\n',
+  )
+
+  return "import { z } from 'zod'\n" + REQUIRED_IMPORT + options
+}
+
+function runnerLayout(source: string): string {
+  const declaration = 'export function classifyFailure'
+  const imports = source.replace(
+    declaration,
+    RUNNER_IMPORT + '\n' + declaration,
+  )
+  const queue = imports.replaceAll(
+    'readQueue(runDir)',
+    'runnerQueue(readQueue(runDir))',
+  )
+  const comparison = queue.replace(
+    COMPARISON_READ,
+    'comparisonReport(' + COMPARISON_READ + ')',
+  )
+  const failed = comparison.replace('error.stack', 'failureStack(error)')
+  const history = failed.replace(
+    'job.history.push(entry)',
+    'job.history.push(completedAttempt(entry))',
+  )
+
+  return history.replace(
+    'Date.now() - startedAt',
+    'Date.now() - startedAt.valueOf()',
+  )
 }
 
 function queueLayout(source: string): string {
@@ -68,6 +148,14 @@ export function visualVerdictLayout(source: string, target: string): string {
   }
 
   const digest = createHash('sha256').update(source).digest('hex')
+  if (target === DEPENDENCY_MAP) {
+    return digest === MAP_DIGEST ? mapLayout(source) : source
+  }
+
+  if (target === RUNNER) {
+    return digest === RUNNER_DIGEST ? runnerLayout(source) : source
+  }
+
   if (target === QUEUE_STORE) {
     return digest === QUEUE_DIGEST ? queueLayout(source) : source
   }

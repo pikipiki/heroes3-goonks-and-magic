@@ -242,10 +242,14 @@ function itemMayMatch(item: StyleEntry, tokens: ReadonlySet<string>): boolean {
 }
 
 export function stylesheetImpact(
-  before: string,
-  after: string,
+  before: string | null | undefined,
+  after: string | undefined,
   dependents: ScreenDependencies,
 ): StyleImpact | null {
+  if (typeof before !== 'string' || typeof after !== 'string') {
+    return null
+  }
+
   let changed
   try {
     changed = changedItems(flattenStylesheet(before), flattenStylesheet(after))

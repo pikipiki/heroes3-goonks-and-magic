@@ -106,3 +106,72 @@ test.each([
   expect(changed).not.toBe(CHECKED)
   expect(guardedMigrationDifference(QUEUE, changed, QUEUE_TARGET)).toBeDefined()
 })
+
+const RUNNER_TARGET = 'tests/quality/visual/runner.mts'
+const RUNNER = readFileSync(
+  new URL('./fixtures/visual-runner-9df90715.txt', import.meta.url),
+  'utf8',
+)
+const SCHEDULED = visualVerdictLayout(RUNNER, RUNNER_TARGET)
+
+test('checks only the recorded runner and reads elapsed milliseconds from the same date', () => {
+  const other = RUNNER.replace('Date.now()', '0')
+
+  expect(visualVerdictLayout(other, RUNNER_TARGET)).toBe(other)
+  expect(SCHEDULED).toContain('Date.now() - startedAt.valueOf()')
+  expect(
+    guardedMigrationDifference(RUNNER, SCHEDULED, RUNNER_TARGET),
+  ).toBeUndefined()
+})
+
+test.each([
+  ['startedAt.valueOf()', 'Date.now()'],
+  ['maxAttempts = 3', 'maxAttempts = 4'],
+  ['job.attempts < maxAttempts', 'true'],
+  ['outcome.code === 0', 'true'],
+  ['runner-schema.mts', 'other.mts'],
+  ['runnerQueue(readQueue(runDir))', 'readQueue(runDir)'],
+  ['completedAttempt(entry)', 'entry'],
+  ['failureStack(error)', "''"],
+  ['changedPixels ?', 'false ?'],
+])('rejects an altered run expression %s', (original, replacement) => {
+  const changed = SCHEDULED.replace(original, replacement)
+
+  expect(changed).not.toBe(SCHEDULED)
+  expect(
+    guardedMigrationDifference(RUNNER, changed, RUNNER_TARGET),
+  ).toBeDefined()
+})
+
+const MAP_TARGET = 'tests/quality/visual/dependency-map.mts'
+const ORIGINAL_MAP = readFileSync(
+  new URL('./fixtures/visual-map-278f511f.txt', import.meta.url),
+  'utf8',
+)
+const CHECKED_MAP = visualVerdictLayout(ORIGINAL_MAP, MAP_TARGET)
+
+test('only accepts the recorded dependency map and its dictionary checks', () => {
+  const other = ORIGINAL_MAP.replace('version: 1', 'version: 2')
+
+  expect(visualVerdictLayout(other, MAP_TARGET)).toBe(other)
+  expect(
+    guardedMigrationDifference(ORIGINAL_MAP, CHECKED_MAP, MAP_TARGET),
+  ).toBeUndefined()
+})
+
+test.each([
+  ['IMAGE_FIELDS.parse(match)', 'match'],
+  ['map.dictionary.files[index]', 'map.dictionary.files[0]'],
+  ['map.dictionary.tokens[index]', 'map.dictionary.tokens[0]'],
+  ['reasons.length < 6', 'reasons.length < 1'],
+  ['result.full = true', 'result.full = false'],
+  ['!relocated', 'relocated'],
+  ['tooling } = options', 'tooling } = {}'],
+])('rejects altered dependency tracking %s', (original, replacement) => {
+  const changed = CHECKED_MAP.replace(original, replacement)
+
+  expect(changed).not.toBe(CHECKED_MAP)
+  expect(
+    guardedMigrationDifference(ORIGINAL_MAP, changed, MAP_TARGET),
+  ).toBeDefined()
+})

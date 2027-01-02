@@ -9,7 +9,7 @@ import {
   analyzeImpact,
   buildDependencyMap,
   openDependencyMap,
-} from './dependency-map.mjs'
+} from './dependency-map.mts'
 import {
   engines,
   languages,

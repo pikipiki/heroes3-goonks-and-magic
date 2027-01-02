@@ -2988,7 +2988,7 @@
       "count": 1
     }
   },
-  "tests/quality/visual/runner.mjs": {
+  "tests/quality/visual/runner.mts": {
     "goonk/no-fixed-test-wait": {
       "count": 1
     }

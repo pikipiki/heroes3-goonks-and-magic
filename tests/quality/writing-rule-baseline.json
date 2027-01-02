@@ -885,5 +885,9 @@
   "tests/quality/compare-storybook.mts curly": 6,
   "tests/quality/visual/report.mts curly": 8,
   "tests/quality/visual/queue-store.mts goonk/constantNames": 1,
-  "tests/quality/visual/queue-store.mts curly": 2
+  "tests/quality/visual/queue-store.mts curly": 2,
+  "tests/quality/visual/runner.mts curly": 10,
+  "tests/quality/visual/runner.mts goonk/constantNames": 1,
+  "tests/quality/visual/dependency-map.mts goonk/constantNames": 3,
+  "tests/quality/visual/dependency-map.mts curly": 10
 }

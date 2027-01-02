@@ -106,5 +106,5 @@ export function captureEnvironment(options: {
   destination: string
   label: string
   captureSource: string
-  dependencyDir?: string
+  dependencyDir?: string | undefined
 }): NodeJS.ProcessEnv

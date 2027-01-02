@@ -30,6 +30,8 @@ export function acceptsReplay(role: string, original: string): boolean {
     original === 'tests/quality/check-format.mjs' ||
     original === 'tests/quality/baseline.mjs' ||
     original === 'tests/quality/visual/queue-store.mjs' ||
+    original === 'tests/quality/visual/dependency-map.mjs' ||
+    original === 'tests/quality/visual/runner.mjs' ||
     original === 'tests/quality/visual/report.mjs' ||
     original === 'tests/quality/visual/pixel-tolerance.mjs' ||
     original === 'tests/quality/visual/css-impact.mjs' ||

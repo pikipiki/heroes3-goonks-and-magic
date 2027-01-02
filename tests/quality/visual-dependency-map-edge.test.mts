@@ -4,7 +4,7 @@ import {
   buildDependencyMap,
   openDependencyMap,
   parseImageName,
-} from './visual/dependency-map.mjs'
+} from './visual/dependency-map.mts'
 
 import type { ToolingIndex } from './visual/tooling-graph.mts'
 

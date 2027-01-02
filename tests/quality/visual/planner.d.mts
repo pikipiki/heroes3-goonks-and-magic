@@ -1,7 +1,7 @@
 import type {
   buildDependencyMap,
   openDependencyMap,
-} from './dependency-map.mjs'
+} from './dependency-map.mts'
 import type { VisualJob } from './report.mts'
 import type { resolveBase } from './workspace.mjs'
 

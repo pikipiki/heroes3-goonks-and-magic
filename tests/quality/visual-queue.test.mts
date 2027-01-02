@@ -12,7 +12,7 @@ import {
 } from './visual/queue-store.mts'
 import { analyzeRun } from './visual/report.mts'
 import { screensToCapture } from './visual/ci-impact.mjs'
-import { classifyFailure } from './visual/runner.mjs'
+import { classifyFailure } from './visual/runner.mts'
 import { screenGroups } from './visual/matrix-plan.mjs'
 import { repeatedWorkflowSteps } from './visual/duplicates.mts'
 

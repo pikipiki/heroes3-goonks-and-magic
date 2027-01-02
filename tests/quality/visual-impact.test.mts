@@ -10,7 +10,7 @@ import {
   analyzeImpact,
   buildDependencyMap,
   openDependencyMap,
-} from './visual/dependency-map.mjs'
+} from './visual/dependency-map.mts'
 import { classifyTooling } from './visual/tooling-graph.mts'
 
 import type { ToolingIndex } from './visual/tooling-graph.d.mts'

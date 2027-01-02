@@ -1,7 +1,15 @@
+import { readFileSync } from 'node:fs'
 import { z } from 'zod'
 
 import type { JobQueue } from './queue-store.types.mts'
 
+const IMPACT_REPORT = z.object({
+  context: z.object({ baselineDir: z.string() }),
+  impact: z.object({
+    screens: z.record(z.string(), z.array(z.string())),
+    skipped: z.array(z.string()),
+  }),
+})
 const HISTORY_ENTRY = z.object({
   status: z.string(),
   endedAt: z.string().optional(),
@@ -18,6 +26,12 @@ const QUEUE = z.object({
   jobs: z.array(QUEUE_JOB),
   updatedAt: z.string().optional(),
 })
+
+export function readImpactReport(path: string): z.infer<typeof IMPACT_REPORT> {
+  const report: unknown = JSON.parse(readFileSync(path, 'utf8'))
+
+  return IMPACT_REPORT.parse(report)
+}
 
 function isJobQueue(value: unknown): value is JobQueue {
   return QUEUE.safeParse(value).success

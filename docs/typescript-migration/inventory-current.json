@@ -15215,11 +15215,23 @@
       "assertionTraceSha256": "2e0ecb50355fd136caa77058082f614e3411375dadf0789342a20dc4cee8a02d"
     }
   },
-  "tests/quality/visual/dependency-map.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/compare-screen-matrix.mjs:12 (import); tests/quality/visual-impact.test.mjs:13 (import); classification evidence, execution proof separate",
+  "tests/quality/visual-map-validation.test.mts": {
+    "role": "active_test",
     "owner": "quality",
-    "role": "active_tool"
+    "evidence": "Deux cas pour les feuilles de style absentes et les indices de la carte."
+  },
+  "tests/quality/visual/dependency-map.mts": {
+    "control": "vitest",
+    "evidence": "Vitest, 59 cas et 201 assertions identiques. Couverture V8 complète.",
+    "owner": "quality",
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/visual/dependency-map.mjs",
+    "guardedReplay": {
+      "originalSha256": "278f511fe415dd3b70cfad3496f3443b7adbd5de1cf1a5d6dec4e50288f80e1d",
+      "candidateSha256": "d9df9ab034c5d137dd97bd51d4eeaa5c0b160a34215e26462314b3f7a2c20e51",
+      "tests": 59,
+      "assertionTraceSha256": "96eecb42aa9193210bb6c62e5b551f3a63f4764c5014f49e9666495a594bc35e"
+    }
   },
   "tests/quality/visual/duplicates.mts": {
     "control": "vitest",
@@ -15296,11 +15308,29 @@
       "assertionTraceSha256": "4d77e513715b8c32e6e1bbcb7e0d7dae15e3ab2ddddc3496be6390b7812b1999"
     }
   },
-  "tests/quality/visual/runner.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/visual-queue.mjs:15 (import); tests/quality/visual-queue.test.mjs:15 (import); classification evidence, execution proof separate",
+  "tests/quality/visual/runner-schema.mts": {
+    "role": "active_tool",
     "owner": "quality",
-    "role": "active_tool"
+    "control": "vitest",
+    "evidence": "Validation du contexte des commandes et des rapports de comparaison. Couverture V8 complète."
+  },
+  "tests/quality/visual-runner-schema.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Neuf tests des commandes, captures et rapports de comparaison."
+  },
+  "tests/quality/visual/runner.mts": {
+    "control": "vitest",
+    "evidence": "Vitest, 19 cas et 56 assertions identiques. Rejeu du contrat de reprise, 20 assertions identiques.",
+    "owner": "quality",
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/visual/runner.mjs",
+    "guardedReplay": {
+      "originalSha256": "9df9071544ff1e6ffb62df0246b6a89f28d9fd84c8471ebd40f9c050a931b582",
+      "candidateSha256": "b91f6deee1a3262391505535fc55d1a64d7de82dbb1576a0380857e07e41dd1b",
+      "tests": 19,
+      "assertionTraceSha256": "6fab2799a258f3da4cec2e93c36402c4d7fe1ace6acabd17acd6053a1bd0e3f4"
+    }
   },
   "tests/quality/visual/tooling-graph.mts": {
     "role": "active_tool",
@@ -24551,7 +24581,7 @@
     "guardedReplay": {
       "tests": 9,
       "originalSha256": "773233b56a38790eeb87cdbef2ae93485dd7df17dd928c6d91688a5866403664",
-      "candidateSha256": "f6be30ac7c7c2f79084f29e29afbe7f16a7dfa60ca31d8e6e71d7112a2f9f7ed",
+      "candidateSha256": "deb19f5861c811aa2f3edbad832a1ab60ac5064a6f29992b125a9cadcbb7079f",
       "assertionTraceSha256": "7744215ff4ee6825149e8f2f9bb0436bb295643f8fe1f36e8c071a656066bc13"
     }
   },
@@ -29279,12 +29309,12 @@
     "role": "active_tool",
     "owner": "quality",
     "control": "native",
-    "evidence": "Vérifie les sources du rapport, de la file et du test des pixels par empreinte. Couverture V8 complète."
+    "evidence": "Vérifie les sources du rapport, de la file, du lanceur, de la carte et du test des pixels par empreinte. Couverture V8 complète."
   },
   "tests/quality/migration-visual-verdict.test.mts": {
     "role": "active_test",
     "owner": "quality",
-    "evidence": "Vitest, 21 cas de fidélité des pixels, du verdict, des journaux et de la file."
+    "evidence": "Vitest, 39 cas de fidélité des pixels, du verdict, des journaux, de la file, des commandes et de la carte."
   },
   "tests/quality/migration-named-orders.mts": {
     "role": "active_tool",

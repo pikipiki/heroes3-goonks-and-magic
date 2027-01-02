@@ -2,34 +2,34 @@ import type { ScreenSuites, ToolingIndex } from './tooling-graph.mts'
 
 type CaptureEngine = 'chromium' | 'webkit'
 
-interface ParsedImageName {
+export interface ParsedImageName {
   readonly engine: CaptureEngine
   readonly screen: string
   readonly language: 'fr' | 'en'
   readonly width: number
 }
 
-interface CaptureDependencies {
+export interface CaptureDependencies {
   readonly suite: string
   readonly image: string
   readonly files: Iterable<string>
   readonly tokens: Iterable<string>
 }
 
-interface MapMetadata {
+export interface MapMetadata {
   readonly revision?: string
   readonly sha?: string
   readonly fingerprint?: string
   readonly createdAt?: string
 }
 
-interface ScreenDependencies {
+export interface ScreenDependencies {
   readonly files: ReadonlySet<string>
   readonly tokens: ReadonlySet<string>
   readonly variants: number
 }
 
-interface StoredDependencyMap extends MapMetadata {
+export interface StoredDependencyMap extends MapMetadata {
   readonly version: number
   readonly inventory: ScreenSuites
   readonly dictionary: {
@@ -48,17 +48,20 @@ interface StoredDependencyMap extends MapMetadata {
   >
 }
 
-interface OpenDependencyMap extends Omit<StoredDependencyMap, 'screens'> {
+export interface OpenDependencyMap extends Omit<
+  StoredDependencyMap,
+  'screens'
+> {
   readonly screens: Map<string, ScreenDependencies>
 }
 
-interface VisualChange {
+export interface VisualChange {
   readonly path: string
   readonly before?: string | null
   readonly after?: string | null
 }
 
-interface VisualImpact {
+export interface VisualImpact {
   readonly full: boolean
   readonly fullReasons: readonly string[]
   readonly screens: ReadonlyMap<string, readonly string[]>
@@ -66,21 +69,23 @@ interface VisualImpact {
   readonly neutral: readonly string[]
 }
 
-export const visualPath: RegExp
-
-export function parseImageName(file: string): ParsedImageName | null
-
-export function buildDependencyMap(
-  records: Iterable<CaptureDependencies>,
-  inventory: ScreenSuites,
-  metadata?: MapMetadata,
-): StoredDependencyMap
-
-export function openDependencyMap(map: StoredDependencyMap): OpenDependencyMap
-
-export function analyzeImpact(options: {
+export interface ImpactOptions {
   readonly map: Pick<OpenDependencyMap, 'screens'>
   readonly changes: Iterable<VisualChange>
   readonly inventory: ScreenSuites
   readonly tooling: ToolingIndex
-}): VisualImpact
+}
+
+export interface PendingScreen {
+  files: Set<number>
+  tokens: Set<number>
+  variants: number
+}
+
+export interface MutableImpact {
+  full: boolean
+  fullReasons: string[]
+  screens: Map<string, string[]>
+  ignored: string[]
+  neutral: string[]
+}

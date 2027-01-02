@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { PNG } from 'pngjs'
 import { compareStorybookPixels } from '../storybook-pixels.mts'
 import { visualExitCode } from '../visual-changes.mts'
-import { parseImageName } from './dependency-map.mjs'
+import { parseImageName } from './dependency-map.mts'
 import {
   classifyFailures,
   describeFailure,

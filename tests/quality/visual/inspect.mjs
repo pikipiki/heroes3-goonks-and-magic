@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { openDependencyMap } from './dependency-map.mjs'
+import { openDependencyMap } from './dependency-map.mts'
 import {
   definitionDuplicates,
   discardedCaptures,
@@ -9,13 +9,14 @@ import {
   repeatedWorkflowSteps,
 } from './duplicates.mts'
 import { planRun } from './planner.mjs'
-import { readQueue } from './queue-store.mts'
+import { readImpactReport } from './queue-schema.mts'
+import { queuePath, readQueue } from './queue-store.mts'
 import { cacheRoot } from './workspace.mjs'
 
 export function explain(options, runDir) {
   const target = options.positional[0]
   if (!target) throw new Error('Usage : explain <écran | suite/écran>')
-  const queue = readQueue(runDir)
+  const queue = readImpactReport(queuePath(runDir))
   const keys = Object.keys(queue.impact.screens).concat(queue.impact.skipped)
   const found = keys.filter(
     (key) => key === target || key.endsWith(`/${target}`),
