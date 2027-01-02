@@ -1,5 +1,13 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, mesure des machines de guerre
+
+Branche migration/mesure-machines-270102 à ne pas fusionner. Mesurer
+le test JavaScript initial avec les quatre vues activées. Vérifier les
+six assertions de combat, les quatorze vérifications de disposition et
+les quatre captures avant de proposer le paramètre orientation.
+Revenir à e2121c27c pour la migration. Pas de publication de diagnostic.
+
 ## 2 janvier 2027 — P08, artefacts et progression des classes
 
 Le premier envoi de deux extraits de 265 et 1 502 caractères a suffi.

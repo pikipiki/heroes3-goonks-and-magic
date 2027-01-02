@@ -546,6 +546,12 @@
   },
   "witnesses": [
     {
+      "name": "henchmen-measure-machines",
+      "script": "measure-henchmen",
+      "scope": "machines",
+      "sources": ["work/browser-tests/measure-henchmen.mts"]
+    },
+    {
       "name": "campaign-bonus",
       "script": "qualify-campaign-bonus",
       "sources": [
