@@ -4,6 +4,17 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08, mesure WoG isolée sur GitHub Actions
+
+Branche migration/mesure-henchmen-270102 réservée au diagnostic.
+Ne pas la fusionner ni la publier sur Pages. L’inventaire du relais reste
+à 346 fichiers. Cette branche lance 21 scénarios en cinq groupes sur les
+sources originales. Les résultats restent à récupérer. Pour chaque cas
+vérifier le succès, les erreurs, le nombre et l’ordre des assertions.
+Le compteur a été testé sur trois réussites et une erreur volontaire
+sous Node. Aucun navigateur local et aucun workflow modifié.
+Reprendre sur migration/temoins-p08-270102 pour les contrats et extraits.
+
 ## 2 janvier 2027 — P08, pilote par extraits sur le rejeu Storybook
 
 Le préparateur a ramené les 14 diagnostics à un seul en réutilisant
