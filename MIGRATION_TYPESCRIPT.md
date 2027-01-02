@@ -4,6 +4,31 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08, sauvegardes et récupération des minuteurs
+
+39 conversions reconnues depuis main 6eacc4de6. Restent 347 fichiers
+dans le relais (269 tests, 34 outils, 34 sources et 10 prototypes),
+386 sur main. Les 1 063 originaux gelés sont intacts.
+
+Le test de persistance de 409 lignes utiles après formatage passe à 294.
+Les doubles du stockage, des notifications et du moteur WebAssembly sont
+typés séparément. Le contrôle lie le test à l’empreinte de son module de
+doubles et rejette un changement des valeurs attendues. Les quatre cas de
+rejet des doubles incomplets sont supplémentaires. Les 21 tests et
+63 assertions du fichier initial gardent leur ordre et leurs résultats.
+
+La première conversion de timed-wait conservait une référence forte
+pendant le ramasse-miettes. Le test de récupération l’a détectée.
+Déplacer la lecture de la référence faible et l’appel dans une fonction
+synchrone garde les six tests et quatorze assertions identiques.
+
+Deux passages réussis des 55 cas ciblés, couverture V8 complète des trois
+modules mesurés (doubles, vérification des sections et des auxiliaires).
+TypeScript strict vérifié sur douze fichiers. Aucun navigateur local.
+Conversions locales, sans dépense DeepSeek supplémentaire. Les grandes
+vagues restent fermées. Poursuivre les contrats partagés puis regrouper
+la publication. Aucune modification du serveur ni des workflows.
+
 ## 2 janvier 2027 — P08 et P09, trois règles ESLint et tests Git
 
 37 conversions reconnues depuis main 6eacc4de6. Restent 349 fichiers

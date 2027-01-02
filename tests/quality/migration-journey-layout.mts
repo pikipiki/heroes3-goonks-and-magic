@@ -1,11 +1,24 @@
 import { createHash } from 'node:crypto'
 
+import { STORAGE_TEST } from './migration-test-sections.mts'
+
 export const JOURNEY_FIXTURE = 'tests/quality/player-journeys-fixtures.mts'
 const JOURNEY_TITLES = 'tests/quality/player-journey-titles.mts'
 const INITIAL =
   '0451121f038ad366129694fcc421967f934a1a07fe044bf698e2eb686496280d'
 const EXTRACTED =
   '06c53fcdf5089869de24f5c484f22f2ffb6feff4ca94e24d9a127d022c0206ac'
+const HELPERS = new Map([
+  [JOURNEY_FIXTURE, { file: JOURNEY_TITLES, digest: EXTRACTED }],
+  [
+    STORAGE_TEST,
+    {
+      file: 'tests/quality/runtime-persistence-fixture.mts',
+      digest:
+        '91ddeebbcacef02751d4588481c93e7196d84acc0d75ba36be8710d73e2cb7d0',
+    },
+  ],
+])
 const GUARDS = [
   "import {required} from '../../src/browser/required-value.mts'",
   "import {z} from 'zod'",
@@ -14,29 +27,31 @@ const GUARDS = [
   'export const states',
 ].join('\n')
 
-export function readJourneyTitles(
+export function readFixtureHelper(
   destination: string,
   added: ReadonlyMap<string, string>,
   read: (path: string) => string,
 ): string | undefined {
-  if (destination !== JOURNEY_FIXTURE || added.get(JOURNEY_TITLES) !== 'A') {
+  const contract = HELPERS.get(destination)
+  if (!contract || added.get(contract.file) !== 'A') {
     return undefined
   }
 
-  return read(JOURNEY_TITLES)
+  return read(contract.file)
 }
 
-export function intactJourneyTitles(
+export function intactFixtureHelper(
   destination: string,
   helper: string | undefined,
 ): boolean {
-  if (destination !== JOURNEY_FIXTURE) {
+  const contract = HELPERS.get(destination)
+  if (!contract) {
     return true
   }
 
   return (
     helper !== undefined &&
-    createHash('sha256').update(helper).digest('hex') === EXTRACTED
+    createHash('sha256').update(helper).digest('hex') === contract.digest
   )
 }
 

@@ -3,7 +3,7 @@ import {
   lockedImportScanner,
 } from './migration-import-scanner.mts'
 import { lockedRule, ruleLayout } from './migration-eslint-rules.mts'
-import { testSections } from './migration-test-sections.mts'
+import { LOCKED_TESTS, testSections } from './migration-test-sections.mts'
 import {
   concealmentLayout,
   lockedConcealment,
@@ -305,6 +305,7 @@ export function guardedSourceLayout(
 export function lockedLayout(target: string): boolean {
   return (
     lockedImportScanner(target) ||
+    LOCKED_TESTS.has(target) ||
     lockedRule(target) ||
     lockedConcealment(target) ||
     lockedVisualLayout(target) ||

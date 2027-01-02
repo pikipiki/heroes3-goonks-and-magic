@@ -6631,7 +6631,7 @@
   },
   "src/browser/runtime-scheduling.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/runtime-persistence.test.mjs",
+    "evidence": "tests/quality/runtime-persistence.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -6865,7 +6865,7 @@
   },
   "src/browser/timed-wait.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/timed-wait.test.mjs",
+    "evidence": "tests/quality/timed-wait.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -14557,10 +14557,28 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/runtime-persistence.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+  "tests/quality/runtime-persistence-fixture.mts": {
+    "role": "active_tool",
     "owner": "quality",
-    "role": "active_test"
+    "control": "vitest",
+    "evidence": "Doubles de stockage et moteur WebAssembly des tests de sauvegarde."
+  },
+  "tests/quality/runtime-persistence-fixture.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Quatre cas de rejet des doubles incomplets."
+  },
+  "tests/quality/runtime-persistence.test.mts": {
+    "evidence": "Vitest, 21 cas et 63 assertions identiques. Couverture V8 complète du module de doubles.",
+    "owner": "quality",
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/runtime-persistence.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "414045b0c0358fabc6b5a0f4362825d6816aa9e7215651e0c20d753abe5f2dd6",
+      "candidateSha256": "e911dd85c48f407f994163df7eed77d50409f7d7b1e9ba64b058f79c5bd47b9e",
+      "tests": 21,
+      "assertionTraceSha256": "122265db9a31d533874313c1778305b9247e00989e6d1e0984189ae279d2c91f"
+    }
   },
   "tests/quality/saved-games.dom.test.mts": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -14873,10 +14891,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/timed-wait.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+  "tests/quality/timed-wait.test.mts": {
+    "evidence": "Vitest, 6 cas et 14 assertions identiques, y compris les références faibles et les annulations.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/timed-wait.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "e58e52d9ceaf7a4ad4842bfb9e473fef6910b4afd9be3730ed18a86ae8e3dd77",
+      "candidateSha256": "5a7a022d1901f8a5a0524df013cdbfef63bc92b232ae963e73cd94a9bd5f9a75",
+      "tests": 6,
+      "assertionTraceSha256": "978e37a151f3fee04bbb77ab94c81680c0bca64f1e38b6af71d97ed944adb99b"
+    }
   },
   "tests/quality/touch-choice.dom.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project dom, exact include/exclude; execution proof separate",

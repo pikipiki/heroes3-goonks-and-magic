@@ -11,8 +11,8 @@ import {
 } from './check-erased-module.mts'
 import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
 import {
-  readJourneyTitles,
-  intactJourneyTitles,
+  readFixtureHelper,
+  intactFixtureHelper,
 } from './migration-journey-layout.mts'
 import { inspectionOriginal } from './migration-visual-planning.mts'
 import { scenarioLayout } from './migration-scenarios.mts'
@@ -188,7 +188,7 @@ export function verifiedMigrationRenames(
 
     const helper =
       readStorageCaptures(destination, paths, readCandidate) ??
-      readJourneyTitles(destination, paths, readCandidate)
+      readFixtureHelper(destination, paths, readCandidate)
     candidates.set(destination, { original, before, helper, after, guarded })
   }
 
@@ -228,7 +228,7 @@ function matchesGuardedReplay(
   destination: string,
   helper: string | undefined,
 ): boolean {
-  if (!intactJourneyTitles(destination, helper)) {
+  if (!intactFixtureHelper(destination, helper)) {
     return false
   }
 

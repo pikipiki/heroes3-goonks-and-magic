@@ -2,10 +2,10 @@ import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 
 import {
-  intactJourneyTitles,
+  intactFixtureHelper,
   JOURNEY_FIXTURE,
   journeyFixtureLayout,
-  readJourneyTitles,
+  readFixtureHelper,
 } from './migration-journey-layout.mts'
 import { guardedMigrationDifference } from './migration-narrowing-guards.mts'
 import { activeTestTitles } from './player-journey-titles.mts'
@@ -32,18 +32,18 @@ test('requires both the exact original and the verified title reader', () => {
   expect(journeyFixtureLayout(ORIGINAL, 'elsewhere')).toBe(ORIGINAL)
   expect(journeyFixtureLayout(changed, JOURNEY_FIXTURE)).toBe(changed)
   expect(LAYOUT).not.toBe(ORIGINAL)
-  expect(readJourneyTitles('elsewhere', added, readTitleHelper)).toBeUndefined()
+  expect(readFixtureHelper('elsewhere', added, readTitleHelper)).toBeUndefined()
   expect(
-    readJourneyTitles(JOURNEY_FIXTURE, new Map(), readTitleHelper),
+    readFixtureHelper(JOURNEY_FIXTURE, new Map(), readTitleHelper),
   ).toBeUndefined()
-  expect(readJourneyTitles(JOURNEY_FIXTURE, added, readTitleHelper)).toBe(
+  expect(readFixtureHelper(JOURNEY_FIXTURE, added, readTitleHelper)).toBe(
     TITLES,
   )
-  expect(intactJourneyTitles('elsewhere', undefined)).toBe(true)
-  expect(intactJourneyTitles(JOURNEY_FIXTURE, undefined)).toBe(false)
-  expect(intactJourneyTitles(JOURNEY_FIXTURE, TITLES)).toBe(true)
+  expect(intactFixtureHelper('elsewhere', undefined)).toBe(true)
+  expect(intactFixtureHelper(JOURNEY_FIXTURE, undefined)).toBe(false)
+  expect(intactFixtureHelper(JOURNEY_FIXTURE, TITLES)).toBe(true)
   expect(
-    intactJourneyTitles(JOURNEY_FIXTURE, TITLES.replace('skipIf', 'ignored')),
+    intactFixtureHelper(JOURNEY_FIXTURE, TITLES.replace('skipIf', 'ignored')),
   ).toBe(false)
   expect(
     guardedMigrationDifference(ORIGINAL, LAYOUT, JOURNEY_FIXTURE),
@@ -94,4 +94,25 @@ test.each([
   const actual = activeTestTitles(source)
 
   expect([...actual]).toEqual(expected)
+})
+
+test('requires the exact storage fixture when persistence tests are moved', () => {
+  const target = 'tests/quality/runtime-persistence.test.mts'
+  const fixture = 'tests/quality/runtime-persistence-fixture.mts'
+  const text = readFileSync(
+    new URL('./runtime-persistence-fixture.mts', import.meta.url),
+    'utf8',
+  )
+  const added = new Map([[fixture, 'A']])
+
+  function read(path: string): string {
+    return path === fixture ? text : 'unexpected'
+  }
+
+  expect(readFixtureHelper(target, added, read)).toBe(text)
+  expect(intactFixtureHelper(target, text)).toBe(true)
+  expect(intactFixtureHelper(target, undefined)).toBe(false)
+  expect(intactFixtureHelper(target, text.replace('5, 6, 7', '5, 7, 7'))).toBe(
+    false,
+  )
 })

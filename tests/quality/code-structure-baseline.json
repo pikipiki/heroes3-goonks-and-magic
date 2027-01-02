@@ -1170,5 +1170,8 @@
   "tests/quality/no-hidden-react-ui.mts goonk/namedFunctions": 6,
   "tests/quality/no-hidden-react-ui.mts func-style": 3,
   "tests/quality/no-fixed-test-wait.mts goonk/namedFunctions": 2,
-  "tests/quality/no-fixed-test-wait.mts func-style": 1
+  "tests/quality/no-fixed-test-wait.mts func-style": 1,
+  "tests/quality/runtime-persistence.test.mts goonk/namedFunctions": 2,
+  "tests/quality/runtime-persistence.test.mts id-length": 1,
+  "tests/quality/timed-wait.test.mts goonk/namedFunctions": 2
 }
