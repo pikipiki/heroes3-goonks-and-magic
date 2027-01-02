@@ -38,6 +38,7 @@ async function assertBackpackLabels(page) {
 }
 
 export async function assertScreenReceipt(page, entry, language) {
+  const { requireDialog } = await import('./matrix-dialogs.mts')
   await assertScreenIdentity(page, entry[0], language)
   if (entry[0] === 'hero-backpack') await assertBackpackLabels(page)
   if (entry[0] === 'campaign-setup-scenario') await assertCampaignClose(page)
@@ -98,7 +99,6 @@ export const matrixViewports = {
 
 // Public model shapes, no saves and no native engine mutations.
 import { selectMatrixCases, stateFor } from './matrix-selection.mts'
-import { requireDialog } from './matrix-dialogs.mts'
 import { adventureCases } from './matrix-adventure.mts'
 import { heroesCases } from './matrix-heroes.mts'
 import { commandsCases } from './matrix-commands.mts'

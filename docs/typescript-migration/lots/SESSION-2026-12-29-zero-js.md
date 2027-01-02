@@ -1,5 +1,26 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08 et P09, bilan des écrans sans installation
+
+Le précontrôle 53267267700 est vert sur 53b242d23. La qualification
+53268535955 a validé 101 tâches dont les parcours hébergés et la
+couverture des 1 388 modules. Le bilan 164972543867 a échoué avant
+de compter les écrans. Le plan importait Zod via matrix-dialogs.mts
+dans une tâche sans installation de paquets. Ne pas publier ce SHA.
+
+Charger le validateur lors de la vérification des dialogues dans
+assertScreenReceipt. Les assertions, schémas et workflows restent
+intacts. Le chargement Node sans dépendances externes reproduisait
+l’échec et passe après correction pour les quatre fonctions du bilan.
+Les neuf tests de sélection et de planification passent sur Node.
+
+Relancer précontrôle et qualification sur le correctif. Les 140 ports
+restent hors main. G0 laisse 386 fichiers actifs et 1 063 originaux
+intacts. Seules les références de couverture de Pages sont autorisées.
+Pour le lot suivant, deux candidats multijoueurs sont déjà envoyés
+après réussite des originaux. Vérifier leurs résultats sans les renvoyer.
+Navigateur exclusivement sur GitHub. Garder la 3D à part.
+
 ## 2 janvier 2027 — P08 et P09, références de lisibilité des témoins
 
 Le rejeu WoG 53266419544 donne 64 comparaisons sans écart, avec
