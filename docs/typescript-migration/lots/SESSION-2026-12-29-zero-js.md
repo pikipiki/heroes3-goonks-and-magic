@@ -1,5 +1,25 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, réparation du témoin de recrutement G2
+
+Le rejeu public 53221447697 a validé le commandant et échoué sur le
+recrutement de la référence avant toute conversion. L’arbre accessible
+indique « Lancier Or 60 » et « Arbalétrier Bois 1 Or 75 ». Les deux
+sélecteurs recherchaient une virgule absente du nom. Ils ciblent désormais
+le nom complet, ressources et prix compris, en français et anglais.
+Les assertions, commandes, captures et délais restent inchangés.
+
+Rejouer town-recruitment sur GitHub Actions public après le push. Aucun
+test navigateur local. Aucun appel DeepSeek. L’original en échec est exclu
+du taux. Garder le correctif distinct de la conversion pour que le contrôle
+de fidélité puisse partir d’une base verte publiée. Le commandant dépasse
+300 lignes après typage et reste de côté. Aucun seuil modifié.
+
+Les positions restent celles du relais 5f40412c7. G0 à 432 fichiers,
+94 conversions hors production et 173 dépendances historiques repérées.
+Poursuivre les contrats partagés et les parcours G2. Les grandes vagues
+restent suspendues.
+
 ## 2 janvier 2027 — P08 et P09, dépendances des créatures et commandes
 
 Les suites de fermeture des dépendances, de conflits des bonus

@@ -69,9 +69,11 @@ export async function observeClassicFort(page, boundary, capture) {
 
 export async function observeFamilies(page, boundary, capture) {
   const first = page.getByRole('button', {
-    name: /^(Pikeman|Lancier|Piquier),/i,
+    name: /^(Pikeman Gold 60|(Lancier|Piquier) Or 60)$/i,
   })
-  const second = page.getByRole('button', { name: /^(Archer|Arbalétrier),/i })
+  const second = page.getByRole('button', {
+    name: /^(Archer Wood 1 Gold 75|Arbalétrier Bois 1 Or 75)$/i,
+  })
   await expect(
     page.getByRole('heading', { name: /^(Castle|Château) infantry$/ }),
   ).toBeVisible()
