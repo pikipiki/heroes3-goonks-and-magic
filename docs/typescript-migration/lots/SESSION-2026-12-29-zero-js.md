@@ -1,5 +1,21 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, préparation des contrôles de disposition
+
+Le contrat de participation réutilise FleetScenario et FleetFrame.
+Le préparateur vérifie l’empreinte du scénario puis conserve le contrôle
+des pixels, les dimensions, les quatre formats et les commandes.
+Tests du préparateur, 31 réussites et couverture totale des 115 lignes,
+52 branches et sept fonctions. La vérification stricte des quatre
+modules de préparation passe. Le candidat temporaire garde une erreur
+de type sur orientation et zéro diagnostic de lint. Le JavaScript de
+production des tests reste inchangé.
+
+Avant toute demande, vérifier les 20 assertions et les quatre captures
+du JavaScript dans 53338311471. Comparer ensuite les deux versions
+sur GitHub Actions. Ne pas publier les branches de diagnostic.
+Le total reste de 339 fichiers sur la branche et 386 sur main.
+
 ## 2 janvier 2027 — P08, artefacts et progression des classes
 
 Le premier envoi de deux extraits de 265 et 1 502 caractères a suffi.

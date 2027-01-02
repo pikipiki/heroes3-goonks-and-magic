@@ -3,6 +3,7 @@ import typescript from 'typescript'
 
 import { orderCodes } from '../../src/browser/engine/order-codes.mts'
 
+import { machineLayout } from './migration-machine-layout.mts'
 import { progressionOrders } from './migration-class-priorities.mts'
 
 import type { Node, NumericLiteral } from 'typescript'
@@ -145,7 +146,12 @@ const PRESENT_TARGET = `({ stackId, count }) => {
 }`
 const PROGRESSION =
   'work/browser-tests/wog-advanced-class-progression-cases.mts'
+const MACHINES = 'work/browser-tests/wog-machine-participation-cases.mts'
 const ORIGINAL_SCENARIOS = new Map([
+  [
+    MACHINES,
+    '8f40e8a314c227fdc22b8df6a02b175d9ff7b7751c97b68b507df59f00bc1eea',
+  ],
   [
     PROGRESSION,
     '887a5bd377f73459d652092540bd7ef2928097783efb6203062c2d17b8afe53a',
@@ -213,6 +219,10 @@ function scenarioOrders(
 
   if (target === PROGRESSION) {
     return progressionOrders(ordered, DIALOG, CONFIRM_DIALOG)
+  }
+
+  if (target === MACHINES) {
+    return machineLayout(ordered)
   }
 
   if (target === ADVANCED) {

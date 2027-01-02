@@ -29614,6 +29614,17 @@
     "owner": "quality",
     "evidence": "Vitest, 54 cas de fidélité des comparaisons, des commandes et de la réutilisation des références."
   },
+  "tests/quality/migration-machine-layout.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "native",
+    "evidence": "Prépare les lectures du canevas et des dimensions des machines sur une source vérifiée par empreinte."
+  },
+  "tests/quality/migration-machine-layout.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vérifie le refus des changements de taille, de seuil, de pixel et de parcours des machines de guerre."
+  },
   "tests/quality/migration-named-orders.mts": {
     "role": "active_tool",
     "owner": "quality",
@@ -29623,7 +29634,7 @@
   "tests/quality/migration-named-orders.test.mts": {
     "role": "active_test",
     "owner": "quality",
-    "evidence": "Vitest, 16 cas de préparation et de fidélité des ordres WoG et des combats rapides."
+    "evidence": "Vitest, 23 cas de préparation et de fidélité des ordres WoG et des combats rapides."
   },
   "work/browser-tests/commander-recruitment-action.mts": {
     "role": "active_test",
