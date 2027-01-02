@@ -2,11 +2,11 @@
 
 ## État du 2 janvier 2027
 
-Les quatorze remplacements font passer de 149 à 135 le nombre de cibles
+Quatorze des quinze remplacements font passer de 149 à 135 le nombre de cibles
 historiques identifiées par chemins littéraux. Les imports calculés examinés ajoutent
-quatre autres cibles. Le contrôle complémentaire des commandes a repéré
-32 cibles supplémentaires. Au total, 158 consommateurs référencent
-171 modules historiques par 314 couples distincts. Deux couples ne concernent que
+trois autres cibles. Le contrôle complémentaire des commandes a repéré
+32 cibles supplémentaires. Au total, 157 consommateurs référencent
+170 modules historiques par 313 couples distincts. Deux couples ne concernent que
 des types. Ces compteurs recoupent les fichiers de G0 et ne s’ajoutent
 pas au nombre de conversions restantes.
 
@@ -20,8 +20,9 @@ utilisent `artifact-policies.mts`. Les suites des créatures
 utilisent `creature-closure.mts` et `creature-upgrades.mts` pour la fermeture
 des dépendances, les conflits des bonus et les améliorations. Les tests des banques et des demeures
 utilisent `experience-cohorts.mts` pour les 23 lignes de bonus et les deux
-en-têtes C++ vérifiés sur l’archive de référence. Les quatorze
-modules d’origine restent dans les archives.
+en-têtes C++ vérifiés sur l’archive de référence. Le test des sons de banques utilise
+`bank-sounds.mts` pour les fichiers SND, avec les huit WAV d’origine.
+Les quinze modules d’origine restent dans les archives.
 
 Le lecteur de la table d’expérience est désormais dans
 `src/scripts/era-bridge/creatures/experience-table.mts`. L’inventaire et
@@ -152,7 +153,6 @@ valeur sont comptés une seule fois.
 | `scripts/era-bridge/objects/legacy-wog-dwellings.mjs` | 1 | `tests/era-bridge-legacy-wog-dwellings.test.mjs` (calculé) |
 | `scripts/era-bridge/objects/mysterious-cave.mjs` | 1 | `tests/era-mysterious-cave.test.mts` |
 | `scripts/era-bridge/objects/native-proof-index.mjs` | 1 | `tests/era-native-proof-index.test.mjs` |
-| `scripts/era-bridge/objects/sound-assets.mjs` | 1 | `tests/era-bank-sound-assets.test.mjs` (calculé) |
 | `scripts/era-bridge/objects/source-dwelling-extra-services.mjs` | 1 | `tests/era-dwelling-extra-services.test.mts` |
 | `scripts/era-bridge/objects/source-dwelling-services.mjs` | 1 | `tests/era-dwelling-closure.test.mjs` |
 | `scripts/era-bridge/objects/source-recruitment-access.mjs` | 1 | `tests/era-source-recruitment-access.test.mjs` |
@@ -254,19 +254,21 @@ valeur sont comptés une seule fois.
 
 ## Imports calculés examinés
 
-Pour les chemins par défaut du dépôt, ces treize expressions ne désignent
+Pour les chemins par défaut du dépôt, ces quatorze expressions ne désignent
 aucun des 1 034 fichiers historiques. Les copies de hosting-bootstrap et
 les entrées web correspondent à des sorties de construction. Les deux
 chargements des tests de couverture lisent le dossier child-coverage-merge
 ou ses copies. Les contrats des outils visuels et des workers chargent
 des utilitaires actifs. Aucun fichier gelé dans work/browser-tests ne
 correspond au suffixe -screen-cases.mjs lu par tooling-graph. Les règles
-de couverture ciblent deux fichiers .mts. Refaire cette analyse en cas
+de couverture ciblent deux fichiers .mts. Le chemin par défaut de TUM_SOUND_MODULE pointe vers
+le lecteur TypeScript. Refaire cette analyse en cas
 de nouvelle cible ou de changement des chemins de chargement.
 
 | Consommateur | Expression |
 | --- | --- |
 | `docs/typescript-migration/evidence/browser-modules/cases/hosting-bootstrap.mts` | `` pathToFileURL(entry).href `` |
+| `tests/era-bank-sound-assets.test.mjs` | `` pathToFileURL(process.env.TUM_SOUND_MODULE\|\|path.join(project,'tests/fixtures/era-gameplay/bank-sounds.mts')) `` |
 | `tests/mithril-resources.test.mjs` | `` pathToFileURL(path.join(project,'web/resources.mjs')) `` |
 | `tests/quality/browser-declarations.test.mjs` | `` join(root, 'web', `${name}.mjs`) `` |
 | `tests/quality/child-verification.test.mts` | `` pathToFileURL(join(TOOLS, script)).href `` |
@@ -282,8 +284,8 @@ de nouvelle cible ou de changement des chemins de chargement.
 
 ## Dépendances transitives des modules historiques
 
-À partir des 171 cibles directes, les imports littéraux entre fichiers
-historiques ajoutent 25 modules au premier niveau puis un au deuxième.
+À partir des 170 cibles directes, les imports littéraux entre fichiers
+historiques ajoutent 26 modules au premier niveau puis un au deuxième.
 Cela donne **197 modules distincts** en incluant les dépendances indirectes.
 Ce total décrit les chemins présents dans les sources. Il ne prouve pas
 que chaque fonction est appelée. Il ne s’ajoute ni au G0 ni aux 1 063
@@ -298,6 +300,7 @@ appartiennent à la fonction de vérification locale de
 arguments sont des conditions. Continuer l’audit des chemins construits
 en dehors des imports, notamment dans les sous-processus.
 
+Le lecteur de sons reste appelé par l’importateur historique des objets.
 Le cache d’expérience, les points de vie des demeures et les améliorations
 restent accessibles indirectement malgré le remplacement de leur import
 direct dans les tests. Réutiliser les contrats stricts quand les parents
@@ -311,6 +314,7 @@ actifs seront migrés. Laisser les liens entre originaux inchangés.
 | 1 | `scripts/era-bridge/creatures/source-xp-cache-bindings.mjs` | `scripts/era-bridge/creatures/source-xp-ledger.mjs` |
 | 1 | `scripts/era-bridge/creatures/source-xp-cache14.mjs` | `scripts/era-bridge/creatures/source-xp-admission.mjs`, `scripts/era-bridge/objects/stage-dwelling-closure.mjs` |
 | 1 | `scripts/era-bridge/creatures/source-xp-jsonc-members.mjs` | `scripts/era-bridge/creatures/source-xp-migration.mjs` |
+| 1 | `scripts/era-bridge/objects/sound-assets.mjs` | `scripts/era-bridge/objects/importer.mjs` |
 | 1 | `scripts/era-bridge/objects/source-dwelling-experience-services.mjs` | `scripts/era-bridge/objects/stage-dwelling-closure.mjs` |
 | 1 | `scripts/era-bridge/objects/source-dwelling-flat-health.mjs` | `scripts/era-bridge/objects/stage-dwelling-closure.mjs` |
 | 1 | `scripts/era-bridge/roster8/def-frame.mjs` | `scripts/era-bridge/objects/stage-dwelling-closure.mjs`, `scripts/era-bridge/objects/stage-six-banks.mjs` |

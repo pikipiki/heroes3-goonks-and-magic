@@ -4,6 +4,33 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, sons et références des tests ERA
+
+Le consommateur actif des sons de banques utilise le lecteur strict
+`bank-sounds.mts`. Les 1 141 entrées de l’archive contrôlée sont identiques
+octet pour octet, tout comme les empreintes. Dix erreurs reproduisent les
+noms, codes, messages et détails d’origine. La classe d’erreur est locale
+à cette fixture. Deux tests et les mêmes 28 assertions passent, dont huit
+WAV comparés aux sources. Contrôles stricts, format, lint, signaux, G0,
+94 renommages et 1 063 originaux vérifiés. Il reste 170 dépendances
+historiques directes et 27 indirectes, dont le lecteur des sons via
+l’importateur des objets. G0 reste à 432 fichiers (338 tests, 50 outils,
+34 sources, 10 prototypes).
+
+Les références de recrutement, créatures primordiales, banques, demeures
+et inventaire passent sans omission sur les données locales vérifiées,
+22 tests et 1 904 assertions. Conserver à part le brouillon des banques
+après trois essais. La mise en bloc de la boucle modifie la structure
+du test. Les deux autres limites rencontrées sont la longueur des
+fonctions et les contrats de résolution d’objets.
+
+Second essai OpenCode sur le commandant, six diagnostics résolus au
+premier envoi. Sur a7c8a4694, le témoin 53227553043 donne les 48 mêmes
+captures et 24 mêmes comparaisons. Vérifier les traces de 53228592387
+avant de consigner le rejeu sur la branche pilote. Ne jamais fusionner
+la branche de mesure. Les deux pilotes restent hors du lot à publier
+jusqu’à intégration de leurs prérequis. Grandes vagues suspendues.
+
 ## 2 janvier 2027 — P08 et P09, bonus des banques et des demeures
 
 Les deux suites actives passent par `experience-cohorts.mts` et leurs

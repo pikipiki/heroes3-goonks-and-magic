@@ -29101,6 +29101,11 @@
     "owner": "quality",
     "evidence": "Contrats des artefacts 238, 253, 259 et 260. Quatre suites Node et 42 assertions identiques aux validateurs archivés."
   },
+  "tests/fixtures/era-gameplay/bank-sounds.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Lecture des archives SND. Les 1 141 entrées, 10 cas invalides, deux tests et 28 assertions reproduisent le lecteur historique."
+  },
   "tests/fixtures/era-gameplay/experience-cohorts.mts": {
     "role": "active_test",
     "owner": "quality",
