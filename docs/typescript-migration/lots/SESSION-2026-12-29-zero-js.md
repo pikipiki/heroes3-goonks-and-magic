@@ -1,5 +1,20 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08 et P09, accès au document des deux salons
+
+Sur d9dcd2fdf, les 981 tests Node du précontrôle 53265077257 ont réussi.
+La tâche suites a été interrompue après deux écarts de scripts de page.
+Les témoins des filtres de scénario et des options WoG utilisent maintenant
+le parent direct du menu comme racine du salon. Dans les deux pages de test,
+ce parent est le corps du document. La vérification de syntaxe passe et
+countPageScripts retrouve trois accès dans chaque fichier, à limites inchangées.
+
+Le menu et le combat stratégique ont réussi dans le rejeu 53265076140.
+Revérifier les témoins et le précontrôle sur cette révision avant qualification.
+Les 140 conversions restent hors main, les cinq suivantes à part.
+G0 conserve 386 fichiers actifs à migrer et 1 063 originaux intacts.
+Tests navigateur exclusivement sur GitHub Actions. Aucun nouvel envoi.
+
 ## 2 janvier 2027 — P08 et P09, stabilisation des trois derniers témoins
 
 Le précontrôle 53263633827 est vert sur cbbe7bd7f. Le rejeu 53264206259

@@ -73,7 +73,7 @@ function fixture(locale, names) {
         throw new Error('Unexpected game order ' + action)
       }
       const menu = document.getElementById('mobile-app')
-      const setup = createLobbySetup({ root: document.body, menu, send, onChange: receive })
+      const setup = createLobbySetup({ root: menu.parentElement, menu, send, onChange: receive })
       function receive() {
         if (!setup.observe(state)) setup.update(state)
       }
