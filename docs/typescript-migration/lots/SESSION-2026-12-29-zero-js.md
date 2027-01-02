@@ -1,5 +1,26 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08 et P09, rapports ERA et fidélité du téléchargement
+
+Le lot sur 394fa3f15 compte 114 conversions reconnues. G0 laisse 412
+fichiers dont 318 tests, 50 outils, 34 sources et 10 prototypes. Les 1 063
+originaux gelés restent intacts. Les deux tests des rapports ERA conservent
+leurs sept assertions. Le JavaScript évalué comme TypeScript comptait 19
+diagnostics de structure, dont 17 transférés et deux résolus.
+
+La référence WebKit du téléchargement initial a réussi sur Actions
+(53238880408, c2eb623cf). Les quatre formats donnent douze comparaisons
+sans écart et 24 images vérifiées. Le contrôle de fidélité impose désormais
+les gardes exactes de ce serveur. Il refuse notamment la substitution de
+la méthode à l’URL. Les 58 tests Vitest ciblés passent avec une couverture
+V8 complète des trois modules de contrôle ciblés. TypeScript strict des
+outils et de la qualité, lint, formatage et signaux statiques passent.
+
+Ne pas renvoyer le pilote du téléchargement. Vérifier le résultat sur une
+branche isolée puis mesurer les assertions uniquement sur Actions. Les
+grandes vagues restent suspendues. Qualification et publication groupées
+restent à faire.
+
 ## 2 janvier 2027 — P08 et P09, contrats des tests ERA
 
 Le lot comprend 113 conversions reconnues depuis 394fa3f15. G0 laisse 413

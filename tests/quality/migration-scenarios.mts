@@ -27,11 +27,35 @@ const SCENARIOS = new Map([
   ],
 ])
 
+const REPORT_TARGET = 'tests/quality/scripts-era-reports-100.test.mts'
+const REPORT_DIGEST =
+  'ec6b9cd62c096018307d8fea81931f1b7a7d4a6689aa6cbeba5cdfe461ff261d'
+const REPORT_START = 78
+const REPORT_LINES = 36
+const SCOPE_START = 184
+const SCOPE_LINES = 48
+
+function reportLayout(source: string): string {
+  const lines = source.split('\n')
+  const scope = lines.splice(SCOPE_START, SCOPE_LINES).slice(1)
+  const files = scope.map((line) => line.replace(/^( +)tmp,$/u, '$1workspace,'))
+  const report = lines.splice(REPORT_START, REPORT_LINES).slice(1)
+  const calls = lines.join('\n').replaceAll('runScope(', 'runScope(tmp, ')
+  const runner = 'async function runReport(args,blockCount=4){'
+  const scopeRunner = 'async function runScope(workspace,args,withShield=true){'
+
+  return [calls, runner, ...report, scopeRunner, ...files, ''].join('\n')
+}
+
 export function scenarioLayout(
   source: string,
   target: string,
   digest: string,
 ): string {
+  if (target === REPORT_TARGET && digest === REPORT_DIGEST) {
+    return reportLayout(source)
+  }
+
   const scenarios = SCENARIOS.get(target)
   if (!scenarios || scenarios.digest !== digest) {
     return source

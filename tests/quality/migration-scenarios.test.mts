@@ -248,3 +248,30 @@ test.each([
     guardedMigrationDifference(original + ' ', migrated, target),
   ).toBeDefined()
 })
+
+test('preserves the ERA report runners and the shield evidence', () => {
+  const target = 'tests/quality/scripts-era-reports-100.test.mts'
+  const original = readFileSync(
+    new URL('./fixtures/reports-ec6b9cd6.txt', import.meta.url),
+    'utf8',
+  )
+  const candidate = readFileSync(
+    new URL('./scripts-era-reports-100.test.mts', import.meta.url),
+    'utf8',
+  )
+  const digest =
+    'ec6b9cd62c096018307d8fea81931f1b7a7d4a6689aa6cbeba5cdfe461ff261d'
+  const layout = scenarioLayout(original, target, digest)
+  const altered = candidate.replace('withShield = true', 'withShield = false')
+  const skipped = candidate.replace(
+    'await runScope(tmp, [srcDir, outPath], false)',
+    '',
+  )
+
+  expect(scenarioLayout(original, target, 'other')).toBe(original)
+  expect(altered).not.toBe(candidate)
+  expect(skipped).not.toBe(candidate)
+  expect(guardedMigrationDifference(layout, candidate, target)).toBeUndefined()
+  expect(guardedMigrationDifference(layout, altered, target)).toBeDefined()
+  expect(guardedMigrationDifference(layout, skipped, target)).toBeDefined()
+})

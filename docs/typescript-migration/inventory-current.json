@@ -14595,10 +14595,17 @@
     "role": "active_test",
     "javascriptPredecessor": "tests/quality/scripts-era-bridge-sulfide-source.test.mjs"
   },
-  "tests/quality/scripts-era-reports-100.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+  "tests/quality/scripts-era-reports-100.test.mts": {
+    "evidence": "Vitest, 2 cas et 7 assertions. Noms et nombres d’assertions identiques par cas avant et après le port.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/scripts-era-reports-100.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "ec6b9cd62c096018307d8fea81931f1b7a7d4a6689aa6cbeba5cdfe461ff261d",
+      "candidateSha256": "b5ed768a21310ff147632a3dd0e76b4d8404ef09f3f14d2c2ed2be795ea9f6cf",
+      "tests": 2,
+      "assertionTraceSha256": "b61abf7a80116228da031d8ddeeb82fda1d7908ec5e84184e7a3d1deddae7bc9"
+    }
   },
   "tests/quality/scripts-media-and-focus-100.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
