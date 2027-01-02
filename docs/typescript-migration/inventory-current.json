@@ -29337,5 +29337,61 @@
     "role": "active_test",
     "owner": "test-fixtures",
     "evidence": "Contrats des rapports natifs des Graals et des vitesses inversées."
+  },
+  "tests/era-map-double-artifacts.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-map-double-artifacts.test.mts."
+  },
+  "tests/era-map-double-artifacts.test.mts": {
+    "role": "active_test",
+    "owner": "native",
+    "javascriptPredecessor": "tests/era-map-double-artifacts.test.mjs",
+    "evidence": "Contrôle Node de la carte avec 265 assertions avant ajout des références. Contrôle du scénario extrait sur la source exacte.",
+    "guardedReplay": {
+      "originalSha256": "5dacc89b8488829681509d0ae788f760a848eb9760ca41360490aa00e2841ae2",
+      "candidateSha256": "3c2bddd200f1f83e6f86a8072320f45e10a8eb8d7ce2d7e81159c01f75ba5b01",
+      "tests": 2,
+      "assertionTraceSha256": "48e2dba8e078aa8186afc5584bae7d9989f02f66c354ba826741aa65ff6e2f0f"
+    }
+  },
+  "tests/era-map-level-artifacts.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-map-level-artifacts.test.mts."
+  },
+  "tests/era-map-level-artifacts.test.mts": {
+    "role": "active_test",
+    "owner": "native",
+    "javascriptPredecessor": "tests/era-map-level-artifacts.test.mjs",
+    "evidence": "Contrôle Node de la carte avec 289 assertions avant ajout des références. Contrôle du scénario extrait sur la source exacte.",
+    "guardedReplay": {
+      "originalSha256": "2f3eb077272908170cf1138f5e6592236d4db7ff3aafd0cc58ab947b7ba4c0ab",
+      "candidateSha256": "1a2b39c9098e52859d7b97d4f795429957d10772382442d9e90b8bb4282741d4",
+      "tests": 2,
+      "assertionTraceSha256": "8b98cfc639f76bff5c75b9a410b52fc26bf59495706f6641faf43c5fe9791192"
+    }
+  },
+  "tests/quality/node-level-artifact-fixtures.mts": {
+    "role": "active_test",
+    "owner": "test-fixtures",
+    "evidence": "Contrats des récompenses de niveau et des règles d’assemblage."
+  },
+  "tests/era-map-grounded-fliers.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-map-grounded-fliers.test.mts."
+  },
+  "tests/era-map-grounded-fliers.test.mts": {
+    "role": "active_test",
+    "owner": "native",
+    "javascriptPredecessor": "tests/era-map-grounded-fliers.test.mjs",
+    "evidence": "Contrôle Node de la carte avec 293 assertions avant ajout des références. Contrôle du scénario extrait sur la source exacte.",
+    "guardedReplay": {
+      "originalSha256": "293fbca27d60f4d2a0f1e47ed8b6f2b763b1c6a43ca19b5b4cbae9e2f7960a7d",
+      "candidateSha256": "33807890bbb029a6e89cbe41f9d3984c323744f4e4d0ab00d72c3497b47386e7",
+      "tests": 1,
+      "assertionTraceSha256": "3f444d9442c72a59f27d21ce997fa265bf2789bab9106502d46454a13db34771"
+    }
   }
 }

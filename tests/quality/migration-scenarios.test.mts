@@ -69,6 +69,24 @@ test.each([
 
 const MAP_SUITES = [
   [
+    'grounded-fliers',
+    'checkFlightControls(proof)',
+    'rejection.futureVersion, 917',
+    'rejection.futureVersion, 918',
+  ],
+  [
+    'double-artifacts',
+    'checkPickupScenarios(p)',
+    'markerAfter, 7',
+    'markerAfter, 8',
+  ],
+  [
+    'level-artifacts',
+    'checkLevelRewards(p)',
+    'legacy.legacyInput, 936',
+    'legacy.legacyInput, 937',
+  ],
+  [
     'grails-native',
     'checkGrailReports(proof, sha)',
     's.firstStock, 14',

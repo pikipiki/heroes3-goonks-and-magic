@@ -201,5 +201,35 @@
       "strict.default": 58,
       "strict.deepEqual": 19
     }
+  },
+  "tests/era-map-double-artifacts.test.mjs": {
+    "sourceSha256": "5dacc89b8488829681509d0ae788f760a848eb9760ca41360490aa00e2841ae2",
+    "targetSha256": "3c2bddd200f1f83e6f86a8072320f45e10a8eb8d7ce2d7e81159c01f75ba5b01",
+    "tests": 2,
+    "assertions": {
+      "strict.equal": 215,
+      "strict.default": 24,
+      "strict.deepEqual": 26
+    }
+  },
+  "tests/era-map-level-artifacts.test.mjs": {
+    "sourceSha256": "2f3eb077272908170cf1138f5e6592236d4db7ff3aafd0cc58ab947b7ba4c0ab",
+    "targetSha256": "1a2b39c9098e52859d7b97d4f795429957d10772382442d9e90b8bb4282741d4",
+    "tests": 2,
+    "assertions": {
+      "strict.equal": 160,
+      "strict.default": 95,
+      "strict.deepEqual": 34
+    }
+  },
+  "tests/era-map-grounded-fliers.test.mjs": {
+    "sourceSha256": "293fbca27d60f4d2a0f1e47ed8b6f2b763b1c6a43ca19b5b4cbae9e2f7960a7d",
+    "targetSha256": "33807890bbb029a6e89cbe41f9d3984c323744f4e4d0ab00d72c3497b47386e7",
+    "tests": 1,
+    "assertions": {
+      "strict.equal": 200,
+      "strict.default": 76,
+      "strict.deepEqual": 17
+    }
   }
 }

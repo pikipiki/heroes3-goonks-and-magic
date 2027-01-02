@@ -1,5 +1,29 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08 et P09, artefacts et vol
+
+Le lot compte 103 conversions reconnues depuis 394fa3f15. G0 laisse
+423 fichiers, dont 329 tests, 50 outils, 34 sources et 10 prototypes.
+Les 1 063 originaux restent intacts. Les doubles artefacts, les récompenses
+de niveau et le vol passent sous contrats partagés. La préparation du vol
+butait sur un nom local déjà présent comme propriété dans la source.
+Un nom libre résout le conflit sans changer le validateur des gardes.
+Aucune grande vague ni publication.
+
+Les cinq tests ont les mêmes 865 appels d’assertion dans chaque version
+avec les trois nouvelles références. Les 22 tests Node de cartes et les
+20 cas Vitest ciblés passent. TypeScript strict, lint, format, signaux
+statiques, commentaires et inventaire vérifiés. Neuf des dix suites
+de cartes sont portées. Les visites mensuelles attendent la publication
+de la modification de leur import JSONC sur ce lot.
+
+L’inventaire de compatibilité passe les neuf cas JavaScript avec les
+sources TUM et 1 075 appels d’assertion avant ajout des références de
+cartes. Les contrats locaux réduisent les diagnostics de 28 à deux.
+Collecter l’unique essai envoyé, sans renvoi. Refaire la comparaison
+des deux versions avec les mêmes références. Préparer le témoin de la
+bannière sur GitHub Actions public. Garder les navigateurs hors du Mac.
+
 ## 2 janvier 2027 — P08 et P09, cent conversions hors main
 
 Le lot sur 394fa3f15 compte 100 conversions reconnues. G0 laisse

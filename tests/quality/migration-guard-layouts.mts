@@ -42,6 +42,39 @@ export function campaignReadLayout(
 
 const MAP_CONTROLS = new Map([
   [
+    'tests/era-map-grounded-fliers.test.mts',
+    {
+      digest:
+        '293fbca27d60f4d2a0f1e47ed8b6f2b763b1c6a43ca19b5b4cbae9e2f7960a7d',
+      start: 36,
+      count: 9,
+      call: 'checkFlightControls(proof)',
+      loop: undefined,
+    },
+  ],
+  [
+    'tests/era-map-level-artifacts.test.mts',
+    {
+      digest:
+        '2f3eb077272908170cf1138f5e6592236d4db7ff3aafd0cc58ab947b7ba4c0ab',
+      start: 19,
+      count: 5,
+      call: 'checkLevelRewards(p)',
+      loop: undefined,
+    },
+  ],
+  [
+    'tests/era-map-double-artifacts.test.mts',
+    {
+      digest:
+        '5dacc89b8488829681509d0ae788f760a848eb9760ca41360490aa00e2841ae2',
+      start: 29,
+      count: 9,
+      call: 'checkPickupScenarios(p)',
+      loop: undefined,
+    },
+  ],
+  [
     'tests/era-map-darkness.test.mts',
     {
       digest:

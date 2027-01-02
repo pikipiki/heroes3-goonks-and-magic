@@ -43,6 +43,41 @@ const COMBAT = BASE.extend({
   nativeRegressions: z.record(z.string(), REPORT),
   mobileUI: z.object({ passed: z.boolean(), cases: z.array(z.unknown()) }),
 })
+const FLYING = SCENARIO.extend({
+  actorKey: z.string(),
+  control: z.string().nullable(),
+  affected: z.boolean(),
+  flying: z.boolean(),
+  actorDamage: z.number(),
+  targetDamage: z.number(),
+  remainingRetaliations: z.number(),
+  nativeSaveVersion: z.number(),
+  abilities: z
+    .object({ 'core:ballista': z.array(z.string()) })
+    .catchall(z.array(z.string())),
+})
+const FLIGHT_REPORT = REPORT.extend({
+  scenarios: z.tuple([FLYING]).rest(FLYING),
+})
+const LEGACY_FLIGHT = z.object({
+  legacySeventeenChoiceSave: z.boolean(),
+  active: z.boolean(),
+  flying: z.boolean(),
+  actorDamage: z.number(),
+})
+const GROUNDED = COMBAT.extend({
+  preGroundedProgramSha256: z.string(),
+  reports: z
+    .object({
+      touchLandscape: FLIGHT_REPORT,
+      touchPortrait: FLIGHT_REPORT,
+      desktopMouse: FLIGHT_REPORT,
+    })
+    .catchall(FLIGHT_REPORT),
+  legacySave: z.object({
+    scenarios: z.tuple([LEGACY_FLIGHT]).rest(z.unknown()),
+  }),
+})
 const SPEED = SCENARIO.extend({
   rawSpeeds: z.tuple([z.number(), z.number(), z.number()]).rest(z.number()),
   message: z.string(),
@@ -121,7 +156,9 @@ const GRAILS = BASE.extend({
 
 export const MAP_SCENARIOS = {
   grails: GRAILS,
+  grounded: GROUNDED,
   inverted: INVERTED,
 }
 export type GrailReportsProof = z.output<typeof GRAILS>
+export type FlightControlsProof = z.output<typeof GROUNDED>
 export type SpeedControlsProof = z.output<typeof INVERTED>

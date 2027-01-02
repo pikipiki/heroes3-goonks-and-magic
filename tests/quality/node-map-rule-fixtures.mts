@@ -8,6 +8,7 @@ const REFERENCE = z.object({
   source: DIGEST,
 })
 const RULES = z.object({
+  enabled: z.boolean(),
   implementedCodes: NUMBERS,
   completeRules: z.boolean(),
   source77CatalogueCodes: NUMBERS,
@@ -150,7 +151,80 @@ const DARKNESS = PROOF.extend({
   }),
 })
 
+const DOUBLE_SOURCE = z.object({
+  source: DIGEST,
+  runtimeOriginalEraValidated: z.boolean(),
+  contract: z.object({
+    minimumArtifactId: z.number(),
+    initialMarker: z.number(),
+    clearOnlyMarker: z.number(),
+    extraCopyOnlyBelowTotal: z.number(),
+    extraCopyDestination: z.string(),
+    counterWornRecords: z.number(),
+    counterBackpackRecords: z.number(),
+    failedPrimaryStillConsumesMarker15: z.boolean(),
+    implicitAssemblyPartsCounted: z.boolean(),
+    independentLocksDoNotExcludeRealRecords: z.boolean(),
+  }),
+})
+const PICKUP = z.looseObject({
+  name: z.string(),
+  before: NUMBERS,
+  after: NUMBERS,
+  markerAfter: z.number(),
+  guardDeclinePreserved: z.boolean(),
+  input: z.string(),
+  viewport: z.object({ width: z.number() }),
+})
+const PICKUPS = REPORT.extend({ scenarios: z.array(PICKUP) })
+const AI_PICKUP = z.object({
+  copies: z.number(),
+  actualAIAdventureTurn: z.boolean(),
+  pendingNativeSaveReload: z.boolean(),
+  globalReversalPreserved: z.boolean(),
+})
+const OLD_PICKUP = z.object({
+  inputVersion: z.number(),
+  saveVersion: z.number(),
+  noRetroactiveDoublePickup: z.boolean(),
+  noRetroactiveMarking: z.boolean(),
+  physicalCopies: z.number(),
+})
+const PICKUP_STATE = z.object({
+  marker: z.number(),
+  copies: z.number(),
+  groundObjects: z.number(),
+})
+const FAILED = z.object({
+  first: PICKUP_STATE,
+  retry: PICKUP_STATE,
+  pendingNativeSaveReload: z.boolean(),
+  independentInventoryCheck: z.boolean(),
+})
+const DOUBLE = PROOF.extend({
+  reports: z
+    .object({
+      touchLandscape: PICKUPS,
+      touchPortrait: PICKUPS,
+      desktopMouse: PICKUPS,
+    })
+    .catchall(PICKUPS),
+  ai: REPORT.extend({ scenarios: z.array(AI_PICKUP) }),
+  legacyConsumer: z.object({
+    scenarios: z.tuple([OLD_PICKUP]).rest(z.unknown()),
+  }),
+  failedPrimary: REPORT.extend({
+    scenarios: z.tuple([FAILED]).rest(z.unknown()),
+  }),
+  radio: PROOF.shape.radio.extend({ passed: z.boolean() }),
+  linuxSanitizers: z.object({
+    tests: z.array(z.object({ exitCode: z.number() })),
+  }),
+})
+
 export const MAP_RULE_FIXTURES = {
+  doubleSource: DOUBLE_SOURCE,
+  doubleProof: DOUBLE,
   mapCatalogue: RULES,
   shootingSource: SHOT_SOURCE,
   shootingProof: SHOOTING,
@@ -159,3 +233,5 @@ export const MAP_RULE_FIXTURES = {
 }
 export type DarknessControlsProof = z.output<typeof DARKNESS>
 export type ShootingControlsProof = z.output<typeof SHOOTING>
+export type PickupProof = z.output<typeof DOUBLE>
+export type Pickup = z.output<typeof PICKUP>
