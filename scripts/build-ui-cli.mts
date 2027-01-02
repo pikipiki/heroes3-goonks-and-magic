@@ -2,6 +2,7 @@ import { lstatSync, readlinkSync, symlinkSync } from 'node:fs'
 import { basename } from 'node:path'
 
 const TYPED_WITNESSES = [
+  'measure-classic-wog',
   'qualify-hosting-mobile',
   'qualify-commander-states',
   'initial-download-fixture',

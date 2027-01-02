@@ -546,6 +546,11 @@
   },
   "witnesses": [
     {
+      "name": "classic-wog-measure",
+      "script": "measure-classic-wog",
+      "sources": ["work/browser-tests/measure-classic-wog.mts"]
+    },
+    {
       "name": "campaign-bonus",
       "script": "qualify-campaign-bonus",
       "sources": [

@@ -4,6 +4,15 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — diagnostic WoG isolé, ne pas fusionner
+
+Branche migration/mesure-classic-270102 réservée aux huit parcours
+JavaScript du scénario classique. Les 114 sites d’assertion répartis dans
+les dépendances ont été recensés avec contrôle de l’arbre syntaxique.
+Vérifier sur GitHub les journaux et les séquences des assertions terminées.
+Revenir à migration/temoins-p08-270102 pour la migration. G0 reste à
+372 fichiers. Aucune publication ni modification de workflow.
+
 ## 2 janvier 2027 — P08 et P09, pilote sur dix fichiers complexes
 
 Aucun port accepté sur dix. Les 372 fichiers du relais et les 386 sur
