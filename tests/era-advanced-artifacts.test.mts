@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { validateAdvancedArtifactPolicy } from '../scripts/era-bridge/artifacts/advanced-runtime.mjs'
+import { validateAdvancedArtifactPolicy } from './fixtures/era-gameplay/artifact-policies.mts'
 test('Source advanced services bind original identities and exact whole operations', () => {
   const valid = {
     schemaVersion: 1,

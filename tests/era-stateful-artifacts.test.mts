@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { validateStatefulArtifactPolicy } from '../scripts/era-bridge/artifacts/stateful-runtime.mjs'
+import { validateStatefulArtifactPolicy } from './fixtures/era-gameplay/artifact-policies.mts'
 test('Stored primary adjustments bind only original264/265 exact contracts', () => {
   const policy = {
     schemaVersion: 1,

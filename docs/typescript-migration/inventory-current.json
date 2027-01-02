@@ -19521,7 +19521,7 @@
     "role": "active_test",
     "owner": "quality",
     "javascriptPredecessor": "tests/era-advanced-artifacts.test.mjs",
-    "evidence": "Typage strict, AST identique après effacement des types et mêmes résultats Node."
+    "evidence": "Typage strict, AST identique après effacement des types et mêmes résultats Node. Import du validateur actif contrôlé séparément par empreinte."
   },
   "tests/era-dwelling-quarter-damage.test.mjs": {
     "role": "removed",
@@ -19543,7 +19543,7 @@
     "role": "active_test",
     "owner": "quality",
     "javascriptPredecessor": "tests/era-interference-artifacts.test.mjs",
-    "evidence": "Typage strict, AST identique après effacement des types et mêmes résultats Node."
+    "evidence": "Typage strict, AST identique après effacement des types et mêmes résultats Node. Import du validateur actif contrôlé séparément par empreinte."
   },
   "tests/era-primordial-moves.test.mjs": {
     "role": "removed",
@@ -19576,7 +19576,7 @@
     "role": "active_test",
     "owner": "quality",
     "javascriptPredecessor": "tests/era-stateful-artifacts.test.mjs",
-    "evidence": "Typage strict, AST identique après effacement des types et mêmes résultats Node."
+    "evidence": "Typage strict, AST identique après effacement des types et mêmes résultats Node. Import du validateur actif contrôlé séparément par empreinte."
   },
   "tests/spell-targeting.test.mjs": {
     "role": "removed",
@@ -29105,5 +29105,38 @@
     "role": "active_test",
     "owner": "quality",
     "evidence": "tests/era-dwelling-flat-health.test.mts, 1 cas et 38 assertions dans le même ordre après substitution du module historique."
+  },
+  "tests/era-original-campaigns.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-original-campaigns.test.mts."
+  },
+  "tests/era-original-campaigns.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Quatre tests Node et mêmes 30 assertions ordonnées. Contrôle du classement des sources et de la corruption du répertoire ZIP.",
+    "javascriptPredecessor": "tests/era-original-campaigns.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "27a469471bf5a7e3b7aa9a07ee80c3fa364cb7544d373670dcd0306d7676809c",
+      "candidateSha256": "ab09d33a37a272599c8233f19618ac2b32973847bc26e3286f75194256da61a9",
+      "tests": 4,
+      "assertionTraceSha256": "18857fe6f04c9060accb6d318b4c3751cf7f5596a578dee54902164cb12ca558"
+    }
+  },
+  "tests/quality/migration-guard-layouts.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "native",
+    "evidence": "Gardes des lectures de campagne sur la seule source référencée. Couverture V8 ciblée complète."
+  },
+  "tests/quality/migration-campaign-read.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vérifie les gardes et rejette les modifications des assertions, des indices et de la mutation du répertoire."
+  },
+  "tests/fixtures/era-gameplay/artifact-policies.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Contrats des artefacts 180, 220, 264, 265 et 269 à 271. Trois suites Node et 24 assertions vérifiées face aux archives."
   }
 }

@@ -2413,7 +2413,7 @@
       "count": 4
     }
   },
-  "tests/era-original-campaigns.test.mjs": {
+  "tests/era-original-campaigns.test.mts": {
     "id-length": {
       "count": 2
     }

@@ -13,6 +13,7 @@ export const LINT_FIXTURE_SOURCES = [
   'migration-narrowing-guards.mts',
   'migration-native-probe.mts',
   'migration-http-response.mts',
+  'migration-guard-layouts.mts',
   'migration-named-orders.mts',
   'migration-scenarios.mts',
   'migration-guard-aliases.mts',

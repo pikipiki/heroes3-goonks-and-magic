@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { validateInterferencePolicy } from '../scripts/era-bridge/artifacts/interference-runtime.mjs'
+import { validateInterferencePolicy } from './fixtures/era-gameplay/artifact-policies.mts'
 import { interferencePower } from '../scripts/era-bridge/artifacts/runtime.mjs'
 test('Only original269/27010percent and27125percent cached battle contracts are accepted', () => {
   const policy = {

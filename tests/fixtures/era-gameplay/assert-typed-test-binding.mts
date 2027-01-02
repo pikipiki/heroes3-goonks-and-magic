@@ -106,24 +106,58 @@ const ARTIFACT_IMPORTS = new Map([
   ],
 ])
 
+const POLICY_VALIDATORS = 'tests/fixtures/era-gameplay/artifact-policies.mts'
+const POLICY_DIGEST =
+  'f92b7f21af3d9300436b8a33c635d23bee589d86b86c06e7455dfd51a23a758e'
+const POLICY_IMPORTS = new Map([
+  [
+    'tests/era-advanced-artifacts.test.mts',
+    {
+      original: '../scripts/era-bridge/artifacts/advanced-runtime.mjs',
+      fingerprint:
+        '7ec910c9af3bbe5cadfb3c5d802190bd45ea8df5beef3c60d49fbb8c660b69a0',
+    },
+  ],
+  [
+    'tests/era-interference-artifacts.test.mts',
+    {
+      original: '../scripts/era-bridge/artifacts/interference-runtime.mjs',
+      fingerprint:
+        'b98072f4ecd7da2eb22eafb0609b62a60219aa54e011765d304aab6b4c622d7a',
+    },
+  ],
+  [
+    'tests/era-stateful-artifacts.test.mts',
+    {
+      original: '../scripts/era-bridge/artifacts/stateful-runtime.mjs',
+      fingerprint:
+        'fd5aaf7f8703f1fff3cd3bb3a76d1cb2a998f46c7b3f1368aca6431751ddb9fe',
+    },
+  ],
+])
+
 function referenceBytes(root: string, target: string): Buffer {
   const bytes = readFileSync(join(root, target))
-  const transition = ARTIFACT_IMPORTS.get(target)
+  const policy = POLICY_IMPORTS.get(target)
+  const transition = policy ?? ARTIFACT_IMPORTS.get(target)
+
   if (transition === undefined) {
     return bytes
   }
 
   const fingerprint = createHash('sha256').update(bytes).digest('hex')
   assert.equal(fingerprint, transition.fingerprint, target)
-  const validators = readFileSync(join(root, ARTIFACT_VALIDATORS))
+
+  const modulePath = policy ? POLICY_VALIDATORS : ARTIFACT_VALIDATORS
+  const expected = policy ? POLICY_DIGEST : ARTIFACT_DIGEST
+  const validators = readFileSync(join(root, modulePath))
   const dependency = createHash('sha256').update(validators).digest('hex')
-  assert.equal(dependency, ARTIFACT_DIGEST, ARTIFACT_VALIDATORS)
+
+  assert.equal(dependency, expected, modulePath)
+
   const previous = bytes
     .toString()
-    .replace(
-      './fixtures/era-gameplay/artifact-bindings.mts',
-      transition.original,
-    )
+    .replace(modulePath.replace(/^tests\//u, './'), transition.original)
 
   return Buffer.from(previous)
 }

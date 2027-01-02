@@ -14,9 +14,7 @@ import {
   unwrappedBranchEdits,
 } from './migration-guard-blocks.mts'
 
-import { httpResponseLayout } from './migration-http-response.mts'
-import { namedOrderDraft } from './migration-named-orders.mts'
-import { nativeProbeLayout } from './migration-native-probe.mts'
+import { guardedSourceLayout } from './migration-guard-layouts.mts'
 import { checksRetryObservation } from './migration-reload-guard.mts'
 import { additionalRequiredGuardEdits } from './migration-required-guard.mts'
 
@@ -257,9 +255,7 @@ export function guardedMigrationDifference(
   after: string,
   target = '',
 ): string | undefined {
-  const named = namedOrderDraft(initial, target, after)
-  const probe = nativeProbeLayout(named, target, after)
-  const before = httpResponseLayout(probe, target, after)
+  const before = guardedSourceLayout(initial, target, after)
   const originalDifference = erasedModuleDifference(before, after)
   if (!originalDifference) {
     return undefined

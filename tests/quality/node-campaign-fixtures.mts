@@ -252,6 +252,7 @@ const MEDIA_IMAGE = z.object({
 })
 
 export const CAMPAIGN_FIXTURES = {
+  campaignReview: z.object({ unsupportedSources: z.array(z.unknown()) }),
   campaignMedia: z.object({ images: z.array(MEDIA_IMAGE) }),
   demolitionProgram: DEMOLITION_PROGRAM,
   structuredProgram: STRUCTURED_PROGRAM,

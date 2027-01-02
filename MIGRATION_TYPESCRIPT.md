@@ -4,6 +4,31 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, campagnes et services des artefacts
+
+G0 compte 432 fichiers (338 tests, 50 outils, 34 sources, 10 prototypes).
+Les 94 conversions depuis `394fa3f15` restent hors production. Les 1 063
+originaux sont intacts. La carte des dépendances historiques recense
+144 modules pour 155 consommateurs et 289 couples après neuf remplacements.
+
+- Campagnes originales, mêmes quatre tests et 30 assertions Node dans le
+  même ordre. Le contrôle de fidélité lie les deux lectures indexées à
+  l’empreinte du test initial. Sept altérations refusées. 49 tests ciblés
+  réussis avec couverture intégrale du module de contrôle des gardes.
+- Trois suites utilisent les services d’artefacts TypeScript, 24 assertions
+  dans le même ordre, 801 comparaisons concordantes et six altérations
+  refusées. Les reçus d’origine restent inchangés.
+- TypeScript strict, lint, format, signaux, inventaire et commentaires
+  validés. Cinq tests Node du hook et 159 tests Vitest Node réussis.
+  Continuer avec les dépendances des créatures et les contrats partagés.
+  Vérifier aussi les chemins des commandes, sous-processus et workflows.
+
+DeepSeek réservé aux fichiers presque finis, grandes vagues suspendues à
+1/20. Aucun nouvel envoi. Recrutement à reprendre après publication du
+correctif d’import. Navigateurs uniquement sur GitHub Actions public.
+Autorisation limitée aux références de couverture dans pages.yml. Aucun
+déploiement du serveur du relais.
+
 ## 2 janvier 2027 — P08 et P09, cache d’expérience et santé des demeures
 
 Étape avant P10, six dépendances historiques remplacées en deux lots.
