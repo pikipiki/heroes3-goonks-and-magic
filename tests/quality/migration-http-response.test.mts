@@ -105,3 +105,83 @@ test.each([
     guardedMigrationDifference(DOWNLOAD_SOURCE, altered, DOWNLOAD),
   ).toBeDefined()
 })
+
+const CACHE_TARGET = 'tests/quality/asset-cache.test.mts'
+const CACHE_SOURCE = readFileSync(
+  new URL('./fixtures/asset-cache-93cd46b8.txt', import.meta.url),
+  'utf8',
+)
+const CACHE_PORT = readFileSync(
+  new URL('./asset-cache.test.mts', import.meta.url),
+  'utf8',
+)
+
+test('checks the exact streamed cache fixture and its original path', () => {
+  expect(
+    guardedMigrationDifference(CACHE_SOURCE, CACHE_PORT, CACHE_TARGET),
+  ).toBeUndefined()
+  expect(
+    guardedMigrationDifference(CACHE_SOURCE + ' ', CACHE_PORT, CACHE_TARGET),
+  ).toBeDefined()
+  expect(
+    guardedMigrationDifference(CACHE_SOURCE, CACHE_PORT, TARGET),
+  ).toBeDefined()
+  expect(httpResponseLayout(CACHE_SOURCE, CACHE_TARGET, CACHE_SOURCE)).toBe(
+    CACHE_SOURCE,
+  )
+})
+
+test.each([
+  ['toBe(100)', 'toBe(0)'],
+  ['throw new Error', 'return new Error'],
+  ['chunks[index++]', 'chunks[0]'],
+  ['arrayBuffer: unexpectedBuffer', 'arrayBuffer: undefined'],
+  ['status: 503', 'status: 200'],
+  ['.rejects.toThrow(message)', '.rejects.toThrow()'],
+  ['map.get(key)', 'map.get("other")'],
+])('rejects cache changes to %s', (operation, replacement) => {
+  const altered = CACHE_PORT.replace(operation, replacement)
+
+  expect(altered).not.toBe(CACHE_PORT)
+  expect(
+    guardedMigrationDifference(CACHE_SOURCE, altered, CACHE_TARGET),
+  ).toBeDefined()
+})
+
+const PACK_TARGET = 'tests/asset-packs.test.mts'
+const PACK_SOURCE = readFileSync(
+  new URL('./fixtures/asset-packs.test.txt', import.meta.url),
+  'utf8',
+)
+const PACK_PORT = readFileSync(
+  new URL('../asset-packs.test.mts', import.meta.url),
+  'utf8',
+)
+
+test('checks the original asset pack and keeps its fallback path intact', () => {
+  expect(
+    guardedMigrationDifference(PACK_SOURCE, PACK_PORT, PACK_TARGET),
+  ).toBeUndefined()
+  expect(
+    guardedMigrationDifference(PACK_SOURCE + ' ', PACK_PORT, PACK_TARGET),
+  ).toBeDefined()
+  expect(httpResponseLayout(PACK_SOURCE, PACK_TARGET, PACK_SOURCE)).toBe(
+    PACK_SOURCE,
+  )
+})
+
+test.each([
+  ['contents.get(f.path)', 'contents.get(f.url)'],
+  ['files[0]', 'files[1]'],
+  ['events.at(-1)', 'events.at(0)'],
+  ["['Mods/bad']", "['Mods/good']"],
+  ['!isIndex(value)', 'isIndex(value)'],
+  ['assert.deepEqual', 'assert.notDeepEqual'],
+])('rejects a pack mutation at %s', (operation, replacement) => {
+  const altered = PACK_PORT.replace(operation, replacement)
+
+  expect(altered).not.toBe(PACK_PORT)
+  expect(
+    guardedMigrationDifference(PACK_SOURCE, altered, PACK_TARGET),
+  ).toBeDefined()
+})

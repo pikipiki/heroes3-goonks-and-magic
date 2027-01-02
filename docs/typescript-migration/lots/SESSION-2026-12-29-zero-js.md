@@ -1,5 +1,24 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08 et P09, cache et paquets de ressources
+
+Sur la base 394fa3f15, 117 conversions sont reconnues. G0 laisse 409
+fichiers actifs dont 315 tests, 50 outils, 34 sources et 10 prototypes.
+Les 1 063 originaux gelés restent intacts.
+
+Le cache conserve trois cas Vitest et 14 assertions par exécution. Les
+paquets conservent deux tests Node et leurs 30 assertions dans le même
+ordre. Le validateur vérifie les empreintes des deux originaux et limite
+les adaptations aux lectures contrôlées et au double de réponse HTTP.
+Les 73 tests ciblés passent avec 100 % de couverture sur les trois
+modules mesurés. TypeScript strict des outils et de la qualité, lint,
+format, signaux statiques, commentaires et modules navigateur passent.
+
+Aucun nouvel envoi ni déploiement. Continuer les contrats partagés,
+examiner les candidats non envoyés avec leur exécution JS de référence
+et conserver les grandes vagues suspendues. Le bilan G2 global reste à
+actualiser avant publication. Réserver les navigateurs à GitHub Actions.
+
 ## 2 janvier 2027 — P08 et P09, téléchargement initial vérifié
 
 Le lot sur 394fa3f15 compte 115 conversions reconnues. G0 laisse 411

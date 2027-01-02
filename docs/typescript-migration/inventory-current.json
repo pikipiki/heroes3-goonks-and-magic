@@ -4147,13 +4147,13 @@
   },
   "src/browser/asset-cache.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/asset-cache.test.mjs",
+    "evidence": "tests/quality/asset-cache.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
   "src/browser/asset-progress.mts": {
     "control": "emitted",
-    "evidence": "tests/quality/asset-cache.test.mjs",
+    "evidence": "tests/quality/asset-cache.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -11555,7 +11555,7 @@
   },
   "src/scripts/asset-packs.mts": {
     "control": "emitted",
-    "evidence": "tests/asset-packs.test.mjs",
+    "evidence": "tests/asset-packs.test.mts",
     "owner": "tooling",
     "role": "active_tool"
   },
@@ -12247,10 +12247,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/asset-cache.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+  "tests/quality/asset-cache.test.mts": {
+    "evidence": "Vitest, 3 cas et 14 assertions. Noms et nombres d’assertions identiques par cas avant et après le port.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/asset-cache.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "93cd46b8b69825d622f6bda0a5882d282e7003a551acfca39cd169895a926405",
+      "candidateSha256": "8df3a03e5d5c16ebfed333786d2649d46059b261e4dceaa863e3bc050f62b371",
+      "tests": 3,
+      "assertionTraceSha256": "830741b150a887ff12aeaa3f32afb0e54b4cd03195954e4631c487d4d1ffd8ce"
+    }
   },
   "tests/quality/audio-recovery.test.mjs": {
     "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
@@ -29581,6 +29588,23 @@
       "candidateSha256": "7a1005d1fbc01cb9025aeee122f7c0f2709c473050ffb8cb339e468117af84f9",
       "tests": 3,
       "assertionTraceSha256": "b5dc7bb4cc45a4694d55d4db5ad146d9d60199ff2817ed3c3e51bf3258502886"
+    }
+  },
+  "tests/asset-packs.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/asset-packs.test.mts."
+  },
+  "tests/asset-packs.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/asset-packs.test.mjs",
+    "evidence": "2 tests Node et 30 appels d’assertion dans le même ordre pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "8e1b063fbc291bcf073a8101a04fe37a0d61010334d3e519693d4f59606ef968",
+      "candidateSha256": "81b12bfa1ed70e6732489f7f6c61fe52f0f23c76b417b78a95a89cc54eb3c129",
+      "tests": 2,
+      "assertionTraceSha256": "e2456cd4b29861d42da1a84992ce1ac56815809144e327974cd1bba6246d63c3"
     }
   }
 }

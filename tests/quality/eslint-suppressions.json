@@ -1570,7 +1570,7 @@
       "count": 38
     }
   },
-  "tests/asset-packs.test.mjs": {
+  "tests/asset-packs.test.mts": {
     "goonk/no-fixed-test-wait": {
       "count": 1
     },

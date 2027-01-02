@@ -1134,5 +1134,8 @@
   "tests/quality/battle-presentation.test.mts id-denylist": 2,
   "tests/quality/recruitment-summary.test.mts goonk/namedFunctions": 2,
   "tests/quality/scripts-era-reports-100.test.mts id-length": 8,
-  "tests/quality/scripts-era-reports-100.test.mts goonk/namedFunctions": 9
+  "tests/quality/scripts-era-reports-100.test.mts goonk/namedFunctions": 9,
+  "tests/quality/asset-cache.test.mts id-length": 5,
+  "tests/quality/asset-cache.test.mts goonk/namedFunctions": 13,
+  "tests/quality/asset-cache.test.mts func-style": 2
 }
