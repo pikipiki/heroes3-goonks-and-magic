@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 import { duplicates, explain, show } from './visual/inspect.mjs'
 import { planRun, rebuildMap } from './visual/planner.mjs'
 import { cacheRoot, git, prepareReference } from './visual/workspace.mjs'
-import { readQueue, requeue, writeQueue } from './visual/queue-store.mjs'
+import { readQueue, requeue, writeQueue } from './visual/queue-store.mts'
 import { writeReport } from './visual/report.mts'
 import { runQueue } from './visual/runner.mjs'
 

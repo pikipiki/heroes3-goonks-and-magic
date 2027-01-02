@@ -8,7 +8,7 @@ import {
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, test, vi } from 'vitest'
-import { lockRun, nextJob, requeue } from './visual/queue-store.mjs'
+import { lockRun, nextJob, requeue } from './visual/queue-store.mts'
 
 type Job = {
   id: string

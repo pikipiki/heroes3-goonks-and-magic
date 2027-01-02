@@ -1141,5 +1141,6 @@
   "tests/quality/battle-siege.test.mts id-length": 1,
   "tests/quality/visual/report.mts id-length": 11,
   "tests/quality/visual/report.mts no-restricted-syntax": 1,
-  "tests/quality/visual-pixel-tolerance.test.mts id-length": 5
+  "tests/quality/visual-pixel-tolerance.test.mts id-length": 5,
+  "tests/quality/visual/queue-store.mts id-length": 9
 }

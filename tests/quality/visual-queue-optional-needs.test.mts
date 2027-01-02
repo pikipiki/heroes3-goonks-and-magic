@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { nextJob, requeue } from './visual/queue-store.mjs'
+import { nextJob, requeue } from './visual/queue-store.mts'
 
 test('selects a pending job whose dependency list is omitted', () => {
   const independent = { id: 'independent', status: 'pending', history: [] }

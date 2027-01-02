@@ -15,7 +15,7 @@ const [workspace] = process.argv.slice(2)
 const load = (name) =>
   import(pathToFileURL(join(workspace, 'tests/quality/visual', name)))
 const { runQueue, classifyFailure } = await load('runner.mjs')
-const { writeQueue } = await load('queue-store.mjs')
+const { writeQueue } = await load('queue-store.mts')
 const requireQuality = createRequire(
   join(workspace, 'tests/quality/package.json'),
 )

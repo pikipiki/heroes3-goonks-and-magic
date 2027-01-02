@@ -9,7 +9,7 @@ import {
   recoverInterrupted,
   requeue,
   writeQueue,
-} from './visual/queue-store.mjs'
+} from './visual/queue-store.mts'
 import { analyzeRun } from './visual/report.mts'
 import { screensToCapture } from './visual/ci-impact.mjs'
 import { classifyFailure } from './visual/runner.mjs'

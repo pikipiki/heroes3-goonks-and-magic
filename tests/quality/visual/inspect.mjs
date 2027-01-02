@@ -9,7 +9,7 @@ import {
   repeatedWorkflowSteps,
 } from './duplicates.mts'
 import { planRun } from './planner.mjs'
-import { readQueue } from './queue-store.mjs'
+import { readQueue } from './queue-store.mts'
 import { cacheRoot } from './workspace.mjs'
 
 export function explain(options, runDir) {

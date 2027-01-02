@@ -19,7 +19,7 @@ import {
   readQueue,
   recoverInterrupted,
   writeQueue,
-} from './queue-store.mjs'
+} from './queue-store.mts'
 import { captureEnvironment } from './matrix-plan.mjs'
 
 export function classifyFailure(log, { signal, missing = [] } = {}) {

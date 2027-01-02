@@ -4,6 +4,38 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, file visuelle et reprise après incident
+
+Le relais compte 21 conversions depuis main 6eacc4de6, toutes vérifiées
+ensemble par le contrôle de fidélité. Restent 365 fichiers dans le relais
+(273 tests, 48 outils, 34 sources, 10 prototypes), 386 sur main.
+Inventaire réconcilié et 1 063 fichiers gelés intacts.
+
+Le stockage de file passe en TypeScript avec les types partagés, le schéma
+Zod de lecture et les sept consommateurs. Le validateur refuse une file
+mal formée et restitue l’objet original avec ses commandes et métadonnées.
+La vérification du processus conserve le cas EPERM. Les seuils de comparaison
+et le fonctionnement du moteur sont inchangés.
+
+Sur Node, les 19 tests existants passent avec les mêmes 56 assertions.
+Le scénario de reprise par processus Node et images synthétiques conserve
+ses 20 assertions et son journal. Sept nouveaux tests portent le total
+des cinq suites à 26 cas. Couverture V8 de 100 % des deux modules
+(71 instructions, 38 branches, 18 fonctions). Les trois suites de fidélité
+passent leurs 62 tests. Le module de contrôle des conversions visuelles
+est couvert à 100 % (35 instructions, 16 branches, 4 fonctions).
+Onze fichiers vérifiés en TypeScript strict. Les diagnostics de style
+hérités ne dépassent pas la référence virtuelle. Aucun navigateur local.
+
+Poursuivre les contrats des tâches de comparaison, notamment le runner
+et la carte des dépendances. Les données lues depuis le disque restent
+à valider à la frontière. Ne pas élargir les types du stockage minimal
+pour inventer des champs de capture. Aucun envoi en attente pour la
+migration. Réserver DeepSeek aux finitions admissibles, sans doublon.
+Les grandes vagues restent suspendues. Les contrôles groupés, la publication
+et le rejeu Safari restent à faire sur le lot finalisé. Voir le relais
+précédent pour le diagnostic global G2. Ne pas déployer le relais Node.
+
 ## 2 janvier 2027 — P08 et P09, rapport visuel et tolérance des pixels
 
 Le relais contient 20 conversions depuis main 6eacc4de6, toutes reconnues

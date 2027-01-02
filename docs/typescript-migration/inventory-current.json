@@ -15259,11 +15259,29 @@
     "owner": "quality",
     "role": "active_tool"
   },
-  "tests/quality/visual/queue-store.mjs": {
-    "control": "vitest",
-    "evidence": "tests/quality/visual-queue.mjs:13 (import); tests/quality/visual-queue.test.mjs:12 (import); classification evidence, execution proof separate",
+  "tests/quality/visual/queue-schema.mts": {
+    "role": "active_tool",
     "owner": "quality",
-    "role": "active_tool"
+    "control": "vitest",
+    "evidence": "Validation de la file de comparaison à la lecture. Couverture V8 complète."
+  },
+  "tests/quality/visual-queue-schema.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Sept tests de validation, identité des données et gestion des verrous."
+  },
+  "tests/quality/visual/queue-store.mts": {
+    "control": "vitest",
+    "evidence": "Vitest, 19 cas et 56 assertions identiques. Rejeu du contrat de reprise, 20 assertions identiques.",
+    "owner": "quality",
+    "role": "active_tool",
+    "javascriptPredecessor": "tests/quality/visual/queue-store.mjs",
+    "guardedReplay": {
+      "originalSha256": "4c41e9f55e9b473483388b46c458dc44894296c96adcfe721b78b2bcd8192f9a",
+      "candidateSha256": "d2463ebc1899f7df9d7ba2325950559572b06469bad3feacbd2fb5f592e5577d",
+      "tests": 19,
+      "assertionTraceSha256": "6fab2799a258f3da4cec2e93c36402c4d7fe1ace6acabd17acd6053a1bd0e3f4"
+    }
   },
   "tests/quality/visual/report.mts": {
     "control": "vitest",
@@ -24533,7 +24551,7 @@
     "guardedReplay": {
       "tests": 9,
       "originalSha256": "773233b56a38790eeb87cdbef2ae93485dd7df17dd928c6d91688a5866403664",
-      "candidateSha256": "82bcecb3f76ebb959e9be1528a5fd7a387e47aa911079d957059015a3a9dc0c4",
+      "candidateSha256": "f6be30ac7c7c2f79084f29e29afbe7f16a7dfa60ca31d8e6e71d7112a2f9f7ed",
       "assertionTraceSha256": "7744215ff4ee6825149e8f2f9bb0436bb295643f8fe1f36e8c071a656066bc13"
     }
   },
@@ -29261,12 +29279,12 @@
     "role": "active_tool",
     "owner": "quality",
     "control": "native",
-    "evidence": "Vérifie les deux sources originales du rapport et du test des pixels par empreinte. Couverture V8 complète."
+    "evidence": "Vérifie les sources du rapport, de la file et du test des pixels par empreinte. Couverture V8 complète."
   },
   "tests/quality/migration-visual-verdict.test.mts": {
     "role": "active_test",
     "owner": "quality",
-    "evidence": "Vitest, 15 cas de fidélité des pixels, du verdict, des journaux et du rapport."
+    "evidence": "Vitest, 21 cas de fidélité des pixels, du verdict, des journaux et de la file."
   },
   "tests/quality/migration-named-orders.mts": {
     "role": "active_tool",

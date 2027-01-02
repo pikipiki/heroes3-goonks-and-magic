@@ -75,3 +75,34 @@ test.each([
     guardedMigrationDifference(PIXELS, changed, PIXEL_TARGET),
   ).toBeDefined()
 })
+
+const QUEUE_TARGET = 'tests/quality/visual/queue-store.mts'
+const QUEUE = readFileSync(
+  new URL('./fixtures/visual-queue-4c41e9f5.txt', import.meta.url),
+  'utf8',
+)
+const CHECKED = visualVerdictLayout(QUEUE, QUEUE_TARGET)
+
+test('checks the stored queue and preserves the permission error code', () => {
+  const other = QUEUE.replace('EPERM', 'ESRCH')
+
+  expect(visualVerdictLayout(other, QUEUE_TARGET)).toBe(other)
+  expect(CHECKED).toContain('storedQueue(JSON.parse(')
+  expect(CHECKED).toContain("error.code === 'EPERM'")
+  expect(
+    guardedMigrationDifference(QUEUE, CHECKED, QUEUE_TARGET),
+  ).toBeUndefined()
+})
+
+test.each([
+  ['EPERM', 'ESRCH'],
+  ['queue-schema.mts', 'other.mts'],
+  ['process.kill(pid, 0)', 'process.kill(pid + 1, 0)'],
+  ['job.attempts = 0', 'job.attempts = 1'],
+  ["job.status = 'skipped'", "job.status = 'passed'"],
+])('rejects a modified queue operation %s', (original, replacement) => {
+  const changed = CHECKED.replace(original, replacement)
+
+  expect(changed).not.toBe(CHECKED)
+  expect(guardedMigrationDifference(QUEUE, changed, QUEUE_TARGET)).toBeDefined()
+})

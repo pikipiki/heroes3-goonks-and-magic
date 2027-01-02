@@ -1,6 +1,16 @@
 import { createHash } from 'node:crypto'
 
 export const VISUAL_REPORT = 'tests/quality/visual/report.mts'
+const QUEUE_STORE = 'tests/quality/visual/queue-store.mts'
+const QUEUE_DIGEST =
+  '4c41e9f55e9b473483388b46c458dc44894296c96adcfe721b78b2bcd8192f9a'
+const QUEUE_READ = "JSON.parse(readFileSync(queuePath(runDir), 'utf8'))"
+const QUEUE_IMPORT = "import { storedQueue } from './queue-schema.mts'"
+const PROBE = "return error.code === 'EPERM'"
+const CHECKED_PROBE = [
+  "if (typeof error !== 'object' || error === null) { return false }",
+  "return 'code' in error && error.code === 'EPERM'",
+].join('\n')
 const PIXEL_TEST = 'tests/quality/visual-pixel-tolerance.test.mts'
 const PIXEL_DIGEST =
   '9e16de9fa0395f690c037f0705155964812a46a49d8f24c3f2e0f571f527102b'
@@ -22,7 +32,22 @@ const VERDICT_FUNCTION = [
 ].join('\n')
 
 export function lockedVisualLayout(target: string): boolean {
-  return target === VISUAL_REPORT || target === PIXEL_TEST
+  const visual = target === VISUAL_REPORT || target === PIXEL_TEST
+
+  return visual || target === QUEUE_STORE
+}
+
+function queueLayout(source: string): string {
+  const validated = source.replace(
+    QUEUE_READ,
+    'storedQueue(' + QUEUE_READ + ')',
+  )
+  const probe = validated.replace(PROBE, CHECKED_PROBE)
+
+  return probe.replace(
+    'export const terminal',
+    QUEUE_IMPORT + '\nexport const terminal',
+  )
 }
 
 function pixelLayout(source: string): string {
@@ -43,6 +68,10 @@ export function visualVerdictLayout(source: string, target: string): string {
   }
 
   const digest = createHash('sha256').update(source).digest('hex')
+  if (target === QUEUE_STORE) {
+    return digest === QUEUE_DIGEST ? queueLayout(source) : source
+  }
+
   if (target === PIXEL_TEST) {
     return digest === PIXEL_DIGEST ? pixelLayout(source) : source
   }
