@@ -1,3 +1,4 @@
+import '../../tests/quality/hosting-measurement.mts'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'

@@ -1,5 +1,16 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, mesure temporaire du démarrage
+
+Branche de diagnostic uniquement. Ne pas fusionner ni publier. Les sources
+de référence a39a1628e et du candidat 544404498 sont vérifiées par empreinte
+avant mesure. Les quinze sites d’assertion de chaque version sont reconnus.
+Le retrait des marqueurs redonne les deux sources à l’octet près.
+Comparer les deux traces, les huit redirections et les captures au rejeu
+53230694913 et à celui du candidat 53232338715. Garder les preuves sur
+la branche du pilote sans y incorporer la mesure. Lot de migration et
+1 063 originaux inchangés.
+
 ## 2 janvier 2027 — P08, essai isolé de démarrage mobile
 
 Branche de mesure hors publication sur a39a1628e. La référence JavaScript
