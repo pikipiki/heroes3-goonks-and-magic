@@ -8,6 +8,7 @@ import {
   expect,
   webkit,
 } from '../../tests/quality/node_modules/playwright/test.mjs'
+import { PNG } from '../../tests/quality/node_modules/pngjs/lib/png.js'
 import { compareStorybookPixels } from '../../tests/quality/storybook-pixels.mts'
 import { silenceTestAudio } from './silent-audio.mts'
 import { settledCapture } from './settled-capture.mts'
@@ -15,6 +16,7 @@ import { launchForCapture } from './stable-capture.mts'
 
 const [workspace, reference, output] = process.argv.slice(2)
 const origin = 'http://localhost'
+const emblemRiver = Buffer.from('44777fff', 'hex')
 const viewports = [
   { width: 320, height: 568 },
   { width: 716, height: 279 },
@@ -131,7 +133,14 @@ async function sample(page, source, locale) {
     const capture = () => settledCapture(page)
     await expect(section).toHaveAttribute('aria-expanded', 'false')
     await expect(group).toBeHidden()
-    const collapsed = await capture()
+    let collapsed
+    await expect
+      .poll(async () => {
+        collapsed = await capture()
+        const pixels = PNG.sync.read(collapsed).data
+        return pixels.indexOf(emblemRiver) % emblemRiver.length === 0
+      })
+      .toBe(true)
     await section.press('Enter')
     await expect(section).toHaveAttribute('aria-expanded', 'true')
     await expect(option).toBeEnabled()

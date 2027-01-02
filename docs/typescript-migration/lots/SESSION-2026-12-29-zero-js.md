@@ -1,5 +1,23 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08 et P09, rendu de l’emblème WoG
+
+Dans 53265076140 la confirmation des sorts passe. Le témoin WoG échoue
+sur une comparaison parmi 64. Sur WebKit français à 320 px, la référence
+repliée ne montre pas encore l’emblème, malgré la réponse SVG complète.
+Les 1 545 pixels différents correspondent à son dessin. Avant comparaison,
+exiger le rendu de la rivière de l’emblème sur la capture stabilisée
+de chaque version. Aucun délai fixe ni changement de seuil ou du jeu.
+Sur les 32 captures repliées de ce rejeu, la vérification distingue
+uniquement celle sans emblème. Syntaxe et Prettier vérifiés.
+
+Rejouer WoG sur cette révision et rapprocher les résultats de 53266019253
+pour les autres témoins en vérifiant les sources avec G2. Refaire le
+précontrôle puis la qualification sur le même commit avant publication.
+Les 140 conversions restent hors main et les cinq suivantes séparées.
+G0 laisse 386 fichiers actifs à migrer et 1 063 originaux intacts.
+Tests navigateur sur GitHub Actions exclusivement. Aucun nouvel envoi.
+
 ## 2 janvier 2027 — P08 et P09, accès au document des deux salons
 
 Sur d9dcd2fdf, les 981 tests Node du précontrôle 53265077257 ont réussi.
