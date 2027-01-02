@@ -1,8 +1,16 @@
 import { isBreached, paintVerticalGate } from './battle-siege-gate.mjs'
 import type { ProjectedCell } from './battle-siege-gate.mjs'
-import type { BattleCell, BattlePoint, BattleState } from './battle-state.mjs'
+import type { BattleCell, BattlePoint } from './battle-state.mjs'
 
-export interface SiegeTarget extends BattleCell {
+import type {
+  SiegeBrush,
+  TowerBrush,
+  SiegeCell,
+  CellState,
+  PickerState,
+} from './battle-siege.types.mts'
+
+export type SiegeTarget<Cell extends SiegeCell = BattleCell> = Cell & {
   readonly enemy: true
   readonly name: string
   readonly count: ''
@@ -17,9 +25,9 @@ export interface FortificationPiece {
   readonly h: number
 }
 
-export type CellProjection = (cell: BattleCell) => BattlePoint
-
-type CellState = Pick<BattleState, 'battleCells'>
+export type CellProjection<Cell extends SiegeCell = BattleCell> = (
+  cell: Cell,
+) => BattlePoint
 
 const towerParts: readonly (readonly [piece: number, wallPart: number])[] = [
   [2, 0],
@@ -27,10 +35,12 @@ const towerParts: readonly (readonly [piece: number, wallPart: number])[] = [
   [8, 6],
 ]
 
-export function siegeTargets(state: CellState): SiegeTarget[] {
+export function siegeTargets<Cell extends SiegeCell = BattleCell>(
+  state: CellState<Cell>,
+): SiegeTarget<Cell>[] {
   return (state.battleCells || [])
     .filter((cell) => cell.siegeTarget && cell.actionLabel === 'Attack')
-    .map((cell, index) => ({
+    .map<SiegeTarget<Cell>>((cell, index) => ({
       ...cell,
       enemy: true,
       name: 'Wall section ' + (index + 1),
@@ -39,11 +49,11 @@ export function siegeTargets(state: CellState): SiegeTarget[] {
     }))
 }
 
-export function siegePickerTargets<Unit>(
-  state: BattleState,
+export function siegePickerTargets<Unit, Cell extends SiegeCell = BattleCell>(
+  state: PickerState<Cell>,
   units: readonly Unit[],
   { allies = false }: { readonly allies?: boolean } = {},
-): readonly (Unit | SiegeTarget)[] {
+): readonly (Unit | SiegeTarget<Cell>)[] {
   const walls =
     allies || state.spellTargeting || state.creatureSpellTargeting
       ? []
@@ -55,10 +65,10 @@ export function siegePickerTargets<Unit>(
     : [...units, ...walls]
 }
 
-export function paintSiegeTargets(
-  ctx: CanvasRenderingContext2D,
-  state: CellState,
-  project: CellProjection,
+export function paintSiegeTargets<Cell extends SiegeCell = BattleCell>(
+  ctx: SiegeBrush,
+  state: CellState<Cell>,
+  project: CellProjection<Cell>,
 ): void {
   for (const target of siegeTargets(state)) {
     const center = project(target)
@@ -82,7 +92,7 @@ export function paintSiegeTargets(
 }
 
 function paintMasonry(
-  ctx: CanvasRenderingContext2D,
+  ctx: SiegeBrush,
   origin: BattlePoint,
   deltaX: number,
   deltaY: number,
@@ -109,7 +119,7 @@ function paintMasonry(
 }
 
 function paintWall(
-  ctx: CanvasRenderingContext2D,
+  ctx: SiegeBrush,
   start: ProjectedCell,
   end: ProjectedCell,
   scale: number,
@@ -157,12 +167,15 @@ function paintWall(
   }
 }
 
-export function paintVerticalFortifications(
-  ctx: CanvasRenderingContext2D,
-  state: CellState,
-  project: CellProjection,
+export function paintVerticalFortifications<
+  Cell extends SiegeCell = BattleCell,
+  Atlas extends object = CanvasImageSource,
+>(
+  ctx: TowerBrush<Atlas>,
+  state: CellState<Cell>,
+  project: CellProjection<Cell>,
   scale: number,
-  atlas: CanvasImageSource | null | undefined,
+  atlas: Atlas | null | undefined,
   pieces: readonly FortificationPiece[],
 ): void {
   const cells = (state.battleCells || [])

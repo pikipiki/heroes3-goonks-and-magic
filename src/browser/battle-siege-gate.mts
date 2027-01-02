@@ -1,6 +1,7 @@
-import type { BattleCell, BattlePoint } from './battle-state.mjs'
+import type { SiegeCell, SiegeBrush } from './battle-siege.types.mts'
+import type { BattlePoint } from './battle-state.mjs'
 
-export interface ProjectedCell extends BattleCell {
+export interface ProjectedCell extends SiegeCell {
   readonly projected: BattlePoint
 }
 
@@ -42,7 +43,7 @@ const rubble: readonly RubbleStone[] = [
   [0.68, 0.15, 5, 3, '#3e2412'],
 ]
 
-export const isBreached = (cell: BattleCell): boolean =>
+export const isBreached = (cell: SiegeCell): boolean =>
   Number(cell.wallState) <= 0
 
 function gateFrame(
@@ -86,7 +87,7 @@ function gateFrame(
 }
 
 function paintRubble(
-  ctx: CanvasRenderingContext2D,
+  ctx: SiegeBrush,
   bridge: FallenBridge,
   scale: number,
 ): void {
@@ -110,7 +111,7 @@ function paintRubble(
 }
 
 function paintBridgeCrossing(
-  ctx: CanvasRenderingContext2D,
+  ctx: SiegeBrush,
   bridge: FallenBridge,
   scale: number,
   fraction: number,
@@ -123,7 +124,7 @@ function paintBridgeCrossing(
 }
 
 function paintBridge(
-  ctx: CanvasRenderingContext2D,
+  ctx: SiegeBrush,
   frame: GateFrame,
   destroyed: boolean,
 ): void {
@@ -167,7 +168,7 @@ function paintBridge(
 }
 
 function paintPillar(
-  ctx: CanvasRenderingContext2D,
+  ctx: SiegeBrush,
   frame: GateFrame,
   footX: number,
   footY: number,
@@ -198,7 +199,7 @@ function paintPillar(
 }
 
 function paintDoorFace(
-  ctx: CanvasRenderingContext2D,
+  ctx: SiegeBrush,
   frame: GateFrame,
   damaged: boolean,
 ): void {
@@ -246,7 +247,7 @@ function paintDoorFace(
 }
 
 function paintDoorChains(
-  ctx: CanvasRenderingContext2D,
+  ctx: SiegeBrush,
   frame: GateFrame,
   damaged: boolean,
 ): void {
@@ -278,10 +279,7 @@ function paintDoorChains(
   ctx.stroke()
 }
 
-function paintLoweredChains(
-  ctx: CanvasRenderingContext2D,
-  frame: GateFrame,
-): void {
+function paintLoweredChains(ctx: SiegeBrush, frame: GateFrame): void {
   const { leftX, leftY, rightX, rightY, deltaX, deltaY, scale } = frame
   const { pillarHeight } = frame
   const length = 26 * scale
@@ -298,7 +296,7 @@ function paintLoweredChains(
 }
 
 export function paintVerticalGate(
-  ctx: CanvasRenderingContext2D,
+  ctx: SiegeBrush,
   gate: ProjectedCell,
   cells: readonly ProjectedCell[],
   scale: number,

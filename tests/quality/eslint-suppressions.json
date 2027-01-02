@@ -2790,7 +2790,7 @@
       "count": 15
     }
   },
-  "tests/map-overview.test.mjs": {
+  "tests/map-overview.test.mts": {
     "id-length": {
       "count": 2
     }

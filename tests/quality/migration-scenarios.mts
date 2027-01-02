@@ -27,6 +27,25 @@ const SCENARIOS = new Map([
   ],
 ])
 
+const SIEGE_TARGET = 'tests/quality/battle-siege.test.mts'
+const SIEGE_DIGEST =
+  '966d425450e7c9947f4a25f191b0d42ea565867bd5e08679c1a340050dabc3f1'
+const GATES_START = 87
+const GATES_LENGTH = 24
+
+function siegeLayout(source: string): string {
+  const lines = source.split('\n')
+  const gates = lines.splice(
+    GATES_START,
+    GATES_LENGTH,
+    'paintGateStates(ctx, project);',
+  )
+  const body = gates.join('\n').replaceAll('ctx,', 'context,')
+  const helper = 'function paintGateStates(context, project) {'
+
+  return [...lines, helper, body, '}'].join('\n')
+}
+
 const REPORT_TARGET = 'tests/quality/scripts-era-reports-100.test.mts'
 const REPORT_DIGEST =
   'ec6b9cd62c096018307d8fea81931f1b7a7d4a6689aa6cbeba5cdfe461ff261d'
@@ -54,6 +73,10 @@ export function scenarioLayout(
 ): string {
   if (target === REPORT_TARGET && digest === REPORT_DIGEST) {
     return reportLayout(source)
+  }
+
+  if (target === SIEGE_TARGET && digest === SIEGE_DIGEST) {
+    return siegeLayout(source)
   }
 
   const scenarios = SCENARIOS.get(target)

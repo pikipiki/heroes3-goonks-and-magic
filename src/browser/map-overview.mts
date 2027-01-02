@@ -1,4 +1,6 @@
 import { minimapPicture } from './engine/engine-pictures.mjs'
+import type { MapPainter, MapSurface } from './map-overview.types.mts'
+
 export interface MapRegion {
   readonly x: number
   readonly y: number
@@ -114,7 +116,10 @@ export function mapOverviewViewport(
   }
 }
 
-function paintCamera(ctx: CanvasRenderingContext2D, area: MapRegion): void {
+function paintCamera(
+  ctx: Pick<MapPainter<MapSurface>, 'strokeStyle' | 'lineWidth' | 'strokeRect'>,
+  area: MapRegion,
+): void {
   ctx.strokeStyle = '#000'
   ctx.lineWidth = 5
   ctx.strokeRect(area.x, area.y, area.w, area.h)
@@ -123,9 +128,9 @@ function paintCamera(ctx: CanvasRenderingContext2D, area: MapRegion): void {
   ctx.strokeRect(area.x, area.y, area.w, area.h)
 }
 
-export function paintMapOverview(
-  ctx: CanvasRenderingContext2D,
-  source: HTMLCanvasElement,
+export function paintMapOverview<Source extends MapSurface>(
+  ctx: MapPainter<Source>,
+  source: Source,
   map: OptionalMap,
   layout: OptionalLayout,
 ): void {
@@ -141,7 +146,10 @@ export function paintMapOverview(
   ctx.fillRect(0, 0, width, height)
   ctx.imageSmoothingEnabled = false
   const atlas = minimapPicture(map.level)
-  const [image, left, top, wide, tall]: [HTMLCanvasElement, ...number[]] = atlas
+  const [image, left, top, wide, tall]: [
+    Source | HTMLCanvasElement,
+    ...number[],
+  ] = atlas
     ? [atlas, 0, 0, atlas.width, atlas.height]
     : [
         source,

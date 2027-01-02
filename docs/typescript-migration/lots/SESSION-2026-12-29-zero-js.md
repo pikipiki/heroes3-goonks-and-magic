@@ -1,5 +1,43 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, minicarte et fortifications
+
+Le lot sur 394fa3f15 compte 127 conversions reconnues. G0 laisse 399
+fichiers actifs, dont 305 tests, 50 outils, 34 sources et 10 prototypes.
+Les 1 063 originaux gelés restent intacts.
+
+Le témoin weekly-roster du commit fcda3e56e a réussi sur GitHub Actions
+53248418645. Les 32 comparaisons comptent zéro pixel changé au seuil
+existant. Les 64 empreintes de l’archive concordent avec le rapport.
+30 paires de PNG sont identiques. Sur les deux paires WebKit en français
+à 320 pixels, carte et ville, 994 pixels par image varient d’au plus un
+niveau par canal. Le bilan global G2 de cette exécution échoue avec
+2 variantes prouvées, 108 périmées et 75 sans preuve. Rejouer les témoins
+sur la révision finale. Ne pas attribuer ce résultat aux commits suivants.
+
+La minicarte utilise un contrat Canvas limité aux opérations exercées.
+La suite Node conserve cinq tests et 19 appels d’assertion dans le même
+ordre. Pour le siège, les contrôles de rendu reçoivent les opérations
+de dessin utilisées et le type de cellule fourni par la projection.
+Le test Vitest conserve deux cas et 14 assertions. Pour tenir en
+80 lignes utiles, les trois appels de dessin des portes sont regroupés
+dans paintGateStates. Le contrôle compare l’AST après ce seul découpage
+sur l’empreinte exacte de la source. Il refuse suppression, permutation
+et changement du nombre attendu. Les 141 tests des sept suites ciblées
+passent avec 100 % de couverture des six modules mesurés.
+Le nom court hérité est reporté après comptage sous extension virtuelle.
+Le diagnostic de structure du module de siège baisse d’une unité.
+Le compilateur du jeu produit exactement les mêmes trois fichiers
+map-overview, battle-siege et battle-siege-gate. TypeScript strict ciblé
+sur les deux tests et les consommateurs directs, G0 et neuf tests Node
+dont les quatre cas historiques de siège passent.
+
+Suite sur les autres tests P08 et P09 et les doubles de dessin. La suite
+Node de siège reste en JavaScript. Garder les vagues suspendues, réserver
+DeepSeek aux fichiers presque terminés, aucun renvoi. Contrôles lourds
+et navigateur sur GitHub Actions. Graphify local différé pour ménager
+le Mac. Aucune publication à ce stade. Grouper 150 à 200 conversions.
+
 ## 2 janvier 2027 — P08, contrôles et sélection de la matrice
 
 Le lot sur 394fa3f15 compte toujours 125 conversions et 401 fichiers

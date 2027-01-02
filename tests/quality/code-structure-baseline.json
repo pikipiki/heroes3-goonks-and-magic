@@ -1137,5 +1137,6 @@
   "tests/quality/scripts-era-reports-100.test.mts goonk/namedFunctions": 9,
   "tests/quality/asset-cache.test.mts id-length": 5,
   "tests/quality/asset-cache.test.mts goonk/namedFunctions": 13,
-  "tests/quality/asset-cache.test.mts func-style": 2
+  "tests/quality/asset-cache.test.mts func-style": 2,
+  "tests/quality/battle-siege.test.mts id-length": 1
 }

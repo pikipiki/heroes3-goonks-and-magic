@@ -5641,7 +5641,7 @@
   },
   "src/browser/map-overview.mts": {
     "control": "emitted",
-    "evidence": "tests/map-overview.test.mjs",
+    "evidence": "tests/map-overview.test.mts",
     "owner": "frontend",
     "role": "active_source"
   },
@@ -12345,10 +12345,17 @@
     "owner": "quality",
     "role": "active_test"
   },
-  "tests/quality/battle-siege.test.mjs": {
-    "evidence": "tests/quality/vitest.config.mjs : project node, exact include/exclude; execution proof separate",
+  "tests/quality/battle-siege.test.mts": {
+    "evidence": "Vitest, 2 cas et 14 assertions. Noms et nombres d’assertions identiques par cas avant et après le port.",
     "owner": "quality",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "tests/quality/battle-siege.test.mjs",
+    "guardedReplay": {
+      "originalSha256": "966d425450e7c9947f4a25f191b0d42ea565867bd5e08679c1a340050dabc3f1",
+      "candidateSha256": "3afb5eb3302c3bd10c202f10a5713b2858f695c10029358c68129e49df820050",
+      "tests": 2,
+      "assertionTraceSha256": "6f1e0a5550af011005cbc0a49a871d8784b5db078eda3de6518d067ab2c8e863"
+    }
   },
   "tests/quality/battle-target-picker.dom.test.mts": {
     "evidence": "tests/quality/vitest-settings.mts (découverte des tests)",
@@ -29787,5 +29794,27 @@
     "evidence": "Table des 90 contrôles des écrans de la matrice, vérifiée contre 235f23a4d.",
     "owner": "test-fixtures",
     "role": "active_test"
+  },
+  "tests/map-overview.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/map-overview.test.mts."
+  },
+  "tests/map-overview.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/map-overview.test.mjs",
+    "evidence": "5 tests Node et 19 appels d’assertion dans le même ordre pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "09a278f0ec9160bfcd587d9066470403d7e0b8cba29a9e7ec9bff4073c5f536e",
+      "candidateSha256": "07744ee597179a24cd8809b7c364393fb7c3fdf6df260852252b4b63b2c298a5",
+      "tests": 5,
+      "assertionTraceSha256": "9c25ff89fb7c83dfc9e4bf4dfa631ee2e1e077cecbb6ccb8ece7962867dde2ae"
+    }
+  },
+  "tests/quality/migration-siege.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Vitest Node, vérifie le refus de la suppression, de la permutation et de la modification des assertions de siège."
   }
 }
