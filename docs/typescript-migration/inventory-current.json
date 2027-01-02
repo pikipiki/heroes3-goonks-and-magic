@@ -17401,6 +17401,11 @@
       "assertionTraceSha256": "d428417ab5c2bd4ba84f462a8c2107b3c54a4aeeef58e9ad70e016b180904a04"
     }
   },
+  "work/browser-tests/hosting-entry-route.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Transport du témoin G2 sous les URL Pages autorisées par la CSP publiée, sans modifier la politique ni les réponses."
+  },
   "work/browser-tests/hosting-entry-sources.mts": {
     "role": "active_test",
     "owner": "quality",
@@ -29188,6 +29193,22 @@
   "work/browser-tests/qualify-commander-fixture.mts": {
     "evidence": "Données du témoin G2 du commandant. Script identique après réinsertion des déclarations et effacement des types.",
     "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "scripts/era-bridge/read-jsonc.mjs": {
+    "evidence": "src/scripts/era-bridge/read-jsonc.mts (pnpm --dir tests/quality run build:browser)",
+    "owner": "tooling",
+    "role": "generated_reproducible"
+  },
+  "src/scripts/era-bridge/read-jsonc.mts": {
+    "control": "emitted",
+    "evidence": "tests/quality/read-jsonc.test.mts",
+    "owner": "tooling",
+    "role": "active_tool"
+  },
+  "tests/quality/read-jsonc.test.mts": {
+    "evidence": "Lecture des fichiers JSON avec commentaires, chaînes échappées, virgules finales et erreurs syntaxiques.",
+    "owner": "quality",
     "role": "active_test"
   }
 }

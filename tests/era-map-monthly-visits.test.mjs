@@ -6,7 +6,7 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {readJsonc} from '../scripts/era-bridge/objects/production-resolvers.mjs';
+import {readJsonc} from '../scripts/era-bridge/read-jsonc.mjs';
 import {monthlyCalendarFixture} from '../work/browser-tests/wog-map-monthly-visits-cases.mjs';
 
 test('monthly site reset respects the source calendar, ten object families and unrelated visits',()=>{

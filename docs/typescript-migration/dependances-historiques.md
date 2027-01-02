@@ -6,7 +6,7 @@ Quatorze des quinze remplacements font passer de 149 à 135 le nombre de cibles
 historiques identifiées par chemins littéraux. Les imports calculés examinés ajoutent
 trois autres cibles. Le contrôle complémentaire des commandes a repéré
 32 cibles supplémentaires. Au total, 157 consommateurs référencent
-170 modules historiques par 313 couples distincts. Deux couples ne concernent que
+170 modules historiques par 309 couples distincts. Deux couples ne concernent que
 des types. Ces compteurs recoupent les fichiers de G0 et ne s’ajoutent
 pas au nombre de conversions restantes.
 
@@ -22,6 +22,10 @@ des dépendances, les conflits des bonus et les améliorations. Les tests des ba
 utilisent `experience-cohorts.mts` pour les 23 lignes de bonus et les deux
 en-têtes C++ vérifiés sur l’archive de référence. Le test des sons de banques utilise
 `bank-sounds.mts` pour les fichiers SND, avec les huit WAV d’origine.
+Le lecteur JSON avec commentaires est partagé par les tests de recrutement,
+de visites mensuelles, de politique de la créature 241 et le générateur
+des profils de combat. Ces quatre liens directs en moins laissent neuf
+consommateurs directs du résolveur de production.
 Les quinze modules d’origine restent dans les archives.
 
 Le lecteur de la table d’expérience est désormais dans
@@ -86,8 +90,8 @@ valeur sont comptés une seule fois.
 | `scripts/era-bridge/campaigns/parser.mjs` | 14 | `tests/era-campaign-dynamic-local-arrays.test.mjs`, `tests/era-campaign-era3-calls.test.mts`, `tests/era-campaign-function-metadata.test.mts`, `tests/era-campaign-local-arrays.test.mts`, `tests/era-campaign-locals.test.mts`, `tests/era-campaign-random-ranges.test.mts`, `tests/era-campaign-skill-levels.test.mts`, `tests/era-campaign-string-locals.test.mts`, `tests/era-campaign-structured.test.mts`, `tests/era-modern-associative.test.mjs`, `tests/era-original-campaigns.test.mts`, `work/browser-tests/wog-commander-all-skills-cases.mts`, `work/browser-tests/wog-spell-cases.types.mts` (type), `work/browser-tests/wog-spell-training-cases.mts` |
 | `scripts/era-bridge/artifacts/importer.mjs` | 13 | `scripts/era-bridge/report-complete-source-scope.mjs`, `scripts/import-ancestral-behemoth.mjs` (calculé), `scripts/import-divine-phoenix.mjs`, `scripts/import-era-resource-generation.mjs`, `tests/era-bridge-artifact-importer.test.mts`, `tests/era-campaign-removal-batch.test.mjs`, `tests/era-demonology-source.test.mts`, `tests/era-eighth-town-access.test.mjs`, `tests/era-original-retaliation157.test.mts`, `tests/era-reviewed-dragons-import.test.mjs` (calculé), `tests/era-source-xp-admission.test.mjs`, `tests/tum-content-links.test.mts`, `work/browser-tests/mobile-garrison-native-e2e.mjs` |
 | `scripts/era-bridge/campaigns/importer.mjs` | 13 | `scripts/publish-campaign-media.mts`, `tests/era-campaign-era3-calls.test.mts`, `tests/era-campaign-function-metadata.test.mts`, `tests/era-campaign-legacy.test.mts`, `tests/era-campaign-media.test.mts`, `tests/era-campaign-native-compiler.test.mts`, `tests/era-campaign-native-registry.test.mjs`, `tests/era-campaign-random-ranges.test.mts`, `tests/era-campaign-removal-batch.test.mjs`, `tests/era-campaign-source-execution.test.mjs`, `tests/era-campaign-string-locals.test.mts`, `tests/era-original-campaigns.test.mts`, `work/browser-tests/mobile-garrison-native-e2e.mjs` |
-| `scripts/era-bridge/objects/production-resolvers.mjs` | 13 | `scripts/build-creature-combat-profiles.mjs`, `scripts/era-bridge/compatibility/inventory.mjs`, `scripts/era-bridge/report-complete-source-scope.mjs`, `scripts/era-bridge/report-priority-coverage.mjs`, `tests/era-adventure-recruitment.test.mjs`, `tests/era-bridge-bank-extra-rewards.test.mjs` (calculé), `tests/era-bridge-legacy-wog-dwellings.test.mjs` (calculé), `tests/era-bridge-objects.test.mjs`, `tests/era-map-monthly-visits.test.mjs`, `tests/era-native-closed-dataset.test.mjs`, `tests/era-source-recruitment-access.test.mjs`, `tests/era-source241-proxy-policy.test.mts`, `work/browser-tests/wog-henchmen-native-e2e.mjs` |
 | `scripts/era-bridge/artifacts/artifacts.mjs` | 9 | `scripts/era-bridge/report-complete-source-scope.mjs`, `tests/era-bridge-artifacts.test.mjs`, `tests/era-dragon-eyes275-276.test.mts`, `tests/era-hydra-queen259.test.mts`, `tests/era-mass-hypnotize253.test.mts`, `tests/era-opening-summons.test.mts`, `tests/era-orb-chaos238.test.mts`, `tests/era-spell-catalogue.test.mjs`, `tests/era-wayfarer260.test.mts` |
+| `scripts/era-bridge/objects/production-resolvers.mjs` | 9 | `scripts/era-bridge/compatibility/inventory.mjs`, `scripts/era-bridge/report-complete-source-scope.mjs`, `scripts/era-bridge/report-priority-coverage.mjs`, `tests/era-bridge-bank-extra-rewards.test.mjs` (calculé), `tests/era-bridge-legacy-wog-dwellings.test.mjs` (calculé), `tests/era-bridge-objects.test.mjs`, `tests/era-native-closed-dataset.test.mjs`, `tests/era-source-recruitment-access.test.mjs`, `work/browser-tests/wog-henchmen-native-e2e.mjs` |
 | `work/browser-tests/native-ui-actions.mjs` | 8 | `work/browser-tests/wog-companion-lobby-cases.mts`, `work/browser-tests/wog-four-lots-ai.mjs`, `work/browser-tests/wog-four-lots-classic-native-e2e.mjs`, `work/browser-tests/wog-four-lots-espionage.mjs`, `work/browser-tests/wog-four-lots-machines.mjs`, `work/browser-tests/wog-henchmen-native-e2e.mjs`, `work/browser-tests/wog-machine-participation-cases.mjs`, `work/browser-tests/wog-war-machine-upgrades-native-e2e.mjs` |
 | `work/browser-tests/goonk-animation-profiles.mjs` | 5 | `scripts/build-adibou.mjs`, `scripts/build-goonk-attacks.mjs`, `tests/goonk-animation.test.mts`, `tests/goonk-motion.test.mjs`, `work/browser-tests/build-goonk.mjs` |
 | `work/browser-tests/native-save-completed.mjs` | 5 | `work/browser-tests/wog-four-lots-bounty.mjs`, `work/browser-tests/wog-four-lots-espionage.mjs`, `work/browser-tests/wog-four-lots-karmic.mjs`, `work/browser-tests/wog-four-lots-mines.mts`, `work/browser-tests/wog-henchmen-native-e2e.mjs` |

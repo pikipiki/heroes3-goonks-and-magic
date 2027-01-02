@@ -4,6 +4,29 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, URL du témoin et lecture JSON
+
+Le deuxième rejeu JavaScript 53229808636 a confirmé les empreintes des
+trois modules. Chromium est resté sur l’index. La CSP de l’index publié
+autorise leurs URL Pages, pas le port de boucle locale. Le témoin utilise
+maintenant les URL du projet, en servant les réponses vérifiées depuis son
+serveur. La politique de sécurité, les octets, les délais et les assertions
+sont conservés. Les 29 cas Node passent. Rejouer hosting-entry. N’envoyer
+les quatre paramètres à DeepSeek que si les huit captures et redirections
+sont vérifiées. Aucune requête n’est partie sur les deux échecs initiaux.
+
+Quatre imports actifs de production-resolvers utilisent le lecteur JSON
+avec commentaires en TypeScript. Parité sur les 1 334 fichiers de config
+et de mods. Cinq tests Node et 783 assertions identiques, six tests Vitest
+verts et 100 % des 52 lignes, 24 branches et cinq fonctions du lecteur.
+Les profils de 374 créatures et 14 sorts sont identiques octet pour octet.
+Le résolveur garde neuf consommateurs directs. 309 couples actifs vers
+170 cibles directes, 27 autres cibles indirectes. Les 1 063 originaux sont
+intacts. Tsc strict, génération, lint, format, signaux et G0 vérifiés.
+Le lot garde 94 conversions depuis 394fa3f15, 432 fichiers restants
+(338 tests, 50 outils, 34 sources, 10 prototypes). Les deux pilotes
+OpenCode déjà vérifiés restent séparés de la publication des prérequis.
+
 ## 2 janvier 2027 — P08, démarrage mobile et deuxième pilote OpenCode
 
 Sur 53228943907, le témoin JavaScript n’atteignait plus game.html.

@@ -1306,6 +1306,7 @@
       "sources": [
         "work/browser-tests/fetch-hosting-entry.sh",
         "work/browser-tests/hosting-entry-sources.mts",
+        "work/browser-tests/hosting-entry-route.mts",
         "generated/web/hosting-bootstrap.mjs",
         "generated/web/hosted-game-location.mjs",
         "generated/web/hosting-retry-state.mjs",

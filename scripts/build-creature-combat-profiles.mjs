@@ -3,7 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {readEraArchive} from './era-bridge/resources.mjs';
 import {readQuotedTsv} from './era-bridge/objects/spell-catalog.mjs';
-import {readJsonc} from './era-bridge/objects/production-resolvers.mjs';
+import {readJsonc} from './era-bridge/read-jsonc.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=readJsonc;
 const merge=(base,patch)=>{for(const [key,value]of Object.entries(patch)){if(value&&typeof value==='object'&&!Array.isArray(value))base[key]=merge(base[key]&&typeof base[key]==='object'?base[key]:{},value);else base[key]=value;}return base;};

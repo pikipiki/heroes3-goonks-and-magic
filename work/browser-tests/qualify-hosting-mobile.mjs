@@ -1,3 +1,4 @@
+import { routeHostingEntry } from './hosting-entry-route.mts'
 import { hostingImports, publishedDigests } from './hosting-entry-sources.mts'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
@@ -99,7 +100,7 @@ const server = createServer((request, response) => {
 })
 await new Promise((ready) => server.listen(0, '127.0.0.1', ready))
 const boundAddress = server.address()
-const origin = 'http://127.0.0.1:' + boundAddress.port
+const origin = base.href.slice(0, -1)
 
 function within(rect, viewport) {
   return (
@@ -124,6 +125,7 @@ async function observe(browser, browserName, viewport) {
   const capture = key + '.png'
   const routeSuffix = '?mobile=1#small-screen'
   try {
+    await routeHostingEntry(page, base, boundAddress)
     await page.goto(
       origin + '/index.html?mobile=1&first-paint-fixture=1#small-screen',
       { waitUntil: 'domcontentloaded' },

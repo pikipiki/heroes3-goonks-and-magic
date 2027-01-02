@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';
-import{readJsonc}from'../scripts/era-bridge/objects/production-resolvers.mjs';
+import{readJsonc}from'../scripts/era-bridge/read-jsonc.mjs';
 import{DWELLING_CLOSURE}from'../scripts/era-bridge/objects/stage-dwelling-closure.mjs';
 test('Both adventures make all44 new dwelling actors reachable through real recruitment and declared upgrades',()=>{
  const project=process.cwd(),union=process.env.DWELLING185_UNION,resolver={byNative:new Map()},manifest=readJsonc('mod/tum-era/mod.json'),objects=new Map();

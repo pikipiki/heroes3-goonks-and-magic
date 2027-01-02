@@ -16,6 +16,7 @@ import {
   hostingImports,
   publishedDigests,
 } from '../../work/browser-tests/hosting-entry-sources.mts'
+import { hostingResource } from '../../work/browser-tests/hosting-entry-route.mts'
 import type { SpawnSyncReturns } from 'node:child_process'
 
 const script = fileURLToPath(
@@ -213,4 +214,32 @@ it.each([
   await writeFile(join(folder, 'published-sources.txt'), line)
 
   await expect(publishedDigests(folder)).rejects.toThrow()
+})
+
+const PAGES = new URL('https://example.org/game/')
+const PORT = 8765
+const LOCAL_SERVER = 'http://127.0.0.1:8765/'
+
+it.each([
+  ...IMPORTS,
+  'index.html?mobile=1#small-screen',
+  'game.html?mobile=1',
+  'web/ui/material-components.css?v=abcd',
+])('serves the verified bytes under the published URL for %s', (name) => {
+  const request = new URL(name, PAGES)
+  const original = request.href
+  const local = hostingResource(request, PAGES, PORT)
+
+  expect(local?.href).toBe(LOCAL_SERVER + name.split('#')[0])
+  expect(request.href).toBe(original)
+})
+
+it.each([
+  'https://other.example/game/index.html',
+  'http://example.org/game/index.html',
+  'https://example.org/game-old/index.html',
+  '../outside',
+  '/game/../outside',
+])('excludes requests outside the published project at %s', (path) => {
+  expect(hostingResource(new URL(path, PAGES), PAGES, PORT)).toBeUndefined()
 })

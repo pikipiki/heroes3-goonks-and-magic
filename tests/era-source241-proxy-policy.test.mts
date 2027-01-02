@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { z } from 'zod'
-import { readJsonc } from '../scripts/era-bridge/objects/production-resolvers.mjs'
+import { readJsonc } from '../scripts/era-bridge/read-jsonc.mjs'
 import {
   source241ProxyFile,
   source241ProxyPolicy,
