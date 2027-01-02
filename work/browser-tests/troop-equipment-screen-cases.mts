@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 
+import type { ScreenDefinition } from './material-screen-cases.types.mts'
 import type { Page } from 'playwright'
 import type {} from './material-matrix-globals.d.mts'
 
@@ -59,7 +60,7 @@ export const troopEquipmentScreenCases = (
     ['hero-troop-items-equip', { equipped: null, inventory: [banner] }],
     ['hero-troop-items-remove', { equipped: banner, inventory: [] }],
   ] satisfies [string, Parameters<typeof heroWithTroopEquipment>[0]][]
-).map(([screen, equipment]) => [
+).map<ScreenDefinition>(([screen, equipment]) => [
   screen,
   heroWithTroopEquipment(equipment),
   '[data-hero-tab=army]',

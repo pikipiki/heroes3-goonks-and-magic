@@ -1,5 +1,33 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, contrats de la matrice visuelle
+
+Le lot sur 394fa3f15 reste à 123 conversions reconnues et 403 fichiers
+actifs à migrer. Cette étape porte sur les contrats de types uniquement.
+Les 1 063 originaux gelés restent intacts.
+
+Les 18 producteurs TypeScript décrivent les noms, états et actions des
+scénarios. Leur AST après effacement des types et le JavaScript émis sont
+identiques à 49125e3ef. Les six producteurs JavaScript restants ont des
+déclarations vérifiées sur les 30 lignes de données et les noms et arités
+des 12 fonctions exportées. Aucun parcours navigateur exécuté sur le Mac.
+Les dépendances de spell-cancel, weekly-roster et des comparateurs de la
+matrice et de la reprise incluent le contrat commun. Les 611 tests des
+28 suites Node, TypeScript strict qualité, lint, format, signaux statiques,
+modules émis, inventaire et commentaires passent.
+
+Les neuf erreurs d’export du brouillon concernaient deux types, MatrixCase
+et MatrixState. Dans le brouillon hors dépôt, les 134 diagnostics sont
+passés à 101 avec les 18 producteurs, puis à 16 avec les déclarations, les
+types partagés et les listes en ligne des écrans multijoueur et héros.
+Ne pas intégrer ce brouillon. Mettre de côté la conversion en bloc de
+material-screen-cases.mjs. Séparer les données des contrôles avant un
+nouvel essai, préserver les surcharges de stateFor et vérifier les états
+de campagne et de progression. Le fichier formaté compte 1 056 lignes,
+deux ternaires imbriqués et une propagation de tableau non typée.
+Aucun envoi ni déploiement. Garder G2 navigateur sur GitHub Actions et
+les grandes vagues suspendues.
+
 ## 2 janvier 2027 — P08 et P09, montage et compagnons
 
 Le lot sur 394fa3f15 compte 123 conversions reconnues. G0 laisse 403

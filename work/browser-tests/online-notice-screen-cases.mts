@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 
+import type { ScreenDefinition } from './material-screen-cases.types.mts'
 import type { Page } from 'playwright'
 import type {} from './material-matrix-globals.d.mts'
 
@@ -26,7 +27,7 @@ export const onlineNoticeScreenCases = [
       onlineInviteCandidates: [{ id: 'guest', name: 'Orrin', invited: false }],
     },
   ],
-]
+] satisfies ScreenDefinition[]
 
 export async function assertOnlineNotice(
   page: Page,

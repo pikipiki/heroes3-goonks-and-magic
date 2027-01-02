@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 
+import type { ScreenDefinition } from './material-screen-cases.types.mts'
 import type { Locator, Page } from 'playwright'
 import type {} from './material-matrix-globals.d.mts'
 
@@ -65,7 +66,7 @@ export const battleInspectionScreenCases = [
       battleCells: wallTargets,
     },
   ],
-]
+] satisfies ScreenDefinition[]
 
 async function openBattleTargetPicker(page: Page): Promise<Locator> {
   const nav = page.locator('.mobile-nav')

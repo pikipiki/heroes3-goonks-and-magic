@@ -1,17 +1,8 @@
 import type { Page } from 'playwright'
 
-interface ScreenState {
-  readonly mode: string
-}
+import type { MatrixCase, MatrixState } from './material-screen-cases.types.mts'
 
-interface RecruitmentState extends ScreenState {
-  readonly fortFamilies: readonly {
-    readonly variants: readonly { readonly name: string }[]
-  }[]
-}
-
-export type MatrixState = ScreenState | RecruitmentState
-export type MatrixCase = readonly [string, MatrixState, ...string[]]
+export type { MatrixCase, MatrixState } from './material-screen-cases.types.mts'
 
 type ViewportKind = 'phone' | 'tablet' | 'desktop'
 type Viewport = { readonly width: number; readonly height: number }

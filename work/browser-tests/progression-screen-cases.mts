@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 
+import type { MatrixCase } from './material-screen-cases.types.mts'
 import type { Page } from 'playwright'
 import type {} from './material-matrix-globals.d.mts'
 import type {
@@ -65,7 +66,7 @@ export const progressionScreenCases = [
       { label: 'Warding Banner', selectable: false, selected: false },
     ]),
   ],
-]
+] satisfies MatrixCase[]
 
 export async function assertProgressionScreen(
   page: Page,

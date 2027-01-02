@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 
+import type { ScreenDefinition } from './material-screen-cases.types.mts'
 import type { Locator, Page } from 'playwright'
 import type {} from './material-matrix-globals.d.mts'
 
@@ -50,7 +51,7 @@ export const constructionScreenCases = [
   ['town-construction-prerequisite-ready', town],
   ['town-construction-unaffordable', limitedTown],
   ['town-construction-project-progress', town],
-]
+] satisfies ScreenDefinition[]
 
 async function showRequiredBuilding(
   menu: Locator,

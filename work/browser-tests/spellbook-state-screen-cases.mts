@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 
+import type { ScreenDefinition } from './material-screen-cases.types.mts'
 import type { Locator, Page } from 'playwright'
 import type {} from './material-matrix-globals.d.mts'
 
@@ -52,7 +53,7 @@ export const spellbookStateScreenCases = [
     'spellbook-reuse-confirmed',
     { ...combat, spellbook: { ...combat.spellbook, inCombat: false } },
   ],
-]
+] satisfies ScreenDefinition[]
 
 export async function assertSpellbookStateScreen(
   page: Page,

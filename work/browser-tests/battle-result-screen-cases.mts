@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 
+import type { ScreenDefinition } from './material-screen-cases.types.mts'
 import type { Page } from 'playwright'
 import type {} from './material-matrix-globals.d.mts'
 
@@ -38,7 +39,7 @@ export const battleResultScreenCases = [
       },
     },
   ],
-]
+] satisfies ScreenDefinition[]
 
 export async function assertBattleResultScreen(
   page: Page,

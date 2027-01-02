@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { tavernButtons } from './tavern-actions.mts'
 
+import type { ScreenDefinition } from './material-screen-cases.types.mts'
 import type { Page } from 'playwright'
 
 const tavern = {
@@ -31,7 +32,7 @@ export const tavernScreenCases = [
       },
     },
   ],
-]
+] satisfies ScreenDefinition[]
 
 export async function assertTavernScreen(
   page: Page,

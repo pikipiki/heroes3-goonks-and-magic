@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 
+import type { ScreenDefinition } from './material-screen-cases.types.mts'
 import type { Page } from 'playwright'
 import type {} from './material-matrix-globals.d.mts'
 
@@ -16,7 +17,7 @@ export const marketScreenCases = [
   ['market-pending', offers],
   ['market-confirmed', offers],
   ['market-unconfirmed', offers],
-]
+] satisfies ScreenDefinition[]
 
 const labels = {
   fr: {

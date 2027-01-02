@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 
+import type { ScreenDefinition } from './material-screen-cases.types.mts'
 import type { ConfiguredPage } from './remaining-g2-actions.types.mts'
 
 const loading = { mode: 'dialog', sessionState: 5 }
@@ -7,7 +8,7 @@ const loading = { mode: 'dialog', sessionState: 5 }
 export const adventureLoadingScreenCases = [
   ['adventure-loading-engine', loading],
   ['adventure-loading-first-window', loading],
-]
+] satisfies ScreenDefinition[]
 
 async function waitForLoadingPhase(
   page: ConfiguredPage,

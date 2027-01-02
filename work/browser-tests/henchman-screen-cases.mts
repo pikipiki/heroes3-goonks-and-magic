@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 
+import type { ScreenDefinition } from './material-screen-cases.types.mts'
 import type { Page } from 'playwright'
 import type { Henchman } from '../../src/browser/henchman-sheet.types.mts'
 import type {} from './material-matrix-globals.d.mts'
@@ -68,7 +69,7 @@ export const henchmanScreenCases = (
       },
     ],
   ] satisfies [string, Henchman][]
-).map(([screen, henchman]: [string, Henchman]) => [
+).map<ScreenDefinition>(([screen, henchman]: [string, Henchman]) => [
   screen,
   {
     mode: 'hero',

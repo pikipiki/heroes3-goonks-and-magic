@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 
+import type { ScreenDefinition } from './material-screen-cases.types.mts'
 import type { Page } from '../../tests/quality/node_modules/playwright/test.mjs'
 
 const spell = {
@@ -29,7 +30,7 @@ export const mageGuildScreenCases = [
       },
     },
   ],
-]
+] satisfies ScreenDefinition[]
 
 export async function assertMageGuildScreen(
   page: Page,

@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict'
 
+import type { ScreenDefinition } from './material-screen-cases.types.mts'
 import type { Page } from 'playwright'
 import type {} from './material-matrix-globals.d.mts'
 
 export const menuLaunchScreenCases = [
   ['menu-launch-opening', { mode: 'menu' }],
   ['menu-launch-retry', { mode: 'menu' }],
-]
+] satisfies ScreenDefinition[]
 
 export function finishLaunch(
   previous: { mode: string; launchAction?: 20 | 23 | 47 } | undefined,
