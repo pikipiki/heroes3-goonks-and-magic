@@ -1,5 +1,13 @@
 import { createHash } from 'node:crypto'
 
+import {
+  DWELLING_TARGET,
+  dwellingLayout,
+  PRIORITY_TARGET,
+  priorityLayout,
+} from './migration-wog-fixtures.mts'
+import { TURN_PUSH_TEST, turnPushLayout } from './migration-worker-fixtures.mts'
+
 const ZEUS_TARGET = 'tests/era-guardian-zeus-import.test.mts'
 const ORIGINAL_DIGEST =
   '6da696423cdf0ed7917a226e5159e81879699a46f33d0f6cd2be24b11b7144e1'
@@ -160,6 +168,9 @@ function admissionLayout(source: string): string {
 }
 
 const GAME_FIXTURES = new Set([
+  TURN_PUSH_TEST,
+  DWELLING_TARGET,
+  PRIORITY_TARGET,
   ADMISSION_TARGET,
   LEDGER_TARGET,
   ZEUS_TARGET,
@@ -176,6 +187,18 @@ export function gameFixtureLayout(
   target: string,
   candidate: string,
 ): string {
+  if (target === TURN_PUSH_TEST && candidate.includes('startTurnWorker(')) {
+    return turnPushLayout(source)
+  }
+
+  if (target === PRIORITY_TARGET && candidate.includes('requireFixture(')) {
+    return priorityLayout(source, REQUIRED_IMPORT + FIXTURE_IMPORT)
+  }
+
+  if (target === DWELLING_TARGET && candidate.includes('requireFixture(')) {
+    return dwellingLayout(source, REQUIRED_IMPORT + FIXTURE_IMPORT)
+  }
+
   if (target === ADMISSION_TARGET && candidate.includes('requireFixture(')) {
     return admissionLayout(source)
   }

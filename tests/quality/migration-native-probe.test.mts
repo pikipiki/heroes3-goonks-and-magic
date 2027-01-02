@@ -126,6 +126,39 @@ test('keeps the original settings and rejects unconverted values', () => {
 })
 
 test.each([
+  ['era-bridge-legacy-wog-dwellings', 'checkDwellingReview(result)', ''],
+  [
+    'era-bridge-legacy-wog-dwellings',
+    'result.compiled.length, 5',
+    'result.compiled.length, 4',
+  ],
+  [
+    'era-bridge-legacy-wog-dwellings',
+    'x.byteIdentical &&',
+    'x.byteIdentical ||',
+  ],
+  [
+    'era-bridge-legacy-wog-dwellings',
+    'MISSING_LEGACY_WOG_PROOF',
+    'UNRESOLVED_CREATURE',
+  ],
+  ['era-bridge-legacy-wog-dwellings', '80, 83, 84, 86, 88', '80, 83, 84, 86'],
+  [
+    'era-bridge-legacy-wog-dwellings',
+    'result.files.get(c.config)',
+    'imported.files.get(c.config)',
+  ],
+  ['turn-push', 'startTurnWorker(scope, listeners, notifications, opened)', ''],
+  ['wog-priority-port', 'b.val, 50', 'b.val, 51'],
+  ['wog-priority-port', 'r.guards.length', 'r.guards'],
+  ['wog-priority-port', 'hitPoints, 750', 'hitPoints, 751'],
+  ['wog-priority-port', '25,10)==27', '25,10)==26'],
+  ['turn-push', 'turn.tag', 'turn.icon'],
+  ['turn-push', 'notificationclick', 'push'],
+  ['turn-push', 'await Promise.all(pending)', ''],
+  ['era-town-banners', 'checkBannerControls(p)', ''],
+  ['era-town-banners', 'legacyInput, 937', 'legacyInput, 938'],
+  ['era-town-banners', 'readerVersion, 937', 'readerVersion, 938'],
   ['era-source-xp-ledger', 'sourceOrdinal++', 'sourceOrdinal--'],
   ['era-source-xp-ledger', 'sourceSlot = 0', 'sourceSlot = 1'],
   ['era-source-xp-ledger', 'experienceRanks', 'admittedXp'],

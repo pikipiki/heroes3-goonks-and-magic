@@ -29941,5 +29941,97 @@
       "tests": 3,
       "assertionTraceSha256": "bdab2a5bb07204646da85e3184328971b5f8b4d6308c7aa555a6f92940dd078f"
     }
+  },
+  "tests/era-bridge-legacy-wog-dwellings.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-bridge-legacy-wog-dwellings.test.mts."
+  },
+  "tests/era-bridge-legacy-wog-dwellings.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-bridge-legacy-wog-dwellings.test.mjs",
+    "evidence": "4 tests Node et 34 appels d’assertion dans le même ordre pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "6ea0208cd3a3e9d82d3bda9cd154217986dc2895278877fe6a26b4564016008f",
+      "candidateSha256": "54bca5b5f3bfb897bdb7567e6f06882025b1c28c6c4e5d07c163795f54bd61a6",
+      "tests": 4,
+      "assertionTraceSha256": "39ef4f7662a8df0d459333da9284947ccc67bcbf7e843477b7c72c7c8bdef380"
+    }
+  },
+  "tests/era-town-banners.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/era-town-banners.test.mts."
+  },
+  "tests/era-town-banners.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/era-town-banners.test.mjs",
+    "evidence": "2 tests Node et 954 appels d’assertion dans le même ordre pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "b79dff1147d9df7028bb5db1d3f2293866204fb763dd3026c46cbc62eea8d5a8",
+      "candidateSha256": "e877603da6f3caeef3bad3612e496f11192e4c0c0bd8bb5eeaa8522d16a57a5a",
+      "tests": 2,
+      "assertionTraceSha256": "4fef76ff23c877990faea6173ac95369560e1814affac285d43a180351cab50c"
+    }
+  },
+  "tests/turn-push.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/turn-push.test.mts."
+  },
+  "tests/turn-push.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/turn-push.test.mjs",
+    "evidence": "1 test Node et 9 appels d’assertion dans le même ordre pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "fed2f9b7a9d8a99b770bd9e84ba149520fca0fd7b9dbdc1f300d8a923185b026",
+      "candidateSha256": "5f7fe2f46b3da6b285fee7591be95a55d11cf1d3fe4f80995608308cbafae03e",
+      "tests": 1,
+      "assertionTraceSha256": "0674672c24ccaa791323cbd92f50a48418fc2c9e2f7618fd1227e7eef4cda020"
+    }
+  },
+  "tests/wog-priority-port.test.mjs": {
+    "role": "removed",
+    "owner": "quality",
+    "evidence": "Suite migrée vers tests/wog-priority-port.test.mts."
+  },
+  "tests/wog-priority-port.test.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "javascriptPredecessor": "tests/wog-priority-port.test.mjs",
+    "evidence": "5 tests Node et 64 appels d’assertion dans le même ordre pour les deux versions.",
+    "guardedReplay": {
+      "originalSha256": "0f97b3909bd180b5122af45c7431bc8d6912b3bd84043ed91bf052b9ad4b84c9",
+      "candidateSha256": "680b1327478c08d1503def10dbd584d6cab0221b2e92534459b39f97d2aeeb5b",
+      "tests": 5,
+      "assertionTraceSha256": "cb64383a9bd33e9c4d522901484ad3916c94f6051cbddc39938720e5dac7b52f"
+    }
+  },
+  "tests/quality/migration-worker-fixtures.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "native",
+    "evidence": "Validation de la préparation du service worker et des notifications."
+  },
+  "tests/quality/migration-wog-fixtures.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "native",
+    "evidence": "Validation par empreinte des contrôles WoG sur les habitations, artefacts et banques."
+  },
+  "tests/quality/node-dwelling-fixtures.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "native",
+    "evidence": "Contrats des modules de préparation et des définitions d’habitations WoG."
+  },
+  "tests/quality/node-town-banner-fixtures.mts": {
+    "role": "active_tool",
+    "owner": "quality",
+    "control": "native",
+    "evidence": "Validation des références et rapports des bannières de ville."
   }
 }

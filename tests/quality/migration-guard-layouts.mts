@@ -58,6 +58,17 @@ export function campaignReadLayout(
 
 const MAP_CONTROLS = new Map([
   [
+    'tests/era-town-banners.test.mts',
+    {
+      digest:
+        'b79dff1147d9df7028bb5db1d3f2293866204fb763dd3026c46cbc62eea8d5a8',
+      start: 21,
+      count: 7,
+      call: 'checkBannerControls(p)',
+      loop: undefined,
+    },
+  ],
+  [
     'tests/era-mithril-replacement.test.mts',
     {
       digest:

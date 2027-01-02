@@ -125,7 +125,79 @@ const PROOF = BASE.extend({
   reports: CASES,
 })
 
+const OPENING_BONUS = z.looseObject({ type: z.string() })
+const REVIEWED_ITEM = z.object({
+  slot: z.array(z.string()),
+  bonuses: z.record(z.string(), OPENING_BONUS),
+})
+const CRYSTAL = z.object({
+  hitPoints: z.number(),
+  upgrades: z.array(z.string()).optional(),
+})
+const BANK_REWARD = z.object({
+  guards: z.array(z.object({ amount: z.number() })),
+})
+const BANK_DEFINITION = z.object({
+  rewards: z.array(BANK_REWARD),
+  eraBankGuardSlots: z.array(z.number()).optional(),
+})
+const SKILL_RANK = z.object({
+  effects: z.object({ power: z.object({ subtype: z.string() }) }),
+})
+const CLOAK_POWER = z.object({
+  type: z.string(),
+  subtype: z.string(),
+  addInfo: z.number(),
+})
+
 export const LEVEL_ARTIFACT_FIXTURES = {
+  priorityArtifacts: z
+    .object({
+      artifact192: REVIEWED_ITEM,
+      artifact194: REVIEWED_ITEM,
+      artifact195: REVIEWED_ITEM,
+      artifact210: REVIEWED_ITEM,
+      artifact254: REVIEWED_ITEM,
+    })
+    .catchall(REVIEWED_ITEM),
+  dailyConversions: z.object({
+    artifacts: z.object({
+      'tum-era:artifact223': z.object({
+        dailyConversions: z.array(z.object({ from: z.string() })),
+      }),
+    }),
+  }),
+  installedArtifacts: z.record(z.string(), z.unknown()),
+  registeredObjects: z.object({ objects: z.array(z.string()) }),
+  priorityBank: z.object({
+    'core:creatureBank': z.object({
+      types: z.record(z.string(), BANK_DEFINITION),
+    }),
+  }),
+  reviewedCrystals: z.object({
+    eraCreature265: CRYSTAL,
+    eraCreature266: CRYSTAL.extend({
+      abilities: z.record(z.string(), OPENING_BONUS),
+    }),
+  }),
+  completedCrystals: z.object({
+    eraCreature267: CRYSTAL,
+    eraCreature268: CRYSTAL,
+    'core:crystalDragon': CRYSTAL,
+  }),
+  necromancyRanks: z.object({
+    'core:necromancy': z.object({
+      basic: SKILL_RANK,
+      advanced: SKILL_RANK,
+      expert: SKILL_RANK,
+    }),
+  }),
+  necromancyCloak: z.object({
+    'core:cloakOfTheUndeadKing': z.object({
+      bonuses: z.record(z.string(), CLOAK_POWER),
+    }),
+  }),
+
   levelArtifactSource: SOURCE,
   levelArtifactProof: PROOF,
 }

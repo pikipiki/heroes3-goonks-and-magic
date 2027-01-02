@@ -4,6 +4,35 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08, habitations, bannières, notifications et objets WoG
+
+138 conversions vérifiées depuis 394fa3f15. G0 laisse 388 fichiers actifs,
+dont 294 tests, 50 outils, 34 sources et 10 prototypes. Les 1 063 originaux
+gelés sont intacts. Le contrôle de fidélité reconnaît les quatre nouveaux
+ports et les 138 renommages cumulés.
+
+DeepSeek a résolu les quatre diagnostics restants des habitations en un
+envoi. OpenCode a appliqué les quatre annotations et le validateur les a
+acceptées. Ne pas renvoyer ce fichier. Le test d’origine et son port ont
+utilisé une archive locale WoG 2.299, distincte de la 2.306 citée dans les
+anciennes preuves. Aucune archive ajoutée. Les trois autres suites déjà
+soumises ont été adaptées localement.
+
+Les deux versions passent les mêmes 12 tests Node sans saut et reproduisent
+les mêmes 1 061 appels d’assertion dans le même ordre, dont 34 pour les
+habitations, 954 pour les bannières, 9 pour les notifications de tour et
+64 pour les priorités WoG. Typage strict ciblé vert. Les 188 tests Vitest
+Node ciblés passent, avec 100 % des lignes, branches, instructions et
+fonctions sur les 15 modules mesurés. Les 17 mutations ajoutées sont refusées.
+
+Continuer par les contrats de disposition des bâtiments. Réserver DeepSeek
+aux fichiers inédits proches de la validation. Garder les contrôles locaux
+en série à priorité minimale et tous les navigateurs sur GitHub Actions.
+G2 global reste rouge sur fcda3e56e malgré les 32 comparaisons du parcours
+weekly-roster réussies dans 53248418645. Précontrôle, qualification,
+publication et Safari restent à faire sur le lot groupé. Aucun déploiement
+pour ce relais.
+
 ## 2 janvier 2027 — P08, registre et admission de l’expérience ERA
 
 134 conversions vérifiées depuis 394fa3f15. G0 laisse 392 fichiers actifs,

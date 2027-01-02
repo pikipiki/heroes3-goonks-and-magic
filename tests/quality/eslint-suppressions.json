@@ -1803,7 +1803,7 @@
       "count": 4
     }
   },
-  "tests/era-bridge-legacy-wog-dwellings.test.mjs": {
+  "tests/era-bridge-legacy-wog-dwellings.test.mts": {
     "id-length": {
       "count": 16
     }
@@ -2663,7 +2663,7 @@
       "count": 2
     }
   },
-  "tests/era-town-banners.test.mjs": {
+  "tests/era-town-banners.test.mts": {
     "id-length": {
       "count": 11
     }
@@ -3112,7 +3112,7 @@
       "count": 1
     }
   },
-  "tests/wog-priority-port.test.mjs": {
+  "tests/wog-priority-port.test.mts": {
     "id-length": {
       "count": 24
     }

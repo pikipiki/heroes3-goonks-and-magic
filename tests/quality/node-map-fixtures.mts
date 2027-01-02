@@ -1,3 +1,5 @@
+import { BANNER_PROOF, BANNER_REFERENCE } from './node-town-banner-fixtures.mts'
+import { DWELLING_FIXTURES } from './node-dwelling-fixtures.mts'
 import { MITHRIL_REWARDS } from './node-mithril-reward-fixtures.mts'
 import { MITHRIL_FIXTURES } from './node-mithril-fixtures.mts'
 import { LEVEL_ARTIFACT_FIXTURES } from './node-level-artifact-fixtures.mts'
@@ -196,7 +198,13 @@ const ADVENTURE_OBJECTS = z.object({
   }),
 })
 
+const TOWN_BANNERS = MAP_PROOF.extend(BANNER_PROOF)
+export type TownBannerProof = z.output<typeof TOWN_BANNERS>
+
 export const MAP_FIXTURES = {
+  townBanners: TOWN_BANNERS,
+  townBannerReference: BANNER_REFERENCE,
+  ...DWELLING_FIXTURES,
   adventureObjects: ADVENTURE_OBJECTS,
   ...MAP_SCENARIOS,
   ...MAP_RULE_FIXTURES,
