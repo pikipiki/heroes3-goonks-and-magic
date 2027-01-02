@@ -14,7 +14,7 @@ import { silenceTestAudio } from './silent-audio.mts'
 import {
   observeClassicFort,
   observeFamilies,
-} from './qualify-town-recruitment-action.mjs'
+} from './qualify-town-recruitment-action.mts'
 import {
   classicFort,
   familyHall,

@@ -17448,10 +17448,11 @@
       "assertionTraceSha256": "3419f4461ebe981458f6604b707b31ce640dcda3879d6934519df6239ac65383"
     }
   },
-  "work/browser-tests/qualify-town-recruitment-action.mjs": {
-    "evidence": "work/browser-tests/qualify-town-recruitment.mjs (import); classification evidence, execution proof separate",
+  "work/browser-tests/qualify-town-recruitment-action.mts": {
+    "evidence": "Parcours G2 town-recruitment. Six variantes de référence validées avant conversion, vérification du candidat sur GitHub Actions.",
     "owner": "test-fixtures",
-    "role": "active_test"
+    "role": "active_test",
+    "javascriptPredecessor": "work/browser-tests/qualify-town-recruitment-action.mjs"
   },
   "work/browser-tests/qualify-town-recruitment.mjs": {
     "evidence": ".github/workflows/g2-replay.yml (matrix script); classification evidence, execution proof separate",

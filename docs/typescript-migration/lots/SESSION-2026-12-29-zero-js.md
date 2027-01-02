@@ -1,5 +1,26 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — Essai isolé DeepSeek et OpenCode sur le recrutement
+
+Branche de preuve uniquement, depuis `0d9bb9d64`. Ne pas fusionner ce
+pilote avec la base antérieure à la correction des sélecteurs. Le relais
+de migration reste `relay/contrats-deepseek-270101`, G0 à 432 fichiers.
+
+Le témoin JavaScript corrigé sur `3375ecb71` a réussi sur GitHub Actions
+53222112056. Les 32 comparaisons passent et les 64 empreintes ont été
+vérifiées. Le rapport G2 global est incomplet, 179 autres variantes
+anciennes. Un envoi unique a suffi pour quatre annotations. Le client a
+récupéré le reçu après interruption réseau sans répéter la génération.
+OpenCode a lu et édité la copie isolée. Les deux contrôles automatiques
+concordent, quatre diagnostics ramenés à zéro. TypeScript strict, lint,
+format, inventaire et fidélité au parent validés. La référence de
+lisibilité existante change uniquement de chemin.
+
+Prochaine action, rejouer town-recruitment sur cette branche et comparer
+les empreintes des deux jeux de captures. Navigateurs uniquement sur
+GitHub Actions public. Aucune reprise des grandes vagues sur la base de
+ce seul essai. Ne pas renvoyer le fichier.
+
 ## 2 janvier 2027 — P08 et P09, lecteur de la table d’expérience
 
 Le lecteur `src/scripts/era-bridge/creatures/experience-table.mts` alimente

@@ -1760,7 +1760,7 @@
   "work/browser-tests/purchase-resources-e2e.mjs no-implicit-coercion": 1,
   "work/browser-tests/qualify-hosting-mobile.mjs goonk/namedSteps": 1,
   "work/browser-tests/qualify-hosting-mobile.mjs goonk/plainReturnedObjects": 1,
-  "work/browser-tests/qualify-town-recruitment-action.mjs goonk/plainReturnedObjects": 1,
+  "work/browser-tests/qualify-town-recruitment-action.mts goonk/plainReturnedObjects": 1,
   "work/browser-tests/qualify-town-recruitment-states.mts goonk/plainReturnedObjects": 1,
   "work/browser-tests/quick-gestures-e2e.mjs goonk/namedConditions": 1,
   "work/browser-tests/random-map-native-e2e.mjs no-implicit-coercion": 3,
