@@ -1,5 +1,14 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08, mesure temporaire du téléchargement
+
+Diagnostic uniquement. Ne pas fusionner ni publier cette branche. Les
+empreintes des deux versions et du comparateur sont verrouillées. Le
+retrait des mesures restitue les sources exactes. La mesure porte sur
+quatre sites d’assertion du serveur et 27 du comparateur. Vérifier les
+appels exécutés, les contrats et les images avec les preuves de 53238880408
+et 53240868084 sur Actions. Conserver le candidat propre séparé.
+
 ## 2 janvier 2027 — P08, serveur du téléchargement initial
 
 Candidat isolé sur 0026a6f81. Après préparation, le premier envoi a

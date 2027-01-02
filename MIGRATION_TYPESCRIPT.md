@@ -4,6 +4,15 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08, mesure temporaire du téléchargement
+
+Diagnostic uniquement. Ne pas fusionner ni publier cette branche. Les
+empreintes des deux versions et du comparateur sont verrouillées. Le
+retrait des mesures restitue les sources exactes. La mesure porte sur
+quatre sites d’assertion du serveur et 27 du comparateur. Vérifier les
+appels exécutés, les contrats et les images avec les preuves de 53238880408
+et 53240868084 sur Actions. Conserver le candidat propre séparé.
+
 ## 2 janvier 2027 — P08, serveur du téléchargement initial
 
 Candidat isolé sur 0026a6f81. Après préparation, le premier envoi a

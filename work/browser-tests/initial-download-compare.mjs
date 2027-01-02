@@ -1,3 +1,4 @@
+import '../../tests/quality/download-measurement.mts'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
