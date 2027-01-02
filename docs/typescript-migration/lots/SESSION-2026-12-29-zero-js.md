@@ -1,5 +1,26 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08 et P09, mesure du scénario WoG et dette réduite
+
+Le précontrôle 53260849964 sur 49b104974 a validé 981 tests Node avec
+55 ignorés, les huit groupes Vitest et leur assemblage. Deux échecs restent
+à revérifier. ESLint a signalé des suppressions inutiles. Le rapprochement
+de couverture exige une mesure actuelle de wog-options-slow-repro.mjs
+depuis le changement de son import audio.
+
+Les diagnostics permettent de retirer dix suppressions id-length et une
+occurrence namedSteps. Le script WoG conserve l'import public
+silent-audio.mjs de main et de la référence de couverture 1c924f1d35.
+La construction build:ui crée ce lien vers silent-audio.mts. Node a
+confirmé le même chemin réel et la même fonction exportée. Construire
+avant un lancement isolé. Le brouillon de contrat supplémentaire qui
+simulait des délais a été écarté par le lint et conservé hors du dépôt.
+Aucun seuil modifié. Relancer le précontrôle puis la qualification sur
+le même commit avant Pages et Safari à distance. Les 140 ports sont
+hors main. Il reste 386 fichiers actifs (292 tests, 50 outils, 34 sources,
+10 prototypes). Les 1 063 originaux sont intacts. Conserver les tests
+navigateur sur GitHub et réserver DeepSeek aux fichiers presque finis.
+
 ## 2 janvier 2027 — P08 et P09, corrections du précontrôle des 140 ports
 
 Le précontrôle 53258812392 sur 2b6d01b35 a échoué. Les 140 ports restent

@@ -1,6 +1,6 @@
 import { writeFileSync } from 'node:fs'
 import { chromium, webkit } from 'playwright-core'
-import { silenceTestAudio } from './silent-audio.mts'
+import { silenceTestAudio } from './silent-audio.mjs'
 
 const origin = process.env.GOONK_TEST_ORIGIN ?? 'http://127.0.0.1:8783'
 const optionDelay = Number(process.env.WOG_DELAY_MS ?? 6000)

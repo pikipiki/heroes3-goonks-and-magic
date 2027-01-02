@@ -1209,7 +1209,6 @@
   "tests/era-campaign-source-execution.test.mjs goonk/plainReturnedObjects": 3,
   "tests/era-campaign-source-execution.test.mjs goonk/simpleReturns": 2,
   "tests/era-conflux-source.test.mjs goonk/namedSteps": 1,
-  "tests/era-dwelling-closure.test.mts goonk/namedSteps": 1,
   "tests/era-eighth-town-access.test.mjs goonk/namedSteps": 2,
   "tests/era-faerie-dragonling.test.mts goonk/namedSteps": 1,
   "tests/era-henchmen-contract.test.mts goonk/namedSteps": 1,

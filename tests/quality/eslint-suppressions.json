@@ -2085,7 +2085,7 @@
   },
   "tests/era-dwelling-closure.test.mts": {
     "id-length": {
-      "count": 22
+      "count": 14
     }
   },
   "tests/era-dwelling-extra-services.test.mts": {
@@ -2610,7 +2610,7 @@
   },
   "tests/era-spell-catalogue.test.mjs": {
     "id-length": {
-      "count": 8
+      "count": 6
     }
   },
   "tests/era-spring-spirit.test.mts": {
