@@ -1,5 +1,27 @@
 # Reprise de la migration le 29 décembre 2026
 
+## 2 janvier 2027 — P08 et P09, téléchargement initial vérifié
+
+Le lot sur 394fa3f15 compte 115 conversions reconnues. G0 laisse 411
+fichiers dont 317 tests, 50 outils, 34 sources et 10 prototypes. Les 1 063
+originaux gelés restent intacts.
+
+Le candidat c3ef4e78c a réussi le parcours WebKit 53240868084. La référence
+53238880408 et la mesure 53240957028 confirment les quatre formats, les
+douze comparaisons et les 24 images identiques. Chaque version a réussi
+184 assertions Playwright et 100 Node, avec les mêmes nombres pour chacun
+des 31 sites. Dans deux des huit passages, la réception HTTP s’intercale
+différemment avec les vérifications du message et de la barre de progression.
+Elle précède toujours la confirmation du reçu. L’ordre des autres appels
+est identique. Ne jamais intégrer la branche de mesure.
+
+Les dépendances G2 de quatre parcours et du comparateur de la matrice ont
+été actualisées. Les 564 tests des 28 suites Node ciblées passent. Le bilan
+global G2 reste rouge sur les variantes sans preuve à jour. Aucun déploiement.
+Continuer les contrats partagés des tests et réserver les envois aux fichiers
+presque terminés. Ne pas renvoyer le téléchargement. Regrouper les conversions
+avant précontrôle, qualification et publication.
+
 ## 2 janvier 2027 — P08, serveur du téléchargement initial
 
 Candidat isolé sur 0026a6f81. Après préparation, le premier envoi a

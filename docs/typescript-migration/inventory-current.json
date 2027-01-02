@@ -16698,10 +16698,16 @@
     "role": "active_test"
   },
   "work/browser-tests/initial-download-fixture.mts": {
-    "evidence": "Parcours G2 initial-download. Douze comparaisons de référence validées avant conversion, vérification du candidat sur GitHub Actions.",
+    "evidence": "G2 53238880408 et 53240868084, mesure 53240957028. Quatre formats WebKit, 284 assertions par version, douze comparaisons et contrats identiques. Pour deux des huit passages, la réception HTTP et les deux contrôles visuels de l’erreur se terminent dans un ordre différent avant la confirmation du reçu.",
     "owner": "test-fixtures",
     "role": "active_test",
-    "javascriptPredecessor": "work/browser-tests/initial-download-fixture.mjs"
+    "javascriptPredecessor": "work/browser-tests/initial-download-fixture.mjs",
+    "guardedReplay": {
+      "originalSha256": "ba2550408a94bf83f3c880725f23d8e64b88c21f3a03f86979a3db94a42215fd",
+      "candidateSha256": "970f32737e6e2aa272c4d02648a6cdd402bd2b083dd72c38f28ac98186a1b45e",
+      "tests": 4,
+      "assertionTraceSha256": "068cf0298fae861c0f78b9f39da84648cd60dbd6b54031f2a723eda846ba3b22"
+    }
   },
   "work/browser-tests/iphone-simulator.mjs": {
     "evidence": "iPhone simulator workflow after each Pages publication",

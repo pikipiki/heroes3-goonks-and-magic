@@ -838,7 +838,9 @@
         "scripts/build-ui-cli.mts",
         "src/browser/required-value.mts",
         "work/browser-tests/stable-capture.mts",
-        "work/browser-tests/stable-capture.types.mts"
+        "work/browser-tests/stable-capture.types.mts",
+        "work/browser-tests/qualify-screen-capture.types.mts",
+        "work/browser-tests/hosted-castles-proof-scenarios.types.mts"
       ]
     },
     {
@@ -1093,7 +1095,9 @@
         "tests/quality/visual/pixel-tolerance.mts",
         "tests/quality/visual/pixel-tolerance.types.mts",
         "work/browser-tests/initial-download-fixture.mts",
-        "work/browser-tests/initial-download-fixture.types.mts"
+        "work/browser-tests/initial-download-fixture.types.mts",
+        "work/browser-tests/initial-download-fixture.mjs",
+        "scripts/build-ui-cli.mts"
       ]
     },
     {
@@ -1241,7 +1245,8 @@
         "work/browser-tests/silent-audio.types.mts",
         "src/browser/required-value.mts",
         "work/browser-tests/stable-capture.mts",
-        "work/browser-tests/stable-capture.types.mts"
+        "work/browser-tests/stable-capture.types.mts",
+        "work/browser-tests/artifact-transfer-fixture.types.mts"
       ]
     },
     {
@@ -1332,7 +1337,8 @@
         "work/browser-tests/static-server.mts",
         "src/browser/required-value.mts",
         "work/browser-tests/wog-henchmen-native-e2e.mjs",
-        "work/vcmi-wasm"
+        "work/vcmi-wasm",
+        "work/browser-tests/henchman-banner-transfer.mjs"
       ]
     }
   ],
@@ -3132,15 +3138,18 @@
       "tests/quality/storybook-pixels.mts",
       "tests/quality/visual-changes.mts",
       "tests/quality/visual/ci-impact.mjs",
-      "tests/quality/visual/css-impact.mjs",
+      "tests/quality/visual/css-impact.mts",
+      "tests/quality/visual/css-impact.types.mts",
       "tests/quality/visual/dependency-map.mjs",
       "tests/quality/visual/matrix-plan.mjs",
-      "tests/quality/visual/matrix-report.mjs",
+      "tests/quality/visual/matrix-report.mts",
+      "tests/quality/visual/matrix-report.types.mts",
       "tests/quality/visual/pixel-tolerance.mts",
       "tests/quality/visual/pixel-tolerance.types.mts",
       "tests/quality/visual/stability.mts",
       "tests/quality/visual/stability.types.mts",
-      "tests/quality/visual/tooling-graph.mjs",
+      "tests/quality/visual/tooling-graph.mts",
+      "tests/quality/visual/tooling-graph.types.mts",
       "tests/quality/visual/workspace.mjs",
       "work/browser-tests/adventure-loading-screen-cases.mts",
       "work/browser-tests/battle-camera-screen-cases.mjs",
