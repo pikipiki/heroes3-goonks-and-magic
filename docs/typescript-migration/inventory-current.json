@@ -29747,5 +29747,25 @@
       "tests": 1,
       "assertionTraceSha256": "73f5611277697ba070db45f0d096e5be5dd9252fed036f4160f72fca6a3d27d2"
     }
+  },
+  "work/browser-tests/matrix-adventure.mts": {
+    "evidence": "Données des scénarios de material-screen-cases.mjs, comparaison avant et après sur 58 entrées.",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/matrix-commands.mts": {
+    "evidence": "Données des scénarios de material-screen-cases.mjs, comparaison avant et après sur 58 entrées.",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/matrix-heroes.mts": {
+    "evidence": "Données des scénarios de material-screen-cases.mjs, comparaison avant et après sur 58 entrées.",
+    "owner": "test-fixtures",
+    "role": "active_test"
+  },
+  "work/browser-tests/matrix-models.mts": {
+    "evidence": "Données des scénarios de material-screen-cases.mjs, comparaison avant et après sur 58 entrées.",
+    "owner": "test-fixtures",
+    "role": "active_test"
   }
 }

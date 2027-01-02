@@ -4,6 +4,31 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08, séparation des données de la matrice
+
+Le lot sur 394fa3f15 reste à 125 conversions et 401 fichiers actifs
+à migrer. Le point d’entrée material-screen-cases.mjs reste en JavaScript
+pendant la séparation de ses responsabilités. Les modèles, l’aventure,
+les héros et les commandes sont dans quatre modules TypeScript stricts.
+Ne pas renvoyer le fichier en bloc. Les neuf suppressions id-length de
+ce module ont été retirées. Les contrôles Playwright sont conservés.
+
+Comparaison Node sans navigateur avec 784870b60 sur les 58 scénarios
+principaux et les 88 complémentaires. Les valeurs, l’ordre, les références
+partagées, les états et les exports concordent. Les 600 comparaisons de
+sélection passent. Les quatre modules déclenchent chacun la matrice
+complète dans le plan visuel. Les trois listes de dépendances G2 ont été
+complétées. Les 18 tests Node ciblés, le contrôle TypeScript isolé des
+quatre modules et G0 passent. Aucun essai visuel ni déploiement.
+
+Suite du travail sur les contrôles de campagne, de progression et de
+sélection. Préserver les surcharges de stateFor. Avant de convertir
+l’entrée elle-même, prendre pour référence la séparation publiée et
+faire jouer les parcours sur GitHub Actions. Différer les contrôles
+locaux lourds et la reconstruction Graphify pour ménager le Mac.
+Garder les grandes vagues suspendues et réserver DeepSeek aux fichiers
+presque terminés. Les 1 063 originaux restent gelés.
+
 ## 2 janvier 2027 — P08 et P09, artefact 278 et créatures enregistrées
 
 Le lot sur 394fa3f15 compte 125 conversions reconnues. G0 laisse 401

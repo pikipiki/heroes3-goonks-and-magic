@@ -5325,9 +5325,6 @@
     }
   },
   "work/browser-tests/material-screen-cases.mjs": {
-    "id-length": {
-      "count": 9
-    },
     "playwright/no-raw-locators": {
       "count": 4
     }
