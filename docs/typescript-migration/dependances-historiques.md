@@ -10,6 +10,11 @@ trois autres cibles. Le contrôle complémentaire des commandes a repéré
 des types. Ces compteurs recoupent les fichiers de G0 et ne s’ajoutent
 pas au nombre de conversions restantes.
 
+Le test des objets utilise maintenant `object-template.mts` pour les masques
+MSK. La classe `ObjectBridgeError` est partagée avec `bank-sounds.mts`.
+Les cinq fonctions de demeures et de remplacement encore importées depuis
+`objects.mjs` maintiennent le lien avec cette archive.
+
 Les tests des artefacts 238, 253, 259 et 260 consomment maintenant
 `tests/fixtures/era-gameplay/artifact-bindings.mts`. Les autres imports
 de ces tests restent à traiter, dont le compilateur des artefacts.

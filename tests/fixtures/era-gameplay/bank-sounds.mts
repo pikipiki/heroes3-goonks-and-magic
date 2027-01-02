@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
 import { basename, join } from 'node:path'
+import { ObjectBridgeError } from './object-bridge-error.mts'
 import type {
   BankSound,
   BankSoundResolver,
@@ -19,22 +20,6 @@ const MAX_ENTRY_BYTES = 64 * 1048576
 const WAVE_OFFSET = 8
 const WAVE_HEADER_BYTES = 12
 const PATH_SEPARATOR = /[\\/]/u
-
-class ObjectBridgeError extends Error {
-  constructor(
-    code: string,
-    message: string,
-    details: Record<string, unknown> = {},
-  ) {
-    super(message)
-    this.name = 'ObjectBridgeError'
-    this.code = code
-    this.details = details
-  }
-
-  declare readonly code: string
-  declare readonly details: Record<string, unknown>
-}
 
 function digest(bytes: Buffer): string {
   return createHash('sha256').update(bytes).digest('hex')

@@ -29647,6 +29647,16 @@
     "owner": "quality",
     "role": "active_test"
   },
+  "tests/fixtures/era-gameplay/object-bridge-error.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Erreurs des masques et du lecteur SND. Les 27 tests et 370 assertions restent identiques avec les archives TUM."
+  },
+  "tests/fixtures/era-gameplay/object-template.mts": {
+    "role": "active_test",
+    "owner": "quality",
+    "evidence": "Conversion des masques de terrain. Parité sur 1 561 appels dont 800 masques réels couvrant 103 modèles distincts."
+  },
   "tests/fixtures/era-gameplay/spell-catalogue.mts": {
     "role": "active_test",
     "owner": "quality",

@@ -4,6 +4,34 @@ Ce fichier est le point d’entrée commun à lire à chaque nouvelle session et
 
 La cible de l’interface est **React avec TypeScript strict et MUI**. Les écrans, menus et dialogues passent progressivement à des composants `.tsx` réutilisables. Les règles de jeu, le pont natif, les workers et le rendu canvas restent derrière des contrats TypeScript. Le moteur WebAssembly demeure propriétaire de l’état du jeu et des animations. Le relais Node suit sa migration TypeScript et DDD.
 
+## 2 janvier 2027 — P08 et P09, contrats de couverture et masques ERA
+
+La reprise hors ligne des dix brouillons principaux OpenCode a reproduit
+les neuf jeux de modifications et le fichier inchangé en 21 éditions et
+51 échanges simulés. Les modifications étaient connues à l’avance.
+Aucun appel distant ni essai autonome. Les deux corrections des dix
+fichiers sont épuisées. Aucun accepté, grandes vagues suspendues.
+
+Le contrôle des contrats sur les copies fidèles préparées passe de 421
+à 403 diagnostics sans nouvelle erreur. Réutiliser SubsetProof pour
+la preuve, typer les couples compteur et carte et les clés de rapports.
+Le paramètre de emitReports doit accepter les objets volontairement
+incomplets des tests de rejet. Ne pas imposer le type complet du résultat.
+
+Le test actif des objets lit maintenant le convertisseur TypeScript
+des masques. La classe d’erreur est partagée avec le lecteur SND.
+Parité sur 1 561 appels dont 749 cas construits et 800 lectures MSK
+de 103 modèles réels. Les deux nouveaux modules couvrent les 198 lignes,
+45 branches et huit fonctions mesurées par c8. Quatre fichiers vérifiés
+en TypeScript strict. Avec les archives TUM, 27 tests et 370 assertions
+identiques, aucun saut. Le brouillon des objets perd les deux TS2353 de
+maskBytes sans nouveau diagnostic par code et emplacement, total 401.
+
+39 conversions depuis main 6eacc4de6. Restent 347 fichiers dans le relais,
+386 sur main. Les 1 063 originaux sont intacts. Le test importe encore
+cinq autres fonctions de objects.mjs. Poursuivre les contrats des demeures
+et des scripts de remplacement. Aucune publication ni changement de workflow.
+
 ## 2 janvier 2027 — P08, sauvegardes et récupération des minuteurs
 
 39 conversions reconnues depuis main 6eacc4de6. Restent 347 fichiers

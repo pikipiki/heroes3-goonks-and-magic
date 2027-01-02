@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import {convertObjectTemplate,parseDwellingTable,compileDwelling,parseReplacementScript,executeReplacementPlan,validateReplacementPlans} from '../scripts/era-bridge/objects/objects.mjs';
+import {convertObjectTemplate} from './fixtures/era-gameplay/object-template.mts';
+import {parseDwellingTable,compileDwelling,parseReplacementScript,executeReplacementPlan,validateReplacementPlans} from '../scripts/era-bridge/objects/objects.mjs';
 const fixture=name=>JSON.parse(fs.readFileSync(new URL('./fixtures/tum/'+name,import.meta.url)));
 const line='TEST.def 001111111111111111111111111111111111111111111111 100000000000000000000000000000000000000000000000 111111111 011111111 17 101 0 1';
 test('H3 bit0 is native bottom-right; MSK crops preserved original cells',()=>{
